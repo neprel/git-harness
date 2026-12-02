@@ -1,0 +1,11 @@
+{
+  "claude": [
+    "tests/native/test_claude.py::test_channels_existing_tui"
+  ],
+  "antigravity": [
+    "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers"
+  ],
+  "codex": [
+    "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch"
+  ]
+}

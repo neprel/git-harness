@@ -1,0 +1,18 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "08abfee7",
+  "native_executions": 0,
+  "exact_tracked_works_files": 358,
+  "focused_passed": 124,
+  "focused_seconds": 1.12,
+  "full_passed": 3110,
+  "native_deselected": 12,
+  "coverage_percent": 89.9,
+  "full_seconds": 107.02,
+  "ruff": "passed",
+  "formatted_files": 270,
+  "pin_schema_consumer_proof_exact": true,
+  "checkpoint_ordinal_instructions_checked": true,
+  "source_component_accepted": true,
+  "native_summary_context_accepted": false
+}

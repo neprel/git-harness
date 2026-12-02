@@ -1,0 +1,20 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/claude_cli/bootstrap",
+    "status": 404,
+    "code": "unexpected_get"
+  },
+  {
+    "method": "GET",
+    "path": "/api/claude_code_penguin_mode",
+    "status": 404,
+    "code": "unexpected_get"
+  },
+  {
+    "method": "GET",
+    "path": "/mcp-registry/v0/servers",
+    "status": 404,
+    "code": "unexpected_get"
+  }
+]

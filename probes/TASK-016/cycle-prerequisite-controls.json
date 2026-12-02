@@ -1,0 +1,21 @@
+{
+  "baseline": "208af6286964d7548544cd08a9ee36de82516203",
+  "scope": "Normal Claude history-cycle prerequisite only; explicit existing MCP startup diagnostic preserves full real configuration",
+  "existing_helper": "tests.native.claude.capsule.configure_owned_hooks",
+  "fresh_mcp_absence_guard_unchanged": true,
+  "other_four_adapters_equivalent_ast_after_request_inlining": true,
+  "controller_entire_ast_equal_after_removing_only_explicit_diagnostic_configuration_preparation": true,
+  "core_context_history_owner_input_budgets_provider_cleanup_unchanged": true,
+  "native_required_nodes_unchanged": 11,
+  "channels_capsule_and_product_full_configuration_unchanged": true,
+  "existing_unit_controls": 139,
+  "seconds": 8.59,
+  "ruff_check_exit": 0,
+  "ruff_format_files": 3,
+  "new_public_flags": 0,
+  "new_test_functions": 0,
+  "native_client_model_image_runs": 0,
+  "full_local_suite_rerun": false,
+  "production_dependency_version_package_contents_changed": false,
+  "857_startup_cause": "unknown; this is prerequisite scope correction, not proof of the old cause"
+}

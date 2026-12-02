@@ -1,0 +1,182 @@
+{
+  "kind": "offline-inspection",
+  "acceptance": false,
+  "reviewed_manifest_sha256": "3e8961f17796b0490c86293528b589cdce293c2d750aa0db7a36d0c24ee7f3b7",
+  "frozen": {
+    "agentapi_delivery_or_metadata_calls": 0,
+    "audit_seconds": 40,
+    "commands": [
+      [
+        "/opt/task026/agy",
+        "--help"
+      ],
+      [
+        "/opt/task026/agy",
+        "agentapi",
+        "--help"
+      ],
+      [
+        "/opt/task026/agy"
+      ]
+    ],
+    "docker_exec_seconds": 60,
+    "file_bytes_limit": 2097152,
+    "help_seconds_each": 8,
+    "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+    "inputs": {
+      "probes/TASK-026/inspect_cli.py": "b6b983a26eb978e043e8e49ec20347450ec3fe1b4958f39b40f1b416ea5d3377",
+      "probes/TASK-026/inspection-preflight.md": "51486e490b56996c1c4605fe4b68f4b98507e7b04bd6ff5cbbcc1da1ca7f7b8d",
+      "probes/TASK-026/test_inspect_cli.py": "54187de9e1d02f2e458eda1ac52ad29f03f0ddfe745f45622157ad531686d990",
+      "works/tests/__init__.py": "dc3132ab1c255b0a2183107ffbcaf706516a788520e97c6861e8868dbc1f15a3",
+      "works/tests/support/__init__.py": "882159e95146c5ed346d82dda07159434cb1271518d3bab96eab5c6c3a3511b3",
+      "works/tests/support/native_isolation.py": "60a77e203763d8c0f146de6e15a6455f2d2f5c72d1ae30e20bd3691a28b22950",
+      "works/tests/support/workspace.py": "549b3cb3b3840d06e56d725e430a06932cd332ec7d29b424c621798c2b06e6fd"
+    },
+    "kind": "source-only-preflight",
+    "model_responses": 0,
+    "native_commands_max": 3,
+    "native_executions_during_preparation": 0,
+    "native_sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+    "native_version": "1.5.20",
+    "prompt_inputs": 0,
+    "source": "e6340d1fd3c3d35975a7141b6b9b79ddb4c30386",
+    "terminal_bytes_limit": 65536,
+    "tui_condition": "first help completed zero; no prior timeout/forced/output bound",
+    "tui_seconds": 12,
+    "tuis_max": 1
+  },
+  "execution_attempts": 0,
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "create",
+        "--platform",
+        "linux/arm64",
+        "--network",
+        "none",
+        "--init",
+        "--cpus",
+        "2",
+        "--memory",
+        "2g",
+        "--pids-limit",
+        "256",
+        "--cap-drop",
+        "ALL",
+        "--cap-add",
+        "SYS_PTRACE",
+        "--security-opt",
+        "no-new-privileges",
+        "--workdir",
+        "/workspace/works",
+        "--entrypoint",
+        "/bin/sleep",
+        "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+        "infinity"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "start",
+        "6cd4658e429edb4816dd9589c32b2613192220dffe3529b534ce75d10ba92500"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "6cd4658e429edb4816dd9589c32b2613192220dffe3529b534ce75d10ba92500"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task026-inspection-9vd6od39/source.tar",
+        "6cd4658e429edb4816dd9589c32b2613192220dffe3529b534ce75d10ba92500:/tmp/task026-source.tar"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "6cd4658e429edb4816dd9589c32b2613192220dffe3529b534ce75d10ba92500",
+        "tar",
+        "--no-same-owner",
+        "-xf",
+        "/tmp/task026-source.tar",
+        "-C",
+        "/workspace"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "6cd4658e429edb4816dd9589c32b2613192220dffe3529b534ce75d10ba92500",
+        "mkdir",
+        "/opt/task026"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "/tmp/git-harness-task026-cli-1.5.20-linux-arm64/antigravity",
+        "6cd4658e429edb4816dd9589c32b2613192220dffe3529b534ce75d10ba92500:/opt/task026/agy"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "6cd4658e429edb4816dd9589c32b2613192220dffe3529b534ce75d10ba92500",
+        "chmod",
+        "0700",
+        "/opt/task026/agy"
+      ],
+      "exit": 1
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "6cd4658e429edb4816dd9589c32b2613192220dffe3529b534ce75d10ba92500:/task026-evidence/.",
+        "/Users/neprel/W/Dev/N/git-harness/probes/TASK-026/inspection-result"
+      ],
+      "exit": 1
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "--force",
+        "6cd4658e429edb4816dd9589c32b2613192220dffe3529b534ce75d10ba92500"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "6cd4658e429edb4816dd9589c32b2613192220dffe3529b534ce75d10ba92500"
+      ],
+      "exit": 1
+    }
+  ],
+  "source_archive_sha256": "1dffb5915f40a83d084f5d9bcd3fa6297a24880379e3c15942574ed73afe52a7",
+  "container": "6cd4658e429edb4816dd9589c32b2613192220dffe3529b534ce75d10ba92500",
+  "error": "fixture command failed: chmod: changing permissions of '/opt/task026/agy': Operation not permitted\n",
+  "export_exit": 1,
+  "container_removed": true,
+  "removal_verified": true
+}

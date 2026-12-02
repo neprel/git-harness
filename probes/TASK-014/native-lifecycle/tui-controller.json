@@ -1,0 +1,17 @@
+{
+  "pid": 56,
+  "arguments": [
+    "--offline",
+    "--provider",
+    "fixture",
+    "--model",
+    "test",
+    "TASK014_FIRST_SYNTHETIC_PROMPT"
+  ],
+  "forced_kill": true,
+  "actions": [],
+  "exit": -9,
+  "stage": "first",
+  "events": [],
+  "captured_bytes": 2650
+}

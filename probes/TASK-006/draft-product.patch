@@ -1,0 +1,2109 @@
+diff --git a/works/pyproject.toml b/works/pyproject.toml
+index 5fb335a..19e2808 100644
+--- a/works/pyproject.toml
++++ b/works/pyproject.toml
+@@ -10,7 +10,7 @@ readme = "README.md"
+ requires-python = ">=3.11"
+ license = "MIT"
+ license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+-dependencies = ["watchdog>=6", "croniter>=6", "unique-namer>=1", "psutil>=7"]
++dependencies = ["watchdog>=7.1.1", "croniter>=6", "unique-namer>=1", "psutil>=7"]
+ 
+ [project.scripts]
+ git-harness = "git_harness.cli:main"
+diff --git a/works/src/git_harness/commands/watcher.py b/works/src/git_harness/commands/watcher.py
+index 679fd79..910c3db 100644
+--- a/works/src/git_harness/commands/watcher.py
++++ b/works/src/git_harness/commands/watcher.py
+@@ -1,13 +1,482 @@
+ """Monitor filesystem changes and notify a target."""
+ 
++import fnmatch
++import glob
++import json
++import os
++import stat
++import sys
++import threading
++import time
+ from argparse import ArgumentParser, Namespace
++from collections.abc import Callable
++from dataclasses import dataclass
++from pathlib import Path
++
++from watchdog.events import EventsLostEvent, FileSystemEventHandler
+ 
+ from ..defaults import DEFAULTS
+-from ..errors import not_implemented
++from ..delivery import DeliveryStatus
++from ..errors import ExitCode, GitHarnessError, not_implemented
++from ..harnesses import HARNESSES
+ from ..options import add_worker_options
++from ..processes import (
++    WorkerSession,
++    WorkerSpec,
++    public_invocation,
++    run_foreground,
++    start_background,
++)
++from ..session import invalid, read_registration, registered_owner, resolve_target
+ from ..validation import duration, event_types, nonempty
+ 
+ 
++def normalized_path(value: str, directory: Path) -> Path:
++    path = Path(value)
++    return (path if path.is_absolute() else directory / path).resolve(strict=False)
++
++
++def glob_matches(pattern: Path, path: Path) -> bool:
++    """Path-component globs, including hidden names and zero-directory **."""
++    if not glob.has_magic(str(pattern)):
++        return path == pattern or pattern in path.parents
++    parts, names = pattern.parts, path.parts
++
++    positions = {0}
++    for component in parts:
++        if component == "**":
++            positions = set(range(min(positions), len(names) + 1))
++        else:
++            positions = {
++                position + 1
++                for position in positions
++                if position < len(names) and fnmatch.fnmatchcase(names[position], component)
++            }
++        if not positions:
++            return False
++    return len(names) in positions
++
++
++class WatchPaths:
++    def __init__(self, directory: Path, paths: tuple[str, ...], ignores: tuple[str, ...] = ()):
++        if not paths:
++            raise invalid("at least one watched path is required")
++        try:
++            for value in (*paths, *ignores):
++                nonempty(value).encode("utf-8")
++        except (UnicodeError, ValueError) as error:
++            raise invalid("watch patterns must be nonempty valid UTF-8 paths") from error
++        self.directory = directory.resolve()
++        self.paths = tuple(sorted({normalized_path(value, self.directory) for value in paths}))
++        self.ignores = tuple(sorted({normalized_path(value, self.directory) for value in ignores}))
++
++    def display(self, path: Path) -> str:
++        try:
++            return path.relative_to(self.directory).as_posix()
++        except ValueError:
++            return path.as_posix()
++
++    def includes(self, path: Path) -> bool:
++        return any(glob_matches(pattern, path) for pattern in self.paths) and not any(
++            glob_matches(pattern, path) for pattern in self.ignores
++        )
++
++    @property
++    def patterns(self) -> tuple[str, ...]:
++        return tuple(self.display(path) for path in self.paths)
++
++    def change(self, kind: str, source: str | bytes, destination: str | bytes = "") -> dict | None:
++        source_path = normalized_path(os.fsdecode(source), self.directory) if source else None
++        target_path = (
++            normalized_path(os.fsdecode(destination), self.directory) if destination else None
++        )
++        if kind == "moved":
++            if source_path is not None and target_path is not None:
++                if self.includes(source_path) or self.includes(target_path):
++                    return {
++                        "type": "moved",
++                        "from": self.display(source_path),
++                        "to": self.display(target_path),
++                    }
++            elif source_path is not None:
++                return self.change("deleted", source)
++            elif target_path is not None:
++                return self.change("created", destination)
++        elif kind in DEFAULTS.events and source_path is not None and self.includes(source_path):
++            return {"type": kind, "path": self.display(source_path)}
++        return None
++
++    def roots(self) -> tuple[Path, ...]:
++        """Watch static prefixes, falling back to an existing ancestor on recreation."""
++        roots = set()
++        for pattern in self.paths:
++            prefix = Path(pattern.anchor)
++            for component in pattern.parts[1:]:
++                if glob.has_magic(component):
++                    break
++                prefix /= component
++            if not prefix.is_dir():
++                prefix = prefix.parent
++            while not prefix.is_dir():
++                if prefix == prefix.parent:
++                    raise OSError("no existing ancestor for watched pattern")
++                prefix = prefix.parent
++            roots.add(prefix)
++        # A recursive ancestor already covers any nested root.
++        return tuple(sorted(root for root in roots if not any(p in roots for p in root.parents)))
++
++
++@dataclass(frozen=True)
++class BatchData:
++    first: float
++    last: float
++    changes: tuple[dict, ...]
++    rescan: bool
++
++    def payload(self, paths: tuple[str, ...], message: str | None = None) -> dict:
++        result = {"event": "fs.changed"}
++        if self.rescan:
++            result.update(rescan=True, paths=list(paths))
++        else:
++            result["changes"] = [dict(value) for value in self.changes]
++        if message is not None:
++            result["message"] = message
++        return result
++
++
++class PendingBatch:
++    """One bounded batch shared by watchdog callbacks and the owning event loop."""
++
++    def __init__(self, debounce: float, max_wait: float):
++        self.debounce, self.max_wait = debounce, max_wait
++        self._lock = threading.Lock()
++        self._clear()
++
++    def _clear(self) -> None:
++        self._first = self._last = None
++        self._changes = {}
++        self._rescan = False
++
++    def _touch(self, now: float) -> None:
++        if self._first is None:
++            self._first = now
++        self._last = now
++
++    def add(self, change: dict, now: float) -> None:
++        with self._lock:
++            self._touch(now)
++            if self._rescan:
++                return
++            key = tuple(sorted(change.items()))
++            self._changes.setdefault(key, dict(change))
++            if len(self._changes) > DEFAULTS.max_changes:
++                self._changes.clear()
++                self._rescan = True
++
++    def rescan(self, now: float) -> None:
++        with self._lock:
++            self._touch(now)
++            self._changes.clear()
++            self._rescan = True
++
++    @property
++    def deadline(self) -> float | None:
++        with self._lock:
++            if self._first is None:
++                return None
++            return min(self._last + self.debounce, self._first + self.max_wait)
++
++    def take(self, now: float) -> BatchData | None:
++        with self._lock:
++            if self._first is None or now < min(
++                self._last + self.debounce, self._first + self.max_wait
++            ):
++                return None
++            result = BatchData(self._first, self._last, tuple(self._changes.values()), self._rescan)
++            self._clear()
++            return result
++
++    def restore(self, previous: BatchData) -> None:
++        with self._lock:
++            if self._first is None:
++                self._first, self._last = previous.first, previous.last
++            else:
++                self._first = min(previous.first, self._first)
++                self._last = max(previous.last, self._last)
++            if previous.rescan or self._rescan:
++                self._changes.clear()
++                self._rescan = True
++            else:
++                merged = {tuple(sorted(value.items())): dict(value) for value in previous.changes}
++                merged.update(self._changes)
++                self._changes = merged
++                if len(merged) > DEFAULTS.max_changes:
++                    self._changes.clear()
++                    self._rescan = True
++
++
++class RootChangedEvent(EventsLostEvent):
++    """An FSEvents watch root changed and its stream must be rebound."""
++
++
++def queue_fsevents_loss(emitter, events) -> None:
++    if any(event.is_root_changed for event in events):
++        emitter.queue_event(RootChangedEvent(emitter.watch.path, is_directory=True))
++    elif any(
++        event.must_scan_subdirs or event.is_user_dropped or event.is_kernel_dropped
++        for event in events
++    ):
++        emitter.queue_event(EventsLostEvent(emitter.watch.path, is_directory=True))
++
++
++def create_observer():
++    if sys.platform == "darwin":
++        from watchdog.observers.api import BaseObserver
++        from watchdog.observers.fsevents import FSEventsEmitter, FSEventsObserver
++
++        class LossAwareEmitter(FSEventsEmitter):
++            def queue_events(self, timeout, events):
++                queue_fsevents_loss(self, events)
++                super().queue_events(timeout, events)
++
++        class LossAwareObserver(FSEventsObserver):
++            def __init__(self):
++                # Preserve FSEventsObserver's Unicode path normalization; suppress
++                # historical creations instead of replaying an initial inventory.
++                BaseObserver.__init__(self, LossAwareEmitter, timeout=0.2, suppress_history=True)
++
++        return LossAwareObserver()
++    from watchdog.observers import Observer
++
++    return Observer(timeout=0.2)
++
++
++@dataclass(frozen=True)
++class WatchSettings:
++    paths: WatchPaths
++    events: tuple[str, ...]
++    debounce: float
++    max_wait: float
++    check_interval: float
++    unavailable_timeout: float | None
++    timeout: float
++    message: str | None = None
++
++    def configuration(self) -> dict:
++        return {
++            "cwd": str(self.paths.directory),
++            "path": [str(path) for path in self.paths.paths],
++            "ignore": [str(path) for path in self.paths.ignores],
++            "events": sorted(set(self.events)),
++            "debounce": self.debounce,
++            "max_wait": self.max_wait,
++            "check_interval": self.check_interval,
++            "unavailable_timeout": self.unavailable_timeout,
++            "timeout": self.timeout,
++            "message": self.message,
++        }
++
++
++class WatchEvents(FileSystemEventHandler):
++    def __init__(self, runtime):
++        self.runtime = runtime
++
++    def on_any_event(self, event):
++        runtime = self.runtime
++        if runtime.stopped:
++            return
++        now = runtime.clock()
++        if isinstance(event, EventsLostEvent):
++            runtime.pending.rescan(now)
++            if isinstance(event, RootChangedEvent):
++                runtime.rebind.set()
++            runtime.wakeup.set()
++            return
++        try:
++            change = runtime.settings.paths.change(
++                event.event_type, event.src_path, event.dest_path
++            )
++            if change is not None and change["type"] in runtime.settings.events:
++                for value in change.values():
++                    value.encode("utf-8")
++                runtime.pending.add(change, now)
++                runtime.wakeup.set()
++        except (OSError, UnicodeError, ValueError):
++            # A missing/undecodable path cannot support a precise event identity.
++            runtime.pending.rescan(now)
++            runtime.wakeup.set()
++
++
++def stop_observer(observer, timeout: float) -> None:
++    """Bound even watchdog's internal, otherwise unbounded emitter joins."""
++    errors = []
++
++    def close():
++        try:
++            observer.stop()
++            if observer.ident is not None:
++                observer.join(timeout)
++        except Exception as error:
++            errors.append(error)
++
++    closer = threading.Thread(target=close, daemon=True)
++    closer.start()
++    closer.join(timeout)
++    if closer.is_alive() or observer.is_alive() or errors:
++        raise GitHarnessError(
++            "watcher_shutdown_uncertain",
++            "filesystem observer did not stop within budget",
++            ExitCode.UNCERTAIN,
++        )
++
++
++class WatchRuntime:
++    def __init__(
++        self,
++        settings: WatchSettings,
++        session: WorkerSession,
++        *,
++        observer_factory: Callable = create_observer,
++        clock: Callable[[], float] = time.monotonic,
++        verbose: bool = False,
++        quiet: bool = False,
++    ):
++        self.settings, self.session = settings, session
++        self.observer_factory, self.clock = observer_factory, clock
++        self.verbose, self.quiet = verbose, quiet
++        self.pending = PendingBatch(settings.debounce, settings.max_wait)
++        self.wakeup, self.rebind = threading.Event(), threading.Event()
++        self.handler = WatchEvents(self)
++        self.observer = None
++        self.signature = ()
++        self.stopped = False
++        self.next_check = 0
++        self.retry_at = 0
++        self.shutdown_timeout = duration(DEFAULTS.stop_timeout)
++
++    def _signature(self) -> tuple:
++        for attempt in range(2):
++            try:
++                result = []
++                for path in self.settings.paths.roots():
++                    metadata = path.stat()
++                    if not stat.S_ISDIR(metadata.st_mode):
++                        raise FileNotFoundError("watched directory changed type")
++                    result.append((path, metadata.st_dev, metadata.st_ino))
++                return tuple(result)
++            except FileNotFoundError:
++                self.pending.rescan(self.clock())
++                if attempt:
++                    raise
++        raise AssertionError("unreachable watch signature")
++
++    def _start_observer(self, signature: tuple) -> None:
++        for attempt in range(2):
++            observer = self.observer_factory()
++            try:
++                for path, _, _ in signature:
++                    observer.schedule(self.handler, str(path), recursive=True)
++                observer.start()
++            except BaseException as error:
++                stop_observer(observer, self.shutdown_timeout)
++                if isinstance(error, FileNotFoundError) and not attempt:
++                    signature = self._signature()
++                    self.pending.rescan(self.clock())
++                    continue
++                raise
++            old = self.observer
++            self.observer, self.signature = observer, signature
++            if old is not None:
++                stop_observer(old, self.shutdown_timeout)
++            return
++
++    def initialize(self) -> None:
++        self.session.check()
++        self._start_observer(self._signature())
++        self.next_check = self.clock() + self.settings.check_interval
++        if self.verbose:
++            print(
++                "Verbose payload output can contain sensitive data.",
++                flush=True,
++            )
++        if not self.quiet:
++            print(f"watching {len(self.settings.paths.paths)} patterns", flush=True)
++
++    def reconcile(self) -> None:
++        signature = self._signature()
++        forced = self.rebind.is_set()
++        self.rebind.clear()
++        alive = (
++            self.observer is not None
++            and self.observer.is_alive()
++            and all(emitter.is_alive() for emitter in tuple(self.observer.emitters))
++        )
++        if forced or signature != self.signature or not alive:
++            self._start_observer(signature)
++            self.pending.rescan(self.clock())
++            if not self.quiet:
++                print("filesystem watch reconciled; rescan pending", flush=True)
++
++    def tick(self) -> None:
++        if self.stopped:
++            return
++        now = self.clock()
++        if now >= self.next_check or self.rebind.is_set():
++            self.reconcile()
++        if now >= self.next_check:
++            self.session.check()
++            self.next_check = self.clock() + self.settings.check_interval
++        deadline = self.pending.deadline
++        if deadline is None or now < max(deadline, self.retry_at):
++            return
++        batch = self.pending.take(now)
++        if batch is None:
++            return
++        payload = json.dumps(
++            batch.payload(self.settings.paths.patterns, self.settings.message),
++            ensure_ascii=False,
++            separators=(",", ":"),
++        )
++        if self.verbose:
++            print(payload, flush=True)
++        if not self.quiet:
++            if batch.rescan:
++                print("batch: rescan", flush=True)
++            else:
++                for change in batch.changes:
++                    print("change: " + json.dumps(change, ensure_ascii=False), flush=True)
++                print(f"batch: {len(batch.changes)} changes", flush=True)
++        result = self.session.send(payload)
++        if result.status == DeliveryStatus.ACCEPTED:
++            self.retry_at = 0
++        else:
++            self.pending.restore(batch)
++            self.retry_at = self.clock() + self.settings.check_interval
++        if not self.quiet:
++            print(f"send: {result.status} via {result.transport or 'none'}", flush=True)
++
++    def wait_duration(self) -> float:
++        now = self.clock()
++        deadline = self.pending.deadline
++        next_action = self.next_check
++        if deadline is not None:
++            next_action = min(next_action, max(deadline, self.retry_at))
++        return max(0, min(0.2, next_action - now))
++
++    def run(self, record=None) -> None:
++        while not self.stopped:
++            self.wakeup.clear()
++            self.tick()
++            self.wakeup.wait(self.wait_duration())
++
++    def stop(self) -> None:
++        self.stopped = True
++        self.wakeup.set()
++        observer, self.observer = self.observer, None
++        if observer is not None:
++            stop_observer(observer, self.shutdown_timeout)
++
++
+ class WatcherCommand:
+     name = "watcher"
+     description = "Monitor filesystem changes and notify a target."
+@@ -45,4 +514,70 @@ class WatcherCommand:
+         add_worker_options(parser)
+ 
+     def execute(self, args: Namespace) -> int:
+-        return not_implemented(self.name)
++        if args.worker_bootstrap is not None and args.background:
++            raise invalid("a worker bootstrap cannot start another background worker")
++        settings = settings_from_args(args)
++        log_file = normalized_path(args.log_file, args.launch_directory) if args.log_file else None
++        # The overlapping case remains disabled until the owner's policy is settled.
++        if log_file is not None and settings.paths.includes(log_file):
++            return not_implemented(self.name)
++        target = resolve_target(args.target, args.launch_directory, args.environment)
++        owner, alive = registered_owner(target, read_registration(target))
++        if owner is None or alive is not True:
++            raise GitHarnessError(
++                "owner_changed", "watcher runtime ownership is unverified", ExitCode.CONFLICT
++            )
++        invocation = tuple(sys.orig_argv)
++        spec = WorkerSpec(
++            target,
++            "watchers",
++            owner,
++            settings.configuration(),
++            public_invocation(invocation),
++            args.name,
++        )
++        if args.background:
++            child = tuple(value for value in invocation[1:] if value not in {"-b", "--background"})
++            report = start_background(
++                spec, child, args.timeout, log_file=log_file, cwd=args.launch_directory
++            )
++            if not args.quiet:
++                print(
++                    f"watchers: {report['id']} {report['record'].get('name', '')} "
++                    f"PID {report['record']['pid']}"
++                )
++            return ExitCode.SUCCESS
++        session = WorkerSession(spec, HARNESSES, args.timeout, args.unavailable_timeout)
++        runtime = WatchRuntime(settings, session, verbose=args.verbose, quiet=args.quiet)
++        try:
++            run_foreground(
++                spec,
++                runtime.initialize,
++                runtime.run,
++                timeout=args.timeout,
++                bootstrap=Path(args.worker_bootstrap) if args.worker_bootstrap else None,
++                quiet=args.quiet,
++                # Detached stdout/stderr already append to the parent's log FD.
++                log_file=log_file if args.worker_bootstrap is None else None,
++            )
++        finally:
++            runtime.stop()
++        return ExitCode.SUCCESS
++
++
++def settings_from_args(args: Namespace) -> WatchSettings:
++    if args.message is not None:
++        try:
++            args.message.encode("utf-8")
++        except UnicodeError as error:
++            raise invalid("watcher message must contain valid UTF-8 text") from error
++    return WatchSettings(
++        WatchPaths(args.launch_directory, tuple(args.path), tuple(args.ignore)),
++        tuple(args.events),
++        args.debounce,
++        args.max_wait,
++        args.check_interval,
++        args.unavailable_timeout,
++        args.timeout,
++        args.message,
++    )
+diff --git a/works/src/git_harness/processes.py b/works/src/git_harness/processes.py
+index 019f7fa..25cd813 100644
+--- a/works/src/git_harness/processes.py
++++ b/works/src/git_harness/processes.py
+@@ -31,6 +31,7 @@ import psutil
+ from .errors import ExitCode, GitHarnessError
+ 
+ if TYPE_CHECKING:
++    from .harnesses.base import Harness, ProbeResult
+     from .session import RuntimeOwner, Target
+ 
+ 
+@@ -154,6 +155,109 @@ def worker_is_current(spec: WorkerSpec) -> bool:
+         return False
+ 
+ 
++class WorkerSession:
++    """Bounded availability and delivery policy shared by trigger event loops."""
++
++    def __init__(
++        self,
++        spec: WorkerSpec,
++        adapters: Mapping[str, Harness],
++        timeout: float,
++        unavailable_timeout: float | None,
++        *,
++        clock: Callable[[], float] = time.monotonic,
++    ):
++        self.spec, self.adapters = spec, adapters
++        self.timeout, self.unavailable_timeout = timeout, unavailable_timeout
++        self.clock = clock
++        self.offline_since = None
++
++    def _current(self) -> None:
++        if not worker_is_current(self.spec):
++            raise GitHarnessError(
++                "owner_changed",
++                "trigger registration was removed or its owner changed",
++                ExitCode.CONFLICT,
++            )
++
++    def observe(self, available: bool | None) -> None:
++        now = self.clock()
++        if available is False:
++            if self.offline_since is None:
++                self.offline_since = now
++            if (
++                self.unavailable_timeout is not None
++                and now - self.offline_since >= self.unavailable_timeout
++            ):
++                raise GitHarnessError(
++                    "session_unavailable",
++                    "trigger session remained confirmed unavailable",
++                    ExitCode.UNAVAILABLE,
++                )
++        else:
++            # Unknown breaks continuous confirmed unavailability; it is not offline.
++            self.offline_since = None
++
++    def check(self) -> ProbeResult:
++        from .harnesses.base import Activity, ProbeRequest, ProbeResult, Unsupported
++        from .session import native_session, read_registration, registered_owner
++
++        self._current()
++        try:
++            data = read_registration(self.spec.target)
++            owner, alive = registered_owner(self.spec.target, data)
++        except (OSError, GitHarnessError) as error:
++            raise GitHarnessError(
++                "owner_changed", "trigger registration became unverified", ExitCode.CONFLICT
++            ) from error
++        if owner != self.spec.owner or alive is not True:
++            self._current()
++            raise GitHarnessError("owner_changed", "trigger owner is unverified", ExitCode.CONFLICT)
++        adapter = self.adapters.get(data["harness"])
++        if adapter is None:
++            raise GitHarnessError(
++                "unsupported", "trigger harness is unsupported", ExitCode.UNSUPPORTED
++            )
++        try:
++            state = adapter.probe(
++                ProbeRequest(native_session(self.spec.target, data, owner), self.timeout)
++            )
++        except (OSError, subprocess.SubprocessError):
++            state = ProbeResult(None, Activity.UNKNOWN, "availability check failed")
++        self._current()
++        if isinstance(state, Unsupported):
++            raise GitHarnessError(
++                "unsupported", "trigger availability probe is unsupported", ExitCode.UNSUPPORTED
++            )
++        self.observe(state.available)
++        return state
++
++    def send(self, message: str):
++        from .delivery import DeliveryResult, DeliveryStatus, deliver
++        from .harnesses.base import Activity
++
++        state = self.check()
++        if state.available is not True or (state.status != Activity.IDLE and not state.safe_queue):
++            return DeliveryResult(DeliveryStatus.DEFERRED, "session cannot safely accept input")
++        result = deliver(
++            self.spec.target, message, self.adapters, self.timeout, expected_owner=self.spec.owner
++        )
++        self._current()
++        if result.status == DeliveryStatus.UNCERTAIN:
++            raise GitHarnessError(
++                "delivery_uncertain",
++                "trigger delivery is uncertain; no automatic retry",
++                ExitCode.UNCERTAIN,
++            )
++        if result.status == DeliveryStatus.UNSUPPORTED:
++            raise GitHarnessError(
++                "unsupported", "trigger delivery is unsupported", ExitCode.UNSUPPORTED
++            )
++        if result.status == DeliveryStatus.UNAVAILABLE:
++            self.observe(False)
++        return result
++
++
+ def read_workers(target: Target, kind: str) -> list[dict]:
+     """Inspect without creating files, locks or directories."""
+     reports = []
+@@ -559,6 +663,7 @@ def start_background(
+     timeout: float,
+     *,
+     log_file: Path | None = None,
++    cwd: Path | None = None,
+ ) -> dict:
+     """Launch supplied Python worker arguments, never a saved PID command.
+ 
+@@ -585,7 +690,7 @@ def start_background(
+                 stdin=subprocess.DEVNULL,
+                 stdout=output,
+                 stderr=output,
+-                cwd=spec.target.launch_directory,
++                cwd=cwd or spec.target.launch_directory,
+                 start_new_session=True,
+             )
+             try:
+@@ -613,9 +718,12 @@ def start_background(
+                         if report.get("duplicate"):
+                             process.wait(timeout=1)
+                         return report
+-                    if process.poll() is not None:
++                    status = process.poll()
++                    if status is not None:
+                         raise GitHarnessError(
+-                            "worker_start_failed", "worker exited before initialization"
++                            "worker_start_failed",
++                            "worker exited before initialization",
++                            ExitCode(status) if status in range(1, 7) else ExitCode.FAILURE,
+                         )
+                     time.sleep(min(0.01, max(0, deadline - time.monotonic())))
+                 raise GitHarnessError(
+@@ -656,6 +764,8 @@ def run_foreground(
+     *,
+     timeout: float = 15,
+     log_file: Path | None = None,
++    bootstrap: Path | None = None,
++    quiet: bool = False,
+ ) -> WorkerRecord:
+     """Run one initialized worker; Ctrl+C and caller exceptions release its lease.
+ 
+@@ -669,13 +779,27 @@ def run_foreground(
+             log = stack.enter_context(os.fdopen(descriptor, "a", encoding="utf-8"))
+             stack.enter_context(redirect_stdout(_Tee(sys.stdout, log)))
+             stack.enter_context(redirect_stderr(_Tee(sys.stderr, log)))
+-        with worker(spec, initialize, timeout) as (record, duplicate):
+-            print(
+-                f"{spec.kind}: {record.identifier} {record.name or ''} PID {record.pid} "
+-                f"{'already running' if duplicate else 'started'}",
+-                flush=True,
+-            )
+-            if not duplicate:
+-                with suppress(KeyboardInterrupt):
+-                    run(record)
+-            return record
++        try:
++            with worker(spec, initialize, timeout, bootstrap) as (record, duplicate):
++                if not quiet:
++                    print(
++                        f"{spec.kind}: {record.identifier} {record.name or ''} PID {record.pid} "
++                        f"{'already running' if duplicate else 'started'}",
++                        flush=True,
++                    )
++                if not duplicate:
++                    with suppress(KeyboardInterrupt):
++                        run(record)
++                return record
++        except (GitHarnessError, OSError) as error:
++            # The CLI prints after this redirection context has closed. Retain one
++            # matching error in the explicit log, without duplicating terminal output.
++            if log_file is not None:
++                text = (
++                    f"{error.code}: {error}"
++                    if isinstance(error, GitHarnessError)
++                    else "operation_failed: operating system operation failed"
++                )
++                log.write(text + "\n")
++                log.flush()
++            raise
+diff --git a/works/tests/integration/test_watcher.py b/works/tests/integration/test_watcher.py
+new file mode 100644
+index 0000000..92cccba
+--- /dev/null
++++ b/works/tests/integration/test_watcher.py
+@@ -0,0 +1,290 @@
++"""Actual watchdog/worker processes with one isolated recording adapter."""
++
++import json
++import signal
++import sys
++import time
++from pathlib import Path
++
++import psutil
++import pytest
++
++from git_harness.processes import ProcessIdentity, read_workers, stop_workers
++from git_harness.session import (
++    NativeSession,
++    RuntimeOwner,
++    Target,
++    atomic_json,
++    read_registration,
++    register,
++)
++
++pytestmark = pytest.mark.integration
++PROGRAM = Path(__file__).resolve().parents[1] / "support/watcher_program.py"
++
++
++def until(predicate, timeout=5):
++    deadline = time.monotonic() + timeout
++    while time.monotonic() < deadline:
++        value = predicate()
++        if value:
++            return value
++        time.sleep(0.01)
++    raise AssertionError("watcher condition did not complete within budget")
++
++
++@pytest.fixture
++def watcher(workspace, fake_harness, processes):
++    process = psutil.Process()
++    launch = workspace.work / "agents/manager/1"
++    launch.mkdir(parents=True)
++    target = Target(launch / ".harness/agent.json", launch)
++    owner = RuntimeOwner(
++        "", ProcessIdentity(process.pid, process.create_time()), "synthetic-native"
++    )
++    register(target, NativeSession("fake", "native-A", launch, owner=owner), fake_harness, 1)
++    capture, control = workspace.root / "capture.jsonl", workspace.root / "control.json"
++    atomic_json(control, {"available": True})
++    tasks = workspace.work / "tasks"
++    tasks.mkdir()
++
++    class Watcher:
++        def start(self, *options):
++            return processes.spawn(
++                [
++                    sys.executable,
++                    str(PROGRAM),
++                    "--capture",
++                    str(capture),
++                    "--control",
++                    str(control),
++                    "watcher",
++                    "--target",
++                    str(target.path),
++                    "--path",
++                    "tasks/**/*.md",
++                    "--debounce",
++                    "50ms",
++                    "--max-wait",
++                    "200ms",
++                    "--check-interval",
++                    "50ms",
++                    "--unavailable-timeout",
++                    "1s",
++                    *options,
++                ]
++            )
++
++        def records(self):
++            return read_workers(target, "watchers")
++
++        def captured(self):
++            if not capture.exists():
++                return []
++            return [json.loads(line) for line in capture.read_text().splitlines()]
++
++        def state(self, **values):
++            atomic_json(control, values)
++
++        @property
++        def target(self):
++            return target
++
++        @property
++        def tasks(self):
++            return tasks
++
++    result = Watcher()
++    try:
++        yield result
++    finally:
++        stop_workers(target, 2)
++
++
++def changes(watcher):
++    return [
++        change for entry in watcher.captured() for change in entry["message"].get("changes", [])
++    ]
++
++
++def test_foreground_actual_hidden_moves_exclusions_and_ctrl_c(watcher):
++    (watcher.tasks / "existing.md").write_text("no initial replay")
++    (watcher.tasks / ".hidden").mkdir()
++    (watcher.tasks / "private").mkdir()
++    process = watcher.start("--ignore", "tasks/private/**", "--message", "Inspect 世界")
++    record = until(watcher.records)[0]
++    assert record["pid"] == process.pid and record["cwd"] == str(watcher.tasks.parent)
++    assert "--worker-bootstrap" not in record["command"]
++    time.sleep(0.1)
++    assert watcher.captured() == []
++    hidden = watcher.tasks / ".hidden/世界.md"
++    hidden.write_text("new")
++    until(lambda: any(value.get("path") == "tasks/.hidden/世界.md" for value in changes(watcher)))
++    (watcher.tasks / "private/ignored.md").write_text("excluded")
++    moved = watcher.tasks / "done.md"
++    hidden.rename(moved)
++    until(
++        lambda: any(
++            value.get("type") == "moved" and value.get("to") == "tasks/done.md"
++            for value in changes(watcher)
++        )
++    )
++    moved.unlink()
++    until(
++        lambda: any(
++            value == {"type": "deleted", "path": "tasks/done.md"} for value in changes(watcher)
++        )
++    )
++    process.send_signal(signal.SIGINT)
++    stdout, stderr = process.communicate(timeout=5)
++    assert process.returncode == 0 and watcher.records() == []
++    assert "Inspect 世界" not in stdout.decode() + stderr.decode()
++    assert all(entry["message"].get("message") == "Inspect 世界" for entry in watcher.captured())
++    assert not any(
++        "private" in str(value) or value.get("path") == "tasks/existing.md"
++        for value in changes(watcher)
++    )
++
++
++def test_background_preserves_original_cwd_and_returns_existing_equivalent_worker(watcher):
++    parent = watcher.start("--background", "--name", "first")
++    stdout, stderr = parent.communicate(timeout=5)
++    assert parent.returncode == 0, stderr.decode()
++    record = watcher.records()[0]
++    assert record["pid"] != parent.pid and record["cwd"] == str(watcher.tasks.parent)
++    assert str(record["pid"]) in stdout.decode() and record["id"] in stdout.decode()
++    duplicate = watcher.start("-b", "--name", "other")
++    duplicate_out, duplicate_err = duplicate.communicate(timeout=5)
++    assert duplicate.returncode == 0, duplicate_err.decode()
++    assert len(watcher.records()) == 1 and record["id"] in duplicate_out.decode()
++    (watcher.tasks / "relative.md").write_text("observed from caller cwd")
++    until(lambda: any(value.get("path") == "tasks/relative.md" for value in changes(watcher)))
++    assert stop_workers(watcher.target, 2) == [record["id"]]
++    assert watcher.records() == []
++
++
++def test_busy_defers_one_pending_batch_until_same_owner_reconnects(watcher):
++    watcher.state(available=True, status="busy", safe_queue=False)
++    process = watcher.start()
++    until(watcher.records)
++    for index in range(100):
++        (watcher.tasks / f"{index}.md").write_text("bounded")
++    time.sleep(0.3)
++    assert process.poll() is None and watcher.captured() == []
++    watcher.state(available=True, status="idle")
++    until(watcher.captured)
++    assert watcher.captured()[0]["message"] == {
++        "event": "fs.changed",
++        "rescan": True,
++        "paths": ["tasks/**/*.md"],
++    }
++
++
++def test_uncertain_actual_admission_exits_once_without_retry(watcher):
++    watcher.state(available=True, delivery="uncertain")
++    process = watcher.start()
++    until(watcher.records)
++    (watcher.tasks / "one.md").write_text("one uncertain payload")
++    process.communicate(timeout=5)
++    assert process.returncode == 5 and len(watcher.captured()) == 1
++    assert watcher.records() == []
++
++
++@pytest.mark.parametrize("background", [False, True])
++@pytest.mark.parametrize("state,code", [({"available": False}, 3), ({"unsupported": True}, 4)])
++def test_failed_initialization_has_no_worker(watcher, background, state, code):
++    watcher.state(**state)
++    options = ["--unavailable-timeout", "0"] + (["--background"] if background else [])
++    process = watcher.start(*options)
++    process.communicate(timeout=5)
++    assert process.returncode == code and watcher.records() == []
++
++
++def test_unknown_is_not_offline_and_event_survives_reconnection(watcher):
++    watcher.state(available=None, status="unknown")
++    process = watcher.start("--unavailable-timeout", "0")
++    until(watcher.records)
++    (watcher.tasks / "pending.md").write_text("pending")
++    time.sleep(0.2)
++    assert process.poll() is None and watcher.captured() == []
++    watcher.state(available=True)
++    until(watcher.captured)
++
++
++def test_owner_change_ends_worker_without_admitting_pending_batch(watcher):
++    watcher.state(available=True, status="waiting")
++    process = watcher.start()
++    until(watcher.records)
++    (watcher.tasks / "pending.md").write_text("pending")
++    data = read_registration(watcher.target)
++    data["agent_id"] = "new-owner"
++    atomic_json(watcher.target.path, data)
++    process.communicate(timeout=5)
++    assert process.returncode == 6 and watcher.captured() == [] and watcher.records() == []
++
++
++def test_root_recreation_recovers_native_watch_and_requests_rescan(watcher):
++    process = watcher.start()
++    until(watcher.records)
++    watcher.tasks.rmdir()
++    until(lambda: any(entry["message"].get("rescan") for entry in watcher.captured()))
++    watcher.tasks.mkdir()
++    (watcher.tasks / "after.md").write_text("recreated")
++    until(
++        lambda: any(
++            entry["message"].get("rescan")
++            or any(
++                value.get("path") == "tasks/after.md"
++                for value in entry["message"].get("changes", [])
++            )
++            for entry in watcher.captured()[1:]
++        )
++    )
++    assert process.poll() is None
++
++
++@pytest.mark.parametrize("background", [False, True])
++def test_explicit_log_appends_once_and_does_not_record_default_message(
++    watcher, workspace, background
++):
++    log = workspace.root / "watcher.log"
++    log.write_text("preserved prefix\n")
++    process = watcher.start("--log-file", str(log), *(["--background"] if background else []))
++    if background:
++        stdout, stderr = process.communicate(timeout=5)
++        assert process.returncode == 0, stderr.decode()
++        assert "PID" in stdout.decode()
++    until(watcher.records)
++    (watcher.tasks / "logged.md").write_text("filesystem content must not be logged")
++    until(watcher.captured)
++    stop_workers(watcher.target, 2)
++    if not background:
++        process.communicate(timeout=5)
++        assert process.returncode == 0
++    content = log.read_text()
++    assert content.startswith("preserved prefix\n")
++    assert content.count("watching 1 patterns") == 1 and "send: accepted" in content
++    assert "filesystem content must not be logged" not in content
++
++
++def test_foreground_failure_is_logged_once_and_never_retried(watcher, workspace):
++    log = workspace.root / "watcher.log"
++    watcher.state(available=True, delivery="uncertain")
++    process = watcher.start("--log-file", str(log))
++    until(watcher.records)
++    (watcher.tasks / "one.md").write_text("one attempt")
++    _, stderr = process.communicate(timeout=5)
++    assert process.returncode == 5 and len(watcher.captured()) == 1
++    assert log.read_text().count("delivery_uncertain:") == 1
++    assert stderr.decode().count("delivery_uncertain:") == 1
++
++
++def test_explicitly_ignored_log_inside_watch_does_not_feed_back(watcher):
++    log = watcher.tasks / "own.md"
++    process = watcher.start("--log-file", str(log), "--ignore", "tasks/own.md")
++    until(watcher.records)
++    (watcher.tasks / "source.md").write_text("source")
++    until(watcher.captured)
++    time.sleep(0.15)
++    assert not any(value.get("path") == "tasks/own.md" for value in changes(watcher))
++    assert process.poll() is None
+diff --git a/works/tests/support/watcher_program.py b/works/tests/support/watcher_program.py
+new file mode 100644
+index 0000000..528cc6c
+--- /dev/null
++++ b/works/tests/support/watcher_program.py
+@@ -0,0 +1,54 @@
++"""Repository-only watcher CLI with a synthetic recording adapter, never inference."""
++
++import argparse
++import json
++import os
++from pathlib import Path
++
++from fake_harness import FakeHarness
++
++from git_harness.cli import main
++from git_harness.delivery import DeliveryResult, DeliveryStatus
++from git_harness.harnesses import HARNESSES
++from git_harness.harnesses.base import Activity, Capability, ProbeResult, Unsupported
++
++
++class RecordingHarness(FakeHarness):
++    def __init__(self, capture, control):
++        super().__init__()
++        self.capture, self.control = capture, control
++
++    def state(self):
++        return json.loads(self.control.read_text())
++
++    def probe(self, request):
++        state = self.state()
++        if state.get("unsupported"):
++            return Unsupported(Capability.PROBE, "synthetic unsupported probe")
++        return ProbeResult(
++            state.get("available", True),
++            Activity(state.get("status", "idle")),
++            "synthetic availability",
++            safe_queue=state.get("safe_queue", False),
++        )
++
++    def send(self, request):
++        state = self.state()
++        record = {"message": json.loads(request.message), "pid": os.getpid()}
++        descriptor = os.open(self.capture, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
++        try:
++            os.write(descriptor, (json.dumps(record, ensure_ascii=False) + "\n").encode())
++        finally:
++            os.close(descriptor)
++        return DeliveryResult(
++            DeliveryStatus(state.get("delivery", "accepted")), "synthetic admission", "fake"
++        )
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(allow_abbrev=False)
++    parser.add_argument("--capture", type=Path, required=True)
++    parser.add_argument("--control", type=Path, required=True)
++    args, command = parser.parse_known_args()
++    HARNESSES["fake"] = RecordingHarness(args.capture, args.control)
++    raise SystemExit(main(command))
+diff --git a/works/tests/unit/test_cli.py b/works/tests/unit/test_cli.py
+index a3fba87..ede1e3a 100644
+--- a/works/tests/unit/test_cli.py
++++ b/works/tests/unit/test_cli.py
+@@ -36,8 +36,8 @@ def test_every_command_help_and_explicit_unsupported(name, options, capsys):
+         assert "--target" in help_text and "(default: .)" in help_text
+         assert ("5s" if name == "stop" else "15s") in help_text
+     assert "--hook" not in help_text
+-    if name in {"init", "check", "message", "stop"}:
+-        return  # Behavior is covered by test_registration.
++    if name in {"init", "check", "message", "stop", "watcher"}:
++        return  # Implemented command behavior has dedicated unit/integration coverage.
+     assert main([name, *options]) == ExitCode.UNSUPPORTED
+     result = capsys.readouterr()
+     assert result.out == ""
+diff --git a/works/tests/unit/test_watcher_batches.py b/works/tests/unit/test_watcher_batches.py
+new file mode 100644
+index 0000000..e4a46d3
+--- /dev/null
++++ b/works/tests/unit/test_watcher_batches.py
+@@ -0,0 +1,167 @@
++"""Hidden paths, move endpoints and one bounded monotonic batch."""
++
++import pytest
++
++from git_harness.commands.watcher import PendingBatch, WatchPaths
++
++pytestmark = pytest.mark.unit
++
++
++@pytest.mark.parametrize(
++    "path,expected",
++    [
++        ("tasks/T.md", True),
++        ("tasks/.hidden/T.md", True),
++        ("tasks/a/b/T.md", True),
++        ("tasks/.T.md", True),
++        ("tasks/T.txt", False),
++        ("tasks/private/T.md", False),
++        ("other/T.md", False),
++    ],
++)
++def test_component_globs_include_hidden_and_zero_directory_double_star(workspace, path, expected):
++    paths = WatchPaths(workspace.work, ("tasks/**/*.md",), ("tasks/private/**",))
++    assert paths.includes(workspace.work / path) is expected
++
++
++def test_single_star_does_not_cross_directories_and_literal_directory_covers_subtree(workspace):
++    single = WatchPaths(workspace.work, ("tasks/*.md",))
++    assert not single.includes(workspace.work / "tasks/nested/T.md")
++    literal = WatchPaths(workspace.work, ("tasks",))
++    assert literal.includes(workspace.work / "tasks/nested/.T.md")
++    assert not literal.includes(workspace.work / "tasks-other/T.md")
++
++
++def test_known_move_matches_either_nonexcluded_endpoint_and_preserves_both(workspace):
++    paths = WatchPaths(workspace.work, ("tasks/**/*.md",), ("tasks/private/**",))
++    assert paths.change("moved", "tasks/T.md", "archive/T.md") == {
++        "type": "moved",
++        "from": "tasks/T.md",
++        "to": "archive/T.md",
++    }
++    assert paths.change("moved", "archive/T.md", "tasks/T.md")["to"] == "tasks/T.md"
++    assert paths.change("moved", "tasks/private/T.md", "tasks/T.md") is not None
++    assert paths.change("moved", "tasks/private/T.md", "other/T.md") is None
++    assert paths.change("moved", "other/T.md", "tasks/private/T.md") is None
++
++
++def test_unknown_move_and_absolute_paths(
++    workspace,
++):
++    paths = WatchPaths(workspace.work, ("tasks/**", str(workspace.root / "outside/**")))
++    assert paths.change("moved", "tasks/T.md") == {"type": "deleted", "path": "tasks/T.md"}
++    assert paths.change("moved", "", "tasks/T.md") == {"type": "created", "path": "tasks/T.md"}
++    outside = workspace.root / "outside/T.md"
++    assert paths.change("modified", str(outside))["path"] == outside.as_posix()
++    assert paths.change("opened", "tasks/T.md") is None
++    assert paths.change("moved", "", "") is None
++
++
++def test_roots_follow_static_prefix_and_reconcile_missing_or_recreated_directory(workspace):
++    watched = workspace.work / "tasks"
++    paths = WatchPaths(workspace.work, ("tasks/**/*.md", "tasks/nested/**"))
++    assert paths.roots() == (workspace.work,)
++    watched.mkdir()
++    assert paths.roots() == (watched,)
++    watched.rmdir()
++    assert paths.roots() == (workspace.work,)
++    watched.mkdir()
++    assert paths.roots() == (watched,)
++    assert paths.patterns == ("tasks/**/*.md", "tasks/nested/**")
++
++
++def change(index):
++    return {"type": "modified", "path": f"tasks/{index}.md"}
++
++
++def test_default_debounce_preserves_distinct_order_and_duplicate_activity_extends_delay():
++    pending = PendingBatch(10, 60)
++    assert pending.deadline is None and pending.take(0) is None
++    pending.add(change(1), 0)
++    pending.add(change(2), 2)
++    pending.add(change(1), 5)
++    assert pending.deadline == 15 and pending.take(14.9) is None
++    batch = pending.take(15)
++    assert batch.changes == (change(1), change(2))
++    assert batch.payload(("tasks/**",)) == {
++        "event": "fs.changed",
++        "changes": [change(1), change(2)],
++    }
++    assert pending.deadline is None
++
++
++def test_continuous_changes_cannot_extend_default_max_wait():
++    pending = PendingBatch(10, 60)
++    for now in range(0, 60, 5):
++        pending.add(change(now), now)
++    assert pending.deadline == 60 and pending.take(59) is None
++    assert len(pending.take(60).changes) == 12
++
++
++def test_explicit_timings_and_unicode_message():
++    pending = PendingBatch(0.25, 0.1)
++    pending.add({"type": "created", "path": "tasks/世界.md"}, 7)
++    assert pending.take(7.09) is None
++    batch = pending.take(7.1)
++    assert batch.payload(("tasks/**",), "Inspect 世界")["message"] == "Inspect 世界"
++
++
++def test_fifty_distinct_changes_fit_but_overflow_is_only_rescan_and_patterns():
++    pending = PendingBatch(1, 5)
++    for index in range(50):
++        pending.add(change(index), 0)
++    assert len(pending.take(1).changes) == 50
++    for index in range(500):
++        pending.add(change(index), 2)
++    batch = pending.take(3)
++    assert batch.changes == ()
++    assert batch.payload(("tasks/**/*.md",)) == {
++        "event": "fs.changed",
++        "rescan": True,
++        "paths": ["tasks/**/*.md"],
++    }
++
++
++def test_native_event_loss_always_requests_rescan_even_without_filtered_changes():
++    pending = PendingBatch(1, 5)
++    pending.rescan(1)
++    pending.add(change(1), 1.5)
++    batch = pending.take(2.5)
++    assert batch.rescan and batch.changes == ()
++
++
++def test_deferred_batch_merges_before_new_changes_without_duplicate_or_extra_pending_batch():
++    pending = PendingBatch(1, 5)
++    pending.add(change(1), 0)
++    previous = pending.take(1)
++    pending.add(change(2), 2)
++    pending.add(change(1), 2)
++    pending.restore(previous)
++    batch = pending.take(3)
++    assert batch.first == 0 and batch.last == 2
++    assert batch.changes == (change(1), change(2))
++    assert pending.take(10) is None
++
++
++def test_merge_overflow_and_rescan_remain_bounded():
++    pending = PendingBatch(1, 5)
++    for index in range(30):
++        pending.add(change(index), 0)
++    previous = pending.take(1)
++    for index in range(30, 60):
++        pending.add(change(index), 2)
++    pending.restore(previous)
++    previous = pending.take(3)
++    assert previous.rescan and previous.changes == ()
++    pending.restore(previous)
++    pending.add(change(99), 4)
++    assert pending.take(5).rescan
++
++
++def test_empty_restore_keeps_original_deadline():
++    pending = PendingBatch(1, 5)
++    pending.add(change(0), 0)
++    batch = pending.take(1)
++    pending.restore(batch)
++    assert pending.deadline == 1
++    assert pending.take(1) == batch
+diff --git a/works/tests/unit/test_watcher_command.py b/works/tests/unit/test_watcher_command.py
+new file mode 100644
+index 0000000..ed5ab7e
+--- /dev/null
++++ b/works/tests/unit/test_watcher_command.py
+@@ -0,0 +1,86 @@
++"""The public command forwards typed configuration to shared worker services."""
++
++import psutil
++import pytest
++
++from git_harness.cli import build_parser
++from git_harness.commands import watcher
++from git_harness.defaults import Environment
++from git_harness.errors import GitHarnessError
++from git_harness.processes import ProcessIdentity
++from git_harness.session import NativeSession, RuntimeOwner, Target, register
++
++pytestmark = pytest.mark.unit
++
++
++@pytest.fixture
++def registered(workspace, fake_harness):
++    process = psutil.Process()
++    owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()), "native-runtime")
++    target = Target(workspace.work / ".harness/agent.json", workspace.work)
++    register(
++        target, NativeSession("fake", "native-A", workspace.work, owner=owner), fake_harness, 1
++    )
++    return target
++
++
++def arguments(workspace, target, *options):
++    args = build_parser().parse_args(
++        ["watcher", "--path", "tasks/**", "--target", str(target.path), *options]
++    )
++    args.environment = Environment.from_environ(workspace.environment)
++    args.launch_directory = workspace.work
++    return args
++
++
++@pytest.mark.parametrize("quiet", [True, False])
++def test_detached_invocation_preserves_cwd_and_only_removes_background_flag(
++    workspace, registered, monkeypatch, capsys, quiet
++):
++    observed = ("python", "-m", "git_harness", "watcher", "-b", "--path", "tasks/**")
++    monkeypatch.setattr(watcher.sys, "orig_argv", observed)
++    calls = []
++
++    def start(spec, child, timeout, **options):
++        calls.append((spec, child, timeout, options))
++        return {"id": "a" * 32, "record": {"pid": 42, "name": "observed"}}
++
++    monkeypatch.setattr(watcher, "start_background", start)
++    options = ["--background"] + (["--quiet"] if quiet else [])
++    assert watcher.WatcherCommand().execute(arguments(workspace, registered, *options)) == 0
++    spec, child, timeout, options = calls[0]
++    assert spec.target.path == registered.path and spec.configuration["cwd"] == str(workspace.work)
++    assert child == ("-m", "git_harness", "watcher", "--path", "tasks/**")
++    assert timeout == 15 and options["cwd"] == workspace.work
++    output = capsys.readouterr().out
++    assert (output == "") is quiet
++    if not quiet:
++        assert "42" in output and "observed" in output and "a" * 32 in output
++
++
++def test_foreground_bootstrap_and_quiet_reach_shared_lease(workspace, registered, monkeypatch):
++    calls = []
++
++    def foreground(spec, initialize, run, **options):
++        calls.append((spec, initialize, run, options))
++
++    monkeypatch.setattr(watcher, "run_foreground", foreground)
++    args = arguments(workspace, registered, "--worker-bootstrap", "/private/ready.json", "--quiet")
++    assert watcher.WatcherCommand().execute(args) == 0
++    spec, initialize, run, options = calls[0]
++    assert options["bootstrap"].as_posix() == "/private/ready.json" and options["quiet"] is True
++    assert initialize.__self__ is run.__self__ and initialize.__self__.stopped
++    assert spec.configuration["path"] == [str(workspace.work / "tasks/**")]
++
++
++def test_owner_and_bootstrap_guards(workspace, registered, monkeypatch):
++    args = arguments(
++        workspace, registered, "--background", "--worker-bootstrap", "/private/ready.json"
++    )
++    with pytest.raises(GitHarnessError) as error:
++        watcher.WatcherCommand().execute(args)
++    assert error.value.exit_code == 2
++    monkeypatch.setattr(watcher, "registered_owner", lambda *args: (None, None))
++    with pytest.raises(GitHarnessError) as error:
++        watcher.WatcherCommand().execute(arguments(workspace, registered))
++    assert error.value.exit_code == 6
+diff --git a/works/tests/unit/test_watcher_options.py b/works/tests/unit/test_watcher_options.py
+new file mode 100644
+index 0000000..6da2a0b
+--- /dev/null
++++ b/works/tests/unit/test_watcher_options.py
+@@ -0,0 +1,83 @@
++"""Public defaults reach the actual normalized watcher configuration."""
++
++import pytest
++
++from git_harness.cli import build_parser, main
++from git_harness.commands.watcher import WatchPaths, settings_from_args
++from git_harness.errors import GitHarnessError
++
++pytestmark = pytest.mark.unit
++
++
++def settings(workspace, *options):
++    args = build_parser().parse_args(["watcher", "--path", "tasks/**", *options])
++    args.launch_directory = workspace.work
++    return settings_from_args(args)
++
++
++def test_omitted_defaults_are_used_by_the_worker(workspace):
++    config = settings(workspace)
++    assert config.events == ("created", "modified", "deleted", "moved")
++    assert config.debounce == 10 and config.max_wait == 60
++    assert config.check_interval == 30 and config.unavailable_timeout == 600
++    assert config.timeout == 15 and config.message is None
++    assert config.paths.ignores == () and config.paths.patterns == ("tasks/**",)
++
++
++def test_explicit_overrides_and_semantic_numeric_normalization(workspace):
++    config = settings(
++        workspace,
++        "--path",
++        "other/**",
++        "--ignore",
++        "tasks/private/**",
++        "--events",
++        "moved,created",
++        "--debounce",
++        "250ms",
++        "--max-wait",
++        "2s",
++        "--check-interval",
++        "10ms",
++        "--unavailable-timeout",
++        "never",
++        "--timeout",
++        "3s",
++        "--message",
++        "Inspect 世界",
++    )
++    assert config.debounce == 0.25 and config.max_wait == 2 and config.check_interval == 0.01
++    assert config.unavailable_timeout is None and config.timeout == 3
++    assert config.message == "Inspect 世界" and config.events == ("moved", "created")
++    assert config.paths.patterns == ("other/**", "tasks/**")
++    assert (
++        settings(workspace, "--debounce", "10000ms").configuration()
++        == settings(workspace).configuration()
++    )
++
++
++def test_aliases_order_and_duplicates_produce_one_execution_configuration(workspace):
++    one = settings(
++        workspace, "--path", "other/**", "--path", "tasks/**", "--events", "moved,created"
++    )
++    two = settings(workspace, "--path", "./other/../other/**", "--events", "created,moved")
++    assert one.configuration() == two.configuration()
++    assert not {"name", "background", "log_file"} & one.configuration().keys()
++
++
++@pytest.mark.parametrize("paths", [(), ("",), ("bad\x00path",), ("bad\ud800path",)])
++def test_invalid_patterns_fail_before_native_monitoring(workspace, paths):
++    with pytest.raises(GitHarnessError) as error:
++        WatchPaths(workspace.work, paths)
++    assert error.value.exit_code == 2
++
++
++def test_missing_registration_is_not_reported_as_a_running_watcher(capsys):
++    assert main(["watcher", "--path", "tasks/**"]) == 2
++    assert "invalid_registration" in capsys.readouterr().err
++
++
++def test_invalid_message_encoding_is_rejected_before_monitoring(workspace):
++    with pytest.raises(GitHarnessError) as error:
++        settings(workspace, "--message", "bad\ud800text")
++    assert error.value.exit_code == 2
+diff --git a/works/tests/unit/test_watcher_runtime.py b/works/tests/unit/test_watcher_runtime.py
+new file mode 100644
+index 0000000..c9c6a30
+--- /dev/null
++++ b/works/tests/unit/test_watcher_runtime.py
+@@ -0,0 +1,355 @@
++"""Watchdog dispatch, bounded retries and reconciliation using owned fake time."""
++
++import json
++from types import SimpleNamespace
++
++import pytest
++from watchdog.events import EventsLostEvent, FileCreatedEvent, FileModifiedEvent, FileMovedEvent
++
++from git_harness.commands.watcher import (
++    RootChangedEvent,
++    WatchPaths,
++    WatchRuntime,
++    WatchSettings,
++    queue_fsevents_loss,
++    stop_observer,
++)
++from git_harness.defaults import DEFAULTS
++from git_harness.delivery import DeliveryResult, DeliveryStatus
++from git_harness.errors import GitHarnessError
++
++pytestmark = pytest.mark.unit
++
++
++class Observer:
++    def __init__(self):
++        self.ident = None
++        self.alive = False
++        self.emitters = [SimpleNamespace(is_alive=self.is_alive)]
++        self.watches = []
++
++    def schedule(self, handler, path, recursive=False):
++        self.watches.append((handler, path, recursive))
++
++    def start(self):
++        self.ident, self.alive = 1, True
++
++    def is_alive(self):
++        return self.alive
++
++    def stop(self):
++        self.alive = False
++
++    def join(self, timeout):
++        pass
++
++
++class Session:
++    def __init__(self):
++        self.checks = 0
++        self.sent = []
++        self.status = DeliveryStatus.ACCEPTED
++
++    def check(self):
++        self.checks += 1
++
++    def send(self, payload):
++        self.sent.append(json.loads(payload))
++        return DeliveryResult(self.status, "synthetic admission", "fake")
++
++
++@pytest.fixture
++def runtime(workspace, fake_clock):
++    settings = WatchSettings(
++        WatchPaths(workspace.work, ("tasks/**",)), DEFAULTS.events, 10, 60, 30, 600, 15
++    )
++    result = WatchRuntime(
++        settings, Session(), observer_factory=Observer, clock=fake_clock.monotonic
++    )
++    result.initialize()
++    try:
++        yield result
++    finally:
++        result.stop()
++
++
++def test_idle_initialization_does_not_replay_existing_files(runtime, fake_clock):
++    assert runtime.pending.deadline is None and runtime.session.sent == []
++    fake_clock.advance(29)
++    runtime.tick()
++    assert runtime.session.checks == 1
++    fake_clock.advance(1)
++    runtime.tick()
++    assert runtime.session.checks == 2 and runtime.session.sent == []
++
++
++def test_default_debounce_sends_one_utf8_object_with_ordered_changes(runtime, fake_clock):
++    runtime.handler.dispatch(FileCreatedEvent("tasks/世界.md"))
++    runtime.handler.dispatch(FileModifiedEvent("tasks/世界.md"))
++    runtime.handler.dispatch(FileModifiedEvent("tasks/世界.md"))
++    fake_clock.advance(9)
++    runtime.tick()
++    assert runtime.session.sent == []
++    fake_clock.advance(1)
++    runtime.tick()
++    assert runtime.session.sent == [
++        {
++            "event": "fs.changed",
++            "changes": [
++                {"type": "created", "path": "tasks/世界.md"},
++                {"type": "modified", "path": "tasks/世界.md"},
++            ],
++        }
++    ]
++    assert runtime.pending.deadline is None
++
++
++def test_filtered_changes_do_not_delay_an_existing_batch(runtime, fake_clock):
++    runtime.handler.dispatch(FileCreatedEvent("tasks/T.md"))
++    fake_clock.advance(5)
++    runtime.handler.dispatch(FileCreatedEvent("outside/T.md"))
++    assert runtime.pending.deadline == 10
++    fake_clock.advance(5)
++    runtime.tick()
++    assert len(runtime.session.sent) == 1
++
++
++def test_busy_batch_is_bounded_and_waits_check_interval_before_retry(runtime, fake_clock):
++    runtime.session.status = DeliveryStatus.DEFERRED
++    runtime.handler.dispatch(FileCreatedEvent("tasks/T.md"))
++    fake_clock.advance(10)
++    runtime.tick()
++    assert len(runtime.session.sent) == 1 and runtime.pending.deadline == 10
++    for index in range(100):
++        runtime.handler.dispatch(FileCreatedEvent(f"tasks/{index}.md"))
++    fake_clock.advance(29)
++    runtime.tick()
++    assert len(runtime.session.sent) == 1
++    runtime.session.status = DeliveryStatus.ACCEPTED
++    fake_clock.advance(1)
++    runtime.tick()
++    assert runtime.session.sent[-1] == {
++        "event": "fs.changed",
++        "rescan": True,
++        "paths": ["tasks/**"],
++    }
++    assert runtime.pending.deadline is None
++
++
++def test_new_events_during_deferred_admission_merge_without_loss(runtime, fake_clock):
++    runtime.handler.dispatch(FileCreatedEvent("tasks/first.md"))
++
++    def deferred(payload):
++        runtime.session.sent.append(json.loads(payload))
++        runtime.handler.dispatch(FileCreatedEvent("tasks/next.md"))
++        return DeliveryResult(DeliveryStatus.DEFERRED, "busy")
++
++    runtime.session.send = deferred
++    fake_clock.advance(10)
++    runtime.tick()
++    batch = runtime.pending.take(20)
++    assert [value["path"] for value in batch.changes] == ["tasks/first.md", "tasks/next.md"]
++
++
++def test_native_loss_signal_is_not_filtered_and_does_not_require_a_path_match(runtime, fake_clock):
++    runtime.handler.dispatch(EventsLostEvent("unmatched-parent", is_directory=True))
++    fake_clock.advance(10)
++    runtime.tick()
++    assert runtime.session.sent == [{"event": "fs.changed", "rescan": True, "paths": ["tasks/**"]}]
++
++
++def test_unknown_filename_encoding_requests_rescan_without_invalid_payload(runtime, fake_clock):
++    runtime.handler.dispatch(FileCreatedEvent(b"tasks/\xff.md"))
++    fake_clock.advance(10)
++    runtime.tick()
++    assert runtime.session.sent[-1]["rescan"] is True
++
++
++def test_recreated_root_rebinds_and_requests_rescan(runtime, workspace, fake_clock):
++    old = runtime.observer
++    (workspace.work / "tasks").mkdir()
++    fake_clock.advance(30)
++    runtime.tick()
++    assert runtime.observer is not old and not old.is_alive()
++    assert runtime.signature[0][0] == workspace.work / "tasks"
++    (workspace.work / "tasks").rmdir()
++    fake_clock.advance(30)
++    runtime.tick()
++    assert runtime.signature[0][0] == workspace.work
++    fake_clock.advance(10)
++    runtime.tick()
++    assert runtime.session.sent[-1]["rescan"] is True
++
++
++def test_native_root_change_rebinds_even_when_path_identity_looks_unchanged(runtime):
++    old = runtime.observer
++    runtime.handler.dispatch(RootChangedEvent(str(runtime.settings.paths.directory)))
++    runtime.tick()
++    assert runtime.observer is not old and not old.is_alive()
++    assert not runtime.rebind.is_set()
++
++
++def test_uncertain_admission_escapes_loop_without_automatic_retry(runtime, fake_clock):
++    def uncertain(payload):
++        runtime.session.sent.append(payload)
++        raise GitHarnessError("delivery_uncertain", "synthetic uncertain admission", 5)
++
++    runtime.session.send = uncertain
++    runtime.handler.dispatch(FileCreatedEvent("tasks/T.md"))
++    fake_clock.advance(10)
++    with pytest.raises(GitHarnessError) as error:
++        runtime.run()
++    assert error.value.exit_code == 5 and len(runtime.session.sent) == 1
++    assert runtime.pending.deadline is None
++
++
++@pytest.mark.parametrize(
++    "flag", ["must_scan_subdirs", "is_user_dropped", "is_kernel_dropped", "is_root_changed"]
++)
++def test_fsevents_native_loss_flags_are_mapped_before_normal_dispatch(flag):
++    native = SimpleNamespace(
++        must_scan_subdirs=False,
++        is_user_dropped=False,
++        is_kernel_dropped=False,
++        is_root_changed=False,
++    )
++    setattr(native, flag, True)
++    events = []
++    emitter = SimpleNamespace(watch=SimpleNamespace(path="/watched"), queue_event=events.append)
++    queue_fsevents_loss(emitter, [native])
++    assert len(events) == 1 and isinstance(events[0], EventsLostEvent)
++    assert isinstance(events[0], RootChangedEvent) is (flag == "is_root_changed")
++
++
++def test_observer_start_failure_stops_partial_resources(runtime):
++    observer = Observer()
++
++    def fail():
++        observer.alive = True
++        raise OSError("synthetic native startup failure")
++
++    observer.start = fail
++    runtime.observer_factory = lambda: observer
++    with pytest.raises(OSError):
++        runtime._start_observer(runtime.signature)
++    assert not observer.is_alive()
++
++
++def test_observer_shutdown_is_bounded_even_if_dependency_stop_blocks():
++    import threading
++
++    release = threading.Event()
++    observer = Observer()
++    observer.start()
++    observer.stop = lambda: release.wait(2)
++    try:
++        with pytest.raises(GitHarnessError) as error:
++            stop_observer(observer, 0.01)
++        assert error.value.exit_code == 5
++    finally:
++        release.set()
++
++
++def test_stopped_runtime_ignores_late_callbacks_and_tick(runtime):
++    runtime.stop()
++    runtime.handler.dispatch(FileCreatedEvent("tasks/late.md"))
++    runtime.tick()
++    assert runtime.pending.deadline is None and runtime.session.sent == []
++
++
++def test_ordinary_fsevents_flags_do_not_invent_lost_events():
++    native = SimpleNamespace(
++        must_scan_subdirs=False,
++        is_user_dropped=False,
++        is_kernel_dropped=False,
++        is_root_changed=False,
++    )
++    events = []
++    queue_fsevents_loss(SimpleNamespace(queue_event=events.append), [native])
++    assert events == []
++
++
++def test_directory_removed_during_native_start_retries_with_existing_ancestor(runtime, workspace):
++    watched = workspace.work / "tasks"
++    watched.mkdir()
++    initial = runtime._signature()
++    instances = []
++
++    def factory():
++        observer = Observer()
++        instances.append(observer)
++        if len(instances) == 1:
++
++            def vanish():
++                watched.rmdir()
++                raise FileNotFoundError("root removed during native subscription")
++
++            observer.start = vanish
++        return observer
++
++    runtime.observer_factory = factory
++    runtime._start_observer(initial)
++    assert runtime.signature[0][0] == workspace.work
++    assert not instances[0].is_alive() and instances[1].is_alive()
++    assert runtime.pending.take(10).rescan
++
++
++def test_verbose_warns_before_payload_and_default_output_omits_message(runtime, fake_clock, capsys):
++    from dataclasses import replace
++
++    runtime.settings = replace(runtime.settings, message="private marker")
++    capsys.readouterr()
++    runtime.handler.dispatch(FileCreatedEvent("tasks/T.md"))
++    fake_clock.advance(10)
++    runtime.tick()
++    assert "private marker" not in capsys.readouterr().out
++    runtime.verbose = True
++    runtime.stop()
++    runtime.stopped = False
++    runtime.initialize()
++    runtime.handler.dispatch(FileCreatedEvent("tasks/other.md"))
++    fake_clock.advance(10)
++    runtime.tick()
++    output = capsys.readouterr().out
++    assert output.index("sensitive") < output.index("private marker")
++
++
++def test_observer_stop_failure_is_content_free_uncertainty():
++    observer = Observer()
++
++    def fail():
++        raise RuntimeError("untrusted-sensitive-library-error")
++
++    observer.stop = fail
++    with pytest.raises(GitHarnessError) as error:
++        stop_observer(observer, 0.1)
++    assert error.value.exit_code == 5 and "untrusted-sensitive" not in str(error.value)
++
++
++def test_explicit_event_filter_applies_to_the_normalized_change(runtime, fake_clock):
++    from dataclasses import replace
++
++    runtime.settings = replace(runtime.settings, events=("moved",))
++    runtime.handler.dispatch(FileCreatedEvent("tasks/ignored.md"))
++    runtime.handler.dispatch(FileMovedEvent("tasks/unknown.md", ""))
++    assert runtime.pending.deadline is None
++    runtime.handler.dispatch(FileMovedEvent("tasks/from.md", "tasks/to.md"))
++    fake_clock.advance(10)
++    runtime.tick()
++    assert runtime.session.sent[0]["changes"] == [
++        {"type": "moved", "from": "tasks/from.md", "to": "tasks/to.md"}
++    ]
++
++
++@pytest.mark.parametrize("changed_type", [False, True])
++def test_directory_changes_during_snapshot_request_rescan_and_use_valid_ancestor(
++    runtime, workspace, changed_type
++):
++    stale = workspace.work / "changed-root"
++    if changed_type:
++        stale.write_text("directory replaced by a file")
++    snapshots = iter([(stale,), (workspace.work,)])
++    runtime.settings.paths.roots = lambda: next(snapshots)
++    signature = runtime._signature()
++    assert signature[0][0] == workspace.work
++    assert runtime.pending.take(10).rescan
+diff --git a/works/tests/unit/test_worker_session.py b/works/tests/unit/test_worker_session.py
+new file mode 100644
+index 0000000..c31ac00
+--- /dev/null
++++ b/works/tests/unit/test_worker_session.py
+@@ -0,0 +1,159 @@
++"""Trigger availability budgets and common admission policy with a fake adapter."""
++
++import psutil
++import pytest
++
++from git_harness.delivery import DeliveryResult, DeliveryStatus
++from git_harness.errors import GitHarnessError
++from git_harness.harnesses.base import Activity, Capability, ProbeResult, Unsupported
++from git_harness.processes import ProcessIdentity, WorkerSession, WorkerSpec
++from git_harness.session import (
++    NativeSession,
++    RuntimeOwner,
++    Target,
++    atomic_json,
++    read_registration,
++    register,
++    registered_owner,
++)
++
++pytestmark = pytest.mark.unit
++
++
++@pytest.fixture
++def monitor(workspace, fake_harness, fake_clock):
++    process = psutil.Process()
++    owner = RuntimeOwner("", ProcessIdentity(process.pid, process.create_time()), "native-runtime")
++    target = Target(workspace.work / ".harness/agent.json", workspace.work)
++    register(
++        target, NativeSession("fake", "native-A", workspace.work, owner=owner), fake_harness, 1
++    )
++    owner = registered_owner(target, read_registration(target))[0]
++    spec = WorkerSpec(target, "watchers", owner, {}, ("git-harness", "watcher"))
++    return WorkerSession(spec, {"fake": fake_harness}, 1, 600, clock=fake_clock.monotonic)
++
++
++def state(available, status=Activity.IDLE, safe_queue=False):
++    return ProbeResult(available, status, "synthetic state", safe_queue=safe_queue)
++
++
++def test_default_offline_budget_uses_continuous_monotonic_time(monitor, fake_harness, fake_clock):
++    fake_harness.probe = lambda _: state(False, Activity.OFFLINE)
++    monitor.check()
++    fake_clock.advance(599)
++    fake_clock.jump_wall(-86400)
++    monitor.check()
++    fake_clock.advance(1)
++    with pytest.raises(GitHarnessError) as error:
++        monitor.check()
++    assert error.value.exit_code == 3
++
++
++@pytest.mark.parametrize("available", [True, None])
++def test_reachable_or_unknown_breaks_confirmed_offline_budget(
++    monitor, fake_harness, fake_clock, available
++):
++    fake_harness.probe = lambda _: state(False, Activity.OFFLINE)
++    monitor.check()
++    fake_clock.advance(599)
++    fake_harness.probe = lambda _: state(available)
++    monitor.check()
++    assert monitor.offline_since is None
++    fake_clock.advance(1000)
++    fake_harness.probe = lambda _: state(False, Activity.OFFLINE)
++    monitor.check()
++    assert monitor.offline_since == fake_clock.monotonic()
++
++
++def test_zero_and_never_offline_timeout(monitor, fake_harness, fake_clock):
++    fake_harness.probe = lambda _: state(False, Activity.OFFLINE)
++    monitor.unavailable_timeout = 0
++    with pytest.raises(GitHarnessError) as error:
++        monitor.check()
++    assert error.value.exit_code == 3
++    monitor.unavailable_timeout = None
++    fake_clock.advance(100000)
++    monitor.check()
++
++
++@pytest.mark.parametrize("status", [Activity.BUSY, Activity.WAITING])
++def test_busy_or_waiting_defers_until_queue_safety_is_verified(monitor, fake_harness, status):
++    fake_harness.probe = lambda _: state(True, status)
++    assert monitor.send("pending").status == DeliveryStatus.DEFERRED
++    assert fake_harness.sent == []
++    fake_harness.probe = lambda _: state(True, status, safe_queue=True)
++    assert monitor.send("pending").status == DeliveryStatus.ACCEPTED
++    assert fake_harness.sent == ["pending"]
++
++
++def test_failed_or_unknown_probe_defers_without_counting_offline(monitor, fake_harness):
++    def broken(_):
++        raise OSError("synthetic endpoint failure")
++
++    fake_harness.probe = broken
++    assert monitor.check().available is None
++    assert monitor.send("pending").status == DeliveryStatus.DEFERRED
++    assert monitor.offline_since is None and fake_harness.sent == []
++
++
++@pytest.mark.parametrize(
++    "status,code", [(DeliveryStatus.UNCERTAIN, 5), (DeliveryStatus.UNSUPPORTED, 4)]
++)
++def test_uncertain_and_unsupported_delivery_exit_without_automatic_retry(
++    monitor, fake_harness, status, code
++):
++    calls = []
++
++    def send(request):
++        calls.append(request.message)
++        return DeliveryResult(status, "synthetic admission")
++
++    fake_harness.send = send
++    with pytest.raises(GitHarnessError) as error:
++        monitor.send("one payload")
++    assert error.value.exit_code == code and calls == ["one payload"]
++
++
++def test_race_to_offline_before_transport_does_not_send(monitor, fake_harness):
++    responses = iter([state(True), state(False, Activity.OFFLINE)])
++    fake_harness.probe = lambda _: next(responses)
++    monitor.unavailable_timeout = 0
++    with pytest.raises(GitHarnessError) as error:
++        monitor.send("pending")
++    assert error.value.exit_code == 3 and fake_harness.sent == []
++
++
++@pytest.mark.parametrize("removed", [True, False])
++def test_removed_or_changed_owner_exits_before_admission(monitor, fake_harness, removed):
++    target = monitor.spec.target
++    if removed:
++        target.path.unlink()
++    else:
++        data = read_registration(target)
++        data["agent_id"] = "different-owner"
++        atomic_json(target.path, data)
++    with pytest.raises(GitHarnessError) as error:
++        monitor.send("pending")
++    assert error.value.exit_code == 6 and fake_harness.sent == []
++
++
++def test_owner_change_during_probe_prevents_send(monitor, fake_harness):
++    def change(_):
++        monitor.spec.target.path.unlink()
++        return state(True)
++
++    fake_harness.probe = change
++    with pytest.raises(GitHarnessError) as error:
++        monitor.send("pending")
++    assert error.value.exit_code == 6 and fake_harness.sent == []
++
++
++def test_missing_or_unsupported_adapter_is_explicit(monitor, fake_harness):
++    fake_harness.probe = lambda _: Unsupported(Capability.PROBE, "not implemented")
++    with pytest.raises(GitHarnessError) as error:
++        monitor.check()
++    assert error.value.exit_code == 4
++    monitor.adapters = {}
++    with pytest.raises(GitHarnessError) as error:
++        monitor.check()
++    assert error.value.exit_code == 4
+diff --git a/works/uv.lock b/works/uv.lock
+index 159caa4..9f89603 100644
+--- a/works/uv.lock
++++ b/works/uv.lock
+@@ -2,39 +2,6 @@ version = 1
+ revision = 5
+ requires-python = ">=3.11"
+ 
+-[[package]]
+-name = "git-harness"
+-version = "0.1.0"
+-source = { editable = "." }
+-dependencies = [
+-    { name = "croniter" },
+-    { name = "psutil" },
+-    { name = "unique-namer" },
+-    { name = "watchdog" },
+-]
+-
+-[package.dev-dependencies]
+-dev = [
+-    { name = "pytest" },
+-    { name = "pytest-cov" },
+-    { name = "ruff" },
+-]
+-
+-[package.metadata]
+-requires-dist = [
+-    { name = "croniter", specifier = ">=6" },
+-    { name = "psutil", specifier = ">=7" },
+-    { name = "unique-namer", specifier = ">=1" },
+-    { name = "watchdog", specifier = ">=6" },
+-]
+-
+-[package.metadata.requires-dev]
+-dev = [
+-    { name = "pytest", specifier = ">=8.3" },
+-    { name = "pytest-cov", specifier = ">=6" },
+-    { name = "ruff", specifier = ">=0.9" },
+-]
+-
+ [[package]]
+ name = "colorama"
+ version = "0.4.6"
+@@ -182,6 +149,39 @@ wheels = [
+     { url = "https://files.pythonhosted.org/packages/4c/89/10f9987ebdef47dbe9db94e9c00dcbd91a6ff1aa46ad58bee5b50fa454c9/croniter-7.0.0-py3-none-any.whl", hash = "sha256:92090bce3cef195a037a46b78430c4cdd6250e90671d9d7dcd9e486147daaca4", size = 63225, upload-time = "2026-11-09T06:52:38.545Z" },
+ ]
+ 
++[[package]]
++name = "git-harness"
++version = "0.1.0"
++source = { editable = "." }
++dependencies = [
++    { name = "croniter" },
++    { name = "psutil" },
++    { name = "unique-namer" },
++    { name = "watchdog" },
++]
++
++[package.dev-dependencies]
++dev = [
++    { name = "pytest" },
++    { name = "pytest-cov" },
++    { name = "ruff" },
++]
++
++[package.metadata]
++requires-dist = [
++    { name = "croniter", specifier = ">=6" },
++    { name = "psutil", specifier = ">=7" },
++    { name = "unique-namer", specifier = ">=1" },
++    { name = "watchdog", specifier = ">=7.1.1" },
++]
++
++[package.metadata.requires-dev]
++dev = [
++    { name = "pytest", specifier = ">=8.3" },
++    { name = "pytest-cov", specifier = ">=6" },
++    { name = "ruff", specifier = ">=0.9" },
++]
++
+ [[package]]
+ name = "iniconfig"
+ version = "2.3.1"

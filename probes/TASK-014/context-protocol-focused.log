@@ -1,0 +1,349 @@
+......................FFFFFFFFF.                                         [100%]
+=================================== FAILURES ===================================
+__________ test_captured_file_is_available_before_native_persistence ___________
+
+captured = NativeSession(harness='pi', session_id='10000000-0000-4000-8000-000000000000', launch_directory=PosixPath('/private/va.../test_captured_file_is_availabl0/work'), endpoints={}, history_path=None, owner=None, invocation=None, enrollment=None)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106f96900>
+
+    def test_captured_file_is_available_before_native_persistence(captured, monkeypatch):
+        monkeypatch.setenv("PI_CODING_AGENT_DIR", "/unused-caller-profile")
+>       value = read_context.decode(captured)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_read_context.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/read_context.py:49: in decode
+    value = _load(native.history_context)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"agent_directory":"/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2303/test_captur...ailabl0/original-profile/sessions/known/native.jsonl","session_id":"10000000-0000-4000-8000-000000000000","version":1}'
+
+    def _load(raw):
+        value = json.loads(
+>           raw.decode("utf-8"), object_pairs_hook=_pairs, parse_constant=_constant, parse_float=_float
+            ^^^^^^^^^^
+        )
+E       AttributeError: 'str' object has no attribute 'decode'. Did you mean: 'encode'?
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/history.py:99: AttributeError
+________ test_disagreeing_origin_is_not_repaired[client_version-other] _________
+
+captured = NativeSession(harness='pi', session_id='10000000-0000-4000-8000-000000000000', launch_directory=PosixPath('/private/va.../test_disagreeing_origin_is_not0/work'), endpoints={}, history_path=None, owner=None, invocation=None, enrollment=None)
+field = 'client_version', value = 'other'
+
+    @pytest.mark.parametrize(
+        "field,value",
+        [
+            ("client_version", "other"),
+            ("version", True),
+            ("session_id", "other"),
+            ("harness", "other"),
+            ("launch_directory", "/other"),
+            ("session_file", "/unrelated/file"),
+            ("agent_directory", "relative"),
+        ],
+    )
+    def test_disagreeing_origin_is_not_repaired(captured, field, value):
+        record = json.loads(captured.history_context)
+        record[field] = value
+        with pytest.raises(HistoryConflict):
+>           read_context.decode(replace(captured, history_context=json.dumps(record)))
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_read_context.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/read_context.py:49: in decode
+    value = _load(native.history_context)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"agent_directory": "/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2303/test_disag...ot0/original-profile/sessions/known/native.jsonl", "session_id": "10000000-0000-4000-8000-000000000000", "version": 1}'
+
+    def _load(raw):
+        value = json.loads(
+>           raw.decode("utf-8"), object_pairs_hook=_pairs, parse_constant=_constant, parse_float=_float
+            ^^^^^^^^^^
+        )
+E       AttributeError: 'str' object has no attribute 'decode'. Did you mean: 'encode'?
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/history.py:99: AttributeError
+____________ test_disagreeing_origin_is_not_repaired[version-True] _____________
+
+captured = NativeSession(harness='pi', session_id='10000000-0000-4000-8000-000000000000', launch_directory=PosixPath('/private/va.../test_disagreeing_origin_is_not1/work'), endpoints={}, history_path=None, owner=None, invocation=None, enrollment=None)
+field = 'version', value = True
+
+    @pytest.mark.parametrize(
+        "field,value",
+        [
+            ("client_version", "other"),
+            ("version", True),
+            ("session_id", "other"),
+            ("harness", "other"),
+            ("launch_directory", "/other"),
+            ("session_file", "/unrelated/file"),
+            ("agent_directory", "relative"),
+        ],
+    )
+    def test_disagreeing_origin_is_not_repaired(captured, field, value):
+        record = json.loads(captured.history_context)
+        record[field] = value
+        with pytest.raises(HistoryConflict):
+>           read_context.decode(replace(captured, history_context=json.dumps(record)))
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_read_context.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/read_context.py:49: in decode
+    value = _load(native.history_context)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"agent_directory": "/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2303/test_disag.../original-profile/sessions/known/native.jsonl", "session_id": "10000000-0000-4000-8000-000000000000", "version": true}'
+
+    def _load(raw):
+        value = json.loads(
+>           raw.decode("utf-8"), object_pairs_hook=_pairs, parse_constant=_constant, parse_float=_float
+            ^^^^^^^^^^
+        )
+E       AttributeError: 'str' object has no attribute 'decode'. Did you mean: 'encode'?
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/history.py:99: AttributeError
+__________ test_disagreeing_origin_is_not_repaired[session_id-other] ___________
+
+captured = NativeSession(harness='pi', session_id='10000000-0000-4000-8000-000000000000', launch_directory=PosixPath('/private/va.../test_disagreeing_origin_is_not2/work'), endpoints={}, history_path=None, owner=None, invocation=None, enrollment=None)
+field = 'session_id', value = 'other'
+
+    @pytest.mark.parametrize(
+        "field,value",
+        [
+            ("client_version", "other"),
+            ("version", True),
+            ("session_id", "other"),
+            ("harness", "other"),
+            ("launch_directory", "/other"),
+            ("session_file", "/unrelated/file"),
+            ("agent_directory", "relative"),
+        ],
+    )
+    def test_disagreeing_origin_is_not_repaired(captured, field, value):
+        record = json.loads(captured.history_context)
+        record[field] = value
+        with pytest.raises(HistoryConflict):
+>           read_context.decode(replace(captured, history_context=json.dumps(record)))
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_read_context.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/read_context.py:49: in decode
+    value = _load(native.history_context)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"agent_directory": "/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2303/test_disag...03/test_disagreeing_origin_is_not2/original-profile/sessions/known/native.jsonl", "session_id": "other", "version": 1}'
+
+    def _load(raw):
+        value = json.loads(
+>           raw.decode("utf-8"), object_pairs_hook=_pairs, parse_constant=_constant, parse_float=_float
+            ^^^^^^^^^^
+        )
+E       AttributeError: 'str' object has no attribute 'decode'. Did you mean: 'encode'?
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/history.py:99: AttributeError
+____________ test_disagreeing_origin_is_not_repaired[harness-other] ____________
+
+captured = NativeSession(harness='pi', session_id='10000000-0000-4000-8000-000000000000', launch_directory=PosixPath('/private/va.../test_disagreeing_origin_is_not3/work'), endpoints={}, history_path=None, owner=None, invocation=None, enrollment=None)
+field = 'harness', value = 'other'
+
+    @pytest.mark.parametrize(
+        "field,value",
+        [
+            ("client_version", "other"),
+            ("version", True),
+            ("session_id", "other"),
+            ("harness", "other"),
+            ("launch_directory", "/other"),
+            ("session_file", "/unrelated/file"),
+            ("agent_directory", "relative"),
+        ],
+    )
+    def test_disagreeing_origin_is_not_repaired(captured, field, value):
+        record = json.loads(captured.history_context)
+        record[field] = value
+        with pytest.raises(HistoryConflict):
+>           read_context.decode(replace(captured, history_context=json.dumps(record)))
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_read_context.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/read_context.py:49: in decode
+    value = _load(native.history_context)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"agent_directory": "/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2303/test_disag...ot3/original-profile/sessions/known/native.jsonl", "session_id": "10000000-0000-4000-8000-000000000000", "version": 1}'
+
+    def _load(raw):
+        value = json.loads(
+>           raw.decode("utf-8"), object_pairs_hook=_pairs, parse_constant=_constant, parse_float=_float
+            ^^^^^^^^^^
+        )
+E       AttributeError: 'str' object has no attribute 'decode'. Did you mean: 'encode'?
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/history.py:99: AttributeError
+_______ test_disagreeing_origin_is_not_repaired[launch_directory-/other] _______
+
+captured = NativeSession(harness='pi', session_id='10000000-0000-4000-8000-000000000000', launch_directory=PosixPath('/private/va.../test_disagreeing_origin_is_not4/work'), endpoints={}, history_path=None, owner=None, invocation=None, enrollment=None)
+field = 'launch_directory', value = '/other'
+
+    @pytest.mark.parametrize(
+        "field,value",
+        [
+            ("client_version", "other"),
+            ("version", True),
+            ("session_id", "other"),
+            ("harness", "other"),
+            ("launch_directory", "/other"),
+            ("session_file", "/unrelated/file"),
+            ("agent_directory", "relative"),
+        ],
+    )
+    def test_disagreeing_origin_is_not_repaired(captured, field, value):
+        record = json.loads(captured.history_context)
+        record[field] = value
+        with pytest.raises(HistoryConflict):
+>           read_context.decode(replace(captured, history_context=json.dumps(record)))
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_read_context.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/read_context.py:49: in decode
+    value = _load(native.history_context)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"agent_directory": "/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2303/test_disag...ot4/original-profile/sessions/known/native.jsonl", "session_id": "10000000-0000-4000-8000-000000000000", "version": 1}'
+
+    def _load(raw):
+        value = json.loads(
+>           raw.decode("utf-8"), object_pairs_hook=_pairs, parse_constant=_constant, parse_float=_float
+            ^^^^^^^^^^
+        )
+E       AttributeError: 'str' object has no attribute 'decode'. Did you mean: 'encode'?
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/history.py:99: AttributeError
+____ test_disagreeing_origin_is_not_repaired[session_file-/unrelated/file] _____
+
+captured = NativeSession(harness='pi', session_id='10000000-0000-4000-8000-000000000000', launch_directory=PosixPath('/private/va.../test_disagreeing_origin_is_not5/work'), endpoints={}, history_path=None, owner=None, invocation=None, enrollment=None)
+field = 'session_file', value = '/unrelated/file'
+
+    @pytest.mark.parametrize(
+        "field,value",
+        [
+            ("client_version", "other"),
+            ("version", True),
+            ("session_id", "other"),
+            ("harness", "other"),
+            ("launch_directory", "/other"),
+            ("session_file", "/unrelated/file"),
+            ("agent_directory", "relative"),
+        ],
+    )
+    def test_disagreeing_origin_is_not_repaired(captured, field, value):
+        record = json.loads(captured.history_context)
+        record[field] = value
+        with pytest.raises(HistoryConflict):
+>           read_context.decode(replace(captured, history_context=json.dumps(record)))
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_read_context.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/read_context.py:49: in decode
+    value = _load(native.history_context)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"agent_directory": "/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2303/test_disag...essions/known", "session_file": "/unrelated/file", "session_id": "10000000-0000-4000-8000-000000000000", "version": 1}'
+
+    def _load(raw):
+        value = json.loads(
+>           raw.decode("utf-8"), object_pairs_hook=_pairs, parse_constant=_constant, parse_float=_float
+            ^^^^^^^^^^
+        )
+E       AttributeError: 'str' object has no attribute 'decode'. Did you mean: 'encode'?
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/history.py:99: AttributeError
+______ test_disagreeing_origin_is_not_repaired[agent_directory-relative] _______
+
+captured = NativeSession(harness='pi', session_id='10000000-0000-4000-8000-000000000000', launch_directory=PosixPath('/private/va.../test_disagreeing_origin_is_not6/work'), endpoints={}, history_path=None, owner=None, invocation=None, enrollment=None)
+field = 'agent_directory', value = 'relative'
+
+    @pytest.mark.parametrize(
+        "field,value",
+        [
+            ("client_version", "other"),
+            ("version", True),
+            ("session_id", "other"),
+            ("harness", "other"),
+            ("launch_directory", "/other"),
+            ("session_file", "/unrelated/file"),
+            ("agent_directory", "relative"),
+        ],
+    )
+    def test_disagreeing_origin_is_not_repaired(captured, field, value):
+        record = json.loads(captured.history_context)
+        record[field] = value
+        with pytest.raises(HistoryConflict):
+>           read_context.decode(replace(captured, history_context=json.dumps(record)))
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_read_context.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/read_context.py:49: in decode
+    value = _load(native.history_context)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"agent_directory": "relative", "client_version": "0.80.6", "harness": "pi", "launch_directory": "/private/var/folder...ot6/original-profile/sessions/known/native.jsonl", "session_id": "10000000-0000-4000-8000-000000000000", "version": 1}'
+
+    def _load(raw):
+        value = json.loads(
+>           raw.decode("utf-8"), object_pairs_hook=_pairs, parse_constant=_constant, parse_float=_float
+            ^^^^^^^^^^
+        )
+E       AttributeError: 'str' object has no attribute 'decode'. Did you mean: 'encode'?
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/history.py:99: AttributeError
+______________ test_missing_or_different_supplied_file_is_unknown ______________
+
+captured = NativeSession(harness='pi', session_id='10000000-0000-4000-8000-000000000000', launch_directory=PosixPath('/private/va.../test_missing_or_different_supp0/work'), endpoints={}, history_path=None, owner=None, invocation=None, enrollment=None)
+
+    def test_missing_or_different_supplied_file_is_unknown(captured):
+        for native in [
+            replace(captured, history_context=None),
+            replace(captured, history_path=captured.launch_directory / "other.jsonl"),
+        ]:
+            with pytest.raises(HistoryConflict):
+>               read_context.decode(native)
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_read_context.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/read_context.py:49: in decode
+    value = _load(native.history_context)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = '{"agent_directory":"/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2303/test_missin...t_supp0/original-profile/sessions/known/native.jsonl","session_id":"10000000-0000-4000-8000-000000000000","version":1}'
+
+    def _load(raw):
+        value = json.loads(
+>           raw.decode("utf-8"), object_pairs_hook=_pairs, parse_constant=_constant, parse_float=_float
+            ^^^^^^^^^^
+        )
+E       AttributeError: 'str' object has no attribute 'decode'. Did you mean: 'encode'?
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/history.py:99: AttributeError
+=========================== short test summary info ============================
+FAILED tests/unit/test_pi_read_context.py::test_captured_file_is_available_before_native_persistence
+FAILED tests/unit/test_pi_read_context.py::test_disagreeing_origin_is_not_repaired[client_version-other]
+FAILED tests/unit/test_pi_read_context.py::test_disagreeing_origin_is_not_repaired[version-True]
+FAILED tests/unit/test_pi_read_context.py::test_disagreeing_origin_is_not_repaired[session_id-other]
+FAILED tests/unit/test_pi_read_context.py::test_disagreeing_origin_is_not_repaired[harness-other]
+FAILED tests/unit/test_pi_read_context.py::test_disagreeing_origin_is_not_repaired[launch_directory-/other]
+FAILED tests/unit/test_pi_read_context.py::test_disagreeing_origin_is_not_repaired[session_file-/unrelated/file]
+FAILED tests/unit/test_pi_read_context.py::test_disagreeing_origin_is_not_repaired[agent_directory-relative]
+FAILED tests/unit/test_pi_read_context.py::test_missing_or_different_supplied_file_is_unknown
+9 failed, 23 passed in 4.12s

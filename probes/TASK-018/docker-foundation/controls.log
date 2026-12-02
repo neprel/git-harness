@@ -1,0 +1,16 @@
+$ uv run --locked ruff check tests/unit/test_ci_release.py
+All checks passed!
+exit 0
+
+$ uv run --locked ruff format --check tests/unit/test_ci_release.py
+1 file already formatted
+exit 0
+
+$ uv run --locked pytest --no-cov -q tests/unit/test_ci_release.py
+...........................                                              [100%]
+27 passed in 0.14s
+exit 0
+
+$ uv run --locked python scripts/lint_workflows.py
+exit 0
+

@@ -1,0 +1,13 @@
+{
+  "acceptance": false,
+  "observation": "one_direct_native_fork_clear_identity",
+  "audit_status": "passed",
+  "exit": 1,
+  "controller_exit": 1,
+  "trace_bytes": 172316,
+  "trace_complete": true,
+  "native_send_attempted": false,
+  "completed_send_turn": false,
+  "direct_native_identity_case_completed": false,
+  "identity_withdrawal_verified": false
+}

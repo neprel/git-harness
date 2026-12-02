@@ -1,0 +1,13 @@
+{
+  "result": "passed",
+  "hook_sha256": "0a6e2fc97d3a7dd571d6518d3859700405b4156e9a76eb16dc4ee1efb4416005",
+  "scope": "local synthetic recorder only; output path relocated, no native client",
+  "records": 2,
+  "stdout_stderr_empty": true,
+  "environment_keys": [
+    "TASK011_DUMMY_SENTINEL",
+    "TASK011_SELECTED_TARGET"
+  ],
+  "unrelated_payload_and_environment_excluded": true,
+  "actual_parent_pid_verified": true
+}

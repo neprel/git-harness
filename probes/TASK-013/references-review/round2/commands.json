@@ -1,0 +1,53 @@
+[
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-013/references-review/reproduce-directory-classification.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "pytest",
+      "tests/unit/test_session.py",
+      "tests/unit/test_activation.py",
+      "tests/unit/test_worker_gc.py",
+      "-q",
+      "--no-cov"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "format",
+      "--check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0
+  }
+]

@@ -1,0 +1,74 @@
+{
+  "result": "failed_busy_observation_no_replay",
+  "capsule_commit": "bd68595",
+  "preflight_commit": "d1adc40",
+  "product_revision": "dba5eafb92bc84bfd4f5720e273ef29624301fca",
+  "wheel_sha256": "6317aa8dd9919d2e5711a28b9af8b91050dfa20e811078ec404e021fba9b2272",
+  "script_sha256": "ab22a85d3d2c1bcdeb5cfa50edd5d8e24c6dbdddbba841b75f96c82d786c3302",
+  "image": "sha256:885ac25fdcf723ac100e9e50c48ecec2a97328e4995689be280490f96ef109b6",
+  "core_views_started": 1,
+  "ordinary_cli_messages_accepted": 2,
+  "provider_requests": 3,
+  "provider_rejections": [],
+  "confirmed": [
+    "public Core config preserved native config bytes and unrelated hook entries",
+    "actual Core parent-helper launch intent captured",
+    "actual exact owned native backend and remote TUI children",
+    "sole loaded root registered before inference",
+    "actual known native PID owns SID writer FD",
+    "actual background1h timer started",
+    "public CLI check idle and native available",
+    "two real public CLI queue admission acknowledgements"
+  ],
+  "failure": "six-second fixture busy observation expired; hold selected second provider request by ordinal, but actual second request contains IDLE and no BUSY; BUSY appears in third request",
+  "interpretation": "fixture ordinal hold did not target the intended busy turn; reason for additional provider request not yet established from exported evidence; not a proven product busy/queue failure",
+  "not_reached": [
+    "queued CLI message",
+    "response-loss uncertainty fault",
+    "public sync",
+    "normal quit/final sync/worker finalization",
+    "second target",
+    "same-SID resume",
+    "cold origin",
+    "public import and imported resume"
+  ],
+  "cleanup": {
+    "forced": [
+      {
+        "pid": 53,
+        "created_at": 1795940311.31
+      },
+      {
+        "pid": 75,
+        "created_at": 1795940311.58
+      },
+      {
+        "pid": 125,
+        "created_at": 1795940312.88
+      },
+      {
+        "pid": 49,
+        "created_at": 1795940311.0
+      }
+    ],
+    "remaining_known_native": [],
+    "container_removed": true,
+    "normal_shutdown_or_flush_proved": false
+  },
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "final_subtree_trace_audit": "passed by original foundation finally and independently rechecked copied trace; no native execution in recheck",
+  "mounts": [],
+  "network": "none",
+  "export_limit": "capsule exports controller/CLI/PTY/trace/provider-marker evidence, but does not export raw native rollout/Core state files; removed container cannot provide omitted artifacts",
+  "follow_up": "return exact evidence to manager/original reviewer; no automatic native replay or timeout increase; source-only identify additional request and prepare narrowly corrected freeze only after coordination"
+}

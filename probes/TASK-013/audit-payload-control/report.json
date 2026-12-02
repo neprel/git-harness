@@ -1,0 +1,16 @@
+{
+  "native_client_invocations": 0,
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "positive_grandchild": {
+    "child_loopback_connect": "captured"
+  },
+  "result": "failed",
+  "error": "AssertionError()"
+}

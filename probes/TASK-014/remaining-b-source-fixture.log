@@ -1,0 +1,86 @@
+.........................................FF                              [100%]
+=================================== FAILURES ===================================
+____ test_qualified_A_fixture_copies_exact_metadata_and_native_bytes[False] ____
+
+native_checks = {'__name__': 'test_remaining_b_source', '__doc__': 'Source/fake preflight only: Python PTYs, never Node/Pi/SDK/model e...tion.', '__package__': '', '__loader__': <_pytest.assertion.rewrite.AssertionRewritingHook object at 0x102f40d70>, ...}
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2415/test_qualified_A_fixture_copie0')
+tamper = False
+
+    @pytest.mark.parametrize("tamper", [False, True])
+    def test_qualified_A_fixture_copies_exact_metadata_and_native_bytes(
+        native_checks, tmp_path, tamper
+    ):
+        archive = Path(__file__).parents[2] / "works/dist/task014-remaining-b-fixture/source-A.tar"
+        fixture = tmp_path / "fixture"
+        fixture.mkdir()
+        with tarfile.open(archive) as source:
+            source.extractall(fixture, filter="data")
+        manifest = json.loads((fixture / "source-files.json").read_text())
+        metadata = fixture / "project-final/selected/agent.json"
+        if tamper:
+            metadata.write_bytes(metadata.read_bytes() + b" ")
+            with pytest.raises(AssertionError):
+                native_checks["copy_fixture"](
+                    fixture, tmp_path / "work", tmp_path / "profile", manifest
+                )
+        else:
+>           copied = native_checks["copy_fixture"](
+                fixture, tmp_path / "work", tmp_path / "profile", manifest
+            )
+
+../probes/TASK-014/test_remaining_b_source.py:530: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fixture = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2415/test_qualified_A_fixture_copie0/fixture')
+work = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2415/test_qualified_A_fixture_copie0/work')
+profile = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2415/test_qualified_A_fixture_copie0/profile')
+fixture_manifest = {'source': 'installed-core-native-result-r2', 'qualified': 'partial A accepted; overall source run FAILED', 'files': {...8fe717e337a5bbe7a3fe430948ef6d437b6eab690b08342c0200', ...}, 'session_id': '01a22911-a14f-73b6-9a01-05d1ead7d9c5', ...}
+
+    def copy_fixture(fixture, work, profile, fixture_manifest):
+>       shutil.copytree(fixture / "project-final", work, dirs_exist_ok=True)
+        ^^^^^^
+E       NameError: name 'shutil' is not defined. Did you forget to import 'shutil'?
+
+../probes/TASK-014/remaining-b-native.py:109: NameError
+____ test_qualified_A_fixture_copies_exact_metadata_and_native_bytes[True] _____
+
+native_checks = {'__name__': 'test_remaining_b_source', '__doc__': 'Source/fake preflight only: Python PTYs, never Node/Pi/SDK/model e...tion.', '__package__': '', '__loader__': <_pytest.assertion.rewrite.AssertionRewritingHook object at 0x102f40d70>, ...}
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2415/test_qualified_A_fixture_copie1')
+tamper = True
+
+    @pytest.mark.parametrize("tamper", [False, True])
+    def test_qualified_A_fixture_copies_exact_metadata_and_native_bytes(
+        native_checks, tmp_path, tamper
+    ):
+        archive = Path(__file__).parents[2] / "works/dist/task014-remaining-b-fixture/source-A.tar"
+        fixture = tmp_path / "fixture"
+        fixture.mkdir()
+        with tarfile.open(archive) as source:
+            source.extractall(fixture, filter="data")
+        manifest = json.loads((fixture / "source-files.json").read_text())
+        metadata = fixture / "project-final/selected/agent.json"
+        if tamper:
+            metadata.write_bytes(metadata.read_bytes() + b" ")
+            with pytest.raises(AssertionError):
+>               native_checks["copy_fixture"](
+                    fixture, tmp_path / "work", tmp_path / "profile", manifest
+                )
+
+../probes/TASK-014/test_remaining_b_source.py:526: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fixture = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2415/test_qualified_A_fixture_copie1/fixture')
+work = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2415/test_qualified_A_fixture_copie1/work')
+profile = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2415/test_qualified_A_fixture_copie1/profile')
+fixture_manifest = {'source': 'installed-core-native-result-r2', 'qualified': 'partial A accepted; overall source run FAILED', 'files': {...8fe717e337a5bbe7a3fe430948ef6d437b6eab690b08342c0200', ...}, 'session_id': '01a22911-a14f-73b6-9a01-05d1ead7d9c5', ...}
+
+    def copy_fixture(fixture, work, profile, fixture_manifest):
+>       shutil.copytree(fixture / "project-final", work, dirs_exist_ok=True)
+        ^^^^^^
+E       NameError: name 'shutil' is not defined. Did you forget to import 'shutil'?
+
+../probes/TASK-014/remaining-b-native.py:109: NameError
+=========================== short test summary info ============================
+FAILED ../probes/TASK-014/test_remaining_b_source.py::test_qualified_A_fixture_copies_exact_metadata_and_native_bytes[False]
+FAILED ../probes/TASK-014/test_remaining_b_source.py::test_qualified_A_fixture_copies_exact_metadata_and_native_bytes[True]
+2 failed, 41 passed in 1.39s

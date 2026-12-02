@@ -1,0 +1,16 @@
+{
+  "revision": "9b52b349dc537f88fa2b03d2070859e3769b6c90",
+  "exact_tracked_works_files": 354,
+  "independent_focused_tests": 304,
+  "focused_seconds": 17.63,
+  "independent_full_tests": 3038,
+  "full_seconds": 97.82,
+  "coverage_percent": 89.77,
+  "native_deselected": 12,
+  "ruff": "passed",
+  "format_files": 266,
+  "product_files": 109,
+  "reviewer_native_executions": 0,
+  "actual_native_exit_accepted": false,
+  "full_task_accepted": false
+}

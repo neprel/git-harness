@@ -1,0 +1,6 @@
+{
+  "native_invocations": 0,
+  "existing_ci_fact_plus_all_passive_fields_bytes": 1520,
+  "unchanged_failure_fact_limit_bytes": 2048,
+  "all_added_observations_scalar": true
+}

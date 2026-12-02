@@ -1,0 +1,2 @@
+R1 blocked: GitHarnessError target has a reachable native session
+R2 blocked: GitHarnessError native session is active writes: 0

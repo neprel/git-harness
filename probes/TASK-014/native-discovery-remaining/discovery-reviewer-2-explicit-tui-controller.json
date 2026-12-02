@@ -1,0 +1,58 @@
+{
+  "case": "discovery-reviewer-2-explicit",
+  "expected_extension": true,
+  "cwd": "/tmp/task014/work/agents/reviewer/2",
+  "pid": 64,
+  "arguments": [
+    "--offline",
+    "--provider",
+    "fixture",
+    "--model",
+    "test",
+    "-e",
+    "/tmp/task014/work/.pi/extensions/git-harness.ts"
+  ],
+  "forced_kill": false,
+  "actions": [
+    "type /quit",
+    "submit /quit"
+  ],
+  "native_birth": "21642326",
+  "startup_ready_observation_seconds": 5.093951126997126,
+  "exit": 0,
+  "stage": "quit",
+  "events": [
+    {
+      "kind": "factory",
+      "pid": 64,
+      "birth": "21642326",
+      "epoch": "49af50ee-4eb7-4296-94c0-568e98458ada",
+      "cwd": "/tmp/task014/work/agents/reviewer/2",
+      "loadedPath": "/tmp/task014/work/.pi/extensions/git-harness.ts",
+      "sourceSha256": "9a2d22a9ad45d3aa4e69033a337b17f1c174e7b900632fec47257b03cd8a1b6a"
+    },
+    {
+      "kind": "start",
+      "pid": 64,
+      "birth": "21642326",
+      "epoch": "49af50ee-4eb7-4296-94c0-568e98458ada",
+      "cwd": "/tmp/task014/work/agents/reviewer/2",
+      "loadedPath": "/tmp/task014/work/.pi/extensions/git-harness.ts",
+      "sourceSha256": "9a2d22a9ad45d3aa4e69033a337b17f1c174e7b900632fec47257b03cd8a1b6a",
+      "reason": "startup",
+      "contextCwd": "/tmp/task014/work/agents/reviewer/2",
+      "sessionID": "01a22035-63a8-74ca-a76a-7caab1b86c0b"
+    },
+    {
+      "kind": "shutdown",
+      "pid": 64,
+      "birth": "21642326",
+      "epoch": "49af50ee-4eb7-4296-94c0-568e98458ada",
+      "cwd": "/tmp/task014/work/agents/reviewer/2",
+      "loadedPath": "/tmp/task014/work/.pi/extensions/git-harness.ts",
+      "sourceSha256": "9a2d22a9ad45d3aa4e69033a337b17f1c174e7b900632fec47257b03cd8a1b6a",
+      "reason": "quit"
+    }
+  ],
+  "captured_bytes": 21008
+}

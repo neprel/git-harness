@@ -1,0 +1,32 @@
+{
+  "15578146995": [
+    "native-acceptance-antigravity.json",
+    "native-acceptance-claude.json",
+    "native-acceptance-codex.json",
+    "native-acceptance-cycle.json",
+    "native-acceptance-opencode.json",
+    "native-acceptance-pi.json"
+  ],
+  "15577847793": [
+    "portable.json"
+  ],
+  "15577058787": [
+    "portable.json"
+  ],
+  "15577708656": [
+    "git_harness-1.0.0-py3-none-any.whl",
+    "git_harness-1.0.0.tar.gz"
+  ],
+  "15577811905": [
+    "portable.json"
+  ],
+  "15578266405": [
+    "portable.json"
+  ],
+  "15577925594": [
+    "portable.json"
+  ],
+  "15578120628": [
+    "portable.json"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "revision": "652dd34",
+  "metadata": {
+    "source_revision": "dba5eafb92bc84bfd4f5720e273ef29624301fca",
+    "archive_sha256": "98c722f5e002ddb963c4119422bc166900f00d715ce78b710f80a4d1c86b9138",
+    "wheel_sha256": "6317aa8dd9919d2e5711a28b9af8b91050dfa20e811078ec404e021fba9b2272",
+    "runtime_files": 72,
+    "controller_sha256": "dfa37857a83b646406d8e560ab82a5b6ec520755294a493be8d97a378a0bcf41",
+    "exporter_sha256": "8911bc9dc6dcaac71790f3f4d1e469235920eb0389b86192f447fe7290fb6ab8",
+    "protocol_sha256": "35d68cdcbaa67adc667f49aaf9f5b8418820831914a85c7563f543ded6c3a137",
+    "observer_sha256": "80422086658de9bc5af400b664b02c26e548edc8f7ae8b1962aef793f0686ff6",
+    "generator_sha256": "84098485ef2018635d3d9265a43c25a62e5b53086eba44f20c279e36dc96df4c",
+    "driver_sha256": "e952e95e37572cd9dbedd7fc6084f97f5afc53565a47447880aa342421ac06f9",
+    "script_sha256": "60036fc8f3e3c94410ab984367cc47eb6af819ae5e8b5389944d6ba9e060b4df",
+    "bootstrap_script_sha256": "6d14093e4d3be0b8c79df85058085b9371271b99add8d5ff5b1dac41b704eea6"
+  },
+  "eight_file_hashes_compile": true,
+  "embedded_controller_exporter_protocol_observer_exact": true,
+  "archive_wheel72_equal": true,
+  "bootstrap_prefix_minus_native_block_exact": true,
+  "bootstrap_AST_native_calls": 0,
+  "bootstrap_artifact_SHA_Git_verified": 14,
+  "real_installed_pth_health72_caught5": true,
+  "bootstrap_health_separate_removed": true,
+  "bootstrap_provider_requests": 0,
+  "bootstrap_container_removed": true,
+  "reviewer_native_Docker": 0,
+  "R1_liveness_correction_still_required": true
+}

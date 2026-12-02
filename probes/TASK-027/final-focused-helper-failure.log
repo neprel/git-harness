@@ -1,0 +1,1244 @@
+........FFFFFFFF..FFFFF........FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF......FF... [ 76%]
+......................                                                   [100%]
+=================================== FAILURES ===================================
+________ test_verified_tls_bootstrap_fixed_reply_and_duplicate_refusal _________
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_verified_tls_bootstrap_fi0')
+
+    def test_verified_tls_bootstrap_fixed_reply_and_duplicate_refusal(tmp_path):
+        ca, cert, key = tls.certificates(tmp_path)
+        (tmp_path / "release-main").touch()
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+>           assert tls.request(server, ca, "POST", tls.EVAL, {"attributes": {"id": "synthetic"}}) == (
+                   ^^^^^^^^^^^
+                200,
+                tls.FEATURES,
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:101: AttributeError
+_____ test_unsupported_http_protocol_cannot_bypass_channel_request_budget ______
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_unsupported_http_protocol0')
+
+    def test_unsupported_http_protocol_cannot_bypass_channel_request_budget(tmp_path):
+        ca, cert, key = tls.certificates(tmp_path)
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+>           status, _ = tls.request(server, ca, "POST", "/v1/chat/completions", request())
+                        ^^^^^^^^^^^
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:116: AttributeError
+_ test_normal_health_exact_host_path_tls_and_one_request_budget[api.anthropic.com-/api/hello] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_normal_health_exact_host_0')
+host = 'api.anthropic.com', path = '/api/hello'
+
+    @pytest.mark.parametrize("host,path", list(fixture.HEALTH))
+    def test_normal_health_exact_host_path_tls_and_one_request_budget(tmp_path, host, path):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+>           assert tls.request(server, ca, "GET", path, hostname=host, request_host=host) == (
+                   ^^^^^^^^^^^
+                200,
+                {"status": "ok"},
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:124: AttributeError
+_ test_normal_health_exact_host_path_tls_and_one_request_budget[platform.claude.com-/v1/oauth/hello] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_normal_health_exact_host_1')
+host = 'platform.claude.com', path = '/v1/oauth/hello'
+
+    @pytest.mark.parametrize("host,path", list(fixture.HEALTH))
+    def test_normal_health_exact_host_path_tls_and_one_request_budget(tmp_path, host, path):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+>           assert tls.request(server, ca, "GET", path, hostname=host, request_host=host) == (
+                   ^^^^^^^^^^^
+                200,
+                {"status": "ok"},
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:124: AttributeError
+__ test_cross_host_health_route_is_refused[api.anthropic.com-/v1/oauth/hello] __
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_cross_host_health_route_i0')
+host = 'api.anthropic.com', path = '/v1/oauth/hello'
+
+    @pytest.mark.parametrize(
+        "host,path",
+        [
+            (tls.HOST, "/v1/oauth/hello"),
+            (fixture.AUTH_HOST, "/api/hello"),
+            ("other.invalid", "/api/hello"),
+        ],
+    )
+    def test_cross_host_health_route_is_refused(tmp_path, host, path):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+>           assert tls.request(server, ca, "GET", path, request_host=host)[0] == 404
+                   ^^^^^^^^^^^
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:144: AttributeError
+___ test_cross_host_health_route_is_refused[platform.claude.com-/api/hello] ____
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_cross_host_health_route_i1')
+host = 'platform.claude.com', path = '/api/hello'
+
+    @pytest.mark.parametrize(
+        "host,path",
+        [
+            (tls.HOST, "/v1/oauth/hello"),
+            (fixture.AUTH_HOST, "/api/hello"),
+            ("other.invalid", "/api/hello"),
+        ],
+    )
+    def test_cross_host_health_route_is_refused(tmp_path, host, path):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+>           assert tls.request(server, ca, "GET", path, request_host=host)[0] == 404
+                   ^^^^^^^^^^^
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:144: AttributeError
+______ test_cross_host_health_route_is_refused[other.invalid-/api/hello] _______
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_cross_host_health_route_i2')
+host = 'other.invalid', path = '/api/hello'
+
+    @pytest.mark.parametrize(
+        "host,path",
+        [
+            (tls.HOST, "/v1/oauth/hello"),
+            (fixture.AUTH_HOST, "/api/hello"),
+            ("other.invalid", "/api/hello"),
+        ],
+    )
+    def test_cross_host_health_route_is_refused(tmp_path, host, path):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+>           assert tls.request(server, ca, "GET", path, request_host=host)[0] == 404
+                   ^^^^^^^^^^^
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:144: AttributeError
+____________ test_health_tls_hostname_verification_is_not_disabled _____________
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_health_tls_hostname_verif0')
+
+    def test_health_tls_hostname_verification_is_not_disabled(tmp_path):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            with pytest.raises(ssl.SSLCertVerificationError):
+>               tls.request(server, ca, "GET", "/api/hello", hostname="other.invalid")
+                ^^^^^^^^^^^
+E               AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:152: AttributeError
+_______ test_rejection_method_path_capture_is_bounded_and_omits_secrets ________
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_rejection_method_path_cap0')
+
+    def test_rejection_method_path_capture_is_bounded_and_omits_secrets(tmp_path):
+        ca, cert, key = tls.certificates(tmp_path)
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            for _ in range(6):
+                assert (
+>                   tls.request(
+                    ^^^^^^^^^^^
+                        server,
+                        ca,
+                        "GET",
+                        "/unknown?secret=QUERY_SECRET#FRAGMENT_SECRET",
+                        {"secret": "BODY_SECRET"},
+                        auth="AUTH_SECRET",
+                    )[0]
+                    == 404
+                )
+E               AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:182: AttributeError
+________ test_known_event_ack_is_fixed_bounded_and_does_not_retain_body ________
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_known_event_ack_is_fixed_0')
+
+    def test_known_event_ack_is_fixed_bounded_and_does_not_retain_body(tmp_path):
+        ca, cert, key = tls.certificates(tmp_path)
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            for _ in range(16):
+>               assert tls.request(
+                       ^^^^^^^^^^^
+                    server,
+                    ca,
+                    "POST",
+                    fixture.EVENT_PATH,
+                    {"opaque": "EVENT_BODY_SECRET"},
+                    auth="EVENT_AUTH_SECRET",
+                ) == (200, {})
+E               AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:203: AttributeError
+_ test_event_ack_rejects_wrong_host_query_or_method[platform.claude.com-POST-/api/event_logging/v2/batch-400] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_event_ack_rejects_wrong_h0')
+host = 'platform.claude.com', method = 'POST'
+path = '/api/event_logging/v2/batch', status = 400
+
+    @pytest.mark.parametrize(
+        "host,method,path,status",
+        [
+            (fixture.AUTH_HOST, "POST", fixture.EVENT_PATH, 400),
+            (tls.HOST, "POST", fixture.EVENT_PATH + "?secret=QUERY_SECRET", 404),
+            (tls.HOST, "GET", fixture.EVENT_PATH, 404),
+        ],
+    )
+    def test_event_ack_rejects_wrong_host_query_or_method(tmp_path, host, method, path, status):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            assert (
+>               tls.request(
+                ^^^^^^^^^^^
+                    server,
+                    ca,
+                    method,
+                    path,
+                    {"opaque": True},
+                    hostname=host,
+                    request_host=host,
+                )[0]
+                == status
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:230: AttributeError
+_ test_event_ack_rejects_wrong_host_query_or_method[api.anthropic.com-POST-/api/event_logging/v2/batch?secret=QUERY_SECRET-404] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_event_ack_rejects_wrong_h1')
+host = 'api.anthropic.com', method = 'POST'
+path = '/api/event_logging/v2/batch?secret=QUERY_SECRET', status = 404
+
+    @pytest.mark.parametrize(
+        "host,method,path,status",
+        [
+            (fixture.AUTH_HOST, "POST", fixture.EVENT_PATH, 400),
+            (tls.HOST, "POST", fixture.EVENT_PATH + "?secret=QUERY_SECRET", 404),
+            (tls.HOST, "GET", fixture.EVENT_PATH, 404),
+        ],
+    )
+    def test_event_ack_rejects_wrong_host_query_or_method(tmp_path, host, method, path, status):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            assert (
+>               tls.request(
+                ^^^^^^^^^^^
+                    server,
+                    ca,
+                    method,
+                    path,
+                    {"opaque": True},
+                    hostname=host,
+                    request_host=host,
+                )[0]
+                == status
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:230: AttributeError
+_ test_event_ack_rejects_wrong_host_query_or_method[api.anthropic.com-GET-/api/event_logging/v2/batch-404] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_event_ack_rejects_wrong_h2')
+host = 'api.anthropic.com', method = 'GET', path = '/api/event_logging/v2/batch'
+status = 404
+
+    @pytest.mark.parametrize(
+        "host,method,path,status",
+        [
+            (fixture.AUTH_HOST, "POST", fixture.EVENT_PATH, 400),
+            (tls.HOST, "POST", fixture.EVENT_PATH + "?secret=QUERY_SECRET", 404),
+            (tls.HOST, "GET", fixture.EVENT_PATH, 404),
+        ],
+    )
+    def test_event_ack_rejects_wrong_host_query_or_method(tmp_path, host, method, path, status):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            assert (
+>               tls.request(
+                ^^^^^^^^^^^
+                    server,
+                    ca,
+                    method,
+                    path,
+                    {"opaque": True},
+                    hostname=host,
+                    request_host=host,
+                )[0]
+                == status
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:230: AttributeError
+_____ test_normal_settings_absence_is_expected_404_with_one_request_budget _____
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_normal_settings_absence_i0')
+
+    def test_normal_settings_absence_is_expected_404_with_one_request_budget(tmp_path):
+        ca, cert, key = tls.certificates(tmp_path)
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+>           assert tls.request(server, ca, "GET", fixture.SETTINGS_PATH) == (404, {})
+                   ^^^^^^^^^^^
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:280: AttributeError
+_ test_settings_absence_does_not_allow_wrong_host_query_path_or_method[platform.claude.com-GET-/api/claude_code/settings] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_settings_absence_does_not0')
+host = 'platform.claude.com', method = 'GET', path = '/api/claude_code/settings'
+
+    @pytest.mark.parametrize(
+        "host,method,path",
+        [
+            (fixture.AUTH_HOST, "GET", fixture.SETTINGS_PATH),
+            (tls.HOST, "GET", fixture.SETTINGS_PATH + "?secret=QUERY_SECRET"),
+            (tls.HOST, "GET", fixture.SETTINGS_PATH + "/unknown"),
+            (tls.HOST, "POST", fixture.SETTINGS_PATH),
+        ],
+    )
+    def test_settings_absence_does_not_allow_wrong_host_query_path_or_method(
+        tmp_path, host, method, path
+    ):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            assert (
+>               tls.request(
+                ^^^^^^^^^^^
+                    server,
+                    ca,
+                    method,
+                    path,
+                    hostname=host,
+                    request_host=host,
+                )[0]
+                == 404
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:303: AttributeError
+_ test_settings_absence_does_not_allow_wrong_host_query_path_or_method[api.anthropic.com-GET-/api/claude_code/settings?secret=QUERY_SECRET] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_settings_absence_does_not1')
+host = 'api.anthropic.com', method = 'GET'
+path = '/api/claude_code/settings?secret=QUERY_SECRET'
+
+    @pytest.mark.parametrize(
+        "host,method,path",
+        [
+            (fixture.AUTH_HOST, "GET", fixture.SETTINGS_PATH),
+            (tls.HOST, "GET", fixture.SETTINGS_PATH + "?secret=QUERY_SECRET"),
+            (tls.HOST, "GET", fixture.SETTINGS_PATH + "/unknown"),
+            (tls.HOST, "POST", fixture.SETTINGS_PATH),
+        ],
+    )
+    def test_settings_absence_does_not_allow_wrong_host_query_path_or_method(
+        tmp_path, host, method, path
+    ):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            assert (
+>               tls.request(
+                ^^^^^^^^^^^
+                    server,
+                    ca,
+                    method,
+                    path,
+                    hostname=host,
+                    request_host=host,
+                )[0]
+                == 404
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:303: AttributeError
+_ test_settings_absence_does_not_allow_wrong_host_query_path_or_method[api.anthropic.com-GET-/api/claude_code/settings/unknown] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_settings_absence_does_not2')
+host = 'api.anthropic.com', method = 'GET'
+path = '/api/claude_code/settings/unknown'
+
+    @pytest.mark.parametrize(
+        "host,method,path",
+        [
+            (fixture.AUTH_HOST, "GET", fixture.SETTINGS_PATH),
+            (tls.HOST, "GET", fixture.SETTINGS_PATH + "?secret=QUERY_SECRET"),
+            (tls.HOST, "GET", fixture.SETTINGS_PATH + "/unknown"),
+            (tls.HOST, "POST", fixture.SETTINGS_PATH),
+        ],
+    )
+    def test_settings_absence_does_not_allow_wrong_host_query_path_or_method(
+        tmp_path, host, method, path
+    ):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            assert (
+>               tls.request(
+                ^^^^^^^^^^^
+                    server,
+                    ca,
+                    method,
+                    path,
+                    hostname=host,
+                    request_host=host,
+                )[0]
+                == 404
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:303: AttributeError
+_ test_settings_absence_does_not_allow_wrong_host_query_path_or_method[api.anthropic.com-POST-/api/claude_code/settings] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_settings_absence_does_not3')
+host = 'api.anthropic.com', method = 'POST', path = '/api/claude_code/settings'
+
+    @pytest.mark.parametrize(
+        "host,method,path",
+        [
+            (fixture.AUTH_HOST, "GET", fixture.SETTINGS_PATH),
+            (tls.HOST, "GET", fixture.SETTINGS_PATH + "?secret=QUERY_SECRET"),
+            (tls.HOST, "GET", fixture.SETTINGS_PATH + "/unknown"),
+            (tls.HOST, "POST", fixture.SETTINGS_PATH),
+        ],
+    )
+    def test_settings_absence_does_not_allow_wrong_host_query_path_or_method(
+        tmp_path, host, method, path
+    ):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            assert (
+>               tls.request(
+                ^^^^^^^^^^^
+                    server,
+                    ca,
+                    method,
+                    path,
+                    hostname=host,
+                    request_host=host,
+                )[0]
+                == 404
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:303: AttributeError
+____ test_metrics_pair_is_optional_and_bounded_without_suppressing_exports _____
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_metrics_pair_is_optional_0')
+
+    def test_metrics_pair_is_optional_and_bounded_without_suppressing_exports(tmp_path):
+        ca, cert, key = tls.certificates(tmp_path)
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            assert server.counts["metrics_enabled"] == server.counts["metrics_ack"] == 0
+>           assert tls.request(server, ca, "GET", fixture.METRICS_ENABLED_PATH) == (
+                   ^^^^^^^^^^^
+                200,
+                {"metrics_logging_enabled": True},
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:322: AttributeError
+_ test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods[platform.claude.com-GET-/api/claude_code/organizations/metrics_enabled-404] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_metrics_pair_does_not_all0')
+host = 'platform.claude.com', method = 'GET'
+path = '/api/claude_code/organizations/metrics_enabled', status = 404
+
+    @pytest.mark.parametrize(
+        "host,method,path,status",
+        [
+            (fixture.AUTH_HOST, "GET", fixture.METRICS_ENABLED_PATH, 404),
+            (tls.HOST, "GET", fixture.METRICS_ENABLED_PATH + "?secret=QUERY_SECRET", 404),
+            (tls.HOST, "POST", fixture.METRICS_ENABLED_PATH, 404),
+            (fixture.AUTH_HOST, "POST", fixture.METRICS_PATH, 400),
+            (tls.HOST, "POST", fixture.METRICS_PATH + "?secret=QUERY_SECRET", 404),
+            (tls.HOST, "GET", fixture.METRICS_PATH, 404),
+            (tls.HOST, "POST", fixture.METRICS_PATH + "/unknown", 404),
+        ],
+    )
+    def test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods(
+        tmp_path, host, method, path, status
+    ):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            assert (
+>               tls.request(
+                ^^^^^^^^^^^
+                    server, ca, method, path, {"opaque": True}, hostname=host, request_host=host
+                )[0]
+                == status
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:356: AttributeError
+_ test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods[api.anthropic.com-GET-/api/claude_code/organizations/metrics_enabled?secret=QUERY_SECRET-404] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_metrics_pair_does_not_all1')
+host = 'api.anthropic.com', method = 'GET'
+path = '/api/claude_code/organizations/metrics_enabled?secret=QUERY_SECRET'
+status = 404
+
+    @pytest.mark.parametrize(
+        "host,method,path,status",
+        [
+            (fixture.AUTH_HOST, "GET", fixture.METRICS_ENABLED_PATH, 404),
+            (tls.HOST, "GET", fixture.METRICS_ENABLED_PATH + "?secret=QUERY_SECRET", 404),
+            (tls.HOST, "POST", fixture.METRICS_ENABLED_PATH, 404),
+            (fixture.AUTH_HOST, "POST", fixture.METRICS_PATH, 400),
+            (tls.HOST, "POST", fixture.METRICS_PATH + "?secret=QUERY_SECRET", 404),
+            (tls.HOST, "GET", fixture.METRICS_PATH, 404),
+            (tls.HOST, "POST", fixture.METRICS_PATH + "/unknown", 404),
+        ],
+    )
+    def test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods(
+        tmp_path, host, method, path, status
+    ):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            assert (
+>               tls.request(
+                ^^^^^^^^^^^
+                    server, ca, method, path, {"opaque": True}, hostname=host, request_host=host
+                )[0]
+                == status
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:356: AttributeError
+_ test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods[api.anthropic.com-POST-/api/claude_code/organizations/metrics_enabled-404] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_metrics_pair_does_not_all2')
+host = 'api.anthropic.com', method = 'POST'
+path = '/api/claude_code/organizations/metrics_enabled', status = 404
+
+    @pytest.mark.parametrize(
+        "host,method,path,status",
+        [
+            (fixture.AUTH_HOST, "GET", fixture.METRICS_ENABLED_PATH, 404),
+            (tls.HOST, "GET", fixture.METRICS_ENABLED_PATH + "?secret=QUERY_SECRET", 404),
+            (tls.HOST, "POST", fixture.METRICS_ENABLED_PATH, 404),
+            (fixture.AUTH_HOST, "POST", fixture.METRICS_PATH, 400),
+            (tls.HOST, "POST", fixture.METRICS_PATH + "?secret=QUERY_SECRET", 404),
+            (tls.HOST, "GET", fixture.METRICS_PATH, 404),
+            (tls.HOST, "POST", fixture.METRICS_PATH + "/unknown", 404),
+        ],
+    )
+    def test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods(
+        tmp_path, host, method, path, status
+    ):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            assert (
+>               tls.request(
+                ^^^^^^^^^^^
+                    server, ca, method, path, {"opaque": True}, hostname=host, request_host=host
+                )[0]
+                == status
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:356: AttributeError
+_ test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods[platform.claude.com-POST-/api/claude_code/metrics-400] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_metrics_pair_does_not_all3')
+host = 'platform.claude.com', method = 'POST', path = '/api/claude_code/metrics'
+status = 400
+
+    @pytest.mark.parametrize(
+        "host,method,path,status",
+        [
+            (fixture.AUTH_HOST, "GET", fixture.METRICS_ENABLED_PATH, 404),
+            (tls.HOST, "GET", fixture.METRICS_ENABLED_PATH + "?secret=QUERY_SECRET", 404),
+            (tls.HOST, "POST", fixture.METRICS_ENABLED_PATH, 404),
+            (fixture.AUTH_HOST, "POST", fixture.METRICS_PATH, 400),
+            (tls.HOST, "POST", fixture.METRICS_PATH + "?secret=QUERY_SECRET", 404),
+            (tls.HOST, "GET", fixture.METRICS_PATH, 404),
+            (tls.HOST, "POST", fixture.METRICS_PATH + "/unknown", 404),
+        ],
+    )
+    def test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods(
+        tmp_path, host, method, path, status
+    ):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            assert (
+>               tls.request(
+                ^^^^^^^^^^^
+                    server, ca, method, path, {"opaque": True}, hostname=host, request_host=host
+                )[0]
+                == status
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:356: AttributeError
+_ test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods[api.anthropic.com-POST-/api/claude_code/metrics?secret=QUERY_SECRET-404] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_metrics_pair_does_not_all4')
+host = 'api.anthropic.com', method = 'POST'
+path = '/api/claude_code/metrics?secret=QUERY_SECRET', status = 404
+
+    @pytest.mark.parametrize(
+        "host,method,path,status",
+        [
+            (fixture.AUTH_HOST, "GET", fixture.METRICS_ENABLED_PATH, 404),
+            (tls.HOST, "GET", fixture.METRICS_ENABLED_PATH + "?secret=QUERY_SECRET", 404),
+            (tls.HOST, "POST", fixture.METRICS_ENABLED_PATH, 404),
+            (fixture.AUTH_HOST, "POST", fixture.METRICS_PATH, 400),
+            (tls.HOST, "POST", fixture.METRICS_PATH + "?secret=QUERY_SECRET", 404),
+            (tls.HOST, "GET", fixture.METRICS_PATH, 404),
+            (tls.HOST, "POST", fixture.METRICS_PATH + "/unknown", 404),
+        ],
+    )
+    def test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods(
+        tmp_path, host, method, path, status
+    ):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            assert (
+>               tls.request(
+                ^^^^^^^^^^^
+                    server, ca, method, path, {"opaque": True}, hostname=host, request_host=host
+                )[0]
+                == status
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:356: AttributeError
+_ test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods[api.anthropic.com-GET-/api/claude_code/metrics-404] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_metrics_pair_does_not_all5')
+host = 'api.anthropic.com', method = 'GET', path = '/api/claude_code/metrics'
+status = 404
+
+    @pytest.mark.parametrize(
+        "host,method,path,status",
+        [
+            (fixture.AUTH_HOST, "GET", fixture.METRICS_ENABLED_PATH, 404),
+            (tls.HOST, "GET", fixture.METRICS_ENABLED_PATH + "?secret=QUERY_SECRET", 404),
+            (tls.HOST, "POST", fixture.METRICS_ENABLED_PATH, 404),
+            (fixture.AUTH_HOST, "POST", fixture.METRICS_PATH, 400),
+            (tls.HOST, "POST", fixture.METRICS_PATH + "?secret=QUERY_SECRET", 404),
+            (tls.HOST, "GET", fixture.METRICS_PATH, 404),
+            (tls.HOST, "POST", fixture.METRICS_PATH + "/unknown", 404),
+        ],
+    )
+    def test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods(
+        tmp_path, host, method, path, status
+    ):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            assert (
+>               tls.request(
+                ^^^^^^^^^^^
+                    server, ca, method, path, {"opaque": True}, hostname=host, request_host=host
+                )[0]
+                == status
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:356: AttributeError
+_ test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods[api.anthropic.com-POST-/api/claude_code/metrics/unknown-404] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_metrics_pair_does_not_all6')
+host = 'api.anthropic.com', method = 'POST'
+path = '/api/claude_code/metrics/unknown', status = 404
+
+    @pytest.mark.parametrize(
+        "host,method,path,status",
+        [
+            (fixture.AUTH_HOST, "GET", fixture.METRICS_ENABLED_PATH, 404),
+            (tls.HOST, "GET", fixture.METRICS_ENABLED_PATH + "?secret=QUERY_SECRET", 404),
+            (tls.HOST, "POST", fixture.METRICS_ENABLED_PATH, 404),
+            (fixture.AUTH_HOST, "POST", fixture.METRICS_PATH, 400),
+            (tls.HOST, "POST", fixture.METRICS_PATH + "?secret=QUERY_SECRET", 404),
+            (tls.HOST, "GET", fixture.METRICS_PATH, 404),
+            (tls.HOST, "POST", fixture.METRICS_PATH + "/unknown", 404),
+        ],
+    )
+    def test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods(
+        tmp_path, host, method, path, status
+    ):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            assert (
+>               tls.request(
+                ^^^^^^^^^^^
+                    server, ca, method, path, {"opaque": True}, hostname=host, request_host=host
+                )[0]
+                == status
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:356: AttributeError
+_ test_three_startup_gets_are_fixed_bounded_and_do_not_retain_queries[/api/claude_cli/bootstrap?model=claude-haiku-4-5-20251001&entrypoint=cli-bootstrap-2-reply0] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_three_startup_gets_are_fi0')
+path = '/api/claude_cli/bootstrap?model=claude-haiku-4-5-20251001&entrypoint=cli'
+kind = 'bootstrap', limit = 2, reply = {'additional_model_options': []}
+
+    @pytest.mark.parametrize(
+        "path,kind,limit,reply",
+        [
+            (
+                fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY,
+                "bootstrap",
+                2,
+                {"additional_model_options": []},
+            ),
+            (fixture.PENGUIN_PATH, "penguin", 7, {"enabled": False, "disabled_reason": "preference"}),
+            (
+                fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY,
+                "registry",
+                1,
+                {"servers": [], "metadata": {}},
+            ),
+        ],
+    )
+    def test_three_startup_gets_are_fixed_bounded_and_do_not_retain_queries(
+        tmp_path, path, kind, limit, reply
+    ):
+        ca, cert, key = tls.certificates(tmp_path)
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            for _ in range(limit):
+>               assert tls.request(server, ca, "GET", path) == (200, reply)
+                       ^^^^^^^^^^^
+E               AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:389: AttributeError
+_ test_three_startup_gets_are_fixed_bounded_and_do_not_retain_queries[/api/claude_code_penguin_mode-penguin-7-reply1] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_three_startup_gets_are_fi1')
+path = '/api/claude_code_penguin_mode', kind = 'penguin', limit = 7
+reply = {'enabled': False, 'disabled_reason': 'preference'}
+
+    @pytest.mark.parametrize(
+        "path,kind,limit,reply",
+        [
+            (
+                fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY,
+                "bootstrap",
+                2,
+                {"additional_model_options": []},
+            ),
+            (fixture.PENGUIN_PATH, "penguin", 7, {"enabled": False, "disabled_reason": "preference"}),
+            (
+                fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY,
+                "registry",
+                1,
+                {"servers": [], "metadata": {}},
+            ),
+        ],
+    )
+    def test_three_startup_gets_are_fixed_bounded_and_do_not_retain_queries(
+        tmp_path, path, kind, limit, reply
+    ):
+        ca, cert, key = tls.certificates(tmp_path)
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            for _ in range(limit):
+>               assert tls.request(server, ca, "GET", path) == (200, reply)
+                       ^^^^^^^^^^^
+E               AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:389: AttributeError
+_ test_three_startup_gets_are_fixed_bounded_and_do_not_retain_queries[path2-registry-1-reply2] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_three_startup_gets_are_fi2')
+path = '/mcp-registry/v0/servers?version=latest&limit=100&visibility=commercial%2Cgsuite%2Centerprise%2Chealth'
+kind = 'registry', limit = 1, reply = {'servers': [], 'metadata': {}}
+
+    @pytest.mark.parametrize(
+        "path,kind,limit,reply",
+        [
+            (
+                fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY,
+                "bootstrap",
+                2,
+                {"additional_model_options": []},
+            ),
+            (fixture.PENGUIN_PATH, "penguin", 7, {"enabled": False, "disabled_reason": "preference"}),
+            (
+                fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY,
+                "registry",
+                1,
+                {"servers": [], "metadata": {}},
+            ),
+        ],
+    )
+    def test_three_startup_gets_are_fixed_bounded_and_do_not_retain_queries(
+        tmp_path, path, kind, limit, reply
+    ):
+        ca, cert, key = tls.certificates(tmp_path)
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            for _ in range(limit):
+>               assert tls.request(server, ca, "GET", path) == (200, reply)
+                       ^^^^^^^^^^^
+E               AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:389: AttributeError
+_ test_bootstrap_entrypoint_is_optional_bounded_metadata_not_a_model_oracle[None] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_bootstrap_entrypoint_is_o0')
+entrypoint = None
+
+    @pytest.mark.parametrize("entrypoint", [None, "ENTRYPOINT_SECRET"])
+    def test_bootstrap_entrypoint_is_optional_bounded_metadata_not_a_model_oracle(tmp_path, entrypoint):
+        query = {"model": WIRE["model"]}
+        if entrypoint is not None:
+            query["entrypoint"] = entrypoint
+        ca, cert, key = tls.certificates(tmp_path)
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+>           assert tls.request(server, ca, "GET", fixture.BOOTSTRAP_PATH + "?" + urlencode(query)) == (
+                   ^^^^^^^^^^^
+                200,
+                {"additional_model_options": []},
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:404: AttributeError
+_ test_bootstrap_entrypoint_is_optional_bounded_metadata_not_a_model_oracle[ENTRYPOINT_SECRET] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_bootstrap_entrypoint_is_o1')
+entrypoint = 'ENTRYPOINT_SECRET'
+
+    @pytest.mark.parametrize("entrypoint", [None, "ENTRYPOINT_SECRET"])
+    def test_bootstrap_entrypoint_is_optional_bounded_metadata_not_a_model_oracle(tmp_path, entrypoint):
+        query = {"model": WIRE["model"]}
+        if entrypoint is not None:
+            query["entrypoint"] = entrypoint
+        ca, cert, key = tls.certificates(tmp_path)
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+>           assert tls.request(server, ca, "GET", fixture.BOOTSTRAP_PATH + "?" + urlencode(query)) == (
+                   ^^^^^^^^^^^
+                200,
+                {"additional_model_options": []},
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:404: AttributeError
+_ test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values[/api/claude_cli/bootstrap] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_unknown_or_duplicate_star0')
+path = '/api/claude_cli/bootstrap'
+
+    @pytest.mark.parametrize(
+        "path",
+        [
+            fixture.BOOTSTRAP_PATH,
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&auth=QUERY_SECRET",
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&entrypoint=duplicate",
+            fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": "different-model"}),
+            fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": WIRE["model"], "entrypoint": "x" * 129}),
+            fixture.REGISTRY_PATH,
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&cursor=QUERY_SECRET",
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY.replace("limit=100", "limit=99"),
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&limit=100",
+        ],
+    )
+    def test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values(tmp_path, path):
+        ca, cert, key = tls.certificates(tmp_path)
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+>           assert tls.request(server, ca, "GET", path)[0] == 400
+                   ^^^^^^^^^^^
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:429: AttributeError
+_ test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values[/api/claude_cli/bootstrap?model=claude-haiku-4-5-20251001&entrypoint=cli&auth=QUERY_SECRET] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_unknown_or_duplicate_star1')
+path = '/api/claude_cli/bootstrap?model=claude-haiku-4-5-20251001&entrypoint=cli&auth=QUERY_SECRET'
+
+    @pytest.mark.parametrize(
+        "path",
+        [
+            fixture.BOOTSTRAP_PATH,
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&auth=QUERY_SECRET",
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&entrypoint=duplicate",
+            fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": "different-model"}),
+            fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": WIRE["model"], "entrypoint": "x" * 129}),
+            fixture.REGISTRY_PATH,
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&cursor=QUERY_SECRET",
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY.replace("limit=100", "limit=99"),
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&limit=100",
+        ],
+    )
+    def test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values(tmp_path, path):
+        ca, cert, key = tls.certificates(tmp_path)
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+>           assert tls.request(server, ca, "GET", path)[0] == 400
+                   ^^^^^^^^^^^
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:429: AttributeError
+_ test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values[/api/claude_cli/bootstrap?model=claude-haiku-4-5-20251001&entrypoint=cli&entrypoint=duplicate] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_unknown_or_duplicate_star2')
+path = '/api/claude_cli/bootstrap?model=claude-haiku-4-5-20251001&entrypoint=cli&entrypoint=duplicate'
+
+    @pytest.mark.parametrize(
+        "path",
+        [
+            fixture.BOOTSTRAP_PATH,
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&auth=QUERY_SECRET",
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&entrypoint=duplicate",
+            fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": "different-model"}),
+            fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": WIRE["model"], "entrypoint": "x" * 129}),
+            fixture.REGISTRY_PATH,
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&cursor=QUERY_SECRET",
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY.replace("limit=100", "limit=99"),
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&limit=100",
+        ],
+    )
+    def test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values(tmp_path, path):
+        ca, cert, key = tls.certificates(tmp_path)
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+>           assert tls.request(server, ca, "GET", path)[0] == 400
+                   ^^^^^^^^^^^
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:429: AttributeError
+_ test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values[/api/claude_cli/bootstrap?model=different-model] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_unknown_or_duplicate_star3')
+path = '/api/claude_cli/bootstrap?model=different-model'
+
+    @pytest.mark.parametrize(
+        "path",
+        [
+            fixture.BOOTSTRAP_PATH,
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&auth=QUERY_SECRET",
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&entrypoint=duplicate",
+            fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": "different-model"}),
+            fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": WIRE["model"], "entrypoint": "x" * 129}),
+            fixture.REGISTRY_PATH,
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&cursor=QUERY_SECRET",
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY.replace("limit=100", "limit=99"),
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&limit=100",
+        ],
+    )
+    def test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values(tmp_path, path):
+        ca, cert, key = tls.certificates(tmp_path)
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+>           assert tls.request(server, ca, "GET", path)[0] == 400
+                   ^^^^^^^^^^^
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:429: AttributeError
+_ test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values[path4] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_unknown_or_duplicate_star4')
+path = '/api/claude_cli/bootstrap?model=claude-haiku-4-5-20251001&entrypoint=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+
+    @pytest.mark.parametrize(
+        "path",
+        [
+            fixture.BOOTSTRAP_PATH,
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&auth=QUERY_SECRET",
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&entrypoint=duplicate",
+            fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": "different-model"}),
+            fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": WIRE["model"], "entrypoint": "x" * 129}),
+            fixture.REGISTRY_PATH,
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&cursor=QUERY_SECRET",
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY.replace("limit=100", "limit=99"),
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&limit=100",
+        ],
+    )
+    def test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values(tmp_path, path):
+        ca, cert, key = tls.certificates(tmp_path)
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+>           assert tls.request(server, ca, "GET", path)[0] == 400
+                   ^^^^^^^^^^^
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:429: AttributeError
+_ test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values[/mcp-registry/v0/servers] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_unknown_or_duplicate_star5')
+path = '/mcp-registry/v0/servers'
+
+    @pytest.mark.parametrize(
+        "path",
+        [
+            fixture.BOOTSTRAP_PATH,
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&auth=QUERY_SECRET",
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&entrypoint=duplicate",
+            fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": "different-model"}),
+            fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": WIRE["model"], "entrypoint": "x" * 129}),
+            fixture.REGISTRY_PATH,
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&cursor=QUERY_SECRET",
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY.replace("limit=100", "limit=99"),
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&limit=100",
+        ],
+    )
+    def test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values(tmp_path, path):
+        ca, cert, key = tls.certificates(tmp_path)
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+>           assert tls.request(server, ca, "GET", path)[0] == 400
+                   ^^^^^^^^^^^
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:429: AttributeError
+_ test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values[path6] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_unknown_or_duplicate_star6')
+path = '/mcp-registry/v0/servers?version=latest&limit=100&visibility=commercial%2Cgsuite%2Centerprise%2Chealth&cursor=QUERY_SECRET'
+
+    @pytest.mark.parametrize(
+        "path",
+        [
+            fixture.BOOTSTRAP_PATH,
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&auth=QUERY_SECRET",
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&entrypoint=duplicate",
+            fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": "different-model"}),
+            fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": WIRE["model"], "entrypoint": "x" * 129}),
+            fixture.REGISTRY_PATH,
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&cursor=QUERY_SECRET",
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY.replace("limit=100", "limit=99"),
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&limit=100",
+        ],
+    )
+    def test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values(tmp_path, path):
+        ca, cert, key = tls.certificates(tmp_path)
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+>           assert tls.request(server, ca, "GET", path)[0] == 400
+                   ^^^^^^^^^^^
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:429: AttributeError
+_ test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values[path7] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_unknown_or_duplicate_star7')
+path = '/mcp-registry/v0/servers?version=latest&limit=99&visibility=commercial%2Cgsuite%2Centerprise%2Chealth'
+
+    @pytest.mark.parametrize(
+        "path",
+        [
+            fixture.BOOTSTRAP_PATH,
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&auth=QUERY_SECRET",
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&entrypoint=duplicate",
+            fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": "different-model"}),
+            fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": WIRE["model"], "entrypoint": "x" * 129}),
+            fixture.REGISTRY_PATH,
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&cursor=QUERY_SECRET",
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY.replace("limit=100", "limit=99"),
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&limit=100",
+        ],
+    )
+    def test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values(tmp_path, path):
+        ca, cert, key = tls.certificates(tmp_path)
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+>           assert tls.request(server, ca, "GET", path)[0] == 400
+                   ^^^^^^^^^^^
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:429: AttributeError
+_ test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values[path8] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_unknown_or_duplicate_star8')
+path = '/mcp-registry/v0/servers?version=latest&limit=100&visibility=commercial%2Cgsuite%2Centerprise%2Chealth&limit=100'
+
+    @pytest.mark.parametrize(
+        "path",
+        [
+            fixture.BOOTSTRAP_PATH,
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&auth=QUERY_SECRET",
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&entrypoint=duplicate",
+            fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": "different-model"}),
+            fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": WIRE["model"], "entrypoint": "x" * 129}),
+            fixture.REGISTRY_PATH,
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&cursor=QUERY_SECRET",
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY.replace("limit=100", "limit=99"),
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&limit=100",
+        ],
+    )
+    def test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values(tmp_path, path):
+        ca, cert, key = tls.certificates(tmp_path)
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+>           assert tls.request(server, ca, "GET", path)[0] == 400
+                   ^^^^^^^^^^^
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:429: AttributeError
+_ test_startup_gets_reject_other_host_and_method[/api/claude_cli/bootstrap?model=claude-haiku-4-5-20251001&entrypoint=cli] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_startup_gets_reject_other0')
+path = '/api/claude_cli/bootstrap?model=claude-haiku-4-5-20251001&entrypoint=cli'
+
+    @pytest.mark.parametrize(
+        "path",
+        [
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY,
+            fixture.PENGUIN_PATH,
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY,
+        ],
+    )
+    def test_startup_gets_reject_other_host_and_method(tmp_path, path):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            assert (
+>               tls.request(
+                ^^^^^^^^^^^
+                    server, ca, "GET", path, hostname=fixture.AUTH_HOST, request_host=fixture.AUTH_HOST
+                )[0]
+                == 404
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:446: AttributeError
+_ test_startup_gets_reject_other_host_and_method[/api/claude_code_penguin_mode] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_startup_gets_reject_other1')
+path = '/api/claude_code_penguin_mode'
+
+    @pytest.mark.parametrize(
+        "path",
+        [
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY,
+            fixture.PENGUIN_PATH,
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY,
+        ],
+    )
+    def test_startup_gets_reject_other_host_and_method(tmp_path, path):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            assert (
+>               tls.request(
+                ^^^^^^^^^^^
+                    server, ca, "GET", path, hostname=fixture.AUTH_HOST, request_host=fixture.AUTH_HOST
+                )[0]
+                == 404
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:446: AttributeError
+____________ test_startup_gets_reject_other_host_and_method[path2] _____________
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_startup_gets_reject_other2')
+path = '/mcp-registry/v0/servers?version=latest&limit=100&visibility=commercial%2Cgsuite%2Centerprise%2Chealth'
+
+    @pytest.mark.parametrize(
+        "path",
+        [
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY,
+            fixture.PENGUIN_PATH,
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY,
+        ],
+    )
+    def test_startup_gets_reject_other_host_and_method(tmp_path, path):
+        ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            assert (
+>               tls.request(
+                ^^^^^^^^^^^
+                    server, ca, "GET", path, hostname=fixture.AUTH_HOST, request_host=fixture.AUTH_HOST
+                )[0]
+                == 404
+            )
+E           AttributeError: module 'tests.native.claude.channel_tls' has no attribute 'request'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:446: AttributeError
+______ test_output_renderer_query_replies_cannot_echo_into_current_frame _______
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_output_renderer_query_rep0')
+
+    def test_output_renderer_query_replies_cannot_echo_into_current_frame(tmp_path):
+        tmux = shutil.which("tmux")
+        assert tmux
+        home = tmp_path / "home"
+>       home.mkdir()
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:565: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_output_renderer_query_rep0/home')
+mode = 511, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileExistsError: [Errno 17] File exists: '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_output_renderer_query_rep0/home'
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/pathlib/_local.py:722: FileExistsError
+__________ test_current_plain_pty_is_separate_from_cat_only_renderer ___________
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_current_plain_pty_is_sepa0')
+
+    def test_current_plain_pty_is_separate_from_cat_only_renderer(tmp_path):
+        tmux = shutil.which("tmux")
+        assert tmux, "existing tmux test renderer required; do not install automatically"
+        home = tmp_path / "home"
+>       home.mkdir()
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:591: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_current_plain_pty_is_sepa0/home')
+mode = 511, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileExistsError: [Errno 17] File exists: '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2524/test_current_plain_pty_is_sepa0/home'
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/pathlib/_local.py:722: FileExistsError
+=========================== short test summary info ============================
+FAILED tests/unit/test_claude_channel_native_suite.py::test_verified_tls_bootstrap_fixed_reply_and_duplicate_refusal
+FAILED tests/unit/test_claude_channel_native_suite.py::test_unsupported_http_protocol_cannot_bypass_channel_request_budget
+FAILED tests/unit/test_claude_channel_native_suite.py::test_normal_health_exact_host_path_tls_and_one_request_budget[api.anthropic.com-/api/hello]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_normal_health_exact_host_path_tls_and_one_request_budget[platform.claude.com-/v1/oauth/hello]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_cross_host_health_route_is_refused[api.anthropic.com-/v1/oauth/hello]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_cross_host_health_route_is_refused[platform.claude.com-/api/hello]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_cross_host_health_route_is_refused[other.invalid-/api/hello]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_health_tls_hostname_verification_is_not_disabled
+FAILED tests/unit/test_claude_channel_native_suite.py::test_rejection_method_path_capture_is_bounded_and_omits_secrets
+FAILED tests/unit/test_claude_channel_native_suite.py::test_known_event_ack_is_fixed_bounded_and_does_not_retain_body
+FAILED tests/unit/test_claude_channel_native_suite.py::test_event_ack_rejects_wrong_host_query_or_method[platform.claude.com-POST-/api/event_logging/v2/batch-400]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_event_ack_rejects_wrong_host_query_or_method[api.anthropic.com-POST-/api/event_logging/v2/batch?secret=QUERY_SECRET-404]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_event_ack_rejects_wrong_host_query_or_method[api.anthropic.com-GET-/api/event_logging/v2/batch-404]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_normal_settings_absence_is_expected_404_with_one_request_budget
+FAILED tests/unit/test_claude_channel_native_suite.py::test_settings_absence_does_not_allow_wrong_host_query_path_or_method[platform.claude.com-GET-/api/claude_code/settings]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_settings_absence_does_not_allow_wrong_host_query_path_or_method[api.anthropic.com-GET-/api/claude_code/settings?secret=QUERY_SECRET]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_settings_absence_does_not_allow_wrong_host_query_path_or_method[api.anthropic.com-GET-/api/claude_code/settings/unknown]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_settings_absence_does_not_allow_wrong_host_query_path_or_method[api.anthropic.com-POST-/api/claude_code/settings]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_metrics_pair_is_optional_and_bounded_without_suppressing_exports
+FAILED tests/unit/test_claude_channel_native_suite.py::test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods[platform.claude.com-GET-/api/claude_code/organizations/metrics_enabled-404]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods[api.anthropic.com-GET-/api/claude_code/organizations/metrics_enabled?secret=QUERY_SECRET-404]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods[api.anthropic.com-POST-/api/claude_code/organizations/metrics_enabled-404]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods[platform.claude.com-POST-/api/claude_code/metrics-400]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods[api.anthropic.com-POST-/api/claude_code/metrics?secret=QUERY_SECRET-404]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods[api.anthropic.com-GET-/api/claude_code/metrics-404]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods[api.anthropic.com-POST-/api/claude_code/metrics/unknown-404]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_three_startup_gets_are_fixed_bounded_and_do_not_retain_queries[/api/claude_cli/bootstrap?model=claude-haiku-4-5-20251001&entrypoint=cli-bootstrap-2-reply0]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_three_startup_gets_are_fixed_bounded_and_do_not_retain_queries[/api/claude_code_penguin_mode-penguin-7-reply1]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_three_startup_gets_are_fixed_bounded_and_do_not_retain_queries[path2-registry-1-reply2]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_bootstrap_entrypoint_is_optional_bounded_metadata_not_a_model_oracle[None]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_bootstrap_entrypoint_is_optional_bounded_metadata_not_a_model_oracle[ENTRYPOINT_SECRET]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values[/api/claude_cli/bootstrap]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values[/api/claude_cli/bootstrap?model=claude-haiku-4-5-20251001&entrypoint=cli&auth=QUERY_SECRET]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values[/api/claude_cli/bootstrap?model=claude-haiku-4-5-20251001&entrypoint=cli&entrypoint=duplicate]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values[/api/claude_cli/bootstrap?model=different-model]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values[path4]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values[/mcp-registry/v0/servers]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values[path6]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values[path7]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values[path8]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_startup_gets_reject_other_host_and_method[/api/claude_cli/bootstrap?model=claude-haiku-4-5-20251001&entrypoint=cli]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_startup_gets_reject_other_host_and_method[/api/claude_code_penguin_mode]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_startup_gets_reject_other_host_and_method[path2]
+FAILED tests/unit/test_claude_channel_native_suite.py::test_output_renderer_query_replies_cannot_echo_into_current_frame
+FAILED tests/unit/test_claude_channel_native_suite.py::test_current_plain_pty_is_separate_from_cat_only_renderer
+45 failed, 49 passed in 8.54s

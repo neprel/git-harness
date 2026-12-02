@@ -1,0 +1,145 @@
+{
+  "artifact_sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+  "native_executions": 0,
+  "descriptors": [
+    {
+      "name": "Step",
+      "offset": "0x6c6cdd1",
+      "size": 11640,
+      "sha256": "7b5326c625ea2d46db7f9506bbbdc8208d050fa0a7a36a46e5c5bafb98876886",
+      "fields": [
+        {
+          "name": "system_message",
+          "number": 114,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.CortexStepSystemMessage",
+          "oneof_index": 0
+        }
+      ]
+    },
+    {
+      "name": "CortexStepType",
+      "offset": "0x712f7ec",
+      "size": 4803,
+      "sha256": "288683ed73f1e37e14d79edd5b6468fb5b3d378e9c3ef14eb54eed8f9774b080",
+      "fields": [
+        {
+          "name": "CORTEX_STEP_TYPE_SYSTEM_MESSAGE",
+          "number": 101
+        }
+      ]
+    },
+    {
+      "name": "CortexStepSystemMessage",
+      "offset": "0x712bc18",
+      "size": 445,
+      "sha256": "e59bb16832ae7483df9719d953dbde06ba87bc3c12b6d0314d08bab6037fcd58",
+      "fields": [
+        {
+          "name": "message",
+          "number": 1,
+          "type": 9
+        },
+        {
+          "name": "render_info",
+          "number": 2,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.StepRenderInfo"
+        },
+        {
+          "name": "event_type",
+          "number": 3,
+          "type": 9
+        },
+        {
+          "name": "agent_message",
+          "number": 4,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.AgentMessage"
+        },
+        {
+          "name": "metadata",
+          "number": 5,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.CortexStepSystemMessage.MetadataEntry"
+        },
+        {
+          "name": "media",
+          "number": 6,
+          "type": 11,
+          "type_name": ".exa.codeium_common_pb.Media"
+        }
+      ]
+    },
+    {
+      "name": "AgentMessage",
+      "offset": "0x712ca94",
+      "size": 664,
+      "sha256": "f4567af3de8e6d0662ea1030e85b5009a303c15e8ff9a7fe8db5f52721249fb7",
+      "fields": [
+        {
+          "name": "id",
+          "number": 1,
+          "type": 9
+        },
+        {
+          "name": "recipient",
+          "number": 2,
+          "type": 9
+        },
+        {
+          "name": "sender",
+          "number": 3,
+          "type": 9
+        },
+        {
+          "name": "priority",
+          "number": 5,
+          "type": 14,
+          "type_name": ".exa.cortex_pb.MessagePriority"
+        },
+        {
+          "name": "timestamp",
+          "number": 6,
+          "type": 11,
+          "type_name": ".google.protobuf.Timestamp"
+        },
+        {
+          "name": "render_details",
+          "number": 10,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.MessageRenderDetails"
+        },
+        {
+          "name": "hide_from_user",
+          "number": 11,
+          "type": 8
+        },
+        {
+          "name": "content",
+          "number": 4,
+          "type": 9,
+          "oneof_index": 0
+        },
+        {
+          "name": "step_payload",
+          "number": 9,
+          "type": 12,
+          "oneof_index": 0
+        },
+        {
+          "name": "source_metadata",
+          "number": 12,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.SourceMetadata"
+        },
+        {
+          "name": "delivery_strategy",
+          "number": 13,
+          "type": 14,
+          "type_name": ".exa.cortex_pb.MessageDeliveryStrategy"
+        }
+      ]
+    }
+  ]
+}

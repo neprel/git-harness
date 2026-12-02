@@ -1,0 +1,52 @@
+{
+  "native_client_invocations": 0,
+  "image": "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+  "copied": {
+    "uid": 0,
+    "files": [
+      {
+        "name": "fixture-tls-copied",
+        "uid": 501,
+        "gid": 20,
+        "mode": "0o700"
+      },
+      {
+        "name": "server.pem",
+        "error": "PermissionError(13, 'Permission denied')"
+      },
+      {
+        "name": "server.key",
+        "error": "PermissionError(13, 'Permission denied')"
+      }
+    ],
+    "result": "failed",
+    "error": "PermissionError(13, 'Permission denied')",
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 14, in <module>\nPermissionError: [Errno 13] Permission denied\n"
+  },
+  "extracted": {
+    "uid": 0,
+    "files": [
+      {
+        "name": "fixture-tls",
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o700"
+      },
+      {
+        "name": "server.pem",
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o644"
+      },
+      {
+        "name": "server.key",
+        "uid": 0,
+        "gid": 0,
+        "mode": "0o600"
+      }
+    ],
+    "result": "loaded"
+  },
+  "result": "reproduced-and-private-extraction-verified",
+  "container_removed": true
+}

@@ -1,0 +1,38 @@
+{
+  "forced_tui": false,
+  "preview_no_target_mutation": true,
+  "launcher_pid": 66,
+  "native_pid": 69,
+  "service": {
+    "pid": 76,
+    "url": "http://127.0.0.1:49374",
+    "version": "2.0.23"
+  },
+  "backend_initial_password_present": false,
+  "native_service_password_present": true,
+  "exact_file_handoff_and_native_parent_verified": true,
+  "public_check_exit": 0,
+  "public_check": {
+    "agent_id": "kindhearted-gazelle-yqzp",
+    "available": true,
+    "harness": "opencode",
+    "history": {
+      "status": "disabled"
+    },
+    "session_id": "ses_dde106834ffeMiBBqs6jAg3SG5",
+    "status": "idle",
+    "target": "/tmp/task013/work/one.json",
+    "timers": [],
+    "transports": [
+      {
+        "available": true,
+        "name": "native"
+      }
+    ],
+    "watchers": []
+  },
+  "run_exit": 0,
+  "backend_alive_after_view": true,
+  "result": "passed",
+  "native_service_stop_exit": 0
+}

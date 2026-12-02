@@ -1,0 +1,8 @@
+Resolved 16 packages in 3ms
+   Building git-harness @ file:///Users/neprel/W/Dev/N/git-harness/works
+      Built git-harness @ file:///Users/neprel/W/Dev/N/git-harness/works
+Prepared 1 package in 225ms
+Uninstalled 1 package in 1ms
+Installed 1 package in 1ms
+ - git-harness==0.1.0 (from file:///Users/neprel/W/Dev/N/git-harness/works)
+ + git-harness==1.0.0 (from file:///Users/neprel/W/Dev/N/git-harness/works)

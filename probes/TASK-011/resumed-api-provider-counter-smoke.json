@@ -1,0 +1,17 @@
+{
+  "result": "passed",
+  "capsule_sha256": "0fff759956c0f9e3e565493ba04451de497e031de70d53561a07e77552750e41",
+  "scope": "actual local HTTP fixture Responses counter, no native client",
+  "observations": [
+    {
+      "stream": false,
+      "counter": 1,
+      "actual_requests": 1
+    },
+    {
+      "stream": true,
+      "counter": 2,
+      "actual_requests": 2
+    }
+  ]
+}

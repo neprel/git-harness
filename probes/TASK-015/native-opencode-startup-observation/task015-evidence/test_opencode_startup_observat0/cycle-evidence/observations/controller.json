@@ -1,0 +1,100 @@
+{
+  "scope": "one OpenCode startup observation; zero Main; no cycle",
+  "phases": [],
+  "opencode_startup_view": [
+    "   Imported session              +",
+    "",
+    "  \u2503",
+    "  \u2503  TASK015_USER_C0_\u4e16\u754c",
+    "  \u2503  repeated \u03bb\ud83d\ude42",
+    "  \u2503",
+    "",
+    "     TASK015_ASSISTANT_C0_\u4e16\u754c",
+    "",
+    "     Build \u00b7 unknown/unknown",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "  \u2503",
+    "  \u2503",
+    "  \u2503",
+    "  \u2503  Build \u00b7 test fixture",
+    "  \u2579\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580",
+    "  /tmp/gh-cycle-2akipdai/native/work/agents/devel \u2819 Finishing startup\u2026               shift+tab agents  ctrl+p commands",
+    ""
+  ],
+  "last_frame": {
+    "harness": "opencode",
+    "sha256": "6f180ebc0c62448d3e6a804b57b7ef99e89d9ddd5527ce6c9484abe669dd34aa",
+    "consent_actions": [],
+    "known_labels": []
+  },
+  "last_current_error": "GitHarnessError",
+  "last_current_code": "invalid_registration",
+  "last_probe": {
+    "harness": "opencode",
+    "available": true,
+    "activity": "idle"
+  },
+  "opencode_observations": [
+    {
+      "case": "TASK015-startup",
+      "pid": 221,
+      "directory": "/tmp/gh-cycle-2akipdai/native/work/agents/developer/1"
+    },
+    {
+      "case": "TASK015-startup",
+      "route": {
+        "type": "session",
+        "sessionID": "ses_c298dd0de3ae4663af4df545acedc438"
+      },
+      "info": {
+        "id": "ses_c298dd0de3ae4663af4df545acedc438"
+      }
+    }
+  ],
+  "opencode_registered": true,
+  "result": "observed",
+  "forced_cleanup": true,
+  "observation_service_stop": 0,
+  "main": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "aux": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "provider_facts": [],
+  "provider_rejections": [],
+  "model_discovery": 0,
+  "provider_json_facts": []
+}

@@ -1,0 +1,20 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/task018-review-failed-cases-becb34ff/works
+      Built git-harness @ file:///private/tmp/task018-review-failed-cases-becb34ff/works
+Installed 15 packages in 36ms
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/task018-review-failed-cases-becb34ff/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 188 items
+
+tests/unit/test_claude_channel_native_suite.py ......................... [ 13%]
+...................................................................      [ 48%]
+tests/unit/test_antigravity_acceptance_protocol.py ..................... [ 60%]
+...................                                                      [ 70%]
+tests/unit/test_cycle_controller.py ..........................           [ 84%]
+tests/unit/test_native_isolation.py ..............................       [100%]
+
+============================= 188 passed in 12.51s =============================

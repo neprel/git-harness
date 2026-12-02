@@ -1,0 +1,44 @@
+{
+  "source_revision": "c8f219aaf10ca2af470ce896b798914dcbcf145e",
+  "wheel_sha256": "e979dc694c205c6a075ca90ed2ce28dc57d9da79a28619e7aa9ca4deb9820810",
+  "sdist_sha256": "b85cb1ead33e98ea658d069fc24e7ec61c0ab2040d0ab3ef7bb42c71114a101d",
+  "runtime_files_exact_source_wheel_sdist": 82,
+  "focused_tests": 48,
+  "mac_tests": 2415,
+  "linux_tests": 2415,
+  "native_deselected_each": 8,
+  "native_client_invocations": 0,
+  "distribution_checks": 29,
+  "public_clean_wheel_checks_mac": 8,
+  "mac_actual_branch_coverage": 85.55276381909547,
+  "linux_actual_branch_coverage": 85.7035175879397,
+  "package_checks": [
+    {
+      "check": "lint",
+      "exit": 0
+    },
+    {
+      "check": "format",
+      "exit": 0
+    },
+    {
+      "check": "workflows",
+      "exit": 0
+    },
+    {
+      "check": "build",
+      "exit": 0
+    },
+    {
+      "check": "distribution",
+      "exit": 0
+    },
+    {
+      "check": "public-installed",
+      "exit": 0
+    }
+  ],
+  "public_clean_wheel_checks_linux": 8,
+  "linux_installed_origin_bytes": 82,
+  "linux_installed_container_removed": true
+}

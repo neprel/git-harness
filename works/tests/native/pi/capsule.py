@@ -1,0 +1,272 @@
+"""Current-package port of accepted Pi oracles; no historical product or pass fixture."""
+
+import hashlib
+import json
+import platform
+import re
+import shutil
+import subprocess
+import sys
+import time
+import traceback
+from pathlib import Path
+
+import git_harness
+from git_harness.harnesses import HARNESSES
+from git_harness.harnesses.base import ConfigureRequest
+from git_harness.harnesses.pi import native
+from git_harness.invocation import installed_invocation
+from tests.support.native_isolation import (
+    enable_loopback,
+    record_failure,
+    run_audited_client,
+    verify_isolation,
+)
+from tests.support.offline_provider import Handler, Step, offline_provider
+from tests.support.workspace import Workspace
+
+SUPPORT = Path(__file__).resolve().parent
+ROOT = SUPPORT.parents[2]
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def conversation(body):
+    assert isinstance(body, dict) and body.get("model") == "test" and body.get("stream") is True
+    assert isinstance(body.get("messages"), list)
+    result = []
+    for message in body["messages"]:
+        assert isinstance(message, dict)
+        role = message.get("role")
+        if role == "system":
+            continue
+        assert role in {"user", "assistant"}
+        content = message.get("content")
+        if isinstance(content, list):
+            assert content and all(
+                isinstance(part, dict)
+                and part.get("type") == "text"
+                and isinstance(part.get("text"), str)
+                for part in content
+            )
+            content = "".join(part["text"] for part in content)
+        assert isinstance(content, str)
+        result.append((role, content))
+    return result
+
+
+def verify_main(body, sequence):
+    expected = [
+        ("user", "TASK014_INSTALLED_SEED 世界\nsecond line"),
+        ("assistant", "TASK014_INSTALLED_REPLY_1"),
+        ("user", "/gh-literal TASK014_INSTALLED_FOLLOWUP"),
+        ("assistant", "TASK014_INSTALLED_REPLY_2"),
+        ("user", "TASK014_RESTORED_NEW_TURN"),
+    ]
+    assert sequence in {1, 2, 3}
+    assert conversation(body) == expected[: 2 * sequence - 1], (
+        "unexpected ordered MAIN conversation"
+    )
+
+
+def current_runtime():
+    package = Path(git_harness.__file__).resolve()
+    files = {
+        str(p.relative_to(package.parent)): digest(p)
+        for p in sorted(package.parent.rglob("*"))
+        if p.suffix in {".py", ".ts"}
+    }
+    assert len(files) == 111
+    return {"package": str(package), "files": files}
+
+
+def exercise(request, monkeypatch, out, workspace_root):
+    assert (
+        sys.platform == "linux"
+        and platform.machine() == "aarch64"
+        and Path("/.dockerenv").is_file()
+    ), "Pi native acceptance requires private Linux ARM Docker before client lookup"
+    out.mkdir()
+    report = {"scope": "current runtime; two sequential TUIs/3fixedMAIN/zeroAUX/one3600timer"}
+    workspace = provider = None
+    try:
+        enable_loopback()
+        report["isolation"] = verify_isolation()
+        manifest_path = request.config.getoption("--native-manifest")
+        assert request.config.getoption("--native-client") == "pi" and manifest_path
+        manifest = json.loads(manifest_path.read_text())
+        assert manifest["schema_version"] == 1
+        record = manifest["clients"]["pi"]
+        assert digest(ROOT / "tests/native/locks/pi.json") == record["lock_sha256"]
+        node = Path(manifest["node"]["directory"]) / "bin/node"
+        entry = Path(record["executable"]).resolve()
+        assert manifest["node"]["version"] == "22.19.0"
+        assert record["version"] == "0.80.6" and record["architecture"] == "aarch64"
+        native.client_files(node, entry)
+        addon = record["optional_arm_addon"]
+        assert digest(Path(addon["path"])) == addon["sha256"] and addon["elf_machine"] == 183
+        workspace = Workspace(workspace_root)
+        env = workspace.environment
+        (workspace.bin / "pi").symlink_to(entry)
+        env.update(
+            PATH=f"{workspace.bin}:{node.parent}:/usr/local/bin:/usr/bin:/bin",
+            PI_OFFLINE="1",
+            PI_SKIP_VERSION_CHECK="1",
+            TERM="xterm-256color",
+            GIT_HARNESS_DIR="selected",
+            GIT_HARNESS_FILE="agent.json",
+        )
+        profile = Path(env["PI_CODING_AGENT_DIR"])
+        settings = profile / "settings.json"
+        settings.write_text(
+            json.dumps(
+                {
+                    "defaultProvider": "fixture",
+                    "defaultModel": "test",
+                    "unrelatedFixtureSetting": "preserved",
+                }
+            )
+        )
+        configure = ConfigureRequest(workspace.work, workspace.work, env, installed_invocation())
+        from dataclasses import replace
+
+        HARNESSES["pi"].configure(replace(configure, dry_run=True))
+        assert not (workspace.work / ".pi").exists()
+        HARNESSES["pi"].configure(configure)
+        extension = workspace.work / ".pi/extensions/git-harness.ts"
+        before = extension.read_bytes(), extension.stat().st_mtime_ns
+        HARNESSES["pi"].configure(configure)
+        assert before == (extension.read_bytes(), extension.stat().st_mtime_ns)
+        assert json.loads(settings.read_text())["unrelatedFixtureSetting"] == "preserved"
+        report["extension_sha256"] = digest(extension)
+        report["invocation"] = installed_invocation()
+
+        runtime = current_runtime()
+        runtime_file = out / "runtime.json"
+        runtime_file.write_text(json.dumps(runtime["files"], indent=2))
+        env.update(
+            GIT_HARNESS_PI_PACKAGE=runtime["package"],
+            GIT_HARNESS_PI_RUNTIME=str(runtime_file),
+            GIT_HARNESS_PI_EVIDENCE=str(out),
+        )
+        report["current_runtime"] = runtime
+        original_chat = Handler._chat
+
+        def fixed_chat(handler, request, step, sequence):
+            try:
+                assert handler.path == "/v1/chat/completions"
+                verify_main(request, sequence)
+            except (AssertionError, KeyError, TypeError) as error:
+                handler.reject(400, "unexpected_MAIN_or_AUX")
+                report["request_oracle_error"] = repr(error)
+                return
+            # Test provider transport gate only: no native extension instrumentation.
+            (out / "provider-count").write_text(str(sequence))
+            if sequence == 1:
+                (out / "provider-held").write_text("first fixed MAIN request held")
+                until = time.monotonic() + 15
+                while not (out / "release-main-1").exists() and time.monotonic() < until:
+                    time.sleep(0.02)
+                assert (out / "release-main-1").exists(), "fixed provider release deadline"
+            return original_chat(handler, request, step, sequence)
+
+        monkeypatch.setattr(Handler, "_chat", fixed_chat)
+        with offline_provider(
+            steps=tuple(Step(text=f"TASK014_INSTALLED_REPLY_{i}") for i in (1, 2, 3)),
+            max_requests=3,
+        ) as provider:
+            model = {
+                "providers": {
+                    "fixture": {
+                        "baseUrl": provider.url + "/v1",
+                        "api": "openai-completions",
+                        "apiKey": "local-dummy",
+                        "models": [
+                            {
+                                "id": "test",
+                                "name": "Synthetic fixed provider",
+                                "reasoning": False,
+                                "input": ["text", "image"],
+                                "contextWindow": 64000,
+                                "maxTokens": 4096,
+                                "cost": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0},
+                            }
+                        ],
+                    }
+                }
+            }
+            (profile / "models.json").write_text(json.dumps(model))
+            try:
+                result = run_audited_client(
+                    [sys.executable, "-I", str(SUPPORT / "controller.py"), str(node), str(entry)],
+                    environment=env,
+                    cwd=workspace.work,
+                    trace=out / "installed-core.trace",
+                    strace="/usr/bin/strace",
+                    timeout=150,
+                )
+                (out / "controller.stdout").write_bytes(result.stdout)
+                (out / "controller.stderr").write_bytes(result.stderr)
+                controller = json.loads((out / "controller.json").read_text())
+                report["controller"] = controller
+                assert result.returncode == 0
+                assert controller["result"] == "passed" and not controller["forced_kill"]
+                assert len(controller["views"]) == 2 and all(
+                    v["normal_exit"] for v in controller["views"]
+                )
+                assert len(provider.requests) == 3
+                assert all(path == "/v1/chat/completions" for path, _ in provider.requests)
+                for sequence, (_, body) in enumerate(provider.requests, 1):
+                    verify_main(body, sequence)
+                provider.assert_clean()
+                trace = (out / "installed-core.trace").read_text()
+                assert "127.0.0.1" in trace and f"htons({provider.server_port})" in trace
+                ports = re.findall(r"sin6?_port=htons\((\d+)\)", trace)
+                assert ports and set(ports) == {str(provider.server_port)}
+                native.client_files(node, entry)
+                report.update(
+                    result="passed",
+                    provider_port=provider.server_port,
+                    provider_requests=len(provider.requests),
+                    auxiliary_requests=0,
+                )
+            finally:
+                (out / "provider-requests.json").write_text(
+                    json.dumps(provider.requests, ensure_ascii=False, indent=2)
+                )
+                (out / "provider-rejections.json").write_text(
+                    json.dumps(provider.rejections, indent=2)
+                )
+    except Exception as error:
+        report.update(
+            result="failed",
+            error=repr(error),
+            error_type=type(error).__name__,
+            error_line=traceback.extract_tb(error.__traceback__)[-1].lineno,
+            error_file=Path(traceback.extract_tb(error.__traceback__)[-1].filename).name,
+        )
+        if isinstance(error, subprocess.TimeoutExpired):
+            for name, value in (("stdout", error.stdout), ("stderr", error.stderr)):
+                if isinstance(value, str):
+                    value = value.encode()
+                (out / ("timeout." + name)).write_bytes(value or b"")
+        raise
+    finally:
+        try:
+            if provider is not None:
+                (out / "provider-requests.json").write_text(
+                    json.dumps(provider.requests, ensure_ascii=False, indent=2)
+                )
+                (out / "provider-rejections.json").write_text(json.dumps(provider.rejections))
+            if workspace is not None:
+                shutil.copytree(workspace.work, out / "project-final", dirs_exist_ok=True)
+                sessions = Path(workspace.environment["PI_CODING_AGENT_DIR"]) / "sessions"
+                if sessions.exists():
+                    shutil.copytree(sessions, out / "native-sessions-final", dirs_exist_ok=True)
+        except Exception as error:
+            report.update(result="failed", evidence_export_error=repr(error))
+        record_failure(out, "pi", report)
+        (out / "report.json").write_text(json.dumps(report, indent=2, default=str))
+    return report

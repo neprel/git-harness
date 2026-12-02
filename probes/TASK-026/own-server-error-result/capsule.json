@@ -1,0 +1,11 @@
+{
+  "acceptance": false,
+  "observation": "one_native_readonly_metadata",
+  "audit_status": "passed",
+  "exit": 1,
+  "controller_exit": 1,
+  "trace_bytes": 122504,
+  "trace_complete": true,
+  "metadata_attempts": 1,
+  "native_turns_verified": true
+}

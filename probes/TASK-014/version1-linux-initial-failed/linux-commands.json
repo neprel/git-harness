@@ -1,0 +1,96 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sleep",
+      "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+      "infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "d93c452e0bcecb9d92f564b08f4a809e7b21b07361355174cbfbb3010915fb5b"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-v1-linux-mza47uc4/source.tar",
+      "d93c452e0bcecb9d92f564b08f4a809e7b21b07361355174cbfbb3010915fb5b:/tmp/source.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "d93c452e0bcecb9d92f564b08f4a809e7b21b07361355174cbfbb3010915fb5b",
+      "tar",
+      "--no-same-owner",
+      "-xf",
+      "/tmp/source.tar",
+      "-C",
+      "/workspace"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "d93c452e0bcecb9d92f564b08f4a809e7b21b07361355174cbfbb3010915fb5b"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "d93c452e0bcecb9d92f564b08f4a809e7b21b07361355174cbfbb3010915fb5b",
+      "env",
+      "-i",
+      "HOME=/tmp/task014-v1-portable",
+      "UV_CACHE_DIR=/root/.cache/uv",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python"
+    ],
+    "exit": 1
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "d93c452e0bcecb9d92f564b08f4a809e7b21b07361355174cbfbb3010915fb5b"
+    ],
+    "exit": 0
+  }
+]

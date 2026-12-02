@@ -1,0 +1,33 @@
+{
+  "baseline": "ef081c50",
+  "focused_pass": 166,
+  "seconds": 17.51,
+  "worker_complete_path": "preserved",
+  "new_worker_path": "samePID positive zero unfinished entry strictly after hook SIGTERM and strictly before exactPID terminal0; terminal0 strictly before hook exit/wait/parent",
+  "literal_resume_required": false,
+  "positive_modes": [
+    "valid",
+    "no_resume",
+    "foreign_resume"
+  ],
+  "negative_modes": [
+    "no_terminal",
+    "foreign_terminal",
+    "nonzero_terminal",
+    "nonzero_argument",
+    "no_entry",
+    "foreign_entry",
+    "terminal_before_entry",
+    "terminal_at_entry",
+    "entry_before_signal",
+    "after_hook"
+  ],
+  "trace_rows_exit_zero_wait_child_zero_ast_unchanged": true,
+  "wrapper_only_quiet_change": "-qq to -q",
+  "payload_destination_resource_limits_unchanged": true,
+  "controller_current_rendered_reply_and_functional_guards_unchanged": true,
+  "historical_fixtures_product_workflows_unchanged": true,
+  "full_current": "running",
+  "source_sha256": "2121a8c8ec62ca58f5ef79d10044cfc786d584f7610f5b2d7b3a3e0853aa33c0",
+  "hosted_actual_exit_form": "unknown"
+}

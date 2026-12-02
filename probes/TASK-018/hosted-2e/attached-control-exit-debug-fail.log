@@ -1,0 +1,7 @@
+{"phase": "python-only", "elapsed": 0.24571439006831497, "fields": ["12", "1", "", "0", "1", "120", "40", "11"], "text": "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"}
+Traceback (most recent call last):
+  File "<string>", line 30, in <module>
+  File "/workspace/works/tests/native/claude/controller.py", line 654, in exit
+    assert row["fields"][2] == "0", "native/helper/Core did not exit cleanly"
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: native/helper/Core did not exit cleanly

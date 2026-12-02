@@ -1,0 +1,141 @@
+{
+  "stage": "terminal_pump",
+  "acceptance": false,
+  "normal_server_token_configured": true,
+  "client_token_same_source": true,
+  "actions": [
+    "theme",
+    "terms_focus",
+    "terms_right",
+    "terms",
+    "trust",
+    "paste",
+    "submit"
+  ],
+  "frames": [],
+  "terminal_protocol_replies": [],
+  "owner": {
+    "pid": 66,
+    "birth": 1796101915.82
+  },
+  "native_tmux": {
+    "socket": "/tmp/task026-native-86ssyx81/sock",
+    "pane_id": "%0",
+    "native_pid": 66,
+    "native_birth": 1796101915.82,
+    "attached_client_pid": 81,
+    "native_executable_verified": true,
+    "native_pid_differs_from_client": true,
+    "native_pane_environment": true,
+    "native_cwd": "/tmp/task026-context/work"
+  },
+  "submission": {
+    "observations": [
+      {
+        "frame_sha256": "bc008d6d02fa0a4c5262308886c9d823dec20a854e2005338b5bd5ab2d1fc418",
+        "cursor": [
+          2,
+          8
+        ],
+        "at_ns": 1796101917096253094,
+        "readback": false
+      },
+      {
+        "frame_sha256": "003b22731afc0c51fc46bbdc5a786968d607d74666b807c26e98eeef2b468621",
+        "cursor": [
+          29,
+          8
+        ],
+        "at_ns": 1796101917268960756,
+        "readback": true
+      }
+    ],
+    "pasted": true,
+    "strict_readback_oracle": true,
+    "submission_scope": "controlled_first_use_experiment",
+    "submitted": true
+  },
+  "cursor_diagnostic": {
+    "x": 29,
+    "y": 8,
+    "within_fixed_geometry": true
+  },
+  "composer_predicates": {
+    "candidate": true,
+    "cursor_row_exact": true,
+    "cursor_row_sha256": "6c4d54ace6df462351a420f548ae854f584c69b68aff88bdb89310fdb2308bdd",
+    "verified": true
+  },
+  "error_type": "RuntimeError",
+  "error_reason": "strict permission provider refused request",
+  "error_locations": [
+    {
+      "file": "approval_probe.py",
+      "function": "controller",
+      "line": 138
+    }
+  ],
+  "last_frame": [
+    "     \u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+    "    \u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.1 Pro (Low)",
+    "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work",
+    "> [opaque]",
+    "                                                                                     accept-edits \u00b7 Gemini 3.1 Pro \u00b7 low"
+  ],
+  "forced": true,
+  "exit": -9,
+  "provider": {
+    "discovery": 0,
+    "main": 0,
+    "requests": [],
+    "rejected": [
+      {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.1-pro-preview:streamGenerateContent",
+        "reason": "permission request refused",
+        "diagnostic": {
+          "bytes": 41137,
+          "sha256": "72925038ad8777def7bb14b83e05c18c58b6fce90c7c8499d5fb0e959a20d284",
+          "declarations": {
+            "run_command_declarations": 1,
+            "schema": [
+              {
+                "schema_key": "parametersJsonSchema",
+                "fields": {
+                  "CommandLine": "STRING",
+                  "IsDaemon": "BOOLEAN",
+                  "NotificationTimeoutSeconds": "INTEGER",
+                  "WaitMsBeforeAsync": "INTEGER"
+                },
+                "unknown_fields": 1,
+                "additional_public_fields": {
+                  "toolSummary": "STRING"
+                },
+                "required": [
+                  "CommandLine",
+                  "WaitMsBeforeAsync"
+                ],
+                "unknown_required": 1,
+                "additional_public_required": [
+                  "toolSummary"
+                ]
+              }
+            ]
+          },
+          "condition": "unverified native argument"
+        }
+      }
+    ],
+    "fixed_auxiliary": [
+      {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.1-flash-lite-preview:streamGenerateContent",
+        "bytes": 847,
+        "sha256": "410ed28cd2579c45e888c43fd9def54c96ea7e28bb48ce3ececd6b219a826417",
+        "status": 200,
+        "purpose": "conversation_title_generation",
+        "received_at_ns": 1796101917354743430
+      }
+    ]
+  }
+}

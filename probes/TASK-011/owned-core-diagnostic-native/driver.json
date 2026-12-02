@@ -1,0 +1,11 @@
+{
+  "script_sha256": "856102a7ae53a412b5ced3badb029574f89ae171ddc5e35b90f8da4f99eef3d4",
+  "image": "sha256:885ac25fdcf723ac100e9e50c48ecec2a97328e4995689be280490f96ef109b6",
+  "driver_sha256": "1fad1e9170863ffee08bcc78d1075a2fe2654c86a5ea510c4a77f235a65e1d20",
+  "source": "68b475727e567ebe82f32228a3c58c819d795403",
+  "mounts": [],
+  "network": "none",
+  "exit": 0,
+  "evidence_copy_exit": 0,
+  "container_removed": true
+}

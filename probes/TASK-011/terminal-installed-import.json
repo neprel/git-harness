@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "uv",
+    "--no-config",
+    "run",
+    "--isolated",
+    "--no-project",
+    "--python",
+    "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+    "--with",
+    "/Users/neprel/W/Dev/N/git-harness/works/dist/git_harness-0.1.0-py3-none-any.whl",
+    "python",
+    "-I",
+    "-c",
+    "from pathlib import Path;import hashlib,importlib.metadata as m,json;from git_harness.harnesses.codex import terminal;assert 'site-packages' in str(Path(terminal.__file__));print(json.dumps({'module':str(Path(terminal.__file__)),'module_sha256':hashlib.sha256(Path(terminal.__file__).read_bytes()).hexdigest(),'dependencies':{k:m.version(k) for k in ['psutil','watchdog','unique-namer','croniter']}}))"
+  ],
+  "exit": 0,
+  "stdout": "{\"module\": \"/Users/neprel/.cache/uv/archive-v0/mOx7OWw39RB4Fd6i/lib/python3.13/site-packages/git_harness/harnesses/codex/terminal.py\", \"module_sha256\": \"437f7e0315097ae647f2fdd4ff0c9595c3e128d3ea25c437832c239f47e5f8b6\", \"dependencies\": {\"psutil\": \"7.2.2\", \"watchdog\": \"7.1.1\", \"unique-namer\": \"1.6.2\", \"croniter\": \"7.0.0\"}}\n",
+  "stderr": "Installed 7 packages in 10ms\n",
+  "wheel_sha256": "2da97555c9e1d3a920c0ddfd8f017670a749df0b2a1b3b9384b2d4277f2341d7",
+  "import": {
+    "module": "/Users/neprel/.cache/uv/archive-v0/mOx7OWw39RB4Fd6i/lib/python3.13/site-packages/git_harness/harnesses/codex/terminal.py",
+    "module_sha256": "437f7e0315097ae647f2fdd4ff0c9595c3e128d3ea25c437832c239f47e5f8b6",
+    "dependencies": {
+      "psutil": "7.2.2",
+      "watchdog": "7.1.1",
+      "unique-namer": "1.6.2",
+      "croniter": "7.0.0"
+    }
+  }
+}

@@ -1,0 +1,475 @@
+"""Source/fake preflight only: Python PTYs, never Node/Pi/SDK/model execution."""
+
+import ast
+import contextlib
+import hashlib
+import importlib
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+import time
+import zipfile
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from git_harness.cli import build_parser
+
+
+@pytest.fixture
+def view_class(tmp_path):
+    path = Path(__file__).with_name("installed-core-controller.py")
+    parsed = ast.parse(path.read_text())
+    view = next(
+        node for node in parsed.body if isinstance(node, ast.ClassDef) and node.name == "View"
+    )
+    namespace = dict(
+        globals(),
+        OUT=tmp_path,
+        env=dict(os.environ),
+        suppress=contextlib.suppress,
+        deadline=time.monotonic() + 15,
+        cleanup_deadline=None,
+        report={"actions": [], "views": [], "forced_kill": False},
+    )
+    namespace.update(
+        {
+            name: importlib.import_module(name)
+            for name in (
+                "errno",
+                "fcntl",
+                "json",
+                "pty",
+                "re",
+                "select",
+                "signal",
+                "struct",
+                "termios",
+            )
+        }
+    )
+    # Execute only the View class, not the native objective's top-level body.
+    helpers = [
+        node
+        for node in parsed.body
+        if isinstance(node, ast.FunctionDef) and node.name in {"phase_end", "budget", "ended_timer"}
+    ]
+    exec(compile(ast.Module(body=[*helpers, view], type_ignores=[]), str(path), "exec"), namespace)
+    return namespace
+
+
+def test_private_python_pty_normal_quit_uses_separate_submission(view_class):
+    fixture = "print('READY',flush=True); assert input() == '/quit'"
+    view = view_class["View"]("fake", [sys.executable, "-I", "-c", fixture])
+    try:
+        view.wait(lambda: b"READY" in view.output, seconds=3)
+        view.quit()
+    finally:
+        view.close()
+    assert view.record["normal_exit"] and view.record["exit"] == 0
+    assert not view_class["report"]["forced_kill"]
+    assert (view_class["OUT"] / "fake-tui.bin").is_file()
+
+
+def test_owned_python_pty_failed_case_is_reaped_and_marked_failed(view_class):
+    view = view_class["View"](
+        "fake", [sys.executable, "-I", "-c", "import time;print('READY',flush=True);time.sleep(30)"]
+    )
+    view.wait(lambda: b"READY" in view.output, seconds=3)
+    view.close()
+    assert view_class["report"]["forced_kill"]
+    assert view.record["exit"] != 0 and not view.record["normal_exit"]
+    with pytest.raises(ChildProcessError):
+        os.waitpid(view.pid, os.WNOHANG)
+
+
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        ["message", "TASK014_INSTALLED_SEED 世界\nsecond line"],
+        ["message", "TASK014_RESTORED_NEW_TURN"],
+        ["sync", "--json"],
+        ["sync", "--harness", "pi", "--json"],
+        ["timer", "--every", "3600s", "--background", "--name", "native-reload-preservation"],
+        ["run", "--harness", "pi"],
+    ],
+)
+def test_controller_commands_match_actual_common_parser(arguments):
+    parsed = build_parser().parse_args(
+        [*arguments, "--target", "/tmp/fixture/agent.json", "--timeout", "5s"]
+    )
+    assert parsed.target == "/tmp/fixture/agent.json" and parsed.timeout == 5
+
+
+def test_all_exact_scripts_compile_without_executing_native_entrypoints():
+    for name in (
+        "installed-core-controller.py",
+        "installed-core-native.py",
+        "run-installed-core-native.py",
+    ):
+        path = Path(__file__).with_name(name)
+        compile(path.read_text(), str(path), "exec")
+
+
+@pytest.mark.parametrize("tamper, primary_timeout", [(False, False), (False, True), (True, False)])
+def test_launcher_removes_owned_container_after_evidence_export_timeout(
+    tmp_path, monkeypatch, tamper, primary_timeout
+):
+    source = Path(__file__).with_name("run-installed-core-native.py")
+    spec = importlib.util.spec_from_file_location("fixture_native_launcher", source)
+    launcher = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(launcher)
+    work = tmp_path / "works"
+    artifacts = work / "dist/task014-startup-parent"
+    artifacts.mkdir(parents=True)
+    (artifacts / "fixture.whl").write_bytes(b"not installed: fake Docker transport")
+    (work / "pyproject.toml").write_text("fixture")
+    probe = tmp_path / "probes/TASK-014"
+    probe.mkdir(parents=True)
+    for name in ("installed-core-controller.py", "installed-core-native.py"):
+        (probe / name).write_text("not executed")
+    (probe / source.name).write_bytes(source.read_bytes())
+    frozen = {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in probe.iterdir()}
+    frozen["fixture.whl"] = hashlib.sha256((artifacts / "fixture.whl").read_bytes()).hexdigest()
+    (probe / "installed-core-preflight-hashes.json").write_text(json.dumps(frozen))
+    calls = []
+
+    def fake_run(argv, **options):
+        calls.append(argv)
+        if argv[:2] == ["docker", "create"]:
+            output = "owned-fixture-container\n"
+        elif argv[:2] == ["docker", "inspect"]:
+            output = json.dumps([{"Mounts": [], "HostConfig": {"NetworkMode": "none"}}])
+        elif "/tmp/installed-core-native.py" in argv and primary_timeout:
+            raise subprocess.TimeoutExpired(argv, 180, output=b"primary-out", stderr=b"primary-err")
+        elif argv[:2] == ["docker", "cp"] and ":/evidence/." in argv[2]:
+            raise subprocess.TimeoutExpired(argv, 30, output=b"partial-out", stderr=b"partial-err")
+        else:
+            output = ""
+        return subprocess.CompletedProcess(argv, 0, output, "")
+
+    monkeypatch.chdir(work)
+    monkeypatch.setattr(sys, "argv", [str(source), "fake-result", "--execute"])
+    monkeypatch.setattr(
+        launcher.subprocess, "check_output", lambda *args, **kwargs: "works/pyproject.toml\n"
+    )
+    monkeypatch.setattr(launcher.subprocess, "run", fake_run)
+    if tamper:
+        (probe / "installed-core-controller.py").write_text("changed after frozen hash")
+        with pytest.raises(AssertionError):
+            launcher.main()
+        assert not calls
+        return
+    assert launcher.main() == 1  # An export timeout cannot produce acceptance.
+    report = json.loads((probe / "fake-result/driver.json").read_text())
+    assert report["container_removed"] and "evidence_export_error" in report
+    assert ["docker", "rm", "--force", "owned-fixture-container"] in calls
+    timeouts = [
+        entry
+        for entry in json.loads((probe / "fake-result/commands.json").read_text())
+        if "timeout" in entry
+    ]
+    assert len(timeouts) == (2 if primary_timeout else 1)
+    if primary_timeout:
+        assert "/tmp/installed-core-native.py" in report["error"]
+        first = timeouts[0]["partial_ordinal"]
+        assert (probe / f"fake-result/timeout-{first}.stdout").read_text() == "primary-out"
+        assert (probe / f"fake-result/timeout-{first}.stderr").read_text() == "primary-err"
+    ordinal = timeouts[-1]["partial_ordinal"]
+    assert (probe / f"fake-result/timeout-{ordinal}.stdout").read_text() == "partial-out"
+    assert (probe / f"fake-result/timeout-{ordinal}.stderr").read_text() == "partial-err"
+
+
+@pytest.fixture
+def native_checks():
+    path = Path(__file__).with_name("installed-core-native.py")
+    parsed = ast.parse(path.read_text())
+    names = {"digest", "conversation", "verify_main", "attest_install"}
+    functions = [
+        node for node in parsed.body if isinstance(node, ast.FunctionDef) and node.name in names
+    ]
+    namespace = dict(globals())
+    exec(compile(ast.Module(body=functions, type_ignores=[]), str(path), "exec"), namespace)
+    return namespace
+
+
+def main_body(sequence):
+    messages = [
+        ("user", "TASK014_INSTALLED_SEED 世界\nsecond line"),
+        ("assistant", "TASK014_INSTALLED_REPLY_1"),
+        ("user", "/gh-literal TASK014_INSTALLED_FOLLOWUP"),
+        ("assistant", "TASK014_INSTALLED_REPLY_2"),
+        ("user", "TASK014_RESTORED_NEW_TURN"),
+    ]
+    return {
+        "model": "test",
+        "stream": True,
+        "messages": [
+            {"role": role, "content": text} for role, text in messages[: 2 * sequence - 1]
+        ],
+    }
+
+
+@pytest.mark.parametrize("sequence", [1, 2, 3])
+@pytest.mark.parametrize("parts", [False, True])
+def test_exact_ordered_main_payload_and_documented_text_forms(native_checks, sequence, parts):
+    body = main_body(sequence)
+    if parts:
+        for message in body["messages"]:
+            text = message["content"]
+            message["content"] = [
+                {"type": "text", "text": text[:5]},
+                {"type": "text", "text": text[5:]},
+            ]
+    native_checks["verify_main"](body, sequence)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "reverse",
+        "one-user-substrings",
+        "wrong-role",
+        "newline",
+        "aux-model",
+        "duplicate",
+        "extra-message",
+    ],
+)
+def test_wrong_order_roles_payload_and_aux_do_not_pass_receiving_oracle(native_checks, change):
+    body = main_body(3)
+    if change == "reverse":
+        body["messages"].reverse()
+    elif change == "one-user-substrings":
+        body["messages"] = [
+            {
+                "role": "user",
+                "content": " ".join(message["content"] for message in reversed(body["messages"])),
+            }
+        ]
+    elif change == "wrong-role":
+        body["messages"][1]["role"] = "user"
+    elif change == "newline":
+        body["messages"][0]["content"] = body["messages"][0]["content"].replace("\n", " ")
+    elif change == "aux-model":
+        body["model"] = "title-aux"
+    elif change == "duplicate":
+        body = main_body(1)
+    else:
+        body["messages"].append({"role": "user", "content": "extra request"})
+    with pytest.raises(AssertionError):
+        native_checks["verify_main"](body, 3)
+
+
+def test_wrong_main_is_rejected_before_any_fixed_response(native_checks, tmp_path):
+    path = Path(__file__).with_name("installed-core-native.py")
+    parsed = ast.parse(path.read_text())
+    function = next(
+        node
+        for node in ast.walk(parsed)
+        if isinstance(node, ast.FunctionDef) and node.name == "fixed_chat"
+    )
+    fixed = []
+    rejected = []
+    namespace = dict(
+        native_checks, OUT=tmp_path, report={}, original_chat=lambda *args: fixed.append(args)
+    )
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(path), "exec"), namespace)
+    handler = SimpleNamespace(
+        path="/v1/chat/completions", reject=lambda *args: rejected.append(args)
+    )
+    namespace["fixed_chat"](handler, main_body(1), None, 3)
+    assert rejected and not fixed
+    namespace["fixed_chat"](handler, main_body(3), None, 3)
+    assert len(fixed) == 1
+
+
+@pytest.fixture
+def installed_fixture(native_checks, tmp_path, monkeypatch):
+    from importlib import metadata
+
+    source = Path(__file__).parents[2] / "works/dist/task014-startup-parent"
+    wheel = next(source.glob("*.whl"))
+    site = tmp_path / "site-packages"
+    with zipfile.ZipFile(wheel) as archive:
+        archive.extractall(site)
+    dist = SimpleNamespace(version="1.0.0", locate_file=lambda name: site / name)
+    monkeypatch.setattr(metadata, "distribution", lambda name: dist)
+    for name, module in list(sys.modules.items()):
+        if (name == "git_harness" or name.startswith("git_harness.")) and getattr(
+            module, "__file__", None
+        ):
+            relative = name.replace(".", "/")
+            file = site / (relative + ".py")
+            if not file.exists():
+                file = site / relative / "__init__.py"
+            monkeypatch.setattr(module, "__file__", str(file))
+    return wheel, site, dist
+
+
+def test_actual_wheel_all91_runtime_bytes_and_installed_origin_are_attested(
+    native_checks, installed_fixture
+):
+    wheel, _, _ = installed_fixture
+    result = native_checks["attest_install"](wheel, hashlib.sha256(wheel.read_bytes()).hexdigest())
+    assert len(result["runtime_files"]) == 91 and "site-packages" in result["origin"]
+
+
+@pytest.mark.parametrize(
+    "change", ["runtime-bytes", "source-origin", "wheel-hash", "metadata-version"]
+)
+def test_wrong_runtime_or_source_origin_cannot_reach_native_start(
+    native_checks, installed_fixture, monkeypatch, change
+):
+    import git_harness
+
+    wheel, site, dist = installed_fixture
+    expected = hashlib.sha256(wheel.read_bytes()).hexdigest()
+    if change == "runtime-bytes":
+        (site / "git_harness/harnesses/pi/extension.ts").write_text("different installed resource")
+    elif change == "source-origin":
+        monkeypatch.setattr(git_harness, "__file__", "/source/git_harness/__init__.py")
+    elif change == "wheel-hash":
+        expected = "0" * 64
+    else:
+        dist.version = "0.1.0"
+    with pytest.raises(AssertionError):
+        native_checks["attest_install"](wheel, expected)
+
+
+def test_unreaped_owned_pty_never_uses_blocking_wait(view_class):
+    ticks = iter(index / 4 for index in range(100))
+    view_class.update(
+        time=SimpleNamespace(monotonic=lambda: next(ticks), sleep=lambda _: None), deadline=100
+    )
+    waits = []
+    view_class["os"] = SimpleNamespace(
+        killpg=lambda *args: None,
+        waitpid=lambda pid, flags: waits.append((pid, flags)) or (0, 0),
+        WNOHANG=os.WNOHANG,
+        close=os.close,
+    )
+    view = view_class["View"].__new__(view_class["View"])
+    view.name, view.pid, view.status = "unreaped", 12345, None
+    view.master = os.open(os.devnull, os.O_WRONLY)
+    view.output, view.record = bytearray(b"partial TTY"), {"normal_exit": False}
+    view.close()
+    assert waits and all(flags == os.WNOHANG for _, flags in waits)
+    assert view.record["unreaped"] and view.record["exit"] is None
+    assert view_class["report"]["forced_kill"]
+    assert (view_class["OUT"] / "unreaped-tui.bin").read_bytes() == b"partial TTY"
+
+
+def test_one_view_cleanup_error_does_not_skip_other_view_or_partial_report(tmp_path):
+    path = Path(__file__).with_name("installed-core-controller.py")
+    tree = ast.parse(path.read_text())
+    final = next(node.finalbody for node in tree.body if isinstance(node, ast.Try))
+    healthy = SimpleNamespace(record={}, close=lambda: healthy.record.update(closed=True))
+
+    def fail():
+        raise OSError("fixture TTY export failure")
+
+    broken = SimpleNamespace(record={}, close=fail)
+    namespace = dict(globals(), views=[healthy, broken], report={"result": "passed"}, OUT=tmp_path)
+    exec(compile(ast.Module(body=final, type_ignores=[]), str(path), "exec"), namespace)
+    assert healthy.record["closed"] and "cleanup_error" in broken.record
+    assert json.loads((tmp_path / "controller.json").read_text())["result"] == "failed"
+
+
+@pytest.mark.parametrize("alive, expected", [(True, False), (None, False), (False, True)])
+def test_absent_worker_metadata_cannot_replace_captured_timer_process_end(
+    view_class, alive, expected
+):
+    ticks = iter(index / 4 for index in range(100))
+    reference = object()
+    checked = []
+    view_class.update(
+        time=SimpleNamespace(monotonic=lambda: next(ticks), sleep=lambda _: None),
+        deadline=100,
+        process_alive=lambda identity: checked.append(identity) or alive,
+    )
+    assert view_class["ended_timer"](reference) is expected
+    assert checked and all(identity is reference for identity in checked)
+
+
+@pytest.mark.parametrize("change", [None, "prefix", "order", "suffix-source", "source"])
+def test_canonical_values_order_and_exact_new_suffix_source_are_required(change):
+    from dataclasses import replace
+
+    from git_harness.history import (
+        EventKind,
+        MessageContent,
+        PortableEvent,
+        Provenance,
+        Role,
+        SourceIdentity,
+    )
+
+    tree = ast.parse(Path(__file__).with_name("installed-core-controller.py").read_text())
+    function = next(
+        node
+        for node in tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "verify_history"
+    )
+    namespace = dict(
+        globals(),
+        EventKind=EventKind,
+        SourceIdentity=SourceIdentity,
+        NEW="TASK014_RESTORED_NEW_TURN",
+    )
+    exec(
+        compile(ast.Module(body=[function], type_ignores=[]), "canonical-oracle", "exec"), namespace
+    )
+    prefix = PortableEvent(
+        "old", Provenance("pi", "A", 0), EventKind.MESSAGE, MessageContent("preserved"), Role.USER
+    )
+    user = PortableEvent(
+        "new",
+        Provenance("pi", "B", 0),
+        EventKind.MESSAGE,
+        MessageContent("TASK014_RESTORED_NEW_TURN"),
+        Role.USER,
+    )
+    assistant = PortableEvent(
+        "reply",
+        Provenance("pi", "B", 1),
+        EventKind.MESSAGE,
+        MessageContent("TASK014_INSTALLED_REPLY_3"),
+        Role.ASSISTANT,
+    )
+    before = SimpleNamespace(events=(prefix,))
+    after = SimpleNamespace(events=(prefix, user, assistant), source=SourceIdentity("pi", "B"))
+    if change == "prefix":
+        after.events = (replace(prefix, content=MessageContent("changed")), user, assistant)
+    elif change == "order":
+        after.events = (prefix, assistant, user)
+    elif change == "suffix-source":
+        after.events = (prefix, replace(user, provenance=Provenance("pi", "other", 0)), assistant)
+    elif change == "source":
+        after.source = SourceIdentity("pi", "A")
+    if change:
+        with pytest.raises(AssertionError):
+            namespace["verify_history"](before, after, "B")
+    else:
+        namespace["verify_history"](before, after, "B")
+
+
+def test_reap_error_still_exports_partial_tty_and_closes_descriptor(view_class):
+    def failed_wait(*args):
+        raise ChildProcessError("fixture reap failure")
+
+    view_class["os"] = SimpleNamespace(
+        killpg=lambda *args: None, waitpid=failed_wait, WNOHANG=os.WNOHANG, close=os.close
+    )
+    view = view_class["View"].__new__(view_class["View"])
+    view.name, view.pid, view.status = "reap-error", 12345, None
+    view.master = os.open(os.devnull, os.O_WRONLY)
+    view.output, view.record = bytearray(b"partial before failure"), {"normal_exit": False}
+    with pytest.raises(ChildProcessError):
+        view.close()
+    assert (view_class["OUT"] / "reap-error-tui.bin").read_bytes() == b"partial before failure"
+    with pytest.raises(OSError):
+        os.fstat(view.master)

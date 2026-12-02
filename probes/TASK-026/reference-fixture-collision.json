@@ -1,0 +1,7 @@
+{
+  "old_fixture_pid_collision_reproduced": true,
+  "test_pid": 42,
+  "native_standin_pid": 42,
+  "selected_process_pid": 1000,
+  "reason": "Antigravity current native owner is unverified"
+}

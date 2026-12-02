@@ -1,0 +1,14 @@
+{
+  "freeze": "1de8cc6",
+  "real_literal_loopback_HTTP_attempts": [
+    {
+      "method": "GET",
+      "path": "/models"
+    }
+  ],
+  "exact_fixture_http_count": 0,
+  "mock_provider_requests_count": 0,
+  "fixture_no_provider_HTTP_flag": true,
+  "native_Docker_actual_subprocess": 0,
+  "finding": "GET /models occurred but exact new observation claimed zero provider HTTP"
+}

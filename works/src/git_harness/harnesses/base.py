@@ -1,0 +1,224 @@
+"""Typed harness contract. No argparse, native formats or CLI exit codes."""
+
+from collections.abc import Mapping
+from dataclasses import dataclass
+from enum import StrEnum
+from pathlib import Path
+from typing import Literal, Protocol, runtime_checkable
+
+from ..delivery import DeliveryResult
+from ..history import JSONValue, LossCounter, NativeCursor, PortableEvent, ProjectionBoundary
+from ..session import NativeSession, RuntimeOwner
+
+
+class Capability(StrEnum):
+    DISCOVER = "discover"
+    PROBE = "probe"
+    LAUNCH = "launch"
+    SEND = "send"
+    READ_HISTORY = "read_history"
+    WRITE_HISTORY = "write_history"
+    CONFIGURE = "configure"
+
+
+@dataclass(frozen=True)
+class Capabilities:
+    supported: frozenset[Capability] = frozenset()
+    tested_versions: tuple[str, ...] = ()
+    # Verified session/runtime variables owned by this adapter, never auth/config.
+    identity_environment: tuple[str, ...] = ()
+    # Optional neutral enrollment contract; native proof remains adapter-owned.
+    activation_ownership: bool = False
+
+
+@dataclass(frozen=True)
+class Unsupported:
+    capability: Capability
+    reason: str
+
+
+@dataclass(frozen=True)
+class DiscoverRequest:
+    launch_directory: Path
+    environment: Mapping[str, str]
+    session_id: str | None = None
+    endpoints: Mapping[str, str] | None = None
+    hook_payload: Mapping[str, JSONValue] | None = None
+
+
+@dataclass(frozen=True)
+class DiscoverResult:
+    session: NativeSession
+    evidence: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class ProbeRequest:
+    session: NativeSession
+    timeout: float
+    # Terminal prompt proof: None means empty; after paste, require exactly this
+    # input and no unrelated partial text. Never submit or modify input in probe.
+    expected_input: str | None = None
+    # Exact selected Core file; a read locator, never native ownership proof.
+    registration_path: Path | None = None
+
+
+class Activity(StrEnum):
+    IDLE = "idle"
+    BUSY = "busy"
+    WAITING = "waiting"
+    OFFLINE = "offline"
+    UNKNOWN = "unknown"
+
+
+@dataclass(frozen=True)
+class ProbeResult:
+    available: bool | None
+    status: Activity
+    reason: str
+    safe_queue: bool = False
+    # Adapter attestation: owned foreground text prompt is idle, not a shell or
+    # approval, and input equals ProbeRequest.expected_input (None means empty).
+    safe_terminal: bool = False
+
+
+@dataclass(frozen=True)
+class LaunchRequest:
+    launch_directory: Path
+    registration_path: Path
+    environment: Mapping[str, str]
+    session_id: str | None = None
+
+
+@dataclass(frozen=True)
+class LaunchPlan:
+    argv: tuple[str, ...]
+    cwd: Path
+    environment: Mapping[str, str]
+
+
+@dataclass(frozen=True)
+class SendRequest:
+    session: NativeSession
+    message: str
+    timeout: float
+    expected_owner: RuntimeOwner
+
+
+@dataclass(frozen=True)
+class ReadHistoryRequest:
+    session: NativeSession
+    timeout: float
+    cursor: NativeCursor | None = None
+    dry_run: bool = False
+
+
+@dataclass(frozen=True)
+class ReadHistoryResult:
+    session: NativeSession
+    events: tuple[PortableEvent, ...]
+    cursor: NativeCursor
+    losses: tuple[LossCounter, ...] = ()
+    projection: ProjectionBoundary | None = None
+
+
+@dataclass(frozen=True)
+class MissingHistory:
+    """Adapter attestation that this exact native history is absent, not unreachable."""
+
+    session: NativeSession
+    reason: str = "not_found"
+
+
+@dataclass(frozen=True)
+class WriteHistoryRequest:
+    launch_directory: Path
+    environment: Mapping[str, str]
+    events: tuple[PortableEvent, ...]
+    projection: ProjectionBoundary
+    timeout: float
+    dry_run: bool = False
+
+
+@dataclass(frozen=True)
+class WriteHistoryResult:
+    session: NativeSession
+    projection: ProjectionBoundary
+    verified: bool
+    losses: tuple[LossCounter, ...] = ()
+
+
+@dataclass(frozen=True)
+class ConfigureRequest:
+    launch_directory: Path
+    config_directory: Path
+    environment: Mapping[str, str]
+    executable: tuple[str, ...]
+    dry_run: bool = False
+
+
+@dataclass(frozen=True)
+class ConfigurationChange:
+    path: Path
+    action: Literal["create", "update", "unchanged"]
+    description: str
+
+
+@dataclass(frozen=True)
+class ConfigureResult:
+    changes: tuple[ConfigurationChange, ...]
+    warnings: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class Option:
+    """A declarative native option; the CLI owns parser construction."""
+
+    command: str
+    flags: tuple[str, ...]
+    help: str
+    value_type: Literal["text", "path", "url"] = "text"
+    choices: tuple[str, ...] | None = None
+
+
+@runtime_checkable
+class Harness(Protocol):
+    name: str
+    capabilities: Capabilities
+
+    def discover(self, request: DiscoverRequest) -> DiscoverResult | Unsupported: ...
+    def probe(self, request: ProbeRequest) -> ProbeResult | Unsupported: ...
+    def launch(self, request: LaunchRequest) -> LaunchPlan | Unsupported: ...
+    def send(self, request: SendRequest) -> DeliveryResult | Unsupported: ...
+    def read_history(
+        self, request: ReadHistoryRequest
+    ) -> ReadHistoryResult | MissingHistory | Unsupported: ...
+    def write_history(self, request: WriteHistoryRequest) -> WriteHistoryResult | Unsupported: ...
+    def configure(self, request: ConfigureRequest) -> ConfigureResult | Unsupported: ...
+    def configure_options(self) -> tuple[Option, ...]: ...
+
+
+def clean_environment(
+    adapters: Mapping[str, Harness], environment: Mapping[str, str]
+) -> dict[str, str]:
+    """Remove declared inherited identity only; adapters own every native key name."""
+    result = dict(environment)
+    if any(
+        not isinstance(key, str)
+        or not key
+        or "=" in key
+        or "\0" in key
+        or not isinstance(value, str)
+        or "\0" in value
+        for key, value in result.items()
+    ):
+        raise ValueError("invalid launch environment")
+    for adapter in adapters.values():
+        keys = adapter.capabilities.identity_environment
+        if not isinstance(keys, tuple) or any(
+            not isinstance(key, str) or not key or "=" in key or "\0" in key for key in keys
+        ):
+            raise ValueError("invalid adapter identity environment declaration")
+        for key in keys:
+            result.pop(key, None)
+    return result

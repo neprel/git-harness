@@ -1,0 +1,14 @@
+{
+  "base_image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+  "native_invocations": 0,
+  "model_requests": 0,
+  "base_architecture": "arm64",
+  "inner_sha256": "354f3da4df870fd9e9fb962e2340c3bf885eefd8e710bcd3cb29036c5f7d3a9d",
+  "mounts": [],
+  "provision_network": "bridge",
+  "networks_before_commit": {},
+  "result_image": "sha256:438558cf441cb63c7caf718ea5f2b33b140450398af7f613795cbb9ce1c040f5",
+  "result_architecture": "arm64",
+  "result": "provisioned_without_native_or_tmux_execution",
+  "container_removed": true
+}

@@ -1,0 +1,21 @@
+...................F..........................                           [100%]
+=================================== FAILURES ===================================
+_ test_native_release_report_preserves_unverified_fifth_client_and_queue_blockers _
+
+    def test_native_release_report_preserves_unverified_fifth_client_and_queue_blockers():
+        result = subprocess.run(
+            [sys.executable, "scripts/check_native_acceptance.py"],
+            cwd=PRODUCT,
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        report = json.loads(result.stdout)
+>       assert result.returncode == 4 and report["complete"] is False
+E       assert (0 == 4)
+E        +  where 0 = CompletedProcess(args=['/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python', 'scripts/check_native_acceptance.py'], returncode=0, stdout='{"complete": true, "requirements": []}\n', stderr='').returncode
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_ci_release.py:262: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_ci_release.py::test_native_release_report_preserves_unverified_fifth_client_and_queue_blockers
+1 failed, 45 passed in 6.03s

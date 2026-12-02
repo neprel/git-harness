@@ -1,0 +1,5 @@
+{
+  "codex": [
+    "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch"
+  ]
+}

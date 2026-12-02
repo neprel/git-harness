@@ -1,0 +1,90 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--cap-add",
+      "SYS_PTRACE",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:a8b9d5f730fc1c51ab1bf9722369459d81ade70b11c23cb5925a203743bcbbcd",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "66c3c64352c9c2a2c922c76e3e29183310f975e61158a948d20e548b4bd9e0c4"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-011/native-import.py",
+      "66c3c64352c9c2a2c922c76e3e29183310f975e61158a948d20e548b4bd9e0c4:/tmp/native-probe.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "66c3c64352c9c2a2c922c76e3e29183310f975e61158a948d20e548b4bd9e0c4"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "66c3c64352c9c2a2c922c76e3e29183310f975e61158a948d20e548b4bd9e0c4",
+      "env",
+      "-i",
+      "HOME=/tmp",
+      "PATH=/usr/local/bin:/usr/bin:/bin",
+      "/usr/local/bin/python",
+      "/tmp/native-probe.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "66c3c64352c9c2a2c922c76e3e29183310f975e61158a948d20e548b4bd9e0c4:/evidence/.",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-011/native-import"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "66c3c64352c9c2a2c922c76e3e29183310f975e61158a948d20e548b4bd9e0c4"
+    ],
+    "exit": 0
+  }
+]

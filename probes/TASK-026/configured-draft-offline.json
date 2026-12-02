@@ -1,0 +1,16 @@
+{
+  "native_executions": 0,
+  "actual_exit": 1,
+  "audit_passed": true,
+  "trace_complete": true,
+  "trace_bytes": 2631881,
+  "artifacts": 8,
+  "native_send_attempted": false,
+  "draft_pasted": false,
+  "mock_main": 1,
+  "mock_rejected": 0,
+  "remove_exit": 0,
+  "removal_verified": true,
+  "duration_seconds": 48.984449,
+  "full_task_acceptance": false
+}

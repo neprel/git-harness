@@ -1,0 +1,1300 @@
+{
+  "stage": "consent",
+  "acceptance": false,
+  "normal_server_token_configured": true,
+  "client_token_same_source": true,
+  "actions": [],
+  "frames": [
+    {
+      "sha256": "230e71cf46470f5324e1fa293c66192e1f53171058af80ab97a3426be76e8a44",
+      "lines": []
+    },
+    {
+      "sha256": "11878d00e5c00d56163a87e91c87156c7d504e49df338fdf0a2b36bc9b232807",
+      "lines": []
+    },
+    {
+      "sha256": "b163c018ee45ff1165067c66859ae2d101e6600559565484c7ac138bda75e718",
+      "lines": [
+        "\u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+        "\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.8 Flash (Low)",
+        "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work",
+        "? for shortcuts                                                                                   Gemini 3.8 Flash \u00b7 low"
+      ]
+    },
+    {
+      "sha256": "7613bf620f12593e7869ef235e8fd05c59ded9d5426dfd08a90ae200d97a0965",
+      "lines": [
+        "\u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+        "\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.8 Flash (Low)",
+        "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work",
+        "? for shortcuts                                                                                   Gemini 3.8 Flash \u00b7 low",
+        "TASK026_USER_STATUS"
+      ]
+    }
+  ],
+  "terminal_protocol_replies": [
+    "1b5b3f323032362470",
+    "1b5b3f323032372470",
+    "1b5b3f75"
+  ],
+  "configuration": {
+    "changes": [
+      {
+        "action": "update",
+        "path": "/tmp/task026-context/home/.gemini/antigravity-cli/settings.json"
+      }
+    ],
+    "native_hooks_unchanged": true
+  },
+  "initialization": {
+    "actions": [
+      "theme",
+      "terms_focus",
+      "terms_right",
+      "terms",
+      "trust"
+    ],
+    "initialized": true,
+    "model_calls": 0,
+    "owner": {
+      "pid": 69,
+      "created_at": 1796060666.49
+    },
+    "cursor_diagnostic": {
+      "x": 2,
+      "y": 8,
+      "within_fixed_geometry": true
+    },
+    "last_frame": [
+      "\u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+      "\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.8 Flash (Low)",
+      "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work",
+      "? for shortcuts                                                                                   Gemini 3.8 Flash \u00b7 low",
+      "TASK026_USER_STATUS"
+    ],
+    "forced": true,
+    "exit": -9
+  },
+  "initial_selection_files": {
+    "initialized-native.db": {
+      "exists": false
+    },
+    "initialized-summary.db": {
+      "exists": true,
+      "bytes": 4096,
+      "sha256": "89a2318c76452be80e1d743f163f3dd96623b2b05604aa06985c6b5501238362",
+      "credential_check": "passed; generated-token/JWT/bearer absent"
+    },
+    "initialized-summary.db-wal": {
+      "exists": true,
+      "bytes": 103032,
+      "sha256": "a2e08dc42295668c180b47d339b27fa0be5b7f2ab6d52c0f6e6deb25c5128362",
+      "credential_check": "passed; generated-token/JWT/bearer absent"
+    },
+    "initialized-summary-snapshot.db": {
+      "exists": true,
+      "bytes": 53248,
+      "sha256": "baa9b23f3e12898984aed8a9f4df02f4a7a9583d7302a6fb018477a4afd61ad2",
+      "credential_check": "passed; generated-token/JWT/bearer absent"
+    },
+    "initialized-cache.pb": {
+      "exists": false
+    },
+    "initialized-last-conversations.json": {
+      "exists": false
+    }
+  },
+  "candidate": {
+    "native_id": "b8715995-d2b3-4a1c-ad90-141efb4f587e",
+    "trajectory_id": "4f5a8ffd-fc35-4450-a532-0f571cc84dd9",
+    "bytes": 49152,
+    "sha256": "22b3e270ce1401432365ebee7eecda765bf312b9275d6b5a5588206c8a676b52",
+    "canonical_prefix_sha256": "bc492ee8c913e33f70848fe3c11196be806f3267f51df1ac086bb1e2c713a9ea",
+    "cursor": {
+      "harness": "antigravity",
+      "session_id": "b8715995-d2b3-4a1c-ad90-141efb4f587e",
+      "format_version": "antigravity-1.5.20-sqlite-step-prefix-v2",
+      "record_count": 2,
+      "prefix_sha256": "220b450ba532afde5c707e9a0faf115e7daeb32139b525ff7ac2381f2e5143e9",
+      "byte_offset": null,
+      "last_record_id": null,
+      "branch_head": null
+    },
+    "candidate_created_exclusively": true,
+    "publication": {
+      "native_id": "b8715995-d2b3-4a1c-ad90-141efb4f587e",
+      "candidate_sha256": "22b3e270ce1401432365ebee7eecda765bf312b9275d6b5a5588206c8a676b52",
+      "cache_sha256": "568cf05e5e60d74407bbee4430190c3cd47fdbbfbc54ad12dc7da723c8f3519c",
+      "summary_committed": true,
+      "native_admission_verified": false
+    },
+    "native_admission_verified": false
+  },
+  "candidate_before_native": {
+    "snapshot_sha256": "1d1452133cea63025bdaa246febbb9dea705077d63e0b05a63e759e0eeba1b84",
+    "source_file_sha256": "22b3e270ce1401432365ebee7eecda765bf312b9275d6b5a5588206c8a676b52",
+    "tables": {
+      "trajectory_meta": {
+        "columns": [
+          [
+            0,
+            "trajectory_id",
+            "TEXT",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "cascade_id",
+            "TEXT",
+            0,
+            null,
+            0
+          ],
+          [
+            2,
+            "trajectory_type",
+            "INTEGER",
+            0,
+            null,
+            0
+          ],
+          [
+            3,
+            "source",
+            "INTEGER",
+            0,
+            null,
+            0
+          ]
+        ],
+        "count": 1
+      },
+      "steps": {
+        "columns": [
+          [
+            0,
+            "idx",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "step_type",
+            "INTEGER",
+            1,
+            "0",
+            0
+          ],
+          [
+            2,
+            "status",
+            "INTEGER",
+            1,
+            "0",
+            0
+          ],
+          [
+            3,
+            "has_subtrajectory",
+            "numeric",
+            1,
+            "false",
+            0
+          ],
+          [
+            4,
+            "metadata",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            5,
+            "error_details",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            6,
+            "permissions",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            7,
+            "task_details",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            8,
+            "render_info",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            9,
+            "step_payload",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            10,
+            "step_format",
+            "INTEGER",
+            1,
+            "0",
+            0
+          ]
+        ],
+        "count": 2
+      },
+      "gen_metadata": {
+        "columns": [
+          [
+            0,
+            "idx",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "data",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            2,
+            "size",
+            "INTEGER",
+            1,
+            "0",
+            0
+          ]
+        ],
+        "count": 0
+      },
+      "executor_metadata": {
+        "columns": [
+          [
+            0,
+            "idx",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "data",
+            "BLOB",
+            0,
+            null,
+            0
+          ]
+        ],
+        "count": 0
+      },
+      "parent_references": {
+        "columns": [
+          [
+            0,
+            "idx",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "data",
+            "BLOB",
+            0,
+            null,
+            0
+          ]
+        ],
+        "count": 0
+      },
+      "trajectory_metadata_blob": {
+        "columns": [
+          [
+            0,
+            "id",
+            "TEXT",
+            0,
+            "\"main\"",
+            1
+          ],
+          [
+            1,
+            "data",
+            "BLOB",
+            0,
+            null,
+            0
+          ]
+        ],
+        "count": 1
+      },
+      "battle_mode_infos": {
+        "columns": [
+          [
+            0,
+            "idx",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "data",
+            "BLOB",
+            0,
+            null,
+            0
+          ]
+        ],
+        "count": 0
+      }
+    },
+    "steps": [
+      {
+        "idx": 0,
+        "step_type": 14,
+        "status": 3,
+        "step_format": 0,
+        "blobs": {
+          "metadata": {
+            "bytes": 81,
+            "sha256": "2dba7cefbe0b483af25e5adfd6e3b757454998a1b2ab52f8cf53b09127a588f3"
+          },
+          "step_payload": {
+            "bytes": 119,
+            "sha256": "bc9f784716bab851f5b232fda4242bb325c9da2b9db98750b9e1f50441d46c2b"
+          }
+        },
+        "wire_fields": [
+          {
+            "number": 1,
+            "wire": 0,
+            "varint": 14
+          },
+          {
+            "number": 4,
+            "wire": 0,
+            "varint": 3
+          },
+          {
+            "number": 5,
+            "wire": 2,
+            "bytes": 81,
+            "sha256": "2dba7cefbe0b483af25e5adfd6e3b757454998a1b2ab52f8cf53b09127a588f3"
+          },
+          {
+            "number": 19,
+            "wire": 2,
+            "bytes": 29,
+            "sha256": "d79f7f3ec60ad59522d044d06e7729b1bc84635d36aac3a179405031c01dcb55"
+          }
+        ],
+        "synthetic": [
+          {
+            "role": "user",
+            "text": "TASK026_NATIVE_CONTEXT_SEED"
+          }
+        ]
+      },
+      {
+        "idx": 1,
+        "step_type": 15,
+        "status": 3,
+        "step_format": 0,
+        "blobs": {
+          "metadata": {
+            "bytes": 81,
+            "sha256": "c5f4259837d9b5c34f5fa2b77a895db3a44edcd27d38957e74d60ee187ea0625"
+          },
+          "step_payload": {
+            "bytes": 158,
+            "sha256": "77ef8a6035f9c95a2b16fdd53d27f72050a3557946d04a74b614d0698c7f0a48"
+          }
+        },
+        "wire_fields": [
+          {
+            "number": 1,
+            "wire": 0,
+            "varint": 15
+          },
+          {
+            "number": 4,
+            "wire": 0,
+            "varint": 3
+          },
+          {
+            "number": 5,
+            "wire": 2,
+            "bytes": 81,
+            "sha256": "c5f4259837d9b5c34f5fa2b77a895db3a44edcd27d38957e74d60ee187ea0625"
+          },
+          {
+            "number": 20,
+            "wire": 2,
+            "bytes": 68,
+            "sha256": "d0fe3f1bd7de4331302f0969d6d80225b7ba1f63157da194b109126ac6cac9c0"
+          }
+        ],
+        "synthetic": [
+          {
+            "role": "assistant",
+            "text": "TASK026_NATIVE_CONTEXT_REPLY"
+          }
+        ]
+      }
+    ],
+    "native_rows": [
+      {
+        "idx": 0,
+        "step_type": 14,
+        "status": 3,
+        "has_subtrajectory": 0,
+        "metadata": {
+          "bytes": 81,
+          "sha256": "2dba7cefbe0b483af25e5adfd6e3b757454998a1b2ab52f8cf53b09127a588f3"
+        },
+        "error_details": null,
+        "permissions": null,
+        "task_details": null,
+        "render_info": null,
+        "step_payload": {
+          "bytes": 119,
+          "sha256": "bc9f784716bab851f5b232fda4242bb325c9da2b9db98750b9e1f50441d46c2b"
+        },
+        "step_format": 0
+      },
+      {
+        "idx": 1,
+        "step_type": 15,
+        "status": 3,
+        "has_subtrajectory": 0,
+        "metadata": {
+          "bytes": 81,
+          "sha256": "c5f4259837d9b5c34f5fa2b77a895db3a44edcd27d38957e74d60ee187ea0625"
+        },
+        "error_details": null,
+        "permissions": null,
+        "task_details": null,
+        "render_info": null,
+        "step_payload": {
+          "bytes": 158,
+          "sha256": "77ef8a6035f9c95a2b16fdd53d27f72050a3557946d04a74b614d0698c7f0a48"
+        },
+        "step_format": 0
+      }
+    ],
+    "sqlite_header_versions": [
+      1,
+      1
+    ],
+    "codec": {
+      "events": [
+        {
+          "role": "user",
+          "text": "TASK026_NATIVE_CONTEXT_SEED"
+        },
+        {
+          "role": "assistant",
+          "text": "TASK026_NATIVE_CONTEXT_REPLY"
+        }
+      ],
+      "event_provenance": [
+        {
+          "harness": "antigravity",
+          "session_id": "b8715995-d2b3-4a1c-ad90-141efb4f587e",
+          "record_index": 0,
+          "source_id": "4f5a8ffd-fc35-4450-a532-0f571cc84dd9:0",
+          "block_index": null,
+          "event_id": "evt-a15c010f2117e3e66bfa214e5cb89d42d17033a7e4f077b9726c3c7d70b2b335"
+        },
+        {
+          "harness": "antigravity",
+          "session_id": "b8715995-d2b3-4a1c-ad90-141efb4f587e",
+          "record_index": 1,
+          "source_id": "4f5a8ffd-fc35-4450-a532-0f571cc84dd9:1",
+          "block_index": null,
+          "event_id": "evt-9d37aabb304d8656784f8dc283c76491a36dfa2f4494517975672063b500aadf"
+        }
+      ],
+      "record_count": 2,
+      "cursor": {
+        "harness": "antigravity",
+        "session_id": "b8715995-d2b3-4a1c-ad90-141efb4f587e",
+        "format_version": "antigravity-1.5.20-sqlite-step-prefix-v2",
+        "record_count": 2,
+        "prefix_sha256": "220b450ba532afde5c707e9a0faf115e7daeb32139b525ff7ac2381f2e5143e9",
+        "byte_offset": null,
+        "last_record_id": null,
+        "branch_head": null
+      },
+      "provided_prefix_verified": false,
+      "backup_sha256": "1d1452133cea63025bdaa246febbb9dea705077d63e0b05a63e759e0eeba1b84",
+      "losses": [
+        {
+          "reason": "antigravity.omitted_auxiliary_records",
+          "count": 1
+        },
+        {
+          "reason": "antigravity.omitted_message_fields",
+          "count": 1
+        },
+        {
+          "reason": "antigravity.omitted_native_metadata",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "owner": {
+    "pid": 130,
+    "birth": 1796060668.7
+  },
+  "submission": {},
+  "user_status_preserved": true,
+  "saw_api_user": false,
+  "saw_api_reply": false,
+  "product_status_observations": [
+    {
+      "native_id": "",
+      "process": {
+        "created_at": 1796060668.7,
+        "pid": 130
+      },
+      "cwd": "/tmp/task026-context/work",
+      "home": "/tmp/task026-context/home",
+      "target": "/tmp/task026-context/work/.sessions/chosen.json",
+      "generation": "ccfcdd04912d441e80057a4da16c220a",
+      "callback": [
+        1796060669.18,
+        149
+      ],
+      "state": "idle"
+    }
+  ],
+  "last_frame": [
+    "\u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+    "\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.8 Flash (Low)",
+    "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work",
+    "? for shortcuts                                                                                   Gemini 3.8 Flash \u00b7 low",
+    "TASK026_USER_STATUS"
+  ],
+  "exit_before_fixture_cleanup": null,
+  "forced": true,
+  "exit": -9,
+  "final_native_files": {
+    "admission-final-native.db": {
+      "exists": true,
+      "bytes": 49152,
+      "sha256": "22b3e270ce1401432365ebee7eecda765bf312b9275d6b5a5588206c8a676b52",
+      "credential_check": "passed; generated-token/JWT/bearer absent"
+    },
+    "admission-final-native-snapshot.db": {
+      "exists": true,
+      "bytes": 49152,
+      "sha256": "1d1452133cea63025bdaa246febbb9dea705077d63e0b05a63e759e0eeba1b84",
+      "credential_check": "passed; generated-token/JWT/bearer absent"
+    },
+    "admission-final-summary.db": {
+      "exists": true,
+      "bytes": 53248,
+      "sha256": "91c5636a49a146460d062d02324c37555d6b63506ad7c96f9e84c3480b7377d1",
+      "credential_check": "passed; generated-token/JWT/bearer absent"
+    },
+    "admission-final-summary-snapshot.db": {
+      "exists": true,
+      "bytes": 53248,
+      "sha256": "699e0cfb763a1ed65391330988368ea6d6aea0dbcf1bfd94b06e6126f4179e7c",
+      "credential_check": "passed; generated-token/JWT/bearer absent"
+    },
+    "admission-final-cache.pb": {
+      "exists": true,
+      "bytes": 348,
+      "sha256": "568cf05e5e60d74407bbee4430190c3cd47fdbbfbc54ad12dc7da723c8f3519c",
+      "credential_check": "passed; generated-token/JWT/bearer absent"
+    },
+    "admission-final-last-conversations.json": {
+      "exists": false
+    }
+  },
+  "provider": {
+    "discovery": 0,
+    "main": 0,
+    "requests": [],
+    "rejected": [],
+    "fixed_auxiliary": []
+  },
+  "log_diagnostics": [
+    "I1130 17:44:29.030420      92 server.go:3283] ListConversations returning 0 summaries",
+    "I1130 17:44:29.037362       1 hooks_manager.go:54] loaded 1 named hooks from 1 hooks.json file(s)",
+    "I1130 17:44:29.037674       1 model_resolver.go:107] Resolving model gemini-3.8-flash-low",
+    "E1130 17:44:29.038105       1 common.go:384] failed to apply model override: failed to resolve model: model gemini-3.8-flash-low is not recognized as a known model or custom model in settings",
+    "I1130 17:44:29.154569     216 model_resolver.go:107] Resolving model gemini-3.8-flash-low",
+    "I1130 17:44:29.154629     216 model_config_manager.go:375] Propagating selected model override to backend: label=\"Gemini 3.8 Flash (Low)\"",
+    "W1130 17:44:29.156474     226 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\": Get \"https://w",
+    "W1130 17:44:29.156605     226 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.jso",
+    "W1130 17:44:29.157666     253 cache.go:201] Failed to refresh cache in background: admin controls not applicable",
+    "I1130 17:44:29.164771     255 model_config_manager.go:375] Propagating selected model override to backend: label=\"Gemini 3.8 Flash (Low)\"",
+    "I1130 17:44:29.197893     471 manager.go:1192] Full redraw completed (RerenderAll) for conversation  (epoch 0, items 1) in 0s",
+    "I1130 17:44:29.199032     203 hooks_manager.go:54] loaded 1 named hooks from 1 hooks.json file(s)",
+    "W1130 17:44:29.201148     299 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\": Get \"https://w",
+    "W1130 17:44:29.201271     299 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.jso",
+    "I1130 17:44:29.208444     282 manager.go:1712] Slash commands unchanged, skipping update",
+    "I1130 17:44:29.208895     320 manager.go:1712] Slash commands unchanged, skipping update"
+  ],
+  "verified_ids": [],
+  "history": {
+    "snapshot_sha256": "1d1452133cea63025bdaa246febbb9dea705077d63e0b05a63e759e0eeba1b84",
+    "source_file_sha256": "22b3e270ce1401432365ebee7eecda765bf312b9275d6b5a5588206c8a676b52",
+    "tables": {
+      "trajectory_meta": {
+        "columns": [
+          [
+            0,
+            "trajectory_id",
+            "TEXT",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "cascade_id",
+            "TEXT",
+            0,
+            null,
+            0
+          ],
+          [
+            2,
+            "trajectory_type",
+            "INTEGER",
+            0,
+            null,
+            0
+          ],
+          [
+            3,
+            "source",
+            "INTEGER",
+            0,
+            null,
+            0
+          ]
+        ],
+        "count": 1
+      },
+      "steps": {
+        "columns": [
+          [
+            0,
+            "idx",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "step_type",
+            "INTEGER",
+            1,
+            "0",
+            0
+          ],
+          [
+            2,
+            "status",
+            "INTEGER",
+            1,
+            "0",
+            0
+          ],
+          [
+            3,
+            "has_subtrajectory",
+            "numeric",
+            1,
+            "false",
+            0
+          ],
+          [
+            4,
+            "metadata",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            5,
+            "error_details",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            6,
+            "permissions",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            7,
+            "task_details",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            8,
+            "render_info",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            9,
+            "step_payload",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            10,
+            "step_format",
+            "INTEGER",
+            1,
+            "0",
+            0
+          ]
+        ],
+        "count": 2
+      },
+      "gen_metadata": {
+        "columns": [
+          [
+            0,
+            "idx",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "data",
+            "BLOB",
+            0,
+            null,
+            0
+          ],
+          [
+            2,
+            "size",
+            "INTEGER",
+            1,
+            "0",
+            0
+          ]
+        ],
+        "count": 0
+      },
+      "executor_metadata": {
+        "columns": [
+          [
+            0,
+            "idx",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "data",
+            "BLOB",
+            0,
+            null,
+            0
+          ]
+        ],
+        "count": 0
+      },
+      "parent_references": {
+        "columns": [
+          [
+            0,
+            "idx",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "data",
+            "BLOB",
+            0,
+            null,
+            0
+          ]
+        ],
+        "count": 0
+      },
+      "trajectory_metadata_blob": {
+        "columns": [
+          [
+            0,
+            "id",
+            "TEXT",
+            0,
+            "\"main\"",
+            1
+          ],
+          [
+            1,
+            "data",
+            "BLOB",
+            0,
+            null,
+            0
+          ]
+        ],
+        "count": 1
+      },
+      "battle_mode_infos": {
+        "columns": [
+          [
+            0,
+            "idx",
+            "INTEGER",
+            0,
+            null,
+            1
+          ],
+          [
+            1,
+            "data",
+            "BLOB",
+            0,
+            null,
+            0
+          ]
+        ],
+        "count": 0
+      }
+    },
+    "steps": [
+      {
+        "idx": 0,
+        "step_type": 14,
+        "status": 3,
+        "step_format": 0,
+        "blobs": {
+          "metadata": {
+            "bytes": 81,
+            "sha256": "2dba7cefbe0b483af25e5adfd6e3b757454998a1b2ab52f8cf53b09127a588f3"
+          },
+          "step_payload": {
+            "bytes": 119,
+            "sha256": "bc9f784716bab851f5b232fda4242bb325c9da2b9db98750b9e1f50441d46c2b"
+          }
+        },
+        "wire_fields": [
+          {
+            "number": 1,
+            "wire": 0,
+            "varint": 14
+          },
+          {
+            "number": 4,
+            "wire": 0,
+            "varint": 3
+          },
+          {
+            "number": 5,
+            "wire": 2,
+            "bytes": 81,
+            "sha256": "2dba7cefbe0b483af25e5adfd6e3b757454998a1b2ab52f8cf53b09127a588f3"
+          },
+          {
+            "number": 19,
+            "wire": 2,
+            "bytes": 29,
+            "sha256": "d79f7f3ec60ad59522d044d06e7729b1bc84635d36aac3a179405031c01dcb55"
+          }
+        ],
+        "synthetic": [
+          {
+            "role": "user",
+            "text": "TASK026_NATIVE_CONTEXT_SEED"
+          }
+        ]
+      },
+      {
+        "idx": 1,
+        "step_type": 15,
+        "status": 3,
+        "step_format": 0,
+        "blobs": {
+          "metadata": {
+            "bytes": 81,
+            "sha256": "c5f4259837d9b5c34f5fa2b77a895db3a44edcd27d38957e74d60ee187ea0625"
+          },
+          "step_payload": {
+            "bytes": 158,
+            "sha256": "77ef8a6035f9c95a2b16fdd53d27f72050a3557946d04a74b614d0698c7f0a48"
+          }
+        },
+        "wire_fields": [
+          {
+            "number": 1,
+            "wire": 0,
+            "varint": 15
+          },
+          {
+            "number": 4,
+            "wire": 0,
+            "varint": 3
+          },
+          {
+            "number": 5,
+            "wire": 2,
+            "bytes": 81,
+            "sha256": "c5f4259837d9b5c34f5fa2b77a895db3a44edcd27d38957e74d60ee187ea0625"
+          },
+          {
+            "number": 20,
+            "wire": 2,
+            "bytes": 68,
+            "sha256": "d0fe3f1bd7de4331302f0969d6d80225b7ba1f63157da194b109126ac6cac9c0"
+          }
+        ],
+        "synthetic": [
+          {
+            "role": "assistant",
+            "text": "TASK026_NATIVE_CONTEXT_REPLY"
+          }
+        ]
+      }
+    ],
+    "native_rows": [
+      {
+        "idx": 0,
+        "step_type": 14,
+        "status": 3,
+        "has_subtrajectory": 0,
+        "metadata": {
+          "bytes": 81,
+          "sha256": "2dba7cefbe0b483af25e5adfd6e3b757454998a1b2ab52f8cf53b09127a588f3"
+        },
+        "error_details": null,
+        "permissions": null,
+        "task_details": null,
+        "render_info": null,
+        "step_payload": {
+          "bytes": 119,
+          "sha256": "bc9f784716bab851f5b232fda4242bb325c9da2b9db98750b9e1f50441d46c2b"
+        },
+        "step_format": 0
+      },
+      {
+        "idx": 1,
+        "step_type": 15,
+        "status": 3,
+        "has_subtrajectory": 0,
+        "metadata": {
+          "bytes": 81,
+          "sha256": "c5f4259837d9b5c34f5fa2b77a895db3a44edcd27d38957e74d60ee187ea0625"
+        },
+        "error_details": null,
+        "permissions": null,
+        "task_details": null,
+        "render_info": null,
+        "step_payload": {
+          "bytes": 158,
+          "sha256": "77ef8a6035f9c95a2b16fdd53d27f72050a3557946d04a74b614d0698c7f0a48"
+        },
+        "step_format": 0
+      }
+    ],
+    "sqlite_header_versions": [
+      1,
+      1
+    ],
+    "codec": {
+      "events": [
+        {
+          "role": "user",
+          "text": "TASK026_NATIVE_CONTEXT_SEED"
+        },
+        {
+          "role": "assistant",
+          "text": "TASK026_NATIVE_CONTEXT_REPLY"
+        }
+      ],
+      "event_provenance": [
+        {
+          "harness": "antigravity",
+          "session_id": "b8715995-d2b3-4a1c-ad90-141efb4f587e",
+          "record_index": 0,
+          "source_id": "4f5a8ffd-fc35-4450-a532-0f571cc84dd9:0",
+          "block_index": null,
+          "event_id": "evt-a15c010f2117e3e66bfa214e5cb89d42d17033a7e4f077b9726c3c7d70b2b335"
+        },
+        {
+          "harness": "antigravity",
+          "session_id": "b8715995-d2b3-4a1c-ad90-141efb4f587e",
+          "record_index": 1,
+          "source_id": "4f5a8ffd-fc35-4450-a532-0f571cc84dd9:1",
+          "block_index": null,
+          "event_id": "evt-9d37aabb304d8656784f8dc283c76491a36dfa2f4494517975672063b500aadf"
+        }
+      ],
+      "record_count": 2,
+      "cursor": {
+        "harness": "antigravity",
+        "session_id": "b8715995-d2b3-4a1c-ad90-141efb4f587e",
+        "format_version": "antigravity-1.5.20-sqlite-step-prefix-v2",
+        "record_count": 2,
+        "prefix_sha256": "220b450ba532afde5c707e9a0faf115e7daeb32139b525ff7ac2381f2e5143e9",
+        "byte_offset": null,
+        "last_record_id": null,
+        "branch_head": null
+      },
+      "provided_prefix_verified": false,
+      "backup_sha256": "1d1452133cea63025bdaa246febbb9dea705077d63e0b05a63e759e0eeba1b84",
+      "losses": [
+        {
+          "reason": "antigravity.omitted_auxiliary_records",
+          "count": 1
+        },
+        {
+          "reason": "antigravity.omitted_message_fields",
+          "count": 1
+        },
+        {
+          "reason": "antigravity.omitted_native_metadata",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "native_selection_state": {
+    "conversation_summaries.db": {
+      "exists": true,
+      "columns": [
+        [
+          0,
+          "conversation_id",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          1,
+          "title",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ],
+        [
+          2,
+          "preview",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ],
+        [
+          3,
+          "step_count",
+          "INTEGER",
+          1,
+          "0",
+          0
+        ],
+        [
+          4,
+          "last_modified_time",
+          "datetime",
+          1,
+          null,
+          0
+        ],
+        [
+          5,
+          "workspace_uris",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          6,
+          "status",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ],
+        [
+          7,
+          "source",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ],
+        [
+          8,
+          "project_id",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ],
+        [
+          9,
+          "agent_name",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ],
+        [
+          10,
+          "parent_conversation_id",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ],
+        [
+          11,
+          "nesting_depth",
+          "INTEGER",
+          1,
+          "0",
+          0
+        ],
+        [
+          12,
+          "battle_id",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ],
+        [
+          13,
+          "winning_conversation_id",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ],
+        [
+          14,
+          "not_fully_idle",
+          "numeric",
+          1,
+          "false",
+          0
+        ],
+        [
+          15,
+          "killed",
+          "numeric",
+          1,
+          "false",
+          0
+        ],
+        [
+          16,
+          "last_user_input_time",
+          "datetime",
+          1,
+          null,
+          0
+        ],
+        [
+          17,
+          "last_user_input_step_index",
+          "INTEGER",
+          1,
+          "-1",
+          0
+        ],
+        [
+          18,
+          "app_data_dir",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ],
+        [
+          19,
+          "raw_summary",
+          "BLOB",
+          0,
+          null,
+          0
+        ],
+        [
+          20,
+          "group_id",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ]
+      ],
+      "count": 1
+    },
+    "jetbox_summaries_proto.pb": {
+      "exists": true,
+      "bytes": 348,
+      "sha256": "568cf05e5e60d74407bbee4430190c3cd47fdbbfbc54ad12dc7da723c8f3519c"
+    }
+  }
+}

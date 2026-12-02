@@ -1,0 +1,48 @@
+{
+  "revision": "fefb719088dc0157b16f071065daa30434a0b980",
+  "current_main_verified_by_git_ls_remote": "fefb719088dc0157b16f071065daa30434a0b980",
+  "files": [
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/LICENSE",
+      "bytes": 1063,
+      "sha256": "f44a6129dfbf3f2bf68e333d33489361a2113ebe2804e5852eb39adcf58bd35b"
+    },
+    {
+      "path": "docs/antigravity-format.md",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/docs/antigravity-format.md",
+      "bytes": 12797,
+      "sha256": "06e0bd4fd109891f8310713259fa103705c7e8b34aadc4b04f5bfb9f3341d3ab"
+    },
+    {
+      "path": "src/session_migrate/formats/antigravity.py",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/src/session_migrate/formats/antigravity.py",
+      "bytes": 83677,
+      "sha256": "9faa0ed8a3cb8e062183ae390393a24d34c72419035c432699c17f06ec60c8ce"
+    },
+    {
+      "path": "tests/test_antigravity_format.py",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/tests/test_antigravity_format.py",
+      "bytes": 24002,
+      "sha256": "1b670766db96ed676fed0aec404d5d08af4c6421cb86dc321136176292669fd6"
+    },
+    {
+      "path": "tests/test_antigravity_native.py",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/tests/test_antigravity_native.py",
+      "bytes": 15349,
+      "sha256": "e67136faf666dbaefa80241e07c2bd3bfb7cefb79cffdd3df14fab642c40aa28"
+    },
+    {
+      "path": "scripts/validate-antigravity-native.py",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/scripts/validate-antigravity-native.py",
+      "bytes": 18591,
+      "sha256": "1c6b66a13afea90089d9832f4873de2432336b1f997074d19dc0258fb3524d82"
+    },
+    {
+      "path": "tests/offline_provider.py",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/tests/offline_provider.py",
+      "bytes": 13120,
+      "sha256": "7d32864357b473b12296022342afd2810583c75a8d39bc6875528c45957c30cb"
+    }
+  ]
+}

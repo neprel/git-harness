@@ -1,0 +1,14 @@
+{
+  "task": "TASK-006",
+  "old_minimum": ">=6",
+  "new_minimum": ">=7.1.1",
+  "locked_watchdog": "7.1.1",
+  "package_count": 16,
+  "all_package_versions_and_artifacts_unchanged": true,
+  "only_semantic_lock_change": "editable root watchdog requirement specifier; package ordering normalized by uv lock --offline",
+  "required_api": "EventsLostEvent / on_events_lost after inotify watch repair",
+  "introduced_in": "7.1.1",
+  "primary_release": "https://github.com/gorakhargosh/watchdog/releases/tag/v7.1.1",
+  "new_dependencies": 0,
+  "status": "in-progress; independent reviewer must verify"
+}

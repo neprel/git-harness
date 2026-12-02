@@ -1,0 +1,204 @@
+[
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "archive",
+      "-o",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task012-owned-staging-fth5cddv/support.tar",
+      "c1c595de65f7f500ce7e85e17994d1491fbe64c8",
+      "works/tests/__init__.py",
+      "works/tests/support"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--cap-add",
+      "SYS_PTRACE",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "c1e70a37ece6b83c1805bd91e2a232df5d94c504d7fd82e82883663d9cf763dd"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "c1e70a37ece6b83c1805bd91e2a232df5d94c504d7fd82e82883663d9cf763dd"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task012-owned-staging-fth5cddv/support.tar",
+      "c1e70a37ece6b83c1805bd91e2a232df5d94c504d7fd82e82883663d9cf763dd:/tmp/support.tar"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "c1e70a37ece6b83c1805bd91e2a232df5d94c504d7fd82e82883663d9cf763dd",
+      "mkdir",
+      "/tmp/native-support"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "c1e70a37ece6b83c1805bd91e2a232df5d94c504d7fd82e82883663d9cf763dd",
+      "tar",
+      "-xf",
+      "/tmp/support.tar",
+      "-C",
+      "/tmp/native-support",
+      "--strip-components=1"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/works/dist/git_harness-0.1.0-py3-none-any.whl",
+      "c1e70a37ece6b83c1805bd91e2a232df5d94c504d7fd82e82883663d9cf763dd:/tmp/git_harness-0.1.0-py3-none-any.whl"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task012-owned-staging-fth5cddv/owned-runtime-hashes.json",
+      "c1e70a37ece6b83c1805bd91e2a232df5d94c504d7fd82e82883663d9cf763dd:/tmp/owned-runtime-hashes.json"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/owned-native-controller.py",
+      "c1e70a37ece6b83c1805bd91e2a232df5d94c504d7fd82e82883663d9cf763dd:/tmp/owned-native-controller.py"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/owned-native-probe.py",
+      "c1e70a37ece6b83c1805bd91e2a232df5d94c504d7fd82e82883663d9cf763dd:/tmp/owned-native-probe.py"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/owned-native-wire-fixture.json",
+      "c1e70a37ece6b83c1805bd91e2a232df5d94c504d7fd82e82883663d9cf763dd:/tmp/owned-native-wire-fixture.json"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "c1e70a37ece6b83c1805bd91e2a232df5d94c504d7fd82e82883663d9cf763dd",
+      "env",
+      "-i",
+      "HOME=/tmp/task012-install",
+      "PATH=/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "--no-config",
+      "pip",
+      "install",
+      "--offline",
+      "--no-deps",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "/tmp/git_harness-0.1.0-py3-none-any.whl"
+    ],
+    "exit": 0,
+    "stderr": "Resolved 1 package in 2ms\nPrepared 1 package in 5ms\nUninstalled 1 package in 0.73ms\nInstalled 1 package in 2ms\n - git-harness==0.1.0 (from file:///workspace/works)\n + git-harness==0.1.0 (from file:///tmp/git_harness-0.1.0-py3-none-any.whl)\n"
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "c1e70a37ece6b83c1805bd91e2a232df5d94c504d7fd82e82883663d9cf763dd",
+      "env",
+      "-i",
+      "HOME=/tmp/task012-install",
+      "PATH=/usr/local/bin:/usr/bin:/bin",
+      "/workspace/works/.venv/bin/python",
+      "-I",
+      "-B",
+      "-c",
+      "import hashlib,json,git_harness\nfrom pathlib import Path\np=Path(git_harness.__file__).parent\nassert 'site-packages' in str(p)\nh=json.loads(Path('/tmp/owned-runtime-hashes.json').read_text())\nassert len(h)==81\nassert all(hashlib.sha256((p/n).read_bytes()).hexdigest()==d for n,d in h.items())\nprint(json.dumps({'runtime81_exact':True,'installed_origin':str(p),'native_invocations':0}))"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "c1e70a37ece6b83c1805bd91e2a232df5d94c504d7fd82e82883663d9cf763dd"
+    ],
+    "exit": 0,
+    "stderr": ""
+  }
+]

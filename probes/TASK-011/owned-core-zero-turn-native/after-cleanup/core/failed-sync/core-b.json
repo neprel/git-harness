@@ -1,0 +1,8 @@
+{
+  "agent_id": "rigid-cockatoo-x495",
+  "codex": {
+    "session_id": "01a226c6-7dd3-77b1-8123-3dcc3881d844",
+    "socket": "/tmp/gh-codex-g__jsfqo/control.sock"
+  },
+  "harness": "codex"
+}

@@ -1,0 +1,67 @@
+{
+  "task": "TASK-008",
+  "product_revision": "c10da1ce215dca8f0f5e2397211ae85e2aaa0e2d",
+  "python": "3.12.13",
+  "test_interpreter": "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+  "metadata_collection": "uv run --locked python",
+  "platform": "macOS-15.7.5-arm64-arm-64bit",
+  "portable": {
+    "passed": 555,
+    "skipped": 0,
+    "native_deselected": 1,
+    "command": "uv run --locked pytest",
+    "coverage": {
+      "covered_lines": 2335,
+      "num_statements": 2468,
+      "percent_covered": 92.51386321626617,
+      "percent_covered_display": "93",
+      "missing_lines": 133,
+      "excluded_lines": 33,
+      "percent_statements_covered": 94.61102106969206,
+      "percent_statements_covered_display": "95",
+      "num_branches": 778,
+      "num_partial_branches": 104,
+      "covered_branches": 668,
+      "missing_branches": 110,
+      "percent_branches_covered": 85.8611825192802,
+      "percent_branches_covered_display": "86"
+    }
+  },
+  "lint": {
+    "ruff": "passed",
+    "format": "passed",
+    "workflow": "passed",
+    "diff_check": "passed"
+  },
+  "native_harness_tests": 0,
+  "inference_calls": 0,
+  "artifacts": {
+    "git_harness-0.1.0.tar.gz": "6d1f10229d067b53f1e9e8fdca000eac70b965524aa4ee9c3867ea81b784ea0f",
+    "git_harness-0.1.0-py3-none-any.whl": "7d49a1acad5e8309b0744d1def5836fb6051463ef518b5bd11e303174dcc2bb6"
+  },
+  "built_wheel_matches_current_sources": true,
+  "distribution": {
+    "artifacts": [
+      "git_harness-0.1.0-py3-none-any.whl",
+      "git_harness-0.1.0.tar.gz"
+    ],
+    "checks": 23,
+    "result": "passed"
+  },
+  "linux": {
+    "evidence": "linux-verification.json",
+    "python": "3.12.12",
+    "architecture": "aarch64",
+    "focused_passed": 106,
+    "portable_passed": 555,
+    "skipped": 0,
+    "native_deselected": 1,
+    "combined_coverage": 92.42144177449168,
+    "branch_coverage": 85.73264781491002,
+    "ruff": "passed",
+    "no_host_mounts": true,
+    "test_networks": {},
+    "container_removed": true,
+    "product_revision": "c10da1ce215dca8f0f5e2397211ae85e2aaa0e2d"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "source_revision": "34169514dd058f0918b389245ca83a86cc8a60e0",
+  "archive_sha256": "b6d718a2729f42b4511f5e0155a1e916a1e4c8a112424d52b8aa27e9a70c5a76",
+  "wheel_sha256": "6e4f38513269ced0f13a57b4ca3760f5da3a0c253ce27636f71af52d142d09cd",
+  "controller_sha256": "3244083e0d64d373f9b5d773fe22235468c5b3f9d119077608573f4e5985f5c0",
+  "hook_sha256": "0a6e2fc97d3a7dd571d6518d3859700405b4156e9a76eb16dc4ee1efb4416005",
+  "script_sha256": "2115a08195a32d2e79d72dedfe533a22dc66b57a508d9cd4d049336af1dea64a",
+  "fixture_checkpoint": "a2d2bca",
+  "runtime_files_independently_verified": 63,
+  "archive_matches_exact_git": true,
+  "embedded_controller_recorder_match": true,
+  "reviewer_local_responses_smoke": "passed actual HTTP nonstream/new and stream/resume distinct replies",
+  "linux_recorder_smoke": "source hash, payload/env allowlist, actual mock parent and driver0/rm verified",
+  "reviewer_native_executions": 0,
+  "native_launch_limit": 2,
+  "image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad"
+}

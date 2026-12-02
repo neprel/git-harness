@@ -1,0 +1,43 @@
+{
+  "files": [
+    {
+      "root": "core",
+      "path": ".gitignore",
+      "mode": 384,
+      "size": 221,
+      "result": "copied",
+      "copied_size": 221,
+      "sha256": "d0cc630484b0ec0d776eea214f52b637cdc29a5ba757960da42188f46f11c3ad"
+    },
+    {
+      "root": "core",
+      "path": "AGENTS.md",
+      "mode": 384,
+      "size": 375,
+      "result": "copied",
+      "copied_size": 375,
+      "sha256": "be898ce5ad00d1e38a0748dbea160aad09ac15ce8b45bcd5bbd53b21ce514e93"
+    },
+    {
+      "root": "native",
+      "path": "config.toml",
+      "mode": 438,
+      "size": 500,
+      "result": "copied",
+      "copied_size": 500,
+      "sha256": "c9d0b3c158ee202747bc3ea8acb2d07001f4c7848e0ba32a533f86a7c930b953"
+    },
+    {
+      "root": "native",
+      "path": "hooks.json",
+      "mode": 438,
+      "size": 3505,
+      "result": "copied",
+      "copied_size": 3505,
+      "sha256": "ff115943e75a3c466c0b6711c4ecd7ae18ee9117d1f7820e93eeec06db5dd8cd"
+    }
+  ],
+  "copied_bytes": 4601,
+  "complete_regular_files": true,
+  "atomic_snapshot": false
+}

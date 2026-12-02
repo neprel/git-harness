@@ -1,0 +1,239 @@
+EEEEE                                                                    [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_actual_finalizer_appends_suffix_and_uses_captured_segment_limit _
+
+workspace = <tests.support.workspace.Workspace object at 0x1051d23c0>
+
+    @pytest.fixture
+    def captured(workspace):
+        environment = {**workspace.environment, "GIT_HARNESS_HISTORY_MAX_SIZE": "1"}
+        target = Target(workspace.work / "exact.json", workspace.work)
+        adapter = Adapter()
+        process = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+        native = NativeSession(
+            "claude", SID, workspace.work, owner=RuntimeOwner("", process, "synthetic-native-identity")
+        )
+        home = storage.native_home(environment)
+        native = replace(native, history_context=read_context.encode(native, home))
+        committed = register(target, native, adapter, 2, return_receipt=True)
+        owner = registered_owner(target, committed.descriptor)[0]
+        receipt = supervisor.Receipt(target, SID, owner)
+        events = tuple(
+            PortableEvent(
+                f"source-{index}",
+                Provenance("claude", SID, index),
+                EventKind.MESSAGE,
+                MessageContent(text),
+                role,
+                "2026-11-29T00:00:00Z",
+            )
+            for index, (role, text) in enumerate(
+                [
+                    (Role.USER, "checkpointed prefix"),
+                    (Role.ASSISTANT, "unsynced suffix 世界"),
+                ]
+            )
+        )
+        initial, losses = history.serialize(
+            events[:1], SID, workspace.work, timestamp="2026-11-29T00:00:00Z"
+        )
+        extended, more_losses = history.serialize(
+            events, SID, workspace.work, timestamp="2026-11-29T00:00:00Z"
+        )
+>       assert not losses and not more_losses and extended.startswith(initial)
+E       assert (not () and not () and False)
+E        +  where False = <built-in method startswith of bytes object at 0x13c9bec00>(b'{"parentUuid":null,"isSidechain":false,"userType":"external","cwd":"/private/var/folders/_c/9qkspkfn7pl3m133nn9666g4...b6efc9a","timestamp":"2026-11-29T00:00:00Z","type":"user","message":{"role":"user","content":"checkpointed prefix"}}\n')
+E        +    where <built-in method startswith of bytes object at 0x13c9bec00> = b'{"parentUuid":null,"isSidechain":false,"userType":"external","cwd":"/private/var/folders/_c/9qkspkfn7pl3m133nn9666g4...eation_input_tokens":0,"cache_read_input_tokens":0}},"requestId":"req_git_harness_85f13713c76d4e39bf1cd47252d29b2b"}\n'.startswith
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_claude_finalization.py:69: AssertionError
+_ ERROR at setup of test_disabled_finalization_does_not_enable_or_read_native_history _
+
+workspace = <tests.support.workspace.Workspace object at 0x1054bf390>
+
+    @pytest.fixture
+    def captured(workspace):
+        environment = {**workspace.environment, "GIT_HARNESS_HISTORY_MAX_SIZE": "1"}
+        target = Target(workspace.work / "exact.json", workspace.work)
+        adapter = Adapter()
+        process = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+        native = NativeSession(
+            "claude", SID, workspace.work, owner=RuntimeOwner("", process, "synthetic-native-identity")
+        )
+        home = storage.native_home(environment)
+        native = replace(native, history_context=read_context.encode(native, home))
+        committed = register(target, native, adapter, 2, return_receipt=True)
+        owner = registered_owner(target, committed.descriptor)[0]
+        receipt = supervisor.Receipt(target, SID, owner)
+        events = tuple(
+            PortableEvent(
+                f"source-{index}",
+                Provenance("claude", SID, index),
+                EventKind.MESSAGE,
+                MessageContent(text),
+                role,
+                "2026-11-29T00:00:00Z",
+            )
+            for index, (role, text) in enumerate(
+                [
+                    (Role.USER, "checkpointed prefix"),
+                    (Role.ASSISTANT, "unsynced suffix 世界"),
+                ]
+            )
+        )
+        initial, losses = history.serialize(
+            events[:1], SID, workspace.work, timestamp="2026-11-29T00:00:00Z"
+        )
+        extended, more_losses = history.serialize(
+            events, SID, workspace.work, timestamp="2026-11-29T00:00:00Z"
+        )
+>       assert not losses and not more_losses and extended.startswith(initial)
+E       assert (not () and not () and False)
+E        +  where False = <built-in method startswith of bytes object at 0x13c05ca00>(b'{"parentUuid":null,"isSidechain":false,"userType":"external","cwd":"/private/var/folders/_c/9qkspkfn7pl3m133nn9666g4...65ed8d1","timestamp":"2026-11-29T00:00:00Z","type":"user","message":{"role":"user","content":"checkpointed prefix"}}\n')
+E        +    where <built-in method startswith of bytes object at 0x13c05ca00> = b'{"parentUuid":null,"isSidechain":false,"userType":"external","cwd":"/private/var/folders/_c/9qkspkfn7pl3m133nn9666g4...eation_input_tokens":0,"cache_read_input_tokens":0}},"requestId":"req_git_harness_9aa7a1fde4cb4f4581447e7ffbfd7ada"}\n'.startswith
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_claude_finalization.py:69: AssertionError
+_ ERROR at setup of test_real_sync_failure_still_attempts_original_owner_stop __
+
+workspace = <tests.support.workspace.Workspace object at 0x1055c0550>
+
+    @pytest.fixture
+    def captured(workspace):
+        environment = {**workspace.environment, "GIT_HARNESS_HISTORY_MAX_SIZE": "1"}
+        target = Target(workspace.work / "exact.json", workspace.work)
+        adapter = Adapter()
+        process = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+        native = NativeSession(
+            "claude", SID, workspace.work, owner=RuntimeOwner("", process, "synthetic-native-identity")
+        )
+        home = storage.native_home(environment)
+        native = replace(native, history_context=read_context.encode(native, home))
+        committed = register(target, native, adapter, 2, return_receipt=True)
+        owner = registered_owner(target, committed.descriptor)[0]
+        receipt = supervisor.Receipt(target, SID, owner)
+        events = tuple(
+            PortableEvent(
+                f"source-{index}",
+                Provenance("claude", SID, index),
+                EventKind.MESSAGE,
+                MessageContent(text),
+                role,
+                "2026-11-29T00:00:00Z",
+            )
+            for index, (role, text) in enumerate(
+                [
+                    (Role.USER, "checkpointed prefix"),
+                    (Role.ASSISTANT, "unsynced suffix 世界"),
+                ]
+            )
+        )
+        initial, losses = history.serialize(
+            events[:1], SID, workspace.work, timestamp="2026-11-29T00:00:00Z"
+        )
+        extended, more_losses = history.serialize(
+            events, SID, workspace.work, timestamp="2026-11-29T00:00:00Z"
+        )
+>       assert not losses and not more_losses and extended.startswith(initial)
+E       assert (not () and not () and False)
+E        +  where False = <built-in method startswith of bytes object at 0x13c038200>(b'{"parentUuid":null,"isSidechain":false,"userType":"external","cwd":"/private/var/folders/_c/9qkspkfn7pl3m133nn9666g4...0eb00b4","timestamp":"2026-11-29T00:00:00Z","type":"user","message":{"role":"user","content":"checkpointed prefix"}}\n')
+E        +    where <built-in method startswith of bytes object at 0x13c038200> = b'{"parentUuid":null,"isSidechain":false,"userType":"external","cwd":"/private/var/folders/_c/9qkspkfn7pl3m133nn9666g4...eation_input_tokens":0,"cache_read_input_tokens":0}},"requestId":"req_git_harness_70e57f8f12f747219880216a1df34ba4"}\n'.startswith
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_claude_finalization.py:69: AssertionError
+_ ERROR at setup of test_stale_original_label_cannot_append_or_stop_current_owner _
+
+workspace = <tests.support.workspace.Workspace object at 0x10551dcd0>
+
+    @pytest.fixture
+    def captured(workspace):
+        environment = {**workspace.environment, "GIT_HARNESS_HISTORY_MAX_SIZE": "1"}
+        target = Target(workspace.work / "exact.json", workspace.work)
+        adapter = Adapter()
+        process = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+        native = NativeSession(
+            "claude", SID, workspace.work, owner=RuntimeOwner("", process, "synthetic-native-identity")
+        )
+        home = storage.native_home(environment)
+        native = replace(native, history_context=read_context.encode(native, home))
+        committed = register(target, native, adapter, 2, return_receipt=True)
+        owner = registered_owner(target, committed.descriptor)[0]
+        receipt = supervisor.Receipt(target, SID, owner)
+        events = tuple(
+            PortableEvent(
+                f"source-{index}",
+                Provenance("claude", SID, index),
+                EventKind.MESSAGE,
+                MessageContent(text),
+                role,
+                "2026-11-29T00:00:00Z",
+            )
+            for index, (role, text) in enumerate(
+                [
+                    (Role.USER, "checkpointed prefix"),
+                    (Role.ASSISTANT, "unsynced suffix 世界"),
+                ]
+            )
+        )
+        initial, losses = history.serialize(
+            events[:1], SID, workspace.work, timestamp="2026-11-29T00:00:00Z"
+        )
+        extended, more_losses = history.serialize(
+            events, SID, workspace.work, timestamp="2026-11-29T00:00:00Z"
+        )
+>       assert not losses and not more_losses and extended.startswith(initial)
+E       assert (not () and not () and False)
+E        +  where False = <built-in method startswith of bytes object at 0x13c038800>(b'{"parentUuid":null,"isSidechain":false,"userType":"external","cwd":"/private/var/folders/_c/9qkspkfn7pl3m133nn9666g4...5915ec9","timestamp":"2026-11-29T00:00:00Z","type":"user","message":{"role":"user","content":"checkpointed prefix"}}\n')
+E        +    where <built-in method startswith of bytes object at 0x13c038800> = b'{"parentUuid":null,"isSidechain":false,"userType":"external","cwd":"/private/var/folders/_c/9qkspkfn7pl3m133nn9666g4...eation_input_tokens":0,"cache_read_input_tokens":0}},"requestId":"req_git_harness_7c56ae64d90a451480878b1ef5f5dd95"}\n'.startswith
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_claude_finalization.py:69: AssertionError
+_ ERROR at setup of test_saved_route_reads_actual_snapshot_and_validates_captured_environment _
+
+workspace = <tests.support.workspace.Workspace object at 0x10551e650>
+
+    @pytest.fixture
+    def captured(workspace):
+        environment = {**workspace.environment, "GIT_HARNESS_HISTORY_MAX_SIZE": "1"}
+        target = Target(workspace.work / "exact.json", workspace.work)
+        adapter = Adapter()
+        process = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+        native = NativeSession(
+            "claude", SID, workspace.work, owner=RuntimeOwner("", process, "synthetic-native-identity")
+        )
+        home = storage.native_home(environment)
+        native = replace(native, history_context=read_context.encode(native, home))
+        committed = register(target, native, adapter, 2, return_receipt=True)
+        owner = registered_owner(target, committed.descriptor)[0]
+        receipt = supervisor.Receipt(target, SID, owner)
+        events = tuple(
+            PortableEvent(
+                f"source-{index}",
+                Provenance("claude", SID, index),
+                EventKind.MESSAGE,
+                MessageContent(text),
+                role,
+                "2026-11-29T00:00:00Z",
+            )
+            for index, (role, text) in enumerate(
+                [
+                    (Role.USER, "checkpointed prefix"),
+                    (Role.ASSISTANT, "unsynced suffix 世界"),
+                ]
+            )
+        )
+        initial, losses = history.serialize(
+            events[:1], SID, workspace.work, timestamp="2026-11-29T00:00:00Z"
+        )
+        extended, more_losses = history.serialize(
+            events, SID, workspace.work, timestamp="2026-11-29T00:00:00Z"
+        )
+>       assert not losses and not more_losses and extended.startswith(initial)
+E       assert (not () and not () and False)
+E        +  where False = <built-in method startswith of bytes object at 0x13c038e00>(b'{"parentUuid":null,"isSidechain":false,"userType":"external","cwd":"/private/var/folders/_c/9qkspkfn7pl3m133nn9666g4...4b5f915","timestamp":"2026-11-29T00:00:00Z","type":"user","message":{"role":"user","content":"checkpointed prefix"}}\n')
+E        +    where <built-in method startswith of bytes object at 0x13c038e00> = b'{"parentUuid":null,"isSidechain":false,"userType":"external","cwd":"/private/var/folders/_c/9qkspkfn7pl3m133nn9666g4...eation_input_tokens":0,"cache_read_input_tokens":0}},"requestId":"req_git_harness_b8a3600922b347a2a3edb8b88c4264ec"}\n'.startswith
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_claude_finalization.py:69: AssertionError
+=========================== short test summary info ============================
+ERROR tests/integration/test_claude_finalization.py::test_actual_finalizer_appends_suffix_and_uses_captured_segment_limit
+ERROR tests/integration/test_claude_finalization.py::test_disabled_finalization_does_not_enable_or_read_native_history
+ERROR tests/integration/test_claude_finalization.py::test_real_sync_failure_still_attempts_original_owner_stop
+ERROR tests/integration/test_claude_finalization.py::test_stale_original_label_cannot_append_or_stop_current_owner
+ERROR tests/integration/test_claude_finalization.py::test_saved_route_reads_actual_snapshot_and_validates_captured_environment
+5 errors in 0.12s

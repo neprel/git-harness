@@ -1,0 +1,7 @@
+{
+  "pinned": "fefb719088dc0157b16f071065daa30434a0b980",
+  "current_main": "fefb719088dc0157b16f071065daa30434a0b980",
+  "same_revision": true,
+  "verification": "git ls-remote official repository; GitHub commits API returned rate-limit403",
+  "native_invocations": 0
+}

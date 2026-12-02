@@ -1,0 +1,23 @@
+{
+  "freeze": "12e513b",
+  "result": "passed",
+  "hashes_compile": 8,
+  "runtime_exact": 73,
+  "bootstrap_SHA_Git_files": 15,
+  "bootstrap_no_native_exact": true,
+  "reviewer_native_Docker": 0,
+  "metadata": {
+    "source_revision": "ea531bda7b3c1994000ea0b3bc96c72f2f8fbf5e",
+    "archive_sha256": "ab7e8379f397fd8d0aaee4c66e74b514e2cfadba200878fcdea5a462d27193c6",
+    "wheel_sha256": "5ecc9dd6418c71438fdcd4951a1609d6f6ae43dc9e72ad2ca05be9e786e4c69e",
+    "runtime_files": 73,
+    "controller_sha256": "ed83f85d1d569e5808b349d1f6b653f1ebd76c4c6d43b566a8f7d1ebd2bcf623",
+    "exporter_sha256": "8911bc9dc6dcaac71790f3f4d1e469235920eb0389b86192f447fe7290fb6ab8",
+    "protocol_sha256": "35d68cdcbaa67adc667f49aaf9f5b8418820831914a85c7563f543ded6c3a137",
+    "observer_sha256": "80422086658de9bc5af400b664b02c26e548edc8f7ae8b1962aef793f0686ff6",
+    "generator_sha256": "e6515c5c3e2ecc174f5fd74275ab7af51c298808cf14a365ef9fec41388941dd",
+    "driver_sha256": "e952e95e37572cd9dbedd7fc6084f97f5afc53565a47447880aa342421ac06f9",
+    "script_sha256": "a6c10b7a36fe21452904779d0d8999cb33544aa2260cd1b5cdffec4e296466ea",
+    "bootstrap_script_sha256": "8134c91a4659f2dc81a7760fd68299cfc01eef6409ca4a0d3496f81c458ddcd3"
+  }
+}

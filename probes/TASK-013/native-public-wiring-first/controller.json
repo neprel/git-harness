@@ -1,0 +1,13 @@
+{
+  "forced_tui": true,
+  "forced_server": false,
+  "cases": [],
+  "installed_origin": "/tmp/task013-installed/lib/python3.12/site-packages/git_harness/__init__.py",
+  "public_config_first_repeat": true,
+  "backend_pid": 69,
+  "backend_url": "http://127.0.0.1:37153",
+  "result": "failed",
+  "error": "NameError(\"name 'struct' is not defined\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/public-controller.py\", line 48, in <module>\n    fcntl.ioctl(master,termios.TIOCSWINSZ,struct.pack('HHHH',40,120,0,0))\n                                          ^^^^^^\nNameError: name 'struct' is not defined. Did you forget to import 'struct'\n",
+  "server_exit": 0
+}

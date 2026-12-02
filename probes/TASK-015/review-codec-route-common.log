@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/task015-review-067f0e78/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 165 items
+
+tests/integration/test_synchronization.py .............................. [ 18%]
+.........                                                                [ 23%]
+tests/integration/test_history_recovery.py ................              [ 33%]
+tests/unit/test_history_codec.py ..............................          [ 51%]
+tests/unit/test_history_store.py ....................................... [ 75%]
+.........................                                                [ 90%]
+tests/unit/test_history_preview.py ......                                [ 93%]
+tests/unit/test_history_rotation.py ..........                           [100%]
+
+============================= 165 passed in 3.16s ==============================

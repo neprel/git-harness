@@ -1,0 +1,233 @@
+[
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "rev-parse",
+      "21d8e5861c0b90da2d14a5eded3b1f35216ef70c"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "archive",
+      "-o",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-history-fl6oty2c/source.tar",
+      "21d8e5861c0b90da2d14a5eded3b1f35216ef70c",
+      "works",
+      ".github/workflows"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "e3bbb5932ff2ea28cd3c8e32b597bf9eaea27ec40fdc2e8cf3ce0b2eed36afac"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-history-fl6oty2c/source.tar",
+      "e3bbb5932ff2ea28cd3c8e32b597bf9eaea27ec40fdc2e8cf3ce0b2eed36afac:/tmp/source.tar"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "e3bbb5932ff2ea28cd3c8e32b597bf9eaea27ec40fdc2e8cf3ce0b2eed36afac",
+      "tar",
+      "-xf",
+      "/tmp/source.tar",
+      "-C",
+      "/workspace"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "e3bbb5932ff2ea28cd3c8e32b597bf9eaea27ec40fdc2e8cf3ce0b2eed36afac"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "e3bbb5932ff2ea28cd3c8e32b597bf9eaea27ec40fdc2e8cf3ce0b2eed36afac",
+      "env",
+      "-i",
+      "HOME=/tmp/task014-portable",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "python",
+      "-c",
+      "import sys,platform;print(sys.version);print(platform.machine())"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "e3bbb5932ff2ea28cd3c8e32b597bf9eaea27ec40fdc2e8cf3ce0b2eed36afac",
+      "env",
+      "-i",
+      "HOME=/tmp/task014-portable",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "pytest",
+      "-q",
+      "--no-cov",
+      "tests/unit/test_activation.py::test_manual_stop_verified_worker_survives_unknown_native_endpoint"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "e3bbb5932ff2ea28cd3c8e32b597bf9eaea27ec40fdc2e8cf3ce0b2eed36afac",
+      "env",
+      "-i",
+      "HOME=/tmp/task014-portable",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "pytest",
+      "-q",
+      "--no-cov",
+      "tests/unit/test_activation.py::test_manual_stop_verified_worker_survives_unknown_native_endpoint"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "e3bbb5932ff2ea28cd3c8e32b597bf9eaea27ec40fdc2e8cf3ce0b2eed36afac",
+      "env",
+      "-i",
+      "HOME=/tmp/task014-portable",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "pytest",
+      "-q",
+      "--no-cov",
+      "tests/unit/test_activation.py::test_manual_stop_verified_worker_survives_unknown_native_endpoint"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "e3bbb5932ff2ea28cd3c8e32b597bf9eaea27ec40fdc2e8cf3ce0b2eed36afac",
+      "env",
+      "-i",
+      "HOME=/tmp/task014-portable",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "e3bbb5932ff2ea28cd3c8e32b597bf9eaea27ec40fdc2e8cf3ce0b2eed36afac"
+    ],
+    "exit": 0,
+    "stderr": ""
+  }
+]

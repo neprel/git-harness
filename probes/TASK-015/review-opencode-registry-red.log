@@ -1,0 +1,333 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_ test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter[False] _
+
+bridge = (<test_opencode_registration.bridge.<locals>.NativeState object at 0x105d29550>, namespace(pid=49029, create_time=<bou...7')>, exe=<function bridge.<locals>.<lambda> at 0x105d2f380>, uids=<function bridge.<locals>.<lambda> at 0x105d2f420>))
+workspace = <tests.support.workspace.Workspace object at 0x105d28ec0>
+processes = <tests.support.workspace.Processes object at 0x105d29400>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105c6f820>
+previous_available = False
+
+    @pytest.mark.parametrize("previous_available", [False, None, True])
+    def test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter(
+        bridge, workspace, processes, monkeypatch, previous_available
+    ):
+        import git_harness.session as core
+        from git_harness.harnesses import HARNESSES
+        from git_harness.harnesses.base import Activity, ProbeResult
+        from git_harness.processes import ProcessIdentity
+        from tests.support.history_harness import HistoryHarness
+    
+        channel, native_parent = bridge
+        target = core.Target(service.Path(channel.context["target"]), workspace.work)
+        previous_adapter = HistoryHarness("previous", workspace.root / "native")
+        monkeypatch.setitem(HARNESSES, previous_adapter.name, previous_adapter)
+        old = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+        identity = ProcessIdentity(old.pid, psutil.Process(old.pid).create_time())
+        core.register(
+            target,
+            core.NativeSession(
+                "previous",
+                "previous-session",
+                workspace.work,
+                owner=core.RuntimeOwner("", identity, "previous-runtime"),
+            ),
+            previous_adapter,
+            1,
+        )
+        old.terminate()
+        old.wait(timeout=3)
+        previous = read_registration(target)
+        before = target.path.read_bytes()
+        parent = psutil.Process()
+        core.atomic_json(
+            target.runtime_directory / "launch.json",
+            {
+                "version": 1,
+                "boot": core.local_boot(),
+                "previous": core._digest(previous),
+                "harness": "opencode",
+                "session_id": channel.context["session_id"],
+                "child": asdict(ProcessIdentity(native_parent.pid, native_parent.create_time())),
+                "parent": asdict(ProcessIdentity(parent.pid, parent.create_time())),
+            },
+        )
+        calls = []
+    
+        def old_probe(request):
+            calls.append(request)
+            assert request.session.harness == "previous"
+            assert request.session.session_id == "previous-session"
+            assert request.registration_path == target.path
+            return ProbeResult(
+                previous_available,
+                Activity.OFFLINE
+                if previous_available is False
+                else Activity.UNKNOWN
+                if previous_available is None
+                else Activity.BUSY,
+                "synthetic previous backend",
+            )
+    
+        monkeypatch.setattr(previous_adapter, "probe", old_probe)
+        if previous_available is False:
+>           service.run(channel)
+
+/private/tmp/task015-review-f8cb39f1/works/tests/unit/test_opencode_registration.py:327: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+previous-registration.py:227: in run
+    ???
+/private/tmp/task015-review-f8cb39f1/works/src/git_harness/session.py:752: in register
+    data, enrollment = register_locked(target, session, adapter, budget, adapters=adapters)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/private/tmp/task015-review-f8cb39f1/works/src/git_harness/activation.py:872: in register_locked
+    data = _old_guard(target, session, adapter, adapters, budget, previous, entry)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/private/tmp/task015-review-f8cb39f1/works/src/git_harness/activation.py:728: in _old_guard
+    return _prepare_registration(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+target = Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3056/test_cros...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3056/test_cross_harness_helper_rech0/work'))
+session = NativeSession(harness='opencode', session_id='A', launch_directory=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133...p-A","url":"http://127.0.0.1:12345","version":1}'), invocation_id='4e630d9b8af94e51a99f39cf28ab83ef'), enrollment=None)
+adapter = <git_harness.harnesses.opencode.registration.RegistrationAdapter object at 0x105d2a270>
+timeout = 4.998447958845645
+adapters = {'opencode': <git_harness.harnesses.opencode.registration.RegistrationAdapter object at 0x105d2a270>}
+revoked_replacement = False, agent_id = None
+
+    def _prepare_registration(
+        target, session, adapter, timeout, *, adapters=None, revoked_replacement=False, agent_id=None
+    ):
+        from .harnesses.base import ProbeRequest, ProbeResult, Unsupported
+    
+        # A hook can wait behind another mutation. Verify after lock acquisition,
+        # rather than admitting evidence that became stale while waiting.
+        if session.owner is not None and (
+            not session.owner.runtime_id or process_alive(session.owner.process) is not True
+        ):
+            raise GitHarnessError(
+                "uncertain_owner", "new runtime process cannot be verified", ExitCode.UNCERTAIN
+            )
+        previous = read_registration(target) if target.path.exists() else None
+        same = False
+        if previous:
+            old_owner, alive = registered_owner(target, previous)
+            same = (
+                alive is True
+                and old_owner is not None
+                and session.owner is not None
+                and old_owner.process == session.owner.process
+                and old_owner.runtime_id == session.owner.runtime_id
+                and previous["harness"] == session.harness
+                and previous[session.harness]["session_id"] == session.session_id
+            )
+            if not same:
+                if alive is True and not revoked_replacement:
+                    raise GitHarnessError(
+                        "live_owner", "target belongs to another live runtime", ExitCode.CONFLICT
+                    )
+                handoff = False
+                intent = target.runtime_directory / "launch.json"
+                if intent.exists() or intent.is_symlink():
+                    handoff = _launch_handoff(target, previous, session)
+                    if not handoff:
+                        raise GitHarnessError(
+                            "uncertain_owner", "launch handoff is unverified", ExitCode.UNCERTAIN
+                        )
+                if alive is None or handoff:
+                    # A dead local process does not exclude a native server.
+                    # Every valid run handoff needs a fresh native probe too.
+                    # A restored cross-harness descriptor requires an exact live
+                    # run handoff, then fresh old-session proof via its own adapter.
+                    old_adapter = adapter
+                    if previous["harness"] != adapter.name:
+                        old_adapter = (adapters or {}).get(previous["harness"])
+                        if (
+                            old_adapter is None
+                            or old_adapter.name != previous["harness"]
+                            or not handoff
+                        ):
+>                           raise GitHarnessError(
+                                "uncertain_owner",
+                                "previous runtime is unverified",
+                                ExitCode.UNCERTAIN,
+                            )
+E                           git_harness.errors.GitHarnessError: previous runtime is unverified
+
+/private/tmp/task015-review-f8cb39f1/works/src/git_harness/session.py:868: GitHarnessError
+_ test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter[None] _
+
+bridge = (<test_opencode_registration.bridge.<locals>.NativeState object at 0x105d2a510>, namespace(pid=49034, create_time=<bou...7')>, exe=<function bridge.<locals>.<lambda> at 0x106fb4720>, uids=<function bridge.<locals>.<lambda> at 0x106fb47c0>))
+workspace = <tests.support.workspace.Workspace object at 0x105d89a90>
+processes = <tests.support.workspace.Processes object at 0x105d89950>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105c6f6f0>
+previous_available = None
+
+    @pytest.mark.parametrize("previous_available", [False, None, True])
+    def test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter(
+        bridge, workspace, processes, monkeypatch, previous_available
+    ):
+        import git_harness.session as core
+        from git_harness.harnesses import HARNESSES
+        from git_harness.harnesses.base import Activity, ProbeResult
+        from git_harness.processes import ProcessIdentity
+        from tests.support.history_harness import HistoryHarness
+    
+        channel, native_parent = bridge
+        target = core.Target(service.Path(channel.context["target"]), workspace.work)
+        previous_adapter = HistoryHarness("previous", workspace.root / "native")
+        monkeypatch.setitem(HARNESSES, previous_adapter.name, previous_adapter)
+        old = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+        identity = ProcessIdentity(old.pid, psutil.Process(old.pid).create_time())
+        core.register(
+            target,
+            core.NativeSession(
+                "previous",
+                "previous-session",
+                workspace.work,
+                owner=core.RuntimeOwner("", identity, "previous-runtime"),
+            ),
+            previous_adapter,
+            1,
+        )
+        old.terminate()
+        old.wait(timeout=3)
+        previous = read_registration(target)
+        before = target.path.read_bytes()
+        parent = psutil.Process()
+        core.atomic_json(
+            target.runtime_directory / "launch.json",
+            {
+                "version": 1,
+                "boot": core.local_boot(),
+                "previous": core._digest(previous),
+                "harness": "opencode",
+                "session_id": channel.context["session_id"],
+                "child": asdict(ProcessIdentity(native_parent.pid, native_parent.create_time())),
+                "parent": asdict(ProcessIdentity(parent.pid, parent.create_time())),
+            },
+        )
+        calls = []
+    
+        def old_probe(request):
+            calls.append(request)
+            assert request.session.harness == "previous"
+            assert request.session.session_id == "previous-session"
+            assert request.registration_path == target.path
+            return ProbeResult(
+                previous_available,
+                Activity.OFFLINE
+                if previous_available is False
+                else Activity.UNKNOWN
+                if previous_available is None
+                else Activity.BUSY,
+                "synthetic previous backend",
+            )
+    
+        monkeypatch.setattr(previous_adapter, "probe", old_probe)
+        if previous_available is False:
+            service.run(channel)
+            descriptor = channel.output[-1]["receipt"]["descriptor"]
+            assert descriptor["harness"] == "opencode"
+            assert descriptor["previous"]["session_id"] == "previous-session"
+            assert descriptor["opencode"]["session_id"] == channel.context["session_id"]
+        else:
+            with pytest.raises(GitHarnessError) as error:
+                service.run(channel)
+            assert error.value.exit_code == (5 if previous_available is None else 6)
+            assert target.path.read_bytes() == before
+            assert channel.enrolled == {}
+>       assert len(calls) >= 1
+E       assert 0 >= 1
+E        +  where 0 = len([])
+
+/private/tmp/task015-review-f8cb39f1/works/tests/unit/test_opencode_registration.py:338: AssertionError
+_ test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter[True] _
+
+bridge = (<test_opencode_registration.bridge.<locals>.NativeState object at 0x105d2aba0>, namespace(pid=49037, create_time=<bou...7')>, exe=<function bridge.<locals>.<lambda> at 0x106fb53a0>, uids=<function bridge.<locals>.<lambda> at 0x106fb5440>))
+workspace = <tests.support.workspace.Workspace object at 0x105d8a710>
+processes = <tests.support.workspace.Processes object at 0x105d89f90>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105d5a570>
+previous_available = True
+
+    @pytest.mark.parametrize("previous_available", [False, None, True])
+    def test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter(
+        bridge, workspace, processes, monkeypatch, previous_available
+    ):
+        import git_harness.session as core
+        from git_harness.harnesses import HARNESSES
+        from git_harness.harnesses.base import Activity, ProbeResult
+        from git_harness.processes import ProcessIdentity
+        from tests.support.history_harness import HistoryHarness
+    
+        channel, native_parent = bridge
+        target = core.Target(service.Path(channel.context["target"]), workspace.work)
+        previous_adapter = HistoryHarness("previous", workspace.root / "native")
+        monkeypatch.setitem(HARNESSES, previous_adapter.name, previous_adapter)
+        old = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+        identity = ProcessIdentity(old.pid, psutil.Process(old.pid).create_time())
+        core.register(
+            target,
+            core.NativeSession(
+                "previous",
+                "previous-session",
+                workspace.work,
+                owner=core.RuntimeOwner("", identity, "previous-runtime"),
+            ),
+            previous_adapter,
+            1,
+        )
+        old.terminate()
+        old.wait(timeout=3)
+        previous = read_registration(target)
+        before = target.path.read_bytes()
+        parent = psutil.Process()
+        core.atomic_json(
+            target.runtime_directory / "launch.json",
+            {
+                "version": 1,
+                "boot": core.local_boot(),
+                "previous": core._digest(previous),
+                "harness": "opencode",
+                "session_id": channel.context["session_id"],
+                "child": asdict(ProcessIdentity(native_parent.pid, native_parent.create_time())),
+                "parent": asdict(ProcessIdentity(parent.pid, parent.create_time())),
+            },
+        )
+        calls = []
+    
+        def old_probe(request):
+            calls.append(request)
+            assert request.session.harness == "previous"
+            assert request.session.session_id == "previous-session"
+            assert request.registration_path == target.path
+            return ProbeResult(
+                previous_available,
+                Activity.OFFLINE
+                if previous_available is False
+                else Activity.UNKNOWN
+                if previous_available is None
+                else Activity.BUSY,
+                "synthetic previous backend",
+            )
+    
+        monkeypatch.setattr(previous_adapter, "probe", old_probe)
+        if previous_available is False:
+            service.run(channel)
+            descriptor = channel.output[-1]["receipt"]["descriptor"]
+            assert descriptor["harness"] == "opencode"
+            assert descriptor["previous"]["session_id"] == "previous-session"
+            assert descriptor["opencode"]["session_id"] == channel.context["session_id"]
+        else:
+            with pytest.raises(GitHarnessError) as error:
+                service.run(channel)
+>           assert error.value.exit_code == (5 if previous_available is None else 6)
+E           AssertionError: assert <ExitCode.UNCERTAIN: 5> == 6
+E            +  where <ExitCode.UNCERTAIN: 5> = GitHarnessError('previous runtime is unverified').exit_code
+E            +    where GitHarnessError('previous runtime is unverified') = <ExceptionInfo GitHarnessError('previous runtime is unverified') tblen=6>.value
+
+/private/tmp/task015-review-f8cb39f1/works/tests/unit/test_opencode_registration.py:335: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_opencode_registration.py::test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter[False]
+FAILED tests/unit/test_opencode_registration.py::test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter[None]
+FAILED tests/unit/test_opencode_registration.py::test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter[True]
+3 failed, 7 deselected in 0.38s

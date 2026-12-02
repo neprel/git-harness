@@ -1,0 +1,11 @@
+{
+  "interrupted_before_completion": true,
+  "recovered_session": "fa1eff7b-3346-4e58-bcc1-9d30e9f7319f",
+  "reused_session": "fa1eff7b-3346-4e58-bcc1-9d30e9f7319f",
+  "native_candidates": 1,
+  "canonical_events": 4,
+  "canonical_prefix_unchanged": true,
+  "reuse_index_bytes_unchanged": true,
+  "pending_cleared": true,
+  "source": "synthetic portable fixture only; not a cross-harness route"
+}

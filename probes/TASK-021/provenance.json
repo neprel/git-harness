@@ -1,0 +1,30 @@
+{
+  "initial_checkpoint": "94d295b",
+  "fault_checkpoint": "6d93c27",
+  "verified_source_files": [
+    "codex-rs/rollout/src/writer_lock.rs",
+    "codex-rs/rollout/src/writer_lock_tests.rs",
+    "codex-rs/thread-store/src/live_thread.rs",
+    "codex-rs/core/src/session/session.rs",
+    "codex-rs/core/src/session/handlers.rs",
+    "codex-rs/core/src/hook_runtime/executor.rs",
+    "codex-rs/thread-store/src/local/live_writer.rs",
+    "codex-rs/utils/pty/src/process_group.rs",
+    "LICENSE",
+    "NOTICE",
+    "codex-rs/cli/src/main.rs",
+    "codex-rs/hooks/src/registry.rs",
+    "codex-rs/hooks/src/types.rs",
+    "codex-rs/hooks/src/engine/discovery.rs",
+    "codex-rs/hooks/src/events/session_start.rs",
+    "codex-rs/hooks/src/events/session_end.rs",
+    "codex-rs/cli/src/queue_cmd.rs",
+    "codex-rs/hooks/src/engine/command_runner.rs",
+    "codex-rs/hooks/src/engine/plugin_trust.rs",
+    "codex-rs/hooks/src/schema.rs",
+    "codex-rs/hooks/src/events/common.rs",
+    "codex-rs/hooks/schema/generated/session-start.command.input.schema.json",
+    "codex-rs/hooks/schema/generated/session-end.command.input.schema.json"
+  ],
+  "fault_script_driver_and_embedded_controller_match": true
+}

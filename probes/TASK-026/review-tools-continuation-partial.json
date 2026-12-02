@@ -1,0 +1,32 @@
+{
+  "source": "b5e8351e1a82b17b5cf62eb29611e006bc8f4734",
+  "inputs": 562,
+  "raw_hashes": {
+    "candidate.jsonl": "f7a717215b18d3c1ae25e0eb65810e5e4c06705ce98a422d0c741cb5160fc777",
+    "core-import-receipt.json": "de1bac4ebbbfe553d69bd1a149a79c91cada4583054fb379c5390aba8e2815f4",
+    "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate-jetbox_summaries_proto.pb": "47a1a1ad2d4bace3ad397ee723e4af5404e6e2be1542c0731906ef25d0e564e0",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core-pending-result.json": "7847c56f4099f424277a1c1f88e18d249d807a79f28e57ed33643b130560d46c",
+    "hook-Stop-232.json": "f6795ee839595aaf182ea421538b8439133e6b2849db86d3d9e4b5e804ea63d6",
+    "candidate.db": "a54d8589e501453e1d93c17c92da305cd6ee72218faff4e0df928ec707fba19e",
+    "hook-SessionStart-227.json": "83daefb4901acd069d69792335b675cb341591f4fca0d7cb3c4d996b08a77048",
+    "candidate-conversation_summaries.db": "392829fc06b2c3d313185024eb3aa3ae56aac8d38143b408e3cc0ed1275637aa",
+    "capsule.json": "86b484834233ba13a955ee9f086dcc9503935ed31f274e9429adde80debb2fd6",
+    "terms.json": "d2d8bc30b7dda7df967b3170d658ccfee6f1fc560cac92c3d71f8cb240b91396",
+    "driver.json": "5014f9778eb3940bf4508facf97228e1e837e5c9216e1d539e1bba69fba3d424",
+    "core-final-index.json": "3e7b6fef3b393e024c351dbb1f8c837d482517551206e58d45601e6aff036ca8",
+    "core-final.json": "64885e2bb76c05367f73c01c4fdd2d09fd96c4b0909d91f57fb0baedee3b9378",
+    "network.trace": "2aabb64537fbf0ea292914715b6cc793123050960c7665c06c8812cb35d42384",
+    "core-final.jsonl": "e99e9c05e2b28b8e71aceedd1a4a74f95ff5b5bf4a6a10918682d014c610a9df",
+    "core-import-index.json": "91bc416c8aabf98fc19890973eac7e3c48f325ad17a668464f5b2e42d4d37dc3",
+    "core-import.json": "0976d87c79f7405bc916b82ae258995c059090889d0f1291ae218225c9619759"
+  },
+  "trace_bytes": 315129,
+  "elapsed_seconds": 12.18306,
+  "container_absent": true,
+  "native_executions": 0,
+  "tool_context_new_turn_accepted": true,
+  "public_resume_accepted": false,
+  "canonical_prefix_raw_exact": true
+}

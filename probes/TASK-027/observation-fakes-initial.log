@@ -1,0 +1,54 @@
+..............F                                                          [100%]
+=================================== FAILURES ===================================
+__________ test_current_plain_pty_is_separate_from_cat_only_renderer ___________
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2486/test_current_plain_pty_is_sepa0')
+
+    def test_current_plain_pty_is_separate_from_cat_only_renderer(tmp_path):
+        tmux = shutil.which("tmux")
+        assert tmux, "existing tmux test renderer required; do not install automatically"
+        home = tmp_path / "home"
+        home.mkdir()
+        env = {
+            "HOME": str(home),
+            "PATH": str(Path(tmux).parent) + os.pathsep + os.defpath,
+            "TERM": "xterm-256color",
+        }
+        code = (
+            "import os,tty;tty.setraw(0);"
+            "os.write(1,b'\\x1b[2J\\x1b[HOLD WARNING\\r\\n');"
+            "assert os.read(0,1)==b'1';"
+            "os.write(1,b'\\x1b[2J\\x1b[HNEW FRAME\\r\\n');"
+            "assert os.read(0,5)==b'/exit';"
+            "os.write(1,b'/exit');assert os.read(0,1)==b'\\r'"
+        )
+>       view = controller.View([sys.executable, "-I", "-B", "-c", code], env, tmp_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../probes/TASK-027/test_observation_preflight.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../probes/TASK-027/observation_controller.py:45: in __init__
+    self.renderer = Renderer(environment, cwd)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+../probes/TASK-027/observation_controller.py:121: in __init__
+    self.tmux(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <observation_controller.Renderer object at 0x1022141a0>, create = True
+arguments = ('-f', '/dev/null', 'new-session', '-d', '-s', 'render', ...)
+
+    def tmux(self, *arguments, create=False):
+        result = subprocess.run(
+            ["tmux", *([] if create else ["-N"]), "-S", str(self.socket), *arguments],
+            env=self.environment,
+            capture_output=True,
+            timeout=2,
+        )
+        if result.returncode:
+>           raise RuntimeError("private renderer operation failed")
+E           RuntimeError: private renderer operation failed
+
+../probes/TASK-027/observation_controller.py:153: RuntimeError
+=========================== short test summary info ============================
+FAILED ../probes/TASK-027/test_observation_preflight.py::test_current_plain_pty_is_separate_from_cat_only_renderer
+1 failed, 14 passed in 4.99s

@@ -1,0 +1,12 @@
+{
+  "revision": "cc8e2fcfc61fe642afedd93481d7d0c73d4f1aac",
+  "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+  "native_client_invocations": 0,
+  "driver_sha256": "9e52b22bf8b3cdfae5c2e259cada05d9c0b158372b688b622c4e37e22b8e3dc3",
+  "source_archive_sha256": "8826a8c01406ab0ab894da9ea6e76283615bec03b2a3e67a8d906be9daa794b4",
+  "mounts": [],
+  "network": "none",
+  "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+  "error": "RuntimeError(\"['docker', 'exec', 'a861964872c9260ce4a4dc7e4db9d407b72817a070123d2d9ede3536677909ef'] exit1; log full.log\")",
+  "container_removed": true
+}

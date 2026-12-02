@@ -1,0 +1,45 @@
+{
+  "kind": "separate offline qualification; original capsule remains failed",
+  "source_trace_sha256": "088c49d67612d44c3a0ce4a56ce118b38ef994b9f4c6cdbcb2bf5f6b32134a95",
+  "native_invocations_by_analysis": 0,
+  "actual_native_exit": 0,
+  "native_parent_pid": 61,
+  "mcp_child_pid": 141,
+  "managed_hook_pid": 216,
+  "timer_pid": 188,
+  "timeline": {
+    "mcp_SIGTERM_death": "1796006551.049386",
+    "hook_first_exec": "1796006551.110667",
+    "hook_SIGTERM_to_original_timer": "1796006551.817710",
+    "timer_zero_exit_request": "1796006551.831304",
+    "hook_exit_zero": "1796006551.842465",
+    "native_wait_hook_zero": "1796006551.843819",
+    "native_exit_request": "1796006551.862366"
+  },
+  "managed_hook_seconds": "0.731798",
+  "parent_exit_syntax": "split zero argument/resumed plus independent exit status",
+  "full_graph_rows": 22,
+  "actual_assistant_to_user_chain": [
+    "525efb68-5094-4719-80f3-6e1529f47e30",
+    "44c14718-84f8-4ea5-88c2-ec5c6d2b941f",
+    "859acb62-dc6b-418a-bb2e-cff6fbb4b7a4",
+    "3d754c4f-9039-42b8-a067-bf2860ab0606",
+    "97f8d7d3-ea66-44c6-a109-4a0341b5ba07",
+    "0d430c41-2353-40df-a3ea-3e2bdcc00981"
+  ],
+  "canonical_roles_before_reply": [
+    "user"
+  ],
+  "canonical_roles_after_automatic_end": [
+    "user",
+    "assistant"
+  ],
+  "before_manual_sync": true,
+  "original_timer_signalled_by_managed_hook": true,
+  "manual_events_and_checkpoint_noop": true,
+  "stdin_eof": "not established or inferred",
+  "driver_exit": 1,
+  "capsule_result": "failed",
+  "scope_consumed": true,
+  "native_rerun": false
+}

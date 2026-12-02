@@ -1,0 +1,14 @@
+[
+  {
+    "echo_disabled": false,
+    "fresh_frame_file": "renderer-replay-default.txt",
+    "key_prompt_exact": true,
+    "no_selected": true
+  },
+  {
+    "echo_disabled": true,
+    "fresh_frame_file": "renderer-replay-noecho.txt",
+    "key_prompt_exact": true,
+    "no_selected": true
+  }
+]

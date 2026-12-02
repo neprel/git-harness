@@ -1,0 +1,493 @@
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from scripts.report_ci import main as report_main
+from scripts.report_ci import summarize, verify_requirement_map
+from scripts.verify_release import release_identity, verify_owner_guards, verify_repository
+from tests.support.acceptance import CASES, CLIENTS, acceptance_nodes, integration_nodes
+
+pytestmark = pytest.mark.unit
+PRODUCT = Path(__file__).resolve().parents[2]
+WORKFLOWS = PRODUCT.parent / ".github/workflows"
+SHA = "a" * 40
+
+
+def test_manual_and_pr_builds_cannot_be_publications_even_for_tag_like_refs():
+    for event in ("workflow_dispatch", "pull_request"):
+        assert release_identity(event, "refs/tags/v1.0.0", SHA, "1.0.0") is False
+    assert release_identity("push", "refs/tags/v1.0.1", SHA, "1.0.1") is True
+
+
+def test_initial_version_cannot_enter_automatic_tag_publication():
+    with pytest.raises(ValueError, match="initial 1.0.0 manually"):
+        release_identity("push", "refs/tags/v1.0.0", SHA, "1.0.0")
+
+
+def test_first_manual_build_never_reads_publishing_accounts(tmp_path, monkeypatch, capsys):
+    from scripts import verify_release
+
+    (tmp_path / "pyproject.toml").write_text('[project]\nname="git-harness"\nversion="1.0.0"\n')
+    monkeypatch.chdir(tmp_path)
+    for key, value in {
+        "GITHUB_SHA": SHA,
+        "GITHUB_EVENT_NAME": "workflow_dispatch",
+        "GITHUB_REF": "refs/heads/main",
+        "GITHUB_REPOSITORY": "neprel/git-harness",
+        "DEFAULT_BRANCH": "main",
+    }.items():
+        monkeypatch.setenv(key, value)
+    calls = []
+    monkeypatch.setattr(verify_release, "verify_repository", lambda *a, **k: calls.append(k))
+    monkeypatch.setattr(
+        verify_release, "read_json", lambda *a: pytest.fail("publishing setup read")
+    )
+    assert verify_release.main() == 0
+    assert calls == [{"tagged": False}]
+    assert json.loads(capsys.readouterr().out)["mode"] == "build-only"
+
+
+@pytest.mark.parametrize("already_published", [False, True])
+def test_subsequent_release_preserves_identity_settings_and_existing_version_refusal(
+    tmp_path, monkeypatch, capsys, already_published
+):
+    from urllib.error import HTTPError
+
+    from scripts import verify_release
+
+    (tmp_path / "pyproject.toml").write_text('[project]\nname="git-harness"\nversion="1.0.1"\n')
+    monkeypatch.chdir(tmp_path)
+    for key, value in {
+        "GITHUB_SHA": SHA,
+        "GITHUB_EVENT_NAME": "push",
+        "GITHUB_REF": "refs/tags/v1.0.1",
+        "GITHUB_REPOSITORY": "neprel/git-harness",
+        "DEFAULT_BRANCH": "main",
+    }.items():
+        monkeypatch.setenv(key, value)
+    calls, reads = [], []
+    monkeypatch.setattr(verify_release, "verify_repository", lambda *a, **k: calls.append((a, k)))
+    branch, environment, policies = guards()
+
+    def read(url):
+        reads.append(url)
+        if url.endswith("/branches/main"):
+            return branch
+        if url.endswith("/environments/pypi"):
+            return environment
+        if url.endswith("/deployment-branch-policies"):
+            return policies
+        assert url == "https://pypi.org/pypi/git-harness/1.0.1/json"
+        if already_published:
+            return {"info": {"version": "1.0.1"}}
+        raise HTTPError(url, 404, "fixture missing version", {}, None)
+
+    monkeypatch.setattr(verify_release, "read_json", read)
+    if already_published:
+        with pytest.raises(ValueError, match="already exists"):
+            verify_release.main()
+    else:
+        assert verify_release.main() == 0
+        assert json.loads(capsys.readouterr().out)["mode"] == "tag-release"
+    assert calls == [((SHA, "main"), {"tagged": True})]
+    assert len(reads) == 4
+
+
+@pytest.mark.parametrize(
+    "event,ref,sha,version",
+    [
+        ("push", "refs/heads/main", SHA, "0.1.0"),
+        ("push", "refs/tags/v0.2.0", SHA, "0.1.0"),
+        ("push", "refs/tags/v0.1.0", "abc", "0.1.0"),
+        ("push", "refs/tags/v0.1.0rc1", SHA, "0.1.0rc1"),
+        ("workflow_run", "refs/tags/v0.1.0", SHA, "0.1.0"),
+    ],
+)
+def test_forged_release_identity_is_rejected(event, ref, sha, version):
+    with pytest.raises(ValueError):
+        release_identity(event, ref, sha, version)
+
+
+def guards():
+    return (
+        {"protected": True},
+        {
+            "can_admins_bypass": False,
+            "protection_rules": [],
+            "deployment_branch_policy": {"custom_branch_policies": True},
+        },
+        {"branch_policies": [{"type": "tag", "name": "v*"}]},
+    )
+
+
+def test_automatic_release_keeps_tag_restrictions_without_manual_review():
+    branch, environment, policies = guards()
+    verify_owner_guards(branch, environment, policies)
+    for b, e, p in [
+        ({}, environment, policies),
+        (branch, {}, policies),
+        (branch, {**environment, "can_admins_bypass": True}, policies),
+        (
+            branch,
+            {
+                **environment,
+                "protection_rules": [
+                    {"type": "required_reviewers", "reviewers": [{"reviewer": {"login": "neprel"}}]}
+                ],
+            },
+            policies,
+        ),
+        (branch, environment, {"branch_policies": [{"type": "branch", "name": "*"}]}),
+        (branch, environment, {"branch_policies": []}),
+    ]:
+        with pytest.raises(ValueError):
+            verify_owner_guards(b, e, p)
+
+
+def test_exact_checkout_and_default_branch_ancestry_checks_use_argument_arrays(monkeypatch):
+    calls = []
+
+    def git(argv, **kwargs):
+        calls.append(argv)
+        assert kwargs["timeout"] == 30
+        return SHA + "\n" if argv[1:3] == ["rev-parse", "HEAD"] else ""
+
+    monkeypatch.setattr(subprocess, "check_output", git)
+    verify_repository(SHA, "main", tagged=True)
+    assert ["git", "merge-base", "--is-ancestor", SHA, "refs/remotes/origin/main"] in calls
+    with pytest.raises(ValueError, match="checkout"):
+        verify_repository("b" * 40, "main", tagged=True)
+
+
+def test_public_reports_do_not_contain_failure_text_transcripts_or_stdout(tmp_path):
+    xml = tmp_path / "report.xml"
+    xml.write_text(
+        '<testsuites><testsuite><testcase><failure message="SYNTHETIC_SECRET">'
+        "SYNTHETIC_TRANSCRIPT</failure><system-out>SYNTHETIC_PROMPT</system-out>"
+        "</testcase><testcase><skipped/></testcase></testsuite></testsuites>"
+    )
+    coverage = tmp_path / "coverage.json"
+    coverage.write_text(json.dumps({"totals": {"num_branches": 20, "covered_branches": 17}}))
+    result = summarize(xml, coverage)
+    assert result == {"tests": 2, "failures": 1, "errors": 0, "skipped": 1, "branch_coverage": 85}
+    assert "SYNTHETIC" not in json.dumps(result)
+    verify_requirement_map(PRODUCT)
+
+
+def test_incomplete_native_cases_cannot_be_replaced_with_version_only_tests(tmp_path):
+    folder = tmp_path / "tests/native"
+    folder.mkdir(parents=True)
+    path = folder / "acceptance.json"
+    path.write_text(json.dumps({"schema_version": 1, "clients": {}}))
+    with pytest.raises(ValueError, match="incomplete"):
+        acceptance_nodes("codex", root=tmp_path)
+    entry = {
+        "cases": dict.fromkeys(CASES, "tests/native/test_pinned_version.py::test_version"),
+    }
+    path.write_text(json.dumps({"schema_version": 1, "clients": {"codex": entry}}))
+    (folder / "test_pinned_version.py").touch()
+    with pytest.raises(ValueError, match="version gate"):
+        acceptance_nodes("codex", root=tmp_path)
+    (folder / "test_actual.py").write_text("def test_acceptance(): pass\n")
+    entry["cases"] = dict.fromkeys(CASES, "tests/native/test_actual.py::test_acceptance")
+    path.write_text(json.dumps({"schema_version": 1, "clients": {"codex": entry}}))
+    assert acceptance_nodes("codex", root=tmp_path) == [
+        "tests/native/test_actual.py::test_acceptance"
+    ]
+
+
+def test_lifecycle_cases_and_shared_integration_are_independent_gates():
+    nodes = acceptance_nodes("opencode")
+    assert set(nodes) == {
+        "tests/native/test_opencode.py::test_root_family",
+        "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
+        "tests/native/test_opencode.py::test_send_queue_and_retirement",
+        "tests/native/test_opencode.py::test_cold_history_and_core_resume",
+    }
+    assert acceptance_nodes("codex") == ["tests/native/test_codex.py::test_owned_core_composition"]
+    assert acceptance_nodes("pi") == ["tests/native/test_pi.py::test_owned_core_composition"]
+    assert CLIENTS == ("codex", "claude", "opencode", "pi", "antigravity")
+    assert integration_nodes() == [
+        "tests/integration/test_cross_harness_routes.py::test_real_core_source_codec_to_destination_codec",
+        "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch",
+    ]
+    assert acceptance_nodes("claude") == [
+        "tests/native/test_claude.py::test_owned_core_ordinary",
+        "tests/native/test_claude.py::test_channels_existing_tui",
+    ]
+    assert acceptance_nodes("antigravity") == [
+        "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
+        "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers",
+    ]
+    shared = integration_nodes()[1]
+    assert all(shared not in acceptance_nodes(client) for client in CLIENTS)
+
+
+@pytest.mark.parametrize("change", ["missing", "version", "wrong_group", "outside"])
+def test_integration_map_cannot_substitute_missing_or_unrelated_nodes(tmp_path, change):
+    value = json.loads((PRODUCT / "tests/native/acceptance.json").read_text())
+    for node in value["integration"].values():
+        path = tmp_path / node.split("::")[0]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.touch()
+    if change == "missing":
+        value["integration"].pop("native_cycle")
+    elif change == "version":
+        node = "tests/native/test_pinned_version.py::test_version"
+        (tmp_path / node.split("::")[0]).touch()
+        value["integration"]["native_cycle"] = node
+    elif change == "wrong_group":
+        value["integration"]["native_cycle"] = value["integration"]["synthetic_routes"]
+    else:
+        outside = tmp_path / "elsewhere.py"
+        outside.touch()
+        value["integration"]["native_cycle"] = "tests/native/../../elsewhere.py::test_other"
+    (tmp_path / "tests/native/acceptance.json").write_text(json.dumps(value))
+    with pytest.raises(ValueError, match="native_cycle"):
+        integration_nodes(root=tmp_path)
+
+
+def test_native_release_report_checks_executable_map_without_claiming_execution():
+    result = subprocess.run(
+        [sys.executable, "scripts/check_native_acceptance.py"],
+        cwd=PRODUCT,
+        capture_output=True,
+        text=True,
+        timeout=10,
+    )
+    assert result.returncode == 0
+    assert json.loads(result.stdout) == {"complete": True, "requirements": []}
+
+
+@pytest.mark.parametrize("suite", ["adapter", "acceptance", "cycle"])
+def test_native_runner_keeps_shared_cycle_out_of_per_client_jobs(monkeypatch, tmp_path, suite):
+    from types import SimpleNamespace
+
+    from scripts import run_native
+    from tests.support import acceptance
+
+    calls, selections = [], []
+    monkeypatch.chdir(PRODUCT)
+    monkeypatch.setattr(run_native, "enable_loopback", lambda: None)
+    monkeypatch.setattr(run_native, "verify_isolation", lambda: {})
+    monkeypatch.setattr(run_native.sys, "platform", "linux")
+    monkeypatch.setitem(
+        run_native.sys.modules, "pytest", SimpleNamespace(main=lambda args: calls.append(args) or 0)
+    )
+
+    def selected(client, **options):
+        selections.append((client, options))
+        return ["tests/native/test_opencode.py::test_root_family"]
+
+    monkeypatch.setattr(acceptance, "acceptance_nodes", selected)
+    monkeypatch.setattr(acceptance, "integration_nodes", lambda: ["synthetic-node", "native-cycle"])
+    assert (
+        run_native.main(
+            [
+                "--inside",
+                "--suite",
+                suite,
+                "--manifest",
+                str(tmp_path / "manifest.json"),
+                "--client",
+                "opencode",
+            ]
+        )
+        == 0
+    )
+    if suite == "cycle":
+        assert not selections and calls[0][-1] == "native-cycle"
+        assert "synthetic-node" not in calls[0]
+    else:
+        assert selections == [("opencode", {})]
+        assert calls[0][-1] == "tests/native/test_opencode.py::test_root_family"
+
+
+def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
+    workflows = {p.stem: json.loads(p.read_text()) for p in WORKFLOWS.glob("*.yml")}
+    portable = workflows["_portable"]["jobs"]["portable"]
+    assert portable["strategy"]["matrix"] == {
+        "os": ["ubuntu-latest", "macos-latest"],
+        "python": ["3.11", "3.12", "3.13"],
+    }
+    for name, workflow in workflows.items():
+        assert "pull_request_target" not in workflow["on"]
+        assert workflow["permissions"] == {"contents": "read"}
+        for job_name, job in workflow["jobs"].items():
+            if "uses" in job:
+                continue
+            assert job["timeout-minutes"] > 0
+            for step in job["steps"]:
+                if "uses" in step:
+                    _, _, sha = step["uses"].partition("@")
+                    assert len(sha) == 40 and all(c in "0123456789abcdef" for c in sha)
+            if "permissions" in job:
+                assert name == "release" and job_name == "publish"
+    release = workflows["release"]
+    publish = release["jobs"]["publish"]
+    assert publish["permissions"] == {"id-token": "write"}
+    assert publish["environment"]["name"] == "pypi"
+    assert "github.event_name == 'push'" in publish["if"]
+    assert "github.ref != 'refs/tags/v1.0.0'" in publish["if"]
+    assert {"build", "native-acceptance", "portable", "native-foundation", "identity"} == set(
+        publish["needs"]
+    )
+    assert len(publish["steps"]) == 2
+    assert all("run" not in s and "checkout" not in s["uses"] for s in publish["steps"])
+    assert publish["steps"][0]["with"]["name"] == "distributions-${{ github.sha }}"
+    assert publish["steps"][1]["with"] == {
+        "packages-dir": "dist/",
+        "attestations": True,
+        "skip-existing": False,
+    }
+    assert "workflow_dispatch" in release["on"]
+    assert "native-acceptance" in release["jobs"]["build"]["needs"]
+    # CI owns PR Native execution. Manual/tag Release still executes the gate
+    # and produces its exact artifacts; PR keeps portable build/install checks.
+    assert release["jobs"]["native-acceptance"]["if"] == "github.event_name != 'pull_request'"
+    assert release["jobs"]["build"]["if"] == "github.event_name != 'pull_request'"
+    assert "if" not in workflows["ci"]["jobs"]["native-acceptance"]
+
+
+def test_native_foundation_never_executes_clients_outside_offline_docker():
+    workflow = json.loads((WORKFLOWS / "_native-foundation.yml").read_text())
+    steps = workflow["jobs"]["native-foundation"]["steps"]
+    runs = [step["run"] for step in steps if "run" in step]
+    assert len(runs) == 2
+    build, execute = runs
+    assert "docker build" in build and "NATIVE_CLIENT=$NATIVE_CLIENT" in build
+    assert "scripts/run_native.py" not in build
+    assert "docker create --network none" in execute
+    assert "--cap-drop ALL --cap-add SYS_PTRACE" in execute
+    assert "--security-opt no-new-privileges" in execute
+    assert "--entrypoint /usr/local/bin/uv" in execute
+    assert "--inside" in execute and "--suite foundation" in execute
+    assert "docker start --attach" in execute and "trap finish EXIT" in execute
+    assert "mkdir -p reports || harness_result=1" in execute
+    assert "docker rm --force" in execute and "docker inspect" in execute
+    assert "{{.State.ExitCode}}" in execute
+    assert "--mount" not in execute and "--volume" not in execute
+    dockerfile = (PRODUCT / "tests/native/Dockerfile.foundation").read_text()
+    assert "scripts/provision_native.py" in dockerfile
+    assert "scripts/run_native.py" not in dockerfile and "pytest" not in dockerfile
+
+
+@pytest.mark.parametrize("covered,expected", [(8499, 1), (8500, 0), (8501, 0)])
+def test_report_cli_enforces_actual_branch_floor_at_boundary(
+    tmp_path, monkeypatch, covered, expected
+):
+    junit = tmp_path / "junit.xml"
+    junit.write_text("<testsuites><testsuite><testcase/></testsuite></testsuites>")
+    coverage = tmp_path / "coverage.json"
+    coverage.write_text(
+        json.dumps(
+            {
+                "totals": {
+                    "num_branches": 10000,
+                    "covered_branches": covered,
+                    # A high combined percentage must not conceal a failed branch floor.
+                    "percent_covered": 99.99,
+                }
+            }
+        )
+    )
+    output = tmp_path / "summary.json"
+    monkeypatch.setattr(
+        "sys.argv",
+        [
+            "report_ci.py",
+            "--junit",
+            str(junit),
+            "--coverage",
+            str(coverage),
+            "--output",
+            str(output),
+        ],
+    )
+    assert report_main() == expected
+    report = json.loads(output.read_text())
+    assert report["branch_coverage"] == covered / 100
+    assert report["tests"] == 1 and report["failures"] == report["errors"] == report["skipped"] == 0
+
+
+def test_native_failure_facts_are_exported_before_owned_pytest_directory_is_removed(
+    monkeypatch, tmp_path
+):
+    from types import SimpleNamespace
+
+    from scripts import run_native
+    from tests.support import acceptance, native_isolation
+
+    monkeypatch.chdir(PRODUCT)
+    monkeypatch.setattr(run_native, "enable_loopback", lambda: None)
+    monkeypatch.setattr(run_native, "verify_isolation", lambda: {})
+    monkeypatch.setattr(run_native.sys, "platform", "linux")
+    monkeypatch.setattr(run_native.tempfile, "gettempdir", lambda: str(tmp_path))
+    monkeypatch.setattr(acceptance, "acceptance_nodes", lambda client: ["fixture-node"])
+    roots = []
+
+    def pytest_main(arguments):
+        root = Path(arguments[arguments.index("--basetemp") + 1])
+        roots.append(root)
+        output = root / "case" / "private"
+        output.mkdir(parents=True)
+        native_isolation.record_failure(
+            output,
+            "codex",
+            {
+                "result": "failed",
+                "controller_exit": 1,
+                "controller": {"error_type": "AssertionError", "error_line": 386},
+            },
+        )
+        (output.parent / "native-observation.json").write_text(
+            json.dumps(
+                {"primary_native_canonical_events": 7, "displayed_trigger_events_not_persisted": 3}
+            )
+        )
+        (root / "casecurrent").symlink_to(output.parent, target_is_directory=True)
+        junit = Path(arguments[arguments.index("--junitxml") + 1])
+        junit.write_text(
+            '<testsuites><testsuite><testcase><failure message="PRIVATE" />'
+            "</testcase></testsuite></testsuites>"
+        )
+        return 1
+
+    monkeypatch.setitem(run_native.sys.modules, "pytest", SimpleNamespace(main=pytest_main))
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "node": {"version": "fixture", "sha256": "0" * 64, "archive_sha256": "0" * 64},
+                "clients": {"codex": {"version": "fixture", "sha256": "0" * 64}},
+            }
+        )
+    )
+    output = tmp_path / "report.json"
+    assert (
+        run_native.main(
+            [
+                "--inside",
+                "--client",
+                "codex",
+                "--manifest",
+                str(manifest),
+                "--suite",
+                "acceptance",
+                "--report",
+                str(output),
+            ]
+        )
+        == 1
+    )
+    report = json.loads(output.read_text())
+    assert report["tests"] == report["failures"] == report["exit"] == 1
+    assert report["failure_facts"][0]["error_line"] == 386
+    assert report["observations"] == [
+        {"primary_native_canonical_events": 7, "displayed_trigger_events_not_persisted": 3}
+    ]
+    assert "PRIVATE" not in output.read_text()
+    assert not roots[0].exists()

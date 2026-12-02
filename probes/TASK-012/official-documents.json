@@ -1,0 +1,18 @@
+[
+  {
+    "url": "https://code.claude.com/docs/en/hooks.md",
+    "error": "<HTTPError 403: 'Forbidden'>"
+  },
+  {
+    "url": "https://code.claude.com/docs/en/channels.md",
+    "error": "<HTTPError 403: 'Forbidden'>"
+  },
+  {
+    "url": "https://code.claude.com/docs/en/settings.md",
+    "error": "<HTTPError 403: 'Forbidden'>"
+  },
+  {
+    "url": "https://code.claude.com/docs/en/env-vars.md",
+    "error": "<HTTPError 403: 'Forbidden'>"
+  }
+]

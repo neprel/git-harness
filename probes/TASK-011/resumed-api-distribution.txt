@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/Users/neprel/W/Dev/N/git-harness/works/scripts/verify_distribution.py", line 216, in <module>
+    main()
+  File "/Users/neprel/W/Dev/N/git-harness/works/scripts/verify_distribution.py", line 194, in main
+    version = run(
+              ^^^^
+  File "/Users/neprel/W/Dev/N/git-harness/works/scripts/verify_distribution.py", line 90, in run
+    result = subprocess.run(
+             ^^^^^^^^^^^^^^^
+  File "/Users/neprel/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/neprel/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/neprel/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/Users/neprel/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/Users/neprel/.local/bin/uvx', '--no-config', '--isolated', '--from', '/Users/neprel/W/Dev/N/git-harness/works/dist/git_harness-0.1.0-py3-none-any.whl', 'git-harness', '--version']' timed out after 120 seconds

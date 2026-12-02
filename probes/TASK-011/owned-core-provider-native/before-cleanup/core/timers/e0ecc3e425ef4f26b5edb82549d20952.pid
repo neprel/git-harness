@@ -1,0 +1,1 @@
+{"pid": 427, "created_at": 1795949302.93, "agent_id": "sweltering-echidna-lawg", "cwd": "/tmp/task011-owned/work", "command": ["/tmp/task011-installed/bin/python", "-I", "-m", "git_harness", "timer", "--target", "/tmp/task011-owned/work/core-c.json", "--every", "1h", "--name", "imported-c"], "name": "imported-c"}

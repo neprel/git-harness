@@ -1,0 +1,41 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 617B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/git-harness-task018-remaining-diagnostics:current
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/git-harness-task018-remaining-diagnostics:current@sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e
+#4 resolve docker.io/library/git-harness-task018-remaining-diagnostics:current@sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 3.64MB 0.0s done
+#5 DONE 0.1s
+
+#6 [2/4] WORKDIR /workspace/works
+#6 CACHED
+
+#7 [3/4] COPY works /workspace/works
+#7 DONE 0.1s
+
+#8 [4/4] RUN uv run --locked --offline --no-sync python -c "from pathlib import Path; import git_harness; root=Path(git_harness.__file__).parent; files=[p for p in root.rglob('*') if p.suffix in {'.py','.ts','.js'}]; assert len(files)==111; assert all(p.read_bytes()==(Path('src/git_harness')/p.relative_to(root)).read_bytes() for p in files); print('111 current installed runtime files exact')"
+#8 0.080 111 current installed runtime files exact
+#8 DONE 0.1s
+
+#9 exporting to image
+#9 exporting layers 0.1s done
+#9 exporting manifest sha256:16492c9ff67c7e8b17af01ba70330dc10780e1b314ade4ed2e2a0f3a47e3fe44
+#9 exporting manifest sha256:16492c9ff67c7e8b17af01ba70330dc10780e1b314ade4ed2e2a0f3a47e3fe44 done
+#9 exporting config sha256:3bc91ff91f034bdf904bb4844ef9fb7229dff3f3374388ad9c4d15ec644be85d done
+#9 exporting attestation manifest sha256:d64d76e0e18261ffe85af37df85f664b9c5373c25845618f16cb8f29bd70b782 done
+#9 exporting manifest list sha256:a11d7c0b875038816901b0084702f94cfba446e4fb1375db3d7e3e7d576f200f done
+#9 naming to docker.io/library/git-harness-task018-tty-alias:current done
+#9 unpacking to docker.io/library/git-harness-task018-tty-alias:current 0.0s done
+#9 DONE 0.1s

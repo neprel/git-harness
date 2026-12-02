@@ -1,0 +1,25 @@
+{
+  "source": "70bde7e232050e064b89e7cfd8d76a3d143d9c7b",
+  "inputs": 602,
+  "raw_hashes": {
+    "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hook-Stop-137.json": "5610879e80a45b9870d653cde4f7325199b9b97e8564de9a98fbf3582ada9192",
+    "hook-Stop-181.json": "946e12a243f8862359f9c8cb84f71278788761a0f46766e74d9c1aefd5ca97e7",
+    "capsule.json": "e84dbfdc845c3cf653f95c2ca38e1a5f08b1ff1bc8991c0f9b1fc2a2dd56cf46",
+    "terms.json": "1a2c7f22ed96c3729a51dd272b7356062474ea20be7adcbc3292f083c78b74e8",
+    "driver.json": "3b8a0820aeedab1c3e522848379fcd6b17b9e604e6ada0bd859138b9aa2844a1",
+    "hook-SessionStart-127.json": "af37d3b70c49c7d846666d74dab1b450f31ac5afbc79328ad2d6f774e41adacb",
+    "network.trace": "264d3ce039f683f6b332e4e9b7749e12617b02be6224cc6228726e5197e942b3"
+  },
+  "trace_bytes": 216290,
+  "elapsed_seconds": 8.524919,
+  "container_absent": true,
+  "reviewer_native_executions": 0,
+  "private_controls_passed": 9,
+  "private_seconds": 1.24,
+  "same_sid_completed_from_turn_accepted": true,
+  "self_sender_real_registration_only": true,
+  "distinct_sender_route_accepted": false,
+  "full_task_accepted": false
+}

@@ -1,0 +1,106 @@
+FREAD_RESULT 5
+READ_ELAPSED 1.1470361249521375 REQUEST_TIMEOUT 0.5
+F
+=================================== FAILURES ===================================
+____________________ test_wal_public_candidate_then_launch _____________________
+
+native = ({'version': 1, 'mode': 'managed', 'service_file': '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of.../_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2086/test_wal_public_candidate_then0/native-calls.jsonl'))
+workspace = <tests.support.workspace.Workspace object at 0x101105fd0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1015ef230>
+capsys = <_pytest.capture.CaptureFixture object at 0x101597620>
+
+    def test_wal_public_candidate_then_launch(native,workspace,monkeypatch,capsys):
+        from tests.unit.test_opencode_cold import test_public_cli_cold_candidate_preview_refuses_then_actual_recovers_once
+        selected, _, _, _=native
+        db=sqlite3.connect(selected['database'])
+        db.execute('PRAGMA journal_mode=WAL')
+        db.close()
+>       test_public_cli_cold_candidate_preview_refuses_then_actual_recovers_once(native,workspace,monkeypatch,capsys)
+
+/private/tmp/git-harness-review-TASK-013-e781603/works/tests/unit/reviewer_cold_probe.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/private/tmp/git-harness-review-TASK-013-e781603/works/tests/unit/test_opencode_cold.py:306: in test_public_cli_cold_candidate_preview_refuses_then_actual_recovers_once
+    plan = destination.launch(
+/private/tmp/git-harness-review-TASK-013-e781603/works/src/git_harness/harnesses/opencode/adapter.py:61: in launch
+    return plan(request)
+           ^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = LaunchRequest(launch_directory=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/py...neprel/pytest-2086/test_wal_public_candidate_then0/home/.pi/agent'}, session_id='ses_5919006e9db34ab29b3443d8fadfeadc')
+
+    def plan(request):
+        path = selected_file(str(request.registration_path))
+        argv = ("opencode",)
+        if request.session_id is not None:
+            native_id(request.session_id)
+            argv += ("--session", request.session_id)
+        environment = {**request.environment, REGISTRATION: str(path)}
+        if request.session_id is not None:
+            from ...history import HistoryStore, SourceIdentity
+            from ...session import Target, native_session, read_registration
+            from . import cold, origin, profile, read_context
+            from .witness import reference
+    
+            target = Target(path, request.launch_directory)
+            selected = None
+            captured_cwd = request.launch_directory
+            if path.is_file():
+                data = read_registration(target)
+                if (
+                    data["harness"] == "opencode"
+                    and data["opencode"]["session_id"] == request.session_id
+                ):
+                    native = native_session(target, data)
+                    if native.enrollment is not None:
+                        selected = reference(native.enrollment)[0].get("origin")
+                        captured_cwd = native.launch_directory
+            snapshot = HistoryStore(target).snapshot()
+            entry = (
+                snapshot.sessions.get(SourceIdentity("opencode", request.session_id).key)
+                if snapshot is not None
+                else None
+            )
+            if entry is not None and entry.history_context is not None:
+                context = read_context.parse(entry.history_context, request.session_id)
+                if selected is not None and selected != context.origin:
+                    raise ValueError("native launch origin disagrees with selected proof")
+                selected, captured_cwd = context.origin, context.launch_directory
+            if selected is not None and selected["database"] != ":memory:":
+                _, routed = profile.selected(request.environment, selected)
+                if origin.offline(selected):
+                    # A pure plan cannot run native recovery/migrations. Refuse an
+                    # uncheckpointed store rather than ignore a possibly pending WAL.
+                    if Path(selected["database"] + "-wal").exists():
+>                       raise ValueError("native storage needs a verified actual history read")
+E                       ValueError: native storage needs a verified actual history read
+
+/private/tmp/git-harness-review-TASK-013-e781603/works/src/git_harness/harnesses/opencode/launch.py:68: ValueError
+_________________________ test_cold_read_total_timeout _________________________
+
+native = ({'version': 1, 'mode': 'managed', 'service_file': '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of...rs/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2086/test_cold_read_total_timeout0/native-calls.jsonl'))
+
+    def test_cold_read_total_timeout(native):
+        from git_harness.harnesses.opencode import adapter, read
+        from git_harness.harnesses.base import ReadHistoryRequest
+        from git_harness.errors import GitHarnessError
+        selected, request, _, _=native
+        written=adapter.Adapter().write_history(request)
+        gc.collect()
+        db=sqlite3.connect(selected['database'])
+        db.execute('PRAGMA journal_mode=WAL')
+        db.execute('PRAGMA locking_mode=EXCLUSIVE')
+        db.execute('BEGIN EXCLUSIVE')
+        start=time.monotonic()
+        try:
+            try: read.read(ReadHistoryRequest(written.session, .5))
+            except GitHarnessError as error: print('READ_RESULT',int(error.exit_code))
+            elapsed=time.monotonic()-start
+            print('READ_ELAPSED',elapsed,'REQUEST_TIMEOUT',.5)
+>           assert elapsed < .85
+E           assert 1.1470361249521375 < 0.85
+
+/private/tmp/git-harness-review-TASK-013-e781603/works/tests/unit/reviewer_cold_probe.py:66: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/reviewer_cold_probe.py::test_wal_public_candidate_then_launch
+FAILED tests/unit/reviewer_cold_probe.py::test_cold_read_total_timeout - asse...
+2 failed in 2.16s

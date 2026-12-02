@@ -1,0 +1,37 @@
+{
+  "product_revision": "3fb58ec",
+  "corrected_test_revision": "dba5eafb92bc84bfd4f5720e273ef29624301fca",
+  "macos": {
+    "passed": 2195,
+    "native_deselected": 5,
+    "seconds": 72.4,
+    "evidence": "candidate-macos.txt"
+  },
+  "linux": {
+    "revision": "dba5eafb92bc84bfd4f5720e273ef29624301fca",
+    "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+    "native_client_invocations": 0,
+    "driver_sha256": "9e52b22bf8b3cdfae5c2e259cada05d9c0b158372b688b622c4e37e22b8e3dc3",
+    "source_archive_sha256": "98c722f5e002ddb963c4119422bc166900f00d715ce78b710f80a4d1c86b9138",
+    "mounts": [],
+    "network": "none",
+    "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+    "actual_branch_coverage": 86.03411513859275,
+    "result": "passed",
+    "container_removed": true,
+    "passed": 2195,
+    "native_deselected": 5,
+    "seconds": 73.18,
+    "evidence": "candidate-linux-corrected/full.log"
+  },
+  "retained_failure": "candidate-linux/full.log: 2194 passed, one obsolete empty-capabilities assertion failed; corrected test only at dba5eaf",
+  "build": "passed",
+  "distribution_checks": 29,
+  "runtime_files_matched": 72,
+  "wheel_sha256": "6317aa8dd9919d2e5711a28b9af8b91050dfa20e811078ec404e021fba9b2272",
+  "sdist_sha256": "e9d1f31a4572559247ac9f5afbc6f204d32d4363792064c7caa49655a068431f",
+  "installed_wheel_smoke": "passed; candidate-package-verification.json",
+  "native_client_invocations": 0,
+  "native_composition": "pending exact finite fixture preflight",
+  "acceptance": "portable/package evidence only; no runtime capability or TASK-011 acceptance"
+}

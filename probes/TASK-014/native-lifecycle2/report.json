@@ -1,0 +1,423 @@
+{
+  "scope": "native lifecycle/stale-instance recorder only; no authority/admission support",
+  "native_root_commands": [
+    [
+      "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+      "--version"
+    ],
+    [
+      "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+      "--help"
+    ],
+    [
+      "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+      "--offline",
+      "--provider",
+      "fixture",
+      "--model",
+      "test",
+      "TASK014_FIRST_SYNTHETIC_PROMPT"
+    ]
+  ],
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "verified_root_js_modules": 165,
+  "module_manifest_sha256": "5ef7f7d98bef370f4221c1559da76a514161c75c9d1a5a9730efd075d62bbd6c",
+  "client": {
+    "version": "0.80.6",
+    "executable": "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+    "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca",
+    "lock_sha256": "abd97ba795f2589962f851fe2ae8071870b264fd51390c98e4f03113162aa0db",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "entry_kind": "node_javascript",
+    "node_elf_machine": 183,
+    "optional_arm_addon": {
+      "path": "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/node_modules/@mariozechner/clipboard-linux-arm64-gnu/clipboard.linux-arm64-gnu.node",
+      "sha256": "38ce36bb76a741d23d3bcedafd4f84965ed9b7e12aef30f80cfb2b07035df0cf",
+      "elf_machine": 183
+    }
+  },
+  "version": {
+    "exit": 0
+  },
+  "help": {
+    "exit": 0
+  },
+  "fixed-print": {
+    "exit": 0
+  },
+  "provider_requests": 2,
+  "provider_rejections": [],
+  "native_tui": {
+    "pid": 56,
+    "arguments": [
+      "--offline",
+      "--provider",
+      "fixture",
+      "--model",
+      "test",
+      "TASK014_FIRST_SYNTHETIC_PROMPT"
+    ],
+    "forced_kill": false,
+    "actions": [
+      "select-native-session-only-trust-for-generated-workspace",
+      "confirm-native-session-only-trust",
+      "type /gh-new",
+      "submit /gh-new",
+      "type TASK014_SECOND_SYNTHETIC_PROMPT",
+      "submit TASK014_SECOND_SYNTHETIC_PROMPT",
+      "type /gh-return",
+      "submit /gh-return",
+      "type /reload",
+      "submit /reload",
+      "type /quit",
+      "submit /quit"
+    ],
+    "exit": 0,
+    "stage": "quit",
+    "events": [
+      {
+        "kind": "factory",
+        "epoch": "770eed77-d2f2-481d-b9b6-6412d4f09b4a",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work"
+      },
+      {
+        "kind": "start",
+        "epoch": "770eed77-d2f2-481d-b9b6-6412d4f09b4a",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work",
+        "reason": "startup",
+        "native": {
+          "sessionID": "01a21fff-4971-7f79-b113-0d279f0f22b9",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-33-905Z_01a21fff-4971-7f79-b113-0d279f0f22b9.jsonl",
+          "leaf": "e8f24912"
+        },
+        "nativeGuardOk": true,
+        "idle": true,
+        "pending": false
+      },
+      {
+        "kind": "agent-end",
+        "epoch": "770eed77-d2f2-481d-b9b6-6412d4f09b4a",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work",
+        "native": {
+          "sessionID": "01a21fff-4971-7f79-b113-0d279f0f22b9",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-33-905Z_01a21fff-4971-7f79-b113-0d279f0f22b9.jsonl",
+          "leaf": "60e5f491"
+        }
+      },
+      {
+        "kind": "command",
+        "epoch": "770eed77-d2f2-481d-b9b6-6412d4f09b4a",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work",
+        "name": "new",
+        "expected": {
+          "sessionID": "01a21fff-4971-7f79-b113-0d279f0f22b9",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-33-905Z_01a21fff-4971-7f79-b113-0d279f0f22b9.jsonl",
+          "leaf": "e8f24912"
+        }
+      },
+      {
+        "kind": "shutdown",
+        "epoch": "770eed77-d2f2-481d-b9b6-6412d4f09b4a",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work",
+        "reason": "new",
+        "targetFile": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-35-500Z_01a21fff-4fac-7d2b-a025-d0e9496ef0d8.jsonl",
+        "expected": {
+          "epoch": "770eed77-d2f2-481d-b9b6-6412d4f09b4a",
+          "pid": 56,
+          "birth": "21287825",
+          "sessionID": "01a21fff-4971-7f79-b113-0d279f0f22b9",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-33-905Z_01a21fff-4971-7f79-b113-0d279f0f22b9.jsonl",
+          "leaf": "e8f24912"
+        }
+      },
+      {
+        "kind": "old-probe-wait",
+        "epoch": "770eed77-d2f2-481d-b9b6-6412d4f09b4a",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work",
+        "expected": {
+          "epoch": "770eed77-d2f2-481d-b9b6-6412d4f09b4a",
+          "pid": 56,
+          "birth": "21287825",
+          "sessionID": "01a21fff-4971-7f79-b113-0d279f0f22b9",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-33-905Z_01a21fff-4971-7f79-b113-0d279f0f22b9.jsonl",
+          "leaf": "e8f24912"
+        },
+        "gate": "/tmp/task014-old-gate-770eed77-d2f2-481d-b9b6-6412d4f09b4a"
+      },
+      {
+        "kind": "factory",
+        "epoch": "1774905d-b4fd-499c-a7a6-36270d0b23ea",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work"
+      },
+      {
+        "kind": "start",
+        "epoch": "1774905d-b4fd-499c-a7a6-36270d0b23ea",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work",
+        "reason": "new",
+        "previousFile": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-33-905Z_01a21fff-4971-7f79-b113-0d279f0f22b9.jsonl",
+        "native": {
+          "sessionID": "01a21fff-4fac-7d2b-a025-d0e9496ef0d8",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-35-500Z_01a21fff-4fac-7d2b-a025-d0e9496ef0d8.jsonl",
+          "leaf": "44b84821"
+        },
+        "nativeGuardOk": true,
+        "idle": true,
+        "pending": false
+      },
+      {
+        "kind": "command-result",
+        "epoch": "770eed77-d2f2-481d-b9b6-6412d4f09b4a",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work",
+        "name": "new",
+        "cancelled": false
+      },
+      {
+        "kind": "agent-end",
+        "epoch": "1774905d-b4fd-499c-a7a6-36270d0b23ea",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work",
+        "native": {
+          "sessionID": "01a21fff-4fac-7d2b-a025-d0e9496ef0d8",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-35-500Z_01a21fff-4fac-7d2b-a025-d0e9496ef0d8.jsonl",
+          "leaf": "a5eab967"
+        }
+      },
+      {
+        "kind": "command",
+        "epoch": "1774905d-b4fd-499c-a7a6-36270d0b23ea",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work",
+        "name": "return",
+        "expected": {
+          "sessionID": "01a21fff-4fac-7d2b-a025-d0e9496ef0d8",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-35-500Z_01a21fff-4fac-7d2b-a025-d0e9496ef0d8.jsonl",
+          "leaf": "44b84821"
+        },
+        "originalSessionID": "01a21fff-4971-7f79-b113-0d279f0f22b9"
+      },
+      {
+        "kind": "shutdown",
+        "epoch": "1774905d-b4fd-499c-a7a6-36270d0b23ea",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work",
+        "reason": "resume",
+        "targetFile": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-33-905Z_01a21fff-4971-7f79-b113-0d279f0f22b9.jsonl",
+        "expected": {
+          "epoch": "1774905d-b4fd-499c-a7a6-36270d0b23ea",
+          "pid": 56,
+          "birth": "21287825",
+          "sessionID": "01a21fff-4fac-7d2b-a025-d0e9496ef0d8",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-35-500Z_01a21fff-4fac-7d2b-a025-d0e9496ef0d8.jsonl",
+          "leaf": "44b84821"
+        }
+      },
+      {
+        "kind": "old-probe-wait",
+        "epoch": "1774905d-b4fd-499c-a7a6-36270d0b23ea",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work",
+        "expected": {
+          "epoch": "1774905d-b4fd-499c-a7a6-36270d0b23ea",
+          "pid": 56,
+          "birth": "21287825",
+          "sessionID": "01a21fff-4fac-7d2b-a025-d0e9496ef0d8",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-35-500Z_01a21fff-4fac-7d2b-a025-d0e9496ef0d8.jsonl",
+          "leaf": "44b84821"
+        },
+        "gate": "/tmp/task014-old-gate-1774905d-b4fd-499c-a7a6-36270d0b23ea"
+      },
+      {
+        "kind": "factory",
+        "epoch": "f0be0ff7-c278-43e9-b33b-20ecd1cf340f",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work"
+      },
+      {
+        "kind": "start",
+        "epoch": "f0be0ff7-c278-43e9-b33b-20ecd1cf340f",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work",
+        "reason": "resume",
+        "previousFile": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-35-500Z_01a21fff-4fac-7d2b-a025-d0e9496ef0d8.jsonl",
+        "native": {
+          "sessionID": "01a21fff-4971-7f79-b113-0d279f0f22b9",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-33-905Z_01a21fff-4971-7f79-b113-0d279f0f22b9.jsonl",
+          "leaf": "60e5f491"
+        },
+        "nativeGuardOk": true,
+        "idle": true,
+        "pending": false
+      },
+      {
+        "kind": "command-result",
+        "epoch": "1774905d-b4fd-499c-a7a6-36270d0b23ea",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work",
+        "name": "return",
+        "cancelled": false
+      },
+      {
+        "kind": "old-probe-result",
+        "epoch": "1774905d-b4fd-499c-a7a6-36270d0b23ea",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work",
+        "expected": {
+          "epoch": "1774905d-b4fd-499c-a7a6-36270d0b23ea",
+          "pid": 56,
+          "birth": "21287825",
+          "sessionID": "01a21fff-4fac-7d2b-a025-d0e9496ef0d8",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-35-500Z_01a21fff-4fac-7d2b-a025-d0e9496ef0d8.jsonl",
+          "leaf": "44b84821"
+        },
+        "nativeGuardThrew": true,
+        "nativeGuardStale": true,
+        "gateReleased": true
+      },
+      {
+        "kind": "old-probe-result",
+        "epoch": "770eed77-d2f2-481d-b9b6-6412d4f09b4a",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work",
+        "expected": {
+          "epoch": "770eed77-d2f2-481d-b9b6-6412d4f09b4a",
+          "pid": 56,
+          "birth": "21287825",
+          "sessionID": "01a21fff-4971-7f79-b113-0d279f0f22b9",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-33-905Z_01a21fff-4971-7f79-b113-0d279f0f22b9.jsonl",
+          "leaf": "e8f24912"
+        },
+        "nativeGuardThrew": true,
+        "nativeGuardStale": true,
+        "gateReleased": true
+      },
+      {
+        "kind": "shutdown",
+        "epoch": "f0be0ff7-c278-43e9-b33b-20ecd1cf340f",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work",
+        "reason": "reload",
+        "expected": {
+          "epoch": "f0be0ff7-c278-43e9-b33b-20ecd1cf340f",
+          "pid": 56,
+          "birth": "21287825",
+          "sessionID": "01a21fff-4971-7f79-b113-0d279f0f22b9",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-33-905Z_01a21fff-4971-7f79-b113-0d279f0f22b9.jsonl",
+          "leaf": "60e5f491"
+        }
+      },
+      {
+        "kind": "old-probe-wait",
+        "epoch": "f0be0ff7-c278-43e9-b33b-20ecd1cf340f",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work",
+        "expected": {
+          "epoch": "f0be0ff7-c278-43e9-b33b-20ecd1cf340f",
+          "pid": 56,
+          "birth": "21287825",
+          "sessionID": "01a21fff-4971-7f79-b113-0d279f0f22b9",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-33-905Z_01a21fff-4971-7f79-b113-0d279f0f22b9.jsonl",
+          "leaf": "60e5f491"
+        },
+        "gate": "/tmp/task014-old-gate-f0be0ff7-c278-43e9-b33b-20ecd1cf340f"
+      },
+      {
+        "kind": "factory",
+        "epoch": "4ad0696e-e73d-4ae4-a0cb-00865735810b",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work"
+      },
+      {
+        "kind": "start",
+        "epoch": "4ad0696e-e73d-4ae4-a0cb-00865735810b",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work",
+        "reason": "reload",
+        "native": {
+          "sessionID": "01a21fff-4971-7f79-b113-0d279f0f22b9",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-33-905Z_01a21fff-4971-7f79-b113-0d279f0f22b9.jsonl",
+          "leaf": "60e5f491"
+        },
+        "nativeGuardOk": true,
+        "idle": true,
+        "pending": false
+      },
+      {
+        "kind": "old-probe-result",
+        "epoch": "f0be0ff7-c278-43e9-b33b-20ecd1cf340f",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work",
+        "expected": {
+          "epoch": "f0be0ff7-c278-43e9-b33b-20ecd1cf340f",
+          "pid": 56,
+          "birth": "21287825",
+          "sessionID": "01a21fff-4971-7f79-b113-0d279f0f22b9",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-33-905Z_01a21fff-4971-7f79-b113-0d279f0f22b9.jsonl",
+          "leaf": "60e5f491"
+        },
+        "nativeGuardThrew": false,
+        "nativeGuardStale": false,
+        "gateReleased": true
+      },
+      {
+        "kind": "shutdown",
+        "epoch": "4ad0696e-e73d-4ae4-a0cb-00865735810b",
+        "pid": 56,
+        "birth": "21287825",
+        "cwd": "/tmp/task014/work",
+        "reason": "quit",
+        "expected": {
+          "epoch": "4ad0696e-e73d-4ae4-a0cb-00865735810b",
+          "pid": 56,
+          "birth": "21287825",
+          "sessionID": "01a21fff-4971-7f79-b113-0d279f0f22b9",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-32-33-905Z_01a21fff-4971-7f79-b113-0d279f0f22b9.jsonl",
+          "leaf": "60e5f491"
+        }
+      }
+    ],
+    "captured_bytes": 79831
+  },
+  "result": "failed",
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/native-probe.py\", line 52, in <module>\n    old=[r for r in state['events'] if r['kind']=='old-probe-result'];assert len(old)==3 and all(r['nativeGuardThrew'] and r['nativeGuardStale'] and r['gateReleased'] for r in old)\n                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

@@ -1,0 +1,497 @@
+"""Synthetic embedded-parent facts and real Core first-target registration.
+
+No native executable is launched. The synthetic parent uses this test process's
+real PID/birth so Core liveness and descriptor ownership checks run unchanged.
+"""
+
+import hashlib
+import json
+import os
+from dataclasses import replace
+from pathlib import Path
+from types import SimpleNamespace
+from uuid import uuid4
+
+import psutil
+import pytest
+
+from git_harness.errors import GitHarnessError
+from git_harness.harnesses.base import Capability, DiscoverRequest
+from git_harness.harnesses.codex import registration as bridge
+from git_harness.harnesses.codex.adapter import Adapter, supported_platform
+from git_harness.session import Target, read_registration, registered_owner
+
+pytestmark = pytest.mark.unit
+
+
+@pytest.fixture
+def startup(tmp_path, monkeypatch):
+    work = (tmp_path / "agents/developer/1").resolve()
+    work.mkdir(parents=True)
+    home = (tmp_path / "private-home").resolve()
+    executable = tmp_path / "synthetic-native"
+    executable.write_bytes(b"not executable; synthetic test identity only")
+    monkeypatch.setattr(
+        bridge, "NATIVE_SHA256", hashlib.sha256(executable.read_bytes()).hexdigest()
+    )
+    monkeypatch.setattr(bridge, "_supported_platform", lambda: True)
+    sid = str(uuid4())
+    rollout = home / "sessions/2026/11/29" / f"rollout-2026-11-29T00-00-00-{sid}.jsonl"
+    rollout.parent.mkdir(parents=True)
+    meta = {
+        "id": sid,
+        "session_id": sid,
+        "cli_version": "0.165.0",
+        "source": "cli",
+        "thread_source": "user",
+        "cwd": str(work),
+    }
+    rollout.write_text(json.dumps({"type": "session_meta", "payload": meta}) + "\n")
+    environment = {"CODEX_HOME": str(home)}
+    process = psutil.Process()
+    parent = SimpleNamespace(
+        pid=process.pid,
+        create_time=process.create_time,
+        uids=lambda: SimpleNamespace(real=os.getuid()),
+        exe=lambda: str(executable),
+        cmdline=lambda: [str(executable), "--no-daemon", "--no-alt-screen", "synthetic prompt"],
+        cwd=lambda: str(work),
+        environ=lambda: dict(environment),
+    )
+    monkeypatch.setattr(bridge, "_parent", lambda: parent)
+    request = DiscoverRequest(
+        work,
+        environment,
+        hook_payload={
+            "hook_event_name": "SessionStart",
+            "source": "startup",
+            "session_id": sid,
+            "cwd": str(work),
+            "transcript_path": str(rollout),
+        },
+    )
+    return SimpleNamespace(
+        request=request,
+        parent=parent,
+        meta=meta,
+        rollout=rollout,
+        executable=executable,
+        environment=environment,
+    )
+
+
+def test_first_target_and_repeated_start_use_real_core_without_predecessor(startup):
+    request = startup.request
+    before = dict(request.environment)
+    discovered = bridge.discover_start(request).session
+    assert discovered.history_path == startup.rollout
+    from git_harness.harnesses.codex import read_context
+
+    assert read_context.home(discovered) == Path(startup.environment["CODEX_HOME"])
+    assert discovered.owner.process.pid == os.getpid()
+    target = Target(request.launch_directory / ".harness/agent.json", request.launch_directory)
+    assert not target.path.exists()
+    first = bridge.register_start(request)
+    assert bridge.register_start(request) == first
+    assert read_registration(target) == first
+    assert registered_owner(target, first)[1] is True
+    assert not (target.runtime_directory / "launch.json").exists()
+    assert request.environment == before
+    assert Adapter.capabilities.supported == (
+        frozenset(Capability) if supported_platform() else frozenset()
+    )
+    assert Adapter.capabilities.tested_versions == (("0.165.0",) if supported_platform() else ())
+    assert not Adapter.capabilities.activation_ownership
+
+
+@pytest.mark.parametrize("custom", [False, True])
+def test_native_default_and_configured_names_preserve_actual_nested_launch(startup, custom):
+    if custom:
+        startup.environment.update(GIT_HARNESS_DIR="local-state", GIT_HARNESS_FILE="session")
+    bridge.register_start(startup.request)
+    folder, name = ("local-state", "session") if custom else (".harness", "agent.json")
+    assert (startup.request.launch_directory / folder / name).is_file()
+    assert not (startup.request.launch_directory.parent / folder / name).exists()
+
+
+def test_exact_core_file_selection_does_not_reinterpret_its_parent_as_launch_directory(startup):
+    path = startup.request.launch_directory / "chosen.json"
+    startup.environment[bridge.REGISTRATION] = str(path)
+    result = bridge.register_start(startup.request)
+    target = Target(path, startup.request.launch_directory)
+    assert read_registration(target) == result
+    assert not (startup.request.launch_directory / ".harness/agent.json").exists()
+
+
+@pytest.mark.parametrize("value", ["", "relative.json", "/tmp/../selected.json", "\x00"])
+def test_invalid_selection_never_falls_back(startup, value):
+    startup.environment[bridge.REGISTRATION] = value
+    with pytest.raises(GitHarnessError, match="unverified"):
+        bridge.register_start(startup.request)
+    assert not (startup.request.launch_directory / ".harness").exists()
+
+
+def test_conflicting_selected_file_refuses_before_mutation(startup):
+    startup.environment[bridge.REGISTRATION] = str(startup.request.launch_directory / "first.json")
+    request = replace(
+        startup.request,
+        environment={
+            **startup.environment,
+            bridge.REGISTRATION: str(startup.request.launch_directory / "second.json"),
+        },
+    )
+    with pytest.raises(GitHarnessError):
+        bridge.register_start(request)
+    assert not list(startup.request.launch_directory.iterdir())
+
+
+def test_live_same_process_different_sid_cannot_replace_owner(startup):
+    first = bridge.register_start(startup.request)
+    sid = str(uuid4())
+    startup.meta.update(id=sid, session_id=sid)
+    startup.rollout.write_text(json.dumps({"type": "session_meta", "payload": startup.meta}) + "\n")
+    request = replace(
+        startup.request, hook_payload={**startup.request.hook_payload, "session_id": sid}
+    )
+    with pytest.raises(GitHarnessError, match="another live runtime"):
+        bridge.register_start(request)
+    target = Target(request.launch_directory / ".harness/agent.json", request.launch_directory)
+    assert read_registration(target) == first
+
+
+def test_explicit_resume_uses_saved_sid_and_fresh_parent_identity(startup):
+    sid = startup.request.hook_payload["session_id"]
+    startup.parent.cmdline = lambda: [
+        str(startup.executable),
+        "--no-daemon",
+        "resume",
+        sid,
+        "--no-alt-screen",
+        "synthetic resumed prompt",
+    ]
+    request = replace(
+        startup.request, hook_payload={**startup.request.hook_payload, "source": "resume"}
+    )
+    assert bridge.discover_start(request).session.session_id == sid
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("cli_version", "0.144.4"),
+        ("source", "vscode"),
+        ("id", str(uuid4())),
+        ("session_id", str(uuid4())),
+        ("cwd", "/different"),
+        ("cwd", "relative"),
+        ("thread_source", "subagent"),
+        ("history_base", "other"),
+        ("subagent_history_start_ordinal", 1),
+    ],
+)
+def test_unverified_native_metadata_refuses(startup, field, value):
+    startup.meta[field] = value
+    startup.rollout.write_text(json.dumps({"type": "session_meta", "payload": startup.meta}) + "\n")
+    with pytest.raises(GitHarnessError):
+        bridge.discover_start(startup.request)
+
+
+@pytest.mark.parametrize(
+    "raw", [b"[]\n", b"{}\n", b"null\n", b"not JSON\n", b"{}", b"x" * (bridge.LIMIT + 1) + b"\n"]
+)
+def test_malformed_or_incomplete_metadata_is_bounded_and_refused(startup, raw):
+    startup.rollout.write_bytes(raw)
+    with pytest.raises(GitHarnessError):
+        bridge.discover_start(startup.request)
+
+
+@pytest.mark.parametrize("change", ["hash", "uid", "birth", "mode", "platform", "cwd", "profile"])
+def test_unverified_parent_facts_refuse(startup, monkeypatch, change):
+    if change == "hash":
+        startup.executable.write_bytes(b"changed binary")
+    elif change == "uid":
+        startup.parent.uids = lambda: SimpleNamespace(real=os.getuid() + 1)
+    elif change == "birth":
+        startup.parent.create_time = lambda: 1.0
+    elif change == "mode":
+        startup.parent.cmdline = lambda: ["codex", "app-server"]
+    elif change == "platform":
+        monkeypatch.setattr(bridge, "_supported_platform", lambda: False)
+    elif change == "cwd":
+        startup.parent.cwd = lambda: "/different"
+    else:
+        startup.parent.environ = lambda: {"CODEX_HOME": "/different"}
+    with pytest.raises(GitHarnessError):
+        bridge.register_start(startup.request)
+    assert not (startup.request.launch_directory / ".harness").exists()
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        None,
+        {},
+        {"hook_event_name": "SessionEnd"},
+        {"hook_event_name": "SessionStart", "session_id": "invalid"},
+    ],
+)
+def test_manual_or_end_payload_is_not_start_authority(startup, payload):
+    with pytest.raises(GitHarnessError):
+        bridge.discover_start(replace(startup.request, hook_payload=payload))
+
+
+def test_parent_identity_is_rechecked_after_native_root_read(startup):
+    original = startup.parent.create_time
+    values = iter([original(), original() + 1])
+    startup.parent.create_time = lambda: next(values)
+    with pytest.raises(GitHarnessError):
+        bridge.discover_start(startup.request)
+
+
+@pytest.mark.parametrize("kind", ["directory", "symlink", "fifo"])
+def test_selected_file_rejects_noncanonical_or_nonregular_path(startup, kind):
+    path = startup.request.launch_directory / "chosen.json"
+    if kind == "directory":
+        path.mkdir()
+    elif kind == "symlink":
+        path.symlink_to(startup.rollout)
+    else:
+        os.mkfifo(path)
+    startup.environment[bridge.REGISTRATION] = str(path)
+    with pytest.raises(GitHarnessError):
+        bridge.register_start(startup.request)
+
+
+def test_child_handoff_copies_environment_without_changing_launch_mode(startup):
+    from git_harness.harnesses.base import LaunchRequest
+
+    original = dict(startup.environment)
+    path = startup.request.launch_directory / "selected.json"
+    environment = bridge.launch_environment(
+        LaunchRequest(startup.request.launch_directory, path, startup.environment)
+    )
+    assert environment == {**original, bridge.REGISTRATION: str(path)}
+    assert startup.environment == original
+
+
+def test_unpaired_end_reaches_stop_guard_after_sync_refusal(startup, monkeypatch, capsys):
+    first = bridge.register_start(startup.request)
+    target = Target(
+        startup.request.launch_directory / ".harness/agent.json", startup.request.launch_directory
+    )
+    before = {
+        path: path.read_bytes() for path in target.runtime_directory.iterdir() if path.is_file()
+    }
+    operations = []
+    guard = bridge._unpaired_end_guard
+
+    def recorded(operation):
+        operations.append(operation)
+        guard(operation)
+
+    monkeypatch.setattr(bridge, "_unpaired_end_guard", recorded)
+    assert bridge.end() == 5
+    assert operations == ["history sync", "trigger stop"]
+    assert read_registration(target) == first
+    assert all(path.read_bytes() == raw for path, raw in before.items())
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert "history sync refused" in output.err and "trigger stop refused" in output.err
+
+
+@pytest.mark.parametrize(
+    "arguments,source",
+    [
+        (["--no-daemon", "resume"], "resume"),
+        (["--no-daemon", "resume", str(uuid4())], "resume"),
+        (["--no-daemon", "--unknown"], "startup"),
+        (["--no-daemon", "--", "--no-daemon"], "startup"),
+        (["--no-daemon", "one", "two"], "startup"),
+        (["--no-daemon"], "resume"),
+    ],
+)
+def test_unobserved_or_conflicting_tui_forms_are_not_guessed(startup, arguments, source):
+    startup.parent.cmdline = lambda: [str(startup.executable), *arguments]
+    request = replace(
+        startup.request, hook_payload={**startup.request.hook_payload, "source": source}
+    )
+    with pytest.raises(GitHarnessError):
+        bridge.discover_start(request)
+
+
+def test_rollout_fifo_is_rejected_without_blocking(startup):
+    startup.rollout.unlink()
+    os.mkfifo(startup.rollout)
+    with pytest.raises(GitHarnessError):
+        bridge.discover_start(startup.request)
+
+
+def test_relative_rollout_and_unmatched_explicit_sid_refuse(startup):
+    for request in (
+        replace(startup.request, session_id=str(uuid4())),
+        replace(
+            startup.request,
+            hook_payload={**startup.request.hook_payload, "transcript_path": "relative.jsonl"},
+        ),
+    ):
+        with pytest.raises(GitHarnessError):
+            bridge.discover_start(request)
+
+
+@pytest.mark.parametrize(
+    "raw", [b"{}", b"[]", b"null", b'{"secret":"never print me"}', b"x" * (bridge.LIMIT + 1)]
+)
+def test_private_entry_refuses_malformed_payload_without_echoing_it(raw, monkeypatch, capsys):
+    import io
+
+    monkeypatch.setattr(bridge.sys, "stdin", io.TextIOWrapper(io.BytesIO(raw)))
+    assert bridge.main() != 0
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert "never print me" not in output.err
+    assert "refused" in output.err
+
+
+def test_private_start_entry_dispatches_request_without_stdout(startup, monkeypatch, capsys):
+    import io
+
+    monkeypatch.chdir(startup.request.launch_directory)
+    for key, value in startup.environment.items():
+        monkeypatch.setenv(key, value)
+    # Isolated fixture HOME is a helper/native routing value too.
+    startup.environment["HOME"] = os.environ["HOME"]
+    monkeypatch.setattr(
+        bridge.sys,
+        "stdin",
+        io.TextIOWrapper(io.BytesIO(json.dumps(startup.request.hook_payload).encode())),
+    )
+    assert bridge.main() == 0
+    assert capsys.readouterr().out == ""
+
+
+def test_global_no_daemon_flag_does_not_make_native_app_server_a_tui(startup):
+    startup.parent.cmdline = lambda: [str(startup.executable), "--no-daemon", "app-server"]
+    with pytest.raises(GitHarnessError):
+        bridge.discover_start(startup.request)
+
+
+def test_missing_transcript_path_is_refused(startup):
+    request = replace(
+        startup.request, hook_payload={**startup.request.hook_payload, "transcript_path": None}
+    )
+    with pytest.raises(GitHarnessError):
+        bridge.discover_start(request)
+
+
+def test_default_parent_lookup_and_platform_are_read_only(monkeypatch):
+    parent = bridge._parent()
+    assert parent.pid == os.getppid()
+    monkeypatch.setattr(bridge.platform, "system", lambda: "Linux")
+    monkeypatch.setattr(bridge.platform, "machine", lambda: "aarch64")
+    assert bridge._supported_platform()
+    monkeypatch.setattr(bridge.platform, "machine", lambda: "x86_64")
+    assert not bridge._supported_platform()
+
+
+def test_end_private_entry_reaches_both_guards(monkeypatch, capsys):
+    import io
+
+    monkeypatch.setattr(
+        bridge.sys, "stdin", io.TextIOWrapper(io.BytesIO(b'{"hook_event_name":"SessionEnd"}'))
+    )
+    assert bridge.main() == 5
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert "history sync refused" in output.err and "trigger stop refused" in output.err
+
+
+@pytest.mark.parametrize("previous_available", [False, None, True])
+def test_start_callback_handoff_rechecks_previous_adapter(
+    workspace, processes, monkeypatch, previous_available
+):
+    import sys
+    from dataclasses import asdict
+
+    import git_harness.session as core
+    from git_harness.harnesses import HARNESSES
+    from git_harness.harnesses.base import Activity, ProbeResult
+    from git_harness.processes import ProcessIdentity
+    from tests.support.history_harness import HistoryHarness
+
+    target = Target(workspace.work / "chosen.json", workspace.work)
+    previous_adapter = HistoryHarness("previous", workspace.root / "native")
+    monkeypatch.setitem(HARNESSES, previous_adapter.name, previous_adapter)
+    old = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    core.register(
+        target,
+        core.NativeSession(
+            "previous",
+            "old-session",
+            workspace.work,
+            owner=core.RuntimeOwner(
+                "",
+                ProcessIdentity(old.pid, psutil.Process(old.pid).create_time()),
+                "previous-runtime",
+            ),
+        ),
+        previous_adapter,
+        1,
+    )
+    old.terminate()
+    old.wait(timeout=3)
+    previous, before = read_registration(target), target.path.read_bytes()
+    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    native = core.NativeSession(
+        "codex",
+        str(uuid4()),
+        workspace.work,
+        owner=core.RuntimeOwner(
+            "",
+            ProcessIdentity(child.pid, psutil.Process(child.pid).create_time()),
+            "modeled-native-start",
+        ),
+    )
+    parent = psutil.Process()
+    core.atomic_json(
+        target.runtime_directory / "launch.json",
+        {
+            "version": 1,
+            "boot": core.local_boot(),
+            "previous": core._digest(previous),
+            "harness": "codex",
+            "session_id": native.session_id,
+            "child": asdict(native.owner.process),
+            "parent": asdict(ProcessIdentity(parent.pid, parent.create_time())),
+        },
+    )
+    calls = []
+
+    def old_probe(request):
+        calls.append(request)
+        assert request.session.harness == "previous"
+        assert request.session.session_id == "old-session"
+        assert request.registration_path == target.path
+        return ProbeResult(
+            previous_available,
+            Activity.OFFLINE
+            if previous_available is False
+            else Activity.UNKNOWN
+            if previous_available is None
+            else Activity.BUSY,
+            "synthetic previous backend",
+        )
+
+    monkeypatch.setattr(previous_adapter, "probe", old_probe)
+    monkeypatch.setattr(bridge, "discover_start", lambda request: SimpleNamespace(session=native))
+    request = DiscoverRequest(workspace.work, {bridge.REGISTRATION: str(target.path)})
+    if previous_available is False:
+        result = bridge.register_start(request)
+        assert result["harness"] == "codex"
+        assert result["previous"]["session_id"] == "old-session"
+        assert result["codex"]["session_id"] == native.session_id
+    else:
+        with pytest.raises(GitHarnessError) as error:
+            bridge.register_start(request)
+        assert error.value.exit_code == (5 if previous_available is None else 6)
+        assert target.path.read_bytes() == before
+    assert len(calls) >= 1

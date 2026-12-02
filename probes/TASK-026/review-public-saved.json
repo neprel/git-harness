@@ -1,0 +1,20 @@
+{
+  "source": "3d14ee79dc3cb91580e66fab518ef42cbbdc7a9e",
+  "inputs": 563,
+  "raw_hashes": {
+    "hook-Stop-147.json": "5cea7bf334518423ead52315dfe8853ab21f80cf282615250f6240ac0af38e7f",
+    "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hook-SessionStart-137.json": "d6584771034a4b5638c60be6afb0dc2a33edaff194afe6b7ac22df16110335d8",
+    "capsule.json": "4ca20a0b99501af3e78d08b93d8d24aa9204ea15755c2a17e11c125e1ad55801",
+    "terms.json": "23272ef72763f31b3e88d1f22292ddc2c0f1a882f5d4da5f95bafd43247c200b",
+    "driver.json": "fb49c85cfaf5801e686a65df215b42a64cdfcd70744662f3e00ce9c74bdfd3f8",
+    "network.trace": "fd86815e20bf13f955bec8ed243040819b46f3584c1f13da0fd6bb64e89f7869"
+  },
+  "trace_bytes": 311305,
+  "elapsed_seconds": 13.160755,
+  "container_absent": true,
+  "native_executions": 0,
+  "public_directory_saved_resume_accepted": true,
+  "saved_preview_supported": false
+}

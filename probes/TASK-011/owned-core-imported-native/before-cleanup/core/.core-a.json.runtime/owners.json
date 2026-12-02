@@ -1,0 +1,72 @@
+{
+  "4516e444cba0b64879dbdbef886eff25cd4b49a5a2bf141661613899fec69e00": {
+    "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+    "native_contexts": {
+      "codex": {
+        "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+        "descriptor": {
+          "agent_id": "inspired-quelea-jezd",
+          "codex": {
+            "session_id": "01a226fa-9e3f-77f1-bd68-d86ba8377ef3",
+            "socket": "/tmp/gh-codex-uey76gx3/control.sock"
+          },
+          "harness": "codex"
+        },
+        "history_context": "{\"client_version\":\"0.165.0\",\"harness\":\"codex\",\"home\":\"/tmp/task011-owned/home/.codex\",\"launch_directory\":\"/tmp/task011-owned/work\",\"session_id\":\"01a226fa-9e3f-77f1-bd68-d86ba8377ef3\",\"version\":1}",
+        "launch_directory": "/tmp/task011-owned/work",
+        "owner": {
+          "agent_id": "inspired-quelea-jezd",
+          "process": {
+            "created_at": 1795950303.56,
+            "pid": 244
+          },
+          "runtime_id": "codex:01a226fa-9e3f-77f1-bd68-d86ba8377ef3"
+        },
+        "target": "/tmp/task011-owned/work/core-a.json"
+      }
+    },
+    "owner": {
+      "agent_id": "inspired-quelea-jezd",
+      "process": {
+        "created_at": 1795950303.56,
+        "pid": 244
+      },
+      "runtime_id": "codex:01a226fa-9e3f-77f1-bd68-d86ba8377ef3"
+    }
+  },
+  "cd1be26ecc55ade256b0cf7529d1d59451a8d85e4085a9ea0f5c20bf986823c5": {
+    "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+    "native_contexts": {
+      "codex": {
+        "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+        "descriptor": {
+          "agent_id": "heroic-zebrafish-vexh",
+          "codex": {
+            "session_id": "01a226fa-9e3f-77f1-bd68-d86ba8377ef3",
+            "socket": "/tmp/gh-codex-4nstc3j6/control.sock"
+          },
+          "harness": "codex"
+        },
+        "history_context": "{\"client_version\":\"0.165.0\",\"harness\":\"codex\",\"home\":\"/tmp/task011-owned/home/.codex\",\"launch_directory\":\"/tmp/task011-owned/work\",\"session_id\":\"01a226fa-9e3f-77f1-bd68-d86ba8377ef3\",\"version\":1}",
+        "launch_directory": "/tmp/task011-owned/work",
+        "owner": {
+          "agent_id": "heroic-zebrafish-vexh",
+          "process": {
+            "created_at": 1795950287.41,
+            "pid": 55
+          },
+          "runtime_id": "codex:01a226fa-9e3f-77f1-bd68-d86ba8377ef3"
+        },
+        "target": "/tmp/task011-owned/work/core-a.json"
+      }
+    },
+    "owner": {
+      "agent_id": "heroic-zebrafish-vexh",
+      "process": {
+        "created_at": 1795950287.41,
+        "pid": 55
+      },
+      "runtime_id": "codex:01a226fa-9e3f-77f1-bd68-d86ba8377ef3"
+    }
+  }
+}

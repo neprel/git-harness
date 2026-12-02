@@ -1,0 +1,110 @@
+[
+  {
+    "suite": "ci",
+    "file": "ci-portable-macos-latest-3.11-1.json",
+    "tests": 3436,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.09723261032161
+  },
+  {
+    "suite": "ci",
+    "file": "ci-portable-macos-latest-3.12-1.json",
+    "tests": 3436,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.07853403141361
+  },
+  {
+    "suite": "ci",
+    "file": "ci-portable-macos-latest-3.13-1.json",
+    "tests": 3436,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.09723261032161
+  },
+  {
+    "suite": "ci",
+    "file": "ci-portable-ubuntu-latest-3.11-1.json",
+    "tests": 3436,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.22812266267763
+  },
+  {
+    "suite": "ci",
+    "file": "ci-portable-ubuntu-latest-3.12-1.json",
+    "tests": 3436,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.22812266267763
+  },
+  {
+    "suite": "ci",
+    "file": "ci-portable-ubuntu-latest-3.13-1.json",
+    "tests": 3436,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.22812266267763
+  },
+  {
+    "suite": "pr",
+    "file": "pr-portable-macos-latest-3.11-1.json",
+    "tests": 3436,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.09723261032161
+  },
+  {
+    "suite": "pr",
+    "file": "pr-portable-macos-latest-3.12-1.json",
+    "tests": 3436,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.07853403141361
+  },
+  {
+    "suite": "pr",
+    "file": "pr-portable-macos-latest-3.13-1.json",
+    "tests": 3436,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.09723261032161
+  },
+  {
+    "suite": "pr",
+    "file": "pr-portable-ubuntu-latest-3.11-1.json",
+    "tests": 3436,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.22812266267763
+  },
+  {
+    "suite": "pr",
+    "file": "pr-portable-ubuntu-latest-3.12-1.json",
+    "tests": 3436,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.22812266267763
+  },
+  {
+    "suite": "pr",
+    "file": "pr-portable-ubuntu-latest-3.13-1.json",
+    "tests": 3436,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.22812266267763
+  }
+]

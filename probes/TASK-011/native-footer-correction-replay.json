@@ -1,0 +1,30 @@
+{
+  "result": "passed",
+  "native_invocations": 0,
+  "controller_sha256": "a82f6dd34ff513c82b72d176b4c078e462eda61a84a5b4916de3bba6cfcd248e",
+  "actual_saved_frame_full_sid_match": true,
+  "wrong_full_sid_refused": true,
+  "cleanup_controls": [
+    {
+      "case": "missing_main_sid",
+      "diagnostics_accept": true,
+      "expected": true
+    },
+    {
+      "case": "matching_main_sid",
+      "diagnostics_accept": true,
+      "expected": true
+    },
+    {
+      "case": "wrong_main_sid",
+      "diagnostics_accept": false,
+      "expected": false
+    },
+    {
+      "case": "different_end_sid",
+      "diagnostics_accept": false,
+      "expected": false
+    }
+  ],
+  "scope": "saved native frame/report replay only; no native draft/resize/completion proof"
+}

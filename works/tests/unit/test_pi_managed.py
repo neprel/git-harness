@@ -1,0 +1,274 @@
+"""Private Pi source composition with synthetic SDK replies and native fixtures."""
+
+import json
+import os
+import sys
+from dataclasses import replace
+from pathlib import Path
+
+import psutil
+import pytest
+
+from git_harness.delivery import DeliveryStatus
+from git_harness.harnesses.base import Activity, ProbeRequest, ReadHistoryRequest, SendRequest
+from git_harness.harnesses.pi import managed, native, protocol, read_context
+from git_harness.history import HistoryConflict
+from git_harness.processes import ProcessIdentity
+from git_harness.session import NativeSession, RuntimeOwner
+
+pytestmark = pytest.mark.unit
+SID = "11111111-1111-4111-8111-111111111111"
+FIXTURE = Path(__file__).parents[1] / "fixtures/v1/pi-0.80.6.jsonl"
+
+
+@pytest.fixture
+def scope(workspace, monkeypatch):
+    records = [json.loads(line) for line in FIXTURE.read_bytes().splitlines()]
+    records[0]["cwd"] = str(workspace.work)
+    folder = workspace.root / "profile/sessions/known"
+    folder.mkdir(parents=True)
+    file = folder / "native.jsonl"
+    file.write_bytes(
+        b"".join(json.dumps(row, separators=(",", ":")).encode() + b"\n" for row in records)
+    )
+    process = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+    session = NativeSession(
+        "pi",
+        SID,
+        workspace.work,
+        {"socket": "/synthetic/endpoint"},
+        owner=RuntimeOwner("original", process, "pi:" + SID),
+    )
+    session = replace(
+        session,
+        history_context=read_context.encode(
+            session,
+            agent_dir=folder.parent.parent,
+            session_file=file,
+            session_dir=folder,
+        ),
+    )
+    value = {
+        "client_version": "0.80.6",
+        "client_entry": "/synthetic/cli.js",
+        "explicit_extension": False,
+        "mode": "tui",
+        "pid": process.pid,
+        "session_id": SID,
+        "launch_directory": str(workspace.work),
+        "agent_directory": str(folder.parent.parent),
+        "session_directory": str(folder),
+        "session_file": str(file),
+        "leaf_id": "00000005",
+        "idle": True,
+        "pending": False,
+        "closing": False,
+    }
+    calls = []
+
+    def exchange(selected, operation, timeout, **options):
+        calls.append((selected, operation, timeout, options))
+        return {
+            "status": "current" if operation == "probe" else "uncertain",
+            "native": value.copy(),
+        }
+
+    monkeypatch.setattr(native, "supported_platform", lambda: True)
+    monkeypatch.setattr(protocol, "exchange", exchange)
+    return session, value, file, calls
+
+
+def test_current_probe_reports_idle_busy_and_no_terminal_proof(scope):
+    session, value, _, calls = scope
+    adapter = managed.ManagedAdapter()
+    result = adapter.probe(ProbeRequest(session, 1))
+    assert result.available is True and result.status is Activity.IDLE
+    assert result.safe_queue is True and result.safe_terminal is False
+    value.update(idle=False, pending=True)
+    assert adapter.probe(ProbeRequest(session, 1)).status is Activity.BUSY
+    value["closing"] = True
+    assert adapter.probe(ProbeRequest(session, 1)).safe_queue is False
+    assert len(calls) == 3
+
+
+@pytest.mark.parametrize("change", ["ownerless", "sid", "pid", "profile", "leaf", "version"])
+def test_uncertain_runtime_is_never_reported_offline_or_safe_to_queue(scope, change):
+    session, value, _, _ = scope
+    if change == "ownerless":
+        session = replace(session, owner=None)
+    elif change == "sid":
+        value["session_id"] = "22222222-2222-4222-8222-222222222222"
+    elif change == "pid":
+        value["pid"] += 1
+    elif change == "profile":
+        value["agent_directory"] = "/different"
+    elif change == "leaf":
+        value["leaf_id"] = "unknown"
+    else:
+        value["client_version"] = "other"
+    result = managed.ManagedAdapter().probe(ProbeRequest(session, 1))
+    assert result.available is None and result.safe_queue is False
+
+
+def test_live_read_uses_verified_sdk_leaf_and_fixed_file_origin(scope):
+    session, value, file, calls = scope
+    result = managed.ManagedAdapter().read_history(ReadHistoryRequest(session, 1))
+    assert len(result.events) == 5 and result.cursor.branch_head == value["leaf_id"]
+    assert result.session.history_path == file
+    assert len(calls) == 3 and all(call[1] == "probe" for call in calls)
+
+
+def test_sdk_leaf_move_without_file_bytes_is_conflict(scope, monkeypatch):
+    session, value, file, _ = scope
+    unchanged = file.read_bytes()
+    count = 0
+
+    def exchange(*_args, **_options):
+        nonlocal count
+        count += 1
+        return {
+            "status": "current",
+            "native": {**value, "leaf_id": "00000005" if count == 1 else "00000001"},
+        }
+
+    monkeypatch.setattr(protocol, "exchange", exchange)
+    with pytest.raises(HistoryConflict, match="branch or file changed"):
+        managed.live_read(ReadHistoryRequest(session, 1))
+    assert file.read_bytes() == unchanged
+
+
+def test_file_change_during_decode_is_not_returned_as_stable(scope, monkeypatch):
+    session, _, file, _ = scope
+    decode = managed.history.decode
+
+    def changed(*args, **options):
+        result = decode(*args, **options)
+        file.write_bytes(file.read_bytes() + b"\n")
+        return result
+
+    monkeypatch.setattr(managed.history, "decode", changed)
+    with pytest.raises(HistoryConflict, match="during decoding"):
+        managed.live_read(ReadHistoryRequest(session, 1))
+
+
+def test_absent_assigned_native_file_is_unknown_not_missinghistory(scope):
+    session, _, file, _ = scope
+    file.unlink()
+    with pytest.raises(HistoryConflict, match="not been verified on disk"):
+        managed.live_read(ReadHistoryRequest(session, 1))
+
+
+def test_send_is_once_and_uncertain_even_on_success_or_transport_failure(scope, monkeypatch):
+    session, _, _, calls = scope
+    message = "/literal\nПривет 🦉"
+    request = SendRequest(session, message, 1, session.owner)
+    result = managed.ManagedAdapter().send(request)
+    assert result.status is DeliveryStatus.UNCERTAIN
+    assert len(calls) == 1 and calls[0][1:] == ("send", 1, {"message": message})
+
+    def failed(*_args, **_options):
+        calls.append("invoked once")
+        raise protocol.ProtocolError("reply lost after invocation")
+
+    monkeypatch.setattr(protocol, "exchange", failed)
+    assert managed.ManagedAdapter().send(request).status is DeliveryStatus.UNCERTAIN
+    assert len(calls) == 2
+    changed = replace(request, expected_owner=replace(session.owner, agent_id="newer"))
+    assert managed.ManagedAdapter().send(changed).status is DeliveryStatus.UNAVAILABLE
+    assert len(calls) == 2
+
+
+def test_unreachable_old_view_does_not_claim_no_writer(scope, monkeypatch):
+    session, _, _, _ = scope
+
+    def absent(*_args, **_options):
+        raise FileNotFoundError
+
+    monkeypatch.setattr(protocol, "exchange", absent)
+    assert managed.ManagedAdapter().probe(ProbeRequest(session, 1)).available is None
+
+
+@pytest.fixture
+def ended_checkpoint(scope, processes):
+    session, value, file, calls = scope
+    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+    session = replace(session, owner=replace(session.owner, process=identity))
+    value["pid"] = child.pid
+    snapshot = managed.live_read(ReadHistoryRequest(session, 2))
+    child.terminate()
+    child.wait(timeout=2)
+    return session, snapshot, file, calls
+
+
+def test_ended_view_reads_exact_explicit_checkpoint_without_sdk_query(ended_checkpoint):
+    session, snapshot, file, calls = ended_checkpoint
+    before = file.read_bytes()
+    result = managed.ManagedAdapter().read_history(ReadHistoryRequest(session, 2, snapshot.cursor))
+    assert result.cursor == snapshot.cursor and not result.events
+    assert result.session.owner == session.owner and file.read_bytes() == before
+    assert len(calls) == 3
+
+
+@pytest.mark.parametrize("change", ["missing-cursor", "appended", "leaf", "prefix"])
+def test_cold_read_never_infers_a_changed_or_missing_checkpoint(ended_checkpoint, change):
+    session, snapshot, file, calls = ended_checkpoint
+    cursor = snapshot.cursor
+    if change == "missing-cursor":
+        cursor = None
+    elif change == "appended":
+        file.write_bytes(file.read_bytes() + b"\n")
+    elif change == "leaf":
+        cursor = replace(cursor, branch_head="ffffffff")
+    else:
+        cursor = replace(cursor, prefix_sha256="f" * 64)
+    with pytest.raises(HistoryConflict):
+        managed.ManagedAdapter().read_history(ReadHistoryRequest(session, 2, cursor))
+    assert len(calls) == 3
+
+
+def test_native_read_protocol_uncertainty_becomes_common_history_conflict(scope, monkeypatch):
+    session, _, _, _ = scope
+
+    def unavailable(*_args, **_options):
+        raise protocol.ProtocolError("unknown native branch")
+
+    monkeypatch.setattr(protocol, "exchange", unavailable)
+    with pytest.raises(HistoryConflict, match="branch/endpoint"):
+        managed.ManagedAdapter().read_history(ReadHistoryRequest(session, 2))
+
+
+@pytest.mark.parametrize("alive", [True, None])
+def test_missing_transcript_with_live_or_unresolved_owner_is_not_missing_history(
+    scope, monkeypatch, alive
+):
+    session, _, file, _ = scope
+    file.unlink()
+    monkeypatch.setattr(managed.storage, "process_alive", lambda _: alive)
+    with pytest.raises(HistoryConflict):
+        managed.ManagedAdapter().read_history(ReadHistoryRequest(session, 2))
+
+
+def test_socket_loss_during_owner_exit_does_not_hide_existing_transcript(scope, monkeypatch):
+    session, _, file, _ = scope
+    suffix = {
+        "type": "message",
+        "id": "00000006",
+        "parentId": "00000005",
+        "timestamp": "2026-01-01T00:00:00.000Z",
+        "message": {"role": "user", "content": "unsynced suffix", "timestamp": 1767225600000},
+    }
+    file.write_bytes(file.read_bytes() + json.dumps(suffix).encode() + b"\n")
+    original = file.read_bytes()
+    ended = False
+    monkeypatch.setattr(managed.storage, "process_alive", lambda _: not ended)
+
+    def retired_socket(*args, **kwargs):
+        nonlocal ended
+        ended = True
+        raise FileNotFoundError("retired native socket")
+
+    monkeypatch.setattr(protocol, "exchange", retired_socket)
+    with pytest.raises(HistoryConflict, match="transcript absence"):
+        managed.ManagedAdapter().read_history(ReadHistoryRequest(session, 2))
+    assert file.is_file() and file.read_bytes() == original

@@ -1,0 +1,10 @@
+{
+  "commit_sha": "8c68d4c87dc54d38861f5114e920c3de2efa5876",
+  "commit_tree_sha": "d6dab766c34a30ef1cd9c963c6ed6754e7367234",
+  "recorded_tree_sha": "8c68d4c87dc54d38861f5114e920c3de2efa5876",
+  "tag_object": {
+    "sha": "632c07017ed17f00ca6d911b754683dee785af69",
+    "type": "tag",
+    "url": "https://api.github.com/repos/openai/codex/git/tags/632c07017ed17f00ca6d911b754683dee785af69"
+  }
+}

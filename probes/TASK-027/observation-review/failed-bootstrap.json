@@ -1,0 +1,48 @@
+{
+  "bundle": "probes/TASK-027/observation-native-result-r2",
+  "stage": "one actual native TUI, onboarding failed before consent/Core commands",
+  "native_launches": 1,
+  "consent_actions": 0,
+  "core_commands": 0,
+  "model_responses": 0,
+  "forced_fixture_cleanup": true,
+  "native_pid": 60,
+  "trace_SIGKILL_and_native_death": true,
+  "request_failure": "unexpected_get; path not retained, cannot identify endpoint",
+  "http_counts": {
+    "eval": 0,
+    "policy": 0,
+    "head": 0,
+    "main": 0,
+    "title": 0
+  },
+  "proxy_rejections": [
+    {
+      "method": "CONNECT",
+      "destination": "raw.githubusercontent.com:443",
+      "status": 503
+    },
+    {
+      "method": "CONNECT",
+      "destination": "platform.claude.com:443",
+      "status": 503
+    }
+  ],
+  "export_exit": 0,
+  "removed": true,
+  "files_sha256": {
+    "capsule.json": "236d9de784ab346a2f10d33d2cad356a8a07769180ddb8456aa4db13c11bdee9",
+    "commands.json": "b4a7aa8f5a69f3dda433cd1f37306c14a2957cd76eaedbe14c82d315c7b26261",
+    "controller.json": "224811412777659a9edae722d990c02a24be6d60d6304a8772b76dba0fa3d214",
+    "controller.stderr": "32007c69276c67678b9820013a735120e8c9ed348704db0962c1509c00caa0b3",
+    "controller.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.json": "b9d12fe12e66f9480c0cc31081ee3f22e91bf8897013949846651ac8cc30ce4f",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "install.log": "cf4c63ce472929725a0935280719f13222f74ec9bbb33f2be192e7b8f6cf15e9",
+    "observation.trace": "4106789755e469bb038320c8630a388bbcdbf36e816077fb330f8999772f2d86",
+    "release-main": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "terminal.bin": "fb7f21875699593ba7b3533e9293e8ca382e0d20549e2970c387aa1e3b0827f9",
+    "unexpected-request": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

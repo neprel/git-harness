@@ -1,0 +1,66 @@
+{
+  "forced_tui": false,
+  "forced_server": false,
+  "cli_io": [
+    {
+      "command": "config",
+      "seconds": 0.2290993740025442,
+      "tty_bytes_during_wait": 0
+    },
+    {
+      "command": "check",
+      "seconds": 0.283897726010764,
+      "tty_bytes_during_wait": 0
+    },
+    {
+      "command": "message",
+      "seconds": 0.3459780020057224,
+      "tty_bytes_during_wait": 0
+    },
+    {
+      "command": "check",
+      "seconds": 0.29123065000749193,
+      "tty_bytes_during_wait": 5517
+    },
+    {
+      "command": "timer",
+      "seconds": 0.5870749719906598,
+      "tty_bytes_during_wait": 11262
+    },
+    {
+      "command": "message",
+      "seconds": 0.31889993100776337,
+      "tty_bytes_during_wait": 9420
+    }
+  ],
+  "backend_url": "http://127.0.0.1:43761",
+  "tui_pid": 72,
+  "backend_pid": 64,
+  "session_id": "ses_dde57864dffeGctm44kNZJPLE5",
+  "idle_cli_admission_exit": 0,
+  "owned_timer_before_retirement": "d9b8c9212e054374ae78fa0bdbeb7c2a",
+  "busy_cli_admission": {
+    "exit": 0,
+    "seconds": 0.318903846986359,
+    "provider_counts_before_release": [
+      1,
+      1
+    ]
+  },
+  "actual_view_revoked_after_real_receipt": true,
+  "transition_cli_exit": 5,
+  "transition_native_api_attempts": 1,
+  "retired_activation_cleaned_own_timer": true,
+  "official_export_exact_user_texts": [
+    "{\"from\": \"/tmp/task013/work/sender/state/record\", \"message\": \"SEND_IDLE \u4e16\u754c\\nquotes ' and $(data)\\n\"}",
+    "SEND_BUSY\nUnicode \u4e16\u754c",
+    "SEND_TRANSITION_EXACTLY_ONCE"
+  ],
+  "three_inputs_exactly_once": true,
+  "provider_requests_after_release": 3,
+  "registration_proof_unchanged": true,
+  "tui_exit": 0,
+  "backend_alive_after_view": true,
+  "result": "passed",
+  "server_exit": 0
+}

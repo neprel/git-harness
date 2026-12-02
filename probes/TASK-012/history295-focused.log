@@ -1,0 +1,76 @@
+..............................................................FF........ [ 71%]
+.............................                                            [100%]
+=================================== FAILURES ===================================
+_ test_observed_295_graph_accepts_legacy_prefix_and_fresh_mixed_version_append _
+
+    def test_observed_295_graph_accepts_legacy_prefix_and_fresh_mixed_version_append():
+        initial = ROOT.read_bytes()
+        old = decode(initial, SID, CWD)
+        addition = append_turn(records())[-3:]
+        for item in addition:
+            if "version" in item:
+                item["version"] = "2.1.295"
+>       current = decode(initial + raw(addition), SID, CWD, old.cursor)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_history.py:429: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/history.py:390: in decode
+    current = _all(raw, native_id, cwd)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+raw = b'{"type":"user","uuid":"10000000-0000-4000-8000-000000000001","parentUuid":null,"sessionId":"10000000-0000-4000-8000-...st-prompt", "sessionId": "10000000-0000-4000-8000-000000000000", "leafUuid": "20000000-0000-4000-8000-000000000002"}\n'
+native_id = '10000000-0000-4000-8000-000000000000', cwd = PosixPath('/work')
+
+    def _all(raw, native_id, cwd):
+        if not raw:
+            return _Decoded((), (), (), None, ())
+        if not raw.endswith(b"\n"):
+            raise HistoryConflict("Claude history has an incomplete physical record")
+        lines = raw.splitlines(keepends=True)
+        try:
+            records = [_json(line.decode("utf-8")) for line in lines]
+        except (ValueError, UnicodeError, RecursionError) as error:
+            raise HistoryConflict("Claude history contains malformed JSON") from error
+        if any(not isinstance(record, dict) for record in records):
+            raise HistoryConflict("Claude history has invalid envelopes")
+        by_uuid = {}
+        candidates = []
+        last_record = None
+        for index, record in enumerate(records):
+            for field in ("isMeta", "isSidechain", "isCompactSummary", "isVisibleInTranscriptOnly"):
+                if field in record and type(record[field]) is not bool:
+                    raise HistoryConflict("Claude history has malformed conversation flags")
+            if "sessionId" in record and record["sessionId"] != native_id:
+                raise HistoryConflict("Claude history contains another session")
+            conversation = record.get("type") in {"user", "assistant"} or (
+                record.get("type") == "system" and record.get("subtype") == "compact_boundary"
+            )
+            if conversation and (
+                record.get("sessionId") != native_id
+                or record.get("version") != VERSION
+                or not _same_cwd(record.get("cwd"), cwd)
+            ):
+>               raise HistoryConflict("Claude history version or launch identity is unsupported")
+E               git_harness.history.HistoryConflict: Claude history version or launch identity is unsupported
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/history.py:169: HistoryConflict
+_______ test_unverified_intermediate_version_and_old_codec_cursor_refuse _______
+
+    def test_unverified_intermediate_version_and_old_codec_cursor_refuse():
+        items = records()
+        items[0]["version"] = "2.1.294"
+        with pytest.raises(HistoryConflict):
+            decode(raw(items), SID, CWD)
+        initial = ROOT.read_bytes()
+        cursor = replace(decode(initial, SID, CWD).cursor, format_version="claude-2.1.209-graph-v1")
+>       with pytest.raises(HistoryConflict):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE HistoryConflict
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_history.py:446: Failed
+=========================== short test summary info ============================
+FAILED tests/unit/test_claude_history.py::test_observed_295_graph_accepts_legacy_prefix_and_fresh_mixed_version_append
+FAILED tests/unit/test_claude_history.py::test_unverified_intermediate_version_and_old_codec_cursor_refuse
+2 failed, 99 passed in 1.46s

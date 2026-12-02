@@ -1,0 +1,10 @@
+{
+  "intact_entry_control_refused": "exact predecessor activation is not positively revoked",
+  "replacement_succeeded": true,
+  "old_process_alive": true,
+  "old_activation": "unknown",
+  "old_enrollment_retained_in_ledger": true,
+  "previous_sid": "A",
+  "new_sid": "B",
+  "new_label": true
+}

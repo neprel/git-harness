@@ -1,0 +1,82 @@
+{
+  "artifact_sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+  "native_executions": 0,
+  "descriptors": {
+    "ExecutorMetadata": {
+      "offset": "0x712266e",
+      "sha256": "9add723db54fae320e983f4bfa08791f3fff3d143bcb41550ab70f02a972620b",
+      "fields": [
+        {
+          "number": 10,
+          "name": "cascade_config",
+          "type": 11,
+          "type_name": ".exa.cortex_pb.CascadeConfig"
+        },
+        {
+          "number": 17,
+          "name": "request_override_config",
+          "type": 11,
+          "type_name": ".exa.cortex_pb.CascadeConfig"
+        }
+      ]
+    },
+    "CortexStepGeneratorMetadata": {
+      "offset": "0x710333e",
+      "sha256": "cc3c33ded137e3e7385ccf647f2b4076a90bee550facceddf6e6442f099f6213",
+      "fields": [
+        {
+          "number": 3,
+          "name": "planner_config",
+          "type": 11,
+          "type_name": ".exa.cortex_pb.CascadePlannerConfig"
+        }
+      ]
+    },
+    "CascadeConfig": {
+      "offset": "0x7106f57",
+      "sha256": "eab320f29e730af5117ec1cc865453d17b1f4749a7b05f33156531790aa8f4af",
+      "fields": [
+        {
+          "number": 1,
+          "name": "planner_config",
+          "type": 11,
+          "type_name": ".exa.cortex_pb.CascadePlannerConfig"
+        }
+      ]
+    },
+    "CascadePlannerConfig": {
+      "offset": "0x7114f0a",
+      "sha256": "0fbd3e96c36104442ff422e17eac2d53c02566a929aa224a2b9b70fbd101898d",
+      "fields": [
+        {
+          "number": 1,
+          "name": "plan_model",
+          "type": 14,
+          "type_name": ".exa.codeium_common_pb.Model"
+        },
+        {
+          "number": 15,
+          "name": "requested_model",
+          "type": 11,
+          "type_name": ".exa.codeium_common_pb.ModelOrAlias"
+        },
+        {
+          "number": 28,
+          "name": "model_name",
+          "type": 9
+        }
+      ]
+    }
+  },
+  "known_reference": {
+    "database_sha256": "788b2614f1ba13ad2cc02e8e3723846cf0d3dc0dc11f0d07160329832528f73d",
+    "executor_metadata_sha256": "cde0680998d9d6a639cf7c718e47978761a26146aba63578c57e16f51023f584",
+    "generator_metadata_sha256": "4b6cb0b8d8a7372267c5870ffef32d4bc831cbb4dd283e8c9640eec2b75f4229",
+    "matching_executor_generator_model": {
+      "plan_model": 1320,
+      "model_name": "gemini-3.8-flash-low"
+    },
+    "enum_name": "MODEL_PLACEHOLDER_M320"
+  },
+  "limits": "known reference only; not a current receiver model or a portable default"
+}

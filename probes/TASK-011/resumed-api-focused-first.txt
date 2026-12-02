@@ -1,0 +1,152 @@
+......................F..                                                [100%]
+=================================== FAILURES ===================================
+____________ test_peer_identity_mismatch_refuses_before_native_rpc _____________
+
+server = <function server.<locals>.create at 0x103c145e0>
+workspace = <tests.support.workspace.Workspace object at 0x103bf69f0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103bf68d0>
+
+    def test_peer_identity_mismatch_refuses_before_native_rpc(server, workspace, monkeypatch):
+>       with server() as (path, backend, state):
+             ^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_codex_api.py:257: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/contextlib.py:144: in __exit__
+    next(self.gen)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+mode = 'normal', overrides = {}
+
+    @contextlib.contextmanager
+    def create(mode="normal", **overrides):
+        # A short pathname avoids the native AF_UNIX pathname limit on macOS.
+        import tempfile
+    
+        with tempfile.TemporaryDirectory(prefix="gh-codex-rpc-", dir="/tmp") as directory:
+            path = Path(directory) / "rpc.sock"
+            listener = socket.socket(socket.AF_UNIX)
+            listener.bind(str(path))
+            listener.listen()
+            listener.settimeout(2)
+            state = SimpleNamespace(calls=[], errors=[], closed=False)
+            row = {
+                "id": SID,
+                "sessionId": SID,
+                "cliVersion": "0.165.0",
+                "cwd": str(workspace.work),
+                "status": {"type": "idle"},
+                "path": str(Path(workspace.environment["CODEX_HOME"]) / "sessions/rollout.jsonl"),
+                "parentThreadId": None,
+                "ephemeral": False,
+                "canAcceptDirectInput": True,
+            }
+            row.update(overrides)
+    
+            def run():
+                try:
+                    with listener.accept()[0] as connection:
+                        connection.settimeout(2)
+                        header = bytearray()
+                        while not header.endswith(b"\r\n\r\n"):
+                            header.extend(exact(connection, 1))
+                        assert header.startswith(b"GET /rpc HTTP/1.1\r\n")
+                        key = next(
+                            line.split(": ", 1)[1]
+                            for line in header.decode().split("\r\n")
+                            if line.startswith("Sec-WebSocket-Key:")
+                        )
+                        accept = base64.b64encode(
+                            hashlib.sha1(
+                                (key + "258EAFA5-E914-47DA-95CA-C5AB0DC85B11").encode()
+                            ).digest()
+                        ).decode()
+                        if mode == "bad_handshake":
+                            accept = "wrong"
+                        connection.sendall(
+                            (
+                                "HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: keep-alive,Upgrade\r\nSec-WebSocket-Accept: "
+                                + accept
+                                + "\r\n\r\n"
+                            ).encode()
+                        )
+                        while True:
+                            opcode, data = incoming(connection)
+                            if opcode == 10:
+                                assert data == b"ping"
+                                continue
+                            request = json.loads(data)
+                            state.calls.append(request)
+                            method = request["method"]
+                            if method == "initialized":
+                                continue
+                            if method == "initialize":
+                                result = {
+                                    "userAgent": "codex-tui/"
+                                    + ("0.1.0" if mode == "wrong_version" else "0.165.0")
+                                    + " (fixture)",
+                                    "codexHome": workspace.environment["CODEX_HOME"],
+                                }
+                                if mode == "wrong_home":
+                                    result["codexHome"] = "/tmp/unrequested"
+                            elif method == "thread/read":
+                                result = {"thread": row}
+                            elif method == "thread/loaded/list":
+                                result = {
+                                    "data": [] if mode in {"unloaded", "incomplete"} else [SID],
+                                    "nextCursor": "next" if mode == "incomplete" else None,
+                                }
+                            else:
+                                raise AssertionError("unexpected RPC method")
+                            response = {"id": request["id"], "result": result}
+                            if mode == "wrong_id":
+                                response["id"] += 1
+                            if mode == "boolean_id":
+                                response["id"] = True
+                            if mode == "rpc_error":
+                                response = {"id": request["id"], "error": {"code": -1}}
+                            if mode == "bad_json":
+                                connection.sendall(frame(b'{"id":1,"id":1}'))
+                                continue
+                            if mode == "oversized":
+                                connection.sendall(b"\x81\x7f" + struct.pack(">Q", api.LIMIT + 1))
+                                continue
+                            if mode == "timeout":
+                                time.sleep(0.2)
+                                continue
+                            if mode == "fragmented":
+                                raw = json.dumps(response).encode()
+                                connection.sendall(frame({"method": "fixture/notice"}))
+                                connection.sendall(
+                                    frame(raw[:8], final=False)
+                                    + frame(b"ping", 9)
+                                    + frame(raw[8:], 0)
+                                )
+                            else:
+                                connection.sendall(frame(response))
+                except (EOFError, BrokenPipeError, ConnectionResetError):
+                    state.closed = True
+                except Exception as error:
+                    state.errors.append(error)
+                finally:
+                    listener.close()
+    
+            thread = threading.Thread(target=run)
+            thread.start()
+            managers.append(thread)
+            try:
+                yield path, backend, state
+            finally:
+                listener.close()
+                thread.join(timeout=3)
+>               assert not thread.is_alive() and not state.errors, state.errors
+E               AssertionError: [OSError(9, 'Bad file descriptor')]
+E               assert (not False and not [OSError(9, 'Bad file descriptor')])
+E                +  where False = is_alive()
+E                +    where is_alive = <Thread(Thread-23 (run), stopped 6184759296)>.is_alive
+E                +  and   [OSError(9, 'Bad file descriptor')] = namespace(calls=[], errors=[OSError(9, 'Bad file descriptor')], closed=False).errors
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_codex_api.py:188: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_codex_api.py::test_peer_identity_mismatch_refuses_before_native_rpc
+1 failed, 24 passed in 2.97s

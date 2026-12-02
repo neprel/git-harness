@@ -1,0 +1,127 @@
+{
+  "info": {
+    "id": "ses_de029bcbdffeJeHptjT7gEAwjQ",
+    "projectID": "32d87291988f0ae7eac77265c26add64fff5f30d",
+    "agent": "build",
+    "model": {
+      "id": "test",
+      "providerID": "fixture",
+      "variant": "default"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 30,
+      "output": 9,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "outcome": "succeeded",
+    "time": {
+      "created": 1795830465354,
+      "updated": 1795830465510,
+      "idle": 1795830465769,
+      "viewed": 1795830465769
+    },
+    "title": "TASK013_FIXED_REPLY",
+    "location": {
+      "directory": "/tmp/task013/work"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_21fd64344001AxoJQSyjRbvCED",
+      "time": {
+        "created": 1795830465424
+      },
+      "text": "TASK013_FIRST_SYNTHETIC_PROMPT",
+      "files": [],
+      "agents": [],
+      "type": "user"
+    },
+    {
+      "id": "msg_21fd6439d001U2uNfDdDQjUSra",
+      "time": {
+        "created": 1795830465446,
+        "streamed": 1795830465727,
+        "completed": 1795830465729
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "test",
+        "providerID": "fixture",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "TASK013_FIXED_REPLY"
+        }
+      ],
+      "finish": "stop",
+      "rawFinish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 10,
+        "output": 3,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_21fd643e5001lil7y9Jf3lGP17",
+      "time": {
+        "created": 1795830465738
+      },
+      "text": "TASK013_QUEUED_FOLLOWUP",
+      "type": "user"
+    },
+    {
+      "id": "msg_21fd644d2001k9i5Hc2yL7PGB6",
+      "time": {
+        "created": 1795830465755,
+        "streamed": 1795830465763,
+        "completed": 1795830465765
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "test",
+        "providerID": "fixture",
+        "variant": "default"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "TASK013_FIXED_REPLY"
+        }
+      ],
+      "finish": "stop",
+      "rawFinish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 10,
+        "output": 3,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_21fd644e9001agGWL8PVexL89z",
+      "time": {
+        "created": 1795830465769
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}

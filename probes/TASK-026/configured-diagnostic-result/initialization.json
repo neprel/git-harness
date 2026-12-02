@@ -1,0 +1,54 @@
+{
+  "stage": "catalog_alternate_selection",
+  "actions": [
+    "theme",
+    "terms_focus",
+    "terms_right",
+    "terms",
+    "trust"
+  ],
+  "initialized": false,
+  "model_calls": 0,
+  "owner": {
+    "pid": 69,
+    "created_at": 1796071779.02
+  },
+  "cursor_diagnostic": {
+    "x": 2,
+    "y": 8,
+    "within_fixed_geometry": true
+  },
+  "error_type": "ValueError",
+  "error_reason": "current model is missing or ambiguous",
+  "error_locations": [
+    {
+      "file": "configured_initialize.py",
+      "function": "initialize",
+      "line": 201
+    },
+    {
+      "file": "configured_initialize.py",
+      "function": "read_test_catalog",
+      "line": 115
+    },
+    {
+      "file": "configured_initialize.py",
+      "function": "alternate_model",
+      "line": 50
+    },
+    {
+      "file": "native.py",
+      "function": "_catalog_config",
+      "line": 86
+    }
+  ],
+  "last_frame": [
+    "\u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+    "\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.8 Flash (Low)",
+    "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work",
+    "? for shortcuts                                                                                   Gemini 3.8 Flash \u00b7 low",
+    "TASK026_USER_STATUS"
+  ],
+  "forced": true,
+  "exit": -9
+}

@@ -1,0 +1,11 @@
+{
+  "checkpoint": "3c88622",
+  "script_sha256": "b23dbe842fc82e87b50554c41ddd836bb8df2179add009a4c70bc2f3fb1feab6",
+  "embedded_controller_extension_match": true,
+  "verified_root_js_modules": 165,
+  "verified_source_files": 10,
+  "source_commit": "2b3fda9921b5590f285165287bd442a25817f17b",
+  "foundation_sha256": "60a77e203763d8c0f146de6e15a6455f2d2f5c72d1ae30e20bd3691a28b22950",
+  "independent_driver_matches": true,
+  "image_source": "a65334f3c79f143e7b10ac907314422ae88b767c"
+}

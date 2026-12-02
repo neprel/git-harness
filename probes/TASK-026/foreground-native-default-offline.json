@@ -1,0 +1,15 @@
+{
+  "qualification_only": true,
+  "native_executions": 0,
+  "network_audit": "passed",
+  "trace_complete": true,
+  "raw_files": 9,
+  "trace_bytes": 208898,
+  "elapsed_seconds": 15.040279,
+  "original_exit": 0,
+  "lifecycle_gate": true,
+  "canonical_prefix_exact": true,
+  "original_workers_stopped": true,
+  "container_absence": true,
+  "whole_task_acceptance": false
+}

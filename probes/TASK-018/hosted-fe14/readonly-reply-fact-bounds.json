@@ -1,0 +1,7 @@
+{
+  "existing_failures_checked": 4,
+  "largest_augmented_bytes": 1622,
+  "unchanged_limit_bytes": 2048,
+  "new_scalar_booleans": 3,
+  "native_invocations": 0
+}

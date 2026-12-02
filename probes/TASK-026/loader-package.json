@@ -1,0 +1,10 @@
+{
+  "artifacts": {
+    "git_harness-1.0.0-py3-none-any.whl": "305d4f294e7d6094bb447825f77584f00a9c137488ed71414d22b3ae460e4a3a",
+    "git_harness-1.0.0.tar.gz": "a3ad818ff6ef8a64391c41a721b236bb1715695c149ccdfdb4d407840c045ae3"
+  },
+  "exact_wheel_sdist_source": true,
+  "source_files": 106,
+  "wheel_import": true,
+  "native_executions": 0
+}

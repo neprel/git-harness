@@ -1,0 +1,13 @@
+{
+  "source_revision": "3ebeac7bf07dac4f6413d0bbf888ec364edd06b5",
+  "focused_tests": 183,
+  "mac_tests": 1506,
+  "linux_tests": 1506,
+  "mac_actual_branch_coverage": 85.38135593220339,
+  "linux_actual_branch_coverage": 85.59322033898304,
+  "original_control": "8 failed,2 passed; preceding source origin asserted",
+  "native_invocations": 0,
+  "matched_wheel_sdist_git_package_files": 56,
+  "distribution_checks": 29,
+  "linux_container_removed": true
+}

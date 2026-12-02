@@ -1,0 +1,24 @@
+..................................................................       [100%]
+=============================== warnings summary ===============================
+tests/unit/test_timers.py:22
+  /Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_timers.py:22: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+tests/unit/test_worker_session.py:20
+  /Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_worker_session.py:20: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+tests/unit/test_timer_command.py:13
+  /Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_timer_command.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+tests/integration/test_timer.py:17
+  /Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_timer.py:17: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.integration
+
+tests/integration/test_worker_lifecycle.py:34
+  /Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_worker_lifecycle.py:34: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.integration
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+66 passed, 5 warnings in 6.20s

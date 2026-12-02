@@ -1,0 +1,26 @@
+{
+  "native_clients_executed": 2,
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "version": {
+    "exit": 0
+  },
+  "exec": {
+    "exit": 0
+  },
+  "provider_rejections": [],
+  "provider_requests": 1,
+  "rollouts": [
+    "sessions/2026/11/27/rollout-2026-11-27T20-53-30-01a21ec8-df5e-7711-bcdf-26b2a5bff309.jsonl"
+  ],
+  "result": "passed"
+}

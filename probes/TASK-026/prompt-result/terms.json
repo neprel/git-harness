@@ -1,0 +1,538 @@
+{
+  "stage": "composer_input",
+  "acceptance": false,
+  "actions": [
+    "theme",
+    "terms_focus",
+    "terms_right",
+    "terms",
+    "trust",
+    "paste"
+  ],
+  "frames": [
+    {
+      "sha256": "230e71cf46470f5324e1fa293c66192e1f53171058af80ab97a3426be76e8a44",
+      "lines": []
+    },
+    {
+      "sha256": "27ec8597d636cb6524f4f7905ee378514a3a5aadf457ded3ed07a8483c4e1821",
+      "lines": [
+        "Choose your color scheme:        \u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e",
+        "    colorblind-friendly light    \u2502   3     import \"fmt\"                                        \u2502",
+        "    colorblind-friendly dark     \u2502   5  +  func greet(name string) {                           \u2502",
+        "                                 \u2502   \u2717 error: compilation failed                               \u2502",
+        "                                 \u2502   \u00b7 dim: press Enter to continue                            \u2502",
+        "  \u2191/\u2193 Navigate \u00b7 enter Confirm",
+        "                                                                                                  Gemini 3.8 Flash \u00b7 low"
+      ]
+    },
+    {
+      "sha256": "6e128028c444bff7d654f94bc23453b6465279ffbfff42d24d241ae041964e4c",
+      "lines": {
+        "screen": "terms",
+        "controls": [
+          {
+            "row": 14,
+            "column": 4,
+            "kind": "checkbox",
+            "focused": true,
+            "checked": true,
+            "label": "data_use_optin",
+            "label_sha256": "8feb40f16338fa7458f3af6f9cf3414e7ef873dd070f325f694af08873330894",
+            "label_length": 56
+          },
+          {
+            "row": 25,
+            "kind": "unknown",
+            "sha256": "395e05bef15a651e177bd44cf4a0a902fac93b162e56ba99dbd27fdd99185267",
+            "length": 26,
+            "focused": false
+          }
+        ],
+        "key_hints": [
+          {
+            "row": 28,
+            "hint": "\u2191/\u2193 Navigate"
+          },
+          {
+            "row": 28,
+            "hint": "enter Toggle"
+          }
+        ],
+        "public_footer_rows": [
+          {
+            "row": 28,
+            "text": "  \u2191/\u2193 Navigate \u00b7 enter Toggle"
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "51c3e63edaaf4ce25840756846db0b605ba11d23de68803295ef9f1ba4c47312",
+      "lines": {
+        "screen": "terms",
+        "controls": [
+          {
+            "row": 14,
+            "column": 4,
+            "kind": "checkbox",
+            "focused": false,
+            "checked": true,
+            "label": "data_use_optin",
+            "label_sha256": "8feb40f16338fa7458f3af6f9cf3414e7ef873dd070f325f694af08873330894",
+            "label_length": 56
+          },
+          {
+            "row": 25,
+            "kind": "individual_button",
+            "sha256": "a865cec7770da515d71afe583cefcefcc748741e505c66a4151ab93d7206aa0f",
+            "length": 26,
+            "focused": true,
+            "label": "Previous",
+            "marker_before": "Previous",
+            "marker_column": 2,
+            "column": 5,
+            "other_label": "Done",
+            "selection_evidence": "individual_marker",
+            "public_control_text": "  >  Previous       [Done]"
+          }
+        ],
+        "key_hints": [
+          {
+            "row": 28,
+            "hint": "\u2191/\u2193 Navigate"
+          },
+          {
+            "row": 28,
+            "hint": "enter Confirm"
+          }
+        ],
+        "public_footer_rows": [
+          {
+            "row": 28,
+            "text": "  \u2191/\u2193 Navigate \u00b7 enter Confirm"
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "5eaea75b2a4a20b10d33b9a1e01c47a957f70d53e0abf4765d4d438a4e7a849a",
+      "lines": {
+        "screen": "terms",
+        "controls": [
+          {
+            "row": 14,
+            "column": 4,
+            "kind": "checkbox",
+            "focused": false,
+            "checked": true,
+            "label": "data_use_optin",
+            "label_sha256": "8feb40f16338fa7458f3af6f9cf3414e7ef873dd070f325f694af08873330894",
+            "label_length": 56
+          },
+          {
+            "row": 25,
+            "kind": "individual_button",
+            "sha256": "aa236c62431584a1d80b593e16aade2c8f325771f64ccc94d41d9c739061e599",
+            "length": 25,
+            "focused": true,
+            "label": "Done",
+            "marker_before": "Done",
+            "marker_column": 18,
+            "column": 21,
+            "other_label": "Previous",
+            "selection_evidence": "individual_marker",
+            "public_control_text": "    [Previous]    >  Done"
+          }
+        ],
+        "key_hints": [
+          {
+            "row": 28,
+            "hint": "\u2191/\u2193 Navigate"
+          },
+          {
+            "row": 28,
+            "hint": "enter Confirm"
+          }
+        ],
+        "public_footer_rows": [
+          {
+            "row": 28,
+            "text": "  \u2191/\u2193 Navigate \u00b7 enter Confirm"
+          }
+        ]
+      }
+    },
+    {
+      "sha256": "82274ec93afcfef9ae1f980e25fa6228534d0f76cfa088d7c4263332f54cbbbb",
+      "lines": [
+        "/tmp/task026-context/work",
+        "Do you trust the contents of this project?",
+        "Antigravity CLI requires permission to read, edit, and execute files here.",
+        "> Yes, I trust this folder",
+        "  \u2191/\u2193 Navigate \u00b7 enter Confirm",
+        "                                                                                                  Gemini 3.8 Flash \u00b7 low"
+      ]
+    },
+    {
+      "sha256": "4cdd60400d79289be6b6e892bb6dd78eee6773aa368a027064eabc092bcd4b96",
+      "lines": [
+        "\u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+        "\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.8 Flash (Low)",
+        "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work",
+        "? for shortcuts                                                                                   Gemini 3.8 Flash \u00b7 low"
+      ]
+    },
+    {
+      "sha256": "a9aa1ba87c217de3981257456e6561c5702678f03ef26c73b276470b6de9f58e",
+      "lines": [
+        "\u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+        "\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.8 Flash (Low)",
+        "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work",
+        "> [opaque]",
+        "                                                                     G                            Gemini 3.8 Flash \u00b7 low"
+      ]
+    }
+  ],
+  "terminal_protocol_replies": [
+    "1b5b3f323032362470",
+    "1b5b3f323032372470",
+    "1b5b3f75"
+  ],
+  "owner": {
+    "pid": 49,
+    "birth": 1796033224.99
+  },
+  "submission": {
+    "observations": [
+      {
+        "frame_sha256": "4cdd60400d79289be6b6e892bb6dd78eee6773aa368a027064eabc092bcd4b96",
+        "cursor": [
+          2,
+          8
+        ],
+        "at_ns": 1796033226311052268,
+        "readback": false
+      }
+    ],
+    "pasted": true
+  },
+  "consent_observations": [
+    {
+      "action": "theme",
+      "frame_sha256": "27ec8597d636cb6524f4f7905ee378514a3a5aadf457ded3ed07a8483c4e1821",
+      "at_ns": 1796033225605150567,
+      "terms": null
+    },
+    {
+      "action": "terms_focus",
+      "frame_sha256": "6e128028c444bff7d654f94bc23453b6465279ffbfff42d24d241ae041964e4c",
+      "at_ns": 1796033225754138955,
+      "terms": {
+        "screen": "terms",
+        "controls": [
+          {
+            "row": 14,
+            "column": 4,
+            "kind": "checkbox",
+            "focused": true,
+            "checked": true,
+            "label": "data_use_optin",
+            "label_sha256": "8feb40f16338fa7458f3af6f9cf3414e7ef873dd070f325f694af08873330894",
+            "label_length": 56
+          },
+          {
+            "row": 25,
+            "kind": "unknown",
+            "sha256": "395e05bef15a651e177bd44cf4a0a902fac93b162e56ba99dbd27fdd99185267",
+            "length": 26,
+            "focused": false
+          }
+        ],
+        "key_hints": [
+          {
+            "row": 28,
+            "hint": "\u2191/\u2193 Navigate"
+          },
+          {
+            "row": 28,
+            "hint": "enter Toggle"
+          }
+        ],
+        "public_footer_rows": [
+          {
+            "row": 28,
+            "text": "  \u2191/\u2193 Navigate \u00b7 enter Toggle"
+          }
+        ]
+      }
+    },
+    {
+      "action": "terms_right",
+      "frame_sha256": "51c3e63edaaf4ce25840756846db0b605ba11d23de68803295ef9f1ba4c47312",
+      "at_ns": 1796033225902264793,
+      "terms": {
+        "screen": "terms",
+        "controls": [
+          {
+            "row": 14,
+            "column": 4,
+            "kind": "checkbox",
+            "focused": false,
+            "checked": true,
+            "label": "data_use_optin",
+            "label_sha256": "8feb40f16338fa7458f3af6f9cf3414e7ef873dd070f325f694af08873330894",
+            "label_length": 56
+          },
+          {
+            "row": 25,
+            "kind": "individual_button",
+            "sha256": "a865cec7770da515d71afe583cefcefcc748741e505c66a4151ab93d7206aa0f",
+            "length": 26,
+            "focused": true,
+            "label": "Previous",
+            "marker_before": "Previous",
+            "marker_column": 2,
+            "column": 5,
+            "other_label": "Done",
+            "selection_evidence": "individual_marker",
+            "public_control_text": "  >  Previous       [Done]"
+          }
+        ],
+        "key_hints": [
+          {
+            "row": 28,
+            "hint": "\u2191/\u2193 Navigate"
+          },
+          {
+            "row": 28,
+            "hint": "enter Confirm"
+          }
+        ],
+        "public_footer_rows": [
+          {
+            "row": 28,
+            "text": "  \u2191/\u2193 Navigate \u00b7 enter Confirm"
+          }
+        ]
+      }
+    },
+    {
+      "action": "terms",
+      "frame_sha256": "5eaea75b2a4a20b10d33b9a1e01c47a957f70d53e0abf4765d4d438a4e7a849a",
+      "at_ns": 1796033226051685602,
+      "terms": {
+        "screen": "terms",
+        "controls": [
+          {
+            "row": 14,
+            "column": 4,
+            "kind": "checkbox",
+            "focused": false,
+            "checked": true,
+            "label": "data_use_optin",
+            "label_sha256": "8feb40f16338fa7458f3af6f9cf3414e7ef873dd070f325f694af08873330894",
+            "label_length": 56
+          },
+          {
+            "row": 25,
+            "kind": "individual_button",
+            "sha256": "aa236c62431584a1d80b593e16aade2c8f325771f64ccc94d41d9c739061e599",
+            "length": 25,
+            "focused": true,
+            "label": "Done",
+            "marker_before": "Done",
+            "marker_column": 18,
+            "column": 21,
+            "other_label": "Previous",
+            "selection_evidence": "individual_marker",
+            "public_control_text": "    [Previous]    >  Done"
+          }
+        ],
+        "key_hints": [
+          {
+            "row": 28,
+            "hint": "\u2191/\u2193 Navigate"
+          },
+          {
+            "row": 28,
+            "hint": "enter Confirm"
+          }
+        ],
+        "public_footer_rows": [
+          {
+            "row": 28,
+            "text": "  \u2191/\u2193 Navigate \u00b7 enter Confirm"
+          }
+        ]
+      }
+    },
+    {
+      "action": "trust",
+      "frame_sha256": "82274ec93afcfef9ae1f980e25fa6228534d0f76cfa088d7c4263332f54cbbbb",
+      "at_ns": 1796033226172597770,
+      "terms": null
+    }
+  ],
+  "public_styles": [
+    {
+      "frame_sha256": "6e128028c444bff7d654f94bc23453b6465279ffbfff42d24d241ae041964e4c",
+      "style": {
+        "available": true,
+        "row": 25,
+        "public_text": "    [Previous]      [Done]",
+        "spans": [
+          {
+            "start": 0,
+            "end": 4,
+            "sgr": []
+          },
+          {
+            "start": 4,
+            "end": 14,
+            "sgr": [
+              34
+            ]
+          },
+          {
+            "start": 14,
+            "end": 20,
+            "sgr": [
+              49
+            ]
+          },
+          {
+            "start": 20,
+            "end": 26,
+            "sgr": [
+              32
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "frame_sha256": "51c3e63edaaf4ce25840756846db0b605ba11d23de68803295ef9f1ba4c47312",
+      "style": {
+        "available": true,
+        "row": 25,
+        "public_text": "  >  Previous       [Done]",
+        "spans": [
+          {
+            "start": 0,
+            "end": 4,
+            "sgr": []
+          },
+          {
+            "start": 4,
+            "end": 14,
+            "sgr": [
+              34
+            ]
+          },
+          {
+            "start": 14,
+            "end": 20,
+            "sgr": [
+              49
+            ]
+          },
+          {
+            "start": 20,
+            "end": 26,
+            "sgr": [
+              32
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "frame_sha256": "5eaea75b2a4a20b10d33b9a1e01c47a957f70d53e0abf4765d4d438a4e7a849a",
+      "style": {
+        "available": true,
+        "row": 25,
+        "public_text": "    [Previous]    >  Done",
+        "spans": [
+          {
+            "start": 0,
+            "end": 4,
+            "sgr": []
+          },
+          {
+            "start": 4,
+            "end": 14,
+            "sgr": [
+              34
+            ]
+          },
+          {
+            "start": 14,
+            "end": 20,
+            "sgr": [
+              49
+            ]
+          },
+          {
+            "start": 20,
+            "end": 25,
+            "sgr": [
+              32
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "cursor_diagnostic": {
+    "x": 0,
+    "y": 8,
+    "within_fixed_geometry": true
+  },
+  "last_cursor": [
+    0,
+    8
+  ],
+  "cursor_row": {
+    "sha256": "6c4d54ace6df462351a420f548ae854f584c69b68aff88bdb89310fdb2308bdd",
+    "length": 29,
+    "leading": ">"
+  },
+  "bracketed_paste_active": true,
+  "last_frame": [
+    "\u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+    "\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.8 Flash (Low)",
+    "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work",
+    "> [opaque]",
+    "                                                                     G                            Gemini 3.8 Flash \u00b7 low"
+  ],
+  "exit_before_fixture_cleanup": null,
+  "forced": true,
+  "exit": -9,
+  "provider": {
+    "discovery": 0,
+    "main": 0,
+    "requests": [],
+    "rejected": [],
+    "auxiliary_negative": []
+  },
+  "log_diagnostics": [
+    "I1130 10:07:05.393640       1 hooks_manager.go:54] loaded 0 named hooks from 0 hooks.json file(s)",
+    "I1130 10:07:05.393834       1 model_resolver.go:107] Resolving model gemini-3.8-flash-low",
+    "E1130 10:07:05.393863     188 server.go:3397] Failed to read conversations directory /tmp/task026-context/home/.gemini/antigravity/conversations: open /tmp/task026-context/home/.gemini/antigravity/conversations: no such file or directory",
+    "E1130 10:07:05.394317       1 common.go:384] failed to apply model override: failed to resolve model: model gemini-3.8-flash-low is not recognized as a known model or custom model in settings",
+    "I1130 10:07:05.506141     245 model_resolver.go:107] Resolving model gemini-3.8-flash-low",
+    "I1130 10:07:05.506191     245 model_config_manager.go:375] Propagating selected model override to backend: label=\"Gemini 3.8 Flash (Low)\"",
+    "W1130 10:07:05.511419     251 cache.go:201] Failed to refresh cache in background: admin controls not applicable",
+    "I1130 10:07:05.516393     253 model_config_manager.go:375] Propagating selected model override to backend: label=\"Gemini 3.8 Flash (Low)\"",
+    "W1130 10:07:05.553280     287 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\": Get \"https://w",
+    "W1130 10:07:05.553375     287 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.jso",
+    "I1130 10:07:05.558939     279 manager.go:1712] Slash commands unchanged, skipping update",
+    "W1130 10:07:05.560762     301 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\": Get \"https://w",
+    "W1130 10:07:05.560835     301 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.jso",
+    "I1130 10:07:05.561462     299 manager.go:1712] Slash commands unchanged, skipping update",
+    "I1130 10:07:06.184408     417 hooks_manager.go:54] loaded 1 named hooks from 1 hooks.json file(s)",
+    "I1130 10:07:06.192142     454 manager.go:1712] Slash commands unchanged, skipping update"
+  ],
+  "verified_ids": []
+}

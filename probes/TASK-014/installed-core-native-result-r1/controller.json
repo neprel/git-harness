@@ -1,0 +1,26 @@
+{
+  "actions": [
+    {
+      "trust": "A",
+      "scope": "generated-project/session-only"
+    }
+  ],
+  "views": [
+    {
+      "name": "A",
+      "pid": 45,
+      "argv": [
+        "/opt/native/node-v22.19.0-linux-arm64/bin/node",
+        "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+        "--offline"
+      ],
+      "normal_exit": false,
+      "unreaped": false,
+      "exit": -9
+    }
+  ],
+  "forced_kill": true,
+  "result": "failed",
+  "error": "AssertionError('bounded TUI observation expired')",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/installed-core-controller.py\", line 261, in <module>\n    initial, _ = a.wait(idle)\n                 ^^^^^^^^^^^^\n  File \"/tmp/installed-core-controller.py\", line 181, in wait\n    raise AssertionError(\"bounded TUI observation expired\")\nAssertionError: bounded TUI observation expired\n"
+}

@@ -1,0 +1,103 @@
+{
+  "source": "TASK-011 native-footer-second, qualified rendering observation",
+  "capsule_sha256": "79f6be6090868d7accd216c6521330ef075732c260e7fecd1d7a87481859b80e",
+  "codex_version": "0.165.0",
+  "source_commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+  "session_id": "01a22414-fe11-7e33-ab7c-721e5f036555",
+  "expected_draft": "TASK011_UNSENT_\u03a9_\u4f60\u597d",
+  "snapshots": {
+    "wide-empty": {
+      "pane_pid": "48",
+      "pane_tty": "/dev/pts/0",
+      "cursor_x": "2",
+      "cursor_y": "21",
+      "cursor_flag": "1",
+      "pane_width": "120",
+      "pane_height": "40",
+      "pane_in_mode": "0",
+      "pane_input_off": "0",
+      "pane_dead": "0",
+      "alternate_on": "0"
+    },
+    "wide-unsent-draft": {
+      "pane_pid": "48",
+      "pane_tty": "/dev/pts/0",
+      "cursor_x": "23",
+      "cursor_y": "21",
+      "cursor_flag": "1",
+      "pane_width": "120",
+      "pane_height": "40",
+      "pane_in_mode": "0",
+      "pane_input_off": "0",
+      "pane_dead": "0",
+      "alternate_on": "0"
+    },
+    "wide-cleared": {
+      "pane_pid": "48",
+      "pane_tty": "/dev/pts/0",
+      "cursor_x": "2",
+      "cursor_y": "21",
+      "cursor_flag": "1",
+      "pane_width": "120",
+      "pane_height": "40",
+      "pane_in_mode": "0",
+      "pane_input_off": "0",
+      "pane_dead": "0",
+      "alternate_on": "0"
+    },
+    "narrow": {
+      "pane_pid": "48",
+      "pane_tty": "/dev/pts/0",
+      "cursor_x": "2",
+      "cursor_y": "30",
+      "cursor_flag": "1",
+      "pane_width": "28",
+      "pane_height": "40",
+      "pane_in_mode": "0",
+      "pane_input_off": "0",
+      "pane_dead": "0",
+      "alternate_on": "0"
+    },
+    "wide-restored": {
+      "pane_pid": "48",
+      "pane_tty": "/dev/pts/0",
+      "cursor_x": "2",
+      "cursor_y": "21",
+      "cursor_flag": "1",
+      "pane_width": "120",
+      "pane_height": "40",
+      "pane_in_mode": "0",
+      "pane_input_off": "0",
+      "pane_dead": "0",
+      "alternate_on": "0"
+    },
+    "final": {
+      "pane_pid": "48",
+      "pane_tty": "/dev/pts/0",
+      "cursor_x": "0",
+      "cursor_y": "39",
+      "cursor_flag": "0",
+      "pane_width": "120",
+      "pane_height": "40",
+      "pane_in_mode": "0",
+      "pane_input_off": "0",
+      "pane_dead": "1",
+      "alternate_on": "0"
+    }
+  },
+  "file_sha256": {
+    "wide-empty.txt": "cbe450c889127e087f4980cc17afdd1692b1f728e13b7d3a0853aeed2549e33f",
+    "wide-empty-styled.txt": "e1816c48b1d1fcb0c39a1797032bdba69530a1539df62094490f874f3dad3af6",
+    "wide-unsent-draft.txt": "397841f779f74ec6d8926da3db54710a5236d5b873f8d4149733ff400552ce9a",
+    "wide-unsent-draft-styled.txt": "5e6596d72fa6fa67b33f6676cac3612d98b1410f039241041454b86a0824acd6",
+    "wide-cleared.txt": "cbe450c889127e087f4980cc17afdd1692b1f728e13b7d3a0853aeed2549e33f",
+    "wide-cleared-styled.txt": "e1816c48b1d1fcb0c39a1797032bdba69530a1539df62094490f874f3dad3af6",
+    "narrow.txt": "7de7e028a2dfa60d2f988bf56a065424d436bb651d50c4fb26106637365cfbb7",
+    "narrow-styled.txt": "33398126a722f6fc64fa2be36972d65a6d531bb8e6381e08ba5617167376174e",
+    "wide-restored.txt": "81f6a02e9f2a3e086bdbdbef78bad346070fc9c3a87df67f6dbfa0f7d0970bd4",
+    "wide-restored-styled.txt": "b01aa3ecb1ba70b0c14f5a9af1f1c8bf2e9e3047d1855a73e52393349f07c772",
+    "final.txt": "638abd7281d885b0c7709e0a5bab5fc75b441cd4b6c758dfdcbd72b5e78837f5",
+    "final-styled.txt": "8d863b3128169cf6e16820e8b86fe9257d0e7a2a88398f13f8a47e68d2a416af"
+  },
+  "limits": "Actual source captures. Neither presentation matching nor these fixtures establish OS owner or modal/attachment absence."
+}

@@ -1,0 +1,504 @@
+"""Finite native acceptance fixtures; these controls never execute a native client."""
+
+import copy
+import json
+import urllib.error
+import urllib.request
+
+import pytest
+
+from tests.native.antigravity import protocol as p
+
+SENDER = "/tmp/native-fixture/.sessions/chosen.json"
+WATCH = {
+    "event": "fs.changed",
+    "changes": [{"type": "created", "path": "trigger.watched"}],
+    "message": p.WATCH,
+}
+TIMER = {"event": "timer.tick", "timestamp": "2026-12-01T00:00:00Z", "message": p.TIMER}
+
+
+def test_stored_step_observation_distinguishes_native_marker_from_projection(tmp_path):
+    import sqlite3
+    from contextlib import closing
+
+    from tests.native.antigravity.oracle import stored_step_facts
+
+    path = tmp_path / "native.db"
+    with closing(sqlite3.connect(path)) as db:
+        db.execute("CREATE TABLE steps(idx,step_type,status,step_payload)")
+        db.executemany(
+            "INSERT INTO steps VALUES(?,?,?,?)",
+            [
+                (0, 14, 3, b"private user data"),
+                (1, 15, 1, b"prefix\x00" + p.WATCH_REPLY.encode()),
+                (2, 777, 3, None),
+            ],
+        )
+        db.commit()
+    before = path.read_bytes(), path.stat().st_mtime_ns
+    facts = stored_step_facts(path, p.WATCH_REPLY)
+    assert facts["native_stored_steps"] == 3
+    assert facts["native_watch_marker_steps"] == 1
+    assert facts["native_watch_marker_last_type"] == 15
+    assert facts["native_watch_marker_last_status"] == 1
+    assert facts["native_incomplete_planners"] == 1
+    assert stored_step_facts(path, "ABSENT")["native_watch_marker_steps"] == 0
+    assert (path.read_bytes(), path.stat().st_mtime_ns) == before
+    assert all(type(value) is int or value is None for value in facts.values())
+
+
+def test_delivery_prefix_allows_exact_five_turns_and_refuses_a_receiver_turn():
+    # HTTP only: the counters/context are fixture evidence, never Native proof.
+    with p.fixture(SENDER, delivery_only=True) as server:
+        server.release_first.set()
+        server.timer_started = 0
+        for turn in range(5):
+            server.allowed = turn
+            request = urllib.request.Request(
+                f"http://127.0.0.1:{server.server_port}" + p.PREFIX + ":generateContent",
+                data=json.dumps(body(turn)).encode(),
+                headers={"x-goog-api-key": p.KEY},
+            )
+            with urllib.request.urlopen(request, timeout=2) as response:
+                assert response.status == 200
+        assert server.main == server.main_limit == 5 and len(server.requests) == 5
+        server.allowed = 5
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{server.server_port}" + p.PREFIX + ":generateContent",
+            data=json.dumps(body(5)).encode(),
+            headers={"x-goog-api-key": p.KEY},
+        )
+        with pytest.raises(urllib.error.HTTPError) as refusal:
+            urllib.request.urlopen(request, timeout=2)
+        assert refusal.value.code == 400 and server.main == 5
+        refusal.value.close()
+        assert server.refused.is_set() and len(server.requests) == 5
+        assert server.last_refusal["route"] == 1 and server.last_refusal["guard"] == 3
+        assert server.last_refusal["main"] == server.last_refusal["limit"] == 5
+
+
+@pytest.mark.parametrize("data", [b"{}", b"x" * 847])
+def test_refused_aux_reports_only_fixed_structural_facts(data):
+    with p.fixture(SENDER, delivery_only=True) as server:
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{server.server_port}" + p.AUX + "?alt=sse",
+            data=data,
+            headers={"x-goog-api-key": p.KEY},
+        )
+        with pytest.raises(urllib.error.HTTPError) as refusal:
+            urllib.request.urlopen(request, timeout=2)
+        assert refusal.value.code == 400
+        refusal.value.close()
+        facts = server.last_refusal
+        assert facts["route"] == facts["guard"] == 2
+        assert facts["bytes"] == len(data) and facts["aux_length_match"] == (len(data) == 847)
+        assert facts["aux_hash_match"] is False
+        assert facts["main"] == facts["aux"] == 0
+        assert all(type(value) in (int, bool) or value is None for value in facts.values())
+
+
+def test_timer_log_observation_is_bounded_and_ignores_payloads(tmp_path):
+    from tests.native.antigravity.controller import timer_log_facts
+
+    path = tmp_path / "timer.log"
+    assert timer_log_facts(path)["timer_due_count"] is None
+    path.write_text(
+        "private payload\ntick: 1 pending notification\nsend: accepted via native\n"
+        "send: deferred via native\nsend: accepted via"
+    )
+    facts = timer_log_facts(path)
+    assert facts == {
+        "timer_log_seen": True,
+        "timer_due_count": 1,
+        "timer_send_count": 2,
+        "timer_accepted_count": 1,
+    }
+    assert "private" not in json.dumps(facts)
+    path.write_text("x" * 65537)
+    assert timer_log_facts(path)["timer_due_count"] is None
+    path.write_text("界" * 30000)
+    assert timer_log_facts(path)["timer_due_count"] is None
+
+
+def test_timer_cleanup_waits_for_one_complete_accepted_send(tmp_path, monkeypatch):
+    from tests.native.antigravity import controller
+
+    actor, timer, caller = object(), {"id": "only-timer"}, {}
+    stopped = []
+    monkeypatch.setattr(controller, "workers", lambda _: [{"status": "running"}])
+    monkeypatch.setattr(controller, "stopped", lambda *args: stopped.append(args))
+    path = tmp_path / "timer.log"
+    for text in (None, "tick: 1 pending notification\n", "send: accepted via native"):
+        if text is not None:
+            path.write_text(text)
+        assert controller.stop_accepted_timer(actor, timer, caller, path) is False
+        assert not stopped
+    path.write_text("tick: 1 pending notification\nsend: accepted via native\n")
+    assert controller.stop_accepted_timer(actor, timer, caller, path) is True
+    assert stopped == [(actor, timer, caller)]
+
+
+def body(turn):
+    if turn == 5:
+        pairs = [("user", p.SEED), ("model", p.SUMMARY), ("user", p.RECEIVE)]
+    else:
+        texts = [
+            p.SEED,
+            p.REPLY,
+            json.dumps({"from": SENDER, "message": p.SEND}, ensure_ascii=False),
+            p.SEND_REPLY,
+            p.IDLE,
+            p.IDLE_REPLY,
+            json.dumps(WATCH, ensure_ascii=False),
+            p.WATCH_REPLY,
+            json.dumps(TIMER, ensure_ascii=False),
+        ]
+        pairs = [
+            ("user" if i % 2 == 0 else "model", text)
+            for i, text in enumerate(texts[: 2 * turn + 1])
+        ]
+    return {
+        "contents": [
+            {"role": role, "parts": [{"text": "Native wrapper\n" + text}]} for role, text in pairs
+        ]
+    }
+
+
+@pytest.mark.parametrize("turn", range(6))
+def test_exact_native_context_and_notifications(turn):
+    result = p.validate(body(turn), turn, SENDER, 0)
+    assert result["turn"] == turn
+
+
+@pytest.mark.parametrize("change", ["sender", "text", "role", "duplicate", "order", "old_model"])
+def test_changed_or_duplicated_native_context_refused(change):
+    turn = 5 if change == "old_model" else 1
+    value = copy.deepcopy(body(turn))
+    if change == "role":
+        value["contents"][-1]["role"] = "model"
+    elif change == "order":
+        value["contents"][:2] = reversed(value["contents"][:2])
+    elif change == "duplicate":
+        value["contents"][-1]["parts"][0]["text"] *= 2
+    elif change == "old_model":
+        value["contents"][1]["parts"][0]["text"] += p.REPLY
+    else:
+        part = value["contents"][-1]["parts"][0]
+        part["text"] = part["text"].replace(SENDER if change == "sender" else "Привет", "changed")
+    with pytest.raises(ValueError):
+        p.validate(value, turn, SENDER, 0)
+
+
+def test_finite_actual_http_recipe_and_imported_summary():
+    with p.fixture(SENDER) as server:
+        server.release_first.set()
+        server.timer_started = 0
+        for turn in range(6):
+            server.allowed = turn
+            request = urllib.request.Request(
+                f"http://127.0.0.1:{server.server_port}" + p.PREFIX + ":generateContent",
+                data=json.dumps(body(turn)).encode(),
+                headers={"x-goog-api-key": p.KEY},
+            )
+            with urllib.request.urlopen(request, timeout=2) as response:
+                assert response.status == 200
+        assert server.main == 6 and not server.rejected
+        assert server.requests[-1]["facts"]["imported_summary_once"] is True
+        assert server.requests[-1]["facts"]["original_model_text_omitted"] is True
+
+
+@pytest.mark.parametrize("status", [0, 7])
+def test_diagnostic_wrapper_preserves_exec_stdin_output_and_exit(tmp_path, status):
+    import subprocess
+
+    from tests.native.antigravity.controller import diagnostic_command
+
+    (tmp_path / "evidence").mkdir()
+    original = "exec /bin/sh -c 'cat; printf controlled-error >&2; exit " + str(status) + "'"
+    result = subprocess.run(
+        ["/bin/sh", "-c", diagnostic_command(original, tmp_path)],
+        input=b"exact controlled callback input",
+        env={"PATH": "/usr/bin:/bin"},
+        capture_output=True,
+        timeout=2,
+    )
+    assert result.returncode == status
+    assert result.stdout == b"exact controlled callback input"
+    assert result.stderr == b"controlled-error"
+    assert len(list((tmp_path / "evidence").glob("managed-*.started"))) == 1
+    (record,) = (tmp_path / "evidence").glob("managed-*.json")
+    assert json.loads(record.read_text()) == {"exit": status}
+
+
+def test_previous_stop_cannot_finish_a_later_worker_turn():
+    from tests.native.antigravity.oracle import fresh_completed_stop
+
+    previous = [{"observer_callback": [1796119121.02, 250]}]
+    assert not fresh_completed_stop(previous, 1)
+    timer = [*previous, {"observer_callback": [1796119132.56, 339]}]
+    assert fresh_completed_stop(timer, 1)
+    assert not fresh_completed_stop(timer, 2)
+
+
+def test_trigger_completion_retains_current_idle_and_original_stop_identity(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from tests.native.antigravity import controller
+
+    evidence = tmp_path / "evidence"
+    evidence.mkdir()
+    valid = dict(
+        origin_verified=True,
+        ppid=77,
+        conversation_id="original",
+        fully_idle=True,
+        continuation_active=False,
+    )
+    rows = [
+        valid,
+        *[
+            {**valid, **change}
+            for change in (
+                {"origin_verified": False},
+                {"ppid": 88},
+                {"conversation_id": "other"},
+                {"fully_idle": False},
+                {"continuation_active": True},
+            )
+        ],
+    ]
+    for i, row in enumerate(rows):
+        (evidence / f"hook-Stop-{i}.json").write_text(json.dumps(row))
+    actor = controller.Actor.__new__(controller.Actor)
+    actor.root, actor.sid, actor.view, actor.watch_facts = (
+        tmp_path,
+        "original",
+        SimpleNamespace(pid=77),
+        {},
+    )
+    assert actor.stops() == [valid]
+    monkeypatch.setattr(controller.runtime, "context", lambda _: {"view": str(tmp_path / "view")})
+    monkeypatch.setattr(controller.runtime, "_json", lambda _: {"state": "idle"})
+    assert not actor.completed_idle(object(), 1)
+    assert actor.completed_idle(object(), 0)
+    monkeypatch.setattr(controller.runtime, "_json", lambda _: {"state": "busy"})
+
+    def forbidden():
+        raise AssertionError("nonidle must not read Stops")
+
+    actor.stops = forbidden
+    assert not actor.completed_idle(object(), 0)
+
+
+def test_normal_native_exit_keeps_observer_resources_for_postexit_failure():
+    import os
+    from types import SimpleNamespace
+
+    from tests.native.antigravity.controller import Actor
+
+    read_fd, write_fd = os.pipe()
+    closes = []
+
+    def cursor():
+        os.fstat(read_fd)  # This exact operation failed after premature cleanup.
+        return 0, 0
+
+    def close():
+        os.close(read_fd)
+        closes.append(True)
+        return False
+
+    actor = Actor.__new__(Actor)
+    actor.view = SimpleNamespace(status=0, renderer=SimpleNamespace(cursor=cursor), close=close)
+    actor.exit_requested = actor.exit_confirmed = True
+    try:
+        actor.close_normally(0)
+        try:
+            raise AssertionError("original postexit history refusal")
+        except AssertionError as error:
+            facts = {"error": str(error), "cursor": actor.view.renderer.cursor()}
+        finally:
+            assert actor.view.close() is False
+        assert facts == {"error": "original postexit history refusal", "cursor": (0, 0)}
+        assert closes == [True]
+    finally:
+        os.close(write_fd)
+        if not closes:
+            os.close(read_fd)
+
+
+@pytest.mark.parametrize("role,expected", [("assistant", "native_history"), ("user", None)])
+def test_reply_evidence_requires_exact_assistant_native_text(role, expected):
+    from types import SimpleNamespace
+
+    from git_harness.history import EventKind, MessageContent, Role
+    from tests.native.antigravity.oracle import reply_evidence
+
+    event = SimpleNamespace(
+        kind=EventKind.MESSAGE, role=Role(role), content=MessageContent(p.SEND_REPLY)
+    )
+    assert reply_evidence(p.SEND_REPLY, [event]) == expected
+    if expected:
+        assert reply_evidence(p.SEND_REPLY, [event, event]) is None
+
+
+def test_rendered_trigger_reply_requires_the_known_exact_line_once():
+    from tests.native.antigravity.oracle import rendered_trigger_reply
+
+    assert rendered_trigger_reply(p.WATCH_REPLY, "  " + p.WATCH_REPLY + "\n>")
+    for frame in (
+        "> " + p.WATCH_REPLY,
+        p.WATCH_REPLY + " extra",
+        p.WATCH_REPLY + "\n" + p.WATCH_REPLY,
+    ):
+        assert not rendered_trigger_reply(p.WATCH_REPLY, frame)
+    assert not rendered_trigger_reply("unknown", "unknown")
+
+
+@pytest.mark.parametrize(
+    "marker, frame, accepted",
+    [
+        (p.WATCH_REPLY, "working status\n" + p.WATCH_REPLY + "\n>", True),
+        (p.WATCH_REPLY, "", False),
+        (p.WATCH_REPLY, "> " + p.WATCH_REPLY, False),
+        (p.WATCH_REPLY, p.WATCH_REPLY + " extra", False),
+        (p.WATCH_REPLY, p.WATCH_REPLY + "\n" + p.WATCH_REPLY, False),
+        ("unknown", "unknown", False),
+    ],
+)
+def test_readonly_reply_needs_exact_line_not_unrelated_frame_stability(marker, frame, accepted):
+    from types import SimpleNamespace
+
+    from tests.native.antigravity.controller import Actor
+
+    actor = Actor.__new__(Actor)
+    actor.watch_facts, actor.reply_sources = {}, {}
+    captures = []
+
+    def capture():
+        captures.append(True)
+        return "idle status\n" + p.WATCH_REPLY + "\n>"
+
+    actor.view = SimpleNamespace(renderer=SimpleNamespace(capture=capture))
+    assert actor.trigger_replied(marker, frame) is accepted
+    assert not captures  # Read-only reply proof does not issue another UI capture.
+    assert actor.reply_sources == ({marker: "native_rendered_reply"} if accepted else {})
+    assert actor.watch_facts["trigger_reply_last_rendered"] is accepted
+    assert actor.watch_facts["trigger_reply_any_rendered"] is accepted
+    assert all(type(value) is bool for value in actor.watch_facts.values())
+
+
+@pytest.mark.parametrize(
+    "bad", [None, "prefix", "duplicate", "role", "notification", "reply", "provenance"]
+)
+def test_final_trigger_history_preserves_all_available_source_content(bad):
+    from types import SimpleNamespace
+
+    from git_harness.history import EventKind, MessageContent, Role
+    from tests.native.antigravity.oracle import verify_trigger_history
+
+    notifications = [WATCH, TIMER]
+
+    def event(i, role, text):
+        return SimpleNamespace(
+            event_id=str(i),
+            kind=EventKind.MESSAGE,
+            role=Role(role),
+            content=MessageContent(text),
+            provenance=SimpleNamespace(
+                harness="antigravity", session_id="original", record_index=i
+            ),
+        )
+
+    prefix = [event(i, "user" if i % 2 == 0 else "assistant", "prefix" + str(i)) for i in range(6)]
+    events = [
+        *prefix,
+        event(6, "user", json.dumps(WATCH)),
+        event(7, "assistant", p.WATCH_REPLY),
+        event(8, "user", json.dumps(TIMER)),
+        event(9, "assistant", p.TIMER_REPLY),
+    ]
+    if bad == "prefix":
+        events[0] = event(0, "user", "replaced")
+    elif bad == "provenance":
+        events[-1].provenance.session_id = "other"
+    elif bad == "duplicate":
+        events[-1].event_id = "7"
+    elif bad == "role":
+        events[-1].role = Role.USER
+    elif bad == "notification":
+        events[6].content = MessageContent(json.dumps(TIMER))
+    elif bad == "reply":
+        events[-1].content = MessageContent("wrong")
+    if bad:
+        with pytest.raises(AssertionError):
+            verify_trigger_history(prefix, events, notifications, [p.WATCH_REPLY, p.TIMER_REPLY])
+    else:
+        assert (
+            verify_trigger_history(prefix, events, notifications, [p.WATCH_REPLY, p.TIMER_REPLY])
+            == 0
+        )
+        assert (
+            verify_trigger_history(
+                prefix, events[:7], notifications, [p.WATCH_REPLY, p.TIMER_REPLY]
+            )
+            == 3
+        )
+        assert (
+            verify_trigger_history(
+                prefix, events[:9], notifications, [p.WATCH_REPLY, p.TIMER_REPLY]
+            )
+            == 1
+        )
+
+
+def test_actor_constructor_does_not_shadow_reply_method(tmp_path, monkeypatch):
+    import os
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    import psutil
+
+    from tests.native.antigravity import controller
+
+    # Native0: only this test's existing Python process and a display placeholder.
+    view = SimpleNamespace(pid=os.getpid(), birth=psutil.Process().create_time(), pump=lambda: None)
+    monkeypatch.setattr(controller, "View", lambda *a: view)
+    actor = controller.Actor(tmp_path, Path(psutil.Process().exe()).resolve(), {}, Path.cwd())
+    assert callable(actor.replied)
+    assert isinstance(actor.terminal_replies, set)
+
+
+def checkpoint_body(turn):
+    if turn not in (1, 3):
+        return body(0)
+    return {
+        "contents": [
+            {"role": role, "parts": [{"text": text}]}
+            for role, text in (("user", p.SEED), ("model", p.REPLY), ("user", p.IDLE))
+        ]
+    }
+
+
+@pytest.mark.parametrize("turn", range(4))
+def test_minimal_checkpoint_context_keeps_prior_turn_and_fresh_regular_session(turn):
+    assert p.validate_checkpoint(checkpoint_body(turn), turn, SENDER, 0)["turn"] == turn
+
+
+def test_minimal_checkpoint_http_has_four_fixed_replies_and_no_busy_hold():
+    with p.fixture(SENDER, checkpoint_only=True) as server:
+        for turn in range(4):
+            server.allowed = turn
+            request = urllib.request.Request(
+                f"http://127.0.0.1:{server.server_port}" + p.PREFIX + ":generateContent",
+                data=json.dumps(checkpoint_body(turn)).encode(),
+                headers={"x-goog-api-key": p.KEY},
+            )
+            with urllib.request.urlopen(request, timeout=2) as response:
+                assert response.status == 200
+        assert server.main == 4 and not server.rejected and not server.first_blocked.is_set()
+    with pytest.raises(ValueError):
+        p.validate_checkpoint(
+            body(1), 1, SENDER, 0
+        )  # Busy/from belongs to the separate full suite.

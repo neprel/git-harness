@@ -1,0 +1,250 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/git-harness-review-TASK-014-former-origin-fix/works
+      Built git-harness @ file:///private/tmp/git-harness-review-TASK-014-former-origin-fix/works
+Installed 15 packages in 17ms
+........................................................................ [ 53%]
+..............................................EEEEE..........FF          [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_actual_wheel_all91_runtime_bytes_and_installed_origin_are_attested _
+
+native_checks = {'__name__': 'test_remaining_b_source', '__doc__': 'Source/fake preflight only: Python PTYs, never Node/Pi/SDK/model e...tion.', '__package__': '', '__loader__': <_pytest.assertion.rewrite.AssertionRewritingHook object at 0x101a6a900>, ...}
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2434/test_actual_wheel_all91_runtim0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10379e120>
+
+    @pytest.fixture
+    def installed_fixture(native_checks, tmp_path, monkeypatch):
+        from importlib import metadata
+    
+        source = Path(__file__).parents[2] / "works/dist/task014-startup-parent"
+>       wheel = next(source.glob("*.whl"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+../probes/TASK-014/test_remaining_b_source.py:499: StopIteration
+_ ERROR at setup of test_wrong_runtime_or_source_origin_cannot_reach_native_start[runtime-bytes] _
+
+native_checks = {'__name__': 'test_remaining_b_source', '__doc__': 'Source/fake preflight only: Python PTYs, never Node/Pi/SDK/model e...tion.', '__package__': '', '__loader__': <_pytest.assertion.rewrite.AssertionRewritingHook object at 0x101a6a900>, ...}
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2434/test_wrong_runtime_or_source_o0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104075780>
+
+    @pytest.fixture
+    def installed_fixture(native_checks, tmp_path, monkeypatch):
+        from importlib import metadata
+    
+        source = Path(__file__).parents[2] / "works/dist/task014-startup-parent"
+>       wheel = next(source.glob("*.whl"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+../probes/TASK-014/test_remaining_b_source.py:499: StopIteration
+_ ERROR at setup of test_wrong_runtime_or_source_origin_cannot_reach_native_start[source-origin] _
+
+native_checks = {'__name__': 'test_remaining_b_source', '__doc__': 'Source/fake preflight only: Python PTYs, never Node/Pi/SDK/model e...tion.', '__package__': '', '__loader__': <_pytest.assertion.rewrite.AssertionRewritingHook object at 0x101a6a900>, ...}
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2434/test_wrong_runtime_or_source_o1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104076c10>
+
+    @pytest.fixture
+    def installed_fixture(native_checks, tmp_path, monkeypatch):
+        from importlib import metadata
+    
+        source = Path(__file__).parents[2] / "works/dist/task014-startup-parent"
+>       wheel = next(source.glob("*.whl"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+../probes/TASK-014/test_remaining_b_source.py:499: StopIteration
+_ ERROR at setup of test_wrong_runtime_or_source_origin_cannot_reach_native_start[wheel-hash] _
+
+native_checks = {'__name__': 'test_remaining_b_source', '__doc__': 'Source/fake preflight only: Python PTYs, never Node/Pi/SDK/model e...tion.', '__package__': '', '__loader__': <_pytest.assertion.rewrite.AssertionRewritingHook object at 0x101a6a900>, ...}
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2434/test_wrong_runtime_or_source_o2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104077cb0>
+
+    @pytest.fixture
+    def installed_fixture(native_checks, tmp_path, monkeypatch):
+        from importlib import metadata
+    
+        source = Path(__file__).parents[2] / "works/dist/task014-startup-parent"
+>       wheel = next(source.glob("*.whl"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+../probes/TASK-014/test_remaining_b_source.py:499: StopIteration
+_ ERROR at setup of test_wrong_runtime_or_source_origin_cannot_reach_native_start[metadata-version] _
+
+native_checks = {'__name__': 'test_remaining_b_source', '__doc__': 'Source/fake preflight only: Python PTYs, never Node/Pi/SDK/model e...tion.', '__package__': '', '__loader__': <_pytest.assertion.rewrite.AssertionRewritingHook object at 0x101a6a900>, ...}
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2434/test_wrong_runtime_or_source_o3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10379e4a0>
+
+    @pytest.fixture
+    def installed_fixture(native_checks, tmp_path, monkeypatch):
+        from importlib import metadata
+    
+        source = Path(__file__).parents[2] / "works/dist/task014-startup-parent"
+>       wheel = next(source.glob("*.whl"))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+../probes/TASK-014/test_remaining_b_source.py:499: StopIteration
+=================================== FAILURES ===================================
+____ test_qualified_A_fixture_copies_exact_metadata_and_native_bytes[False] ____
+
+native_checks = {'__name__': 'test_remaining_b_source', '__doc__': 'Source/fake preflight only: Python PTYs, never Node/Pi/SDK/model e...tion.', '__package__': '', '__loader__': <_pytest.assertion.rewrite.AssertionRewritingHook object at 0x101a6a900>, ...}
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2434/test_qualified_A_fixture_copie0')
+tamper = False
+
+    @pytest.mark.parametrize("tamper", [False, True])
+    def test_qualified_A_fixture_copies_exact_metadata_and_native_bytes(
+        native_checks, tmp_path, tamper
+    ):
+        archive = Path(__file__).parents[2] / "works/dist/task014-remaining-b-fixture/source-A.tar"
+        fixture = tmp_path / "fixture"
+        fixture.mkdir()
+>       with tarfile.open(archive) as source:
+             ^^^^^^^^^^^^^^^^^^^^^
+
+../probes/TASK-014/test_remaining_b_source.py:718: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/tarfile.py:1858: in open
+    return func(name, "r", fileobj, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/tarfile.py:1926: in gzopen
+    fileobj = GzipFile(name, mode + "b", compresslevel, fileobj)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'GzipFile' object has no attribute 'fileobj'") raised in repr()] GzipFile object at 0x104122dd0>
+filename = PosixPath('/private/tmp/git-harness-review-TASK-014-former-origin-fix/works/dist/task014-remaining-b-fixture/source-A.tar')
+mode = 'rb', compresslevel = 9, fileobj = None, mtime = None
+
+    def __init__(self, filename=None, mode=None,
+                 compresslevel=_COMPRESS_LEVEL_BEST, fileobj=None, mtime=None):
+        """Constructor for the GzipFile class.
+    
+        At least one of fileobj and filename must be given a
+        non-trivial value.
+    
+        The new class instance is based on fileobj, which can be a regular
+        file, an io.BytesIO object, or any other object which simulates a file.
+        It defaults to None, in which case filename is opened to provide
+        a file object.
+    
+        When fileobj is not None, the filename argument is only used to be
+        included in the gzip file header, which may include the original
+        filename of the uncompressed file.  It defaults to the filename of
+        fileobj, if discernible; otherwise, it defaults to the empty string,
+        and in this case the original filename is not included in the header.
+    
+        The mode argument can be any of 'r', 'rb', 'a', 'ab', 'w', 'wb', 'x', or
+        'xb' depending on whether the file will be read or written.  The default
+        is the mode of fileobj if discernible; otherwise, the default is 'rb'.
+        A mode of 'r' is equivalent to one of 'rb', and similarly for 'w' and
+        'wb', 'a' and 'ab', and 'x' and 'xb'.
+    
+        The compresslevel argument is an integer from 0 to 9 controlling the
+        level of compression; 1 is fastest and produces the least compression,
+        and 9 is slowest and produces the most compression. 0 is no compression
+        at all. The default is 9.
+    
+        The optional mtime argument is the timestamp requested by gzip. The time
+        is in Unix format, i.e., seconds since 00:00:00 UTC, January 1, 1970.
+        If mtime is omitted or None, the current time is used. Use mtime = 0
+        to generate a compressed stream that does not depend on creation time.
+    
+        """
+    
+        if mode and ('t' in mode or 'U' in mode):
+            raise ValueError("Invalid mode: {!r}".format(mode))
+        if mode and 'b' not in mode:
+            mode += 'b'
+        if fileobj is None:
+>           fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/git-harness-review-TASK-014-former-origin-fix/works/dist/task014-remaining-b-fixture/source-A.tar'
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/gzip.py:194: FileNotFoundError
+____ test_qualified_A_fixture_copies_exact_metadata_and_native_bytes[True] _____
+
+native_checks = {'__name__': 'test_remaining_b_source', '__doc__': 'Source/fake preflight only: Python PTYs, never Node/Pi/SDK/model e...tion.', '__package__': '', '__loader__': <_pytest.assertion.rewrite.AssertionRewritingHook object at 0x101a6a900>, ...}
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2434/test_qualified_A_fixture_copie1')
+tamper = True
+
+    @pytest.mark.parametrize("tamper", [False, True])
+    def test_qualified_A_fixture_copies_exact_metadata_and_native_bytes(
+        native_checks, tmp_path, tamper
+    ):
+        archive = Path(__file__).parents[2] / "works/dist/task014-remaining-b-fixture/source-A.tar"
+        fixture = tmp_path / "fixture"
+        fixture.mkdir()
+>       with tarfile.open(archive) as source:
+             ^^^^^^^^^^^^^^^^^^^^^
+
+../probes/TASK-014/test_remaining_b_source.py:718: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/tarfile.py:1858: in open
+    return func(name, "r", fileobj, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/tarfile.py:1926: in gzopen
+    fileobj = GzipFile(name, mode + "b", compresslevel, fileobj)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'GzipFile' object has no attribute 'fileobj'") raised in repr()] GzipFile object at 0x1035223e0>
+filename = PosixPath('/private/tmp/git-harness-review-TASK-014-former-origin-fix/works/dist/task014-remaining-b-fixture/source-A.tar')
+mode = 'rb', compresslevel = 9, fileobj = None, mtime = None
+
+    def __init__(self, filename=None, mode=None,
+                 compresslevel=_COMPRESS_LEVEL_BEST, fileobj=None, mtime=None):
+        """Constructor for the GzipFile class.
+    
+        At least one of fileobj and filename must be given a
+        non-trivial value.
+    
+        The new class instance is based on fileobj, which can be a regular
+        file, an io.BytesIO object, or any other object which simulates a file.
+        It defaults to None, in which case filename is opened to provide
+        a file object.
+    
+        When fileobj is not None, the filename argument is only used to be
+        included in the gzip file header, which may include the original
+        filename of the uncompressed file.  It defaults to the filename of
+        fileobj, if discernible; otherwise, it defaults to the empty string,
+        and in this case the original filename is not included in the header.
+    
+        The mode argument can be any of 'r', 'rb', 'a', 'ab', 'w', 'wb', 'x', or
+        'xb' depending on whether the file will be read or written.  The default
+        is the mode of fileobj if discernible; otherwise, the default is 'rb'.
+        A mode of 'r' is equivalent to one of 'rb', and similarly for 'w' and
+        'wb', 'a' and 'ab', and 'x' and 'xb'.
+    
+        The compresslevel argument is an integer from 0 to 9 controlling the
+        level of compression; 1 is fastest and produces the least compression,
+        and 9 is slowest and produces the most compression. 0 is no compression
+        at all. The default is 9.
+    
+        The optional mtime argument is the timestamp requested by gzip. The time
+        is in Unix format, i.e., seconds since 00:00:00 UTC, January 1, 1970.
+        If mtime is omitted or None, the current time is used. Use mtime = 0
+        to generate a compressed stream that does not depend on creation time.
+    
+        """
+    
+        if mode and ('t' in mode or 'U' in mode):
+            raise ValueError("Invalid mode: {!r}".format(mode))
+        if mode and 'b' not in mode:
+            mode += 'b'
+        if fileobj is None:
+>           fileobj = self.myfileobj = builtins.open(filename, mode or 'rb')
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/git-harness-review-TASK-014-former-origin-fix/works/dist/task014-remaining-b-fixture/source-A.tar'
+
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/gzip.py:194: FileNotFoundError
+=========================== short test summary info ============================
+ERROR ::test_actual_wheel_all91_runtime_bytes_and_installed_origin_are_attested
+ERROR ::test_wrong_runtime_or_source_origin_cannot_reach_native_start[runtime-bytes]
+ERROR ::test_wrong_runtime_or_source_origin_cannot_reach_native_start[source-origin]
+ERROR ::test_wrong_runtime_or_source_origin_cannot_reach_native_start[wheel-hash]
+ERROR ::test_wrong_runtime_or_source_origin_cannot_reach_native_start[metadata-version]
+FAILED ::test_qualified_A_fixture_copies_exact_metadata_and_native_bytes[False]
+FAILED ::test_qualified_A_fixture_copies_exact_metadata_and_native_bytes[True]
+2 failed, 128 passed, 5 errors in 2.77s

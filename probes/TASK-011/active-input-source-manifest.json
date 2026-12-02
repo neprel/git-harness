@@ -1,0 +1,98 @@
+[
+  {
+    "path": "codex-rs/tui/src/terminal_program_status.rs",
+    "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/terminal_program_status.rs",
+    "git_blob": "427b47d81d38e50f7d73d9244c244d84dabc8d21",
+    "sha256": "b0a63ea179f092eb4ae65532afc9557add3fcf3d7e9b924ae39d03a3fe8423f7"
+  },
+  {
+    "path": "codex-rs/tui/src/terminal_title.rs",
+    "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/terminal_title.rs",
+    "git_blob": "37a47b2e1e014aa9f5d21e3d339a85b804204116",
+    "sha256": "aaf813ebdb53000e054e35328fb5ab3fa135dc62630df6738fad1f9d05c08491"
+  },
+  {
+    "path": "codex-rs/tui/src/chatwidget.rs",
+    "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/chatwidget.rs",
+    "git_blob": "4b9d285d29d75bcc856ba358c7f091f310dfb729",
+    "sha256": "b1e83988bb7d9513f2b53aacf77b41e522e039cd9582c9f52ea91235c1e484c1"
+  },
+  {
+    "path": "codex-rs/tui/src/app.rs",
+    "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/app.rs",
+    "git_blob": "1b3b21e07f206ba3beb0053132d36b5b6f2bd540",
+    "sha256": "9504dfd9af764823d2e48799ebb89083affe68907a7174c297695e19c5069d20"
+  },
+  {
+    "path": "codex-rs/tui/src/tui.rs",
+    "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/tui.rs",
+    "git_blob": "2a573f1e9702161d69feacb763f7d99d0712f74d",
+    "sha256": "7f8ec37b386a452ac452a098ed234db9b11ffbd7c63c7b5cf2fd220c9d98c1f8"
+  },
+  {
+    "path": "codex-rs/tui/src/app_event.rs",
+    "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/app_event.rs",
+    "git_blob": "e2b86c9c1ef01564d7bb72dcdd8e597569140457",
+    "sha256": "419bddca75f564d007095d0f0d9b18eeb230b741d4a8bd163ff0570748f6f024"
+  },
+  {
+    "path": "codex-rs/tui/src/chatwidget/status_controls.rs",
+    "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/chatwidget/status_controls.rs",
+    "git_blob": "a5d020c7494b4efefaade56ccfb5fc6f7046203f",
+    "sha256": "bca49f65b609b3fadfc0b19577b783c4c25621ebe53f705f404281b62cc7a266"
+  },
+  {
+    "path": "codex-rs/tui/src/chatwidget/status_state.rs",
+    "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/chatwidget/status_state.rs",
+    "git_blob": "fa686f10edb67d7b64f139667fb21c5552ba7de2",
+    "sha256": "d59433389203c310073cb856b1c2a75fda922e4d7b4860d26a169913f766a32c"
+  },
+  {
+    "path": "codex-rs/tui/src/chatwidget/status_surfaces.rs",
+    "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/chatwidget/status_surfaces.rs",
+    "git_blob": "d7340e54379c772214146f74435ee437fa22d8b0",
+    "sha256": "5207fed0b3dd4bda5a226690f1383f95b6c0f7cc4ea440d2a25bd67816e8968d"
+  },
+  {
+    "path": "codex-rs/tui/src/chatwidget/input_submission.rs",
+    "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/chatwidget/input_submission.rs",
+    "git_blob": "9998e77583d40fe12e0026c7028332c109c4c8ea",
+    "sha256": "4b6b774dab131dd5c9c3861c7ec59955d4137addc91b530d2f8266b53363eec1"
+  },
+  {
+    "path": "codex-rs/tui/src/bottom_pane/mod.rs",
+    "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/bottom_pane/mod.rs",
+    "git_blob": "83341eedb4597a37dfaab87f1c1ebff068b47965",
+    "sha256": "fca4252edf99e7de9a700b7e2c48fa4245b198314b3fa26ec38c8e7d9c64f8c4"
+  },
+  {
+    "path": "codex-rs/tui/src/bottom_pane/status_line_setup.rs",
+    "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/bottom_pane/status_line_setup.rs",
+    "git_blob": "9567424fbb9b79eba31388a1e1449c500d36fb59",
+    "sha256": "19b02a36a8a7ff296c00428654bf1d82169b4090c92993e9feec68ecedb90e34"
+  },
+  {
+    "path": "codex-rs/tui/src/bottom_pane/chat_composer.rs",
+    "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/bottom_pane/chat_composer.rs",
+    "git_blob": "90e854d12876d8bf2e0763e2253b5593aa77e4b9",
+    "sha256": "699eb3c623a926879dff2ab0c39654671e980aafd05aa850d52f5dd5e59bc7f4"
+  },
+  {
+    "path": "codex-rs/tui/src/bottom_pane/action_required_title.rs",
+    "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/bottom_pane/action_required_title.rs",
+    "git_blob": "c4b6e9418e46689e6c7c40c496de4c48b51c1dc2",
+    "sha256": "e01ca937d1ead8a11127e0a08dd91747babbee932aebfa25dcb62734f80c6748"
+  },
+  {
+    "path": "codex-rs/tui/src/tui/input_boundary.rs",
+    "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/tui/input_boundary.rs",
+    "git_blob": "c9a16e579d0681588d2595def5df056ea01052cb",
+    "sha256": "548161db75d8cd91813d8886105cb88f5d0eed0446a24ac0a75921d8b85bd58b"
+  },
+  {
+    "path": "codex-rs/tui/src/bottom_pane/title_setup.rs",
+    "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/bottom_pane/title_setup.rs",
+    "git_blob": "145938baf4c87d68553075c227bb96dd96912a7a",
+    "sha256": "cc49466f99e7da08b2d0462e41e5d8892478e4acbf1e8739ad30cd5824681e31"
+  }
+]

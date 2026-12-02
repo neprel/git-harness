@@ -1,0 +1,182 @@
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    connect(8, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+46    connect(8, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+46    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=46, si_uid=0} ---
+45    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=46, si_uid=0, si_status=0, si_utime=7 /* 0.07 s */, si_stime=3 /* 0.03 s */} ---
+53    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=53, si_uid=0} ---
+53    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=53, si_uid=0} ---
+53    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=53, si_uid=0} ---
+53    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=53, si_uid=0} ---
+53    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=53, si_uid=0} ---
+53    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=53, si_uid=0} ---
+53    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=53, si_uid=0} ---
+53    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=53, si_uid=0} ---
+53    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=53, si_uid=0} ---
+53    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=53, si_uid=0} ---
+53    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=53, si_uid=0} ---
+53    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=53, si_uid=0} ---
+53    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=53, si_uid=0} ---
+53    connect(8, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+53    connect(8, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+53    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=53, si_uid=0} ---
+53    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=53, si_uid=0} ---
+53    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=53, si_uid=0} ---
+53    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=53, si_uid=0} ---
+53    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=53, si_uid=0} ---
+53    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=53, si_uid=0} ---
+53    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=53, si_uid=0} ---
+45    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=53, si_uid=0, si_status=0, si_utime=7 /* 0.07 s */, si_stime=1 /* 0.01 s */} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    connect(8, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+60    connect(8, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    connect(12, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+60    connect(12, {sa_family=AF_INET6, sin6_port=htons(53), sin6_flowinfo=htonl(0), inet_pton(AF_INET6, "::1", &sin6_addr), sin6_scope_id=0}, 28) = 0
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+64    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    connect(14, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+60    connect(14, {sa_family=AF_INET6, sin6_port=htons(53), sin6_flowinfo=htonl(0), inet_pton(AF_INET6, "::1", &sin6_addr), sin6_scope_id=0}, 28) = 0
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+64    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+64    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+63    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+60    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+66    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+68    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=68, si_uid=0} ---
+68    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=68, si_uid=0} ---
+68    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=68, si_uid=0} ---
+68    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=68, si_uid=0} ---
+68    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=68, si_uid=0} ---
+68    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=68, si_uid=0} ---
+68    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=68, si_uid=0} ---
+68    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=68, si_uid=0} ---
+68    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=68, si_uid=0} ---
+68    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=68, si_uid=0} ---
+68    connect(10, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+68    connect(10, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+71    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=68, si_uid=0} ---
+68    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=68, si_uid=0} ---
+68    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=68, si_uid=0} ---
+68    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=68, si_uid=0} ---
+68    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=68, si_uid=0} ---
+68    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=68, si_uid=0} ---
+68    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=68, si_uid=0} ---
+68    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=68, si_uid=0} ---
+76    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+76    connect(3, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+77    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=78, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+76    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=77, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+76    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=79, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+81    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=82, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+80    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=81, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+76    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=80, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+72    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=76, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+84    connect(37, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+84    connect(37, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+84    connect(36, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+84    connect(36, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+68    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=68, si_uid=0} ---
+63    connect(36, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+63    connect(36, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+63    connect(36, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+63    connect(36, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+63    connect(34, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+63    connect(33, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+63    connect(33, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+63    connect(33, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+63    connect(33, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+63    connect(33, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+84    connect(34, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+84    connect(34, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+85    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=85, si_uid=0} ---
+85    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=85, si_uid=0} ---
+85    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=85, si_uid=0} ---
+85    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=85, si_uid=0} ---
+85    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=85, si_uid=0} ---
+85    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=85, si_uid=0} ---
+85    connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+85    connect(12, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+85    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=85, si_uid=0} ---
+85    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=85, si_uid=0} ---
+85    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=85, si_uid=0} ---
+85    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=85, si_uid=0} ---
+85    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=85, si_uid=0} ---
+85    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=85, si_uid=0} ---
+85    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=85, si_uid=0} ---
+72    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=85, si_uid=0, si_status=0, si_utime=8 /* 0.08 s */, si_stime=2 /* 0.02 s */} ---
+72    connect(12, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+73    connect(13, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+72    connect(12, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16 <unfinished ...>
+73    connect(13, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16 <unfinished ...>
+72    <... connect resumed>)            = -1 ENETUNREACH (Network is unreachable)
+73    <... connect resumed>)            = -1 ENETUNREACH (Network is unreachable)
+62    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=68, si_uid=0, si_status=0, si_utime=8 /* 0.08 s */, si_stime=2 /* 0.02 s */} ---
+63    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+62    connect(32, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16 <unfinished ...>
+84    connect(33, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16 <unfinished ...>
+62    <... connect resumed>)            = -1 ENETUNREACH (Network is unreachable)
+84    <... connect resumed>)            = -1 ENETUNREACH (Network is unreachable)
+84    connect(32, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16 <unfinished ...>
+62    connect(33, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16 <unfinished ...>
+84    <... connect resumed>)            = -1 ENETUNREACH (Network is unreachable)
+62    <... connect resumed>)            = -1 ENETUNREACH (Network is unreachable)
+62    --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=60, si_uid=0} ---
+62    connect(32, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+63    connect(33, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+63    connect(32, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+62    connect(32, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+60    --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=45, si_uid=0} ---
+84    connect(12, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+66    connect(12, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+62    connect(14, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16 <unfinished ...>
+66    connect(12, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+62    <... connect resumed>)            = -1 ENETUNREACH (Network is unreachable)
+63    connect(12, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+84    connect(14, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+63    connect(12, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+84    connect(14, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+45    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=60, si_uid=0, si_status=0, si_utime=24 /* 0.24 s */, si_stime=13 /* 0.13 s */} ---

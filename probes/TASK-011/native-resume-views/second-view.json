@@ -1,0 +1,28 @@
+{
+  "pid": 154,
+  "arguments": [
+    "resume",
+    "01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5",
+    "--no-alt-screen"
+  ],
+  "exit": null,
+  "reply_or_replay_observed": true,
+  "hooks_after_view": [
+    {
+      "session_id": "01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5",
+      "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T21-26-09-01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5.jsonl",
+      "cwd": "/tmp/first-codex/work",
+      "hook_event_name": "SessionStart",
+      "model": "fixture-model",
+      "permission_mode": "default",
+      "source": "startup"
+    },
+    {
+      "session_id": "01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5",
+      "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T21-26-09-01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5.jsonl",
+      "cwd": "/tmp/first-codex/work",
+      "hook_event_name": "SessionEnd",
+      "reason": "other"
+    }
+  ]
+}

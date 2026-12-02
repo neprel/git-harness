@@ -1,0 +1,8 @@
+{
+  "agent_id": "religious-swallow-au5x",
+  "codex": {
+    "session_id": "01a226fa-cb17-7d10-81ff-896eca82f313",
+    "socket": "/tmp/gh-codex-v6jgwz1a/control.sock"
+  },
+  "harness": "codex"
+}

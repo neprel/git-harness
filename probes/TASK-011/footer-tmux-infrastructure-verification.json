@@ -1,0 +1,52 @@
+{
+  "result": "passed",
+  "base_image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+  "provisioned_intermediate_image": "sha256:438558cf441cb63c7caf718ea5f2b33b140450398af7f613795cbb9ce1c040f5",
+  "fresh_final_image": "sha256:885ac25fdcf723ac100e9e50c48ecec2a97328e4995689be280490f96ef109b6",
+  "architecture": "linux/arm64",
+  "packages": [
+    {
+      "package": "libevent-core-2.1-7",
+      "version": "2.1.12-stable-8+deb12u1",
+      "architecture": "arm64",
+      "sha256": "1d5abb9b85276cd3e1221901323d3c3bc29a88843a472f3c0aafff1181526e65",
+      "filename": "libevent-core-2.1-7_2.1.12-stable-8+deb12u1_arm64.deb",
+      "download_uri_output": "'http://deb.debian.org/debian-security/pool/updates/main/libe/libevent/libevent-core-2.1-7_2.1.12-stable-8%2bdeb12u1_arm64.deb' libevent-core-2.1-7_2.1.12-stable-8+deb12u1_arm64.deb 124416 SHA256:1d5abb9b85276cd3e1221901323d3c3bc29a88843a472f3c0aafff1181526e65\n"
+    },
+    {
+      "package": "libutempter0",
+      "version": "1.2.1-3",
+      "architecture": "arm64",
+      "sha256": "7e637ec93daa487f5729640da48a059f4c960dbf6d56d53a711e3200e0b8b4b7",
+      "filename": "libutempter0_1.2.1-3_arm64.deb",
+      "download_uri_output": "'http://deb.debian.org/debian/pool/main/libu/libutempter/libutempter0_1.2.1-3_arm64.deb' libutempter0_1.2.1-3_arm64.deb 8964 SHA256:7e637ec93daa487f5729640da48a059f4c960dbf6d56d53a711e3200e0b8b4b7\n"
+    },
+    {
+      "package": "tmux",
+      "version": "3.3a-3",
+      "architecture": "arm64",
+      "sha256": "bbf91233312841253fb0c79c28d28d08680d23056674b4499aac14bd4831ac28",
+      "filename": "tmux_3.3a-3_arm64.deb",
+      "download_uri_output": "'http://deb.debian.org/debian/pool/main/t/tmux/tmux_3.3a-3_arm64.deb' tmux_3.3a-3_arm64.deb 419156 SHA256:bbf91233312841253fb0c79c28d28d08680d23056674b4499aac14bd4831ac28\n"
+    }
+  ],
+  "native_artifacts_unchanged": {
+    "codex": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f",
+    "opencode": "371820cf2721c90459f9a7c36a3d64ede2250d94af4d1bed3cad37849e200671",
+    "node": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+    "manifest": "ffde2b59af4df798aac8c7d5067725ea83cf439091fd44dcd7f30d1bb5d6a75d",
+    "ps": "9d20cb2fe16ba1b80b516287fb1df43d23876620266103a78557faf64cda1349"
+  },
+  "tmux_executable_sha256": "39d32aa901e277eea6eb447eeab472c0cc850ef783711ed26ce3ffee4e3f9011",
+  "signed_release_indexes": {
+    "deb.debian.org_debian_dists_bookworm_InRelease": "77737fa4b34f2693e982cc9ee35736816c35a7778fc2d326cc1bbf5b301fe1aa",
+    "deb.debian.org_debian_dists_bookworm-updates_InRelease": "43ae3066f2950e452e403cebb9dd62e99ce23efaf101c8092e7151e099207f6d",
+    "deb.debian.org_debian-security_dists_bookworm-security_InRelease": "8484c032e0481c530f85a48ac1dce3d18d55441fce29c3e20b4b9ef7f51e94be"
+  },
+  "provision_native_invocations": 0,
+  "smoke_native_invocations": 0,
+  "smoke_fake_exit": 0,
+  "smoke_private_server_exit_verified": true,
+  "smoke_capsule_sha256": "7a2dca8b8b099847ca71f80876ab2c09e50a50193d443bcd4781e5b87cd7b1e5",
+  "limits": "Infrastructure only; no native footer/draft or product support proof."
+}

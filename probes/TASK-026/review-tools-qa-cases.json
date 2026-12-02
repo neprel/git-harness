@@ -1,0 +1,82 @@
+{
+  "reviewer": "reviewer/1",
+  "native_executions": 0,
+  "cases": {
+    "tools-native-result": {
+      "source": "0caeddeafbd257e59dc926644607cface09090bb",
+      "inputs": 558,
+      "raw_hashes": {
+        "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "driver.stderr": "60a10b21ca892951cad0b44fe2fa24ecd0d6f7c496f530dad0ac6672a7584287",
+        "driver.json": "6d54891c8daef3a16ca25ba469c751b92fcd6c141621e010f23e3438e28113e9"
+      },
+      "trace_bytes": 0,
+      "elapsed_seconds": 2.38216,
+      "container_absent": true
+    },
+    "tools-entry-native-result": {
+      "source": "ca454514831600bb947f854428257d313a9b2559",
+      "inputs": 558,
+      "raw_hashes": {
+        "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "capsule.json": "6a59e5ef774b016b57816b5e5cf952105ac1ecb12565fa41a37921dacce943d1",
+        "terms.json": "723e65dafad4491b3727d7905d7b73eda19ba52e6715a922570f39f785829612",
+        "driver.json": "aaed7af19827e9fbf221653fdf88cc554958a1996dc46f864d55994be2512908",
+        "network.trace": "dfeca26d10d3b1f45ab430a380ceb6a80905166d094d843bf0258563ae3c7698"
+      },
+      "trace_bytes": 3191463,
+      "elapsed_seconds": 48.562521,
+      "container_absent": true
+    },
+    "tools-ready-native-result": {
+      "source": "94a36babee9808032959b7c5722a8dbb31da0f5f",
+      "inputs": 558,
+      "raw_hashes": {
+        "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "capsule.json": "1141b7cb0df60f38f0d712cf7a9e9ede35bb4a43799b0bca5617ca681e110f07",
+        "terms.json": "ceda1d218a39854c3e2fca2f20447bf0b7a716ffecff16dad88397d8dca4d140",
+        "driver.json": "beed1c986ea2b7f8c95fd86026522996de6e9b3dd9f4e58537f85024153e50e2",
+        "network.trace": "5d980482ea4f932e1f950618b5d1fe296f8dedea88cfdf2d12cb69dbaa65937d"
+      },
+      "trace_bytes": 155504,
+      "elapsed_seconds": 6.032598,
+      "container_absent": true
+    },
+    "tools-exit-native-result": {
+      "source": "304bafcb7ad45be72da6fd68f2925441bdc55db4",
+      "inputs": 559,
+      "raw_hashes": {
+        "candidate.jsonl": "f7a717215b18d3c1ae25e0eb65810e5e4c06705ce98a422d0c741cb5160fc777",
+        "core-import-receipt.json": "bd3f8de2881d8407b12bd541bbe1c57e424ac5b50967b4882dadb3421305acba",
+        "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "candidate-jetbox_summaries_proto.pb": "34fbdf5b8c802cf2be13d97cd473f0936b842c74b7dbb8511b7b92af749b7fab",
+        "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "core-pending-result.json": "b5da84a15b8febcb3b96c121e69482bff152018a6ee98e9186536ca4be670433",
+        "candidate.db": "188580b8d216110c0741ae4b73746fc1d8002d194238ca41eaa60b2845e243aa",
+        "candidate-conversation_summaries.db": "938091168fa0f04007750aca0047d40267a8f651e751b0532c7deb68b77d1e5d",
+        "hook-SessionStart-253.json": "bcfefea68ab35848b3e08711b6b6845260ec0afe43e73894f1860bfbbd2f8ff4",
+        "capsule.json": "0cfbaf45cfcb6bc669a2968e5a3d8cc2063274ccb135fc6f9975159bd1ab347d",
+        "terms.json": "a4dac9fae19093eaef2969398d08ff03f254ba4f0fd1ee1d3f09cf47a6315060",
+        "driver.json": "ecaa2a3c7f5f24dce90a2e785a51caf863026138c55804f3288d0884b37e7bd5",
+        "hook-Stop-256.json": "f6445962a4d8df28815f308c842d67a9040392c5ce026f72189bb8f5e49625f1",
+        "network.trace": "67372de91f8671f6c87a121961f5c5ee1e317aa2c12d349c51f9ead8e92131bb",
+        "core-import-index.json": "52a8146cd0abb53f12df1fb7d259708cc0b76ad52ad2fac093635d0a1f478557",
+        "core-import.json": "bdc2641f3000b7bdca2a8b5feae88f200ab97580f5fc75b57d759404e62c5092"
+      },
+      "trace_bytes": 316155,
+      "elapsed_seconds": 10.973847,
+      "container_absent": true
+    }
+  },
+  "qa": {
+    "revision": "298b280c",
+    "inputs": 504,
+    "source_files": 109,
+    "artifacts": {
+      "git_harness-1.0.0-py3-none-any.whl": "c1d902c065c3a029f6f06f732ae16497b125068bd2c010b4d20bb688e5e5f0de",
+      "git_harness-1.0.0.tar.gz": "21f9953b3453035e6b4a3e6c454a583571ebcb5f3d38181c47b4aba2982b241b"
+    }
+  }
+}

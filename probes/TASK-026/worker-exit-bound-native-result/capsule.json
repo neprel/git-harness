@@ -1,0 +1,13 @@
+{
+  "acceptance": false,
+  "observation": "one_direct_native_original_worker_exit",
+  "audit_status": "passed",
+  "exit": 0,
+  "controller_exit": 0,
+  "trace_bytes": 194429,
+  "trace_complete": true,
+  "native_send_attempted": true,
+  "completed_send_turn": true,
+  "direct_native_worker_checkpoint_observed": true,
+  "native_turns_verified": true
+}

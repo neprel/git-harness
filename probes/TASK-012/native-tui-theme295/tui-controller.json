@@ -1,0 +1,15 @@
+{
+  "pid": 54,
+  "arguments": [
+    "--strict-mcp-config",
+    "--session-id",
+    "07198c52-b0ae-4152-a8ad-85d1ad3d6fae",
+    "--model",
+    "claude-haiku-4-5-20251001",
+    "--no-chrome",
+    "TASK012_FIRST_SYNTHETIC_PROMPT"
+  ],
+  "exit": -9,
+  "interrupted_after_initial_observation": true,
+  "normal_default_theme_selected": true
+}

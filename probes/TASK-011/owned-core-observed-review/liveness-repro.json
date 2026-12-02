@@ -1,0 +1,23 @@
+{
+  "revision": "652dd34",
+  "native_Docker_Core_invocations": 0,
+  "results": [
+    {
+      "process_alive": false,
+      "elapsed": 0.5,
+      "exception_type": "AssertionError",
+      "message": "",
+      "original_Core_exit_available": false,
+      "expected_Core5_at": 25
+    },
+    {
+      "process_alive": null,
+      "elapsed": 0.5,
+      "exception_type": "AssertionError",
+      "message": "",
+      "original_Core_exit_available": false,
+      "expected_Core5_at": 25
+    }
+  ],
+  "finding": "Positive liveness guard asserts immediately on False/None, before original helper teardown/Core5 and exception capture"
+}

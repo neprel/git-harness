@@ -1,0 +1,31 @@
+55    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+55    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=63, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+55    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=64, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+55    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=65, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+56    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=66, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+55    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=67, si_uid=0, si_status=2, si_utime=0, si_stime=0} ---
+55    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=68, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+55    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=69, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+55    sendto(19, "{\"session_id\":\"d7716eca-3672-4693-b5cb-47db2db3132f\",\"transcript_path\":\"/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/d7716eca-3672-4693-b5cb-47db2db3132f.jsonl\",\"cwd\":\"/tmp/first-claude/work\",\"hook_event_name\":\"SessionStart\",\"source\":\"sta"..., 299, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 299
+70    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=71, si_uid=0, si_status=0, si_utime=1 /* 0.01 s */, si_stime=0} ---
+55    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=70, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+55    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=72, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+55    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=73, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+55    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=78, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+84    connect(4, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+84    connect(4, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+87    connect(23, {sa_family=AF_INET, sin_port=htons(38375), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+87    sendto(23, "POST /v1/messages?beta=true HTTP/1.1\r\nAccept: application/json\r\nContent-Type: application/json\r\nUser-Agent: claude-cli/2.1.295 (external, cli)\r\nX-Claude-Code-Session-Id: d7716eca-3672-4693-b5cb-47db2db3132f\r\nX-Stainless-Arch: arm64\r\nX-Stainless-Lang: js\r\nX"..., 4953, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 4953
+83    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=84, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+61    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=83, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+87    connect(15, {sa_family=AF_INET, sin_port=htons(38375), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+87    sendto(15, "POST /v1/messages?beta=true HTTP/1.1\r\nAccept: application/json\r\nContent-Type: application/json\r\nUser-Agent: claude-cli/2.1.295 (external, cli)\r\nX-Claude-Code-Session-Id: d7716eca-3672-4693-b5cb-47db2db3132f\r\nX-Stainless-Arch: arm64\r\nX-Stainless-Lang: js\r\nX"..., 125214, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 125214
+90    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=96, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+90    connect(9, {sa_family=AF_UNIX, sun_path="/tmp/cc-daemon-0/246ffef6/control.sock"}, 110) = -1 ENOENT (No such file or directory)
+97    --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=90, si_uid=0} ---
+97    +++ killed by SIGTERM +++
+54    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=90, si_uid=0, si_status=0, si_utime=7 /* 0.07 s */, si_stime=2 /* 0.02 s */} ---
+55    sendto(15, "{\"session_id\":\"d7716eca-3672-4693-b5cb-47db2db3132f\",\"transcript_path\":\"/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/d7716eca-3672-4693-b5cb-47db2db3132f.jsonl\",\"cwd\":\"/tmp/first-claude/work\",\"prompt_id\":\"31603043-68ea-4d0f-a81a-04d2788a4"..., 322, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 322
+98    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=99, si_uid=0, si_status=0, si_utime=1 /* 0.01 s */, si_stime=0} ---
+55    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=98, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+54    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=55, si_uid=0, si_status=0, si_utime=110 /* 1.10 s */, si_stime=14 /* 0.14 s */} ---

@@ -1,0 +1,13 @@
+{
+  "revision": "c1c595d",
+  "runtime81_exact_source_wheel_sdist": true,
+  "artifacts": {
+    "git_harness-0.1.0-py3-none-any.whl": "11a44900a41f9ac7509030474e13e360ca416a8b8d974e45ec660c2462a8f619",
+    "git_harness-0.1.0.tar.gz": "577c8aac46011b5ab224cf4e53ff4d047479d6876e04b397823446bdf1f79967"
+  },
+  "executor_full_branches": {
+    "public-bridge-coverage.json": 85.59063136456211,
+    "public-bridge-linux/coverage.json": 85.74338085539715
+  },
+  "native_invocations": 0
+}

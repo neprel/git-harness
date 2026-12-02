@@ -1,0 +1,284 @@
+# Local configuration and usage
+
+`git-harness prime` prints Markdown with all ten commands, default target `.`,
+foreground/background workers and sender/reply examples. It is under 200 words
+and makes no model calls or filesystem changes. Its primary Markdown remains on
+stdout with `--quiet`.
+
+`config` manages one marked block in AGENTS.md and one artifact-ignore block in
+.gitignore in the command launch directory. Other text stays unchanged. It calls
+Harness.configure for native integrations under `--config-dir` (default `.`).
+The adapter owns its native file paths, schema, Python-built hook dictionaries
+and package resources. The shared command has no native installation branches.
+OpenCode 2.0.23 has a Linux TUI registration/probe integration, tested on Linux
+ARM64 from an installed wheel. Codex 0.165.0 hook configuration is verified only
+on Linux ARM64 for the explicit embedded TUI. Claude and Pi setup is described
+below; see [Antigravity setup](antigravity.md) for its configured native commands.
+Each adapter retains its documented version, platform and native trust limits.
+Portable/fake tests alone do not establish native compatibility.
+
+`config --harness codex` selectively merges Python-generated SessionStart and
+SessionEnd commands into `.codex/hooks.json`. It preserves unrelated commands,
+group settings, file modes and native configuration. Enable the native hooks
+feature and grant normal project trust yourself. Hook registration is verified
+for the pinned explicit `--no-daemon` TUI; a manual shell's CODEX_THREAD_ID alone
+is insufficient discovery. Direct native sessions require `git-harness stop`
+for trigger cleanup because SessionEnd does not carry an original Core receipt.
+
+Codex `run`, native queue and history are verified for the pinned 0.165.0 Linux
+ARM64 build. Each run starts an owned native backend and remote TUI, then attempts
+final history checkpoint and original-session trigger cleanup on exit. It preserves
+the selected native home, settings and trust. It accepts only the directly provisioned
+native executable on PATH; npm launchers, other builds/platforms and direct managed
+native-session association are unsupported. It does not stop a global daemon or
+start a backend during check/message. Native queue receipts mean admission, not
+model processing. No terminal fallback is enabled from visible composer text.
+
+A real Codex history import uses a bounded temporary native backend to read the
+destination's effective configuration before writing a new rollout. It records
+the selected provider in that rollout; it does not create a TUI or model turn.
+Preview, cold history reads, check and message do not start this backend.
+
+`config --harness opencode` installs managed `tui.ts` and `registration.ts` under
+`.opencode/plugins/git-harness/`. Ownership uses the leading
+`// git-harness:managed-opencode:v1` signature. It uses native project plugin
+discovery and leaves existing CLI settings and unrelated plugins unchanged.
+Startup resolves the target through the installed Python helper using the native
+process's `GIT_HARNESS_DIR`/`GIT_HARNESS_FILE` snapshot. No registration names are
+baked into the installed plugin. For a Core `run`, the helper instead consumes
+the exact canonical file selected by Core, separately from the native cwd; this
+private startup selection grants no ownership authority. The helper pins the installed package bytes.
+Default and overridden names, a regular project and two nested role directories
+were tested with one root plugin and no nested copies. Configure the shared
+project root; outside that project's discovery, run `git-harness config --harness opencode`
+in the actual launch directory. OpenCode2.0.23 finds a Git/Hg project boundary;
+without one, its project-local plugin lookup starts at the launch cwd. A non-Git
+root launch with local config is verified. Non-Git nested launches do not inherit
+an arbitrary ancestor's plugin; they need the local setup above. A shared plugin
+inside the verified project boundary needs no per-directory copy.
+The client must be 2.0.23 and retain its normal plugin trust requirements.
+
+Public checks verify the captured native view and independent backend activity.
+Shell `init` cannot reconstruct the plugin's owned enrollment channel from a
+manual session ID. Native queued send is also verified on Linux ARM64, including
+idle/busy admission and uncertainty when the view retires after the actual receipt.
+Installed Linux first-start `run` is verified for two explicit files with one cwd,
+default names and a custom non-JSON FILE in nested project directories. Each has
+native parent binding, fresh public check and actual Core message delivery.
+Saved-session `run` is verified after normal view exit while the same captured
+backend remains alive and reports the session inactive. Preview preserves target
+proofs; the resumed native TUI loads prior context and adds a turn under a fresh
+Core activation. Busy backends and live or unknown views with lost endpoints
+still block a new launch. Linux live-backend history checkpoint/repeat and former
+session reads are verified. Linux imports create a fresh native session on a
+verified running managed service through the official import API and exact
+readback. Installed public CLI import, interrupted candidate recovery and a
+receiving native TUI with prior context plus one new turn are verified with a
+synthetic source. This is not a native cross-harness Core migration result.
+After normal backend stop, installed Core run is verified to resume the same SID
+and context, then accept a new turn under a fresh activation. Actual cold history
+uses bounded native standalone CLI helpers for the exact saved persistent database
+only after known backends and named replacements are positively absent or ended.
+The ordinary foreground client starts its normal replacement managed service.
+Cold import and interrupted candidate recovery are verified with a synthetic
+source; native cross-harness routes remain separate work. macOS native support
+is not advertised and retains its local verification gate.
+On the verified running backend, the exact native session-not-found response
+can attest missing history after health/origin checks. Public sync restores a
+validated canonical copy to a fresh SID, and repeat sync reuses it. Core same-harness
+restore is verified through the real helper, prior context and one new turn.
+Generic404 and transport errors stay uncertain; an absent row never replaces
+the separate native activity query or the existing view ownership checks.
+Managed bindings retain a noncredential native service-file/effective-database
+origin. History reads and activity checks can reconnect to an already-running
+replacement only after its actual process/profile/database and native SID/prefix
+match. In-memory context requires the exact original live instance; older bindings
+without an origin remain live-only. Probe and send do not start a service.
+Strict previews refuse required cold initialization before invoking the CLI;
+actual cold history leaves no persistent managed service or scoped helper.
+Conflicting receiving profile/database settings remain uncertain.
+Messages keep their original backend instance binding. Backend credentials come
+fresh from the verified native process/profile and stay in memory; registration
+and ownership records contain no credential.
+Plugin cleanup attempts sync only for enabled history and then
+captured-owner trigger cleanup even if sync fails. The native host may not await
+plugin cleanup on TUI quit: use explicit `stop` to reconcile triggers and do not
+depend on shutdown sync for durability. Retirement serializes cleanup of that
+activation's owned triggers before a successor init. Cleanup callbacks capture
+actual enrolled receipts; helpers keep the native startup environment snapshot.
+A surviving backend does not establish
+that an exited view is still current; such checks remain unknown.
+
+## Selection, plans and ownership
+
+Omitting `--harness` selects all registered adapters declaring configuration
+support, in registry order. Explicit selection is repeatable and deduplicated in
+order. No supported adapter, or an explicitly selected unsupported adapter,
+returns exit 4 without writing common files. Declared support that fails preflight
+is surfaced, not silently skipped.
+
+Use `config --dry-run` to show paths/actions without creating directories, locks,
+temporary files or native configurations. Every selected adapter preflights before
+actual configuration. Invalid/incompatible JSON, managed markers, unsupported
+operations, out-of-root paths, overlapping plans and user-owned conflicting
+resources refuse installation. Diagnostic descriptions contain no config contents.
+
+Managed instruction ownership is the complete unique lines
+`<!-- git-harness:begin -->` / `<!-- git-harness:end -->`; the block is under 100
+words. Ignore ownership uses `# git-harness:begin` / `# git-harness:end`.
+Repeated installation is a byte/mtime no-op when configuration already matches.
+Unknown or incomplete/duplicated markers fail rather than rewriting user text.
+Unrelated instructions, ignore lines, hook entries, matchers, order, plugins and
+other settings remain intact. Updates replace only adapter-identified owned entries,
+not entire native lifecycle arrays. There is no recursive merge of arbitrary arrays.
+
+Adapters recognize generated commands by the reserved stable signature
+`# git-harness:managed-command:v1` in the isolated Python guard argument, after
+validating the command form. Native adapters must document their exact ownership
+rule. Helper resource updates require the adapter's stable leading ownership
+signature. A conflicting user-owned TypeScript file is never overwritten.
+Codex/Claude fragments must be Python dictionaries, not packaged settings.json or
+hooks.json templates. OpenCode/Pi resources stay in their own harness packages.
+
+## Installed invocation and trust
+
+Hooks receive the current absolute installed Python path and an isolated `-I -B`
+bootstrap. It pins the expected Git Harness distribution version, package origin
+and Python/TypeScript package bytes. It ignores project/PYTHONPATH shadow modules
+and checks the pin before importing/dispatching product code. A missing, moved,
+upgraded or modified installation fails clearly without performing the operation.
+There is no hook-time download or global installation. Config verifies this
+invocation with a bounded 15-second version smoke check and reports its path/version.
+Keep the installed/cached environment available. Reinstall the expected version
+and rerun config after moving/upgrading/changing the installation; rerun config to
+adopt an intentional upgrade. This is operational pinning, not protection against
+a hostile account that can replace the Python executable itself.
+
+Review and grant native hook/plugin trust yourself. Config grants no trust and
+changes no approval policy or existing file modes. Native adapters must budget
+init/sync/stop within their verified native timeout and preserve native stdout
+protocols; diagnostics use stderr. They must call stop even if enabled shutdown
+sync fails. Do not depend on shutdown synchronization for durability. Native
+lifecycle behavior, timeout values and ownership proof require the corresponding
+adapter acceptance tests before support can be advertised.
+
+## Nested directories and files
+
+AGENTS.md always uses the command launch directory; integrations use the separately
+selected config root. For a shared project config, invoke config from each intended
+launch directory with the same explicit `--config-dir` path. No arbitrary nested
+directory is modified recursively. Each launch still registers independently in
+its own configured target. Shared integration commands must not bake in the config
+root or the last configuration invocation's working directory as a session target.
+A native startup integration obtains verified per-runtime launch evidence and
+freezes that target for its lifecycle. Where a native client does not inherit ancestor config,
+the adapter must report exact tested local-link/explicit-config instructions;
+common code does not guess inheritance or native loading paths. Follow the
+adapter-specific nested setup below and in [Antigravity setup](antigravity.md).
+
+Ignore rules cover direct/conventional watcher/timer *.pid files, configured
+`.FILENAME.*` local runtime/temp namespaces and the helper's temporary config-file
+prefix. `GIT_HARNESS_DIR` and `GIT_HARNESS_FILE` are snapshotted at startup, with Git
+pattern characters escaped literally. Persistent agent.json and history/index.json
+or JSONL segments are not added to ignore rules. Existing user ignore choices are
+preserved; review them before opting in to tracked history. If a generated rule
+would also hide a valid configured descriptor or its directory/history, config
+omits that rule or narrows it to actual UUID worker names excluding the descriptor.
+It adds no negation that could override a user rule. Other safe artifact rules remain; in a colliding namespace review temporary artifacts before
+staging them. Configuration helpers choose an underscore-extended temporary
+prefix when the usual prefix collides with configured persistent names, and the
+ignore block covers their actual staging names. Line breaks in path components
+use single-character wildcards confined to artifact patterns; raw line breaks are
+never inserted into an ignore rule. Config never commits
+or pushes data.
+
+Existing regular-file symlinks and directory links are preserved; edits atomically
+replace a validated referent with its existing mode. Dangling/looping aliases,
+invalid parent layouts or changed file bytes/modes/aliases refuse. Each file is
+revalidated before replacement. A failed replacement cleans only its own temporary
+file. These are per-file atomic edits, not a transaction across multiple native
+adapters/files. A concurrent change or later I/O error can leave earlier owned
+changes installed; inspect the reported error and rerun after resolving it. No
+rollback may overwrite newly edited user data. Only explicitly selected local
+paths are written; do not use tests or config to modify a user's real home/global
+native settings implicitly.
+
+Claude2.1.295 is verified on Linux aarch64 with the pinned glibc binary. Use
+`git-harness config --harness claude`, then `git-harness run --harness claude`.
+Configuration selectively merges Python-generated `SessionStart`/`SessionEnd`
+entries in the selected local `.claude/settings.json`; unrelated hooks/settings
+remain intact. Normal native project trust is still required. No trust flags,
+global settings or credentials are installed. Nested native settings discovery
+is unverified; configure that launch directory or arrange a native settings link.
+
+The foreground helper owns one requested SID and saves its original registration
+receipt in memory. Only that helper finalizes at its child's OS exit: guarded sync,
+then stop of its workers. Direct startup remains delegated to the verified MCP
+child. Direct End independently checks the pinned Native
+parent PID/birth/UID, selected target, SID, cwd/profile and existing original
+owner/context before capturing a receipt. It can run after the MCP child has died,
+uses the parent's captured environment and leaves unpaired/newer owners alone.
+It attempts sync only when history is enabled, then worker stop even after sync
+failure, within the managed3s hook budget. Normal explicit-opt-in exit is verified
+after MCP termination; the owned-run lifecycle remains unchanged. After native
+`/clear`, delivery against the original registered SID refuses; no new activation
+or registration is invented. A cold `run` resumes saved context from its captured
+native home, without substituting the caller's ambient profile.
+
+Configure the actual native launch directory with `git-harness config --harness
+claude`, then start an ordinary native TUI with:
+
+```sh
+claude --dangerously-load-development-channels server:git-harness
+```
+
+The native development-channel option comes first. Normal project trust, MCP
+consent, local-development confirmation and native Channels eligibility/policy
+still apply. Configuration preserves unrelated entries and installs no permission
+or entitlement override. An MCP connection without verified native selection is
+insufficient. Existing `git-harness run` argv stays unchanged; automatic native
+opt-in is deferred.
+
+For the verified explicit-opt-in Linux ARM64/Claude2.1.295 TUI, Core selects
+Channels first. Exact Unicode/multiline text and `--from` survive native receipt
+and portable history. A possible write returns `uncertain`/exit5 because the
+native protocol has no admission receipt. Busy input returns deferred/exit3;
+native busy queuing is unsupported. No retry or fallback follows a possible
+write. Definite pre-write unavailability can use the accepted safe tmux fallback
+at an ordinary idle manual-mode120x40 composer. Unsent/busy/unverified input,
+changed ownership or uncertain submission refuses or defers. Approval prompts
+remain native; no headless session or second Claude is launched by delivery.
+
+Direct normal-exit lifecycle and fresh graph-v3 channel history were verified
+with fixed local mocks and normal native consent. Existing graph-v2 canonical
+history continues ordinary reads/appends but conflicts on selected channel
+history; no automatic cursor migration or canonical rewrite is performed. This does not establish another platform/build,
+real-account eligibility, clear/resume re-enrollment or arbitrary native settings
+discovery. Unpaired or replaced callbacks never acquire current-owner authority.
+
+
+## Pi0.80.6 on Linux ARM
+
+`git-harness config --harness pi` installs the owned project-local
+`.pi/extensions/git-harness.ts` without replacing unrelated native settings.
+Configure the project root. Pi default extension discovery is tied to the actual
+launch directory; arbitrary ancestor inheritance is not verified. For a nested
+role directory, use native explicit loading, for example
+`pi -e /absolute/project/.pi/extensions/git-harness.ts`. Core `run` supplies an
+explicit verified extension and the exact selected registration file. Native
+project trust stays manual. No symlink or Windows/macOS socket support is claimed.
+
+The installed helper verifies the pinned Node22.19.0/Pi0.80.6 Linux aarch64 build,
+actual native process and selected owner before registration. Ordinary configured
+interactive Pi and Core foreground run are supported; RPC/headless sessions and
+caller-supplied endpoints are not verified attachments. The extension publishes
+a bounded Unix socket with restrictive permissions. Probe and message operate
+on that existing TUI and never start a replacement conversation.
+
+Same-SID reload preserves the Core owner and timer while replacing the extension
+endpoint; the retired endpoint cannot act. Normal quit attempts final sync and
+stops workers bound to its original receipt within the hook budget. Shutdown
+sync is best effort; incomplete cleanup remains visible as a diagnostic. A stale
+receipt cannot clean a successor. Native sends always remain uncertain; see
+[delivery](delivery.md). These qualified operations do not establish every
+cross-harness route or release-matrix acceptance.

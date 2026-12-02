@@ -1,0 +1,111 @@
+{
+  "pid": 154,
+  "arguments": [
+    "--server",
+    "http://127.0.0.1:58685",
+    "--session",
+    "ses_31d03c1f7fa7454bb0c3e53315471b21",
+    "--prompt",
+    "TASK013_CODEC_SUMMARY_CONTINUATION"
+  ],
+  "forced_kill": false,
+  "actions": [
+    "type-native-exit",
+    "submit-native-exit"
+  ],
+  "exit": 0,
+  "events": [
+    {
+      "kind": "setup",
+      "nonce": "ca49318d-3ef9-4c7a-8dd8-f07583c99483",
+      "pid": 154,
+      "birth": "20903757",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "monotonic": "1185246367",
+      "location": {
+        "directory": "/tmp/task013/work",
+        "project": {
+          "id": "32d87291988f0ae7eac77265c26add64fff5f30d",
+          "directory": "/tmp/task013/work",
+          "canonical": "/tmp/task013/work"
+        }
+      },
+      "nativeSessionEnvironment": null
+    },
+    {
+      "kind": "server-info",
+      "nonce": "ca49318d-3ef9-4c7a-8dd8-f07583c99483",
+      "pid": 154,
+      "birth": "20903757",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "monotonic": "1186525765",
+      "server": {
+        "pid": 125,
+        "version": "2.0.23",
+        "urls": [
+          "http://127.0.0.1:58685"
+        ]
+      }
+    },
+    {
+      "kind": "route",
+      "nonce": "ca49318d-3ef9-4c7a-8dd8-f07583c99483",
+      "pid": 154,
+      "birth": "20903757",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "monotonic": "1186725499",
+      "route": {
+        "type": "session",
+        "sessionID": "ses_31d03c1f7fa7454bb0c3e53315471b21",
+        "prompt": {
+          "text": "TASK013_CODEC_SUMMARY_CONTINUATION",
+          "files": [],
+          "agents": [],
+          "pasted": []
+        }
+      }
+    },
+    {
+      "kind": "succeeded",
+      "nonce": "ca49318d-3ef9-4c7a-8dd8-f07583c99483",
+      "pid": 154,
+      "birth": "20903757",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "monotonic": "1505911157",
+      "sessionID": "ses_31d03c1f7fa7454bb0c3e53315471b21"
+    },
+    {
+      "kind": "cleanup-begin",
+      "nonce": "ca49318d-3ef9-4c7a-8dd8-f07583c99483",
+      "pid": 154,
+      "birth": "20903757",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "monotonic": "2099073901",
+      "route": {
+        "type": "session",
+        "sessionID": "ses_31d03c1f7fa7454bb0c3e53315471b21",
+        "prompt": {
+          "text": "TASK013_CODEC_SUMMARY_CONTINUATION",
+          "files": [],
+          "agents": [],
+          "pasted": []
+        }
+      }
+    },
+    {
+      "kind": "cleanup-end",
+      "nonce": "ca49318d-3ef9-4c7a-8dd8-f07583c99483",
+      "pid": 154,
+      "birth": "20903757",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "monotonic": "2099165936"
+    }
+  ],
+  "captured_bytes": 37476
+}

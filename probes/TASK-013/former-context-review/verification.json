@@ -1,0 +1,12 @@
+{
+  "product_revision": "3ebeac7bf07dac4f6413d0bbf888ec364edd06b5",
+  "executor_evidence_revision": "641e379",
+  "reviewer": "reviewer/1",
+  "independent_macos_python": "3.13.0",
+  "independent_portable_passes": 1506,
+  "actual_branch_coverage": 85.38135593220339,
+  "ruff_format": "passed",
+  "independent_native_invocations": 0,
+  "verdict": "scoped generic former-context routing verified; no correction",
+  "full_task_acceptance": false
+}

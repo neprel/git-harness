@@ -1,0 +1,674 @@
+FFFFFFFFFF.............                                                  [100%]
+=================================== FAILURES ===================================
+_ test_every_execution_outcome_exports_before_removal_and_preserves_failure[success] _
+
+setup = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2251/test_every_execution_outcome_e0/repo/probes/TASK-012')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105aa02b0>
+case = 'success'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "success",
+            "native-failed",
+            "exec-timeout",
+            "copy-failed",
+            "copy-timeout",
+            "remove-failed",
+            "remove-timeout",
+            "exec-timeout-copy-failed",
+            "stage-only",
+            "install-failed",
+        ],
+    )
+    def test_every_execution_outcome_exports_before_removal_and_preserves_failure(
+        setup, monkeypatch, case
+    ):
+        calls = []
+    
+        def result(code=0, out="", err=""):
+            return SimpleNamespace(returncode=code, stdout=out, stderr=err)
+    
+        def run(argv, **kwargs):
+            calls.append((argv, kwargs))
+            if argv[0] == "git":
+                Path(argv[argv.index("-o") + 1]).write_bytes(b"frozen support fake")
+            elif argv[1] == "create":
+                return result(out="fixture-container\n")
+            elif argv[1] == "inspect":
+                return result(out=json.dumps([{"Mounts": [], "HostConfig": {"NetworkMode": "none"}}]))
+            elif argv[1] == "exec" and argv[-1] == "/tmp/owned-native-probe.py":
+                if case.startswith("exec-timeout"):
+                    raise subprocess.TimeoutExpired(
+                        argv, 115, output=b"partial native stdout", stderr=b"partial native stderr"
+                    )
+                return result(1 if case == "native-failed" else 0, "native stdout", "native stderr")
+            elif argv[1] == "exec" and "'runtime81_exact'" in argv[-1]:
+                return result(out=json.dumps({"runtime81_exact": True, "native_invocations": 0}))
+            elif argv[1] == "exec" and "pip" in argv and case == "install-failed":
+                return result(1, err="install refused")
+            elif argv[1] == "cp" and argv[2].endswith(":/evidence/."):
+                if case == "copy-timeout":
+                    raise subprocess.TimeoutExpired(argv, 15, output=b"partial export")
+                return result(1 if case.endswith("copy-failed") else 0, err="export result")
+            elif argv[1] == "rm":
+                if case == "remove-timeout":
+                    raise subprocess.TimeoutExpired(argv, 15, stderr=b"partial remove")
+                return result(1 if case == "remove-failed" else 0, err="remove result")
+            return result()
+    
+        monkeypatch.setattr(driver.subprocess, "run", run)
+        argv = ["run-owned-native.py", "evidence"]
+        if case != "stage-only":
+            argv.append("--execute-native")
+>       monkeypatch.setattr(driver.sys, "argv", argv)
+                            ^^^^^^^^^^
+E       AttributeError: module 'owned_driver' has no attribute 'sys'
+
+/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_driver.py:96: AttributeError
+_ test_every_execution_outcome_exports_before_removal_and_preserves_failure[native-failed] _
+
+setup = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2251/test_every_execution_outcome_e1/repo/probes/TASK-012')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105aa03e0>
+case = 'native-failed'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "success",
+            "native-failed",
+            "exec-timeout",
+            "copy-failed",
+            "copy-timeout",
+            "remove-failed",
+            "remove-timeout",
+            "exec-timeout-copy-failed",
+            "stage-only",
+            "install-failed",
+        ],
+    )
+    def test_every_execution_outcome_exports_before_removal_and_preserves_failure(
+        setup, monkeypatch, case
+    ):
+        calls = []
+    
+        def result(code=0, out="", err=""):
+            return SimpleNamespace(returncode=code, stdout=out, stderr=err)
+    
+        def run(argv, **kwargs):
+            calls.append((argv, kwargs))
+            if argv[0] == "git":
+                Path(argv[argv.index("-o") + 1]).write_bytes(b"frozen support fake")
+            elif argv[1] == "create":
+                return result(out="fixture-container\n")
+            elif argv[1] == "inspect":
+                return result(out=json.dumps([{"Mounts": [], "HostConfig": {"NetworkMode": "none"}}]))
+            elif argv[1] == "exec" and argv[-1] == "/tmp/owned-native-probe.py":
+                if case.startswith("exec-timeout"):
+                    raise subprocess.TimeoutExpired(
+                        argv, 115, output=b"partial native stdout", stderr=b"partial native stderr"
+                    )
+                return result(1 if case == "native-failed" else 0, "native stdout", "native stderr")
+            elif argv[1] == "exec" and "'runtime81_exact'" in argv[-1]:
+                return result(out=json.dumps({"runtime81_exact": True, "native_invocations": 0}))
+            elif argv[1] == "exec" and "pip" in argv and case == "install-failed":
+                return result(1, err="install refused")
+            elif argv[1] == "cp" and argv[2].endswith(":/evidence/."):
+                if case == "copy-timeout":
+                    raise subprocess.TimeoutExpired(argv, 15, output=b"partial export")
+                return result(1 if case.endswith("copy-failed") else 0, err="export result")
+            elif argv[1] == "rm":
+                if case == "remove-timeout":
+                    raise subprocess.TimeoutExpired(argv, 15, stderr=b"partial remove")
+                return result(1 if case == "remove-failed" else 0, err="remove result")
+            return result()
+    
+        monkeypatch.setattr(driver.subprocess, "run", run)
+        argv = ["run-owned-native.py", "evidence"]
+        if case != "stage-only":
+            argv.append("--execute-native")
+>       monkeypatch.setattr(driver.sys, "argv", argv)
+                            ^^^^^^^^^^
+E       AttributeError: module 'owned_driver' has no attribute 'sys'
+
+/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_driver.py:96: AttributeError
+_ test_every_execution_outcome_exports_before_removal_and_preserves_failure[exec-timeout] _
+
+setup = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2251/test_every_execution_outcome_e2/repo/probes/TASK-012')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105f3a210>
+case = 'exec-timeout'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "success",
+            "native-failed",
+            "exec-timeout",
+            "copy-failed",
+            "copy-timeout",
+            "remove-failed",
+            "remove-timeout",
+            "exec-timeout-copy-failed",
+            "stage-only",
+            "install-failed",
+        ],
+    )
+    def test_every_execution_outcome_exports_before_removal_and_preserves_failure(
+        setup, monkeypatch, case
+    ):
+        calls = []
+    
+        def result(code=0, out="", err=""):
+            return SimpleNamespace(returncode=code, stdout=out, stderr=err)
+    
+        def run(argv, **kwargs):
+            calls.append((argv, kwargs))
+            if argv[0] == "git":
+                Path(argv[argv.index("-o") + 1]).write_bytes(b"frozen support fake")
+            elif argv[1] == "create":
+                return result(out="fixture-container\n")
+            elif argv[1] == "inspect":
+                return result(out=json.dumps([{"Mounts": [], "HostConfig": {"NetworkMode": "none"}}]))
+            elif argv[1] == "exec" and argv[-1] == "/tmp/owned-native-probe.py":
+                if case.startswith("exec-timeout"):
+                    raise subprocess.TimeoutExpired(
+                        argv, 115, output=b"partial native stdout", stderr=b"partial native stderr"
+                    )
+                return result(1 if case == "native-failed" else 0, "native stdout", "native stderr")
+            elif argv[1] == "exec" and "'runtime81_exact'" in argv[-1]:
+                return result(out=json.dumps({"runtime81_exact": True, "native_invocations": 0}))
+            elif argv[1] == "exec" and "pip" in argv and case == "install-failed":
+                return result(1, err="install refused")
+            elif argv[1] == "cp" and argv[2].endswith(":/evidence/."):
+                if case == "copy-timeout":
+                    raise subprocess.TimeoutExpired(argv, 15, output=b"partial export")
+                return result(1 if case.endswith("copy-failed") else 0, err="export result")
+            elif argv[1] == "rm":
+                if case == "remove-timeout":
+                    raise subprocess.TimeoutExpired(argv, 15, stderr=b"partial remove")
+                return result(1 if case == "remove-failed" else 0, err="remove result")
+            return result()
+    
+        monkeypatch.setattr(driver.subprocess, "run", run)
+        argv = ["run-owned-native.py", "evidence"]
+        if case != "stage-only":
+            argv.append("--execute-native")
+>       monkeypatch.setattr(driver.sys, "argv", argv)
+                            ^^^^^^^^^^
+E       AttributeError: module 'owned_driver' has no attribute 'sys'
+
+/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_driver.py:96: AttributeError
+_ test_every_execution_outcome_exports_before_removal_and_preserves_failure[copy-failed] _
+
+setup = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2251/test_every_execution_outcome_e3/repo/probes/TASK-012')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105f74f30>
+case = 'copy-failed'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "success",
+            "native-failed",
+            "exec-timeout",
+            "copy-failed",
+            "copy-timeout",
+            "remove-failed",
+            "remove-timeout",
+            "exec-timeout-copy-failed",
+            "stage-only",
+            "install-failed",
+        ],
+    )
+    def test_every_execution_outcome_exports_before_removal_and_preserves_failure(
+        setup, monkeypatch, case
+    ):
+        calls = []
+    
+        def result(code=0, out="", err=""):
+            return SimpleNamespace(returncode=code, stdout=out, stderr=err)
+    
+        def run(argv, **kwargs):
+            calls.append((argv, kwargs))
+            if argv[0] == "git":
+                Path(argv[argv.index("-o") + 1]).write_bytes(b"frozen support fake")
+            elif argv[1] == "create":
+                return result(out="fixture-container\n")
+            elif argv[1] == "inspect":
+                return result(out=json.dumps([{"Mounts": [], "HostConfig": {"NetworkMode": "none"}}]))
+            elif argv[1] == "exec" and argv[-1] == "/tmp/owned-native-probe.py":
+                if case.startswith("exec-timeout"):
+                    raise subprocess.TimeoutExpired(
+                        argv, 115, output=b"partial native stdout", stderr=b"partial native stderr"
+                    )
+                return result(1 if case == "native-failed" else 0, "native stdout", "native stderr")
+            elif argv[1] == "exec" and "'runtime81_exact'" in argv[-1]:
+                return result(out=json.dumps({"runtime81_exact": True, "native_invocations": 0}))
+            elif argv[1] == "exec" and "pip" in argv and case == "install-failed":
+                return result(1, err="install refused")
+            elif argv[1] == "cp" and argv[2].endswith(":/evidence/."):
+                if case == "copy-timeout":
+                    raise subprocess.TimeoutExpired(argv, 15, output=b"partial export")
+                return result(1 if case.endswith("copy-failed") else 0, err="export result")
+            elif argv[1] == "rm":
+                if case == "remove-timeout":
+                    raise subprocess.TimeoutExpired(argv, 15, stderr=b"partial remove")
+                return result(1 if case == "remove-failed" else 0, err="remove result")
+            return result()
+    
+        monkeypatch.setattr(driver.subprocess, "run", run)
+        argv = ["run-owned-native.py", "evidence"]
+        if case != "stage-only":
+            argv.append("--execute-native")
+>       monkeypatch.setattr(driver.sys, "argv", argv)
+                            ^^^^^^^^^^
+E       AttributeError: module 'owned_driver' has no attribute 'sys'
+
+/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_driver.py:96: AttributeError
+_ test_every_execution_outcome_exports_before_removal_and_preserves_failure[copy-timeout] _
+
+setup = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2251/test_every_execution_outcome_e4/repo/probes/TASK-012')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105f75370>
+case = 'copy-timeout'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "success",
+            "native-failed",
+            "exec-timeout",
+            "copy-failed",
+            "copy-timeout",
+            "remove-failed",
+            "remove-timeout",
+            "exec-timeout-copy-failed",
+            "stage-only",
+            "install-failed",
+        ],
+    )
+    def test_every_execution_outcome_exports_before_removal_and_preserves_failure(
+        setup, monkeypatch, case
+    ):
+        calls = []
+    
+        def result(code=0, out="", err=""):
+            return SimpleNamespace(returncode=code, stdout=out, stderr=err)
+    
+        def run(argv, **kwargs):
+            calls.append((argv, kwargs))
+            if argv[0] == "git":
+                Path(argv[argv.index("-o") + 1]).write_bytes(b"frozen support fake")
+            elif argv[1] == "create":
+                return result(out="fixture-container\n")
+            elif argv[1] == "inspect":
+                return result(out=json.dumps([{"Mounts": [], "HostConfig": {"NetworkMode": "none"}}]))
+            elif argv[1] == "exec" and argv[-1] == "/tmp/owned-native-probe.py":
+                if case.startswith("exec-timeout"):
+                    raise subprocess.TimeoutExpired(
+                        argv, 115, output=b"partial native stdout", stderr=b"partial native stderr"
+                    )
+                return result(1 if case == "native-failed" else 0, "native stdout", "native stderr")
+            elif argv[1] == "exec" and "'runtime81_exact'" in argv[-1]:
+                return result(out=json.dumps({"runtime81_exact": True, "native_invocations": 0}))
+            elif argv[1] == "exec" and "pip" in argv and case == "install-failed":
+                return result(1, err="install refused")
+            elif argv[1] == "cp" and argv[2].endswith(":/evidence/."):
+                if case == "copy-timeout":
+                    raise subprocess.TimeoutExpired(argv, 15, output=b"partial export")
+                return result(1 if case.endswith("copy-failed") else 0, err="export result")
+            elif argv[1] == "rm":
+                if case == "remove-timeout":
+                    raise subprocess.TimeoutExpired(argv, 15, stderr=b"partial remove")
+                return result(1 if case == "remove-failed" else 0, err="remove result")
+            return result()
+    
+        monkeypatch.setattr(driver.subprocess, "run", run)
+        argv = ["run-owned-native.py", "evidence"]
+        if case != "stage-only":
+            argv.append("--execute-native")
+>       monkeypatch.setattr(driver.sys, "argv", argv)
+                            ^^^^^^^^^^
+E       AttributeError: module 'owned_driver' has no attribute 'sys'
+
+/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_driver.py:96: AttributeError
+_ test_every_execution_outcome_exports_before_removal_and_preserves_failure[remove-failed] _
+
+setup = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2251/test_every_execution_outcome_e5/repo/probes/TASK-012')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105f72350>
+case = 'remove-failed'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "success",
+            "native-failed",
+            "exec-timeout",
+            "copy-failed",
+            "copy-timeout",
+            "remove-failed",
+            "remove-timeout",
+            "exec-timeout-copy-failed",
+            "stage-only",
+            "install-failed",
+        ],
+    )
+    def test_every_execution_outcome_exports_before_removal_and_preserves_failure(
+        setup, monkeypatch, case
+    ):
+        calls = []
+    
+        def result(code=0, out="", err=""):
+            return SimpleNamespace(returncode=code, stdout=out, stderr=err)
+    
+        def run(argv, **kwargs):
+            calls.append((argv, kwargs))
+            if argv[0] == "git":
+                Path(argv[argv.index("-o") + 1]).write_bytes(b"frozen support fake")
+            elif argv[1] == "create":
+                return result(out="fixture-container\n")
+            elif argv[1] == "inspect":
+                return result(out=json.dumps([{"Mounts": [], "HostConfig": {"NetworkMode": "none"}}]))
+            elif argv[1] == "exec" and argv[-1] == "/tmp/owned-native-probe.py":
+                if case.startswith("exec-timeout"):
+                    raise subprocess.TimeoutExpired(
+                        argv, 115, output=b"partial native stdout", stderr=b"partial native stderr"
+                    )
+                return result(1 if case == "native-failed" else 0, "native stdout", "native stderr")
+            elif argv[1] == "exec" and "'runtime81_exact'" in argv[-1]:
+                return result(out=json.dumps({"runtime81_exact": True, "native_invocations": 0}))
+            elif argv[1] == "exec" and "pip" in argv and case == "install-failed":
+                return result(1, err="install refused")
+            elif argv[1] == "cp" and argv[2].endswith(":/evidence/."):
+                if case == "copy-timeout":
+                    raise subprocess.TimeoutExpired(argv, 15, output=b"partial export")
+                return result(1 if case.endswith("copy-failed") else 0, err="export result")
+            elif argv[1] == "rm":
+                if case == "remove-timeout":
+                    raise subprocess.TimeoutExpired(argv, 15, stderr=b"partial remove")
+                return result(1 if case == "remove-failed" else 0, err="remove result")
+            return result()
+    
+        monkeypatch.setattr(driver.subprocess, "run", run)
+        argv = ["run-owned-native.py", "evidence"]
+        if case != "stage-only":
+            argv.append("--execute-native")
+>       monkeypatch.setattr(driver.sys, "argv", argv)
+                            ^^^^^^^^^^
+E       AttributeError: module 'owned_driver' has no attribute 'sys'
+
+/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_driver.py:96: AttributeError
+_ test_every_execution_outcome_exports_before_removal_and_preserves_failure[remove-timeout] _
+
+setup = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2251/test_every_execution_outcome_e6/repo/probes/TASK-012')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105f72650>
+case = 'remove-timeout'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "success",
+            "native-failed",
+            "exec-timeout",
+            "copy-failed",
+            "copy-timeout",
+            "remove-failed",
+            "remove-timeout",
+            "exec-timeout-copy-failed",
+            "stage-only",
+            "install-failed",
+        ],
+    )
+    def test_every_execution_outcome_exports_before_removal_and_preserves_failure(
+        setup, monkeypatch, case
+    ):
+        calls = []
+    
+        def result(code=0, out="", err=""):
+            return SimpleNamespace(returncode=code, stdout=out, stderr=err)
+    
+        def run(argv, **kwargs):
+            calls.append((argv, kwargs))
+            if argv[0] == "git":
+                Path(argv[argv.index("-o") + 1]).write_bytes(b"frozen support fake")
+            elif argv[1] == "create":
+                return result(out="fixture-container\n")
+            elif argv[1] == "inspect":
+                return result(out=json.dumps([{"Mounts": [], "HostConfig": {"NetworkMode": "none"}}]))
+            elif argv[1] == "exec" and argv[-1] == "/tmp/owned-native-probe.py":
+                if case.startswith("exec-timeout"):
+                    raise subprocess.TimeoutExpired(
+                        argv, 115, output=b"partial native stdout", stderr=b"partial native stderr"
+                    )
+                return result(1 if case == "native-failed" else 0, "native stdout", "native stderr")
+            elif argv[1] == "exec" and "'runtime81_exact'" in argv[-1]:
+                return result(out=json.dumps({"runtime81_exact": True, "native_invocations": 0}))
+            elif argv[1] == "exec" and "pip" in argv and case == "install-failed":
+                return result(1, err="install refused")
+            elif argv[1] == "cp" and argv[2].endswith(":/evidence/."):
+                if case == "copy-timeout":
+                    raise subprocess.TimeoutExpired(argv, 15, output=b"partial export")
+                return result(1 if case.endswith("copy-failed") else 0, err="export result")
+            elif argv[1] == "rm":
+                if case == "remove-timeout":
+                    raise subprocess.TimeoutExpired(argv, 15, stderr=b"partial remove")
+                return result(1 if case == "remove-failed" else 0, err="remove result")
+            return result()
+    
+        monkeypatch.setattr(driver.subprocess, "run", run)
+        argv = ["run-owned-native.py", "evidence"]
+        if case != "stage-only":
+            argv.append("--execute-native")
+>       monkeypatch.setattr(driver.sys, "argv", argv)
+                            ^^^^^^^^^^
+E       AttributeError: module 'owned_driver' has no attribute 'sys'
+
+/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_driver.py:96: AttributeError
+_ test_every_execution_outcome_exports_before_removal_and_preserves_failure[exec-timeout-copy-failed] _
+
+setup = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2251/test_every_execution_outcome_e7/repo/probes/TASK-012')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1060049b0>
+case = 'exec-timeout-copy-failed'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "success",
+            "native-failed",
+            "exec-timeout",
+            "copy-failed",
+            "copy-timeout",
+            "remove-failed",
+            "remove-timeout",
+            "exec-timeout-copy-failed",
+            "stage-only",
+            "install-failed",
+        ],
+    )
+    def test_every_execution_outcome_exports_before_removal_and_preserves_failure(
+        setup, monkeypatch, case
+    ):
+        calls = []
+    
+        def result(code=0, out="", err=""):
+            return SimpleNamespace(returncode=code, stdout=out, stderr=err)
+    
+        def run(argv, **kwargs):
+            calls.append((argv, kwargs))
+            if argv[0] == "git":
+                Path(argv[argv.index("-o") + 1]).write_bytes(b"frozen support fake")
+            elif argv[1] == "create":
+                return result(out="fixture-container\n")
+            elif argv[1] == "inspect":
+                return result(out=json.dumps([{"Mounts": [], "HostConfig": {"NetworkMode": "none"}}]))
+            elif argv[1] == "exec" and argv[-1] == "/tmp/owned-native-probe.py":
+                if case.startswith("exec-timeout"):
+                    raise subprocess.TimeoutExpired(
+                        argv, 115, output=b"partial native stdout", stderr=b"partial native stderr"
+                    )
+                return result(1 if case == "native-failed" else 0, "native stdout", "native stderr")
+            elif argv[1] == "exec" and "'runtime81_exact'" in argv[-1]:
+                return result(out=json.dumps({"runtime81_exact": True, "native_invocations": 0}))
+            elif argv[1] == "exec" and "pip" in argv and case == "install-failed":
+                return result(1, err="install refused")
+            elif argv[1] == "cp" and argv[2].endswith(":/evidence/."):
+                if case == "copy-timeout":
+                    raise subprocess.TimeoutExpired(argv, 15, output=b"partial export")
+                return result(1 if case.endswith("copy-failed") else 0, err="export result")
+            elif argv[1] == "rm":
+                if case == "remove-timeout":
+                    raise subprocess.TimeoutExpired(argv, 15, stderr=b"partial remove")
+                return result(1 if case == "remove-failed" else 0, err="remove result")
+            return result()
+    
+        monkeypatch.setattr(driver.subprocess, "run", run)
+        argv = ["run-owned-native.py", "evidence"]
+        if case != "stage-only":
+            argv.append("--execute-native")
+>       monkeypatch.setattr(driver.sys, "argv", argv)
+                            ^^^^^^^^^^
+E       AttributeError: module 'owned_driver' has no attribute 'sys'
+
+/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_driver.py:96: AttributeError
+_ test_every_execution_outcome_exports_before_removal_and_preserves_failure[stage-only] _
+
+setup = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2251/test_every_execution_outcome_e8/repo/probes/TASK-012')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106005220>
+case = 'stage-only'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "success",
+            "native-failed",
+            "exec-timeout",
+            "copy-failed",
+            "copy-timeout",
+            "remove-failed",
+            "remove-timeout",
+            "exec-timeout-copy-failed",
+            "stage-only",
+            "install-failed",
+        ],
+    )
+    def test_every_execution_outcome_exports_before_removal_and_preserves_failure(
+        setup, monkeypatch, case
+    ):
+        calls = []
+    
+        def result(code=0, out="", err=""):
+            return SimpleNamespace(returncode=code, stdout=out, stderr=err)
+    
+        def run(argv, **kwargs):
+            calls.append((argv, kwargs))
+            if argv[0] == "git":
+                Path(argv[argv.index("-o") + 1]).write_bytes(b"frozen support fake")
+            elif argv[1] == "create":
+                return result(out="fixture-container\n")
+            elif argv[1] == "inspect":
+                return result(out=json.dumps([{"Mounts": [], "HostConfig": {"NetworkMode": "none"}}]))
+            elif argv[1] == "exec" and argv[-1] == "/tmp/owned-native-probe.py":
+                if case.startswith("exec-timeout"):
+                    raise subprocess.TimeoutExpired(
+                        argv, 115, output=b"partial native stdout", stderr=b"partial native stderr"
+                    )
+                return result(1 if case == "native-failed" else 0, "native stdout", "native stderr")
+            elif argv[1] == "exec" and "'runtime81_exact'" in argv[-1]:
+                return result(out=json.dumps({"runtime81_exact": True, "native_invocations": 0}))
+            elif argv[1] == "exec" and "pip" in argv and case == "install-failed":
+                return result(1, err="install refused")
+            elif argv[1] == "cp" and argv[2].endswith(":/evidence/."):
+                if case == "copy-timeout":
+                    raise subprocess.TimeoutExpired(argv, 15, output=b"partial export")
+                return result(1 if case.endswith("copy-failed") else 0, err="export result")
+            elif argv[1] == "rm":
+                if case == "remove-timeout":
+                    raise subprocess.TimeoutExpired(argv, 15, stderr=b"partial remove")
+                return result(1 if case == "remove-failed" else 0, err="remove result")
+            return result()
+    
+        monkeypatch.setattr(driver.subprocess, "run", run)
+        argv = ["run-owned-native.py", "evidence"]
+        if case != "stage-only":
+            argv.append("--execute-native")
+>       monkeypatch.setattr(driver.sys, "argv", argv)
+                            ^^^^^^^^^^
+E       AttributeError: module 'owned_driver' has no attribute 'sys'
+
+/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_driver.py:96: AttributeError
+_ test_every_execution_outcome_exports_before_removal_and_preserves_failure[install-failed] _
+
+setup = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2251/test_every_execution_outcome_e9/repo/probes/TASK-012')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106065390>
+case = 'install-failed'
+
+    @pytest.mark.parametrize(
+        "case",
+        [
+            "success",
+            "native-failed",
+            "exec-timeout",
+            "copy-failed",
+            "copy-timeout",
+            "remove-failed",
+            "remove-timeout",
+            "exec-timeout-copy-failed",
+            "stage-only",
+            "install-failed",
+        ],
+    )
+    def test_every_execution_outcome_exports_before_removal_and_preserves_failure(
+        setup, monkeypatch, case
+    ):
+        calls = []
+    
+        def result(code=0, out="", err=""):
+            return SimpleNamespace(returncode=code, stdout=out, stderr=err)
+    
+        def run(argv, **kwargs):
+            calls.append((argv, kwargs))
+            if argv[0] == "git":
+                Path(argv[argv.index("-o") + 1]).write_bytes(b"frozen support fake")
+            elif argv[1] == "create":
+                return result(out="fixture-container\n")
+            elif argv[1] == "inspect":
+                return result(out=json.dumps([{"Mounts": [], "HostConfig": {"NetworkMode": "none"}}]))
+            elif argv[1] == "exec" and argv[-1] == "/tmp/owned-native-probe.py":
+                if case.startswith("exec-timeout"):
+                    raise subprocess.TimeoutExpired(
+                        argv, 115, output=b"partial native stdout", stderr=b"partial native stderr"
+                    )
+                return result(1 if case == "native-failed" else 0, "native stdout", "native stderr")
+            elif argv[1] == "exec" and "'runtime81_exact'" in argv[-1]:
+                return result(out=json.dumps({"runtime81_exact": True, "native_invocations": 0}))
+            elif argv[1] == "exec" and "pip" in argv and case == "install-failed":
+                return result(1, err="install refused")
+            elif argv[1] == "cp" and argv[2].endswith(":/evidence/."):
+                if case == "copy-timeout":
+                    raise subprocess.TimeoutExpired(argv, 15, output=b"partial export")
+                return result(1 if case.endswith("copy-failed") else 0, err="export result")
+            elif argv[1] == "rm":
+                if case == "remove-timeout":
+                    raise subprocess.TimeoutExpired(argv, 15, stderr=b"partial remove")
+                return result(1 if case == "remove-failed" else 0, err="remove result")
+            return result()
+    
+        monkeypatch.setattr(driver.subprocess, "run", run)
+        argv = ["run-owned-native.py", "evidence"]
+        if case != "stage-only":
+            argv.append("--execute-native")
+>       monkeypatch.setattr(driver.sys, "argv", argv)
+                            ^^^^^^^^^^
+E       AttributeError: module 'owned_driver' has no attribute 'sys'
+
+/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/test_owned_native_driver.py:96: AttributeError
+=========================== short test summary info ============================
+FAILED ../probes/TASK-012/test_owned_native_driver.py::test_every_execution_outcome_exports_before_removal_and_preserves_failure[success]
+FAILED ../probes/TASK-012/test_owned_native_driver.py::test_every_execution_outcome_exports_before_removal_and_preserves_failure[native-failed]
+FAILED ../probes/TASK-012/test_owned_native_driver.py::test_every_execution_outcome_exports_before_removal_and_preserves_failure[exec-timeout]
+FAILED ../probes/TASK-012/test_owned_native_driver.py::test_every_execution_outcome_exports_before_removal_and_preserves_failure[copy-failed]
+FAILED ../probes/TASK-012/test_owned_native_driver.py::test_every_execution_outcome_exports_before_removal_and_preserves_failure[copy-timeout]
+FAILED ../probes/TASK-012/test_owned_native_driver.py::test_every_execution_outcome_exports_before_removal_and_preserves_failure[remove-failed]
+FAILED ../probes/TASK-012/test_owned_native_driver.py::test_every_execution_outcome_exports_before_removal_and_preserves_failure[remove-timeout]
+FAILED ../probes/TASK-012/test_owned_native_driver.py::test_every_execution_outcome_exports_before_removal_and_preserves_failure[exec-timeout-copy-failed]
+FAILED ../probes/TASK-012/test_owned_native_driver.py::test_every_execution_outcome_exports_before_removal_and_preserves_failure[stage-only]
+FAILED ../probes/TASK-012/test_owned_native_driver.py::test_every_execution_outcome_exports_before_removal_and_preserves_failure[install-failed]
+10 failed, 13 passed in 0.17s

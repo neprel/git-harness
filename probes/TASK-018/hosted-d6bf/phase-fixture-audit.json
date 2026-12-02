@@ -1,0 +1,22 @@
+{
+  "baseline": "d6bf2240",
+  "function_scopes": [
+    {
+      "file": "tests/unit/test_antigravity_native.py",
+      "changed_functions": [
+        "test_timeout_or_excess_output_is_uncertain_and_child_is_reaped"
+      ],
+      "unchanged_functions": 24
+    },
+    {
+      "file": "tests/unit/test_claude_channel.py",
+      "changed_functions": [
+        "test_lost_response_after_request_bytes_is_bounded_and_uncertain"
+      ],
+      "unchanged_functions": 30
+    }
+  ],
+  "dedicated_total_socket_deadlines_and_definite_nonsend_tests_ast_unchanged": true,
+  "production_native_workflows_unchanged": true,
+  "local_native_replays": 0
+}

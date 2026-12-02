@@ -1,0 +1,20 @@
+{
+  "tests": 3472,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "branch_coverage": 85.09723261032161,
+  "commit": "local",
+  "exact_source": "b961611bf37d405fa879fcfb1f8cdb1cf2da63c7",
+  "qualification": "Independent recomputation of executor raw JUnit and coverage; not an independent full-suite run.",
+  "covered_branches": 4551,
+  "num_branches": 5348,
+  "seconds": 119.86,
+  "native_deselected": 18,
+  "warnings": 52,
+  "raw_sha256": {
+    "junit.xml": "3be657a8df7597592f0698b2419c864a8645fe7f622e87ddc75e07539d93ec2a",
+    "coverage.json": "ad0b93febe0f87bd7c3ea0307d7fedb383d1d68554e8bf11fa456d57f9f5e8bc",
+    "portable.log": "0bb79b630d70562452dffbfdc6bba079a78542694b0a573f634eb27ab187e669"
+  }
+}

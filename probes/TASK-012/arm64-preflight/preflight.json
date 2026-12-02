@@ -1,0 +1,27 @@
+{
+  "platform": "linux",
+  "architecture": "aarch64",
+  "kernel": "7.2.12-orbstack-00394-gbecdd6130068",
+  "native_clients_executed": 0,
+  "proc_executable": "/usr/local/bin/python3.12",
+  "strace_sha256": "0e69fa123b3d9732645ce1ac8c89819d100f83cdc9e52a80565d9ad8e7d8cf28",
+  "confinement": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "mandatory_child_audit": {
+    "child_loopback_connect": "captured"
+  },
+  "allowed_audit": {
+    "exit": 0,
+    "stdout": "AUDIT_FIXED\n",
+    "stderr": "",
+    "captured_loopback_connect": true
+  },
+  "blocked_external_attempt_rejected_by_audit": true,
+  "result": "passed"
+}

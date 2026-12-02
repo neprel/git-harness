@@ -1,0 +1,487 @@
+EEEEEEE                                                                  [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_real_common_import_promotes_and_reuses_exact_candidate _
+
+workspace = <tests.support.workspace.Workspace object at 0x1051723c0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1066e23f0>
+
+    @pytest.fixture
+    def imported(workspace, monkeypatch):
+        source = HistoryHarness("alpha", workspace.root / "native")
+        source.create(
+            "A",
+            (
+                PortableEvent(
+                    "event-A",
+                    Provenance("alpha", "A", 0),
+                    EventKind.MESSAGE,
+                    MessageContent("prior 世界"),
+                    Role.USER,
+                    "2026-11-29T00:00:00Z",
+                ),
+            ),
+        )
+        target = Target(workspace.work / "exact.json", workspace.work)
+        register(target, NativeSession("alpha", "A", workspace.work), source, 2)
+        pi = managed.ManagedAdapter()
+        adapters = {"alpha": source, "pi": pi}
+        monkeypatch.setattr(native, "supported_platform", lambda: True)
+>       result = synchronize(
+            HistoryStore(target),
+            adapters,
+            workspace.environment,
+            SyncRequest(2, harness="pi", enable=True),
+        )
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_pi_import_selection.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2422: in synchronize
+    ).execute()
+      ^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2351: in execute
+    return self.materialize(target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2290: in materialize
+    self.verify_import(source, result, snapshot.boundary, written.losses)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <git_harness.history._Synchronization object at 0x10670d010>
+source = SourceIdentity(harness='pi', session_id='82dffac8-096b-4bca-badf-c6f98cdb6e46')
+result = ReadHistoryResult(session=NativeSession(harness='pi', session_id='82dffac8-096b-4bca-badf-c6f98cdb6e46', launch_direct...nical_revision=1, event_count=1, last_event_id='evt-d0b546698f48b7205d7d1b9e035a2d8a5ab37012ea2f5ebb023dd785484a3fc9'))
+projection = ProjectionBoundary(canonical_revision=1, event_count=1, last_event_id='evt-d0b546698f48b7205d7d1b9e035a2d8a5ab37012ea2f5ebb023dd785484a3fc9')
+losses = ()
+
+    def verify_import(self, source, result, projection, losses) -> None:
+        from .harnesses.base import MissingHistory
+    
+        if isinstance(result, MissingHistory):
+            raise HistoryConflict(
+                "materialized native history is missing; import remains unresolved"
+            )
+        if result.projection != projection:
+            raise HistoryConflict("native readback has no verified canonical projection")
+        _links(result.events)
+        if not losses and tuple(_payload_digest(value) for value in result.events) != tuple(
+            _payload_digest(value) for value in self.writer.snapshot.events
+        ):
+>           raise HistoryConflict("native readback changed ordered portable contents")
+E           git_harness.history.HistoryConflict: native readback changed ordered portable contents
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2079: HistoryConflict
+_ ERROR at setup of test_empty_or_other_same_cwd_selector_is_unknown_without_creating_files _
+
+workspace = <tests.support.workspace.Workspace object at 0x1067e8690>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104f56650>
+
+    @pytest.fixture
+    def imported(workspace, monkeypatch):
+        source = HistoryHarness("alpha", workspace.root / "native")
+        source.create(
+            "A",
+            (
+                PortableEvent(
+                    "event-A",
+                    Provenance("alpha", "A", 0),
+                    EventKind.MESSAGE,
+                    MessageContent("prior 世界"),
+                    Role.USER,
+                    "2026-11-29T00:00:00Z",
+                ),
+            ),
+        )
+        target = Target(workspace.work / "exact.json", workspace.work)
+        register(target, NativeSession("alpha", "A", workspace.work), source, 2)
+        pi = managed.ManagedAdapter()
+        adapters = {"alpha": source, "pi": pi}
+        monkeypatch.setattr(native, "supported_platform", lambda: True)
+>       result = synchronize(
+            HistoryStore(target),
+            adapters,
+            workspace.environment,
+            SyncRequest(2, harness="pi", enable=True),
+        )
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_pi_import_selection.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2422: in synchronize
+    ).execute()
+      ^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2351: in execute
+    return self.materialize(target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2290: in materialize
+    self.verify_import(source, result, snapshot.boundary, written.losses)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <git_harness.history._Synchronization object at 0x1067e8f50>
+source = SourceIdentity(harness='pi', session_id='826d6f9c-73cf-4e38-bf6b-e5d3865fd2b4')
+result = ReadHistoryResult(session=NativeSession(harness='pi', session_id='826d6f9c-73cf-4e38-bf6b-e5d3865fd2b4', launch_direct...nical_revision=1, event_count=1, last_event_id='evt-d0b546698f48b7205d7d1b9e035a2d8a5ab37012ea2f5ebb023dd785484a3fc9'))
+projection = ProjectionBoundary(canonical_revision=1, event_count=1, last_event_id='evt-d0b546698f48b7205d7d1b9e035a2d8a5ab37012ea2f5ebb023dd785484a3fc9')
+losses = ()
+
+    def verify_import(self, source, result, projection, losses) -> None:
+        from .harnesses.base import MissingHistory
+    
+        if isinstance(result, MissingHistory):
+            raise HistoryConflict(
+                "materialized native history is missing; import remains unresolved"
+            )
+        if result.projection != projection:
+            raise HistoryConflict("native readback has no verified canonical projection")
+        _links(result.events)
+        if not losses and tuple(_payload_digest(value) for value in result.events) != tuple(
+            _payload_digest(value) for value in self.writer.snapshot.events
+        ):
+>           raise HistoryConflict("native readback changed ordered portable contents")
+E           git_harness.history.HistoryConflict: native readback changed ordered portable contents
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2079: HistoryConflict
+_ ERROR at setup of test_live_native_b_never_becomes_offline_from_ownerless_receipt _
+
+workspace = <tests.support.workspace.Workspace object at 0x1067e9d10>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106677bf0>
+
+    @pytest.fixture
+    def imported(workspace, monkeypatch):
+        source = HistoryHarness("alpha", workspace.root / "native")
+        source.create(
+            "A",
+            (
+                PortableEvent(
+                    "event-A",
+                    Provenance("alpha", "A", 0),
+                    EventKind.MESSAGE,
+                    MessageContent("prior 世界"),
+                    Role.USER,
+                    "2026-11-29T00:00:00Z",
+                ),
+            ),
+        )
+        target = Target(workspace.work / "exact.json", workspace.work)
+        register(target, NativeSession("alpha", "A", workspace.work), source, 2)
+        pi = managed.ManagedAdapter()
+        adapters = {"alpha": source, "pi": pi}
+        monkeypatch.setattr(native, "supported_platform", lambda: True)
+>       result = synchronize(
+            HistoryStore(target),
+            adapters,
+            workspace.environment,
+            SyncRequest(2, harness="pi", enable=True),
+        )
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_pi_import_selection.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2422: in synchronize
+    ).execute()
+      ^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2351: in execute
+    return self.materialize(target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2290: in materialize
+    self.verify_import(source, result, snapshot.boundary, written.losses)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <git_harness.history._Synchronization object at 0x1067ea490>
+source = SourceIdentity(harness='pi', session_id='8f3044b9-d048-4985-95a1-b5ea685cc3e3')
+result = ReadHistoryResult(session=NativeSession(harness='pi', session_id='8f3044b9-d048-4985-95a1-b5ea685cc3e3', launch_direct...nical_revision=1, event_count=1, last_event_id='evt-d0b546698f48b7205d7d1b9e035a2d8a5ab37012ea2f5ebb023dd785484a3fc9'))
+projection = ProjectionBoundary(canonical_revision=1, event_count=1, last_event_id='evt-d0b546698f48b7205d7d1b9e035a2d8a5ab37012ea2f5ebb023dd785484a3fc9')
+losses = ()
+
+    def verify_import(self, source, result, projection, losses) -> None:
+        from .harnesses.base import MissingHistory
+    
+        if isinstance(result, MissingHistory):
+            raise HistoryConflict(
+                "materialized native history is missing; import remains unresolved"
+            )
+        if result.projection != projection:
+            raise HistoryConflict("native readback has no verified canonical projection")
+        _links(result.events)
+        if not losses and tuple(_payload_digest(value) for value in result.events) != tuple(
+            _payload_digest(value) for value in self.writer.snapshot.events
+        ):
+>           raise HistoryConflict("native readback changed ordered portable contents")
+E           git_harness.history.HistoryConflict: native readback changed ordered portable contents
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2079: HistoryConflict
+_ ERROR at setup of test_live_retired_view_or_different_sid_backend_remains_unknown[False] _
+
+workspace = <tests.support.workspace.Workspace object at 0x1066e3230>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1051a0160>
+
+    @pytest.fixture
+    def imported(workspace, monkeypatch):
+        source = HistoryHarness("alpha", workspace.root / "native")
+        source.create(
+            "A",
+            (
+                PortableEvent(
+                    "event-A",
+                    Provenance("alpha", "A", 0),
+                    EventKind.MESSAGE,
+                    MessageContent("prior 世界"),
+                    Role.USER,
+                    "2026-11-29T00:00:00Z",
+                ),
+            ),
+        )
+        target = Target(workspace.work / "exact.json", workspace.work)
+        register(target, NativeSession("alpha", "A", workspace.work), source, 2)
+        pi = managed.ManagedAdapter()
+        adapters = {"alpha": source, "pi": pi}
+        monkeypatch.setattr(native, "supported_platform", lambda: True)
+>       result = synchronize(
+            HistoryStore(target),
+            adapters,
+            workspace.environment,
+            SyncRequest(2, harness="pi", enable=True),
+        )
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_pi_import_selection.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2422: in synchronize
+    ).execute()
+      ^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2351: in execute
+    return self.materialize(target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2290: in materialize
+    self.verify_import(source, result, snapshot.boundary, written.losses)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <git_harness.history._Synchronization object at 0x1066e29e0>
+source = SourceIdentity(harness='pi', session_id='d5745f4b-65f0-4904-9e34-ef91c7f9bde7')
+result = ReadHistoryResult(session=NativeSession(harness='pi', session_id='d5745f4b-65f0-4904-9e34-ef91c7f9bde7', launch_direct...nical_revision=1, event_count=1, last_event_id='evt-d0b546698f48b7205d7d1b9e035a2d8a5ab37012ea2f5ebb023dd785484a3fc9'))
+projection = ProjectionBoundary(canonical_revision=1, event_count=1, last_event_id='evt-d0b546698f48b7205d7d1b9e035a2d8a5ab37012ea2f5ebb023dd785484a3fc9')
+losses = ()
+
+    def verify_import(self, source, result, projection, losses) -> None:
+        from .harnesses.base import MissingHistory
+    
+        if isinstance(result, MissingHistory):
+            raise HistoryConflict(
+                "materialized native history is missing; import remains unresolved"
+            )
+        if result.projection != projection:
+            raise HistoryConflict("native readback has no verified canonical projection")
+        _links(result.events)
+        if not losses and tuple(_payload_digest(value) for value in result.events) != tuple(
+            _payload_digest(value) for value in self.writer.snapshot.events
+        ):
+>           raise HistoryConflict("native readback changed ordered portable contents")
+E           git_harness.history.HistoryConflict: native readback changed ordered portable contents
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2079: HistoryConflict
+_ ERROR at setup of test_live_retired_view_or_different_sid_backend_remains_unknown[True] _
+
+workspace = <tests.support.workspace.Workspace object at 0x1067ac050>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1066a2360>
+
+    @pytest.fixture
+    def imported(workspace, monkeypatch):
+        source = HistoryHarness("alpha", workspace.root / "native")
+        source.create(
+            "A",
+            (
+                PortableEvent(
+                    "event-A",
+                    Provenance("alpha", "A", 0),
+                    EventKind.MESSAGE,
+                    MessageContent("prior 世界"),
+                    Role.USER,
+                    "2026-11-29T00:00:00Z",
+                ),
+            ),
+        )
+        target = Target(workspace.work / "exact.json", workspace.work)
+        register(target, NativeSession("alpha", "A", workspace.work), source, 2)
+        pi = managed.ManagedAdapter()
+        adapters = {"alpha": source, "pi": pi}
+        monkeypatch.setattr(native, "supported_platform", lambda: True)
+>       result = synchronize(
+            HistoryStore(target),
+            adapters,
+            workspace.environment,
+            SyncRequest(2, harness="pi", enable=True),
+        )
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_pi_import_selection.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2422: in synchronize
+    ).execute()
+      ^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2351: in execute
+    return self.materialize(target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2290: in materialize
+    self.verify_import(source, result, snapshot.boundary, written.losses)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <git_harness.history._Synchronization object at 0x1067acb00>
+source = SourceIdentity(harness='pi', session_id='67172bad-83c5-4bba-875c-69e45f324ac6')
+result = ReadHistoryResult(session=NativeSession(harness='pi', session_id='67172bad-83c5-4bba-875c-69e45f324ac6', launch_direct...nical_revision=1, event_count=1, last_event_id='evt-d0b546698f48b7205d7d1b9e035a2d8a5ab37012ea2f5ebb023dd785484a3fc9'))
+projection = ProjectionBoundary(canonical_revision=1, event_count=1, last_event_id='evt-d0b546698f48b7205d7d1b9e035a2d8a5ab37012ea2f5ebb023dd785484a3fc9')
+losses = ()
+
+    def verify_import(self, source, result, projection, losses) -> None:
+        from .harnesses.base import MissingHistory
+    
+        if isinstance(result, MissingHistory):
+            raise HistoryConflict(
+                "materialized native history is missing; import remains unresolved"
+            )
+        if result.projection != projection:
+            raise HistoryConflict("native readback has no verified canonical projection")
+        _links(result.events)
+        if not losses and tuple(_payload_digest(value) for value in result.events) != tuple(
+            _payload_digest(value) for value in self.writer.snapshot.events
+        ):
+>           raise HistoryConflict("native readback changed ordered portable contents")
+E           git_harness.history.HistoryConflict: native readback changed ordered portable contents
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2079: HistoryConflict
+_ ERROR at setup of test_selected_known_backend_positive_death_can_establish_inactivity _
+
+workspace = <tests.support.workspace.Workspace object at 0x106676f90>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10685ca50>
+
+    @pytest.fixture
+    def imported(workspace, monkeypatch):
+        source = HistoryHarness("alpha", workspace.root / "native")
+        source.create(
+            "A",
+            (
+                PortableEvent(
+                    "event-A",
+                    Provenance("alpha", "A", 0),
+                    EventKind.MESSAGE,
+                    MessageContent("prior 世界"),
+                    Role.USER,
+                    "2026-11-29T00:00:00Z",
+                ),
+            ),
+        )
+        target = Target(workspace.work / "exact.json", workspace.work)
+        register(target, NativeSession("alpha", "A", workspace.work), source, 2)
+        pi = managed.ManagedAdapter()
+        adapters = {"alpha": source, "pi": pi}
+        monkeypatch.setattr(native, "supported_platform", lambda: True)
+>       result = synchronize(
+            HistoryStore(target),
+            adapters,
+            workspace.environment,
+            SyncRequest(2, harness="pi", enable=True),
+        )
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_pi_import_selection.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2422: in synchronize
+    ).execute()
+      ^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2351: in execute
+    return self.materialize(target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2290: in materialize
+    self.verify_import(source, result, snapshot.boundary, written.losses)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <git_harness.history._Synchronization object at 0x1068505f0>
+source = SourceIdentity(harness='pi', session_id='17c15a47-0e07-4b1e-9a9a-71374c675065')
+result = ReadHistoryResult(session=NativeSession(harness='pi', session_id='17c15a47-0e07-4b1e-9a9a-71374c675065', launch_direct...nical_revision=1, event_count=1, last_event_id='evt-d0b546698f48b7205d7d1b9e035a2d8a5ab37012ea2f5ebb023dd785484a3fc9'))
+projection = ProjectionBoundary(canonical_revision=1, event_count=1, last_event_id='evt-d0b546698f48b7205d7d1b9e035a2d8a5ab37012ea2f5ebb023dd785484a3fc9')
+losses = ()
+
+    def verify_import(self, source, result, projection, losses) -> None:
+        from .harnesses.base import MissingHistory
+    
+        if isinstance(result, MissingHistory):
+            raise HistoryConflict(
+                "materialized native history is missing; import remains unresolved"
+            )
+        if result.projection != projection:
+            raise HistoryConflict("native readback has no verified canonical projection")
+        _links(result.events)
+        if not losses and tuple(_payload_digest(value) for value in result.events) != tuple(
+            _payload_digest(value) for value in self.writer.snapshot.events
+        ):
+>           raise HistoryConflict("native readback changed ordered portable contents")
+E           git_harness.history.HistoryConflict: native readback changed ordered portable contents
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2079: HistoryConflict
+_ ERROR at setup of test_ownerless_import_without_origin_or_with_altered_receipt_stays_unknown _
+
+workspace = <tests.support.workspace.Workspace object at 0x1066a3680>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10685cf50>
+
+    @pytest.fixture
+    def imported(workspace, monkeypatch):
+        source = HistoryHarness("alpha", workspace.root / "native")
+        source.create(
+            "A",
+            (
+                PortableEvent(
+                    "event-A",
+                    Provenance("alpha", "A", 0),
+                    EventKind.MESSAGE,
+                    MessageContent("prior 世界"),
+                    Role.USER,
+                    "2026-11-29T00:00:00Z",
+                ),
+            ),
+        )
+        target = Target(workspace.work / "exact.json", workspace.work)
+        register(target, NativeSession("alpha", "A", workspace.work), source, 2)
+        pi = managed.ManagedAdapter()
+        adapters = {"alpha": source, "pi": pi}
+        monkeypatch.setattr(native, "supported_platform", lambda: True)
+>       result = synchronize(
+            HistoryStore(target),
+            adapters,
+            workspace.environment,
+            SyncRequest(2, harness="pi", enable=True),
+        )
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_pi_import_selection.py:52: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2422: in synchronize
+    ).execute()
+      ^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2351: in execute
+    return self.materialize(target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2290: in materialize
+    self.verify_import(source, result, snapshot.boundary, written.losses)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <git_harness.history._Synchronization object at 0x1066a3df0>
+source = SourceIdentity(harness='pi', session_id='6e8b41ac-97e3-48a6-93ef-40d3bdce75d9')
+result = ReadHistoryResult(session=NativeSession(harness='pi', session_id='6e8b41ac-97e3-48a6-93ef-40d3bdce75d9', launch_direct...nical_revision=1, event_count=1, last_event_id='evt-d0b546698f48b7205d7d1b9e035a2d8a5ab37012ea2f5ebb023dd785484a3fc9'))
+projection = ProjectionBoundary(canonical_revision=1, event_count=1, last_event_id='evt-d0b546698f48b7205d7d1b9e035a2d8a5ab37012ea2f5ebb023dd785484a3fc9')
+losses = ()
+
+    def verify_import(self, source, result, projection, losses) -> None:
+        from .harnesses.base import MissingHistory
+    
+        if isinstance(result, MissingHistory):
+            raise HistoryConflict(
+                "materialized native history is missing; import remains unresolved"
+            )
+        if result.projection != projection:
+            raise HistoryConflict("native readback has no verified canonical projection")
+        _links(result.events)
+        if not losses and tuple(_payload_digest(value) for value in result.events) != tuple(
+            _payload_digest(value) for value in self.writer.snapshot.events
+        ):
+>           raise HistoryConflict("native readback changed ordered portable contents")
+E           git_harness.history.HistoryConflict: native readback changed ordered portable contents
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2079: HistoryConflict
+=========================== short test summary info ============================
+ERROR tests/integration/test_pi_import_selection.py::test_real_common_import_promotes_and_reuses_exact_candidate
+ERROR tests/integration/test_pi_import_selection.py::test_empty_or_other_same_cwd_selector_is_unknown_without_creating_files
+ERROR tests/integration/test_pi_import_selection.py::test_live_native_b_never_becomes_offline_from_ownerless_receipt
+ERROR tests/integration/test_pi_import_selection.py::test_live_retired_view_or_different_sid_backend_remains_unknown[False]
+ERROR tests/integration/test_pi_import_selection.py::test_live_retired_view_or_different_sid_backend_remains_unknown[True]
+ERROR tests/integration/test_pi_import_selection.py::test_selected_known_backend_positive_death_can_establish_inactivity
+ERROR tests/integration/test_pi_import_selection.py::test_ownerless_import_without_origin_or_with_altered_receipt_stays_unknown
+7 errors in 0.34s

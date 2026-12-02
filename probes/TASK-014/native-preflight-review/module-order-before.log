@@ -1,0 +1,46 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______ test_verified_synthetic_parent_returns_exact_birth_and_environment ______
+
+parent = ({'client_version': '0.80.6', 'pid': 123456, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory':...n7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2400/test_verified_synthetic_parent0/synthetic-package/dist/cli.js'))
+workspace = <tests.support.workspace.Workspace object at 0x105c463c0>
+
+    def test_verified_synthetic_parent_returns_exact_birth_and_environment(parent, workspace):
+        context, extension, _, _, _ = parent
+>       identity, environment = native.verify(context, str(extension))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/private/tmp/git-harness-review-TASK-014-module-order/works/tests/unit/test_pi_native.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/private/tmp/git-harness-review-TASK-014-module-order/works/src/git_harness/harnesses/pi/native.py:158: in verify
+    client_files(executable, entry)
+/private/tmp/git-harness-review-TASK-014-module-order/works/src/git_harness/harnesses/pi/native.py:101: in client_files
+    package(entry)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+entry = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2400/test_verified_synthetic_parent0/synthetic-package/dist/cli.js')
+
+    def package(entry):
+        if entry.name != "cli.js" or entry.parent.name != "dist":
+            raise ValueError("Pi native entry is unverified")
+        root = entry.parent.parent
+        metadata = json.loads(raw_file(root / "package.json", 65536))
+        if (
+            not isinstance(metadata, dict)
+            or metadata.get("name") != "@earendil-works/pi-coding-agent"
+            or metadata.get("version") != VERSION
+        ):
+            raise ValueError("Pi native package differs")
+        records = [
+            (str(path.relative_to(root)), hashlib.sha256(raw_file(path, 4 * 1024 * 1024)).hexdigest())
+            for path in sorted((root / "dist").rglob("*.js"))
+        ]
+        digest = hashlib.sha256(json.dumps(records, separators=(",", ":")).encode()).hexdigest()
+        if len(records) != 165 or digest != MODULES_SHA256:
+>           raise ValueError("Pi native modules differ from the verified build")
+E           ValueError: Pi native modules differ from the verified build
+
+/private/tmp/git-harness-review-TASK-014-module-order/works/src/git_harness/harnesses/pi/native.py:66: ValueError
+=========================== short test summary info ============================
+FAILED tests/unit/test_pi_native.py::test_verified_synthetic_parent_returns_exact_birth_and_environment
+1 failed in 0.13s

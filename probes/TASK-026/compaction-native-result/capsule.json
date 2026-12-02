@@ -1,0 +1,12 @@
+{
+  "acceptance": false,
+  "observation": "one_imported_public_compaction_summary",
+  "audit_status": "passed",
+  "exit": 1,
+  "controller_exit": 1,
+  "trace_bytes": 156665,
+  "trace_complete": true,
+  "native_send_attempted": false,
+  "completed_send_turn": false,
+  "imported_compaction_continuation_verified": false
+}

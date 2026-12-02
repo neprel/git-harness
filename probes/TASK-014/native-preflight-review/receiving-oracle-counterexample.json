@@ -1,0 +1,12 @@
+{
+  "existing_receiving_oracle_accepts": true,
+  "counterexample": "one user message with required strings reversed, no ordered prior user/assistant messages",
+  "required_strings": [
+    "TASK014_INSTALLED_SEED \u4e16\u754c",
+    "/gh-literal TASK014_INSTALLED_FOLLOWUP",
+    "TASK014_INSTALLED_REPLY_1",
+    "TASK014_INSTALLED_REPLY_2",
+    "TASK014_RESTORED_NEW_TURN"
+  ],
+  "native_invocations": 0
+}

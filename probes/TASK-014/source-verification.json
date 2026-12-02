@@ -1,0 +1,1515 @@
+{
+  "package": "@earendil-works/pi-coding-agent",
+  "version": "0.80.6",
+  "lock_sha256": "abd97ba795f2589962f851fe2ae8071870b264fd51390c98e4f03113162aa0db",
+  "metadata_url": "https://registry.npmjs.org/@earendil-works%2fpi-coding-agent/0.80.6",
+  "dist": {
+    "shasum": "8892736a2c7d01b5b95ac3dbc1752a5dbd517ba1",
+    "tarball": "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-0.80.6.tgz",
+    "fileCount": 821,
+    "integrity": "sha512-vcfD6tOk402isLl3Cm/qbn2O10TvgroMp1+/fEGM24ZdvETFCdOYv5VZ7m59EI5fPsjfSJh+CpQ5bhBrhfOg7g==",
+    "signatures": [
+      {
+        "sig": "MEUCIDPKk00keEM7dSBoE/wjGsQVFmzgeJx8n0pEPvn80zJPAiEA6gdxXCPCVE0VJCwdb2XPC7EyhxClp9ngZd8Wj1FIbIU=",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      }
+    ],
+    "attestations": {
+      "url": "https://registry.npmjs.org/-/npm/v1/attestations/@earendil-works%2fpi-coding-agent@0.80.6",
+      "provenance": {
+        "predicateType": "https://slsa.dev/provenance/v1"
+      }
+    },
+    "unpackedSize": 12498235
+  },
+  "archive_bytes": 4868728,
+  "archive_sha256": "2a77634640b2d86d90d24087bb67559ecf2366e0fb52a42c55eed416147da411",
+  "repository": {
+    "url": "git+https://github.com/earendil-works/pi.git",
+    "type": "git",
+    "directory": "packages/coding-agent"
+  },
+  "gitHead": "2b3fda9921b5590f285165287bd442a25817f17b",
+  "bin": {
+    "pi": "dist/cli.js"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "source_files": [
+    {
+      "path": "npm-source/dist/core/agent-session-runtime.js",
+      "sha256": "c00dc388caeb7f3c3ed1501a9387ad7f2a2013b3fe51253019cf62a945440ce7"
+    },
+    {
+      "path": "npm-source/dist/core/agent-session-services.js",
+      "sha256": "11ffd0adf749d272c59b5e1bd1f30d4cd78a6b6885e1421655033e8e3f82b837"
+    },
+    {
+      "path": "npm-source/dist/core/agent-session.js",
+      "sha256": "b2b3b0e2b95ff88290232da4117920a6fd0cceb06bb5d66bb8f120fc934644e7"
+    },
+    {
+      "path": "npm-source/dist/core/export-html/ansi-to-html.js",
+      "sha256": "44e5fd3585104e5e8cc0c7bea91a10efa7cb7e3b5bc5e2fb9090d5be4419df14"
+    },
+    {
+      "path": "npm-source/dist/utils/ansi.js",
+      "sha256": "20e9caeb257d1b2bb362adc9caf1bf5c22cccdbcecb43793faece6daff15f19b"
+    },
+    {
+      "path": "npm-source/dist/cli/args.js",
+      "sha256": "b501ac6a0385b3e85106eb3a9bd0b6fca9a24bd8d6eeef3b216830366c2f7752"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/armin.js",
+      "sha256": "f60686fb650195ebb1bd8edeb5327ca8f31c3bec30a64c1b27eae5f9371f9730"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/assistant-message.js",
+      "sha256": "ba48f75948a64a1acd8c03900bcd7655e3f08d462d1425ec6526efff88abc9ff"
+    },
+    {
+      "path": "npm-source/dist/core/auth-guidance.js",
+      "sha256": "990e8295236ab4c87763b8e47e0ffa20c2958fd1827d17caf5ddf36d601e5fb4"
+    },
+    {
+      "path": "npm-source/dist/core/auth-storage.js",
+      "sha256": "b70664981ed0e7eb96cb2c5ef4096f3115dd89efd5d06d7de8d448dc1762f85f"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/bash-execution.js",
+      "sha256": "605b02b0108c767aa2ee2125cc97eb33806fe421b2dc53c8a7d5b231f4a6f558"
+    },
+    {
+      "path": "npm-source/dist/core/bash-executor.js",
+      "sha256": "22c0547e394ee84eb2f36632bf3f0246f867184e3bf49c68371c7cb709e4fd0b"
+    },
+    {
+      "path": "npm-source/dist/core/tools/bash.js",
+      "sha256": "69453b699b379293312155908f6bbecb0454ee6260d5c34438920b133221f5f7"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/bordered-loader.js",
+      "sha256": "2f85321883ecdbfded929b565542393c13b26361f0d02a6e239ea63f211222d8"
+    },
+    {
+      "path": "npm-source/dist/core/compaction/branch-summarization.js",
+      "sha256": "fcce6875e51529161abfed6c0a274cfa7be47869f00c96f01b5354d8ced079fa"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/branch-summary-message.js",
+      "sha256": "576f42710629ea894814a4f6252565611e796a94f858e33c4080bdfb640b2553"
+    },
+    {
+      "path": "npm-source/dist/core/cache-stats.js",
+      "sha256": "636b1781ee0d409886ed48de4ae6a1321b8a96ddd01338f33bf2606f9d24fbe3"
+    },
+    {
+      "path": "npm-source/dist/utils/changelog.js",
+      "sha256": "0212307224fdf3a29a34f6cc25d911c90b231d66611335cee2123ab4627f5531"
+    },
+    {
+      "path": "npm-source/dist/utils/child-process.js",
+      "sha256": "cfc7b3361e42b61ee75aecc2b436ff7462f7e4431b4b646da7166f3c5706c9b8"
+    },
+    {
+      "path": "npm-source/dist/bun/cli.js",
+      "sha256": "4ddaab7cb5f8f7c120bc56e8749ab59bd7ec4028fc2d55673522f8bd19029495"
+    },
+    {
+      "path": "npm-source/dist/cli.js",
+      "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca"
+    },
+    {
+      "path": "npm-source/dist/utils/clipboard-image.js",
+      "sha256": "e7fe23cc2c509a16734610d6c84916d1643a6ac35fa718da43d5d4ee442e1356"
+    },
+    {
+      "path": "npm-source/dist/utils/clipboard-native.js",
+      "sha256": "176d0e456b5702c3b5a609de20d6a0349141a29f73095a17131e4718ce813d22"
+    },
+    {
+      "path": "npm-source/dist/utils/clipboard.js",
+      "sha256": "9eb3e5185de42bd559b5ce12a4e143525a8dc5d153551c33b4f542a6adab60df"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/compaction-summary-message.js",
+      "sha256": "87d366e0c6864cb969e9059ff437ebc7d103b0ab5b3f6ce8b9ec7249e99fd19a"
+    },
+    {
+      "path": "npm-source/dist/core/compaction/compaction.js",
+      "sha256": "53f376e81246e039670761d6d67489e9c3b87e3cd1bfe858863aaae33cae2fe5"
+    },
+    {
+      "path": "npm-source/dist/cli/config-selector.js",
+      "sha256": "f3474e97cfdec49439a69322c92b805e304deaa68069fd0b0c165965d9077049"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/config-selector.js",
+      "sha256": "c3ebf804e41b4c8f654774e1c73596f85dae66d3f4a7007384928a6a085cc90b"
+    },
+    {
+      "path": "npm-source/dist/config.js",
+      "sha256": "854d174c86e69804e700627cfe21a121297a7f72cd0980150bc7a40e7e15843f"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/countdown-timer.js",
+      "sha256": "d488a8ab9f258038e8d6b1dd221067aafa741660b65967f0195caadb31f9e8c6"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/custom-editor.js",
+      "sha256": "a3e9ee6905ed41203d27c7da7078ad7276467196adce8c59bda072859cc5a7be"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/custom-entry.js",
+      "sha256": "b7fa09b49d1ac9e12f6d86fd030f91e221fbd05cd749188644aa5d04495eb38b"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/custom-message.js",
+      "sha256": "2132c66947ffcb9ce938f4fdaaca750a0790976c06bd04a25cdad932129ab8d3"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/daxnuts.js",
+      "sha256": "8761c871c7dc904f8817f2c08f126508b9a62bdf2b6cca9303aff828f80d8198"
+    },
+    {
+      "path": "npm-source/dist/core/defaults.js",
+      "sha256": "a41e2b14bdfea7a8e167e9d313686bbc81e2b599859285fb978bac4102aa4d48"
+    },
+    {
+      "path": "npm-source/dist/utils/deprecation.js",
+      "sha256": "087600cca685dc01660ac8254e503f137f69baf5941c5b2376f2b24b5f3e16d4"
+    },
+    {
+      "path": "npm-source/dist/core/diagnostics.js",
+      "sha256": "b84fc4bac1fa2a4554cbc33b8b20f56908a2de8c302e63178c2981bfd185dc08"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/diff.js",
+      "sha256": "4d4d8accd933bda88cbbd34440ddfdc1160d8eaebdd42a8033cafba8cadf27a9"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/dynamic-border.js",
+      "sha256": "bf7d221ef1c6f2334a6a6b247a1554ebad018931417c651065689802ab7fd2e9"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/earendil-announcement.js",
+      "sha256": "4cad6d3b911979f13e6cf8cee0e495726f0e947b988c18554b8d263e02ca5eef"
+    },
+    {
+      "path": "npm-source/dist/core/tools/edit-diff.js",
+      "sha256": "e5be0b9f44195c329aa9e374122d1e19c931ceeee4c9c8df91518f06410cfaa8"
+    },
+    {
+      "path": "npm-source/dist/core/tools/edit.js",
+      "sha256": "d56ecd6da6d28dc25a332a32bfc6222f33c36513357a20faf890239b8e9d95ea"
+    },
+    {
+      "path": "npm-source/dist/core/event-bus.js",
+      "sha256": "f96a9a13071b2832955608387bf2482bcaf5310ce667f32f85a0d5bca44f08e3"
+    },
+    {
+      "path": "npm-source/dist/core/exec.js",
+      "sha256": "6aed92abe5273445a9bddcd92d4178264d0a23890b54b175a0efc73b20cdf53f"
+    },
+    {
+      "path": "npm-source/dist/utils/exif-orientation.js",
+      "sha256": "5e7a34be16830e728bb6194950a53109d1e4f6df54864a9650063892fab78f19"
+    },
+    {
+      "path": "npm-source/dist/core/experimental.js",
+      "sha256": "5f7bbd84272cd80462e57381d730b014691fe2a4edd6d885826defd23769de87"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/extension-editor.js",
+      "sha256": "248afc36a51b7ed4cbd7fd17ce8f2a565576717ce6e96fff063063e151bfd06d"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/extension-input.js",
+      "sha256": "3bf770d6d27d1bee0ec8fbce3afdc458a4302233bcf10c3a43ad2e1fdad9413c"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/extension-selector.js",
+      "sha256": "d70650e529b23deb1f2113115c69c47a86eb3be50b2bf402b238ada485e31b6f"
+    },
+    {
+      "path": "npm-source/dist/core/tools/file-mutation-queue.js",
+      "sha256": "cd300f1ecae2b8d45a7c69011221f4f2e4e289865bf879df537c859889f26e5b"
+    },
+    {
+      "path": "npm-source/dist/cli/file-processor.js",
+      "sha256": "42c1fc2b2dcab56887abf1867e59803acc8cac34bb227573119a5f832fb241f0"
+    },
+    {
+      "path": "npm-source/dist/core/tools/find.js",
+      "sha256": "15d9f18e6becca4c5257aebf58927169979e918ba9bc0e835f86649a658c1f1d"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/first-time-setup.js",
+      "sha256": "e1e7bb3af8f64b84b0594611fe00d4750a76f9d3c1f1b034696037bca0d6bc57"
+    },
+    {
+      "path": "npm-source/dist/core/footer-data-provider.js",
+      "sha256": "6b6e4a522f0d21907220e68bfc823d188b79a2a29991be2fc24f5bbd57c93dac"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/footer.js",
+      "sha256": "5e0f5790a8fc1450c21281c3592504c4fd46970993901367eb6ba251ebcba8c6"
+    },
+    {
+      "path": "npm-source/dist/utils/frontmatter.js",
+      "sha256": "a2525b01b5c66c4c167805097913446f7bb43defeafa192c2aad44b24832262b"
+    },
+    {
+      "path": "npm-source/dist/utils/fs-watch.js",
+      "sha256": "63dd709b28ea300f7200d236154f21ccc31a174a6052ca46a9be8064e2bd44e3"
+    },
+    {
+      "path": "npm-source/dist/utils/git.js",
+      "sha256": "ff37bd23b2a2b39478e8f6959812ccc9c9b36ed87782894475b96945fb7bf35b"
+    },
+    {
+      "path": "npm-source/dist/core/tools/grep.js",
+      "sha256": "0c1ef978903b9138fd6eef1d227790aafc1a6ed70b728dea5b29d2a057536c54"
+    },
+    {
+      "path": "npm-source/dist/core/export-html/vendor/highlight.min.js",
+      "sha256": "837a6fa5b0c736b52bbde2b2b6190f305da3fc9ed41681db5321507057b5c846"
+    },
+    {
+      "path": "npm-source/dist/utils/html.js",
+      "sha256": "c66d54969546b4e1d67ecf074a2fbd6ef89c7c3b9bb81c8037e5785694ae844f"
+    },
+    {
+      "path": "npm-source/dist/core/http-dispatcher.js",
+      "sha256": "a4dafd2ea75625be11021365c9bb60f15ec9e133e20ad4a31cef5a3cfeec2dce"
+    },
+    {
+      "path": "npm-source/dist/utils/image-convert.js",
+      "sha256": "4b4735b104eb7d86b1b64daa4f25aceef98a79f35ae098925fecd6f311a7d5f7"
+    },
+    {
+      "path": "npm-source/dist/utils/image-process.js",
+      "sha256": "275b252679b76476d7f83042a9771c77d46321b9d7a3e20e1f8365b2eff2254e"
+    },
+    {
+      "path": "npm-source/dist/utils/image-resize-core.js",
+      "sha256": "5f6f1464c21e196a5742b943a403aa843fb319c9d2ff024ca04bb809a18de261"
+    },
+    {
+      "path": "npm-source/dist/utils/image-resize-worker.js",
+      "sha256": "ac1b75de5262383e7fd2aa75e7fd427c2a98f27feba03006b6fbd8c32a5890a9"
+    },
+    {
+      "path": "npm-source/dist/utils/image-resize.js",
+      "sha256": "87a8f1d940612932991b122b66b47cef13a981744b837f738d00c7ccf46aa20b"
+    },
+    {
+      "path": "npm-source/dist/core/compaction/index.js",
+      "sha256": "2ab40284c2650bf3c3f195442be00497f0ee3cb726ac47c29bfa4b3ae209697e"
+    },
+    {
+      "path": "npm-source/dist/core/export-html/index.js",
+      "sha256": "0d5984ea8d607e48df6256014f5410a8446eff7dbf0baed8bfe621103490e98e"
+    },
+    {
+      "path": "npm-source/dist/core/extensions/index.js",
+      "sha256": "70b63fd995c9673e34ec0430ffe956ecaf246af8393e23b038d551008a23adad"
+    },
+    {
+      "path": "npm-source/dist/core/index.js",
+      "sha256": "4540f33f90b5f15f28ce4d7fb02c00d888fac192b04dc7ca6cff0313d6a058d0"
+    },
+    {
+      "path": "npm-source/dist/core/tools/index.js",
+      "sha256": "dfaf1bd64b1ad800adde93324094ad6c4c9aa6da720a407263dc6f408146c7b9"
+    },
+    {
+      "path": "npm-source/dist/index.js",
+      "sha256": "65646e02362fafec8fcf462ddd3e9e75e7ea1f690ab65eb26b00cf6dfa3a0394"
+    },
+    {
+      "path": "npm-source/dist/modes/index.js",
+      "sha256": "42bd65ff8aee4f60dfcfcfb9db66772219281585cdbef845df747c8846618a87"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/index.js",
+      "sha256": "25db3006a3d06031b4f7e3b7b715106572c84977c448bfe1ac6a179de72fec61"
+    },
+    {
+      "path": "npm-source/dist/cli/initial-message.js",
+      "sha256": "d15e1b6ff88ebf85944cce50f4eab219a36f3539e42a0ded19b8f5ff5308b29d"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/interactive-mode.js",
+      "sha256": "504a28e1bdb281342cf4e801215aa21f9b1b2669eb79322f3fbc2049016a795c"
+    },
+    {
+      "path": "npm-source/dist/utils/json.js",
+      "sha256": "af872ad0c998359d86a61b0b60079f39c2bb8aac94bfcc9e084db42c5b889782"
+    },
+    {
+      "path": "npm-source/dist/modes/rpc/jsonl.js",
+      "sha256": "049a9f8ca4242c79f1911ed977949e8d8906b4561f424c2729687f426fabaacf"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/keybinding-hints.js",
+      "sha256": "8f9fa24a06f2cb234d5a91967129c2a415b17a2c42229afe6f24b1b75ba7dd56"
+    },
+    {
+      "path": "npm-source/dist/core/keybindings.js",
+      "sha256": "64e6d70d39ed5e48f9f990785a28e3adc2a5df0c545af7cbc755a6f4556cc7ea"
+    },
+    {
+      "path": "npm-source/dist/cli/list-models.js",
+      "sha256": "6642a73308a5e23b62bf25337ef0b703ad36dee2959056072e938a7d488900d3"
+    },
+    {
+      "path": "npm-source/dist/core/extensions/loader.js",
+      "sha256": "bb95ec26b8dcdce086a82c96525f9fb47aecdea0ebeb79779e2cce39cf5f4244"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/login-dialog.js",
+      "sha256": "c61a00c65b889a3115461d953aba0e5d0a618a11b00552136d80d7674da58524"
+    },
+    {
+      "path": "npm-source/dist/core/tools/ls.js",
+      "sha256": "8027a751105363eab47faef4f1102026b6c71bcf33d08bf0ec235b506eac1b22"
+    },
+    {
+      "path": "npm-source/dist/main.js",
+      "sha256": "29ac87b5944bb986cc356937aa9111178bb8732883e9f049676d01e90b107309"
+    },
+    {
+      "path": "npm-source/dist/core/export-html/vendor/marked.min.js",
+      "sha256": "d5487edc7258b404bfa74c393d74a6393155f02517bd5e7e77cd64f8187f39a0"
+    },
+    {
+      "path": "npm-source/dist/core/messages.js",
+      "sha256": "a4e4865e343bf87f8078f75ff179a2a77cd7c2700cf8473476bd4dc5ed36adb6"
+    },
+    {
+      "path": "npm-source/dist/migrations.js",
+      "sha256": "4d9f04e1c49691b5c90b8665f5653b895b2df260df793bbc0f08bdb3776d0923"
+    },
+    {
+      "path": "npm-source/dist/utils/mime.js",
+      "sha256": "e865d8bb69bc7462da3769a9add3f417f6f55ee3f8803cca4603123f8fbed438"
+    },
+    {
+      "path": "npm-source/dist/core/model-registry.js",
+      "sha256": "50cff8b758f12ea3a89b13382c1ab20ba1573a926c76fd44beb2672484863098"
+    },
+    {
+      "path": "npm-source/dist/core/model-resolver.js",
+      "sha256": "a831731a8642e145701e53dce070a0d55450e88fb4957abe7a115c0f44530a5c"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/model-search.js",
+      "sha256": "5fbe3c08cc30c21fe38bfb3a86bb790b020b8c4a2fec8e14e57419560f790a92"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/model-selector.js",
+      "sha256": "804190a3948c7b9873ba74bd440ebe88ef333936aefab8cf1eddea0a483054f3"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/oauth-selector.js",
+      "sha256": "b57fc7e11164903b843512ca281a043ef291ce9b9aae4fb882e184a965af3439"
+    },
+    {
+      "path": "npm-source/dist/utils/open-browser.js",
+      "sha256": "1268b4e07acbeff18bc8f7e4b39dbf19acd5be4f67f061fd5c17cac29646dfc2"
+    },
+    {
+      "path": "npm-source/dist/core/tools/output-accumulator.js",
+      "sha256": "4fe5f89ce61446ec50da5ea26e9f66e34ed7d628df8563eda403b804a67af50a"
+    },
+    {
+      "path": "npm-source/dist/core/output-guard.js",
+      "sha256": "e860db94650c57e07582c300983671737bf9e796682193b498f75e3dd72e9024"
+    },
+    {
+      "path": "npm-source/dist/package-manager-cli.js",
+      "sha256": "f1b50064c1fd3c4378a0c7af120bf0fe3f838a44a1626265d773e48e445aa51c"
+    },
+    {
+      "path": "npm-source/dist/core/package-manager.js",
+      "sha256": "bb8dd9f3b6f69564481c6586a679b51bf5f65e7a2b6fdd2487fa627bcd6e1033"
+    },
+    {
+      "path": "npm-source/dist/core/tools/path-utils.js",
+      "sha256": "76acb2622a7f4f54c871a553501340829580f0f9caad627e7dafb8aee8b449af"
+    },
+    {
+      "path": "npm-source/dist/utils/paths.js",
+      "sha256": "2f2d95bfa91a9bc4f85ca950c84671614ff357760ba07aebc67ee727ed80b20a"
+    },
+    {
+      "path": "npm-source/dist/utils/photon.js",
+      "sha256": "37ec7989cc2a54a8498099c6b20c10c29c5455129b92222f492472c42e612406"
+    },
+    {
+      "path": "npm-source/dist/utils/pi-user-agent.js",
+      "sha256": "61e5861787d32aaae6d09e5ba108d4563eb17ea6ddc8743ed4778823b911b96b"
+    },
+    {
+      "path": "npm-source/dist/modes/print-mode.js",
+      "sha256": "17713612098c116f02aaa83fe171d2e9f16579ab8217cd0b1e75cdd340254399"
+    },
+    {
+      "path": "npm-source/dist/cli/project-trust.js",
+      "sha256": "a71e512d81e49cb6f8e20b78677dce4b4ca19ee2c4b4c6f14a00411fb52bd3cc"
+    },
+    {
+      "path": "npm-source/dist/core/project-trust.js",
+      "sha256": "027ccd48da4276796c6cacdee6b48064b4f8024cd8218bb7607b06e4c8571da2"
+    },
+    {
+      "path": "npm-source/dist/core/prompt-templates.js",
+      "sha256": "fe328749d5c5bf47ec86dfc74c6a73a023ee569a117249c20c3ac73e8f279cab"
+    },
+    {
+      "path": "npm-source/dist/core/provider-attribution.js",
+      "sha256": "da98e466cbaacad5d2ccdf6d37b650580e81691f2ebe7f3ca3fb04c62fc83a73"
+    },
+    {
+      "path": "npm-source/dist/core/provider-display-names.js",
+      "sha256": "a12e14cccdf80e9d9b016320460586b3e5d6eb49ea38a99be994307483bfe871"
+    },
+    {
+      "path": "npm-source/dist/core/tools/read.js",
+      "sha256": "e865ccb4d2498ffcaefff1bd88325b3f94ddca621e0041b5bb2e0e64d1e0b990"
+    },
+    {
+      "path": "npm-source/dist/bun/register-bedrock.js",
+      "sha256": "86b0c15e1ad835ae3f5a3850fb73966fc41f6825dde2565031f86a3470e181e0"
+    },
+    {
+      "path": "npm-source/dist/core/tools/render-utils.js",
+      "sha256": "7f5cc3236c321dfe27fb3911a022ef0a9f96e8f3ae048bb0461d78026848be03"
+    },
+    {
+      "path": "npm-source/dist/core/resolve-config-value.js",
+      "sha256": "01fdb1673990635bb419c7418eefa298b6a1c6fbb3c6193d3b05a4902e51992d"
+    },
+    {
+      "path": "npm-source/dist/core/resource-loader.js",
+      "sha256": "917502a12c64c7e06a23bdc4207da73295eb48ee0e6a6ccb19c39d8765c99afb"
+    },
+    {
+      "path": "npm-source/dist/bun/restore-sandbox-env.js",
+      "sha256": "4da13c33a00990deb64dc840eb52dacbf551ff11bf6f0f0392b04ffd602be239"
+    },
+    {
+      "path": "npm-source/dist/modes/rpc/rpc-client.js",
+      "sha256": "54929edcc9d7c983486c35a246b2beb937a96137767fe0aae6d1841ca5d9ff7d"
+    },
+    {
+      "path": "npm-source/dist/rpc-entry.js",
+      "sha256": "7c3b46714f2d357f8b0d5403164663b60c13e62ef14dfc360ee757bdc16e02a0"
+    },
+    {
+      "path": "npm-source/dist/modes/rpc/rpc-mode.js",
+      "sha256": "f6c6b0d7ac9f5c0fd3303a28f0c5157936f40596f576ae0422446b8b3ee5633e"
+    },
+    {
+      "path": "npm-source/dist/modes/rpc/rpc-types.js",
+      "sha256": "bda239004694b7a087b3d9984e417d1cb4decf0da4483f1604881385240ff374"
+    },
+    {
+      "path": "npm-source/dist/core/extensions/runner.js",
+      "sha256": "36230dbe8573971adca62168428add6eb5d081da01db433887835b0434930485"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/scoped-models-selector.js",
+      "sha256": "436b0b2412dd9642618878c5e82ba45a786270e6fc1830286fab9538e1f68120"
+    },
+    {
+      "path": "npm-source/dist/core/sdk.js",
+      "sha256": "b6cf9f6d29161eee37534f470028adb183fb11e63f25180a70f245f9c72bb07c"
+    },
+    {
+      "path": "npm-source/dist/core/session-cwd.js",
+      "sha256": "d7d23660fffd1e6f22a12f0dbefa9fb1f5bfde7c1131b6176ec27ba57b6cfd16"
+    },
+    {
+      "path": "npm-source/dist/core/session-manager.js",
+      "sha256": "879e80cc6e2371e4b06887e6fb041c323ba4e86f7687bfdac6474c9f61486112"
+    },
+    {
+      "path": "npm-source/dist/cli/session-picker.js",
+      "sha256": "b5b3cc89815cc11f4519af27b9abb5a972a110fcfa08096f70dc0623e763cd44"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/session-selector-search.js",
+      "sha256": "a0a0304be2dff6e4f0e3296635b529d3b0cd3005212277259883755f49d5277a"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/session-selector.js",
+      "sha256": "d2effa5dc1c1dede7baf4080ac6b50bf1808932a4667288aa3255c485e1e8129"
+    },
+    {
+      "path": "npm-source/dist/core/settings-manager.js",
+      "sha256": "068bbf86604a2770071cb096da28b4c3ec35c57944163d2d5153942bdad4df7d"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/settings-selector.js",
+      "sha256": "871b48eb8863377b3f349c62666b2a4ce59e85edfa32e858831c806af275bae7"
+    },
+    {
+      "path": "npm-source/dist/utils/shell.js",
+      "sha256": "c418c465d20567b64c5695b8c4401213e20afd0d5767c9d93f630c421b888c9d"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/show-images-selector.js",
+      "sha256": "7d6649c2d890748a9d1a2d9d17f09874525aaf7adefec97a36c11bbd063b9ecd"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/skill-invocation-message.js",
+      "sha256": "0359e635205e39e88ecd5803694c7224dce9cf455751817d98811b91ca9f5145"
+    },
+    {
+      "path": "npm-source/dist/core/skills.js",
+      "sha256": "dce4478a3f0d7aaf02fc90fa5013ca671f4fe44c9be3e1753fa64fbf9ab7afcc"
+    },
+    {
+      "path": "npm-source/dist/core/slash-commands.js",
+      "sha256": "9c0ec9e616b5577d80ef98632c40ca0332ac6125868e1a981307efc12d29d3a6"
+    },
+    {
+      "path": "npm-source/dist/utils/sleep.js",
+      "sha256": "927f6c162c69ca902c8ab3d35b96f8cef831448de364cf4d8054d32fec310de4"
+    },
+    {
+      "path": "npm-source/dist/core/source-info.js",
+      "sha256": "420727b2dc8e2f57c13cabaa7718fbc6e82dff4d8c90c647d40db6a71763e0b4"
+    },
+    {
+      "path": "npm-source/dist/cli/startup-ui.js",
+      "sha256": "b228a21111eabe9ec3d6579b0e729e37f3cc9cf148036c1bd487f99f272336d3"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/status-indicator.js",
+      "sha256": "17ab1d377df099d69f4a4404b8a36dc1f060d0f73dd21a9f258c8ab465e1a21b"
+    },
+    {
+      "path": "npm-source/dist/utils/syntax-highlight.js",
+      "sha256": "010b77848a32b57e00071cfd5fa9742507fcbf51ce3e8fd29cd5c1a822f73f24"
+    },
+    {
+      "path": "npm-source/dist/core/system-prompt.js",
+      "sha256": "103fc9ad1865e6c399041e93516c8027f2c449904f320fd17918af928fe7dbe4"
+    },
+    {
+      "path": "npm-source/dist/core/telemetry.js",
+      "sha256": "e8c06bed2c216daeca853468232268f973f542156d231fa4ed68499a9f4946b5"
+    },
+    {
+      "path": "npm-source/dist/core/export-html/template.js",
+      "sha256": "1893cdb77587f592eef5717905391269886d6d7a4dc6a488417a73da374d9226"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/theme/theme-controller.js",
+      "sha256": "27aa5885dadfb4f894281fbaeb8faedfe2d0fd389e16586cd24a82dd05a966da"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/theme-selector.js",
+      "sha256": "3681aa0b35fb3d72d09f6cceaeb19fa3cba7f98c32091c63138fbe051a99d37b"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/theme/theme.js",
+      "sha256": "d8b2e14618328e8aaf787971ccbe133fae5e752ff0e922531de949492724d61f"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/thinking-selector.js",
+      "sha256": "4dc9a0aa557d453aeb8e8e8afaa7c60583293825962576bf7a3a8f46e8208274"
+    },
+    {
+      "path": "npm-source/dist/core/timings.js",
+      "sha256": "9bec37f6fcacd80ca07ad7bafdc6aec91821f691698aa9d81dcdd2d7d5b08531"
+    },
+    {
+      "path": "npm-source/dist/core/tools/tool-definition-wrapper.js",
+      "sha256": "a428d5cb9bc8ecf05cd66e786d1433f80512f771252ec07ba35a3dd6c7b04882"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/tool-execution.js",
+      "sha256": "86c8dcf12411c60a6dd9ace47167602928b0b9c35d634ea3bef2ce645ceca24a"
+    },
+    {
+      "path": "npm-source/dist/core/export-html/tool-renderer.js",
+      "sha256": "32dcc6f73f08a356011d80bfe60d5dda7b595cddf7719e2cf9c0b0f5f267edb8"
+    },
+    {
+      "path": "npm-source/dist/utils/tools-manager.js",
+      "sha256": "d08b4eb9cac912765da0cde3b1985f1da478444849fa2705b50436ca4c3c0561"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/tree-selector.js",
+      "sha256": "2ebbbea735149ab0f82b56a710ac195d664d88d3e7ed7017b0fb8c3e5bd33be0"
+    },
+    {
+      "path": "npm-source/dist/core/tools/truncate.js",
+      "sha256": "3a627a6407f3726aa56a9580548db230c20e4fee59b212ea3d12e2c45073f75d"
+    },
+    {
+      "path": "npm-source/dist/core/trust-manager.js",
+      "sha256": "004e7c4aaf3e3825104457a740092eaf4038e883f30a7255d2a960b45c85f152"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/trust-selector.js",
+      "sha256": "bdb490a9f3c2ab5c17e431908816ba2047c40d6a7397cb4ac93604cbf97a70e8"
+    },
+    {
+      "path": "npm-source/dist/core/extensions/types.js",
+      "sha256": "4efa889bdadef76e7c451f985c9f3587421cc4173be4db7c071be2e03aef0976"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/user-message-selector.js",
+      "sha256": "563e7619c28a6ee3626ee319e32fa1ccea88910fc3b08126df8ee49664d19cd6"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/user-message.js",
+      "sha256": "de1c5dea41f28fb1f57b67e7367ae862ae35005548d1e5d0536236ff613b4901"
+    },
+    {
+      "path": "npm-source/dist/core/compaction/utils.js",
+      "sha256": "5303f27ccdf65582fa2afd10e630c7eb1acb9b350dafd166e2a55652bfeef8fb"
+    },
+    {
+      "path": "npm-source/dist/utils/version-check.js",
+      "sha256": "f802c57a2afed6a753619be3af1f145b34e87aa57ffbf10e4c8b149851013371"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/visual-truncate.js",
+      "sha256": "a0fdab9a0014f6fd1f54746a40740a8ed05088196516f40d9bde2e7c66f1b504"
+    },
+    {
+      "path": "npm-source/dist/utils/windows-self-update.js",
+      "sha256": "adf0360878e285988f8d74ceb2897ef8359b80a1c2fda4965aa2152de5382485"
+    },
+    {
+      "path": "npm-source/dist/core/extensions/wrapper.js",
+      "sha256": "2dea198229b0e293d298e2b29ac7d7409580c243efa32dd6ebec2adcd47b65e5"
+    },
+    {
+      "path": "npm-source/dist/core/tools/write.js",
+      "sha256": "09d3a785886a3bedf5df1bbe4440c43a8704fae2fb1a468d108a45fe5f9e9c27"
+    },
+    {
+      "path": "npm-source/docs/docs.json",
+      "sha256": "e0db1ca9091b4dbbaba8e4c9ae7a44ec5b05ecb7271cf78b9d73e1a6d73f3dda"
+    },
+    {
+      "path": "npm-source/package.json",
+      "sha256": "5f805b25823010b36e801735f07e57d831f0a474f95dca24ab90bca6e27e0aa0"
+    },
+    {
+      "path": "npm-source/docs/compaction.md",
+      "sha256": "2ba4c91fbe426d2c2c37ebfd3171d0c0c1caddba6d2487abb1abcb692ea1b6d7"
+    },
+    {
+      "path": "npm-source/docs/containerization.md",
+      "sha256": "29ac379f744052adf301e744559cb43d0e6e84d1b04f4757f1710680991be10b"
+    },
+    {
+      "path": "npm-source/docs/custom-provider.md",
+      "sha256": "c93fb2555626e24d0de9fa32760ac306fccd410a885f9c883580b57281f1a9d7"
+    },
+    {
+      "path": "npm-source/docs/development.md",
+      "sha256": "c8f216425e1fb084fb4323c2d9c68b60e0f1111e37575922a139c64158cc0e5d"
+    },
+    {
+      "path": "npm-source/docs/extensions.md",
+      "sha256": "82ea7eee960ade20310fc96e51d344042588d5e4319f2be29aeb76c65c14fb09"
+    },
+    {
+      "path": "npm-source/docs/index.md",
+      "sha256": "24cf68d6d92e399f6bec4be10957bd763914ff75a0d4220ef51569e7c160c6e6"
+    },
+    {
+      "path": "npm-source/docs/json.md",
+      "sha256": "b166c616e45554db782e68a584c77f265166d0d9959e0b54f0961a3184c83426"
+    },
+    {
+      "path": "npm-source/docs/keybindings.md",
+      "sha256": "dc10b0ef1e72016ee7610cacd886ed371084a9b80a0bc2ce6413afccebf7112f"
+    },
+    {
+      "path": "npm-source/docs/models.md",
+      "sha256": "9826792add17daaaa527550cefbea84652b23d4ddc79f9c8b4d874ed8de02c63"
+    },
+    {
+      "path": "npm-source/docs/packages.md",
+      "sha256": "552de8821358064044c7ed8ed1c1761c95c594c9e1b314c111159316794de358"
+    },
+    {
+      "path": "npm-source/docs/prompt-templates.md",
+      "sha256": "0346823712eb033333a5d5bab1ea17a3e70a911670db1342df0df0c8bc75bdc4"
+    },
+    {
+      "path": "npm-source/docs/providers.md",
+      "sha256": "361ccb067bdd964215bea81c7d6463cff685d01f80b8184e662aeebe0afa52c3"
+    },
+    {
+      "path": "npm-source/docs/quickstart.md",
+      "sha256": "7a212ad8105fc15838221a33ba883cc6d7a94038c8b1f481b98c12d2b3381632"
+    },
+    {
+      "path": "npm-source/docs/rpc.md",
+      "sha256": "0078a7740e6c471b0f6e3d5ecb1692088b31bcd04ff0c3be6f1f4ed8f98a5440"
+    },
+    {
+      "path": "npm-source/docs/sdk.md",
+      "sha256": "db5f72d65dd2a9b689faba4495d6674faee9db22790ac8c210dcbcf9cca2a066"
+    },
+    {
+      "path": "npm-source/docs/security.md",
+      "sha256": "50ec5ce4c92db862ba56099a5262d30e7745cd4f7abcd36df1b3dc05fb12fa9d"
+    },
+    {
+      "path": "npm-source/docs/session-format.md",
+      "sha256": "8c9b05fc65ee5539cfdd14f250a0d153d2a0594490bb3792917271b237264ed5"
+    },
+    {
+      "path": "npm-source/docs/sessions.md",
+      "sha256": "b4ed96521936b5b4ba464496d096bd6c345803f3fa63b5a647674af068cd83b2"
+    },
+    {
+      "path": "npm-source/docs/settings.md",
+      "sha256": "1136ebf2576d833645b700191436a698bc748af3c890d8522c1df9350d2af833"
+    },
+    {
+      "path": "npm-source/docs/shell-aliases.md",
+      "sha256": "adead5083689ca9d14fa32f2a3db0bd4d6963a91a1a00d060d5b49c420f257ae"
+    },
+    {
+      "path": "npm-source/docs/skills.md",
+      "sha256": "de38956dcdb3f060b62a891c23b5c0facc568d26039cd0addd6d5adfbed2762f"
+    },
+    {
+      "path": "npm-source/docs/terminal-setup.md",
+      "sha256": "1c024fd4f02c53ccbe934aa60d30c62f303535fad353093ad4eed61dd3dae4f1"
+    },
+    {
+      "path": "npm-source/docs/termux.md",
+      "sha256": "471c4aff3e2004e7de5387737f728ede4c4c6ac1ccf51575ff4ef2fdbd52c3ce"
+    },
+    {
+      "path": "npm-source/docs/themes.md",
+      "sha256": "683f45c90b8dfd920cab4d9ca44ece25c4c3680fa13247407a93673d251b5e3d"
+    },
+    {
+      "path": "npm-source/docs/tmux.md",
+      "sha256": "1fa5373d65c3fac2e2afe5ba3174d4c265076a6832e2f42a79ac033a42a57030"
+    },
+    {
+      "path": "npm-source/docs/tui.md",
+      "sha256": "9efd6c375da2e0c060b7be0253771873c119cd6e5b1b24a4bfb07082592ae110"
+    },
+    {
+      "path": "npm-source/docs/usage.md",
+      "sha256": "9ebe057b1a3dc48ac4bb0d1fd214e5b16bd9bc4e5762ab264a81edc1b231fd8e"
+    },
+    {
+      "path": "npm-source/docs/windows.md",
+      "sha256": "506b1cbcc4b1503e3d66a0f3830c2934fc4b1febcd2cf4f4258aa195284c65cd"
+    },
+    {
+      "path": "npm-source/docs/images/doom-extension.png",
+      "sha256": "c3b89b5e1fba711a5bcfa188e13d8695a84f7cdda12d9e127bb45b36d13cbb27"
+    },
+    {
+      "path": "npm-source/docs/images/exy.png",
+      "sha256": "a8f253347440aed01ff659f41f573d340bcfd6010d829726ae92fe18abf601de"
+    },
+    {
+      "path": "npm-source/docs/images/interactive-mode.png",
+      "sha256": "54de24b4c95a4f1833b2462000ce7de64a41e961745be7a776b30083c8b69715"
+    },
+    {
+      "path": "npm-source/docs/images/tree-view.png",
+      "sha256": "ca61e7bbf300dfb3840cc191dc66dc4e9f5166b2f1f4089e6fb13fd04a2c3c66"
+    },
+    {
+      "path": "npm-source/dist/core/agent-session-runtime.d.ts",
+      "sha256": "4a18c0f51669b62a297c83334731c8bb5fed58016619a14d42edce414ff8d105"
+    },
+    {
+      "path": "npm-source/dist/core/agent-session-services.d.ts",
+      "sha256": "ca23ce2b1ebcae6ca4aaf557f4a639d70351d583945101b51e38e58fffa0d51c"
+    },
+    {
+      "path": "npm-source/dist/core/agent-session.d.ts",
+      "sha256": "b213ee4a07676f66a8bf440844fd044829f2f10c2a99b4ecee0acec22733d888"
+    },
+    {
+      "path": "npm-source/dist/core/export-html/ansi-to-html.d.ts",
+      "sha256": "57d23f45aef05ba2b1a52a8e6b0e1f1ba51b55ab0b54e8d42938a438b088977a"
+    },
+    {
+      "path": "npm-source/dist/utils/ansi.d.ts",
+      "sha256": "3356a039e24b539cac8950b2b1773038c935404928af6ecc842215ff7b72afa8"
+    },
+    {
+      "path": "npm-source/dist/cli/args.d.ts",
+      "sha256": "fc4105c64c61ef018de7fbf5ed14907c0a9afd3336aea8828da478f2a1621011"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/armin.d.ts",
+      "sha256": "1ad6555fc08ffa9bb2edaa60b71903dda12ac5039d897042006fb6145ed25e73"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/assistant-message.d.ts",
+      "sha256": "97a868b44a8b9571e12b0d0b8aa1c9e835daf3d91939b0aa9fd1c365480e4e9c"
+    },
+    {
+      "path": "npm-source/dist/core/auth-guidance.d.ts",
+      "sha256": "41738e1047c27a9c98c6a96e926ed1e4c74b6fc25c765abab579a383c76f1ff6"
+    },
+    {
+      "path": "npm-source/dist/core/auth-storage.d.ts",
+      "sha256": "55c7a0fc0c4752682f054f4b179d4909199b2ecdceb334ec3f691fed274f73b6"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/bash-execution.d.ts",
+      "sha256": "aef8cfac19f13af5a7a3e08653c7d27e8d1efb5d6a3270b30bca9a236514f205"
+    },
+    {
+      "path": "npm-source/dist/core/bash-executor.d.ts",
+      "sha256": "d2a244601fa737997d99cf832e07315690d26549aa0f9176ceab27cafdaa60ec"
+    },
+    {
+      "path": "npm-source/dist/core/tools/bash.d.ts",
+      "sha256": "43f4dbea51232ffec804461806a231b0c1d1b1bb5faf7a4ab806a9039ad761a4"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/bordered-loader.d.ts",
+      "sha256": "caec053bad0d1e1ad88531177594542119c4fc82af6b314c49e5cc42d09ecbec"
+    },
+    {
+      "path": "npm-source/dist/core/compaction/branch-summarization.d.ts",
+      "sha256": "712e8e39225a4f1d1e9bb073d0086c640753dcd158a4e4feb4cb91d07ea7fdea"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/branch-summary-message.d.ts",
+      "sha256": "a8542dd0efce2f58c7a63b8eb401d62a710e85b24f0d1093fd2edf037594fa4b"
+    },
+    {
+      "path": "npm-source/dist/core/cache-stats.d.ts",
+      "sha256": "143b9443e104edc81743b2d2d00175150377d0a5079f546c2881c2cffa52f061"
+    },
+    {
+      "path": "npm-source/dist/utils/changelog.d.ts",
+      "sha256": "56edd56f92b87882017c53e599f500e2bfc984f4fda326b9e049bdb4fa1bcdf9"
+    },
+    {
+      "path": "npm-source/dist/utils/child-process.d.ts",
+      "sha256": "07d4c7fbe2fa57981b5d3a9feefd3dd56376cf370a086c03accb36df1a341b02"
+    },
+    {
+      "path": "npm-source/dist/bun/cli.d.ts",
+      "sha256": "6f77e82bfb5dd3b1015dd92c63e427d505f9bbbdaa041cad6c704f41c553a536"
+    },
+    {
+      "path": "npm-source/dist/cli.d.ts",
+      "sha256": "6f77e82bfb5dd3b1015dd92c63e427d505f9bbbdaa041cad6c704f41c553a536"
+    },
+    {
+      "path": "npm-source/dist/utils/clipboard-image.d.ts",
+      "sha256": "ecdddd7b986581fa974287cc847ba518174cd6be8d9390f3a06fc370bba5455b"
+    },
+    {
+      "path": "npm-source/dist/utils/clipboard-native.d.ts",
+      "sha256": "c54ccb63bbd11d6f8319815f29dc47bfd6af13c779b6593e230e8cc4ce89ba7c"
+    },
+    {
+      "path": "npm-source/dist/utils/clipboard.d.ts",
+      "sha256": "45de6d9af31c47ad2799d28e320306f52cd4e572a84e2b3b86b16d2228c74173"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/compaction-summary-message.d.ts",
+      "sha256": "f861374883308ca5fc5a6d3b3e32e65a816a997f265e32f2e2fd7a7bd5811b73"
+    },
+    {
+      "path": "npm-source/dist/core/compaction/compaction.d.ts",
+      "sha256": "bf47f4d52085e7402c2f91cd506815abef9b87aac925d9202ddb224efad3e1f9"
+    },
+    {
+      "path": "npm-source/dist/cli/config-selector.d.ts",
+      "sha256": "a777b49e8a13f64f7e9bd468d15e487ecd37cb28ee01f8eefdbae1501c4046f2"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/config-selector.d.ts",
+      "sha256": "c75f420a6090dd9e9b0b19f4ac9156d55c3d322003fa4ff43e63b4b6b9e894cc"
+    },
+    {
+      "path": "npm-source/dist/config.d.ts",
+      "sha256": "c27c6c40abef402d9a9d1207249625151e6079d1dfefd75af1f8abc478fa6e30"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/countdown-timer.d.ts",
+      "sha256": "48d33c2acffabd3fc250fd8228a36e3a17871a8531d450fac90f909f0ed89f94"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/custom-editor.d.ts",
+      "sha256": "65c893910c6d280b085e8a7ede29bcdccf8dddb668ac7f1f88b9f4451f36d14f"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/custom-entry.d.ts",
+      "sha256": "e8ae36f705d14154e5d3d5f8034a3b5516fc3019d99f5d3e8935e9000cb25a49"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/custom-message.d.ts",
+      "sha256": "cfc27e692534ea434e488473289d7dc938f3d85f11b974b8d5a9fb665fa39d1e"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/daxnuts.d.ts",
+      "sha256": "975b03c94ee5c626ae7be1be8eb0005c8c24823a9d3f9bd27a08c56d85f1922b"
+    },
+    {
+      "path": "npm-source/dist/core/defaults.d.ts",
+      "sha256": "fa96aa91360554f813b84dea73fb33fcb043ec3c608c59f6e6bc2b50d6bc0fe9"
+    },
+    {
+      "path": "npm-source/dist/utils/deprecation.d.ts",
+      "sha256": "0aab919cba1d9564c241a70856f86f40dc3c7258abb5f04d0b38131c700231f5"
+    },
+    {
+      "path": "npm-source/dist/core/diagnostics.d.ts",
+      "sha256": "4a4590922cc4beeab630d0185cf0fd30ea4d881ec0c690b3f9e90ac3f585d255"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/diff.d.ts",
+      "sha256": "0304977ecd9c6bb692c3f3f6031d71c62c026da047aecb37e24d385cab7c038c"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/dynamic-border.d.ts",
+      "sha256": "e737c738e56a6601b3d593fae23b79aa7a708fc7a0a2207a34b61c0fb7d8d00b"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/earendil-announcement.d.ts",
+      "sha256": "417356440cd78156a442d8593339813cb8880874ae9785d27d79aaa40ba7e0e7"
+    },
+    {
+      "path": "npm-source/dist/core/tools/edit-diff.d.ts",
+      "sha256": "df5a67ba4976c4cd4d169d3f3c3b62ed5f8d9ac14bb18d2f3ab18b8ed9e07807"
+    },
+    {
+      "path": "npm-source/dist/core/tools/edit.d.ts",
+      "sha256": "d26deab90cc2326519ed8addeb61a2fe8b6c4f4cb9c6080295c175f33e12dce6"
+    },
+    {
+      "path": "npm-source/dist/core/event-bus.d.ts",
+      "sha256": "f5c564db4c983eb68de08a12769f45fc45727da25ce9889388a61b8b1d3a862d"
+    },
+    {
+      "path": "npm-source/dist/core/exec.d.ts",
+      "sha256": "be65327e88ee3ff61269472e1d461562f7c05562bf215233ef1c2b814544e683"
+    },
+    {
+      "path": "npm-source/dist/utils/exif-orientation.d.ts",
+      "sha256": "968dc9abe565b6652b6a7f1b16a4169af996ec70a0f0a322595abeeed9707d6e"
+    },
+    {
+      "path": "npm-source/dist/core/experimental.d.ts",
+      "sha256": "3ea73a0f45b7c56765e14685d67ecd18fdd38f5c2b1f63de7bbabceafa1c17d7"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/extension-editor.d.ts",
+      "sha256": "ed7f72c3c2829bfe66bdf8f1c03249878c9d1732a50b29c7079ba00e30d1de1b"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/extension-input.d.ts",
+      "sha256": "1dead50b1b6e647fdf2e3f49b01607961a2e99d883406814f67a32287b2272e8"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/extension-selector.d.ts",
+      "sha256": "ba632d527fd6f5880d24a6cc18a61e5a4bc1f17e1f793abe03341469d5044abd"
+    },
+    {
+      "path": "npm-source/dist/core/tools/file-mutation-queue.d.ts",
+      "sha256": "3e7a344dbfe8ab0c825cac1a6a420969a9a82ff85b2479a9de1d93eec12ed885"
+    },
+    {
+      "path": "npm-source/dist/cli/file-processor.d.ts",
+      "sha256": "a2feed87be3e2624c97393a317042a792a9cf8794881951f42fcea8d4340bce2"
+    },
+    {
+      "path": "npm-source/dist/core/tools/find.d.ts",
+      "sha256": "105f03bbcc7513456eca9d9a715b02f7a281c0327f90b748d7b81ac44d663aa3"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/first-time-setup.d.ts",
+      "sha256": "010925c6494bc0d239b5b01f8e5209ffba1f4e230e3208f8c5ffdf9448e7e89b"
+    },
+    {
+      "path": "npm-source/dist/core/footer-data-provider.d.ts",
+      "sha256": "b2f485697f7d7a0af850cc501ffc6743a5e8f8a26337977b4b98673ac83915c3"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/footer.d.ts",
+      "sha256": "d549912465d1e698a2e98a057b15ccbec6234267a9e161155c0a6a6ef5f85c30"
+    },
+    {
+      "path": "npm-source/dist/utils/frontmatter.d.ts",
+      "sha256": "8fffbc1ff27f5c4219e14a81bfeb085895792058bb0dbba33c625067c7332c90"
+    },
+    {
+      "path": "npm-source/dist/utils/fs-watch.d.ts",
+      "sha256": "e7a6b0c4659c382ff1f9df1cf2d89a0f00e62acfc656284eeaede804d598c0c5"
+    },
+    {
+      "path": "npm-source/dist/utils/git.d.ts",
+      "sha256": "e7c6d7456c7a4a33d1723600444e8486fbf6305270df65ad34a3ce03eb145032"
+    },
+    {
+      "path": "npm-source/dist/core/tools/grep.d.ts",
+      "sha256": "6da0587209f5e1c5923df347bac8d79f9879b334006f826f2eb02fbae13b2e14"
+    },
+    {
+      "path": "npm-source/dist/utils/html.d.ts",
+      "sha256": "b5868e217c93239c4b5c1baf9c2af3453073055782174818958b50449cb9bb3e"
+    },
+    {
+      "path": "npm-source/dist/core/http-dispatcher.d.ts",
+      "sha256": "d0a2f111c02c3126178a992a88d4a82b3f2bd99f6ae762a8dbd8336403b0d1e9"
+    },
+    {
+      "path": "npm-source/dist/utils/image-convert.d.ts",
+      "sha256": "631c328f04fe8beb2474e6e1c06787575d9814d19efc68cfddb26c4c946a9317"
+    },
+    {
+      "path": "npm-source/dist/utils/image-process.d.ts",
+      "sha256": "3bee45da14df32f8eb0ceed20cfbfbf3da0be6218c131fe086c2d0996b2db164"
+    },
+    {
+      "path": "npm-source/dist/utils/image-resize-core.d.ts",
+      "sha256": "d50a1d79b5b9701f945be8aa8d9f0db04925695ee6aab1a63c3aafaa62aa1ebc"
+    },
+    {
+      "path": "npm-source/dist/utils/image-resize-worker.d.ts",
+      "sha256": "cfafea71ed37efc71e43bd4e2c45c70dc645b461f8354b86b14300c1bcce3dc3"
+    },
+    {
+      "path": "npm-source/dist/utils/image-resize.d.ts",
+      "sha256": "55cf52aefff34702d74c009237c1b3ef5bde63cd56a5cb8cb7ce7214a7caf7da"
+    },
+    {
+      "path": "npm-source/dist/core/compaction/index.d.ts",
+      "sha256": "04824d52dcd96d4a12be215a1fdca68dfcaa4790966e6a5822ea166d56592d39"
+    },
+    {
+      "path": "npm-source/dist/core/export-html/index.d.ts",
+      "sha256": "cd83b5d85e893b8ca18742b28038883dd7cf06c98a203e00d74040f78a6a656d"
+    },
+    {
+      "path": "npm-source/dist/core/extensions/index.d.ts",
+      "sha256": "31b3cb43ea6164ea6f17ff2df727aa47f9bb9f914ef0ac166c54785962dee75f"
+    },
+    {
+      "path": "npm-source/dist/core/index.d.ts",
+      "sha256": "11d548b586c16975e403bf5691f5ce9b7ef59752e318dcc12cf6917829dd6f9a"
+    },
+    {
+      "path": "npm-source/dist/core/tools/index.d.ts",
+      "sha256": "b9a0c13975d87e1a993524a4377b525e2703f12f754a1dcc1821aea99809cb94"
+    },
+    {
+      "path": "npm-source/dist/index.d.ts",
+      "sha256": "1bbcdc383119b193d9572e96ed78ee6712559b167586ee141a8c721a81c89d5e"
+    },
+    {
+      "path": "npm-source/dist/modes/index.d.ts",
+      "sha256": "9dfabc81487d887a64602076e223753e425ebdce920fad1f3f3dc7127cbfa181"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/index.d.ts",
+      "sha256": "4cccc5a5cc6f12441a846238a71bb296cc508dd9387cb00b7b54889422233408"
+    },
+    {
+      "path": "npm-source/dist/cli/initial-message.d.ts",
+      "sha256": "15764459f00dac7e6ca762d48fc247d0d6e009a177dc7f73a33dafe205512526"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/interactive-mode.d.ts",
+      "sha256": "e5c4e95340709e3a6afa5fa179635ebe6cad85679c2137f5517e18d382403159"
+    },
+    {
+      "path": "npm-source/dist/utils/json.d.ts",
+      "sha256": "23338819cc54c964c0bf8d278f2c939899524529d21d0c2d84b4401705ab83b9"
+    },
+    {
+      "path": "npm-source/dist/modes/rpc/jsonl.d.ts",
+      "sha256": "21733fb8506c4b88ce392352521260608a904a5c54dadfa7fd181be25712e4fe"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/keybinding-hints.d.ts",
+      "sha256": "29b8843382f593cfaa1cabda0df62385c76420ff30607565dc78421ab66c225e"
+    },
+    {
+      "path": "npm-source/dist/core/keybindings.d.ts",
+      "sha256": "0a887209dec6e7966e55520133e032daaf8dda7b16f7926701383f1c895efc6f"
+    },
+    {
+      "path": "npm-source/dist/cli/list-models.d.ts",
+      "sha256": "8c18b1feb13416be053628c422b93c6e171be893b21e5c3c8d53456e45c9e31c"
+    },
+    {
+      "path": "npm-source/dist/core/extensions/loader.d.ts",
+      "sha256": "85ebf448c25774878ab3c1e8bdd5ee9b3a47431e7ae9054c7d4174c0939622b4"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/login-dialog.d.ts",
+      "sha256": "a57446587e4b7732909d95cef1855f27e4f1390ba7612a69d1286d1ec8a50d56"
+    },
+    {
+      "path": "npm-source/dist/core/tools/ls.d.ts",
+      "sha256": "3b39fb2aae2a3f5802023335177c63233547d74985759e61e2ce88acc222f7d2"
+    },
+    {
+      "path": "npm-source/dist/main.d.ts",
+      "sha256": "e24dbe0d113ae3b012192e290b87231e67e244b2ef3ab4f8ef9c60bc50139bad"
+    },
+    {
+      "path": "npm-source/dist/core/messages.d.ts",
+      "sha256": "2eae2b8a696850a784ff9c8b887c31a485863099a467a86c3eb0faafa85acc23"
+    },
+    {
+      "path": "npm-source/dist/migrations.d.ts",
+      "sha256": "f6b9c59c2fd60c4ec802ff2622393e893d173e1927c3b365f934cc01d0de4dc5"
+    },
+    {
+      "path": "npm-source/dist/utils/mime.d.ts",
+      "sha256": "5d75a76310ce17e3ded8d7bef90e99f294ecb75aa279a78c60269cb16ee25629"
+    },
+    {
+      "path": "npm-source/dist/core/model-registry.d.ts",
+      "sha256": "4580837a3e84d7e93f1e209b427efb8b3d9ba07e9300209211b1cb696350e36d"
+    },
+    {
+      "path": "npm-source/dist/core/model-resolver.d.ts",
+      "sha256": "4c2a70012d8c70595f4a4e3d6a1816e9c39127e05b10947fccc763e460275b8d"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/model-search.d.ts",
+      "sha256": "6ee874987594ee89eef440b18f0cb18eea34ea24a1c7d309452bde3aebf5fd7f"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/model-selector.d.ts",
+      "sha256": "b685035d302959f49c4592a3f969560ad0f1e2bf594e36cac11d74561243df1b"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/oauth-selector.d.ts",
+      "sha256": "15bceb6f69ad447e2020b1b033a72e182dd4faf60122e25d364fdeb0f8627411"
+    },
+    {
+      "path": "npm-source/dist/utils/open-browser.d.ts",
+      "sha256": "faaae9e0895ceae5dc114dc9f63959787d7238bafc520039337ef3d58de21638"
+    },
+    {
+      "path": "npm-source/dist/core/tools/output-accumulator.d.ts",
+      "sha256": "0dbff4240a4a81ec8735b3a69c87900ccbe007dfea2015677f34978f1756a5a2"
+    },
+    {
+      "path": "npm-source/dist/core/output-guard.d.ts",
+      "sha256": "666d8e0b29aa4df3eee7cdff633705d4a272e90b24b762fc28c7d505b913f073"
+    },
+    {
+      "path": "npm-source/dist/package-manager-cli.d.ts",
+      "sha256": "95b2a9cc32d3380557225daf147bd1bf93dfe2052e902ff3c7b8daa75bb2d44e"
+    },
+    {
+      "path": "npm-source/dist/core/package-manager.d.ts",
+      "sha256": "eb4b2c6a49106433dee432efc4d2753726437af6d7b168f3f870cc6b441b2814"
+    },
+    {
+      "path": "npm-source/dist/core/tools/path-utils.d.ts",
+      "sha256": "3863c166812225ba651bae06bbd5ec377b33529fa09554aa753c2c217b691bbc"
+    },
+    {
+      "path": "npm-source/dist/utils/paths.d.ts",
+      "sha256": "46ce0307963b570d7f3730094ee15ca10b020a95e07fb46707cfb72ef51a5894"
+    },
+    {
+      "path": "npm-source/dist/utils/photon.d.ts",
+      "sha256": "c13bf8c1b830091c5912c2fe4ff8b141581cb96232d7130044ee7220424ea288"
+    },
+    {
+      "path": "npm-source/dist/utils/pi-user-agent.d.ts",
+      "sha256": "5926867f1bbea774ad16a400fd3d22a823ea3ba48ae47e2e815331b0abaf2b4f"
+    },
+    {
+      "path": "npm-source/dist/modes/print-mode.d.ts",
+      "sha256": "faae861e6262b40c7b718b9687cb786432ee674f1c1cdfbc70c7dcc53e3bba77"
+    },
+    {
+      "path": "npm-source/dist/cli/project-trust.d.ts",
+      "sha256": "1ce87bf042c7eacff91565e19ef589357bb9a9863e17fab5b3f1d89fdf3e1336"
+    },
+    {
+      "path": "npm-source/dist/core/project-trust.d.ts",
+      "sha256": "9d1a1913db56876177a98d020aec2b17621a0c04c9c057cb0ae9c9f7ec645acf"
+    },
+    {
+      "path": "npm-source/dist/core/prompt-templates.d.ts",
+      "sha256": "7c4d2b883b768e28ce8295b3bb782656340ebe6b7a6c715ab66e05d34f62c081"
+    },
+    {
+      "path": "npm-source/dist/core/provider-attribution.d.ts",
+      "sha256": "de6a53685c5ee07ebc60c562d1388f8e8b0785baef8834b789f93e4026d1d43f"
+    },
+    {
+      "path": "npm-source/dist/core/provider-display-names.d.ts",
+      "sha256": "07d718131d94109ac4f5e35d111a93069bb32a8124bac68b46c8ae013f874251"
+    },
+    {
+      "path": "npm-source/dist/core/tools/read.d.ts",
+      "sha256": "6a3283fad71438de4030717d030f06af825b1a774c1919701303db55545fdd9f"
+    },
+    {
+      "path": "npm-source/dist/bun/register-bedrock.d.ts",
+      "sha256": "88ee6cb2237731ebf4250da1108efef9a029a561ecb50fd9a43f953ebf023067"
+    },
+    {
+      "path": "npm-source/dist/core/tools/render-utils.d.ts",
+      "sha256": "f54e74c67b449745ff8e3633efb797b31d7247a52c132b2dd9e1904409316075"
+    },
+    {
+      "path": "npm-source/dist/core/resolve-config-value.d.ts",
+      "sha256": "4cfbc127ab697ad63496c3c6b092b810c30a445af5894d9a16ff0e170860a6eb"
+    },
+    {
+      "path": "npm-source/dist/core/resource-loader.d.ts",
+      "sha256": "623ff174a2782522b71fbf1a2ac820b7d33775c082553ddacb6265b4916e3709"
+    },
+    {
+      "path": "npm-source/dist/bun/restore-sandbox-env.d.ts",
+      "sha256": "9f3b7c1405d592dcf28b76009f16ccbf352e837f3a4663b584bfb846118e5985"
+    },
+    {
+      "path": "npm-source/dist/modes/rpc/rpc-client.d.ts",
+      "sha256": "358da349dbaa25c385cdb8f8196315199b690bed846a1051791d3d36934e0176"
+    },
+    {
+      "path": "npm-source/dist/rpc-entry.d.ts",
+      "sha256": "35817d22d692b15b0ba1da7b644c30247c68b7ed26db176612cceb24a31ad1fc"
+    },
+    {
+      "path": "npm-source/dist/modes/rpc/rpc-mode.d.ts",
+      "sha256": "6c6799bca7017657b3e38e55638bf7233c157082aeb176b90b71343bda3482c4"
+    },
+    {
+      "path": "npm-source/dist/modes/rpc/rpc-types.d.ts",
+      "sha256": "fa333f49bc1e53d77be78ed645bdc5169999a9f6945a50942d7a9d5ab0e248b2"
+    },
+    {
+      "path": "npm-source/dist/core/extensions/runner.d.ts",
+      "sha256": "f7fc6a1ff95729ad54521ea5df14305a40abf4a87ccdf1f45de2ea9d9a7066d9"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/scoped-models-selector.d.ts",
+      "sha256": "86ba2d7fea0fdab3e0bfb008f0563c9fbf559e603ac01a53ba63de50e4cc45cf"
+    },
+    {
+      "path": "npm-source/dist/core/sdk.d.ts",
+      "sha256": "c0ac078c37a18a6212172bea3b13001a7719a599c96da19c3e697611d7bf36d3"
+    },
+    {
+      "path": "npm-source/dist/core/session-cwd.d.ts",
+      "sha256": "f3501b8d230ff58f3c7299f0f60884e3a890e3cee02a3b8746ce384d5756c832"
+    },
+    {
+      "path": "npm-source/dist/core/session-manager.d.ts",
+      "sha256": "5a9ed4813aecd7c69cb1d53c3b2ca6c969ba358eaabb036d6503b37b76cffa75"
+    },
+    {
+      "path": "npm-source/dist/cli/session-picker.d.ts",
+      "sha256": "43b7843f3104685c58d5967b9362a4aa9f62e7c7b38e4c75e7bc23291a14956c"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/session-selector-search.d.ts",
+      "sha256": "279ee5f94dde9f14536faceafa580dc8c5f30bbae1c5a1ff15cf72291c03000a"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/session-selector.d.ts",
+      "sha256": "776a3ad2221b1cd6b3af9559921c6b592cbd048852495549001ca4b9a958263e"
+    },
+    {
+      "path": "npm-source/dist/core/settings-manager.d.ts",
+      "sha256": "ac1b863d9755a261849f34d28c8daa9e97e0c0f9bf2169408fc0844dd68fb7d4"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/settings-selector.d.ts",
+      "sha256": "85c0c64e8b691fd4f1256be0dc567732d981ff1671f8c4e5123ff9d3126183dc"
+    },
+    {
+      "path": "npm-source/dist/utils/shell.d.ts",
+      "sha256": "fdb149bc9ed4efe702442e50631b7031d7184c0ad4d7c8de651c07d615d5fb0c"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/show-images-selector.d.ts",
+      "sha256": "6a7594e4db8e778af8169ca80fe59eaf02e504dabee0885ebe0ca16b0b35d68e"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/skill-invocation-message.d.ts",
+      "sha256": "b9afbdcd2725938a21c9e7e07855dd0f5c8740a7f984c0bc790e382668bd9647"
+    },
+    {
+      "path": "npm-source/dist/core/skills.d.ts",
+      "sha256": "87a52d054343508e6d975ec3d622a7339fdba90af8e8a1915d7ba80d38f6ffd2"
+    },
+    {
+      "path": "npm-source/dist/core/slash-commands.d.ts",
+      "sha256": "2fd1fe613bf5329b54b3d86957a1dfb9a23ea1ce75fbafba013000fe66125949"
+    },
+    {
+      "path": "npm-source/dist/utils/sleep.d.ts",
+      "sha256": "02ed5098c6c14958d1a69fa390ab6b498c3ca548c571b7a9168dd570f8db103e"
+    },
+    {
+      "path": "npm-source/dist/core/source-info.d.ts",
+      "sha256": "90eb424e844c4e93a5226d9498fef6ced3023278bbe121dd70212787cb711dd6"
+    },
+    {
+      "path": "npm-source/dist/cli/startup-ui.d.ts",
+      "sha256": "583f4cff022f8f50de83f27ae242c307e5a6532d87b3a1cbc7af32c22a90930c"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/status-indicator.d.ts",
+      "sha256": "a237633a5bb276b983edb30ba6468a88d36febbe54c7bd0cec40a3cdbe18f35c"
+    },
+    {
+      "path": "npm-source/dist/utils/syntax-highlight.d.ts",
+      "sha256": "092030ede514a77fe9568089385b36b411294866f4b9094d4a24b0e8c7b36567"
+    },
+    {
+      "path": "npm-source/dist/core/system-prompt.d.ts",
+      "sha256": "2d99ca582e7d9eed36e848b8e86a6d60572263032969372e39653009bf1f6e20"
+    },
+    {
+      "path": "npm-source/dist/core/telemetry.d.ts",
+      "sha256": "42986806ef2ce7cc4d02520704a2ef9d9e001818f4ce0f32a8de113c8768ad75"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/theme/theme-controller.d.ts",
+      "sha256": "b52abdbec180b07803aef8aab680d4dccb9efecc78653b3816bbebf0b8c2006c"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/theme-selector.d.ts",
+      "sha256": "3b91499ddf55a3000ae525fc7f23e61eb3e2c775639802df1bb0a44b5b88e6e7"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/theme/theme.d.ts",
+      "sha256": "1d251658fbf7728b8f3352181dc7cc6d5dfe7042ad57e0d9fbe7358929a47e24"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/thinking-selector.d.ts",
+      "sha256": "f3e912323e7df7c3c120c20fe82cf97fc5850a5b9903af966106443b98e0d772"
+    },
+    {
+      "path": "npm-source/dist/core/timings.d.ts",
+      "sha256": "37b09791677ec31bde5baf59af11f2463ed9322431a46dd2315d300ec4ced60d"
+    },
+    {
+      "path": "npm-source/dist/core/tools/tool-definition-wrapper.d.ts",
+      "sha256": "2a37a68656fb34330a176bb587a24057e42b0ef75a40d7d67ea3d664bc54aaac"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/tool-execution.d.ts",
+      "sha256": "2d23d933bb3f606bbffbb499e0acf2239c3ab2fe9c6d934433b8087e30c23b01"
+    },
+    {
+      "path": "npm-source/dist/core/export-html/tool-renderer.d.ts",
+      "sha256": "13087483447136c39feb7fafde7e29e79e8d8e2e872f7759c21f5756890737af"
+    },
+    {
+      "path": "npm-source/dist/utils/tools-manager.d.ts",
+      "sha256": "358ebaa8e2679593e9be7c5fef5ebbc120c52671bb061c88d5983dce343ce0e4"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/tree-selector.d.ts",
+      "sha256": "e35bd17da18d3f8979a28c6eaf1b059ae6ca01b111d15dd52b90e735d492cbde"
+    },
+    {
+      "path": "npm-source/dist/core/tools/truncate.d.ts",
+      "sha256": "bc62cb147ed585182f62166ae8488858a1d6e31e08c0ec62bd29f83b84919726"
+    },
+    {
+      "path": "npm-source/dist/core/trust-manager.d.ts",
+      "sha256": "ff6149fe09204a4b9c1c84626af14b8e38b4275553c03bf15b1e094623d7b08e"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/trust-selector.d.ts",
+      "sha256": "2e917dced9d17da7a29dbac319bde5836b88ac4534d9ffedc425c411cbc8521c"
+    },
+    {
+      "path": "npm-source/dist/core/extensions/types.d.ts",
+      "sha256": "150123793847cae1f39a37a30ee55cc0db44115046ee6c54669634a57eaa9762"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/user-message-selector.d.ts",
+      "sha256": "05a3b023bedba884aac5f07cd1be2afcb17a20c83aa71c742d1058237609c765"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/user-message.d.ts",
+      "sha256": "11982749e95adec8290cb60f2354edbcde0d6ae2547dc515a3094d96afa8d951"
+    },
+    {
+      "path": "npm-source/dist/core/compaction/utils.d.ts",
+      "sha256": "b45137bbcd76fcaad200d85bb648f7ca760453c7d0ac68ac5b1acb07814ad7b3"
+    },
+    {
+      "path": "npm-source/dist/utils/version-check.d.ts",
+      "sha256": "6ac3a41a26d1739b741e8cd1924d9a84e84e09d3d100cf7f5af56e4a1471445a"
+    },
+    {
+      "path": "npm-source/dist/modes/interactive/components/visual-truncate.d.ts",
+      "sha256": "808aa03f18ce2ed309b100eec7bd020d9ca8a377d512fcf0a799fc4bc6f5a893"
+    },
+    {
+      "path": "npm-source/dist/utils/windows-self-update.d.ts",
+      "sha256": "9d2c6520ec0bb05428dd3b2ed13a64b690c54a8edf9ba67fa1c85075495e9b87"
+    },
+    {
+      "path": "npm-source/dist/core/extensions/wrapper.d.ts",
+      "sha256": "52dc54876228aa9eb907e16258908ae568ebd33cc4ce214e4b9c2f9bf4ec6010"
+    },
+    {
+      "path": "npm-source/dist/core/tools/write.d.ts",
+      "sha256": "bc4df69e469ec3eb9119aa55625341446c8e48ad1ed5970ce0bb7a2faa818cd5"
+    }
+  ],
+  "reference_revision": "fefb719088dc0157b16f071065daa30434a0b980",
+  "reference_files": [
+    {
+      "path": "LICENSE",
+      "sha256": "f44a6129dfbf3f2bf68e333d33489361a2113ebe2804e5852eb39adcf58bd35b",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/LICENSE"
+    },
+    {
+      "path": "src/session_migrate/formats/pi.py",
+      "sha256": "d9fd3e1807a444f5818f40004f1994e6dbe2b9701f39a2c0c877ada486218f6c",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/src/session_migrate/formats/pi.py"
+    },
+    {
+      "path": "src/session_migrate/jsonl.py",
+      "sha256": "8ac4ad427c07cdc15e253dfd0fe52d3508df0dfdc0a0e98ac0774c2d8bdf891e",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/src/session_migrate/jsonl.py"
+    },
+    {
+      "path": "src/session_migrate/model.py",
+      "sha256": "e14c1338718baa00597029c9a853aba9e0386f063cd2f33d393460dd8c185150",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/src/session_migrate/model.py"
+    },
+    {
+      "path": "tests/test_pi_omp_corpus_native.py",
+      "sha256": "67bd5db10e1d91004468e5d119471a56f8072c6b61ebea68679bece2f62bf46e",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/tests/test_pi_omp_corpus_native.py"
+    }
+  ],
+  "install_or_native_execution": false,
+  "product_changes": false
+}

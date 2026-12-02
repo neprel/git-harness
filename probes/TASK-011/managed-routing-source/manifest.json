@@ -1,0 +1,37 @@
+[
+  {
+    "path": "codex-rs/app-server-client/src/lib.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server-client/src/lib.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "e038e439f69169ed6dff13c15daea9c6f9a6ece5",
+    "sha256": "4e2e15fb5cbd8e9bfa0322e12b579251a89ed1b74007c83cd8512b6a8829b39e"
+  },
+  {
+    "path": "codex-rs/app-server-daemon/src/lib.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server-daemon/src/lib.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "0c4f95ff2fce3ad7322253148c63f2ddf4ce41b2",
+    "sha256": "97e438b2dc60371b98a4ba8b57b796f0f1a9d4b4654641acbd1d4c0571ddd19a"
+  },
+  {
+    "path": "codex-rs/app-server-transport/src/lib.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server-transport/src/lib.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "895f65a0fd7106635cf3bcf1e51761405e202024",
+    "sha256": "7aa7f940a38d02e96bcd1bcf21ae37e67dfb3cffa762e1d55dbca22306e463b0"
+  },
+  {
+    "path": "codex-rs/app-server-transport/src/transport/mod.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server-transport/src/transport/mod.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "cd7557810bd82a77af16e7e9ba5ad29122b07b3a",
+    "sha256": "4592c67d84ebd276133f47d29c63327de8d945b30a89b64a59868db30546caf1"
+  },
+  {
+    "path": "codex-rs/app-server/src/lib.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server/src/lib.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "ae5941119fd4352c43935cb0e551e09a193c976f",
+    "sha256": "314e9b2fe129e053b8c7cf261c366a19f9df681f9bc2c7288761d695152fad2f"
+  }
+]

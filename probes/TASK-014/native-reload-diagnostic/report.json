@@ -1,0 +1,434 @@
+{
+  "scope": "negative reload diagnostic only; no lifecycle acceptance/authority/admission support",
+  "native_root_commands": [
+    [
+      "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+      "--version"
+    ],
+    [
+      "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+      "--help"
+    ],
+    [
+      "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+      "--offline",
+      "--provider",
+      "fixture",
+      "--model",
+      "test",
+      "TASK014_FIRST_SYNTHETIC_PROMPT"
+    ]
+  ],
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "verified_root_js_modules": 165,
+  "module_manifest_sha256": "5ef7f7d98bef370f4221c1559da76a514161c75c9d1a5a9730efd075d62bbd6c",
+  "client": {
+    "version": "0.80.6",
+    "executable": "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+    "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca",
+    "lock_sha256": "abd97ba795f2589962f851fe2ae8071870b264fd51390c98e4f03113162aa0db",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "entry_kind": "node_javascript",
+    "node_elf_machine": 183,
+    "optional_arm_addon": {
+      "path": "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/node_modules/@mariozechner/clipboard-linux-arm64-gnu/clipboard.linux-arm64-gnu.node",
+      "sha256": "38ce36bb76a741d23d3bcedafd4f84965ed9b7e12aef30f80cfb2b07035df0cf",
+      "elf_machine": 183
+    }
+  },
+  "version": {
+    "exit": 0
+  },
+  "help": {
+    "exit": 0
+  },
+  "provider_port": 42149,
+  "fixed-print": {
+    "exit": 0
+  },
+  "provider_requests": 2,
+  "provider_rejections": [],
+  "native_tui": {
+    "pid": 56,
+    "arguments": [
+      "--offline",
+      "--provider",
+      "fixture",
+      "--model",
+      "test",
+      "TASK014_FIRST_SYNTHETIC_PROMPT"
+    ],
+    "forced_kill": false,
+    "actions": [
+      "select-native-session-only-trust-for-generated-workspace",
+      "confirm-native-session-only-trust",
+      "type /gh-new",
+      "submit /gh-new",
+      "type TASK014_SECOND_SYNTHETIC_PROMPT",
+      "submit TASK014_SECOND_SYNTHETIC_PROMPT",
+      "type /gh-return",
+      "submit /gh-return",
+      "type /reload",
+      "submit /reload",
+      "type /quit",
+      "submit /quit"
+    ],
+    "exit": 0,
+    "stage": "quit",
+    "events": [
+      {
+        "kind": "factory",
+        "epoch": "c1283989-8ce4-4ee8-bfcb-47e5c6285b4f",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work"
+      },
+      {
+        "kind": "start",
+        "epoch": "c1283989-8ce4-4ee8-bfcb-47e5c6285b4f",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work",
+        "reason": "startup",
+        "native": {
+          "sessionID": "01a22007-0f74-7dce-9dc2-5a08c4fc4559",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-03-348Z_01a22007-0f74-7dce-9dc2-5a08c4fc4559.jsonl",
+          "leaf": "b837a79a"
+        },
+        "nativeGuardOk": true,
+        "idle": true,
+        "pending": false
+      },
+      {
+        "kind": "agent-end",
+        "epoch": "c1283989-8ce4-4ee8-bfcb-47e5c6285b4f",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work",
+        "native": {
+          "sessionID": "01a22007-0f74-7dce-9dc2-5a08c4fc4559",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-03-348Z_01a22007-0f74-7dce-9dc2-5a08c4fc4559.jsonl",
+          "leaf": "6de835a0"
+        }
+      },
+      {
+        "kind": "command",
+        "epoch": "c1283989-8ce4-4ee8-bfcb-47e5c6285b4f",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work",
+        "name": "new",
+        "expected": {
+          "sessionID": "01a22007-0f74-7dce-9dc2-5a08c4fc4559",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-03-348Z_01a22007-0f74-7dce-9dc2-5a08c4fc4559.jsonl",
+          "leaf": "b837a79a"
+        }
+      },
+      {
+        "kind": "shutdown",
+        "epoch": "c1283989-8ce4-4ee8-bfcb-47e5c6285b4f",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work",
+        "reason": "new",
+        "targetFile": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-04-942Z_01a22007-15ae-7a18-a387-388d0d27c00b.jsonl",
+        "expected": {
+          "epoch": "c1283989-8ce4-4ee8-bfcb-47e5c6285b4f",
+          "pid": 56,
+          "birth": "21338758",
+          "sessionID": "01a22007-0f74-7dce-9dc2-5a08c4fc4559",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-03-348Z_01a22007-0f74-7dce-9dc2-5a08c4fc4559.jsonl",
+          "leaf": "b837a79a"
+        }
+      },
+      {
+        "kind": "old-probe-wait",
+        "epoch": "c1283989-8ce4-4ee8-bfcb-47e5c6285b4f",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work",
+        "expected": {
+          "epoch": "c1283989-8ce4-4ee8-bfcb-47e5c6285b4f",
+          "pid": 56,
+          "birth": "21338758",
+          "sessionID": "01a22007-0f74-7dce-9dc2-5a08c4fc4559",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-03-348Z_01a22007-0f74-7dce-9dc2-5a08c4fc4559.jsonl",
+          "leaf": "b837a79a"
+        },
+        "gate": "/tmp/task014-old-gate-c1283989-8ce4-4ee8-bfcb-47e5c6285b4f"
+      },
+      {
+        "kind": "factory",
+        "epoch": "e9797529-7b78-4f99-b623-9953b2650c36",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work"
+      },
+      {
+        "kind": "start",
+        "epoch": "e9797529-7b78-4f99-b623-9953b2650c36",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work",
+        "reason": "new",
+        "previousFile": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-03-348Z_01a22007-0f74-7dce-9dc2-5a08c4fc4559.jsonl",
+        "native": {
+          "sessionID": "01a22007-15ae-7a18-a387-388d0d27c00b",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-04-942Z_01a22007-15ae-7a18-a387-388d0d27c00b.jsonl",
+          "leaf": "5627d090"
+        },
+        "nativeGuardOk": true,
+        "idle": true,
+        "pending": false
+      },
+      {
+        "kind": "command-result",
+        "epoch": "c1283989-8ce4-4ee8-bfcb-47e5c6285b4f",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work",
+        "name": "new",
+        "cancelled": false
+      },
+      {
+        "kind": "agent-end",
+        "epoch": "e9797529-7b78-4f99-b623-9953b2650c36",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work",
+        "native": {
+          "sessionID": "01a22007-15ae-7a18-a387-388d0d27c00b",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-04-942Z_01a22007-15ae-7a18-a387-388d0d27c00b.jsonl",
+          "leaf": "002075ff"
+        }
+      },
+      {
+        "kind": "command",
+        "epoch": "e9797529-7b78-4f99-b623-9953b2650c36",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work",
+        "name": "return",
+        "expected": {
+          "sessionID": "01a22007-15ae-7a18-a387-388d0d27c00b",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-04-942Z_01a22007-15ae-7a18-a387-388d0d27c00b.jsonl",
+          "leaf": "5627d090"
+        },
+        "originalSessionID": "01a22007-0f74-7dce-9dc2-5a08c4fc4559"
+      },
+      {
+        "kind": "shutdown",
+        "epoch": "e9797529-7b78-4f99-b623-9953b2650c36",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work",
+        "reason": "resume",
+        "targetFile": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-03-348Z_01a22007-0f74-7dce-9dc2-5a08c4fc4559.jsonl",
+        "expected": {
+          "epoch": "e9797529-7b78-4f99-b623-9953b2650c36",
+          "pid": 56,
+          "birth": "21338758",
+          "sessionID": "01a22007-15ae-7a18-a387-388d0d27c00b",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-04-942Z_01a22007-15ae-7a18-a387-388d0d27c00b.jsonl",
+          "leaf": "5627d090"
+        }
+      },
+      {
+        "kind": "old-probe-wait",
+        "epoch": "e9797529-7b78-4f99-b623-9953b2650c36",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work",
+        "expected": {
+          "epoch": "e9797529-7b78-4f99-b623-9953b2650c36",
+          "pid": 56,
+          "birth": "21338758",
+          "sessionID": "01a22007-15ae-7a18-a387-388d0d27c00b",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-04-942Z_01a22007-15ae-7a18-a387-388d0d27c00b.jsonl",
+          "leaf": "5627d090"
+        },
+        "gate": "/tmp/task014-old-gate-e9797529-7b78-4f99-b623-9953b2650c36"
+      },
+      {
+        "kind": "factory",
+        "epoch": "29493abe-191d-4957-b62c-7e7eabecd228",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work"
+      },
+      {
+        "kind": "start",
+        "epoch": "29493abe-191d-4957-b62c-7e7eabecd228",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work",
+        "reason": "resume",
+        "previousFile": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-04-942Z_01a22007-15ae-7a18-a387-388d0d27c00b.jsonl",
+        "native": {
+          "sessionID": "01a22007-0f74-7dce-9dc2-5a08c4fc4559",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-03-348Z_01a22007-0f74-7dce-9dc2-5a08c4fc4559.jsonl",
+          "leaf": "6de835a0"
+        },
+        "nativeGuardOk": true,
+        "idle": true,
+        "pending": false
+      },
+      {
+        "kind": "command-result",
+        "epoch": "e9797529-7b78-4f99-b623-9953b2650c36",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work",
+        "name": "return",
+        "cancelled": false
+      },
+      {
+        "kind": "old-probe-result",
+        "epoch": "e9797529-7b78-4f99-b623-9953b2650c36",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work",
+        "expected": {
+          "epoch": "e9797529-7b78-4f99-b623-9953b2650c36",
+          "pid": 56,
+          "birth": "21338758",
+          "sessionID": "01a22007-15ae-7a18-a387-388d0d27c00b",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-04-942Z_01a22007-15ae-7a18-a387-388d0d27c00b.jsonl",
+          "leaf": "5627d090"
+        },
+        "nativeGuardThrew": true,
+        "nativeGuardStale": true,
+        "gateReleased": true
+      },
+      {
+        "kind": "old-probe-result",
+        "epoch": "c1283989-8ce4-4ee8-bfcb-47e5c6285b4f",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work",
+        "expected": {
+          "epoch": "c1283989-8ce4-4ee8-bfcb-47e5c6285b4f",
+          "pid": 56,
+          "birth": "21338758",
+          "sessionID": "01a22007-0f74-7dce-9dc2-5a08c4fc4559",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-03-348Z_01a22007-0f74-7dce-9dc2-5a08c4fc4559.jsonl",
+          "leaf": "b837a79a"
+        },
+        "nativeGuardThrew": true,
+        "nativeGuardStale": true,
+        "gateReleased": true
+      },
+      {
+        "kind": "shutdown",
+        "epoch": "29493abe-191d-4957-b62c-7e7eabecd228",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work",
+        "reason": "reload",
+        "expected": {
+          "epoch": "29493abe-191d-4957-b62c-7e7eabecd228",
+          "pid": 56,
+          "birth": "21338758",
+          "sessionID": "01a22007-0f74-7dce-9dc2-5a08c4fc4559",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-03-348Z_01a22007-0f74-7dce-9dc2-5a08c4fc4559.jsonl",
+          "leaf": "6de835a0"
+        }
+      },
+      {
+        "kind": "old-probe-wait",
+        "epoch": "29493abe-191d-4957-b62c-7e7eabecd228",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work",
+        "expected": {
+          "epoch": "29493abe-191d-4957-b62c-7e7eabecd228",
+          "pid": 56,
+          "birth": "21338758",
+          "sessionID": "01a22007-0f74-7dce-9dc2-5a08c4fc4559",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-03-348Z_01a22007-0f74-7dce-9dc2-5a08c4fc4559.jsonl",
+          "leaf": "6de835a0"
+        },
+        "gate": "/tmp/task014-old-gate-29493abe-191d-4957-b62c-7e7eabecd228"
+      },
+      {
+        "kind": "factory",
+        "epoch": "1720ff70-8544-4b86-b814-abc9a803897f",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work"
+      },
+      {
+        "kind": "start",
+        "epoch": "1720ff70-8544-4b86-b814-abc9a803897f",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work",
+        "reason": "reload",
+        "native": {
+          "sessionID": "01a22007-0f74-7dce-9dc2-5a08c4fc4559",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-03-348Z_01a22007-0f74-7dce-9dc2-5a08c4fc4559.jsonl",
+          "leaf": "6de835a0"
+        },
+        "nativeGuardOk": true,
+        "idle": true,
+        "pending": false
+      },
+      {
+        "kind": "old-probe-result",
+        "epoch": "29493abe-191d-4957-b62c-7e7eabecd228",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work",
+        "expected": {
+          "epoch": "29493abe-191d-4957-b62c-7e7eabecd228",
+          "pid": 56,
+          "birth": "21338758",
+          "sessionID": "01a22007-0f74-7dce-9dc2-5a08c4fc4559",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-03-348Z_01a22007-0f74-7dce-9dc2-5a08c4fc4559.jsonl",
+          "leaf": "6de835a0"
+        },
+        "nativeGuardThrew": false,
+        "nativeGuardStale": false,
+        "gateReleased": true
+      },
+      {
+        "kind": "shutdown",
+        "epoch": "1720ff70-8544-4b86-b814-abc9a803897f",
+        "pid": 56,
+        "birth": "21338758",
+        "cwd": "/tmp/task014/work",
+        "reason": "quit",
+        "expected": {
+          "epoch": "1720ff70-8544-4b86-b814-abc9a803897f",
+          "pid": 56,
+          "birth": "21338758",
+          "sessionID": "01a22007-0f74-7dce-9dc2-5a08c4fc4559",
+          "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-03-348Z_01a22007-0f74-7dce-9dc2-5a08c4fc4559.jsonl",
+          "leaf": "6de835a0"
+        }
+      }
+    ],
+    "captured_bytes": 79831
+  },
+  "reload_old_readonly_getter_not_revoked_confirmed": true,
+  "replacement_stale_guard_and_reload_counterexample_observed": true,
+  "native_sessions": [
+    {
+      "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-03-348Z_01a22007-0f74-7dce-9dc2-5a08c4fc4559.jsonl",
+      "sha256": "96ab52c20672853faefe31bcab7d9c7d052bc9266a82054cdff9e879391745e3"
+    },
+    {
+      "file": "/tmp/task014/home/.pi/agent/sessions/--tmp-task014-work--/2026-11-28T02-41-04-942Z_01a22007-15ae-7a18-a387-388d0d27c00b.jsonl",
+      "sha256": "4b95ad3799c337589ddb8bfa2d1e77033cee93e6f2b9f7a17933a3d746a6b98c"
+    }
+  ],
+  "result": "passed"
+}

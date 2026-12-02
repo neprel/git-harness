@@ -1,0 +1,14 @@
+{"timestamp":"2026-11-27T21:29:17Z","type":"session_meta","payload":{"session_id":"5d830fb0-90d8-4378-b557-442cee265ad2","id":"5d830fb0-90d8-4378-b557-442cee265ad2","timestamp":"2026-11-27T21:29:17Z","cwd":"/tmp/first-codex/work","originator":"git-harness","cli_version":"0.165.0","source":"cli","history_mode":"legacy"}}
+{"timestamp":"2026-11-27T21:29:17Z","type":"event_msg","payload":{"type":"user_message","message":"TASK011_IMPORTED_REPEAT","images":[]}}
+{"timestamp":"2026-11-27T21:29:17Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"TASK011_IMPORTED_REPEAT"}]}}
+{"timestamp":"2026-11-27T21:29:17Z","type":"event_msg","payload":{"type":"agent_message","message":"TASK011_IMPORTED_REPLY","images":[]}}
+{"timestamp":"2026-11-27T21:29:17Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"TASK011_IMPORTED_REPLY"}]}}
+{"timestamp":"2026-11-27T21:29:17Z","type":"event_msg","payload":{"type":"user_message","message":"TASK011_IMPORTED_REPEAT","images":[]}}
+{"timestamp":"2026-11-27T21:29:17Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"TASK011_IMPORTED_REPEAT"}]}}
+{"timestamp":"2026-11-27T21:29:17Z","type":"event_msg","payload":{"type":"agent_message","message":"TASK011_IMPORTED_REPLY","images":[]}}
+{"timestamp":"2026-11-27T21:29:17Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"TASK011_IMPORTED_REPLY"}]}}
+{"timestamp":"2026-11-27T21:29:17Z","type":"response_item","payload":{"type":"function_call","name":"read","arguments":"{\"path\":\"synthetic.txt\"}","call_id":"call_task011_codec"}}
+{"timestamp":"2026-11-27T21:29:17Z","type":"response_item","payload":{"type":"function_call_output","call_id":"call_task011_codec","output":"TASK011_CODEC_TOOL_RESULT"}}
+{"timestamp":"2026-11-27T21:29:17Z","type":"event_msg","payload":{"type":"user_message","message":"TASK011_IMPORTED_IMAGE","images":["data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC"]}}
+{"timestamp":"2026-11-27T21:29:17Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"TASK011_IMPORTED_IMAGE"},{"type":"input_image","image_url":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGP4z8AAAAMBAQDJ/pLvAAAAAElFTkSuQmCC"}]}}
+{"timestamp": "2026-11-27T21:29:17Z", "type": "compacted", "payload": {"message": "TASK011_COMPACTION_SUMMARY"}}

@@ -1,0 +1,25 @@
+{
+  "observations": [
+    {
+      "state": "busy",
+      "stop_reads": 0,
+      "result": false
+    },
+    {
+      "state": "unknown",
+      "stop_reads": 0,
+      "result": false
+    },
+    {
+      "state": null,
+      "stop_reads": 0,
+      "result": false
+    },
+    {
+      "state": "idle",
+      "fresh_predicate_calls": 1,
+      "result": true
+    }
+  ],
+  "native_invocations": 0
+}

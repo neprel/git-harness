@@ -1,0 +1,12 @@
+{
+  "base_image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+  "native_invocations": 0,
+  "model_requests": 0,
+  "base_architecture": "arm64",
+  "inner_sha256": "8545c51c318d7ec09ee8f3d30003d661cfee839e473796dfc046c77980de5dfa",
+  "mounts": [],
+  "provision_network": "bridge",
+  "result": "failed",
+  "error": "AssertionError()",
+  "container_removed": true
+}

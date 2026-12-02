@@ -1,0 +1,17 @@
+{
+  "interrupted_before_completion": true,
+  "recovered_session": "a60a3a25-8304-42f9-8a20-28e72704f8c6",
+  "reused_session": "a60a3a25-8304-42f9-8a20-28e72704f8c6",
+  "native_candidates": 1,
+  "canonical_events": 4,
+  "canonical_prefix_unchanged": true,
+  "reuse_index_bytes_unchanged": true,
+  "pending_cleared": true,
+  "context_omissions": [
+    {
+      "reason": "antigravity.default_assistant_image_context_omitted",
+      "count": 1
+    }
+  ],
+  "source": "synthetic portable fixture only; not a cross-harness route"
+}

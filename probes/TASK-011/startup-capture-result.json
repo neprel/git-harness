@@ -1,0 +1,59 @@
+{
+  "result": "passed_diagnostic_only",
+  "outcome": "startup_succeeded_not_reproduced",
+  "freeze": "11403cd",
+  "preflight": "5972bdb",
+  "source_revision": "dba5eafb92bc84bfd4f5720e273ef29624301fca",
+  "wheel_sha256": "6317aa8dd9919d2e5711a28b9af8b91050dfa20e811078ec404e021fba9b2272",
+  "capsule_sha256": "9dc741cbe99c6322a7360915de31d0697c13e4623542dff85ba62e4136463e53",
+  "driver_sha256": "1ffeb552e358dc68038a17015e9d6cf49b57e6e02f766cdac91a7cb75926944c",
+  "image": "sha256:885ac25fdcf723ac100e9e50c48ecec2a97328e4995689be280490f96ef109b6",
+  "actual_Core_startups": 1,
+  "actual_USER_messages": 0,
+  "actual_provider_requests": 0,
+  "all_provider_HTTP_attempts": [],
+  "provider_rejections": [],
+  "initialized": true,
+  "Core_exit": 0,
+  "actual_private_exception_records": [],
+  "observer_health": {
+    "exit": 0,
+    "stdout": "{\"installed_origin\": \"/tmp/task011-installed/lib/python3.12/site-packages/git_harness/__init__.py\", \"observer_origin\": \"/tmp/task011-installed/lib/python3.12/site-packages/task011_startup_observer.py\", \"product_files_exact\": 72, \"automatic_pth_trace\": true, \"synthetic_caught_exit\": 5, \"native_invocations\": 0}\n",
+    "stderr": ""
+  },
+  "health_record_separate": true,
+  "known_native": [
+    {
+      "pid": 55,
+      "created_at": 1795944042.31
+    },
+    {
+      "pid": 78,
+      "created_at": 1795944042.69
+    }
+  ],
+  "forced_cleanup": [],
+  "remaining_known_native": [],
+  "exports": {
+    "before": true,
+    "after": true,
+    "capsule_final": true
+  },
+  "evidence_copy_exit": 0,
+  "container_removed": true,
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "final_subtree_audit": "passed original foundation finally and independently checked copied trace offline",
+  "mounts": [],
+  "network": "none",
+  "qualification": "Startup succeeded, not reproduced; no actual caught exception emitted. Original8fa/97ec refusal cause remains unknown. This is no product fix, full composition/runtime/capability or TASK acceptance. No additional launch/retry authorized."
+}

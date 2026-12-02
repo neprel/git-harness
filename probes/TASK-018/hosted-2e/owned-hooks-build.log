@@ -1,0 +1,40 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 617B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/git-harness-task018-remaining-diagnostics:current
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/4] FROM docker.io/library/git-harness-task018-remaining-diagnostics:current@sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e
+#4 resolve docker.io/library/git-harness-task018-remaining-diagnostics:current@sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 3.63MB 0.0s done
+#5 DONE 0.0s
+
+#6 [2/4] WORKDIR /workspace/works
+#6 CACHED
+
+#7 [3/4] COPY works /workspace/works
+#7 DONE 0.1s
+
+#8 [4/4] RUN uv run --locked --offline --no-sync python -c "from pathlib import Path; import git_harness; root=Path(git_harness.__file__).parent; files=[p for p in root.rglob('*') if p.suffix in {'.py','.ts','.js'}]; assert len(files)==111; assert all(p.read_bytes()==(Path('src/git_harness')/p.relative_to(root)).read_bytes() for p in files); print('111 current installed runtime files exact')"
+#8 0.080 111 current installed runtime files exact
+#8 DONE 0.1s
+
+#9 exporting to image
+#9 exporting layers 0.1s done
+#9 exporting manifest sha256:00de3c1c7a5bf0af831eb7ee94f20bc494e6d17810a8f6ae51b19c7382731bd8 done
+#9 exporting config sha256:431f568309746f42ce65d89b78fcb6ed1111971cb47829a2ef9f78c86aa5081d done
+#9 exporting attestation manifest sha256:2988f448e1adb70ba6218ac1820fbdeb240ebe41de106a9953174503ae290cb3 done
+#9 exporting manifest list sha256:0f09ff449c99e4d52d3b17265c7ff248d7ed04443b376f3991af0480dd05381c done
+#9 naming to docker.io/library/git-harness-task018-owned-hooks:current done
+#9 unpacking to docker.io/library/git-harness-task018-owned-hooks:current 0.0s done
+#9 DONE 0.1s

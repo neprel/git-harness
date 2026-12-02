@@ -1,0 +1,8 @@
+{
+  "initialized-sidecar-result/capsule.json": "5a9bdc4b129f1b4820680ab382e62b4befe6676328ecf35add2c92434a2ef797",
+  "initialized-sidecar-result/driver.json": "bdb1d5fae30294d199e417b36d526e9bcc2f9591036eee6a0687bfc46e4032e3",
+  "initialized-sidecar-result/driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "initialized-sidecar-result/driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "initialized-sidecar-result/initialize.json": "b46da1e1530278e7009b0bc186b674fb060d7f5de319601ca83fff862129ed09",
+  "initialized-sidecar-result/initialize.trace": "e1e16c549cbed8baa2888b68b6aa88775059ce48ee060bd4152c982f5f641c1f"
+}

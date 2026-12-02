@@ -1,0 +1,115 @@
+{
+  "artifact_sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+  "native_executions": 0,
+  "scoped_descriptors": {
+    "GetCascadeModelConfigDataRequest": {
+      "offset": "0x70d5b44",
+      "sha256": "10f928a84e33299bfe5eeabb59e9348f4cdda5d2fd95d462808cdee0fa972bfb",
+      "fields": []
+    },
+    "SendUserCascadeMessageRequest": {
+      "offset": "0x70d3b78",
+      "sha256": "74ec1d1de5b07496f98f6109d44912d2a558db1ff578d049a7a1c04b3aa736d9",
+      "fields": [
+        {
+          "number": 1,
+          "name": "cascade_id",
+          "type": 9
+        },
+        {
+          "number": 2,
+          "name": "items",
+          "type": 11,
+          "type_name": ".exa.codeium_common_pb.TextOrScopeItem"
+        },
+        {
+          "number": 5,
+          "name": "cascade_config",
+          "type": 11,
+          "type_name": ".exa.cortex_pb.CascadeConfig"
+        }
+      ]
+    },
+    "SendUserCascadeMessageResponse": {
+      "offset": "0x70d42e5",
+      "sha256": "b270fdb567389d98c55063bd1840a46ca744cec545ca0653de10bf9108cfd7d2",
+      "fields": []
+    }
+  },
+  "request_type_offsets": {
+    "CascadeId": 16,
+    "Items": 32,
+    "CascadeConfig": 176,
+    "CustomAgentSpec": 184
+  },
+  "catalog_route": "/exa.language_server_pb.LanguageServerService/GetCascadeModelConfigData",
+  "status_model_type_offsets": {
+    "*types.StatusLineModelInfo": {
+      "ID": 0,
+      "DisplayName": 16
+    },
+    "*types.StatusLineData": {
+      "Model": 80
+    }
+  },
+  "status_label_branch_instructions": {
+    "0xa934a74": "649445a9050400f9",
+    "0xa934a90": "040000f9639045a9040c00f9",
+    "0xa934ac4": "030800f9802800f9"
+  },
+  "call_targets": [
+    {
+      "elf_call_target": "0x9f71f00",
+      "function": "google3/third_party/jetski/language_server_pb/language_server_go_proto_connect.NewLanguageServerServiceHandler"
+    },
+    {
+      "elf_call_target": "0x7ab3670",
+      "function": "net/http.(*ServeMux).Handle"
+    },
+    {
+      "elf_call_target": "0xa0c2820",
+      "function": "google3/third_party/golang/connectrpc_com/connect/v/v1/connect.NewUnaryHandler"
+    },
+    {
+      "elf_call_target": "0x9bc7a50",
+      "function": "google3/third_party/jetski/cli/backend/backend.(*ServerBackend).buildCascadeConfigAndAgentSpec"
+    },
+    {
+      "elf_call_target": "0x9bcceb0",
+      "function": "google3/third_party/jetski/cli/backend/backend.(*ServerBackend).ConversationModel"
+    },
+    {
+      "elf_call_target": "0x9bc7ef0",
+      "function": "google3/third_party/jetski/cli/backend/backend.(*ServerBackend).buildCascadeConfigInternal"
+    },
+    {
+      "elf_call_target": "0x9bc93e0",
+      "function": "google3/third_party/jetski/cli/backend/backend.(*ServerBackend).sendUserCascadeMessage"
+    },
+    {
+      "elf_call_target": "0xa56e000",
+      "function": "google3/third_party/jetski/language_server/language_server.asConnectError"
+    }
+  ],
+  "sparse_instructions": {
+    "0xa5db3c4": "cf5ae697",
+    "0xa5db44c": "89605397",
+    "0x9f852ac": "630e00f063c01591e4f74bf9031000a9",
+    "0x9f85380": "c14cfeb021b81091e20880d2e30300aae40308aae5037fb2e60305aa00b200f0008029911ff50494",
+    "0x9bc9100": "54faff97e03700f9e13f00f9",
+    "0x9bc7a80": "0c150094e1ff4039250040d2e10b47a9e30300aae4031faae02f40f915010094",
+    "0x9bc9360": "e23740f9e33f40f9e28f0da9",
+    "0x9bee3cc": "418b41a9e10b05a9",
+    "0x9bee428": "e52f40f9",
+    "0x9bee474": "e41f40f904940aa9e41b40f9",
+    "0x9bee498": "d26bff97",
+    "0xa56f5a4": "043c41f9e59340f9a30040f9e00301aae10b51a980003fd6e04300f9",
+    "0xa56f604": "a10200b5",
+    "0xa56f640": "1ffc00a9e1031faae2031faafdfb7fa9",
+    "0xa56f658": "e00301aae10302aa68faff97e20301aae10300aae0031faafdfb7fa9ff030491c0035fd6",
+    "0x9bccf54": "045840f9402601f000801691e30302aae20301aae10304aa113b679761010036",
+    "0x9bccf9c": "e03740f9002840f9"
+  },
+  "finding": "normal TUI passes current backend-selected model config in request field5; server returns empty success only after backend call without error",
+  "limits": "source path only; no live Connect/catalog/config/send acceptance; empty success has no native recipient/content echo"
+}

@@ -1,0 +1,26 @@
+{
+  "result": "passed",
+  "revision": "8f1c09e",
+  "raw_SHA_Git_files": 367,
+  "actual_HTTP": 8,
+  "MAIN": 6,
+  "TITLE": 2,
+  "normal_Core_exits": [
+    0,
+    5,
+    0,
+    0
+  ],
+  "prior_model_context_pairs": {
+    "TASK011_CORE_RESUME": 4,
+    "TASK011_CORE_IMPORTED": 5
+  },
+  "C_completed_idle_empty_queue": true,
+  "C_native_prefix_preserved_appended": true,
+  "canonical_events": 12,
+  "forced_cleanup": [],
+  "known_remaining": [],
+  "copied_trace_audit": "passed",
+  "complete_exports": 3,
+  "reviewer_native_Docker": 0
+}

@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task016-review-codex-budget-9f7p_iyv/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 100 items
+
+tests/unit/test_codex_adapter.py ........                                [  8%]
+tests/unit/test_codex_storage.py ....................................... [ 47%]
+.................                                                        [ 64%]
+tests/unit/test_codex_history.py ....................................    [100%]
+
+============================= 100 passed in 1.87s ==============================

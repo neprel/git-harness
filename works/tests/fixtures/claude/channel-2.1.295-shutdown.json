@@ -1,0 +1,48 @@
+{
+  "managed_hook_processes": {
+    "216": {
+      "pid": 216,
+      "birth": 1796006550.94,
+      "ppid": 61,
+      "observed_ns": 1796006551826496535
+    }
+  },
+  "original_owner": {
+    "agent_id": "uncommon-marlin-gaj5",
+    "process": {
+      "pid": 61,
+      "created_at": 1796006535.52
+    },
+    "runtime_id": "claude-channel-v1:{\"target\":\"/tmp/task027-observation/work/selected/channel.json\",\"cwd\":\"/tmp/task027-observation/work\",\"home\":\"/tmp/task027-observation/home/.claude\",\"sid\":\"27000000-0000-4000-8000-000000000001\",\"parent\":{\"pid\":61,\"created_at\":1796006535.52},\"boot\":\"os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090\"}"
+  },
+  "channel_endpoint": "http://127.0.0.1:35391/claude-channel/v1/141/0x1.ac338a2ee147bp+30/7e2f1a9187644eb98401593ec6c9c084",
+  "timer": {
+    "id": "45ce97ac8f1b4b6892fea0f3e3aca0b5",
+    "pid": 188,
+    "created_at": 1796006543.0,
+    "agent_id": "uncommon-marlin-gaj5",
+    "cwd": "/tmp/task027-observation/work",
+    "command": [
+      "/workspace/works/.venv/bin/python",
+      "-I",
+      "-B",
+      "-m",
+      "git_harness",
+      "timer",
+      "--every",
+      "1h",
+      "--check-interval",
+      "1h",
+      "--name",
+      "TASK027-never-fires",
+      "--target",
+      "/tmp/task027-observation/work/selected/channel.json",
+      "--timeout",
+      "15s"
+    ],
+    "name": "TASK027-never-fires",
+    "status": "running"
+  },
+  "exit_submitted_ns": 1796006550365658174,
+  "native_exit": 0
+}

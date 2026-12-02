@@ -1,0 +1,288 @@
+"""One native child is simulated; no client, inference or user state is used."""
+
+import hashlib
+import os
+import subprocess
+from types import SimpleNamespace
+
+import psutil
+import pytest
+
+from git_harness.errors import GitHarnessError
+from git_harness.harnesses.claude import read_context, supervisor
+from git_harness.harnesses.claude.metadata import MetadataUnknown, Observation
+from git_harness.session import RegistrationReceipt, Target
+
+pytestmark = pytest.mark.unit
+SID = "10000000-0000-4000-8000-000000000000"
+
+
+@pytest.fixture
+def owned(workspace, monkeypatch):
+    client = workspace.work / "claude"
+    client.write_bytes(b"fixture executable bytes; never executed")
+    monkeypatch.setattr(supervisor, "supported_platform", lambda: True)
+    monkeypatch.setattr(supervisor, "local_boot", lambda: "linux::fixture-boot")
+    monkeypatch.setattr(
+        supervisor.metadata, "_EXECUTABLE_HASHES", {hashlib.sha256(client.read_bytes()).hexdigest()}
+    )
+    helper = SimpleNamespace(pid=41, create_time=lambda: 100)
+    process = SimpleNamespace(
+        pid=42,
+        create_time=lambda: 101,
+        ppid=lambda: 41,
+        uids=lambda: SimpleNamespace(real=os.geteuid()),
+    )
+    monkeypatch.setattr(supervisor, "_process", lambda pid=None: helper if pid is None else process)
+    calls = []
+    env = dict(workspace.environment)
+    target = Target((workspace.work / "agent.json").resolve(), workspace.work.resolve())
+    descriptor = {"agent_id": "original", "harness": "claude", "claude": {"session_id": SID}}
+
+    class Child:
+        pid = 42
+        returncode = None
+        steps = 2
+        native_code = 0
+
+        def poll(self):
+            return self.returncode
+
+        def wait(self, timeout=None):
+            if timeout is not None:
+                self.steps -= 1
+                # A later publication does not change the captured original label.
+                descriptor["agent_id"] = "newer"
+            else:
+                self.steps = 0
+            if self.steps <= 0:
+                self.returncode = self.native_code
+                return self.returncode
+            raise subprocess.TimeoutExpired("simulated native child", timeout)
+
+    child = Child()
+
+    def popen(args, **kwargs):
+        calls.append(("spawn", args, kwargs))
+        assert kwargs["env"] == env and kwargs["env"] is not env
+        return child
+
+    monkeypatch.setattr(supervisor.subprocess, "Popen", popen)
+    metadata = Observation(
+        42, "native-start", "linux::fixture", "fixture", workspace.work.resolve(), SID, "idle"
+    )
+    monkeypatch.setattr(supervisor.metadata, "observe", lambda *args: metadata)
+    monkeypatch.setattr(supervisor.TmuxTransport, "discover_current", lambda *args: {})
+
+    def register(target, native, adapter, timeout, **kwargs):
+        calls.append(("register", native))
+        assert kwargs["return_receipt"] and timeout > 0
+        assert read_context.home(native) == supervisor.native_home(env)
+        return RegistrationReceipt(descriptor, None)
+
+    monkeypatch.setattr(supervisor, "register", register)
+    monkeypatch.setattr(
+        supervisor, "HistoryStore", lambda target, environment: (target, environment)
+    )
+
+    def sync(store, adapters, environment, request):
+        assert child.poll() is not None
+        calls.append(("sync", request, dict(environment)))
+
+    def stop(target, timeout, **kwargs):
+        assert child.poll() is not None and timeout > 0
+        calls.append(("stop", kwargs))
+
+    monkeypatch.setattr(supervisor, "synchronize", sync)
+    monkeypatch.setattr(supervisor, "stop_workers", stop)
+    adapter = SimpleNamespace(name="claude")
+    return SimpleNamespace(
+        client=client,
+        target=target,
+        env=env,
+        calls=calls,
+        child=child,
+        process=process,
+        descriptor=descriptor,
+        adapter=adapter,
+        adapters={"claude": adapter},
+    )
+
+
+def run(owned, resumed=False):
+    return supervisor.supervise(
+        owned.target,
+        owned.target.launch_directory,
+        owned.env,
+        owned.client,
+        SID,
+        resumed,
+        owned.adapter,
+        owned.adapters,
+    )
+
+
+def test_unverified_custom_project_layout_refuses_before_spawning(owned):
+    owned.env["CLAUDE_CODE_PROJECT_DIR_NAME"] = "custom"
+    with pytest.raises(supervisor.OwnedUnknown, match="project layouts"):
+        run(owned)
+    assert owned.calls == []
+
+
+@pytest.mark.parametrize("resumed,option", [(False, "--session-id"), (True, "--resume")])
+def test_one_child_original_receipt_only_at_child_exit(owned, resumed, option):
+    assert run(owned, resumed) == 0
+    assert [call[0] for call in owned.calls] == ["spawn", "register", "sync", "stop"]
+    assert owned.calls[0][1] == [str(owned.client), option, SID]
+    assert owned.calls[0][2]["close_fds"] is True and "shell" not in owned.calls[0][2]
+    request = owned.calls[2][1]
+    stopped = owned.calls[3][1]
+    assert request.expected_owner == stopped["expected_owner"]
+    assert request.expected_owner.agent_id == stopped["agent_id"] == "original"
+    assert request.expected_source.session_id == stopped["session_id"] == SID
+    assert owned.descriptor["agent_id"] == "newer"
+
+
+def test_failed_final_sync_still_stops_original_owner(owned, monkeypatch):
+    def fail(*args):
+        owned.calls.append(("sync-failed", args[-1]))
+        raise GitHarnessError("fixture", "synthetic sync failure")
+
+    monkeypatch.setattr(supervisor, "synchronize", fail)
+    assert run(owned) == 1
+    assert owned.calls[-1][0] == "stop"
+    assert owned.calls[-1][1]["expected_owner"].agent_id == "original"
+
+
+def test_final_stop_failure_is_reported(owned, monkeypatch):
+    def fail(*args, **kwargs):
+        raise GitHarnessError("fixture", "synthetic stop failure")
+
+    monkeypatch.setattr(supervisor, "stop_workers", fail)
+    assert run(owned) == 1
+
+
+@pytest.mark.parametrize("code,expected", [(7, 7), (-15, 143)])
+def test_native_failure_status_is_preserved(owned, code, expected):
+    owned.child.native_code = code
+    assert run(owned) == expected
+
+
+def test_registration_failure_never_adopts_newest_label(owned, monkeypatch):
+    def fail(*args, **kwargs):
+        owned.calls.append(("register-failed",))
+        raise GitHarnessError("fixture", "registration conflict")
+
+    monkeypatch.setattr(supervisor, "register", fail)
+    assert run(owned) == 1
+    assert [call[0] for call in owned.calls] == ["spawn", "register-failed"]
+
+
+def test_missing_metadata_never_registers_or_finalizes(owned, monkeypatch, capsys):
+    def missing(*args):
+        raise MetadataUnknown("not ready")
+
+    monkeypatch.setattr(supervisor.metadata, "observe", missing)
+    assert run(owned) == 1
+    assert [call[0] for call in owned.calls] == ["spawn"]
+    assert "did not confirm init" in capsys.readouterr().err
+
+
+def test_short_lived_child_keeps_its_native_exit(owned, monkeypatch):
+    owned.child.steps = 0
+    owned.child.native_code = 7
+
+    def process(pid=None):
+        if pid is not None:
+            raise psutil.NoSuchProcess(pid)
+        return SimpleNamespace(pid=41, create_time=lambda: 100)
+
+    monkeypatch.setattr(supervisor, "_process", process)
+    assert run(owned) == 7
+    assert [call[0] for call in owned.calls] == ["spawn"]
+
+
+def test_wrong_child_parent_cannot_register(owned):
+    owned.process.ppid = lambda: 999
+    assert run(owned) == 1
+    assert [call[0] for call in owned.calls] == ["spawn"]
+
+
+def test_unknown_native_build_and_platform_refuse_before_spawn(owned, monkeypatch):
+    monkeypatch.setattr(supervisor.metadata, "_EXECUTABLE_HASHES", set())
+    with pytest.raises(supervisor.OwnedUnknown):
+        run(owned)
+    assert owned.calls == []
+    monkeypatch.setattr(supervisor, "supported_platform", lambda: False)
+    with pytest.raises(supervisor.OwnedUnknown):
+        run(owned)
+    assert owned.calls == []
+
+
+def test_caller_profile_change_cannot_change_finalization_environment(owned, monkeypatch):
+    original_home = owned.env["CLAUDE_CONFIG_DIR"]
+    original_wait = owned.child.wait
+
+    def wait(timeout=None):
+        owned.env["CLAUDE_CONFIG_DIR"] = "/other-native-profile"
+        return original_wait(timeout)
+
+    monkeypatch.setattr(owned.child, "wait", wait)
+    assert run(owned) == 0
+    sync = next(call for call in owned.calls if call[0] == "sync")
+    assert sync[2]["CLAUDE_CONFIG_DIR"] == original_home
+
+
+def test_ctrl_c_does_not_finalize_a_still_running_child(owned, monkeypatch):
+    original_wait = owned.child.wait
+    interrupted = []
+
+    def wait(timeout=None):
+        if not interrupted:
+            interrupted.append(True)
+            assert not any(call[0] == "sync" for call in owned.calls)
+            raise KeyboardInterrupt
+        return original_wait(timeout)
+
+    monkeypatch.setattr(owned.child, "wait", wait)
+    assert run(owned) == 0
+    assert interrupted == [True]
+    assert [call[0] for call in owned.calls] == ["spawn", "register", "sync", "stop"]
+
+
+def test_unrelated_registration_reply_cannot_become_cleanup_receipt(owned, monkeypatch):
+    monkeypatch.setattr(
+        supervisor,
+        "register",
+        lambda *args, **kwargs: RegistrationReceipt(
+            {"agent_id": "newer", "harness": "other", "other": {"session_id": SID}}, None
+        ),
+    )
+    assert run(owned) == 1
+    assert [call[0] for call in owned.calls] == ["spawn"]
+
+
+def test_foreign_child_uid_cannot_register(owned):
+    owned.process.uids = lambda: SimpleNamespace(real=os.geteuid() + 1)
+    assert run(owned) == 1
+    assert [call[0] for call in owned.calls] == ["spawn"]
+
+
+def test_init_budget_expiry_does_not_end_the_native_child_early(owned, monkeypatch, capsys):
+    clock = [0]
+    original_wait = owned.child.wait
+    monkeypatch.setattr(supervisor.time, "monotonic", lambda: clock[0])
+
+    def missing(*args):
+        raise MetadataUnknown("not ready")
+
+    def wait(timeout=None):
+        clock[0] += 20
+        return original_wait(timeout)
+
+    monkeypatch.setattr(supervisor.metadata, "observe", missing)
+    monkeypatch.setattr(owned.child, "wait", wait)
+    assert run(owned) == 1
+    assert clock[0] == 40 and owned.child.returncode == 0
+    assert [call[0] for call in owned.calls] == ["spawn"]
+    assert capsys.readouterr().err.count("did not confirm init") == 1

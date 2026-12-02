@@ -1,0 +1,2 @@
+$ uv run --locked python scripts/lint_workflows.py
+Existing checksum-pinned actionlint1.7.12; all root workflow files; exit0, no diagnostics.

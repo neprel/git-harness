@@ -1,0 +1,58 @@
+{
+  "audited_root_invocations": 3,
+  "scope": "fresh interactive onboarding observation only; interrupted; no lifecycle claim",
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "client": {
+    "version": "2.1.295",
+    "sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+    "lock_sha256": "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b",
+    "architecture": "aarch64",
+    "elf_machine": 183
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "version": {
+    "exit": 0
+  },
+  "help": {
+    "exit": 0
+  },
+  "session_id": "cbb38f91-9d2a-406d-b77a-23d8df897f32",
+  "test_user_gateway_settings": {
+    "forceLoginMethod": "gateway",
+    "forceLoginGatewayUrl": "http://127.0.0.1:33615",
+    "scope": "private user settings only; no auth/onboarding state"
+  },
+  "print": {
+    "exit": 0
+  },
+  "provider_rejections": [],
+  "provider_requests": 0,
+  "local_head_requests": [],
+  "onboarding": {
+    "pid": 54,
+    "arguments": [
+      "--strict-mcp-config",
+      "--session-id",
+      "cbb38f91-9d2a-406d-b77a-23d8df897f32",
+      "--model",
+      "claude-haiku-4-5-20251001",
+      "--no-chrome",
+      "TASK012_FIRST_SYNTHETIC_PROMPT"
+    ],
+    "exit": -9,
+    "interrupted_after_initial_observation": true,
+    "normal_default_theme_selected": true,
+    "normal_own_test_api_key_confirmed": true
+  },
+  "initial_ui_captured_bytes": 4168,
+  "result": "passed"
+}

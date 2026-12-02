@@ -1,0 +1,49 @@
+........................................................................ [ 20%]
+........................................................................ [ 40%]
+........................................................................ [ 60%]
+........................................................................ [ 80%]
+....................................................................     [100%]
+================================ tests coverage ================================
+______________ coverage: platform darwin, python 3.12.13-final-0 _______________
+
+Name                                             Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------------
+src/git_harness/__init__.py                          1      0      0      0   100%
+src/git_harness/__main__.py                          2      2      0      0     0%   3-5
+src/git_harness/cli.py                              49      0     12      0   100%
+src/git_harness/commands/__init__.py                12      0      0      0   100%
+src/git_harness/commands/base.py                     6      0      0      0   100%
+src/git_harness/commands/check.py                   21      0      6      0   100%
+src/git_harness/commands/config.py                  15      0      0      0   100%
+src/git_harness/commands/init.py                    48      0     18      0   100%
+src/git_harness/commands/message.py                 12      0      0      0   100%
+src/git_harness/commands/prime.py                    9      0      0      0   100%
+src/git_harness/commands/run.py                     12      0      0      0   100%
+src/git_harness/commands/stop.py                    16      0      0      0   100%
+src/git_harness/commands/sync.py                    16      0      0      0   100%
+src/git_harness/commands/timer.py                   16      0      0      0   100%
+src/git_harness/commands/watcher.py                 17      0      0      0   100%
+src/git_harness/defaults.py                         47      0      0      0   100%
+src/git_harness/delivery.py                         16      0      0      0   100%
+src/git_harness/errors.py                           16      0      0      0   100%
+src/git_harness/harnesses/__init__.py                8      0      0      0   100%
+src/git_harness/harnesses/base.py                  120      0      0      0   100%
+src/git_harness/harnesses/claude/__init__.py         0      0      0      0   100%
+src/git_harness/harnesses/claude/adapter.py         21      0      0      0   100%
+src/git_harness/harnesses/codex/__init__.py          0      0      0      0   100%
+src/git_harness/harnesses/codex/adapter.py          21      0      0      0   100%
+src/git_harness/harnesses/opencode/__init__.py       0      0      0      0   100%
+src/git_harness/harnesses/opencode/adapter.py       21      0      0      0   100%
+src/git_harness/harnesses/pi/__init__.py             0      0      0      0   100%
+src/git_harness/harnesses/pi/adapter.py             21      0      0      0   100%
+src/git_harness/history.py                          71      0      0      0   100%
+src/git_harness/options.py                          16      0      2      0   100%
+src/git_harness/processes.py                         5      0      0      0   100%
+src/git_harness/session.py                         288      6    122      4    98%   203, 242-245, 427, 438
+src/git_harness/tmux.py                              0      0      0      0   100%
+src/git_harness/validation.py                       62      0     20      0   100%
+--------------------------------------------------------------------------------------------
+TOTAL                                              985      8    180      4    99%
+Coverage JSON written to file ../probes/TASK-003/coverage-full.json
+Required test coverage of 85% reached. Total coverage: 98.97%
+356 passed, 1 deselected in 4.94s

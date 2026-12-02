@@ -1,0 +1,13 @@
+{
+  "native_invocations": 0,
+  "controller_AST_equal_after_three_private_path_substitutions": true,
+  "observer_exact_original_bytes": true,
+  "wire_shapes_exact_after_removing_historical_source_metadata": true,
+  "current_runtime_no_frozen_package": true,
+  "files": {
+    "works/tests/native/claude/capsule.py": "fa290dc918d7c171102aa9769eed29bd4b61907fbe060fc184650931f7685bc8",
+    "works/tests/native/claude/controller.py": "878a1ed22bbeabe33a1c9631fb178bdea8388b9b04d04c485c81023d44e03b28",
+    "works/tests/native/claude/owned_probe_observer.py": "067ec8a5efa08b409c9afbe8118461b9335fd02ac07a174f4afdeb3d1b5c256f",
+    "works/tests/native/claude/wire.json": "0c3d1e501bef4ce1cd0461eac391589524d7e06e35dcf49d56a989b176d03d68"
+  }
+}

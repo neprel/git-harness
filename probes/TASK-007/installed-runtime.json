@@ -1,0 +1,1 @@
+{"python": "3.13.0 (main, Oct 16 2024, 08:05:40) [Clang 18.1.8 ]", "package_origin": "/Users/neprel/.cache/uv/archive-v0/-dRNFBVicXl_EQr0/lib/python3.13/site-packages/git_harness/__init__.py", "requirements": ["croniter>=7.0.0", "psutil>=7", "unique-namer>=1", "watchdog>=6"], "pytest": "9.2.0", "croniter": "7.0.0"}

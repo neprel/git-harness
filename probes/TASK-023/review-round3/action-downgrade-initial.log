@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/neprel/W/Dev/N/git-harness/probes/TASK-023/review-round3/reproduce-action-downgrade.py", line 37, in <module>
+    report["delivery_status"] = str(deliver(target, {"fake": adapter}, "state-loss-test", 1).status)
+                                    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/git-harness-review-TASK-023-r3/works/src/git_harness/delivery.py", line 82, in deliver
+    adapter = adapters.get(data["harness"])
+              ^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'

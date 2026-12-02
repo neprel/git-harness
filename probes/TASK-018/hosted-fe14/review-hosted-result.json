@@ -1,0 +1,24 @@
+{
+  "head_sha": "fe14cfd10efb9780442802be823545f2363570aa",
+  "run_id": 46803259724,
+  "artifact_id": 15567913120,
+  "zip_sha256": "9c96eef98316d07fbd055f38f7de0dc05bff5959c84705dfec9946ac09d53ebe",
+  "live_digest_head_run_verified": true,
+  "six_saved_json_match_archive": true,
+  "head_and_pr_checkout_full_tree_equal": true,
+  "totals": {
+    "tests": 11,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "passed": 10,
+  "only_failed_case": "antigravity-delivery watcher45s deadline",
+  "timer_not_started": true,
+  "provider_refusals": 0,
+  "rendered_reply_fresh_frame_and_completion_results_not_established": true,
+  "missing_persisted_marker_not_proof_of_missing_displayed_reply": true,
+  "ci_status": "completed",
+  "ci_conclusion": "failure",
+  "reviewer_native_executions": 0
+}

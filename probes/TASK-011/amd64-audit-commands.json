@@ -1,0 +1,111 @@
+[
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "archive",
+      "--format=tar",
+      "-o",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task011-audit-snapshot-lrnep0m1/works.tar",
+      "bdf36bb",
+      "works"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/amd64",
+      "--init",
+      "--network",
+      "none",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--cap-add",
+      "SYS_PTRACE",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:36e4da25c8e6850c5bb2f83e39d11d0c5bddd810ec040111bfd299e9eb36c8a8",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "e86942463c7dfed67537f2a97c4aaa75ef9abfbc730d0139c488497e46c4cc10"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task011-audit-snapshot-lrnep0m1/works.tar",
+      "e86942463c7dfed67537f2a97c4aaa75ef9abfbc730d0139c488497e46c4cc10:/tmp/works.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-011/isolation-probe.py",
+      "e86942463c7dfed67537f2a97c4aaa75ef9abfbc730d0139c488497e46c4cc10:/tmp/isolation-probe.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "e86942463c7dfed67537f2a97c4aaa75ef9abfbc730d0139c488497e46c4cc10",
+      "/bin/sh",
+      "-c",
+      "mkdir -p /workspace && tar -xf /tmp/works.tar -C /workspace && rm /tmp/works.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "e86942463c7dfed67537f2a97c4aaa75ef9abfbc730d0139c488497e46c4cc10"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "e86942463c7dfed67537f2a97c4aaa75ef9abfbc730d0139c488497e46c4cc10",
+      "/usr/local/bin/python",
+      "/tmp/isolation-probe.py"
+    ],
+    "exit": 4
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "e86942463c7dfed67537f2a97c4aaa75ef9abfbc730d0139c488497e46c4cc10"
+    ],
+    "exit": 0
+  }
+]

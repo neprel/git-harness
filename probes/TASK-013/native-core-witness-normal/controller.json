@@ -1,0 +1,79 @@
+{
+  "forced_tui": false,
+  "forced_server": false,
+  "backend_pid": 45,
+  "backend_url": "http://127.0.0.1:41489",
+  "sessions": [
+    "ses_ddeb54ff2ffeVehXSYFnLi0Bx2",
+    "ses_ddeb54fecffe3H2v6ppRsIv3V9"
+  ],
+  "tui_pid": 53,
+  "external_check": {
+    "exit": 0,
+    "report": {
+      "agent_id": "genial-angora-cx89",
+      "available": true,
+      "harness": "opencode",
+      "history": {
+        "status": "disabled"
+      },
+      "session_id": "ses_ddeb54fecffe3H2v6ppRsIv3V9",
+      "status": "idle",
+      "target": "/tmp/task013/work/.harness/agent.json",
+      "timers": [],
+      "transports": [
+        {
+          "available": true,
+          "name": "native"
+        }
+      ],
+      "watchers": []
+    }
+  },
+  "published_worker": "c4cd731299d94db59012490cd429d167",
+  "old_callback_preserved_new_worker": true,
+  "lost_witness_check": {
+    "exit": 5,
+    "report": {
+      "agent_id": "genial-angora-cx89",
+      "available": null,
+      "harness": "opencode",
+      "history": {
+        "status": "disabled"
+      },
+      "session_id": "ses_ddeb54fecffe3H2v6ppRsIv3V9",
+      "status": "unknown",
+      "target": "/tmp/task013/work/.harness/agent.json",
+      "timers": [
+        {
+          "agent_id": "genial-angora-cx89",
+          "command": [
+            "/workspace/works/.venv/bin/python",
+            "/tmp/core-controller.py",
+            "/opt/native/opencode/node_modules/@opencode/cli-linux-arm64/bin/opencode"
+          ],
+          "created_at": 1795854872.22,
+          "cwd": "/tmp/task013/work",
+          "id": "c4cd731299d94db59012490cd429d167",
+          "pid": 44,
+          "status": "running"
+        }
+      ],
+      "transports": [
+        {
+          "available": null,
+          "name": "native"
+        }
+      ],
+      "watchers": []
+    }
+  },
+  "worker_unknown_and_delivery_deferred_after_loss": true,
+  "read_only_registration_bytes_unchanged": true,
+  "tui_exit": 0,
+  "cleanup_callback_dispose_observed": true,
+  "backend_alive_after_view": true,
+  "core_native_lifecycle": "registration/reinit/switch/external check/worker/lost witness verified",
+  "result": "passed",
+  "server_exit": 0
+}

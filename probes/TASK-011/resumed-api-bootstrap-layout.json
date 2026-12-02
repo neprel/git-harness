@@ -1,0 +1,62 @@
+[
+  {
+    "image": "sha256:3e1fb03db5c1d86acbd024a3a6f42a7521932605da3620a4fb175621d870cf9e",
+    "exit": 0,
+    "metadata": {
+      "python": "/usr/local/bin/python",
+      "version": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]",
+      "site_packages": [
+        "/usr/local/lib/python3.12/site-packages"
+      ],
+      "packages": {
+        "psutil": null,
+        "watchdog": null,
+        "unique-namer": null,
+        "croniter": null,
+        "pytest": null
+      },
+      "project_venv_exists": false,
+      "codex": {
+        "version": "0.165.0",
+        "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+        "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f",
+        "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2",
+        "actual_sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+      },
+      "native_processes": []
+    },
+    "stderr": "",
+    "removed_by_docker_rm": true,
+    "scope": "Python/manifest metadata only; no native command invoked"
+  },
+  {
+    "image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+    "exit": 0,
+    "metadata": {
+      "python": "/usr/local/bin/python",
+      "version": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]",
+      "site_packages": [
+        "/usr/local/lib/python3.12/site-packages"
+      ],
+      "packages": {
+        "psutil": null,
+        "watchdog": null,
+        "unique-namer": null,
+        "croniter": null,
+        "pytest": null
+      },
+      "project_venv_exists": true,
+      "codex": {
+        "version": "0.165.0",
+        "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+        "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f",
+        "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2",
+        "actual_sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+      },
+      "native_processes": []
+    },
+    "stderr": "",
+    "removed_by_docker_rm": true,
+    "scope": "Python/manifest metadata only; no native command invoked"
+  }
+]

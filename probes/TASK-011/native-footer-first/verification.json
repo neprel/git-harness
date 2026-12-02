@@ -1,0 +1,31 @@
+{
+  "result": "failed_original_observation_preserved",
+  "source_revision": "34169514dd058f0918b389245ca83a86cc8a60e0",
+  "capsule_sha256": "d0b5f0d6f93c5363a0b188b236ff743c7fd3eb90088ef73381e123c2aecfab40",
+  "controller_sha256": "f6ab0f00c2398f26b6edc8fb4bbf785910c501c8cb1e0a2a87ff30da2a4cbed3",
+  "native_tui_launches": 1,
+  "failure": "frozen readiness last8 rows misses inline footer above trailing blank rows; draft/resize/normalquit unexecuted",
+  "actual_raw_footer_sid": "01a2240f-365d-7cd2-b366-757d8501295e",
+  "initial_provider_requests": 2,
+  "forced_tui_cleanup": true,
+  "daemon_stop_exit": 0,
+  "tmux_server_exited": true,
+  "container_removed": true,
+  "secondary_cleanup_error": "SID equality assertion uses missing report.session_id because initial readiness never returned; actual raw Start/End SIDs agree",
+  "artifacts": {
+    "report.json": "76e081c7b590f229f96e960c855c3b9c8d78c9c953307c305a947708b315b808",
+    "driver.stdout": "76e081c7b590f229f96e960c855c3b9c8d78c9c953307c305a947708b315b808",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "final.txt": "efd9d11846947a447c681abc035041501b6b3dc810acf25047b49545af5cb552",
+    "commands.json": "642f66dda26e5e132af5b896c4f915725a30bc5fd120d757da75d441fda9bac1",
+    "footer.stdout": "f594d52e7bc25c1daf35ac43edc9f139aa8439ac8a73f6d9cbc90d95a41803cd",
+    "embedded-hooks.jsonl": "982cdaa92e5f6fe69e3634a813c5abce0a2b7d7b593a862aaec2c41269582807",
+    "footer-controller.json": "f594d52e7bc25c1daf35ac43edc9f139aa8439ac8a73f6d9cbc90d95a41803cd",
+    "driver.json": "e20151699c108ed77559b5b5d0ef84520cbd41c18783e4fd5c4de31a8b80565e",
+    "footer.trace": "57d0cf93a442401f0d14a3e7cb2a044bf6061ef36796726135c14f638292ddd6",
+    "footer-provider-count.json": "c2d1a9ae27edb3dbf55b7352de01a5a4971a811e1b3a7ea1beacb9ac979a8ede",
+    "final-styled.txt": "d3c14207d8fddc29304f3a6dc8a7c886570ec9ae774df7097ce03520a170886c",
+    "footer.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "limits": "No successful objective/native safe-input/draft/provider-delta/narrow/normalquit/product capability claim. No replay authorized by failure."
+}

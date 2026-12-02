@@ -1,0 +1,13 @@
+{
+  "audit_passed": true,
+  "complete_trace": true,
+  "trace_bytes": 94087,
+  "attempts": 1,
+  "whole_exit": 1,
+  "export_exit": 0,
+  "remove_exit": 0,
+  "removal_verified": true,
+  "duration_seconds": 5.707643,
+  "cause": "not recoverable from type-only exception evidence",
+  "native_retry": false
+}

@@ -1,0 +1,14 @@
+{
+  "source_revision": "ef99124e9bdf42dc3c9e9073262338197b9051f7",
+  "capsule_sha256": "29da44a5f8f846f1e9f27e1635c694973fdc253e5710addbebc5e8bbec632472",
+  "runtime_sources_exact_source_wheel_report": 60,
+  "child_inherits_real_write_history": true,
+  "child_outputs": {
+    "import": 5,
+    "recover": 0,
+    "reuse": 0
+  },
+  "controller_sha256": "eed30a001b0c14dc48d0abb85f0c582447bfc4e895f818239e45715bd22ce8fc",
+  "child_sha256": "4643685dd265c21afa0c856e59d6684546f53519741ddfddfbf6fe8f1978c553",
+  "independent_native_replay": false
+}

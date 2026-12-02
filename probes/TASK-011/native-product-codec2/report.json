@@ -1,0 +1,34 @@
+{
+  "audited_root_invocations": 2,
+  "codec_revision": "daa073de0528279b101a2010b7d3952c4ec7ff7d",
+  "codec_sha256": "a5247cab5db84bf77569cf7390095d3377a6c0a60754fd5215e4a569db10857f",
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "version": {
+    "exit": 0
+  },
+  "import": {
+    "session_id": "832c508b-9f5c-49db-b306-f59b8fac87a3",
+    "writer_losses": [],
+    "model_provider_omitted": true,
+    "repeated_text_tools_image_context_and_incremental_append": true
+  },
+  "exec": {
+    "exit": 0
+  },
+  "provider_rejections": [],
+  "provider_requests": 1,
+  "rollouts": [
+    "sessions/2026/11/27/rollout-2026-11-27T21-27-52-832c508b-9f5c-49db-b306-f59b8fac87a3.jsonl"
+  ],
+  "result": "passed"
+}

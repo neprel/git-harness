@@ -1,0 +1,19 @@
+{
+  "native_client_invocations": 0,
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "positive_grandchild": {
+    "child_loopback_connect": "captured"
+  },
+  "payload_hidden_and_ipv4_ipv6_sendto_sendmsg_sendmmsg_decoded": true,
+  "connect_external_attempt_rejected": true,
+  "sendto_external_attempt_rejected": true,
+  "sendmsg_external_attempt_rejected": true,
+  "result": "passed"
+}

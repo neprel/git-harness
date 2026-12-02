@@ -1,0 +1,41 @@
+{
+  "method": "reduced synthetic graph; hypothetical corrected cursor retains v2 label only for comparison",
+  "results": [
+    {
+      "reader": "prior_v2",
+      "cursor_labeled_v2": {
+        "harness": "claude",
+        "session_id": "27000000-0000-4000-8000-000000000001",
+        "format_version": "claude-2.1.209+2.1.295-graph-v2",
+        "record_count": 2,
+        "prefix_sha256": "123ff2a577b8856f4cf86e9fd219d54ef9d99b8eef4fd30e83d8b40936674358",
+        "byte_offset": 615,
+        "last_record_id": "3d116716-89f6-4bc2-90ba-47f47e9894a2",
+        "branch_head": "3d116716-89f6-4bc2-90ba-47f47e9894a2"
+      },
+      "roles": [
+        "assistant"
+      ]
+    },
+    {
+      "reader": "corrected_v3",
+      "cursor_labeled_v2": {
+        "harness": "claude",
+        "session_id": "27000000-0000-4000-8000-000000000001",
+        "format_version": "claude-2.1.209+2.1.295-graph-v2",
+        "record_count": 2,
+        "prefix_sha256": "123ff2a577b8856f4cf86e9fd219d54ef9d99b8eef4fd30e83d8b40936674358",
+        "byte_offset": 615,
+        "last_record_id": "3d116716-89f6-4bc2-90ba-47f47e9894a2",
+        "branch_head": "3d116716-89f6-4bc2-90ba-47f47e9894a2"
+      },
+      "roles": [
+        "user",
+        "assistant"
+      ]
+    }
+  ],
+  "indistinguishable_v2_cursor": true,
+  "different_portable_history": true,
+  "native_executions": 0
+}

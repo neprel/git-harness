@@ -1,0 +1,16 @@
+{
+  "outcome": "passed",
+  "metadata_rows": 28,
+  "retained_raw_hashes_verified": 48,
+  "internal_frame_hashes_verified": 8,
+  "probe_rows": 4,
+  "screens": 27,
+  "canonical_before": 2,
+  "canonical_after": 4,
+  "native_prefix_exact": true,
+  "prefix_bytes": 1061,
+  "after_bytes": 233670,
+  "provider_requests": 1,
+  "observer_errors": [],
+  "no_additional_native_execution": true
+}

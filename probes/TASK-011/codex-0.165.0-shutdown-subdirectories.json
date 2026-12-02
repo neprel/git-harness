@@ -1,0 +1,552 @@
+[
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/core/src/session?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "entries": [
+      {
+        "path": "codex-rs/core/src/session/active_plugin_inventory_tests.rs",
+        "type": "file",
+        "sha": "4c1433689e43d9c0e4bc18b5227839e1f6a422eb"
+      },
+      {
+        "path": "codex-rs/core/src/session/async_compaction.rs",
+        "type": "file",
+        "sha": "a9bba346d829ce0881240a7279a58af3a2d569e6"
+      },
+      {
+        "path": "codex-rs/core/src/session/async_compaction_tests.rs",
+        "type": "file",
+        "sha": "e4a048124b83f15ab2c5d23c33e39cfff556d70e"
+      },
+      {
+        "path": "codex-rs/core/src/session/code_mode_warning.rs",
+        "type": "file",
+        "sha": "87f122b065ea38d55dfd9b612bdb3dc84b9c31e8"
+      },
+      {
+        "path": "codex-rs/core/src/session/code_mode_warning_tests.rs",
+        "type": "file",
+        "sha": "ed393d870efe57890b8d9d282c881f076886c2aa"
+      },
+      {
+        "path": "codex-rs/core/src/session/config_refresh.rs",
+        "type": "file",
+        "sha": "08a99f81dc219661c71fc6d2d0c10caa4bd2cc7e"
+      },
+      {
+        "path": "codex-rs/core/src/session/config_refresh_tests.rs",
+        "type": "file",
+        "sha": "927a2863095f77ead0b822b0bdfb16459a384410"
+      },
+      {
+        "path": "codex-rs/core/src/session/context_window.rs",
+        "type": "file",
+        "sha": "edddb25461928a970e42f9b3d16ad8e102ee6233"
+      },
+      {
+        "path": "codex-rs/core/src/session/daemon_recovery.rs",
+        "type": "file",
+        "sha": "bbf27dd3677aa69367792bbea6ceb53fb044e450"
+      },
+      {
+        "path": "codex-rs/core/src/session/elicitation_holders_tests.rs",
+        "type": "file",
+        "sha": "c1d8ab53f09b1e0680af5b3f128af64821dea3b8"
+      },
+      {
+        "path": "codex-rs/core/src/session/environment.rs",
+        "type": "file",
+        "sha": "09dd1c68d179fd5e4301991eb1b98501f2d3962c"
+      },
+      {
+        "path": "codex-rs/core/src/session/extension_interruption.rs",
+        "type": "file",
+        "sha": "87da41f206e59eba734466804e228dff607876f7"
+      },
+      {
+        "path": "codex-rs/core/src/session/extension_interruption_tests.rs",
+        "type": "file",
+        "sha": "7e46b02e35ac4c0fba07e1a02805a8e0f3e056d2"
+      },
+      {
+        "path": "codex-rs/core/src/session/extension_metrics.rs",
+        "type": "file",
+        "sha": "bb4b271080eb75dda946ff06d8a1a3ce4c7ffef6"
+      },
+      {
+        "path": "codex-rs/core/src/session/guardian_checkpoint.rs",
+        "type": "file",
+        "sha": "4ccfef86abe0f549712d500615d9747073d85c6c"
+      },
+      {
+        "path": "codex-rs/core/src/session/guardian_checkpoint_tests.rs",
+        "type": "file",
+        "sha": "6ff5ab358960273d3de2c237b2dd50c4724d146f"
+      },
+      {
+        "path": "codex-rs/core/src/session/handlers.rs",
+        "type": "file",
+        "sha": "5ded792689cdc7fd179540545d9e792a6d057dab"
+      },
+      {
+        "path": "codex-rs/core/src/session/inject.rs",
+        "type": "file",
+        "sha": "a7ddaf75d3113f2fc12956cb48f18ae04ac4c713"
+      },
+      {
+        "path": "codex-rs/core/src/session/inject_tests.rs",
+        "type": "file",
+        "sha": "b8a67a986a37b42d647df5cac8aa42b56718dde5"
+      },
+      {
+        "path": "codex-rs/core/src/session/input_queue.rs",
+        "type": "file",
+        "sha": "21d31dd791dd56850f72b17f869f10b168250c0e"
+      },
+      {
+        "path": "codex-rs/core/src/session/mcp.rs",
+        "type": "file",
+        "sha": "95301d6bc3575643fc1349c4f5813f3b9fd7b7b3"
+      },
+      {
+        "path": "codex-rs/core/src/session/mcp_prewarm.rs",
+        "type": "file",
+        "sha": "435699122a5300606df3581783b67f1d0e54a23e"
+      },
+      {
+        "path": "codex-rs/core/src/session/mcp_refresh.rs",
+        "type": "file",
+        "sha": "f70a11d157ad29c0bec68f1cc2a1fff47810eb5f"
+      },
+      {
+        "path": "codex-rs/core/src/session/mcp_refresh_tests.rs",
+        "type": "file",
+        "sha": "f6a9d5dd2317bbb46900fe3f92f8e2e3f2303e78"
+      },
+      {
+        "path": "codex-rs/core/src/session/mcp_runtime.rs",
+        "type": "file",
+        "sha": "d00bb6af4135ff622e211366f2f6c226fbcc324b"
+      },
+      {
+        "path": "codex-rs/core/src/session/mcp_tests.rs",
+        "type": "file",
+        "sha": "47791f423347572eff29e911be328115a0edb080"
+      },
+      {
+        "path": "codex-rs/core/src/session/mod.rs",
+        "type": "file",
+        "sha": "aba497125ce18b608ad2ddeadcd4827ee0214cb5"
+      },
+      {
+        "path": "codex-rs/core/src/session/multi_agents.rs",
+        "type": "file",
+        "sha": "9cec8ae35abbbd78222703d6d8840f9d4f693066"
+      },
+      {
+        "path": "codex-rs/core/src/session/notification_tests.rs",
+        "type": "file",
+        "sha": "eb8dfed84b4c2dfce0a74a104dcafe5433a4ab4a"
+      },
+      {
+        "path": "codex-rs/core/src/session/plugin_selection.rs",
+        "type": "file",
+        "sha": "0a9580db0cdd1795a216db47a5ca974d4f5d0e74"
+      },
+      {
+        "path": "codex-rs/core/src/session/realtime_history.rs",
+        "type": "file",
+        "sha": "5b1acf4873bb8db5e99ceb89d6050740d98a02f6"
+      },
+      {
+        "path": "codex-rs/core/src/session/reasoning_effort.rs",
+        "type": "file",
+        "sha": "4cb9a53781c168b7940c1326d7e8cb1f6bb52743"
+      },
+      {
+        "path": "codex-rs/core/src/session/reasoning_effort_tests.rs",
+        "type": "file",
+        "sha": "2eb91a075cd4db82eaa06b166ef7f2731be2052f"
+      },
+      {
+        "path": "codex-rs/core/src/session/retained_context.rs",
+        "type": "file",
+        "sha": "8c4203bf1335450112231dc5f6c5304aa73935a8"
+      },
+      {
+        "path": "codex-rs/core/src/session/retained_context_tests.rs",
+        "type": "file",
+        "sha": "6347e7d847f4fac079c513e8f821bce6bd83ae9a"
+      },
+      {
+        "path": "codex-rs/core/src/session/review.rs",
+        "type": "file",
+        "sha": "e93643f1d598e577edb5550e9c17a51b5abc3de7"
+      },
+      {
+        "path": "codex-rs/core/src/session/rollout_budget.rs",
+        "type": "file",
+        "sha": "983efa96f8d5b0660c1a74575a80e30df6c58f4e"
+      },
+      {
+        "path": "codex-rs/core/src/session/rollout_reconstruction.rs",
+        "type": "file",
+        "sha": "7c8ae88b5dd59674df284c49c13cc4d99b614b54"
+      },
+      {
+        "path": "codex-rs/core/src/session/rollout_reconstruction_tests.rs",
+        "type": "file",
+        "sha": "86430a174fb2120f166b9afe721acbae395a339b"
+      },
+      {
+        "path": "codex-rs/core/src/session/session.rs",
+        "type": "file",
+        "sha": "9c415e6020965926bb37a00f0018847f075c8ee0"
+      },
+      {
+        "path": "codex-rs/core/src/session/snapshots",
+        "type": "dir",
+        "sha": "eeb06ac717c0fefd9910959d13c8cecef3f83735"
+      },
+      {
+        "path": "codex-rs/core/src/session/startup.rs",
+        "type": "file",
+        "sha": "75cf4d5f51c11b619bdbe367a6297f807f33ad48"
+      },
+      {
+        "path": "codex-rs/core/src/session/startup_prewarm.rs",
+        "type": "file",
+        "sha": "554e69e178b937c865610b57e5ad27103658e948"
+      },
+      {
+        "path": "codex-rs/core/src/session/step_activation.rs",
+        "type": "file",
+        "sha": "48fe180dcb034d0bd94961e94e2ebf12d9a74ed4"
+      },
+      {
+        "path": "codex-rs/core/src/session/step_activation_tests.rs",
+        "type": "file",
+        "sha": "a61493af76d465635b2e93b253c7def95cc4c95b"
+      },
+      {
+        "path": "codex-rs/core/src/session/step_context.rs",
+        "type": "file",
+        "sha": "5d4162a500624b4defa994c0b2d29d33d329f6bc"
+      },
+      {
+        "path": "codex-rs/core/src/session/step_settings.rs",
+        "type": "file",
+        "sha": "b66fb1931dde38aa01bbb777350e618bea870255"
+      },
+      {
+        "path": "codex-rs/core/src/session/step_settings_tests.rs",
+        "type": "file",
+        "sha": "86b8ac13ddb488d8d29b144cbcdf323d6941da2d"
+      },
+      {
+        "path": "codex-rs/core/src/session/submission.rs",
+        "type": "file",
+        "sha": "01f52556ff60f31c3ea4540b1f444db331bb4974"
+      },
+      {
+        "path": "codex-rs/core/src/session/tests.rs",
+        "type": "file",
+        "sha": "182e03e588530491da22d5ea931e98f90372b127"
+      },
+      {
+        "path": "codex-rs/core/src/session/tests",
+        "type": "dir",
+        "sha": "dd1f8c8435141e3e5bf7c3d3ef3ed2d3e78ea29f"
+      },
+      {
+        "path": "codex-rs/core/src/session/thread_settings.rs",
+        "type": "file",
+        "sha": "f07d921dc23efd0ce66e875636b6c60d809108b9"
+      },
+      {
+        "path": "codex-rs/core/src/session/time_reminder.rs",
+        "type": "file",
+        "sha": "92c60389fe6532343da42b25f878d3845a4b558b"
+      },
+      {
+        "path": "codex-rs/core/src/session/token_budget.rs",
+        "type": "file",
+        "sha": "eebf9e1c8fda32fa1ad41a3208b2e721a05bec33"
+      },
+      {
+        "path": "codex-rs/core/src/session/turn.rs",
+        "type": "file",
+        "sha": "65cbd64a18790d09bb3352625962651a63c63201"
+      },
+      {
+        "path": "codex-rs/core/src/session/turn_context.rs",
+        "type": "file",
+        "sha": "b31eeca5d5a9e20f382f6e4e78c5c5a7c837f64d"
+      },
+      {
+        "path": "codex-rs/core/src/session/turn_input.rs",
+        "type": "file",
+        "sha": "8935c1c3109b1a0f555d27c72ec0ccbfc61f9e8f"
+      },
+      {
+        "path": "codex-rs/core/src/session/turn_input_tests.rs",
+        "type": "file",
+        "sha": "2dca0905370b5aeb46c27a7acf8cedabc601138a"
+      },
+      {
+        "path": "codex-rs/core/src/session/turn_start_mcp_tests.rs",
+        "type": "file",
+        "sha": "46d6ec41441d2ca0a255a11ea0e0f18789716bd1"
+      },
+      {
+        "path": "codex-rs/core/src/session/turn_suspension.rs",
+        "type": "file",
+        "sha": "324099bd9ecde3d6b8fe9d0aee6591edb78751b6"
+      },
+      {
+        "path": "codex-rs/core/src/session/turn_tests.rs",
+        "type": "file",
+        "sha": "c1554d79c0241e43f59cb02e9ca62f8811f66ddb"
+      },
+      {
+        "path": "codex-rs/core/src/session/world_state.rs",
+        "type": "file",
+        "sha": "63a05f3fef66066a15b8cbf2830302c40f227a1a"
+      },
+      {
+        "path": "codex-rs/core/src/session/world_state_item_tests.rs",
+        "type": "file",
+        "sha": "e2af2169c3c78f44e21542b2777d71bd0c1ad98a"
+      }
+    ]
+  },
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/thread-store/src/local?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "entries": [
+      {
+        "path": "codex-rs/thread-store/src/local/archive_thread.rs",
+        "type": "file",
+        "sha": "397ab0f9e26dfcd811310b77ee882c775a28fbb4"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/compression_writer_tests.rs",
+        "type": "file",
+        "sha": "34b976d0e0a8cdc112756bfd738e209344b47ce5"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/create_thread.rs",
+        "type": "file",
+        "sha": "8b9823eb4d7d144ff01656a9b44fda9ef7f4dc76"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/daybreak_metadata_tests.rs",
+        "type": "file",
+        "sha": "197398c0f8f3e072f5bcf1d04f5e72222fa77093"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/delete_thread.rs",
+        "type": "file",
+        "sha": "ab13996c74ea6f3a70e27e248eb86cf3f7bf5d24"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/helpers.rs",
+        "type": "file",
+        "sha": "b9de0906c4e33e9402f6c80cdf863655a6972429"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/history_revision.rs",
+        "type": "file",
+        "sha": "ad241a49a24f5c4eaccda1371f102069f3d1f8bd"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/list_threads.rs",
+        "type": "file",
+        "sha": "fea544636d92e2620e2675ea985bacdf1de36597"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/live_writer.rs",
+        "type": "file",
+        "sha": "0fba3f55f8a40cf58b49c91edf33f9e70a25367a"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/mod.rs",
+        "type": "file",
+        "sha": "4a7467a0dfa9fed1586274d4f345607fd72e7a11"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/model_context.rs",
+        "type": "file",
+        "sha": "87fe92ae38b32e299e14cd3ce4b6b785f428c8db"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/model_context_tests.rs",
+        "type": "file",
+        "sha": "25fca4e638c7a44333f89484321c17bf90eec62c"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/move_thread_to_section.rs",
+        "type": "file",
+        "sha": "ef6d641d536b1899fa1c0af7e91702232b60b71f"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/paginated_fork.rs",
+        "type": "file",
+        "sha": "0b14091267769ac55b5751e20ddb6798196f2431"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/pending_thread_metadata.rs",
+        "type": "file",
+        "sha": "5eb28660d423e416aabbf5163d8f6cf238cd2cdc"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/pending_thread_metadata_tests.rs",
+        "type": "file",
+        "sha": "8c6856588c2f598776da5c0129e8b2fb13e84860"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/projects.rs",
+        "type": "file",
+        "sha": "c2fda89311489d247658f34bbd1ec050abd8e8ec"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/read_thread.rs",
+        "type": "file",
+        "sha": "13624f82c8aead22f1493bdc9e5418fe1281e2f9"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/read_thread_tests.rs",
+        "type": "file",
+        "sha": "d0a54a827b41f2cedbba6229069773f8d3a064bc"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/revert_thread.rs",
+        "type": "file",
+        "sha": "8a9166365fd873cc78d63aafb33a109e5470c83b"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/revert_thread_tests.rs",
+        "type": "file",
+        "sha": "564c990ae2896dc05294e9f588a3d480ebc5d4f7"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/rollout_lineage.rs",
+        "type": "file",
+        "sha": "3008f3751bd25916abbee872308f6cce935fd17d"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/rollout_lineage_tests.rs",
+        "type": "file",
+        "sha": "e62140bdebf5cacb32ddec71ec2d02e6e378e37d"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/rollout_migration.rs",
+        "type": "file",
+        "sha": "3f54ec1fdb65332984eff2cb3966390fb9e45aae"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/rollout_migration",
+        "type": "dir",
+        "sha": "f5fb967a930b1f34b84da49c0f1bd97f24b14c11"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/rollout_migration_tests.rs",
+        "type": "file",
+        "sha": "8179691899fc64ee71827d2e16cbf0912489ee16"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/search_threads.rs",
+        "type": "file",
+        "sha": "460d2f7a77ce6d83b5a3a00970dcc604cfd62e08"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/search_threads_tests.rs",
+        "type": "file",
+        "sha": "959882e24384471cafaac4b9b8c095366d3d847e"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/test_support.rs",
+        "type": "file",
+        "sha": "e7b014b43b073c475f4a9bf6f29fa7e8268f895d"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/tests",
+        "type": "dir",
+        "sha": "a4791cd4ffbd7d79730d96285a85ad5d95abde02"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/thread_attachments.rs",
+        "type": "file",
+        "sha": "6ef2482c57573bc481a720895f7dca82fa1436ad"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/thread_attachments_tests.rs",
+        "type": "file",
+        "sha": "936447a73d2edd6fcf965b8fd7cb57f21efaabb8"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/thread_history.rs",
+        "type": "file",
+        "sha": "7be33d6720868f7d7a841b4109aa92e6ce0805aa"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/thread_history",
+        "type": "dir",
+        "sha": "0b150e2c1ec0ed6d9326f7ca22f9c5bcfc375c49"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/thread_history_materialization.rs",
+        "type": "file",
+        "sha": "e28fff1152a507c7773d5f0c385aeb41c8efb694"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/thread_history_materialization_pipeline.rs",
+        "type": "file",
+        "sha": "c972ed1e1f612f84afc8c45b0094e003a27fb68a"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/thread_history_materialization_tests.rs",
+        "type": "file",
+        "sha": "c9e2fe285906328314062c488a6a64cb5bb0fc9e"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/thread_rollout_resolver.rs",
+        "type": "file",
+        "sha": "5fad0edd5074f570fb1d706b24f42f2383a339b2"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/thread_sections.rs",
+        "type": "file",
+        "sha": "acd6eae954b29ee7e4060aed68d2e2cec18b231a"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/thread_sections_tests.rs",
+        "type": "file",
+        "sha": "4bf4e5f12a609368a7b14d91a233eda3e0bb1c3c"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/timestamp_metadata_tests.rs",
+        "type": "file",
+        "sha": "0e48bbce7b6b750a3e123c791e3e6898553881fe"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/unarchive_thread.rs",
+        "type": "file",
+        "sha": "8bf975c2698257097a5ae3e258feddead3e1fed0"
+      },
+      {
+        "path": "codex-rs/thread-store/src/local/update_thread_metadata.rs",
+        "type": "file",
+        "sha": "33fd5473aeb5e70e648e28fbb9ea5e01fd9e0ceb"
+      }
+    ]
+  },
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/core/src/hook_runtime?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "entries": [
+      {
+        "path": "codex-rs/core/src/hook_runtime/executor.rs",
+        "type": "file",
+        "sha": "e779271aa2f3b48e4af884b4620682549d6c8f90"
+      }
+    ]
+  }
+]

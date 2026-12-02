@@ -1,0 +1,17 @@
+{
+  "result": "passed",
+  "capsule_sha256": "2115a08195a32d2e79d72dedfe533a22dc66b57a508d9cd4d049336af1dea64a",
+  "scope": "actual local HTTP Responses helper only; no native client",
+  "observations": [
+    {
+      "stream": false,
+      "expected_reply": "TASK011_EMBED_NEW_REPLY",
+      "observed": true
+    },
+    {
+      "stream": true,
+      "expected_reply": "TASK011_EMBED_RESUME_REPLY",
+      "observed": true
+    }
+  ]
+}

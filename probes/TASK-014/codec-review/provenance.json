@@ -1,0 +1,11 @@
+{
+  "product": "1c8cc22",
+  "evidence": "50d6fff",
+  "codec_sha256": "611b5d20911909335186c40c650eb3615856713855a369644bdabc3b5f181158",
+  "native_script_sha256": "2c51ef175c7bf22fc9949a9d0f8128c07640e85d0a926d265365e595cd432822",
+  "base_source": "a65334f3c79f143e7b10ac907314422ae88b767c",
+  "verified_root_js_modules": 165,
+  "verified_fixture_transformations": 4,
+  "fixture_original_codec": "fceed824558784a5c7657eb497556191cb2953045bc55c3ac8ffa4e5c0527e6f",
+  "native_replay_performed_by_reviewer": false
+}

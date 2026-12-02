@@ -1,0 +1,28 @@
+{
+  "pin": "@earendil-works/pi-coding-agent@0.80.6",
+  "lock_sha256": "abd97ba795f2589962f851fe2ae8071870b264fd51390c98e4f03113162aa0db",
+  "proposed_linux_arm_selector": "node_modules/.bin/pi",
+  "resolved_entry": "node_modules/@earendil-works/pi-coding-agent/dist/cli.js",
+  "entry_sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca",
+  "entry_is_node_javascript": true,
+  "required_node": ">=22.19.0",
+  "existing_node_pin": "22.19.0",
+  "optional_arm_addon": {
+    "name": "@mariozechner/clipboard-linux-arm64-gnu",
+    "version": "0.3.9",
+    "integrity": "sha512-g59OkUGP2DDfCOIKypHeYgv2M55u/cKvXa5dSxFbEJ34XvIQMdcVmpKCkGUro3ZgefXiGVdwguvTMQGpHWzIXw==",
+    "archive_sha256": "652eb7575ab534099a3698cb08722aa4b985b681c84e6e13dc8bcb57db94d42d",
+    "members": [
+      {
+        "path": "package/clipboard.linux-arm64-gnu.node",
+        "bytes": 1283840,
+        "elf_machine": 183,
+        "sha256": "38ce36bb76a741d23d3bcedafd4f84965ed9b7e12aef30f80cfb2b07035df0cf"
+      }
+    ]
+  },
+  "native_execution": false,
+  "install": false,
+  "product_changes": false,
+  "support_claim": false
+}

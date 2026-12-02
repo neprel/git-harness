@@ -1,0 +1,19 @@
+{
+  "reviewed_works_revision": "734ffcd09f9f968733df9cffe8f28048f9ac6f6d",
+  "head_before_verification_record": "9f620f1f941ea8fc8f2f92a5c2a7401c99566d32",
+  "all_tracked_works_identical": true,
+  "portable_tests": 3428,
+  "portable_failures": 0,
+  "portable_errors": 0,
+  "portable_skipped": 0,
+  "native_deselected": 18,
+  "warnings": 52,
+  "covered_branches": 4551,
+  "total_branches": 5348,
+  "branch_percent": 85.09723261032161,
+  "existing_report_ci_exit": 0,
+  "requirements_map_exit": 0,
+  "clean_distribution_checks": 29,
+  "runtime_files_exact_source_wheel_sdist": 111,
+  "scope": "local verification; hosted/default-mac and exact release build-only gates pending"
+}

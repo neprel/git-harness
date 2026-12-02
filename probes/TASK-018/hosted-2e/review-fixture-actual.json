@@ -1,0 +1,19 @@
+{
+  "tests": 5,
+  "passed": 1,
+  "failures": 4,
+  "errors": 0,
+  "skipped": 0,
+  "containers": 4,
+  "local_positive_node": "tests/native/test_codex.py::test_owned_core_composition",
+  "no_remaining_exact_image_containers": true,
+  "native_replays_by_reviewer": 0,
+  "sha256": {
+    "fixture-corrections-results.json": "be7020cd5d99c0606808b3c75be27b45ab9edde79e78c7eb130ea5d53197c36a",
+    "fixture-corrections-driver.log": "be7020cd5d99c0606808b3c75be27b45ab9edde79e78c7eb130ea5d53197c36a",
+    "fixture-corrected-codex.json": "c1007bbd5de34c21b31cbbcda953484f400e16d1f789a9c41267867c039f479d",
+    "fixture-corrected-claude.json": "a663297457550cff7eda2b30025a14aa0a0f2714e1d0c1b4320f82000fffba6a",
+    "fixture-corrected-pi.json": "a8933c6537e830ba1eb11a1a83c939b74e1ef40d3e3a7bfe34b1a089cea667fc",
+    "fixture-corrected-antigravity.json": "f807bdedca748a07355e58e6399233f5c12f3edfd33a02f34084487345a0d3a8"
+  }
+}

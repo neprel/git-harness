@@ -1,0 +1,15 @@
+{
+  "qualification_only": true,
+  "native_executions": 0,
+  "raw_files": 9,
+  "trace_bytes": 194429,
+  "network_audit": "passed",
+  "trace_complete": true,
+  "elapsed_seconds": 13.582793,
+  "original_exit": 0,
+  "direct_native_no_foreground_helper": true,
+  "canonical_2_to_4_prefix_exact": true,
+  "original_worker_processes_ended": true,
+  "container_absence": true,
+  "whole_task_acceptance": false
+}

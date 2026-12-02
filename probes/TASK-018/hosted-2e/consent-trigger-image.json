@@ -1,0 +1,8 @@
+{
+  "base": "sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e",
+  "image": "sha256:77ba5b8a41f193613119c85d30b008c04faf8313759c5c62127ec16c4c8dfb98",
+  "wheel_sha256": "237d698b9620bb40e7c28e793aaaf4d4a2a8ac018336a8df1c20c514c60f6083",
+  "runtime_files_exact": 111,
+  "tool": "retained uv0.9.30; local diagnostic only, CI remains0.13.0",
+  "native_invocations": 0
+}

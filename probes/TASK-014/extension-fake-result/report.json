@@ -1,0 +1,15 @@
+{
+  "image": "sha256:71f4d26ace0d143ebcf215e6f4721783cfb5abfe5755c9f2fe1f6b8b47b7cb50",
+  "pi_launches": 0,
+  "model_calls": 0,
+  "native_claim": false,
+  "source_sha256": "1604dc2d8fe24dbecb54b24310befb085089b1a19a0c33bfdfa739cd487345b3",
+  "files": {
+    "extension-candidate.mts": "91703aaffd0129782241ec4c73c7d29a776ebb1c16fe575c89034aac9a24d4b3",
+    "extension-fake-helper.py": "f1de765732de5071ebcb1342659eb9d4e08c07f46194aa2825a66eae2a321c45",
+    "fake-sdk.mts": "828a20e34c30703fdf49c5d271729ea215a5547a800a84408723c2d0da180640",
+    "extension-fake.mjs": "e67535328edb0046dece4a8ca849097c6b1fd28f13aef722abda7a1eaf39c573"
+  },
+  "exit": 0,
+  "container_removed": true
+}

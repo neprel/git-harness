@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/pty-controller.py", line 381, in <module>
+    assert report['old_writer_after_unload']['classification'] == 'revoked'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

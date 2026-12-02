@@ -1,0 +1,133 @@
+................................................F........F.              [100%]
+=================================== FAILURES ===================================
+_ test_writer_preserves_portable_semantics_and_source_graph_without_raw_context _
+
+    def test_writer_preserves_portable_semantics_and_source_graph_without_raw_context():
+        from git_harness.harnesses.claude.history import serialize
+>       from git_harness.history import event_to_dict
+E       ImportError: cannot import name 'event_to_dict' from 'git_harness.history' (/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py)
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_history.py:248: ImportError
+__________ test_writer_normalizes_tool_roles_and_preserves_error_flag __________
+
+events = (PortableEvent(event_id='evt-b7d60264afa2e363ceb88428ead462e76cfc0268a953627f5c58dff47a885c02', provenance=Provenance(...AAAASUVORK5CYII='),), is_error=True), role=<Role.ASSISTANT: 'assistant'>, timestamp='2026-08-17T12:00:02Z', version=1))
+native_id = '10000000-0000-4000-8000-000000000000', cwd = PosixPath('/work')
+timestamp = None, model = 'unknown'
+
+    def serialize(events, native_id: str, cwd: Path, *, timestamp=None, model="unknown"):
+        """Generate a fresh native graph; never mutate a native file or configuration."""
+        session_id(native_id)
+        if not cwd.is_absolute() or not isinstance(model, str) or not model.strip() or "\0" in model:
+            raise HistoryConflict("Claude target launch/model identity is invalid")
+        fallback = (
+            _timestamp(timestamp)
+            if timestamp is not None
+            else datetime.now(UTC).isoformat().replace("+00:00", "Z")
+        )
+        events = tuple(events)
+        try:
+            for event in events:
+>               encode_event(event)
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/history.py:413: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:332: in encode_event
+    return _encode(event_record(event)) + b"\n"
+                   ^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:325: in event_record
+    event_from_record(value)
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:307: in event_from_record
+    return _event_from_record(record)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+record = {'event_id': 'evt-b7d60264afa2e363ceb88428ead462e76cfc0268a953627f5c58dff47a885c02', 'provenance': {'harness': 'claude...l_call', 'content': {'call_id': 'toolu_fixture_1', 'name': 'Read', 'arguments': {'file_path': '/work/README.md'}}, ...}
+
+    def _event_from_record(record: dict) -> PortableEvent:
+        _shape(record, {"version", "event_id", "provenance", "kind", "content"}, {"role", "timestamp"})
+        if type(record["version"]) is not int or record["version"] != SCHEMA_VERSION:
+            raise _invalid("unsupported history schema version")
+        provenance = record["provenance"]
+        _shape(provenance, {"harness", "session_id", "record_index"}, {"source_id", "block_index"})
+        source = Provenance(
+            _text(provenance["harness"]),
+            _text(provenance["session_id"]),
+            _number(provenance["record_index"]),
+            _text(provenance["source_id"]) if "source_id" in provenance else None,
+            _number(provenance["block_index"]) if "block_index" in provenance else None,
+        )
+        try:
+            kind = EventKind(record["kind"])
+            role = Role(record["role"]) if "role" in record else None
+        except (ValueError, TypeError) as exc:
+            raise _invalid("unsupported history kind or role") from exc
+        timestamp = record.get("timestamp")
+        if timestamp is not None:
+            _text(timestamp)
+            try:
+                if (
+                    "T" not in timestamp
+                    or datetime.fromisoformat(timestamp.replace("Z", "+00:00")).tzinfo is None
+                ):
+                    raise ValueError
+            except ValueError as exc:
+                raise _invalid("history timestamp must include a timezone") from exc
+        content = record["content"]
+        if kind == EventKind.MESSAGE:
+            _shape(content, {"text", "images"})
+            if role not in {Role.USER, Role.ASSISTANT}:
+                raise _invalid("history messages require a user or assistant role")
+            result = MessageContent(_text(content["text"], empty=True), _images(content["images"]))
+        elif kind == EventKind.TOOL_CALL:
+            _shape(content, {"call_id", "name", "arguments"})
+            if role not in {None, Role.ASSISTANT} or not isinstance(content["arguments"], dict):
+>               raise _invalid("invalid portable tool call")
+E               git_harness.errors.GitHarnessError: invalid portable tool call
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:282: GitHarnessError
+
+The above exception was the direct cause of the following exception:
+
+    def test_writer_normalizes_tool_roles_and_preserves_error_flag():
+        from git_harness.harnesses.claude.history import serialize
+    
+        pair = tuple(
+            event
+            for event in decode(ROOT.read_bytes(), SID, CWD).events
+            if event.kind in {EventKind.TOOL_CALL, EventKind.TOOL_RESULT}
+        )
+        call = replace(pair[0], role=Role.USER)
+        result = replace(pair[1], role=Role.ASSISTANT, content=replace(pair[1].content, is_error=True))
+>       encoded, losses = serialize([call, result], SID, CWD)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_history.py:369: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+events = (PortableEvent(event_id='evt-b7d60264afa2e363ceb88428ead462e76cfc0268a953627f5c58dff47a885c02', provenance=Provenance(...AAAASUVORK5CYII='),), is_error=True), role=<Role.ASSISTANT: 'assistant'>, timestamp='2026-08-17T12:00:02Z', version=1))
+native_id = '10000000-0000-4000-8000-000000000000', cwd = PosixPath('/work')
+timestamp = None, model = 'unknown'
+
+    def serialize(events, native_id: str, cwd: Path, *, timestamp=None, model="unknown"):
+        """Generate a fresh native graph; never mutate a native file or configuration."""
+        session_id(native_id)
+        if not cwd.is_absolute() or not isinstance(model, str) or not model.strip() or "\0" in model:
+            raise HistoryConflict("Claude target launch/model identity is invalid")
+        fallback = (
+            _timestamp(timestamp)
+            if timestamp is not None
+            else datetime.now(UTC).isoformat().replace("+00:00", "Z")
+        )
+        events = tuple(events)
+        try:
+            for event in events:
+                encode_event(event)
+        except GitHarnessError as error:
+>           raise HistoryConflict("Claude portable input cannot be validated") from error
+E           git_harness.history.HistoryConflict: Claude portable input cannot be validated
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/history.py:415: HistoryConflict
+=========================== short test summary info ============================
+FAILED tests/unit/test_claude_history.py::test_writer_preserves_portable_semantics_and_source_graph_without_raw_context
+FAILED tests/unit/test_claude_history.py::test_writer_normalizes_tool_roles_and_preserves_error_flag
+2 failed, 57 passed in 0.30s

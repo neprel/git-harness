@@ -1,0 +1,159 @@
+{
+  "artifact_sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+  "native_executions": 0,
+  "call_targets": [
+    {
+      "elf_call_target": "0x9bdc860",
+      "function": "google3/third_party/jetski/cli/backend/backend.(*ServerBackend).loadSummaryFromFile"
+    },
+    {
+      "elf_call_target": "0x8cc77d0",
+      "function": "google3/third_party/jetski/cortex/trajectory/dbtrajectory/dbtrajectory.Load"
+    },
+    {
+      "elf_call_target": "0x8cd22b0",
+      "function": "google3/third_party/jetski/cortex/trajectory/dbtrajectory/dbtrajectory.openSQLiteStore"
+    },
+    {
+      "elf_call_target": "0x8cd7360",
+      "function": "google3/third_party/jetski/cortex/trajectory/dbtrajectory/dbtrajectory.getUserVersion"
+    },
+    {
+      "elf_call_target": "0x8c72610",
+      "function": "google3/third_party/golang/gorm/gorm.(*DB).Raw"
+    },
+    {
+      "elf_call_target": "0x7e00de0",
+      "function": "google3/third_party/golang/github_com/cockroachdb/errors/v/v1/errutil/errutil.NewWithDepth"
+    }
+  ],
+  "literals": {
+    "0x678bb36": "PRAGMA user_version",
+    "0x68493cc": "trajectory db is not initialized",
+    "0x664f646": "cache",
+    "0x6802eba": "conversation_metadata.json"
+  },
+  "sparse_instructions": {
+    "0x9bdc934": "e4031faae5031faae6031faae02341f9e12741f9a2abc397",
+    "0x8cc7884": "e2031faae3031faae4031faa882a0094",
+    "0x8cd2574": "e1c34439c100003779130094a11400b5c01200b4e03740f9e1c34439",
+    "0x8cd27dc": "bb4d02d07bc32491600740a9ff2f00f9",
+    "0x8cc631c": "01dcfef021300f91e2037bb2aeeac4971b4e02d0609b04f9",
+    "0x8cd7390": "a1d5fe9021d82c91620280d2e3031faae4031faae5031faa9a6cfe97"
+  },
+  "databases": {
+    "native_reference": {
+      "path": "reference-result/reference-native-snapshot.db",
+      "sha256": "788b2614f1ba13ad2cc02e8e3723846cf0d3dc0dc11f0d07160329832528f73d",
+      "bytes": 458752,
+      "user_version": 1,
+      "application_id": 0,
+      "tables": {
+        "trajectory_meta": {
+          "rows": 1,
+          "declaration_sha256": "e3f041ad82f938448112a86550cf75fc7b24b50f8f1251f0597d2bd24286aa06"
+        },
+        "steps": {
+          "rows": 2,
+          "declaration_sha256": "e80d081ae7dfbf142d39c4575cd8a9c91e100ec905e7ddb21fb2a0ab93797d3e"
+        },
+        "gen_metadata": {
+          "rows": 1,
+          "declaration_sha256": "ecb5063c15d0c153987ad23d27cc7e36d873cb49037a68ad5d5ba5e2ac6c948b"
+        },
+        "executor_metadata": {
+          "rows": 1,
+          "declaration_sha256": "bd0a165530e09384c38ef140e5887427f24ea56c0c6769a0f16bdd330da0cc85"
+        },
+        "parent_references": {
+          "rows": 0,
+          "declaration_sha256": "6032c1d74130f3fc80a8756a4bdef9816f83d762d7f0c9e8950f8369f093694f"
+        },
+        "trajectory_metadata_blob": {
+          "rows": 1,
+          "declaration_sha256": "1abe0a9b0e68d48c8b17fd630e21ad76c4d7039f6426e6fa61257bb428eb5985"
+        },
+        "battle_mode_infos": {
+          "rows": 0,
+          "declaration_sha256": "87c1fdaaec745f72050cfd3a9112a86cca97a0575f4fdb0b59aa673d351f535e"
+        }
+      }
+    },
+    "candidate_original": {
+      "path": "initialized-result/candidate.db",
+      "sha256": "22b3e270ce1401432365ebee7eecda765bf312b9275d6b5a5588206c8a676b52",
+      "bytes": 49152,
+      "user_version": 0,
+      "application_id": 0,
+      "tables": {
+        "trajectory_meta": {
+          "rows": 1,
+          "declaration_sha256": "0a438435e7111ccc50b302354fa1ea605600e31a7771f2e39fe02f8ae42646c5"
+        },
+        "steps": {
+          "rows": 2,
+          "declaration_sha256": "2157cfe3960e49c91ddeb7f854512e87073658c9a2107315c25785e5de600d14"
+        },
+        "gen_metadata": {
+          "rows": 0,
+          "declaration_sha256": "3d2fa5a72c37d81e84a32beb1db4dc141739f096dc38627491f38537fbceca33"
+        },
+        "executor_metadata": {
+          "rows": 0,
+          "declaration_sha256": "cba19e83da6ae9c59589e6b1cbd3c0a6e35dc5e9416f5bf57855c86df2c788a1"
+        },
+        "parent_references": {
+          "rows": 0,
+          "declaration_sha256": "8c8a71bcc9146ec3903755fc599ce10170016347ffdc765eb93ea65c6917e7b4"
+        },
+        "trajectory_metadata_blob": {
+          "rows": 1,
+          "declaration_sha256": "b2d6ebe5de5b1db6f93c671010225d9e358b5ed576198d28e91bdecfc5cc7ac5"
+        },
+        "battle_mode_infos": {
+          "rows": 0,
+          "declaration_sha256": "ed50998ee10c79f1e87b77f7b73d996d129e335a90cb81f7c06eb1057f5dd08b"
+        }
+      }
+    },
+    "candidate_after_native": {
+      "path": "initialized-result/admission-final-native-snapshot.db",
+      "sha256": "1d1452133cea63025bdaa246febbb9dea705077d63e0b05a63e759e0eeba1b84",
+      "bytes": 49152,
+      "user_version": 0,
+      "application_id": 0,
+      "tables": {
+        "trajectory_meta": {
+          "rows": 1,
+          "declaration_sha256": "0a438435e7111ccc50b302354fa1ea605600e31a7771f2e39fe02f8ae42646c5"
+        },
+        "steps": {
+          "rows": 2,
+          "declaration_sha256": "2157cfe3960e49c91ddeb7f854512e87073658c9a2107315c25785e5de600d14"
+        },
+        "gen_metadata": {
+          "rows": 0,
+          "declaration_sha256": "3d2fa5a72c37d81e84a32beb1db4dc141739f096dc38627491f38537fbceca33"
+        },
+        "executor_metadata": {
+          "rows": 0,
+          "declaration_sha256": "cba19e83da6ae9c59589e6b1cbd3c0a6e35dc5e9416f5bf57855c86df2c788a1"
+        },
+        "parent_references": {
+          "rows": 0,
+          "declaration_sha256": "8c8a71bcc9146ec3903755fc599ce10170016347ffdc765eb93ea65c6917e7b4"
+        },
+        "trajectory_metadata_blob": {
+          "rows": 1,
+          "declaration_sha256": "b2d6ebe5de5b1db6f93c671010225d9e358b5ed576198d28e91bdecfc5cc7ac5"
+        },
+        "battle_mode_infos": {
+          "rows": 0,
+          "declaration_sha256": "ed50998ee10c79f1e87b77f7b73d996d129e335a90cb81f7c06eb1057f5dd08b"
+        }
+      }
+    }
+  },
+  "finding": "existing .db loading rejects user_version zero before trajectory loading",
+  "limits": "static pinned-path evidence plus retained snapshots; no corrected Native admission or sole-cause claim"
+}

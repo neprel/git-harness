@@ -1,0 +1,94 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--network",
+      "none",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--entrypoint",
+      "/bin/sleep",
+      "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+      "infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "540b4494b03af63e91f080ebf77f4870c6bfe5c952b342abb33d702415a7d2c2"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-tls-copy-cc96a3ej/tls",
+      "540b4494b03af63e91f080ebf77f4870c6bfe5c952b342abb33d702415a7d2c2:/fixture-tls"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "540b4494b03af63e91f080ebf77f4870c6bfe5c952b342abb33d702415a7d2c2",
+      "/workspace/works/.venv/bin/python",
+      "-I",
+      "-c",
+      "\nimport json,os,ssl,traceback\nfrom pathlib import Path\nroot=Path('/tmp/tls-owned')\nrows=[]\nfor path in [root,root/'server.pem',root/'server.key']:\n try:\n  stat=path.stat()\n  rows.append({'name':path.name,'uid':stat.st_uid,'gid':stat.st_gid,'mode':oct(stat.st_mode&0o777)})\n except OSError as error:\n  rows.append({'name':path.name,'error':repr(error)})\nreport={'uid':os.getuid(),'files':rows}\ntry:\n ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER).load_cert_chain(root/'server.pem',root/'server.key')\n report['result']='loaded'\nexcept Exception as error:\n report.update(result='failed',error=repr(error),traceback=traceback.format_exc())\nprint(json.dumps(report,indent=2))\n"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-tls-copy-cc96a3ej/tls.tar",
+      "540b4494b03af63e91f080ebf77f4870c6bfe5c952b342abb33d702415a7d2c2:/tmp/tls.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "540b4494b03af63e91f080ebf77f4870c6bfe5c952b342abb33d702415a7d2c2",
+      "tar",
+      "--no-same-owner",
+      "-xf",
+      "/tmp/tls.tar",
+      "-C",
+      "/tmp"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "540b4494b03af63e91f080ebf77f4870c6bfe5c952b342abb33d702415a7d2c2",
+      "/workspace/works/.venv/bin/python",
+      "-I",
+      "-c",
+      "\nimport json,os,ssl,traceback\nfrom pathlib import Path\nroot=Path('/tmp/tls-owned')\nrows=[]\nfor path in [root,root/'server.pem',root/'server.key']:\n try:\n  stat=path.stat()\n  rows.append({'name':path.name,'uid':stat.st_uid,'gid':stat.st_gid,'mode':oct(stat.st_mode&0o777)})\n except OSError as error:\n  rows.append({'name':path.name,'error':repr(error)})\nreport={'uid':os.getuid(),'files':rows}\ntry:\n ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER).load_cert_chain(root/'server.pem',root/'server.key')\n report['result']='loaded'\nexcept Exception as error:\n report.update(result='failed',error=repr(error),traceback=traceback.format_exc())\nprint(json.dumps(report,indent=2))\n"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "540b4494b03af63e91f080ebf77f4870c6bfe5c952b342abb33d702415a7d2c2"
+    ],
+    "exit": 0
+  }
+]

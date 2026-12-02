@@ -1,0 +1,9 @@
+56    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+56    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_USER, si_pid=56, si_uid=0} ---
+56    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=63, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+56    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=64, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+56    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=65, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+56    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_USER, si_pid=56, si_uid=0} ---
+56    connect(21, {sa_family=AF_INET, sin_port=htons(37997), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+56    connect(21, {sa_family=AF_INET, sin_port=htons(37997), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+55    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=56, si_uid=0, si_status=0, si_utime=97 /* 0.97 s */, si_stime=10 /* 0.10 s */} ---

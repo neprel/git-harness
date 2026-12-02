@@ -1,0 +1,38 @@
+{
+  "pid": 161,
+  "arguments": [
+    "resume",
+    "01a21f2f-48f6-7d02-a177-ac1d535f88d2",
+    "--no-alt-screen",
+    "TASK011_AFTER_RESUME"
+  ],
+  "exit": 0,
+  "reply_or_replay_observed": true,
+  "hooks_after_view": [
+    {
+      "session_id": "01a21f2f-48f6-7d02-a177-ac1d535f88d2",
+      "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-45-22-01a21f2f-48f6-7d02-a177-ac1d535f88d2.jsonl",
+      "cwd": "/tmp/first-codex/work",
+      "hook_event_name": "SessionStart",
+      "model": "fixture-model",
+      "permission_mode": "default",
+      "source": "startup"
+    },
+    {
+      "session_id": "01a21f2f-48f6-7d02-a177-ac1d535f88d2",
+      "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-45-22-01a21f2f-48f6-7d02-a177-ac1d535f88d2.jsonl",
+      "cwd": "/tmp/first-codex/work",
+      "hook_event_name": "SessionEnd",
+      "reason": "other"
+    },
+    {
+      "session_id": "01a21f2f-48f6-7d02-a177-ac1d535f88d2",
+      "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-45-22-01a21f2f-48f6-7d02-a177-ac1d535f88d2.jsonl",
+      "cwd": "/tmp/first-codex/work",
+      "hook_event_name": "SessionStart",
+      "model": "fixture-model",
+      "permission_mode": "default",
+      "source": "resume"
+    }
+  ]
+}

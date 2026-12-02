@@ -1,0 +1,26 @@
+{
+  "head_sha": "efdf8f4a9e19eb52b96ecddd47e7c0bc2b9568db",
+  "ci_run": 46791119323,
+  "ci_job": 143153527927,
+  "artifact_id": 15561107870,
+  "artifact_zip_sha256": "5f78ab014ba34d33dade1d3c4cfdb8968818c3dfde850d87340ed8df117ac138",
+  "digest_matches_live_github": true,
+  "six_json_match_archive": true,
+  "totals": {
+    "tests": 11,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0
+  },
+  "passed": 9,
+  "shared_cycle_pass": true,
+  "ci_portable_jobs_passed": 6,
+  "ci_foundation_jobs_passed": 4,
+  "private_log_hash_verified": true,
+  "manual_run": 46791187865,
+  "manual_native_gate": "failure",
+  "manual_build": "skipped",
+  "manual_publish": "skipped",
+  "manual_individual_native_cases_not_assessed": true,
+  "reviewer_native_executions": 0
+}

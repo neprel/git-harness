@@ -1,0 +1,7 @@
+{
+  "source": "ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58",
+  "media_type": "application/vnd.oci.image.index.v1+json",
+  "linux_arm64": "sha256:a2e8b64aed3382a20c03fc6f1e03fe95fb312425e071ad27d7936a0f02c3e497",
+  "linux_amd64": "sha256:5d275ca5f0da33c3368ac8fbb85fafabad023b3b8a7cff39a94ac0baecfd9a50",
+  "native_invocations": 0
+}

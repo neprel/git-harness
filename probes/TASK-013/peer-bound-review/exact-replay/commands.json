@@ -1,0 +1,90 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--cap-add",
+      "SYS_PTRACE",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "416a13fdd293ab914c5fad8b1ec6f3a24fbfa9b4d6eb4697f52b36bbc159fe07"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/private/tmp/git-harness-review-peer-b433be6/probes/TASK-013/native-peer-bound-exact.py",
+      "416a13fdd293ab914c5fad8b1ec6f3a24fbfa9b4d6eb4697f52b36bbc159fe07:/tmp/native-probe.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "416a13fdd293ab914c5fad8b1ec6f3a24fbfa9b4d6eb4697f52b36bbc159fe07"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "416a13fdd293ab914c5fad8b1ec6f3a24fbfa9b4d6eb4697f52b36bbc159fe07",
+      "env",
+      "-i",
+      "HOME=/tmp",
+      "PATH=/usr/local/bin:/usr/bin:/bin",
+      "/usr/local/bin/python",
+      "/tmp/native-probe.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "416a13fdd293ab914c5fad8b1ec6f3a24fbfa9b4d6eb4697f52b36bbc159fe07:/evidence/.",
+      "/tmp/git-harness-review-peer-exact"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "416a13fdd293ab914c5fad8b1ec6f3a24fbfa9b4d6eb4697f52b36bbc159fe07"
+    ],
+    "exit": 0
+  }
+]

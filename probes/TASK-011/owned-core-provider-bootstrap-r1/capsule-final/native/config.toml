@@ -1,0 +1,23 @@
+model = "fixture-model"
+model_provider = "fixture"
+check_for_update_on_startup = false
+[analytics]
+enabled = false
+[feedback]
+enabled = false
+[otel]
+exporter = "none"
+trace_exporter = "none"
+metrics_exporter = "none"
+[features]
+hooks = true
+remote_models = false
+plugins = false
+remote_plugin = false
+recommended_plugins = false
+[model_providers.fixture]
+name = "TASK011 loopback"
+base_url = "http://127.0.0.1:44605/v1"
+env_key = "FIXTURE_API_KEY"
+wire_api = "responses"
+requires_openai_auth = false

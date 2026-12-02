@@ -1,0 +1,71 @@
+{
+  "task": "TASK-006",
+  "state": "preserved incomplete draft; owner log overlap policy pending",
+  "task_complete": false,
+  "draft_revision": "af366d213e04e78324bb0d270ad91759cb649993",
+  "accepted_baseline": "6b6345b02ce243254a42756e5103708bebc14331",
+  "patch_sha256": "6c0fa206c8c37122c66f83175a85b6e41d5e1409d43eb7296ef1043fdae3532f",
+  "files": [
+    {
+      "path": "works/pyproject.toml",
+      "draft_sha256": "e7e2e2e329712e5e1cdb4253867b97e450a76ff131c19dcde0b1662402a62c85",
+      "baseline_sha256": "af87b02afc85a668887bc5f16cff78009c9f26bf0d8b1d7bccc5da554f663ddc"
+    },
+    {
+      "path": "works/src/git_harness/commands/watcher.py",
+      "draft_sha256": "b29a20f1e237e061879719018d9172f66b65cfc09141a495dbc3f3caee9b3b4a",
+      "baseline_sha256": "cd55b9b3afd4a241ca0db9ffd30218419eec8bd7af39b9d362cda79c4fee6481"
+    },
+    {
+      "path": "works/src/git_harness/processes.py",
+      "draft_sha256": "d8a1f89e696b65b93dda47bf5c17011a1f77281d7760dbb794d99af34b724c2e",
+      "baseline_sha256": "607dc1923ed91c44a28a9400c30164e5f056a65e0f83acefc9c9a4b451735a17"
+    },
+    {
+      "path": "works/tests/integration/test_watcher.py",
+      "draft_sha256": "9270def9cb108770f97197eeba85f79b355659f0b36480c33dd0f27338481952",
+      "baseline_sha256": null
+    },
+    {
+      "path": "works/tests/support/watcher_program.py",
+      "draft_sha256": "0a3881be64993e24b5e28bee2986208de0989d2c8ad903ff87461cd0577405b1",
+      "baseline_sha256": null
+    },
+    {
+      "path": "works/tests/unit/test_cli.py",
+      "draft_sha256": "47772c40a5e8b9d8f71e31b2b3519715f96b3a91d2f4b07ddaa3a3c3f9a54925",
+      "baseline_sha256": "d2e2337672dbdc6061d280a7ec930e278891b88c6f940f6d853e98b84c6d6eec"
+    },
+    {
+      "path": "works/tests/unit/test_watcher_batches.py",
+      "draft_sha256": "a1df50b1acfdf3d948f9a4ea0430622eb7aade2930bda9fccd1bef60ef1c2ab4",
+      "baseline_sha256": null
+    },
+    {
+      "path": "works/tests/unit/test_watcher_command.py",
+      "draft_sha256": "c695a5a5b7aa90cfa8a09de0e4ab545c20ef248fc261adcb64d46edb4b4e51ef",
+      "baseline_sha256": null
+    },
+    {
+      "path": "works/tests/unit/test_watcher_options.py",
+      "draft_sha256": "d1217e221b5310bdee8b663d391c6f278a0b38a8e4cf78bf870afafe4b5a7eb9",
+      "baseline_sha256": null
+    },
+    {
+      "path": "works/tests/unit/test_watcher_runtime.py",
+      "draft_sha256": "4e66a58549705242a73e62db92768efaf9ccee930005f3f4a1590c22e1597e77",
+      "baseline_sha256": null
+    },
+    {
+      "path": "works/tests/unit/test_worker_session.py",
+      "draft_sha256": "28dc804b179cafcd3f3d52f4bd014a38187a9e5521daa0c304451ddcb1f9df0a",
+      "baseline_sha256": null
+    },
+    {
+      "path": "works/uv.lock",
+      "draft_sha256": "268e321b732667f0b51eafd5ce98b6e25119526044d4f2e075846a610d1ad4a4",
+      "baseline_sha256": "869acd557f4f2f08d95e542908938158b0f036d0b7d33cbbcba6aee401e33f52"
+    }
+  ],
+  "root_LICENSE_included": false
+}

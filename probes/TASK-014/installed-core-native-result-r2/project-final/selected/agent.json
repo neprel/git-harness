@@ -1,0 +1,8 @@
+{
+  "agent_id": "model-dolphin-khb7",
+  "harness": "pi",
+  "pi": {
+    "session_id": "01a22911-a14f-73b6-9a01-05d1ead7d9c5",
+    "socket": "/tmp/gh-pi-cW2Crd/native.sock"
+  }
+}

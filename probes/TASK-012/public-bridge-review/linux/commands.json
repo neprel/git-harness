@@ -1,0 +1,237 @@
+[
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "rev-parse",
+      "c1c595d"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "archive",
+      "-o",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task011-handoff-review-rub4mxmr/source.tar",
+      "c1c595de65f7f500ce7e85e17994d1491fbe64c8",
+      "works",
+      ".github/workflows"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "ca2e7a99a027112c72c989f533053dfc06fa2dbf4e5f6dcb624379565bc313ee"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task011-handoff-review-rub4mxmr/source.tar",
+      "ca2e7a99a027112c72c989f533053dfc06fa2dbf4e5f6dcb624379565bc313ee:/tmp/source.tar"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "ca2e7a99a027112c72c989f533053dfc06fa2dbf4e5f6dcb624379565bc313ee",
+      "tar",
+      "-xf",
+      "/tmp/source.tar",
+      "-C",
+      "/workspace"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "ca2e7a99a027112c72c989f533053dfc06fa2dbf4e5f6dcb624379565bc313ee"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "ca2e7a99a027112c72c989f533053dfc06fa2dbf4e5f6dcb624379565bc313ee",
+      "env",
+      "-i",
+      "HOME=/tmp/task011-handoff-private",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "python",
+      "-c",
+      "import sys,platform;print(sys.version);print(platform.machine())"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "ca2e7a99a027112c72c989f533053dfc06fa2dbf4e5f6dcb624379565bc313ee",
+      "env",
+      "-i",
+      "HOME=/tmp/task011-handoff-private",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "--junitxml=/tmp/junit.xml",
+      "--cov-fail-under=0",
+      "tests/unit/test_claude_launch.py",
+      "tests/unit/test_claude_managed.py",
+      "tests/unit/test_claude_configuration.py",
+      "tests/unit/test_claude_supervisor.py",
+      "tests/unit/test_claude_read_context.py",
+      "tests/integration/test_claude_materialization.py",
+      "tests/integration/test_interfaces.py"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "ca2e7a99a027112c72c989f533053dfc06fa2dbf4e5f6dcb624379565bc313ee",
+      "env",
+      "-i",
+      "HOME=/tmp/task011-handoff-private",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "coverage",
+      "json",
+      "-o",
+      "/tmp/coverage.json",
+      "--fail-under=0"
+    ],
+    "exit": 0,
+    "stderr": "Wrote JSON report to /tmp/coverage.json\n"
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "ca2e7a99a027112c72c989f533053dfc06fa2dbf4e5f6dcb624379565bc313ee:/tmp/junit.xml",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/public-bridge-review/linux/junit.xml"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "ca2e7a99a027112c72c989f533053dfc06fa2dbf4e5f6dcb624379565bc313ee:/tmp/coverage.json",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/public-bridge-review/linux/coverage.json"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "ca2e7a99a027112c72c989f533053dfc06fa2dbf4e5f6dcb624379565bc313ee",
+      "env",
+      "-i",
+      "HOME=/tmp/task011-handoff-private",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "ca2e7a99a027112c72c989f533053dfc06fa2dbf4e5f6dcb624379565bc313ee"
+    ],
+    "exit": 0,
+    "stderr": ""
+  }
+]

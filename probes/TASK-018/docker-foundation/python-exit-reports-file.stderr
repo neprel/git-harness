@@ -1,0 +1,2 @@
+mkdir: reports: File exists
+stat /private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task018-python-docker-5u831ro2/reports/native-foundation.json: not a directory

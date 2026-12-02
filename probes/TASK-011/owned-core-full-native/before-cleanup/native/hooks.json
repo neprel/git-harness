@@ -1,0 +1,45 @@
+{
+  "fixture_user_setting": 42,
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/true",
+            "timeout": 3
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "exec /tmp/task011-installed/bin/python -I -B -c '# git-harness:managed-codex-hook:v1\n# git-harness:managed-command:v1\nimport hashlib,json,sys\nfrom pathlib import Path\nfrom importlib import metadata,util\ntry:\n    version,origin,expected=sys.argv[1:4]\n    spec=util.find_spec(\"git_harness\")\n    if metadata.version(\"git-harness\") != version or spec is None or spec.origin is None:\n        raise ValueError()\n    actual=Path(spec.origin).resolve()\n    if str(actual) != origin:\n        raise ValueError()\n    files=sorted(p for p in actual.parent.rglob(\"*\") if p.is_file() and p.suffix in {\".py\",\".ts\"})\n    records=[(str(p.relative_to(actual.parent)),hashlib.sha256(p.read_bytes()).hexdigest())\n             for p in files]\n    digest=hashlib.sha256(json.dumps(records,separators=(\",\",\":\")).encode()).hexdigest()\n    if digest != expected:\n        raise ValueError()\nexcept (ValueError,TypeError,OSError,ImportError,AttributeError):\n    print(\"installation_changed: configured git-harness is missing or changed; \"\n          \"reinstall the pinned version and rerun config\",file=sys.stderr)\n    raise SystemExit(4)\nfrom git_harness.harnesses.codex.registration import main\nraise SystemExit(main())\n' 0.1.0 /tmp/task011-installed/lib/python3.12/site-packages/git_harness/__init__.py d35e36c4179f16167370e75fbbf9e417a1133983778aad1fe7d88d0dde2760f6",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/true",
+            "timeout": 3
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "exec /tmp/task011-installed/bin/python -I -B -c '# git-harness:managed-codex-hook:v1\n# git-harness:managed-command:v1\nimport hashlib,json,sys\nfrom pathlib import Path\nfrom importlib import metadata,util\ntry:\n    version,origin,expected=sys.argv[1:4]\n    spec=util.find_spec(\"git_harness\")\n    if metadata.version(\"git-harness\") != version or spec is None or spec.origin is None:\n        raise ValueError()\n    actual=Path(spec.origin).resolve()\n    if str(actual) != origin:\n        raise ValueError()\n    files=sorted(p for p in actual.parent.rglob(\"*\") if p.is_file() and p.suffix in {\".py\",\".ts\"})\n    records=[(str(p.relative_to(actual.parent)),hashlib.sha256(p.read_bytes()).hexdigest())\n             for p in files]\n    digest=hashlib.sha256(json.dumps(records,separators=(\",\",\":\")).encode()).hexdigest()\n    if digest != expected:\n        raise ValueError()\nexcept (ValueError,TypeError,OSError,ImportError,AttributeError):\n    print(\"installation_changed: configured git-harness is missing or changed; \"\n          \"reinstall the pinned version and rerun config\",file=sys.stderr)\n    raise SystemExit(4)\nfrom git_harness.harnesses.codex.registration import main\nraise SystemExit(main())\n' 0.1.0 /tmp/task011-installed/lib/python3.12/site-packages/git_harness/__init__.py d35e36c4179f16167370e75fbbf9e417a1133983778aad1fe7d88d0dde2760f6",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

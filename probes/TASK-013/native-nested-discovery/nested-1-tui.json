@@ -1,0 +1,108 @@
+{
+  "pid": 126,
+  "arguments": [
+    "--standalone",
+    "--prompt",
+    "TASK013_FIRST_SYNTHETIC_PROMPT"
+  ],
+  "forced_kill": false,
+  "actions": [
+    "type-native-exit",
+    "submit-native-exit"
+  ],
+  "exit": 0,
+  "events": [
+    {
+      "kind": "setup",
+      "nonce": "f0c439d8-44b7-4c33-a91e-8711c02ab26a",
+      "pid": 126,
+      "birth": "20964650",
+      "cwd": "/tmp/task013/work/agents/role/1",
+      "version": "2.0.23",
+      "monotonic": "1376464527",
+      "location": {
+        "directory": "/tmp/task013/work/agents/role/1",
+        "project": {
+          "id": "global",
+          "directory": "/tmp/task013/work",
+          "canonical": "/tmp/task013/work"
+        }
+      },
+      "nativeSessionEnvironment": null
+    },
+    {
+      "kind": "server-info",
+      "nonce": "f0c439d8-44b7-4c33-a91e-8711c02ab26a",
+      "pid": 126,
+      "birth": "20964650",
+      "cwd": "/tmp/task013/work/agents/role/1",
+      "version": "2.0.23",
+      "monotonic": "1378233232",
+      "server": {
+        "pid": 133,
+        "version": "2.0.23",
+        "urls": [
+          "http://127.0.0.1:46509"
+        ]
+      }
+    },
+    {
+      "kind": "route",
+      "nonce": "f0c439d8-44b7-4c33-a91e-8711c02ab26a",
+      "pid": 126,
+      "birth": "20964650",
+      "cwd": "/tmp/task013/work/agents/role/1",
+      "version": "2.0.23",
+      "monotonic": "1378428255",
+      "route": {
+        "type": "home"
+      }
+    },
+    {
+      "kind": "route",
+      "nonce": "f0c439d8-44b7-4c33-a91e-8711c02ab26a",
+      "pid": 126,
+      "birth": "20964650",
+      "cwd": "/tmp/task013/work/agents/role/1",
+      "version": "2.0.23",
+      "monotonic": "1467938704",
+      "route": {
+        "type": "session",
+        "sessionID": "ses_de03202cbffeSXI3594E2AZj1T"
+      }
+    },
+    {
+      "kind": "succeeded",
+      "nonce": "f0c439d8-44b7-4c33-a91e-8711c02ab26a",
+      "pid": 126,
+      "birth": "20964650",
+      "cwd": "/tmp/task013/work/agents/role/1",
+      "version": "2.0.23",
+      "monotonic": "1760302513",
+      "sessionID": "ses_de03202cbffeSXI3594E2AZj1T"
+    },
+    {
+      "kind": "cleanup-begin",
+      "nonce": "f0c439d8-44b7-4c33-a91e-8711c02ab26a",
+      "pid": 126,
+      "birth": "20964650",
+      "cwd": "/tmp/task013/work/agents/role/1",
+      "version": "2.0.23",
+      "monotonic": "2297021113",
+      "route": {
+        "type": "session",
+        "sessionID": "ses_de03202cbffeSXI3594E2AZj1T"
+      }
+    },
+    {
+      "kind": "cleanup-end",
+      "nonce": "f0c439d8-44b7-4c33-a91e-8711c02ab26a",
+      "pid": 126,
+      "birth": "20964650",
+      "cwd": "/tmp/task013/work/agents/role/1",
+      "version": "2.0.23",
+      "monotonic": "2297214053"
+    }
+  ],
+  "captured_bytes": 25561
+}

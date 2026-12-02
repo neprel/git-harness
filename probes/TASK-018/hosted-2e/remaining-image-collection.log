@@ -1,0 +1,7 @@
+tests/native/test_codex.py::test_owned_core_composition
+tests/native/test_claude.py::test_owned_core_ordinary
+tests/native/test_claude.py::test_channels_existing_tui
+tests/native/test_pi.py::test_owned_core_composition
+tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers
+
+5 tests collected in 0.07s

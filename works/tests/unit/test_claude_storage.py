@@ -1,0 +1,316 @@
+"""Exclusive fresh imports, native prefix validation and justified absence."""
+
+import json
+from dataclasses import replace
+from uuid import UUID
+
+import pytest
+
+from git_harness.harnesses.base import MissingHistory, ReadHistoryRequest, WriteHistoryRequest
+from git_harness.harnesses.claude import storage
+from git_harness.harnesses.claude.history import serialize
+from git_harness.history import (
+    EventKind,
+    HistoryConflict,
+    MessageContent,
+    PortableEvent,
+    ProjectionBoundary,
+    Provenance,
+    Role,
+)
+from git_harness.session import NativeSession
+
+SID = "10000000-0000-4000-8000-000000000000"
+
+
+def request(tmp_path):
+    event = PortableEvent(
+        "canonical-1",
+        Provenance("fixture", "source", 0),
+        EventKind.MESSAGE,
+        MessageContent("same\n世界"),
+        Role.USER,
+        "2026-11-28T00:00:00Z",
+    )
+    return WriteHistoryRequest(
+        tmp_path,
+        {"CLAUDE_CONFIG_DIR": str(tmp_path / "native-home")},
+        (
+            event,
+            replace(
+                event, event_id="canonical-2", provenance=replace(event.provenance, record_index=1)
+            ),
+        ),
+        ProjectionBoundary(1, 2, "canonical-2"),
+        10,
+    )
+
+
+def test_exclusive_private_fresh_files_and_readback_projection(tmp_path):
+    source = request(tmp_path)
+    first, second = storage.materialize(source), storage.materialize(source)
+    assert (
+        first.verified and second.verified and first.session.session_id != second.session.session_id
+    )
+    path = first.session.history_path
+    before = path.read_bytes()
+    result = storage.read(
+        ReadHistoryRequest(replace(first.session, history_path=None), 10), source.environment
+    )
+    assert result.projection == source.projection
+    assert [e.content.text for e in result.events] == ["same\n世界"] * 2
+    assert len({e.event_id for e in result.events}) == 2
+    assert path.read_bytes() == before and path.stat().st_mode & 0o777 == 0o600
+    sidecar = storage._sidecar_path(
+        storage.native_home(source.environment), first.session.session_id
+    )
+    assert sidecar.stat().st_mode & 0o777 == 0o600
+    assert not list(storage.native_home(source.environment).rglob(".git-harness-import-*"))
+
+
+def test_native_append_advances_cursor_and_clears_projection(tmp_path):
+    source = request(tmp_path)
+    native = storage.materialize(source).session
+    before = storage.read(ReadHistoryRequest(native, 10), source.environment)
+    event = replace(source.events[0], role=Role.ASSISTANT, content=MessageContent("native append"))
+    raw, _ = serialize([event], native.session_id, native.launch_directory)
+    record = json.loads(raw)
+    record["parentUuid"] = json.loads(native.history_path.read_bytes().splitlines()[-1])["uuid"]
+    with native.history_path.open("ab") as stream:
+        stream.write((json.dumps(record) + "\n").encode())
+    delta = storage.read(ReadHistoryRequest(native, 10, before.cursor), source.environment)
+    assert (
+        delta.projection is None
+        and len(delta.events) == 1
+        and delta.events[0].content.text == "native append"
+    )
+    native.history_path.write_bytes(native.history_path.read_bytes().replace(b"same", b"evil", 1))
+    with pytest.raises(HistoryConflict):
+        storage.read(ReadHistoryRequest(native, 10), source.environment)
+
+
+def test_only_owned_materialization_attests_missing_history(tmp_path):
+    source = request(tmp_path)
+    native = storage.materialize(source).session
+    native.history_path.unlink()
+    assert isinstance(
+        storage.read(ReadHistoryRequest(native, 10), source.environment), MissingHistory
+    )
+    unknown = NativeSession("claude", SID, tmp_path)
+    with pytest.raises(HistoryConflict, match="absence"):
+        storage.read(ReadHistoryRequest(unknown, 10), source.environment)
+    supplied = replace(
+        unknown,
+        history_path=storage.native_home(source.environment)
+        / storage._relative(source.environment, tmp_path, SID),
+    )
+    with pytest.raises(HistoryConflict, match="absence"):
+        storage.read(ReadHistoryRequest(supplied, 10), source.environment)
+
+
+@pytest.mark.parametrize("kind", ["native", "other-project", "sidecar", "published-session"])
+def test_identity_collisions_preserve_all_existing_bytes(tmp_path, monkeypatch, kind):
+    source = request(tmp_path)
+    home = storage.native_home(source.environment)
+    monkeypatch.setattr(storage.uuid, "uuid4", lambda: UUID(SID))
+    if kind == "native":
+        path = home / storage._relative(source.environment, tmp_path, SID)
+    elif kind == "other-project":
+        path = home / "projects" / "other-project" / (SID + ".jsonl")
+    elif kind == "sidecar":
+        path = storage._sidecar_path(home, SID)
+    else:
+        path = home / "sessions" / "42.json"
+    path.parent.mkdir(parents=True)
+    original = (
+        json.dumps({"sessionId": SID}) if kind == "published-session" else "foreign existing bytes"
+    ).encode()
+    path.write_bytes(original)
+    with pytest.raises(HistoryConflict, match="already exists"):
+        storage.materialize(source)
+    assert path.read_bytes() == original
+
+
+@pytest.mark.parametrize("kind", ["native", "sidecar", "project-parent", "sidecar-parent"])
+def test_symlinks_are_preserved_without_writes_to_target(tmp_path, monkeypatch, kind):
+    source = request(tmp_path)
+    home = storage.native_home(source.environment)
+    monkeypatch.setattr(storage.uuid, "uuid4", lambda: UUID(SID))
+    native_path = home / storage._relative(source.environment, tmp_path, SID)
+    path = storage._sidecar_path(home, SID) if kind.startswith("sidecar") else native_path
+    if kind.endswith("parent"):
+        path = path.parent
+    path.parent.mkdir(parents=True)
+    target = tmp_path / "untouched"
+    if kind.endswith("parent"):
+        target.mkdir()
+    else:
+        target.write_bytes(b"original")
+    path.symlink_to(target, target_is_directory=target.is_dir())
+    with pytest.raises(HistoryConflict):
+        storage.materialize(source)
+    assert path.is_symlink()
+    assert list(target.iterdir()) == [] if target.is_dir() else target.read_bytes() == b"original"
+
+
+@pytest.mark.parametrize(
+    "change", ["hash", "cursor", "projection", "path", "duplicate", "oversized"]
+)
+def test_invalid_import_evidence_is_refused(tmp_path, change):
+    source = request(tmp_path)
+    native = storage.materialize(source).session
+    path = storage._sidecar_path(storage.native_home(source.environment), native.session_id)
+    record = json.loads(path.read_bytes())
+    if change == "hash":
+        record["prefix_sha256"] = "0" * 64
+    elif change == "cursor":
+        record["record_count"] += 1
+    elif change == "projection":
+        record["projection"]["event_count"] = -1
+    elif change == "path":
+        record["relative_path"] = "../escape"
+    raw = json.dumps(record)
+    if change == "duplicate":
+        raw = raw[:-1] + ',"version":1}'
+    if change == "oversized":
+        raw += " " * 65537
+    path.write_text(raw)
+    with pytest.raises(HistoryConflict):
+        storage.read(ReadHistoryRequest(native, 10), source.environment)
+
+
+@pytest.mark.parametrize("variant", ["custom", "long", "projection", "dry-run", "budget", "home"])
+def test_unsupported_inputs_leave_no_native_files(tmp_path, variant):
+    source = request(tmp_path)
+    if variant == "custom":
+        source = replace(
+            source, environment={**source.environment, "CLAUDE_CODE_PROJECT_DIR_NAME": "override"}
+        )
+    elif variant == "long":
+        source = replace(source, launch_directory=tmp_path / ("x" * 201))
+    elif variant == "projection":
+        source = replace(source, projection=ProjectionBoundary(1, 3, "canonical-2"))
+    elif variant == "dry-run":
+        source = replace(source, dry_run=True)
+    elif variant == "budget":
+        source = replace(source, timeout=float("nan"))
+    elif variant == "home":
+        source = replace(source, environment={"CLAUDE_CONFIG_DIR": "relative"})
+    with pytest.raises(HistoryConflict):
+        storage.materialize(source)
+    assert not (tmp_path / "native-home").exists()
+
+
+def test_supplied_foreign_path_is_not_read(tmp_path):
+    source = request(tmp_path)
+    native = storage.materialize(source).session
+    foreign = tmp_path / "foreign"
+    foreign.write_bytes(native.history_path.read_bytes())
+    with pytest.raises(HistoryConflict):
+        storage.read(
+            ReadHistoryRequest(replace(native, history_path=foreign), 10), source.environment
+        )
+
+
+@pytest.mark.parametrize("symlink", [False, True])
+def test_publication_collision_at_link_preserves_existing_target(tmp_path, symlink):
+    directory = tmp_path / "native-publication"
+    directory.mkdir()
+    target = directory / "target"
+    existing = directory / "existing"
+    existing.write_bytes(b"untouched")
+    if symlink:
+        target.symlink_to(existing)
+    else:
+        target.write_bytes(b"untouched")
+    with pytest.raises(FileExistsError):
+        storage._create(target, b"replacement")
+    assert target.read_bytes() == b"untouched" and existing.read_bytes() == b"untouched"
+    assert not list(directory.glob(".git-harness-import-*"))
+
+
+def test_failed_sidecar_publication_never_reports_verified_import(tmp_path, monkeypatch):
+    source = request(tmp_path)
+    original = storage._create
+
+    def fail_sidecar(path, raw):
+        if path.parent.name == ".git-harness-imports":
+            raise OSError("synthetic disk failure")
+        original(path, raw)
+
+    monkeypatch.setattr(storage, "_create", fail_sidecar)
+    with pytest.raises(OSError):
+        storage.materialize(source)
+    home = storage.native_home(source.environment)
+    native_files = list(home.glob("projects/*/*.jsonl"))
+    assert len(native_files) == 1 and not list(home.glob(".git-harness-imports/*.json"))
+    native = NativeSession("claude", native_files[0].stem, tmp_path, history_path=native_files[0])
+    assert storage.read(ReadHistoryRequest(native, 10), source.environment).projection is None
+    native_files[0].unlink()
+    with pytest.raises(HistoryConflict, match="absence"):
+        storage.read(ReadHistoryRequest(native, 10), source.environment)
+
+
+def test_invalid_sidecar_directory_is_refused_before_native_publication(tmp_path):
+    source = request(tmp_path)
+    home = storage.native_home(source.environment)
+    home.mkdir()
+    (home / ".git-harness-imports").write_text("existing file")
+    with pytest.raises(HistoryConflict):
+        storage.materialize(source)
+    assert not (home / "projects").exists()
+
+
+@pytest.mark.parametrize("text,image_count", [("text 世界", 1), ("", 2), ("text 世界", 2)])
+def test_mixed_message_block_transformation_reports_exact_extra_events(tmp_path, text, image_count):
+    from git_harness.history import Image
+
+    source = request(tmp_path)
+    images = tuple(Image("image/png", "aW1hZ2UgYnl0ZXM=") for _ in range(image_count))
+    event = replace(source.events[0], content=MessageContent(text, images))
+    source = replace(source, events=(event,), projection=ProjectionBoundary(1, 1, event.event_id))
+    materialized = storage.materialize(source)
+    result = storage.read(ReadHistoryRequest(materialized.session, 10), source.environment)
+    expected = ([MessageContent(text)] if text else []) + [
+        MessageContent("", (image,)) for image in images
+    ]
+    assert [event.content for event in result.events] == expected
+    assert all(event.role == Role.USER for event in result.events)
+    assert len({event.event_id for event in result.events}) == len(expected)
+    assert result.projection == source.projection
+    assert {loss.reason: loss.count for loss in materialized.losses} == {
+        "claude.split_message_blocks": len(expected) - 1
+    }
+
+
+@pytest.mark.parametrize("environment", [{"CLAUDE_CONFIG_DIR": None}, {"HOME": None}])
+def test_invalid_home_selection_does_not_fall_back_to_callers_profile(tmp_path, environment):
+    source = replace(request(tmp_path), environment=environment)
+    with pytest.raises(HistoryConflict, match="home"):
+        storage.materialize(source)
+    assert not (tmp_path / "native-home").exists()
+
+
+@pytest.mark.parametrize("record", ["nonnumeric", "oversized", "nonobject", "unrelated"])
+def test_published_session_inventory_is_bounded_and_preserves_other_sessions(tmp_path, record):
+    source = request(tmp_path)
+    home = storage.native_home(source.environment)
+    registry = home / "sessions"
+    registry.mkdir(parents=True)
+    path = registry / ("unknown.json" if record == "nonnumeric" else "42.json")
+    minimal = json.dumps({"sessionId": SID}).encode()
+    raw = {
+        "nonnumeric": b"{}",
+        "oversized": minimal + b" " * (65537 - len(minimal)),
+        "nonobject": b"[]",
+        "unrelated": json.dumps({"sessionId": SID}).encode(),
+    }[record]
+    path.write_bytes(raw)
+    if record == "unrelated":
+        result = storage.materialize(source)
+        assert result.verified and result.session.session_id != SID
+    else:
+        with pytest.raises(HistoryConflict, match="published session"):
+            storage.materialize(source)
+        assert not list(home.rglob("*.jsonl"))
+    assert path.read_bytes() == raw

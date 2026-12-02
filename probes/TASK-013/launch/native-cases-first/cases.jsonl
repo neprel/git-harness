@@ -1,0 +1,6 @@
+{"case":"first-explicit","pid":69,"directory":"/tmp/task013/work"}
+{"case":"first-explicit","route":{"type":"home"},"info":null}
+{"case":"first-explicit","route":{"type":"session","sessionID":"ses_dde0caf95ffelGFourLPvKywMU"},"info":{"id":"ses_dde0caf95ffelGFourLPvKywMU"}}
+{"case":"second-explicit","pid":135,"directory":"/tmp/task013/work"}
+{"case":"second-explicit","route":{"type":"home"},"info":null}
+{"case":"second-explicit","route":{"type":"session","sessionID":"ses_dde0ca05dffeJNGFXj5QIaCDHa"},"info":{"id":"ses_dde0ca05dffeJNGFXj5QIaCDHa"}}

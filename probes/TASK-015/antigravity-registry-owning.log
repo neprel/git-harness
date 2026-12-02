@@ -1,0 +1,15 @@
+.........................................F.............................. [ 30%]
+........................................................................ [ 60%]
+........................................................................ [ 90%]
+........................                                                 [100%]
+=================================== FAILURES ===================================
+_ test_status_pipeline_failure_identifies_stage_without_exception_text[register] _
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_integration.py:277: in test_status_pipeline_failure_identifies_stage_without_exception_text
+    assert fact["error"] == "ValueError"
+E   AssertionError: assert 'TypeError' == 'ValueError'
+E     
+E     - ValueError
+E     + TypeError
+=========================== short test summary info ============================
+FAILED tests/unit/test_antigravity_integration.py::test_status_pipeline_failure_identifies_stage_without_exception_text[register]
+1 failed, 239 passed in 6.01s

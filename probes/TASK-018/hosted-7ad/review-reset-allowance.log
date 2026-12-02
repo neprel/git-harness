@@ -1,0 +1,67 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______ test_cold_read_passes_remaining_budget_to_real_exclusive_wal_lock _______
+
+native = ({'version': 1, 'mode': 'managed', 'service_file': '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of.../_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3134/test_cold_read_passes_remainin0/native-calls.jsonl'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1031ec050>
+
+    def test_cold_read_passes_remaining_budget_to_real_exclusive_wal_lock(native, monkeypatch):
+        import time
+    
+        from git_harness.defaults import DEFAULTS
+        from git_harness.validation import duration
+    
+        selected, request, _, _ = native
+        written = adapter.Adapter().write_history(request)
+        # Let the immutable old-source control reach the lock wait despite its
+        # separate connection-leak defect; the corrected reader closes explicitly.
+        import gc
+    
+        gc.collect()
+        lock = sqlite3.connect(selected["database"])
+        timings = []
+        original_call, original_metadata = cold._call, cold.metadata
+        original_connect = cold.sqlite3.connect
+        metadata_remaining, sqlite_timeouts = [], []
+    
+        def observed_connect(*args, **kwargs):
+            sqlite_timeouts.append(kwargs["timeout"])
+            return original_connect(*args, **kwargs)
+    
+        def observed_call(cli, arguments, environment, cwd, path, budget):
+            started = time.monotonic()
+            try:
+                return original_call(cli, arguments, environment, cwd, path, budget)
+            finally:
+                timings.append((arguments[:2], time.monotonic() - started))
+    
+        def observed_metadata(*args, **kwargs):
+            started = time.monotonic()
+            metadata_remaining.append(kwargs["budget"].remaining())
+            try:
+                return original_metadata(*args, **kwargs)
+            finally:
+                timings.append(("metadata", time.monotonic() - started))
+    
+        monkeypatch.setattr(cold, "_call", observed_call)
+        monkeypatch.setattr(cold, "metadata", observed_metadata)
+        monkeypatch.setattr(cold.sqlite3, "connect", observed_connect)
+        try:
+            lock.execute("PRAGMA locking_mode=EXCLUSIVE")
+            lock.execute("BEGIN EXCLUSIVE")
+            started = time.monotonic()
+            with pytest.raises(GitHarnessError) as error:
+                read.read(ReadHistoryRequest(written.session, 0.5))
+            elapsed = time.monotonic() - started
+            # The SQLite busy handler is an opaque platform wait; do not invent a
+            # subsecond wall-time guarantee. Verify the actual remaining allowance
+            # at the driver boundary and retain the existing public operation bound.
+            assert len(sqlite_timeouts) == len(metadata_remaining) == 1
+>           assert 0 < sqlite_timeouts[0] <= metadata_remaining[0] < 0.5
+E           assert 1.0 <= 0.4187310831621289
+
+/private/tmp/task018-review-residual-9ace66d8/works/tests/unit/test_opencode_cold.py:405: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_opencode_cold.py::test_cold_read_passes_remaining_budget_to_real_exclusive_wal_lock
+1 failed in 6.52s
+EXPECTED_RESET_ALLOWANCE_REFUSAL=PASS; product files unchanged; Native0

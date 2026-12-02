@@ -1,0 +1,17 @@
+{
+  "native_Docker_Core_invocations": 0,
+  "results": [
+    {
+      "process_alive": false,
+      "elapsed": 25.0,
+      "message": "Core exited 5 before registration; see private exception capture",
+      "Core_exit_observed": true
+    },
+    {
+      "process_alive": null,
+      "elapsed": 25.0,
+      "message": "Core exited 5 before registration; see private exception capture",
+      "Core_exit_observed": true
+    }
+  ]
+}

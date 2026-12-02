@@ -1,0 +1,7 @@
+{
+  "phase": "local script generation",
+  "native_client_invocations": 0,
+  "container_created": false,
+  "error": "broad generator replacement touched embedded controller literal; AST validation refused",
+  "correction": "target outer audited invoke expression only"
+}

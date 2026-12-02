@@ -1,0 +1,32 @@
+{
+  "native_clients_executed": 2,
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "version": {
+    "exit": 0
+  },
+  "import": {
+    "session_id": "3af2eb1a-c460-4b95-ba9e-64541d90b4f6",
+    "writer_losses": {},
+    "context_user_occurrences": 2,
+    "context_assistant_occurrences": 2
+  },
+  "exec": {
+    "exit": 0
+  },
+  "provider_rejections": [],
+  "provider_requests": 1,
+  "rollouts": [
+    "sessions/2026/11/27/rollout-2026-11-27T20-57-05-3af2eb1a-c460-4b95-ba9e-64541d90b4f6.jsonl"
+  ],
+  "result": "passed"
+}

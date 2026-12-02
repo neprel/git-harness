@@ -1,0 +1,194 @@
+[
+  {
+    "arguments": [
+      "docker",
+      "image",
+      "inspect",
+      "ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "git",
+      "archive",
+      "--format=tar",
+      "-o",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-task009-linux-pgwdxce0/snapshot.tar",
+      "8bd0f11958464f95a91f00b4080e8e15f379eedf",
+      "works",
+      ".github/workflows"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "create",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--env",
+      "HOME=/tmp/task009-home",
+      "--env",
+      "UV_CACHE_DIR=/tmp/task009-cache",
+      "--env",
+      "UV_LINK_MODE=copy",
+      "--env",
+      "UV_PYTHON_DOWNLOADS=never",
+      "--env",
+      "UV_NO_PROGRESS=1",
+      "--entrypoint",
+      "/bin/sh",
+      "ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "start",
+      "caf44e41bdb2cbd01d57968807a3e8c0001116ce275c8ffcef356769e2aa9e99"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/git-harness-task009-linux-pgwdxce0/snapshot.tar",
+      "caf44e41bdb2cbd01d57968807a3e8c0001116ce275c8ffcef356769e2aa9e99:/tmp/snapshot.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "exec",
+      "caf44e41bdb2cbd01d57968807a3e8c0001116ce275c8ffcef356769e2aa9e99",
+      "/bin/sh",
+      "-c",
+      "mkdir -p /workspace /tmp/task009-home && tar -xf /tmp/snapshot.tar -C /workspace && rm /tmp/snapshot.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "exec",
+      "caf44e41bdb2cbd01d57968807a3e8c0001116ce275c8ffcef356769e2aa9e99",
+      "uv",
+      "sync",
+      "--locked",
+      "--dev"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "network",
+      "disconnect",
+      "bridge",
+      "caf44e41bdb2cbd01d57968807a3e8c0001116ce275c8ffcef356769e2aa9e99"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "inspect",
+      "caf44e41bdb2cbd01d57968807a3e8c0001116ce275c8ffcef356769e2aa9e99"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "exec",
+      "caf44e41bdb2cbd01d57968807a3e8c0001116ce275c8ffcef356769e2aa9e99",
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "-c",
+      "import json,platform,sys\nprint(json.dumps({'python':sys.version.split()[0], 'architecture':platform.machine(),\n 'kernel':platform.release(), 'platform':sys.platform}))"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "exec",
+      "caf44e41bdb2cbd01d57968807a3e8c0001116ce275c8ffcef356769e2aa9e99",
+      "uv",
+      "run",
+      "--locked",
+      "pytest",
+      "-q",
+      "--tb=no"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "exec",
+      "caf44e41bdb2cbd01d57968807a3e8c0001116ce275c8ffcef356769e2aa9e99",
+      "uv",
+      "run",
+      "--locked",
+      "coverage",
+      "json",
+      "-o",
+      "/tmp/coverage.json"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "cp",
+      "caf44e41bdb2cbd01d57968807a3e8c0001116ce275c8ffcef356769e2aa9e99:/tmp/coverage.json",
+      "/tmp/git-harness-review-TASK-009-linux/linux-coverage.json"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "exec",
+      "caf44e41bdb2cbd01d57968807a3e8c0001116ce275c8ffcef356769e2aa9e99",
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0
+  },
+  {
+    "arguments": [
+      "docker",
+      "rm",
+      "--force",
+      "caf44e41bdb2cbd01d57968807a3e8c0001116ce275c8ffcef356769e2aa9e99"
+    ],
+    "exit": 0
+  }
+]

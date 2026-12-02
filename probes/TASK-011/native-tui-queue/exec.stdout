@@ -1,0 +1,1 @@
+{"status": 1, "sent_exit": false, "daemon_stop": {"exit": 0, "stdout": "{\"status\":\"notRunning\",\"managedCodexPath\":\"/tmp/first-codex/home/.codex/packages/app-server-daemon/current/bin/codex\",\"managedCodexVersion\":\"0.165.0\",\"socketPath\":\"/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock\",\"cliVersion\":\"0.165.0\"}\n", "stderr": ""}}

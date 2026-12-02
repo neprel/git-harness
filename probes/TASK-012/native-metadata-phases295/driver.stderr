@@ -1,0 +1,20 @@
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 47494)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/usr/local/lib/python3.12/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/usr/local/lib/python3.12/socketserver.py", line 766, in __init__
+    self.handle()
+  File "/usr/local/lib/python3.12/http/server.py", line 436, in handle
+    self.handle_one_request()
+  File "/usr/local/lib/python3.12/http/server.py", line 424, in handle_one_request
+    method()
+  File "/workspace/works/tests/support/offline_provider.py", line 199, in do_POST
+    getattr(self, "_" + protocol)(value, step, sequence)
+  File "/tmp/native-probe.py", line 44, in count_messages
+    assert Path('/tmp/task012-release').exists(),'controller did not release held request'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: controller did not release held request
+----------------------------------------

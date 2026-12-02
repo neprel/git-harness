@@ -1,0 +1,9 @@
+{
+  "freeze": "c3f5af4",
+  "actual_read_registration": true,
+  "escaped_type": "GitHarnessError",
+  "message": "target has no registration file",
+  "cause": "FileNotFoundError",
+  "native_invocations": 0,
+  "Git_read_subprocesses": 1
+}

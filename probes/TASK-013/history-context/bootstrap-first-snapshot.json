@@ -1,0 +1,12 @@
+{
+  "source_revision": "190ef283602cf012461030d4b545819bd6073aed",
+  "base_capsule_sha256": "9dbc85fd2bd00e9cffed26052915ab78b8750b64d1421c98f7f09a9849c6ee7e",
+  "smoke_capsule_sha256": "ee8ff48fa50febc53967edca8c100ce54c4fcc9afb1ede3fc108edce1f8de3f4",
+  "native_client_invocations": 0,
+  "provider_requests": 0,
+  "file_hashes": {
+    "/tmp/startup-smoke.py": "685959b91c889f7d22d9aa9c74cbd1beccf26e95dd7889d380e213dbacd6cf8c",
+    "/tmp/raw-counter-check.py": "3427fbff623f6c1d2c1773eee66a6db25ff684edaecdbf06171493b6367b5adc",
+    "/workspace/probes/TASK-013/history-context/generate.py": "6d855ba1f56969922002fce45d8a27f1be0f7287bade7f52575c037bd490f626"
+  }
+}

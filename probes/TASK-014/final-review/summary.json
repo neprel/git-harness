@@ -1,0 +1,16 @@
+{
+  "revision": "c5b61e8",
+  "product": "abb68c5",
+  "algorithms": "8942c82",
+  "reviewer": "reviewer/1",
+  "mac_tests": 2654,
+  "linux_tests": 2654,
+  "native_excluded_each": 9,
+  "mac_actual_branch_percent": 85.29002320185614,
+  "linux_actual_branch_percent": 85.4292343387471,
+  "distribution_checks": 29,
+  "clean_wheel_checks": 84,
+  "exact_runtime_files": 91,
+  "native_invocations_by_reviewer": 0,
+  "result": "accepted"
+}

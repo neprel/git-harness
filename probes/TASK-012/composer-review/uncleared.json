@@ -1,0 +1,11 @@
+{
+  "freeze": "7d50417",
+  "native_invocations": 0,
+  "actual_subprocesses": 0,
+  "result": "reproduced",
+  "controller_exit": 0,
+  "reported_result": "observed",
+  "after_clear": "\u276f TASK012_UNSENT_\u4e16\u754c\n  second line\n? for shortcuts",
+  "before_Enter": "\u276f TASK012_UNSENT_\u4e16\u754c\n  second line/exit\n? for shortcuts",
+  "final_action": "submit-native-exit"
+}

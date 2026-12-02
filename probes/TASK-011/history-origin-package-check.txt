@@ -1,0 +1,23 @@
+Traceback (most recent call last):
+  File "/Users/neprel/W/Dev/N/git-harness/works/../probes/TASK-011/history-origin-package-check.py", line 56, in <module>
+    assert completed.returncode == 0, completed.stderr
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Installed 7 packages in 10ms
+Traceback (most recent call last):
+  File "<string>", line 26, in <module>
+    native=storage.materialize(WriteHistoryRequest(work,{"CODEX_HOME":str(work/"codex-home")},(),ProjectionBoundary(1,0,None),10)).session
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/neprel/.cache/uv/archive-v0/WulCbJqG8XpNTQp0/lib/python3.13/site-packages/git_harness/harnesses/codex/storage.py", line 370, in materialize
+    verified = read(
+        ReadHistoryRequest(native, max(0.001, deadline - time.monotonic())), request.environment
+    )
+  File "/Users/neprel/.cache/uv/archive-v0/WulCbJqG8XpNTQp0/lib/python3.13/site-packages/git_harness/harnesses/codex/storage.py", line 255, in read
+    resolved = replace(native, history_path=path, history_context=read_context.encode(native, home))
+                                                                  ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/neprel/.cache/uv/archive-v0/WulCbJqG8XpNTQp0/lib/python3.13/site-packages/git_harness/harnesses/codex/read_context.py", line 27, in encode
+    "launch_directory": str(_path(str(native.launch_directory))),
+                            ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/neprel/.cache/uv/archive-v0/WulCbJqG8XpNTQp0/lib/python3.13/site-packages/git_harness/harnesses/codex/read_context.py", line 15, in _path
+    raise HistoryConflict("Codex history origin path is not canonical")
+git_harness.history.HistoryConflict: Codex history origin path is not canonical
+

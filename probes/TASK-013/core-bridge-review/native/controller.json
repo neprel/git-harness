@@ -1,0 +1,17 @@
+{
+  "forced_tui": false,
+  "forced_server": false,
+  "backend_pid": 45,
+  "backend_url": "http://127.0.0.1:35803",
+  "sessions": [
+    "ses_dded8a6f6ffeFxe88wwcLjoZBV",
+    "ses_dded8a6eaffeIpAAJS1wf29xto"
+  ],
+  "tui_pid": 53,
+  "tui_exit": 0,
+  "cleanup_callback_dispose_observed": true,
+  "backend_alive_after_view": true,
+  "core_native_lifecycle": "registration/reinit/route switch/delayed callback verified",
+  "result": "passed",
+  "server_exit": 0
+}

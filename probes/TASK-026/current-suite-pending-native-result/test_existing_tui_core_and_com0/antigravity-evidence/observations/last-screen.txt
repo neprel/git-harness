@@ -1,0 +1,40 @@
+
+      ▄▀▀▄        Antigravity CLI 1.5.20
+▀▀▀▀▀▀       Gemini API key
+▀▀▀▀▀▀▀▀      Gemini 3.1 Pro (Low)
+   ▄▀▀    ▀▀▄     /tmp/gh-agy-native-sufckgt9/native/work/agents/developer/1
+  ▄▀▀      ▀▀▄
+
+────────────────────────────────────────────────────────────
+> TASK026_NATIVE_CONTEXT_SEED
+
+  TASK026_NATIVE_CONTEXT_REPLY
+
+────────────────────────────────────────────────────────────
+> {"from": "/tmp/gh-agy-native-sufckgt9/native/work/agents/developer/1/.sessions/chosen.json", "message":
+  "TASK026_BUSY_SEND_Привет\nλ🙂"}
+
+  TASK026_NATIVE_SEND_REPLY
+
+────────────────────────────────────────────────────────────
+> TASK026_CURRENT_IDLE_WAKE
+
+  TASK026_CURRENT_IDLE_REPLY
+
+────────────────────────────────────────────────────────────
+> {"event":"fs.changed","changes":[{"type":"created","path":"trigger.watched"}],"message":"TASK026_WATCH_Привет λ🙂"}
+
+  TASK026_WATCH_NATIVE_REPLY
+
+────────────────────────────────────────────────────────────
+> {"event": "timer.tick", "timestamp": "2026-12-01T09:58:51.618500Z", "message": "TASK026_TIMER_Привет λ🙂"}
+
+  TASK026_TIMER_NATIVE_REPLY
+⣟  Generating...
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+>
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+esc to cancel                                                                                       Gemini 3.1 Pro · low
+GH_NATIVE_USER_STATUS
+
+

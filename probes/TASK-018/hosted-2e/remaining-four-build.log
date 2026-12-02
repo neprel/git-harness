@@ -1,0 +1,44 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 617B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/git-harness-task018-remaining-diagnostics:current
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/git-harness-task018-remaining-diagnostics:current@sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e
+#5 resolve docker.io/library/git-harness-task018-remaining-diagnostics:current@sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e 0.0s done
+#5 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 3.61MB 0.0s done
+#4 DONE 0.1s
+
+#6 [2/4] WORKDIR /workspace/works
+#6 CACHED
+
+#7 [3/4] COPY works /workspace/works
+#7 DONE 0.1s
+
+#8 [4/4] RUN uv run --locked --offline --no-sync python -c "from pathlib import Path; import git_harness; root=Path(git_harness.__file__).parent; files=[p for p in root.rglob('*') if p.suffix in {'.py','.ts','.js'}]; assert len(files)==111; assert all(p.read_bytes()==(Path('src/git_harness')/p.relative_to(root)).read_bytes() for p in files); print('111 current installed runtime files exact')"
+#8 0.072 111 current installed runtime files exact
+#8 DONE 0.1s
+
+#9 exporting to image
+#9 exporting layers 0.1s done
+#9 exporting manifest sha256:4529fe485bf81f483dca635af3942ce0d46c35511d479abd690bbb53eb103c9d
+#9 exporting manifest sha256:4529fe485bf81f483dca635af3942ce0d46c35511d479abd690bbb53eb103c9d 0.0s done
+#9 exporting config sha256:67ac82e9a560505588a6bd2a9c81edd1ccb6121dc77a8ebd877e43dcb269bfe7 done
+#9 exporting attestation manifest sha256:a4337bd0609b1a9d794b7bd204fbddfc22c040bc8471da684d55da7892a8e76b done
+#9 exporting manifest list sha256:f2667421cacb4eddb3115bcda3b7253be7edb9931d20e688540735e0364eaafd done
+#9 naming to docker.io/library/git-harness-task018-remaining-four:current done
+#9 unpacking to docker.io/library/git-harness-task018-remaining-four:current 0.0s done
+#9 DONE 0.2s

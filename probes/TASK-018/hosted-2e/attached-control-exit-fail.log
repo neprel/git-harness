@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<string>", line 30, in <module>
+  File "/workspace/works/tests/native/claude/controller.py", line 654, in exit
+    assert row["fields"][2] == "0", "native/helper/Core did not exit cleanly"
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: native/helper/Core did not exit cleanly

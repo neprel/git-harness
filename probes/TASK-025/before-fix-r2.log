@@ -1,0 +1,82 @@
+F...F                                                                    [100%]
+=================================== FAILURES ===================================
+_____ test_actual_finalizer_appends_suffix_and_uses_captured_segment_limit _____
+
+captured = namespace(environment={'HOME': '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2318/...ation_input_tokens":0,"cache_read_input_tokens":0}},"requestId":"req_git_harness_6cf87ad0fbf148639085b1ca9a197173"}\n')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x102648b00>
+
+    def test_actual_finalizer_appends_suffix_and_uses_captured_segment_limit(captured, monkeypatch):
+        store = enable(captured)
+        before = store.snapshot()
+        original_files = {file.name: file.read_bytes() for file in store.root.glob("*.jsonl")}
+        assert len(original_files) == 1
+        captured.file.write_bytes(captured.extended)
+        # Ambient settings differ. Finalization must use the captured mapping for
+        # rotation, not current process defaults or a newly chosen native profile.
+        monkeypatch.setenv("GIT_HARNESS_HISTORY_MAX_SIZE", "256K")
+        monkeypatch.setenv("CLAUDE_CONFIG_DIR", "/unrelated/current-profile")
+>       assert supervisor.finalize(captured.receipt, captured.adapters, captured.environment) is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_claude_finalization.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/claude/supervisor.py:83: in finalize
+    synchronize(
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2420: in synchronize
+    ).execute()
+      ^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2312: in execute
+    self.checkpoint(source)
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2011: in checkpoint
+    self.publish(
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:2034: in publish
+    return method(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:1477: in checkpoint
+    files = self._append(index, tuple(additions))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <git_harness.history.HistoryWriter object at 0x1025eac10>
+index = {'event_count': 1, 'generation': 2, 'identities': {'evt-c1e3c14ec0d57a8aaf27257db195cb82abaccf48555fbb94bfd5e6ae0ea5f916': 'a88faf97fe0629d25f8be219ed4c9ace6c5e85c7263835cc7a1f18d513ade071'}, 'last_date': '2026-11-29', ...}
+additions = (PortableEvent(event_id='evt-0be7758624519bc3c8ac76b1126c7971cc4c05fce06e49c44e7666c9574298e2', provenance=Provenance(...xt='unsynced suffix 世界', images=()), role=<Role.ASSISTANT: 'assistant'>, timestamp='2026-11-29T00:00:00Z', version=1),)
+
+    def _append(self, index: dict, additions: tuple[PortableEvent, ...]) -> dict[str, bytes]:
+        if not additions:
+            return {}
+        now = self.store.clock()
+        if not isinstance(now, datetime) or now.tzinfo is None:
+            raise _invalid("history publication clock must be timezone aware")
+        day = now.astimezone(UTC).date().isoformat()
+        if index["last_date"] is not None and day < index["last_date"]:
+            raise HistoryConflict("history publication clock moved to an earlier UTC date")
+>       limit = self.store.environment.history_max_size
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'dict' object has no attribute 'history_max_size'
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:1326: AttributeError
+__ test_saved_route_reads_actual_snapshot_and_validates_captured_environment ___
+
+captured = namespace(environment={'HOME': '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2318/...ation_input_tokens":0,"cache_read_input_tokens":0}},"requestId":"req_git_harness_8a5fc631d68b4ef6b6ce90e6402f24fd"}\n')
+
+    def test_saved_route_reads_actual_snapshot_and_validates_captured_environment(captured):
+        enable(captured)
+        request = LaunchRequest(
+            captured.target.launch_directory, captured.target.path, captured.environment, SID
+        )
+        cwd, environment = launch.route(request)
+        assert cwd == captured.target.launch_directory
+        assert environment["CLAUDE_CONFIG_DIR"] == captured.environment["CLAUDE_CONFIG_DIR"]
+        assert environment[launch.REGISTRATION] == str(captured.target.path)
+        bad = replace(
+            request, environment={**captured.environment, "GIT_HARNESS_HISTORY_MAX_SIZE": "invalid"}
+        )
+>       with pytest.raises(GitHarnessError, match="invalid"):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE GitHarnessError
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_claude_finalization.py:157: Failed
+=========================== short test summary info ============================
+FAILED tests/integration/test_claude_finalization.py::test_actual_finalizer_appends_suffix_and_uses_captured_segment_limit
+FAILED tests/integration/test_claude_finalization.py::test_saved_route_reads_actual_snapshot_and_validates_captured_environment
+2 failed, 3 passed in 3.99s

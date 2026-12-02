@@ -1,0 +1,10 @@
+{
+  "revision": "6359bb5d798de21a3d1ebf7346b219211943bc4c",
+  "wheel_product_files_equal": 39,
+  "sdist_metadata_docs_equal": 12,
+  "artifacts_sha256": {
+    "git_harness-0.1.0.tar.gz": "cc0789bc32dd88816b34e850ea04a31c2336fa9121101ffb5d66bea84e2c41b0",
+    "git_harness-0.1.0-py3-none-any.whl": "8d49d7d9ca804bb206be087c30765159d87dc935f2003a15ca8d876f0b698893"
+  },
+  "distribution_checks": 29
+}

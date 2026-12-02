@@ -1,0 +1,6 @@
+{
+  "wheel_sha256": "f1ad7a6411a483fca6908e481e4416bd4437b22a2a8058e3812b374b82e9c837",
+  "sdist_sha256": "079f66ba2a40dbf682fe2dceb7d30ef76a2d1d9ac57b0a2a0b867c0d0d1808a1",
+  "correction": "R1 owned-group cleanup after leader exit",
+  "exact_wheel_import": "EXACT_WHEEL_NATIVE_CLIENT_IMPORT_OK"
+}

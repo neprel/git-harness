@@ -1,0 +1,47 @@
+{
+  "bundle": "probes/TASK-027/observation-native-result-r3",
+  "native_launches": 1,
+  "actions": [
+    "confirm-theme"
+  ],
+  "core_commands": 0,
+  "model_responses": 0,
+  "http_counts": {
+    "eval": 0,
+    "policy": 0,
+    "head": 0,
+    "api_hello": 1,
+    "oauth_hello": 1,
+    "main": 0,
+    "title": 0
+  },
+  "rejected_http": [
+    {
+      "method": "POST",
+      "path": "/api/event_logging/v2/batch",
+      "status": 404,
+      "code": "unexpected_post"
+    }
+  ],
+  "forced_SIGKILL_and_native_death": true,
+  "export_exit": 0,
+  "removed": true,
+  "files_sha256": {
+    "capsule.json": "58c49ae40926ba3f8a465fba7e159b29db949338515edb465ca0af369615c9e0",
+    "commands.json": "f8e48a8e429db9900b10cbad47f38381d4df32464bf240d58ff9312f3ee260e7",
+    "controller.json": "fa2e5ad8b69c445ab2d3b6268c9f1180482a4af7f6fcabbde83ba72235500fb8",
+    "controller.stderr": "32007c69276c67678b9820013a735120e8c9ed348704db0962c1509c00caa0b3",
+    "controller.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.json": "d304ef23034985a67db42098f48822f5d26ad83ac3f2b764b5f4330c83be625b",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "http-events.json": "27977b648eb8a92e1a44eb276b5d6b0ed0ccb1585de43d68bd58b5f42ada179c",
+    "install.log": "072725a004c0ed536ea49aa89c4773be17f56e0c6fdeb97732b0a990578f3559",
+    "observation.trace": "43f5968a8cafe396d9155990da0a9c41c6fb41f66f6c50c8771671b6e3bc0091",
+    "rejected-http.json": "85b2f95f2b54270b9b7c85038ccca0b30526fa8719513397e3d00d717f53165c",
+    "release-main": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "screen-confirm-theme.txt": "f3ac7fcc0e003c496a85d5c2222f535f6597399608aea90a49074d1708b27c49",
+    "terminal.bin": "c77f3e5a9af7cfded652fa65025d5b49fee3cf8dfeb403d315095d83ebe4775b",
+    "unexpected-request": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "revision": "a7ba0dc14ce1995cfa84065094038eda1d6a1e7f",
+  "result": "passed",
+  "focused_tests": 71,
+  "platforms": {
+    "macOS": {
+      "python": "3.13.0",
+      "passed": 1959,
+      "native_deselected": 5,
+      "actual_branch_coverage": 85.68102444703143
+    },
+    "Linux": {
+      "revision": "a7ba0dc14ce1995cfa84065094038eda1d6a1e7f",
+      "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+      "native_client_invocations": 0,
+      "driver_sha256": "9e52b22bf8b3cdfae5c2e259cada05d9c0b158372b688b622c4e37e22b8e3dc3",
+      "source_archive_sha256": "059a4b56fb08c088cafc7e3c47f58b53a98e04725ddaef9cbe6991a46252a810",
+      "mounts": [],
+      "network": "none",
+      "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+      "actual_branch_coverage": 85.82654249126892,
+      "result": "passed",
+      "container_removed": true
+    }
+  },
+  "module_coverage": {
+    "src/git_harness/harnesses/codex/configuration.py": {
+      "covered_lines": 37,
+      "num_statements": 37,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100",
+      "num_branches": 14,
+      "num_partial_branches": 0,
+      "covered_branches": 14,
+      "missing_branches": 0,
+      "percent_branches_covered": 100.0,
+      "percent_branches_covered_display": "100"
+    },
+    "src/git_harness/harnesses/codex/registration.py": {
+      "covered_lines": 124,
+      "num_statements": 124,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100",
+      "num_branches": 46,
+      "num_partial_branches": 0,
+      "covered_branches": 46,
+      "missing_branches": 0,
+      "percent_branches_covered": 100.0,
+      "percent_branches_covered_display": "100"
+    }
+  },
+  "static_checks": [
+    "Ruff check passed",
+    "162 files formatted",
+    "actionlint workflow check passed"
+  ],
+  "build": "passed",
+  "clean_distribution_checks": 29,
+  "package": {
+    "revision": "a7ba0dc14ce1995cfa84065094038eda1d6a1e7f",
+    "runtime_files_matched_wheel_and_sdist": 66,
+    "wheel_sha256": "5c2d5d4e15f0befec0b60cd968a7d07c4457b4ef6850d0b8f2f7cfa53bed5f78",
+    "sdist_sha256": "0892fad0834b4e2160c1ceb8c657e570a4da42524e85bc150deaf11ce5ff7054",
+    "installed_wheel_test": {
+      "modules": {
+        "git_harness.harnesses.codex.configuration": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/cUmMQ2f-WSKQNEw0/lib/python3.13/site-packages/git_harness/harnesses/codex/configuration.py",
+          "sha256": "029b42b235b8e45203147f90a16f252c2130c956557626d5aa85ce36a4df5bd4"
+        },
+        "git_harness.harnesses.codex.registration": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/cUmMQ2f-WSKQNEw0/lib/python3.13/site-packages/git_harness/harnesses/codex/registration.py",
+          "sha256": "0ecfa976764fd51c907cbe3122c172385f6f3b80a6a91298b75800ccfbf53a3d"
+        }
+      },
+      "cold_End_guard_exit": 5,
+      "selective_config_preserved": true,
+      "native_invocations": 0
+    },
+    "argv": [
+      "uv",
+      "run",
+      "--isolated",
+      "--offline",
+      "--no-project",
+      "--with",
+      "/Users/neprel/W/Dev/N/git-harness/works/dist/git_harness-0.1.0-py3-none-any.whl",
+      "python",
+      "-I",
+      "-c",
+      "\nimport hashlib,json,subprocess,tempfile\nfrom pathlib import Path\nfrom git_harness.harnesses.base import ConfigureRequest\nfrom git_harness.harnesses.codex import configuration,registration\nfrom git_harness.invocation import installed_invocation\nwith tempfile.TemporaryDirectory(prefix=\"task011-wheel-hook-\") as value:\n    work=Path(value)\n    path=work/\".codex/hooks.json\"\n    path.parent.mkdir()\n    path.write_text(json.dumps({\"user_setting\":42,\"hooks\":{\"SessionStart\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"keep-user-command\"}]}]}}))\n    request=ConfigureRequest(work,work,{},installed_invocation())\n    configuration.hook_edit(request).apply()\n    data=json.loads(path.read_text())\n    assert data[\"user_setting\"]==42\n    assert data[\"hooks\"][\"SessionStart\"][0][\"hooks\"][0][\"command\"]==\"keep-user-command\"\n    assert configuration.hook_edit(request).action==\"unchanged\"\n    command=data[\"hooks\"][\"SessionEnd\"][0][\"hooks\"][0][\"command\"]\n    result=subprocess.run([\"/bin/sh\",\"-c\",command],input=b'{\"hook_event_name\":\"SessionEnd\"}',capture_output=True,cwd=work,env={\"HOME\":str(work),\"PATH\":\"/usr/bin:/bin\"},timeout=15)\n    assert result.returncode==5 and result.stdout==b\"\",result\n    assert b\"history sync refused\" in result.stderr and b\"trigger stop refused\" in result.stderr\n    assert not (work/\".harness\").exists()\n    modules={m.__name__:{\"path\":m.__file__,\"sha256\":hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest()} for m in (configuration,registration)}\nprint(json.dumps({\"modules\":modules,\"cold_End_guard_exit\":result.returncode,\"selective_config_preserved\":True,\"native_invocations\":0}))\n"
+    ],
+    "result": "passed"
+  },
+  "native_invocations": 0,
+  "claims": "private component only; public Codex capabilities/defaults unchanged; no automatic End mutation or lifecycle acceptance",
+  "files": {
+    "registration-package-check.py": "b6e351a4e7151647ab42546b8b756562f0f55ce38a6b8f8a4c54debcc02c8bf7",
+    "registration-distribution.txt": "7bec8820b5cff098b87ea4143addc4cf327acdfc948ccecece5a4d66d2bfb894",
+    "registration-focused-first.txt": "fd1871837d5d1d217db5716290a91c2bc0e6d358e5d6667b57cf108a34626242",
+    "registration-macos.txt": "9ecab79f2f18b1a53be346e26a5899dc84ea61a64b178ab8866725875744a533",
+    "registration-package-verification.json": "afee2257caea4b891d5bdc7f670ff8080dbc3901f7202b0fc0051f5e5a47b679",
+    "registration-macos.xml": "cb583d45bfd2c00e492f52f60fd7631aaf31f1560d0984c3abcd185264de4fa6",
+    "registration-environment-source.json": "8cc2032350e67206c2147e0703df936f4161ef65c62658cabfce315f8d1f0bf5",
+    "registration-lint.txt": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "registration-workflows.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "registration-build.txt": "d1cd272859c5526fb9087545a93aec3fac50095f955b491a8c6cbace50e10a57",
+    "registration-linux-driver.txt": "460e6a03eb09e36a1b46ad42a04138f38fd41400777ead0296f9f2bd6b9f9080",
+    "registration-format.txt": "05facc7430ea9711c2f71e6cfa1125a3e262e07ead06e6c3923d2fc10529d409",
+    "registration-macos-coverage.json": "1bc48ff6d8e27b7ca70e7866d159f6a49c6213d3f3a0f3748773b13532c85b46",
+    "registration-package-check.txt": "afee2257caea4b891d5bdc7f670ff8080dbc3901f7202b0fc0051f5e5a47b679",
+    "registration-findings.md": "16a1e4facccac2ba2f5054ac33d2ae5e079bb1c786c6d18b79d24a5055b6ed1a",
+    "registration-focused-second.txt": "30ea7a0718eae4cc0832a375da4b2f2371dc0e3d68314505fefa2cd986f35fe8",
+    "registration-focused-final.txt": "24434efd1291a15df4fa24649d9c079c6bb98c9801c4b22e88edbad8c7f9ed23"
+  }
+}

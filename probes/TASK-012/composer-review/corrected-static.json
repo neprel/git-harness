@@ -1,0 +1,9 @@
+{
+  "freeze": "f0297c9",
+  "bound_files_SHA_Git": 10,
+  "embedded_controller_exact": true,
+  "compile_python_files": true,
+  "HTTP_head_audited_invoke_AST_unchanged": true,
+  "native0_image_driver_unchanged": true,
+  "native_invocations": 0
+}

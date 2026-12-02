@@ -1,0 +1,19 @@
+{
+  "exact_corrected_source": "f5f8aea5ad08a3271b598406aa0f1b8f2c65610f",
+  "R1": "closed",
+  "works_and_workflow_changed_paths": [
+    "works/PUBLISHING.md",
+    "works/README.md",
+    "works/docs/configuration.md",
+    "works/docs/history.md",
+    "works/docs/testing.md"
+  ],
+  "runtime_files_unchanged": 111,
+  "runtime_git_tree_sha256": "21fec3dca73f114cfbb2ea898fe1128e20f8327828ee893f87792817199921e1",
+  "runtime_tests_scripts_workflows_dependencies_version_unchanged": true,
+  "requirement_map_exit": 0,
+  "new_distributions_required": true,
+  "old_ac9_artifact_unchanged": 15577708656,
+  "native_client_invocations": 0,
+  "new_builds": 0
+}

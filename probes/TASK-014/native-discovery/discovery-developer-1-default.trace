@@ -1,0 +1,13 @@
+24    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+24    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=31, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+24    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=32, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+24    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=33, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+24    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_USER, si_pid=24, si_uid=0} ---
+29    +++ killed by SIGKILL +++
+28    +++ killed by SIGKILL +++
+27    +++ killed by SIGKILL +++
+25    +++ killed by SIGKILL +++
+26    +++ killed by SIGKILL +++
+30    +++ killed by SIGKILL +++
+24    +++ killed by SIGKILL +++
+23    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=24, si_uid=0, si_status=SIGKILL, si_utime=81 /* 0.81 s */, si_stime=8 /* 0.08 s */} ---

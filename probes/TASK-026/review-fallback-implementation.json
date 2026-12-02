@@ -1,0 +1,14 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "521f213a5b8c420d5e7d1a8ae303a9097d02fc0a",
+  "reviewer_native_executions": 0,
+  "exact_tracked_works_files": 365,
+  "owning_checks_passed": 255,
+  "owning_checks_seconds": 2.99,
+  "ruff": "passed",
+  "formatted_owning_files": 26,
+  "common_transport_delivery_activation_history_sources_unchanged": true,
+  "golden_pane_capture_files_exact": 4,
+  "source_component_accepted": true,
+  "actual_positive_fallback_accepted": false
+}

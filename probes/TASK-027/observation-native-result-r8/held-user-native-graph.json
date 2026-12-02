@@ -1,0 +1,44 @@
+[
+  {
+    "type": "mode",
+    "sessionId": "27000000-0000-4000-8000-000000000001",
+    "index": 0,
+    "line_sha256": "f56971ab0ea07f29cbfdede6b2ec051e89b8c4d6cb782b6f329e676d7ede391e",
+    "keys": [
+      "mode",
+      "sessionId",
+      "type"
+    ],
+    "omitted_fields_sha256": {
+      "mode": "82fbb169e798324839513347c048ecc9c91a6574588e1760f13d6b9650c328bf"
+    }
+  },
+  {
+    "type": "permission-mode",
+    "sessionId": "27000000-0000-4000-8000-000000000001",
+    "index": 1,
+    "line_sha256": "c6e79e12c4955fc0666e8c47ffe0b62e7c766bca8f4101760f67d05bb54ced3e",
+    "keys": [
+      "permissionMode",
+      "sessionId",
+      "type"
+    ],
+    "omitted_fields_sha256": {
+      "permissionMode": "1080a60800d9e5bddc69f51489c636a776bacaadb5368f46db4aa0947c67e3ba"
+    }
+  },
+  {
+    "type": "atis-latch",
+    "sessionId": "27000000-0000-4000-8000-000000000001",
+    "index": 2,
+    "line_sha256": "e9d9cab7ec36ea7b9c043b8e69c593af2bfe2ca85f0182e8d9ea6d3d7895add2",
+    "keys": [
+      "atis",
+      "sessionId",
+      "type"
+    ],
+    "omitted_fields_sha256": {
+      "atis": "12ae32cb1ec02d01eda3581b127c1fee3b0dc53572ed6baf239721a03d82e126"
+    }
+  }
+]

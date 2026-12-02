@@ -1,0 +1,17 @@
+{
+  "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+  "local_cached_files": {
+    "hooks/src/registry.rs": "06e349e62e53eee6c3a7418667868d57119cbf52be99271137b7f8c14dea4d85",
+    "hooks/src/engine/command_runner.rs": "8f30ad4d5f31633822b3718dd3e967df98a17b1b0fd42c9a12f8cb52973c3166",
+    "tui/src/daemon_startup.rs": "78b3adc4e593b76fe41e26054defa735646940a1119a9273976a5297c08207ec",
+    "tui/src/app_server_session.rs": "359cbc2ca6a2e89a09884cf32f915b6a245ed3bff589b1c4322c9579244fa0c8"
+  },
+  "observations": [
+    "Hooks::new snapshots std::env::vars_os of the executing native process; reconfigured preserves that snapshot. It is not evidence of per-TUI caller environment forwarding.",
+    "command_runner build_command replays snapshot then handler overrides, filters non-inheritable names, starts a new process session.",
+    "TUI thread_start/resume params in cached source do not supply an arbitrary caller environment map. Full connection plumbing is not established by this bounded inspection.",
+    "CommandHookRuntime owns JoinSet per session; shutdown aborts and joins tasks. ProcessTreeGuard drop attempts Unix process-group kill. Runtime shutdown ordering and cancellation lifetime need actual verification before use as authority.",
+    "daemon_startup explicitly supports --no-daemon embedded mode. Its lifecycle/delivery behavior is not established by this source inspection; the installed readonly proof continues to target the existing managed-daemon route."
+  ],
+  "limits": "Source observations only. No new native test, product design, callback association, capability or common interface authorized by these observations. Do not reuse falsified writer inode as authority."
+}

@@ -1,0 +1,47 @@
+{
+  "product_revision": "f8d9be81d79f9757802989b8dcd2e0565a2bcd61",
+  "python": "3.12.13 (main, Jul 18 2026, 16:55:18) [Clang 22.1.3 ]",
+  "platform": "macOS-15.7.5-arm64-arm-64bit",
+  "corrected_source_sha256": {
+    "works/README.md": "8d273c8c530b7b8cd5f907f477302d32cac0a48de46cc76f83334955220a15da",
+    "works/src/git_harness/cli.py": "0fc8f8866920d332e52c5c6fa42126ab981be565cc96f9988590c16fb3c389cf",
+    "works/src/git_harness/commands/stop.py": "66bcc57e722da5871357291a0afc57627054a9365ce577cc3252ece9aecb7369",
+    "works/src/git_harness/worker_gc.py": "0b49b076f978139384c06b6bb31c58f9963c8dcb6f885c18ecf2260e7d75d403",
+    "works/tests/unit/test_worker_gc.py": "713b66d4a7f655b95afdbd65e00caf2946e8766b19621cf04331a11823dcbbc4"
+  },
+  "uv_lock_sha256": "9749c2c0d39ecdddbc54ada7062034baa939a1821611ecf8f2104030293048c7",
+  "wheel_source_matches": [
+    "git_harness/cli.py",
+    "git_harness/commands/stop.py",
+    "git_harness/worker_gc.py"
+  ],
+  "sdist_source_doc_matches": [
+    "README.md",
+    "src/git_harness/cli.py",
+    "src/git_harness/commands/stop.py",
+    "src/git_harness/worker_gc.py"
+  ],
+  "artifacts": {
+    "dist/git_harness-0.1.0-py3-none-any.whl": "f14d3857bf21ed8fbe82d98daeabff6c94323aaff2575769a7e8776402e4abb6",
+    "dist/git_harness-0.1.0.tar.gz": "e4d2a51d6e576aa92cfd06fc9bfd4770e597631fc20c6017f2e18bf365992c3c"
+  },
+  "actual_branch_coverage": 85.62407132243685,
+  "focused_passes": 197,
+  "portable_passes": 1436,
+  "deliberate_native_deselections": 1,
+  "native_client_invocations": 0,
+  "distribution_checks": 29,
+  "linux": {
+    "revision": "f8d9be81d79f9757802989b8dcd2e0565a2bcd61",
+    "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+    "native_client_invocations": 0,
+    "driver_sha256": "9e52b22bf8b3cdfae5c2e259cada05d9c0b158372b688b622c4e37e22b8e3dc3",
+    "source_archive_sha256": "c1f5f0e1e2bf52ee351f6d203f08c3dae105b1a38cfe61f4660bf5f679a769ea",
+    "mounts": [],
+    "network": "none",
+    "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+    "actual_branch_coverage": 85.80980683506687,
+    "result": "passed",
+    "container_removed": true
+  }
+}

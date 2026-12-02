@@ -1,0 +1,349 @@
+import errno
+import json
+import subprocess
+from types import SimpleNamespace
+
+import pytest
+
+from tests.support import native_isolation
+from tests.support.native_isolation import IsolationUnavailable, audit_network, confinement_command
+
+pytestmark = pytest.mark.unit
+
+
+def test_failure_export_keeps_only_source_locations_and_scalar_process_facts(tmp_path):
+    output = tmp_path / "case" / "private"
+    output.mkdir(parents=True)
+    secret = "NEVER_EXPORT_PRIVATE_BUFFER"
+    facts = native_isolation.record_failure(
+        output,
+        "codex",
+        {
+            "result": "failed",
+            "provider_body": secret,
+            "controller": {
+                "error": f"AssertionError({secret})",
+                "failure_observation": {"worker_started": True, "private": secret},
+                "traceback": (
+                    f'File "/private/{secret}/controller.py", line 386, in finish\n{secret}'
+                ),
+                "closing_worker": {
+                    "pid": 71,
+                    "alive": True,
+                    "birth_matches": True,
+                    "status": "zombie",
+                    "argv": secret,
+                },
+            },
+        },
+        stderr=secret.encode(),
+    )
+    encoded = (output.parent / "native-failure.json").read_text()
+    assert len(encoded.encode()) <= 2048 and secret not in encoded
+    assert json.loads(encoded) == facts
+    assert facts["observation"] == {"worker_started": True}
+    assert facts["frames"] == [{"file": "controller.py", "line": 386, "function": "finish"}]
+    assert facts["closing_worker"] == {
+        "pid": 71,
+        "alive": True,
+        "birth_matches": True,
+        "status": "zombie",
+    }
+    passed = tmp_path / "passed" / "private"
+    passed.mkdir(parents=True)
+    assert native_isolation.record_failure(passed, "codex", {"result": "passed"}) == {}
+    assert not (passed.parent / "native-failure.json").exists()
+
+
+def test_os_confinement_is_explicit_and_never_falls_back_to_unconfined():
+    command = ["/python", "native.py"]
+    mac = confinement_command("darwin", command, {"sandbox-exec": "/sandbox-exec"})
+    assert mac[-2:] == command
+    assert "(deny network*)" in mac[2]
+    assert "network-bind" in mac[2]
+    linux = confinement_command("linux", command, {"unshare": "/unshare"})
+    assert linux == [
+        "/unshare",
+        "--user",
+        "--map-root-user",
+        "--net",
+        "--pid",
+        "--fork",
+        "--kill-child",
+        "--mount-proc",
+        "--",
+        *command,
+    ]
+    for platform in ["darwin", "linux", "win32"]:
+        with pytest.raises(IsolationUnavailable):
+            confinement_command(platform, command, {})
+
+
+def test_hosted_privileged_namespaces_are_explicit_and_require_noninteractive_sudo():
+    command = confinement_command(
+        "linux", ["/python"], {"sudo": "/sudo", "unshare": "/unshare"}, linux_sudo=True
+    )
+    assert command[:5] == ["/sudo", "--non-interactive", "--", "/unshare", "--net"]
+    assert "--kill-child" in command and "--pid" in command
+    with pytest.raises(IsolationUnavailable):
+        confinement_command("linux", ["/python"], {"unshare": "/unshare"}, linux_sudo=True)
+
+
+@pytest.mark.parametrize(
+    "trace",
+    [
+        '123 connect(4, {sa_family=AF_INET, sin_addr=inet_addr("127.0.0.1")}, 16) = 0',
+        '123 connect(4, {sa_family=AF_INET6, inet_pton(AF_INET6, "::1", &sin6_addr)}, 28) = 0',
+        "123 connect(4, {sa_family=AF_INET6, "
+        'inet_pton(AF_INET6, "::ffff:127.0.0.1", &sin6_addr)}, 28) = 0',
+        '123 connect(4, {sa_family=AF_UNIX, sun_path="/tmp/synthetic/socket"}, 30) = 0',
+    ],
+)
+def test_loopback_and_local_ipc_audit(trace):
+    audit_network(trace)
+
+
+@pytest.mark.parametrize(
+    "trace",
+    [
+        "123 connect(4, {sa_family=AF_INET, "
+        'sin_addr=inet_addr("198.51.100.1")}, 16) = -1 ENETUNREACH',
+        '123 sendto(4, "x", 1, 0, {sa_family=AF_INET, '
+        'sin_addr=inet_addr("192.0.2.53")}, 16) = -1 EPERM',
+        "123 connect(4, {sa_family=AF_INET6, "
+        'inet_pton(AF_INET6, "2001:db8::1", &sin6_addr)}, 28) = -1 ENETUNREACH',
+        "123 connect(4, {sa_family=AF_INET, unrecognized_address}, 16) = -1",
+    ],
+)
+def test_external_attempts_fail_even_if_the_kernel_denied_them(trace):
+    with pytest.raises(IsolationUnavailable):
+        audit_network(trace)
+
+
+@pytest.mark.parametrize(
+    "returncode,output,accepted",
+    [
+        (0, json.dumps({"ipv4": errno.EPERM, "ipv6": errno.EPERM, "dns": errno.EPERM}), True),
+        (0, json.dumps({"ipv4": 0, "ipv6": errno.EPERM, "dns": errno.EPERM}), False),
+        (0, json.dumps({"ipv4": errno.ETIMEDOUT, "ipv6": errno.EPERM, "dns": errno.EPERM}), False),
+        (1, "", False),
+        (0, "not json", False),
+    ],
+)
+def test_preflight_requires_positive_child_denial_evidence(
+    monkeypatch, returncode, output, accepted
+):
+    def child(arguments, **kwargs):
+        assert "198.51.100.1" in arguments[-1]
+        return subprocess.CompletedProcess(arguments, returncode, output, "")
+
+    monkeypatch.setattr(native_isolation.subprocess, "run", child)
+    if accepted:
+        assert native_isolation.verify_isolation()["loopback"] == "connected"
+    else:
+        with pytest.raises(IsolationUnavailable):
+            native_isolation.verify_isolation()
+
+
+def test_no_client_process_is_launched_before_preflight(monkeypatch, workspace):
+    def unavailable():
+        raise IsolationUnavailable("gate failed")
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("client launch preceded confinement proof")
+
+    monkeypatch.setattr(native_isolation, "verify_isolation", unavailable)
+    monkeypatch.setattr(subprocess, "Popen", forbidden)
+    with pytest.raises(IsolationUnavailable, match="gate failed"):
+        native_isolation.run_audited_client(
+            ["never-run"],
+            environment={},
+            cwd=workspace.work,
+            trace=workspace.work / "trace",
+            strace=None,
+        )
+
+
+@pytest.mark.parametrize("address,accepted", [("127.0.0.1", True), ("198.51.100.1", False)])
+def test_audit_enforced_after_client_cleanup(monkeypatch, workspace, address, accepted):
+    monkeypatch.setattr(native_isolation, "verify_isolation", lambda: {})
+    monkeypatch.setattr(native_isolation, "verify_audit", lambda **_: {})
+    monkeypatch.setattr(native_isolation, "sys", SimpleNamespace(platform="linux"))
+    line = f'connect(4, {{sa_family=AF_INET, sin_addr=inet_addr("{address}")}}, 16) = -1 EPERM'
+    tracer = workspace.executable(
+        "strace",
+        "import pathlib,sys\n"
+        "options=sys.argv[1:sys.argv.index('--')]\n"
+        "assert options.count('-s')==1 and options[options.index('-s')+1]=='0'\n"
+        "assert options.count('-v')==1\n"
+        "assert sys.argv[-3:]==['synthetic-client','-s','native-session']\n"
+        "pathlib.Path(sys.argv[sys.argv.index('-o')+1]).write_text(" + repr(line) + ")",
+    )
+    arguments = dict(
+        environment=workspace.environment,
+        cwd=workspace.work,
+        trace=workspace.work / "client.trace",
+        strace=str(tracer),
+    )
+    if accepted:
+        assert (
+            native_isolation.run_audited_client(
+                ["synthetic-client", "-s", "native-session"], **arguments
+            ).returncode
+            == 0
+        )
+    else:
+        with pytest.raises(IsolationUnavailable, match="non-loopback"):
+            native_isolation.run_audited_client(
+                ["synthetic-client", "-s", "native-session"], **arguments
+            )
+
+
+@pytest.mark.parametrize("mode", ["captured", "empty", "wrong-port", "failed-child"])
+def test_positive_audit_requires_real_child_network_capture_before_native_launch(
+    workspace, monkeypatch, mode
+):
+    import re
+    import sys
+
+    calls = []
+    monkeypatch.setattr(native_isolation, "verify_isolation", lambda: {})
+    monkeypatch.setattr(
+        native_isolation, "sys", SimpleNamespace(platform="linux", executable=sys.executable)
+    )
+
+    def traced(argv, **kwargs):
+        calls.append(argv)
+        if argv == ["native-client"]:
+            return subprocess.CompletedProcess(argv, 0, b"native fixed", b"")
+        assert "subprocess.run" in argv[-1] and "'-I'" in argv[-1]
+        port = int(re.search(r"127\.0\.0\.1[^0-9]+(\d+)", argv[-1])[1])
+        line = (
+            f"123 connect(4, {{sa_family=AF_INET, sin_port=htons({port + (mode == 'wrong-port')}), "
+            'sin_addr=inet_addr("127.0.0.1")}, 16) = 0\n'
+        )
+        kwargs["trace"].write_text("" if mode == "empty" else line)
+        return subprocess.CompletedProcess(
+            argv, 1 if mode == "failed-child" else 0, b"GIT_HARNESS_AUDIT_CONTROL\n", b""
+        )
+
+    monkeypatch.setattr(native_isolation, "_run_traced", traced)
+    arguments = dict(
+        environment={}, cwd=workspace.work, trace=workspace.work / "native.trace", strace="/strace"
+    )
+    if mode == "captured":
+        assert native_isolation.run_audited_client(["native-client"], **arguments).returncode == 0
+        assert len(calls) == 2 and calls[-1] == ["native-client"]
+    else:
+        with pytest.raises(IsolationUnavailable, match="(control failed|missed child)"):
+            native_isolation.run_audited_client(["native-client"], **arguments)
+        assert len(calls) == 1 and calls[0] != ["native-client"]
+
+
+def test_missing_audit_file_is_not_a_successful_empty_trace(workspace):
+    tracer = workspace.executable("no-trace", "pass")
+    with pytest.raises(IsolationUnavailable, match="not produced"):
+        native_isolation._run_traced(
+            ["synthetic-only"],
+            environment=workspace.environment,
+            cwd=workspace.work,
+            trace=workspace.work / "missing.trace",
+            strace=str(tracer),
+        )
+
+
+@pytest.mark.parametrize("flags", [0, 1])
+def test_loopback_already_up_needs_no_privileged_mutation(monkeypatch, flags):
+    import struct
+
+    calls = []
+
+    def ioctl(control, operation, data):
+        calls.append(operation)
+        if operation == 0x8913:
+            return struct.pack("16sH14x", b"lo", flags)
+        assert operation == 0x8914 and struct.unpack("16sH14x", data)[1] & 1
+        return data
+
+    monkeypatch.setattr(native_isolation, "sys", SimpleNamespace(platform="linux"))
+    monkeypatch.setitem(__import__("sys").modules, "fcntl", SimpleNamespace(ioctl=ioctl))
+    native_isolation.enable_loopback()
+    assert calls == ([0x8913] if flags else [0x8913, 0x8914])
+
+
+@pytest.mark.parametrize(
+    "external",
+    [
+        'sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("198.51.100.1")',
+        'sa_family=AF_INET6, sin6_port=htons(53), inet_pton(AF_INET6, "2001:db8::1", &sin6_addr)',
+    ],
+)
+def test_sendmmsg_later_external_destination_refuses_even_after_partial_success(external):
+    # Actual -v/-s0 shape: return1 still exposes the second attempted destination.
+    first = 'sa_family=AF_INET, sin_port=htons(12345), sin_addr=inet_addr("127.0.0.1")'
+    trace = (
+        "123 sendmmsg(4, [{msg_hdr={msg_name={"
+        + first
+        + '}, msg_iov=[{iov_base=""..., iov_len=23}]}, msg_len=23}, '
+        "{msg_hdr={msg_name={"
+        + external
+        + '}, msg_iov=[{iov_base=""..., iov_len=23}]}}], 2, 0) = 1'
+    )
+    with pytest.raises(IsolationUnavailable, match="non-loopback"):
+        audit_network(trace)
+
+
+def test_family_fixture_never_exposes_partial_command_to_its_native_reader(tmp_path, monkeypatch):
+    import ast
+    import os
+    import time
+    from pathlib import Path
+
+    source = Path(__file__).parents[1] / "native/opencode/family_controller.py"
+    module = ast.parse(source.read_text())
+    function = next(
+        node for node in module.body if isinstance(node, ast.FunctionDef) and node.name == "route"
+    )
+    namespace = {"Path": Path, "os": os, "time": time, "json": json, "out": tmp_path}
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(source), "exec"), namespace)
+    command = tmp_path / "command.json"
+    command.write_text(json.dumps({"phase": "initial"}))
+    (tmp_path / "routes.jsonl").write_text(json.dumps({"phase": "child"}) + "\n")
+    monkeypatch.setenv("TASK013_FAMILY_ROUTE", str(command))
+    observations = []
+
+    def interrupted_write(path, data, **kwargs):
+        # Observe at the actual truncate-before-write boundary that caused EOF.
+        with path.open("w") as stream:
+            observations.append(json.loads(command.read_text()))
+            return stream.write(data)
+
+    monkeypatch.setattr(Path, "write_text", interrupted_write)
+    namespace["route"]("child", "fixture-sid", ["root", "child"])
+    assert observations == [{"phase": "initial"}]
+    assert json.loads(command.read_text()) == {
+        "phase": "child",
+        "sid": "fixture-sid",
+        "hydrate": ["root", "child"],
+    }
+
+
+def test_junit_fallback_retains_only_bounded_source_locations(tmp_path):
+    import json
+    from xml.etree import ElementTree
+
+    from tests.support.native_isolation import junit_failure_locations
+
+    root = ElementTree.Element("testsuite")
+    failure = ElementTree.SubElement(root, "failure", message="private profile/body")
+    failure.text = (
+        "private raw buffer\n/tmp/private/test_capsule.py:87: FileNotFoundError\n"
+        "private authentication payload"
+    )
+    path = tmp_path / "junit.xml"
+    ElementTree.ElementTree(root).write(path)
+    facts = junit_failure_locations(path)
+    assert facts == [
+        {"error_type": "FileNotFoundError", "frames": [{"file": "test_capsule.py", "line": 87}]}
+    ]
+    assert "private" not in json.dumps(facts)

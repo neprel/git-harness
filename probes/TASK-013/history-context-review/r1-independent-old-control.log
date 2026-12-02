@@ -1,0 +1,40 @@
+.FF.FF                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_enrolled_memory_read_and_activity_require_saved_exact_instance[read-birth] _
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/review-context-r1-old-cr_wbwuw/works/tests/unit/test_opencode_origin.py:165: in test_enrolled_memory_read_and_activity_require_saved_exact_instance
+    with pytest.raises(GitHarnessError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE GitHarnessError
+_ test_enrolled_memory_read_and_activity_require_saved_exact_instance[read-pid] _
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/review-context-r1-old-cr_wbwuw/works/tests/unit/test_opencode_origin.py:165: in test_enrolled_memory_read_and_activity_require_saved_exact_instance
+    with pytest.raises(GitHarnessError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE GitHarnessError
+_ test_enrolled_memory_read_and_activity_require_saved_exact_instance[probe-birth] _
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/review-context-r1-old-cr_wbwuw/works/tests/unit/test_opencode_origin.py:169: in test_enrolled_memory_read_and_activity_require_saved_exact_instance
+    assert (
+E   assert False is None
+E    +  where False = ProbeResult(available=False, status=<Activity.OFFLINE: 'offline'>, reason='native view exited and backend inactive', safe_queue=False, safe_terminal=False).available
+E    +    where ProbeResult(available=False, status=<Activity.OFFLINE: 'offline'>, reason='native view exited and backend inactive', safe_queue=False, safe_terminal=False) = probe(ProbeRequest(session=NativeSession(harness='opencode', session_id='ses_65cdf1d15b774576a3630b9f57ce35c3', launch_direc..._memory_read_and_4/xdg_state_home/opencode/service.json", "database": ":memory:"}}'))), timeout=1, expected_input=None))
+E    +      where probe = <git_harness.harnesses.opencode.witness.WitnessAdapter object at 0x104c17c50>.probe
+E    +        where <git_harness.harnesses.opencode.witness.WitnessAdapter object at 0x104c17c50> = <class 'git_harness.harnesses.opencode.witness.WitnessAdapter'>()
+E    +          where <class 'git_harness.harnesses.opencode.witness.WitnessAdapter'> = <module 'git_harness.harnesses.opencode.witness' from '/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/review-context-r1-old-cr_wbwuw/works/src/git_harness/harnesses/opencode/witness.py'>.WitnessAdapter
+E    +      and   ProbeRequest(session=NativeSession(harness='opencode', session_id='ses_65cdf1d15b774576a3630b9f57ce35c3', launch_direc..._memory_read_and_4/xdg_state_home/opencode/service.json", "database": ":memory:"}}'))), timeout=1, expected_input=None) = <class 'git_harness.harnesses.base.ProbeRequest'>(NativeSession(harness='opencode', session_id='ses_65cdf1d15b774576a3630b9f57ce35c3', launch_directory=PosixPath('/fixt...-neprel/pytest-2058/test_enrolled_memory_read_and_4/xdg_state_home/opencode/service.json", "database": ":memory:"}}'))), 1)
+E    +        where NativeSession(harness='opencode', session_id='ses_65cdf1d15b774576a3630b9f57ce35c3', launch_directory=PosixPath('/fixt...-neprel/pytest-2058/test_enrolled_memory_read_and_4/xdg_state_home/opencode/service.json", "database": ":memory:"}}'))) = ReadHistoryRequest(session=NativeSession(harness='opencode', session_id='ses_65cdf1d15b774576a3630b9f57ce35c3', launch...enrolled_memory_read_and_4/xdg_state_home/opencode/service.json", "database": ":memory:"}}'))), timeout=2, cursor=None).session
+_ test_enrolled_memory_read_and_activity_require_saved_exact_instance[probe-pid] _
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/review-context-r1-old-cr_wbwuw/works/tests/unit/test_opencode_origin.py:169: in test_enrolled_memory_read_and_activity_require_saved_exact_instance
+    assert (
+E   assert False is None
+E    +  where False = ProbeResult(available=False, status=<Activity.OFFLINE: 'offline'>, reason='native view exited and backend inactive', safe_queue=False, safe_terminal=False).available
+E    +    where ProbeResult(available=False, status=<Activity.OFFLINE: 'offline'>, reason='native view exited and backend inactive', safe_queue=False, safe_terminal=False) = probe(ProbeRequest(session=NativeSession(harness='opencode', session_id='ses_65cdf1d15b774576a3630b9f57ce35c3', launch_direc..._memory_read_and_5/xdg_state_home/opencode/service.json", "database": ":memory:"}}'))), timeout=1, expected_input=None))
+E    +      where probe = <git_harness.harnesses.opencode.witness.WitnessAdapter object at 0x104cf0690>.probe
+E    +        where <git_harness.harnesses.opencode.witness.WitnessAdapter object at 0x104cf0690> = <class 'git_harness.harnesses.opencode.witness.WitnessAdapter'>()
+E    +          where <class 'git_harness.harnesses.opencode.witness.WitnessAdapter'> = <module 'git_harness.harnesses.opencode.witness' from '/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/review-context-r1-old-cr_wbwuw/works/src/git_harness/harnesses/opencode/witness.py'>.WitnessAdapter
+E    +      and   ProbeRequest(session=NativeSession(harness='opencode', session_id='ses_65cdf1d15b774576a3630b9f57ce35c3', launch_direc..._memory_read_and_5/xdg_state_home/opencode/service.json", "database": ":memory:"}}'))), timeout=1, expected_input=None) = <class 'git_harness.harnesses.base.ProbeRequest'>(NativeSession(harness='opencode', session_id='ses_65cdf1d15b774576a3630b9f57ce35c3', launch_directory=PosixPath('/fixt...-neprel/pytest-2058/test_enrolled_memory_read_and_5/xdg_state_home/opencode/service.json", "database": ":memory:"}}'))), 1)
+E    +        where NativeSession(harness='opencode', session_id='ses_65cdf1d15b774576a3630b9f57ce35c3', launch_directory=PosixPath('/fixt...-neprel/pytest-2058/test_enrolled_memory_read_and_5/xdg_state_home/opencode/service.json", "database": ":memory:"}}'))) = ReadHistoryRequest(session=NativeSession(harness='opencode', session_id='ses_65cdf1d15b774576a3630b9f57ce35c3', launch...enrolled_memory_read_and_5/xdg_state_home/opencode/service.json", "database": ":memory:"}}'))), timeout=2, cursor=None).session
+=========================== short test summary info ============================
+FAILED tests/unit/test_opencode_origin.py::test_enrolled_memory_read_and_activity_require_saved_exact_instance[read-birth]
+FAILED tests/unit/test_opencode_origin.py::test_enrolled_memory_read_and_activity_require_saved_exact_instance[read-pid]
+FAILED tests/unit/test_opencode_origin.py::test_enrolled_memory_read_and_activity_require_saved_exact_instance[probe-birth]
+FAILED tests/unit/test_opencode_origin.py::test_enrolled_memory_read_and_activity_require_saved_exact_instance[probe-pid]
+4 failed, 2 passed, 34 deselected in 0.73s

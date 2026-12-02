@@ -1,0 +1,8 @@
+{
+  "agent_id": "wispy-dingo-7577",
+  "codex": {
+    "session_id": "9c267f1e-4d9a-48e4-bda4-017fb770e2d3",
+    "socket": "/tmp/gh-codex-o761569f/control.sock"
+  },
+  "harness": "codex"
+}

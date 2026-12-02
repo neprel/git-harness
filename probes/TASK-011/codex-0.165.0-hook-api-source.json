@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server-protocol/src/protocol/v2/hook.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "path": "codex-rs/app-server-protocol/src/protocol/v2/hook.rs",
+    "git_blob": "3345e167f607a08c185b78f2857da8597f5af41b",
+    "sha256": "4fda67b7bb65a0510fce4bbead0a4abfdeadc1aeb542b04ab1d3ff8c31a2d73f"
+  },
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server-protocol/src/protocol/common.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "path": "codex-rs/app-server-protocol/src/protocol/common.rs",
+    "git_blob": "559942482a5db50f780938d7bf901837d912ec90",
+    "sha256": "b9fff3f4317b0e976e8ddd3e4bf0dcb40a1c09e19a8cc54e42144d468e7f08da"
+  }
+]

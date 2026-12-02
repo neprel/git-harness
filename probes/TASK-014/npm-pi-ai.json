@@ -1,0 +1,145 @@
+{
+  "bin": {
+    "pi-ai": "dist/cli.js"
+  },
+  "bugs": {
+    "url": "https://github.com/earendil-works/pi/issues"
+  },
+  "dist": {
+    "shasum": "5a3a4e4e39cc62ce3d7fe8291fdb11ff16efd0e7",
+    "tarball": "https://registry.npmjs.org/@earendil-works/pi-ai/-/pi-ai-0.80.6.tgz",
+    "fileCount": 594,
+    "integrity": "sha512-7xfLk8sANBp+bpPEbjoOZTbPxsa+++b1JXAoSJsNa3vbs9AHHEclmvg54XLQcxH+fuwaeti/g2jeIfJ+mVYLpA==",
+    "signatures": [
+      {
+        "sig": "MEYCIQDj3xUcJ1L8WFLkpjP2JUZatv0GGMCwpZI3VYp/dqkdwgIhAPTtuFAqNefJFH7OPo9oDtBHaFJ6WF1odnnrNUdaqL6l",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      }
+    ],
+    "attestations": {
+      "url": "https://registry.npmjs.org/-/npm/v1/attestations/@earendil-works%2fpi-ai@0.80.6",
+      "provenance": {
+        "predicateType": "https://slsa.dev/provenance/v1"
+      }
+    },
+    "unpackedSize": 6040038
+  },
+  "main": "./dist/index.js",
+  "name": "@earendil-works/pi-ai",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "author": {
+    "name": "Mario Zechner"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./api/*": {
+      "types": "./dist/api/*.d.ts",
+      "import": "./dist/api/*.js"
+    },
+    "./oauth": {
+      "types": "./dist/oauth.d.ts",
+      "import": "./dist/oauth.js"
+    },
+    "./compat": {
+      "types": "./dist/compat.d.ts",
+      "import": "./dist/compat.js"
+    },
+    "./providers/*": {
+      "types": "./dist/providers/*.d.ts",
+      "import": "./dist/providers/*.js"
+    },
+    "./bedrock-provider": {
+      "types": "./dist/bedrock-provider.d.ts",
+      "import": "./dist/bedrock-provider.js"
+    }
+  },
+  "gitHead": "2b3fda9921b5590f285165287bd442a25817f17b",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest --run",
+    "build": "npm run generate-models && npm run generate-image-models && tsgo -p tsconfig.build.json",
+    "clean": "shx rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build",
+    "generate-models": "node scripts/generate-models.ts",
+    "generate-image-models": "node scripts/generate-image-models.ts"
+  },
+  "_npmUser": {
+    "name": "GitHub Actions",
+    "email": "npm-oidc-no-reply@github.com",
+    "trustedPublisher": {
+      "id": "github",
+      "oidcConfigId": "oidc:975b2765-9d44-42ba-a322-c1cbbce03f36"
+    }
+  },
+  "homepage": "https://github.com/earendil-works/pi#readme",
+  "keywords": [
+    "ai",
+    "llm",
+    "openai",
+    "anthropic",
+    "gemini",
+    "bedrock",
+    "unified",
+    "api"
+  ],
+  "repository": {
+    "url": "git+https://github.com/earendil-works/pi.git",
+    "type": "git",
+    "directory": "packages/ai"
+  },
+  "_npmVersion": "11.16.0",
+  "description": "Unified LLM API with automatic model discovery and provider configuration",
+  "directories": {},
+  "maintainers": [
+    {
+      "name": "mitsuhiko",
+      "email": "armin.ronacher@active-4.com"
+    },
+    {
+      "name": "badlogic",
+      "email": "mario@badlogicgames.com"
+    },
+    {
+      "name": "rwachtler",
+      "email": "r.wachtler@outlook.com"
+    }
+  ],
+  "sideEffects": [
+    "./dist/compat.js",
+    "./dist/images.js",
+    "./dist/providers/images/register-builtins.js"
+  ],
+  "_nodeVersion": "22.23.1",
+  "dependencies": {
+    "openai": "6.26.0",
+    "typebox": "1.1.38",
+    "partial-json": "0.1.7",
+    "@google/genai": "1.52.0",
+    "http-proxy-agent": "7.0.2",
+    "@anthropic-ai/sdk": "0.91.1",
+    "https-proxy-agent": "7.0.6",
+    "@opentelemetry/api": "1.9.0",
+    "@mistralai/mistralai": "2.2.6",
+    "@smithy/node-http-handler": "4.7.3",
+    "@aws-sdk/client-bedrock-runtime": "3.1048.0"
+  },
+  "_hasShrinkwrap": false,
+  "devDependencies": {
+    "canvas": "3.2.3",
+    "vitest": "4.1.9",
+    "@types/node": "24.12.4"
+  },
+  "_npmOperationalInternal": {
+    "tmp": "tmp/pi-ai_0.80.6_1783639304437_0.924792504608964",
+    "host": "s3://npm-registry-packages-npm-production"
+  },
+  "_id": "@earendil-works/pi-ai@0.80.6",
+  "version": "0.80.6"
+}

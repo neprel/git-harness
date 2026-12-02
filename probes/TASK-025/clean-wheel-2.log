@@ -1,0 +1,8 @@
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task025-package-x1owx4dp/works/tests/integration/test_claude_finalization.py:29
+  /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task025-package-x1owx4dp/works/tests/integration/test_claude_finalization.py:29: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.integration
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 1 warning in 0.57s

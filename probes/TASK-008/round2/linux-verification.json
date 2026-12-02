@@ -1,0 +1,41 @@
+{
+  "task": "TASK-008",
+  "revision": "f817599bdb072bcf2c7820c1e14b15df065a389f",
+  "image": "ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58",
+  "host_source_writable_mounts": false,
+  "native_harness_tests": 0,
+  "inference_calls": 0,
+  "result": "passed",
+  "image_id": "sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58",
+  "image_architecture": "arm64",
+  "image_os": "linux",
+  "image_repo_digests": [
+    "ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58"
+  ],
+  "snapshot_sha256": "c62cad054fb631da58c06439759f22e728ac1473777fe7c209b0e530ab910330",
+  "mounts": [],
+  "test_networks": {},
+  "runtime": {
+    "python": "3.12.12",
+    "architecture": "aarch64",
+    "kernel": "7.2.12-orbstack-00394-gbecdd6130068",
+    "platform": "linux"
+  },
+  "coverage": {
+    "covered_lines": 2338,
+    "num_statements": 2472,
+    "percent_covered": 92.53226797787339,
+    "percent_covered_display": "93",
+    "missing_lines": 134,
+    "excluded_lines": 33,
+    "percent_statements_covered": 94.57928802588997,
+    "percent_statements_covered_display": "95",
+    "num_branches": 782,
+    "num_partial_branches": 105,
+    "covered_branches": 673,
+    "missing_branches": 109,
+    "percent_branches_covered": 86.06138107416879,
+    "percent_branches_covered_display": "86"
+  },
+  "container_removed": true
+}

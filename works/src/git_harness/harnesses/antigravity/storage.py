@@ -1,0 +1,85 @@
+"""Coherent read-only native SQLite backup; no initialization or live-file edits."""
+
+import os
+import sqlite3
+import stat
+from contextlib import closing
+from dataclasses import replace
+from pathlib import Path
+
+from ...activation import Budget
+from ...history import HistoryConflict
+from ..base import Capability, MissingHistory, ReadHistoryResult, Unsupported
+from . import read_context, runtime
+from .history import MAX_DATABASE, decode
+
+
+def read(request):
+    request = replace(request, session=read_context.resolve(request.session))
+    if request.session.owner is not None:
+        runtime.context(request.session)
+    imported = read_context.origin(request.session)
+    origin = {"home": str(read_context.home(request.session))}
+    if request.dry_run:
+        return Unsupported(
+            Capability.READ_HISTORY, "Antigravity strict WAL preview is not verified"
+        )
+    budget = Budget(request.timeout)
+    path = (
+        Path(origin["home"])
+        / ".gemini/antigravity-cli/conversations"
+        / (request.session.session_id + ".db")
+    )
+    if request.session.history_path is not None and request.session.history_path != path:
+        raise HistoryConflict("Antigravity captured history path differs")
+    try:
+        fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | getattr(os, "O_NOFOLLOW", 0))
+    except FileNotFoundError:
+        if imported:
+            runtime.require_inactive_profile(
+                imported.target, imported.home, executable=imported.client, budget=budget
+            )
+            return MissingHistory(request.session)
+        from ...session import process_alive
+
+        if request.session.owner and process_alive(request.session.owner.process) is False:
+            return MissingHistory(request.session)
+        raise HistoryConflict("Antigravity current history is not yet available") from None
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or not 0 < info.st_size <= MAX_DATABASE:
+            raise HistoryConflict("Antigravity history file is invalid")
+        with (
+            closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=0.1)) as source,
+            closing(sqlite3.connect(":memory:")) as backup,
+        ):
+            source.execute("PRAGMA trusted_schema=OFF")
+            source.execute("PRAGMA query_only=ON")
+            source.set_progress_handler(lambda: budget.remaining() <= 0, 1000)
+            page_size = source.execute("PRAGMA page_size").fetchone()[0]
+
+            def progress(status, remaining, total):
+                budget.remaining()
+                if total * page_size > MAX_DATABASE:
+                    raise HistoryConflict("Antigravity history backup exceeds limit")
+
+            source.backup(backup, pages=32, progress=progress, sleep=0.01)
+            raw = backup.serialize()
+        after = path.stat()
+        if (after.st_dev, after.st_ino) != (info.st_dev, info.st_ino):
+            raise HistoryConflict("Antigravity history file was replaced")
+        budget.remaining()
+        projection = None
+        if imported:
+            verified = decode(raw, request.session.session_id, imported.cursor)
+            if verified.cursor == imported.cursor:
+                projection = imported.projection
+        snapshot = decode(raw, request.session.session_id, request.cursor)
+        return ReadHistoryResult(
+            request.session, snapshot.events, snapshot.cursor, snapshot.losses, projection
+        )
+    except sqlite3.Error as error:
+        name = getattr(error, "sqlite_errorname", "SQLITE_ERROR")
+        raise HistoryConflict(f"Antigravity backup failed ({name})") from error
+    finally:
+        os.close(fd)

@@ -1,0 +1,24 @@
+{
+  "tests": 7,
+  "passed": 2,
+  "failures": 5,
+  "errors": 0,
+  "skipped": 0,
+  "containers": 5,
+  "native_replays_by_reviewer": 0,
+  "sha256": {
+    "diagnostic-results.json": "9588a7730b3050f99e0a90df7ae37882b4a776cf0c0c9a46dad56ec1517eeb98",
+    "diagnostic-driver.log": "9588a7730b3050f99e0a90df7ae37882b4a776cf0c0c9a46dad56ec1517eeb98",
+    "diagnostic-codex.json": "62f30d2cc96c832f76cfdea841e1f72761c481aa0164be3cea4b9ec9cb0a1641",
+    "diagnostic-claude.json": "c6659c2e806215c154c06944d56a552e14135cd338b115d028c86fbf5ae2012e",
+    "diagnostic-opencode.json": "89ded8f6b9a4d1e75cb63ff7a979c23e3c85fbab4fe10fcc27a470690e959c80",
+    "diagnostic-pi.json": "ac4cf23dc30228a9b2676ff596afb2ad0617818a5e6c9503b441bf50a12319ea",
+    "diagnostic-antigravity.json": "69f7d3243916ddd2dcf3b4339f690c5aa888d0bc7eaa639fd6aa7a0057493fde"
+  },
+  "no_remaining_exact_image_containers": true,
+  "openssl_data_control": {
+    "existing_openssl_executable": true,
+    "private_bin_lookup": null,
+    "native_invocations": 0
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "stage": "setup",
+  "acceptance": false,
+  "normal_server_token_configured": true,
+  "client_token_same_source": true,
+  "actions": [],
+  "frames": [],
+  "terminal_protocol_replies": [],
+  "configuration": {
+    "changes": [
+      {
+        "action": "update",
+        "path": "/tmp/task026-context/home/.gemini/antigravity-cli/settings.json"
+      }
+    ],
+    "native_hooks_unchanged": true
+  },
+  "error_type": "RuntimeError",
+  "error_reason": "normal no-model profile initialization did not complete",
+  "error_locations": [
+    {
+      "file": "configured_probe.py",
+      "function": "controller",
+      "line": 143
+    },
+    {
+      "file": "configured_initialize.py",
+      "function": "initialize",
+      "line": 280
+    }
+  ],
+  "last_frame": [],
+  "provider": {
+    "discovery": 0,
+    "main": 0,
+    "requests": [],
+    "rejected": [],
+    "fixed_auxiliary": []
+  },
+  "log_diagnostics": [
+    "I1130 20:54:25.595795       1 hooks_manager.go:54] loaded 0 named hooks from 0 hooks.json file(s)",
+    "I1130 20:54:25.596025       1 model_resolver.go:107] Resolving model gemini-3.8-flash-low",
+    "E1130 20:54:25.596848       1 common.go:384] failed to apply model override: failed to resolve model: model gemini-3.8-flash-low is not recognized as a known model or custom model in settings",
+    "I1130 20:54:25.708230     284 model_resolver.go:107] Resolving model gemini-3.8-flash-low",
+    "I1130 20:54:25.708292     284 model_config_manager.go:375] Propagating selected model override to backend: label=\"Gemini 3.8 Flash (Low)\"",
+    "W1130 20:54:25.709805     290 cache.go:201] Failed to refresh cache in background: admin controls not applicable",
+    "I1130 20:54:25.715100     292 model_config_manager.go:375] Propagating selected model override to backend: label=\"Gemini 3.8 Flash (Low)\"",
+    "I1130 20:54:25.746298     336 manager.go:1712] Slash commands unchanged, skipping update",
+    "W1130 20:54:25.753640     324 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\": Get \"https://w",
+    "W1130 20:54:25.753735     324 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.jso",
+    "I1130 20:54:25.756418     414 manager.go:1192] Full redraw completed (RerenderAll) for conversation  (epoch 0, items 1) in 0s",
+    "I1130 20:54:25.762138     309 manager.go:1712] Slash commands unchanged, skipping update",
+    "W1130 20:54:25.763634     360 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\": Get \"https://w",
+    "W1130 20:54:25.763703     360 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.jso",
+    "I1130 20:54:26.369506     482 hooks_manager.go:54] loaded 1 named hooks from 1 hooks.json file(s)",
+    "I1130 20:54:26.376993     465 manager.go:1712] Slash commands unchanged, skipping update"
+  ],
+  "verified_ids": [],
+  "native_selection_state": {
+    "conversation_summaries.db": {
+      "exists": true,
+      "columns": [
+        [
+          0,
+          "conversation_id",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          1,
+          "title",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ],
+        [
+          2,
+          "preview",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ],
+        [
+          3,
+          "step_count",
+          "INTEGER",
+          1,
+          "0",
+          0
+        ],
+        [
+          4,
+          "last_modified_time",
+          "datetime",
+          1,
+          null,
+          0
+        ],
+        [
+          5,
+          "workspace_uris",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          6,
+          "status",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ],
+        [
+          7,
+          "source",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ],
+        [
+          8,
+          "project_id",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ],
+        [
+          9,
+          "agent_name",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ],
+        [
+          10,
+          "parent_conversation_id",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ],
+        [
+          11,
+          "nesting_depth",
+          "INTEGER",
+          1,
+          "0",
+          0
+        ],
+        [
+          12,
+          "battle_id",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ],
+        [
+          13,
+          "winning_conversation_id",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ],
+        [
+          14,
+          "not_fully_idle",
+          "numeric",
+          1,
+          "false",
+          0
+        ],
+        [
+          15,
+          "killed",
+          "numeric",
+          1,
+          "false",
+          0
+        ],
+        [
+          16,
+          "last_user_input_time",
+          "datetime",
+          1,
+          null,
+          0
+        ],
+        [
+          17,
+          "last_user_input_step_index",
+          "INTEGER",
+          1,
+          "-1",
+          0
+        ],
+        [
+          18,
+          "app_data_dir",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ],
+        [
+          19,
+          "raw_summary",
+          "BLOB",
+          0,
+          null,
+          0
+        ],
+        [
+          20,
+          "group_id",
+          "TEXT",
+          1,
+          "\"\"",
+          0
+        ]
+      ],
+      "count": 0
+    },
+    "jetbox_summaries_proto.pb": {
+      "exists": false
+    }
+  }
+}

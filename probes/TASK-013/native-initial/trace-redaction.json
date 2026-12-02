@@ -1,0 +1,8 @@
+{
+  "reason": "socket payloads included disposable standalone Basic auth; keep no credentials",
+  "original_sha256": "b79f5f9c7b8ac664391bac1ce720e9d5faaf6c6d887ac3021284b84c521f8de9",
+  "redacted_sha256": "649e247a7f1dbc9ddc4c9bb91d9dab96cbfa0a0e602238278ba4d05ff83d7386",
+  "sendto_payloads_removed": 24,
+  "scope": "quoted sendto buffers only; address arguments and original external-audit failure unchanged",
+  "private_container_removed": true
+}

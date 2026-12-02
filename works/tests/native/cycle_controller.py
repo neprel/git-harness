@@ -1,0 +1,849 @@
+"""One installed-Core native cycle; launched only inside the audited container."""
+
+import hashlib
+import json
+import os
+import platform
+import signal
+import subprocess
+import sys
+import time
+from contextlib import suppress
+from pathlib import Path
+
+import psutil
+
+import git_harness
+from git_harness.defaults import Environment
+from git_harness.errors import GitHarnessError
+from git_harness.harnesses import HARNESSES
+from git_harness.harnesses.base import Activity, ProbeRequest, ProbeResult, ReadHistoryRequest
+from git_harness.harnesses.claude import managed as claude_managed
+from git_harness.harnesses.claude import metadata as claude_metadata
+from git_harness.harnesses.claude.supervisor import OwnedUnknown
+from git_harness.history import (
+    EventKind,
+    HistoryStore,
+    SourceIdentity,
+    event_record,
+)
+from git_harness.processes import ProcessIdentity
+from git_harness.session import (
+    Target,
+    native_session,
+    process_alive,
+    read_registration,
+    registered_owner,
+)
+from tests.native.antigravity.oracle import consent as gemini_consent
+from tests.native.antigravity.oracle import input_equals
+from tests.native.claude.channel_controller import View as ClaudeView
+from tests.native.cycle_profiles import prepare, seed_source
+from tests.native.cycle_protocol import ORDER, REPLIES, USERS
+from tests.native.cycle_provider import provider
+
+
+def controlled_view(frame, environment):
+    for key, value in environment.items():
+        if key.endswith(("_API_KEY", "_TOKEN")) and value:
+            frame = frame.replace(value, "[fixture credential]")
+    return [row[:120] for row in frame.splitlines()[:40]]
+
+
+class View(ClaudeView):
+    """Use the existing PTY/renderer with this cycle's finite input vocabulary."""
+
+    def write(self, raw):
+        allowed = {
+            b"\r",
+            b"1",
+            b"2",
+            b"\x1b[A",
+            b"\x1b[A\x1b[A",
+            b"\x1b[B\x1b[B",
+            b"\x1b[B",
+            b"\x1b[C",
+            b"\x04",
+            b"/quit",
+            b"/exit",
+            b"\x1b[?2026;0$y",
+            b"\x1b[?2027;0$y",
+            b"\x1b[?0u",
+        }
+        allowed.update(b"\x1b[200~" + text.encode() + b"\x1b[201~" for text in USERS[1:])
+        if raw not in allowed or self.status is not None:
+            raise ValueError("unexpected or ended cycle terminal input")
+        os.write(self.master, raw)
+
+    def close(self):
+        descendants = []
+        if self.status is None:
+            try:
+                parent = psutil.Process(self.pid)
+                if parent.create_time() == self.birth:
+                    descendants = [
+                        ProcessIdentity(child.pid, child.create_time())
+                        for child in parent.children(recursive=True)
+                    ]
+            except psutil.NoSuchProcess:
+                pass
+        forced = super().close()
+        # A Native child may create its own session and survive the Core group.
+        # Only descendants captured while the exact unreaped Core was alive qualify.
+        for child in reversed(descendants):
+            if process_alive(child) is True:
+                with suppress(ProcessLookupError):
+                    os.kill(child.pid, signal.SIGKILL)
+        return forced
+
+
+def pairs(phase):
+    return [
+        (role, body)
+        for index in range(phase + 1)
+        for role, body in (("user", USERS[index]), ("assistant", REPLIES[index]))
+    ]
+
+
+def neutral(events):
+    assert all(event.kind == EventKind.MESSAGE for event in events), "unexpected cycle event kind"
+    return [(event.role, event.content.text) for event in events]
+
+
+def mcp_region(frame):
+    """Bounded public consent menu only; no surrounding Native transcript."""
+    rows = frame.splitlines()
+    for index, row in enumerate(rows):
+        if "New MCP server found in this project: git-harness" in row:
+            region = []
+            for line in rows[index : index + 16]:
+                region.append(line[:120].replace("local-dummy", "[dummy]"))
+                if "Enter to confirm" in line and "Esc to cancel" in line:
+                    return region
+            return region
+    return []
+
+
+def claude_consent(frame, actions, cwd, *, observe=False):
+    """The accepted pinned consent choices; unknown screens receive no key."""
+    compact = "".join(frame.split())
+    if "Choosethetextstyle" in compact and "theme" not in actions:
+        return "theme", b"\r"
+    if "DoyouwanttousethisAPIkey?" in compact and "key" not in actions:
+        if "key-select" not in actions and any(v in compact for v in ("❯No", "❯2.No")):
+            return "key-select", b"\x1b[A"
+        if "key-select" in actions and any(v in compact for v in ("❯Yes", "❯1.Yes")):
+            return "key", b"\r"
+    if "Securitynotes:" in compact and "security" not in actions:
+        return "security", b"\r"
+    if "Accessingworkspace:" in compact and "Yes,Itrustthisfolder" in compact:
+        assert str(cwd) in frame
+        if "trust-select" not in actions and any(v in compact for v in ("❯No", "❯2.No")):
+            return "trust-select", b"\x1b[A"
+        if "trust" not in actions and any(
+            v in compact for v in ("❯Yes,Itrustthisfolder", "❯1.Yes,Itrustthisfolder")
+        ):
+            return "trust", b"\r"
+    if "NewMCPserverfoundinthisproject:" in compact and "git-harness" in compact:
+        if not all(
+            label in compact
+            for label in (
+                "UsethisMCPserver",
+                "UsethisandallfutureMCPserversinthisproject",
+                "ContinuewithoutusingthisMCPserver",
+            )
+        ):
+            return None
+        if "❯ContinuewithoutusingthisMCPserver" in compact:
+            if observe and "mcp-select" not in actions:
+                return "mcp-select", b"\x1b[A"
+            if not observe and "mcp-decline" not in actions:
+                return "mcp-decline", b"\r"
+        return None
+    if (
+        "WARNING:Loadingdevelopmentchannels" in compact
+        and "dev" not in actions
+        and "1.Iamusingthisforlocaldevelopment" in compact
+        and "2.Exit" in compact
+    ):
+        return "dev", b"1"
+    return None
+
+
+class Cycle:
+    def __init__(self, root, out, manifest, server):
+        self.out, self.server = out, server
+        self.workspace = prepare(root, manifest, server.url)
+        self.env, self.cwd = self.workspace.environment, self.workspace.work
+        os.environ.clear()
+        os.environ.update(self.env)
+        os.chdir(self.cwd)
+        self.target = Target(self.cwd / ".sessions/cycle.json", self.cwd)
+        self.store = HistoryStore(self.target, Environment.from_environ(self.env))
+        self.view = None
+        self.deadline = time.monotonic() + 390
+        self.report = {"scope": "one five-switch Core cycle; no native pair matrix", "phases": []}
+        self.responses = set()
+
+    def cli(self, *args, timeout=15):
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", "-m", "git_harness", *args],
+            cwd=self.cwd,
+            env=self.env,
+            capture_output=True,
+            timeout=timeout,
+        )
+        self.report["last_cli"] = {
+            "command": args[0],
+            "exit": result.returncode,
+            "stderr_sha256": hashlib.sha256(result.stderr).hexdigest(),
+        }
+        assert result.returncode == 0, "public CLI failed: " + args[0]
+        return result
+
+    def frame(self, name, actions, seen):
+        self.view.pump()
+        for query, response in (
+            (b"\x1b[?2026$p", b"\x1b[?2026;0$y"),
+            (b"\x1b[?2027$p", b"\x1b[?2027;0$y"),
+            (b"\x1b[?u", b"\x1b[?0u"),
+        ):
+            if query in self.view.output and query not in self.responses:
+                self.view.write(response)
+                self.responses.add(query)
+        frame = self.view.screen()
+        phases = self.report.get("phases", [])
+        if name in {"opencode", "antigravity"} and (
+            name == "opencode"
+            and getattr(self, "opencode_observation", False)
+            or phases
+            and phases[-1]["stage"] == "starting"
+        ):
+            self.report[name + "_startup_view"] = controlled_view(frame, self.env)
+        self.report["last_frame"] = {
+            "harness": name,
+            "sha256": hashlib.sha256(frame.encode()).hexdigest(),
+            "consent_actions": list(actions),
+            "known_labels": [
+                label
+                for label in (
+                    "Choosethetextstyle",
+                    "DoyouwanttousethisAPIkey?",
+                    "Securitynotes:",
+                    "Accessingworkspace:",
+                    "NewMCPserverfoundinthisproject:",
+                    "WARNING:Loadingdevelopmentchannels",
+                    "❯UsethisMCPserver",
+                    "❯UsethisandallfutureMCPserversinthisproject",
+                    "❯ContinuewithoutusingthisMCPserver",
+                    "?forshortcuts",
+                    "Trustallandcontinue",
+                    "Trustprojectfolder?",
+                    "TermsofService&DataUse",
+                    "Chooseyourcolorscheme",
+                )
+                if label in "".join(frame.split())
+            ],
+        }
+        if getattr(self, "startup_observation", False) and "mcp-select" in actions:
+            return frame
+        choice = None
+        if name == "claude":
+            choice = claude_consent(
+                frame, actions, self.cwd, observe=getattr(self, "startup_observation", False)
+            )
+        elif name == "antigravity":
+            choice = gemini_consent(frame, actions, self.cwd)
+        elif name == "pi" and "Trust project folder?" in frame:
+            assert str(self.cwd) in frame
+            if "trust-select" not in actions:
+                choice = "trust-select", b"\x1b[B\x1b[B"
+            elif "trust" not in actions and "→ Trust (this session only)" in frame:
+                choice = "trust", b"\r"
+        elif name == "codex" and "Trust all and continue" in frame:
+            now = time.monotonic()
+            seen.setdefault("trust", now)
+            if "trust-select" not in actions and now - seen["trust"] > 0.2:
+                choice = "trust-select", b"2"
+                seen["selection"] = now
+            elif (
+                "trust-select" in actions
+                and "trust" not in actions
+                and now - seen["selection"] > 0.2
+            ):
+                choice = "trust", b"\r"
+        if choice:
+            label, data = choice
+            if self.view.screen() != frame:
+                return ""  # No key: re-read and validate within the existing wait deadline.
+            if label == "mcp-select" and getattr(self, "startup_observation", False):
+                self.report["mcp_before"] = mcp_region(frame)
+                seen["mcp_written"] = time.monotonic()
+                self.report["mcp_output_before"] = len(self.view.output)
+            self.view.write(data)
+            actions.append(label)
+            return ""
+        blocked = (
+            (name == "codex" and "Trust all and continue" in frame)
+            or (name == "pi" and "Trust project folder?" in frame)
+            or (
+                name == "claude"
+                and any(
+                    label in "".join(frame.split())
+                    for label in (
+                        "Choosethetextstyle",
+                        "DoyouwanttousethisAPIkey?",
+                        "Securitynotes:",
+                        "Accessingworkspace:",
+                        "NewMCPserverfoundinthisproject:",
+                        "WARNING:Loadingdevelopmentchannels",
+                    )
+                )
+            )
+            or (
+                name == "antigravity"
+                and any(
+                    label in frame
+                    for label in (
+                        "Terms of Service & Data Use",
+                        "Choose your color scheme",
+                    )
+                )
+            )
+        )
+        return "" if blocked else frame
+
+    def wait(self, name, actions, seen, predicate, until):
+        self.report["wait_call_line"] = sys._getframe(1).f_lineno
+        while time.monotonic() < min(until, self.deadline):
+            assert not self.server.rejections, "fixed provider refused a request"
+            frame = self.frame(name, actions, seen)
+            value = predicate(frame)
+            if value:
+                return value
+            if self.view.status is not None:
+                self.report["premature_foreground_exit"] = self.view.status
+                self.report["premature_output_sha256"] = hashlib.sha256(
+                    self.view.output
+                ).hexdigest()
+                raise AssertionError("Core/native exited before required evidence")
+        raise TimeoutError("finite cycle observation expired")
+
+    def current(self, name):
+        try:
+            data = read_registration(self.target)
+            if data["harness"] != name:
+                return None
+            owner, live = registered_owner(self.target, data)
+            if owner is None or live is not True:
+                return None
+            native = native_session(self.target, data, owner)
+            if self.receiving_idle(native):
+                return native
+        except (
+            OSError,
+            ValueError,
+            KeyError,
+            GitHarnessError,
+            OwnedUnknown,
+            claude_metadata.MetadataUnknown,
+            psutil.Error,
+        ) as error:
+            self.report["last_current_error"] = type(error).__name__
+            if isinstance(error, GitHarnessError):
+                self.report["last_current_code"] = error.code
+        return None
+
+    def receiving_idle(self, native):
+        if native.harness == "claude":
+            data = read_registration(self.target)
+            owner, live = registered_owner(self.target, data)
+            if (
+                data["harness"] != "claude"
+                or data["claude"]["session_id"] != native.session_id
+                or owner != native.owner
+                or live is not True
+            ):
+                return False
+            scope = claude_managed.scope(native)
+            claude_managed._owned(native, scope)
+            observed = claude_metadata.observe(
+                scope["home"], owner.process.pid, native.session_id, native.launch_directory, 3
+            )
+            if read_registration(self.target) != data or registered_owner(self.target, data) != (
+                owner,
+                True,
+            ):
+                return False
+            self.report["claude_receiving_state"] = {
+                "oracle": "exact-pin native metadata; no public probe/safe-terminal claim",
+                "status": observed.status,
+            }
+            return observed.status == "idle"
+        state = HARNESSES[native.harness].probe(
+            ProbeRequest(native, 3, registration_path=self.target.path)
+        )
+        if isinstance(state, ProbeResult):
+            self.report["last_probe"] = {
+                "harness": native.harness,
+                "available": state.available,
+                "activity": state.status.value,
+            }
+        return (
+            isinstance(state, ProbeResult)
+            and state.available is True
+            and state.status == Activity.IDLE
+        )
+
+    def claude_empty_input(self, frame):
+        if not frame:
+            return False
+        rows = frame.splitlines()
+        x, y = self.view.renderer.cursor()
+        return (
+            len(rows) == 40
+            and 0 < y < 39
+            and x == 2
+            and rows[y].rstrip() == "❯"
+            and rows[y].startswith("❯\u00a0")
+            and rows[y - 1] == "─" * 120
+            and rows[y + 1] == "─" * 120
+        )
+
+    def enter(self, name, actions, seen, value, until, *, paste=True):
+        if name == "claude":
+            self.wait(name, actions, seen, self.claude_empty_input, until)
+        if name == "antigravity":
+            self.wait(name, actions, seen, lambda frame: input_equals(self.view, frame, ""), until)
+        closing = None
+        if not paste:
+            closing = {
+                "harness": name,
+                "command": value,
+                "actions": [],
+                "before": controlled_view(self.view.screen(), self.env),
+            }
+            self.report.setdefault("close_inputs", []).append(closing)
+        raw = b"\x1b[200~" + value.encode() + b"\x1b[201~" if paste else value.encode()
+        self.view.write(raw)
+        if closing is not None:
+            closing["actions"].append("typed")
+        self.wait(
+            name, actions, seen, lambda frame: value in frame, min(until, time.monotonic() + 5)
+        )
+        if closing is not None:
+            closing["actions"].append("echo observed")
+            closing["typed_view"] = controlled_view(self.view.screen(), self.env)
+        self.view.write(b"\r")
+        if closing is not None:
+            closing["actions"].append("Enter sent")
+
+    def completed(self, native, phase):
+        try:
+            if not self.receiving_idle(native):
+                return None
+            value = HARNESSES[native.harness].read_history(ReadHistoryRequest(native, 3))
+            return value if neutral(value.events) == pairs(phase) else None
+        except (
+            OSError,
+            ValueError,
+            GitHarnessError,
+            OwnedUnknown,
+            claude_metadata.MetadataUnknown,
+            psutil.Error,
+        ) as error:
+            self.report["last_read_error"] = type(error).__name__
+            return None
+
+    def close_normally(self, name, actions, seen, until):
+        if name == "antigravity":
+            self.wait(name, actions, seen, lambda frame: input_equals(self.view, frame, ""), until)
+            self.view.write(b"\x04")
+            self.wait(
+                name, actions, seen, lambda frame: "press ctrl+d again to exit" in frame, until
+            )
+            self.view.write(b"\x04")
+        else:
+            command = "/quit" if name in {"codex", "pi"} else "/exit"
+            self.enter(name, actions, seen, command, until, paste=False)
+        while self.view.status is None and time.monotonic() < min(until, self.deadline):
+            self.view.pump()
+        assert self.view.status == 0, "normal foreground/native exit missing"
+        assert not self.view.close(), "normal close required forced cleanup"
+        self.view = None
+        if name == "opencode":
+            # The accepted managed service can outlive its TUI. Stop only this
+            # private selected service, then use verified cold history next.
+            result = subprocess.run(
+                [str(self.workspace.bin / "opencode"), "service", "stop"],
+                cwd=self.cwd,
+                env=self.env,
+                capture_output=True,
+                timeout=15,
+            )
+            assert result.returncode == 0
+
+    def observe_codex_completion(self):
+        self.report["scope"] = "one final-Codex completion/close; prior10 fixture; no cycle"
+        seed_source(self.target, self.env, prior_turns=5)
+        assert not self.server.requests
+        # One Main + one existing known title + one rejected diagnostic request.
+        # Admission guards still allow at most one Main and one known title.
+        self.server.max_requests = 3
+        self.view = View(
+            [
+                sys.executable,
+                "-I",
+                "-B",
+                "-m",
+                "git_harness",
+                "run",
+                "--target",
+                str(self.cwd),
+                "--harness",
+                "codex",
+            ],
+            self.env,
+            self.cwd,
+        )
+        actions, seen = [], {}
+        until = min(self.deadline, time.monotonic() + 55)
+        native = self.wait(
+            "codex", actions, seen, lambda frame: self.current("codex") if frame else None, until
+        )
+        # Diagnostic-only prior-context fixture; no preceding Native turns are claimed.
+        with self.server.state.lock:
+            self.server.state.phase, self.server.state.sid = 5, native.session_id
+        try:
+            self.report["diagnostic_stage"] = "entering fixed Main"
+            self.enter("codex", actions, seen, USERS[5], until)
+            self.report["diagnostic_stage"] = "waiting for owning readback and idle"
+            readback = self.wait(
+                "codex", actions, seen, lambda frame: self.completed(native, 5), until
+            )
+            self.cli("sync", "--target", str(self.cwd), "--json")
+            assert neutral(readback.events) == pairs(5)
+            assert neutral(self.store.snapshot().events) == pairs(5)
+            self.report["completion_checkpointed"] = True
+            self.report["diagnostic_stage"] = "closing normally"
+            self.close_normally("codex", actions, seen, until)
+            self.report["normal_close"] = True
+            self.report["known_original_owner_gone"] = process_alive(native.owner.process) is False
+            assert self.report["known_original_owner_gone"]
+            self.report["diagnostic_stage"] = "closed normally"
+        except (AssertionError, TimeoutError):
+            if not self.server.refusal_facts:
+                raise
+            self.report["diagnostic_refusal_observed"] = True
+        assert not any(self.server.state.main[:5]) and self.server.state.main[5] <= 1
+        assert not any(self.server.state.aux[:5]) and self.server.state.aux[5] <= 1
+        assert self.server.discoveries == 0
+        self.report["result"] = "observed"
+
+    def observe_opencode_startup(self, *, with_observer=False):
+        self.opencode_observation = True
+        self.report["scope"] = "one OpenCode startup observation; zero Main; no cycle"
+        evidence = self.workspace.root / "opencode-observation"
+        evidence.mkdir()
+        self.report["opencode_observer_installed"] = with_observer
+        if with_observer:
+            self.env.update(TASK013_LAUNCH_CASE="TASK015-startup", TASK013_EVIDENCE=str(evidence))
+            observer = self.cwd / ".opencode/plugins/aaa-launch-cases/tui.ts"
+            observer.parent.mkdir(parents=True)
+            observer.write_bytes(
+                (Path(__file__).with_name("opencode") / "cases_fixture.ts").read_bytes()
+            )
+        seed_source(self.target, self.env)
+        assert not self.server.requests
+
+        def rows():
+            path = evidence / "cases.jsonl"
+            if not path.exists():
+                return []
+            assert path.stat().st_size <= 65536
+            text = path.read_text()
+            if text and not text.endswith("\n"):
+                return []
+            for key, value in self.env.items():
+                if key.endswith(("_API_KEY", "_TOKEN")) and value:
+                    text = text.replace(value, "[fixture credential]")
+            return [json.loads(line) for line in text.splitlines()]
+
+        actions, seen = [], {}
+        self.view = View(
+            [
+                sys.executable,
+                "-I",
+                "-B",
+                "-m",
+                "git_harness",
+                "run",
+                "--target",
+                str(self.cwd),
+                "--harness",
+                "opencode",
+            ],
+            self.env,
+            self.cwd,
+        )
+        try:
+            until = min(self.deadline, time.monotonic() + 55)
+            try:
+                self.wait(
+                    "opencode",
+                    actions,
+                    seen,
+                    lambda frame: (
+                        (any("error" in value for value in rows()) or self.current("opencode"))
+                        if frame
+                        else None
+                    ),
+                    until,
+                )
+            except TimeoutError:
+                self.report["startup_observation_timeout"] = True
+            self.report["opencode_observations"] = rows()
+            self.report["opencode_registered"] = self.current("opencode") is not None
+            assert not self.server.requests and not any(self.server.state.main)
+            assert not any(self.server.state.aux) and self.server.discoveries == 0
+            self.report["result"] = "observed"
+        finally:
+            self.report["forced_cleanup"] = self.view.close()
+            self.view = None
+            stopped = subprocess.run(
+                [str(self.workspace.bin / "opencode"), "service", "stop"],
+                cwd=self.cwd,
+                env=self.env,
+                capture_output=True,
+                timeout=15,
+            )
+            self.report["observation_service_stop"] = stopped.returncode
+            assert stopped.returncode == 0
+
+    def observe_claude_startup(self):
+        from git_harness.harnesses.base import ConfigureRequest, ConfigureResult
+        from git_harness.invocation import installed_invocation
+
+        # The existing explicit MCP diagnostic still exercises full real config.
+        configured = HARNESSES["claude"].configure(
+            ConfigureRequest(self.cwd, self.cwd, self.env, installed_invocation())
+        )
+        assert isinstance(configured, ConfigureResult)
+        self.startup_observation = True
+        self.report["scope"] = "one Claude startup menu observation; zero Main; no cycle"
+        seed_source(self.target, self.env)
+        assert not self.server.requests
+        actions, seen = [], {}
+        self.report["startup_actions"] = actions
+        self.view = View(
+            [
+                sys.executable,
+                "-I",
+                "-B",
+                "-m",
+                "git_harness",
+                "run",
+                "--target",
+                str(self.cwd),
+                "--harness",
+                "claude",
+            ],
+            self.env,
+            self.cwd,
+        )
+        until = min(self.deadline, time.monotonic() + 55)
+        frame = self.wait(
+            "claude",
+            actions,
+            seen,
+            lambda frame: (
+                frame
+                if (
+                    "mcp-select" in actions
+                    and frame
+                    and mcp_region(frame)
+                    and time.monotonic() - seen["mcp_written"] >= 0.5
+                )
+                else None
+            ),
+            until,
+        )
+        self.report["mcp_after"] = mcp_region(frame)
+        self.report["mcp_output_after"] = len(self.view.output)
+        assert not self.server.requests and not any(self.server.state.main)
+        assert not any(self.server.state.aux) and self.server.discoveries == 0
+        self.report["result"] = "observed"
+
+    def run(self):
+        first_sid = seed_source(self.target, self.env)
+        assert not self.server.requests, "source fixture setup made a model request"
+        for phase, name in enumerate(ORDER):
+            before = self.store.snapshot()
+            assert neutral(before.events) == pairs(max(0, phase - 1))
+            row = {
+                "phase": phase,
+                "harness": name,
+                "stage": "starting",
+                "before_events": len(before.events),
+            }
+            self.report["phases"].append(row)
+            until = min(self.deadline, time.monotonic() + 55)
+            actions, seen, self.responses = [], {}, set()
+            row["consent_actions"] = actions
+            self.view = View(
+                [
+                    sys.executable,
+                    "-I",
+                    "-B",
+                    "-m",
+                    "git_harness",
+                    "run",
+                    "--target",
+                    str(self.cwd),
+                    "--harness",
+                    name,
+                ],
+                self.env,
+                self.cwd,
+            )
+            native = self.wait(
+                name,
+                actions,
+                seen,
+                lambda frame, name=name: self.current(name) if frame else None,
+                until,
+            )
+            row.update(
+                sid=native.session_id,
+                native_pid=native.owner.process.pid,
+                native_birth=native.owner.process.created_at,
+                stage="registered",
+            )
+            if phase == 0:
+                assert native.session_id == first_sid
+            mapping = self.store.snapshot().sessions[SourceIdentity(name, native.session_id).key]
+            assert mapping.boundary == self.store.snapshot().boundary, (
+                "Core candidate is not current"
+            )
+            assert mapping.boundary.event_count == len(before.events)
+            assert mapping.boundary.last_event_id == before.events[-1].event_id
+            self.server.state.begin(phase, native.session_id)
+            if phase:
+                self.enter(name, actions, seen, USERS[phase], until)
+            readback = self.wait(
+                name,
+                actions,
+                seen,
+                lambda frame, native=native, phase=phase: self.completed(native, phase),
+                until,
+            )
+            self.cli("sync", "--target", str(self.cwd), "--json")
+            after = self.store.snapshot()
+            assert after.events[: len(before.events)] == before.events
+            assert neutral(after.events) == pairs(phase) and len(
+                {v.event_id for v in after.events}
+            ) == len(after.events)
+            index = self.store.index_path.read_bytes()
+            self.cli("sync", "--target", str(self.cwd), "--json")
+            assert self.store.index_path.read_bytes() == index
+            # Export only verified controlled neutral content, never profiles,
+            # credentials, raw provider bodies, Native logs or private argv.
+            (self.out / f"canonical-{phase}.json").write_text(
+                json.dumps([event_record(v) for v in after.events], ensure_ascii=False)
+            )
+            (self.out / f"native-{phase}.json").write_text(
+                json.dumps([event_record(v) for v in readback.events], ensure_ascii=False)
+            )
+            row.update(
+                canonical_events=len(after.events),
+                native_events=len(readback.events),
+                prefix_preserved=True,
+                repeat_noop=True,
+                consent_actions=actions,
+                stage="checkpointed",
+            )
+            self.close_normally(name, actions, seen, until)
+            row["foreground_exit"] = 0
+            row["known_original_owner_gone"] = process_alive(native.owner.process) is False
+            assert row["known_original_owner_gone"], "original Native owner did not end"
+            row["stage"] = "closed"
+        assert self.server.state.main == [0, 1, 1, 1, 1, 1]
+        assert len(self.store.snapshot().events) == 12
+        assert self.report["phases"][-1]["sid"] != first_sid
+        self.server.assert_clean()
+        self.report.update(
+            result="passed",
+            main=self.server.state.main,
+            aux=self.server.state.aux,
+            provider_facts=self.server.state.facts,
+            model_discovery=self.server.discoveries,
+        )
+
+
+def main():
+    assert (
+        sys.platform == "linux" and platform.machine() == "aarch64" and Path("/.dockerenv").exists()
+    )
+    assert "site-packages" in Path(git_harness.__file__).parts
+    assert len(sys.argv) in {4, 5}
+    observe_startup = len(sys.argv) == 5
+    assert not observe_startup or sys.argv[4] in {
+        "--observe-claude-startup",
+        "--observe-opencode-startup",
+        "--observe-codex-completion",
+    }
+    root, out, manifest_path = map(Path, sys.argv[1:4])
+    out.mkdir(parents=True, exist_ok=True)
+    manifest = json.loads(manifest_path.read_text())
+    case = None
+    with provider() as server:
+        try:
+            case = Cycle(root, out, manifest, server)
+            if observe_startup and sys.argv[4] == "--observe-codex-completion":
+                case.observe_codex_completion()
+            elif observe_startup and sys.argv[4] == "--observe-opencode-startup":
+                case.observe_opencode_startup()
+            elif observe_startup:
+                case.observe_claude_startup()
+            else:
+                case.run()
+        except Exception as error:
+            if case is None:
+                raise
+            site = error.__traceback__
+            while site.tb_next is not None:
+                site = site.tb_next
+            case.report.update(
+                result="failed",
+                error_type=type(error).__name__,
+                error_site=[site.tb_frame.f_code.co_name, site.tb_lineno],
+                error_file=Path(site.tb_frame.f_code.co_filename).name,
+                error_line=site.tb_lineno,
+            )
+            raise
+        finally:
+            if case is not None:
+                if case.view is not None:
+                    case.report["forced_cleanup"] = case.view.close()
+                case.report.update(
+                    main=server.state.main,
+                    aux=server.state.aux,
+                    provider_facts=server.state.facts,
+                    provider_rejections=server.rejections,
+                    protocol_refusals=server.refusal_facts,
+                    model_discovery=server.discoveries,
+                )
+                case.report["provider_json_facts"] = [
+                    {
+                        "endpoint": path,
+                        "normalized_body_sha256": hashlib.sha256(
+                            json.dumps(body, sort_keys=True, ensure_ascii=False).encode()
+                        ).hexdigest(),
+                    }
+                    for path, body in server.requests
+                ]
+                (out / "controller.json").write_text(json.dumps(case.report, indent=2))
+
+
+if __name__ == "__main__":
+    main()

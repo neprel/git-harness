@@ -1,0 +1,34 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_isolated_controller_import_does_not_depend_on_pytest_path ________
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2496/test_isolated_controller_impor0')
+
+    def test_isolated_controller_import_does_not_depend_on_pytest_path(tmp_path):
+        path = Path(controller.__file__).resolve()
+        code = (
+            "import pty,runpy,sys;"
+            "pty.fork=lambda:sys.exit('unexpected Native PTY fork');"
+            "runpy.run_path(sys.argv[1],run_name='preflight_import_only');"
+            "print('ISOLATED_CONTROLLER_IMPORTED_WITHOUT_NATIVE')"
+        )
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", "-c", code, str(path)],
+            cwd=tmp_path,
+            env={"PATH": os.defpath},
+            capture_output=True,
+            timeout=10,
+        )
+>       assert result.returncode == 0, result.stderr
+E       AssertionError: b'Traceback (most recent call last):
+E           File "<string>", line 1, in <module>
+E             import pty,runpy,sys;pty.fork=lambda...tests.support.offline_provider import Handler, OfflineProvider, Step
+E         ModuleNotFoundError: No module named \'tests\'
+E         '
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python', '-I', '-B', '-c', "import pty,runpy...ests.support.offline_provider import Handler, OfflineProvider, Step\nModuleNotFoundError: No module named \'tests\'\n').returncode
+
+../probes/TASK-027/test_observation_preflight.py:44: AssertionError
+=========================== short test summary info ============================
+FAILED ../probes/TASK-027/test_observation_preflight.py::test_isolated_controller_import_does_not_depend_on_pytest_path
+1 failed, 19 deselected in 0.21s

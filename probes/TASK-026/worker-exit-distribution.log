@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task026-worker-exit-distribution-k5zi6fxf/works/scripts/verify_distribution.py", line 216, in <module>
+    main()
+    ~~~~^^
+  File "/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task026-worker-exit-distribution-k5zi6fxf/works/scripts/verify_distribution.py", line 181, in main
+    run(
+    ~~~^
+        [
+        ^
+    ...<9 lines>...
+        ]
+        ^
+    )
+    ^
+  File "/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task026-worker-exit-distribution-k5zi6fxf/works/scripts/verify_distribution.py", line 93, in run
+    assert result.returncode == 0, result.stderr
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

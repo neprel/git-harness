@@ -1,0 +1,7 @@
+{
+  "revision": "cab240ab77fa0bcfe01f5e05bee78e0ce3c7c7b8",
+  "artifacts_sha256": {
+    "git_harness-0.1.0.tar.gz": "abd948569ac7561072ef16a11f5cd858b3c34ccab766f531321efe7556142fcf",
+    "git_harness-0.1.0-py3-none-any.whl": "d0f2e8d4abbcffcabe4952f02094cb5e8948187505abf29bf6b212482b18ee47"
+  }
+}

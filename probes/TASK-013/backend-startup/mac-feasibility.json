@@ -1,0 +1,17 @@
+{
+  "platform": "darwin",
+  "native_execution": 0,
+  "external_network_probe": false,
+  "SO_PEERCRED": false,
+  "socket_getpeereid": false,
+  "LOCAL_PEERPID": false,
+  "LOCAL_PEERCRED": true,
+  "tools": {
+    "sandbox-exec": true,
+    "dtrace": true,
+    "strace": false,
+    "docker": true
+  },
+  "compatibility_claim": false,
+  "note": "Metadata only. Existing mandatory audit verifier requires Linux+strace; no Darwin child syscall/audit/denial validation executed."
+}

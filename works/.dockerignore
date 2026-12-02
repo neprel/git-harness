@@ -1,0 +1,11 @@
+.git
+.venv
+dist
+reports
+.pytest_cache
+.ruff_cache
+.coverage
+coverage.json
+__pycache__
+*.pyc
+*.egg-info

@@ -1,0 +1,9 @@
+{
+  "outcome": "passed",
+  "metadata_rows": 49,
+  "retained_raw_hashes_verified": 109,
+  "screens": 48,
+  "probe_rows": 8,
+  "observer_errors": [],
+  "no_additional_native_execution": true
+}

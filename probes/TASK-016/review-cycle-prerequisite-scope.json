@@ -1,0 +1,20 @@
+{
+  "source": "97ffdfa2c23c170d37182c16ab8bf1957d70653b",
+  "baseline": "208af6286964d7548544cd08a9ee36de82516203",
+  "changed_product_paths": [
+    "works/tests/native/cycle_controller.py",
+    "works/tests/native/cycle_profiles.py",
+    "works/tests/unit/test_cycle_controller.py"
+  ],
+  "controller_whole_ast_identical_after_only_four_explicit_diagnostic_config_statements_removed": true,
+  "profiles_whole_ast_identical_after_only_helper_import_and_Claude_branch_reversed": true,
+  "other_four_adapter_configuration_equivalent_ast_after_request_inlining": true,
+  "all_original_cycle_assertions_input_owner_history_deadlines_provider_cleanup_unchanged": true,
+  "existing_diagnostic_menu_assertions_and_selector_unchanged": true,
+  "same_existing_hooks_helper_and_fresh_mcp_absence_guards": true,
+  "channels_capsule_full_public_config_and_native_map_byte_unchanged": true,
+  "same_existing_test_function_names": 21,
+  "runtime_packaged_inputs_workflows_dependencies_versions_unchanged": true,
+  "native_invocations": 0,
+  "image_builds": 0
+}

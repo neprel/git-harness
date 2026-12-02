@@ -1,0 +1,11 @@
+{
+  "acceptance": false,
+  "exit": 0,
+  "kind": "actual_positive_shared_fallback_and_draft_modal_refusal",
+  "controller_exit": 0,
+  "controller_stderr": [],
+  "trace_bytes": 586730,
+  "trace_complete": true,
+  "audit_status": "passed",
+  "positive_turn_completed": true
+}

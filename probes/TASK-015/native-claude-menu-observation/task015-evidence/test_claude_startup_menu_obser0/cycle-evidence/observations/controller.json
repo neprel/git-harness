@@ -1,0 +1,78 @@
+{
+  "scope": "one Claude startup menu observation; zero Main; no cycle",
+  "phases": [],
+  "startup_actions": [
+    "theme",
+    "key-select",
+    "key",
+    "security",
+    "trust-select",
+    "trust",
+    "mcp-select"
+  ],
+  "last_frame": {
+    "harness": "claude",
+    "sha256": "4cc29b716e43774486b89162d48f93246e9f1209c49cedbbb58bb83a6eb80cfc",
+    "consent_actions": [
+      "theme",
+      "key-select",
+      "key",
+      "security",
+      "trust-select",
+      "trust",
+      "mcp-select"
+    ],
+    "known_labels": [
+      "NewMCPserverfoundinthisproject:",
+      "\u276fContinuewithoutusingthisMCPserver"
+    ]
+  },
+  "mcp_before": [
+    "  New MCP server found in this project: git-harness",
+    "",
+    "  MCP servers may execute code or access system resources. All tool calls require approval. Learn more in the MCP",
+    "  documentation.",
+    "",
+    "    Use this MCP server",
+    "    Use this and all future MCP servers in this project",
+    "  \u276f Continue without using this MCP server",
+    "",
+    "  Enter to confirm \u00b7 Esc to cancel"
+  ],
+  "mcp_output_before": 7153,
+  "mcp_after": [
+    "  New MCP server found in this project: git-harness",
+    "",
+    "  MCP servers may execute code or access system resources. All tool calls require approval. Learn more in the MCP",
+    "  documentation.",
+    "",
+    "    Use this MCP server",
+    "    Use this and all future MCP servers in this project",
+    "  \u276f Continue without using this MCP server",
+    "",
+    "  Enter to confirm \u00b7 Esc to cancel"
+  ],
+  "mcp_output_after": 7243,
+  "result": "observed",
+  "forced_cleanup": true,
+  "main": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "aux": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "provider_facts": [],
+  "provider_rejections": [],
+  "model_discovery": 0,
+  "provider_json_facts": []
+}

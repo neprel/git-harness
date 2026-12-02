@@ -1,0 +1,21 @@
+
+==================================== ERRORS ====================================
+_______________ ERROR collecting test_observation_r8_analysis.py _______________
+ImportError while importing test module '/Users/neprel/W/Dev/N/git-harness/probes/TASK-027/test_observation_r8_analysis.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../probes/TASK-027/test_observation_r8_analysis.py:7: in <module>
+    from observation_capsule import lifecycle_ordering
+../probes/TASK-027/observation_capsule.py:18: in <module>
+    from observation_fixture import AUTH_HOST, HOST, ROOT, fixture  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../probes/TASK-027/observation_fixture.py:15: in <module>
+    from tests.support.offline_provider import Handler, OfflineProvider, Step
+E   ModuleNotFoundError: No module named 'tests'
+=========================== short test summary info ============================
+ERROR ../probes/TASK-027/test_observation_r8_analysis.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.08s

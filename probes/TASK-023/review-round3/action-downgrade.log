@@ -1,0 +1,13 @@
+{
+  "old_process_alive": true,
+  "old_activation_state": "unknown",
+  "check_available": null,
+  "binding_missing": true,
+  "worker_published": "running",
+  "delivery_status": "accepted",
+  "adapter_sent": [
+    "state-loss-test"
+  ],
+  "activation_verifications_after_loss": 0,
+  "descriptor_and_owner_bytes_unchanged": true
+}

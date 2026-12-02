@@ -1,0 +1,8 @@
+{
+  "revision": "e0f8e3e",
+  "driver_sha256": "1fad1e9170863ffee08bcc78d1075a2fe2654c86a5ea510c4a77f235a65e1d20",
+  "all_five_hashes_match": true,
+  "metadata_only_driver_changed": true,
+  "source_wheel_capsule_controller_exporter_generator_unchanged": true,
+  "native_invocations": 0
+}

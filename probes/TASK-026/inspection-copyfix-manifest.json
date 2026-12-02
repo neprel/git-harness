@@ -1,0 +1,15 @@
+{
+  "base_inputs_unchanged": true,
+  "base_manifest_sha256": "3e8961f17796b0490c86293528b589cdce293c2d750aa0db7a36d0c24ee7f3b7",
+  "bindings": {
+    "copyfix-actual-data-preparation.json": "9091c516a1cf9d0301884da2b14f69d62d83b35d38972af576c3b4e69bc196ea",
+    "copyfix-preparation.json": "ba98261ef64f8535f6428e069c13e5f118622642741f47af86a59df167af0e0c",
+    "inspection-copyfix.md": "a6dcefd0204ce0c7f7fbaf81a486ccfbc3fd3932d809e69671b40ecbd4433d86",
+    "inspection-manifest.json": "3e8961f17796b0490c86293528b589cdce293c2d750aa0db7a36d0c24ee7f3b7"
+  },
+  "fresh_destination": "inspection-result-copyfix",
+  "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+  "native_executions_during_preparation": 0,
+  "native_sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+  "setup_only": "binary tar mode0700; extract --no-same-owner; same chmod; no new privileges"
+}

@@ -1,0 +1,107 @@
+{
+  "result": "passed",
+  "revision": "b6a3cd422c676a0a6b6874ceba71dfd2cc35f9da",
+  "new_tests": 25,
+  "focused_core_tests": 234,
+  "macOS": {
+    "passed": 2046,
+    "native_deselected": 5,
+    "python": "3.13.0",
+    "actual_branch_coverage": 85.82721626199887
+  },
+  "Linux": {
+    "revision": "b6a3cd422c676a0a6b6874ceba71dfd2cc35f9da",
+    "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+    "native_client_invocations": 0,
+    "driver_sha256": "9e52b22bf8b3cdfae5c2e259cada05d9c0b158372b688b622c4e37e22b8e3dc3",
+    "source_archive_sha256": "748045b8151e43655effee7c734a05e80debe208d92266e43e28dc5c075b2764",
+    "mounts": [],
+    "network": "none",
+    "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+    "actual_branch_coverage": 85.96837944664031,
+    "result": "passed",
+    "container_removed": true
+  },
+  "build": "passed",
+  "distribution_checks": 29,
+  "static_checks": [
+    "Ruff PASS",
+    "166 files formatted",
+    "workflow lint PASS"
+  ],
+  "package": {
+    "revision": "b6a3cd422c676a0a6b6874ceba71dfd2cc35f9da",
+    "runtime_files_matched_wheel_and_sdist": 68,
+    "wheel_sha256": "fe1ee8c5304269dfe3fdb5bb2de33274cd328eb81d2d370ad95f2d12500373cc",
+    "sdist_sha256": "2ca0ffd95458a80d715c050546691a14a225298791bdd05aebd27564c5000bc7",
+    "installed_wheel_test": {
+      "modules": {
+        "git_harness.harnesses.codex.configuration": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/ZNJ5LA8Ew4R_i838/lib/python3.13/site-packages/git_harness/harnesses/codex/configuration.py",
+          "sha256": "bd9a4478605cd0342351e185e5f7ff32bd27dfd32e90de2613737bcb6070b6a8"
+        },
+        "git_harness.harnesses.codex.registration": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/ZNJ5LA8Ew4R_i838/lib/python3.13/site-packages/git_harness/harnesses/codex/registration.py",
+          "sha256": "5eaa9dd91fb1daaf1a84fd04171759b5946bbb0a9843e1883484491c94fa67a2"
+        },
+        "git_harness.harnesses.codex.read_context": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/ZNJ5LA8Ew4R_i838/lib/python3.13/site-packages/git_harness/harnesses/codex/read_context.py",
+          "sha256": "ecddee87d7a304795ca253049f76874ee71806dd3815ea02ac00bdf127dc4c68"
+        },
+        "git_harness.harnesses.codex.storage": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/ZNJ5LA8Ew4R_i838/lib/python3.13/site-packages/git_harness/harnesses/codex/storage.py",
+          "sha256": "353f8084b1cedf5ad300f1dcb965162a2217239e42f0ca48a5902b1f4508d453"
+        },
+        "git_harness.harnesses.codex.probe": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/ZNJ5LA8Ew4R_i838/lib/python3.13/site-packages/git_harness/harnesses/codex/probe.py",
+          "sha256": "9faa2c51e742f17cb69ac090a6651d9f93295c995e9226805090343249d6ae4f"
+        },
+        "git_harness.session": {
+          "path": "/Users/neprel/.cache/uv/archive-v0/ZNJ5LA8Ew4R_i838/lib/python3.13/site-packages/git_harness/session.py",
+          "sha256": "b329975ccc90f9ec1cf7ca69c67db3d7bf6cd3b8cdeba9bc794e5191296f5f0b"
+        }
+      },
+      "cold_End_guard_exit": 5,
+      "selective_config_preserved": true,
+      "native_invocations": 0
+    },
+    "argv": [
+      "uv",
+      "run",
+      "--isolated",
+      "--offline",
+      "--no-project",
+      "--with",
+      "/Users/neprel/W/Dev/N/git-harness/works/dist/git_harness-0.1.0-py3-none-any.whl",
+      "python",
+      "-I",
+      "-c",
+      "\nimport hashlib,json,subprocess,tempfile\nfrom pathlib import Path\nfrom git_harness.harnesses.base import ConfigureRequest\nfrom git_harness.harnesses.codex import configuration,registration,read_context,storage,probe\nfrom git_harness.harnesses.base import ReadHistoryRequest,WriteHistoryRequest,ProbeRequest\nfrom git_harness.history import ProjectionBoundary\nfrom dataclasses import replace\nfrom types import SimpleNamespace\nimport os,psutil\nfrom git_harness import session\nfrom git_harness.harnesses.base import Capabilities\nfrom git_harness.processes import ProcessIdentity\nfrom git_harness.invocation import installed_invocation\nwith tempfile.TemporaryDirectory(prefix=\"task011-wheel-hook-\") as value:\n    work=Path(value)\n    path=work/\".codex/hooks.json\"\n    path.parent.mkdir()\n    path.write_text(json.dumps({\"user_setting\":42,\"hooks\":{\"SessionStart\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"keep-user-command\"}]}]}}))\n    request=ConfigureRequest(work,work,{},installed_invocation())\n    configuration.hook_edit(request).apply()\n    data=json.loads(path.read_text())\n    assert data[\"user_setting\"]==42\n    assert data[\"hooks\"][\"SessionStart\"][0][\"hooks\"][0][\"command\"]==\"keep-user-command\"\n    assert configuration.hook_edit(request).action==\"unchanged\"\n    command=data[\"hooks\"][\"SessionEnd\"][0][\"hooks\"][0][\"command\"]\n    result=subprocess.run([\"/bin/sh\",\"-c\",command],input=b'{\"hook_event_name\":\"SessionEnd\"}',capture_output=True,cwd=work,env={\"HOME\":str(work),\"PATH\":\"/usr/bin:/bin\"},timeout=15)\n    assert result.returncode==5 and result.stdout==b\"\",result\n    assert b\"history sync refused\" in result.stderr and b\"trigger stop refused\" in result.stderr\n    assert not (work/\".harness\").exists()\n    native=storage.materialize(WriteHistoryRequest(work,{\"CODEX_HOME\":str(work/\"codex-home\")},(),ProjectionBoundary(1,0,None),10)).session\n    read=storage.read(ReadHistoryRequest(replace(native,history_path=None),10),{\"CODEX_HOME\":\"relative-wrong\"})\n    assert read.session.history_context==native.history_context\n    assert read_context.home(read.session)==(work/\"codex-home\").resolve()\n    target=session.Target((work/\"selected.json\").resolve(),work.resolve())\n    owner=session.RuntimeOwner(\"\",ProcessIdentity(os.getpid(),psutil.Process().create_time()),\"installed-context-test\")\n    native=replace(native,owner=owner)\n    data=session.register(target,native,SimpleNamespace(name=\"codex\",capabilities=Capabilities()),2)\n    restored=session.native_session(session.Target(target.path,work/\"wrong-hint\"),data)\n    assert restored.history_context==native.history_context\n    assert restored.launch_directory==work.resolve()\n    assert set(session._proofs(target)[session._digest(data)][\"native_contexts\"][\"codex\"])=={\"target\",\"descriptor\",\"boot\",\"owner\",\"launch_directory\",\"history_context\"}\n    assert not probe.probe(ProbeRequest(native,1)).safe_terminal\n    modules={m.__name__:{\"path\":m.__file__,\"sha256\":hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest()} for m in (configuration,registration,read_context,storage,probe,session)}\nprint(json.dumps({\"modules\":modules,\"cold_End_guard_exit\":result.returncode,\"selective_config_preserved\":True,\"native_invocations\":0}))\n"
+    ],
+    "result": "passed"
+  },
+  "native_client_invocations": 0,
+  "earlier_failures": {
+    "durable-context-first.txt": "7 runtime regressions in initial enrolled proof optional-field/check-report/checkpoint-reference implementation; corrected preserving original tests",
+    "durable-context-third.txt": "one new test used a different activation token instead of resuming the pending candidate; corrected fixture only"
+  },
+  "files": {
+    "durable-context-macos.txt": "2623a1b80aa605d5eb226fd9274b7426958886b9b5e767de8304b2190946bf48",
+    "durable-context-format.txt": "b30e83bb722165b1f49d8a87fb78403ae239964cff3404cb61a97d6bc9cc8646",
+    "durable-context-linux-driver.txt": "06f6abeb8017c5a915fa19a0783d106ea026593143c4e6b11d477c10284f748e",
+    "durable-context-fourth.txt": "a31e3e5073152616104cccc9d23cb54b517c613156685f22af9bb573d722900e",
+    "durable-context-first.txt": "e279f4259cabc5d8041000902814ac32111d6e160df8679f66f1224ba6e1141f",
+    "durable-context-package-check.txt": "abf00f0bffd4161cb31e0e7e3eb6726f29c0919cf76538399208c5e6c514bdff",
+    "durable-context-third.txt": "fbe488543882cb86eb6995c6b1db442046c85cfabecc35579ad37a079694c182",
+    "durable-context-second.txt": "4d551eaff4945b02cd823a87703e365f679c905c5c0d5234aff8df66baedee70",
+    "durable-context-macos.xml": "43538c899b0a0976b6d6afff586f27351637fff1bc79e74f53bef64d5e20774b",
+    "durable-context-focused-final.txt": "a3029e58f7119b763a99559a085cacc05d7ed662e3590f451f52250e94aa4815",
+    "durable-context-lint.txt": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "durable-context-workflows.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "durable-context-build.txt": "d1cd272859c5526fb9087545a93aec3fac50095f955b491a8c6cbace50e10a57",
+    "durable-context-macos-coverage.json": "8b455f624f677288158e6b98c595aecb926c113bedcff6c23bb0cef3988fe244",
+    "durable-context-distribution.txt": "7bec8820b5cff098b87ea4143addc4cf327acdfc948ccecece5a4d66d2bfb894",
+    "durable-context-package-check.py": "1d2a0800bf897389610f49f0b33c3f99c14a105a0dd94557e8de9c2d5263b4e7",
+    "durable-context-package-verification.json": "abf00f0bffd4161cb31e0e7e3eb6726f29c0919cf76538399208c5e6c514bdff"
+  }
+}

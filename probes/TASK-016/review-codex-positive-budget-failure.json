@@ -1,0 +1,19 @@
+{
+  "run": 46831347631,
+  "head": "8570906a0e0f8abd599a22df4b2ed33507b1fb9c",
+  "artifact": 15580471192,
+  "zip_sha256": "33300531d1cd4590cdb8a5be314f274d9f5a995c917014fea985910c88eafa57",
+  "live_head_run_digest_and_saved_report_match": true,
+  "portable": {
+    "tests": 3472,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.24682124158564,
+    "commit": "66a72c8f22ba64669e50933f449a1f4d5b483ff7"
+  },
+  "private_log_sha256": "c8ea544cee2ef338a241d3c005d684d9273d7ca04baa762b08e29ff7d296b296",
+  "expired_storage_budget_message_verified": true,
+  "underlying_io_delay_cause": "unknown",
+  "native_invocations": 0
+}

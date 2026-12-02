@@ -1,0 +1,6 @@
+{
+  "module_sha256": "60a77e203763d8c0f146de6e15a6455f2d2f5c72d1ae30e20bd3691a28b22950",
+  "exact_overlay_script_driver_match": true,
+  "effective_option_invocations": 25,
+  "base_image_source": "23e4660de7cc087dc7f0e5885f0723dd23e74849"
+}

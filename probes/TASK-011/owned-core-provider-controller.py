@@ -1,0 +1,737 @@
+"""Finite installed-wheel Core composition. Execute ONLY in reviewed Docker capsule."""
+
+import errno
+import fcntl
+import json
+import os
+import pty
+import select
+import signal
+import socket
+import struct
+import subprocess
+import sys
+import termios
+import time
+from dataclasses import asdict
+from pathlib import Path
+
+# This fixture is never a host-native entry point.
+assert sys.platform == "linux" and Path("/opt/native/manifest.json").is_file()
+assert Path("/evidence").is_dir()
+
+import psutil
+
+import git_harness
+from git_harness.activation import Budget
+from git_harness.delivery import DeliveryStatus
+from git_harness.harnesses import HARNESSES
+from git_harness.harnesses.base import (
+    Activity,
+    ProbeRequest,
+    ReadHistoryRequest,
+    SendRequest,
+    WriteHistoryRequest,
+)
+from git_harness.harnesses.codex import api, import_config, launch, owned, read_context, runtime
+from git_harness.history import EventKind, HistoryConflict, HistoryStore, Role, SourceIdentity, event_record
+from git_harness.processes import ProcessIdentity, read_workers
+from git_harness.session import (
+    Target,
+    native_session,
+    process_alive,
+    read_registration,
+    registered_owner,
+)
+
+assert Path(git_harness.__file__).is_relative_to("/tmp/task011-installed")
+OUT = Path("/evidence")
+WORK = Path.cwd().resolve()
+HOME = Path(os.environ["CODEX_HOME"]).resolve()
+CLIENT = Path(sys.argv[1]).resolve()
+CLI = [sys.executable, "-I", "-m", "git_harness"]
+ADAPTER = HARNESSES["codex"]
+DEADLINE = time.monotonic() + 95
+import runpy
+
+export_roots = runpy.run_path("/tmp/owned-core-export.py")["export_roots"]
+protocol = runpy.run_path("/tmp/owned-core-full-protocol.py")
+REPLIES = protocol["REPLIES"]
+
+report = {
+    "views": [],
+    "commands": [],
+    "forced_cleanup": [],
+    "known_native": [],
+    "native_turn_limit": 6,
+}
+active = None
+
+
+def remaining(cap=5):
+    left = DEADLINE - time.monotonic()
+    assert left > 0, "95 second controller budget exhausted"
+    return min(cap, left)
+
+
+def identity(pid):
+    return ProcessIdentity(pid, psutil.Process(pid).create_time())
+
+
+def cli(*arguments, environment=None, expected=0):
+    result = subprocess.run(
+        CLI + list(arguments),
+        env=environment or dict(os.environ),
+        cwd=WORK,
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        text=True,
+        timeout=remaining(8),
+    )
+    report["commands"].append(
+        {
+            "argv": list(arguments),
+            "exit": result.returncode,
+            "stdout": result.stdout,
+            "stderr": result.stderr,
+        }
+    )
+    assert result.returncode == expected, report["commands"][-1]
+    return result
+
+
+def provider_state():
+    path = OUT / "provider-state.json"
+    return (
+        json.loads(path.read_text()) if path.exists() else {"main": [], "title": [], "unknown": []}
+    )
+
+
+def request_count():
+    return len(provider_state()["main"])
+
+
+
+def provider_http_count():
+    path = OUT / "provider-http.json"
+    return len(json.loads(path.read_text())) if path.exists() else 0
+
+
+def http_count():
+    return sum(len(provider_state()[kind]) for kind in ("main", "title", "unknown"))
+
+
+class View:
+    def __init__(self, target, name, *, expected_sid=None, environment=None):
+        global active
+        assert active is None
+        self.target, self.name = target, name
+        self.cwd = target.launch_directory
+        self.transcript, self.status, self.proof = bytearray(), None, None
+        self.trust_seen = self.trust_selected = None
+        self.trust_confirmed = False
+        self.state = {"name": name, "target": str(target.path), "expected_sid": expected_sid}
+        report["views"].append(self.state)
+        before = http_count()
+        arguments = CLI + ["run", "--target", str(target.path), "--harness", "codex"]
+        self.pid, self.master = pty.fork()
+        if self.pid == 0:
+            os.execve(sys.executable, arguments, environment or dict(os.environ))
+        self.core = identity(self.pid)
+        active = self
+        fcntl.ioctl(self.master, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
+        self.state["core"] = asdict(self.core)
+        limit = time.monotonic() + remaining(27)
+        while time.monotonic() < limit:
+            self.pump()
+            intent = target.runtime_directory / "launch.json"
+            if intent.exists():
+                try:
+                    proof = json.loads(intent.read_text())
+                    if proof.get("child") is not None:
+                        assert proof["parent"] == asdict(self.core)
+                        helper = ProcessIdentity(**proof["child"])
+                        live = process_alive(helper)
+                        if live is True:
+                            try:
+                                assert psutil.Process(helper.pid).ppid() == self.pid
+                                after = process_alive(helper)
+                                if after is True:
+                                    self.proof = proof
+                                else:
+                                    self.state["helper_liveness_unverified"] = {
+                                        "intent": proof,
+                                        "alive": after,
+                                    }
+                            except psutil.NoSuchProcess:
+                                self.state["helper_disappeared_during_observation"] = proof
+                        else:
+                            self.state["helper_liveness_unverified"] = {
+                                "intent": proof,
+                                "alive": live,
+                            }
+                except (FileNotFoundError, json.JSONDecodeError):
+                    pass
+            if target.path.exists():
+                data = read_registration(target)
+                owner, alive = registered_owner(target, data)
+                helper_current = (
+                    self.proof is not None
+                    and process_alive(ProcessIdentity(**self.proof["child"])) is True
+                )
+                if owner and alive is True and helper_current:
+                    self.data, self.owner = data, owner
+                    self.native = native_session(target, data, owner)
+                    if expected_sid is None or self.native.session_id == expected_sid:
+                        break
+            observed_exit = (
+                os.waitstatus_to_exitcode(self.status) if self.status is not None else None
+            )
+            assert self.status is None, (
+                f"Core exited {observed_exit} before registration; see private exception capture"
+            )
+        else:
+            raise AssertionError("ordinary Core run did not register before startup budget")
+        assert self.proof is not None, "actual Core child handoff was not captured"
+        helper = ProcessIdentity(**self.proof["child"])
+        backend = psutil.Process(self.owner.process.pid)
+        assert backend.ppid() == helper.pid
+        assert Path(backend.exe()) == CLIENT
+        assert backend.cmdline() == [
+            str(CLIENT),
+            "app-server",
+            "--listen",
+            "unix://" + self.native.endpoints["socket"],
+        ]
+        children = psutil.Process(helper.pid).children()
+        tuis = [p for p in children if p.pid != backend.pid and Path(p.exe()) == CLIENT]
+        assert len(tuis) == 1
+        self.tui = identity(tuis[0].pid)
+        argv = [str(CLIENT), "--remote", "unix://" + self.native.endpoints["socket"]]
+        if expected_sid is not None:
+            argv += ["resume", expected_sid]
+        assert tuis[0].cmdline() == argv
+        for process in (self.owner.process, self.tui):
+            if asdict(process) not in report["known_native"]:
+                report["known_native"].append(asdict(process))
+        self.endpoint = owned.endpoint_identity(Path(self.native.endpoints["socket"]))
+        assert read_context.home(self.native) == HOME and self.native.launch_directory == self.cwd
+        assert http_count() == before, "initialization unexpectedly made a provider request"
+        assert (
+            runtime.writer_active(
+                self.native, Budget(remaining()), expected_process=self.owner.process
+            )
+            is True
+        )
+        with runtime.connection(self.native, Budget(remaining())) as peer:
+            root = peer.thread(self.native.session_id, self.cwd)
+            assert peer.loaded() == (self.native.session_id,)
+            assert (
+                root.loaded and root.direct_input and root.parent_id is None and not root.ephemeral
+            )
+            assert root.status == "idle"
+            self.path = root.path
+        assert self.path is not None
+        self.state.update(
+            descriptor=data,
+            original_owner=asdict(self.owner),
+            launch_intent=self.proof,
+            tui=asdict(self.tui),
+            native_argv=backend.cmdline(),
+            tui_argv=argv,
+            loaded_root_before_inference=True,
+            known_native_writer_fd=True,
+        )
+        self.receipt = launch.Receipt(target, self.native.session_id, self.owner)
+        self.timer = None
+        roots = OUT / "selected-root.json"
+        temporary = OUT / "selected-root.pending"
+        temporary.write_text(
+            json.dumps(
+                {"sid": self.native.session_id, "target": str(target.path), "cwd": str(self.cwd)}
+            )
+        )
+        temporary.replace(roots)
+
+    def pump(self):
+        # Inventory only children of the exact captured Core helper, never all PIDs.
+        if self.proof is not None:
+            helper = ProcessIdentity(**self.proof["child"])
+            if process_alive(helper) is True:
+                try:
+                    children = psutil.Process(helper.pid).children()
+                except psutil.NoSuchProcess:
+                    children = []
+                    self.state["helper_disappeared_in_inventory"] = asdict(helper)
+                for child in children:
+                    try:
+                        if Path(child.exe()) == CLIENT:
+                            row = asdict(identity(child.pid))
+                            if row not in report["known_native"]:
+                                report["known_native"].append(row)
+                    except psutil.NoSuchProcess:
+                        pass
+        now = time.monotonic()
+        if (
+            self.trust_seen is not None
+            and self.trust_selected is None
+            and now - self.trust_seen > 0.2
+        ):
+            os.write(self.master, b"2")
+            self.trust_selected = now
+        if (
+            self.trust_selected is not None
+            and not self.trust_confirmed
+            and now - self.trust_selected > 0.2
+        ):
+            os.write(self.master, b"\r")
+            self.trust_confirmed = True
+            self.state["normal_native_fixture_trust"] = True
+        if select.select([self.master], [], [], 0.02)[0]:
+            try:
+                chunk = os.read(self.master, 65536)
+            except OSError as error:
+                if error.errno != errno.EIO:
+                    raise
+                chunk = b""
+            self.transcript.extend(chunk)
+            if b"\x1b[6n" in chunk:
+                os.write(self.master, b"\x1b[1;1R")
+            if b"Trust all and continue" in self.transcript and self.trust_seen is None:
+                self.trust_seen = now
+        if self.status is None:
+            waited, value = os.waitpid(self.pid, os.WNOHANG)
+            if waited:
+                self.status = value
+
+    def wait(self, predicate, seconds=6):
+        limit = time.monotonic() + remaining(seconds)
+        while time.monotonic() < limit:
+            self.pump()
+            if predicate():
+                return
+            assert self.status is None, "Core run exited while active"
+        raise AssertionError("bounded native observation did not become true")
+
+    def probe(self):
+        return ADAPTER.probe(ProbeRequest(self.native, remaining(2)))
+
+    def message(self, marker):
+        result = cli("message", "--target", str(self.target.path), marker)
+        assert "accepted" in result.stdout and "native" in result.stdout
+
+    def timer_start(self):
+        cli(
+            "timer",
+            "--target",
+            str(self.target.path),
+            "--every",
+            "1h",
+            "--background",
+            "--name",
+            self.name,
+        )
+        rows = [
+            r
+            for r in read_workers(self.target, "timers")
+            if r["agent_id"] == self.owner.agent_id and r["status"] == "running"
+        ]
+        assert len(rows) == 1
+        self.timer = ProcessIdentity(rows[0]["pid"], rows[0]["created_at"])
+        self.state["timer"] = rows[0]
+        report.setdefault("known_workers", []).append(asdict(self.timer))
+
+    def finish(self, expected=0):
+        global active
+        os.write(self.master, b"/quit")
+        self.pump()
+        time.sleep(0.2)
+        os.write(self.master, b"\r")
+        limit = time.monotonic() + remaining(12)
+        while self.status is None and time.monotonic() < limit:
+            self.pump()
+        self.state["exit"] = (
+            os.waitstatus_to_exitcode(self.status) if self.status is not None else None
+        )
+        assert self.state["exit"] == expected, self.state
+        assert process_alive(self.owner.process) is False and process_alive(self.tui) is False
+        assert self.timer is None or process_alive(self.timer) is False
+        assert not Path(self.native.endpoints["socket"]).is_symlink()
+        assert not self.endpoint.physical.exists()
+        assert not Path(self.native.endpoints["socket"]).parent.exists()
+        self.state["normal_exit_and_original_worker_stopped"] = True
+        (OUT / (self.name + "-terminal.bin")).write_bytes(self.transcript)
+        os.close(self.master)
+        active = None
+
+
+
+def write_import(request):
+    """Observe the real history-config child without replacing its result/guards."""
+    original = import_config.subprocess.Popen
+    created = []
+    before = provider_http_count()
+
+    def observe(argv, **kwargs):
+        child = original(argv, **kwargs)
+        row = {"pid": child.pid, "argv": list(argv), "cwd": str(kwargs["cwd"])}
+        try:
+            captured = identity(child.pid)
+            row["created_at"] = captured.created_at
+            report["known_native"].append(asdict(captured))
+        except psutil.Error as error:
+            row["identity_unverified"] = type(error).__name__
+        created.append((child, row))
+        return child
+
+    import_config.subprocess.Popen = observe
+    try:
+        result = ADAPTER.write_history(request)
+    finally:
+        import_config.subprocess.Popen = original
+        for child, row in created:
+            row["exit"] = child.poll()
+            row["known_gone"] = (
+                "created_at" in row
+                and process_alive(ProcessIdentity(row["pid"], row["created_at"])) is False
+            )
+        report["native_import_config_children"] = [row for _, row in created]
+    assert len(created) == 1
+    row = created[0][1]
+    assert row["argv"][:3] == [str(CLIENT), "app-server", "--listen"]
+    assert len(row["argv"]) == 4 and row["argv"][3].startswith("unix:///tmp/gh-codex-import-")
+    assert row["exit"] == 0 and row["known_gone"]
+    assert provider_http_count() == before
+    report["native_import_config_no_provider_HTTP"] = True
+    return result
+
+
+def read_with_caller(native, environment):
+    previous = dict(os.environ)
+    try:
+        os.environ.clear()
+        os.environ.update(environment)
+        return ADAPTER.read_history(ReadHistoryRequest(native, remaining()))
+    finally:
+        os.environ.clear()
+        os.environ.update(previous)
+
+
+def completed(view, markers):
+    result = ADAPTER.read_history(ReadHistoryRequest(view.native, remaining(2)))
+    events = result.events
+    counts = {}
+    for marker in markers:
+        user = [
+            e
+            for e in events
+            if e.kind == EventKind.MESSAGE and e.role == Role.USER and e.content.text == marker
+        ]
+        replies = [
+            e
+            for e in events
+            if e.kind == EventKind.MESSAGE
+            and e.role == Role.ASSISTANT
+            and e.content.text == REPLIES[marker]
+        ]
+        assert all(e.provenance.session_id == view.native.session_id for e in user + replies)
+        counts[marker] = {"users": len(user), "replies": len(replies)}
+    probe = view.probe()
+    with runtime.connection(view.native, Budget(remaining(2))) as peer:
+        root = peer.thread(view.native.session_id, view.cwd)
+        pending = peer._request("thread/queue/list", {"threadId": view.native.session_id})
+    report.setdefault("completion_samples", []).append(
+        {
+            "view": view.name,
+            "counts": counts,
+            "probe": asdict(probe),
+            "root": asdict(root),
+            "pending": pending,
+        }
+    )
+    if (
+        all(c == {"users": 1, "replies": 1} for c in counts.values())
+        and probe.status == Activity.IDLE
+        and root.status == "idle"
+        and pending["data"] == []
+        and pending["nextCursor"] is None
+    ):
+        (OUT / (view.name + "-selected-events.json")).write_text(
+            json.dumps([event_record(e) for e in events], indent=2) + "\n"
+        )
+        return True
+    return False
+
+
+def uncertain_once(view):
+    """Drop only actual queue response; separate real peer proves pending item once."""
+    original = api.Client
+    attempts = []
+
+    class LostResponse(original):
+        def _send(self, value, opcode=1):
+            super()._send(value, opcode)
+            if value.get("method") != "thread/queue/add":
+                return
+            attempts.append(value)
+            self.socket.shutdown(socket.SHUT_RD)
+            limit = time.monotonic() + remaining(2)
+            while time.monotonic() < limit:
+                with original(
+                    Path(view.native.endpoints["socket"]), view.owner.process, HOME, remaining(1)
+                ) as observer:
+                    rows = observer._request(
+                        "thread/queue/list", {"threadId": view.native.session_id}
+                    )
+                matches = [
+                    row
+                    for row in rows["data"]
+                    if row.get("clientUserMessageId") == value["params"]["clientUserMessageId"]
+                ]
+                if matches:
+                    assert len(matches) == 1 and matches[0]["input"] == value["params"]["input"]
+                    report["lost_response_native_pending"] = matches[0]
+                    queued = [
+                        row
+                        for row in rows["data"]
+                        if row.get("input")
+                        == [{"type": "text", "text": "TASK011_CORE_QUEUED", "text_elements": []}]
+                    ]
+                    assert len(queued) == 1 and rows["nextCursor"] is None
+                    report["both_pending_during_busy"] = rows
+                    return
+                view.pump()
+            raise AssertionError("native queue admission not independently observed")
+
+    api.Client = LostResponse
+    try:
+        result = ADAPTER.send(
+            SendRequest(view.native, "TASK011_CORE_UNCERTAIN", remaining(4), view.owner)
+        )
+    finally:
+        api.Client = original
+    assert (
+        len(attempts) == 1
+        and result.status == DeliveryStatus.UNCERTAIN
+        and result.transport == "native"
+    )
+    assert "lost_response_native_pending" in report
+    report["uncertainty"] = {
+        "queue_attempts": 1,
+        "status": str(result.status),
+        "transport": result.transport,
+        "fault": "fixture read-half shutdown after actual queue frame, separate real peer pending receipt",
+    }
+
+
+try:
+    target_a = Target(WORK / "core-a.json", WORK)
+    failed_cwd = WORK / "failed-sync"
+    failed_cwd.mkdir(mode=0o700)
+    target_b = Target(failed_cwd / "core-b.json", failed_cwd)
+    target_c = Target(WORK / "core-c.json", WORK)
+    assert not any(t.path.exists() for t in (target_a, target_b, target_c))
+    a = View(target_a, "new-a")
+    a.timer_start()
+    cli("check", "--target", str(target_a.path), "--json")
+    a.message("TASK011_CORE_IDLE")
+    a.wait(lambda: completed(a, ["TASK011_CORE_IDLE"]))
+    a.message("TASK011_CORE_BUSY")
+
+    def busy_observed():
+        path = OUT / "busy-provider-entered.json"
+        if not path.exists():
+            return False
+        held = json.loads(path.read_text())
+        assert held["sid"] == a.native.session_id and held["marker"] == "TASK011_CORE_BUSY"
+        probe = a.probe()
+        report.setdefault("busy_samples", []).append(asdict(probe))
+        return probe.status == Activity.BUSY
+
+    a.wait(busy_observed)
+    a.message("TASK011_CORE_QUEUED")
+    uncertain_once(a)
+    assert request_count() == 2
+    (OUT / "release-busy-provider").touch()
+    a.wait(
+        lambda: completed(
+            a,
+            [
+                "TASK011_CORE_IDLE",
+                "TASK011_CORE_BUSY",
+                "TASK011_CORE_QUEUED",
+                "TASK011_CORE_UNCERTAIN",
+            ],
+        ),
+        10,
+    )
+    cli("sync", "--target", str(target_a.path), "--json")
+    a.finish()
+    prefix_a = a.path.read_bytes()
+    before_a = read_registration(target_a)
+    cold_a = native_session(target_a, before_a)
+    assert ADAPTER.probe(ProbeRequest(cold_a, remaining())).available is False
+    wrong = dict(os.environ)
+    for key in ("HOME", "CODEX_HOME"):
+        path = WORK / ("unrelated-" + key.lower())
+        path.mkdir(mode=0o700)
+        wrong[key] = str(path)
+    cold_read = read_with_caller(cold_a, wrong)
+    assert cold_read.events and read_context.home(cold_read.session) == HOME
+    report["cold_context_ignores_caller_home"] = True
+
+    b = View(target_b, "new-b-failed-sync")
+    assert b.native.session_id != a.native.session_id
+    b.timer_start()
+    store_b = HistoryStore(target_b)
+    assert store_b.index_path != HistoryStore(target_a).index_path
+    shared_index_before = HistoryStore(target_a).index_path.read_bytes()
+    with store_b.writer(create=True):
+        pass
+    store_b.index_path.write_text("{fixture final-sync failure")
+    b.finish(expected=5)
+    assert read_registration(target_a) == before_a
+    assert HistoryStore(target_a).index_path.read_bytes() == shared_index_before
+    report["failed_sync_index_isolated_from_A"] = True
+    cold_b = native_session(target_b, read_registration(target_b))
+    assert read_context.home(cold_b) == HOME and cold_b.launch_directory == failed_cwd
+    assert cold_b.history_context == b.native.history_context
+    assert cold_b.history_path is None
+    try:
+        read_with_caller(cold_b, wrong)
+    except HistoryConflict as error:
+        assert str(error) == "Codex history has no verified path or exact-session index entry"
+        report["zero_turn_B_cold_history_absent_context_retained"] = True
+    else:
+        raise AssertionError("zero-turn B unexpectedly has persisted native history")
+
+    resumed = View(target_a, "resume-a", expected_sid=a.native.session_id, environment=wrong)
+    assert resumed.owner.agent_id != a.owner.agent_id and resumed.owner.process != a.owner.process
+    resumed.timer_start()
+    canonical_before_stale = HistoryStore(target_a).snapshot()
+    assert launch.finalize(a.receipt, HARNESSES, dict(os.environ)) is False
+    assert process_alive(resumed.timer) is True and read_registration(target_a) == resumed.data
+    assert HistoryStore(target_a).snapshot() == canonical_before_stale
+    report["late_original_receipt_refused_without_stopping_successor"] = True
+    resumed.message("TASK011_CORE_RESUME")
+    resumed.wait(lambda: completed(resumed, ["TASK011_CORE_RESUME"]))
+    resumed.finish()
+    assert a.path.read_bytes().startswith(prefix_a)
+
+    cold_a = native_session(target_a, read_registration(target_a))
+    source = read_with_caller(cold_a, wrong)
+    store_c = HistoryStore(target_c)
+    assert store_c.index_path == HistoryStore(target_a).index_path
+    full_A_after_resume = a.path.read_bytes()
+    with store_c.writer() as writer:
+        snapshot = writer.snapshot
+        assert snapshot.events and snapshot.source == SourceIdentity(
+            "codex", source.session.session_id
+        )
+        intent = writer.begin_import("codex")
+        imported = write_import(
+            WriteHistoryRequest(
+                WORK, dict(os.environ), snapshot.events, snapshot.boundary, remaining()
+            )
+        )
+        assert imported.verified and imported.session.session_id != source.session.session_id
+        imported_read = read_with_caller(imported.session, wrong)
+        destination = SourceIdentity("codex", imported.session.session_id)
+        writer.record_import_result(
+            intent["id"],
+            destination,
+            verified=True,
+            losses=imported.losses,
+            history_context=imported.session.history_context,
+        )
+        writer.complete_import(
+            intent["id"],
+            destination,
+            imported_read.cursor,
+            imported.projection,
+            verified=True,
+            losses=imported.losses,
+            native_losses=imported_read.losses,
+            history_context=imported.session.history_context,
+        )
+    report["import_setup"] = {
+        "method": "public adapter read then write/read plus existing shared canonical HistoryWriter import; fixture setup",
+        "source_sid": source.session.session_id,
+        "fresh_sid": imported.session.session_id,
+    }
+    imported_path = imported_read.session.history_path
+    assert imported_path is not None
+    imported_prefix = imported_path.read_bytes()
+    c = View(target_c, "imported-c", expected_sid=imported.session.session_id)
+    c.timer_start()
+    c.message("TASK011_CORE_IMPORTED")
+    c.wait(lambda: completed(c, ["TASK011_CORE_IMPORTED"]))
+    c.finish()
+    assert imported_path.read_bytes().startswith(imported_prefix)
+    assert a.path.read_bytes() == full_A_after_resume
+    assert read_registration(target_a) == resumed.data
+    report["A_C_same_native_cwd_intentionally_shared_canonical_distinct_descriptors"] = True
+    assert len(report["views"]) == 4 and request_count() == 6
+    assert all(process_alive(ProcessIdentity(**row)) is False for row in report["known_native"])
+    report["result"] = "passed"
+except Exception as error:
+    import traceback
+
+    report.update(result="failed", error=repr(error), traceback=traceback.format_exc())
+finally:
+    (OUT / "release-busy-provider").touch()
+    try:
+        report["before_cleanup_export"] = export_roots(
+            {"core": WORK, "native": HOME}, OUT / "before-cleanup"
+        )
+        assert report["before_cleanup_export"]["complete_regular_files"]
+    except Exception as error:
+        report["before_cleanup_export_error"] = repr(error)
+    if active is not None:
+        (OUT / (active.name + "-terminal.bin")).write_bytes(active.transcript)
+    candidates = report["known_native"] + report.get("known_workers", [])
+    if active is not None:
+        candidates.append(asdict(active.core))
+        if active.proof:
+            candidates.append(active.proof["child"])
+    for row in candidates:
+        ident = ProcessIdentity(**row)
+        if process_alive(ident) is True:
+            descriptor = os.pidfd_open(ident.pid)
+            try:
+                assert process_alive(ident) is True
+                signal.pidfd_send_signal(descriptor, signal.SIGTERM)
+                if not select.select([descriptor], [], [], 1)[0]:
+                    signal.pidfd_send_signal(descriptor, signal.SIGKILL)
+                    assert select.select([descriptor], [], [], 1)[0]
+                report["forced_cleanup"].append(row)
+            finally:
+                os.close(descriptor)
+    report["remaining_known_native"] = [
+        row for row in report["known_native"] if process_alive(ProcessIdentity(**row)) is True
+    ]
+    try:
+        report["after_cleanup_export"] = export_roots(
+            {"core": WORK, "native": HOME}, OUT / "after-cleanup"
+        )
+        assert report["after_cleanup_export"]["complete_regular_files"]
+    except Exception as error:
+        report["after_cleanup_export_error"] = repr(error)
+    exception_path = OUT / "startup-exceptions/exceptions.jsonl"
+    report["private_exceptions"] = (
+        [json.loads(line) for line in exception_path.read_text().splitlines()]
+        if exception_path.exists()
+        else []
+    )
+    (OUT / "owned-core-observed-controller.json").write_text(
+        json.dumps(report, indent=2, default=str) + "\n"
+    )
+print(json.dumps(report, indent=2, default=str))
+raise SystemExit(
+    0
+    if report["result"] == "passed"
+    and not report["forced_cleanup"]
+    and "before_cleanup_export_error" not in report
+    and "after_cleanup_export_error" not in report
+    else 1
+)

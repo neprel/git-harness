@@ -1,0 +1,11 @@
+{
+  "product_revision": "a07b4e109293552b6cb6ccfa63842d2ae56b3f75",
+  "evidence_revision": "bb9ee93",
+  "verified_source_files": 15,
+  "uv_lock_verified": true,
+  "independent_macos_tests": 1378,
+  "independent_actual_branch_coverage": 85.63038371182459,
+  "linux_executor_revision_image_inspected": true,
+  "independent_linux_run": false,
+  "native_client_invocations": 0
+}

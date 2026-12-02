@@ -1,0 +1,13 @@
+{
+  "tests": 1,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "targeted failed-node diagnostic only",
+  "client": "antigravity",
+  "exit": 1,
+  "selected_nodes": [
+    "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers"
+  ],
+  "failure_facts": []
+}

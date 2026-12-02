@@ -1,0 +1,51 @@
+{
+  "revision": "fefb719088dc0157b16f071065daa30434a0b980",
+  "current_main_via_git_ls_remote": "fefb719088dc0157b16f071065daa30434a0b980",
+  "current_equals_existing_pin": true,
+  "files": [
+    {
+      "path": "src/session_migrate/conversion.py",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/src/session_migrate/conversion.py",
+      "sha256": "e580060e215fec7cae2d8684474fc4b1eedabb2d0955d8c5efd7dfdaf3885325",
+      "bytes": 87559
+    },
+    {
+      "path": "src/session_migrate/discovery.py",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/src/session_migrate/discovery.py",
+      "sha256": "e9154aa5831e13893487994fafb18d6c994c699c87bb0fc3585e5c9296b6b4a1",
+      "bytes": 10135
+    },
+    {
+      "path": "src/session_migrate/catalog.py",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/src/session_migrate/catalog.py",
+      "sha256": "265b806fd6573f660050349903927f2ef98ab564549fe6dc64d3281fafd7bc5b",
+      "bytes": 136674
+    },
+    {
+      "path": "docs/opencode-v2.md",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/docs/opencode-v2.md",
+      "sha256": "0ee9914d88011299fe15930e526ba37e211998874b700ddfbe486a5fd97eec0c",
+      "bytes": 5624
+    },
+    {
+      "path": "docs/architecture.md",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/docs/architecture.md",
+      "sha256": "b68381f59a0431c4e370aac7874f2c7d7ce2b426164700e3c6cf0f9a30d3d9ae",
+      "bytes": 13507
+    },
+    {
+      "path": "tests/test_opencode_v2_native.py",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/tests/test_opencode_v2_native.py",
+      "sha256": "2d3121938b0ee70b8cd677bc07ce7d9d5b69f63e6d0c3f08dd5c0e4e301cdb12",
+      "bytes": 4586
+    },
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/LICENSE",
+      "sha256": "f44a6129dfbf3f2bf68e333d33489361a2113ebe2804e5852eb39adcf58bd35b",
+      "bytes": 1063
+    }
+  ],
+  "native_invocations": 0,
+  "github_api": "rate limited; used read-only git ls-remote and exact raw files"
+}

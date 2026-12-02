@@ -1,0 +1,42 @@
+[
+  {
+    "name": "ruff",
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "format",
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "format",
+      "--check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "workflows",
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/lint_workflows.py"
+    ],
+    "exit": 0
+  }
+]

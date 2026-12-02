@@ -1,0 +1,84 @@
+{
+  "input_commit": "8fc504f",
+  "provider_observations": [
+    {
+      "sequence": 1,
+      "sha256": "5565d3a65ef5394db904b530a7ff9b85fe47319524c5b19d9bd55769dcc746e6",
+      "markers": {
+        "TASK011_CORE_IDLE": true,
+        "TASK011_CORE_BUSY": false,
+        "TASK011_CORE_QUEUED": false,
+        "TASK011_CORE_UNCERTAIN": false,
+        "TASK011_CORE_RESUME": false,
+        "TASK011_CORE_IMPORTED": false,
+        "TASK011_CORE_REPLY_1": false,
+        "TASK011_CORE_REPLY_2": false,
+        "TASK011_CORE_REPLY_3": false,
+        "TASK011_CORE_REPLY_4": false,
+        "TASK011_CORE_REPLY_5": false,
+        "TASK011_CORE_REPLY_6": false
+      }
+    },
+    {
+      "sequence": 2,
+      "sha256": "8f99b118776c5926520bf3c90b7ab45a1939394235e3bba94253490caa6e6e2e",
+      "markers": {
+        "TASK011_CORE_IDLE": true,
+        "TASK011_CORE_BUSY": false,
+        "TASK011_CORE_QUEUED": false,
+        "TASK011_CORE_UNCERTAIN": false,
+        "TASK011_CORE_RESUME": false,
+        "TASK011_CORE_IMPORTED": false,
+        "TASK011_CORE_REPLY_1": false,
+        "TASK011_CORE_REPLY_2": false,
+        "TASK011_CORE_REPLY_3": false,
+        "TASK011_CORE_REPLY_4": false,
+        "TASK011_CORE_REPLY_5": false,
+        "TASK011_CORE_REPLY_6": false
+      }
+    },
+    {
+      "sequence": 3,
+      "sha256": "ac5668ad66187e78ae7a1cc2cb07ffabbc4af6b5ea234c041edb6ca151a7bf3a",
+      "markers": {
+        "TASK011_CORE_IDLE": true,
+        "TASK011_CORE_BUSY": true,
+        "TASK011_CORE_QUEUED": false,
+        "TASK011_CORE_UNCERTAIN": false,
+        "TASK011_CORE_RESUME": false,
+        "TASK011_CORE_IMPORTED": false,
+        "TASK011_CORE_REPLY_1": true,
+        "TASK011_CORE_REPLY_2": false,
+        "TASK011_CORE_REPLY_3": false,
+        "TASK011_CORE_REPLY_4": false,
+        "TASK011_CORE_REPLY_5": false,
+        "TASK011_CORE_REPLY_6": false
+      }
+    }
+  ],
+  "pty_sha256": "c3e05318bb07acfb3221a398509e3f3c4a82ff567a6350ca5ec67cbcc2874ebd",
+  "pty_marker_offsets": {
+    "TASK011_CORE_IDLE": [
+      1879
+    ],
+    "TASK011_CORE_BUSY": [
+      2164
+    ],
+    "TASK011_CORE_REPLY_1": [
+      1909
+    ],
+    "TASK011_CORE_REPLY_2": [],
+    "TASK011_CORE_REPLY_3": [
+      2194
+    ]
+  },
+  "busy_hold_selection": "request sequence==2, independent of request contents",
+  "classifier_used": "substring over json.dumps(entire request), no last-user extraction",
+  "trace_payload_capture": "strace -s0, network destinations only; no HTTP body can be recovered",
+  "raw_provider_bodies": "existed only in OfflineProvider.requests container memory; not exported; removed container",
+  "request2_purpose": "unknown; raw input/roles/instructions/stream/metadata omitted",
+  "request3_purpose": "contains BUSY and reply1; paired CLI BUSY admission and displayed reply3 support intended BUSY turn, but exact last-user input still unverified",
+  "fixture_diagnosis": "request sequence is not semantic turn identity; whole-context substring is not current-user identity",
+  "product_busy_verdict": "unverified; sampled probe results not exported, so unavailable/unknown vs transient busy cannot be reconstructed",
+  "native_invocations_during_diagnosis": 0
+}

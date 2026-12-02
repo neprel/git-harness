@@ -1,0 +1,1 @@
+{"result": "passed", "native_invocations": 0, "candidate": {"pid": 7, "fd": 3, "tid": 8}, "lock_record": "lock:\t1: FLOCK  ADVISORY  WRITE 7 00:56:2473534 0 EOF", "same_device_inode": true, "unlocked_record_absent": true, "only_known_child_fdinfo_read": true}

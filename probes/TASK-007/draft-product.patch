@@ -1,0 +1,516 @@
+diff --git a/works/src/git_harness/commands/timer.py b/works/src/git_harness/commands/timer.py
+index 70dce16..759c067 100644
+--- a/works/src/git_harness/commands/timer.py
++++ b/works/src/git_harness/commands/timer.py
+@@ -1,9 +1,21 @@
+ """Send scheduled notifications to a target."""
+ 
++import sys
+ from argparse import ArgumentParser, Namespace
++from pathlib import Path
+ 
+ from ..defaults import DEFAULTS
+-from ..errors import not_implemented
++from ..errors import ExitCode, GitHarnessError
++from ..harnesses import HARNESSES
++from ..processes import (
++    WorkerSession,
++    WorkerSpec,
++    public_invocation,
++    run_foreground,
++    start_background,
++)
++from ..session import invalid, read_registration, registered_owner, resolve_target
++from ..timers import TimerRuntime, settings_from_args
+ from ..options import add_worker_options
+ from ..validation import cron_expression, duration, timezone
+ 
+@@ -35,4 +47,44 @@ class TimerCommand:
+         add_worker_options(parser)
+ 
+     def execute(self, args: Namespace) -> int:
+-        return not_implemented(self.name)
++        if args.worker_bootstrap is not None and args.background:
++            raise invalid("a worker bootstrap cannot start another background worker")
++        settings = settings_from_args(args)
++        log_file = (args.launch_directory / args.log_file).absolute() if args.log_file else None
++        target = resolve_target(args.target, args.launch_directory, args.environment)
++        owner, alive = registered_owner(target, read_registration(target))
++        if owner is None or alive is not True:
++            raise GitHarnessError(
++                "owner_changed", "timer runtime ownership is unverified", ExitCode.CONFLICT
++            )
++        invocation = tuple(sys.orig_argv)
++        spec = WorkerSpec(
++            target,
++            "timers",
++            owner,
++            settings.configuration(),
++            public_invocation(invocation),
++            args.name,
++        )
++        if args.background:
++            child = tuple(value for value in invocation[1:] if value not in {"-b", "--background"})
++            report = start_background(
++                spec, child, args.timeout, log_file=log_file, cwd=args.launch_directory
++            )
++            if not args.quiet:
++                print(
++                    f"timers: {report['id']} {report['record'].get('name', '')} PID {report['record']['pid']}"
++                )
++            return ExitCode.SUCCESS
++        session = WorkerSession(spec, HARNESSES, args.timeout, args.unavailable_timeout)
++        runtime = TimerRuntime(settings, session, verbose=args.verbose, quiet=args.quiet)
++        run_foreground(
++            spec,
++            runtime.initialize,
++            runtime.run,
++            timeout=args.timeout,
++            bootstrap=Path(args.worker_bootstrap) if args.worker_bootstrap else None,
++            quiet=args.quiet,
++            log_file=log_file if args.worker_bootstrap is None else None,
++        )
++        return ExitCode.SUCCESS
+diff --git a/works/src/git_harness/processes.py b/works/src/git_harness/processes.py
+index 019f7fa..25cd813 100644
+--- a/works/src/git_harness/processes.py
++++ b/works/src/git_harness/processes.py
+@@ -31,6 +31,7 @@ import psutil
+ from .errors import ExitCode, GitHarnessError
+ 
+ if TYPE_CHECKING:
++    from .harnesses.base import Harness, ProbeResult
+     from .session import RuntimeOwner, Target
+ 
+ 
+@@ -154,6 +155,109 @@ def worker_is_current(spec: WorkerSpec) -> bool:
+         return False
+ 
+ 
++class WorkerSession:
++    """Bounded availability and delivery policy shared by trigger event loops."""
++
++    def __init__(
++        self,
++        spec: WorkerSpec,
++        adapters: Mapping[str, Harness],
++        timeout: float,
++        unavailable_timeout: float | None,
++        *,
++        clock: Callable[[], float] = time.monotonic,
++    ):
++        self.spec, self.adapters = spec, adapters
++        self.timeout, self.unavailable_timeout = timeout, unavailable_timeout
++        self.clock = clock
++        self.offline_since = None
++
++    def _current(self) -> None:
++        if not worker_is_current(self.spec):
++            raise GitHarnessError(
++                "owner_changed",
++                "trigger registration was removed or its owner changed",
++                ExitCode.CONFLICT,
++            )
++
++    def observe(self, available: bool | None) -> None:
++        now = self.clock()
++        if available is False:
++            if self.offline_since is None:
++                self.offline_since = now
++            if (
++                self.unavailable_timeout is not None
++                and now - self.offline_since >= self.unavailable_timeout
++            ):
++                raise GitHarnessError(
++                    "session_unavailable",
++                    "trigger session remained confirmed unavailable",
++                    ExitCode.UNAVAILABLE,
++                )
++        else:
++            # Unknown breaks continuous confirmed unavailability; it is not offline.
++            self.offline_since = None
++
++    def check(self) -> ProbeResult:
++        from .harnesses.base import Activity, ProbeRequest, ProbeResult, Unsupported
++        from .session import native_session, read_registration, registered_owner
++
++        self._current()
++        try:
++            data = read_registration(self.spec.target)
++            owner, alive = registered_owner(self.spec.target, data)
++        except (OSError, GitHarnessError) as error:
++            raise GitHarnessError(
++                "owner_changed", "trigger registration became unverified", ExitCode.CONFLICT
++            ) from error
++        if owner != self.spec.owner or alive is not True:
++            self._current()
++            raise GitHarnessError("owner_changed", "trigger owner is unverified", ExitCode.CONFLICT)
++        adapter = self.adapters.get(data["harness"])
++        if adapter is None:
++            raise GitHarnessError(
++                "unsupported", "trigger harness is unsupported", ExitCode.UNSUPPORTED
++            )
++        try:
++            state = adapter.probe(
++                ProbeRequest(native_session(self.spec.target, data, owner), self.timeout)
++            )
++        except (OSError, subprocess.SubprocessError):
++            state = ProbeResult(None, Activity.UNKNOWN, "availability check failed")
++        self._current()
++        if isinstance(state, Unsupported):
++            raise GitHarnessError(
++                "unsupported", "trigger availability probe is unsupported", ExitCode.UNSUPPORTED
++            )
++        self.observe(state.available)
++        return state
++
++    def send(self, message: str):
++        from .delivery import DeliveryResult, DeliveryStatus, deliver
++        from .harnesses.base import Activity
++
++        state = self.check()
++        if state.available is not True or (state.status != Activity.IDLE and not state.safe_queue):
++            return DeliveryResult(DeliveryStatus.DEFERRED, "session cannot safely accept input")
++        result = deliver(
++            self.spec.target, message, self.adapters, self.timeout, expected_owner=self.spec.owner
++        )
++        self._current()
++        if result.status == DeliveryStatus.UNCERTAIN:
++            raise GitHarnessError(
++                "delivery_uncertain",
++                "trigger delivery is uncertain; no automatic retry",
++                ExitCode.UNCERTAIN,
++            )
++        if result.status == DeliveryStatus.UNSUPPORTED:
++            raise GitHarnessError(
++                "unsupported", "trigger delivery is unsupported", ExitCode.UNSUPPORTED
++            )
++        if result.status == DeliveryStatus.UNAVAILABLE:
++            self.observe(False)
++        return result
++
++
+ def read_workers(target: Target, kind: str) -> list[dict]:
+     """Inspect without creating files, locks or directories."""
+     reports = []
+@@ -559,6 +663,7 @@ def start_background(
+     timeout: float,
+     *,
+     log_file: Path | None = None,
++    cwd: Path | None = None,
+ ) -> dict:
+     """Launch supplied Python worker arguments, never a saved PID command.
+ 
+@@ -585,7 +690,7 @@ def start_background(
+                 stdin=subprocess.DEVNULL,
+                 stdout=output,
+                 stderr=output,
+-                cwd=spec.target.launch_directory,
++                cwd=cwd or spec.target.launch_directory,
+                 start_new_session=True,
+             )
+             try:
+@@ -613,9 +718,12 @@ def start_background(
+                         if report.get("duplicate"):
+                             process.wait(timeout=1)
+                         return report
+-                    if process.poll() is not None:
++                    status = process.poll()
++                    if status is not None:
+                         raise GitHarnessError(
+-                            "worker_start_failed", "worker exited before initialization"
++                            "worker_start_failed",
++                            "worker exited before initialization",
++                            ExitCode(status) if status in range(1, 7) else ExitCode.FAILURE,
+                         )
+                     time.sleep(min(0.01, max(0, deadline - time.monotonic())))
+                 raise GitHarnessError(
+@@ -656,6 +764,8 @@ def run_foreground(
+     *,
+     timeout: float = 15,
+     log_file: Path | None = None,
++    bootstrap: Path | None = None,
++    quiet: bool = False,
+ ) -> WorkerRecord:
+     """Run one initialized worker; Ctrl+C and caller exceptions release its lease.
+ 
+@@ -669,13 +779,27 @@ def run_foreground(
+             log = stack.enter_context(os.fdopen(descriptor, "a", encoding="utf-8"))
+             stack.enter_context(redirect_stdout(_Tee(sys.stdout, log)))
+             stack.enter_context(redirect_stderr(_Tee(sys.stderr, log)))
+-        with worker(spec, initialize, timeout) as (record, duplicate):
+-            print(
+-                f"{spec.kind}: {record.identifier} {record.name or ''} PID {record.pid} "
+-                f"{'already running' if duplicate else 'started'}",
+-                flush=True,
+-            )
+-            if not duplicate:
+-                with suppress(KeyboardInterrupt):
+-                    run(record)
+-            return record
++        try:
++            with worker(spec, initialize, timeout, bootstrap) as (record, duplicate):
++                if not quiet:
++                    print(
++                        f"{spec.kind}: {record.identifier} {record.name or ''} PID {record.pid} "
++                        f"{'already running' if duplicate else 'started'}",
++                        flush=True,
++                    )
++                if not duplicate:
++                    with suppress(KeyboardInterrupt):
++                        run(record)
++                return record
++        except (GitHarnessError, OSError) as error:
++            # The CLI prints after this redirection context has closed. Retain one
++            # matching error in the explicit log, without duplicating terminal output.
++            if log_file is not None:
++                text = (
++                    f"{error.code}: {error}"
++                    if isinstance(error, GitHarnessError)
++                    else "operation_failed: operating system operation failed"
++                )
++                log.write(text + "\n")
++                log.flush()
++            raise
+diff --git a/works/src/git_harness/validation.py b/works/src/git_harness/validation.py
+index d5a5960..ee4a5c7 100644
+--- a/works/src/git_harness/validation.py
++++ b/works/src/git_harness/validation.py
+@@ -66,7 +66,11 @@ def event_types(value: str) -> tuple[str, ...]:
+ 
+ 
+ def cron_expression(value: str) -> str:
+-    if len(value.split()) != 5 or not croniter.is_valid(value):
++    if (
++        len(value.split()) != 5
++        or any(re.search(r"(^|[^A-Za-z])R(?=[^A-Za-z]|$)", field, re.I) for field in value.split())
++        or not croniter.is_valid(value)
++    ):
+         raise ValueError("cron must be a valid five-field expression")
+     return value
+ 
+diff --git a/works/src/git_harness/timers.py b/works/src/git_harness/timers.py
+new file mode 100644
+index 0000000..15af36e
+--- /dev/null
++++ b/works/src/git_harness/timers.py
+@@ -0,0 +1,219 @@
++"""Bounded scheduling and a single pending timer notification."""
++
++import hashlib
++import json
++import math
++import os
++import sys
++import time
++from dataclasses import dataclass
++from datetime import UTC, datetime, timedelta
++from pathlib import Path
++from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
++
++from croniter import CroniterError, croniter
++
++from .delivery import DeliveryStatus
++from .session import invalid
++
++
++def local_zone() -> tuple[ZoneInfo, str]:
++    """Read system rules; a current fixed offset loses future DST transitions."""
++    selected = os.environ.get("TZ")
++    if selected is not None:
++        selected = selected.removeprefix(":") or "UTC"
++        try:
++            return ZoneInfo(selected), selected
++        except (ZoneInfoNotFoundError, ValueError):
++            path = Path(selected)
++            if not path.is_absolute():
++                raise invalid("system TZ must identify available timezone rules") from None
++    else:
++        path = Path("/etc/localtime")
++    try:
++        raw = path.read_bytes()
++        resolved = str(path.resolve())
++        if "/zoneinfo/" in resolved:
++            key = resolved.split("/zoneinfo/", 1)[1]
++            return ZoneInfo(key), key
++        with path.open("rb") as stream:
++            zone = ZoneInfo.from_file(stream)
++        return zone, "tzfile:" + hashlib.sha256(raw).hexdigest()
++    except (OSError, ValueError, ZoneInfoNotFoundError):
++        raise invalid("system local timezone rules unavailable; specify --timezone") from None
++
++
++@dataclass(frozen=True)
++class TimerSettings:
++    cron: str | None
++    every: float | None
++    zone: ZoneInfo | None
++    zone_key: str | None
++    check_interval: float
++    unavailable_timeout: float | None
++    timeout: float
++    message: str | None
++
++    def configuration(self) -> dict:
++        if self.cron:
++            fields, nth = croniter.expand(self.cron)
++            schedule = {
++                "cron": fields,
++                "nth": {str(k): sorted(v) for k, v in nth.items()},
++                "timezone": self.zone_key,
++            }
++        else:
++            schedule = {"every": self.every}
++        return {
++            **schedule,
++            "check_interval": self.check_interval,
++            "unavailable_timeout": self.unavailable_timeout,
++            "timeout": self.timeout,
++            "message": self.message,
++        }
++
++
++def settings_from_args(args) -> TimerSettings:
++    if args.message is not None:
++        try:
++            args.message.encode("utf-8")
++        except UnicodeError:
++            raise invalid("timer message must contain valid UTF-8 text") from None
++    zone, key = None, None
++    if args.cron:
++        zone, key = (ZoneInfo(args.timezone), args.timezone) if args.timezone else local_zone()
++    return TimerSettings(
++        args.cron,
++        args.every,
++        zone,
++        key,
++        args.check_interval,
++        args.unavailable_timeout,
++        args.timeout,
++        args.message,
++    )
++
++
++class IntervalSchedule:
++    def __init__(self, seconds: float, elapsed: float, wall: datetime):
++        self.seconds, self.anchor, self.wall = seconds, elapsed, wall.astimezone(UTC)
++        self.index = 1
++        try:
++            self.wall + timedelta(seconds=seconds)
++            if not math.isfinite(elapsed + seconds) or elapsed + seconds <= elapsed:
++                raise ValueError
++        except (ValueError, OverflowError):
++            raise invalid("interval cannot be represented by this runtime clock") from None
++
++    def due(self, elapsed: float, wall: datetime) -> datetime | None:
++        if elapsed < self.anchor + self.index * self.seconds:
++            return None
++        index = max(self.index, math.floor((elapsed - self.anchor) / self.seconds))
++        self.index = index + 1
++        return self.wall + timedelta(seconds=index * self.seconds)
++
++    def wait(self, elapsed: float, wall: datetime) -> float:
++        return max(0, self.anchor + self.index * self.seconds - elapsed)
++
++
++class CronSchedule:
++    def __init__(self, expression: str, zone: ZoneInfo, wall: datetime):
++        self.expression, self.zone = expression, zone
++        self.next = self._next(wall.astimezone(UTC))
++
++    def _next(self, wall: datetime) -> datetime:
++        try:
++            result = croniter(self.expression, wall.astimezone(self.zone)).get_next(datetime)
++            result = result.astimezone(UTC)
++            if result <= wall:
++                raise ValueError
++            return result
++        except (CroniterError, ValueError, OverflowError):
++            raise invalid("cron has no representable next scheduled instant") from None
++
++    def due(self, elapsed: float, wall: datetime) -> datetime | None:
++        wall = wall.astimezone(UTC)
++        if wall < self.next:
++            return None
++        try:
++            previous = croniter(self.expression, wall.astimezone(self.zone)).get_prev(datetime)
++            previous = previous.astimezone(UTC)
++        except (CroniterError, ValueError, OverflowError):
++            raise invalid("cron has no representable scheduled instant") from None
++        due = max(self.next, previous) if previous <= wall else self.next
++        self.next = self._next(wall)
++        return due
++
++    def wait(self, elapsed: float, wall: datetime) -> float:
++        return max(0, (self.next - wall.astimezone(UTC)).total_seconds())
++
++
++class TimerRuntime:
++    def __init__(
++        self,
++        settings: TimerSettings,
++        session,
++        *,
++        clock=time.monotonic,
++        wall=lambda: datetime.now(UTC),
++        sleep=time.sleep,
++        verbose=False,
++        quiet=False,
++    ):
++        self.settings, self.session = settings, session
++        self.clock, self.wall, self.sleep = clock, wall, sleep
++        self.verbose, self.quiet = verbose, quiet
++        self.pending = None
++        self.retry_at = 0
++        self.schedule = None
++
++    def initialize(self) -> None:
++        elapsed, wall = self.clock(), self.wall()
++        self.schedule = (
++            CronSchedule(self.settings.cron, self.settings.zone, wall)
++            if self.settings.cron
++            else IntervalSchedule(self.settings.every, elapsed, wall)
++        )
++        self.session.check()
++        self.next_check = self.clock() + self.settings.check_interval
++        if self.verbose:
++            print("warning: verbose timer output includes message payloads", file=sys.stderr)
++
++    def tick(self) -> None:
++        elapsed, wall = self.clock(), self.wall()
++        due = self.schedule.due(elapsed, wall)
++        if due is not None:
++            self.pending = due
++            if not self.quiet:
++                print("tick: 1 pending notification", flush=True)
++        if elapsed >= self.next_check:
++            self.session.check()
++            self.next_check = self.clock() + self.settings.check_interval
++        if self.pending is None or elapsed < self.retry_at:
++            return
++        event = {
++            "event": "timer.tick",
++            "timestamp": self.pending.isoformat().replace("+00:00", "Z"),
++        }
++        if self.settings.message is not None:
++            event["message"] = self.settings.message
++        payload = json.dumps(event, ensure_ascii=False)
++        if self.verbose:
++            print(payload, flush=True)
++        result = self.session.send(payload)
++        if result.status == DeliveryStatus.ACCEPTED:
++            self.pending = None
++            self.retry_at = 0
++        else:
++            self.retry_at = self.clock() + self.settings.check_interval
++        if not self.quiet:
++            print(f"send: {result.status} via {result.transport or 'none'}", flush=True)
++
++    def run(self, record=None) -> None:
++        while True:
++            self.tick()
++            elapsed, wall = self.clock(), self.wall()
++            wait = min(1.0, self.schedule.wait(elapsed, wall), max(0, self.next_check - elapsed))
++            if self.pending is not None:
++                wait = min(wait, max(0, self.retry_at - elapsed))
++            self.sleep(wait)

@@ -1,0 +1,90 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--cap-add",
+      "SYS_PTRACE",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:3e1fb03db5c1d86acbd024a3a6f42a7521932605da3620a4fb175621d870cf9e",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "a54cab549e10b47f867abb3f24c0728ff2defaed80935d4e84db87617e9e90e5"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/private/tmp/git-harness-review-TASK-021/probes/TASK-011/native-writer-directory-fault.py",
+      "a54cab549e10b47f867abb3f24c0728ff2defaed80935d4e84db87617e9e90e5:/tmp/native-probe.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "a54cab549e10b47f867abb3f24c0728ff2defaed80935d4e84db87617e9e90e5"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "a54cab549e10b47f867abb3f24c0728ff2defaed80935d4e84db87617e9e90e5",
+      "env",
+      "-i",
+      "HOME=/tmp",
+      "PATH=/usr/local/bin:/usr/bin:/bin",
+      "/usr/local/bin/python",
+      "/tmp/native-probe.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "a54cab549e10b47f867abb3f24c0728ff2defaed80935d4e84db87617e9e90e5:/evidence/.",
+      "/tmp/git-harness-review-TASK-021-replay"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "a54cab549e10b47f867abb3f24c0728ff2defaed80935d4e84db87617e9e90e5"
+    ],
+    "exit": 0
+  }
+]

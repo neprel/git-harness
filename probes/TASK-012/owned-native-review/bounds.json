@@ -1,0 +1,27 @@
+{
+  "native_Docker_tmux_invocations": 0,
+  "fresh_command_uses_forbidden_N_start": [
+    "tmux",
+    "-N",
+    "-S",
+    "/tmp/task012-owned-fresh.sock",
+    "-f",
+    "/dev/null",
+    "new-session",
+    "-d",
+    "-s",
+    "only",
+    "-x",
+    "120",
+    "-y",
+    "40",
+    "-c",
+    "/Users/neprel/W/Dev/N/git-harness/works",
+    "exec /Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python -I -B -m git_harness run --target /Users/neprel/W/Dev/N/git-harness/works/owned-recipient.json --timeout 15s --harness claude"
+  ],
+  "advertised_controller_deadline": 90,
+  "cleanup_started_at": 90,
+  "cleanup_ended_at": 96.99999999999986,
+  "cleanup_consults_no_remaining_budget": true,
+  "normal_audit_outer_caps_still_separate": true
+}

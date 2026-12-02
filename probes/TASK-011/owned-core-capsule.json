@@ -1,0 +1,10 @@
+{
+  "source_revision": "dba5eafb92bc84bfd4f5720e273ef29624301fca",
+  "archive_sha256": "98c722f5e002ddb963c4119422bc166900f00d715ce78b710f80a4d1c86b9138",
+  "wheel_sha256": "6317aa8dd9919d2e5711a28b9af8b91050dfa20e811078ec404e021fba9b2272",
+  "runtime_files": 72,
+  "controller_sha256": "b70b07d067b1fa59a199385550abec4825baf2ff7db300d1a34f1dccc044fbce",
+  "script_sha256": "ab22a85d3d2c1bcdeb5cfa50edd5d8e24c6dbdddbba841b75f96c82d786c3302",
+  "generator_sha256": "1fe88c08dd8afb3f0818ff34434cc97d565b2180f808958d0b99c11d00d08d85",
+  "driver_sha256": "0683fc5c0a9d13bee3150bde4d6b16c967d8a5c4d00bcf71f2f6f81abca9b723"
+}

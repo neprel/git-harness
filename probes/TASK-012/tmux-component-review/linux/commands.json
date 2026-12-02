@@ -1,0 +1,233 @@
+[
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "rev-parse",
+      "812989e"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "archive",
+      "-o",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task011-handoff-review-skde3k_z/source.tar",
+      "812989e214b276ece9842093b9d1b75347c948b8",
+      "works",
+      ".github/workflows"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "29091979ecd9e8ed773fb51394b67348a8027b93530589a00256dec90fd8dbbd"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task011-handoff-review-skde3k_z/source.tar",
+      "29091979ecd9e8ed773fb51394b67348a8027b93530589a00256dec90fd8dbbd:/tmp/source.tar"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "29091979ecd9e8ed773fb51394b67348a8027b93530589a00256dec90fd8dbbd",
+      "tar",
+      "-xf",
+      "/tmp/source.tar",
+      "-C",
+      "/workspace"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "29091979ecd9e8ed773fb51394b67348a8027b93530589a00256dec90fd8dbbd"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "29091979ecd9e8ed773fb51394b67348a8027b93530589a00256dec90fd8dbbd",
+      "env",
+      "-i",
+      "HOME=/tmp/task011-handoff-private",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "python",
+      "-c",
+      "import sys,platform;print(sys.version);print(platform.machine())"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "29091979ecd9e8ed773fb51394b67348a8027b93530589a00256dec90fd8dbbd",
+      "env",
+      "-i",
+      "HOME=/tmp/task011-handoff-private",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "pytest",
+      "-q",
+      "--tb=short",
+      "--junitxml=/tmp/junit.xml",
+      "--cov-fail-under=0",
+      "tests/unit/test_tmux.py",
+      "tests/unit/test_codex_probe.py",
+      "tests/integration/test_message.py"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "29091979ecd9e8ed773fb51394b67348a8027b93530589a00256dec90fd8dbbd",
+      "env",
+      "-i",
+      "HOME=/tmp/task011-handoff-private",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "coverage",
+      "json",
+      "-o",
+      "/tmp/coverage.json",
+      "--fail-under=0"
+    ],
+    "exit": 0,
+    "stderr": "Wrote JSON report to /tmp/coverage.json\n"
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "29091979ecd9e8ed773fb51394b67348a8027b93530589a00256dec90fd8dbbd:/tmp/junit.xml",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/tmux-component-review/linux/junit.xml"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "29091979ecd9e8ed773fb51394b67348a8027b93530589a00256dec90fd8dbbd:/tmp/coverage.json",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/tmux-component-review/linux/coverage.json"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "29091979ecd9e8ed773fb51394b67348a8027b93530589a00256dec90fd8dbbd",
+      "env",
+      "-i",
+      "HOME=/tmp/task011-handoff-private",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "29091979ecd9e8ed773fb51394b67348a8027b93530589a00256dec90fd8dbbd"
+    ],
+    "exit": 0,
+    "stderr": ""
+  }
+]

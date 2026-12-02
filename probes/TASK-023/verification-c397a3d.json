@@ -1,0 +1,68 @@
+{
+  "product_revision": "c397a3d6ba44469b27e977b6e1b12197d9f21727",
+  "platform": "macOS-15.7.5-arm64-arm-64bit",
+  "python": "3.12.13 (main, Jul 18 2026, 16:55:18) [Clang 22.1.3 ]",
+  "machine": "arm64",
+  "portable_passes": 1374,
+  "skips": 0,
+  "deliberate_native_deselections": 1,
+  "actual_branch_coverage": 85.53459119496856,
+  "source_sha256": {
+    "works/docs/activation-ownership.md": "ebecd2ca36e76604e81bd8c480a093b93e10403c966cfe5d30429e04bbbe7f08",
+    "works/src/git_harness/activation.py": "f0f74ae797e2be464d0997eda09ad79ce3f866b5c32bc721399c987f7c5a64ad",
+    "works/src/git_harness/commands/init.py": "504460e383bdd80291b980565d63660551fce0c65f77d928f609d5386f98af32",
+    "works/src/git_harness/commands/stop.py": "5032fb29f90e11da8bd480e77818466d6a4bde86c7eb82b396eac9f8377a4b4a",
+    "works/src/git_harness/commands/sync.py": "255596463e11985f8c5c706574366b30429d06175f89cdafa83932ed2af57211",
+    "works/src/git_harness/commands/timer.py": "22db58bf0434e817ca1859824ae4a6c888684dc22f6c015570143fa420f9adb5",
+    "works/src/git_harness/delivery.py": "7f2184474aca04f700f2abccc566d041537abe3421838faa54ce2cff3a79b9e5",
+    "works/src/git_harness/harnesses/base.py": "952cd98e3b8667d18386ae19bd4beffed10b75e86b5db452378a34e934a28926",
+    "works/src/git_harness/history.py": "873a8da5544e4693d974a87222dfd475daebd66432f6c81273e5aae612864b0f",
+    "works/src/git_harness/launch.py": "856b9175af1fa1b19acaca19e71223c97ebdbc29f5aec89bc3d70e4c4e2947f9",
+    "works/src/git_harness/processes.py": "361053742c6c13ec721626ab55e0c454fe2d2399690e34f779a7546f6833c6b4",
+    "works/src/git_harness/session.py": "913c06bdd16333589b0a1a6a6d8d0aff07ff5307d8c5f986232f39ad47717276",
+    "works/tests/support/activation_harness.py": "001cd3f2d847a90b9a7a41e4e2b7fc801e770d99104ee2ca98dcf68583fda8e6",
+    "works/tests/unit/test_activation.py": "e84311fd2bdd762b22a32bbf83102d227073076eda6cf7b017521483590feaed",
+    "works/tests/unit/test_timer_command.py": "c7ccb2434725a4f1b1bb0125a6f9873b88f1391d4a5b162f728a6d5d4535373b"
+  },
+  "uv_lock_sha256": "9749c2c0d39ecdddbc54ada7062034baa939a1821611ecf8f2104030293048c7",
+  "artifacts": {
+    "dist/git_harness-0.1.0-py3-none-any.whl": "d5a4adad5fa04e1fb09dd0d0319b5ce82cd29fb96bf8ddbbf9ea56e4ce203c38",
+    "dist/git_harness-0.1.0.tar.gz": "e11cee115e810f883aec00255a8c576e4bd49aab2bab2c2fb4077739799a962c"
+  },
+  "wheel_source_matches": [
+    "git_harness/activation.py",
+    "git_harness/commands/init.py",
+    "git_harness/commands/stop.py",
+    "git_harness/commands/sync.py",
+    "git_harness/commands/timer.py",
+    "git_harness/delivery.py",
+    "git_harness/harnesses/base.py",
+    "git_harness/history.py",
+    "git_harness/launch.py",
+    "git_harness/processes.py",
+    "git_harness/session.py"
+  ],
+  "sdist_source_doc_matches": [
+    "git_harness-0.1.0/docs/activation-ownership.md",
+    "git_harness-0.1.0/src/git_harness/activation.py",
+    "git_harness-0.1.0/src/git_harness/commands/init.py",
+    "git_harness-0.1.0/src/git_harness/commands/stop.py",
+    "git_harness-0.1.0/src/git_harness/commands/sync.py",
+    "git_harness-0.1.0/src/git_harness/commands/timer.py",
+    "git_harness-0.1.0/src/git_harness/delivery.py",
+    "git_harness-0.1.0/src/git_harness/harnesses/base.py",
+    "git_harness-0.1.0/src/git_harness/history.py",
+    "git_harness-0.1.0/src/git_harness/launch.py",
+    "git_harness-0.1.0/src/git_harness/processes.py",
+    "git_harness-0.1.0/src/git_harness/session.py"
+  ],
+  "distribution_checks": 29,
+  "builtin_activation_flags": {
+    "codex": false,
+    "claude": false,
+    "opencode": false,
+    "pi": false
+  },
+  "native_client_invocations": 0,
+  "scope": "neutral contract only; no native capability acceptance"
+}

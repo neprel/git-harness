@@ -1,0 +1,8 @@
+{
+  "agent_id": "intelligent-prawn-d3ac",
+  "harness": "pi",
+  "pi": {
+    "session_id": "25522511-ed26-4057-9c2e-a22fd55627f9",
+    "socket": "/tmp/gh-pi-vUXrKV/native.sock"
+  }
+}

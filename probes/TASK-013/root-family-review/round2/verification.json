@@ -1,0 +1,11 @@
+{
+  "product_revision": "edd5338b0181d7c6e73706c1dc83f5d116a83876",
+  "reviewer": "reviewer/1",
+  "independent_focused_passes": 214,
+  "python": "3.13.0",
+  "bun": "1.4.4 macOS arm64",
+  "registration_ts_sha256": "1a56ab76e7f0f2cce4a6cd02a922d3bbb80b9e5909b64c265d6346318ae093d0",
+  "eligibility_control": "corrected passes, original d750b83 fails expected post-return unknown",
+  "native_invocations": 0,
+  "verdict": "root-family R1 resolved; no further scoped correction"
+}

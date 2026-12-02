@@ -1,0 +1,14 @@
+{
+  "defaultBranchRef": {
+    "name": "main"
+  },
+  "nameWithOwner": "neprel/git-harness",
+  "url": "https://github.com/neprel/git-harness",
+  "visibility": "PUBLIC",
+  "workflow_filename": "release.yml",
+  "workflow_path": ".github/workflows/release.yml",
+  "environment": "pypi",
+  "pypi_project": "git-harness",
+  "first_version": "1.0.0",
+  "checked_at": "2026-12-02T06:54:02.165349+00:00"
+}

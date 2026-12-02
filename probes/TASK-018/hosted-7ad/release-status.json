@@ -1,0 +1,97 @@
+{
+  "conclusion": "failure",
+  "headSha": "7ad1939c56b21daa45ad7b06eee43c7d0371ea9f",
+  "jobs": [
+    {
+      "databaseId": 142988927655,
+      "name": "identity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 142988928242,
+      "name": "portable / macos-latest Python 3.12",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "databaseId": 142988928249,
+      "name": "native-foundation / Native foundation claude",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 142988928284,
+      "name": "portable / ubuntu-latest Python 3.11",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 142988928307,
+      "name": "portable / ubuntu-latest Python 3.13",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "databaseId": 142988928314,
+      "name": "portable / workflow-lint",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 142988928320,
+      "name": "native-foundation / Native foundation codex",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 142988928364,
+      "name": "native-foundation / Native foundation pi",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 142988928397,
+      "name": "portable / macos-latest Python 3.13",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "databaseId": 142988928430,
+      "name": "portable / ubuntu-latest Python 3.12",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 142988928570,
+      "name": "portable / macos-latest Python 3.11",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "databaseId": 142988928728,
+      "name": "native-foundation / Native foundation opencode",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "databaseId": 142988930920,
+      "name": "native-acceptance",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "databaseId": 142994815851,
+      "name": "publish",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "databaseId": 142994816277,
+      "name": "build",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ],
+  "status": "completed"
+}

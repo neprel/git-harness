@@ -1,0 +1,7 @@
+{
+  "image": "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+  "native_client_invocations": 0,
+  "wheel_sha256": "80d3c51c4860b78c6789f314f29aa5c7ecf00a59e4d6417d8301bf85df381415",
+  "result": "passed",
+  "container_removed": true
+}

@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/task018-review-remaining-ef7d329b/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 126 items
+
+tests/unit/test_claude_channel_native_suite.py ......................... [ 19%]
+..........................................................               [ 65%]
+tests/unit/test_pi_native_suite.py ..................................    [ 92%]
+tests/unit/test_codex_native_gate.py .........                           [100%]
+
+============================= 126 passed in 9.60s ==============================

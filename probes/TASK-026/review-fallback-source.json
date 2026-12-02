@@ -1,0 +1,31 @@
+{
+  "source": "502457b350bbdb95a0480b41a4f55a95293fe1c8",
+  "inputs": 607,
+  "manifest": "7d108d785a7d710562d8bcc562b6717c85870b35282a2d67dbe0bd194a46b00f",
+  "raw_hashes": {
+    "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hook-SessionStart-139.json": "3dc38dbe0a58005bff150af78ac02ee2948ecd9ea8b80edd2fb186d27de48ef2",
+    "cleared-pane-sgr.txt": "6a7564b9b80c613ccf22e69405a48a134333af97b1080938ab3a7dab1b3379bb",
+    "capsule.json": "7015bb2aab7235a2ba3ae47f859a35cb84656895e6c4ab78eae77a16d74cc063",
+    "idle-pane-sgr.txt": "6a7564b9b80c613ccf22e69405a48a134333af97b1080938ab3a7dab1b3379bb",
+    "terms.json": "b6e795612d43ed50ba5782cb1abab344c78aa374666b4ae39fca14f64bc67a2c",
+    "driver.json": "ceeda2950757d2d264e9d1434f30d6aff6407802542f1a113d44fc1389cce426",
+    "draft-pane-sgr.txt": "5b097a38c37d9ee82fcd189a2a64cef5ba9004e5f8e8d5b9e148fe2378a3cc15",
+    "idle-pane.txt": "7a1a2fb1ea6f512952871daa4852500e016e9a9e0fdbf56d3733a8c4c02cbf3a",
+    "draft-pane.txt": "690edd31527f6bd59cf19adb678e14e28af084eecf02f975c0850a6209f3fb30",
+    "network.trace": "bcdf9c4117cb09560172a74de760427600b1d2a7316da26c302b3c6be0faf6ba",
+    "hook-Stop-149.json": "795e32cf87c77a891535c363c66e9ebc75b34144e40ca744e826cd473914c04e",
+    "cleared-pane.txt": "7a1a2fb1ea6f512952871daa4852500e016e9a9e0fdbf56d3733a8c4c02cbf3a"
+  },
+  "trace_bytes": 271639,
+  "elapsed_seconds": 8.640184,
+  "container_absent": true,
+  "reviewer_native_executions": 0,
+  "private_controls_passed": 3,
+  "private_seconds": 0.9,
+  "definite_no_send_source_scenario_accepted": true,
+  "readonly_pane_observations_accepted": true,
+  "product_terminal_safety_or_positive_fallback_accepted": false,
+  "native_exit_code_accepted": false
+}

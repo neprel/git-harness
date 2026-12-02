@@ -1,0 +1,72 @@
+{
+  "7843334eed21f36d1ff150a2fa2821cad1eea41f8f52ab7052fe782fb8bec0f8": {
+    "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+    "native_contexts": {
+      "pi": {
+        "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+        "descriptor": {
+          "agent_id": "plausible-chick-aluu",
+          "harness": "pi",
+          "pi": {
+            "session_id": "25522511-ed26-4057-9c2e-a22fd55627f9",
+            "socket": "/tmp/gh-pi-eZcYi0/native.sock"
+          }
+        },
+        "history_context": "{\"agent_directory\":\"/tmp/task014-installed/home/.pi/agent\",\"client_version\":\"0.80.6\",\"harness\":\"pi\",\"import\":{\"byte_offset\":1449,\"leaf_id\":\"6c79de57\",\"prefix_sha256\":\"c232f553597f3d6ab5ad8c3427f0e6f9cf64f34373493a630a4c8fa037d1a0a9\",\"projection\":{\"canonical_revision\":1,\"event_count\":4,\"last_event_id\":\"evt-68e8e22d3011206261e7ea287eefe2d318b84a8c41f994fd7ff74104bce44aad\"}},\"launch_directory\":\"/tmp/task014-installed/work/selected\",\"session_directory\":\"/tmp/task014-installed/home/.pi/agent/sessions/--tmp-task014-installed-work-selected--\",\"session_file\":\"/tmp/task014-installed/home/.pi/agent/sessions/--tmp-task014-installed-work-selected--/2026-11-29T21-23-48-671Z_25522511-ed26-4057-9c2e-a22fd55627f9.jsonl\",\"session_id\":\"25522511-ed26-4057-9c2e-a22fd55627f9\",\"version\":1}",
+        "launch_directory": "/tmp/task014-installed/work/selected",
+        "owner": {
+          "agent_id": "plausible-chick-aluu",
+          "process": {
+            "created_at": 1795987429.01,
+            "pid": 51
+          },
+          "runtime_id": "pi:25522511-ed26-4057-9c2e-a22fd55627f9"
+        },
+        "target": "/tmp/task014-installed/work/selected/agent.json"
+      }
+    },
+    "owner": {
+      "agent_id": "plausible-chick-aluu",
+      "process": {
+        "created_at": 1795987429.01,
+        "pid": 51
+      },
+      "runtime_id": "pi:25522511-ed26-4057-9c2e-a22fd55627f9"
+    }
+  },
+  "ec2d84631ac7c37016ac325d2f7434852fc619ddcedbdfaa0f857dd052efaaec": {
+    "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+    "native_contexts": {
+      "pi": {
+        "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+        "descriptor": {
+          "agent_id": "intelligent-prawn-d3ac",
+          "harness": "pi",
+          "pi": {
+            "session_id": "25522511-ed26-4057-9c2e-a22fd55627f9",
+            "socket": "/tmp/gh-pi-vUXrKV/native.sock"
+          }
+        },
+        "history_context": "{\"agent_directory\":\"/tmp/task014-installed/home/.pi/agent\",\"client_version\":\"0.80.6\",\"harness\":\"pi\",\"import\":{\"byte_offset\":1449,\"leaf_id\":\"6c79de57\",\"prefix_sha256\":\"c232f553597f3d6ab5ad8c3427f0e6f9cf64f34373493a630a4c8fa037d1a0a9\",\"projection\":{\"canonical_revision\":1,\"event_count\":4,\"last_event_id\":\"evt-68e8e22d3011206261e7ea287eefe2d318b84a8c41f994fd7ff74104bce44aad\"}},\"launch_directory\":\"/tmp/task014-installed/work/selected\",\"session_directory\":\"/tmp/task014-installed/home/.pi/agent/sessions/--tmp-task014-installed-work-selected--\",\"session_file\":\"/tmp/task014-installed/home/.pi/agent/sessions/--tmp-task014-installed-work-selected--/2026-11-29T21-23-48-671Z_25522511-ed26-4057-9c2e-a22fd55627f9.jsonl\",\"session_id\":\"25522511-ed26-4057-9c2e-a22fd55627f9\",\"version\":1}",
+        "launch_directory": "/tmp/task014-installed/work/selected",
+        "owner": {
+          "agent_id": "intelligent-prawn-d3ac",
+          "process": {
+            "created_at": 1795988631.22,
+            "pid": 45
+          },
+          "runtime_id": "pi:25522511-ed26-4057-9c2e-a22fd55627f9"
+        },
+        "target": "/tmp/task014-installed/work/selected/agent.json"
+      }
+    },
+    "owner": {
+      "agent_id": "intelligent-prawn-d3ac",
+      "process": {
+        "created_at": 1795988631.22,
+        "pid": 45
+      },
+      "runtime_id": "pi:25522511-ed26-4057-9c2e-a22fd55627f9"
+    }
+  }
+}

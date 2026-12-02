@@ -1,0 +1,14 @@
+{
+  "forced_tui": false,
+  "cases": [],
+  "public_cli_real_writer_candidate_recovery_once": true,
+  "native_default_unknown_model_preserved": true,
+  "timestamp_loss_count": 2,
+  "infrastructure_provider_requests": 0,
+  "receiving_same_sid_exact_file_cwd_native_proof": true,
+  "rendered_imported_context_then_real_model_turn": true,
+  "old_prefix_and_import_receipt_preserved": true,
+  "receiving_tui_exit": 0,
+  "result": "passed",
+  "native_service_stop_exit": 0
+}

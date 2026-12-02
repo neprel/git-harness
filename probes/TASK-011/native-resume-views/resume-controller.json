@@ -1,0 +1,178 @@
+{
+  "first_view": {
+    "pid": 44,
+    "arguments": [
+      "--no-alt-screen",
+      "TASK011_TUI_SYNTHETIC_PROMPT"
+    ],
+    "normal_native_fixture_trust": true,
+    "exit": 0,
+    "reply_or_replay_observed": true,
+    "hooks_after_view": [
+      {
+        "session_id": "01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5",
+        "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T21-26-09-01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5.jsonl",
+        "cwd": "/tmp/first-codex/work",
+        "hook_event_name": "SessionStart",
+        "model": "fixture-model",
+        "permission_mode": "default",
+        "source": "startup"
+      }
+    ]
+  },
+  "before_resume": {
+    "initialize": {
+      "id": 1,
+      "result": {
+        "userAgent": "codex-tui/0.165.0 (Debian 12.0.0; aarch64) xterm-256color (task011_resume_fixture; 0.0.0)",
+        "codexHome": "/tmp/first-codex/home/.codex",
+        "platformFamily": "unix",
+        "platformOs": "linux"
+      }
+    },
+    "peer": [
+      63,
+      0,
+      0
+    ],
+    "thread": {
+      "id": 2,
+      "result": {
+        "thread": {
+          "id": "01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5",
+          "environments": [
+            {
+              "environmentId": "local",
+              "cwd": "/tmp/first-codex/work",
+              "runtimeWorkspaceRoots": [
+                "/tmp/first-codex/work"
+              ]
+            }
+          ],
+          "extra": null,
+          "sessionId": "01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5",
+          "forkedFromId": null,
+          "parentThreadId": null,
+          "preview": "TASK011_TUI_SYNTHETIC_PROMPT",
+          "ephemeral": false,
+          "section": null,
+          "sectionEnteredAt": null,
+          "projectId": null,
+          "historyMode": "paginated",
+          "modelProvider": "fixture",
+          "model": "fixture-model",
+          "reasoningEffort": null,
+          "createdAt": 1795814769,
+          "updatedAt": 1795814770,
+          "recencyAt": 1795814770,
+          "status": {
+            "type": "idle"
+          },
+          "path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T21-26-09-01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5.jsonl",
+          "cwd": "/tmp/first-codex/work",
+          "cliVersion": "0.165.0",
+          "originator": "codex-tui",
+          "source": "vscode",
+          "canAcceptDirectInput": true,
+          "threadSource": "user",
+          "agentNickname": null,
+          "agentRole": null,
+          "gitInfo": null,
+          "name": null,
+          "daybreakEnabled": null,
+          "turns": []
+        },
+        "readState": {
+          "firstUnread": {
+            "type": "turn",
+            "turnId": "01a21ee6-c519-7b63-9791-c2943e6d2132"
+          },
+          "revision": "93a4ffa6-a404-4545-b425-9f4627892849"
+        }
+      }
+    },
+    "loaded": {
+      "id": 3,
+      "result": {
+        "data": [
+          "01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5",
+          "01a21ee6-c7c9-7392-be70-ad02b40d4a34"
+        ],
+        "nextCursor": null
+      }
+    }
+  },
+  "second_view": {
+    "pid": 154,
+    "arguments": [
+      "resume",
+      "01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5",
+      "--no-alt-screen"
+    ],
+    "exit": null,
+    "reply_or_replay_observed": true,
+    "hooks_after_view": [
+      {
+        "session_id": "01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5",
+        "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T21-26-09-01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5.jsonl",
+        "cwd": "/tmp/first-codex/work",
+        "hook_event_name": "SessionStart",
+        "model": "fixture-model",
+        "permission_mode": "default",
+        "source": "startup"
+      },
+      {
+        "session_id": "01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5",
+        "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T21-26-09-01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5.jsonl",
+        "cwd": "/tmp/first-codex/work",
+        "hook_event_name": "SessionEnd",
+        "reason": "other"
+      }
+    ]
+  },
+  "daemon_stop": {
+    "exit": 0,
+    "stdout": "{\"status\":\"stopped\",\"backend\":\"pid\",\"managedCodexPath\":\"/tmp/first-codex/home/.codex/packages/app-server-daemon/current/bin/codex\",\"managedCodexVersion\":\"0.165.0\",\"socketPath\":\"/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock\",\"cliVersion\":\"0.165.0\"}\n",
+    "stderr": "{\"timestampMs\":1795814790254,\"processPid\":237,\"event\":\"shutdown_requested\",\"details\":{\"pid\":63}}\n"
+  },
+  "hooks_after_stop": [
+    {
+      "session_id": "01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5",
+      "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T21-26-09-01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5.jsonl",
+      "cwd": "/tmp/first-codex/work",
+      "hook_event_name": "SessionStart",
+      "model": "fixture-model",
+      "permission_mode": "default",
+      "source": "startup"
+    },
+    {
+      "session_id": "01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5",
+      "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T21-26-09-01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5.jsonl",
+      "cwd": "/tmp/first-codex/work",
+      "hook_event_name": "SessionEnd",
+      "reason": "other"
+    },
+    {
+      "session_id": "01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5",
+      "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T21-26-09-01a21ee6-c4cc-7462-aa0e-5f97e9c7a5b5.jsonl",
+      "cwd": "/tmp/first-codex/work",
+      "hook_event_name": "SessionEnd",
+      "reason": "other"
+    }
+  ],
+  "remaining_owned_native": [
+    {
+      "pid": 90,
+      "executable": "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/0.165.0-aarch64-unknown-linux-musl/bin/codex",
+      "argv": [
+        "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/0.165.0-aarch64-unknown-linux-musl/bin/codex",
+        "app-server",
+        "daemon",
+        "pid-update-loop",
+        ""
+      ],
+      "start_ticks": "19449393",
+      "terminated": true
+    }
+  ]
+}

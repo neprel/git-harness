@@ -1,0 +1,16 @@
+{
+  "probes/TASK-011/owned-core-readiness-bootstrap/report.json": "5a03bb84c549bf2dc21dd1a52e68a4fb560432a55fe77269d6bf525f621f833b",
+  "probes/TASK-011/owned-core-readiness-bootstrap/driver.stdout": "5a03bb84c549bf2dc21dd1a52e68a4fb560432a55fe77269d6bf525f621f833b",
+  "probes/TASK-011/owned-core-readiness-bootstrap/driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "probes/TASK-011/owned-core-readiness-bootstrap/executed-hooks.json": "ff115943e75a3c466c0b6711c4ecd7ae18ee9117d1f7820e93eeec06db5dd8cd",
+  "probes/TASK-011/owned-core-readiness-bootstrap/commands.json": "70c89979508956893771f36d5b0755abe83007312e5b84c59f9c7a658c6ddc8c",
+  "probes/TASK-011/owned-core-readiness-bootstrap/observer-bootstrap-exception.jsonl": "cd800fa4957f73a6c83e7c3e5b9006ac917b8e067175635c2df211bd48a3ab17",
+  "probes/TASK-011/owned-core-readiness-bootstrap/driver.json": "34176be320aea20cfeb81b2de869a1b855ffd263281d5a4b85580fb1892de2dc",
+  "probes/TASK-011/owned-core-readiness-bootstrap/release-busy-provider": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "probes/TASK-011/owned-core-readiness-bootstrap/capsule-final/manifest.json": "3888552650436c8a25471b8adf379f11965a8120df119f897b0f891e61dbaa08",
+  "probes/TASK-011/owned-core-readiness-bootstrap/capsule-final/core/.gitignore": "d0cc630484b0ec0d776eea214f52b637cdc29a5ba757960da42188f46f11c3ad",
+  "probes/TASK-011/owned-core-readiness-bootstrap/capsule-final/core/AGENTS.md": "be898ce5ad00d1e38a0748dbea160aad09ac15ce8b45bcd5bbd53b21ce514e93",
+  "probes/TASK-011/owned-core-readiness-bootstrap/capsule-final/native/hooks.json": "ff115943e75a3c466c0b6711c4ecd7ae18ee9117d1f7820e93eeec06db5dd8cd",
+  "probes/TASK-011/owned-core-readiness-bootstrap/capsule-final/native/config.toml": "c9d0b3c158ee202747bc3ea8acb2d07001f4c7848e0ba32a533f86a7c930b953",
+  "probes/TASK-011/owned-core-readiness-bootstrap/provider-final/manifest.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

@@ -1,0 +1,5 @@
+{"type":"session","version":3,"id":"01a21ff8-0621-7478-a17e-d2e5775ce1f9","timestamp":"2026-11-28T02:24:37.921Z","cwd":"/fixture/work"}
+{"type":"model_change","id":"692001a0","parentId":null,"timestamp":"2026-11-28T02:24:37.926Z","provider":"fixture","modelId":"test"}
+{"type":"thinking_level_change","id":"467cde2b","parentId":"692001a0","timestamp":"2026-11-28T02:24:37.926Z","thinkingLevel":"off"}
+{"type":"message","id":"cd368220","parentId":"467cde2b","timestamp":"2026-11-28T02:24:37.930Z","message":{"role":"user","content":[{"type":"text","text":"TASK014_FIRST_SYNTHETIC_PROMPT"}],"timestamp":1795832677930}}
+{"type":"message","id":"4cc0b066","parentId":"cd368220","timestamp":"2026-11-28T02:24:37.965Z","message":{"role":"assistant","content":[{"type":"text","text":"TASK014_FIXED_REPLY"}],"api":"openai-completions","provider":"fixture","model":"test","usage":{"input":10,"output":3,"cacheRead":0,"cacheWrite":0,"reasoning":0,"totalTokens":13,"cost":{"input":0,"output":0,"cacheRead":0,"cacheWrite":0,"total":0}},"stopReason":"stop","timestamp":1795832677951,"responseId":"chatcmpl_1"}}

@@ -1,0 +1,9 @@
+[
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/app-server-client/src/remote.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "path": "codex-rs/app-server-client/src/remote.rs",
+    "git_blob": "c5d9b0321f0574bce819c561fe32faf87f79c6ce",
+    "sha256": "2722a22cca44b6befce054a04de6b6ee6a59f14e87f10a953c8b27e52a5b7f50"
+  }
+]

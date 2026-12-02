@@ -1,0 +1,87 @@
+{
+  "stage": "waiting_composer",
+  "acceptance": false,
+  "actions": [
+    "theme"
+  ],
+  "frames": [
+    {
+      "sha256": "230e71cf46470f5324e1fa293c66192e1f53171058af80ab97a3426be76e8a44",
+      "lines": []
+    },
+    {
+      "sha256": "27ec8597d636cb6524f4f7905ee378514a3a5aadf457ded3ed07a8483c4e1821",
+      "lines": [
+        "Choose your color scheme:        \u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e",
+        "    colorblind-friendly light    \u2502   3     import \"fmt\"                                        \u2502",
+        "    colorblind-friendly dark     \u2502   5  +  func greet(name string) {                           \u2502",
+        "                                 \u2502   \u2717 error: compilation failed                               \u2502",
+        "                                 \u2502   \u00b7 dim: press Enter to continue                            \u2502",
+        "  \u2191/\u2193 Navigate \u00b7 enter Confirm",
+        "                                                                                                  Gemini 3.8 Flash \u00b7 low"
+      ]
+    },
+    {
+      "sha256": "6e128028c444bff7d654f94bc23453b6465279ffbfff42d24d241ae041964e4c",
+      "lines": [
+        "Terms of Service & Data Use",
+        "prompt injection and supply chain risks. Ensure that you monitor and verify all actions taken by the agent.",
+        "  > [x] Yes, I agree to help improve Antigravity CLI by allowing",
+        "      subject to the Google Antigravity CLI Terms of Service",
+        "      choose to opt out later whenever I want via my",
+        "      - Terms of Service: https://antigravity.google/terms",
+        "  \u2191/\u2193 Navigate \u00b7 enter Toggle",
+        "                                                                                                  Gemini 3.8 Flash \u00b7 low"
+      ]
+    }
+  ],
+  "terminal_protocol_replies": [
+    "1b5b3f323032362470",
+    "1b5b3f323032372470",
+    "1b5b3f75"
+  ],
+  "owner": {
+    "pid": 49,
+    "birth": 1796025484.46
+  },
+  "submission": {},
+  "last_frame": [
+    "Terms of Service & Data Use",
+    "prompt injection and supply chain risks. Ensure that you monitor and verify all actions taken by the agent.",
+    "  > [x] Yes, I agree to help improve Antigravity CLI by allowing",
+    "      subject to the Google Antigravity CLI Terms of Service",
+    "      choose to opt out later whenever I want via my",
+    "      - Terms of Service: https://antigravity.google/terms",
+    "  \u2191/\u2193 Navigate \u00b7 enter Toggle",
+    "                                                                                                  Gemini 3.8 Flash \u00b7 low"
+  ],
+  "exit_before_fixture_cleanup": null,
+  "forced": true,
+  "exit": -9,
+  "provider": {
+    "discovery": 0,
+    "main": 0,
+    "requests": [],
+    "rejected": [],
+    "auxiliary_negative": []
+  },
+  "log_diagnostics": [
+    "I1130 07:58:04.846628       1 server.go:2384] Backend project ID updated dynamically to: default-cli-project",
+    "E1130 07:58:04.848149     188 server.go:3397] Failed to read conversations directory /tmp/task026-context/home/.gemini/antigravity/conversations: open /tmp/task026-context/home/.gemini/antigravity/conversations: no such file or directory",
+    "I1130 07:58:04.852010       1 hooks_manager.go:54] loaded 0 named hooks from 0 hooks.json file(s)",
+    "I1130 07:58:04.852213       1 model_resolver.go:107] Resolving model gemini-3.8-flash-low",
+    "E1130 07:58:04.852720       1 common.go:384] failed to apply model override: failed to resolve model: model gemini-3.8-flash-low is not recognized as a known model or custom model in settings",
+    "E1130 07:58:04.853719     190 server.go:3397] Failed to read conversations directory /tmp/task026-context/home/.gemini/antigravity/conversations: open /tmp/task026-context/home/.gemini/antigravity/conversations: no such file or directory",
+    "I1130 07:58:04.966706     256 model_resolver.go:107] Resolving model gemini-3.8-flash-low",
+    "I1130 07:58:04.966761     256 model_config_manager.go:375] Propagating selected model override to backend: label=\"Gemini 3.8 Flash (Low)\"",
+    "W1130 07:58:04.975229     278 cache.go:201] Failed to refresh cache in background: admin controls not applicable",
+    "I1130 07:58:04.978734     280 model_config_manager.go:375] Propagating selected model override to backend: label=\"Gemini 3.8 Flash (Low)\"",
+    "I1130 07:58:05.009327     306 manager.go:1712] Slash commands unchanged, skipping update",
+    "W1130 07:58:05.010844     314 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\": Get \"https://w",
+    "W1130 07:58:05.010910     314 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.jso",
+    "W1130 07:58:05.021238     347 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\": Get \"https://w",
+    "W1130 07:58:05.021306     347 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.jso",
+    "I1130 07:58:05.021645     345 manager.go:1712] Slash commands unchanged, skipping update"
+  ],
+  "verified_ids": []
+}

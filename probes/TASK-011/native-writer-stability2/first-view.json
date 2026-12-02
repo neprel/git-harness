@@ -1,0 +1,51 @@
+{
+  "pid": 43,
+  "arguments": [
+    "--no-alt-screen",
+    "TASK011_TUI_SYNTHETIC_PROMPT"
+  ],
+  "normal_native_fixture_trust": true,
+  "idle_writer_proof": {
+    "home": "/tmp/first-codex/home/.codex",
+    "native_id": "01a21f32-9bf2-7982-baec-f452f0054a8b",
+    "native_path": "/tmp/first-codex/home/.codex/thread-writer-locks/01a21f32-9bf2-7982-baec-f452f0054a8b.lock",
+    "coordinator": [
+      86,
+      602672
+    ],
+    "peer": {
+      "pid": 61,
+      "boot": "3fbb5f82-fd8e-4123-b909-d39e37f93dc5",
+      "start": "19946400",
+      "exe_sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+    },
+    "object": [
+      86,
+      602673
+    ],
+    "witness": "/evidence/writer-proof/one-continuous-idle-writer-00bbab2cf531420a96f4f01b2796172e",
+    "device": 86,
+    "inode": 602673
+  },
+  "idle_readonly_checks": [
+    "current",
+    "current",
+    "current",
+    "current",
+    "current"
+  ],
+  "native_lock_namespace_unchanged_by_inspection": true,
+  "exit": 0,
+  "reply_or_replay_observed": true,
+  "hooks_after_view": [
+    {
+      "session_id": "01a21f32-9bf2-7982-baec-f452f0054a8b",
+      "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-49-00-01a21f32-9bf2-7982-baec-f452f0054a8b.jsonl",
+      "cwd": "/tmp/first-codex/work",
+      "hook_event_name": "SessionStart",
+      "model": "fixture-model",
+      "permission_mode": "default",
+      "source": "startup"
+    }
+  ]
+}

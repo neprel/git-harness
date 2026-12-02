@@ -1,0 +1,10 @@
+{
+  "revision": "cab240ab77fa0bcfe01f5e05bee78e0ce3c7c7b8",
+  "interval": 5.1e-07,
+  "due_utc": [
+    "2026-01-01 00:00:00.000001+00:00",
+    "2026-01-01 00:00:00.000001+00:00",
+    "2026-01-01 00:00:00.000002+00:00"
+  ],
+  "duplicate_timestamp_reproduced": true
+}

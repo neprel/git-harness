@@ -1,0 +1,21 @@
+{
+  "source_fakes": "pass",
+  "sdk": "synthetic",
+  "core": "synthetic",
+  "pi_launches": 0,
+  "model_calls": 0,
+  "sends": 2,
+  "modes": [
+    "prepare",
+    "register",
+    "prepare",
+    "register",
+    "finalize",
+    "prepare",
+    "register",
+    "prepare",
+    "prepare"
+  ],
+  "helper_timeout_ms": 5023,
+  "native_claim": false
+}

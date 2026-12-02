@@ -1,0 +1,37 @@
+{
+  "47c9e55e5db880881f06519eb782ef90f3625c268789dfc37ce3ebf1c9831b7e": {
+    "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+    "native_contexts": {
+      "codex": {
+        "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+        "descriptor": {
+          "agent_id": "wispy-dingo-7577",
+          "codex": {
+            "session_id": "9c267f1e-4d9a-48e4-bda4-017fb770e2d3",
+            "socket": "/tmp/gh-codex-o761569f/control.sock"
+          },
+          "harness": "codex"
+        },
+        "history_context": "{\"client_version\":\"0.165.0\",\"harness\":\"codex\",\"home\":\"/tmp/task011-owned/home/.codex\",\"launch_directory\":\"/tmp/task011-owned/work\",\"session_id\":\"9c267f1e-4d9a-48e4-bda4-017fb770e2d3\",\"version\":1}",
+        "launch_directory": "/tmp/task011-owned/work",
+        "owner": {
+          "agent_id": "wispy-dingo-7577",
+          "process": {
+            "created_at": 1795950311.69,
+            "pid": 351
+          },
+          "runtime_id": "codex:9c267f1e-4d9a-48e4-bda4-017fb770e2d3"
+        },
+        "target": "/tmp/task011-owned/work/core-c.json"
+      }
+    },
+    "owner": {
+      "agent_id": "wispy-dingo-7577",
+      "process": {
+        "created_at": 1795950311.69,
+        "pid": 351
+      },
+      "runtime_id": "codex:9c267f1e-4d9a-48e4-bda4-017fb770e2d3"
+    }
+  }
+}

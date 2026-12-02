@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/task018-review-diag-7405bf9e/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 88 items
+
+tests/unit/test_native_isolation.py .............................        [ 32%]
+tests/unit/test_ci_release.py .............................              [ 65%]
+tests/unit/test_antigravity_acceptance_protocol.py ..................... [ 89%]
+....                                                                     [ 94%]
+tests/unit/test_claude_native_gate.py .....                              [100%]
+
+============================== 88 passed in 8.63s ==============================

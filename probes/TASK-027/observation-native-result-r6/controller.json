@@ -1,0 +1,62 @@
+{
+  "kind": "observation",
+  "acceptance": false,
+  "native_tuis": 1,
+  "workers": 0,
+  "timers": 0,
+  "automatic_direct_cleanup": "not implemented",
+  "actions": [
+    {
+      "name": "confirm-theme",
+      "time_ns": 1796002358229691276,
+      "screen_sha256": "737faf61860085f8c1b3cf90e681ec184561b7639dafcfa6c8b5b04fee842059"
+    },
+    {
+      "name": "select-private-dummy-api-key",
+      "time_ns": 1796002358455217876,
+      "screen_sha256": "e5d0846ffddca9e666f117919a5c942172a28bbc0af9ca56a01e4302adaf6195"
+    },
+    {
+      "name": "confirm-key",
+      "time_ns": 1796002358951164286,
+      "screen_sha256": "1cab1fb8770985a0102f9d95eec185b03c92d1fc3cda2a9b58a2844d1800d0c7"
+    },
+    {
+      "name": "confirm-security",
+      "time_ns": 1796002359468731884,
+      "screen_sha256": "4d9be4fd8a64b5e6606257bfb89b0bad84e3389b30f34384978af51b896ee797"
+    },
+    {
+      "name": "select-only-generated-workspace",
+      "time_ns": 1796002359790023545,
+      "screen_sha256": "1fccb59db1179b1fc401b15afa7f72cebce63bccbc5b4dc5ad6a81431ca381a6"
+    },
+    {
+      "name": "confirm-trust",
+      "time_ns": 1796002360300167986,
+      "screen_sha256": "52b153e07f976a8ffede651975f24866d72659637678fe19e139b7e28c79a85f"
+    },
+    {
+      "name": "select-this-mcp-only-not-future-servers",
+      "time_ns": 1796002360614594864,
+      "screen_sha256": "ddfaa01090455be18e4349b92a628c685ddabee84a43e5fef82c59726b3b6bef"
+    },
+    {
+      "name": "confirm-mcp",
+      "time_ns": 1796002361127925527,
+      "screen_sha256": "970885af8749f9fa4bb3286db21a043de17c9f77f5e69b372b78fd1f93c25fa4"
+    },
+    {
+      "name": "normal-local-development-consent-once",
+      "time_ns": 1796002361460468478,
+      "screen_sha256": "fb832ae65c02e41bc74b4d2206e2ba79beb155f0df3c7861f1e3f2e5abfe317e"
+    }
+  ],
+  "cli": [],
+  "history": {},
+  "native_launch_attempts": 1,
+  "result": "failed",
+  "error": "RuntimeError('fixed fixture rejected unexpected request')",
+  "last_frame_stable": true,
+  "forced_fixture_cleanup": true
+}

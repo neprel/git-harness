@@ -1,0 +1,70 @@
+........................................................................ [ 18%]
+........................................................................ [ 37%]
+........................................................................ [ 55%]
+........................................................................ [ 74%]
+........................................................................ [ 92%]
+............................                                             [100%]
+=============================== warnings summary ===============================
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_channel.py:45
+  /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_channel.py:45: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_configuration.py:16
+  /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_configuration.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_managed.py:20
+  /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_managed.py:20: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_supervisor.py:16
+  /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_supervisor.py:16: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_read_context.py:13
+  /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_read_context.py:13: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_history.py:12
+  /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_history.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_channel_history.py:15
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_channel_history.py:15
+  /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_channel_history.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_channel_end.py:32
+  /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_channel_end.py:32: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_channel_native_suite.py:24
+  /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_channel_native_suite.py:24: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_channel_native_proof.py:11
+  /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_channel_native_proof.py:11: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_native_gate.py:9
+  /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_native_gate.py:9: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_support.py:10
+  /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_claude_support.py:10: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/integration/test_claude_finalization.py:29
+  /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/integration/test_claude_finalization.py:29: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.integration
+
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/integration/test_message.py:18
+  /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/integration/test_message.py:18: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.integration
+
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_pi_native_suite.py:19
+  /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-final-package-e8s9kkxh/works/tests/unit/test_pi_native_suite.py:19: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+388 passed, 16 warnings in 16.04s

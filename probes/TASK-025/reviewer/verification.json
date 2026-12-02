@@ -1,0 +1,14 @@
+{
+  "product_revision": "5abbd3adb72a20ca40e2e1143214bc5ca1576b36",
+  "independent_before_fix": "2 failed,3 passed; AttributeError and ignored invalid saved environment",
+  "mac_full_passed": 2513,
+  "native_deselected": 8,
+  "linux_focused_passed": 32,
+  "clean_wheel_regressions": 5,
+  "distribution_checks": 29,
+  "runtime_files_exact": 89,
+  "actual_branches_covered": 3558,
+  "actual_branches_total": 4180,
+  "actual_branch_percent": 85.11961722488039,
+  "reviewer_native_invocations": 0
+}

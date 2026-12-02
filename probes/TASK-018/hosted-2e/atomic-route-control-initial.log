@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/neprel/W/Dev/N/git-harness/works/../probes/TASK-018/hosted-2e/atomic_route_control.py", line 8, in <module>
+    from tests.unit.test_native_isolation import (
+        test_family_fixture_never_exposes_partial_command_to_its_native_reader as check,
+    )
+ModuleNotFoundError: No module named 'tests'

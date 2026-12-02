@@ -1,0 +1,6 @@
+44    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+44    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=51, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+44    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=52, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+44    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=53, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+44    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_USER, si_pid=44, si_uid=0} ---
+43    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=44, si_uid=0, si_status=0, si_utime=69 /* 0.69 s */, si_stime=11 /* 0.11 s */} ---

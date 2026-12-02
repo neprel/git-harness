@@ -1,0 +1,8 @@
+{
+  "status": 404,
+  "project_found": false,
+  "name_reserved_for_owner": false,
+  "url": "https://pypi.org/pypi/git-harness/json",
+  "checked_at": "2026-12-02T06:48:00.966927+00:00",
+  "qualification": "Read-only public lookup; availability is not reservation or verified upload authority. Owner rechecks at upload."
+}

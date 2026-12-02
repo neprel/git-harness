@@ -1,0 +1,36 @@
+{
+  "commit": "0fd7e2829449b052abf0078666669302923d77af",
+  "files": [
+    {
+      "path": "packages/core/src/database/database.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/core/src/database/database.ts",
+      "sha256": "46e2424dbff735c42aa6f2904685b74fa3233b3416969cb21b72b04065984574",
+      "git_blob": "249152333da1200f8db6cdb09243000004db52c2"
+    },
+    {
+      "path": "packages/core/src/database/migration.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/core/src/database/migration.ts",
+      "sha256": "4e19a855aa3bab07d3a770ef3c8c3a29e8f86478ff95b2be3815e2d8b2d3a82d",
+      "git_blob": "c7925b61ed1876728f08d05549e677d03e8112f4"
+    },
+    {
+      "path": "packages/core/src/session/execution.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/core/src/session/execution.ts",
+      "sha256": "f86c35f46c9bae634f955328979c3eade27d5df06e115d677eece7f4e4f1ce3a",
+      "git_blob": "eeed241ae14e30645d4e0904c69d3ebfe919ef38"
+    },
+    {
+      "path": "packages/util/src/global.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/util/src/global.ts",
+      "sha256": "56929986af9096e499e028d4f9090341ddbfb3e3b28e4d6039787f5f685fab15",
+      "git_blob": "5fe51f8281edfab9cb56d190f9398eb91e3d5654"
+    },
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/LICENSE",
+      "sha256": "625f0f619133f89bbbb2abe37369613dfa1885eba1e50d02170deb62bb42cb6b",
+      "git_blob": "6439474beed8e0271df9862eff97ffd70ec2464c"
+    }
+  ],
+  "native_invocations": 0
+}

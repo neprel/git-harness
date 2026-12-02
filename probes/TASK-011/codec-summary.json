@@ -1,0 +1,15 @@
+{
+  "python": "3.12.13",
+  "platform": "macOS arm64",
+  "tests": 917,
+  "skipped": 0,
+  "native_deselected": 1,
+  "coverage": 93.00419019857898,
+  "branch_coverage": 88.16526610644257,
+  "coverage_sha256": "e7b38731af2b462a5741d0c61c25f1d33baf459a8cf2ebf9645e11d4ff09ef2a",
+  "limitations": [
+    "Codec draft only; adapter capability declarations unchanged",
+    "No native resume claim for new product serializer yet",
+    "Lifecycle and all-route native acceptance incomplete"
+  ]
+}

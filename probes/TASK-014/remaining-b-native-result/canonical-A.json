@@ -1,0 +1,141 @@
+{
+  "revision": 1,
+  "generation": 2,
+  "events": [
+    {
+      "event_id": "evt-7d2af9934573188cbd8c44d5e998549f096491dd28d8e5b66c4ff57f0f350a68",
+      "provenance": {
+        "harness": "pi",
+        "session_id": "01a22911-a14f-73b6-9a01-05d1ead7d9c5",
+        "record_index": 3,
+        "source_id": "0e329c7f",
+        "block_index": null
+      },
+      "kind": "message",
+      "content": {
+        "text": "TASK014_INSTALLED_SEED \u4e16\u754c\nsecond line",
+        "images": []
+      },
+      "role": "user",
+      "timestamp": "2026-11-29T20:49:12.400Z",
+      "version": 1
+    },
+    {
+      "event_id": "evt-8156b1f3e1905218cf2f59d8ff53f1bf1f74abf275a0b5dda46390228f7855f9",
+      "provenance": {
+        "harness": "pi",
+        "session_id": "01a22911-a14f-73b6-9a01-05d1ead7d9c5",
+        "record_index": 4,
+        "source_id": "c4f75f40",
+        "block_index": 0
+      },
+      "kind": "message",
+      "content": {
+        "text": "TASK014_INSTALLED_REPLY_1",
+        "images": []
+      },
+      "role": "assistant",
+      "timestamp": "2026-11-29T20:49:12.436Z",
+      "version": 1
+    },
+    {
+      "event_id": "evt-7518aa57f856c08ca131f17620a261efbdfe1a1e7938006725dc0adfd62ac59c",
+      "provenance": {
+        "harness": "pi",
+        "session_id": "01a22911-a14f-73b6-9a01-05d1ead7d9c5",
+        "record_index": 5,
+        "source_id": "aa80a955",
+        "block_index": null
+      },
+      "kind": "message",
+      "content": {
+        "text": "/gh-literal TASK014_INSTALLED_FOLLOWUP",
+        "images": []
+      },
+      "role": "user",
+      "timestamp": "2026-11-29T20:49:12.723Z",
+      "version": 1
+    },
+    {
+      "event_id": "evt-68e8e22d3011206261e7ea287eefe2d318b84a8c41f994fd7ff74104bce44aad",
+      "provenance": {
+        "harness": "pi",
+        "session_id": "01a22911-a14f-73b6-9a01-05d1ead7d9c5",
+        "record_index": 6,
+        "source_id": "b7e2bad1",
+        "block_index": 0
+      },
+      "kind": "message",
+      "content": {
+        "text": "TASK014_INSTALLED_REPLY_2",
+        "images": []
+      },
+      "role": "assistant",
+      "timestamp": "2026-11-29T20:49:12.753Z",
+      "version": 1
+    }
+  ],
+  "segments": [
+    {
+      "name": "2026-11-29.001.jsonl",
+      "size": 1460,
+      "sha256": "4ed917a534307be24e0c4b7020c723af228e90286482026eb9c24aec26a38779",
+      "events": 4,
+      "closed": false
+    }
+  ],
+  "source": {
+    "harness": "pi",
+    "session_id": "01a22911-a14f-73b6-9a01-05d1ead7d9c5"
+  },
+  "sessions": {
+    "cbf82af95cd82c48f05fb183f687c938f5f4c7b360b509969e0d0d518fc0c23a": {
+      "source": {
+        "harness": "pi",
+        "session_id": "01a22911-a14f-73b6-9a01-05d1ead7d9c5"
+      },
+      "cursor": {
+        "harness": "pi",
+        "session_id": "01a22911-a14f-73b6-9a01-05d1ead7d9c5",
+        "format_version": "pi-0.80.6-v3-jsonl-tree-v1",
+        "record_count": 7,
+        "prefix_sha256": "5d6d6e60891b5f8f13abd52b00f7784c2559c7a2dbc3abd5ff8aec11bcb221be",
+        "byte_offset": 1839,
+        "last_record_id": "b7e2bad1",
+        "branch_head": "b7e2bad1"
+      },
+      "boundary": {
+        "canonical_revision": 1,
+        "event_count": 4,
+        "last_event_id": "evt-68e8e22d3011206261e7ea287eefe2d318b84a8c41f994fd7ff74104bce44aad"
+      },
+      "imported_cursor": null,
+      "projection": null,
+      "source_losses": [
+        {
+          "reason": "pi.native_context_entry",
+          "count": 2
+        },
+        {
+          "reason": "pi.native_metadata",
+          "count": 12
+        }
+      ],
+      "projection_losses": [],
+      "import_id": null,
+      "generation": 2,
+      "history_context": "{\"agent_directory\":\"/tmp/task014-installed/home/.pi/agent\",\"backend\":{\"boot\":\"os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090\",\"process\":{\"created_at\":1795985350.31,\"pid\":45}},\"client_version\":\"0.80.6\",\"harness\":\"pi\",\"launch_directory\":\"/tmp/task014-installed/work\",\"session_directory\":\"/tmp/task014-installed/home/.pi/agent/sessions/--tmp-task014-installed-work--\",\"session_file\":\"/tmp/task014-installed/home/.pi/agent/sessions/--tmp-task014-installed-work--/2026-11-29T20-49-10-992Z_01a22911-a14f-73b6-9a01-05d1ead7d9c5.jsonl\",\"session_id\":\"01a22911-a14f-73b6-9a01-05d1ead7d9c5\",\"version\":1}"
+    }
+  },
+  "losses": [
+    {
+      "reason": "pi.native_context_entry",
+      "count": 2
+    },
+    {
+      "reason": "pi.native_metadata",
+      "count": 12
+    }
+  ],
+  "pending_import": false
+}

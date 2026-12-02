@@ -1,0 +1,12 @@
+{
+  "image": "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+  "native_client_invocations": 0,
+  "wheel_sha256": "042e0730e12b05a2a85d54a6a5a92308d8a3cc887602b3f09abcea20d4681bea",
+  "source_archive_sha256": "dc94cc562eaf8fc5ca17757c9a2b6ea7d571d8a6202f2ea59f0b03b0973dfda2",
+  "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+  "installed_runtime_files_verified": 95,
+  "actual_branch_coverage": 85.37882144439521,
+  "metadata": "1.0.0",
+  "result": "passed",
+  "container_removed": true
+}

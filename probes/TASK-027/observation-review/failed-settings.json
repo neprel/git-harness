@@ -1,0 +1,59 @@
+{
+  "bundle": "probes/TASK-027/observation-native-result-r5",
+  "native_launches": 1,
+  "action_screen_hashes_verified": 9,
+  "development_input_once": true,
+  "development_transition_verified": false,
+  "readiness_verified": false,
+  "last_frame_blank": true,
+  "core_commands": 0,
+  "model_responses": 0,
+  "http_counts": {
+    "eval": 1,
+    "policy": 1,
+    "head": 0,
+    "api_hello": 1,
+    "oauth_hello": 1,
+    "event_ack": 0,
+    "main": 0,
+    "title": 0
+  },
+  "rejected_http": [
+    {
+      "method": "GET",
+      "path": "/api/claude_code/settings",
+      "status": 404,
+      "code": "unexpected_get"
+    }
+  ],
+  "forced_SIGKILL_and_native_death": true,
+  "export_exit": 0,
+  "removed": true,
+  "files_sha256": {
+    "capsule.json": "145791e58dde319d06837f6e78e1d22136ca9fb6f6dff3bb8fa9076bdbbde716",
+    "commands.json": "197550ac410ce71a00f993732f466cd1afde5d8ef6a4f9ae5082794fc730a58b",
+    "controller.json": "b484758697b5ff4dca4ca7db27a42f173f575cd6fe89513c82d58681adfdad98",
+    "controller.stderr": "871f75f2bcce3c5d5ba36b9b7abfd02918e31787fa2f1f2f6898d2ef3bfe5ac1",
+    "controller.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.json": "edc9a0e15004d07cdae8ce74e1533f939ff60523df408ba574fa54aaccb6f2b1",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "http-events.json": "652527b608ae7ea7751ba0c9f8aac360bee1ee2b691fb8c69e6b116d11118230",
+    "install.log": "3453e745367df70efe38e939f81343a32b8ff79a8e17b4a222ee11060b3e0033",
+    "last-frame.txt": "230e71cf46470f5324e1fa293c66192e1f53171058af80ab97a3426be76e8a44",
+    "observation.trace": "f8d01c04b2f91c10d3915827312fd75ce1172642a29f4986c23c4d76ffae329d",
+    "rejected-http.json": "3d224c14c7e17b8a270299620d0a2680b7ae48fc99f66bd3cfa5f08ee9ebb741",
+    "release-main": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "screen-confirm-key.txt": "1cab1fb8770985a0102f9d95eec185b03c92d1fc3cda2a9b58a2844d1800d0c7",
+    "screen-confirm-mcp.txt": "970885af8749f9fa4bb3286db21a043de17c9f77f5e69b372b78fd1f93c25fa4",
+    "screen-confirm-security.txt": "4d9be4fd8a64b5e6606257bfb89b0bad84e3389b30f34384978af51b896ee797",
+    "screen-confirm-theme.txt": "737faf61860085f8c1b3cf90e681ec184561b7639dafcfa6c8b5b04fee842059",
+    "screen-confirm-trust.txt": "52b153e07f976a8ffede651975f24866d72659637678fe19e139b7e28c79a85f",
+    "screen-normal-local-development-consent-once.txt": "fb832ae65c02e41bc74b4d2206e2ba79beb155f0df3c7861f1e3f2e5abfe317e",
+    "screen-select-only-generated-workspace.txt": "1fccb59db1179b1fc401b15afa7f72cebce63bccbc5b4dc5ad6a81431ca381a6",
+    "screen-select-private-dummy-api-key.txt": "e5d0846ffddca9e666f117919a5c942172a28bbc0af9ca56a01e4302adaf6195",
+    "screen-select-this-mcp-only-not-future-servers.txt": "ddfaa01090455be18e4349b92a628c685ddabee84a43e5fef82c59726b3b6bef",
+    "terminal.bin": "35ba7f8a39e23c05df5047e0d2dac5caf95cabbdadb869d5dbf5b512d9477822",
+    "unexpected-request": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

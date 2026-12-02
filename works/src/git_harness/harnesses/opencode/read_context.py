@@ -1,0 +1,88 @@
+"""Adapter-owned opaque origin and existing native-prefix projection receipt."""
+
+from __future__ import annotations
+
+import json
+from dataclasses import asdict, dataclass
+from pathlib import Path
+
+from ...activation import namespace
+from ...history import NativeCursor, ProjectionBoundary, _boundary, _cursor, _cursor_record, _shape
+from ...processes import ProcessIdentity
+from ...session import _object, local_boot, process_alive
+from . import origin
+from .api import APIError
+from .history import _dump
+
+
+@dataclass(frozen=True)
+class Context:
+    origin: dict
+    launch_directory: Path
+    imported_cursor: NativeCursor | None = None
+    projection: ProjectionBoundary | None = None
+    instance: ProcessIdentity | None = None
+
+
+def parse(value, session_id):
+    if not isinstance(value, str):
+        raise ValueError("invalid native read context")
+    record = json.loads(value, object_pairs_hook=_object)
+    _shape(
+        record,
+        {"version", "origin", "launch_directory"},
+        {"imported_cursor", "projection", "instance"},
+    )
+    if type(record["version"]) is not int or record["version"] != 1:
+        raise ValueError("unsupported native read context")
+    selected = origin.validate(record["origin"])
+    launch = origin.canonical(record["launch_directory"])
+    prefix = projection = None
+    if "imported_cursor" in record or "projection" in record:
+        prefix, projection = _cursor(record["imported_cursor"]), _boundary(record["projection"])
+        if (prefix.harness, prefix.session_id) != ("opencode", session_id):
+            raise ValueError("native projection belongs to another source")
+    instance = None
+    if selected["database"] == ":memory:":
+        saved = record["instance"]
+        _shape(saved, {"boot", "namespace", "process"})
+        if saved["boot"] != local_boot() or saved["namespace"] != namespace():
+            raise ValueError("native in-memory instance differs")
+        instance = origin.identity(saved["process"])
+    elif "instance" in record:
+        raise ValueError("persistent origin has an unexpected instance")
+    return Context(selected, launch, prefix, projection, instance)
+
+
+def encode(selected, launch_directory, *, backend=None, imported_cursor=None, projection=None):
+    record = {
+        "version": 1,
+        "origin": origin.validate(selected),
+        "launch_directory": str(launch_directory),
+    }
+    if imported_cursor is not None or projection is not None:
+        record.update(
+            imported_cursor=_cursor_record(imported_cursor), projection=asdict(projection)
+        )
+    if selected["database"] == ":memory:":
+        record["instance"] = {
+            "boot": local_boot(),
+            "namespace": namespace(),
+            "process": asdict(backend),
+        }
+    return _dump(record)
+
+
+def enrolled_client(enrolled):
+    """Read/activity reconnect only. Native send keeps its instance-bound client."""
+    from . import witness
+
+    value, backend = witness.reference(enrolled)
+    alive = process_alive(backend)
+    selected = value.get("origin")
+    if alive is False and selected is not None:
+        return origin.connect(selected)
+    client, backend = witness.native_client(enrolled)
+    if selected is not None and origin.capture(backend, client.endpoint.url) != selected:
+        raise APIError("captured native history origin changed")
+    return client, backend

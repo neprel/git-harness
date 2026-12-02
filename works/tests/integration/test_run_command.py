@@ -1,0 +1,683 @@
+"""Interactive lifecycle with real owned children and file-backed fake native history."""
+
+import json
+import os
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import psutil
+import pytest
+
+from git_harness.cli import main
+from git_harness.harnesses import HARNESSES
+from git_harness.harnesses.base import LaunchPlan
+from git_harness.history import (
+    EventKind,
+    HistoryStore,
+    MessageContent,
+    PortableEvent,
+    Provenance,
+    Role,
+    SyncRequest,
+    synchronize,
+)
+from git_harness.processes import ProcessIdentity
+from git_harness.session import NativeSession, RuntimeOwner, Target, read_registration, register
+from tests.support.history_harness import HistoryHarness
+
+pytestmark = pytest.mark.integration
+PROGRAM = Path(__file__).parents[1] / "support" / "run_program.py"
+
+
+class RunHarness(HistoryHarness):
+    def __init__(self, name, root, target):
+        super().__init__(name, root)
+        self.target = target
+        self.requests = []
+        self.settings = {"init": True, "duration": 0.01, "exit": 0}
+        self.capture = root / f"capture-{name}.json"
+
+    def launch(self, request):
+        self.requests.append(request)
+        config = self.root / "launch-request.json"
+        config.write_text(
+            json.dumps(
+                {
+                    **self.settings,
+                    "harness": self.name,
+                    "target": str(self.target.path),
+                    "native": str(self.root.parent),
+                    "capture": str(self.capture),
+                    "keys": ["ALPHA_SESSION", "BETA_SESSION", "USER_SETTING", "AUTH_TOKEN"],
+                }
+            )
+        )
+        return LaunchPlan(
+            (sys.executable, str(PROGRAM), str(config), request.session_id or f"{self.name}-new"),
+            request.launch_directory,
+            dict(request.environment),
+        )
+
+
+@pytest.fixture
+def context(workspace, monkeypatch, processes):
+    target = Target(workspace.work / "agent.json", workspace.work)
+    a, b = [RunHarness(name, workspace.root / "native", target) for name in ("alpha", "beta")]
+    for adapter in (a, b):
+        monkeypatch.setitem(HARNESSES, adapter.name, adapter)
+        adapter.processes = processes
+    return target, a, b
+
+
+def saved(context):
+    target, a, _ = context
+    event = PortableEvent(
+        "event",
+        Provenance("fixture", "source", 0),
+        EventKind.MESSAGE,
+        MessageContent("synthetic portable context"),
+        Role.USER,
+    )
+    a.create("A", (event,))
+    child = a.processes.spawn([sys.executable, "-c", "import time; time.sleep(0.1)"])
+    process = psutil.Process(child.pid)
+    owner = RuntimeOwner("", ProcessIdentity(child.pid, process.create_time()), "old-owned-runtime")
+    register(target, NativeSession("alpha", "A", target.launch_directory, owner=owner), a, 1)
+    child.wait(timeout=2)
+    return HistoryStore(target)
+
+
+def files(root):
+    return {
+        p: (p.is_dir(), p.stat().st_mtime_ns, p.read_bytes() if p.is_file() else None)
+        for p in root.rglob("*")
+    }
+
+
+def invoke(target, *args):
+    return main(["run", "--target", str(target.path), *args])
+
+
+def wait_for(path):
+    deadline = time.monotonic() + 3
+    while not path.exists() and time.monotonic() < deadline:
+        time.sleep(0.01)
+    assert path.exists()
+
+
+def test_new_target_requires_explicit_harness_and_launches_in_target_cwd(context, capsys):
+    target, a, _ = context
+    assert invoke(target) == 2
+    assert not target.path.exists()
+    assert invoke(target, "--harness", "alpha") == 0
+    assert read_registration(target)["alpha"]["session_id"] == "alpha-new"
+    assert not HistoryStore(target).index_path.exists()
+    assert json.loads(a.capture.read_text())["cwd"] == str(target.launch_directory)
+    assert "integration" not in capsys.readouterr().err
+
+
+def test_saved_session_resumes_with_clean_identity_and_preserved_user_config(context, monkeypatch):
+    target, a, _ = context
+    store = saved(context)
+    monkeypatch.setenv("ALPHA_SESSION", "unrelated-a")
+    monkeypatch.setenv("BETA_SESSION", "unrelated-b")
+    monkeypatch.setenv("USER_SETTING", "keep-this")
+    monkeypatch.setenv("AUTH_TOKEN", "synthetic-preserved-secret")
+    a.settings["exit"] = 17
+    before = read_registration(target)["agent_id"]
+    assert invoke(target) == 17
+    assert a.requests[-1].session_id == "A"
+    capture = json.loads(a.capture.read_text())
+    assert capture["session_id"] == "A"
+    assert capture["environment"] == {
+        "ALPHA_SESSION": None,
+        "BETA_SESSION": None,
+        "USER_SETTING": "keep-this",
+        "AUTH_TOKEN": "synthetic-preserved-secret",
+    }
+    assert os.environ["ALPHA_SESSION"] == "unrelated-a"
+    assert read_registration(target)["agent_id"] != before
+    assert not store.index_path.exists()
+
+
+def test_print_preserves_new_and_saved_target(context, workspace, monkeypatch, capsys):
+    target, a, _ = context
+    # Native planning itself is adapter-owned; this fake must also obey read-only planning.
+    monkeypatch.setattr(
+        a,
+        "launch",
+        lambda req: LaunchPlan(
+            ("native", "--resume", req.session_id) if req.session_id else ("native",),
+            req.launch_directory,
+            req.environment,
+        ),
+    )
+    before = files(workspace.root)
+    assert invoke(target, "--harness", "alpha", "--print") == 0
+    assert files(workspace.root) == before and not target.path.exists()
+    saved(context)
+    before = files(workspace.root)
+    assert invoke(target, "--print") == 0
+    assert files(workspace.root) == before
+    assert "native --resume A" in capsys.readouterr().out
+
+
+def test_enabled_switch_uses_shared_sync_and_verified_returned_id(context, capsys):
+    target, a, b = context
+    store = saved(context)
+    synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1))
+    assert invoke(target, "--harness", "beta") == 0
+    imported = b.writes[0]
+    assert b.requests[-1].session_id == imported
+    data = read_registration(target)
+    assert data["harness"] == "beta" and data["alpha"]["session_id"] == "A"
+    assert data["beta"]["session_id"] == imported
+    assert a.data("A")["records"][0]["content"]["text"] == "synthetic portable context"
+    assert "prior contents to its provider" in capsys.readouterr().err
+
+
+def test_print_migration_and_failed_migration_do_not_launch_fresh(context, workspace, capsys):
+    target, a, b = context
+    store = saved(context)
+    synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1))
+    before = files(workspace.root)
+    assert invoke(target, "--harness", "beta", "--print") == 0
+    assert files(workspace.root) == before and not b.writes and not b.requests
+    assert "materialize revision 1" in capsys.readouterr().out
+    b.write_error = OSError("synthetic private error")
+    assert invoke(target, "--harness", "beta") == 5
+    assert not b.requests and read_registration(target)["harness"] == "alpha"
+    assert store.import_path.exists()
+    assert "synthetic private error" not in capsys.readouterr().err
+
+
+def test_without_continuity_harnesses_resume_independently(context):
+    target, a, b = context
+    saved(context)
+    b.create("B")
+    # Preserve a known-dead local proof for the synthetic previously used beta runtime.
+    child = b.processes.spawn([sys.executable, "-c", "import time; time.sleep(0.1)"])
+    process = psutil.Process(child.pid)
+    owner = RuntimeOwner("", ProcessIdentity(child.pid, process.create_time()), "old-beta-runtime")
+    register(target, NativeSession("beta", "B", target.launch_directory, owner=owner), b, 1)
+    child.wait(timeout=2)
+    assert invoke(target, "--harness", "alpha") == 0
+    assert a.requests[-1].session_id == "A" and not a.writes and not b.writes
+    assert not HistoryStore(target).index_path.exists()
+
+
+def test_missing_enabled_history_restores_context_but_empty_missing_refuses_launch(context):
+    target, a, b = context
+    store = saved(context)
+    synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1))
+    a.path("A").unlink()
+    assert invoke(target) == 0
+    assert a.requests[-1].session_id == a.writes[0]
+    assert a.requests[-1].session_id != "A"
+
+
+def test_empty_missing_saved_context_never_becomes_a_new_session(context):
+    target, a, b = context
+    saved(context).enable()
+    a.path("A").unlink()
+    assert invoke(target, "--harness", "beta") == 3
+    assert not a.requests and not b.requests and not b.writes
+
+
+def test_launch_lease_blocks_concurrent_attempt_and_allows_child_init(context):
+    target, a, _ = context
+    a.settings["duration"] = 0.3
+    with ThreadPoolExecutor(1) as executor:
+        running = executor.submit(invoke, target, "--harness", "alpha")
+        wait_for(a.capture)
+        assert target.path.exists()  # Init acquired its own target mutation lease.
+        assert not (target.runtime_directory / "launch.json").exists()
+        assert invoke(target, "--harness", "alpha", "--timeout", "10ms") == 6
+        assert running.result(timeout=4) == 0
+    assert len(a.requests) == 1
+
+
+def test_native_exit_keeps_replacement_launch_intent_and_status(context):
+    from git_harness.session import atomic_json
+
+    target, a, _ = context
+    a.settings.update(duration=0.4, exit=17)
+    with ThreadPoolExecutor(1) as executor:
+        running = executor.submit(invoke, target, "--harness", "alpha")
+        wait_for(a.capture)
+        path = target.runtime_directory / "launch.json"
+        atomic_json(path, {"version": 1, "child": None, "foreign": True})
+        before = path.read_bytes()
+        assert running.result(timeout=4) == 17
+    assert path.read_bytes() == before
+
+
+def test_missing_integration_warns_once_without_bounding_child_lifetime(context, capsys):
+    target, a, _ = context
+    a.settings.update(init=False, duration=0.25, exit=19)
+    start = time.monotonic()
+    assert invoke(target, "--harness", "alpha", "--timeout", "10ms") == 19
+    assert time.monotonic() - start >= 0.25
+    assert capsys.readouterr().err.count("native integration did not confirm init") == 1
+    assert not target.path.exists()
+    assert not (target.runtime_directory / "launch.json").exists()
+
+
+def test_native_signal_exit_status_is_returned(context):
+    target, a, _ = context
+    a.settings["signal"] = True
+    assert invoke(target, "--harness", "alpha") == 143
+
+
+def test_restored_descriptor_launch_uses_live_handoff_and_old_adapter_recheck(context):
+    target, a, b = context
+    a.create("A")
+    register(target, NativeSession("alpha", "A", target.launch_directory), a, 1)
+    assert invoke(target, "--harness", "beta") == 0
+    assert read_registration(target)["harness"] == "beta"
+    assert read_registration(target)["alpha"]["session_id"] == "A"
+    assert b.requests[-1].session_id is None
+
+
+@pytest.mark.parametrize("preview", [False, True])
+@pytest.mark.parametrize(
+    "mode,code",
+    [
+        ("active", 6),
+        ("unknown", 5),
+        ("unsupported", 5),
+        ("error", 5),
+    ],
+)
+def test_absent_descriptor_still_guards_canonical_source_before_native_write(
+    context, workspace, preview, mode, code
+):
+    from git_harness.harnesses.base import Activity, Capability, ProbeResult, Unsupported
+
+    target, a, b = context
+    store = saved(context)
+    synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1))
+    target.path.unlink()
+    before = files(workspace.root)
+    calls = []
+
+    def probe(request):
+        calls.append(request.session)
+        if mode == "error":
+            raise OSError("sensitive fake activity failure")
+        return {
+            "active": ProbeResult(True, Activity.BUSY, "active canonical source"),
+            "unknown": ProbeResult(None, Activity.UNKNOWN, "unknown"),
+            "unsupported": Unsupported(Capability.PROBE, "unsupported"),
+        }[mode]
+
+    a.probe = probe
+    args = ["--print"] if preview else []
+    assert invoke(target, "--harness", "beta", *args) == code
+    assert len(calls) == 1 and (calls[0].harness, calls[0].session_id) == ("alpha", "A")
+    assert not b.writes and not b.requests and not target.path.exists()
+    assert store.index_path.read_bytes() == before[store.index_path][2]
+    if preview:
+        assert files(workspace.root) == before
+
+
+def test_absent_descriptor_inactive_source_can_restore_and_launch(context):
+    target, a, b = context
+    store = saved(context)
+    synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1))
+    target.path.unlink()
+    assert invoke(target, "--harness", "beta") == 0
+    assert b.requests[-1].session_id == b.writes[0]
+    assert read_registration(target)["beta"]["session_id"] == b.writes[0]
+    assert len(store.snapshot().events) == 1 and a.path("A").exists()
+
+
+def test_source_reactivated_during_final_native_read_is_rechecked_before_materialization(context):
+    target, a, b = context
+    store = saved(context)
+    synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1))
+    target.path.unlink()
+    original = a.read_history
+
+    def reactivated(request):
+        result = original(request)
+        a.active.add("A")
+        return result
+
+    a.read_history = reactivated
+    before = store.index_path.read_bytes()
+    assert invoke(target, "--harness", "beta") == 6
+    assert not b.writes and not b.requests and store.index_path.read_bytes() == before
+
+
+def test_absent_descriptor_also_checks_saved_destination_from_canonical_map(context):
+    target, a, b = context
+    store = saved(context)
+    result = synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="beta"))
+    target.path.unlink()
+    b.active.add(result.target_session_id)
+    before = store.index_path.read_bytes()
+    assert invoke(target, "--harness", "beta") == 6
+    assert len(b.writes) == 1 and not b.requests and store.index_path.read_bytes() == before
+
+
+def test_source_change_during_activity_proof_invalidates_launch_snapshot(context):
+    target, a, b = context
+    store = saved(context)
+    synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1))
+    target.path.unlink()
+    original = a.probe
+
+    def changed(request):
+        event = PortableEvent(
+            "new",
+            Provenance("fixture", "source", 1),
+            EventKind.MESSAGE,
+            MessageContent("new source turn"),
+            Role.USER,
+        )
+        a.append("A", event)
+        synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="alpha"))
+        return original(request)
+
+    a.probe = changed
+    assert invoke(target, "--harness", "beta", "--print") == 6
+    assert not b.writes and not b.requests and not target.path.exists()
+    assert len(store.snapshot().events) == 2
+
+
+def new_turn(text):
+    return PortableEvent(
+        "incoming",
+        Provenance("fixture", "source", 1),
+        EventKind.MESSAGE,
+        MessageContent(text),
+        Role.USER,
+    )
+
+
+def test_canonical_extension_during_launch_planning_refuses_stale_context(context, monkeypatch):
+    import git_harness.launch as launch
+
+    target, a, b = context
+    store = saved(context)
+    synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1))
+    before = target.path.read_bytes()
+    original = b.launch
+
+    def advancing(request):
+        a.append("A", new_turn("arrived during native argument planning"))
+        synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="alpha"))
+        return original(request)
+
+    b.launch = advancing
+    monkeypatch.setattr(
+        launch.subprocess, "Popen", lambda *a, **k: pytest.fail("stale plan spawned")
+    )
+    assert invoke(target, "--harness", "beta") == 6
+    assert target.path.read_bytes() == before and len(b.writes) == 1
+    assert store.snapshot().revision == 2 and len(store.snapshot().events) == 2
+    assert len(b.data(b.writes[0])["records"]) == 1
+
+
+@pytest.mark.parametrize(
+    "change", ["extension", "mapping", "pending-import", "segment", "missing-native"]
+)
+def test_history_change_between_prepare_and_spawn_refuses_and_preserves_it(
+    context, monkeypatch, change
+):
+    import git_harness.launch as launch
+
+    target, a, b = context
+    store = saved(context)
+    synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1))
+    original = launch.prepare
+    before = target.path.read_bytes()
+
+    def interleaved(*args, **kwargs):
+        data, prepared = original(*args, **kwargs)
+        if change == "extension":
+            a.append("A", new_turn("arrived after prepare"))
+            synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="alpha"))
+        elif change == "mapping":
+            value = b.data(prepared.session_id)
+            value["records"].append({"omitted": "private_reasoning"})
+            b.save(prepared.session_id, value)
+            synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="beta"))
+            assert store.snapshot().revision == prepared.revision
+            assert (
+                store.snapshot()
+                .sessions[
+                    next(
+                        key
+                        for key, entry in store.snapshot().sessions.items()
+                        if entry.source.session_id == prepared.session_id
+                    )
+                ]
+                .cursor.record_count
+                == 2
+            )
+        elif change == "pending-import":
+            with store.writer(timeout=1) as writer:
+                writer.begin_import("beta")
+        elif change == "segment":
+            path = store.root / store.snapshot().segments[-1].name
+            path.write_bytes(path.read_bytes() + b"unindexed canonical tail\n")
+        else:
+            b.path(prepared.session_id).unlink()
+        return data, prepared
+
+    monkeypatch.setattr(launch, "prepare", interleaved)
+    monkeypatch.setattr(
+        launch.subprocess, "Popen", lambda *a, **k: pytest.fail("stale plan spawned")
+    )
+    assert invoke(target, "--harness", "beta") == 6
+    assert len(b.writes) == 1 and target.path.read_bytes() == before
+    if change == "extension":
+        assert store.snapshot().revision == 2
+    if change == "pending-import":
+        assert store.import_path.exists() and store.snapshot().pending_import
+
+
+@pytest.mark.parametrize("phase", ["planning", "after-prepare"])
+def test_disabled_history_enabled_after_plan_refuses_spawn(context, monkeypatch, phase):
+    import git_harness.launch as launch
+
+    target, a, _ = context
+    store = saved(context)
+    before = target.path.read_bytes()
+    if phase == "planning":
+        original = a.launch
+
+        def enable(request):
+            store.enable()
+            return original(request)
+
+        a.launch = enable
+    else:
+        original = launch.prepare
+
+        def enable(*args, **kwargs):
+            result = original(*args, **kwargs)
+            store.enable()
+            return result
+
+        monkeypatch.setattr(launch, "prepare", enable)
+    monkeypatch.setattr(
+        launch.subprocess, "Popen", lambda *a, **k: pytest.fail("disabled plan spawned")
+    )
+    assert invoke(target) == 6
+    assert store.index_path.exists() and store.snapshot().revision == 0
+    assert target.path.read_bytes() == before and not a.writes
+
+
+def test_print_detects_changed_history_after_existing_destination_plan(context, monkeypatch):
+    target, a, b = context
+    store = saved(context)
+    synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="beta"))
+
+    def advancing(request):
+        a.append("A", new_turn("external source change during print"))
+        synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="alpha"))
+        return LaunchPlan(("native", "--resume", request.session_id), request.launch_directory, {})
+
+    monkeypatch.setattr(b, "launch", advancing)
+    assert invoke(target, "--harness", "beta", "--print") == 6
+    assert len(b.writes) == 1 and store.snapshot().revision == 2
+    assert read_registration(target)["harness"] == "alpha"
+
+
+def test_spawn_serializes_history_writers_then_releases_before_waiting(context, monkeypatch):
+    import git_harness.launch as launch
+    from git_harness.errors import GitHarnessError
+
+    target, a, _ = context
+    store = HistoryStore(target)
+    original = launch.subprocess.Popen
+
+    def attempt_writer():
+        try:
+            store.enable(timeout=0.02)
+        except GitHarnessError as error:
+            return error.code
+        return "unexpected-success"
+
+    def spawn(*args, **kwargs):
+        with ThreadPoolExecutor(1) as executor:
+            assert executor.submit(attempt_writer).result(timeout=1) == "lock_timeout"
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(launch.subprocess, "Popen", spawn)
+    a.settings["duration"] = 0.5
+    with ThreadPoolExecutor(1) as executor:
+        running = executor.submit(invoke, target, "--harness", "alpha")
+        wait_for(a.capture)
+        # Native init acquired its mutation lock; history lease also ended after spawn.
+        assert target.path.exists()
+        assert store.enable(timeout=0.05).revision == 0
+        assert running.result(timeout=3) == 0
+
+
+def test_native_extension_after_prepare_is_verified_without_reimport(context, monkeypatch):
+    import git_harness.launch as launch
+
+    target, a, b = context
+    store = saved(context)
+    synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1))
+    original = launch.prepare
+
+    def interleaved(*args, **kwargs):
+        result = original(*args, **kwargs)
+        a.append("A", new_turn("native turn not yet checkpointed"))
+        return result
+
+    monkeypatch.setattr(launch, "prepare", interleaved)
+    monkeypatch.setattr(
+        launch.subprocess, "Popen", lambda *a, **k: pytest.fail("stale native context")
+    )
+    assert invoke(target, "--harness", "beta") == 6
+    assert store.snapshot().revision == 1  # Final verification is memory-only.
+    assert len(b.writes) == 1 and len(b.data(b.writes[0])["records"]) == 1
+    assert len(a.data("A")["records"]) == 2 and read_registration(target)["harness"] == "alpha"
+
+
+@pytest.mark.parametrize("available,code", [(True, 6), (None, 5)])
+def test_older_recorded_writer_blocks_switch_to_third_harness(
+    context, workspace, monkeypatch, available, code
+):
+    from git_harness.harnesses.base import Activity, ProbeResult
+
+    target, a, b = context
+    store = saved(context)
+    result = synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="beta"))
+    a.append("A", new_turn("canonical source advances beyond old beta mapping"))
+    synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="alpha"))
+    b.probe = lambda _: ProbeResult(
+        available, Activity.BUSY if available else Activity.UNKNOWN, "older mapped writer"
+    )
+    gamma = RunHarness("gamma", workspace.root / "native", target)
+    monkeypatch.setitem(HARNESSES, "gamma", gamma)
+    before = store.index_path.read_bytes()
+    assert invoke(target, "--harness", "gamma") == code
+    assert not gamma.writes and not gamma.requests and store.index_path.read_bytes() == before
+    assert len(b.data(result.target_session_id)["records"]) == 1
+    assert read_registration(target)["harness"] == "alpha"
+
+
+def test_orphaned_import_is_not_disabled_history_and_never_plans_launch(context, monkeypatch):
+    import git_harness.launch as launch
+
+    target, a, b = context
+    store = saved(context)
+    b.fail_readback = True
+    with pytest.raises(launch.GitHarnessError):
+        synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="beta"))
+    private = store.import_path.read_bytes()
+    store.index_path.unlink()
+    for path in store.root.glob("*.jsonl"):
+        path.unlink()
+    a.requests.clear()
+    monkeypatch.setattr(
+        launch.subprocess, "Popen", lambda *a, **k: pytest.fail("orphaned import spawn")
+    )
+    assert invoke(target) == 6
+    assert not a.requests and store.import_path.read_bytes() == private
+    assert not store.index_path.exists() and len(b.writes) == 1
+    assert store.status()["status"] == "conflict"
+
+
+def test_matching_pending_pin_cannot_authorize_final_spawn(context):
+    import git_harness.launch as launch
+
+    target, a, b = context
+    store = saved(context)
+    b.fail_readback = True
+    with pytest.raises(launch.GitHarnessError):
+        synchronize(store, {a.name: a, b.name: b}, {}, SyncRequest(1, harness="beta"))
+    pin = store.pin()
+    assert pin.import_sha256 is not None
+    before = store.import_path.read_bytes()
+    with pytest.raises(launch.GitHarnessError) as error, store.unchanged(pin, 1):
+        pytest.fail("unresolved import authorized a launch boundary")
+    assert error.value.exit_code == 6 and store.import_path.read_bytes() == before
+
+
+def test_history_writer_timeout_is_not_reported_as_duplicate_launch(context):
+    target, a, b = context
+    store = saved(context)
+    store.enable()
+    before = store.index_path.read_bytes()
+    with store.writer(timeout=1):
+        assert invoke(target, "--timeout", "10ms") == 5
+    assert not a.requests and not b.requests and not a.writes and not b.writes
+    assert store.index_path.read_bytes() == before
+
+
+def test_actual_final_verification_allows_cold_read_but_public_print_does_not(
+    context, monkeypatch, capsys
+):
+    from git_harness.errors import GitHarnessError
+
+    target, a, _ = context
+    store = saved(context)
+    synchronize(store, HARNESSES, {}, SyncRequest(2))
+    original = a.read_history
+    intents = []
+
+    def cold_read(request):
+        intents.append(request.dry_run)
+        if request.dry_run:
+            raise GitHarnessError("cold_preview", "native initialization refused", 5)
+        return original(request)
+
+    monkeypatch.setattr(a, "read_history", cold_read)
+    before = store.index_path.read_bytes()
+    assert invoke(target, "--print") == 5
+    capsys.readouterr()
+    assert intents == [True] and store.index_path.read_bytes() == before
+    intents.clear()
+    assert invoke(target) == 0
+    assert len(intents) >= 2 and not any(intents)
+    assert store.index_path.read_bytes() == before and not a.writes

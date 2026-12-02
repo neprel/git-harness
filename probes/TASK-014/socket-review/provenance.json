@@ -1,0 +1,11 @@
+{
+  "checkpoint": "da96ada",
+  "script_sha256": "34ba93d9e13a94cb5fce5c047393ed6a589590d1bebad24273fc543da3afcc24",
+  "embedded_sources_match": [
+    "pty-socket-controller.py",
+    "recorder-socket.ts"
+  ],
+  "verified_root_js_modules": 165,
+  "image_source": "a65334f3c79f143e7b10ac907314422ae88b767c",
+  "independent_driver_matches": true
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "client": "antigravity",
+    "selected_nodes": [
+      "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers"
+    ],
+    "scope": "targeted diagnostic only",
+    "docker_start_exit": 0,
+    "inner_exit": 0,
+    "mounts": [],
+    "network": "none",
+    "image": "sha256:ddb40b77d46e11b4bdfd255b71c33dfd57f43797c444108ddf9ac812fcd15fe0",
+    "report_export_exit": 0,
+    "report": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scope": "targeted failed-node diagnostic only",
+      "client": "antigravity",
+      "exit": 0,
+      "selected_nodes": [
+        "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers"
+      ],
+      "failure_facts": [],
+      "observations": [
+        {
+          "primary_native_canonical_events": 7,
+          "final_history_after_normal_exit": true,
+          "persisted_native_core_equal": true,
+          "persisted_native_loss_counts_equal": true,
+          "displayed_trigger_events_not_persisted": 3
+        }
+      ]
+    },
+    "container_remove_exit": 0,
+    "container_absence_verified": true,
+    "diagnostic_failed": false
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "audited_root_invocations": 2,
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "version": {
+    "exit": 0
+  },
+  "exec": {
+    "exit": 0
+  },
+  "provider_rejections": [],
+  "provider_requests": 4,
+  "proxy_requests": [
+    {
+      "method": "CONNECT",
+      "destination": "raw.githubusercontent.com:443",
+      "action": "rejected_without_tunnel"
+    }
+  ],
+  "rollouts": [
+    "sessions/2026/11/27/rollout-2026-11-27T21-15-38-01a21edd-2114-7f00-a401-4ad1ac2ac629.jsonl"
+  ],
+  "completed_turns": 2,
+  "result": "passed"
+}

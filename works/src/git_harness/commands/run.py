@@ -1,0 +1,69 @@
+"""Plan, start or resume a target harness."""
+
+import os
+import shlex
+import sys
+from argparse import ArgumentParser, Namespace
+
+from ..defaults import DEFAULTS
+from ..errors import ExitCode
+from ..harnesses import HARNESSES, harness_names
+from ..history import HistoryStore
+from ..launch import interactive, prepare
+from ..session import resolve_target
+
+
+class RunCommand:
+    name = "run"
+    description = "Plan, start or resume a target harness."
+
+    def configure(self, parser: ArgumentParser) -> None:
+        parser.add_argument(
+            "--harness",
+            choices=harness_names(),
+            default=DEFAULTS.automatic,
+            help="saved harness if omitted; required for a new target",
+        )
+        parser.add_argument(
+            "--print",
+            dest="print_only",
+            action="store_true",
+            default=DEFAULTS.flag,
+            help="print the launch plan without writing or launching",
+        )
+
+    def execute(self, args: Namespace) -> int:
+        target = resolve_target(args.target, args.launch_directory, args.environment, create=True)
+        store = HistoryStore(target, args.environment)
+        environment = dict(os.environ)
+
+        def warning(message):
+            print(f"warning: {message}", file=sys.stderr)
+
+        if args.print_only:
+            _, prepared = prepare(
+                target,
+                store,
+                HARNESSES,
+                environment,
+                args.harness,
+                args.timeout,
+                preview=True,
+                warning=warning,
+            )
+            if prepared.migration:
+                print(
+                    f"materialize revision {prepared.revision} into a new "
+                    f"{prepared.harness} session"
+                )
+                print(
+                    f"launch {prepared.harness} with the verified returned native ID "
+                    f"in {target.launch_directory}"
+                )
+            else:
+                print(f"cwd: {prepared.plan.cwd}")
+                print(shlex.join(prepared.plan.argv))
+            return ExitCode.SUCCESS
+        return interactive(
+            target, store, HARNESSES, environment, args.harness, args.timeout, warning=warning
+        )

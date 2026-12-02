@@ -1,0 +1,17 @@
+{
+  "probes/TASK-011/owned-core-provider-bootstrap-r1/report.json": "d13fdb557dc107590af7b5d74cfda4ab308a5ba2d67260db6999b453e6b55e5a",
+  "probes/TASK-011/owned-core-provider-bootstrap-r1/driver.stdout": "d13fdb557dc107590af7b5d74cfda4ab308a5ba2d67260db6999b453e6b55e5a",
+  "probes/TASK-011/owned-core-provider-bootstrap-r1/driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "probes/TASK-011/owned-core-provider-bootstrap-r1/executed-hooks.json": "6fe2bbb7c2f73fdcfcce53064e69bfee501a9b7d2df6d84f46d128e8fcd7fb06",
+  "probes/TASK-011/owned-core-provider-bootstrap-r1/commands.json": "13af5ec4d7c4c19c2d5e82b8d6a71ba9e13936ab1c373be98e42daf1d46e1967",
+  "probes/TASK-011/owned-core-provider-bootstrap-r1/observer-bootstrap-exception.jsonl": "d1ec68e731b66f7604a2d669dab591de31c09732c208611bf0b9afb75db0d15e",
+  "probes/TASK-011/owned-core-provider-bootstrap-r1/driver.json": "f5a6e6a0bb0559beb554cd8527c5b2ac7374a4d71d67c22e3c1b7d06285eaadb",
+  "probes/TASK-011/owned-core-provider-bootstrap-r1/provider-http.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "probes/TASK-011/owned-core-provider-bootstrap-r1/release-busy-provider": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "probes/TASK-011/owned-core-provider-bootstrap-r1/capsule-final/manifest.json": "12e4ee91080bd897e64b5cb9e7a6e108f3823c101a7884f0f4d0adc300b6860a",
+  "probes/TASK-011/owned-core-provider-bootstrap-r1/capsule-final/core/.gitignore": "d0cc630484b0ec0d776eea214f52b637cdc29a5ba757960da42188f46f11c3ad",
+  "probes/TASK-011/owned-core-provider-bootstrap-r1/capsule-final/core/AGENTS.md": "be898ce5ad00d1e38a0748dbea160aad09ac15ce8b45bcd5bbd53b21ce514e93",
+  "probes/TASK-011/owned-core-provider-bootstrap-r1/capsule-final/native/hooks.json": "6fe2bbb7c2f73fdcfcce53064e69bfee501a9b7d2df6d84f46d128e8fcd7fb06",
+  "probes/TASK-011/owned-core-provider-bootstrap-r1/capsule-final/native/config.toml": "7db35cbdd3258fcc1c26fec88328a61494eab80fb51c8f26024db2415bc5a461",
+  "probes/TASK-011/owned-core-provider-bootstrap-r1/provider-final/manifest.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

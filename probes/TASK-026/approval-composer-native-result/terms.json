@@ -1,0 +1,63 @@
+{
+  "stage": "spawn",
+  "acceptance": false,
+  "normal_server_token_configured": true,
+  "client_token_same_source": true,
+  "actions": [
+    "theme",
+    "terms_focus",
+    "terms_right",
+    "terms",
+    "trust"
+  ],
+  "frames": [],
+  "terminal_protocol_replies": [],
+  "owner": {
+    "pid": 67,
+    "birth": 1796101124.46
+  },
+  "native_tmux": {
+    "socket": "/tmp/task026-native-i1va5atr/sock",
+    "pane_id": "%0",
+    "native_pid": 67,
+    "native_birth": 1796101124.46,
+    "attached_client_pid": 82,
+    "native_executable_verified": true,
+    "native_pid_differs_from_client": true,
+    "native_pane_environment": true,
+    "native_cwd": "/tmp/task026-context/work"
+  },
+  "submission": {},
+  "cursor_diagnostic": {
+    "x": 2,
+    "y": 8,
+    "within_fixed_geometry": true
+  },
+  "exit_before_cleanup": null,
+  "error_type": "AssertionError",
+  "error_reason": "",
+  "error_locations": [
+    {
+      "file": "approval_probe.py",
+      "function": "controller",
+      "line": 286
+    }
+  ],
+  "last_frame": [
+    "     \u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+    "    \u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.1 Pro (Low)",
+    "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work",
+    "> Accept-edits mode: file edits auto-approved (shift+tab to cycle)",
+    "? for shortcuts                                                                      accept-edits \u00b7 Gemini 3.1 Pro \u00b7 low",
+    "TASK026_USER_STATUS"
+  ],
+  "forced": true,
+  "exit": -9,
+  "provider": {
+    "discovery": 0,
+    "main": 0,
+    "requests": [],
+    "rejected": [],
+    "fixed_auxiliary": []
+  }
+}

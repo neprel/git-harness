@@ -1,0 +1,158 @@
+{
+  "pid": 125,
+  "arguments": [
+    "--standalone",
+    "--prompt",
+    "TASK013_FIRST_SYNTHETIC_PROMPT"
+  ],
+  "forced_kill": true,
+  "actions": [
+    "type /new",
+    "submit /new",
+    "type TASK013_SECOND_SYNTHETIC_PROMPT",
+    "submit TASK013_SECOND_SYNTHETIC_PROMPT",
+    "type /task013-return",
+    "submit /task013-return"
+  ],
+  "exit": -9,
+  "stage": "returned",
+  "original": "ses_de04ca67dffegkw6O8bjL8MZTe",
+  "second": "ses_de04c9dcbffe5yjNcVmJxKldYi",
+  "events": [
+    {
+      "kind": "setup",
+      "nonce": "15b28578-37f9-4c93-b4eb-f94b9c00b79a",
+      "pid": 125,
+      "birth": "20790063",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "location": {
+        "directory": "/tmp/task013/work",
+        "project": {
+          "id": "32d87291988f0ae7eac77265c26add64fff5f30d",
+          "directory": "/tmp/task013/work",
+          "canonical": "/tmp/task013/work"
+        }
+      }
+    },
+    {
+      "kind": "server-info",
+      "nonce": "15b28578-37f9-4c93-b4eb-f94b9c00b79a",
+      "pid": 125,
+      "birth": "20790063",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "server": {
+        "pid": 132,
+        "version": "2.0.23",
+        "urls": [
+          "http://127.0.0.1:33255"
+        ]
+      }
+    },
+    {
+      "kind": "route",
+      "nonce": "15b28578-37f9-4c93-b4eb-f94b9c00b79a",
+      "pid": 125,
+      "birth": "20790063",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "route": {
+        "type": "home"
+      }
+    },
+    {
+      "kind": "route",
+      "nonce": "15b28578-37f9-4c93-b4eb-f94b9c00b79a",
+      "pid": 125,
+      "birth": "20790063",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "route": {
+        "type": "session",
+        "sessionID": "ses_de04ca67dffegkw6O8bjL8MZTe"
+      }
+    },
+    {
+      "kind": "activation-start",
+      "nonce": "15b28578-37f9-4c93-b4eb-f94b9c00b79a",
+      "pid": 125,
+      "birth": "20790063",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "activation": {
+        "token": "ed150d56-c170-4da6-b6c4-854b411e5ef4",
+        "sessionID": "ses_de04ca67dffegkw6O8bjL8MZTe"
+      }
+    },
+    {
+      "kind": "succeeded",
+      "nonce": "15b28578-37f9-4c93-b4eb-f94b9c00b79a",
+      "pid": 125,
+      "birth": "20790063",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "sessionID": "ses_de04ca67dffegkw6O8bjL8MZTe"
+    },
+    {
+      "kind": "activation-end",
+      "nonce": "15b28578-37f9-4c93-b4eb-f94b9c00b79a",
+      "pid": 125,
+      "birth": "20790063",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "expected": {
+        "token": "ed150d56-c170-4da6-b6c4-854b411e5ef4",
+        "sessionID": "ses_de04ca67dffegkw6O8bjL8MZTe"
+      },
+      "reason": "route-change"
+    },
+    {
+      "kind": "route",
+      "nonce": "15b28578-37f9-4c93-b4eb-f94b9c00b79a",
+      "pid": 125,
+      "birth": "20790063",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "route": {
+        "type": "home",
+        "location": {
+          "directory": "/tmp/task013/work"
+        }
+      }
+    },
+    {
+      "kind": "route",
+      "nonce": "15b28578-37f9-4c93-b4eb-f94b9c00b79a",
+      "pid": 125,
+      "birth": "20790063",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "route": {
+        "type": "session",
+        "sessionID": "ses_de04c9dcbffe5yjNcVmJxKldYi"
+      }
+    },
+    {
+      "kind": "activation-start",
+      "nonce": "15b28578-37f9-4c93-b4eb-f94b9c00b79a",
+      "pid": 125,
+      "birth": "20790063",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "activation": {
+        "token": "220cec7d-33cc-48a0-9b39-6d0cb31b666d",
+        "sessionID": "ses_de04c9dcbffe5yjNcVmJxKldYi"
+      }
+    },
+    {
+      "kind": "succeeded",
+      "nonce": "15b28578-37f9-4c93-b4eb-f94b9c00b79a",
+      "pid": 125,
+      "birth": "20790063",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "sessionID": "ses_de04c9dcbffe5yjNcVmJxKldYi"
+    }
+  ]
+}

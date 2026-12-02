@@ -1,0 +1,36 @@
+{
+  "name": "CI",
+  "on": {
+    "pull_request": {},
+    "push": {
+      "branches": [
+        "main"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "defaults": {
+    "run": {
+      "shell": "bash",
+      "working-directory": "works"
+    }
+  },
+  "concurrency": {
+    "group": "ci-${{ github.workflow }}-${{ github.ref }}",
+    "cancel-in-progress": true
+  },
+  "jobs": {
+    "portable": {
+      "uses": "./.github/workflows/_portable.yml"
+    },
+    "native-foundation": {
+      "uses": "./.github/workflows/_native-foundation.yml"
+    },
+    "native-acceptance": {
+      "uses": "./.github/workflows/_native-acceptance.yml"
+    }
+  }
+}

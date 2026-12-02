@@ -1,0 +1,89 @@
+# Registration and check
+
+`init --harness codex --session ID` registers an explicitly identified native
+session without launching it. Supply endpoints explicitly for another session;
+caller environment endpoints are never used to enrich that identity. Native
+adapters generally return unsupported discovery/probe in this build. OpenCode's
+configured Linux 2.0.23 TUI plugin registers its owned context and supports probe;
+shell discovery without that owned channel remains unsupported. Automatic
+`init` therefore returns exit 4 until a verified adapter is installed. Explicit
+registration does not claim the session is live.
+
+Target lookup resolves relative to the command launch directory, in order:
+the explicit file, `TARGET/agent.json`, `TARGET/.harness/agent.json`. An invalid
+first file fails without falling back. `GIT_HARNESS_DIR` and `GIT_HARNESS_FILE`
+replace the conventional names. `init` creates the nested registration in an
+existing directory, or a specified new `.json` file in an existing parent.
+For a conventional registration, directory lookup uses the parent of the
+configured session directory for launch. Both `PROJECT` and `PROJECT/.harness`
+therefore launch from `PROJECT`; configured directory/filename names work the
+same way. A direct file target uses its parent, even when that file is inside
+the configured session directory. A directory layout that resolves outside those conventions is
+ambiguous; use an explicit file target. Symlink file aliases share one lock.
+
+When no candidate exists, lookup still completes the configured directory and
+filename. A path ending in the configured directory appends only the filename;
+an explicit configured filename or `.json` path stays unchanged. Completion
+creates nothing. Commands that need a registration reject a missing file.
+The launch rules above apply to new discovery or launch. Existing runtimes keep
+their exact descriptor-bound captured launch context across directory, file and
+symlink references. Missing ownership proof stays unknown; retained enrollment
+identities do not repair it.
+
+`agent.json` contains the current harness, its native ID, all previously used
+native IDs and an animal name with a four-character alphanumeric suffix from
+unique-namer. The same verified runtime retains its agent ID. A new runtime
+or harness gets a new label after the previous owner is proved obsolete.
+Current endpoints replace stale endpoints; history is preserved.
+
+Adapters must provide stable runtime evidence: native identity, fixed launch
+directory, a runtime identifier, and the native owner process PID and OS process
+creation timestamp. A hook must identify that process rather than its temporary
+CLI child. A process with the same native session ID but a different creation
+time or runtime identifier is a different runtime. A live previous owner blocks
+replacement. Missing ownership proof requires a definite offline native probe;
+unknown availability fails with exit 5. Delayed hooks with dead process evidence
+cannot overwrite a new registration. A restored cross-harness descriptor requires
+an exact live run handoff (previous descriptor digest, boot, launcher/child proof
+and requested harness/session), then a fresh old-session probe through its own
+adapter under the target mutation lock, including a valid handoff whose old local
+process proof is dead/stale. A present unverified launch intent refuses replacement.
+The handoff never substitutes for native
+inactivity proof. Active, unknown, unsupported and failed probes refuse replacement;
+ordinary unrelated cross-harness init retains its conservative rejection. See
+[history and launch](history.md) for the launch lease and recovery behavior.
+
+The local proof is stored beside the descriptor in `.FILENAME.runtime/`, with
+owner-only permissions on newly created runtime directories and files. It binds
+the descriptor digest to runtime identity and a versioned OS boot digest.
+Linux uses `/proc/sys/kernel/random/boot_id`; macOS uses a bounded absolute
+`/usr/sbin/sysctl -n kern.bootsessionuuid` query. The digest is cached only in the
+current process. A PID match alone is insufficient. Valid foreign-boot proof is
+stale. Legacy random-node or malformed boot proof is unknown and cannot authorize
+replacement or signaling. Unverified platforms, including Windows, fail closed
+for runtime ownership; no Windows integration support is claimed. Descriptor edits invalidate the proof. Proof is local operational
+evidence, not an authentication credential or a tamper-resistant security token.
+The directory's `.gitignore` excludes its contents, including the OS mutation
+lock. Do not force-add runtime files. Descriptor/history tracking is opt-in;
+this CLI does not commit or push. History may contain private code or credentials;
+Git history retains deleted data.
+
+Mutation locks are OS locks with bounded acquisition, automatically released on
+process exit. Aliases lock the canonical file. Publication writes and fsyncs a
+private temporary file, then replaces the descriptor atomically. Ownership proof
+is published first and retains the previous descriptor digest. An interrupted or
+failed descriptor publication therefore leaves the prior descriptor and its
+proof usable. A subsequent mutation reconciles obsolete proof entries.
+
+`check --json` reports `agent_id`, `harness`, `session_id`, `available`, `status`,
+`transports`, `watchers`, `timers`, `history` and the resolved `target`. Check
+creates no directories, lock files, or records and does not launch services or inference.
+Availability is true/false/null; exits are 0/3/5 respectively. A saved descriptor,
+transcript or pane alone never proves reachability. Worker inspection reports IDs, optional names, PID and running/stale/unknown
+status; JSON/verbose output includes saved metadata. It briefly probes existing
+OS leases without changing file contents. Missing worker directories yield empty
+lists; inaccessible or malformed metadata stays unknown. History inspection
+reports disabled, enabled, import_pending, recovery_required or conflict, with
+revision/event/segment counts for validated stores. It never emits transcript
+content or performs recovery; see [history](history.md). Native adapters currently produce
+unknown availability, even for an explicitly registered session.

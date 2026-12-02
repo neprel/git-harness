@@ -1,0 +1,17 @@
+{
+  "result": "passed",
+  "runtime_imports": false,
+  "concurrent_atomic_counter": {
+    "requests": 11,
+    "new_turn_requests": 9,
+    "unrelated_requests": 2,
+    "new_turn_has_imported_context": true
+  },
+  "imports": [
+    "io",
+    "os",
+    "tempfile",
+    "threading",
+    "time"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "native_invocations": 0,
+  "renderer_source_exact_6ed": true,
+  "split_raw_contiguous_match": false,
+  "split_raw_current_rendered_match": true,
+  "stale_raw_match_current_rendered_absent": true,
+  "owned_renderer_directory_removed": true,
+  "raw_frame_exported": false,
+  "image": "sha256:ddb40b77d46e11b4bdfd255b71c33dfd57f43797c444108ddf9ac812fcd15fe0",
+  "container_absence_verified": true
+}

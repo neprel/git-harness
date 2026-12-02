@@ -1,0 +1,629 @@
+"""Control startup/consent/fixture boundaries without invoking Native programs."""
+
+import os
+import subprocess
+from types import SimpleNamespace
+
+import pytest
+
+from git_harness.harnesses import HARNESSES
+from git_harness.harnesses.antigravity import history
+from git_harness.harnesses.base import ConfigureResult
+from tests.native.cycle_controller import Cycle, claude_consent
+from tests.native.cycle_profiles import prepare
+from tests.native.cycle_protocol import UNRELATED
+
+
+def test_failed_cycle_exports_primary_site_without_private_child_data(tmp_path):
+    import json
+
+    from tests.native.test_cross_harness_cycle import record_cycle_failure
+
+    out = tmp_path / "case"
+    out.mkdir()
+    private = "PRIVATE_CYCLE_BODY_TOKEN"
+    report = {"result": "incomplete", "controller_exit": 1}
+    record_cycle_failure(
+        out,
+        report,
+        {
+            "error_type": "TimeoutError",
+            "error_file": "cycle_controller.py",
+            "error_line": 330,
+            "phases": [{"stage": "closed"}, {"stage": "starting", "harness": "claude"}],
+            "main": [0, 0, 0, 0, 0, 0],
+            "aux": [0, 1, 0, 0, 0, 0],
+            "provider_rejections": [private],
+            "forced_cleanup": True,
+            "private_frame": private,
+        },
+    )
+    encoded = (tmp_path / "native-failure.json").read_text()
+    assert private not in encoded and len(encoded.encode()) < 2048
+    facts = json.loads(encoded)
+    assert facts["error_line"] == 330 and facts["error_file"] == "cycle_controller.py"
+    assert facts["error_type"] == "TimeoutError" and facts["stage"] == "starting"
+    assert facts["observation"] == {
+        "cycle_phases": 2,
+        "wait_call_line": None,
+        "provider_rejections": 1,
+        "forced_cleanup": True,
+        "provider_main": 0,
+        "provider_aux": 1,
+    }
+
+
+@pytest.mark.parametrize("prior_turns", [1, 5])
+def test_controlled_codex_seed_round_trips_actual_codec_and_core(
+    tmp_path, monkeypatch, prior_turns, codex_import_provider
+):
+    from git_harness.harnesses.codex import adapter as codex_adapter
+    from git_harness.history import HistoryStore
+    from git_harness.session import Target
+    from tests.native.cycle_controller import neutral, pairs
+    from tests.native.cycle_profiles import seed_source
+    from tests.support.workspace import Workspace
+
+    workspace = Workspace(tmp_path / "private")
+    # Only platform availability is modeled; no Native support claim on macOS.
+    monkeypatch.setattr(codex_adapter, "supported_platform", lambda: True)
+    target = Target(workspace.work / ".sessions/cycle.json", workspace.work)
+    monkeypatch.setattr(subprocess, "Popen", lambda *a, **k: pytest.fail("Native process"))
+    sid = seed_source(target, workspace.environment, prior_turns=prior_turns)
+    snapshot = HistoryStore(target).snapshot()
+    assert neutral(snapshot.events) == pairs(prior_turns - 1)
+    assert len(snapshot.events) == 2 * prior_turns
+    assert any(mapping.source.session_id == sid for mapping in snapshot.sessions.values())
+
+
+def test_completion_diagnostic_launches_only_codex_with_ten_fixture_messages(tmp_path, monkeypatch):
+    from tests.native import cycle_controller as controller
+
+    case = object.__new__(Cycle)
+    case.cwd, case.env, case.target = tmp_path, {}, object()
+    case.report, case.server = {}, SimpleNamespace(requests=[])
+    seeds, launches = [], []
+    monkeypatch.setattr(controller, "seed_source", lambda *a, **k: seeds.append(k))
+
+    class BeforeNative(Exception):
+        pass
+
+    def launch(argv, environment, cwd):
+        launches.append(argv)
+        raise BeforeNative
+
+    monkeypatch.setattr(controller, "View", launch)
+    with pytest.raises(BeforeNative):
+        case.observe_codex_completion()
+    assert seeds == [{"prior_turns": 5}]
+    assert len(launches) == 1 and launches[0][-2:] == ["--harness", "codex"]
+    assert "prior10 fixture; no cycle" in case.report["scope"]
+    assert case.server.max_requests == 3  # Main, existing known title, rejected diagnostic.
+
+
+def test_profile_fixture_is_private_and_does_not_copy_host_secrets(tmp_path, monkeypatch):
+    secret = "FORBIDDEN_HOST_CREDENTIAL"
+    monkeypatch.setenv("ANTHROPIC_API_KEY", secret)
+    monkeypatch.setenv("OPENAI_API_KEY", secret)
+    monkeypatch.setattr(
+        subprocess, "Popen", lambda *a, **k: pytest.fail("unexpected Native process")
+    )
+    configured = []
+    for adapter in HARNESSES.values():
+
+        def configure(request, name=adapter.name):
+            assert name != "claude", "ordinary cycle must not install unused MCP"
+            configured.append(name)
+            return ConfigureResult(())
+
+        monkeypatch.setattr(adapter, "configure", configure)
+    clients = {}
+    for name in HARNESSES:
+        path = tmp_path / ("never-execute-" + name)
+        path.write_text("data only")
+        clients[name] = {"executable": str(path)}
+    workspace = prepare(
+        tmp_path / "private",
+        {"clients": clients, "node": {"directory": str(tmp_path / "node")}},
+        "http://127.0.0.1:12345",
+    )
+    assert workspace.work.relative_to(workspace.root).as_posix() == "work/agents/developer/1"
+    import json
+
+    from git_harness.harnesses.claude.configuration import MARKER
+
+    assert configured == [name for name in HARNESSES if name != "claude"]
+    assert not (workspace.work / ".mcp.json").exists()
+    assert not (workspace.work / ".mcp.json").is_symlink()
+    hooks = json.loads((workspace.work / ".claude/settings.json").read_text())["hooks"]
+    for event in ("SessionStart", "SessionEnd"):
+        assert MARKER in hooks[event][-1]["hooks"][0]["command"]
+    native_config = json.loads((workspace.work / "opencode.json").read_text())
+    assert native_config["warming"] is False
+    assert native_config["providers"]["fixture"]["settings"] == {
+        "apiKey": "local-dummy",
+        "baseURL": "http://127.0.0.1:12345/v1",
+    }
+    assert "options" not in native_config["providers"]["fixture"]
+    assert secret not in str(workspace.environment)
+    assert workspace.environment["ANTHROPIC_API_KEY"] == "local-dummy"
+    assert "OPENAI_API_KEY" not in workspace.environment
+    assert os.environ["OPENAI_API_KEY"] == secret
+    assert all(
+        secret.encode() not in path.read_bytes()
+        for path in workspace.root.rglob("*")
+        if path.is_file()
+    )
+    path = (
+        workspace.root
+        / "home/.gemini/antigravity-cli/conversations/15000000-0000-4000-8000-000000000001.db"
+    )
+    decoded = history.decode(path.read_bytes(), path.stem)
+    assert [event.content.text for event in decoded.events] == [UNRELATED]
+
+
+def test_claude_consent_requires_the_generated_workspace(tmp_path):
+    frame = "Accessing workspace:\n/unrelated\n❯ Yes, I trust this folder"
+    with pytest.raises(AssertionError):
+        claude_consent(frame, [], tmp_path)
+    frame = f"Accessing workspace:\n{tmp_path}\n❯ 2. No\n1. Yes, I trust this folder"
+    assert claude_consent(frame, [], tmp_path) == ("trust-select", b"\x1b[A")
+
+
+def test_history_cycle_declines_mcp_on_actual_observed_default_only(tmp_path):
+    import json
+    from pathlib import Path
+
+    value = json.loads((Path(__file__).parents[1] / "fixtures/claude/mcp-menu.json").read_text())
+    frame = "\n".join(value["region"])
+    assert claude_consent(frame, [], tmp_path) == ("mcp-decline", b"\r")
+    assert claude_consent(frame, ["mcp-decline"], tmp_path) is None
+    future = frame.replace("  ❯ Continue", "    Continue").replace(
+        "    Use this and all future", "  ❯ Use this and all future"
+    )
+    assert claude_consent(future, [], tmp_path) is None
+    first = frame.replace("  ❯ Continue", "    Continue").replace(
+        "    Use this MCP server", "  ❯ Use this MCP server"
+    )
+    assert claude_consent(first, [], tmp_path) is None
+    assert claude_consent(frame.replace("git-harness", "unrelated"), [], tmp_path) is None
+    assert claude_consent(frame.replace("Use this MCP server", "unknown"), [], tmp_path) is None
+    # Retained diagnostic still reproduces only its original one-arrow observation.
+    assert claude_consent(frame, [], tmp_path, observe=True) == ("mcp-select", b"\x1b[A")
+    assert claude_consent(frame, ["mcp-select"], tmp_path, observe=True) is None
+
+
+def test_consumed_but_still_visible_modal_cannot_be_treated_as_editor(tmp_path):
+    frame = f"Accessing workspace:\n{tmp_path}\n❯ Yes, I trust this folder"
+    written = []
+    case = object.__new__(Cycle)
+    case.cwd, case.responses = tmp_path, set()
+    case.report = {}
+    case.view = SimpleNamespace(
+        pump=lambda: None,
+        output=b"",
+        screen=lambda: frame,
+        renderer=SimpleNamespace(capture=lambda: frame),
+        write=written.append,
+    )
+    assert case.frame("claude", ["trust"], {}) == ""
+    assert not written
+
+
+def test_changed_consent_frame_gets_no_key_until_freshly_revalidated(tmp_path):
+    old = "Choose your color scheme\ninitial render"
+    fresh = "Choose your color scheme\ncompleted render"
+    frames = iter((old, fresh, fresh, fresh, "editor"))
+    writes, actions = [], []
+    case = object.__new__(Cycle)
+    case.cwd, case.env, case.responses, case.report = tmp_path, {}, set(), {}
+    case.view = SimpleNamespace(
+        pump=lambda: None, output=b"", screen=lambda: next(frames), write=writes.append
+    )
+    assert case.frame("antigravity", actions, {}) == ""
+    assert not writes and not actions
+    assert case.frame("antigravity", actions, {}) == ""
+    assert writes == [b"\r"] and actions == ["theme"]
+    assert case.frame("antigravity", actions, {}) == "editor"
+    assert writes == [b"\r"]
+
+
+def test_continuously_changed_consent_expires_without_input(tmp_path, monkeypatch):
+    from tests.native import cycle_controller as controller
+
+    ticks = iter(i / 100 for i in range(105))
+    monkeypatch.setattr(controller.time, "monotonic", lambda: next(ticks))
+    frames = iter("Choose your color scheme\nrender" + str(i) for i in range(300))
+    writes, actions = [], []
+    case = object.__new__(Cycle)
+    case.cwd, case.env, case.responses, case.report = tmp_path, {}, set(), {}
+    case.deadline, case.server = 1, SimpleNamespace(rejections=[])
+    case.view = SimpleNamespace(
+        pump=lambda: None,
+        output=b"",
+        screen=lambda: next(frames),
+        write=writes.append,
+        status=None,
+    )
+    with pytest.raises(TimeoutError):
+        case.wait("antigravity", actions, {}, lambda frame: False, 1)
+    assert not writes and not actions
+
+
+def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
+    tmp_path, monkeypatch
+):
+    from git_harness.defaults import Environment
+    from git_harness.history import EventKind, MessageContent, Role
+    from git_harness.session import Target, resolve_target
+    from tests.native import cycle_controller as controller
+
+    cwd = tmp_path.resolve() / "work/agents/developer/1"
+    cwd.mkdir(parents=True)
+    (cwd / ".sessions").mkdir()
+    case = object.__new__(Cycle)
+    case.cwd, case.env = cwd, {"GIT_HARNESS_DIR": ".sessions", "GIT_HARNESS_FILE": "cycle.json"}
+    case.target = Target(cwd / ".sessions/cycle.json", cwd)
+    events = tuple(
+        SimpleNamespace(kind=EventKind.MESSAGE, role=Role(role), content=MessageContent(text))
+        for role, text in controller.pairs(0)
+    )
+    case.store = SimpleNamespace(snapshot=lambda: SimpleNamespace(events=events))
+    case.report, case.deadline = {"phases": []}, float("inf")
+    case.server = SimpleNamespace(requests=[])
+    monkeypatch.setattr(controller, "seed_source", lambda *args: "fixture")
+    observed = []
+
+    class BeforeNative(Exception):
+        pass
+
+    def launch(argv, environment, launch_directory):
+        observed.append((argv, environment, launch_directory))
+        raise BeforeNative
+
+    monkeypatch.setattr(controller, "View", launch)
+    with pytest.raises(BeforeNative):
+        case.run()
+    argv, environment, actual_cwd = observed[0]
+    option = argv[argv.index("--target") + 1]
+    env = Environment.from_environ(environment)
+    assert actual_cwd == cwd
+    assert resolve_target(option, cwd, env, create=True) == case.target
+    assert resolve_target(str(case.target.path), cwd, env, create=True).launch_directory != cwd
+
+
+def test_cycle_view_writes_only_fixed_inputs_to_the_real_pipe():
+    from tests.native.cycle_controller import View
+    from tests.native.cycle_protocol import USERS
+
+    read, write = os.pipe()
+    view = object.__new__(View)
+    view.master, view.status = write, None
+    try:
+        for value in (
+            b"\x1b[?2026;0$y",
+            b"2",
+            b"/quit",
+            b"\x04",
+            b"\x1b[200~" + USERS[1].encode() + b"\x1b[201~",
+        ):
+            view.write(value)
+            assert os.read(read, len(value)) == value
+        with pytest.raises(ValueError):
+            view.write(b"UNAPPROVED_INPUT")
+        view.status = 0
+        with pytest.raises(ValueError):
+            view.write(b"\r")
+    finally:
+        os.close(read)
+        os.close(write)
+
+
+def test_failed_cycle_cleanup_includes_native_child_in_separate_session(monkeypatch):
+    import signal
+    import sys
+    import time
+
+    import psutil
+
+    from git_harness.processes import ProcessIdentity
+    from git_harness.session import process_alive
+    from tests.native.cycle_controller import ClaudeView, View
+
+    program = (
+        "import subprocess,sys,time;"
+        "p=subprocess.Popen([sys.executable,'-c','import time;time.sleep(30)'],"
+        "start_new_session=True);"
+        "print(p.pid,flush=True);time.sleep(30)"
+    )
+    parent = subprocess.Popen([sys.executable, "-c", program], stdout=subprocess.PIPE, text=True)
+    child = None
+    try:
+        child_pid = int(parent.stdout.readline())
+        child = ProcessIdentity(child_pid, psutil.Process(child_pid).create_time())
+        view = object.__new__(View)
+        view.pid, view.birth, view.status = (
+            parent.pid,
+            psutil.Process(parent.pid).create_time(),
+            None,
+        )
+
+        def close_core(self):
+            parent.kill()
+            parent.wait(timeout=3)
+            return True
+
+        monkeypatch.setattr(ClaudeView, "close", close_core)
+        assert view.close() is True
+        until = time.monotonic() + 3
+        while process_alive(child) is True and time.monotonic() < until:
+            time.sleep(0.01)
+        assert process_alive(child) is False
+    finally:
+        if parent.poll() is None:
+            parent.kill()
+            parent.wait(timeout=3)
+        parent.stdout.close()
+        if child and process_alive(child) is True:
+            os.kill(child.pid, signal.SIGKILL)
+
+
+def test_cycle_view_accepts_actual_known_gemini_consent_outputs(tmp_path):
+    from tests.native.antigravity.oracle import DATA, consent
+    from tests.native.cycle_controller import View
+
+    terms = "Terms of Service & Data Use\n"
+    frames = [
+        terms + "❯ [x] " + DATA + "\nenter Toggle",
+        terms + "[x] " + DATA + "\n❯ Previous [ Done ]\nenter Confirm",
+        terms + "[x] " + DATA + "\nPrevious ❯ Done\nenter Confirm",
+        "Choose your color scheme",
+        str(tmp_path) + "\nTrust folder\n❯ Yes",
+    ]
+    read, write = os.pipe()
+    view = object.__new__(View)
+    view.master, view.status = write, None
+    actions, observed = [], []
+    try:
+        for frame in frames:
+            choice = consent(frame, actions, tmp_path)
+            assert choice is not None
+            label, raw = choice
+            actions.append(label)
+            view.write(raw)
+            assert os.read(read, len(raw)) == raw
+            observed.append((label, raw))
+        assert observed == [
+            ("terms_focus", b"\x1b[B"),
+            ("terms_right", b"\x1b[C"),
+            ("terms", b"\r"),
+            ("theme", b"\r"),
+            ("trust", b"\r"),
+        ]
+    finally:
+        os.close(read)
+        os.close(write)
+
+
+@pytest.mark.parametrize("status", ["idle", "busy"])
+def test_claude_receiving_oracle_uses_native_metadata_without_public_idle_claim(
+    tmp_path, monkeypatch, status
+):
+    from tests.native import cycle_controller as controller
+
+    owner = SimpleNamespace(process=SimpleNamespace(pid=123))
+    native = SimpleNamespace(
+        harness="claude", session_id="selected", owner=owner, launch_directory=tmp_path
+    )
+    data = {"harness": "claude", "claude": {"session_id": "selected"}}
+    case = object.__new__(Cycle)
+    case.target, case.report = object(), {}
+    monkeypatch.setattr(controller, "read_registration", lambda target: data)
+    monkeypatch.setattr(controller, "registered_owner", lambda target, value: (owner, True))
+    monkeypatch.setattr(controller.claude_managed, "scope", lambda value: {"home": tmp_path})
+    monkeypatch.setattr(controller.claude_managed, "_owned", lambda *args: None)
+    monkeypatch.setattr(
+        HARNESSES["claude"], "probe", lambda *args: pytest.fail("public idle claim")
+    )
+    observed = []
+
+    def metadata(*args):
+        observed.append(args)
+        return SimpleNamespace(status=status)
+
+    monkeypatch.setattr(controller.claude_metadata, "observe", metadata)
+    assert case.receiving_idle(native) is (status == "idle")
+    assert observed == [(tmp_path, 123, "selected", tmp_path, 3)]
+    assert "last_probe" not in case.report
+    assert case.report["claude_receiving_state"]["status"] == status
+
+
+@pytest.mark.parametrize("change", ["sid", "owner", "live", "replacement"])
+def test_claude_native_observation_does_not_override_current_owner_binding(
+    tmp_path, monkeypatch, change
+):
+    from tests.native import cycle_controller as controller
+
+    owner = SimpleNamespace(process=SimpleNamespace(pid=123))
+    native = SimpleNamespace(
+        harness="claude", session_id="selected", owner=owner, launch_directory=tmp_path
+    )
+    data = {
+        "harness": "claude",
+        "claude": {"session_id": "wrong" if change == "sid" else "selected"},
+    }
+    case = object.__new__(Cycle)
+    case.target, case.report = object(), {}
+    monkeypatch.setattr(controller, "read_registration", lambda target: data)
+    bindings = iter([(owner, True), (None, False)])
+    monkeypatch.setattr(
+        controller,
+        "registered_owner",
+        lambda *args: (
+            next(bindings)
+            if change == "replacement"
+            else (None if change == "owner" else owner, change != "live")
+        ),
+    )
+    monkeypatch.setattr(controller.claude_managed, "scope", lambda value: {"home": tmp_path})
+    monkeypatch.setattr(controller.claude_managed, "_owned", lambda *args: None)
+    monkeypatch.setattr(
+        controller.claude_metadata, "observe", lambda *args: SimpleNamespace(status="idle")
+    )
+    assert case.receiving_idle(native) is False
+    assert "claude_receiving_state" not in case.report
+
+
+def test_claude_operator_empty_input_uses_retained_native_composer_and_actual_cursor():
+    import json
+    from pathlib import Path
+
+    records = json.loads(
+        (Path(__file__).parents[1] / "fixtures/claude/composer/observations.json").read_text()
+    )["records"]
+    record = next(row for row in records if row["visible"] and not row["expected"])
+    case = object.__new__(Cycle)
+    case.view = SimpleNamespace(
+        renderer=SimpleNamespace(cursor=lambda: (record["cursor_x"], record["cursor_y"]))
+    )
+    assert case.claude_empty_input(record["text"])
+    assert not case.claude_empty_input(record["text"].replace("❯\u00a0", "❯\u00a0draft"))
+    case.view.renderer.cursor = lambda: (3, record["cursor_y"])
+    assert not case.claude_empty_input(record["text"])
+
+
+def test_failed_frame_facts_do_not_export_terminal_contents(tmp_path):
+    import json
+
+    secret = "FORBIDDEN_PRIVATE_TERMINAL_TEXT"
+    case = object.__new__(Cycle)
+    case.cwd, case.responses, case.report = tmp_path, set(), {}
+    case.view = SimpleNamespace(
+        pump=lambda: None,
+        output=b"",
+        screen=lambda: secret,
+        renderer=SimpleNamespace(capture=lambda: secret),
+    )
+    assert case.frame("claude", [], {}) == secret
+    assert secret not in json.dumps(case.report)
+    assert case.report["last_frame"]["known_labels"] == []
+
+
+def test_startup_observation_retains_only_bounded_public_menu_region():
+    from tests.native.cycle_controller import mcp_region
+
+    private = "FORBIDDEN_PRIVATE_TRANSCRIPT"
+    public = [
+        "  New MCP server found in this project: git-harness",
+        "",
+        "  ❯ Use this MCP server",
+        "    Use this and all future MCP servers in this project",
+        "    Continue without using this MCP server",
+        "",
+        "  Enter to confirm · Esc to cancel",
+    ]
+    assert mcp_region(private + "\n" + "\n".join(public) + "\n" + private) == public
+    assert mcp_region("\n".join(public).replace("git-harness", "unknown-server")) == []
+    assert mcp_region("\n".join(public[:-1])) == public[:-2]
+    assert len(mcp_region("\n".join(public[:-1] + ["public menu row"] * 30))) == 16
+
+
+def test_startup_observation_launches_only_claude_without_cycle_user_input(tmp_path, monkeypatch):
+    import json
+
+    from git_harness.harnesses.claude.configuration import CHANNEL_MARKER, MARKER
+    from tests.native import cycle_controller as controller
+
+    monkeypatch.setattr(subprocess, "Popen", lambda *a, **k: pytest.fail("Native process"))
+    case = object.__new__(Cycle)
+    case.cwd, case.env, case.target = tmp_path, {}, object()
+    case.report, case.server = {}, SimpleNamespace(requests=[])
+    monkeypatch.setattr(controller, "seed_source", lambda *args: None)
+    observed = []
+
+    class BeforeNative(Exception):
+        pass
+
+    def launch(argv, environment, cwd):
+        # Full real configuration must be present before the diagnostic's TUI.
+        mcp = json.loads((cwd / ".mcp.json").read_text())["mcpServers"]["git-harness"]
+        assert CHANNEL_MARKER in mcp["args"][3]
+        hooks = json.loads((cwd / ".claude/settings.json").read_text())["hooks"]
+        for event in ("SessionStart", "SessionEnd"):
+            assert MARKER in hooks[event][-1]["hooks"][0]["command"]
+        observed.append(argv)
+        raise BeforeNative
+
+    monkeypatch.setattr(controller, "View", launch)
+    with pytest.raises(BeforeNative):
+        case.observe_claude_startup()
+    assert len(observed) == 1
+    assert observed[0][-2:] == ["--harness", "claude"]
+    assert case.report["startup_actions"] == []
+    assert "zero Main; no cycle" in case.report["scope"]
+
+
+@pytest.mark.parametrize("name", ["opencode", "antigravity"])
+def test_controlled_startup_view_is_bounded_and_redacts_fixture_credentials(tmp_path, name):
+    import json
+
+    token = "PRIVATE_FIXTURE_TOKEN"
+    frame = "public startup error " + token + "\n" + "\n".join(["x" * 200] * 45)
+    case = object.__new__(Cycle)
+    case.cwd, case.responses = tmp_path, set()
+    case.env = {"ANTIGRAVITY_CSRF_TOKEN": token}
+    case.report = {"phases": [{"stage": "starting"}]}
+    case.view = SimpleNamespace(
+        pump=lambda: None,
+        output=b"",
+        screen=lambda: frame,
+        renderer=SimpleNamespace(capture=lambda: frame),
+    )
+    assert case.frame(name, [], {}) == frame
+    public = case.report[name + "_startup_view"]
+    assert token not in json.dumps(case.report)
+    assert len(public) == 40 and all(len(row) <= 120 for row in public)
+    assert public[0] == "public startup error [fixture credential]"
+    case.report["phases"][-1]["stage"] = "registered"
+    del case.report[name + "_startup_view"]
+    case.frame(name, [], {})
+    assert name + "_startup_view" not in case.report
+
+
+@pytest.mark.parametrize("with_observer", [False, True])
+def test_opencode_startup_observation_reuses_readonly_fixture_without_other_tui(
+    tmp_path, monkeypatch, with_observer
+):
+    from pathlib import Path
+
+    from tests.native import cycle_controller as controller
+
+    case = object.__new__(Cycle)
+    case.cwd, case.env, case.target = tmp_path / "work", {}, object()
+    case.cwd.mkdir(exist_ok=True)
+    case.workspace = SimpleNamespace(root=tmp_path)
+    case.report, case.server = {}, SimpleNamespace(requests=[])
+    monkeypatch.setattr(controller, "seed_source", lambda *args: None)
+    observed = []
+
+    class BeforeNative(Exception):
+        pass
+
+    def launch(argv, environment, cwd):
+        observed.append(argv)
+        raise BeforeNative
+
+    monkeypatch.setattr(controller, "View", launch)
+    with pytest.raises(BeforeNative):
+        case.observe_opencode_startup(with_observer=with_observer)
+    assert len(observed) == 1 and observed[0][-2:] == ["--harness", "opencode"]
+    assert "zero Main; no cycle" in case.report["scope"]
+    source = Path(controller.__file__).with_name("opencode") / "cases_fixture.ts"
+    observer = case.cwd / ".opencode/plugins/aaa-launch-cases/tui.ts"
+    assert case.report["opencode_observer_installed"] is with_observer
+    if with_observer:
+        assert observer.read_bytes() == source.read_bytes()
+        assert case.env["TASK013_EVIDENCE"] == str(tmp_path / "opencode-observation")
+    else:
+        assert not observer.exists()
+        assert "TASK013_EVIDENCE" not in case.env

@@ -1,0 +1,66 @@
+[
+  {
+    "case": "codex",
+    "error_type": "AssertionError",
+    "frames": [
+      {
+        "file": "controller.py",
+        "line": 599,
+        "function": "<module>"
+      },
+      {
+        "file": "controller.py",
+        "line": 386,
+        "function": "finish"
+      }
+    ],
+    "first_view_exit": 0,
+    "provider_requests": 5,
+    "provider_rejections": 0,
+    "blocked_proxy_destinations": [
+      {
+        "destination": "raw.githubusercontent.com:443",
+        "action": "rejected_without_tunnel"
+      }
+    ]
+  },
+  {
+    "case": "opencode-family",
+    "frames": [
+      {
+        "file": "family_controller.py",
+        "line": 275,
+        "function": "<module>"
+      },
+      {
+        "file": "family_controller.py",
+        "line": 173,
+        "function": "exercise"
+      },
+      {
+        "file": "family_controller.py",
+        "line": 88,
+        "function": "route"
+      }
+    ],
+    "forced_tui": true,
+    "result": "failed"
+  },
+  {
+    "case": "opencode-cases",
+    "frames": [
+      {
+        "file": "cases_controller.py",
+        "line": 254,
+        "function": "<module>"
+      },
+      {
+        "file": "cases_controller.py",
+        "line": 171,
+        "function": "launch_case"
+      }
+    ],
+    "forced_tui": false,
+    "result": "failed"
+  }
+]

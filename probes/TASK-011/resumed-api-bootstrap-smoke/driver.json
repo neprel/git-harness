@@ -1,0 +1,7 @@
+{
+  "image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+  "scope": "bootstrap only; no native client/socket/model",
+  "result": "failed",
+  "error": "AssertionError('')",
+  "container_removed": true
+}

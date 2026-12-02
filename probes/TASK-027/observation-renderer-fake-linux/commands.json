@@ -1,0 +1,149 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--cap-add",
+      "SYS_PTRACE",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sleep",
+      "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+      "infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "cb5193694698732cf9efd220138982bee8b453c7e68ae5076617950e7753ba86"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "cb5193694698732cf9efd220138982bee8b453c7e68ae5076617950e7753ba86"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-fakes-jc77nux7/fakes.tar",
+      "cb5193694698732cf9efd220138982bee8b453c7e68ae5076617950e7753ba86:/tmp/fakes.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "cb5193694698732cf9efd220138982bee8b453c7e68ae5076617950e7753ba86",
+      "tar",
+      "--no-same-owner",
+      "-xf",
+      "/tmp/fakes.tar",
+      "-C",
+      "/workspace"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/works/dist/task027-correction/git_harness-1.0.0-py3-none-any.whl",
+      "cb5193694698732cf9efd220138982bee8b453c7e68ae5076617950e7753ba86:/tmp/git_harness-1.0.0-py3-none-any.whl"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "cb5193694698732cf9efd220138982bee8b453c7e68ae5076617950e7753ba86",
+      "uv",
+      "pip",
+      "install",
+      "--offline",
+      "--no-deps",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "/tmp/git_harness-1.0.0-py3-none-any.whl"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "cb5193694698732cf9efd220138982bee8b453c7e68ae5076617950e7753ba86",
+      "env",
+      "-i",
+      "HOME=/tmp",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "/workspace/works/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-c",
+      "/dev/null",
+      "/workspace/probes/TASK-027/test_observation_preflight.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "cb5193694698732cf9efd220138982bee8b453c7e68ae5076617950e7753ba86",
+      "env",
+      "-i",
+      "HOME=/tmp",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "/workspace/works/.venv/bin/python",
+      "-I",
+      "-c",
+      "\nimport json,os,sys\nfrom pathlib import Path\nsys.path.insert(0,'/workspace/works')\nsys.path.insert(0,'/workspace/probes/TASK-027')\nfrom tests.support.native_isolation import run_audited_client\nfrom observation_capsule import ordering\nroot=Path('/tmp/task027-python-audit');root.mkdir()\nshim='/workspace/probes/TASK-027/observation_strace.py';os.chmod(shim,0o700)\ntrace=root/'fake.trace'\nenvironment={'HOME':str(root),'PATH':'/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin'}\nresult=run_audited_client(\n [sys.executable,'-I','-c','import os,sys;print(os.getpid());assert not sys.stdin.buffer.read()'],\n environment=environment,cwd=root,trace=trace,strace=shim,timeout=10)\nassert result.returncode==0,result.stderr\npid=int(result.stdout.strip())\nevents=ordering(trace.read_text(),pid,pid)\nassert any(event['event']=='stdin-eof' for event in events),trace.read_text()\nPath('/tmp/fake-ordering.json').write_text(json.dumps({'fake_python_pid':pid,'events':events,'native_client_invocations':0},indent=2))\n"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "cb5193694698732cf9efd220138982bee8b453c7e68ae5076617950e7753ba86:/tmp/fake-ordering.json",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation-renderer-fake-linux/ordering.json"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "cb5193694698732cf9efd220138982bee8b453c7e68ae5076617950e7753ba86"
+    ],
+    "exit": 0
+  }
+]

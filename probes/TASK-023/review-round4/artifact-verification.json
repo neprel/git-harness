@@ -1,0 +1,33 @@
+{
+  "wheel_source_matches": [
+    "git_harness/activation.py",
+    "git_harness/commands/init.py",
+    "git_harness/commands/stop.py",
+    "git_harness/commands/sync.py",
+    "git_harness/commands/timer.py",
+    "git_harness/delivery.py",
+    "git_harness/harnesses/base.py",
+    "git_harness/history.py",
+    "git_harness/launch.py",
+    "git_harness/processes.py",
+    "git_harness/session.py"
+  ],
+  "sdist_source_doc_matches": [
+    "git_harness-0.1.0/docs/activation-ownership.md",
+    "git_harness-0.1.0/src/git_harness/activation.py",
+    "git_harness-0.1.0/src/git_harness/commands/init.py",
+    "git_harness-0.1.0/src/git_harness/commands/stop.py",
+    "git_harness-0.1.0/src/git_harness/commands/sync.py",
+    "git_harness-0.1.0/src/git_harness/commands/timer.py",
+    "git_harness-0.1.0/src/git_harness/delivery.py",
+    "git_harness-0.1.0/src/git_harness/harnesses/base.py",
+    "git_harness-0.1.0/src/git_harness/history.py",
+    "git_harness-0.1.0/src/git_harness/launch.py",
+    "git_harness-0.1.0/src/git_harness/processes.py",
+    "git_harness-0.1.0/src/git_harness/session.py"
+  ],
+  "artifacts": {
+    "dist/git_harness-0.1.0-py3-none-any.whl": "3e12e684abf78252766df3e9adf7c036e590bffb53a6eec26d60222c02142693",
+    "dist/git_harness-0.1.0.tar.gz": "b1bad611fb25e5a3acf46a93f318159bca5c76ef4569354e4db91961cfc2b36d"
+  }
+}

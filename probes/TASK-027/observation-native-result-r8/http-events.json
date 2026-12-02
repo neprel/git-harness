@@ -1,0 +1,94 @@
+[
+  {
+    "kind": "oauth_hello",
+    "method": "GET",
+    "path": "/v1/oauth/hello",
+    "time_ns": 1796006535924384106
+  },
+  {
+    "kind": "api_hello",
+    "method": "GET",
+    "path": "/api/hello",
+    "time_ns": 1796006535926011064
+  },
+  {
+    "kind": "policy",
+    "method": "GET",
+    "path": "/api/claude_code/policy_limits",
+    "time_ns": 1796006539420584086
+  },
+  {
+    "kind": "eval",
+    "method": "POST",
+    "path": "/api/eval/sdk-zAZezfDKGoZuXXKe",
+    "time_ns": 1796006539422080543,
+    "body_sha256": "fbb8eabdc08966ab9d84e8ddd413ce9168b071e4359c00fdc51d83b7ba0189c7"
+  },
+  {
+    "kind": "settings_absent",
+    "method": "GET",
+    "path": "/api/claude_code/settings",
+    "time_ns": 1796006539679066041
+  },
+  {
+    "kind": "bootstrap",
+    "method": "GET",
+    "path": "/api/claude_cli/bootstrap",
+    "time_ns": 1796006539977556269
+  },
+  {
+    "kind": "penguin",
+    "method": "GET",
+    "path": "/api/claude_code_penguin_mode",
+    "time_ns": 1796006540039858946
+  },
+  {
+    "kind": "registry",
+    "method": "GET",
+    "path": "/mcp-registry/v0/servers",
+    "time_ns": 1796006540044135236
+  },
+  {
+    "kind": "policy",
+    "method": "GET",
+    "path": "/api/claude_code/policy_limits",
+    "time_ns": 1796006540050282066
+  },
+  {
+    "kind": "event_ack",
+    "method": "POST",
+    "path": "/api/event_logging/v2/batch",
+    "time_ns": 1796006544854029941
+  },
+  {
+    "kind": "event_ack",
+    "method": "POST",
+    "path": "/api/event_logging/v2/batch",
+    "time_ns": 1796006545824918502
+  },
+  {
+    "kind": "main",
+    "method": "POST",
+    "path": "/v1/messages",
+    "time_ns": 1796006548127205905,
+    "body_sha256": "2ba3b3a0aa2c39feaedadcf8f1d7ca3c4f3f5f58add97fa020aab4511245ea77"
+  },
+  {
+    "kind": "metrics_enabled",
+    "method": "GET",
+    "path": "/api/claude_code/organizations/metrics_enabled",
+    "time_ns": 1796006550972836332
+  },
+  {
+    "kind": "metrics_ack",
+    "method": "POST",
+    "path": "/api/claude_code/metrics",
+    "time_ns": 1796006551000192110
+  },
+  {
+    "kind": "event_ack",
+    "method": "POST",
+    "path": "/api/event_logging/v2/batch",
+    "time_ns": 1796006551853399938
+  }
+]

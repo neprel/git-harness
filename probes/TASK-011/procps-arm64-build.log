@@ -1,0 +1,68 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from procps-arm64.Dockerfile
+#1 transferring dockerfile: 316B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/git-harness-task011-provisioned:local
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/library/git-harness-task011-provisioned:local@sha256:a8b9d5f730fc1c51ab1bf9722369459d81ade70b11c23cb5925a203743bcbbcd
+#4 resolve docker.io/library/git-harness-task011-provisioned:local@sha256:a8b9d5f730fc1c51ab1bf9722369459d81ade70b11c23cb5925a203743bcbbcd done
+#4 DONE 0.1s
+
+#4 [1/2] FROM docker.io/library/git-harness-task011-provisioned:local@sha256:a8b9d5f730fc1c51ab1bf9722369459d81ade70b11c23cb5925a203743bcbbcd
+#4 extracting sha256:898c0c32f490f2b04e4618ac9263cd931aade9e34b82eda4c9ffaa25415a55c4
+#4 extracting sha256:898c0c32f490f2b04e4618ac9263cd931aade9e34b82eda4c9ffaa25415a55c4 2.7s done
+#4 DONE 2.7s
+
+#5 [2/2] RUN apt-get update && apt-get install --no-install-recommends --yes procps && rm -rf /var/lib/apt/lists/*
+#5 0.628 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#5 1.417 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#5 1.836 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#5 2.253 Get:4 http://deb.debian.org/debian bookworm/main arm64 Packages [8689 kB]
+#5 110.2 Get:5 http://deb.debian.org/debian bookworm-updates/main arm64 Packages [6936 B]
+#5 110.4 Get:6 http://deb.debian.org/debian-security bookworm-security/main arm64 Packages [381 kB]
+#5 117.4 Fetched 9319 kB in 1min 57s (79.5 kB/s)
+#5 117.4 Reading package lists...
+#5 117.7 Reading package lists...
+#5 117.9 Building dependency tree...
+#5 118.0 Reading state information...
+#5 118.0 The following additional packages will be installed:
+#5 118.0   libproc2-0
+#5 118.0 Recommended packages:
+#5 118.0   psmisc
+#5 118.1 The following NEW packages will be installed:
+#5 118.1   libproc2-0 procps
+#5 118.2 0 upgraded, 2 newly installed, 0 to remove and 28 not upgraded.
+#5 118.2 Need to get 758 kB of archives.
+#5 118.2 After this operation, 3010 kB of additional disk space will be used.
+#5 118.2 Get:1 http://deb.debian.org/debian bookworm/main arm64 libproc2-0 arm64 2:4.0.2-3 [60.1 kB]
+#5 118.6 Get:2 http://deb.debian.org/debian bookworm/main arm64 procps arm64 2:4.0.2-3 [698 kB]
+#5 122.6 debconf: delaying package configuration, since apt-utils is not installed
+#5 122.6 Fetched 758 kB in 4s (171 kB/s)
+#5 122.7 Selecting previously unselected package libproc2-0:arm64.
+#5 122.7 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 9896 files and directories currently installed.)
+#5 122.7 Preparing to unpack .../libproc2-0_2%3a4.0.2-3_arm64.deb ...
+#5 122.7 Unpacking libproc2-0:arm64 (2:4.0.2-3) ...
+#5 122.7 Selecting previously unselected package procps.
+#5 122.7 Preparing to unpack .../procps_2%3a4.0.2-3_arm64.deb ...
+#5 122.7 Unpacking procps (2:4.0.2-3) ...
+#5 122.8 Setting up libproc2-0:arm64 (2:4.0.2-3) ...
+#5 122.8 Setting up procps (2:4.0.2-3) ...
+#5 122.8 Processing triggers for libc-bin (2.36-9+deb12u13) ...
+#5 DONE 122.9s
+
+#6 exporting to image
+#6 exporting layers 0.1s done
+#6 exporting manifest sha256:2f7e38cd5e7c9c321d72b905b1f943f1e6af24c07752adc05fd014bc45b1225e done
+#6 exporting config sha256:6420bcfae01ce887586e7f3a93a89473f4d038216f48f4ac894d4a948ee8266e done
+#6 exporting attestation manifest sha256:81fd90f006c5adc2eee609d18b18c0ffe5f3d1e355d820cfabbbacc0aab343b7 done
+#6 exporting manifest list sha256:3e1fb03db5c1d86acbd024a3a6f42a7521932605da3620a4fb175621d870cf9e done
+#6 naming to moby-dangling@sha256:3e1fb03db5c1d86acbd024a3a6f42a7521932605da3620a4fb175621d870cf9e done
+#6 unpacking to moby-dangling@sha256:3e1fb03db5c1d86acbd024a3a6f42a7521932605da3620a4fb175621d870cf9e 0.0s done
+#6 DONE 0.2s

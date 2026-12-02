@@ -1,0 +1,5 @@
+{"phase":"initial","sessions":[]}
+{"sampled":{"type":"home"},"info":null}
+{"sampled":{"type":"session","sessionID":"ses_dddc92542ffeQ52WFBGmiGd00q"},"info":{"id":"ses_dddc92542ffeQ52WFBGmiGd00q"}}
+{"phase":"former-source","viewed":{"type":"session","sessionID":"ses_dddc91e60ffeFxebTkqD5RZGo4"},"sessions":[{"id":"ses_dddc91e60ffeFxebTkqD5RZGo4","projectID":"global","cost":0,"tokens":{"input":0,"output":0,"reasoning":0,"cache":{"read":0,"write":0}},"time":{"created":1795870351810,"updated":1795870351810},"title":"unrelated-view","subpath":"agents/reader/1","location":{"directory":"/tmp/task013/work/agents/reader/1"}}]}
+{"sampled":{"type":"session","sessionID":"ses_dddc91e60ffeFxebTkqD5RZGo4"},"info":{"id":"ses_dddc91e60ffeFxebTkqD5RZGo4"}}

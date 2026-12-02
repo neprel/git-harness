@@ -1,0 +1,30 @@
+{
+  "evidence_revision": "1ffb3e9",
+  "manifest_files": 18,
+  "raw_hashes": 90,
+  "screens": 40,
+  "internal_probes": 6,
+  "fresh_cli_exits": [
+    0,
+    0,
+    3,
+    0,
+    3,
+    0
+  ],
+  "fresh_normal_exit": 0,
+  "fresh_timer_normal_cleanup": true,
+  "canonical_events": 2,
+  "same_SID_new_label_resume_safe_idle": true,
+  "captured_homes": {
+    "grateful-aphid-0mky": "/tmp/task012-owned/home/.claude",
+    "cute-guineafowl-hlf5": "/tmp/task012-owned/home/.claude"
+  },
+  "literal_payload_in_resumed_screen": false,
+  "indented_payload_and_reply_in_resumed_screen": true,
+  "HTTP_calls": 2,
+  "overall": "failed",
+  "resumed_clear_and_normal_finalizer": "unverified",
+  "forced_cleanup_seconds": 0.5047659739502706,
+  "reviewer_native_invocations": 0
+}

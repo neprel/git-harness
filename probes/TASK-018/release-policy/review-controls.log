@@ -1,0 +1,15 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/task018-review-release-8cafa8d7/works
+      Built git-harness @ file:///private/tmp/task018-review-release-8cafa8d7/works
+Installed 15 packages in 27ms
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/task018-review-release-8cafa8d7/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 26 items
+
+tests/unit/test_ci_release.py ..........................                 [100%]
+
+============================== 26 passed in 4.91s ==============================

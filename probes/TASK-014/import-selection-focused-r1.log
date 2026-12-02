@@ -1,0 +1,387 @@
+.FFFFF.................................................................. [ 72%]
+...........................                                              [100%]
+=================================== FAILURES ===================================
+___ test_empty_or_other_same_cwd_selector_is_unknown_without_creating_files ____
+
+imported = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2331/test_emp....HistoryHarness object at 0x103a4c550>, 'pi': <git_harness.harnesses.pi.managed.ManagedAdapter object at 0x103a4d090>})
+workspace = <tests.support.workspace.Workspace object at 0x103a4c190>
+
+    def test_empty_or_other_same_cwd_selector_is_unknown_without_creating_files(imported, workspace):
+        target, session, adapters = imported
+        unrelated = workspace.work / "unrelated.json"
+>       assert (
+            adapters["pi"].probe(ProbeRequest(session, 2, registration_path=unrelated)).available
+            is None
+        )
+E       AssertionError: assert False is None
+E        +  where False = ProbeResult(available=False, status=<Activity.OFFLINE: 'offline'>, reason='Pi independently checked exact selected known writer references', safe_queue=False, safe_terminal=False).available
+E        +    where ProbeResult(available=False, status=<Activity.OFFLINE: 'offline'>, reason='Pi independently checked exact selected known writer references', safe_queue=False, safe_terminal=False) = probe(ProbeRequest(session=NativeSession(harness='pi', session_id='7b233b1c-6d05-4c82-b76f-f20acfdbe56b', launch_directory=P..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2331/test_empty_or_other_same_cwd_s0/work/unrelated.json')))
+E        +      where probe = <git_harness.harnesses.pi.managed.ManagedAdapter object at 0x103a4d090>.probe
+E        +      and   ProbeRequest(session=NativeSession(harness='pi', session_id='7b233b1c-6d05-4c82-b76f-f20acfdbe56b', launch_directory=P..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2331/test_empty_or_other_same_cwd_s0/work/unrelated.json')) = ProbeRequest(NativeSession(harness='pi', session_id='7b233b1c-6d05-4c82-b76f-f20acfdbe56b', launch_directory=PosixPath('/private/va.../test_empty_or_other_same_cwd_s0/work'), endpoints={}, history_path=None, owner=None, invocation=None, enrollment=None), 2, registration_path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2331/test_empty_or_other_same_cwd_s0/work/unrelated.json'))
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_pi_import_selection.py:118: AssertionError
+_______ test_live_native_b_never_becomes_offline_from_ownerless_receipt ________
+
+imported = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2331/test_liv....HistoryHarness object at 0x103a4cb90>, 'pi': <git_harness.harnesses.pi.managed.ManagedAdapter object at 0x103a4ccd0>})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103a07530>
+
+    def test_live_native_b_never_becomes_offline_from_ownerless_receipt(imported, monkeypatch):
+        target, session, adapters = imported
+>       reference = native_reference(target, session, adapters)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_pi_import_selection.py:145: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_pi_import_selection.py:91: in native_reference
+    register(target, captured, adapters["pi"], 2, adapters=adapters)
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:744: in register
+    data, previous = _prepare_registration(target, session, adapter, timeout, adapters=adapters)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+target = Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2331/test_live...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2331/test_live_native_b_never_becom0/work'))
+session = NativeSession(harness='pi', session_id='ce606505-dc03-4312-9e6f-cd70c8fd1d43', launch_directory=PosixPath('/private/va...created_at=1795975233.251277), runtime_id='pi:ce606505-dc03-4312-9e6f-cd70c8fd1d43'), invocation=None, enrollment=None)
+adapter = <git_harness.harnesses.pi.managed.ManagedAdapter object at 0x103a4ccd0>
+timeout = 2
+adapters = {'alpha': <tests.support.history_harness.HistoryHarness object at 0x103a4cb90>, 'pi': <git_harness.harnesses.pi.managed.ManagedAdapter object at 0x103a4ccd0>}
+revoked_replacement = False, agent_id = None
+
+    def _prepare_registration(
+        target, session, adapter, timeout, *, adapters=None, revoked_replacement=False, agent_id=None
+    ):
+        from .harnesses.base import ProbeRequest, ProbeResult, Unsupported
+    
+        # A hook can wait behind another mutation. Verify after lock acquisition,
+        # rather than admitting evidence that became stale while waiting.
+        if session.owner is not None and (
+            not session.owner.runtime_id or process_alive(session.owner.process) is not True
+        ):
+            raise GitHarnessError(
+                "uncertain_owner", "new runtime process cannot be verified", ExitCode.UNCERTAIN
+            )
+        previous = read_registration(target) if target.path.exists() else None
+        same = False
+        if previous:
+            old_owner, alive = registered_owner(target, previous)
+            same = (
+                alive is True
+                and old_owner is not None
+                and session.owner is not None
+                and old_owner.process == session.owner.process
+                and old_owner.runtime_id == session.owner.runtime_id
+                and previous["harness"] == session.harness
+                and previous[session.harness]["session_id"] == session.session_id
+            )
+            if not same:
+                if alive is True and not revoked_replacement:
+                    raise GitHarnessError(
+                        "live_owner", "target belongs to another live runtime", ExitCode.CONFLICT
+                    )
+                handoff = False
+                intent = target.runtime_directory / "launch.json"
+                if intent.exists() or intent.is_symlink():
+                    handoff = _launch_handoff(target, previous, session)
+                    if not handoff:
+                        raise GitHarnessError(
+                            "uncertain_owner", "launch handoff is unverified", ExitCode.UNCERTAIN
+                        )
+                if alive is None or handoff:
+                    # A dead local process does not exclude a native server.
+                    # Every valid run handoff needs a fresh native probe too.
+                    # A restored cross-harness descriptor requires an exact live
+                    # run handoff, then fresh old-session proof via its own adapter.
+                    old_adapter = adapter
+                    if previous["harness"] != adapter.name:
+                        old_adapter = (adapters or {}).get(previous["harness"])
+                        if (
+                            old_adapter is None
+                            or old_adapter.name != previous["harness"]
+                            or not handoff
+                        ):
+>                           raise GitHarnessError(
+                                "uncertain_owner",
+                                "previous runtime is unverified",
+                                ExitCode.UNCERTAIN,
+                            )
+E                           git_harness.errors.GitHarnessError: previous runtime is unverified
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:857: GitHarnessError
+____ test_live_retired_view_or_different_sid_backend_remains_unknown[False] ____
+
+imported = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2331/test_liv....HistoryHarness object at 0x103e203e0>, 'pi': <git_harness.harnesses.pi.managed.ManagedAdapter object at 0x103e20510>})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10396f790>
+other_sid = False
+
+    @pytest.mark.parametrize("other_sid", [False, True])
+    def test_live_retired_view_or_different_sid_backend_remains_unknown(
+        imported, monkeypatch, other_sid
+    ):
+        target, session, adapters = imported
+        sid = "20000000-0000-4000-8000-000000000000" if other_sid else None
+>       native_reference(target, session, adapters, sid=sid)
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_pi_import_selection.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_pi_import_selection.py:91: in native_reference
+    register(target, captured, adapters["pi"], 2, adapters=adapters)
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:744: in register
+    data, previous = _prepare_registration(target, session, adapter, timeout, adapters=adapters)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+target = Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2331/test_live...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2331/test_live_retired_view_or_diff0/work'))
+session = NativeSession(harness='pi', session_id='9b74a302-8dba-459e-a7bb-40a2f897ae9b', launch_directory=PosixPath('/private/va...created_at=1795975233.251277), runtime_id='pi:9b74a302-8dba-459e-a7bb-40a2f897ae9b'), invocation=None, enrollment=None)
+adapter = <git_harness.harnesses.pi.managed.ManagedAdapter object at 0x103e20510>
+timeout = 2
+adapters = {'alpha': <tests.support.history_harness.HistoryHarness object at 0x103e203e0>, 'pi': <git_harness.harnesses.pi.managed.ManagedAdapter object at 0x103e20510>}
+revoked_replacement = False, agent_id = None
+
+    def _prepare_registration(
+        target, session, adapter, timeout, *, adapters=None, revoked_replacement=False, agent_id=None
+    ):
+        from .harnesses.base import ProbeRequest, ProbeResult, Unsupported
+    
+        # A hook can wait behind another mutation. Verify after lock acquisition,
+        # rather than admitting evidence that became stale while waiting.
+        if session.owner is not None and (
+            not session.owner.runtime_id or process_alive(session.owner.process) is not True
+        ):
+            raise GitHarnessError(
+                "uncertain_owner", "new runtime process cannot be verified", ExitCode.UNCERTAIN
+            )
+        previous = read_registration(target) if target.path.exists() else None
+        same = False
+        if previous:
+            old_owner, alive = registered_owner(target, previous)
+            same = (
+                alive is True
+                and old_owner is not None
+                and session.owner is not None
+                and old_owner.process == session.owner.process
+                and old_owner.runtime_id == session.owner.runtime_id
+                and previous["harness"] == session.harness
+                and previous[session.harness]["session_id"] == session.session_id
+            )
+            if not same:
+                if alive is True and not revoked_replacement:
+                    raise GitHarnessError(
+                        "live_owner", "target belongs to another live runtime", ExitCode.CONFLICT
+                    )
+                handoff = False
+                intent = target.runtime_directory / "launch.json"
+                if intent.exists() or intent.is_symlink():
+                    handoff = _launch_handoff(target, previous, session)
+                    if not handoff:
+                        raise GitHarnessError(
+                            "uncertain_owner", "launch handoff is unverified", ExitCode.UNCERTAIN
+                        )
+                if alive is None or handoff:
+                    # A dead local process does not exclude a native server.
+                    # Every valid run handoff needs a fresh native probe too.
+                    # A restored cross-harness descriptor requires an exact live
+                    # run handoff, then fresh old-session proof via its own adapter.
+                    old_adapter = adapter
+                    if previous["harness"] != adapter.name:
+                        old_adapter = (adapters or {}).get(previous["harness"])
+                        if (
+                            old_adapter is None
+                            or old_adapter.name != previous["harness"]
+                            or not handoff
+                        ):
+>                           raise GitHarnessError(
+                                "uncertain_owner",
+                                "previous runtime is unverified",
+                                ExitCode.UNCERTAIN,
+                            )
+E                           git_harness.errors.GitHarnessError: previous runtime is unverified
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:857: GitHarnessError
+____ test_live_retired_view_or_different_sid_backend_remains_unknown[True] _____
+
+imported = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2331/test_liv....HistoryHarness object at 0x103997a80>, 'pi': <git_harness.harnesses.pi.managed.ManagedAdapter object at 0x1018ee3f0>})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10396ee00>
+other_sid = True
+
+    @pytest.mark.parametrize("other_sid", [False, True])
+    def test_live_retired_view_or_different_sid_backend_remains_unknown(
+        imported, monkeypatch, other_sid
+    ):
+        target, session, adapters = imported
+        sid = "20000000-0000-4000-8000-000000000000" if other_sid else None
+>       native_reference(target, session, adapters, sid=sid)
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_pi_import_selection.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_pi_import_selection.py:91: in native_reference
+    register(target, captured, adapters["pi"], 2, adapters=adapters)
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:744: in register
+    data, previous = _prepare_registration(target, session, adapter, timeout, adapters=adapters)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+target = Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2331/test_live...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2331/test_live_retired_view_or_diff1/work'))
+session = NativeSession(harness='pi', session_id='20000000-0000-4000-8000-000000000000', launch_directory=PosixPath('/private/va...created_at=1795975233.251277), runtime_id='pi:20000000-0000-4000-8000-000000000000'), invocation=None, enrollment=None)
+adapter = <git_harness.harnesses.pi.managed.ManagedAdapter object at 0x1018ee3f0>
+timeout = 2
+adapters = {'alpha': <tests.support.history_harness.HistoryHarness object at 0x103997a80>, 'pi': <git_harness.harnesses.pi.managed.ManagedAdapter object at 0x1018ee3f0>}
+revoked_replacement = False, agent_id = None
+
+    def _prepare_registration(
+        target, session, adapter, timeout, *, adapters=None, revoked_replacement=False, agent_id=None
+    ):
+        from .harnesses.base import ProbeRequest, ProbeResult, Unsupported
+    
+        # A hook can wait behind another mutation. Verify after lock acquisition,
+        # rather than admitting evidence that became stale while waiting.
+        if session.owner is not None and (
+            not session.owner.runtime_id or process_alive(session.owner.process) is not True
+        ):
+            raise GitHarnessError(
+                "uncertain_owner", "new runtime process cannot be verified", ExitCode.UNCERTAIN
+            )
+        previous = read_registration(target) if target.path.exists() else None
+        same = False
+        if previous:
+            old_owner, alive = registered_owner(target, previous)
+            same = (
+                alive is True
+                and old_owner is not None
+                and session.owner is not None
+                and old_owner.process == session.owner.process
+                and old_owner.runtime_id == session.owner.runtime_id
+                and previous["harness"] == session.harness
+                and previous[session.harness]["session_id"] == session.session_id
+            )
+            if not same:
+                if alive is True and not revoked_replacement:
+                    raise GitHarnessError(
+                        "live_owner", "target belongs to another live runtime", ExitCode.CONFLICT
+                    )
+                handoff = False
+                intent = target.runtime_directory / "launch.json"
+                if intent.exists() or intent.is_symlink():
+                    handoff = _launch_handoff(target, previous, session)
+                    if not handoff:
+                        raise GitHarnessError(
+                            "uncertain_owner", "launch handoff is unverified", ExitCode.UNCERTAIN
+                        )
+                if alive is None or handoff:
+                    # A dead local process does not exclude a native server.
+                    # Every valid run handoff needs a fresh native probe too.
+                    # A restored cross-harness descriptor requires an exact live
+                    # run handoff, then fresh old-session proof via its own adapter.
+                    old_adapter = adapter
+                    if previous["harness"] != adapter.name:
+                        old_adapter = (adapters or {}).get(previous["harness"])
+                        if (
+                            old_adapter is None
+                            or old_adapter.name != previous["harness"]
+                            or not handoff
+                        ):
+>                           raise GitHarnessError(
+                                "uncertain_owner",
+                                "previous runtime is unverified",
+                                ExitCode.UNCERTAIN,
+                            )
+E                           git_harness.errors.GitHarnessError: previous runtime is unverified
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:857: GitHarnessError
+_____ test_selected_known_backend_positive_death_can_establish_inactivity ______
+
+imported = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2331/test_sel....HistoryHarness object at 0x103a58290>, 'pi': <git_harness.harnesses.pi.managed.ManagedAdapter object at 0x103a59130>})
+processes = <tests.support.workspace.Processes object at 0x102d3e3c0>
+workspace = <tests.support.workspace.Workspace object at 0x102bb6c30>
+
+    def test_selected_known_backend_positive_death_can_establish_inactivity(
+        imported, processes, workspace
+    ):
+        import sys
+    
+        target, session, adapters = imported
+        child = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+        process = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+>       native_reference(target, session, adapters, process=process)
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_pi_import_selection.py:198: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_pi_import_selection.py:91: in native_reference
+    register(target, captured, adapters["pi"], 2, adapters=adapters)
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:744: in register
+    data, previous = _prepare_registration(target, session, adapter, timeout, adapters=adapters)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+target = Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2331/test_sele...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2331/test_selected_known_backend_po0/work'))
+session = NativeSession(harness='pi', session_id='05f25c7d-b8d6-431f-a5d0-068c36ae4067', launch_directory=PosixPath('/private/va...created_at=1795975233.653218), runtime_id='pi:05f25c7d-b8d6-431f-a5d0-068c36ae4067'), invocation=None, enrollment=None)
+adapter = <git_harness.harnesses.pi.managed.ManagedAdapter object at 0x103a59130>
+timeout = 2
+adapters = {'alpha': <tests.support.history_harness.HistoryHarness object at 0x103a58290>, 'pi': <git_harness.harnesses.pi.managed.ManagedAdapter object at 0x103a59130>}
+revoked_replacement = False, agent_id = None
+
+    def _prepare_registration(
+        target, session, adapter, timeout, *, adapters=None, revoked_replacement=False, agent_id=None
+    ):
+        from .harnesses.base import ProbeRequest, ProbeResult, Unsupported
+    
+        # A hook can wait behind another mutation. Verify after lock acquisition,
+        # rather than admitting evidence that became stale while waiting.
+        if session.owner is not None and (
+            not session.owner.runtime_id or process_alive(session.owner.process) is not True
+        ):
+            raise GitHarnessError(
+                "uncertain_owner", "new runtime process cannot be verified", ExitCode.UNCERTAIN
+            )
+        previous = read_registration(target) if target.path.exists() else None
+        same = False
+        if previous:
+            old_owner, alive = registered_owner(target, previous)
+            same = (
+                alive is True
+                and old_owner is not None
+                and session.owner is not None
+                and old_owner.process == session.owner.process
+                and old_owner.runtime_id == session.owner.runtime_id
+                and previous["harness"] == session.harness
+                and previous[session.harness]["session_id"] == session.session_id
+            )
+            if not same:
+                if alive is True and not revoked_replacement:
+                    raise GitHarnessError(
+                        "live_owner", "target belongs to another live runtime", ExitCode.CONFLICT
+                    )
+                handoff = False
+                intent = target.runtime_directory / "launch.json"
+                if intent.exists() or intent.is_symlink():
+                    handoff = _launch_handoff(target, previous, session)
+                    if not handoff:
+                        raise GitHarnessError(
+                            "uncertain_owner", "launch handoff is unverified", ExitCode.UNCERTAIN
+                        )
+                if alive is None or handoff:
+                    # A dead local process does not exclude a native server.
+                    # Every valid run handoff needs a fresh native probe too.
+                    # A restored cross-harness descriptor requires an exact live
+                    # run handoff, then fresh old-session proof via its own adapter.
+                    old_adapter = adapter
+                    if previous["harness"] != adapter.name:
+                        old_adapter = (adapters or {}).get(previous["harness"])
+                        if (
+                            old_adapter is None
+                            or old_adapter.name != previous["harness"]
+                            or not handoff
+                        ):
+>                           raise GitHarnessError(
+                                "uncertain_owner",
+                                "previous runtime is unverified",
+                                ExitCode.UNCERTAIN,
+                            )
+E                           git_harness.errors.GitHarnessError: previous runtime is unverified
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:857: GitHarnessError
+=========================== short test summary info ============================
+FAILED tests/integration/test_pi_import_selection.py::test_empty_or_other_same_cwd_selector_is_unknown_without_creating_files
+FAILED tests/integration/test_pi_import_selection.py::test_live_native_b_never_becomes_offline_from_ownerless_receipt
+FAILED tests/integration/test_pi_import_selection.py::test_live_retired_view_or_different_sid_backend_remains_unknown[False]
+FAILED tests/integration/test_pi_import_selection.py::test_live_retired_view_or_different_sid_backend_remains_unknown[True]
+FAILED tests/integration/test_pi_import_selection.py::test_selected_known_backend_positive_death_can_establish_inactivity
+5 failed, 94 passed in 0.49s

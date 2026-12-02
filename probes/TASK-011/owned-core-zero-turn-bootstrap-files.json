@@ -1,0 +1,16 @@
+{
+  "probes/TASK-011/owned-core-zero-turn-bootstrap/report.json": "a8ee8550e4ab62237d24a0f8ced9dee7b4c379e3b148e844fe83244d3a5ea20b",
+  "probes/TASK-011/owned-core-zero-turn-bootstrap/driver.stdout": "a8ee8550e4ab62237d24a0f8ced9dee7b4c379e3b148e844fe83244d3a5ea20b",
+  "probes/TASK-011/owned-core-zero-turn-bootstrap/driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "probes/TASK-011/owned-core-zero-turn-bootstrap/executed-hooks.json": "ff115943e75a3c466c0b6711c4ecd7ae18ee9117d1f7820e93eeec06db5dd8cd",
+  "probes/TASK-011/owned-core-zero-turn-bootstrap/commands.json": "9d2826537c3284f1dfbea8a5241a900180b3a11e066e3ff6f8993a577ef7607b",
+  "probes/TASK-011/owned-core-zero-turn-bootstrap/observer-bootstrap-exception.jsonl": "6dfa2ba2303310a9e3df64bec37e576c29de00a1ada39980cba989e9ffd2176c",
+  "probes/TASK-011/owned-core-zero-turn-bootstrap/driver.json": "1ef92dc4b8ed227f68baf1f6373a345d3679b1b562dd200615524652c930c360",
+  "probes/TASK-011/owned-core-zero-turn-bootstrap/release-busy-provider": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "probes/TASK-011/owned-core-zero-turn-bootstrap/capsule-final/manifest.json": "b9f96d7daae613fba4da1cdfb7430cd129006650a380169c3fd625ec0ead1512",
+  "probes/TASK-011/owned-core-zero-turn-bootstrap/capsule-final/core/.gitignore": "d0cc630484b0ec0d776eea214f52b637cdc29a5ba757960da42188f46f11c3ad",
+  "probes/TASK-011/owned-core-zero-turn-bootstrap/capsule-final/core/AGENTS.md": "be898ce5ad00d1e38a0748dbea160aad09ac15ce8b45bcd5bbd53b21ce514e93",
+  "probes/TASK-011/owned-core-zero-turn-bootstrap/capsule-final/native/hooks.json": "ff115943e75a3c466c0b6711c4ecd7ae18ee9117d1f7820e93eeec06db5dd8cd",
+  "probes/TASK-011/owned-core-zero-turn-bootstrap/capsule-final/native/config.toml": "9e6b85740677ccc6ef5b3ad398cc5ddc3f8468f44968ce674f6f706b61caf5c2",
+  "probes/TASK-011/owned-core-zero-turn-bootstrap/provider-final/manifest.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

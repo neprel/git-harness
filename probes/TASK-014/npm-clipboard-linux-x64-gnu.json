@@ -1,0 +1,70 @@
+{
+  "os": [
+    "linux"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "bugs": {
+    "url": "https://github.com/badlogic/clipboard/issues"
+  },
+  "dist": {
+    "shasum": "b130f800af4b2e6bfb0f06496b1bc5f88b922283",
+    "tarball": "https://registry.npmjs.org/@mariozechner/clipboard-linux-x64-gnu/-/clipboard-linux-x64-gnu-0.3.9.tgz",
+    "fileCount": 3,
+    "integrity": "sha512-WORrMLd6EpElEME7JRKfSaY34nW1P5LbdgK5YNCS1ncG2LqmITsSMEJ8nh2mpvxb3TxqbOOKgY7k9eMJYlW9Mw==",
+    "signatures": [
+      {
+        "sig": "MEQCIDDajIhhblkMG0wxqjFcNVr8wWnXaVYyB8oY7qaiAT3UAiAc3Ts6CXxhm0RruCen+RqItZ49JvH0OKpF2QBvnHm/aw==",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      }
+    ],
+    "attestations": {
+      "url": "https://registry.npmjs.org/-/npm/v1/attestations/@mariozechner%2fclipboard-linux-x64-gnu@0.3.9",
+      "provenance": {
+        "predicateType": "https://slsa.dev/provenance/v1"
+      }
+    },
+    "unpackedSize": 1378795
+  },
+  "libc": [
+    "glibc"
+  ],
+  "main": "clipboard.linux-x64-gnu.node",
+  "name": "@mariozechner/clipboard-linux-x64-gnu",
+  "engines": {
+    "node": ">= 10"
+  },
+  "gitHead": "3a0f58eb7250a9a46ad77863bc4618eee099a248",
+  "license": "MIT",
+  "_npmUser": {
+    "name": "badlogic",
+    "email": "mario@badlogicgames.com"
+  },
+  "homepage": "https://github.com/badlogic/clipboard#readme",
+  "repository": {
+    "url": "git+https://github.com/badlogic/clipboard.git",
+    "type": "git"
+  },
+  "_npmVersion": "11.13.0",
+  "description": "This is the **x86_64-unknown-linux-gnu** binary for `@mariozechner/clipboard`",
+  "directories": {},
+  "maintainers": [
+    {
+      "name": "badlogic",
+      "email": "mario@badlogicgames.com"
+    },
+    {
+      "name": "mitsuhiko",
+      "email": "armin.ronacher@active-4.com"
+    }
+  ],
+  "_nodeVersion": "24.16.0",
+  "_hasShrinkwrap": false,
+  "_npmOperationalInternal": {
+    "tmp": "tmp/clipboard-linux-x64-gnu_0.3.9_1779979588985_0.09908407089716098",
+    "host": "s3://npm-registry-packages-npm-production"
+  },
+  "_id": "@mariozechner/clipboard-linux-x64-gnu@0.3.9",
+  "version": "0.3.9"
+}

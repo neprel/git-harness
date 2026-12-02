@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "clients": {
+    "opencode": {
+      "cases": {
+        "discovery": "tests/native/test_opencode.py::test_root_family",
+        "configuration": "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
+        "startup": "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
+        "shutdown": "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
+        "registration": "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
+        "native_delivery": "tests/native/test_opencode.py::test_send_queue_and_retirement",
+        "idle_wake": "tests/native/test_opencode.py::test_send_queue_and_retirement",
+        "busy_queue": "tests/native/test_opencode.py::test_send_queue_and_retirement",
+        "check": "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
+        "run_resume": "tests/native/test_opencode.py::test_cold_history_and_core_resume",
+        "safe_cleanup": "tests/native/test_opencode.py::test_send_queue_and_retirement",
+        "nested_layout": "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets"
+      }
+    },
+    "codex": {
+      "cases": {
+        "discovery": "tests/native/test_codex.py::test_owned_core_composition",
+        "configuration": "tests/native/test_codex.py::test_owned_core_composition",
+        "startup": "tests/native/test_codex.py::test_owned_core_composition",
+        "shutdown": "tests/native/test_codex.py::test_owned_core_composition",
+        "registration": "tests/native/test_codex.py::test_owned_core_composition",
+        "native_delivery": "tests/native/test_codex.py::test_owned_core_composition",
+        "idle_wake": "tests/native/test_codex.py::test_owned_core_composition",
+        "busy_queue": "tests/native/test_codex.py::test_owned_core_composition",
+        "check": "tests/native/test_codex.py::test_owned_core_composition",
+        "run_resume": "tests/native/test_codex.py::test_owned_core_composition",
+        "safe_cleanup": "tests/native/test_codex.py::test_owned_core_composition",
+        "nested_layout": "tests/native/test_codex.py::test_owned_core_composition"
+      }
+    },
+    "claude": {
+      "cases": {
+        "discovery": "tests/native/test_claude.py::test_owned_core_ordinary",
+        "configuration": "tests/native/test_claude.py::test_channels_existing_tui",
+        "startup": "tests/native/test_claude.py::test_owned_core_ordinary",
+        "shutdown": "tests/native/test_claude.py::test_owned_core_ordinary",
+        "registration": "tests/native/test_claude.py::test_owned_core_ordinary",
+        "idle_wake": "tests/native/test_claude.py::test_owned_core_ordinary",
+        "check": "tests/native/test_claude.py::test_owned_core_ordinary",
+        "run_resume": "tests/native/test_claude.py::test_owned_core_ordinary",
+        "safe_cleanup": "tests/native/test_claude.py::test_owned_core_ordinary",
+        "native_delivery": "tests/native/test_claude.py::test_channels_existing_tui",
+        "busy_queue": "tests/native/test_claude.py::test_channels_existing_tui",
+        "nested_layout": "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch"
+      }
+    },
+    "pi": {
+      "cases": {
+        "discovery": "tests/native/test_pi.py::test_owned_core_composition",
+        "configuration": "tests/native/test_pi.py::test_owned_core_composition",
+        "startup": "tests/native/test_pi.py::test_owned_core_composition",
+        "shutdown": "tests/native/test_pi.py::test_owned_core_composition",
+        "registration": "tests/native/test_pi.py::test_owned_core_composition",
+        "native_delivery": "tests/native/test_pi.py::test_owned_core_composition",
+        "idle_wake": "tests/native/test_pi.py::test_owned_core_composition",
+        "busy_queue": "tests/native/test_pi.py::test_owned_core_composition",
+        "check": "tests/native/test_pi.py::test_owned_core_composition",
+        "run_resume": "tests/native/test_pi.py::test_owned_core_composition",
+        "safe_cleanup": "tests/native/test_pi.py::test_owned_core_composition",
+        "nested_layout": "tests/native/test_pi.py::test_owned_core_composition"
+      }
+    },
+    "antigravity": {
+      "cases": {
+        "discovery": "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
+        "configuration": "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
+        "startup": "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
+        "shutdown": "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
+        "registration": "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
+        "native_delivery": "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers",
+        "idle_wake": "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers",
+        "busy_queue": "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers",
+        "check": "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
+        "run_resume": "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
+        "safe_cleanup": "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
+        "nested_layout": "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns"
+      }
+    }
+  },
+  "integration": {
+    "synthetic_routes": "tests/integration/test_cross_harness_routes.py::test_real_core_source_codec_to_destination_codec",
+    "native_cycle": "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch"
+  }
+}

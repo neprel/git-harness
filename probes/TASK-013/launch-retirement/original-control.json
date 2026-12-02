@@ -1,0 +1,6 @@
+{
+  "source_revision": "1fad4b6850ec965aae21be36e444fd6983d75cf7",
+  "origin_assertion": "old archive src verified before pytest",
+  "exit": 1,
+  "result": "4 expected failures, 11 preservation passes"
+}

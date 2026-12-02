@@ -1,0 +1,17 @@
+[
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/core/src/codex.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "error": "<HTTPError 404: 'Not Found'>"
+  },
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/core/src/codex_thread.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "path": "codex-rs/core/src/codex_thread.rs",
+    "git_blob": "024eb76132c1b5340c2d1696204be2a7add60245",
+    "sha256": "48084c2720a93cfabc314ded0d491f34a573ec793007144fc9f203955902420f"
+  },
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/thread-store/src/local.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "error": "<HTTPError 404: 'Not Found'>"
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "baseline": "6ed48401ec104630ad0cd21ab1a1675eebc9796d",
+  "controller_sha256": "4c3df3889ba81fb86b20e929e11729b5e9693544e038ec17f3167d57c7dec8ae",
+  "unchanged_existing_scenario_methods": [
+    "__init__",
+    "save",
+    "remaining",
+    "wait",
+    "core",
+    "selected",
+    "action",
+    "select_this_mcp",
+    "onboard",
+    "transcript",
+    "canonical",
+    "start_timer",
+    "sample_hooks",
+    "history"
+  ],
+  "run_only_change": "existing25s reply wait predicate uses current rendered frame",
+  "run_reconstructed_ast_equal": true,
+  "focused_python_tests": 152,
+  "focused_seconds": 15.34,
+  "cat_only_renderer_tests": 2,
+  "renderer_seconds": 5.02,
+  "coding_clients_launched": 0,
+  "initial_focused_attempt": "149 tests passed; default whole-product coverage gate failed for deliberately partial selection (9.63%); final focused run uses --no-cov; full current coverage pending",
+  "completion_authority": "current frame only; diagnostic any flag never used",
+  "guard_changes": false,
+  "product_native_pins_workflows_package_changed": false
+}

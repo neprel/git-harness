@@ -1,0 +1,73 @@
+[
+  {
+    "argv": [
+      "bun",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-013/root-family-r1/eligibility.ts"
+    ],
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "bun",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-013/root-family-r1/eligibility.ts",
+      "/tmp/git-harness-review-TASK-013-root-r1/old-registration.ts"
+    ],
+    "exit": 1,
+    "expected": 1
+  },
+  {
+    "argv": [
+      "bun",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-013/root-family/cleanup-capture.ts"
+    ],
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "pytest",
+      "tests/unit/test_opencode_api.py",
+      "tests/unit/test_opencode_witness.py",
+      "tests/unit/test_activation.py",
+      "tests/unit/test_opencode_registration.py",
+      "tests/unit/test_opencode_launch.py",
+      "--no-cov",
+      "-q"
+    ],
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "format",
+      "--check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0,
+    "expected": 0
+  }
+]

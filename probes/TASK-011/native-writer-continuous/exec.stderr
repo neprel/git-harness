@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/pty-controller.py", line 383, in <module>
+    assert (report['old_writer']['device'], report['old_writer']['inode']) == (report['new_writer']['device'], report['new_writer']['inode'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

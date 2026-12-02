@@ -1,0 +1,8 @@
+[
+  {
+    "method": "POST",
+    "path": "/api/event_logging/v2/batch",
+    "status": 404,
+    "code": "unexpected_post"
+  }
+]

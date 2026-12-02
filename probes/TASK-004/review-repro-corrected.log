@@ -1,0 +1,2 @@
+result: DeliveryResult(status=<DeliveryStatus.UNCERTAIN: 'uncertain'>, reason='text may be pasted; ownership verification failed', transport='tmux')
+tmux operations: ['load-buffer', 'paste-buffer', 'delete-buffer']

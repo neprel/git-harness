@@ -1,0 +1,33 @@
+{
+  "forced_tui": false,
+  "api_sha256": "fbed51f19a371eef1ef15df421f99b276df0dee25b828c74cd052327ce975513",
+  "read_only_methods": [
+    "initialize",
+    "initialized",
+    "thread/read",
+    "thread/loaded/list"
+  ],
+  "rpc_provider_delta": 0,
+  "provider_baseline": 2,
+  "session_id": "01a223eb-87ed-7342-b657-0b5e81efb11d",
+  "daemon_pid": 63,
+  "peer_uid": 0,
+  "thread": {
+    "cwd": "/tmp/task011-api/work",
+    "status": "idle",
+    "loaded": true,
+    "direct_input": true,
+    "parent_id": null,
+    "ephemeral": false
+  },
+  "tui_exit": 0,
+  "result": "passed",
+  "daemon_stop_exit": 0,
+  "owned_native_cleanup": [
+    {
+      "pid": 89,
+      "created_at": 1795898967.72,
+      "terminated": true
+    }
+  ]
+}

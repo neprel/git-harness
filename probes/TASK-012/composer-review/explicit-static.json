@@ -1,0 +1,9 @@
+{
+  "freeze": "e452063",
+  "bound_SHA_Git_files": 6,
+  "embedded_controller_exact": true,
+  "parent_audit_HTTP_HEAD_AST_unchanged": true,
+  "one_invoke": true,
+  "native_invocations": 0,
+  "image": "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a"
+}

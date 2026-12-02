@@ -1,0 +1,16 @@
+{
+  "evidence_revision": "8aacb34/count correction4b2f1b3",
+  "manifest_files_verified": 15,
+  "metadata_rows": 16,
+  "raw_hashes": 15,
+  "screens": 15,
+  "actual_common_admission_reuse": true,
+  "requested_B": "bbfbb2b6-b531-4df2-8739-120fb61af07a",
+  "retained_launch_proof_B_matches": true,
+  "base_fixture_expected_SID_without_previous_descriptor": null,
+  "owned_public_views": 0,
+  "model_HTTP": 0,
+  "forced_cleanup_seconds": 0.6398069779970683,
+  "normal_finalizer": "unverified",
+  "reviewer_native_invocations": 0
+}

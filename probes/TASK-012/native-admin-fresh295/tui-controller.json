@@ -1,0 +1,582 @@
+{
+  "pid": 70,
+  "arguments": [
+    "--strict-mcp-config",
+    "--session-id",
+    "8a263b60-5d64-4fac-8808-b84042d07171",
+    "--model",
+    "claude-haiku-4-5-20251001",
+    "--no-chrome",
+    "--permission-mode",
+    "manual",
+    "TASK012_FIRST_SYNTHETIC_PROMPT"
+  ],
+  "actions": [
+    "normal-default-theme",
+    "select-own-local-api-key-Yes",
+    "confirm-own-local-api-key",
+    "acknowledge-native-security-notes",
+    "select-trust-generated-private-workspace",
+    "confirm-trust-generated-private-workspace",
+    "type-native-exit-command",
+    "submit-native-exit-command"
+  ],
+  "forced_kill": false,
+  "private_client_path_inventory": [
+    {
+      "path": "settings.json",
+      "size": 107
+    },
+    {
+      "path": "history.jsonl",
+      "size": 177
+    },
+    {
+      "path": ".claude.json",
+      "size": 1980
+    },
+    {
+      "path": "backups/.claude.json.backup.1795824490505",
+      "size": 84
+    },
+    {
+      "path": "sessions/70.76bedae976abc3bec45cc5c9b488a55e42b21e7ba677c46069ab16aec897a1d3.key",
+      "size": 109
+    },
+    {
+      "path": "sessions/70.json",
+      "size": 520
+    },
+    {
+      "path": "projects/-tmp-first-claude-work/8a263b60-5d64-4fac-8808-b84042d07171.jsonl",
+      "size": 231788
+    }
+  ],
+  "native_admin": {
+    "exit": 0,
+    "stderr": "",
+    "stdout_sha256": "719c1d668db595010a8bb87e0c1f9be71789c4888389d0e995c69a521123bb43",
+    "provider_count_before": 2,
+    "provider_count_after": 2,
+    "hook_count_before": 1,
+    "hook_count_after": 1,
+    "native_transcript_count_before": 1,
+    "native_transcript_count_after": 1,
+    "rows": [
+      {
+        "keys": [
+          "cwd",
+          "kind",
+          "name",
+          "pid",
+          "sessionId",
+          "startedAt",
+          "status"
+        ],
+        "values": {
+          "pid": 70,
+          "cwd": "/tmp/first-claude/work",
+          "kind": "interactive",
+          "startedAt": 1795824493384,
+          "sessionId": "8a263b60-5d64-4fac-8808-b84042d07171",
+          "name": "work-90",
+          "status": "idle"
+        }
+      }
+    ],
+    "query_pid": 105,
+    "actor_identity": {
+      "pid": 70,
+      "start_ticks": "20421545",
+      "exe": "/opt/native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude",
+      "exe_sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+      "cwd": "/tmp/first-claude/work",
+      "requested_session_id": "8a263b60-5d64-4fac-8808-b84042d07171"
+    },
+    "control_difference": {
+      "changed_paths": [],
+      "new_live_processes": [],
+      "new_listeners": [],
+      "removed_listeners": []
+    },
+    "control_before": {
+      "files": {
+        ".claude": {
+          "mode": 16832,
+          "size": 144,
+          "inode": 610515,
+          "mtime_ns": 1795824493732633194
+        },
+        ".claude/.claude.json": {
+          "mode": 33152,
+          "size": 1980,
+          "inode": 610732,
+          "mtime_ns": 1795824493730633195,
+          "sha256": "07d9199d268f15f785e7bd168c03eb4f950bee0ab60ef720bfc857f810cfa4ef"
+        },
+        ".claude/backups": {
+          "mode": 16895,
+          "size": 66,
+          "inode": 610640,
+          "mtime_ns": 1795824490504428091
+        },
+        ".claude/backups/.claude.json.backup.1795824490505": {
+          "mode": 33152,
+          "size": 84,
+          "inode": 610641,
+          "mtime_ns": 1795824490504428091,
+          "sha256": "5d01626e6cfc0b28dd1aed8b119ee4944c8ac6f98d506ea99530d38ac98e7b9a"
+        },
+        ".claude/history.jsonl": {
+          "mode": 33152,
+          "size": 177,
+          "inode": 610702,
+          "mtime_ns": 1795824493388633374,
+          "sha256": "aaedc7ac54021c4a443b785389a9c2f82aded928ea636dc9aa83fc563138deab"
+        },
+        ".claude/projects": {
+          "mode": 16895,
+          "size": 44,
+          "inode": 610716,
+          "mtime_ns": 1795824493591633268
+        },
+        ".claude/projects/-tmp-first-claude-work": {
+          "mode": 16895,
+          "size": 96,
+          "inode": 610717,
+          "mtime_ns": 1795824493615633255
+        },
+        ".claude/projects/-tmp-first-claude-work/8a263b60-5d64-4fac-8808-b84042d07171.jsonl": {
+          "mode": 33152,
+          "size": 231788,
+          "inode": 610722,
+          "mtime_ns": 1795824493719633201,
+          "sha256": "2a59b6cbfc9ca79519039ffa50c3bdd137cf33a78851f870400d5f15f1d507a9"
+        },
+        ".claude/projects/-tmp-first-claude-work/memory": {
+          "mode": 16895,
+          "size": 0,
+          "inode": 610718,
+          "mtime_ns": 1795824493591633268
+        },
+        ".claude/session-env": {
+          "mode": 16895,
+          "size": 72,
+          "inode": 610703,
+          "mtime_ns": 1795824493381633378
+        },
+        ".claude/session-env/8a263b60-5d64-4fac-8808-b84042d07171": {
+          "mode": 16895,
+          "size": 0,
+          "inode": 610704,
+          "mtime_ns": 1795824493381633378
+        },
+        ".claude/sessions": {
+          "mode": 16832,
+          "size": 156,
+          "inode": 610692,
+          "mtime_ns": 1795824493383633377
+        },
+        ".claude/sessions/70.76bedae976abc3bec45cc5c9b488a55e42b21e7ba677c46069ab16aec897a1d3.key": {
+          "mode": 33152,
+          "size": 109,
+          "inode": 610693,
+          "mtime_ns": 1795824490695634783,
+          "content_not_read": "credential/key file: metadata only"
+        },
+        ".claude/sessions/70.json": {
+          "mode": 33206,
+          "size": 520,
+          "inode": 610705,
+          "mtime_ns": 1795824493697633212,
+          "sha256": "932bf2275444d6cb485e9104a15c0829fc53571aa5752e588b09f62d05a56d80"
+        },
+        ".claude/settings.json": {
+          "mode": 33206,
+          "size": 107,
+          "inode": 610694,
+          "mtime_ns": 1795824491174634532,
+          "sha256": "159880f68f86e25dbeb34bd1c271087ee0be8d0ba3d65e4eace6d2455aff8f58"
+        },
+        ".codex": {
+          "mode": 16832,
+          "size": 0,
+          "inode": 610514,
+          "mtime_ns": 1795824490156635065
+        },
+        ".pi": {
+          "mode": 16895,
+          "size": 10,
+          "inode": 610516,
+          "mtime_ns": 1795824490156635065
+        },
+        ".pi/agent": {
+          "mode": 16832,
+          "size": 0,
+          "inode": 610517,
+          "mtime_ns": 1795824490156635065
+        }
+      },
+      "processes": {
+        "1:20421454": {
+          "pid": 1,
+          "ppid": 0,
+          "start_ticks": "20421454",
+          "exe": "/usr/sbin/docker-init",
+          "argv": [
+            "/sbin/docker-init",
+            "--",
+            "/bin/sh",
+            "-c",
+            "exec sleep infinity",
+            ""
+          ]
+        },
+        "6:20421456": {
+          "pid": 6,
+          "ppid": 1,
+          "start_ticks": "20421456",
+          "exe": "/usr/bin/sleep",
+          "argv": [
+            "sleep",
+            "infinity",
+            ""
+          ]
+        },
+        "7:20421465": {
+          "pid": 7,
+          "ppid": 0,
+          "start_ticks": "20421465",
+          "exe": "/usr/local/bin/python3.12",
+          "argv": [
+            "/usr/local/bin/python",
+            "/tmp/native-probe.py",
+            ""
+          ]
+        },
+        "66:20421542": {
+          "pid": 66,
+          "ppid": 7,
+          "start_ticks": "20421542",
+          "exe": "/usr/bin/strace",
+          "argv": [
+            "/usr/bin/strace",
+            "-e",
+            "raw=write,writev,pwrite64",
+            "-f",
+            "-qq",
+            "-e",
+            "trace=connect,sendto,sendmsg,sendmmsg,clone,clone3,fork,vfork,execve,exit_group,openat,rename,renameat,renameat2,unlink,unlinkat,mkdir,mkdirat,chmod,fchmod,fchmodat,truncate,ftruncate,write,writev,pwrite64",
+            "-s",
+            "256",
+            "-o",
+            "/evidence/print.trace",
+            "--",
+            "/usr/local/bin/python",
+            "/tmp/pty-controller.py",
+            "/opt/native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude",
+            "--strict-mcp-config",
+            "--session-id",
+            "8a263b60-5d64-4fac-8808-b84042d07171",
+            "--model",
+            "claude-haiku-4-5-20251001",
+            "--no-chrome",
+            "--permission-mode",
+            "manual",
+            "TASK012_FIRST_SYNTHETIC_PROMPT",
+            ""
+          ]
+        },
+        "69:20421543": {
+          "pid": 69,
+          "ppid": 66,
+          "start_ticks": "20421543",
+          "exe": "/usr/local/bin/python3.12",
+          "argv": [
+            "/usr/local/bin/python",
+            "/tmp/pty-controller.py",
+            "/opt/native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude",
+            "--strict-mcp-config",
+            "--session-id",
+            "8a263b60-5d64-4fac-8808-b84042d07171",
+            "--model",
+            "claude-haiku-4-5-20251001",
+            "--no-chrome",
+            "--permission-mode",
+            "manual",
+            "TASK012_FIRST_SYNTHETIC_PROMPT",
+            ""
+          ]
+        },
+        "70:20421545": {
+          "pid": 70,
+          "ppid": 69,
+          "start_ticks": "20421545",
+          "exe": "/opt/native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude",
+          "argv": [
+            "/opt/native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude",
+            "--strict-mcp-config",
+            "--session-id",
+            "8a263b60-5d64-4fac-8808-b84042d07171",
+            "--model",
+            "claude-haiku-4-5-20251001",
+            "--no-chrome",
+            "--permission-mode",
+            "manual",
+            "TASK012_FIRST_SYNTHETIC_PROMPT",
+            ""
+          ]
+        }
+      },
+      "listeners": [
+        "tcp:0: 0100007F:81E9 00000000:0000 0A 00000000:00000000 00:00000000 00000000     0        0 1743323 1 000000008072bc4e 100 0 0 10 0",
+        "tcp:1: 0100007F:A60D 00000000:0000 0A 00000000:00000000 00:00000000 00000000     0        0 1743320 1 0000000031bc5eea 100 0 0 10 0",
+        "unix:0000000071cd4b36: 00000002 00000000 00010000 0001 01 1739733 /tmp/cc-socks-0/70.sock"
+      ]
+    },
+    "control_after": {
+      "files": {
+        ".claude": {
+          "mode": 16832,
+          "size": 144,
+          "inode": 610515,
+          "mtime_ns": 1795824493732633194
+        },
+        ".claude/.claude.json": {
+          "mode": 33152,
+          "size": 1980,
+          "inode": 610732,
+          "mtime_ns": 1795824493730633195,
+          "sha256": "07d9199d268f15f785e7bd168c03eb4f950bee0ab60ef720bfc857f810cfa4ef"
+        },
+        ".claude/backups": {
+          "mode": 16895,
+          "size": 66,
+          "inode": 610640,
+          "mtime_ns": 1795824490504428091
+        },
+        ".claude/backups/.claude.json.backup.1795824490505": {
+          "mode": 33152,
+          "size": 84,
+          "inode": 610641,
+          "mtime_ns": 1795824490504428091,
+          "sha256": "5d01626e6cfc0b28dd1aed8b119ee4944c8ac6f98d506ea99530d38ac98e7b9a"
+        },
+        ".claude/history.jsonl": {
+          "mode": 33152,
+          "size": 177,
+          "inode": 610702,
+          "mtime_ns": 1795824493388633374,
+          "sha256": "aaedc7ac54021c4a443b785389a9c2f82aded928ea636dc9aa83fc563138deab"
+        },
+        ".claude/projects": {
+          "mode": 16895,
+          "size": 44,
+          "inode": 610716,
+          "mtime_ns": 1795824493591633268
+        },
+        ".claude/projects/-tmp-first-claude-work": {
+          "mode": 16895,
+          "size": 96,
+          "inode": 610717,
+          "mtime_ns": 1795824493615633255
+        },
+        ".claude/projects/-tmp-first-claude-work/8a263b60-5d64-4fac-8808-b84042d07171.jsonl": {
+          "mode": 33152,
+          "size": 231788,
+          "inode": 610722,
+          "mtime_ns": 1795824493719633201,
+          "sha256": "2a59b6cbfc9ca79519039ffa50c3bdd137cf33a78851f870400d5f15f1d507a9"
+        },
+        ".claude/projects/-tmp-first-claude-work/memory": {
+          "mode": 16895,
+          "size": 0,
+          "inode": 610718,
+          "mtime_ns": 1795824493591633268
+        },
+        ".claude/session-env": {
+          "mode": 16895,
+          "size": 72,
+          "inode": 610703,
+          "mtime_ns": 1795824493381633378
+        },
+        ".claude/session-env/8a263b60-5d64-4fac-8808-b84042d07171": {
+          "mode": 16895,
+          "size": 0,
+          "inode": 610704,
+          "mtime_ns": 1795824493381633378
+        },
+        ".claude/sessions": {
+          "mode": 16832,
+          "size": 156,
+          "inode": 610692,
+          "mtime_ns": 1795824493383633377
+        },
+        ".claude/sessions/70.76bedae976abc3bec45cc5c9b488a55e42b21e7ba677c46069ab16aec897a1d3.key": {
+          "mode": 33152,
+          "size": 109,
+          "inode": 610693,
+          "mtime_ns": 1795824490695634783,
+          "content_not_read": "credential/key file: metadata only"
+        },
+        ".claude/sessions/70.json": {
+          "mode": 33206,
+          "size": 520,
+          "inode": 610705,
+          "mtime_ns": 1795824493697633212,
+          "sha256": "932bf2275444d6cb485e9104a15c0829fc53571aa5752e588b09f62d05a56d80"
+        },
+        ".claude/settings.json": {
+          "mode": 33206,
+          "size": 107,
+          "inode": 610694,
+          "mtime_ns": 1795824491174634532,
+          "sha256": "159880f68f86e25dbeb34bd1c271087ee0be8d0ba3d65e4eace6d2455aff8f58"
+        },
+        ".codex": {
+          "mode": 16832,
+          "size": 0,
+          "inode": 610514,
+          "mtime_ns": 1795824490156635065
+        },
+        ".pi": {
+          "mode": 16895,
+          "size": 10,
+          "inode": 610516,
+          "mtime_ns": 1795824490156635065
+        },
+        ".pi/agent": {
+          "mode": 16832,
+          "size": 0,
+          "inode": 610517,
+          "mtime_ns": 1795824490156635065
+        }
+      },
+      "processes": {
+        "1:20421454": {
+          "pid": 1,
+          "ppid": 0,
+          "start_ticks": "20421454",
+          "exe": "/usr/sbin/docker-init",
+          "argv": [
+            "/sbin/docker-init",
+            "--",
+            "/bin/sh",
+            "-c",
+            "exec sleep infinity",
+            ""
+          ]
+        },
+        "6:20421456": {
+          "pid": 6,
+          "ppid": 1,
+          "start_ticks": "20421456",
+          "exe": "/usr/bin/sleep",
+          "argv": [
+            "sleep",
+            "infinity",
+            ""
+          ]
+        },
+        "7:20421465": {
+          "pid": 7,
+          "ppid": 0,
+          "start_ticks": "20421465",
+          "exe": "/usr/local/bin/python3.12",
+          "argv": [
+            "/usr/local/bin/python",
+            "/tmp/native-probe.py",
+            ""
+          ]
+        },
+        "66:20421542": {
+          "pid": 66,
+          "ppid": 7,
+          "start_ticks": "20421542",
+          "exe": "/usr/bin/strace",
+          "argv": [
+            "/usr/bin/strace",
+            "-e",
+            "raw=write,writev,pwrite64",
+            "-f",
+            "-qq",
+            "-e",
+            "trace=connect,sendto,sendmsg,sendmmsg,clone,clone3,fork,vfork,execve,exit_group,openat,rename,renameat,renameat2,unlink,unlinkat,mkdir,mkdirat,chmod,fchmod,fchmodat,truncate,ftruncate,write,writev,pwrite64",
+            "-s",
+            "256",
+            "-o",
+            "/evidence/print.trace",
+            "--",
+            "/usr/local/bin/python",
+            "/tmp/pty-controller.py",
+            "/opt/native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude",
+            "--strict-mcp-config",
+            "--session-id",
+            "8a263b60-5d64-4fac-8808-b84042d07171",
+            "--model",
+            "claude-haiku-4-5-20251001",
+            "--no-chrome",
+            "--permission-mode",
+            "manual",
+            "TASK012_FIRST_SYNTHETIC_PROMPT",
+            ""
+          ]
+        },
+        "69:20421543": {
+          "pid": 69,
+          "ppid": 66,
+          "start_ticks": "20421543",
+          "exe": "/usr/local/bin/python3.12",
+          "argv": [
+            "/usr/local/bin/python",
+            "/tmp/pty-controller.py",
+            "/opt/native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude",
+            "--strict-mcp-config",
+            "--session-id",
+            "8a263b60-5d64-4fac-8808-b84042d07171",
+            "--model",
+            "claude-haiku-4-5-20251001",
+            "--no-chrome",
+            "--permission-mode",
+            "manual",
+            "TASK012_FIRST_SYNTHETIC_PROMPT",
+            ""
+          ]
+        },
+        "70:20421545": {
+          "pid": 70,
+          "ppid": 69,
+          "start_ticks": "20421545",
+          "exe": "/opt/native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude",
+          "argv": [
+            "/opt/native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude",
+            "--strict-mcp-config",
+            "--session-id",
+            "8a263b60-5d64-4fac-8808-b84042d07171",
+            "--model",
+            "claude-haiku-4-5-20251001",
+            "--no-chrome",
+            "--permission-mode",
+            "manual",
+            "TASK012_FIRST_SYNTHETIC_PROMPT",
+            ""
+          ]
+        }
+      },
+      "listeners": [
+        "tcp:0: 0100007F:81E9 00000000:0000 0A 00000000:00000000 00:00000000 00000000     0        0 1743323 1 000000008072bc4e 100 0 0 10 0",
+        "tcp:1: 0100007F:A60D 00000000:0000 0A 00000000:00000000 00:00000000 00000000     0        0 1743320 1 0000000031bc5eea 100 0 0 10 0",
+        "unix:0000000071cd4b36: 00000002 00000000 00010000 0001 01 1739733 /tmp/cc-socks-0/70.sock"
+      ]
+    }
+  },
+  "exit": 0,
+  "normal_quit_submitted": true,
+  "completed_fixed_turn": true,
+  "onboarding_seen": [
+    "key",
+    "security",
+    "theme",
+    "trust-default-no"
+  ]
+}

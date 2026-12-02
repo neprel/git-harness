@@ -1,0 +1,40 @@
+{
+  "forced_tui": false,
+  "cases": [
+    {
+      "label": "first-explicit",
+      "target": "/tmp/task013/work/one.json",
+      "cwd": "/tmp/task013/work",
+      "native_pid": 69,
+      "launcher_pid": 66,
+      "session_id": "ses_dde0caf95ffelGFourLPvKywMU",
+      "agent_id": "fashionable-anaconda-6u28",
+      "backend_pid": 76,
+      "run_exit": 0,
+      "backend_alive_after_view": true,
+      "result": "passed"
+    },
+    {
+      "label": "second-explicit",
+      "target": "/tmp/task013/work/two.json",
+      "cwd": "/tmp/task013/work",
+      "native_pid": 135,
+      "launcher_pid": 132,
+      "session_id": "ses_dde0ca05dffeJNGFXj5QIaCDHa",
+      "agent_id": "visiting-husky-gfda",
+      "backend_pid": 76,
+      "run_exit": 0,
+      "backend_alive_after_view": true,
+      "result": "passed"
+    },
+    {
+      "label": "default-directory",
+      "target": "/tmp/task013/work/agents/default/1/.harness/agent.json",
+      "cwd": "/tmp/task013/work/agents/default/1"
+    }
+  ],
+  "result": "failed",
+  "error": "AssertionError('bounded launch-case observation timed out')",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/cases-controller.py\", line 117, in <module>\n    launch_case('default-directory',nested,'.',nested/DEFAULTS.session_dir/DEFAULTS.session_file,{})\n  File \"/tmp/cases-controller.py\", line 63, in launch_case\n    native=wait_for(lambda:next((row for row in rows() if 'pid' in row),None))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/cases-controller.py\", line 27, in wait_for\n    raise AssertionError('bounded launch-case observation timed out')\nAssertionError: bounded launch-case observation timed out\n",
+  "native_service_stop_exit": 0
+}

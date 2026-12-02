@@ -1,0 +1,13 @@
+{
+  "result": "passed",
+  "real_literal_Python_children": 1,
+  "native_harnesses": 0,
+  "native_metadata_and_registration": "synthetic",
+  "events": [
+    "register",
+    "sync-after-reap",
+    "stop-after-reap"
+  ],
+  "child_reaped": true,
+  "exit": 0
+}

@@ -1,0 +1,27 @@
+......................................................................F. [ 81%]
+................                                                         [100%]
+=================================== FAILURES ===================================
+_______ test_live_native_b_never_becomes_offline_from_ownerless_receipt ________
+
+imported = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2404/test_liv...harness.HistoryHarness object at 0x102b05810>, 'pi': <git_harness.harnesses.pi.adapter.Adapter object at 0x10170f0e0>})
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x102a318d0>
+
+    def test_live_native_b_never_becomes_offline_from_ownerless_receipt(imported, monkeypatch):
+        target, session, adapters = imported
+        reference = native_reference(target, session, adapters)
+        assert reference.history_context == session.history_context
+        value = sdk_value(session, reference)
+        monkeypatch.setattr(
+            protocol, "exchange", lambda *_args, **_options: {"status": "current", "native": value}
+        )
+        request = ProbeRequest(session, 2, registration_path=target.path)
+>       assert adapters["pi"].probe(request).available is True
+E       AssertionError: assert None is True
+E        +  where None = ProbeResult(available=None, status=<Activity.UNKNOWN: 'unknown'>, reason='Pi current view or known writer is unverified', safe_queue=False, safe_terminal=False).available
+E        +    where ProbeResult(available=None, status=<Activity.UNKNOWN: 'unknown'>, reason='Pi current view or known writer is unverified', safe_queue=False, safe_terminal=False) = probe(ProbeRequest(session=NativeSession(harness='pi', session_id='b9c4bcef-c62d-44d6-9470-f959621fafe1', launch_directory=P...kspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2404/test_live_native_b_never_becom0/work/.harness/agent.json')))
+E        +      where probe = <git_harness.harnesses.pi.adapter.Adapter object at 0x10170f0e0>.probe
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_pi_import_selection.py:218: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/test_pi_import_selection.py::test_live_native_b_never_becomes_offline_from_ownerless_receipt
+1 failed, 87 passed in 1.75s

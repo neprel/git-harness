@@ -1,0 +1,91 @@
+{
+  "scope": "one five-switch Core cycle; no native pair matrix",
+  "phases": [
+    {
+      "phase": 0,
+      "harness": "codex",
+      "stage": "closed",
+      "before_events": 2,
+      "consent_actions": [],
+      "sid": "7c914316-f055-4fa5-94f9-91536b4313a8",
+      "native_pid": 103,
+      "native_birth": 1796138425.12,
+      "canonical_events": 2,
+      "native_events": 2,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    },
+    {
+      "phase": 1,
+      "harness": "claude",
+      "stage": "starting",
+      "before_events": 2,
+      "consent_actions": [
+        "theme",
+        "key-select",
+        "key",
+        "security",
+        "trust-select",
+        "trust",
+        "mcp-select"
+      ]
+    }
+  ],
+  "last_frame": {
+    "harness": "claude",
+    "sha256": "fc1d3fbbd90e999abbfae6067acb43891dad133dc6908dc46f5c69cdfcc4d1b6",
+    "consent_actions": [
+      "theme",
+      "key-select",
+      "key",
+      "security",
+      "trust-select",
+      "trust",
+      "mcp-select"
+    ],
+    "known_labels": [
+      "NewMCPserverfoundinthisproject:"
+    ]
+  },
+  "last_current_error": "GitHarnessError",
+  "last_current_code": "invalid_registration",
+  "last_probe": {
+    "harness": "codex",
+    "available": true,
+    "activity": "idle"
+  },
+  "last_cli": {
+    "command": "sync",
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "result": "failed",
+  "error_type": "TimeoutError",
+  "error_site": [
+    "wait",
+    295
+  ],
+  "forced_cleanup": true,
+  "main": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "aux": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "provider_facts": [],
+  "provider_rejections": [],
+  "model_discovery": 0,
+  "provider_json_facts": []
+}

@@ -1,0 +1,10 @@
+# Existing private Linux ARM prerequisite cache, verified by preparation script.
+FROM task015-native-base:456eb1babf257722
+WORKDIR /workspace/works
+COPY works /workspace/works
+COPY git_harness-1.0.0-py3-none-any.whl /tmp/git_harness-1.0.0-py3-none-any.whl
+RUN uv pip install --no-deps --reinstall --python .venv/bin/python /tmp/git_harness-1.0.0-py3-none-any.whl
+RUN uv run --locked --offline --no-sync python -c "from pathlib import Path; import git_harness; root=Path(git_harness.__file__).parent; files=[p for p in root.rglob('*') if p.suffix in {'.py','.ts','.js'}]; assert len(files)==111; assert all(p.read_bytes()==(Path('src/git_harness')/p.relative_to(root)).read_bytes() for p in files); print('111 current installed runtime files exact')"
+RUN mkdir --mode=700 /opt/task018
+# Data-only downloads/locks/ELF/module verification; no Native client execution.
+RUN uv run --locked --no-sync python scripts/provision_native.py --destination /opt/task018/native --client all

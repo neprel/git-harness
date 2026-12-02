@@ -1,0 +1,8 @@
+{
+  "wheel_sha256": "bc1447bbb27690bfe5706a81ee1130b6318281efd11b41130ad4872e4e01c2ac",
+  "sdist_sha256": "f5aabc81a1683e142ebdac0dbbec39f729761e33fd3b43dbde44d09280a03fc6",
+  "wheel_import_verified": true,
+  "modules_and_mit_notices_present": true,
+  "tests_and_probes_excluded": true,
+  "native_executions": 0
+}

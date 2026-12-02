@@ -1,0 +1,19 @@
+E                                                                        [100%]
+==================================== ERRORS ====================================
+_____ ERROR at setup of test_ordinary_v2_reader_upgrade_is_refused_by_core _____
+file /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/test_final_v2_cursor.py, line 15
+  def test_ordinary_v2_reader_upgrade_is_refused_by_core(workspace, monkeypatch):
+E       fixture 'workspace' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cov, doctest_namespace, monkeypatch, no_cover, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/Users/neprel/W/Dev/N/git-harness/probes/TASK-027/test_final_v2_cursor.py:15
+=============================== warnings summary ===============================
+tests/unit/test_claude_channel_history.py:15
+  /Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_history.py:15: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+ERROR ../probes/TASK-027/test_final_v2_cursor.py::test_ordinary_v2_reader_upgrade_is_refused_by_core
+1 warning, 1 error in 0.08s

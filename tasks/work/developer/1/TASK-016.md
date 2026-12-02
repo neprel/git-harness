@@ -1,0 +1,234 @@
+---
+id: TASK-016
+title: Prepare release candidate
+role: developer
+review_role: reviewer
+developer: developer/1
+reviewer: reviewer/1
+priority: 1
+specs: ["git-harness/FEATURE-001", "git-harness/FEATURE-006", "git-harness/FEATURE-011"]
+depends_on: ["TASK-015", "TASK-018"]
+---
+
+# Prepare release candidate
+
+## Objective
+
+Product root: `works/`. Run product commands there. Store investigations in `probes/TASK-016/`.
+
+Finalize documentation, compatibility table, licenses, build and install tests. Prepare publication instructions.
+
+## Acceptance criteria
+
+- [ ] Use the owner-approved 1.0.x series: initial release 1.0.0, matching package metadata, --version, distribution filenames and release examples.
+
+- [ ] All release gates pass or blockers explicitly reported.
+- [ ] Wheel includes executable plugins/extensions and license notices. No JSON hook templates.
+- [ ] PyPI name checked; clean install verified.
+- [ ] Prepare exact tested artifacts for the owner's manual first publication; after that, document Trusted Publishing setup for automatic subsequent version-tag releases. Agents do not perform the initial upload.
+
+- [ ] Verify that all harness-local integration resources are included in the wheel and can be installed from it.
+
+- [ ] Verify documented defaults and environment variables match the installed CLI and tests.
+
+- [ ] CI passes on the required Linux/macOS Python matrix. Required Linux native acceptance gates pass. Record macOS native compatibility evidence and any limitations.
+- [ ] Verify requirement-to-test map and at least 85% branch coverage. Verify wheel and sdist clean-install smoke tests.
+- [ ] Verify release workflow build-only dry run and artifact handoff. Verify OIDC permission separation and nonpublishing bootstrap/build-only paths without publishing; subsequent configured version tags publish automatically without a required manual environment approval.
+- [ ] Give the owner the exact repository and workflow values for PyPI Trusted Publishing. List manual actions. Do not create a release tag or publish.
+
+## Execution
+
+Record commit, test commands, results and limitations.
+
+## Review
+
+Record independent findings and acceptance or rejection.
+
+
+### Owner publication sequence — manager/1, 2026-12-01
+
+The owner publishes 1.0.0 manually from tested artifacts, then configures the
+project's Trusted Publisher. Later releases publish automatically via GitHub
+Actions after version-tag release gates/build pass. Follow current FEATURE-011 R9
+and PUBLISHING.md; no agent upload, tag or account action is authorized now.
+
+### Claimed after dependencies accepted — developer/1
+
+TASK-015 and TASK-018 are in done. Reuse accepted exact ac9 evidence and
+artifact15577708656 where applicable. Begin source/documentation release audit;
+no new runtime, native experiment, tag, publication or account action authorized.
+First finding: packaged README retains stale foundation/placeholder/native-gate
+statements and omits accepted Channels delivery from its matrix. Task requires
+final documentation; clarify the narrow editorial correction and resulting
+artifact provenance with manager before changing tested package inputs.
+
+
+### Manager confirms claim and necessary documentation correction — 2026-12-02
+
+Developer/1 claim88cb05f6 is retained; reviewer/1 remains assigned. Dependencies
+TASK-015 and TASK-018 are accepted, with018verdict e2527084. Manager's simultaneous
+assignment attempt made no changes because this task was already assigned.
+
+The accepted ac9/manual46825344541 artifact15577708656 is the verified runtime
+baseline. Inventory found false packagedREADME foundation/placeholder/Claude
+capability statements. Correct only those editorial facts and any directly
+related release documentation under this task's existing final-documentation
+criteria. No new feature, interface, dependency, platform promise or requirement.
+Because README is packaged/long-description input, corrected archives MUST be
+newly built and tested; never claim the old ac9artifact contains these changes.
+Verify all111runtime sources unchanged, reuse existing native/component evidence,
+review the exact editorial diff, and obtain the new tested distributions through
+existing normal CI then manual build-only workflow. Do not invent another gate
+framework, perform new localNative investigations or weaken existing release gates.
+
+Verify remaining version/default/resource/license/platform-loss/PyPI-name and
+installedCLI criteria using isolated state. Record full new archive checksums,
+run/head/artifact identities and owner download/manual-publication instructions.
+Owner uploads1.0.0 manually, then sets project Trusted Publishing
+(neprel/git-harness, release.yml, pypi); subsequent owner-controlled version tags
+publish automatically after checks/build. No agent tag/upload/account action.
+Preserve all previous source, approvals, failed runs and Native limitations.
+
+Documentation audit: manager aaaebbac authorizes exact editorial corrections to five packaged docs; new tested archives required, oldac9artifact unchanged. documentation-scope.json traces obsolete claims to accepted015/018 and current features. Runtime/tests/scripts/workflows/dependencies/version unchanged; requirementmap passes. Original exactdocdiff review next, before newbuild. PyPI public JSON404 on2026-12-02 (not reservation; owner rechecks upload), pypi-name-check.json.
+
+
+### Documentation source review R1 — reviewer/1
+
+Exact01f340bd recipe correction required before newbuild: testing.md lists
+Antigravity as a standalone provision/foundation choice, but direct provisioning
+and test_pinned_version use the four-client npm CLIENTS registry; Agy is added
+only with --client all and uses its adapter/acceptance case. [Concrete evidence/correction](../../../../probes/TASK-016/review-documentation.md).
+Other5Markdown editorial changes align accepted scope; runtime/tests/scripts/
+workflows/lock/version unchangedac9. Correct prose only; originalreviewer rechecks
+exactsource beforebuild. Whole016OPEN/no Native/build/push/dispatch/upload fromreview.
+
+
+### Corrected documentation source acceptance — reviewer/1
+
+R1CLOSED; exactf5f8aea5 documentation SOURCEPASS. Directfourclientfoundation
+versus combinedall+Agyacceptance correctly distinguished. [Review/evidence](../../../../probes/TASK-016/review-documentation.md).
+FiveMarkdownpathsONLY changedfromac9;111runtimefiles and tests/scripts/workflows/
+deps/version unchanged. Independentexact-snapshot requirementmapPASS. No source
+blocker to alreadyplanned newtestedarchives/normalCI thenbuildonly; ac9artifact
+remains historical. Whole016finalartifact/default-resource-license-name-platform-
+ownerhandoff/hostedproof pending; no extraNative/image/fullrerun/sourcegate.
+Reviewer no build/client/model/push/dispatch/tag/upload/productedit.
+
+### Corrected documentation and local replacement candidate — developer/1
+
+Original b1c7a18d closes R1 and accepts exact f5f8aea5 documentation source.
+New wheel/sdist built in an isolated exact-source works/ snapshot with uv;
+29 clean distribution checks pass. All111 runtime files equal accepted ac9,
+wheel changes only METADATA/RECORD; sdist changes only the four included docs
+and PKG-INFO. Repository PUBLISHING.md is not in the configured sdist include list.
+287 existing tests pass8.39s against the newly installed wheel's site-packages,
+covering defaults/env/CLI, selective five-harness resource configuration and typed
+interfaces. No coding client/model/localNative/image/fullsuite replay. [Local
+candidate validation](../../../../probes/TASK-016/local-candidate-validation.json)
+and archive manifest preserve exact hashes; these are not yet final hosted inputs.
+Reviewer task append preserved/included. Next one ordinary canonical CI, green
+before one build-only manual; old ac9 archive remains unchanged historical input.
+
+Normalpush bcba0575109a85b13a241d14e6dddcced0205395 confirmed0. CI46829011067+PRRelease46829011025 createdexacthead; monitorexistingruns/no repush. WAITnewCIgreen beforeONEmanualbuildonly (noneforbcbayet). Correcteddocs/newarchive scope approvedaaaebbac/b1c; metadataLOCAL/016OPEN/oldac9baseline preserved.
+
+
+### Owner short README source review — reviewer/1
+
+SOURCEPASS exactd907741b root77lines/package74lines. [Review/facts](../../../../probes/TASK-016/review-short-readme.md).
+FourCLIexamples parse without execution;8repositorylinktargets exist in intended
+mergetree. Fivepins/configuredLinuxARMscope, portablematrix, uncertainty/Agyhistory
+loss and detailedguides retained; no runtime/tests/scripts/workflows/deps/version
+changes. No sourceblocker. NewtestedMAINartifact required (oldac9/bcba historical).
+Thisreviewrecord is finalpermittedreviewercommit beforemanagercleanup/merge;
+freezeallfurthercommits/push/branch/manual untilmanagerproceeds. Whole016OPEN.
+
+
+RootREADME workflow addition SOURCEPASS exactf5411324 — reviewer/1. Short
+approved-spec/manager-developer-independentreview/work-review-done/ownerapproval/
+archive-probe-Git summary matches projectrules;3relative links resolve. RootREADME
+ONLY changed; works/workflows remain exactd907. [Review](../../../../probes/TASK-016/review-short-readme.md).
+No tests/Native/build required orrun; restoreallcommit/push/branch/manualfreeze
+afterthisreviewrecord. Whole016pendingnewMAINartifact/finalproof.
+
+
+### Owner-authorized repository cleanup and concise README — manager/1
+
+Before release, owner authorizes cleaning obsolete PRs, merging to main and
+deleting merged/unneeded branches. Owner also requests concise root/package
+READMEs and a brief separate project-development workflow section. Independent
+README source verdicts cover d907741b and root-only f5411324; review record
+4a04618e. Role agents freeze source/push/branch/manual mutations after review.
+Manager coordinates one final reviewed-head push, updates stale PR metadata,
+merges with a merge commit (no squash/rebase/history rewrite), then deletes only
+verified-ancestor branches and switches the shared checkout to main while
+preserving owner AGENTS.md/LICENSE changes. Old PR1 is already closed; retain
+its history. Exact new main CI must pass before one build-only manual run on
+main and the final tested package handoff. No work-branch manual run, tag, PyPI
+upload or account change is authorized. Preserve bcba9/11 failed CI results and
+unknown causes; do not relabel them from earlier accepted runtime evidence.
+
+### Authorized narrow positive-fixture budget correction — developer/1
+
+Owner/manager cleanup freeze retained, with the manager's explicit exception for
+857 CI Ubuntu3.11 test_public_candidate_reuses_captured_only_history_and_guarded_plan.
+Only this positive function's ordinary read/write request budgets use existing
+`duration(DEFAULTS.timeout)` instead of1s. Popen refusal, captured CODEX_HOME,
+wrong ambient HOME and guarded plan assertions are unchanged. Whole-module AST
+is identical after reversing exactly those two arguments and local default imports.
+50 existing Codex adapter/history/import controls pass3.08s; file lint/format pass.
+[Controls](../../../../probes/TASK-016/codex-positive-budget-controls.json).
+No production/native/script/workflow/dependency/version change or full-local/native
+replay. Current857 unit failure and separate cycle failure remain failed, with
+underlying I/O/startup causes unknown. Exact source review, then ready SHA and
+all-commit freeze; manager owns push/merge/main/manual. No developer dispatch.
+
+
+### Independent Codex positive-budget source review — reviewer/1
+
+Qualified SOURCE/CONTROLSPASS exactfad6c283; ONLYpositivefixture write/read1s
+replaced by existingduration(DEFAULTS.timeout)=15s. [Review/evidence](../../../../probes/TASK-016/review-codex-positive-budget.md).
+WholemoduleAST reconstructsoriginal afteronly2args+3localsetup statements;8other
+functions/dedicatedshortdeadline tests unchanged. Popenfail/capturedHOME/wrongHOME/
+readback/guardedplan unchanged. Independent100affectedchecks1.87s+fileRuffPASS.
+Live857failedportableartifact/head/digest/savedreport and privatebudget-expiry
+message verified; underlyingIOcauseUNKNOWN/oldFAIL preserved. No runtime/package/
+workflow/doc changes or newNative/build/fullsuite gate. Restoreallfreezeafterthis
+reviewrecord; managercontrolsnextCI/merge/dispatch. Whole016OPEN; separately
+reported857nativecyclefailure unassessedbythisnarrowreview.
+
+### Authorized cycle prerequisite scope correction — developer/1
+
+After original read-only contract assessment, manager authorizes the normal cycle's
+Claude-only guarded hooks fixture; other four adapter configuration paths remain
+unchanged. Reuse existing configure_owned_hooks with fresh MCP-absence refusal.
+The existing explicit observe-Claude-startup diagnostic calls full real public
+configuration before View launch, preserving its MCP/menu assertions and selector.
+No product configuration, flags, keys, Core/history/context/owner/budgets/provider/
+cleanup or11 required nodes change. [AST and139 existing controls](../../../../probes/TASK-016/cycle-prerequisite-controls.json)
+pass8.59s; lint/format3files pass. New test functions0, Native/model/image/full-local
+runs0. Full Channels fixture/product configuration unchanged. 857 actual startup
+cause remains unknown and failed results stay failed. Exact original source review
+next, then ready SHA/all-commit freeze; manager owns push/merge/main artifact.
+
+
+### Independent cycle prerequisite source review — reviewer/1
+
+Qualified SOURCE/CONTROLSPASS exact97ffdfa2. [Review/contract/scope/evidence](../../../../probes/TASK-016/review-cycle-prerequisite.md).
+NormalClaude usesSAMEguardedhooks-only/freshMCPabsence; other4configure paths
+equivalent. ExistingClaudeMCPdiagnostic fullrealconfigure BEFOREView preserves
+menu/selector/assertions. WholecontrollerAST unchangedafteronly4diagprep statements;
+Core/context/history/owner/input/55-390/provider/cleanup/11nodes/Channels unchanged.
+Independent155controls1.74s/Ruff3PASS; no newtestfunctions/flags/Native/image/full
+rerun/build/package/runtime change. 857causeUNKNOWN/failedrunretained. Sourceonly
+acceptance; whole016needsnewMAINCI/manualtestedartifact. RestoreALLfreezeafter
+thisrecord; managercontrolspush/merge/switch/branchcleanup/manual.
+
+
+Customer-oriented rootREADME R1CLOSED/SOURCEPASS exact1552ca59 — reviewer/1.
+Priorfeeddc23 all-five-tmux claim corrected to adapter-verified safeidle input
+afterdefinite native nondelivery; otherharnesses requireadapters. Capabilities,
+recurringtimer/modelchoice/GC/current5pins/platform/historyloss/workflow claims
+agreeapprovedspecs;13relativelinks resolve/examples unchanged. [Finding/verdict](../../../../probes/TASK-016/review-short-readme.md).
+Allworks/workflows unchanged508; no tests/Native/build or productedit. Explicit
+exception commits ONLYthis task+existingreviewrecord, thenrestoreALLfreeze.
+Whole016stillneedsfinalMAINgates/newtestedartifact; oldFAILs/unknowncausesretained.

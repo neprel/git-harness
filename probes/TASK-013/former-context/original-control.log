@@ -1,0 +1,61 @@
+FFFFF.FFF.                                                               [100%]
+=================================== FAILURES ===================================
+__ test_former_history_read_retains_exact_context_and_validates_result[False] __
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task013-former-context-control-96djgasv/works/tests/unit/test_activation.py:122: in test_former_history_read_retains_exact_context_and_validates_result
+    assert result.session.enrollment == enrolled[1]
+E   AssertionError: assert None == Enrollment(transaction_id='e4c0f993-c836-4b55-a95c-aa52cd6504c7', owner=BoundOwner(key=ActivationKey(target='/private/...b3adbabdcae75ca8ed7543d4aea0ca36086d6c', namespace='host-process-namespace-v1', identity='independent-test-responder'))
+E    +  where None = NativeSession(harness='fake', session_id='B', launch_directory=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn96...-2019/test_former_history_read_retai0'), endpoints={}, history_path=None, owner=None, invocation=None, enrollment=None).enrollment
+E    +    where NativeSession(harness='fake', session_id='B', launch_directory=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn96...-2019/test_former_history_read_retai0'), endpoints={}, history_path=None, owner=None, invocation=None, enrollment=None) = ReadHistoryResult(session=NativeSession(harness='fake', session_id='B', launch_directory=PosixPath('/private/var/folde...aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', byte_offset=None, last_record_id=None, branch_head=None), losses=(), projection=None).session
+__ test_former_history_read_retains_exact_context_and_validates_result[True] ___
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task013-former-context-control-96djgasv/works/tests/unit/test_activation.py:118: in test_former_history_read_retains_exact_context_and_validates_result
+    with pytest.raises(HistoryConflict, match="another session or launch target"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE HistoryConflict
+___________ test_equivalent_reentered_views_have_stable_read_locator ___________
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task013-former-context-control-96djgasv/works/tests/unit/test_activation.py:135: in test_equivalent_reentered_views_have_stable_read_locator
+    assert first.session.enrollment in (enrolled[0], enrolled[2])
+E   AssertionError: assert None in (Enrollment(transaction_id='56972925-b186-4f99-99d2-c77a425e9498', owner=BoundOwner(key=ActivationKey(target='/private...3adbabdcae75ca8ed7543d4aea0ca36086d6c', namespace='host-process-namespace-v1', identity='independent-test-responder')))
+E    +  where None = NativeSession(harness='fake', session_id='A', launch_directory=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn96.../test_equivalent_reentered_view0/work'), endpoints={}, history_path=None, owner=None, invocation=None, enrollment=None).enrollment
+E    +    where NativeSession(harness='fake', session_id='A', launch_directory=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn96.../test_equivalent_reentered_view0/work'), endpoints={}, history_path=None, owner=None, invocation=None, enrollment=None) = ReadHistoryResult(session=NativeSession(harness='fake', session_id='A', launch_directory=PosixPath('/private/var/folde...aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', byte_offset=None, last_record_id=None, branch_head=None), losses=(), projection=None).session
+_________ test_former_read_does_not_equate_distinct_opaque_responders __________
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task013-former-context-control-96djgasv/works/tests/unit/test_activation.py:164: in test_former_read_does_not_equate_distinct_opaque_responders
+    assert error.value.code == "uncertain_native_context" and not seen
+E   AssertionError: assert ('history_conflict' == 'uncertain_native_context'
+E     
+E     - uncertain_native_context
+E     + history_conflict)
+______ test_former_read_does_not_choose_between_distinct_native_processes ______
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task013-former-context-control-96djgasv/works/tests/unit/test_activation.py:188: in test_former_read_does_not_choose_between_distinct_native_processes
+    assert error.value.code == "uncertain_native_context" and not seen
+E   AssertionError: assert ('history_conflict' == 'uncertain_native_context'
+E     
+E     - uncertain_native_context
+E     + history_conflict)
+___ test_launch_probes_distinct_reentered_references_before_accepting[True] ____
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task013-former-context-control-96djgasv/works/tests/unit/test_activation.py:231: in test_launch_probes_distinct_reentered_references_before_accepting
+    with pytest.raises(GitHarnessError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE GitHarnessError
+___ test_launch_probes_distinct_reentered_references_before_accepting[None] ____
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task013-former-context-control-96djgasv/works/tests/unit/test_activation.py:231: in test_launch_probes_distinct_reentered_references_before_accepting
+    with pytest.raises(GitHarnessError) as error:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE GitHarnessError
+_ test_all_retained_writer_checks_share_one_budget_and_keep_legacy_fallback[0.2] _
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task013-former-context-control-96djgasv/works/tests/unit/test_activation.py:266: in test_all_retained_writer_checks_share_one_budget_and_keep_legacy_fallback
+    assert [value.enrollment for value, _ in seen] == [
+E   AssertionError: assert [Enrollment(t...e, None, None] == [Enrollment(t...nder')), None]
+E     
+E     At index 1 diff: None != Enrollment(transaction_id='b3f0581e-e53b-4f7e-b707-9a472414c234', owner=BoundOwner(key=ActivationKey(target='/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2019/test_all_retained_writer_check0/work/agent.json', launch_directory='/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2019/test_all_retained_writer_check0/work', harness='fake', session_id='A', boot='os-boot-v1:91e6640677702e271594ca44c8b3adbabdcae75ca8ed7543d4aea0ca36086d6c', namespace='host-process-namespace-v1', process=...
+E     
+E     ...Full output truncated, use '-vv' to show
+=========================== short test summary info ============================
+FAILED tests/unit/test_activation.py::test_former_history_read_retains_exact_context_and_validates_result[False]
+FAILED tests/unit/test_activation.py::test_former_history_read_retains_exact_context_and_validates_result[True]
+FAILED tests/unit/test_activation.py::test_equivalent_reentered_views_have_stable_read_locator
+FAILED tests/unit/test_activation.py::test_former_read_does_not_equate_distinct_opaque_responders
+FAILED tests/unit/test_activation.py::test_former_read_does_not_choose_between_distinct_native_processes
+FAILED tests/unit/test_activation.py::test_launch_probes_distinct_reentered_references_before_accepting[True]
+FAILED tests/unit/test_activation.py::test_launch_probes_distinct_reentered_references_before_accepting[None]
+FAILED tests/unit/test_activation.py::test_all_retained_writer_checks_share_one_budget_and_keep_legacy_fallback[0.2]
+8 failed, 2 passed, 111 deselected in 2.02s

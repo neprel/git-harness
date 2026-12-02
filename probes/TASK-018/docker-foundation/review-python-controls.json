@@ -1,0 +1,19 @@
+{
+  "workflow_runtime_sha256": "d9bda330674d8fc6512a79004d02c1be57c8a82f03e8f9183ddb5dbe4770fded",
+  "results": [
+    {
+      "python_exit": 0,
+      "workflow_exit": 0,
+      "report_exported": true,
+      "container_inventory_unchanged": true,
+      "native_invocations": 0
+    },
+    {
+      "python_exit": 7,
+      "workflow_exit": 1,
+      "report_exported": true,
+      "container_inventory_unchanged": true,
+      "native_invocations": 0
+    }
+  ]
+}

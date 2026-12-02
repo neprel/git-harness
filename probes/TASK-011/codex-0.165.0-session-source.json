@@ -1,0 +1,35 @@
+{
+  "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+  "files": [
+    {
+      "path": "codex-rs/tui/src/session_queue_commands.rs",
+      "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/session_queue_commands.rs",
+      "git_blob": "9752a4281737248ab8c4d0c7a0718ef7f11d5e0b",
+      "sha256": "fdff738632b7a367ea0d2a934fac1102559eb8610c9b6930890778b91f22cb45"
+    },
+    {
+      "path": "codex-rs/tui/src/app/app_server_thread_ownership.rs",
+      "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/app/app_server_thread_ownership.rs",
+      "git_blob": "a5259e619f8b5a0fbf0e544735a4ee9901716377",
+      "sha256": "41bb3dbff6089425b3cfe3f8e1610c6e41c0b6414d10a76695513d97a3470f4d"
+    },
+    {
+      "path": "codex-rs/tui/src/app/session_lifecycle.rs",
+      "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/app/session_lifecycle.rs",
+      "git_blob": "811d97176f093f371c83786b23fd04267c86bd52",
+      "sha256": "e4c2b150408d1bb730e7beb01c99759da7c01b1ac4bbbd37b1a17c8367dc1471"
+    },
+    {
+      "path": "codex-rs/tui/src/app_server_connection.rs",
+      "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/app_server_connection.rs",
+      "git_blob": "afa82e07f4f3a3f22805fb430496b354e4e96b98",
+      "sha256": "2f903c807a6d170d83f1b4d4e62834c69dad37f70bb709c61516e2af4b0aaf6a"
+    },
+    {
+      "path": "codex-rs/tui/src/app_server_session.rs",
+      "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/tui/src/app_server_session.rs",
+      "git_blob": "143f09d35740d745410fd5333c616d32eae6422a",
+      "sha256": "359cbc2ca6a2e89a09884cf32f915b6a245ed3bff589b1c4322c9579244fa0c8"
+    }
+  ]
+}

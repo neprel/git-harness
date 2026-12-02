@@ -1,0 +1,42 @@
+{
+  "submission": "b7d12f8",
+  "artifact_SHA_Git_verified": 332,
+  "three_export_manifests_verified": true,
+  "copied_trace_audit": "passed",
+  "A_native_four_users_four_replies_matches_saved_and_canonical8": true,
+  "A_publicsync_enabled8": true,
+  "A_idle_wake_and_BUSY_pending2_actual_uncertain_once": true,
+  "MAIN_TITLE_unknown": [
+    4,
+    1,
+    0
+  ],
+  "A_B_exit": [
+    0,
+    5
+  ],
+  "B_failed_index_distinct_A_unchanged_assertion": true,
+  "B_exact_current_context_home_SID_cwd_version": true,
+  "B_context_relative_path": false,
+  "copied_native_DB_ids": [
+    "01a226bc-3322-7253-92ca-897bedb971f2"
+  ],
+  "copied_native_rollout_count": 1,
+  "B_missing_native_path_index_refusal": "HistoryConflict; no invented empty history",
+  "pinned_thread_processor_SHA_Git_verified": true,
+  "resume_import": "not reached",
+  "forced_cleanup": [],
+  "private_launch_exceptions": [],
+  "remaining_known_native": [],
+  "copy_exit": 0,
+  "container_removed": true,
+  "reviewer_native_Docker": 0,
+  "old8fa_reason": "still unknown",
+  "A_TUI_raw_contains_all_four_reply_markers": {
+    "TASK011_CORE_IDLE_REPLY": true,
+    "TASK011_CORE_BUSY_REPLY": true,
+    "TASK011_CORE_QUEUED_REPLY": true,
+    "TASK011_CORE_UNCERTAIN_REPLY": true
+  },
+  "B_PTY_final_sync_failure_warning": true
+}

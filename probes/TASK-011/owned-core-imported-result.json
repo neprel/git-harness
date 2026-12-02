@@ -1,0 +1,140 @@
+{
+  "result": "passed",
+  "fixture_revision": "f6850d1",
+  "preflight_revision": "98497be",
+  "source_revision": "ea531bda7b3c1994000ea0b3bc96c72f2f8fbf5e",
+  "wheel_sha256": "5ecc9dd6418c71438fdcd4951a1609d6f6ae43dc9e72ad2ca05be9e786e4c69e",
+  "capsule_sha256": "9a9de3c133ffdf6e94a0c84b59a2610aebd9456acc87ac9ccf3d021784ee360a",
+  "views": [
+    {
+      "name": "new-a",
+      "loaded_root_before_inference": true,
+      "known_native_writer_fd": true,
+      "exit": 0,
+      "normal_exit_and_original_worker_stopped": true
+    },
+    {
+      "name": "new-b-failed-sync",
+      "loaded_root_before_inference": true,
+      "known_native_writer_fd": true,
+      "exit": 5,
+      "normal_exit_and_original_worker_stopped": true
+    },
+    {
+      "name": "resume-a",
+      "loaded_root_before_inference": true,
+      "known_native_writer_fd": true,
+      "exit": 0,
+      "normal_exit_and_original_worker_stopped": true
+    },
+    {
+      "name": "imported-c",
+      "loaded_root_before_inference": true,
+      "known_native_writer_fd": true,
+      "sealed_import_prefix_verified": true,
+      "exit": 0,
+      "normal_exit_and_original_worker_stopped": true
+    }
+  ],
+  "USER_admissions": 6,
+  "MAIN_HTTP": 6,
+  "TITLE_HTTP": 2,
+  "ALL_HTTP": 8,
+  "HTTP_ceiling": 12,
+  "HTTP_ceiling_breached": false,
+  "unknown_requests": [],
+  "provider_rejections": [],
+  "native_config_children": [
+    {
+      "pid": 328,
+      "argv": [
+        "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+        "app-server",
+        "--listen",
+        "unix:///tmp/gh-codex-import-xj8t1n2j/control.sock"
+      ],
+      "cwd": "/tmp/task011-owned/work",
+      "created_at": 1795950309.03,
+      "exit": 0,
+      "known_gone": true
+    }
+  ],
+  "native_config_zero_provider_HTTP": true,
+  "actual_imported_provider": "fixture",
+  "native_import_prefix_verified": true,
+  "native_import_has_append": true,
+  "canonical_events": 12,
+  "prior_model_context": {
+    "TASK011_CORE_RESUME": {
+      "TASK011_CORE_IDLE": true,
+      "TASK011_CORE_BUSY": true,
+      "TASK011_CORE_QUEUED": true,
+      "TASK011_CORE_UNCERTAIN": true
+    },
+    "TASK011_CORE_IMPORTED": {
+      "TASK011_CORE_IDLE": true,
+      "TASK011_CORE_BUSY": true,
+      "TASK011_CORE_QUEUED": true,
+      "TASK011_CORE_UNCERTAIN": true,
+      "TASK011_CORE_RESUME": true
+    }
+  },
+  "last_C_native_completion": {
+    "view": "imported-c",
+    "counts": {
+      "TASK011_CORE_IMPORTED": {
+        "users": 1,
+        "replies": 1
+      }
+    },
+    "probe": {
+      "available": true,
+      "status": "idle",
+      "reason": "verified owned native root",
+      "safe_queue": true,
+      "safe_terminal": false
+    },
+    "root": {
+      "session_id": "9c267f1e-4d9a-48e4-bda4-017fb770e2d3",
+      "cwd": "/tmp/task011-owned/work",
+      "path": "/tmp/task011-owned/home/.codex/sessions/2026/11/29/rollout-2026-11-29T11-05-09-9c267f1e-4d9a-48e4-bda4-017fb770e2d3.jsonl",
+      "status": "idle",
+      "active_flags": [],
+      "direct_input": true,
+      "loaded": true,
+      "parent_id": null,
+      "ephemeral": false
+    },
+    "pending": {
+      "data": [],
+      "nextCursor": null
+    }
+  },
+  "cold_A_captured_home": true,
+  "zero_turn_B_absence_context_retained": true,
+  "failed_B_sync_A_unchanged": true,
+  "late_original_receipt_refused_successor_preserved": true,
+  "A_C_distinct_descriptors_shared_canonical": true,
+  "actual_response_loss_uncertainty": {
+    "queue_attempts": 1,
+    "status": "uncertain",
+    "transport": "native",
+    "fault": "fixture read-half shutdown after actual queue frame, separate real peer pending receipt"
+  },
+  "forced_cleanup": [],
+  "remaining_known_native": [],
+  "private_exceptions": [],
+  "all_three_exports_complete": true,
+  "audit": "original audited runner + copied complete trace offline audit passed",
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "copy_exit": 0,
+  "container_removed": true,
+  "qualification": "one pinned LinuxARM/mock-provider Core composition; not full task/capabilities/otherOS/hosted/routes acceptance; known captured processes only, not census; prior13>12 and old8fa unknown preserved"
+}

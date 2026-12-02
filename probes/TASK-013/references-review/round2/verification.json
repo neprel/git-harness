@@ -1,0 +1,10 @@
+{
+  "product_revision": "508f999aba4f840b8b2056c553c891c7713449ac",
+  "reviewer": "reviewer/1",
+  "python": "3.13.0",
+  "independent_focused_passes": 179,
+  "original_reproduction_resolved": true,
+  "source_sha256": "51402cdeef3d1670a2015c6c742966cd3b21f754b5c33badb8a42f0b3588fef4",
+  "native_invocations": 0,
+  "verdict": "reference R1 resolved; scoped correction verified"
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--network",
+      "none",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--entrypoint",
+      "/bin/sleep",
+      "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+      "infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "30025869d11038702d0f020a0e77ebe7a7fdb5e331b8b2ddfda91b7ff1146585"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-tls-copy-42bpe4ct/tls",
+      "30025869d11038702d0f020a0e77ebe7a7fdb5e331b8b2ddfda91b7ff1146585:/fixture-tls"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "30025869d11038702d0f020a0e77ebe7a7fdb5e331b8b2ddfda91b7ff1146585",
+      "/workspace/works/.venv/bin/python",
+      "-I",
+      "-c",
+      "\nimport json,os,ssl,traceback\nfrom pathlib import Path\nroot=Path('/fixture-tls')\nrows=[]\nfor path in [root,root/'server.pem',root/'server.key']:\n stat=path.stat()\n rows.append({'name':path.name,'uid':stat.st_uid,'gid':stat.st_gid,'mode':oct(stat.st_mode&0o777)})\nreport={'uid':os.getuid(),'files':rows}\ntry:\n ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER).load_cert_chain(root/'server.pem',root/'server.key')\n report['result']='loaded'\nexcept Exception as error:\n report.update(result='failed',error=repr(error),traceback=traceback.format_exc())\nprint(json.dumps(report,indent=2))\n"
+    ],
+    "exit": 1
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "30025869d11038702d0f020a0e77ebe7a7fdb5e331b8b2ddfda91b7ff1146585"
+    ],
+    "exit": 0
+  }
+]

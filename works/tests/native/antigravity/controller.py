@@ -1,0 +1,978 @@
+"""Two actual ordinary TUIs; current package, fixed local provider and Core only."""
+
+import json
+import os
+import resource
+import secrets
+import shlex
+import subprocess
+import sys
+import time
+import traceback
+from contextlib import suppress
+from dataclasses import asdict
+from pathlib import Path
+
+import psutil
+
+# Test helpers only. Product imports resolve from the installed distribution.
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from git_harness.defaults import Environment  # noqa: E402
+from git_harness.harnesses import HARNESSES  # noqa: E402
+from git_harness.harnesses.antigravity import runtime  # noqa: E402
+from git_harness.harnesses.base import ProbeRequest, ReadHistoryRequest  # noqa: E402
+from git_harness.history import (  # noqa: E402
+    CompactionContent,
+    EventKind,
+    HistoryConflict,
+    HistoryStore,
+    MessageContent,
+    PortableEvent,
+    Provenance,
+    Role,
+    SourceIdentity,
+    SyncRequest,
+    canonical_event_id,
+    synchronize,
+)
+from git_harness.processes import read_workers  # noqa: E402
+from git_harness.session import (  # noqa: E402
+    NativeSession,
+    Target,
+    native_session,
+    read_registration,
+    registered_owner,
+)
+from tests.native.antigravity import protocol as wire  # noqa: E402
+from tests.native.antigravity.hook import read_facts  # noqa: E402
+from tests.native.antigravity.oracle import (  # noqa: E402
+    consent,
+    fresh_completed_stop,
+    input_equals,
+    rendered_trigger_reply,
+    reply_evidence,
+    seed_step,
+    stored_step_facts,
+    verify_trigger_history,
+)
+from tests.native.claude.channel_controller import View  # noqa: E402
+from tests.support.history_harness import HistoryHarness  # noqa: E402
+
+# Temporary diagnostic composition; final acceptance must use the generated
+# command without this shell wrapper. It forwards exact stdin/command/output.
+DIAGNOSTIC_MANAGED_WRAPPER = False
+
+
+def timer_log_facts(path):
+    facts = dict(
+        timer_log_seen=False, timer_due_count=None, timer_send_count=None, timer_accepted_count=None
+    )
+    if not path.is_file():
+        return facts
+    facts["timer_log_seen"] = True
+    with path.open("rb") as stream:
+        raw = stream.read(65537)
+    if len(raw) > 65536:
+        return facts
+    text = raw.decode("utf-8", errors="replace")
+    lines = [
+        line.removesuffix("\n") for line in text.splitlines(keepends=True) if line.endswith("\n")
+    ]
+    facts.update(
+        timer_due_count=sum(line == "tick: 1 pending notification" for line in lines),
+        timer_send_count=sum(line.startswith("send: ") for line in lines),
+        timer_accepted_count=sum(line.startswith("send: accepted via ") for line in lines),
+    )
+    return facts
+
+
+class Actor:
+    def __init__(self, root, binary, environment, cwd, sid=None):
+        self.root, self.cwd, self.environment = root, cwd, environment
+        self.target = Target(cwd / ".sessions/chosen.json", cwd)
+        self.actions, self.submission, self.terminal_replies = [], {}, set()
+        self.exit_requested = self.exit_confirmed = False
+        self.reply_sources = {}
+        self.watch_facts = {}
+        self.view = View(
+            [
+                str(binary),
+                "--model",
+                wire.SELECTOR,
+                "--settings",
+                str(cwd / ".agents/git-harness-antigravity-settings.json"),
+                *(["--conversation", sid] if sid else []),
+            ],
+            environment,
+            cwd,
+        )
+        until = time.monotonic() + 1
+        while time.monotonic() < until:
+            process = psutil.Process(self.view.pid)
+            if (
+                process.create_time() == self.view.birth
+                and Path(process.exe()).resolve() == binary
+                and process.cwd() == str(cwd)
+            ):
+                break
+            self.view.pump()
+        else:
+            raise AssertionError("actual Native executable/cwd not bound")
+        (root / "owner.json").write_text(
+            json.dumps(
+                {
+                    "pid": self.view.pid,
+                    "birth": self.view.birth,
+                    "cwd": str(cwd),
+                    "executable": str(binary),
+                    "sha256": json.loads(Path(__file__).with_name("pin.json").read_text())[
+                        "sha256"
+                    ],
+                }
+            )
+        )
+        self.sid = sid
+
+    def frame(self):
+        self.view.pump()
+        for query, reply in (
+            (b"\x1b[?2026$p", b"\x1b[?2026;0$y"),
+            (b"\x1b[?2027$p", b"\x1b[?2027;0$y"),
+            (b"\x1b[?u", b"\x1b[?0u"),
+        ):
+            if query in self.view.output and query not in self.terminal_replies:
+                assert os.write(self.view.master, reply) == len(reply)
+                self.terminal_replies.add(query)
+        frame = self.view.screen()
+        if frame:
+            self.last_frame = frame
+        if not frame or self.view.status is not None:
+            return ""
+        assert psutil.Process(self.view.pid).create_time() == self.view.birth
+        action = consent(frame, self.actions, self.cwd)
+        if action:
+            label, data = action
+            assert self.view.renderer.capture() == frame
+            assert os.write(self.view.master, data) == len(data)
+            self.actions.append(label)
+            return ""
+        return frame
+
+    def current(self):
+        if not self.target.path.exists():
+            return None, None
+        data = read_registration(self.target)
+        owner, alive = registered_owner(self.target, data)
+        assert alive is True and owner is not None
+        assert (owner.process.pid, owner.process.created_at) == (self.view.pid, self.view.birth)
+        session = native_session(self.target, data, owner)
+        if self.sid:
+            assert session.session_id == self.sid
+        else:
+            self.sid = session.session_id
+        return session, HARNESSES["antigravity"].probe(
+            ProbeRequest(session, 1, registration_path=self.target.path)
+        )
+
+    def stops(self):
+        return [
+            value
+            for file in (self.root / "evidence").glob("hook-Stop-*.json")
+            if (value := json.loads(file.read_text())).get("origin_verified") is True
+            and value.get("ppid") == self.view.pid
+            and value.get("conversation_id") == self.sid
+            and value.get("fully_idle") is True
+            and value.get("continuation_active") is False
+        ]
+
+    def replied(self, marker, session):
+        try:
+            result = HARNESSES["antigravity"].read_history(ReadHistoryRequest(session, 1))
+        except HistoryConflict:
+            if marker == wire.WATCH_REPLY:
+                self.watch_facts.update(watch_history_conflict=True, watch_reply_read_success=False)
+            return False  # Finite wait; never a synthetic reply or message retry.
+        assert result.session.session_id == self.sid
+        self.last_read_events = result.events
+        source = reply_evidence(marker, result.events)
+        if marker == wire.WATCH_REPLY:
+            self.watch_facts.update(
+                watch_history_conflict=False,
+                watch_reply_read_success=True,
+                watch_reply_event_count=len(result.events),
+                watch_reply_count=sum(
+                    event.content.text.count(marker)
+                    for event in result.events
+                    if event.kind == EventKind.MESSAGE
+                    and event.role == Role.ASSISTANT
+                    and isinstance(event.content, MessageContent)
+                ),
+            )
+        if source:
+            self.reply_sources[marker] = source
+        return source is not None
+
+    def trigger_replied(self, marker, frame):
+        # This is read-only evidence from the current owned Native frame, not
+        # consent or input. Unrelated redraws need not keep the whole screen equal.
+        rendered = rendered_trigger_reply(marker, frame)
+        self.watch_facts.update(
+            trigger_reply_last_rendered=rendered,
+            trigger_reply_any_marker=self.watch_facts.get("trigger_reply_any_marker", False)
+            or marker in frame,
+            trigger_reply_any_rendered=self.watch_facts.get("trigger_reply_any_rendered", False)
+            or rendered,
+        )
+        if not rendered:
+            return False
+        self.reply_sources[marker] = "native_rendered_reply"
+        return True
+
+    def paired(self, session):
+        view = runtime._json(Path(runtime.context(session)["view"]))
+        receipt = view.get("checkpoint")
+        return (
+            isinstance(receipt, dict)
+            and receipt.get("owner") == asdict(session.owner)
+            and receipt.get("session_id") == self.sid
+        )
+
+    def completed_idle(self, session, since):
+        view = runtime._json(Path(runtime.context(session)["view"]))
+        if view.get("state") != "idle":
+            self.watch_facts.update(
+                completion_idle_view=False,
+                completion_stop_count=None,
+                completion_stop_floor=since,
+                completion_fresh_stop=None,
+                completion_trigger_ready=False,
+            )
+            return False  # Preserve the original no-Stop-read short circuit.
+        stops = self.stops()
+        fresh = fresh_completed_stop(stops, since)
+        self.watch_facts.update(
+            watch_stop_count=len(stops),
+            watch_stop_floor=since,
+            completion_fresh_stop=len(stops) > since,
+            completion_idle_view=view.get("state") == "idle",
+            completion_trigger_ready=fresh,
+        )
+        return view.get("state") == "idle" and fresh
+
+    def close_normally(self, deadline):
+        while time.monotonic() < deadline and self.view.status is None:
+            frame = self.frame()
+            if not frame:
+                continue
+            if self.exit_requested and "press ctrl+d again to exit" in frame:
+                if not self.exit_confirmed:
+                    self.exit_confirmed = True
+                    assert os.write(self.view.master, b"\x04") == 1
+            elif not self.exit_requested and input_equals(self.view, frame, ""):
+                self.exit_requested = True
+                assert os.write(self.view.master, b"\x04") == 1
+        assert self.view.status == 0 and self.exit_requested and self.exit_confirmed
+        # Keep observer resources for post-exit checks and original-error cleanup.
+
+
+def call(cwd, environment, arguments):
+    result = subprocess.run(
+        [sys.executable, "-I", "-B", "-m", "git_harness", *arguments],
+        cwd=cwd,
+        env=environment,
+        capture_output=True,
+        text=True,
+        timeout=5,
+    )
+    assert result.returncode == 0, "public command failed: " + arguments[0]
+    return result
+
+
+def diagnostic_command(original, root):
+    """Observe exact generated command; no product function/repair call."""
+    evidence = shlex.quote(str(root / "evidence"))
+    private = shlex.quote(str(root))
+    return (
+        f"printf 1 > {evidence}/managed-$$.started\n"
+        f"( {original}\n) > {private}/managed-$$.stdout 2> {private}/managed-$$.stderr\n"
+        "result=$?\n"
+        f'printf \'{{"exit":%s}}\\n\' "$result" > {evidence}/managed-$$.json\n'
+        f"cat {private}/managed-$$.stdout\n"
+        f"cat {private}/managed-$$.stderr >&2\n"
+        'exit "$result"'
+    )
+
+
+def configure(root, cwd, environment):
+    original = Path(environment["HOME"]) / ".gemini/antigravity-cli/settings.json"
+    before = original.read_bytes()
+    call(cwd, environment, ["config", "--harness", "antigravity", "--config-dir", str(cwd)])
+    assert original.read_bytes() == before
+    settings = cwd / ".agents/git-harness-antigravity-settings.json"
+    configured = json.loads(settings.read_text())
+    # Redirect only the original command's stderr. Exec/PID/ancestry/stdin/stdout
+    # and the generated Stop hook remain unchanged; raw stderr stays private.
+    configured["statusLine"]["command"] += " 2>> " + shlex.quote(str(root / "status.stderr"))
+    settings.write_text(json.dumps(configured))
+    hooks = cwd / ".agents/hooks.json"
+    value = json.loads(hooks.read_text())
+    assert len(value["git-harness"]["Stop"]) == 1
+    if DIAGNOSTIC_MANAGED_WRAPPER:
+        original = value["git-harness"]["Stop"][0]["command"]
+        value["git-harness"]["Stop"][0]["command"] = diagnostic_command(original, root)
+    value["current-native-test"] = {
+        event: [
+            {
+                "type": "command",
+                "timeout": 3,
+                "command": "exec "
+                + shlex.join(
+                    [
+                        sys.executable,
+                        "-I",
+                        "-B",
+                        str(Path(__file__).with_name("hook.py")),
+                        str(root),
+                        event,
+                    ]
+                ),
+            }
+        ]
+        for event in ("SessionStart", "Stop")
+    }
+    hooks.write_text(json.dumps(value))
+
+
+def store_for(actor):
+    return HistoryStore(actor.target, Environment.from_environ(actor.environment))
+
+
+def events(actor):
+    store = store_for(actor)
+    try:
+        value = store.snapshot()
+    except HistoryConflict:
+        # Concurrent publication is retried only inside the finite controller.
+        return ()
+    return value.events if value else ()
+
+
+def workers(actor):
+    return [
+        {"kind": kind, **row}
+        for kind in ("watchers", "timers")
+        for row in read_workers(actor.target, kind)
+    ]
+
+
+def stopped(actor, row, caller):
+    call(
+        actor.cwd,
+        caller,
+        [
+            "stop",
+            "--target",
+            str(actor.target.path),
+            "--" + row["kind"][:-1],
+            row["id"],
+            "--timeout",
+            "3s",
+        ],
+    )
+    assert not workers(actor)
+    try:
+        process = psutil.Process(row["pid"])
+        assert (
+            process.create_time() != row["created_at"] or process.status() == psutil.STATUS_ZOMBIE
+        )
+    except psutil.NoSuchProcess:
+        pass
+
+
+def stop_accepted_timer(actor, timer, caller, log):
+    if timer_log_facts(log)["timer_accepted_count"] != 1:
+        return False
+    assert workers(actor)[0]["status"] == "running"
+    stopped(actor, timer, caller)
+    return True
+
+
+def install_history(root, cwd, environment):
+    target = Target(cwd / ".sessions/chosen.json", cwd)
+    source = HistoryHarness("fixture", root / "portable-source")
+    content = [
+        (Role.USER, EventKind.MESSAGE, MessageContent(wire.SEED)),
+        (Role.ASSISTANT, EventKind.MESSAGE, MessageContent(wire.REPLY)),
+        (None, EventKind.COMPACTION, CompactionContent(wire.SUMMARY)),
+    ]
+    prefix = []
+    for index, (role, kind, body) in enumerate(content):
+        provenance = Provenance("fixture", "controlled-source", index)
+        prefix.append(PortableEvent(canonical_event_id(provenance), provenance, kind, body, role))
+    source.create("controlled-source", tuple(prefix))
+    prior = source.read_history(
+        ReadHistoryRequest(NativeSession("fixture", "controlled-source", cwd), 2)
+    )
+    store = HistoryStore(target, Environment.from_environ(environment))
+    with store.writer(create=True, timeout=3) as writer:
+        prefix = writer.checkpoint(
+            SourceIdentity("fixture", "controlled-source"),
+            prior.events,
+            prior.cursor,
+            initialize_source=True,
+        ).events
+    registry = {"fixture": source, "antigravity": HARNESSES["antigravity"]}
+    result = synchronize(store, registry, environment, SyncRequest(5, harness="antigravity"))
+    before = store.index_path.read_bytes()
+    reused = synchronize(store, registry, environment, SyncRequest(5, harness="antigravity"))
+    assert reused.target_session_id == result.target_session_id and reused.direction == "reuse"
+    assert store.index_path.read_bytes() == before and store.snapshot().events == tuple(prefix)
+    return result.target_session_id, tuple(prefix)
+
+
+def main(root, binary, *, checkpoint_only=False, delivery_only=False):
+    assert not (checkpoint_only and delivery_only)
+    resource.setrlimit(resource.RLIMIT_FSIZE, (2 * 1024**2,) * 2)
+    assert not root.exists()
+    root.mkdir(mode=0o700)
+    for folder in (
+        "home",
+        "work",
+        "cache",
+        "config",
+        "data",
+        "state",
+        "runtime",
+        "temp",
+        "bin",
+        "evidence",
+        "caller",
+    ):
+        (root / folder).mkdir(mode=0o700)
+    (root / "bin/agy").symlink_to(binary)
+    environment = {
+        "HOME": str(root / "home"),
+        "PATH": f"{root / 'bin'}:{Path(sys.executable).parent}:/usr/bin:/bin",
+        "TMPDIR": str(root / "temp"),
+        "TERM": "xterm-256color",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "AGY_CLI_DISABLE_AUTO_UPDATE": "true",
+        "GEMINI_API_KEY": wire.KEY,
+        "GIT_HARNESS_DIR": ".sessions",
+        "GIT_HARNESS_FILE": "chosen.json",
+    }
+    token = secrets.token_urlsafe(32)
+    environment.update(ANTIGRAVITY_SERVER_CSRF_TOKEN=token, ANTIGRAVITY_CSRF_TOKEN=token)
+    assert not any(key in environment for key in ("TMUX", "TMUX_PANE"))
+    cwd = root / "work/agents/developer/1"
+    cwd.mkdir(parents=True)
+    target = Target(cwd / ".sessions/chosen.json", cwd)
+    native = root / "home/.gemini/antigravity-cli/settings.json"
+    native.parent.mkdir(parents=True)
+    native.write_text(
+        json.dumps(
+            {
+                "modelProvider": "gemini",
+                "statusLine": {
+                    "type": "command",
+                    "command": "printf GH_NATIVE_USER_STATUS",
+                    "stack_with_default": True,
+                },
+            }
+        )
+    )
+    report, actor = (
+        {
+            "native_limit": 1 if delivery_only else 2,
+            "fixed_main_limit": 4 if checkpoint_only else 5 if delivery_only else 6,
+            "fixed_aux_limit": 2,
+            "checkpoint_only": checkpoint_only,
+            "delivery_only": delivery_only,
+            "diagnostic_managed_wrapper": DIAGNOSTIC_MANAGED_WRAPPER,
+        },
+        None,
+    )
+    deadline = time.monotonic() + 45
+    with wire.fixture(
+        str(target.path), checkpoint_only=checkpoint_only, delivery_only=delivery_only
+    ) as provider:
+        environment["GOOGLE_GEMINI_BASE_URL"] = f"http://127.0.0.1:{provider.server_port}"
+        caller = {**environment, "HOME": str(root / "caller")}
+        try:
+            report["stage"] = "configure-primary"
+            configure(root, cwd, environment)
+            assert "Git Harness" in call(cwd, caller, ["prime"]).stdout
+            actor = Actor(root, binary, environment, cwd)
+            report["stage"] = "seed-primary"
+            sent, enabled = checkpoint_only, False
+            watch = timer = None
+            timer_stopped = False
+            watch_stop_floor = timer_stop_floor = None
+            while time.monotonic() < deadline:
+                frame = actor.frame()
+                assert not provider.refused.is_set()
+                if not actor.submission.get("submitted"):
+                    if not frame:
+                        continue
+                    seed_step(
+                        actor.view, frame, wire.IDLE if enabled else wire.SEED, actor.submission
+                    )
+                    continue
+                session, state = actor.current()
+                if state is None:
+                    continue
+                if not sent:
+                    if not (
+                        provider.first_blocked.is_set()
+                        and state.available is True
+                        and state.status.value == "busy"
+                        and state.safe_queue
+                    ):
+                        continue
+                    report["stage"] = "busy-from"
+                    provider.allowed = 1
+                    response = call(
+                        cwd,
+                        caller,
+                        [
+                            "message",
+                            wire.SEND,
+                            "--from",
+                            ".",
+                            "--target",
+                            str(target.path),
+                            "--timeout",
+                            "2s",
+                        ],
+                    )
+                    assert "native accepted:" in response.stdout
+                    report["busy_from_admitted_once"] = sent = True
+                    provider.release_first.set()
+                    continue
+                if state.available is not True or state.status.value != "idle" or not actor.stops():
+                    continue
+                if not enabled:
+                    if provider.main != (1 if checkpoint_only else 2) or not actor.replied(
+                        wire.REPLY if checkpoint_only else wire.SEND_REPLY, session
+                    ):
+                        continue
+                    if not actor.paired(session):
+                        continue
+                    assert not store_for(actor).index_path.exists()
+                    report["disabled_history_not_created"] = True
+                    if not delivery_only:
+                        call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
+                        assert len(events(actor)) == (2 if checkpoint_only else 4)
+                    if checkpoint_only:
+                        provider.allowed = 1
+                        actor.submission = {}
+                        enabled = True
+                        report["stage"] = "nested-checkpoint"
+                        continue
+                    provider.allowed = 2
+                    response = call(
+                        cwd,
+                        caller,
+                        ["message", wire.IDLE, "--target", str(target.path), "--timeout", "2s"],
+                    )
+                    assert "native accepted:" in response.stdout
+                    enabled = True
+                    report["stage"] = "nested-checkpoint"
+                    continue
+                if watch is None:
+                    if (
+                        provider.main != (2 if checkpoint_only else 3)
+                        or not actor.replied(wire.IDLE_REPLY, session)
+                        or not delivery_only
+                        and len(events(actor)) != (4 if checkpoint_only else 6)
+                    ):
+                        continue
+                    if delivery_only:
+                        assert not store_for(actor).index_path.exists()
+                    else:
+                        report["nested_automatic_checkpoint_before_explicit_sync"] = True
+                    if checkpoint_only:
+                        before = store_for(actor).index_path.read_bytes()
+                        call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
+                        assert store_for(actor).index_path.read_bytes() == before
+                        report["nested_public_sync_repeat_noop"] = True
+                        report["primary_sid"] = session.session_id
+                        actor.close_normally(deadline)
+                        report["primary_reply_sources"] = actor.reply_sources
+                        report["primary_native_exit"] = 0
+                        assert actor.view.close() is False
+                        actor = None
+                        break
+                    report["stage"] = "watcher"
+                    actor.pretrigger_events = actor.last_read_events
+                    assert len(actor.pretrigger_events) == 6
+                    provider.allowed = 3
+                    call(
+                        cwd,
+                        caller,
+                        [
+                            "watcher",
+                            "--message",
+                            wire.WATCH,
+                            "--path",
+                            "*.watched",
+                            "--events",
+                            "created",
+                            "--debounce",
+                            "200ms",
+                            "--max-wait",
+                            "1s",
+                            "--log-file",
+                            str(root / "watcher.log"),
+                            "--background",
+                            "--target",
+                            str(target.path),
+                            "--timeout",
+                            "3s",
+                        ],
+                    )
+                    rows = workers(actor)
+                    assert len(rows) == 1 and rows[0]["status"] == "running"
+                    watch = rows[0]
+                    watch_stop_floor = len(actor.stops())
+                    (cwd / "trigger.watched").write_text("controlled event\n")
+                    continue
+                if timer is None:
+                    if (
+                        provider.main != 4
+                        or not actor.trigger_replied(wire.WATCH_REPLY, frame)
+                        or not actor.completed_idle(session, watch_stop_floor)
+                    ):
+                        continue
+                    assert workers(actor)[0]["status"] == "running"
+                    stopped(actor, watch, caller)
+                    timer_stop_floor = len(actor.stops())
+                    report["stage"] = "timer"
+                    provider.allowed, provider.timer_started = 4, time.time()
+                    call(
+                        cwd,
+                        caller,
+                        [
+                            "timer",
+                            "--message",
+                            wire.TIMER,
+                            "--every",
+                            "8s",
+                            "--log-file",
+                            str(root / "timer.log"),
+                            "--background",
+                            "--target",
+                            str(target.path),
+                            "--timeout",
+                            "3s",
+                        ],
+                    )
+                    rows = workers(actor)
+                    assert len(rows) == 1 and rows[0]["status"] == "running"
+                    timer = rows[0]
+                    continue
+                # Stop recurrence after the acknowledged first delivery, before
+                # waiting for its rendered reply and fresh completion checkpoint.
+                # The log schedules cleanup only; it cannot satisfy those checks.
+                if not timer_stopped:
+                    timer_stopped = stop_accepted_timer(actor, timer, caller, root / "timer.log")
+                if (
+                    provider.main == 5
+                    and timer_stopped
+                    and actor.trigger_replied(wire.TIMER_REPLY, frame)
+                    and actor.completed_idle(session, timer_stop_floor)
+                ):
+                    assert not workers(actor)
+                    if delivery_only:
+                        assert not store_for(actor).index_path.exists()
+                        report["history_disabled_until_final_sync"] = True
+                    report["stage"] = "primary-exit"
+                    actor.close_normally(deadline)
+                    if delivery_only:
+                        assert not store_for(actor).index_path.exists()
+                    report["stage"] = "final-sync"
+                    call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
+                    actual = HARNESSES["antigravity"].read_history(ReadHistoryRequest(session, 1))
+                    assert actual.session.session_id == actor.sid
+                    absent = verify_trigger_history(
+                        actor.pretrigger_events,
+                        actual.events,
+                        [provider.requests[i]["facts"]["notification"] for i in (3, 4)],
+                        [wire.WATCH_REPLY, wire.TIMER_REPLY],
+                    )
+                    assert events(actor) == actual.events
+                    snapshot = store_for(actor).snapshot()
+                    assert (
+                        snapshot.sessions[
+                            SourceIdentity("antigravity", actor.sid).key
+                        ].source_losses
+                        == actual.losses
+                    )
+                    report["primary_native_canonical_events"] = len(actual.events)
+                    report["final_history_after_normal_exit"] = True
+                    report["persisted_native_core_equal"] = True
+                    report["persisted_native_loss_counts_equal"] = True
+                    report["displayed_trigger_events_not_persisted"] = absent
+                    report.update(
+                        watcher_and_timer_completed=True,
+                        workers_stopped=True,
+                        primary_sid=session.session_id,
+                    )
+                    report["primary_reply_sources"] = actor.reply_sources
+                    report["primary_native_exit"] = 0
+                    assert actor.view.close() is False
+                    actor = None
+                    break
+            assert actor is None and report.get("primary_native_exit") == 0
+            call(cwd, caller, ["stop", "--gc", "--target", str(target.path), "--timeout", "3s"])
+            if not delivery_only:
+                report["stage"] = "prepare-receiver"
+                receive = root / "work/receiver"
+                receive.mkdir()
+                configure(root, receive, environment)
+                if checkpoint_only:
+                    sid, prefix = None, ()
+                else:
+                    sid, prefix = install_history(root, receive, environment)
+                    assert sid != report["primary_sid"]
+                provider.allowed = 2 if checkpoint_only else 5
+                actor = Actor(root, binary, environment, receive, sid)
+                report["stage"] = "receiving-checkpoint"
+                regular_enabled = False
+                while time.monotonic() < deadline:
+                    frame = actor.frame()
+                    assert not provider.refused.is_set()
+                    if not frame and not actor.submission.get("submitted"):
+                        continue
+                    if checkpoint_only and not actor.submission.get("submitted"):
+                        seed_step(
+                            actor.view,
+                            frame,
+                            wire.IDLE if regular_enabled else wire.SEED,
+                            actor.submission,
+                        )
+                        continue
+                    session, state = actor.current()
+                    if state is None or state.available is not True:
+                        continue
+                    if checkpoint_only:
+                        assert session.session_id != report["primary_sid"]
+                        if not regular_enabled:
+                            if (
+                                provider.main != 3
+                                or not actor.replied(wire.REPLY, session)
+                                or not actor.stops()
+                                or not actor.paired(session)
+                            ):
+                                continue
+                            assert not store_for(actor).index_path.exists()
+                            call(
+                                receive,
+                                caller,
+                                ["sync", "--target", str(actor.target.path), "--timeout", "3s"],
+                            )
+                            assert len(events(actor)) == 2
+                            report["regular_original_owner_before_checkpoint_turn"] = True
+                            provider.allowed = 3
+                            actor.submission = {}
+                            regular_enabled = True
+                            continue
+                    if not actor.submission.get("submitted"):
+                        seed_step(actor.view, frame, wire.RECEIVE, actor.submission)
+                        continue
+                    if (
+                        provider.main == (4 if checkpoint_only else 6)
+                        and actor.replied(
+                            wire.IDLE_REPLY if checkpoint_only else wire.RECEIVE_REPLY, session
+                        )
+                        and actor.stops()
+                        and state.status.value == "idle"
+                        and len(events(actor)) == (4 if checkpoint_only else 5)
+                    ):
+                        assert events(actor)[: len(prefix)] == prefix
+                        report["regular_automatic_checkpoint_before_explicit_sync"] = True
+                        before = store_for(actor).index_path.read_bytes()
+                        call(
+                            receive,
+                            caller,
+                            ["sync", "--target", str(actor.target.path), "--timeout", "3s"],
+                        )
+                        assert store_for(actor).index_path.read_bytes() == before
+                        report["public_sync_repeat_noop"] = True
+                        actor.close_normally(deadline)
+                        report["receiving_reply_sources"] = actor.reply_sources
+                        report["receiving_native_exit"] = 0
+                        assert actor.view.close() is False
+                        actor = None
+                        break
+                assert actor is None and report.get("receiving_native_exit") == 0
+            assert (
+                provider.main == (4 if checkpoint_only else 5 if delivery_only else 6)
+                and not provider.rejected
+            )
+            report.update(result="passed", stage="complete")
+        except Exception as error:
+            report.update(
+                result="failed",
+                error_type=type(error).__name__,
+                error_line=traceback.extract_tb(error.__traceback__)[-1].lineno,
+                error_file=Path(traceback.extract_tb(error.__traceback__)[-1].filename).name,
+            )
+        finally:
+            provider.release_first.set()
+            if actor is not None and not checkpoint_only:
+                observed = {
+                    "provider_main": provider.main,
+                    "provider_aux": provider.aux,
+                    "provider_responses_written": len(provider.written_turns),
+                    "provider_response_write_errors": len(provider.failed_writes),
+                    "provider_watch_response_written": 3 in provider.written_turns,
+                    "watcher_started": watch is not None,
+                    "timer_started": timer is not None,
+                    "deadline_exhausted": time.monotonic() >= deadline,
+                    "native_exited": actor.view.status is not None,
+                }
+                observed["provider_refused_count"] = len(provider.rejected)
+                observed.update(
+                    {"refusal_" + key: value for key, value in provider.last_refusal.items()}
+                )
+                observed.update(timer_log_facts(root / "timer.log"))
+                last_probe = locals().get("state")
+                available = getattr(last_probe, "available", None)
+                phase = getattr(getattr(last_probe, "status", None), "value", None)
+                observed.update(
+                    native_available=available is True,
+                    native_unknown=available is None,
+                    native_idle=phase == "idle",
+                    native_busy=phase == "busy",
+                )
+                with suppress(Exception):
+                    rows = workers(actor)
+                    observed["worker_records"] = len(rows)
+                    observed["worker_running"] = sum(row["status"] == "running" for row in rows)
+                log = root / "watcher.log"
+                if log.is_file() and log.stat().st_size <= 65536:
+                    lines = log.read_text(errors="replace").splitlines()
+                    for status in (
+                        "accepted",
+                        "deferred",
+                        "uncertain",
+                        "unavailable",
+                        "unsupported",
+                    ):
+                        observed["watcher_send_" + status] = sum(
+                            line.startswith("send: " + status + " via ") for line in lines
+                        )
+                    observed["watcher_batches"] = sum(line.startswith("batch: ") for line in lines)
+                    observed["watcher_errors"] = sum(
+                        line.startswith("git-harness:") for line in lines
+                    )
+                observed.update(actor.watch_facts)
+                observed["native_step_read_failed"] = True
+                with suppress(Exception):
+                    database = (
+                        Path(environment["HOME"])
+                        / ".gemini/antigravity-cli/conversations"
+                        / (actor.sid + ".db")
+                    )
+                    observed.update(stored_step_facts(database, wire.WATCH_REPLY))
+                    observed["native_step_read_failed"] = False
+                report["failure_observation"] = observed
+            if actor is not None:
+                (root / "evidence/last-screen.txt").write_text(getattr(actor, "last_frame", ""))
+                native_logs = Path(environment["HOME"]) / ".gemini/antigravity-cli/log"
+                managed_errors = {"status_unverified": 0, "checkpoint_unverified": 0}
+                for log in [
+                    *native_logs.glob("*.log"),
+                    *root.glob("managed-*.stderr"),
+                    *root.glob("status.stderr"),
+                ]:
+                    if log.stat().st_size <= 2 * 1024**2:
+                        text = log.read_text(errors="replace")
+                        managed_errors["status_unverified"] += text.count(
+                            "git-harness: Antigravity native observation/registration is unverified"
+                        )
+                        managed_errors["checkpoint_unverified"] += text.count(
+                            "git-harness: Antigravity completed-turn checkpoint is unverified"
+                        )
+                managed_results = []
+                for path in sorted([*root.glob("managed-*.stderr"), *root.glob("status.stderr")]):
+                    facts = []
+                    for line in path.read_text(errors="replace").splitlines():
+                        prefix = "git-harness: Antigravity checkpoint skipped: "
+                        skipped = line.removeprefix(prefix)
+                        if line.startswith(prefix) and skipped in {
+                            "turn_not_complete",
+                            "owned_run",
+                            "unpaired_event",
+                            "older_callback",
+                            "worker_mode",
+                            "history_disabled",
+                            "current_not_idle",
+                        }:
+                            facts.append({"skipped": skipped})
+                        prefix = "git-harness: Antigravity checkpoint synchronized: added="
+                        if line.startswith(prefix) and line.removeprefix(prefix).isdigit():
+                            facts.append({"appended": int(line.removeprefix(prefix))})
+                    managed_results.append({"wrapper": path.stem, "facts": facts})
+                report["managed_results"] = managed_results
+                report["managed_error_counts"] = managed_errors
+                status_facts = []
+                status_log = root / "status.stderr"
+                if status_log.exists() and status_log.stat().st_size <= 2 * 1024**2:
+                    for line in status_log.read_text(errors="replace").splitlines():
+                        for prefix in (
+                            "git-harness: Antigravity status callback: ",
+                            "git-harness: Antigravity native observation/registration "
+                            "is unverified: ",
+                        ):
+                            if line.startswith(prefix):
+                                fact = json.loads(line.removeprefix(prefix))
+                                assert set(fact) in (
+                                    {"pid", "stage", "result"},
+                                    {"pid", "stage", "error", "site", "budget_expired"},
+                                )
+                                status_facts.append(fact)
+                report["status_callback_facts"] = status_facts
+                with suppress(Exception):
+                    report["final_read_facts"] = read_facts(
+                        psutil.Process(actor.view.pid), actor.cwd
+                    )
+                report["actor"] = {
+                    "reply_sources": actor.reply_sources,
+                    "sid": actor.sid,
+                    "pid": actor.view.pid,
+                    "birth": actor.view.birth,
+                    "consent_actions": actor.actions,
+                    "submission": actor.submission,
+                    "cursor": actor.view.renderer.cursor(),
+                    "stop_count": len(actor.stops()),
+                    "canonical_event_count": len(events(actor)),
+                }
+                with suppress(Exception):
+                    call(
+                        actor.cwd,
+                        caller,
+                        ["stop", "--target", str(actor.target.path), "--timeout", "3s"],
+                    )
+                report["forced"] = actor.view.close()
+            report["provider"] = {
+                "main": provider.main,
+                "aux": provider.aux,
+                "requests": provider.requests,
+                "rejected": provider.rejected,
+            }
+    (root / "evidence/controller.json").write_text(json.dumps(report, indent=2))
+    return 0 if report["result"] == "passed" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(
+        main(
+            Path(sys.argv[1]),
+            Path(sys.argv[2]).resolve(),
+            checkpoint_only="--checkpoint-only" in sys.argv[3:],
+            delivery_only="--delivery-only" in sys.argv[3:],
+        )
+    )

@@ -1,0 +1,40 @@
+{
+  "scope": "offline bootstrap/import only",
+  "native_client_invocations": 0,
+  "wheel_sha256": "6e4f38513269ced0f13a57b4ca3760f5da3a0c253ce27636f71af52d142d09cd",
+  "setup": [
+    {
+      "argv": [
+        "uv",
+        "venv",
+        "--offline",
+        "--python",
+        "/workspace/works/.venv/bin/python",
+        "/tmp/task011-installed"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Using CPython 3.12.12 interpreter at: .venv/bin/python\nCreating virtual environment at: /tmp/task011-installed\n"
+    },
+    {
+      "argv": [
+        "uv",
+        "pip",
+        "install",
+        "--offline",
+        "--no-deps",
+        "--python",
+        "/tmp/task011-installed/bin/python",
+        "/tmp/git_harness-0.1.0-py3-none-any.whl"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Using Python 3.12.12 environment at: /tmp/task011-installed\nResolved 1 package in 1ms\nPrepared 1 package in 4ms\nInstalled 1 package in 2ms\n + git-harness==0.1.0 (from file:///tmp/git_harness-0.1.0-py3-none-any.whl)\n"
+    }
+  ],
+  "import_exit": 1,
+  "import_stderr": "Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"/tmp/task011-installed/lib/python3.12/site-packages/git_harness/harnesses/__init__.py\", line 3, in <module>\n    from .base import Harness\n  File \"/tmp/task011-installed/lib/python3.12/site-packages/git_harness/harnesses/base.py\", line 9, in <module>\n    from ..delivery import DeliveryResult\n  File \"/tmp/task011-installed/lib/python3.12/site-packages/git_harness/delivery.py\", line 9, in <module>\n    from .session import RuntimeOwner, Target\n  File \"/tmp/task011-installed/lib/python3.12/site-packages/git_harness/session.py\", line 30, in <module>\n    from .defaults import DEFAULTS, Environment\n  File \"/tmp/task011-installed/lib/python3.12/site-packages/git_harness/defaults.py\", line 7, in <module>\n    from .validation import component, size_bytes\n  File \"/tmp/task011-installed/lib/python3.12/site-packages/git_harness/validation.py\", line 9, in <module>\n    from croniter import croniter\n  File \"/workspace/works/.venv/lib/python3.12/site-packages/croniter/__init__.py\", line 1, in <module>\n    from . import croniter as cron_m\n  File \"/workspace/works/.venv/lib/python3.12/site-packages/croniter/croniter.py\", line 54, in <module>\n    if is_32bit():\n       ^^^^^^^^^^\n  File \"/workspace/works/.venv/lib/python3.12/site-packages/croniter/croniter.py\", line 32, in is_32bit\n    architecture = platform.architecture()[0]\n                   ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/platform.py\", line 722, in architecture\n    fileout = _syscmd_file(executable, '')\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/platform.py\", line 671, in _syscmd_file\n    output = subprocess.check_output(['file', '-b', target],\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/subprocess.py\", line 466, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<string>\", line 7, in __init__\n  File \"<string>\", line 5, in forbidden\nAssertionError: bootstrap import attempted native execution or socket creation\n",
+  "result": "failed",
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/native-probe.py\", line 47, in <module>\n    assert result.returncode==0\n           ^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

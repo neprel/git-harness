@@ -1,0 +1,257 @@
+{
+  "provenance": {
+    "source": "probes/TASK-026/semantic-result/terms.json",
+    "sha256": "2910ff9a6e364c0d56506d0a2592464fe0f2d257ce6244447c461388369cd9bd",
+    "kind": "captured schema and text-field observations, not raw native database bytes"
+  },
+  "tables": {
+    "trajectory_meta": [
+      [
+        0,
+        "trajectory_id",
+        "TEXT",
+        0,
+        null,
+        1
+      ],
+      [
+        1,
+        "cascade_id",
+        "TEXT",
+        0,
+        null,
+        0
+      ],
+      [
+        2,
+        "trajectory_type",
+        "INTEGER",
+        0,
+        null,
+        0
+      ],
+      [
+        3,
+        "source",
+        "INTEGER",
+        0,
+        null,
+        0
+      ]
+    ],
+    "steps": [
+      [
+        0,
+        "idx",
+        "INTEGER",
+        0,
+        null,
+        1
+      ],
+      [
+        1,
+        "step_type",
+        "INTEGER",
+        1,
+        "0",
+        0
+      ],
+      [
+        2,
+        "status",
+        "INTEGER",
+        1,
+        "0",
+        0
+      ],
+      [
+        3,
+        "has_subtrajectory",
+        "numeric",
+        1,
+        "false",
+        0
+      ],
+      [
+        4,
+        "metadata",
+        "BLOB",
+        0,
+        null,
+        0
+      ],
+      [
+        5,
+        "error_details",
+        "BLOB",
+        0,
+        null,
+        0
+      ],
+      [
+        6,
+        "permissions",
+        "BLOB",
+        0,
+        null,
+        0
+      ],
+      [
+        7,
+        "task_details",
+        "BLOB",
+        0,
+        null,
+        0
+      ],
+      [
+        8,
+        "render_info",
+        "BLOB",
+        0,
+        null,
+        0
+      ],
+      [
+        9,
+        "step_payload",
+        "BLOB",
+        0,
+        null,
+        0
+      ],
+      [
+        10,
+        "step_format",
+        "INTEGER",
+        1,
+        "0",
+        0
+      ]
+    ],
+    "gen_metadata": [
+      [
+        0,
+        "idx",
+        "INTEGER",
+        0,
+        null,
+        1
+      ],
+      [
+        1,
+        "data",
+        "BLOB",
+        0,
+        null,
+        0
+      ],
+      [
+        2,
+        "size",
+        "INTEGER",
+        1,
+        "0",
+        0
+      ]
+    ],
+    "executor_metadata": [
+      [
+        0,
+        "idx",
+        "INTEGER",
+        0,
+        null,
+        1
+      ],
+      [
+        1,
+        "data",
+        "BLOB",
+        0,
+        null,
+        0
+      ]
+    ],
+    "parent_references": [
+      [
+        0,
+        "idx",
+        "INTEGER",
+        0,
+        null,
+        1
+      ],
+      [
+        1,
+        "data",
+        "BLOB",
+        0,
+        null,
+        0
+      ]
+    ],
+    "trajectory_metadata_blob": [
+      [
+        0,
+        "id",
+        "TEXT",
+        0,
+        "\"main\"",
+        1
+      ],
+      [
+        1,
+        "data",
+        "BLOB",
+        0,
+        null,
+        0
+      ]
+    ],
+    "battle_mode_infos": [
+      [
+        0,
+        "idx",
+        "INTEGER",
+        0,
+        null,
+        1
+      ],
+      [
+        1,
+        "data",
+        "BLOB",
+        0,
+        null,
+        0
+      ]
+    ]
+  },
+  "observed_steps": [
+    {
+      "idx": 0,
+      "step_type": 14,
+      "status": 3,
+      "step_format": 0,
+      "synthetic": [
+        {
+          "role": "user",
+          "text": "TASK026_NATIVE_CONTEXT_SEED"
+        }
+      ]
+    },
+    {
+      "idx": 1,
+      "step_type": 15,
+      "status": 3,
+      "step_format": 0,
+      "synthetic": [
+        {
+          "role": "assistant",
+          "text": "TASK026_NATIVE_CONTEXT_REPLY"
+        }
+      ]
+    }
+  ]
+}

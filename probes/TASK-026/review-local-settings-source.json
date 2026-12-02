@@ -1,0 +1,18 @@
+{
+  "product_source": "8300949a81240c1e562857da181d90fb56685f5e",
+  "source_proof": "ff459bd2f5568c491fd21494c820a7d1b2ca8ab9",
+  "exact_tracked_works_files": 352,
+  "independent_antigravity_tests": 167,
+  "focused_seconds": 2.51,
+  "independent_full_tests": 3025,
+  "native_deselected": 12,
+  "full_seconds": 99.95,
+  "coverage_percent": 89.86,
+  "ruff": "passed",
+  "format_files": 264,
+  "expanded_pinned_inspector": "exact_reproduction",
+  "four_additional_assembly_bodies": "exact_reproduction",
+  "reviewer_native_executions": 0,
+  "actual_local_config_accepted": false,
+  "full_task_accepted": false
+}

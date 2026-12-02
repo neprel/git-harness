@@ -1,0 +1,48 @@
+[
+  {
+    "control": "malformed",
+    "inner_exit": 0,
+    "report_export_exit": 0,
+    "report_export_error_type": "JSONDecodeError",
+    "container_remove_exit": 0,
+    "container_absence_verified": true,
+    "diagnostic_failed": true,
+    "native_invocations": 0
+  },
+  {
+    "control": "missing",
+    "inner_exit": 0,
+    "report_export_exit": 1,
+    "container_remove_exit": 0,
+    "container_absence_verified": true,
+    "diagnostic_failed": true,
+    "native_invocations": 0
+  },
+  {
+    "control": "unwritable-export",
+    "inner_exit": 0,
+    "report_export_exit": 0,
+    "report": {
+      "scope": "Python-only",
+      "exit": 0
+    },
+    "report_export_error_type": "IsADirectoryError",
+    "container_remove_exit": 0,
+    "container_absence_verified": true,
+    "diagnostic_failed": true,
+    "native_invocations": 0
+  },
+  {
+    "control": "valid",
+    "inner_exit": 0,
+    "report_export_exit": 0,
+    "report": {
+      "scope": "Python-only",
+      "exit": 0
+    },
+    "container_remove_exit": 0,
+    "container_absence_verified": true,
+    "diagnostic_failed": false,
+    "native_invocations": 0
+  }
+]

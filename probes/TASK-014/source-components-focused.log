@@ -1,0 +1,9 @@
+
+==================================== ERRORS ====================================
+_____________ ERROR collecting tests/unit/test_pi_configuration.py _____________
+'request' is a reserved word for fixtures, use another name:
+  /Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_configuration.py:15
+=========================== short test summary info ============================
+ERROR tests/unit/test_pi_configuration.py - Failed: 'request' is a reserved w...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.14s

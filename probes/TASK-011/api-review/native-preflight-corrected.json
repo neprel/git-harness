@@ -1,0 +1,15 @@
+{
+  "source_revision": "34169514dd058f0918b389245ca83a86cc8a60e0",
+  "archive_sha256": "b6d718a2729f42b4511f5e0155a1e916a1e4c8a112424d52b8aa27e9a70c5a76",
+  "wheel_sha256": "6e4f38513269ced0f13a57b4ca3760f5da3a0c253ce27636f71af52d142d09cd",
+  "controller_sha256": "7636b28b267fa54cffcb4cc995e99a0dc429f16320f999a7394fc0609c2cceb4",
+  "script_sha256": "dacace273e441feda5414514294008a15751a1ed88d192d649715413427c9c70",
+  "fixture_checkpoint": "9f4a04e",
+  "native_image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+  "runtime_files_independently_verified": 63,
+  "bootstrap_smoke_script_sha256": "ce75e6cc1c51b0a4078922c91c9445d40a1e3021d87fa72264819176d6333c43",
+  "bootstrap_smoke_guarded_native_invocations": 0,
+  "bootstrap_smoke_guarded_socket_creations": 0,
+  "locked_dependencies_verified": 4,
+  "reviewer_native_executions": 0
+}

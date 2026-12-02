@@ -1,0 +1,70 @@
+{
+  "audited_root_invocations": 3,
+  "scope": "version/help and bare-print smoke only; no hooks/delivery claim",
+  "product_modules": {
+    "history.py": "911aae16bb40eacc9f53661ccf9c129f8cff80edbff92d46d17bdaf5bcd72a57",
+    "storage.py": "d587dc4ab930d6a6a38b7322682b17b0c571a160b6312b1adaf9ce1543acb855"
+  },
+  "image_source": "99734144bb25431b519d618c33941ef75c8129e1",
+  "product_module_source": "working tree checkpoint exact hash, private codec only",
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "client": {
+    "version": "2.1.295",
+    "sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+    "lock_sha256": "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b",
+    "architecture": "aarch64",
+    "elf_machine": 183
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "version": {
+    "exit": 0
+  },
+  "help": {
+    "exit": 0
+  },
+  "session_id": "502a6cc7-4d6e-4b5e-91af-00ec0dea77b6",
+  "product_storage": {
+    "readback_verified": true,
+    "projection_revision": 7,
+    "fresh_native_mode": "0o600"
+  },
+  "import": {
+    "canonical_count": 12,
+    "native_event_count": 12,
+    "losses": [
+      {
+        "reason": "claude.added_timestamp",
+        "count": 2
+      },
+      {
+        "reason": "claude.renamed_tool_identity",
+        "count": 2
+      }
+    ],
+    "fresh_native_mode": "0o600",
+    "native_prefix_sha256": "ce41b9a3f663ea231efec2b633cc08c80a143c02109ca1038523c3c2511702ac",
+    "native_bytes": 6460,
+    "native_file_publication": "exact product storage materialize+readback",
+    "native_provider_context_tools_linked_and_distinct": true,
+    "repeated_text_and_image_loaded": true,
+    "same_native_id_prefix_retained_and_two_new_events": true
+  },
+  "print": {
+    "exit": 0
+  },
+  "provider_rejections": [],
+  "provider_requests": 1,
+  "transcripts": [
+    "projects/-tmp-first-claude-work/502a6cc7-4d6e-4b5e-91af-00ec0dea77b6.jsonl"
+  ],
+  "result": "passed"
+}

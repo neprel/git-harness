@@ -1,0 +1,20 @@
+{
+  "source_revision": "86ccaadc",
+  "image": "sha256:0f09ff449c99e4d52d3b17265c7ff248d7ed04443b376f3991af0480dd05381c",
+  "tests": 1,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "export_cleanup_and_empty_inventory_verified": true,
+  "private_screen_bytes": 166,
+  "private_screen_sha256": "2120a3d66f91a5baa4b8e1bf467c65e98db0f9b22f5e22fc32cf5a0016e81bb1",
+  "private_mode": "0600",
+  "final_screen_mcp_dialog_present": false,
+  "final_screen_dead_pane_status_zero": true,
+  "reported_failure": "capsule.py:300 AssertionError; audited_exit=1",
+  "primary_controller_error_or_cleanup_flags_not_exported": true,
+  "original_after_clear_unknown_probe_expected": true,
+  "missing_after_clear_client_close_source_confirmed": true,
+  "actual_cleanup_cause_and_full_acceptance_unproved": true,
+  "reviewer_native_executions": 0
+}

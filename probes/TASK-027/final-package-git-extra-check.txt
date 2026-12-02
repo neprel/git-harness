@@ -1,0 +1,5 @@
+Additional parity attempt: all95runtime source/wheel/sdist comparisons passed;
+then attempted tests/native/claude/channel_capsule.py in sdist and got KeyError.
+Existing pyproject.toml sdist include/exclude intentionally excludes tests/scripts.
+This extra assertion was invalid; no packaging-policy/product change or rebuild.
+Final parity checks95runtime only and records this existing exclusion explicitly.

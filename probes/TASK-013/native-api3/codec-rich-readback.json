@@ -1,0 +1,232 @@
+{
+  "info": {
+    "id": "ses_0230800d96564a3a82605e74d907e126",
+    "projectID": "32d87291988f0ae7eac77265c26add64fff5f30d",
+    "agent": "build",
+    "cost": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "time": {
+      "created": 1786971600000,
+      "updated": 1795830516908
+    },
+    "title": "Imported session",
+    "location": {
+      "directory": "/tmp/task013/work"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_00fceb480001439a8b3b1dbb44",
+      "time": {
+        "created": 1786971600000
+      },
+      "text": "Remember synthetic migrator nonce BETA-2048.",
+      "files": [
+        {
+          "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+          "mime": "image/png",
+          "source": {
+            "type": "inline"
+          }
+        }
+      ],
+      "type": "user"
+    },
+    {
+      "id": "msg_00fceb868001cfc389207da148",
+      "time": {
+        "created": 1786971601000,
+        "completed": 1786971601000
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "unknown",
+        "providerID": "unknown"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "I will remember the synthetic nonce."
+        }
+      ],
+      "finish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_00fcebc500013e352b1de1b04c",
+      "time": {
+        "created": 1786971602000,
+        "completed": 1786971603000
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "unknown",
+        "providerID": "unknown"
+      },
+      "content": [
+        {
+          "type": "tool",
+          "id": "call_gh_8f1f94dd95e9d50d271e83bdd924521adb5c98187c35c31f",
+          "name": "shell",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "pwd"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "/work"
+              },
+              {
+                "type": "file",
+                "uri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+                "mime": "image/png"
+              }
+            ]
+          },
+          "time": {
+            "created": 1786971602000,
+            "completed": 1786971603000
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "cost": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_00fcec8080018edec7e9482142",
+      "time": {
+        "created": 1786971605000
+      },
+      "text": "Continue after the synthetic compaction.",
+      "type": "user"
+    },
+    {
+      "id": "msg_00fcecbf000130062ad5d2d04a",
+      "time": {
+        "created": 1786971606000,
+        "completed": 1786971606000
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "unknown",
+        "providerID": "unknown"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "The synthetic post-compaction fixture is complete."
+        }
+      ],
+      "finish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_00fcecbf00026a8b78b79ccd4c",
+      "time": {
+        "created": 1786971600000
+      },
+      "text": "TASK013_REPEATED_TEXT",
+      "type": "user"
+    },
+    {
+      "id": "msg_00fcecbf000336e1f78cf0d244",
+      "time": {
+        "created": 1786971600000
+      },
+      "text": "TASK013_REPEATED_TEXT",
+      "type": "user"
+    },
+    {
+      "id": "msg_00fcecbf0004bd71dd3f096b4c",
+      "time": {
+        "created": 1786971602000,
+        "completed": 1786971603000
+      },
+      "type": "assistant",
+      "agent": "build",
+      "model": {
+        "id": "unknown",
+        "providerID": "unknown"
+      },
+      "content": [
+        {
+          "type": "tool",
+          "id": "call_gh_a97ca6b4c53a291daa96754aff993d0e814618ecc1eb61e4",
+          "name": "shell",
+          "state": {
+            "status": "completed",
+            "input": {
+              "command": "pwd"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "/work"
+              },
+              {
+                "type": "file",
+                "uri": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
+                "mime": "image/png"
+              }
+            ]
+          },
+          "time": {
+            "created": 1786971602000,
+            "completed": 1786971603000
+          }
+        }
+      ],
+      "finish": "tool-calls",
+      "cost": 0,
+      "tokens": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    }
+  ]
+}

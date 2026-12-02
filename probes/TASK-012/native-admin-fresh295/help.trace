@@ -1,0 +1,34 @@
+37    execve("/opt/native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude", ["/opt/native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude", "--help"], 0xfffff1a17870 /* 19 vars */) = 0
+37    openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+37    openat(AT_FDCWD, "/lib/aarch64-linux-gnu/librt.so.1", O_RDONLY|O_CLOEXEC) = 3
+37    openat(AT_FDCWD, "/lib/aarch64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+37    openat(AT_FDCWD, "/lib/aarch64-linux-gnu/libpthread.so.0", O_RDONLY|O_CLOEXEC) = 3
+37    openat(AT_FDCWD, "/lib/aarch64-linux-gnu/libdl.so.2", O_RDONLY|O_CLOEXEC) = 3
+37    openat(AT_FDCWD, "/lib/aarch64-linux-gnu/libm.so.6", O_RDONLY|O_CLOEXEC) = 3
+37    openat(AT_FDCWD, "/proc/sys/vm/overcommit_memory", O_RDONLY) = 3
+37    openat(AT_FDCWD, "/sys/kernel/mm/transparent_hugepage/enabled", O_RDONLY) = 3
+37    openat(AT_FDCWD, "/proc/self/maps", O_RDONLY|O_CLOEXEC) = 3
+37    openat(AT_FDCWD, "/proc/sys/vm/mmap_min_addr", O_RDONLY) = 3
+37    openat(AT_FDCWD, "/proc/self/maps", O_RDONLY|O_CLOEXEC) = 3
+37    openat(AT_FDCWD, "/sys/devices/system/cpu/online", O_RDONLY|O_CLOEXEC) = 3
+37    openat(AT_FDCWD, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 3
+37    openat(AT_FDCWD, "/sys/fs/cgroup/cpu.max", O_RDONLY|O_CLOEXEC) = 3
+37    openat(AT_FDCWD, "/etc/localtime", O_RDONLY|O_CLOEXEC) = 5
+37    openat(AT_FDCWD, "/dev/urandom", O_RDONLY) = 5
+37    openat(AT_FDCWD, "/proc/self/cgroup", O_RDONLY|O_CLOEXEC) = 6
+37    openat(AT_FDCWD, "/sys/fs/cgroup/memory.max", O_RDONLY|O_CLOEXEC) = 6
+37    openat(AT_FDCWD, "/sys/fs/cgroup/memory.high", O_RDONLY|O_CLOEXEC) = 6
+37    openat(AT_FDCWD, "/proc/self/statm", O_RDONLY|O_CLOEXEC) = 6
+37    openat(AT_FDCWD, "/tmp/first-claude/work", O_RDONLY|O_LARGEFILE|O_CLOEXEC|O_PATH) = 7
+37    openat(AT_FDCWD, "/sys/devices/system/cpu/online", O_RDONLY|O_CLOEXEC) = 7
+37    clone(child_stack=0xffff8eda7200, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[38], tls=0xffff8eda8080, child_tidptr=0xffff8eda7a10) = 38
+38    clone(child_stack=0xffff8e616200, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[39], tls=0xffff8e617080, child_tidptr=0xffff8e616a10) = 39
+37    openat(AT_FDCWD, "/proc/version", O_RDONLY|O_NOCTTY|O_LARGEFILE|O_CLOEXEC) = 7
+37    clone(child_stack=0xffff8ed07200, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[40], tls=0xffff8ed08080, child_tidptr=0xffff8ed07a10) = 40
+37    openat(AT_FDCWD, "/proc/version", O_RDONLY|O_NOCTTY|O_LARGEFILE|O_CLOEXEC) = 8
+37    clone(child_stack=0xffff8de06200, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[41], tls=0xffff8de07080, child_tidptr=0xffff8de06a10) = 41
+41    clone(child_stack=0xffff8d9f6200, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[42], tls=0xffff8d9f7080, child_tidptr=0xffff8d9f6a10) = 42
+41    write(0x4, 0xffff8de05598, 0x8)   = 0x8
+37    openat(AT_FDCWD, "/tmp/first-claude/work", O_RDONLY|O_LARGEFILE|O_CLOEXEC|O_PATH) = 8
+37    write(0x8, 0x5a039e9e000, 0x5664) = 0x5664
+37    exit_group(0)                     = ?

@@ -1,0 +1,43 @@
+{
+  "result": "passed",
+  "native_invocations": 0,
+  "Docker_invocations": 0,
+  "exact_block_cases": [
+    {
+      "case": "expected_absence",
+      "outcome": "expected_absence_with_context_retained",
+      "read_calls": 1
+    },
+    {
+      "case": "unexpected_read_success",
+      "outcome": "refused",
+      "read_calls": 1
+    },
+    {
+      "case": "wrong_error",
+      "outcome": "refused",
+      "read_calls": 1
+    },
+    {
+      "case": "changed_context",
+      "outcome": "refused",
+      "read_calls": 0
+    },
+    {
+      "case": "unexpected_path",
+      "outcome": "refused",
+      "read_calls": 0
+    },
+    {
+      "case": "wrong_home",
+      "outcome": "refused",
+      "read_calls": 0
+    },
+    {
+      "case": "wrong_cwd",
+      "outcome": "refused",
+      "read_calls": 0
+    }
+  ],
+  "accepted_view_and_delivery_helpers_unchanged": true
+}

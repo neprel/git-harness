@@ -1,0 +1,31 @@
+{
+  "submission": "9b24ed8",
+  "raw_artifact_SHA_Git_verified": 253,
+  "three_export_manifests_verified": true,
+  "copied_trace_audit": "passed",
+  "inner_outer_controller_equal": true,
+  "initialized": true,
+  "Core_exit": 0,
+  "outcome": "startup_succeeded_not_reproduced",
+  "actual_private_exceptions": [],
+  "synthetic_health_separate_archived_removed": true,
+  "installed_health72_pth_caught5": true,
+  "current_descriptor_owner_slot_match": true,
+  "USER_HTTP": 0,
+  "known_native": [
+    {
+      "pid": 55,
+      "created_at": 1795944042.31
+    },
+    {
+      "pid": 78,
+      "created_at": 1795944042.69
+    }
+  ],
+  "forced_cleanup": [],
+  "remaining_known_native": [],
+  "evidence_copy_exit": 0,
+  "container_removed": true,
+  "original_8fa_cause": "unknown; not reproduced or explained",
+  "reviewer_native_Docker": 0
+}

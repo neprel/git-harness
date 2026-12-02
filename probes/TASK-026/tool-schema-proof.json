@@ -1,0 +1,373 @@
+{
+  "artifact_sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+  "native_executions": 0,
+  "descriptors": [
+    {
+      "name": "Step",
+      "offset": "0x6c6cdd1",
+      "bytes": 11640,
+      "sha256": "7b5326c625ea2d46db7f9506bbbdc8208d050fa0a7a36a46e5c5bafb98876886",
+      "fields": [
+        {
+          "name": "metadata",
+          "number": 5,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.CortexStepMetadata"
+        },
+        {
+          "name": "generic",
+          "number": 140,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.CortexStepGeneric"
+        },
+        {
+          "name": "run_command",
+          "number": 28,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.CortexStepRunCommand"
+        },
+        {
+          "name": "mcp_tool",
+          "number": 47,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.CortexStepMcpTool"
+        },
+        {
+          "name": "shell_exec",
+          "number": 127,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.CortexStepShellExec"
+        },
+        {
+          "name": "planner_response",
+          "number": 20,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.CortexStepPlannerResponse"
+        },
+        {
+          "name": "view_file",
+          "number": 14,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.CortexStepViewFile"
+        }
+      ]
+    },
+    {
+      "name": "CortexStepMetadata",
+      "offset": "0x7104b84",
+      "bytes": 2776,
+      "sha256": "6e0ec0fee475fb176ca845d9a332bb92c8ec1a3e43c5c45b85de17bc25e861d7",
+      "fields": [
+        {
+          "name": "tool_call",
+          "number": 4,
+          "type": 11,
+          "type_name": ".exa.codeium_common_pb.ChatToolCall"
+        }
+      ]
+    },
+    {
+      "name": "CortexStepPlannerResponse",
+      "offset": "0x711fd40",
+      "bytes": 1251,
+      "sha256": "3bcf0cee8218ffd5a5433d47b7907b6d9a6aac7d6072f51a1ec55faae65dcb6e",
+      "fields": [
+        {
+          "name": "response",
+          "number": 1,
+          "type": 9
+        },
+        {
+          "name": "message_id",
+          "number": 6,
+          "type": 9
+        },
+        {
+          "name": "tool_calls",
+          "number": 7,
+          "type": 11,
+          "type_name": ".exa.codeium_common_pb.ChatToolCall"
+        }
+      ]
+    },
+    {
+      "name": "ChatToolCall",
+      "offset": "0x70acd15",
+      "bytes": 519,
+      "sha256": "8d44e9a69d577eced7b9c106cecb3e69d2c0e64658f0fdeb8c3306b128646449",
+      "fields": [
+        {
+          "name": "id",
+          "number": 1,
+          "type": 9
+        },
+        {
+          "name": "name",
+          "number": 2,
+          "type": 9
+        },
+        {
+          "name": "arguments_json",
+          "number": 3,
+          "type": 9
+        },
+        {
+          "name": "invalid_json_str",
+          "number": 4,
+          "type": 9
+        },
+        {
+          "name": "invalid_json_err",
+          "number": 5,
+          "type": 9
+        },
+        {
+          "name": "thought_signature",
+          "number": 6,
+          "type": 9
+        },
+        {
+          "name": "thinking_signature",
+          "number": 7,
+          "type": 12
+        }
+      ]
+    },
+    {
+      "name": "CortexStepGeneric",
+      "offset": "0x712c971",
+      "bytes": 218,
+      "sha256": "70734854e60b41c7f004f1f48be93aae7fc20893560d48c03d9d1eee0a6c13a7",
+      "fields": [
+        {
+          "name": "args",
+          "number": 1,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.CortexStepGeneric.ArgsEntry"
+        },
+        {
+          "name": "result",
+          "number": 2,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.GenericStepResult"
+        }
+      ]
+    },
+    {
+      "name": "GenericStepResult",
+      "offset": "0x712c602",
+      "bytes": 876,
+      "sha256": "f05c13dc0ef70da5c9c4c5b7f3bd681c442a26d329b359f8b60419fcb26eee39",
+      "fields": [
+        {
+          "name": "result",
+          "number": 1,
+          "type": 9
+        },
+        {
+          "name": "result_struct",
+          "number": 10,
+          "type": 11,
+          "type_name": ".google.protobuf.Struct"
+        },
+        {
+          "name": "result_value",
+          "number": 11,
+          "type": 11,
+          "type_name": ".genai.Value"
+        },
+        {
+          "name": "media",
+          "number": 4,
+          "type": 11,
+          "type_name": ".exa.codeium_common_pb.Media"
+        },
+        {
+          "name": "metadata",
+          "number": 2,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.GenericStepResult.MetadataEntry"
+        }
+      ]
+    },
+    {
+      "name": "CortexStepRunCommand",
+      "offset": "0x7120988",
+      "bytes": 2043,
+      "sha256": "03b090cd0242f91b9ad4595e807294260154e2871309aa3c46331ac1289bc85e",
+      "fields": [
+        {
+          "name": "combined_output",
+          "number": 21,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.RunCommandOutput"
+        },
+        {
+          "name": "combined_output_snapshot",
+          "number": 26,
+          "type": 11,
+          "type_name": ".exa.cortex_pb.RunCommandOutput"
+        },
+        {
+          "name": "stdout",
+          "number": 4,
+          "type": 9
+        },
+        {
+          "name": "stderr",
+          "number": 5,
+          "type": 9
+        }
+      ]
+    },
+    {
+      "name": "RunCommandOutput",
+      "offset": "0x7120883",
+      "bytes": 139,
+      "sha256": "4f4e56033afcd8d06bad2abdf3ce4428a4ce48f37356f751bbf33d62e439e364",
+      "fields": [
+        {
+          "name": "full",
+          "number": 1,
+          "type": 9
+        },
+        {
+          "name": "truncated",
+          "number": 2,
+          "type": 9
+        },
+        {
+          "name": "num_lines_above",
+          "number": 3,
+          "type": 13
+        }
+      ]
+    },
+    {
+      "name": "CortexStepViewFile",
+      "offset": "0x711d386",
+      "bytes": 961,
+      "sha256": "d35626cb4d019e3459677f9e8d43faadaad00dadc9b52dd43eb2dc5dc6d46e22",
+      "fields": [
+        {
+          "name": "content",
+          "number": 4,
+          "type": 9
+        },
+        {
+          "name": "raw_content",
+          "number": 9,
+          "type": 9
+        }
+      ]
+    },
+    {
+      "name": "CortexStepShellExec",
+      "offset": "0x711f521",
+      "bytes": 173,
+      "sha256": "7de97fd4e8d89f0c8e4c1bfa260279ae6ce518aa8b36a279fa40b7f75f5a41e3",
+      "fields": [
+        {
+          "name": "output",
+          "number": 3,
+          "type": 9
+        },
+        {
+          "name": "error_message",
+          "number": 4,
+          "type": 9
+        }
+      ]
+    },
+    {
+      "name": "CortexStepMcpTool",
+      "offset": "0x7127cf4",
+      "bytes": 866,
+      "sha256": "e5918cf69c901703428cf22ac34d9aceb4e74f96036bb8e1d331fb3a746a468f",
+      "fields": [
+        {
+          "name": "tool_call",
+          "number": 2,
+          "type": 11,
+          "type_name": ".exa.codeium_common_pb.ChatToolCall"
+        },
+        {
+          "name": "result_string",
+          "number": 3,
+          "type": 9
+        },
+        {
+          "name": "result_uri",
+          "number": 8,
+          "type": 9
+        }
+      ]
+    },
+    {
+      "name": "CortexStepType",
+      "offset": "0x712f7ec",
+      "bytes": 4803,
+      "sha256": "288683ed73f1e37e14d79edd5b6468fb5b3d378e9c3ef14eb54eed8f9774b080",
+      "value": 15,
+      "value_name": "CORTEX_STEP_TYPE_PLANNER_RESPONSE"
+    },
+    {
+      "name": "CortexStepType",
+      "offset": "0x712f7ec",
+      "bytes": 4803,
+      "sha256": "288683ed73f1e37e14d79edd5b6468fb5b3d378e9c3ef14eb54eed8f9774b080",
+      "value": 132,
+      "value_name": "CORTEX_STEP_TYPE_GENERIC"
+    },
+    {
+      "name": "CortexStepType",
+      "offset": "0x712f7ec",
+      "bytes": 4803,
+      "sha256": "288683ed73f1e37e14d79edd5b6468fb5b3d378e9c3ef14eb54eed8f9774b080",
+      "value": 8,
+      "value_name": "CORTEX_STEP_TYPE_VIEW_FILE"
+    },
+    {
+      "name": "CortexStepType",
+      "offset": "0x712f7ec",
+      "bytes": 4803,
+      "sha256": "288683ed73f1e37e14d79edd5b6468fb5b3d378e9c3ef14eb54eed8f9774b080",
+      "value": 21,
+      "value_name": "CORTEX_STEP_TYPE_RUN_COMMAND"
+    },
+    {
+      "name": "CortexStepType",
+      "offset": "0x712f7ec",
+      "bytes": 4803,
+      "sha256": "288683ed73f1e37e14d79edd5b6468fb5b3d378e9c3ef14eb54eed8f9774b080",
+      "value": 38,
+      "value_name": "CORTEX_STEP_TYPE_MCP_TOOL"
+    },
+    {
+      "name": "CortexStepType",
+      "offset": "0x712f7ec",
+      "bytes": 4803,
+      "sha256": "288683ed73f1e37e14d79edd5b6468fb5b3d378e9c3ef14eb54eed8f9774b080",
+      "value": 112,
+      "value_name": "CORTEX_STEP_TYPE_SHELL_EXEC"
+    },
+    {
+      "name": "CortexStepStatus",
+      "offset": "0x712ee5b",
+      "bytes": 441,
+      "sha256": "b2efd9b8204dc9dfaf2243875e0ebc4dcf217ac82c5aa451c3fe0e6facaf2f9c",
+      "value": 3,
+      "value_name": "CORTEX_STEP_STATUS_DONE"
+    },
+    {
+      "name": "CortexStepStatus",
+      "offset": "0x712ee5b",
+      "bytes": 441,
+      "sha256": "b2efd9b8204dc9dfaf2243875e0ebc4dcf217ac82c5aa451c3fe0e6facaf2f9c",
+      "value": 7,
+      "value_name": "CORTEX_STEP_STATUS_ERROR"
+    }
+  ],
+  "tool_shapes_only": true,
+  "native_import_runtime_verified": false
+}

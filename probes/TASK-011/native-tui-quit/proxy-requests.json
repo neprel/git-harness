@@ -1,0 +1,7 @@
+[
+  {
+    "method": "CONNECT",
+    "destination": "raw.githubusercontent.com:443",
+    "action": "rejected_without_tunnel"
+  }
+]

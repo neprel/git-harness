@@ -1,0 +1,145 @@
+[
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "archive",
+      "-o",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task012-provision-jfua7wv6/works.tar",
+      "f4b4852913fae6166c40bd183ddba3bb93cd4fb2",
+      "works"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--cap-add",
+      "SYS_PTRACE",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "ad4638f3e2822fb88d66463f55a9ede89ab233dd3fc1ad01639c4761310e33af"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task012-provision-jfua7wv6/works.tar",
+      "ad4638f3e2822fb88d66463f55a9ede89ab233dd3fc1ad01639c4761310e33af:/tmp/works.tar"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "ad4638f3e2822fb88d66463f55a9ede89ab233dd3fc1ad01639c4761310e33af",
+      "tar",
+      "-xf",
+      "/tmp/works.tar",
+      "-C",
+      "/workspace"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "ad4638f3e2822fb88d66463f55a9ede89ab233dd3fc1ad01639c4761310e33af",
+      "env",
+      "-i",
+      "HOME=/tmp/task012-provision",
+      "PATH=/usr/local/bin:/usr/bin:/bin",
+      "/usr/local/bin/python",
+      "-c",
+      "import json,sys,struct,platform\nfrom pathlib import Path\nsys.path.insert(0,'/workspace/works')\nfrom tests.support.provisioning import install_client,sha256,NODE_VERSION\npath=Path('/opt/native/manifest.json');manifest=json.loads(path.read_text());node=Path(manifest['node']['directory'])\nassert manifest['node']['version']==NODE_VERSION=='22.19.0'\nassert sha256(node/'bin/node')==manifest['node']['sha256']\nmanifest['clients']['claude']=install_client(node,Path('/opt/native/claude'),'claude',Path('/workspace/works/tests/native/locks'),architecture='aarch64')\nexe=Path(manifest['clients']['claude']['executable'])\nwith exe.open('rb') as stream:header=stream.read(64)\nassert header[:6]==b'\\x7fELF\\x02\\x01' and struct.unpack('<H',header[18:20])[0]==183\nmanifest['clients']['claude']['elf_machine']=183\nmanifest['clients']['claude']['elf_class']=64\nmanifest['clients']['claude']['platform']=sys.platform\nmanifest['clients']['claude']['architecture']=platform.machine()\nassert platform.machine()=='aarch64'\npath.write_text(json.dumps(manifest,indent=2)+'\\n')\nprint(json.dumps(manifest,indent=2))\n"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "network",
+      "disconnect",
+      "bridge",
+      "ad4638f3e2822fb88d66463f55a9ede89ab233dd3fc1ad01639c4761310e33af"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "ad4638f3e2822fb88d66463f55a9ede89ab233dd3fc1ad01639c4761310e33af"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "commit",
+      "ad4638f3e2822fb88d66463f55a9ede89ab233dd3fc1ad01639c4761310e33af"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "ad4638f3e2822fb88d66463f55a9ede89ab233dd3fc1ad01639c4761310e33af"
+    ],
+    "exit": 0,
+    "stderr": ""
+  }
+]

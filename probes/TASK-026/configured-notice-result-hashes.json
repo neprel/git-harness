@@ -1,0 +1,98 @@
+{
+  "admission-final-cache.pb": {
+    "bytes": 343,
+    "sha256": "6d49398a1ca0bf27a08c1b20b3519f92ce191ccfa21b8fd68be46026446c4e4e"
+  },
+  "admission-final-last-conversations.json": {
+    "bytes": 73,
+    "sha256": "84a9e0719ee449e7400cd3b54298b889c69e78037940f11ad1680f08d0c45d01"
+  },
+  "admission-final-native-snapshot.db": {
+    "bytes": 118784,
+    "sha256": "54d4d809fc5e76ffdb52b88a6a27f8f173343c720728039a7e569099e3b54eb3"
+  },
+  "admission-final-native.db": {
+    "bytes": 49152,
+    "sha256": "28a11ae3cbbfccbb5b36eb0265aa99314d21bc9f08214a4d3b4d37c389855b2f"
+  },
+  "admission-final-native.db-wal": {
+    "bytes": 148352,
+    "sha256": "a7e02b10b4f2231e1994dc0f1d2bb2cf26bfd0304e193127054fdeab6771768f"
+  },
+  "admission-final-summary-snapshot.db": {
+    "bytes": 53248,
+    "sha256": "23679b23f55f7a6944406dadb4e9c3960cdb490f33ea100fe570c6a95ded93ba"
+  },
+  "admission-final-summary.db": {
+    "bytes": 53248,
+    "sha256": "879f397bd381dc85cddafe39dfa3cc1319c3587584e9cc0bf1d6f493eda8a859"
+  },
+  "admission-final-summary.db-wal": {
+    "bytes": 53592,
+    "sha256": "528ea7192f347b758171b47282b52063346f19ded30b0bd2fa073876626e8b2e"
+  },
+  "candidate-conversation_summaries.db": {
+    "bytes": 53248,
+    "sha256": "879f397bd381dc85cddafe39dfa3cc1319c3587584e9cc0bf1d6f493eda8a859"
+  },
+  "candidate-jetbox_summaries_proto.pb": {
+    "bytes": 348,
+    "sha256": "2c2ab2c38c0e9209bfc8ce0590961ebb07783c7d50f5e155c0cdcc4fa3199bdd"
+  },
+  "candidate.db": {
+    "bytes": 49152,
+    "sha256": "64d25990df876cb7e8b61c7467a6ba91de824efdf864b51a496d7b3d0773957f"
+  },
+  "candidate.jsonl": {
+    "bytes": 556,
+    "sha256": "bc492ee8c913e33f70848fe3c11196be806f3267f51df1ac086bb1e2c713a9ea"
+  },
+  "capsule.json": {
+    "bytes": 362,
+    "sha256": "dcc8b4fb4a1207bced1329c20d48adbab6bb5a7c05171f2b2ee64280ecea37a2"
+  },
+  "driver.json": {
+    "bytes": 68355,
+    "sha256": "a6e59ce12df532ea572ef1aa2a739c6c469789115cbded070e665324c557bbed"
+  },
+  "driver.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "driver.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "hook-SessionStart-169.json": {
+    "bytes": 447,
+    "sha256": "c7d2b3b45372801c9b9d411b8a4bf27257bf3c5fcbe03a7171585cc65ec346a0"
+  },
+  "hook-Stop-173.json": {
+    "bytes": 515,
+    "sha256": "51f626e60214f8d7ec720718956b82c4ecac03a4672702348d756a2c579c0e3e"
+  },
+  "initialization.json": {
+    "bytes": 5283,
+    "sha256": "96c7ae1e2d82176b53dadfc8206dc8191675f43abe0f8970b88cdd0905ecb76f"
+  },
+  "initialized-summary-snapshot.db": {
+    "bytes": 53248,
+    "sha256": "baa9b23f3e12898984aed8a9f4df02f4a7a9583d7302a6fb018477a4afd61ad2"
+  },
+  "initialized-summary.db": {
+    "bytes": 4096,
+    "sha256": "89a2318c76452be80e1d743f163f3dd96623b2b05604aa06985c6b5501238362"
+  },
+  "initialized-summary.db-wal": {
+    "bytes": 103032,
+    "sha256": "c83e34db003186cfa01fb361503f77e005e423bdf0953fb28b8c2875b49880c1"
+  },
+  "network.trace": {
+    "bytes": 169977,
+    "sha256": "5fb4ee47eaa1970d6bb74ff844e9d8d234a22915dd2c4e9340b6eff00fbc5724"
+  },
+  "terms.json": {
+    "bytes": 58728,
+    "sha256": "e56d2e6781f05f9d73fd2538f94a9447d1f6c54a288ee64f65c343c4b6a67631"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "result": "passed",
+  "native_invocations": 0,
+  "Docker_invocations": 0,
+  "all_existing_helpers_AST_identical": true,
+  "exact_observation_cases": [
+    {
+      "case": "success",
+      "outcome": "same_real_product_result",
+      "recorded_children": 1
+    },
+    {
+      "case": "no_child",
+      "outcome": "refused",
+      "recorded_children": 0
+    },
+    {
+      "case": "two_children",
+      "outcome": "refused",
+      "recorded_children": 2
+    },
+    {
+      "case": "alive",
+      "outcome": "refused",
+      "recorded_children": 1
+    },
+    {
+      "case": "nonzero_exit",
+      "outcome": "refused",
+      "recorded_children": 1
+    },
+    {
+      "case": "unknown_identity",
+      "outcome": "refused",
+      "recorded_children": 1
+    },
+    {
+      "case": "extra_HTTP",
+      "outcome": "refused",
+      "recorded_children": 1
+    },
+    {
+      "case": "original_error",
+      "outcome": "original_error_preserved",
+      "recorded_children": 1
+    }
+  ]
+}

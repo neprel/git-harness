@@ -1,0 +1,11 @@
+{
+  "acceptance": false,
+  "exit": 1,
+  "kind": "actual_native_permission_no_terminal_input",
+  "controller_exit": 1,
+  "controller_stderr": [],
+  "trace_bytes": 3142331,
+  "trace_complete": true,
+  "audit_status": "passed",
+  "permission_verified": false
+}

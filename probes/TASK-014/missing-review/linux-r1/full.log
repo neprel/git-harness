@@ -1,0 +1,98 @@
+........................................................................ [ 63%]
+.........................................                                [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.12-final-0 _______________
+
+Name                                                  Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------------------------------
+src/git_harness/__init__.py                               1      0      0      0   100%
+src/git_harness/__main__.py                               2      2      0      0     0%   3-5
+src/git_harness/activation.py                           549    378    224     15    25%   114, 120, 129, 133-137, 145-147, 151-152, 156-166, 170-192, 196-203, 207-221, 225-239, 244-259, 277, 281, 289, 291, 300, 307-309, 313-318, 329, 335-363, 367-369, 380-385, 403, 406, 408, 410-412, 423-466, 472, 477, 482-532, 543-557, 561-572, 576, 588-638, 644-657, 661-670, 674-691, 695-728, 740-815, 819-920, 925-935
+src/git_harness/cli.py                                   54     54     12      0     0%   3-103
+src/git_harness/commands/__init__.py                     12     12      0      0     0%   3-15
+src/git_harness/commands/base.py                          6      6      0      0     0%   3-10
+src/git_harness/commands/check.py                        26     26     12      0     0%   3-44
+src/git_harness/commands/config.py                      133    133     70      0     0%   3-261
+src/git_harness/commands/init.py                         61     61     24      0     0%   3-126
+src/git_harness/commands/message.py                      27     27      6      0     0%   3-53
+src/git_harness/commands/prime.py                        11     11      0      0     0%   3-43
+src/git_harness/commands/run.py                          31     31      4      0     0%   3-67
+src/git_harness/commands/stop.py                         64     64     26      0     0%   3-137
+src/git_harness/commands/sync.py                         49     49     14      0     0%   3-117
+src/git_harness/commands/timer.py                        43     43      8      0     0%   3-95
+src/git_harness/commands/watcher.py                     406    406    148      0     0%   3-608
+src/git_harness/configuration.py                        162     84     62     11    44%   21-27, 33-37, 41, 45, 51, 54, 62, 65, 67-68, 83-91, 99, 115, 118, 131-134, 146-157, 162-174, 179-215, 221, 223, 226
+src/git_harness/defaults.py                              47      2      0      0    96%   60-61
+src/git_harness/delivery.py                              84     30     30     12    58%   33, 44-53, 77, 79, 81, 84, 93, 101, 107-109, 117-118, 120, 122, 124, 127-128, 132, 135-138
+src/git_harness/errors.py                                16      1      0      0    94%   25
+src/git_harness/harnesses/__init__.py                     8      1      0      0    88%   18
+src/git_harness/harnesses/base.py                       142      2      8      2    97%   215, 221
+src/git_harness/harnesses/claude/__init__.py              0      0      0      0   100%
+src/git_harness/harnesses/claude/adapter.py              31     15      0      0    52%   49-51, 54-56, 59-61, 64-66, 71-73, 76-78, 81-83, 86
+src/git_harness/harnesses/claude/composer.py             23     23     10      0     0%   7-63
+src/git_harness/harnesses/claude/configuration.py        43     43     16      0     0%   3-84
+src/git_harness/harnesses/claude/history.py             402    362    208      0     7%   46-51, 55, 59-62, 66, 70, 74-79, 83-85, 89-97, 101-110, 114-122, 142-384, 388-422, 440-646
+src/git_harness/harnesses/claude/hooks.py                20     20      4      0     0%   8-37
+src/git_harness/harnesses/claude/import_activity.py      98     98     36      0     0%   3-144
+src/git_harness/harnesses/claude/launch.py               76     55     20      0    22%   27-30, 34-35, 39-69, 73-85, 94-121
+src/git_harness/harnesses/claude/managed.py             148    148     50      0     0%   3-328
+src/git_harness/harnesses/claude/metadata.py            103     72     26      0    24%   34, 38-39, 54-72, 76-81, 85-116, 126-189
+src/git_harness/harnesses/claude/observation.py          75     75     20      0     0%   3-126
+src/git_harness/harnesses/claude/read_context.py         26     18     10      0    22%   12-17, 21-23, 39-58
+src/git_harness/harnesses/claude/storage.py             226    195     90      0    10%   30-41, 45-50, 54-56, 60-61, 65-71, 75-87, 92-118, 123-134, 138, 142-195, 199-206, 210-266, 272-366
+src/git_harness/harnesses/claude/supervisor.py          128     94     26      0    22%   46-58, 63, 81-110, 121-211
+src/git_harness/harnesses/codex/__init__.py               0      0      0      0   100%
+src/git_harness/harnesses/codex/adapter.py               52     32     16      0    29%   37, 49-61, 64-68, 71-75, 78-82, 87-91, 94-98, 101-105, 108
+src/git_harness/harnesses/codex/api.py                  259    259    102      0     0%   10-410
+src/git_harness/harnesses/codex/configuration.py         45     45     16      0     0%   3-79
+src/git_harness/harnesses/codex/handoff.py               66     66     30      0     0%   7-146
+src/git_harness/harnesses/codex/history.py              254    228    124      0     7%   42-47, 51, 55, 59, 63-65, 69-77, 81-86, 90-99, 111-317, 340-446
+src/git_harness/harnesses/codex/import_config.py         56     56     12      0     0%   7-98
+src/git_harness/harnesses/codex/launch.py               213    213     50      0     0%   7-344
+src/git_harness/harnesses/codex/owned.py                 98     98     38      0     0%   7-173
+src/git_harness/harnesses/codex/probe.py                 94     94     28      0     0%   8-201
+src/git_harness/harnesses/codex/read_context.py          26     26     10      0     0%   3-54
+src/git_harness/harnesses/codex/registration.py         127    127     46      0     0%   7-271
+src/git_harness/harnesses/codex/runtime.py              161    161     60      0     0%   3-248
+src/git_harness/harnesses/codex/storage.py              227    227     84      0     0%   9-392
+src/git_harness/harnesses/codex/terminal.py             115    115     56      0     0%   9-190
+src/git_harness/harnesses/opencode/__init__.py            0      0      0      0   100%
+src/git_harness/harnesses/opencode/adapter.py            44     26      6      0    36%   50, 53-55, 58-62, 65-67, 72-76, 79-83, 86-88, 91-93, 96-98, 101-103, 106
+src/git_harness/harnesses/opencode/api.py               199    199     54      0     0%   8-352
+src/git_harness/harnesses/opencode/cold.py              104    104     34      0     0%   26-189
+src/git_harness/harnesses/opencode/configuration.py      26     26     10      0     0%   3-67
+src/git_harness/harnesses/opencode/history.py           345    309    174      0     7%   57-62, 66, 70-73, 77, 83-87, 91-93, 97-106, 110-125, 129, 138-141, 145-150, 154-163, 167-183, 187-198, 217-467, 486-646
+src/git_harness/harnesses/opencode/launch.py             47     41     22      0     9%   13-22, 26-72
+src/git_harness/harnesses/opencode/origin.py            138    138     60      0     0%   3-220
+src/git_harness/harnesses/opencode/profile.py            35     35     16      0     0%   3-63
+src/git_harness/harnesses/opencode/read.py               74     74     28      0     0%   3-145
+src/git_harness/harnesses/opencode/read_context.py       60     60     22      0     0%   3-88
+src/git_harness/harnesses/opencode/registration.py      154    154     44      0     0%   8-273
+src/git_harness/harnesses/opencode/send.py               30     30      6      0     0%   8-66
+src/git_harness/harnesses/opencode/witness.py           184    184     78      0     0%   9-361
+src/git_harness/harnesses/opencode/write.py              42     42      6      0     0%   3-69
+src/git_harness/harnesses/pi/__init__.py                  0      0      0      0   100%
+src/git_harness/harnesses/pi/activity.py                 94     10     40      5    87%   51, 64, 68, 101-102, 104-112
+src/git_harness/harnesses/pi/adapter.py                  28      1      0      0    96%   67
+src/git_harness/harnesses/pi/configuration.py            22      1      4      2    88%   16, 47->49
+src/git_harness/harnesses/pi/history.py                 391     77    194     55    76%   59, 67, 81, 87, 107, 111, 114-115, 120, 127-128, 133, 136-137, 148, 152, 159, 163, 169, 174-176, 177->179, 208, 209->211, 213, 229, 232, 239, 242, 245, 279, 286, 287->294, 293, 305, 310, 313, 315, 318, 322, 337, 343, 345, 348, 356, 370-371, 384-401, 405-406, 419, 425-427, 440, 459, 502, 509-510, 547, 550, 562, 567-569, 586->589, 588, 650-652, 696-701, 708
+src/git_harness/harnesses/pi/launch.py                   72      9     28     12    79%   22->20, 25, 27, 48->52, 54, 58, 73, 74->90, 77, 99, 104, 110
+src/git_harness/harnesses/pi/managed.py                 153     16     50     12    86%   42, 75, 81, 116, 147, 152, 196, 224-227, 239->241, 255-256, 286, 292, 301, 306-316
+src/git_harness/harnesses/pi/native.py                   94      5     38      5    92%   43, 51, 59, 135, 142
+src/git_harness/harnesses/pi/protocol.py                 78     54     30      2    24%   26, 46, 51-71, 80-149
+src/git_harness/harnesses/pi/read_context.py             72      6     36      5    90%   17, 32, 34, 45, 57, 128
+src/git_harness/harnesses/pi/registration.py            160     31     62     14    78%   26, 38, 63, 65, 69, 86, 88, 119, 151, 154, 156, 161, 230, 243, 250-269
+src/git_harness/harnesses/pi/storage.py                 110      8     30      5    89%   31, 36-38, 66, 105, 130, 186
+src/git_harness/history.py                             1445    327    602    180    72%   147, 150-151, 167, 175, 188, 197-198, 205, 211, 218, 221-222, 229, 233-235, 241, 248, 261-262, 271-273, 278, 283, 291, 299-302, 309-310, 318, 328-329, 338, 346->348, 437, 471-472, 478, 485, 513, 517, 521, 528, 555, 558-559, 562, 573, 575-576, 613, 623, 626, 632, 634, 666, 675, 683, 701, 707, 710, 715, 717, 719, 755, 759, 765, 777, 787, 806, 811, 813, 821, 829, 832, 835, 838, 844, 846, 851, 856, 858, 865, 876, 883, 888, 890, 905, 909, 912, 916, 918-921, 931, 944-951, 955, 960-967, 977, 984->986, 990, 1001-1006, 1009-1010, 1014, 1017, 1021, 1057-1063, 1066-1098, 1104, 1106-1119, 1121, 1124, 1126-1128, 1140, 1144, 1160, 1164, 1166-1171, 1177, 1181->1187, 1184, 1193, 1195, 1209-1232, 1251, 1255->1257, 1262, 1265, 1269, 1271-1275, 1292, 1302, 1307-1311, 1319, 1322, 1325, 1337-1338, 1342, 1355, 1390, 1392, 1397, 1402, 1408, 1414, 1425, 1441, 1447, 1454-1456, 1458, 1462-1464, 1519, 1552, 1562, 1588, 1594-1602, 1610, 1617, 1619, 1644-1649, 1686, 1717, 1720, 1724-1743, 1774-1775, 1783, 1786, 1790->exit, 1793, 1801, 1805, 1821, 1843-1844, 1857, 1888, 1919-1924, 1927, 1931, 1940, 1948, 1958, 1964, 1978, 1984, 1986, 1990, 1992-1993, 2030-2031, 2046-2047, 2054, 2062, 2070, 2074, 2079, 2089, 2098-2103, 2107->2112, 2110, 2144, 2169, 2178, 2205, 2222-2223, 2225-2226, 2240-2241, 2247-2248, 2252, 2260, 2266-2267, 2270, 2279, 2315->2317, 2329, 2334-2338, 2377, 2383
+src/git_harness/invocation.py                            28      7      4      1    69%   52, 68-82
+src/git_harness/launch.py                               266    187    114     20    27%   62, 64, 67-68, 70, 72, 92, 94, 106, 109, 112, 115, 117->132, 122, 127, 133, 139-143, 145-147, 149-166, 168, 172, 174, 188-284, 288-289, 293, 298-331, 339-351, 355-365, 370-379, 392-510
+src/git_harness/options.py                               18     18      2      0     0%   3-53
+src/git_harness/processes.py                            505    382    198      7    18%   68-73, 78-87, 91-104, 110, 114, 120-132, 136-138, 142-149, 163-164, 186, 195-201, 218-219, 223-224, 227, 241-242, 245, 252-279, 289-335, 339-403, 407-408, 412, 425-433, 437, 455-624, 628-642, 662-665, 673-678, 687-777, 793-862, 867-868, 871-873, 876-877, 897-929
+src/git_harness/session.py                              605    221    272     62    58%   78, 94-98, 109, 111, 116, 119, 126, 137, 141, 143-144, 152-153, 161, 163, 169, 174-176, 197, 200, 206, 253-268, 295, 306, 309, 319, 330, 334, 340, 342-343, 368-372, 390-397, 401, 403, 405-406, 424-425, 439, 445-459, 476, 478, 489, 491-492, 531-534, 540-545, 556->553, 558, 562-571, 578-616, 624-634, 641-652, 661-683, 715, 723, 741-743, 749-757, 777, 780-789, 797, 815, 839-841, 851-857, 868-869, 879, 883, 893, 907, 915, 918-920, 942-1010, 1052, 1054, 1068->1074, 1076->1078, 1081-1093, 1095, 1100, 1103, 1118-1119
+src/git_harness/timers.py                               179    179     46      0     0%   3-255
+src/git_harness/tmux.py                                 127    103     40      0    14%   43-65, 77-88, 92-103, 109-116, 120-164, 167-189, 198-261
+src/git_harness/validation.py                            62     31     20      5    44%   17, 23, 30, 35, 44-48, 54, 60-65, 69-75, 79-83, 87-100
+src/git_harness/worker_gc.py                            193    193     94      0     0%   3-266
+-------------------------------------------------------------------------------------------------
+TOTAL                                                 11310   7676   4300    432    29%
+113 passed in 4.54s

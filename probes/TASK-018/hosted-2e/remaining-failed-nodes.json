@@ -1,0 +1,15 @@
+{
+  "codex": [
+    "tests/native/test_codex.py::test_owned_core_composition"
+  ],
+  "claude": [
+    "tests/native/test_claude.py::test_owned_core_ordinary",
+    "tests/native/test_claude.py::test_channels_existing_tui"
+  ],
+  "pi": [
+    "tests/native/test_pi.py::test_owned_core_composition"
+  ],
+  "antigravity": [
+    "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers"
+  ]
+}

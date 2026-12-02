@@ -1,0 +1,35 @@
+{
+  "revision": "a7ba0dc14ce1995cfa84065094038eda1d6a1e7f",
+  "runtime_files_matched_wheel_and_sdist": 66,
+  "wheel_sha256": "5c2d5d4e15f0befec0b60cd968a7d07c4457b4ef6850d0b8f2f7cfa53bed5f78",
+  "sdist_sha256": "0892fad0834b4e2160c1ceb8c657e570a4da42524e85bc150deaf11ce5ff7054",
+  "installed_wheel_test": {
+    "modules": {
+      "git_harness.harnesses.codex.configuration": {
+        "path": "/Users/neprel/.cache/uv/archive-v0/cUmMQ2f-WSKQNEw0/lib/python3.13/site-packages/git_harness/harnesses/codex/configuration.py",
+        "sha256": "029b42b235b8e45203147f90a16f252c2130c956557626d5aa85ce36a4df5bd4"
+      },
+      "git_harness.harnesses.codex.registration": {
+        "path": "/Users/neprel/.cache/uv/archive-v0/cUmMQ2f-WSKQNEw0/lib/python3.13/site-packages/git_harness/harnesses/codex/registration.py",
+        "sha256": "0ecfa976764fd51c907cbe3122c172385f6f3b80a6a91298b75800ccfbf53a3d"
+      }
+    },
+    "cold_End_guard_exit": 5,
+    "selective_config_preserved": true,
+    "native_invocations": 0
+  },
+  "argv": [
+    "uv",
+    "run",
+    "--isolated",
+    "--offline",
+    "--no-project",
+    "--with",
+    "/Users/neprel/W/Dev/N/git-harness/works/dist/git_harness-0.1.0-py3-none-any.whl",
+    "python",
+    "-I",
+    "-c",
+    "\nimport hashlib,json,subprocess,tempfile\nfrom pathlib import Path\nfrom git_harness.harnesses.base import ConfigureRequest\nfrom git_harness.harnesses.codex import configuration,registration\nfrom git_harness.invocation import installed_invocation\nwith tempfile.TemporaryDirectory(prefix=\"task011-wheel-hook-\") as value:\n    work=Path(value)\n    path=work/\".codex/hooks.json\"\n    path.parent.mkdir()\n    path.write_text(json.dumps({\"user_setting\":42,\"hooks\":{\"SessionStart\":[{\"hooks\":[{\"type\":\"command\",\"command\":\"keep-user-command\"}]}]}}))\n    request=ConfigureRequest(work,work,{},installed_invocation())\n    configuration.hook_edit(request).apply()\n    data=json.loads(path.read_text())\n    assert data[\"user_setting\"]==42\n    assert data[\"hooks\"][\"SessionStart\"][0][\"hooks\"][0][\"command\"]==\"keep-user-command\"\n    assert configuration.hook_edit(request).action==\"unchanged\"\n    command=data[\"hooks\"][\"SessionEnd\"][0][\"hooks\"][0][\"command\"]\n    result=subprocess.run([\"/bin/sh\",\"-c\",command],input=b'{\"hook_event_name\":\"SessionEnd\"}',capture_output=True,cwd=work,env={\"HOME\":str(work),\"PATH\":\"/usr/bin:/bin\"},timeout=15)\n    assert result.returncode==5 and result.stdout==b\"\",result\n    assert b\"history sync refused\" in result.stderr and b\"trigger stop refused\" in result.stderr\n    assert not (work/\".harness\").exists()\n    modules={m.__name__:{\"path\":m.__file__,\"sha256\":hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest()} for m in (configuration,registration)}\nprint(json.dumps({\"modules\":modules,\"cold_End_guard_exit\":result.returncode,\"selective_config_preserved\":True,\"native_invocations\":0}))\n"
+  ],
+  "result": "passed"
+}

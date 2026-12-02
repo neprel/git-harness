@@ -1,0 +1,98 @@
+{
+  "bugs": {
+    "url": "https://github.com/earendil-works/pi/issues"
+  },
+  "dist": {
+    "shasum": "995b19941c221203709e8c9090de8a77c300147b",
+    "tarball": "https://registry.npmjs.org/@earendil-works/pi-tui/-/pi-tui-0.80.6.tgz",
+    "fileCount": 118,
+    "integrity": "sha512-bSuzS4EVSqEPj/Qr/p9eqCESfKsGuDNbl77EGci8Iaqqt/C/XCBZL1MjXaxSWW1NsT5afjp/Cb0NTPzOLv/aPA==",
+    "signatures": [
+      {
+        "sig": "MEQCIE/8YZwxXkPJmAM4dWm63bT0s4jJEH/soYrRlAgruqRfAiA7sxOxhQyUqirdfEtiHfuVvYVssXBBCiq7wU3pOhZ1cQ==",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      }
+    ],
+    "attestations": {
+      "url": "https://registry.npmjs.org/-/npm/v1/attestations/@earendil-works%2fpi-tui@0.80.6",
+      "provenance": {
+        "predicateType": "https://slsa.dev/provenance/v1"
+      }
+    },
+    "unpackedSize": 1791569
+  },
+  "main": "dist/index.js",
+  "name": "@earendil-works/pi-tui",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "author": {
+    "name": "Mario Zechner"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "gitHead": "2b3fda9921b5590f285165287bd442a25817f17b",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test --test-reporter=dot --test-reporter-destination=stdout test/*.test.ts",
+    "build": "tsgo -p tsconfig.build.json",
+    "clean": "shx rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "_npmUser": {
+    "name": "GitHub Actions",
+    "email": "npm-oidc-no-reply@github.com",
+    "trustedPublisher": {
+      "id": "github",
+      "oidcConfigId": "oidc:82d0e3b7-9a54-4a61-9a80-9444873f243a"
+    }
+  },
+  "homepage": "https://github.com/earendil-works/pi#readme",
+  "keywords": [
+    "tui",
+    "terminal",
+    "ui",
+    "text-editor",
+    "differential-rendering",
+    "typescript",
+    "cli"
+  ],
+  "repository": {
+    "url": "git+https://github.com/earendil-works/pi.git",
+    "type": "git",
+    "directory": "packages/tui"
+  },
+  "_npmVersion": "11.16.0",
+  "description": "Terminal User Interface library with differential rendering for efficient text-based applications",
+  "directories": {},
+  "maintainers": [
+    {
+      "name": "mitsuhiko",
+      "email": "armin.ronacher@active-4.com"
+    },
+    {
+      "name": "badlogic",
+      "email": "mario@badlogicgames.com"
+    },
+    {
+      "name": "rwachtler",
+      "email": "r.wachtler@outlook.com"
+    }
+  ],
+  "_nodeVersion": "22.23.1",
+  "dependencies": {
+    "marked": "18.0.5",
+    "get-east-asian-width": "1.6.0"
+  },
+  "_hasShrinkwrap": false,
+  "devDependencies": {
+    "chalk": "5.6.2",
+    "@xterm/headless": "5.5.0"
+  },
+  "_npmOperationalInternal": {
+    "tmp": "tmp/pi-tui_0.80.6_1783639313112_0.1369405591695596",
+    "host": "s3://npm-registry-packages-npm-production"
+  },
+  "_id": "@earendil-works/pi-tui@0.80.6",
+  "version": "0.80.6"
+}

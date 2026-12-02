@@ -1,0 +1,16 @@
+{
+  "event": "SessionStart",
+  "pid": 123,
+  "ppid": 74,
+  "at_ns": 1796086080358189682,
+  "native_env_present": {
+    "ANTIGRAVITY_LS_ADDRESS": false,
+    "ANTIGRAVITY_CSRF_TOKEN": true,
+    "ANTIGRAVITY_CONVERSATION_ID": true,
+    "ANTIGRAVITY_SOURCE_METADATA": false,
+    "ANTIGRAVITY_AGENTAPI_EXE": false,
+    "ANTIGRAVITY_SERVER_CSRF_TOKEN": false
+  },
+  "origin_verified": true,
+  "conversation_id": "001fa6ac-62d9-44e4-8ea9-bac87568f0df"
+}

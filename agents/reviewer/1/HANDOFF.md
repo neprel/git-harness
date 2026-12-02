@@ -1,0 +1,1764 @@
+# Current reviewer handoff
+
+Identity: reviewer/1, thread01a220e2-cf30-7a21-bd3d-cc2b16bdf087.
+Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
+Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
+Native discovery verified launch directories. No new thread or agent.
+
+CURRENT TASK016 exact97ffdfa2 CYCLEPREREQSOURCE/CONTROLSPASS. NormalClaude same
+guardedconfigure_owned_hooks/freshMCPabsence; other4publicconfigureASTequivalent.
+ExistingClaudeMCPdiagnostic fullrealconfigure BEFOREFirstView; allmenu/selector/
+assertions preserved. WholecontrollerASTsameafter4diagprepstatements; allCore/
+context/history/owner/input/55-390/provider/cleanup/11nodes/Channels unchanged.
+Independent155checks1.74s/Ruff3; no newtestfunctions/flags/runtime111/packagechange/
+Native/model/client/image/fullsuite/build. probes/TASK016/review-cycle-prerequisite.md
++contract/scope/logs. Old857FAIL/causeUNKNOWN preserved. FinalreviewrecordTHENALL
+commit/push/branch/manualFREEZE; managerownsnextfinalheadpush/CI/merge--merge/switch/
+branchcleanup/mainCI->ONEmanualMAINartifact. Whole016OPEN/newtestedartifact+final
+ownerhandoffproofrequired. README d907/f541+unitfad sourcealreadyaccepted.
+
+CURRENT TASK016 exactfad6c283 CodexPOSITIVEBUDGETSOURCE/CONTROLSPASS: ONLYoneunit
+fixturewrite/read1s->existingpublicdurationDEFAULTS15. WholemoduleASTrestoredby
+2args+3localsetupstatements;8otherfunctions/shortdeadlines/Popenfail/capturedHOME/
+wrongHOME/readback/guardedplan unchanged. Independent100checks1.87s/fileRuffPASS;
+archive857+onehashoverlay provenexactfadproduct/workflowtree. Liveartifact15580471192
+ZIP33300531/head857/run46831347631+savedbytes/privateexpirymsg verified; IOcause
+UNKNOWN/oldCI1unitFAIL preserved. DeveloperreportsnativecycleFAIL separately, not
+assessedbynarrowscope. probes/TASK016/review-codex-positive-budget.md+facts/logs.
+ThispermittedreviewcommitFINALthenRESTOREALLcommit/push/branch/manualfreeze.
+Managerownsnextpush/CI/merge/switch/branchcleanup/mainCI->ONEmanualmainartifact;
+whole016OPEN. No reviewerruntime/READMEedit/Native/model/build/dispatch/tag/upload.
+
+CURRENT TASK016 exactf5411324 rootREADMEWORKFLOWSOURCEPASS: only10rootREADME
+lines/3relativelinks spec/tasks/probes resolved; approvedspec+roles+independentreview
++tasklifecycle+substantialownerapproval+archive/evidence coherentwithprojectrules.
+Allworks/workflows EXACTd907; review-short-readme.md+JSON/taskupdated. Thisrecord
+isfinalpermittedcommit; RESTOREFREEZE allcommits/push/branch/manual. Managercontrols
+finalpush/merge--merge/switchmain/safeoldbranchcleanup/mainCI->ONEmanualMAINartifact.
+Oldbcba9/11FAIL preserved/notrelabeled; whole016OPEN/finalmainartifactpending.
+No reviewerproductedit/client/model/Native/build/dispatch/upload/accountaction.
+
+CURRENT TASK016 exactd907741b SHORTREADME SOURCEPASS: ownerauthorizedONLYroot
+README+worksREADME (77/74lines/commontextsame),4CLIexamples parsewithout execution/
+8repotargets existintendedmergetree. Scoped5pins/LinuxARM/portablematrix/uncertainty/
+Agyhistoryloss retained. Runtime111/tests/scripts/workflows/deps/version unchanged.
+probes/TASK-016/review-short-readme.md+facts; taskrecord included cleanappend.
+FINALREVIEWERCOMMITBEFOREFREEZE: no furthercommit/push/branch/manual untilmanager
+cleanup/merge/switchmain. Managerowner-authorized merge--merge/no rewrite+safeold
+branchcleanup; thenmainCIgreen->ONEmanualMAINartifact. Oldac9/bcba archives historical
+READMEchanged; finalmainartifact/defaults/resources/licenses/name/ownerhandoffproof
+pending/whole016OPEN. No reviewerNative/build/push/dispatch/productedit/upload.
+
+CURRENT TASK016 exactf5f8aea5 DOCSOURCEPASS/R1CLOSED: direct4npmfoundation vsall
+addsAgyacceptancecorrect. FiveproductMarkdownpathsONLY changedac9;111runtimefiles
+byteequal/tests/scripts/workflow/lock/versionunchanged. Independentisolatedexact
+requirementmapPASS. probes/TASK-016/review-documentation.md+correctedJSON+maplog.
+No sourceblocker toplannednewarchives/normalCIthenbuildonly; ac9artifact historical
+notrelabeled. Whole016finalproofpending; no extraNative/image/fullsuite/sourcegate.
+TaskreviewappendUNSTAGED/excludedowncommit developerpreserve/include. No reviewer
+build/Native/client/model/push/dispatch/tag/upload/productedit/ownerapprovalask.
+
+CURRENT TASK016 exact01f340bd DOCSOURCE R1 returned originaldeveloper beforebuild:
+testing.md ChooseAgy incorrectlycovers foundation/directprovision; CLIENTSfour
+npm only, AgyaddedONLY--clientall andadapter/acceptance. CorrectPROSEONLY; other
+5Markdown edits alignacceptedclaims/runtime111+tests/scripts/workflows/lock/version
+unchangedac9. probes/TASK-016/review-documentation.md+scopeJSON, taskappendUNSTAGED
+for developertopreserve/include. No Native/client/build/push/dispatch/productedit;
+re-reviewcorrectedsource before newbuild. Whole016OPEN/018accepted e2527084.
+
+CURRENT TASK018 WHOLEACCEPTED exacttestedac9ce28e4f47d213fde672e05d537b47077e2880;
+now tasks/done/developer/TASK-018.md, all6ACverified/TASK017done. hosted-ac9c/
+review-final-acceptance.md mapsallcriteria; live21ZIPdigests+heads+bytesverified
+CI46823880731/PR46823880734/ONEmanual46825344541 SUCCESS;18portable3472each/min85.0785
+noerrorfail-skip,22actualNativepasses=11eachCI/manual+ONEcycleeach,12foundation+3lint.
+ManualbuildSUCCESS/publishSKIP. Artifact15577708656ZIPcb76e506/expiry2026-12-16
+06:39:07Z, exactwheel237d698b/sdiste88fb32e; independent111runtime+128sdistbyte/source
+license/resources/entrypoint and29cleanchecks+29releasecontrolsPASS. No substitute
+build/model-Native/push/dispatch/retry/tag/upload/productedit/accountaction. Preserve
+alloldFAILs/ef08exitform+6edcauseUNKNOWN/AgyNative7+3displayedabsent qualifications.
+TASK016dependencyNOWSATISFIED; managerassigns/reusesSAMEartifact; no furtherreview
+queue currently. Ownerinitialupload/TPsetup remainseparate/no newownerapprovalflow.
+
+CURRENT TASK018 ac9ce28e CI46823880731+PR46823880734 qualifiedSUCCESS independently
+verified13ZIPdigests/livehead/6nativeJSON+12portablebytes. Native11PASS includingONE
+cycle/12portable3472PASS true85.0785..85.2282/8foundation/2lint;PRnativebuildpublish
+SKIPcorrect. PRmerge250e660a fulltree28212f89=rawac9 API/local; works/workflows SAME
+reviewedb961. hosted-ac9c/review-pre-manual.md+evidence+reproducer. ONEmanual46825344541
+exactrawac9 IN_PROGRESS atobservation/UNASSESSED; no distributions/whole018acceptance
+untilfinalmanual/artifactproof. No reviewerNative/push/dispatch/retry/productedit.
+Taskreviewappend below included onlyif cleanbeforeappend; preserveowner/peerfiles.
+
+CURRENT TASK018 b961611b workertrace SOURCE/CONTROLSPASS: positiveexactsamePID
+zeroentry<terminal0, optionalresume; strictsignal/worker/hook/wait/parent unchanged,
+parent/hook3helpers ASTsame. e9 resumerestriction returned+corrected. Channels-q
+observability proven offlinePython/client0;4scalars629B<2048/capsuleotherwiseASTsame.
+179independentchecks13.34s/Ruff299/map/workflowlint; executor3472PASS119.86s/18deselected
+52warnings/4551-5348truebranches85.097 recomputed. hosted-ef08/review-worker-exit.md
+and evidence; liveartifact15575592398 digest01f2464c+all6JSON and12portableZIPsverified.
+ef08CI46821072308FAIL10/11,PR46821072363SUCCESS/12portable3458PASS+8foundation.
+Workeractualexitform/status UNKNOWN; preservealloldFAILs. Manager nextscope/noextra
+localNative-image prerequisite/no reviewerpush-dispatch-retry-Native-productedit.
+Whole018hosted/manualtesteddistributionOPEN/016waits. Taskreviewappend intentionally
+UNSTAGED (peer task alreadydirty); developer must preserve/include nextowncommit.
+
+CURRENT TASK018 5a0fee0a currentrenderer SOURCE/CONTROLSPASS. CurrentexactFIXED
+ONEexistingrenderercapture replacesrawhistory predicate SAME25s; raw/anyflags
+ONLYdiagnostic.14othermethods+runrest/ViewRenderer/inputguards/owner-idle-history-
+End-timer-exittrace ASTunchanged.152independentcontrols9.69s/Ruff299/map/workflow;
+realcat-onlyRenderer CRcursorcounterexample+stalerawnegative/cleanup Native0,
+NOTmanualcauseproof. Executor3458rawJUnit/4551-5348branches85.097recomputed;
+packageinputs9f620/prior29distapply. hosted-6ed4 review-rendered-reply/task+9evidence
+artifactsrecord. Manual6edFAIL10/11 live15575181632+6manualportableZIPdigests verified;
+all18portablepass/12foundationpass/buildpublishSKIP; rendered-stream-persistedcause
+UNKNOWN. Managernextfinite/hostedscope choice/no newlocalNative-image requirement/
+replay/push/dispatch/manualfromreview. Whole018+finalCI/testedmanualartifactOPEN/
+016waits/reviewerNative0/preserveoldresults+ownerpeerfiles.
+
+CURRENT TASK018 exact6ed CI46817825660+PR46817825671 qualifiedSUCCESS independently
+verified13downloadZIP/liveSHA/12portable3454allpass truebranches85.0785..85.2281/
+native11PASS6JSON/8foundationPASS. PRnative-build-publish correctlySKIP. PRcheckout
+6ee fulltree78367675=raw6ed viaAPI/localtree; works/workflows=accepted30c/package
+inputs9f620. hosted-6ed4 review-pre-manual/task+review-pre-manual-evidence.jsonsaved.
+ONEmanual46819046190 exactraw6ed AFTERCIgreen inprogressatobservation/UNASSESSED;
+no testeddistributions/publicationclaim/whole018acceptanceuntilmanual+artifact
+verification. No replay/push/dispatch/cancel/newmanual/tag/accountaction; reviewer
+Native0/016waits/preservealloldFAILs+ownerpeerfiles.
+
+CURRENT TASK018 R1CLOSED exact30c294b4 SOURCE/CONTROLSPASS. SAMErequestednormal
+15timeout usedforEOFobservation/no extra500msSLA; onebodyEOF/UNCERTAIN/no retry/
+Agyphase logic unchanged.4independenttargetedcontrols6.58s/Ruff299; prior116/map/
+workflow proofapplies/allother54functions-shortdeadlines-runtimeNative-package
+unchanged/prior29distapply. hosted-d6bf review-phase-fixtures/task+2R1logsrecord.
+UpdatedexecutorfullPENDING/no newfullclaim/no secondsourceackgate when complete.
+No sourceblocker managerONEcanonicalpush/genuineCIafterordinarychecks; required
+currentgreen beforemanualbuild. No localNative/image/newselector/unchangedretry/
+reviewerpush-dispatch; whole018+finalgatesOPEN/016waits/oldcausesUNKNOWN/historykept.
+
+CURRENT TASK018 dab9effectphase logic qualified/116tests3.98s/Ruff299/map/workflow;
+executor3454rawJUnit/85.097recomputed/54otherfunctionsASTunchanged. R1remaining:
+post-fault0.5s wallassertuntracedSLA inclshutdown/scheduling; retainactualonebodyEOF/
+UNCERTAIN/no retry/normalfinite15budget, removeextraspeedcriterion/no arbitrary
+wait; dedicatedshortsocket/totalbudget controlsunchanged. AgyrealPopen=>oneIObudget/
+real>LIMITvs0 bytes/onechildreap valid. NativeALL11PASS verifiedlive15572191284
+head-digest+6JSON/oldCIcausesUNKNOWN. hosted-d6bf review-phase-fixtures/task+
+6artifactssaved. ExactminimalR1deltareview beforemanagernextgate; no Native-image/
+push/dispatch/manual/cancellation; whole018OPEN/016waits/preserveownerpeer+history.
+
+CURRENT TASK018 d6bfCI46813008861Mac312 job1432276701823452PASS2FAIL verified
+livehead/run/failure+73453B SHAd6b22a6d. Agy2sstartedFALSE/countassertNOTreached;
+Claude0.05TOTALUNAVAILABLE/requestbytesNOTobserved; exactpaths/causesUNKNOWN.
+Posteffecttestsneedactualchild/requesttransmission beforefault; normalsetup+
+phase-localexistinghooks candidateconsistent/no statusmapping/runtime/guard/default
+change/framework. >LIMITactualoutput/timeoutzero/onechild-reap/one-requestUNCERTAIN/
+no retry+explicitwholebudget controls MUSTstay. hosted-d6bf review-findings/facts
+saved/taskappendUNSTAGEDwithpeerpendingedits. Exactsource-controls next/otherjobs
+continue/no cancel-rerun-push-dispatch-manual/localNative/image. ReviewerNative0/
+whole018OPEN/016waits/priorpositive+FAILs+ownerpeerfilespreserved.
+
+CURRENT TASK018 b00aa272 TEST-onlychildobservation SOURCE/CONTROLSPASS.29independent
+5.04s/Ruff299/map/workflowlint; SAMEidentitystop5read-onlypoll/knownFalseONLY,
+TrueNonefail/no signal; readiness5-op0.05-APIError-identity/15otherfunctions AST
+unchanged. Executor3454rawJUnit/4551of5348branches85.097recomputed/notindependent
+fullrepeat. RuntimeNativeworkflowspackageunchanged/prior29distapply/no localreplay.
+CI46810074529+manual46810946106 Native22PASS verified15570257838+15570557904live
+head/digest+6JSONeach; oldmanualportableFAIL/buildpublishSKIP/no distributions/
+persistentleakcauseUNKNOWN. hosted-e4cb review-child-observation/task+6artifactssaved.
+No sourceblocker managerONEcanonicalpush/normalCI; requiredgreenbeforemanualbuild.
+No newselector/localNative/unchangedretry; reviewerNative-push-dispatch0/whole018+
+currentCI/testedmanualdistributionOPEN/016waits/preserveownerpeer+oldresults.
+
+CURRENT TASK018 e4cbmanual46810946106macOS311 job1432207024023449PASS1FAIL
+opencodecold276 immediateexactidentityaliveTRUE afterAPIError; livehead/run/log
+68926B SHA3eedverified/no laterdead sample/persistentleak orSIGKILLcauseproof.
+Source groupSIGKILL+leaderwait2s !=zero-lagdescendantobservationguarantee.
+TEST-onlysameidentitypoll existingstop5s candidateconsistent/ONLYknownFalsepass/
+TrueNoneatboundFAIL/no signalretry; readiness5/operation0.05/productioncleanup/
+uncertaintybudgets unchanged. Exactsource+delayed/neverdead/unknowncontrols next.
+hosted-e4cb review-findings/factscommitted/taskappendUNSTAGEDwithpeerpendingedits.
+Letexistingmanualjobsfinish/no cancel/push/re-dispatch/Native. ReviewerNative0/
+whole018OPEN/016waits/preserveCIpositives+alloldFAILs+ownerpeerfiles.
+
+CURRENT TASK018 c8322b81 privateunitregister SOURCE/CONTROLSPASS.213independent
+activation-IO-launch-handoff5.34s/Ruff299/map/workflowlint; default15setup/86other
+functions+explicit1/2s-0.05schecks ASTunchanged/ownerCASrecovery same. Executor3450
+rawJUnit/4551of5348branches85.097recomputed/notindependentfullrepeat. Runtime/
+Native/scripts/workflows/packageinputs unchanged4be5/9f620/prior29distapply/
+no localNative-image replay. Genuine4be5CI46808165803 SUCCESS/ALL11NativePASS
+live15569109174 digest/head+6JSONverified; PR46808165800Linux313setuperror remains.
+hosted-4be5 review-registration-budget/task+6artifactssaved. No sourceblocker manager
+ONEcanonicalpush/normalgenuinecurrentCI; requiredgreen beforeONEmanualbuildonly.
+No newframework/blanketbudgetfix/unchangedretry; reviewerNative-push-dispatch0/
+whole018+currentCI/testedmanualdistributionOPEN/016waits/preserveoldresults+ownerpeer.
+
+CURRENT TASK018 4be5 PRLinux3.13 job143211333255/46808165800 setupERROR verified
+livehead/run/failure+99077B SHAbb5e;3449PASS0FAIL1ERROR retained_views beforebody,
+actualprivate2sBudgetexpiry/detailedIO-schedulingcauseUNKNOWN. Ordinaryregister
+helper default15s reusecandidatecontractconsistent, not2sSLA; preserveexplicit
+1/2s totalbudget+0.05sIO/owner-CAS-recovery/runtimechecks. ExistingClauderealfile
+precedent. hosted-4be5 review-findings+review-pr-linux313-setup.jsonsaved/taskappend
+UNSTAGEDwithpeerpendingedits. Exactsource+allactivationIOcontrolsreview next/no
+Native/currentjobscontinue/no cancel-rerun-push-dispatch-manual. ReviewerNative0/
+whole018OPEN/016waits/preserveoldresults+ownerpeerfiles.
+
+CURRENT TASK018 d52ee4a3 unit-onlybudget SOURCE/CONTROLSPASS.51independentrealPython
+controls3.15s/Ruff299/map/workflowlint;2sadjacentbudget/sleep5-output70000/onechild/
+reap assertions+actual>LIMITvs0 bytes retained. Runtime/Native/workflow/package
+inputs unchanged9f620/prior29distapply/no Native-image replay. Executor3450rawJUnit/
+4551of5348branches85.097recomputed/notindependentfullrepeat. Genuine7032Native
+ALL11PASS verifiedlive15569571981 digest/head+6JSON/AgyNative7-Coreloss equality/
+3displayedabsent. 7032CIstillFAILONLYoldmacOS3.13/no retroPASS/startcauseUNKNOWN.
+hosted-7032 review-child-budget/task+6artifactsrecord. No sourceblocker managerONE
+canonicalpush/genuineCI; WAITCIgreen beforeONEmanualbuildonly. No newselector/
+localNative/unchangedretry/tag/account; reviewerpush-dispatch-Native0/whole018+
+currentCI/testedmanualbuildOPEN/016waits/preserveoldresults+ownerpeerfiles.
+
+CURRENT TASK018 7032macOS3.13 CI46806101388/job143204390988 portable3449PASS1FAIL
+excessoutputnegativeI/O case test_antigravity_native185; livehead/run/failure+
+private102915B SHA8ecd verified. startedFALSE/incomplete/clientcouldnotstart;
+underlyingexceptionUNKNOWN/childreapassertNOTreached/no leak ordeadlinecauseclaim.
+Source0.2totalbudgetdoesn'tguaranteerequiredchildsetup; adjacent2sTESTbudget
+candidatecontractconsistent, retain sleep5/output70000/assertions/production
+budgets+uncertainty+reaping/no retry. Exactsource+Pythoncontrolsreview next/no
+Native; currentjobscontinue/no cancel/push/dispatch/manual. hosted-7032 review-
+findings/facts committed/taskappendUNSTAGEDwithpeerpendingedits. ReviewerNative0/
+whole018OPEN/016waits/preservealloldresults+ownerpeerfiles.
+
+CURRENT TASK018 actualcacfe/ddb4 qualifiedLOCALONEAgyPASS0fail-error-skip verified
+selection/reports/exits/export-rm0/absence+emptyinventory/privateexportdirempty.
+ActualNative7/Core-loss equality/normalexit+3displayedabsent explicit; exactstrict
+reply/currentownerSID/freshStopIdle/worker/historyguards remain/publicsummarynot
+fullcontrollerreport. hosted-fe14 review-readonly-reply/task+review-readonly-reply-
+actual.jsonsaved. Tenpositivesexcluded/oldfe14causeUNKNOWN+hostedFAILunchanged/
+localuvqualification. Current3450portableverified. Managernextgenuinehostedgate/
+no furtherlocalreplay/push/dispatch/manualfromreview. ReviewerNative0/whole018+
+finalCI/testedmanualbuildOPEN/016waits/preservealloldresults+ownerpeerfiles.
+
+CURRENT TASK018 cacfe currentfull3450PASS/0errors-skips/4551of5348truebranches
+85.097rawJUnit-coverage recomputed/executor18Native-deselected52warnings103.83s
+qualified/notindependentfullrepeat; packagedpaths9f620/prior29distchecks apply.
+review-readonly-replyaddendum+recomputedportable saved/taskappendUNSTAGEDfor
+executor nextownedcommit. 60117bde SOURCE-imagePASS ALREADYdelivered/no newackgate
+for managerONEAgy90scope. No reviewerNative/replay/push/dispatch/manual or oldcause
+claim; whole018OPEN/preserveownerpeerfiles.
+
+CURRENT TASK018 readonlycacfe65c/imageddb40b77 qualifiedSOURCE/CONTROLS/IMAGEPASS.
+156controls5.39s/Ruff299/map/workflowlint; ONLYreadonlysecondframecaptureequality
+removed, exactoncecontrolledreplyoracle/otherActormethodsAST unchanged. ALLinput/
+ownerSID/freshStopIdle/finalNativeCore/history/exit/quotasdeadlines retained.
+3framebooleansdiagnostic/any_*aggregateacrosscalls notcurrentcompletion.391works/
+111runtime/wheel237d/pins/Node/addon/ARM/f49prefix/ONEAgycollect/D1finallyAST/
+innercompile/existingprivate8KiBscreenexport verified. hosted-fe14 review-readonly-
+reply/task+6artifactsrecord; executorfullPENDING/no newfullclaim. No blocker manager
+ONEfailedAgy/container90/tenhostedpositivesexcluded/no automaticretry/push/dispatch/
+manual/fullgate. Actualresult+whole018OPEN/oldfe14causeUNKNOWN/reviewerNative0/
+016waits/preserveownerpeerfiles.
+
+CURRENT TASK018 readonlytriggerreply contractcomparison supports managerONLY
+fullsecondframeequality removal: EXTRAobservationpredicate/notinputauthority.
+Accepted026 trigger178-252/current012 needactualcontrolledreply/currentownerSID/
+idle/newverifiedfullyIdleStop+finalNativeCore, notidenticalwholeframe. Retainexact
+singlecontrolledassistantline/negativeunknown-missing-duplicate; ALLpreinputfresh
+checks/budgetquota/runtime/completionhistoryguards unchanged. e511diagonlysuggestion
+NOTmandatoryextraequality. hosted-fe14 review-findings/taskappendUNSTAGEDwithpeer
+pendingedits; no peerproductedit. Minimaldynamicredrawcontrol+exactsource/image
+preflight beforemanagerONLYfailedAgycase. fe14causeUNKNOWN/no retroPASS/newNative/
+ownergate; reviewerNative0/whole018OPEN/preserveownerpeerfiles.
+
+CURRENT TASK018 hostedfe14 CI46803259724 10PASS1FAIL0errors-skips/all11 verified
+live15567913120 digest/head/run/6JSON; PRcheckoutcb927 fulltree=head63c070d.
+CINOWcompleted nativeFAIL only/6portable4foundationPASS; PRReleaseSUCCESS/no manual.
+ONLYAgyDelivery watcher45/main4aux1/write4/accepted1/idle/norefusals/timerNEVERstarted.
+Exactrenderedmatch/secondcaptureequality/completion results unestablished due
+shortcircuit; SQLite markerabsenceNOTUIabsence. hosted-fe14 review-findings+
+review-hosted-result.jsonsaved/taskappendUNSTAGEDwithpeerpendingupdate.
+Minimal existing-predicate booleans/unknownskipped+oldbudgetatwatchstart/passive
+facts sourceonly beforeexactpreflight/managerONEfaileddeliveryscope. No extra
+capture/Stop evaluation/guardquota-budgetruntimechange/positive/fullgate replay.
+10currentpositives+alloldFAILskept/reviewerNative0/whole018+finalCI/manualbuildOPEN/
+016waits/preserveownerpeerfiles.
+
+CURRENT TASK018 actual8003/de5b ONEcycleLOCALPASS0fail-error-skip verifiedselection/
+reports/exits/export-rm0/absence+emptyinventory. Strictsource6phases/context-suffix/
+NativeCore/canonical2..12/normal0/ownerabsence/no refusals/noforce required; public
+summarynotfullreport. hosted-910f review-cycle-fresh/task+review-cycle-fresh-
+actual.jsonrecord. Three910ffailednodes nowcorrectedLOCALpositiveacrossbecb/8003,
+NOTnewhostedgate/old910fcyclecauseUNKNOWN/alloldFAILskept/localuvqualification.
+Current3444portableverified. Managernextgenuinegate/no localreplay/push/dispatch/
+manualfromreview. ReviewerNative0/whole018+finalhosted/manualbuildOPEN/016waits/
+preserveownerpeerfiles.
+
+CURRENT TASK018 8003currentfullportable3444PASS/0errors-skip true4551/5348=85.097
+rawJUnit/coverage recomputed; executor18Native-deselected52warnings104.24s qualified,
+notindependentfullrepeat. review-cycle-fresh addendum/task+review-cycle-fresh-
+portable.json saved. 8c4675ff source-imagePASS ALREADYdelivered/no newackgate for
+managerONEcycle480. Prior pendingfullnote resolved; no reviewerNative/replay/
+push/dispatch/manual, whole018OPEN/ownerpeerfilespreserved.
+
+CURRENT TASK018 cyclefresh8003e284/imagede5b9d7a qualifiedSOURCE/CONTROLS/IMAGEPASS.
+71independenttests6.98s/Ruff299/map/workflowlint; changedsecondframe=>nochoicekey/
+returnunusable, nextouterwaitrecaptures/revalidates; foreverchange=>timeout/noinput.
+Existingprotocolresponsesunchanged/no uncertain-submitretry/55-390guards same.
+391works111runtime/wheel237d/pins/Node/addon/ARM/f49prefix/ONEcyclecollect/D1finally
+AST verified. hosted-910f review-cycle-fresh/task+6artifactsrecord. Executorcurrent
+fullrunPENDING/no newfullclaim. No blocker managerONEcycle/container480 excludes
+localChannels-Agy+allpositives/no blanketretry/push/dispatch/manual/fullgate.
+Actualcycle/whole018+finalhostedbuildOPEN/016waits/earlier910fcyclecauseUNKNOWN/
+reviewerNative0/alloldresults+ownerpeerfilespreserved.
+
+CURRENT TASK018 actualbecb/ea43 localChannelsPASS/AgyDeliveryPASS/cycleFAIL0errors-
+skips verified3selection/reports/innerexits/export-rm0/absence+emptyinventory.
+AgyNative7/Core-loss equality/3displayedunpersisted explicit. Cycle277freshframe
+assertBEFOREchoicekey/fifthAgy startup/wait700/main3aux0/reject0/forcedcleanup.
+Earlier910fhostedcyclecauseUNKNOWN. No-keyunusableframe defer/reread/revalidate
+inside55/390 candidateONLY/exactsource-controls-image+managercycle-onlyscope
+beforeexecution; no staleapproval/resend/budget/runtimechange. Two newlocal
+positives preserved/noreplay. hosted-910f review-findings+review-failed-cases-
+actual.json recorded; taskappendleftUNSTAGEDwithpeerpendingupdate/notifydeveloper.
+ReviewerNative0/whole018+finalhosted/manualbuildOPEN/016waits/alloldresultskept.
+
+CURRENT TASK018 becb34ff/imageea430942 qualifiedSOURCE/CONTROLS/IMAGEPASS.
+910fCI46798808742 8PASS3FAIL liveartifact15565736594 digest/head+6JSONverified;
+12portable/8foundation acrossCI+PR PASS. Channels fresh2->1->0singleUp/readback/
+shared3s/noresends/EnterTHIS; Agy exacttimerstopafteracceptedlogONLYcleanup then
+retainedUI/freshStop/owner/NativeCorehistory/normalexit; cycle primaryexportONLY/
+actualcauseunknown.188independentcontrols12.51s/Ruff299/map/workflowlint; executor
+3442rawJUnit/4551-5348branches85.097recomputed/notindependentfullrepeat.391works/
+111runtime/wheel237d/pins/Node/addon/ARM/f49prefix/3collect/D1finallyAST verified.
+hosted-910f review-findings/task+8reviewartifactsrecord. No blocker managerfinite
+sequentialTHREEfailednodes Channels360/Agy90/cycle480 excludes8currentpositives/
+no automaticretry/fullgate/push/dispatch/manual. Nativeoutcomes/whole018/finalhosted
+manualbuildOPEN/016waits/reviewerNative0/preservealloldFAILs+ownerpeerfiles.
+
+CURRENT TASK018 finalsource87403575 SOURCE-ONLYPASS. Finalmenuexistingframe
+strictparser0/1/2/None/no newcapture/input/authority/runtime/workflow/deps.114
+independenttests9.42s/Ruff299/map/workflowlint; executor3436rawJUnit+true4551/5348
+85.097recomputed/notindependentfullrepeat. Packagedpathsbyteidentical9f620/
+actualwheel237d+sdiste88f/prior29distchecks apply. Sharedroot/envcomparisonNO
+cause/equivalence/fix. hosted-efdf channels-facts-source/task+6reviewartifactsrecord.
+No sourceblocker managerONEcanonicalpush+genuineCI full11/6containers/onecycle;
+WAITCIgreen before secondmanualRelease. No newlocalNative/repro/selector/fullgate
+retryfromreview; reviewerpush-dispatch-Native0. Whole018/finalCI/manualbuildOPEN/
+016waits/alloldFAILs+positives+ownerpeerfilespreserved.
+
+CURRENT TASK018 actuale145/8dbe ONELOCALChannelsPASS0fail-error-skip independently
+qualified; selection/reports/log/driver-inner0/export-rm0/absence+emptyinventory.
+Exactstrictsource config-consent-owner/MAINbusy/history/End/workertrace/Native0/
+no force required/publicsummary notfullcontrollerexport. Nofailurefacts/observations/
+privateframe =>NOhostedwaitphase/cause/fix proof; EFDFCI+manualtimeouts stayFAIL.
+hosted-efdf channels-facts-source/task+review-channels-facts-actual.jsonrecord.
+Localuv0.9 vsCI0.13/currentfoundation qualificationNOTcause. Source-onlyenvironment/
+sharedfixture comparison informsmanager nextscope/no newlocalpositive/Agy/cycle/
+fullgate/push/dispatch/cancel. Whole018+genuineCI/manualbuildOPEN/016waits;
+reviewerNative-model-client-actions0/allFAILs+hostedpositives/ownerpeerfileskept.
+
+CURRENT TASK018 Channelsfactse145e3b0/image8dbec28f qualifiedSOURCE/IMAGEPASS.
+213controls18.02s/Ruff299/workflowlint; waitbehavior/AgyvalidatorsASTunchanged.
+Fixedstage/integerwaitcallerline meansLASTenteredwait/notlaterphase/cause;
+postcontrollercountsnotreceipts. PassiveAgyroute-guard-counters/scalarbound/privacy/
+65536Btimerhelper/original8s+5Main2Aux unchanged/NOAgyNative.391works111runtime/
+wheel237d/pins/Node/addon/ARM/f49prefix/ONEChannelscollect/D1finallyAST verified.
+Existingprivate lastframe8KiB0700-0600/no addedcapture/readerplugin. hosted-efdf
+channels-facts-source/task+6reviewartifactsrecord. No blocker managerONEChannels/
+container360 excludesTENmanualpositives-Agy-cycle/no retry/fullgate/runtimeinput
+budgetfix. ReviewerNative0/actualChannels+finalCI/manualbuild/whole018OPEN/016waits/
+alloldFAILs+manualAgypositivekept/preserveownerpeerfiles.
+
+CURRENT TASK018 manual46791187865 exactEFDF10PASS1FAIL0errors-skips/all11/ONEcycle
+PASS independentlydigest/head/run+6JSONverified15562251485. ONLYChannels358waitphase
+missing. AgybothPASS: actualNative7/Core/source-loss equality/normalexit +3displayed
+unpersisted explicit. CI9/2FAILunchanged/no merged11PASS/no CIcause. All6portable/
+4foundationPASS each3runs/PRReleaseSUCCESS; manualbuildpublishSKIP/no distributions.
+hosted-efdf findings/task+review-manual-native.json saved. PreservehostedAgypositive/
+no replayjusttoproveit; nextChannelsphase/passiveAgyrejectiondiag sourceonly/
+exactpreflight/managerfinitescope. No newfullgate/inputruntimeguess/ownergate.
+Whole018OPEN/016waits/reviewerNative-dispatch-push-cancel-publish0/allFAILskept/
+preserveowner-peer-uncommittedevidence.
+
+CURRENT TASK018 EFDF hostedCI46791119323 exactefdf9PASS2FAIL0errors-skips/11nodes/
+ONEcyclePASS independentlyqualified liveartifact15561107870 digest/head/job+6JSON
+archive+privatehashverified. All6portable/4foundationPASS. Channels358 genericwait
+phaseabsent; Agy472providerrefused/timer/Main5Aux1/write5/idle-freshStop lacks
+rejectionroute/guard. No cause/budget/runtime/Nativehistory equalityclaim. Minimal
+allowlisted phase/rejectionroute-guard/counters source-only next; exactpreflight
+beforemanagerONLY2failednodes, ninehostedpositives/cycleexcluded/no newfullgate.
+hosted-efdf/findings/task+review-ci-native.jsonsaved. Manual46791187865 NOWcompleted
+nativeFAIL/buildpublishSKIP; individualmanualnativeunassessed/notcopyCIoutcomes.
+Whole018OPEN/016waits/reviewerNative-dispatch-push-cancel-publish0/allFAILskept/
+preserveownerpeerfiles.
+
+CURRENT TASK018 actual734ffcd0/c70facd1 qualifiedLOCALordinaryPASS1/0fail-error-
+skip; selection/reports/driver-inner0/export-rm0/absence+emptyimageinventory verified.
+Strictreviewedsourcepath requires owner/empty/tmux/unsent-busyrefusal/history/
+resume-clear authority/bothCore0/originaltimer/no forcedcleanup/knownremaining[]/
+bothclientteardowns. Publicsummary notfullcontrollerexport/exactimagebound.
+clear-close-source/task+review-clear-close-actual.jsonrecord. All11distinctnodes
+nowqualifiedLOCALpositivesacrossrevisions NOTcurrenthostedgate/simultaneousmatrix/
+whole018PASS. AlloldFAILskept/noMCPcauseclaim/no positive replay/newNative loop.
+Manager coordinates currentportable/canonicalpush/finalhosted/defaultMac/manual
+buildonly;018staysdeveloper/016waits. ReviewerNative/model/client/push/publish/
+account0/preserveownerpeerfiles.
+
+CURRENT TASK018 clearclose734ffcd0/imagec70facd1 SOURCEdefectCLOSED/qualified
+SOURCE/IMAGEPASS.124controls9.56s/Ruff299; actualPython oldmanual=>failed/forced
+vshelper+repeat=>passed/notforced, forcedcaseexpectedFAIL; PID/FD/tempdir/budget
+allpass. Bothnormalpaths shareclose/partialstate refuses/failurecleanupunchanged.
+Prioractualcauseunproved/oldFAILskept.391works111runtime/wheel237d/pins/Node/addon/
+ARM/f49prefix/ONEcollect/D1finallyAST verified/no readerplugin. clear-close-source/
+task+7reviewartifactsrecord. No blocker managerONEordinary/container360 excludes
+TENpositives/Agy/cycle/no automaticretry. Keys/probe/runtime/hooksmap/bounds same.
+ReviewerNative0/actualordinary/finalhosted/defaultMac/manualbuildonly/whole018OPEN/
+016waits/preserveownerpeerfiles.
+
+CURRENT TASK018 actualhooks86c/0f09 ONEFAIL0errors-skips verifiedreports/exits/
+export-private-rm0/absence+emptyinventory. Final166B SHA/0600 noMCP/deadpane0;
+capsule300/audited1 lacksprimarycontrollererror/cleanupflags/fullacceptance.
+Postclearunknownprobe EXPECTED. Exactsource afterclearteardown skipsnew
+close_attached_client helper; canforcecleanupfail/actualcauseunproved. Prior
+ef7attachmentreview MISSEDsecondcallsite; qualify/preservehistory. Minimalcallsite
+fix+Python oldmanual-vs-helper regression thenexactsource/imagepreflight needed,
+notNativekey/runtime/probechange/unchangedretry. owned-hooks-source/task+review-
+owned-hooks-actual.json record. TENpositives/Agy/cycle kept/reviewerNative0/
+whole018+finalhostedOPEN/016waits/preserveownerpeerfiles.
+
+CURRENT TASK018 ownedhooks86ccaadc/image0f09ff44 qualifiedSOURCE/DOC/MAP/IMAGEPASS.
+188controls10.11s/Ruff299/workflowlint; sameguardedhookedit/privatefreshMCPabsence/
+refusal-beforemutation/userpreserve. Publicconfigure/Channels/controller unchanged;
+11distinctnodesretained/configurationmappedChannels/docsaccurate.391works111runtime/
+wheel237d/pins/Node/addon/ARM/f49prefix/ONEcollect verified; D1finallyAST/innercompile/
+no readerplugin. Existingattachedlifecyclecontrols applicable. owned-hooks-source/
+task+5reviewfilesrecord. No blocker managerONEordinary/container360 excludesTEN
+positives/Agy/cycle/noautomaticretry. ReviewerNative0/actualordinary/finalhosted/
+defaultMac/manualbuildonly/whole018OPEN/016waits. Preserveowner-peerfiles/oldFAILs.
+
+CURRENT TASK018 hook-onlyplan40e769e6 SOURCE-onlymappingPASS. Existingguarded
+hook_edit validate/apply permissible PRIVATEfreshordinarywith.mcpabsent/hooks
+preserved; fullpublicconfigure unchanged/unit+actualChannels coverage. Earlier
+a0439fullconfigure-then-omit exampleNOTmandatory. Delta remapconfiguration to
+actual test_claude.py::test_channels_existing_tui (planwrongfilecorrect), ordinary
+hook/lifecycle remains/all11nodes selected. owned-hooks-plan/taskrecord; exact
+source/image/actualordinary pending/noNative/replay/newkeysflags/trust/product
+change/ownergate. ReviewerNative0/TENpositives+allFAILspreserved/whole018OPEN.
+
+CURRENT TASK018 managerrequested ordinary prerequisite separation sourceassessment:
+no concrete008/011requiredresource conflict to privateONLYunusedmanagedMCPomission
+AFTERrealconfigure/outputverification, retainlifecyclehooks/owner/empty/tmux/
+history/exit/bounds. SeparateChannelsTHIS/startup/native/busy configcoverage stays;
+no newpublichooks-onlyoption/guesseddisableschema/trust setting/productchange.
+prerequisite-source-review.md/task+review-prerequisite-controls.log record. Exact
+implementation source/image/actualNative pending; no ordinaryPASS/TENpositive
+replays/newgate. ReviewerNative0/oldFAILskept/whole018OPEN/owner-peerpreserved.
+
+CURRENT TASK018 actualattached d6/1bb ONEFAIL0errors-skips independentlyqualified.
+Selection/reports/exits/private-reportexport-rm0/absence+emptyinventory verified.
+Onboard604 followsrequired ownattachedPIDcheck byexactsourcepath; actualclientPID
+notexported inpublicfailurefacts. Private737B SHA/0600 matchespriorfinalscreen/
+Continue2; Enterattemptflag notNativechoice/empty/Core0 proof. Attachmentalone
+insufficient/notdetachedmodeorNativehandlercause. attached-source/task+review-
+attached-actual.json recorded. Managerfinitenextscope/noautomaticNative retry/
+keydelayconfigTTYproductfix. TENpositives/Agy/cycle preserved/alloldFAILskept.
+ReviewerNative/model0/whole018+finalhostedOPEN;016waits/preserveowner-peerfiles.
+
+CURRENT TASK018 attached ordinaryd6f5c7ff/image1bbd93ee qualifiedSOURCE/IMAGE PASS.
+173controls10.64s/Ruff299/workflowlint and actualPython attachedPID/normalclient0/
+forcedcleanup/processabsence/FD/tempdirrelease/budget pass, NOTNativeCore0/consent.
+Same026View/server/pane/client-onlyTERM/currentkeys/NativeCore0oracle unchanged;
+client+renderer tracked/reaped.391works/111runtime/wheel237d/pins/Node/addon/ARM/
+f49prefix/ONEcollect verified; D1finallyAST unchanged/no readerplugin. Existing
+attached-source/task+8review artifacts record. No blocker managerONEordinary/
+container360 excludesTENpositives/Agy/cycle/no automaticretry. AlloldFAILs kept/
+reviewerNative0/actualNative-hosted/defaultMac/manualbuildonly/whole018OPEN.
+Preserveowner-peerfiles; --only owned commitpaths.
+
+CURRENT TASK018 actualreader4ad/e2d ONEFAIL0errors-skips independentlyqualified.
+Selection/reports/exits/export-private-rm0/absence +emptyimageinventory verified.
+Bothsnapshots incompleteFALSE/16.4+24.6ms; Native52/samebirth/TTYfds0,1,2,7,8,9.
+Exportedcounts master34/fd5 writev1B +Native52/fd7 read1B inONEEnter-to-failure
+window; no other sampledpositive reads. AggregateNOTindividualorder/bytevalue/
+causalpair/fullinput/FDlifetime proof; rawtrace notindependentlyreparsed. Private
+737B SHA/0600 exactContinue2/onboard537Timeout persists. fd0blindspot confirmed,
+notwrongreader/semanticEnter/handlercause/PASS. reader-source/task+review-reader-
+actual.json saved. Source-only acceptedrecipecomparison next/no automaticretry/
+keysconfigTTYproductfix. TENpositives/Agy/cycle excluded/allFAILskept. Reviewer
+Native/model0/whole018OPEN/preserveowner-peerfiles.
+
+CURRENT TASK018 reader probe4ad98dce/imagee2d1fd05 qualifiedSOURCE/IMAGE PASS.
+Independent PythonPTY masterwrite+dupreadv/parsernegatives,4probe hashes/bootstrap/
+ONEcollect/innercompile/D1cleanupAST pass.391works6ea/111runtime/wheel237d/pins/
+Node/addon/ARM/9a42parentprefix verified;6review files+reader-source/taskrecord.
+0.5s snapshotcheck cooperativeBETWEENprocesses/notstrict; incomplete exported/not
+rejected, originaldeadlinesapply. Counts endpointsampled candidates/no lifetime/
+allinput/cause proof. No blocker managerONEordinarycase/container360 excludesTEN
+positives/Agy/cycle/no retry/runtimekeyconfigTTYfix. ReviewerNative0/actualreader
+ordering+finalhosted/whole018OPEN. PreserveoldFAILs/owner-peerfiles.
+
+CURRENT TASK018 actual6ea/9a42 independently FAIL1/0errors-skips; exactONE
+selection/reports/exits/private-reportexport0/rm0/absence +imageinventoryempty.
+737B private SHA/0600 checked; exacthelper finalContinue selection2. onboard537
+Timeout; optional_mcp_declinedTRUE proves Enter ATTEMPT only, noNativechoice/
+consumption/readercause/empty readiness. Existingowned-decline-source/task+
+review-decline-actual.json records. RemovingextraTHIS didnotresolve; source-only
+ownedstdin ordering assessment next, no newNative/retry/key/config/TTYfix from
+review. TENpositives/Agy/globalcycle excluded; expandedaliasNEVERran. Reviewer
+Native/model0; whole018OPEN/preservealloldFAILs/owner-peerfiles.
+
+CURRENT TASK018 minimal owned-decline6ea66e3d qualified SOURCE/DOC/IMAGE PASS.
+173 controls10.07s/Ruff299/workflow lint/ONEcollect pass; fresh exact managed
+Continue without->ONE Enter/no resend/unknown refusal in both onboarding/startup.
+Owner/empty/tmux/history/bounds preserved; Channels/runtime unchanged. Exact9a42
+image391works/111runtime/wheel237d/fivepins/Node/addon/f49ARM verified Native0;
+accepted7405 D1 finally AST unchanged. Existing owned-decline-source/task plus
+7review-decline evidence files record. No blocker manager-coordinated ONE ordinary
+case/ONEcontainer360 excluding TEN positives/Agy/globalcycle; no automaticretry.
+Expandedalias Native never started. Actual Native/finalhosted/defaultMac/manual
+build-only/whole018 OPEN;016waits. ReviewerNative/model0/preserveowner-peerfiles.
+
+CURRENT TASK018 managerSCOPE ruling ordinaryMCP confirmedmap/source:
+mandatoryTHIS acceptance EXTRA forordinaryowned supervisor/tmux/history node;
+sourceScenario expects tmux, nativeDelivery/busy separateChannels, globalcycle
+alreadydefaultdeclines. StopexpandedTTYalias Native execution IFunstarted; prior
+162preflight+controls/actualFAILs historical, notautomaticexecutionmandate.
+Nextminimal exactmanaged/freshselectedContinuewithout->ONEEnter/noresend/unknown
+refusal, retainowner/actualempty/tmux/history/cleanup/deadlines. ChannelsTHIS/proofs
+unchanged; no newmode/flags/requirement/bypass. Existingtty-alias-source/task
+comparisonrecorded. Newexactsource/controls/image preflightpendingbeforeONE
+remainingordinarycase; allTENpositives/Agy/globalcycle excluded. No reviewerNative
+running/input/productedit; preserveowner/peerfiles/oldFAILs/whole018OPEN.
+
+CURRENT TASK018 ttyaliasd1d80ccd qualifiedSOURCE+IMAGEpreflightPASS.
+143controls14.59s/Ruffformat299/actionlint/ONEcollectonlyPASS. KnownNativePIDbirth
+ownFDmetadata<=256/samedev-inode-rdev +samePIDthreadrefresh union<=256 readonly,
+no keys/resend/TTYpolicy/budgetchange. Defaultfd0compatible; actualPythonPTYdup
+fd0=0/aliases=1read3bytes/no buffers/absencePASS, NOTClaude semanticcause/allI/O
+absenceproof. Exacta11image391works/111runtime/wheel237d/fivepins/Node/addon/
+f49ARMbase Python-onlyverified/inventoryrestored. D1finally/privatecopy/JUnit/
+D2 behaviorunchanged/reusecontrols. Existingtty-alias-source/task+6reviewfiles
+record. No blocker ONEordinaryClaude/ONEprivatecontainer360 excludesallTEN
+positives/Agy/globalcycle; managerexecution/no retry/newPASS/finalhostedwhole
+acceptance. ReviewerNative/model/push/publish/account0; preserveowner-peerfiles.
+
+CURRENT TASK018 actual79061/c2c:1localAgyPASS/1ClaudeFAIL/0error-skip/2
+containers exactselection/reports/driver/exits/export-rm0/absenceTRUE+independent
+imageinventoryempty. AgyALLactualNative/Core7/source_losses equality/prefix6/
+order/provenance/unique/workerstop/freshStop/EOF PASS,3displayedabsent explicit.
+Old10FAILs retained/no UIderivedevents/losslesscontextclaim. TENTHpositive preserve
+withall9earlier/globalcycle outsidefurtherdiagnostics; onlyordinaryClaude unresolved.
+Claude1arrow0confirm/selected2expected1/Native52+8threads/rawTTY/fd0windowreads0
+notallinputabsence/semanticcause; sameTTYalias/source+Pythondupfdcontrol next,
+exactsource/image/managerfinitecoordination before ordinary-onlyNative. Existing
+input-history-source/task/hashJSONrecord. ReviewerNative/model/push/publish/
+account0; finalgenuinehosted/defaultMac/manualbuildonly/whole018OPEN.
+
+CURRENT TASK018 inputhistory79061ee6 qualifiedSOURCE/DOC/IMAGEpreflightPASS;
+root5190190f012R6 coherent/no image/replayneededjustrootdoc.233controls12.23s/
+Ruffformat299/actionlint/2collectonlyPASS. ONLYinvented10removed; ALLactualNative=
+Core/prefix/order/provenance/unique/source_losses exact +explicitdisplayedabsent
+scalarobservations preserved/reportdedup/docs/no losslessUIclaim. OldFAILs kept,
+actualnew equality unproved. Claude knownPID/TIDs/fd0TTYreadonly+boundedrawread
+windowcounts, no inputpolicy/key/budget/TTYchange; independent actualPythonkernel
+1read3bytes/buffersfalse/controlremovedPASS. Exactc2cimage39179061works/111runtime/
+wheel237d/fivepins/Node/addon/f49ARMbase Python-onlyverified/inventoryrestored.
+D1finally/privatecopy/D2controls reusable. Existinginput-history-source/task+
+6reviewfilesrecord. No blocker2nodes2containers360/90 excludes9positives/global
+cycle; managerexecution/no retry/finalhostedwholePASS. ReviewerNative/model/
+push/publish/account0; --only ownedpaths/preserveowner-peer files.
+
+CURRENT TASK018 boundedNative-source audit qualifiedPASS unchangedda94.
+SixruntimeSHA+clientkey-cleanup-antigravity evidenceSHA verified; freshcapturedHOME/
+SID/defaultcursorNone/modeROSQLitebackup+committedWAL/ALLorderedcompleteprefix/
+lossaccounting source checked.4meaningfulPythoncontrolsPASS0.30s. No verifiedskipped
+export/source found, notuniversalabsence/newRPC/removedprofileinspection. Actual
+SQLite7/prefix6 retained; finalNative-Corecount/equality NOTyetexecuted due10guard.
+Managerdirects ONLYinvented10remove, keepALLactualNative/Core/prefix-order-source-
+unique-loss, explicitdisplayedreply vsNativepersistencelimit/no losslessUIcontext
+claim. No UI-derivedDB/flush/runtimefix/silentreadabletaildiscard. Existingkey-
+cleanup-source/task+2reviewfilesrecord. Exactneworacle/docs underpreparation,
+sourcepreflightpending/no automaticPASS;9positives/allFAIL kept, reviewerNative/
+model/push/publish/account0. Preservepeerpendingcode; --only ownedpaths.
+
+CURRENT TASK018 actualda94/3fea2FAIL verified exports/private/rm0/absence+
+emptyimageinventory/privatebounds. ClaudeCSIaloneunresolved/onboard546. Agy
+final-sync/oracle138 exact10FAIL AFTERtriggerguards/exactworkerstop/EOF0/sync0/
+prefix6; SQLite7lastUSER/noWATCHmarker. LaterNative/CoreequalityNOTreached.
+CONTRACTcomparison: mandatory10 assumesNativepersistsallrenderedturns, stronger
+than003/004/005/006/012; qualifyearlierreviewerinterpretation, preservealloldFAILs.
+Required ALLactualreadableNativeevents/Coreprefix-order-loss-unique/equality still
+unprovedatfinalboundary. Needboundedsourceprovenance distinguishNativepersistence
+limit vs additionalreadablecontentadapteromits; no decoderbug/runtimefix/relabel
+orUI=>DB/silentsuffixdiscard. Ifcompletepersistedsourceonly7, deliveryqualify026+
+actualNativeCoreequality/explicitlimit; ownerchoiceonlynewdurabilitypromise.
+Existingkey-cleanup-source/task/hashJSONrecord. Manager source/finitecoordination;
+9positives/globalcycle preserved/whole018OPEN; reviewerNative/model/push/account0.
+
+CURRENT TASK018 keycleanupda94a1e2 D2CLOSED/qualifiedSOURCE+IMAGEpreflightPASS.
+119controls3.84s(incl29checkpoint)/Ruffformat299/actionlint/2collectonlyPASS.
+ActualPythonRenderer+exactnormalclose/reportAST noworiginalpostexiterror/cursor
+retained, explicitcloseonce; realFDregressionPASS. Observerresourceclose deferred
+at3successcallers, NativeEOF/full10historyprefixsuffix guards unchanged. Literal
+CSIUp acceptedChannelsrecipe/samefreshTHISFSM, notoldNativecauseclaim. JUnitONLY
+emptycapsulefacts+failed boundedbasename/line/class fallback privacyPASS. Exact3fea
+image391da94works/111runtime/wheel237d/fivepins/Node/addon/f49ARMbase independently
+Python-onlyverified/inventoryrestored; D1finally/privatecopy sameexceptnames.
+Existingkey-cleanup-source/task+7reviewfilesrecord. No blocker exact2nodes2private
+containers360/90 excludes9positives/globalcycle; managerexecution/no automatic
+retry/actualnewresults/hostedwholePASS. ReviewerNative/model/push/publish/account0.
+
+CURRENT TASK018 actual1843/1cdtwo remains2FAIL/0PASS/error-skip, exactsafe-
+privateexports/rm0/absenceTRUE+independentimageinventoryempty/privateboundsverified.
+ClaudeMCPContinueunchanged; reviewerPython-onlyapplicationcursor tmuxsemanticUp
+SS3(1b4f41) vsrawCSI(1b5b41), not priorNativemode/causeproof. Agy5fixedrepliesonce/
+resumedisplay butfailurefactsEMPTY/noEOF0/final10historyproof. NEWD2 postclose
+failuremask: close_normally closesView/Renderer, laterfinallycursor/doubleclose
+beforecontrollerJSON canmaskoriginalpostexitfailure. ActualPython-onlyRenderer+
+exactmethod/reportAST reproducesRuntimeError; controlsremoved/inventoryrestored.
+Existingconsent-trigger-source/task+5reviewfilesrecord. Requestcloseonce/nonmasking
+boundedexport+pytestsourcefallback/Pythonfaultcontrols; exactnewsource/image review
+beforeNative. D1stillCLOSED; ninepositives/globalcycle/allfailures preserved.
+ReviewerNative/model/push/publish/account0; preservepeerpendingcode/ownerfiles.
+
+CURRENT TASK018 lateconsent1843bd3e D1CLOSED/finalSOURCE+IMAGEpreflightPASS.
+Sharedhelperonboard+startupwait beforepending, stateinitializedonceperlaunch/
+preservedhandoff; exactTHIS/freshtransitions/noresend/unknownrefusals/deadlines/
+actualempty retained.88controls2.98s(2actualhandoff+29checkpoint)/Ruffformat299/
+actionlintPASS; reviewerlatchedlateframecontrol1Up/noresend-noEnter/safetimeout.
+Agyqualified82cetrigger+postnormalEOF exact10history remainsmandatory/product
+checkpointbytes unchanged. Exact1cdimage3911843works/111runtime/wheel237d/fivepins/
+Node/addon/f49ARMbase independentlyPython-onlyverified/inventoryrestored. D1driver
+AST/privatecopy sameexceptnames, reusesactualcontrols. Existingconsent-trigger-
+source/task+6reviewfilesrecord. No blocker exact2nodes2containers360/90 excludes
+9positives/globalcycle; managerexecution/no automaticretry/actualnewresults/
+finalhostedwholePASS. ReviewerNative/model/push/publish/account0.
+
+CURRENT TASK018 consenttrigger82ce1d54 preflightHELD D1lateMCPstartuphandoff.
+KnownmanagedMCP handleronlyonboard; trust->transientframe returnswait_empty;
+exactdialogappearingthere isunhandled. Actualmethods/Python-only80knownframes/
+zeroMCPactions/TimeoutError logical15s reproduced; notoldNativecauseclaim.
+Existingconsent-trigger-source/task+5reviewfilesrecord. RequestsameverifiedMCP
+state machine startupwaitreachability, preserveTHISonly/freshtransitions/noresend/
+unknownrefusal/deadline/actualempty, Python-onlylatehandoffregression.86controls
+2.98s/Ruffformat299/actionlintPASS; Agyacceptedtrigger+postnormalEOF10history
+sourcequalified/productcheckpointbytesunchanged. Exact77ba image39182ceworks/
+111runtime/wheel237d/pins/Node/addon/f49ARMbase verifiedbut needs correctedsource
+alignment. No NativebeforeD1closure, no ownergate; ninepositives/failures preserved.
+ReviewerNative/model/push/publish/account0; --only exactownedpaths.
+
+CURRENT TASK018 managertrigger chronology ruling independentlyconfirmed.
+Accepted026/003/004/012 require actualreply/currentownerSID+idle/newverifiedfully
+Idle/noncontinuationStop phaseassociation, NOTstatuscallbacknewerthanTESTobserver
+PIDbirth. fresh_completed_idle uses hook.py observer_callback tuple extraPRIVATE
+triggerpredicate. Pendingnarrowtesthelperdelta mayremoveONLYthatordering; keep
+origin/currentgeneration/phase/newStop/probe/owner/readback-finalhistory. Product
+checkpoint.after_status newerpendingStoppublication+generation/SID/receipt guards
+unchanged. Existingremaining-two-source/taskcomparisonrecorded; exactfinalsource/
+image preflightpending, no currentfailurecause/newPASS claimed. Ninepositives/
+allfailures preserved; reviewerNative/input/runtimeedit0, --only ownedpaths.
+
+CURRENT TASK018 actualaeb/07atwo:2FAIL/0PASS/error-skip/2containers exact
+selection/perclientaggregate/driver/exits/exportprivate-safe/rm0/absenceTRUE+
+independentexactimageinventoryempty. Private0700/0600/sizehash verified; no rawrepo.
+Claude currentcontrolledMCPgit-harness consent Continuewithout selected; manager
+exactfreshrowTHIS-only transitionauthorized, no reviewerinput. Agyresponsewrites4/
+errors0/watchwritten +UIWATCH_REPLY1 vsNative7lastUSER/no marker retained.
+CONTRACTcomparison confirmedmanager: eagerprestopSQLite NOT003/004/012trigger
+requirement; accepted026 uses exactrenderedreply+currentownerSID/idle+freshverified
+fullyIdleStop thenexactworkerstop. RemoveONLYextratriggergate throughsource review,
+keep lateractualNative/Corehistory/prefix-suffix/loss/duplicatechecks atpersisted
+completedboundary/normalEOFifneeded; no UI=>DB inference orsuffixdiscard.
+Existingremaining-two-source/task/hashreviewJSONrecord. No code/gateedit/newPASS/
+runtimefix/durabilitypromise;9positives/globalcycle preserved/whole018OPEN.
+ReviewerNative/model/push/publish/account0; --only ownedpaths.
+
+CURRENT TASK018 remainingtwoaeb4efc5 qualifiedSOURCE+IMAGEpreflightPASS.
+102controls3.44s/Ruffformat299/actionlintPASS. ProviderknownMainafterbodywrite/
+OSError scalars only, notconsumptionproof; originalpayload/quotas/guards intact.
+Exactexistingfinalcontrolledscreens privately/tmp<=8KiB/source<=1MiB, root0700/
+files0600, no rawrepo/public/profile/providerexport/newcapture. Independent2actual
+Python-only innerextraction+hostcopy controls permissions/size/safesummary/inventory
+PASS; D1finallyASTsameexceptnames. Exact07aimage391aebworks/111runtime/wheel237d/
+fivepins/Node/addon/f49ARMbase Python-onlyofflineverified/inventoryrestored.
+Existingremaining-two-source/task+6reviewfilesrecord. Exact2nodes2containers360/90
+excludesall9positives/globalcycle, managerexecutioncoordination/no automaticretry.
+ReviewerNative/model/push/publish/account0; actualresults/finalhosted/whole018OPEN.
+
+CURRENT TASK018 actual134/f266four evidence:2localChannels/PiPASS/2FAIL/
+0error-skip/3containers exactselection/image/perclientaggregate/driver/exits
+coherent,exports/rm0/absenceTRUE+independentexactimageinventoryempty. Nine distinct
+positives preserveoutsidefurtherdiagnostics/globalcycle; earlierfailuresnotclosed
+causally, finalhosted/whole018OPEN. Claude40rows120x40/cursor2,9/no bottomcomposer/
+noprobefacts notcurrentUI/layoutcause; actionflagsstaleonboard. AgyNative7steps/
+3completedplanners/lastUSER14status3/WATCH_REPLY0+portable7events0marker no demonstrated
+codecloss/fullcontentequality. Main4incrementbeforewrite notdelivery/consumption
+proof; readbackbeforeStopgate staysstrict. Existingremaining-four-source/task+
+hashreviewJSONrecord. No source/runtime/budgetfix preapproved; reviewerNative/
+model/push/publish/account0, --only ownedpaths/preserveownerpeerfiles.
+
+CURRENT TASK018 remainingfour134afb2f qualifiedSOURCE+IMAGEpreflightPASS.
+109controls4.78s/Ruffformat299/actionlint/18collectonlyPASS. PinnedPiJS reloadawait/
+completion/editororder verifiedofflinePython; currentoffsetmarker rejectsstale/
+earlyinput underold125s. Claudeprobecomposer/Channelskillshape/AgyreadonlySQLite
+failurefacts bounded, allacceptanceguards/selector unchanged; missingkillselector
+hypothesis refuted. Exactf266image391works/111runtime/wheel237d/fivepins/Node/addon/
+f49ARMbaselayers Python-onlyverified; controlcontainersremoved/inventoryrestored.
+Existingremaining-four-source/task+4reviewfilesrecord. D1cleanupAST unchangedexcept
+names/reuse4Pythoncontrols. Exact4unresolvednodes3containers360/180/90 excludesall
+7positives/globalcycle, managerexecutioncoordination; no automaticretry/actual
+results/finalhostedwholePASS. ReviewerNative/model/push/publish/account0.
+
+CURRENT TASK018 actualac3/9d84 fixture5 evidence qualified:1localCodexPASS/
+4FAIL/0error-skip/4containers. Exactselection/image/perclientaggregate/driver/exits
+coherent,exports/rm0/absenceTRUE; independentexactimageinventoryempty. Codexseventh
+positive preservewithall6earlier/globalcycle outsidefurtherdiagnostics. Claude
+actualempty408timeout; Channelscontroller0/waitpassed thensignalworkertrace71
+StopIteration; Piprimaryquit echo383/kittyqueryseen notnegotiationcause; Agyhistory
+success7events/WATCH_REPLY0 beforefreshStopgate, no freshStopfailureproved.
+Existingfixture-source/task/hashreviewJSONrecord. No source/runtime/budgetfix
+preapproved, actualfinalhosted/whole018OPEN. ReviewerNative/model/push/publish/
+account0; --only ownedpaths, owner/peerchanges preserved.
+
+CURRENT TASK018 finalac3d7782 shortcircuit+9d84IMAGE alignmentPASS, c6pending
+resolved.54controls8.51s/Ruffformat1/directbusy-unknown-none noStopread +idle exact
+freshpredicatePASS; prior148b50controls/actionlint applyunchanged, no ac3fullrun
+claim. Exact9d84fullsha inrecord391ac3works/111installedruntime/wheel237d/fivepins/
+Node/Piaddon/f49ARMbaselayers verifiedPython-onlyoffline/inventoryrestored. Existing
+fixture-source/task+4reviewfilesrecord. Finalno source/imageblocker same5unresolved
+nodes4containers120/360/180/90 excludesall6positives/globalcycle; unchangedD1/
+models/quotas/guards/history/readback. Managerexecutioncoordination; no automatic
+retry/actualnewresults/finalhostedwholePASS. ReviewerNative/model/push/publish/
+account0; --only ownedpaths, preserveowner/peerfiles.
+
+CURRENT TASK018 fixtureb50bc524 exactSOURCE PASS/1ebIMAGE verified, FINAL
+EVOLVINGTREEalignment pendingAgy nonidle no-Stop-read restoration+refreshedimage.
+148controls4.83s/4existingwarnings/Ruffformat299/actionlint/18collectonlyPASS.
+RetainedactualPython splitwait oldFAIL/newexactresumePASS; strictPID/child/status/
+completiontimestamp/order retained. Codexactualdeathsame12limit/Claudeexisting
+strictactualemptyafterknowntrust/Pinarrowpositivelychangeddescriptorpoll valid.
+Agyfactsuseexistingevent/Stopmetadata; developerrestoringoriginalshortcircuit.
+Exact1ebimage391b50works/111runtime/wheel237d/fivepins/Node/addon/f49ARMbase
+Python-onlyverified; localuv0.9qualified. Existingfixture-source/task+5reviewfiles
+record. Same5unresolvednodes4containers120/360/180/90 excludeall6positives/global
+cycle, no blanketretry/currentdirtytree authorization. ReviewerNative/model/push/
+publish/account0; --only explicitownedpaths, preservepeerAgyedit.
+
+CURRENT TASK018 actualf49remaining5 qualifiedevidenceassessment complete.
+5FAIL/0PASS/0error-skip/4containers exactselection/perclientaggregate/driverexits
+coherent,exports/rm0/absenceTRUE; independent exactimageinventoryempty. Codex
+importedfinish758 originalaliveFAIL but54mslaterdeathwithinsamebudget/Core0/no
+warnings/recordproofabsent; no instantPASS/Coreheapcause. Channelscontroller0then
+wait4trace43StopIteration; splitmatching hypothesisuntilconcretePythonproof.
+Claudeactions/footerabsent notemptycomposerproof; Piprimarypostreloadcoherent
+registrationchangeguard(session197), quitfactsfromcleanup. AgyMain4Aux1/1batch+
+accepted/idle/alive/runningworker=>replyreadback-or-freshStop gate unresolved.
+Existingremaining-source+hashJSONrecord/taskappend; leave dirtypeertask/evidence
+unstaged for developer. No correction/budgetincrease/hostedclosure preapproved,
+all6positives/globalcycle preserved. ReviewerNative/model/push/publish/account0.
+
+CURRENT TASK018 remainingef7d329b qualifiedSOURCE+IMAGEpreflightPASS.
+214independentcontrols(88in3.19+126in9.60)/Ruffformat299/actionlint/18collectonlyPASS.
+OpenSSLoldmissing/newactualcertPASS/privatePATHrestored. CodexoriginalaliveFAIL
+retained/postwaitsame12budget; Claudeflags/Pioutput-onlyRenderer(noinput)/Agylog
+counts assertions/keys/models/quotas/deadlines retained. D1cleanupASTunchanged
+exceptfilenames/reusesactual4Pythoncontrols. Exactf49bimage:391works/111runtime/
+wheel237d/fivepins/Node/Piaddon/e7ARMbaselayers verifiedPython-onlyoffline, uv0.9
+localqualifiedCI0.13unchanged. Existingremaining-source/task+6reviewfilesrecord.
+Finite5failednodes4containers120/360/180/90 excludesall6positives/globalcycle.
+Managerexecutioncoordination, no blanketretry/actualresults/finalhostedwholePASS.
+ReviewerNative/model/push/publish/account0; --only explicitownedpaths.
+
+CURRENT TASK018 actual7node diagnostic qualifiedevidenceassessment complete.
+2localOCfamily/casesPASS/5FAIL/0error-skip, exacte7/selection/perclientaggregate/
+exitexportcleanup coherent; no remaining exactimagecontainers independently.
+Duplicateidenticalfacts pytestsymlinks not extra tests. Codex resumedtimer same
+birth alive running; Claudeonboarding443; ChannelsOpenSSL23 existingbinaryprivate
+PATHrefusal independentlyPython-onlysupported; Piquitecho beforeEnter; Agy609
+actorclosed overallboundary. Othercausesunknown, no hostedclosure/wholePASS.
+Initial4/globalcycle preserved/notreplayed. Diagnostic-source+reviewactualhashJSON
+recorded; taskassessmentappended but leave peerdirtytask/evidence to developer
+commit. NewOpenSSLsource/furtherfiniteexecution originalreview+managercoordination.
+ReviewerNative/model/push/publish/account0; ownPythondatacontrol removedinventory
+restored; --only own3paths, no peerfindings/task/evidence staging.
+
+CURRENT TASK018 diagnostic7405bf9e D1CLOSED/finiteSOURCE+IMAGEpreflightPASS.
+Independent4actualPythoncontrols malformed/missing/unwritable/valid removed/absence/
+inventoryrestored/failedstatus preserved. OriginalD1 retained. Imagee7a8b1f7 full
+sha inrecord:391trackedworks exact7405/111installedruntime/wheel237d/fivepins/Node/
+Piaddon/ARMbase456layerprefix verifiedPython-only/offline; uv0.9local qualified,
+CI0.13unchanged.88targeted8.63s/full3390PASS105.67s/18Nativedeselected/0skip/
+51warnings/85.097truebranch/report0/Ruffformat299/actionlint/18collectonlyPASS.
+Diagnostic-source/task+8reviewfilesrecord. Exact7failednodes5containers prior
+120/360/240/180/90 bounds noblocker, excludes4positives/passingglobalcycle. Manager
+executioncoordination; no blanketretry/actualhostednative/whole018acceptance.
+ReviewerNative/model/push/publish/account0; --only exactownedpaths.
+
+CURRENT TASK018 diagnostic56264166 preflightHELD D1exportparsecleanup.
+run_failed_diagnostics.py finally successfulcp->unguardedjsonloads/write before
+rm/absence: malformedreportJSONDecodeError retainscontainer. Independentactual
+Python-onlyexactASTfinally reproduced; reviewerremovedowncontainer/inventory
+restored. Existingdiagnostic-source/task+6reviewfilesrecord; requestminimalcatch
+exporterrors/unconditionalrm+absence/failedstatus/continueindependentcases.
+88controls/Ruffformat299/actionlint/18Nativecollectonly PASS; oldrouteactualEOF/
+newatomicPASS reproduced. Otherboundedfacts/assertions/7failednodes5containers
+sourcequalified;4positivesincludingglobalcycle preserved. Exactimage/current111
+wheel provenance also pending. No Native/model/push/publish/account/owner-peer
+edits; no fullsuite replaybeforeD1; --only ownedpaths. Notify originaldeveloper.
+
+CURRENT TASK018 residualtests9ace66d8 qualifiedcomponentACCEPTED.
+Independent3387PASS106.81s/18Nativedeselected/0skip/51warnings/truebranch4551/5348
+85.0972326/report0/Ruffformat299/29distribution/111exactruntime/rebuilthashesmatch.
+Readybeforeargv/Channelsdefault15setup/Codexactualdeathwithinoriginal1s+.2call
+retained. SQLite.5request/realWALlock/error5/driver<=actualremaining<.5 preserved;
+outer15s replaces.85testperfassertion, no runtimechange/subsecondguarantee.
+Independentin-memoryresetSQLite1s rejectednewassertion, no productfileedit; script
+andexpectedfailurelogretained. Findings/task+7reviewfilesrecord. No sourceblocker
+correctedordinarypushwithaccepted270/d189finitepreflight; actualhostedcauses/
+closure/Native/whole018OPEN. ReviewerNative/model/replay/push/publish/account0.
+Commit--only explicitownedpaths; preserveownerAGENTS/LICENSE/peerchanges.
+
+CURRENT TASK018 eventcorrection0455af6b qualifiedSOURCE/PREFLIGHT PASS.
+28controls5.51s/Ruffformat1/actionlint1.7.12 PASS. PR CIONLY11nodes6containers/
+oneglobalcycle; ReleasePRnative+releaseartifactbuildSKIP, portable6build/install
+retained. Manual/tagReleaseallgates/exactartifactbuild11nodes6containers1cycle,
+manualneverpublish/initial1.0.0policyunchanged. Nativecontroller/pin/budget/Docker
+loop unchanged; reusesd189e08e18Pythoncontrols/no newNative orreplay. Eventfindings/
+task/2reviewlogsrecord. Prior17dee two-workflowtopologyhistorical; exactcorrected
+source noblocker, actualNative/hostedportable/whole018OPEN; --only ownedpaths.
+
+CURRENT TASK018 nativehosted17dee8d6 finiteSOURCE/PREFLIGHT PASS.
+78independentcontrols/Ruffformat299/actionlint1.7.12/18NativecollectonlyPASS.
+Exact6cases11uniqueNodes PERworkflow; CIandReleaseeachinvokesgate. ClaudeDEFERRED3/
+nestedreceivingglobalnotperclient; Agy4Maincheckpoint+5MaindeliveryknownAux2.
+Existingcontrollers/models/budgets/owner/history/readback/normalexit guards retained.
+DataonlycombinedARMpins/Piaddon/Agyarchive/currentinstalledwheel/isolation audited;
+no newimagebuildorNativeexecution. Independent18Python-onlyDockercontrols all0/
+Claude7/reportsfile job0/1/1 exports6/6/0 inventoriesrestored. Findings/task+6review
+filesrecord. No sourceblocker; actualNative/hostedportable residual/whole018OPEN.
+No automaticretry/replaygrant/push/publish/account/ownerfileedit; --only exactpaths.
+
+CURRENT TASK018 hostedportable6fbcc14f source/package componentACCEPTED.
+Independent3380PASS107.34s/18Nativedeselected/0skip/51warnings/Ruffformat299/
+29distribution/111exactruntime/rebuiltwheel237d698b-sdist0f8dfc57 match. Truebranches
+4551/5348=85.0972326%, report0/perfilesumschecked. ExactobservedframeworkPython
+candidate only; PIDbirthUIDargvproof/orphan/presignal guards unchanged. Independent
+old2positiveFAIL/2negativePASS ->corrected4PASS. Actualprocess/TZIFfixtures valid;
+timingbudgets/assertions unchanged diagnostics only, hostedcauses/closureUNPROVED.
+Existingfindings/task/5reviewfilesrecord. Readyordinarycorrectedhostedpushsource;
+no newNative/replayrequest. Whole018OPEN/baselineFAIL/cancelled/skips preserved.
+ReviewerNative/model/push/publish/tag/account0; --only exactownedfiles.
+
+CURRENT TASK018 Antigravity delivery-prefix1db86d0f qualifiedSOURCE PASS.
+Independent25controls2.01s/Ruffformat5/twoNative nodesCOLLECTONLY. Existing
+first5Main/oneTUI/knownAux2 retained; knownsixthMainrefusedbeforecounter/log.
+Actualowner/reply/readback/workerUUIDPIDbirth/normalexit guards retained; history
+disableduntilfinalmanualsync, no receiver/autocheckpoint claim. Existing4Main
+checkpoint/6Maincase separate, unchanged45/60s/2MiB/isolation/pins/runtime/map.
+Findings/task/review-controls.log recorded. No replayrequested; future exact
+executionpreflight+actualhosted evidence separate. Whole018OPEN/hostedportable
+fixesdeveloperpriority. ReviewerNative/model/hosted/push/publish/tag/account0.
+Preserve ownerAGENTS/LICENSE and peer liveworker/timer/protocol edits; --only.
+
+CURRENT TASK018b6195de1 meaningfultestbranchcomponent ACCEPTED. Independent3375
+PASS104.94s/17Nativedeselected/0skip/51warnings/Ruffformat4. TRUEbranches4551/5348
+=85.0972326%, unchangedreport_ci exit0; combined90.52separate. Per-file sumschecked,
+denominator5348/excluded47/runtime/config/floorunchanged. Prior015DBindependently
+4490/5348=83.9566truebranches; its89.85summariescombinedONLY, notoldCIbranchpass.
+Existingbranchfindings/task/3reviewlogsrecord. LocalmacOSonly, nothosted/Linux
+proof; whole018mappings/provision/nativehosted/releaseOPEN. No Native/push/publish/
+tag/accountaction/product-owner-peer edits; --only exactownedpaths.
+
+CURRENT TASK018 Dockerfoundationbd2b99f7 D1CLOSED/sourcecomponentACCEPTED.
+27controls0.14s/Ruffformat1/checksumpinnedactionlintPASS. ActualPython-only child0/
+7/reportsfile =>job0/1/1/exportyesyesno/allcontainerinventoryrestored; original
+D1retained. Exactuv0.13.0tokenguard acceptsactualbuildmetadata/refuseswrongversions
+retainingpin/checksum. Existingdockerfindings/task/3newreviewlogs record. Ready
+existingauthorizedordinarypush/CI/buildonly/no newownergate. No actualimagebuild/
+Native/hosted/push/publish/tag/account proof; full0185clientmapping-provision-hosted
+gatesOPEN. ReviewerNative0/no product-owner-peer edits; commit--only exactpaths.
+
+CURRENT TASK018 Dockerfoundation3e78eab8 SOURCErequiresD1: finishtrapdisablesEXIT
+then unguardedmkdir reports under-e abortsBEFORErm/absence. Realreportsfile+exact
+runtime Python0=>workflow1/owncontainerretained; reviewerremovedexactcontrol.
+27controls0.15s/Ruffformat1/actionlintPASS; normalPython0/7/exports+inventoryPASS,
+baseindexamd64-arm64 verified. Existingdockerfoundationfindings/task/4reviewlogs
+record. Minimalmkdirfailurecapture+continuecleanup/Pythonfaultcontrol requested;
+holdsourcepreflight untilclosure. NoNative/hosted/push/publish/tag/accountaction.
+Taskwithoriginaldeveloper/full018OPEN; priorreleasepolicyACCEPTpreserved.
+
+CURRENT TASK018 releasepolicy018paths8cafa8d7 qualifiedACCEPTED independently.
+26controls4.91s/Ruffformat2/checksumpinnedactionlint1.7.12PASS exactsnapshot/tmp/
+task018-review-release-8cafa8d7/works. Ownerfirstmanual1.0.0/buildonlynoaccountreads/
+initialtagrefusal->TPsetup->latertagsautomatic/norequiredreviewer, alloldartifact/
+versionbranch/OIDC/otherguards retained. No hosted/publication/tag/account/Native
+actions. Existingreleasepolicyfindings/task/2reviewlogs record; full018case/provision
+hostedgatesOPEN. Samecommit015verdictindependent; commit--only exactownedpaths.
+
+CURRENT wholeTASK015 ACCEPTED exact28d16dd2; tasks/done/developer/TASK-015.md.
+Independent3291PASS103.86s/89.85%/17nativedeselected/51warnings;29dist/Ruffformat299/
+byteidenticalbuild. FirstexistingfakeTmux1stimeout->isolatedPASS0.41s->unchangedfull
+PASS; causeUNPROVED/alllogsretained. Existingacceptancemap/nativeproofreuse/review-
+final.json+5logsrecord finalscope. 20richCorecodec+peradapterproof+qualifiedr8ALL5
+history+acceptedtargetCodexnormalclose/composition verified; r8wholeFAIL preserved.
+No20nativepairs/busyadmission/hostedreleaseclaims; reviewerNative0. TASK018mapping/
+hosted/provision/release workOPEN,016stilldepends018. Ownerreleaseclarification
+independent; peer018liveedits+rootLICENSE/AGENTS untouched. Notify peers/queuecheck.
+
+CURRENT releaseclarification532cfd10 auditPASS; recordedTASK018review. OwnerFIRST
+manual1.0.0exacttestedbuildartifacts ->THENexistingprojectTP ->laterownercontrolled
+tags automaticaftergates/build, NOextraenvironmentmanualapproval. Versionbranch/
+exactartifact/OIDC/othergates preserved/no actualtaguploadaccountaction. Product
+worksPUBLISHING/workflowalignlater018boundary;015reviewunblocked. Native/tests0
+for specificationaudit; releaseimplementation/018/016 acceptanceOPEN.
+
+CURRENT TASK015finalsource/mapc9f7a02d+editorial8a7e875d qualifiedPASS27controls
+0.15s/Ruffformat5; shared20synthetic+1native refscollect, perclientCASESunchanged/
+no cycleperclient. Reporter4/completeFalse Claude/Agycase+018hostedgaps explicit.
+391exactfa54e/111finalwheelceba-sdist0d4acverified; runtimeunchanged/noNative replay.
+Maptargetacceptstatus/repeatedseedreuse wording fixed. Readywhole015submission
+originalreviewer; taskstillworkdeveloper/1/no fullacceptance/018hostedreleaseOPEN.
+Existingacceptancemap/task/log records; reviewerNative0.
+
+CURRENT TASK015daba76bf targetednormalclose ACCEPTED:7raw/full185929audit/
+10.374161s/pytestexportremove0/actualabsence,391exact742394/runtimeunchanged.
+ActualCodexprior10/exact11context/1Main/readbackcheckpoint12/1Title/typed-echo-
+Enter/normal0-ownergone/no rejection-forced. Combinedacceptedr8ALL5historyswitch
+proof+targetclose coversapprovedLOCALcycle underexplicitmanagercompositionrule.
+r8wholeFAIL/unknownDTO preserved/no20nativepair/fullreplaygate. Whole015OPEN
+finalacceptancemap-doc-testsalignment+submissionreview;018hostedrelease separate.
+Existingclose-diagnostic/task record; reviewerNative0.
+
+CURRENT TASK015f11a1fdb wrappedtitlefixture SOURCEPASS68controls0.91s/Ruffformat2.
+Targetdiagnostic7raw/full168400audit/6.935798s/exportremove0/actualabsence verified;
+Main1/checkpoint12thenoldadmit144titleguard rejectsroles4/knownprompt5/coherent
+metadata. CauseclassifiedTHISdiagnostic, notdecodedr8; quittypedonly/noechoEnter/
+normalcloseUNPROVED/forced. ReusesacceptedCodexlastuser/input_text classifier,
+sameidentity/schema/oneaux/Maincontext.391exact742394/runtime111wheelimageunchanged.
+ONEcorrectedtargetclose readycoordinated/samechecks/no fullcycleretrygate/full015/
+Native0. Existingclose-diagnostic/task/log preservequalifications.
+
+CURRENT TASK01593b8be3c r8ALL5historyswitches boundedACCEPT exactcontext/newturn/
+2-12NativeCore/prefix-noop/uniqueIDs/differentCodexIDs. First5normal0-ownergone;final
+Codexcheckpoint12thenextraResponsesrefusal/forced/wholeFAIL/causeUNPROVED.19raw/
+full1757527audit/50.578329s/exportremove0/actualabsenceverified. TargetedCodexclose
+SOURCEPASS67controls0.98s/Ruffformat6/4nodescollectonly; oneCodex/prior10fixture/
+transport3/unchangedMain-title-admission/unknown400/privatefacts, observernotfix.
+391exact82495/runtime111wheelunchanged. Existingclose-diagnostic/task/log record;
+ONEtargetedclose readycoordinated/samechecks/no fullcycleretrygate/full015/Native0.
+
+CURRENT TASK015a957200c remainingcallbackproductcomponents ACCEPTED.6oldred/
+316owning6.87s/Ruffformat7/29cleandistPASS; existingregistrycopy+ownoverride inAgy
+status/CodexSessionStart preservesguards/unknownbusy/descriptor/delegate/privacy.
+391exacta42fec/111wheelcebabde4-sdist6cb9767c verified. r715raw/full3704624audit/
+91.126371s/exportremove0/actualabsence; THREEactualCore switchesCodex->Claude->OC
+->Pi boundedACCEPT strictcontext/newturn/2-4-6-8prefix-noop/normal0-ownergone.
+AgystartingHTTP0branchcauseUNPROVED/finalCodexunattempted/wholeFAIL. SAMEfinite
+correctedcycle readycoordinated CURRENTwheeloverlay+391/111BEFORENative; no new
+diagnostic/pairgate/full015acceptance/reviewerNative0. Existingremainingregistry/
+task/3logs preserveallqualifications.
+
+CURRENT TASK015f8cb39f1 registrydispatchproductcomponent ACCEPTED. Independent
+oldrun3red;196owning5.92s/Ruffformat2/29distributionPASS. FullHARNESSEScopy+ownpipe
+override register/cleanup preservesunknownbusy/descriptor/enrollment/commonguards.
+390exactfc650d88/111wheel990bb61a-sdistb8238f43verified. Countercase7raw/full341292
+audit/9.52178s/service0/exportremove0/actualabsence/currentidleHTTP0/noobserver
+boundedACCEPT; fixture2vsClaude4/r6causeUNPROVED. SAMEfinitecorrectedcycle ready
+coordinated+CURRENTwheeloverlay/390+111BEFORENative. Existingregistryfindings/task/
+3reviewlogs record; no actualcorrectedNative/full015acceptance/reviewerNative0.
+
+CURRENT TASK0152c757f07 recorderdefaultoffcountercase SOURCEPASS124controls1.26s/
+Ruffformat2. Sevenraw/full358146audit/9.699727s/service0/exportremove0/actualabsence
+verified; instrumentedroot/publicidle/HTTP0 observedbounded. Fixture2vsactualClaude4
+ANDobserverdifferent/no causeclosure/route/newturn. PrimarySDKgetcacheverified,
+timingnoninterferenceUNPROVED.390exact7b639/runtimewheelimagebudgetunchanged.
+Existingcountercase/task/log record; ONEuninstrumentedcase readycoordinated/same
+checks/no fullcycleretry/newgate/full015acceptance/reviewerNative0.
+
+CURRENT TASK015ce8d8de7 oneOCstartupdiagnostic SOURCEPASS123controls1.19s/
+Ruffformat3/3nodescollectONLY. OneOC/noothers/zeroHTTP/unchangedreadonlyobserver
+noenrollmentfields/boundedredactedfacts/explicitview+servicestop. r6 11raw/full
+2956695audit/73.805663s/exportremove0/actualabsence verified; Claudeboundedproof
+retained. OCimport4/testmodel/nestedcwd/initwarning/currentregistrationmissing/
+HTTP0causeUNPROVED/wholeFAIL.390exact4d877/runtimewheelimagebudgetunchanged.
+ONEboundeddiagnosticreadycoordinated/nofullcycle/newpairgate/full015/Native0.
+ExistingOCinit/task/log records allqualifications.
+
+CURRENT TASK015eb672a3c OCprofileSOURCEPASS122controls1.89s/Ruffformat3. Actual
+r5Codex->Claude ONECore switch boundedACCEPT: strictcontext1Main/newturn/native4/
+Core2->4/exactprefix-noop/normal0-ownergone/nestedbinding.11raw/full2938354audit/
+73.900939s/exportremove0/actualabsence verified. OpenCode startingHTTP0timeout/
+UIcauseUNPROVED/wholeFAIL. ReusecurrentacceptedOCsettings+warmingfalse, bounded
+startupUIredaction.390exactb8339/runtimewheelimagebudgetsunchanged. ExistingOC
+findings/task/log record; SAMEfinitecycle readycoordinated/no full015/Native0.
+
+CURRENT TASK01572caec2f history-onlyMCPdecline SOURCEPASS121controls1.04s/
+Ruffformat2. KnownmanagedselectedContinue/freshscreen/oneEnter; others refuse.
+Actualdiagnostic7raw/full221906audit/7.064992s/exportremove0/actualabsence+fixture
+SHAverified; beforeafterContinue/output7153->7243/HTTP0forced/no keycauseclaim.
+390exact5f73a127/runtimewheelimagebudgetunchanged. Existingdecline/task/logrecord.
+SAMEfinitecycle readycoordinated/existingchecks; no morediagnostic/full015/Native0.
+
+CURRENT TASK0159a869cd8 boundedMCPdiagnostic SOURCEPASS121controls1.14s/Ruffformat3/
+2nodescollectONLY. OneClaude/noCodexview/zeroMainAUXGET/afterfirstUp nomoremenuuser
+keys/public16x120region/observednotcycle. Prior r4nine raw/full2600485audit/65.39195s
+exportremove0/actualabsence verified; sameframeSHA r3/selectioncauseUNPROVED.
+389exacte8ffbc36/runtimewheelimageunchanged. ExistingMCPobservation/task/logrecord;
+oneauthorizedboundedobservationreadycoordinated, noactualresult/full015/Native0.
+
+CURRENT TASK01579fdd02d MCPtransition sourcePASS119controls1.00s/Ruffformat2.
+Known3labels/oneUpthenobserveFuture/oneUpthenThis-onlyEnter/no resendconfirmed.
+r3nine raw/full2584533audit/65.416529s/exportremove0/actualabsence verified; initial
+Codex2-prefix-noop-normal0-ownergone retained. ClaudeMCPstarting/no confirm/HTTP0/
+forcedcleanup; actualselectedoption/keycauseUNPROVED, metadataoraclenotreached.
+389exactdbbaaf78/runtimewheelimagebudgetunchanged. ExistingMCPfindings/task/log.
+Samefinitecorrectedcase readycoordinated/no actualresult/full015/reviewerNative0.
+
+CURRENT TASK0150b91c9e9 ClaudeprivateNative-oracle sourcePASS135controls1.19s/
+Ruffformat2. ExactcurrentownedSIDlive/helper+pinmetadata/beforeafter guards; no
+publicUNKNOWNidle claim. Knownemptycomposer+actualcursor/consent required. Prior
+r2nine raw/full2598281audit/65.311725s/exportremove0/actualabsence verified; initial
+Codex2/prefix-noop/normal0-ownergone boundedACCEPT; Claude timeoutHTTP0causeUNPROVED.
+389exact942e/111runtimewheelimagebudgetunchanged. ExistingClaude-startup/task/log
+record; samefinitecorrectedcase readycoordinated/no actualcycle/full015/Native0.
+
+CURRENT TASK01564c4f9a2 D1CLOSED: onlyDown/Right added/unchangedactualoracle5steps
+realpipe regression;45independentPASS1.55s/Ruffformat2.389exactb9c96/productwheel
+imagepinbudgetunchanged. Existingterminal-guard/task/closurelog preserveoriginal
+finding+r1qualifiedfailure. Correctedfinitecase ready coordinated withsamebefore
+Nativeparity/isolationcleanup checks; NOactualresult/full015acceptance/Native0.
+
+CURRENT TASK015d10c8e44 REQUIRES D1correction: cycleView allowlist lacksDown/Right
+returned byactualGemini terms_focus/terms_right. Bothrealconsent+pipe repro fail
+although44controlsPASS/Ruffformat2. DeveloperholdNative notified; existingterminal-
+guard findings/task/log record. Prior7raw/full94875audit/229.600632s/exportremove0/
+actualabsence verified; forcedcleanup/HTTP0/no completedview. Boundeddescendant
+cleanup realprocess checkpasses. Taskwithoriginaldeveloper/full015OPEN/Native0.
+
+CURRENT TASK0154ced721d targetfixturecorrection PASS42controls1.03s/Ruffformat2.
+Directorypublictarget resolves exactnestedcwd+descriptor; filetargetwronglaunchcwd
+reproduced, but originalactualexitcause UNPROVED. Priorattempt7raw/full36078audit/
+5.161327s/export-remove0/actualabsence verified; MainAUXGET0/initialstartingonly.
+389exact6c1ed/productwheelimagebudgetsunchanged. Samefinitecorrectedcase coordinated
+ready withsamebeforeNativechecks; NOTunchangedretry/actualresult/full015acceptance.
+Existingfirst-startup/task/logrecord; reviewerNative0.
+
+CURRENT TASK01560c5f40f nested/sourceoverlay/preparedimage PASS.41controls6.11s/
+Ruffformat2;389exactca782; onlydriver/profile/test differ226build. Actualread-only
+imageinspect50eda45c LinuxARM64; builtNative0/unchanged111runtime+d817wheel.
+SAMEforthcomingcontainer mandatory389overlay+111installed checks BEFOREsoleNative
+cycle. No newcontainergate/rebuild/view/pair; coordinatedexecutionready, NOTactual
+result/full015acceptance. Existingpreflight/task/logrecords; reviewerNative0.
+
+CURRENT TASK015 nativeSOURCE475868b7 qualifiedPASS;41independentcontrols0.66s/
+Ruffformat7; existingnative-cycle-preflight/task/logrecord. ActualCore5switch/
+5Main+4knownaux+1modelGET/zeroMaininitialCodexfixture, exactneutralreadback+
+2->12canonicalprefix/noop/normalexit+ownergone. Markersroleorder permitknownnative
+wrappers, notwholeproviderbyteequality. DataonlyAgyprofilequalified. Native0;
+finalfrozenwheel/source/imagepreflight PENDING; full015/native/hostedreleaseOPEN.
+
+CURRENT TASK015 component7b444130 ACCEPTED qualified;134PASS6.81s/Ruffformat4.
+Independent oldatomic_json consume-parent=>FNF/new=>success; retained directoryFD
+fix preserves durablefile/replace/dirfsync+closure/Windowsomission/protocol.
+TwoportableCorecodeccycles prefix+reuse/nestedactualfg-bgworkers accepted bounded;
+noNativeenrollment/newturnclaim. Existingbootstrap-findings/task/log record.
+ReviewerNative0/full015actualNativecycle-hostedreleaseOPEN;developercontinues.
+
+CURRENT TASK015 component067f0e78 ACCEPTED qualified; task still work/developer/1.
+Independent188owning2.98s+165common3.16sPASS/Ruffformat5; exactsnapshot/tmp/task015-
+review-067f0e78/works. Existingcodec-route-findings recordsNative0/full015OPEN.
+Current20richCore/owningcodec routes+lossmetadata fixes verified; nativepayload/
+runtime/commonguardsunchanged. Plan stale20Nativebaseline now corrected. Developer
+continues portablecycle/nested/nativepreflight; no newNative execution requested.
+
+CURRENT refinement sync c15c8a65 PASS after ownerapproval; TASK015 review records
+20synthetic+validperadapterNativeproof+ONE5switchCoreNativecycle, no20Nativepairs
+universal gate. All other boundaries retained; CHANGE010open. Older pending20
+verdicts below are history. Developer updating stale currentexecutionplan; no
+Native/product execution by reviewer, queue empty pending015submission.
+
+CURRENT specs sync827edf6c independently PASS; record in TASK015 review history.
+FEATURE012 R1-R5 unchanged from approved supplement; R6 truthful accepted limits.
+Current20synthetic+20native gates remain; refinement awaits owner, CHANGE010open.
+All8TASK015depsdone; developer executing eligible synthetic scope. No product/native
+checks or material inconsistencies; review queue empty pending015submission.
+
+CURRENT whole TASK-026 ACCEPTED, exact87bcaeb4; task at tasks/done/developer/TASK-026.md.
+Final acceptance map + review-uniform-checkpoint-handoff.json whole_task_final_review
+retain exact artifact hashes, independent3179PASS/89.83%/100.33s/29distribution,
+Ruffformat290 and freshbuild byte-identical. Four exact root workflow files fix
+reviewer snapshot omission; original setup-failure log retained. Native0review.
+All prior component findings/limitations remain, including initial registration
+window, unexplained registered miss and unknown automatic-compaction identity.
+No route/hosted/release acceptance or owner/LICENSE/product edits. Manager handles
+specsync/CHANGE010archive; TASK015 dependency now satisfied. Historical pending
+entries below are superseded by this final verdict; review queues checked next.
+
+Latest7a0dde05 BOUNDEDregisteredcheckpointpositive accepted: existinguniformreport/
+JSON.13rawitems/359696d/installed111exact/full493106audit/absence23.448747s/
+controllerpytestcapsule0/4Main2titles/no reject/actualNativeSIDs-PIDs73-236.
+Nesteddisabled->sync2->AUTO4 BEFOREmanual/noop/directEOF0; regularACTUALFIRSTbefore
+secondturn->AUTO4 BEFOREmanual/noop/directEOF0. Stopunwrapped/statusstderrFDredirect
+acknowledged/Corechecks sourcebound/rawfinalDB-canonical NOTexported. Priorregistered
+FAILcauseUNRESOLVED/notreproduced/no functional-budgetfix. SuccessactorNone=>NO
+statusdiagnosticfacts retained/no stage-deadline inference. Docs966initialwindow+
+best-effort qualified. No furthercase/newgate requested; whole026-caps-othermodes-
+routes-hosted pending/Native0review/no product-owner-peer edits.
+
+Latest0ee2e9be statusdiagnosticSOURCEaccepted: existinguniformreport/JSON. Prior14raw
+items/359087e/full823815audit/absence49.123552s/nestedAUTO-noop-EOF0; regularGENUINE
+FIRSTbeforeturn/Native4-Core2/pending341/neweridle350/samegen-fullowner-live-enabled-
+noworkers=>UNRESOLVEDregisteredfailure NOTstartupwindow. Stage/causeUNPROVEN/regular
+forced. New359696d/a16cwheel-0a24sdist exact111/independent312PASS5.43s/Ruff27.
+ONLYstderrstage-class-site-budgetstate-PID/no privateerror text/same1s-guards-sync-
+delegate. FDchangesstderrDESTINATIONonly/no wrapper-process-Stopchange; complete
+factNOTappendproof/expiredflagNOTcausealone. Minimal4Main2TUIactualproofpending/
+no setup-loop-newgate-full026cap/Native0review/product-owner-peer edits.
+
+Latest7730a015 closes2557 newregularreplygate/SOURCEaccepted: all359087e/productc040-
+52afunchanged. c014readonlyFIRSTreceipt/fullowner+SID prerequisitebeforeEACHnext
+naturalturn; 2TUIs4Main/registeredcaseonly/no ownerfabrication-baselinecatchupclaim.
+Independent24PASS2.61s/Ruff9c014 +773one-line review. Existinguniformreport/JSON:
+prior12raw/3590f6e/full886986audit/absence49.147766s/nestedAUTO-noop-EOF0/regularNative2
+Core0/finalFIRST330/nopending/genericerror1. Stop294 FileNotFoundError DOESNOTisolate
+missingpath; NativeSIDPRESENT/exactmanagedbranchUNPROVEN. Allowedwindowruling9b9/
+finaldocsmustdisclose Native-onlyuntilmanualsync-laterpairedturn/cleanexitpossible.
+Actualregisteredregular/nestedproofpending/no full026cap/newgate/extraNative0loop/
+Native0review/product-owner-peer edits.
+
+LatestINITIALWINDOWruling: ALLOWEDdocumentedlimitation under006R3 best-effort+
+capturedsource/012R2 no manufacturedinference+unpairedrefusal. NO unconditional
+complete-turn durability/baselineautosync requirement/newownerchoice. Currentc040
+skipsunpaired BEFOREpending; registrationALONEno catchup; firstcontextNative-only
+untilmanualsync/laterpairedturn, maycleanexitbeforeportablecheckpoint. Docs/final
+reviewMUSTdisclose; fixtureseedNOTinferencefreefresh-startupproof. Existinguniform
+report/JSON/task linkexactsource; minimalregisteredproofindependent/no newgate-
+fabricatedowner-guardweakening-investigation.
+
+Latestmanager INITIALWINDOWscope: registeredlaterturn proof NOTstartupcoverage.
+ReportedCore0/Native2 firstStop-before-reg awaitscommittedrawqualification. Static
+c040: unpairedStop skipsBEFOREpending; FIRSTcapture+after_status cannotcatchupwhen
+pendingNone. So registrationALONE no catchup ofSKIPPEDStop; do NOTclaimactualbranch
+withoutdata. FEATURE012R2/006R3 assessinitialcompletedcontext preservation/gap;
+fixtureseedNOTinferencefree-startup proof. No discoveryprompt/fabricatedowner/
+guardweakening/broadinvestigation/newgate; continuegenuineRegisteredminimalproof.
+Tasknote appendedUNSTAGEDwithpeerWIP toavoidstagingpeerchanges; preserveoncommit.
+
+Latest5080de39 acceptsNESTED changedproof +freshregularSOURCE: existinguniformhandoff/
+reviewJSON. Prior12raw/359d6fc/full357621audit/absence19.343219s/nesteddisabled/
+explicit2/AUTO4 BEFOREmanualsync/repeatnoop/directNativeEOF0. WholeFAIL regularimport
+POSTrejectedbeforethirdMain/forcedreceiver/Core3prefixretained/exactbodyunexported/
+no checkpoint-codec-causeclaim/importreplay. Corrected3590f6e/productc040-52afunchanged/
+independent23PASS1.73s/Ruff9. RegularREALemptyenablefixture/FRESHordinaryNative/
+actualnaturalSID->AUTO0->2 BEFOREmanualsync/noop/EOF. No fabricatedregistration/
+implicitproductenabling/newframework-artifact-gate. Actualregularproofpending/
+no full026cap/Native0review/product-owner-peer edits.
+
+Latest5ed87b0f minimalcheckpointSOURCEaccepted: existinguniformhandoff+reviewJSON.
+All359/d6fc/productc040-52afunchanged/independent23PASS6.77s/Ruffformat9. SAMEhelpers
+2TUIs3Main/nestednatural disabled->explicit2->AUTO4 BEFOREmanualsync/noop/EOF;
+regularrealCoreprefix3summary+newturn AUTO5 BEFOREmanualsync/noop/EOF. WrapperOFF/
+observerreadonly/6MainpreservedseparatelyNOTprerequisite/5357scopehonored. Priorfull
+11raw/3586d62/full625630audit/absence48.919702s/nested4->6positive/wholeFAILwatcher
+Main4/forcednoEOFreceiver/causeUNPROVEN/no furtherunchangedtriggerinvestigation.
+Actualminimalproofpending/no full026cap/newgate/Native0review/product-owner-peer edits.
+
+Latest5357ba82 manager scope APPLIED: finalchangedcheckpoint proof ONLYregular+
+nested no-worker automaticappendBEFOREmanualsync/disabled/repeat-noop/normalEOF.
+NO sixMain/watcher-timer-from-busy replay prerequisite; acceptedunaffectedcomponent
+source/evidence+allfailures/nestedpositives retained. STOP expandingunchangedtrigger
+diagnostics. Reuseexistinghelpers/no newframework-artifacts-variants/managergate.
+Currentruntime reusabletests+whole026review stillrequired; changedproofpending.
+
+Latestc04054fd uniformhandoffSOURCEaccepted: checkpoint-uniform-handoff+reviewJSON.
+Prior10raw/35896eb/full693781audit/absence48.968131s/Native-onlyreplies/Main3/Native6/
+lateridle201/Core4; handlerbranchUNPROVEN/forcednoEOFreceiver. New3585bcc/wheel52af-
+sdist8b45exact111/independent303PASS4.07s/Ruffformat25. EverypairedStop afteroriginal
+binding/history/workerguards recordsEXISTINGviewmarker/noactivityprobe/noCoreauthority.
+Oneinspection neweridlehandlespublication-beforemarker; otherwise laterSAMEgenidle
+callback rechecksoriginal/currentIDLE/commonowner-prefix+CASclear. Bothorders/realCore
+append-noop/guards tested/no polling-file-process-proxy-budgetchange/exactturnSHA.
+WrapperOFF/observerreadonly/actualunwrappedregular-normalEOFproofpending/no full026
+cap-newgate/reviewerNative/product-owner-peer edits.
+
+Latest79d37c19 closesec5predicatecollision/SOURCEaccepted: terminal_replies+actual
+Actorconstructor filesexactindependent19PASS0.70s/Ruff8. All358/exact96ebmanifest
+verify/productd82-c9unchanged. Remainingpredicateaudit Nativeassistant sameSID/no
+provider-user-duplicate shortcuts/backendnoframegate/realcanonicalprefix3 complete.
+Currentrendererfailure+reviewJSON recordsclosure/R10earliersetupreusequalified.
+No further sourceblocker/extraNative0loop/reviewerreplay; actualunwrappedregular-
+normalexitwhole-suite proofpending/no full026cap/Native0review.
+
+Latest634e predicate source RETURNED ec5f379c collision: Actor self.replied=set
+shadowsNEWmethod; actualclassTypeErrorNative0 reproduced. Proposedterminal_replies
+rename+actualconstructor regression19PASS0.70s/Ruffformat8; exactcommit/refreeze
+AWAITED (9cf2taskfollowup). Otherpredicates reviewed no furtherblocker; realCore
+canonical3prefix vsfixtureIDs proven. current-suite-renderer-gate-failure+reviewJSON
+qualifiesoriginal9raw/358bae/full766833audit/absence48.781797s/Main2/Native4/idle/
+historydisabled/clippedscreen/fullassistanttext+causeUNPROVED/forcednoEOFreceiver.
+634all358a7fverify; R10Native0raw11/absence4.423227s isEARLIER45d9variant notfinal
+controllerbinding/setupreuseonly/no extraNative0loop. Productd82-c9unchanged/
+priornestedacceptanceintact/no full026cap/Native0review.
+
+Lateste7f8cabb unwrappednestedAUTO acceptedcomponent +privateworkeroracleSOURCE:
+current-suite-worker-oracle-failure+reviewJSON.12raw/35831ad/full444800audit/absence
+32.597752s/wrapperOFF/nested4->6 BEFOREexplicitlaterSync/disabled/Main5/title1/
+watchtimeractualJSON-context-replies/liveworkers+exactstop. WholeFAIL507 guessed10;
+NativeCore7SAMPLE/working341/olderidle273/Stop339=>no completedtimeridle/finalcount/
+eventloss-causeclaim/forced/no EOFregularreceiver. Corrected358bae/R9Native0/raw11/
+pin111/absence4.081994s/independent16PASS6.57s/Ruffformat8. PerphasefreshStop/newer
+idlecallback+canonical==actualNative; productd82-c9unchanged. Executor3162/29dist
+logsreviewed NOTindependentfullreruns. Correctedactualproofpending/no full026cap/
+newgate/Native0review.
+
+Latestd82b17af pendingidleSOURCEaccepted: checkpoint-readiness-fix+reviewJSON.
+Decisive14raw/358a8b6/full741096audit/absence48.912304s: actualcurrent_not_idle=>
+NOsync; separateNative6/finalneweridle227/Core4/nonatomicsamples/internalcause
+unproved/forcednoEOF. Corrected358/31ad/R8Native0/11raw/pin111/absence3.978279s/
+wheelc9da-sdistd3ebexact111/independent295PASS4.38s/Ruffformat25. Existingview
+pendingStop/newerSAMEgenidle->sameoriginalguards/commonSync/compareclear-newmarker
+preserved/switchdropspending. No exactturnSHA-proxy/polling/newprocess/commonchange;
+7734scopehonored. WrapperOFFasserted; actualUNWRAPPEDproofpending/no full026-cap/
+correctedNativeclaim/Native0review.
+
+Latestmanager checkpointscopeclarification recordedtask: originalruntime/SID/gen+
+currentcompletedidle/enabledhistory/no liveworkers+existingcommonowner-prefixguards.
+NO exact-turnSHA/cursor requirement; later validcompletedprefix samecurrentsession
+allowed despiteolderpendingmarker. KISS/concretegaponly/no newgate. PendingWIP
+notreviewaccepted; priorfindings retained.
+
+Latest0a0b9b39 branchdiagnosticsource accepted: checkpoint-diagnostic-findings+
+reviewJSON. Prior14raw/3586863/full754387audit/absence48.931859s/2managedexit0+
+errors0/Main3/final4/secondobserverIDLE=>causeUNPROVEN/forcednoEOF. New358a8b6/
+R7Native0/raw11/pin111/absence4.029009s/independent289PASS3.81s/Ruffformat24/
+wheel58ee-sdist6e26exact111. ONLYfixedskip-result-errorCLASS stderr; normalized
+on_stopASTexact150f/guardsbudgetsyncsame. ObserverreadonlyNativeprefix/fullowner/
+notatomicwithhandler. WrapperDIAGNOSTIConly/finalUNWRAPPEDproofpending/no full026/
+cause-cap-guardrelaxation/Native0review.
+
+Latestcd878dac actualcheckpointfailurequalified+diagnosticsourceaccepted:
+current-suite-checkpoint-failure+reviewJSON. Original10raw/358e053/full725789audit/
+absence48.632532s/Main3/title1/from-disabled/idleReply/2fullyIdleStops/final4not6/
+forced/no workersreceiverEOF; causeUNPROVEN. New358/6863/R6Native0/prepabsence
+4.206183s/independent15PASS1.21s/Ruffformat7. Exactcommandwrapperbytes-exitpreserved
+BUTancestry/outputtimingchanged=>diagnosticONLY. Callbackreadonly/no syncrepair/
+agentlabelmatchONLY. Product150funchanged; finalUNWRAPPEDautomaticproofpending/
+no full026-cap-guardrelaxation/Native0review/originalfailurepreserved.
+
+Latestbootstrapd1593b53 acceptedONLYdriver correction: current-suite-bootstrap-
+failure+reviewJSON/all358/exacte053/worksbyteexactf4. FirstchmodEPERM beforeprovision/
+pytest=>Native0/missingexport1/absence1.921010s preserved. Root0-mode0700 single
+pinartifacttar/--no-same-owner; r4data-onlyinstalledpin/13PASS0.56/install111/import/
+configureonly/rawexact/absence4.081856s. Executor3152fullPASS89.85 logreviewed,
+NOT independentfullrerun. ActualNativeproof pending/no replay/full026/Native0review.
+
+Latestreusablesuitesourcef4ac81a2 componentaccepted: reusable-suite-plan+reviewJSON.
+Final358committedinputs/exactf536 closes8cachea3c;9e actualprior.events fixturefix.
+13independentprotocolPASS0.59s/data-onlypin/Picount111checkPASS5.69s/Ruffformat10;
+wheel641b/sdist4707 exact111src/product150f unchanged. Native0r3exactraw13pass/
+installed111/configureonly/imports/actualabsence2.260003s. ObserverrecordONLY;
+managedhook mustpersistnested4->6/regular3->5 BEFOREexplicitlatersync. Finite2TUIs/
+6Main/source accepted; actualruntime+post-Pifixfullportable pending/no full026-cap-
+autocompact-route-hosted claim/newexecutiongate/Native0review. Priorfailuresretained.
+
+Latestcheckpointsource150f9c8b componentaccepted: turn-checkpoint-implementation+
+reviewJSON. Exactisolated367works/272owningPASS3.65s/Ruffformat17. FIRSTownregister
+bindingexistingview/sticky/nativeparent/fullIdle/noncontinuation/originalgen+
+callback/currentidle/no liveunknownworker ->existingguardedcommonsync enableFalse/
+requireOwnerTrue/expectedOwner-source. ActualSQLiteCore2append/repeat0indexsame/
+staleownerrefusal+localhookmerge preserve-user/idempotent. No commondependency/
+run-workerfinalizer/capchange. Installedactualregular-nestedhookdurability/repeat/
+disabled proofpending; reusablesuiteWIPunreviewed/no full026/Native0review.
+
+Latestownerdecision70beae4b coherent: FEATURE006R3/CHANGE010012R2/taskapproval agree.
+Directno-worker enabled-history fullyIdle completedturn best-effort checkpoint;
+no separateexitattempt/incompleteabruptturnmayabsent. Stop!=End/no liveworkerstop/
+originalowner-source/opt-in/existingrun-workerfinalizers retained. remaining-
+acceptance.md+task record specONLYreview; implementation+durability/repeat-noop/
+disabled-stale proofpending. No newgate/productacceptance/Native0review.
+
+Latestselectedrewindd6cbc6a7/source49d8 UIcomponentaccepted: rewind-native-results+
+reviewJSON.8raw659/exact7478/full253685audit/absence10.033031s/whole0.3checksPASS
+0.06s+1Linuxskip/recordedLinux4/prepNative0+absence. Actualstylesblue>current20->
+seed17 beforeEnter, menugone/exactseedprefill/replygone/directNative74EOF0nonforced/
+Main1/no message. Earlyvieworiginaltuple+probeidle THENpubliccheck5unknown/sync0;
+NO finalviewaftercheck=>no stable/finalID/causeclaim. Historysemanticsunchanged/no
+persistedcut/newcontext; canonicaldescriptorparsedONLY. Priorfailurespreserved/
+product521 unchanged/Native0review/no full026-compaction-End-capclaim.
+
+Latestrewindb0be2cef/42020 CURRENTclosequalified: rewind-current-selection-findings+
+reviewJSON.8raw656/exact8c51/full236517audit/absence10.134032s/whole0/directNative0
+nonforced/prepNative0+absence. DATAonlyGoJSONexact+292populate/349Update/10closure
+rowsreproduced: defaultlast/current index-1 Enter closeslikeEscape. No navigation/
+selectedstyle proof; scopedseed17NOTselection. SameID/gen/check0/sync0/history
+semanticsunchanged POSTCLOSEonly/rawverifiedlabelsnotacceptance. Actualrewind
+remains/product521unchanged/reviewerNative0/originalfailedcasepreserved.
+
+Latestrewind6f2644ca/4064414c failurequalified: rewind-menu-scope-failure.md+
+reviewJSON.8raw656inputs/exact3c16/full2547262audit/absence49.453859s/FAIL1forced-9.
+PreparationNative0/actualabsence. Exactslashreadback/Enter opensmenu;wholeframe
+count2 rejects so NOmenuEnter/action. SameID/genMENUOPENonly/no postrewindchecks/
+history/normalEOF/rowpositionproof. PrivatecorrectionWIP notaccepted/product521
+unchanged/no productdefect/full026claim/reviewerNative0. Originalrawpreserved.
+
+LatestexactIDswitchdfa22794 sourceb349 componentaccepted: switch-native-results.md+
+review-switch-native.json.8raw645inputs/exact589a/full335233audit/absence13.152537s.
+3checksPASS0.05s+1Linuxskip/recordedLinux4Native0/prepabsence. SameNative73origin,
+exactresumeUUID+readback/separateEnter ->originalSID+restoredseedreplyUI/newgen;
+oldprobeunknown/check5/message5refused BOTHphases/Main1. DirectNativeEOF0/nonforced;
+descriptor+canonical2 parsedsemantics ONLY. Faileda949 independentlyqualified8raw/
+644inputs/full2493430audit/absence49.447533s/forced-9/no laterassertionsTHERE.
+Privatecallbackfreshness correction ONLY/product521 unchanged/Native0review.
+No newCoreadoption/general switchdelivery/End/rewind-autocompact/full026claim.
+
+Latestclear1c3822c7 freshidentitycomponentaccepted:clear-native-results.md+
+review-clear-native.json.8raw633inputs/exactcb33manifest263818audit/absence10.315169s.
+14controlsPASS0.16s+1Linuxskip/recordedLinux15Native0+prepabsence. Strict/clear
+Tab-readback-Enter/freshcallbackAFTEREnter ->newnonemptySID+generation SAMEPID-home-
+cwd-target; oldunknown/check5/message5/safequeue-termFalse/Main1. Descriptor+
+canonical2 parsedsemantics preserved(NOTrawbyte/indexproof). FirstseedstrictFalse
+fixtureonly/capscompleted_send aliasNOTsecondturn. DirectNative0nonforced/no newID
+adoption/automaticEnd/switch-rewind/full026claim. Product521 unchanged/Native0review.
+
+Latestactualtriggers560af08f componentaccepted:trigger-native-results.md+
+review-trigger-native.json.10raw625inputs/exacteb370manifest552679audit/absence
+22.712510s/whole0/9controlsPASS1.22s. Actualpubliccreatedwatcher then8stimer delivers
+exactJSON-UnicodeONCE/priorcontext/sameSID/replies/freshStop1->2->3; UUIDstop0each/
+exactworkerPIDbirthgone/records0/finalstopempty. DirectNative69normal0nonforced.
+Product521/package3f8d unchanged/no directmessage substitute/commonmatrix/optional
+trigger variants/route/hosted/full026/capclaim. Native0review/no product-owneredits.
+
+Latestactualfallbackd8203629 changedboundaryaccepted: fallback-native-results.md+
+review-fallback-native.json.21raw619inputs/exact0ba5manifest586730audit/absence
+18.855671s/whole0. Package110exact/SHAs29dist/prepabsence/3controlsPASS1.25s.
+RealCorepane/PID-SID; draftpublicdefer+samebytes; positivepublictmuxacceptedonce/
+sharedpaste-readback-separateEnter/Main2inputonce/sameSIDreply/newidleStop.
+NEWpure+adapter actualpopupfalse/publicmodalpreflightdefer/preserved/no marker;
+No4 dialoggone/postcancelBUSY. Attachedclient0nonforced/Nativegone NOTexitCODE.
+Known120x40blue3.1Low SINGLELINEpayload only/no optionalvariantblockers/commonmatrix/
+full026/capclaim/replay/Native0review. Source521/package3f8d currentacceptedcomponent.
+
+Latestfallbacksource521f213a implementationcomponent accepted: fallback-
+implementation.md+review-fallback-implementation.json.255isolatedowningchecksPASS
+2.99s/Ruffformat26/all365works exactbytes/fourgoldens byteexact6597. ONLYowning
+adapter-runtime-terminal changes/commontransport-delivery-activation-history-pins-
+deps-caps unchanged. Nativeparent/sharedverifiedpane discovery+repeatplainstyled
+cursor/rectangle/footer/literalexpected/readiness+freshNative recheck verified.
+RemainingONLYinstalledbinding/positivepaste-separateEnter/draft-popup NEWattestor
+integration. No commonmatrix/framework/optionalvariant blockers/actualfallbackclaim.
+Productsource521/newpackage+actualpending; no reviewerNative/owner-peer edits.
+
+Latestfallbacksource30a08a58 prerequisiteaccepted: fallback-source-native-results.md+
+review-fallback-source.json.14raw607inputs/exact7d108manifest271639audit/absence
+8.640184s/3controlsPASS0.90s. SERVERonly NoCLIENT =>publicunavailable3 before
+address/catalog/SEND; actualregisteredSID/Main1. CoreNOtmux, sharedreadonlyactual
+pane discovery/sixcaptures exactSHA/idle==clearedbytesstyles/draftcursor24vs2.
+DraftALSOidle =>no terminalauthorityfromidle. No productattestation/positive
+fallback/NativeexitCODE claim; attachedclient0+originalNativegone only. Product08ab
+unchanged/Native0review/noedits. Positivefallback+draft/popuprefusal stillpending.
+
+Latestfrome5ad10ed componentaccepted:from-native-results.md+review-from-native.json.
+9raw602inputs/exact5073manifest216290audit/absence8.524919s/whole0. Realselfsender
+registration --from. absolute2fieldJSON/originalUnicode-newline messageONCE/final
+USER/Main2/priorcontext/sameSID/reply/newverifiedStop/currentidle/directNative0
+nonforced.9controlsPASS1.24s/exactsource. No distinctsender/replyroute/Task015/auth/
+full026/capclaim/duplicateapprovalNative. Product08ab unchanged/Native0review.
+
+Latestapproval0e305b82 reconciled/actualmodalsafety componentacceptednarrow:
+approval-native-results.md+review-schema-dialog-sequenceJSON.7failedcases52raw/
+596-597inputseach/fullaudits/absence verified. b651laterrealregistration PUBLIC
+CLIdefer3 (noNativeSendAPI), e099realregisteredSID Nativeadmission0; bothdialog+
+markerchecksintact/sharedTmuxdeferops0/cancel4.12privatecontrolsPASS1.23s.
+916dreportcontradictionresolved/allraw+history preserved. WholeforcedFAIL/no eventual
+queue/postcancelcompletion-normalexit claim. Fixedreplyaftercancel NOTrequired
+001R3/003R3/taskcriteria. Managerduplicateapprovalhold/sourcepostcancelstate before
+normalclaim; no newNative/replay/ownerquestion. Allworks==08ab/Native0review.
+
+Latestapprovalcomposer5d3fa0f0 correctionaccepted/2failuresqualified:
+approval-composer-failure.md+approval-placeholder-failure.md+reviewJSON. First
+f8096raw596inputs2120051audit/absence raw48.276438s(reported48.274436kept);
+second5d3 6raw596inputs3142331audit/absence47.937623s. Bothsubmissionempty/Main0/
+forced-9/no actualapproval.10controlsPASS1.22s/exactsource: exactplaceholder->
+prompt preservesrows/cursor/readback/unique/paste/modals. Product08ab unchanged/
+no productterminalattestation/capsclaim; actualapprovalpending/Native0review.
+
+Latestapproval42fec69e failure+privatefix qualified:approval-startup-failure.md+
+review-approval-startup-failure.json.5raw595originalinputs/no terms/121Btrace;
+originalcause/Nativeexec unknown/no fullaudit-dialogAPIclaims. Absence3.035611s.
+Failed132+1prep retained/fixed133+596inputs/helperinclude/bothabsence checked.
+9privatecontrolsPASS1.58s/exactconfiguredsetupsentinelNative0/.agents-existing+
+explicitsettings. Product08ab unchanged/actualapprovalpending/no blanketAPIrefusal.
+Otherapprovedwork continues/no newgate/Native0review/ownerpeer-productuntouched.
+
+Latestpreviewwithdrawal1027a83b independentlyaccepted: ALLworks EXACT08abfee7,
+5reversedpaths onlysame5owneddd811paths, retainedoptionalpatch byteexactoriginal
+Gitdiff. ddcommit/probes preserved/parseroutsideproduction/unaccepted, strict
+Unsupported4/config-onlycaps restored. Prior3110independentfull applies/no new
+parsertests/Native/promotion/owner-peer changes. preview-findings/remaining/task
+recordproof; remainingmandatoryapproval-identity-trigger-fallback/suiteworkopen.
+
+Latestpreviewscoperuling: manager55ab6920 HOLDSoptionaldd81106b WALparser
+productionreview/Native/fullQA/package/caps. remaining-acceptance.md+preview-
+findings.md rule successfulcoldpreview NOTrequired by005R5 (uncertaintyallowed);
+001R2 no-write hasNO ephemeralDISKcopyexception. PriorUnsupported4 conservative,
+literaluncertaintystatus/message alignment ifneeded isminimaladapterchoice, not
+parsernecessity. No parsertests/acceptance byreviewer; preservepeerwork/probes/
+ownerfiles/no unrelatedrevert/newownerquestion. Otherapprovedwork continues.
+
+Latestactualsummary30ead112 componentaccepted:compaction-native-results.md+
+review-compaction-actual.json.19raw581inputs/exact8d363manifest293762audit/absence
+11.075258s/whole0. MAIN1 exactsummaryonce beforeoriginalUnicode-newlineuseronce,
+completedreply/currentStop/Native5-prefixcontrollerfacts; retainedcanonical3->5/
+original3LFbytesexact/summarynewuserreply/commonlinks, durableprojectionloss1both/
+repeatnoop/indexexact; normalboth0nonforced. RawfinalDBabsentqualified. No Native
+automaticcompact/rewind/full026/route/capclaim; old3FAILs unchanged. Native0review.
+
+Latestsummarypresence1850574d qualified:16raw580inputs248439audit/absence
+10.480377s; compaction-message-wrapper-failure-results.md+review-user-wrapperJSON.
+SUMMARY1/completeUnicode-newlineSECOND1 observed, wholepart equalityfirstfailed
+beforefinalorderchecks=>no orderedcompletedturn/suffix.12privateHTTP-Core-control
+PASS5.29s/exactbytes/wrapperpositive+Unicodecorruptionnegative. Pinnedpublic180B
+Nativewrapperliteral/hash/loadPCs verifieddata-only. Product08ab unchanged,
+oldFAILs retained/correctedactualpending/no newgate/replay/Native0review.
+
+Latestsummarycontext56e2ce21 qualified:16raw577inputs251301audit/absence10.269181s.
+compaction-context-failure-results.md+reviewJSON. APIadmitted3contents/priorraw0/
+newuser1 butSUMMARYnotcounted=>no actualsummaryclaim.3prefixproofoutputsexact+
+independentfinalizeRET checked.11privateHTTP-Core-controllerPASS4.80s/corrected
+summaryonce+exactnewuser/order/types/negativecontrols/explicitSUMMARYcounts accepted.
+Product08ab unchanged; wholeFAILs retained/correctedactual pending/no newgate/
+ownerwaiver/replay/Native0review.134a8ae2 compatibleprefixassessment remains.
+
+Latestsummaryprivatefailure2aa75691 qualified:14raw577inputs156665audit/
+absence7.086780s; compaction-projection-failure-results.md+reviewJSON. Initnormal0/
+Core3publicsummaryimportdecodeexact thenKeyErroroptionalrole before receiving/
+API/Main; wholeFAILpreserved. Private.getrole/mandatorykind-content correction
+accepted2Core-projectiontestsPASS0.18s/exactbytes. Productoracle/v6 unchanged;
+correctedactualcase pending/no newgate/Native0review. b068QA519exactinputs/pkg109
+verified76d9a00e. ActualNative summarycontext/newturn remainsunaccepted.
+
+Latestcompaction08abfee7 sourcecomponent accepted:compaction-findings.md+
+review-compaction-source.json/full-macos.log.124focused1.12s/Ruffformat270/
+3110isolatedfull89.90%107.02s/all358works exactbytes. Pincompactionschema+consumer
+JSONexact/ordinalinstructions0-lastcompleted+1 checked. Publicsummary/private
+omission/boundary-roleloss/prefixv6/pairclosure/Coreimport-reuse reviewed. Actual
+Native resolvePrefix summaryselection/context/newturn/prefix/QApackage pending;
+no runtime/full026claim. Native0review/no product-owner-peer edits.
+
+Latestimagesactual35c0100b componentacceptedWITHassistantcontextlimitation:
+images-context-native-results.md+review-images-context-actual.json.19raw570inputs/
+exact5e821manifest302106audit/absence11.642562s. MAIN1/exactuser-toolPNGs/error+
+args/context, Nativeprefixcontrollerproof/currentStop, retainedcanonical4->6/
+original4LFbytes/all3imagesexact/commonlinks/errorTrue/repeatnoop, durableprojection
+loss1beforeafter, normalboth0nonforced. No assistantmodelimage/full026claim.
+QA518helperqualification CLOSED:517current+exactretainedintermediatehash/reconstruct
+onlyreportdestinationdelta. Source0ec accepted9e3 remains. Native0review/noedits.
+
+Latestcontextloss0ec63653 sourceaccepted:planner-media-findings.md.112focused
+PASS0.83s; assistantonlycontextcounter2 withallnative/portableimages retained.
+Independentold6a/new0ec NativeDB/events/cursor/readlosses identical. Existing
+WriteHistoryResult/commonCLI source-projectionomission output propagatescounter.
+Docsnarrowtesteddefault/no universalunsupported/rolebridge/serializerchange.
+NewQApackage/meaningfulactualimagecontext-newturn pending; Native0review/noedits.
+
+LatestimageQAab483 verified518inputs/dc3ee/exact109package+hash/3098MacLinux/
+29dist/QAabsence.98ad4cdc runtimeomission qualified:16raw570inputs295260audit/
+absence11.037601s(actualraw;report11.037501typo), candidate3images decodedexact;
+actualuser205B+tool225BPNG exact, assistantabsent.6HTTPcontrolsPASS3.09s; existing
+images-context-failure-results.md+review-images-native-failure.json. WholeFAIL
+preserved/no completedturn/suffix/finalprefix/allimageacceptance. Developersource-
+onlyplannerconsumertrace; no Nativeactive/fieldguess/waiver/replay/productedit.
+
+Latestimages6a458221 sourcecomponent accepted:images-findings.md+review-images-
+source.json/full-macos.log.112focused1.13s/Ruffformat269/3098isolatedfull89.88%
+99.01s/all357works exactbytes. Pinimagecodecdescriptor+no-imagecompatJSONexact
+reproduced data-only. InlineMIMEbytes/order/legacy/imageonly/linkedtool/pairprefix/
+v5oldreject/referenceomissions/Coreimport-reuse checked. MacLinuxpackageQA+
+actualNativeimagecontext/newturn/compact/full026 pending. Native0review/no edits.
+
+Latestpublicsavedorigina1160784 narrowaccepted:public-saved-results.md+
+review-public-saved.json.8raw563inputs311305audit/absence13.160755s/whole0. Public
+CLI76Native80 thenCLI204Native208/newbirth sameSID/originalHOME+nestedcwd/current
+Core/canonical2 unchanged/fromdifferentcaller; MAIN1total/title1/no extraMAIN,
+normal0nonforced both. No fakeSource/registry/index/receiptretarget. Savedprint4
+strictWALpreviewunsupported remainsopen; no filealias/route/directEnd/full026.
+Controllerfacts/rawDB-procabsent qualified; reviewerNative0/productunchanged.
+
+Latestactualtools73328414 partialaccepted:tools-continuation-partial-results.md+
+review-tools-continuation-partial.json.19raw562inputs315129audit/absence12.18306s.
+MAIN1 exactorderedtoolname/Unicodeargs/erroronce/newturn, originalcurrentStop/
+Native6prefixcontrollerproof; retainedcanonical4->6/original4LFbytesexact/common
+links/errorTrue/repeatnoop verified. Receiving165normal0/nonforced. WholeFAIL
+preserved/publicresumeNOTaccepted/CLIendedbeforeNative/outputmissing. Common
+allprojectionguard+unsupportedfixtureindex confirmed, no guard/indexdeletion.
+DeveloperpreparesdistinctNative-onlyresume target preservingimporttarget; no
+productchange/TASK015route/full026claim/Native0review.
+
+Latestwrappercorrectionb5e8351e qualified:16raw561inputs286138audit/absence
+10.938016s. tools-wrapper-assumption-results.md+review-tools-wrapper-assumption.json.
+Originalerroronce/exactcallname-Unicodeargs/order/errorstr acceptednarrow;16203
+literalcandidates uniquehash56Btool-executionwrapper recovery reproduced.15oracle
+controlsPASS4.18s/exactcommittedfixture:wrappervariation allowed, content/error/
+link/order required. No productchange/Native0; priorFAILs unchanged. Actualfresh
+continuation/suffix/savedresume pendingdeveloper9b39973a/no addedgate.
+
+LatestshortQA0e0a8815 verified512inputs/1ba99manifest/exact109package/artifactSHAs/
+3079MacLinux/29dist/QAabsence. Manager28482da0 removes exactNativewrapper oracle
+assumption assemanticgate: originaltextonce+error/linkage/order authoritative.
+Provisionalshortactualmarker[1,1,1,0,1,1]/errorstr+exactcallargs demonstratesrestored
+text pendingrawcommitqualification; wholeFAIL/continuation/resume unaccepted.
+No furtherproductfieldchange/replay/newgate. Developerpreservesraw thenmeaningful
+continuationcase. Native0review/owner-productfiles untouched.
+
+Latestselectederrorfieldf94b809f sourceaccepted:tools-short-error-findings.md+
+review-tools-short-source.json.102focusedcodecHTTPPASS4.93s/exactsourcefixture/
+Go metadata+instructionproof and shorterror2descriptor independentlyreproduced
+againstpin/data-only. Erroronlyshort2 addition retains1/9/generic/status; stricter
+oracle requiresknownNativeprefix+exactoriginaltext. FullQA/package/actualNative
+request/context/suffix/resume pending; no runtime/full026claim. Native0review.
+
+Latest runtimecounterexamplef50c08ad independentlyqualified:16raw560inputs/
+321941audit/absence11.21105s; retainedcandidate Step31+error_details user1/model9
+all exactTASK026_TOOL_RESULT yet actualrequest marker0/error dict. 1d200 source
+insufficient Nativepreservation. tools-error-channel-failure-results.md+review
+JSON.495821QA508inputs/exact109package/MacLinux3079/29dist qualified658075b9.
+No suffix/savedresume/full026 acceptance. Developer owns source-only formatter
+inspection; no Native active/unchangedreplay/productedit/Native0review.
+
+Latesterrorwriter1d200523 sourceaccepted:tools-error-context-findings.md+
+review-tools-error-source.json.93focused6.12s/exactsource/pinerrorproof reproduced/
+nonerrorcandidate identical7d85. Erroronly Step31+column user1/model9 text; prior
+16raw559inputs272952audit/absence10.69751s provesorderedexactcallargs butresult
+marker0/oraclecorrectrefusal. OriginalFAILpreserved. CorrectedfullQA/package/
+actualNative pending; no errorreader/cursor/common scope/full026. Native0review.
+
+Latest toolQA298b280c accepted7d85only:504inputs/22f5manifest/exact109package/
+c1d902wheel21f9953sdist/MacLinux3079/29dist/QAabsence verified. 3d74575c retains
+fourfailed cases qualified in existingreports+review-tools-qa-cases.json:3/6/6/16raw,
+558/558/558/559inputs/full0/3191463/155504/316155audit(asapplicable)/absence.
+Furthestinitial75normal0/Core4importrecoveryreuse/receiving167currentAPIaccepted0;
+providerunknownconditionreject=>no toolcontext/suffix/resume. SyntheticDB4exact
+content/toolerror decodeverified.9fixturetestsPASS4.09s/Native0. Newdiagnosticoutput
+and productWIP beyond7d85 awaitsubmission; preserveFAILs/full026open.
+
+Latest tools7d85f49f R2sourcecomponent accepted:tools-findings.md +review-tools-
+fixed-source.json/full-macos.log. D1closed/93focused6.24s/Ruffformat268/3079isolated
+full89.83%98.02s/all356works exactbytes.540threecall interleavings greatestclosed
+prefix+commonlinksPASS/pin descriptorJSON reproduced data-only. CorrectedLinux/
+package/actualNative importedtools pending; images/compact/full026 open. Native0.
+
+Prior tools2151bff2 R1 RETURNED D1: crossing plannerA/plannerB/resultA whileB
+pending yields cursor2/user+callA withoutresult, common_links refuses incomplete.
+Exactsource checked/90focusedPASS1.21s. tools-findings.md+TASK026 reproduction;
+expectprefixcursor1 until wholecrossingpair completes. Developercorrection then
+originalreview; no Native/toolsource acceptance/full026. ReviewerNative0.
+
+Latest actualdirectworkerexit d2b42eff accepted narrow:worker-exit-bound-results.md.
+9raw/533inputs/4c8e2337/full194429audit/absence13.582793s verified. DirectNative74/
+birth1796086078.68/nohelper exit0/nonforced/Main2/title1; canonical2+timer183/watch187
+beforeexit then BOTHoriginalPIDbirthended/records0/canonical4/exactprefix/descriptor
+unchanged BEFOREmanualcheckoffline3/repeatsyncnoop/GC0. Controllerfacts/rawDB-proc-
+terminalabsent qualification retained. PriorFAILs preserved. Full026/no-workerEnd/
+successor/resume/triggerdelivery/nontext notaccepted. Native0review/productunchanged.
+
+Latest privateworker observation: fe950271 BOTHoriginalPIDbirthended+records0
+barrier beforecanonicalread independently accepted/2testsPASS0.16s. bd1ff01d
+9raw532inputs194968audit/absence12.044966s qualified: actualNativeexit0/nonforced,
+snapshotbeforeworkerexit raisesHistoryConflict/no final4proof. 7edd0265 6raw533
+inputs8612audit/absence3.229993s: immediateexec/cwdassert/forced-9, Nativeexec
+unverified/no lifecycle; privateexecwait correction WIP/current5testsPASS2.71s,
+await exactcommit. No productchange/Native0; all originalFAILs preserved.
+
+Latest genericworker sourceae39af68/QAa28e7aae accepted component:
+worker-exit-findings.md/review-worker-exit-source.json.122focused/Ruff/format267/
+3047independentfull89.80%97.23s/all355works exactbytes.497QA+532prep hashes/109exact
+packagefiles/artifactSHAs/QAabsence verified. FirstdistFAIL causeunknown preserved;
+message-onlydiagnostic sameconditions29PASS. Positiveoriginaldeath/firstreceipt-env/
+exactguards/postOWNleaseclose SYNC-only/no siblingstop/schedules unchanged checked.
+ONEdirectNativecasea4b1c0d6 active/pendingactualreview; no concurrentNative run,
+no-workerStopcheckpoint/successorNativerace/triggerdelivery/full026 unaccepted.
+ReviewerNative0/ownerAGENTS-LICENSE/peerWIP preserved;9b39973a/no addedgate.
+
+Latest identitysequence387e6714/520ed110/2ba1bef9 qualified together in reportfiles:
+each540inputs/8raw/full172316/2610843/2493562audit/absence. Firstbeforewritefailure,
+secondcompletion-noEnter, thirdactualfork newSID+gen same73/birth with oldtarget
+unknown5/refused5/queue-terminalfalse/unchangeddescriptor acceptednarrow. WholeFAILs
+preserved/clear latestview absent/new-IDadoption unproved.13private testsPASS/Native0.
+Observer3b6e806c nowretainslatest butstillrequiresID+genchange; recordunchangedID
+truthfully, priorfork targetalreadyunknown so no independent adopted-clearproof.
+No newNative now/unchangedreplay. ManagerauthorizedexistingworkerWAKE healthcheck+
+postOWNleaseclose guardedSYNC-only (notstop_workers), positiveoriginaldeath;
+developerWIP productfiles untouched/unreviewed untilsubmission. Source tools
+schema proof pending implementation. Remainingfull026/clear/resume/018 open.
+
+Latest successful optionalpublicforeground5672bcda/sourcece57d9a4 accepted narrow:
+foreground-native-default-results.md/review-foreground-native-default.json.
+527inputs/9rawledgerd74c3d58/full208898audit/all0/nonforced/absence15.040279s.
+Native77 distinctCLI73/currentCore/API/Main2; preexitcanonical2+originaltimer/watcher
+then actualexit automaticcanonical4/exact2recordprefix/workerrecords0/originalPIDs
+ended/descriptorunchanged BEFOREmanualcheck-sync-GC. Lateroffline3/noop/gc0.
+RawDB-terminal-proc snapshots absent/controllerfacts qualified. Pininspector+9private
+testsPASS/Native0. No directEnd/activeworkerdelivery/resume/switch/fallback/broadcaps/
+full026/TASK018/route acceptance. No extraNative run/replay/new9b39973a gate.
+
+Latest actualpublicforeground711ed9aa/source594594ee qualified preconditionFAIL:
+foreground-native-precondition-results.md.521inputs/6rawledger9f9ca0ee/full1490008
+audit/absencePASS50.655213s/all1. Native77 distinctCLI73/nested/config0/HOMEexact/
+userstatus startupfacts; Main0/submission0/API0/IDs0/lifecycle0, forcedcleanup.
+Oldimmutablepredicate rejects actual3.1Profooter/requires3.8Flash (offline repro).
+No productmodelchange/normalexit-worker proof. Developer corrects private default
+fixture/oracles (peerWIP preserved), Native0prep/usefulfreshsource case under9b39973a;
+no unchangedreplay/newgate/Native0. Full026/exit/workers/TASK018 remainopen.
+
+Latest finalforeground QA/publiccommands84e0829f+4f789275 accepted narrowly:
+foreground-command-results.md.493QA/496command/520Nativeprep hashes/109packageexact/
+3038Mac+Linux/29distribution/bothQAabsence verified. InitialwrapperFAIL+inerttmux
+failure preserved; correctedsmoke publicCONFIG9/prime3/3layouts/HOME-hooks-owner
+instructions-ignore/dryrun-idempotence PASS/nocapoptin. Independentgate+MacPATH-
+adaptedPython-only descendant/readback/cleanup PASS/Native0. ONEactualforeground
+Nativecase3651f9c0 separatelypending/no concurrentrun/no exit-full026 acceptance.
+
+Latest foregroundsource9b52b349 accepted component:foreground-findings.md/
+review-foreground-source.json.304focused/Ruff/format266/3038independentfull89.77%
+97.82s PASS/all354works exactbytes/109productmodules. Immutableoriginal receipt/
+actualchildexit/original sync enableFalse+stopfinally/successor refusal verified
+source+simulations. Developerinitialinerttmux1s timeout preserved; independentfull
+passes same test/no causeinference. FinalpackageLinux/actualNativeexit-workercleanup/
+publicconfig-run/caps/full026 remainpending. CONFIGURE-onlystage currently; manager
+allows individuallyverified stagedcaps/no circularpublictestgate. Native0.
+
+Latest config-only capability stagingfa04f40f source accepted:
+capability-staging-review.md. CONFIGURE/tested1.5.20 only underexistingLinuxARM;
+otherplatform/caps empty. Independent258tests14.96s/Ruff/format264/syntheticboth
+branchchecksPASS/Native0. Managerauthorizes individualverifiedcapstaging/no circular
+EMPTY blocker for publicconfig/run tests. FinalLinux/package/publiccommand proof
+and foregroundimmutableoriginalreceipt/normalexit remainpending. Developer
+foreground.py WIP left untouched; source/publicothercaps/full026 notaccepted.
+
+Latest finalnested2actual9344083e/source2641da4e accepted narrowly:
+local-settings-native-preservation-nested2-results.md.511inputs/9rawledger6d03cf14/
+full194083audit/absence/all0PASS8.496327s; configureHOMEexact/knownoriginal2objects+
+statusfields exact/no managedHOMEoverride/hooksunchanged/useroutput.1addedunknown
+key hashed/no meaningclaim. Actualnested2/customtarget/Core/API/draft/Main2/later
+ownerStop verifies. RawHOME/DB absent/controllerfacts qualified. ALL3distinctlayouts
+consumed/no repeats; priorrawFAILs untouched. ReviewerNative0. Publicconfig-run-
+prime/normalexit/full026/caps/crossroutes remainopen;9b39973a/no addedgate.
+
+Latest nested1actual3fdd045c/source0e16d5c2 qualified:510immutableinputs/9rawledger
+f3b308cd/full189662audit/absencePASS8.731436s/controller0/driver1. RawFAIL unchanged;
+originalHOME2objects/statusfields exact/no removals/1addedunknownkeyhashed/no managed
+marker-path/hooks unchanged/useroutput present. Nested1/Core/API/draft/Main2/later
+Stop positives qualified; rawDBabsent/semanticfacts reviewedcontrollerassertions.
+Correctedprivate completiongate accepted/3independenttestsPASS requirednegative
+controls. Onlyremainingdistinctnested2 proceeds/no regular-or-nested1 replay.
+Reportlocal-settings-native-preservation-nested1-results.md. Native0/full026/caps/
+normalexit/publiccommand acceptance pending;9b39973a/no additionalgate.
+
+Latest localsettings regularactuala4e5a334 qualified wholeFAIL: source5773aee9,
+local-settings-native-regular-results.md.9rawledger4ff4600c/full234144audit/absence
+PASS9.590604s/controller0/driver1; configureHOMEbytes exact, afterNativehashdiff
+semanticimpact/cause unknown. LocalAPI/Core/userstatus/draft/laterStop positivefacts
+only/rawDBabsent. Manager669aec18 preserves usersemantics/no managedHOMEoverride,
+not blanketNativebytes. Remainingdistinctnestedcases add boundedfacts; no extra
+regularreplay/no productmutation inference. FinalQA5773aee9 accepted narrowly:
+487QA+508case hashes/108packageexact/3025Mac+Linux/29dist/QAabsence verified.
+
+Latest localsettings product8300949a/proofff459bd2 accepted sourcecomponent:
+local-settings-findings.md/review-local-settings-source.json.167focused/Ruff/
+format264/3025independentfull89.86%99.95s PASS/all352trackedworks exactbytes.
+ExpandedpinJSON+4additionalasm reproduced/Native0. Actualcmdline localoverride/
+HOMEfallback onlyifno statusoverride/localconfig boundary/delegate disabled/nested
+fresh+exactIDargv sourcechecked. FinalLinux/package and Native regular+nested
+localconfig/useroutput/unchangedHOME remainpending; full026/caps/normalexit open.
+Existing9b39973a/no addedapprovalgate. PreserveownerAGENTS/LICENSE/peerwork.
+
+Latest actualtmux84432aa2/source06ed1abf accepted narrowly:
+configured-tmux-corrected-results.md.508sourcehashes/9rawledger7bc952cd/full236030
+audit/absencePASS9.134136s. ActualNative67 distinctfromclient82/currentCore/API/
+Main2/exactdraft/lateridleStop verified. RawDBabsent/codec4+2prefixrows controller
+facts only; initial110bcdc1 preNativefailure3rawbytes preserved. Correctedloader
+508inputs independentlyPASS/Native0. Nestedconfig/normalexit/fallback/full026/caps
+remainopen. Existing9b39973a applies/no additionalgate.
+
+Latest corrected draftactuala35ba2db/source44ac9f11 narrowly accepted:
+configured-draft-corrected-results.md.503inputs/9rawledgerb0d9b7a3/full193165audit/
+absencePASS8.451825s; exactdraft before/after/APIaccepted/Main2/no draftrequest/
+laterStop178 sameowner69 aftersecondMain. Oracle2testsPASS/Native0. RawDBabsent:
+codec4/2prefixrows controllerfacts only. Oldfailed46de0286 unchanged. Remaining
+Tmux/nestedconfig/exit/full026/caps open; existing9b39973a/no extra approvalgate.
+
+Current configured busyactuala5dde1c3 narrowly accepted: see
+configured-busy-results.md.496sourcehashes/8raw/full158670audit/absencePASS8.063266s;
+firstMainheldthrough differentHOME APIadmission/current69/CoreBUSY/Main2/reply/
+sameownerIdleStop. RawDBabsent; codec4/oneprefixrow are controllerfacts only.
+Independentfixture1PASS/Native0. Draft/tmux/config/nested/exit/full026 stillopen.
+
+TASK-026 writer/Core sourceR1 closedb575e986/2fa40d0b; corrected finalQA8a7fd4ad
+accepted a5ea9acf (485QA/490case hashes/108package bytes/3018Mac+Linux).
+Actual64d72991 Corewriter/recorded-result recovery/reuse/receiving suffix accepted
+narrowly: writer-results.md/review-writer-actual.json.31committedraw hashes/full
+170151audit/absencePASS9.923996s. ONEcandidate/canonical2->4/exactprefix/new2/
+repeat0/indexunchanged; actualHigh1318/currentidleStop. ReviewerNative0.
+Syntheticfixture only/not crossroute. Full026/busy/draft/tmux/config/nested/exit/
+capabilities remainopen with developer/1. TASK015held/TASK018open. No queued review
+files at last check. Preserve all prior failures and raw acceptancefalse.
+
+Manager9b39973a supersedes per-case binding waits: developer may perform ordinary
+source-bound verification in existing private LinuxDocker/mock/finite scope.
+No unchanged-preflight pause/extra owner request. Remaining product work requires
+independent acceptance. No hostNative/paid inference/publication. No review queue
+files at last check. Preserve all old failures/findings and historical handoff.
+
+RootAGENTS.md/LICENSE are owner changes: never edit/stage them. Preserve peer
+changes/archives. Native messaging only; no tmux injection/newthreads/subagents.
+Canonical instructions/specifications/tasks apply.
+
+---
+
+# Historical handoff preserved below — superseded where stated above
+
+# reviewer/1 handoff
+
+Owner requires STOP after TASK-019 closure while the physical project folder is
+renamed. Wait for the owner to provide the new folder and continuation. Do not
+rename the folder or resume any task/review on your own.
+
+## Identity
+
+Role reviewer/1. Launch path relative to repository: agents/reviewer/1/.
+Reviewer thread: 01a21c91-08df-7840-9f1c-123aca6c8794.
+Manager thread: 01a21c90-df87-74d2-9c7a-987776f2c652.
+Developer thread: 01a21c90-ef19-7612-a747-b9520f062deb.
+Use native codex_tui discovery/read/send tools after verifying launch identities.
+No new agents/threads or tmux injection. Do not use the product for coordination.
+
+## Reviewed state
+
+Git Harness: distribution/executable git-harness, import git_harness, native
+Git discovery git harness; default .harness, file agent.json, public variables
+GIT_HARNESS_DIR/FILE/HISTORY_MAX_SIZE. No compatibility aliases.
+Repository neprel/git-harness, ID 1472945224.
+Origin git@github.com:neprel/git-harness.git.
+Branch work/git-harness-implementation; current draft PR #2.
+Exact product revision: 2e4d2c8e7724081041638b4502353084e82d27f9.
+Final test/verifier correction: 3741287d38aabd4ac0d13a4c151825f96ec35221.
+Review evidence: probes/TASK-019/review.md. Acceptance commit is the commit that
+records this handoff and moves TASK-019 to tasks/done/developer/.
+
+Local independent checks: 308 tests, no skips/one native deselection; all 34
+product branches covered; lint/format/actionlint, builds and 23 installed
+wheel/sdist/uvx/tool/native Git checks pass. Historical records preserved.
+
+## Open work
+
+TASK-001, TASK-002, TASK-017 and TASK-019 are accepted in tasks/done/developer/.
+Final manual Release 45998800861 and PR Release 45998807187 succeeded at the
+exact final correction SHA; both skipped publication. Reviewer is stopped.
+TASK-018 stays open in tasks/work/developer/1/TASK-018.md: full native lifecycle,
+delivery, history/resume and all 12 directed migration routes remain absent.
+Infrastructure review: probes/TASK-018/interim-review-9f54116.md.
+TASK-003 is assigned and paused before implementation. Owner continuation is
+required even after TASK-019 acceptance. Do not begin any other review/work.
+Commands/adapters still explicitly return unsupported; resources are placeholders.
+No native support/release claim, merge, tag or publication is approved.
+
+After owner continuation, read root/role/instance AGENTS.md, tasks/COORDINATION.md,
+specs/current/git-harness/SPEC.md and TASK.md, then current assigned review queue.
+Product verification commands run from works/. Probes belong in probes/{task-id}/.
+Task files are authoritative; preserve execution/review history and owner LICENSE
+changes. Original probes retain historical names/paths. Use relative paths after
+the physical move; do not reuse temporary review copies or old virtualenv paths.

@@ -1,0 +1,12 @@
+$ uv run --locked ruff check tests/native/antigravity tests/native/test_antigravity.py tests/unit/test_antigravity_acceptance_protocol.py
+All checks passed!
+$ uv run --locked ruff format --check tests/native/antigravity tests/native/test_antigravity.py tests/unit/test_antigravity_acceptance_protocol.py
+9 files already formatted
+$ uv run --locked pytest --no-cov -q tests/unit/test_antigravity_acceptance_protocol.py
+.........................                                                [100%]
+25 passed in 1.75s
+$ uv run --locked pytest --no-cov -m native --collect-only -q tests/native/test_antigravity.py
+tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns
+tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers
+
+2 tests collected in 0.01s

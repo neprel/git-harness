@@ -1,0 +1,31 @@
+{
+  "queue": {
+    "exit": 0,
+    "stdout": "Queued message 01a21ed6-0e01-79b3-b09b-09724b7ebe50 for thread 01a21ed6-0c47-7ab2-b4d9-0284cb9fcf19.\n",
+    "stderr": "",
+    "session_id": "01a21ed6-0c47-7ab2-b4d9-0284cb9fcf19"
+  },
+  "reply_observed": true,
+  "status": 0,
+  "sent_exit": true,
+  "daemon_stop": {
+    "exit": 0,
+    "stdout": "{\"status\":\"stopped\",\"backend\":\"pid\",\"managedCodexPath\":\"/tmp/first-codex/home/.codex/packages/app-server-daemon/current/bin/codex\",\"managedCodexVersion\":\"0.165.0\",\"socketPath\":\"/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock\",\"cliVersion\":\"0.165.0\"}\n",
+    "stderr": "{\"timestampMs\":1795813675054,\"processPid\":180,\"event\":\"shutdown_requested\",\"details\":{\"pid\":62}}\n"
+  },
+  "remaining_owned_native": [
+    {
+      "pid": 90,
+      "executable": "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/0.165.0-aarch64-unknown-linux-musl/bin/codex",
+      "argv": [
+        "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/0.165.0-aarch64-unknown-linux-musl/bin/codex",
+        "app-server",
+        "daemon",
+        "pid-update-loop",
+        ""
+      ],
+      "start_ticks": "19339873",
+      "terminated": true
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+FF..                                                                     [100%]
+=================================== FAILURES ===================================
+_ test_framework_python_argv_is_a_candidate_only_for_our_worker_entrypoint[module] _
+
+operand = 'module'
+
+    @pytest.mark.parametrize("operand", ["module", "script", "unrelated_module", "unmarked_code"])
+    def test_framework_python_argv_is_a_candidate_only_for_our_worker_entrypoint(operand):
+        # Observed macOS framework argv[0], not a claim of ownership by basename.
+        python = "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+        args = {
+            "module": [python, "-I", "-B", "-m", "git_harness", "timer", "--target", "/fixture/agent.json"],
+            "script": [python, "/fixture/bin/git-harness", "watcher", "--path", "*.py"],
+            "unrelated_module": [python, "-m", "unrelated", "timer"],
+            "unmarked_code": [python, "-c", "print('timer')"],
+        }[operand]
+        expected = ["timer", "--target", "/fixture/agent.json"] if operand == "module" else ["watcher", "--path", "*.py"] if operand == "script" else None
+>       assert gc.worker_arguments(args) == expected
+E       AssertionError: assert None == ['timer', '--target', '/fixture/agent.json']
+E        +  where None = <function worker_arguments at 0x103a43ce0>(['/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python', '-I', '-B', '-m', 'git_harness', 'timer', ...])
+E        +    where <function worker_arguments at 0x103a43ce0> = gc.worker_arguments
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_worker_gc.py:370: AssertionError
+_ test_framework_python_argv_is_a_candidate_only_for_our_worker_entrypoint[script] _
+
+operand = 'script'
+
+    @pytest.mark.parametrize("operand", ["module", "script", "unrelated_module", "unmarked_code"])
+    def test_framework_python_argv_is_a_candidate_only_for_our_worker_entrypoint(operand):
+        # Observed macOS framework argv[0], not a claim of ownership by basename.
+        python = "/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+        args = {
+            "module": [python, "-I", "-B", "-m", "git_harness", "timer", "--target", "/fixture/agent.json"],
+            "script": [python, "/fixture/bin/git-harness", "watcher", "--path", "*.py"],
+            "unrelated_module": [python, "-m", "unrelated", "timer"],
+            "unmarked_code": [python, "-c", "print('timer')"],
+        }[operand]
+        expected = ["timer", "--target", "/fixture/agent.json"] if operand == "module" else ["watcher", "--path", "*.py"] if operand == "script" else None
+>       assert gc.worker_arguments(args) == expected
+E       AssertionError: assert None == ['watcher', '--path', '*.py']
+E        +  where None = <function worker_arguments at 0x103a43ce0>(['/Library/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python', '/fixture/bin/git-harness', 'watcher', '--path', '*.py'])
+E        +    where <function worker_arguments at 0x103a43ce0> = gc.worker_arguments
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_worker_gc.py:370: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_worker_gc.py::test_framework_python_argv_is_a_candidate_only_for_our_worker_entrypoint[module]
+FAILED tests/unit/test_worker_gc.py::test_framework_python_argv_is_a_candidate_only_for_our_worker_entrypoint[script]
+2 failed, 2 passed, 29 deselected in 0.17s

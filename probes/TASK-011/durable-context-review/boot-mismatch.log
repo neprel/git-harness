@@ -1,0 +1,34 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_retained_enrollment_refuses_context_from_another_boot __________
+
+activation = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2159/test_ret...port.activation_harness.ActivationHarness object at 0x10319c6e0>, <function activation.<locals>.native at 0x103197b00>)
+processes = <tests.support.workspace.Processes object at 0x10319c2f0>
+
+    def test_retained_enrollment_refuses_context_from_another_boot(activation, processes):
+        target, adapter, make_native = activation
+        native = replace(make_native(), history_context='original-enrolled-origin')
+        session.register(target, native, adapter, 2)
+        proc = psutil.Process(native.owner.process.pid)
+        proc.terminate()
+        proc.wait(timeout=3)
+        child = processes.spawn([sys.executable, '-c', 'import time;time.sleep(60)'])
+        identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
+        other = Adapter('other')
+        current = session.register(target, NativeSession('other', 'OTHER', target.launch_directory,
+            owner=RuntimeOwner('', identity, 'other-runtime')), other, 2,
+            adapters={adapter.name: adapter, other.name: other})
+        entries = session._proofs(target)
+        slot = entries[session._digest(current)]['native_contexts'][adapter.name]
+        assert slot['boot'] == native.invocation.key.boot
+        slot['boot'] = 'os-boot-v1:' + ('0' * 64 if native.invocation.key.boot[-64:] != '0' * 64 else '1' * 64)
+        session.atomic_json(target.runtime_directory/'owners.json', {'version':1,'entries':entries,
+            'enrollments':[asdict(e) for e in binding.known_enrollments(target)]})
+>       with pytest.raises(GitHarnessError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE GitHarnessError
+
+/private/tmp/git-harness-review-TASK-011-b6a3cd4/works/tests/unit/test_review_context_boot.py:32: Failed
+=========================== short test summary info ============================
+FAILED tests/unit/test_review_context_boot.py::test_retained_enrollment_refuses_context_from_another_boot
+1 failed in 3.33s

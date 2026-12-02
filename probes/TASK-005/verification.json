@@ -1,0 +1,69 @@
+{
+  "task": "TASK-005",
+  "python": "3.12.13",
+  "test_interpreter": "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+  "metadata_collection": "uv run --locked python",
+  "platform": "macOS-15.7.5-arm64-arm-64bit",
+  "portable": {
+    "passed": 449,
+    "skipped": 0,
+    "native_deselected": 1,
+    "command": "uv run --locked pytest -q",
+    "coverage": {
+      "covered_lines": 1529,
+      "num_statements": 1592,
+      "percent_covered": 94.57286432160804,
+      "percent_covered_display": "95",
+      "missing_lines": 63,
+      "excluded_lines": 30,
+      "percent_statements_covered": 96.0427135678392,
+      "percent_statements_covered_display": "96",
+      "num_branches": 398,
+      "num_partial_branches": 43,
+      "covered_branches": 353,
+      "missing_branches": 45,
+      "percent_branches_covered": 88.69346733668341,
+      "percent_branches_covered_display": "89"
+    }
+  },
+  "lint": {
+    "ruff": "passed",
+    "format": "passed",
+    "workflow": "passed",
+    "diff_check": "passed"
+  },
+  "distribution": {
+    "artifacts": [
+      "git_harness-0.1.0-py3-none-any.whl",
+      "git_harness-0.1.0.tar.gz"
+    ],
+    "checks": 23,
+    "result": "passed"
+  },
+  "built_wheel_matches_current_sources": true,
+  "artifacts": {
+    "git_harness-0.1.0.tar.gz": "2925e785cbd14c12e3972b41d90ffd10f38c88bf9da7dcc7596a34794b9caea9",
+    "git_harness-0.1.0-py3-none-any.whl": "11fdb8d4da476af92a4268ea105f7af8fcab57b31863f44303128a5e1c6323f0"
+  },
+  "os_boot_fix_commit": "ef85ef4",
+  "actual_linux_execution": true,
+  "native_harness_tests": 0,
+  "inference_calls": 0,
+  "linux": {
+    "evidence": "linux-verification.json",
+    "python": "3.12.12",
+    "architecture": "aarch64",
+    "kernel": "7.2.12-orbstack-00394-gbecdd6130068",
+    "focused_passed": 43,
+    "portable_passed": 449,
+    "skipped": 0,
+    "native_deselected": 1,
+    "combined_coverage": 94.42,
+    "ruff": "passed",
+    "no_host_mounts": true,
+    "test_networks": {},
+    "container_removed": true,
+    "product_revision": "3b5130bd77d3ad46eee942fc715d7ba420bfc26a"
+  },
+  "product_revision": "3b5130bd77d3ad46eee942fc715d7ba420bfc26a"
+}

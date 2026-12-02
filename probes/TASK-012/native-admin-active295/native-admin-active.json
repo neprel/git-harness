@@ -1,0 +1,33 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout_sha256": "58971343994aa530494269e6b68d0ce4bc3149a7dd7e4ccaa6e8cf4450fb0354",
+  "provider_count_before": 2,
+  "provider_count_after": 2,
+  "hook_count_before": 1,
+  "hook_count_after": 1,
+  "native_transcript_count_before": 1,
+  "native_transcript_count_after": 1,
+  "rows": [
+    {
+      "keys": [
+        "cwd",
+        "kind",
+        "name",
+        "pid",
+        "sessionId",
+        "startedAt",
+        "status"
+      ],
+      "values": {
+        "pid": 55,
+        "cwd": "/tmp/first-claude/work",
+        "kind": "interactive",
+        "startedAt": 1795823426580,
+        "sessionId": "d7716eca-3672-4693-b5cb-47db2db3132f",
+        "name": "work-ff",
+        "status": "idle"
+      }
+    }
+  ]
+}

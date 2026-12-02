@@ -1,0 +1,54 @@
+...........F....                                                         [100%]
+=================================== FAILURES ===================================
+______ test_uncertain_import_recovers_same_candidate_without_republishing ______
+
+pi_source = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2346/test_unc....HistoryHarness object at 0x105dba990>, 'pi': <git_harness.harnesses.pi.managed.ManagedAdapter object at 0x105dba3f0>})
+workspace = <tests.support.workspace.Workspace object at 0x105dbab70>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x105ec3930>
+
+    def test_uncertain_import_recovers_same_candidate_without_republishing(
+        pi_source, workspace, monkeypatch
+    ):
+        target, adapters = pi_source
+        proof = target.runtime_directory / "owners.json"
+        original_proof = proof.read_bytes()
+        publish = storage.materialize
+        calls = []
+    
+        def publish_then_damage_known_reference(request):
+            result = publish(request)
+            calls.append(result.session)
+            proof.write_bytes(b"{")
+            return result
+    
+        monkeypatch.setattr(storage, "materialize", publish_then_damage_known_reference)
+        with pytest.raises(GitHarnessError) as error:
+            synchronize(
+                HistoryStore(target),
+                adapters,
+                workspace.environment,
+                SyncRequest(2, harness="pi", enable=True),
+            )
+        assert error.value.code == "native_import_uncertain" and len(calls) == 1
+        pending = HistoryStore(target)._pending()
+        assert pending["candidate"]["source"]["session_id"] == calls[0].session_id
+        path = calls[0].history_path
+        prefix = path.read_bytes()
+        proof.write_bytes(original_proof)
+        result = synchronize(
+            HistoryStore(target),
+            adapters,
+            workspace.environment,
+            SyncRequest(2, harness="pi", enable=True),
+        )
+        assert result.target_session_id == calls[0].session_id and len(calls) == 1
+        assert not HistoryStore(target).snapshot().pending_import
+        assert path.read_bytes() == prefix
+>       changed = session.history_context.replace('"canonical_revision":1', '"canonical_revision":2')
+                  ^^^^^^^
+E       NameError: name 'session' is not defined
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_pi_import_selection.py:373: NameError
+=========================== short test summary info ============================
+FAILED tests/integration/test_pi_import_selection.py::test_uncertain_import_recovers_same_candidate_without_republishing
+1 failed, 15 passed in 0.54s

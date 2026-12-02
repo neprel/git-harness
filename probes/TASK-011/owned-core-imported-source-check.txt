@@ -1,0 +1,25 @@
+{
+  "result": "passed",
+  "native_invocations": 0,
+  "Docker_invocations": 0,
+  "actual_C_missing_source_accepted_only_with_sealed_C_root": true,
+  "actual_C_title_unchanged": true,
+  "additional_negative_cases": 16,
+  "exact_first_saved_unknown_cases": [
+    {
+      "case": "immediate_failure",
+      "fake_seconds": 0.02,
+      "predicate_calls": 0
+    },
+    {
+      "case": "delayed_failure",
+      "fake_seconds": 0.04,
+      "predicate_calls": 1
+    },
+    {
+      "case": "clean_completion",
+      "fake_seconds": 0.02,
+      "predicate_calls": 1
+    }
+  ]
+}

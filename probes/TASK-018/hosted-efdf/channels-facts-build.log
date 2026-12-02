@@ -1,0 +1,45 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 617B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/git-harness-task018-remaining-diagnostics:current
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/git-harness-task018-remaining-diagnostics:current@sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e
+#5 resolve docker.io/library/git-harness-task018-remaining-diagnostics:current@sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e
+#5 resolve docker.io/library/git-harness-task018-remaining-diagnostics:current@sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e 0.0s done
+#5 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 3.64MB 0.0s done
+#4 DONE 0.1s
+
+#6 [2/4] WORKDIR /workspace/works
+#6 CACHED
+
+#7 [3/4] COPY works /workspace/works
+#7 DONE 0.1s
+
+#8 [4/4] RUN uv run --locked --offline --no-sync python -c "from pathlib import Path; import git_harness; root=Path(git_harness.__file__).parent; files=[p for p in root.rglob('*') if p.suffix in {'.py','.ts','.js'}]; assert len(files)==111; assert all(p.read_bytes()==(Path('src/git_harness')/p.relative_to(root)).read_bytes() for p in files); print('111 current installed runtime files exact')"
+#8 0.076 111 current installed runtime files exact
+#8 DONE 0.1s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.1s done
+#9 exporting manifest sha256:85cc023f8e8b6792ed83bad81f7c79648188c4c39d89f0e33a4345bf9543aa68 done
+#9 exporting config sha256:01dbe1da167afdf3df72fa1dbc48f524a3a33faeeaf008eb143b40426963e1ce done
+#9 exporting attestation manifest sha256:74068f815001e07b1eefbfd91c91c01ee210f20b418157ee283264d71f92f115 done
+#9 exporting manifest list sha256:8dbec28f725547f9d1c42b44440a062e953a8d73a6f41eecd188be185a35f3ff done
+#9 naming to docker.io/library/git-harness-task018-channels-facts:current done
+#9 unpacking to docker.io/library/git-harness-task018-channels-facts:current 0.0s done
+#9 DONE 0.1s

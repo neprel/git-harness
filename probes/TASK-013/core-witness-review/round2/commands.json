@@ -1,0 +1,47 @@
+[
+  {
+    "argv": [
+      "bun",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-013/core-witness-correction/helper-loss.ts"
+    ],
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "bun",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-013/core-witness-correction/helper-loss.ts",
+      "/tmp/git-harness-review-TASK-013-witness-r1/old-registration.ts"
+    ],
+    "exit": 1,
+    "expected": 1
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "pytest",
+      "tests/unit/test_opencode_registration.py",
+      "tests/unit/test_opencode_witness.py",
+      "-q",
+      "--no-cov"
+    ],
+    "exit": 0,
+    "expected": 0
+  },
+  {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "exit": 0,
+    "expected": 0
+  }
+]

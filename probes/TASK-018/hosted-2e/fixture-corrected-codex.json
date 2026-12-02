@@ -1,0 +1,13 @@
+{
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "targeted failed-node diagnostic only",
+  "client": "codex",
+  "exit": 0,
+  "selected_nodes": [
+    "tests/native/test_codex.py::test_owned_core_composition"
+  ],
+  "failure_facts": []
+}

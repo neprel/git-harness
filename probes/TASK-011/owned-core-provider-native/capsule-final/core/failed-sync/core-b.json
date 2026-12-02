@@ -1,0 +1,8 @@
+{
+  "agent_id": "unadvised-sheep-fd2p",
+  "codex": {
+    "session_id": "01a226eb-6056-7500-943c-c370bbad2fb5",
+    "socket": "/tmp/gh-codex-ozte7o19/control.sock"
+  },
+  "harness": "codex"
+}

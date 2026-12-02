@@ -1,0 +1,8 @@
+{
+  "agent_id": "broad-mandrill-ipqr",
+  "codex": {
+    "session_id": "01a22670-ae4f-7603-a944-44da649ca527",
+    "socket": "/tmp/gh-codex-r4cb4h9o/control.sock"
+  },
+  "harness": "codex"
+}

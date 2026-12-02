@@ -1,0 +1,9 @@
+{
+  "source_revision": "bf3a47ffef8610d08e110ac057d41792546bd47d",
+  "capsule_sha256": "2d2f12a4286c36d09e916b73fc2a89dd34dd9fc8f807bc94803a8b9ff4df60d6",
+  "runtime_sources_exact_source_wheel_report": 60,
+  "actual_routes_match_old_and_restored_sid": true,
+  "distinct_native_view_pids": true,
+  "controller_sha256": "4b02f287d01110687056a4ad6c823957a6276cf969920a3ca5b342fbba76522b",
+  "reviewer_native_replay": false
+}

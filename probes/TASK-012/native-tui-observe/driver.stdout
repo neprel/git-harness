@@ -1,0 +1,33 @@
+{
+  "audited_root_invocations": 3,
+  "scope": "fresh interactive onboarding observation only; interrupted; no lifecycle claim",
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "client": {
+    "version": "2.1.209",
+    "sha256": "278cb68ef7217cfcc5c949d2573bb8e59a8b1305f76689fba88eb722b0d9e2f0",
+    "lock_sha256": "f58322a78d5ef245c8c314de2efae22673b5df345f9f60cd9de308c3e6a740b6",
+    "architecture": "aarch64",
+    "elf_machine": 183
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "version": {
+    "exit": 0
+  },
+  "help": {
+    "exit": 0
+  },
+  "session_id": "c8f9884a-adf2-4360-b382-e25e31cc0d7b",
+  "provider_rejections": [],
+  "provider_requests": 0,
+  "result": "failed",
+  "error": "IsolationUnavailable('native client attempted non-loopback connection')"
+}

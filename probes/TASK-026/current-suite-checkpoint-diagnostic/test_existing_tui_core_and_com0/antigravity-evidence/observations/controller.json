@@ -1,0 +1,70 @@
+{
+  "native_limit": 2,
+  "fixed_main_limit": 6,
+  "diagnostic_managed_wrapper": true,
+  "stage": "nested-checkpoint",
+  "busy_from_admitted_once": true,
+  "disabled_history_not_created": true,
+  "result": "failed",
+  "error_type": "AssertionError",
+  "error_line": 517,
+  "managed_error_counts": {
+    "status_unverified": 0,
+    "checkpoint_unverified": 0
+  },
+  "actor": {
+    "sid": "41f9184b-dcb0-4abc-a070-b16b17a17317",
+    "pid": 72,
+    "birth": 1796117241.57,
+    "consent_actions": [
+      "theme",
+      "terms_focus",
+      "terms_right",
+      "terms",
+      "trust"
+    ],
+    "submission": {
+      "pasted": true,
+      "submitted": true
+    },
+    "cursor": [
+      2,
+      24
+    ],
+    "stop_count": 2,
+    "canonical_event_count": 4
+  },
+  "forced": true,
+  "provider": {
+    "main": 3,
+    "aux": 1,
+    "requests": [
+      {
+        "bytes": 42188,
+        "sha256": "b2c224c48d422f6ba97ee699a0dc1594e41e2be7e064a36f0ea420fc3d6dced4",
+        "facts": {
+          "turn": 0,
+          "original_user_occurrences": 1
+        }
+      },
+      {
+        "bytes": 42617,
+        "sha256": "cce176cabf558858ed4afac085f219cc165933da8baba6e98d845c7dc8827ee3",
+        "facts": {
+          "turn": 1,
+          "original_user_occurrences": 1,
+          "sender_envelope_once": true
+        }
+      },
+      {
+        "bytes": 42914,
+        "sha256": "63ec98603a97f28022bbfdd32556e5ce18074387c4a52ebb0d9ca26946912d2a",
+        "facts": {
+          "turn": 2,
+          "original_user_occurrences": 1
+        }
+      }
+    ],
+    "rejected": []
+  }
+}

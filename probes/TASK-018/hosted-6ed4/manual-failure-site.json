@@ -1,0 +1,12 @@
+{
+  "job_id": 143247872599,
+  "job_name": "native-acceptance / Required native acceptance all five and one shared cycle",
+  "raw_private_bytes": 57722,
+  "raw_private_sha256": "618bbcf786fbccfd5b0b1fa90b3773fa6e4535ac34306f78207ce7ad3ac3110c",
+  "failure_source": "channel_controller.py",
+  "error_line": 372,
+  "wait_call_line": 777,
+  "main_requests": 1,
+  "rejections": 0,
+  "unknown": "Why contiguous FIXED reply was not observed in ANSI-stripped raw PTY output within the existing 25s wait; rendered frame/native persisted reply not observed by exported facts."
+}

@@ -1,0 +1,83 @@
+{
+  "runtime_revision": "631e0987b93ba1b75d891f40232ab6cc4178a24b",
+  "native_test_revision": "815a4d63f945a7b042549a793ef2b35da88288ef",
+  "cold_test_correction_revision": "cf5b59163bb73d7d495483e68069f3f70f0a4083",
+  "mac_portable": {
+    "passed": 1679,
+    "native_deselected": 5,
+    "combined_coverage": 90.52650591528945
+  },
+  "linux_portable": {
+    "revision": "815a4d63f945a7b042549a793ef2b35da88288ef",
+    "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+    "native_client_invocations": 0,
+    "driver_sha256": "9e52b22bf8b3cdfae5c2e259cada05d9c0b158372b688b622c4e37e22b8e3dc3",
+    "source_archive_sha256": "cb9b8a14cb231b81adc200208c37275dde7f7ce9fda49037a4ef38dc804f89b7",
+    "mounts": [],
+    "network": "none",
+    "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+    "actual_branch_coverage": 85.34928848641655,
+    "result": "passed",
+    "container_removed": true
+  },
+  "focused_passed": 44,
+  "native_first": {
+    "driver": {
+      "script_sha256": "f2dd3ec7647125a3c5055885595252dc4acb191d830bda06805f899292f4b1b9",
+      "image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+      "driver_sha256": "1b7940429ddffc722b38db10c0b77bf8da20c05b2f5a93c36a16957eeb626456",
+      "source": "23e4660de7cc087dc7f0e5885f0723dd23e74849",
+      "mounts": [],
+      "network": "none",
+      "exit": 1,
+      "container_removed": true
+    },
+    "counts": {
+      "tests": 4,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "client": "opencode",
+      "suite": "adapter",
+      "exit": 1,
+      "pin": {
+        "version": "2.0.23",
+        "sha256": "371820cf2721c90459f9a7c36a3d64ede2250d94af4d1bed3cad37849e200671",
+        "lock_sha256": "f89f1483b9104cb7eeb9164fff046592c72927f7a662b75ce8848d50db4c1117"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+        "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+      }
+    },
+    "qualified_passes": [
+      "root_family",
+      "launch_configuration_and_nested_targets",
+      "send_queue_and_retirement"
+    ],
+    "failed_case": "cold_history_and_core_resume; exact failed assertion was abbreviated and not recovered"
+  },
+  "native_cold_recheck": {
+    "driver": {
+      "script_sha256": "58e161bc011507f0e47be1694cf2f8dc78bc412769ba4c330c327d80ad9ad7e9",
+      "image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+      "driver_sha256": "1b7940429ddffc722b38db10c0b77bf8da20c05b2f5a93c36a16957eeb626456",
+      "source": "23e4660de7cc087dc7f0e5885f0723dd23e74849",
+      "mounts": [],
+      "network": "none",
+      "exit": 1,
+      "container_removed": true
+    },
+    "pytest_counts": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "pytest_seconds": 16.32,
+    "postprocess": "failed artifact export glob after pytest success; detailed owned evidence unavailable"
+  },
+  "runtime_changes": "none",
+  "release_acceptance": "still fails missing incoming routes and other clients; no macOS native claim"
+}

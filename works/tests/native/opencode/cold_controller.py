@@ -1,0 +1,475 @@
+"""Installed cold CLI history and ordinary same-SID Core resume oracle."""
+
+import contextlib
+import errno
+import fcntl
+import json
+import os
+import pty
+import select
+import signal
+import struct
+import subprocess
+import sys
+import termios
+import threading
+import time
+from pathlib import Path
+
+out = Path(os.environ["TASK013_EVIDENCE"])
+client = sys.argv[1]
+root = Path.cwd()
+pid = None
+master = None
+status = None
+drainer = None
+report = {"forced_tui": False, "cases": []}
+transcript = bytearray()
+closed = False
+stop_io = threading.Event()
+base = dict(os.environ)
+
+
+def cli(args, environment, cwd):
+    return subprocess.run(
+        [sys.executable, "-I", "-m", "git_harness", *args],
+        env=environment,
+        cwd=cwd,
+        input="",
+        capture_output=True,
+        text=True,
+        timeout=12,
+    )
+
+
+def drain():
+    global closed
+    while not stop_io.is_set():
+        if closed:
+            stop_io.wait(0.02)
+            continue
+        if not select.select([master], [], [], 0.02)[0]:
+            continue
+        try:
+            chunk = os.read(master, 65536)
+        except OSError as error:
+            if error.errno != errno.EIO:
+                raise
+            chunk = b""
+        if not chunk:
+            closed = True
+        transcript.extend(chunk)
+        if b"\x1b[6n" in chunk:
+            os.write(master, b"\x1b[1;1R")
+
+
+def wait_for(fn, timeout=15):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        value = fn()
+        if value:
+            return value
+        time.sleep(0.02)
+    raise AssertionError("bounded launch-case observation timed out")
+
+
+def exit_tui():
+    global status
+    if pid is None or status is not None:
+        return
+    os.write(master, b"/exit")
+    time.sleep(0.5)
+    os.write(master, b"\r")
+    deadline = time.monotonic() + 8
+    while time.monotonic() < deadline:
+        waited, value = os.waitpid(pid, os.WNOHANG)
+        if waited:
+            status = value
+            return
+        time.sleep(0.02)
+    raise AssertionError("normal Core/native TUI exit missing")
+
+
+def start_view(label, target, resume=False):
+    global pid, master, status, drainer, transcript, closed, stop_io
+    env = {**base, "TASK013_LAUNCH_CASE": label}
+    args = ["run", "--target", str(target.path)] + ([] if resume else ["--harness", "opencode"])
+    transcript = bytearray()
+    closed = False
+    stop_io = threading.Event()
+    status = None
+    pid, master = pty.fork()
+    if pid == 0:
+        os.chdir(target.launch_directory)
+        os.execve(sys.executable, [sys.executable, "-I", "-m", "git_harness", *args], env)
+    fcntl.ioctl(master, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
+    drainer = threading.Thread(target=drain)
+    drainer.start()
+
+    def rows():
+        path = out / "cases.jsonl"
+        return (
+            [
+                json.loads(line)
+                for line in path.read_text().splitlines()
+                if json.loads(line).get("case") == label
+            ]
+            if path.exists()
+            else []
+        )
+
+    native = wait_for(lambda: next((row for row in rows() if "pid" in row), None))
+    assert native["directory"] == str(target.launch_directory)
+    assert psutil.Process(native["pid"]).ppid() == pid
+    if resume:
+        wait_for(
+            lambda: (
+                any(row.get("route", {}).get("type") == "session" for row in rows())
+                and b"COLD_SCOPE_OLD_CONTEXT" in transcript
+                and b"Build" in transcript
+            )
+        )
+    else:
+        wait_for(lambda: b"Ask anything" in transcript and b"Build" in transcript)
+    return native, rows
+
+
+def finish_view(label):
+    global pid, master, drainer
+    exit_tui()
+    code = os.waitstatus_to_exitcode(status)
+    assert code == 0
+    stop_io.set()
+    drainer.join(timeout=2)
+    os.close(master)
+    (out / (label + ".tui.bin")).write_bytes(transcript)
+    pid = None
+    master = None
+    drainer = None
+    return code
+
+
+try:
+    import psutil
+
+    import git_harness
+    from git_harness.activation import ActivationState, EnrollmentRequest, binding
+    from git_harness.harnesses.opencode.api import Client, Endpoint
+    from git_harness.harnesses.opencode.witness import verify
+    from git_harness.history import EventKind, HistoryStore, Role, SourceIdentity
+    from git_harness.session import (
+        NativeSession,
+        Target,
+        atomic_json,
+        process_alive,
+        read_registration,
+        register,
+    )
+
+    assert Path(git_harness.__file__).resolve() == Path(os.environ["TASK013_PACKAGE"]).resolve()
+    sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
+    from tests.support.history_harness import HistoryHarness
+
+    bin_dir = Path(os.environ["TASK013_WORKSPACE"]) / "bin"
+    wrapper = bin_dir / "opencode"
+    wrapper.write_text(
+        "#!"
+        + sys.executable
+        + "\nimport json,os,sys\n"
+        + f"with open({str(out / 'native-commands.jsonl')!r},'a') as output:\n"
+        + " output.write(json.dumps(sys.argv[1:])+'\\n')\n"
+        + "os.execve("
+        + repr(client)
+        + ",["
+        + repr(client)
+        + ",*sys.argv[1:]],dict(os.environ))\n"
+    )
+    wrapper.chmod(0o700)
+    base = {
+        **os.environ,
+        "PATH": str(bin_dir) + ":" + os.environ["PATH"],
+        "OPENCODE_PASSWORD": "inherited-env-is-not-managed-auth",
+    }
+    subprocess.run(["git", "init", "-q", str(root)], env=base, check=True, capture_output=True)
+    configured = cli(["config", "--harness", "opencode"], base, root)
+    assert configured.returncode == 0, (configured.stdout, configured.stderr)
+    fixture = root / ".opencode/plugins/aaa-launch-cases/tui.ts"
+    fixture.parent.mkdir(parents=True)
+    fixture.write_bytes(Path(__file__).with_name("cases_fixture.ts").read_bytes())
+    launch = root / "agents/resume/1"
+    launch.mkdir(parents=True)
+    target = Target(launch / "resume.json", launch)
+    first, first_rows = start_view("initial", target)
+    text = "COLD_SCOPE_OLD_CONTEXT"
+    os.write(master, text.encode())
+    wait_for(lambda: text.encode() in transcript)
+    os.write(master, b"\r")
+    wait_for(lambda: target.path.is_file())
+    old_data = read_registration(target)
+    old = binding(target, old_data)
+    sid = old_data["opencode"]["session_id"]
+    assert old.owner.key.process.pid == first["pid"]
+    info = json.loads((Path(base["XDG_STATE_HOME"]) / "opencode/service.json").read_text())
+    api = Client(Endpoint(info["url"], password=info["password"]), info["pid"])
+
+    def messages():
+        return [
+            event.content.text
+            for event in api.export(sid, launch, 3).events
+            if event.kind == EventKind.MESSAGE and event.role == Role.USER
+        ]
+
+    wait_for(
+        lambda: (
+            messages() == [text]
+            and len(api.export(sid, launch, 3).events) >= 2
+            and not api.busy(sid, launch, 3)
+        ),
+        10,
+    )
+    original = api.export(sid, launch, 5)
+    checkpointed = cli(["sync", "--target", str(target.path), "--json"], base, launch)
+    assert checkpointed.returncode == 0, (checkpointed.stdout, checkpointed.stderr)
+    store = HistoryStore(target)
+    canonical = store.snapshot().events
+    assert len(canonical) == 2
+    report["first_exit"] = finish_view("initial")
+    assert process_alive(old.owner.key.process) is False
+    stopped = subprocess.run(
+        [client, "service", "stop"], env=base, cwd=root, capture_output=True, text=True, timeout=15
+    )
+    assert stopped.returncode == 0
+    wait_for(lambda: not psutil.pid_exists(info["pid"]))
+    service_file = Path(base["XDG_STATE_HOME"]) / "opencode/service.json"
+
+    def service_bytes():
+        return service_file.read_bytes() if service_file.exists() else None
+
+    absent_service = service_bytes()
+
+    def native_processes():
+        found = []
+        for process in psutil.process_iter():
+            try:
+                if (
+                    process.pid != os.getpid()
+                    and process.is_running()
+                    and process.status() != psutil.STATUS_ZOMBIE
+                    and Path(process.exe()).name == "opencode"
+                ):
+                    found.append(process.pid)
+            except psutil.NoSuchProcess:
+                pass
+        return found
+
+    wait_for(lambda: not native_processes())
+
+    def commands():
+        return [
+            json.loads(line) for line in (out / "native-commands.jsonl").read_text().splitlines()
+        ]
+
+    def files():
+        import hashlib
+
+        return {
+            str(p): ("link", os.readlink(p))
+            if p.is_symlink()
+            else ("file", p.stat().st_mtime_ns, hashlib.sha256(p.read_bytes()).hexdigest())
+            if p.is_file()
+            else ("dir", p.stat().st_mtime_ns)
+            for p in Path(os.environ["TASK013_WORKSPACE"]).rglob("*")
+        }
+
+    before_provider = json.loads((out / "provider-count.json").read_text())["requests"]
+    proof = (
+        target.path.read_bytes(),
+        (target.runtime_directory / "owners.json").read_bytes(),
+        store.index_path.read_bytes(),
+    )
+    before_files = files()
+    before_commands = commands()
+    preview = cli(["run", "--target", str(target.path), "--print"], base, launch)
+    assert preview.returncode == 5, (preview.returncode, preview.stdout, preview.stderr)
+    assert files() == before_files and commands() == before_commands and not native_processes()
+    assert proof == (
+        target.path.read_bytes(),
+        (target.runtime_directory / "owners.json").read_bytes(),
+        store.index_path.read_bytes(),
+    )
+    repeated = cli(["sync", "--target", str(target.path), "--json"], base, launch)
+    assert repeated.returncode == 0, (repeated.stdout, repeated.stderr)
+    assert json.loads(repeated.stdout)["added_count"] == 0
+    assert proof == (
+        target.path.read_bytes(),
+        (target.runtime_directory / "owners.json").read_bytes(),
+        store.index_path.read_bytes(),
+    )
+    assert service_bytes() == absent_service and not native_processes()
+    assert any(
+        row[:2] == ["session", "export"] and row[-1] == "--standalone"
+        for row in commands()[len(before_commands) :]
+    )
+    # Actual receiving-profile mismatch refuses before any helper is invoked.
+    config_file = Path(base["XDG_CONFIG_HOME"]) / "opencode/service.json"
+    config_before = config_file.read_bytes() if config_file.exists() else None
+    settings = json.loads(config_before) if config_before is not None else {}
+    settings["env"] = {
+        **settings.get("env", {}),
+        "OPENCODE_DB": str(Path(os.environ["TASK013_WORKSPACE"]) / "unrequested-cold.sqlite"),
+    }
+    atomic_json(config_file, settings)
+    before_commands = commands()
+    rejected = cli(["sync", "--target", str(target.path), "--json"], base, launch)
+    assert rejected.returncode == 5 and commands() == before_commands
+    assert not Path(str(Path(os.environ["TASK013_WORKSPACE"]) / "unrequested-cold.sqlite")).exists()
+    if config_before is None:
+        config_file.unlink()
+    else:
+        config_file.write_bytes(config_before)
+    assert service_bytes() == absent_service and not native_processes()
+    # Separate ordinary CLI target with explicit synthetic source, real cold writer.
+    import_launch = root / "agents/cold-import/1"
+    import_launch.mkdir(parents=True)
+    imported_target = Target(import_launch / "import.json", import_launch)
+    source_root = root / "synthetic-source"
+    source = HistoryHarness("fixture", source_root)
+    source.create("A", canonical)
+    register(imported_target, NativeSession("fixture", "A", import_launch), source, 3)
+    source_bytes = source.path("A").read_bytes()
+
+    def child(mode, selected):
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                str(Path(__file__).with_name("cold_child.py")),
+                mode,
+                str(selected.path),
+                str(selected.launch_directory),
+                str(source_root),
+            ],
+            env=base,
+            cwd=root,
+            capture_output=True,
+            text=True,
+            timeout=15,
+        )
+        (out / ("child-" + mode + ".json")).write_text(
+            json.dumps(
+                {"exit": result.returncode, "stdout": result.stdout, "stderr": result.stderr}
+            )
+            + "\n"
+        )
+        assert result.returncode == (5 if mode in {"import", "preview"} else 0), (
+            mode,
+            result.returncode,
+            result.stdout,
+            result.stderr,
+        )
+        return json.loads(result.stdout) if result.stdout.strip() else None
+
+    child("import", imported_target)
+    imported_store = HistoryStore(imported_target)
+    pending = json.loads(imported_store.import_path.read_text())
+    candidate = pending["candidate"]
+    before_commands = commands()
+    pending_bytes = imported_store.import_path.read_bytes()
+    child("preview", imported_target)
+    assert commands() == before_commands
+    assert imported_store.import_path.read_bytes() == pending_bytes
+    recovered = child("recover", Target(imported_target.path, import_launch.parent))
+    assert recovered["direction"] == "recover" and recovered["added_count"] == 0
+    saved = imported_store.snapshot().sessions[
+        SourceIdentity("opencode", candidate["source"]["session_id"]).key
+    ]
+    assert saved.history_context == candidate["history_context"]
+    assert not imported_store.import_path.exists() and source.path("A").read_bytes() == source_bytes
+    assert json.loads((out / "import-attempt.json").read_text())["attempts"] == 1
+    assert service_bytes() == absent_service and not native_processes()
+    assert json.loads((out / "provider-count.json").read_text())["requests"] == before_provider
+    report["cold_preview_no_initialization_or_native_command"] = True
+    report["official_cold_export_no_managed_service_or_helpers_left"] = True
+    report["profile_mismatch_refused_before_helper"] = True
+    report["actual_cold_import_candidate_alias_recovery_once"] = True
+    report["infrastructure_inference_delta"] = 0
+    second, second_rows = start_view("resumed", target, True)
+    replacement = json.loads(service_file.read_text())
+    assert replacement["pid"] != info["pid"] and psutil.Process(replacement["pid"]).is_running()
+    api = Client(Endpoint(replacement["url"], password=replacement["password"]), replacement["pid"])
+    wait_for(lambda: read_registration(target)["agent_id"] != old_data["agent_id"])
+    current = read_registration(target)
+    new = binding(target, current)
+    assert current["opencode"]["session_id"] == sid and new.owner.key.token != old.owner.key.token
+    assert new.owner.key.process.pid == second["pid"] and second["pid"] != first["pid"]
+    assert text.encode() in transcript, "old native context was not rendered by resumed TUI"
+    appended = "COLD_SCOPE_NEW_TURN"
+    os.write(master, appended.encode())
+    wait_for(lambda: appended.encode() in transcript)
+    os.write(master, b"\r")
+    wait_for(
+        lambda: (
+            messages() == [text, appended]
+            and len(api.export(sid, launch, 3).events) >= 4
+            and not api.busy(sid, launch, 3)
+        ),
+        10,
+    )
+    after = api.export(sid, launch, 5)
+    assert after.events[: len(original.events)] == original.events
+    assert len(api.export(sid, launch, 5, cursor=original.cursor).events) == 2
+    assert verify(EnrollmentRequest(old, "old-after-resume", 2)).state == ActivationState.UNKNOWN
+    current_sync = cli(["sync", "--target", str(target.path), "--json"], base, launch)
+    assert current_sync.returncode == 0, (current_sync.stdout, current_sync.stderr)
+    updated = store.snapshot()
+    assert len(updated.events) == len(canonical) + 2
+    assert updated.events[: len(canonical)] == canonical
+    report["same_sid"] = sid
+    report["fresh_label_and_activation"] = True
+    report["old_prefix_preserved_and_one_new_turn"] = True
+    report["second_exit"] = finish_view("resumed")
+    replacement = json.loads(service_file.read_text())
+    assert replacement["pid"] != info["pid"] and psutil.Process(replacement["pid"]).is_running()
+    report["normal_native_foreground_started_replacement"] = True
+    provider = json.loads((out / "provider-count.json").read_text())
+    assert (
+        provider["new_turn_has_imported_context"]
+        and provider["unrelated_requests"] == before_provider
+    )
+    report["result"] = "passed"
+except Exception as error:
+    import traceback
+
+    report["result"] = "failed"
+    report["error"] = repr(error)
+    report["traceback"] = traceback.format_exc()
+finally:
+    if pid and status is None:
+        try:
+            exit_tui()
+        except Exception:
+            report["forced_tui"] = True
+            with contextlib.suppress(ProcessLookupError):
+                os.kill(pid, signal.SIGKILL)
+            with contextlib.suppress(ChildProcessError):
+                os.waitpid(pid, 0)
+    stop_io.set()
+    if drainer:
+        drainer.join(timeout=2)
+    if master is not None:
+        os.close(master)
+    stopped = subprocess.run(
+        [client, "service", "stop"], env=base, capture_output=True, text=True, timeout=15
+    )
+    report["native_service_stop_exit"] = stopped.returncode
+    (out / "controller.json").write_text(json.dumps(report, indent=2) + "\n")
+    if master is not None:
+        (out / "failed-case.tui.bin").write_bytes(transcript)
+print(json.dumps(report, indent=2))
+raise SystemExit(
+    0
+    if report["result"] == "passed"
+    and not report["forced_tui"]
+    and report["native_service_stop_exit"] == 0
+    else 1
+)

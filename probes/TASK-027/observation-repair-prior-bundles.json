@@ -1,0 +1,179 @@
+[
+  {
+    "bundle": "observation-native-result",
+    "files": {
+      "capsule.json": "cdc50d4ca49ccfc42e67dd63d8d375d9dd4556a0d6532cc2c96dda94b90b22af",
+      "commands.json": "d839a5add811a0921c79150dca4f7132033cabd39de256ad2ca4b8a9f322c260",
+      "driver.json": "b48fac269b7d300ba86eebf6197227b35b09b920d208950946a7c7b16b7f33a5",
+      "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "install.log": "d2259558010c7c320cfc49f795c6c741a66cf539ea7490292733e5d9e8ab018a"
+    }
+  },
+  {
+    "bundle": "observation-native-result-r1",
+    "files": {
+      "capsule.json": "8fe92ed44a59117246a657af8547cc7a52fd3bd40a329eed82c57087de34c9b7",
+      "commands.json": "1372c8b4a7ef9850a33caf6a7cef5c159858a9987286440801830436149b1519",
+      "controller.stderr": "97af08f24af14815d08dd8573670704f87228119f0b3b2d4d414b9a1028af7a7",
+      "controller.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "driver.json": "fb6b7c157590bf86342ec33d4b07f9a5f02a5d629eef3c76f9157668e0deb62e",
+      "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "install.log": "805dc718d3659973fa98b0ce3320192c4331855dfb373ac1c3b0195997353858",
+      "observation.trace": "f0027128d280be86ab61cb8c2fe6789d407572e9b0b62ffbbc88939a5ea05748"
+    }
+  },
+  {
+    "bundle": "observation-native-result-r2",
+    "files": {
+      "capsule.json": "236d9de784ab346a2f10d33d2cad356a8a07769180ddb8456aa4db13c11bdee9",
+      "commands.json": "b4a7aa8f5a69f3dda433cd1f37306c14a2957cd76eaedbe14c82d315c7b26261",
+      "controller.json": "224811412777659a9edae722d990c02a24be6d60d6304a8772b76dba0fa3d214",
+      "controller.stderr": "32007c69276c67678b9820013a735120e8c9ed348704db0962c1509c00caa0b3",
+      "controller.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "driver.json": "b9d12fe12e66f9480c0cc31081ee3f22e91bf8897013949846651ac8cc30ce4f",
+      "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "install.log": "cf4c63ce472929725a0935280719f13222f74ec9bbb33f2be192e7b8f6cf15e9",
+      "observation.trace": "4106789755e469bb038320c8630a388bbcdbf36e816077fb330f8999772f2d86",
+      "release-main": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "terminal.bin": "fb7f21875699593ba7b3533e9293e8ca382e0d20549e2970c387aa1e3b0827f9",
+      "unexpected-request": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "bundle": "observation-native-result-r3",
+    "files": {
+      "capsule.json": "58c49ae40926ba3f8a465fba7e159b29db949338515edb465ca0af369615c9e0",
+      "commands.json": "f8e48a8e429db9900b10cbad47f38381d4df32464bf240d58ff9312f3ee260e7",
+      "controller.json": "fa2e5ad8b69c445ab2d3b6268c9f1180482a4af7f6fcabbde83ba72235500fb8",
+      "controller.stderr": "32007c69276c67678b9820013a735120e8c9ed348704db0962c1509c00caa0b3",
+      "controller.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "driver.json": "d304ef23034985a67db42098f48822f5d26ad83ac3f2b764b5f4330c83be625b",
+      "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "http-events.json": "27977b648eb8a92e1a44eb276b5d6b0ed0ccb1585de43d68bd58b5f42ada179c",
+      "install.log": "072725a004c0ed536ea49aa89c4773be17f56e0c6fdeb97732b0a990578f3559",
+      "observation.trace": "43f5968a8cafe396d9155990da0a9c41c6fb41f66f6c50c8771671b6e3bc0091",
+      "rejected-http.json": "85b2f95f2b54270b9b7c85038ccca0b30526fa8719513397e3d00d717f53165c",
+      "release-main": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "screen-confirm-theme.txt": "f3ac7fcc0e003c496a85d5c2222f535f6597399608aea90a49074d1708b27c49",
+      "terminal.bin": "c77f3e5a9af7cfded652fa65025d5b49fee3cf8dfeb403d315095d83ebe4775b",
+      "unexpected-request": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "bundle": "observation-native-result-r4",
+    "files": {
+      "capsule.json": "7d406de05b966cfc9c8099bbbaf0d259e84b74cfb16e123d1f102b7bd78d39fa",
+      "commands.json": "1fd3c4b5cb26a2b0b7297df2e2a073861587952163c691fc2cea0427751a7c19",
+      "controller.json": "18429a7140c4cb0ca0d22d1b27e17c76d2fcd46843b47845eaa505b030cc73d8",
+      "controller.stderr": "d4df6da435604bf0b248afef7a66875886939f7bf5a7913fecc5a7a23cc1c8b5",
+      "controller.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "driver.json": "78d81a3aef06d1cd7c6549e5e1eaeca1f7c60ce63333b68f96e28a7932ded521",
+      "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "http-events.json": "a368a85a410d52b3fbd67f79885939f5f38764643e6ca04f12fab5987c88ed38",
+      "install.log": "e699d8a595866260f25b884568f96f917b5727454246e36d730e3f17d2589a04",
+      "observation.trace": "6569b266a87b2b982ee10ec823e133114ca184b1365aa396fc789a2fc0070405",
+      "release-main": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "screen-confirm-theme.txt": "f3ac7fcc0e003c496a85d5c2222f535f6597399608aea90a49074d1708b27c49",
+      "terminal.bin": "c77f3e5a9af7cfded652fa65025d5b49fee3cf8dfeb403d315095d83ebe4775b"
+    }
+  },
+  {
+    "bundle": "observation-native-result-r5",
+    "files": {
+      "capsule.json": "145791e58dde319d06837f6e78e1d22136ca9fb6f6dff3bb8fa9076bdbbde716",
+      "commands.json": "197550ac410ce71a00f993732f466cd1afde5d8ef6a4f9ae5082794fc730a58b",
+      "controller.json": "b484758697b5ff4dca4ca7db27a42f173f575cd6fe89513c82d58681adfdad98",
+      "controller.stderr": "871f75f2bcce3c5d5ba36b9b7abfd02918e31787fa2f1f2f6898d2ef3bfe5ac1",
+      "controller.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "driver.json": "edc9a0e15004d07cdae8ce74e1533f939ff60523df408ba574fa54aaccb6f2b1",
+      "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "http-events.json": "652527b608ae7ea7751ba0c9f8aac360bee1ee2b691fb8c69e6b116d11118230",
+      "install.log": "3453e745367df70efe38e939f81343a32b8ff79a8e17b4a222ee11060b3e0033",
+      "last-frame.txt": "230e71cf46470f5324e1fa293c66192e1f53171058af80ab97a3426be76e8a44",
+      "observation.trace": "f8d01c04b2f91c10d3915827312fd75ce1172642a29f4986c23c4d76ffae329d",
+      "rejected-http.json": "3d224c14c7e17b8a270299620d0a2680b7ae48fc99f66bd3cfa5f08ee9ebb741",
+      "release-main": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "screen-confirm-key.txt": "1cab1fb8770985a0102f9d95eec185b03c92d1fc3cda2a9b58a2844d1800d0c7",
+      "screen-confirm-mcp.txt": "970885af8749f9fa4bb3286db21a043de17c9f77f5e69b372b78fd1f93c25fa4",
+      "screen-confirm-security.txt": "4d9be4fd8a64b5e6606257bfb89b0bad84e3389b30f34384978af51b896ee797",
+      "screen-confirm-theme.txt": "737faf61860085f8c1b3cf90e681ec184561b7639dafcfa6c8b5b04fee842059",
+      "screen-confirm-trust.txt": "52b153e07f976a8ffede651975f24866d72659637678fe19e139b7e28c79a85f",
+      "screen-normal-local-development-consent-once.txt": "fb832ae65c02e41bc74b4d2206e2ba79beb155f0df3c7861f1e3f2e5abfe317e",
+      "screen-select-only-generated-workspace.txt": "1fccb59db1179b1fc401b15afa7f72cebce63bccbc5b4dc5ad6a81431ca381a6",
+      "screen-select-private-dummy-api-key.txt": "e5d0846ffddca9e666f117919a5c942172a28bbc0af9ca56a01e4302adaf6195",
+      "screen-select-this-mcp-only-not-future-servers.txt": "ddfaa01090455be18e4349b92a628c685ddabee84a43e5fef82c59726b3b6bef",
+      "terminal.bin": "35ba7f8a39e23c05df5047e0d2dac5caf95cabbdadb869d5dbf5b512d9477822",
+      "unexpected-request": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "bundle": "observation-native-result-r6",
+    "files": {
+      "capsule.json": "a1c72fd4b2312aa9e12c60aa2c3aff59bf1ca0d58c14a3d7ebafc389ceeed9b0",
+      "commands.json": "aadd535b8ac0351d190c9cf3d2a3433f2b4b7aeb52fb5cafcfbbcedec476ebb2",
+      "controller.json": "97042e7dcc2a56f8be6d7ad451479c3128a70467518d629b2f32b8075d51d193",
+      "controller.stderr": "871f75f2bcce3c5d5ba36b9b7abfd02918e31787fa2f1f2f6898d2ef3bfe5ac1",
+      "controller.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "driver.json": "b0317929c263d396952a6bbfd569b6b4d6b00ee56649be1e81e6903bb34f92fb",
+      "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "http-events.json": "68fc384f683911a96e04f1d30594713a24006183ecbb1d1b49226962136d70c0",
+      "install.log": "cfd0d1f700f3f719fc5753ce01cc16f19802dda529493c20b412dc50f5a16eff",
+      "last-frame.txt": "9bf52ee813106a039bc5d962c0aaf3820b19ca7ecd316b0f1320c683da22bbcd",
+      "observation.trace": "25015e71b4294e2e0c278d595b0ea95f5af2d54db0c55eb4577e84cadbb94cd8",
+      "rejected-http.json": "e8a581d963a9c735365127a5011a5e865d967132f3f9d88901ed498f66231e8c",
+      "release-main": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "screen-confirm-key.txt": "1cab1fb8770985a0102f9d95eec185b03c92d1fc3cda2a9b58a2844d1800d0c7",
+      "screen-confirm-mcp.txt": "970885af8749f9fa4bb3286db21a043de17c9f77f5e69b372b78fd1f93c25fa4",
+      "screen-confirm-security.txt": "4d9be4fd8a64b5e6606257bfb89b0bad84e3389b30f34384978af51b896ee797",
+      "screen-confirm-theme.txt": "737faf61860085f8c1b3cf90e681ec184561b7639dafcfa6c8b5b04fee842059",
+      "screen-confirm-trust.txt": "52b153e07f976a8ffede651975f24866d72659637678fe19e139b7e28c79a85f",
+      "screen-normal-local-development-consent-once.txt": "fb832ae65c02e41bc74b4d2206e2ba79beb155f0df3c7861f1e3f2e5abfe317e",
+      "screen-select-only-generated-workspace.txt": "1fccb59db1179b1fc401b15afa7f72cebce63bccbc5b4dc5ad6a81431ca381a6",
+      "screen-select-private-dummy-api-key.txt": "e5d0846ffddca9e666f117919a5c942172a28bbc0af9ca56a01e4302adaf6195",
+      "screen-select-this-mcp-only-not-future-servers.txt": "ddfaa01090455be18e4349b92a628c685ddabee84a43e5fef82c59726b3b6bef",
+      "terminal.bin": "a35f41153fd773a32b2fa443acdfd0f3ce1030cb1684f701645ca22d0638c420",
+      "unexpected-request": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "bundle": "observation-native-result-r7",
+    "files": {
+      "capsule.json": "884dd6405f8c50cb6173cce0a06e2084afb1d8e452671044a292955b1a09ae39",
+      "commands.json": "c71cea379d16f98110386c308c45e26ef64b690f4f1e1e9ddd33813290f4958e",
+      "controller.json": "99a77ff6c24a1110f664694515d337b01f91b5a310252b888beb5bebc5f69bd4",
+      "controller.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "controller.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "driver.json": "c748d169d1f8f44ce9b958d61e79eb0f4e2a7ab4fae8ecf0bc49114eda60d61d",
+      "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hook-events.jsonl": "fad7533acb8a3ee01df9dfb2a37d331f6e8128d439cb9f5a64dfc7bd5d599532",
+      "http-events.json": "77e97b680198e965ca3cc683a0252ff6fac9cf2ceb48ad5a59d82f07ea52b38d",
+      "install.log": "ea9d70a186f3eee9caaaf59b307c45e675a40ddc0220c8dac9d9c316e7241584",
+      "last-frame.txt": "55caa8c8bdb3c727275bd98db3134c1504e47300502599bbc1869ad56d7ac746",
+      "main-held": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "model-main.json": "feb7b4dc10d50bc05ca184aaf8a3b9734493ebed83766fd082fc912138ede303",
+      "observation.trace": "efb533b21709b3ed0dc349b5802d6772fe88e50f02d9c75dbd16209c3f270424",
+      "release-main": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "screen-confirm-key.txt": "1cab1fb8770985a0102f9d95eec185b03c92d1fc3cda2a9b58a2844d1800d0c7",
+      "screen-confirm-mcp.txt": "970885af8749f9fa4bb3286db21a043de17c9f77f5e69b372b78fd1f93c25fa4",
+      "screen-confirm-security.txt": "4d9be4fd8a64b5e6606257bfb89b0bad84e3389b30f34384978af51b896ee797",
+      "screen-confirm-theme.txt": "737faf61860085f8c1b3cf90e681ec184561b7639dafcfa6c8b5b04fee842059",
+      "screen-confirm-trust.txt": "52b153e07f976a8ffede651975f24866d72659637678fe19e139b7e28c79a85f",
+      "screen-normal-local-development-consent-once.txt": "fb832ae65c02e41bc74b4d2206e2ba79beb155f0df3c7861f1e3f2e5abfe317e",
+      "screen-select-only-generated-workspace.txt": "1fccb59db1179b1fc401b15afa7f72cebce63bccbc5b4dc5ad6a81431ca381a6",
+      "screen-select-private-dummy-api-key.txt": "e5d0846ffddca9e666f117919a5c942172a28bbc0af9ca56a01e4302adaf6195",
+      "screen-select-this-mcp-only-not-future-servers.txt": "ddfaa01090455be18e4349b92a628c685ddabee84a43e5fef82c59726b3b6bef",
+      "screen-submit-native-exit.txt": "91219ed186a44f32bf1c5d2636297d471eef726d9bf6af3795b06999f56741f7",
+      "screen-type-native-exit.txt": "a638ad3223f3cd16f48d309a68383aead49466473ab96eee7be691523d8ed8b6",
+      "synthetic-transcript-rows.json": "0a948a0fdacb87487708713882ad39a74697d0474aa62def4fce4f2b71687125",
+      "terminal.bin": "04aa252996f7f7cd14671f8e4e6b42a4f04390bfbad90924119365e2472b831b"
+    }
+  }
+]

@@ -1,0 +1,2 @@
+runtime.context rejected: Antigravity captured original owner is missing
+PASS: owner-bearing history read rejects absent original proof

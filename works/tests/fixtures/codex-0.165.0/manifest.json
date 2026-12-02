@@ -1,0 +1,27 @@
+{
+  "version": "0.165.0",
+  "platform": "Linux aarch64",
+  "native_mock_provider_evidence": "probes/TASK-011",
+  "fixtures": [
+    {
+      "file": "paginated.jsonl",
+      "source": "../probes/TASK-011/native-offline/rollout-0.jsonl",
+      "source_sha256": "468370ca331ca4ede61521b76561c449f1b687bc43b69ed24cdd2f2bdb12b398",
+      "fixture_sha256": "e785f8a4f24865808e0f83e24f9d9cace0c5251dcc0f2c40c331a3fa51de0fa2",
+      "transformations": [
+        "Canonical compact JSON envelopes",
+        "Replace runtime system/developer and base instructions with omission marker; keep native envelope/identity/content shapes"
+      ]
+    },
+    {
+      "file": "legacy.jsonl",
+      "source": "../probes/TASK-011/native-import-media3/import-after.jsonl",
+      "source_sha256": "e2c9a8acdcc378d560c199a90e56f5f2831aa286b2c9df0c54914b73c567b545",
+      "fixture_sha256": "14141eef5af5e28c41e5667492a97b6b465abbbda1236d2cae894c4e893b60a3",
+      "transformations": [
+        "Canonical compact JSON envelopes",
+        "Replace runtime system/developer and base instructions with omission marker; keep native envelope/identity/content shapes"
+      ]
+    }
+  ]
+}

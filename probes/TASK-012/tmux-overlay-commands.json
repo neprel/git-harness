@@ -1,0 +1,129 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--network",
+      "bridge",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:43fafc9df937529fceb4d491db95fa74fb5ac4b3b089407f0fd0d9cdd2f70e6c",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "d2d48205fbd82b0246f627bd1461be22c5e2ddbf1c728f20fe2aac6560a66929"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "d2d48205fbd82b0246f627bd1461be22c5e2ddbf1c728f20fe2aac6560a66929"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "d2d48205fbd82b0246f627bd1461be22c5e2ddbf1c728f20fe2aac6560a66929",
+      "/usr/local/bin/python",
+      "-c",
+      "import hashlib,json;from pathlib import Path;m=json.loads(Path('/opt/native/manifest.json').read_text());c=m['clients']['claude'];assert c['version']=='2.1.295';assert hashlib.sha256(Path(c['executable']).read_bytes()).hexdigest()==c['sha256'];print(json.dumps(m,sort_keys=True))"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "d2d48205fbd82b0246f627bd1461be22c5e2ddbf1c728f20fe2aac6560a66929",
+      "env",
+      "-i",
+      "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "DEBIAN_FRONTEND=noninteractive",
+      "apt-get",
+      "update"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "d2d48205fbd82b0246f627bd1461be22c5e2ddbf1c728f20fe2aac6560a66929",
+      "env",
+      "-i",
+      "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+      "DEBIAN_FRONTEND=noninteractive",
+      "apt-get",
+      "install",
+      "--yes",
+      "--no-install-recommends",
+      "--no-upgrade",
+      "tmux"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "d2d48205fbd82b0246f627bd1461be22c5e2ddbf1c728f20fe2aac6560a66929",
+      "dpkg-query",
+      "-W",
+      "-f=${Package} ${Version} ${Architecture}\n",
+      "tmux",
+      "libevent-core-2.1-7",
+      "libutempter0"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "d2d48205fbd82b0246f627bd1461be22c5e2ddbf1c728f20fe2aac6560a66929",
+      "/usr/local/bin/python",
+      "-c",
+      "import hashlib,json;from pathlib import Path;m=json.loads(Path('/opt/native/manifest.json').read_text());c=m['clients']['claude'];assert hashlib.sha256(Path(c['executable']).read_bytes()).hexdigest()==c['sha256'];print(json.dumps(m,sort_keys=True))"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "network",
+      "disconnect",
+      "bridge",
+      "d2d48205fbd82b0246f627bd1461be22c5e2ddbf1c728f20fe2aac6560a66929"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "commit",
+      "d2d48205fbd82b0246f627bd1461be22c5e2ddbf1c728f20fe2aac6560a66929"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "d2d48205fbd82b0246f627bd1461be22c5e2ddbf1c728f20fe2aac6560a66929"
+    ],
+    "exit": 0
+  }
+]

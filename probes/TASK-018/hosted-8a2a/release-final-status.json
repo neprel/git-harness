@@ -1,0 +1,82 @@
+{
+  "conclusion": "failure",
+  "headSha": "8a2a651b661b01c64d83e8d211c9602c9cf00714",
+  "jobs": [
+    {
+      "name": "identity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native-foundation / Native foundation opencode",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native-foundation / Native foundation claude",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "portable / workflow-lint",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "native-foundation / Native foundation pi",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "portable / macos-latest Python 3.12",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "native-foundation / Native foundation codex",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "portable / macos-latest Python 3.11",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "portable / ubuntu-latest Python 3.11",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "portable / ubuntu-latest Python 3.12",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "portable / macos-latest Python 3.13",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "portable / ubuntu-latest Python 3.13",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "native-acceptance",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "build",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "name": "publish",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ],
+  "status": "completed"
+}

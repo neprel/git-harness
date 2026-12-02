@@ -1,0 +1,27 @@
+{
+  "image": "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+  "source_revision": "c1c595de65f7f500ce7e85e17994d1491fbe64c8",
+  "wheel_sha256": "11a44900a41f9ac7509030474e13e360ca416a8b8d974e45ec660c2462a8f619",
+  "execute_native": true,
+  "native_execution_attempts": 1,
+  "driver_sha256": "9bd50bb39fcac8c00b41b51c1fc9d4dcf027fe5b9b20c7aeb04503015a2e2f66",
+  "support_archive_sha256": "4252bf64c1badf57be8aaad5b784a65423a74b7bf03d142ee83a6f896f4b592f",
+  "mounts": [],
+  "network": "none",
+  "resource_sha256": {
+    "owned-native-controller.py": "b1b35c22b5b92ee7704d6f9ddbe99811ca405c10d182b718643be0337729346f",
+    "owned-native-probe.py": "3d468e3af9635563f73053835dc1d054c42e4e204996c788da7b663ece6f7c5f",
+    "owned-native-wire-fixture.json": "bb1cec11024a8de39bd5c224ef3f33c4443955a9e6af6ee2acebb3d8ff2bc5f3"
+  },
+  "installed_readiness": {
+    "runtime81_exact": true,
+    "installed_origin": "/workspace/works/.venv/lib/python3.12/site-packages/git_harness",
+    "native_invocations": 0
+  },
+  "native_exit": 1,
+  "result": "failed",
+  "error": "AssertionError('native fixture failed; raw result preserved')",
+  "evidence_copy_exit": 0,
+  "container_remove_exit": 0,
+  "container_removed": true
+}

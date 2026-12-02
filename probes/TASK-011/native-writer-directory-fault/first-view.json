@@ -1,0 +1,21 @@
+{
+  "pid": 43,
+  "arguments": [
+    "--no-alt-screen",
+    "TASK011_TUI_SYNTHETIC_PROMPT"
+  ],
+  "normal_native_fixture_trust": true,
+  "exit": 0,
+  "reply_or_replay_observed": true,
+  "hooks_after_view": [
+    {
+      "session_id": "01a21f35-de74-7b70-ad21-f519d2d9b29b",
+      "transcript_path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T22-52-33-01a21f35-de74-7b70-ad21-f519d2d9b29b.jsonl",
+      "cwd": "/tmp/first-codex/work",
+      "hook_event_name": "SessionStart",
+      "model": "fixture-model",
+      "permission_mode": "default",
+      "source": "startup"
+    }
+  ]
+}

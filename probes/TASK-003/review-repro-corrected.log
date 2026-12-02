@@ -1,0 +1,4 @@
+invalid_registration: descriptor has invalid identity or endpoint fields
+directory=.harness; expected launch=PROJECT; actual=.
+directory=custom-state; expected launch=PROJECT; actual=.
+malformed selected harness: exit=2

@@ -1,0 +1,18 @@
+{
+  "submission": "8a7fd4ad9e9d80351d31bb91a64e12459a2b69a8",
+  "product_source": "b575e986ec7e3219a5eb64a4ed3f5c892fd52503",
+  "qa_inputs_verified": 485,
+  "qa_manifest_sha256": "26048124c89c3889d0f08c6c2d68505f166a83ea2d303cab06c52b0990df2169",
+  "case_inputs_verified": 490,
+  "case_manifest_sha256": "afeed85072ccd98a2fed692f9314371ced7932c688c8cbb297a14b96049d120c",
+  "exact_wheel_sdist_product_files": 108,
+  "package_sha256_verified": true,
+  "reported_macos_tests": 3018,
+  "reported_linux_tests": 3018,
+  "linux_qa_container_absent": true,
+  "independent_core_helper_tests": 1,
+  "independent_core_helper_seconds": 0.17,
+  "reviewer_native_executions": 0,
+  "actual_native_case_accepted": false,
+  "full_task_accepted": false
+}

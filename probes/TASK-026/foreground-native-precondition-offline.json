@@ -1,0 +1,10 @@
+{
+  "network_audit": "passed",
+  "trace_complete": true,
+  "raw_files": 6,
+  "trace_bytes": 1490008,
+  "elapsed_seconds": 50.655213,
+  "original_exit": 1,
+  "native_executions": 0,
+  "qualification_only": true
+}

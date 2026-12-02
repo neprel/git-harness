@@ -1,0 +1,18 @@
+{
+  "result": "passed",
+  "native_invocations": 0,
+  "actual_subprocesses": 0,
+  "binding_calls": [
+    {
+      "argv": [
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "-I",
+        "/Users/neprel/W/Dev/N/git-harness/works/tests/native/codex/controller.py",
+        "/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task011-port-bindings-ynwlx0iz/native-codex-not-executable"
+      ],
+      "timeout": 103,
+      "current_package": "/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/__init__.py"
+    }
+  ],
+  "qualification": "setup reached current audited boundary then deliberately refused; no native pass/isolation/audit claimed"
+}

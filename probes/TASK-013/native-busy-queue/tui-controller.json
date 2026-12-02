@@ -1,0 +1,87 @@
+{
+  "pid": 155,
+  "arguments": [
+    "--server",
+    "http://127.0.0.1:36159",
+    "--session",
+    "ses_de053490effeM4kmRuOpgMuAW9"
+  ],
+  "forced_kill": false,
+  "actions": [
+    "type-native-exit",
+    "submit-native-exit"
+  ],
+  "exit": 0,
+  "events": [
+    {
+      "kind": "setup",
+      "nonce": "a80640c8-6896-4f43-90da-d020c6dda7f8",
+      "pid": 155,
+      "birth": "20746835",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "monotonic": "1227416585",
+      "location": {
+        "directory": "/tmp/task013/work",
+        "project": {
+          "id": "32d87291988f0ae7eac77265c26add64fff5f30d",
+          "directory": "/tmp/task013/work",
+          "canonical": "/tmp/task013/work"
+        }
+      },
+      "nativeSessionEnvironment": null
+    },
+    {
+      "kind": "server-info",
+      "nonce": "a80640c8-6896-4f43-90da-d020c6dda7f8",
+      "pid": 155,
+      "birth": "20746835",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "monotonic": "1228581853",
+      "server": {
+        "pid": 125,
+        "version": "2.0.23",
+        "urls": [
+          "http://127.0.0.1:36159"
+        ]
+      }
+    },
+    {
+      "kind": "route",
+      "nonce": "a80640c8-6896-4f43-90da-d020c6dda7f8",
+      "pid": 155,
+      "birth": "20746835",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "monotonic": "1228821732",
+      "route": {
+        "type": "session",
+        "sessionID": "ses_de053490effeM4kmRuOpgMuAW9"
+      }
+    },
+    {
+      "kind": "cleanup-begin",
+      "nonce": "a80640c8-6896-4f43-90da-d020c6dda7f8",
+      "pid": 155,
+      "birth": "20746835",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "monotonic": "1917753513",
+      "route": {
+        "type": "session",
+        "sessionID": "ses_de053490effeM4kmRuOpgMuAW9"
+      }
+    },
+    {
+      "kind": "cleanup-end",
+      "nonce": "a80640c8-6896-4f43-90da-d020c6dda7f8",
+      "pid": 155,
+      "birth": "20746835",
+      "cwd": "/tmp/task013/work",
+      "version": "2.0.23",
+      "monotonic": "1917834348"
+    }
+  ],
+  "captured_bytes": 17880
+}

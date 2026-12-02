@@ -1,0 +1,238 @@
+{
+  "scope": "one fresh Core turn, one cold resume/clear, original finalization",
+  "actions": [
+    {
+      "phase": "fresh",
+      "label": "normal-theme",
+      "keys": [
+        "Enter"
+      ]
+    },
+    {
+      "phase": "fresh",
+      "label": "select-private-dummy-key",
+      "keys": [
+        "Up"
+      ]
+    },
+    {
+      "phase": "fresh",
+      "label": "confirm-private-dummy-key",
+      "keys": [
+        "Enter"
+      ]
+    },
+    {
+      "phase": "fresh",
+      "label": "normal-security-notes",
+      "keys": [
+        "Enter"
+      ]
+    },
+    {
+      "phase": "fresh",
+      "label": "select-generated-workspace-trust",
+      "keys": [
+        "Up"
+      ]
+    },
+    {
+      "phase": "fresh",
+      "label": "confirm-generated-workspace-trust",
+      "keys": [
+        "Enter"
+      ]
+    }
+  ],
+  "cli": [],
+  "views": [
+    {
+      "phase": "fresh",
+      "available": true,
+      "status": "unknown",
+      "safe_terminal": false,
+      "reason": "Claude owned input cannot be compared exactly",
+      "agent_id": "redundant-fishes-27bk",
+      "session_id": "be71b637-1439-4085-9c88-7585a64cdfe3"
+    },
+    {
+      "phase": "fresh",
+      "available": true,
+      "status": "unknown",
+      "safe_terminal": false,
+      "reason": "Claude owned input cannot be compared exactly",
+      "agent_id": "redundant-fishes-27bk",
+      "session_id": "be71b637-1439-4085-9c88-7585a64cdfe3"
+    },
+    {
+      "phase": "fresh",
+      "available": true,
+      "status": "unknown",
+      "safe_terminal": false,
+      "reason": "Claude owned input cannot be compared exactly",
+      "agent_id": "redundant-fishes-27bk",
+      "session_id": "be71b637-1439-4085-9c88-7585a64cdfe3"
+    },
+    {
+      "phase": "fresh",
+      "available": true,
+      "status": "unknown",
+      "safe_terminal": false,
+      "reason": "Claude owned input cannot be compared exactly",
+      "agent_id": "redundant-fishes-27bk",
+      "session_id": "be71b637-1439-4085-9c88-7585a64cdfe3"
+    },
+    {
+      "phase": "fresh",
+      "available": true,
+      "status": "unknown",
+      "safe_terminal": false,
+      "reason": "Claude owned input cannot be compared exactly",
+      "agent_id": "redundant-fishes-27bk",
+      "session_id": "be71b637-1439-4085-9c88-7585a64cdfe3"
+    },
+    {
+      "phase": "fresh",
+      "available": true,
+      "status": "unknown",
+      "safe_terminal": false,
+      "reason": "Claude owned input cannot be compared exactly",
+      "agent_id": "redundant-fishes-27bk",
+      "session_id": "be71b637-1439-4085-9c88-7585a64cdfe3"
+    },
+    {
+      "phase": "fresh",
+      "available": true,
+      "status": "unknown",
+      "safe_terminal": false,
+      "reason": "Claude owned input cannot be compared exactly",
+      "agent_id": "redundant-fishes-27bk",
+      "session_id": "be71b637-1439-4085-9c88-7585a64cdfe3"
+    },
+    {
+      "phase": "fresh",
+      "available": true,
+      "status": "unknown",
+      "safe_terminal": false,
+      "reason": "Claude owned input cannot be compared exactly",
+      "agent_id": "redundant-fishes-27bk",
+      "session_id": "be71b637-1439-4085-9c88-7585a64cdfe3"
+    },
+    {
+      "phase": "fresh",
+      "available": true,
+      "status": "unknown",
+      "safe_terminal": false,
+      "reason": "Claude owned input cannot be compared exactly",
+      "agent_id": "redundant-fishes-27bk",
+      "session_id": "be71b637-1439-4085-9c88-7585a64cdfe3"
+    },
+    {
+      "phase": "fresh",
+      "available": true,
+      "status": "unknown",
+      "safe_terminal": false,
+      "reason": "Claude owned input cannot be compared exactly",
+      "agent_id": "redundant-fishes-27bk",
+      "session_id": "be71b637-1439-4085-9c88-7585a64cdfe3"
+    },
+    {
+      "phase": "fresh",
+      "available": true,
+      "status": "unknown",
+      "safe_terminal": false,
+      "reason": "Claude owned input cannot be compared exactly",
+      "agent_id": "redundant-fishes-27bk",
+      "session_id": "be71b637-1439-4085-9c88-7585a64cdfe3"
+    },
+    {
+      "phase": "fresh",
+      "available": true,
+      "status": "unknown",
+      "safe_terminal": false,
+      "reason": "Claude owned input cannot be compared exactly",
+      "agent_id": "redundant-fishes-27bk",
+      "session_id": "be71b637-1439-4085-9c88-7585a64cdfe3"
+    },
+    {
+      "phase": "fresh",
+      "available": true,
+      "status": "unknown",
+      "safe_terminal": false,
+      "reason": "Claude owned input cannot be compared exactly",
+      "agent_id": "redundant-fishes-27bk",
+      "session_id": "be71b637-1439-4085-9c88-7585a64cdfe3"
+    },
+    {
+      "phase": "fresh",
+      "available": true,
+      "status": "unknown",
+      "safe_terminal": false,
+      "reason": "Claude owned input cannot be compared exactly",
+      "agent_id": "redundant-fishes-27bk",
+      "session_id": "be71b637-1439-4085-9c88-7585a64cdfe3"
+    }
+  ],
+  "forced_cleanup": true,
+  "startup_pending_error": {
+    "code": "invalid_registration",
+    "message": "target has no registration file",
+    "cause": "FileNotFoundError"
+  },
+  "result": "failed",
+  "error": "TimeoutError('actual public probe did not confirm exact empty input')",
+  "cleanup_observation": {
+    "fields": {
+      "exit": 0,
+      "stdout": "65\t0\t\n",
+      "stderr": ""
+    },
+    "text": {
+      "exit": 0,
+      "stdout": "\n \u2590\u259b\u2588\u2588\u2588\u259b\u2588   Claude Code v2.1.295\n\u259d\u259c\u2588\u2588\u2588\u2588\u2588\u2588\u2580  Haiku 4.5 \u00b7 API Usage Billing\n \u259d\u259d   \u259d\u259d   /tmp/task012-owned/work\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                  tmux focus-events off \u00b7 add 'set -g focus-events on' to ~/.tmux.conf and reattach for focus tracking\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n\u276f\u00a0\n\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n  \u23f8 manual mode on \u00b7 ? for shortcuts \u00b7 \u2190 for agents\n",
+      "stderr": ""
+    }
+  },
+  "cleanup_tmux_exit": 0,
+  "known_remaining": [],
+  "known_processes": [
+    {
+      "pid": 65,
+      "created_at": 1795966279.73
+    },
+    {
+      "pid": 64,
+      "created_at": 1795966279.72
+    },
+    {
+      "pid": 76,
+      "created_at": 1795966280.27
+    },
+    {
+      "pid": 84,
+      "created_at": 1795966280.78
+    },
+    {
+      "pid": 120,
+      "created_at": 1795966282.72
+    },
+    {
+      "pid": 139,
+      "created_at": 1795966283.0
+    },
+    {
+      "pid": 140,
+      "created_at": 1795966283.01
+    },
+    {
+      "pid": 141,
+      "created_at": 1795966283.01
+    },
+    {
+      "pid": 142,
+      "created_at": 1795966283.01
+    }
+  ],
+  "cleanup_elapsed_seconds": 0.48751041799550876,
+  "cleanup_budget_exhausted": false
+}

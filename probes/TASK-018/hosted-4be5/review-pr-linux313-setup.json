@@ -1,0 +1,18 @@
+{
+  "head_sha": "4be5a8e64ca1f79b0eed19d4e32c9708c50529de",
+  "run_id": 46808165800,
+  "job_id": 143211333255,
+  "raw_log_bytes": 99077,
+  "raw_log_sha256": "bb5e95c7d97b398a921e704b2d62990d1a58473f6088bf817b50b4143fc50e63",
+  "passes": 3449,
+  "failures": 0,
+  "errors": 1,
+  "phase": "retained_views ordinary durable registration setup",
+  "test_body_not_reached": true,
+  "observed_error": "activation operation exceeded its total time budget",
+  "fixture_budget_seconds": 2,
+  "detailed_io_scheduling_cause_unknown": true,
+  "candidate": "private setup helper uses existing duration(DEFAULTS.timeout)",
+  "dedicated_explicit_short_budget_checks_must_stay": true,
+  "reviewer_native_executions": 0
+}

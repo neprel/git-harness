@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/Users/neprel/.local/bin/uvx",
+    "--no-config",
+    "--isolated",
+    "--offline",
+    "--python",
+    "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+    "--from",
+    "/Users/neprel/W/Dev/N/git-harness/works/dist/git_harness-0.1.0-py3-none-any.whl",
+    "git-harness",
+    "--version"
+  ],
+  "exit": 0,
+  "stdout": "git-harness 0.1.0\n",
+  "stderr": "Installed 7 packages in 36ms\n",
+  "scope": "diagnostic only; differs from required unqualified uvx command"
+}

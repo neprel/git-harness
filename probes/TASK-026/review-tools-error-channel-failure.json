@@ -1,0 +1,199 @@
+{
+  "source": "495821c83ef5c75f028e1473de0a290ae0881462",
+  "inputs": 560,
+  "raw_hashes": {
+    "candidate.jsonl": "f7a717215b18d3c1ae25e0eb65810e5e4c06705ce98a422d0c741cb5160fc777",
+    "core-import-receipt.json": "c43208032477dcfc56fd237c3f70ae8495ed68262020eba3d6aad71cc82169f7",
+    "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate-jetbox_summaries_proto.pb": "c9a20ccd695c1f48ecff963f607a90fd6ef575e0b3825bfb93fc3f2b0da4558d",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core-pending-result.json": "7593eac5f5c59d5013cf6a5b4da965893daa672ad52139f7ed607c31cf65d870",
+    "candidate.db": "7df04fa3f7c14aca7b066e1095fe349a4cc54d9b44a6a087ebf845a9ab90d5b8",
+    "candidate-conversation_summaries.db": "1a41c53997374374492ce8b204dcb7ea87c87d75718466d3838e711f189cc189",
+    "hook-SessionStart-253.json": "cfd319a36dbd26228feb6787e126b43733f2ba175ba01fd612d8b470640750b3",
+    "capsule.json": "f335a360f5969e9168970aa7d54a8928dbb61f69f72320981a6f73099b3656ee",
+    "terms.json": "5bf85a319382b0274b0568eb8a777ef4f8116d887e7449402ce581f6aaf3598b",
+    "driver.json": "21a02d2a050ea7e8cb7108e00cee54443d3bdf9b459693d55e3e6edc63f126d9",
+    "hook-Stop-256.json": "605c432fb9942261f523e761ef5cae2c568d0b6b84b46213598ba590d967c50e",
+    "network.trace": "1403b1868e9dad7989d6319e263021040dc43cc8f102cc237f4a9034a3c3bff8",
+    "core-import-index.json": "526582ea3865e62c85dc8b0cfd2a55671ac721666863cdba78f41eb5104c1d34",
+    "core-import.json": "380958d8c1ebab3b5d39461518e75fbc29cb74185ec3b775de6fb7b99d76e19a"
+  },
+  "trace_bytes": 321941,
+  "elapsed_seconds": 11.21105,
+  "container_absent": true,
+  "diagnostic": {
+    "marker_counts": [
+      1,
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "marker_counts": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "part_kinds": [
+              "text"
+            ],
+            "other_fields": 0
+          }
+        ],
+        "parts_count": 1
+      },
+      {
+        "role": "model",
+        "parts": [
+          {
+            "marker_counts": [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "part_kinds": [
+              "text"
+            ],
+            "other_fields": 0
+          }
+        ],
+        "parts_count": 1
+      },
+      {
+        "role": "model",
+        "parts": [
+          {
+            "marker_counts": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "part_kinds": [
+              "functionCall"
+            ],
+            "other_fields": 1,
+            "functionCall": {
+              "expected_name": true,
+              "display_name": false,
+              "name_bytes": 11,
+              "name_sha256": "2d47d1d05d45e3bb5dc48cf78c46d64990c9b5f196b1f904bfa3fcd5faa5da78",
+              "expected_arguments": true,
+              "response_type": "NoneType",
+              "response_marker_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "response_known_keys": []
+            }
+          }
+        ],
+        "parts_count": 1
+      },
+      {
+        "role": "model",
+        "parts": [
+          {
+            "marker_counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "part_kinds": [
+              "functionResponse"
+            ],
+            "other_fields": 0,
+            "functionResponse": {
+              "expected_name": true,
+              "display_name": false,
+              "name_bytes": 11,
+              "name_sha256": "2d47d1d05d45e3bb5dc48cf78c46d64990c9b5f196b1f904bfa3fcd5faa5da78",
+              "expected_arguments": false,
+              "response_type": "dict",
+              "response_marker_counts": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "response_known_keys": [
+                "error"
+              ]
+            }
+          }
+        ],
+        "parts_count": 1
+      },
+      {
+        "role": "user",
+        "parts": [
+          {
+            "marker_counts": [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "part_kinds": [
+              "text"
+            ],
+            "other_fields": 0
+          }
+        ],
+        "parts_count": 1
+      },
+      {
+        "role": "user",
+        "parts": [
+          {
+            "marker_counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "part_kinds": [
+              "text"
+            ],
+            "other_fields": 0
+          }
+        ],
+        "parts_count": 1
+      }
+    ],
+    "contents_count": 6,
+    "bytes": 43173,
+    "sha256": "203bfe416f59e59bad42accf3f7c6b8368416f68e0aadd29a4b6eec3a282da1e",
+    "condition": "exact imported tool result required"
+  },
+  "raw_commit": "f50c08ad",
+  "candidate_error_text_fields_verified": true
+}

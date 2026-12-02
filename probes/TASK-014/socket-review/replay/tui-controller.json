@@ -1,0 +1,86 @@
+{
+  "pid": 56,
+  "arguments": [
+    "--offline",
+    "--provider",
+    "fixture",
+    "--model",
+    "test"
+  ],
+  "forced_kill": false,
+  "actions": [
+    "select-native-session-only-trust-for-generated-workspace",
+    "confirm-native-session-only-trust",
+    "type /quit",
+    "submit /quit"
+  ],
+  "socket_controls": {
+    "peer_pid_uid_gid_verified": true,
+    "birth_stable": true,
+    "parent_mode": "0700",
+    "socket_mode": "0600",
+    "correct_reads": 2,
+    "wrong_expected_identity": 2,
+    "bad_frame_timeout_cases": 6,
+    "descriptor": {
+      "agent_id": "7123cfaa-a86e-4780-b052-efcd36eb4cfe",
+      "session_id": "01a22030-848e-7ecb-858a-3725062e8f65",
+      "path": "/tmp/task014-socket-04pH15/endpoint",
+      "pid": 56,
+      "inode": "876851"
+    }
+  },
+  "exit": 0,
+  "stage": "quit",
+  "events": [
+    {
+      "kind": "start",
+      "pid": 56,
+      "agent_id": "7123cfaa-a86e-4780-b052-efcd36eb4cfe",
+      "session_id": "01a22030-848e-7ecb-858a-3725062e8f65"
+    },
+    {
+      "kind": "readonly-action",
+      "pid": 56,
+      "agent_id": "7123cfaa-a86e-4780-b052-efcd36eb4cfe"
+    },
+    {
+      "kind": "rejected-frame",
+      "pid": 56,
+      "agent_id": "7123cfaa-a86e-4780-b052-efcd36eb4cfe"
+    },
+    {
+      "kind": "rejected-frame",
+      "pid": 56,
+      "agent_id": "7123cfaa-a86e-4780-b052-efcd36eb4cfe"
+    },
+    {
+      "kind": "rejected-frame",
+      "pid": 56,
+      "agent_id": "7123cfaa-a86e-4780-b052-efcd36eb4cfe"
+    },
+    {
+      "kind": "rejected-frame",
+      "pid": 56,
+      "agent_id": "7123cfaa-a86e-4780-b052-efcd36eb4cfe"
+    },
+    {
+      "kind": "rejected-frame",
+      "pid": 56,
+      "agent_id": "7123cfaa-a86e-4780-b052-efcd36eb4cfe"
+    },
+    {
+      "kind": "readonly-action",
+      "pid": 56,
+      "agent_id": "7123cfaa-a86e-4780-b052-efcd36eb4cfe"
+    },
+    {
+      "kind": "shutdown",
+      "pid": 56,
+      "agent_id": "7123cfaa-a86e-4780-b052-efcd36eb4cfe",
+      "reason": "quit"
+    }
+  ],
+  "captured_bytes": 24315,
+  "socket_gone_after_quit": true
+}

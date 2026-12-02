@@ -1,0 +1,44 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--network",
+      "none",
+      "--entrypoint",
+      "/bin/true",
+      "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "d0bcd91bff0bc8b16124c9df58977c4045acbf069e91c14889656dce262da803:/opt/native/manifest.json",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task012-static-blob-9yo9ix78/manifest.json"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "d0bcd91bff0bc8b16124c9df58977c4045acbf069e91c14889656dce262da803:/opt/native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task012-static-blob-9yo9ix78/static-blob.bin"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "d0bcd91bff0bc8b16124c9df58977c4045acbf069e91c14889656dce262da803"
+    ],
+    "exit": 0,
+    "stderr": ""
+  }
+]

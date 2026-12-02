@@ -1,0 +1,18 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "6a458221",
+  "native_executions": 0,
+  "exact_tracked_works_files": 357,
+  "focused_passed": 112,
+  "focused_seconds": 1.13,
+  "full_passed": 3098,
+  "native_deselected": 12,
+  "coverage_percent": 89.88,
+  "full_seconds": 99.01,
+  "ruff": "passed",
+  "formatted_files": 269,
+  "pin_image_descriptor_exact": true,
+  "no_image_compatibility_exact": true,
+  "source_component_accepted": true,
+  "native_image_continuation_accepted": false
+}

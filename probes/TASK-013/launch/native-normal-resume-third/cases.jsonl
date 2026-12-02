@@ -1,0 +1,5 @@
+{"case":"initial","pid":68,"directory":"/tmp/task013/work/agents/resume/1"}
+{"case":"initial","route":{"type":"home"},"info":null}
+{"case":"initial","route":{"type":"session","sessionID":"ses_dddba6b97ffeGV5F66wTsdhWHC"},"info":{"id":"ses_dddba6b97ffeGV5F66wTsdhWHC"}}
+{"case":"resumed","pid":164,"directory":"/tmp/task013/work/agents/resume/1"}
+{"case":"resumed","route":{"type":"session","sessionID":"ses_dddba6b97ffeGV5F66wTsdhWHC"},"info":{"id":"ses_dddba6b97ffeGV5F66wTsdhWHC"}}

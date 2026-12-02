@@ -1,0 +1,8 @@
+{
+  "agent_id": "inspired-quelea-jezd",
+  "codex": {
+    "session_id": "01a226fa-9e3f-77f1-bd68-d86ba8377ef3",
+    "socket": "/tmp/gh-codex-uey76gx3/control.sock"
+  },
+  "harness": "codex"
+}

@@ -1,0 +1,70 @@
+{
+  "original_driver_sha": "d0b81f2a095e957244354ba0a77000471886c72a3921bd18c2b6865d90f1ea75",
+  "docker_exec_timeout_simulated": true,
+  "evidence_copy_attempted": false,
+  "container_removed": true,
+  "commands": [
+    [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--cap-add",
+      "SYS_PTRACE",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sh",
+      "fake-image",
+      "-c",
+      "exec sleep infinity"
+    ],
+    [
+      "docker",
+      "start",
+      "fake-container"
+    ],
+    [
+      "docker",
+      "cp",
+      "/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/tmp1bvobn18/probes/TASK-011/fake.py",
+      "fake-container:/tmp/native-probe.py"
+    ],
+    [
+      "docker",
+      "inspect",
+      "fake-container"
+    ],
+    [
+      "docker",
+      "exec",
+      "fake-container",
+      "env",
+      "-i",
+      "HOME=/tmp",
+      "PATH=/usr/local/bin:/usr/bin:/bin",
+      "/usr/local/bin/python",
+      "/tmp/native-probe.py"
+    ],
+    [
+      "docker",
+      "rm",
+      "--force",
+      "fake-container"
+    ]
+  ],
+  "native_docker_calls": 0
+}

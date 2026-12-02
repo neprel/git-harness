@@ -1,0 +1,88 @@
+# Message delivery
+
+`message TEXT` sends one argument unchanged. With no argument it reads all stdin,
+including Unicode and trailing newlines. Empty input, NUL, and simultaneous
+argument plus stdin data return exit 2. Text is data, never shell source.
+
+`message --from SENDER --target RECIPIENT TEXT` first validates the sender
+registration using the same configured path completion as the recipient.
+Completion does not create a sender registration. A sender can be offline.
+Delivery receives a JSON object with exactly `from` (the absolute resolved sender
+file) and `message` (the original text). Both transports receive the same serialized
+envelope. The absolute `from` value can be used as a reply's `--target` from
+another directory. It is routing information, not authenticated identity. No
+automatic reply is generated.
+
+The common `deliver` service accepts a canonical Target, text, harness registry,
+timeout, and optional expected runtime owner. Background callers can use this
+service directly. It locks against concurrent sends and registration mutation,
+verifies the local runtime proof, and probes only the selected harness. Unknown
+ownership/availability returns uncertain; obsolete/offline owners return
+unavailable. Idle input or an explicitly safe native queue is required. The
+adapter receives expected ownership and must recheck it when admitting input.
+
+On Linux, the OpenCode 2.0.23 integration submits one native queued follow-up to
+the exact captured session ID. Fresh checks of the same immutable current view
+bracket the bounded native API call while Core holds the target lock. It validates
+the real native admission receipt and preserves text/optional sender envelopes.
+Native view retirement is monotonic: a lost, retired or changed post-check makes
+the result uncertain, even when the request reached the native queue. Do not
+retry an uncertain result. No Core label or extra authentication field is added
+to the native request. Busy queue admission does not imply model processing or
+wakeup. The installed Linux ARM64 test verifies idle/busy receipts, a real
+post-receipt retirement returning uncertain, and exactly-once native inputs.
+
+Native delivery has priority. Accepted, deferred, and uncertain results are final;
+there is no retry or tmux fallback after possible admission. Only definite native
+unavailable/unsupported results may reach fallback. No harness is launched,
+resumed, or changed for delivery. Native timeout/transport errors return uncertain.
+
+Tmux fallback requires the saved pane and explicit server socket, a live native
+owner, matching process ancestry, matching controlling terminal and foreground
+process group, and no dead pane/copy mode/disabled input. On Linux this uses only
+the known recipient PID's kernel terminal/process-group fields, bound to the actual
+TTY device and stable process birth. The sender need not own that controlling
+terminal. Other platforms retain conservative terminal-query behavior. The receiving harness
+must be verified to accept standard bracketed-paste framing.
+The adapter must separately attest `ProbeResult.safe_terminal` at a verified idle
+text prompt, with no approval or unrelated partial input. It defaults to false. A safe
+native queue is not proof of a safe terminal prompt. Discovery reads TMUX_PANE
+and the actual server's socket path; automatic init uses it only when native
+process ownership and pane association are verified. Explicit registration of
+another session never acquires caller environment endpoints.
+
+The transport rechecks native state, ownership and pane association before loading
+a private named buffer, immediately before literal bracketed paste, and before
+submission. Before paste, ProbeRequest.expected_input is None (empty input).
+After paste, it is the exact full pasted text; safe_terminal must verify that
+known text and exclude unrelated input or approval state. Probe itself never
+changes or submits input. It stores explicit bracketed-paste delimiters with the
+text in one buffer and preserves newlines with `paste-buffer -r`. This avoids
+depending on tmux's conditional `-p` insertion or an unexported mode field. Control characters
+that could terminate bracketed paste or act as terminal keys cause deferral.
+A changed/approval state prevents Enter. Expected configuration/ownership errors
+after possible paste return uncertain (exit 5), while configuration errors before
+any paste retain their invalid-configuration result. Once paste has been attempted, failures
+or a state change return uncertain; do not retry blindly. The private buffer is
+removed after the attempt, including failure paths. All tmux commands use `-N` to prevent server startup. Subprocess calls use
+argument arrays, stdin bytes encoded as UTF-8 text, and bounded timeouts.
+
+Success reports target, transport and admission result without printing message
+content. Failures report a short status/reason on stderr. Exit codes are 0
+accepted, 3 unavailable/deferred, 4 unsupported, and 5 uncertain. Admission is
+not proof of wake, processing, or task completion. Built-in adapters still have
+no verified native discovery/probe/send or safe-terminal support; no native
+wake/queue behavior or compatibility is claimed by these synthetic tests.
+
+
+## Pi native follow-up
+
+Pi0.80.6 on verified Linux aarch64 submits literal user text to the registered
+interactive TUI through its installed extension and `sendUserMessage` follow-up.
+Idle and busy delivery, Unicode/multiline text and leading slash text were
+verified with fixed local responses. The native API discards the asynchronous
+admission result. Therefore SEND is supported but returns UNCERTAIN (CLI exit5)
+even when a reply later appears. Do not retry or use tmux after this possible
+submission. This is not a positive admission acknowledgement. No safe-terminal
+attestation is provided, and other platforms or unverified native views fail
+closed. `check` observes the current native identity/activity without inference.

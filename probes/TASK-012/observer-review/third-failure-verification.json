@@ -1,0 +1,14 @@
+{
+  "evidence_revision": "4aa9c2c",
+  "manifest_files_verified_against_Git": 14,
+  "internal_probes": 14,
+  "foreground_true": 14,
+  "geometry": "120/40/2/37/0",
+  "internal_frames_reached": false,
+  "metadata_rows": 30,
+  "raw_hashes_verified": 61,
+  "screens": 29,
+  "cleanup_seconds": 0.48751041799550876,
+  "model_HTTP_calls": 0,
+  "reviewer_native_invocations": 0
+}

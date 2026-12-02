@@ -1,0 +1,9 @@
+
+==================================== ERRORS ====================================
+______________ ERROR collecting tests/unit/test_claude_launch.py _______________
+'request' is a reserved word for fixtures, use another name:
+  /Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_launch.py:18
+=========================== short test summary info ============================
+ERROR tests/unit/test_claude_launch.py - Failed: 'request' is a reserved word...
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.13s

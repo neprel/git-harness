@@ -1,0 +1,30 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/git-harness-review-TASK-014-missing/works
+      Built git-harness @ file:///private/tmp/git-harness-review-TASK-014-missing/works
+Installed 15 packages in 19ms
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___ test_socket_loss_then_owner_exit_cannot_report_existing_history_missing ____
+
+scope = (NativeSession(harness='pi', session_id='11111111-1111-4111-8111-111111111111', launch_directory=PosixPath('/private/v...n9666g40000gn/T/pytest-of-neprel/pytest-2376/test_socket_loss_then_owner_ex0/profile/sessions/known/native.jsonl'), [])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x101f2d480>
+
+    def test_socket_loss_then_owner_exit_cannot_report_existing_history_missing(scope, monkeypatch):
+        session, _, native_file, _ = scope
+        alive = iter([True, False])
+        monkeypatch.setattr(storage, "process_alive", lambda identity: next(alive))
+        def vanished_socket(*args, **kwargs):
+            raise FileNotFoundError(errno.ENOENT, "socket retired during shutdown", session.endpoints["socket"])
+        monkeypatch.setattr(protocol, "exchange", vanished_socket)
+        result = managed.ManagedAdapter().read_history(ReadHistoryRequest(session, 2))
+        assert native_file.is_file()
+>       assert not isinstance(result, MissingHistory), "existing transcript misclassified as missing after socket loss and owner exit"
+E       AssertionError: existing transcript misclassified as missing after socket loss and owner exit
+E       assert not True
+E        +  where True = isinstance(MissingHistory(session=NativeSession(harness='pi', session_id='11111111-1111-4111-8111-111111111111', launch_directory...47.9695), runtime_id='pi:11111111-1111-4111-8111-111111111111'), invocation=None, enrollment=None), reason='not_found'), MissingHistory)
+
+/private/tmp/git-harness-review-TASK-014-missing/works/tests/unit/test_review_socket_absence.py:17: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_review_socket_absence.py::test_socket_loss_then_owner_exit_cannot_report_existing_history_missing
+1 failed in 1.17s

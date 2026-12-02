@@ -1,0 +1,28 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_____ test_status_handoff_uses_previous_adapter_and_keeps_refusals[False] ______
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_registration.py:92: in test_status_handoff_uses_previous_adapter_and_keeps_refusals
+    assert len(calls) >= 1
+E   assert 0 >= 1
+E    +  where 0 = len([])
+----------------------------- Captured stderr call -----------------------------
+git-harness: Antigravity native observation/registration is unverified: {"pid": 51051, "stage": "register", "error": "GitHarnessError", "site": ["_prepare_registration", 868], "budget_expired": false}
+______ test_status_handoff_uses_previous_adapter_and_keeps_refusals[None] ______
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_registration.py:92: in test_status_handoff_uses_previous_adapter_and_keeps_refusals
+    assert len(calls) >= 1
+E   assert 0 >= 1
+E    +  where 0 = len([])
+----------------------------- Captured stderr call -----------------------------
+git-harness: Antigravity native observation/registration is unverified: {"pid": 51051, "stage": "register", "error": "GitHarnessError", "site": ["_prepare_registration", 868], "budget_expired": false}
+______ test_status_handoff_uses_previous_adapter_and_keeps_refusals[True] ______
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_registration.py:92: in test_status_handoff_uses_previous_adapter_and_keeps_refusals
+    assert len(calls) >= 1
+E   assert 0 >= 1
+E    +  where 0 = len([])
+----------------------------- Captured stderr call -----------------------------
+git-harness: Antigravity native observation/registration is unverified: {"pid": 51051, "stage": "register", "error": "GitHarnessError", "site": ["_prepare_registration", 868], "budget_expired": false}
+=========================== short test summary info ============================
+FAILED tests/unit/test_antigravity_registration.py::test_status_handoff_uses_previous_adapter_and_keeps_refusals[False]
+FAILED tests/unit/test_antigravity_registration.py::test_status_handoff_uses_previous_adapter_and_keeps_refusals[None]
+FAILED tests/unit/test_antigravity_registration.py::test_status_handoff_uses_previous_adapter_and_keeps_refusals[True]
+3 failed in 5.40s

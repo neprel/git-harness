@@ -1,0 +1,14 @@
+{
+  "data": {
+    "id": "msg_21fb45a03001S3cBwkGhbQLt9r",
+    "sessionID": "ses_de04ba68effeJ7BDCiXS0NkhsK",
+    "time": {
+      "created": 1795828242948
+    },
+    "type": "user",
+    "payload": {
+      "text": "TASK013_QUEUED_FOLLOWUP"
+    },
+    "delivery": "queue"
+  }
+}

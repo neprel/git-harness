@@ -1,0 +1,20 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/task018-review-tty-d1d80ccd/works
+      Built git-harness @ file:///private/tmp/task018-review-tty-d1d80ccd/works
+Installed 15 packages in 41ms
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/task018-review-tty-d1d80ccd/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 143 items
+
+tests/unit/test_claude_channel_native_proof.py ......................... [ 17%]
+.                                                                        [ 18%]
+tests/unit/test_claude_native_gate.py .....                              [ 21%]
+tests/unit/test_ci_release.py .............................              [ 41%]
+tests/unit/test_claude_channel_native_suite.py ......................... [ 59%]
+..........................................................               [100%]
+
+============================= 143 passed in 14.59s =============================

@@ -1,0 +1,25 @@
+{
+  "revision": "fefb719088dc0157b16f071065daa30434a0b980",
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "f44a6129dfbf3f2bf68e333d33489361a2113ebe2804e5852eb39adcf58bd35b",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/LICENSE"
+    },
+    {
+      "path": "src/session_migrate/formats/common.py",
+      "sha256": "bc6f41a9b504b8f4f0cc17a2a28fa444d973fef3f0efa3af6247d68b35dabaee",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/src/session_migrate/formats/common.py"
+    },
+    {
+      "path": "src/session_migrate/jsonl.py",
+      "sha256": "8ac4ad427c07cdc15e253dfd0fe52d3508df0dfdc0a0e98ac0774c2d8bdf891e",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/src/session_migrate/jsonl.py"
+    },
+    {
+      "path": "src/session_migrate/model.py",
+      "sha256": "e14c1338718baa00597029c9a853aba9e0386f063cd2f33d393460dd8c185150",
+      "url": "https://raw.githubusercontent.com/xhluca/session-migrate/fefb719088dc0157b16f071065daa30434a0b980/src/session_migrate/model.py"
+    }
+  ]
+}

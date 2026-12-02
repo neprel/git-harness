@@ -1,0 +1,13 @@
+{
+  "baseline_revision": "8e5f8e077ac872610f2a3c6c6cf89ffac74cde0b",
+  "installed_watchdog": "7.1.1",
+  "required_minimum": ">=7.1.1",
+  "package_count": 16,
+  "all_versions_and_artifacts_unchanged": true,
+  "only_lock_change": "root watchdog requirement specifier >=6 to >=7.1.1",
+  "old_lock_sha256": "9749c2c0d39ecdddbc54ada7062034baa939a1821611ecf8f2104030293048c7",
+  "new_lock_sha256": "37106afe1a608d4d5c26575f2186eb54d98d352fac21c03e6b53629c318ac086",
+  "required_api": "Event signaling that file system events of the watch at ``src_path`` were lost.\n\n``src_path`` is the watched directory, or the watched file for a file watch, not a\nchanged path: rescan it to catch up. ``is_directory`` tells which. The watch itself\nkeeps working, and the event is queued only once the observer has finished its own\nrecovery.\n\nEmitted by ``InotifyObserver`` on Linux when the kernel queue overflows (an overflow\ndrops events for every watch of the observer, so each of its watches gets one), and by\n``WindowsApiObserver`` on Windows when the ``ReadDirectoryChangesW`` buffer of a watch\noverflows (only that watch gets one).\n``PatternMatchingEventHandler`` and ``RegexMatchingEventHandler`` deliver it to\n``on_events_lost()`` only, never to ``on_any_event()``, whatever their patterns,\nregexes and ``ignore_directories``. A watch scheduled with an ``event_filter`` gets it\nonly if the filter lists ``EventsLostEvent``.",
+  "events_source_sha256": "37400f5dc1c3fa926584ee93d922ba40f9a36fbb2f44ebd6fa5f534d27ca385a",
+  "approval": "TASK-006 execution permits justified minimum correction; original dependency-bound.json evidence retained"
+}

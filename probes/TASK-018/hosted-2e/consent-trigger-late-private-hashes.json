@@ -1,0 +1,12 @@
+{
+  "claude": {
+    "bytes": 737,
+    "sha256": "ddfaa01090455be18e4349b92a628c685ddabee84a43e5fef82c59726b3b6bef",
+    "private_only": true
+  },
+  "antigravity": {
+    "bytes": 2710,
+    "sha256": "41f3b5db4ebddebd669c45e61a0d748ef2b2c672c4aae2ea2eaed9c972f67fd4",
+    "private_only": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "native_invocations": 0,
+  "source": "composer-candidate.py",
+  "source_sha256": "7e2ca1f3af31264a3e7550c9d3f2b97cb625be15d4a32ab2aa99b50b7d4e094e",
+  "candidate_fixture_sha256": "88d9fa7eacefad61354af36b968a85287c1455ce21b170e5b52c876f6b452702",
+  "product_fixture_sha256": "88d9fa7eacefad61354af36b968a85287c1455ce21b170e5b52c876f6b452702",
+  "fixture_bytes_unchanged": true,
+  "private_only": true,
+  "capabilities_unchanged": true
+}

@@ -1,0 +1,52 @@
+{
+  "actions": [
+    {
+      "core": [
+        "sync",
+        "--harness",
+        "pi",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"added_count\": 0, \"changed\": true, \"direction\": \"restore\", \"dry_run\": false, \"history_status\": \"enabled\", \"native_missing\": false, \"projection_omissions\": [{\"count\": 2, \"reason\": \"pi.added_model_usage_metadata\"}], \"revision\": 1, \"source_harness\": \"pi\", \"source_missing\": true, \"source_omissions\": [{\"count\": 2, \"reason\": \"pi.native_context_entry\"}, {\"count\": 22, \"reason\": \"pi.native_metadata\"}], \"source_session_id\": \"01a22911-a14f-73b6-9a01-05d1ead7d9c5\", \"target_harness\": \"pi\", \"target_session_id\": \"d8beda2d-5567-4ed0-bf49-7cff8504fea2\", \"warnings\": [\"Native history is missing; restoration requires validated canonical history.\", \"Destination projection reports losses; canonical originals remain available.\"], \"would_materialize\": false}\n",
+      "stderr": "warning: Native history is missing; restoration requires validated canonical history.\nwarning: Destination projection reports losses; canonical originals remain available.\n"
+    },
+    {
+      "core": [
+        "sync",
+        "--harness",
+        "pi",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"added_count\": 0, \"changed\": false, \"direction\": \"reuse\", \"dry_run\": false, \"history_status\": \"enabled\", \"native_missing\": false, \"projection_omissions\": [{\"count\": 2, \"reason\": \"pi.added_model_usage_metadata\"}], \"revision\": 1, \"source_harness\": \"pi\", \"source_missing\": true, \"source_omissions\": [{\"count\": 2, \"reason\": \"pi.native_context_entry\"}, {\"count\": 22, \"reason\": \"pi.native_metadata\"}], \"source_session_id\": \"01a22911-a14f-73b6-9a01-05d1ead7d9c5\", \"target_harness\": \"pi\", \"target_session_id\": \"d8beda2d-5567-4ed0-bf49-7cff8504fea2\", \"warnings\": [\"Native history is missing; restoration requires validated canonical history.\"], \"would_materialize\": false}\n",
+      "stderr": "warning: Native history is missing; restoration requires validated canonical history.\n"
+    }
+  ],
+  "views": [],
+  "forced_kill": false,
+  "former": {
+    "harness": "pi",
+    "session_id": "01a22911-a14f-73b6-9a01-05d1ead7d9c5",
+    "launch_directory": "/tmp/task014-installed/work",
+    "endpoints": {
+      "socket": "/tmp/gh-pi-cW2Crd/native.sock"
+    },
+    "history_path": null,
+    "owner": {
+      "agent_id": "model-dolphin-khb7",
+      "process": {
+        "pid": 45,
+        "created_at": 1795985350.31
+      },
+      "runtime_id": "pi:01a22911-a14f-73b6-9a01-05d1ead7d9c5"
+    },
+    "invocation": null,
+    "enrollment": null,
+    "history_context": "{\"agent_directory\":\"/tmp/task014-installed/home/.pi/agent\",\"backend\":{\"boot\":\"os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090\",\"process\":{\"created_at\":1795985350.31,\"pid\":45}},\"client_version\":\"0.80.6\",\"harness\":\"pi\",\"launch_directory\":\"/tmp/task014-installed/work\",\"session_directory\":\"/tmp/task014-installed/home/.pi/agent/sessions/--tmp-task014-installed-work--\",\"session_file\":\"/tmp/task014-installed/home/.pi/agent/sessions/--tmp-task014-installed-work--/2026-11-29T20-49-10-992Z_01a22911-a14f-73b6-9a01-05d1ead7d9c5.jsonl\",\"session_id\":\"01a22911-a14f-73b6-9a01-05d1ead7d9c5\",\"version\":1}"
+  },
+  "former_native_sha256": "5d6d6e60891b5f8f13abd52b00f7784c2559c7a2dbc3abd5ff8aec11bcb221be",
+  "result": "failed",
+  "error": "HistoryConflict('Pi captured origin differs from requested native identity')",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/remaining-b-controller.py\", line 296, in <module>\n    prefix_path = read_context.decode(bare_b)[\"session_file\"]\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/pi/read_context.py\", line 87, in decode\n    raise HistoryConflict(\"Pi captured origin differs from requested native identity\")\ngit_harness.history.HistoryConflict: Pi captured origin differs from requested native identity\n"
+}

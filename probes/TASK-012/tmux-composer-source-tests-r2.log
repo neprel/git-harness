@@ -1,0 +1,32 @@
+....F.                                                                   [100%]
+=================================== FAILURES ===================================
+_________ test_actual_parent_accepts_actual_controller_success_schema __________
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2210/test_actual_parent_accepts_act0')
+
+    def test_actual_parent_accepts_actual_controller_success_schema(tmp_path):
+        state, _, code = exercise(tmp_path)
+        assert code == 0
+>       parent_contract(tmp_path)
+
+../probes/TASK-012/test_tmux_composer_source.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2210/test_actual_parent_accepts_act0')
+
+    def parent_contract(tmp_path):
+        tree = ast.parse(SOURCE.with_name('native-tmux-composer295.py').read_text())
+        nodes = None
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Try):
+                for i, statement in enumerate(node.body):
+                    if isinstance(statement, ast.Assign) and ast.unparse(statement.targets[0]) == "report['onboarding']":
+                        nodes = node.body[i:i+2]
+                        break
+>       assert nodes and isinstance(nodes[-1], ast.Assert)
+E       assert (None)
+
+../probes/TASK-012/test_tmux_composer_source.py:126: AssertionError
+=========================== short test summary info ============================
+FAILED ../probes/TASK-012/test_tmux_composer_source.py::test_actual_parent_accepts_actual_controller_success_schema
+1 failed, 5 passed in 0.06s

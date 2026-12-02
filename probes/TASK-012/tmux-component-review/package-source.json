@@ -1,0 +1,16 @@
+{
+  "revision": "812989e",
+  "runtime73_exact_wheel_sdist": true,
+  "artifacts": {
+    "git_harness-0.1.0-py3-none-any.whl": "adc7ae9e3254dee906fc133c7575030eb148370e88d48b49a4883ed68abc0418",
+    "git_harness-0.1.0.tar.gz": "f2ac4cab274ae1f1d8bf786d6098c119c63877f61ee90f046ced309567aaec18"
+  },
+  "unchanged_helpers_AST": [
+    "_run",
+    "discover",
+    "discover_current",
+    "_foreground"
+  ],
+  "executor_full_Linux_branches_recomputed": 85.99046610169492,
+  "native_invocations": 0
+}

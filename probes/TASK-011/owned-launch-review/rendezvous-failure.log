@@ -1,0 +1,97 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+______ test_native_unix_rendezvous_shape_is_supported[endpoint_identity] _______
+
+workspace = <tests.support.workspace.Workspace object at 0x101d0a3c0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x102084770>
+check = 'endpoint_identity'
+
+    @pytest.mark.parametrize('check', ['endpoint_identity', 'server_context'])
+    def test_native_unix_rendezvous_shape_is_supported(workspace, monkeypatch, check):
+        with tempfile.TemporaryDirectory(prefix='gh-review-uds-') as directory:
+            root = Path(directory).resolve()
+            physical, alias = root/'physical', root/'control.sock'
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as server:
+                server.bind(str(physical))
+                alias.symlink_to(physical)
+                assert alias.is_symlink() and alias.resolve() == physical
+                if check == 'endpoint_identity':
+>                   launch._endpoint_identity(alias)
+
+/private/tmp/git-harness-review-TASK-011-bc6161c/works/tests/unit/test_review_rendezvous.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+endpoint = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/gh-review-uds-dw4d9b7q/control.sock')
+
+    def _endpoint_identity(endpoint):
+        value = endpoint.lstat()
+        if not stat.S_ISSOCK(value.st_mode) or value.st_uid != os.getuid():
+>           raise api.APIError("Codex private endpoint is unverified")
+E           git_harness.harnesses.codex.api.APIError: Codex private endpoint is unverified
+
+/private/tmp/git-harness-review-TASK-011-bc6161c/works/src/git_harness/harnesses/codex/launch.py:149: APIError
+________ test_native_unix_rendezvous_shape_is_supported[server_context] ________
+
+workspace = <tests.support.workspace.Workspace object at 0x101fef390>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x101c2a650>
+check = 'server_context'
+
+    @pytest.mark.parametrize('check', ['endpoint_identity', 'server_context'])
+    def test_native_unix_rendezvous_shape_is_supported(workspace, monkeypatch, check):
+        with tempfile.TemporaryDirectory(prefix='gh-review-uds-') as directory:
+            root = Path(directory).resolve()
+            physical, alias = root/'physical', root/'control.sock'
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as server:
+                server.bind(str(physical))
+                alias.symlink_to(physical)
+                assert alias.is_symlink() and alias.resolve() == physical
+                if check == 'endpoint_identity':
+                    launch._endpoint_identity(alias)
+                else:
+                    binary = workspace.bin/'synthetic-native'
+                    selected = workspace.work/'selected.json'
+                    environment = {**workspace.environment, registration.REGISTRATION: str(selected)}
+                    facts = (identity(), os.getuid(), binary,
+                        (str(binary), 'app-server', '--listen', 'unix://'+str(alias)),
+                        workspace.work.resolve(), environment)
+                    monkeypatch.setattr(registration, '_snapshot', lambda process: facts)
+                    monkeypatch.setattr(owned, 'executable', lambda path, budget: binary)
+>                   owned.server(identity(), alias, workspace.work, storage.native_home(environment),
+                        Budget(1), selected=selected)
+
+/private/tmp/git-harness-review-TASK-011-bc6161c/works/tests/unit/test_review_rendezvous.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+identity = ProcessIdentity(pid=46777, created_at=1795934587.003335)
+endpoint = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/gh-review-uds-cvfqmb_r/control.sock')
+cwd = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2171/test_native_unix_rendezvous_sh1/work')
+home = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2171/test_native_unix_rendezvous_sh1/home/.codex')
+budget = <git_harness.activation.Budget object at 0x10209c590>
+selected = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2171/test_native_unix_rendezvous_sh1/work/selected.json')
+
+    def server(identity, endpoint, cwd, home, budget, *, selected=None):
+        """Exact existing native process, not a process-name or socket-only proof."""
+        if process_alive(identity) is not True:
+            raise api.APIError("Codex owned server is not current")
+        process = psutil.Process(identity.pid)
+        facts = registration._snapshot(process)
+        actual, uid, binary, arguments, native_cwd, environment = facts
+        endpoint = Path(endpoint)
+        if (
+            actual != identity
+            or uid != os.getuid()
+            or not endpoint.is_absolute()
+            or str(endpoint.resolve()) != str(endpoint)
+            or arguments != (str(binary), "app-server", "--listen", "unix://" + str(endpoint))
+            or native_cwd != cwd.resolve()
+            or storage.native_home(environment) != home.resolve()
+            or (selected is not None and environment.get(registration.REGISTRATION) != str(selected))
+        ):
+>           raise api.APIError("Codex owned-server process context differs")
+E           git_harness.harnesses.codex.api.APIError: Codex owned-server process context differs
+
+/private/tmp/git-harness-review-TASK-011-bc6161c/works/src/git_harness/harnesses/codex/owned.py:56: APIError
+=========================== short test summary info ============================
+FAILED tests/unit/test_review_rendezvous.py::test_native_unix_rendezvous_shape_is_supported[endpoint_identity]
+FAILED tests/unit/test_review_rendezvous.py::test_native_unix_rendezvous_shape_is_supported[server_context]
+2 failed in 0.30s

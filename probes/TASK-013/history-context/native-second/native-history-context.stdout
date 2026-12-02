@@ -1,0 +1,19 @@
+{
+  "forced_tui": false,
+  "cases": [],
+  "initial_v2_enrollment_and_checkpoint": true,
+  "initial_core_exit": 0,
+  "actual_changed_pid_same_saved_origin_prefix_noop": true,
+  "caller_profile_ignored_without_owner_revival": true,
+  "wrong_origins_uncertain_no_start_or_default_files": true,
+  "native_import_candidate_recovered_fresh_process_alias_once": true,
+  "fresh_native_busy_origin_blocks_launch": true,
+  "import_prefix_projection_preserved_after_new_turn": true,
+  "actual_memory_live_read_and_replacement_refusal": true,
+  "infrastructure_inference_delta": 0,
+  "provider_baseline": 2,
+  "provider_after_explicit_new_turn": 3,
+  "result": "passed",
+  "memory_service_stop_exit": 0,
+  "native_service_stop_exit": 0
+}

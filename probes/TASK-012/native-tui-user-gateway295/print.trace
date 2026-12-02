@@ -1,0 +1,10 @@
+54    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+61    +++ killed by SIGKILL +++
+59    +++ killed by SIGKILL +++
+58    +++ killed by SIGKILL +++
+57    +++ killed by SIGKILL +++
+56    +++ killed by SIGKILL +++
+55    +++ killed by SIGKILL +++
+60    +++ killed by SIGKILL +++
+54    +++ killed by SIGKILL +++
+53    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=54, si_uid=0, si_status=SIGKILL, si_utime=30 /* 0.30 s */, si_stime=5 /* 0.05 s */} ---

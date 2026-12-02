@@ -1,0 +1,16 @@
+{
+  "native_client_invocations": 0,
+  "terminal_sha256": "c77f3e5a9af7cfded652fa65025d5b49fee3cf8dfeb403d315095d83ebe4775b",
+  "initial_echo": false,
+  "recorded_read_sizes": [
+    13,
+    6,
+    2635,
+    863
+  ],
+  "api_key_question": false,
+  "no_selected": true,
+  "renderer_reply_visible": false,
+  "frame_sha256": "f1e720d808c9c1a6630666ce2efcf14302905ee6abc8171d6d4f8c0ed7d89f73",
+  "renderer_removed": true
+}

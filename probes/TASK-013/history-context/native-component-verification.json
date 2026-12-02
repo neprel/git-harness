@@ -1,0 +1,36 @@
+{
+  "source_revision": "730b5a10c2ca7ad056d883f4d4c689d19c5f3c88",
+  "mac_tests": 1592,
+  "mac_branch_coverage": 85.61827956989248,
+  "focused_tests_before_v1_dead_correction": 329,
+  "ordinary_bun_fixtures": [
+    "bridge-v1.log",
+    "bridge-v2.log",
+    "bridge-cleanup.log"
+  ],
+  "native_client_invocations": 0,
+  "runtime_sources_exact_wheel": 59,
+  "wheel_sha256": "276ea8fa17f61a522568ee49a36be969f504ff16cfcf3afce47e06f474db971a",
+  "linux": {
+    "revision": "730b5a10c2ca7ad056d883f4d4c689d19c5f3c88",
+    "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+    "native_client_invocations": 0,
+    "driver_sha256": "9e52b22bf8b3cdfae5c2e259cada05d9c0b158372b688b622c4e37e22b8e3dc3",
+    "source_archive_sha256": "08d55fba9661a38cc0da0b4f55bfc045c72ba4dfc7c52591c0d3a1895e322e5e",
+    "mounts": [],
+    "network": "none",
+    "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+    "actual_branch_coverage": 85.78629032258064,
+    "result": "passed",
+    "container_removed": true
+  },
+  "distribution": "passed",
+  "limits": [
+    "Native restart/import proof pending",
+    "No public write capability enabled",
+    "No absent-backend startup or LaunchRequest extension",
+    "No full CHANGE-006/TASK-013 acceptance"
+  ],
+  "linux_tests": 1592,
+  "distribution_checks": 29
+}

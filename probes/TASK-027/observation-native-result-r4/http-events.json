@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "api_hello",
+    "method": "GET",
+    "path": "/api/hello",
+    "time_ns": 1796001156210167765
+  },
+  {
+    "kind": "oauth_hello",
+    "method": "GET",
+    "path": "/v1/oauth/hello",
+    "time_ns": 1796001156211598789
+  },
+  {
+    "kind": "event_ack",
+    "method": "POST",
+    "path": "/api/event_logging/v2/batch",
+    "time_ns": 1796001166141297661
+  }
+]

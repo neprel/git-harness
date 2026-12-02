@@ -1,0 +1,655 @@
+{
+  "acceptance": false,
+  "observation": "native_sidecar_startup_only",
+  "audit_status": "passed",
+  "exit": 1,
+  "config_file_opens": [
+    {
+      "actor": "40",
+      "controller_actor": true,
+      "record": "40    openat(AT_FDCWD</tmp>, \"/tmp/task026-context/home/.gemini/antigravity-cli/settings.json\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0666) = 4</tmp/task026-context/home/.gemini/antigravity-cli/settings.json>"
+    },
+    {
+      "actor": "40",
+      "controller_actor": true,
+      "record": "40    openat(AT_FDCWD</tmp>, \"/tmp/task026-context/home/.gemini/config/sidecars/task026-startup-observe/sidecar.json\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0666) = 4</tmp/task026-context/home/.gemini/config/sidecars/task026-startup-observe/sidecar.json>"
+    },
+    {
+      "actor": "40",
+      "controller_actor": true,
+      "record": "40    openat(AT_FDCWD</tmp>, \"/tmp/task026-context/home/.gemini/config/config.json\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0666) = 4</tmp/task026-context/home/.gemini/config/config.json>"
+    },
+    {
+      "actor": "40",
+      "controller_actor": true,
+      "record": "40    openat(AT_FDCWD</tmp>, \"/tmp/task026-context/home/.gemini/config/config.json\", O_RDONLY|O_CLOEXEC) = 4</tmp/task026-context/home/.gemini/config/config.json>"
+    },
+    {
+      "actor": "40",
+      "controller_actor": true,
+      "record": "40    openat(AT_FDCWD</tmp>, \"/tmp/task026-context/home/.gemini/config/sidecars/task026-startup-observe/sidecar.json\", O_RDONLY|O_CLOEXEC) = 4</tmp/task026-context/home/.gemini/config/sidecars/task026-startup-observe/sidecar.json>"
+    },
+    {
+      "actor": "40",
+      "controller_actor": true,
+      "record": "40    openat(AT_FDCWD</tmp>, \"/tmp/task026-context/home/.gemini/config/config.json\", O_RDONLY|O_CLOEXEC) = 4</tmp/task026-context/home/.gemini/config/config.json>"
+    },
+    {
+      "actor": "40",
+      "controller_actor": true,
+      "record": "40    openat(AT_FDCWD</tmp>, \"/tmp/task026-context/home/.gemini/config/sidecars/task026-startup-observe/sidecar.json\", O_RDONLY|O_CLOEXEC) = 4</tmp/task026-context/home/.gemini/config/sidecars/task026-startup-observe/sidecar.json>"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/log/cli-20261130_113612.log\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 9</tmp/task026-context/home/.gemini/antigravity-cli/log/cli-20261130_113612.log>"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/settings.json\", O_RDONLY|O_CLOEXEC) = 12</tmp/task026-context/home/.gemini/antigravity-cli/settings.json>"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/crashes/crash_49_370a993d-fa2d-402a-af38-20ac6936eef9.log\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 12</tmp/task026-context/home/.gemini/antigravity-cli/crashes/crash_49_370a993d-fa2d-402a-af38-20ac6936eef9.log>"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/secplugins/config.json\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/installation_id\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/installation_id\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 12</tmp/task026-context/home/.gemini/antigravity-cli/installation_id>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/config/config.json\", O_RDONLY|O_CLOEXEC) = 12</tmp/task026-context/home/.gemini/config/config.json>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/config/plugins\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = -1 ENOENT (No such file or directory)"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = -1 ENOENT (No such file or directory)"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/config/config.json\", O_RDONLY|O_CLOEXEC) = 15</tmp/task026-context/home/.gemini/config/config.json>"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/jetbox_summaries_proto.pb\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/jetbox_summaries.pb\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/conversation_summaries.db\", O_RDWR|O_CREAT|O_NOFOLLOW|O_CLOEXEC, 0644) = 15</tmp/task026-context/home/.gemini/antigravity-cli/conversation_summaries.db>"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/conversation_summaries.db-journal\", O_RDWR|O_CREAT|O_NOFOLLOW|O_CLOEXEC, 0644) = 16</tmp/task026-context/home/.gemini/antigravity-cli/conversation_summaries.db-journal>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/crashes\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 17</tmp/task026-context/home/.gemini/antigravity-cli/crashes>"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli\", O_RDONLY|O_CLOEXEC) = 17</tmp/task026-context/home/.gemini/antigravity-cli>"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/conversation_summaries.db\", O_RDWR|O_CREAT|O_NOFOLLOW|O_CLOEXEC, 0644) = 16</tmp/task026-context/home/.gemini/antigravity-cli/conversation_summaries.db>"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/conversation_summaries.db-wal\", O_RDWR|O_CREAT|O_NOFOLLOW|O_CLOEXEC, 0644) = 17</tmp/task026-context/home/.gemini/antigravity-cli/conversation_summaries.db-wal>"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/conversation_summaries.db-shm\", O_RDWR|O_CREAT|O_NOFOLLOW|O_CLOEXEC, 0644) = 18</tmp/task026-context/home/.gemini/antigravity-cli/conversation_summaries.db-shm>"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/conversation_summaries.db-wal\", O_RDWR|O_CREAT|O_NOFOLLOW|O_CLOEXEC, 0644) = 19</tmp/task026-context/home/.gemini/antigravity-cli/conversation_summaries.db-wal>"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli\", O_RDONLY|O_CLOEXEC) = 20</tmp/task026-context/home/.gemini/antigravity-cli>"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/jetski_state.pbtxt\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-ide/installation_id\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/config/config.json\", O_RDONLY|O_CLOEXEC) = 22</tmp/task026-context/home/.gemini/config/config.json>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-ide/installation_id\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-ide/installation_id\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/jetski_state.pbtxt\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/config/config.json\", O_RDONLY|O_CLOEXEC) = 22</tmp/task026-context/home/.gemini/config/config.json>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/jetski_state.pbtxt\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/jetski_state.pbtxt.bdb2d59b-a37b-4014-9fc1-55759f59024e.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0600) = 22</tmp/task026-context/home/.gemini/antigravity-cli/jetski_state.pbtxt.bdb2d59b-a37b-4014-9fc1-55759f59024e.tmp>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/jetski_state.pbtxt\", O_RDONLY|O_CLOEXEC) = 22</tmp/task026-context/home/.gemini/antigravity-cli/jetski_state.pbtxt>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/config/config.json\", O_RDONLY|O_CLOEXEC) = 22</tmp/task026-context/home/.gemini/config/config.json>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/jetski_state.pbtxt\", O_RDONLY|O_CLOEXEC) = 22</tmp/task026-context/home/.gemini/antigravity-cli/jetski_state.pbtxt>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/config/config.json\", O_RDONLY|O_CLOEXEC) = 22</tmp/task026-context/home/.gemini/config/config.json>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/implicit\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = -1 ENOENT (No such file or directory)"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/conversations\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 24</tmp/task026-context/home/.gemini/antigravity-cli/conversations>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/conversations\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 24</tmp/task026-context/home/.gemini/antigravity-cli/conversations>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/.manifest\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/keep.txt.7f22e176-0ced-4063-b4d5-4b8b39c432f7.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/keep.txt.7f22e176-0ced-4063-b4d5-4b8b39c432f7.tmp>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/README.md.eafc972f-f52f-445b-b938-63aeeebbd4a7.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/README.md.eafc972f-f52f-445b-b938-63aeeebbd4a7.tmp>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/assets/logo.svg.a58d2ebb-9357-4f35-953f-2e9ce847d4fc.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/assets/logo.svg.a58d2ebb-9357-4f35-953f-2e9ce847d4fc.tmp>"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/config/mcp_config.json\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 26</tmp/task026-context/home/.gemini/config/mcp_config.json>"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/config/mcp_config.json\", O_RDONLY|O_CLOEXEC) = 25</tmp/task026-context/home/.gemini/config/mcp_config.json>"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/config/config.json\", O_RDONLY|O_CLOEXEC <unfinished ...>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/plugin.json.c0b8b250-ea8b-47b3-b711-363bcfb1183b.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644 <unfinished ...>"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm\", O_RDONLY|O_CLOEXEC|O_DIRECTORY <unfinished ...>"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/assets\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/assets>"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/config/plugins\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = -1 ENOENT (No such file or directory)"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/config/plugins.json\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/config/plugins.txt\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/README.md.70b2ea6b-2f5c-46eb-ada8-7bf37dfce0ed.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/README.md.70b2ea6b-2f5c-46eb-ada8-7bf37dfce0ed.tmp>"
+    },
+    {
+      "actor": "49",
+      "controller_actor": false,
+      "record": "49    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/config/.migrated\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 26</tmp/task026-context/home/.gemini/config/.migrated>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/app.js.ce9c6a3c-34ad-40eb-8e71-b822d02a0597.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644 <unfinished ...>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/board_cache.mjs.470c7132-bde5-4457-9d7a-f2f78efd0ab5.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/board_cache.mjs.470c7132-bde5-4457-9d7a-f2f78efd0ab5.tmp>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/channels.mjs.b15dcb2e-3017-4947-b0b1-c74baa0af042.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/channels.mjs.b15dcb2e-3017-4947-b0b1-c74baa0af042.tmp>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/gif.js.d6db5295-b916-4e7d-ad02-264bc731b823.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/gif.js.d6db5295-b916-4e7d-ad02-264bc731b823.tmp>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/hive.css.4e4b3666-cb19-4f2f-b4d1-98dc46dcbf58.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644 <unfinished ...>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/hive.js.f755d50e-bc8e-42ed-b6c3-7e68c558d6b9.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644 <unfinished ...>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/index.html.f7191738-75ee-40af-9e50-e268d4f94af5.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/index.html.f7191738-75ee-40af-9e50-e268d4f94af5.tmp>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/main.mjs.01ba79e8-8295-46d0-8cd6-eb93e74759a0.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/main.mjs.01ba79e8-8295-46d0-8cd6-eb93e74759a0.tmp>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/narrator_bootstrap.js.c69e0f3c-8fbd-4814-b54a-a5de3ca842d4.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/narrator_bootstrap.js.c69e0f3c-8fbd-4814-b54a-a5de3ca842d4.tmp>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/package.json.768ee8cc-73b5-4ab2-8e0e-f86d91e47581.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/package.json.768ee8cc-73b5-4ab2-8e0e-f86d91e47581.tmp>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/sidecar.json.73bafc5d-ea0f-4a75-8bbf-35689ef55e64.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/sidecar.json.73bafc5d-ea0f-4a75-8bbf-35689ef55e64.tmp>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/styles.css.57d03121-b37b-4978-afac-ec3ec971b18b.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/styles.css.57d03121-b37b-4978-afac-ec3ec971b18b.tmp>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/SKILL.md.ead7e65e-4bc0-4dfb-a898-72725c4edc6d.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/SKILL.md.ead7e65e-4bc0-4dfb-a898-72725c4edc6d.tmp>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/hooks.md.df4e5943-4885-4ad7-a840-4129a636169e.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/hooks.md.df4e5943-4885-4ad7-a840-4129a636169e.tmp>"
+    },
+    {
+      "actor": "51",
+      "controller_actor": false,
+      "record": "51    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/json_configs.md.077bc04a-fd6e-436d-93dc-dda4d28cb150.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/json_configs.md.077bc04a-fd6e-436d-93dc-dda4d28cb150.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/mcp_servers.md.0059902c-1582-4c6f-b65f-3cc007be490c.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/mcp_servers.md.0059902c-1582-4c6f-b65f-3cc007be490c.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/plugins.md.c6e3c25d-d1d5-4de2-b8e2-d55d334607f2.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/plugins.md.c6e3c25d-d1d5-4de2-b8e2-d55d334607f2.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/rules.md.595c53e1-eebf-4a0c-ade6-c967e11c221c.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/rules.md.595c53e1-eebf-4a0c-ade6-c967e11c221c.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/skills.md.a630b9ed-a761-4218-aba2-eafa6af2a559.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/skills.md.a630b9ed-a761-4218-aba2-eafa6af2a559.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/SKILL.md.bc836827-9f36-42de-8440-e4c509625e8a.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/SKILL.md.bc836827-9f36-42de-8440-e4c509625e8a.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/app.md.7834f766-2fa1-4964-9c18-0e38642c03ea.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/app.md.7834f766-2fa1-4964-9c18-0e38642c03ea.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/cli.md.077f0b67-a241-4003-8113-60fbeb53a82e.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/cli.md.077f0b67-a241-4003-8113-60fbeb53a82e.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/ide.md.a1a39173-5612-4ddf-a874-ed0a513c5c05.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/ide.md.a1a39173-5612-4ddf-a874-ed0a513c5c05.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/sdk.md.bbbce431-e818-4940-83d2-6f8dcebfa23e.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/sdk.md.bbbce431-e818-4940-83d2-6f8dcebfa23e.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/automation/SKILL.md.82a352d6-fbdf-4de1-86a7-69498720a071.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/automation/SKILL.md.82a352d6-fbdf-4de1-86a7-69498720a071.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/conversations/SKILL.md.5e619ae8-e2ad-4607-809d-54d5964ccc86.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/conversations/SKILL.md.5e619ae8-e2ad-4607-809d-54d5964ccc86.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/generative_ui/SKILL.md.35bee10f-bb8e-4c23-9497-9c1e25f41751.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/generative_ui/SKILL.md.35bee10f-bb8e-4c23-9497-9c1e25f41751.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/mcp-app-development/SKILL.md.0b11a9da-f1bf-483d-8fb6-6542dd1bdfde.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/mcp-app-development/SKILL.md.0b11a9da-f1bf-483d-8fb6-6542dd1bdfde.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/migrate-agent-settings/SKILL.md.56cd00c9-486a-4859-9ad1-b93433504522.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/migrate-agent-settings/SKILL.md.56cd00c9-486a-4859-9ad1-b93433504522.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/migrate-workflows/SKILL.md.e98c4993-dc31-4eed-95e0-330bb42b9e6d.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/migrate-workflows/SKILL.md.e98c4993-dc31-4eed-95e0-330bb42b9e6d.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/native_swarm/SKILL.md.09a21414-dff6-4afc-b4c6-87f248f079ca.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/native_swarm/SKILL.md.09a21414-dff6-4afc-b4c6-87f248f079ca.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/native_swarm/logo.svg.7e184959-9df1-4583-bf77-72f0d5cdc2cf.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/native_swarm/logo.svg.7e184959-9df1-4583-bf77-72f0d5cdc2cf.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/permissioned-github/SKILL.md.4595cf05-fba6-476e-a932-ed6ae8411132.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/permissioned-github/SKILL.md.4595cf05-fba6-476e-a932-ed6ae8411132.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/plugin/SKILL.md.c6cc3ba3-0870-46d0-b078-b768a0cf1218.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/plugin/SKILL.md.c6cc3ba3-0870-46d0-b078-b768a0cf1218.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/run-workflow/SKILL.md.a04f29d0-f52d-4446-839d-c0e41d4d8365.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/run-workflow/SKILL.md.a04f29d0-f52d-4446-839d-c0e41d4d8365.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/swarm_monitor/SKILL.md.3e55ca66-2db6-47f5-95dc-dd6dd535d445.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/swarm_monitor/SKILL.md.3e55ca66-2db6-47f5-95dc-dd6dd535d445.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/swarm_narrator/SKILL.md.89809a4b-e03d-4f67-8966-45df9b8d0c0f.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/swarm_narrator/SKILL.md.89809a4b-e03d-4f67-8966-45df9b8d0c0f.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/swarm_pane/SKILL.md.94bc92af-7a96-42bd-8d60-62e222ee68b9.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/swarm_pane/SKILL.md.94bc92af-7a96-42bd-8d60-62e222ee68b9.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/ui-plugin-navigation/SKILL.md.7e4454fa-5d74-4aec-b154-073db1ddd068.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/ui-plugin-navigation/SKILL.md.7e4454fa-5d74-4aec-b154-073db1ddd068.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/plugins>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/agy-customizations\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/agy-customizations>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/automation\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/automation>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/conversations\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/conversations>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/generative_ui\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/generative_ui>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/mcp-app-development\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/mcp-app-development>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/migrate-agent-settings\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/migrate-agent-settings>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/migrate-workflows\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/migrate-workflows>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/native_swarm\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/native_swarm>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/permissioned-github\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/permissioned-github>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/plugin\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/plugin>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/run-workflow\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/run-workflow>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/swarm_monitor\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/swarm_monitor>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/swarm_narrator\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/swarm_narrator>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/swarm_pane\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/swarm_pane>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/ui-plugin-navigation\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/skills/ui-plugin-navigation>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/.manifest.c66fd870-7d06-4739-b194-252669aa61d2.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/.manifest.c66fd870-7d06-4739-b194-252669aa61d2.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/builtin/.checksum.f87126cd-770a-4c7d-b95b-961b58120d6a.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 25</tmp/task026-context/home/.gemini/antigravity-cli/builtin/.checksum.f87126cd-770a-4c7d-b95b-961b58120d6a.tmp>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/jetski_state.pbtxt\", O_RDONLY|O_CLOEXEC) = 25</tmp/task026-context/home/.gemini/antigravity-cli/jetski_state.pbtxt>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/config/config.json\", O_RDONLY|O_CLOEXEC) = 25</tmp/task026-context/home/.gemini/config/config.json>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/jetski_state.pbtxt\", O_RDONLY|O_CLOEXEC) = 25</tmp/task026-context/home/.gemini/antigravity-cli/jetski_state.pbtxt>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/config/config.json\", O_RDONLY|O_CLOEXEC) = 25</tmp/task026-context/home/.gemini/config/config.json>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/config/config.json\", O_RDONLY|O_CLOEXEC) = 25</tmp/task026-context/home/.gemini/config/config.json>"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/config/plugins\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = -1 ENOENT (No such file or directory)"
+    },
+    {
+      "actor": "52",
+      "controller_actor": false,
+      "record": "52    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/plugin_data\", O_RDONLY|O_CLOEXEC|O_DIRECTORY) = -1 ENOENT (No such file or directory)"
+    }
+  ],
+  "controller_exit": 1,
+  "trace_bytes": 2210655,
+  "trace_complete": true,
+  "sidecar": null,
+  "native_sidecar_start_observed": false,
+  "model_responses": 0,
+  "api_invocations": 0
+}

@@ -1,0 +1,9 @@
+........................................................................ [ 33%]
+........................................................................ [ 67%]
+......................................................................   [100%]
+214 passed in 4.76s
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/git-harness-review-TASK-013-root-r1/works
+      Built git-harness @ file:///private/tmp/git-harness-review-TASK-013-root-r1/works
+Installed 15 packages in 27ms

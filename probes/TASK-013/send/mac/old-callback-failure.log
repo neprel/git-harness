@@ -1,0 +1,23 @@
+86 |     client: { server: { info: async () => ({ version: "2.0.23", pid: 1234, urls: ["http://127.0.0.1:12345"] }) } },
+87 |   }, { target: directory + "/agent.json", launchDirectory: directory, helper: ["synthetic"],
+88 |     observe(event: string, value: any) { if (event === "activation") activation = value; if (event === "init") captured = value.cleanup },
+89 |   })
+90 |   await bridge.settled()
+91 |   assert.equal(typeof captured, "function")
+              ^
+AssertionError: Expected values to be strictly equal:
++ actual - expected
+
++ 'undefined'
+- 'function'
+
+ generatedMessage: true,
+     actual: "undefined",
+   expected: "function",
+   operator: "strictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at /Users/neprel/W/Dev/N/git-harness/probes/TASK-013/send/cleanup-capture.ts:91:10
+
+Bun v1.4.4 (macOS arm64)

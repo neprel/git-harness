@@ -1,0 +1,1 @@
+{"source": "82ce1d54", "sequence": ["normal_generated_trust", "transient_startup_frame", "exact_known_managed_mcp_continue_selected"], "result": "TimeoutError", "mcp_frames_seen_in_wait_empty": 80, "mcp_actions": 0, "native_invocations": 0}

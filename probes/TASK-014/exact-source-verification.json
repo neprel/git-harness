@@ -1,0 +1,166 @@
+{
+  "repository": "earendil-works/pi",
+  "commit": "2b3fda9921b5590f285165287bd442a25817f17b",
+  "tree_url": "https://api.github.com/repos/earendil-works/pi/git/trees/2b3fda9921b5590f285165287bd442a25817f17b?recursive=1",
+  "files": [
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/earendil-works/pi/2b3fda9921b5590f285165287bd442a25817f17b/LICENSE",
+      "git_blob": "b0a8e9b81083294360c69b4ec45d3d39a2b28197",
+      "sha256": "0457f5bcec3b3b211605dfb5d1a49042fd638f3686a410fe099c24a25af13c48"
+    },
+    {
+      "path": "package.json",
+      "url": "https://raw.githubusercontent.com/earendil-works/pi/2b3fda9921b5590f285165287bd442a25817f17b/package.json",
+      "git_blob": "4ec90289f5faeeb52dcd5329c14914df976b8322",
+      "sha256": "43daa4f5aefd106298c2794a2dff7c00616e358710249f4c2951853115a3ea98"
+    },
+    {
+      "path": "packages/coding-agent/package.json",
+      "url": "https://raw.githubusercontent.com/earendil-works/pi/2b3fda9921b5590f285165287bd442a25817f17b/packages/coding-agent/package.json",
+      "git_blob": "bce2edab9c44836af1b22a4e3856b8c8aad9d2bf",
+      "sha256": "5f805b25823010b36e801735f07e57d831f0a474f95dca24ab90bca6e27e0aa0"
+    },
+    {
+      "path": "packages/coding-agent/src/core/extensions/loader.ts",
+      "url": "https://raw.githubusercontent.com/earendil-works/pi/2b3fda9921b5590f285165287bd442a25817f17b/packages/coding-agent/src/core/extensions/loader.ts",
+      "git_blob": "0daeb262aeb3bc2055cad6a8a7c7f1c2c7b90b87",
+      "sha256": "a5e0a3d2c03f1f27bfd21bee2a7dba8356c5350f6f7ab4d6982f24258fe9a38d"
+    },
+    {
+      "path": "packages/coding-agent/src/core/extensions/runner.ts",
+      "url": "https://raw.githubusercontent.com/earendil-works/pi/2b3fda9921b5590f285165287bd442a25817f17b/packages/coding-agent/src/core/extensions/runner.ts",
+      "git_blob": "2a699a7d41b17098d4d4f99b5579203b47cdc002",
+      "sha256": "18808e1d6ebef66fcb2280c71879395e89d738fae2d966138026a893020c2583"
+    },
+    {
+      "path": "packages/coding-agent/src/core/extensions/types.ts",
+      "url": "https://raw.githubusercontent.com/earendil-works/pi/2b3fda9921b5590f285165287bd442a25817f17b/packages/coding-agent/src/core/extensions/types.ts",
+      "git_blob": "a3c9f7357d1a0200f331cb058dc2224fcee0841f",
+      "sha256": "34af039f195c2d62ce808c39b21c5ff0aece734077df20b5631a290ba74a83dc"
+    },
+    {
+      "path": "packages/coding-agent/src/core/agent-session.ts",
+      "url": "https://raw.githubusercontent.com/earendil-works/pi/2b3fda9921b5590f285165287bd442a25817f17b/packages/coding-agent/src/core/agent-session.ts",
+      "git_blob": "c4c2d366b95b687b717ad68d8badef48accb0458",
+      "sha256": "425d059ac80fce810f73475a687a4d1252fbe3b730ec66b8553a6288ce4ce059"
+    },
+    {
+      "path": "packages/coding-agent/src/core/session-manager.ts",
+      "url": "https://raw.githubusercontent.com/earendil-works/pi/2b3fda9921b5590f285165287bd442a25817f17b/packages/coding-agent/src/core/session-manager.ts",
+      "git_blob": "eadca30b1f221147b2690f0b1b6b9eec02ad8ece",
+      "sha256": "b135a1d19a70cc840658c995539dbcc01fc4eaa3ca6f0ff1df1cbf2c7fbe3cdd"
+    },
+    {
+      "path": "packages/coding-agent/docs/extensions.md",
+      "url": "https://raw.githubusercontent.com/earendil-works/pi/2b3fda9921b5590f285165287bd442a25817f17b/packages/coding-agent/docs/extensions.md",
+      "git_blob": "e0648b811f7a5455054a1af7f5689e460d35614c",
+      "sha256": "82ea7eee960ade20310fc96e51d344042588d5e4319f2be29aeb76c65c14fb09"
+    },
+    {
+      "path": "packages/coding-agent/src/modes/interactive/interactive-mode.ts",
+      "url": "https://raw.githubusercontent.com/earendil-works/pi/2b3fda9921b5590f285165287bd442a25817f17b/packages/coding-agent/src/modes/interactive/interactive-mode.ts",
+      "git_blob": "8f492a18d18e727e3ca0af47311d3228b3395622",
+      "sha256": "225e550e8c5a4e384cd107c8d25499abb3f2a2ab4ae55835b967c6424ebaea33"
+    }
+  ],
+  "missing_paths": [
+    "packages/coding-agent/src/core/session-runtime.ts"
+  ],
+  "locked_metadata_matches": [
+    {
+      "name": "@earendil-works/pi-agent-core",
+      "version": "0.80.6",
+      "lock_path": "node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-agent-core",
+      "metadata": "npm-pi-agent-core.json",
+      "metadata_url": "https://registry.npmjs.org/@earendil-works%2fpi-agent-core/0.80.6",
+      "os": null,
+      "cpu": null,
+      "engines": {
+        "node": ">=22.19.0"
+      },
+      "integrity_matches": true,
+      "url_matches": true
+    },
+    {
+      "name": "@earendil-works/pi-ai",
+      "version": "0.80.6",
+      "lock_path": "node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-ai",
+      "metadata": "npm-pi-ai.json",
+      "metadata_url": "https://registry.npmjs.org/@earendil-works%2fpi-ai/0.80.6",
+      "os": null,
+      "cpu": null,
+      "engines": {
+        "node": ">=22.19.0"
+      },
+      "integrity_matches": true,
+      "url_matches": true
+    },
+    {
+      "name": "@earendil-works/pi-tui",
+      "version": "0.80.6",
+      "lock_path": "node_modules/@earendil-works/pi-coding-agent/node_modules/@earendil-works/pi-tui",
+      "metadata": "npm-pi-tui.json",
+      "metadata_url": "https://registry.npmjs.org/@earendil-works%2fpi-tui/0.80.6",
+      "os": null,
+      "cpu": null,
+      "engines": {
+        "node": ">=22.19.0"
+      },
+      "integrity_matches": true,
+      "url_matches": true
+    },
+    {
+      "name": "@mariozechner/clipboard",
+      "version": "0.3.9",
+      "lock_path": "node_modules/@earendil-works/pi-coding-agent/node_modules/@mariozechner/clipboard",
+      "metadata": "npm-clipboard.json",
+      "metadata_url": "https://registry.npmjs.org/@mariozechner%2fclipboard/0.3.9",
+      "os": null,
+      "cpu": null,
+      "engines": {
+        "node": ">= 10"
+      },
+      "integrity_matches": true,
+      "url_matches": true
+    },
+    {
+      "name": "@mariozechner/clipboard-linux-arm64-gnu",
+      "version": "0.3.9",
+      "lock_path": "node_modules/@earendil-works/pi-coding-agent/node_modules/@mariozechner/clipboard-linux-arm64-gnu",
+      "metadata": "npm-clipboard-linux-arm64-gnu.json",
+      "metadata_url": "https://registry.npmjs.org/@mariozechner%2fclipboard-linux-arm64-gnu/0.3.9",
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "arm64"
+      ],
+      "engines": {
+        "node": ">= 10"
+      },
+      "integrity_matches": true,
+      "url_matches": true
+    },
+    {
+      "name": "@mariozechner/clipboard-linux-x64-gnu",
+      "version": "0.3.9",
+      "lock_path": "node_modules/@earendil-works/pi-coding-agent/node_modules/@mariozechner/clipboard-linux-x64-gnu",
+      "metadata": "npm-clipboard-linux-x64-gnu.json",
+      "metadata_url": "https://registry.npmjs.org/@mariozechner%2fclipboard-linux-x64-gnu/0.3.9",
+      "os": [
+        "linux"
+      ],
+      "cpu": [
+        "x64"
+      ],
+      "engines": {
+        "node": ">= 10"
+      },
+      "integrity_matches": true,
+      "url_matches": true
+    }
+  ],
+  "native_execution": false,
+  "install": false
+}

@@ -1,0 +1,107 @@
+{
+  "base_image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+  "native_invocations": 0,
+  "model_requests": 0,
+  "commands": [
+    {
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "create",
+        "--platform",
+        "linux/arm64",
+        "--network",
+        "bridge",
+        "--init",
+        "--cpus",
+        "2",
+        "--memory",
+        "2g",
+        "--pids-limit",
+        "256",
+        "--security-opt",
+        "no-new-privileges",
+        "--workdir",
+        "/workspace/works",
+        "--entrypoint",
+        "/usr/local/bin/python",
+        "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+        "-c",
+        "import time;time.sleep(600)"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "start",
+        "e7934de678551f2b1bc9c00b0b58c2e3c6bed817824784c80f6aca02ef9fee37"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "/Users/neprel/W/Dev/N/git-harness/probes/TASK-011/provision-footer-tmux-inner.py",
+        "e7934de678551f2b1bc9c00b0b58c2e3c6bed817824784c80f6aca02ef9fee37:/tmp/provision-footer-tmux-inner.py"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "inspect",
+        "e7934de678551f2b1bc9c00b0b58c2e3c6bed817824784c80f6aca02ef9fee37"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "exec",
+        "e7934de678551f2b1bc9c00b0b58c2e3c6bed817824784c80f6aca02ef9fee37",
+        "env",
+        "-i",
+        "HOME=/tmp",
+        "PATH=/usr/local/bin:/usr/bin:/bin",
+        "/usr/local/bin/python",
+        "/tmp/provision-footer-tmux-inner.py"
+      ],
+      "exit": 1
+    },
+    {
+      "argv": [
+        "docker",
+        "cp",
+        "e7934de678551f2b1bc9c00b0b58c2e3c6bed817824784c80f6aca02ef9fee37:/evidence/.",
+        "/Users/neprel/W/Dev/N/git-harness/probes/TASK-011/footer-tmux-provision-first"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "docker",
+        "rm",
+        "--force",
+        "e7934de678551f2b1bc9c00b0b58c2e3c6bed817824784c80f6aca02ef9fee37"
+      ],
+      "exit": 0
+    }
+  ],
+  "base_architecture": "arm64",
+  "inner_sha256": "8545c51c318d7ec09ee8f3d30003d661cfee839e473796dfc046c77980de5dfa",
+  "mounts": [],
+  "provision_network": "bridge",
+  "result": "failed",
+  "error": "AssertionError()",
+  "container_removed": true
+}

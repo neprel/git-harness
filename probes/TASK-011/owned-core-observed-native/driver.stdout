@@ -1,0 +1,2368 @@
+{
+  "source_revision": "dba5eafb92bc84bfd4f5720e273ef29624301fca",
+  "archive_sha256": "98c722f5e002ddb963c4119422bc166900f00d715ce78b710f80a4d1c86b9138",
+  "wheel_sha256": "6317aa8dd9919d2e5711a28b9af8b91050dfa20e811078ec404e021fba9b2272",
+  "audited_root_invocations": 1,
+  "native_views_limit": 4,
+  "main_requests_limit": 6,
+  "auxiliary_title_limit": 6,
+  "HTTP_requests_limit": 12,
+  "controller_budget_seconds": 95,
+  "audit_budget_seconds": 103,
+  "outer_driver_budget_seconds": 120,
+  "objective": "source-only prepared full composition; external exact preflight and coordination required before execution",
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "foundation_sha256": "60a77e203763d8c0f146de6e15a6455f2d2f5c72d1ae30e20bd3691a28b22950",
+  "client": {
+    "version": "0.165.0",
+    "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f",
+    "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "offline_setup": [
+    {
+      "argv": [
+        "uv",
+        "venv",
+        "--offline",
+        "--python",
+        "/workspace/works/.venv/bin/python",
+        "/tmp/task011-installed"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Using CPython 3.12.12 interpreter at: .venv/bin/python\nCreating virtual environment at: /tmp/task011-installed\n"
+    },
+    {
+      "argv": [
+        "uv",
+        "pip",
+        "install",
+        "--offline",
+        "--no-deps",
+        "--python",
+        "/tmp/task011-installed/bin/python",
+        "/tmp/git_harness-0.1.0-py3-none-any.whl"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Using Python 3.12.12 environment at: /tmp/task011-installed\nResolved 1 package in 0.79ms\nPrepared 1 package in 3ms\nInstalled 1 package in 1ms\n + git-harness==0.1.0 (from file:///tmp/git_harness-0.1.0-py3-none-any.whl)\n"
+    }
+  ],
+  "observer_install": {
+    "module": "/tmp/task011-installed/lib/python3.12/site-packages/task011_startup_observer.py",
+    "sha256": "80422086658de9bc5af400b664b02c26e548edc8f7ae8b1962aef793f0686ff6",
+    "pth": "import task011_startup_observer,sysconfig; task011_startup_observer.install('/evidence/startup-exceptions',sysconfig.get_path('purelib')+'/git_harness/harnesses/codex/launch.py')\n"
+  },
+  "public_configuration": {
+    "argv": [
+      "/tmp/task011-installed/bin/python",
+      "-I",
+      "-m",
+      "git_harness",
+      "config",
+      "--harness",
+      "codex",
+      "--config-dir",
+      "/tmp/task011-owned/home"
+    ],
+    "exit": 0,
+    "stdout": "create: /tmp/task011-owned/work/AGENTS.md\ncreate: /tmp/task011-owned/work/.gitignore\nupdate: /tmp/task011-owned/home/.codex/hooks.json; Codex 0.165.0 hooks\n",
+    "stderr": "warning: Hooks use installed git-harness 0.1.0 via /tmp/task011-installed/bin/python; rerun config after an upgrade. Native trust/approval is still required; no trust was granted.\nwarning: Native hooks require the native hooks feature and normal project trust.\nwarning: Hook registration is verified for the pinned Linux ARM explicit embedded TUI only.\nwarning: Direct native sessions require git-harness stop for trigger cleanup.\nwarning: Git Harness run integration is a native verification candidate; runtime support is not yet advertised.\n"
+  },
+  "whole_configuration_preserved_by_Core_config": true,
+  "observer_bootstrap": {
+    "exit": 0,
+    "stdout": "{\"installed_origin\": \"/tmp/task011-installed/lib/python3.12/site-packages/git_harness/__init__.py\", \"observer_origin\": \"/tmp/task011-installed/lib/python3.12/site-packages/task011_startup_observer.py\", \"product_files_exact\": 72, \"automatic_pth_trace\": true, \"synthetic_caught_exit\": 5, \"native_invocations\": 0}\n",
+    "stderr": ""
+  },
+  "bootstrap_health_record_archived_and_removed_from_actual_capture": true,
+  "provider_requests": 0,
+  "provider_rejections": [],
+  "controller": {
+    "views": [
+      {
+        "name": "new-a",
+        "target": "/tmp/task011-owned/work/core-a.json",
+        "expected_sid": null,
+        "core": {
+          "pid": 51,
+          "created_at": 1795945191.0
+        },
+        "helper_liveness_unverified": {
+          "intent": {
+            "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+            "child": {
+              "created_at": 1795945191.78,
+              "pid": 53
+            },
+            "harness": "codex",
+            "parent": {
+              "created_at": 1795945191.0,
+              "pid": 51
+            },
+            "previous": null,
+            "session_id": null,
+            "version": 1
+          },
+          "alive": false
+        }
+      }
+    ],
+    "commands": [],
+    "forced_cleanup": [],
+    "known_native": [
+      {
+        "pid": 55,
+        "created_at": 1795945192.21
+      },
+      {
+        "pid": 77,
+        "created_at": 1795945192.64
+      }
+    ],
+    "native_turn_limit": 6,
+    "result": "failed",
+    "error": "AssertionError('Core exited 5 before registration; see private exception capture')",
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/owned-core-observed-controller.py\", line 487, in <module>\n    a = View(target_a, \"new-a\")\n        ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/owned-core-observed-controller.py\", line 184, in __init__\n    assert self.status is None, (\n           ^^^^^^^^^^^^^^^^^^^\nAssertionError: Core exited 5 before registration; see private exception capture\n",
+    "before_cleanup_export": {
+      "files": [
+        {
+          "root": "core",
+          "path": ".gitignore",
+          "mode": 384,
+          "size": 221,
+          "result": "copied",
+          "copied_size": 221,
+          "sha256": "d0cc630484b0ec0d776eea214f52b637cdc29a5ba757960da42188f46f11c3ad"
+        },
+        {
+          "root": "core",
+          "path": "AGENTS.md",
+          "mode": 384,
+          "size": 375,
+          "result": "copied",
+          "copied_size": 375,
+          "sha256": "be898ce5ad00d1e38a0748dbea160aad09ac15ce8b45bcd5bbd53b21ce514e93"
+        },
+        {
+          "root": "core",
+          "path": ".core-a.json.runtime/.gitignore",
+          "mode": 384,
+          "size": 2,
+          "result": "copied",
+          "copied_size": 2,
+          "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+        },
+        {
+          "root": "core",
+          "path": ".core-a.json.runtime/mutation.lock",
+          "mode": 384,
+          "size": 0,
+          "result": "copied",
+          "copied_size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "root": "core",
+          "path": ".core-a.json.runtime/.launch-lease.json.runtime/.gitignore",
+          "mode": 384,
+          "size": 2,
+          "result": "copied",
+          "copied_size": 2,
+          "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+        },
+        {
+          "root": "core",
+          "path": ".core-a.json.runtime/.launch-lease.json.runtime/mutation.lock",
+          "mode": 384,
+          "size": 0,
+          "result": "copied",
+          "copied_size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "root": "core",
+          "path": "history/.index.json.runtime/.gitignore",
+          "mode": 384,
+          "size": 2,
+          "result": "copied",
+          "copied_size": 2,
+          "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+        },
+        {
+          "root": "core",
+          "path": "history/.index.json.runtime/mutation.lock",
+          "mode": 384,
+          "size": 0,
+          "result": "copied",
+          "copied_size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "root": "native",
+          "path": ".sandbox_migration",
+          "mode": 384,
+          "size": 3,
+          "result": "copied",
+          "copied_size": 3,
+          "sha256": "2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf"
+        },
+        {
+          "root": "native",
+          "path": "config.toml",
+          "mode": 384,
+          "size": 543,
+          "result": "copied",
+          "copied_size": 543,
+          "sha256": "b48d8085c6390f9a2039cc98c6ac610093c60bd38cb141b2a29e69f6d2435326"
+        },
+        {
+          "root": "native",
+          "path": "goals_1.sqlite",
+          "mode": 420,
+          "size": 4096,
+          "result": "copied",
+          "copied_size": 4096,
+          "sha256": "4eeb710c739848e62f0d53d04057e17375b4af741c9b441f2a546f6ed860c79f"
+        },
+        {
+          "root": "native",
+          "path": "goals_1.sqlite-shm",
+          "mode": 420,
+          "size": 32768,
+          "result": "copied",
+          "copied_size": 32768,
+          "sha256": "60020f01bde7340e1d58f3bf8caed0d8b7ee3d0d4a5380958d42d632898dcce0"
+        },
+        {
+          "root": "native",
+          "path": "goals_1.sqlite-wal",
+          "mode": 420,
+          "size": 74192,
+          "result": "copied",
+          "copied_size": 74192,
+          "sha256": "584e200ed93bc53001cbe062fe5a8e1a4d5dcb98ae8b08f08be3f3455af2913e"
+        },
+        {
+          "root": "native",
+          "path": "hooks.json",
+          "mode": 438,
+          "size": 3505,
+          "result": "copied",
+          "copied_size": 3505,
+          "sha256": "5dec8fd9e16821ce2eec6907b991d17395fa1980663a5699c44b10185fa6ce45"
+        },
+        {
+          "root": "native",
+          "path": "installation_id",
+          "mode": 420,
+          "size": 36,
+          "result": "copied",
+          "copied_size": 36,
+          "sha256": "c42452ee722d6c44b58c0a5c5c56219a4a39d492931646f2665712e61de3f36a"
+        },
+        {
+          "root": "native",
+          "path": "logs_2.sqlite",
+          "mode": 420,
+          "size": 49152,
+          "result": "copied",
+          "copied_size": 49152,
+          "sha256": "903e180ea8b32d77b766e123cd6b2938d06df5c7235d45774f7ebdd09257eea2"
+        },
+        {
+          "root": "native",
+          "path": "memories_1.sqlite",
+          "mode": 420,
+          "size": 4096,
+          "result": "copied",
+          "copied_size": 4096,
+          "sha256": "4eeb710c739848e62f0d53d04057e17375b4af741c9b441f2a546f6ed860c79f"
+        },
+        {
+          "root": "native",
+          "path": "memories_1.sqlite-shm",
+          "mode": 420,
+          "size": 32768,
+          "result": "copied",
+          "copied_size": 32768,
+          "sha256": "1b4923d264c7456749996fe720df9a9880389d1aa03a3c3e0a8ccaf665c25346"
+        },
+        {
+          "root": "native",
+          "path": "memories_1.sqlite-wal",
+          "mode": 420,
+          "size": 86552,
+          "result": "copied",
+          "copied_size": 86552,
+          "sha256": "a1e4b61ae88627657ff3939c77fa0d464d6234c7b76e118fb9e46588b57ef02d"
+        },
+        {
+          "root": "native",
+          "path": "queue_1.sqlite",
+          "mode": 420,
+          "size": 4096,
+          "result": "copied",
+          "copied_size": 4096,
+          "sha256": "4eeb710c739848e62f0d53d04057e17375b4af741c9b441f2a546f6ed860c79f"
+        },
+        {
+          "root": "native",
+          "path": "queue_1.sqlite-shm",
+          "mode": 420,
+          "size": 32768,
+          "result": "copied",
+          "copied_size": 32768,
+          "sha256": "e74fc45dbf2fc952a941bc923a8e5fcbaec99c0551ae6903a4fa66364341c1f3"
+        },
+        {
+          "root": "native",
+          "path": "queue_1.sqlite-wal",
+          "mode": 420,
+          "size": 82432,
+          "result": "copied",
+          "copied_size": 82432,
+          "sha256": "3e569fbfdec0086863a2e850498f617279812e1c6739cdc02441a2d8e79e8aac"
+        },
+        {
+          "root": "native",
+          "path": "state_5.sqlite",
+          "mode": 420,
+          "size": 4096,
+          "result": "copied",
+          "copied_size": 4096,
+          "sha256": "4eeb710c739848e62f0d53d04057e17375b4af741c9b441f2a546f6ed860c79f"
+        },
+        {
+          "root": "native",
+          "path": "state_5.sqlite-shm",
+          "mode": 420,
+          "size": 32768,
+          "result": "copied",
+          "copied_size": 32768,
+          "sha256": "d4cc35de8e5ec0ec3205792e558a733b6d43ebbb5a7ed339784cb4ea39f3328d"
+        },
+        {
+          "root": "native",
+          "path": "state_5.sqlite-wal",
+          "mode": 420,
+          "size": 2154792,
+          "result": "copied",
+          "copied_size": 2154792,
+          "sha256": "4aba9fd5c79a2265fdb27d761164e92bfaefdf4fa56cc5f0af1398c602d3a59f"
+        },
+        {
+          "root": "native",
+          "path": "app-server-control/app-server-startup.lock",
+          "mode": 438,
+          "size": 0,
+          "result": "copied",
+          "copied_size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/.codex-system-skills.marker",
+          "mode": 438,
+          "size": 17,
+          "result": "copied",
+          "copied_size": 17,
+          "sha256": "626d55b2d6105b5e8ad04dc5a654a2fb922c4f517d9df3239b68c157f01ec0b9"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/LICENSE.txt",
+          "mode": 438,
+          "size": 10776,
+          "result": "copied",
+          "copied_size": 10776,
+          "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/SKILL.md",
+          "mode": 438,
+          "size": 19201,
+          "result": "copied",
+          "copied_size": 19201,
+          "sha256": "681ddb4ad6d06a2acc78a3535b583f8d0c1ea800ecda3d56370d3310fd2cd4ba"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/agents/openai.yaml",
+          "mode": 438,
+          "size": 275,
+          "result": "copied",
+          "copied_size": 275,
+          "sha256": "9ca574af14580dc7a2a3dc37a1796d17f93cb8850be66501f0799ef8603e9dc0"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/assets/imagegen-small.svg",
+          "mode": 438,
+          "size": 2889,
+          "result": "copied",
+          "copied_size": 2889,
+          "sha256": "cff5f34f57ff60b3ee92eaedd17b15e96dd4b9e776df3e78936c9e00d42be294"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/assets/imagegen.png",
+          "mode": 438,
+          "size": 1711,
+          "result": "copied",
+          "copied_size": 1711,
+          "sha256": "95952f644064eb9e890f98d8db07216347186526e4c41ad66d3420629eb86e20"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/references/cli.md",
+          "mode": 438,
+          "size": 9655,
+          "result": "copied",
+          "copied_size": 9655,
+          "sha256": "ecfc2e09261a0feb3482517a5fa0ff410cb7d1958e3cbd2ac6b61586f5b81405"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/references/codex-network.md",
+          "mode": 438,
+          "size": 1779,
+          "result": "copied",
+          "copied_size": 1779,
+          "sha256": "c88298ca4481f6116a16fa7987434fc977f8b311c1bbc0c3d862ffd0c5981148"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/references/image-api.md",
+          "mode": 438,
+          "size": 6072,
+          "result": "copied",
+          "copied_size": 6072,
+          "sha256": "dc975d7af8a4888967251a0276014b4a71ea30455294944b762256373ce3e569"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/references/prompting.md",
+          "mode": 438,
+          "size": 8282,
+          "result": "copied",
+          "copied_size": 8282,
+          "sha256": "b210b051c775860267080941eba968212bf0ac7fce581d75c5dcc217d8293f8b"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/references/sample-prompts.md",
+          "mode": 438,
+          "size": 17617,
+          "result": "copied",
+          "copied_size": 17617,
+          "sha256": "70474177d151855b175c6133de2aae1d90b7f146b0dab50ec830972c47d72183"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/scripts/image_gen.py",
+          "mode": 438,
+          "size": 34667,
+          "result": "copied",
+          "copied_size": 34667,
+          "sha256": "b4345cf835e5b593b97df6bb2b70bda493b8a97eee4cabbc99b2fa57dba9b448"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/scripts/remove_chroma_key.py",
+          "mode": 438,
+          "size": 13905,
+          "result": "copied",
+          "copied_size": 13905,
+          "sha256": "a5893c4bd04b21abced33731ea89d2ac428e81d92a0368eb18ffbe4fda5253e2"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/LICENSE.txt",
+          "mode": 438,
+          "size": 10776,
+          "result": "copied",
+          "copied_size": 10776,
+          "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/SKILL.md",
+          "mode": 438,
+          "size": 5437,
+          "result": "copied",
+          "copied_size": 5437,
+          "sha256": "aa6829e21df2223167c85d2e49b6337a7345c84c1033f1ec10182c7882b36d45"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/agents/openai.yaml",
+          "mode": 438,
+          "size": 370,
+          "result": "copied",
+          "copied_size": 370,
+          "sha256": "44b9efac6be1bae32d869aa2942fecbe4dcae82682ee03e4120f2f9b7d4658ec"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/assets/openai-small.svg",
+          "mode": 438,
+          "size": 1091,
+          "result": "copied",
+          "copied_size": 1091,
+          "sha256": "45be1f0757eb18889eefb1e7db79668ef46a275dc4e0e78e8df5ebd7f6cdeadc"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/assets/openai.png",
+          "mode": 438,
+          "size": 1429,
+          "result": "copied",
+          "copied_size": 1429,
+          "sha256": "156cc84d7332bfe95b310350bd470b690d22aa33d65340cc6c2e06022946194c"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/references/codex-self-knowledge.md",
+          "mode": 438,
+          "size": 7417,
+          "result": "copied",
+          "copied_size": 7417,
+          "sha256": "8c8fb00e6e5cb1977924f5164684a6095427fa828bbc765225f17d9aeb79a912"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/references/latest-model.md",
+          "mode": 438,
+          "size": 1339,
+          "result": "copied",
+          "copied_size": 1339,
+          "sha256": "7e5b9437c6ad98a73da46ba3f7f5c86f88aea2a15242318f32c487eb28a90852"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/references/mcp-diagnostics.md",
+          "mode": 438,
+          "size": 2318,
+          "result": "copied",
+          "copied_size": 2318,
+          "sha256": "49bbd2f73df7bbd7f86c80425dea4da2d301c22046080399a36bfc0ca49509e9"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/references/model-migration.md",
+          "mode": 438,
+          "size": 5631,
+          "result": "copied",
+          "copied_size": 5631,
+          "sha256": "138c05dd06047b069a7aab09e657b6a6a0d25b6959cbe2473baae95f47e72883"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/references/model-selection.md",
+          "mode": 438,
+          "size": 1344,
+          "result": "copied",
+          "copied_size": 1344,
+          "sha256": "ba2d164abbca30435a460a0bc3a7d82398dce2bdf092705c98ba55b3f3af38a8"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/references/official-docs.md",
+          "mode": 438,
+          "size": 3337,
+          "result": "copied",
+          "copied_size": 3337,
+          "sha256": "7962f2dce55089b93bde4115bb89fd42f20993c1597a2b13edd4956f463875b9"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/references/prompting-guide.md",
+          "mode": 438,
+          "size": 10128,
+          "result": "copied",
+          "copied_size": 10128,
+          "sha256": "5c791edd5bfc9363cb4251ac3ccd3b1dbac3bb2a6654f78606a9d2357c97c172"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/references/upgrade-guide.md",
+          "mode": 438,
+          "size": 1503,
+          "result": "copied",
+          "copied_size": 1503,
+          "sha256": "63352ece4bd1ee82b225bb4cb4fa2ea4f0dbf57a308845fa30f2c8d7f1d291d1"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/references/upgrading-to-gpt-6-astra.md",
+          "mode": 438,
+          "size": 19676,
+          "result": "copied",
+          "copied_size": 19676,
+          "sha256": "cacacdfe0b516f7420af51df10dfa0829bf67c4a670544d58992f6ce4ac22583"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/scripts/fetch-codex-manual.mjs",
+          "mode": 438,
+          "size": 15668,
+          "result": "copied",
+          "copied_size": 15668,
+          "sha256": "1ea0ca869e3fdf06e83a9972fc4c602b0505a96b22e4b0d9629656f5b545e5ff"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/scripts/resolve-latest-model-info",
+          "mode": 438,
+          "size": 1038,
+          "result": "copied",
+          "copied_size": 1038,
+          "sha256": "7354dbb030ca0736dd633a7ca1b930cf640abd40370725dea3a458cb51d49523"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/scripts/resolve-latest-model-info.cjs",
+          "mode": 438,
+          "size": 3916,
+          "result": "copied",
+          "copied_size": 3916,
+          "sha256": "589b89515ab63fff87efde0b9c76eb72e674582aebc3afbc29ceae09abddafe3"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/review-agent/SKILL.md",
+          "mode": 438,
+          "size": 2661,
+          "result": "copied",
+          "copied_size": 2661,
+          "sha256": "07079efd0dc76f05fade424e5dfb048dce1de2df7626e1a4f56292a4f3f92228"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/review-agent/agents/openai.yaml",
+          "mode": 438,
+          "size": 252,
+          "result": "copied",
+          "copied_size": 252,
+          "sha256": "4d867a46d15e36ac880176484aae160f59855340c6059b2ea6ab9fbc9af084de"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-creator/SKILL.md",
+          "mode": 438,
+          "size": 15311,
+          "result": "copied",
+          "copied_size": 15311,
+          "sha256": "6656e54755638e8efcf275a472b9672eaa8a9a1b9e59dc210e275b03b59e1e66"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-creator/license.txt",
+          "mode": 438,
+          "size": 11358,
+          "result": "copied",
+          "copied_size": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-creator/agents/openai.yaml",
+          "mode": 438,
+          "size": 183,
+          "result": "copied",
+          "copied_size": 183,
+          "sha256": "d07d21b93fcf3d4dc8d9a3399c05fc226a49a333a96d3e1c68b451b8dd9eade6"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-creator/assets/skill-creator-small.svg",
+          "mode": 438,
+          "size": 1319,
+          "result": "copied",
+          "copied_size": 1319,
+          "sha256": "6591bf8ea9bb9435890dbdea299e0d2bd05f3aa893a335d26e4c535e93c8e7fb"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-creator/assets/skill-creator.png",
+          "mode": 438,
+          "size": 1563,
+          "result": "copied",
+          "copied_size": 1563,
+          "sha256": "a4024b0306ddb05847e1012879d37aaf1e658205199da596f5145ed7a88d9162"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-creator/references/openai_yaml.md",
+          "mode": 438,
+          "size": 2356,
+          "result": "copied",
+          "copied_size": 2356,
+          "sha256": "ffac39318e408108141d40f820968e59f70434a891694f9bf1d25be8237b150c"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-creator/scripts/generate_openai_yaml.py",
+          "mode": 438,
+          "size": 6669,
+          "result": "copied",
+          "copied_size": 6669,
+          "sha256": "816df12072d74faf924d802a6599a139997e1441e90bfe4869ec304f2e5e2851"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-creator/scripts/init_skill.py",
+          "mode": 438,
+          "size": 10314,
+          "result": "copied",
+          "copied_size": 10314,
+          "sha256": "bf0656a5f9d8d8cdecf0245eaf27e1df8e0e9b6d40ccdda814eb8e3d5f6992c8"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-creator/scripts/quick_validate.py",
+          "mode": 438,
+          "size": 4249,
+          "result": "copied",
+          "copied_size": 4249,
+          "sha256": "ee6dba90f44d37171c5a6edb8095979c54919ff6822c1a907afca2e78c48738c"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-installer/LICENSE.txt",
+          "mode": 438,
+          "size": 11358,
+          "result": "copied",
+          "copied_size": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-installer/SKILL.md",
+          "mode": 438,
+          "size": 3367,
+          "result": "copied",
+          "copied_size": 3367,
+          "sha256": "d68b77e5bbb34dedab89d134da52855f140fc4b4299b80104f534e3b9e98f8ee"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-installer/agents/openai.yaml",
+          "mode": 438,
+          "size": 221,
+          "result": "copied",
+          "copied_size": 221,
+          "sha256": "5ce223d8b1070b82c42298538f1b8d376f788eb9e7a42a987e8c094070d73f0e"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-installer/assets/skill-installer-small.svg",
+          "mode": 438,
+          "size": 923,
+          "result": "copied",
+          "copied_size": 923,
+          "sha256": "3928703ff00dc1a681e7a22401843b7edcbd4b2051651ce4c43b75f7e140504e"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-installer/assets/skill-installer.png",
+          "mode": 438,
+          "size": 1086,
+          "result": "copied",
+          "copied_size": 1086,
+          "sha256": "d0a230b1a79b71b858b7c215a0fbb0768d6459c14ea4ef80c61592629bf0e605"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-installer/scripts/github_utils.py",
+          "mode": 438,
+          "size": 659,
+          "result": "copied",
+          "copied_size": 659,
+          "sha256": "61c1bbe2ae217433b4b6f9f09f21aca4df52c12598068343ade719f706e4859b"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-installer/scripts/install-skill-from-github.py",
+          "mode": 438,
+          "size": 11917,
+          "result": "copied",
+          "copied_size": 11917,
+          "sha256": "38f311b75664bb063808f982c600271ebc4b560830f491705190f88a94e3e781"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-installer/scripts/list-skills.py",
+          "mode": 438,
+          "size": 2948,
+          "result": "copied",
+          "copied_size": 2948,
+          "sha256": "9d6dfb2abf3afeee7f027a89fb1626b918a973da18f4eb6c25681286301beb41"
+        },
+        {
+          "root": "native",
+          "path": "thread-writer-locks/.coordination.lock",
+          "mode": 438,
+          "size": 0,
+          "result": "copied",
+          "copied_size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "root": "native",
+          "path": "tmp/arg0-linux/codex-arg083tH8R/.lock",
+          "mode": 438,
+          "size": 0,
+          "result": "copied",
+          "copied_size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "root": "native",
+          "path": "tmp/arg0-linux/codex-arg083tH8R/apply_patch",
+          "mode": 511,
+          "size": 100,
+          "result": "link_not_followed",
+          "target": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex"
+        },
+        {
+          "root": "native",
+          "path": "tmp/arg0-linux/codex-arg083tH8R/applypatch",
+          "mode": 511,
+          "size": 100,
+          "result": "link_not_followed",
+          "target": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex"
+        },
+        {
+          "root": "native",
+          "path": "tmp/arg0-linux/codex-arg083tH8R/codex-linux-sandbox",
+          "mode": 511,
+          "size": 100,
+          "result": "link_not_followed",
+          "target": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex"
+        }
+      ],
+      "copied_bytes": 2907243,
+      "complete_regular_files": true,
+      "atomic_snapshot": false
+    },
+    "remaining_known_native": [],
+    "after_cleanup_export": {
+      "files": [
+        {
+          "root": "core",
+          "path": ".gitignore",
+          "mode": 384,
+          "size": 221,
+          "result": "copied",
+          "copied_size": 221,
+          "sha256": "d0cc630484b0ec0d776eea214f52b637cdc29a5ba757960da42188f46f11c3ad"
+        },
+        {
+          "root": "core",
+          "path": "AGENTS.md",
+          "mode": 384,
+          "size": 375,
+          "result": "copied",
+          "copied_size": 375,
+          "sha256": "be898ce5ad00d1e38a0748dbea160aad09ac15ce8b45bcd5bbd53b21ce514e93"
+        },
+        {
+          "root": "core",
+          "path": ".core-a.json.runtime/.gitignore",
+          "mode": 384,
+          "size": 2,
+          "result": "copied",
+          "copied_size": 2,
+          "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+        },
+        {
+          "root": "core",
+          "path": ".core-a.json.runtime/mutation.lock",
+          "mode": 384,
+          "size": 0,
+          "result": "copied",
+          "copied_size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "root": "core",
+          "path": ".core-a.json.runtime/.launch-lease.json.runtime/.gitignore",
+          "mode": 384,
+          "size": 2,
+          "result": "copied",
+          "copied_size": 2,
+          "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+        },
+        {
+          "root": "core",
+          "path": ".core-a.json.runtime/.launch-lease.json.runtime/mutation.lock",
+          "mode": 384,
+          "size": 0,
+          "result": "copied",
+          "copied_size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "root": "core",
+          "path": "history/.index.json.runtime/.gitignore",
+          "mode": 384,
+          "size": 2,
+          "result": "copied",
+          "copied_size": 2,
+          "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+        },
+        {
+          "root": "core",
+          "path": "history/.index.json.runtime/mutation.lock",
+          "mode": 384,
+          "size": 0,
+          "result": "copied",
+          "copied_size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "root": "native",
+          "path": ".sandbox_migration",
+          "mode": 384,
+          "size": 3,
+          "result": "copied",
+          "copied_size": 3,
+          "sha256": "2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf"
+        },
+        {
+          "root": "native",
+          "path": "config.toml",
+          "mode": 384,
+          "size": 543,
+          "result": "copied",
+          "copied_size": 543,
+          "sha256": "b48d8085c6390f9a2039cc98c6ac610093c60bd38cb141b2a29e69f6d2435326"
+        },
+        {
+          "root": "native",
+          "path": "goals_1.sqlite",
+          "mode": 420,
+          "size": 4096,
+          "result": "copied",
+          "copied_size": 4096,
+          "sha256": "4eeb710c739848e62f0d53d04057e17375b4af741c9b441f2a546f6ed860c79f"
+        },
+        {
+          "root": "native",
+          "path": "goals_1.sqlite-shm",
+          "mode": 420,
+          "size": 32768,
+          "result": "copied",
+          "copied_size": 32768,
+          "sha256": "60020f01bde7340e1d58f3bf8caed0d8b7ee3d0d4a5380958d42d632898dcce0"
+        },
+        {
+          "root": "native",
+          "path": "goals_1.sqlite-wal",
+          "mode": 420,
+          "size": 74192,
+          "result": "copied",
+          "copied_size": 74192,
+          "sha256": "584e200ed93bc53001cbe062fe5a8e1a4d5dcb98ae8b08f08be3f3455af2913e"
+        },
+        {
+          "root": "native",
+          "path": "hooks.json",
+          "mode": 438,
+          "size": 3505,
+          "result": "copied",
+          "copied_size": 3505,
+          "sha256": "5dec8fd9e16821ce2eec6907b991d17395fa1980663a5699c44b10185fa6ce45"
+        },
+        {
+          "root": "native",
+          "path": "installation_id",
+          "mode": 420,
+          "size": 36,
+          "result": "copied",
+          "copied_size": 36,
+          "sha256": "c42452ee722d6c44b58c0a5c5c56219a4a39d492931646f2665712e61de3f36a"
+        },
+        {
+          "root": "native",
+          "path": "logs_2.sqlite",
+          "mode": 420,
+          "size": 49152,
+          "result": "copied",
+          "copied_size": 49152,
+          "sha256": "903e180ea8b32d77b766e123cd6b2938d06df5c7235d45774f7ebdd09257eea2"
+        },
+        {
+          "root": "native",
+          "path": "memories_1.sqlite",
+          "mode": 420,
+          "size": 4096,
+          "result": "copied",
+          "copied_size": 4096,
+          "sha256": "4eeb710c739848e62f0d53d04057e17375b4af741c9b441f2a546f6ed860c79f"
+        },
+        {
+          "root": "native",
+          "path": "memories_1.sqlite-shm",
+          "mode": 420,
+          "size": 32768,
+          "result": "copied",
+          "copied_size": 32768,
+          "sha256": "1b4923d264c7456749996fe720df9a9880389d1aa03a3c3e0a8ccaf665c25346"
+        },
+        {
+          "root": "native",
+          "path": "memories_1.sqlite-wal",
+          "mode": 420,
+          "size": 86552,
+          "result": "copied",
+          "copied_size": 86552,
+          "sha256": "a1e4b61ae88627657ff3939c77fa0d464d6234c7b76e118fb9e46588b57ef02d"
+        },
+        {
+          "root": "native",
+          "path": "queue_1.sqlite",
+          "mode": 420,
+          "size": 4096,
+          "result": "copied",
+          "copied_size": 4096,
+          "sha256": "4eeb710c739848e62f0d53d04057e17375b4af741c9b441f2a546f6ed860c79f"
+        },
+        {
+          "root": "native",
+          "path": "queue_1.sqlite-shm",
+          "mode": 420,
+          "size": 32768,
+          "result": "copied",
+          "copied_size": 32768,
+          "sha256": "e74fc45dbf2fc952a941bc923a8e5fcbaec99c0551ae6903a4fa66364341c1f3"
+        },
+        {
+          "root": "native",
+          "path": "queue_1.sqlite-wal",
+          "mode": 420,
+          "size": 82432,
+          "result": "copied",
+          "copied_size": 82432,
+          "sha256": "3e569fbfdec0086863a2e850498f617279812e1c6739cdc02441a2d8e79e8aac"
+        },
+        {
+          "root": "native",
+          "path": "state_5.sqlite",
+          "mode": 420,
+          "size": 4096,
+          "result": "copied",
+          "copied_size": 4096,
+          "sha256": "4eeb710c739848e62f0d53d04057e17375b4af741c9b441f2a546f6ed860c79f"
+        },
+        {
+          "root": "native",
+          "path": "state_5.sqlite-shm",
+          "mode": 420,
+          "size": 32768,
+          "result": "copied",
+          "copied_size": 32768,
+          "sha256": "d4cc35de8e5ec0ec3205792e558a733b6d43ebbb5a7ed339784cb4ea39f3328d"
+        },
+        {
+          "root": "native",
+          "path": "state_5.sqlite-wal",
+          "mode": 420,
+          "size": 2154792,
+          "result": "copied",
+          "copied_size": 2154792,
+          "sha256": "4aba9fd5c79a2265fdb27d761164e92bfaefdf4fa56cc5f0af1398c602d3a59f"
+        },
+        {
+          "root": "native",
+          "path": "app-server-control/app-server-startup.lock",
+          "mode": 438,
+          "size": 0,
+          "result": "copied",
+          "copied_size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/.codex-system-skills.marker",
+          "mode": 438,
+          "size": 17,
+          "result": "copied",
+          "copied_size": 17,
+          "sha256": "626d55b2d6105b5e8ad04dc5a654a2fb922c4f517d9df3239b68c157f01ec0b9"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/LICENSE.txt",
+          "mode": 438,
+          "size": 10776,
+          "result": "copied",
+          "copied_size": 10776,
+          "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/SKILL.md",
+          "mode": 438,
+          "size": 19201,
+          "result": "copied",
+          "copied_size": 19201,
+          "sha256": "681ddb4ad6d06a2acc78a3535b583f8d0c1ea800ecda3d56370d3310fd2cd4ba"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/agents/openai.yaml",
+          "mode": 438,
+          "size": 275,
+          "result": "copied",
+          "copied_size": 275,
+          "sha256": "9ca574af14580dc7a2a3dc37a1796d17f93cb8850be66501f0799ef8603e9dc0"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/assets/imagegen-small.svg",
+          "mode": 438,
+          "size": 2889,
+          "result": "copied",
+          "copied_size": 2889,
+          "sha256": "cff5f34f57ff60b3ee92eaedd17b15e96dd4b9e776df3e78936c9e00d42be294"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/assets/imagegen.png",
+          "mode": 438,
+          "size": 1711,
+          "result": "copied",
+          "copied_size": 1711,
+          "sha256": "95952f644064eb9e890f98d8db07216347186526e4c41ad66d3420629eb86e20"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/references/cli.md",
+          "mode": 438,
+          "size": 9655,
+          "result": "copied",
+          "copied_size": 9655,
+          "sha256": "ecfc2e09261a0feb3482517a5fa0ff410cb7d1958e3cbd2ac6b61586f5b81405"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/references/codex-network.md",
+          "mode": 438,
+          "size": 1779,
+          "result": "copied",
+          "copied_size": 1779,
+          "sha256": "c88298ca4481f6116a16fa7987434fc977f8b311c1bbc0c3d862ffd0c5981148"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/references/image-api.md",
+          "mode": 438,
+          "size": 6072,
+          "result": "copied",
+          "copied_size": 6072,
+          "sha256": "dc975d7af8a4888967251a0276014b4a71ea30455294944b762256373ce3e569"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/references/prompting.md",
+          "mode": 438,
+          "size": 8282,
+          "result": "copied",
+          "copied_size": 8282,
+          "sha256": "b210b051c775860267080941eba968212bf0ac7fce581d75c5dcc217d8293f8b"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/references/sample-prompts.md",
+          "mode": 438,
+          "size": 17617,
+          "result": "copied",
+          "copied_size": 17617,
+          "sha256": "70474177d151855b175c6133de2aae1d90b7f146b0dab50ec830972c47d72183"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/scripts/image_gen.py",
+          "mode": 438,
+          "size": 34667,
+          "result": "copied",
+          "copied_size": 34667,
+          "sha256": "b4345cf835e5b593b97df6bb2b70bda493b8a97eee4cabbc99b2fa57dba9b448"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/imagegen/scripts/remove_chroma_key.py",
+          "mode": 438,
+          "size": 13905,
+          "result": "copied",
+          "copied_size": 13905,
+          "sha256": "a5893c4bd04b21abced33731ea89d2ac428e81d92a0368eb18ffbe4fda5253e2"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/LICENSE.txt",
+          "mode": 438,
+          "size": 10776,
+          "result": "copied",
+          "copied_size": 10776,
+          "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/SKILL.md",
+          "mode": 438,
+          "size": 5437,
+          "result": "copied",
+          "copied_size": 5437,
+          "sha256": "aa6829e21df2223167c85d2e49b6337a7345c84c1033f1ec10182c7882b36d45"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/agents/openai.yaml",
+          "mode": 438,
+          "size": 370,
+          "result": "copied",
+          "copied_size": 370,
+          "sha256": "44b9efac6be1bae32d869aa2942fecbe4dcae82682ee03e4120f2f9b7d4658ec"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/assets/openai-small.svg",
+          "mode": 438,
+          "size": 1091,
+          "result": "copied",
+          "copied_size": 1091,
+          "sha256": "45be1f0757eb18889eefb1e7db79668ef46a275dc4e0e78e8df5ebd7f6cdeadc"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/assets/openai.png",
+          "mode": 438,
+          "size": 1429,
+          "result": "copied",
+          "copied_size": 1429,
+          "sha256": "156cc84d7332bfe95b310350bd470b690d22aa33d65340cc6c2e06022946194c"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/references/codex-self-knowledge.md",
+          "mode": 438,
+          "size": 7417,
+          "result": "copied",
+          "copied_size": 7417,
+          "sha256": "8c8fb00e6e5cb1977924f5164684a6095427fa828bbc765225f17d9aeb79a912"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/references/latest-model.md",
+          "mode": 438,
+          "size": 1339,
+          "result": "copied",
+          "copied_size": 1339,
+          "sha256": "7e5b9437c6ad98a73da46ba3f7f5c86f88aea2a15242318f32c487eb28a90852"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/references/mcp-diagnostics.md",
+          "mode": 438,
+          "size": 2318,
+          "result": "copied",
+          "copied_size": 2318,
+          "sha256": "49bbd2f73df7bbd7f86c80425dea4da2d301c22046080399a36bfc0ca49509e9"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/references/model-migration.md",
+          "mode": 438,
+          "size": 5631,
+          "result": "copied",
+          "copied_size": 5631,
+          "sha256": "138c05dd06047b069a7aab09e657b6a6a0d25b6959cbe2473baae95f47e72883"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/references/model-selection.md",
+          "mode": 438,
+          "size": 1344,
+          "result": "copied",
+          "copied_size": 1344,
+          "sha256": "ba2d164abbca30435a460a0bc3a7d82398dce2bdf092705c98ba55b3f3af38a8"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/references/official-docs.md",
+          "mode": 438,
+          "size": 3337,
+          "result": "copied",
+          "copied_size": 3337,
+          "sha256": "7962f2dce55089b93bde4115bb89fd42f20993c1597a2b13edd4956f463875b9"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/references/prompting-guide.md",
+          "mode": 438,
+          "size": 10128,
+          "result": "copied",
+          "copied_size": 10128,
+          "sha256": "5c791edd5bfc9363cb4251ac3ccd3b1dbac3bb2a6654f78606a9d2357c97c172"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/references/upgrade-guide.md",
+          "mode": 438,
+          "size": 1503,
+          "result": "copied",
+          "copied_size": 1503,
+          "sha256": "63352ece4bd1ee82b225bb4cb4fa2ea4f0dbf57a308845fa30f2c8d7f1d291d1"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/references/upgrading-to-gpt-6-astra.md",
+          "mode": 438,
+          "size": 19676,
+          "result": "copied",
+          "copied_size": 19676,
+          "sha256": "cacacdfe0b516f7420af51df10dfa0829bf67c4a670544d58992f6ce4ac22583"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/scripts/fetch-codex-manual.mjs",
+          "mode": 438,
+          "size": 15668,
+          "result": "copied",
+          "copied_size": 15668,
+          "sha256": "1ea0ca869e3fdf06e83a9972fc4c602b0505a96b22e4b0d9629656f5b545e5ff"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/scripts/resolve-latest-model-info",
+          "mode": 438,
+          "size": 1038,
+          "result": "copied",
+          "copied_size": 1038,
+          "sha256": "7354dbb030ca0736dd633a7ca1b930cf640abd40370725dea3a458cb51d49523"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/openai-docs/scripts/resolve-latest-model-info.cjs",
+          "mode": 438,
+          "size": 3916,
+          "result": "copied",
+          "copied_size": 3916,
+          "sha256": "589b89515ab63fff87efde0b9c76eb72e674582aebc3afbc29ceae09abddafe3"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/review-agent/SKILL.md",
+          "mode": 438,
+          "size": 2661,
+          "result": "copied",
+          "copied_size": 2661,
+          "sha256": "07079efd0dc76f05fade424e5dfb048dce1de2df7626e1a4f56292a4f3f92228"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/review-agent/agents/openai.yaml",
+          "mode": 438,
+          "size": 252,
+          "result": "copied",
+          "copied_size": 252,
+          "sha256": "4d867a46d15e36ac880176484aae160f59855340c6059b2ea6ab9fbc9af084de"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-creator/SKILL.md",
+          "mode": 438,
+          "size": 15311,
+          "result": "copied",
+          "copied_size": 15311,
+          "sha256": "6656e54755638e8efcf275a472b9672eaa8a9a1b9e59dc210e275b03b59e1e66"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-creator/license.txt",
+          "mode": 438,
+          "size": 11358,
+          "result": "copied",
+          "copied_size": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-creator/agents/openai.yaml",
+          "mode": 438,
+          "size": 183,
+          "result": "copied",
+          "copied_size": 183,
+          "sha256": "d07d21b93fcf3d4dc8d9a3399c05fc226a49a333a96d3e1c68b451b8dd9eade6"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-creator/assets/skill-creator-small.svg",
+          "mode": 438,
+          "size": 1319,
+          "result": "copied",
+          "copied_size": 1319,
+          "sha256": "6591bf8ea9bb9435890dbdea299e0d2bd05f3aa893a335d26e4c535e93c8e7fb"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-creator/assets/skill-creator.png",
+          "mode": 438,
+          "size": 1563,
+          "result": "copied",
+          "copied_size": 1563,
+          "sha256": "a4024b0306ddb05847e1012879d37aaf1e658205199da596f5145ed7a88d9162"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-creator/references/openai_yaml.md",
+          "mode": 438,
+          "size": 2356,
+          "result": "copied",
+          "copied_size": 2356,
+          "sha256": "ffac39318e408108141d40f820968e59f70434a891694f9bf1d25be8237b150c"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-creator/scripts/generate_openai_yaml.py",
+          "mode": 438,
+          "size": 6669,
+          "result": "copied",
+          "copied_size": 6669,
+          "sha256": "816df12072d74faf924d802a6599a139997e1441e90bfe4869ec304f2e5e2851"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-creator/scripts/init_skill.py",
+          "mode": 438,
+          "size": 10314,
+          "result": "copied",
+          "copied_size": 10314,
+          "sha256": "bf0656a5f9d8d8cdecf0245eaf27e1df8e0e9b6d40ccdda814eb8e3d5f6992c8"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-creator/scripts/quick_validate.py",
+          "mode": 438,
+          "size": 4249,
+          "result": "copied",
+          "copied_size": 4249,
+          "sha256": "ee6dba90f44d37171c5a6edb8095979c54919ff6822c1a907afca2e78c48738c"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-installer/LICENSE.txt",
+          "mode": 438,
+          "size": 11358,
+          "result": "copied",
+          "copied_size": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-installer/SKILL.md",
+          "mode": 438,
+          "size": 3367,
+          "result": "copied",
+          "copied_size": 3367,
+          "sha256": "d68b77e5bbb34dedab89d134da52855f140fc4b4299b80104f534e3b9e98f8ee"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-installer/agents/openai.yaml",
+          "mode": 438,
+          "size": 221,
+          "result": "copied",
+          "copied_size": 221,
+          "sha256": "5ce223d8b1070b82c42298538f1b8d376f788eb9e7a42a987e8c094070d73f0e"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-installer/assets/skill-installer-small.svg",
+          "mode": 438,
+          "size": 923,
+          "result": "copied",
+          "copied_size": 923,
+          "sha256": "3928703ff00dc1a681e7a22401843b7edcbd4b2051651ce4c43b75f7e140504e"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-installer/assets/skill-installer.png",
+          "mode": 438,
+          "size": 1086,
+          "result": "copied",
+          "copied_size": 1086,
+          "sha256": "d0a230b1a79b71b858b7c215a0fbb0768d6459c14ea4ef80c61592629bf0e605"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-installer/scripts/github_utils.py",
+          "mode": 438,
+          "size": 659,
+          "result": "copied",
+          "copied_size": 659,
+          "sha256": "61c1bbe2ae217433b4b6f9f09f21aca4df52c12598068343ade719f706e4859b"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-installer/scripts/install-skill-from-github.py",
+          "mode": 438,
+          "size": 11917,
+          "result": "copied",
+          "copied_size": 11917,
+          "sha256": "38f311b75664bb063808f982c600271ebc4b560830f491705190f88a94e3e781"
+        },
+        {
+          "root": "native",
+          "path": "skills/.system/skill-installer/scripts/list-skills.py",
+          "mode": 438,
+          "size": 2948,
+          "result": "copied",
+          "copied_size": 2948,
+          "sha256": "9d6dfb2abf3afeee7f027a89fb1626b918a973da18f4eb6c25681286301beb41"
+        },
+        {
+          "root": "native",
+          "path": "thread-writer-locks/.coordination.lock",
+          "mode": 438,
+          "size": 0,
+          "result": "copied",
+          "copied_size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "root": "native",
+          "path": "tmp/arg0-linux/codex-arg083tH8R/.lock",
+          "mode": 438,
+          "size": 0,
+          "result": "copied",
+          "copied_size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "root": "native",
+          "path": "tmp/arg0-linux/codex-arg083tH8R/apply_patch",
+          "mode": 511,
+          "size": 100,
+          "result": "link_not_followed",
+          "target": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex"
+        },
+        {
+          "root": "native",
+          "path": "tmp/arg0-linux/codex-arg083tH8R/applypatch",
+          "mode": 511,
+          "size": 100,
+          "result": "link_not_followed",
+          "target": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex"
+        },
+        {
+          "root": "native",
+          "path": "tmp/arg0-linux/codex-arg083tH8R/codex-linux-sandbox",
+          "mode": 511,
+          "size": 100,
+          "result": "link_not_followed",
+          "target": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex"
+        }
+      ],
+      "copied_bytes": 2907243,
+      "complete_regular_files": true,
+      "atomic_snapshot": false
+    },
+    "private_exceptions": [
+      {
+        "pid": 53,
+        "ppid": 51,
+        "monotonic_ns": 324918215100353,
+        "exception_type": "APIError",
+        "message": "Codex owned endpoint has no available direct root",
+        "stages": [
+          {
+            "file": "/tmp/task011-installed/lib/python3.12/site-packages/git_harness/harnesses/codex/launch.py",
+            "function": "main",
+            "line": 329
+          },
+          {
+            "file": "/tmp/task011-installed/lib/python3.12/site-packages/git_harness/harnesses/codex/launch.py",
+            "function": "run",
+            "line": 237
+          },
+          {
+            "file": "/tmp/task011-installed/lib/python3.12/site-packages/git_harness/harnesses/codex/launch.py",
+            "function": "_bootstrap",
+            "line": 119
+          },
+          {
+            "file": "/tmp/task011-installed/lib/python3.12/site-packages/git_harness/harnesses/codex/owned.py",
+            "function": "root",
+            "line": 159,
+            "root_fields": {
+              "session_id": "01a226ac-df43-7d30-9c8e-abe195fea3e0",
+              "cwd": "/tmp/task011-owned/work",
+              "path": "/tmp/task011-owned/home/.codex/sessions/2026/11/29/rollout-2026-11-29T09-39-53-01a226ac-df43-7d30-9c8e-abe195fea3e0.jsonl",
+              "status": "notLoaded",
+              "active_flags": [],
+              "direct_input": true,
+              "loaded": true,
+              "parent_id": null,
+              "ephemeral": false
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "result": "failed",
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/native-probe.py\", line 138, in <module>\n    assert result.returncode==0 and report['controller']['result']=='passed'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "recognized_requests": {
+    "main": [],
+    "title": [],
+    "unknown": []
+  },
+  "provider_final_export": [],
+  "final_state_export": {
+    "files": [
+      {
+        "root": "core",
+        "path": ".gitignore",
+        "mode": 384,
+        "size": 221,
+        "result": "copied",
+        "copied_size": 221,
+        "sha256": "d0cc630484b0ec0d776eea214f52b637cdc29a5ba757960da42188f46f11c3ad"
+      },
+      {
+        "root": "core",
+        "path": "AGENTS.md",
+        "mode": 384,
+        "size": 375,
+        "result": "copied",
+        "copied_size": 375,
+        "sha256": "be898ce5ad00d1e38a0748dbea160aad09ac15ce8b45bcd5bbd53b21ce514e93"
+      },
+      {
+        "root": "core",
+        "path": ".core-a.json.runtime/.gitignore",
+        "mode": 384,
+        "size": 2,
+        "result": "copied",
+        "copied_size": 2,
+        "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+      },
+      {
+        "root": "core",
+        "path": ".core-a.json.runtime/mutation.lock",
+        "mode": 384,
+        "size": 0,
+        "result": "copied",
+        "copied_size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "root": "core",
+        "path": ".core-a.json.runtime/.launch-lease.json.runtime/.gitignore",
+        "mode": 384,
+        "size": 2,
+        "result": "copied",
+        "copied_size": 2,
+        "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+      },
+      {
+        "root": "core",
+        "path": ".core-a.json.runtime/.launch-lease.json.runtime/mutation.lock",
+        "mode": 384,
+        "size": 0,
+        "result": "copied",
+        "copied_size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "root": "core",
+        "path": "history/.index.json.runtime/.gitignore",
+        "mode": 384,
+        "size": 2,
+        "result": "copied",
+        "copied_size": 2,
+        "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+      },
+      {
+        "root": "core",
+        "path": "history/.index.json.runtime/mutation.lock",
+        "mode": 384,
+        "size": 0,
+        "result": "copied",
+        "copied_size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "root": "native",
+        "path": ".sandbox_migration",
+        "mode": 384,
+        "size": 3,
+        "result": "copied",
+        "copied_size": 3,
+        "sha256": "2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf"
+      },
+      {
+        "root": "native",
+        "path": "config.toml",
+        "mode": 384,
+        "size": 543,
+        "result": "copied",
+        "copied_size": 543,
+        "sha256": "b48d8085c6390f9a2039cc98c6ac610093c60bd38cb141b2a29e69f6d2435326"
+      },
+      {
+        "root": "native",
+        "path": "goals_1.sqlite",
+        "mode": 420,
+        "size": 4096,
+        "result": "copied",
+        "copied_size": 4096,
+        "sha256": "4eeb710c739848e62f0d53d04057e17375b4af741c9b441f2a546f6ed860c79f"
+      },
+      {
+        "root": "native",
+        "path": "goals_1.sqlite-shm",
+        "mode": 420,
+        "size": 32768,
+        "result": "copied",
+        "copied_size": 32768,
+        "sha256": "60020f01bde7340e1d58f3bf8caed0d8b7ee3d0d4a5380958d42d632898dcce0"
+      },
+      {
+        "root": "native",
+        "path": "goals_1.sqlite-wal",
+        "mode": 420,
+        "size": 74192,
+        "result": "copied",
+        "copied_size": 74192,
+        "sha256": "584e200ed93bc53001cbe062fe5a8e1a4d5dcb98ae8b08f08be3f3455af2913e"
+      },
+      {
+        "root": "native",
+        "path": "hooks.json",
+        "mode": 438,
+        "size": 3505,
+        "result": "copied",
+        "copied_size": 3505,
+        "sha256": "5dec8fd9e16821ce2eec6907b991d17395fa1980663a5699c44b10185fa6ce45"
+      },
+      {
+        "root": "native",
+        "path": "installation_id",
+        "mode": 420,
+        "size": 36,
+        "result": "copied",
+        "copied_size": 36,
+        "sha256": "c42452ee722d6c44b58c0a5c5c56219a4a39d492931646f2665712e61de3f36a"
+      },
+      {
+        "root": "native",
+        "path": "logs_2.sqlite",
+        "mode": 420,
+        "size": 49152,
+        "result": "copied",
+        "copied_size": 49152,
+        "sha256": "903e180ea8b32d77b766e123cd6b2938d06df5c7235d45774f7ebdd09257eea2"
+      },
+      {
+        "root": "native",
+        "path": "memories_1.sqlite",
+        "mode": 420,
+        "size": 4096,
+        "result": "copied",
+        "copied_size": 4096,
+        "sha256": "4eeb710c739848e62f0d53d04057e17375b4af741c9b441f2a546f6ed860c79f"
+      },
+      {
+        "root": "native",
+        "path": "memories_1.sqlite-shm",
+        "mode": 420,
+        "size": 32768,
+        "result": "copied",
+        "copied_size": 32768,
+        "sha256": "1b4923d264c7456749996fe720df9a9880389d1aa03a3c3e0a8ccaf665c25346"
+      },
+      {
+        "root": "native",
+        "path": "memories_1.sqlite-wal",
+        "mode": 420,
+        "size": 86552,
+        "result": "copied",
+        "copied_size": 86552,
+        "sha256": "a1e4b61ae88627657ff3939c77fa0d464d6234c7b76e118fb9e46588b57ef02d"
+      },
+      {
+        "root": "native",
+        "path": "queue_1.sqlite",
+        "mode": 420,
+        "size": 4096,
+        "result": "copied",
+        "copied_size": 4096,
+        "sha256": "4eeb710c739848e62f0d53d04057e17375b4af741c9b441f2a546f6ed860c79f"
+      },
+      {
+        "root": "native",
+        "path": "queue_1.sqlite-shm",
+        "mode": 420,
+        "size": 32768,
+        "result": "copied",
+        "copied_size": 32768,
+        "sha256": "e74fc45dbf2fc952a941bc923a8e5fcbaec99c0551ae6903a4fa66364341c1f3"
+      },
+      {
+        "root": "native",
+        "path": "queue_1.sqlite-wal",
+        "mode": 420,
+        "size": 82432,
+        "result": "copied",
+        "copied_size": 82432,
+        "sha256": "3e569fbfdec0086863a2e850498f617279812e1c6739cdc02441a2d8e79e8aac"
+      },
+      {
+        "root": "native",
+        "path": "state_5.sqlite",
+        "mode": 420,
+        "size": 4096,
+        "result": "copied",
+        "copied_size": 4096,
+        "sha256": "4eeb710c739848e62f0d53d04057e17375b4af741c9b441f2a546f6ed860c79f"
+      },
+      {
+        "root": "native",
+        "path": "state_5.sqlite-shm",
+        "mode": 420,
+        "size": 32768,
+        "result": "copied",
+        "copied_size": 32768,
+        "sha256": "d4cc35de8e5ec0ec3205792e558a733b6d43ebbb5a7ed339784cb4ea39f3328d"
+      },
+      {
+        "root": "native",
+        "path": "state_5.sqlite-wal",
+        "mode": 420,
+        "size": 2154792,
+        "result": "copied",
+        "copied_size": 2154792,
+        "sha256": "4aba9fd5c79a2265fdb27d761164e92bfaefdf4fa56cc5f0af1398c602d3a59f"
+      },
+      {
+        "root": "native",
+        "path": "app-server-control/app-server-startup.lock",
+        "mode": 438,
+        "size": 0,
+        "result": "copied",
+        "copied_size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/.codex-system-skills.marker",
+        "mode": 438,
+        "size": 17,
+        "result": "copied",
+        "copied_size": 17,
+        "sha256": "626d55b2d6105b5e8ad04dc5a654a2fb922c4f517d9df3239b68c157f01ec0b9"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/imagegen/LICENSE.txt",
+        "mode": 438,
+        "size": 10776,
+        "result": "copied",
+        "copied_size": 10776,
+        "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/imagegen/SKILL.md",
+        "mode": 438,
+        "size": 19201,
+        "result": "copied",
+        "copied_size": 19201,
+        "sha256": "681ddb4ad6d06a2acc78a3535b583f8d0c1ea800ecda3d56370d3310fd2cd4ba"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/imagegen/agents/openai.yaml",
+        "mode": 438,
+        "size": 275,
+        "result": "copied",
+        "copied_size": 275,
+        "sha256": "9ca574af14580dc7a2a3dc37a1796d17f93cb8850be66501f0799ef8603e9dc0"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/imagegen/assets/imagegen-small.svg",
+        "mode": 438,
+        "size": 2889,
+        "result": "copied",
+        "copied_size": 2889,
+        "sha256": "cff5f34f57ff60b3ee92eaedd17b15e96dd4b9e776df3e78936c9e00d42be294"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/imagegen/assets/imagegen.png",
+        "mode": 438,
+        "size": 1711,
+        "result": "copied",
+        "copied_size": 1711,
+        "sha256": "95952f644064eb9e890f98d8db07216347186526e4c41ad66d3420629eb86e20"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/imagegen/references/cli.md",
+        "mode": 438,
+        "size": 9655,
+        "result": "copied",
+        "copied_size": 9655,
+        "sha256": "ecfc2e09261a0feb3482517a5fa0ff410cb7d1958e3cbd2ac6b61586f5b81405"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/imagegen/references/codex-network.md",
+        "mode": 438,
+        "size": 1779,
+        "result": "copied",
+        "copied_size": 1779,
+        "sha256": "c88298ca4481f6116a16fa7987434fc977f8b311c1bbc0c3d862ffd0c5981148"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/imagegen/references/image-api.md",
+        "mode": 438,
+        "size": 6072,
+        "result": "copied",
+        "copied_size": 6072,
+        "sha256": "dc975d7af8a4888967251a0276014b4a71ea30455294944b762256373ce3e569"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/imagegen/references/prompting.md",
+        "mode": 438,
+        "size": 8282,
+        "result": "copied",
+        "copied_size": 8282,
+        "sha256": "b210b051c775860267080941eba968212bf0ac7fce581d75c5dcc217d8293f8b"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/imagegen/references/sample-prompts.md",
+        "mode": 438,
+        "size": 17617,
+        "result": "copied",
+        "copied_size": 17617,
+        "sha256": "70474177d151855b175c6133de2aae1d90b7f146b0dab50ec830972c47d72183"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/imagegen/scripts/image_gen.py",
+        "mode": 438,
+        "size": 34667,
+        "result": "copied",
+        "copied_size": 34667,
+        "sha256": "b4345cf835e5b593b97df6bb2b70bda493b8a97eee4cabbc99b2fa57dba9b448"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/imagegen/scripts/remove_chroma_key.py",
+        "mode": 438,
+        "size": 13905,
+        "result": "copied",
+        "copied_size": 13905,
+        "sha256": "a5893c4bd04b21abced33731ea89d2ac428e81d92a0368eb18ffbe4fda5253e2"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/openai-docs/LICENSE.txt",
+        "mode": 438,
+        "size": 10776,
+        "result": "copied",
+        "copied_size": 10776,
+        "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/openai-docs/SKILL.md",
+        "mode": 438,
+        "size": 5437,
+        "result": "copied",
+        "copied_size": 5437,
+        "sha256": "aa6829e21df2223167c85d2e49b6337a7345c84c1033f1ec10182c7882b36d45"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/openai-docs/agents/openai.yaml",
+        "mode": 438,
+        "size": 370,
+        "result": "copied",
+        "copied_size": 370,
+        "sha256": "44b9efac6be1bae32d869aa2942fecbe4dcae82682ee03e4120f2f9b7d4658ec"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/openai-docs/assets/openai-small.svg",
+        "mode": 438,
+        "size": 1091,
+        "result": "copied",
+        "copied_size": 1091,
+        "sha256": "45be1f0757eb18889eefb1e7db79668ef46a275dc4e0e78e8df5ebd7f6cdeadc"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/openai-docs/assets/openai.png",
+        "mode": 438,
+        "size": 1429,
+        "result": "copied",
+        "copied_size": 1429,
+        "sha256": "156cc84d7332bfe95b310350bd470b690d22aa33d65340cc6c2e06022946194c"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/openai-docs/references/codex-self-knowledge.md",
+        "mode": 438,
+        "size": 7417,
+        "result": "copied",
+        "copied_size": 7417,
+        "sha256": "8c8fb00e6e5cb1977924f5164684a6095427fa828bbc765225f17d9aeb79a912"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/openai-docs/references/latest-model.md",
+        "mode": 438,
+        "size": 1339,
+        "result": "copied",
+        "copied_size": 1339,
+        "sha256": "7e5b9437c6ad98a73da46ba3f7f5c86f88aea2a15242318f32c487eb28a90852"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/openai-docs/references/mcp-diagnostics.md",
+        "mode": 438,
+        "size": 2318,
+        "result": "copied",
+        "copied_size": 2318,
+        "sha256": "49bbd2f73df7bbd7f86c80425dea4da2d301c22046080399a36bfc0ca49509e9"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/openai-docs/references/model-migration.md",
+        "mode": 438,
+        "size": 5631,
+        "result": "copied",
+        "copied_size": 5631,
+        "sha256": "138c05dd06047b069a7aab09e657b6a6a0d25b6959cbe2473baae95f47e72883"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/openai-docs/references/model-selection.md",
+        "mode": 438,
+        "size": 1344,
+        "result": "copied",
+        "copied_size": 1344,
+        "sha256": "ba2d164abbca30435a460a0bc3a7d82398dce2bdf092705c98ba55b3f3af38a8"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/openai-docs/references/official-docs.md",
+        "mode": 438,
+        "size": 3337,
+        "result": "copied",
+        "copied_size": 3337,
+        "sha256": "7962f2dce55089b93bde4115bb89fd42f20993c1597a2b13edd4956f463875b9"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/openai-docs/references/prompting-guide.md",
+        "mode": 438,
+        "size": 10128,
+        "result": "copied",
+        "copied_size": 10128,
+        "sha256": "5c791edd5bfc9363cb4251ac3ccd3b1dbac3bb2a6654f78606a9d2357c97c172"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/openai-docs/references/upgrade-guide.md",
+        "mode": 438,
+        "size": 1503,
+        "result": "copied",
+        "copied_size": 1503,
+        "sha256": "63352ece4bd1ee82b225bb4cb4fa2ea4f0dbf57a308845fa30f2c8d7f1d291d1"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/openai-docs/references/upgrading-to-gpt-6-astra.md",
+        "mode": 438,
+        "size": 19676,
+        "result": "copied",
+        "copied_size": 19676,
+        "sha256": "cacacdfe0b516f7420af51df10dfa0829bf67c4a670544d58992f6ce4ac22583"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/openai-docs/scripts/fetch-codex-manual.mjs",
+        "mode": 438,
+        "size": 15668,
+        "result": "copied",
+        "copied_size": 15668,
+        "sha256": "1ea0ca869e3fdf06e83a9972fc4c602b0505a96b22e4b0d9629656f5b545e5ff"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/openai-docs/scripts/resolve-latest-model-info",
+        "mode": 438,
+        "size": 1038,
+        "result": "copied",
+        "copied_size": 1038,
+        "sha256": "7354dbb030ca0736dd633a7ca1b930cf640abd40370725dea3a458cb51d49523"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/openai-docs/scripts/resolve-latest-model-info.cjs",
+        "mode": 438,
+        "size": 3916,
+        "result": "copied",
+        "copied_size": 3916,
+        "sha256": "589b89515ab63fff87efde0b9c76eb72e674582aebc3afbc29ceae09abddafe3"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/review-agent/SKILL.md",
+        "mode": 438,
+        "size": 2661,
+        "result": "copied",
+        "copied_size": 2661,
+        "sha256": "07079efd0dc76f05fade424e5dfb048dce1de2df7626e1a4f56292a4f3f92228"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/review-agent/agents/openai.yaml",
+        "mode": 438,
+        "size": 252,
+        "result": "copied",
+        "copied_size": 252,
+        "sha256": "4d867a46d15e36ac880176484aae160f59855340c6059b2ea6ab9fbc9af084de"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/skill-creator/SKILL.md",
+        "mode": 438,
+        "size": 15311,
+        "result": "copied",
+        "copied_size": 15311,
+        "sha256": "6656e54755638e8efcf275a472b9672eaa8a9a1b9e59dc210e275b03b59e1e66"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/skill-creator/license.txt",
+        "mode": 438,
+        "size": 11358,
+        "result": "copied",
+        "copied_size": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/skill-creator/agents/openai.yaml",
+        "mode": 438,
+        "size": 183,
+        "result": "copied",
+        "copied_size": 183,
+        "sha256": "d07d21b93fcf3d4dc8d9a3399c05fc226a49a333a96d3e1c68b451b8dd9eade6"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/skill-creator/assets/skill-creator-small.svg",
+        "mode": 438,
+        "size": 1319,
+        "result": "copied",
+        "copied_size": 1319,
+        "sha256": "6591bf8ea9bb9435890dbdea299e0d2bd05f3aa893a335d26e4c535e93c8e7fb"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/skill-creator/assets/skill-creator.png",
+        "mode": 438,
+        "size": 1563,
+        "result": "copied",
+        "copied_size": 1563,
+        "sha256": "a4024b0306ddb05847e1012879d37aaf1e658205199da596f5145ed7a88d9162"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/skill-creator/references/openai_yaml.md",
+        "mode": 438,
+        "size": 2356,
+        "result": "copied",
+        "copied_size": 2356,
+        "sha256": "ffac39318e408108141d40f820968e59f70434a891694f9bf1d25be8237b150c"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/skill-creator/scripts/generate_openai_yaml.py",
+        "mode": 438,
+        "size": 6669,
+        "result": "copied",
+        "copied_size": 6669,
+        "sha256": "816df12072d74faf924d802a6599a139997e1441e90bfe4869ec304f2e5e2851"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/skill-creator/scripts/init_skill.py",
+        "mode": 438,
+        "size": 10314,
+        "result": "copied",
+        "copied_size": 10314,
+        "sha256": "bf0656a5f9d8d8cdecf0245eaf27e1df8e0e9b6d40ccdda814eb8e3d5f6992c8"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/skill-creator/scripts/quick_validate.py",
+        "mode": 438,
+        "size": 4249,
+        "result": "copied",
+        "copied_size": 4249,
+        "sha256": "ee6dba90f44d37171c5a6edb8095979c54919ff6822c1a907afca2e78c48738c"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/skill-installer/LICENSE.txt",
+        "mode": 438,
+        "size": 11358,
+        "result": "copied",
+        "copied_size": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/skill-installer/SKILL.md",
+        "mode": 438,
+        "size": 3367,
+        "result": "copied",
+        "copied_size": 3367,
+        "sha256": "d68b77e5bbb34dedab89d134da52855f140fc4b4299b80104f534e3b9e98f8ee"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/skill-installer/agents/openai.yaml",
+        "mode": 438,
+        "size": 221,
+        "result": "copied",
+        "copied_size": 221,
+        "sha256": "5ce223d8b1070b82c42298538f1b8d376f788eb9e7a42a987e8c094070d73f0e"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/skill-installer/assets/skill-installer-small.svg",
+        "mode": 438,
+        "size": 923,
+        "result": "copied",
+        "copied_size": 923,
+        "sha256": "3928703ff00dc1a681e7a22401843b7edcbd4b2051651ce4c43b75f7e140504e"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/skill-installer/assets/skill-installer.png",
+        "mode": 438,
+        "size": 1086,
+        "result": "copied",
+        "copied_size": 1086,
+        "sha256": "d0a230b1a79b71b858b7c215a0fbb0768d6459c14ea4ef80c61592629bf0e605"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/skill-installer/scripts/github_utils.py",
+        "mode": 438,
+        "size": 659,
+        "result": "copied",
+        "copied_size": 659,
+        "sha256": "61c1bbe2ae217433b4b6f9f09f21aca4df52c12598068343ade719f706e4859b"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/skill-installer/scripts/install-skill-from-github.py",
+        "mode": 438,
+        "size": 11917,
+        "result": "copied",
+        "copied_size": 11917,
+        "sha256": "38f311b75664bb063808f982c600271ebc4b560830f491705190f88a94e3e781"
+      },
+      {
+        "root": "native",
+        "path": "skills/.system/skill-installer/scripts/list-skills.py",
+        "mode": 438,
+        "size": 2948,
+        "result": "copied",
+        "copied_size": 2948,
+        "sha256": "9d6dfb2abf3afeee7f027a89fb1626b918a973da18f4eb6c25681286301beb41"
+      },
+      {
+        "root": "native",
+        "path": "thread-writer-locks/.coordination.lock",
+        "mode": 438,
+        "size": 0,
+        "result": "copied",
+        "copied_size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "root": "native",
+        "path": "tmp/arg0-linux/codex-arg083tH8R/.lock",
+        "mode": 438,
+        "size": 0,
+        "result": "copied",
+        "copied_size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "root": "native",
+        "path": "tmp/arg0-linux/codex-arg083tH8R/apply_patch",
+        "mode": 511,
+        "size": 100,
+        "result": "link_not_followed",
+        "target": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex"
+      },
+      {
+        "root": "native",
+        "path": "tmp/arg0-linux/codex-arg083tH8R/applypatch",
+        "mode": 511,
+        "size": 100,
+        "result": "link_not_followed",
+        "target": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex"
+      },
+      {
+        "root": "native",
+        "path": "tmp/arg0-linux/codex-arg083tH8R/codex-linux-sandbox",
+        "mode": 511,
+        "size": 100,
+        "result": "link_not_followed",
+        "target": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex"
+      }
+    ],
+    "copied_bytes": 2907243,
+    "complete_regular_files": true,
+    "atomic_snapshot": false
+  },
+  "proxy_requests": [
+    {
+      "destination": "raw.githubusercontent.com:443",
+      "action": "rejected_without_tunnel"
+    }
+  ]
+}

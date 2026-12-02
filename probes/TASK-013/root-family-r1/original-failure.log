@@ -1,0 +1,23 @@
+129 |     route = { type: "session", sessionID: sid }; refresh(); await bridge.settled()
+130 |     assert.equal(await witness(first.receipt.enrollment), "unknown")
+131 |     await assert.rejects(first.cleanup(), /unknown; cleanup refused/)
+132 |     assert.equal(events.filter((item) => item.event === "retired").length, 0)
+133 |     route = { type: "session", sessionID: "child" }; refresh(); await bridge.settled()
+134 |     assert.equal(await witness(first.receipt.enrollment), "unknown") // Post-admission cannot erase X.
+                 ^
+AssertionError: Expected values to be strictly equal:
++ actual - expected
+
++ 'current'
+- 'unknown'
+
+ generatedMessage: true,
+     actual: "current",
+   expected: "unknown",
+   operator: "strictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at /Users/neprel/W/Dev/N/git-harness/probes/TASK-013/root-family-r1/eligibility.ts:134:12
+
+Bun v1.4.4 (macOS arm64)

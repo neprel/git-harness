@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/neprel/W/Dev/N/git-harness/probes/TASK-024/review/reproduce-uv-launcher.py", line 22, in <module>
+    if launcher.poll() is not None:raise AssertionError(launcher.communicate())
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (b'', b'unsupported: trigger harness is unsupported\n')

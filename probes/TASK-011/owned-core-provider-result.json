@@ -1,0 +1,228 @@
+{
+  "result": "failed",
+  "fixture_revision": "12e513b",
+  "preflight_revision": "796dfc3",
+  "source_revision": "ea531bda7b3c1994000ea0b3bc96c72f2f8fbf5e",
+  "wheel_sha256": "5ecc9dd6418c71438fdcd4951a1609d6f6ae43dc9e72ad2ca05be9e786e4c69e",
+  "capsule_sha256": "a6c10b7a36fe21452904779d0d8999cb33544aa2260cd1b5cdffec4e296466ea",
+  "views_started": 4,
+  "USER_admissions": 6,
+  "recognized_MAIN_HTTP": 5,
+  "recognized_TITLE_HTTP": 2,
+  "unrecognized_body_HTTP": 5,
+  "ALL_HTTP_attempts": 13,
+  "planned_HTTP_ceiling": 12,
+  "HTTP_ceiling_breached": true,
+  "all_HTTP_methods": [
+    {
+      "method": "POST",
+      "path": "/v1/responses"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/responses"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/responses"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/responses"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/responses"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/responses"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/responses"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/responses"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/responses"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/responses"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/responses"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/responses"
+    },
+    {
+      "method": "POST",
+      "path": "/v1/responses"
+    }
+  ],
+  "body_exports": "12 complete parsed provider JSONs; 13th valid-parsed attempt rejected at shared provider request limit, body not stored/exportable",
+  "outer_error": "AssertionError(\"unexpected provider requests: ['unrecognized_or_excess_fixture_request', 'unrecognized_or_excess_fixture_request', 'unrecognized_or_excess_fixture_request', 'unrecognized_or_excess_fixture_request', 'unrecognized_or_excess_fixture_request', 'request_limit']\")",
+  "actual_controller_error": "AssertionError('bounded native observation did not become true')",
+  "actual_controller_traceback": "Traceback (most recent call last):\n  File \"/tmp/owned-core-provider-controller.py\", line 668, in <module>\n    c.wait(lambda: completed(c, [\"TASK011_CORE_IMPORTED\"]))\n  File \"/tmp/owned-core-provider-controller.py\", line 314, in wait\n    raise AssertionError(\"bounded native observation did not become true\")\nAssertionError: bounded native observation did not become true\n",
+  "provider_rejections": [
+    "unrecognized_or_excess_fixture_request",
+    "unrecognized_or_excess_fixture_request",
+    "unrecognized_or_excess_fixture_request",
+    "unrecognized_or_excess_fixture_request",
+    "unrecognized_or_excess_fixture_request",
+    "request_limit"
+  ],
+  "views": [
+    {
+      "name": "new-a",
+      "loaded_root_before_inference": true,
+      "known_native_writer_fd": true,
+      "exit": 0,
+      "normal_exit_and_original_worker_stopped": true
+    },
+    {
+      "name": "new-b-failed-sync",
+      "loaded_root_before_inference": true,
+      "known_native_writer_fd": true,
+      "exit": 5,
+      "normal_exit_and_original_worker_stopped": true
+    },
+    {
+      "name": "resume-a",
+      "loaded_root_before_inference": true,
+      "known_native_writer_fd": true,
+      "exit": 0,
+      "normal_exit_and_original_worker_stopped": true
+    },
+    {
+      "name": "imported-c",
+      "loaded_root_before_inference": true,
+      "known_native_writer_fd": true
+    }
+  ],
+  "native_config_children": [
+    {
+      "pid": 325,
+      "argv": [
+        "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+        "app-server",
+        "--listen",
+        "unix:///tmp/gh-codex-import-l5wb19h1/control.sock"
+      ],
+      "cwd": "/tmp/task011-owned/work",
+      "created_at": 1795949298.59,
+      "exit": 0,
+      "known_gone": true
+    }
+  ],
+  "native_config_zero_provider_HTTP": true,
+  "actual_imported_provider": "fixture",
+  "actual_imported_header_thread_source_present": false,
+  "C_request_thread_source_present": false,
+  "C_request_first_model_metadata": {
+    "session_id": "fc7ba8d4-4b83-4ff5-8478-cab66076ddf8",
+    "thread_id": "fc7ba8d4-4b83-4ff5-8478-cab66076ddf8",
+    "turn_id": "01a226eb-9b88-7760-b424-8f60656b1ecc",
+    "request_kind": "turn",
+    "history_initialization": "cold_resume",
+    "model": "fixture-model"
+  },
+  "C_loaded_prior_model_context": {
+    "TASK011_CORE_IDLE": {
+      "user": true,
+      "assistant": true
+    },
+    "TASK011_CORE_BUSY": {
+      "user": true,
+      "assistant": true
+    },
+    "TASK011_CORE_QUEUED": {
+      "user": true,
+      "assistant": true
+    },
+    "TASK011_CORE_UNCERTAIN": {
+      "user": true,
+      "assistant": true
+    },
+    "TASK011_CORE_RESUME": {
+      "user": true,
+      "assistant": true
+    }
+  },
+  "C_last_native_sample": {
+    "view": "imported-c",
+    "counts": {
+      "TASK011_CORE_IMPORTED": {
+        "users": 1,
+        "replies": 0
+      }
+    },
+    "probe": {
+      "available": true,
+      "status": "busy",
+      "reason": "verified owned native root",
+      "safe_queue": true,
+      "safe_terminal": false
+    },
+    "root": {
+      "session_id": "fc7ba8d4-4b83-4ff5-8478-cab66076ddf8",
+      "cwd": "/tmp/task011-owned/work",
+      "path": "/tmp/task011-owned/home/.codex/sessions/2026/11/29/rollout-2026-11-29T10-48-18-fc7ba8d4-4b83-4ff5-8478-cab66076ddf8.jsonl",
+      "status": "active",
+      "active_flags": [],
+      "direct_input": true,
+      "loaded": true,
+      "parent_id": null,
+      "ephemeral": false
+    },
+    "pending": {
+      "data": [],
+      "nextCursor": null
+    }
+  },
+  "private_exceptions": [],
+  "forced_cleanup": [
+    {
+      "pid": 349,
+      "created_at": 1795949301.23
+    },
+    {
+      "pid": 369,
+      "created_at": 1795949301.44
+    },
+    {
+      "pid": 427,
+      "created_at": 1795949302.93
+    },
+    {
+      "pid": 345,
+      "created_at": 1795949299.16
+    }
+  ],
+  "remaining_known_native": [],
+  "all_three_exports_complete": true,
+  "audit": "original audited runner final plus copied trace offline audit passes",
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "copy_exit": 0,
+  "container_removed": true,
+  "unreached": [
+    "C completed assistant reply",
+    "C normal original-worker/final-sync/exit/prefix assertions",
+    "outer successful full-composition assertions"
+  ],
+  "qualification": "C native import/startup/context request proved; no completed C turn/full acceptance. Native automatic retries followed mock rejection; no manual retry. All13 attempts count as breach. Old8fa reason unknown."
+}

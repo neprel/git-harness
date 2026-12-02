@@ -1,0 +1,14 @@
+{
+  "artifact_sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+  "native_executions": 0,
+  "retained_error_sha256": "e6d56a2b248b0417e7f1c19835c6c14cc978efd4256eca0e8bb13fdb39c63f5c",
+  "retained_error_bytes": 56,
+  "public_literal_candidates": 16203,
+  "matches": [
+    {
+      "file_offset": "0x6887c95",
+      "format": "Encountered error in tool execution: %s",
+      "synthetic_error": "Encountered error in tool execution: TASK026_TOOL_RESULT"
+    }
+  ]
+}

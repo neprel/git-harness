@@ -1,0 +1,19 @@
+{
+  "head_sha": "910fbc9e4d5ced02d1ce07af7ff58ff5f56b3e28",
+  "run_id": 46798808742,
+  "artifact_id": 15565736594,
+  "zip_sha256": "2bf9ae77c6125db6a2617be8f4179b76deb0950550676fa6af35e94b58c02fbd",
+  "live_digest_head_run_verified": true,
+  "six_saved_json_match_archive": true,
+  "totals": {
+    "tests": 11,
+    "failures": 3,
+    "errors": 0,
+    "skipped": 0
+  },
+  "passed": 8,
+  "cycle_cause_unknown": true,
+  "channels_still_selection_two": true,
+  "agy_main_limit_refusal": true,
+  "reviewer_native_executions": 0
+}

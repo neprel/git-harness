@@ -1,0 +1,14 @@
+{
+  "python_only_control": "application_cursor_mode",
+  "packets": [
+    {
+      "recipe": "semantic",
+      "hex": "1b4f41"
+    },
+    {
+      "recipe": "literal_csi",
+      "hex": "1b5b41"
+    }
+  ],
+  "native_invocations": 0
+}

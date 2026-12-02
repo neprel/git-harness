@@ -1,0 +1,9 @@
+{
+  "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+  "native_client_invocations": 0,
+  "wheel_sha256": "9ad80cf3a826d98a5b4704d91ff710bb4af545f47efb9bb8d79726eadb40ff9f",
+  "source_archive_sha256": "d5388ccf642633c5f4e664529598604f76979e4ee27af7c6be2de792a570fe00",
+  "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+  "error": "RuntimeError('command exit 1; see failed-command logs')",
+  "container_removed": true
+}

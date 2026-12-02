@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/rollout/src/writer_lock.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "path": "codex-rs/rollout/src/writer_lock.rs",
+    "git_blob": "ceae18e74392d317e8e862ac8c56a0dc7ef3a863",
+    "sha256": "e9a49bef7540dc688de8243d6df1ee9a24cf328c082934b1352d8bebef857468"
+  },
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/rollout/src/writer_lock_tests.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "path": "codex-rs/rollout/src/writer_lock_tests.rs",
+    "git_blob": "9fad0aea36fa433dcd8fad14d1712ee9dfeb3102",
+    "sha256": "03c71d24716efa093f73741dc1f958261d10b328f173fbe304e4f24980c36334"
+  },
+  {
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/thread-store/src/live_thread.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "path": "codex-rs/thread-store/src/live_thread.rs",
+    "git_blob": "0c45c2ea6db3a2805d62215872a419baaffdcc6c",
+    "sha256": "2503b38aad17c0b468ed2175eeec2c9f95ea68ce34d6dbe2e047ee4246c822c4"
+  }
+]

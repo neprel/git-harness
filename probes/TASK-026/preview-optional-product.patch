@@ -1,0 +1,462 @@
+diff --git a/works/src/git_harness/harnesses/antigravity/preview.py b/works/src/git_harness/harnesses/antigravity/preview.py
+new file mode 100644
+index 00000000..4924e3c7
+--- /dev/null
++++ b/works/src/git_harness/harnesses/antigravity/preview.py
+@@ -0,0 +1,131 @@
++"""Strict read-only SQLite preview; source files are never opened by SQLite.
++
++Algorithm source: https://www.sqlite.org/fileformat2.html#wal_file_format
++Committed WAL pages are applied to an in-memory copy after checksum validation.
++"""
++
++import os
++import stat
++import struct
++
++from ...history import HistoryConflict
++from .history import MAX_DATABASE
++
++
++def overlay(main, wal, budget):
++    if not isinstance(main, bytes) or not 100 <= len(main) <= MAX_DATABASE:
++        raise HistoryConflict("Antigravity preview database size is invalid")
++    if not main.startswith(b"SQLite format 3\0"):
++        raise HistoryConflict("Antigravity preview database header is invalid")
++    if not wal:
++        return main
++    if not isinstance(wal, bytes) or not 32 <= len(wal) <= MAX_DATABASE:
++        raise HistoryConflict("Antigravity preview WAL size is invalid")
++    if main[18:20] != b"\x02\x02":
++        raise HistoryConflict("Antigravity preview WAL and database mode disagree")
++    magic, version, page_size, _, salt1, salt2, c1, c2 = struct.unpack(">8I", wal[:32])
++    stored_size = int.from_bytes(main[16:18], "big")
++    stored_size = 65536 if stored_size == 1 else stored_size
++    if (
++        magic not in (0x377F0682, 0x377F0683)
++        or version != 3007000
++        or page_size != stored_size
++        or not 512 <= page_size <= 65536
++        or page_size & (page_size - 1)
++        or len(main) % page_size
++    ):
++        raise HistoryConflict("Antigravity preview WAL format is unsupported")
++    byte_order = ">" if magic == 0x377F0683 else "<"
++
++    def checksum(raw, state):
++        first, second = state
++        for x, y in struct.iter_unpack(byte_order + "II", raw):
++            first = (first + x + second) & 0xFFFFFFFF
++            second = (second + y + first) & 0xFFFFFFFF
++        return first, second
++
++    state = checksum(wal[:24], (0, 0))
++    if state != (c1, c2):
++        raise HistoryConflict("Antigravity preview WAL header checksum differs")
++    view, frames, committed, pages = memoryview(wal), [], 0, 0
++    frame_size = page_size + 24
++    for offset in range(32, len(wal) - frame_size + 1, frame_size):
++        budget.remaining()
++        number, size, first_salt, second_salt, c1, c2 = struct.unpack(
++            ">6I", view[offset : offset + 24]
++        )
++        if (first_salt, second_salt) != (salt1, salt2):
++            break  # SQLite can leave older-generation frames beyond a reset WAL.
++        if not 0 < number <= MAX_DATABASE // page_size or size > MAX_DATABASE // page_size:
++            raise HistoryConflict("Antigravity preview WAL page exceeds limit")
++        page = view[offset + 24 : offset + frame_size]
++        state = checksum(page, checksum(view[offset : offset + 8], state))
++        if state != (c1, c2):
++            raise HistoryConflict("Antigravity preview WAL frame checksum differs")
++        frames.append((number, page))
++        if size:
++            committed, pages = len(frames), size
++    if not committed:
++        return main
++    size = pages * page_size
++    result = bytearray(main[:size])
++    result.extend(b"\0" * (size - len(result)))
++    for number, page in frames[:committed]:
++        budget.remaining()
++        if number <= pages:
++            result[(number - 1) * page_size : number * page_size] = page
++    return bytes(result)
++
++
++def _identity(info):
++    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
++
++
++def _snapshot(path, budget):
++    try:
++        fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | getattr(os, "O_NOFOLLOW", 0))
++    except FileNotFoundError:
++        return None, None
++    try:
++        before = os.fstat(fd)
++        if not stat.S_ISREG(before.st_mode) or before.st_size > MAX_DATABASE:
++            raise HistoryConflict("Antigravity preview requires a bounded regular file")
++        chunks, size = [], 0
++        while True:
++            budget.remaining()
++            chunk = os.read(fd, min(65536, MAX_DATABASE + 1 - size))
++            if not chunk:
++                break
++            chunks.append(chunk)
++            size += len(chunk)
++            if size > MAX_DATABASE:
++                raise HistoryConflict("Antigravity preview file exceeds limit")
++        if _identity(before) != _identity(os.fstat(fd)):
++            raise HistoryConflict("Antigravity preview file changed during read")
++        return b"".join(chunks), _identity(before)
++    finally:
++        os.close(fd)
++
++
++def read(path, budget):
++    paths = (path, path.with_name(path.name + "-wal"), path.with_name(path.name + "-journal"))
++    try:
++        captured = [_snapshot(selected, budget) for selected in paths]
++    except OSError as error:
++        raise HistoryConflict("Antigravity preview source read failed") from error
++    if captured[0][0] is None:
++        raise HistoryConflict("Antigravity preview database disappeared")
++    if captured[2][0]:
++        raise HistoryConflict("Antigravity preview rollback journal is not supported")
++    raw = overlay(captured[0][0], captured[1][0], budget)
++    for selected, (_, identity) in zip(paths, captured, strict=True):
++        budget.remaining()
++        try:
++            current = _identity(selected.lstat())
++        except FileNotFoundError:
++            current = None
++        except OSError as error:
++            raise HistoryConflict("Antigravity preview source check failed") from error
++        if current != identity:
++            raise HistoryConflict("Antigravity preview files changed during snapshot")
++    return raw
+diff --git a/works/src/git_harness/harnesses/antigravity/storage.py b/works/src/git_harness/harnesses/antigravity/storage.py
+index 1c067794..fd1e17d9 100644
+--- a/works/src/git_harness/harnesses/antigravity/storage.py
++++ b/works/src/git_harness/harnesses/antigravity/storage.py
+@@ -9,8 +9,8 @@ from pathlib import Path
+ 
+ from ...activation import Budget
+ from ...history import HistoryConflict
+-from ..base import Capability, MissingHistory, ReadHistoryResult, Unsupported
+-from . import read_context, runtime
++from ..base import MissingHistory, ReadHistoryResult
++from . import preview, read_context, runtime
+ from .history import MAX_DATABASE, decode
+ 
+ 
+@@ -20,10 +20,6 @@ def read(request):
+         runtime.context(request.session)
+     imported = read_context.origin(request.session)
+     origin = {"home": str(read_context.home(request.session))}
+-    if request.dry_run:
+-        return Unsupported(
+-            Capability.READ_HISTORY, "Antigravity strict WAL preview is not verified"
+-        )
+     budget = Budget(request.timeout)
+     path = (
+         Path(origin["home"])
+@@ -49,22 +45,27 @@ def read(request):
+         info = os.fstat(fd)
+         if not stat.S_ISREG(info.st_mode) or not 0 < info.st_size <= MAX_DATABASE:
+             raise HistoryConflict("Antigravity history file is invalid")
+-        with (
+-            closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=0.1)) as source,
+-            closing(sqlite3.connect(":memory:")) as backup,
+-        ):
+-            source.execute("PRAGMA trusted_schema=OFF")
+-            source.execute("PRAGMA query_only=ON")
+-            source.set_progress_handler(lambda: budget.remaining() <= 0, 1000)
+-            page_size = source.execute("PRAGMA page_size").fetchone()[0]
++        if request.dry_run:
++            raw = preview.read(path, budget)
++        else:
++            with (
++                closing(
++                    sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=0.1)
++                ) as source,
++                closing(sqlite3.connect(":memory:")) as backup,
++            ):
++                source.execute("PRAGMA trusted_schema=OFF")
++                source.execute("PRAGMA query_only=ON")
++                source.set_progress_handler(lambda: budget.remaining() <= 0, 1000)
++                page_size = source.execute("PRAGMA page_size").fetchone()[0]
+ 
+-            def progress(status, remaining, total):
+-                budget.remaining()
+-                if total * page_size > MAX_DATABASE:
+-                    raise HistoryConflict("Antigravity history backup exceeds limit")
++                def progress(status, remaining, total):
++                    budget.remaining()
++                    if total * page_size > MAX_DATABASE:
++                        raise HistoryConflict("Antigravity history backup exceeds limit")
+ 
+-            source.backup(backup, pages=32, progress=progress, sleep=0.01)
+-            raw = backup.serialize()
++                source.backup(backup, pages=32, progress=progress, sleep=0.01)
++                raw = backup.serialize()
+         after = path.stat()
+         if (after.st_dev, after.st_ino) != (info.st_dev, info.st_ino):
+             raise HistoryConflict("Antigravity history file was replaced")
+diff --git a/works/tests/unit/test_antigravity_integration.py b/works/tests/unit/test_antigravity_integration.py
+index b7b3e032..4ca1b6a1 100644
+--- a/works/tests/unit/test_antigravity_integration.py
++++ b/works/tests/unit/test_antigravity_integration.py
+@@ -156,7 +156,8 @@ def test_reader_uses_captured_history_not_later_home_and_returns_exact_events(so
+     result = storage.read(ReadHistoryRequest(session, 1))
+     assert [event.content.text for event in result.events] == ["known"]
+     assert storage.read(ReadHistoryRequest(session, 1, result.cursor)).events == ()
+-    assert isinstance(storage.read(ReadHistoryRequest(session, 1, dry_run=True)), Unsupported)
++    preview = storage.read(ReadHistoryRequest(session, 1, dry_run=True))
++    assert preview.events == result.events and preview.cursor == result.cursor
+     with pytest.raises(HistoryConflict, match="path differs"):
+         storage.read(ReadHistoryRequest(replace(session, history_path=Path("/unrelated")), 1))
+ 
+diff --git a/works/tests/unit/test_antigravity_preview.py b/works/tests/unit/test_antigravity_preview.py
+new file mode 100644
+index 00000000..66ed9c1d
+--- /dev/null
++++ b/works/tests/unit/test_antigravity_preview.py
+@@ -0,0 +1,224 @@
++"""Compare strict previews to real SQLite commits; no Native client or source writes."""
++
++import hashlib
++import sqlite3
++from contextlib import closing
++from dataclasses import replace
++from pathlib import Path
++
++import pytest
++
++from git_harness.activation import Budget
++from git_harness.harnesses.antigravity.preview import overlay
++from git_harness.history import HistoryConflict
++
++
++def files(directory):
++    return {
++        p.name: (p.stat().st_size, p.stat().st_mtime_ns, hashlib.sha256(p.read_bytes()).hexdigest())
++        for p in directory.iterdir()
++        if p.is_file()
++    }
++
++
++def rows(raw):
++    assert raw[18:20] == b"\x02\x02"
++    raw = raw[:18] + b"\x01\x01" + raw[20:]
++    with closing(sqlite3.connect(":memory:")) as db:
++        db.deserialize(raw)
++        assert db.execute("PRAGMA integrity_check").fetchall() == [("ok",)]
++        return db.execute("SELECT k, v FROM controlled ORDER BY k").fetchall()
++
++
++def observe(path):
++    before = files(path.parent)
++    result = overlay(path.read_bytes(), Path(str(path) + "-wal").read_bytes(), Budget(3))
++    assert files(path.parent) == before
++    return result
++
++
++@pytest.mark.parametrize("page_size", [512, 4096, 65536])
++def test_real_sqlite_multiple_commits_and_uncommitted_spills(page_size, tmp_path):
++    path = tmp_path / "synthetic.db"
++    with closing(sqlite3.connect(path)) as db:
++        db.execute(f"PRAGMA page_size={page_size}")
++        db.execute("PRAGMA journal_mode=WAL")
++        db.execute("PRAGMA wal_autocheckpoint=0")
++        db.execute("PRAGMA cache_size=1")
++        db.execute("CREATE TABLE controlled(k INTEGER PRIMARY KEY,v TEXT)")
++        db.commit()
++        db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
++        expected = [(n, str(n) * 500) for n in range(30)]
++        for row in expected:
++            db.execute("INSERT INTO controlled VALUES(?,?)", row)
++            db.commit()
++        assert rows(observe(path)) == expected
++        before = Path(str(path) + "-wal").stat().st_size
++        db.execute("BEGIN")
++        db.execute("UPDATE controlled SET v=?", ("uncommitted" * 30000,))
++        assert Path(str(path) + "-wal").stat().st_size > before
++        # SQLite can leave in-progress spill frames with unfinished checksums.
++        # The strict preview must refuse that uncertainty rather than publish a stale image.
++        with pytest.raises(HistoryConflict, match="frame checksum"):
++            observe(path)
++        db.rollback()
++
++
++def test_real_sqlite_reset_keeps_older_salt_tail_out_of_snapshot(tmp_path):
++    path = tmp_path / "reset.db"
++    with closing(sqlite3.connect(path)) as db:
++        db.execute("PRAGMA journal_mode=WAL")
++        db.execute("PRAGMA wal_autocheckpoint=0")
++        db.execute("CREATE TABLE controlled(k INTEGER PRIMARY KEY,v TEXT)")
++        db.executemany("INSERT INTO controlled VALUES(?,?)", [(i, "x" * 9000) for i in range(40)])
++        db.commit()
++        size = Path(str(path) + "-wal").stat().st_size
++        assert db.execute("PRAGMA wal_checkpoint(PASSIVE)").fetchone()[0] == 0
++        db.execute("UPDATE controlled SET v='new' WHERE k=0")
++        db.commit()
++        assert Path(str(path) + "-wal").stat().st_size == size
++        assert rows(observe(path)) == [(0, "new")] + [(i, "x" * 9000) for i in range(1, 40)]
++
++
++def test_real_sqlite_committed_database_shrink_uses_last_commit_size(tmp_path):
++    path = tmp_path / "shrink.db"
++    with closing(sqlite3.connect(path)) as db:
++        db.execute("PRAGMA auto_vacuum=FULL")
++        db.execute("VACUUM")
++        db.execute("PRAGMA journal_mode=WAL")
++        db.execute("PRAGMA wal_autocheckpoint=0")
++        db.execute("CREATE TABLE controlled(k INTEGER PRIMARY KEY,v TEXT)")
++        db.executemany("INSERT INTO controlled VALUES(?,?)", [(i, "x" * 9000) for i in range(40)])
++        db.commit()
++        large = observe(path)
++        db.execute("DELETE FROM controlled WHERE k>0")
++        db.commit()
++        small = observe(path)
++        assert len(small) < len(large)
++        assert rows(small) == [(0, "x" * 9000)]
++
++
++def test_corrupt_committed_wal_is_refused_and_partial_uncommitted_tail_not_applied(tmp_path):
++    path = tmp_path / "corrupt.db"
++    with closing(sqlite3.connect(path)) as db:
++        db.execute("PRAGMA journal_mode=WAL")
++        db.execute("CREATE TABLE controlled(k INTEGER PRIMARY KEY,v TEXT)")
++        db.commit()
++        db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
++        db.execute("INSERT INTO controlled VALUES(1,'committed')")
++        db.commit()
++        main, wal = path.read_bytes(), Path(str(path) + "-wal").read_bytes()
++        assert rows(overlay(main, wal + b"partial", Budget(3))) == [(1, "committed")]
++        bad = bytearray(wal)
++        bad[-1] ^= 1
++        with pytest.raises(HistoryConflict, match="frame checksum"):
++            overlay(main, bytes(bad), Budget(3))
++        bad = bytearray(wal)
++        bad[12] ^= 1
++        with pytest.raises(HistoryConflict, match="header checksum"):
++            overlay(main, bytes(bad), Budget(3))
++
++
++def portable(role, text, index):
++    from git_harness.history import EventKind, MessageContent, PortableEvent, Provenance
++
++    return PortableEvent(
++        "fixture", Provenance("fixture", "A", index), EventKind.MESSAGE, MessageContent(text), role
++    )
++
++
++@pytest.mark.parametrize("with_shm", [False, True])
++def test_actual_adapter_preview_reads_committed_wal_without_source_sqlite_or_any_file_changes(
++    tmp_path, monkeypatch, with_shm
++):
++    from git_harness.harnesses.antigravity import history, read_context, storage
++    from git_harness.harnesses.base import ReadHistoryRequest
++    from git_harness.history import Role
++    from git_harness.session import NativeSession
++
++    root = tmp_path.resolve()
++    home, work = root / "preview-home", root / "preview-work"
++    home.mkdir()
++    work.mkdir()
++    sid, trajectory = "11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222"
++    events = (portable(Role.USER, "seed λ", 0), portable(Role.ASSISTANT, "committed reply", 1))
++    raw = history.serialize_candidate(events[:1], sid, trajectory, work, "2026-12-01T00:00:00Z")[0]
++    full = history.serialize_candidate(events, sid, trajectory, work, "2026-12-01T00:00:00Z")[0]
++    setup = root / "setup.db"
++    setup.write_bytes(raw)
++    destination = home / ".gemini/antigravity-cli/conversations" / (sid + ".db")
++    destination.parent.mkdir(parents=True)
++    with (
++        closing(sqlite3.connect(setup)) as source,
++        closing(sqlite3.connect(":memory:")) as additions,
++    ):
++        source.execute("PRAGMA journal_mode=WAL")
++        source.execute("PRAGMA wal_checkpoint(TRUNCATE)")
++        additions.deserialize(full)
++        source.executemany(
++            "INSERT INTO steps VALUES(?,?,?,?,?,?,?,?,?,?,?)",
++            additions.execute("SELECT * FROM steps WHERE idx=1").fetchall(),
++        )
++        source.commit()
++        destination.write_bytes(setup.read_bytes())
++        Path(str(destination) + "-wal").write_bytes(Path(str(setup) + "-wal").read_bytes())
++        if with_shm:
++            Path(str(destination) + "-shm").write_bytes(Path(str(setup) + "-shm").read_bytes())
++    session = NativeSession("antigravity", sid, work)
++    session = replace(session, history_context=read_context.encode(session, home))
++    prior = history.decode(raw, sid)
++    before = files(destination.parent)
++    connect = sqlite3.connect
++
++    def memory_only(database, *args, **kwargs):
++        assert database == ":memory:", "preview must not let SQLite open source files"
++        return connect(database, *args, **kwargs)
++
++    monkeypatch.setattr(sqlite3, "connect", memory_only)
++    result = storage.read(ReadHistoryRequest(session, 3, dry_run=True))
++    assert [e.content for e in result.events] == [e.content for e in events]
++    delta = storage.read(ReadHistoryRequest(session, 3, prior.cursor, dry_run=True))
++    assert [e.content for e in delta.events] == [events[-1].content]
++    assert files(destination.parent) == before
++
++
++def test_changed_source_cannot_publish_a_preview_snapshot(tmp_path, monkeypatch):
++    from git_harness.harnesses.antigravity import preview
++
++    path = tmp_path / "changed.db"
++    with closing(sqlite3.connect(path)) as db:
++        db.execute("CREATE TABLE controlled(k INTEGER PRIMARY KEY,v TEXT)")
++        db.commit()
++    original = preview.overlay
++
++    def replaced(main, wal, budget):
++        result = original(main, wal, budget)
++        other = tmp_path / "replacement"
++        other.write_bytes(main)
++        other.replace(path)
++        return result
++
++    monkeypatch.setattr(preview, "overlay", replaced)
++    with pytest.raises(HistoryConflict, match="changed during snapshot"):
++        preview.read(path, Budget(3))
++
++
++@pytest.mark.parametrize("kind", ["fifo", "symlink", "journal"])
++def test_uncertain_nonregular_or_rollback_source_refuses_without_modification(tmp_path, kind):
++    import os
++
++    from git_harness.harnesses.antigravity import preview
++
++    path = tmp_path / "source.db"
++    with closing(sqlite3.connect(path)) as db:
++        db.execute("CREATE TABLE controlled(k INTEGER PRIMARY KEY,v TEXT)")
++        db.commit()
++    wal = Path(str(path) + "-wal")
++    if kind == "fifo":
++        os.mkfifo(wal)
++    elif kind == "symlink":
++        wal.symlink_to(path)
++    else:
++        Path(str(path) + "-journal").write_bytes(b"unverified journal")
++    with pytest.raises(HistoryConflict):
++        preview.read(path, Budget(1))
+diff --git a/works/tests/unit/test_antigravity_write.py b/works/tests/unit/test_antigravity_write.py
+index fb3aa4f6..fd4417fd 100644
+--- a/works/tests/unit/test_antigravity_write.py
++++ b/works/tests/unit/test_antigravity_write.py
+@@ -471,6 +471,8 @@ def test_core_imports_linked_error_tool_projection_and_reuses_without_duplicate_
+         history_context=entry.history_context,
+     )
+     read = storage.read(ReadHistoryRequest(native_session, 2))
++    preview = storage.read(ReadHistoryRequest(native_session, 2, dry_run=True))
++    assert preview == read
+     assert [e.content for e in read.events] == [e.content for e in before]
+     assert read.events[3].content.is_error
+     if with_compaction:

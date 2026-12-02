@@ -1,0 +1,6 @@
+{
+  "workflow_exit": 1,
+  "reports_directory_creation_failed": true,
+  "own_container_retained_before_reviewer_cleanup": true,
+  "native_invocations": 0
+}

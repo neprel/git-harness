@@ -1,0 +1,52 @@
+54    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+54    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=62, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+58    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=63, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+54    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=64, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+55    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=65, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+54    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=66, si_uid=0, si_status=2, si_utime=0, si_stime=0} ---
+54    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=67, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+54    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=68, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+54    sendto(17, "{\"session_id\":\"56c33db5-b65d-4e31-828d-e337e0aaf61d\",\"transcript_path\":\"/tmp/first-claude/home/.claude/projects/-tmp-first-claude-work/56c33db5-b65d-4e31-828d-e337e0aaf61d.jsonl\",\"cwd\":\"/tmp/first-claude/work\",\"hook_event_name\":\"SessionStart\",\"source\":\"sta"..., 299, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 299
+69    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=70, si_uid=0, si_status=0, si_utime=1 /* 0.01 s */, si_stime=0} ---
+54    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=69, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+54    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=71, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+54    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=72, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+54    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=77, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+59    sendto(14, [{nlmsg_len=20, nlmsg_type=RTM_GETADDR, nlmsg_flags=NLM_F_REQUEST|NLM_F_DUMP, nlmsg_seq=1795822360, nlmsg_pid=0}, {ifa_family=AF_UNSPEC, ...}], 20, 0, {sa_family=AF_NETLINK, nl_pid=0, nl_groups=00000000}, 12) = 20
+59    connect(14, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+59    connect(14, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+59    connect(15, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+59    connect(14, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+86    connect(21, {sa_family=AF_INET, sin_port=htons(35729), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+86    sendto(21, "POST /v1/messages?beta=true HTTP/1.1\r\nAccept: application/json\r\nContent-Type: application/json\r\nUser-Agent: claude-cli/2.1.295 (external, cli)\r\nX-Claude-Code-Session-Id: 56c33db5-b65d-4e31-828d-e337e0aaf61d\r\nX-Stainless-Arch: arm64\r\nX-Stainless-Lang: js\r\nX"..., 4953, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 4953
+83    connect(4, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+83    connect(4, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+82    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=83, si_uid=0, si_status=0, si_utime=0, si_stime=1 /* 0.01 s */} ---
+82    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=84, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+57    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=82, si_uid=0, si_status=0, si_utime=0, si_stime=0} ---
+86    connect(15, {sa_family=AF_INET, sin_port=htons(35729), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+86    sendto(15, "POST /v1/messages?beta=true HTTP/1.1\r\nAccept: application/json\r\nContent-Type: application/json\r\nUser-Agent: claude-cli/2.1.295 (external, cli)\r\nX-Claude-Code-Session-Id: 56c33db5-b65d-4e31-828d-e337e0aaf61d\r\nX-Stainless-Arch: arm64\r\nX-Stainless-Lang: js\r\nX"..., 125214, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 125214
+54    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=89, si_uid=0, si_status=1, si_utime=0, si_stime=0} ---
+93    connect(7, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+93    connect(7, {sa_family=AF_UNIX, sun_path="/var/run/nscd/socket"}, 110) = -1 ENOENT (No such file or directory)
+93    connect(7, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+93    connect(7, {sa_family=AF_INET, sin_port=htons(53), sin_addr=inet_addr("0.250.250.200")}, 16) = -1 ENETUNREACH (Network is unreachable)
+93    sendto(6, "\1", 1, MSG_NOSIGNAL, NULL, 0) = 1
+91    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=92, si_uid=0, si_status=128, si_utime=0, si_stime=1 /* 0.01 s */} ---
+90    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=91, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+54    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=90, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+54    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=94, si_uid=0, si_status=1, si_utime=0, si_stime=0} ---
+95    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=96, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+54    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=95, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+54    --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=54, si_uid=0} ---
+54    --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=54, si_uid=0} ---
+54    --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=54, si_uid=0} ---
+54    --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=54, si_uid=0} ---
+86    +++ killed by SIGKILL +++
+61    +++ killed by SIGKILL +++
+59    +++ killed by SIGKILL +++
+60    +++ killed by SIGKILL +++
+58    +++ killed by SIGKILL +++
+56    +++ killed by SIGKILL +++
+54    +++ killed by SIGKILL +++
+53    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=54, si_uid=0, si_status=SIGKILL, si_utime=121 /* 1.21 s */, si_stime=18 /* 0.18 s */} ---

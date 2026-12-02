@@ -1,0 +1,22 @@
+# Missing native history: pinned source assessment (no implementation)
+
+Approved existing FEATURE-005 history recovery and FEATURE-002 saved-session run require distinguishing confirmed native absence from unavailable/unknown context. Public writer component is independently assessed; this is a separate next boundary. No product change or native run in this assessment. Missing service/backend remains unknown, never absence; absent-backend startup remains a separate unresolved requirement.
+
+Pinned official source0fd7e2829449b052abf0078666669302923d77af (OpenCode2.0.23), existing native-source tree plus six narrowly fetched files. source-manifest.json records original URLs/SHA256/Git blob SHA1; each fetched byte string matches its blob in the previously recorded exact commit tree. No newer native schema/behavior assumed.
+
+Source chain:
+
+- Existing native-source/packages/protocol/src/groups/session.ts:259–264 declares official export success or SessionNotFoundError/UnknownError.285–288 declares session.get typed SessionNotFoundError.
+- Existing native-source/packages/server/src/handlers/session.ts:170–177 maps only Session.NotFoundError to missingSession on export; message decode errors become server errors, not absence.
+- source/packages/server/src/handlers/session-error.ts:5–10 builds protocol SessionNotFoundError with exact sessionID and message. source/packages/protocol/src/errors.ts:138–145 defines tagged SessionNotFoundError, sessionID/message, HTTP404. Other404 classes have different tags/identity fields.
+- Existing native-source/packages/core/src/session/transfer.ts:57–63 first calls sessions.get(exactID) then messages. source/packages/core/src/session.ts:360 delegates get to session handle. source/packages/core/src/session/session.ts:52–56 raises Session.NotFoundError only when store.get returns no record.
+- source/packages/core/src/session/store.ts:95–98 queries SessionTable by exact ID, returning undefined if no row. This is global to that actual database, without cwd/project list filters; DB failures use Effect.orDie rather than the not-found branch. Existing active-session API is independent foreground-drain evidence.
+
+Minimal existing-interface approach to coordinate before code:
+
+1. Keep generic404/401/503/transport/parse/deadline/unknown-origin responses as APIError/exit5. Extend only the adapter-private response handling to recognize the pinned exact typed session-not-found body for the exact requested SID on read-only session/export paths. Do not classify arbitrary404 or persist raw error bodies. Actual wire JSON tag/envelope must first be observed against the pinned native binary; source TaggedError alone is not a substitute for wire evidence.
+2. On a verified origin/captured live backend, bracket typed absence with the existing native PID/version info checks, then existing OS/origin recheck and deadline. Return existing MissingHistory(native) only after that positive attestation. No new common field/method, registry or protocol; read-only operations never start a service or create a session.
+3. Absence of a DB row is not itself inactivity. Probe must still query the actual independent active-session map, including after typed absent get, and preserve busy first, live/unknown view and v1-dead/no-origin rules. A missing SID must not bypass an actual drain or activate/revive an old binding.
+4. Existing common recovery/materialization already consumes MissingHistory and writer receipt; use those paths. Unit/mock cases must prove wrong tag/SID/body/status, malformed/large/drip response, source/OS/version/deadline change stay uncertain; canonical data retained; no repeated writes. A bounded exact-native oracle should observe real unknown-SID typed absence, unavailable and wrong-origin controls, then official deletion of an owned synthetic native session with canonical checkpoint and ordinary CLI recovery to freshSID using the existing public writer. This is a new absence boundary, not a repeat of completed origin/restart/import campaigns. No user native history may be deleted.
+
+Unresolved before implementation: actual pinned wire encoding and behavior when active drain and session removal overlap. Prefer a small read-only native observation of a generated unknown SID and the existing active API before selecting exact private error handling. Do not alter common interfaces/requirements to avoid that verification. Full Core cross-harness routes/macOS/absent-backend startup remain open.

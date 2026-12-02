@@ -1,0 +1,113 @@
+{
+  "api": {
+    "initialize": {
+      "id": 1,
+      "result": {
+        "userAgent": "codex-tui/0.165.0 (Debian 12.0.0; aarch64) xterm-256color (task011_fixture; 0.0.0)",
+        "codexHome": "/tmp/first-codex/home/.codex",
+        "platformFamily": "unix",
+        "platformOs": "linux"
+      }
+    },
+    "thread_read": {
+      "id": 2,
+      "result": {
+        "thread": {
+          "id": "01a21eda-a8d6-79e2-9cee-4e570dc88b2e",
+          "environments": [
+            {
+              "environmentId": "local",
+              "cwd": "/tmp/first-codex/work",
+              "runtimeWorkspaceRoots": [
+                "/tmp/first-codex/work"
+              ]
+            }
+          ],
+          "extra": null,
+          "sessionId": "01a21eda-a8d6-79e2-9cee-4e570dc88b2e",
+          "forkedFromId": null,
+          "parentThreadId": null,
+          "preview": "TASK011_TUI_SYNTHETIC_PROMPT",
+          "ephemeral": false,
+          "section": null,
+          "sectionEnteredAt": null,
+          "projectId": null,
+          "historyMode": "paginated",
+          "modelProvider": "fixture",
+          "model": "fixture-model",
+          "reasoningEffort": null,
+          "createdAt": 1795813976,
+          "updatedAt": 1795813976,
+          "recencyAt": 1795813976,
+          "status": {
+            "type": "idle"
+          },
+          "path": "/tmp/first-codex/home/.codex/sessions/2026/11/27/rollout-2026-11-27T21-12-56-01a21eda-a8d6-79e2-9cee-4e570dc88b2e.jsonl",
+          "cwd": "/tmp/first-codex/work",
+          "cliVersion": "0.165.0",
+          "originator": "codex-tui",
+          "source": "vscode",
+          "canAcceptDirectInput": true,
+          "threadSource": "user",
+          "agentNickname": null,
+          "agentRole": null,
+          "gitInfo": null,
+          "name": null,
+          "daybreakEnabled": null,
+          "turns": []
+        },
+        "readState": {
+          "firstUnread": {
+            "type": "turn",
+            "turnId": "01a21eda-a92f-7ea2-ac94-9cc2c78d7494"
+          },
+          "revision": "a7de5755-6ed4-4b21-a168-bbd111e0b268"
+        }
+      }
+    },
+    "loaded": {
+      "id": 3,
+      "result": {
+        "data": [
+          "01a21eda-a8d6-79e2-9cee-4e570dc88b2e",
+          "01a21eda-a9cf-7981-899a-deb6150e8a97"
+        ],
+        "nextCursor": null
+      }
+    },
+    "peer_credentials": [
+      60,
+      0,
+      0
+    ]
+  },
+  "queue": {
+    "exit": 0,
+    "stdout": "Queued message 01a21eda-aa9d-7b11-808b-8c91a2feb479 for thread 01a21eda-a8d6-79e2-9cee-4e570dc88b2e.\n",
+    "stderr": "",
+    "session_id": "01a21eda-a8d6-79e2-9cee-4e570dc88b2e"
+  },
+  "reply_observed": true,
+  "status": 0,
+  "sent_exit": true,
+  "daemon_stop": {
+    "exit": 0,
+    "stdout": "{\"status\":\"stopped\",\"backend\":\"pid\",\"managedCodexPath\":\"/tmp/first-codex/home/.codex/packages/app-server-daemon/current/bin/codex\",\"managedCodexVersion\":\"0.165.0\",\"socketPath\":\"/tmp/first-codex/home/.codex/app-server-control/app-server-control.sock\",\"cliVersion\":\"0.165.0\"}\n",
+    "stderr": "{\"timestampMs\":1795813977288,\"processPid\":182,\"event\":\"shutdown_requested\",\"details\":{\"pid\":60}}\n"
+  },
+  "remaining_owned_native": [
+    {
+      "pid": 90,
+      "executable": "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/0.165.0-aarch64-unknown-linux-musl/bin/codex",
+      "argv": [
+        "/tmp/first-codex/home/.codex/packages/app-server-daemon/releases/0.165.0-aarch64-unknown-linux-musl/bin/codex",
+        "app-server",
+        "daemon",
+        "pid-update-loop",
+        ""
+      ],
+      "start_ticks": "19370095",
+      "terminated": true
+    }
+  ]
+}

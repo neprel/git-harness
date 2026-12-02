@@ -1,0 +1,86 @@
+{
+  "scope": "one fresh Core turn, one cold resume/clear, original finalization",
+  "actions": [
+    {
+      "phase": "fresh",
+      "label": "normal-theme",
+      "keys": [
+        "Enter"
+      ]
+    },
+    {
+      "phase": "fresh",
+      "label": "select-private-dummy-key",
+      "keys": [
+        "Up"
+      ]
+    },
+    {
+      "phase": "fresh",
+      "label": "confirm-private-dummy-key",
+      "keys": [
+        "Enter"
+      ]
+    },
+    {
+      "phase": "fresh",
+      "label": "normal-security-notes",
+      "keys": [
+        "Enter"
+      ]
+    },
+    {
+      "phase": "fresh",
+      "label": "select-generated-workspace-trust",
+      "keys": [
+        "Up"
+      ]
+    },
+    {
+      "phase": "fresh",
+      "label": "confirm-generated-workspace-trust",
+      "keys": [
+        "Enter"
+      ]
+    }
+  ],
+  "cli": [],
+  "views": [],
+  "forced_cleanup": true,
+  "result": "failed",
+  "error": "GitHarnessError('target has no registration file')",
+  "cleanup_tmux_exit": 0,
+  "known_remaining": [],
+  "known_processes": [
+    {
+      "pid": 65,
+      "created_at": 1795962075.0
+    },
+    {
+      "pid": 64,
+      "created_at": 1795962075.0
+    },
+    {
+      "pid": 76,
+      "created_at": 1795962075.55
+    },
+    {
+      "pid": 84,
+      "created_at": 1795962076.04
+    },
+    {
+      "pid": 120,
+      "created_at": 1795962077.87
+    },
+    {
+      "pid": 123,
+      "created_at": 1795962077.96
+    },
+    {
+      "pid": 124,
+      "created_at": 1795962077.96
+    }
+  ],
+  "cleanup_elapsed_seconds": 0.5731697520241141,
+  "cleanup_budget_exhausted": false
+}

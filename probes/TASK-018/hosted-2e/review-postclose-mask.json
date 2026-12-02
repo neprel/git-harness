@@ -1,0 +1,6 @@
+{
+  "exact_source": "1843bd3e",
+  "after_normal_close": true,
+  "failure_finally_result": "RuntimeError from closed renderer before controller JSON write",
+  "native_invocations": 0
+}

@@ -1,0 +1,19 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________ test_existing_tui_core_and_completed_turns __________________
+
+request = <FixtureRequest for <Function test_existing_tui_core_and_completed_turns>>
+tmp_path = PosixPath('/task026-suite-evidence/test_existing_tui_core_and_com0')
+
+    def test_existing_tui_core_and_completed_turns(request, tmp_path):
+        result = exercise(request, tmp_path / "antigravity-evidence")
+>       assert result["result"] == "passed"
+E       AssertionError: assert 'failed' == 'passed'
+E         
+E         - passed
+E         + failed
+
+/workspace/works/tests/native/test_antigravity.py:12: AssertionError
+=========================== short test summary info ============================
+FAILED tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns
+1 failed in 29.66s

@@ -1,0 +1,29 @@
+{
+  "tests": 2,
+  "passed": 0,
+  "failures": 2,
+  "errors": 0,
+  "skipped": 0,
+  "containers": 2,
+  "no_remaining_exact_image_containers": true,
+  "private_directory_mode": "0700",
+  "private_screens": {
+    "claude": {
+      "bytes": 737,
+      "sha256": "ddfaa01090455be18e4349b92a628c685ddabee84a43e5fef82c59726b3b6bef",
+      "mode": "0600"
+    },
+    "antigravity": {
+      "bytes": 2317,
+      "sha256": "a072432018bdd7a20288464e95f218294861fb34ba69938583564cdd9f4ca245",
+      "mode": "0600"
+    }
+  },
+  "native_replays_by_reviewer": 0,
+  "sha256": {
+    "remaining-two-results.json": "47a1e253ca397c056ae8dae8733e777d4f60b887351b33d48ead29c5178de677",
+    "remaining-two-driver.log": "47a1e253ca397c056ae8dae8733e777d4f60b887351b33d48ead29c5178de677",
+    "remaining-two-claude.json": "bc90fce876a6a70616d9d5fcf9ef1987eee71a5cff91208b8cc870d71e1d6dc0",
+    "remaining-two-antigravity.json": "962e97b86be4e8f225d6a526b50a5c2b2c92118c05e1598cba9988b52bf4bde9"
+  }
+}

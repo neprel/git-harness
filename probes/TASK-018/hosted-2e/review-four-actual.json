@@ -1,0 +1,21 @@
+{
+  "tests": 4,
+  "passed": 2,
+  "failures": 2,
+  "errors": 0,
+  "skipped": 0,
+  "containers": 3,
+  "local_positive_nodes": [
+    "tests/native/test_claude.py::test_channels_existing_tui",
+    "tests/native/test_pi.py::test_owned_core_composition"
+  ],
+  "no_remaining_exact_image_containers": true,
+  "native_replays_by_reviewer": 0,
+  "sha256": {
+    "remaining-four-results.json": "2f7bb05e3e5e5c7b0775910b1977bece9a9ef2fb568e5ad4fc440151e20df859",
+    "remaining-four-driver.log": "2f7bb05e3e5e5c7b0775910b1977bece9a9ef2fb568e5ad4fc440151e20df859",
+    "remaining-four-claude.json": "b15eb380a471d8ada15e951b0878975361237c05e1c58cefa4a6e9c9bbd296ad",
+    "remaining-four-pi.json": "d88f4a8bb457b6639828259b870c2e9a98b4816c649bffe4e26fbc9fe1cee938",
+    "remaining-four-antigravity.json": "809b83e3c730650bcb5c484c40576178cb9b0a5eca60af8036309a4ec149fb30"
+  }
+}

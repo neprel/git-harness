@@ -1,0 +1,402 @@
+"""Native-owned current-TUI observations, captured origin and conservative probes.
+
+No service, credential store or terminal-input authority. An empty/changed ID
+withdraws the old view; legacy Core replacement stays conservative while the
+same native process is alive. Current-ID source is the native status command.
+"""
+
+import hashlib
+import json
+import math
+import os
+import stat
+import uuid
+from dataclasses import asdict, replace
+from pathlib import Path
+
+import psutil
+
+from ...activation import Budget, private_runtime
+from ...defaults import DEFAULTS, Environment
+from ...history import HistoryConflict
+from ...processes import ProcessIdentity
+from ...session import (
+    NativeSession,
+    RuntimeOwner,
+    Target,
+    atomic_json,
+    mutation_lock,
+    process_alive,
+    resolve_target,
+)
+from ..base import Activity, DiscoverResult, ProbeResult
+from . import native, read_context
+from .history import VERSION, session_id
+
+REGISTRATION = "_GIT_HARNESS_ANTIGRAVITY_REGISTRATION"
+MARKER = "# git-harness:managed-antigravity:v1\n"
+LIMIT = 1024 * 1024
+_process = psutil.Process
+
+
+def _view_path(target, identity):
+    name = hashlib.sha256(f"{identity.pid}:{identity.created_at.hex()}".encode()).hexdigest()
+    return target.runtime_directory / ("antigravity-" + name + ".json")
+
+
+def _json(path):
+    fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | getattr(os, "O_NOFOLLOW", 0))
+    try:
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode) or info.st_size > LIMIT:
+            raise HistoryConflict("Antigravity integration metadata is not a bounded regular file")
+        with os.fdopen(os.dup(fd), "rb") as stream:
+            raw = stream.read(LIMIT + 1)
+    finally:
+        os.close(fd)
+    if len(raw) > LIMIT:
+        raise HistoryConflict("Antigravity integration metadata exceeds limit")
+    value = json.loads(raw)
+    if not isinstance(value, dict):
+        raise HistoryConflict("Antigravity integration metadata is invalid")
+    return value
+
+
+def selected(cwd, environment):
+    explicit = environment.get(REGISTRATION)
+    if explicit is not None:
+        path = Path(explicit)
+        if not path.is_absolute() or str(path.resolve()) != explicit:
+            raise HistoryConflict("Antigravity selected Core file is invalid")
+        return Target(path, cwd)
+    return resolve_target(DEFAULTS.target, cwd, Environment.from_environ(environment), create=True)
+
+
+def native_parent():
+    """Actual native ancestry/environment, never a later caller's HOME/cwd."""
+    if not native.SUPPORTED:
+        raise HistoryConflict("Antigravity native platform is unverified")
+    process = _process(os.getppid())
+    for _ in range(8):
+        executable = Path(process.exe()).resolve(strict=True)
+        if executable.stat().st_size == 263738080:
+            with executable.open("rb") as stream:
+                matches = hashlib.file_digest(stream, "sha256").hexdigest() == native.PIN
+            if matches:
+                break
+        process = process.parent()
+        if process is None:
+            raise HistoryConflict("Antigravity native callback parent is missing")
+    else:
+        raise HistoryConflict("Antigravity native callback parent is unverified")
+    cwd = Path(process.cwd()).resolve(strict=True)
+    if process.uids().real != os.geteuid():
+        raise HistoryConflict("Antigravity callback workspace differs from native origin")
+    environment = process.environ()
+    home = Path(environment["HOME"])
+    if not home.is_absolute():
+        raise HistoryConflict("Antigravity native HOME is invalid")
+    return process, cwd, home.resolve(strict=True), environment
+
+
+def parent(payload):
+    process, cwd, home, environment = native_parent()
+    if payload.get("cwd") != str(cwd):
+        raise HistoryConflict("Antigravity callback workspace differs from native origin")
+    return process, cwd, home, environment
+
+
+def observe(payload, timeout=1.0):
+    """Called by native statusLine only. Publish no identity for an unstarted UI."""
+    budget = Budget(timeout)
+    if not isinstance(payload, dict) or payload.get("version") != VERSION:
+        raise HistoryConflict("Antigravity status payload version is unverified")
+    process, cwd, home, environment = parent(payload)
+    sid = payload.get("conversation_id")
+    if sid != "":
+        session_id(sid)
+    if payload.get("session_id", sid) != sid:
+        raise HistoryConflict("Antigravity status identity aliases disagree")
+    identity = ProcessIdentity(process.pid, process.create_time())
+    callback = _process(os.getpid())
+    stamp = (callback.create_time(), callback.pid)
+    target = selected(cwd, environment)
+    target.path.parent.mkdir(parents=True, exist_ok=True)
+    private_runtime(target)
+    path = _view_path(target, identity)
+    with mutation_lock(target, budget.remaining()):
+        previous = _json(path) if path.exists() else None
+        if previous and tuple(previous["callback"]) >= stamp:
+            return None  # Delayed/duplicate observation cannot revive an older view.
+        generation = (
+            previous["generation"]
+            if previous and previous["native_id"] == sid
+            else uuid.uuid4().hex
+        )
+        model_id = payload["model"].get("id") if isinstance(payload.get("model"), dict) else None
+        value = {
+            "version": 1,
+            "native_id": sid,
+            "process": asdict(identity),
+            "cwd": str(cwd),
+            "home": str(home),
+            "target": str(target.path),
+            "generation": generation,
+            "callback": list(stamp),
+            "state": payload.get("agent_state"),
+            "model_id": model_id if isinstance(model_id, str) else None,
+        }
+        if previous and "checkpoint" in previous:
+            # First original Core authority stays immutable across same-process switches.
+            value["checkpoint"] = previous["checkpoint"]
+        if previous and previous["generation"] == generation and "pending_stop" in previous:
+            value["pending_stop"] = previous["pending_stop"]
+        atomic_json(path, value)
+    if not sid:
+        return None
+    context = {
+        "version": 1,
+        "native_id": sid,
+        "home": str(home),
+        "target": str(target.path),
+        "view": str(path),
+        "generation": generation,
+        "process": asdict(identity),
+    }
+    owner_context = "antigravity-owned-v1:" + json.dumps(
+        context, sort_keys=True, separators=(",", ":")
+    )
+    session = NativeSession(
+        "antigravity",
+        sid,
+        cwd,
+        history_path=home / ".gemini/antigravity-cli/conversations" / (sid + ".db"),
+        owner=RuntimeOwner("", identity, owner_context),
+        history_context=read_context.encode(NativeSession("antigravity", sid, cwd), home),
+    )
+    if environment.get("TMUX_PANE"):
+        from ...tmux import TmuxTransport
+
+        # Optional pane discovery must leave time for ordinary registration.
+        endpoints = TmuxTransport().discover_current(
+            session, environment, min(0.1, budget.remaining() / 4)
+        )
+        session = replace(session, endpoints=endpoints)
+    return DiscoverResult(
+        session, ("native statusLine ID", "pinned original parent", "captured profile")
+    )
+
+
+def context(session):
+    prefix = "antigravity-owned-v1:"
+    if session.owner is None or not session.owner.runtime_id.startswith(prefix):
+        raise HistoryConflict("Antigravity captured original owner is missing")
+    if len(session.owner.runtime_id.encode()) > 65536:
+        raise HistoryConflict("Antigravity captured original owner exceeds limit")
+    value = json.loads(session.owner.runtime_id[len(prefix) :])
+    if not isinstance(value, dict) or set(value) != {
+        "version",
+        "native_id",
+        "home",
+        "target",
+        "view",
+        "generation",
+        "process",
+    }:
+        raise HistoryConflict("Antigravity captured origin is missing")
+    if value["version"] != 1 or value["native_id"] != session_id(session.session_id):
+        raise HistoryConflict("Antigravity captured identity differs")
+    for key in ("home", "target", "view"):
+        if not isinstance(value[key], str) or not Path(value[key]).is_absolute():
+            raise HistoryConflict("Antigravity captured path is invalid")
+    process = value["process"]
+    try:
+        generation = value["generation"]
+        if not isinstance(generation, str) or uuid.UUID(hex=generation).hex != generation:
+            raise ValueError
+    except ValueError as error:
+        raise HistoryConflict("Antigravity captured generation is invalid") from error
+    if (
+        not isinstance(process, dict)
+        or set(process) != {"pid", "created_at"}
+        or type(process["pid"]) is not int
+        or process["pid"] <= 0
+        or type(process["created_at"]) not in (int, float)
+        or not math.isfinite(process["created_at"])
+        or process["created_at"] <= 0
+    ):
+        raise HistoryConflict("Antigravity captured process or generation is invalid")
+    identity = ProcessIdentity(process["pid"], float(process["created_at"]))
+    target = Target(Path(value["target"]), session.launch_directory)
+    if Path(value["view"]) != _view_path(target, identity):
+        raise HistoryConflict("Antigravity captured view locator differs")
+    expected = (
+        Path(value["home"]) / ".gemini/antigravity-cli/conversations" / (session.session_id + ".db")
+    )
+    # Core restores opaque context; transient NativeSession locators are not
+    # persisted independently. Reconstruct from the original captured HOME/ID.
+    if session.history_path is not None and session.history_path != expected:
+        raise HistoryConflict("Antigravity captured history path differs")
+    if read_context.home(session) != Path(value["home"]):
+        raise HistoryConflict("Antigravity captured history profile differs from original owner")
+    if asdict(session.owner.process) != process:
+        raise HistoryConflict("Antigravity captured original process differs")
+    return value
+
+
+def effective_status(process, cwd, home):
+    """Validate the original Native process's session override before HOME defaults."""
+    arguments = process.cmdline()[1:]
+    overrides = []
+    index = 0
+    while index < len(arguments):
+        argument = arguments[index]
+        if argument == "--":
+            break
+        if argument in {"--settings", "-settings"}:
+            index += 1
+            if index == len(arguments):
+                raise HistoryConflict("Antigravity session settings argument is missing")
+            overrides.append(arguments[index])
+        elif argument.startswith(("--settings=", "-settings=")):
+            overrides.append(argument.split("=", 1)[1])
+        index += 1
+    if len(overrides) > 1:
+        raise HistoryConflict("Antigravity repeated session settings are unverified")
+    value = {}
+    if overrides:
+        selected = overrides[0]
+        if not selected or len(selected.encode()) > LIMIT:
+            raise HistoryConflict("Antigravity session settings exceed limit")
+        if selected.lstrip().startswith("{"):
+            value = json.loads(selected)
+            if not isinstance(value, dict):
+                raise HistoryConflict("Antigravity session settings are invalid")
+        else:
+            path = Path(selected)
+            if not path.is_absolute():
+                path = cwd / path
+            value = _json(path.resolve(strict=True))
+    if "statusLine" not in value:
+        path = home / ".gemini/antigravity-cli/settings.json"
+        value = _json(path.resolve(strict=True))
+    return value.get("statusLine")
+
+
+def current(session, timeout):
+    budget = Budget(timeout)
+    value = context(session)
+    if session.owner is None or asdict(session.owner.process) != value["process"]:
+        raise HistoryConflict("Antigravity captured owner differs")
+    if process_alive(session.owner.process) is False:
+        return ProbeResult(False, Activity.OFFLINE, "original Antigravity process ended")
+    process = _process(session.owner.process.pid)
+    if not native._same(process, session):
+        raise HistoryConflict("Antigravity current native owner is unverified")
+    with Path(process.exe()).open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != native.PIN:
+            raise HistoryConflict("Antigravity current executable changed")
+    view = _json(Path(value["view"]))
+    if any(
+        view.get(key) != value[key]
+        for key in ("native_id", "process", "home", "target", "generation")
+    ) or view.get("cwd") != str(session.launch_directory):
+        raise HistoryConflict("Antigravity current conversation changed or became unknown")
+    status = effective_status(process, session.launch_directory, Path(value["home"]))
+    if (
+        not isinstance(status, dict)
+        or status.get("enabled", True) is not True
+        or MARKER not in status.get("command", "")
+    ):
+        raise HistoryConflict("Antigravity current-ID integration is disabled or changed")
+    budget.remaining()
+    if view != _json(Path(value["view"])) or not native._same(process, session):
+        raise HistoryConflict("Antigravity native view changed during observation")
+    state = view.get("state")
+    activity = {
+        "idle": Activity.IDLE,
+        "working": Activity.BUSY,
+        "tool_use": Activity.BUSY,
+        "reviewing": Activity.WAITING,
+    }.get(state, Activity.UNKNOWN)
+    return ProbeResult(
+        True if activity != Activity.UNKNOWN else None,
+        activity,
+        "native current-ID observation",
+        safe_queue=state in {"idle", "working"},
+    )
+
+
+def selected_model(session, timeout):
+    """Read the selected ID from the same verified native status observation."""
+    budget = Budget(timeout)
+    path = Path(context(session)["view"])
+    view = _json(path)
+    if current(session, budget.remaining()).available is not True:
+        raise HistoryConflict("Antigravity current selected model owner is unavailable")
+    if view != _json(path):
+        raise HistoryConflict("Antigravity selected model changed during observation")
+    model = view.get("model_id")
+    if not isinstance(model, str) or not model:
+        raise HistoryConflict("Antigravity current selected model is unavailable")
+    return model
+
+
+def require_inactive_profile(target, home, owners=(), *, executable=None, budget=None):
+    """Check actual known original owners/views for this target/profile only.
+
+    Optional writer check also finds normal Native clients for this exact HOME.
+    No new registry or file-existence inactivity claim.
+    An unstarted TUI with an empty ID is still a writer while its process lives.
+    """
+    from ...session import read_registration, registered_owner
+
+    def inactive(identity):
+        if process_alive(identity) is not False:
+            raise HistoryConflict("Antigravity known native writer is active or unknown")
+
+    for identity in owners:
+        inactive(identity)
+    for path in target.runtime_directory.glob("antigravity-*.json"):
+        value = _json(path)
+        if value.get("home") != str(home.resolve()):
+            continue
+        process = value.get("process")
+        if not isinstance(process, dict) or set(process) != {"pid", "created_at"}:
+            raise HistoryConflict("Antigravity known writer metadata is invalid")
+        inactive(ProcessIdentity(**process))
+    if target.path.exists():
+        data = read_registration(target)
+        if data["harness"] == "antigravity":
+            owner, alive = registered_owner(target, data)
+            if owner is None or alive is not False:
+                raise HistoryConflict("Antigravity registered writer is active or unknown")
+
+    if executable is not None:
+        # Another workspace can share the same Native profile/index/cache.
+        # Match only known Native client identities; never inspect other stores.
+        try:
+            for process in psutil.process_iter(["exe", "name", "uids"]):
+                if budget is not None:
+                    budget.remaining()
+                info = process.info
+                if info.get("exe") != str(executable) and str(info.get("name", "")).lower() not in {
+                    "agy",
+                    "antigravity",
+                }:
+                    continue
+                uids = info.get("uids")
+                if uids is None:
+                    raise HistoryConflict("Antigravity native writer identity is unknown")
+                if uids.real != os.geteuid():
+                    continue
+                try:
+                    selected_home = process.environ().get("HOME")
+                    if not selected_home or not Path(selected_home).is_absolute():
+                        raise HistoryConflict("Antigravity native writer profile is unknown")
+                    if Path(selected_home).resolve() == home.resolve():
+                        raise HistoryConflict("Antigravity native destination profile is active")
+                except (psutil.NoSuchProcess, psutil.ZombieProcess):
+                    continue
+        except psutil.Error as error:
+            raise HistoryConflict("Antigravity native profile inactivity is unknown") from error

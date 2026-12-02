@@ -1,0 +1,326 @@
+"""The cycle mock rejects missing, duplicate, reordered and wrong-role context."""
+
+import copy
+import json
+import urllib.error
+import urllib.request
+
+import pytest
+
+from tests.native import cycle_protocol as p
+
+
+def body(phase):
+    name = p.ORDER[phase]
+    messages = [{"role": role, "content": value} for role, value in p.expected(phase)]
+    if name == "antigravity":
+        return {
+            "contents": [
+                {
+                    "role": "model" if message["role"] == "assistant" else message["role"],
+                    "parts": [{"text": message["content"]}],
+                }
+                for message in messages
+            ]
+        }, "gemini"
+    result = {"model": p.MODELS[name], "messages": messages, "stream": True}
+    if name == "codex":
+        result["input"] = [
+            {
+                "type": "message",
+                "role": message["role"],
+                "content": [
+                    {
+                        "type": "input_text" if message["role"] == "user" else "output_text",
+                        "text": message["content"],
+                    }
+                ],
+            }
+            for message in result.pop("messages")
+        ]
+        result["client_metadata"] = {
+            "thread_id": "current",
+            "session_id": "current",
+            "turn_id": "turn",
+            "x-codex-turn-metadata": json.dumps(
+                {
+                    "thread_id": "current",
+                    "session_id": "current",
+                    "turn_id": "turn",
+                    "request_kind": "turn",
+                }
+            ),
+        }
+    return result, "responses" if name == "codex" else "messages" if name == "claude" else "chat"
+
+
+def state_for(phase):
+    state = p.State()
+    state.begin(0, "initial")
+    for index in range(1, phase + 1):
+        state.begin(index, "current")
+        if index < phase:
+            value, protocol = body(index)
+            state.admit(value, protocol)
+    return state
+
+
+def test_exact_five_switch_context_and_single_fixed_reply_each():
+    state = p.State()
+    state.begin(0, "initial")
+    with pytest.raises(ValueError, match="zero model"):
+        state.admit(*body(1))
+    for phase in range(1, 6):
+        state.begin(phase, "current")
+        value, protocol = body(phase)
+        assert state.admit(value, protocol) == p.REPLIES[phase]
+        with pytest.raises(ValueError, match="ceiling"):
+            state.admit(value, protocol)
+    assert state.main == [0, 1, 1, 1, 1, 1]
+    assert not any(state.aux)
+
+
+@pytest.mark.parametrize("phase", range(1, 6))
+@pytest.mark.parametrize("change", ["missing", "duplicate", "order", "role", "text"])
+def test_changed_imported_context_is_not_echoed_as_a_positive(phase, change):
+    state = state_for(phase)
+    value, protocol = body(phase)
+    field = (
+        "contents" if protocol == "gemini" else "input" if protocol == "responses" else "messages"
+    )
+    messages = value[field]
+    if change == "missing":
+        messages.pop(0)
+    elif change == "duplicate":
+        messages.insert(0, copy.deepcopy(messages[0]))
+    elif change == "order":
+        messages[:2] = reversed(messages[:2])
+    elif change == "role":
+        messages[0]["role"] = "assistant" if protocol != "gemini" else "model"
+    else:
+        key = "parts" if protocol == "gemini" else "content"
+        messages[0][key] = (
+            [{"text": "changed"}]
+            if protocol == "gemini"
+            else (
+                [{"type": "input_text", "text": "changed"}]
+                if protocol == "responses"
+                else "changed"
+            )
+        )
+    with pytest.raises(ValueError):
+        state.admit(value, protocol)
+    assert state.main[phase] == 0
+
+
+def test_current_root_identity_and_phase_cannot_be_invented():
+    state = p.State()
+    with pytest.raises(ValueError):
+        state.begin(2, "unpaired")
+    state = state_for(5)
+    value, protocol = body(5)
+    value["client_metadata"]["session_id"] = "unrelated"
+    with pytest.raises(ValueError, match="identity"):
+        state.admit(value, protocol)
+    assert state.main[5] == 0
+
+
+@pytest.mark.parametrize("phase", [1, 2, 5])
+def test_known_title_is_bounded_and_never_counts_as_main(phase):
+    state = state_for(phase)
+    value, protocol = body(phase)
+    if phase == 1:
+        value["messages"] = [
+            {
+                "role": "user",
+                "content": [
+                    {
+                        "type": "text",
+                        "text": p.CLAUDE["title_template"].format(payload=p.USERS[phase]),
+                    }
+                ],
+            }
+        ]
+    elif phase == 2:
+        value["messages"] = [
+            {"role": "system", "content": p.WIRE["opencode_title_system"]},
+            {"role": "user", "content": p.USERS[0]},
+        ]
+    else:
+        value["input"] = [
+            {
+                "type": "message",
+                "role": "user",
+                "content": [{"type": "input_text", "text": p.TITLE_PREFIX + p.USERS[phase]}],
+            }
+        ]
+        value["text"] = p.TITLE_FORMAT
+        metadata = value["client_metadata"]
+        metadata["thread_id"] = metadata["session_id"] = "title-thread"
+        metadata["x-codex-turn-metadata"] = json.dumps(
+            {
+                "thread_id": "title-thread",
+                "session_id": "title-thread",
+                "turn_id": "turn",
+                "request_kind": "turn",
+                "thread_source": "thread_title",
+            }
+        )
+    state.admit(value, protocol)
+    assert state.main[phase] == 0 and state.aux[phase] == 1
+    with pytest.raises(ValueError, match="ceiling"):
+        state.admit(value, protocol)
+    altered = copy.deepcopy(value)
+    key = "input" if phase == 5 else "messages"
+    altered[key][-1]["content"] = "unrecognized title payload"
+    with pytest.raises(ValueError):
+        state_for(phase).admit(altered, protocol)
+
+
+def test_unknown_gemini_auxiliary_bytes_cannot_consume_main_or_aux_budget():
+    state = state_for(4)
+    with pytest.raises(ValueError):
+        state.admit_gemini_title(b"unknown title")
+    assert not state.main[4] and not state.aux[4]
+
+
+def test_codex_known_wrapped_title_keeps_exact_last_user_identity_and_ceiling():
+    value, protocol = body(5)
+    metadata = value["client_metadata"]
+    metadata["thread_id"] = metadata["session_id"] = "title-thread"
+    turn = json.loads(metadata["x-codex-turn-metadata"])
+    turn.update(thread_id="title-thread", session_id="title-thread", thread_source="thread_title")
+    metadata["x-codex-turn-metadata"] = json.dumps(turn)
+    value["text"] = p.TITLE_FORMAT
+    value["input"] = [
+        {"role": "developer", "content": "native wrapper modeled; never main context"},
+        {"role": "developer", "content": "native wrapper modeled"},
+        {"role": "user", "content": "native environment modeled"},
+        {
+            "type": "message",
+            "role": "user",
+            "content": [{"type": "input_text", "text": p.TITLE_PREFIX + p.USERS[5]}],
+        },
+    ]
+    state = state_for(5)
+    assert state.admit(value, protocol) == p.TITLE_REPLY
+    assert state.main[5] == 0 and state.aux[5] == 1
+    with pytest.raises(ValueError, match="ceiling"):
+        state.admit(value, protocol)
+    for change in ("payload", "type", "schema", "root", "source", "last_user"):
+        altered = copy.deepcopy(value)
+        if change == "payload":
+            altered["input"][-1]["content"][0]["text"] += "/quit"
+        elif change == "type":
+            altered["input"][-1]["content"][0]["type"] = "output_text"
+        elif change == "schema":
+            altered["text"] = {}
+        elif change == "root":
+            altered["client_metadata"]["session_id"] = "current"
+        elif change == "source":
+            turn["thread_source"] = "other"
+            altered["client_metadata"]["x-codex-turn-metadata"] = json.dumps(turn)
+        else:
+            altered["input"].append({"role": "user", "content": "/quit"})
+        with pytest.raises(ValueError):
+            state_for(5).admit(altered, protocol)
+
+
+@pytest.mark.parametrize("phase", [1, 2, 3, 4, 5])
+def test_loopback_envelope_returns_fixed_reply_and_refuses_duplicate(phase):
+    from tests.native.cycle_provider import provider
+
+    with provider() as server:
+        server.state = state_for(phase)
+        value, protocol = body(phase)
+        value["stream"] = phase == 5
+        path = {
+            "messages": "/v1/messages?beta=true",
+            "chat": "/v1/chat/completions",
+            "responses": "/v1/responses",
+            "gemini": p.gemini.PREFIX + ":generateContent",
+        }[protocol]
+        headers = {"Content-Type": "application/json", "Authorization": "Bearer local-dummy"}
+        if phase == 4:
+            headers["x-goog-api-key"] = "local-dummy"
+        request = urllib.request.Request(
+            server.url + path, json.dumps(value).encode(), headers=headers
+        )
+        with urllib.request.urlopen(request, timeout=2) as response:
+            assert p.REPLIES[phase] in response.read().decode()
+        assert server.state.main[phase] == 1
+        server.assert_clean()
+        with pytest.raises(urllib.error.HTTPError) as error:
+            urllib.request.urlopen(request, timeout=2)
+        assert error.value.code == 400 and server.state.main[phase] == 1
+        assert server.rejections
+        if phase != 4:
+            assert len(server.refusal_facts) == 1
+            fact = server.refusal_facts[0]
+            assert fact["phase"] == phase and fact["protocol"] == protocol
+            assert fact["error_type"] == "ValueError" and fact["error_site"]
+
+
+def test_verified_destination_model_discovery_is_metadata_only_and_bounded():
+    from tests.native.cycle_provider import provider
+
+    with provider() as server:
+        request = urllib.request.Request(
+            server.url + "/v1beta/models", headers={"x-goog-api-key": "local-dummy"}
+        )
+        with urllib.request.urlopen(request, timeout=2) as response:
+            value = json.load(response)
+        assert value["models"][0]["name"] == "models/" + p.gemini.MODEL
+        assert server.discoveries == 1 and not any(server.state.main)
+        with pytest.raises(urllib.error.HTTPError):
+            urllib.request.urlopen(request, timeout=2)
+        assert server.discoveries == 1 and not any(server.state.main)
+
+
+@pytest.mark.parametrize(
+    "last,field",
+    [
+        (p.USERS[5], "last_user_known"),
+        (p.TITLE_PREFIX + p.USERS[5], "title_prompt_known"),
+        (p.USERS[5] + "/quit", "last_user_known_plus_quit"),
+        ("/quit", "last_user_is_quit"),
+    ],
+)
+def test_refusal_facts_classify_only_fixed_templates_without_exporting_body(last, field):
+    from tests.native.cycle_provider import refusal_shape
+
+    value, protocol = body(5)
+    secret = "NEVER_EXPORT_BODY_OR_ERROR"
+    value["input"][-1]["content"][0]["text"] = last
+    value["private"] = secret
+    try:
+        raise ValueError(secret)
+    except ValueError as error:
+        fact = refusal_shape(value, protocol, 2, state_for(5), error)
+    assert fact[field] == (True if field == "last_user_is_quit" else [5])
+    assert fact["current_root"] and fact["model_matches"]
+    assert (
+        fact["error_site"][0]
+        == "test_refusal_facts_classify_only_fixed_templates_without_exporting_body"
+    )
+    serialized = json.dumps(fact)
+    assert secret not in serialized and last not in serialized
+    assert p.USERS[5] not in serialized and "current" not in fact.values()
+
+
+def test_refusal_facts_accept_malformed_shapes_without_exposing_unknown_values():
+    from tests.native.cycle_provider import refusal_shape
+
+    secret = "NEVER_EXPORT_UNKNOWN_VALUES"
+    value = {
+        "input": [{"role": [secret]}, {"role": "user", "content": {secret: secret}}],
+        "client_metadata": {"x-codex-turn-metadata": json.dumps({"thread_source": [secret]})},
+    }
+    fact = refusal_shape(value, "responses", 2, state_for(5), ValueError(secret))
+    assert fact["input_roles"] == ["other", "user"]
+    assert fact["thread_source"] == "other"
+    assert not fact["last_user_known"] and not fact["title_prompt_known"]
+    assert secret not in json.dumps(fact)
+    value["client_metadata"] = [secret]
+    value["input"] = secret
+    assert refusal_shape(value, "responses", 2, state_for(5), ValueError())["input_roles"] == []

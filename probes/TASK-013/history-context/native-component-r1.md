@@ -1,0 +1,11 @@
+# Native context R1 correction
+
+Product `190ef283602cf012461030d4b545819bd6073aed`, original `730b5a10c2ca7ad056d883f4d4c689d19c5f3c88`. Original reviewer finding: [report](../history-context-review/native-component-round1.md).
+
+Provided in-memory context now must equal the actual selected backend PID/birth before enrolled export. Coarse service-file/:memory: origin equality is not enough. Unbound memory context keeps its existing exact-instance connection check. The same confirmed omission applied to provided context on enrolled activity probes, which previously ignored it: those now parse and validate its capturedcwd/origin and exact memory instance before querying activity. No-context livev1 behavior, boot/namespace, nativeprefix, selectedproof/owner precedence and instance-bound SEND are unchanged. No schema/interface/newpolicy.
+
+374 focused origin/API/witness/registration/activation/launch/synchronization tests pass on macOS3.12.13; Ruff passes. Real local HTTP export/codec plus modeled verified origin/native connection tests independently cover read and probe for same, wrongbirth and wrongPID. Correct mismatch returns uncertain/UNKNOWN before any HTTP request; same-instance read and fresh idle activity succeed.
+
+[Immutable original control](r1-control.log) imports exact730b archive and overlays only the new origin tests. Four expected failures reproduce wrongPID/birth acceptance independently in enrolled read and activity; two same-instance preservation cases pass. See r1-control.json and r1-control.py. The earlier reviewer acceptance-style reproducer remains preserved unchanged and asserts the old defect, so it is not a corrected regression oracle.
+
+Reproduce from works/: `uv run --locked python ../probes/TASK-013/history-context/r1-control.py`; focused command selects unit_opencode_origin/API/witness/registration/activation/launch and integration_synchronization. No new full/Linux/build/native campaign for this correction. Earlier1592Mac/Linux/29dist/59wheel evidence stays qualified to730b; it does not establish the corrected source. All executor checks ended/nativeclear; request original reviewer before the bounded actual restart/import oracle. Publicwrite stillUnsupported; no fullCHANGE006/TASK013 acceptance. Owner AGENTS.md/LICENSE untouched.

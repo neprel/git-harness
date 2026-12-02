@@ -1,0 +1,17 @@
+{
+  "wheel_source_matches": [
+    "git_harness/cli.py",
+    "git_harness/commands/stop.py",
+    "git_harness/worker_gc.py"
+  ],
+  "sdist_source_doc_matches": [
+    "README.md",
+    "src/git_harness/cli.py",
+    "src/git_harness/commands/stop.py",
+    "src/git_harness/worker_gc.py"
+  ],
+  "artifacts": {
+    "dist/git_harness-0.1.0-py3-none-any.whl": "f14d3857bf21ed8fbe82d98daeabff6c94323aaff2575769a7e8776402e4abb6",
+    "dist/git_harness-0.1.0.tar.gz": "e4d2a51d6e576aa92cfd06fc9bfd4770e597631fc20c6017f2e18bf365992c3c"
+  }
+}

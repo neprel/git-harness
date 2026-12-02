@@ -1,0 +1,31 @@
+{
+  "name": "run_command",
+  "native_request_bytes": 41137,
+  "native_request_sha256": "72925038ad8777def7bb14b83e05c18c58b6fce90c7c8499d5fb0e959a20d284",
+  "parameters": {
+    "properties": {
+      "CommandLine": {
+        "type": "STRING"
+      },
+      "IsDaemon": {
+        "type": "BOOLEAN"
+      },
+      "NotificationTimeoutSeconds": {
+        "type": "INTEGER"
+      },
+      "WaitMsBeforeAsync": {
+        "type": "INTEGER"
+      },
+      "toolSummary": {
+        "type": "STRING"
+      }
+    },
+    "required": [
+      "CommandLine",
+      "WaitMsBeforeAsync",
+      "toolSummary"
+    ],
+    "type": "OBJECT"
+  },
+  "source_commit": "2fa0bfa52369c4e2b4346089c122b95865f61caa"
+}

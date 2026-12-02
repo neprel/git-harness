@@ -1,0 +1,172 @@
+{
+  "views": [
+    {
+      "name": "new-a",
+      "target": "/tmp/task011-owned/work/core-a.json",
+      "expected_sid": null,
+      "core": {
+        "pid": 49,
+        "created_at": 1795940311.0
+      },
+      "descriptor": {
+        "agent_id": "synchronic-smelt-tegh",
+        "codex": {
+          "session_id": "01a22662-6489-7521-9512-a0e084b09018",
+          "socket": "/tmp/gh-codex-ul93i4tu/control.sock"
+        },
+        "harness": "codex"
+      },
+      "original_owner": {
+        "agent_id": "synchronic-smelt-tegh",
+        "process": {
+          "pid": 53,
+          "created_at": 1795940311.31
+        },
+        "runtime_id": "codex:01a22662-6489-7521-9512-a0e084b09018"
+      },
+      "launch_intent": {
+        "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+        "child": {
+          "created_at": 1795940311.09,
+          "pid": 51
+        },
+        "harness": "codex",
+        "parent": {
+          "created_at": 1795940311.0,
+          "pid": 49
+        },
+        "previous": null,
+        "session_id": null,
+        "version": 1
+      },
+      "tui": {
+        "pid": 75,
+        "created_at": 1795940311.58
+      },
+      "native_argv": [
+        "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+        "app-server",
+        "--listen",
+        "unix:///tmp/gh-codex-ul93i4tu/control.sock"
+      ],
+      "tui_argv": [
+        "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+        "--remote",
+        "unix:///tmp/gh-codex-ul93i4tu/control.sock"
+      ],
+      "loaded_root_before_inference": true,
+      "known_native_writer_fd": true,
+      "timer": {
+        "id": "723755c50251467ea9dcab97e68f80f5",
+        "pid": 125,
+        "created_at": 1795940312.88,
+        "agent_id": "synchronic-smelt-tegh",
+        "cwd": "/tmp/task011-owned/work",
+        "command": [
+          "/tmp/task011-installed/bin/python",
+          "-I",
+          "-m",
+          "git_harness",
+          "timer",
+          "--target",
+          "/tmp/task011-owned/work/core-a.json",
+          "--every",
+          "1h",
+          "--name",
+          "new-a"
+        ],
+        "name": "new-a",
+        "status": "running"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "timer",
+        "--target",
+        "/tmp/task011-owned/work/core-a.json",
+        "--every",
+        "1h",
+        "--background",
+        "--name",
+        "new-a"
+      ],
+      "exit": 0,
+      "stdout": "timers: 723755c50251467ea9dcab97e68f80f5 new-a PID 125\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "check",
+        "--target",
+        "/tmp/task011-owned/work/core-a.json",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"agent_id\": \"synchronic-smelt-tegh\", \"available\": true, \"harness\": \"codex\", \"history\": {\"status\": \"disabled\"}, \"session_id\": \"01a22662-6489-7521-9512-a0e084b09018\", \"status\": \"idle\", \"target\": \"/tmp/task011-owned/work/core-a.json\", \"timers\": [{\"agent_id\": \"synchronic-smelt-tegh\", \"command\": [\"/tmp/task011-installed/bin/python\", \"-I\", \"-m\", \"git_harness\", \"timer\", \"--target\", \"/tmp/task011-owned/work/core-a.json\", \"--every\", \"1h\", \"--name\", \"new-a\"], \"created_at\": 1795940312.88, \"cwd\": \"/tmp/task011-owned/work\", \"id\": \"723755c50251467ea9dcab97e68f80f5\", \"name\": \"new-a\", \"pid\": 125, \"status\": \"running\"}], \"transports\": [{\"available\": true, \"name\": \"native\"}], \"watchers\": []}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "message",
+        "--target",
+        "/tmp/task011-owned/work/core-a.json",
+        "TASK011_CORE_IDLE"
+      ],
+      "exit": 0,
+      "stdout": "/tmp/task011-owned/work/core-a.json: native accepted: native queue admission acknowledged\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "message",
+        "--target",
+        "/tmp/task011-owned/work/core-a.json",
+        "TASK011_CORE_BUSY"
+      ],
+      "exit": 0,
+      "stdout": "/tmp/task011-owned/work/core-a.json: native accepted: native queue admission acknowledged\n",
+      "stderr": ""
+    }
+  ],
+  "forced_cleanup": [
+    {
+      "pid": 53,
+      "created_at": 1795940311.31
+    },
+    {
+      "pid": 75,
+      "created_at": 1795940311.58
+    },
+    {
+      "pid": 125,
+      "created_at": 1795940312.88
+    },
+    {
+      "pid": 49,
+      "created_at": 1795940311.0
+    }
+  ],
+  "known_native": [
+    {
+      "pid": 53,
+      "created_at": 1795940311.31
+    },
+    {
+      "pid": 75,
+      "created_at": 1795940311.58
+    }
+  ],
+  "native_turn_limit": 6,
+  "known_workers": [
+    {
+      "pid": 125,
+      "created_at": 1795940312.88
+    }
+  ],
+  "result": "failed",
+  "error": "AssertionError('bounded native observation did not become true')",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/owned-core-controller.py\", line 382, in <module>\n    a.wait(lambda: (OUT / \"busy-provider-entered\").exists() and a.probe().status == Activity.BUSY)\n  File \"/tmp/owned-core-controller.py\", line 253, in wait\n    raise AssertionError(\"bounded native observation did not become true\")\nAssertionError: bounded native observation did not become true\n",
+  "remaining_known_native": []
+}

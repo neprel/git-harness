@@ -1,0 +1,24 @@
+61    connect(16, {sa_family=AF_INET, sin_port=htons(39465), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+61    sendto(16, "HEAD / HTTP/1.1\r\nConnection: keep-alive\r\nUser-Agent: Bun/1.4.0\r\nAccept: */*\r\nHost: 127.0.0.1:39465\r\nAccept-Encoding: gzip, deflate, br, zstd\r\n\r\n", 144, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 144
+56    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=63, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+56    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=64, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+56    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=65, si_uid=0, si_status=128, si_utime=0, si_stime=0} ---
+61    connect(16, {sa_family=AF_INET, sin_port=htons(39465), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+61    sendto(16, "POST /v1/messages?beta=true HTTP/1.1\r\nAccept: application/json\r\nContent-Type: application/json\r\nUser-Agent: claude-cli/2.1.209 (external, sdk-cli)\r\nX-Claude-Code-Session-Id: 41f7a2b6-1e07-4358-b2d2-e3a481f390bb\r\nX-Stainless-Arch: arm64\r\nX-Stainless-Lang: j"..., 4993, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 4993
+60    --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=56, si_uid=0} ---
+60    --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=56, si_uid=0} ---
+61    connect(16, {sa_family=AF_INET, sin_port=htons(39465), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+61    sendto(16, "POST /v1/messages?beta=true HTTP/1.1\r\nAccept: application/json\r\nContent-Type: application/json\r\nUser-Agent: claude-cli/2.1.209 (external, sdk-cli)\r\nX-Claude-Code-Session-Id: 41f7a2b6-1e07-4358-b2d2-e3a481f390bb\r\nX-Stainless-Arch: arm64\r\nX-Stainless-Lang: j"..., 4993, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 4993
+60    --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=56, si_uid=0} ---
+60    --- SIGPWR {si_signo=SIGPWR, si_code=SI_TKILL, si_pid=56, si_uid=0} ---
+61    connect(16, {sa_family=AF_INET, sin_port=htons(39465), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+61    sendto(16, "POST /v1/messages?beta=true HTTP/1.1\r\nAccept: application/json\r\nContent-Type: application/json\r\nUser-Agent: claude-cli/2.1.209 (external, sdk-cli)\r\nX-Claude-Code-Session-Id: 41f7a2b6-1e07-4358-b2d2-e3a481f390bb\r\nX-Stainless-Arch: arm64\r\nX-Stainless-Lang: j"..., 4993, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 4993
+61    connect(16, {sa_family=AF_INET, sin_port=htons(39465), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+61    sendto(16, "POST /v1/messages?beta=true HTTP/1.1\r\nAccept: application/json\r\nContent-Type: application/json\r\nUser-Agent: claude-cli/2.1.209 (external, sdk-cli)\r\nX-Claude-Code-Session-Id: 41f7a2b6-1e07-4358-b2d2-e3a481f390bb\r\nX-Stainless-Arch: arm64\r\nX-Stainless-Lang: j"..., 4993, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 4993
+61    connect(16, {sa_family=AF_INET, sin_port=htons(39465), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+61    sendto(16, "POST /v1/messages?beta=true HTTP/1.1\r\nAccept: application/json\r\nContent-Type: application/json\r\nUser-Agent: claude-cli/2.1.209 (external, sdk-cli)\r\nX-Claude-Code-Session-Id: 41f7a2b6-1e07-4358-b2d2-e3a481f390bb\r\nX-Stainless-Arch: arm64\r\nX-Stainless-Lang: j"..., 4993, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 4993
+61    connect(16, {sa_family=AF_INET, sin_port=htons(39465), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+61    sendto(16, "POST /v1/messages?beta=true HTTP/1.1\r\nAccept: application/json\r\nContent-Type: application/json\r\nUser-Agent: claude-cli/2.1.209 (external, sdk-cli)\r\nX-Claude-Code-Session-Id: 41f7a2b6-1e07-4358-b2d2-e3a481f390bb\r\nX-Stainless-Arch: arm64\r\nX-Stainless-Lang: j"..., 4993, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 4993
+61    connect(16, {sa_family=AF_INET, sin_port=htons(39465), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+61    sendto(16, "POST /v1/messages?beta=true HTTP/1.1\r\nAccept: application/json\r\nContent-Type: application/json\r\nUser-Agent: claude-cli/2.1.209 (external, sdk-cli)\r\nX-Claude-Code-Session-Id: 41f7a2b6-1e07-4358-b2d2-e3a481f390bb\r\nX-Stainless-Arch: arm64\r\nX-Stainless-Lang: j"..., 4993, MSG_DONTWAIT|MSG_NOSIGNAL, NULL, 0) = 4993
+56    --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=7, si_uid=0} ---

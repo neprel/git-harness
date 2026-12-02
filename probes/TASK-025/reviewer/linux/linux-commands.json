@@ -1,0 +1,126 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sleep",
+      "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+      "infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "c964b4d4a7209e23bd680a52110f040e353be3bb8b80f4e9afbfea6f91f64874"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task025-linux-o9ql5eyy/source.tar",
+      "c964b4d4a7209e23bd680a52110f040e353be3bb8b80f4e9afbfea6f91f64874:/tmp/source.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "c964b4d4a7209e23bd680a52110f040e353be3bb8b80f4e9afbfea6f91f64874",
+      "tar",
+      "--no-same-owner",
+      "-xf",
+      "/tmp/source.tar",
+      "-C",
+      "/workspace"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "c964b4d4a7209e23bd680a52110f040e353be3bb8b80f4e9afbfea6f91f64874"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "c964b4d4a7209e23bd680a52110f040e353be3bb8b80f4e9afbfea6f91f64874",
+      "env",
+      "-i",
+      "HOME=/tmp/task025-portable",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "python",
+      "-c",
+      "import sys,platform;print(sys.version);print(platform.machine())"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "c964b4d4a7209e23bd680a52110f040e353be3bb8b80f4e9afbfea6f91f64874",
+      "env",
+      "-i",
+      "HOME=/tmp/task025-portable",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "run",
+      "--no-sync",
+      "--offline",
+      "--locked",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "pytest",
+      "-q",
+      "--no-cov",
+      "tests/integration/test_claude_finalization.py",
+      "tests/unit/test_claude_supervisor.py",
+      "tests/unit/test_claude_launch.py",
+      "tests/integration/test_claude_materialization.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "c964b4d4a7209e23bd680a52110f040e353be3bb8b80f4e9afbfea6f91f64874"
+    ],
+    "exit": 0
+  }
+]

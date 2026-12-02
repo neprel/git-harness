@@ -1,0 +1,147 @@
+"""Four installed public launches; selected files, cwd, names and actual delivery."""
+import errno,fcntl,json,os,pty,select,signal,struct,subprocess,sys,termios,threading,time
+from pathlib import Path
+
+out=Path('/evidence');client=sys.argv[1];root=Path.cwd();pid=None;master=None;status=None;drainer=None
+report={'forced_tui':False,'cases':[]};transcript=bytearray();closed=False;stop_io=threading.Event();base=dict(os.environ)
+def cli(args,environment,cwd):
+    return subprocess.run([sys.executable,'-I','-m','git_harness',*args],env=environment,cwd=cwd,input='',capture_output=True,text=True,timeout=12)
+def drain():
+    global closed
+    while not stop_io.is_set():
+        if closed:stop_io.wait(.02);continue
+        if not select.select([master],[],[],.02)[0]:continue
+        try:chunk=os.read(master,65536)
+        except OSError as error:
+            if error.errno!=errno.EIO:raise
+            chunk=b''
+        if not chunk:closed=True
+        transcript.extend(chunk)
+        if b'\x1b[6n' in chunk:os.write(master,b'\x1b[1;1R')
+def wait_for(fn,timeout=15):
+    deadline=time.monotonic()+timeout
+    while time.monotonic()<deadline:
+        value=fn()
+        if value:return value
+        time.sleep(.02)
+    raise AssertionError('bounded launch-case observation timed out')
+def exit_tui():
+    global status
+    if pid is None or status is not None:return
+    os.write(master,b'/exit');time.sleep(.5);os.write(master,b'\r')
+    deadline=time.monotonic()+8
+    while time.monotonic()<deadline:
+        waited,value=os.waitpid(pid,os.WNOHANG)
+        if waited:status=value;return
+        time.sleep(.02)
+    raise AssertionError('normal Core/native TUI exit missing')
+def launch_case(label,cwd,argument,selected,names):
+    global pid,master,status,drainer,transcript,closed,stop_io
+    from git_harness.activation import binding
+    from git_harness.harnesses.opencode.api import Client,Endpoint
+    from git_harness.harnesses.opencode.launch import REGISTRATION
+    from git_harness.history import EventKind,Role
+    from git_harness.session import Target,read_registration
+    import psutil
+    cwd.mkdir(parents=True,exist_ok=True)
+    env={**base,**names,'TASK013_LAUNCH_CASE':label,REGISTRATION:'/inherited/wrong.json'}
+    before=dict(env);target=Target(selected,cwd)
+    record={'label':label,'target':str(selected),'cwd':str(cwd)};report['cases'].append(record)
+    preview=cli(['run','--target',str(argument),'--harness','opencode','--print'],env,cwd)
+    assert preview.returncode==0,(preview.stdout,preview.stderr)
+    assert not target.path.exists() and not target.runtime_directory.exists()
+    transcript=bytearray();closed=False;stop_io=threading.Event();status=None
+    pid,master=pty.fork()
+    if pid==0:
+        os.chdir(cwd)
+        os.execve(sys.executable,[sys.executable,'-I','-m','git_harness','run','--target',str(argument),'--harness','opencode'],env)
+    fcntl.ioctl(master,termios.TIOCSWINSZ,struct.pack('HHHH',40,120,0,0))
+    drainer=threading.Thread(target=drain);drainer.start()
+    def rows():
+        path=out/'cases.jsonl'
+        return [json.loads(line) for line in path.read_text().splitlines() if json.loads(line).get('case')==label] if path.exists() else []
+    native=wait_for(lambda:next((row for row in rows() if 'pid' in row),None))
+    record['native_pid']=native['pid'];record['launcher_pid']=pid
+    assert native['directory']==str(cwd) and psutil.Process(native['pid']).ppid()==pid
+    assert psutil.Process(native['pid']).environ()[REGISTRATION]==str(selected)
+    wait_for(lambda:b'Ask anything' in transcript and b'Build' in transcript)
+    text='LAUNCH_INPUT_'+label
+    os.write(master,text.encode());wait_for(lambda:text.encode() in transcript);os.write(master,b'\r')
+    wait_for(lambda:selected.is_file())
+    data=read_registration(target);enrolled=binding(target,data);sid=data['opencode']['session_id']
+    record['session_id']=sid;record['agent_id']=data['agent_id']
+    assert enrolled.owner.key.process.pid==native['pid']
+    assert enrolled.owner.key.target==str(selected) and enrolled.owner.key.launch_directory==str(cwd)
+    checked=cli(['check','--target',str(selected),'--json'],env,cwd)
+    assert checked.returncode==0,(checked.stdout,checked.stderr)
+    value=json.loads(checked.stdout);assert value['available'] is True and value['session_id']==sid
+    connection=json.loads((Path(env['XDG_STATE_HOME'])/'opencode/service.json').read_text())
+    reference=json.loads(enrolled.responder.identity)
+    assert connection['pid']==reference['backend']['pid'] and connection['url']==reference['url'] and connection['version']=='2.0.23'
+    assert connection['password']!=env['OPENCODE_PASSWORD']
+    record['backend_pid']=connection['pid']
+    api=Client(Endpoint(connection['url'],password=connection['password']),connection['pid'])
+    wait_for(lambda:not api.busy(sid,cwd,3),8)
+    message='LAUNCH_CORE_MESSAGE_'+label
+    sent=cli(['message','--target',str(selected),message],{**env,'OPENCODE_PASSWORD':'unrelated-caller'},cwd)
+    assert sent.returncode==0,(sent.stdout,sent.stderr)
+    def texts():
+        return [event.content.text for event in api.export(sid,cwd,3).events if event.kind==EventKind.MESSAGE and event.role==Role.USER]
+    wait_for(lambda:texts()==[text,message],8)
+    wait_for(lambda:not api.busy(sid,cwd,3),8)
+    assert env==before and not any('error' in row for row in rows()),rows()
+    exit_tui();record['run_exit']=os.waitstatus_to_exitcode(status);assert record['run_exit']==0
+    record['backend_alive_after_view']=psutil.Process(connection['pid']).is_running()
+    assert record['backend_alive_after_view']
+    assert b'native integration did not confirm init' not in transcript
+    stop_io.set();drainer.join(timeout=2);os.close(master)
+    (out/(label+'.tui.bin')).write_bytes(transcript)
+    pid=None;master=None;drainer=None
+    record['result']='passed'
+    return target,env
+try:
+    import git_harness
+    from git_harness.defaults import DEFAULTS
+    assert Path(git_harness.__file__).is_relative_to('/tmp/task013-installed/')
+    bin_dir=Path('/tmp/task013/bin');(bin_dir/'opencode').symlink_to(client)
+    base={**os.environ,'PATH':str(bin_dir)+':'+os.environ['PATH'],'OPENCODE_PASSWORD':'inherited-native-env-ignored-by-managed-mode'}
+    base.pop('OPENCODE_SERVER_PASSWORD',None)
+    subprocess.run(['git','init','-q',str(root)],env=base,check=True,capture_output=True)
+    report['native_project_boundary']='isolated Git root; same discovery fixture as earlier accepted public wiring'
+    configured=cli(['config','--harness','opencode'],base,root);assert configured.returncode==0,(configured.stdout,configured.stderr)
+    fixture=root/'.opencode/plugins/aaa-launch-cases/tui.ts';fixture.parent.mkdir(parents=True)
+    fixture.write_bytes(Path('/tmp/launch-cases-fixture.ts').read_bytes())
+    first,first_env=launch_case('first-explicit',root,root/'one.json',root/'one.json',{})
+    first_bytes=(first.path.read_bytes(),(first.runtime_directory/'owners.json').read_bytes())
+    launch_case('second-explicit',root,root/'two.json',root/'two.json',{})
+    assert first_bytes==(first.path.read_bytes(),(first.runtime_directory/'owners.json').read_bytes())
+    nested=root/'agents/default/1'
+    launch_case('default-directory',nested,'.',nested/DEFAULTS.session_dir/DEFAULTS.session_file,{})
+    nested=root/'agents/custom/1'
+    launch_case('custom-directory',nested,'.',nested/'state/record',{'GIT_HARNESS_DIR':'state','GIT_HARNESS_FILE':'record'})
+    assert len({row['session_id'] for row in report['cases']})==4
+    assert len({row['backend_pid'] for row in report['cases']})==1
+    assert not (root/DEFAULTS.session_dir/DEFAULTS.session_file).exists()
+    resumed=cli(['run','--target',str(first.path),'--print'],first_env,root)
+    report['resume_preview_observation']={'exit':resumed.returncode,'stdout':resumed.stdout,'stderr':resumed.stderr,'spawned':False}
+    report['result']='passed'
+except Exception as error:
+    import traceback
+    report['result']='failed';report['error']=repr(error);report['traceback']=traceback.format_exc()
+finally:
+    if pid and status is None:
+        try:exit_tui()
+        except Exception:
+            report['forced_tui']=True
+            try:os.kill(pid,signal.SIGKILL)
+            except ProcessLookupError:pass
+            try:os.waitpid(pid,0)
+            except ChildProcessError:pass
+    stop_io.set()
+    if drainer:drainer.join(timeout=2)
+    if master is not None:os.close(master)
+    stopped=subprocess.run([client,'service','stop'],env=base,capture_output=True,text=True,timeout=15)
+    report['native_service_stop_exit']=stopped.returncode
+    (out/'controller.json').write_text(json.dumps(report,indent=2)+'\n')
+    if master is not None:(out/'failed-case.tui.bin').write_bytes(transcript)
+print(json.dumps(report,indent=2));raise SystemExit(0 if report['result']=='passed' and not report['forced_tui'] and report['native_service_stop_exit']==0 else 1)

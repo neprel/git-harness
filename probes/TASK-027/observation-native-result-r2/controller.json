@@ -1,0 +1,15 @@
+{
+  "kind": "observation",
+  "acceptance": false,
+  "native_tuis": 1,
+  "workers": 0,
+  "timers": 0,
+  "automatic_direct_cleanup": "not implemented",
+  "actions": [],
+  "cli": [],
+  "history": {},
+  "native_launch_attempts": 1,
+  "result": "failed",
+  "error": "RuntimeError('fixed fixture rejected unexpected request')",
+  "forced_fixture_cleanup": true
+}

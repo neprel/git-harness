@@ -1,0 +1,5 @@
+{
+  "antigravity": [
+    "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers"
+  ]
+}

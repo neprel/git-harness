@@ -1,0 +1,84 @@
+{
+  "source_revision": "3a86674a10825723d3feefa5687223c4cc1df582",
+  "docs_revision": "2ffacab66eac45d1a64c47d0cc655a2e4bf5d6a2",
+  "focused_tests": 357,
+  "old_source_control": {
+    "source_revision": "a184b55e9a9fcc6b1093a1920af2fe7b929364b3",
+    "origin_assertion": "old immutable archive src verified before pytest",
+    "expected": "2 idle dead/reused-view failures, 8 preservation passes",
+    "exit": 1
+  },
+  "distribution_checks": 29,
+  "runtime_sources_exact_wheel": 57,
+  "snapshot": {
+    "source_revision": "3a86674a10825723d3feefa5687223c4cc1df582",
+    "archive_sha256": "8e657e25929e60b53e1ffcfc75a8b9d3fb2a8e598648a635939315399f00b646",
+    "wheel_sha256": "0dc764f9683e7888032e595270c131f670e2541f977e4f27ca8ea035fb00af8a",
+    "controller_sha256": "47803253cc10c90049eb38aa705ea22b20ac78059d75de1ef06fc274fdcfa620",
+    "script_sha256": "06f99a39d169e7343a88c1326ba5344610a8ae0d6a63612ad1be7ee1d9e96636"
+  },
+  "runs": {
+    "first": {
+      "forced_tui": false,
+      "cases": [],
+      "first_exit": 0,
+      "backend_alive_after_first_view": true,
+      "resume_preview_exit": 0,
+      "preview_proof_bytes_unchanged": true,
+      "result": "failed",
+      "error": "AssertionError('bounded launch-case observation timed out')",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/normal-resume-controller.py\", line 109, in <module>\n    second,second_rows=start_view('resumed',target,True)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/normal-resume-controller.py\", line 56, in start_view\n    wait_for(lambda:b'Ask anything' in transcript and b'Build' in transcript)\n  File \"/tmp/normal-resume-controller.py\", line 27, in wait_for\n    raise AssertionError('bounded launch-case observation timed out')\nAssertionError: bounded launch-case observation timed out\n",
+      "native_service_stop_exit": 0
+    },
+    "second": {
+      "forced_tui": false,
+      "cases": [],
+      "first_exit": 0,
+      "backend_alive_after_first_view": true,
+      "resume_preview_exit": 0,
+      "preview_proof_bytes_unchanged": true,
+      "result": "failed",
+      "error": "AttributeError(\"'ActivationKey' object has no attribute 'view_token'\")",
+      "traceback": "Traceback (most recent call last):\n  File \"/tmp/normal-resume-controller.py\", line 115, in <module>\n    assert current['opencode']['session_id']==sid and new.owner.key.view_token!=old.owner.key.view_token\n                                                      ^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: 'ActivationKey' object has no attribute 'view_token'\n",
+      "native_service_stop_exit": 0
+    },
+    "final": {
+      "forced_tui": false,
+      "cases": [],
+      "first_exit": 0,
+      "backend_alive_after_first_view": true,
+      "resume_preview_exit": 0,
+      "preview_proof_bytes_unchanged": true,
+      "same_sid": "ses_dddba6b97ffeGV5F66wTsdhWHC",
+      "fresh_label_and_activation": true,
+      "old_prefix_preserved_and_one_new_turn": true,
+      "stale_captured_cleanup_refused_new_timer_preserved": true,
+      "second_exit": 0,
+      "same_backend_pid": 75,
+      "result": "passed",
+      "native_service_stop_exit": 0
+    }
+  },
+  "provider_requests": 3,
+  "provider_rejections": [],
+  "provider_context": {
+    "requests": 3,
+    "resumed_request_has_original_context": true
+  },
+  "driver": {
+    "script_sha256": "06f99a39d169e7343a88c1326ba5344610a8ae0d6a63612ad1be7ee1d9e96636",
+    "image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+    "driver_sha256": "1b7940429ddffc722b38db10c0b77bf8da20c05b2f5a93c36a16957eeb626456",
+    "source": "23e4660de7cc087dc7f0e5885f0723dd23e74849",
+    "mounts": [],
+    "network": "none",
+    "exit": 0,
+    "container_removed": true
+  },
+  "limits": [
+    "Same captured live managed backend only",
+    "No cold startup/restarted-origin/import recovery proof",
+    "No native write or macOS/full task acceptance",
+    "No new full portable suite claim for this correction"
+  ]
+}

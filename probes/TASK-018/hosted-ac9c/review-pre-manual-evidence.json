@@ -1,0 +1,346 @@
+{
+  "head": "ac9ce28e4f47d213fde672e05d537b47077e2880",
+  "reviewed_source": "b961611bf37d405fa879fcfb1f8cdb1cf2da63c7",
+  "works_and_workflows_identical": true,
+  "pr_merge": "250e660aaa22b1906248c5295ba702b266382217",
+  "identical_full_tree": "28212f89e45704ebfe7976aac4259a6ea06d5c5c",
+  "runs": [
+    {
+      "run": 46823880731,
+      "event": "pull_request",
+      "head_sha": "ac9ce28e4f47d213fde672e05d537b47077e2880",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "native-acceptance / Required native acceptance all five and one shared cycle",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-foundation / Native foundation pi",
+          "conclusion": "success"
+        },
+        {
+          "name": "portable / ubuntu-latest Python 3.12",
+          "conclusion": "success"
+        },
+        {
+          "name": "portable / macos-latest Python 3.13",
+          "conclusion": "success"
+        },
+        {
+          "name": "portable / workflow-lint",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-foundation / Native foundation opencode",
+          "conclusion": "success"
+        },
+        {
+          "name": "portable / macos-latest Python 3.11",
+          "conclusion": "success"
+        },
+        {
+          "name": "portable / macos-latest Python 3.12",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-foundation / Native foundation claude",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-foundation / Native foundation codex",
+          "conclusion": "success"
+        },
+        {
+          "name": "portable / ubuntu-latest Python 3.13",
+          "conclusion": "success"
+        },
+        {
+          "name": "portable / ubuntu-latest Python 3.11",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "run": 46823880734,
+      "event": "pull_request",
+      "head_sha": "ac9ce28e4f47d213fde672e05d537b47077e2880",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "name": "identity",
+          "conclusion": "success"
+        },
+        {
+          "name": "portable / workflow-lint",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-foundation / Native foundation opencode",
+          "conclusion": "success"
+        },
+        {
+          "name": "portable / ubuntu-latest Python 3.12",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-foundation / Native foundation codex",
+          "conclusion": "success"
+        },
+        {
+          "name": "portable / macos-latest Python 3.13",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-foundation / Native foundation pi",
+          "conclusion": "success"
+        },
+        {
+          "name": "portable / ubuntu-latest Python 3.13",
+          "conclusion": "success"
+        },
+        {
+          "name": "portable / macos-latest Python 3.12",
+          "conclusion": "success"
+        },
+        {
+          "name": "portable / macos-latest Python 3.11",
+          "conclusion": "success"
+        },
+        {
+          "name": "portable / ubuntu-latest Python 3.11",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-foundation / Native foundation claude",
+          "conclusion": "success"
+        },
+        {
+          "name": "native-acceptance",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "build",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "publish",
+          "conclusion": "skipped"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": 15577485579,
+      "name": "ci-portable-ubuntu-latest-3.12-1",
+      "zip_sha256": "0a1fe746db4f34d66133278037858931c366db0ec00e76f934ee46441f77c288",
+      "live_digest_and_saved_bytes_match": true,
+      "reports": [
+        {
+          "file": "ci-portable-ubuntu-latest-3.12-1.json",
+          "tests": 3472,
+          "branch_coverage": 85.22812266267763,
+          "commit": "250e660aaa22b1906248c5295ba702b266382217"
+        }
+      ]
+    },
+    {
+      "artifact_id": 15577456721,
+      "name": "ci-portable-macos-latest-3.13-1",
+      "zip_sha256": "4c3a0216143d0a98a9ca34c30ad7b3909b24f599eb4fc902cf4e6b698d610f4a",
+      "live_digest_and_saved_bytes_match": true,
+      "reports": [
+        {
+          "file": "ci-portable-macos-latest-3.13-1.json",
+          "tests": 3472,
+          "branch_coverage": 85.09723261032161,
+          "commit": "250e660aaa22b1906248c5295ba702b266382217"
+        }
+      ]
+    },
+    {
+      "artifact_id": 15577401384,
+      "name": "ci-native-acceptance-all-1",
+      "zip_sha256": "219b643ff922f19c946a98f266260ceea59e49a1b42bed4a68646a2b0835dce1",
+      "live_digest_and_saved_bytes_match": true,
+      "reports": [
+        {
+          "file": "native-acceptance-antigravity.json",
+          "tests": 2
+        },
+        {
+          "file": "native-acceptance-claude.json",
+          "tests": 2
+        },
+        {
+          "file": "native-acceptance-codex.json",
+          "tests": 1
+        },
+        {
+          "file": "native-acceptance-cycle.json",
+          "tests": 1
+        },
+        {
+          "file": "native-acceptance-opencode.json",
+          "tests": 4
+        },
+        {
+          "file": "native-acceptance-pi.json",
+          "tests": 1
+        }
+      ]
+    },
+    {
+      "artifact_id": 15576983960,
+      "name": "ci-portable-macos-latest-3.11-1",
+      "zip_sha256": "666c35831d1e6f2d092ad8fa5d684683aec98a3ba3d5c3e2e2be65dd0930b4f7",
+      "live_digest_and_saved_bytes_match": true,
+      "reports": [
+        {
+          "file": "ci-portable-macos-latest-3.11-1.json",
+          "tests": 3472,
+          "branch_coverage": 85.09723261032161,
+          "commit": "250e660aaa22b1906248c5295ba702b266382217"
+        }
+      ]
+    },
+    {
+      "artifact_id": 15576877674,
+      "name": "ci-portable-macos-latest-3.12-1",
+      "zip_sha256": "9c3d25a3f60d6fecbe4e2755c2d24daf9ddd33dc1bd4a2c4a72501d739831518",
+      "live_digest_and_saved_bytes_match": true,
+      "reports": [
+        {
+          "file": "ci-portable-macos-latest-3.12-1.json",
+          "tests": 3472,
+          "branch_coverage": 85.09723261032161,
+          "commit": "250e660aaa22b1906248c5295ba702b266382217"
+        }
+      ]
+    },
+    {
+      "artifact_id": 15576803667,
+      "name": "ci-portable-ubuntu-latest-3.13-1",
+      "zip_sha256": "f84d80ae5ba1b908c7d9ece58b0338dcb45d76cccc0c75cbd1ccf113232a9909",
+      "live_digest_and_saved_bytes_match": true,
+      "reports": [
+        {
+          "file": "ci-portable-ubuntu-latest-3.13-1.json",
+          "tests": 3472,
+          "branch_coverage": 85.22812266267763,
+          "commit": "250e660aaa22b1906248c5295ba702b266382217"
+        }
+      ]
+    },
+    {
+      "artifact_id": 15575674570,
+      "name": "ci-portable-ubuntu-latest-3.11-1",
+      "zip_sha256": "9211190ac87c46cf1832dca9a534e59b999e2c6bd24393454306e19a057cbfd8",
+      "live_digest_and_saved_bytes_match": true,
+      "reports": [
+        {
+          "file": "ci-portable-ubuntu-latest-3.11-1.json",
+          "tests": 3472,
+          "branch_coverage": 85.22812266267763,
+          "commit": "250e660aaa22b1906248c5295ba702b266382217"
+        }
+      ]
+    },
+    {
+      "artifact_id": 15577491346,
+      "name": "pr-portable-macos-latest-3.11-1",
+      "zip_sha256": "fce0406dffc59d0f8ac7fc149e1f959a8e75bc49a0a5dc2b207fd49cdbb3767f",
+      "live_digest_and_saved_bytes_match": true,
+      "reports": [
+        {
+          "file": "pr-portable-macos-latest-3.11-1.json",
+          "tests": 3472,
+          "branch_coverage": 85.09723261032161,
+          "commit": "250e660aaa22b1906248c5295ba702b266382217"
+        }
+      ]
+    },
+    {
+      "artifact_id": 15577445728,
+      "name": "pr-portable-ubuntu-latest-3.12-1",
+      "zip_sha256": "8334181cc7845d60819683625a26353b7e8adeac516f8ce1c26ecc5d81cd9f76",
+      "live_digest_and_saved_bytes_match": true,
+      "reports": [
+        {
+          "file": "pr-portable-ubuntu-latest-3.12-1.json",
+          "tests": 3472,
+          "branch_coverage": 85.22812266267763,
+          "commit": "250e660aaa22b1906248c5295ba702b266382217"
+        }
+      ]
+    },
+    {
+      "artifact_id": 15577431307,
+      "name": "pr-portable-macos-latest-3.13-1",
+      "zip_sha256": "d819a5542c93dfbcc2c8d32ca734f7cd5e2ba14d84220fd1580ca8d0f339cb1a",
+      "live_digest_and_saved_bytes_match": true,
+      "reports": [
+        {
+          "file": "pr-portable-macos-latest-3.13-1.json",
+          "tests": 3472,
+          "branch_coverage": 85.09723261032161,
+          "commit": "250e660aaa22b1906248c5295ba702b266382217"
+        }
+      ]
+    },
+    {
+      "artifact_id": 15576572520,
+      "name": "pr-portable-ubuntu-latest-3.11-1",
+      "zip_sha256": "8334181cc7845d60819683625a26353b7e8adeac516f8ce1c26ecc5d81cd9f76",
+      "live_digest_and_saved_bytes_match": true,
+      "reports": [
+        {
+          "file": "pr-portable-ubuntu-latest-3.11-1.json",
+          "tests": 3472,
+          "branch_coverage": 85.22812266267763,
+          "commit": "250e660aaa22b1906248c5295ba702b266382217"
+        }
+      ]
+    },
+    {
+      "artifact_id": 15576567710,
+      "name": "pr-portable-macos-latest-3.12-1",
+      "zip_sha256": "fd27502c72cfce56f948c97b136d82c8e980e94b93a57b92bbe78ced79fbb73c",
+      "live_digest_and_saved_bytes_match": true,
+      "reports": [
+        {
+          "file": "pr-portable-macos-latest-3.12-1.json",
+          "tests": 3472,
+          "branch_coverage": 85.09723261032161,
+          "commit": "250e660aaa22b1906248c5295ba702b266382217"
+        }
+      ]
+    },
+    {
+      "artifact_id": 15576084961,
+      "name": "pr-portable-ubuntu-latest-3.13-1",
+      "zip_sha256": "6af154ba37134e4a434e14b15d1cea986521ef600d191c4e9993a0607346b238",
+      "live_digest_and_saved_bytes_match": true,
+      "reports": [
+        {
+          "file": "pr-portable-ubuntu-latest-3.13-1.json",
+          "tests": 3472,
+          "branch_coverage": 85.22812266267763,
+          "commit": "250e660aaa22b1906248c5295ba702b266382217"
+        }
+      ]
+    }
+  ],
+  "native_tests": 11,
+  "native_failures_errors_skips": 0,
+  "portable_reports": 12,
+  "foundation_success_jobs": 8,
+  "manual_at_observation": {
+    "id": 46825344541,
+    "head": "ac9ce28e4f47d213fde672e05d537b47077e2880",
+    "status": "in_progress",
+    "conclusion": null
+  },
+  "native_invocations": 0
+}

@@ -1,0 +1,11 @@
+{
+  "fixture": "e492a23",
+  "readiness": "f2671aa",
+  "runtime81_installed_native0": true,
+  "resources_driver_SHA_Git_exact": true,
+  "support_archive_SHA_exact": true,
+  "retained_wire_source_SHA_exact": true,
+  "readiness_Git_preserved": true,
+  "container_remove0": true,
+  "reviewer_native_Docker": 0
+}

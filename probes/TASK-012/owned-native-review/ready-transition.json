@@ -1,0 +1,13 @@
+{
+  "freeze": "27fa263",
+  "result": "passed",
+  "real_temporary_publication": true,
+  "elapsed_fake_seconds": 0.15,
+  "events": [
+    "verified-pending-proof-substitute",
+    "post-publication-view-substitute"
+  ],
+  "native_facts": "synthetic unit values only",
+  "native_invocations": 0,
+  "Git_read_subprocesses": 1
+}

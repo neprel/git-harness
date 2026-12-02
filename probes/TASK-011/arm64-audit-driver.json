@@ -1,0 +1,16 @@
+{
+  "source": "68b475727e567ebe82f32228a3c58c819d795403",
+  "image": "sha256:087d8647f2dc569041734600b4512933b59b700a84fbe6bc31f4f5a72aaa4404",
+  "platform": "linux/arm64",
+  "native_clients_executed": 0,
+  "source_archive_sha256": "942a8421afad7d55d4ec45b02641fb3e71f2686de6e366a943c20b1322f96813",
+  "probe_script_sha256": "9a5c7d68bc76dc7e3e4a1ff029870aefc7868766d2f06cea0e313e4547ed52d9",
+  "mounts": [],
+  "network_mode": "none",
+  "cap_add": [
+    "CAP_SYS_PTRACE"
+  ],
+  "exit": 0,
+  "result": "passed",
+  "container_removed": true
+}

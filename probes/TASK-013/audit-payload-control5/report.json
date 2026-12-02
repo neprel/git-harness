@@ -1,0 +1,35 @@
+{
+  "native_client_invocations": 0,
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "positive_grandchild": {
+    "child_loopback_connect": "captured"
+  },
+  "all_nonaddress_quoted_payloads_empty": true,
+  "connected_and_unconnected_ipv4_ipv6_message_arrays": true,
+  "effective_trace_options": [
+    "-v",
+    "-s",
+    "0"
+  ],
+  "payload_hidden_and_ipv4_ipv6_sendto_sendmsg_sendmmsg_decoded": true,
+  "connect_external_attempt_rejected": true,
+  "sendto_external_attempt_rejected": true,
+  "sendmsg_external_attempt_rejected": true,
+  "connect6_external_attempt_rejected": true,
+  "sendto6_external_attempt_rejected": true,
+  "sendmsg6_external_attempt_rejected": true,
+  "sendmmsg_external_attempt_rejected": true,
+  "sendmmsg6_external_attempt_rejected": true,
+  "actual_dns_attempt_rejected": true,
+  "missing_trace_refused": true,
+  "empty_trace_refused": true,
+  "malformed_trace_refused": true,
+  "result": "passed"
+}

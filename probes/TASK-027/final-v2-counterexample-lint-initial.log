@@ -1,0 +1,19 @@
+F811 Redefinition of unused `workspace` from line 12
+  --> /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/test_final_v2_cursor.py:16:56
+   |
+16 | def test_ordinary_v2_reader_upgrade_is_refused_by_core(workspace, monkeypatch):
+   |                                                        ^^^^^^^^^ `workspace` redefined here
+17 |     adapter, store, path, _ = core_source(workspace)
+18 |     rows = records(workspace.work)
+   |
+  ::: /Users/neprel/W/Dev/N/git-harness/probes/TASK-027/test_final_v2_cursor.py:12:50
+   |
+10 | from git_harness.harnesses.claude import history as codec
+11 | from git_harness.history import HistoryConflict, SyncRequest, synchronize
+12 | from tests.conftest import isolated_environment, workspace  # noqa: F401
+   |                                                  --------- previous definition of `workspace` here
+13 | from tests.unit.test_claude_channel_history import core_source, raw, records
+   |
+help: Remove definition: `workspace`
+
+Found 3 errors (2 fixed, 1 remaining).

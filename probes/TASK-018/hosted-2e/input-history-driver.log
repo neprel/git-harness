@@ -1,0 +1,143 @@
+[
+  {
+    "client": "claude",
+    "selected_nodes": [
+      "tests/native/test_claude.py::test_owned_core_ordinary"
+    ],
+    "scope": "targeted diagnostic only",
+    "docker_start_exit": 1,
+    "inner_exit": 1,
+    "mounts": [],
+    "network": "none",
+    "image": "sha256:c2c4fffce31df41f02c0dff4a0ae43d0c1b025266ca4bf406d1672b5189909b6",
+    "private_screen_export_exit": 0,
+    "private_screen_bytes": 737,
+    "report_export_exit": 0,
+    "report": {
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "scope": "targeted failed-node diagnostic only",
+      "client": "claude",
+      "exit": 1,
+      "selected_nodes": [
+        "tests/native/test_claude.py::test_owned_core_ordinary"
+      ],
+      "failure_facts": [
+        {
+          "case": "claude-ordinary",
+          "error_type": "TimeoutError",
+          "frames": [],
+          "stage": null,
+          "error_line": 588,
+          "controller_exit": null,
+          "audited_exit": 1,
+          "error_file": "controller.py",
+          "closing_worker": {},
+          "observation": {
+            "theme_visible": false,
+            "key_confirmation_visible": false,
+            "security_visible": false,
+            "trust_visible": false,
+            "shortcuts_visible": false,
+            "theme_action_sent": true,
+            "key_action_sent": true,
+            "trust_action_sent": true,
+            "pane_dead": false,
+            "visible_characters": 494,
+            "mcp_last_selected": 2,
+            "mcp_expected_next": 1,
+            "mcp_arrow_actions": 1,
+            "mcp_confirm_actions": 0,
+            "mcp_native_pid": 52,
+            "mcp_bound_thread_count": 8,
+            "mcp_stdin_is_tty": true,
+            "mcp_canonical": false,
+            "mcp_echo": false,
+            "mcp_stdin_reads_after_arrow": 0,
+            "mcp_stdin_bytes_after_arrow": 0,
+            "mcp_stdin_three_byte_reads": 0
+          }
+        },
+        {
+          "case": "claude-ordinary",
+          "error_type": "TimeoutError",
+          "frames": [],
+          "stage": null,
+          "error_line": 588,
+          "controller_exit": null,
+          "audited_exit": 1,
+          "error_file": "controller.py",
+          "closing_worker": {},
+          "observation": {
+            "theme_visible": false,
+            "key_confirmation_visible": false,
+            "security_visible": false,
+            "trust_visible": false,
+            "shortcuts_visible": false,
+            "theme_action_sent": true,
+            "key_action_sent": true,
+            "trust_action_sent": true,
+            "pane_dead": false,
+            "visible_characters": 494,
+            "mcp_last_selected": 2,
+            "mcp_expected_next": 1,
+            "mcp_arrow_actions": 1,
+            "mcp_confirm_actions": 0,
+            "mcp_native_pid": 52,
+            "mcp_bound_thread_count": 8,
+            "mcp_stdin_is_tty": true,
+            "mcp_canonical": false,
+            "mcp_echo": false,
+            "mcp_stdin_reads_after_arrow": 0,
+            "mcp_stdin_bytes_after_arrow": 0,
+            "mcp_stdin_three_byte_reads": 0
+          }
+        }
+      ],
+      "observations": []
+    },
+    "container_remove_exit": 0,
+    "container_absence_verified": true,
+    "diagnostic_failed": true
+  },
+  {
+    "client": "antigravity",
+    "selected_nodes": [
+      "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers"
+    ],
+    "scope": "targeted diagnostic only",
+    "docker_start_exit": 0,
+    "inner_exit": 0,
+    "mounts": [],
+    "network": "none",
+    "image": "sha256:c2c4fffce31df41f02c0dff4a0ae43d0c1b025266ca4bf406d1672b5189909b6",
+    "report_export_exit": 0,
+    "report": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "scope": "targeted failed-node diagnostic only",
+      "client": "antigravity",
+      "exit": 0,
+      "selected_nodes": [
+        "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers"
+      ],
+      "failure_facts": [],
+      "observations": [
+        {
+          "primary_native_canonical_events": 7,
+          "final_history_after_normal_exit": true,
+          "persisted_native_core_equal": true,
+          "persisted_native_loss_counts_equal": true,
+          "displayed_trigger_events_not_persisted": 3
+        }
+      ]
+    },
+    "container_remove_exit": 0,
+    "container_absence_verified": true,
+    "diagnostic_failed": false
+  }
+]

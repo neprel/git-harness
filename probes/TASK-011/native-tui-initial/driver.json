@@ -1,0 +1,9 @@
+{
+  "script_sha256": "efa2ad6ecad6e9119ec9fa0cbf46d28b24a8af37c9b0cf8d5b2e294f3d066393",
+  "image": "sha256:a8b9d5f730fc1c51ab1bf9722369459d81ade70b11c23cb5925a203743bcbbcd",
+  "source": "68b475727e567ebe82f32228a3c58c819d795403",
+  "mounts": [],
+  "network": "none",
+  "exit": 1,
+  "container_removed": true
+}

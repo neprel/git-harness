@@ -1,0 +1,17 @@
+43    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=44, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+45    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_KERNEL} ---
+45    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_USER, si_pid=45, si_uid=0} ---
+45    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=52, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+45    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=53, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+45    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=54, si_uid=0, si_status=127, si_utime=0, si_stime=0} ---
+45    --- SIGWINCH {si_signo=SIGWINCH, si_code=SI_USER, si_pid=45, si_uid=0} ---
+55    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=56, si_uid=0, si_status=255, si_utime=0, si_stime=0} ---
+45    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=55, si_uid=0, si_status=1, si_utime=13 /* 0.13 s */, si_stime=3 /* 0.03 s */} ---
+50    +++ killed by SIGKILL +++
+51    +++ killed by SIGKILL +++
+47    +++ killed by SIGKILL +++
+46    +++ killed by SIGKILL +++
+49    +++ killed by SIGKILL +++
+48    +++ killed by SIGKILL +++
+45    +++ killed by SIGKILL +++
+43    --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=45, si_uid=0, si_status=SIGKILL, si_utime=99 /* 0.99 s */, si_stime=17 /* 0.17 s */} ---

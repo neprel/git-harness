@@ -1,0 +1,214 @@
+[
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/private/tmp/git-harness-review-TASK-012-observer",
+      "archive",
+      "-o",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task012-owned-staging-1817951i/support.tar",
+      "42688593bc07ae345ad691c1839d4d52d7aa2c94",
+      "works/tests/__init__.py",
+      "works/tests/support"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--cap-add",
+      "SYS_PTRACE",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "4e56b65f7b88ccfa1f5fac7cd56317bff8a7e2a48422f5408c1300791bfc2f05"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "4e56b65f7b88ccfa1f5fac7cd56317bff8a7e2a48422f5408c1300791bfc2f05"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task012-owned-staging-1817951i/support.tar",
+      "4e56b65f7b88ccfa1f5fac7cd56317bff8a7e2a48422f5408c1300791bfc2f05:/tmp/support.tar"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "4e56b65f7b88ccfa1f5fac7cd56317bff8a7e2a48422f5408c1300791bfc2f05",
+      "mkdir",
+      "/tmp/native-support"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "4e56b65f7b88ccfa1f5fac7cd56317bff8a7e2a48422f5408c1300791bfc2f05",
+      "tar",
+      "-xf",
+      "/tmp/support.tar",
+      "-C",
+      "/tmp/native-support",
+      "--strip-components=1"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/private/tmp/git-harness-review-TASK-012-observer/works/dist/git_harness-0.1.0-py3-none-any.whl",
+      "4e56b65f7b88ccfa1f5fac7cd56317bff8a7e2a48422f5408c1300791bfc2f05:/tmp/git_harness-0.1.0-py3-none-any.whl"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task012-owned-staging-1817951i/owned-runtime-hashes.json",
+      "4e56b65f7b88ccfa1f5fac7cd56317bff8a7e2a48422f5408c1300791bfc2f05:/tmp/owned-runtime-hashes.json"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/private/tmp/git-harness-review-TASK-012-observer/probes/TASK-012/owned-native-controller.py",
+      "4e56b65f7b88ccfa1f5fac7cd56317bff8a7e2a48422f5408c1300791bfc2f05:/tmp/owned-native-controller.py"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/private/tmp/git-harness-review-TASK-012-observer/probes/TASK-012/owned-native-probe.py",
+      "4e56b65f7b88ccfa1f5fac7cd56317bff8a7e2a48422f5408c1300791bfc2f05:/tmp/owned-native-probe.py"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/private/tmp/git-harness-review-TASK-012-observer/probes/TASK-012/owned-native-wire-fixture.json",
+      "4e56b65f7b88ccfa1f5fac7cd56317bff8a7e2a48422f5408c1300791bfc2f05:/tmp/owned-native-wire-fixture.json"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/private/tmp/git-harness-review-TASK-012-observer/probes/TASK-012/owned_probe_observer.py",
+      "4e56b65f7b88ccfa1f5fac7cd56317bff8a7e2a48422f5408c1300791bfc2f05:/tmp/owned_probe_observer.py"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "4e56b65f7b88ccfa1f5fac7cd56317bff8a7e2a48422f5408c1300791bfc2f05",
+      "env",
+      "-i",
+      "HOME=/tmp/task012-install",
+      "PATH=/usr/local/bin:/usr/bin:/bin",
+      "UV_PYTHON_DOWNLOADS=never",
+      "uv",
+      "--no-config",
+      "pip",
+      "install",
+      "--offline",
+      "--no-deps",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "/tmp/git_harness-0.1.0-py3-none-any.whl"
+    ],
+    "exit": 0,
+    "stderr": "Resolved 1 package in 2ms\nPrepared 1 package in 4ms\nUninstalled 1 package in 0.63ms\nInstalled 1 package in 2ms\n - git-harness==0.1.0 (from file:///workspace/works)\n + git-harness==0.1.0 (from file:///tmp/git_harness-0.1.0-py3-none-any.whl)\n"
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "4e56b65f7b88ccfa1f5fac7cd56317bff8a7e2a48422f5408c1300791bfc2f05",
+      "env",
+      "-i",
+      "HOME=/tmp/task012-install",
+      "PATH=/usr/local/bin:/usr/bin:/bin",
+      "/workspace/works/.venv/bin/python",
+      "-I",
+      "-B",
+      "-c",
+      "import hashlib,json,git_harness\nfrom pathlib import Path\np=Path(git_harness.__file__).parent\nassert 'site-packages' in str(p)\nh=json.loads(Path('/tmp/owned-runtime-hashes.json').read_text())\nassert len(h)==81\nimport importlib.util\nfrom types import SimpleNamespace as N\nfrom git_harness.harnesses.claude.observation import _geometry\ns=importlib.util.spec_from_file_location('native0_observer','/tmp/owned_probe_observer.py')\nm=importlib.util.module_from_spec(s);s.loader.exec_module(m)\nrecord={};sentinel=object()\nraw=chr(9).join(['120','40','2','37','0'])+chr(10)\ndef synthetic():\n assert _geometry(N(_run=lambda *a:raw),'%0','/synthetic',\nN(remaining=lambda:1)) is None\n return sentinel\nassert m.observe(synthetic,record,p) is sentinel and not record['errors']\nassert record['events'][0]['stage']=='geometry'\nassert all(hashlib.sha256((p/n).read_bytes()).hexdigest()==d for n,d in h.items())\nprint(json.dumps({'runtime81_exact':True,'installed_origin':str(p),'native_invocations':0,'observer_installed_smoke_synthetic':True}))"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "4e56b65f7b88ccfa1f5fac7cd56317bff8a7e2a48422f5408c1300791bfc2f05"
+    ],
+    "exit": 0,
+    "stderr": ""
+  }
+]

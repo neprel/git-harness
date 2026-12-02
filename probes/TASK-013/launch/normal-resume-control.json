@@ -1,0 +1,6 @@
+{
+  "source_revision": "a184b55e9a9fcc6b1093a1920af2fe7b929364b3",
+  "origin_assertion": "old immutable archive src verified before pytest",
+  "expected": "2 idle dead/reused-view failures, 8 preservation passes",
+  "exit": 1
+}

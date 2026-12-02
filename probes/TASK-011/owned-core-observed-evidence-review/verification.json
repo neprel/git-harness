@@ -1,0 +1,67 @@
+{
+  "submission": "5da42af",
+  "artifact_SHA_Git_verified": 249,
+  "three_export_manifests_verified": true,
+  "copied_trace_audit": "passed",
+  "private_record_matches_controller_and_Core_parent": true,
+  "primary_exception": {
+    "pid": 53,
+    "ppid": 51,
+    "monotonic_ns": 324918215100353,
+    "exception_type": "APIError",
+    "message": "Codex owned endpoint has no available direct root",
+    "stages": [
+      {
+        "file": "/tmp/task011-installed/lib/python3.12/site-packages/git_harness/harnesses/codex/launch.py",
+        "function": "main",
+        "line": 329
+      },
+      {
+        "file": "/tmp/task011-installed/lib/python3.12/site-packages/git_harness/harnesses/codex/launch.py",
+        "function": "run",
+        "line": 237
+      },
+      {
+        "file": "/tmp/task011-installed/lib/python3.12/site-packages/git_harness/harnesses/codex/launch.py",
+        "function": "_bootstrap",
+        "line": 119
+      },
+      {
+        "file": "/tmp/task011-installed/lib/python3.12/site-packages/git_harness/harnesses/codex/owned.py",
+        "function": "root",
+        "line": 159,
+        "root_fields": {
+          "session_id": "01a226ac-df43-7d30-9c8e-abe195fea3e0",
+          "cwd": "/tmp/task011-owned/work",
+          "path": "/tmp/task011-owned/home/.codex/sessions/2026/11/29/rollout-2026-11-29T09-39-53-01a226ac-df43-7d30-9c8e-abe195fea3e0.jsonl",
+          "status": "notLoaded",
+          "active_flags": [],
+          "direct_input": true,
+          "loaded": true,
+          "parent_id": null,
+          "ephemeral": false
+        }
+      }
+    ]
+  },
+  "frozen_guard_reproduced_from_saved_DTO": true,
+  "only_status_changed_to_idle_active_passes_same_guard": true,
+  "pinned_thread_status_SHA_Git_blob_verified": true,
+  "USER_HTTP": 0,
+  "known_native": [
+    {
+      "pid": 55,
+      "created_at": 1795945192.21
+    },
+    {
+      "pid": 77,
+      "created_at": 1795945192.64
+    }
+  ],
+  "forced_cleanup": [],
+  "remaining_known_native": [],
+  "evidence_copy_exit": 0,
+  "container_removed": true,
+  "old8fa_reason": "still unknown; no retrospective attribution",
+  "reviewer_native_Docker_Core": 0
+}

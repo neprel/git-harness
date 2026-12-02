@@ -1,0 +1,6 @@
+{
+  "wheel_sha256": "2482db53c71703e29e1abe4413b33118f847d42c77a37ccd3ad27ffb67c3907d",
+  "sdist_sha256": "401815c43386746eab5c5d4dabb41e28fe8ca6a0a13e74fe1871b73430260c78",
+  "initial_import_error": "wrong_host_python3.9_selected; rerun in uv project interpreter",
+  "exact_wheel_import": "EXACT_WHEEL_NATIVE_CLIENT_IMPORT_OK"
+}

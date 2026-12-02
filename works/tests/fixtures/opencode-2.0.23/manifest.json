@@ -1,0 +1,52 @@
+{
+  "version": "2.0.23",
+  "native_binary_sha256": "371820cf2721c90459f9a7c36a3d64ede2250d94af4d1bed3cad37849e200671",
+  "codec_sha256": "ba51c2874654fd293f939e0dc84ff0564f566b7a2fd791fe509b11079865e3df",
+  "source": "fixed local mock provider; official import/export and real TUI resume; no native database writes",
+  "files": [
+    {
+      "file": "rich-before.json",
+      "source": "probes/TASK-013/native-codec4/codec-rich-before.json",
+      "source_sha256": "12007f6a0d7c1ae99b779ef5c82bee574866df9c96fb079b3a5f3377227285d2",
+      "sha256": "a56def85909053b28fdb593379e523a9f51edc3ec537c516229a6d52db332f8a",
+      "transforms": [
+        "replace info.location with generated /fixture/work directory",
+        "replace generated info.projectID with global"
+      ],
+      "message_records_unchanged": true
+    },
+    {
+      "file": "rich-after.json",
+      "source": "probes/TASK-013/native-codec4/codec-rich-after.json",
+      "source_sha256": "c86593a185d7141593f682df6e3bbff5d0d582ada56073ef909cb050f3dbc025",
+      "sha256": "e17eb799129110f73358db8f4b802b8c396d68c4bc9f82c342a873538b4f8e7e",
+      "transforms": [
+        "replace info.location with generated /fixture/work directory",
+        "replace generated info.projectID with global"
+      ],
+      "message_records_unchanged": true
+    },
+    {
+      "file": "summary-before.json",
+      "source": "probes/TASK-013/native-codec4/codec-summary-before.json",
+      "source_sha256": "ec12d81572b612fc1ddd822698390b5a4d24e3ae85911083e2b85d60d507161f",
+      "sha256": "31bf1017270aa77fc358b45be67163590178866d903b5ca673c1bec418d3dd63",
+      "transforms": [
+        "replace info.location with generated /fixture/work directory",
+        "replace generated info.projectID with global"
+      ],
+      "message_records_unchanged": true
+    },
+    {
+      "file": "summary-after.json",
+      "source": "probes/TASK-013/native-codec4/codec-summary-after.json",
+      "source_sha256": "13cf5e720e836002894d184a37c4087d3fec2a7cc22505041222e35dcc48d80f",
+      "sha256": "f7f2a5228b9966a28e98e3b5b5d7485f077e2f527a8113c85cfb9676ebbd778b",
+      "transforms": [
+        "replace info.location with generated /fixture/work directory",
+        "replace generated info.projectID with global"
+      ],
+      "message_records_unchanged": true
+    }
+  ]
+}

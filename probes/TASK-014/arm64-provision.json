@@ -1,0 +1,11 @@
+{
+  "native_client_invocations": 0,
+  "base_image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+  "source": "a65334f3c79f143e7b10ac907314422ae88b767c",
+  "source_archive_sha256": "37467713d0915a2af1616d0bba2edb721828a1956576614a9da3ca2eb4a240ca",
+  "mounts": [],
+  "networks_after_provision": {},
+  "local_image": "sha256:71f4d26ace0d143ebcf215e6f4721783cfb5abfe5755c9f2fe1f6b8b47b7cb50",
+  "result": "provisioned_without_client_execution",
+  "container_removed": true
+}

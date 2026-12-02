@@ -1,0 +1,28 @@
+{
+  "kind": "bounded static agentapi discovery path",
+  "native_sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+  "native_executions": 0,
+  "windows": [
+    {
+      "elf_address": "0xaca0794",
+      "bytes": 48,
+      "label": "read two exact environment names",
+      "hex": "00d9fdf000cc3f91c10280d288e32797e06b00f9e13f00f920d9fd9000240091c10280d282e32797e06700f9e13b00f9",
+      "sha256": "3ddd57176c8033ca5ea8278b76f4146b199436fdf37bf05451738d8af52a1f79"
+    },
+    {
+      "elf_address": "0xaca07c4",
+      "bytes": 20,
+      "label": "missing LS address branch",
+      "hex": "e23f40f9620400b5e5b700d0a5201991064700d0",
+      "sha256": "c596e5fc5d6068b72d0460c76194da1d14a5d7dc87e05ac6433e378bb86bacb1"
+    },
+    {
+      "elf_address": "0xaca0834",
+      "bytes": 32,
+      "label": "missing LS prints error and exits before dial",
+      "hex": "e20300aae30301aae0031faae1031faadbfdff97e00340b241ff2797e23f40f9",
+      "sha256": "0f7213fee6a52f236eb50907b9fef77f41f3a08a15fa345eaa586033c5bd3d34"
+    }
+  ]
+}

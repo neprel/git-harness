@@ -1,0 +1,32 @@
+{
+  "source": "0e0a88151ca9936b3c3d85ed5d342d0f17666ae3",
+  "inputs": 561,
+  "native_executions": 0,
+  "raw_hashes": {
+    "candidate.jsonl": "f7a717215b18d3c1ae25e0eb65810e5e4c06705ce98a422d0c741cb5160fc777",
+    "hook-SessionStart-236.json": "0401436965c01735c951a9ac9cd108c61d3751a157dd7e8e685dda79029f7602",
+    "core-import-receipt.json": "2a0f9dca07f286bbc3b33e2f3445b7a1530d5d9155aecd3ffecac09c569ef774",
+    "hook-Stop-239.json": "9dca559926dabbda9c542a39d5f723208abcae9245d7359a75c939b8c83f2815",
+    "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate-jetbox_summaries_proto.pb": "cb40ccfa08f7f857cdc1b13c85fa6feb50dc227fd62cd1af01b72f55f84666d8",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core-pending-result.json": "cc69b79a5fb60472e5a77bef6f64e401ac46f8d309b7dff94b247692c22da608",
+    "candidate.db": "45f58e874ff3d392f076f5d963fbc5d0504bedc3bfe0427fd22f6bad04704153",
+    "candidate-conversation_summaries.db": "f12db105d4e6c9d725d11f794fc9a29683365af355e88859a3652cba64aa9c58",
+    "capsule.json": "67435e379017e7eb5486e7ff620ed64f6b059cf0811e8911a87983d3dfe84856",
+    "terms.json": "72fad281bec6b0d58e91497458a9404cf9c9524d37a8dd65efd4380916bc8fdb",
+    "driver.json": "defa55f27afeb1c5c2e9eeece07f437748a08a567f0beec1508f61c8b4450253",
+    "network.trace": "3146944504680fc9cb5c66aab747522fba021cef6565de763b63a75df940635b",
+    "core-import-index.json": "5ff7dabfcb384c549bd3a2d80aa3af29bce6959464eab91c7d32e65db9bda9d2",
+    "core-import.json": "261541ee3aa58b222e9e50a0e1cfb1bd3057dbc4ad92fb9294bb5b289febacc2"
+  },
+  "trace_bytes": 286138,
+  "elapsed_seconds": 10.938016,
+  "container_absent": true,
+  "literal_recovery_exact": true,
+  "original_error_text_once": true,
+  "whole_case_accepted": false,
+  "oracle_controls_passed": 15,
+  "oracle_controls_seconds": 4.18,
+  "oracle_correction_accepted": true
+}

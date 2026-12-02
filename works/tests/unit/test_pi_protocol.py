@@ -1,0 +1,258 @@
+"""Real local framing/socket checks with fake Pi facts; never execute Pi."""
+
+import json
+import os
+import socket
+import struct
+import tempfile
+import threading
+from dataclasses import replace
+from pathlib import Path
+
+import psutil
+import pytest
+
+from git_harness.errors import GitHarnessError
+from git_harness.harnesses.pi import protocol
+from git_harness.processes import ProcessIdentity
+from git_harness.session import NativeSession, RuntimeOwner
+
+pytestmark = pytest.mark.unit
+SID = "10000000-0000-4000-8000-000000000000"
+
+
+@pytest.fixture
+def endpoint(monkeypatch):
+    with tempfile.TemporaryDirectory(prefix="gh-pi-wire-", dir="/tmp") as directory:
+        root = Path(directory).resolve()
+        root.chmod(0o700)
+        path = root / "rpc.sock"
+        listener = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+        listener.bind(str(path))
+        path.chmod(0o600)
+        listener.listen(1)
+        listener.settimeout(1)
+        process = ProcessIdentity(os.getpid(), psutil.Process().create_time())
+        owner = RuntimeOwner("fixture-agent", process, "pi:" + SID)
+        native = NativeSession("pi", SID, root, {"socket": str(path)}, owner=owner)
+        # macOS portable checks fake PID credentials; Linux uses real SO_PEERCRED.
+        if not hasattr(socket, "SO_PEERCRED"):
+            monkeypatch.setattr(
+                protocol, "peer_identity", lambda connection: (process.pid, os.geteuid())
+            )
+        yield listener, native, path
+        listener.close()
+
+
+def serve(listener, change=lambda value: value, *, status="current", chunks=False):
+    errors = []
+    observed = []
+
+    def run():
+        try:
+            connection, _ = listener.accept()
+            with connection:
+                pending = bytearray()
+                while b"\n" not in pending:
+                    piece = connection.recv(4096)
+                    if not piece:
+                        return
+                    pending.extend(piece)
+                request = json.loads(pending)
+                observed.append(request)
+                reply = {k: v for k, v in request.items() if k != "message"}
+                reply.update(status=status, native={"idle": True})
+                value = change(reply)
+                raw = (
+                    value
+                    if isinstance(value, bytes)
+                    else json.dumps(value, separators=(",", ":")).encode() + b"\n"
+                )
+                if chunks:
+                    for offset in range(0, len(raw), 7):
+                        connection.sendall(raw[offset : offset + 7])
+                else:
+                    connection.sendall(raw)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        except Exception as error:
+            errors.append(error)
+
+    thread = threading.Thread(target=run)
+    thread.start()
+    return thread, observed, errors
+
+
+def test_current_read_is_bound_to_actual_peer_and_fresh_challenge(endpoint):
+    listener, native, path = endpoint
+    before = path.stat().st_ino, path.stat().st_mtime_ns
+    thread, observed, errors = serve(listener, chunks=True)
+    try:
+        reply = protocol.exchange(native, "probe", 1)
+    finally:
+        thread.join(2)
+    assert not thread.is_alive() and errors == []
+    assert reply["status"] == "current" and reply["owner"]["agent_id"] == "fixture-agent"
+    assert len(observed) == 1 and len(observed[0]["challenge"]) == 32
+    assert "message" not in observed[0]
+    assert (path.stat().st_ino, path.stat().st_mtime_ns) == before
+
+
+def test_unicode_multiline_mutator_returns_only_uncertainty(endpoint):
+    listener, native, _ = endpoint
+    thread, observed, errors = serve(listener, status="uncertain")
+    try:
+        reply = protocol.exchange(native, "send", 1, message="/literal 世界\nsecond line")
+    finally:
+        thread.join(2)
+    assert reply["status"] == "uncertain" and errors == []
+    assert observed[0]["message"] == "/literal 世界\nsecond line"
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "challenge",
+        "owner",
+        "session",
+        "version",
+        "status",
+        "duplicate",
+        "two-frames",
+        "incomplete",
+        "oversized",
+    ],
+)
+def test_wrong_or_malformed_reply_cannot_authorize_action(endpoint, change):
+    listener, native, _ = endpoint
+
+    def mutate(reply):
+        if change == "challenge":
+            reply["challenge"] = "wrong"
+        elif change == "owner":
+            reply["owner"]["agent_id"] = "successor"
+        elif change == "session":
+            reply["session_id"] = "other"
+        elif change == "version":
+            reply["version"] = True
+        elif change == "status":
+            reply["status"] = "accepted"
+        elif change == "duplicate":
+            return b'{"version":1,"version":1}\n'
+        elif change == "two-frames":
+            return json.dumps(reply).encode() + b"\n{}\n"
+        elif change == "incomplete":
+            return b"{}"
+        else:
+            return b"x" * (protocol.MAX_FRAME + 1)
+        return reply
+
+    thread, _, _ = serve(listener, mutate)
+    try:
+        with pytest.raises((protocol.ProtocolError, ValueError, GitHarnessError)):
+            protocol.exchange(native, "probe", 1)
+    finally:
+        thread.join(2)
+    assert not thread.is_alive()
+
+
+def test_void_mutation_cannot_be_reported_as_current_or_accepted(endpoint):
+    listener, native, _ = endpoint
+    thread, _, _ = serve(listener)
+    try:
+        with pytest.raises(protocol.ProtocolError, match="exact request"):
+            protocol.exchange(native, "send", 1, message="literal")
+    finally:
+        thread.join(2)
+
+
+@pytest.mark.parametrize(
+    "where", ["socket", "directory", "missing-owner", "dead-owner", "wrong-harness"]
+)
+def test_unverified_endpoint_or_runtime_fails_before_request(endpoint, monkeypatch, where):
+    listener, native, path = endpoint
+    if where == "socket":
+        path.chmod(0o666)
+    elif where == "directory":
+        path.parent.chmod(0o777)
+    elif where == "missing-owner":
+        native = replace(native, owner=None)
+    elif where == "dead-owner":
+        monkeypatch.setattr(protocol, "process_alive", lambda identity: False)
+    else:
+        native = replace(native, harness="other")
+    with pytest.raises(protocol.ProtocolError):
+        protocol.exchange(native, "probe", 1)
+    listener.settimeout(0.02)
+    with pytest.raises(socket.timeout):
+        listener.accept()
+
+
+def test_wrong_kernel_peer_refuses_before_send(endpoint, monkeypatch):
+    _, native, _ = endpoint
+    monkeypatch.setattr(
+        protocol, "peer_identity", lambda connection: (native.owner.process.pid + 1, os.geteuid())
+    )
+    with pytest.raises(protocol.ProtocolError, match="peer differs"):
+        protocol.exchange(native, "send", 1, message="literal")
+
+
+def test_linux_peer_credential_decoding(monkeypatch):
+    monkeypatch.setattr(socket, "SO_PEERCRED", 17, raising=False)
+
+    class Connection:
+        def getsockopt(self, level, option, size):
+            assert (level, option, size) == (socket.SOL_SOCKET, 17, 12)
+            return struct.pack("3i", 123, 456, 789)
+
+    assert protocol.peer_identity(Connection()) == (123, 456)
+
+
+def test_known_path_replacement_during_reply_is_unknown(endpoint):
+    listener, native, path = endpoint
+    replacement = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+
+    def replace_path(reply):
+        path.unlink()
+        replacement.bind(str(path))
+        path.chmod(0o600)
+        replacement.listen(1)
+        return reply
+
+    thread, _, _ = serve(listener, replace_path)
+    try:
+        with pytest.raises(protocol.ProtocolError, match="changed during request"):
+            protocol.exchange(native, "probe", 1)
+        assert path.exists()  # The client never deletes a replacement endpoint.
+    finally:
+        thread.join(2)
+        replacement.close()
+
+
+def test_total_deadline_has_no_automatic_retry(endpoint):
+    import time
+
+    listener, native, _ = endpoint
+
+    def delayed(reply):
+        time.sleep(0.15)
+        return reply
+
+    thread, observed, _ = serve(listener, delayed)
+    began = time.monotonic()
+    try:
+        with pytest.raises((TimeoutError, GitHarnessError)):
+            protocol.exchange(native, "send", 0.03, message="literal")
+    finally:
+        elapsed = time.monotonic() - began
+        thread.join(2)
+    assert elapsed < 0.5 and len(observed) == 1
+
+
+def test_oversized_message_is_not_sent(endpoint):
+    listener, native, _ = endpoint
+    with pytest.raises(protocol.ProtocolError, match="request exceeds"):
+        protocol.exchange(native, "send", 1, message="界" * protocol.MAX_FRAME)
+    listener.settimeout(0.02)
+    with pytest.raises(socket.timeout):
+        listener.accept()

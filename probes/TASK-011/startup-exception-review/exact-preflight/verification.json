@@ -1,0 +1,27 @@
+{
+  "revision": "11403cd",
+  "metadata": {
+    "source_revision": "dba5eafb92bc84bfd4f5720e273ef29624301fca",
+    "archive_sha256": "98c722f5e002ddb963c4119422bc166900f00d715ce78b710f80a4d1c86b9138",
+    "wheel_sha256": "6317aa8dd9919d2e5711a28b9af8b91050dfa20e811078ec404e021fba9b2272",
+    "runtime_files": 72,
+    "controller_sha256": "3125d3622e8ac73099ad2de5e56bd693b43ce9ab50efb91e9e9b11a620e89254",
+    "exporter_sha256": "8911bc9dc6dcaac71790f3f4d1e469235920eb0389b86192f447fe7290fb6ab8",
+    "observer_sha256": "80422086658de9bc5af400b664b02c26e548edc8f7ae8b1962aef793f0686ff6",
+    "generator_sha256": "9056c23c90e58f6a6d569613b257ee04a31c0f9c236543e4f06eb587732e284a",
+    "driver_sha256": "1ffeb552e358dc68038a17015e9d6cf49b57e6e02f766cdac91a7cb75926944c",
+    "script_sha256": "9dc741cbe99c6322a7360915de31d0697c13e4623542dff85ba62e4136463e53",
+    "bootstrap_script_sha256": "5ebc95c7551ef0fb604588eae24b3b6aa678473cb11ab0bc4f14fc602d85af74"
+  },
+  "seven_file_hashes_match": true,
+  "embedded_controller_exporter_observer_exact": true,
+  "archive_wheel72_exact": true,
+  "bootstrap_identical_prefix_without_native_block": true,
+  "bootstrap_artifact_SHA_Git_verified": 13,
+  "bootstrap_real_pth_health72_caught5": true,
+  "bootstrap_health_archived_removed": true,
+  "bootstrap_native_HTTP": 0,
+  "bootstrap_container_removed": true,
+  "reviewer_native_Docker": 0,
+  "initial_reviewer_command_error": "python not on shell PATH; static check rerun with python3; no capsule/native executed"
+}

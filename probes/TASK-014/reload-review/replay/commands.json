@@ -1,0 +1,90 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--cap-add",
+      "SYS_PTRACE",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:71f4d26ace0d143ebcf215e6f4721783cfb5abfe5755c9f2fe1f6b8b47b7cb50",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "bbfd5e7bdcbb3eba701799d3d0f064eb5fd7e122be790a21f000d606b4f7b33f"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/private/tmp/git-harness-review-pi-3c88622/probes/TASK-014/native-reload-diagnostic-exact.py",
+      "bbfd5e7bdcbb3eba701799d3d0f064eb5fd7e122be790a21f000d606b4f7b33f:/tmp/native-probe.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "bbfd5e7bdcbb3eba701799d3d0f064eb5fd7e122be790a21f000d606b4f7b33f"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "bbfd5e7bdcbb3eba701799d3d0f064eb5fd7e122be790a21f000d606b4f7b33f",
+      "env",
+      "-i",
+      "HOME=/tmp",
+      "PATH=/usr/local/bin:/usr/bin:/bin",
+      "/usr/local/bin/python",
+      "/tmp/native-probe.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "bbfd5e7bdcbb3eba701799d3d0f064eb5fd7e122be790a21f000d606b4f7b33f:/evidence/.",
+      "/tmp/git-harness-review-pi-reload"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "bbfd5e7bdcbb3eba701799d3d0f064eb5fd7e122be790a21f000d606b4f7b33f"
+    ],
+    "exit": 0
+  }
+]

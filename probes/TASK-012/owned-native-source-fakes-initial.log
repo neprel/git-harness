@@ -1,0 +1,100 @@
+F......FF....                                                            [100%]
+=================================== FAILURES ===================================
+_____ test_retained_provenance_and_two_known_shapes_admit_in_either_order ______
+
+requests = ({'model': 'claude-haiku-4-5-20251001', 'messages': [{'role': 'user', 'content': [{'type': 'text', 'text': "<session>\...json-schema.org/draft/2020-12/schema', 'type': 'object', 'properties': {}, 'additionalProperties': False}}, ...], ...})
+
+    def test_retained_provenance_and_two_known_shapes_admit_in_either_order(requests):
+        title, main = requests
+        for ordered in ((title, main), (main, title)):
+            classes = []
+>           assert {probe.admit(body, fixture, classes) for body in ordered} == {"title", "main"}
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../probes/TASK-012/test_owned_native_source.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../probes/TASK-012/owned-native-probe.py:42: in admit
+    kind = classify(request, fixture)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = {'model': 'claude-haiku-4-5-20251001', 'messages': [{'role': 'user', 'content': [{'type': 'text', 'text': '<system-rem.../json-schema.org/draft/2020-12/schema', 'type': 'object', 'properties': {}, 'additionalProperties': False}}, ...], ...}
+fixture = {'source': 'native-tui-complete295/provider-requests.json', 'source_sha256': '205a987b495a25ce6d069539e52d935848911333d829ca22a05f079d6ccd0fc2', 'title_index': 0, 'main_index': 1, ...}
+
+    def classify(request, fixture):
+        if request.get("model") != fixture["model"]:
+            raise ValueError("unrecognized fixture model")
+        messages = request.get("messages")
+        if not isinstance(messages, list) or len(messages) != 1 or messages[0].get("role") != "user":
+            raise ValueError("unrecognized first-turn message shape")
+        content = messages[0].get("content")
+        if (
+            not isinstance(content, list)
+            or not content
+            or any(b.get("type") != "text" for b in content)
+        ):
+            raise ValueError("unrecognized first-turn content")
+        if len(content) == 1 and content[0].get("text") == fixture["title_template"].format(
+            payload=PAYLOAD
+        ):
+            return "title"
+        if (
+            len(content) == 2
+            and content[0].get("text", "").startswith("<system-reminder>\n# Environment\n")
+            and content[1].get("text") == PAYLOAD
+        ):
+            return "main"
+>       raise ValueError("unrecognized fixed first-turn request")
+E       ValueError: unrecognized fixed first-turn request
+
+../probes/TASK-012/owned-native-probe.py:38: ValueError
+__________ test_actual_cli_failure_is_recorded_and_stops_the_scenario __________
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2248/test_actual_cli_failure_is_rec0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1018c4b00>
+
+    def test_actual_cli_failure_is_recorded_and_stops_the_scenario(tmp_path, monkeypatch):
+>       scenario = controller.Scenario()
+                   ^^^^^^^^^^^^^^^^^^^^^
+
+../probes/TASK-012/test_owned_native_source.py:79: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../probes/TASK-012/owned-native-controller.py:40: in __init__
+    self.home = Path(os.environ["CLAUDE_CONFIG_DIR"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS': '1', 'CODEX_CI': '1', 'CODEX_SESSION_ID': '01a21d03-3f19-7911-80e5...ST': 'probes/TASK-012/test_owned_native_source.py::test_actual_cli_failure_is_recorded_and_stops_the_scenario (call)'})
+key = 'CLAUDE_CONFIG_DIR'
+
+>   ???
+E   KeyError: 'CLAUDE_CONFIG_DIR'
+
+<frozen os>:716: KeyError
+________________ test_unknown_onboarding_never_gets_blind_enter ________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1018c50f0>
+
+    def test_unknown_onboarding_never_gets_blind_enter(monkeypatch):
+>       scenario = controller.Scenario()
+                   ^^^^^^^^^^^^^^^^^^^^^
+
+../probes/TASK-012/test_owned_native_source.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../probes/TASK-012/owned-native-controller.py:40: in __init__
+    self.home = Path(os.environ["CLAUDE_CONFIG_DIR"])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = environ({'CODEX_APPLY_PATCH_PRESERVE_LINE_ENDINGS': '1', 'CODEX_CI': '1', 'CODEX_SESSION_ID': '01a21d03-3f19-7911-80e5...T_CURRENT_TEST': 'probes/TASK-012/test_owned_native_source.py::test_unknown_onboarding_never_gets_blind_enter (call)'})
+key = 'CLAUDE_CONFIG_DIR'
+
+>   ???
+E   KeyError: 'CLAUDE_CONFIG_DIR'
+
+<frozen os>:716: KeyError
+=========================== short test summary info ============================
+FAILED ../probes/TASK-012/test_owned_native_source.py::test_retained_provenance_and_two_known_shapes_admit_in_either_order
+FAILED ../probes/TASK-012/test_owned_native_source.py::test_actual_cli_failure_is_recorded_and_stops_the_scenario
+FAILED ../probes/TASK-012/test_owned_native_source.py::test_unknown_onboarding_never_gets_blind_enter
+3 failed, 10 passed in 0.21s

@@ -1,0 +1,90 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--cap-add",
+      "SYS_PTRACE",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:3e1fb03db5c1d86acbd024a3a6f42a7521932605da3620a4fb175621d870cf9e",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "0b5cec392de6e3ea1c548fe92c93afc5334ba6a3a35666a780146f8890cf4277"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-011/native-writer-stability2.py",
+      "0b5cec392de6e3ea1c548fe92c93afc5334ba6a3a35666a780146f8890cf4277:/tmp/native-probe.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "0b5cec392de6e3ea1c548fe92c93afc5334ba6a3a35666a780146f8890cf4277"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "0b5cec392de6e3ea1c548fe92c93afc5334ba6a3a35666a780146f8890cf4277",
+      "env",
+      "-i",
+      "HOME=/tmp",
+      "PATH=/usr/local/bin:/usr/bin:/bin",
+      "/usr/local/bin/python",
+      "/tmp/native-probe.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "0b5cec392de6e3ea1c548fe92c93afc5334ba6a3a35666a780146f8890cf4277:/evidence/.",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-011/native-writer-stability2"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "0b5cec392de6e3ea1c548fe92c93afc5334ba6a3a35666a780146f8890cf4277"
+    ],
+    "exit": 0
+  }
+]

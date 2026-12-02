@@ -1,0 +1,16 @@
+F.F.......                                                               [100%]
+=================================== FAILURES ===================================
+_ test_activity_checks_exact_view_death_only_after_backend_inactivity[dead-False] _
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/review-normal-resume-old-p6rit8t2/works/tests/unit/test_opencode_witness.py:252: in test_activity_checks_exact_view_death_only_after_backend_inactivity
+    assert result.available is (True if busy else False if view in {"dead", "reused"} else None)
+E   AssertionError: assert None is False
+E    +  where None = ProbeResult(available=None, status=<Activity.UNKNOWN: 'unknown'>, reason='native backend or binding is unverified', safe_queue=False, safe_terminal=False).available
+_ test_activity_checks_exact_view_death_only_after_backend_inactivity[reused-False] _
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/review-normal-resume-old-p6rit8t2/works/tests/unit/test_opencode_witness.py:252: in test_activity_checks_exact_view_death_only_after_backend_inactivity
+    assert result.available is (True if busy else False if view in {"dead", "reused"} else None)
+E   AssertionError: assert None is False
+E    +  where None = ProbeResult(available=None, status=<Activity.UNKNOWN: 'unknown'>, reason='native backend or binding is unverified', safe_queue=False, safe_terminal=False).available
+=========================== short test summary info ============================
+FAILED tests/unit/test_opencode_witness.py::test_activity_checks_exact_view_death_only_after_backend_inactivity[dead-False]
+FAILED tests/unit/test_opencode_witness.py::test_activity_checks_exact_view_death_only_after_backend_inactivity[reused-False]
+2 failed, 8 passed, 29 deselected in 1.22s

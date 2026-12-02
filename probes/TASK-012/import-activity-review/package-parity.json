@@ -1,0 +1,11 @@
+{
+  "source_revision": "e1f7e752abe6dd19b030bbbceecc90903678bfc7",
+  "runtime_files": 82,
+  "wheel_sha256": "45be345d591945a91898aa95be26684e59d8a2dc4a2553402957f0d13e14c14d",
+  "sdist_sha256": "28d03805d3ce1b4d5f2ac1064abd6a15cbf781ab965004451825de7d03fe4bd5",
+  "executor_actual_branch_coverage": {
+    "mac": 85.55276381909547,
+    "linux": 85.7035175879397
+  },
+  "reviewer_native_invocations": 0
+}

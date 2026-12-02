@@ -1,0 +1,79 @@
+{
+  "source_revision": "34169514dd058f0918b389245ca83a86cc8a60e0",
+  "archive_sha256": "b6d718a2729f42b4511f5e0155a1e916a1e4c8a112424d52b8aa27e9a70c5a76",
+  "wheel_sha256": "6e4f38513269ced0f13a57b4ca3760f5da3a0c253ce27636f71af52d142d09cd",
+  "audited_root_invocations": 1,
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "foundation_sha256": "60a77e203763d8c0f146de6e15a6455f2d2f5c72d1ae30e20bd3691a28b22950",
+  "client": {
+    "version": "0.165.0",
+    "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f",
+    "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "offline_setup": [
+    {
+      "argv": [
+        "uv",
+        "venv",
+        "--offline",
+        "--python",
+        "/workspace/works/.venv/bin/python",
+        "/tmp/task011-installed"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Using CPython 3.12.12 interpreter at: .venv/bin/python\nCreating virtual environment at: /tmp/task011-installed\n"
+    },
+    {
+      "argv": [
+        "uv",
+        "pip",
+        "install",
+        "--offline",
+        "--no-deps",
+        "--python",
+        "/tmp/task011-installed/bin/python",
+        "/tmp/git_harness-0.1.0-py3-none-any.whl"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Using Python 3.12.12 environment at: /tmp/task011-installed\nResolved 1 package in 1ms\nPrepared 1 package in 3ms\nInstalled 1 package in 1ms\n + git-harness==0.1.0 (from file:///tmp/git_harness-0.1.0-py3-none-any.whl)\n"
+    }
+  ],
+  "provider_requests": 2,
+  "provider_rejections": [],
+  "controller": {
+    "forced_tui": true,
+    "api_sha256": "fbed51f19a371eef1ef15df421f99b276df0dee25b828c74cd052327ce975513",
+    "result": "failed",
+    "error": "AssertionError('bounded native API fixture observation timed out')",
+    "traceback": "Traceback (most recent call last):\n  File \"/tmp/resumed-api-controller.py\", line 53, in <module>\n    wait_for(lambda:provider_count()>=2)\n  File \"/tmp/resumed-api-controller.py\", line 31, in wait_for\n    raise AssertionError('bounded native API fixture observation timed out')\nAssertionError: bounded native API fixture observation timed out\n",
+    "daemon_stop_exit": 0,
+    "owned_native_cleanup": [
+      {
+        "pid": 93,
+        "created_at": 1795898560.61,
+        "terminated": true
+      }
+    ]
+  },
+  "result": "failed",
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/native-probe.py\", line 77, in <module>\n    assert result.returncode==0 and report['controller']['result']=='passed'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "proxy_requests": [
+    {
+      "destination": "raw.githubusercontent.com:443",
+      "action": "rejected_without_tunnel"
+    }
+  ]
+}

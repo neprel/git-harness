@@ -1,0 +1,89 @@
+{
+  "source_revision": "ea531bd",
+  "native_invocations": 0,
+  "commands": [
+    {
+      "name": "lint",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "exit": 0,
+      "seconds": 0.049,
+      "log": "import-provider-lint.txt"
+    },
+    {
+      "name": "format",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "format",
+        "--check",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "exit": 0,
+      "seconds": 0.027,
+      "log": "import-provider-format.txt"
+    },
+    {
+      "name": "workflows",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "python",
+        "scripts/lint_workflows.py"
+      ],
+      "exit": 0,
+      "seconds": 2.576,
+      "log": "import-provider-workflows.txt"
+    },
+    {
+      "name": "build",
+      "argv": [
+        "uv",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 1.094,
+      "log": "import-provider-build.txt"
+    },
+    {
+      "name": "distribution",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "python",
+        "scripts/verify_distribution.py"
+      ],
+      "exit": 0,
+      "seconds": 41.798,
+      "log": "import-provider-distribution.txt"
+    },
+    {
+      "name": "package",
+      "argv": [
+        "uv",
+        "run",
+        "--locked",
+        "python",
+        "../probes/TASK-011/import-provider-package-check.py",
+        "ea531bd"
+      ],
+      "exit": 0,
+      "seconds": 1.158,
+      "log": "import-provider-package.txt"
+    }
+  ]
+}

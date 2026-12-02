@@ -1,0 +1,17 @@
+{
+  "version": "0.80.6",
+  "scope": "source-only; no nested native discovery claim",
+  "files": {
+    "npm-source/dist/core/package-manager.js": "bb8dd9f3b6f69564481c6586a679b51bf5f65e7a2b6fdd2487fa627bcd6e1033",
+    "npm-source/dist/core/resource-loader.js": "917502a12c64c7e06a23bdc4207da73295eb48ee0e6a6ccb19c39d8765c99afb",
+    "native-source/packages/coding-agent/src/core/extensions/loader.ts": "a5e0a3d2c03f1f27bfd21bee2a7dba8356c5350f6f7ab4d6982f24258fe9a38d",
+    "npm-source/docs/extensions.md": "82ea7eee960ade20310fc96e51d344042588d5e4319f2be29aeb76c65c14fb09"
+  },
+  "observations": [
+    "actual resource loader resolves package-manager project base from cwd/.pi",
+    "project extensions loaded only after native project trust; ancestor skill discovery is separate",
+    "extension auto discovery scans immediate files/subdir entries and accepts symbolic links",
+    "documented explicit -e/--extension path is temporary CLI resource; not an auto-reload guarantee",
+    "root project extension discovery is observed natively; nested absent/root-link/explicit path cases remain untested"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "correction_source": "c8322b81",
+  "only_changed_work_path": "tests/unit/test_activation.py",
+  "unchanged_functions_ast": 86,
+  "explicit_timeout_tests_callers_and_io_unchanged": true,
+  "runtime_native_scripts_workflows_packaged_inputs_unchanged": true,
+  "verified_native_head": "4be5a8e64ca1f79b0eed19d4e32c9708c50529de",
+  "native_run": 46808165803,
+  "artifact_id": 15569109174,
+  "zip_sha256": "a00d7f335fc9dffb1ca9378f0a11cf47a17a423a263648122f323fa112aaa1dd",
+  "live_digest_head_run_verified": true,
+  "six_saved_json_match_archive": true,
+  "native_totals": {
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "main_ci": "success",
+  "pr_setup_error_remains": true,
+  "underlying_io_scheduling_cause_unknown": true,
+  "reviewer_native_executions": 0
+}

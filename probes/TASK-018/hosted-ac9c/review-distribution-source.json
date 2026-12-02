@@ -1,0 +1,12 @@
+{
+  "head": "ac9ce28e4f47d213fde672e05d537b47077e2880",
+  "wheel_runtime_files_byte_identical": 111,
+  "sdist_files_byte_identical": 128,
+  "metadata_name_version": "git-harness 1.0.0",
+  "entrypoint": "git-harness = git_harness.cli:main",
+  "typescript_resources_verified": true,
+  "license_and_notice_bytes_match_tested_source": true,
+  "forbidden_development_directories_absent": true,
+  "exact_distributions_not_rebuilt": true,
+  "reviewer_native_invocations": 0
+}

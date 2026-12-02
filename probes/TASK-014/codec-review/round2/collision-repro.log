@@ -1,0 +1,10 @@
+{
+  "valid_portable_events": 6,
+  "emitted_native_tool_ids": [
+    "call_gh_9867578f2aeba315bac5b4dcce60ded78e224125776d7c77_1",
+    "call_gh_484472e38d22f74b24b1891a9b913140ca27fc7d3f1d2fe6",
+    "call_gh_9867578f2aeba315bac5b4dcce60ded78e224125776d7c77"
+  ],
+  "unique_ids": 3
+}
+roundtrip accepted

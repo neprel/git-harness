@@ -1,0 +1,10 @@
+{
+  "own-server-http-result/capsule.json": "a575686b1230a6b64a618537a94303fdabe40a7ecf65c4fe95293d56a2217da4",
+  "own-server-http-result/driver.json": "c5247d9a056eab980ef500af30721be59bbb8abd9f5b905da7ea7c50d7dc5368",
+  "own-server-http-result/driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "own-server-http-result/driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "own-server-http-result/hook-SessionStart-92.json": "c2c2863e2c8f4db613a2e35369bf6d8104bc951f8a5a9e7e0a2fdeba6de19913",
+  "own-server-http-result/hook-Stop-113.json": "406613712057f54fb9334c16632de81eea1440725de723c9d6b70ba2f37422df",
+  "own-server-http-result/network.trace": "03d60497ac1a1ade1b2c6f33e177a3b4592b07ddcc8a11aad09d869ae539ef68",
+  "own-server-http-result/terms.json": "9917eaec02b876cee98ded1c72eda25f58f36d867479eeb6bcab3f4e55fed8bb"
+}

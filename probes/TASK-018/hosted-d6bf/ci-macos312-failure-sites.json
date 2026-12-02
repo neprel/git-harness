@@ -1,0 +1,36 @@
+{
+  "run": 46813008861,
+  "job": 143227670182,
+  "raw_bytes": 73453,
+  "raw_sha256": "d6b22a6de3cf27afdd43c5e531c9363f36375768d80c07d4dd56b241b15f5348",
+  "failed_or_errored_tests": [
+    "tests/unit/test_antigravity_native.py::test_timeout_or_excess_output_is_uncertain_and_child_is_reaped",
+    "tests/unit/test_claude_channel.py::test_lost_response_after_request_bytes_is_bounded_and_uncertain"
+  ],
+  "source_sites": [
+    [
+      "tests/unit/test_antigravity_native.py",
+      "197",
+      "AssertionError"
+    ],
+    [
+      "tests/unit/test_claude_channel.py",
+      "762",
+      "AssertionError"
+    ]
+  ],
+  "parameter_case": "antigravity excess_output",
+  "passed": 3452,
+  "failures": 2,
+  "errors": 0,
+  "native_deselected": 18,
+  "warnings": 5,
+  "seconds": 268.66,
+  "antigravity_reported_started": false,
+  "antigravity_reported_error": "native client could not start",
+  "antigravity_child_count_assertion_not_reached": true,
+  "claude_delivery_status": "unavailable",
+  "claude_delivery_reason": "Claude channel made no native write",
+  "effect_phase_preconditions_not_observed": true,
+  "underlying_hosted_causes_unestablished": true
+}

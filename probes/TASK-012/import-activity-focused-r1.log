@@ -1,0 +1,48 @@
+...............................F.F                                       [100%]
+=================================== FAILURES ===================================
+____ test_common_import_stays_unresolved_when_native_inactivity_is_unknown _____
+
+incoming = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2282/test_com...olders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2282/test_common_import_stays_unres0/home/.claude'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x106c4b850>
+capsys = <_pytest.capture.CaptureFixture object at 0x106d35e50>
+
+    def test_common_import_stays_unresolved_when_native_inactivity_is_unknown(
+        incoming, monkeypatch, capsys
+    ):
+        target, home = incoming
+        # Only the static binary check is faked. No native process is started.
+        monkeypatch.setattr(supervisor, "verify_client", lambda value, timeout: Path(value))
+        (home / "sessions").mkdir(mode=0o700)
+        (home / "sessions/123.json").write_text("{")
+>       assert main(["sync", "--target", str(target.path), "--harness", "claude"]) == 5
+E       AssertionError: assert <ExitCode.CONFLICT: 6> == 5
+E        +  where <ExitCode.CONFLICT: 6> = main(['sync', '--target', '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2282/test_common_import_stays_unres0/work/agent.json', '--harness', 'claude'])
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_claude_materialization.py:67: AssertionError
+----------------------------- Captured stderr call -----------------------------
+warning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.
+history_conflict: Claude published session identity cannot be checked
+_______ test_unknown_import_recovers_same_candidate_after_known_absence ________
+
+incoming = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2282/test_unk...olders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2282/test_unknown_import_recovers_s0/home/.claude'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10563e040>
+capsys = <_pytest.capture.CaptureFixture object at 0x106d28e90>
+
+    def test_unknown_import_recovers_same_candidate_after_known_absence(incoming, monkeypatch, capsys):
+        target, home = incoming
+        monkeypatch.setattr(supervisor, "verify_client", lambda value, timeout: Path(value))
+        (home / "sessions").mkdir(mode=0o700)
+        bad = home / "sessions/123.json"
+        bad.write_text("{")
+>       assert main(["sync", "--target", str(target.path), "--harness", "claude"]) == 5
+E       AssertionError: assert <ExitCode.CONFLICT: 6> == 5
+E        +  where <ExitCode.CONFLICT: 6> = main(['sync', '--target', '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2282/test_unknown_import_recovers_s0/work/agent.json', '--harness', 'claude'])
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_claude_materialization.py:98: AssertionError
+----------------------------- Captured stderr call -----------------------------
+warning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.
+history_conflict: Claude published session identity cannot be checked
+=========================== short test summary info ============================
+FAILED tests/integration/test_claude_materialization.py::test_common_import_stays_unresolved_when_native_inactivity_is_unknown
+FAILED tests/integration/test_claude_materialization.py::test_unknown_import_recovers_same_candidate_after_known_absence
+2 failed, 32 passed in 0.42s

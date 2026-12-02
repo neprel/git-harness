@@ -1,0 +1,322 @@
+{
+  "audited_root_invocations": 7,
+  "foundation_sha256": "60a77e203763d8c0f146de6e15a6455f2d2f5c72d1ae30e20bd3691a28b22950",
+  "scope": "native version/help and completed fixed run only; no TUI/ownership/delivery acceptance",
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "codec_sha256": "a2c581e238baf093f7fb7c36b9f92d9f486b2255a0a3f96529c21dd51c59ca89",
+  "client": {
+    "version": "2.0.23",
+    "sha256": "371820cf2721c90459f9a7c36a3d64ede2250d94af4d1bed3cad37849e200671",
+    "lock_sha256": "f89f1483b9104cb7eeb9164fff046592c72927f7a662b75ce8848d50db4c1117",
+    "architecture": "aarch64",
+    "elf_machine": 183
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "version": {
+    "exit": 0
+  },
+  "help": {
+    "exit": 0
+  },
+  "run-help": {
+    "exit": 0
+  },
+  "serve-help": {
+    "exit": 0
+  },
+  "session-help": {
+    "exit": 0
+  },
+  "api-help": {
+    "exit": 0
+  },
+  "fixed-run": {
+    "exit": 0
+  },
+  "provider_requests": 2,
+  "provider_rejections": [],
+  "server_views": {
+    "native_child_commands": [
+      "explicit serve --stdio"
+    ],
+    "force_server_termination": false,
+    "absent_endpoint": "connection refused, no native command used",
+    "server": {
+      "pid": 125,
+      "birth": "20934215",
+      "url": "http://127.0.0.1:34905"
+    },
+    "invalid_auth_refused": true,
+    "codec_cases": [
+      {
+        "name": "rich",
+        "session_id": "ses_362afd88f2dc4ed6849857a860caf59e",
+        "imported_events": 10,
+        "delta_events": 2,
+        "native_prefix_unchanged": true,
+        "duplicate409": true,
+        "provider_count_before_import": 0,
+        "provider_count_after_resume": 1,
+        "losses": [
+          {
+            "reason": "opencode.renamed_tool_identity",
+            "count": 4
+          }
+        ],
+        "view": {
+          "pid": 135,
+          "arguments": [
+            "--server",
+            "http://127.0.0.1:34905",
+            "--session",
+            "ses_362afd88f2dc4ed6849857a860caf59e",
+            "--prompt",
+            "TASK013_CODEC_RICH_CONTINUATION"
+          ],
+          "forced_kill": false,
+          "actions": [
+            "type-native-exit",
+            "submit-native-exit"
+          ],
+          "exit": 0,
+          "events": [
+            {
+              "kind": "setup",
+              "nonce": "d00297c1-f003-43c8-b62c-9f371a9c0916",
+              "pid": 135,
+              "birth": "20934262",
+              "cwd": "/tmp/task013/work",
+              "version": "2.0.23",
+              "monotonic": "1229025140",
+              "location": {
+                "directory": "/tmp/task013/work",
+                "project": {
+                  "id": "32d87291988f0ae7eac77265c26add64fff5f30d",
+                  "directory": "/tmp/task013/work",
+                  "canonical": "/tmp/task013/work"
+                }
+              },
+              "nativeSessionEnvironment": null
+            },
+            {
+              "kind": "server-info",
+              "nonce": "d00297c1-f003-43c8-b62c-9f371a9c0916",
+              "pid": 135,
+              "birth": "20934262",
+              "cwd": "/tmp/task013/work",
+              "version": "2.0.23",
+              "monotonic": "1230905953",
+              "server": {
+                "pid": 125,
+                "version": "2.0.23",
+                "urls": [
+                  "http://127.0.0.1:34905"
+                ]
+              }
+            },
+            {
+              "kind": "route",
+              "nonce": "d00297c1-f003-43c8-b62c-9f371a9c0916",
+              "pid": 135,
+              "birth": "20934262",
+              "cwd": "/tmp/task013/work",
+              "version": "2.0.23",
+              "monotonic": "1231127705",
+              "route": {
+                "type": "session",
+                "sessionID": "ses_362afd88f2dc4ed6849857a860caf59e",
+                "prompt": {
+                  "text": "TASK013_CODEC_RICH_CONTINUATION",
+                  "files": [],
+                  "agents": [],
+                  "pasted": []
+                }
+              }
+            },
+            {
+              "kind": "succeeded",
+              "nonce": "d00297c1-f003-43c8-b62c-9f371a9c0916",
+              "pid": 135,
+              "birth": "20934262",
+              "cwd": "/tmp/task013/work",
+              "version": "2.0.23",
+              "monotonic": "1614347018",
+              "sessionID": "ses_362afd88f2dc4ed6849857a860caf59e"
+            },
+            {
+              "kind": "cleanup-begin",
+              "nonce": "d00297c1-f003-43c8-b62c-9f371a9c0916",
+              "pid": 135,
+              "birth": "20934262",
+              "cwd": "/tmp/task013/work",
+              "version": "2.0.23",
+              "monotonic": "2192703610",
+              "route": {
+                "type": "session",
+                "sessionID": "ses_362afd88f2dc4ed6849857a860caf59e",
+                "prompt": {
+                  "text": "TASK013_CODEC_RICH_CONTINUATION",
+                  "files": [],
+                  "agents": [],
+                  "pasted": []
+                }
+              }
+            },
+            {
+              "kind": "cleanup-end",
+              "nonce": "d00297c1-f003-43c8-b62c-9f371a9c0916",
+              "pid": 135,
+              "birth": "20934262",
+              "cwd": "/tmp/task013/work",
+              "version": "2.0.23",
+              "monotonic": "2193039697"
+            }
+          ],
+          "captured_bytes": 37430
+        }
+      },
+      {
+        "name": "summary",
+        "session_id": "ses_b2f3652f48164d09ba4ea12fcc67373a",
+        "imported_events": 7,
+        "delta_events": 2,
+        "native_prefix_unchanged": true,
+        "duplicate409": true,
+        "provider_count_before_import": 1,
+        "provider_count_after_resume": 2,
+        "losses": [
+          {
+            "reason": "opencode.renamed_tool_identity",
+            "count": 2
+          }
+        ],
+        "view": {
+          "pid": 154,
+          "arguments": [
+            "--server",
+            "http://127.0.0.1:34905",
+            "--session",
+            "ses_b2f3652f48164d09ba4ea12fcc67373a",
+            "--prompt",
+            "TASK013_CODEC_SUMMARY_CONTINUATION"
+          ],
+          "forced_kill": false,
+          "actions": [
+            "type-native-exit",
+            "submit-native-exit"
+          ],
+          "exit": 0,
+          "events": [
+            {
+              "kind": "setup",
+              "nonce": "1b643397-c8ff-47e4-b866-46c1e0cb3374",
+              "pid": 154,
+              "birth": "20934497",
+              "cwd": "/tmp/task013/work",
+              "version": "2.0.23",
+              "monotonic": "1193071102",
+              "location": {
+                "directory": "/tmp/task013/work",
+                "project": {
+                  "id": "32d87291988f0ae7eac77265c26add64fff5f30d",
+                  "directory": "/tmp/task013/work",
+                  "canonical": "/tmp/task013/work"
+                }
+              },
+              "nativeSessionEnvironment": null
+            },
+            {
+              "kind": "server-info",
+              "nonce": "1b643397-c8ff-47e4-b866-46c1e0cb3374",
+              "pid": 154,
+              "birth": "20934497",
+              "cwd": "/tmp/task013/work",
+              "version": "2.0.23",
+              "monotonic": "1197605904",
+              "server": {
+                "pid": 125,
+                "version": "2.0.23",
+                "urls": [
+                  "http://127.0.0.1:34905"
+                ]
+              }
+            },
+            {
+              "kind": "route",
+              "nonce": "1b643397-c8ff-47e4-b866-46c1e0cb3374",
+              "pid": 154,
+              "birth": "20934497",
+              "cwd": "/tmp/task013/work",
+              "version": "2.0.23",
+              "monotonic": "1197867615",
+              "route": {
+                "type": "session",
+                "sessionID": "ses_b2f3652f48164d09ba4ea12fcc67373a",
+                "prompt": {
+                  "text": "TASK013_CODEC_SUMMARY_CONTINUATION",
+                  "files": [],
+                  "agents": [],
+                  "pasted": []
+                }
+              }
+            },
+            {
+              "kind": "succeeded",
+              "nonce": "1b643397-c8ff-47e4-b866-46c1e0cb3374",
+              "pid": 154,
+              "birth": "20934497",
+              "cwd": "/tmp/task013/work",
+              "version": "2.0.23",
+              "monotonic": "1480926945",
+              "sessionID": "ses_b2f3652f48164d09ba4ea12fcc67373a"
+            },
+            {
+              "kind": "cleanup-begin",
+              "nonce": "1b643397-c8ff-47e4-b866-46c1e0cb3374",
+              "pid": 154,
+              "birth": "20934497",
+              "cwd": "/tmp/task013/work",
+              "version": "2.0.23",
+              "monotonic": "2117924627",
+              "route": {
+                "type": "session",
+                "sessionID": "ses_b2f3652f48164d09ba4ea12fcc67373a",
+                "prompt": {
+                  "text": "TASK013_CODEC_SUMMARY_CONTINUATION",
+                  "files": [],
+                  "agents": [],
+                  "pasted": []
+                }
+              }
+            },
+            {
+              "kind": "cleanup-end",
+              "nonce": "1b643397-c8ff-47e4-b866-46c1e0cb3374",
+              "pid": 154,
+              "birth": "20934497",
+              "cwd": "/tmp/task013/work",
+              "version": "2.0.23",
+              "monotonic": "2118140463"
+            }
+          ],
+          "captured_bytes": 37807
+        }
+      }
+    ],
+    "result": "passed",
+    "server_exit": 0
+  },
+  "rich_native_provider_context_verified": true,
+  "compaction_context_boundary_verified": true,
+  "native_transfer_context_verified": true,
+  "result": "passed"
+}

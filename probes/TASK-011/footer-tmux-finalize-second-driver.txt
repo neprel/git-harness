@@ -1,0 +1,9 @@
+{
+  "base_image": "sha256:438558cf441cb63c7caf718ea5f2b33b140450398af7f613795cbb9ce1c040f5",
+  "original_base_image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+  "native_invocations": 0,
+  "tmux_invocations": 0,
+  "result": "failed",
+  "error": "AssertionError('Traceback (most recent call last):\\n  File \"<string>\", line 8, in <module>\\n  File \"/usr/local/lib/python3.12/shutil.py\", line 759, in rmtree\\n    _rmtree_safe_fd(stack, onexc)\\n  File \"/usr/local/lib/python3.12/shutil.py\", line 703, in _rmtree_safe_fd\\n    onexc(func, path, err)\\n  File \"/usr/local/lib/python3.12/shutil.py\", line 674, in _rmtree_safe_fd\\n    topfd = os.open(name, os.O_RDONLY | os.O_NONBLOCK, dir_fd=dirfd)\\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nPermissionError: [Errno 13] Permission denied: \\'/tmp/task011-tmux-debs/partial\\'\\n')",
+  "container_removed": true
+}

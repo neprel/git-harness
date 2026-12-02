@@ -1,0 +1,56 @@
+{
+  "event": "SessionStart",
+  "pid": 92,
+  "ppid": 49,
+  "at_ns": 1796042785964933397,
+  "native_env_present": {
+    "ANTIGRAVITY_LS_ADDRESS": false,
+    "ANTIGRAVITY_CSRF_TOKEN": false,
+    "ANTIGRAVITY_CONVERSATION_ID": true,
+    "ANTIGRAVITY_SOURCE_METADATA": false,
+    "ANTIGRAVITY_AGENTAPI_EXE": false
+  },
+  "payload_keys": [
+    "artifactDirectoryPath",
+    "conversationId",
+    "cwd",
+    "hookEventName",
+    "lastUserInput",
+    "modelName",
+    "transcriptPath",
+    "workspacePaths"
+  ],
+  "origin_verified": true,
+  "conversation_id": "76fd624f-db8b-45ac-a997-5975912442f3",
+  "endpoint": {
+    "pid": 49,
+    "birth": 1796042784.34,
+    "port": 35535,
+    "native_log_and_listener_verified": true,
+    "reported_transport": "HTTP"
+  },
+  "metadata": {
+    "attempted": true,
+    "timed_out": false,
+    "output_bound": false,
+    "exit": 1,
+    "stdout": {
+      "bytes": 112,
+      "sha256": "5633d6d338dd2926b4886bd9d642d93fd2e37292b67d82a43200c4328cbd99b0",
+      "refusal_categories": [
+        "csrf",
+        "unauthenticated"
+      ],
+      "error_text": "rpc error: code = Unauthenticated desc = unauthenticated: missing CSRF token"
+    },
+    "json_shape": {
+      "response": {},
+      "error": "string"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "refusal_categories": []
+    }
+  }
+}

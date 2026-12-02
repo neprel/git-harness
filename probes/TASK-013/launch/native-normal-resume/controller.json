@@ -1,0 +1,12 @@
+{
+  "forced_tui": false,
+  "cases": [],
+  "first_exit": 0,
+  "backend_alive_after_first_view": true,
+  "resume_preview_exit": 0,
+  "preview_proof_bytes_unchanged": true,
+  "result": "failed",
+  "error": "AssertionError('bounded launch-case observation timed out')",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/normal-resume-controller.py\", line 109, in <module>\n    second,second_rows=start_view('resumed',target,True)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/normal-resume-controller.py\", line 56, in start_view\n    wait_for(lambda:b'Ask anything' in transcript and b'Build' in transcript)\n  File \"/tmp/normal-resume-controller.py\", line 27, in wait_for\n    raise AssertionError('bounded launch-case observation timed out')\nAssertionError: bounded launch-case observation timed out\n",
+  "native_service_stop_exit": 0
+}

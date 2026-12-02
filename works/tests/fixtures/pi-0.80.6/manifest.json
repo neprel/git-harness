@@ -1,0 +1,12 @@
+{
+  "pin": "@earendil-works/pi-coding-agent@0.80.6",
+  "source": "probes/TASK-014/native-initial/native-session.jsonl",
+  "source_sha256": "621cf00776289b9029e19737c83f316fe4c626881d4cfe9b47fc86c0b2d3854f",
+  "fixture_sha256": "3b3925e7787518e38d10f00e3a71818a82d20e4390d79602766a3d924b02d767",
+  "transforms": [
+    "normalize generated header.cwd to /fixture/work; serialize JSONL compactly"
+  ],
+  "message_values_unchanged": true,
+  "leaf_id": "4cc0b066",
+  "leaf_qualification": "completed native process exited0; cold SDK load selects last entry (not a live leaf inference)"
+}

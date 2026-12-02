@@ -1,0 +1,42 @@
+{
+  "commit": "0fd7e2829449b052abf0078666669302923d77af",
+  "native_execution": false,
+  "files": [
+    {
+      "path": "package.json",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/package.json",
+      "git_blob": "41782efedf5f1b673c050275bfebc3dc51bbae89",
+      "sha256": "feb4dee71fd65f1fcec7627c38de7fefc850c49e33938937bb27cf55bd432a22"
+    },
+    {
+      "path": "packages/cli/package.json",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/cli/package.json",
+      "git_blob": "e8e0bf6bb9bb8b915915d82b826dd1a6d16550eb",
+      "sha256": "b3e17724e20f8ba6cb9ba736cd2f1aa0c03f35786f311fd0752dd21fdd9a50f9"
+    },
+    {
+      "path": "packages/tui/package.json",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/tui/package.json",
+      "git_blob": "8adc90ef3e62c867008e66bfffd6587e953eca2a",
+      "sha256": "52bb1f8649dce6975b44e803e1928c5a14a9371a4d1bbf7a21383dedc916785f"
+    },
+    {
+      "path": "packages/cli/script/build.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/cli/script/build.ts",
+      "git_blob": "f55d8905e676f5dfe99991d46599c86b6ff5cc61",
+      "sha256": "4c7afead911191d066780b6c33a8a4bfc2b626fda7b73ff98fd1ee4194936c38"
+    },
+    {
+      "path": "packages/util/src/runtime-import.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/util/src/runtime-import.ts",
+      "git_blob": "2af30acb77e92fe69632d0efbc83ceeb732df257",
+      "sha256": "29d056a3de766cae1c3c0a7a103187acd467fbd9be2af232112315b6f70c779a"
+    },
+    {
+      "path": "packages/cli/src/index.ts",
+      "url": "https://raw.githubusercontent.com/anomalyco/opencode/0fd7e2829449b052abf0078666669302923d77af/packages/cli/src/index.ts",
+      "git_blob": "f396062c2fb2c9cb6f9c0a268e1dd21f41ca7088",
+      "sha256": "631610e6862fdd27c13192551845333187aa694c061683314f90ff26045ed8e3"
+    }
+  ]
+}

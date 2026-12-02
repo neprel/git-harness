@@ -1,0 +1,20 @@
+............................                                             [100%]
+=============================== warnings summary ===============================
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-v1-package-aeqhfirt/works/tests/integration/test_claude_finalization.py:29
+  /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-v1-package-aeqhfirt/works/tests/integration/test_claude_finalization.py:29: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.integration
+
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-v1-package-aeqhfirt/works/tests/integration/test_probe_selection.py:36
+  /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-v1-package-aeqhfirt/works/tests/integration/test_probe_selection.py:36: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.integration
+
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-v1-package-aeqhfirt/works/tests/integration/test_pi_import_selection.py:29
+  /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-v1-package-aeqhfirt/works/tests/integration/test_pi_import_selection.py:29: PytestUnknownMarkWarning: Unknown pytest.mark.integration - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.integration
+
+../../../../../../../../var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-v1-package-aeqhfirt/works/tests/unit/test_pi_storage.py:21
+  /var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-v1-package-aeqhfirt/works/tests/unit/test_pi_storage.py:21: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+28 passed, 4 warnings in 4.50s

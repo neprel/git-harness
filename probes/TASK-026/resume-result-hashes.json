@@ -1,0 +1,15 @@
+{
+  "resume-result/candidate.db": "9b90c42492e13cb4062db11833ff712ba073dcce7ed747fc9b90181d46b10d48",
+  "resume-result/candidate.jsonl": "bc492ee8c913e33f70848fe3c11196be806f3267f51df1ac086bb1e2c713a9ea",
+  "resume-result/capsule.json": "489555437a7c1d0c8e60176c25928348138420141e563f6bcce95e7af31cb408",
+  "resume-result/driver.json": "93fd487c7bf7bf37288aeb49f0235c0424b4295de244174249c4d60c1cca5de4",
+  "resume-result/driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "resume-result/driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "resume-result/network.trace": "b9492b02c802a151bca317a101cfa29fc3d8aff451bd9b19f2eabae3d9a1306b",
+  "resume-result/statusline-62.json": "9e66636412c80457819e175e49165ecb8c659f42808fe313c097d53fce30bde2",
+  "resume-result/statusline-70.json": "be284c6efcdf4cdc6c4134417a089a9f4f681ab0dba2ef3aa0cb7dbd250c80b7",
+  "resume-result/statusline-83.json": "ee211c50943b4cd5ae1699a21be1ba5d11aa5cf5987a3eb962b34e6e35970fdd",
+  "resume-result/statusline-86.json": "2a509f10d880a553e588980cf3ab56d52a44dec567ef91c81319e895d9fb667c",
+  "resume-result/statusline-92.json": "e8f099c0d559b6268eeaec90e838c16e5966303edfdf18a74e261ea5615f980f",
+  "resume-result/terms.json": "9ddfa3ba845dd0ad3d969ad0306740549574c05abeb173022f317ee720ff959b"
+}

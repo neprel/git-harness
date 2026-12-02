@@ -1,0 +1,90 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--network",
+      "none",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--cap-add",
+      "SYS_PTRACE",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "4fe5f46b6b78066f716a42145c7753dffac0ad82f3ac0d05ff0d40bcd1aee153"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/native-tmux-composer295.py",
+      "4fe5f46b6b78066f716a42145c7753dffac0ad82f3ac0d05ff0d40bcd1aee153:/tmp/native-probe.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "4fe5f46b6b78066f716a42145c7753dffac0ad82f3ac0d05ff0d40bcd1aee153"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "4fe5f46b6b78066f716a42145c7753dffac0ad82f3ac0d05ff0d40bcd1aee153",
+      "env",
+      "-i",
+      "HOME=/tmp",
+      "PATH=/usr/local/bin:/usr/bin:/bin",
+      "/usr/local/bin/python",
+      "/tmp/native-probe.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "4fe5f46b6b78066f716a42145c7753dffac0ad82f3ac0d05ff0d40bcd1aee153:/evidence/.",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-012/native-tmux-explicit295"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "4fe5f46b6b78066f716a42145c7753dffac0ad82f3ac0d05ff0d40bcd1aee153"
+    ],
+    "exit": 0
+  }
+]

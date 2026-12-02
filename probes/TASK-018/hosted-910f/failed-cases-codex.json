@@ -1,0 +1,53 @@
+{
+  "tests": 1,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "targeted failed-node diagnostic only",
+  "client": "codex",
+  "exit": 1,
+  "selected_nodes": [
+    "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch"
+  ],
+  "failure_facts": [
+    {
+      "case": "shared-cycle",
+      "error_type": "AssertionError",
+      "frames": [],
+      "stage": "starting",
+      "error_line": 277,
+      "controller_exit": 1,
+      "audited_exit": null,
+      "error_file": "cycle_controller.py",
+      "closing_worker": {},
+      "observation": {
+        "cycle_phases": 5,
+        "wait_call_line": 700,
+        "provider_rejections": 0,
+        "forced_cleanup": true,
+        "provider_main": 3,
+        "provider_aux": 0
+      }
+    },
+    {
+      "case": "shared-cycle",
+      "error_type": "AssertionError",
+      "frames": [],
+      "stage": "starting",
+      "error_line": 277,
+      "controller_exit": 1,
+      "audited_exit": null,
+      "error_file": "cycle_controller.py",
+      "closing_worker": {},
+      "observation": {
+        "cycle_phases": 5,
+        "wait_call_line": 700,
+        "provider_rejections": 0,
+        "forced_cleanup": true,
+        "provider_main": 3,
+        "provider_aux": 0
+      }
+    }
+  ],
+  "observations": []
+}

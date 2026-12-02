@@ -1,0 +1,19 @@
+{
+  "source_revision": "8003e284",
+  "focused_pass": 71,
+  "focused_seconds": 0.74,
+  "portable_pass": 3444,
+  "native_deselected": 18,
+  "warnings": 52,
+  "seconds": 104.24,
+  "covered_branches": 4551,
+  "num_branches": 5348,
+  "true_branch_coverage": 85.09723261032161,
+  "ruff_files": 299,
+  "requirement_map_exit": 0,
+  "workflow_lint_exit": 0,
+  "packaged_paths_identical_to": "9f620f1f",
+  "prior_clean_distribution_checks_apply": 29,
+  "image": "sha256:de5b9d7a7a415cfa9c56f9b63c6e866bd5119843bf51da7891a8b5a329d1c980",
+  "new_source_native_invocations": 0
+}

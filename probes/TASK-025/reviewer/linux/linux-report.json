@@ -1,0 +1,8 @@
+{
+  "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+  "native_client_invocations": 0,
+  "source_archive_sha256": "5355fa6fa7d7dc185f55546974e267dd73c0f7e9fe4eb9b605a3582626c02611",
+  "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+  "result": "passed",
+  "container_removed": true
+}

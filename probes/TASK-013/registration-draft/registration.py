@@ -1,0 +1,210 @@
+"""Private TUI-owned pipe bridge to Core registration; not a public adapter.
+
+The native plugin owns the child's pipes and answers exact challenged requests
+from its captured route state. No endpoint, service launch or manual init path
+is added. General probe/send and public capabilities remain unsupported.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import selectors
+import stat
+import sys
+import time
+import uuid
+from dataclasses import asdict, replace
+from pathlib import Path
+
+import psutil
+
+from ...activation import (
+    ActivationInvocation,
+    ActivationKey,
+    ActivationState,
+    InvocationResult,
+    ResponderIdentity,
+    VerifyResult,
+    enrollment_from_record,
+    namespace,
+    uncertain,
+)
+from ...processes import ProcessIdentity, stop_workers
+from ...session import NativeSession, RuntimeOwner, Target, local_boot, register
+from .adapter import Adapter
+
+MAX_FRAME = 65536
+
+
+def _pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate bridge field")
+        result[key] = value
+    return result
+
+
+class Pipe:
+    """One bounded request/reply stream with an absolute helper deadline."""
+
+    def __init__(self, incoming=0, outgoing=1, timeout=10):
+        self.incoming, self.outgoing = incoming, outgoing
+        self.deadline = time.monotonic() + timeout
+        self.pending = bytearray()
+        for fd in (incoming, outgoing):
+            if not stat.S_ISFIFO(os.fstat(fd).st_mode):
+                raise uncertain("OpenCode helper requires owned subprocess pipes")
+            os.set_blocking(fd, False)
+
+    def _ready(self, fd, event, deadline):
+        remaining = min(deadline, self.deadline) - time.monotonic()
+        if remaining <= 0:
+            raise uncertain("OpenCode bridge deadline expired")
+        with selectors.DefaultSelector() as selector:
+            selector.register(fd, event)
+            if not selector.select(remaining):
+                raise uncertain("OpenCode bridge deadline expired")
+
+    def read(self, timeout=10):
+        deadline = time.monotonic() + timeout
+        while b"\n" not in self.pending:
+            self._ready(self.incoming, selectors.EVENT_READ, deadline)
+            chunk = os.read(self.incoming, min(4096, MAX_FRAME + 1 - len(self.pending)))
+            if not chunk:
+                raise uncertain("OpenCode bridge closed before reply")
+            self.pending.extend(chunk)
+            if len(self.pending) > MAX_FRAME:
+                raise uncertain("OpenCode bridge frame exceeds limit")
+        raw, _, rest = self.pending.partition(b"\n")
+        self.pending = bytearray(rest)
+        try:
+            value = json.loads(
+                raw,
+                object_pairs_hook=_pairs,
+                parse_constant=lambda _: (_ for _ in ()).throw(ValueError()),
+            )
+            if not isinstance(value, dict):
+                raise ValueError
+            return value
+        except (ValueError, UnicodeError, RecursionError) as exc:
+            raise uncertain("invalid OpenCode bridge frame") from exc
+
+    def write(self, value, timeout=10):
+        raw = json.dumps(value, separators=(",", ":"), allow_nan=False).encode() + b"\n"
+        if len(raw) > MAX_FRAME:
+            raise uncertain("OpenCode bridge frame exceeds limit")
+        deadline = time.monotonic() + timeout
+        while raw:
+            self._ready(self.outgoing, selectors.EVENT_WRITE, deadline)
+            raw = raw[os.write(self.outgoing, raw) :]
+
+    def exchange(self, operation, request):
+        self.write({"operation": operation, "request": asdict(request)}, request.timeout)
+        return self.read(request.timeout)
+
+
+class RegistrationAdapter(Adapter):
+    """Only instantiated by the native-owned helper, never the public registry."""
+
+    capabilities = replace(Adapter.capabilities, activation_ownership=True)
+
+    def __init__(self, pipe, invocation):
+        self.pipe, self.invocation = pipe, invocation
+
+    def authorize_activation(self, request):
+        if request.invocation != self.invocation:
+            return InvocationResult()
+        reply = self.pipe.exchange("authorize", request)
+        return InvocationResult(
+            request.invocation, reply.get("challenge", ""), reply.get("verified") is True
+        )
+
+    def _enrollment(self, operation, request):
+        reply = self.pipe.exchange(operation, request)
+        try:
+            return VerifyResult(
+                ActivationState(reply["state"]),
+                enrollment_from_record(reply["enrollment"]),
+                reply["challenge"],
+            )
+        except (KeyError, TypeError, ValueError):
+            return VerifyResult()
+
+    def enroll_activation(self, request):
+        return self._enrollment("enroll", request)
+
+    def verify_activation(self, request):
+        return self._enrollment("verify", request)
+
+
+def run(pipe):
+    start = pipe.read()
+    context = start["context"]
+    # The running native process is the direct parent of this owned helper.
+    parent = psutil.Process().parent()
+    if (
+        parent is None
+        or parent.pid != context["pid"]
+        or Path(parent.exe()).name != "opencode"
+        or sys.platform != "linux"
+    ):
+        raise uncertain("OpenCode helper has no matching native parent")
+    process = ProcessIdentity(parent.pid, parent.create_time())
+    target = Target(Path(context["target"]).resolve(), Path(context["launch_directory"]).resolve())
+    if (
+        str(target.path) != context["target"]
+        or str(target.launch_directory) != context["launch_directory"]
+    ):
+        raise uncertain("OpenCode bridge target must be canonical")
+    key = ActivationKey(
+        str(target.path),
+        str(target.launch_directory),
+        "opencode",
+        context["session_id"],
+        local_boot(),
+        namespace(),
+        process,
+        context["token"],
+    )
+    invocation = ActivationInvocation(
+        key, ResponderIdentity(process, key.boot, key.namespace, context["setup"]), uuid.uuid4().hex
+    )
+    adapter = RegistrationAdapter(pipe, invocation)
+    if start["operation"] == "init":
+        native = NativeSession(
+            "opencode",
+            key.session_id,
+            target.launch_directory,
+            owner=RuntimeOwner("", process, "native-pending"),
+            invocation=invocation,
+        )
+        receipt = register(
+            target, native, adapter, 5, adapters={adapter.name: adapter}, return_receipt=True
+        )
+        pipe.write({"operation": "result", "receipt": asdict(receipt)})
+    elif start["operation"] == "cleanup":
+        enrolled = enrollment_from_record(start["enrollment"])
+        if enrolled.owner.key != key or enrolled.responder != invocation.responder:
+            raise uncertain("OpenCode cleanup differs from captured activation")
+        removed = stop_workers(
+            target, 5, expected_enrollment=enrolled, adapters={adapter.name: adapter}
+        )
+        pipe.write({"operation": "result", "removed": removed})
+    else:
+        raise uncertain("unsupported OpenCode bridge operation")
+
+
+def main():
+    pipe = Pipe()
+    try:
+        run(pipe)
+    except Exception as exc:
+        pipe.write({"operation": "error", "reason": str(exc)})
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

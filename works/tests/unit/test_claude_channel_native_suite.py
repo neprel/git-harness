@@ -1,0 +1,928 @@
+"""Current Channels test support: Python-only protocol/renderer/oracle checks."""
+
+import copy
+import http.client
+import json
+import os
+import shutil
+import socket
+import ssl
+import subprocess
+import sys
+import time
+from pathlib import Path
+from types import SimpleNamespace
+from urllib.parse import urlencode
+
+import pytest
+
+from tests.native.claude import channel_controller as controller
+from tests.native.claude import channel_fixture as fixture
+from tests.native.claude import channel_tls as tls
+
+pytestmark = pytest.mark.unit
+WIRE = json.loads((Path(__file__).parents[1] / "native/claude/wire.json").read_text())
+BOOTSTRAP_QUERY = urlencode({"model": WIRE["model"], "entrypoint": "cli"})
+REGISTRY_QUERY = urlencode(
+    {"version": "latest", "limit": "100", "visibility": "commercial,gsuite,enterprise,health"}
+)
+
+
+def test_wait_failure_reports_predicate_call_site_without_native(tmp_path):
+    case = controller.Scenario(tmp_path, "never-executed")
+    case.view = SimpleNamespace(pump=lambda: None, status=None)
+
+    def caller():
+        return case.wait(lambda: False, 0)
+
+    with pytest.raises(TimeoutError):
+        caller()
+    assert case.report["stage"] == "channel_wait"
+    assert (
+        case.report["failure_observation"]["wait_call_line"] == caller.__code__.co_firstlineno + 1
+    )
+
+
+def test_reply_observation_uses_current_rendered_frame_not_raw_history(tmp_path):
+    case = controller.Scenario(tmp_path, "never-executed")
+    # The fixed text can be drawn across a CR/cursor-position sequence.
+    split = fixture.FIXED[:-1].encode() + b"\r\x1b[26C" + fixture.FIXED[-1:].encode()
+    assert fixture.FIXED not in controller.plain(split)
+    frames = iter([fixture.FIXED[:-1], fixture.FIXED, "", "unrelated private text"])
+    captures = []
+
+    def capture():
+        captures.append(True)
+        return next(frames)
+
+    case.view = SimpleNamespace(output=split, renderer=SimpleNamespace(capture=capture))
+    assert not case.reply_rendered()
+    assert case.report["failure_observation"] == {
+        "reply_raw_contiguous": False,
+        "reply_rendered_current": False,
+        "reply_rendered_any": False,
+    }
+    assert case.reply_rendered()
+    case.view.output = fixture.FIXED.encode()  # Old byte history is not current authority.
+    assert not case.reply_rendered()
+    assert not case.reply_rendered()
+    assert len(captures) == 4
+    assert case.report["failure_observation"] == {
+        "reply_raw_contiguous": True,
+        "reply_rendered_current": False,
+        "reply_rendered_any": True,
+    }
+    assert all(isinstance(value, bool) for value in case.report["failure_observation"].values())
+
+
+@pytest.mark.parametrize("selected", [0, 1, 2, None])
+def test_final_frame_selection_is_a_scalar_known_menu_observation(selected):
+    options = (
+        "Use this MCP server",
+        "Use this and all future MCP servers in this project",
+        "Continue without using this MCP server",
+    )
+    server = "git-harness" if selected is not None else "unknown-private-server"
+    frame = "\n".join(
+        [
+            "New MCP server found in this project: " + server,
+            *[("❯ " if index == selected else "") + text for index, text in enumerate(options)],
+        ]
+    )
+    assert controller.observed_mcp_selection(frame) == selected
+
+
+@pytest.mark.parametrize("mode", ["success", "stuck", "slow", "wrong-start"])
+def test_mcp_keys_require_each_readback_with_one_shared_budget(tmp_path, monkeypatch, mode):
+    clock = [0.0]
+    monkeypatch.setattr(controller.time, "monotonic", lambda: clock[0])
+    case = controller.Scenario(tmp_path, "never-executed")
+
+    class Menu:
+        status = None
+        selected = 1 if mode == "wrong-start" else 2
+
+        def __init__(self):
+            self.keys = []
+            self.pending = False
+
+        def screen(self):
+            options = (
+                "Use this MCP server",
+                "Use this and all future MCP servers in this project",
+                "Continue without using this MCP server",
+            )
+            return "\n".join(
+                ["New MCP server found in this project: git-harness"]
+                + [("❯ " if i == self.selected else "") + text for i, text in enumerate(options)]
+            )
+
+        def write(self, raw):
+            assert raw == b"\x1b[A" and not self.pending
+            self.keys.append(raw)
+            self.pending = True
+
+        def pump(self):
+            clock[0] += 0.1
+            if self.pending and (
+                mode == "success" or mode == "slow" and len(self.keys) == 1 and clock[0] >= 2.5
+            ):
+                self.selected -= 1
+                self.pending = False
+
+    case.view = Menu()
+    if mode == "success":
+        case.select_this_mcp()
+        assert case.view.selected == 0 and len(case.view.keys) == 2
+    elif mode == "wrong-start":
+        with pytest.raises(RuntimeError):
+            case.select_this_mcp()
+        assert not case.view.keys
+    else:
+        with pytest.raises(TimeoutError):
+            case.select_this_mcp()
+        assert len(case.view.keys) == (1 if mode == "stuck" else 2)
+        assert 3 <= clock[0] < 3.2
+
+
+TOOL_PATHS = tuple(str(Path(tool).parent) for name in ("openssl",) if (tool := shutil.which(name)))
+
+
+@pytest.fixture(autouse=True)
+def fixture_tools(isolated_environment, monkeypatch):
+    # Restore only existing OS test-tool lookup within the private test profile.
+    monkeypatch.setenv("PATH", os.pathsep.join((*TOOL_PATHS, os.defpath)))
+
+
+def tls_request(
+    server,
+    ca,
+    method,
+    path,
+    body=None,
+    *,
+    hostname=tls.HOST,
+    auth="local-dummy",
+    trust=True,
+    request_host=tls.HOST,
+):
+    """Connect only to loopback while retaining normal hostname and chain verification."""
+    context = ssl.create_default_context(cafile=str(ca) if trust else None)
+    client = http.client.HTTPSConnection(hostname, server.server_port, context=context, timeout=3)
+    import socket
+
+    client._create_connection = lambda address, timeout, source_address=None: (
+        socket.create_connection(("127.0.0.1", server.server_port), timeout, source_address)
+    )
+    try:
+        encoded = json.dumps(body) if body is not None else None
+        client.request(
+            method,
+            path,
+            encoded,
+            headers={"Host": request_host, "x-api-key": auth, "Content-Type": "application/json"},
+        )
+        response = client.getresponse()
+        return response.status, json.loads(response.read())
+    finally:
+        client.close()
+
+
+def test_isolated_controller_import_does_not_depend_on_pytest_path(tmp_path):
+    path = Path(controller.__file__).resolve()
+    code = (
+        "import pty,runpy,sys;"
+        "pty.fork=lambda:sys.exit('unexpected Native PTY fork');"
+        "runpy.run_path(sys.argv[1],run_name='preflight_import_only');"
+        "print('ISOLATED_CONTROLLER_IMPORTED_WITHOUT_NATIVE')"
+    )
+    result = subprocess.run(
+        [sys.executable, "-I", "-B", "-c", code, str(path)],
+        cwd=tmp_path,
+        env={"PATH": os.defpath},
+        capture_output=True,
+        timeout=10,
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == b"ISOLATED_CONTROLLER_IMPORTED_WITHOUT_NATIVE"
+
+
+def request():
+    return {
+        "model": WIRE["model"],
+        "messages": [{"role": "user", "content": [{"type": "text", "text": fixture.ENVELOPE}]}],
+    }
+
+
+def test_only_exact_synthetic_channel_or_known_title_can_get_fixed_reply():
+    body = request()
+    assert fixture.classify(body, WIRE) == "main"
+    body["messages"][0]["content"] = fixture.ENVELOPE
+    assert fixture.classify(body, WIRE) == "main"
+    body["messages"][0]["content"] = WIRE["title_template"].format(payload=fixture.ENVELOPE)
+    assert fixture.classify(body, WIRE) == "title"
+
+
+@pytest.mark.parametrize("change", ["model", "role", "extra-turn", "payload", "context", "block"])
+def test_unknown_model_or_content_is_refused_before_fixed_response(change):
+    body = request()
+    if change == "model":
+        body["model"] = "unknown"
+    elif change == "role":
+        body["messages"][0]["role"] = "assistant"
+    elif change == "extra-turn":
+        body["messages"].append(copy.deepcopy(body["messages"][0]))
+    elif change == "payload":
+        body["messages"][0]["content"][0]["text"] += " changed"
+    elif change == "context":
+        body["messages"][0]["content"].insert(0, {"type": "text", "text": "unknown context"})
+    else:
+        body["messages"][0]["content"][0]["type"] = "tool_result"
+    with pytest.raises(ValueError):
+        fixture.classify(body, WIRE)
+
+
+def test_verified_tls_bootstrap_fixed_reply_and_duplicate_refusal(tmp_path):
+    ca, cert, key = tls.certificates(tmp_path)
+    (tmp_path / "release-main").touch()
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert tls_request(server, ca, "POST", tls.EVAL, {"attributes": {"id": "synthetic"}}) == (
+            200,
+            tls.FEATURES,
+        )
+        assert tls_request(server, ca, "GET", tls.POLICY) == (200, tls.ALLOW)
+        status, value = tls_request(server, ca, "POST", WIRE["path"], request())
+        assert status == 200 and value["content"][0]["text"] == fixture.FIXED
+        status, _ = tls_request(server, ca, "POST", WIRE["path"], request())
+        assert status == 400 and (tmp_path / "unexpected-request").exists()
+        assert server.counts["main"] == 1
+
+
+def test_unsupported_http_protocol_cannot_bypass_channel_request_budget(tmp_path):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        status, _ = tls_request(server, ca, "POST", "/v1/chat/completions", request())
+        assert status == 404 and not server.requests and server.counts["main"] == 0
+
+
+@pytest.mark.parametrize("host,path", list(fixture.HEALTH))
+def test_normal_health_exact_host_path_tls_and_one_request_budget(tmp_path, host, path):
+    ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert tls_request(server, ca, "GET", path, hostname=host, request_host=host) == (
+            200,
+            {"status": "ok"},
+        )
+        assert tls_request(server, ca, "GET", path, hostname=host, request_host=host)[0] == 429
+        assert server.counts[fixture.HEALTH[(host, path)]] == 1
+        assert not server.requests and server.counts["main"] == server.counts["title"] == 0
+
+
+@pytest.mark.parametrize(
+    "host,path",
+    [
+        (tls.HOST, "/v1/oauth/hello"),
+        (fixture.AUTH_HOST, "/api/hello"),
+        ("other.invalid", "/api/hello"),
+    ],
+)
+def test_cross_host_health_route_is_refused(tmp_path, host, path):
+    ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert tls_request(server, ca, "GET", path, request_host=host)[0] == 404
+        assert server.counts["api_hello"] == server.counts["oauth_hello"] == 0
+
+
+def test_health_tls_hostname_verification_is_not_disabled(tmp_path):
+    ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        with pytest.raises(ssl.SSLCertVerificationError):
+            tls_request(server, ca, "GET", "/api/hello", hostname="other.invalid")
+        assert not any(server.counts.values())
+
+
+@pytest.mark.parametrize("host,status", [(tls.HOST, 200), (fixture.AUTH_HOST, 404)])
+def test_verified_tls_head_is_only_available_on_api_host(tmp_path, host, status):
+    ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        client = http.client.HTTPSConnection(
+            host, server.server_port, context=ssl.create_default_context(cafile=str(ca)), timeout=3
+        )
+        client._create_connection = lambda address, timeout, source_address=None: (
+            socket.create_connection(("127.0.0.1", server.server_port), timeout, source_address)
+        )
+        try:
+            client.request("HEAD", "/", headers={"Host": host})
+            response = client.getresponse()
+            assert response.status == status
+            response.read()
+        finally:
+            client.close()
+        assert server.counts["head"] == (1 if status == 200 else 0)
+        assert (tmp_path / "unexpected-request").exists() == (status != 200)
+
+
+def test_rejection_method_path_capture_is_bounded_and_omits_secrets(tmp_path):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        for _ in range(6):
+            assert (
+                tls_request(
+                    server,
+                    ca,
+                    "GET",
+                    "/unknown?secret=QUERY_SECRET#FRAGMENT_SECRET",
+                    {"secret": "BODY_SECRET"},
+                    auth="AUTH_SECRET",
+                )[0]
+                == 404
+            )
+        raw = (tmp_path / "rejected-http.json").read_text()
+        rows = json.loads(raw)
+        assert len(rows) == 4
+        assert all(row["method"] == "GET" and row["path"] == "/unknown" for row in rows)
+        assert "SECRET" not in raw and not any(server.counts.values())
+
+
+def test_known_event_ack_is_fixed_bounded_and_does_not_retain_body(tmp_path):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        for _ in range(16):
+            assert tls_request(
+                server,
+                ca,
+                "POST",
+                fixture.EVENT_PATH,
+                {"opaque": "EVENT_BODY_SECRET"},
+                auth="EVENT_AUTH_SECRET",
+            ) == (200, {})
+        assert tls_request(server, ca, "POST", fixture.EVENT_PATH, {"last": True})[0] == 429
+        assert server.counts["event_ack"] == 16
+        assert not server.requests and server.counts["main"] == server.counts["title"] == 0
+        for path in tmp_path.glob("*.json"):
+            assert "SECRET" not in path.read_text()
+
+
+@pytest.mark.parametrize(
+    "host,method,path,status",
+    [
+        (fixture.AUTH_HOST, "POST", fixture.EVENT_PATH, 400),
+        (tls.HOST, "POST", fixture.EVENT_PATH + "?secret=QUERY_SECRET", 404),
+        (tls.HOST, "GET", fixture.EVENT_PATH, 404),
+    ],
+)
+def test_event_ack_rejects_wrong_host_query_or_method(tmp_path, host, method, path, status):
+    ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert (
+            tls_request(
+                server,
+                ca,
+                method,
+                path,
+                {"opaque": True},
+                hostname=host,
+                request_host=host,
+            )[0]
+            == status
+        )
+        assert not any(server.counts.values())
+        assert "QUERY_SECRET" not in (tmp_path / "rejected-http.json").read_text()
+
+
+@pytest.mark.parametrize("length", ["0", "-1", "invalid", str(fixture.BODY_LIMIT + 1)])
+@pytest.mark.parametrize("path", [fixture.EVENT_PATH, fixture.METRICS_PATH])
+def test_opaque_ack_requires_a_bounded_content_length(tmp_path, length, path):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        client = http.client.HTTPSConnection(
+            tls.HOST,
+            server.server_port,
+            context=ssl.create_default_context(cafile=str(ca)),
+            timeout=3,
+        )
+        client._create_connection = lambda address, timeout, source_address=None: (
+            socket.create_connection(("127.0.0.1", server.server_port), timeout, source_address)
+        )
+        try:
+            client.request(
+                "POST",
+                path,
+                body=b"",
+                headers={
+                    "Host": tls.HOST,
+                    "Content-Length": length,
+                },
+            )
+            response = client.getresponse()
+            assert response.status == 400
+            response.read()
+        finally:
+            client.close()
+        assert not any(server.counts.values())
+
+
+def test_normal_settings_absence_is_expected_404_with_one_request_budget(tmp_path):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert tls_request(server, ca, "GET", fixture.SETTINGS_PATH) == (404, {})
+        assert not server.rejections and not (tmp_path / "unexpected-request").exists()
+        assert server.counts["settings_absent"] == 1 and not server.requests
+        assert tls_request(server, ca, "GET", fixture.SETTINGS_PATH)[0] == 429
+        assert (tmp_path / "unexpected-request").exists()
+        assert server.counts["settings_absent"] == 1
+
+
+@pytest.mark.parametrize(
+    "host,method,path",
+    [
+        (fixture.AUTH_HOST, "GET", fixture.SETTINGS_PATH),
+        (tls.HOST, "GET", fixture.SETTINGS_PATH + "?secret=QUERY_SECRET"),
+        (tls.HOST, "GET", fixture.SETTINGS_PATH + "/unknown"),
+        (tls.HOST, "POST", fixture.SETTINGS_PATH),
+    ],
+)
+def test_settings_absence_does_not_allow_wrong_host_query_path_or_method(
+    tmp_path, host, method, path
+):
+    ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert (
+            tls_request(
+                server,
+                ca,
+                method,
+                path,
+                hostname=host,
+                request_host=host,
+            )[0]
+            == 404
+        )
+        assert server.rejections and (tmp_path / "unexpected-request").exists()
+        assert not any(server.counts.values())
+        assert "QUERY_SECRET" not in (tmp_path / "rejected-http.json").read_text()
+
+
+def test_metrics_pair_is_optional_and_bounded_without_suppressing_exports(tmp_path):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert server.counts["metrics_enabled"] == server.counts["metrics_ack"] == 0
+        assert tls_request(server, ca, "GET", fixture.METRICS_ENABLED_PATH) == (
+            200,
+            {"metrics_logging_enabled": True},
+        )
+        for _ in range(2):
+            assert tls_request(
+                server, ca, "POST", fixture.METRICS_PATH, {"opaque": "METRICS_SECRET"}
+            ) == (200, {})
+        assert not server.rejections and not server.requests
+        assert server.counts["main"] == server.counts["title"] == 0
+        assert "METRICS_SECRET" not in (tmp_path / "http-events.json").read_text()
+        assert tls_request(server, ca, "GET", fixture.METRICS_ENABLED_PATH)[0] == 429
+        assert tls_request(server, ca, "POST", fixture.METRICS_PATH, {"opaque": True})[0] == 429
+        assert server.counts["metrics_enabled"] == 1 and server.counts["metrics_ack"] == 2
+
+
+@pytest.mark.parametrize(
+    "host,method,path,status",
+    [
+        (fixture.AUTH_HOST, "GET", fixture.METRICS_ENABLED_PATH, 404),
+        (tls.HOST, "GET", fixture.METRICS_ENABLED_PATH + "?secret=QUERY_SECRET", 404),
+        (tls.HOST, "POST", fixture.METRICS_ENABLED_PATH, 404),
+        (fixture.AUTH_HOST, "POST", fixture.METRICS_PATH, 400),
+        (tls.HOST, "POST", fixture.METRICS_PATH + "?secret=QUERY_SECRET", 404),
+        (tls.HOST, "GET", fixture.METRICS_PATH, 404),
+        (tls.HOST, "POST", fixture.METRICS_PATH + "/unknown", 404),
+    ],
+)
+def test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods(
+    tmp_path, host, method, path, status
+):
+    ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert (
+            tls_request(
+                server, ca, method, path, {"opaque": True}, hostname=host, request_host=host
+            )[0]
+            == status
+        )
+        assert server.rejections and not any(server.counts.values())
+        assert "QUERY_SECRET" not in (tmp_path / "rejected-http.json").read_text()
+
+
+@pytest.mark.parametrize(
+    "path,kind,limit,reply",
+    [
+        (
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY,
+            "bootstrap",
+            2,
+            {"additional_model_options": []},
+        ),
+        (fixture.PENGUIN_PATH, "penguin", 7, {"enabled": False, "disabled_reason": "preference"}),
+        (
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY,
+            "registry",
+            1,
+            {"servers": [], "metadata": {}},
+        ),
+    ],
+)
+def test_three_startup_gets_are_fixed_bounded_and_do_not_retain_queries(
+    tmp_path, path, kind, limit, reply
+):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        for _ in range(limit):
+            assert tls_request(server, ca, "GET", path) == (200, reply)
+        assert not server.rejections and not server.requests
+        assert server.counts["main"] == server.counts["title"] == 0
+        assert "?" not in (tmp_path / "http-events.json").read_text()
+        assert tls_request(server, ca, "GET", path)[0] == 429
+        assert server.counts[kind] == limit
+
+
+@pytest.mark.parametrize("entrypoint", [None, "ENTRYPOINT_SECRET"])
+def test_bootstrap_entrypoint_is_optional_bounded_metadata_not_a_model_oracle(tmp_path, entrypoint):
+    query = {"model": WIRE["model"]}
+    if entrypoint is not None:
+        query["entrypoint"] = entrypoint
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert tls_request(server, ca, "GET", fixture.BOOTSTRAP_PATH + "?" + urlencode(query)) == (
+            200,
+            {"additional_model_options": []},
+        )
+        assert "ENTRYPOINT_SECRET" not in (tmp_path / "http-events.json").read_text()
+        assert not server.requests
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        fixture.BOOTSTRAP_PATH,
+        fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&auth=QUERY_SECRET",
+        fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY + "&entrypoint=duplicate",
+        fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": "different-model"}),
+        fixture.BOOTSTRAP_PATH + "?" + urlencode({"model": WIRE["model"], "entrypoint": "x" * 129}),
+        fixture.REGISTRY_PATH,
+        fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&cursor=QUERY_SECRET",
+        fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY.replace("limit=100", "limit=99"),
+        fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY + "&limit=100",
+    ],
+)
+def test_unknown_or_duplicate_startup_query_is_rejected_without_logging_values(tmp_path, path):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert tls_request(server, ca, "GET", path)[0] == 400
+        assert not any(server.counts.values()) and server.rejections
+        assert "QUERY_SECRET" not in (tmp_path / "rejected-http.json").read_text()
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY,
+        fixture.PENGUIN_PATH,
+        fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY,
+    ],
+)
+def test_startup_gets_reject_other_host_and_method(tmp_path, path):
+    ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert (
+            tls_request(
+                server, ca, "GET", path, hostname=fixture.AUTH_HOST, request_host=fixture.AUTH_HOST
+            )[0]
+            == 404
+        )
+        assert tls_request(server, ca, "POST", path)[0] == 404
+        assert not any(server.counts.values())
+
+
+def test_controller_refuses_host_before_native_lookup_or_pty(tmp_path, monkeypatch):
+    case = controller.Scenario(tmp_path, "/must-not-be-read-or-executed")
+    monkeypatch.setattr(controller.sys, "platform", "darwin")
+    monkeypatch.setattr(controller, "View", lambda *args: pytest.fail("no native/PTY start"))
+    with pytest.raises(AssertionError, match="Linux ARM Docker"):
+        case.run()
+    assert not (tmp_path / "controller.json").exists()
+
+
+def test_historical_warning_cannot_authorize_current_dialog_input(tmp_path, monkeypatch):
+    case = controller.Scenario(tmp_path, "never-executed")
+    case.deadline = time.monotonic() + 0.05
+    writes = []
+    case.view = SimpleNamespace(
+        output=bytearray(
+            b"WARNING: Loading development channels "
+            b"1. I am using this for local development 2. Exit"
+        ),
+        status=None,
+        pump=lambda: None,
+        screen=lambda: "? for shortcuts",
+        write=lambda value: writes.append(value),
+    )
+    monkeypatch.setattr(case, "selected", lambda: object())
+    with pytest.raises(TimeoutError):
+        case.onboard()
+    assert not writes
+
+
+def test_this_only_mcp_choice_is_not_all_future_servers(tmp_path, monkeypatch):
+    title = "New MCP server found in this project: git-harness\n"
+    labels = "Use this MCP server\nUse this and all future MCP servers in this project\n"
+    frame = [title + labels + "❯ Continue without using this MCP server"]
+    writes = []
+
+    def write(raw):
+        writes.append(raw)
+        if raw == b"\x1b[A" and len(writes) == 1:
+            frame[0] = (
+                title
+                + "Use this MCP server\n❯ Use this and all future MCP servers in this project\n"
+                "Continue without using this MCP server"
+            )
+        elif raw == b"\x1b[A" and len(writes) == 2:
+            frame[0] = (
+                title
+                + "❯ Use this MCP server\nUse this and all future MCP servers in this project\n"
+                "Continue without using this MCP server"
+            )
+        elif raw == b"\r":
+            frame[0] = (
+                "WARNING: Loading development channels\n"
+                "1. I am using this for local development\n2. Exit"
+            )
+        elif raw == b"1":
+            frame[0] = "? for shortcuts"
+
+    case = controller.Scenario(tmp_path, "never-executed")
+    case.view = SimpleNamespace(
+        output=bytearray(), status=None, pump=lambda: None, screen=lambda: frame[0], write=write
+    )
+    native = object()
+    monkeypatch.setattr(case, "selected", lambda: native)
+    assert case.onboard() is native
+    assert writes == [b"\x1b[A", b"\x1b[A", b"\r", b"1"]
+
+
+def test_exact_current_development_dialog_selects_one_once_and_requires_transition(
+    tmp_path, monkeypatch
+):
+    frame = [
+        "WARNING: Loading development channels\n1. I am using this for local development\n2. Exit"
+    ]
+    writes = []
+
+    def write(raw):
+        writes.append(raw)
+        frame[0] = "? for shortcuts"
+
+    case = controller.Scenario(tmp_path, "never-executed")
+    case.view = SimpleNamespace(
+        output=bytearray(), status=None, pump=lambda: None, screen=lambda: frame[0], write=write
+    )
+    native = object()
+    monkeypatch.setattr(case, "selected", lambda: native)
+    assert case.onboard() is native and writes == [b"1"]
+    assert (tmp_path / "screen-normal-local-development-consent-once.txt").exists()
+
+
+@pytest.mark.parametrize("indexed", [False, True])
+def test_unknown_or_untransitioned_dialog_never_gets_a_key_retry(tmp_path, monkeypatch, indexed):
+    frame = (
+        "WARNING: Loading development channels\n1. I am using this for local development\n2. Exit"
+        if indexed
+        else "WARNING: Loading development channels\nI am using this for local development\nExit"
+    )
+    writes = []
+    case = controller.Scenario(tmp_path, "never-executed")
+    case.deadline = time.monotonic() + 0.05
+    case.view = SimpleNamespace(
+        output=bytearray(),
+        status=None,
+        pump=lambda: None,
+        screen=lambda: frame,
+        write=lambda raw: writes.append(raw),
+    )
+    monkeypatch.setattr(case, "selected", lambda: object())
+    with pytest.raises(TimeoutError):
+        case.onboard()
+    assert writes == ([b"1"] if indexed else [])
+
+
+def test_output_renderer_query_replies_cannot_echo_into_current_frame(monkeypatch):
+    calls = []
+    attributes = [0, 0, 0, controller.termios.ECHO | controller.termios.ECHONL | 1, 0, 0, []]
+    original_open, original_close = os.open, os.close
+
+    def tmux(self, *args, **kwargs):
+        calls.append(("tmux", args, kwargs))
+        return "/private-renderer-tty\n" if args[0] == "display-message" else ""
+
+    def open_private(path, flags, *args, **kwargs):
+        if str(path) == "/private-renderer-tty":
+            calls.append(("open-tty", flags))
+            return 9001
+        if Path(path).name == "stream":
+            calls.append(("open-fifo", flags))
+            return 9002
+        return original_open(path, flags, *args, **kwargs)
+
+    def close_private(fd):
+        if fd in (9001, 9002):
+            calls.append(("close", fd))
+        else:
+            original_close(fd)
+
+    def get_attributes(fd):
+        assert fd == 9001
+        return attributes.copy()
+
+    def set_attributes(fd, when, value):
+        assert fd == 9001 and when == controller.termios.TCSANOW
+        assert value[3] == 1
+        assert value[:3] == attributes[:3] and value[4:] == attributes[4:]
+        calls.append(("echo-disabled", fd))
+
+    monkeypatch.setattr(controller.Renderer, "tmux", tmux)
+    monkeypatch.setattr(os, "open", open_private)
+    monkeypatch.setattr(os, "close", close_private)
+    monkeypatch.setattr(controller.termios, "tcgetattr", get_attributes)
+    monkeypatch.setattr(controller.termios, "tcsetattr", set_attributes)
+    renderer = controller.Renderer({"PATH": "/no-tools"})
+    try:
+        assert renderer.writer == 9002
+        assert calls.index(("echo-disabled", 9001)) < calls.index(
+            ("open-fifo", os.O_WRONLY | os.O_NONBLOCK)
+        )
+        assert ("close", 9001) in calls
+        assert calls[0][1][-1].startswith("exec /bin/cat ")
+    finally:
+        renderer.close()
+    assert ("close", 9002) in calls
+    assert calls[-2][1] == ("kill-server",)
+
+
+def test_current_plain_pty_is_separate_from_cat_only_renderer(monkeypatch, tmp_path):
+    calls = []
+    renderer = SimpleNamespace(
+        feed=lambda raw: calls.append(("display-only", raw)),
+        cursor=lambda: (4, 6),
+    )
+
+    def create_renderer(environment):
+        calls.append(("renderer", environment))
+        return renderer
+
+    def fork():
+        calls.append(("native-pty",))
+        return 1234, 55
+
+    monkeypatch.setattr(controller, "Renderer", create_renderer)
+    monkeypatch.setattr(controller.pty, "fork", fork)
+    monkeypatch.setattr(
+        controller.psutil, "Process", lambda pid: SimpleNamespace(create_time=lambda: 2)
+    )
+    monkeypatch.setattr(controller.fcntl, "ioctl", lambda *args: None)
+    monkeypatch.setattr(controller.select, "select", lambda *args: ([55], [], []))
+    monkeypatch.setattr(os, "read", lambda fd, size: b"native output\x1b[6n")
+    monkeypatch.setattr(os, "write", lambda fd, raw: calls.append(("native-input", fd, raw)))
+    monkeypatch.setattr(os, "waitpid", lambda *args: (0, 0))
+    view = controller.View(["/never-executed"], {"PATH": "/no-tools"}, tmp_path)
+    assert calls[:2] == [("renderer", {"PATH": "/no-tools"}), ("native-pty",)]
+    assert view.renderer is renderer and view.master == 55
+    view.pump()
+    assert ("display-only", b"native output\x1b[6n") in calls
+    assert ("native-input", 55, b"\x1b[7;5R") in calls
+    view.write(b"1")
+    assert calls[-1] == ("native-input", 55, b"1")
+    before = calls.copy()
+    with pytest.raises(ValueError, match="unexpected fixture terminal input"):
+        view.write(b"unapproved payload")
+    assert calls == before
+
+
+def automatic_fixture():
+    user = {"role": "user", "content": {"text": controller.channel_envelope()}}
+    assistant = {"role": "assistant", "content": {"text": fixture.FIXED}}
+    before = {
+        "events": [user],
+        "source": {"harness": "claude", "session_id": fixture.SID},
+        "sessions": {"native": {"cursor": 1}},
+    }
+    after = {
+        **copy.deepcopy(before),
+        "events": [user, assistant],
+        "sessions": {"native": {"cursor": 2}},
+    }
+    report = {
+        "history": {
+            "baseline_sync_exit": 0,
+            "before_reply": before,
+            "before_exit_unsynced": copy.deepcopy(before),
+        },
+        "timer_alive_before_exit": True,
+        "timer_after_end": {"same_process_alive": False, "records": []},
+        "original_descriptor": {"agent_id": "original"},
+        "descriptor_after_end": {"agent_id": "original"},
+    }
+    return report, after
+
+
+def test_automatic_oracle_requires_actual_unsynced_assistant():
+    report, after = automatic_fixture()
+    controller.validate_automatic(report, after)
+    after["events"].pop()
+    with pytest.raises(AssertionError, match="unsynced assistant"):
+        controller.validate_automatic(report, after)
+
+
+@pytest.mark.parametrize("role", ["user", "system", "tool"])
+def test_rendered_reply_cannot_replace_actual_assistant_history(role):
+    report, after = automatic_fixture()
+    after["events"][-1]["role"] = role
+    with pytest.raises(AssertionError, match="unsynced assistant"):
+        controller.validate_automatic(report, after)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "presynced",
+        "no_cursor",
+        "wrong_user",
+        "rewrite",
+        "wrong_source",
+        "live_worker",
+        "worker_record",
+        "replacement",
+    ],
+)
+def test_automatic_oracle_rejects_masked_finalizer_or_replacement(change):
+    report, after = automatic_fixture()
+    if change == "presynced":
+        report["history"]["before_reply"] = copy.deepcopy(after)
+        report["history"]["before_exit_unsynced"] = copy.deepcopy(after)
+    elif change == "no_cursor":
+        after["sessions"] = report["history"]["before_reply"]["sessions"]
+    elif change == "wrong_user":
+        after["events"][0] = {"role": "user", "content": {"text": "wrong"}}
+    elif change == "rewrite":
+        after["events"][0] = {"role": "user", "content": {"text": "rewrite"}}
+    elif change == "wrong_source":
+        after["source"]["session_id"] = "different"
+    elif change == "live_worker":
+        report["timer_after_end"]["same_process_alive"] = True
+    elif change == "worker_record":
+        report["timer_after_end"]["records"] = [{"status": "unknown"}]
+    else:
+        report["descriptor_after_end"]["agent_id"] = "newer"
+    with pytest.raises(AssertionError):
+        controller.validate_automatic(report, after)
+
+
+def test_complete_graph_retains_nonconversation_parent_and_redacts_other_text():
+    values = [
+        {
+            "type": "user",
+            "uuid": "user",
+            "parentUuid": None,
+            "isMeta": True,
+            "version": "2.1.295",
+            "cwd": "/private",
+            "sessionId": fixture.SID,
+            "message": {"role": "user", "content": fixture.ENVELOPE},
+        },
+        {
+            "type": "progress",
+            "uuid": "middle",
+            "parentUuid": "user",
+            "data": "private progress",
+            "message": {"role": "system", "content": "TASK027 private"},
+        },
+        {
+            "type": "assistant",
+            "uuid": "assistant",
+            "parentUuid": "middle",
+            "message": {"role": "assistant", "content": [{"type": "text", "text": fixture.FIXED}]},
+        },
+        {"type": "last-prompt", "leafUuid": "assistant"},
+    ]
+    raw = b"".join(json.dumps(value).encode() + b"\n" for value in values)
+    rows = controller.graph_rows(raw)
+    assert len(rows) == 4 and [row["index"] for row in rows] == list(range(4))
+    assert rows[1]["parentUuid"] == "user" and rows[2]["parentUuid"] == "middle"
+    assert rows[3]["leafUuid"] == "assistant"
+    assert rows[0]["synthetic_content"] == fixture.ENVELOPE == controller.channel_envelope()
+    assert rows[2]["synthetic_content"] == [{"type": "text", "text": fixture.FIXED}]
+    assert "private progress" not in json.dumps(rows)
+    assert "TASK027 private" not in json.dumps(rows)
+    assert "data" in rows[1]["omitted_fields_sha256"]
+
+
+@pytest.mark.parametrize("raw", [b"{}", b"[]\n", b"x" * (4 * 1024 * 1024 + 1), b"{}\n" * 4097])
+def test_graph_capture_rejects_incomplete_oversize_or_nonobject(raw):
+    with pytest.raises(ValueError):
+        controller.graph_rows(raw)

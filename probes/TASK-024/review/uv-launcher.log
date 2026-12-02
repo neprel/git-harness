@@ -1,0 +1,9 @@
+{
+  "uv_launcher_pid": 82367,
+  "actual_worker_pid": 82369,
+  "distinct_launcher": true,
+  "gc_exit": 5,
+  "stdout": "gc: cleaned 1, skipped 1, failed 0\ncleaned 74ef18ab0f994614aee5134791acbe32\npid:82367: worker record is missing or unreadable\n",
+  "stderr": "worker_gc_incomplete: some workers remain unverified or unstopped\n",
+  "remaining_records": []
+}

@@ -1,0 +1,8 @@
+{
+  "native_invocations": 0,
+  "exact_probe_files": 4,
+  "ordinary_nodes_collected": 1,
+  "bootstrap_loaded": true,
+  "container_absence_verified": true,
+  "original_driver_cleanup_ast_unchanged": true
+}

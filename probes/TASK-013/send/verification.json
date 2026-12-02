@@ -1,0 +1,150 @@
+{
+  "product_revision": "b4a45d715ba03c03c0bfb839f87ada48b6197832",
+  "initial_send_revision": "21d8e5861c0b90da2d14a5eded3b1f35216ef70c",
+  "documentation_revision": "db2d6cf3b24b5fda24d9fa767ce2bd47ee4befbe",
+  "documentation_only_delta_verified": true,
+  "mac_tests": 1471,
+  "linux_tests": 1471,
+  "skips": 0,
+  "native_deselected": 1,
+  "mac_actual_branch_coverage": 85.36759457530336,
+  "linux_actual_branch_coverage": 85.58172733761599,
+  "distribution_checks": 29,
+  "native_result": "passed",
+  "native_wheel_sha256": "60f8bde50eccf637c29da8f9321909d2385df13154c2edfbc4259cf18b364743",
+  "documented_wheel_sha256": "ca027a74b97cef720e14a7846bd5d494a1ef0ec79b2cb2b0a0185222dd111c7c",
+  "matching_package_source_files": 55,
+  "native": {
+    "forced_tui": false,
+    "forced_server": false,
+    "cli_io": [
+      {
+        "command": "config",
+        "seconds": 0.2290993740025442,
+        "tty_bytes_during_wait": 0
+      },
+      {
+        "command": "check",
+        "seconds": 0.283897726010764,
+        "tty_bytes_during_wait": 0
+      },
+      {
+        "command": "message",
+        "seconds": 0.3459780020057224,
+        "tty_bytes_during_wait": 0
+      },
+      {
+        "command": "check",
+        "seconds": 0.29123065000749193,
+        "tty_bytes_during_wait": 5517
+      },
+      {
+        "command": "timer",
+        "seconds": 0.5870749719906598,
+        "tty_bytes_during_wait": 11262
+      },
+      {
+        "command": "message",
+        "seconds": 0.31889993100776337,
+        "tty_bytes_during_wait": 9420
+      }
+    ],
+    "backend_url": "http://127.0.0.1:43761",
+    "tui_pid": 72,
+    "backend_pid": 64,
+    "session_id": "ses_dde57864dffeGctm44kNZJPLE5",
+    "idle_cli_admission_exit": 0,
+    "owned_timer_before_retirement": "d9b8c9212e054374ae78fa0bdbeb7c2a",
+    "busy_cli_admission": {
+      "exit": 0,
+      "seconds": 0.318903846986359,
+      "provider_counts_before_release": [
+        1,
+        1
+      ]
+    },
+    "actual_view_revoked_after_real_receipt": true,
+    "transition_cli_exit": 5,
+    "transition_native_api_attempts": 1,
+    "retired_activation_cleaned_own_timer": true,
+    "official_export_exact_user_texts": [
+      "{\"from\": \"/tmp/task013/work/sender/state/record\", \"message\": \"SEND_IDLE \u4e16\u754c\\nquotes ' and $(data)\\n\"}",
+      "SEND_BUSY\nUnicode \u4e16\u754c",
+      "SEND_TRANSITION_EXACTLY_ONCE"
+    ],
+    "three_inputs_exactly_once": true,
+    "provider_requests_after_release": 3,
+    "registration_proof_unchanged": true,
+    "tui_exit": 0,
+    "backend_alive_after_view": true,
+    "result": "passed",
+    "server_exit": 0
+  },
+  "provider_requests": 3,
+  "native_client": {
+    "version": "2.0.23",
+    "sha256": "371820cf2721c90459f9a7c36a3d64ede2250d94af4d1bed3cad37849e200671",
+    "lock_sha256": "f89f1483b9104cb7eeb9164fff046592c72927f7a662b75ce8848d50db4c1117",
+    "architecture": "aarch64",
+    "elf_machine": 183
+  },
+  "source_hashes": {
+    "src/git_harness/__init__.py": "a44ab0609b744c18e973bb42df41245ee98834ec37ea568e6537c329d4af38b3",
+    "src/git_harness/__main__.py": "a84cdccaacb09c2310916d6b3fbc4c79228f30fd232d65ee181b8168c243276a",
+    "src/git_harness/cli.py": "0fc8f8866920d332e52c5c6fa42126ab981be565cc96f9988590c16fb3c389cf",
+    "src/git_harness/configuration.py": "9e0a052b9e3b59ef7970f495a94ca85b098ad17b244ecff2d24276c479fc58b9",
+    "src/git_harness/defaults.py": "3b393070dab5fa9a1cc45b4ac8f5f53fe7d4e7f7fb456e4f28c8aaa73d31c863",
+    "src/git_harness/delivery.py": "7f2184474aca04f700f2abccc566d041537abe3421838faa54ce2cff3a79b9e5",
+    "src/git_harness/errors.py": "903c03976e73d811c81b4111a21c79690f0a30f0e98d7008fa29bd530c2a9a4f",
+    "src/git_harness/history.py": "873a8da5544e4693d974a87222dfd475daebd66432f6c81273e5aae612864b0f",
+    "src/git_harness/invocation.py": "52a1a9a422f7e48fefa4b55a176298aa42712a538fd220acda3fa2210cddeb54",
+    "src/git_harness/launch.py": "9b87ed0fd6e0746565fdfa181871f8238b162e0c7c2dc07e90ba762e64d946c5",
+    "src/git_harness/options.py": "a702fbe7b5dcb3b3b505f7852199b8cbeaae4882e76a032a01bd3a661f9f51e1",
+    "src/git_harness/processes.py": "ac131b12df8f389b363a34736620f21d46f5e7933cc023428ac181fb904df5df",
+    "src/git_harness/session.py": "51402cdeef3d1670a2015c6c742966cd3b21f754b5c33badb8a42f0b3588fef4",
+    "src/git_harness/timers.py": "23eee74cb5c687de8c3812ebdce135710dcd58bcc8974517457c133bad1ac284",
+    "src/git_harness/tmux.py": "cd258e6bb5c97400157e6f128a1ae30fbedd27bf16508dbf84bebc03e2803db5",
+    "src/git_harness/validation.py": "8f1a378686927937224af81b510d7729b3e687f1b3277a52839f84380168b2b7",
+    "src/git_harness/activation.py": "76c1f738c06bf9d36fc47cb32b8008862d3e52763577dce57de08633d0e0573b",
+    "src/git_harness/worker_gc.py": "95927a0e1ee1a231fddd5be55974f0f3eb38784c354e91cee30b6612cfdd984e",
+    "src/git_harness/commands/__init__.py": "e79728e133afb4a642bfd303e48e0caa444cc27e54ba728ae951478e631e6683",
+    "src/git_harness/commands/base.py": "3daad0cc5d6de90f091c3a0524b5dfb44b571fcc35f7ff7e1d7e2267d2434bb8",
+    "src/git_harness/commands/check.py": "596100dac6b39747bf062c5f0f0a428dded813f06fa11cb5a27b91a0f5e29a82",
+    "src/git_harness/commands/config.py": "f6181fb13e7e45de1cb93442c74acfd84b331c57b58bfb3e3e9639609ce9177d",
+    "src/git_harness/commands/init.py": "504460e383bdd80291b980565d63660551fce0c65f77d928f609d5386f98af32",
+    "src/git_harness/commands/message.py": "d3485b6000a681004665fb9b067e4d3d018012abfe1bd6bdf724a29aa3bb4a11",
+    "src/git_harness/commands/prime.py": "a8ea3cd8c6e1ff275477c88b27509dc862c5cc65d1894774c25221919bcdcde7",
+    "src/git_harness/commands/run.py": "c960d3737d6eacb97c98646c8583c991b6daaa1bf5f40bf5a5663c95301e6c08",
+    "src/git_harness/commands/stop.py": "66bcc57e722da5871357291a0afc57627054a9365ce577cc3252ece9aecb7369",
+    "src/git_harness/commands/sync.py": "255596463e11985f8c5c706574366b30429d06175f89cdafa83932ed2af57211",
+    "src/git_harness/commands/timer.py": "22db58bf0434e817ca1859824ae4a6c888684dc22f6c015570143fa420f9adb5",
+    "src/git_harness/commands/watcher.py": "cd55b9b3afd4a241ca0db9ffd30218419eec8bd7af39b9d362cda79c4fee6481",
+    "src/git_harness/harnesses/__init__.py": "e8c4c6f94c4fe568bb1c1f7a359d487938fbd4d90518310b2fd29fe1f105b940",
+    "src/git_harness/harnesses/base.py": "952cd98e3b8667d18386ae19bd4beffed10b75e86b5db452378a34e934a28926",
+    "src/git_harness/harnesses/claude/__init__.py": "e9c1a9d1ef8a0486c87c6ac5a2d40be18110b8fc57b59b022c4958fc6d7673aa",
+    "src/git_harness/harnesses/claude/adapter.py": "7bb87ecb1e9bfa002721943ff071f008aa2d5ceb3eed99002f0c216133172627",
+    "src/git_harness/harnesses/claude/history.py": "911aae16bb40eacc9f53661ccf9c129f8cff80edbff92d46d17bdaf5bcd72a57",
+    "src/git_harness/harnesses/claude/metadata.py": "8503447565010ce7d5b4abee821988aed290a5e560f8bb366189b671f6d3dc18",
+    "src/git_harness/harnesses/claude/storage.py": "d587dc4ab930d6a6a38b7322682b17b0c571a160b6312b1adaf9ce1543acb855",
+    "src/git_harness/harnesses/codex/__init__.py": "9566d143cd73f4abbfe926698d92af5d4076ab99a6ddaccc22fe457d2c8b70b3",
+    "src/git_harness/harnesses/codex/adapter.py": "95f3431ac3165df0253120a61fd796e70d3705121f0eaf4f3ed89c96214bbc2c",
+    "src/git_harness/harnesses/codex/history.py": "2c034fd0f635a075e00ad859c2cb172d1543665dfbbc3f8f8338626eb022c5c5",
+    "src/git_harness/harnesses/codex/storage.py": "60742e996becc21d0243f728e88e64149b65002fbd5414e80c9271f089580108",
+    "src/git_harness/harnesses/opencode/__init__.py": "d6bc62e0e5e9ae440cadc5b1aa42648e9df00658672a5fd73c0af63f8915f256",
+    "src/git_harness/harnesses/opencode/adapter.py": "dfa75702f2212ff4bb2d42f5423203d60f138210c18300ce51c3188be31f7fe1",
+    "src/git_harness/harnesses/opencode/plugin.ts": "13242b4dff7c4cd9b60e45b2c44896af1c033e462eb57267d38bfedfd502ba87",
+    "src/git_harness/harnesses/opencode/api.py": "0f08e8e0fe2a8007bc4659250c8bb3e568a743b58910ca0ab25a2a92253db33e",
+    "src/git_harness/harnesses/opencode/configuration.py": "1d38f690e8755ba8a064ca381a673b1ec116f63e7cdeb27235158e31a49b22f0",
+    "src/git_harness/harnesses/opencode/history.py": "a2c581e238baf093f7fb7c36b9f92d9f486b2255a0a3f96529c21dd51c59ca89",
+    "src/git_harness/harnesses/opencode/registration.py": "ad92d9931fa85e6e6e56119d2e45d5982f791c20ea392da1b4d147f5120f564f",
+    "src/git_harness/harnesses/opencode/registration.ts": "cacb7d6735aa469c3992f24c9fb3db7013b4c0a113382dd007bc18bc59fd3160",
+    "src/git_harness/harnesses/opencode/send.py": "8238602a0a07abb337c8ba68ef12a52aadd1a75f574379f21d90852234737fc4",
+    "src/git_harness/harnesses/opencode/witness.py": "f356abc26feada41ab9d138ab2a34629cfa0fd9f02ee68d7f2917832d8f8d2c6",
+    "src/git_harness/harnesses/pi/__init__.py": "4bc00258912ba89d1cfcbfb60f82f0eecbc7a0cf0b8f39fb69d1c32415558241",
+    "src/git_harness/harnesses/pi/adapter.py": "5760bc1c23501b013ccd1ea523938c97738595d32d41a8a64c1878a8eb469747",
+    "src/git_harness/harnesses/pi/extension.ts": "194ff7a6f2f0ca8cbe764482ab2ed765521db4d601b7878ae16bebefd56b817d",
+    "src/git_harness/harnesses/pi/history.py": "b69f32cec05ccd6c7b42b46522434429236bd78fa120e912aa40e3e1912d3291"
+  },
+  "earlier_linux_stop_failure": "preserved; six isolated unchanged cases and final full suite pass, cause unconfirmed",
+  "qualified_scope": "Linux ARM64 OpenCode2.0.23 send receipts, post-retirement uncertainty, owned trigger cleanup; no full Task013/nativeMac/history/run acceptance"
+}

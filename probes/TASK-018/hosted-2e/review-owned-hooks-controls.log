@@ -1,0 +1,22 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/task018-review-owned-hooks-86ccaadc/works
+      Built git-harness @ file:///private/tmp/task018-review-owned-hooks-86ccaadc/works
+Installed 15 packages in 40ms
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/task018-review-owned-hooks-86ccaadc/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 188 items
+
+tests/unit/test_claude_configuration.py ...............                  [  7%]
+tests/unit/test_claude_channel_native_proof.py ......................... [ 21%]
+.                                                                        [ 21%]
+tests/unit/test_claude_native_gate.py .....                              [ 24%]
+tests/unit/test_ci_release.py .............................              [ 39%]
+tests/unit/test_claude_channel_native_suite.py ......................... [ 53%]
+..........................................................               [ 84%]
+tests/unit/test_native_isolation.py ..............................       [100%]
+
+============================= 188 passed in 10.11s =============================

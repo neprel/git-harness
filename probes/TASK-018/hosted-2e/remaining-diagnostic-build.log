@@ -1,0 +1,41 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 614B done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/git-harness-task018-failed-diagnostics:current
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 3.59MB 0.0s done
+#4 DONE 0.1s
+
+#5 [1/4] FROM docker.io/library/git-harness-task018-failed-diagnostics:current@sha256:e7a8b1f7a4738f2647b74045f5a427a5241bdef25276378f7143ac85d3dcd4cb
+#5 resolve docker.io/library/git-harness-task018-failed-diagnostics:current@sha256:e7a8b1f7a4738f2647b74045f5a427a5241bdef25276378f7143ac85d3dcd4cb 0.0s done
+#5 DONE 0.1s
+
+#6 [2/4] WORKDIR /workspace/works
+#6 DONE 0.1s
+
+#7 [3/4] COPY works /workspace/works
+#7 DONE 0.1s
+
+#8 [4/4] RUN uv run --locked --offline --no-sync python -c "from pathlib import Path; import git_harness; root=Path(git_harness.__file__).parent; files=[p for p in root.rglob('*') if p.suffix in {'.py','.ts','.js'}]; assert len(files)==111; assert all(p.read_bytes()==(Path('src/git_harness')/p.relative_to(root)).read_bytes() for p in files); print('111 current installed runtime files exact')"
+#8 0.252 111 current installed runtime files exact
+#8 DONE 0.3s
+
+#9 exporting to image
+#9 exporting layers 0.1s done
+#9 exporting manifest sha256:55b72a0f4d927a8baad14196ec2211848ef5b708215bdc1ace0330ebbc91c5fb
+#9 exporting manifest sha256:55b72a0f4d927a8baad14196ec2211848ef5b708215bdc1ace0330ebbc91c5fb done
+#9 exporting config sha256:1d67ed457d7e31033f5a3f208895e2c4824d82ea951ef1bda7b6b57f3e771dff done
+#9 exporting attestation manifest sha256:3cd4ba6695cac5cdaf2685f85f1de540b563282e6386854b3812e5a6795bad95 done
+#9 exporting manifest list sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e done
+#9 naming to docker.io/library/git-harness-task018-remaining-diagnostics:current done
+#9 unpacking to docker.io/library/git-harness-task018-remaining-diagnostics:current 0.0s done
+#9 DONE 0.2s

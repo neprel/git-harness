@@ -1,0 +1,3 @@
+{"event":"setup","pid":53,"version":"2.0.23","location":{"directory":"/tmp/task013/work","project":{"id":"32d87291988f0ae7eac77265c26add64fff5f30d","directory":"/tmp/task013/work","canonical":"/tmp/task013/work"}}}
+{"event":"activation","pid":53,"version":"2.0.23","target":"/tmp/task013/work/.harness/agent.json","launch_directory":"/tmp/task013/work","setup":"4e07e69f-fa95-4176-a20c-21e5a6df2ad9","token":"c6b625b0-f385-41ad-8833-6ec984533775","session_id":"ses_ddee0d038ffejGCzxuOPT1EglM"}
+{"event":"refused","pid":53,"version":"2.0.23","operation":"init","reason":"Error: OpenCode helper did not complete"}

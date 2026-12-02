@@ -1,0 +1,36 @@
+{
+  "reviewer": "reviewer/1",
+  "reviewer_thread": "01a220e2-cf30-7a21-bd3d-cc2b16bdf087",
+  "product_revision": "d87f5644b6f6529267c44810bf2019c545954fe7",
+  "evidence_revision": "c17a74f414f872059d00940e36683a89f2a6be68",
+  "source_sha256": {
+    "works/src/git_harness/activation.py": "b8aaf1e18785859d51011bcb2760481c90d88b750abab98d0bda8937620e0b7a",
+    "works/tests/unit/test_activation.py": "c80d943ff82f5c7074204ccb0c48f506e85f96af7a2438d671b8436f2ad5eff4",
+    "works/uv.lock": "9749c2c0d39ecdddbc54ada7062034baa939a1821611ecf8f2104030293048c7"
+  },
+  "macos_python": "3.13.0",
+  "macos_portable_passes": 1408,
+  "macos_actual_branch_coverage": 85.84686774941996,
+  "linux": {
+    "revision": "d87f5644b6f6529267c44810bf2019c545954fe7",
+    "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+    "native_client_invocations": 0,
+    "driver_sha256": "9e52b22bf8b3cdfae5c2e259cada05d9c0b158372b688b622c4e37e22b8e3dc3",
+    "source_archive_sha256": "a66ed74aa827f5dc0b07c8d8986d253a3fadc5015b467ae49136560b98373c9a",
+    "mounts": [],
+    "network": "none",
+    "runtime": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]\naarch64",
+    "actual_branch_coverage": 86.04021655065739,
+    "result": "passed",
+    "container_removed": true
+  },
+  "distribution_checks": 29,
+  "native_client_invocations": 0,
+  "builtin_activation_flags": {
+    "codex": false,
+    "claude": false,
+    "opencode": false,
+    "pi": false
+  },
+  "verdict": "accepted neutral foundation only"
+}

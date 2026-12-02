@@ -1,0 +1,88 @@
+{
+  "event": "SessionStart",
+  "pid": 92,
+  "ppid": 49,
+  "at_ns": 1796043336127263444,
+  "native_env_present": {
+    "ANTIGRAVITY_LS_ADDRESS": false,
+    "ANTIGRAVITY_CSRF_TOKEN": true,
+    "ANTIGRAVITY_CONVERSATION_ID": true,
+    "ANTIGRAVITY_SOURCE_METADATA": false,
+    "ANTIGRAVITY_AGENTAPI_EXE": false,
+    "ANTIGRAVITY_SERVER_CSRF_TOKEN": false
+  },
+  "payload_keys": [
+    "artifactDirectoryPath",
+    "conversationId",
+    "cwd",
+    "hookEventName",
+    "lastUserInput",
+    "modelName",
+    "transcriptPath",
+    "workspacePaths"
+  ],
+  "origin_verified": true,
+  "conversation_id": "78e842b3-25f4-499b-a10e-c6d19862486a",
+  "endpoint": {
+    "pid": 49,
+    "birth": 1796043334.44,
+    "port": 36049,
+    "native_log_and_listener_verified": true,
+    "reported_transport": "HTTP"
+  },
+  "metadata": {
+    "attempted": true,
+    "timed_out": false,
+    "output_bound": false,
+    "exit": 0,
+    "stdout": {
+      "bytes": 1453,
+      "sha256": "f759cbdc9a60f2163522df3d0d6a1ecbfed9559f4cfa14c7aea6f605d207775d",
+      "refusal_categories": []
+    },
+    "json_shape": {
+      "response": {
+        "conversationMetadata": {
+          "metadata": {
+            "workspaces": [
+              {
+                "workspaceFolderAbsoluteUri": "bounded",
+                "gitRootAbsoluteUri": "bounded",
+                "repository": "bounded",
+                "branchName": "bounded"
+              }
+            ],
+            "createdAt": "string",
+            "initializationStateId": "string",
+            "parentConversationId": "string",
+            "rootConversationId": "native-id-match",
+            "workspaceUris": [
+              "string"
+            ],
+            "subagentSpec": "NoneType",
+            "staticConfig": "NoneType",
+            "executableSpec": "NoneType",
+            "sourceMetadata": "NoneType",
+            "mendelExperimentIds": [],
+            "agentScript": "NoneType",
+            "isBattleModeFork": "bool",
+            "projectId": "string",
+            "environmentId": "string",
+            "nestingDepth": "int",
+            "tags": [],
+            "replacements": [],
+            "battleModeMetadata": "NoneType",
+            "remoteControlDetails": "NoneType",
+            "sensitivityLevel": "string",
+            "interactionMode": "string"
+          }
+        }
+      }
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "refusal_categories": []
+    }
+  }
+}

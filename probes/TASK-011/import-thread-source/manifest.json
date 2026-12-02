@@ -1,0 +1,23 @@
+[
+  {
+    "path": "codex-rs/core/src/turn_metadata.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/core/src/turn_metadata.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "70e76f8713c778c91b43396be4e8870b99b3baf6",
+    "sha256": "2fac79a2d70ce18ad7bc0aa77f2259da8fbe85334a68d2f0e70188cd2f6bf28c"
+  },
+  {
+    "path": "codex-rs/core/src/responses_metadata.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/core/src/responses_metadata.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "2d82bb719e51304a664a48b767629b43227be406",
+    "sha256": "156e27f3eec1d34da04dd90b077b349addd5e62dc76359177b1cc74f1de36563"
+  },
+  {
+    "path": "codex-rs/core/src/thread_startup_metadata.rs",
+    "url": "https://api.github.com/repos/openai/codex/contents/codex-rs/core/src/thread_startup_metadata.rs?ref=360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "commit": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+    "git_blob": "3e3408f2b3448480baf84c6033cea33c92898ea3",
+    "sha256": "55a53a890335d8b323ba1e4b0dd5736a63cd15bf9a074a0f534eede7123ff22f"
+  }
+]

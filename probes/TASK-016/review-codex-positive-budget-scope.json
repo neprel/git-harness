@@ -1,0 +1,21 @@
+{
+  "source": "fad6c2836bfbf6c0e182a206003cf4f6b031341e",
+  "baseline": "8570906a0e0f8abd599a22df4b2ed33507b1fb9c",
+  "only_product_changed_path": "works/tests/unit/test_codex_adapter.py",
+  "only_changed_function": "test_public_candidate_reuses_captured_only_history_and_guarded_plan",
+  "whole_module_ast_identical_after_reversing_two_budget_args_and_three_local_setup_statements": true,
+  "other_functions_ast_identical": 8,
+  "short_deadline_tests_unchanged": true,
+  "runtime_packaged_inputs_workflows_scripts_unchanged": true,
+  "independent_checks": 100,
+  "seconds": 1.87,
+  "ruff_check_and_format": "pass",
+  "snapshot_provenance": {
+    "baseline": "8570906a0e0f8abd599a22df4b2ed33507b1fb9c",
+    "only_overlay_path": "works/tests/unit/test_codex_adapter.py",
+    "overlay_sha256": "d6e71a4d4c56ebb58fabc721fc7c0c6b1d3c2139cea0933fa6552eac6f51fee1"
+  },
+  "snapshot_product_workflow_bytes_match_exact_source": true,
+  "native_client_invocations": 0,
+  "builds": 0
+}

@@ -1,0 +1,19 @@
+{
+  "source_revision": "9f620f1f941ea8fc8f2f92a5c2a7401c99566d32",
+  "checks": 29,
+  "result": "passed",
+  "native_invocations": 0,
+  "runtime_files_exact_source_wheel_sdist": 111,
+  "artifacts": {
+    "git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 310836,
+      "sha256": "237d698b9620bb40e7c28e793aaaf4d4a2a8ac018336a8df1c20c514c60f6083"
+    },
+    "git_harness-1.0.0.tar.gz": {
+      "bytes": 309077,
+      "sha256": "e88fb32e475031c0769cbd56aaf0e2af548e0cea4fcf460634c9bfc9a09eb3a3"
+    }
+  },
+  "existing_dist_unchanged": true,
+  "scope": "local clean-staging packaging verification; not hosted release artifacts"
+}

@@ -1,0 +1,10 @@
+{
+  "outcome": "failed",
+  "stage": "imported Core startup fixture pending_launch requested SID comparison",
+  "metadata_rows": 16,
+  "raw_hashes_verified": 15,
+  "screens": 15,
+  "provider_requests": 0,
+  "public_probe_views": 0,
+  "no_additional_native_execution": true
+}

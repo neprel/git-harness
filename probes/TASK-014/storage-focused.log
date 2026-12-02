@@ -1,0 +1,128 @@
+F...F....F..                                                             [100%]
+=================================== FAILURES ===================================
+______ test_exclusive_publication_and_readback_keep_projection_in_context ______
+
+incoming = WriteHistoryRequest(launch_directory=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-nep... projection=ProjectionBoundary(canonical_revision=2, event_count=2, last_event_id='event-1'), timeout=2, dry_run=False)
+
+    def test_exclusive_publication_and_readback_keep_projection_in_context(incoming):
+        first = storage.materialize(incoming)
+        path = first.session.history_path
+        original = path.read_bytes()
+        origin = read_context.decode(first.session)
+        result = storage.read_import(ReadHistoryRequest(first.session, 2))
+        assert [event.content.text for event in result.events] == [
+            event.content.text for event in incoming.events
+        ]
+        assert (
+            result.projection == incoming.projection
+            and result.cursor.branch_head == origin["import"]["leaf_id"]
+        )
+        assert path.stat().st_mode & 0o777 == 0o600
+        assert path.parent.name == "--" + str(incoming.launch_directory)[1:].replace("/", "-") + "--"
+        assert not (origin["agent_directory"] / ".git-harness-imports").exists()
+        second = storage.materialize(incoming)
+        assert second.session.session_id != first.session.session_id and path.read_bytes() == original
+>       assert first.verified is True and not first.losses
+E       AssertionError: assert (True is True and not (LossCounter(reason='pi.added_model_usage_metadata', count=1),))
+E        +  where True = WriteHistoryResult(session=NativeSession(harness='pi', session_id='4a78eee2-5599-47a5-8750-2cf607ad8461', launch_direc...unt=2, last_event_id='event-1'), verified=True, losses=(LossCounter(reason='pi.added_model_usage_metadata', count=1),)).verified
+E        +  and   (LossCounter(reason='pi.added_model_usage_metadata', count=1),) = WriteHistoryResult(session=NativeSession(harness='pi', session_id='4a78eee2-5599-47a5-8750-2cf607ad8461', launch_direc...unt=2, last_event_id='event-1'), verified=True, losses=(LossCounter(reason='pi.added_model_usage_metadata', count=1),)).losses
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_storage.py:68: AssertionError
+_____ test_invalid_projection_is_rejected_before_any_native_file[revision] _____
+
+incoming = WriteHistoryRequest(launch_directory=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-nep... projection=ProjectionBoundary(canonical_revision=2, event_count=2, last_event_id='event-1'), timeout=2, dry_run=False)
+change = 'revision'
+
+    @pytest.mark.parametrize("change", ["dry-run", "count", "last", "revision", "duplicate"])
+    def test_invalid_projection_is_rejected_before_any_native_file(incoming, change):
+        if change == "dry-run":
+            request = replace(incoming, dry_run=True)
+        elif change == "count":
+            request = replace(incoming, projection=replace(incoming.projection, event_count=1))
+        elif change == "last":
+            request = replace(incoming, projection=replace(incoming.projection, last_event_id="other"))
+        elif change == "revision":
+            request = replace(
+                incoming, projection=replace(incoming.projection, canonical_revision=True)
+            )
+        else:
+            request = replace(
+                incoming,
+                events=(incoming.events[0], incoming.events[0]),
+                projection=replace(incoming.projection, last_event_id=incoming.events[0].event_id),
+            )
+        with pytest.raises(HistoryConflict):
+>           storage.materialize(request)
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_storage.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/storage.py:118: in materialize
+    session, history_context=read_context.with_import(session, projected, projection)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/read_context.py:116: in with_import
+    "projection": asdict(_boundary(asdict(projection))),
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:467: in _boundary
+    _number(value["canonical_revision"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = True, minimum = 0
+
+    def _number(value, *, minimum=0) -> int:
+        if type(value) is not int or value < minimum:
+>           raise _invalid("history count or position is invalid")
+E           git_harness.errors.GitHarnessError: history count or position is invalid
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:157: GitHarnessError
+_ test_import_receipt_never_repairs_a_changed_or_malformed_origin[projection] __
+
+incoming = WriteHistoryRequest(launch_directory=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-nep... projection=ProjectionBoundary(canonical_revision=2, event_count=2, last_event_id='event-1'), timeout=2, dry_run=False)
+change = 'projection'
+
+    @pytest.mark.parametrize("change", ["prefix", "leaf", "counter", "projection", "extra"])
+    def test_import_receipt_never_repairs_a_changed_or_malformed_origin(incoming, change):
+        written = storage.materialize(incoming)
+        session = written.session
+        value = json.loads(session.history_context)
+        if change == "prefix":
+            session.history_path.write_bytes(
+                session.history_path.read_bytes().replace(b"repeated", b"modified", 1)
+            )
+        elif change == "leaf":
+            value["import"]["leaf_id"] = "ffffffff"
+        elif change == "counter":
+            value["import"]["byte_offset"] = True
+        elif change == "projection":
+            value["import"]["projection"]["event_count"] = -1
+        else:
+            value["import"]["extra"] = "no"
+        with pytest.raises(HistoryConflict):
+>           storage.read_import(
+                ReadHistoryRequest(replace(session, history_context=json.dumps(value)), 2)
+            )
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_storage.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/storage.py:63: in read_import
+    origin = read_context.decode(session)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/pi/read_context.py:102: in decode
+    _boundary(imported["projection"])
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:468: in _boundary
+    count = _number(value["event_count"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = -1, minimum = 0
+
+    def _number(value, *, minimum=0) -> int:
+        if type(value) is not int or value < minimum:
+>           raise _invalid("history count or position is invalid")
+E           git_harness.errors.GitHarnessError: history count or position is invalid
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/history.py:157: GitHarnessError
+=========================== short test summary info ============================
+FAILED tests/unit/test_pi_storage.py::test_exclusive_publication_and_readback_keep_projection_in_context
+FAILED tests/unit/test_pi_storage.py::test_invalid_projection_is_rejected_before_any_native_file[revision]
+FAILED tests/unit/test_pi_storage.py::test_import_receipt_never_repairs_a_changed_or_malformed_origin[projection]
+3 failed, 9 passed in 0.17s

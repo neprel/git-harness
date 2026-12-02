@@ -1,0 +1,12 @@
+{
+  "source_revision": "631e0987b93ba1b75d891f40232ab6cc4178a24b",
+  "archive_sha256": "a4326b645353e97d19bddf492bcd3939f697716b1b164d1cfbf751eef7d04802",
+  "wheel_sha256": "9622ece1f0bd9320b33b60b857efc47a5762fa767270e5d04940f59141d4fee1",
+  "controller_sha256": "643a1bce4f3418f2e87a01bad11eff442e08a4068597c2db9296ee9fc4796a96",
+  "script_sha256": "7ac6ccf61a8a2f1dabc7d69c027d0d8c959e495848acdb3cd39fa048d289fa76",
+  "runtime_files_independently_verified": 62,
+  "archive_matches_exact_git_archive": true,
+  "embedded_controller_child_observer_match": true,
+  "driver_sha256": "1b7940429ddffc722b38db10c0b77bf8da20c05b2f5a93c36a16957eeb626456",
+  "native_executions_by_reviewer": 0
+}

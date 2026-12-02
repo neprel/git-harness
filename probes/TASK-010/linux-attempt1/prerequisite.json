@@ -1,0 +1,16 @@
+{
+  "image": "ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58",
+  "isolated_command_v_git_exit": 7,
+  "git": null,
+  "apt": "/usr/bin/apt-get",
+  "os": "Debian GNU/Linux 12 (bookworm)",
+  "suite": {
+    "passed": 805,
+    "failed": 2,
+    "unexpected_skips": 0,
+    "native_deselected": 1
+  },
+  "failed_cases": "actual Git-ignore prerequisites; Git is absent from the base image",
+  "container_removed": true,
+  "product_changed": false
+}

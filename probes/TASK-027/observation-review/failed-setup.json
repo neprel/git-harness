@@ -1,0 +1,18 @@
+{
+  "bundle": "probes/TASK-027/observation-native-result",
+  "driver_exit": 1,
+  "export_exit": 0,
+  "removed": true,
+  "stage": "fixture context entry before audited controller",
+  "native_launches": 0,
+  "model_requests": 0,
+  "cause": "PermissionError; exact failing syscall not recorded",
+  "files_sha256": {
+    "capsule.json": "cdc50d4ca49ccfc42e67dd63d8d375d9dd4556a0d6532cc2c96dda94b90b22af",
+    "commands.json": "d839a5add811a0921c79150dca4f7132033cabd39de256ad2ca4b8a9f322c260",
+    "driver.json": "b48fac269b7d300ba86eebf6197227b35b09b920d208950946a7c7b16b7f33a5",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "install.log": "d2259558010c7c320cfc49f795c6c741a66cf539ea7490292733e5d9e8ab018a"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "acceptance": false,
+  "actions": [],
+  "frames": [
+    {
+      "sha256": "230e71cf46470f5324e1fa293c66192e1f53171058af80ab97a3426be76e8a44",
+      "lines": []
+    },
+    {
+      "sha256": "27ec8597d636cb6524f4f7905ee378514a3a5aadf457ded3ed07a8483c4e1821",
+      "lines": [
+        "Choose your color scheme:        \u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e",
+        "    colorblind-friendly light    \u2502   3     import \"fmt\"                                        \u2502",
+        "    colorblind-friendly dark     \u2502   5  +  func greet(name string) {                           \u2502",
+        "                                 \u2502   \u2717 error: compilation failed                               \u2502",
+        "                                 \u2502   \u00b7 dim: press Enter to continue                            \u2502",
+        "  \u2191/\u2193 Navigate \u00b7 enter Confirm",
+        "                                                                                                  Gemini 3.8 Flash \u00b7 low"
+      ]
+    }
+  ],
+  "terminal_protocol_replies": [
+    "1b5b3f323032362470",
+    "1b5b3f323032372470",
+    "1b5b3f75"
+  ],
+  "owner": {
+    "pid": 49,
+    "birth": 1796024946.63
+  },
+  "submission": {},
+  "last_cursor": [
+    0,
+    0
+  ],
+  "cursor_row": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "length": 0,
+    "leading": "other"
+  },
+  "bracketed_paste_active": false,
+  "error_type": "ValueError",
+  "error": "controlled inspection failed; see redacted diagnostics",
+  "last_frame": [
+    "Choose your color scheme:        \u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e",
+    "    colorblind-friendly light    \u2502   3     import \"fmt\"                                        \u2502",
+    "    colorblind-friendly dark     \u2502   5  +  func greet(name string) {                           \u2502",
+    "                                 \u2502   \u2717 error: compilation failed                               \u2502",
+    "                                 \u2502   \u00b7 dim: press Enter to continue                            \u2502",
+    "  \u2191/\u2193 Navigate \u00b7 enter Confirm",
+    "                                                                                                  Gemini 3.8 Flash \u00b7 low"
+  ],
+  "forced": true,
+  "exit": -9,
+  "provider": {
+    "discovery": 0,
+    "main": 0,
+    "requests": [],
+    "rejected": [],
+    "auxiliary_negative": []
+  },
+  "log_diagnostics": [
+    "E1130 07:49:07.023389       1 launchsteps.go:108] Failed to resolve GeminiDir \".gemini\": .gemini must be an absolute path: path is not absolute, falling back to default",
+    "I1130 07:49:07.029998       1 server.go:2384] Backend project ID updated dynamically to: default-cli-project",
+    "E1130 07:49:07.031197     177 server.go:3397] Failed to read conversations directory /tmp/task026-context/home/.gemini/antigravity/conversations: open /tmp/task026-context/home/.gemini/antigravity/conversations: no such file or directory",
+    "I1130 07:49:07.035517       1 hooks_manager.go:54] loaded 0 named hooks from 0 hooks.json file(s)",
+    "I1130 07:49:07.035745       1 model_resolver.go:107] Resolving model gemini-3.8-flash-low",
+    "E1130 07:49:07.036174       1 common.go:384] failed to apply model override: failed to resolve model: model gemini-3.8-flash-low is not recognized as a known model or custom model in settings",
+    "E1130 07:49:07.038745     195 server.go:3397] Failed to read conversations directory /tmp/task026-context/home/.gemini/antigravity/conversations: open /tmp/task026-context/home/.gemini/antigravity/conversations: no such file or directory",
+    "I1130 07:49:07.145609     266 model_resolver.go:107] Resolving model gemini-3.8-flash-low",
+    "I1130 07:49:07.145640     266 model_config_manager.go:375] Propagating selected model override to backend: label=\"Gemini 3.8 Flash (Low)\"",
+    "W1130 07:49:07.145984     272 cache.go:201] Failed to refresh cache in background: admin controls not applicable",
+    "W1130 07:49:07.151329     294 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\": Get \"https://w",
+    "W1130 07:49:07.151407     294 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.jso",
+    "I1130 07:49:07.151886     274 model_config_manager.go:375] Propagating selected model override to backend: label=\"Gemini 3.8 Flash (Low)\"",
+    "I1130 07:49:07.179461     318 manager.go:1712] Slash commands unchanged, skipping update",
+    "W1130 07:49:07.180328     335 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\": Get \"https://w",
+    "W1130 07:49:07.180468     335 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.jso"
+  ],
+  "verified_ids": []
+}

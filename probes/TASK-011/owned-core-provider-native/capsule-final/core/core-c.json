@@ -1,0 +1,8 @@
+{
+  "agent_id": "sweltering-echidna-lawg",
+  "codex": {
+    "session_id": "fc7ba8d4-4b83-4ff5-8478-cab66076ddf8",
+    "socket": "/tmp/gh-codex-vna5fai4/control.sock"
+  },
+  "harness": "codex"
+}

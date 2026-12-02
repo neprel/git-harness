@@ -1,0 +1,41 @@
+{
+  "baseline_tested_head": "ac9ce28e4f47d213fde672e05d537b47077e2880",
+  "scope": "Editorial release documentation only; no feature or acceptance change",
+  "files": [
+    "works/README.md",
+    "works/PUBLISHING.md",
+    "works/docs/configuration.md",
+    "works/docs/history.md",
+    "works/docs/testing.md"
+  ],
+  "approved_sources": [
+    "TASK-016 objective/acceptance",
+    "manager scope aaaebbac",
+    "TASK-015 accepted integration proofs",
+    "TASK-018 accepted e2527084",
+    "FEATURE-001 R1/R6",
+    "FEATURE-006 configuration boundaries",
+    "FEATURE-011 R6/R7/R8/R9"
+  ],
+  "corrections": [
+    "Remove obsolete foundation/placeholder and unfinished hosted/map claims",
+    "Include existing explicitly enabled Claude Channels mode in compatibility table",
+    "Preserve native Linux ARM64 scope and unadvertised macOS native support",
+    "Distinguish20 synthetic directions/per-adapter native/ONEall-fivecycle from20nativepairs",
+    "Preserve Antigravity displayed-vs-persisted history limitation",
+    "Document current pinned five-client provisioning and exact confined workflow invocation",
+    "Describe existing worker zero-status trace criterion without mandatory resume"
+  ],
+  "runtime_tests_scripts_workflows_dependencies_versions_changed": false,
+  "new_distributions_required": true,
+  "old_artifact_id_not_modified": 15577708656,
+  "source_sha256": {
+    "works/README.md": "14b2632c5428751f1c4122f4bcc49fa30180ec93f78e798878dc4e3d9ace053f",
+    "works/PUBLISHING.md": "8f6a15ddd7b7767dfdd6f0451cf6abb7ea708a53523848d719664970fca626ac",
+    "works/docs/configuration.md": "83a90746018cf2a3f719838dd5af089671ea04db1047745ee3f1323e6267a559",
+    "works/docs/history.md": "7c3cb67002e8cb6993b7a610fd9f000df60dee323170e8b63e8baf0aa6c4ebaf",
+    "works/docs/testing.md": "fb18d106cb5ea65a10fee9623fb61ef9836a53e17947118f150312efe4f9560b"
+  },
+  "requirement_map_exit": 0,
+  "review_correction": "Original reviewer recipe finding: single-client provisioning/foundation supports four npm clients; Antigravity is provisioned through all and selected for acceptance, not foundation. Script-only help/source verified, no coding client invoked."
+}

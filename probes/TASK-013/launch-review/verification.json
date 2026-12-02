@@ -1,0 +1,24 @@
+{
+  "product_revision": "7d1cf41b4a8bfb70c8ea1dcb4ecbff038dfa1a60",
+  "documentation_revision": "a3ff2f2",
+  "reviewer": "reviewer/1",
+  "independent_macos_python": "3.13.0",
+  "independent_portable_passes": 1496,
+  "actual_branch_coverage": 85.31914893617021,
+  "native_driver": {
+    "script_sha256": "745359404f667382d36576df68e36f7b6390881281125e2357af48029907f3bf",
+    "image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+    "driver_sha256": "1b7940429ddffc722b38db10c0b77bf8da20c05b2f5a93c36a16957eeb626456",
+    "source": "23e4660de7cc087dc7f0e5885f0723dd23e74849",
+    "mounts": [],
+    "network": "none",
+    "exit": 0,
+    "container_removed": true
+  },
+  "provider_requests": 2,
+  "public_check_exit": 0,
+  "run_exit": 0,
+  "native_service_stop_exit": 0,
+  "full_task_acceptance": false,
+  "qualified_verdict": "exact-file firststart/managed connection component verified; no correction"
+}

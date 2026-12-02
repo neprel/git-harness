@@ -1,0 +1,92 @@
+{
+  "python": "3.12.12 (main, Feb  3 2026, 03:35:04) [GCC 12.2.0]",
+  "prefix": "/workspace/works/.venv",
+  "executable": "/workspace/works/.venv/bin/python",
+  "packages": [
+    [
+      "Pygments",
+      "2.21.0"
+    ],
+    [
+      "coverage",
+      "7.17.5"
+    ],
+    [
+      "croniter",
+      "7.0.0"
+    ],
+    [
+      "git-harness",
+      "0.1.0"
+    ],
+    [
+      "iniconfig",
+      "2.3.1"
+    ],
+    [
+      "packaging",
+      "26.4"
+    ],
+    [
+      "pluggy",
+      "1.7.0"
+    ],
+    [
+      "psutil",
+      "7.2.2"
+    ],
+    [
+      "pytest",
+      "9.2.0"
+    ],
+    [
+      "pytest-cov",
+      "7.1.0"
+    ],
+    [
+      "python-dateutil",
+      "4.0.0"
+    ],
+    [
+      "ruff",
+      "0.17.6"
+    ],
+    [
+      "tzdata",
+      "2026.6"
+    ],
+    [
+      "unique-namer",
+      "1.6.2"
+    ],
+    [
+      "watchdog",
+      "7.1.1"
+    ]
+  ],
+  "uv_lock_sha256": "9749c2c0d39ecdddbc54ada7062034baa939a1821611ecf8f2104030293048c7",
+  "pyproject_sha256": "11e7a099fbad3fa048a422e375e4a6e196a2c919423994ee94f6e7c90cdc32e4",
+  "image": "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+  "parent_image": "sha256:3e1fb03db5c1d86acbd024a3a6f42a7521932605da3620a4fb175621d870cf9e",
+  "source": "68b475727e567ebe82f32228a3c58c819d795403",
+  "native_clients_executed": 0,
+  "container_removed": true,
+  "argv": [
+    "docker",
+    "run",
+    "--rm",
+    "--platform",
+    "linux/arm64",
+    "--network",
+    "none",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--entrypoint",
+    "/workspace/works/.venv/bin/python",
+    "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+    "-c",
+    "import importlib.metadata,json,sys,hashlib;from pathlib import Path;print(json.dumps({'python':sys.version,'prefix':sys.prefix,'executable':sys.executable,'packages':sorted((d.metadata['Name'],d.version) for d in importlib.metadata.distributions()),'uv_lock_sha256':hashlib.sha256(Path('/workspace/works/uv.lock').read_bytes()).hexdigest(),'pyproject_sha256':hashlib.sha256(Path('/workspace/works/pyproject.toml').read_bytes()).hexdigest()},indent=2))"
+  ]
+}

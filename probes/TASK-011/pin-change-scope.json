@@ -1,0 +1,8 @@
+{
+  "claude": "f58322a78d5ef245c8c314de2efae22673b5df345f9f60cd9de308c3e6a740b6",
+  "opencode": "f89f1483b9104cb7eeb9164fff046592c72927f7a662b75ce8848d50db4c1117",
+  "pi": "abd97ba795f2589962f851fe2ae8071870b264fd51390c98e4f03113162aa0db",
+  "historical_fixtures_unchanged": true,
+  "new_codex_version": "0.165.0",
+  "node_version": "22.19.0"
+}

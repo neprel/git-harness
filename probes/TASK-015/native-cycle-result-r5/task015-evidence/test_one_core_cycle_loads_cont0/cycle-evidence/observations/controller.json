@@ -1,0 +1,112 @@
+{
+  "scope": "one five-switch Core cycle; no native pair matrix",
+  "phases": [
+    {
+      "phase": 0,
+      "harness": "codex",
+      "stage": "closed",
+      "before_events": 2,
+      "consent_actions": [],
+      "sid": "448ff355-03ef-4618-9fdf-6eb9d66f48f7",
+      "native_pid": 104,
+      "native_birth": 1796139728.4,
+      "canonical_events": 2,
+      "native_events": 2,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    },
+    {
+      "phase": 1,
+      "harness": "claude",
+      "stage": "closed",
+      "before_events": 2,
+      "consent_actions": [
+        "theme",
+        "key-select",
+        "key",
+        "security",
+        "trust-select",
+        "trust",
+        "mcp-decline"
+      ],
+      "sid": "83be16d7-c1fb-45c5-9840-61e536945ea8",
+      "native_pid": 254,
+      "native_birth": 1796139736.3,
+      "canonical_events": 4,
+      "native_events": 4,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    },
+    {
+      "phase": 2,
+      "harness": "opencode",
+      "stage": "starting",
+      "before_events": 4,
+      "consent_actions": []
+    }
+  ],
+  "last_frame": {
+    "harness": "opencode",
+    "sha256": "57186fa59e8a4dab0687e29ad9203feda13a588b33ff33b9e75016d5cfa82632",
+    "consent_actions": [],
+    "known_labels": []
+  },
+  "last_current_error": "GitHarnessError",
+  "last_current_code": "invalid_registration",
+  "last_probe": {
+    "harness": "codex",
+    "available": true,
+    "activity": "idle"
+  },
+  "last_cli": {
+    "command": "sync",
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "claude_receiving_state": {
+    "oracle": "exact-pin native metadata; no public probe/safe-terminal claim",
+    "status": "idle"
+  },
+  "result": "failed",
+  "error_type": "TimeoutError",
+  "error_site": [
+    "wait",
+    313
+  ],
+  "forced_cleanup": true,
+  "main": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+  ],
+  "aux": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "provider_facts": [
+    {
+      "phase": 1,
+      "harness": "claude",
+      "ordered_controlled_messages": 3
+    }
+  ],
+  "provider_rejections": [],
+  "model_discovery": 0,
+  "provider_json_facts": [
+    {
+      "endpoint": "/v1/messages?beta=true",
+      "normalized_body_sha256": "301974cc0beb912b57132a571771b7e4a202a558ee12d4d16aecebcb9d761e17"
+    }
+  ]
+}

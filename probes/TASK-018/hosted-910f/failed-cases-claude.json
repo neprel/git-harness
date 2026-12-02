@@ -1,0 +1,14 @@
+{
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "targeted failed-node diagnostic only",
+  "client": "claude",
+  "exit": 0,
+  "selected_nodes": [
+    "tests/native/test_claude.py::test_channels_existing_tui"
+  ],
+  "failure_facts": [],
+  "observations": []
+}

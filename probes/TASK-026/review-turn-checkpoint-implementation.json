@@ -1,0 +1,25 @@
+{
+  "source": "150f9c8b3b6ff4c4e2517909b3f883ff9d36248d",
+  "isolated_snapshot": "/tmp/git-harness-review-checkpoint-150f9c8b/works",
+  "tracked_product_files_byte_verified": 367,
+  "changed_product_paths": [
+    "works/docs/antigravity.md",
+    "works/src/git_harness/harnesses/antigravity/checkpoint.py",
+    "works/src/git_harness/harnesses/antigravity/configuration.py",
+    "works/src/git_harness/harnesses/antigravity/registration.py",
+    "works/src/git_harness/harnesses/antigravity/runtime.py",
+    "works/tests/unit/test_antigravity_checkpoint.py"
+  ],
+  "owning_checks_passed": 272,
+  "owning_checks_seconds": 3.65,
+  "ruff_checks_passed": true,
+  "ruff_format_files": 17,
+  "reviewer_native_executions": 0,
+  "owner_source_binding_reviewed": true,
+  "history_opt_in_preserved": true,
+  "worker_and_owned_run_skip_reviewed": true,
+  "real_sqlite_core_append_and_repeat_noop_verified": true,
+  "source_component_accepted": true,
+  "installed_native_turn_durability_accepted": false,
+  "full_task_accepted": false
+}

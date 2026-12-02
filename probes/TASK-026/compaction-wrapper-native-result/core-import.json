@@ -1,0 +1,17 @@
+{
+  "interrupted_before_completion": true,
+  "recovered_session": "ef76ae7b-b950-4d71-ab39-a5617a4a8643",
+  "reused_session": "ef76ae7b-b950-4d71-ab39-a5617a4a8643",
+  "native_candidates": 1,
+  "canonical_events": 3,
+  "canonical_prefix_unchanged": true,
+  "reuse_index_bytes_unchanged": true,
+  "pending_cleared": true,
+  "context_omissions": [
+    {
+      "reason": "antigravity.compaction_boundary_normalized",
+      "count": 1
+    }
+  ],
+  "source": "synthetic portable fixture only; not a cross-harness route"
+}

@@ -1,0 +1,45 @@
+{
+  "task": "TASK-007",
+  "revision": "cab240ab77fa0bcfe01f5e05bee78e0ce3c7c7b8",
+  "image": "ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58",
+  "host_source_writable_mounts": false,
+  "native_harness_tests": 0,
+  "inference_calls": 0,
+  "result": "passed",
+  "image_id": "sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58",
+  "image_architecture": "arm64",
+  "image_os": "linux",
+  "image_repo_digests": [
+    "ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58"
+  ],
+  "snapshot_sha256": "b2bfc2faa7c9115e2fc1b174b9ad5c11978298343d06288e28d3d228b61f7b32",
+  "git_provisioned_image_id": "sha256:8fc6797c29b60d1be71ec86b1a8a8696588dbbd97bcd26fc43e0d4647160fdbb",
+  "git_version": "git version 2.39.5",
+  "git_package": "git\t1:2.39.5-0+deb12u3",
+  "git_binary_sha256": "54af380ba6ca1b36305358e99427a31ae4b0af5dc5cb6d0198c6f2f16e97651d",
+  "mounts": [],
+  "test_networks": {},
+  "runtime": {
+    "python": "3.12.12",
+    "architecture": "aarch64",
+    "kernel": "7.2.12-orbstack-00394-gbecdd6130068",
+    "platform": "linux"
+  },
+  "coverage": {
+    "covered_lines": 3620,
+    "num_statements": 3819,
+    "percent_covered": 93.10076008575327,
+    "percent_covered_display": "93",
+    "missing_lines": 199,
+    "excluded_lines": 38,
+    "percent_statements_covered": 94.78921183555904,
+    "percent_statements_covered_display": "95",
+    "num_branches": 1312,
+    "num_partial_branches": 151,
+    "covered_branches": 1157,
+    "missing_branches": 155,
+    "percent_branches_covered": 88.1859756097561,
+    "percent_branches_covered_display": "88"
+  },
+  "container_removed": true
+}

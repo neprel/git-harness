@@ -1,0 +1,191 @@
+{
+  "stage": "terminal_pump",
+  "acceptance": false,
+  "normal_server_token_configured": true,
+  "client_token_same_source": true,
+  "actions": [
+    "theme",
+    "terms_focus",
+    "terms_right",
+    "terms",
+    "trust",
+    "paste",
+    "submit"
+  ],
+  "frames": [],
+  "terminal_protocol_replies": [],
+  "owner": {
+    "pid": 66,
+    "birth": 1796102849.93
+  },
+  "native_tmux": {
+    "socket": "/tmp/task026-native-98em9pde/sock",
+    "pane_id": "%0",
+    "native_pid": 66,
+    "native_birth": 1796102849.93,
+    "attached_client_pid": 81,
+    "native_executable_verified": true,
+    "native_pid_differs_from_client": true,
+    "native_pane_environment": true,
+    "native_cwd": "/tmp/task026-context/work"
+  },
+  "submission": {
+    "observations": [
+      {
+        "frame_sha256": "bc008d6d02fa0a4c5262308886c9d823dec20a854e2005338b5bd5ab2d1fc418",
+        "cursor": [
+          2,
+          8
+        ],
+        "at_ns": 1796102851351719454,
+        "readback": false
+      },
+      {
+        "frame_sha256": "003b22731afc0c51fc46bbdc5a786968d607d74666b807c26e98eeef2b468621",
+        "cursor": [
+          29,
+          8
+        ],
+        "at_ns": 1796102851524103436,
+        "readback": true
+      }
+    ],
+    "pasted": true,
+    "strict_readback_oracle": true,
+    "submission_scope": "controlled_first_use_experiment",
+    "submitted": true
+  },
+  "cursor_diagnostic": {
+    "x": 29,
+    "y": 8,
+    "within_fixed_geometry": true
+  },
+  "composer_predicates": {
+    "candidate": true,
+    "cursor_row_exact": true,
+    "cursor_row_sha256": "6c4d54ace6df462351a420f548ae854f584c69b68aff88bdb89310fdb2308bdd",
+    "verified": true
+  },
+  "registered_native_id": "aa058082-b5b2-4a56-9a08-c78d534a4dd3",
+  "initial_natural_turn_completed": true,
+  "command_requested": true,
+  "command_intent_send": {
+    "exit": 0,
+    "stdout": "/tmp/task026-context/work/.sessions/chosen.json: native accepted: Antigravity current-model native request confirmed admission\n",
+    "stderr": "",
+    "attempts": 1
+  },
+  "permission_view": {
+    "expected_header": false,
+    "public_choices": []
+  },
+  "permission_probe": {
+    "available": true,
+    "status": "idle",
+    "reason": "native current-ID observation",
+    "safe_queue": true,
+    "safe_terminal": false
+  },
+  "dialog_before": {
+    "cancel_digit": "4",
+    "approve_digit": "1",
+    "command_exact": true
+  },
+  "dialog_frame_sha256": "85c72d36707ca13730602789426a516ed52647087324c4d25d345782b7e74a52",
+  "marker_absent_before": true,
+  "public_message": {
+    "exit": 0,
+    "stdout": "/tmp/task026-context/work/.sessions/chosen.json: native accepted: Antigravity current-model native request confirmed admission\n",
+    "stderr": "",
+    "attempts": 1,
+    "disposition": "accepted"
+  },
+  "dialog_preserved_after_api": true,
+  "terminal_refusal": {
+    "status": "deferred",
+    "reason": "safe foreground pane is unverified",
+    "operations": []
+  },
+  "dialog_preserved_after_terminal": true,
+  "permission_checked": true,
+  "cancel_digit_sent": "4",
+  "exit_before_cleanup": null,
+  "error_type": "AssertionError",
+  "error_reason": "",
+  "error_locations": [
+    {
+      "file": "approval_probe.py",
+      "function": "controller",
+      "line": 403
+    }
+  ],
+  "last_frame": [
+    "     \u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+    "    \u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.1 Pro (Low)",
+    "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/task026-context/work",
+    "> [opaque]",
+    "  [opaque]",
+    "> TASK026_COMMAND_INTENT_\u041f\u0440\u0438\u0432\u0435\u0442",
+    "\u25cf Ran (printf [opaque] > .permission-marker) failed (ctrl+o to expand)",
+    "? for shortcuts                                                                      accept-edits \u00b7 Gemini 3.1 Pro \u00b7 low",
+    "TASK026_USER_STATUS"
+  ],
+  "forced": true,
+  "exit": -9,
+  "provider": {
+    "discovery": 0,
+    "main": 2,
+    "requests": [
+      {
+        "bytes": 41137,
+        "sha256": "3712cddedb0fc290d88f641b8a970ce7afcdc4319ad11adb8cd7bbda5bc30bc0",
+        "structure": {
+          "declared_fields": [
+            "CommandLine",
+            "IsDaemon",
+            "NotificationTimeoutSeconds",
+            "WaitMsBeforeAsync",
+            "toolSummary"
+          ],
+          "required_fields": [
+            "CommandLine",
+            "WaitMsBeforeAsync",
+            "toolSummary"
+          ],
+          "sandbox_bypass_requested": false
+        }
+      },
+      {
+        "bytes": 41459,
+        "sha256": "dcef92189bf8a552b7d9580ec7e363fe82873d35ef10b9ac568caa8d60ee5947",
+        "structure": {
+          "declared_fields": [
+            "CommandLine",
+            "IsDaemon",
+            "NotificationTimeoutSeconds",
+            "WaitMsBeforeAsync",
+            "toolSummary"
+          ],
+          "required_fields": [
+            "CommandLine",
+            "WaitMsBeforeAsync",
+            "toolSummary"
+          ],
+          "sandbox_bypass_requested": false
+        }
+      }
+    ],
+    "rejected": [],
+    "fixed_auxiliary": [
+      {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.1-flash-lite-preview:streamGenerateContent",
+        "bytes": 847,
+        "sha256": "410ed28cd2579c45e888c43fd9def54c96ea7e28bb48ce3ececd6b219a826417",
+        "status": 200,
+        "purpose": "conversation_title_generation",
+        "received_at_ns": 1796102851612914492
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "run_id": 46825344541,
+  "build_job_id": 143271877988,
+  "build_job": "success",
+  "smoke_report": {
+    "artifacts": [
+      "git_harness-1.0.0-py3-none-any.whl",
+      "git_harness-1.0.0.tar.gz"
+    ],
+    "checks": 29,
+    "result": "passed"
+  },
+  "raw_private_bytes": 25111,
+  "raw_private_sha256": "70675ae1fbb055b6f34ed0c51ebf96c8d44a313aa5d35d79d4c54ec3380fcfbc"
+}

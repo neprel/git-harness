@@ -1,0 +1,82 @@
+..................................F..........                            [100%]
+=================================== FAILURES ===================================
+______ test_view_cannot_adopt_an_unobserved_helper_pid_from_runtime_text _______
+
+data = {'agent_id': 'original'}
+
+    def validate_registration(data: dict) -> dict:
+        try:
+            for key in ("agent_id", "harness"):
+>               nonempty(data[key])
+                         ^^^^^^^^^
+E               KeyError: 'harness'
+
+src/git_harness/session.py:159: KeyError
+
+The above exception was the direct cause of the following exception:
+
+publication = (<owned_controller_source.Scenario object at 0x1016c9450>, PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g4...ed7543d4aea0ca36086d6c', 'parent': {'pid': 500, 'created_at': 100}, 'child': {'pid': 600, 'created_at': 200}, ...}, [])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1016ef1c0>
+
+    def test_view_cannot_adopt_an_unobserved_helper_pid_from_runtime_text(publication, monkeypatch):
+        scenario, path, intent, tracked = publication
+        scenario.socket = "/tmp/own-socket"
+        scenario.target.path.write_text('{"agent_id":"original"}')
+        (scenario.target.runtime_directory / "owners.json").write_text("{}")
+        owner = SimpleNamespace(
+            agent_id="original",
+            process=controller.ProcessIdentity(700, 300),
+            runtime_id="claude-owned-v1:" + json.dumps({"helper": {"pid": 9000, "created_at": 400}}),
+        )
+        native = SimpleNamespace(
+            session_id="synthetic", endpoints={"tmux_socket": scenario.socket, "tmux_pane_id": "%0"}
+        )
+        monkeypatch.setattr(controller, "registered_owner", lambda *args: (owner, True))
+        monkeypatch.setattr(controller, "native_session", lambda *args: native)
+        scenario.adapter = SimpleNamespace(
+            probe=lambda request: SimpleNamespace(
+                available=None, status="unknown", safe_terminal=False, reason="foreign helper"
+            )
+        )
+        with pytest.raises(AssertionError, match="helper is outside"):
+>           scenario.view()
+
+../probes/TASK-012/test_owned_native_source.py:430: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../probes/TASK-012/owned-native-controller.py:251: in view
+    data = read_registration(self.target)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/git_harness/session.py:151: in read_registration
+    return validate_registration(_read_json(target.path))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+data = {'agent_id': 'original'}
+
+    def validate_registration(data: dict) -> dict:
+        try:
+            for key in ("agent_id", "harness"):
+                nonempty(data[key])
+            if "session_id" in data or "transports" in data:
+                raise ValueError("unsupported descriptor schema")
+            if data["harness"] == "tmux" or not isinstance(data.get(data["harness"]), dict):
+                raise ValueError("missing selected harness")
+            nonempty(data[data["harness"]]["session_id"])
+            for key, record in data.items():
+                if key in {"agent_id", "harness"}:
+                    continue
+                if not isinstance(record, dict):
+                    raise ValueError("invalid harness record")
+                nonempty(record["pane_id"] if key == "tmux" else record["session_id"])
+                for name, value in record.items():
+                    nonempty(value)
+                    if name == "url":
+                        endpoint_url(value)
+        except (KeyError, TypeError, AttributeError, ValueError) as exc:
+>           raise invalid("descriptor has invalid identity or endpoint fields") from exc
+E           git_harness.errors.GitHarnessError: descriptor has invalid identity or endpoint fields
+
+src/git_harness/session.py:176: GitHarnessError
+=========================== short test summary info ============================
+FAILED ../probes/TASK-012/test_owned_native_source.py::test_view_cannot_adopt_an_unobserved_helper_pid_from_runtime_text
+1 failed, 44 passed in 0.25s

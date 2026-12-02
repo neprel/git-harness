@@ -1,0 +1,25 @@
+{
+  "result": "passed",
+  "native_invocations": 0,
+  "Docker_invocations": 0,
+  "actual_subprocesses": 0,
+  "exact_boundary_and_controller_cases": [
+    {
+      "real_GET": false,
+      "all_HTTP_attempts": [],
+      "old_model_counter": 0,
+      "outcome": "no_HTTP_original_result_preserved"
+    },
+    {
+      "real_GET": true,
+      "all_HTTP_attempts": [
+        {
+          "method": "GET",
+          "path": "/models"
+        }
+      ],
+      "old_model_counter": 0,
+      "outcome": "real_GET_prevents_zero_HTTP_claim"
+    }
+  ]
+}

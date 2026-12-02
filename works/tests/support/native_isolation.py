@@ -1,0 +1,316 @@
+"""Fail-closed native test confinement. Never used by the runtime package."""
+
+import errno
+import ipaddress
+import json
+import os
+import re
+import socket
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+
+class IsolationUnavailable(RuntimeError):
+    pass
+
+
+def junit_failure_locations(path: Path) -> list[dict]:
+    """Source locations only when a capsule failed before saving its report."""
+    from xml.etree import ElementTree
+
+    assert path.stat().st_size <= 16 * 1024**2
+    result = []
+    for failure in ElementTree.parse(path).getroot().iter():
+        if failure.tag not in {"failure", "error"}:
+            continue
+        locations = re.findall(
+            r"([A-Za-z_0-9./-]+\.py):(\d+): ([A-Za-z_][A-Za-z_0-9]{0,63})",
+            failure.text or "",
+        )[-4:]
+        result.append(
+            {
+                "error_type": locations[-1][2] if locations else "unknown",
+                "frames": [
+                    {"file": Path(name).name[:80], "line": int(line)} for name, line, _ in locations
+                ],
+            }
+        )
+    assert len(result) <= 11 and len(json.dumps(result).encode()) <= 2048
+    return result
+
+
+def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -> dict:
+    """Persist only bounded source locations and scalar failure facts, never buffers."""
+    if report.get("result") == "passed":
+        return {}
+    state = report.get("controller", {})
+    if not isinstance(state, dict):
+        state = {}
+    error = state.get("error_type") or state.get("error") or report.get("error", "unknown")
+    kind = re.match(r"[A-Za-z_][A-Za-z_0-9]{0,63}", str(error))
+    trace = str(state.get("traceback") or report.get("traceback", ""))[-65536:]
+    trace += stderr[-65536:].decode(errors="replace")
+    frames = re.findall(r'File "([^"\n]+)", line (\d+), in ([\w<>]+)', trace)[-4:]
+    facts = {
+        "case": case,
+        "error_type": kind.group() if kind else "unknown",
+        "frames": [
+            {"file": Path(path).name[:80], "line": int(line), "function": name[:80]}
+            for path, line, name in frames
+        ],
+    }
+    for key in ("stage", "error_line", "controller_exit", "audited_exit"):
+        value = state.get(key, report.get(key))
+        if (
+            isinstance(value, (int, bool))
+            or value is None
+            or (key == "stage" and re.fullmatch(r"[A-Za-z_ -]{1,64}", str(value)))
+        ):
+            facts[key] = value
+    source_file = state.get("error_file", report.get("error_file"))
+    if isinstance(source_file, str) and re.fullmatch(
+        r"[A-Za-z_][A-Za-z_0-9]{0,75}\.py", source_file
+    ):
+        facts["error_file"] = source_file
+    worker = state.get("closing_worker", {})
+    facts["closing_worker"] = {
+        key: value
+        for key, value in worker.items()
+        if key in {"pid", "birth_matches", "alive"}
+        and (isinstance(value, (int, bool)) or value is None)
+    }
+    if worker.get("status") in {"running", "sleeping", "zombie", "dead", "stopped"}:
+        facts["closing_worker"]["status"] = worker["status"]
+    observation = state.get("failure_observation", {})
+    facts["observation"] = {
+        key: value
+        for key, value in observation.items()
+        if re.fullmatch(r"[a-z_]{1,48}", key) and (isinstance(value, (int, bool)) or value is None)
+    }
+    provider = state.get("provider", {})
+    for key in ("main", "aux"):
+        if isinstance(provider.get(key), int):
+            facts["observation"]["provider_" + key + "_after_cleanup"] = provider[key]
+    encoded = json.dumps(facts, separators=(",", ":"))
+    assert len(encoded.encode()) <= 2048
+    (output.parent / "native-failure.json").write_text(encoded + "\n")
+    return facts
+
+
+def confinement_command(
+    platform: str, command: list[str], tools: dict[str, str], *, linux_sudo=False
+) -> list[str]:
+    if platform == "darwin" and tools.get("sandbox-exec"):
+        profile = (
+            "(version 1) (allow default) (deny network*) "
+            '(allow network-outbound (remote ip "localhost:*")) '
+            '(allow network-bind (local ip "localhost:*")) '
+            '(allow network-inbound (local ip "localhost:*"))'
+        )
+        return [tools["sandbox-exec"], "-p", profile, *command]
+    if platform == "linux" and tools.get("unshare"):
+        if linux_sudo:
+            if not tools.get("sudo"):
+                raise IsolationUnavailable("non-interactive sudo is required for hosted namespaces")
+            return [
+                tools["sudo"],
+                "--non-interactive",
+                "--",
+                tools["unshare"],
+                "--net",
+                "--pid",
+                "--fork",
+                "--kill-child",
+                "--mount-proc",
+                "--",
+                *command,
+            ]
+        return [
+            tools["unshare"],
+            "--user",
+            "--map-root-user",
+            "--net",
+            "--pid",
+            "--fork",
+            "--kill-child",
+            "--mount-proc",
+            "--",
+            *command,
+        ]
+    raise IsolationUnavailable("no supported OS network confinement; native execution refused")
+
+
+def enable_loopback() -> None:
+    if sys.platform == "linux":
+        import fcntl
+        import struct
+
+        with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as control:
+            interface = struct.pack("16sH14x", b"lo", 0)
+            state = fcntl.ioctl(control, 0x8913, interface)  # SIOCGIFFLAGS
+            flags = struct.unpack("16sH14x", state)[1]
+            if not flags & 1:
+                fcntl.ioctl(control, 0x8914, struct.pack("16sH14x", b"lo", flags | 1))
+
+
+def verify_isolation() -> dict:
+    """Test actual child socket calls; a timeout is never accepted as denial."""
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        listener.listen(2)
+        script = f"""
+import errno,json,socket
+socket.create_connection(('127.0.0.1',{listener.getsockname()[1]}),1).close()
+results={{}}
+for name,family,kind,address in [
+ ('ipv4',socket.AF_INET,socket.SOCK_STREAM,('198.51.100.1',443)),
+ ('ipv6',socket.AF_INET6,socket.SOCK_STREAM,('2001:db8::1',443)),
+ ('dns',socket.AF_INET,socket.SOCK_DGRAM,('192.0.2.53',53))]:
+ try:
+  with socket.socket(family,kind) as client:
+   client.settimeout(1)
+   if kind==socket.SOCK_DGRAM: client.sendto(b'probe',address)
+   else: client.connect(address)
+ except OSError as exc: results[name]=exc.errno
+ else: results[name]=0
+print(json.dumps(results))
+"""
+        result = subprocess.run(
+            [sys.executable, "-c", script],
+            env=dict(os.environ),
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+    if result.returncode:
+        raise IsolationUnavailable("loopback/child confinement check failed")
+    try:
+        outcomes = json.loads(result.stdout)
+    except ValueError as exc:
+        raise IsolationUnavailable("invalid confinement evidence") from exc
+    denied = {errno.EPERM, errno.EACCES, errno.ENETUNREACH, errno.EAFNOSUPPORT}
+    if set(outcomes) != {"ipv4", "ipv6", "dns"} or any(v not in denied for v in outcomes.values()):
+        raise IsolationUnavailable("non-loopback egress was not demonstrably denied")
+    return {"loopback": "connected", "child_denials": outcomes}
+
+
+def audit_network(trace: str) -> None:
+    """Reject attempted external destinations, even when connect was denied."""
+    for line in trace.splitlines():
+        if "AF_INET" not in line:
+            continue
+        addresses = re.findall(r'inet_addr\("([^"]+)"\)|inet_pton\(AF_INET6, "([^"]+)"', line)
+        if not addresses:
+            raise IsolationUnavailable("unrecognized internet socket trace; fail closed")
+        for ipv4, ipv6 in addresses:
+            address = ipaddress.ip_address(ipv4 or ipv6)
+            if not (
+                address.is_loopback
+                or (
+                    address.version == 6 and address.ipv4_mapped and address.ipv4_mapped.is_loopback
+                )
+            ):
+                raise IsolationUnavailable("native client attempted non-loopback connection")
+
+
+def _run_traced(
+    argv: list[str],
+    *,
+    environment: dict[str, str],
+    cwd: Path,
+    trace: Path,
+    strace: str | None,
+    timeout=20,
+) -> subprocess.CompletedProcess:
+    from tests.support.workspace import Processes, Workspace
+
+    with tempfile.TemporaryDirectory(prefix="owned-", dir=cwd) as temporary:
+        workspace = Workspace(Path(temporary))
+        workspace.work = cwd
+        workspace.environment = environment
+        owned = Processes(workspace)
+        process = owned.spawn(
+            [
+                strace,
+                "-f",
+                "-qq",
+                # Decode every destination in message arrays, but never payload bytes.
+                "-v",
+                "-e",
+                "trace=connect,sendto,sendmsg,sendmmsg",
+                "-s",
+                "0",
+                "-o",
+                str(trace),
+                "--",
+                *argv,
+            ]
+        )
+        try:
+            stdout, stderr = process.communicate(timeout=timeout)
+        finally:
+            owned.close()
+            if not trace.exists():
+                raise IsolationUnavailable("native syscall audit was not produced")
+            audit_network(trace.read_text())
+    return subprocess.CompletedProcess(argv, process.returncode, stdout, stderr)
+
+
+def verify_audit(*, environment: dict[str, str], cwd: Path, strace: str) -> dict:
+    """Require a real grandchild loopback syscall, not merely an empty trace."""
+    with (
+        socket.socket() as listener,
+        tempfile.TemporaryDirectory(prefix="audit-control-", dir=cwd) as temporary,
+    ):
+        listener.bind(("127.0.0.1", 0))
+        listener.listen(2)
+        port = listener.getsockname()[1]
+        child = (
+            "import socket;socket.create_connection(("
+            f"'127.0.0.1',{port}),1).close();print('GIT_HARNESS_AUDIT_CONTROL')"
+        )
+        parent = (
+            "import subprocess,sys;subprocess.run([sys.executable,'-I','-B','-c',"
+            + repr(child)
+            + "],check=True)"
+        )
+        trace = Path(temporary) / "control.trace"
+        result = _run_traced(
+            [sys.executable, "-I", "-B", "-c", parent],
+            environment=environment,
+            cwd=cwd,
+            trace=trace,
+            strace=strace,
+            timeout=5,
+        )
+        if result.returncode != 0 or result.stdout.strip() != b"GIT_HARNESS_AUDIT_CONTROL":
+            raise IsolationUnavailable("syscall audit positive control failed")
+        if not any(
+            "connect(" in line
+            and "AF_INET" in line
+            and "127.0.0.1" in line
+            and f"htons({port})" in line
+            for line in trace.read_text().splitlines()
+        ):
+            raise IsolationUnavailable("syscall audit missed child loopback connection")
+    return {"child_loopback_connect": "captured"}
+
+
+def run_audited_client(
+    argv: list[str],
+    *,
+    environment: dict[str, str],
+    cwd: Path,
+    trace: Path,
+    strace: str | None,
+    timeout=20,
+) -> subprocess.CompletedProcess:
+    verify_isolation()
+    if sys.platform != "linux" or not strace:
+        raise IsolationUnavailable("audited native client execution requires Linux strace")
+    verify_audit(environment=environment, cwd=cwd, strace=strace)
+    return _run_traced(
+        argv, environment=environment, cwd=cwd, trace=trace, strace=strace, timeout=timeout
+    )

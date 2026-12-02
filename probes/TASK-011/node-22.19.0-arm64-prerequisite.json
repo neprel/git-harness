@@ -1,0 +1,7 @@
+{
+  "source": "https://nodejs.org/dist/v22.19.0/SHASUMS256.txt",
+  "source_sha256": "de2602986573174f8815e5c66a157950132166113edddd9124c30784303ede31",
+  "archive": "node-v22.19.0-linux-arm64.tar.xz",
+  "sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc",
+  "note": "Same existing Node version; not yet provisioned or executed."
+}

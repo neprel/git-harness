@@ -1,0 +1,25 @@
+{
+  "run": 46810946106,
+  "job": 143220702402,
+  "raw_bytes": 68926,
+  "raw_sha256": "3eedf418877f529f1e55c75322be97994cf3e3a1b697157ba3b2427173764ef2",
+  "failed_or_errored_tests": [
+    "tests/unit/test_opencode_cold.py::test_deadline_kills_owned_fake_command_group"
+  ],
+  "source_sites": [
+    [
+      "tests/unit/test_opencode_cold.py",
+      "276",
+      "AssertionError"
+    ]
+  ],
+  "tests": 3450,
+  "passed": 3449,
+  "failures": 1,
+  "errors": 0,
+  "native_deselected": 18,
+  "seconds": 196.6,
+  "immediate_child_alive": true,
+  "later_child_liveness_not_observed": true,
+  "persistent_leak_not_established": true
+}

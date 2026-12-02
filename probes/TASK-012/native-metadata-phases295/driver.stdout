@@ -1,0 +1,44 @@
+{
+  "audited_root_invocations": 3,
+  "scope": "native TUI fixed turn and normal exit plus recorder hooks only; no adapter acceptance",
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "client": {
+    "version": "2.1.295",
+    "sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+    "lock_sha256": "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b",
+    "architecture": "aarch64",
+    "elf_machine": 183
+  },
+  "audit_control": {
+    "child_loopback_connect": "captured"
+  },
+  "version": {
+    "exit": 0
+  },
+  "help": {
+    "exit": 0
+  },
+  "session_id": "09d90be5-c1b7-489f-9ed1-bfdb722d3992",
+  "test_user_gateway_settings": {
+    "forceLoginMethod": "gateway",
+    "forceLoginGatewayUrl": "http://127.0.0.1:44761",
+    "scope": "private user settings only; no auth/onboarding state"
+  },
+  "print": {
+    "exit": 1
+  },
+  "provider_rejections": [],
+  "provider_requests": 4,
+  "local_head_requests": [],
+  "result": "failed",
+  "error": "AssertionError()",
+  "proxy_requests": [],
+  "proxy_thread_stopped": true
+}

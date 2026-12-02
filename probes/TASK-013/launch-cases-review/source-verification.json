@@ -1,0 +1,28 @@
+{
+  "native_source_revision": "a3ff2f271868a35e93832e33d0cb4868b7d7feb7",
+  "warning_revision": "1fdb5d846c65578b7bee529f4b6545350eafc8cf",
+  "script_sha256": "4b585a7727604541b7a27f618c51dc1a236b80523e5d43dec4aba2366611c3d2",
+  "wheel_sha256": "0b50d67fcc7053a145a23b98b4b23a02e25f5727460e6b89257b02b693b6dfe5",
+  "same_first_second_wheel_archive": true,
+  "controller_only_delta": [
+    "isolated git init",
+    "project-boundary diagnostic"
+  ],
+  "package_source_count_exact_commit": 56,
+  "native_cases": 4,
+  "provider_requests": 12,
+  "resume_preview_exit": 5,
+  "resume_spawned": false,
+  "pinned_discovery_source_sha256": "1f07781505ede057d968b3f684a34a59e0fc74ed45efa9a71c52da77926190f9",
+  "driver": {
+    "script_sha256": "4b585a7727604541b7a27f618c51dc1a236b80523e5d43dec4aba2366611c3d2",
+    "image": "sha256:51c96ebcd6ce9c4896da5e4f512bd94011758ab45a01e67f4f5610b93c2949ad",
+    "driver_sha256": "1b7940429ddffc722b38db10c0b77bf8da20c05b2f5a93c36a16957eeb626456",
+    "source": "23e4660de7cc087dc7f0e5885f0723dd23e74849",
+    "mounts": [],
+    "network": "none",
+    "exit": 0,
+    "container_removed": true
+  },
+  "independent_native_invocations": 0
+}

@@ -1,0 +1,12 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "f94b809f",
+  "native_executions": 0,
+  "focused_codec_and_http_passed": 102,
+  "focused_seconds": 4.93,
+  "consumer_proof_exact": true,
+  "short_error_descriptor_exact": true,
+  "source_test_fixture_committed_bytes_exact": true,
+  "source_component_accepted": true,
+  "actual_native_continuation_accepted": false
+}

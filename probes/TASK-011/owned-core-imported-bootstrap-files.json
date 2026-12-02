@@ -1,0 +1,17 @@
+{
+  "probes/TASK-011/owned-core-imported-bootstrap/report.json": "279ca86ba70f3f16d931bf82ac158b932d35cdd4780795eaf1ef29787215491b",
+  "probes/TASK-011/owned-core-imported-bootstrap/driver.stdout": "279ca86ba70f3f16d931bf82ac158b932d35cdd4780795eaf1ef29787215491b",
+  "probes/TASK-011/owned-core-imported-bootstrap/driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "probes/TASK-011/owned-core-imported-bootstrap/executed-hooks.json": "6fe2bbb7c2f73fdcfcce53064e69bfee501a9b7d2df6d84f46d128e8fcd7fb06",
+  "probes/TASK-011/owned-core-imported-bootstrap/commands.json": "e818e4f8fe47bbd85e418b8ad6b8a3717bfd3df1a974e8ef4150dbf8ea7b2503",
+  "probes/TASK-011/owned-core-imported-bootstrap/observer-bootstrap-exception.jsonl": "a66a41f7d0a4582185354caa927687a4b78d0389301d0143066acf8cebf6a806",
+  "probes/TASK-011/owned-core-imported-bootstrap/driver.json": "2b002e4c8b40b8f3844349a15c2decebb172af28458f757b53f17983422189a7",
+  "probes/TASK-011/owned-core-imported-bootstrap/provider-http.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "probes/TASK-011/owned-core-imported-bootstrap/release-busy-provider": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "probes/TASK-011/owned-core-imported-bootstrap/capsule-final/manifest.json": "9e3705febec189bca75421e0bdcf5f55ac1d10d35f718c4f8b3489f97aefda2a",
+  "probes/TASK-011/owned-core-imported-bootstrap/capsule-final/core/.gitignore": "d0cc630484b0ec0d776eea214f52b637cdc29a5ba757960da42188f46f11c3ad",
+  "probes/TASK-011/owned-core-imported-bootstrap/capsule-final/core/AGENTS.md": "be898ce5ad00d1e38a0748dbea160aad09ac15ce8b45bcd5bbd53b21ce514e93",
+  "probes/TASK-011/owned-core-imported-bootstrap/capsule-final/native/hooks.json": "6fe2bbb7c2f73fdcfcce53064e69bfee501a9b7d2df6d84f46d128e8fcd7fb06",
+  "probes/TASK-011/owned-core-imported-bootstrap/capsule-final/native/config.toml": "87ff0cf5274d978513df122bcd0452f375be6499c94651572a893280a257d190",
+  "probes/TASK-011/owned-core-imported-bootstrap/provider-final/manifest.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+}

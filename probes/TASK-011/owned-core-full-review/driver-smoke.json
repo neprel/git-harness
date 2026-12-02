@@ -1,0 +1,43 @@
+{
+  "result": "passed",
+  "cases": [
+    {
+      "case": "success",
+      "exit": 0,
+      "export_before_remove": true,
+      "container_removed": true
+    },
+    {
+      "case": "native_error",
+      "exit": 5,
+      "export_before_remove": true,
+      "container_removed": true
+    },
+    {
+      "case": "exec_timeout",
+      "exit": 1,
+      "export_before_remove": true,
+      "container_removed": true
+    },
+    {
+      "case": "copy_timeout",
+      "exit": 1,
+      "export_before_remove": true,
+      "container_removed": true
+    },
+    {
+      "case": "copy_error",
+      "exit": 1,
+      "export_before_remove": true,
+      "container_removed": true
+    },
+    {
+      "case": "remove_error",
+      "exit": 1,
+      "export_before_remove": true,
+      "container_removed": false
+    }
+  ],
+  "docker_invocations": 0,
+  "native_invocations": 0
+}

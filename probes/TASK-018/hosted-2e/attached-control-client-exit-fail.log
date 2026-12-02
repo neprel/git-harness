@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "<string>", line 30, in <module>
+  File "/workspace/works/tests/native/claude/controller.py", line 663, in exit
+    assert self.client.status == 0, "attached client did not exit normally"
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: attached client did not exit normally
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<string>", line 32, in <module>
+  File "/workspace/works/tests/native/claude/controller.py", line 252, in screen
+    self.tmux(
+  File "/workspace/works/tests/native/claude/controller.py", line 149, in tmux
+    result = subprocess.run(
+             ^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/local/lib/python3.12/subprocess.py", line 1885, in _execute_child
+    self.pid = _fork_exec(
+               ^^^^^^^^^^^
+TypeError: expected str, bytes or os.PathLike object, not NoneType

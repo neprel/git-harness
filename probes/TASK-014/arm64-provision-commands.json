@@ -1,0 +1,145 @@
+[
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-C",
+      "/Users/neprel/W/Dev/N/git-harness",
+      "archive",
+      "-o",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-provision-0uhkfu1i/works.tar",
+      "a65334f3c79f143e7b10ac907314422ae88b767c",
+      "works"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--cap-add",
+      "SYS_PTRACE",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sh",
+      "sha256:91efc2935becd03542da0ae3fce08cde1f31ffbebe845375228f62d9b266bddb",
+      "-c",
+      "exec sleep infinity"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "468c953fab2aadc5f7560a1c19c59e190b02260246421909c57573fad4a36804"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task014-provision-0uhkfu1i/works.tar",
+      "468c953fab2aadc5f7560a1c19c59e190b02260246421909c57573fad4a36804:/tmp/works.tar"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "468c953fab2aadc5f7560a1c19c59e190b02260246421909c57573fad4a36804",
+      "tar",
+      "-xf",
+      "/tmp/works.tar",
+      "-C",
+      "/workspace"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "468c953fab2aadc5f7560a1c19c59e190b02260246421909c57573fad4a36804",
+      "env",
+      "-i",
+      "HOME=/tmp/task014-provision",
+      "PATH=/usr/local/bin:/usr/bin:/bin",
+      "/usr/local/bin/python",
+      "-c",
+      "import json,sys,struct,platform\nfrom pathlib import Path\nsys.path.insert(0,'/workspace/works')\nfrom tests.support.provisioning import install_client,sha256,NODE_VERSION\npath=Path('/opt/native/manifest.json');manifest=json.loads(path.read_text());node=Path(manifest['node']['directory'])\nassert manifest['node']['version']==NODE_VERSION=='22.19.0'\nassert sha256(node/'bin/node')==manifest['node']['sha256']\nnode_header=(node/'bin/node').open('rb').read(64)\nassert node_header[:6]==b'\\x7fELF\\x02\\x01' and int.from_bytes(node_header[18:20],'little')==183\nrecord=install_client(node,Path('/opt/native/pi'),'pi',Path('/workspace/works/tests/native/locks'),architecture='aarch64')\nexe=Path(record['executable']);assert str(exe)=='/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/cli.js'\nassert sha256(exe)=='af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca'\nassert exe.read_bytes().startswith(b'#!/usr/bin/env node\\n')\naddon=exe.parents[1]/'node_modules/@mariozechner/clipboard-linux-arm64-gnu/clipboard.linux-arm64-gnu.node'\nassert addon.is_file() and sha256(addon)=='38ce36bb76a741d23d3bcedafd4f84965ed9b7e12aef30f80cfb2b07035df0cf'\nheader=addon.open('rb').read(64);assert header[:6]==b'\\x7fELF\\x02\\x01' and int.from_bytes(header[18:20],'little')==183\nrecord.update(platform=sys.platform,architecture=platform.machine(),entry_kind='node_javascript',node_elf_machine=183,optional_arm_addon={'path':str(addon),'sha256':sha256(addon),'elf_machine':183})\nassert platform.machine()=='aarch64'\nmanifest['clients']['pi']=record\npath.write_text(json.dumps(manifest,indent=2)+'\\n')\nprint(json.dumps(manifest,indent=2))\n"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "network",
+      "disconnect",
+      "bridge",
+      "468c953fab2aadc5f7560a1c19c59e190b02260246421909c57573fad4a36804"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "468c953fab2aadc5f7560a1c19c59e190b02260246421909c57573fad4a36804"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "commit",
+      "468c953fab2aadc5f7560a1c19c59e190b02260246421909c57573fad4a36804"
+    ],
+    "exit": 0,
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "468c953fab2aadc5f7560a1c19c59e190b02260246421909c57573fad4a36804"
+    ],
+    "exit": 0,
+    "stderr": ""
+  }
+]

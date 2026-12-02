@@ -1,0 +1,8 @@
+{
+  "native_executions": 0,
+  "case": "normal_project_config_plan",
+  "planned_path_relative_to_home": ".gemini/antigravity-cli/settings.json",
+  "path_inside_config_directory": false,
+  "error": "adapter configuration escapes the selected directory",
+  "home_created_settings": false
+}

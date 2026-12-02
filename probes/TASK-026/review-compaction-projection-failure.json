@@ -1,0 +1,31 @@
+{
+  "source": "b0680b8b8d06ea6d97f725794dd2a4691811ebc8",
+  "inputs": 577,
+  "native_executions": 0,
+  "raw_hashes": {
+    "candidate.jsonl": "7c6c3411d8fa5d0ee337d08c44ebec975f998d9cf1c166d03b6faea147ef805c",
+    "core-import-receipt.json": "f62718d80adbb8c1d1382d2afefe86ba7d39b1bc66220a491b135384456b01ca",
+    "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate-jetbox_summaries_proto.pb": "c521746881f2244a191c995b8234798bcc483cdebea72fa0c5c2218db6dc1cf6",
+    "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core-pending-result.json": "5dda34fed3af2aca3e4aa3367206846f287ae996e95db950a805022f4052d20e",
+    "candidate.db": "e1be256da6b9ea26b30f7ec2f5d88d34b803b1d626f237628f3b9dc713ff37b8",
+    "candidate-conversation_summaries.db": "4cf574ea7673e4134fff95fb3da8e54e10c185594e1bb01112df85fc20affe3d",
+    "capsule.json": "ef94fef30034d6e3d8e0b3a5f7efcc3f7e918431f0a176c53c7ae50b268294a4",
+    "terms.json": "b812e358a3f46a343ca84b68e0cd2b729050ad65d3b62486d8cbd89be5337f6a",
+    "driver.json": "71620c47e9bebc502fcdb7bb6903f0a2d296407b6c1ec200215c8ac75f461554",
+    "network.trace": "2bef9bb2e59628c46406556ed79c20a87314ba72a4c1462713bd80b76cbacf1b",
+    "core-import-index.json": "48c523c3500116a6fe745b0aa2bc5ef87fa1203f2675bb2425e486cad0887df0",
+    "core-import.json": "ce047cab911c96181488b762f68abdcde0a318f74a48be27bc9a48e1be748d73"
+  },
+  "trace_bytes": 156665,
+  "elapsed_seconds": 7.08678,
+  "container_absent": true,
+  "candidate_three_contents_exact": true,
+  "error_type": "KeyError",
+  "receiving_native_started": false,
+  "raw_commit": "2aa75691",
+  "private_projection_correction_accepted": true,
+  "private_core_projection_tests_passed": 2,
+  "private_tests_seconds": 0.18
+}

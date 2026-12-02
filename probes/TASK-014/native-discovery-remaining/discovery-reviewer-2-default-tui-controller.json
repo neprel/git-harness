@@ -1,0 +1,24 @@
+{
+  "case": "discovery-reviewer-2-default",
+  "expected_extension": false,
+  "cwd": "/tmp/task014/work/agents/reviewer/2",
+  "pid": 44,
+  "arguments": [
+    "--offline",
+    "--provider",
+    "fixture",
+    "--model",
+    "test"
+  ],
+  "forced_kill": false,
+  "actions": [
+    "type /quit",
+    "submit /quit"
+  ],
+  "native_birth": "21641667",
+  "startup_ready_observation_seconds": 5.014188822999131,
+  "exit": 0,
+  "stage": "quit",
+  "events": [],
+  "captured_bytes": 20669
+}

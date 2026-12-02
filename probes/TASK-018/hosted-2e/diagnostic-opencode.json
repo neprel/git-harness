@@ -1,0 +1,14 @@
+{
+  "tests": 2,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "targeted failed-node diagnostic only",
+  "client": "opencode",
+  "exit": 0,
+  "selected_nodes": [
+    "tests/native/test_opencode.py::test_root_family",
+    "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets"
+  ],
+  "failure_facts": []
+}

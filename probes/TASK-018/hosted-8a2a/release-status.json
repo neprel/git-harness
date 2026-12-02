@@ -1,0 +1,146 @@
+{
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "id": 142955275014,
+      "name": "identity",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/neprel/git-harness/actions/runs/46734701954/job/142955275014",
+      "failed_steps": []
+    },
+    {
+      "id": 142955275768,
+      "name": "native-foundation / Native foundation opencode",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/neprel/git-harness/actions/runs/46734701954/job/142955275768",
+      "failed_steps": []
+    },
+    {
+      "id": 142955275840,
+      "name": "native-foundation / Native foundation claude",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/neprel/git-harness/actions/runs/46734701954/job/142955275840",
+      "failed_steps": []
+    },
+    {
+      "id": 142955275860,
+      "name": "portable / workflow-lint",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/neprel/git-harness/actions/runs/46734701954/job/142955275860",
+      "failed_steps": []
+    },
+    {
+      "id": 142955275901,
+      "name": "native-foundation / Native foundation pi",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/neprel/git-harness/actions/runs/46734701954/job/142955275901",
+      "failed_steps": []
+    },
+    {
+      "id": 142955275983,
+      "name": "portable / macos-latest Python 3.12",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/neprel/git-harness/actions/runs/46734701954/job/142955275983",
+      "failed_steps": [
+        "Portable tests and branch coverage",
+        "Sanitized test report"
+      ]
+    },
+    {
+      "id": 142955276008,
+      "name": "native-foundation / Native foundation codex",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/neprel/git-harness/actions/runs/46734701954/job/142955276008",
+      "failed_steps": []
+    },
+    {
+      "id": 142955276067,
+      "name": "portable / macos-latest Python 3.11",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/neprel/git-harness/actions/runs/46734701954/job/142955276067",
+      "failed_steps": [
+        "Portable tests and branch coverage",
+        "Sanitized test report"
+      ]
+    },
+    {
+      "id": 142955276085,
+      "name": "portable / ubuntu-latest Python 3.11",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/neprel/git-harness/actions/runs/46734701954/job/142955276085",
+      "failed_steps": [
+        "Portable tests and branch coverage",
+        "Sanitized test report"
+      ]
+    },
+    {
+      "id": 142955276107,
+      "name": "portable / ubuntu-latest Python 3.12",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/neprel/git-harness/actions/runs/46734701954/job/142955276107",
+      "failed_steps": [
+        "Portable tests and branch coverage",
+        "Sanitized test report"
+      ]
+    },
+    {
+      "id": 142955276153,
+      "name": "portable / macos-latest Python 3.13",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/neprel/git-harness/actions/runs/46734701954/job/142955276153",
+      "failed_steps": [
+        "Portable tests and branch coverage",
+        "Sanitized test report"
+      ]
+    },
+    {
+      "id": 142955276421,
+      "name": "portable / ubuntu-latest Python 3.13",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/neprel/git-harness/actions/runs/46734701954/job/142955276421",
+      "failed_steps": [
+        "Portable tests and branch coverage",
+        "Sanitized test report"
+      ]
+    },
+    {
+      "id": 142955277969,
+      "name": "native-acceptance",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/neprel/git-harness/actions/runs/46734701954/job/142955277969",
+      "failed_steps": []
+    },
+    {
+      "id": 142961430659,
+      "name": "build",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/neprel/git-harness/actions/runs/46734701954/job/142961430659",
+      "failed_steps": []
+    },
+    {
+      "id": 142961432180,
+      "name": "publish",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/neprel/git-harness/actions/runs/46734701954/job/142961432180",
+      "failed_steps": []
+    }
+  ],
+  "status": "completed",
+  "head_sha": "8a2a651b661b01c64d83e8d211c9602c9cf00714",
+  "run_id": 46734701954
+}

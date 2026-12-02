@@ -1,0 +1,170 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--network",
+      "none",
+      "--add-host",
+      "api.anthropic.com:127.0.0.1",
+      "--add-host",
+      "platform.claude.com:127.0.0.1",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--cap-add",
+      "SYS_PTRACE",
+      "--cap-add",
+      "NET_BIND_SERVICE",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sleep",
+      "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+      "infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "45cb4ac3c7b436cc019f89bf39d6dbbd33f1d24e143e1a0ac7283905b297d91f"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "45cb4ac3c7b436cc019f89bf39d6dbbd33f1d24e143e1a0ac7283905b297d91f"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-observation-_g2f2e4i/fixture.tar",
+      "45cb4ac3c7b436cc019f89bf39d6dbbd33f1d24e143e1a0ac7283905b297d91f:/tmp/fixture.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "45cb4ac3c7b436cc019f89bf39d6dbbd33f1d24e143e1a0ac7283905b297d91f",
+      "tar",
+      "--no-same-owner",
+      "-xf",
+      "/tmp/fixture.tar",
+      "-C",
+      "/workspace"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-observation-_g2f2e4i/fixture-tls.tar",
+      "45cb4ac3c7b436cc019f89bf39d6dbbd33f1d24e143e1a0ac7283905b297d91f:/tmp/fixture-tls.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "45cb4ac3c7b436cc019f89bf39d6dbbd33f1d24e143e1a0ac7283905b297d91f",
+      "tar",
+      "--no-same-owner",
+      "-xf",
+      "/tmp/fixture-tls.tar",
+      "-C",
+      "/"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/works/dist/task027-correction/git_harness-1.0.0-py3-none-any.whl",
+      "45cb4ac3c7b436cc019f89bf39d6dbbd33f1d24e143e1a0ac7283905b297d91f:/tmp/git_harness-1.0.0-py3-none-any.whl"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "45cb4ac3c7b436cc019f89bf39d6dbbd33f1d24e143e1a0ac7283905b297d91f",
+      "uv",
+      "pip",
+      "install",
+      "--offline",
+      "--no-deps",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "/tmp/git_harness-1.0.0-py3-none-any.whl"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "45cb4ac3c7b436cc019f89bf39d6dbbd33f1d24e143e1a0ac7283905b297d91f",
+      "/workspace/works/.venv/bin/python",
+      "-c",
+      "from pathlib import Path;import os;Path('/task027-evidence').mkdir(mode=0o700);os.chmod('/workspace/probes/TASK-027/observation_strace.py',0o700)"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "45cb4ac3c7b436cc019f89bf39d6dbbd33f1d24e143e1a0ac7283905b297d91f",
+      "env",
+      "-i",
+      "HOME=/tmp",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "/workspace/works/.venv/bin/python",
+      "-I",
+      "-B",
+      "/workspace/probes/TASK-027/observation_capsule.py"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "45cb4ac3c7b436cc019f89bf39d6dbbd33f1d24e143e1a0ac7283905b297d91f:/task027-evidence/.",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation-native-result-r7"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "45cb4ac3c7b436cc019f89bf39d6dbbd33f1d24e143e1a0ac7283905b297d91f"
+    ],
+    "exit": 0
+  }
+]

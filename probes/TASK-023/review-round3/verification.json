@@ -1,0 +1,15 @@
+{
+  "reviewer": "reviewer/1",
+  "reviewer_thread": "01a220e2-cf30-7a21-bd3d-cc2b16bdf087",
+  "product_revision": "c9fedd342973fe65fc2dd915c53df9fe45643b79",
+  "evidence_revision": "44a7ba323d7776525ea87c46e27886756bfefb4b",
+  "macos_actual_branch_coverage": 85.79721362229103,
+  "full_passes": 1405,
+  "native_client_invocations": 0,
+  "source_sha256": {
+    "works/src/git_harness/activation.py": "b6332580ba05a4bfcad365643af027230ec6c84e9b81eefd5f99c186d18e94bd",
+    "works/src/git_harness/session.py": "8b721a403978a8a0ccf5dcf7e4c2f687d1fd1a12cb442c4af6a86fa372ba7182",
+    "works/src/git_harness/launch.py": "9b87ed0fd6e0746565fdfa181871f8238b162e0c7c2dc07e90ba762e64d946c5",
+    "works/uv.lock": "9749c2c0d39ecdddbc54ada7062034baa939a1821611ecf8f2104030293048c7"
+  }
+}

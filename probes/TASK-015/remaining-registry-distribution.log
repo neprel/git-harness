@@ -1,0 +1,6 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/task015-remaining-registry-distribution/works
+      Built git-harness @ file:///private/tmp/task015-remaining-registry-distribution/works
+Installed 15 packages in 32ms
+{"artifacts": ["git_harness-1.0.0-py3-none-any.whl", "git_harness-1.0.0.tar.gz"], "checks": 29, "result": "passed"}

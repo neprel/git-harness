@@ -1,0 +1,13 @@
+{
+  "revision": "d750b8311e55bd64a03063996b7ce8a887f3ea46",
+  "mac_tests": 1473,
+  "linux_tests": 1473,
+  "mac_actual_branch_coverage": 85.36759457530336,
+  "linux_actual_branch_coverage": 85.58172733761599,
+  "distribution_checks": 29,
+  "matched_wheel_sdist_native_source_files": 55,
+  "native_first": "failed fixture child-history codec assertion; retained forced TUI cleanup",
+  "native_second": "passed",
+  "native_provider_requests": 2,
+  "native_container_removed": true
+}

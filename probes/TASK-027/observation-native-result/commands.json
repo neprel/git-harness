@@ -1,0 +1,154 @@
+[
+  {
+    "argv": [
+      "docker",
+      "create",
+      "--platform",
+      "linux/arm64",
+      "--network",
+      "none",
+      "--add-host",
+      "api.anthropic.com:127.0.0.1",
+      "--init",
+      "--cpus",
+      "2",
+      "--memory",
+      "2g",
+      "--pids-limit",
+      "256",
+      "--cap-drop",
+      "ALL",
+      "--cap-add",
+      "SYS_PTRACE",
+      "--cap-add",
+      "NET_BIND_SERVICE",
+      "--security-opt",
+      "no-new-privileges",
+      "--workdir",
+      "/workspace/works",
+      "--entrypoint",
+      "/bin/sleep",
+      "sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a",
+      "infinity"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "start",
+      "f6619b5fc3e3dec744529b4aa8e69ca7f6f39b5e8c1b7a6cc20c234f3a2af212"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "inspect",
+      "f6619b5fc3e3dec744529b4aa8e69ca7f6f39b5e8c1b7a6cc20c234f3a2af212"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-observation-gbjnt0y1/fixture.tar",
+      "f6619b5fc3e3dec744529b4aa8e69ca7f6f39b5e8c1b7a6cc20c234f3a2af212:/tmp/fixture.tar"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "f6619b5fc3e3dec744529b4aa8e69ca7f6f39b5e8c1b7a6cc20c234f3a2af212",
+      "tar",
+      "--no-same-owner",
+      "-xf",
+      "/tmp/fixture.tar",
+      "-C",
+      "/workspace"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task027-observation-gbjnt0y1/tls",
+      "f6619b5fc3e3dec744529b4aa8e69ca7f6f39b5e8c1b7a6cc20c234f3a2af212:/fixture-tls"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "/Users/neprel/W/Dev/N/git-harness/works/dist/task027-correction/git_harness-1.0.0-py3-none-any.whl",
+      "f6619b5fc3e3dec744529b4aa8e69ca7f6f39b5e8c1b7a6cc20c234f3a2af212:/tmp/git_harness-1.0.0-py3-none-any.whl"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "f6619b5fc3e3dec744529b4aa8e69ca7f6f39b5e8c1b7a6cc20c234f3a2af212",
+      "uv",
+      "pip",
+      "install",
+      "--offline",
+      "--no-deps",
+      "--python",
+      "/workspace/works/.venv/bin/python",
+      "/tmp/git_harness-1.0.0-py3-none-any.whl"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "f6619b5fc3e3dec744529b4aa8e69ca7f6f39b5e8c1b7a6cc20c234f3a2af212",
+      "/workspace/works/.venv/bin/python",
+      "-c",
+      "from pathlib import Path;import os;Path('/task027-evidence').mkdir(mode=0o700);os.chmod('/workspace/probes/TASK-027/observation_strace.py',0o700)"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "exec",
+      "f6619b5fc3e3dec744529b4aa8e69ca7f6f39b5e8c1b7a6cc20c234f3a2af212",
+      "env",
+      "-i",
+      "HOME=/tmp",
+      "PATH=/workspace/works/.venv/bin:/usr/local/bin:/usr/bin:/bin",
+      "/workspace/works/.venv/bin/python",
+      "-I",
+      "-B",
+      "/workspace/probes/TASK-027/observation_capsule.py"
+    ],
+    "exit": 1
+  },
+  {
+    "argv": [
+      "docker",
+      "cp",
+      "f6619b5fc3e3dec744529b4aa8e69ca7f6f39b5e8c1b7a6cc20c234f3a2af212:/task027-evidence/.",
+      "/Users/neprel/W/Dev/N/git-harness/probes/TASK-027/observation-native-result"
+    ],
+    "exit": 0
+  },
+  {
+    "argv": [
+      "docker",
+      "rm",
+      "--force",
+      "f6619b5fc3e3dec744529b4aa8e69ca7f6f39b5e8c1b7a6cc20c234f3a2af212"
+    ],
+    "exit": 0
+  }
+]

@@ -1,0 +1,82 @@
+{
+  "acceptance": false,
+  "actions": [
+    "theme"
+  ],
+  "frames": [
+    {
+      "sha256": "230e71cf46470f5324e1fa293c66192e1f53171058af80ab97a3426be76e8a44",
+      "lines": []
+    },
+    {
+      "sha256": "e0afc9f71edae038fbb153f6bf42ea2e4fef5617bddca337850ef74e74055a7b",
+      "lines": [
+        "Choose your color scheme:        \u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e",
+        "    colorblind-friendly light    \u2502   3     import \"fmt\"                                        \u2502",
+        "    colorblind-friendly dark     \u2502   5  +  func greet(name string) {                           \u2502",
+        "                                 \u2502   \u2717 error: compilation failed                               \u2502",
+        "                                 \u2502   \u00b7 dim: press Enter to continue                            \u2502",
+        "  \u2191/\u2193 Navigate \u00b7 enter Confirm",
+        "                                                                                                         TASK026 Fixture"
+      ]
+    }
+  ],
+  "terminal_protocol_replies": [
+    "1b5b3f323032362470",
+    "1b5b3f323032372470",
+    "1b5b3f75"
+  ],
+  "owner": {
+    "pid": 54,
+    "birth": 1796023417.28
+  },
+  "error_type": "RuntimeError",
+  "error": "controlled inspection failed; see redacted diagnostics",
+  "last_frame": [
+    "Choose your color scheme:        \u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e",
+    "    colorblind-friendly light    \u2502   3     import \"fmt\"                                        \u2502",
+    "    colorblind-friendly dark     \u2502   5  +  func greet(name string) {                           \u2502",
+    "                                 \u2502   \u2717 error: compilation failed                               \u2502",
+    "                                 \u2502   \u00b7 dim: press Enter to continue                            \u2502",
+    "  \u2191/\u2193 Navigate \u00b7 enter Confirm",
+    "                                                                                                         TASK026 Fixture"
+  ],
+  "forced": true,
+  "exit": -9,
+  "provider": {
+    "discovery": 0,
+    "main": 0,
+    "requests": [],
+    "rejected": [
+      {
+        "method": "POST",
+        "path": "/v1beta/models/gemini-3.1-flash-lite-preview:streamGenerateContent",
+        "reason": "unknown path or query"
+      },
+      {
+        "method": "POST",
+        "path": "/v1beta/models/http:/127.0.0.1:40675/models/task026-fixture:streamGenerateContent",
+        "reason": "unknown path or query"
+      }
+    ]
+  },
+  "log_diagnostics": [
+    "I1130 07:23:38.223439     290 model_config_manager.go:375] Propagating selected model override to backend: label=\"TASK026 Fixture\"",
+    "W1130 07:23:38.237719     296 cache.go:201] Failed to refresh cache in background: admin controls not applicable",
+    "I1130 07:23:38.241889     298 model_config_manager.go:375] Propagating selected model override to backend: label=\"TASK026 Fixture\"",
+    "I1130 07:23:38.257409     256 manager.go:1712] Slash commands unchanged, skipping update",
+    "W1130 07:23:38.283765     394 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\": Get \"https://w",
+    "W1130 07:23:38.283861     394 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.jso",
+    "I1130 07:23:38.290606     386 manager.go:1712] Slash commands unchanged, skipping update",
+    "I1130 07:23:38.291336     326 manager.go:1712] Slash commands unchanged, skipping update",
+    "W1130 07:23:38.294720     332 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins/marketplace.json\": Get \"https://w",
+    "W1130 07:23:38.294896     332 catalog.go:169] Marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.json\" is unavailable, omitting it: failed to fetch marketplace \"https://www.gstatic.com/antigravity/plugins-partners/marketplace.jso",
+    "I1130 07:23:38.312319     281 server.go:2384] Backend project ID updated dynamically to: default-cli-project",
+    "I1130 07:23:38.313910     281 server.go:1287] Starting conversation update stream for [opaque]",
+    "I1130 07:23:38.327018     281 latency_breakdown.go:168] [opaque] latency breakdown: map[[opaque]:0 blocking:false cascade_id:[opaque] cascade_send_latency_ms:11 [opaque]:0 [opaque]:0 media_count:0 [opaque]:0 message_origin:[opaque] [opaque]:0 save_media_la",
+    "I1130 07:23:38.335184     500 manager.go:1712] Slash commands unchanged, skipping update",
+    "E1130 07:23:38.384215     506 errorreport.go:282] agent executor error: generating and executing: Error 400, Message: {\"error\": \"unexpected fixture request\"}, Status: 400 Bad Request, Details: []",
+    "E1130 07:23:38.384919     506 errorreport.go:282] generating and executing: Error 400, Message: {\"error\": \"unexpected fixture request\"}, Status: 400 Bad Request, Details: []"
+  ],
+  "verified_ids": []
+}

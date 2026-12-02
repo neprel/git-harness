@@ -1,0 +1,12 @@
+{
+  "native_invocations": 0,
+  "actual_private_pty": true,
+  "duplicate_readv_calls": 1,
+  "duplicate_readv_bytes": 1,
+  "master_write_calls": 1,
+  "master_write_bytes": 1,
+  "fd0_only_would_miss": true,
+  "split_and_negative_controls": true,
+  "raw_buffers_exported": false,
+  "container_absence_verified": true
+}

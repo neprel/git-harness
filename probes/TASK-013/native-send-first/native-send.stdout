@@ -1,0 +1,13 @@
+{
+  "forced_tui": true,
+  "forced_server": false,
+  "backend_url": "http://127.0.0.1:45347",
+  "tui_pid": 72,
+  "backend_pid": 64,
+  "session_id": "ses_dde5bcd49ffe57By6AZqmxc0xB",
+  "idle_cli_admission_exit": 0,
+  "result": "failed",
+  "error": "TimeoutExpired(['/tmp/task013-installed/bin/python', '-I', '-m', 'git_harness', 'timer', '--target', '/tmp/task013/work/state/record', '--every', '1h', '--background'], 10)",
+  "traceback": "Traceback (most recent call last):\n  File \"/tmp/send-controller.py\", line 142, in <module>\n    exercise(url,sid,target,env);exercised=True\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/send-controller.py\", line 58, in exercise\n    timer=cli(['timer','--target',str(target.path),'--every','1h','--background'],caller)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/send-controller.py\", line 11, in cli\n    return subprocess.run([sys.executable,'-I','-m','git_harness',*args],env=environment,input='',capture_output=True,text=True,timeout=10)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/subprocess.py\", line 550, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/subprocess.py\", line 1209, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.12/subprocess.py\", line 2116, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/usr/local/lib/python3.12/subprocess.py\", line 1253, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['/tmp/task013-installed/bin/python', '-I', '-m', 'git_harness', 'timer', '--target', '/tmp/task013/work/state/record', '--every', '1h', '--background']' timed out after 10 seconds\n",
+  "server_exit": 0
+}

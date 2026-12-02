@@ -1,0 +1,74 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 982B done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/task015-native-base:456eb1babf257722
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/7] FROM docker.io/library/task015-native-base:456eb1babf257722@sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a
+#4 resolve docker.io/library/task015-native-base:456eb1babf257722@sha256:456eb1babf2577227e4779597935fa1102e8498b77fede347c287be09ec26e6a done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 3.89MB 0.0s done
+#5 DONE 0.1s
+
+#6 [2/7] WORKDIR /workspace/works
+#6 CACHED
+
+#7 [3/7] COPY works /workspace/works
+#7 DONE 0.1s
+
+#8 [4/7] COPY git_harness-1.0.0-py3-none-any.whl /tmp/git_harness-1.0.0-py3-none-any.whl
+#8 DONE 0.0s
+
+#9 [5/7] RUN uv pip install --no-deps --reinstall --python .venv/bin/python /tmp/git_harness-1.0.0-py3-none-any.whl
+#9 0.307 Resolved 1 package in 1ms
+#9 0.313 Prepared 1 package in 6ms
+#9 0.313 Uninstalled 1 package in 0.72ms
+#9 0.316 Installed 1 package in 2ms
+#9 0.316  - git-harness==0.1.0 (from file:///workspace/works)
+#9 0.316  + git-harness==1.0.0 (from file:///tmp/git_harness-1.0.0-py3-none-any.whl)
+#9 DONE 0.3s
+
+#10 [6/7] RUN uv run --locked --offline --no-sync python -c "from pathlib import Path; import git_harness; root=Path(git_harness.__file__).parent; files=[p for p in root.rglob('*') if p.suffix in {'.py','.ts','.js'}]; assert len(files)==111; assert all(p.read_bytes()==(Path('src/git_harness')/p.relative_to(root)).read_bytes() for p in files); print('111 current installed runtime files exact')"
+#10 0.143 111 current installed runtime files exact
+#10 DONE 0.2s
+
+#11 [7/7] RUN uv run --locked --no-sync python scripts/provision_native.py --destination /opt/task018/native --client all
+#11 0.221 Traceback (most recent call last):
+#11 0.221   File "/workspace/works/scripts/provision_native.py", line 118, in <module>
+#11 0.221     main()
+#11 0.221   File "/workspace/works/scripts/provision_native.py", line 51, in main
+#11 0.221     destination.mkdir(mode=0o700)  # Refuse existing directories; preserve configuration.
+#11 0.221     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#11 0.221   File "/usr/local/lib/python3.12/pathlib.py", line 1311, in mkdir
+#11 0.222     os.mkdir(self, mode)
+#11 0.222 FileNotFoundError: [Errno 2] No such file or directory: '/opt/task018/native'
+#11 ERROR: process "/bin/sh -c uv run --locked --no-sync python scripts/provision_native.py --destination /opt/task018/native --client all" did not complete successfully: exit code: 1
+------
+ > [7/7] RUN uv run --locked --no-sync python scripts/provision_native.py --destination /opt/task018/native --client all:
+0.221 Traceback (most recent call last):
+0.221   File "/workspace/works/scripts/provision_native.py", line 118, in <module>
+0.221     main()
+0.221   File "/workspace/works/scripts/provision_native.py", line 51, in main
+0.221     destination.mkdir(mode=0o700)  # Refuse existing directories; preserve configuration.
+0.221     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+0.221   File "/usr/local/lib/python3.12/pathlib.py", line 1311, in mkdir
+0.222     os.mkdir(self, mode)
+0.222 FileNotFoundError: [Errno 2] No such file or directory: '/opt/task018/native'
+------
+Dockerfile:9
+--------------------
+   7 |     RUN uv run --locked --offline --no-sync python -c "from pathlib import Path; import git_harness; root=Path(git_harness.__file__).parent; files=[p for p in root.rglob('*') if p.suffix in {'.py','.ts','.js'}]; assert len(files)==111; assert all(p.read_bytes()==(Path('src/git_harness')/p.relative_to(root)).read_bytes() for p in files); print('111 current installed runtime files exact')"
+   8 |     # Data-only downloads/locks/ELF/module verification; no Native client execution.
+   9 | >>> RUN uv run --locked --no-sync python scripts/provision_native.py --destination /opt/task018/native --client all
+  10 |     
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c uv run --locked --no-sync python scripts/provision_native.py --destination /opt/task018/native --client all" did not complete successfully: exit code: 1

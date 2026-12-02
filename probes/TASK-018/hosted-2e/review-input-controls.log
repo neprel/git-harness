@@ -1,0 +1,23 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/task018-review-input-79061ee6/works
+      Built git-harness @ file:///private/tmp/task018-review-input-79061ee6/works
+Installed 15 packages in 43ms
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/task018-review-input-79061ee6/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 233 items
+
+tests/unit/test_antigravity_acceptance_protocol.py ..................... [  9%]
+...............                                                          [ 15%]
+tests/unit/test_claude_channel_native_proof.py ......................... [ 26%]
+.                                                                        [ 26%]
+tests/unit/test_antigravity_checkpoint.py .............................  [ 39%]
+tests/unit/test_ci_release.py .............................              [ 51%]
+tests/unit/test_native_isolation.py ..............................       [ 64%]
+tests/unit/test_claude_channel_native_suite.py ......................... [ 75%]
+..........................................................               [100%]
+
+============================= 233 passed in 12.23s =============================

@@ -1,0 +1,34 @@
+{
+  "pid": 55,
+  "arguments": [
+    "--strict-mcp-config",
+    "--session-id",
+    "d62a6de6-5afa-4975-9dd0-5f51de556bde",
+    "--model",
+    "claude-haiku-4-5-20251001",
+    "--no-chrome",
+    "--permission-mode",
+    "manual",
+    "TASK012_FIRST_SYNTHETIC_PROMPT"
+  ],
+  "actions": [
+    "normal-default-theme",
+    "select-own-local-api-key-Yes",
+    "confirm-own-local-api-key",
+    "acknowledge-native-security-notes",
+    "select-trust-generated-private-workspace",
+    "confirm-trust-generated-private-workspace",
+    "type-native-exit-command",
+    "submit-native-exit-command"
+  ],
+  "forced_kill": false,
+  "exit": 0,
+  "normal_quit_submitted": true,
+  "completed_fixed_turn": true,
+  "onboarding_seen": [
+    "key",
+    "security",
+    "theme",
+    "trust-default-no"
+  ]
+}

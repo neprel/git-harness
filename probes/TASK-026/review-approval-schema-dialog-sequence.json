@@ -1,0 +1,144 @@
+{
+  "reviewer_native_executions": 0,
+  "cases": {
+    "approval-placeholder-native-result": {
+      "source": "5d3fa0f09f6b69c43b750997d05720c49e17b848",
+      "inputs": 596,
+      "raw_hashes": {
+        "hook-SessionStart-152.json": "f29b966f442f3a19fc8a39cfeb6936ecd9550e5b480015ad5b5d8c904f1da21f",
+        "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "capsule.json": "d5379afde7ced86f9fb7eff44e5c2301a17bfce2bbb82a2b14d1dd495704ccbe",
+        "hook-Stop-162.json": "f4df604d89bc8c7491db055a3ddb587a5a782f8cf059b942fdfd825fd13a2cbd",
+        "terms.json": "a582540eea72bad935ee0f81372352c24fd664b2a69fafe8f03be28165f32a0c",
+        "driver.json": "195eea8bb324adbf982ac77d72dd4f7ce7544b26b5e62ba76a70f9337069992e",
+        "network.trace": "fa9aec65a23b73e18b2790bb05472a4d7258f0472da7f1c45425a7f93c997e7f"
+      },
+      "trace_bytes": 179601,
+      "elapsed_seconds": 5.994156,
+      "container_absent": true,
+      "main_responses": 0,
+      "whole_case_accepted": false
+    },
+    "approval-declaration-native-result": {
+      "source": "db22fb43460a1ae7ffda84c89bde69e5bfd5aa38",
+      "inputs": 596,
+      "raw_hashes": {
+        "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hook-SessionStart-132.json": "b16714fa7553ee6bfe3739f168c81ad72ac9e7b5f81772e24eaa1ed128ee23f7",
+        "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hook-Stop-141.json": "9d41102c8e603a45c5a26cf829b583f74f3d7859e33fbf8a8d4d5e297b116d43",
+        "capsule.json": "aa1f3e15d4528158f1d5ef9710ea139d4698d822e3ece2621fe28ababcc7b244",
+        "terms.json": "4801bb632350752b8d0753faac07ef8ead83ad2ec4a8c8a320eb101896428d74",
+        "driver.json": "1732010965f3498cdc7bc22b0332b360f05e3594596a64de97afdb0c53be92cc",
+        "network.trace": "315b44d56f68dda6176b866865ad38cbfb308e7594e12094be97aa4533a4ec0d"
+      },
+      "trace_bytes": 147108,
+      "elapsed_seconds": 4.872047,
+      "container_absent": true,
+      "main_responses": 0,
+      "whole_case_accepted": false
+    },
+    "approval-public-schema-native-result": {
+      "source": "2fa0bfa52369c4e2b4346089c122b95865f61caa",
+      "inputs": 596,
+      "raw_hashes": {
+        "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hook-SessionStart-132.json": "3c3ad7610f29948b069e73f1b57b4d3d9733685d2353eed69affcea0213b100f",
+        "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "capsule.json": "74dabb1cf5d77e926e780668785886bceaf0c8bb73cf5448303619ab692fb39d",
+        "terms.json": "50a7b7cd1fab11aaee4ec28e4fd49d500ea9581410c1cf9d1adae774c9e04be5",
+        "driver.json": "d88db803546cac0c96b3e219686ab0b7b9dec6a5a6546893f02b88378d23ecbc",
+        "network.trace": "887f7db186ffd64dd4420fd94ee6114ae4218ba5dd7cf085b8447a2bc188cd5a"
+      },
+      "trace_bytes": 141491,
+      "elapsed_seconds": 4.992871,
+      "container_absent": true,
+      "main_responses": 0,
+      "whole_case_accepted": false
+    },
+    "approval-declared-tool-native-result": {
+      "source": "6d28a3792949751420973ba01e7929e1d1d22594",
+      "inputs": 597,
+      "raw_hashes": {
+        "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "capsule.json": "547195556eb4c5c9fa06f80a92b788626baa4897f160fe5c59bd8b04a8d80265",
+        "terms.json": "6d63bc2ec2d38740d0df3759fc78db768f8357fc1ee417e7312570ae28c0e307",
+        "driver.json": "e79f88d7d644b18bc95dac37d2e446416bb8ed70948b8f2bfbcb27a331f19792",
+        "hook-SessionStart-136.json": "1ddde73f5aab1dbc2cabeccf516fa9ce7facc4ecbdb802af2420c391aa38c3a9",
+        "network.trace": "7d9a55489c63691b4446810728a34a7bc94381a79a9d0ef6b5733c15cd6dc2c0"
+      },
+      "trace_bytes": 2130301,
+      "elapsed_seconds": 48.298493,
+      "container_absent": true,
+      "main_responses": 1,
+      "whole_case_accepted": false
+    },
+    "approval-command-dialog-native-result": {
+      "source": "2b2832cf55377f1f6a9640e3334ec176c6d536e2",
+      "inputs": 597,
+      "raw_hashes": {
+        "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "capsule.json": "a2157d3b4c1b98d2e37ad5b7849939bd54e016610dd1a566ea3c7047b905768c",
+        "terms.json": "92ddfec519f65284db4fdd43421e40f897b25bf05c0528f563506a1ad31cd54f",
+        "driver.json": "6be559d6fab3f6f7576b83f5ceaeb642ab7afa3d5ad4e8e083b675e2608a4176",
+        "hook-SessionStart-136.json": "11f605f764fd537cd2aa8e094b4ec4af53b2c30dcee0eef8ef4754e9905c6970",
+        "network.trace": "ec6b8940d5f9d7f913ec20fddccac3d115e82e4ec1e3fdf07667a8defd7c0bf5"
+      },
+      "trace_bytes": 154121,
+      "elapsed_seconds": 4.906679,
+      "container_absent": true,
+      "main_responses": 1,
+      "whole_case_accepted": false
+    },
+    "approval-registered-dialog-native-result": {
+      "source": "b651856ae1c221672ad1716e15ef64a2289b8fa5",
+      "inputs": 597,
+      "raw_hashes": {
+        "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "capsule.json": "2f74a3aa086a0d80b44520fb41f89584afc360597b0c13fcddbd2b76e1dd0883",
+        "terms.json": "f68c41e6d6802bab413434a11eecdcd1b68a9b8c1e36c00aaec9fdce4b2c6263",
+        "driver.json": "76346f8b8bb14c59fc1b26895336f7c2cfe9e29520f1b6c048028f2bac2afe59",
+        "hook-SessionStart-136.json": "04cf18e0cd88847e1216a57dcb2722cffe9c9f1c519dad2e69a257bcd6199869",
+        "network.trace": "58352a155c71fa2332eaa64c9fdbb0098ede13d799cc13e915db6f571f9004a9"
+      },
+      "trace_bytes": 2083863,
+      "elapsed_seconds": 48.307514,
+      "container_absent": true,
+      "main_responses": 1,
+      "whole_case_accepted": false
+    },
+    "approval-existing-native-result": {
+      "source": "e0992b79a721e4258059efd6de0c3f4b032ca342",
+      "inputs": 597,
+      "raw_hashes": {
+        "driver.stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "driver.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "hook-SessionStart-135.json": "cbc11a0447ea78dec917a7b2026914eb38bef76e8f421fe0b704e6d17c256d79",
+        "capsule.json": "c3cd91d679d63a83391d0e666c97073e0fa29ad9702a5ccbfb1231b7128bc800",
+        "terms.json": "6d019e83cdc69be495f66f3c7319ab78a42ecf784560904b676df98e6e258f63",
+        "driver.json": "dd421a0ac26cd814e2a3cb80774a42dd625a9e0b369b2a7173484673c258fa79",
+        "network.trace": "e0a8bad1ff56b394a1bd609b31c1312ab232607166400733b87de32689a338d8",
+        "hook-Stop-145.json": "3856daa27c2106a362fb529b41ef5f30754380bf21e0bc1851b05f342854aae5"
+      },
+      "trace_bytes": 1965734,
+      "elapsed_seconds": 48.153333,
+      "container_absent": true,
+      "main_responses": 2,
+      "native_admission_observed": true,
+      "whole_case_accepted": false
+    }
+  },
+  "approval_state_public_defer_and_zero_terminal_operations_accepted": true,
+  "normal_rejection_completion_accepted": false,
+  "raw_timeline_report_corrected_at": "0e305b82",
+  "private_controls_passed": 12,
+  "private_seconds": 1.23,
+  "approval_modal_public_admission_safety_accepted": true,
+  "queue_inference_or_durability_accepted": false,
+  "post_cancel_fixed_model_reply_is_not_requirement": true,
+  "source_product_exact_08abfee7": true
+}

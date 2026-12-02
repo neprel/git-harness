@@ -1,0 +1,17 @@
+{
+  "result": "passed",
+  "native_invocations": 0,
+  "Docker_invocations": 0,
+  "exact_observed_title_DTO_prefix": true,
+  "negative_shape_checks": 19,
+  "old_context_BUSY_does_not_select_current_IDLE_hold": true,
+  "exact_callback_main": 6,
+  "exact_callback_title": 6,
+  "proposed_HTTP_ceiling": 12,
+  "busy_global_sequence": 3,
+  "busy_semantic_marker": "TASK011_CORE_BUSY",
+  "valid_title_JSON": true,
+  "duplicate_rejected_with_raw_JSON": true,
+  "B_failed_index_isolated_A_C_share": true,
+  "capsule_sha256": "e3d89bc2d3853d56c613bcfa19b1cb4b32ff5bd22d1520cdd039749fb5e3f6ee"
+}

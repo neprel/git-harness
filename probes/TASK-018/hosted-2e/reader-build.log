@@ -1,0 +1,37 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 104B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/git-harness-task018-owned-decline:current
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/library/git-harness-task018-owned-decline:current@sha256:9a42c6d4c2a52a18a1827173bdade2efca05cf8875f309bf037de12fa9747afc
+#4 resolve docker.io/library/git-harness-task018-owned-decline:current@sha256:9a42c6d4c2a52a18a1827173bdade2efca05cf8875f309bf037de12fa9747afc 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 10.44kB done
+#5 DONE 0.0s
+
+#4 [1/2] FROM docker.io/library/git-harness-task018-owned-decline:current@sha256:9a42c6d4c2a52a18a1827173bdade2efca05cf8875f309bf037de12fa9747afc
+#4 CACHED
+
+#6 [2/2] COPY . /opt/reader/
+#6 DONE 0.0s
+
+#7 exporting to image
+#7 exporting layers 0.1s done
+#7 exporting manifest sha256:3c13ed906815d7e634a94966421c6b51589bd0aa2634744eacf8b7c072817d37
+#7 exporting manifest sha256:3c13ed906815d7e634a94966421c6b51589bd0aa2634744eacf8b7c072817d37 done
+#7 exporting config sha256:8d4381ae0782ab3201cef2f6cb3d9f31b8bb780c1732f6d29fdc12e5602ffd1a 0.0s done
+#7 exporting attestation manifest sha256:4190eeb208fb9951c59af47e1fe0a65cc32cd1e7401d7e826d2fee8adbee2a90 0.0s done
+#7 exporting manifest list sha256:e2d1fd05c7c88daccf7dc5676c37dea3b9f1067fc149f3e05106ebbffa77680e 0.0s done
+#7 naming to docker.io/library/git-harness-task018-reader:current done
+#7 unpacking to docker.io/library/git-harness-task018-reader:current 0.0s done
+#7 DONE 0.2s

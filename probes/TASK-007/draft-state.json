@@ -1,0 +1,18 @@
+{
+  "state": "unverified draft; pause for TASK-010 correction",
+  "baseline": "6359bb5d798de21a3d1ebf7346b219211943bc4c",
+  "files": {
+    "works/src/git_harness/commands/timer.py": "344c7eaa606768c607adf79d1653992c65de47bddeda6d4121473a277ec62738",
+    "works/src/git_harness/processes.py": "d8a1f89e696b65b93dda47bf5c17011a1f77281d7760dbb794d99af34b724c2e",
+    "works/src/git_harness/timers.py": "b6025cbdf95807e4cbf10e6f5b92acaa30d8deda8399b8538d27741bd52e660d",
+    "works/src/git_harness/validation.py": "8f1a378686927937224af81b510d7729b3e687f1b3277a52839f84380168b2b7"
+  },
+  "patch_sha256": "242df76e49990eb5edac91aa069034593f59f7bb2e91467742b92ef1df8d419e",
+  "known_limits": [
+    "No timer tests run; no acceptance",
+    "Timer command import order/long line lint pending",
+    "Verify cron/DST/local zone and runtime coalescing",
+    "Neutral TASK-006 lifecycle changes must be independently tested",
+    "TASK-006 own-log policy untouched"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "evidence_revision": "1c271c4",
+  "manifest_files": 18,
+  "raw_hashes": 109,
+  "frame_hashes": 12,
+  "metadata_rows": 49,
+  "screens": 48,
+  "public_probes": 8,
+  "canonical_events": 2,
+  "normal_core_exits": {
+    "fresh": 0,
+    "resume": 0
+  },
+  "fresh_timer_original_finalizer": true,
+  "changed_SID_refusal_exit": 5,
+  "HTTP_calls": 2,
+  "cleanup_seconds": 0.020409241958986968,
+  "forced_cleanup": false,
+  "finite_Core_objective": "accepted",
+  "whole_task_import": "open",
+  "reviewer_native_invocations": 0
+}

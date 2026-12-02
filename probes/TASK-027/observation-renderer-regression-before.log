@@ -1,0 +1,37 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______ test_output_renderer_query_replies_cannot_echo_into_current_frame _______
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2505/test_output_renderer_query_rep0')
+
+    def test_output_renderer_query_replies_cannot_echo_into_current_frame(tmp_path):
+        tmux = shutil.which("tmux")
+        assert tmux
+        home = tmp_path / "home"
+        home.mkdir()
+        environment = {
+            "HOME": str(home), "PATH": str(Path(tmux).parent) + os.pathsep + os.defpath,
+            "TERM": "xterm-256color",
+        }
+        renderer = controller.Renderer(environment)
+        try:
+            renderer.feed(b"\x1b[2J\x1b[HBEFORE QUERY\r\n\x1b[>0q\x1b[c")
+            time.sleep(0.1)
+            first = renderer.capture()
+            assert "BEFORE QUERY" in first
+>           assert "tmux" not in first and "^[" not in first
+E           AssertionError: assert ('tmux' not in 'BEFORE QUER...\n\n\n\n\n\n'
+E             
+E             'tmux' is contained here:
+E               BEFORE QUERY
+E               ^[P>|tmux 3.8^[\^[[?1;2;4c
+E             ?      ++++
+E               
+E               ...
+E             
+E             ...Full output truncated, use '-vv' to show)
+
+../probes/TASK-027/test_observation_preflight.py:446: AssertionError
+=========================== short test summary info ============================
+FAILED ../probes/TASK-027/test_observation_preflight.py::test_output_renderer_query_replies_cannot_echo_into_current_frame
+1 failed, 37 deselected in 0.30s

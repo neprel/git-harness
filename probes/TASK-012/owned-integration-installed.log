@@ -1,0 +1,8 @@
+{
+  "wheel_sha256": "2b50a48eb23401179ca54e1eb8a126cf93e238d35c5f47169a1d785e481c961d",
+  "native_client_invocations": 0,
+  "installed_origin": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task012-owned-installed-ejubzh59/venv/lib/python3.13/site-packages/git_harness/__init__.py",
+  "checks": 8,
+  "public_support_unchanged": true,
+  "temporary_install_removed": true
+}

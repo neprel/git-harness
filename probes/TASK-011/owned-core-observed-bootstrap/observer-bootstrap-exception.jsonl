@@ -1,0 +1,1 @@
+{"pid": 38, "ppid": 7, "monotonic_ns": 324418292470264, "exception_type": "ValueError", "message": "TASK011_OBSERVER_BOOTSTRAP_ONLY", "stages": [{"file": "/tmp/task011-installed/lib/python3.12/site-packages/git_harness/harnesses/codex/launch.py", "function": "main", "line": 3}]}

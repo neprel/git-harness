@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/workspace/probes/TASK-026/inspect_cli.py", line 274, in <module>
+    raise SystemExit(capsule())
+                     ^^^^^^^^^
+  File "/workspace/probes/TASK-026/inspect_cli.py", line 247, in capsule
+    result = run_audited_client(
+             ^^^^^^^^^^^^^^^^^^^
+  File "/workspace/works/tests/support/native_isolation.py", line 231, in run_audited_client
+    return _run_traced(
+           ^^^^^^^^^^^^
+  File "/workspace/works/tests/support/native_isolation.py", line 174, in _run_traced
+    audit_network(trace.read_text())
+  File "/workspace/works/tests/support/native_isolation.py", line 132, in audit_network
+    raise IsolationUnavailable("native client attempted non-loopback connection")
+tests.support.native_isolation.IsolationUnavailable: native client attempted non-loopback connection

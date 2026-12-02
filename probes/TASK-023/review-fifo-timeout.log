@@ -1,0 +1,3 @@
+{"file": "activation-intent.json", "kind": "fifo", "requested_budget_seconds": 0.05, "elapsed_seconds": 1.0037995842285454, "blocked_past_external_one_second_limit": true, "child_killed": true}
+{"file": "owners.json", "kind": "fifo", "requested_budget_seconds": 0.05, "elapsed_seconds": 1.0040539158508182, "blocked_past_external_one_second_limit": true, "child_killed": true}
+{"file": "owners.json", "kind": "overdeep-json", "requested_budget_seconds": 0.05, "elapsed_seconds": 0.09073804132640362, "returned": 0, "stderr": ""}

@@ -1,0 +1,319 @@
+FFFFFFFFFF..                                                             [100%]
+=================================== FAILURES ===================================
+__________ test_same_sid_reload_keeps_core_label_and_captured_origin ___________
+
+runtime = ({'client_version': '0.80.6', 'pid': 99539, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_same_sid_reload_keeps_cor0/xdg_state_home', ...})
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_same_sid_reload_keeps_cor0')
+
+    def test_same_sid_reload_keeps_core_label_and_captured_origin(runtime, tmp_path):
+>       first = register_scope(runtime, tmp_path, "first")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime = ({'client_version': '0.80.6', 'pid': 99539, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_same_sid_reload_keeps_cor0/xdg_state_home', ...})
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_same_sid_reload_keeps_cor0')
+endpoint_name = 'first'
+
+    def register_scope(runtime, tmp_path, endpoint_name):
+        context, _, environment = runtime
+        directory = (tmp_path / endpoint_name).resolve()
+        directory.mkdir(mode=0o700)
+        path = directory / "native.sock"
+        # Keep AF_UNIX path below the native 108-byte limit, including test roots.
+>       assert len(os.fsencode(path)) < 108
+E       AssertionError: assert 135 < 108
+E        +  where 135 = len(b'/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_same_sid_reload_keeps_cor0/first/native.sock')
+E        +    where b'/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_same_sid_reload_keeps_cor0/first/native.sock' = <function _fscodec.<locals>.fsencode at 0x10067d260>(PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_same_sid_reload_keeps_cor0/first/native.sock'))
+E        +      where <function _fscodec.<locals>.fsencode at 0x10067d260> = os.fsencode
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:57: AssertionError
+_____________ test_different_sid_live_replacement_remains_refused ______________
+
+runtime = ({'client_version': '0.80.6', 'pid': 99539, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_different_sid_live_replac0/xdg_state_home', ...})
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_different_sid_live_replac0')
+
+    def test_different_sid_live_replacement_remains_refused(runtime, tmp_path):
+>       first = register_scope(runtime, tmp_path, "first")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime = ({'client_version': '0.80.6', 'pid': 99539, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_different_sid_live_replac0/xdg_state_home', ...})
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_different_sid_live_replac0')
+endpoint_name = 'first'
+
+    def register_scope(runtime, tmp_path, endpoint_name):
+        context, _, environment = runtime
+        directory = (tmp_path / endpoint_name).resolve()
+        directory.mkdir(mode=0o700)
+        path = directory / "native.sock"
+        # Keep AF_UNIX path below the native 108-byte limit, including test roots.
+>       assert len(os.fsencode(path)) < 108
+E       AssertionError: assert 135 < 108
+E        +  where 135 = len(b'/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_different_sid_live_replac0/first/native.sock')
+E        +    where b'/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_different_sid_live_replac0/first/native.sock' = <function _fscodec.<locals>.fsencode at 0x10067d260>(PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_different_sid_live_replac0/first/native.sock'))
+E        +      where <function _fscodec.<locals>.fsencode at 0x10067d260> = os.fsencode
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:57: AssertionError
+____ test_finalization_uses_original_owner_and_stops_even_after_failed_sync ____
+
+runtime = ({'client_version': '0.80.6', 'pid': 99539, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_finalization_uses_origina0/xdg_state_home', ...})
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_finalization_uses_origina0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1017ab410>
+
+    def test_finalization_uses_original_owner_and_stops_even_after_failed_sync(
+        runtime, tmp_path, monkeypatch
+    ):
+>       receipt = register_scope(runtime, tmp_path, "first")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime = ({'client_version': '0.80.6', 'pid': 99539, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_finalization_uses_origina0/xdg_state_home', ...})
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_finalization_uses_origina0')
+endpoint_name = 'first'
+
+    def register_scope(runtime, tmp_path, endpoint_name):
+        context, _, environment = runtime
+        directory = (tmp_path / endpoint_name).resolve()
+        directory.mkdir(mode=0o700)
+        path = directory / "native.sock"
+        # Keep AF_UNIX path below the native 108-byte limit, including test roots.
+>       assert len(os.fsencode(path)) < 108
+E       AssertionError: assert 135 < 108
+E        +  where 135 = len(b'/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_finalization_uses_origina0/first/native.sock')
+E        +    where b'/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_finalization_uses_origina0/first/native.sock' = <function _fscodec.<locals>.fsencode at 0x10067d260>(PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_finalization_uses_origina0/first/native.sock'))
+E        +      where <function _fscodec.<locals>.fsencode at 0x10067d260> = os.fsencode
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:57: AssertionError
+________________ test_old_receipt_cannot_stop_newer_core_label _________________
+
+runtime = ({'client_version': '0.80.6', 'pid': 99539, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_old_receipt_cannot_stop_n0/xdg_state_home', ...})
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_old_receipt_cannot_stop_n0')
+
+    def test_old_receipt_cannot_stop_newer_core_label(runtime, tmp_path):
+>       receipt = register_scope(runtime, tmp_path, "first")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:137: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime = ({'client_version': '0.80.6', 'pid': 99539, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_old_receipt_cannot_stop_n0/xdg_state_home', ...})
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_old_receipt_cannot_stop_n0')
+endpoint_name = 'first'
+
+    def register_scope(runtime, tmp_path, endpoint_name):
+        context, _, environment = runtime
+        directory = (tmp_path / endpoint_name).resolve()
+        directory.mkdir(mode=0o700)
+        path = directory / "native.sock"
+        # Keep AF_UNIX path below the native 108-byte limit, including test roots.
+>       assert len(os.fsencode(path)) < 108
+E       AssertionError: assert 135 < 108
+E        +  where 135 = len(b'/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_old_receipt_cannot_stop_n0/first/native.sock')
+E        +    where b'/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_old_receipt_cannot_stop_n0/first/native.sock' = <function _fscodec.<locals>.fsencode at 0x10067d260>(PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_old_receipt_cannot_stop_n0/first/native.sock'))
+E        +      where <function _fscodec.<locals>.fsencode at 0x10067d260> = os.fsencode
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:57: AssertionError
+_______ test_receipt_identity_changes_are_refused_before_cleanup[target] _______
+
+runtime = ({'client_version': '0.80.6', 'pid': 99539, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_0/xdg_state_home', ...})
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_0')
+change = 'target'
+
+    @pytest.mark.parametrize("change", ["target", "session_id", "pid", "birth", "runtime", "extra"])
+    def test_receipt_identity_changes_are_refused_before_cleanup(runtime, tmp_path, change):
+>       receipt = register_scope(runtime, tmp_path, "first")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime = ({'client_version': '0.80.6', 'pid': 99539, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_0/xdg_state_home', ...})
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_0')
+endpoint_name = 'first'
+
+    def register_scope(runtime, tmp_path, endpoint_name):
+        context, _, environment = runtime
+        directory = (tmp_path / endpoint_name).resolve()
+        directory.mkdir(mode=0o700)
+        path = directory / "native.sock"
+        # Keep AF_UNIX path below the native 108-byte limit, including test roots.
+>       assert len(os.fsencode(path)) < 108
+E       AssertionError: assert 135 < 108
+E        +  where 135 = len(b'/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_0/first/native.sock')
+E        +    where b'/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_0/first/native.sock' = <function _fscodec.<locals>.fsencode at 0x10067d260>(PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_0/first/native.sock'))
+E        +      where <function _fscodec.<locals>.fsencode at 0x10067d260> = os.fsencode
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:57: AssertionError
+_____ test_receipt_identity_changes_are_refused_before_cleanup[session_id] _____
+
+runtime = ({'client_version': '0.80.6', 'pid': 99539, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_1/xdg_state_home', ...})
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_1')
+change = 'session_id'
+
+    @pytest.mark.parametrize("change", ["target", "session_id", "pid", "birth", "runtime", "extra"])
+    def test_receipt_identity_changes_are_refused_before_cleanup(runtime, tmp_path, change):
+>       receipt = register_scope(runtime, tmp_path, "first")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime = ({'client_version': '0.80.6', 'pid': 99539, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_1/xdg_state_home', ...})
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_1')
+endpoint_name = 'first'
+
+    def register_scope(runtime, tmp_path, endpoint_name):
+        context, _, environment = runtime
+        directory = (tmp_path / endpoint_name).resolve()
+        directory.mkdir(mode=0o700)
+        path = directory / "native.sock"
+        # Keep AF_UNIX path below the native 108-byte limit, including test roots.
+>       assert len(os.fsencode(path)) < 108
+E       AssertionError: assert 135 < 108
+E        +  where 135 = len(b'/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_1/first/native.sock')
+E        +    where b'/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_1/first/native.sock' = <function _fscodec.<locals>.fsencode at 0x10067d260>(PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_1/first/native.sock'))
+E        +      where <function _fscodec.<locals>.fsencode at 0x10067d260> = os.fsencode
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:57: AssertionError
+________ test_receipt_identity_changes_are_refused_before_cleanup[pid] _________
+
+runtime = ({'client_version': '0.80.6', 'pid': 99539, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_2/xdg_state_home', ...})
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_2')
+change = 'pid'
+
+    @pytest.mark.parametrize("change", ["target", "session_id", "pid", "birth", "runtime", "extra"])
+    def test_receipt_identity_changes_are_refused_before_cleanup(runtime, tmp_path, change):
+>       receipt = register_scope(runtime, tmp_path, "first")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime = ({'client_version': '0.80.6', 'pid': 99539, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_2/xdg_state_home', ...})
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_2')
+endpoint_name = 'first'
+
+    def register_scope(runtime, tmp_path, endpoint_name):
+        context, _, environment = runtime
+        directory = (tmp_path / endpoint_name).resolve()
+        directory.mkdir(mode=0o700)
+        path = directory / "native.sock"
+        # Keep AF_UNIX path below the native 108-byte limit, including test roots.
+>       assert len(os.fsencode(path)) < 108
+E       AssertionError: assert 135 < 108
+E        +  where 135 = len(b'/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_2/first/native.sock')
+E        +    where b'/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_2/first/native.sock' = <function _fscodec.<locals>.fsencode at 0x10067d260>(PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_2/first/native.sock'))
+E        +      where <function _fscodec.<locals>.fsencode at 0x10067d260> = os.fsencode
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:57: AssertionError
+_______ test_receipt_identity_changes_are_refused_before_cleanup[birth] ________
+
+runtime = ({'client_version': '0.80.6', 'pid': 99539, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_3/xdg_state_home', ...})
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_3')
+change = 'birth'
+
+    @pytest.mark.parametrize("change", ["target", "session_id", "pid", "birth", "runtime", "extra"])
+    def test_receipt_identity_changes_are_refused_before_cleanup(runtime, tmp_path, change):
+>       receipt = register_scope(runtime, tmp_path, "first")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime = ({'client_version': '0.80.6', 'pid': 99539, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_3/xdg_state_home', ...})
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_3')
+endpoint_name = 'first'
+
+    def register_scope(runtime, tmp_path, endpoint_name):
+        context, _, environment = runtime
+        directory = (tmp_path / endpoint_name).resolve()
+        directory.mkdir(mode=0o700)
+        path = directory / "native.sock"
+        # Keep AF_UNIX path below the native 108-byte limit, including test roots.
+>       assert len(os.fsencode(path)) < 108
+E       AssertionError: assert 135 < 108
+E        +  where 135 = len(b'/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_3/first/native.sock')
+E        +    where b'/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_3/first/native.sock' = <function _fscodec.<locals>.fsencode at 0x10067d260>(PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_3/first/native.sock'))
+E        +      where <function _fscodec.<locals>.fsencode at 0x10067d260> = os.fsencode
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:57: AssertionError
+______ test_receipt_identity_changes_are_refused_before_cleanup[runtime] _______
+
+runtime = ({'client_version': '0.80.6', 'pid': 99539, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_4/xdg_state_home', ...})
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_4')
+change = 'runtime'
+
+    @pytest.mark.parametrize("change", ["target", "session_id", "pid", "birth", "runtime", "extra"])
+    def test_receipt_identity_changes_are_refused_before_cleanup(runtime, tmp_path, change):
+>       receipt = register_scope(runtime, tmp_path, "first")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime = ({'client_version': '0.80.6', 'pid': 99539, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_4/xdg_state_home', ...})
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_4')
+endpoint_name = 'first'
+
+    def register_scope(runtime, tmp_path, endpoint_name):
+        context, _, environment = runtime
+        directory = (tmp_path / endpoint_name).resolve()
+        directory.mkdir(mode=0o700)
+        path = directory / "native.sock"
+        # Keep AF_UNIX path below the native 108-byte limit, including test roots.
+>       assert len(os.fsencode(path)) < 108
+E       AssertionError: assert 135 < 108
+E        +  where 135 = len(b'/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_4/first/native.sock')
+E        +    where b'/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_4/first/native.sock' = <function _fscodec.<locals>.fsencode at 0x10067d260>(PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_4/first/native.sock'))
+E        +      where <function _fscodec.<locals>.fsencode at 0x10067d260> = os.fsencode
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:57: AssertionError
+_______ test_receipt_identity_changes_are_refused_before_cleanup[extra] ________
+
+runtime = ({'client_version': '0.80.6', 'pid': 99539, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_5/xdg_state_home', ...})
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_5')
+change = 'extra'
+
+    @pytest.mark.parametrize("change", ["target", "session_id", "pid", "birth", "runtime", "extra"])
+    def test_receipt_identity_changes_are_refused_before_cleanup(runtime, tmp_path, change):
+>       receipt = register_scope(runtime, tmp_path, "first")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+runtime = ({'client_version': '0.80.6', 'pid': 99539, 'session_id': '10000000-0000-4000-8000-000000000000', 'launch_directory': ..._c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_5/xdg_state_home', ...})
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_5')
+endpoint_name = 'first'
+
+    def register_scope(runtime, tmp_path, endpoint_name):
+        context, _, environment = runtime
+        directory = (tmp_path / endpoint_name).resolve()
+        directory.mkdir(mode=0o700)
+        path = directory / "native.sock"
+        # Keep AF_UNIX path below the native 108-byte limit, including test roots.
+>       assert len(os.fsencode(path)) < 108
+E       AssertionError: assert 135 < 108
+E        +  where 135 = len(b'/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_5/first/native.sock')
+E        +    where b'/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_5/first/native.sock' = <function _fscodec.<locals>.fsencode at 0x10067d260>(PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-2307/test_receipt_identity_changes_5/first/native.sock'))
+E        +      where <function _fscodec.<locals>.fsencode at 0x10067d260> = os.fsencode
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_pi_registration.py:57: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_pi_registration.py::test_same_sid_reload_keeps_core_label_and_captured_origin
+FAILED tests/unit/test_pi_registration.py::test_different_sid_live_replacement_remains_refused
+FAILED tests/unit/test_pi_registration.py::test_finalization_uses_original_owner_and_stops_even_after_failed_sync
+FAILED tests/unit/test_pi_registration.py::test_old_receipt_cannot_stop_newer_core_label
+FAILED tests/unit/test_pi_registration.py::test_receipt_identity_changes_are_refused_before_cleanup[target]
+FAILED tests/unit/test_pi_registration.py::test_receipt_identity_changes_are_refused_before_cleanup[session_id]
+FAILED tests/unit/test_pi_registration.py::test_receipt_identity_changes_are_refused_before_cleanup[pid]
+FAILED tests/unit/test_pi_registration.py::test_receipt_identity_changes_are_refused_before_cleanup[birth]
+FAILED tests/unit/test_pi_registration.py::test_receipt_identity_changes_are_refused_before_cleanup[runtime]
+FAILED tests/unit/test_pi_registration.py::test_receipt_identity_changes_are_refused_before_cleanup[extra]
+10 failed, 2 passed in 0.16s

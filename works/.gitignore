@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+reports/
+*.egg-info/
+
+# setup-uv tools copied into the disposable native Docker build context.
+.native-tools/

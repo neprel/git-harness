@@ -1,0 +1,16 @@
+{
+  "source_revision": "8003e284",
+  "image": "sha256:de5b9d7a7a415cfa9c56f9b63c6e866bd5119843bf51da7891a8b5a329d1c980",
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "selection_reports_inner_exits_export_remove_absence_empty_inventory_verified": true,
+  "strict_six_phase_context_history_exit_owner_refusal_cleanup_assertions_required_by_exact_source": true,
+  "public_summary_not_full_cycle_report": true,
+  "earlier_local_and_hosted_failures_unchanged": true,
+  "hosted_910f_cycle_cause_unknown": true,
+  "local_uv": "0.9.30",
+  "ci_uv": "0.13.0",
+  "reviewer_native_executions": 0
+}

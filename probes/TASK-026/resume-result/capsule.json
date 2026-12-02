@@ -1,0 +1,13 @@
+{
+  "acceptance": false,
+  "observation": "one_exact_id_resume_and_native_continuation",
+  "audit_status": "passed",
+  "exit": 1,
+  "controller_exit": 1,
+  "trace_bytes": 1373737,
+  "trace_complete": true,
+  "native_send_attempted": false,
+  "completed_send_turn": false,
+  "native_resume_context_verified": false,
+  "native_turns_verified": false
+}

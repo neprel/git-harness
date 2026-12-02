@@ -1,0 +1,119 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> tests/unit/test_codex_handoff.py:3:1
+   |
+ 1 |   """Registration-only successor checks, Python flocks and actual Core handoff IO."""
+ 2 |
+ 3 | / import os
+ 4 | | import signal
+ 5 | | import socket
+ 6 | | import sys
+ 7 | | from dataclasses import asdict, replace
+ 8 | | from pathlib import Path
+ 9 | | from types import SimpleNamespace
+10 | |
+11 | | import psutil
+12 | | import pytest
+13 | |
+14 | | from git_harness import launch as core_launch
+15 | | from git_harness.activation import Budget
+16 | | from git_harness.errors import GitHarnessError
+17 | | from git_harness.harnesses.base import Activity, ProbeRequest, WriteHistoryRequest
+18 | | from git_harness.harnesses.codex import api, handoff, owned, read_context, runtime, storage
+19 | | from git_harness.history import ProjectionBoundary
+20 | | from git_harness.processes import ProcessIdentity
+21 | | from git_harness.session import (
+22 | |     Target,
+23 | |     RuntimeOwner,
+24 | |     _digest,
+25 | |     atomic_json,
+26 | |     local_boot,
+27 | |     native_session,
+28 | |     read_registration,
+29 | |     register,
+30 | | )
+31 | | from tests.support.fake_harness import FakeHarness
+   | |__________________________________________________^
+help: Organize imports
+   |
+21 | from git_harness.session import (
+22 +     RuntimeOwner,
+23 |     Target,
+   -     RuntimeOwner,
+24 |     _digest,
+   |
+
+F401 [*] `socket` imported but unused
+ --> tests/unit/test_codex_handoff.py:5:8
+  |
+3 | import os
+4 | import signal
+5 | import socket
+  |        ^^^^^^
+6 | import sys
+7 | from dataclasses import asdict, replace
+  |
+help: Remove unused import: `socket`
+  |
+4 | import signal
+  - import socket
+5 | import sys
+  |
+
+F401 [*] `pathlib.Path` imported but unused
+ --> tests/unit/test_codex_handoff.py:8:21
+  |
+6 | import sys
+7 | from dataclasses import asdict, replace
+8 | from pathlib import Path
+  |                     ^^^^
+9 | from types import SimpleNamespace
+  |
+help: Remove unused import: `pathlib.Path`
+  |
+7 | from dataclasses import asdict, replace
+  - from pathlib import Path
+8 | from types import SimpleNamespace
+  |
+
+F401 [*] `git_harness.harnesses.base.Activity` imported but unused
+  --> tests/unit/test_codex_handoff.py:17:40
+   |
+15 | from git_harness.activation import Budget
+16 | from git_harness.errors import GitHarnessError
+17 | from git_harness.harnesses.base import Activity, ProbeRequest, WriteHistoryRequest
+   |                                        ^^^^^^^^
+18 | from git_harness.harnesses.codex import api, handoff, owned, read_context, runtime, storage
+19 | from git_harness.history import ProjectionBoundary
+   |
+help: Remove unused import: `git_harness.harnesses.base.Activity`
+   |
+16 | from git_harness.errors import GitHarnessError
+   - from git_harness.harnesses.base import Activity, ProbeRequest, WriteHistoryRequest
+17 + from git_harness.harnesses.base import ProbeRequest, WriteHistoryRequest
+18 | from git_harness.harnesses.codex import api, handoff, owned, read_context, runtime, storage
+   |
+
+E501 Line too long (108 > 100)
+  --> tests/unit/test_codex_handoff.py:95:101
+   |
+93 |             "-c",
+94 |             "import fcntl,signal,sys,time;f=open(sys.argv[1],'rb');fcntl.flock(f,fcntl.LOCK_EX);"
+95 |             "signal.signal(signal.SIGUSR1,lambda *args:f.close());print('ready',flush=True);time.sleep(60)",
+   |                                                                                                     ^^^^^^^^
+96 |             str(writer),
+97 |         ]
+   |
+
+E501 Line too long (131 > 100)
+   --> tests/unit/test_codex_handoff.py:304:101
+    |
+302 |             "-I",
+303 |             "-c",
+304 |             "import fcntl,sys,time;f=open(sys.argv[1],'rb');fcntl.flock(f,fcntl.LOCK_EX);print('ready',flush=True);time.sleep(60)",
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+305 |             str(state.writer),
+306 |         ]
+    |
+
+Found 6 errors.
+[*] 4 fixable with `--fix`.

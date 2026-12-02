@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/neprel/W/Dev/N/git-harness/works/scripts/verify_distribution.py", line 216, in <module>
+    main()
+    ~~~~^^
+  File "/Users/neprel/W/Dev/N/git-harness/works/scripts/verify_distribution.py", line 32, in main
+    (wheel,) = (product / "dist").glob("*.whl")
+    ^^^^^^^^
+ValueError: too many values to unpack (expected 1)

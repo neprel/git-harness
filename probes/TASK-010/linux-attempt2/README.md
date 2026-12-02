@@ -1,0 +1,1 @@
+Second provisioning design failed: cap-drop-ALL prevents apt partial archive access (permission denied). A repeated setup was interrupted before testing; these are its final available logs. No tests ran. Container removed. Git provisioning now occurs in a separate disposable image build; test container restrictions remain unchanged.

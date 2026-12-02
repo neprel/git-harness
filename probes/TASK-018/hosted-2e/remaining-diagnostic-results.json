@@ -1,0 +1,424 @@
+[
+  {
+    "client": "codex",
+    "selected_nodes": [
+      "tests/native/test_codex.py::test_owned_core_composition"
+    ],
+    "scope": "targeted diagnostic only",
+    "docker_start_exit": 1,
+    "inner_exit": 1,
+    "mounts": [],
+    "network": "none",
+    "image": "sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e",
+    "report_export_exit": 0,
+    "report": {
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "scope": "targeted failed-node diagnostic only",
+      "client": "codex",
+      "exit": 1,
+      "selected_nodes": [
+        "tests/native/test_codex.py::test_owned_core_composition"
+      ],
+      "failure_facts": [
+        {
+          "case": "codex",
+          "error_type": "AssertionError",
+          "frames": [
+            {
+              "file": "controller.py",
+              "line": 758,
+              "function": "<module>"
+            },
+            {
+              "file": "controller.py",
+              "line": 438,
+              "function": "finish"
+            }
+          ],
+          "stage": null,
+          "error_line": null,
+          "controller_exit": null,
+          "audited_exit": null,
+          "closing_worker": {
+            "pid": 432,
+            "alive": true,
+            "birth_matches": true
+          },
+          "observation": {
+            "core_exit": 0,
+            "helper_pid": 352,
+            "native_owner_pid": 354,
+            "worker_label_matches_view": true,
+            "owner_stop_warning": false,
+            "final_sync_warning": false,
+            "shutdown_uncertain_warning": false,
+            "worker_record_present": false,
+            "worker_record_running": false,
+            "worker_proof_present": false,
+            "worker_ended_within_close_budget": true,
+            "post_failure_wait_milliseconds": 54
+          }
+        },
+        {
+          "case": "codex",
+          "error_type": "AssertionError",
+          "frames": [
+            {
+              "file": "controller.py",
+              "line": 758,
+              "function": "<module>"
+            },
+            {
+              "file": "controller.py",
+              "line": 438,
+              "function": "finish"
+            }
+          ],
+          "stage": null,
+          "error_line": null,
+          "controller_exit": null,
+          "audited_exit": null,
+          "closing_worker": {
+            "pid": 432,
+            "alive": true,
+            "birth_matches": true
+          },
+          "observation": {
+            "core_exit": 0,
+            "helper_pid": 352,
+            "native_owner_pid": 354,
+            "worker_label_matches_view": true,
+            "owner_stop_warning": false,
+            "final_sync_warning": false,
+            "shutdown_uncertain_warning": false,
+            "worker_record_present": false,
+            "worker_record_running": false,
+            "worker_proof_present": false,
+            "worker_ended_within_close_budget": true,
+            "post_failure_wait_milliseconds": 54
+          }
+        }
+      ]
+    },
+    "container_remove_exit": 0,
+    "container_absence_verified": true,
+    "diagnostic_failed": true
+  },
+  {
+    "client": "claude",
+    "selected_nodes": [
+      "tests/native/test_claude.py::test_owned_core_ordinary",
+      "tests/native/test_claude.py::test_channels_existing_tui"
+    ],
+    "scope": "targeted diagnostic only",
+    "docker_start_exit": 1,
+    "inner_exit": 1,
+    "mounts": [],
+    "network": "none",
+    "image": "sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e",
+    "report_export_exit": 0,
+    "report": {
+      "tests": 2,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "scope": "targeted failed-node diagnostic only",
+      "client": "claude",
+      "exit": 1,
+      "selected_nodes": [
+        "tests/native/test_claude.py::test_owned_core_ordinary",
+        "tests/native/test_claude.py::test_channels_existing_tui"
+      ],
+      "failure_facts": [
+        {
+          "case": "claude-ordinary",
+          "error_type": "TimeoutError",
+          "frames": [],
+          "stage": null,
+          "error_line": 455,
+          "controller_exit": null,
+          "audited_exit": 1,
+          "error_file": "controller.py",
+          "closing_worker": {},
+          "observation": {
+            "theme_visible": false,
+            "key_confirmation_visible": false,
+            "security_visible": false,
+            "trust_visible": false,
+            "shortcuts_visible": false,
+            "theme_action_sent": true,
+            "key_action_sent": true,
+            "trust_action_sent": true,
+            "pane_dead": false,
+            "visible_characters": 494
+          }
+        },
+        {
+          "case": "claude-ordinary",
+          "error_type": "TimeoutError",
+          "frames": [],
+          "stage": null,
+          "error_line": 455,
+          "controller_exit": null,
+          "audited_exit": 1,
+          "error_file": "controller.py",
+          "closing_worker": {},
+          "observation": {
+            "theme_visible": false,
+            "key_confirmation_visible": false,
+            "security_visible": false,
+            "trust_visible": false,
+            "shortcuts_visible": false,
+            "theme_action_sent": true,
+            "key_action_sent": true,
+            "trust_action_sent": true,
+            "pane_dead": false,
+            "visible_characters": 494
+          }
+        },
+        {
+          "case": "claude-channels",
+          "error_type": "StopIteration",
+          "frames": [],
+          "stage": null,
+          "error_line": 43,
+          "controller_exit": 0,
+          "audited_exit": null,
+          "error_file": "channel_trace.py",
+          "closing_worker": {},
+          "observation": {}
+        },
+        {
+          "case": "claude-channels",
+          "error_type": "StopIteration",
+          "frames": [],
+          "stage": null,
+          "error_line": 43,
+          "controller_exit": 0,
+          "audited_exit": null,
+          "error_file": "channel_trace.py",
+          "closing_worker": {},
+          "observation": {}
+        }
+      ]
+    },
+    "container_remove_exit": 0,
+    "container_absence_verified": true,
+    "diagnostic_failed": true
+  },
+  {
+    "client": "pi",
+    "selected_nodes": [
+      "tests/native/test_pi.py::test_owned_core_composition"
+    ],
+    "scope": "targeted diagnostic only",
+    "docker_start_exit": 1,
+    "inner_exit": 1,
+    "mounts": [],
+    "network": "none",
+    "image": "sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e",
+    "report_export_exit": 0,
+    "report": {
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "scope": "targeted failed-node diagnostic only",
+      "client": "pi",
+      "exit": 1,
+      "selected_nodes": [
+        "tests/native/test_pi.py::test_owned_core_composition"
+      ],
+      "failure_facts": [
+        {
+          "case": "pi",
+          "error_type": "GitHarnessError",
+          "frames": [
+            {
+              "file": "controller.py",
+              "line": 364,
+              "function": "<lambda>"
+            },
+            {
+              "file": "controller.py",
+              "line": 294,
+              "function": "idle"
+            },
+            {
+              "file": "controller.py",
+              "line": 288,
+              "function": "state"
+            },
+            {
+              "file": "session.py",
+              "line": 197,
+              "function": "native_session"
+            }
+          ],
+          "stage": null,
+          "error_line": 214,
+          "controller_exit": null,
+          "audited_exit": null,
+          "error_file": "capsule.py",
+          "closing_worker": {},
+          "observation": {
+            "frame_stable": true,
+            "quit_visible": false,
+            "reload_visible": false,
+            "trust_visible": false,
+            "reload_notice_visible": false,
+            "cursor_column": 0,
+            "cursor_row": 26,
+            "visible_characters": 909
+          }
+        },
+        {
+          "case": "pi",
+          "error_type": "GitHarnessError",
+          "frames": [
+            {
+              "file": "controller.py",
+              "line": 364,
+              "function": "<lambda>"
+            },
+            {
+              "file": "controller.py",
+              "line": 294,
+              "function": "idle"
+            },
+            {
+              "file": "controller.py",
+              "line": 288,
+              "function": "state"
+            },
+            {
+              "file": "session.py",
+              "line": 197,
+              "function": "native_session"
+            }
+          ],
+          "stage": null,
+          "error_line": 214,
+          "controller_exit": null,
+          "audited_exit": null,
+          "error_file": "capsule.py",
+          "closing_worker": {},
+          "observation": {
+            "frame_stable": true,
+            "quit_visible": false,
+            "reload_visible": false,
+            "trust_visible": false,
+            "reload_notice_visible": false,
+            "cursor_column": 0,
+            "cursor_row": 26,
+            "visible_characters": 909
+          }
+        }
+      ]
+    },
+    "container_remove_exit": 0,
+    "container_absence_verified": true,
+    "diagnostic_failed": true
+  },
+  {
+    "client": "antigravity",
+    "selected_nodes": [
+      "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers"
+    ],
+    "scope": "targeted diagnostic only",
+    "docker_start_exit": 1,
+    "inner_exit": 1,
+    "mounts": [],
+    "network": "none",
+    "image": "sha256:f49bafc8342cecf95b22f4cd5d5643db1229832d4c765db871e22c80c51a557e",
+    "report_export_exit": 0,
+    "report": {
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "scope": "targeted failed-node diagnostic only",
+      "client": "antigravity",
+      "exit": 1,
+      "selected_nodes": [
+        "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers"
+      ],
+      "failure_facts": [
+        {
+          "case": "antigravity-delivery",
+          "error_type": "AssertionError",
+          "frames": [],
+          "stage": "watcher",
+          "error_line": 611,
+          "controller_exit": 1,
+          "audited_exit": null,
+          "error_file": "controller.py",
+          "closing_worker": {},
+          "observation": {
+            "provider_main": 4,
+            "provider_aux": 1,
+            "watcher_started": true,
+            "timer_started": false,
+            "deadline_exhausted": true,
+            "native_exited": false,
+            "native_available": true,
+            "native_unknown": false,
+            "native_idle": true,
+            "native_busy": false,
+            "worker_records": 1,
+            "worker_running": 1,
+            "watcher_send_accepted": 1,
+            "watcher_send_deferred": 0,
+            "watcher_send_uncertain": 0,
+            "watcher_send_unavailable": 0,
+            "watcher_send_unsupported": 0,
+            "watcher_batches": 1,
+            "watcher_errors": 0,
+            "provider_main_after_cleanup": 4,
+            "provider_aux_after_cleanup": 1
+          }
+        },
+        {
+          "case": "antigravity-delivery",
+          "error_type": "AssertionError",
+          "frames": [],
+          "stage": "watcher",
+          "error_line": 611,
+          "controller_exit": 1,
+          "audited_exit": null,
+          "error_file": "controller.py",
+          "closing_worker": {},
+          "observation": {
+            "provider_main": 4,
+            "provider_aux": 1,
+            "watcher_started": true,
+            "timer_started": false,
+            "deadline_exhausted": true,
+            "native_exited": false,
+            "native_available": true,
+            "native_unknown": false,
+            "native_idle": true,
+            "native_busy": false,
+            "worker_records": 1,
+            "worker_running": 1,
+            "watcher_send_accepted": 1,
+            "watcher_send_deferred": 0,
+            "watcher_send_uncertain": 0,
+            "watcher_send_unavailable": 0,
+            "watcher_send_unsupported": 0,
+            "watcher_batches": 1,
+            "watcher_errors": 0,
+            "provider_main_after_cleanup": 4,
+            "provider_aux_after_cleanup": 1
+          }
+        }
+      ]
+    },
+    "container_remove_exit": 0,
+    "container_absence_verified": true,
+    "diagnostic_failed": true
+  }
+]

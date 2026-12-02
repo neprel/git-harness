@@ -1,0 +1,220 @@
+{
+  "scope": "one imported TUI, common pending import admission/reuse and one turn",
+  "actions": [
+    {
+      "phase": "import",
+      "label": "normal-theme",
+      "keys": [
+        "Enter"
+      ]
+    },
+    {
+      "phase": "import",
+      "label": "select-private-dummy-key",
+      "keys": [
+        "Up"
+      ]
+    },
+    {
+      "phase": "import",
+      "label": "confirm-private-dummy-key",
+      "keys": [
+        "Enter"
+      ]
+    },
+    {
+      "phase": "import",
+      "label": "normal-security-notes",
+      "keys": [
+        "Enter"
+      ]
+    },
+    {
+      "phase": "import",
+      "label": "select-generated-workspace-trust",
+      "keys": [
+        "Up"
+      ]
+    },
+    {
+      "phase": "import",
+      "label": "confirm-generated-workspace-trust",
+      "keys": [
+        "Enter"
+      ]
+    },
+    {
+      "phase": "import",
+      "label": "type-native-command",
+      "keys": [
+        "-l",
+        "/exit"
+      ]
+    },
+    {
+      "phase": "import",
+      "label": "submit-native-command",
+      "keys": [
+        "Enter"
+      ]
+    }
+  ],
+  "cli": [
+    {
+      "argv": [
+        "sync",
+        "--harness",
+        "claude",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"added_count\": 0, \"changed\": true, \"direction\": \"recover\", \"dry_run\": false, \"history_status\": \"enabled\", \"native_missing\": false, \"projection_omissions\": [], \"revision\": 1, \"source_harness\": \"claude\", \"source_missing\": false, \"source_omissions\": [], \"source_session_id\": \"8920e50e-6a0b-4cac-969a-6f3cb71aa18f\", \"target_harness\": \"claude\", \"target_session_id\": \"1ec1be8a-3a63-4925-92b9-207dc6f91f10\", \"warnings\": [\"Recovered a verified native import without repeating its native write.\"], \"would_materialize\": false}\n",
+      "stderr": "warning: Recovered a verified native import without repeating its native write.\n"
+    },
+    {
+      "argv": [
+        "sync",
+        "--harness",
+        "claude",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"added_count\": 0, \"changed\": false, \"direction\": \"reuse\", \"dry_run\": false, \"history_status\": \"enabled\", \"native_missing\": false, \"projection_omissions\": [], \"revision\": 1, \"source_harness\": \"claude\", \"source_missing\": false, \"source_omissions\": [], \"source_session_id\": \"8920e50e-6a0b-4cac-969a-6f3cb71aa18f\", \"target_harness\": \"claude\", \"target_session_id\": \"1ec1be8a-3a63-4925-92b9-207dc6f91f10\", \"warnings\": [], \"would_materialize\": false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "message",
+        "TASK012_IMPORTED_NEW_\u4e16\u754c\nexact new line"
+      ],
+      "exit": 0,
+      "stdout": "/tmp/task012-owned/work/owned-recipient.json: tmux accepted: terminal input submitted; processing unverified\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "sync",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"added_count\": 2, \"changed\": true, \"direction\": \"checkpoint\", \"dry_run\": false, \"history_status\": \"enabled\", \"native_missing\": false, \"projection_omissions\": [], \"revision\": 2, \"source_harness\": \"claude\", \"source_missing\": false, \"source_omissions\": [{\"count\": 16, \"reason\": \"claude.native_metadata\"}], \"source_session_id\": \"1ec1be8a-3a63-4925-92b9-207dc6f91f10\", \"target_harness\": \"claude\", \"target_session_id\": \"1ec1be8a-3a63-4925-92b9-207dc6f91f10\", \"warnings\": [], \"would_materialize\": false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "sync",
+        "--harness",
+        "claude",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "{\"added_count\": 0, \"changed\": false, \"direction\": \"reuse\", \"dry_run\": false, \"history_status\": \"enabled\", \"native_missing\": false, \"projection_omissions\": [], \"revision\": 2, \"source_harness\": \"claude\", \"source_missing\": false, \"source_omissions\": [{\"count\": 19, \"reason\": \"claude.native_metadata\"}], \"source_session_id\": \"1ec1be8a-3a63-4925-92b9-207dc6f91f10\", \"target_harness\": \"claude\", \"target_session_id\": \"1ec1be8a-3a63-4925-92b9-207dc6f91f10\", \"warnings\": [], \"would_materialize\": false}\n",
+      "stderr": ""
+    }
+  ],
+  "views": [
+    {
+      "phase": "import",
+      "available": true,
+      "status": "idle",
+      "safe_terminal": true,
+      "reason": "Claude owned requested-SID input matches",
+      "agent_id": "persistent-bovid-grh4",
+      "session_id": "1ec1be8a-3a63-4925-92b9-207dc6f91f10"
+    },
+    {
+      "phase": "import",
+      "available": true,
+      "status": "idle",
+      "safe_terminal": true,
+      "reason": "Claude owned requested-SID input matches",
+      "agent_id": "persistent-bovid-grh4",
+      "session_id": "1ec1be8a-3a63-4925-92b9-207dc6f91f10"
+    },
+    {
+      "phase": "import",
+      "available": true,
+      "status": "unknown",
+      "safe_terminal": false,
+      "reason": "Claude owned input cannot be compared exactly",
+      "agent_id": "persistent-bovid-grh4",
+      "session_id": "1ec1be8a-3a63-4925-92b9-207dc6f91f10"
+    },
+    {
+      "phase": "import",
+      "available": true,
+      "status": "idle",
+      "safe_terminal": true,
+      "reason": "Claude owned requested-SID input matches",
+      "agent_id": "persistent-bovid-grh4",
+      "session_id": "1ec1be8a-3a63-4925-92b9-207dc6f91f10"
+    }
+  ],
+  "forced_cleanup": false,
+  "fixture_seed": {
+    "source_sid": "8920e50e-6a0b-4cac-969a-6f3cb71aa18f",
+    "source_owned": false,
+    "canonical_events": 2,
+    "pending_sid": "1ec1be8a-3a63-4925-92b9-207dc6f91f10",
+    "method": "file-only source/checkpoint; public write_history pending candidate"
+  },
+  "candidate_before_launch": {
+    "available": false,
+    "status": "offline",
+    "reason": "Claude sealed fresh projection has no known writer at observation"
+  },
+  "import_admitted_and_reused": true,
+  "startup_pending_error": {
+    "code": "invalid_registration",
+    "message": "target has no registration file",
+    "cause": "FileNotFoundError"
+  },
+  "candidate_during_native": {
+    "available": null,
+    "status": "unknown",
+    "reason": "Claude owned context is unverified"
+  },
+  "import_owner_label": "persistent-bovid-grh4",
+  "canonical_prefix_preserved_with_two_new_events": true,
+  "native_prefix_preserved": true,
+  "normal_core_exit": {
+    "import": 0
+  },
+  "native_import_prefix": {
+    "bytes": 1061,
+    "sha256": "ef10dc9c5c453bf2becd96b145ea736c121f437d02cc39a97dd92df8864bb1b1",
+    "after_bytes": 233670,
+    "after_sha256": "5219afde9db3faf25df6a9c9ff4268f78aa77da327223a7abd2fc1a12f3fca8a"
+  },
+  "reuse_after_normal_finalization": true,
+  "result": "passed",
+  "known_remaining": [],
+  "known_processes": [
+    {
+      "pid": 69,
+      "created_at": 1795968997.74
+    },
+    {
+      "pid": 68,
+      "created_at": 1795968997.74
+    },
+    {
+      "pid": 83,
+      "created_at": 1795968998.53
+    },
+    {
+      "pid": 90,
+      "created_at": 1795968999.03
+    },
+    {
+      "pid": 124,
+      "created_at": 1795969000.92
+    },
+    {
+      "pid": 234,
+      "created_at": 1795969011.04
+    }
+  ],
+  "cleanup_elapsed_seconds": 0.008852660015691072,
+  "cleanup_budget_exhausted": false
+}
