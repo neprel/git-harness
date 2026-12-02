@@ -1,0 +1,21 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/tmp/task018-review-register-budget-c8322b81/works
+      Built git-harness @ file:///private/tmp/task018-review-register-budget-c8322b81/works
+Installed 15 packages in 39ms
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /private/tmp/task018-review-register-budget-c8322b81/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 213 items
+
+tests/unit/test_activation.py .......................................... [ 19%]
+........................................................................ [ 53%]
+........................                                                 [ 64%]
+tests/unit/test_activation_io.py .....                                   [ 67%]
+tests/unit/test_launch.py ..............................                 [ 81%]
+tests/unit/test_codex_handoff.py ....................................... [ 99%]
+.                                                                        [100%]
+
+============================= 213 passed in 5.34s ==============================

@@ -1914,3 +1914,16 @@ unchanged.207activation/IO/launch/handoffPASS5.55s; no product/Native change.
 Fullcurrent/originalreview next; no localNative/image/push/manual.
 
 Currentc832 full3450PASS/18Nativedeselected/52warnings/109.80s/4551of5348truebranches85.097;207focusedPASS5.55s/Ruff299/map-workflowlint0. [Validation](../../../../probes/TASK-018/hosted-4be5/registration-budget-validation.json). Runtime/Native/scripts/workflows unchanged4be5ALL11NativePASS; packageinputs identical9f620/prior29checksapply. Source/callsites audited/originalreview pending; no localNative/image/push/dispatch/manual.
+
+
+### Independent ordinary registration setup helper review — reviewer/1
+
+Qualifiedc8322b81 SOURCE/CONTROLS PASS; privateunithelper uses publicdefault15s,
+86otherfunctions/explicitshort-budget/IO/owner-CAS-recovery assertions unchanged.
+[Review/evidence](../../../../probes/TASK-018/hosted-4be5/review-registration-budget.md).
+213 independent controls5.34s/Ruff299/map/workflowlint; executor3450rawJUnit/4551of
+5348 truebranches85.097 recomputed. Runtime/Native/scripts/workflows/packageinputs
+unchanged/no localNative-image replay. Genuine4be5CI SUCCESS/ALL11NativePASS live
+artifact15569109174 digest/head+6JSONverified; separatePRsetuperror remains.
+No sourceblocker managerONEcanonicalpush/normalcurrentCI; requiredgreen before
+ONEmanualbuildonly. ReviewerNative-push-dispatch0/whole018+finalgatesOPEN/016waits.

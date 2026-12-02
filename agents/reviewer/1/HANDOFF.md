@@ -5,6 +5,18 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 c8322b81 privateunitregister SOURCE/CONTROLSPASS.213independent
+activation-IO-launch-handoff5.34s/Ruff299/map/workflowlint; default15setup/86other
+functions+explicit1/2s-0.05schecks ASTunchanged/ownerCASrecovery same. Executor3450
+rawJUnit/4551of5348branches85.097recomputed/notindependentfullrepeat. Runtime/
+Native/scripts/workflows/packageinputs unchanged4be5/9f620/prior29distapply/
+no localNative-image replay. Genuine4be5CI46808165803 SUCCESS/ALL11NativePASS
+live15569109174 digest/head+6JSONverified; PR46808165800Linux313setuperror remains.
+hosted-4be5 review-registration-budget/task+6artifactssaved. No sourceblocker manager
+ONEcanonicalpush/normalgenuinecurrentCI; requiredgreen beforeONEmanualbuildonly.
+No newframework/blanketbudgetfix/unchangedretry; reviewerNative-push-dispatch0/
+whole018+currentCI/testedmanualdistributionOPEN/016waits/preserveoldresults+ownerpeer.
+
 CURRENT TASK018 4be5 PRLinux3.13 job143211333255/46808165800 setupERROR verified
 livehead/run/failure+99077B SHAbb5e;3449PASS0FAIL1ERROR retained_views beforebody,
 actualprivate2sBudgetexpiry/detailedIO-schedulingcauseUNKNOWN. Ordinaryregister
