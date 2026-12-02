@@ -213,7 +213,17 @@ class Actor:
         return source is not None
 
     def trigger_replied(self, marker, frame):
-        if not rendered_trigger_reply(marker, frame) or self.view.renderer.capture() != frame:
+        # This is read-only evidence from the current owned Native frame, not
+        # consent or input. Unrelated redraws need not keep the whole screen equal.
+        rendered = rendered_trigger_reply(marker, frame)
+        self.watch_facts.update(
+            trigger_reply_last_rendered=rendered,
+            trigger_reply_any_marker=self.watch_facts.get("trigger_reply_any_marker", False)
+            or marker in frame,
+            trigger_reply_any_rendered=self.watch_facts.get("trigger_reply_any_rendered", False)
+            or rendered,
+        )
+        if not rendered:
             return False
         self.reply_sources[marker] = "native_rendered_reply"
         return True

@@ -1,3 +1,18 @@
+# CURRENT fe14 Native10/1 FAIL; NOmanual/retry/Native/push
+
+CI46803259724 nativejobFAIL:11tests10PASS1FAIL0error-skip. OnlyAgyDelivery fails
+watcher45s deadline atcontroller717/main4aux1/written4/accepted1/no refusals/
+NativeIdle/timerNEVERstarted. Exactrendered-reply/fresh-frame predicate false;
+completion facts absent due shortcircuit, causeUNKNOWN. Native7rows/lastUSER14
+is NOTproofreplywasn'tdisplayed (qualifiedNativehistorycontract).
+Artifact15567913120 SHA9c96eef9 digestverified/6JSON underhosted-fe14. Current
+Channels+globalcycle PASS/allothersPASS. PRRelease46803259469SUCCESS/six3444PASS;
+CI lastmacOS3.12 stillpending, finishmonitor/portableexport. No manualRelease.
+Nextsource-only predicate/passivefact assessment, originalreview/scopedONEfailed
+Agy diagnostic BEFOREexecution; no currentpositives/unchangedretry/quota-budget-
+runtime relax/newworkflow. RemoteFe14unchanged;metadataLOCAL.018OPEN/016waits.
+RootLICENSEfac6/ownerAGENTS/peerfiles/alloldFAILs preserved.
+
 # CURRENT pushfe14 COMPLETED; monitor existingCI, NO repeat
 
 Remote exactfe14cfd10efb9780442802be823545f2363570aa push0 confirmed.

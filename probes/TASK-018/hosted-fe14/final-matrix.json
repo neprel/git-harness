@@ -1,0 +1,89 @@
+{
+  "head": "fe14cfd10efb9780442802be823545f2363570aa",
+  "ci_run": 46803259724,
+  "ci_conclusion": "failure",
+  "pr_release_run": 46803259469,
+  "pr_release_conclusion": "success",
+  "native_tests": 11,
+  "native_pass": 10,
+  "native_failures": 1,
+  "native_errors": 0,
+  "native_skips": 0,
+  "portable": [
+    {
+      "file": "ci-portable-macos-latest-3.11-1.json",
+      "tests": 3444,
+      "branch_coverage": 85.07853403141361,
+      "commit": "cb927a30152a1809fc7d23bfed383abf323856d9"
+    },
+    {
+      "file": "ci-portable-macos-latest-3.12-1.json",
+      "tests": 3444,
+      "branch_coverage": 85.07853403141361,
+      "commit": "cb927a30152a1809fc7d23bfed383abf323856d9"
+    },
+    {
+      "file": "ci-portable-macos-latest-3.13-1.json",
+      "tests": 3444,
+      "branch_coverage": 85.07853403141361,
+      "commit": "cb927a30152a1809fc7d23bfed383abf323856d9"
+    },
+    {
+      "file": "ci-portable-ubuntu-latest-3.11-1.json",
+      "tests": 3444,
+      "branch_coverage": 85.22812266267763,
+      "commit": "cb927a30152a1809fc7d23bfed383abf323856d9"
+    },
+    {
+      "file": "ci-portable-ubuntu-latest-3.12-1.json",
+      "tests": 3444,
+      "branch_coverage": 85.22812266267763,
+      "commit": "cb927a30152a1809fc7d23bfed383abf323856d9"
+    },
+    {
+      "file": "ci-portable-ubuntu-latest-3.13-1.json",
+      "tests": 3444,
+      "branch_coverage": 85.22812266267763,
+      "commit": "cb927a30152a1809fc7d23bfed383abf323856d9"
+    },
+    {
+      "file": "pr-portable-macos-latest-3.11-1.json",
+      "tests": 3444,
+      "branch_coverage": 85.07853403141361,
+      "commit": "cb927a30152a1809fc7d23bfed383abf323856d9"
+    },
+    {
+      "file": "pr-portable-macos-latest-3.12-1.json",
+      "tests": 3444,
+      "branch_coverage": 85.07853403141361,
+      "commit": "cb927a30152a1809fc7d23bfed383abf323856d9"
+    },
+    {
+      "file": "pr-portable-macos-latest-3.13-1.json",
+      "tests": 3444,
+      "branch_coverage": 85.09723261032161,
+      "commit": "cb927a30152a1809fc7d23bfed383abf323856d9"
+    },
+    {
+      "file": "pr-portable-ubuntu-latest-3.11-1.json",
+      "tests": 3444,
+      "branch_coverage": 85.22812266267763,
+      "commit": "cb927a30152a1809fc7d23bfed383abf323856d9"
+    },
+    {
+      "file": "pr-portable-ubuntu-latest-3.12-1.json",
+      "tests": 3444,
+      "branch_coverage": 85.22812266267763,
+      "commit": "cb927a30152a1809fc7d23bfed383abf323856d9"
+    },
+    {
+      "file": "pr-portable-ubuntu-latest-3.13-1.json",
+      "tests": 3444,
+      "branch_coverage": 85.22812266267763,
+      "commit": "cb927a30152a1809fc7d23bfed383abf323856d9"
+    }
+  ],
+  "foundation_pass_jobs": 8,
+  "manual_release_dispatched": false,
+  "distribution_artifact_produced": false
+}

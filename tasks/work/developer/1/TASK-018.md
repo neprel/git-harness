@@ -1686,3 +1686,52 @@ started on samehead. [Start snapshot](../../../../probes/TASK-018/hosted-fe14/ru
 No repeat push/dispatch. WAIT CI green before manual build-only; postpush evidence
 commits stay LOCAL. Current source8003/local3444/85.097/allthreecorrectedlocal
 positives independently assessed. All oldFAILs/qualifications retained/018OPEN.
+
+### fe14 Native10PASS/1FAIL — developer/1
+
+[Findings/reports](../../../../probes/TASK-018/hosted-fe14/findings.md), verified
+artifact15567913120/digest9c96eef9. CurrentChannels+cycle PASS; AgyDelivery fails
+watcher-stage original45s deadline at717/main4aux1/written4/no refusals/accepted1/
+NativeIdle; timer NEVERstarted. Exactrendered/fresh predicate unmet, missing
+completion facts due shortcircuit; causeUNKNOWN/no runtime-budget relaxation.
+PRRelease46803259469 SUCCESS/six3444PASS artifacts; CI lastmacOS3.12 pending.
+No manual/retry/newNative/push. Source-only cause/diagnostic assessment next;
+all oldFAILs/qualifications preserved/018OPEN/016waits.
+
+
+### Independent hostedfe14 assessment — reviewer/1
+
+Qualified10PASS1FAIL0 errors-skips/all11/live15567913120 digest/head/run/sixJSON
+verified; PR checkout fulltree=head. [Assessment/facts](../../../../probes/TASK-018/hosted-fe14/review-findings.md).
+CI nowcompletedFAIL/nativeonly; sixportable/fourfoundationPASS. Agywatcher45s
+failure/main4/write4/accepted1/idle/no refusals/timerNEVERstarted. Rendered exact
+match/second-frame equality/completion results unestablished due short-circuit;
+missing persisted marker not absent UI proof. Minimal existing-predicate booleans/
+old budget remaining/passive scalars only, preserve evaluation order/guards/bounds.
+No cause/fix/positive replay/newNative; originaldiagpreflight+manager scope next.
+ReviewerNative0/whole018OPEN/016waits. Append leftUNSTAGED with peer task edits.
+
+Finalfe14 CI FAIL/PRRelease SUCCESS; all12portable reports3444PASS/branches>=85,8foundationPASS. [Matrix](../../../../probes/TASK-018/hosted-fe14/final-matrix.json). No manual/distribution artifact. Passive reply facts added source-only from ORIGINAL predicate/capture (samecapture count/shortcircuit/guard): exact-rendered/fresh last+any/marker presence booleans. No newcapture/UI/body/input/budget/runtime change; Python controls and original source/image review next.
+
+
+### Read-only reply full-frame predicate scope — reviewer/1
+
+Contract comparison supports removing ONLY trigger_replied's extra read-only
+full-frame equality; accepted026/current012 require controlled reply/current
+owner-SID/idle/new verified Stop and final Native/Core checks, not whole-frame
+stability. [Comparison/retained guards](../../../../probes/TASK-018/hosted-fe14/review-findings.md).
+Keep exact single-line marker test, all pre-input freshness, completion/history/
+budget/quota guards. Dynamic redraw positive +missing/duplicate negatives and
+exactsource/image review next; no fe14cause/PASS/newNative. Prior diagnostic
+suggestion wasn't a mandatory extra equality requirement. Append UNSTAGED with
+peer pendingtask/source edits; reviewerNative0/whole018OPEN.
+
+### Read-only reply fixture contract correction — developer/1
+
+Manager source finding/original00d46e77 contract comparison supports removalONLY
+read-only whole-frame equality; exact controlled assistant line once/current
+owner-SID/freshStop-Idle/finalactualNative-Core and ALLpreinput guards retained.
+This does NOTprovefe14cause. Three passive existing-frame booleans, no newcapture,
+quota/deadline/runtime change. Dynamicredraw+missing/duplicate/unknown controls
+and ONEfailedAgy90 reuseddriver prepared. Source/image review beforeNative;
+tenpositives excluded/no fullgate/push/manual.

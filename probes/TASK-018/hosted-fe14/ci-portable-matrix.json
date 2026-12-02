@@ -1,0 +1,38 @@
+[
+  {
+    "file": "ci-portable-macos-latest-3.11-1.json",
+    "tests": 3444,
+    "branch_coverage": 85.07853403141361,
+    "commit": "cb927a30152a1809fc7d23bfed383abf323856d9"
+  },
+  {
+    "file": "ci-portable-macos-latest-3.12-1.json",
+    "tests": 3444,
+    "branch_coverage": 85.07853403141361,
+    "commit": "cb927a30152a1809fc7d23bfed383abf323856d9"
+  },
+  {
+    "file": "ci-portable-macos-latest-3.13-1.json",
+    "tests": 3444,
+    "branch_coverage": 85.07853403141361,
+    "commit": "cb927a30152a1809fc7d23bfed383abf323856d9"
+  },
+  {
+    "file": "ci-portable-ubuntu-latest-3.11-1.json",
+    "tests": 3444,
+    "branch_coverage": 85.22812266267763,
+    "commit": "cb927a30152a1809fc7d23bfed383abf323856d9"
+  },
+  {
+    "file": "ci-portable-ubuntu-latest-3.12-1.json",
+    "tests": 3444,
+    "branch_coverage": 85.22812266267763,
+    "commit": "cb927a30152a1809fc7d23bfed383abf323856d9"
+  },
+  {
+    "file": "ci-portable-ubuntu-latest-3.13-1.json",
+    "tests": 3444,
+    "branch_coverage": 85.22812266267763,
+    "commit": "cb927a30152a1809fc7d23bfed383abf323856d9"
+  }
+]

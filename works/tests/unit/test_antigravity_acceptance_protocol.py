@@ -357,6 +357,39 @@ def test_rendered_trigger_reply_requires_the_known_exact_line_once():
 
 
 @pytest.mark.parametrize(
+    "marker, frame, accepted",
+    [
+        (p.WATCH_REPLY, "working status\n" + p.WATCH_REPLY + "\n>", True),
+        (p.WATCH_REPLY, "", False),
+        (p.WATCH_REPLY, "> " + p.WATCH_REPLY, False),
+        (p.WATCH_REPLY, p.WATCH_REPLY + " extra", False),
+        (p.WATCH_REPLY, p.WATCH_REPLY + "\n" + p.WATCH_REPLY, False),
+        ("unknown", "unknown", False),
+    ],
+)
+def test_readonly_reply_needs_exact_line_not_unrelated_frame_stability(marker, frame, accepted):
+    from types import SimpleNamespace
+
+    from tests.native.antigravity.controller import Actor
+
+    actor = Actor.__new__(Actor)
+    actor.watch_facts, actor.reply_sources = {}, {}
+    captures = []
+
+    def capture():
+        captures.append(True)
+        return "idle status\n" + p.WATCH_REPLY + "\n>"
+
+    actor.view = SimpleNamespace(renderer=SimpleNamespace(capture=capture))
+    assert actor.trigger_replied(marker, frame) is accepted
+    assert not captures  # Read-only reply proof does not issue another UI capture.
+    assert actor.reply_sources == ({marker: "native_rendered_reply"} if accepted else {})
+    assert actor.watch_facts["trigger_reply_last_rendered"] is accepted
+    assert actor.watch_facts["trigger_reply_any_rendered"] is accepted
+    assert all(type(value) is bool for value in actor.watch_facts.values())
+
+
+@pytest.mark.parametrize(
     "bad", [None, "prefix", "duplicate", "role", "notification", "reply", "provenance"]
 )
 def test_final_trigger_history_preserves_all_available_source_content(bad):
