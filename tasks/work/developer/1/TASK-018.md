@@ -2101,3 +2101,5 @@ Agy/dedicatedshortdeadlines/runtimeNative/packageunchanged. Updatedfullrunpendin
 no newfullclaim/no secondsourceackgate once ordinaryverification completes.
 No sourceblocker managerONEcanonicalpush/normalCI; requiredgreen beforemanualbuild.
 ReviewerNative-push-dispatch0/whole018+finalgatesOPEN/016waits.
+
+Current30c R1 correction full3454PASS/18Nativedeselected/52warnings/102.83s/4551of5348truebranches85.097;updated116focusedPASS3.44s/Ruff299/map-workflowlint0. [Validation](../../../../probes/TASK-018/hosted-d6bf/phase-updated-validation.json). Originalf9e2c36d R1CLOSED/SOURCE-CONTROLS PASS; ordinaryfullverification nowcomplete/no extraackgate. Packageinputs9f620/prior29checks/runtime-Native-workflows unchanged; no localNative/image. Nextcurrenthead genuineCI within018scope, requiredgreen beforeONEmanualbuildonly.

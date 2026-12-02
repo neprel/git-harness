@@ -1,3 +1,15 @@
+# CURRENT30c R1CLOSEDf9; fullcurrent3454PASS; nextONEcanonicalCI
+
+Exact30c294b4 EOFboundedbySAMErequestednormal15s; onebody/EOF/UNCERTAIN/no retry,
+Agyafter-childoneIOBudget/oneattempt-reap/>LIMITvs0, alldedicatedshortcontrols same.
+Originalf9e2c36d R1CLOSED/SOURCE-CONTROLS PASS,116updatedfocused3.44s/full3454PASS
+102.83s/18deselected/52warnings/4551of5348branches85.097/Ruff299/map-workflowlint0.
+No extra sourceackgate; nextONEordinarycanonicalpush/currentgenuineCI per018scope,
+WAITupdatedCIgreen beforeONEmanualbuildonly. Remote d6bf BEFOREnextpush; no d6bf
+manual/retry/localNative/image/selector/tag/account. Runtime-Native-workflow-
+package unchanged/prior29checks; d6bfNative11PASS/CI2portablefails/PRsuccess and
+allolderfailures retained/underlyingcausesUNKNOWN.018OPEN/016waits/LICfac6/peers.
+
 # CURRENT phase R1 ONLYunsupported.5s bound corrected; freezeupdatedsource
 
 Original71654c36 qualifieddab9phase logic/116independent/full3454, R1 ONLYextra
