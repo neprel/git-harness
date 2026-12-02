@@ -1,5 +1,9 @@
 # Portable verification
 
+Hosted portable checks run the same Python 3.11/3.12/3.13 matrix on `ubuntu-latest`
+and the standard free `macos-15-intel` runner. Native compatibility requires the
+separate real-client scenarios; the portable matrix alone does not establish it.
+
 Run from `works/`:
 
 ```sh

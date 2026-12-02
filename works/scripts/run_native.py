@@ -2,8 +2,8 @@
 
 Run from works/: uv run --locked python scripts/run_native.py --isolation-only
 For pinned version gates: --manifest PATH --client NAME (provision first).
-Linux needs unshare/user namespaces and strace. macOS supports isolation checks
-only until a native syscall audit is available. Unavailable means failure.
+Linux uses private namespaces and strace; macOS uses inherited sandbox confinement.
+Unavailable confinement means failure before any client starts.
 """
 
 import argparse
@@ -68,9 +68,9 @@ def main(argv=None):
                         + "\n"
                     )
                 return 0
-            if sys.platform != "linux":
+            if sys.platform not in {"linux", "darwin"}:
                 raise IsolationUnavailable(
-                    "macOS native client audit is unavailable; no client launched"
+                    "native client confinement is unavailable; no client launched"
                 )
             import pytest
 
@@ -124,7 +124,14 @@ def main(argv=None):
                     ):
                         raise ValueError("native observation summaries exceed finite case bounds")
                     report["observations"] = [json.loads(path.read_text()) for path in observations]
-                    report.update(client=args.client, suite=args.suite, exit=int(result))
+                    report.update(
+                        client=args.client,
+                        suite=args.suite,
+                        exit=int(result),
+                        platform=sys.platform,
+                        architecture=platform.machine(),
+                        os_release=platform.release(),
+                    )
                     manifest = json.loads(args.manifest.read_text())
                     pin = manifest["clients"][args.client]
                     report["pin"] = {

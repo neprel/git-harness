@@ -1,3 +1,27 @@
+# CURRENT TASK028 AgyMacsource ready originalreview; noactualMacclients yet
+
+Agy2existingcases checkpoint+delivery candidate: MacIntel1.5.20exactbinaryhash
+3fb6ce2b239817072B/archive57f24d70; data-onlyall5MacNPMprovisioning paths from
+actualverifiedofficialarchives. Updater1.5.22NOTadopted. Initial120sAgytransfer
+partialpreserved thenRangecompletes/checksumverified; staticinspectsessiondone0.
+Macprivateprocess branchafteractualdenial usesexistingProcesses/cleanup; truthful
+os_confinement_passed, nofakeLinuxtrace. ActualPythonUnixIPC oldprofileDENIED;
+3minimumlocalUnixrulesnowUnix+TCPsuccess/childIPv4IPv6DNS EPERM. SourcefuncLinux
+strace/audit/verifyASTsame. ControlleronlyprivateCWDcanonicalize/tmpalias+tmux
+symlinkOSsetup; functionaltests/provider/guards/all45/60unchanged. 484focusedPASS
+8.12s/Ruff12/workflowlint/map. probes/TASK-028/macos-agy-source.md/controls.
+NativeworkflowdirectMac2case route vsreusedLinux gatescontextproof preserved.
+Owner/managerR8approvedportablelabelMacIntel, EXACT6OS/Python3.11-13samecriteria.
+Preparecoherentownedcommit/sendoriginalreviewer; managernextONEpush/actualAgyjob
+onlyafterreview. NO localclients/push/dispatch/fullsuite/image/paid/releases.
+Peerport6d acceptedfc2. First31IntelPythonpreflight46857952203PASS/art15593105574
+ZIP8a00a957 provesTCP+childdenialONLY, notUnix/native. Don'trepeatpreflight.
+CodexwriterPIDequivalent unresolved (PythonF_GETLK PID=-1; no weakenedguard/new
+requirement forLinuxmechanism). NormalminimalportsourcecontinuesunderCHANGE011.
+RootREADMErecentownerexamples committedbyMANAGER, doNOTtouch/include/revert.
+AllownerAGENTS/LICENSEdirtyfac6 preserved; noagents/threads/tmuxinjection.
+TASK016HELD/dependency028; no fcfmanual/oldFAILs preserved.
+
 # CURRENT TASK028 Darwinpeer source ready for original review; IntelPython preflightPASS
 
 Managerpushed31e86c8a/ONEdirectfoundationdispatch46857952203 SUCCESS. Exacthead/

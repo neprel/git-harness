@@ -164,6 +164,47 @@ def test_no_client_process_is_launched_before_preflight(monkeypatch, workspace):
         )
 
 
+@pytest.mark.parametrize("timeout", [False, True])
+def test_mac_confined_python_runner_cleans_owned_child_without_fabricating_trace(
+    workspace, monkeypatch, timeout
+):
+    import sys
+
+    from tests.support.workspace import Processes
+
+    checks, children = [], []
+    monkeypatch.setattr(native_isolation, "sys", SimpleNamespace(platform="darwin"))
+    monkeypatch.setattr(native_isolation, "verify_isolation", lambda: checks.append(True))
+    spawn = Processes.spawn
+
+    def observed_spawn(self, argv):
+        assert checks == [True]
+        child = spawn(self, argv)
+        children.append(child)
+        return child
+
+    monkeypatch.setattr(Processes, "spawn", observed_spawn)
+    program = "import time;time.sleep(60)" if timeout else "print('private Python control')"
+    trace = workspace.work / "not-a-syscall-trace"
+    arguments = dict(
+        environment=workspace.environment,
+        cwd=workspace.work,
+        trace=trace,
+        strace=None,
+        timeout=0.05 if timeout else 2,
+    )
+    if timeout:
+        with pytest.raises(subprocess.TimeoutExpired):
+            native_isolation.run_audited_client([sys.executable, "-I", "-c", program], **arguments)
+    else:
+        result = native_isolation.run_audited_client(
+            [sys.executable, "-I", "-c", program], **arguments
+        )
+        assert result.returncode == 0 and result.stdout == b"private Python control\n"
+    assert len(children) == 1 and children[0].poll() is not None
+    assert not trace.exists()
+
+
 @pytest.mark.parametrize("address,accepted", [("127.0.0.1", True), ("198.51.100.1", False)])
 def test_audit_enforced_after_client_cleanup(monkeypatch, workspace, address, accepted):
     monkeypatch.setattr(native_isolation, "verify_isolation", lambda: {})

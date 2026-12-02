@@ -107,7 +107,10 @@ def confinement_command(
             "(version 1) (allow default) (deny network*) "
             '(allow network-outbound (remote ip "localhost:*")) '
             '(allow network-bind (local ip "localhost:*")) '
-            '(allow network-inbound (local ip "localhost:*"))'
+            '(allow network-inbound (local ip "localhost:*")) '
+            "(allow network-bind (local unix-socket)) "
+            "(allow network-outbound (remote unix-socket)) "
+            "(allow network-inbound (local unix-socket))"
         )
         return [tools["sandbox-exec"], "-p", profile, *command]
     if platform == "linux" and tools.get("unshare"):
@@ -308,6 +311,21 @@ def run_audited_client(
     timeout=20,
 ) -> subprocess.CompletedProcess:
     verify_isolation()
+    if sys.platform == "darwin":
+        from tests.support.workspace import Processes, Workspace
+
+        # The inherited sandbox policy, verified above in a child, is the Mac
+        # network observation. Do not fabricate a Linux syscall trace.
+        with tempfile.TemporaryDirectory(prefix="owned-", dir=cwd) as temporary:
+            workspace = Workspace(Path(temporary))
+            workspace.work, workspace.environment = cwd, environment
+            owned = Processes(workspace)
+            process = owned.spawn(argv)
+            try:
+                stdout, stderr = process.communicate(timeout=timeout)
+            finally:
+                owned.close()
+        return subprocess.CompletedProcess(argv, process.returncode, stdout, stderr)
     if sys.platform != "linux" or not strace:
         raise IsolationUnavailable("audited native client execution requires Linux strace")
     verify_audit(environment=environment, cwd=cwd, strace=strace)

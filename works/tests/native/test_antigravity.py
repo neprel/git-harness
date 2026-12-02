@@ -1,4 +1,4 @@
-"""Opt-in pinned Antigravity; current wheel, private Docker and fixed replies."""
+"""Pinned Antigravity; current wheel, private OS confinement and fixed replies."""
 
 import pytest
 

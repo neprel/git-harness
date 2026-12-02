@@ -38,10 +38,13 @@ def main():
     if not args.node_only and not args.client:
         parser.error("select --client or --node-only")
     native_platform = (sys.platform, platform.machine())
-    if native_platform not in NODE_ARCHIVES or (not args.node_only and sys.platform != "linux"):
-        parser.error("pinned clients require Linux x86_64 or Linux arm64")
-    if args.client == "all" and native_platform != ("linux", "aarch64"):
-        parser.error("combined acceptance requires Linux arm64")
+    if native_platform not in NODE_ARCHIVES:
+        parser.error("pinned Node archive is unavailable for this OS/CPU")
+    if args.client == "all" and native_platform not in {
+        ("linux", "aarch64"),
+        ("darwin", "x86_64"),
+    }:
+        parser.error("combined acceptance requires Linux arm64 or macOS Intel")
     if args.client and args.client != "all":
         try:
             client_executable(Path("."), args.client, sys.platform, architecture=platform.machine())
@@ -75,9 +78,18 @@ def main():
             client,
             ROOT / "tests/native/locks",
             architecture=platform.machine(),
+            platform=sys.platform,
         )
         manifest["clients"][client] = record
-        if args.client == "all":
+        if args.client == "all" and sys.platform == "darwin":
+            record["architecture"] = "x86_64"
+            if client != "pi":
+                with Path(record["executable"]).open("rb") as stream:
+                    header = stream.read(16)
+                assert header[:4] == b"\xcf\xfa\xed\xfe"
+                assert int.from_bytes(header[4:8], "little") == 0x01000007
+                record["mach_o_cpu"] = 0x01000007
+        elif args.client == "all":
             record["architecture"] = "aarch64"
             if client == "claude":
                 with Path(record["executable"]).open("rb") as stream:
@@ -108,7 +120,9 @@ def main():
     if args.client == "all":
         from tests.native.antigravity.provision import provision
 
-        manifest["clients"]["antigravity"] = provision(destination / "antigravity")
+        manifest["clients"]["antigravity"] = provision(
+            destination / "antigravity", platform=sys.platform, architecture=platform.machine()
+        )
     path = destination / "manifest.json"
     path.write_text(json.dumps(manifest, indent=2) + "\n")
     print(json.dumps({"manifest": str(path), "clients": list(manifest["clients"])}))

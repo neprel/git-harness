@@ -1,0 +1,9 @@
+{
+  "version": "1.5.20",
+  "platform": "darwin",
+  "architecture": "x86_64",
+  "sha256": "3fb6ce2be2e39af040edb59e80ad8e975e2d9a6eba7892f99741f5543bfdc86d",
+  "pin_sha256": "15737a3a442b6aa3a39710bc2ab908ce5f705bffca13260e0c854e461e10620f",
+  "static_binary_manifest_verified": true,
+  "native_invocations": 0
+}

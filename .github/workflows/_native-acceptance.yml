@@ -1,7 +1,8 @@
 {
   "name": "Required native acceptance",
   "on": {
-    "workflow_call": {}
+    "workflow_call": {},
+    "workflow_dispatch": {}
   },
   "permissions": {
     "contents": "read"
@@ -50,6 +51,50 @@
             "name": "native-acceptance-all-${{ github.run_attempt }}",
             "path": "works/reports/*.json",
             "if-no-files-found": "warn",
+            "retention-days": 7
+          }
+        }
+      ],
+      "if": "github.workflow != 'Required native acceptance' || github.event_name != 'workflow_dispatch'"
+    },
+    "macos-antigravity": {
+      "name": "macOS Antigravity checkpoint and delivery",
+      "if": "github.workflow == 'Required native acceptance' && github.event_name == 'workflow_dispatch'",
+      "runs-on": "macos-15-intel",
+      "timeout-minutes": 15,
+      "steps": [
+        {
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "with": {
+            "version": "0.13.0",
+            "python-version": "3.12",
+            "working-directory": "works",
+            "enable-cache": true,
+            "cache-dependency-glob": "uv.lock",
+            "require-checksums": true
+          }
+        },
+        {
+          "name": "Prepare existing renderer and pinned data-only clients",
+          "run": "brew install tmux\nuv sync --locked --dev\nuv run --locked python scripts/provision_native.py --destination \"$RUNNER_TEMP/git-harness-native\" --client all\nuv build\nuv pip install --python .venv/bin/python --no-deps --reinstall dist/*.whl"
+        },
+        {
+          "name": "Run the two existing Antigravity cases under private macOS confinement",
+          "run": "uv run --locked --no-sync python scripts/run_native.py --manifest \"$RUNNER_TEMP/git-harness-native/manifest.json\" --client antigravity --suite acceptance --report reports/macos-antigravity.json"
+        },
+        {
+          "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "if": "always()",
+          "with": {
+            "name": "macos-antigravity-${{ github.run_attempt }}",
+            "path": "works/reports/macos-antigravity.json",
+            "if-no-files-found": "error",
             "retention-days": 7
           }
         }

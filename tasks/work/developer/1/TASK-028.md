@@ -227,3 +227,25 @@ functional tests, coverage/install assertions and free standard hosting. Update
 maintained workflow controls/docs only; historical run labels remain unchanged.
 No new native test or all-architecture matrix. Original reviewer checks this
 configuration delta with the pending Antigravity macOS source before hosted use.
+
+### Antigravity macOS functional source candidate — developer/1
+
+[Source checkpoint](../../../../probes/TASK-028/macos-agy-source.md) prepares ONLY
+existing2Agycases onFREE macos-15-intel: actual1.5.20MachOpin/lockeddata provisioning,
+existingprivateMac process runner/capsule+truthfulOS-confinement evidence. Linux
+strace/audit/control AST unchanged; no fakeMactrace. RequiredprivateUnixIPC
+wasactuallydeniedbefore; minimumlocalUnixallow nowproves bind/connect plus
+unchangedchildIPv4/IPv6/DNS EPERM inPythonOScontrol. No nativeclient locally.
+ControlleronlycanonicalizesprivateCWD (measured/tmpalias) andbindsexistingtmux
+tool; allfunctionalpredicates/testAST/provider/request/response/45s/60s unchanged.
+Macmanifest verifiesstatic239817072B SHA3fb6ce2b, archive57f24d70; all6static
+Intelartifacts validated. Priorpartialtransfer preserved; updater1.5.22 NOTadopted.
+
+[Controls](../../../../probes/TASK-028/macos-agy-source-controls.json):484PASS8.12s/
+Ruff12/format/workflowlint/nativemap PASS. Existingnativeworkflow directroute
+Mac2cases only; reusableCI/manualRelease/tag retainoriginalLinuxjobbody. Portable
+R8labelnowapprovedIntel, same6OS/Pythoncases/coverage/install/tests; docsupdated.
+No full-local/Native/image/newhosted/push/tag/upload/account action. Original
+exactsource review beforemanagerONEactualMacAgyhostedcoord; no repeatpreflight
+or newframework/ownerbootstrapgate. All5/sharedcycle/nativeMacproof stillOPEN;
+TASK016HELD. Sourcepeer6d alreadyacceptedfc2; oldLinuxFAILs/unknowncauses preserved.

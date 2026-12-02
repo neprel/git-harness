@@ -1,0 +1,7 @@
+{
+  "client": "antigravity",
+  "result": "incomplete static transfer; not native failure",
+  "bytes": 48234496,
+  "sha256": "132419357ff90fd3d2ef8f54386455e2b201524353fea44f45898cc1761227d6",
+  "native_invocations": 0
+}

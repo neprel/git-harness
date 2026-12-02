@@ -89,8 +89,16 @@ def npm_command(node: Path, arguments: list[str]) -> list[str]:
 def client_executable(
     root: Path, client: str, platform: str, *, architecture: str = "x86_64"
 ) -> Path:
+    if platform == "darwin" and architecture == "x86_64":
+        relative = {
+            "codex": "@openai/codex-darwin-x64/vendor/x86_64-apple-darwin/bin/codex",
+            "claude": "@anthropic-ai/claude-code-darwin-x64/claude",
+            "opencode": "@opencode/cli-darwin-x64/bin/opencode",
+            "pi": ".bin/pi",
+        }[client]
+        return root / "node_modules" / relative
     if platform != "linux":
-        raise ValueError("native client provisioning requires Linux")
+        raise ValueError("native client provisioning requires Linux or macOS Intel")
     if architecture == "aarch64":
         if client not in {"codex", "claude", "opencode", "pi"}:
             raise ValueError(
@@ -117,10 +125,16 @@ def client_executable(
 
 
 def install_client(
-    node: Path, destination: Path, client: str, locks: Path, *, architecture: str = "x86_64"
+    node: Path,
+    destination: Path,
+    client: str,
+    locks: Path,
+    *,
+    architecture: str = "x86_64",
+    platform: str = "linux",
 ) -> dict:
     package, version = CLIENTS[client]
-    client_executable(destination, client, "linux", architecture=architecture)
+    client_executable(destination, client, platform, architecture=architecture)
     destination.mkdir(mode=0o700)
     lock = locks / f"{client}.json"
     value = json.loads(lock.read_text())
@@ -165,7 +179,7 @@ def install_client(
         capture_output=True,
     )
     executable = client_executable(
-        destination, client, "linux", architecture=architecture
+        destination, client, platform, architecture=architecture
     ).resolve()
     if not executable.is_relative_to(destination.resolve()) or not executable.is_file():
         raise ValueError("pinned native executable is unavailable")

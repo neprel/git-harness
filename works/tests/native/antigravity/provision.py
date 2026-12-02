@@ -13,15 +13,34 @@ ARCHIVE_URL = (
 )
 ARCHIVE_SHA256 = "561694715657ff8d3e790fd723de0a5e8be624e95f8b839f171cbafdf334ab9b"
 BINARY_SIZE = 263738080
+MAC_ARCHIVE_URL = (
+    "https://github.com/google-antigravity/antigravity-cli/releases/download/"
+    "1.5.20/agy_cli_mac_x64.tar.gz"
+)
+MAC_ARCHIVE_SHA256 = "57f24d7068cf49f023759a3f930cd9aabc40e973b754d300d2a7191bbec1e13a"
+MAC_BINARY_SIZE = 239817072
 
 
-def provision(destination):
-    """Reuse TASK-026's exact official archive; extract data without an installer."""
+def pin_path(platform="linux", architecture="aarch64"):
+    if (platform, architecture) == ("linux", "aarch64"):
+        return Path(__file__).with_name("pin.json")
+    if (platform, architecture) == ("darwin", "x86_64"):
+        return Path(__file__).with_name("pin-macos-x64.json")
+    raise ValueError("Antigravity pinned OS/CPU is unavailable")
+
+
+def provision(destination, *, platform="linux", architecture="aarch64"):
+    """Reuse the verified official OS archive; extract data without an installer."""
     from tests.support.provisioning import download
 
+    pin_path(platform, architecture)
+    mac = platform == "darwin"
+    url = MAC_ARCHIVE_URL if mac else ARCHIVE_URL
+    digest = MAC_ARCHIVE_SHA256 if mac else ARCHIVE_SHA256
+    size = MAC_BINARY_SIZE if mac else BINARY_SIZE
     destination.mkdir(mode=0o700)
-    archive = destination / "cli_linux_arm64.tar.gz"
-    download(ARCHIVE_URL, archive, ARCHIVE_SHA256)
+    archive = destination / ("cli_mac_x64.tar.gz" if mac else "cli_linux_arm64.tar.gz")
+    download(url, archive, digest)
     binary = destination / "antigravity"
     with tarfile.open(archive) as source:
         members = source.getmembers()
@@ -29,19 +48,22 @@ def provision(destination):
             len(members) != 1
             or members[0].name != "antigravity"
             or not members[0].isfile()
-            or members[0].size != BINARY_SIZE
+            or members[0].size != size
         ):
             raise ValueError("Antigravity archive differs from the verified artifact")
         with source.extractfile(members[0]) as data, binary.open("xb") as output:
             shutil.copyfileobj(data, output)
-    record = manifest(binary)["clients"]["antigravity"]
+    verified = (
+        manifest(binary, platform=platform, architecture=architecture) if mac else manifest(binary)
+    )
+    record = verified["clients"]["antigravity"]
     binary.chmod(0o700)
     return record
 
 
-def manifest(binary):
-    pin_path = Path(__file__).with_name("pin.json")
-    pin = json.loads(pin_path.read_text())
+def manifest(binary, *, platform="linux", architecture="aarch64"):
+    path = pin_path(platform, architecture)
+    pin = json.loads(path.read_text())
     binary = binary.resolve(strict=True)
     with binary.open("rb") as stream:
         assert hashlib.file_digest(stream, "sha256").hexdigest() == pin["sha256"]
@@ -51,7 +73,7 @@ def manifest(binary):
             "antigravity": {
                 **pin,
                 "executable": str(binary),
-                "pin_sha256": hashlib.sha256(pin_path.read_bytes()).hexdigest(),
+                "pin_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
             }
         },
     }

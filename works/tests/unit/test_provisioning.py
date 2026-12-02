@@ -21,14 +21,18 @@ pytestmark = pytest.mark.unit
 
 
 @pytest.mark.parametrize("change", ["name", "link", "extra", "size", "binary"])
+@pytest.mark.parametrize("platform, architecture", [("linux", "aarch64"), ("darwin", "x86_64")])
 def test_antigravity_archive_cannot_substitute_members_or_unverified_binary(
-    tmp_path, monkeypatch, change
+    tmp_path, monkeypatch, change, platform, architecture
 ):
     from tests.native.antigravity import provision
     from tests.support import provisioning
 
     def download_archive(url, path, digest):
-        assert url == provision.ARCHIVE_URL and digest == provision.ARCHIVE_SHA256
+        assert url == (provision.MAC_ARCHIVE_URL if platform == "darwin" else provision.ARCHIVE_URL)
+        assert digest == (
+            provision.MAC_ARCHIVE_SHA256 if platform == "darwin" else provision.ARCHIVE_SHA256
+        )
         with tarfile.open(path, "w:gz") as archive:
             member = tarfile.TarInfo("../escape" if change == "name" else "antigravity")
             member.size = 3
@@ -41,14 +45,19 @@ def test_antigravity_archive_cannot_substitute_members_or_unverified_binary(
                 archive.addfile(tarfile.TarInfo("unrelated"))
 
     monkeypatch.setattr(provisioning, "download", download_archive)
-    monkeypatch.setattr(provision, "BINARY_SIZE", 4 if change == "size" else 3)
+    monkeypatch.setattr(
+        provision,
+        "MAC_BINARY_SIZE" if platform == "darwin" else "BINARY_SIZE",
+        4 if change == "size" else 3,
+    )
     with pytest.raises(AssertionError if change == "binary" else ValueError):
-        provision.provision(tmp_path / "private")
+        provision.provision(tmp_path / "private", platform=platform, architecture=architecture)
     assert not (tmp_path / "escape").exists()
 
 
+@pytest.mark.parametrize("platform, architecture", [("linux", "aarch64"), ("darwin", "x86_64")])
 def test_antigravity_verified_member_is_data_only_and_destination_is_exclusive(
-    tmp_path, monkeypatch
+    tmp_path, monkeypatch, platform, architecture
 ):
     from tests.native.antigravity import provision
     from tests.support import provisioning
@@ -59,18 +68,23 @@ def test_antigravity_verified_member_is_data_only_and_destination_is_exclusive(
             member.size = 4
             archive.addfile(member, io.BytesIO(b"data"))
 
-    def verified(binary):
+    def verified(binary, **options):
         assert binary.read_bytes() == b"data"
+        assert options == (
+            {"platform": platform, "architecture": architecture} if platform == "darwin" else {}
+        )
         return {"clients": {"antigravity": {"synthetic_verified": True}}}
 
     monkeypatch.setattr(provisioning, "download", download_archive)
-    monkeypatch.setattr(provision, "BINARY_SIZE", 4)
+    monkeypatch.setattr(provision, "MAC_BINARY_SIZE" if platform == "darwin" else "BINARY_SIZE", 4)
     monkeypatch.setattr(provision, "manifest", verified)
     target = tmp_path / "private"
-    assert provision.provision(target) == {"synthetic_verified": True}
+    assert provision.provision(target, platform=platform, architecture=architecture) == {
+        "synthetic_verified": True
+    }
     assert (target / "antigravity").stat().st_mode & 0o777 == 0o700
     with pytest.raises(FileExistsError):
-        provision.provision(target)
+        provision.provision(target, platform=platform, architecture=architecture)
 
 
 def test_claude_uses_verified_linux_package_without_windows_postinstall_stub(tmp_path):
@@ -126,7 +140,10 @@ def test_archives_cannot_escape_destination(tmp_path, name, link):
         extract_node(archive, tmp_path / "output")
 
 
-def test_native_install_uses_lock_ci_without_hooks_or_user_environment(tmp_path, monkeypatch):
+@pytest.mark.parametrize("platform", ["linux", "darwin"])
+def test_native_install_uses_lock_ci_without_hooks_or_user_environment(
+    tmp_path, monkeypatch, platform
+):
     import subprocess
 
     node = tmp_path / "node"
@@ -136,17 +153,40 @@ def test_native_install_uses_lock_ci_without_hooks_or_user_environment(tmp_path,
         assert argv[:2] == npm_command(node, [])
         assert "ci" in argv and "--ignore-scripts" in argv
         assert set(kwargs["env"]) == {"HOME", "PATH"}
-        binary = client_executable(destination, "codex", "linux")
+        binary = client_executable(destination, "codex", platform)
         binary.parent.mkdir(parents=True)
         binary.write_text("synthetic pinned binary")
 
     monkeypatch.setattr(subprocess, "run", fake_run)
-    pin = install_client(node, destination, "codex", Path(__file__).parents[1] / "native/locks")
+    pin = install_client(
+        node, destination, "codex", Path(__file__).parents[1] / "native/locks", platform=platform
+    )
     assert pin["version"] == "0.165.0" and pin["sha256"]
     with pytest.raises(FileExistsError):
-        install_client(node, destination, "codex", Path(__file__).parents[1] / "native/locks")
+        install_client(
+            node,
+            destination,
+            "codex",
+            Path(__file__).parents[1] / "native/locks",
+            platform=platform,
+        )
     with pytest.raises(ValueError, match="Linux"):
-        client_executable(destination, "codex", "darwin")
+        client_executable(destination, "codex", "unsupported")
+
+
+@pytest.mark.parametrize(
+    "client, relative",
+    [
+        ("codex", "@openai/codex-darwin-x64/vendor/x86_64-apple-darwin/bin/codex"),
+        ("claude", "@anthropic-ai/claude-code-darwin-x64/claude"),
+        ("opencode", "@opencode/cli-darwin-x64/bin/opencode"),
+        ("pi", ".bin/pi"),
+    ],
+)
+def test_macos_intel_selects_locked_native_package_without_installer(tmp_path, client, relative):
+    assert client_executable(tmp_path, client, "darwin") == tmp_path / "node_modules" / relative
+    with pytest.raises(ValueError):
+        client_executable(tmp_path, client, "darwin", architecture="arm64")
 
 
 def test_arm64_keeps_exact_locked_candidates_and_refuses_unknown_clients(tmp_path):

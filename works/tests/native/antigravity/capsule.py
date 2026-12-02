@@ -1,4 +1,4 @@
-"""Explicit private Linux ARM gate against the current installed distribution."""
+"""Pinned Linux ARM/macOS Intel cases against the current installed distribution."""
 
 import hashlib
 import json
@@ -9,6 +9,7 @@ import tempfile
 from pathlib import Path
 
 import git_harness
+from tests.native.antigravity.provision import pin_path
 from tests.support.native_isolation import (
     enable_loopback,
     record_failure,
@@ -34,8 +35,12 @@ def current_runtime():
 
 def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
     assert not (checkpoint_only and delivery_only)
-    assert sys.platform == "linux" and platform.machine() == "aarch64"
-    assert Path("/.dockerenv").is_file(), "private Docker is required before client lookup"
+    assert (sys.platform, platform.machine()) in {
+        ("linux", "aarch64"),
+        ("darwin", "x86_64"),
+    }
+    if sys.platform == "linux":
+        assert Path("/.dockerenv").is_file(), "private Docker is required before client lookup"
     out.mkdir()
     support = Path(__file__).resolve().parent
     report = {
@@ -49,10 +54,10 @@ def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
     assert manifest, "provide an explicit Antigravity artifact manifest"
     value = json.loads(manifest.read_text())
     record = value["clients"]["antigravity"]
-    pin_path = support / "pin.json"
-    pin = json.loads(pin_path.read_text())
+    path = pin_path(sys.platform, platform.machine())
+    pin = json.loads(path.read_text())
     assert value["schema_version"] == 1 and all(record[k] == v for k, v in pin.items())
-    assert record["pin_sha256"] == digest(pin_path)
+    assert record["pin_sha256"] == digest(path)
     binary = Path(record["executable"]).resolve(strict=True)
     assert digest(binary) == pin["sha256"]
     enable_loopback()
@@ -80,8 +85,11 @@ def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
         if (root / "evidence").exists():
             shutil.copytree(root / "evidence", out / "observations")
         report["controller_exit"] = result.returncode
-        report["audit_bytes"] = trace.stat().st_size
-        report["audit_passed"] = True  # Existing audited runner rejects disallowed destinations.
+        if sys.platform == "linux":
+            report["audit_bytes"] = trace.stat().st_size
+            report["audit_passed"] = True  # Existing runner rejects disallowed destinations.
+        else:
+            report["os_confinement_passed"] = True  # Actual child denials are recorded above.
         report["current_runtime_unchanged"] = current_runtime() == report["current_runtime"]
         assert report["current_runtime_unchanged"]
         state = json.loads((out / "observations/controller.json").read_text())

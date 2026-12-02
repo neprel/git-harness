@@ -33,7 +33,12 @@ from .history import session_id
 from .wire import bytes_field, fields, integer_field, one, text_field
 
 PIN = "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64"
-SUPPORTED = sys.platform.startswith("linux") and platform.machine() in {"aarch64", "arm64"}
+MAC_INTEL = sys.platform == "darwin" and platform.machine() == "x86_64"
+if MAC_INTEL:
+    PIN = "3fb6ce2be2e39af040edb59e80ad8e975e2d9a6eba7892f99741f5543bfdc86d"
+SUPPORTED = (
+    sys.platform.startswith("linux") and platform.machine() in {"aarch64", "arm64"}
+) or MAC_INTEL
 LIMIT = 65536
 _process = psutil.Process
 _SERVICE = "/exa.language_server_pb.LanguageServerService/"

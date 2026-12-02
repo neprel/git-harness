@@ -310,7 +310,7 @@ def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
     workflows = {p.stem: json.loads(p.read_text()) for p in WORKFLOWS.glob("*.yml")}
     portable = workflows["_portable"]["jobs"]["portable"]
     assert portable["strategy"]["matrix"] == {
-        "os": ["ubuntu-latest", "macos-latest"],
+        "os": ["ubuntu-latest", "macos-15-intel"],
         "python": ["3.11", "3.12", "3.13"],
     }
     for name, workflow in workflows.items():
@@ -400,6 +400,41 @@ def test_native_foundation_never_executes_clients_outside_offline_docker():
     dockerfile = (PRODUCT / "tests/native/Dockerfile.foundation").read_text()
     assert "scripts/provision_native.py" in dockerfile
     assert "scripts/run_native.py" not in dockerfile and "pytest" not in dockerfile
+
+
+def test_mac_antigravity_candidate_preserves_reused_linux_native_gate():
+    from tests.support.acceptance import acceptance_nodes
+
+    workflow = json.loads((WORKFLOWS / "_native-acceptance.yml").read_text())
+    assert "workflow_dispatch" in workflow["on"]
+    mac = workflow["jobs"]["macos-antigravity"]
+    assert mac["runs-on"] == "macos-15-intel"
+    for caller, event, mac_only in (
+        (workflow["name"], "workflow_dispatch", True),
+        ("Release", "workflow_dispatch", False),
+        ("Release", "push", False),
+        ("CI", "push", False),
+        ("CI", "pull_request", False),
+    ):
+        for job, expected in (("macos-antigravity", mac_only), ("native-acceptance", not mac_only)):
+            condition = (
+                workflow["jobs"][job]["if"]
+                .replace("github.workflow", "caller")
+                .replace("github.event_name", "event")
+                .replace("&&", "and")
+                .replace("||", "or")
+            )
+            assert (
+                eval(condition, {"__builtins__": {}}, {"caller": caller, "event": event})
+                is expected
+            )
+    runs = [step["run"] for step in mac["steps"] if "run" in step]
+    assert len(runs) == 2
+    assert "scripts/provision_native.py" in runs[0] and "--client all" in runs[0]
+    assert "uv build" in runs[0] and "--no-deps --reinstall dist/*.whl" in runs[0]
+    assert "--client antigravity --suite acceptance" in runs[1]
+    assert "--inside" not in runs[1]  # The existing runner must apply confinement first.
+    assert len(acceptance_nodes("antigravity")) == 2
 
 
 @pytest.mark.parametrize("denied", [True, False])

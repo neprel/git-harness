@@ -5,6 +5,7 @@ import os
 import resource
 import secrets
 import shlex
+import shutil
 import subprocess
 import sys
 import time
@@ -432,6 +433,7 @@ def install_history(root, cwd, environment):
 
 def main(root, binary, *, checkpoint_only=False, delivery_only=False):
     assert not (checkpoint_only and delivery_only)
+    root = root.resolve()
     resource.setrlimit(resource.RLIMIT_FSIZE, (2 * 1024**2,) * 2)
     assert not root.exists()
     root.mkdir(mode=0o700)
@@ -450,6 +452,10 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
     ):
         (root / folder).mkdir(mode=0o700)
     (root / "bin/agy").symlink_to(binary)
+    if sys.platform == "darwin":
+        renderer = shutil.which("tmux", path="/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin")
+        assert renderer is not None, "private renderer requires the existing tmux tool"
+        (root / "bin/tmux").symlink_to(Path(renderer).resolve())
     environment = {
         "HOME": str(root / "home"),
         "PATH": f"{root / 'bin'}:{Path(sys.executable).parent}:/usr/bin:/bin",

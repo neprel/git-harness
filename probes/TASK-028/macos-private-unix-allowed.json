@@ -1,0 +1,9 @@
+{
+  "unix_socket_loopback": true,
+  "loopback": "connected",
+  "child_denials": {
+    "ipv4": 1,
+    "ipv6": 1,
+    "dns": 1
+  }
+}
