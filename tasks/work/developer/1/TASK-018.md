@@ -2075,3 +2075,17 @@ totaldeadline/nonsend/productionownership-runtime untouchedAST.116focusedPASS
 image/push/manual; oldunderlyingcausesUNKNOWN/018OPEN.
 
 Currentdab9 full3454PASS/18Nativedeselected/52warnings/108.03s/4551of5348truebranches85.097;116focusedPASS3.41s/Ruff299/map-workflowlint0. [Validation](../../../../probes/TASK-018/hosted-d6bf/phase-validation.json). Runtime/Native/scripts/workflows unchangedd6bf andpackageinputs identical9f620/prior29checksapply. Only2affectedtestfunctions changed;54otherfunctions/dedicatedshorttotaldeadline-nonsendcontrols unchangedAST. No localNative/image/push/manual; exactsource review pending/oldcausesUNKNOWN/018OPEN.
+
+Manager source clarification: EOF lost-ACK test has no approved500ms host SLA. Replace only postclose0.5 assertion with the existing requested normal timeout15s; actualonebody/UNCERTAIN/no retry and dedicatedshorttotal/socket deadlines retained. Sourceoriginalreview updated; newcurrent verification follows, no runtime/default change or Native replay.
+
+
+### Effect-phase fixture source review — reviewer/1
+
+Exactdab9a578 phase logic qualified/116 independent controls3.98s/Ruff299/map/
+workflow lint; executor3454rawJUnit/85.097 recomputed/54otherfunctions unchanged.
+[Review/finding R1](../../../../probes/TASK-018/hosted-d6bf/review-phase-fixtures.md).
+R1: post-fault0.5s wall assertion has no approved response SLA; retain realbodyEOF/
+UNCERTAIN/onerequest/no retry/finite requestedbudget, remove extra timing criterion
+without arbitrary wait; dedicated short socket/total tests stay. No productchange.
+NativeALL11PASS live15572191284 digest/head/sixJSON verified; oldcausesUNKNOWN.
+MinimalR1source review next/no Native-image/push/dispatch/manual; whole018OPEN.

@@ -1,0 +1,20 @@
+{
+  "source_revision": "dab9a578",
+  "unchanged_other_functions_ast": 54,
+  "runtime_native_scripts_workflows_unchanged": true,
+  "native_head": "d6bf2240d1a327c791aba1f9d314ab2b3252b72b",
+  "artifact_id": 15572191284,
+  "zip_sha256": "d1a254fd0778f554eb34434a3edca9fa8b3213de02f7654ddcaafcb971b5f57b",
+  "live_digest_head_run_verified": true,
+  "six_saved_json_match_archive": true,
+  "native_totals": {
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "source_phase_logic_consistent": true,
+  "remaining_finding": "untraced 0.5s post-fault wall-clock performance assertion",
+  "old_causes_unknown": true,
+  "reviewer_native_executions": 0
+}

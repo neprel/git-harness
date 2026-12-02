@@ -5,6 +5,16 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 dab9effectphase logic qualified/116tests3.98s/Ruff299/map/workflow;
+executor3454rawJUnit/85.097recomputed/54otherfunctionsASTunchanged. R1remaining:
+post-fault0.5s wallassertuntracedSLA inclshutdown/scheduling; retainactualonebodyEOF/
+UNCERTAIN/no retry/normalfinite15budget, removeextraspeedcriterion/no arbitrary
+wait; dedicatedshortsocket/totalbudget controlsunchanged. AgyrealPopen=>oneIObudget/
+real>LIMITvs0 bytes/onechildreap valid. NativeALL11PASS verifiedlive15572191284
+head-digest+6JSON/oldCIcausesUNKNOWN. hosted-d6bf review-phase-fixtures/task+
+6artifactssaved. ExactminimalR1deltareview beforemanagernextgate; no Native-image/
+push/dispatch/manual/cancellation; whole018OPEN/016waits/preserveownerpeer+history.
+
 CURRENT TASK018 d6bfCI46813008861Mac312 job1432276701823452PASS2FAIL verified
 livehead/run/failure+73453B SHAd6b22a6d. Agy2sstartedFALSE/countassertNOTreached;
 Claude0.05TOTALUNAVAILABLE/requestbytesNOTobserved; exactpaths/causesUNKNOWN.
