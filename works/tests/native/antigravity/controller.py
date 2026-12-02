@@ -154,6 +154,7 @@ class Actor:
         self.reply_sources = {}
         self.watch_facts = {}
         self.read_error = 0
+        self.read_calls, self.read_result, self.read_events = 0, 0, None
         self.view = View(
             [
                 str(binary),
@@ -246,16 +247,20 @@ class Actor:
         ]
 
     def replied(self, marker, session):
+        self.read_calls += 1
         try:
             result = HARNESSES["antigravity"].read_history(ReadHistoryRequest(session, 1))
         except HistoryConflict:
             self.read_error = 1  # Existing caught HistoryConflict; no error text.
+            self.read_result, self.read_events = 1, None
             if marker == wire.WATCH_REPLY:
                 self.watch_facts.update(watch_history_conflict=True, watch_reply_read_success=False)
             return False  # Finite wait; never a synthetic reply or message retry.
         self.read_error = 0
+        self.read_result, self.read_events = 3, None
         assert result.session.session_id == self.sid
         self.last_read_events = result.events
+        self.read_result, self.read_events = 2, len(result.events)
         source = reply_evidence(marker, result.events)
         if marker == wire.WATCH_REPLY:
             self.watch_facts.update(
@@ -385,20 +390,38 @@ def call(cwd, environment, arguments):
             ),
         }
         for line in lines:
-            prefix = "git-harness: Antigravity pre-send: "
+            prefix = "git-harness: Antigravity native send: "
             if not line.startswith(prefix):
                 continue
             with suppress(ValueError, TypeError):
                 fact = json.loads(line.removeprefix(prefix))
                 if (
-                    set(fact) == {"stage", "error", "budget_expired"}
+                    set(fact) == {"stage", "error", "budget_expired", "started", "reply_kind"}
                     and type(fact["stage"]) is int
-                    and 0 <= fact["stage"] <= 10
+                    and 0 <= fact["stage"] <= 12
                     and type(fact["error"]) is int
                     and fact["error"] in {*range(14), 99}
                     and type(fact["budget_expired"]) is bool
+                    and type(fact["started"]) is bool
+                    and type(fact["reply_kind"]) is int
+                    and 0 <= fact["reply_kind"] <= 3
                 ):
                     error.observation.update({"send_" + key: value for key, value in fact.items()})
+        for line in lines:
+            prefix = "git-harness: Antigravity RPC: "
+            if not line.startswith(prefix):
+                continue
+            with suppress(ValueError, TypeError):
+                fact = json.loads(line.removeprefix(prefix))
+                if (
+                    set(fact) == {"phase", "status", "content_type", "error"}
+                    and all(type(value) is int for value in fact.values())
+                    and fact["phase"] in {1, 2}
+                    and (fact["status"] == 0 or 100 <= fact["status"] <= 599)
+                    and 0 <= fact["content_type"] <= 3
+                    and 0 <= fact["error"] <= 3
+                ):
+                    error.observation.update({"rpc_" + key: value for key, value in fact.items()})
         raise
     return result
 
@@ -613,7 +636,9 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
         },
         None,
     )
-    deadline = time.monotonic() + 45
+    setup_started = time.monotonic()
+    deadline = setup_started + 45
+    active_started = None
     with wire.fixture(
         str(target.path), checkpoint_only=checkpoint_only, delivery_only=delivery_only
     ) as provider:
@@ -624,6 +649,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
             configure(root, cwd, environment)
             assert "Git Harness" in call(cwd, caller, ["prime"]).stdout
             actor = Actor(root, binary, environment, cwd)
+            active_started = time.monotonic()
             report["stage"] = "seed-primary"
             sent, enabled = checkpoint_only, False
             watch = timer = None
@@ -943,8 +969,27 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                 error_file=Path(traceback.extract_tb(error.__traceback__)[-1].filename).name,
             )
         finally:
+            observed_at = time.monotonic()
             provider.release_first.set()
-            report["failure_observation"] = dict(report.get("command_observation", {}))
+            report["failure_observation"] = {
+                **report.get("command_observation", {}),
+                "setup_ms": int(
+                    ((observed_at if active_started is None else active_started) - setup_started)
+                    * 1000
+                ),
+                "active_ms": int((observed_at - active_started) * 1000)
+                if active_started is not None
+                else None,
+                "provider_main": provider.main,
+                "provider_aux": provider.aux,
+                "provider_responses_written": len(provider.written_turns),
+                "provider_response_write_errors": len(provider.failed_writes),
+                "provider_refused_count": len(provider.rejected),
+                "deadline_exhausted": observed_at >= deadline,
+            }
+            report["failure_observation"].update(
+                {"refusal_" + key: value for key, value in provider.last_refusal.items()}
+            )
             if actor is not None:
                 last_probe = locals().get("state")
                 available = getattr(last_probe, "available", None)
@@ -958,25 +1003,19 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                         "native_idle": phase == "idle",
                         "native_busy": phase == "busy",
                         "history_read_error": actor.read_error,
+                        "history_read_calls": actor.read_calls,
+                        "history_read_result": actor.read_result,
+                        "history_read_events": actor.read_events,
+                        "native_exited": actor.view.status is not None,
                     }
                 )
             if actor is not None and not checkpoint_only:
                 observed = {
                     **report["failure_observation"],
-                    "provider_main": provider.main,
-                    "provider_aux": provider.aux,
-                    "provider_responses_written": len(provider.written_turns),
-                    "provider_response_write_errors": len(provider.failed_writes),
                     "provider_watch_response_written": 3 in provider.written_turns,
                     "watcher_started": watch is not None,
                     "timer_started": timer is not None,
-                    "deadline_exhausted": time.monotonic() >= deadline,
-                    "native_exited": actor.view.status is not None,
                 }
-                observed["provider_refused_count"] = len(provider.rejected)
-                observed.update(
-                    {"refusal_" + key: value for key, value in provider.last_refusal.items()}
-                )
                 observed.update(timer_log_facts(root / "timer.log"))
                 with suppress(Exception):
                     rows = workers(actor)

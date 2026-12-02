@@ -117,6 +117,30 @@ def _unary(host, port, credential, method, payload, budget):
     connection = http.client.HTTPConnection(host, port, timeout=budget.remaining())
     connection.response_class = _CompleteResponse
     timer, started = None, False
+    http_status, content_type = 0, None
+
+    def unverified(error=0):
+        with contextlib.suppress(OSError, ValueError):
+            print(
+                "git-harness: Antigravity RPC: "
+                + json.dumps(
+                    {
+                        "phase": 1 if method == _MODEL_CONFIG else 2,
+                        "status": http_status,
+                        "content_type": 0
+                        if content_type is None
+                        else 1
+                        if content_type == "application/proto"
+                        else 3
+                        if content_type == ""
+                        else 2,
+                        "error": error,
+                    }
+                ),
+                file=sys.stderr,
+            )
+        return started, None
+
     try:
         connection.connect()
         owned_socket = connection.sock
@@ -146,11 +170,12 @@ def _unary(host, port, credential, method, payload, budget):
         )
         response = connection.getresponse()
         if (
-            response.status != 200
-            or response.getheader("Content-Type", "").split(";", 1)[0] != "application/proto"
+            (http_status := response.status) != 200
+            or (content_type := response.getheader("Content-Type", "").split(";", 1)[0])
+            != "application/proto"
             or response.getheader("Content-Encoding", "identity") != "identity"
         ):
-            return started, None
+            return unverified()
         lengths = response.headers.get_all("Content-Length", [])
         transfers = response.headers.get_all("Transfer-Encoding", [])
         if (
@@ -161,24 +186,26 @@ def _unary(host, port, credential, method, payload, budget):
             or transfers
             and transfers[0].lower() != "chunked"
         ):
-            return started, None
+            return unverified()
         length = None
         if lengths:
             if not lengths[0].isascii() or not lengths[0].isdecimal():
-                return started, None
+                return unverified()
             length = int(lengths[0])
             if length > _MAX_CONFIG:
-                return started, None
+                return unverified()
         # read(amt) may return a short declared-length response without raising.
         # A validated finite Content-Length permits read() to enforce exact EOF.
         # Chunked/close-delimited bodies remain bounded and deadline-controlled.
         body = response.read() if length is not None else response.read(_MAX_CONFIG + 1)
         budget.remaining()
         if len(body) > _MAX_CONFIG or length is not None and len(body) != length:
-            return started, None
+            return unverified()
         return started, body
-    except (OSError, http.client.HTTPException, GitHarnessError, ValueError):
-        return started, None
+    except (OSError, http.client.HTTPException, GitHarnessError, ValueError) as error:
+        return unverified(
+            2 if isinstance(error, GitHarnessError) else 3 if isinstance(error, ValueError) else 1
+        )
     finally:
         if timer is not None:
             timer.cancel()
@@ -190,24 +217,25 @@ def send_configured(session, message, expected_owner, timeout):
     """Normal TUI native request with CURRENT launch model; no inference/bootstrap."""
     from . import runtime
 
-    started, stage, budget = False, 0, None
+    started, stage, budget, reply_kind = False, 0, None, 0
 
     def unverified(error=0):
         # Private source categories only. Diagnostic I/O must not replace outcome.
-        if not started:
-            with contextlib.suppress(OSError, ValueError):
-                print(
-                    "git-harness: Antigravity pre-send: "
-                    + json.dumps(
-                        {
-                            "stage": stage,
-                            "error": error,
-                            "budget_expired": budget is not None
-                            and time.monotonic() >= budget.deadline,
-                        }
-                    ),
-                    file=sys.stderr,
-                )
+        with contextlib.suppress(OSError, ValueError):
+            print(
+                "git-harness: Antigravity native send: "
+                + json.dumps(
+                    {
+                        "stage": stage,
+                        "error": error,
+                        "started": started,
+                        "reply_kind": reply_kind,
+                        "budget_expired": budget is not None
+                        and time.monotonic() >= budget.deadline,
+                    }
+                ),
+                file=sys.stderr,
+            )
         return ConfiguredSend(started)
 
     try:
@@ -269,14 +297,17 @@ def send_configured(session, message, expected_owner, timeout):
             + bytes_field(5, config)
         )
         started, response = _unary(hosts[0], port, credential, _SEND, payload, budget)
+        reply_kind = 1 if response is None else 2 if response == b"" else 3
         # The scoped LS response is empty. This is native method success, not
         # the unrelated remote-proxy response or the old recipient/content echo.
         if response != b"":
             return unverified()
+        stage = 11
         if runtime.selected_model(session, budget.remaining()) != selected:
-            return ConfiguredSend(started)
+            return unverified()
+        stage = 12
         if not _same(process, session):
-            return ConfiguredSend(started)
+            return unverified()
         return ConfiguredSend(started, True)
     except (
         OSError,

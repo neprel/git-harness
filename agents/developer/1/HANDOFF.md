@@ -1,3 +1,18 @@
+# CURRENT TASK028 possible-admission PASSIVE facts ready original source review
+
+Nativeunverifiedfacts nowstartedTrue too: SEND/postmodel11/postowner12/replykind
+None1empty2nonempty3; samebudget. RPCrefusal alreadyreadHTTPstatus/type/error
+closedcodes, NoneNOTnoHTTPresponse/no newheader/body/request. SameConfiguredSend/
+HTTPtuples/no retry/fallback/silentsuccess/IOwritefailureoutcomepreserved.
+Bothcasecachedproviderwrite/error/refusal +same-originsetup/active ms/history
+existingreadcall/result/eventcounts, no newread. Original2/5/45/60/report2048same.
+Final273PASS10.06s/Ruff4/wholeNativeASTreversal/wholeActorreadcounterreversal/
+mainconditionscalls/deadlineoriginPASS; maxaugmentedactualrecord1881<2048.
+probes/TASK028/agy-unconfirmed-observations.md+controls/logs. Commitcoherentpaths
+thenoriginalreviewerpartialconsultation; managerONE2casehosted onlyafterPASS.
+No localNative/hosted/push/dispatch/fixclaim; alloldFAILs/taskWORK/016HELD/LICENSEfac6.
+Counts sampled AFTERexistingrelease_first.set, notatomic/beforecleanup proof.
+
 # CURRENT TASK028 delegate/stage46879365747 FAILED2/2
 
 Exact154f8023 verified art15603075601 ZIP90ff3406 verified; evidence

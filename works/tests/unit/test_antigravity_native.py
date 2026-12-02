@@ -426,15 +426,19 @@ def test_catalog_failure_or_selection_change_is_definite_no_send(
     monkeypatch.setattr(native, "_unary", unary)
     assert native.send_configured(session, "one", session.owner, 1) == native.ConfiguredSend(False)
     assert calls == [native._MODEL_CONFIG]
-    fact = json.loads(capsys.readouterr().err.removeprefix("git-harness: Antigravity pre-send: "))
+    fact = json.loads(
+        capsys.readouterr().err.removeprefix("git-harness: Antigravity native send: ")
+    )
     assert fact == {
         "stage": {"catalog_error": 6, "invalid_catalog": 7, "selection": 8, "owner": 9}[change],
         "error": 2 if change == "invalid_catalog" else 0,
         "budget_expired": False,
+        "started": False,
+        "reply_kind": 0,
     }
 
 
-@pytest.mark.parametrize("change", ["missing_reply", "wrong_reply", "selection", "owner"])
+@pytest.mark.parametrize("change", ["missing_reply", "wrong_reply", "selection", "owner", "budget"])
 def test_send_started_without_current_confirmed_success_is_uncertain_no_retry(
     selected_current, monkeypatch, change, capsys
 ):
@@ -449,6 +453,8 @@ def test_send_started_without_current_confirmed_success_is_uncertain_no_retry(
             selected[0] = "changed-model"
         if change == "owner":
             process.create_time = lambda: 6
+        if change == "budget":
+            budget.deadline = native.time.monotonic() - 1
         return (
             True,
             None if change == "missing_reply" else b"\x08\x01" if change == "wrong_reply" else b"",
@@ -457,7 +463,28 @@ def test_send_started_without_current_confirmed_success_is_uncertain_no_retry(
     monkeypatch.setattr(native, "_unary", unary)
     assert native.send_configured(session, "one", session.owner, 1) == native.ConfiguredSend(True)
     assert calls == [native._MODEL_CONFIG, native._SEND]
-    assert capsys.readouterr().err == ""
+    fact = json.loads(
+        capsys.readouterr().err.removeprefix("git-harness: Antigravity native send: ")
+    )
+    assert fact == {
+        "stage": {
+            "missing_reply": 10,
+            "wrong_reply": 10,
+            "selection": 11,
+            "owner": 12,
+            "budget": 11,
+        }[change],
+        "error": 8 if change == "budget" else 0,
+        "budget_expired": change == "budget",
+        "started": True,
+        "reply_kind": {
+            "missing_reply": 1,
+            "wrong_reply": 3,
+            "selection": 2,
+            "owner": 2,
+            "budget": 2,
+        }[change],
+    }
 
 
 @pytest.mark.parametrize("change", ["credential", "listeners"])
@@ -472,11 +499,15 @@ def test_pre_send_missing_owned_inputs_have_distinct_fixed_stages(
         process.net_connections = lambda **kwargs: []
     monkeypatch.setattr(native, "_unary", lambda *args: calls.append(args))
     assert native.send_configured(session, "one", session.owner, 1) == native.ConfiguredSend(False)
-    fact = json.loads(capsys.readouterr().err.removeprefix("git-harness: Antigravity pre-send: "))
+    fact = json.loads(
+        capsys.readouterr().err.removeprefix("git-harness: Antigravity native send: ")
+    )
     assert fact == {
         "stage": 3 if change == "credential" else 4,
         "error": 0 if change == "credential" else 2,
         "budget_expired": False,
+        "started": False,
+        "reply_kind": 0,
     }
     assert not calls
 
@@ -499,19 +530,28 @@ def test_pre_send_existing_error_and_budget_categories_do_not_export_values(
         session, "PRIVATE_MESSAGE", session.owner, timeout
     ) == native.ConfiguredSend(False)
     text = capsys.readouterr().err
-    fact = json.loads(text.removeprefix("git-harness: Antigravity pre-send: "))
-    assert fact == {"stage": 1, "error": 8 if timeout == 0 else 12, "budget_expired": timeout == 0}
+    fact = json.loads(text.removeprefix("git-harness: Antigravity native send: "))
+    assert fact == {
+        "stage": 1,
+        "error": 8 if timeout == 0 else 12,
+        "budget_expired": timeout == 0,
+        "started": False,
+        "reply_kind": 0,
+    }
     assert "PRIVATE_" not in text and not calls
 
 
-def test_pre_send_diagnostic_write_failure_preserves_original_outcome(
-    selected_current, monkeypatch
+@pytest.mark.parametrize("started", [False, True])
+def test_unconfirmed_diagnostic_write_failure_preserves_original_outcome(
+    selected_current, monkeypatch, started
 ):
     (session, _, _, _, _), _ = selected_current
     calls = []
 
     def unary(*args):
         calls.append(args[3])
+        if started and args[3] == native._MODEL_CONFIG:
+            return True, catalog_entry("current-model", 777)
         return True, None
 
     def broken(*args, **kwargs):
@@ -519,12 +559,18 @@ def test_pre_send_diagnostic_write_failure_preserves_original_outcome(
 
     monkeypatch.setattr(native, "_unary", unary)
     monkeypatch.setattr(native, "print", broken, raising=False)
-    assert native.send_configured(session, "one", session.owner, 1) == native.ConfiguredSend(False)
-    assert calls == [native._MODEL_CONFIG]
+    assert native.send_configured(session, "one", session.owner, 1) == native.ConfiguredSend(
+        started
+    )
+    assert calls == ([native._MODEL_CONFIG, native._SEND] if started else [native._MODEL_CONFIG])
 
 
-@pytest.mark.parametrize("mode", ["success", "redirect", "slow_header", "slow_body"])
-def test_connect_unary_has_exact_route_no_retry_and_total_socket_deadline(mode, monkeypatch):
+@pytest.mark.parametrize(
+    "mode", ["success", "redirect", "wrong_type", "missing_type", "slow_header", "slow_body"]
+)
+def test_connect_unary_has_exact_route_no_retry_and_total_socket_deadline(
+    mode, monkeypatch, capsys
+):
     import contextlib
     import threading
     import time
@@ -559,7 +605,11 @@ def test_connect_unary_has_exact_route_no_retry_and_total_socket_deadline(mode, 
                         time.sleep(0.02)
                 return
             self.send_response(200)
-            self.send_header("Content-Type", "application/proto")
+            if mode != "missing_type":
+                self.send_header(
+                    "Content-Type",
+                    "PRIVATE_MEDIA_TYPE" if mode == "wrong_type" else "application/proto",
+                )
             self.send_header("Content-Length", "0")
             self.end_headers()
 
@@ -584,6 +634,27 @@ def test_connect_unary_has_exact_route_no_retry_and_total_socket_deadline(mode, 
         assert started and body == (b"" if mode == "success" else None)
         assert time.monotonic() - before < 0.4
         assert observed == [(native._SERVICE + native._SEND, b"native request", "LOCAL_TEST_ONLY")]
+        diagnostic = capsys.readouterr().err
+        if mode == "success":
+            assert diagnostic == ""
+        else:
+            fact = json.loads(diagnostic.removeprefix("git-harness: Antigravity RPC: "))
+            assert fact["phase"] == 2
+            assert fact["status"] == (
+                302 if mode == "redirect" else 0 if mode == "slow_header" else 200
+            )
+            assert (
+                fact["content_type"]
+                == {
+                    "redirect": 0,
+                    "slow_header": 0,
+                    "slow_body": 1,
+                    "wrong_type": 2,
+                    "missing_type": 3,
+                }[mode]
+            )
+            assert fact["error"] in ({1, 2} if mode.startswith("slow") else {0})
+            assert "PRIVATE_" not in diagnostic and "LOCAL_TEST_ONLY" not in diagnostic
     finally:
         server.shutdown()
         server.server_close()

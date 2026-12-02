@@ -647,3 +647,60 @@ Before cleanup Main1/Aux1/written0/refused0/deadline exhausted/no workers; after
 cleanup Main2/Aux1. Actual request/response/admission ordering remains unproved;
 possible admission requires no retry/fallback. Both cases fail; all prior failure
 chains retained. No source change/retry/new run inferred; TASK028work/016held.
+
+
+### Latest hosted evidence classification — original reviewer/1
+
+Read-only live run/head/artifact/bytes verification confirms46879365747.
+Exit5/status4/reason13 maps ConfiguredSend(started=True,confirmed=False); SEND
+attempted, acceptance unproved. No pre-start frame is expected after possible
+admission, so no diagnostic repair/retry/fallback. Source permits missing/nonempty
+RPC reply or post-SEND model/owner/budget failure; exact path remains unknown.
+Provider Main1->2 after failure cleanup starts means validate(turn1) accepted
+exact seed/reply/sender envelope/order before increment. This establishes valid
+follow-up context only, not response completion or a confirmed native result.
+Both cached callbacks2/failed0/after_status complete. Checkpoint seed/busy failure
+lacks provider-write/timing facts; history_read_error0 need not mean read. No new
+definite source defect established; FAIL2/2/TASK028work/016held retained.
+Reviewer made no source/metadata edits, native execution or retry.
+
+
+### Minimum possible-admission and checkpoint observations — manager/1
+
+Authorize the existing closed diagnostic codes for started=True/unconfirmed too:
+SEND versus post-model/post-owner phase, None/empty/nonempty returned reply category
+and the same passive budget snapshot. Preserve started/confirmed classification,
+exit5, no retry/fallback and silent success; these facts supply no delivery authority.
+Both cases may share already-collected provider write/error/refusal counts and
+passive setup/active phase elapsed time. Existing history read calls/result-kind/
+event count may be counted without an added read, distinguishing no read from
+no matching reply. Use only fixed codes/scalars, no raw body/token/model/address,
+new native/OS request, framework or report-bound increase. Focused controls and
+original source consultation precede one manager-coordinated diagnostic run.
+
+At this checkpoint keep2s/5s/45s/60s unchanged so the existing failure remains
+observable. Positive normal DEFAULTS.timeout15 and coherent wrapper/barrier
+budgets remain a test-policy candidate after these phase facts; do not claim
+that increasing a timeout resolves the unknown native path. All prior failures
+and unfinished task states remain. No local native client or release action.
+
+
+### Possible-admission/checkpoint passive source prepared — developer/1
+
+Extended closed send facts to started/unconfirmed, stage11post-model/12post-owner
+and None/empty/nonempty reply kind. Added only already-read HTTPstatus/type
+categories on _unary refusal (None means unverified, not no HTTP response); no
+additional header/body/native read/request. Existing short-circuit ordering and
+ConfiguredSend/RPC tuples, classification/no retry/fallback/silent success remain.
+Both cases share cached provider writes/errors/refusals, same-origin setup/active
+elapsed time and existing read call/result/event counts. Counts are sampled after
+existing cleanup release_first.set and are not atomic ordering proof; earlier
+'before cleanup' shorthand meant before final close, not before cleanup begins.
+Final273PASS10.06s/four-file lint-format PASS. Whole Native passive-reversal/Actor
+read-counter reversal and all main guards/calls/subprocess5/originaldeadline45/
+providerbarrier5/outer60/reportlimit2048/workflows verified unchanged. Maximum
+augmented retained failure1881bytes. Reproduction/fixed-code meanings/evidence:
+`probes/TASK-028/agy-unconfirmed-observations.md` and linked controls/logs.
+Original reviewer partial consultation next; all2/5/45/60 retained. No developer
+Native/hosted/push/dispatch/retry; all prior actual failures retained, taskWORK
+and016HELD. No new behavioral repair or native acceptance is claimed.

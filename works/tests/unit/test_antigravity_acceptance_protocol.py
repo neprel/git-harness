@@ -57,10 +57,13 @@ def test_failed_command_keeps_fixed_pre_send_facts_and_final_public_reason(
 
     from tests.native.antigravity import controller
 
-    fact = {"stage": 6, "error": 0, "budget_expired": True}
+    fact = {"stage": 6, "error": 0, "budget_expired": True, "started": False, "reply_kind": 0}
+    rpc = {"phase": 2, "status": 200, "content_type": 2, "error": 0}
     if invalid:
         fact["stage"] = "PRIVATE_MODEL"
-    stderr = "git-harness: Antigravity pre-send: " + json.dumps(fact) + "\n"
+        rpc["status"] = "PRIVATE_STATUS"
+    stderr = "git-harness: Antigravity RPC: " + json.dumps(rpc) + "\n"
+    stderr += "git-harness: Antigravity native send: " + json.dumps(fact) + "\n"
     stderr += (
         "unavailable: PRIVATE_TARGET via native: Antigravity current native model is unverified\n"
     )
@@ -72,10 +75,21 @@ def test_failed_command_keeps_fixed_pre_send_facts_and_final_public_reason(
     with pytest.raises(AssertionError) as error:
         controller.call(tmp_path, {}, ["message", "PRIVATE_INPUT", "--timeout", "2s"])
     output = error.value.observation
+    assert {key: value for key, value in output.items() if key.startswith("rpc_")} == (
+        {} if invalid else {"rpc_" + key: value for key, value in rpc.items()}
+    )
     assert output["command_returncode"] == 3
     assert output["command_status"] == 1 and output["command_reason"] == 12
     assert {key: value for key, value in output.items() if key.startswith("send_")} == (
-        {} if invalid else {"send_stage": 6, "send_error": 0, "send_budget_expired": True}
+        {}
+        if invalid
+        else {
+            "send_stage": 6,
+            "send_error": 0,
+            "send_budget_expired": True,
+            "send_started": False,
+            "send_reply_kind": 0,
+        }
     )
     assert "PRIVATE_" not in json.dumps(output)
 
@@ -180,6 +194,7 @@ def test_existing_caught_history_conflict_is_cached_without_an_extra_read(monkey
 
     actor = controller.Actor.__new__(controller.Actor)
     actor.sid, actor.watch_facts, actor.reply_sources = "original", {}, {}
+    actor.read_calls, actor.read_result, actor.read_events = 0, 0, None
     calls = []
 
     def read(request):
@@ -192,8 +207,86 @@ def test_existing_caught_history_conflict_is_cached_without_an_extra_read(monkey
     session = SimpleNamespace(session_id="original")
     assert actor.replied(p.REPLY, session) is False
     assert actor.read_error == 1 and len(calls) == 1
+    assert (actor.read_calls, actor.read_result, actor.read_events) == (1, 1, None)
     assert actor.replied(p.REPLY, session) is False
     assert actor.read_error == 0 and len(calls) == 2
+    assert (actor.read_calls, actor.read_result, actor.read_events) == (2, 2, 0)
+
+
+@pytest.mark.parametrize("checkpoint", [True, False])
+def test_both_case_failure_reports_share_cached_provider_and_phase_facts(
+    monkeypatch, tmp_path, checkpoint
+):
+    import os
+    from contextlib import contextmanager
+    from types import SimpleNamespace
+
+    from tests.native.antigravity import controller
+
+    @contextmanager
+    def fixture(*args, **kwargs):
+        yield SimpleNamespace(
+            server_port=1,
+            release_first=SimpleNamespace(set=lambda: None),
+            main=1,
+            aux=1,
+            requests=[],
+            rejected=[],
+            written_turns={0},
+            failed_writes=set(),
+            last_refusal={},
+        )
+
+    class Actor:
+        def __init__(self, root, binary, environment, cwd):
+            self.root, self.cwd, self.environment = root, cwd, environment
+            self.target = SimpleNamespace(path=cwd / ".sessions/chosen.json")
+            self.sid, self.reply_sources, self.watch_facts = "fixture", {}, {}
+            self.read_error, self.read_calls, self.read_result, self.read_events = 0, 0, 0, None
+            self.actions, self.submission = [], {}
+            self.view = SimpleNamespace(
+                status=None,
+                pid=os.getpid(),
+                birth=1,
+                renderer=SimpleNamespace(cursor=lambda: (0, 0)),
+                close=lambda: False,
+            )
+
+        def frame(self):
+            raise ValueError("PRIVATE_FRAME_FAILURE")
+
+        def stops(self):
+            return []
+
+    monkeypatch.setattr(controller.wire, "fixture", fixture)
+    monkeypatch.setattr(controller, "Actor", Actor)
+    monkeypatch.setattr(controller, "configure", lambda *args: None)
+    monkeypatch.setattr(controller, "call", lambda *args: SimpleNamespace(stdout="Git Harness"))
+    monkeypatch.setattr(controller, "workers", lambda *args: [])
+    monkeypatch.setattr(controller, "events", lambda *args: [])
+    monkeypatch.setattr(controller, "read_facts", lambda *args: {})
+    monkeypatch.setattr(controller.resource, "setrlimit", lambda *args: None)
+    monkeypatch.setattr(controller.shutil, "which", lambda *args, **kwargs: "/usr/bin/true")
+    clock = iter([10.0, 13.0, 14.0, 15.0])
+    monkeypatch.setattr(controller, "time", SimpleNamespace(monotonic=lambda: next(clock)))
+    root = tmp_path / "case"
+    assert (
+        controller.main(
+            root,
+            tmp_path / "unexecuted.data",
+            checkpoint_only=checkpoint,
+            delivery_only=not checkpoint,
+        )
+        == 1
+    )
+    report = json.loads((root / "evidence/controller.json").read_text())
+    facts = report["failure_observation"]
+    assert facts["setup_ms"] == 3000 and facts["active_ms"] == 2000
+    assert facts["deadline_exhausted"] is False
+    assert facts["provider_main"] == facts["provider_responses_written"] == 1
+    assert facts["provider_response_write_errors"] == facts["provider_refused_count"] == 0
+    assert facts["history_read_calls"] == facts["history_read_result"] == 0
+    assert facts["history_read_events"] is None
 
 
 @pytest.mark.parametrize("checkpoint", [True, False])
@@ -222,6 +315,9 @@ def test_failed_config_before_actor_keeps_command_facts_in_both_cases(
             aux=0,
             requests=[],
             rejected=[],
+            written_turns=set(),
+            failed_writes=set(),
+            last_refusal={},
         )
 
     monkeypatch.setattr(controller.subprocess, "run", run)
@@ -246,6 +342,11 @@ def test_failed_config_before_actor_keeps_command_facts_in_both_cases(
     assert observation["failed_command"] == "config"
     assert observation["command_returncode"] == 1
     assert observation["command_elapsed_ms"] >= 0
+    assert observation["setup_ms"] >= 0 and observation["active_ms"] is None
+    assert observation["provider_main"] == observation["provider_responses_written"] == 0
+    assert (
+        observation["provider_response_write_errors"] == observation["provider_refused_count"] == 0
+    )
     assert "probe_observed" not in observation  # Actor was never created.
     facts = record_failure(root / "evidence", "antigravity-checkpoint", {"controller": report})
     assert facts["observation"] == {

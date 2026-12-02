@@ -1,0 +1,87 @@
+{
+  "limit": 2048,
+  "largest_bytes": 1881,
+  "observed_reports_augmented": [
+    {
+      "report": "hosted-intel-agy",
+      "case": "antigravity-checkpoint",
+      "bytes": 726
+    },
+    {
+      "report": "hosted-intel-agy",
+      "case": "antigravity-delivery",
+      "bytes": 1240
+    },
+    {
+      "report": "hosted-intel-agy",
+      "case": "antigravity-delivery",
+      "bytes": 1240
+    },
+    {
+      "report": "hosted-intel-agy",
+      "case": "antigravity-checkpoint",
+      "bytes": 726
+    },
+    {
+      "report": "hosted-intel-agy-passive",
+      "case": "antigravity-checkpoint",
+      "bytes": 888
+    },
+    {
+      "report": "hosted-intel-agy-passive",
+      "case": "antigravity-delivery",
+      "bytes": 1881
+    },
+    {
+      "report": "hosted-intel-agy-passive",
+      "case": "antigravity-delivery",
+      "bytes": 1881
+    },
+    {
+      "report": "hosted-intel-agy-passive",
+      "case": "antigravity-checkpoint",
+      "bytes": 888
+    },
+    {
+      "report": "hosted-intel-agy-delegate",
+      "case": "antigravity-checkpoint",
+      "bytes": 885
+    },
+    {
+      "report": "hosted-intel-agy-delegate",
+      "case": "antigravity-delivery",
+      "bytes": 1690
+    },
+    {
+      "report": "hosted-intel-agy-delegate",
+      "case": "antigravity-delivery",
+      "bytes": 1690
+    },
+    {
+      "report": "hosted-intel-agy-delegate",
+      "case": "antigravity-checkpoint",
+      "bytes": 885
+    },
+    {
+      "report": "hosted-intel-agy-identity",
+      "case": "antigravity-checkpoint",
+      "bytes": 776
+    },
+    {
+      "report": "hosted-intel-agy-identity",
+      "case": "antigravity-delivery",
+      "bytes": 1719
+    },
+    {
+      "report": "hosted-intel-agy-identity",
+      "case": "antigravity-delivery",
+      "bytes": 1719
+    },
+    {
+      "report": "hosted-intel-agy-identity",
+      "case": "antigravity-checkpoint",
+      "bytes": 776
+    }
+  ],
+  "native_invocations": 0
+}
