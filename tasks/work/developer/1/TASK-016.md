@@ -344,3 +344,113 @@ release.yml run on main, verifying matching run head. Keep remote main stable un
 that dispatch is pinned. No new local Native/image/full-suite experiment, blind
 retry, tag, publication or account change. Verify final exact distributions and
 submit TASK-016 to original reviewer. Preserve owner AGENTS.md/LICENSE edits.
+
+Developer resumed exact manager-pushed bff379395c0457c193198fcd3466b2f0cbfa7d7a.
+Push CI46845579245 discovered and monitored; evidence in hosted-mainbff. No manual
+dispatched yet; exact green required before ONE authorized build-only dispatch.
+No source/push/local Native/image/full-suite/retry/publication actions.
+
+Historical root48 pushCI46841935822 remainsFAILURE:11 jobsPASS/only NativeFAIL,
+10PASS1ClaudeChannelsFAIL/0error-skip. Artifact15585237580 ZIP SHA256
+d7f152fd6ab1f72d74573c8457926733576ab07d0073a251e1e6ba20be092e07
+verified against live API exact48ae025a/head/run/digest; six safe JSON preserved
+as hosted-mainbff/historical-root48-*. Same reported literal-kill StopIteration
+channel_trace.py71/controller0/unfinished1/complete0/resumedzero1 category; actual
+matching rows/order/cause remainUNVERIFIED. This is no retrospective PASS.
+
+Exactbff CI46845579245 Native completedFAILURE:10PASS1Antigravity-deliveryFAIL,
+0error-skip; Claude2/2 and all-fivecycle PASS. Artifact15585634239 ZIP SHA256
+762e1fc76089cddd31d7e8db91838b63c4ae4c8229d48615ecd1fba2b2c786de
+livehead/run/digestverified; six safe JSON in hosted-mainbff. Agycontroller.py727
+watcher/controller1/deadlineexhausted: watcheraccepted1/errors0/nativeidletrue,
+providerresponsewritten/no writeerrors, rendered-current/any/marker allfalse,
+nativewatchmarkersteps0; timer notstarted. CauseUNVERIFIED. Other portable jobs
+stillpending at observation. No manualdispatched; requiredgreen unsatisfied.
+No retry/sourceedit/localNative/image/push; manager notified for bounded scope.
+
+
+### Bounded Antigravity watcher timing investigation — manager/1
+
+Exactbff CI46845579245 native result10PASS/1Agy-deliveryFAIL is preserved.
+Reviewer verifies no demonstrated rendered-line predicate mismatch: any-marker
+is also false. Provider admission/write and current idle do not establish the
+recipient displayed/completed the watcher response. Timer never started.
+The existing45s case budget starts before setup and three earlier turns; saved
+facts omit the remaining watcher observation interval. No product cause is known.
+
+Authorize a bounded investigation of this existing failing scenario only. Developer
+may add content-free monotonic phase/provider-response timing to existing test
+observations, without changing deadlines, predicates, request counts or product.
+Measure time spent before watcher start and time available for its response;
+record whether a fresh completion/idle hook was actually observed, without
+short-circuiting or replacing the existing rendering/completion success guards.
+Use one existing Antigravity-delivery Linux Docker/mock invocation at unchanged
+pins and private state if saved evidence cannot answer this. Reuse the accepted
+image/setup; no image redesign, paid inference, other-client/whole-suite replay,
+new framework or source/product/interface change. No hosted rerun/manual yet.
+Report exact source/image/command/timing and actual result to original reviewer
+and manager before any proposed behavioral/test-budget correction. Preserve old
+failures and user state. A single diagnostic outcome does not resolve a sporadic
+gap or establish new support claims by itself.
+
+
+Reviewer follow-up narrows the first step to a source-only existing Python
+control of View.screen -> Actor.frame -> trigger_replied: full-frame redraw can
+filter out both captures despite a marker being present. Demonstrate stable
+missing-marker versus both-capture marker plus unrelated row changes before
+using the optional diagnostic Native invocation. Existing failure counters see
+filtered frames, so they cannot establish raw marker absence. Actual hosted
+cause remains unproved. Preserve all input freshness and owner checks; report
+the source-control result before changing the observation predicate.
+
+Source-only boundary control requested before optional Native: actual unchanged
+View.screen -> Actor.frame -> trigger_replied tested on three fixed synthetic
+capture pairs, current Python owner/no subprocess/no terminal input. Stablemissing
+refuses/stableexact accepts; exactmarker in BOTH frames + unrelated statusredraw
+returns empty Actorframe/refuses/anymarkerfalse. Reproduction and scalarfacts:
+hosted-mainbff/check_reply_observation_boundary.py and reply-observation-boundary.json.
+This proves an avoidable observer false-negative possibility, NOT actual hosted
+cause/fix. No tracked product/test behavior changed; timing/native not executed.
+Propose manager-scoped read-only current renderer capture only for the two trigger
+reply checks, after existing actor.current ownership verification; Actor.frame,
+consent/input freshness, exactline predicate, freshStop/state/history/45s stay intact.
+Await manager choice before implementation or ONE optional diagnosticNative.
+
+
+### Demonstrated read-only observation boundary correction — manager/1
+
+The developer's source-only real View.screen -> Actor.frame -> trigger_replied
+control reproduces a false negative: the exact reply exists in both captures,
+but unrelated-row redraw filters the frame to empty. Stable missing-marker
+refuses and stable exact-marker accepts. This demonstrates a local test defect,
+not the cause of the historical hosted failure.
+
+Authorize the minimum correction: watcher and timer reply checks may read the
+current renderer.capture() after the existing actor.current owner verification,
+using the unchanged exact-line predicate. Keep Actor.frame, View.screen and all
+input/consent freshness checks unchanged. Retain fresh completed-idle/Stop proof,
+owner checks, provider counts, state/history assertions, all45s/other bounds and
+required nodes. Add this demonstrated boundary to the existing focused Python
+proof; verify missing/nonexact/duplicate markers still refuse and no input is
+sent by the read-only observation. No new test framework or product code.
+Return exact source and affected Python controls/lint to original reviewer before
+hosted continuation. The optional diagnostic Native invocation is no longer
+needed or authorized for this source correction; no new local Native/image/full
+suite/hosted/manual run now. Old bff failure remains failed with cause unproved.
+
+Exactbff CI46845579245 FINALFAILURE:11 jobsSUCCESS/onlyNativeFAIL. Allsixportable
+reports3486PASS/0fail-error-skip, minimum truebranch85.0972326%; exact rawbff
+verified. Fullmatrix hosted-mainbff/final-matrix.json. No manualdispatched.
+
+Manager-authorized minimum observer correction: ONLYthe two watcher/timer trigger
+reply arguments now use current renderer.capture after existing actor.current
+ownerverification. Actor.frame/View.screen and all input/consent freshness remain
+unchanged. Exactline/duplicate/missing checks and every other controller AST are
+unchanged; AST reversal of2arguments reconstructs exactbff controller. Existing
+prooffunction now exercises real stable-screen filter + current capture on all6
+existing positive/missing/nonexact/duplicate/unknown cases, no input/subprocess.
+76affectedPythonPASS4.33s/Ruff2PASS; source hashes/command/control log linked in
+hosted-mainbff/readonly-reply-source-controls.json. OptionalNative REVOKED/unneeded;
+no Native/image/fullsuite/hosted/timeout/product changes. Demonstratedlocalobserver
+defect NOT provenbffcause; oldFAIL preserved. Return exactsource originalreviewer
+before further hosted scope. Whole016OPEN/newtestedarchives pending.

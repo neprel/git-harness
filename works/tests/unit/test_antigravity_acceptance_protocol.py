@@ -368,9 +368,14 @@ def test_rendered_trigger_reply_requires_the_known_exact_line_once():
     ],
 )
 def test_readonly_reply_needs_exact_line_not_unrelated_frame_stability(marker, frame, accepted):
+    import os
+    from pathlib import Path
     from types import SimpleNamespace
 
+    import psutil
+
     from tests.native.antigravity.controller import Actor
+    from tests.native.claude.channel_controller import View
 
     actor = Actor.__new__(Actor)
     actor.watch_facts, actor.reply_sources = {}, {}
@@ -387,6 +392,22 @@ def test_readonly_reply_needs_exact_line_not_unrelated_frame_stability(marker, f
     assert actor.watch_facts["trigger_reply_last_rendered"] is accepted
     assert actor.watch_facts["trigger_reply_any_rendered"] is accepted
     assert all(type(value) is bool for value in actor.watch_facts.values())
+
+    # The unchanged input/consent path rejects a whole-frame redraw. The two
+    # read-only trigger callsites instead inspect the current rendered reply.
+    view = View.__new__(View)
+    frames = iter(("unrelated old status\n" + frame, frame, frame))
+    view.renderer = SimpleNamespace(capture=lambda: next(frames))
+    view.pump = lambda: None
+    view.output, view.status, view.master = bytearray(), None, -1
+    view.pid, view.birth = os.getpid(), psutil.Process().create_time()
+    actor.view, actor.cwd = view, Path.cwd()
+    actor.actions, actor.terminal_replies = [], set()
+    actor.watch_facts, actor.reply_sources = {}, {}
+    assert actor.frame() == ""
+    assert actor.trigger_replied(marker, actor.view.renderer.capture()) is accepted
+    assert not actor.actions and not actor.terminal_replies
+    assert actor.reply_sources == ({marker: "native_rendered_reply"} if accepted else {})
 
 
 @pytest.mark.parametrize(

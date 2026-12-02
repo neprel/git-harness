@@ -1,3 +1,37 @@
+# CURRENT TASK016 minimum readonly observer correction ready for exact source review
+
+Manager authorized2trigger callsite capture arguments only; existingInput/Actor.frame/
+View.screen/exactline/freshStop/history/counts/45s unchanged (ASTreversalproof).
+76affectedPythonPASS4.33s/Ruff2. Existing6caseproof expanded through actualfilter.
+Native0synthetic3caseboundary proves localfalse-negative possibility, NOTbffcause.
+Originalreviewer next; no hosted/push/Native/image/fullsuite. OptionalONEdiagnostic
+NativeREVOKED bymanager. ExactbffCI46845579245 FINALFAIL11jobsPASS/onlyAgyNativeFAIL;
+sixportable3486each/minbranches85.0972%, Native10-1/digest762e1fc7. Allsafeevidence
+hosted-mainbff. No bffmanual/no distributions;016OPEN. OwnerLICENSEfac6 preserved.
+
+# CURRENT TASK016 exactbff CI NativeFAIL Agy watcher; NO manual
+
+Exactbff379395c0457c193198fcd3466b2f0cbfa7d7a CI46845579245 NativeFAIL10-1:
+Agycontroller727 watcher deadline/renderedcurrent-any-marker false, accepted1,
+providerresponsewritten/no errors/nativeidletrue/nativewatchmarker0/timerNOTstarted.
+Causeunknown. Claude2/2+cyclePASS. Artifact15585634239 ZIP762e1fc7 APIverified,
+6safeJSON hosted-mainbff. Requiredgreen UNSATISFIED; no bffmanual. Finishreadonly
+CI evidence/portable pending; manager boundeddecision beforechanges/retry/Native.
+No source/push/localNative/image/fullsuite/dispatch/tag/upload/account actions.
+Task016OPEN/no new finaldistribution. OwnerLICENSEfac6 preserved.
+
+# CURRENT TASK016 reviewed split-kill source; exact mainbff CI pending
+
+Launch developer/1/current thread01a21d03-3f19-7911-80e5-44e8b2cc77cd verified.
+Parser a7865415 accepted by original reviewer81122cf4 (214 controls/Ruff PASS).
+Manager pushed exactbff379395c0457c193198fcd3466b2f0cbfa7d7a; CI46845579245
+pending. Monitor only; after exactCI SUCCESS, ONE existing release.yml --refmain
+build-only is authorized; verify matching rawbff head. Keep remote stable until
+pinned, report run/provenance manager. No manual for bff yet. No source/push/local
+Native/image/fullsuite/retry/tag/upload/account changes. Failed57manual46841798561
+remainsFAIL/no distributions/exact split rows unverified. TASK016 staysOPEN until
+new successful exact hosted archives and original review. OwnerLICENSEfac6 preserved.
+
 # CURRENT TASK016 ONE57manual46841798561 FAILED tracekill split; no distributions
 
 Exact57 mainCI46837517455 attempt2SUCCESS (manageronlyMac311capacityrerun,

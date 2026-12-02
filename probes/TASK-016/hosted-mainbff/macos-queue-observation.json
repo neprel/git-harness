@@ -1,0 +1,45 @@
+{
+  "checked_at": "2026-12-02T08:57:58.782224+00:00",
+  "run_id": 46845579245,
+  "jobs": [
+    {
+      "id": 143336877544,
+      "name": "portable / macos-latest Python 3.12",
+      "status": "queued",
+      "conclusion": null,
+      "created_at": "2026-12-02T08:53:42Z",
+      "started_at": "2026-12-02T08:53:42Z",
+      "runner_id": null,
+      "runner_name": null,
+      "labels": [
+        "macos-latest"
+      ]
+    },
+    {
+      "id": 143336877573,
+      "name": "portable / macos-latest Python 3.13",
+      "status": "queued",
+      "conclusion": null,
+      "created_at": "2026-12-02T08:53:42Z",
+      "started_at": "2026-12-02T08:53:42Z",
+      "runner_id": null,
+      "runner_name": null,
+      "labels": [
+        "macos-latest"
+      ]
+    },
+    {
+      "id": 143336877664,
+      "name": "portable / macos-latest Python 3.11",
+      "status": "queued",
+      "conclusion": null,
+      "created_at": "2026-12-02T08:53:42Z",
+      "started_at": "2026-12-02T08:53:42Z",
+      "runner_id": null,
+      "runner_name": null,
+      "labels": [
+        "macos-latest"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "head_sha": "48ae025afedb15b289b4bd8ff42caa87fdebeb19",
+  "run_id": 46841935822,
+  "artifact_id": 15585237580,
+  "artifact_zip_sha256": "d7f152fd6ab1f72d74573c8457926733576ab07d0073a251e1e6ba20be092e07",
+  "digest_matches_github": true,
+  "cases": [
+    {
+      "file": "historical-root48-native-acceptance-antigravity.json",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "historical-root48-native-acceptance-claude.json",
+      "tests": 2,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "historical-root48-native-acceptance-cycle.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "historical-root48-native-acceptance-codex.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "historical-root48-native-acceptance-opencode.json",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "historical-root48-native-acceptance-pi.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "tests": 11,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0
+}

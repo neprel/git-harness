@@ -641,7 +641,9 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                 if timer is None:
                     if (
                         provider.main != 4
-                        or not actor.trigger_replied(wire.WATCH_REPLY, frame)
+                        or not actor.trigger_replied(
+                            wire.WATCH_REPLY, actor.view.renderer.capture()
+                        )
                         or not actor.completed_idle(session, watch_stop_floor)
                     ):
                         continue
@@ -680,7 +682,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                 if (
                     provider.main == 5
                     and timer_stopped
-                    and actor.trigger_replied(wire.TIMER_REPLY, frame)
+                    and actor.trigger_replied(wire.TIMER_REPLY, actor.view.renderer.capture())
                     and actor.completed_idle(session, timer_stop_floor)
                 ):
                     assert not workers(actor)

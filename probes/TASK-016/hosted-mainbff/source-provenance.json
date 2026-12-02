@@ -1,0 +1,14 @@
+{
+  "head_sha": "bff379395c0457c193198fcd3466b2f0cbfa7d7a",
+  "source_parser_sha": "a78654152b124cd5e71df55f4343375151f971f4",
+  "review_sha": "81122cf45678fc2f5234f2c831b5a48f65da94ce",
+  "ci_run_id": 46845579245,
+  "manual_dispatched": false,
+  "manual_gate_satisfied": false,
+  "checked_at": "2026-12-02T09:01:29.458779+00:00",
+  "runtime_workflows_unchanged_since_57": true,
+  "test_delta_since_57": [
+    "works/tests/native/claude/channel_trace.py",
+    "works/tests/unit/test_claude_channel_native_proof.py"
+  ]
+}

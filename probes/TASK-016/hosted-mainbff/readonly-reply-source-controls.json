@@ -1,0 +1,14 @@
+{
+  "base_head": "bff379395c0457c193198fcd3466b2f0cbfa7d7a",
+  "controller_sha256": "b1eec190d685c1c96ef8c30888802cc464fb8fda4d8f9b5a93ad099ec7f5543a",
+  "proof_sha256": "f4252aa64a65d347bd26b55839d958d5e9180f14f8d6429f8fc79a86a6f2aef7",
+  "only_two_trigger_arguments_changed": true,
+  "all_other_controller_ast_unchanged": true,
+  "existing_pytest_functions_preserved": true,
+  "tests_passed": 76,
+  "test_seconds": 4.33,
+  "style_files_passed": 2,
+  "native_invocations": 0,
+  "command": "uv run --locked pytest --no-cov -q tests/unit/test_antigravity_acceptance_protocol.py tests/unit/test_native_isolation.py",
+  "hosted_failure_cause_proven": false
+}
