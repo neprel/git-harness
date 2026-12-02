@@ -1,3 +1,24 @@
+# CURRENT TASK016 ONE57manual46841798561 FAILED tracekill split; no distributions
+
+Exact57 mainCI46837517455 attempt2SUCCESS (manageronlyMac311capacityrerun,
+attempt1FAIL preserved/Native11PASS). ONEmainmanual46841798561 completedFAIL:
+ONLYClaudeChannels traceoracle channel_trace.py71 StopIteration AFTERcontroller0/
+allfunctionalguards. Native10PASS1FAIL;15585189683/6d95dcea verified; other12jobs
+SUCCESS/buildpublishSKIP/no distributions. HookexactworkerSIGTERMkill1, complete0,
+unfinished1/killresumedzero1; workerreceivesSIGTERMfromhook1/zeroexit1/terminal0.
+Actualsame-rowpair/order unexported; NOproductionfaultclaim. AllsafeJSON under
+TASK016/hosted-main57/manual-native-*. Originalmanager/reviewer notified for
+narrow complete-or-split kill-result parser assessment; DO NOTimplementuntilscope.
+NOretry/redispatch/sourceedit/push/branchrecreate/localNative/image. Remote48root
+README/review only; local310ab926 metadata mayadvance, works/workflows SAME57.
+Pendingmanualportable download/tmp/task016-main57-manual-portable session533??
+(next toolresulthasactualsession) validate6reports3472PASS/raw57, finalizefailed
+matrix/evidence. Need NEWreviewedfix/currentCIgreen/newheadONEmanual testedartifact
+beforewhole016submission; no finalartifactyet. Oldac9/f5archives historicalONLY.
+PreserveownerAGENTS/LICENSEfac6/managerrootREADME-HANDOFF/taskappend/caches and
+alloldFAILs/unknowncauses/Agyhistoryqualification. 016OPEN/018+015done; no tag/
+pub/account actions. OwnerfirstuploadthenTP/laterautomatic tags remainsseparate.
+
 # CURRENT TASK016 manual46841798561 PINNED57; remoteROOTDOCS48 advance is expected
 
 ONEexistingMAINmanualbuild-only46841798561 verifiedeventworkflow_dispatch/rawSHA

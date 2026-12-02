@@ -50,6 +50,35 @@ def wait_child_zero(rows, parent, child):
     raise AssertionError("no positively observed exact-child zero wait")
 
 
+def kill_term_zero(rows, sender, target, *, sender_exit):
+    """Bind SIGTERM's zero result to its exact sender, target and pending call."""
+    complete = next(
+        (
+            stamp
+            for pid, stamp, call in rows
+            if pid == sender and f"kill({target}, SIGTERM) = 0" in call
+        ),
+        None,
+    )
+    if complete is not None:
+        return complete
+    for index, (pid, stamp, call) in enumerate(rows):
+        if pid != sender or not re.fullmatch(
+            rf"kill\({target}, SIGTERM\s+<unfinished \.\.\.>", call
+        ):
+            continue
+        for other, resumed_stamp, resumed in rows[index + 1 :]:
+            if other != sender or resumed.startswith("--- "):
+                continue
+            # The next syscall row for this sender must complete this kill.
+            # Never borrow a zero result across another same-PID syscall.
+            assert re.fullmatch(r"<\.\.\. kill resumed>\s*\)\s*=\s*0", resumed)
+            assert stamp < resumed_stamp < sender_exit
+            return stamp
+        raise AssertionError("no matching SIGTERM kill resume")
+    raise AssertionError("no positively observed exact-target SIGTERM kill")
+
+
 def lifecycle_ordering(trace, state):
     rows = trace_rows(trace)
     hooks = state["managed_hook_processes"]
@@ -68,11 +97,7 @@ def lifecycle_ordering(trace, state):
         for pid, stamp, call in rows
         if pid == child and ("+++ killed by SIG" in call or "exit_group(0)" in call)
     )
-    signal_worker = next(
-        stamp
-        for pid, stamp, call in rows
-        if pid == hook["pid"] and f"kill({worker}, SIGTERM) = 0" in call
-    )
+    signal_worker = kill_term_zero(rows, hook["pid"], worker, sender_exit=hook_end)
     complete_worker = [
         stamp for pid, stamp, call in rows if pid == worker and "exit_group(0)" in call
     ]

@@ -194,9 +194,22 @@ def test_actual_full_channel_graph_preserves_attachments_and_canonical_user():
     assert not history.decode(raw, user["sessionId"], Path(user["cwd"]), result.cursor).events
 
 
-def test_actual_split_exit_and_original_worker_signal_survive_current_parser():
+def split_kill_trace(trace, *, after_worker_exit=True):
+    original = "216   1796006551.817710 kill(188, SIGTERM) = 0"
+    entry = "216 1796006551.817710 kill(188, SIGTERM <unfinished ...>"
+    assert original in trace
+    trace = trace.replace(original, entry)
+    anchor = "188   1796006551.831304 exit_group(0)   = ?" if after_worker_exit else entry
+    stamp = "1796006551.831305" if after_worker_exit else "1796006551.817711"
+    return trace.replace(anchor, anchor + f"\n216 {stamp} <... kill resumed>) = 0")
+
+
+@pytest.mark.parametrize("kill_form", ["complete", "split_before_exit", "split_after_exit"])
+def test_actual_split_exit_and_original_worker_signal_survive_current_parser(kill_form):
     state = json.loads((FIXTURES / "channel-2.1.295-shutdown.json").read_text())
     trace = (FIXTURES / "channel-2.1.295-shutdown.trace").read_text()
+    if kill_form != "complete":
+        trace = split_kill_trace(trace, after_worker_exit=kill_form == "split_after_exit")
     proof = channel_trace.lifecycle_ordering(trace, state)
     assert proof["managed_hook_seconds"] == "0.731798"
     assert proof["parent_exit_syntax"].startswith("split")
@@ -263,11 +276,59 @@ def test_split_worker_exit_requires_exact_zero_termination_and_existing_order(ch
             channel_trace.lifecycle_ordering(trace, state)
 
 
-@pytest.mark.parametrize("bad", ["no_resume", "foreign_resume", "nonzero", "wrong_worker"])
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "no_resume",
+        "foreign_resume",
+        "nonzero",
+        "wrong_worker",
+        "kill_no_resume",
+        "kill_foreign_resume",
+        "kill_foreign_entry",
+        "kill_wrong_worker",
+        "kill_wrong_signal",
+        "kill_nonzero_result",
+        "kill_intervening_call",
+        "kill_intervening_kill",
+        "kill_wrong_resume_kind",
+        "kill_resume_not_later",
+        "kill_resume_at_hook_exit",
+        "kill_resume_after_hook_exit",
+    ],
+)
 def test_current_parser_rejects_missing_or_foreign_evidence(bad):
     state = json.loads((FIXTURES / "channel-2.1.295-shutdown.json").read_text())
     trace = (FIXTURES / "channel-2.1.295-shutdown.trace").read_text()
-    if bad == "no_resume":
+    if bad.startswith("kill_"):
+        trace = split_kill_trace(trace)
+        entry = "216 1796006551.817710 kill(188, SIGTERM <unfinished ...>"
+        resumed = "216 1796006551.831305 <... kill resumed>) = 0"
+        if bad == "kill_no_resume":
+            trace = trace.replace(resumed, "")
+        elif bad == "kill_foreign_resume":
+            trace = trace.replace(resumed, resumed.replace("216 ", "999 ", 1))
+        elif bad == "kill_foreign_entry":
+            trace = trace.replace(entry, entry.replace("216 ", "999 ", 1))
+        elif bad == "kill_wrong_worker":
+            trace = trace.replace(entry, entry.replace("kill(188,", "kill(999,"))
+        elif bad == "kill_wrong_signal":
+            trace = trace.replace(entry, entry.replace("SIGTERM", "SIGKILL"))
+        elif bad == "kill_nonzero_result":
+            trace = trace.replace(resumed, resumed.replace("= 0", "= -1 ESRCH"))
+        elif bad in {"kill_intervening_call", "kill_intervening_kill"}:
+            call = "getpid() = 216" if bad == "kill_intervening_call" else "kill(999, SIGTERM) = 0"
+            trace = trace.replace(entry, entry + "\n216 1796006551.817711 " + call)
+        elif bad == "kill_wrong_resume_kind":
+            trace = trace.replace(resumed, resumed.replace("kill resumed", "wait4 resumed"))
+        else:
+            stamp = {
+                "kill_resume_not_later": "1796006551.817710",
+                "kill_resume_at_hook_exit": "1796006551.842465",
+                "kill_resume_after_hook_exit": "1796006551.842466",
+            }[bad]
+            trace = trace.replace(resumed, resumed.replace("1796006551.831305", stamp))
+    elif bad == "no_resume":
         trace = "\n".join(line for line in trace.splitlines() if "exit_group resumed" not in line)
     elif bad == "foreign_resume":
         trace = trace.replace("61    1796006551.862434", "999   1796006551.862434")

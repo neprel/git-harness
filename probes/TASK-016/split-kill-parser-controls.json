@@ -1,0 +1,28 @@
+{
+  "baseline": "57de91dc924925b5054024e32d756242b97fb213",
+  "scope": "Test-only split SIGTERM kill zero-result proof",
+  "complete_path_predicate_and_first_match_semantics_unchanged": true,
+  "module_ast_identical_after_removing_only_new_helper_and_reversing_signal_worker_call": true,
+  "split_requirements": [
+    "exact hook PID",
+    "exact worker PID and SIGTERM entry",
+    "next same-PID non-signal syscall row is matching kill resume",
+    "explicit zero result",
+    "entry < resume < hook exit"
+  ],
+  "resume_after_worker_exit_is_accepted": true,
+  "original_worker_sigterm_zeroexit_parent_hook_wait_order_and_3s_guards_unchanged": true,
+  "positive_existing_trace_modes": 3,
+  "additional_negative_modes": 12,
+  "new_pytest_functions": 0,
+  "focused_pass": 180,
+  "seconds": 10.26,
+  "ruff_exit": 0,
+  "ruff_formatted_files": 2,
+  "historical_fixture_bytes_unchanged": true,
+  "product_package_inputs_workflows_and_required_native_nodes_unchanged": true,
+  "native_required_nodes": 11,
+  "native_model_image_full_local_runs": 0,
+  "failed57_pair_order_verified": false,
+  "failed57_remains": "failure; no distribution artifact; no inferred NativePASS"
+}

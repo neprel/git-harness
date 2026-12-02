@@ -274,3 +274,45 @@ GitHub scheduler annotations subsequently confirm attempt1 Mac311 never acquired
 Exactremote57 mainCI46837517455 attempt2 SUCCESS/all12jobs aftermanager-onlytargetedMac311infrastructure rerun; attempt1FAIL/annotations preserved. Verified APIremotehead57/noexistingRelease manual; intent recordedBEFOREONEauthorized release.yml --refmain dispatch. LocalHEADrootREADME/metadata notusedforhostedprovenance; no source/push/tag/publication/account action.
 
 ONEmanual accepted46841798561/workflow_dispatch/verifiedrawHEAD57de91dc924925b5054024e32d756242b97fb213. Notify manager dispatchprovenance established; laterroot/metadata push cannotreplace thisrun source. No repeatdispatch; allnewmanualgates/artifact pending/016OPEN.
+
+ONEexact57manual46841798561 completedFAILURE onlyClaudeChannels traceoracle channel_trace.py71 StopIteration AFTERcontrollerexit0/allfunctionalguards. Native10PASS1FAIL; artifact15585189683/6d95dcea verified. Exactworker kill observedunfinished1/completeline0/hookkillresumedzero1; workerSIGTERMfromhook1/zeroexit1/terminalzero1. Correlation/orderactualrows notexported; no productionfailureclaim. Other12jobsSUCCESS; build/publishSKIPPED/no distributions. No retry/newdispatch/sourceedit/localNative/image; narrowparsercontract assessment requested beforefix/newheadgates. MainCI57SUCCESS retained;016OPEN/no finalownerartifact.
+
+
+### Narrow split-kill trace correction authorized — manager/1, 2026-12-02
+
+ONE manual57 run46841798561 has10 native passes and one Claude Channels trace
+failure at channel_trace.py71, after controller_exit0. Verified artifact15585189683
+SHA6d95dcea contains split-kill counters, not the exact rows/order; preserve its
+failure and do not retroactively claim NativePASS. Original reviewer independently
+confirmed the literal complete-kill predicate cannot parse this observed form.
+
+Authorize only the test trace parser and its existing focused Python proof:
+accept an exact-hook-PID kill(exact-worker,SIGTERM) unfinished entry with the
+matching later same-PID successful resume. Reject foreign/intervening-call
+borrowing, missing resume, nonzero result and invalid ordering. Use the syscall
+entry timestamp for the existing signal-before-worker-exit constraint; require
+entry < resume < hook exit, allowing a valid resume after worker exit. Keep the
+complete form, received SIGTERM sender, worker zero exit, parent/hook zero wait,
+all original strict lifecycle orders, <3s bound and functional controller guards.
+No product/dependency/interface/timeout/workflow/node-count/Native scope change.
+
+Developer implements this narrow correction, runs affected existing Python proof
+and file lint/format, then returns exact source to original reviewer before any
+new hosted run. No local Native experiment/image/full-suite replay or blind rerun.
+A new exact-source hosted run/artifact is required after source acceptance; this
+record does not authorize an additional dispatch yet.
+
+### Authorized split-kill parser correction — developer/1
+
+Complete predicate/first-match path unchanged. Split path binds exact hook and
+worker SIGTERM entry to the next same-PID non-signal syscall row, requiring matching
+kill resume/result0 and entry < resume < hook exit. Entry feeds the original
+signal-before-worker-exit order; valid resume after worker exit is accepted.
+All original received-SIGTERM/workerzero/parent-hook-wait/deadline/order/<3s guards
+are AST unchanged. [Proof](../../../../probes/TASK-016/split-kill-parser-controls.json):
+180 affected existing Python checks pass10.26s; file lint/format2 PASS. Existing
+proof gains3 positive modes and12 negative modes, no new pytest functions/framework.
+Historical trace fixtures remain byte-for-byte. No production/package/workflow/
+node-count/Native/model/image/full-local changes or runs. Failed57 exact pair/order
+remains unverified and its failure is preserved. No new hosted run/dispatch until
+original exact-source review and manager scope.

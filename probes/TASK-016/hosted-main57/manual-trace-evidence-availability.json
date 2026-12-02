@@ -1,0 +1,8 @@
+{
+  "run_id": 46841798561,
+  "job_id": 143324048312,
+  "private_log_bytes": 57419,
+  "private_log_sha256": "9f8cf9161065714d3b90440366f4f0a07ac7a0d4decb648c216cde89fd8df6e3",
+  "actual_numeric_pid_timestamp_kill_rows_in_job_log": 0,
+  "qualification": "Only kernel PID/timestamp/kill row patterns searched; no Native buffer/arguments exported."
+}
