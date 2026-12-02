@@ -845,3 +845,18 @@ Original reviewer finding preserved above; source correction returned to same
 reviewer without changing any other budget, predicate or product behavior.
 Details/log: agy-budget-policy.md and agy-budget-selector-controls.log.
 TASK028work/016held/no developerNative/push/dispatch/retry.
+
+
+### Partial composed fixture policy consultation completed — reviewer/1
+
+Qualified final `5174d206` SOURCE/CONTROLS PASS; [independent consultation](../../../../probes/TASK-028/agy-budget-review.md).
+Initial c7 isolated329 PASS11.34s/Ruff7; exact final selector controls72 PASS0.76s/
+Ruff2. Isolation-only finding closed;40 selector combinations prove both actual
+Agy aliases315/every isolation path120/other clients-suites120. Shared approved
+actors45+MainDEFAULT15 arithmetic gives controller120/150/180, capsule135/165/195,
+CLI20 and same-deadline finite barrier. One initial deadline, no reset/framework.
+Five whole-module AST reversals preserve all other functional assertions/calls/
+quotas/cleanup; product/workflows/hooks/negative native files unchanged. No source
+blocker to manager's bounded next two-case hosted run. Historical failures remain
+failed; no native acceptance inferred. Native0/no dispatch/product edits by
+reviewer. Partial only: TASK-028 WORK/all-five+cycle pending; TASK-016 held.

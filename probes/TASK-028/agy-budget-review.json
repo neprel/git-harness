@@ -1,0 +1,31 @@
+{
+  "source": "c7d27594c3decec66562a48f330ec684773649bd",
+  "baseline": "d41742126bfbeececf3f44bd78d6d5b33d678ed8",
+  "five_whole_module_ASTs_identical_after_only_approved_budget_reversal": {
+    "works/tests/support/acceptance.py": true,
+    "works/tests/native/antigravity/controller.py": true,
+    "works/tests/native/antigravity/protocol.py": true,
+    "works/tests/native/antigravity/capsule.py": true,
+    "works/scripts/run_native.py": true
+  },
+  "product_workflows_hook_negative_native_tests_unchanged": true,
+  "native_invocations": 0,
+  "pending_isolation_only_selector_exclusion": false,
+  "task_acceptance": false,
+  "final_source": "5174d20634ebbe6f0ec6a0eff7cccae8ac3534c1",
+  "runner_whole_AST_only_isolation_exclusion_since_initial_review": true,
+  "final_delta_paths": [
+    "works/scripts/run_native.py",
+    "works/tests/unit/test_ci_release.py"
+  ],
+  "initial_tests": {
+    "passed": 329,
+    "seconds": 11.34,
+    "style_files": 7
+  },
+  "final_selector_tests": {
+    "passed": 72,
+    "seconds": 0.76,
+    "style_files": 2
+  }
+}
