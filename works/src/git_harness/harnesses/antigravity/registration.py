@@ -64,7 +64,7 @@ def main(arguments=None):
         if len(raw) > runtime.LIMIT:
             raise ValueError
         payload = json.loads(raw)
-        budget = Budget(min(duration(DEFAULTS.timeout), 1.0))
+        budget = Budget(min(duration(DEFAULTS.timeout), 3.0))
         stage = "observe"
         result = runtime.observe(payload, budget.remaining())
         if result is not None:
@@ -130,7 +130,7 @@ def completed_turn():
         raw = sys.stdin.buffer.read(runtime.LIMIT + 1)
         if len(raw) > runtime.LIMIT:
             raise ValueError
-        result = on_stop(json.loads(raw), min(duration(DEFAULTS.timeout), 1.0))
+        result = on_stop(json.loads(raw), min(duration(DEFAULTS.timeout), 3.0))
         report_checkpoint(result)
     except (OSError, ValueError, TypeError, KeyError, psutil.Error, GitHarnessError) as error:
         print(

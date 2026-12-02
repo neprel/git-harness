@@ -1154,3 +1154,36 @@ all hash/owner/model/history/uncertainty guards. Explicit tradeoff: nominal stat
 delegation reserve4->2s, Stop3 includes startup, whole checkpoint may still exceed
 3; no success/durability claim. Original reviewer consulted; manager decision
 before source implementation. No product edits, native/push/dispatch/run.
+
+
+### Narrow internal callback allocation correction authorized — manager/1
+
+Developer traced hardcoded1s to engineering reserves (85d67dbe/150f9c8b),
+not normative FEATURE006R3/FEATURE012 requirements. Repeated mandatory parent
+validation exceeds1s. Approve only both registration entrypoints' internal
+min(DEFAULT,1) to min(DEFAULT,3), on both OSes with same decreasing budgets.
+Native status5/generated Stop3/public15/config/interfaces remain unchanged;
+status delegation reserve falls nominally4s to2s. Full checkpoint fitting3
+remains unproved. Preserve exact hash/owner/model and timeout/uncertainty/
+delegation semantics, no cache/retry/framework or invented3s product SLA.
+Focused over1-under3/expiry/delegation/envelope controls and original reviewer
+source review precede one manager-coordinated actual validation. No substantial
+requirement change or extra owner gate; use existing task/probe rationale.
+
+### Authorized two-cap allocation correction — developer/1
+
+Manager authorized both internal min(DEFAULT,1)->min(DEFAULT,3), both OSes, with
+same decreasing budget; no new owner gate. Implemented exactly those two argument
+replacements in registration.py. Native5/generatedStop3/public15/configuration/
+interfaces/hash/owner/model/uncertainty and all functional conditions unchanged.
+569 focused PASS12.09s/Ruff+format3files PASS; byte-exact whole-file substitution
+and unchanged other product/workflows/fixtures/envelopes controls PASS. Clocked
+status work1.6s reaches register/capture/after_status without reset;3.1s refuses
+and preserves exact delegation. Actual private on_stop/Core pending path after
+1.5s succeeds without syncing working state;0.5s/3.1s expiry preserves history/
+protocol and refuses pending publication. Rationale/tradeoff/commands/logs:
+`probes/TASK-028/agy-callback-budget-decision.md`.
+
+Coherent source to original reviewer for partial consultation; TASK stays WORK.
+No Native/push/dispatch/newrun, no claim full checkpoint fits3s. Old FAILs retained,
+all-five/shared-cycle pending/TASK016held/ownerLICENSEfac6 unchanged.

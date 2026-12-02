@@ -75,3 +75,38 @@ public defaults, native identity/transport/checkpoint and functional fixtures mu
 remain byte-unchanged. Run existing affected Agy unit controls/Ruff, then original
 reviewer before any manager-coordinated actual validation. No test claims3s is
 sufficient for the whole real callback or turns best effort into guaranteed sync.
+
+## Authorized implementation and executor verification
+
+Manager authorized exactly these two internal cap replacements on both OSes,
+explicitly preserving all external envelopes and guards. Reviewer independently
+confirms1s is an implementation allocation and proposed3s is permissible, not a
+new normative SLA or guaranteed completion window. No new change document or
+owner gate was requested. The source delta is exactly those two arguments.
+
+569 focused checks PASS12.09s; Ruff/format3files PASS. Source controls compare the
+whole registration.py bytes against6ba03c8f with only these two substitutions and
+confirm all other product files, workflows, Native/hook protocol, fixture bounds,
+configuration and public defaults unchanged. New controls use deterministic clocks:
+status1.6s observation reaches registration then capture/after_status with strictly
+decreasing remaining3s,0.5s smaller-default allowance is honored, and3.1s expiration
+prevents registration while delegating the exact original command/stdin. Actual
+on_stop/Core private-file path after1.5s parent work records its original pending
+Stop on working state without syncing; smaller0.5s and exceeded3s budgets refuse
+that publication and preserve protocol JSON output/history. Existing exception,
+original-owner/generation/model/uncertainty and callback tests also pass.
+
+Reproduction from works/:
+
+```
+uv run --locked pytest -o addopts= -q tests/unit/test_antigravity*.py tests/unit/test_native_isolation.py tests/unit/test_ci_release.py
+uv run --locked python ../probes/TASK-028/check_agy_callback_budget_controls.py
+uv run --locked ruff check src/git_harness/harnesses/antigravity/registration.py tests/unit/test_antigravity_integration.py tests/unit/test_antigravity_checkpoint.py
+uv run --locked ruff format --check src/git_harness/harnesses/antigravity/registration.py tests/unit/test_antigravity_integration.py tests/unit/test_antigravity_checkpoint.py
+```
+
+Log agy-callback-budget-controls.log and agy-callback-budget-source-controls.json
+retain bounded executor evidence. Initial Ruff import grouping findings corrected
+before final checks. No local Native/process/full-suite/build/hosted test was run.
+Return coherent source to original reviewer before manager's next actual test.
+All actual failed runs remain failed; TASK028WORK/all-five+cycle pending/016held.

@@ -1,3 +1,16 @@
+# CURRENT TASK028 authorized exactlytwo internal1->3 caps ready original review
+
+Managerexplicitapproved min(DEFAULT,1)->3 bothregistration.main/completed_turn,
+bothOS/shareddecreasingBudget; implementONLYtwoargumentchanges. No Native5/Stop3/
+public15/config/interface/guard/hash/model/owner/uncertainty change.
+569focusedPASS12.09s/Ruff3/byteexacttwochanges+otherproductfixturesunchanged PASS.
+Status1.6sreachesthroughallphases/noreset/3.1expirydelegatesexact; actualprivate
+on_stop1.5spending/workingnosync; smallerdefault.5/3.1expiryrefusespending/history.
+probes/TASK028/agy-callback-budget-decision.md+sourcecontrols/logs. Coherent scoped
+commit thenoriginalreviewerpartialconsultation beforemanagerONEactualtest.
+No developerNative/push/dispatch/retry. OldFAILs/028WORK/all5+cycle/016HELD/LICENSEfac6.
+No guaranteewholecallbackfits3; nominalstatusdelegate reserve4->2 documented.
+
 # CURRENT TASK028 source-only callback budget proposal pending manager decision
 
 Actual46904095756 FAILED2/2 evidence bfdbca11; parent1544/1336ms >private1s.

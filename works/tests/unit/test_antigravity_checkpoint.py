@@ -401,3 +401,41 @@ def test_fresh_idle_published_before_stop_marker_is_not_lost(paired):
     result = checkpoint.on_stop(payload, 1)
     assert result.added_count == 2 and len(store.snapshot().events) == 2
     assert "pending_stop" not in json.loads(Path(runtime.context(saved)["view"]).read_text())
+
+
+@pytest.mark.parametrize(
+    "default,elapsed,expired", [("15s", 1.5, False), ("500ms", 1.5, True), ("15s", 3.1, True)]
+)
+def test_completed_turn_mandatory_parent_over_one_second_uses_bounded_shared_budget(
+    paired, monkeypatch, capsys, default, elapsed, expired
+):
+    from types import SimpleNamespace
+
+    from git_harness import activation
+
+    source, _, saved, payload, store = paired
+    store.enable()
+    publish(source, "working")
+    view_path = Path(runtime.context(saved)["view"])
+    before = store.index_path.read_bytes()
+    clock = [100.0]
+    monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+    monkeypatch.setattr(registration, "DEFAULTS", SimpleNamespace(timeout=default))
+    parent = runtime.native_parent
+
+    def slow_parent():
+        result = parent()
+        clock[0] += elapsed
+        return result
+
+    monkeypatch.setattr(runtime, "native_parent", slow_parent)
+    monkeypatch.setattr(
+        registration.sys, "stdin", SimpleNamespace(buffer=io.BytesIO(json.dumps(payload).encode()))
+    )
+    monkeypatch.setattr(checkpoint, "synchronize", lambda *a: pytest.fail("working cannot sync"))
+    assert registration.main(["--completed-turn"]) == 0
+    output = capsys.readouterr()
+    assert output.out == "{}\n"
+    assert ("completed-turn checkpoint is unverified: GitHarnessError" in output.err) is expired
+    assert ("pending_stop" in json.loads(view_path.read_text())) is (not expired)
+    assert store.index_path.read_bytes() == before

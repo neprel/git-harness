@@ -945,3 +945,89 @@ def test_settings_like_prompt_text_is_not_a_native_configuration_override(source
     ]
     state = Adapter().probe(ProbeRequest(session, 1))
     assert state.status == (Activity.IDLE if after_separator else Activity.UNKNOWN)
+
+
+@pytest.mark.parametrize("default,elapsed", [("15s", 1.6), ("500ms", 0.1)])
+def test_status_shares_remaining_budget_after_mandatory_work_over_one_second(
+    source, monkeypatch, capsys, default, elapsed
+):
+    import io
+
+    from git_harness import activation
+    from git_harness.harnesses.antigravity import checkpoint, registration
+
+    session = runtime.observe(source.payload).session
+    clock, remaining = [100.0], []
+    monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+    monkeypatch.setattr(registration, "DEFAULTS", SimpleNamespace(timeout=default))
+    raw = json.dumps(source.payload).encode()
+    monkeypatch.setattr(registration.sys, "stdin", SimpleNamespace(buffer=io.BytesIO(raw)))
+
+    def observe(payload, timeout):
+        assert payload == source.payload
+        remaining.append(timeout)
+        clock[0] += elapsed
+        return SimpleNamespace(session=session)
+
+    def register(target, observed, adapter, timeout, **kwargs):
+        assert observed is session
+        remaining.append(timeout)
+        clock[0] += 0.1
+        return {"original": True}
+
+    def capture(observed, data, timeout):
+        assert observed is session and data == {"original": True}
+        remaining.append(timeout)
+        clock[0] += 0.1
+
+    def after_status(observed, timeout):
+        assert observed is session
+        remaining.append(timeout)
+
+    monkeypatch.setattr(runtime, "observe", observe)
+    monkeypatch.setattr(registration, "register", register)
+    monkeypatch.setattr(checkpoint, "capture", capture)
+    monkeypatch.setattr(checkpoint, "after_status", after_status)
+    delegated = []
+    monkeypatch.setattr(
+        registration, "delegate", lambda command, data: delegated.append((command, data)) or 7
+    )
+    assert registration.main(["--delegate", "original"]) == 7
+    cap = 3.0 if default == "15s" else 0.5
+    assert remaining == pytest.approx(
+        [cap, cap - elapsed, cap - elapsed - 0.1, cap - elapsed - 0.2]
+    )
+    assert delegated == [("original", raw)]
+    assert "unverified" not in capsys.readouterr().err
+
+
+def test_status_expiry_after_parent_work_still_refuses_and_delegates(source, monkeypatch, capsys):
+    import io
+
+    from git_harness import activation
+    from git_harness.harnesses.antigravity import registration
+
+    session = runtime.observe(source.payload).session
+    clock = [100.0]
+    monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+    monkeypatch.setattr(registration, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+    raw = json.dumps(source.payload).encode()
+    monkeypatch.setattr(registration.sys, "stdin", SimpleNamespace(buffer=io.BytesIO(raw)))
+
+    def observe(payload, timeout):
+        clock[0] += 3.1
+        return SimpleNamespace(session=session)
+
+    monkeypatch.setattr(runtime, "observe", observe)
+    monkeypatch.setattr(
+        registration, "register", lambda *a, **k: pytest.fail("expired registration")
+    )
+    delegated = []
+    monkeypatch.setattr(
+        registration, "delegate", lambda command, data: delegated.append((command, data))
+    )
+    registration.main(["--delegate", "original"])
+    assert delegated == [("original", raw)]
+    fact = json.loads(capsys.readouterr().err.split("is unverified: ", 1)[1])
+    assert fact["stage"] == "register" and fact["budget_expired"] is True
+    assert fact["error"] == "GitHarnessError"
