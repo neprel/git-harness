@@ -5,6 +5,20 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 inputhistory79061ee6 qualifiedSOURCE/DOC/IMAGEpreflightPASS;
+root5190190f012R6 coherent/no image/replayneededjustrootdoc.233controls12.23s/
+Ruffformat299/actionlint/2collectonlyPASS. ONLYinvented10removed; ALLactualNative=
+Core/prefix/order/provenance/unique/source_losses exact +explicitdisplayedabsent
+scalarobservations preserved/reportdedup/docs/no losslessUIclaim. OldFAILs kept,
+actualnew equality unproved. Claude knownPID/TIDs/fd0TTYreadonly+boundedrawread
+windowcounts, no inputpolicy/key/budget/TTYchange; independent actualPythonkernel
+1read3bytes/buffersfalse/controlremovedPASS. Exactc2cimage39179061works/111runtime/
+wheel237d/fivepins/Node/addon/f49ARMbase Python-onlyverified/inventoryrestored.
+D1finally/privatecopy/D2controls reusable. Existinginput-history-source/task+
+6reviewfilesrecord. No blocker2nodes2containers360/90 excludes9positives/global
+cycle; managerexecution/no retry/finalhostedwholePASS. ReviewerNative/model/
+push/publish/account0; --only ownedpaths/preserveowner-peer files.
+
 CURRENT TASK018 boundedNative-source audit qualifiedPASS unchangedda94.
 SixruntimeSHA+clientkey-cleanup-antigravity evidenceSHA verified; freshcapturedHOME/
 SID/defaultcursorNone/modeROSQLitebackup+committedWAL/ALLorderedcompleteprefix/

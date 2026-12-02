@@ -976,3 +976,19 @@ events absentNative count/docs. Claude unchangedinput; exactknownNativeTTY
 read-onlymode +boundthreadfd0readcounts/actionstate, existingrawreadwrapper.
 233controlsPASS11.01s/Ruff299/actualPythonstdin1read3bytesNative0. No newNative
 yet; originalsource/doc/imagepreflight before2nodes360/90/exclude9positives.
+
+
+### Independent input/history source-doc-image preflight PASS — reviewer/1
+
+Qualified79061ee6 SOURCE/DOC/IMAGE PREFLIGHT PASS; root5190190f012R6 coherent.
+[Assessment/provenance](../../../../probes/TASK-018/hosted-2e/input-history-source.md).
+233controls12.23s/Ruffformat299/actionlint/2collectonlyPASS. Oracle removesONLY
+invented10: ALLactualNative=Core/prefix/order/provenance/unique/source_losses
+preserved, explicitdisplayed-absentNative scalarreport/doc limitation. No oldFAIL
+relabel/UIderivedevents/losslesscontextclaim; actualnew equality stillunproved.
+Claude knownPID/TID/fd0read-onlyTTY/rawreadcounts bounded, no keys/policy/budget
+change; independent actualPythonkernel1read3bytes/buffersfalse/cleanupPASS.
+Exactc2cimage391works/111runtime/wheel237d/fivepins/Node/addon/f49ARMbase verified.
+D1/privatecopy/D2controls reusable; no blocker2nodes2containers360/90 excludes9
+positives/globalcycle. Managercoordinates/no retry; reviewerNative/model/push/
+publish/account0, finalhosted/whole018OPEN. Rootdoconlyneedsno image/replay.
