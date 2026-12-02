@@ -58,3 +58,32 @@ a second independent full run. Configured package inputs remain byte-identical
 alreadyPASS and delivered; no further acknowledgement gate for manager's single
 Agy90s scope. No new local Native/retry/positive replay/push/dispatch/manual or
 prior-cause claim follows. Whole018 stays open.
+
+
+## Independent actual corrected read-only delivery acceptance — reviewer/1
+
+Qualified LOCAL PASS exactcacfe/ddb4:ONE failed-delivery node,0 failures/errors/
+skips. Selected node/image/per-client/aggregate reports agree; docker/inner exits0,
+report export0/removal0/absence and independent empty image-filtered inventory
+verified. [Verified facts](review-readonly-reply-actual.json). Private export
+directory is empty; no screenshot/failure facts produced. Ten current hosted
+positives were excluded; no other node was replayed.
+
+Public observation confirms seven actual Native/canonical events after normal
+exit, full persisted Native/Core equality and source loss-count equality. Three
+displayed events absent from Native persistence remain explicit; no UI-derived
+history/lossless displayed-context claim. Public report is a summary rather than
+the full controller report; exact reviewed source path still requires controlled
+watcher/timer replies, current original owner/SID, fresh fully-idle Stop/current
+idle, exact worker cleanup, normal Native exit and ALL actual persisted history/
+prefix/order/provenance/unique/loss checks. Removed full-frame equality is read-
+only; input/authority guards remain intact.
+
+Oldfe14 hosted watcher failure remains failed with unknown cause; no actual
+redraw/freshness cause was captured by this successful local run. Localuv0.9.30
+versus CIuv0.13.0 qualification persists. No further local replay, push/dispatch/
+manual/full gate follows from this assessment; manager coordinates next genuine
+hosted verification. Current3450 portable evidence remains verified. Whole018/
+final CI/tested manual build-only remain open;016 waits. Reviewer Native/model/
+client/push/dispatch/publish actions:0. All historical results and owner/peer
+changes preserved.

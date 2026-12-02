@@ -1,0 +1,23 @@
+{
+  "source_revision": "cacfe65c",
+  "image": "sha256:ddb40b77d46e11b4bdfd255b71c33dfd57f43797c444108ddf9ac812fcd15fe0",
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "selection_reports_inner_exits_export_remove_absence_and_empty_inventory_verified": true,
+  "observations": {
+    "primary_native_canonical_events": 7,
+    "final_history_after_normal_exit": true,
+    "persisted_native_core_equal": true,
+    "persisted_native_loss_counts_equal": true,
+    "displayed_trigger_events_not_persisted": 3
+  },
+  "strict_trigger_owner_history_exit_assertions_required_by_verified_source": true,
+  "public_summary_not_full_controller_report": true,
+  "private_export_directory_empty": true,
+  "fe14_cause_unknown_and_hosted_failure_unchanged": true,
+  "local_uv": "0.9.30",
+  "ci_uv": "0.13.0",
+  "reviewer_native_executions": 0
+}
