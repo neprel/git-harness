@@ -1,5 +1,23 @@
 # Git Harness manager handoff
 
+## TASK018 two remaining native scenarios — 2026-12-02
+
+Local targeteddiagnostics have9distinctpositives (Codex/Channels/Pi/OC/genuine
+hostedsharedcycle+checkpoint), not finalwholehostedpass. RemainingordinaryClaude
+MCPinput andAgy finalsourceequality; current2nodepreflight79061 pending original
+review. Claude actualcontrolledMCPselection remainsContinue despitekeys; next
+boundedread facts nochangedinput. No blindresend/allfutureconsent/budgetincrease.
+Agy5displayedreplies/EOF0/sync0 butSQLite7lastUSER/noWATCH. Reviewer1aa9 verifies
+capturedsource/defaultcursor/freshRO+WAL/ALLrows, no skippedverifiedexport. Exact10
+was EXTRAprivategate; manager+reviewer removeONLYthat, enforceALLactualNative/Core
+prefix-order-provenance-unique-loss equality. Native UI-context persistence limit
+explicit in current012R6/productdocs: no lossless display transfer/fakeevents.
+Actualfinalequality pending; alloldFAILs preserved/no retrospectivePASS.
+Source79061/imagec2c4 keeps111runtime/pins;2nodes360/90,9positives/globalcycle
+excluded. Reviewerexactoracle/doc/imageassessment pending before nextNative.
+018hostedfinal/016/release stillopen; firstpublication ownerMANUAL thenTPautomation.
+No newowner/mgrgate, service/NativeRPC/flush assumption, account/tag/publication.
+
 ## Local integration accepted; CI/release active — 2026-12-01
 
 TASK015 independently accepted exact28d16dd2; filedone/developer.3291independent

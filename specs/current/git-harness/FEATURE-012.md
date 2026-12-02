@@ -180,6 +180,14 @@ native model serialization omits assistant images from receiving model context;
 retain their stored bytes and report the actual loss. Supported user/tool images,
 linked tools/errors and compatible summaries have native continuation evidence.
 Strict cold saved-history preview is conservatively unsupported without writes.
+In the verified background native-delivery mode, displayed replies can be absent
+from Native's persisted history even after normal exit. The captured-origin,
+full-prefix SQLite/WAL reader exports all available persisted events and reports
+its actual losses; no skipped readable source was found in that inspected path.
+Do not infer persisted events from TUI output, fabricate missing records or claim
+all displayed context survives a later transfer. Verify complete actual Native/
+Core equality, prefix, order, provenance, event identity and loss accounting;
+a fixed number of model requests does not establish a persisted event count.
 
 Clear/fork/exact-ID same-process resume withdraw old generations. Selected rewind
 has qualified UI effects and conservative unknown status; no stable final identity
