@@ -206,3 +206,24 @@ excludes6d and establishes no client parity. Codex writer-PID attribution and
 actual five-client/shared-cycle proof remain open. TASK-028 stays in work;
 TASK-016 remains held. No additional gate or blanket replay is imposed.
 Prior findings and evidence are preserved.
+
+
+Next normal implementation checkpoint: port the two existing Antigravity cases
+(checkpoint and delivery) to the verified hosted macOS Intel environment using
+actual pinned1.5.20 data provisioning, executable selection and existing sandbox
+execution. Keep Linux strace paths and all functional watcher/timer/history/
+identity/cleanup/request/budget assertions; emit truthful macOS evidence, not a
+fabricated Linux trace. No new framework or native test skips. Exact source and
+focused controls go to original reviewer before manager coordinates one hosted
+native invocation. No owner-local harness/push/dispatch yet. Passing these two
+cases will not establish all-five macOS parity or satisfy TASK-016 by itself.
+
+
+Manager approves macOS portable runner-label selection macos-latest ->
+macos-15-intel in the next coherent checkpoint. CHANGE-011 explicitly supersedes
+the literal R8 label. Repeated ARM acquisition cancellations and successful Intel
+preflight justify this choice; keep all six OS/Python combinations, identical
+functional tests, coverage/install assertions and free standard hosting. Update
+maintained workflow controls/docs only; historical run labels remain unchanged.
+No new native test or all-architecture matrix. Original reviewer checks this
+configuration delta with the pending Antigravity macOS source before hosted use.

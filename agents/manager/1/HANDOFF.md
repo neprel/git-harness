@@ -1,5 +1,29 @@
 # Git Harness manager handoff
 
+## CURRENT: Antigravity Mac checkpoint in progress; Intel label approved
+
+Darwinpeer6d430 acceptedfc2bc; actualMacnative stillunproved. Developer prepares
+existingAgy2cases onMacIntel withpinned1.5.20+privateUnixIPC allowance, preserves
+childIPv4/IPv6/DNSdeny andallfunctionalguards/Linuxtrace paths. No newpreflight.
+Managerapprovedportablemacos-latest->macos-15-intel same6OS/Python3.11-13checks;
+CHANGE011 explicitlysupersedesliteralR8label, ownerinformed. ActualARMcapacity
+cancellations+Intel31preflight justify. Maintainedcontrols/docs updateonly, no old
+runlabelrewrite/paid/allarchmatrix. OriginalreviewcombinedAgy/configsource then
+managerONEpush/ONEactualAgyhostedcoord; no localNative/releases now.
+
+## CURRENT: hosted MacPython preflight SUCCESS, native port continues
+
+ONE directfoundation46857952203 exact31e86c8a COMPLETEDSUCCESS; MacPythonPASS,
+LinuxmatrixSKIPPEDintendeddirectroute. Artifact15593105574 ZIP8a00a9576ee80907c437cd13b32dd2f351f768bfd6a150808feb36a12918e54a
+Darwin24.6.0/x86_64 loopback+childIPv4IPv6DNS EPERM. Nativeclients0; NOTparityproof.
+DO NOTredispatchpreflight. Reviewer independentlycheckingexistinghostedproof;
+developer authorizednormalMacport, coherent6-filepeercheckpoint+focusedcontrols
+->originalreviewer beforemanagernextpush/realclientscope. RealMacclientsONLY
+freehosted/private/mock/verifiedisolation; noownerlocalnative/paid/release.
+AgyMacdownloadpartialnotfullyverified/retainpin. TASK016helduntil028acceptance.
+Rust114/Assembly30 deletion5ba alreadyremote31;2Gitlinksfixed/nohistoryrewrite.
+OwnerAGENTS/LICENSE dirtyuntouched; peer source/testworkingedits mustnotstash/reset.
+
 ## CURRENT: first hosted MacPython preflight source ready, one dispatch
 
 Reviewer66a54dd4 SOURCEPASS first4a767 (existing_nativefoundationdirectdispatch

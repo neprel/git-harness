@@ -23,6 +23,12 @@ runner is authorized.
 - Run the same portable suite and native functional scenarios on Linux and macOS.
   Cover the existing five adapters and shared history cycle; preserve the actual
   existing delivery outcomes, context/loss checks and interface semantics.
+- Select an available standard free macOS runner for portable and native jobs;
+  `macos-15-intel` is the current choice. This supersedes FEATURE-011 R8's literal
+  `macos-latest` label, retaining the same Linux/macOS Python3.11/3.12/3.13 portable
+  matrix and functional criteria. Repeated ARM runner-acquisition cancellations
+  and successful hosted Intel preflight46857952203 justify this engineering
+  selection; it adds no paid runner or all-architecture requirement.
 - Provision real pinned native clients on each free standard hosted OS runner.
   Record OS/CPU/artifact identity. A Linux container on a macOS host is Linux
   evidence, not macOS native evidence. Existing Linux Docker isolation remains.
