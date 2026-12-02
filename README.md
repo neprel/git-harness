@@ -8,13 +8,35 @@ terminal conversations. Use it from another terminal, a script or another agent.
 ## What you can do
 
 - **Carry context between harnesses.** Save conversation history in one common format and resume supported context in another harness, using the model you choose.
+
+  `git-harness sync` → `git-harness run --harness claude`
+
 - **Message a running agent.** Send work through its native transport, with a verified tmux fallback when native delivery is unavailable. Messages reach the existing conversation.
+
+  `git-harness message --target agents/developer/1 "Review the failing tests"`
+
 - **React to file changes.** Watch project files or logs and notify an agent when they change.
+
+  `git-harness watcher --path "src/**/*.py" --message "Review changed code" --background`
+
 - **Schedule follow-ups.** Send recurring reminders at intervals or on a cron schedule.
+
+  `git-harness timer --every 5m --message "Check unfinished work" --background`
+
 - **Find and check agents.** Address an agent by its project or role directory; check whether it is idle, busy, waiting or offline.
+
+  `git-harness check --target agents/developer/1 --json`
+
 - **Start or resume sessions.** Launch a supported harness interactively, using saved context when enabled.
+
+  `git-harness run --harness codex`
+
 - **Clean up automation.** Stop watchers and timers, including orphaned workers from old sessions, while keeping the agents and their history.
 
+  `git-harness stop --gc`
+
+
+Examples assume configured sessions; exit the source harness before switching.
 The CLI does not call a model to coordinate agents. Native delivery comes first;
 tmux fallback pastes the message and sends Enter separately. Possible delivery
 without confirmation is reported as uncertain and is not retried automatically.
@@ -38,6 +60,44 @@ Windows support are not advertised.
 **Tmux fallback** requires an adapter to verify safe, idle terminal input after
 definite native non-delivery. It does not add support for other harnesses;
 those need their own adapter.
+
+## Agent identity: one registration file per directory
+
+A registration JSON connects a project or agent directory to its conversation.
+The default path is `.harness/agent.json`; set `GIT_HARNESS_DIR` and
+`GIT_HARNESS_FILE` to change those names. Configured native integration maintains
+this file automatically. For example:
+
+```json
+{
+  "agent_id": "curious-fox-a82f",
+  "harness": "claude",
+  "codex": {"session_id": "thread-A"},
+  "claude": {"session_id": "session-B"}
+}
+```
+
+`agent_id` labels this registered runtime; it changes for a new runtime or harness.
+`harness` selects the current or last-used harness. Each harness object retains its
+native `session_id`; optional fields record transport endpoints or a tmux pane.
+The file identifies the session; `check` verifies whether it is actually available.
+History lives separately in the adjacent `history/` directory when enabled.
+
+Pass a directory to `--target` or `--from`: the CLI finds its configured
+registration file. You can also pass the JSON file explicitly.
+
+## How it connects
+
+```mermaid
+flowchart TD
+    sender["You, scripts, agents, watchers and timers"] --> cli["Git Harness CLI"]
+    cli --> registration["Target directory → registration JSON"]
+    registration --> adapter["Selected harness adapter"]
+    adapter -->|Native transport| tui["Existing TUI conversation"]
+    adapter -->|Definite non-delivery + verified safe input| tmux["tmux: paste, then Enter"]
+    tmux --> tui
+    adapter <-->|sync / run| history["Common portable history"]
+```
 
 ## Working with agents
 
