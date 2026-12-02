@@ -39,3 +39,13 @@ unchangedexceptnames/selector; no automaticretry. Newsource-onlyofflineimage/
 exactprovenance/1collectonly/innercompile/originalpreflight beforeNative.
 Finalhosted/defaultMac/manualbuildonly/whole018 remainOPEN,016waits. No push/
 publish/tag/account/rootLICENSE/agents/threads or unapprovedrequirements.
+
+## Exact source-only image — developer/1
+
+Imagea11d7c0b875038816901b0084702f94cfba446e4fb1375db3d7e3e7d576f200f matches
+391trackedworks exactd1d80ccd/111installedruntime/currentwheel237d/fivepins/Node/
+Piaddon/ARM. Retainedreview_fixture_image.py adaptedrevision/image/output/own
+absencecheck, Native0. tty-alias image/provenance/build/collection retainresult;
+ONEcollectonly/innerprogramcompile/ownabsenceverified. Localuv0.9 remains
+diagnostic-only, CI0.13/finalhosted distinct. Originalsource/imagepreflight
+pendingbefore ONEordinarycase; no newNative/pass/runtimecause claim.

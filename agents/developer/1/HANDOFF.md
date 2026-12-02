@@ -1,3 +1,30 @@
+# CURRENT TASK018 ONLYordinaryClaude; sourced1d80ccd/imagea11 preflight pending
+
+Actual790/c2c1AgyLOCALPASS/1ClaudeFAIL0skip,export-rm0/absenceTRUE3d78a83b/review
+d64cd0c6. Agy ALLactualNative/Core7/source_losses equality/prefix6/order/prov/
+unique/freshStop/workersstop/normalEOF PASS,3displayedabsentNative explicit.
+TENdistinctpositive nodes/globalcycle preserve/excludefromfurtherdiagnostics.
+OnlyordinaryClaude unresolved:1arrow0confirm/Continue2 expectedFuture1/Native52
+8knownthreads/rawTTY/fd0readcounts0. No all-input-absence/causeclaim.
+
+Sourced1d80ccd expandsONLYobserver to sameknownprocess fd0TTY aliases bydevice/
+inode/rdev, own/proc/PID/fd<=256metadata; no payload/readlink export/TTYmutation.
+SameoriginalPIDbirth threads refresh beforecleanup, union<=256. Countknown
+aliases/defaultfd0compatible; no key/resend/permission/timing/budgetchange.
+ActualPython privatePTYdupreader givesoldfd0count0 vsbound1read3bytes, Native0/
+rawbuffersnone; tty-alias-read-control.json.168controlsPASS8.96s/Ruff299; initial
+stubfstatmissing1FAIL167PASS retained, fixturecorrected. Priorfull3424/85.097
+qualified790baseline, no unnecessaryfullrepeat.111runtime/wheel237d unchanged.
+
+Offline imagea11d7c0b875038816901b0084702f94cfba446e4fb1375db3d7e3e7d576f200f verified
+391works/111runtime/fivepins/Node/Piaddon/ARM/ONEcollectonly/innercompile Native0.
+Originalsource/imagepreflightrequested; no Nativeyet. Next run_tty_alias.py
+ONEordinarynode/ONEcontainer360, all10positives/Agy/globalcycleabsent/no retry.
+NativeprivateUI/tmp pointer /tmp/task018-tty-alias-private-location afterrun.
+018OPEN/016waits/finalgenuinehosted/manualbuildonly required. Preserveowner
+AGENTS/LICENSE+peerfiles; commit--onlyownpaths/no newagents/threads/push/tag/
+publish/accounts. Routinefiniteexecution onlyafteroriginalpreflight/no ownGate.
+
 # CURRENT TASK018 source79061ee6/imagec2c4 preflight pending,2remaining
 
 Actualda94/3fea2FAIL0skip,safe/privateexport-rm0/absenceTRUEfaf41e03/review8e290095.
