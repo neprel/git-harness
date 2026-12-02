@@ -5,6 +5,19 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 hostedfe14 CI46803259724 10PASS1FAIL0errors-skips/all11 verified
+live15567913120 digest/head/run/6JSON; PRcheckoutcb927 fulltree=head63c070d.
+CINOWcompleted nativeFAIL only/6portable4foundationPASS; PRReleaseSUCCESS/no manual.
+ONLYAgyDelivery watcher45/main4aux1/write4/accepted1/idle/norefusals/timerNEVERstarted.
+Exactrenderedmatch/secondcaptureequality/completion results unestablished due
+shortcircuit; SQLite markerabsenceNOTUIabsence. hosted-fe14 review-findings+
+review-hosted-result.jsonsaved/taskappendUNSTAGEDwithpeerpendingupdate.
+Minimal existing-predicate booleans/unknownskipped+oldbudgetatwatchstart/passive
+facts sourceonly beforeexactpreflight/managerONEfaileddeliveryscope. No extra
+capture/Stop evaluation/guardquota-budgetruntimechange/positive/fullgate replay.
+10currentpositives+alloldFAILskept/reviewerNative0/whole018+finalCI/manualbuildOPEN/
+016waits/preserveownerpeerfiles.
+
 CURRENT TASK018 actual8003/de5b ONEcycleLOCALPASS0fail-error-skip verifiedselection/
 reports/exits/export-rm0/absence+emptyinventory. Strictsource6phases/context-suffix/
 NativeCore/canonical2..12/normal0/ownerabsence/no refusals/noforce required; public
