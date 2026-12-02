@@ -1,0 +1,23 @@
+{
+  "result": "passed",
+  "base": "b63c9c9f",
+  "whole_controller_execution_ast_restored": true,
+  "only_existing_scalar_projection_renderer_merge_and_precleanup_snapshot_removed": true,
+  "all_product_capsule_script_workflow_filter_bounds_unchanged": true,
+  "no_added_native_query_read_clock_poll_gate_or_budget": true,
+  "native_invocations": 0,
+  "source_revision": "c81f41c4",
+  "only_expected_two_works_files": true,
+  "tests": {
+    "passed": 568,
+    "seconds": 8.39
+  },
+  "ruff_and_format_files": 2,
+  "public_sample": {
+    "all_fields": 31,
+    "serialized_example_bytes": 953,
+    "unchanged_limit": 16384,
+    "false_zero_unknown_preserved": true,
+    "native_invocations": 0
+  }
+}

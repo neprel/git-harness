@@ -2577,3 +2577,17 @@ Allproduct/capsule/runner/workflow/filter/bounds unchanged. Reviewer e378 actual
 append preserved, originalreviewer exactsource beforemanageractual. No title/SDK
 cause orfixPASS claim; no Native/run/push/dispatch. Agy902/OC11878/oldproofs
 retained/028WORK/PiCodexClaude+allfivecyclepending/016held/LICENSEfac6 preserved.
+
+
+### Pi passive existing-facts independent partial acceptance — reviewer/1
+
+Scopedc81f41c4 SOURCE/CONTROLS accepted. Immutablearchive568PASS8.39s/Ruff+
+format2/wholecontrollerexecutionAST reversalPASS; ONLYexisting scalar projection/
+renderermerge/precleanup snapshot. Queries/reads/clocks/predicates/exceptions/
+reloadreread andallproduct/capsule/runner/workflow/filter/bounds unchanged.
+Actualstate/View/privatePythonPTY/renderer/finally controls verify noextraquery/
+privacy/NoneFalse0/order; precleanupfacts survivecleanup. New+renderer sample953B
+underunchanged16KiB, not arbitraryintworstcase. Evidence
+`probes/TASK-028/pi-existing-facts-review.md` plusJSON/log. No Native/run/retry/
+productfix/SDKtitle/causeclaim. PriorPi1FAIL/Agy902/OC11878/oldproofs retained;
+TASK028WORK/PiCodexClaude+cyclepending/016held; owner+peerchanges untouched.
