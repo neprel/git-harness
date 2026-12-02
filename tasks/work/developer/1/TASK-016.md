@@ -266,3 +266,11 @@ Allworks/workflows unchanged57; no Native/build/command/backgroundworkerexecutio
 Authorizedmetadata-onlycommit preserves existingmanager/developertaskappend;
 ONLYtask+existingreviewfile changed, thenrestorefullfreeze. Remote57/manualhead
 resolution and laterpush remainmanagercontrolled; whole016OPEN.
+
+Exact57 mainCI46837517455 completedFAILURE solelybecause macOS311 job143309522464 CANCELLED (APIrunner_id0/nameempty; execution/cause unconfirmed). Other11jobs SUCCESS includingNative11PASS/digestverified. No manualfor57 dispatched; no retry/cancel/source/push bydeveloper. Manager notified for CI scope; requiredgreen gate remainsunsatisfied. Ownhandoff/probe updated withoutcommits/push; owner/peerfiles preserved.
+
+GitHub scheduler annotations subsequently confirm attempt1 Mac311 never acquired hosted runner/arm64 capacityconstraints (attempt-1-runner-capacity.json). Manager issuedONEtargetedrerun same57 CI46837517455/attempt2 forjob143309522464 only; no full/native replay orsourcechange. Preserveattempt1FAIL; monitorattempt2/requiredexactCIgreen; developer no extra retry/manual untilgreen.
+
+Exactremote57 mainCI46837517455 attempt2 SUCCESS/all12jobs aftermanager-onlytargetedMac311infrastructure rerun; attempt1FAIL/annotations preserved. Verified APIremotehead57/noexistingRelease manual; intent recordedBEFOREONEauthorized release.yml --refmain dispatch. LocalHEADrootREADME/metadata notusedforhostedprovenance; no source/push/tag/publication/account action.
+
+ONEmanual accepted46841798561/workflow_dispatch/verifiedrawHEAD57de91dc924925b5054024e32d756242b97fb213. Notify manager dispatchprovenance established; laterroot/metadata push cannotreplace thisrun source. No repeatdispatch; allnewmanualgates/artifact pending/016OPEN.

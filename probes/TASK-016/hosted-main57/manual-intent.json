@@ -1,0 +1,15 @@
+{
+  "head_sha": "57de91dc924925b5054024e32d756242b97fb213",
+  "remote_ref": "main",
+  "ci_run": 46837517455,
+  "ci_attempt": 2,
+  "ci_conclusion": "success",
+  "ci_jobs_success": 12,
+  "attempt1_capacity_failure_preserved": true,
+  "manager_only_targeted_mac311_rerun": true,
+  "remote_head_verified": true,
+  "existing_manual_release_runs": 0,
+  "local_head_not_used": "48ae025afedb15b289b4bd8ff42caa87fdebeb19",
+  "intent": "ONE existing release.yml build-only on remote main; no publishing",
+  "recorded_at": "2026-12-02T08:29:47.723051+00:00"
+}

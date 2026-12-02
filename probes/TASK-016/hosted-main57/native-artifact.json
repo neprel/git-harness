@@ -1,0 +1,55 @@
+{
+  "head_sha": "57de91dc924925b5054024e32d756242b97fb213",
+  "run_id": 46837517455,
+  "artifact_id": 15582214231,
+  "artifact_zip_sha256": "e6967cbc2bf2cc8db5dd6556a5b43712e6e9da02a73bc69c9d45297558f7985c",
+  "digest_matches_github": true,
+  "cases": [
+    {
+      "file": "native-acceptance-antigravity.json",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "native-acceptance-codex.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "native-acceptance-claude.json",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "native-acceptance-cycle.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "native-acceptance-opencode.json",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "file": "native-acceptance-pi.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "tests": 11,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+}

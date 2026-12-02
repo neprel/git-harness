@@ -1,0 +1,70 @@
+{
+  "head_sha": "57de91dc924925b5054024e32d756242b97fb213",
+  "ci_run": 46837517455,
+  "ci_conclusion": "success",
+  "ci_attempt": 2,
+  "attempt1_failure_preserved": true,
+  "manager_only_rerun": "one Mac311 infrastructure cancellation; no Native replay",
+  "native_tests": 11,
+  "native_failures_errors_skips": 0,
+  "portable": [
+    {
+      "file": "ci-portable-macos-latest-3.13-1.json",
+      "tests": 3472,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.09723261032161,
+      "commit": "57de91dc924925b5054024e32d756242b97fb213"
+    },
+    {
+      "file": "ci-portable-macos-latest-3.11-2.json",
+      "tests": 3472,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.09723261032161,
+      "commit": "57de91dc924925b5054024e32d756242b97fb213"
+    },
+    {
+      "file": "ci-portable-ubuntu-latest-3.13-1.json",
+      "tests": 3472,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.22812266267763,
+      "commit": "57de91dc924925b5054024e32d756242b97fb213"
+    },
+    {
+      "file": "ci-portable-ubuntu-latest-3.11-1.json",
+      "tests": 3472,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.22812266267763,
+      "commit": "57de91dc924925b5054024e32d756242b97fb213"
+    },
+    {
+      "file": "ci-portable-macos-latest-3.12-1.json",
+      "tests": 3472,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.07853403141361,
+      "commit": "57de91dc924925b5054024e32d756242b97fb213"
+    },
+    {
+      "file": "ci-portable-ubuntu-latest-3.12-1.json",
+      "tests": 3472,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.22812266267763,
+      "commit": "57de91dc924925b5054024e32d756242b97fb213"
+    }
+  ],
+  "foundation_pass_jobs": 4,
+  "manual_run": 46841798561,
+  "manual_status": "in_progress",
+  "distribution_artifact_produced": false
+}

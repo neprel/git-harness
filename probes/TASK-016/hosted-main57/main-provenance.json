@@ -1,0 +1,18 @@
+{
+  "main_head": "57de91dc924925b5054024e32d756242b97fb213",
+  "normal_merge_parents": [
+    "4d45ddb64363b93f546e455698299423297fb046",
+    "a6463f9b0871ca5681d3ae60f5301778e6b5b90c"
+  ],
+  "pr": {
+    "baseRefName": "main",
+    "mergeCommit": {
+      "oid": "57de91dc924925b5054024e32d756242b97fb213"
+    },
+    "mergedAt": "2026-12-02T08:01:08Z",
+    "state": "MERGED",
+    "url": "https://github.com/neprel/git-harness/pull/2"
+  },
+  "works_workflows_byte_equal_reviewed_508": true,
+  "source_history_rewritten": false
+}

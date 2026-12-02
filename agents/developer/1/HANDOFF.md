@@ -1,3 +1,125 @@
+# CURRENT TASK016 manual46841798561 PINNED57; remoteROOTDOCS48 advance is expected
+
+ONEexistingMAINmanualbuild-only46841798561 verifiedeventworkflow_dispatch/rawSHA
+57de91dc924925b5054024e32d756242b97fb213; DO NOTredispatch on newerHEAD. Manager
+independentlyverified andpushedROOTREADME/review docs remote48ae025a afterpin;
+allworks/workflows byteequal57. CurrentlocalHEADmayadvance formetadataONLY.
+Exact57CI46837517455 attempt2 SUCCESS/all12jobs:5portableattempt1+Mac311attempt2,
+6reports3472PASS/min85.0785truebranches,Native11PASS15582214231/e6967cbc. Manager
+ONEtargetedMac311 infrastructure rerun only; attempt1FAIL+GitHubcapacityannotation
+preserved, NO full/nativeCIreplay. Existingmanualgates/build/artifactstillPENDING.
+ProbeTASK016/hosted-main57 haspre-manualmatrix/CIattempts/annotations/native/
+mainprovenance/intent/start/currentrun. CI reports commitRAW57 notlocal48. No source
+edit/push/branchrecreate/newNative/image/newmanual; managerROOTREADME-HANDOFF and
+ownerAGENTS/LICENSEfac6/taskappend/caches preserved, neverincludeROOTREADME in
+owncommit. Ownmetadata maycommit scopedpaths WITHOUTpush afterpinestablished.
+NeedTHISmanual6portable+11NativePASS+build29cleanchecks+exactNEWhostedarchives/
+metadata111runtime+128source/shortWORKSREADME/licenses/resources/version/defaults,
+thenfinalTASK016/RELEASE-CANDIDATE.md and whole016 tooriginalreviewer. Ownerfirst
+manualuploadthenTP/laterautotags; NOagenttag/upload/accounts/publication. 016OPEN/
+015+018done. Oldac9/f5archives arehistorical, notfinal57. KeepalloldFAIL/unknown
+causes/Agytrigger-display-notpersisted qualification. OldworkbranchesDELETED.
+
+# CURRENT TASK016 ONE MAINmanual46841798561 accepted+VERIFIED57; monitorTHISrun
+
+Exact57de91dc924925b5054024e32d756242b97fb213 mainCI46837517455 ATTEMPT2 SUCCESS/
+all12jobs aftermanager-onlytargetedMac311 schedulerrepair. Attempt1FAIL/capacity
+annotations preserved; no full/nativeCIreplay. Native11PASS15582214231/e6967cbc.
+VerifiedAPIremote main57/noexistingmanual BEFOREintent+ON Edispatch. ONEexisting
+release.yml --refmain accepted46841798561/eventworkflow_dispatch/RAWHEAD57VERIFIED;
+managernotifiedpromptly andmaypushROOTREADME/metadata aftersnapshotestablished.
+DO NOTredispatch/rerun/sourceedit/push/branchrecreate/localNative/image. LocalHEAD
+48ae root/reviewmayadvance, remote mayadvance ROOTONLY; run46841798561 pinned57.
+MonitorTHISmanualgates/build/exactnewartifact, publishmustSKIP. ProbeTASK016/
+hosted-main57 hasCIattempts/annotations/native/mainprovenance/manualintent/start/
+runJSON; metadataUNCOMMITTED. PreservemanagerROOTREADME-HANDOFF/taskappend and
+ownerAGENTS/LICENSEfac6/caches; don'tinclude rootREADME in owncommits. Oldbranches
+DELETED/PR2MERGED. CIportable downloadsession pending/tmp/task016-main57-ci-portable;
+validate6reports3472PASS/truebranches>=85/rawcommit57 (Mac311artifactattempt2).
+Needmanual6portable+11NativePASS+build29cleanchecks+EXACThosted wheel/sdist SHA/
+111runtime+128source+README/metadata/licenses/resources matchgit57, thenFINAL
+TASK016/RELEASE-CANDIDATE.md/currentownerhandoff and submitoriginalreviewer.
+016OPEN/018+015done; oldac9/f5archives historicallong/intermediateREADME ONLY.
+No pub/tag/account actions; ownerfirstmanualuploadthenTP/laterautomatic tags.
+Allhistoricalfailures/unknowncauses/Agydisplay-persistencequalification preserved.
+
+# CURRENT TASK016 main57 CI attempt2 targetedMac311; NOmanualyet
+
+ManagerissuedONEtargetedrerun of cancelledMac311 job143309522464, sameexact
+57de91dc924925b5054024e32d756242b97fb213 CI46837517455/run_attempt2. No full/
+Native replay. Attempt1finalFAIL+jobcapacityannotations preservedseparatelyunder
+TASK016/hosted-main57/attempt-1-*. GitHubconfirms nohostedrunner acquired/arm64
+capacityconstraints; NOTproducttestfailure. 11otherjobsSUCCESS/Native11PASS
+artifact15582214231/e6967cbc verified. Monitorattempt2; NOownfurtherretry.
+ONLYexact57CIoverallSUCCESS permitsONErelease.yml --refmain; remoteAPIhead57+
+noexistingmanual verifiedfirst, recordintent, verifyacceptedrunrawSHA57 and
+NOTIFYMANAGERPROMPTLY so rootREADME/metadata maypush. NOmanualfor57yet.
+LocalHEAD48ae025a ROOTREADME+review only mayadvance; neveruseitforhostedprovenance.
+Remoteexpected57stable; works/workflows byteequal57. No sourceedit/push/refrecreate/
+localNative/image. OwnerAGENTS/LICENSEfac6/managerREADME-HANDOFF/taskappend/caches
+preserved. Existingown task/probes/handoffUNCOMMITTED. Afterexactmainmanualallgates+
+newarchivechecks29/resources/defaults/111runtime/128source+metadata/source57 hashes,
+finalhandoff+originalreviewer016submission. Oldac9/f5archives historicalonly;
+016OPEN/018+015done, no publication/tag/account actions; ownerfirstmanualupload
+thenTP neprel/git-harness/release.yml/pypi/laterautotags. PreservealloldFAILs/limits.
+
+# CURRENT TASK016 MAIN57 CI FAILED solely cancelled/unassigned Mac311; NOmanual
+
+Exactmain57de91dc924925b5054024e32d756242b97fb213 CI46837517455 nowCOMPLETEDFAILURE.
+11jobsSUCCESS inclNativeALL11PASS artifact15582214231/e6967cbc verified. Onlyjob
+143309522464 portablemacOS311 CANCELLED/APIrunner_id0/nameempty; actualexecution
+notconfirmed/cancellationcauseUNKNOWN. DoNOTclaimgreen ordispatchRelease.
+NOmanualfor57yet. Managernotified newblocker; awaitscopedCIrepair/authorizednext
+step, no ownrerun/cancel/source/push/branch/newNative/image. Remoteexpected57;
+local48ae025a ROOTREADME/review only mayadvance, neverinfer hostedSHAfromlocal.
+OwnprobeTASK016/hosted-main57/runJSON updatedfinal; priorNativePASS preserved.
+AlloldbranchrefsDELETED/PR2MERGED, doNOTrecreate. OwnerAGENTS/LICENSEfac6/manager
+README-HANDOFF/taskappend/caches preserved; don'tinclude rootREADME in owncommits.
+AfterGENUINEexact57CIgreen only: verifyAPIref57/noexistingmanual, recordintent,
+ONErelease.yml --refmain, verifyrunhead57, notifymanagerpromptly (thenrootpush may
+proceed). ExactNEW57manualartifact/checks/ownerhandoff/original016review still
+pending. 016OPEN/018+015done. No packagepub/tag/account actions. Earlier ac9/f5
+artifacts historical; neverrelabel them corrected57archives. Scope/oldfailures/
+unknowncauses/AGYhistorylossqualifications preserved.
+
+# CURRENT Task016 REMOTE57 vs LOCAL root-README commits; still wait mainCI
+
+Remote dispatch ref main MUSTremain57de91dc924925b5054024e32d756242b97fb213.
+LocalHEADmayadvance for manager rootREADME/review/metadata ONLY; observed 48ae025afedb15b289b4bd8ff42caa87fdebeb19.
+NEVERinfer hostedhead fromlocalHEAD. Currentworks/workflows stillbyteequal57.
+WaitEXACT57 mainCI46837517455 SUCCESS (lastremainingMac311QUEUED,11jobsSUCCESS;
+Native11PASS artifact15582214231/e6967cbc verified). NOmanualfor57yet.
+Aftergreen verify APIremote main57 and no existingmanual, recordintent, dispatch
+ONErelease.yml --refmain, verifyacceptedrunHEAD57; notifymanagerpromptly.
+No uncertainretry/sourceedit/push/branchrecreation/extraNative/image. Preserve
+managerROOTREADME/managerHANDOFF/ownerAGENTS-LICENSEfac6/taskappend/caches.
+OldbranchesDELETED/PR2MERGED. Newartifactmustbeexact57/latestWORKSREADME (root
+READMEfollowups notpackaged). Ownmetadata/probes UNCOMMITTED untilprovenance;
+neverinclude manager'srootREADME in owncommit. Thenfinalnewartifacts/handbook/
+originalreviewer016submission. OwnerfirstmanualuploadthenTP/laterautomatic tags;
+no agentpublication/tag/account changes. AlloldFAILs/unknowncauses retained.
+
+# CURRENT TASK016 on main57 after approved merge; wait CI46837517455
+
+Launchdeveloper/1 sameCODEX thread01a21d03-3f19-7911-80e5-44e8b2cc77cd verified.
+SharedbranchMAIN/head57de91dc924925b5054024e32d756242b97fb213; PR2MERGEDnormally,
+botholdworkbranchesDELETED—DO NOTrecreate. Allworks/workflows byteequalreviewed508.
+OwnerrootREADMEcustomer1552 accepted/rootR1tmuxnarrowed; allreadonlylegacyFAILs kept.
+Manager authorizesresume016: WAITEXACTmain57CI46837517455 SUCCESS, thenONEexisting
+release.yml build-only --refmain; verifydispatchrawhead57/no uncertainretry.
+NOmanualfor57yet; no oldbranchmanual. KeepREMOTE main57STABLE until dispatch+
+artifactprovenance established; no sourceedit/push/newNative/localimage/newgate.
+Metadata maybeuncommitted; preserveMANAGER'sdirtytaskappend+managerHANDOFF and
+ownerAGENTS/LICENSEfac6/caches. ProbeTASK016/hosted-main57/runJSON current. Then
+verifyEXACTmainmanualartifact/newREADME/version/default/resources/licenses/111code
+baseline/source128+metadata hashes/29hostedcleanchecks; finalownerhandoff update
+TASK016/RELEASE-CANDIDATE.md and submitoriginalreviewer. 016OPEN/018done/015done.
+OwnerfirstmanualuploadthenTP neprel/git-harness/release.yml/pypi/laterautotags;
+no agenttag/upload/account/pub. Oldac9artifact15577708656 historicallongREADME;
+f5local e572/824 historicalintermediatedocs; NEWMAINarchivesrequired. Private
+pointers/tmp/task016-new-build-location and/tmp/task018-ac9c-tested-distributions-
+location oldonly. No currentmainartifact before actualsuccessfulmanual.
+
 # CURRENT TASK016 bcba pushconfirmed; CI46829011067/PR46829011025 created
 
 Exactremotebcba0575109a85b13a241d14e6dddcced0205395 normalpush0confirmed.
