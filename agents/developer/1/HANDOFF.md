@@ -1,3 +1,15 @@
+# CURRENT 5a0 rendered source accepted a560; one canonical CI push next
+
+Manager authorizes one normal canonical push/genuine CI at reviewed5a0 source.
+Current3458PASS/103.89s/18deselected/52warnings/4551of5348branches85.097;
+152independent controls/realcat-onlyrenderer differential proof/Ruff299/map/lint.
+No localChannels/client/image repeat needed. WAIT newCIgreen before ONE newhead
+manualbuildonly. Before recovery/repeating push inspect remotehead/existingruns.
+Remote6ed before this push; manual46819046190 FAILChannels10/11/native CI11PASS/
+18portable3454PASS/12foundationPASS/buildpublishSKIP/noartifact. Underlyingcause
+unknown/not runtimefix. Preserve alloldqualifiedresults.018OPEN/016waits/LICENSE
+fac6/ownerAGENTS/peerfiles; subsequent metadata staysLOCAL.
+
 # CURRENT 5a0fee0a rendered reply source; full suite/review pending
 
 Channels test-only wait uses one current existing renderer capture; exact fixed

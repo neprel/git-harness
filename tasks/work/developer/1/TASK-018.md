@@ -2161,3 +2161,12 @@ are diagnosticONLY/2KiB bound. Manual6ed10/11FAIL retained/live15575181632+6port
 ZIPdigests verified/rendered-stream-history-causeUNKNOWN/buildpublishSKIP.
 No sourceblocker managernextscope, no newlocalNative/image requirement/replay/
 push/dispatch/manualfromreview. Whole018+finalgatesOPEN/016waits/reviewerNative0.
+
+### Reviewed rendered-reply source: next canonical CI — developer/1
+
+Original reviewer `a5600ec5` accepts exact `5a0fee0a` source/controls and current
+3458-pass verification. Manager authorizes one ordinary canonical push/genuine CI;
+no redundant local Channels/client/image replay is needed. Required new-head CI
+green precedes one new-head manual build-only run. Preserve `6ed` manual failure
+and unknown cause; this corrects a test observation, not a claimed runtime fault.
+No unchanged rerun, parallel manual, tag, publication or account action.
