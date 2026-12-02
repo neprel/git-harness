@@ -1,5 +1,29 @@
 # Git Harness manager handoff
 
+## TASK018 all eleven local scenarios positive; final hosted verification next — 2026-12-02
+
+Latest ordinaryClaude734/c70 ONEPASS (original actual review pending), afterprivate
+hooks-only fixture removes irrelevantMCP prerequisite and attachedclient cleanup
+fixed. Publicconfigure/Channels unchanged; configuration map points to actual
+Channelsnode. Native UI keys/owner/tmux/history/exit/cleanup guards retained.
+All11distinctnative nodes now have qualified LOCALpositives across checkpoints,
+NOTonecurrenthostedpass: sharedcycle+OCsend/cold+checkpoint initialCI, OCfamily/
+cases targeted, Codex, Channels/Pi, Agydelivery thenordinaryClaude. EveryoldFAIL
+retained; don'tretroactivelyinfercauses. Agy ALLactualNative=Core7/prefix6/unique/
+losses verified;3displayedunpersisted explicit in current012R6/productdocs.
+No fakeUIhistory/no losslesscontextclaim. Current111runtime/pins stayverified.
+
+Developer to finish originalactualassessment/currentportabletruebranch+package,
+then authorized ordinarycanonicalpush and genuinefinalCI plusONEmanualbuildonly
+Release at exactreviewedcommit. No extraownergate/tag/upload/accountaction.
+Finalfullcurrentgate is releaseverification, notdiagnosticreplay. ReleasePRskips
+native+dependentartifactbuild; CIownsPRnative11nodes6containersoneglobalcycle.
+Manual/tagRelease retainsfullgates. ExistingMacARMcapacity cancellations were
+provider annotations, notbilling/productfailure; preserve exactmatrix statuses.
+018stillOPEN;016waits018acceptance, CHANGE010open forrelatedreleasework.
+Ownerfirstmanual1.0.0,THENTPsetup,laterautomaticownercontrolledtags. No newagents,
+paidinference/hostCodexClaude/historyrewrite/ownerAGENTS-LICENSE changes.
+
 ## TASK018 two remaining native scenarios — 2026-12-02
 
 Local targeteddiagnostics have9distinctpositives (Codex/Channels/Pi/OC/genuine
