@@ -296,7 +296,7 @@ def test_outer_native_runner_composes_only_antigravity_acceptance(
         == 0
     )
     assert calls == [
-        315
+        763
         if not isolation and client == "antigravity" and suite in {"acceptance", "adapter"}
         else 120
     ]

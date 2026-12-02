@@ -1,3 +1,19 @@
+# CURRENT TASK028 ownedActorobserver+fullpathwatchdog ready originalreview
+
+Managerapproved ONLYredundantTESTeventSHA removal: capsuleFULLpin beforelaunch +
+Actor/liveobserverPIDbirth/path/cwd/ancestry/SID/flags/freshStop same. Productbytes/
+allSHA/current/guards unchanged, observer3same/nocache. Wrongcapsulepinbeforelaunch
+controls+originnegatives PASS. Selectedexistinghelper oneinitialdeadline BOTHOS:
+C340/D378/full536,cap355/393/551,actualAgy2aliases763/others+isolation120. ActualCLI20
+wrappers,45Actorreserve/MAINworkerreadexit15/timer8/restore13 ledger. OnlyMacjob20
+matchesLinux20. No phaseframework/reset/producttimeouts/quotas/interval/oracles.
+650PASS11.48s/Ruff4/workflowlint/native-map PASS(sourceonlynotacceptance).
+Exacttesthashremoval/helper-only/1workflowfield/allproductunchanged controlsPASS;
+ledger matchesrealhelper. probes/TASK028/agy-owned-observer-and-budget.md+logs/
+sourcecheck/ledger. Coherent scopedcommit thenoriginalreviewer beforemanageractual.
+No Native/run/retry/push/dispatch; oldFAIL/PASSscopecausesunproved/028WORK/all5cycle/
+016HELD/LICENSEfac6.
+
 # CURRENT TASK02846926750744FAIL2/2 seedmatchingStopgate/timer0due
 
 Exact11bb/art15630834694 ZIP496fe1e4 verified/hosted-intel-agy-shadow-timer.

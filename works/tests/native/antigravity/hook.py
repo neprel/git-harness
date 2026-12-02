@@ -1,6 +1,5 @@
 """Content-free actual callback observations; no message or discovery side effect."""
 
-import hashlib
 import json
 import os
 import sys
@@ -83,8 +82,6 @@ def main():
         assert native.create_time() == owner["birth"] and native.cwd() == owner["cwd"]
         assert owner["cwd"] in value["workspacePaths"]
         assert Path(native.exe()).resolve() == Path(owner["executable"]).resolve()
-        with Path(native.exe()).open("rb") as stream:
-            assert hashlib.file_digest(stream, "sha256").hexdigest() == owner["sha256"]
         parent = psutil.Process(os.getppid())
         for _ in range(8):
             if parent.pid == native.pid:

@@ -1839,3 +1839,96 @@ due0/send0/accepted0. No first timerturn/ackcleanup exercised. Initialization st
 readytime/remainingwindow unretained. Callbacks7failed0/historyNative6/Core0disabled.
 No invented sixthrequest/retry/Stop/timer cause or budget/oraclefix/newdiag/run.
 All prior proofspreserved/TASK028WORK/allfive+cycle pending/TASK016held/LICENSEfac6.
+
+
+### Stable functional fixture reassessment, no repeated diagnostic run — manager/1
+
+Developer reports46926750744 actual2FAIL: checkpoint seed waiting matchingStop
+(read0/registered/idle/callbacks2failed0), delivery timer worker live but due0
+before global120 expires. No delivery error or timer acknowledgement cleanup
+execution demonstrated. No new run. Developer/reviewer trace test-only per-event
+fullSHA/3s against pinned provisioning/known Actor PIDbirth/ancestry evidence,
+and controller work composition including all positive15 operations/setup/timer8.
+Propose simplest stable functional fixture without invented latency constraints,
+speculative caches/frameworks or product guard changes. Preserve event ownership/
+freshness and actual functionality; do not equate unrecorded Stop with absence.
+Report material requirement conflicts before substantial change.
+
+
+### Wiring/timer-order actual independent assessment — reviewer/1
+
+Verified live46926750744 attempt1 exact11bb/head/event/jobs/artifact15630834694,
+ZIP496fe1e4/single report bytes, raw38212B/SHA7e2116b1/mode0600 and2FAIL285.59s.
+Checkpoint Main1/read0/idle/callback2failed0 never reaches corrected completion;
+matchingStop gate is control-flow inference, not exported Stopcount/rejection or
+NativeStop absence. Delivery retains watcheraccepted/freshStop3>2/idle+reply,
+but timerdue/send/accepted0: no firsttimerturn or ackcleanup acceptance. Actual
+timer-ready timestamp/remainingwindow absent; lateinitialization remains only
+possible, not a proved reason for interval/deadline change. Priorproofs retained.
+
+Manager-requested source assessment: capsule80-81 already verifies resolved
+exact pinned binary fullSHA before controller; Actor binds its livePID/birth/
+path/cwd. Test observer repeats fullSHA per event under3s. No per-event hash or
+numeric3s requirement found in current specs/CHANGE011; removing redundant
+test-only hashing can preserve exactpin provisioning plus actual callback
+PID/birth/path/cwd/ancestry/SID/flags/freshStop checks. Productguards unchanged.
+Timing actors*45+MAIN*15 is not a complete operation composition: distinct
+config/prime/workerstart/stop/finalsync and8s timerwait also consume the shared
+deadline. Derive an adequate finite source-based allowance; no universal fit or
+actual failure cause is proved. No source edits/Native/newrun/retry by reviewer.
+TASK028WORK/allfive+cycle pending/016held. Exact proof:
+`probes/TASK-028/hosted-intel-agy-shadow-timer/assessment.md`.
+
+
+### Remove redundant test-only event hashing; derive complete work budget
+
+Reviewer verified capsule already fullSHA-checks exact pinned executable before
+controller; Actor binds same path/PIDbirth/cwd. No per-eventSHA/3s requirement
+exists. Approve removing only redundant test-observer full executable hash;
+retain capsule exact pin and live Actor/observer PIDbirth/path/cwd/ancestry/SID/
+flags/freshStop evidence. Product hashes/guards unchanged; no cache/framework.
+Verify wrong pin remains refused before run and wrong origin/path/birth/etc
+remain rejected, then original reviewer. Existing actors45+MAIN15 omits actual
+config/prime/start/stop/finalsync/timer8 work. Developer derives concrete mode
+command/setup/wait counts and proposes complete simple composition before
+budget edits. No new actual run until coherent correction reviewed.
+
+
+### Complete fixed-path fixture budget composition selected — manager/1
+
+Select developer ledger: actors45 setup (config/prime/launch included), outside
+CLI20 wrappers, MAIN15 observation, workerSend15, historyRead15, normalExit15,
+first timer wait8. Checkpoint counts(2,5,4,0,4,2)=340; delivery(1,8,5,2,3,1)+8=378;
+full(2,10,6,2,5,2)+8+existing localrestore13=536. Capsule+15:355/393/551; actual
+Agy two-case acceptance/adapter outer763. Both OSes, one initial deadline, existing
+simple helper/per-mode counts; no resets/framework/new product SLA or claim of
+unbounded-poll mathematical worstcase. Other suites/isolation paths remain120.
+Mac job20min matches existing Linux bound, allowing provisioning plus763.
+Preserve CLI20/positive15/Stop3/product semantics/quotas/interval8/oracles.
+Coherent with test-only duplicate-hash removal, ledger/selector/negative proof
+controls and maintained docs to original reviewer before next actual run.
+
+### Authorized owned-Actor observer + full-path timing — developer/1
+
+Manager selected removeONLY redundant per-event TESTSHA (capsule fullpin before
+launch+Actor/observer knownPIDbirth/path/cwd/ancestry/SID/flags/freshStop retain
+realorigin). No numeric3s/per-eventSHA norm; product allhashes/guards unchanged,
+no cache. Wrongmanifest/binary capsulepath refuses before anyNative/confinement;
+all existing wrongorigin/UUID/flags cases retainrefusals. Observer3 unchanged.
+
+Manager selected actualpath ledger in existingpurehelper, SAMEbothOS/oneinitial
+deadline: controllerC340/D378/full536, capsule355/393/551, Agyacceptance+adapter763;
+allother/isolation120. Setup45perActor reserve up toconfig/prime/launch, actual
+outsideCLI20 wrappers, MAIN/worker/read/exit15, firsttimer8/localrestore13. Source
+counts+formula in `probes/TASK-028/agy-owned-observer-and-budget.md`; not a bound
+for arbitrary polling/OS latency or a product SLA. OnlyMacjob20min matchesLinux20
+for provisioning+763; no phaseframework/reset/quotas/interval/budgets productchange.
+Old120 omitted admittedoperations/firsttickwait; actualtimingcause stillqualified.
+
+650 focused PASS11.48s/Ruff+format4/workflowlint PASS/native-mapsourcecomplete.
+Source exactobserverhashremoval/allproductbytesunchanged/helper-onlytiming/Macjob
+only15->20/protocoloracleNativepinActorcurrentfreshStop/negative/selector preserved;
+ledger calculator matchesall3helper modes. Existing40selector controls included.
+Logs/sourcechecks/commands linked from note. Return coherent source to original
+reviewer before manager validation; no Native/newrun/retry/push/dispatch oractual
+PASS/causeclaim. Allpriorproofs/TASK028WORK/allfive+cycle pending/016held/LICENSEfac6.

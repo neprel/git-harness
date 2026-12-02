@@ -75,19 +75,31 @@ is retained in `tests/support/LICENSE.session-migrate`. Accepted TASK-026 recipe
 for sender, trigger and summary context supply the bounded test behavior; no
 historical product snapshot, pass fixture or probe module is imported at runtime.
 
-The maintained functional fixture uses one composed finite watchdog on both OSes:
-45 seconds per planned actor plus the public 15-second default per fixed MAIN
-exchange. Delivery has one actor/five MAINs (controller120s, capsule135s),
-checkpoint two actors/four MAINs (150s/165s), and full composition two actors/six
-MAINs (180s/195s). Capsule finalization adds15s. The two-case `--suite acceptance`
-runner and its existing `--suite adapter` alias get135+165+15=315s, including
-report/cleanup allowance; foundation/cycle and other clients retain120s. These are test
-allowances, not public operation SLAs or evidence of macOS acceptance.
+The maintained functional fixture uses one composed finite watchdog on both OSes.
+It includes the existing45s per Actor setup reserve (up to config/prime/owned launch),
+each actual20s CLI wrapper outside setup,15s per fixed MAIN observation, worker send,
+Native/history read and normal-exit observation, plus the first8s timer interval.
+The full legacy composition also includes its writer3+sync5+reuse5 preparation.
+Checkpoint counts are2 Actors/5 CLIs/4 MAIN/0 worker sends/4 reads/2 exits;
+delivery1/8/5/2/3/1; full2/10/6/2/5/2. Receiver setup has no prime; its existing
+45s reserve is conservative. These are fixture allowances, not product SLAs or
+an upper bound for arbitrary polling/scheduler delays.
 
-Positive controller messages and history reads use the existing public default15s; the CLI
-subprocess wrapper allows15+5s startup/finish grace. Lightweight probes, negative
-timeout tests, configured3s hooks and every functional assertion remain unchanged.
+Controller bounds are340s checkpoint,378s delivery and536s full; capsule
+finalization adds15s (355/393/551). The existing two-case acceptance/adapter
+aliases get355+393+15=763s. Other clients/suites and isolation-only keep120s.
+The dedicated Mac job gets20minutes, matching the existing Linux job, for
+provisioning plus the composed two-case watchdog. No new phase/deadline resets.
+
+Public CLI defaults, hook/status budgets, negative timeout tests, timer8s interval,
+provider quotas and every functional assertion remain unchanged. The3s test-only
+callback observer no longer hashes the same executable on every event: capsule
+verifies the full pinned artifact before launch, Actor binds the actual owned
+PID/birth/cwd/path, and each callback still verifies live identity, path/cwd,
+ancestry, Native SID and completion flags. Product full SHA checks stay intact.
+Native HOME/config/state is private and no artifact-verification cache is added.
+
 The first-response barrier waits only until the same finite controller deadline;
-cleanup still releases it, without adding a request or changing the exact context
-and response quotas. Earlier45/60s qualified records and subsequent failed macOS
-runs remain historical evidence; this timing policy does not rewrite their results.
+cleanup still releases it, without adding a request or changing context/response
+quotas. Earlier qualified passes and failed macOS runs remain exact-source
+historical evidence. This timing policy does not establish macOS acceptance.

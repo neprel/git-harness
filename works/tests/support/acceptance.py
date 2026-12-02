@@ -31,7 +31,20 @@ def antigravity_timing(*, checkpoint_only=False, delivery_only=False):
     positive = duration(DEFAULTS.timeout)
     actors = 1 if delivery_only else 2
     main = 4 if checkpoint_only else 5 if delivery_only else 6
-    controller = actors * 45 + main * positive
+    # Setup reserve includes config/prime and each owned launch. CLI wrappers
+    # also cover startup for stop/sync; MAIN waits are not transport admission.
+    cli = 5 if checkpoint_only else 8 if delivery_only else 10
+    reads = 4 if checkpoint_only else 3 if delivery_only else 5
+    worker_sends = 0 if checkpoint_only else 2
+    timer_wait = 0 if checkpoint_only else 8
+    local_import = 0 if checkpoint_only or delivery_only else 13  # writer3 + sync5 + reuse5
+    controller = (
+        actors * 45
+        + cli * (positive + 5)
+        + (main + worker_sends + reads + actors) * positive
+        + timer_wait
+        + local_import
+    )
     return {
         "default": positive,
         "command": positive + 5,

@@ -1,0 +1,81 @@
+{
+  "public_default": 15.0,
+  "existing_cli_wrapper": 20.0,
+  "modes": {
+    "checkpoint": {
+      "counts": {
+        "actors": 2,
+        "main_waits": 4,
+        "cli_outside_setup": 5,
+        "worker_sends": 0,
+        "history_reads": 4,
+        "normal_exits": 2,
+        "timer_wait": 0,
+        "local_import": 0
+      },
+      "terms": {
+        "setup_config_prime_owned_launch": 90,
+        "actual_cli_wrappers": 100.0,
+        "fixed_main_observation_waits": 60.0,
+        "worker_send_operations": 0.0,
+        "history_read_operations": 60.0,
+        "normal_exit_observations": 30.0,
+        "first_timer_wait": 0,
+        "local_import_operations": 0
+      },
+      "controller": 340.0,
+      "capsule": 355.0
+    },
+    "delivery": {
+      "counts": {
+        "actors": 1,
+        "main_waits": 5,
+        "cli_outside_setup": 8,
+        "worker_sends": 2,
+        "history_reads": 3,
+        "normal_exits": 1,
+        "timer_wait": 8,
+        "local_import": 0
+      },
+      "terms": {
+        "setup_config_prime_owned_launch": 45,
+        "actual_cli_wrappers": 160.0,
+        "fixed_main_observation_waits": 75.0,
+        "worker_send_operations": 30.0,
+        "history_read_operations": 45.0,
+        "normal_exit_observations": 15.0,
+        "first_timer_wait": 8,
+        "local_import_operations": 0
+      },
+      "controller": 378.0,
+      "capsule": 393.0
+    },
+    "full": {
+      "counts": {
+        "actors": 2,
+        "main_waits": 6,
+        "cli_outside_setup": 10,
+        "worker_sends": 2,
+        "history_reads": 5,
+        "normal_exits": 2,
+        "timer_wait": 8,
+        "local_import": 13
+      },
+      "terms": {
+        "setup_config_prime_owned_launch": 90,
+        "actual_cli_wrappers": 200.0,
+        "fixed_main_observation_waits": 90.0,
+        "worker_send_operations": 30.0,
+        "history_read_operations": 75.0,
+        "normal_exit_observations": 30.0,
+        "first_timer_wait": 8,
+        "local_import_operations": 13
+      },
+      "controller": 536.0,
+      "capsule": 551.0
+    }
+  },
+  "two_case_runner": 763.0,
+  "selected_helper_matches_all_mode_ledgers": true,
+  "native_invocations": 0
+}

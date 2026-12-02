@@ -20,7 +20,7 @@ TIMER = {"event": "timer.tick", "timestamp": "2026-12-01T00:00:00Z", "message": 
 
 @pytest.mark.parametrize(
     "checkpoint,delivery,controller,capsule",
-    [(False, True, 120, 135), (True, False, 150, 165), (False, False, 180, 195)],
+    [(False, True, 378, 393), (True, False, 340, 355), (False, False, 536, 551)],
 )
 def test_composed_timing_covers_existing_actors_and_fixed_turns(
     checkpoint, delivery, controller, capsule
@@ -31,7 +31,18 @@ def test_composed_timing_covers_existing_actors_and_fixed_turns(
     assert result == {"default": 15, "command": 20, "controller": controller, "capsule": capsule}
     with p.fixture(SENDER, checkpoint_only=checkpoint, delivery_only=delivery) as provider:
         actors = 1 if delivery else 2
-        assert result["controller"] == actors * 45 + provider.main_limit * result["default"]
+        cli = 5 if checkpoint else 8 if delivery else 10
+        reads = 4 if checkpoint else 3 if delivery else 5
+        sends = 0 if checkpoint else 2
+        wait = 0 if checkpoint else 8
+        restore = 0 if checkpoint or delivery else 13
+        assert result["controller"] == (
+            actors * 45
+            + cli * result["command"]
+            + (provider.main_limit + sends + reads + actors) * result["default"]
+            + wait
+            + restore
+        )
     with pytest.raises(ValueError):
         antigravity_timing(checkpoint_only=True, delivery_only=True)
 
@@ -1061,7 +1072,6 @@ def test_failure_summary_preserves_private_data_false_zero_and_old_scalar_record
         "cwd",
         "workspace",
         "executable",
-        "hash",
         "ancestry",
         "busy",
         "continuation",
@@ -1100,8 +1110,6 @@ def test_native_hook_publishes_only_mandatory_verified_event_without_enrichment(
         payload["conversationId"] = "invalid"
     if change == "workspace":
         payload["workspacePaths"] = []
-    if change == "hash":
-        owner["sha256"] = "0" * 64
     if change == "busy":
         payload["fullyIdle"] = False
     if change == "continuation":
@@ -1244,3 +1252,37 @@ def test_actual_primary_iteration_stops_acknowledged_timer_before_unavailable_pr
     )
     assert calls == (["stop", "probe"] if accepted and not already_stopped else ["probe"])
     assert namespace["timer_stopped"] is (already_stopped or accepted)
+
+
+@pytest.mark.parametrize("bad", ["manifest", "binary"])
+def test_native_capsule_still_requires_exact_pin_before_any_client_or_confinement(
+    tmp_path, monkeypatch, bad
+):
+    from types import SimpleNamespace
+
+    from tests.native.antigravity import capsule
+    from tests.native.antigravity.provision import pin_path
+
+    pin_file = pin_path("darwin", "x86_64")
+    pin = json.loads(pin_file.read_text())
+    executable = tmp_path / "unexecuted.data"
+    executable.write_bytes(b"not the pinned native executable")
+    record = {**pin, "pin_sha256": capsule.digest(pin_file), "executable": str(executable)}
+    if bad == "manifest":
+        record["sha256"] = "0" * 64
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(json.dumps({"schema_version": 1, "clients": {"antigravity": record}}))
+    monkeypatch.setattr(capsule, "sys", SimpleNamespace(platform="darwin"))
+    monkeypatch.setattr(capsule, "platform", SimpleNamespace(machine=lambda: "x86_64"))
+    monkeypatch.setattr(capsule, "current_runtime", lambda: {})
+    monkeypatch.setattr(
+        capsule, "enable_loopback", lambda: pytest.fail("invalid pin before native preparation")
+    )
+    monkeypatch.setattr(
+        capsule,
+        "run_audited_client",
+        lambda *a, **k: pytest.fail("invalid pin cannot launch a client"),
+    )
+    request = SimpleNamespace(config=SimpleNamespace(getoption=lambda name: manifest))
+    with pytest.raises(AssertionError):
+        capsule.exercise(request, tmp_path / "out", delivery_only=True)
