@@ -1485,3 +1485,30 @@ qualified, actual validation pending. Previous checkpointPASS/accepted livewatch
 deliveryFAIL proofs preserved. No developer retry/newrun/Native/push or timeout/
 workflow/source change inferred; manager determines next scope. TASK028WORK/
 all-five+cycle pending/TASK016held/LICENSEfac6 preserved.
+
+
+### Preparation failure, no functional test outcome — manager/1
+
+Developer reports46914412830 failed installing Claude cache component via npmci
+(existing180s timeout, provisioning163). Antigravity test step skipped, artifact
+API empty. Do not count this as a functional failure or evidence against185d
+source. Developer/reviewer inspect retained install log/source for a demonstrated
+correction or justified single unchanged infrastructure retry. No guessed
+timeout/pin/workflow/preparation change or developer dispatch authorized.
+Previous checkpoint PASS/watcher accepted-live and delivery failure remain
+qualified; TASK028 WORK/TASK016 held.
+
+### Setup failure retained/source assessment — developer/1
+
+No captured npm stdout/stderr/private logs are exported: capture_output=True,
+unhandledTimeoutExpired; raw job no npm ERR!/error prefixes, no progress evidence.
+Cannot infer inactivity/registry cause. Existing CLI lacks directAgy selector;
+all installs four npm clients then officialAgy and writes fullmanifest last.
+Removing required --clientall blindly breaks current preparation. No deterministic
+source/pin defect: workflow/provisioners/locks/AgyMacpin byte-unchanged from prior
+98c success; retained469108/469075/469040 preparation allPASS. Recommend ONE unchanged
+infrastructure retry by manager, existing180/pins/workflow/preparation/failedrun
+preserved; no automaticloop/sourcefix/timeoutincrease. Detailed assessment+fixed
+comparison facts in existing `probes/TASK-028/hosted-intel-agy-stop-observer/`.
+No developer dispatch/rerun/push/Native orsource edits; originalreviewer assesses
+sameproof. Actual leanobserver validation pending/TASK028WORK/016held.

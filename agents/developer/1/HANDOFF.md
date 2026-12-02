@@ -1,3 +1,14 @@
+# CURRENT TASK028 setupinvestigation recommendsONEunchangedinfraretry only
+
+469144 prepFAIL npmciClaude180, bufferscaptureTrue/unhandled =>notretained/progress
+unknown/no npmerrorprefixes. Workflow/provision/locks/AgyMacpin unchanged98c->f256;
+prior469108/469075/469040 prepPASS. No deterministicfix. CurrentCLI lacksdirectAgy
+selector/all4npmthenAgy+manifest so don'tblindlyremoveall. Task+existing assessment
+hosted-intel-agy-stop-observer updated/fixedsourcecomparison summary. RecommendONE
+unchangedinfraretry bymanager preserving180/pins/workflow/oldFAIL; NO developer
+retry/dispatch/push/Native/sourceedit. Reviewer consulted. Await scope/nativeactual
+leanobserverstillpending; 028WORK/all5+cyclepending/016HELD/LICENSEfac6.
+
 # CURRENT TASK02846914412830 PREPARATIONFAIL noNativecases/artifact0
 
 Exactreviewedf256930c verified; npmci claude cachecomponent180s TimeoutExpired

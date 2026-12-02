@@ -37,5 +37,27 @@
   ],
   "native_case_step": "skipped",
   "artifact_count": 0,
-  "upload_no_files_message_count": 1
+  "upload_no_files_message_count": 1,
+  "retained_setup_investigation": {
+    "preparation_paths_changed_since_previous_success": [],
+    "previous_preparation_results": [
+      {
+        "run_id": 46910885702,
+        "conclusion": "success"
+      },
+      {
+        "run_id": 46907577260,
+        "conclusion": "success"
+      },
+      {
+        "run_id": 46904095756,
+        "conclusion": "success"
+      }
+    ],
+    "npm_output_error_prefix_count": 0,
+    "npm_stdout_stderr_not_exported": true,
+    "npm_progress_or_inactivity_proven": false,
+    "current_cli_has_direct_antigravity_selector": false,
+    "antigravity_provision_is_all_client_branch": true
+  }
 }

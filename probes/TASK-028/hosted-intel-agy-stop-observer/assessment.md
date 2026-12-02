@@ -32,3 +32,38 @@ No developer Native/dispatch/rerun/retry/push occurred. Manager determines any
 next authorized retry/source scope; no broader preparation timeout or workflow
 change is inferred. TASK028WORK/all-five+shared-cycle pending/TASK016held. Owner
 LICENSE unchanged.
+
+## Retained setup investigation and minimum recommendation
+
+install_client uses subprocess.run(...check=True,timeout180,capture_output=True).
+provision_native.main has no exception handler exporting TimeoutExpired.output/
+stderr or npm's private logs; the unhandled traceback retains command/timeout,
+not those captured buffers. Artifact API is empty. Raw job has zero npm ERR!/npm
+error prefixes. No npm progress timestamps, partial stdout/stderr, registry
+response/status or inactivity measurement is recoverable. Do not equate silence
+in a captured-output command with a hung/inactive npm process. Timeout is proved;
+registry/network root cause remains unknown.
+
+The Mac Agy-only job currently prepares --client all because the existing script
+supports four npm client selectors plus all; it has no direct Antigravity selector.
+The official Agy archive is appended only in the all branch, after npm clients,
+and the completed common manifest is written last. Its other pinned clients are
+not exercised by the Agy test, but simply deleting --client all would prevent the
+current script from provisioning Agy or producing the required manifest. An
+Agy-only setup could be a separate scoped implementation; it is not a justified
+blind removal to respond to this single timeout.
+
+Compared previous successful exact98c0bb35 with failedf256930c: workflow,
+provision_native.py, provisioning.py, locks, Agy provisioner and its Mac pin are
+byte-unchanged. Retained run metadata confirms preparation succeeded in
+46910885702,46907577260,46904095756 using this setup. No deterministic source/pin/
+checksum/install defect is demonstrated. The smallest justified recommendation
+is ONE unchanged infrastructure retry under manager coordination, preserving the
+failed original and the existing180s bound/pins/workflow/preparation. No native
+case ran in the failed attempt, so this is not repeating a measured functional
+failure. A recurrence should preserve/classify its actual error before considering
+a scoped setup change; no automatic retry loop or timeout increase is proposed.
+
+Recommendation only: developer did not dispatch, rerun, push or change source.
+Fixed retained/source comparison facts are in job-log-summary.json. Original
+reviewer independently assesses the same failure/provenance.
