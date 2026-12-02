@@ -64,6 +64,6 @@ verified391trackedworks against exactd6f5c7ff/111installedruntime/wheel237d/
 fivepins/Node/Piaddon/ARM plusONEordinarynode collect. attached-provenance.json
 and check_attached_image.py reproduce. run_attached.py inner program compiled;
 outer finally AST unchanged from accepted owned-decline driver after prefix
-normalization. Finald6 focused109PASS8.37s (seeactual log for exacttime); Ruff
+normalization. Finald6 focused109PASS8.71s; Ruff
 check/format299PASS. No fullsuite/coverage/newNativeclaim. Originalsource/image
 assessment requested before ONEordinarycase; allTENpositives excluded.
