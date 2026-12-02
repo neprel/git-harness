@@ -2203,3 +2203,20 @@ Currente9 source full3468PASS/18deselected/52warnings/104.96s/4551of5348branches
 Worker criterion refinement b961611b: terminalzero positively establishes nonreturningexit, so literalresume is optional. ExactsamePIDpositivezeroentry afterhooksignal and strictlybeforeactualterminal0; terminalbeforehook/wait/parent retained.166controlsPASS17.51s incl no/foreignresume positives and10negativeforms; scalarfactsextension628B<2048. Parent/hookhelpers/history/input/runtimeguards unchanged. Updatedfull/exactreview pending; e9 full3468 remains qualifiedhistorical, no Native/image/push/manual.
 
 Currentb961 full3472PASS/18Native deselected/52warnings/119.86s/4551of5348branches85.097;166focused17.51s/Ruff299/mapworkflow0. worker-updated-validation.json records exactcurrent, prior29distchecksapply/packageunchanged9f620. Originalexactreviewpending/no Native/image/push/manual.
+
+
+### Independent worker trace source/control review — reviewer/1
+
+Qualified exactb961611b SOURCE/CONTROLS PASS; e9 literalresume restriction returned
+and corrected without changing parent/hook helpers. Exactworkerzeroentry plus
+terminal0/strictsignal-hook-wait-parent order, optionalresume, Channels-only-q;
+sharedaudit/runtime/history/input/fixture/packageguards unchanged. [Review/evidence](../../../../probes/TASK-018/hosted-ef08/review-worker-exit.md).
+179independentchecks13.34s/Ruff299/map/workflowlint; offlinePythonquietcontrol
+proven/cleanupverified/client0; capsuleonly4scalars/629B<2048. Executor3472rawJUnit
+and4551/5348branches85.097 independentlyrecomputed, not fullsuite rerun.
+Liveef08native+12portableZIPdigest/savedbytes verified; oldCI10/11FAIL and PRSUCCESS
+retained/actualworkerexitformUNKNOWN. No sourceblocker/extraNative-image prerequisite;
+manager next execution scope. Whole018+hosted/manualdistributiongatesOPEN/016waits.
+Reviewer no Native/push/dispatch/retry/productedit/approvalrequest.
+
+Original aee7 accepts exactb961/current3472/85.097. Next smallestrequired scope ordinarycanonicalpush/currentgenuineCI; no redundantlocalNative/image. RequiredupdatedCIgreen beforeONEnewheadmanualbuildonly; oldef08CItraceFAIL/causeunknown retained. Reviewer taskappend preserved/included.

@@ -1,3 +1,15 @@
+# CURRENT b961 worker proof accepted aee7; canonical reviewed-head CI next
+
+Originalaee7b789 SOURCE/CONTROLS PASS;179independent13.34s/current3472PASS119.86s/
+18deselected/52warnings/4551of5348branches85.097/Ruff299/mapworkflow0. Reviewer
+appendUNSTAGED preserved/included in next own taskcommit. No extra localNative/
+image prerequisite; ONEordinarycanonicalpush/genuineCI next, WAITnewCIgreen before
+ONEnewheadmanualbuildonly. Before repeating inspectremotehead/existingruns.
+Remoteef08 BEFOREthispush:CI46821072308FAILonlytrace/controller0/native10PASS1FAIL,
+PR46821072363SUCCESS/12portable3458PASS/8foundation/no manual/distributions;
+workerexitformUNKNOWN. No unchangedretry/selector/newworkflow/tag/publish/account.
+018OPEN/016waits/LICfac6/ownerAGENTS/peerfiles/alloldqualifications preserved.
+
 # CURRENT b961611b corrected worker exit criterion; updated full/review running
 
 Worker newfallback exactPIDzeroarg unfinished entry AFTERhookSIGTERM and strictly
