@@ -1912,3 +1912,5 @@ a00d7f33 verified. No manual/distributions. Private ordinaryregisterhelper now
 uses approvedpublicdefault15s;86otherfunctions/callsites/explicitdeadlineAST
 unchanged.207activation/IO/launch/handoffPASS5.55s; no product/Native change.
 Fullcurrent/originalreview next; no localNative/image/push/manual.
+
+Currentc832 full3450PASS/18Nativedeselected/52warnings/109.80s/4551of5348truebranches85.097;207focusedPASS5.55s/Ruff299/map-workflowlint0. [Validation](../../../../probes/TASK-018/hosted-4be5/registration-budget-validation.json). Runtime/Native/scripts/workflows unchanged4be5ALL11NativePASS; packageinputs identical9f620/prior29checksapply. Source/callsites audited/originalreview pending; no localNative/image/push/dispatch/manual.

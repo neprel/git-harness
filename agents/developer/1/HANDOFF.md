@@ -1,3 +1,30 @@
+# CURRENTc832 ordinarysetup TESTbudget/fullcurrentPASS; source reviewpending
+
+Onlytest_activation.py helpernormalregister usesexistingpublicdefault15s;
+86otherfunctions/callsites/explicit1/2s+.05s deadlineassertions unchangedAST.
+207focusedPASS5.55s/3450fullPASS109.80s/18deselected/52warnings/4551of5348branches
+85.097/Ruff299/map-workflowlint0. Runtime/Native/scripts/workflows unchanged4be5;
+packageinputs unchanged9f620/prior29checks. No localNative/image rerun.
+4be5 MAINCI46808165803SUCCESS/all11Native+6portable+4foundation/lint; PRRelease
+46808165800FAILonlyLinux313 fixturesetup2sBudgetExpired/underlyingIOcauseUNKNOWN.
+Native15569109174/a00d7f33 verified. Sourcecontrolsreview active; managernextgenuine
+CI afterexactreview/fullchecks, noextraackgate; no manual/push/dispatch yet.
+Remote4be5 unchanged/metadataLOCAL;018OPEN/016waits/LICENSEfac6/ownerAGENTS/peers.
+
+# CURRENTc832 ordinary-registration TESTsetupfix; fullcurrent/review next
+
+4be5CI46808165803SUCCESS(all11Native/6portable/4foundation/lint). PRRelease
+46808165800FAILonlyLinux3.13 retained_views SETUP BudgetExpired2s;3449PASS1ERROR/
+exactIO-schedulingcauseunknown. Artifact15569109174/a00d7f33 NativeALL11PASS
+verified;12portable3450each/0failures/1error/0skips/branches>=85;8foundationPASS.
+Sourcedc8322b81 ONLYtest_activation.py private registerhelper duration(DEFAULTS.
+timeout)=15s, imports/comment. AST86otherfunctions/allcallsites/dedicatedexplicit
+1/2/.05s guards unchanged.207activation-IO-launch-handoffPASS5.55s/Ruff. Fullcurrent
+running/tmp/task018-4be5-registration-budget-*; originalsource review requestednext.
+NOproduction/Native/workflow/package change/localNative/image replay. No manual/
+push/dispatch/retry yet; updatedsource fullchecks+originalreview before nextgenuineCI.
+Remote4be5unchanged/metadataLOCAL.018OPEN/016waits/rootLICENSEfac6/ownerAGENTS/peers.
+
 # CURRENT4be5 PRLinux3.13 fixtureSETUP ERROR; currentjobs continue
 
 PRRelease46808165800 job143211333255 ERRORretained_views setup before targettest
