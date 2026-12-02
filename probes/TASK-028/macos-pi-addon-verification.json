@@ -1,0 +1,11 @@
+{
+  "version": "0.3.9",
+  "url": "https://registry.npmjs.org/@mariozechner/clipboard-darwin-x64/-/clipboard-darwin-x64-0.3.9.tgz",
+  "archive_sha256": "24ab387f9c70c9c502901d0924bff12b0cdafbb39f2984505cd128a0cc1ef865",
+  "integrity_verified": true,
+  "member": "package/clipboard.darwin-x64.node",
+  "member_bytes": 1493568,
+  "member_sha256": "57a7dad2e361cf1f5537c5e0f4b7d40d6ca793a8aa133d14f1330bd7c5670d70",
+  "format": "Mach-O x86_64",
+  "native_invocations": 0
+}

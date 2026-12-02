@@ -385,3 +385,38 @@ This is a new isolated fixture with corrected source, not an automatic delivery
 retry or release. Verify run/head/job selection, preserve actual result and wait
 for evidence before further source/hosted correction. TASK-028 remains in work;
 all-five/shared-cycle acceptance and TASK-016 release remain pending.
+
+
+ONE corrected-source direct dispatch46870935325 accepted; API verifies
+workflow_dispatch/exactcb3739b773f023874bd8a25e4e01537177015141. The macOS
+checkpoint/delivery job is in progress; direct Linux all-five job skipped as
+intended. No result yet. Do not redispatch; preserve first failed run separately.
+
+ManagerONEcorrected-sourceMac2case run46870935325 accepted workflow_dispatch,
+exactcb3739b773f023874bd8a25e4e01537177015141 verified. Monitoringonly thisrun;
+no developerdispatch/retry/sourcefix beforeactualfacts. Old46866555877FAIL
+retained. Native/fullparity outcome pending; taskWORK/016HELD.
+
+
+### Corrected-source hosted result: 46870935325 FAILED
+
+Exact cb3739b773f023874bd8a25e4e01537177015141 direct dispatch completed:
+2 tests, 2 failures, 0 errors/skips. Artifact15599230243 ZIP SHA256
+5c80a2cc1f7d9ee6e63bfda16ad9c37ffa5ad81b30295e70d2b83441e7d7b4f8
+verified against live API and exact run/head. Safe reports/provenance:
+`probes/TASK-028/hosted-intel-agy-identity/`. Raw job log remains private.
+Both cases registration_present/probe_observed=true. Checkpoint seed-primary
+controller737 fails. Delivery now reaches busy-from/controller290: available=true,
+unknown=false, busy=true; provider refusal count1, guard5, request42279bytes,
+Main1/Aux1, responses0, deadline exhausted. No watcher/timer started. This is
+actual progress in observed identity, not acceptance or proof of the full cause.
+Read-only source classification next; no retry/dispatch/source correction yet.
+Old46866555877 remains failed; TASK-028 stays work and TASK-016 held.
+
+
+Independent static Pi preparation (no product changes/native execution):
+`probes/TASK-028/macos-pi-port-map.md` maps the separate TypeScript platform
+guard, Python Node/platform selection, existing reviewed Darwin peer, optional
+Mac addon metadata and capsule Linux-only audit boundary. JS165-module digest
+and locked Mac clipboard member hashes are independently verified in linked
+JSON facts. Actual Mac argv/terminal/history behavior remains unproved.

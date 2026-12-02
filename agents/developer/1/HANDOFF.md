@@ -1,3 +1,13 @@
+# CURRENT TASK028 corrected-source hosted46870935325 FAILED2/2
+
+Exactcb3739b/head verified; artifact15599230243 ZIP5c80a2cc verified.
+Both registration/probe true; delivery available/busy true/unknown false,
+provider refusal guard5/request42279B/Main1Aux1/responses0/deadline; checkpoint
+seed-primary737, deliverybusy-from290. Safe facts/provenance hosted-intel-agy-identity.
+Raw/tmp/task028-intel-agy-identity-native.raw private600. Readonly sourceclassify
+next, notify manager/originalreviewer; no retry/dispatch/sourcefix yet.
+TASK028WORK/all5sharedpending, TASK016HELD. Oldd621FAIL retained. LICENSEfac6.
+
 # CURRENT TASK028 twoOSidentity omissions corrected; partialsource review next
 
 ONEactualMacAgy46866555877 head d621db5d FAILED2/2seed-primary/controller735,
