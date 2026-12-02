@@ -7,11 +7,9 @@ import json
 import math
 import os
 import shlex
-import shutil
 import stat
 import subprocess
 import sys
-import termios
 import time
 import traceback
 from pathlib import Path
@@ -69,41 +67,12 @@ def managed_mcp_selection(text):
     return selected[0]
 
 
-def advance_managed_mcp(text, state, keys):
-    selected = managed_mcp_selection(text)
-    consent = state.setdefault("mcp_consent", {"previous": None, "expected": 2})
-    if selected == consent["previous"]:
-        return  # Wait for a fresh transition, never resend on an unchanged row.
-    if selected != consent["expected"]:
-        raise RuntimeError("MCP selection differs from observed transition")
-    if selected == 0:
-        keys("confirm-this-managed-mcp-server", "Enter")
-        consent["expected"] = None
-    else:
-        # Match the pinned client's accepted Channels MCP-consent packet.
-        # Symbolic tmux Up uses SS3 when application-cursor mode is active.
-        keys("select-this-managed-mcp-server", "-l", "\x1b[A")
-        consent["expected"] = selected - 1
-    consent["previous"] = selected
-
-
-def tty_aliases(pid, identity):
-    """Read only this known process's descriptors for the same terminal device."""
-    entries = list(Path(f"/proc/{pid}/fd").iterdir())
-    assert len(entries) <= 256
-    result = []
-    for entry in entries:
-        try:
-            info = entry.stat()
-        except FileNotFoundError:
-            continue
-        if entry.name.isdecimal() and (info.st_dev, info.st_ino, info.st_rdev) == (
-            identity.st_dev,
-            identity.st_ino,
-            identity.st_rdev,
-        ):
-            result.append(int(entry.name))
-    return sorted(result)
+def decline_managed_mcp(text, state, keys):
+    if managed_mcp_selection(text) != 2:
+        raise RuntimeError("optional managed MCP decline is not freshly selected")
+    if not state.get("mcp_declined", False):
+        keys("decline-optional-managed-mcp-server", "Enter")
+        state["mcp_declined"] = True
 
 
 def composer_facts(row):
@@ -311,50 +280,8 @@ class Scenario:
         return row
 
     def keys(self, label, *keys):
-        if label == "select-this-managed-mcp-server" and "mcp_terminal" not in self.state:
-            try:
-                client = Path(shutil.which("claude")).resolve(strict=True)
-                matches = [
-                    psutil.Process(pid)
-                    for pid, birth in self.known.items()
-                    if same_process(pid, birth) is True
-                    and Path(psutil.Process(pid).exe()).resolve() == client
-                ]
-                assert len(matches) == 1
-                native = matches[0]
-                threads = [thread.id for thread in native.threads()]
-                assert len(threads) <= 128
-                self.state["mcp_native_threads"] = threads
-                fd = os.open(f"/proc/{native.pid}/fd/0", os.O_RDONLY | os.O_NONBLOCK | os.O_NOCTTY)
-                try:
-                    facts = {
-                        "native_pid": native.pid,
-                        "bound_thread_count": len(threads),
-                        "stdin_is_tty": os.isatty(fd),
-                    }
-                    if facts["stdin_is_tty"]:
-                        self.state["mcp_tty_fds"] = tty_aliases(native.pid, os.fstat(fd))
-                        facts["stdin_alias_count"] = len(self.state["mcp_tty_fds"])
-                        mode = termios.tcgetattr(fd)[3]
-                        facts.update(
-                            canonical=bool(mode & termios.ICANON), echo=bool(mode & termios.ECHO)
-                        )
-                    self.state["mcp_terminal"] = facts
-                finally:
-                    os.close(fd)
-            except (OSError, ValueError, TypeError, AssertionError, psutil.Error, termios.error):
-                self.state["mcp_terminal"] = {"observation_failed": True}
-        started_ns = time.time_ns()
         self.tmux("send-keys", "-t", "%0", *keys)
-        self.state["actions"].append(
-            {
-                "phase": self.phase,
-                "label": label,
-                "keys": keys,
-                "started_ns": started_ns,
-                "completed_ns": time.time_ns(),
-            }
-        )
+        self.state["actions"].append({"phase": self.phase, "label": label, "keys": keys})
 
     def cli(self, *args, expected=0):
         result = subprocess.run(
@@ -544,7 +471,7 @@ class Scenario:
             if row["fields"][1] == "1":
                 raise RuntimeError("actual Core/helper exited before verified input")
             if startup and "NewMCPserverfoundinthisproject:" in "".join(row["text"].split()):
-                advance_managed_mcp(row["text"], self.state, self.keys)
+                decline_managed_mcp(row["text"], self.state, self.keys)
                 time.sleep(min(0.15, max(0, end - time.monotonic())))
                 continue
             if startup and self.startup_pending():
@@ -558,7 +485,7 @@ class Scenario:
 
     def onboard(self):
         done = set()
-        self.state["mcp_consent"] = {"previous": None, "expected": 2}
+        self.state["mcp_declined"] = False
         end = min(self.deadline, self.launch_started + 15)
         while time.monotonic() < end:
             row = self.screen()
@@ -572,6 +499,7 @@ class Scenario:
                 "theme_action_sent": "theme" in done,
                 "key_action_sent": "key" in done,
                 "trust_action_sent": "trust" in done,
+                "optional_mcp_declined": self.state.get("mcp_declined", False),
                 "pane_dead": row["fields"][1] == "1",
                 "visible_characters": len(row["text"]),
             }
@@ -598,7 +526,7 @@ class Scenario:
                 self.keys("confirm-generated-workspace-trust", "Enter")
                 done.add("trust")
             elif "NewMCPserverfoundinthisproject:" in compact:
-                advance_managed_mcp(row["text"], self.state, self.keys)
+                decline_managed_mcp(row["text"], self.state, self.keys)
             elif "?forshortcuts" in compact or "trust" in done:
                 # After normal generated-workspace consent, readiness is the
                 # existing exact-owner/actual-empty-input probe, not footer text.
@@ -916,21 +844,9 @@ def main():
             result="failed",
             error=repr(error),
             error_type=type(error).__name__,
-            failure_time_ns=time.time_ns(),
             error_line=traceback.extract_tb(error.__traceback__)[-1].lineno,
             error_file=Path(traceback.extract_tb(error.__traceback__)[-1].filename).name,
         )
-        terminal = scenario.state.get("mcp_terminal", {})
-        pid = terminal.get("native_pid")
-        try:
-            if pid is not None and same_process(pid, scenario.known[pid]) is True:
-                threads = set(scenario.state["mcp_native_threads"])
-                threads.update(thread.id for thread in psutil.Process(pid).threads())
-                assert len(threads) <= 256
-                scenario.state["mcp_native_threads"] = sorted(threads)
-                terminal["bound_thread_count"] = len(threads)
-        except (KeyError, psutil.Error, AssertionError):
-            terminal["thread_refresh_failed"] = True
     finally:
         scenario.cleanup()
     print(json.dumps(scenario.state, indent=2))

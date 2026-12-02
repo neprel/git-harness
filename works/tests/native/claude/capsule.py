@@ -3,7 +3,6 @@
 import hashlib
 import json
 import platform
-import shlex
 import subprocess
 import sys
 import threading
@@ -256,13 +255,6 @@ def exercise(request, monkeypatch, output, root):
             assert configured["env"]["TASK012_USER_SETTING"] == "preserve"
             assert configured["hooks"]["SessionStart"][0]["hooks"][0]["command"] == "/usr/bin/true"
             report["configuration_preserved_user_entries"] = True
-            wrapper = workspace.bin / "ordinary-strace"
-            wrapper.write_text(
-                "#!/bin/sh\nexec "
-                + shlex.join([sys.executable, "-I", "-B", str(support / "channel_strace.py")])
-                + ' "$@"\n'
-            )
-            wrapper.chmod(0o700)
             try:
                 report["audited_root_invocations"] += 1
                 try:
@@ -271,7 +263,7 @@ def exercise(request, monkeypatch, output, root):
                         environment=environment,
                         cwd=workspace.work,
                         trace=output / "owned.trace",
-                        strace=str(wrapper),
+                        strace="/usr/bin/strace",
                         timeout=103,
                     )
                 except subprocess.TimeoutExpired as error:
@@ -293,37 +285,6 @@ def exercise(request, monkeypatch, output, root):
                 provider.assert_clean()
             state = json.loads((output / "owned-controller.json").read_text())
             report["controller"] = state
-            consent = state.get("mcp_consent", {})
-            arrows = [
-                action
-                for action in state["actions"]
-                if action["label"] == "select-this-managed-mcp-server"
-            ]
-            observed = state.setdefault("failure_observation", {})
-            observed.update(
-                mcp_last_selected=consent.get("previous"),
-                mcp_expected_next=consent.get("expected"),
-                mcp_arrow_actions=len(arrows),
-                mcp_confirm_actions=sum(
-                    action["label"] == "confirm-this-managed-mcp-server"
-                    for action in state["actions"]
-                ),
-            )
-            observed.update(
-                {"mcp_" + key: value for key, value in state.get("mcp_terminal", {}).items()}
-            )
-            if arrows and state.get("mcp_native_threads") and state.get("failure_time_ns"):
-                from tests.native.claude.channel_trace import stdin_read_counts
-
-                observed.update(
-                    stdin_read_counts(
-                        (output / "owned.trace").read_text(),
-                        state["mcp_native_threads"],
-                        arrows[0]["started_ns"],
-                        state["failure_time_ns"],
-                        fds=state.get("mcp_tty_fds", [0]),
-                    )
-                )
             assert result.returncode == 0
             assert (
                 state["result"] == "passed"

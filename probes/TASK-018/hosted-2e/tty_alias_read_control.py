@@ -3,9 +3,9 @@ import ast,json,subprocess
 from pathlib import Path
 probe=Path.cwd().parent/'probes/TASK-018/hosted-2e'
 image=json.loads((probe/'input-history-image.json').read_text())['image']
-tree=ast.parse(Path('tests/native/claude/channel_trace.py').read_text())
+tree=ast.parse(subprocess.check_output(['git','show','d1d80ccd:works/tests/native/claude/channel_trace.py'],cwd=Path.cwd().parent,text=True))
 functions=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name in {'trace_rows','stdin_read_counts'}]
-controller=ast.parse(Path('tests/native/claude/controller.py').read_text())
+controller=ast.parse(subprocess.check_output(['git','show','d1d80ccd:works/tests/native/claude/controller.py'],cwd=Path.cwd().parent,text=True))
 alias=next(n for n in controller.body if isinstance(n,ast.FunctionDef) and n.name=='tty_aliases')
 child='import os,pty,tty,json\nfrom pathlib import Path\n'+ast.unparse(alias)+r'''
 master,slave=pty.openpty()

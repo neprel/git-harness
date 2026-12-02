@@ -1060,3 +1060,14 @@ oneEnter/noresend/unknownrefusal delta+image; retain owner/empty/tmux/history/
 cleanup checks. ChannelsTHIS/proofs unchanged. Prior162preflight/packet/FAILs stay
 historical, not necessity/automaticexecution mandate. ReviewerNative0; allTEN
 positives preserved/whole018OPEN, newsource preflightpending.
+
+### Ordinary owned-mode scope correction; optionalMCP defaultdecline source
+
+[Scope](../../../../probes/TASK-018/hosted-2e/owned-decline-source.md): manager/
+originalreviewdb709 confirmmandatoryTHIS extra forordinaryowned mode; Channels
+THIS/proofs separateunchanged. Expandedalias162/a11 NativeNOTstarted. Minimal
+exactknownmanaged/freshContinuewithout ONEEnter/noresend/unknownrefusal across
+onboard/startupwait, actualowner/empty/tmux/history/cleanup/bounds retained.
+Unneededinputobserver code removedfrommaintainedcase, historicalprobes pinned.
+168controlsPASS10.32s/Ruff. Originalsource/doc/imagepreflight beforeONEremaining
+ordinarycase360; allTENpositives/Agy/globalcycle excluded/no retry/newPASS.

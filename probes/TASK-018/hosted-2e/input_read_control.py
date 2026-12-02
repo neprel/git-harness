@@ -3,7 +3,7 @@ import ast,json,subprocess
 from pathlib import Path
 probe=Path.cwd().parent/'probes/TASK-018/hosted-2e'
 image=json.loads((probe/'key-cleanup-image.json').read_text())['image']
-tree=ast.parse(Path('tests/native/claude/channel_trace.py').read_text())
+tree=ast.parse(subprocess.check_output(['git','show','79061ee6:works/tests/native/claude/channel_trace.py'],cwd=Path.cwd().parent,text=True))
 functions=[node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name in {'trace_rows','stdin_read_counts'}]
 program='import re\nfrom decimal import Decimal\n'+ast.unparse(ast.Module(body=functions,type_ignores=[]))+r'''
 import json,subprocess,tempfile,time,sys

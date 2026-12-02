@@ -213,6 +213,14 @@ package, with the same private-container boundary and85+<=5TOTAL90/audit103 budg
 installed-wheel provenance is separate. It does not load archived product bytes
 or passing reports. No native API queue, all-route or hosted pass is implied.
 
+The ordinary owned-supervisor case declines the optional managed MCP server
+only when the exact known dialog freshly selects “Continue without using this
+MCP server”, using one Enter and no resend. This matches the accepted Core
+cycle and keeps owned tmux/history/lifecycle checks separate from Channels.
+The Channels case explicitly accepts THIS managed server and verifies its
+startup, delivery and busy handling independently. Unknown dialogs or selections
+are refused; the actual owner, empty composer and cleanup checks remain.
+
 | Claude requirement | Executable checks | Verified boundary |
 | --- | --- | --- |
 | FEATURE-008 lifecycle; FEATURE-003 runtime | `unit/test_claude_supervisor.py`, `unit/test_claude_managed.py`, `native/test_claude.py::test_owned_core_ordinary` | Requested SID, exact process/profile, cold resume/clear refusal, original receipt and normal exit; unpaired callbacks have no cleanup authority |
