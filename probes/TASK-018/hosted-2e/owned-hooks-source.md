@@ -34,3 +34,41 @@ wheel237d/fivepins/Node/Piaddon/ARM/ONEordinarycollect; owned-hooks-provenance.j
 retains hashes and qualification. Innerdriver program compiles; acceptedD1finally
 AST unchanged afterprefixnormalization. Original combinedpreflight requested,
 no Native yet.
+
+
+## Independent combined source/doc/map/image preflight — reviewer/1
+
+Qualified SOURCE/DOC/MAP/IMAGE PREFLIGHT PASS exact86ccaadc and image
+0f09ff449c99e4d52d3b17265c7ff248d7ed04443b376f3991af0480dd05381c.
+Private configure_owned_hooks uses the existing guarded selective hook edit,
+validates/applies it and refuses existing MCP file/symlink/dangling symlink before
+settings mutation. Fresh absence remains asserted afterward. Positive coverage
+retains actual generated hooks and seeded user entries. Public configure and
+Channels setup are unchanged; no create/delete, disabled-server schema, new
+flag/trust/input or product runtime edit. This matches reviewed66f9eb62 scope.
+
+Independent exact-snapshot188 focused tests passed in10.11s; Ruff check/format299
+and workflow lint passed. [Controls](review-owned-hooks-controls.log),
+[style](review-owned-hooks-style.log), [workflow](review-owned-hooks-actionlint.log).
+The four new real-file setup cases exercise preservation and refusal. Full public
+configure merge/conflict/idempotence/installed-helper tests remain included.
+Mapping sets full configuration to existing Channels node; the complete set of
+11 distinct Native nodes is unchanged. Documentation accurately separates owned
+hooks from full public configuration. Ordinary controller and Channels capsule
+are byte-identical to their preceding revision; all actual owner/empty/tmux/
+history/Native-Core0/cleanup/key/deadline checks remain. Existing independent
+attached-client lifecycle controls remain applicable; no unnecessary replay.
+
+Independent offline image checks verified391 works files against86c,111 installed
+runtime files, wheel237d, five pins/locks, Node/Pi addon, ARM and f49 parent-layer
+prefix. ONE ordinary node collects. [Provenance](review-owned-hooks-image.json),
+[inspector](review-check_owned_hooks_image.py). Finite driver inner program
+compiles and accepted D1 finally AST remains unchanged after filename normalization;
+reader plugin is absent. Existing safe export/private copy/JUnit controls apply.
+Local uv0.9.30 stays diagnostic; no new full-suite/coverage/CI0.13 claim.
+
+No source/image blocker for manager-coordinated ONE ordinary case/ONE private
+container360, excluding all TEN positives/Antigravity/global cycle. No automatic
+retry or prior failure relabel. Actual ordinary/hosted/default-Mac/manual build-only
+and whole018 acceptance remain open;016 waits. Reviewer Native/model/client
+executions:0. Preserve all historical findings and owner/peer changes.

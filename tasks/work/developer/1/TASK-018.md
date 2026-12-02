@@ -1270,3 +1270,16 @@ settingsmutation. Fullpublicconfiguration/unit+actualChannels retained; map
 configuration toexistingChannelsnode, all11selected.124focused+34mapCIPASS/Ruff299.
 Originalcombinedsource/doc/map/imagepreflight beforeONEordinary360; noNativeyet/
 TENpositivesexcluded/no keys/configschema/productchange/018OPEN.
+
+
+### Independent hook-only combined preflight — reviewer/1
+
+Qualified86ccaadc/image0f09ff44 SOURCE/DOC/MAP/IMAGE PASS.
+[Assessment/evidence](../../../../probes/TASK-018/hosted-2e/owned-hooks-source.md).
+188 independent controls10.11s/Ruff299/workflow lint pass. Private same guarded
+hook_edit/fresh MCP absence/refusal/user preservation verified; publicconfigure/
+Channels/controller unchanged. All11 distinct nodes retained; configuration maps
+Channels and docs match scope. Exact391works/111runtime/wheel237d/pins/Node/addon/
+ARM/f49 parent/ONEcollect verified; D1finallyAST/innercompile/no reader plugin.
+No blocker manager ONE ordinary/container360, excludes TEN positives/Agy/cycle/
+no automatic retry. Reviewer Native0; actual/whole018/finalhosted remain open.
