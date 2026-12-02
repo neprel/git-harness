@@ -1,0 +1,21 @@
+{
+  "run": 46937766481,
+  "head": "0bf87806c69d17483068f00dd7b4f174dbabdcd0",
+  "result": "failed",
+  "tests": 4,
+  "passed": 2,
+  "failed": 2,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 101.84,
+  "passed_nodes": [
+    "test_root_family",
+    "test_send_queue_and_retirement"
+  ],
+  "failed_nodes": [
+    "test_launch_configuration_and_nested_targets",
+    "test_cold_history_and_core_resume"
+  ],
+  "failure_facts_note": "report retains each bounded failure twice; this is2 failing tests, not4",
+  "native_local_invocations": 0
+}

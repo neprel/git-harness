@@ -1,3 +1,18 @@
+# CURRENT TASK028 OpenCode46937766481 actual2PASS2FAIL awaitingartifactreview
+
+Exactreviewed0bf87806/art15639915011 ZIPeea930ba verified/nativeDarwin24.6Intel/
+OC2.0.23SHAced05549/Node22.19/currentwheel/privateconfinement/mock. 4tests2PASS2FAIL/
+0errors/skips101.84s: rootfamily+sendqueue/retirement PASSunchangedassertions. Cases
+KeyError153(firstlaunch before4casechain), nativepidrow guaranteed butdirectory
+missingcandidate/contextlocationtimingunknown. Coldpsutil exe/guess_it/_psosxwrapper
+frames; actualsubtype/PID/callerunexported. Globalscanexe catchesNoSuchProcessonly
+candidate, no confirmedAccessDenied/callsite orownercheckweakening. Duplicate2facts
+perfailureNOT4tests. EmptyobservationsnotnoNative. No deadlinefailure/budgetwidening
+inferred. Safehosted-intel-opencode/assessment/provenance/report; rawprivate0600/
+36901B/SHA932261ce. Committhenmanager+originalreviewerSAMEartifactassessment; NO
+newrun/retryrequested. No Native/localclient/push/dispatch. Agy90245489 retained/
+028WORKremainingadapters+all5cyclepending/016held/LICENSEfac6.
+
 # CURRENT TASK028 OpenCode source accepted e8761238 + minimumMacselection
 
 Originalreviewer519PASS21.40s/sourcecontrols/build/resources/FULL29distributionPASS

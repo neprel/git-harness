@@ -2098,3 +2098,29 @@ evidence: `probes/TASK-028/opencode-macos-selection-review.md` plusJSON/logs.
 No Native invocation/run/retry orMaccapability acceptance; manager coordinates
 next actualfournode scope. Agy90245489+allpreviousproofs preserved; TASK028WORK/
 allfive+cycle pending/TASK016held. OwnerAGENTS/LICENSE/peerchanges untouched.
+
+
+### OpenCode four-node hosted validation started — manager/1
+
+Reviewer coherent partial PASSd5d739d8+4ada07e3, ready
+0bf87806c69d17483068f00dd7b4f174dbabdcd0 pushed main. ONE direct
+_native-acceptance.yml workflow_dispatch46937766481, exact head API verified;
+Mac OpenCode existing acceptance job queued.
+[Run](https://github.com/neprel/git-harness/actions/runs/46937766481).
+Developer preserves exact-head artifact/results; reviewer independently checks
+same proof. No repeat dispatch/compatibility completion inferred; four existing
+nodes only, no Agy replay. TASK028 WORK/other adapters+all-five cycle pending/
+TASK016 held; previous outcomes and owner changes preserved.
+
+### OpenCode first Mac actual result — developer/1
+
+Run46937766481 exact0bf87806, artifact15639915011/digesteea930ba verified:4tests,
+2PASS/2FAIL/0errors/skips,101.84s. Root-family and send-queue/retirement pass the
+unchanged assertions. Launchcases KeyError cases_controller153; coldhistory
+psutil exe frames fail. Missing initial fixture directory/global process scan
+are source candidates; actual location/exception subtype/PID/caller absent,
+no stronger cause claim. [Exact proof and limitations](../../../../probes/TASK-028/hosted-intel-opencode/assessment.md).
+Private raw36901B/SHA932261ce/mode0600; report/provenance/public counts retained.
+No timeout widening/guard weakening/native retry inferred. Originalreviewer same
+artifact assessment next; no newrun requested. Agy90245489 retained/TASK028WORK/
+remainingadapters+allfivecycle pending/016held/LICENSEfac6 preserved.
