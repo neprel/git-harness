@@ -38,3 +38,32 @@ failures remain failed/causes unknown. [Facts](review-phase-scope-and-native.jso
 No Native/image replay is needed for this test-only correction. Exact minimal
 R1 delta review precedes manager's next genuine gate; no push/dispatch/manual/
 localNative/cancellation from this review. Whole018 remains open/016 waits.
+
+
+## R1 closed / updated exact submission
+
+Qualified SOURCE/CONTROLS PASS exact30c294b437c74b969439f73e4d8bd2268e4bfa18.
+R1 CLOSED: one normal timeout value is shared by the SendRequest and finite
+post-body/fault observation, replacing the unsupported500ms criterion. No wait,
+input, status mapping or production budget changed. The timestamp remains just
+before socket shutdown, after the actual body read; it is fault-initiation time,
+not a claim that shutdown completed at that instant. Real one request/message,
+EOF,UNCERTAIN/no retry checks remain. Agy phase logic is byte-unchangeddab9.
+
+Independent exact-revision4 affected controls PASS6.58s (lost reply, dedicated
+short socket deadline, two real child negative-I/O modes), Ruff check/format299
+PASS. [Controls](review-phase-r1-controls.log), [style](review-phase-r1-style.log).
+Prior independent116 phase controls3.98s/map/workflow lint remain applicable;
+all other functions, dedicated short-total/nonsend/socket tests/runtime/Native/
+scripts/workflows/package inputs unchanged. Prior29 distribution checks apply.
+Current updated executor full run is in progress at this boundary; no new full
+result claimed, and no second source acknowledgement is needed when ordinary
+verification completes. Native d6bfALL11PASS proof and old portable failures stay
+qualified; no historical cause/fix or retroactive CI PASS claim.
+
+No source blocker to manager-coordinated ONE canonical push/normal genuine CI
+at reviewed source after ordinary checks, preserving existing gates. Required
+current green checks before one manual build-only Release. No local Native/image
+replay/new selector/framework/unchanged retry/push/dispatch/manual by reviewer.
+Whole018/final current CI/tested manual distributions remain open;016 waits.
+Reviewer Native/model/client/push/dispatch:0; owner/peer/history preserved.

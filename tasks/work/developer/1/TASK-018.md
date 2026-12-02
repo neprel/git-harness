@@ -2089,3 +2089,15 @@ UNCERTAIN/onerequest/no retry/finite requestedbudget, remove extra timing criter
 without arbitrary wait; dedicated short socket/total tests stay. No productchange.
 NativeALL11PASS live15572191284 digest/head/sixJSON verified; oldcausesUNKNOWN.
 MinimalR1source review next/no Native-image/push/dispatch/manual; whole018OPEN.
+
+
+### Effect-phase R1 corrected source accepted — reviewer/1
+
+R1CLOSED/qualified30c294b4 SOURCE/CONTROLS PASS: SAMErequestednormal timeout
+replaces unsupported500ms postfaultcriterion; realbodyEOF/UNCERTAIN/one-request/
+no retry retained. [Updated review](../../../../probes/TASK-018/hosted-d6bf/review-phase-fixtures.md).
+4 independent targeted controls6.58s/Ruff299; prior116/map/workflow proof applies,
+Agy/dedicatedshortdeadlines/runtimeNative/packageunchanged. Updatedfullrunpending/
+no newfullclaim/no secondsourceackgate once ordinaryverification completes.
+No sourceblocker managerONEcanonicalpush/normalCI; requiredgreen beforemanualbuild.
+ReviewerNative-push-dispatch0/whole018+finalgatesOPEN/016waits.
