@@ -1,0 +1,16 @@
+{
+  "baseline": "8570906a0e0f8abd599a22df4b2ed33507b1fb9c",
+  "test_function": "test_public_candidate_reuses_captured_only_history_and_guarded_plan",
+  "change": "Only ordinary positive read/write request timeout1s replaced by duration(DEFAULTS.timeout); all assertions unchanged",
+  "module_ast_equal_after_reversing_only_two_budget_arguments_and_local_import_assignment": true,
+  "all_other_tests_and_dedicated_deadlines_unchanged": true,
+  "affected_cohort_pass": 50,
+  "seconds": 3.08,
+  "ruff_check_exit": 0,
+  "ruff_format_checked_files": 1,
+  "production_native_scripts_workflows_dependencies_version_changed": false,
+  "native_clients_or_model_runs": 0,
+  "full_local_suite_rerun": false,
+  "hosted857_result": "unit failure plus Native cycle failure retained; underlying host I/O cause unknown",
+  "initial_local_attempt": "Wrong local import module produced one failure; corrected to existing git_harness.validation.duration; original log preserved privately."
+}

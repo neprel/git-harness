@@ -117,17 +117,21 @@ def test_candidate_unknown_context_never_starts_or_associates_a_native_session(
 def test_public_candidate_reuses_captured_only_history_and_guarded_plan(
     candidate, workspace, monkeypatch
 ):
+    from git_harness.defaults import DEFAULTS
+    from git_harness.validation import duration
+
+    timeout = duration(DEFAULTS.timeout)
     monkeypatch.setattr(
         subprocess, "Popen", lambda *args, **kwargs: pytest.fail("no native launch")
     )
     write = WriteHistoryRequest(
-        workspace.work, workspace.environment, (), ProjectionBoundary(0, 0, None), 1
+        workspace.work, workspace.environment, (), ProjectionBoundary(0, 0, None), timeout
     )
     native = candidate.write_history(write).session
     assert read_context.home(native) == Path(workspace.environment["CODEX_HOME"])
     monkeypatch.setenv("CODEX_HOME", str(workspace.root / "wrong-home"))
     assert (
-        candidate.read_history(ReadHistoryRequest(native, 1)).session.history_path
+        candidate.read_history(ReadHistoryRequest(native, timeout)).session.history_path
         == native.history_path
     )
     plan = candidate.launch(

@@ -166,3 +166,18 @@ its history. Exact new main CI must pass before one build-only manual run on
 main and the final tested package handoff. No work-branch manual run, tag, PyPI
 upload or account change is authorized. Preserve bcba9/11 failed CI results and
 unknown causes; do not relabel them from earlier accepted runtime evidence.
+
+### Authorized narrow positive-fixture budget correction — developer/1
+
+Owner/manager cleanup freeze retained, with the manager's explicit exception for
+857 CI Ubuntu3.11 test_public_candidate_reuses_captured_only_history_and_guarded_plan.
+Only this positive function's ordinary read/write request budgets use existing
+`duration(DEFAULTS.timeout)` instead of1s. Popen refusal, captured CODEX_HOME,
+wrong ambient HOME and guarded plan assertions are unchanged. Whole-module AST
+is identical after reversing exactly those two arguments and local default imports.
+50 existing Codex adapter/history/import controls pass3.08s; file lint/format pass.
+[Controls](../../../../probes/TASK-016/codex-positive-budget-controls.json).
+No production/native/script/workflow/dependency/version change or full-local/native
+replay. Current857 unit failure and separate cycle failure remain failed, with
+underlying I/O/startup causes unknown. Exact source review, then ready SHA and
+all-commit freeze; manager owns push/merge/main/manual. No developer dispatch.
