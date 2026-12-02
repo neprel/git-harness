@@ -33,3 +33,9 @@ bb41 image (beforeidempotentguard) never Nativeexecuted. Existing source/map/
 hookseparation proofs116170fd remainqualified. Originalexactsource/imagepreflight
 before run_clear_close.py ONEordinary360/TENpositives-Agy-cycle excluded/no retry.
 No product/probe/requirements/key change;018/finalgenuinehosted remainOPEN/016waits.
+
+Exact734ffcd0/imagec70f source-onlyverification PASS391trackedworks/111runtime/
+wheel237d/fivepins/Node/Piaddon/ARM/ONEordinarycollect. clear-close-provenance.json
+and check_clear_close_image.py reproduce. Innerprogramcompile/acceptedD1finally
+AST unchanged afterprefixnormalization. Originalcombinedsource/imagepreflight
+requested beforeONEcase; no newNative yet.
