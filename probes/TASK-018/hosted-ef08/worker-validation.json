@@ -1,0 +1,15 @@
+{
+  "source": "e9a3ea9d",
+  "full_pass": 3468,
+  "native_deselected": 18,
+  "warnings": 52,
+  "seconds": 104.96,
+  "covered_branches": 4551,
+  "num_branches": 5348,
+  "true_branch_percent": 85.09723261032161,
+  "focused_pass": 162,
+  "focused_seconds": 15.6,
+  "ruff_files": 299,
+  "map_workflow_lint_exit": 0,
+  "qualification": "Current full verification; worker literal resume criterion remains under source/contract review, not final execution readiness."
+}

@@ -2197,3 +2197,5 @@ no raw trace export. Historical trace fixtures and product/workflows unchanged.
 Full current suite running; Ruff299/map/workflow lint pass. Original exact-source
 review requested before the next execution scope. Actual ef08 exit form/cause
 remains unknown; CI failure and PR success are retained. TASK-018 stays open.
+
+Currente9 source full3468PASS/18deselected/52warnings/104.96s/4551of5348branches85.097. Worker terminalstatus/resume criterion remains under exactcontractreview; no executionreadiness claim. worker-validation.json preserves these results; no Native/image/push/manual.
