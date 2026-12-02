@@ -1,3 +1,15 @@
+# CURRENT TASK028 composedbudget46892565887 FAILED2/2/callbackobserve budget
+
+Exact1d9add88 verified/art15610757115 ZIPfba3c048 verified/safeevidence
+hosted-intel-agy-budget. Bothseed-primary895/NOREG/probefalse/unknown/read0.
+Callbacks checkpoint2failed2,delivery1failed1; stage2observe/error8GitHarnessError/
+budgetexpiredtrue/site5remaining line120. Exactinsideobserve elapsedunknown.
+Checkpointsetup37289active112998=>150exhausted/Main1Aux1write1refused0.
+Deliverysetup37600active82413=>120exhausted/Main1Aux1write0refused0/no workers.
+No SEND/currenthistory acceptance; priorpost-SEND uncertaintyhistoricalnotrewritten.
+Notify manager/originalreviewer aftertaskupdate; no sourcefix/newrun/retry guessed.
+AlloldFAILs/028WORK/016HELD/LICENSEfac6. Raw/tmp/task028-intel-agy-budget-native.raw600.
+
 # CURRENT TASK028 budgetselector tiny correction ready original reviewer
 
 Reviewerc7finding isolation-only+Agyaliases315 (noNative selected) fixedexplicit

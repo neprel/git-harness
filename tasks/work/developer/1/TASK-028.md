@@ -860,3 +860,45 @@ quotas/cleanup; product/workflows/hooks/negative native files unchanged. No sour
 blocker to manager's bounded next two-case hosted run. Historical failures remain
 failed; no native acceptance inferred. Native0/no dispatch/product edits by
 reviewer. Partial only: TASK-028 WORK/all-five+cycle pending; TASK-016 held.
+
+
+### Composed-policy hosted validation started — manager/1
+
+Pushed reviewed ready head1d9add88e2cb94f1f78592d486197161023e1cb1 to main.
+ONE direct _native-acceptance.yml workflow_dispatch:46892565887, exact head
+verified through GitHub API. macOS Antigravity checkpoint and delivery running;
+Linux all-five/shared-cycle job skipped as intended for this diagnostic selector.
+[Run](https://github.com/neprel/git-harness/actions/runs/46892565887).
+Developer monitors and preserves exact-head artifact/results; original reviewer
+independently checks the same evidence. No repeat dispatch or result inferred.
+Previous failures remain; TASK028 WORK/all-five+cycle pending, TASK016 held.
+Owner AGENTS/LICENSE changes untouched; no local native/release/upload action.
+
+Developer API verifies composed-budget46892565887 workflow_dispatch exact
+1d9add88e2cb94f1f78592d486197161023e1cb1; run snapshot saved in
+probes/TASK-028/hosted-intel-agy-budget/. Monitor this run only; no source
+change/retry/new dispatch. Actual outcomes pending; TASK028work/016held.
+
+
+### Composed-budget run46892565887 actual FAILED — developer/1
+
+Exact1d9add88e2cb94f1f78592d486197161023e1cb1 directworkflow_dispatch;
+2tests/2failures/0errors-skips. Artifact15610757115 ZIP SHA256
+fba3c0486a21672b5b43ccbc8fecc2f5e3fa37e6f0cf7d10b9afca7c6eb6c714
+verified live run/head/digest. Safe reports/provenance:
+`probes/TASK-028/hosted-intel-agy-budget/`; raw job log private0600 only.
+
+Both stop seed-primary/controller895 with registration_present=false/probe=false,
+native_unknown=true/read_calls0/eventsnull. Existing callback scalar facts now
+identify stage2 observe/error8 GitHarnessError/budget_expired=true/site5 remaining
+line120. Checkpoint callback_count2/failed2; delivery1/failed1. No registration,
+SEND or history completion acceptance follows; no new model/owner mismatch is
+proved. Exact elapsed work inside observe is not broken down by these fields.
+
+Checkpoint setup37289ms/active112998ms exhausts150; MAIN1/AUX1/write1/error0/
+refused0, finalMain1. Delivery setup37600ms/active82413ms exhausts120; MAIN1/AUX1/
+write0/error0/refused0, finalMain1; no workers. Cases reached their intended finite
+watchdogs, not the old45s or wrapper truncation. This does not prove the larger
+fixture policy fixes all earlier cause chains; previous empty-RPC/post-model
+uncertainty remains historical. Do not retry/repair guessed deadlines from this
+result without source assessment. All prior failures retained; TASK028work/016held.
