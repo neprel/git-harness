@@ -79,3 +79,27 @@ are excluded; no automatic retry or optional MCP input investigation. Expanded
 alias Native execution never started. Actual new Native/hosted/default-Mac/manual
 build-only results and whole TASK-018 remain open; TASK-016 still waits. All prior
 failures and qualifications remain. Reviewer Native/model executions:0.
+
+
+## Independent actual6ea/9a42 evidence assessment — reviewer/1
+
+Actual result remains FAIL:ONE ordinary test,1 failure,0 errors/skips.
+Selection, aggregate/per-client reports, driver/inner exits1, private/report
+exports0, removal0 and recorded absence agree. Independent image-filtered Docker
+inventory is empty. The duplicated failure facts are identical, not two runs.
+[Verified facts and hashes](review-decline-actual.json).
+
+The737-byte private screen has the recorded SHA and0600 permissions. Applying
+only the exact6ea managed-dialog recognizer to that screen returns selected
+option2, Continue without using this MCP server. The failure facts report
+onboard timeout at controller.py:537 and optional_mcp_declined=true. Source sets
+this flag after key dispatch; it proves an attempted Enter, not Native acceptance
+or actual input consumption. No actual-empty readiness or ordinary pass is proved.
+
+Removing the extra THIS requirement did not resolve this case. The evidence does
+not identify a wrong reader, hook failure, terminal policy cause or required
+product fix. Source-only tracing of actual owned launch/stdin paths can inform a
+bounded next step; no further Native execution, key/config/TTY workaround or
+unchanged-input retry follows from this assessment. Preserve all TEN positives,
+Antigravity/global cycle exclusions and earlier failed runs. Expanded alias run
+never started. Reviewer Native/model executions:0; whole018 remains open.

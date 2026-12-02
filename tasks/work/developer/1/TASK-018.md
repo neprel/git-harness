@@ -1101,3 +1101,15 @@ newownergate; recordactualresults/export/privatecopy/rm/absence before nextwork.
 attempted, actualMCPmenuunchanged/onboard537timeout. Attemptflagnotchoiceproof.
 TENpositives/Agy/globalcycle excluded; no newNative/input/config/TTY workaround.
 Source-only actualreader-ordering assessment needed; no arbitraryhookcauseclaim.
+
+
+### Independent actual owned-decline result — reviewer/1
+
+Qualified6ea/9a42 evidence confirms ONE ordinary FAIL/0 errors-skips, report/
+private exports0/removal0/absence and empty image inventory.
+[Assessment/hashes](../../../../probes/TASK-018/hosted-2e/owned-decline-source.md).
+Exact recognizer still selects Continue without on final private screen;
+onboard537 timeout. Flag means Enter attempt, not Native choice/input proof.
+Wrong reader/cause/product fix unproved; source-only owned stdin-path assessment
+can inform next step, no automatic Native retry/workaround. TEN positives/Agy/
+global cycle preserved; expanded alias never ran. Reviewer Native0/whole018 open.
