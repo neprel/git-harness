@@ -5,6 +5,17 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK018 actuale145/8dbe ONELOCALChannelsPASS0fail-error-skip independently
+qualified; selection/reports/log/driver-inner0/export-rm0/absence+emptyinventory.
+Exactstrictsource config-consent-owner/MAINbusy/history/End/workertrace/Native0/
+no force required/publicsummary notfullcontrollerexport. Nofailurefacts/observations/
+privateframe =>NOhostedwaitphase/cause/fix proof; EFDFCI+manualtimeouts stayFAIL.
+hosted-efdf channels-facts-source/task+review-channels-facts-actual.jsonrecord.
+Localuv0.9 vsCI0.13/currentfoundation qualificationNOTcause. Source-onlyenvironment/
+sharedfixture comparison informsmanager nextscope/no newlocalpositive/Agy/cycle/
+fullgate/push/dispatch/cancel. Whole018+genuineCI/manualbuildOPEN/016waits;
+reviewerNative-model-client-actions0/allFAILs+hostedpositives/ownerpeerfileskept.
+
 CURRENT TASK018 Channelsfactse145e3b0/image8dbec28f qualifiedSOURCE/IMAGEPASS.
 213controls18.02s/Ruff299/workflowlint; waitbehavior/AgyvalidatorsASTunchanged.
 Fixedstage/integerwaitcallerline meansLASTenteredwait/notlaterphase/cause;

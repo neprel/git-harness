@@ -103,3 +103,31 @@ execute; no new privateframe onPASS. Hostfault notreproduced/no cause/fix/hosted
 acceptance claim. No input/predicate/quota/budget/runtime changes. Retaineduv0.9
 imagequalification vsCI0.13 remains. No positive replay/newNative/Agy/cycle/push/
 dispatch; manager nextsource-only comparison needed.
+
+
+## Independent actual ONE local Channels result — reviewer/1
+
+Qualified LOCAL PASS exacte145e3b0/image8dbec28f:ONE test,0 failures/errors/skips.
+Exact selection/reports and driver log agree; driver/inner exits0, report export0,
+removal0/absence and independent image-filtered empty inventory verified.
+[Result facts](review-channels-facts-actual.json). No private screen copy is needed
+on pass. Failure facts and observations are empty; no failing waitsite, rejection
+count or menu-selection evidence was produced by this diagnostic.
+
+The public report is a summary, not a full controller export. Acceptance is bound
+to exact previously reviewed source/image and its strict executable path: full
+public configuration/normal consent/startup, actual original owner, one main,
+busy DEFERRED3, Native history/automatic End sync, original worker termination,
+trace-verified lifecycle ordering, Native exit0 and no forced fixture/worker
+cleanup remain required. No predicate/input/timing/quota/runtime fix was made.
+All TEN manual positives including Agy/global cycle were excluded.
+
+The two EFDF hosted genericwait timeouts remain FAIL. This local pass does not
+identify their phase, cause, fix or hosted acceptance; no diagnostic failure was
+reproduced. Local retained uv0.9.30 versus CIuv0.13.0/current foundation remains an
+explicit qualification, not a demonstrated cause. Source-only environment/shared
+fixture comparison can inform manager's concrete next scope; no new Native local
+positive replay/Agy/cycle/full gate/push/dispatch/cancel follows from this verdict.
+Whole018/final genuine CI/manual build-only remain open;016 waits. Reviewer
+Native/model/client/push/dispatch/publish/account actions:0. Preserve all old
+failures, hosted positives and owner/peer changes.

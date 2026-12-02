@@ -1,0 +1,19 @@
+{
+  "source_revision": "e145e3b0",
+  "image": "sha256:8dbec28f725547f9d1c42b44440a062e953a8d73a6f41eecd188be185a35f3ff",
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "selection_reports_driver_inner_export_removal_absence_verified": true,
+  "image_container_inventory_empty": true,
+  "strict_channels_assertions_required_by_verified_source_path": true,
+  "public_summary_not_full_controller_report": true,
+  "no_failure_phase_or_observation_produced": true,
+  "private_screen_copy_not_needed_on_pass": true,
+  "local_uv": "0.9.30",
+  "ci_uv": "0.13.0",
+  "hosted_timeout_cause_or_fix_not_established": true,
+  "hosted_ci_and_manual_failures_unchanged": true,
+  "reviewer_native_executions": 0
+}
