@@ -1,5 +1,22 @@
 # Git Harness manager handoff
 
+## OWNER authorizes merge/branch cleanup; README source ready — 2026-12-02
+
+Userasks cleanupunneededPRs,mergeMAIN,delete merged/unneededbranches beforepublish.
+ALSOshortroot+worksREADME andbriefprojectspec/task/agentworkflow section.
+Source d907741b +rootf5411324 independentlyaccepted; reviewerready4a04618e.
+BothrolesFROZEN allcommits/push/branch/manual afterready; no inflightdispatch.
+ManageraloneGitHubcleanup/push/merge/switch. PR1alreadyCLOSED,PR2onlyOPENdraft
+withstalefoundationbody. Branchesremote main4d45,oldwork9f541,newworkbcba;
+localmainbd9+oldwork2e4 andremoteoldrefs independentlyancestorcurrentHEAD.
+No otherworktrees. OwnerdirtyAGENTS/LICENSE hashes stored managerexecguard;
+neverstage/stash/revert. READMEchangesmean NEWfinalmainartifact; oldac9/f5 not
+relabeled. bcbaCI9/11NativeFAIL unknowncauses retained; no sourceinvestigation
+or blindretrycurrentlyauthorized. Finalsourceheadgetsnormalchecks; merge--merge
+(no rewrite), checkedancestordeletions, same-tree maincheckout preservingdirty.
+AfterMAINCIgreen ONEmanualmainbuildonly; no workbranchmanual/tag/upload/accounts.
+TASK016 stillactive;015/018done;010openuntil016accepted. Nativecodeunchanged.
+
 ## TASK018 ACCEPTED; TASK016 active/documentation artifact correction — 2026-12-02
 
 018accepted e2527084/done; actualac9CI/PR/ONEmanual46825344541 allSUCCESS,

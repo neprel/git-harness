@@ -149,3 +149,20 @@ archive-probe-Git summary matches projectrules;3relative links resolve. RootREAD
 ONLY changed; works/workflows remain exactd907. [Review](../../../../probes/TASK-016/review-short-readme.md).
 No tests/Native/build required orrun; restoreallcommit/push/branch/manualfreeze
 afterthisreviewrecord. Whole016pendingnewMAINartifact/finalproof.
+
+
+### Owner-authorized repository cleanup and concise README — manager/1
+
+Before release, owner authorizes cleaning obsolete PRs, merging to main and
+deleting merged/unneeded branches. Owner also requests concise root/package
+READMEs and a brief separate project-development workflow section. Independent
+README source verdicts cover d907741b and root-only f5411324; review record
+4a04618e. Role agents freeze source/push/branch/manual mutations after review.
+Manager coordinates one final reviewed-head push, updates stale PR metadata,
+merges with a merge commit (no squash/rebase/history rewrite), then deletes only
+verified-ancestor branches and switches the shared checkout to main while
+preserving owner AGENTS.md/LICENSE changes. Old PR1 is already closed; retain
+its history. Exact new main CI must pass before one build-only manual run on
+main and the final tested package handoff. No work-branch manual run, tag, PyPI
+upload or account change is authorized. Preserve bcba9/11 failed CI results and
+unknown causes; do not relabel them from earlier accepted runtime evidence.
