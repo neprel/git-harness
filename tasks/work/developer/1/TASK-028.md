@@ -2084,3 +2084,17 @@ TASK-028 stays WORK; actual Mac OpenCode/allfivecycle pending, TASK-016 held.
 Selection workflow lint exits0; exact JSON controls confirm only documented Mac
 fields differ frome8761238, other jobs/CI/Release and functional/runner/isolation
 bytes unchanged. Submit source+selection to original reviewer before dispatch.
+
+
+### OpenCode coherent runtime/selection partial acceptance — reviewer/1
+
+Scoped4ada07e3 coherently with acceptedd5d/e876 accepted SOURCE/CONTROLS only.
+Independentarchive105PASS0.60s/Ruff+format1/workflowlint0; actualselector returns
+four existingOpenCode nodes. WholeJSON compare proves ONLY selected directMac
+job/name/client/report/artifact deltas, sameIntel/job20/condition/actions/private
+wheel+sandbox; allotherjobs/LinuxCIRelease/executionbytes unchanged. Productbytes
+match acceptedd5, prior519tests/29distributionchecks remain applicable. Source
+evidence: `probes/TASK-028/opencode-macos-selection-review.md` plusJSON/logs.
+No Native invocation/run/retry orMaccapability acceptance; manager coordinates
+next actualfournode scope. Agy90245489+allpreviousproofs preserved; TASK028WORK/
+allfive+cycle pending/TASK016held. OwnerAGENTS/LICENSE/peerchanges untouched.

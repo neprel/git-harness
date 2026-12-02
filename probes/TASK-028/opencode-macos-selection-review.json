@@ -1,0 +1,20 @@
+{
+  "whole_workflow_json_only_selected_job_delta": true,
+  "runtime_bytes_equal_accepted_d5": true,
+  "all_other_execution_and_workflow_bytes_unchanged": true,
+  "source_revision": "4ada07e3",
+  "base": "e8761238",
+  "native_invocations": 0,
+  "tests": {
+    "passed": 105,
+    "seconds": 0.6
+  },
+  "ruff_and_format_files": 1,
+  "workflow_lint_exit": 0,
+  "four_nodes": [
+    "tests/native/test_opencode.py::test_root_family",
+    "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
+    "tests/native/test_opencode.py::test_send_queue_and_retirement",
+    "tests/native/test_opencode.py::test_cold_history_and_core_resume"
+  ]
+}
