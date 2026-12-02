@@ -1,3 +1,15 @@
+# CURRENT pushd6bf COMPLETED; monitor existingCI, NOrepeat
+
+Exactremoted6bf2240d1a327c791aba1f9d314ab2b3252b72b normalpush0confirmed.
+ExistingCI46813008861 +PRRelease46813008800 samehead queued/running; startJSON
+hosted-d6bf. NOmanualford6bf yet; WAITupdatedCIgreen beforeONEbuildonlymanual.
+DoNOTresendoldmanual46810946106(e4cbFAIL)/blinddispatch/push/localNative/image/
+positive replay/unchangedrerun/cancel. PostpushmetadataLOCAL. b00unitexactchild
+knownFalsepollstop5s/3454PASS85.097/29independent742accepted; product/Native/
+workflows/package unchanged/prior29checks. Olde4cbCI+PRSUCCESS/manualportableFAIL/
+22NativePASS/buildSKIP/noartifact retained/persistentleakNOTproved.
+018OPEN/016waits/rootLICENSEfac6/ownerAGENTS/peerfiles/nativecoord preserved.
+
 # CURRENTb00 SOURCE/CONTROLS accepted742; ONEcanonicalpush NEXT
 
 Onlyunitcoldchildtest exactidentity knownFalsepoll existingstop5s, readiness5/
