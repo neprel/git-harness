@@ -1,3 +1,17 @@
+# CURRENT ONEmanual46810946106 portableFAIL; otherjobscontinue, NOredispatch
+
+Exacte4cb currentCI46810074529+PR46810074526SUCCESS. CI6portable3450PASS+Native
+ALL11PASS/digest15570257838/4ce1d0ad verified. Manualone dispatch46810946106:
+macOS311 job143220702402 test_opencode_cold.py276 FAILimmediatechildaliveTrue
+(exactProcessIdentity) aftertimeout_call groupSIGKILL+leaderwait2. LaterstateNOT
+observed/persistentleakNOTproved.3449PASS1FAIL/196.60s, privatelog/tmp/task018-
+e4cb-manual-macos311.raw68926B/SHA3eedf418. Safefacts/findings underhosted-e4cb.
+CandidateTEST-only bounded exactidentity dead-state poll usingexistingstop5s,
+failTrue/unknown atbound; readiness5/operation.05/runtimekill+uncertaintyunmodified.
+Source/contractreviewbeforeimplementation/currentfull; no Native/retry/newmanual/
+push/cancel. Existingothermanualjobsrun; don'tclaimbuild/distributions.018OPEN/
+016waits/rootLICENSEfac6/ownerAGENTS/peerfiles/olderproofs preserved.
+
 # CURRENTmanual46810946106 RUNNINGexacte4cb; NOrepeatdispatch
 
 UPDATEDCI46810074529SUCCESS/e4cba11fc6aa6a976ae07b1e1c8eec7bc23d5ab1. ONEmanual

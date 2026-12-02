@@ -1,0 +1,18 @@
+{
+  "baseline": "e4cba11f",
+  "changed_existing_test_functions": [
+    "test_deadline_kills_owned_fake_command_group"
+  ],
+  "unchanged_existing_functions": 15,
+  "readiness5s_and_operation005_call_ast_unchanged": true,
+  "same_exact_identity_construction_ast": true,
+  "extra_signals_or_rpc_added": false,
+  "new_control_modes": [
+    "known_dead",
+    "delayed_death",
+    "permanently_live",
+    "unknown"
+  ],
+  "production_native_workflows_unchanged": true,
+  "local_native_replays": 0
+}

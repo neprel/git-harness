@@ -3,6 +3,7 @@
 import json
 import os
 import sqlite3
+import time
 from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
@@ -11,6 +12,7 @@ import psutil
 import pytest
 
 from git_harness.activation import ActivationState, Budget, VerifyResult
+from git_harness.defaults import DEFAULTS
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.base import ProbeRequest, ReadHistoryRequest, WriteHistoryRequest
 from git_harness.harnesses.opencode import (
@@ -32,7 +34,8 @@ from git_harness.history import (
     Role,
 )
 from git_harness.processes import ProcessIdentity
-from git_harness.session import NativeSession, atomic_json
+from git_harness.session import NativeSession, atomic_json, process_alive
+from git_harness.validation import duration
 from tests.unit.test_opencode_origin import dead_child, enrolled_origin
 
 
@@ -242,6 +245,43 @@ def test_known_backend_end_and_named_absence_keep_view_rules(
     assert not log.exists()
 
 
+def assert_owned_fake_child_dead(identity):
+    deadline = time.monotonic() + duration(DEFAULTS.stop_timeout)
+    while time.monotonic() < deadline:
+        if process_alive(identity) is False:
+            return
+        time.sleep(0.01)
+    assert process_alive(identity) is False, "owned fake child remains live or unverified"
+
+
+@pytest.mark.parametrize("state", ["dead", "delayed", "alive", "unknown"])
+def test_child_cleanup_observation_is_bounded_and_requires_known_death(monkeypatch, state):
+    clock, seen = [0.0], []
+    identity = ProcessIdentity(123, 4.0)
+
+    def alive(value):
+        seen.append(value)
+        if state == "dead" or state == "delayed" and clock[0] >= 0.03:
+            return False
+        return None if state == "unknown" else True
+
+    def sleep(seconds):
+        clock[0] += seconds
+
+    monkeypatch.setitem(globals(), "process_alive", alive)
+    monkeypatch.setitem(globals(), "time", SimpleNamespace(monotonic=lambda: clock[0], sleep=sleep))
+    if state in {"dead", "delayed"}:
+        if state == "delayed":
+            assert alive(identity) is True  # The previous immediate assertion would fail.
+        assert_owned_fake_child_dead(identity)
+        assert clock[0] < duration(DEFAULTS.stop_timeout)
+    else:
+        with pytest.raises(AssertionError, match="live or unverified"):
+            assert_owned_fake_child_dead(identity)
+        assert duration(DEFAULTS.stop_timeout) <= clock[0] < duration(DEFAULTS.stop_timeout) + 0.02
+    assert seen and all(value is identity for value in seen)
+
+
 def test_deadline_kills_owned_fake_command_group(native, workspace):
     import time
 
@@ -267,13 +307,14 @@ def test_deadline_kills_owned_fake_command_group(native, workspace):
             SimpleNamespace(remaining=remaining_after_ready),
         )
     pid = int((workspace.root / "child-pid").read_text())
-    from git_harness.session import process_alive
 
     try:
         identity = ProcessIdentity(pid, psutil.Process(pid).create_time())
     except psutil.NoSuchProcess:
         return
-    assert process_alive(identity) is False
+    # The original group kill remains authoritative; observe its exact child's
+    # exit within the existing stop budget instead of requiring zero-lag sampling.
+    assert_owned_fake_child_dead(identity)
 
 
 def test_public_cli_cold_candidate_preview_refuses_then_actual_recovers_once(

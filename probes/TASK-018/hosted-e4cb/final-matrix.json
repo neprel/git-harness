@@ -1,0 +1,198 @@
+{
+  "head": "e4cba11fc6aa6a976ae07b1e1c8eec7bc23d5ab1",
+  "ci_run": 46810074529,
+  "ci_conclusion": "success",
+  "pr_release_run": 46810074526,
+  "pr_release_conclusion": "success",
+  "manual_release_run": 46810946106,
+  "manual_release_conclusion": "failure",
+  "ci_native_pass": 11,
+  "manual_native_pass": 11,
+  "native_failures_errors_skips": 0,
+  "portable": [
+    {
+      "suite": "ci",
+      "file": "ci-portable-macos-latest-3.11-1.json",
+      "tests": 3450,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.07853403141361,
+      "commit": "9cdd9731b1dc6d9d6cfdf95732dfd783ebe9eb42"
+    },
+    {
+      "suite": "ci",
+      "file": "ci-portable-macos-latest-3.12-1.json",
+      "tests": 3450,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.07853403141361,
+      "commit": "9cdd9731b1dc6d9d6cfdf95732dfd783ebe9eb42"
+    },
+    {
+      "suite": "ci",
+      "file": "ci-portable-macos-latest-3.13-1.json",
+      "tests": 3450,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.07853403141361,
+      "commit": "9cdd9731b1dc6d9d6cfdf95732dfd783ebe9eb42"
+    },
+    {
+      "suite": "ci",
+      "file": "ci-portable-ubuntu-latest-3.11-1.json",
+      "tests": 3450,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.22812266267763,
+      "commit": "9cdd9731b1dc6d9d6cfdf95732dfd783ebe9eb42"
+    },
+    {
+      "suite": "ci",
+      "file": "ci-portable-ubuntu-latest-3.12-1.json",
+      "tests": 3450,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.22812266267763,
+      "commit": "9cdd9731b1dc6d9d6cfdf95732dfd783ebe9eb42"
+    },
+    {
+      "suite": "ci",
+      "file": "ci-portable-ubuntu-latest-3.13-1.json",
+      "tests": 3450,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.22812266267763,
+      "commit": "9cdd9731b1dc6d9d6cfdf95732dfd783ebe9eb42"
+    },
+    {
+      "suite": "pr",
+      "file": "pr-portable-macos-latest-3.11-1.json",
+      "tests": 3450,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.09723261032161,
+      "commit": "9cdd9731b1dc6d9d6cfdf95732dfd783ebe9eb42"
+    },
+    {
+      "suite": "pr",
+      "file": "pr-portable-macos-latest-3.12-1.json",
+      "tests": 3450,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.09723261032161,
+      "commit": "9cdd9731b1dc6d9d6cfdf95732dfd783ebe9eb42"
+    },
+    {
+      "suite": "pr",
+      "file": "pr-portable-macos-latest-3.13-1.json",
+      "tests": 3450,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.07853403141361,
+      "commit": "9cdd9731b1dc6d9d6cfdf95732dfd783ebe9eb42"
+    },
+    {
+      "suite": "pr",
+      "file": "pr-portable-ubuntu-latest-3.11-1.json",
+      "tests": 3450,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.22812266267763,
+      "commit": "9cdd9731b1dc6d9d6cfdf95732dfd783ebe9eb42"
+    },
+    {
+      "suite": "pr",
+      "file": "pr-portable-ubuntu-latest-3.12-1.json",
+      "tests": 3450,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.22812266267763,
+      "commit": "9cdd9731b1dc6d9d6cfdf95732dfd783ebe9eb42"
+    },
+    {
+      "suite": "pr",
+      "file": "pr-portable-ubuntu-latest-3.13-1.json",
+      "tests": 3450,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.22812266267763,
+      "commit": "9cdd9731b1dc6d9d6cfdf95732dfd783ebe9eb42"
+    },
+    {
+      "suite": "manual",
+      "file": "manual-portable-macos-latest-3.11-1.json",
+      "tests": 3450,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.09723261032161,
+      "commit": "e4cba11fc6aa6a976ae07b1e1c8eec7bc23d5ab1"
+    },
+    {
+      "suite": "manual",
+      "file": "manual-portable-macos-latest-3.12-1.json",
+      "tests": 3450,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.09723261032161,
+      "commit": "e4cba11fc6aa6a976ae07b1e1c8eec7bc23d5ab1"
+    },
+    {
+      "suite": "manual",
+      "file": "manual-portable-macos-latest-3.13-1.json",
+      "tests": 3450,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.09723261032161,
+      "commit": "e4cba11fc6aa6a976ae07b1e1c8eec7bc23d5ab1"
+    },
+    {
+      "suite": "manual",
+      "file": "manual-portable-ubuntu-latest-3.11-1.json",
+      "tests": 3450,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.22812266267763,
+      "commit": "e4cba11fc6aa6a976ae07b1e1c8eec7bc23d5ab1"
+    },
+    {
+      "suite": "manual",
+      "file": "manual-portable-ubuntu-latest-3.12-1.json",
+      "tests": 3450,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.22812266267763,
+      "commit": "e4cba11fc6aa6a976ae07b1e1c8eec7bc23d5ab1"
+    },
+    {
+      "suite": "manual",
+      "file": "manual-portable-ubuntu-latest-3.13-1.json",
+      "tests": 3450,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.22812266267763,
+      "commit": "e4cba11fc6aa6a976ae07b1e1c8eec7bc23d5ab1"
+    }
+  ],
+  "foundation_pass_jobs": 12,
+  "build_conclusion": "skipped",
+  "publish_conclusion": "skipped",
+  "distribution_artifact_produced": false
+}

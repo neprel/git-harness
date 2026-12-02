@@ -1967,3 +1967,37 @@ workflow_dispatch/exacte4cba11fc6aa6a976ae07b1e1c8eec7bc23d5ab1.
 Do not dispatchagain; monitor existingrun/gates/build/artifacts and publishSKIP.
 No tag/publication/account/sourcepush/localNative. All final outcomes remain
 pending;018OPEN/016waits/postpushmetadataLOCAL.
+
+### ONEmanual macOS3.11 child-observation failure — developer/1
+
+[Safe facts](../../../../probes/TASK-018/hosted-e4cb/manual-macos311-failure-sites.json):
+manual46810946106 job143220702402/3449PASS1FAIL, test_opencode_cold276 immediate
+process_alive(exactidentity) True after _call timeout/SIGKILL+leaderreap. Later
+state unobserved/persistentleak NOTestablished. Candidate TEST-only bounded
+exactidentity dead-state observation(defaultstop5s), retainoperation0.05/readiness5/
+all production kill/timeout/uncertainty behavior, failifstillTrue/unknown. Contract
+review next; othermanualjobscontinue/no cancel/re-dispatch/push/localNative.
+CurrentCI+PR bothSUCCESS; manual/build acceptanceOPEN/018OPEN/016waits.
+
+
+### Independent manual descendant-liveness contract assessment — reviewer/1
+
+Manual46810946106/job143220702402/head/logSHA3eed verified: immediate exactidentity
+aliveTrue after APIError, no later sample/persistentleak proof. [Review/facts](../../../../probes/TASK-018/hosted-e4cb/review-findings.md).
+Test-only bounded sameidentity poll using existingstop5s is consistent; ONLYknown
+False passes/True-or-unknown atbound fails/no extra signal. Preserve readiness5/
+operation0.05/productionkill-reap-uncertainty/successcleanup. Exactsource+delayed/
+neverdead/unknown controls review next, no oldcauseclaim. Letmanualjobsfinish/no
+cancel/push/re-dispatch/Native. ReviewerNative0/whole018OPEN; appendUNSTAGEDwithpeer.
+
+### Manual finalFAILonlychild-observation / bounded test correction — developer/1
+
+[Matrix](../../../../probes/TASK-018/hosted-e4cb/final-matrix.json): CI+PRSUCCESS;
+manual46810946106FAILonlymacOS311unit, build/publishSKIP/no distributions. CI+
+manualNative22PASS0failure-error-skip (11each),18portable3450each/1failuretotal/
+0error-skip/branches>=85;12foundationPASS. No retry/cancel. Test-only bounded
+exactidentity observation5s/knownFalseONLY; True/Noneatboundfail. Originalreadiness5/
+operation.05/APIError/runtimekill/reaping unchanged.29focusedPASS4.94s/Ruff;
+4deterministic delayed/staysalive/unknown/dead controls. AST15otherfunctions+
+readiness/operation/identity unchanged. Fullcurrent/originalreview next; no
+localNative/image/push/manual yet/persistentleak NOTproved/018OPEN.
