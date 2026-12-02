@@ -1,3 +1,19 @@
+# CURRENT clear-close source/image preflight pending, no Native running
+
+5line maintainedtestdelta: final/clear normalteardown uses SAMEclose_attached_client
+asfresh exit, repeatclosed(client/socketNone) permitted/partialinconsistentrefused.
+Allnormal/failure/socketNone paths audited clear-close-paths/source.md. Actual
+Python oldmanual=>failed/forcedTRUE, helper+repeat=>passed/forcedFALSE, forcedcase
+=>expectedfailed/forcedTRUE; ALLknownremaining[]/FDsclosed/renderdirgone/budget/
+containerabsence.124focused9.00/Ruff299PASS, Native0controls. PreviousNative
+86c/0f09 FAIL/be374 retains noactualcleanupflag/causeproof; no retroPASS.
+Imagec70facd163802f146a8a5bbb8e3350dc75dcbf74d9d76407db0ac5752278411f sourceonlyf49/
+111runtime/wheel237d/pins; exactsourceinspection next. Originalsource/image
+preflight before run_clear_close.py ONEordinary360/TENpositives/Agy/cycle
+excluded/no retry. Hook-onlyprivate/fullpublicconfigmapping/keys/realtrust/owner/
+empty/tmux/history/NativeCore0/cleanup/bounds unchanged.018OPEN/016waits/final
+hosted/defaultMac/manualbuildonly required; preserveownerLICENSE/AGENTS/peers.
+
 # CURRENT hooks-only86c/0f09 ONEFAIL laterteardown; no Native running
 
 owned-hooks-results/claude:ONEFAIL0error-skip/audited1/capsule300/export-private-

@@ -1316,3 +1316,13 @@ missed this second callsite; preserve/qualify prior preflight. Minimal callsite
 correction/Python lifecycle regression then exact source/image preflight, no key/
 runtime/probe change or unchanged retry. TEN positives preserved/reviewerNative0/
 whole018 open.
+
+### Final-clear attached lifecycle correction source — developer/1
+
+[Audit/controls](../../../../probes/TASK-018/hosted-2e/clear-close-source.md):
+allnormal fresh/finalclear paths use SAMEclosehelper/idempotentclosedguard;
+failure boundedkill/reap/release retained. ActualPython oldmanual=>forcedFAIL,
+helper+repeat=>cleanPASS, forcedcase=>expectedFAIL; allresourcesgone/budget.
+124focusedPASS/Ruff299, noNative/probe/runtime/keys/bounds change. Actualprior
+Nativecause stillqualifiedsourceinference/be37409a. Originalexactsource/image
+preflight beforeONEcorrectedordinary360/TENpositivesexcluded/018OPEN.

@@ -1,0 +1,11 @@
+{
+  "native_invocations": 0,
+  "normal_methods_use_shared_close": [
+    "exit",
+    "run"
+  ],
+  "direct_tmux_kill_owner": [
+    "close_attached_client"
+  ],
+  "failure_bounded_kill_reap_release": true
+}

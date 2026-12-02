@@ -334,6 +334,9 @@ class Scenario:
                     client.renderer.temporary.cleanup()
 
     def close_attached_client(self, end):
+        if self.client is None:
+            assert self.socket is None
+            return
         self.tmux("detach-client", "-s", "only")
         while self.client.status is None and time.monotonic() < end:
             self.client.pump()
@@ -790,8 +793,7 @@ class Scenario:
             time.sleep(0.15)
         else:
             raise TimeoutError("resumed original-owner finalization did not finish")
-        self.tmux("kill-server")
-        self.socket = None
+        self.close_attached_client(end)
         final = HistoryStore(self.target).snapshot()
         assert final.events[: len(prefix.events)] == prefix.events
         assert final.source.session_id == first.session_id
