@@ -1202,3 +1202,37 @@ blocker to manager's bounded next two-case actual validation. Full callback fit
 within3s is unproved; nominal status delegate reserve tradeoff documented. Old
 FAILs and unresolved watcher/checkpoint gaps retained. Native0/no dispatch/product
 edit by reviewer. Partial only: TASK-028 WORK/all-five+cycle pending;016 held.
+
+
+### Two-cap correction hosted validation started — manager/1
+
+Reviewer partial SOURCE/CONTROLS PASS634bb138; ready
+3e054dfcb93d7984dbc4d5dd5c389d94b3f29c09 pushed main. ONE direct
+_native-acceptance.yml workflow_dispatch46907577260, exact head verified by API.
+Mac checkpoint+delivery job starting; Linux direct job intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/46907577260).
+Developer preserves exact-head artifact/results; original reviewer checks same
+proof. No repeat dispatch, full3s completion or native acceptance inferred.
+Only two authorized internal caps changed; all previous failures retained,
+TASK028 WORK/all-five+cycle pending, TASK016 held. Owner changes untouched.
+
+### Two internal callback caps actual46907577260 — developer/1
+
+Exact reviewed3e054dfcb93d7984dbc4d5dd5c389d94b3f29c09:2tests/1FAIL/0errors/skips.
+Completed-turn test PASS (unchanged regular/nested automatic-before-manual sync,
+repeat no-op/disabled preservation/original owner/normal exits); whole run FAIL.
+Artifact15618433877 ZIP9553504511596862660036ef2f5d702ec50b8835aeb654bb2438078451cd9fbd
+verified live API/head; safe evidence+assessment at
+`probes/TASK-028/hosted-intel-agy-callback-budget/assessment.md`.
+
+Delivery watcher898 empty workers after exact watch reply/freshStop/idle; setup
+37188/active74830ms/notdeadline/Main4Aux1write4/errors0/refused0. Status callbacks
+7/failed0/statuserrors0/checkpointerrors0/IDLEreplyTrue/pendingFalse/Core0 (history
+still disabled), native read2/result2/events6. Watcher log2batches/returnedunavailable1/
+CLIerror1code1delivery_uncertain identifies terminal CLI failure; sourceExit5,
+actual child wait-status not retained. One Native unverified frame stage8/error8/
+expired/startedFalse/reply0 is pre-SEND on an attempt, NOT proven same attempt as
+fatal uncertainty. No RPC failure frame. Timer not reached. Native persisted8/
+planner4/watchmarker1. Full source/conditional-attempt distinctions in assessment.
+No automatic resend/fallback/fix/newrun inferred. Preserve all old FAILs/TASK028
+WORK/all-five+cycle pending/TASK016held; original reviewer assesses same proof.

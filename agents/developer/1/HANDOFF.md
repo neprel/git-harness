@@ -1,3 +1,18 @@
+# CURRENT TASK028 run46907577260 checkpointPASS/deliveryFAIL watcher uncertainty
+
+Exact3e054dfc/art15618433877 ZIP95535045 verified/hosted-intel-agy-callback-budget.
+2tests1FAIL0errors/skips; unchangedregular+nestedcheckpointcasePASS, wholeFAIL.
+Deliverywatcher898 emptyworker afterwatchreply/freshStop/idle; setup37188active74830
+NOTdeadline/Main4Aux1write4/refused0. callbacks7failed0/statuscheckpointErrors0/
+IDLEtrue/pendingfalse/Core0historydisabled/nativeRead6. Watchlog2batches/unavailable1/
+wCLIerror1code1delivery_uncertain; sourceExit5 NOTobservedwaitstatus. LastNative
+unverified stage8/error8/expired/startedFalse/reply0 belongs ANattempt, notproved
+sameasfataluncertainty; doNOTconflate/retry. NoRPCfailureframe/timernotreached.
+Nativepersisted8/planner4/watchmarker1. Rawprivate/tmp/task028-intel-agy-callback-
+budget-native.raw600 hash133247fa/36437B. Assessment+sourcequalificationlinkedtask.
+Commit exactevidence/task/HANDOFF thenmanager+originalreviewer; no guessedfix/
+Native/push/dispatch/retry/run. OldFAILs/028WORK/all5+cyclepending/016HELD/LICENSEfac6.
+
 # CURRENT TASK028 authorized exactlytwo internal1->3 caps ready original review
 
 Managerexplicitapproved min(DEFAULT,1)->3 bothregistration.main/completed_turn,
