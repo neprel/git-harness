@@ -1,0 +1,9 @@
+{
+  "result": "passed",
+  "base": "b63c9c9f",
+  "whole_controller_execution_ast_restored": true,
+  "only_existing_scalar_projection_renderer_merge_and_precleanup_snapshot_removed": true,
+  "all_product_capsule_script_workflow_filter_bounds_unchanged": true,
+  "no_added_native_query_read_clock_poll_gate_or_budget": true,
+  "native_invocations": 0
+}

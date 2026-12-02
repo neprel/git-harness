@@ -2532,3 +2532,48 @@ originalreviewer; no guard/budget/native retry inferred. Proposed TESTonlycopy
 alreadyobserved pump/state values to existing failure_observation scalar dict,
 no extraqueries/rawexports/framework; manager coordinates nextscope. Agy902/
 OC11878/oldproof retained/028WORK/PiCodexClaude+allfivecycle/016held/LICENSEfac6.
+
+
+### Pi first-idle failure: minimum existing-fact observation authorized
+
+Developer reports46957085879 exactb63/art15645988242 ZIP16e7f65a oneFAIL60.44s,
+first registered-idle wait331; no outer165 expiry, downstream not reached.
+Actual target/owner/probe/trust/helper-startup cause unretained. Authorize only
+TEST failure_observation closed scalar export of already-computed target/owner
+presence/available/idle and existing View.pump fixed warning/trust/viewexit
+facts. No raw paths/content/PIDs/messages or added Native query/history read/
+clock/poll/gate/budget/framework. Preserve common filter/bound/assertions and
+unknown semantics. Focused malformed/missing/falsezero/bound/source-execution
+controls to original reviewer before any next run. No product fix, SDK/title
+cause or compatibility claim; TASK028 WORK/TASK016 held.
+
+
+### First Pi actual independent failed verdict — reviewer/1
+
+Verified46957085879 exactb63/head/event/jobs/art15645988242 ZIP16e7f65a/report
+bytes/raw48996B SHAef80242b/mode0600/1FAIL60.44/noouter165expiry. Exact331first
+a.wait(idle)->183 existing20s expires; target/owner/probe/helper/title cause
+unretained/lateroraclesnotreached. Duplicatefacts not2FAIL. No guard/budget/
+permissionfault inferred. ApprovedTEST-only existingcomputedstate/probe+fixed
+pumpwarning/trust/exit scalars needs exactsource/no-extraquery/privacy/oracle
+review; snapshotbeforecleanup/no rawexport. Evidence
+`probes/TASK-028/pi-first-actual-review.md` plusJSON/artifact. No Native/replay/run.
+Agy902/OC11878/oldproofs preserved/028WORK/PiCodexClaude+cyclepending/016held.
+Peer-dirty taskappend leftunstaged for nextownedmetadata commit.
+
+### Pi TEST-only existing-facts failure observation — developer/1
+
+Manager-approved controllercopies ONLYexisting state/probe target/owner/alive/
+available/idle and existingpump plain-buffer closedwarning/trust/viewexit facts
+to failure_observation. Unknown staysNone; no Nativequery/read/clock/poll/gate/
+budget/product/commonfilter change. Existingrenderer facts merge via per-key
+setdefault (False0None preserved); failed-work dict snapshot BEFOREcleanup and
+restorebeforereport prevents lateoverwrite. Originalexceptions/queries/results/
+rendereractions unchanged. [Scope/repro](../../../../probes/TASK-028/pi-existing-facts.md).
+568PASS7.39s/Ruff2/fullcontroller executionAST reversal PASS.15meaningful controls
+cover unknown/malformed/falsezero/bound/privacy, queryorder/reread/exceptions,
+actualPythonPTY/fixedwarnings and actualfinally snapshot/rendererfact retention.
+Allproduct/capsule/runner/workflow/filter/bounds unchanged. Reviewer e378 actual
+append preserved, originalreviewer exactsource beforemanageractual. No title/SDK
+cause orfixPASS claim; no Native/run/push/dispatch. Agy902/OC11878/oldproofs
+retained/028WORK/PiCodexClaude+allfivecyclepending/016held/LICENSEfac6 preserved.

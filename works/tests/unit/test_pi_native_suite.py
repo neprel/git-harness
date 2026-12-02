@@ -38,7 +38,7 @@ def view_class(tmp_path):
         suppress=contextlib.suppress,
         deadline=time.monotonic() + 15,
         cleanup_deadline=None,
-        report={"actions": [], "views": [], "forced_kill": False},
+        report={"actions": [], "views": [], "forced_kill": False, "failure_observation": {}},
     )
     namespace.update(
         {
@@ -469,3 +469,271 @@ def test_capsule_requires_supported_private_os_and_isolation_before_manifest(
     with pytest.raises(ManifestBoundary if allowed else AssertionError):
         capsule.exercise(request, monkeypatch, tmp_path / "out", tmp_path / "native")
     assert calls == (["loopback", "isolated", "manifest"] if allowed else [])
+
+
+@pytest.mark.parametrize(
+    "present,owner,alive,available,status,expected",
+    [
+        (False, False, None, None, "unknown", None),
+        (True, False, None, None, "unknown", None),
+        (True, True, False, None, "unknown", None),
+        (True, True, True, None, "unknown", None),
+        (True, True, True, False, "unknown", None),
+        (True, True, True, True, "busy", False),
+        (True, True, True, True, "idle", True),
+    ],
+)
+def test_existing_state_facts_preserve_unknown_results_and_exact_query_order(
+    tmp_path, present, owner, alive, available, status, expected
+):
+    path = Path(__file__).parents[1] / "native/pi/controller.py"
+    parsed = ast.parse(path.read_text())
+    functions = [
+        n for n in parsed.body if isinstance(n, ast.FunctionDef) and n.name in {"state", "idle"}
+    ]
+    calls = []
+    target = SimpleNamespace(path=SimpleNamespace(exists=lambda: calls.append("exists") or present))
+    probe = SimpleNamespace(available=available, status=status)
+    native_session = object()
+    namespace = {
+        "target": target,
+        "report": {"failure_observation": {"frame_stable": False}},
+        "read_registration": lambda value: calls.append("read") or {"private": "PRIVATE_PAYLOAD"},
+        "registered_owner": lambda *args: (
+            calls.append("owner"),
+            (object() if owner else None, alive),
+        )[1],
+        "native_session": lambda *args: calls.append("session") or native_session,
+        "HARNESSES": {"pi": SimpleNamespace(probe=lambda request: calls.append("probe") or probe)},
+        "budget": lambda seconds: seconds,
+        "GitHarnessError": RuntimeError,
+    }
+    exec(compile(ast.Module(body=functions, type_ignores=[]), str(path), "exec"), namespace)
+    result = namespace["state"]()
+    assert result == (
+        (native_session, probe)
+        if present and owner and alive is True and available is True
+        else None
+    )
+    assert calls == (
+        ["exists"]
+        + (["read", "owner"] if present else [])
+        + (["session", "probe"] if present and owner and alive is True else [])
+    )
+    facts = namespace["report"]["failure_observation"]
+    assert facts["target_present"] is present
+    assert facts["owner_present"] is (owner if present else None)
+    assert facts["owner_alive"] is (alive if present else None)
+    assert facts["probe_available"] is (available if present and owner and alive is True else None)
+    assert facts["probe_idle"] is expected
+    assert facts["frame_stable"] is False and "PRIVATE_PAYLOAD" not in json.dumps(facts)
+
+
+def test_pump_exports_only_existing_closed_warning_and_trust_facts(view_class, tmp_path):
+    from tests.support.native_isolation import record_failure
+
+    fixture = (
+        "print('startup did not verify Core registration [native_command] PRIVATE_PAYLOAD',"
+        "flush=True);assert input()=='/quit'"
+    )
+    view = view_class["View"]("fake", [sys.executable, "-I", "-c", fixture])
+    try:
+        view.wait(lambda: b"PRIVATE_PAYLOAD" in view.output, seconds=3)
+        facts = dict(view_class["report"]["failure_observation"])
+        assert facts["warn_native_command"] is True
+        assert facts["warn_native_build"] is False and facts["warn_startup"] is False
+        assert facts["trust_prompt_seen"] is False and facts["trusted"] is False
+        assert facts["view_exited"] is False
+        exported = record_failure(
+            tmp_path / "out",
+            "pi",
+            {"result": "failed", "controller": {"failure_observation": facts}},
+        )
+        assert exported["observation"] == facts and "PRIVATE_PAYLOAD" not in json.dumps(exported)
+    finally:
+        view.close()
+    source = (Path(__file__).parents[2] / "src/git_harness/harnesses/pi/extension.ts").read_text()
+    import re
+
+    codes = set(
+        re.findall(
+            r'"([a-z_]+)"',
+            re.search(r"const failureCodes = new Set\(\[([^]]+)\]\)", source).group(1),
+        )
+    ) | {"startup"}
+    assert {name.removeprefix("warn_") for name in facts if name.startswith("warn_")} == codes
+
+
+def test_failure_snapshot_before_cleanup_preserves_original_renderer_and_unknown_facts(tmp_path):
+    path = Path(__file__).parents[1] / "native/pi/controller.py"
+    parsed = ast.parse(path.read_text())
+    final = next(n for n in parsed.body if isinstance(n, ast.Try)).finalbody
+    original = {
+        "target_present": False,
+        "owner_present": None,
+        "probe_available": None,
+        "frame_stable": False,
+        "cursor_row": 0,
+    }
+    report = {"result": "failed", "failure_observation": dict(original)}
+    clocks = []
+
+    def close():
+        report["failure_observation"].update(
+            target_present=True,
+            probe_available=True,
+            frame_stable=True,
+            cursor_row=9,
+            renderer_failed=True,
+        )
+
+    namespace = {
+        "report": report,
+        "time": SimpleNamespace(monotonic=lambda: clocks.append(1) or 100),
+        "views": [SimpleNamespace(close=close)],
+        "OUT": tmp_path,
+        "json": json,
+    }
+    exec(compile(ast.Module(body=final, type_ignores=[]), str(path), "exec"), namespace)
+    assert report["failure_observation"] == original
+    assert json.loads((tmp_path / "controller.json").read_text())["failure_observation"] == original
+    assert clocks == [1] and namespace["cleanup_deadline"] == 115
+
+
+@pytest.mark.parametrize("renderer_fails", [False, True])
+def test_existing_renderer_facts_merge_without_overwriting_false_zero_unknown(
+    view_class, monkeypatch, renderer_fails, tmp_path
+):
+    from tests.support.native_isolation import record_failure
+
+    calls = []
+
+    class Renderer:
+        def __init__(self, env):
+            if renderer_fails:
+                raise RuntimeError("PRIVATE_PAYLOAD")
+
+        def feed(self, value):
+            calls.append("feed")
+
+        def capture(self):
+            calls.append("capture")
+            return "PRIVATE_PAYLOAD"
+
+        def cursor(self):
+            calls.append("cursor")
+            return 4, 9
+
+        def close(self):
+            calls.append("close")
+
+    monkeypatch.setitem(
+        sys.modules, "tests.native.claude.channel_controller", SimpleNamespace(Renderer=Renderer)
+    )
+    view_class["os"] = SimpleNamespace(write=lambda *args: calls.append("write"))
+    original = {"probe_available": None, "frame_stable": False, "cursor_row": 0}
+    view_class["report"]["failure_observation"] = dict(original)
+
+    def fail_wait(*args, **kwargs):
+        raise ValueError("fixed input observation failure")
+
+    view = SimpleNamespace(
+        status=None, output=bytearray(b"PRIVATE_PAYLOAD"), master=99, record={}, wait=fail_wait
+    )
+    with pytest.raises(ValueError, match="fixed input observation failure"):
+        view_class["View"].command(view, "fixed")
+    facts = view_class["report"]["failure_observation"]
+    assert all(
+        facts[key] is value if value is None or isinstance(value, bool) else facts[key] == value
+        for key, value in original.items()
+    )
+    assert calls == (
+        ["write"] if renderer_fails else ["write", "feed", "capture", "capture", "cursor", "close"]
+    )
+    if renderer_fails:
+        assert facts["renderer_failed"] is True
+    public = record_failure(
+        tmp_path / "out", "pi", {"result": "failed", "controller": {"failure_observation": facts}}
+    )
+    assert "PRIVATE_PAYLOAD" not in json.dumps(public)
+    assert public["observation"]["probe_available"] is None
+    assert (
+        public["observation"]["frame_stable"] is False and public["observation"]["cursor_row"] == 0
+    )
+
+
+def test_existing_scalar_filter_rejects_malformed_new_fields_and_keeps_false_zero_null(tmp_path):
+    from tests.support.native_isolation import FAILURE_REPORT_LIMIT, record_failure
+
+    observation = {
+        "probe_available": None,
+        "probe_idle": False,
+        "warn_native_command": 0,
+        "target_present": "PRIVATE_PAYLOAD",
+        "bad/key": True,
+        "owner_present": ["PRIVATE_PAYLOAD"],
+    }
+    public = record_failure(
+        tmp_path / "out",
+        "pi",
+        {"result": "failed", "controller": {"failure_observation": observation}},
+    )
+    assert public["observation"] == {
+        "probe_available": None,
+        "probe_idle": False,
+        "warn_native_command": 0,
+    }
+    assert "PRIVATE_PAYLOAD" not in json.dumps(public)
+    assert (tmp_path / "native-failure.json").stat().st_size <= FAILURE_REPORT_LIMIT
+
+
+@pytest.mark.parametrize("mode", ["ordinary", "changed", "same"])
+def test_state_observation_keeps_existing_exception_and_reload_read_rules(mode):
+    from git_harness.errors import GitHarnessError
+
+    path = Path(__file__).parents[1] / "native/pi/controller.py"
+    function = next(
+        n
+        for n in ast.parse(path.read_text()).body
+        if isinstance(n, ast.FunctionDef) and n.name == "state"
+    )
+    calls = []
+    data = {"revision": 1, "private": "PRIVATE_PAYLOAD"}
+    error = GitHarnessError(
+        "operation_failed" if mode == "ordinary" else "invalid_registration", "PRIVATE_PAYLOAD"
+    )
+
+    def read(target):
+        calls.append("read")
+        return {**data, "revision": 2} if mode == "changed" and calls.count("read") == 2 else data
+
+    def session(*args):
+        calls.append("session")
+        raise error
+
+    namespace = {
+        "target": SimpleNamespace(
+            path=SimpleNamespace(exists=lambda: calls.append("exists") or True)
+        ),
+        "report": {"failure_observation": {}},
+        "read_registration": read,
+        "registered_owner": lambda *args: (calls.append("owner"), (object(), True))[1],
+        "native_session": session,
+        "GitHarnessError": GitHarnessError,
+        "HARNESSES": {
+            "pi": SimpleNamespace(probe=lambda request: pytest.fail("unexpected extra probe"))
+        },
+    }
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(path), "exec"), namespace)
+    if mode == "changed":
+        assert namespace["state"]() is None
+    else:
+        with pytest.raises(GitHarnessError) as result:
+            namespace["state"]()
+        assert result.value is error
+    assert calls == ["exists", "read", "owner", "session"] + (
+        [] if mode == "ordinary" else ["read"]
+    )
+    facts = namespace["report"]["failure_observation"]
+    assert facts["probe_available"] is None and facts["probe_idle"] is None
+    assert "PRIVATE_PAYLOAD" not in json.dumps(facts)

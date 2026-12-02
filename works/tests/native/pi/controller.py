@@ -41,7 +41,7 @@ NEW = "TASK014_RESTORED_NEW_TURN"
 env = dict(os.environ)
 target = resolve_target(".", Path.cwd(), Environment.from_environ(env), create=True)
 store = HistoryStore(target, Environment.from_environ(env))
-report = {"actions": [], "views": [], "forced_kill": False}
+report = {"actions": [], "views": [], "forced_kill": False, "failure_observation": {}}
 deadline = time.monotonic() + 125
 cleanup_deadline = None
 
@@ -171,6 +171,28 @@ class View:
             waited, status = os.waitpid(self.pid, os.WNOHANG)
             if waited:
                 self.status = status
+        facts = report["failure_observation"]
+        facts.update(
+            trust_prompt_seen=self.trust_at is not None,
+            trusted=self.trusted,
+            view_exited=self.status is not None,
+        )
+        for code in (
+            "native_context",
+            "native_mode",
+            "native_parent",
+            "native_command",
+            "native_route",
+            "native_resource",
+            "native_changed",
+            "native_build",
+            "native_operation",
+            "helper_failed",
+            "startup",
+        ):
+            facts["warn_" + code] = (
+                "startup did not verify Core registration [" + code + "]" in plain
+            )
 
     def wait(self, predicate, seconds=20):
         until = min(phase_end(), time.monotonic() + seconds)
@@ -226,9 +248,11 @@ class View:
                     "cursor_row": y,
                     "visible_characters": len(visible),
                 }
-                report.setdefault("failure_observation", observation)
+                facts = report.setdefault("failure_observation", {})
+                for key, value in observation.items():
+                    facts.setdefault(key, value)
             except Exception:
-                report.setdefault("failure_observation", {"renderer_failed": True})
+                report.setdefault("failure_observation", {}).setdefault("renderer_failed", True)
             finally:
                 if renderer is not None:
                     with suppress(Exception):
@@ -289,12 +313,22 @@ class View:
 
 
 def state():
-    if not target.path.exists():
+    facts = report["failure_observation"]
+    present = target.path.exists()
+    facts.update(
+        target_present=present,
+        owner_present=None,
+        owner_alive=None,
+        probe_available=None,
+        probe_idle=None,
+    )
+    if not present:
         return None
     from git_harness.harnesses.base import ProbeRequest
 
     data = read_registration(target)
     owner, alive = registered_owner(target, data)
+    facts.update(owner_present=owner is not None, owner_alive=alive)
     if owner is None or alive is not True:
         return None
     try:
@@ -306,6 +340,10 @@ def state():
             return None
         raise
     result = HARNESSES["pi"].probe(ProbeRequest(session, budget(2), registration_path=target.path))
+    facts.update(
+        probe_available=result.available,
+        probe_idle={"idle": True, "busy": False}.get(result.status),
+    )
     return (session, result) if result.available is True else None
 
 
@@ -494,6 +532,9 @@ except Exception as error:
 
     report.update(result="failed", error=repr(error), traceback=traceback.format_exc())
 finally:
+    failure_snapshot = (
+        report["failure_observation"].copy() if report.get("result") == "failed" else None
+    )
     cleanup_deadline = time.monotonic() + 15
     for view in reversed(views):
         try:
@@ -508,5 +549,7 @@ finally:
             )
         except Exception as error:
             report["timer_cleanup_error"] = repr(error)
+    if failure_snapshot is not None:
+        report["failure_observation"] = failure_snapshot
     (OUT / "controller.json").write_text(json.dumps(report, indent=2, default=str) + "\n")
 raise SystemExit(0 if report.get("result") == "passed" and not report["forced_kill"] else 1)

@@ -1,3 +1,19 @@
+# CURRENT TASK028 PiTEST existingfacts observation readyoriginalreview
+
+Managerapproved controllerONLY existingstate/probe target/owner/alive/available/
+idle +existingpump plain closed11warning/trust/viewexit scalars; unknownNone not
+false, no privatepaths/PID/raw/errorstrings. Existingrenderer per-keysetdefault
+retainsFalse0None/firstfacts; actualfailed-work snapshotBEFOREcleanup restored
+beforereport protectsfirstfailure. No product/filter/capsule/script/workflow/
+query/read/clock/poll/gate/budget changes. 568PASS7.39s/Ruff2/fullcontrollerAST
+reversal +15meaningful query/exception/unknown/privacy/actualPythonPTY/renderer/
+finallysnapshot controlsPASS. probes/TASK028/pi-existing-facts.md+repro/controls/
+logs. Scopedcommit+originalreviewer EXACTsource beforemanageractual. Preserve
+reviewere378taskappend+managerapprovedobs/snapshot rules. ActualPi1FAILinitial
+idle20s/no165expiry/causeUNKNOWN/SDKtitleunverified; no fixPASS/Native/run/retry/
+push/dispatch. Agy902/OC11878/oldproofs retained/028WORK/PiCodexClaude+all5cycle
+pending/016held/LICENSEfac6.
+
 # CURRENT TASK028 Pi46957085879 actualFAIL initialidle unestablished
 
 Exactb63/art15645988242 ZIP16e7f65a verified1FAIL0errors/skips60.44s/noouter165
