@@ -1,5 +1,17 @@
 # Current reviewer handoff
 
+CURRENT actual47174001945 NOTACCEPTED exact4b5/attempt1; reviewprobes
+claude-startup-timeout-actual-review.md/json. Mac144494773006FAIL/Linux144494776214
+skip/art15760591556ZIP1710SHA7eb323af/peerbyteequal/raw0600 46971SHAdcb4555b/
+ONEexactemitter18numeric34bool;3FAIL248.19. ImportouterCoreMESSAGE20s/caller381
+localized, NOTinnerphase/rootlive/pipeEOF/deliverycause; cachedpositiveview.
+Ordinarywait_empty672/pendingTRUE/FNF/helpervalidatedNOTNative/ownedwarning/
+ZERONativeread/no currentviewproof. Channels onboard672/latestreadcall1FNF/
+MAIN0/no ready-capture-publicationtimings. Sources935/098e/61eb accepted/priorFAIL
+andfourcomponentpasses retained/cycleGATEDClaude/028WORK016held. Manager source
+trace minimalMESSAGEfixturebound/MCPcatch beforeanynewselectedrun. No productedit/
+Native/retry. TaskappendUNSTAGED preserve nextpeer metadata.
+
 CURRENT TASK028 exact9abd491b Channelsstartup SOURCE REVIEW PASS withaccepted0bb:
 claude-channel-startup-review.md/json+source/eof JSONs+review_channel_startup_eof.py.
 Immutable4448PASS126.62/90.90%,137focus3.21/Ruffformat2/map/workflow/wholeoriginal
