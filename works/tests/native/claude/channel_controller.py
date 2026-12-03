@@ -33,6 +33,7 @@ from git_harness.session import Target, native_session, read_registration, regis
 # Test-only support; product always resolves from the installed wheel.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from tests.native.claude.channel_fixture import BUSY, FIXED, ROOT, SID, TARGET, TEXT  # noqa: E402
+from tests.native.claude.failure_projection import frame_facts, metadata_facts, observe  # noqa: E402
 from tests.support.acceptance import claude_timing  # noqa: E402
 
 TIMING = claude_timing("channels")
@@ -925,6 +926,18 @@ class Scenario:
             if self.view is not None:
                 try:
                     frame = self.view.screen()
+                    if self.report.get("result") == "failed" and sys.platform == "darwin":
+                        with suppress(Exception):
+                            observe(self.report, **frame_facts(frame))
+                            observe(
+                                self.report,
+                                **metadata_facts(
+                                    Path(os.environ["CLAUDE_CONFIG_DIR"]),
+                                    self.view.pid,
+                                    SID,
+                                    self.target.launch_directory,
+                                ),
+                            )
                     self.output.joinpath("last-frame.txt").write_text(frame)
                     self.report["last_frame_stable"] = bool(frame)
                     self.report.setdefault("failure_observation", {})["mcp_selected_option"] = (

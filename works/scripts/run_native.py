@@ -98,13 +98,61 @@ def emit_claude_failure_facts(facts):
                     ("selection_reject_predicate", 7),
                     ("selection_error_group", 4),
                     ("wait_call_line", 1_000_000),
+                    ("owned_pending_stage", 4),
+                    ("owned_pending_error_group", 6),
+                    ("owned_registration_error_group", 4),
+                    ("composer_prompt_form", 4),
+                    ("composer_lower_form", 3),
+                    ("composer_prompt_length", 120),
+                    ("composer_lower_length", 120),
+                    ("native_metadata_error_group", 2),
+                    ("native_metadata_status", 2),
                 ):
                     number = observation.get(key)
                     if key in observation and (
-                        number is None or type(number) is int and 1 <= number <= maximum
+                        number is None
+                        or type(number) is int
+                        and (0 if key in {"composer_prompt_length", "composer_lower_length"} else 1)
+                        <= number
+                        <= maximum
                     ):
                         closed[key] = number
-                for key in ("selection_missing_file_cause", "selection_observed"):
+                for key in (
+                    "selection_missing_file_cause",
+                    "selection_observed",
+                    "owned_startup_pending",
+                    "owned_registration_missing_cause",
+                    "owned_owner_present",
+                    "owned_owner_alive",
+                    "owned_pending_missing_cause",
+                    "owned_pending_validated",
+                    "frame_theme_visible",
+                    "frame_key_visible",
+                    "frame_security_visible",
+                    "frame_trust_visible",
+                    "frame_mcp_visible",
+                    "frame_dev_visible",
+                    "frame_owned_warning",
+                    "frame_channel_warning",
+                    "frame_transport_warning",
+                    "native_metadata_pid_known",
+                    "native_metadata_sid_known",
+                    "native_metadata_read",
+                    "native_metadata_present",
+                    "native_metadata_regular",
+                    "native_metadata_size_ok",
+                    "native_metadata_object",
+                    "native_metadata_types_ok",
+                    "native_metadata_missing_cause",
+                    "native_metadata_pid_match",
+                    "native_metadata_sid_match",
+                    "native_metadata_cwd_match",
+                    "native_metadata_version_match",
+                    "native_metadata_kind_match",
+                    "native_metadata_entrypoint_match",
+                    "native_metadata_domain_match",
+                    "native_metadata_start_grammar",
+                ):
                     flag = observation.get(key)
                     if key in observation and (flag is None or type(flag) is bool):
                         closed[key] = flag

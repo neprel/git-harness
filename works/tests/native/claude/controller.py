@@ -13,6 +13,7 @@ import subprocess
 import sys
 import time
 import traceback
+from contextlib import suppress
 from pathlib import Path
 
 import psutil
@@ -38,6 +39,7 @@ from git_harness.session import (
 
 # Test support only; product imports above retain their installed origin.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tests.native.claude.failure_projection import frame_facts, metadata_facts, observe  # noqa: E402
 from tests.support.acceptance import claude_timing  # noqa: E402
 
 TIMING = claude_timing()
@@ -288,6 +290,9 @@ class Scenario:
                 pass
         with (self.output / "owned-screens.jsonl").open("a") as stream:
             stream.write(json.dumps(row) + "\n")
+        if sys.platform == "darwin":
+            with suppress(Exception):
+                self._failure_frame = frame_facts(row["text"])
         self.capture_metadata(min(self.deadline, time.monotonic() + 0.5))
         return row
 
@@ -481,69 +486,152 @@ class Scenario:
         self.track(helper["pid"], helper["created_at"])
         return native, state
 
+    def project_failed_metadata(self):
+        if sys.platform != "darwin":
+            return
+        observe(self.state, **(getattr(self, "_failure_frame", None) or {}))
+        captured = getattr(self, "_failure_native", None)
+        if captured is not None and captured[0] == getattr(self, "phase", None):
+            _, pid, sid, cwd = captured
+        else:
+            pid, sid, cwd = None, None, self.target.launch_directory
+        observe(self.state, **metadata_facts(self.home, pid, sid, cwd))
+
     def expected_launch_sid(self):
         return self.previous["claude"]["session_id"] if self.previous else None
 
     def pending_launch(self):
         try:
-            intent = _read_json(self.target.runtime_directory / "launch.json")
-        except FileNotFoundError:
-            if self.target.path.is_file():
-                return False  # Publication raced the read; require an actual public view.
-            raise RuntimeError("missing registration has no verified Core launch") from None
-        assert self.pane in self.known
-        expected = {"pid": self.pane, "created_at": self.known[self.pane]}
-        if (
-            set(intent)
-            != {"version", "boot", "parent", "child", "previous", "harness", "session_id"}
-            or type(intent.get("version")) is not int
-            or intent["version"] != 1
-            or intent.get("boot") != local_boot()
-            or intent.get("parent") != expected
-            or intent.get("harness") != "claude"
-            or intent.get("session_id") != self.expected_launch_sid()
-            or intent.get("previous") != (_digest(self.previous) if self.previous else None)
-        ):
-            raise RuntimeError("Core launch proof differs from this fixture launch")
-        child = intent.get("child")
-        if not isinstance(child, dict) or set(child) != {"pid", "created_at"}:
-            raise RuntimeError("Core helper identity is not verified")
-        if (
-            type(child["pid"]) is not int
-            or child["pid"] <= 0
-            or type(child["created_at"]) not in {int, float}
-            or not math.isfinite(child["created_at"])
-            or child["created_at"] <= 0
-        ):
-            raise RuntimeError("Core helper identity is malformed")
-        identity = ProcessIdentity(**child)
-        parent = ProcessIdentity(**expected)
-        if (
-            identity == parent
-            or process_alive(identity) is not True
-            or not process_descends(identity, parent)
-        ):
-            raise RuntimeError("Core helper ended or changed before publication")
-        self.track(identity.pid, identity.created_at)
-        return True
+            observe(
+                self.state,
+                owned_pending_stage=1,
+                owned_pending_validated=None,
+                owned_pending_error_group=None,
+                owned_pending_missing_cause=None,
+            )
+            try:
+                intent = _read_json(self.target.runtime_directory / "launch.json")
+            except FileNotFoundError:
+                observe(self.state, owned_pending_missing_cause=True)
+                if self.target.path.is_file():
+                    return False  # Publication raced the read; require an actual public view.
+                raise RuntimeError("missing registration has no verified Core launch") from None
+            observe(self.state, owned_pending_stage=2, owned_pending_missing_cause=False)
+            assert self.pane in self.known
+            expected = {"pid": self.pane, "created_at": self.known[self.pane]}
+            if (
+                set(intent)
+                != {"version", "boot", "parent", "child", "previous", "harness", "session_id"}
+                or type(intent.get("version")) is not int
+                or intent["version"] != 1
+                or intent.get("boot") != local_boot()
+                or intent.get("parent") != expected
+                or intent.get("harness") != "claude"
+                or intent.get("session_id") != self.expected_launch_sid()
+                or intent.get("previous") != (_digest(self.previous) if self.previous else None)
+            ):
+                raise RuntimeError("Core launch proof differs from this fixture launch")
+            child = intent.get("child")
+            if not isinstance(child, dict) or set(child) != {"pid", "created_at"}:
+                raise RuntimeError("Core helper identity is not verified")
+            if (
+                type(child["pid"]) is not int
+                or child["pid"] <= 0
+                or type(child["created_at"]) not in {int, float}
+                or not math.isfinite(child["created_at"])
+                or child["created_at"] <= 0
+            ):
+                raise RuntimeError("Core helper identity is malformed")
+            identity = ProcessIdentity(**child)
+            parent = ProcessIdentity(**expected)
+            observe(self.state, owned_pending_stage=3)
+            if (
+                identity == parent
+                or process_alive(identity) is not True
+                or not process_descends(identity, parent)
+            ):
+                raise RuntimeError("Core helper ended or changed before publication")
+            self.track(identity.pid, identity.created_at)
+            observe(self.state, owned_pending_stage=4, owned_pending_validated=True)
+            return True
+        except (
+            OSError,
+            ValueError,
+            KeyError,
+            GitHarnessError,
+            RuntimeError,
+            AssertionError,
+        ) as error:
+            observe(
+                self.state,
+                owned_pending_validated=False,
+                owned_pending_error_group=next(
+                    index
+                    for index, kind in enumerate(
+                        (
+                            OSError,
+                            ValueError,
+                            KeyError,
+                            GitHarnessError,
+                            RuntimeError,
+                            AssertionError,
+                        ),
+                        1,
+                    )
+                    if isinstance(error, kind)
+                ),
+            )
+            raise
 
     def startup_pending(self):
+        observe(
+            self.state,
+            owned_startup_pending=None,
+            owned_registration_error_group=None,
+            owned_registration_missing_cause=None,
+            owned_owner_present=None,
+            owned_owner_alive=None,
+        )
         try:
             data = read_registration(self.target)
-        except GitHarnessError as error:
-            if not isinstance(error.__cause__, FileNotFoundError):
+        except (OSError, ValueError, KeyError, GitHarnessError) as error:
+            observe(
+                self.state,
+                owned_registration_error_group=next(
+                    index
+                    for index, kind in enumerate(
+                        (OSError, ValueError, KeyError, GitHarnessError), 1
+                    )
+                    if isinstance(error, kind)
+                ),
+                owned_registration_missing_cause=isinstance(error, FileNotFoundError)
+                or isinstance(error.__cause__, FileNotFoundError),
+            )
+            if not isinstance(error, GitHarnessError) or not isinstance(
+                error.__cause__, FileNotFoundError
+            ):
                 raise
             self.state["startup_pending_error"] = {
                 "code": error.code,
                 "message": str(error),
                 "cause": type(error.__cause__).__name__,
             }
-            return self.pending_launch()
+            pending = self.pending_launch()
+            observe(self.state, owned_startup_pending=pending)
+            return pending
         owner, alive = registered_owner(self.target, data)
+        observe(
+            self.state,
+            owned_owner_present=owner is not None,
+            owned_owner_alive=alive if type(alive) is bool else None,
+        )
         if data == self.previous and owner == self.previous_owner and alive is False:
-            return self.pending_launch()
+            pending = self.pending_launch()
+            observe(self.state, owned_startup_pending=pending)
+            return pending
         if owner is None or alive is not True:
             raise RuntimeError("published registration owner is unverified")
+        observe(self.state, owned_startup_pending=False)
         return False
 
     def wait_empty(self, seconds=None, startup=False):
@@ -567,6 +655,13 @@ class Scenario:
                 continue
             native, state = self.view()
             if state.available is True and state.safe_terminal:
+                with suppress(Exception):
+                    self._failure_native = (
+                        self.phase,
+                        native.owner.process.pid,
+                        native.session_id,
+                        native.launch_directory,
+                    )
                 return native
             time.sleep(min(0.15, max(0, end - time.monotonic())))
         raise TimeoutError("actual public probe did not confirm exact empty input")
@@ -625,6 +720,8 @@ class Scenario:
         raise TimeoutError("ordinary onboarding not completed")
 
     def launch(self, phase, resume=False):
+        self._failure_native = None
+        self._failure_frame = None
         self.phase = phase
         self.launch_started = time.monotonic()
         try:
@@ -937,6 +1034,8 @@ def main():
             error_line=traceback.extract_tb(error.__traceback__)[-1].lineno,
             error_file=Path(traceback.extract_tb(error.__traceback__)[-1].filename).name,
         )
+        with suppress(Exception):
+            scenario.project_failed_metadata()
     finally:
         scenario.cleanup()
     print(json.dumps(scenario.state, indent=2))

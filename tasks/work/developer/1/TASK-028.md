@@ -4540,3 +4540,32 @@ AppendUNSTAGED preserve nextownedmetadata/owner+peerchanges intact.
 ### Targeted projection concrete fields/read-count identity constraint — developer/1
 
 [Preimplementation disposition](../../../../probes/TASK-028/claude-targeted-failure-projection-plan.md) permanagerconditional knownPIDrequirement. ChannelsalreadyknowsdirectNativeView.pid/birth+fixedSID, canONEknownhome/sessions/PID.json open/fstat/bounded<=65537read/close BEFOREexistingcleanup; no proc/hash/query/census. Ownedprepublication knowsCore/helper/tree butNOverifiedNative-rolePID/SID; pending_launch.child isPythonhelper, notNative. ProposeZEROmetadatareads/explicitunavailable there, neverpickdescendant/self-assertedrecordPID. Laterownedpublicview cancachealreadyverifiedNativePID/SID taggedexactphase/resetonlaunch; eligiblefailurereadmax1otherwise0. Closedfield/sourceplan: existingpending/errorgroup/missingcause/proof-stage+alreadyowner/alive validations; fixedmenus/helperwarnings+knownprompt/lower-rowclass/length fromALREADYcapturedframes, no newterminalquery/input/acceptedpattern; Nativeknownfilepresence/type/object/version-kind-entrypoint-status/domain/startgrammar/PID-SID-cwdmatchflags only. No rawvalues/PIDpath/frame/context; samefailure/report/stdoutbounds/optionalerrorprotection/guards. NOimplementationyet becausemanagerrequestedconcretefields/sourcefirstifPIDunavailable; needzero-owned-read disposition orseparatelyapproved actualPIDcapture, notguess. Counter4b1/sourceactual45dd/aa357 retained/TASK028WORK/016held/cycleblockedClaude/LICENSE/peerappends preserved.
+
+
+### Claude targeted failure projection exact identity/read disposition
+
+Select1fa18bad plan. Owned prepublication has no verified Native-role PID/SID;
+launch.child is Python helper. ZERO metadata reads/explicit unavailable there,
+no descendant/self-claimed identity guess or extra process capture. Channels
+already-known View PIDbirth/fixed SID permits one bounded sessions/PID.json
+read before cleanup. Same-phase verified public Native identity may be cached
+only after actual success as test fact, not authority or cross-phase identity.
+Use existing pending/error/proof/owner observations and captured-frame classes,
+closed metadata shape/match flags/existing report/stdout bounds. Missing unknown
+not never-published. No process query/hash/census/new RPC/input/budget/product
+change/framework/artifact family. Zero-owned/one-Channels-read/unknown/privacy/
+malformed/exception/phase-cache/source equivalence controls to original reviewer
+before actual run; no additional permission gate.
+
+
+### Manager targeted projection exact identity disposition
+
+Native manager/1 SELECTED1fa18: ZEROowned-prepublicationmetadatareads/explicitUNAVAILABLE; launch.childCorehelper NOTNative/no descendant/selfclaimedrecordPID. ChannelsdirectViewPIDbirth/fixedSID ONEboundedknownfilebeforecleanup; samephaseverifiedpublicNativeidentitycache onlyafteractualsuccess/notauthority/otherphase. No additionalidentitycapture/processquery/scan/hash. Proceedexistingpending/error/proof/ownerflags+capturedframeclasses+closedmetadatafieldmatches/currentstdoutbounds; missingunknown/notneverpublished. Focusedreadcounts/no-read/unknown/malformed/private-error/phasecache/sourceequivalence+originalreviewbeforeactual. No additionalgate/artifactframework/input/budget/productchange. Implementation begins withinthisselectedscope.
+
+
+### Targeted failed Claude projection source ready — developer/1
+
+[Implementation/repro/limits](../../../../probes/TASK-028/claude-targeted-failure-implementation.md), [wholeAST controls](../../../../probes/TASK-028/claude-targeted-source-controls.json), [ordinary before-after](../../../../probes/TASK-028/claude-targeted-ordinary-observation.json), [verification](../../../../probes/TASK-028/claude-targeted-verification.json). Managerselected1fa18: Darwinfailedcases onlyexistingpending/owner/helperguardobservations+capturedfixedframeclasses/warnings andatmostONEknownNativePIDfile snapshot BEFOREcleanup. ZEROownedprepubfilesystem/processqueries/metadataunavailable; helperPIDNOTNative/no guessing. SamephaseNativePID/SID cache onlyafterpositiveexistingpublicview/resetonlaunch/refuseotherphase, notauthority. ChannelsdirectknownViewPID/fixedSID read1open/fstat/read<=65537/close/regular64KiB/no-follow; no census/hash/_process/ps/metadata.observe/additionalNativequery. Snapshotflagsclosedshape/version-kind-entrypoint-status/domain/startgrammar/PID-SID-cwdmatches, no rawvalues. Existingframeonly(no query/input); empty-rowclassesdiagnostic NOTnewacceptedcomposerpatterns. Pendingoriginalcalls/guards/shortcircuit/errors/cause unchanged; optionalerrors unknown, sameexistingfailure/report/stdout11case3case16KiB bounds. Whole3moduleAST reversalse4 PASS/helperIOsitecounts1/no process-hash-scan-clock; runtime/workflow/capsules/support/pins/budgets/oracles exacte4. Controlledold/new SAMEread+predicatecalls/results, newclosedfactsretained/privatevaluesabsent/repeatJSONsame.44newunitcases/273focusPASS8.39/4306fullPASS18NativeDeselected61warnings90.67%128.96/Ruffformat7/workflowlint/mapPASS. Initiallint/reversal construction issues corrected(notNative). Needscoherentoriginalreview beforemanagerexactactual; no Nativeclient/input/pushdispatch/retry/productfix/causeclaim. Existing45dd/aa3573FAIL261.42 unchanged/Codexc085Agy902OC11878Pi2567accepted/no replay/cycleb6actualblockedClaude/TASK028WORK/016held/LICENSE/peerappends preserved.
+
+
+Targetedprojection finalrefinement: ordinary retainsclosedframefacts fromEVERYexistingcapturedscreen inprivatephasecache/resetlaunch, transfersONLYonfailure, so pre-wait_empty failureskeepmostrecentknownframe withoutnewquery; guard/parser unchanged. Added45thunitcontrol actualcachedframe projection/zeroNative-read. Final4307PythonPASS18NativeDeselected61warnings90.67%126.68s;274focusedPASS1.31;prior4306/273 evidence retained aspre-refinement. Finalwhole3ASTreversals/helperreadcounts/ordinarybeforeafterbyteidentical/Ruffformat7/workflowmapPASS. No Nativeexecution/runtimeworkflowbudgetchange. Coherentoriginalreview next, notactualcause/registration/inputacceptance.

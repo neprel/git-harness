@@ -1,3 +1,59 @@
+# CURRENT Targeted Claude projection FINAL SOURCE READY original review
+
+Final4307fullPASS126.68/274focus1.31/90.67/45newcontrols/Ruffformat7/
+workflowmap/whole3ASTreversalse4/helperIOcounts/ordinarybeforeafter/repeatPASS.
+Approved1fa18 scope ONLY: closedpending/proof/ownerexistingchecks; closedmenu/
+warning/prompt-lowerrowfacts cached fromALREADYcapturedordinaryframes (reset
+launch/transferonfailure), existingfinalChannelframe; metadataZEROownedprepub
+reads/unknownidentity, samephaseNativecacheONLYafterpositivepublicsuccess,
+ChannelsdirectknownPID/SIDmax1regularboundedfile beforecleanup. No guessing/
+Nativeprocessquery/hash/scan/clock/input/budget/artifactfamily/productchange.
+Sameexistingfailure/report/stdoutfixedbounds/optionalerrors preserveoriginal
+result/guard/callorder/exceptioncause. NotNativeidentity or inputauthority.
+Docsclaude-targeted-failure-implementation.md+verification/source-controls.
+Needscopedcoherentcommit->ORIGINALreview beforemanagerONEactual; currentjob
+stillClaude3/1375/job30/Linux110 exacte4, no selectorchange. AllactualO_EXCL
+collectors finalizedDO NOTrerun. Last45dd/aa357e4actual47120262697 stays3FAIL
+261.42/artifact+stdoutmatch/actualcauseunknown. Codexc085+Agy902OC11878Pi2567
+acceptedNOreplay; cycleea273 sourceacceptedb6 actualBLOCKEDClaude. TASK028WORK/
+016held/rootLICENSEfac6/ownerAGENTS-managerHANDOFFexcluded/peerappends preserved.
+
+# CURRENT Targeted Claude projection SOURCE READY original review
+
+Managerselected1fa18 implementedtest-only optionalDarwinfailedcaseprojection:
+ZEROownedprepubreads/unknownNativePID; samephasecacheONLYafterexistingpositive
+publicview/resetlaunch; ChannelsdirectPID/SIDoneboundedknownmetadatafile before
+existingcleanup. Existingpending/proof/ownerflags+fixedcapturedframeclasses/
+helperwarningflags, closedmetadatashape/matches only. No guessedPID/rawvalues/
+newprocess/hash/scan/clock/Nativequery/input/budget/artifactfamily/productchange.
+Sourcehelpertests/native/claude/failure_projection.py plusordinary/channel
+controllers/stdoutfixedallowlist. SAMEguards/calls/shortcircuit/erroridentity.
+4306fullPASS128.96/273focus8.39/90.67/44newcases/Ruffformat7/workflowmapPASS;
+whole3ASTreversalse4/IOsitecounts1/open-fstat-read-close/noNativequeries PASS.
+Ordinarybeforeafter samecalls/result, oldlosesnewpreserves/privatefilter/repeatPASS.
+Docsclaude-targeted-failure-implementation.md/verification/controls.
+Needscopedcoherentcommit->ORIGINALreview->managerONEexactscope beforeactual;
+currentMacjobstillClaude3/1375/job30/Linux110 exactlye4/no selectorchange.
+AllpriorO_EXCLcollectorsFINALIZED doNOTrerun. Lastactual45dd/aa357 exacte4
+47120262697 remains3FAIL261.42/artifact+stdoutmatch/actualcauseunknown.
+No productfix/UIpattern/originalownerregistrationguardrelaxation inferred.
+Codexc085+Agy902OC11878Pi2567acceptedNOreplay; cycleea273 sourceacceptedb6,
+actualBLOCKEDClaude. TASK028WORK/016held/rootLICENSEfac6/owner+peerpreserved.
+
+# CURRENT Targeted projection selected and implementation WIP
+
+ManagerSELECTED1fa18 ZEROownedprepubreads, ChannelsknownPID/SIDatmost1file,
+optionalsamephasepublicsuccesscache; no extraidentity/process/hash/census.
+UNCOMMITTED WIP tests/native/claude/failure_projection.py, controller.py,
+channel_controller.py,scripts/run_native.py: boundedknownmetadata+framefacts,
+existingpending/proof/ownerflags/cache/failurepoint/stdoutfixedallowlist.
+NOproductsource/Nativequery/input/budget/workflow change. Needformat/lint,
+meaningfulzero/one read/phasecache/privacy/exception/oldlosesnewpreserves and
+WHOLEexecutionASTcontrols/fullportablechecks/docs/scopedcommit/originalreview
+BEFOREanymanageractual. No furtherNative authorized; actual45dd/aa357 remains3FAIL.
+Lastpassedpreprojection sourcef28/e4 had4262full/161focused/90.67; doNOTclaim
+newWIP verified. RootLICENSEfac6/peer/task history preserved/TASK028WORK/016held.
+
 # CURRENT Targeted failure projection plan pending known-PID disposition
 
 ManagerAUTHORIZEDtargetedfailureprojection but requiresconcretefields/readcounts/

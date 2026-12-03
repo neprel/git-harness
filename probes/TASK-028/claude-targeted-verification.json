@@ -1,0 +1,73 @@
+{
+  "baseline": "e4e1a673f231d657b592ca58fd3a1724266f727d",
+  "manager_selected_plan": "1fa18bad",
+  "scope": "targeted optional failed Darwin Claude pending/frame/known metadata projection",
+  "full": {
+    "passed": 4307,
+    "Native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.67,
+    "branch_measurement": true,
+    "seconds": 126.68
+  },
+  "focused": {
+    "passed": 274,
+    "seconds": 1.31
+  },
+  "new_unit_cases": 45,
+  "existing_known_metadata_file_IO": {
+    "open": 1,
+    "fstat": 1,
+    "bounded_read_max": 65537,
+    "close": 1
+  },
+  "owned_prepublication_file_or_process_queries": 0,
+  "source_AST_module_reversals": 3,
+  "new_process_hash_scan_clock_Native_input_calls": 0,
+  "ordinary_control_repeat_identical": true,
+  "original_call_counts_exception_identity_cause": "preserved",
+  "stale_phase_cache": "refused",
+  "raw_PID_path_token_frame_content_export": "none",
+  "ruff_format_files": 7,
+  "workflow_lint": "passed",
+  "Native_requirement_map": "complete",
+  "runtime_workflow_capsules_support_pins_oracles_budgets": "unchanged",
+  "Native_client_invocations": 0,
+  "owner_host_or_config_changes": 0,
+  "existing_Claude_actual_cause": "unknown; e4 remains3FAIL",
+  "private_logs": {
+    "task028-claude-targeted-initial-focus.log": {
+      "bytes": 180,
+      "sha256": "de851493f85328160c0a1970cbf7202eea1dfadd4f6200b9e10cc9b81012620d"
+    },
+    "task028-claude-targeted-focus-final.log": {
+      "bytes": 340,
+      "sha256": "487561d23ee4f162136db0743875e72c95d56d5a3fbf53b2263e4d076508f9f3"
+    },
+    "task028-claude-targeted-full.log": {
+      "bytes": 56458,
+      "sha256": "1e04ffa7607a5bbc5e7ace90825a95792898077479e39fa70b0fb678ed2cfd10"
+    },
+    "task028-claude-targeted-focus-last.log": {
+      "bytes": 340,
+      "sha256": "8d9a44893a865071ec857a0895618f2ac89228995a79471192bdef574f4c7974"
+    },
+    "task028-claude-targeted-full-final.log": {
+      "bytes": 56458,
+      "sha256": "2644e6570a3ed49af89230485b1faed63f86e0b6b71da56bf3416e39dc50dfb2"
+    }
+  },
+  "prior_full": {
+    "passed": 4306,
+    "Native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.67,
+    "branch_measurement": true,
+    "seconds": 128.96
+  },
+  "prior_focused": {
+    "passed": 273,
+    "seconds": 8.39
+  },
+  "ordinary_last_captured_frame_cache": "Darwin only, reset on launch, transferred only on failure; no extra frame query"
+}
