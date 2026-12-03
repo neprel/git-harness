@@ -1,3 +1,26 @@
+# CURRENT Claude coherent source ACCEPTED e4e1a673; manager exact ONE scope pending
+
+Originalreviewer SOURCEACCEPT/READYf28bfe378aff25bd80688c51330216eedb75f5e9
+reviewe4e1a673: independent4262PASS127.03/161focus0.88/90.67/Ruffformat5/
+workflowmap/wholeAST+jobcontrols/ordinarybeforeafter+brokenpipePASS.
+Works8758c7c1878550f773c90ed9bce5d9565eef6bc2,
+.github2d5ddf312cfed9d72c2e2fde7cdb0519c62a9f1c; SAMEClaude3/1375/job30.
+No sourceimplementation remains before managerconcreteONEactual scope.
+Do not dispatch/push/localNative/replay on own. OncemanagergivesrunID/exactHEAD,
+prepareNEWunique collector/evidencefolder/private0600rawO_EXCL; collectonce
+oncompletion, verifyrun/head/artifactdigest/member/report+boundedstdoutfacts.
+All olderO_EXCLcollectors finalized, DO NOTrerun. Newstdoutclosedselectionfacts
+are source-only until actual; not a cause/compatibility/receipt/PASS claim.
+Codexactual3ff acceptedc085/Agy902OC11878Pi2567 preserved/NOreplay.
+Sharedcycleea273 SOURCEacceptedb6, NOcycleactualuntilClaudeactualaccepted and
+managercoherentcycle selection/scope. Linux110/currentMacClaude30 unchanged.
+LastClaude2ee3FAIL/uploadfoundONEthenCreateArtifactENOTFOUND/API0; innerunknown
+retained5cb/0b90/bb7. Otherhistoricalfailures unchanged/TASK028WORK/016held.
+Nativecoordination only developer/1 thread01a21d03-3f19-7911-80e5-44e8b2cc77cd,
+manager01a21d03-2e07-7d80-91ac-a4ee0cfc3481/reviewer01a220e2-cf30-7a21-bd3d-cc2b16bdf087.
+PeerTASK028reviewappend preserved nextmetadata commit; ownerAGENTS/LICENSEfac6/
+managerHANDOFF excluded. No new agent/thread/tmuxinjection/paidresource.
+
 # CURRENT Claude closed stdout+wholejob coherent READY original review
 
 New coherent source:ONLYDarwinClaude failedadapter/acceptance existingreport

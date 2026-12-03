@@ -4451,3 +4451,21 @@ EXCLUDED. TaskappendUNSTAGED preserve nextownedcommit/owner+peerchanges intact.
 ### Coherent Claude closed-fact stdout and existing selector ready — developer/1
 
 [Implementation/qualification/repro](../../../../probes/TASK-028/claude-failure-stdout-implementation.md), [controls](../../../../probes/TASK-028/claude-failure-stdout-source-controls.json), [ordinary before-after](../../../../probes/TASK-028/claude-failure-stdout-observation.json), [verification](../../../../probes/TASK-028/claude-failure-stdout-verification.json). Implementsmanagerdaf634 scope ONLYDarwinClaudeadapter-acceptance/nonzeroresult/existingreport AFTERsaveBEFOREcleanup: ONEoptionalwhole16KiBJSONline fromALREADYparsedfailurefacts/11casebound/3knowncaseIDs/closedkind+fixturebasename+line/exits/max4frames/5closedselectionkeys+waitline. Identicalprojectionduplicatescollapse/conflictsunknown; no rawPID/path/value/worker/function/arbitrarykeys/reportdump/query/read/clock/process/Nativeinput/budget/artifactfamily. OnlyIOsingleos.write existingstdoutFD; projection/encode/fileno/write/shortwriteerrors suppressed/no newPythonbufferpendingflush. Report/exit/exception/cleanup/oracles unchanged. Ordinaryactual--insidefakepytest3failedcounter BEFOREnodiagnostic/AFTERoneclosedJSON survivesreporttransportloss/reportbytesIDENTICAL/privatevaluesabsent/casedirscleaned/repeatJSONsame; no Native/childstartduringfakepytest. RealordinaryPythonbrokenpipe keepsoriginalexit1/stderrEMPTY; primarypytestRuntimeErroridentity/cause/cleanup preserved. WholeRUNNERASTreversalPASS/IOcallinventoryclosed/runtimeNativecasessupportprovisioningbudgetspinsunchanged. WHOLEMacClaudejob EXACTe1d8e444003dad9e889afee82cdf2c03d17b196e(hosts/TLS/client/actions/report/job30); RESTENTIREworkflowEXACTb6/Linux110/schema; candidateCIfunctionexactoldClaudeexceptselected110/resttestASTsame. SAME3nodes/outer1375/alloracles, reviewedcyclecodecoexistsNOTselected.4262PythonPASS18NativeDeselected61warnings90.67%125.79s;161focusedPASS0.79/Ruffformat5/workflowlint/mapPASS. Initialfocusedfakecyclemanifestsha256 omission+ordinarycounter import-timefile-probe guard/lint construction failures retained/corrected, notNative. ONEcoherentoriginalreview/finalreadySHA thenmanagerONEactualClaude; no intermediategate/developerNative/pushdispatch/retry. Last2ee3FAIL/uploadENOTFOUND/API0/innerunknown andallolderfailures unchanged; Codexc085+Agy902OC11878Pi2567 accepted/no replay; cycleea273SOURCEacceptedb6/no cycleactualuntilClaudeaccepted. TASK028WORK/016held/LICENSEfac6/peerappends preserved.
+
+
+### Coherent Claude closed stdout independent source review — reviewer/1
+
+SOURCE-ONLY ACCEPT/READY exactf28bfe37. [Review](../../../../probes/TASK-028/claude-failure-stdout-review.md)
++JSON/logs/treeIDs. Immutable4262PASS18NativeDeselected90.67%127.03s/161focus
+0.88s/Ruffformat5/workflow/mapPASS. Ordinaryactualinside fakepytest BEFOREold
+report-only/AFTER1closedstdout; reportbytesidentical/exit1/cleanup same/deliberate
+reportloss/privacy PASS; actualordinarybrokenpipe exits1/empty stderr/original
+exceptioncause preserved. OnlyDarwinClaude nonzero adapter-acceptance AFTERsave
+BEFOREcleanup ALREADYparsedfacts; max11input/3knowncases/4frames/16KiB/closed
+case-kind-source-line-exits-5selection+wait fields; no newIOexcept1stdoutwrite/
+Nativequery/input/budget/raw/artifactfamily. Optionalerrors unavailable/noPASS.
+Whole runnerAST reversesb6; completeMacjob exacte1/Claude3/1375/job30/hostsTLS;
+restwholeworkflowb6/Linux110/schema same/runtime-cases-support-oracles same.
+Cycleacceptedsourcecoexists NOTselected/NOcycle untilClaudeaccepted. Codexc085
++otherpartialactuals retained/oldClaudeFAILs unaccepted/no causeclaim/028WORK/
+016held. ManagerONEconcrete nextscope; appendUNSTAGED preserve nextownedcommit.
