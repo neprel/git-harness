@@ -1,4 +1,4 @@
-# CURRENT existing failure DETAIL source SUBMITTEDe3437738 original coherent review
+# CURRENT existing failure DETAIL source ACCEPTED5776f5f2; managerONEactualnext
 
 Managerauthorizeddirectdiagnostics after130abd actualNOTACCEPTED/no proposalcycle.
 See probes/TASK-028/claude-failure-details-implementation.md/source.json/
@@ -14,8 +14,11 @@ alloldcollectorsFINALNEVERrerun.45newcases/223focusPASS1.37s/4546fullPASS121.82s
 90.96%18NativeDeselected61warnings; Ruffformat7/map/workflow/whole4AST5controls
 PASS. PureparenRufffix fulltestedASTidentical/focuspassed. Freshwheel d7a53e16/
 sdist864ae9bc ALL111exactBOTH29distPASS. Exacte3437738 deliveredverifiednative
-ORIGINALreviewer+manager forsource review BEFOREmanagerONEactual. Awaitverdict;
-no further tests needed while unchanged. No Native/
+ORIGINALreviewer+manager. IndependentSOURCEACCEPTED5776f5f2:4546PASS125.47s/
+90.96%,223focus9.30s/Ruffformat7/mapworkflow5controls4AST/samerebuiltd7a53e16-
+864ae9bc/ALL111exactBOTH29distPASS. Awaitmanager exactONEClaude3 runID/head before
+fresh33numeric34bool collector withsignedexitlow-255/countslow0. No tests/source
+changes needed; NOactual/task acceptance. No Native/
 newrun/guessedbudget-envfix. Last4718533FAIL130abd/e2ee979e evidence retained/
 source527935098e61eb/fourcomponents/028WORK016held/cycleGATED/LICENSEfac6/peers.
 
