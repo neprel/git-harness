@@ -5495,3 +5495,33 @@ Channels test_channels_existing_tui PASSED: identified from exact manifest-selec
 OrdinaryRuntimeError565 MESSAGE0->5 persists uncertain/tmux/text pasted; submission unverified: afterpaste safe(message) refused before this invocation Enter; specific predicate/postpasteframe/physical cause unknown, no retry. ImportedRuntimeError179 original option predicate persists/header passed/cachedcounts1/1/0/same filtered header+2labels+footer; narrow incomplete-wait did NOT admit failing frame, not startup timeout. Specific unsupported context/selection/option raw text unretained. Accepted partial-render/pump counters do not establish actual causes/fixes. No matcher/selection relaxation.
 
 Original reviewer independent actual assessment requested next; manager exact result notification AFTERtaskupdate. No new source/Native/retry/task close/actual acceptance. All older failures/source acceptances/four components retained/028WORK016held/cycle gated on FULLClaude/LICENSEfac6/ownerpeer intact.
+
+
+### Independent Channels subcase acceptance; full actual still failed — reviewer/1
+
+Actual47212874287 exact22889b18/attempt1: qualified Channels ACCEPTED, fullClaude
+NOT ACCEPTED; [review](../../../../probes/TASK-028/claude-ingress-menu-actual-review.md).
+API/jobs/art15777716921ZIP1615SHA9590eea6/peerbyteequal/raw42305B0600SHA12abebfe/
+ONEexactpurevalidator+emitter bothboundaries. Exactexecutedselector+manifest/F.F/
+failedIDs/counts3tests2fail1pass0error0skip227.00 identifyChannelsPASS. Original
+controller/currentruntime/UNCERTAIN5,busyDEFERRED3/oneMAIN/automaticEnd-history/
+normalNativeexit/originaltimerexit0/no forcedcleanup assertions source-enforced;
+not standalonefullreceiptartifact/signal/kernelordering/allmodeproof. Ordinary
+stillpostpaste safe(message) refusal/MESSAGE0to5/noEnter/no retry; imported179
+same1/1/0/filteredcontextNOTeligibleincompletewait/rawcauseunknown. No DNSpastcause
+inference. FullClaude/cycle/TASK028completion NOTaccepted/TASK016held; fourother
+components/priorFAIL retained. AvoidChannelsreplay withoutrelevantchange. Append
+UNSTAGED preservepeer metadata; no reviewerproductedit/Native/run.
+
+
+### Developer/1: entire dialog/later comparison and remaining-only source submission
+
+Manager authorized retaining ENTIRE bounded generated menu including unknown labels/selectors/spacing, existing cleanup snapshot comparison, and exact existing pytest selector through directMac boundary. Channels qualified subcase ACCEPTEDc8493ec7 preserved; avoid replay absent relevant change. FullClaude/task/cycle still incomplete. See [implementation/collector contract](../../../../probes/TASK-028/claude-complete-content-implementation.md), [old-filter vs entire-region/late comparison counter](../../../../probes/TASK-028/claude-complete-content.json), [actual Workspace/Processes/confinement pytest selection](../../../../probes/TASK-028/claude-remaining-selection.json), [six whole source controls](../../../../probes/TASK-028/claude-complete-content-source.json).
+
+Retained-first current artifact/private raw has no rawscreen/payload/thirdlabel; no historical recovery. New mcp region includes ALL rows between exact unique synthetic header/footer,2..16lines/2048UTF8bytes/120chars512bytes perline; unknown rows/blanks/spacing kept, no label allowlist, outside chat/config excluded. Invalid/missing/duplicate/reversed/oversize regions unavailable, never truncated. Both artifact/stdout exact same validation. Existing cleanup text+fields now project cli_later_snapshot against known last MESSAGE payload; SAME existing fields call adds4geometry fields/no new query/time. ExplicitLATER flag, separate fields/text reads/nonstable/notrejection/neverinputauthority. No rawpayload/chat/config/IDs/path; only dimensions/row/cursor/payload/border/footer/matcher comparisons plus bounded generated footer under known lowerborder. Optional comparison fault preserves oldfacts.
+
+Managerverified PYTEST_ADDOPTS otherwise stripped by clean Workspace. ONLY exact quoted -k "not test_channels_existing_tui" forwarded at Darwin Claude acceptance/non-isolation boundary, directMac step env only. No new suite/input/flag/matrix; default3nodes/alloracles/Linuxreusable allfive+cycle unchanged. Ordinary actual sandboxed pytest counter proves remaining2PASS1deselected vsdefault/Linux/cycle/otherclient/unreviewedvalue3PASS. No Nativeclient. Runtime/Channels source byte-identical228; matcher/guards/input/budgets/holds unchanged.
+
+4645PASS119.92s90.95%/18NativeDeselected61warnings;139focusedPASS0.46s/23new;Ruffformat6/mapworkflow/6wholeASTsourcecontrols PASS. Initial2FAIL114PASS oldallowlist expectations corrected for owner's entire-region scope; unusedre import removed; first selector counter duplicatedcwd exited beforechild, corrected. Runtimeunchanged/no rebuild or repeated29dist needed; prior accepted a7108e0c/698b42e4/111runtimeexactBOTH29dist remainqualified. No paidinference/newdependency/ownerconfig.
+
+Future freshcollector TENpureconstants including_MCP_FOOTER +same3helpers+emitter; eighttext/structuredfields inclcli_later_snapshot +33numeric34bool/minmax/3cases4frames16KiB. Deriveexactsource/validatebothboundaries; next actual mustidentify2selected1deselected/ordinary+imported only. AlloldcollectorsFINALIZED. Original reviewer coherentSOURCE/counter assessment requested BEFOREmanageractual. No acceptance/Native/retry/guessedpastcause. Prior failures/fourcomponents/Channelsqualifiedpass preserved/028WORK016held/fullClaude cycle gate/LICENSEfac6/ownerpeer intact.

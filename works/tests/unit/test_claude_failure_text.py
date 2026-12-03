@@ -120,8 +120,8 @@ def test_same_failing_consent_region_keeps_actual_nbsp_prefix_without_accepting_
     monkeypatch.setattr(projection.sys, "platform", "darwin")
     frame = "PRIVATE chat\n" + managed_dialog().replace("❯ ", "❯\u00a0")
     frame += (
-        "\nPRIVATE /config/command --token PRIVATE\nEnter to confirm · Esc to cancel"
-        "\nPRIVATE chat\nserver"
+        "\nEnter to confirm · Esc to cancel"
+        "\nPRIVATE /config/command --token PRIVATE\nPRIVATE chat\nserver"
     )
     state, actions = {}, []
     with pytest.raises(RuntimeError, match="unexpected MCP consent options"):
@@ -143,9 +143,9 @@ def test_region_is_bounded_and_foreign_or_unsafe_lines_are_not_copied():
     assert projection._consent_region(["New MCP server found in this project: PRIVATE"]) == []
     lines = [projection._MCP_HEADER, *(["Continue without using this MCP server"] * 40)]
     region = projection._consent_region(lines)
-    assert len(region) <= 8 and sum(len(line.encode()) for line in region) <= 1024
-    assert not projection._consent_line("Use this MCP server PRIVATE")
-    assert not projection._consent_line("123456: Use this MCP server")
+    assert region == []  # No footer: never retain a truncated region.
+    assert projection._consent_line("Unrecognized generated option")
+    assert projection._consent_line("123456: Use this MCP server")
     assert not projection._consent_line("\ud800")
 
 

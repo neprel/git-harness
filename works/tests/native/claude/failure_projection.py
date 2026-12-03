@@ -3,7 +3,6 @@
 import json
 import math
 import os
-import re
 import stat
 import subprocess
 import sys
@@ -53,6 +52,7 @@ _CLI_ERROR_CODES = {
     "lock_timeout",
 }
 _MCP_HEADER = "New MCP server found in this project: git-harness"
+_MCP_FOOTER = "Enter to confirm · Esc to cancel"
 _MCP_OPTIONS = (
     "Use this MCP server",
     "Use this and all future MCP servers in this project",
@@ -132,69 +132,82 @@ def _consent_line(line):
     if type(line) is not str or len(line) > 120 or any(character in line for character in "\r\n\0"):
         return False
     try:
-        if len(line.encode()) > 256:
-            return False
+        return len(line.encode()) <= 512
     except UnicodeError:
         return False
-    stripped = line.strip()
-    if stripped == _MCP_HEADER:
-        return True
-    fragments = set()
-    for option in _MCP_OPTIONS:
-        words = option.split()
-        fragments.update(
-            " ".join(words[start:end])
-            for start in range(len(words))
-            for end in range(start + 1, len(words) + 1)
-        )
-    for index in range(min(8, len(stripped)) + 1):
-        if (
-            re.fullmatch(r"[ \t\u00a0❯›>]*(?:[123][.)]?)?[ \t\u00a0❯›>]*", stripped[:index])
-            and " ".join(stripped[index:].split()) in fragments
-        ):
-            return True
-    tokens = re.findall(r"\w+|[^\w\s]", stripped)
-    return (
-        bool(set(tokens) & {"Enter", "Esc", "Escape"})
-        and len(tokens) <= 18
-        and set(tokens)
-        <= {
-            "Press",
-            "Enter",
-            "Esc",
-            "Escape",
-            "to",
-            "select",
-            "confirm",
-            "cancel",
-            "↑",
-            "↓",
-            "←",
-            "→",
-            "/",
-            "·",
-            ",",
-            ".",
-        }
-    )
 
 
 def _consent_region(lines):
     headers = [index for index, line in enumerate(lines) if line.strip() == _MCP_HEADER]
-    if len(headers) != 1:
+    footers = [index for index, line in enumerate(lines) if line.strip() == _MCP_FOOTER]
+    if len(headers) != 1 or len(footers) != 1 or headers[0] >= footers[0]:
         return []
-    region = []
-    for line in lines[headers[0] :]:
-        if _consent_line(line):
-            if (
-                len(region) == 8
-                or sum(len(row.encode()) for row in region) + len(line.encode()) > 1024
-            ):
-                break
-            region.append(line)
-            if re.search(r"\b(?:Enter|Esc|Escape)\b", line):
-                break
-    return region
+    region = lines[headers[0] : footers[0] + 1]
+    return closed_text_facts({"mcp_consent_region": region}).get("mcp_consent_region", [])
+
+
+def later_message_snapshot(state):
+    """Compare the existing pre-kill cleanup capture; never rejection/input authority."""
+    from git_harness.harnesses.claude.composer import _FOOTERS, match_visible
+
+    commands = state.get("cli", [])
+    if not commands:
+        return None
+    command = commands[-1]
+    args = command.get("argv", [])
+    if (
+        len(args) != 2
+        or args[0] != "message"
+        or type(args[1]) is not str
+        or len(args[1]) > 4096
+        or command.get("exit") != 5
+    ):
+        return None
+    captured = state.get("cleanup_observation", {})
+    text = captured.get("text", {})
+    fields = captured.get("fields", {})
+    if text.get("exit") != 0 or type(text.get("stdout")) is not str or len(text["stdout"]) > 20000:
+        return None
+    lines = text["stdout"].splitlines()
+    values = dict.fromkeys(("width", "height", "cursor_x", "cursor_y"))
+    raw = fields.get("stdout")
+    if fields.get("exit") == 0 and type(raw) is str and len(raw) <= 128:
+        pieces = raw.rstrip("\n").split("\t")
+        if len(pieces) == 7 and all(value.isascii() and value.isdecimal() for value in pieces[3:]):
+            width, height, x, y = map(int, pieces[3:])
+            if 0 < width <= 10000 and 0 < height <= 10000 and 0 <= x < width and 0 <= y < height:
+                values.update(width=width, height=height, cursor_x=x, cursor_y=y)
+    values.update(later_than_cli=True, row_count=len(lines))
+    for key in (
+        "payload_rows_match",
+        "cursor_at_payload_end",
+        "upper_border_match",
+        "lower_border_match",
+        "footer_known",
+        "exact_match",
+        "footer",
+    ):
+        values[key] = None
+    if len(lines) == 40 and (values["width"], values["height"]) == (120, 40):
+        parts = args[1].split("\n")
+        upper = 38 - len(parts) - 1
+        if upper >= 0:
+            values.update(
+                payload_rows_match=lines[upper + 1 : 38]
+                == ["❯\u00a0" + parts[0], *["  " + part for part in parts[1:]]],
+                cursor_at_payload_end=(values["cursor_x"], values["cursor_y"])
+                == (2 + len(parts[-1]), 37),
+                upper_border_match=lines[upper] == "─" * 120,
+                lower_border_match=lines[38] == "─" * 120,
+                footer_known=lines[39] in _FOOTERS,
+                exact_match=match_visible(
+                    text["stdout"], 120, 40, values["cursor_x"], values["cursor_y"], args[1]
+                )
+                is not None,
+            )
+            if values["lower_border_match"] and _consent_line(lines[39]):
+                values["footer"] = lines[39]
+    return values
 
 
 def closed_text_facts(observation):
@@ -216,13 +229,60 @@ def closed_text_facts(observation):
     region = observation.get("mcp_consent_region")
     if (
         type(region) is list
-        and 1 <= len(region) <= 8
+        and 2 <= len(region) <= 16
         and type(region[0]) is str
         and region[0].strip() == _MCP_HEADER
+        and type(region[-1]) is str
+        and region[-1].strip() == _MCP_FOOTER
         and all(_consent_line(line) for line in region)
-        and sum(len(line.encode()) for line in region) <= 1024
+        and sum(line.strip() == _MCP_HEADER for line in region) == 1
+        and sum(line.strip() == _MCP_FOOTER for line in region) == 1
+        and sum(len(line.encode()) for line in region) <= 2048
     ):
         values["mcp_consent_region"] = region
+    snapshot = observation.get("cli_later_snapshot")
+    numbers = {
+        "width": (1, 10000),
+        "height": (1, 10000),
+        "cursor_x": (0, 9999),
+        "cursor_y": (0, 9999),
+        "row_count": (0, 20000),
+    }
+    flags = {
+        "payload_rows_match",
+        "cursor_at_payload_end",
+        "upper_border_match",
+        "lower_border_match",
+        "footer_known",
+        "exact_match",
+    }
+    if (
+        type(snapshot) is dict
+        and set(snapshot) == set(numbers) | flags | {"later_than_cli", "footer"}
+        and snapshot["later_than_cli"] is True
+        and all(
+            snapshot[key] is None or type(snapshot[key]) is int and low <= snapshot[key] <= high
+            for key, (low, high) in numbers.items()
+        )
+        and all(snapshot[key] is None or type(snapshot[key]) is bool for key in flags)
+        and (
+            all(snapshot[key] is None for key in ("width", "height", "cursor_x", "cursor_y"))
+            or all(
+                type(snapshot[key]) is int for key in ("width", "height", "cursor_x", "cursor_y")
+            )
+            and snapshot["cursor_x"] < snapshot["width"]
+            and snapshot["cursor_y"] < snapshot["height"]
+        )
+        and (
+            snapshot["footer"] is None
+            or snapshot["lower_border_match"] is True
+            and snapshot["width"] == 120
+            and snapshot["height"] == 40
+            and snapshot["row_count"] == 40
+            and _consent_line(snapshot["footer"])
+        )
+    ):
+        values["cli_later_snapshot"] = snapshot
     lines = observation.get("channel_helper_lines")
     if (
         type(lines) is list

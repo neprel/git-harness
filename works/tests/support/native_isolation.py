@@ -104,9 +104,16 @@ def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -
         facts["observation"]["failed_command"] = observation["failed_command"]
     if case in {"claude-ordinary", "claude-imported", "claude-channels"}:
         with suppress(Exception):
-            from tests.native.claude.failure_projection import closed_text_facts
+            from tests.native.claude.failure_projection import (
+                closed_text_facts,
+                later_message_snapshot,
+            )
 
-            facts["observation"].update(closed_text_facts(observation))
+            projected = dict(observation)
+            if case in {"claude-ordinary", "claude-imported"}:
+                with suppress(Exception):
+                    projected["cli_later_snapshot"] = later_message_snapshot(state)
+            facts["observation"].update(closed_text_facts(projected))
     provider = state.get("provider", {})
     for key in ("main", "aux"):
         if isinstance(provider.get(key), int):

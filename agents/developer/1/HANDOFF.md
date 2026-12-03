@@ -1,3 +1,29 @@
+# CURRENT complete dialog/late comparison +remaining selector source ready review
+
+Managerdirectauthorized fullboundedmenu unknownrows +existinglatercomparison +
+remaining-only directMac selection. ChannelsPASS ACCEPTEDc8493ec7 preserved/no
+replay; fullClaude/task/cycle stillincomplete. See probes/TASK-028/
+claude-complete-content-implementation.md/source.json/content.json +
+claude-remaining-selection.json andcheckscripts. Currentrawscreen unrecoverable.
+MenuENTIREuniqueheader-footer 2..16lines2048B/120chars512B perline, unknown/blanks/
+spacing preserved/no allowlist; outside chat/config excluded; no truncation.
+Existingcleanupcapture comparison cli_later_snapshot; samefieldsquery+4geometry,
+NOnewquery/budget. ExplicitLATER/nonstable/notrejection/inputauthority. Only
+closedcomparisons/generatedfooter belowknownborder; body/IDs/argv notexported.
+Runtime/Channels/matcher/guards/input/budgets/holds unchanged. Exactquoted
+PYTEST_ADDOPTS -k "not test_channels_existing_tui" ONLYDarwinClaudeacceptance
+nonisolation forwarded; directMac env only/default3/Linuxallfivecycle unchanged.
+ActualWorkspaceProcessesconfinement ordinarypytest proves2selected1deselected,
+default/Linux/cycle/other/unreviewed3. NoNative.4645PASS119.92s90.95%/139focus0.46/
+23new/Ruffformat6/mapworkflow/6ASTcontrolsPASS. No rebuild(testonlyruntimeexact
+228; accepteda7108e0c/698b42e4/111exactBOTH29dist preserved).
+Taskupdated; commit scopedsource/evidence then native ORIGINALreviewer+manager.
+AwaitcoherentSOURCEreview BEFOREmanagerremaining2actual. FreshcollectorMUST
+TENconstants(_MCP_FOOTER),3purehelpers+emitter/eighttextstructuredfields new
+cli_later_snapshot/33numeric34bool/minmax/3case4frame16KiB. AlloldcollectorsFINAL.
+No Native/retry/taskacceptance/pastcauseclaim. OldFAIL/fourcomponents/Channels
+qualifiedpass/028WORK016held/cycleGATEDfullClaude/LICENSEfac6/ownerpeer intact.
+
 # CURRENT actual47212874287 FINAL1PASS2FAIL227.00s evidence8c3ee5b9 SUBMITTED review
 
 Exact22889b185db8ed238ccac40cd9e1281dfac5ec72 attempt1/

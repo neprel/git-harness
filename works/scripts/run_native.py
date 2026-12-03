@@ -367,6 +367,14 @@ def main(argv=None):
             # Test dependencies are already installed by locked uv sync. Disable
             # user plugin auto-discovery and all inherited provider variables.
             workspace.environment["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
+            if (
+                sys.platform == "darwin"
+                and not args.isolation_only
+                and args.client == "claude"
+                and args.suite == "acceptance"
+                and os.environ.get("PYTEST_ADDOPTS") == '-k "not test_channels_existing_tui"'
+            ):
+                workspace.environment["PYTEST_ADDOPTS"] = '-k "not test_channels_existing_tui"'
             workspace.work = ROOT
             owned = Processes(workspace)
             timeout = 120

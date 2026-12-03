@@ -1,0 +1,20 @@
+{
+  "baseline": "22889b18",
+  "numeric_schema": 33,
+  "boolean_schema": 34,
+  "text_or_structured_fields": 8,
+  "future_pure_constants": 10,
+  "future_pure_helpers": [
+    "_channel_tag",
+    "_consent_line",
+    "closed_text_facts"
+  ],
+  "checks": {
+    "whole_controller_only_four_fields_on_same_existing_cleanup_query_no_new_call_or_deadline": true,
+    "whole_publisher_only_optional_existing_state_comparison_not_Channels_original_facts_preserved": true,
+    "whole_projection_only_bounded_entire_region_and_pure_later_comparison_validation": true,
+    "whole_runner_only_exact_reviewed_env_forwarding_at_Darwin_Claude_acceptance_emitter_schema_unchanged": true,
+    "entire_workflow_only_direct_Mac_step_env_Linux_reusable_allfive_cycle_and_nodes_unchanged": true,
+    "entire_runtime_specs_other_capsules_guards_input_and_accepted_Channels_byte_identical": true
+  }
+}

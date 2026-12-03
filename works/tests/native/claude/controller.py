@@ -1117,7 +1117,7 @@ class Scenario:
                                 "-p",
                                 "-t",
                                 "%0",
-                                "#{pane_pid}\t#{pane_dead}\t#{pane_dead_status}",
+                                "#{pane_pid}\t#{pane_dead}\t#{pane_dead_status}\t#{pane_width}\t#{pane_height}\t#{cursor_x}\t#{cursor_y}",
                             ],
                         ),
                         ("text", ["capture-pane", "-p", "-t", "%0"]),
