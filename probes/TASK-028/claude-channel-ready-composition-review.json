@@ -1,0 +1,15 @@
+{
+  "counter": "initialize14, existing response output8, initialized32, EOF33",
+  "response_within_existing_15s_limit": true,
+  "ready_after_proposed30s_wait": true,
+  "actual_consume_result": {
+    "initialized_at": 32,
+    "ended_at": 33.0,
+    "status": "EOF",
+    "negotiated": true,
+    "ready": true,
+    "responses": 1
+  },
+  "Native_process_socket_realclock_IO": 0,
+  "scope": "composition limit only; not hosted cause or mandatory larger startup cap"
+}
