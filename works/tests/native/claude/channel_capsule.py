@@ -8,6 +8,7 @@ import socket
 import sys
 import threading
 import traceback
+from contextlib import suppress
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -17,6 +18,24 @@ from tests.native.claude.channel_trace import lifecycle_ordering
 from tests.support.acceptance import claude_timing
 
 PIN = "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
+
+
+def _redirect_mcp(request, output):
+    """Test-only exec redirection AFTER exact installed config verification."""
+    from git_harness.harnesses.claude.configuration import channel_edit
+
+    edit = channel_edit(request)
+    edit.validate()
+    assert edit.action == "unchanged", "verify installed MCP configuration before test redirection"
+    data = json.loads(edit.before)
+    entry = data["mcpServers"]["git-harness"]
+    original = [entry["command"], *entry["args"]]
+    capture = output / "mcp-helper.stderr"
+    capture.touch(mode=0o600, exist_ok=False)
+    entry["command"] = "/bin/sh"
+    entry["args"] = ["-c", 'exec "$@" 2>"$0"', str(capture), *original]
+    # Intentionally transient/unmanaged; no configure call after this edit.
+    edit.path.write_text(json.dumps(data, indent=2) + "\n")
 
 
 def exercise(request, monkeypatch, output, root):
@@ -151,13 +170,16 @@ def exercise(request, monkeypatch, output, root):
                 }
             )
         )
-        HARNESSES["claude"].configure(
-            ConfigureRequest(workspace.work, workspace.work, environment, installed_invocation())
+        configuration = ConfigureRequest(
+            workspace.work, workspace.work, environment, installed_invocation()
         )
+        HARNESSES["claude"].configure(configuration)
         configured = json.loads(settings.read_text())
         assert configured["env"]["TASK027_USER_SETTING"] == "preserve"
         assert configured["hooks"]["SessionEnd"][0]["hooks"][0]["command"] == "/usr/bin/true"
         report["configuration_preserved"] = True
+        if mac:
+            _redirect_mcp(configuration, output)
 
         class RejectProxy(BaseHTTPRequestHandler):
             def log_message(self, *_):
@@ -264,6 +286,13 @@ def exercise(request, monkeypatch, output, root):
             proxy.server_close()
             proxy_thread.join(timeout=3)
         report["proxy_rejections"] = proxy_rows
+        if mac and report.get("result") == "failed":
+            with suppress(Exception):
+                from tests.native.claude.failure_projection import channel_failure_facts
+
+                report.setdefault("controller", {}).setdefault("failure_observation", {}).update(
+                    channel_failure_facts(output / "mcp-helper.stderr")
+                )
         from tests.support.native_isolation import record_failure
 
         report["failure_facts"] = record_failure(output, "claude-channels", report)

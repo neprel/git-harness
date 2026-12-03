@@ -19,6 +19,38 @@ def observe(state, **values):
         state.setdefault("failure_observation", {}).update(values)
 
 
+def channel_failure_facts(path):
+    """One known private stderr snapshot; unknown/conflicting tags stay unknown."""
+    schema = {"phase": 6, "type": 8, "site": 10, "last_callback": 2, "last_type": 8}
+    facts = {"channel_failure_" + key: None for key in schema}
+    try:
+        descriptor = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+        try:
+            info = os.fstat(descriptor)
+            if not stat.S_ISREG(info.st_mode) or info.st_size > 1024 * 1024:
+                return facts
+            raw = os.pread(descriptor, info.st_size, 0)
+            if len(raw) != info.st_size:
+                return facts
+        finally:
+            os.close(descriptor)
+        prefix = b"git-harness: Claude channel failure "
+        tags = [line for line in raw.splitlines(keepends=True) if line.startswith(prefix)]
+        if len(tags) != 1 or not tags[0].endswith(b"\n") or len(tags[0]) > 256:
+            return facts
+        value = _json(tags[0][len(prefix) :])
+        if type(value) is not dict or set(value) != set(schema):
+            return facts
+        if any(
+            number is not None and (type(number) is not int or not 1 <= number <= schema[key])
+            for key, number in value.items()
+        ):
+            return facts
+        return {"channel_failure_" + key: value[key] for key in schema}
+    except (OSError, ValueError, TypeError):
+        return facts
+
+
 def observe_timeout(state, error):
     """Closed facts from an ALREADY caught timeout; never argv/path/output dumps."""
     if sys.platform != "darwin" or not isinstance(error, subprocess.TimeoutExpired):

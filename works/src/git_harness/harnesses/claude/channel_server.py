@@ -133,45 +133,105 @@ def serve(wire, stopped):
     timeout = duration(DEFAULTS.timeout)
     budget = Budget(2 * timeout)
     startup_deadline = budget.deadline + timeout
+    phase, site = 1, 1
+    last_callback = last_error = None
     try:
-        while not wire.ready.wait(min(0.1, budget.remaining())):
+        while True:
+            site = 1
+            remaining = budget.remaining()
+            site = 2
+            if wire.ready.wait(min(0.1, remaining)):
+                break
             if stopped.is_set():
                 return
         if stopped.is_set():
             return
+        phase, site = 2, 3
         budget.remaining()  # Readiness must still be inside its overall cap.
         budget = Budget(timeout)
         budget.deadline = min(budget.deadline, startup_deadline)
         from .. import HARNESSES
 
+        site = 4
         with Ingress(wire) as server:
             binding = None
+            phase = 3
             while not stopped.is_set() and binding is None:
+                site = 5
                 try:
                     binding = channel_binding.capture(budget.remaining())
-                except channel.metadata.MetadataUnknown:
+                except channel.metadata.MetadataUnknown as error:
+                    last_callback, last_error = 1, error
                     # MCP initialization can precede Native's PID publication.
+                    site = 6
                     stopped.wait(min(0.1, budget.remaining()))
             if binding is None:
                 return
             server.binding = binding
+            phase = 4
             while not stopped.is_set():
+                site = 7
+                callback = False
                 try:
-                    server.native = channel_binding.publish(
-                        binding, server.url, HARNESSES["claude"], HARNESSES, budget.remaining()
-                    )
+                    arguments = (binding, server.url, HARNESSES["claude"], HARNESSES)
+                    remaining = budget.remaining()
+                    callback = True
+                    server.native = channel_binding.publish(*arguments, remaining)
                     break
-                except channel.ERRORS:
+                except channel.ERRORS as error:
+                    if callback:
+                        last_callback, last_error = 2, error
+                    site = 8
                     budget.remaining()
                     stopped.wait(min(0.1, budget.remaining()))
+            phase, site = 5, 9
             while not stopped.is_set():
                 server.handle_request()
-    except channel.ERRORS:
+    except channel.ERRORS as error:
         if not stopped.is_set():
             wire.failed = True
             print("git-harness: Claude channel parent/publication is unverified", file=sys.stderr)
+            with suppress(Exception):
+                _failure(error, phase, site, last_callback, last_error)
     finally:
         stopped.set()
+
+
+def _failure_type(error):
+    if error is None:
+        return None
+    for code, kinds in enumerate(
+        (
+            channel.metadata.MetadataUnknown,
+            channel.supervisor.OwnedUnknown,
+            channel.GitHarnessError,
+            psutil.Error,
+            OSError,
+            (ValueError, TypeError, KeyError),
+            (RuntimeError, channel.http.client.HTTPException),
+        ),
+        1,
+    ):
+        if isinstance(error, kinds):
+            return code
+    return 8
+
+
+def _failure(error, phase, site, last_callback=None, last_error=None):
+    """One closed private stderr tag, never MCP output or session authority."""
+    print(
+        "git-harness: Claude channel failure "
+        + _dump(
+            dict(
+                phase=phase,
+                type=_failure_type(error),
+                site=site,
+                last_callback=last_callback,
+                last_type=_failure_type(last_error),
+            )
+        ),
+        file=sys.stderr,
+    )
 
 
 def main():
@@ -182,8 +242,10 @@ def main():
     code = 0
     try:
         channel_wire.consume(sys.stdin.fileno(), wire, stopped, duration(DEFAULTS.timeout))
-    except channel.ERRORS:
+    except channel.ERRORS as error:
         print("git-harness: Claude MCP transport closed or invalid", file=sys.stderr)
+        with suppress(Exception):
+            _failure(error, 6, 10)
         code = 1
     finally:
         stopped.set()

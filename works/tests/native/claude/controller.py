@@ -3,6 +3,7 @@
 import base64
 import hashlib
 import importlib.util
+import io
 import json
 import math
 import os
@@ -11,6 +12,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import tempfile
 import time
 import traceback
 from contextlib import suppress
@@ -58,6 +60,49 @@ _spec.loader.exec_module(_probe_observer)
 PAYLOAD = "TASK012_CORE_世界\nexact second line"
 UNSENT = "TASK012_UNSENT"
 FIXED = "TASK012_FIXED_REPLY"
+
+
+def _message_command(arguments, timeout, directory):
+    """Wait for this CLI root, not descendant pipe EOF; keep its process group."""
+    failure = None
+    try:
+        with (
+            tempfile.TemporaryFile(dir=directory) as output,
+            tempfile.TemporaryFile(dir=directory) as errors,
+        ):
+            try:
+                result = subprocess.run(
+                    arguments, stdout=output, stderr=errors, text=True, input="", timeout=timeout
+                )
+            except BaseException as error:
+                failure = error
+            stdout = stderr = None
+            try:
+                output_size, error_size = (
+                    os.fstat(output.fileno()).st_size,
+                    os.fstat(errors.fileno()).st_size,
+                )
+                stdout = os.pread(output.fileno(), output_size, 0)
+                stderr = os.pread(errors.fileno(), error_size, 0)
+                if len(stdout) != output_size or len(stderr) != error_size:
+                    raise OSError("CLI capture snapshot is incomplete")
+            except Exception:
+                if failure is None:
+                    raise
+            if failure is not None:
+                if isinstance(failure, subprocess.TimeoutExpired):
+                    if stdout is not None:
+                        failure.output = stdout
+                    if stderr is not None:
+                        failure.stderr = stderr
+                raise failure
+            result.stdout = io.TextIOWrapper(io.BytesIO(stdout)).read()
+            result.stderr = io.TextIOWrapper(io.BytesIO(stderr)).read()
+            return result
+    except BaseException as error:
+        if failure is not None and error is not failure:
+            raise failure from failure.__cause__
+        raise
 
 
 def managed_mcp_selection(text):
@@ -378,24 +423,27 @@ class Scenario:
         self.state["actions"].append({"phase": self.phase, "label": label, "keys": keys})
 
     def cli(self, *args, expected=0):
-        result = subprocess.run(
-            [
-                sys.executable,
-                "-I",
-                "-B",
-                "-m",
-                "git_harness",
-                *args,
-                "--target",
-                str(self.target.path),
-                "--timeout",
-                "5s" if expected is None else str(int(TIMING["default"])) + "s",
-            ],
-            capture_output=True,
-            text=True,
-            input="",
-            timeout=self.remaining(8 if expected is None else TIMING["command"]),
-        )
+        arguments = [
+            sys.executable,
+            "-I",
+            "-B",
+            "-m",
+            "git_harness",
+            *args,
+            "--target",
+            str(self.target.path),
+            "--timeout",
+            "5s" if expected is None else str(int(TIMING["default"])) + "s",
+        ]
+        maximum = 8 if expected is None else TIMING["command"]
+        if expected == 0 and args[:1] == ("message",):
+            result = _message_command(
+                arguments, self.remaining(self.deadline - self.started), self.output
+            )
+        else:
+            result = subprocess.run(
+                arguments, capture_output=True, text=True, input="", timeout=self.remaining(maximum)
+            )
         self.state["cli"].append(
             {
                 "argv": args,

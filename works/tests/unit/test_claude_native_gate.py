@@ -89,7 +89,7 @@ print('isolated helper import and installed product origin verified')
 
 
 @pytest.mark.parametrize("negative", [False, True])
-def test_cli_positive_allowance_and_unchanged_negative_bounds(monkeypatch, negative):
+def test_cli_positive_allowance_and_unchanged_negative_bounds(monkeypatch, tmp_path, negative):
     from tests.native.claude import controller
 
     calls = []
@@ -103,10 +103,13 @@ def test_cli_positive_allowance_and_unchanged_negative_bounds(monkeypatch, negat
         target=SimpleNamespace(path=Path("/fixture/target.json")),
         state={"cli": []},
         remaining=lambda maximum: maximum,
+        started=0,
+        deadline=controller.claude_timing()["controller"],
+        output=tmp_path,
     )
     controller.Scenario.cli(case, "message", "fixed fixture", expected=None if negative else 0)
     assert calls[0][0][-1] == ("5s" if negative else "15s")
-    assert calls[0][1] == (8 if negative else 20)
+    assert calls[0][1] == (8 if negative else case.deadline)
 
 
 @pytest.mark.parametrize("system", ["darwin", "linux"])

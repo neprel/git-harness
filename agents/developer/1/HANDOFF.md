@@ -1,3 +1,26 @@
+# CURRENT coherent MESSAGE/Channels capture SOURCE READY original review
+
+Managerauthorized afterORIGINALscopePASS5d77697a/plan85af. ProductONLYprivate
+channel_server catches optional5closedphase/type/site/lastcallback/type stderr
+AFTERlegacywarning; stdoutMCP/identity/retry/bounds unchanged. Actualcallback
+refusalkept whennextattempt budgetexpiresbeforecallback. MacTESTexec known0600
+file AFTERexactinstalledconfigvalidate+unchanged; finalPIDbirthPPIDargv/env/cwd/
+stdinstdout same; transientUNMANAGED/no reconfigure/grammarrelax. FailureONLYone
+knownfileclosedparse; executedfuturestdout23numeric34bool3cases4frames16KiB.
+PositiveMESSAGEexpected0ONLY existingremainingcase/no newclock/number +private
+file subprocess.run rootwait SAMEargv/env/cwd/group/input/text/rootkillreap.
+No Processes.spawn/close. OtherCLI/negative/product15/caseholds/capsule/cleanup
+unchanged. See probes/TASK-028/claude-private-capture-implementation.md/source.json/
+distribution.json.53newcases/173focusPASS1.81s/4501fullPASS125.13s18NativeDeselected
+61warnings90.92%; Ruffformat9/map/workflow/whole5ASTboundary PASS. Freshwheel
+498803cc/sdist8961547c all111runtimeexactBOTH29isolateddistPASS. Firstfull4500PASS
+1FAILoldstubdeadline fixture corrected, initialnewfixture/site/callback findings
+recorded. No Native/newrun/rootcauseclaim. Needscopedsourcecommit->ORIGINAL
+reviewer+manager native coherent source review BEFOREmanagerONEactual.
+Last47174001945 NOTACCEPTED7f51/evidence8ec70618; oldcollectorsFINALNEVERrerun.
+Source935098e61eb/fourcomponents/alloldFAIL retained/028WORK016held/cycleGATED/
+LICENSEfac6/ownerpeerchangespreserved.
+
 # CURRENT minimum MESSAGE/Channels capture PLAN SUBMITTED85afc03b original scope review
 
 See probes/TASK-028/claude-message-channel-capture-plan.md +composition/private

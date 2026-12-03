@@ -1,5 +1,6 @@
 """Finite service startup cap and independent publication, with no Native I/O."""
 
+import json
 import threading
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -148,7 +149,15 @@ def test_explicit_overall_ready_cap_refuses_without_any_native_capture(run_case,
     result = run_case(ready)
     assert result.failed and result.stopped and result.clock == 30
     assert result.calls == dict(ingress=0, capture=[], publish=[], handled=0)
-    assert result.warning == "git-harness: Claude channel parent/publication is unverified\n"
+    lines = result.warning.splitlines()
+    assert lines[0] == "git-harness: Claude channel parent/publication is unverified"
+    assert json.loads(lines[1].removeprefix("git-harness: Claude channel failure ")) == dict(
+        phase=2 if ready == 30 else 1,
+        type=3,
+        site=3 if ready == 30 else 1,
+        last_callback=None,
+        last_type=None,
+    )
 
 
 def test_readiness_observed_after_cap_cannot_bypass_it_on_scheduling_resume(run_case):
@@ -164,6 +173,16 @@ def test_one_publication_budget_never_refreshes_on_retry(run_case, phase):
     assert len(values) > 1 and values[0] == 15
     assert all(a > b > 0 for a, b in zip(values, values[1:], strict=False))
     assert result.calls["handled"] == 0
+    fields = json.loads(
+        result.warning.splitlines()[1].removeprefix("git-harness: Claude channel failure ")
+    )
+    assert fields == dict(
+        phase=3 if phase == "capture" else 4,
+        type=3,
+        site=5 if phase == "capture" else 8,
+        last_callback=1 if phase == "capture" else 2,
+        last_type=1,
+    )
 
 
 @pytest.mark.parametrize("ready", [0, 20])
@@ -301,6 +320,12 @@ def test_actual_main_cancels_before_ingress_and_preserves_exit_join_and_transpor
     assert channel_server.main() == (1 if mode in {"invalid", "failed"} else 0)
     assert events == ["start", "consume", "join"]
     deny.assert_not_called()
-    assert capsys.readouterr().err == (
-        "git-harness: Claude MCP transport closed or invalid\n" if mode == "invalid" else ""
-    )
+    warning = capsys.readouterr().err
+    if mode == "invalid":
+        lines = warning.splitlines()
+        assert lines[0] == "git-harness: Claude MCP transport closed or invalid"
+        assert json.loads(lines[1].removeprefix("git-harness: Claude channel failure ")) == dict(
+            phase=6, type=6, site=10, last_callback=None, last_type=None
+        )
+    else:
+        assert warning == ""
