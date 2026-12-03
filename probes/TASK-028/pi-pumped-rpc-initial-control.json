@@ -1,0 +1,11 @@
+{
+  "result": "initial ordinary-process stress control exceeded independent marker allowance",
+  "error_type": "AssertionError",
+  "fixed_message": "controlled actor marker timeout",
+  "synthetic_stdout_bytes": 16777216,
+  "marker_allowance_seconds": 5,
+  "selected_final_synthetic_stdout_bytes": 1048576,
+  "qualification": "controlled saturation case volume, not a product throughput requirement or hosted Native observation",
+  "product_budgets_changed": false,
+  "native_client_invocations": 0
+}

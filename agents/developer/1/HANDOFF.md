@@ -1,3 +1,21 @@
+# CURRENT TASK028 Pi TESTONLY blockingcall+PTY pump correction ready review
+
+Managerapproved ONEcallback in temporaryPythonworker whileMAINexistingView.pump
+ALLliveOPENownedPTYs; two slots subprocess.run/adapter.probe ONLY. Joinbefore
+result/SAMEcallbackexception/cleanup; pumpfailurecan'tfalsepass/callbackpreferred
+ifbothfail; Viewclosemaster=-1 marker preventsclosedFDpump. No newCodexthread/
+agent/product/inputcommand/query/retry/diag/timing/framework.680PASS8.64/focused
+226PASS4.58/Ruff2/wholecontrollerASTreversal/productotherfixturesrunnerworkflow
+filterpolicyunchanged. Actualhelper+View.pump+realextension/Core ordinaryNode26ARM
+1MiBPTY RPC/CLI-likechild baselinefails/pumpedpasses ONEcall/wrongownerUNKNOWN;
+5exit0+ownedcleanup/workersjoined+noinputwrites. NotIntelPi cause/SDKacceptance.
+12newidentity/once/multiview/deadclosedskip/worker+mainfail/startfail/join/deadline/
+noreset/noinput/DSR/TimeoutExpiredprivateaction controlsPASS. pi-pump-worker.md+
+sourcechecks/logs/actualrepro/scalars; preserve4e9fpeerappend. Exactsource original
+reviewer beforemanageractual/no Native/localclient/run/retry/push/dispatch. Positive
+15/20/C603/cap628/outer643/hold75 unchanged/oldFAILs/Agy902OC11878/028WORK/016held/
+LICENSEfac6 retained.
+
 # CURRENT TASK028 Pi actualcallbacks+PTY backpressure SOURCEcounterexample
 
 No product/fixtureedit/run. OrdinaryNode26DarwinARM syntheticSDKcontext REAL

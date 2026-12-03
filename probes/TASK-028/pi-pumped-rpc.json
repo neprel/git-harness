@@ -1,0 +1,78 @@
+{
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "observations": [
+    {
+      "case": "RPC-no-pump",
+      "node": "26.12.1",
+      "reply_status": null,
+      "error_type": "TimeoutError",
+      "error_source_line": 137,
+      "one_exact_callback": true,
+      "all_workers_joined": true,
+      "extra_pump_input_writes": 0,
+      "synthetic_output_bytes": 1048576,
+      "normal_exit_zero": true,
+      "actual_close_removed_owned_socket_directory": true,
+      "actual_View_close_invalidated_descriptor": true
+    },
+    {
+      "case": "RPC-with-actual-pump",
+      "node": "26.12.1",
+      "reply_status": "current",
+      "error_type": null,
+      "error_source_line": null,
+      "one_exact_callback": true,
+      "all_workers_joined": true,
+      "extra_pump_input_writes": 0,
+      "synthetic_output_bytes": 1048576,
+      "normal_exit_zero": true,
+      "actual_close_removed_owned_socket_directory": true,
+      "actual_View_close_invalidated_descriptor": true
+    },
+    {
+      "case": "CLI-no-pump",
+      "node": "26.12.1",
+      "reply_status": null,
+      "error_type": "TimeoutError",
+      "error_source_line": null,
+      "one_exact_callback": true,
+      "all_workers_joined": true,
+      "extra_pump_input_writes": 0,
+      "synthetic_output_bytes": 1048576,
+      "normal_exit_zero": true,
+      "actual_close_removed_owned_socket_directory": true,
+      "actual_View_close_invalidated_descriptor": true
+    },
+    {
+      "case": "CLI-with-actual-pump",
+      "node": "26.12.1",
+      "reply_status": "current",
+      "error_type": null,
+      "error_source_line": null,
+      "one_exact_callback": true,
+      "all_workers_joined": true,
+      "extra_pump_input_writes": 0,
+      "synthetic_output_bytes": 1048576,
+      "normal_exit_zero": true,
+      "actual_close_removed_owned_socket_directory": true,
+      "actual_View_close_invalidated_descriptor": true
+    },
+    {
+      "case": "wrong-owner-with-pump",
+      "node": "26.12.1",
+      "reply_status": "unknown",
+      "error_type": null,
+      "error_source_line": null,
+      "one_exact_callback": true,
+      "all_workers_joined": true,
+      "extra_pump_input_writes": 0,
+      "synthetic_output_bytes": 0,
+      "normal_exit_zero": true,
+      "actual_close_removed_owned_socket_directory": true,
+      "actual_View_close_invalidated_descriptor": true
+    }
+  ],
+  "native_client_invocations": 0,
+  "qualification": "ordinary Node26 ARM synthetic SDK + actual extension/Core/controller; not actual Intel Pi causal/support proof"
+}

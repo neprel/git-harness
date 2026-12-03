@@ -8,6 +8,7 @@ import importlib.util
 import json
 import os
 import sys
+import threading
 import time
 from pathlib import Path
 from types import SimpleNamespace
@@ -365,13 +366,14 @@ def test_reap_error_still_exports_partial_tty_and_closes_descriptor(view_class):
     )
     view = view_class["View"].__new__(view_class["View"])
     view.name, view.pid, view.status = "reap-error", 12345, None
-    view.master = os.open(os.devnull, os.O_WRONLY)
+    descriptor = view.master = os.open(os.devnull, os.O_WRONLY)
     view.output, view.record = bytearray(b"partial before failure"), {"normal_exit": False}
     with pytest.raises(ChildProcessError):
         view.close()
     assert (view_class["OUT"] / "reap-error-tui.bin").read_bytes() == b"partial before failure"
     with pytest.raises(OSError):
-        os.fstat(view.master)
+        os.fstat(descriptor)
+    assert view.master == -1
 
 
 def test_quit_waits_for_observed_new_echo_beyond_old_fixed_delay(view_class):
@@ -512,6 +514,7 @@ def test_existing_state_facts_preserve_unknown_results_and_exact_query_order(
         },
         "budget": lambda seconds: seconds,
         "TIMING": {"default": 15},
+        "_with_pty_pump": lambda callback, *args, **options: callback(*args, **options),
         "GitHarnessError": RuntimeError,
     }
     exec(compile(ast.Module(body=functions, type_ignores=[]), str(path), "exec"), namespace)
@@ -1155,3 +1158,264 @@ def test_fixed_provider_hold_admits_composed_path_and_still_refuses_expiry(
         assert len(ticks) == 2
     else:
         assert not ticks and not sleeps and not (tmp_path / "provider-held").exists()
+
+
+@pytest.fixture
+def pumping_call():
+    path = Path(__file__).parents[1] / "native/pi/controller.py"
+    functions = [
+        n
+        for n in ast.parse(path.read_text()).body
+        if isinstance(n, ast.FunctionDef) and n.name in {"_with_pty_pump", "run_process"}
+    ]
+    namespace = {
+        "threading": threading,
+        "views": [],
+        "subprocess": importlib.import_module("subprocess"),
+        "report": {"actions": []},
+    }
+    exec(compile(ast.Module(body=functions, type_ignores=[]), str(path), "exec"), namespace)
+    return namespace
+
+
+def test_pumping_call_runs_once_exact_arguments_returns_identity_and_joins(pumping_call):
+    release = threading.Event()
+    calls, workers, pumps = [], [], []
+    main = threading.current_thread()
+    marker, argument = object(), object()
+
+    def callback(value, *, timeout):
+        workers.append(threading.current_thread())
+        calls.append((value, timeout))
+        assert release.wait(2)
+        return marker
+
+    def pump():
+        assert threading.current_thread() is main
+        pumps.append(True)
+        release.set()
+
+    pumping_call["views"] = [SimpleNamespace(status=None, master=10, pump=pump)]
+    assert pumping_call["_with_pty_pump"](callback, argument, timeout=15) is marker
+    assert calls == [(argument, 15)] and pumps
+    assert len(workers) == 1 and workers[0] is not main and not workers[0].is_alive()
+
+
+def test_pumping_call_services_all_live_owned_views_skips_dead_and_closed(pumping_call):
+    release = threading.Event()
+    pumped, workers = [], []
+
+    def pump(name):
+        pumped.append(name)
+        if {"A", "B"}.issubset(pumped):
+            release.set()
+
+    pumping_call["views"] = [
+        SimpleNamespace(status=None, master=10, pump=lambda: pump("A")),
+        SimpleNamespace(status=0, master=11, pump=lambda: pytest.fail("dead view pumped")),
+        SimpleNamespace(
+            status=None, master=-1, pump=lambda: pytest.fail("closed descriptor pumped")
+        ),
+        SimpleNamespace(status=None, master=12, pump=lambda: pump("B")),
+    ]
+
+    def callback():
+        workers.append(threading.current_thread())
+        assert release.wait(2)
+        return "same-result"
+
+    assert pumping_call["_with_pty_pump"](callback) == "same-result"
+    assert pumped[:2] == ["A", "B"] and not workers[0].is_alive()
+
+
+@pytest.mark.parametrize("error", [ValueError("PRIVATE_PAYLOAD"), KeyboardInterrupt()])
+def test_pumping_call_rethrows_same_worker_error_once_after_join(pumping_call, error):
+    release = threading.Event()
+    calls, workers = [], []
+
+    def callback():
+        workers.append(threading.current_thread())
+        calls.append(True)
+        assert release.wait(2)
+        raise error
+
+    pumping_call["views"] = [SimpleNamespace(status=None, master=10, pump=release.set)]
+    with pytest.raises(type(error)) as caught:
+        pumping_call["_with_pty_pump"](callback)
+    assert caught.value is error and calls == [True]
+    assert not workers[0].is_alive()
+
+
+@pytest.mark.parametrize("callback_fails", [False, True])
+def test_main_pump_failure_joins_worker_before_error_and_cannot_false_pass(
+    pumping_call, callback_fails
+):
+    release = threading.Event()
+    pump_error = RuntimeError("synthetic pump failure")
+    callback_error = OSError("synthetic callback failure")
+    workers, effects = [], []
+
+    def callback():
+        workers.append(threading.current_thread())
+        assert release.wait(2)
+        effects.append("callback finished")
+        if callback_fails:
+            raise callback_error
+        return "must-not-hide-pump-failure"
+
+    def pump():
+        release.set()
+        raise pump_error
+
+    pumping_call["views"] = [SimpleNamespace(status=None, master=10, pump=pump)]
+    with pytest.raises(OSError if callback_fails else RuntimeError) as caught:
+        pumping_call["_with_pty_pump"](callback)
+    assert caught.value is (callback_error if callback_fails else pump_error)
+    assert effects == ["callback finished"] and not workers[0].is_alive()
+
+
+def test_pumping_call_uses_existing_deadline_without_reset_or_orphan(pumping_call):
+    path = Path(__file__).parents[1] / "native/pi/controller.py"
+    helpers = [
+        n
+        for n in ast.parse(path.read_text()).body
+        if isinstance(n, ast.FunctionDef) and n.name in {"phase_end", "budget"}
+    ]
+    ticks, workers = [], []
+    pumping_call.update(
+        deadline=10,
+        cleanup_deadline=None,
+        time=SimpleNamespace(monotonic=lambda: ticks.append(True) or 10),
+    )
+    exec(compile(ast.Module(body=helpers, type_ignores=[]), str(path), "exec"), pumping_call)
+    release = threading.Event()
+
+    def callback():
+        workers.append(threading.current_thread())
+        assert release.wait(2)
+        return "completed"
+
+    def pump():
+        try:
+            pumping_call["budget"](1)
+        finally:
+            release.set()
+
+    pumping_call["views"] = [SimpleNamespace(status=None, master=10, pump=pump)]
+    with pytest.raises(TimeoutError, match="finite work/cleanup budget"):
+        pumping_call["_with_pty_pump"](callback)
+    assert ticks == [True] and pumping_call["deadline"] == 10
+    assert pumping_call["cleanup_deadline"] is None and not workers[0].is_alive()
+
+
+def test_worker_start_failure_makes_no_callback_or_pump_attempt(pumping_call):
+    error = RuntimeError("controlled thread startup failure")
+
+    class Worker:
+        def __init__(self, **options):
+            assert options["name"] == "pi-fixture-call"
+
+        def start(self):
+            raise error
+
+        def join(self):
+            pytest.fail("unstarted worker joined")
+
+    pumping_call["threading"] = SimpleNamespace(Event=threading.Event, Thread=Worker)
+    with pytest.raises(RuntimeError) as caught:
+        pumping_call["_with_pty_pump"](lambda: pytest.fail("callback unexpectedly called"))
+    assert caught.value is error
+
+
+def test_pumped_run_process_preserves_timeout_exception_partial_private_action_and_once(
+    pumping_call,
+):
+    import subprocess
+
+    release = threading.Event()
+    calls, workers = [], []
+    argv = ["synthetic-cli", "check"]
+    error = subprocess.TimeoutExpired(argv, 20, output=b"PRIVATE_STDOUT", stderr=b"PRIVATE_STDERR")
+
+    def run(arguments, **options):
+        workers.append(threading.current_thread())
+        calls.append((arguments, options))
+        assert release.wait(2)
+        raise error
+
+    pumping_call["subprocess"] = SimpleNamespace(run=run, TimeoutExpired=subprocess.TimeoutExpired)
+    pumping_call["views"] = [SimpleNamespace(status=None, master=10, pump=release.set)]
+    with pytest.raises(subprocess.TimeoutExpired) as caught:
+        pumping_call["run_process"](argv, timeout=20, input="", capture_output=True)
+    assert caught.value is error
+    assert calls == [(argv, {"timeout": 20, "input": "", "capture_output": True})]
+    assert calls[0][0] is argv and not workers[0].is_alive()
+    assert pumping_call["report"]["actions"] == [
+        {"timed_out": argv, "stdout": "PRIVATE_STDOUT", "stderr": "PRIVATE_STDERR"}
+    ]
+
+
+@pytest.mark.parametrize(
+    "output,expected", [(b"synthetic output", []), (b"output\x1b[6n", [b"\x1b[1;1R"])]
+)
+def test_waiting_callback_reuses_existing_pump_without_extra_user_input(
+    pumping_call, view_class, output, expected
+):
+    release = threading.Event()
+    pending = [output]
+    writes = []
+    view_class["os"] = SimpleNamespace(
+        read=lambda *arguments: pending.pop(),
+        write=lambda fd, data: writes.append(data),
+        waitpid=lambda *arguments: (0, 0),
+        WNOHANG=os.WNOHANG,
+    )
+    view_class["select"] = SimpleNamespace(
+        select=lambda *arguments: ([10], [], []) if pending else ([], [], [])
+    )
+    view = view_class["View"].__new__(view_class["View"])
+    view.master, view.pid, view.status = 10, 12345, None
+    view.output, view.record = bytearray(), {}
+    view.trust_at, view.trusted = None, True
+
+    def pump():
+        view.pump()
+        release.set()
+
+    pumping_call["views"] = [SimpleNamespace(status=None, master=10, pump=pump)]
+    assert pumping_call["_with_pty_pump"](lambda: release.wait(2)) is True
+    assert writes == expected and view.output == output
+    assert view_class["report"]["actions"] == []
+
+
+def test_no_live_views_waits_for_same_completion_without_new_poll_or_deadline(pumping_call):
+    release = threading.Event()
+    waits, workers = [], []
+
+    class Completion:
+        def __init__(self):
+            self.inner = threading.Event()
+
+        def set(self):
+            self.inner.set()
+
+        def is_set(self):
+            return self.inner.is_set()
+
+        def wait(self, timeout):
+            waits.append(timeout)
+            release.set()
+            return self.inner.wait(timeout)
+
+    pumping_call["threading"] = SimpleNamespace(Event=Completion, Thread=threading.Thread)
+    pumping_call["views"] = [
+        SimpleNamespace(status=None, master=-1, pump=lambda: pytest.fail("closed view pumped"))
+    ]
+
+    def callback():
+        workers.append(threading.current_thread())
+        assert release.wait(2)
+        return "unchanged"
+
+    assert pumping_call["_with_pty_pump"](callback) == "unchanged"
+    assert waits and all(value == 0.02 for value in waits) and not workers[0].is_alive()

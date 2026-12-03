@@ -29,7 +29,7 @@ createInterface({input:process.stdin}).on('line',async line=>{
  }else if(command.operation==='flood'){
   fs.writeFileSync(join(root,'output-start'),'started');
   const data=Buffer.alloc(65536,120);
-  for(let i=0;i<256;i++)process.stdout.write(data);
+  for(let i=0;i<(command.chunks??256);i++)process.stdout.write(data);
   fs.writeFileSync(join(root,'output-done'),'completed');
  }else if(command.operation==='quit'){
   await api.close(scope);process.exit(0);

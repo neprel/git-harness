@@ -13,6 +13,7 @@ import struct
 import subprocess
 import sys
 import termios
+import threading
 import time
 from contextlib import suppress
 from dataclasses import asdict, replace
@@ -118,9 +119,45 @@ def core(*arguments, expected=0):
     return result.stdout
 
 
+def _with_pty_pump(callback, *arguments, **options):
+    done = threading.Event()
+    outcome = []
+
+    def invoke():
+        try:
+            outcome.append((True, callback(*arguments, **options)))
+        except BaseException as error:
+            outcome.append((False, error))
+        finally:
+            done.set()
+
+    worker = threading.Thread(target=invoke, name="pi-fixture-call")
+    worker.start()
+    pump_error = None
+    try:
+        while not done.is_set():
+            pumped = False
+            for view in views:
+                if view.status is None and view.master >= 0:
+                    view.pump()
+                    pumped = True
+            if not pumped:
+                done.wait(0.02)  # Existing pump cadence; callback owns its deadline.
+    except Exception as error:
+        pump_error = error
+    finally:
+        worker.join()  # No work survives return or the existing cleanup path.
+    succeeded, value = outcome[0]
+    if not succeeded:
+        raise value
+    if pump_error is not None:
+        raise pump_error
+    return value
+
+
 def run_process(argv, **options):
     try:
-        return subprocess.run(argv, **options)
+        return _with_pty_pump(subprocess.run, argv, **options)
     except subprocess.TimeoutExpired as error:
 
         def partial(value):
@@ -338,6 +375,7 @@ class View:
                 (OUT / (self.name + "-tui.bin")).write_bytes(self.output)
             finally:
                 os.close(self.master)
+                self.master = -1
 
 
 def _probe_error_metadata(error):
@@ -448,8 +486,9 @@ def state():
         if error.code == "invalid_registration" and read_registration(target) != data:
             return None
         raise
-    result = HARNESSES["pi"].probe(
-        ProbeRequest(session, budget(TIMING["default"]), registration_path=target.path)
+    result = _with_pty_pump(
+        HARNESSES["pi"].probe,
+        ProbeRequest(session, budget(TIMING["default"]), registration_path=target.path),
     )
     facts.update(
         probe_available=result.available,

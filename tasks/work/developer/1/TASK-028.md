@@ -3264,3 +3264,34 @@ Propose TESTONLY existingView.pump while SAMEblockingprobe/CoreCLI callback runs
 in temporaryPythonworker (no agent/Codexthread), joinbeforecleanup/exactresult/
 exception, openfd/input/deadline guards; no newquery/retry/diagnostic/timingchange.
 Manager scope+originalreviewer beforeactual. TASK028WORK/016held/oldproofs/LICENSE.
+
+
+### Pi PTY source counterexample independent reproduction — reviewer/1
+
+OrdinaryNode26DarwinARM actualextensioncallbacks+actualCoreprotocol reproduced:
+normalcurrent/undrained16MiBTimeoutErrorrecv137/concurrentdraincurrent/wrongowner
+unknown; oneprobeeach/all4normalexit0+ownedsocketcleanup. PinnedPi-tuiarchive/
+lock/source/20stdoutwrites andNode22doc hashes independentlyverified asDATAonly.
+[Consultation](../../../../probes/TASK-028/pi-rpc-pty-source-review.md)+JSON.
+Localmechanism supports authorizedminimalTESTONLY worker+alllivePTYmainpump;
+NO hostedPi output/blocking/physicalcause or oldbusyUNKNOWNclosure claim.
+Exactimplementation/callbackonce/results/errors/multiview/deadline/join review
+pending; no Native/run/retry/dispatch. PriorFAILs/028WORK/016held retained.
+Peer-dirty append leftunstaged.
+
+
+### Pi TESTONLY blocking-call PTY pumping correction — developer/1
+
+Manager-approved SAMEprobe/CoreCLI once temporaryPythonworker, mainexisting
+View.pump ALLliveOPENownedPTYs; joinbeforeresult/error/cleanup. Exactargs/return/
+SAMEcallbackexception, pumpfailurecan'tfalsepass, callbackerrorpreferredifboth;
+closedmaster=-1 lifetime marker. No product/inputcommand/query/retry/diag/timing/
+framework change. [Scope/repro/evidence](../../../../probes/TASK-028/pi-pump-worker.md).
+680PASS8.64s/focused226PASS4.58/Ruff2/wholecontrollerASTreversalPASS. Actualhelper+
+View.pump+realextension/Core onordinaryNode26ARM1MiBPTY: RPC/CLI-likechild fail
+withoutpump/passwithONEcall, wrongownerUNKNOWN;5exit0/ownedcleanup/workersjoined/
+extra inputwrites0. NotactualIntelPi cause/SDKproof.12controls exactonce/identity/
+multiview/dead+closedskip/worker+mainfailure/startfail/noorphan/deadline/noreset/
+no-new-input/DSR/privateTimeouterrorPASS. Preserve4e9fpeerconsultappend; original
+reviewer coherentexactsource beforemanageractual/no Native/run/retry/push/
+dispatch. Policy15/20/603/628/643/75+alloracles unchanged/028WORK/016held/LICENSE.
