@@ -53,6 +53,27 @@ def observed_mcp_selection(frame):
         return None
 
 
+def onboarding_observation(frame, completed):
+    """Diagnostic predicates from existing data; never input/consent authority."""
+    compact = "".join(frame.split())
+    visible = {
+        "theme": "Choosethetextstyle",
+        "key": "DoyouwanttousethisAPIkey?",
+        "security": "Securitynotes:",
+        "trust": "Accessingworkspace:",
+        "mcp": "NewMCPserverfoundinthisproject:",
+        "dev_warning": "WARNING:Loadingdevelopmentchannels",
+        "shortcuts": "?forshortcuts",
+    }
+    return {
+        **{"onboard_" + key + "_visible": text in compact for key, text in visible.items()},
+        **{
+            "controller_" + key + "_step_done": key in completed
+            for key in ("theme", "key", "security", "trust", "mcp", "dev")
+        },
+    }
+
+
 def channel_envelope():
     return (
         '<channel source="git-harness">\n'
@@ -482,6 +503,7 @@ class Scenario:
 
     def onboard(self):
         done = set()
+        self.onboard_steps = done
         until = time.monotonic() + self.remaining(45)
         while time.monotonic() < until:
             self.remaining()
@@ -865,6 +887,9 @@ class Scenario:
                     self.report["last_frame_stable"] = bool(frame)
                     self.report.setdefault("failure_observation", {})["mcp_selected_option"] = (
                         observed_mcp_selection(frame)
+                    )
+                    self.report["failure_observation"].update(
+                        onboarding_observation(frame, getattr(self, "onboard_steps", set()))
                     )
                 except Exception as error:
                     self.report["last_frame_error"] = repr(error)

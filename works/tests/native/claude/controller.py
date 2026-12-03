@@ -628,7 +628,8 @@ class Scenario:
             if not isinstance(error.__cause__, FileNotFoundError):
                 raise
             self.previous = self.previous_owner = None
-        self.socket = str(self.output / (phase + ".sock"))
+        socket_root = self.target.launch_directory if sys.platform == "darwin" else self.output
+        self.socket = str(socket_root / (phase + ".sock"))
         args = [
             sys.executable,
             "-I",

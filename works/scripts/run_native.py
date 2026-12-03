@@ -110,7 +110,9 @@ def main(argv=None):
                     from scripts.report_ci import summarize
 
                     report = summarize(junit)
-                    paths = list(Path(directory).glob("*/native-failure.json"))
+                    paths = sorted(
+                        {path.resolve() for path in Path(directory).glob("*/native-failure.json")}
+                    )
                     if len(paths) > 11 or any(
                         path.stat().st_size > FAILURE_REPORT_LIMIT for path in paths
                     ):

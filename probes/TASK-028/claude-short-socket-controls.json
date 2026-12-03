@@ -1,0 +1,43 @@
+{
+  "baseline": "f461f30fe2d19df250c950e171823712864234fb",
+  "whole_controller_AST_restored_by_only_socket_assignment_reversal": true,
+  "only_Darwin_socket_parent_changed": true,
+  "Linux_socket_parent_unchanged": true,
+  "same_phase_names_private_UID_workdir_commands_owner_guards": true,
+  "full": {
+    "passed": 4123,
+    "native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.67,
+    "branch_measurement": true,
+    "seconds": 117.27
+  },
+  "focused": {
+    "passed": 16,
+    "seconds": 0.57
+  },
+  "ruff_format_files": 3,
+  "basic_private_tmux_repeat_identical": true,
+  "actual_launch_probe_repeat_identical": true,
+  "actual_run_path_lengths_only": {
+    "run_id": 47090560702,
+    "raw_sha256": "2fecfe258171e737f948a92e1c8ecb806c9bab81e0e2549e631763d1190b8c9c",
+    "ordinary_derived_socket_bytes": 113,
+    "imported_derived_socket_bytes": 123,
+    "exact_native_tmux_stderr_available": false
+  },
+  "native_invocations": 0,
+  "tmux_key_input_operations": 0,
+  "owner_configuration_changes": 0,
+  "private_logs": {
+    "task028-claude-short-socket-full.log": {
+      "bytes": 44813,
+      "sha256": "876b53b0091b77f1ee8216414e43ebd61e5e8990994e346ab1df162af2c190ba"
+    },
+    "task028-claude-short-socket-focused.log": {
+      "bytes": 99,
+      "sha256": "8cc9c938252844802551ff391aeab9c52e6c8feebac16bac984543a747360829"
+    }
+  },
+  "socket_component_checkpoint_only": true
+}

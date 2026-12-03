@@ -690,6 +690,7 @@ def test_native_failure_facts_are_exported_before_owned_pytest_directory_is_remo
     )
     report = json.loads(output.read_text())
     assert report["tests"] == report["failures"] == report["exit"] == 1
+    assert len(report["failure_facts"]) == 1  # The pytest current alias is not another case.
     assert report["failure_facts"][0]["error_line"] == 386
     assert report["observations"] == [
         {"primary_native_canonical_events": 7, "displayed_trigger_events_not_persisted": 3}

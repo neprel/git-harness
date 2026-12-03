@@ -1,0 +1,8 @@
+{
+  "whole_ordinary_controller_only_socket_assignment_changed": true,
+  "whole_import_controller_only_existing_exception_fields_added": true,
+  "whole_Channels_only_existing_state_alias_and_final_frame_predicates_added": true,
+  "whole_import_capsule_only_existing_child_error_data_and_recorder_added": true,
+  "whole_runner_only_failure_path_alias_dedup_changed": true,
+  "runtime_workflow_support_all_budgets_quotas_selection_unchanged": true
+}

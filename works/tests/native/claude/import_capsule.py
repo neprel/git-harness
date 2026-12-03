@@ -7,6 +7,7 @@ import subprocess
 import sys
 import threading
 import time
+import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -18,6 +19,19 @@ PAYLOAD = "TASK012_IMPORTED_NEW_世界\nexact new line"
 FIXED = "TASK012_IMPORTED_FIXED_REPLY"
 PRIOR_USER = "TASK012_IMPORTED_CONTEXT_世界"
 PRIOR_REPLY = "TASK012_IMPORTED_PRIOR_REPLY"
+
+
+def controller_report(path, returncode):
+    """Existing child evidence is optional on nonzero exit, never a success substitute."""
+    try:
+        state = json.loads(path.read_text())
+        if not isinstance(state, dict):
+            raise ValueError("controller report must be an object")
+        return state
+    except (OSError, ValueError):
+        if returncode == 0:
+            raise
+        return None
 
 
 def classify(request, fixture):
@@ -321,9 +335,10 @@ def exercise(request, monkeypatch, output, root):
                 report["provider_rejections"] = provider.rejections
                 report["classified_requests"] = classes
                 provider.assert_clean()
+            state = controller_report(output / "owned-controller.json", result.returncode)
+            if state is not None:
+                report["controller"] = state
             assert result.returncode == 0
-            state = json.loads((output / "owned-controller.json").read_text())
-            report["controller"] = state
             assert (
                 state["result"] == "passed"
                 and not state["forced_cleanup"]
@@ -339,7 +354,14 @@ def exercise(request, monkeypatch, output, root):
             assert not (output / "unexpected-request").exists()
         report["result"] = "passed"
     except Exception as error:
-        report.update(result="failed", error=repr(error))
+        site = traceback.extract_tb(error.__traceback__)[-1]
+        report.update(
+            result="failed",
+            error=repr(error),
+            error_type=type(error).__name__,
+            error_file=Path(site.filename).name,
+            error_line=site.lineno,
+        )
     finally:
         report["all_http"] = all_http
         report["proxy_requests"] = proxy_requests
@@ -348,5 +370,8 @@ def exercise(request, monkeypatch, output, root):
             proxy.server_close()
             proxy_thread.join(3)
             report["proxy_thread_stopped"] = not proxy_thread.is_alive()
+        from tests.support.native_isolation import record_failure
+
+        report["failure_facts"] = record_failure(output, "claude-imported", report)
         (output / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     return report

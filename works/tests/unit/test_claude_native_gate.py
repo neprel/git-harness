@@ -2,6 +2,7 @@
 
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -106,3 +107,51 @@ def test_cli_positive_allowance_and_unchanged_negative_bounds(monkeypatch, negat
     controller.Scenario.cli(case, "message", "fixed fixture", expected=None if negative else 0)
     assert calls[0][0][-1] == ("5s" if negative else "15s")
     assert calls[0][1] == (8 if negative else 20)
+
+
+@pytest.mark.parametrize("system", ["darwin", "linux"])
+@pytest.mark.parametrize("phase", ["fresh", "resume", "import"])
+def test_deep_evidence_root_preserves_private_socket_commands_and_original_owner(
+    monkeypatch, tmp_path, system, phase
+):
+    from tests.native.claude import controller, import_controller
+
+    module = import_controller.base if phase == "import" else controller
+    monkeypatch.setattr(module.sys, "platform", system)
+    original, previous = object(), {"controlled_original_registration": True}
+    monkeypatch.setattr(module, "read_registration", lambda target: previous)
+    monkeypatch.setattr(module, "registered_owner", lambda *args: (original, False))
+    with tempfile.TemporaryDirectory(prefix="gh-tsp-", dir="/tmp") as private:
+        work = Path(private).resolve() / "work"
+        work.mkdir(mode=0o700)
+        output = tmp_path / ("deep" * 35) / "evidence"
+        output.mkdir(parents=True)
+        calls, attached = [], []
+        target = SimpleNamespace(path=work / "owned-recipient.json", launch_directory=work)
+        cls = import_controller.ImportedScenario if phase == "import" else controller.Scenario
+        case = cls.__new__(cls)
+        case.target, case.output = target, output
+        case.tmux = lambda *args, **kwargs: calls.append((args, kwargs))
+        case.attach_client = lambda: attached.append(True)
+        case.onboard = lambda: "controlled non-Native launch observation"
+        assert case.launch(phase, resume=phase == "resume") == (
+            "controlled non-Native launch observation"
+        )
+        expected_root = work if system == "darwin" else output
+        assert Path(case.socket) == expected_root / (phase + ".sock")
+        assert len(str(output / (phase + ".sock")).encode()) > 104
+        if system == "darwin":
+            assert len(case.socket.encode()) < 104
+            assert Path(case.socket).parent.stat().st_uid == Path(private).stat().st_uid
+        assert case.previous is previous and case.previous_owner is original
+        assert attached == [True] and len(calls) == 3
+        assert calls[0][0][0:4] == ("-f", "/dev/null", "new-session", "-d")
+        assert calls[0][1] == {"create": True}
+        assert calls[0][0][-3:-1] == ("-c", str(work))
+        command = calls[0][0][-1]
+        assert "git_harness run --target" in command and "--timeout 15s" in command
+        assert ("--harness claude" in command) is (phase != "resume")
+        assert calls[1:] == [
+            (("set-option", "-g", "status", "off"), {}),
+            (("set-window-option", "-t", "only", "remain-on-exit", "on"), {}),
+        ]

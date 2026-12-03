@@ -190,7 +190,14 @@ def main():
     try:
         scenario.run()
     except Exception as error:
-        scenario.state.update(result="failed", error=repr(error))
+        site = base.traceback.extract_tb(error.__traceback__)[-1]
+        scenario.state.update(
+            result="failed",
+            error=repr(error),
+            error_type=type(error).__name__,
+            error_file=Path(site.filename).name,
+            error_line=site.lineno,
+        )
     finally:
         scenario.cleanup()
     print(json.dumps(scenario.state, indent=2))

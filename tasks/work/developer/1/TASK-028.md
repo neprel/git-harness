@@ -3999,3 +3999,42 @@ Claudeuntrackedprobe/path/onboardingWIP excluded. Priorfull4117/HTTP+TLS valid
 unchanged; no full/native/build repeatneeded. No actualcompatibility/cause/fit
 claim or newrun instruction; managercoordinates nextscope. OldCodexFAILunknown/
 Claude3FAIL retained/028WORK/016held/otherpartialactualacceptances preserved.
+
+
+### Codex accepted HTTP teardown correction hosted validation started
+
+Reviewer coherent source PASS52f1690f; explicit ready
+f461f30fe2d19df250c950e171823712864234fb (works/.github equal reviewed52f)
+pushed main. ONE _native-acceptance.yml workflow_dispatch47094199771, exact head
+API verified/Mac Codex existing case running/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/47094199771).
+Accepted930 owned-connection teardown only, same Codex runtime/case/1134/job30
+and all native/cleanup oracles; Claude path/onboarding WIP excluded. Developer
+preserves exact artifact/results, reviewer independently checks same proof.
+No repeat dispatch/hosted cause or compatibility inference. Old Codex unknown/
+Claude3FAIL/Agy902/OC11878/Pi2567 retained, TASK028 WORK/shared cycle pending/
+TASK016 held, owner/peer edits untouched.
+
+
+### Claude missing failure facts correction and onboarding observation
+
+Authorize minimum TEST evidence fix: load existing valid import controller JSON
+before existing nonzero assertion, call existing record_failure with distinct
+claude-imported label. Missing/malformed optional child diagnostic must not mask
+original nonzero failure or falsely pass. Deduplicate existing failure glob by
+resolved-path set as existing observations flow, same11 bound/privacy. Channels
+exports closed menu-visibility/already-computed transition flags from existing
+captured final frame/state only, no added read/key/probe/raw upload/budget.
+Controller selection/completion is not Native consent receipt without proof.
+Keep product/results/exception/oracles unchanged; coherent short-socket and
+evidence/privacy/negative controls to original reviewer before actual run.
+Codex explicitf461 running excludes WIP. TASK028 WORK/TASK016 held.
+
+
+### Claude short-private socket and existing failure data ready original review — developer/1
+
+[Scope/results](../../../../probes/TASK-028/claude-short-socket-and-failure-data.md), [whole-module source controls](../../../../probes/TASK-028/claude-correction-source-controls.json), [verification](../../../../probes/TASK-028/claude-correction-verification.json). Actual raw pytest roots derive ordinary113/import123B Unixsocket paths (earlier122 corrected), exceeding immutableApple sun_path104; ordinary AF_UNIX+actualScenario.tmux under SAMEconfinement refusesboth. ShortPRIVATEserver/ordinaryPythonpane normal0/stopped/childexternaldenied PASS, basic+deepactualScenario.launch (Corecommandintercepted/noNative) repeatbyteidentical. Managerapproved Darwin-only socketparent->existing canonicalprivatework/samephasefilename/UID/commands/guards; Linuxpath unchanged. No hostedexactstderr/allcause claim or Nativecompatibility proof.
+
+Managerapproved minimum existingfacts: importattaches existingvalidchildJSON before same nonzeroassert +recorderlabelclaude-imported; optionalbad/missingJSON cannotmasknonzerofailure/type orPASS, zero stillrequiresevidence/alloracles. Existingcaught parent/childexception type/basename/line only. Globalfailureglob dedup resolvedpaths likeexistingobservations/same11x16KiB/counts/privacy. Channels exports13closedbooleans onlyfromalreadycapturedfinalframe/existingcompletedstep set; controllerobservationsNOTconsentreceipts/no extraread/key/probe/rawupload/guarddeadlinechange. WholemoduleAST reversals matchdescribed changes; product/workflow/support/timings/node-selection exactf461.
+
+4138Python PASS18NativeDeselected61warnings90.67%117.92s;324focusedPASS9.49/Ruffformat10/workflowlint/mapPASS. Socketcomponent4123PASS117.27/16focus0.57 retained. Product/distribution111sourcebytesunchanged; priorpackageproof applicable/no extrabuild. Originalreviewnext beforeanymanagerClaudeactual; Codex47094199771 exactf461 running excludesWIP. PriorClaude3FAIL/e7+daaf and Codexunknown retained, no automaticretry/budget/guardchange/localNative/pushdispatch/newagents/threads. TASK028WORK/016held/LICENSEfac6/peerappends preserved.

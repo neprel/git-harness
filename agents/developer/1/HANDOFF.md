@@ -1,3 +1,31 @@
+# CURRENT TASK028 coherent Claude socket+existing-failure-data ready original review
+
+claude-short-socket-and-failure-data.md/sourcecontrols/verification. Manager
+approvedMac-onlysocketparent->existingcanonicalPRIVATEwork/samephasefilename/
+UID/allcommands+guards, Linuxunchanged. Actualrawroots ordinary113/import123B
+(earlier122wrong) >Apple sun_path104; actualordinaryAFUnix+Scenario.tmux refuse
+tooLong. SAMEsandbox basic+deepactualScenario.launch (Corecmdintercepted NO
+Native) privateTmux/ordinaryPythonpane0/serverstopped/externalchilddeny PASS/
+repeatJSONsame. Hostedexactstderr/allcause stillunknown/noactualacceptance.
+Import minimumfacts: existingvalidchildJSON attachedBEFOREsameassertnonzero/
+record_failure claude-imported; optionalbad/missingJSONcan'tmaskprimarynonzero/
+PASS, zeroalloracles/evidence required. Existingparent+childexception fields
+only. Failurepathsresolvedsetdedup same11x16KiB/nocountchange. Channels13closed
+finalframe/menu/controllerstepbooleans onlyfromexistingread+set, NOTNative
+consentreceipts/no newread/key/probe/rawframe/guarddeadline. WholemoduleAST
+reversals/runtime+workflow+support+budgets+node-selection exacte f461.
+4138PASS18NativeDeselected90.67%117.92/324focus9.49/Ruffformat10/lint/mapPASS;
+prior111runtimepackagebytes unchanged/no extrabuild. Sourcecommit+original
+reviewnext beforeanymanagerClaudeactual. CodexHTTPsource930accepted0c +
+selector52acceptedf461; ONEactual47094199771 explicitf461 running (job144210721184/
+Linuxskip), EXCLUDESnewClaudechanges. Collectexactcompletedproof using
+/tmp/task028-save-codex-http-result.py ONCE (O_EXCLraw, artifact1expected),
+unknownuntilfinal/no developerNative/retry/pushdispatch. PriorCodex24e+7077
+unknownFAIL preserved, Claudee1 3FAIL158.12 e7/daaf preserved. Cycleinventory893
+only/no policy/code/run; coherentproposalaftercomponents. TASK028WORK/016HELD/
+Pi2567Agy902OC11878accepted/LICENSEfac6/ownerfiles+peerfiles preserved/
+noagents/threads/nativecoordinationonly.
+
 # CURRENT TASK028 Codex acceptedHTTPfix+selector ready final original review
 
 HTTP930 SOURCEaccepted0c082266:4117full/independent90focused/knownnon-daemon
