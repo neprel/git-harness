@@ -1,3 +1,25 @@
+# CURRENT actual47212874287 FINAL1PASS2FAIL227.00s ready original evidence review
+
+Exact22889b185db8ed238ccac40cd9e1281dfac5ec72 attempt1/
+Mac144634599375FAIL/Linux144634602417directskip. Evidence probes/TASK-028/
+hosted-intel-claude-ingress-menu/result.md +case-status/agreement/schema/mapping.
+Art15777716921 ZIP1615B SHA9590eea6e0f8faf4e37bd5068d65ace080066f710bd0b77d31b23a29313ae046.
+Private0600raw42305B SHA12abebfe7db3e77234985a97e5acd84ab26931c7b73b51943a117ec8ad53d014.
+ONEclosedstdout0unavailable/exactemitter+pure9constants3helpersmatch/bothboundaries/
+33numeric34bool7text/minmax/3cases4frames16KiB. Collector /tmp/task028-save-claude-
+ingress-menu-result.py FINALIZED NEVERrerun.
+ChannelsPASS test_channels_existing_tui fromexactmanifestnodes/closedF.F/twofailed
+IDs/counts (notabsencealone). ExistingDarwinfunctionalEnd/history/worker0/normal
+Nativeexitbeforecleanup assertions held; NO fullClaude/task/cycle acceptance.
+NohistoricalDNSproof. OrdinaryRuntimeError565 MESSAGE0->5 sameuncertain/tmux/
+textpasted-refusal; postpasteframe/exactpredicateunknown/no retry. Imported179
+optionsRuntimeError/headerpassed/cachedcounts1/1/0/samefilteredregion. Narrow
+incompletewaitdidNOTadmitactualfailingframe; rawcontext/selection/causeunknown.
+Taskupdated; commit evidence then native ORIGINALreviewer+manager exactresult.
+Awaitactualverdict/sourcelead; no newsource/Native/retry/acceptance. OldFAILs/
+fourcomponents/sourceacceptances/028WORK016held/cycleGATEDfullClaude/LICENSEfac6/
+ownerpeer intact.
+
 # CURRENT managerONEactual47212874287 RUNNING exact22889b18; freshcollectorREADY
 
 Exact22889b185db8ed238ccac40cd9e1281dfac5ec72 attempt1/

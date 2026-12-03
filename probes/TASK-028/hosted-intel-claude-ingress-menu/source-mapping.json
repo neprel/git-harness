@@ -1,0 +1,46 @@
+{
+  "head_sha": "22889b185db8ed238ccac40cd9e1281dfac5ec72",
+  "source_sha256": {
+    "works/tests/native/claude/controller.py": "3d44f79cdcbc439146f3d48bdb03b38de8c6d460abec87d194fbea098d98c507",
+    "works/tests/native/claude/failure_projection.py": "d39eb8fbd0c8e15ebfb81b9a66a0720b479f9c33ec68fa5fb5a0c64e4226a9e4",
+    "works/src/git_harness/harnesses/claude/channel_server.py": "63f943b236d866a2ac0e9cb5fd8c20622743625792361aff576c405284b9f431",
+    "works/scripts/run_native.py": "83aaf933c7432775108221b7e091dba9045ea523f04ac02d3134a005dc2aa445",
+    "works/tests/support/acceptance.py": "c85dd861ec90ccdd8873bc9da642361d92eb1ec4cd924a18e30e7842128c9050",
+    "works/tests/native/acceptance.json": "1cba96231bd83ad6dd1a96e96481817d211b00589911c3f87cbfbee893cd854b",
+    "works/tests/native/test_claude.py": "c674819a31ac2a234e30b9697aa6a0172c9a29844df256e1ea4410808ebd11f0",
+    "works/src/git_harness/tmux.py": "47cb29e9896899a2db0f1c96e851321b036541e08f0db80b932aa8f6c39fb997",
+    "works/tests/native/claude/channel_capsule.py": "e68aa8423cee76db6739589f37f7dc968b38e8cf120f584e9e679cca8441256b",
+    "works/tests/native/claude/channel_darwin.py": "b5b53f03b69080d9f8339ce1a9e28916ff955d71265ba2324c8020b56138b6c1"
+  },
+  "ordinary": {
+    "source_file": "controller.py",
+    "source_line": 565,
+    "command_kind": 2,
+    "operation": 4,
+    "expected_exit": 0,
+    "actual_exit": 5,
+    "cli_status": "uncertain",
+    "cli_transport": "tmux",
+    "cli_reason": "text pasted; submission unverified",
+    "meaning": "same post-paste safe(message) refusal before this invocation Enter; precise predicate/physical cause unknown; no retry"
+  },
+  "imported": {
+    "source_file": "controller.py",
+    "source_line": 179,
+    "option_counts": [
+      1,
+      1,
+      0
+    ],
+    "meaning": "strict option RuntimeError remains; generated incomplete-wait did not admit failing frame; specific unsupported/malformed/selection/context reason unretained; filtered region not full frame"
+  },
+  "channels": {
+    "test_node": "tests/native/test_claude.py::test_channels_existing_tui",
+    "status": "passed",
+    "meaning": "existing actual Channels test and its lifecycle/history/normal-exit assertions passed THIS run; no failure tag needed for pass",
+    "prior_outer_budget_expiry_not_rewritten": true,
+    "physical_prior_DNS_timing_not_proven": true,
+    "darwin_functional_mode_source_and_x86_64_branch_verified": true
+  },
+  "actual_acceptance": false
+}

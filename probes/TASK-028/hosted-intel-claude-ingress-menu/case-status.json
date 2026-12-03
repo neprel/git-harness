@@ -1,0 +1,19 @@
+{
+  "source_head": "22889b185db8ed238ccac40cd9e1281dfac5ec72",
+  "selected_nodes_in_executed_order": [
+    "tests/native/test_claude.py::test_owned_core_ordinary",
+    "tests/native/test_claude.py::test_channels_existing_tui",
+    "tests/native/test_claude.py::test_imported_core_context"
+  ],
+  "closed_progress": "F.F",
+  "closed_failed_nodes": [
+    "tests/native/test_claude.py::test_owned_core_ordinary",
+    "tests/native/test_claude.py::test_imported_core_context"
+  ],
+  "statuses": {
+    "tests/native/test_claude.py::test_owned_core_ordinary": "failed",
+    "tests/native/test_claude.py::test_channels_existing_tui": "passed",
+    "tests/native/test_claude.py::test_imported_core_context": "failed"
+  },
+  "method": "exact source manifest order/dedup/shared exclusion + closed pytest progress/failed IDs +3tests2fail1pass0error0skip"
+}
