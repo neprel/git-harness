@@ -1,0 +1,28 @@
+{
+  "artifact": {
+    "id": 15692439392,
+    "node_id": "MDg6QXJ0aWZhY3QxNTY5MjQzOTM5Mg==",
+    "name": "macos-pi-1",
+    "size_in_bytes": 887,
+    "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15692439392",
+    "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15692439392/zip",
+    "expired": false,
+    "digest": "sha256:1eb6a877dfb6cfb370dce9b4b8380b812c8f7c0bf996b47b6ed53d5580e3dc4b",
+    "created_at": "2026-12-03T06:30:32Z",
+    "updated_at": "2026-12-03T06:30:32Z",
+    "expires_at": "2026-12-10T06:30:31Z",
+    "workflow_run": {
+      "id": 47050248564,
+      "repository_id": 1472945224,
+      "head_repository_id": 1472945224,
+      "head_branch": "main",
+      "head_sha": "866612a2cb03256a84826b0ba578fbb27a165030"
+    }
+  },
+  "zip_sha256": "1eb6a877dfb6cfb370dce9b4b8380b812c8f7c0bf996b47b6ed53d5580e3dc4b",
+  "zip_bytes": 887,
+  "report_sha256": "42a9fe9942f26fbb23607c1715e7df04c711fa55e31eaf460f602c6a5c89bb25",
+  "members": [
+    "macos-pi.json"
+  ]
+}

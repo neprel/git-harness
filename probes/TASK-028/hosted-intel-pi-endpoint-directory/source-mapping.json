@@ -1,0 +1,48 @@
+{
+  "run_id": 47050248564,
+  "head": "866612a2cb03256a84826b0ba578fbb27a165030",
+  "failing_controller_line": 406,
+  "failing_predicate": "busy and busy[1].status == busy and busy[1].safe_queue",
+  "observed": {
+    "trust_prompt_seen": true,
+    "trusted": true,
+    "view_exited": false,
+    "warn_native_context": false,
+    "warn_native_mode": false,
+    "warn_native_parent": false,
+    "warn_native_command": false,
+    "warn_native_route": false,
+    "warn_native_resource": false,
+    "warn_native_changed": false,
+    "warn_native_build": false,
+    "warn_native_operation": false,
+    "warn_helper_failed": false,
+    "warn_startup": false,
+    "helper_operation": null,
+    "helper_kind": null,
+    "helper_site": null,
+    "helper_line": null,
+    "helper_caller": null,
+    "helper_caller_line": null,
+    "target_present": true,
+    "owner_present": true,
+    "owner_alive": true,
+    "probe_available": null,
+    "probe_idle": null
+  },
+  "source_order_prior_milestones": [
+    "initial idle observed",
+    "Core check available/SID equal",
+    "wrong owner delivery unavailable",
+    "Core seed message exit5",
+    "provider-held marker observed"
+  ],
+  "source_interpretation": "state completed probe normally then returned None because available None; concrete exception/phase/physical cause not exported",
+  "source_sha256": {
+    "works/tests/native/pi/controller.py": "b284fc84a63b245a3235134af266a943f156be0075efb7a05c32ba657a1ebba3",
+    "works/src/git_harness/harnesses/pi/managed.py": "aed9d2afd920094c91970572655ec8a149e8f0b76df4b83514e8f7e6199b0f03",
+    "works/src/git_harness/harnesses/pi/protocol.py": "1991b0bdfdda9319b58413b669e7ca132a9b34f98e2ed0d3673d996aa7c8eadb",
+    "works/src/git_harness/harnesses/pi/extension.ts": "c4dff7195040ac731046c96f4d1077a6c14a4415967c321dcedf599ebf0fc425"
+  },
+  "native_client_invocations_by_collector": 0
+}

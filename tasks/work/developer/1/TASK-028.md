@@ -2953,3 +2953,58 @@ plusJSON/2logs. OrdinaryaliasCorepathcounterexample reproduced; actualhostedraw
 endpoint/cause/fullregistration unclaimed. No sourceblocker to managerselected
 existingPi actual; no Native/run/retry/push/dispatchauthorization. OldFAILs/
 Agy902OC11878 retained/028WORK/PiCodexClaude+cyclepending/016held/LICENSEpreserved.
+
+
+### Pi canonical created endpoint directory validation started — manager/1
+
+Reviewer partial PASS390c977b; ready866612a2cb03256a84826b0ba578fbb27a165030
+pushed main. ONE _native-acceptance.yml workflow_dispatch47050248564, exact head
+API verified/Mac Pi existing node running/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/47050248564).
+Developer preserves exact artifact/results; reviewer independently checks same
+proof. No repeat dispatch/raw hosted alias or full compatibility claim.
+One created-directory realpath expression only; same socket/permissions/peer/
+cleanup/path-validator/budgets. Prior Pi failures/Agy902/OC11878 retained,
+TASK028 WORK/CodexClaude+all-five cycle pending/TASK016 held, owner edits untouched.
+
+
+### Pi canonical endpoint actual independent mapping — reviewer/1
+
+Verified47050248564 exact866612a2/attempt1/art15692439392/ZIP1eb6a877/raw50850B
+SHA621dfdff/mode0600/1FAIL68.40s/noouter165expiry. Controller406 busy/safequeue
+assertion afterinitialidle/publiccheck/initialmessageexit5/provider-held gates
+passed. Lasttarget/owner/aliveTrue; probeavailableNone/idleNone means QUERIED
+unknown here (notunqueried), underlyingcurrent/selection/protocol errorunexported;
+no busy/idle/safequeuefalse or physicalcause verdict. No startupwarningobserved.
+[Full review](../../../../probes/TASK-028/pi-endpoint-directory-actual-review.md)
+plusJSON; sameartifactbytes independentlyverified. ActualPi fullscenarioFAIL,
+sourcecontrols retained/no correction/run/retry/guardbudgetrelaxation authorized.
+PriorPiFAIL/Agy902OC11878/028WORK/016held retained. Peer-dirty append leftunstaged.
+
+
+### Pi registered/initial idle passed; busy probe unknown investigation
+
+Reviewer verified47050248564 exact866/art15692439392 ZIP1eb6a877 oneFAIL68.40s.
+Initial registration/idle/publiccheck/first message exit5/provider-held passed;
+controller406 busy/safequeue fails after queried UNKNOWN probe with target/owner/
+alive true. Not unqueried, and not evidence busy/queue false or socket/title cause.
+Developer investigates exact probe/current/selection chain under held response,
+source reproduction or narrow existing-catch fixed classification. Preserve
+unknown semantics/guards/budgets; no new run or broad diagnostic framework.
+Reviewer task append preserved next owned metadata; TASK028 WORK/TASK016 held.
+
+
+### Pi endpoint actual progresses to seed, busy probe UNKNOWN — developer/1
+
+Run47050248564 exact866612a2/art15692439392/ZIP1eb6a877 verified1FAIL68.40s/
+noouter165timeout. Controller406 busyassert afterinitialidle/Corecheckavailable+
+SID/wrongownerUNAVAILABLE/seedmessageexit5/provider-held marker. TargetTrue/
+ownerTrue/aliveTrue; probeAVAILABLE None/idleNone were QUERIED UNKNOWN, not
+unqueried. No observedstartupwarnings/helpermetadata; exactprobeexception/phase/
+SDK/peer/budget/historycauseUNKNOWN. Laterqueue/reload/history/contextnotreached.
+[Qualified proof/source mapping](../../../../probes/TASK-028/hosted-intel-pi-endpoint-directory/assessment.md).
+Raw0600/50850B/SHA621dfdff. Originalreviewer SAMEartifact; propose coordinated
+TESTONLY already-called selection/current/knownwriter caught-error fixedphase/
+kind/site scalars ifneeded, exactcalls/results/exceptions/budgets unchanged;
+no productinterfacechange/newrun/behaviorfix/guardweakening. TASK028WORK/016held/
+oldPiFAIL/Agy902OC11878/LICENSE retained.

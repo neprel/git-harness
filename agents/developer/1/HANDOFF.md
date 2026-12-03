@@ -1,3 +1,20 @@
+# CURRENT TASK028 Pi47050248564 FAIL busyprobeUNKNOWN afterregistration+seed
+
+Exact866612a2/art15692439392/ZIP1eb6a877 verified1FAIL68.40/no165timeout.
+Controller406 busyassert afterinitialidle/Corecheckavailable+SID/wrongowner
+UNAVAILABLE/seedmessageexpectedexit5/provider-heldmarker. TargetTrue/ownerTrue/
+aliveTrue; finalprobeavailableNone/idleNone wereQUERIEDUNKNOWN notunqueried.
+StartupwarningsFalse/helpermetadataNone observed; exactprobephase/exception/
+physicalSDKpeerprofilebudgethistorycauseUNKNOWN. Laterqueue/reload/history/
+contextnotreached/nofulltask/admission/once/normalexitclaim. Safehosted-intel-pi-
+endpoint-directory assessment/mapping/provenance; raw0600/50850B/SHA621dfdff.
+Commit+manager/originalreviewerSAMEartifact/no replay. Nextsource mapselection/
+current/knownwriter unresolvedcatch paths; propose TESTONLY existingcalls fixed
+phase/type/site observation w/exactcalls/results/exceptions/order+reportscalars,
+no productProbeResult/CLIchange/raw/newNativequery/read/clock/poll/retry/framework/
+behaviorfix/budgetguardchange. Manager exactscopecoordination+originalreview
+beforeactual. OldPiFAIL/Agy902OC11878/028WORK/016held/LICENSEfac6 retained.
+
 # CURRENT TASK028 Pi ownedendpointdirectory canonicalization ready review
 
 Managerapproved ONEexpression realpathSync(mkdtempSync("/tmp/gh-pi-")) before
