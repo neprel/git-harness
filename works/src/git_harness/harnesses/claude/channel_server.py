@@ -6,6 +6,7 @@ import uuid
 from contextlib import suppress
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from socketserver import TCPServer
 
 import psutil
 
@@ -19,6 +20,10 @@ from .history import _dump, _json
 class Ingress(HTTPServer):
     allow_reuse_address = False
     request_queue_size = 1
+
+    def server_bind(self):
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
 
     def __init__(self, wire):
         super().__init__(("127.0.0.1", 0), Handler)

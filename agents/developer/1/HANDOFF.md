@@ -1,3 +1,27 @@
+# CURRENT Ingress numeric bind +incomplete menu wait source ready original review
+
+Managerdirectauthorized concretecorrections, no proposal gate. See probes/
+TASK-028/claude-ingress-menu-implementation.md +claude-ingress-source.json/
+claude-ingress-lookup.json/claude-paste-menu.json/claude-ingress-bind-distribution.json.
+RuntimeONLYTCPServerbind+numericnameport removesunusedgetfqdn; ordinaryslow16s
+vs15budget/forbiddenlookup counterfailsold, correctedcapturepublish+HTTP200
+unavailable/normalclose samebudgets/identity/path/port. NOhostedDNSproof.
+TesthelperONLYexactgeneratedheader+incompleteknownrows ->noinput/freshframe
+underoriginalstartupdeadlines. Foreign/duplicate/malformed/wrongunknowncomplete
+selectionrefuses; completeoriginalparser/index2/keysunchanged. RealRendererpartial
+->complete verified4frames/oneSYNTHcallback; nevercomplete7framesTimeout0inputs;
+foreign/duplicate/malformedrefuse. Actualinput/Native0. Bothclasses+callers tested.
+MESSAGE33chars1NL belowpinned800/>2NL at40rows, sourceguidehelperfalse;18retained
+composerobservations/twoUnicode multilinePASS. Postpasteframeunknown; NOmatcher/
+observation/foreground/metadata change/collapsedtoken substitution.
+4622PASS119.39s90.95%/266focus3.50/20new/Ruffformat4/mapworkflow/sourceASTPASS.
+Freshwheela7108e0c/sdist698b42e4 current111exactBOTH29distPASS (tests excluded).
+Taskupdated; commit scopedsource/evidence then native ORIGINALreviewer+manager
+exactsource. WaitcoherentSOURCEreview BEFOREmanagerONEactual. Alloldcollectors
+FINALIZED/same33numeric34bool7text2048Btag/1MiB/3case4frame16KiB/purevalidator.
+Prior47206733910 remains3FAILcdfdca90, oldfailures/fourcomponents/sourceacceptances
+retained/028WORK016held/cycleGATED/LICENSEfac6/ownerpeer intact.
+
 # CURRENT actual47206733910 FINAL3FAIL232.26s evidence4f11a224 SUBMITTED review
 
 Exactb56c1dd70c1a95f22c6892e3bf8133b0ee5541a8 attempt1/

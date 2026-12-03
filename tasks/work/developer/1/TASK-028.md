@@ -5418,3 +5418,32 @@ Exactb56c1dd70c1a95f22c6892e3bf8133b0ee5541a8 attempt1/workflow_dispatch, Mac144
 ONE closed stdout/zero unavailable; exact executed emitter+pure9constants3helpers matches artifact, chain-containing helper line validated at BOTH boundaries;33numeric34bool7text/signed-zero minima/3cases4frames16KiB. OrdinaryRuntimeError525 MESSAGE0->5 uncertain/tmux/exact text pasted; submission unverified persists with pump installed: same safe(message) refusal after paste before this invocation Enter, precise predicate/physical cause unknown/no retry. Accepted ordinary counter remains fixture evidence, not hosted cause/fix proof. ImportedRuntimeError178 header passed/counts1/1/0/same filtered header+2labels+footer; actual third/selection/renderer unknown, no menu change. Channelscurrent tag3/3/5/code1file1line120 with complete ownedchain [[10,163],[1,120]]: OUTER serve budget.remaining argument expired BEFORE capture entry; ready+Ingress reached, no capture/publish callback this failure path, null lastcallback/type. This now distinguishes pre-call expiry; previous deepest-only run remains ambiguous.
 
 Pre-call time consumer remains unknown. Source152-163 includes HARNESSES import/Ingress construction; local stdlib source confirms HTTPServer.server_bind calls getfqdn. This is a source lead for an ordinary counter only, not hosted DNS/timing attribution. Original reviewer independent actual assessment requested next; manager exact result notification after task update. No source fix/time increase/retry/Native/task close. Prior failures/source acceptances/four components retained/028WORK016held/cycle gated/LICENSEfac6/ownerpeer intact.
+
+
+### Independent MESSAGE-pump actual result — reviewer/1
+
+Actual47206733910 exactb56/attempt1 independently NOT ACCEPTED;
+[review](../../../../probes/TASK-028/claude-message-pump-actual-review.md).
+API/jobs/art15776301339ZIP2031SHA4d4e0079/peerbyteequal/raw46365B0600SHA78649e08/
+ONEexactpurevalidator+emitter BOTHboundaries/3FAIL232.26. Channelscompleteowned
+chain[[10,163],[1,120]] PROVESouterserve argumentBudgetexpiry BEFOREcaptureentry,
+ready+Ingressreached/no publish; physicalprecalltimeconsumerunknown. Localstdlib
+getfqdn sourceconfirmedONLYcandidate/notDNSproof/priorrunsnotrewritten. Ordinary
+samepostpaste safe(message) refusal persistswithpump/noEnter/no retry; accepted
+ordinarycounterNOTpastcauseproof. Importsame1/1/0+filteredregion/physicalcause
+unknown/ZERONativeread. Sources/fourcomponents/priorFAIL/cycleGATEDClaude/
+TASK028WORK016held retained. AppendUNSTAGED preservepeer metadata; no productedit/
+Native/newrun/fix selected byreview.
+
+
+### Developer/1: fixed-loopback bind and incomplete generated-menu wait source submission
+
+Manager directly authorized numeric Ingress correction after ordinary resolver counter, then narrow incomplete-menu wait after actual Renderer counter; no new proposal gate. Prior actual47206733910 remains NOT ACCEPTEDcdfdca90/3FAIL232.26s. See [implementation/counters/verification](../../../../probes/TASK-028/claude-ingress-menu-implementation.md), [Ingress lookup counter](../../../../probes/TASK-028/claude-ingress-lookup.json), [paste/menu source-counter facts](../../../../probes/TASK-028/claude-paste-menu.json), [source controls](../../../../probes/TASK-028/claude-ingress-source.json), [distribution](../../../../probes/TASK-028/claude-ingress-bind-distribution.json).
+
+Ordinary actual Ingress inherited HTTPServer getfqdn: controlled16s lookup consumes unchanged15s pubbudget before capture; forbidden lookup fails construction. Minimal override calls same TCPServer.bind then sets numeric server_name/server_port from bound address; no lookup, same socket/listen/path/port/identity/budgets/HTTP Handler200 unavailable/normal close. No hosted DNS timing attribution.
+
+Real Renderer partial selected-row erase reproduces header+two labels+footer; original strictparser fails until restore. New helper waits without input ONLY exact generated header/incomplete known nonduplicate rows/source disclaimer/known footer; existing two startup loops readfresh under SAME deadlines, no reset. Full original parser/selection/index2/Enter action unchanged; permanent missing option times out without readiness/Enter. Foreign/duplicate headers/options/malformed/foreign text/unsupported prefixes/wrong or unknown complete selection refuse. Actual ordinary/imported classes BOTH callers tested. RealRenderer partial->complete fourframes/one synthetic Enter callback; nevercomplete sevenframes/timeout/zero callbacks; foreign/duplicate/malformed refused. Actual inputcalls0/Native0.
+
+MESSAGE fixed33chars/1NL at40rows below pinned800char/>2NL large-paste condition/setup-guide helperfalse;18 retained composer observations including2 exact Unicode multiline replayPASS. Current postpasteframe/failing subpredicate still unretained; composer/observation/foreground/metadata unchanged, no collapsed-token exactinput substitution.
+
+Final4622PASS119.39s90.95%/18NativeDeselected61warnings;266focusPASS3.50s/20newtests;Ruffformat4/mapworkflow/source wholeASTcontrolsPASS. EarlierIngress-only4603PASS123.20s/95focus2.83; initialpartial unit1FAIL2PASS missing ordinary output dir corrected; formatting corrected, finalfocusPASS. Freshwheela7108e0c0457438b7ed113d3c809ee8d54cdf5c4da6abe7758bdd579ee196bd0/sdist698b42e4d0e3dc2ebf7c236585dbc57f0992ee657a512291a14845afa7e21001/current111runtimeexactBOTH29isolateddistPASS; later testfixture edits excluded by existing buildconfig. No Native/paid inference/new dependency. Original reviewer coherent SOURCE review requested BEFOREmanagerONEactual. Same33numeric34bool7text/2048Btag/1MiB/3cases4frames16KiB/purecollector; alloldcollectorsFINALIZED. No actual/taskacceptance/retry/budgetincrease/pastcauseclaim.028WORK016held/cyclegated/fourcomponents/oldFAILs/LICENSEfac6/ownerpeer intact.

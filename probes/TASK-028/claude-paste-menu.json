@@ -1,0 +1,96 @@
+{
+  "pinned_sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c",
+  "bounded_source_ranges": [
+    {
+      "start": 207744030,
+      "end": 207744070,
+      "sha256": "c639a176489100fa0eda8f8f55c4db06e3ca6d028d4c1e4edd399ea24cbd19de"
+    },
+    {
+      "start": 223800680,
+      "end": 223800760,
+      "sha256": "4a97f6381d24f4ea7917e42e11ca4158c88f6757253ac84bf89ba55aa53320d2"
+    },
+    {
+      "start": 223820430,
+      "end": 223821300,
+      "sha256": "0b05bc8ad79f159a04f50336604ad9ab5640853b5c4ae16184ab7e94637a58ca"
+    },
+    {
+      "start": 201868300,
+      "end": 201868400,
+      "sha256": "729f36f7913eef7dc1e82bda4783c1e12bbe0a2359559a87eb0f002ec5b37c81"
+    },
+    {
+      "start": 200472730,
+      "end": 200472950,
+      "sha256": "b9568a690e1320cc0660bc214f40a5dbc79f7aba2305d71206eab65ec5f3cd7c"
+    }
+  ],
+  "fixed_payload_characters": 33,
+  "fixed_payload_newlines": 1,
+  "source_collapse_character_threshold": 800,
+  "source_newline_threshold_at40rows": 2,
+  "source_setup_guide_link_condition_false": true,
+  "fixed_payload_large_paste_condition_at40rows": false,
+  "retained_composer_records_checked": 18,
+  "retained_exact_multiline": [
+    {
+      "source": "native-tmux-composer295/tui-controller.json",
+      "source_sha256": "32fa1d93c654cd1bae7c1ade534c00fa160e906e80c6bf4b2f8e5aaaa4132ef6",
+      "selector": "snapshots.pasted-unicode-multiline",
+      "exact_match": true
+    },
+    {
+      "source": "native-tmux-explicit295/tui-controller.json",
+      "source_sha256": "b4336d33fb32babd5eb6b2a25123d95cbcca87911d3bff4c23ca3f15888c78d3",
+      "selector": "snapshots.pasted-unicode-multiline",
+      "exact_match": true
+    }
+  ],
+  "fixture_sha256": "88d9fa7eacefad61354af36b968a85287c1455ce21b170e5b52c876f6b452702",
+  "ordinary_partial_menu_region": [
+    "New MCP server found in this project: git-harness",
+    "  Use this MCP server",
+    "  Use this and all future MCP servers in this project",
+    "Enter to confirm \u00b7 Esc to cancel"
+  ],
+  "partial_menu_wait_without_input": true,
+  "actual_startup_real_Renderer": [
+    {
+      "completes": false,
+      "same_deadline": 1,
+      "frames": 7,
+      "synthetic_Enter_callbacks": 0,
+      "result": "TimeoutError"
+    },
+    {
+      "completes": true,
+      "same_deadline": 1,
+      "frames": 4,
+      "synthetic_Enter_callbacks": 1,
+      "result": "verified-fixture-ready"
+    }
+  ],
+  "invalid_real_Renderer": [
+    {
+      "case": "foreign",
+      "refused": true,
+      "input_callbacks": 0
+    },
+    {
+      "case": "duplicate",
+      "refused": true,
+      "input_callbacks": 0
+    },
+    {
+      "case": "malformed",
+      "refused": true,
+      "input_callbacks": 0
+    }
+  ],
+  "completed_menu_original_selected_index": 2,
+  "input_calls": 0,
+  "native_invocations": 0,
+  "qualification": "source and existing observations only; ordinary partial repaint reproduces filtered symptom, not hosted cause. Original matcher/menu parser/selection predicates unchanged; bounded caller wait only."
+}

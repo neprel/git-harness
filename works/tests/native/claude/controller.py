@@ -63,6 +63,11 @@ _spec.loader.exec_module(_probe_observer)
 PAYLOAD = "TASK012_CORE_世界\nexact second line"
 UNSENT = "TASK012_UNSENT"
 FIXED = "TASK012_FIXED_REPLY"
+_MANAGED_MCP_OPTIONS = (
+    "Use this MCP server",
+    "Use this and all future MCP servers in this project",
+    "Continue without using this MCP server",
+)
 
 
 def _with_pty_pump(view, callback, *arguments):
@@ -147,11 +152,7 @@ def _message_command(arguments, timeout, directory):
 def managed_mcp_selection(text, state=None):
     """Recognize only the observed generated-project managed-server consent."""
     lines = [line.strip() for line in text.splitlines()]
-    options = (
-        "Use this MCP server",
-        "Use this and all future MCP servers in this project",
-        "Continue without using this MCP server",
-    )
+    options = _MANAGED_MCP_OPTIONS
     if state is not None:
         with suppress(Exception):
             counts = [
@@ -182,8 +183,47 @@ def managed_mcp_selection(text, state=None):
     return selected[0]
 
 
+def _incomplete_managed_mcp(text):
+    lines = [line.strip() for line in text.splitlines()]
+    header = "New MCP server found in this project: git-harness"
+    if [line for line in lines if line.startswith("New MCP server found in this project:")] != [
+        header
+    ]:
+        return False
+    rows, other, selected = [], [], []
+    for line in lines[lines.index(header) + 1 :]:
+        if not line or line == "Enter to confirm · Esc to cancel":
+            continue
+        option = line.removeprefix("❯ ")
+        if option not in _MANAGED_MCP_OPTIONS:
+            other.append(line)
+            continue
+        rows.append(option)
+        if line.startswith("❯ "):
+            selected.append(option)
+    # Only the pinned generated disclaimer may accompany incomplete option rows.
+    if " ".join(other) not in (
+        "",
+        "MCP servers may execute code or access system resources. All tool calls require approval. "
+        "Learn more in the MCP documentation.",
+    ):
+        return False
+    counts = [rows.count(option) for option in _MANAGED_MCP_OPTIONS]
+    return (
+        all(count <= 1 for count in counts)
+        and any(count == 0 for count in counts)
+        and selected in ([], [_MANAGED_MCP_OPTIONS[2]])
+    )
+
+
 def decline_managed_mcp(text, state, keys):
-    if managed_mcp_selection(text, state) != 2:
+    try:
+        selected = managed_mcp_selection(text, state)
+    except RuntimeError as error:
+        if error.args == ("unexpected MCP consent options",) and _incomplete_managed_mcp(text):
+            return False  # Both callers obtain a fresh frame under their original startup deadline.
+        raise
+    if selected != 2:
         raise RuntimeError("optional managed MCP decline is not freshly selected")
     if not state.get("mcp_declined", False):
         keys("decline-optional-managed-mcp-server", "Enter")
