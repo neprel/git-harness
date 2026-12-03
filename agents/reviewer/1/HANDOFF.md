@@ -5,6 +5,30 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK028 reviewer e1d8e444 SOURCEONLYACCEPT Claude bb91e183/e2e7decc
+identical works/.github.4104PASS18NativeDeselected90.67%/327focused/Ruffformat18/
+workflow/map/freshbuild111exact/29dist. Confined unprivilegedwildcard443 canonicalTLS/
+wrongname refusal/childexternaldeny/HTTP0/joined reproduced; ordinary GRANDCHILD
+(nonparentobserver)0positive/7refused. Same rawNative/no supervisor/historybefore
+manual/PIDbirth/timer0/noforcedcleanup; Linuxtraceexact/sender-orderunknownMac.
+Approved existingimport2to3nodes BOTHOS, ledger1375/inside4553 reconciled. Review
+probes/TASK028/claude-macos-port-review.* (actual path TASK-028); no actualClaude.
+Taskpeer-dirty appendleftUNSTAGED: peersnotified preserveinnextownedcommit.
+
+CURRENT TASK028 Codex secondactual reviewed2b67748b, executormetadata8931740b:
+47084941230 exact7077/attempt1/art15708178673 ZIP3566d6fb...1a85175b independently
+verified/private raw35379B SHAc0b03337...cf3541 matchespeer. Typedouterroot.wait
+TimeoutExpired1134/exit4, NOcounts/stage/innerexpiry/cleanup/cause inferred.
+ActualCodexNOTaccepted; source7077 retained/first0807failureunknown. Review
+codex-file-capture-actual-review.*. StdlibThreadingHTTPServer daemonTrue so no
+RejectProxyfixpremise. Developerordinarycounter: proxyidlecloseRETURNS/provider
+idletimeout1RETURNS; providerpartialline dripkeepshandleraliveuntilrelease.
+Manager authorizes MINIMUM OfflineProvider acceptedowned socket lifecycle ONLY,
+retainnon-daemonjoins/no budget/guard/quota/framework changes. Await exactsource
+submission+normal/partial/pending/race/error/repeat/allthreadsjoined independent
+review. No actualrun/retry/newdiagnostic framework. TASK028WORK/016held, previous
+Agy/OC/Pi partialactualacceptances preserved; ownerLICENSE/AGENTS/peerchanges intact.
+
 CURRENT TASK016 exact97ffdfa2 CYCLEPREREQSOURCE/CONTROLSPASS. NormalClaude same
 guardedconfigure_owned_hooks/freshMCPabsence; other4publicconfigureASTequivalent.
 ExistingClaudeMCPdiagnostic fullrealconfigure BEFOREFirstView; allmenu/selector/
