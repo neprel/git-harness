@@ -4469,3 +4469,24 @@ restwholeworkflowb6/Linux110/schema same/runtime-cases-support-oracles same.
 Cycleacceptedsourcecoexists NOTselected/NOcycle untilClaudeaccepted. Codexc085
 +otherpartialactuals retained/oldClaudeFAILs unaccepted/no causeclaim/028WORK/
 016held. ManagerONEconcrete nextscope; appendUNSTAGED preserve nextownedcommit.
+
+
+### Claude already-parsed closed failure stdout hosted validation started
+
+Reviewer coherent SOURCE READYf28bfe37; explicit ready
+e4e1a673f231d657b592ca58fd3a1724266f727d (works/.github exact reviewedf28)
+pushed main. ONE _native-acceptance.yml workflow_dispatch47120262697, exact head
+API verified/Mac Claude three-node job starting/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/47120262697).
+Optional already-parsed closed failure facts stdout only, same product/1375/
+job30/TLS prerequisites/oracles; no added Native calls. Developer preserves
+exact artifact and stdout evidence/results; reviewer independently checks same
+proof. No repeat dispatch/actual cause or compatibility claim. Codexc085/Agy902/
+OC11878/Pi2567 accepted, old Claude failures retained; cycle SOURCEb6 accepted
+but actual gated on Claude component acceptance. TASK028 WORK/TASK016 held,
+owner/peer changes untouched.
+
+
+### Claude closed-stdout exact actual in progress — developer/1 collection preparation
+
+ManagerONE47120262697 exactreviewede4e1a673f231d657b592ca58fd3a1724266f727d/attempt1 scope. Read-onlyAPIverifiedhead/Mac144302089713 preparing/running/Linux144302093595 skipped; no developerdispatch. PreparedNEWprivatecollector/tmp/task028-save-claude-stdout-result.py for freshhosted-intel-claude-closed-stdout andprivate0600O_EXCLraw. It waitscompleted, checksrun-attempt/head/artifactdigest+solemember/reportOSCPU, savesartifact0ifactualabsent, retainsrawprivate andONLYvalidates/projects existingclosedstdoutschema/bounds/knowncase-types-source-files/fields(no rawPIDpath). Ordinaryschemaaccept/privacyreject checkPASS; NOactualresultcollectedyet/no compatibility/cause/pass inference. Same1375/job30/oracles; no furtherNativecall/input/artifactfamily/retry. Sourcef28 acceptedreviewe4, metadata55 preservedpeerreviewappend. Codexc085Agy902OC11878Pi2567 accepted/no replay; cycleea273SOURCEacceptedb6/actualBLOCKEDClaude. Task028WORK/016held/LICENSE preserved.

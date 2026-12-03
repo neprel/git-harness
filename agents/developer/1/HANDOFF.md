@@ -1,3 +1,25 @@
+# CURRENT Claude exact47120262697 RUNNING; fresh collector prepared, NOT finalized
+
+ManagerONEClaudeclosedstdout validation47120262697 exact
+e4e1a673f231d657b592ca58fd3a1724266f727d/attempt1 (sameacceptedf28).
+Read-onlyAPIverifiedMac144302089713 preparing/running/Linux144302093595 skipped.
+Same3nodes/1375/job30/hostTLS/functionalnegativeoracles; NOdeveloperNative/dispatch.
+Fresh /tmp/task028-save-claude-stdout-result.py compile/schema privacy checksPASS.
+It checksstatus/head beforewrites; onCOMPLETION savesNEW
+probes/TASK-028/hosted-intel-claude-closed-stdout API/artifact/validatedclosedstdout,
+rawprivate0600/tmp/task028-intel-claude-closed-stdout-native.raw O_EXCLONCE.
+NOTfinalcollectedyet. Canpollstatus untilcompleted, DO NOTrerun afterfinalsave.
+Handlesartifact0, verifiesattempt/head/ZIPAPIhash/member/OSCPU; scansONLYexisting
+native_failure_facts closedJSON withstrictschema and16KiB bound, rawneverGit.
+Reportactualresult + first available source/selection facts withoutnewNativequery.
+Thenoriginalreview+managernextscope; no guessedproductfix/newUIinput/retry.
+Codexactualc085/Agy902OC11878Pi2567 acceptedNOreplay. Cycleea273 sourceacceptedb6,
+NOcycleactualuntilClaudeaccepted +managercoherentselection/exactscope.
+Old2ee3FAIL/uploadfoundONEthenENOTFOUND/API0/innerunknown +otherfails kept.
+Sourcef28/e4 independent4262PASS/161focus/90.67; no implementationpending.
+OwnerAGENTS/LICENSEfac6/managerHANDOFF excluded/peerTASK028appends preserved;
+TASK028WORK/TASK016held/native threadIDs same/no new agent or thread.
+
 # CURRENT Claude coherent source ACCEPTED e4e1a673; manager exact ONE scope pending
 
 Originalreviewer SOURCEACCEPT/READYf28bfe378aff25bd80688c51330216eedb75f5e9
