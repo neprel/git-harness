@@ -62,6 +62,9 @@ def fake_fdinfo(root, process, writer, line=None):
 
 @pytest.fixture
 def state(workspace, processes, monkeypatch):
+    # These records intentionally exercise the Linux procfs owner proof on any
+    # test host; real Darwin FD observations have separate controls.
+    monkeypatch.setattr(runtime, "sys", SimpleNamespace(platform="linux"))
     source = storage.materialize(
         WriteHistoryRequest(
             workspace.work, workspace.environment, (), ProjectionBoundary(0, 0, None), 1
@@ -403,6 +406,38 @@ def test_fd_metadata_scan_has_deadline_and_finite_inventory(state, monkeypatch):
         runtime.writer_active(state.candidate, Budget(1), expected_process=state.process)
     with pytest.raises(GitHarnessError, match="time budget"):
         runtime.writer_active(state.candidate, Budget(0), expected_process=state.process)
+
+
+@pytest.mark.parametrize("change", [None, "writer", "coordinator"])
+def test_darwin_successor_observation_keeps_coordinator_and_namespace_fences(
+    state, monkeypatch, change
+):
+    import fcntl
+
+    monkeypatch.setattr(runtime, "sys", SimpleNamespace(platform="darwin"))
+    observed = []
+
+    def writer(info, process, budget):
+        assert process == state.process
+        assert (info.st_dev, info.st_ino) == (
+            state.writer.stat().st_dev,
+            state.writer.stat().st_ino,
+        )
+        assert state.calls.count("process") == 1  # Exact server already checked.
+        with state.coordinator.open("rb") as coordinate, pytest.raises(BlockingIOError):
+            fcntl.flock(coordinate, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        observed.append(True)
+        if change:
+            path = getattr(state, change)
+            path.rename(path.with_name(path.name + ".old"))
+            path.touch()
+        return True
+
+    monkeypatch.setattr(runtime, "_darwin_fd_owned", writer)
+    result = adapter(state).probe(ProbeRequest(state.old, 1))
+    assert observed == [True]
+    assert result.available is (False if change is None else None)
+    assert state.calls.count("process") == (2 if change is None else 1)
 
 
 def test_registration_exception_is_not_installed_in_public_or_ordinary_adapters():

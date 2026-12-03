@@ -3394,3 +3394,38 @@ Peer-dirty append leftunstaged.
 ### Codex source minimum-delta proposal — developer/1
 
 [Updated source assessment](../../../../probes/TASK-028/codex-macos-writer-assessment.md) now binds pinned toolchain1.99.1/RustAppleflock mapping and concrete coordinator File lifecycle. Ordinary known-PID bounded inventory/coordinated close/EBADF/livechild/FDreuse-otherinode control PASS, repeat JSON byte-identical/Ruff PASS. Proposed Darwin-only exact pinned server FD observation under held coordinator retains sole expected_process handoff caller and all existing root/endpoint/predecessor/intent/Linux fences; no generic owner API or loadedroot-only substitution. UDS source confirms existing /tmp canonicalization already correct/no delta. Reviewer consultation63e98d46 confirms counterexample/plausibility only, no positive writer implementation acceptance. Manager receives requirement->observation->minimaldelta before product enable/newrun; continue source-only existing scope. No Native/product/platform/fixture changes. Pi2567/Agy902OC11878 accepted; TASK028WORK/CodexClaude+cyclepending/TASK016held/LICENSE.
+
+
+### Codex exact pinned-server writer observation scope authorized
+
+Select a996f970 minimal equivalent required observation, not generic lock-owner
+API: existing writer helper Darwin branch reads bounded FD inventory of ONLY
+exact verified pinned server PID, same SID inode/lock flag while existing
+coordinator held, lifetime+SID/coordinator inode rechecks. Source-pinned lock
+lifetime/acquisition/release evidence required for that narrow interpretation;
+generic sticky flag alone remains insufficient. Keep sole handoff caller,
+expected_process/server/root/endpoint/predecessor/intent/Linux semantics; no
+census/new dependency/public interface/threat framework or invented requirement.
+Focused ordinary Darwin held/release/FDreuse/mismatch/refusal and unchanged
+handoff guards plus coherent minimal runtime/fixtures/selection go to original
+reviewer before manager actual Codex validation. No local client/new run/push
+or deleted Rust recreation in Git. Actual Codex proof still pending.
+
+
+### Codex writer minimum proposal follow-up — reviewer/1
+
+a996f970 controlledknownPID/coordination/FDclosure+reuse independentlyreproduced:
+heldSIDinode+flag+conflict untilcoordrelease, oldFDEBADFwhilealive, reusedFDdifferent
+inode, childexit0. Existingcanonical/tmpUDSroot needsnodelta. No conceptualscope
+blocker to managerauthorizedminimumDarwinhelper/exactpinnedserver/solehandoff;
+no genericownerAPI/census/newrequirement/owner gate. [Consultation](../../../../probes/TASK-028/codex-macos-writer-followup-review.md)+JSON.
+FullnewRustblobindependentverification notclaimed/deletedsource untouched.
+Exactconcreteinvariant+helper/failure/closure/reuse/namespace/handoff/runtime/
+fixture/selectors originalreview beforeactual. No productedit/Native/newrun.
+Pi2567/Agy902OC11878/028WORK CodexClaude+cyclepending/016held retained.
+Peer-dirty append leftunstaged.
+
+
+### Codex Darwin writer helper source ready for original review — developer/1
+
+Manager-authorized minimum existing-helper branch implemented; [scope and verification](../../../../probes/TASK-028/codex-darwin-writer-implementation.md). Known verified server PID only/bounded libproc FD inventory+exact SID inode+successful-lock flag under native coordinator/no-unlock-open invariant; lifetime and SID/coordinator namespace rechecks. Sole handoff caller/root/endpoint/predecessor/intent/Linux preserved. No platform/pin/native fixture/public interface enablement. 564 Codex unit PASS7.46s; focused90 PASS3.88s/Ruff PASS; actual ordinary Darwin Python held/close/reuse/normalexit and portable failures/handoff controls. Initial86PASS1fixtureFAIL omitted stdin corrected; no Native claim. Whole-module AST reversal preserves Linux/rest. Original source review requested; TASK028 stays WORK for coherent Codex runtime/fixture actual proof, Claude/sharedcycle. Pi2567/Agy902OC11878 accepted/TASK016held/LICENSE.

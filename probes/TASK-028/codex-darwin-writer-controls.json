@@ -1,0 +1,27 @@
+{
+  "baseline": "a996f970",
+  "runtime_before_sha256": "0a7381d5260c0ab47bf0f9ff5677f42ab698f28132acc3b830da424ccd0b99ec",
+  "runtime_after_sha256": "83d8eed3298e41e7eff10037d577da1ccbe1caf16d17d7056dbc677be1f25451",
+  "whole_module_AST_identical_after_removing_only_new_Darwin_branch_helper_sys_import": true,
+  "platform_gates_changed": false,
+  "native_pins_changed": false,
+  "native_fixture_changed": false,
+  "native_client_invocations": 0,
+  "python_controls": {
+    "scope": "all Codex unit tests; ordinary processes only",
+    "passed": 564,
+    "failed": 0,
+    "elapsed_seconds": 7.46
+  },
+  "focused_controls": {
+    "passed": 90,
+    "failed": 0,
+    "elapsed_seconds": 3.88
+  },
+  "ruff": "PASS",
+  "initial_attempt": {
+    "passed": 86,
+    "failed": 1,
+    "cause": "test child stdin PIPE omitted; corrected before passing runs"
+  }
+}

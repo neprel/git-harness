@@ -1,3 +1,17 @@
+# CURRENT TASK028 Codex Darwin writer helper ready original source review
+
+Manager-authorized existingruntime Darwinexpected-process branch implemented,
+no platform/pin/nativefixture/publicinterface enablement. Exactpinnedserver
+precondition+heldcoordinator+boundedknownPIDFDinventory/sameSIDinode/lockflag;
+PIDbirth+SID/coordinatorinode rechecks; solehandoff/root/endpoint/predecessor/
+intent/Linux preserved. codex-darwin-writer-implementation.md+controls.json.
+564CodexunitPASS7.46/focused90PASS3.88/RuffPASS/wholemoduleASTreversal; realordinary
+DarwinPython held/coordclose/reusedFD-otherinode/normalexit controls, noNative.
+Initial86PASS1fixtureFAIL missingstdinPIPE corrected. Originalreview pending;
+next coherent Codexpin/platform/fixture composition before managerhostedactual.
+Pi2567/Agy902OC11878accepted;028WORK/CodexClaude+cyclepending/016HELD/LICENSE.
+No localNative/newagents/threads/run/retry/push/dispatch/archive/release.
+
 # CURRENT TASK028 Codex minimum observation proposal/source only
 
 Updated codex-macos-writer-assessment.md: pinnedRusttoolchain1.99.1 Apple
