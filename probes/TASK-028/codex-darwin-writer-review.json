@@ -1,0 +1,22 @@
+{
+  "source_revision": "79c012fc",
+  "base": "a996f970",
+  "whole_runtime_execution_AST_restored": true,
+  "only_product_delta": "codex/runtime.py Darwin expected-process branch and private helper/sys import",
+  "platform_gates_pins_native_fixtures_and_handoff_caller_unchanged": true,
+  "native_specific_precondition": "exact verified pinned server, held same coordinator, no explicit SID unlock retaining File; not a generic sticky-flag proof",
+  "tests": {
+    "passed": 564,
+    "seconds": 7.98
+  },
+  "ruff_files": 3,
+  "format_files": 3,
+  "actual_ordinary_Darwin_holder_close_reuse_control_passed": true,
+  "runtime_sha256": "83d8eed3298e41e7eff10037d577da1ccbe1caf16d17d7056dbc677be1f25451",
+  "wheel_sdist_runtime_exact": true,
+  "distribution_checks": 29,
+  "native_client_invocations": 0,
+  "Darwin_Codex_support_enabled": false,
+  "complete_Rust_upstream_reread_claimed": false,
+  "verdict": "partial source/controls acceptance; coherent platform/runtime/native fixture review and actual proof still pending"
+}
