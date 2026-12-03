@@ -1,0 +1,8 @@
+{
+  "execution_preserved": {
+    "scripts/run_native.py": "whole execution AST identical after removing optional progress operations",
+    "tests/native/codex/controller.py": "whole execution AST identical after removing optional progress operations",
+    "tests/native/codex/capsule.py": "whole execution AST identical after removing optional progress operations"
+  },
+  "runtime_budgets_workflow_oracles_unchanged": true
+}

@@ -54,6 +54,7 @@ from git_harness.session import (
 # Test helpers only; product modules already resolve from the installed package.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from tests.support.acceptance import codex_timing  # noqa: E402
+from tests.support.codex_progress import checkpoint  # noqa: E402
 
 # This fixture requires an explicitly confined native-test environment.
 assert (sys.platform == "linux" and Path("/.dockerenv").is_file()) or (
@@ -105,6 +106,7 @@ def identity(pid):
 
 
 def cli(*arguments, environment=None, expected=0):
+    checkpoint(OUT, "controller", "cli")
     result = subprocess.run(
         CLI + list(arguments),
         env=environment or dict(os.environ),
@@ -340,6 +342,7 @@ class View:
                 self.status = value
 
     def wait(self, predicate, seconds=TIMING["wait"]):
+        checkpoint(OUT, "controller", "wait")
         limit = time.monotonic() + remaining(seconds)
         while time.monotonic() < limit:
             self.pump()
@@ -358,10 +361,12 @@ class View:
         return ADAPTER.probe(ProbeRequest(self.native, remaining()))
 
     def message(self, marker):
+        checkpoint(OUT, "controller", "message")
         result = cli("message", "--target", str(self.target.path), marker)
         assert "accepted" in result.stdout and "native" in result.stdout
 
     def timer_start(self):
+        checkpoint(OUT, "controller", "timer_start")
         cli(
             "timer",
             "--target",
@@ -383,6 +388,7 @@ class View:
         report.setdefault("known_workers", []).append(asdict(self.timer))
 
     def finish(self, expected=0):
+        checkpoint(OUT, "controller", "normal_close")
         global active
         os.write(self.master, b"/quit")
         self.pump()
@@ -459,6 +465,7 @@ class View:
 
 def write_import(request):
     """Observe the real history-config child without replacing its result/guards."""
+    checkpoint(OUT, "controller", "import_write")
     original = import_config.subprocess.Popen
     created = []
     before = provider_http_count()
@@ -501,6 +508,7 @@ def write_import(request):
 
 
 def read_with_caller(native, environment, timeout=TIMING["default"]):
+    checkpoint(OUT, "controller", "history_read")
     previous = dict(os.environ)
     try:
         os.environ.clear()
@@ -559,6 +567,7 @@ def completed(view, markers):
 
 def uncertain_once(view):
     """Drop only actual queue response; separate real peer proves pending item once."""
+    checkpoint(OUT, "controller", "uncertain_send")
     original = api.Client
     attempts = []
 
@@ -622,12 +631,14 @@ def uncertain_once(view):
 
 
 try:
+    checkpoint(OUT, "controller", "setup")
     target_a = Target(WORK / "core-a.json", WORK)
     failed_cwd = WORK / "failed-sync"
     failed_cwd.mkdir(mode=0o700)
     target_b = Target(failed_cwd / "core-b.json", failed_cwd)
     target_c = Target(WORK / "core-c.json", WORK)
     assert not any(t.path.exists() for t in (target_a, target_b, target_c))
+    checkpoint(OUT, "controller", "view_new_a")
     a = View(target_a, "new-a")
     a.timer_start()
     cli("check", "--target", str(target_a.path), "--json")
@@ -677,6 +688,7 @@ try:
     assert cold_read.events and read_context.home(cold_read.session) == HOME
     report["cold_context_ignores_caller_home"] = True
 
+    checkpoint(OUT, "controller", "view_new_b")
     b = View(target_b, "new-b-failed-sync")
     assert b.native.session_id != a.native.session_id
     b.timer_start()
@@ -702,6 +714,7 @@ try:
     else:
         raise AssertionError("zero-turn B unexpectedly has persisted native history")
 
+    checkpoint(OUT, "controller", "view_resume_a")
     resumed = View(target_a, "resume-a", expected_sid=a.native.session_id, environment=wrong)
     assert resumed.owner.agent_id != a.owner.agent_id and resumed.owner.process != a.owner.process
     resumed.timer_start()
@@ -766,6 +779,7 @@ try:
     imported_path = imported_read.session.history_path
     assert imported_path is not None
     imported_prefix = imported_path.read_bytes()
+    checkpoint(OUT, "controller", "view_import_c")
     c = View(target_c, "imported-c", expected_sid=imported.session.session_id)
     c.timer_start()
     c.message("TASK011_CORE_IMPORTED")
@@ -785,6 +799,7 @@ except Exception as error:
 finally:
     (OUT / "release-busy-provider").touch()
     try:
+        checkpoint(OUT, "controller", "before_cleanup_export")
         report["before_cleanup_export"] = export_roots(
             {"core": WORK, "native": HOME}, OUT / "before-cleanup"
         )
@@ -793,6 +808,7 @@ finally:
         report["before_cleanup_export_error"] = repr(error)
     if active is not None:
         (OUT / (active.name + "-terminal.bin")).write_bytes(active.transcript)
+    checkpoint(OUT, "controller", "cleanup")
     candidates = report["known_native"] + report.get("known_workers", [])
     if active is not None:
         candidates.append(asdict(active.core))
@@ -828,6 +844,7 @@ finally:
         row for row in report["known_native"] if process_alive(ProcessIdentity(**row)) is True
     ]
     try:
+        checkpoint(OUT, "controller", "after_cleanup_export")
         report["after_cleanup_export"] = export_roots(
             {"core": WORK, "native": HOME}, OUT / "after-cleanup"
         )

@@ -1,0 +1,340 @@
+"""Ordinary controls for optional pre-cleanup Codex fixture diagnostics."""
+
+import json
+import os
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from tests.support import codex_progress as progress
+
+
+def output(root):
+    path = root / "native-tests-ordinary/test_owned_core_composition0/codex-evidence"
+    path.mkdir(parents=True)
+    return path
+
+
+def write(path, value):
+    path.write_text(json.dumps(value))
+
+
+def test_checkpoints_precede_operation_and_final_report_replaces_them(monkeypatch, tmp_path):
+    monkeypatch.setattr(progress.sys, "platform", "darwin")
+    out = output(tmp_path)
+    observed = []
+    progress.checkpoint(out, "controller", "view_new_a")
+    observed.append(progress.recover(tmp_path))
+    # The ordinary operation has not yet run. A checkpoint is not completion.
+    (out / "ordinary-operation").touch()
+    progress.checkpoint(out, "controller", "normal_close")
+    observed.append(progress.recover(tmp_path))
+    assert [case[0]["controller"]["stage"] for case in observed] == ["view_new_a", "normal_close"]
+    final = {"result": "passed", "private": "NATIVE_PRIVATE_VALUE"}
+    write(out / "controller.json", final)
+    assert progress.recover(tmp_path) == []
+    assert json.loads((out / "controller.json").read_text()) == final
+
+
+@pytest.mark.parametrize("platform", ["linux", "win32"])
+def test_other_platforms_do_not_write(monkeypatch, tmp_path, platform):
+    monkeypatch.setattr(progress.sys, "platform", platform)
+    before = set(tmp_path.iterdir())
+    progress.checkpoint(tmp_path, "controller", "setup")
+    assert set(tmp_path.iterdir()) == before
+
+
+def test_optional_write_failure_and_invalid_stage_leave_result_alone(monkeypatch, tmp_path):
+    monkeypatch.setattr(progress.sys, "platform", "darwin")
+    for scope, stage in [("controller", "PRIVATE"), ("unknown", "setup"), ("capsule", "setup")]:
+        progress.checkpoint(tmp_path / "missing", scope, stage)
+    assert not (tmp_path / "missing").exists()
+
+
+def test_only_closed_values_and_counts_exported_with_alias_once(tmp_path):
+    out = output(tmp_path)
+    private = "NATIVE_PRIVATE_ROOT_SESSION_PID_TOKEN"
+    write(out / "controller.json", {"incomplete": True, "stage": "wait", "private": private})
+    write(out / "report.json", {"incomplete": True, "stage": "controller_wait", "private": private})
+    write(
+        out / "provider-state.json", {"main": [private] * 6, "title": [private] * 6, "unknown": []}
+    )
+    (out.parent.parent / "test_owned_core_compositioncurrent").symlink_to(
+        out.parent, target_is_directory=True
+    )
+    assert progress.recover(tmp_path) == [
+        {
+            "capsule": {"incomplete": True, "stage": "controller_wait"},
+            "controller": {"incomplete": True, "stage": "wait"},
+            "recognized_requests": {"main": 6, "title": 6, "unknown": 0},
+        }
+    ]
+    assert private not in json.dumps(progress.recover(tmp_path))
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        None,
+        [],
+        {"stage": "wait"},
+        {"incomplete": 1, "stage": "wait"},
+        {"incomplete": True, "stage": "PRIVATE"},
+        {"incomplete": True, "stage": []},
+        {"incomplete": True, "stage": "controller_wait"},
+        {"result": "passed"},
+    ],
+)
+def test_missing_or_invalid_controller_code_is_unknown(tmp_path, value):
+    out = output(tmp_path)
+    write(out / "controller.json", value)
+    assert progress.recover(tmp_path) == []
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        None,
+        [],
+        {},
+        {"main": [], "title": [], "unknown": ""},
+        {"main": [0] * 7, "title": [], "unknown": []},
+        {"main": [], "title": [0] * 7, "unknown": []},
+        {"main": [0] * 6, "title": [0] * 6, "unknown": [0]},
+    ],
+)
+def test_invalid_or_over_limit_counts_are_unknown(tmp_path, value):
+    out = output(tmp_path)
+    write(out / "provider-state.json", value)
+    assert progress.recover(tmp_path) == []
+
+
+@pytest.mark.parametrize(
+    "kind", ["missing", "malformed", "oversize", "fifo", "directory", "outside"]
+)
+def test_optional_reader_never_blocks_or_exports_unknown_file(tmp_path, kind):
+    out = output(tmp_path)
+    path = out / "controller.json"
+    if kind == "malformed":
+        path.write_text("{PRIVATE")
+    elif kind == "oversize":
+        path.write_text(" " * (progress.LIMIT + 1))
+    elif kind == "fifo":
+        os.mkfifo(path)
+    elif kind == "directory":
+        path.mkdir()
+    elif kind == "outside":
+        path.symlink_to("/etc/passwd")
+    assert progress.recover(tmp_path) == []
+
+
+def test_case_bound_and_escaped_directory_are_unknown(tmp_path):
+    out = output(tmp_path)
+    write(out / "controller.json", {"incomplete": True, "stage": "wait"})
+    parent = out.parent.parent
+    for i in range(11):
+        (parent / f"test_owned_core_composition{i + 1}" / "codex-evidence").mkdir(parents=True)
+    assert progress.recover(tmp_path) == []
+    assert progress.recover(tmp_path / "absent") == []
+
+
+def test_reader_close_error_is_optional(monkeypatch, tmp_path):
+    out = output(tmp_path)
+    write(out / "controller.json", {"incomplete": True, "stage": "wait"})
+    original = progress.os.close
+
+    def close(descriptor):
+        original(descriptor)
+        raise OSError("PRIVATE_CLOSE_ERROR")
+
+    monkeypatch.setattr(progress.os, "close", close)
+    assert progress.recover(tmp_path) == []
+
+
+@pytest.mark.parametrize("reader_error", [False, True])
+def test_actual_runner_recovers_before_temp_cleanup_without_changing_original_error(
+    monkeypatch, tmp_path, capsys, reader_error
+):
+    from scripts import run_native
+
+    root = Path(__file__).resolve().parents[2]
+    monkeypatch.chdir(root)
+    monkeypatch.setattr(run_native.sys, "platform", "darwin")
+    monkeypatch.setattr(run_native, "confinement_command", lambda *a, **k: ["unexecuted"])
+    original = subprocess.TimeoutExpired(["ordinary"], 1134, output=b"PRIVATE_OUTPUT")
+    original.__cause__ = ValueError("PRIVATE_CAUSE")
+    paths, errors = [], []
+
+    class Processes:
+        def __init__(self, workspace):
+            self.workspace = workspace
+
+        def capture(self, argv, *, timeout):
+            assert timeout == 1134
+            out = output(Path(self.workspace.environment["TMPDIR"]))
+            paths.append(out)
+            progress.checkpoint(out, "controller", "normal_close")
+            write(out / "provider-state.json", {"main": [], "title": [], "unknown": []})
+            raise original
+
+    monkeypatch.setattr(run_native, "Processes", Processes)
+    original_recover = progress.recover
+
+    def recover(path):
+        # Called inside the live directory and the original except handler.
+        import sys
+
+        errors.append(sys.exception())
+        assert paths[0].is_dir()
+        if reader_error:
+            raise OSError("PRIVATE_READER_ERROR")
+        return original_recover(path)
+
+    monkeypatch.setattr(progress, "recover", recover)
+    report = tmp_path / "error.json"
+    assert (
+        run_native.main(
+            [
+                "--client",
+                "codex",
+                "--suite",
+                "acceptance",
+                "--manifest",
+                str(tmp_path / "unused"),
+                "--report",
+                str(report),
+            ]
+        )
+        == 4
+    )
+    assert errors == [original] and errors[0] is original
+    assert original.__cause__.args == ("PRIVATE_CAUSE",)
+    assert not paths[0].exists()
+    facts = json.loads(report.read_text())
+    assert facts["error_type"] == "TimeoutExpired" and facts["timeout_seconds"] == 1134
+    assert not {"tests", "failures", "errors", "skipped"} & facts.keys()
+    assert ("progress" in facts) is (not reader_error)
+    if not reader_error:
+        assert facts["progress"] == {
+            "incomplete": True,
+            "cases": [
+                {
+                    "controller": {"incomplete": True, "stage": "normal_close"},
+                    "recognized_requests": {"main": 0, "title": 0, "unknown": 0},
+                }
+            ],
+        }
+    assert "PRIVATE" not in report.read_text() + capsys.readouterr().out
+
+
+@pytest.mark.parametrize("fails", [False, True])
+def test_actual_capsule_checkpoint_runs_before_provider_exit_on_success_and_error(
+    monkeypatch, tmp_path, fails
+):
+    import ast
+    import copy
+
+    monkeypatch.setattr(progress.sys, "platform", "darwin")
+    source = Path(__file__).resolve().parents[1] / "native/codex/capsule.py"
+    tree = ast.parse(source.read_text())
+    provider = next(
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.With)
+        and isinstance(node.items[0].context_expr, ast.Call)
+        and isinstance(node.items[0].context_expr.func, ast.Name)
+        and node.items[0].context_expr.func.id == "offline_provider"
+    )
+    wrapper = copy.deepcopy(provider.body[0])
+    assert isinstance(wrapper, ast.Try) and not wrapper.handlers and not wrapper.orelse
+    # Run the exact new finally around an ordinary controlled operation/error.
+    wrapper.body = ast.parse("operation()").body
+    original = RuntimeError("ordinary operation failed")
+    seen = []
+
+    def operation():
+        progress.checkpoint(tmp_path, "capsule", "oracles")
+        if fails:
+            raise original
+
+    class Provider:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, kind, error, traceback):
+            seen.append(error)
+            assert json.loads((tmp_path / "report.json").read_text()) == {
+                "incomplete": True,
+                "stage": "provider_teardown",
+            }
+
+    wrapped = ast.With(
+        items=[
+            ast.withitem(
+                context_expr=ast.Call(
+                    func=ast.Name(id="Provider", ctx=ast.Load()), args=[], keywords=[]
+                )
+            )
+        ],
+        body=[wrapper],
+    )
+    code = compile(
+        ast.fix_missing_locations(ast.Module(body=[wrapped], type_ignores=[])), "<ordinary>", "exec"
+    )
+    environment = {
+        "Provider": Provider,
+        "operation": operation,
+        "checkpoint": progress.checkpoint,
+        "out": tmp_path,
+    }
+    if fails:
+        with pytest.raises(RuntimeError) as caught:
+            exec(code, environment)
+        assert caught.value is original and seen == [original]
+    else:
+        exec(code, environment)
+        assert seen == [None]
+
+
+def test_successful_runner_does_not_recover_or_change_original_output(
+    monkeypatch, tmp_path, capsys
+):
+    from scripts import run_native
+
+    monkeypatch.chdir(Path(__file__).resolve().parents[2])
+    monkeypatch.setattr(run_native.sys, "platform", "darwin")
+    monkeypatch.setattr(run_native, "confinement_command", lambda *a, **k: ["unexecuted"])
+
+    class Processes:
+        def __init__(self, workspace):
+            pass
+
+        def capture(self, arguments, *, timeout):
+            assert timeout == 1134
+            return subprocess.CompletedProcess(arguments, 0, b"ordinary-out", b"ordinary-err")
+
+    def unexpected(_root):
+        pytest.fail("progress reader called on normal return")
+
+    monkeypatch.setattr(run_native, "Processes", Processes)
+    monkeypatch.setattr(progress, "recover", unexpected)
+    report = tmp_path / "not-written.json"
+    assert (
+        run_native.main(
+            [
+                "--client",
+                "codex",
+                "--suite",
+                "acceptance",
+                "--manifest",
+                str(tmp_path / "unused"),
+                "--report",
+                str(report),
+            ]
+        )
+        == 0
+    )
+    output = capsys.readouterr()
+    assert output.out == "ordinary-out" and output.err == "ordinary-err"
+    assert not report.exists()

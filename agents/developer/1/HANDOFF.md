@@ -1,3 +1,25 @@
+# CURRENT TASK-028 Codex progress source ready; Claude exact actual running
+
+Developer/1 thread01a21d03-3f19-7911-80e5-44e8b2cc77cd; same cwd.
+Codex existing-file progress implementation source ready for ORIGINAL reviewer:
+probes/TASK-028/codex-existing-progress-preservation.md +verification/controls.
+4210fullPASS126.09/231focus12.67/90.67; Ruffformat8/workflowmapPASS.
+Ordinary sandbox blockedchild preserves ONLYclosed stage/counts before TMPDIR
+cleanup; rootreaped/repeatJSONsame. Wholecontroller/capsule/runnerASTreversal
+PASS/runtime/workflow/budgets/oracles unchanged. Initialfull2FAIL retained/fixed
+missing checkpoint symbol in extracted-function test; unchanged ordinary
+OpenCode fakeCLI3s timeout passed final unchanged. No Native Codex retry/scope.
+Manager's ONE ClaudePATHselection actual47110327772 exact2ee6a7fe running,
+Mac144267089446/Linux144267092718 skipped; EXCLUDES this progress source.
+New collector /tmp/task028-save-claude-path-selection-result.py prepared/checks
+exacthead/status before writing; NOT collected final yet. New evidencefolder
+hosted-intel-claude-path-selection/raw newO_EXCL. Do not rerun collector once
+finalsaved. Review/source1d48 accepted2ee; bothpriorClaude3FAIL and all3Codex
+outer1134unknown retained. TASK028WORK/016held/sharedcyclepending/LICENSEfac6.
+No localNative/pushdispatch/retry/newagents/threads; ownerAGENTS/LICENSE and
+managerHANDOFF excluded; preserve sharedTASK028 appends. Taskupdate before
+reviewnotify. No capability/Nativecause/cleanup/compatibility/PASS inference.
+
 # CURRENT TASK028 Claude samePATHattach+existingselectiondiagnostics ready review
 
 claude-attach-selection-correction.md/controls/verification/ordinaryproof.

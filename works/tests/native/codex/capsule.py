@@ -14,6 +14,7 @@ from pathlib import Path
 
 import git_harness
 from tests.support.acceptance import codex_timing
+from tests.support.codex_progress import checkpoint
 from tests.support.native_isolation import (
     enable_loopback,
     record_failure,
@@ -67,6 +68,7 @@ def exercise(request, monkeypatch, out, workspace_root):
     state_lock = threading.Lock()
     http_attempts = []
     try:
+        checkpoint(out, "capsule", "setup")
         enable_loopback()
         report["isolation"] = verify_isolation()
         foundation = ROOT / "tests/support/native_isolation.py"
@@ -217,124 +219,134 @@ def exercise(request, monkeypatch, out, workspace_root):
                 self.reject(422, "unrecognized_or_excess_fixture_request")
 
         monkeypatch.setattr(Handler, "_responses", response)
+        checkpoint(out, "capsule", "provider_start")
         with offline_provider(steps=(Step(),) * 12, max_requests=12) as provider:
-            config = Path(env["CODEX_HOME"]) / "config.toml"
-            config.write_text(
-                'model = "fixture-model"\nmodel_provider = "fixture"\n'
-                "check_for_update_on_startup = false\n"
-                "[analytics]\nenabled = false\n[feedback]\nenabled = false\n"
-                '[otel]\nexporter = "none"\ntrace_exporter = "none"\nmetrics_exporter = "none"\n'
-                "[features]\nhooks = true\nremote_models = false\nplugins = false\n"
-                "remote_plugin = false\nrecommended_plugins = false\n"
-                '[model_providers.fixture]\nname = "TASK011 loopback"\n'
-                + f'base_url = "{provider.url}/v1"\nenv_key = "FIXTURE_API_KEY"\n'
-                'wire_api = "responses"\nrequires_openai_auth = false\n'
-            )
-            hooks = {
-                "fixture_user_setting": 42,
-                "hooks": {
-                    event: [{"hooks": [{"type": "command", "command": "/bin/true", "timeout": 3}]}]
-                    for event in ["SessionStart", "SessionEnd"]
-                },
-            }
-            hook_path = Path(env["CODEX_HOME"]) / "hooks.json"
-            hook_path.write_text(json.dumps(hooks))
-            before = config.read_bytes()
-            config_args = [
-                sys.executable,
-                "-I",
-                "-m",
-                "git_harness",
-                "config",
-                "--harness",
-                "codex",
-                "--config-dir",
-                env["HOME"],
-            ]
-            setup = subprocess.run(
-                config_args,
-                env=env,
-                cwd=workspace.work,
-                capture_output=True,
-                text=True,
-                timeout=timing["command"],
-            )
-            report["public_configuration"] = {
-                "argv": config_args,
-                "exit": setup.returncode,
-                "stdout": setup.stdout,
-                "stderr": setup.stderr,
-            }
-            assert setup.returncode == 0 and config.read_bytes() == before
-            merged = json.loads(hook_path.read_text())
-            assert merged["fixture_user_setting"] == 42
-            for event in ["SessionStart", "SessionEnd"]:
-                assert merged["hooks"][event][0] == hooks["hooks"][event][0]
-                assert len(merged["hooks"][event]) == 2
-            report["whole_configuration_preserved_by_Core_config"] = True
-            (out / "executed-hooks.json").write_text(json.dumps(merged, indent=2) + "\n")
             try:
-                report["audited_root_invocations"] += 1
-                result = run_audited_client(
-                    [sys.executable, "-I", str(SUPPORT / "controller.py"), client],
-                    environment=env,
+                checkpoint(out, "capsule", "configuration")
+                config = Path(env["CODEX_HOME"]) / "config.toml"
+                config.write_text(
+                    'model = "fixture-model"\nmodel_provider = "fixture"\n'
+                    "check_for_update_on_startup = false\n"
+                    "[analytics]\nenabled = false\n[feedback]\nenabled = false\n"
+                    '[otel]\nexporter = "none"\ntrace_exporter = "none"\n'
+                    'metrics_exporter = "none"\n'
+                    "[features]\nhooks = true\nremote_models = false\nplugins = false\n"
+                    "remote_plugin = false\nrecommended_plugins = false\n"
+                    '[model_providers.fixture]\nname = "TASK011 loopback"\n'
+                    + f'base_url = "{provider.url}/v1"\nenv_key = "FIXTURE_API_KEY"\n'
+                    'wire_api = "responses"\nrequires_openai_auth = false\n'
+                )
+                hooks = {
+                    "fixture_user_setting": 42,
+                    "hooks": {
+                        event: [
+                            {"hooks": [{"type": "command", "command": "/bin/true", "timeout": 3}]}
+                        ]
+                        for event in ["SessionStart", "SessionEnd"]
+                    },
+                }
+                hook_path = Path(env["CODEX_HOME"]) / "hooks.json"
+                hook_path.write_text(json.dumps(hooks))
+                before = config.read_bytes()
+                config_args = [
+                    sys.executable,
+                    "-I",
+                    "-m",
+                    "git_harness",
+                    "config",
+                    "--harness",
+                    "codex",
+                    "--config-dir",
+                    env["HOME"],
+                ]
+                setup = subprocess.run(
+                    config_args,
+                    env=env,
                     cwd=workspace.work,
-                    trace=out / "owned-core.trace",
-                    strace=None if mac else "/usr/bin/strace",
-                    timeout=timing["capsule"],
+                    capture_output=True,
+                    text=True,
+                    timeout=timing["command"],
                 )
-                (out / "owned-core.stdout").write_bytes(result.stdout)
-                (out / "owned-core.stderr").write_bytes(result.stderr)
+                report["public_configuration"] = {
+                    "argv": config_args,
+                    "exit": setup.returncode,
+                    "stdout": setup.stdout,
+                    "stderr": setup.stderr,
+                }
+                assert setup.returncode == 0 and config.read_bytes() == before
+                merged = json.loads(hook_path.read_text())
+                assert merged["fixture_user_setting"] == 42
+                for event in ["SessionStart", "SessionEnd"]:
+                    assert merged["hooks"][event][0] == hooks["hooks"][event][0]
+                    assert len(merged["hooks"][event]) == 2
+                report["whole_configuration_preserved_by_Core_config"] = True
+                (out / "executed-hooks.json").write_text(json.dumps(merged, indent=2) + "\n")
+                try:
+                    report["audited_root_invocations"] += 1
+                    checkpoint(out, "capsule", "controller_wait")
+                    result = run_audited_client(
+                        [sys.executable, "-I", str(SUPPORT / "controller.py"), client],
+                        environment=env,
+                        cwd=workspace.work,
+                        trace=out / "owned-core.trace",
+                        strace=None if mac else "/usr/bin/strace",
+                        timeout=timing["capsule"],
+                    )
+                    (out / "owned-core.stdout").write_bytes(result.stdout)
+                    (out / "owned-core.stderr").write_bytes(result.stderr)
+                finally:
+                    (out / "release-busy-provider").touch()
+                    report["provider_requests"] = len(provider.requests)
+                    report["provider_rejections"] = provider.rejections
+                    provider.assert_clean()
+                checkpoint(out, "capsule", "oracles")
+                report["controller"] = json.loads((out / "controller.json").read_text())
+                assert result.returncode == 0 and report["controller"]["result"] == "passed"
+                assert (
+                    len(report["controller"]["views"]) == 4
+                    and not report["controller"]["forced_cleanup"]
+                    and not report["controller"]["remaining_known_native"]
+                )
+                assert [row["exit"] for row in report["controller"]["views"]] == [0, 5, 0, 0]
+                assert len(state["main"]) == 6 and len(state["title"]) <= 6 and not state["unknown"]
+                assert report["provider_requests"] == len(state["main"]) + len(state["title"]) <= 12
+                assert len(http_attempts) <= 12
+                report["recognized_requests"] = state
+
+                def has_text(body, role, text):
+                    return any(
+                        item.get("role") == role
+                        and any(
+                            block.get("text") == text
+                            for block in item.get("content", [])
+                            if isinstance(block, dict)
+                        )
+                        for item in body["input"]
+                        if isinstance(item, dict)
+                    )
+
+                for marker in ["TASK011_CORE_RESUME", "TASK011_CORE_IMPORTED"]:
+                    entry = next(item for item in state["main"] if item["marker"] == marker)
+                    body = json.loads(
+                        (out / "provider-live" / f"{entry['sequence']:02d}.json").read_text()
+                    )
+                    for previous in [
+                        "TASK011_CORE_IDLE",
+                        "TASK011_CORE_BUSY",
+                        "TASK011_CORE_QUEUED",
+                        "TASK011_CORE_UNCERTAIN",
+                    ]:
+                        assert has_text(body, "user", previous) and has_text(
+                            body, "assistant", protocol["REPLIES"][previous]
+                        ), ("missing prior main context", marker, previous)
+                    if marker == "TASK011_CORE_IMPORTED":
+                        assert has_text(body, "user", "TASK011_CORE_RESUME") and has_text(
+                            body, "assistant", protocol["REPLIES"]["TASK011_CORE_RESUME"]
+                        )
+                if not mac:
+                    assert "127.0.0.1" in (out / "owned-core.trace").read_text()
             finally:
-                (out / "release-busy-provider").touch()
-                report["provider_requests"] = len(provider.requests)
-                report["provider_rejections"] = provider.rejections
-                provider.assert_clean()
-            report["controller"] = json.loads((out / "controller.json").read_text())
-            assert result.returncode == 0 and report["controller"]["result"] == "passed"
-            assert (
-                len(report["controller"]["views"]) == 4
-                and not report["controller"]["forced_cleanup"]
-                and not report["controller"]["remaining_known_native"]
-            )
-            assert [row["exit"] for row in report["controller"]["views"]] == [0, 5, 0, 0]
-            assert len(state["main"]) == 6 and len(state["title"]) <= 6 and not state["unknown"]
-            assert report["provider_requests"] == len(state["main"]) + len(state["title"]) <= 12
-            assert len(http_attempts) <= 12
-            report["recognized_requests"] = state
-
-            def has_text(body, role, text):
-                return any(
-                    item.get("role") == role
-                    and any(
-                        block.get("text") == text
-                        for block in item.get("content", [])
-                        if isinstance(block, dict)
-                    )
-                    for item in body["input"]
-                    if isinstance(item, dict)
-                )
-
-            for marker in ["TASK011_CORE_RESUME", "TASK011_CORE_IMPORTED"]:
-                entry = next(item for item in state["main"] if item["marker"] == marker)
-                body = json.loads(
-                    (out / "provider-live" / f"{entry['sequence']:02d}.json").read_text()
-                )
-                for previous in [
-                    "TASK011_CORE_IDLE",
-                    "TASK011_CORE_BUSY",
-                    "TASK011_CORE_QUEUED",
-                    "TASK011_CORE_UNCERTAIN",
-                ]:
-                    assert has_text(body, "user", previous) and has_text(
-                        body, "assistant", protocol["REPLIES"][previous]
-                    ), ("missing prior main context", marker, previous)
-                if marker == "TASK011_CORE_IMPORTED":
-                    assert has_text(body, "user", "TASK011_CORE_RESUME") and has_text(
-                        body, "assistant", protocol["REPLIES"]["TASK011_CORE_RESUME"]
-                    )
-            if not mac:
-                assert "127.0.0.1" in (out / "owned-core.trace").read_text()
+                checkpoint(out, "capsule", "provider_teardown")
         assert all(
             item["destination"] == "raw.githubusercontent.com:443" for item in proxy_requests
         )
@@ -347,6 +359,7 @@ def exercise(request, monkeypatch, out, workspace_root):
         (out / "release-busy-provider").touch()
         report["recognized_requests"] = state
         report["native_provider_HTTP_attempts"] = http_attempts
+        checkpoint(out, "capsule", "final_exports")
         try:
             if provider is not None:
                 report["provider_final_export"] = exporter["export_provider_requests"](
@@ -361,6 +374,7 @@ def exercise(request, monkeypatch, out, workspace_root):
         except Exception as error:
             report["final_export_error"] = repr(error)
             report["result"] = "failed"
+        checkpoint(out, "capsule", "proxy_teardown")
         if proxy:
             proxy.shutdown()
             proxy.server_close()

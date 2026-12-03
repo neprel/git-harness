@@ -1,0 +1,48 @@
+{
+  "baseline": "1d48a0d1a54102a5496fc85a8ef3e7ec5799228c",
+  "scope": "test-only Darwin existing Codex report progress preservation",
+  "full": {
+    "passed": 4210,
+    "native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.67,
+    "branch_measurement": true,
+    "seconds": 126.09
+  },
+  "focused": {
+    "passed": 231,
+    "seconds": 12.67
+  },
+  "initial_full": {
+    "passed": 4205,
+    "failed": 2,
+    "seconds": 127.56,
+    "findings": [
+      "missing optional checkpoint symbol in existing extracted-function test; corrected namespace only",
+      "unchanged ordinary OpenCode fake CLI exceeded existing 3-second budget; no product or timeout edit"
+    ]
+  },
+  "ordinary_after_repeated_byte_identical": true,
+  "whole_execution_ast_reversals": "passed",
+  "ruff_format_files": 8,
+  "workflow_lint": "passed",
+  "native_requirement_map": "complete",
+  "runtime_budgets_selected_nodes_workflow": "unchanged",
+  "native_client_invocations": 0,
+  "owner_host_or_config_changes": 0,
+  "hosted_cause_established": false,
+  "private_logs": {
+    "task028-codex-progress-full.log": {
+      "bytes": 68387,
+      "sha256": "ddd3bb9c22a14aade662ac8a0ca558511a6df03a0e261919f51fb29960def89e"
+    },
+    "task028-codex-progress-full-final.log": {
+      "bytes": 56058,
+      "sha256": "0a51437fa9f84afcd3632b97f10712efec9922195d5be03bc5013f9e0414888f"
+    },
+    "task028-codex-progress-focus-final.log": {
+      "bytes": 341,
+      "sha256": "09c0aca284f0b0af5c62eaa1f2d8c19f707997aab83cbc7444c97181c98b0abe"
+    }
+  }
+}

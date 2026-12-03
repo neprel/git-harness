@@ -300,6 +300,7 @@ def test_real_get_prevents_metadata_zero_http_claim(monkeypatch, tmp_path):
             return request
 
         observe = {
+            "checkpoint": capsule.checkpoint,
             "import_config": SimpleNamespace(subprocess=processes),
             "report": report,
             "identity": lambda pid: ProcessIdentity(pid, 25.0),

@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from contextlib import suppress
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,6 +49,7 @@ def main(argv=None):
         parser.error("run product commands from works/")
     if not args.isolation_only and (args.manifest is None or args.client is None):
         parser.error("native client gates require a provisioned --manifest and --client")
+    progress = []
     try:
         if args.inside:
             enable_loopback()
@@ -222,7 +224,20 @@ def main(argv=None):
 
                 timeout = claude_timing()["runner"]
             if sys.platform == "darwin":
-                result = owned.capture(confined, timeout=timeout)
+                try:
+                    result = owned.capture(confined, timeout=timeout)
+                except (IsolationUnavailable, OSError, subprocess.TimeoutExpired, ValueError):
+                    if (
+                        args.report
+                        and not args.isolation_only
+                        and args.client == "codex"
+                        and args.suite in {"acceptance", "adapter"}
+                    ):
+                        with suppress(Exception):
+                            from tests.support.codex_progress import recover
+
+                            progress = recover(workspace.environment["TMPDIR"])
+                    raise
                 sys.stdout.write(result.stdout.decode(errors="replace"))
                 sys.stderr.write(result.stderr.decode(errors="replace"))
                 return result.returncode
@@ -245,6 +260,8 @@ def main(argv=None):
                 "error_scope": "inner_entrypoint" if args.inside else "outer_runner",
                 "error_type": type(exc).__name__,
             }
+            if progress:
+                failure["progress"] = {"incomplete": True, "cases": progress}
             if isinstance(exc, subprocess.TimeoutExpired):
                 failure["timeout_seconds"] = exc.timeout
             try:

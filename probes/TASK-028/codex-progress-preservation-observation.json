@@ -1,0 +1,12 @@
+{
+  "ordinary_root_reaped": true,
+  "existing_file_recoverable_before_outer_cleanup": true,
+  "existing_confinement_stdout_recoverable": true,
+  "existing_file_removed_after_closed_facts_preserved": true,
+  "current_report_progress_available": true,
+  "reported_case_counts": "unknown",
+  "ordinary_timeout_seconds": 0.1,
+  "native_client_invocations": 0,
+  "host_or_owner_config_changes": 0,
+  "source_stage_instrumentation_added": true
+}

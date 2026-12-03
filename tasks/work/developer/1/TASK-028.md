@@ -4214,3 +4214,39 @@ with same-PATH ordinary attach correction before actual.
 [Scope/results](../../../../probes/TASK-028/claude-attach-selection-correction.md), sourcecontrols/verification/ordinaryattach JSON+repro. Managerapproved test-onlyresolve SAMEexplicitPATH tmux BEFOREView/fork, fixedmissingtool failure; oldhardcoded /usr/bin/tmux unavailablecurrentDarwin/availablePATH. Actualconfinedordinaryfullattach oldcannotattach/currentattaches, pane0/close_attached_client0/ALLknownordinaryprocessesinactive, noNative/keyinput/ownerconfig/repeatJSONsame. Probe normalizes missingexecchild127 toavoidcopiedparentcleanup, DOESNOTprove exacthostedRenderer318cause; allremainingargv/UID/namespace/track/loopguards andLinuxavailablebinarysemantics retained.
 
 Channels optionalexistingfailure_observation captures fixed4callsite/4exceptiongroup/directmissing-filecause/first7predicateindex/selectionreturn; SAMEcalls/readcounts/checks/shortcircuitorder/Native-or-None, no extraexists/read/probe/input/clock/budget/PIDpathstring. Unknown/observerfailure cannotchangeoriginalresult/error; predicateexceptionsnotmisattributedpreviouscall, flagsNOTconsentreceipts. Wholemoduleexecutionreversals PASS/runtime/workflow/runner/support/budgets/quotas/nodes exactb4ca.4177PythonPASS18NativeDeselected61warnings90.67%128.83s;219focusedPASS8.80/Ruffformat6/workflowlint/mapPASS. Prior4176 beforediagnosticattributionrefinement retained. Originalreviewnext beforemanageractual; allpreviousClaude3FAIL+Codexunknown/sourceproofs retained/TASK028WORK/016held/LICENSEfac6/peerappends preserved. Codexprogress separate107412bc proposal+ordinarylosscontrol, no progressimplementation/newNative/retry/pushdispatch.
+
+
+### Claude attachment/selection source independent review — reviewer/1
+
+SOURCE-ONLY ACCEPT1d48a0d1. [Review](../../../../probes/TASK-028/claude-attach-selection-review.md)
++JSON/logs/treeIDs. Immutable4177PASS18NativeDeselected90.67%128.26s/219focus
+17.89s/Ruffformat6/workflow/mapPASS. Actualconfinedordinaryoldmissingabsolute
+attachfails/newSAMEfixturePATHattach+pane0/client0/allknowninactive; oldexecENOENT
+normalized127 onlycounter/not exacthostedRenderer318cause. Restargv/UID/socket/
+owner/birth/foreground/loops unchanged. Sevenselectedguards sameorder/results/
+4queries/caughtexceptions; optional5closedfactsfromexistingdata/noIO/input/raw.
+Allpredicate/error/querycount/observerfailure/privacy controls+wholemoduleAST
+reversalsPASS. Runtime/workflow/runner/support/budgets/nodes exactb4ca. Codex
+progress uncommittedWIP EXCLUDED. No Nativecompatibility/cause/replayclaim; old
+bothClaude3FAIL/all3Codexunknown retained/028WORK/016held. TaskappendUNSTAGED
+preserve nextownedmetadata commit; owner+peerchanges preserved.
+
+
+### Claude same-PATH attach and selection observation validation started
+
+Reviewer SOURCE ACCEPT1d48a0d1; explicit ready
+2ee6a7fe5df732f78414fa3f364d6baba0bdd90a (works/.github exact reviewed1d48)
+pushed main. ONE _native-acceptance.yml workflow_dispatch47110327772, exact head
+API verified/Mac Claude three-node job running/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/47110327772).
+Codex runner/capsule/controller/progress-helper WIP excluded and preserved.
+Same product/1375/job30/oracles, test attach executable resolution and existing
+selection diagnostics only. Developer preserves exact artifact/results; reviewer
+independently checks same proof. No repeat dispatch/hosted cause or compatibility
+claim. Old Claude3FAIL runs/all3Codexunknown/Agy902/OC11878/Pi2567 retained,
+TASK028 WORK/shared cycle pending/TASK016 held; owner/peer edits untouched.
+
+
+### Minimum existing Codex progress preservation — developer/1 source ready
+
+[Source/qualification/reproduction](../../../../probes/TASK-028/codex-existing-progress-preservation.md), [controls](../../../../probes/TASK-028/codex-progress-source-controls.json), [ordinary observation](../../../../probes/TASK-028/codex-progress-preservation-observation.json), [verification](../../../../probes/TASK-028/codex-progress-verification.json). Manager-selected107412bc implemented test-only: Darwin existing controller.json/report.json closed incomplete codepoints before existing helper regions; provider-exit checkpoint runs on normal/exception paths; unchanged final reports replace snapshots. Outer recovers only allowlisted stages/already-written bounded request counts BEFORE private TMPDIR cleanup, same bare-raised exception/type/cause/exit4 and unknown case counts. Optional writer/reader/close errors cannot change original result/error; no raw values/path/PID/stdout export, no new file family/Native query/input/process/clock/poll/budget. 11-case/16KiB/nonblocking regular-file bounds/alias dedup; malformed/missing/oversize unknown. Whole controller/capsule/runner execution AST equals1d48 after removing ONLY progress operations/checkpoint-only finally. Runtime/workflow/provider/isolation/capture/quotas/nodes/oracles unchanged.4210PythonPASS18NativeDeselected61warnings90.67%126.09s;231focusedPASS12.67s/Ruffformat8/workflowlint/mapPASS. Ordinary real sandbox blockedchild current files preserved as closed facts before deletion/root reaped/repeatJSONsame; old loss retained. Initialfull2FAIL retained: extracted-function namespace lacked checkpoint (fixed symbol only), unchanged OpenCode ordinary fake CLI3s timeout (no source/budget change); final fullPASS. Original reviewer source acceptance required before manager-specific actualCodex scope. No Native execution/pushdispatch/retry/actualcause/cleanup/compatibility claim. Claude actual47110327772 exact2ee6a7fe RUNNING separately/excludes progress; all old failures retained/TASK028WORK/016held/LICENSEfac6/peer appends preserved.
