@@ -1,4 +1,4 @@
-# CURRENT existing failure TEXT source ready for original review
+# CURRENT existing failure TEXT source84f9346c SUBMITTED original review
 
 Manager authorized direct test-only capture after471923actual NOTACCEPTED640c.
 See probes/TASK-028/claude-existing-text-implementation.md/source.json and
@@ -9,8 +9,8 @@ artifact/stdoutvalidator. Runtimebyteidentical5776/e343; originalinput/refusal/
 actions/calls/budgets/holds/fileIO/workflows/specs unchanged. Numeric33/bool34/
 3cases4frames16KiB same.4585PASS120.07s90.96%/154focus0.72/39new/Ruffformat7/
 7sourcecontrols/map/workflowPASS. No rebuild(testonly), noNative/paidinference.
-Update task then commit scoped source/evidence and notify ORIGINALreviewer+manager
-exactcommit native. Wait coherent SOURCE review BEFOREmanagerONEactual. Future
+Exact84f9346c delivered native ORIGINALreviewer+manager AFTERtaskupdate.
+Wait coherent SOURCE review BEFOREmanagerONEactual. Future
 collector pureexecutedtextvalidator+7fields at both boundaries; oldcollectors
 FINALIZED NEVERrerun. No taskacceptance/causefixclaim/retry.028WORK016held/cycle
 gated/oldfailures4components/LICENSEfac6/ownerpeer changes preserved.
