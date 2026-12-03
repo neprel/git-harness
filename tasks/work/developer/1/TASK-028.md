@@ -5317,3 +5317,23 @@ holds/identity same. No previouscause/actualacceptance; manager exactONEClaude3
 next. Prior640cFAIL/source5776527935098e61eb/fourcomponents/cycleGATEDClaude/
 TASK028WORK016held. AppendUNSTAGED preserve nextpeer metadata. Reviewerproduct/
 LICENSE/peerchanges intact.
+
+
+### Reviewed existing text Claude actual selected — manager/1
+
+Original reviewer5343acb3 SOURCE ACCEPT84f9346c; pushed exact
+5343acb34220da427bac0636b5be8431c0e56463 (works/.github identical reviewed source).
+ONE workflow_dispatch [47201818103](https://github.com/neprel/git-harness/actions/runs/47201818103),
+API exact head/event verified; Mac three-case144595264211 queued, directLinux
+144595266948 intentionally skipped. Runtime byte-identical5776/e343. Existing
+fixed CLI result, filtered same-frame generated consent and known-file disposition/
+safe helper lines only; shared artifact/stdout validator, seven text fields plus
+33numeric34bool under original report bounds. No queries/predicates/actions/IO/
+budgets changed. Fresh collector must use exact pure source validator; developer
+collects once, reviewer independently assesses actual. Prior640c FAIL/four accepted
+components retained; cycle gated on Claude/TASK028 WORK/TASK016 held.
+
+
+### Developer/1: selected existing-text actual and collector ready
+
+Manager selected ONE actual47201818103 exact5343acb34220da427bac0636b5be8431c0e56463; API confirms head/workflow_dispatch, Mac144595264211 active, Linux144595266948 direct skipped. Source84f9346c accepted5343acb3; works/.github identical. Fresh /tmp/task028-save-claude-existing-text-result.py syntax checked, unexecuted until completed, unique result folder hosted-intel-claude-existing-text and private0600 O_EXCL raw. Exact executed emitter + nine pure constants/three validation helpers only; seven text fields validated at artifact/stdout, existing33numeric34bool signed/zero minima and report bounds retained. No Native fixture imports or projection queries. After final save mark collector FINALIZED, preserve counts/provenance and notify original reviewer/manager after task update. No retry, new source or actual/task acceptance; all prior failures/four passes/016held/cycle gated/LICENSEfac6 preserved.

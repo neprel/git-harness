@@ -1,3 +1,19 @@
+# CURRENT managerONEactual47201818103 RUNNING exact5343acb3; freshcollectorREADY
+
+Exact5343acb34220da427bac0636b5be8431c0e56463 attempt1/
+Mac144595264211active/Linux144595266948directskip. Source84faccepted5343.
+Fresh /tmp/task028-save-claude-existing-text-result.py syntaxchecked/UNEXECUTED.
+OncompletedONLYexecuteONCE: probes/TASK-028/hosted-intel-claude-existing-text
++0600O_EXCL /tmp/task028-intel-claude-existing-text-native.raw. Derive33numeric
+34bool/minmax/7textfields fromexecutedsource; ONLY9pureconstants+3helpers
+(_channel_tag,_consent_line,closed_text_facts) compiled withjson/re, no fixture
+import/query. Exactemitter+textvalidator agreement atstdout/artifact; runhead/
+attempt/jobs/platform/digest/soleJSON/counts preserved. AfterSAVE FINALIZED
+NEVERrerun. AlloldcollectorsFINAL. Taskupdated BEFOREnative managerready. No
+developerNative/pushdispatch/retry/sourcechange/extra tests. Afterresult task
++evidence notify ORIGINALreviewer+manager. OldFAILs/4passes/028WORK016held/
+cycleGATED/LICENSEfac6/ownerpeerchanges preserved.
+
 # CURRENT existing failure TEXT source ACCEPTED5343acb3
 
 Exact84f9346c SOURCEACCEPTED5343acb3 by originalreviewer/1. Independent4585PASS
