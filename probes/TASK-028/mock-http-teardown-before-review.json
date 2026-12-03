@@ -1,0 +1,29 @@
+{
+  "controls": [
+    {
+      "mode": "proxy_idle",
+      "handler_daemon": true,
+      "teardown_blocked_after_socket_timeout_window": false,
+      "handler_alive_at_observation": true,
+      "controlled_client_release_joins_every_known_thread": true
+    },
+    {
+      "mode": "provider_idle",
+      "handler_daemon": false,
+      "teardown_blocked_after_socket_timeout_window": false,
+      "handler_alive_at_observation": false,
+      "controlled_client_release_joins_every_known_thread": true
+    },
+    {
+      "mode": "provider_partial_line",
+      "handler_daemon": false,
+      "teardown_blocked_after_socket_timeout_window": true,
+      "handler_alive_at_observation": true,
+      "controlled_client_release_joins_every_known_thread": true
+    }
+  ],
+  "proxy_source_class_and_cleanup_executed": true,
+  "existing_provider_read_timeout_seconds": 1,
+  "native_client_invocations": 0,
+  "hosted_failure_cause_established": false
+}
