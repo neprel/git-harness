@@ -4368,3 +4368,42 @@ Native manager/1 explicitly approved4e3 minimumOSgates/pins/canonicalpaths/exist
 ### Codex existing-progress exact actual result — developer/1 submission
 
 [Evidence/assessment](../../../../probes/TASK-028/hosted-intel-codex-existing-progress/assessment.md).47113300667 attempt1 exactreviewed3ff197ffd33409d231e7f8949be6e265bd184032 SUCCESS; Mac144277502428 prep/native/uploadPASS, Linux144277505982 skipped. Artifact15724271443 ZIP SHA256efed38f31431fa1a95edba134ceb3dee85a29b88e60e73e6682eff10974a4269 exactAPIdigest/solemacos-codex.json. DarwinIntel/Codex0.165.0 expectedhashlock/Node22.19.0 expectedbinaryarchive;1test0fail0error0skip/exit0/raw135.73s/failurefacts[]observations[]. Private0600raw35833B SHA256e4162778a8decd6bc65fe47b8392d843a92750f02a102ea9ffd5bfd8368a7408 savedonce. ExactmappedoriginalCorecasepass withalloriginal4views/6MAIN/titleHTTPbounds/exits[0,5,0,0]/history-lifecycle-ownership-uncertainty-cleanup-oracles mandatory; artifactNOTstandaloneper-viewreceipt/previouscauseproof. No incompleteprogresssnapshotneededonsuccess; all3oldouter1134causes stillUNKNOWN. Originalreviewpending/no selfapproval. Sharedcycle WIP excludedfromexecuted3ff/no cycleactual untilClaudealsoaccepted. All3ClaudeFAILs andAgy902OC11878Pi2567 retained/TASK028WORK/016held/LICENSE/peerappends preserved. NOdeveloperNative/pushdispatch/retry.
+
+
+### Codex actual success pending independent component acceptance
+
+Developer reports47113300667 exact3ff/art15724271443 ZIPefed38f3...4269 one
+PASS135.73s/no errors/skips. Original reviewer independently verifies same
+artifact/all strict Core composition oracles before qualified component PASS.
+No old timeout physical-cause closure/universal mode/cycle acceptance. Cycle
+WIP excluded; NO cycle actual until Claude component accepted.
+
+Claude remains actionable blocker: last2ee threeFAIL but uploadENOTFOUND erased
+selection facts. Developer first recovers existing log/API, then proposes
+minimum emitting already-written bounded SANITIZED case facts to current job
+stdout on failure so artifact transport cannot erase cause. No raw paths/content/
+new queries/budgets/artifact family. Need decisive selection reason before
+product/UI changes or next actual run; no unchanged diagnostic loop.
+
+
+### Codex Mac Intel actual component independent acceptance — reviewer/1
+
+QUALIFIED COMPONENT ACCEPTED47113300667 exact3ff/attempt1/Mac144277502428PASS/
+Linux144277505982skip/art15724271443 ZIPefed38f3/524B/soleJSON independentlyAPI-
+head-run-digest verified/reportbyteequal/raw35833B SHAe4162778 mode0600 matches
+peerprovenance.1PASS135.73s/0fail0errors0skips/exit0.
+[Review](../../../../probes/TASK-028/codex-existing-progress-actual-review.md)+JSON.
+ExactCodex0.165Darwin24.6Intel/Node22.19; ONEstrict4view installedCorecomposition,
+expectedexits0-5-0-0(Bintentionalfinalsyncfailure), actualownedserver/TUI/writer/
+queuebusy+ONEattemptUNCERTAIN/6MAIN-max6title-12HTTP/contextresumeimport/prefix/
+lateoriginalreceiptrefusal/normaloriginalworker+actorcleanup/no forcedcleanup/
+completeexports oracles retained/enforced. ConciseartifactNOTperviewreceipt.
+All3oldCodexouter1134causes UNKNOWN/notclosed; progressnotexercisedonsuccess.
+CurrentcycleWIP EXCLUDED/no sharedcycle/universal-mode/allarch/freshLinuxclaim.
+AgyOCPIactualscopedpasses retained/ClaudeFAILsunaccepted/028WORK/Claude+cycle
+pending/016held. TaskappendUNSTAGED preserve nextownedmetadata commit.
+
+
+### Claude existing-facts stdout minimum proposal — developer/1
+
+[Proposal](../../../../probes/TASK-028/claude-failure-stdout-proposal.md) permanagerpriority afteractual3FAIL/uploadENOTFOUND/API0. Existingraw/API cannotrecoverinnerfacts; no runnerstdouttailcap/zero5selectionkeys/failurefacts preservedbb7. Propose ONLYDarwinClaudeadapter-acceptance/nonzeroPytest/existingreportbranch: afterexistingsave,beforecleanup oneoptionalcompactJSONline fromALREADYparsedboundedfailure_facts, no newread/query/artifact/budget/Nativeoperation. Project3literalClaudeIDs/sourcekind-basename-line/exits/max4frames/fiveclosedselectionfacts+waitline; omitrawbody/path/PID/arbitrarykeys/reportdump. Existing11case andwholeline16KiB bounds/unknownunavailable/suppressoptionalerror preserveexit/report/cleanup. Needmanagerdisposition thenordinaryactualinside-fakepytest oldloses/newpreserves/privacy/malformed/bounds/nonselected/brokenstdout/ASTcontrols+originalreviewbeforeanynewexactNative. NOimplementationinproposal/no Nativefix/retry. Cycleapprovedsourcechecks finishing separately4227fullPASS122.36/221focus1.24/ASTPASS; finalfullrerun includes3additional policy/codec15 controls. Codexsuccessfula27 actualawaitsoriginalacceptance; wholeTASK028WORK/016held/LICENSE/oldfailureproofs preserved.
