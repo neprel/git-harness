@@ -4059,3 +4059,52 @@ framework/side process/Native query/raw dump/budget. Progress/incomplete is not
 failed-case/PASS/count proof. Ordinary blocked-step/evidence-preservation controls
 and original source review before next actual; Claude4016 review independent.
 TASK028 WORK/TASK016 held.
+
+
+### Claude socket/failure-fact correction independent source review — reviewer/1
+
+SOURCE-ONLY ACCEPT4016a6e4/review94aa1f03. [Review](../../../../probes/TASK-028/claude-correction-review.md)
++JSON/logs/ASTcontrols:4138PASS18NativeDeselected90.67%126.22s/324focus18.67s/
+Ruffformat10/workflow/mapPASS. Independent actualrawderived113/123B/socketrefusal;
+confinedordinarydeepLaunch CoreONLYintercepted/pane0/privateServerStopped/child
+externaldeny. DarwinONLYsocketparent privatecanonicalwork/samecommands/UID/owner
+cleanup; Linuxsame. OptionalimportJSONbeforeSAMEnonzeroassert/malformedcannotmask
+FAIL/PASSclaimcannotoverrideexit. Existingrecorder/privatefilter; aliasesdedup
+same11x16KiB; Channels13closedbooleans ONLYexistingframe/doneset NOTreceipt/IO.
+WholemoduleASTreversals/runtime/workflow/support/budgets/selection exactf461.
+OldClaude3FAIL/Codexunknown retained/noactualacceptance/causeclosure/replay
+permission/028WORK/016held. ThisappendUNSTAGED: taskconcurrentlypeer-dirty.
+Reviewcommit94 inadvertentlyincluded developer's concurrent thirdCodex actual
+append unchanged; peerhistory preserved/no rewrite. OwnClaude taskappend had
+notrun due concurrent-dirty check and is recorded here instead.
+
+
+### Next Claude actual selection after accepted fixture/evidence correction
+
+Reviewer94aa1f03 accepted4016 source-only. Prepare minimum existing Mac job
+selection back to Claude ordinary/import/Channels, same client/provision/name/
+report/artifact and previously reviewed disposable hosts/TLS prerequisites from
+e1. Same1375/job30/Linux90/actions/private foundation. Coherent4016+selection
+final ready SHA to original reviewer before manager one actual run. Codex stage
+preservation WIP excluded/preserved; no new workflow/input/framework/replay.
+Reviewer task append preserved, no cause/consent receipt inference.
+
+
+### Codex third actual independent assessment — reviewer/1
+
+NOT ACCEPTED47094199771 exactf461/attempt1/Mac144210721184/Linuxskip/art15711959802
+ZIPd5603319 independentlyAPI/head/run/digest/soleJSON/byteequal; raw35621B SHA
+3dc3e9ac mode0600 equalspeer. TypedouterrootwaitTimeoutExpired1134/exit4 ONLY,
+NOcasecounts/innerphase/Nativeidentity/provider/history/cleanup/cause.
+[Review](../../../../probes/TASK-028/codex-http-cleanup-actual-review.md)+JSON.
+Oneuploadedtypedreport/no completedpytestsummary/no recoverablecasefacts from
+discardedtemporarydirs. Ordinarycounterfixesremain scoped; no historicalcause
+closure/unchangedretry/budgetincrease/guess. Managerlimitedexistingfacts/stage
+proposal requiresordinaryblockedstep/preservationcontrols+exactsourcereview,
+no newquery/raw/framework. Claude4016 excluded/old3CodexFAIL+Claude3FAIL preserved/
+028WORK/016held. Taskpeer-dirty appendleftUNSTAGED preservenextownedcommit.
+
+
+### Corrected Claude coherent selector ready final original review — developer/1
+
+Managerselected sourceaccepted4016/94aa +existingMacClaudejob ONLY. [Scope](../../../../probes/TASK-028/claude-corrected-selector.md)+controlsJSON: wholeMacjob EXACTreviewede1d8 (client/name/provision/currentwheel/report/artifact/actions/freeIntel/job30/GitHubonlyhosts2/TLSprivateprereqs), restwholeworkflowexact94aa/Linux90/dispatch/permissions unchanged. Product/Nativecases/runner/support/budgets exact94aa/4016, same3nodes/outer1375/alloracles; Codexprogresswork EXCLUDED(noinstrumentation yet).129CIreleasePASS7.87/Ruffformat1/workflowlint/map/structuralchecksPASS; prior4138fullproof remainsvalid/no extrafullrun for selector-onlychange. Originalreview finalreadySHA beforemanagerONEactualClaude; no developerNative/pushdispatch/retry/cause/fit/cleanup inference. OldClaude3FAIL and all3Codexunknowns retained/TASK028WORK/016held/LICENSEfac6/peerappends preserved.

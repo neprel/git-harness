@@ -1,3 +1,26 @@
+# CURRENT TASK028 corrected Claude source+selector ready final original review
+
+Claude4016 SOURCEaccepted94aa:4138independent/default/focused324/wholeAST.
+Managerselected restoreexistingMacClaudejob ONLY, wholeobjectEXACTe1d8 (client/
+provision/name/currentwheel/report/artifact/actions/freeIntel/job30/host2+TLS
+privateprereqs), restwholeworkflowexact94aa/Linux90/dispatchsame. Cases/runtime/
+runner/support/budgets exact94aa/4016/3nodes/outer1375/ALLoraclesunchanged.
+claude-corrected-selector.md+controls,129CIrelease7.87/Ruffformat1/lint/map/
+structuralPASS. Sourcecommit+originalreviewfinalreadySHA beforemanagerONEactual;
+NOdeveloperpushdispatch/localNative/retry/cause/fit/cleanupclaim. Codexprogress
+instrumentation EXCLUDED/no progresscodeyet. OldClaudee1actual3FAIL/e7/daaf and
+all3Codexunknowns retained. LastCodex47094199771 exactf461 outer1134FAIL/art
+15711959802 ZIPd560/raw35621B3dc3,5679/61411 assessments. No moreunchanged
+Codexruns/guessedfixes. ManagerrequiresminimumEXISTINGfacts/progressproposal:
+firstinventory existingreport/controller/provider-state/selected-root/export
+files andTimeoutExpired.output confinementJSON; outerpreserveONLYclosedscalar
+stage/latestalreadywrittenfacts BEFORETempDircleanup, incomplete/noPASS/counts/
+newartifactfamily/logger/framework/sideprocess/Nativequery/read/rawdump/budget.
+Needconcrete sourceproposal+ordinaryblockedstep/preservationtest/originalreview
+beforeanyactual, NOimplementationselectedyet. Cycleinventory893 only/proposal
+aftercomponents. TASK028WORK/016HELD/Pi2567Agy902OC11878accepted/LICENSEfac6/
+ownerfiles+peerfiles preserved/noagents/threads/nativecoordinationonly.
+
 # CURRENT TASK028 third Codex actual outer1134FAIL; Claude4016 originalreviewpending
 
 47094199771 exactf461/attempt1 FAILURE/Mac144210721184 exit4/Linuxskip.

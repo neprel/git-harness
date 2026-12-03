@@ -1,0 +1,22 @@
+{
+  "accepted_source": "4016a6e4",
+  "source_review": "94aa1f03",
+  "MacClaude_job_exact_original_ready": "e1d8e444",
+  "whole_workflow_only_existing_Mac_job_replaced": true,
+  "Linux90_dispatch_permissions_unchanged": true,
+  "product_native_cases_runner_support_and_budgets_exact_94aa": true,
+  "existing_Claude_nodes": 3,
+  "outer_seconds": 1375,
+  "Mac_job_minutes": 30,
+  "CI_release_tests": 129,
+  "seconds": 7.87,
+  "ruff_format_files": 1,
+  "workflow_lint": "passed",
+  "native_requirement_map": "complete",
+  "test_log": {
+    "bytes": 180,
+    "sha256": "906da91da580d4bc677d9fadc0c799dc3af3b5bc120c3e9b38e3fd0753484c4d"
+  },
+  "native_invocations": 0,
+  "Codex_progress_instrumentation_included": false
+}
