@@ -1,3 +1,17 @@
+# CURRENT managerONEactual47185306530 RUNNING exact52744174; collectorREADY
+
+Managerselected527441740cead8c0590080f0437908af7962af50 attempt1/
+Mac144535515700active/Linux144535517962directskip. Source2ec accepted52744174.
+Fresh /tmp/task028-save-claude-private-capture-result.py syntaxchecked/unexecuted
+whileinprogress. OncompletedONLYexecuteONCE: new probes/TASK-028/
+hosted-intel-claude-private-capture +0600O_EXCL /tmp/task028-intel-claude-private-
+capture-native.raw. Sourceexact23numeric34bool/3cases4frames16KiB, verifyrun/head/
+attempt/platform/APIartifactdigest/soleJSON +closedstdout/emitterprojection
+agreement +closedpytestcounts/duration. AfterSAVE markFINALIZEDNEVERrerun.
+AlloldcollectorsFINAL. No developerNative/pushdispatch/retry/code changes.
+Updateevidence/task THEN originalreviewer+manager exactresultnative. Preserve
+alloldFAIL/sourceacceptances/fourcomponents/028WORK016held/cyclegated/LICENSEfac6.
+
 # CURRENT private capture SOURCE ACCEPTED52744174; manager ONEactual selection
 
 Managerauthorized afterORIGINALscopePASS5d77697a/plan85af. ProductONLYprivate
