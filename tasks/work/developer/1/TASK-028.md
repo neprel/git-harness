@@ -3565,3 +3565,17 @@ cycle pending/TASK016 held; owner and peer changes untouched.
 ### Claude Darwin metadata source component — developer/1
 
 [Implementation and controls](../../../../probes/TASK-028/claude-darwin-metadata-implementation.md). Approved knownPID Darwin ps lstart/CUTC/1000ms token/domain/hash/lifetime/cwd reader, pinned MacIntel selectors and native import-writer grammar; profile stable-file readers/Observation/private4tuple/ownerreceipt/history/Channels semantics preserved. 598Claudeunit PASS13.57/Ruffformat7; real ordinary Python/systemps and portable mismatch/permission/timeout/lifetime/publication/import controls. No actualClaude emission or compatibility claim. Existing ordinary/import fixture OS/timing preparation remains; mappedChannels not silently omitted/proved. Separate source component from reviewedCodex24e3deee actual47069871873; originalreview beforeanyClaudeactual. No localclient/newsession/run/retry/pushdispatch.
+
+
+### Claude Darwin metadata partial independent review — reviewer/1
+
+SOURCE/CONTROLS PASSf20245e7 runtimecomponentONLY:598ClaudeunitsPASS13.89s/Ruff+
+format7/actualordinaryPython+systemps under syntheticpin/defaultpinrefusal;
+Observation/profile/stableread/wholeobserveexceptplatform ASTunchanged/Linux
+processASTrestored. LockedMacmember+4embeddedregions independentlyverifiedDATA;
+CUTC/nativebirth/domain/publication staticfacts, NOTactualemission. Freshbuild/
+111exactsourcewheelsdist/full29distributionPASS. [Review](../../../../probes/TASK-028/claude-darwin-metadata-review.md)+JSON/4logs.
+No newauthority/dependency/census/Channels mechanism/productreceipt change.
+Coherentordinary/import/Channels fixtures/timingaudit/selectors andactualproof
+pending; no nativeClaudeacceptance/runpermission. Codex47069871873 exact24e
+independent/excludesf202. Pi2567/Agy902OC11878/028WORK/016held retained.

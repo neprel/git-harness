@@ -1,0 +1,22 @@
+{
+  "revision": "f20245e7",
+  "reviewer": "reviewer/1",
+  "scope": "partial Claude Darwin runtime metadata/import activity/supervisor only",
+  "tests": {
+    "passed": 598,
+    "seconds": 13.89
+  },
+  "ruff_files": 7,
+  "format_files": 7,
+  "Linux_process_AST_reversal": true,
+  "whole_observe_AST_identical_except_platform_guard": true,
+  "Observation_directory_and_stable_read_AST_identical": true,
+  "private_process_tuple_length": 4,
+  "static_native_archive_member_MachO_and_four_regions_verified": true,
+  "real_system_ps_control_with_synthetic_Python_pin": "passed; default actual pin refuses Python",
+  "wheel_sdist_source_exact": 111,
+  "distribution_checks": 29,
+  "native_client_invocations": 0,
+  "actual_publication_Channels_and_compatibility": "unverified; coherent fixture/timing/selector and native proof pending",
+  "Codex_running_revision_unchanged": "24e3deee"
+}
