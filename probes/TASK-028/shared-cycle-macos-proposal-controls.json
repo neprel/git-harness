@@ -1,0 +1,96 @@
+{
+  "status": "proposal only, no policy selected or implementation",
+  "source_baseline": "57419b54c044b30c0f379d60d0d32ec46b9579fb",
+  "order": [
+    "codex",
+    "claude",
+    "opencode",
+    "pi",
+    "antigravity",
+    "codex"
+  ],
+  "views": 6,
+  "switches": 5,
+  "main": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "optional_titles_max": 4,
+  "model_POST_limit": 9,
+  "canonical_events": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "sync_calls_per_phase": 2,
+  "sync_calls_total": 12,
+  "existing_seed_timeout_literals": [
+    10,
+    10,
+    10
+  ],
+  "proposed_positive": 15,
+  "proposed_cli_wrapper": 20,
+  "controller_terms": {
+    "seed": 45,
+    "startup_and_last_positive": 360,
+    "main_empty": 40,
+    "main_echo": 25,
+    "completion_and_last_two_positive": 300,
+    "sync_wrappers": 240,
+    "claude_close_empty": 20,
+    "slash_close_echo": 25,
+    "agy_close_empty_and_confirmation": 40,
+    "normal_exits": 210,
+    "normal_render_close": 12,
+    "opencode_service_stop": 20,
+    "local_bookkeeping_reserve": 25
+  },
+  "controller_seconds": 1362,
+  "capsule_terms": {
+    "bootstrap_reserve": 15,
+    "prepare_reserve": 25,
+    "active_controller": 1362,
+    "failure_close": 5,
+    "provider_teardown_reserve": 10,
+    "controller_report_reserve": 10
+  },
+  "capsule_seconds": 1427,
+  "runner_terms": {
+    "capsule": 1427,
+    "three_confinement_checks": 15,
+    "pin_hash_reserve": 15,
+    "runtime_before_after_reserve": 30,
+    "evidence_copy_cleanup_reserve": 25,
+    "pytest_startup_reserve": 15,
+    "summary_report_reserve": 15
+  },
+  "runner_seconds": 1542,
+  "linux_serial_capsules": 5560,
+  "linux_outside_reserve_preserved": 847,
+  "linux_proposed_job_minutes": 110,
+  "linux_remaining_outside_capsules": 1040,
+  "mac_cycle_only_outside_derived_allowance": 1251,
+  "mac_cycle_only_minimum_total": 2793,
+  "mac_cycle_only_proposed_job_minutes": 50,
+  "new_cycle_TLS_prerequisites": 0,
+  "native_invocations": 0,
+  "source_sha256": {
+    "tests/native/cycle_controller.py": "4e8348c6e1784b118ec5672b1752b594c7393c6c3b5dbeef713c4f11a7576766",
+    "tests/native/cycle_profiles.py": "88e9097f83b6b330eb318366433e37d3211902ac539b0d7283ecfca753a2c77b",
+    "tests/native/cycle_protocol.py": "634b9dc63f91ac3f00d710bab6527ad88ea54faa1df03c91d250ae187821ad5f",
+    "tests/native/cycle_provider.py": "a7fea57fe7b33204bcc034a53bf63747cd075851a0c15c40620e63cfe5fa083b",
+    "tests/native/test_cross_harness_cycle.py": "a223fe07c969619fb5ce5466a67d9c9e4662cf00df08920fe00e380fb349a91a",
+    "tests/support/acceptance.py": "bd07333b288b3f3bf4ca7f459dab05172d52ef03c46a9b82d921ee51bdf93f01",
+    "scripts/run_native.py": "673f4063fb60b9b02cb5237bc7934c51f05fb69b8e8ff01238a61fe3365ea588",
+    "tests/support/native_isolation.py": "896f39b60230a686526dc2dfd096e98399f9da0dfd422e6da784370fd74be703"
+  },
+  "existing_agy_discovery_GET_max": 1
+}

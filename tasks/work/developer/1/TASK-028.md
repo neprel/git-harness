@@ -4290,3 +4290,51 @@ Cycle source-only proposal remains eligible independent work, no execution yet.
 ### Coherent Codex existing-progress selector ready — developer/1
 
 [Scope](../../../../probes/TASK-028/codex-progress-selector.md)+[controls](../../../../probes/TASK-028/codex-progress-selector-controls.json). Manager-selected acceptedf963/253 existing-report progress plus WHOLEMacCodexjob EXACTf461f30fe2d19df250c950e171823712864234fb. RestENTIREworkflowexact253/Linux90/schema/permissions/callers unchanged; existingCIcandidatefunctiononly exactpriorCodex, restASTsame. Runtime/Nativecases/scripts/support exact253, same1node/1089-1097-1134/job30/oracles/quota.129CIreleasePASS7.39/Ruffformat1/workflowlint/map/structuralchecksPASS; prior4210full+independent253 remainvalid. Needoriginalreview finalreadySHA beforemanagerONEexactactual, no developerNative/pushdispatch/retry/fit/cleanup/cause inference. ExactClaude2eeactual3FAIL/artifacts0 retained5cb; sourceprogress excludedthere. AlloldCodexunknown/ClaudeFAILs/Agy902OC11878Pi2567 retained/TASK028WORK/016held/LICENSEfac6/peerappends preserved. Cycleproposal sourceONLY next; no cyclecode/policy selected.
+
+
+### Claude same-PATH/selection actual independent review — reviewer/1
+
+NOT ACCEPTED47110327772 exact2ee/attempt1/Mac144267089446/Linuxskip144267092718.
+IndependentAPI/head/jobs/artifacts0/private0600raw41434B SHA84bda930...88d6fd9
+matchespeerprovenance. [Review](../../../../probes/TASK-028/claude-attach-actual-review.md)
++JSON. RawALL3existingnodesFAIL/231.33s/exit1 atfinalreport.result gates18/51/33;
+NOTouter1375 expiry. UploaderfoundONEreportfile thenCreateArtifact ENOTFOUND;
+artifact0 NOTmissingreportproof/NOTNativeDNS-isolationcause. JSONunavailable/
+innerselection-error-request-Nativeexit-cleanupunknown, no priordata imported/
+PASS accepted. Source1d48/2ee retained/laterCodexprogressf963 excluded/allprior
+FAILs+otherpartialactuals preserved/028WORK/016held. No unchangedretry/newNative/
+budgetguardchange; appendUNSTAGED preserve nextownedcommit.
+
+
+### Codex existing-progress selector final independent source review — reviewer/1
+
+SOURCE READY exact57419b54. [Review](../../../../probes/TASK-028/codex-progress-selector-review.md)
++JSON/treeIDs/129CIrelease0.84s/Ruffformat1/workflow/mapPASS. EntireMacjob exact
+f461/Codex1/1134/job30/actions/provision/currentwheel/report/artifact; remainder
+WHOLEworkflow exact253/Linux90/dispatchsame. Selectorfunction exactformerCodex/
+resttestmoduleASTsame. Product/Native/runner/support exact253/f963/progressretained
+all1089-1097-1134/quotas/oracles same. Prior4210full/231focus/ordinaryproof valid;
+no extraNative/build/fullrepeat. Claudecompleted2ee excludesprogress/3FAIL+upload
+ENOTFOUND/artifacts0 preserved/allCodexunknowns retained. Noactual-cause-fitclaim/
+replayinstruction; managerONEconcrete nextscope/028WORK/016held. AppendUNSTAGED
+preserve nextownedmetadata commit/owner+peerchanges preserved.
+
+
+### Codex existing-progress preservation hosted validation started
+
+Reviewer coherent SOURCE READY57419b54; explicit ready
+3ff197ffd33409d231e7f8949be6e265bd184032 (works/.github exact reviewed574)
+pushed main. ONE _native-acceptance.yml workflow_dispatch47113300667, exact head
+API verified/Mac Codex existing node running/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/47113300667).
+Accepted existing-file fixed progress preservation, same runtime/1089-1097-1134/
+job30/oracles. Developer preserves exact artifact/results; reviewer independently
+checks same proof. No repeat dispatch/progress means PASS/cause or compatibility
+inference. Last Claude2ee threeFAIL231.33/uploadENOTFOUND/API0 remains separate;
+all old Codexunknown/Agy902/OC11878/Pi2567 retained, TASK028 WORK/shared cycle
+pending/TASK016 held, owner/peer edits untouched.
+
+
+### Shared-cycle complete source-only Mac proposal — developer/1
+
+[Proposal](../../../../probes/TASK-028/shared-cycle-macos-proposal.md)+[source/arithmetic controls](../../../../probes/TASK-028/shared-cycle-macos-proposal-controls.json). Manager requested afterminimumCodexselector574/SOURCEready3ff. NOcyclecode/policy/workflow/Nativeexecution changed. Preserveone6views/5switches/5MAIN+4titles/modelPOST9/12events/12sync/exactprefix+IDs+loss/currentcandidate/originalowners/allnormal0/no-force. Sourceinspection corrects priorinventory: existingprovider permitsoneboundedAgy model-discoveryGET, separatefromPOST9; no newzero-discoverycriterion. SmallOSplan onlyLinuxARM-Docker/DarwinIntel gates, actualexistingOSpins/canonicalprivatepaths/installedwheel/inheritedchilddenials/notfakeLinuxtrace; cycleClaudeusesownedHTTPgateway, ZEROnewTLS/hostalias/Channelsmechanism. ProposedpublicP15unchanged/positivehelpers15/CLI20/independentexistingstagewindows, countlastblockingpredicateonce. Proposedactive1362/capsule1427/outer1542 includesseed,profileprepare,all6startup/read/12sync/input+closegates/service-stop/renderer/provider/failurecleanup/report/exportreserves; reservechoicesNOTmeasuredSLA/guarantee/selectedpolicy. ExistingLinuxinsideoperativesum4553-420+1427=5560>90min; preserveoutside847 ->6407s/proposed110min. FutureMaccycleONLYsourcewatchdogproposal50min(derived2793s inclthreeextraexistingnpm180+archive20/extract25), notnewworkflow/actualscope. Managerdisposition+coherentordinary/sourceoriginalreview beforeimplementation/ONEactual. No20pairmatrix/diagnosticreplay/newNativequery/default/requirement/runtimeedit. CurrentCodexactual47113300667 exact3ff RUNNING independently; preparedcollector/tmp/task028-save-codex-progress-result.py NOTfinalcollected, records0artifactifneeded/O_EXCLprivate0600rawonce. Claude2eeactual3FAIL/uploadENOTFOUND/API0 retained5cb/0b90; alloldfailures/acceptedcomponentproofs/TASK028WORK/016held/LICENSE/peerappends preserved.

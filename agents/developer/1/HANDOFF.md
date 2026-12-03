@@ -1,3 +1,22 @@
+# CURRENT Codex47113300667 RUNNING; shared-cycle source proposal ready disposition
+
+ManagerONECodex actual47113300667 exact3ff197ffd33409d231e7f8949be6e265bd184032
+RUNNING after574selector/3ffreview. SAME1node/1089-1097-1134/job30. Noextraactual.
+Prepared /tmp/task028-save-codex-progress-result.py status/exacthead check then
+newhosted-intel-codex-existing-progress report/API/raw; handlesartifact0 and
+O_EXCL0600rawonce. NOTfinalcollectedyet, DO NOT rerunafterfinalsave.
+CycleSOURCEONLYproposal+controls ready: shared-cycle-macos-proposal.md/json.
+Noimplementation/selectedpolicy. Proposesactive1362/capsule1427/outer1542,
+Linuxinside5560+oldoutside847=>110min; futureMaccycleonly50min sourcewatchdog.
+ALLreservesqualified/notSLA/noNativequeries/20matrix. Sourcefactcorrection:
+existingAgyboundeddiscoveryGET<=1 alreadyallowed; POST9 isseparate. No newzero
+criterion. CycleClaudeownedHTTPgateway =>NOextraTLS/hostaliases/Channels.
+Managerdispositionrequiredbeforecycleimplementation; originalreview beforeactual.
+Claude2ee actual47110327772 raw3FAIL231.33/uploadfoundONEthenENOTFOUND/API0,
+innercause/selectionUNKNOWN evidence5cb/review0b90; doNOTcollector-rerun/retry.
+Taskappendpeerhistorypreserved/LICENSEfac6/ownerAGENTS+managerHANDOFFexcluded.
+TASK028WORK/016held; acceptedAgy902OC11878Pi2567 retained.
+
 # CURRENT Codex existing-progress coherent selector READY original review
 
 Sourcef963 SOURCEaccepted25321bed; manager's minimumwholeMacCodexjob selector

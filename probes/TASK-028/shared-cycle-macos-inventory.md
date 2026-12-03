@@ -14,7 +14,8 @@ MAIN counts remain[0,1,1,1,1,1], canonical counts[2,4,6,8,10,12], exact prefix a
 event-ID preservation, unchanged index after repeated sync, final Codex SID
 different from initial, normal exit0 and known original owner gone in every
 phase. Provider limit9 allows five MAIN plus four known optional titles; no
-model discovery or protocol rejection is accepted. No timer is added.
+protocol rejection is accepted. The source provider permits its existing one
+bounded Agy model-discovery GET; model POST limit9 is separate from that GET. No timer is added.
 
 ## Existing platform prerequisites
 
