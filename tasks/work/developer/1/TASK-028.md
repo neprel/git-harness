@@ -4108,3 +4108,84 @@ no newquery/raw/framework. Claude4016 excluded/old3CodexFAIL+Claude3FAIL preserv
 ### Corrected Claude coherent selector ready final original review — developer/1
 
 Managerselected sourceaccepted4016/94aa +existingMacClaudejob ONLY. [Scope](../../../../probes/TASK-028/claude-corrected-selector.md)+controlsJSON: wholeMacjob EXACTreviewede1d8 (client/name/provision/currentwheel/report/artifact/actions/freeIntel/job30/GitHubonlyhosts2/TLSprivateprereqs), restwholeworkflowexact94aa/Linux90/dispatch/permissions unchanged. Product/Nativecases/runner/support/budgets exact94aa/4016, same3nodes/outer1375/alloracles; Codexprogresswork EXCLUDED(noinstrumentation yet).129CIreleasePASS7.87/Ruffformat1/workflowlint/map/structuralchecksPASS; prior4138fullproof remainsvalid/no extrafullrun for selector-onlychange. Originalreview finalreadySHA beforemanagerONEactualClaude; no developerNative/pushdispatch/retry/cause/fit/cleanup inference. OldClaude3FAIL and all3Codexunknowns retained/TASK028WORK/016held/LICENSEfac6/peerappends preserved.
+
+
+### Corrected Claude selector final independent source review — reviewer/1
+
+SOURCE READY exactf25a0776. [Review](../../../../probes/TASK-028/claude-corrected-selector-review.md)
++JSON/treeIDs/129CIrelease0.94s/Ruffformat1/workflow/mapPASS. EntireMacjob exact
+e1d8 inclClaude3/hosts2/TLS/job30/actions; restWHOLEworkflow exact94aa/Linux90/
+dispatchschema unchanged. Product/Native/runner/support exact94/4016/source
+correction retained/all1375bounds+oracles same; Codexprogress absent/excluded.
+Prior4138full+324focused/ordinarytmux sourceproof valid/no repeatneeded. No
+actualcompatibility/cause/fit/replay claim; managercoordinatesONE nextscope.
+Oldall3Codexunknown/Claude3FAIL retained/028WORK/016held. AppendleftUNSTAGED
+to avoidincludingconcurrentpeermetadata; preserve nextownedcommit.
+
+
+### Corrected Claude socket/failure evidence hosted validation started
+
+Reviewer coherent SOURCE READYf25a0776; explicit ready
+b4ca6aa01e87c448c9c7df4e55f79aa782fe1658 (works/.github exact reviewedf25)
+pushed main. ONE _native-acceptance.yml workflow_dispatch47100316762, exact head
+API verified/Mac Claude three-node job running/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/47100316762).
+Corrected short private fixture sockets and existing failure data only; same
+product/1375/job30/oracles/TLS prerequisites. Codex progress WIP excluded.
+Developer preserves exact artifact/results; reviewer independently checks same
+proof. No repeat dispatch/cause or actual compatibility inference. Prior
+Claude3FAIL/all3Codex unknown/Agy902/OC11878/Pi2567 retained, TASK028 WORK/shared
+cycle pending/TASK016 held; owner/peer edits untouched.
+
+
+### Codex minimum existing-file phase preservation authorized
+
+Ordinary blocked-child control demonstrates existing provider-state file and
+confinement stdout recoverable inside capture error, deleted before current
+outer report. Approve SAME controller.json/report.json tiny closed phase-code/
+incomplete snapshot before existing capsule/controller helper operations; last
+completed code if useful. No new file family/logger/Native query/read/clock/
+poll/budget/behavior. Outer catches ORIGINAL error INSIDE TemporaryDirectory,
+recovers only closed stage and bounded counts from already-written fixed-known
+provider/controller/report/export files before cleanup. Missing/malformed/
+oversize unknown and cannot mask original error; no raw paths/content/PIDs/root
+or fake case counts/PASS. Strict normal success oracles unchanged. Meaningful
+blocked-step old-loss/new-preservation/tempcleanup/privacy/bounds/exception/
+execution-equivalence controls to original reviewer before actual run. Choose
+smallest decisive subset, no framework. Claude explicitb4ca unaffected.
+
+
+### Corrected Claude three-case actual still FAILURE with distinct existing facts — developer/1
+
+47100316762 exact reviewed b4ca6aa01e87c448c9c7df4e55f79aa782fe1658/attempt1 FAILURE; Mac144232046263 exit1/Linux144232048637 skipped. Artifact15713959941 ZIP SHA25635e18f007bf10650efefd8eb3acdd60d9fadc42247cbb4fda52e45e408fab9de exactpublished digest/sole macos-claude.json.3tests/3fail/0error/0skip. Private0600raw40788B SHA256408be6c98d90d736bb091627bf3967b4da8d1beb6387dddcb06569cd065ba9eb. [API/report/provenance](../../../../probes/TASK-028/hosted-intel-claude-corrected/). Facts nowdistinct3: ordinary AND imported RuntimeError channel_controller.py318 (genericRenderer.tmux nonzero/audited1), operation/stderr unknown; Channels TimeoutError channel_controller.py629 (overallonboard/readiness incomplete/controller1), MAIN0/reject0; lastwait608 notprooftransition8failed. Existingfinalframe shortcutsvisibleTrue/otherclosedmenuvisibilityFalse; allsixcontrollerstepdoneflagsTrue. ThosearecontrollerobservationsNOTNativeconsent/registrationreceipts; requiredselectionwasnotobservedbeforeonboardfailure, no claimofever/neverpublishing orcause. No Native context/lifecycle/history/cleanup/compatibility acceptance. PriorClause3FAIL and all3Codexunknown retained/sourcecorrectionscopequalified; originalindependentassessment+managernextscope, no repeatNative/budget/guardchange. Codexprogress sourceproposal/testonly notincluded; TASK028WORK/016held/LICENSE.
+
+
+### Corrected Claude second actual independent review — reviewer/1
+
+NOT ACCEPTED47100316762 exactb4ca/attempt1/Mac144232046263/Linuxskip/art15713959941
+ZIP35e18f00/873B/soleJSON API/head/run/digest verified/byteequal. Privateindependent
+raw40788B SHA408be6c9 mode0600 equalspeer;3FAIL0errors0skips160.18s/exit1.
+[Review](../../../../probes/TASK-028/claude-corrected-actual-review.md)+JSON.
+THREEdistinctfacts now inclimport/noaliases. Ordinary+importRenderer.tmux318
+genericnonzero/operationstderrunknown; sharedobserverbasename NOTChannelcase.
+Channels629=overallonboard45 incomplete, last608 NOT8timeoutproof. Finalshortcuts
+true/all6controllersteps true NOTconsent/registrationreceipt; selectedpredicate
+reasonunknown/MAIN0reject0 onlycounter. No context/history/lifecycle/cleanup/PASS
+inferred. Source4016/b4 retained/Codexprogress excluded/bothClaude3FAIL+all3Codex
+unknown retained/028WORK/016held. Developerexistingresult/UIreadiness inspection
+first/noNativeextra/retry/budgetguardchange. TaskappendleftUNSTAGED preservenext
+ownedcommit; owner+peerchanges preserved.
+
+
+### Claude ordinary attach executable fixture correction authorized
+
+Developer found attach_client hardcodes /usr/bin/tmux while all server/renderer
+calls use fixture PATH. Ordinary Darwin path absent/PATH tool present; exact
+hosted exec stderr remains unretained. Approve minimum TEST resolution of SAME
+tmux from explicit fixture environment PATH BEFORE View/fork, missing tool fails
+before child. Preserve remaining argv/UID/socket namespace/pane/ownership/
+foreground guards and Linux available-tool semantics. Actual isolated ordinary
+full attach old-path failure/new same-tool success with clean server/child, no
+Native or owner's server/config; resolver missing/path controls and exact source
+to original reviewer before actual. No guessed Renderer/product change. Channels
+registration selection remains separate, no dropped predicate/new consent input.

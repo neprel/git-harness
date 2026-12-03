@@ -1,3 +1,35 @@
+# CURRENT TASK028 correctedClaude actual3FAIL, sourceinvestigation+Codexproposal
+
+47100316762 exactb4ca/attempt1 FAILURE/Mac144232046263 exit1/Linuxskip. Art
+15713959941 ZIP35e18f007bf10650efefd8eb3acdd60d9fadc42247cbb4fda52e45e408fab9de
+ONEreport3tests3fail0errors0skips160.18s; raw40788B0600
+408be6c98d90d736bb091627bf3967b4da8d1beb6387dddcb06569cd065ba9eb.
+hosted-intel-claude-corrected/ exactAPI/report/provenance/assessment. THREE
+distinctfacts: ordinary+import RuntimeRenderer.tmux318/audited1, operation/
+stderrunknown; Channels Timeoutoverallonboard629/controller1/MAIN0reject0/
+lastwait608 NOT8timeout. FinalshortcutsTrue/othermenusFalse/all6controllersteps
+True NOTconsent/enrollment/registrationreceipts; selectionnotobservedwithin
+onboard, no cause/liveness/history/cleanup/PASS inferred. Source4016/selector
+f25 accepted94/b4 retained, butbothClaudeactual3FAIL+all3Codexunknownpreserved.
+Manager sourceinvestigation: ordinary.attach_client hardcodes /usr/bin/tmux,
+otherCLIcallsusePATH. LocalDarwin hardcodedABSENT/PATHavailable (notyetexact
+hostedcause). Need ordinary FULLattach comparison before minimumfixture
+resolverproposal. Channels mustretainselected(); recordexistingfailedpredicate/
+fixedcaughtclass onlyifneeded/no extraquery/input/guardchange. No moreNative
+withoutsourceevidence/review/newmanagerconcretescope.
+Codexmanager APPROVED minimum progressplan: existingcontroller.json/report.json
+smallclosedphase/incomplete checkpoints BEFOREalreadyexecutedhelperphases;
+outerrecoverONLYclosedstage/boundedalreadywrittenfixedfilefacts BEFORETempDir
+cleanup, optionalbad/missing/oversizecannotmaskoriginal/no counts/PASS/raw/PID/
+newfilefamily/logger/framework/sideprocess/Nativequery/budget. NOimplementation
+yet. UNTRACKEDcheck_existing_progress_cleanup.py ordinaryblockedchild proves
+existingprovider-state andconfinementstdout recoverablebeforecleanup, file
+removedbeforecurrentoutertypedreport; rootreaped/noNative/sourceinstrumentation.
+Next concrete inventory/proposal+reproJSON thenminimumimplementation/tests/
+originalreview. Codexlastf461 actual47094199771 outer1134unknown5679/61411,
+no moreunchangedretries/guessedfixes. Task028WORK/016HELD/Pi2567Agy902OC11878/
+LICENSEfac6/ownerfiles+peerfiles preserved/noagents/threads/pushdispatch.
+
 # CURRENT TASK028 corrected Claude source+selector ready final original review
 
 Claude4016 SOURCEaccepted94aa:4138independent/default/focused324/wholeAST.

@@ -1,0 +1,79 @@
+{
+  "tests": 3,
+  "failures": 3,
+  "errors": 0,
+  "skipped": 0,
+  "failure_facts": [
+    {
+      "case": "claude-channels",
+      "error_type": "TimeoutError",
+      "frames": [],
+      "stage": "channel_wait",
+      "error_line": 629,
+      "controller_exit": 1,
+      "audited_exit": null,
+      "error_file": "channel_controller.py",
+      "closing_worker": {},
+      "observation": {
+        "wait_call_line": 608,
+        "mcp_selected_option": null,
+        "onboard_theme_visible": false,
+        "onboard_key_visible": false,
+        "onboard_security_visible": false,
+        "onboard_trust_visible": false,
+        "onboard_mcp_visible": false,
+        "onboard_dev_warning_visible": false,
+        "onboard_shortcuts_visible": true,
+        "controller_theme_step_done": true,
+        "controller_key_step_done": true,
+        "controller_security_step_done": true,
+        "controller_trust_step_done": true,
+        "controller_mcp_step_done": true,
+        "controller_dev_step_done": true,
+        "channel_main_after_controller": 0,
+        "channel_rejects_after_controller": 0
+      }
+    },
+    {
+      "case": "claude-imported",
+      "error_type": "RuntimeError",
+      "frames": [],
+      "stage": null,
+      "error_line": 318,
+      "controller_exit": null,
+      "audited_exit": 1,
+      "error_file": "channel_controller.py",
+      "closing_worker": {},
+      "observation": {}
+    },
+    {
+      "case": "claude-ordinary",
+      "error_type": "RuntimeError",
+      "frames": [],
+      "stage": null,
+      "error_line": 318,
+      "controller_exit": null,
+      "audited_exit": 1,
+      "error_file": "channel_controller.py",
+      "closing_worker": {},
+      "observation": {}
+    }
+  ],
+  "observations": [],
+  "client": "claude",
+  "suite": "acceptance",
+  "exit": 1,
+  "platform": "darwin",
+  "architecture": "x86_64",
+  "os_release": "24.6.0",
+  "pin": {
+    "version": "2.1.295",
+    "sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c",
+    "lock_sha256": "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b"
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+    "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+  }
+}
