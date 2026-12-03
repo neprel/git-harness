@@ -1,0 +1,126 @@
+{
+  "source": "930e6ae185dc40c76deba3748ecdd19ff2fa6195",
+  "reviewer": "reviewer/1",
+  "verdict": "source correction accepted; hosted Native cause/acceptance unknown",
+  "full": {
+    "passed": 4117,
+    "native_deselected": 18,
+    "warnings": 61,
+    "branch_coverage_percent": 90.67,
+    "seconds": 123.1
+  },
+  "focused": {
+    "passed": 90,
+    "seconds": 8.68,
+    "modules": [
+      "test_offline_provider",
+      "test_offline_provider_cleanup",
+      "test_native_isolation"
+    ]
+  },
+  "ruff": "passed",
+  "format_files": 3,
+  "workflow_lint": "passed",
+  "handler_AST_identical": true,
+  "provider_AST_restores_removing_three_methods_and_two_initializations": true,
+  "product_native_cases_scripts_timing_workflows_exact_e1d8": true,
+  "before_independent_evidence": "mock-http-teardown-before-review.json",
+  "after": {
+    "controls": [
+      {
+        "mode": "proxy_idle",
+        "handler_daemon": true,
+        "teardown_blocked_after_socket_timeout_window": false,
+        "handler_alive_at_observation": true,
+        "controlled_client_release_joins_every_known_thread": true
+      },
+      {
+        "mode": "provider_idle",
+        "handler_daemon": false,
+        "teardown_blocked_after_socket_timeout_window": false,
+        "handler_alive_at_observation": false,
+        "controlled_client_release_joins_every_known_thread": true
+      },
+      {
+        "mode": "provider_partial_line",
+        "handler_daemon": false,
+        "teardown_blocked_after_socket_timeout_window": false,
+        "handler_alive_at_observation": false,
+        "controlled_client_release_joins_every_known_thread": true
+      }
+    ],
+    "owned_connection_fix": true,
+    "proxy_source_class_and_cleanup_executed": true,
+    "existing_provider_read_timeout_seconds": 1,
+    "native_client_invocations": 0,
+    "hosted_failure_cause_established": false
+  },
+  "TLS": {
+    "bind_controls": [
+      {
+        "address": "127.0.0.1",
+        "confined": false,
+        "denied": true
+      },
+      {
+        "address": "127.0.0.1",
+        "confined": true,
+        "denied": true
+      },
+      {
+        "address": "0.0.0.0",
+        "confined": false,
+        "bound_without_listen": true
+      },
+      {
+        "address": "0.0.0.0",
+        "confined": true,
+        "bound_without_listen": true
+      }
+    ],
+    "confined_TLS": {
+      "unprivileged": true,
+      "child_external_denials": {
+        "ipv4": 1,
+        "ipv6": 1,
+        "dns": 1
+      },
+      "loopback": "connected",
+      "canonical_TLS": {
+        "child_tls": "verified",
+        "hostnames": [
+          "api.anthropic.com",
+          "platform.claude.com"
+        ],
+        "http_requests": 0
+      },
+      "wrong_name_refused": true,
+      "provider_http_requests": 0,
+      "fixture_joined": true
+    },
+    "native_client_invocations": 0,
+    "host_or_OS_mutations": 0
+  },
+  "build_repeat": "not needed: product/resources/packaging unchanged",
+  "Native_invocations": 0,
+  "hosted_cause_established": false,
+  "verification_note": "Two initial focused command path errors ran zero tests; corrected existing three-module selection passed90; full4117 suite separately passed.",
+  "evidence": {
+    "mock-http-teardown-review-full.log": {
+      "bytes": 46585,
+      "sha256": "473141248a96ac8b03ab736d59a1261636cdb956dfe714849d1c662709f1c96e"
+    },
+    "mock-http-teardown-review-focused.log": {
+      "bytes": 179,
+      "sha256": "7080e9f81a3648c5984fa2ea7b46a0295a5e8f9059ad9273c2df20bcb463e626"
+    },
+    "mock-http-teardown-review-after.json": {
+      "bytes": 973,
+      "sha256": "62466200d2bd50e88e61cb9be5e777098feb961fd99d1da93d9e97956a161030"
+    },
+    "mock-http-teardown-review-tls.json": {
+      "bytes": 904,
+      "sha256": "802e58efdde5b3ba831fe424565e93ff0285e054567c7ffb2a4e6c9aa8d45e79"
+    }
+  }
+}
