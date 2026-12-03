@@ -110,3 +110,35 @@ interface/dependency/scope changes follow existing coordination, without a new
 approval framework. After actual acceptance, sync current specs/archive the same
 CHANGE-011; leave CHANGE-010/history intact.
 
+
+## Owner-approved amendment: Claude optional process-start token
+
+Status: owner-approved 2026-12-03; implementation and independent acceptance pending.
+
+Owner decision: «при переводе часов назад и повторном PID может принять старую
+запись за новую — принимаем, это редкий случай». Proposal review:42541d81;
+exact non-equivalence/counterexample remains part of the review history.
+
+On Darwin only, when pinned Claude omits `procStart`, keep full-precision OS
+PID/birth, UID, executable pin, SID/cwd/profile, stable file/process observations
+and captured receipt protections. Permit registration/activity/history-reader
+verification using Native `startedAt` generation after OS birth and no later
+than the already verified file write timestamps. A present invalid or mismatched
+`procStart` still refuses; Linux behavior remains unchanged. No helper, compiler,
+profile relaxation, inferred token or Native-file modification is introduced.
+
+Owner-accepted limitation: this chronological check does not preserve
+the prior stale-record guarantee when clock rollback and PID reuse make an old
+record's timestamps appear newer than the current process. The same observable
+data can describe either a fresh publication or that stale case. Full OS process
+identity and original callback/worker receipt checks still apply.
+
+Implement the small Darwin-only rule consistently in metadata/import activity,
+and independently review present-token refusal, stale-record ordinary cases,
+format/units and all remaining guards before the three actual hosted cases.
+Document this exact limitation in current Claude requirements on implementation
+acceptance. This approval changes only the stated missing-token guarantee;
+other ambiguous or invalid observations remain unknown.
+
+Source/counterexample: TASK-028 optional-procStart requirement trace and reviewer
+proposal. Earlier approval/review records remain unchanged.
