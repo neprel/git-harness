@@ -1,3 +1,16 @@
+# CURRENT managerONEactual47174001945 RUNNING exact4b5f8810; freshcollectorREADY
+
+Managerselectedreviewed4b5f8810ae33f0332ebe8679608f58d358574bad attempt1/
+Mac144494773006active/Linux144494776214directskip. Source9abd+0bb accepted93560932.
+New /tmp/task028-save-claude-startup-timeout-result.py syntaxchecked/NOTfinalized.
+OncompletedONLYexecute once: new probes/TASK-028/hosted-intel-claude-startup-timeout
++0600O_EXCL /tmp/task028-intel-claude-startup-timeout-native.raw. Exactexecuted
+18numeric34bool/3cases4frames16KiB/schema+artifact digest+HEADattempt/platform+
+closedstdout/sourceexactemitterprojection agreement. ThenFINALIZEDNEVERrerun.
+Preserveactualcounts/allFAILs andrawhash. No developerNative/pushdispatch/retry.
+Manager+originalreviewer exactresultnotifications AFTERtask/evidenceupdated.
+Prior3FAIL/fourcomponentpasses retained/028WORK016held/cycleGATED/LICENSEfac6.
+
 # CURRENT Channels startup SOURCE ACCEPTED 93560932; manager exact ONEactual next
 
 Managerexplicit30ready+15pub/TOTAL45 implementationauthorized, no furtherproposal

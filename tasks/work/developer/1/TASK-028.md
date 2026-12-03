@@ -5088,3 +5088,20 @@ Native; oldFAILs/fourcomponentpasses/source61eb098e retained/cycleGATEDClaude/
 TASK028WORK016held. AppendUNSTAGED preserve nextpeer metadata commit.
 
 Developer/1 received native source verdict93560932 for9abd491b with0bb: independent4448PASS126.62s/90.90%,137focus3.21s, real ordinary Python stdio/thread EOF3PASS, same fresh distribution hashes/all111exact BOTH/29checks. Source acceptance recorded; no actual/task acceptance or new developer Native. Await manager exact ONEClaude3 run/head before fresh18numeric34bool collector; prior collectors FINALIZED.
+
+
+### Claude bounded startup phases plus timeout localization actual started
+
+Reviewer93560932 coherent SOURCE ACCEPT9abd491b+0bb; explicit ready
+4b5f8810ae33f0332ebe8679608f58d358574bad (works/.github exact reviewed9abd)
+pushed main. ONE _native-acceptance.yml workflow_dispatch47174001945, exact head
+API verified/Mac Claude three-node job running/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/47174001945).
+Selected service30ready/15publication/total45, consume/identity/opt-in/receipt/
+shutdown unchanged; TEST-only existing TimeoutExpired fixed facts BOTHmains.
+Developer preserves exact artifact/closed stdout schema/results; reviewer
+independently checks same proof. No repeat dispatch/cause or compatibility
+inference. Prior ClaudeFAIL/fouraccepted components retained/cycle actual gated
+Claude/TASK028 WORK/TASK016 held; owner/peer edits untouched.
+
+Developer/1 verified exact47174001945/4b5f8810ae33f0332ebe8679608f58d358574bad attempt1/Mac144494773006 active/Linux144494776214 intentionally skipped. Fresh `/tmp/task028-save-claude-startup-timeout-result.py` prepared/syntax-checked for new hosted-intel-claude-startup-timeout evidence +private0600raw; not finalized/executed while running. Executed-source18numeric34bool schema and exact emitter projection agreement intercepted without runner/Native/OS output calls. Old collectors FINALIZED untouched; no new run/retry/product change.
