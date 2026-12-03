@@ -1,0 +1,32 @@
+{
+  "run_id": 47048219943,
+  "head": "cc487950a9fa1e5b7e23e435341bc57fea53c0e9",
+  "observed_diagnostic": {
+    "helper_operation": 2,
+    "helper_kind": 8,
+    "helper_site": 3,
+    "helper_line": 20,
+    "helper_caller": 1,
+    "helper_caller_line": 81
+  },
+  "operation": "register",
+  "kind": "GitHarnessError (includes subclasses)",
+  "last_known_site": {
+    "module": "harnesses/pi/read_context.py",
+    "line": 20,
+    "branch": "not absolute or canonical spelling differs"
+  },
+  "previous_known_site": {
+    "module": "harnesses/pi/registration.py",
+    "line": 81,
+    "call": "read_context.path(endpoint)"
+  },
+  "source_sha256": {
+    "works/src/git_harness/harnesses/pi/read_context.py": "b145fcca7c1f738bf2d1cf16e9bf36aaaef3257053e7f7cf322c572d2a788a3e",
+    "works/src/git_harness/harnesses/pi/registration.py": "eca3507dda5d8dee43848af9cb6df6aff274071b9e31e310d0aca5a0b26be45d",
+    "works/src/git_harness/harnesses/pi/extension.ts": "3669b3c52087533438cc6d4a23da9c34e9fee470f00bbb4bcb0a3a79760028b0",
+    "works/tests/native/pi/controller.py": "b284fc84a63b245a3235134af266a943f156be0075efb7a05c32ba657a1ebba3"
+  },
+  "qualification": "last known frames / last matching rendered warning; raw endpoint absent; actual spelling and alias cause unknown",
+  "native_client_invocations_by_collector": 0
+}

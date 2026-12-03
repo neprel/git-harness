@@ -1,3 +1,19 @@
+# CURRENT TASK028 Pi47048219943 FAIL register endpointcanonicality
+
+Exactcc487950/art15691696332/ZIPf83c564c verified1FAIL57.89/no165timeout.
+Firstidlecontroller392->228/capsule221. Diagnostic2,8,3,20,1,81 mapsregister/
+GitHarnessError/read_context.path nonabsolute-or-noncanonical endpointcalled
+registration81; lastKNOWNframes/lastMATCHINGwarning, rawspelling/aliascauseUNKNOWN.
+Sourceorder passesprepare/nativeverify beforeendpointcheck; no fullregistration/
+peer/delivery/SDKsupportclaim. TargetFalse/ownerprobeUNQUERIED/trustselectionnot
+consentreceipt/noexitobserved. Safehosted-intel-pi-parent-environment assessment/
+source-mapping/provenance; raw0600/48246B/SHA8c62057b. Commit+manager/originalreviewer
+SAMEartifact/no replay. Sourcecandidate mkdtempSync(tmpdir) uncanonical spelling:
+ordinaryNodefilesystem+actualCorepath repro then managerminimumowned-directory
+canonicalizationbeforelisten, exactvalidator/peer/inode/mode/cleanupguardssame.
+No productedit/run/retry/push/dispatch/localNative. OldPiFAIL/Agy902OC11878/
+028WORK/PiCodexClaude+all5cyclepending/016held/LICENSEfac6 retained.
+
 # CURRENT TASK028 Pi Darwin parentenvironment correction ready originalreview
 
 Managerapproved native.snapshot ONLY Darwinenv retrieval via bounded SAMEparent

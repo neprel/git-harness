@@ -2854,3 +2854,31 @@ budgets remain. No fallbackHOME/dependency/framework/census/heapread. Evidence
 `probes/TASK-028/pi-parent-environment-port-review.md` plusJSON/2logs. No Native/
 run/retry; managerselectsnextactual. PriorPiFAIL/Agy902OC11878 retained/028WORK/
 PiCodexClaude+cyclepending/016held; owner+peerchanges untouched.
+
+
+### Pi Darwin parent environment correction validation started — manager/1
+
+Reviewer partial PASS4c2ed962; readycc487950a9fa1e5b7e23e435341bc57fea53c0e9
+pushed main. ONE _native-acceptance.yml workflow_dispatch47048219943, exact head
+API verified/Mac Pi existing node running/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/47048219943).
+Developer preserves exact artifact/results; reviewer independently checks same
+proof. No repeat dispatch/historical hosted cause or compatibility claim.
+Darwin same-parent kernel padding parser correction only; Linux/environment
+defaults/ownership/hash/resnapshot/budgets unchanged. Prior Pi failures/Agy902/
+OC11878 retained, TASK028 WORK/CodexClaude+all-five cycle pending/TASK016 held;
+owner changes untouched.
+
+
+### Pi parent-environment actual reaches register, fails endpoint canonicality — developer/1
+
+Run47048219943 exactcc487950/art15691696332/ZIPf83c564c verified1FAIL57.89s/
+noouter165timeout. Initialidlecontroller392->228/capsule221. Diagnostic2,8,3,20,
+1,81 maps register/GitHarnessError/read_context.path nonabsolute-or-noncanonical
+endpoint at registration81. LastKNOWN/lastMATCHING; rawendpoint spelling/alias
+causeUNKNOWN. Sourceorder reached register afterprepare+nativeverify, no full
+registration/peer/delivery/SDK acceptance. TargetFalse/ownerprobeUNQUERIED.
+[Proof/source mapping](../../../../probes/TASK-028/hosted-intel-pi-parent-environment/assessment.md).
+Raw0600/48246B/SHA8c62057b. Originalreviewer sameartifact; source-only investigate
+mkdtempSync(tmpdir) canonicalspelling candidate; no validatorweakening/newrun/
+productcorrection yet. OldPiFAIL/Agy902OC11878/028WORK/016held/LICENSE retained.
