@@ -5,6 +5,21 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK028 coherentClaude SOURCEONLYACCEPT/READYf28bfe37:4262PASS18Native
+Deselected90.67%127.03/161focus0.88/Ruffformat5/workflow/map. Reviewprobes/TASK-028/
+claude-failure-stdout-review.md/json/logs/treeIDs. Ordinaryactualinside fakepytest
+oldreportonly/new1closedstdout/reportbytesidentical/exit1/cleanup/privacy PASS;
+actualordinarybrokenpipe1/emptystderr/originalexceptioncause retained. Only
+DarwinClaude nonzeroadapter-acceptance AFTERsave BEFOREcleanup ALREADYparsedfacts;
+11input/3knowncases/4frames/16KiB/closedsource+exits+5selection/wait only. One
+optionalstdoutos.write/no otherread-query-input-process-clock-budget-raw-artifact.
+Whole runnerAST reversesb6; completeMacjob exacte1/Claude3/1375/job30/hostsTLS;
+restwholeworkflowb6/Linux110/schema same/runtime-cases-support-oracles exact.
+Cycleacceptedsourcecoexists NOTselected/NOcycle untilClaudeaccepted. Codexc085+
+AgyOCPIactuals retained/no replay/oldClaude3FAILsunknown/notcauseclosure. Manager
+ONEconcrete nextvalidation/sourceexactSHA required. Own taskappendUNSTAGED
+preserve nextpeerownedcommit/028WORK/016held/LICENSE/AGENTS/peerchanges intact.
+
 CURRENT TASK028 cycleSOURCEONLY ACCEPTea273172:4230PASS18NativeDeselected90.67%
 132.08/221focus9.64/Ruffformat9/workflow/map/5wholeAST reversalsPASS. Review
 probes/TASK-028/cycle-macos-review.md/json/logs/treeIDs. ApprovedOSgates/pins/

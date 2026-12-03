@@ -1,0 +1,91 @@
+{
+  "reviewer": "reviewer/1",
+  "ready": "f28bfe378aff25bd80688c51330216eedb75f5e9",
+  "works_tree": "8758c7c1878550f773c90ed9bce5d9565eef6bc2",
+  "github_tree": "2d5ddf312cfed9d72c2e2fde7cdb0519c62a9f1c",
+  "verdict": "source-only accepted; coherent Claude validation ready",
+  "full": {
+    "passed": 4262,
+    "native_deselected": 18,
+    "warnings": 61,
+    "branch_coverage_percent": 90.67,
+    "seconds": 127.03
+  },
+  "focused": {
+    "passed": 161,
+    "seconds": 0.88
+  },
+  "ruff_format_files": 5,
+  "workflow_lint": "passed",
+  "requirement_map_complete": true,
+  "ordinary": {
+    "ordinary_fake_pytest_cases": 3,
+    "original_failure_exit": 1,
+    "before_stdout_closed_facts_available": false,
+    "after_stdout_closed_facts_available": true,
+    "already_written_report_bytes_identical": true,
+    "existing_case_directories_cleaned": true,
+    "report_transport_unavailable_after_control": true,
+    "one_closed_JSON_record": true,
+    "private_paths_PID_arbitrary_keys_absent": true,
+    "fake_pytest_started_no_Native_or_child_process": true,
+    "host_or_owner_configuration_changes": 0,
+    "Native_cause_or_compatibility_proof": false
+  },
+  "source_controls": {
+    "base": "b6cdf24e",
+    "whole_runner_AST_reversal": true,
+    "optional_helper_calls": [
+      "('\\n' + json.dumps({'native_failure_facts': list(selected.values())}, separators=(',', ':')) + '\\n').encode",
+      "OSError",
+      "fact.get",
+      "frame.get",
+      "json.dumps",
+      "len",
+      "list",
+      "observation.get",
+      "os.write",
+      "selected.values",
+      "suppress",
+      "sys.stdout.fileno",
+      "type"
+    ],
+    "only_IO_call": "one os.write to existing stdout descriptor",
+    "no_new_Native_query_read_process_clock_budget_or_artifact": true,
+    "whole_Mac_Claude_job_exact": "e1d8e444003dad9e889afee82cdf2c03d17b196e",
+    "rest_entire_workflow_exact_base": true,
+    "Linux110_schema_actions_oracles_unchanged": true,
+    "CI_only_candidate_function_replaced": true,
+    "runtime_native_cases_support_provisioning_unchanged": true
+  },
+  "stdout_limit_bytes": 16384,
+  "raw_case_input_limit": 11,
+  "unique_known_cases_max": 3,
+  "frames_max": 4,
+  "IO": "one optional existing stdout os.write only, after existing saved report",
+  "Native_invocations": 0,
+  "Claude_actual_acceptance": "not established",
+  "Mac_job": "exact e1d8 Claude3/1375/job30/hostsTLS",
+  "Linux_watchdog_minutes": 110,
+  "cycle": "accepted source coexists, not selected or executed; gated Claude",
+  "Codex_actual": "qualified c085 retained; no replay",
+  "build_repeat": "unnecessary product/resources/packaging unchanged",
+  "evidence": {
+    "claude-failure-stdout-review-full.log": {
+      "bytes": 47665,
+      "sha256": "1b4a816acaf0f049bcbeff85b291a1e312bee7333c1b5ba7e48b9d8b2fe3d06f"
+    },
+    "claude-failure-stdout-review-focused.log": {
+      "bytes": 618,
+      "sha256": "c54fee3a2317fe7364c08b04399839b3e845e940852019cbfee7106a839e06e6"
+    },
+    "claude-failure-stdout-review-ordinary.json": {
+      "bytes": 548,
+      "sha256": "baa8ff3b63cd4b345d5b75660826ef6f6e155738f37d9a818c5a18dc3cbe3420"
+    },
+    "claude-failure-stdout-review-controls.json": {
+      "bytes": 831,
+      "sha256": "bea14771177b85b5a2a1822bf55d8a7ed65c22c7dbf06bc2077c7586af7d8c76"
+    }
+  }
+}
