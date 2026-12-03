@@ -1,5 +1,15 @@
 # Current reviewer handoff
 
+CURRENT exacte3437738 failure-details SOURCE REVIEW PASS:
+claude-failure-details-review.md/json+sourceJSON. Immutable4546PASS125.47/90.96%,
+223focus9.30/Ruffformat7/map/workflow/5controls4wholeASTsPASS;111exactruntimeBOTH/
+hashessame/29distPASS. ExistingGitcode/ownedTB64site/CLIresult/sameframecounts
+only/noquery/predicate-action-budget-identityreceiptchange.33numeric34bool/
+CLIexit-255..255/menu0..40/3case4frame16KiB. No pastcause/Native/taskacceptance.
+Manager exactONEClaude3 next; prior130abdFAIL/source527935098e61eb/fourcomponents
+retained/cycleGATEDClaude028WORK016held. TaskappendUNSTAGED preservepeercommit.
+Reviewerproduct/LICENSE/AGENTS/peerchanges untouched.
+
 CURRENT actual47185306530 NOTACCEPTED exact527/attempt1; probes
 claude-private-capture-actual-review.md/json. Mac144535515700FAIL/Linux144535517962
 skip/art15764677683 ZIP1641SHA631c828e/peerbyteequal/raw0600 45553SHA23eff476/

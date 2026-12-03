@@ -1,0 +1,11 @@
+{
+  "baseline": "52744174",
+  "numeric_schema": 33,
+  "checks": {
+    "whole_runtime_restored_only_closed_details_in_existing_optional_stderr_tag": true,
+    "whole_projection_restored_classifier_original_exact_and_parser_only_three_fields": true,
+    "whole_controller_restored_original_parser_gates_actions_cli_result_and_bounds": true,
+    "whole_runner_restored_only_ten_bounded_fields_exit_signed_and_counts_zero": true,
+    "all_other_runtime_capsules_fixtures_deadlines_holds_workflows_specs_byte_identical": true
+  }
+}
