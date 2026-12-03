@@ -1,5 +1,18 @@
 # Current reviewer handoff
 
+CURRENT actual47201818103 NOTACCEPTED exact5343/attempt1: probes
+claude-existing-text-actual-review.md/json. Mac144595264211FAIL/Linux144595266948
+skip/art15774090308ZIP2012SHA3152f64b/peerbyteequal/raw0600 45716SHA2859781a/
+ONEexactemitter+pure9constants3helpers BOTHtextboundaries;3FAIL217.18. Ordinary
+MESSAGE0to5 uncertain/tmux/textpastedsubmissionunverified=postpaste safe(message)
+FALSE BEFOREEnterthisinvocation/predicateunknown/no retry. Importcounts1/1/0+
+filteredheader2labelsfooterNOTcompleteframe/selectorproof/ZERONativeread.
+ChannelsCURRENTtagfoundphase3type3site5/code1file1line120=Budget.remaining expiry;
+ready+Ingresspassed/beforepublish/precallvsinner/timeconsumerunknown. PriorNULL
+run preserved. Manager sourcecounterspump/menu/callertrace BEFOREnewrun; no
+fixbudgetinputidentityguess. Sources53435776527935098e61eb/fourcomponents/prior
+FAIL retained/cycleGATEDClaude028WORK016held. TaskappendUNSTAGED; no productedit.
+
 CURRENT exact84f9346c safeexistingtext SOURCE REVIEW PASS:
 claude-existing-text-review.md/json+source+purevalidator JSONs. Immutable4585PASS
 133.23/90.96%,154focus1.21/Ruffformat7/map/workflow/7controls3wholeASTsPASS.
