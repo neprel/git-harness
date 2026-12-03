@@ -1,0 +1,10 @@
+[
+  {
+    "case": "ordinary",
+    "derived_socket_bytes": 113
+  },
+  {
+    "case": "import",
+    "derived_socket_bytes": 123
+  }
+]

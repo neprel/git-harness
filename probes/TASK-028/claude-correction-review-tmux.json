@@ -1,0 +1,30 @@
+{
+  "basic_private_tmux": true,
+  "ordinary_pane_exit": 0,
+  "private_server_stopped": true,
+  "same_existing_confinement": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 1,
+      "ipv6": 1,
+      "dns": 1
+    }
+  },
+  "oversized_paths": [
+    {
+      "bytes": 113,
+      "Unix_socket_refused": true,
+      "actual_controller_tmux_refused_as_too_long": true
+    },
+    {
+      "bytes": 123,
+      "Unix_socket_refused": true,
+      "actual_controller_tmux_refused_as_too_long": true
+    }
+  ],
+  "native_client_invocations": 0,
+  "tmux_key_input_operations": 0,
+  "host_or_owner_config_changes": 0,
+  "actual_launch_with_deep_evidence_root": true,
+  "Core_command_intercepted_no_Native": true
+}

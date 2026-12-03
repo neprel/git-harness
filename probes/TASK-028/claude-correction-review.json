@@ -1,0 +1,94 @@
+{
+  "source": "4016a6e40993e1d36365c485962cb57f5cd3282b",
+  "reviewer": "reviewer/1",
+  "verdict": "source-only accepted",
+  "full": {
+    "passed": 4138,
+    "native_deselected": 18,
+    "warnings": 61,
+    "branch_coverage_percent": 90.67,
+    "seconds": 126.22
+  },
+  "focused": {
+    "passed": 324,
+    "seconds": 18.67
+  },
+  "ruff_format_files": 10,
+  "workflow_lint": "passed",
+  "requirement_map_complete": true,
+  "controls": {
+    "whole_ordinary_controller_only_socket_assignment_changed": true,
+    "whole_import_controller_only_existing_exception_fields_added": true,
+    "whole_Channels_only_existing_state_alias_and_final_frame_predicates_added": true,
+    "whole_import_capsule_only_existing_child_error_data_and_recorder_added": true,
+    "whole_runner_only_failure_path_alias_dedup_changed": true,
+    "runtime_workflow_support_all_budgets_quotas_selection_unchanged": true
+  },
+  "tmux": {
+    "basic_private_tmux": true,
+    "ordinary_pane_exit": 0,
+    "private_server_stopped": true,
+    "same_existing_confinement": {
+      "loopback": "connected",
+      "child_denials": {
+        "ipv4": 1,
+        "ipv6": 1,
+        "dns": 1
+      }
+    },
+    "oversized_paths": [
+      {
+        "bytes": 113,
+        "Unix_socket_refused": true,
+        "actual_controller_tmux_refused_as_too_long": true
+      },
+      {
+        "bytes": 123,
+        "Unix_socket_refused": true,
+        "actual_controller_tmux_refused_as_too_long": true
+      }
+    ],
+    "native_client_invocations": 0,
+    "tmux_key_input_operations": 0,
+    "host_or_owner_config_changes": 0,
+    "actual_launch_with_deep_evidence_root": true,
+    "Core_command_intercepted_no_Native": true
+  },
+  "independent_actual_path_lengths": [
+    {
+      "case": "ordinary",
+      "derived_socket_bytes": 113
+    },
+    {
+      "case": "import",
+      "derived_socket_bytes": 123
+    }
+  ],
+  "hosted_tmux_stderr": "not retained, precise historical cause not asserted",
+  "Native_invocations": 0,
+  "full_build_repeat": "unnecessary; product111/resources/packaging unchanged",
+  "Codex_run47094199771": "explicit f461 excludes this source",
+  "actual_Claude_acceptance": "not established",
+  "evidence": {
+    "claude-correction-review-full.log": {
+      "bytes": 46395,
+      "sha256": "c9eefc68065ce148504d7a6cde6cb496bc2961cfa9a5e566ad9a8e4fafbe8dbd"
+    },
+    "claude-correction-review-focused.log": {
+      "bytes": 421,
+      "sha256": "855d68a2252a64c5ae87acb8b4d8e7b54b3ee0da68f4654862e070a47ae21b93"
+    },
+    "claude-correction-review-controls.json": {
+      "bytes": 447,
+      "sha256": "78feb7ac2e91e576af1aae2330016cda578218084c7768c9b4b52932344f4622"
+    },
+    "claude-correction-review-tmux.json": {
+      "bytes": 716,
+      "sha256": "37ff0d9823aa8b71c99f846bc72bd3cf2ba75b7bf7d16e06e6ff7dd0937c110b"
+    },
+    "claude-correction-review-path-lengths.json": {
+      "bytes": 131,
+      "sha256": "efcb894082e38226dbb927df0383fb39facbe1c28cfeb7e1da61b86f63020e02"
+    }
+  }
+}
