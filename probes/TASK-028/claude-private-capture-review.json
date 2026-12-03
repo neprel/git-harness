@@ -1,0 +1,55 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "SOURCE REVIEW PASS; not Native/task acceptance",
+  "exact_source": "2ecaf14255f9db7541b5831c02219814a6954268",
+  "baseline": "5d77697a",
+  "approved_scope": "plan85afc03b scope/equivalence PASS5d77697a, manager minimum implementation",
+  "snapshot": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-private-capture-85plp0q1",
+  "full": {
+    "passed": 4501,
+    "Native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.92,
+    "seconds": 133.34
+  },
+  "focused": {
+    "passed": 173,
+    "seconds": 10.48
+  },
+  "Ruff_format_files": 9,
+  "whole_original_ASTs_restored": 5,
+  "source_controls_passed": 7,
+  "stdout_numeric_schema": 23,
+  "stdout_boolean_schema": 34,
+  "stdout_case_limit": 3,
+  "stdout_frame_limit": 4,
+  "stdout_bytes_limit": 16384,
+  "distribution": {
+    "runtime_files_exact_BOTH_wheel_sdist": 111,
+    "wheel_sha256": "498803cc29dfc221312e3d12a6e59cc521890b6577904eda81abc899c4f85d5b",
+    "sdist_sha256": "8961547c3be8b0878bd45841ecf211bf79e21c16376658e79eebe5c17cf8b4ac",
+    "isolated_checks": 29
+  },
+  "workflow_lint": "passed",
+  "acceptance_map": "complete",
+  "Native_client_invocations": 0,
+  "limits": [
+    "Source accepts root completion separately from descriptor EOF; does not prove past actual cause or descendant cleanup.",
+    "Transient test exec entry is unmanaged after installed configuration verification; no reconfigure/production grammar change.",
+    "Known stderr snapshot may be truncated by a Native retry; single closed tag is diagnostic, not full history/authority."
+  ],
+  "private_logs": {
+    "task028-review-private-capture-full.log": {
+      "bytes": 55189,
+      "sha256": "74882467538c2ce53a7d10e122988b28544b34263a3f366d7f210f072400ae9c"
+    },
+    "task028-review-private-capture-focus.log": {
+      "bytes": 261,
+      "sha256": "fe9a768cd38044e9d6d0960cbbceb3e324aababbed9e56c29c037013e7d93b37"
+    },
+    "task028-review-private-capture-dist.log": {
+      "bytes": 116,
+      "sha256": "26454150b62124d43cd36cbb6e29f9260cce2a1fde42be1f15fb1655478d79ca"
+    }
+  }
+}

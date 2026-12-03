@@ -1,0 +1,13 @@
+{
+  "baseline": "5d77697a",
+  "checks": {
+    "whole_server_original_AST_restored_only_closed_local_diagnostics": true,
+    "whole_controller_restored_only_positive_MESSAGE_bound_and_root_spool": true,
+    "root_run_has_no_cwd_env_group_or_worker_cleanup_override": true,
+    "whole_projection_restored_only_one_known_file_closed_parser": true,
+    "whole_capsule_restored_only_verified_config_exec_and_optional_failed_case_parse": true,
+    "whole_runner_restored_only_five_numeric_fields_original_bounds_unchanged": true,
+    "all_other_runtime_nativefixtures_support_deadlines_holds_workflows_specs_byte_identical": true
+  },
+  "numeric_schema": 23
+}
