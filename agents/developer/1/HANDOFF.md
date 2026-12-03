@@ -1,3 +1,22 @@
+# CURRENT TASK028 Codex47069871873 failed outer1134/no artifact; source investigation
+
+Exactreviewed24e/nativejob144126238218 exit4/artifact0/no casestage/Nativefacts.
+Independentraw34605B SHAd1183b33 mode0600 matchesreviewer0807067e. No inner
+1089/1097 expiry/confinement/nativeidentity/writer/provider/history/cleanup
+claim. hosted-intel-codex/assessment.md+API/provenance. No retry/largerbudget/
+newNative/productguardchange. Managerselectedstdio hierarchy/boundedfinalization
+investigation. Ordinary actualMacrun_audited+Processesclose counter: root0
+beforeaftercleanup/detachedknownholderSTDIOalive/capture.2->cleanup1+3->Timeout3;
+releaseholder+kernel0exit afterwards. macos-stdio-investigation.md+before.json
++reproscript. Proposed privatefilecapture BOTHMaclevels+contentfreerunnererror
+report viaexisting--report; NOTimplemented untilmanagerdisposition/origreview.
+Independent approvedClaudecommonTTYDarwinBSDreader sourceUNCOMMITTED172PASS4.30
+/Ruff4/realPTY ENOTTYbaseline thencorrectforeground/negative guardsbothOS,
+LinuxASTreversal;2ClaudeOS capsuleprepUNCOMMITTED(no timingchangesyet).
+ClaudeMetadataf202 partialaccepted69c25d9c/598PASS. Keepseparatescopes/commits
+fromCodexfix. Pi2567/Agy902OC11878accepted;028WORK/CodexClaude+cycle/016HELD/
+LICENSEownerfilespreserved/no agents/threads/localNative/pushdispatch.
+
 # CURRENT TASK028 Claude metadata source component; Codex actual separate
 
 Codex coherentSOURCEaccepted24e3deee(worksghsame240), one manageractual

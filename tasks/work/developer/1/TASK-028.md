@@ -3579,3 +3579,56 @@ No newauthority/dependency/census/Channels mechanism/productreceipt change.
 Coherentordinary/import/Channels fixtures/timingaudit/selectors andactualproof
 pending; no nativeClaudeacceptance/runpermission. Codex47069871873 exact24e
 independent/excludesf202. Pi2567/Agy902OC11878/028WORK/016held retained.
+
+
+### Claude fixture preparation: demonstrated common Mac foreground blocker — developer/1
+
+Ordinary owned-PTY control reproduces current TmuxTransport non-Linux tcgetpgrp path: sender outside child's OS session gets ENOTTY25, so existing Mac foreground guard cannot authorize required verified fallback. No Native client. Same known-PID public proc_pidinfo(PROC_PIDTBSDINFO3),136-byte BSDInfo provides exact PGID==foreground, controlling device==opened TTY and birth==psutil; relevant snapshots stable/childexit0/repeatJSONidentical/Ruff PASS. probes/TASK-028/check_darwin_foreground.py +darwin-foreground-observation.json. Proposed minimum commonTmux Darwin helper maps these existing Linux guard facts (plus knownPID getsid), retaining ancestry/PIDbirth/TTYdevice/foreground/resnapshot/deadline context and all Linux behavior; no input authority alone/census/framework/newrequirement. Report manager for scoped common-guard disposition before product edit. Claude mapped Channels case also retains Linux-specific syscall lifecycle proof and fd0TTY read; equivalent Mac observations remain source preparation, no omission/proof claim.
+
+
+### Claude Mac terminal metadata equivalent observation authorized
+
+Ordinary owned PTY outside child session reproduces tcgetpgrp ENOTTY on Darwin.
+Approve minimal common tmux Darwin reader of same existing Linux guard facts
+for ONLY known PID: proc_pidinfo BSDINFO PGID/TTYdevice/birth plus getsid,
+foreground/fstat/resnapshot/ancestry/PIDbirth. No process census/new input
+authority/framework/dependency/public interface. Real PTY counterexample/same
+facts/mismatch/stale/Linux equivalence controls to original reviewer. Claude
+ordinary/import/Channels minimum OS-equivalent fixtures authorized, retaining
+actual opt-in/transport/receipt/TTY/lifecycle semantics; Linux trace spelling
+is not a requirement. Known-PID kqueue may supply same required positive exit
+evidence, no broader product watcher feature. Concrete timing ledger before
+fixture policy changes. Codex actual pinned24e excludes Claude commits; no
+developer local client/push/dispatch/new run. TASK028 WORK/TASK016 held.
+
+
+### First Codex macOS actual independent outer-timeout assessment — reviewer/1
+
+47069871873 exact24e3deee/attempt1/Macjob144126238218failed/Linuxskipped; setup
+PASS/nativeexit4/uploadmissingreport/ARTIFACT0. Independentprivate0600raw34605B
+SHAd1183b33; emitted1134.0timeout/genericnative_isolation_unavailable/NOpercase
+summary. SourcecatchincludesTimeoutExpired so NOTconfinementfailureproof.
+Native laststage/identity/roots/writer/provider/admission/history/cleanup unexported;
+no inner1089/1097 expiry inferred. [Review](../../../../probes/TASK-028/codex-first-actual-review.md)+JSON.
+ActualCodexNOTaccepted/source24eR1closure retained/no blindretry/timingincrease/
+diag/guardrelaxation/newrun authorized. Claude69sourceEXCLUDEDfrom24erun.
+Agy902OC11878Pi2567/028WORK/016held retained. Peer-dirty append leftunstaged.
+
+
+### Codex outer timeout unknown: investigate cleanup/timeout hierarchy
+
+Reviewer0807067e verified47069871873 exact24e outer1134 timeout/exit4/artifact0/
+no test-stage facts. Generic isolation error does not establish confinement
+failure. No native identity/writer/admission/history/inner-expiry conclusions.
+Do not increase budgets or repeat unchanged. Developer investigates existing
+controller1089/capsule1097/config20+17 hierarchy, descendant pipe inheritance/
+communicate/termination/wait/cleanup/report finalization for concrete ordinary
+Python/PTY counterexample and minimum bounded cleanup/evidence correction.
+No product guard/native change or invented stage; Claude independent source
+continues and remains excluded from explicit24e run. Reviewer append preserved
+next owned metadata; TASK028 WORK/TASK016 held.
+
+
+### Codex first actual failure saved; ordinary stdio hierarchy counterexample — developer/1
+
+[Exact attempt assessment](../../../../probes/TASK-028/hosted-intel-codex/assessment.md):47069871873 exact24e/Nativeexit4/outer1134/artifact0/no case or stage facts. Independent raw34605B SHAd1183b33 mode0600 matches0807067e; API/run/log provenance retained. No controller/capsule expiry, confinement failure, native identity/handler/root/writer/provider/history/cleanup result inferred. [Source counterexample/proposal](../../../../probes/TASK-028/macos-stdio-investigation.md): actual Mac audited capture +Processes.close on ordinary Python root exited0 before/aftercleanup while known detached stdio holder stays alive; capture0.2 ->cleanup1+3 ->surfacedTimeout3, then controlled holder released and kernelzeroexit observed. Network guard test-stubbed/no network or Native claim. Proposed minimum private-file capture at bothMacboundaries +content-free existing-report error publication; all budgets/Linux/product/nativeguards/quotas/oracles unchanged. Manager disposition before implementation/newrun. Preserve0807peerappend/Pi2567/Agy902OC11878/028WORK/CodexClaude+cyclepending/016held/LICENSE.

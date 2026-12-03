@@ -1,0 +1,15 @@
+{
+  "run_id": 47069871873,
+  "head_sha": "24e3deee43d7194dd33bdbedb88f9473a2eed336",
+  "job_id": 144126238218,
+  "bytes": 34605,
+  "sha256": "d1183b33bf894f966cccee0a7bf3c67f1db91f4391186925467f110ee4f7c194",
+  "private_path": "/tmp/task028-intel-codex-native.raw",
+  "mode": "0600",
+  "outer_timeout_seconds": 1134,
+  "native_step_exit": 4,
+  "artifact_count": 0,
+  "case_report_available": false,
+  "pytest_summary_available": false,
+  "scope": "outer runner failure only; no Native stage/identity/handler/outcome inferred"
+}
