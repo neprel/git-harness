@@ -4883,3 +4883,91 @@ ApprovedCHANGE011 risk applied ONLYDarwinABSENTprocStart: fullalreadycapturedOSb
 ### Approved minimum optional-token source submission — developer/1
 
 [Implementation/repro/limits](../../../../probes/TASK-028/claude-optional-start-implementation.md), [verification](../../../../probes/TASK-028/claude-optional-start-verification.json), [sourcecontrols](../../../../probes/TASK-028/claude-optional-start-source-controls.json). OwnerapprovedCHANGE011/8e479277: DarwinABSENTonlyfullbirth<Nativeintgeneration<=min(ALREADYcapturedstablewrites), presentbadrefuses/Linuxsame. Acceptedclockrollback+PIDreusecounterexplicitpositive; no exactequivalenceclaim. KernelCUTC(noabsoluteps)/fullprivatebirth, originalreadprimitiveIOunchanged/stamps exposed; metadata+importwriterssamerule/fullfractionalbeforeafterwitness/missingPIDunknown/sealedprefix+receipts preserved. RuntimeONLY3modules/channelendingcwdindex/Observationunchanged. Rejectedhelperintegrationarchivedexactownpatch+removedonlyownrunner/3capsules/stub/newhelperfiles; currentNativefixtures/scripts/support/.github/pins/profile/budgets exact2915/no compiler/helper/deps/query/injection.4376fullPASS18NativeDeselected61warnings90.70%126.09/833ClaudePASS14.03/53newoptionalcases+owningwritercontrols/Ruffformat6/wholeprimitive-Darwin-observe-channel-LinuxAST/map/workflowlintPASS. Freshwheelf11690d1/sdist87b90578/all111runtimebytesEXACT/29isolateddistchecksPASS. Initialordinarytupleassertions/coarseguardinsertionfailures correctedbeforefinal; allolderFAILs/prototypesretained. ORIGINALreviewer coherentacceptance next BEFOREONEmanageractual; prior47135916573still3FAIL/Codexc085+Agy+OC+Piaccepted/no replay/cycleGATEDClaude/028WORK/016held/LICENSEfac6/peerappends preserved. Currentrequirementlimitation syncONimplementationacceptance.
+
+Submission commit a18ccc24 (approvedDarwinoptional-tokenminimum) ready ORIGINALreviewer coherent source review. Immutable proof/code and archivedwithdrawnhistory included; runtime3modules/testsonly, Nativeintegrationunchanged.4376/833/111exact29distribution verified; noNative invoked. TaskWORK/016held/currentlimitation syncONimplementationacceptance; sourceacceptance/actualpending.
+
+
+### Independent approved optional-token source acceptance — reviewer/1
+
+Exacta18ccc24 SOURCE REVIEW PASS under owner-approved8e479277 limitation;
+[review/evidence](../../../../probes/TASK-028/claude-optional-start-review.md).
+Immutable4376PASS135.68/90.70%,199focusPASS4.59/Ruffformat6/9AST/map/workflowPASS;
+realordinaryMacPython8checksPASS/fullbirth+epochunits+realfile+writer+psoracle,
+noNative. Freshwheel/sdist hashesmatch/all111bytesexact/29isolatedchecksPASS.
+DarwinABSENTonly/presentbadrefuses/Linuxsame/originalidentityreceipt-safeinput+
+sealed import guards retained; acceptedclockrollback/PIDreuse risk explicit.
+No product edit. Manager sync current requirement limitation/select exact ONE
+hosted3case scope next; priorClaude3FAIL/fouracceptedcomponents preserved,
+cycle actual GATEDClaude/TASK028WORK/TASK016held. AppendUNSTAGED preserve next
+peer metadata commit.
+
+
+### Owner-approved optional-token implementation hosted validation started
+
+Reviewer61eb3d4e accepteda18ccc24 under owner8e479 limitation. Manager synced exact
+limitation into current FEATURE008R1 in436a5cdb; code/workflow tree remains
+revieweda18. Explicit436a5cdbbdd27311f19c3b2fb488cc290630ffa6 pushed main. ONE
+_native-acceptance.yml workflow_dispatch47163327396, exact head API verified/
+Mac Claude three-node job running/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/47163327396).
+No ps/C/helper/compiler/profile integration; full remaining identity/receipt/
+import/normal-cleanup oracles retained, same1375/job30. Developer preserves
+exact artifact and extended closed stdout/results; reviewer independently checks
+same proof. No repeat dispatch/cause/compatibility inference before result.
+Old Claude failures/four accepted components retained; cycle actual gated
+Claude acceptance, TASK028 WORK/TASK016 held, owner/peer files untouched.
+
+
+### Exact approved optional-token run collection pending — developer/1
+
+ONE47163327396 exact436a5cdbbdd27311f19c3b2fb488cc290630ffa6 verifiedscope; freshcollector /tmp/task028-save-claude-optional-start-result.py prepared fromfinalizedpriorcollector WITHOUTexecutingoldone. Newdestination probes/TASK-028/hosted-intel-claude-optional-start and0600O_EXCL privateRaw NOTcreatedyet. Source-derivedextendedclosedstdout schema13numeric/34bool/3cases/4frames/16KiB; actual0records onsuccess permitted/no assumedfailure/pass. VerifyartifactAPI/digest/member/head/attempt/platform andstdoutsubsetagreement oncecompleted. No dispatch/retry/newNative/developer/sourceedit.
+
+
+Reviewer/1 actual47163327396 NOT ACCEPTED: independently verified exact436a5cdb/
+attempt1/Mac144456523836FAIL/Linux144456527083skip/art15755387380ZIP1552B
+SHA0c6619a7446adc617cb666c913c410a6776de743dfd9e8a4b64518718cd15ff0,
+sole report byteequal peer.3FAIL263.46/exit1; one stdout record EXACT executed
+emitter projection. Owned ordinary/import cached last probe now available+
+safe_terminal+foregroundTRUE, owner present/aliveTRUE/startup_pendingFALSE;
+TimeoutExpired subprocess.py1253/audited1 but command/phase unavailable. Channels
+still onboard672 TimeoutError/selectioncall1 registrationread group4 immediate
+FNF/False/no predicate; MAIN0/reject0/no completed consent proof. One metadata
+snapshot in each now-known case has absentprocStart shape; not new birth/timing
+or causal proof. Full independent review evidence in preparation; no retry/
+product edit/cycle acceptance. Preserve all priorFAILs/source61eb/028WORK016held.
+
+
+Reviewer read-only localization trace afterf29c2f05: controller direct subprocess
+operations are tmux wrapper160 (existing remaining3) and CLI376 (remaining8 or
+command budget); cleanup subprocess timeouts are caught locally, main ordinary
+and separate imported main preserve error before cleanup. Actual subprocess1253
+alone cannot select either. Existing TimeoutExpired.cmd/timeout plus fixed caller
+classification can localize with zero new Native queries/raw argv; both mains
+need same existing-error projection. Channels capture currently uses parent.
+environ and opted_in(parent.cmdline), with repeated environment comparison;
+Pi native has an independently verified Darwin procargs parser but its relevance
+to pinned Claude is unproved. No parser/guard changes justified by this trace.
+
+
+### Approved optional-token actual preserved: 3 FAIL — developer/1
+
+[Evidence/source mapping/limits](../../../../probes/TASK-028/hosted-intel-claude-optional-start/result.md), [agreement](../../../../probes/TASK-028/hosted-intel-claude-optional-start/agreement.json). ONE47163327396 exact436a5cdb attempt1/Mac144456523836 fail/Linux144456527083 skip. Artifact15755387380 ZIP0c6619a7446adc617cb666c913c410a6776de743dfd9e8a4b64518718cd15ff0/soleJSON/3tests3FAIL0error0skip/exit1. ONEvalidextendedstdout393/0unavailable/allprojectedfields matchartifact. Raw45429B SHAf1e69f7aa0081c69650c5d8f10891c5387cd180b1092f0a7b890f70f08ea77e4 private0600/finalizedcollectorNEVERrerun. Owned+import nowpendingFALSE/ownerpresentaliveTRUE/publicprobeavailable+safeterminal+geometry+stableframesTRUE/exactemptycomposer/noinitwarning, then stdlibsubprocess.py1253 TimeoutExpired/audited1; exactcommand/callsite/budgetNOTretained. SamephaseNativeidentitycache+knownfilesnapshot validmatches/idle/procStartabsent; legacydiagnostictypesFalseNOTnewruntime-rejectionproof. Channels stilllatestread_registrationFNF/call1/onboardTimeout672/MAIN0; knownfilematches/idle/no warnings, publicationcauseunknown. No actualacceptance/deliverycleanup/phasecauseclaim. Originalindependentresultreviewnext; no codefix/retry/newNative. Sources61eb/a18approvedlimit retained/fouracceptedcomponents/cycleGATEDClaude/028WORK/016held/LICENSEfac6/peerhistorypreserved.
+
+Preservedactual263.46s/f29c2f05 originalreviewer independentNOTACCEPTED. Agreement exactexecutedemitter projection/rawhash/ZIP1552B verifiedbothpeers. Manager nextscope source-basedlocalization: existingTimeoutExpired.cmd+timeout/fixedcallerclassification BOTHordinary/importmain, no rawargv/newquery/input/budget/guard/newrun; Channels actualMCPcapture/enrollmentrefusals inspectsource, PiDarwinparent-environ padding relevanceUNPROVED. Completeevidencecommit then read-onlycounter/minimalexistingfactproposal, notguessoldmetadatafailure.
+
+
+### Approved optional-token actual: owner publication progress, next failures
+
+Reviewer47163327396 exact436/art15755387380 ZIP0c6619a7... threeFAIL263.46s.
+Owned/import latest owner present/live and public available/safe_terminal/
+foreground true, startup pending false; later TimeoutExpired subprocess1253,
+exact command/phase unretained. Not timing/helper/root cause proof. Channels
+latest read_registration immediate FileNotFound remains, no enrollment/MAIN0.
+One cached metadata snapshot per case not proof of earlier cause. Developer
+inspects already-caught TimeoutExpired.cmd/timeout/project caller for closed
+operation classification (no raw argv/private paths), and actual MCP enrollment
+pipeline beyond metadata. Parent.environ on Darwin short-title padding may
+reuse existing Pi solution ONLY with concrete source/ordinary proof; do not
+assume shared cause. No new Native/input/query/budget/guard relaxation or repeat
+until minimal demonstrated source/capture scope reviewed. Owner-approved token
+limitation remains, task acceptance still pending; TASK028 WORK/TASK016 held.

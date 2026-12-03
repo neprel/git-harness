@@ -1,3 +1,74 @@
+# CURRENT approved optional-token actual47163327396 FINAL3FAIL; reviewnext
+
+Exact436a5cdb attempt1/Mac144456523836FAIL/Linux144456527083skip. Evidence
+probes/TASK-028/hosted-intel-claude-optional-start/result.md +agreement/provenance.
+Artifact15755387380 ZIP0c6619a7446adc617cb666c913c410a6776de743dfd9e8a4b64518718cd15ff0.
+3tests3FAIL0error0skip/exit1; ONEvalidextendedstdout393/0unavailable/allprojectedmatch.
+Private0600raw45429B SHAf1e69f7aa0081c69650c5d8f10891c5387cd180b1092f0a7b890f70f08ea77e4.
+/tmp/task028-save-claude-optional-start-result.py FINALIZED NEVERrerun.
+Owned+import PROGRESSED: pendingfalse/ownerpresentalive/publicprobeavailable+
+safeterminal+geometry+stableframes/exactemptycomposer true/noinitwarning, THEN
+TimeoutExpired stdlibsubprocess.py1253/audited1. Command/callsite/budgetUNKNOWN;
+noNative1000ms/preflight/CoreCLIcauseassumption. SamephaseNativecache validknown
+filematches/idle/procStartabsent; diagnostictypesFalse legacyshapeNOTrejection.
+Channels stillread_registrationFNF call1/onboardTimeout672/MAIN0; knownfilematches/
+idle/finalblankrows/no warning, publicationcauseUNKNOWN/notsharedtimeoutcause.
+Needscopedevidencecommit->ORIGINALreviewer+manager notifications/taskupdatedfirst.
+No codefix/newrun/retry/profile/guard/input/query. SOURCE61eb/a18 +current436policy
+accepted scopeonly; actualNOTaccepted/4componentsretained/cycleGATEDClaude/
+028WORK/016held/LICENSEfac6/ownerandpeerchangespreserved.
+
+# CURRENT manager ONEactual47163327396 RUNNING exact436a5cdb; collection pending
+
+ManagernativeauthorizationONEapprovedoptional-tokenClaude3 validation47163327396,
+head436a5cdbbdd27311f19c3b2fb488cc290630ffa6. FEATURE008R1 approvedlimit synced436;
+works/.githubsamea18/61reviewed. MacClaude/Linuxdirectskip/same1375job30/guards.
+Fresh/tmp/task028-save-claude-optional-start-result.py prepared; NEWfolder
+probes/TASK-028/hosted-intel-claude-optional-start and0600O_EXCLraw
+/tmp/task028-intel-claude-optional-start-native.raw notcreateduntilcompletion.
+Checkstatus/head/attempt1/artifactAPI/digest/soleJSON/platform; extendedstdout
+sourceAST13numeric34bool/3cases/4frames16KiB. Success0records allowed; no actual
+PASSassumption. OncefinalizedNEVERreruncollector, preserveactualcounts/stdout-
+artifactagreement+rawhash/closefacts privacy beforeanalysis/notifications.
+AlloldcollectorsFINALIZED. No newrun/retry/push/localNative/sourcechanges.
+4acceptedcomponents+oldClaudeFAIL retained/cyclegatedClaude/028WORK/016held/
+LICENSEfac6/owner+peerchangespreserved. Needreviewer+manager exactresult aftersave.
+
+# CURRENT SOURCE ACCEPTED61eb3d4e; manager syncing spec/ONEClaude3 actual next
+
+Originalreviewer independently ACCEPTED exacta18ccc248d07b9dea1468d527376cb328d2fc4c8
+source61eb3d4e underownerapproved8e479277 limitation. 4376fullPASS135.68/90.70%,
+199focus4.59/Ruffformat6/9AST/map/workflow; REALordinaryMacPython8checks fullbirth/
+epochms/realnsfile/currentwriter/stale-null-refusal/realps PASS; rebuiltwheel/sdist
+SAMEf11690d1/87b90578/all111runtimeexact/29isolateddistPASS. NOTNative/taskacceptance.
+TaskreviewappendUNSTAGED preserve nextownedmetadata commit. Manageralreadyreceived
+verdict and ACTIVE synchronizing exactcurrentFeature008limitation/selectingcoherent
+revision/ONEhosted3case scope. Do NOTedit current spec concurrently oraskowneragain.
+No implementationpending/no moretestsneeded. Await manager exactrunID/headbefore
+collector; prepareNEWcollector/evidencefolder/0600rawonce, allprior collectors
+FINALIZEDNEVERrerun. Extendedclosedstdout schema13numeric34bool/3cases/16KiB/
+4frames mustmatch exactexecutedsource; preserveartifactdigest/headattempt/projection
+agreement andactualdisposition. No developerNative/pushdispatch/retry/replay.
+PriorClaude3FAIL/fouracceptedcomponents retained/cycleGATEDClaude/028WORK/016held/
+LICENSEfac6/ownerandpeerchangespreserved. CurrentownhandoffmetadataUNSTAGED.
+
+# CURRENT a18ccc24 SOURCE SUBMITTED original coherent review; no Native yet
+
+Approvedoptional-tokenminimum code/evidence+withdrawnhistory committeda18ccc24.
+4376fullPASS126.09/90.70/833Claude14.03/53optionalnewcases/111exactruntime29dist/
+Ruffformat6/ASTprimitive-Linux-channel-observe/no-addedquery/map/workflowPASS.
+Runtime3modulesonly; helper/C/compiler/fixtures/.github/support/budgets/pins
+UNCHANGEDorabsent. Presentbadrefuses/Linuxsame/MacABSENTgenerationrule+fullbirth/
+protectedstamps/allotheridentity+receipt+sealedimport guards. Owneracceptedrare
+clockrollback+PIDreuse limit testedpositive/notclaimedexactequivalence.
+Sourcecommitcontainsarchivedwithdrawnprototypes ONLYinprobes/history; NOTactive
+integration. CurrenttaskappendsubmissionhashUNSTAGEDpreserve nextmetadata commit.
+NotifyORIGINALreviewer1 thenmanager viaNATIVEmessaging now; requireindependent
+coherent sourceverdict BEFOREmanager ONEactualMacClaude3. CurrentFeature008limit
+syncONimplementationacceptance; doNOTclaimNativepass/sourceacceptanceyet.
+AllprioractualFAILs+C085AgyOCPIaccepted retained/NOcycle/028WORK/016held/
+LICENSEfac6/ownerrootAGENTS-LICENSE/managerHANDOFFexcluded/peerchangespreserved.
+
 # CURRENT approved optional-token SOURCE READY original review
 
 OwnerapprovedCHANGE0118e479277/proposal42541d81 rareclockrollback+PIDreuse
