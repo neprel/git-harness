@@ -1,0 +1,37 @@
+{
+  "reviewer": "reviewer/1",
+  "run": 47094199771,
+  "attempt": 1,
+  "head": "f461f30fe2d19df250c950e171823712864234fb",
+  "workflow_id": 438026375,
+  "event": "workflow_dispatch",
+  "Mac_job": 144210721184,
+  "Linux_skipped_job": 144210723990,
+  "artifact": 15711959802,
+  "artifact_count": 1,
+  "ZIP_sha256": "d560331950e779c032d7ba24de66bf3aff60caa6f77799aa2833d3a4e470717c",
+  "independent": {
+    "ZIP_bytes": 286,
+    "ZIP_digest_verified": true,
+    "report_peer_byte_equal": true,
+    "raw_bytes": 35621,
+    "raw_sha256": "3dc3e9ac7e5c654e6bba0860cfd7850234fea832b2d2886a43eab39652569003",
+    "raw_mode": "0600",
+    "raw_peer_byte_equal": true,
+    "outer1134_present": true,
+    "pytest_completed_summary_present": false,
+    "exit4_present": true
+  },
+  "report": {
+    "client": "codex",
+    "suite": "acceptance",
+    "exit": 4,
+    "platform": "darwin",
+    "architecture": "x86_64",
+    "error_scope": "outer_runner",
+    "error_type": "TimeoutExpired",
+    "timeout_seconds": 1134.0
+  },
+  "actual_verdict": "NOT ACCEPTED; cause/stage/counts unknown",
+  "recoverable_existing_case_facts": "No additional uploaded artifact or completed pytest summary; sole typed report lacks them. Discarded temporary paths cannot be recovered from this retained proof."
+}
