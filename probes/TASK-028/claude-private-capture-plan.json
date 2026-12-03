@@ -1,0 +1,37 @@
+{
+  "exec": {
+    "same_allocated_pid": true,
+    "same_birth": true,
+    "native_parent_role": false,
+    "same_ordinary_ppid": true,
+    "final_argv_exact_original_guard": true,
+    "cwd_environment_same": true,
+    "stdin_initialize_processed": true,
+    "stdout_only_original_MCP_response": true,
+    "post_ready_existing_warning_captured": true,
+    "stderr_private_0600": true,
+    "installed_configuration_verified_before_redirect": true,
+    "transient_wrapper_not_product_managed_shape": true,
+    "native_client_invocations": 0
+  },
+  "pipe": {
+    "timeout_despite_completed_root": true,
+    "partial_output_preserved": true,
+    "descendant_alive": true
+  },
+  "file": {
+    "root_completed": true,
+    "same_output_bytes": true,
+    "descendant_not_killed": true,
+    "no_new_session_or_group_cleanup": true
+  },
+  "live_root": {
+    "timeout_still_enforced": true,
+    "partial_snapshot_available": true,
+    "subprocess_run_root_kill_reap_unchanged": true
+  },
+  "ordinary_node_stream": {
+    "temporary_listener_captures_before_only": true,
+    "later_stderr_drained_not_captured": true
+  }
+}

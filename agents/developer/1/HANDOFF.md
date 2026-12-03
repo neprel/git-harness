@@ -1,3 +1,24 @@
+# CURRENT minimum MESSAGE/Channels capture PLAN READY original scope review
+
+See probes/TASK-028/claude-message-channel-capture-plan.md +composition/private
+capture/sourcefacts JSON/counters. Manager asks originalscope/equivalence then
+minimumimplementation (NOadditionalproposal/owner gate) andcoherent sourcereview
+beforeONEactual. PositiveMESSAGE ONLY existingcase remainder/no biggernumber;
+subprocess.run privatefile rootwait SAMEcwd/env/group/input/rootkillreap; no
+Processes.spawn/close. AllotherCLI/negative/product15/case380/holds/cleanup same.
+ActualMessage/deliver/tmux valid39s allops<15/postEnter2<hold20 ->20notderived,
+NOTactualcause. RealordinaryguardedMCP sh exec PIDbirthPPIDargv/env/cwd/stdIO same,
+postreadywarning0600captured. TransienttestconfigunmanagedAFTERverifiedconfigure;
+neverreconfigure/relaxproductgrammar. PIPErootdone descendant timesout/file-root0
+samebytes keepsdescendant; livefile-rootstilltimeoutpartial/ownfixturecleanup.
+Native stderrconnectlistenerremoved+drained postsuccess; defaultSIDdebugfile
+availabilityunproved. Proposed privatehelper existingcatch optionalclosedstage/
+type/site/lastcallback/type tagAFTERlegacywarning +knownfileoneclosedread; stdout
+MCP/noqueries/bounds/outcomes unchanged; plan5numeric->23/34ifselected.
+NOimplementationedit/Native. Commitplan->ORIGINALreviewer+manager native now.
+Latestactual47174001945 NOTACCEPTED7f51c6fd, evidence8ec70618, priorFAIL/source
+935098e61eb/fourcomponents retained/028WORK016held/cycleGATED/LICENSEfac6.
+
 # CURRENT exact47174001945 FINAL3FAIL248.19s SUBMITTED evidence8ec70618 review
 
 Evidence probes/TASK-028/hosted-intel-claude-startup-timeout/result.md +agreement.

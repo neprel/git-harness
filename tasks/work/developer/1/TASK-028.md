@@ -5112,3 +5112,34 @@ Developer/1 verified exact47174001945/4b5f8810ae33f0332ebe8679608f58d358574bad a
 [Final evidence/source mapping/limits](../../../../probes/TASK-028/hosted-intel-claude-startup-timeout/result.md), [exact projection agreement](../../../../probes/TASK-028/hosted-intel-claude-startup-timeout/agreement.json). ONE47174001945 exact4b5f8810 attempt1/Mac144494773006FAIL/Linux144494776214skip. Artifact15760591556/solemacos-claude.json/ZIP1710B SHA7eb323af902a71b1a3536394044e1f00dbb03e39c6846e56bc5b7b8676d8fb03. 3tests3FAIL0error0skip/exit1/248.19s; ONEclosedstdout0unavailable/18numeric34bool/exactexecutedemitterprojectionmatchesartifact. Raw46971B SHAdcb4555b75256619fa65a5d4006700c63537d19bc5036e2c7e8452b239d3eb6a private0600 hash/modeverified; collectorFINALIZED NEVERrerun. Imported newfacts kind2/op4/20000ms/caller1:381 = outer Core message subprocess in Scenario.cli, preciseinner/physicalcause/deliveryUNKNOWN; priorpositiveview/owner snapshot preserved. Ordinary nowwait_emptyTimeoutError672/pendingTRUE/registrationFNF/warning/no knownPID-SID/zeroNativefilereads; differspriorpositiveview WITHOUTcausalregressionclaim. Channels stillonboardTimeout672/latestread_registrationFNFcall1/wait651/MAIN0; matchingidleoneNativefile/procStartabsent/no publicationtimingproof. Originalreviewer exactevidence next; NOnewfix/retry/run/taskacceptance. Source93560932/098e/61eb+fourcomponentpasses+allpriorFAILs retained/028WORK016held/cycle gated/LICENSEfac6/peerhistory preserved.
 
 Exact result evidence `8ec70618` delivered through verified native messaging to original reviewer/1 and manager/1 after task update. Independent result assessment pending; no new fix/run selected and no failed collector replay.
+
+
+Reviewer/1 actual47174001945 NOT ACCEPTED independently API/head/attempt/jobs/
+artifact verified. ZIP1710B SHA7eb323af902a71b1a3536394044e1f00dbb03e39c6846e56bc5b7b8676d8fb03;
+sole report byteequal peer/raw46971B0600 SHAdcb4555b75256619fa65a5d4006700c63537d19bc5036e2c7e8452b239d3eb6a.
+3FAIL248.19/exit1; ONEstdout exactly matches executed18numeric34bool emitter.
+Imported kind2op4/20000/caller1:381 localizes outer captured-output CoreMESSAGE
+invocation; completion/innerphase/pipe-vs-process/delivery unknown. Lastpositive
+owner/publicsafeview cached. Ordinary wait_empty672/pendingTRUE/latestFNF/owned
+warning/unknownowner/no knownNativePID-SID/ZEROmetadataread; no last publicprobe
+failure implied. Channels overallonboard672/latestcall1readFNF/MAIN0; handshake/
+capture/publication timing/cause absent. Full review evidence in preparation;
+no retry/Native/productedit/cycle/taskacceptance; priorFAIL/source935 retained.
+
+Reviewer actual47174001945 final independent NOT ACCEPTED: [bounded assessment](../../../../probes/TASK-028/claude-startup-timeout-actual-review.md) and JSON provenance/report. Prior facts and accepted sources retained; no new Native/retry/product edit. Append unstaged for peer metadata ownership.
+
+
+Reviewer read-only innerCLI capture consultation: existing Processes.capture
+primitive includes spawn(start_new_session=True,cwd/env workspace overrides) AND
+self.close() group cleanup BEFORE snapshot. Scenario.cli currently subprocess.run
+inherits current cwd/env/group and stdin empty. Directly substituting the whole
+helper would alter process topology/lifecycle and can terminate legitimate
+workers/timers after each CLI. Reuse only private-file/fstat-fixedsize/pread/root
+wait principle with sameexistingPopen topology/stdin/timeout outcome and owned
+root-only failure cleanup; do not import groupcleanup or claim descendants gone.
+This is a concrete semantic caveat, not a new process framework/Native cause.
+
+
+### Coherent minimum MESSAGE/Channels capture plan — developer/1
+
+[Concrete pre-edit scope/equivalence plan](../../../../probes/TASK-028/claude-message-channel-capture-plan.md), [valid39-second per-op composition](../../../../probes/TASK-028/claude-message-composition.json), [ordinary guarded exec/stdio/pipe-root counters](../../../../probes/TASK-028/claude-private-capture-plan.json), [pinned stderr sink source](../../../../probes/TASK-028/claude-native-stderr-source.json). Manager scope: positive MESSAGE ONLY existingremainingcase deadline, notnewbiggernumber; same subprocess.run rootonly semantics/privatefile snapshot, no groupcleanup; otherCLI/negative windows/product15/globalcase380/holds/cleanup unchanged. Actualcommand/deliver/tmux counter39 with everyop<15 and2s postEnter<hold20 proves20wrappernotcontract-derived, NOTactualcause. OrdinaryactualguardedMCP sh exec preservesPID/fullbirth/PPID/finalargv/env/cwd/stdin/stdout; postreadywarning inknown0600file. Transienttestconfig deliberatelyunmanaged after originalconfigure verification; NOmanagedgrammar relaxation/reconfigure. PIPEcompletedroot+descendant causes0.3timeout, filesroot0samebytes/descendantalive, livetimeoutpartial preserved/fixturecleanup verified. ExistingNativeconnectstderr listener removed/drained on success: defaultSIDdebugfile availability/postreadyretention UNPROVED, no logwalk. Proposed existingprivatehelpercatch legacywarning+oneoptional closedphase/type/site/lastcallback/type tag, knownfile singleclosed parse -> existingfailurefacts; no MCPstdout/guard/budget/logger/query change. Source scope/equivalence ORIGINALreview first, then managerauthorisedminimumimplementation+coherent source review BEFOREactual. No product/test implementation edit orNative/newrun. Lastactual NOTACCEPTED7f51c6fd/allpriorfailures retained/028WORK016held/cycle gated.

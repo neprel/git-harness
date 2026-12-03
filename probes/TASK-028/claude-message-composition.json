@@ -1,0 +1,91 @@
+{
+  "result": 0,
+  "whole_command_seconds": 39.0,
+  "old_wrapper_seconds": 20.0,
+  "original_case_seconds": 380.0,
+  "all_operations_inside_original_timeout": true,
+  "provider_hold_seconds": 20,
+  "after_enter_to_command_return_seconds": 2.0,
+  "actual_message_deliver_tmux_functions": true,
+  "Native_process_socket_IO": false,
+  "events": [
+    {
+      "operation": "mutation_lock",
+      "seconds": 1,
+      "timeout": 15,
+      "ended_at": 1.0
+    },
+    {
+      "operation": "verify_empty",
+      "seconds": 6,
+      "timeout": 15,
+      "ended_at": 7.0
+    },
+    {
+      "operation": "native_definite_unsupported",
+      "seconds": 0,
+      "timeout": 15,
+      "ended_at": 7.0
+    },
+    {
+      "operation": "verify_empty",
+      "seconds": 6,
+      "timeout": 15,
+      "ended_at": 13.0
+    },
+    {
+      "operation": "pane",
+      "seconds": 2,
+      "timeout": 15,
+      "ended_at": 15.0
+    },
+    {
+      "operation": "load-buffer",
+      "seconds": 2,
+      "timeout": 15,
+      "ended_at": 17.0
+    },
+    {
+      "operation": "verify_empty",
+      "seconds": 6,
+      "timeout": 15,
+      "ended_at": 23.0
+    },
+    {
+      "operation": "pane",
+      "seconds": 2,
+      "timeout": 15,
+      "ended_at": 25.0
+    },
+    {
+      "operation": "paste-buffer",
+      "seconds": 2,
+      "timeout": 15,
+      "ended_at": 27.0
+    },
+    {
+      "operation": "verify_exact_input",
+      "seconds": 6,
+      "timeout": 15,
+      "ended_at": 33.0
+    },
+    {
+      "operation": "pane",
+      "seconds": 2,
+      "timeout": 15,
+      "ended_at": 35.0
+    },
+    {
+      "operation": "send-keys",
+      "seconds": 2,
+      "timeout": 15,
+      "ended_at": 37.0
+    },
+    {
+      "operation": "delete-buffer",
+      "seconds": 2,
+      "timeout": 15,
+      "ended_at": 39.0
+    }
+  ]
+}
