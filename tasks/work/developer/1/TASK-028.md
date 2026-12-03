@@ -4595,3 +4595,17 @@ Confirmed reviewer072631ae: imported separate main omitted projector. Addedsameo
 ### Targeted projection R1 corrected submission — developer/1
 
 [Correction/reproduction/limits](../../../../probes/TASK-028/claude-targeted-r1-correction.md)+[before-after](../../../../probes/TASK-028/claude-targeted-r1-observation.json). Confirmed072631ae separateimportedmain omission; addedONLYsameoptionalprojector AFTERfailurestate BEFOREexistingcleanup/successunchanged.3actualmain regressions verifycallorder/zeroNativefileaccess/cachedframe/unknownmetadata/observerOSError preservingprimaryRuntimeErroridentity/cause/report/exit1/cleanup/successskip. Originalreviewerbeforecounterreproducedfrozenb5; correctedactualmain after/repeatJSONsame/noIO/noNative. Whole4moduleASTreversalse4PASS(importedmainincluded), runtime/workflow/capsules/support/pins/budgets/oracles unchanged.277focusedPASS1.48/final4310fullPASS18NativeDeselected61warnings90.67%125.93/Ruffformat9/workflowlint/mapPASS. Prior4309PASS1FAIL136.97+target/single ordinaryfake-tmux1s timeouts retained; originaltest/product unchanged, auxiliaryordinary5sCONTROLonly UTF8roundtrips1.607/0.309s; no rootcause orbudgetedit inferred. ReturnORIGINALreviewer1; b5NOTaccepted/priorR1historypreserved. No Native/pushdispatch/extraquery/input/productchange/replay. Lastactual45dd/aa357e4 remains3FAIL261.42/Codexc085Agy902OC11878Pi2567accepted/cycleblockedClaude/TASK028WORK/016held/LICENSE/peerR1appendpreserved.
+
+
+### Targeted Claude corrected source acceptance — reviewer/1
+
+SOURCE-ONLY ACCEPT/READY411b7a7c; R1(072631/b5) CLOSED, finding retained.
+[Review](../../../../probes/TASK-028/claude-targeted-r1-review.md)+JSON/treeIDs/logs:
+4310PASS18NativeDeselected90.67%140.66s/277focus4.62/Ruffformat9/workflow/map/
+4wholeAST PASS. Actualimportmain nowrun→project→cleanup/zero-read/cache/unknown
+flags; successskip and observererror originalidentity-cause-report preserved.
+Selected1fa18 zeroowned-prepub/phasecache reset/Channelsmax1knownfile bounded
+read+closedflags/no newprocess-query-input-budget; originalguards/oracles intact.
+Exacte4workflowClaude3/1375/job30/Linux110. No actualcause/compatibility claim;
+Codexc085 retained/NOcycle untilClaudeaccepted/028WORK/016held. AppendUNSTAGED
+preserve nextownedmetadata commit; owner+peerchanges intact.

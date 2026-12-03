@@ -1,3 +1,25 @@
+# CURRENT Targeted Claude corrected SOURCE ACCEPTED16968869; manager ONE scope pending
+
+OriginalreviewerSOURCEACCEPT/READY411b7a7c8c55781ca4429812ce4002da039c25fe
+review16968869; R1(072631/b5) CLOSED/findingkept. Independent4310PASS140.66/
+277focus4.62/90.67/Ruffformat9/workflowmap/4wholeAST/actualimportmain controls.
+Works4a1334f922c10271d7437881659be3364e5445cf,
+.github2d5ddf312cfed9d72c2e2fde7cdb0519c62a9f1c; samee4Claude3/1375/job30/Linux110.
+Approved1fa18 targetedprojection: ZEROownedprepubreads, no helperPIDguess;
+cacheonlysamephasepublicsuccess/resetlaunch; Channelsmax1knownPIDfile before
+cleanup/nonblocknofollow64KiB; closedpending/frame/metadataflags/currentstdout
+bounds/no extraNativequery/input/hash/scan/clock/budget/product/authoritychange.
+No codeimplementationpending. AwaitmanagerconcreteONErunID+exacthead scope.
+ThenprepareNEWcollector/evidencefolder/0600rawO_EXCLonce; alloldcollectorsFINALIZED.
+NewstdoutvalidatorMUSTcoverapprovedextendedclosedpending/frame/metadata fields
+inexecutedsource411b (older5selection-onlyvalidatorisnottheschema fornextactual).
+VerifyartifactAPIdigest/member/head/attempt/report andclosedstdoutagreement;
+missingunknown/notNeverPublished/no new process query/guess/guarddrop.
+Lastactuale445dd/aa35747120262697 remains3FAIL261.42/actualcauseunknown.
+Oldb5sourceRETURNretained. Codexc085+Agy902OC11878Pi2567 acceptedNOreplay;
+cycleea273 sourceacceptedb6 actualBLOCKEDClaude. TASK028WORK/016held/LICENSEfac6/
+ownerAGENTS-managerHANDOFFexcluded/peer169688taskappendpreserve nextcommit.
+
 # CURRENT R1 imported-main correction READY original re-review
 
 Reviewer072631ae RETURNb5 confirmed: separateimported main skipped projector.
