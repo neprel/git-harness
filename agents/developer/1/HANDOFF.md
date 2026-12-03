@@ -1,3 +1,17 @@
+# CURRENT managerONEactual47192315086 RUNNING exact5776f5f2; collectorREADY
+
+Exact5776f5f2eb2286aabe39a65c6879b0b9a1af00bc attempt1/
+Mac144560866983active/Linux144560869812directskip/sourcee343 accepted5776.
+Fresh /tmp/task028-save-claude-failure-details-result.py syntaxchecked/unexecuted.
+OncompletedONLYexecuteONCE: probes/TASK-028/hosted-intel-claude-failure-details
++0600O_EXCL /tmp/task028-intel-claude-failure-details-native.raw. Derive33numeric
+34bool/max+MINfromexecutedAST (CLIexit-255/counts0/composer0/other1), exactsource
+emitterprojection/agreement/provenance run-head-attempt-jobs/platform/digest/
+soleJSON/closedpytestcounts. AFTERSAVE markFINALIZEDNEVERrerun. Alloldcollectors
+FINALIZED. Updateevidence/task THEN ORIGINALreviewer+manager exactresultnative.
+No developerNative/pushdispatch/retry/sourcechange. AlloldFAIL/sourceacceptances/
+fourcomponents retained/028WORK016held/cycleGATED/LICENSEfac6/ownerpeerchanges.
+
 # CURRENT existing failure DETAIL source ACCEPTED5776f5f2; managerONEactualnext
 
 Managerauthorizeddirectdiagnostics after130abd actualNOTACCEPTED/no proposalcycle.

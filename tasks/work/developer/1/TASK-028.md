@@ -5253,3 +5253,19 @@ fourcomponents retained/cycleGATEDClaude028WORK016held. AppendUNSTAGED preserve
 nextpeer metadata commit. Reviewer product/LICENSE/peerchanges intact.
 
 Developer/1 received native source ACCEPTANCE5776f5f2 for e3437738:4546PASS125.47s/90.96%,223focus9.30s, same rebuilt wheel d7a53e16/sdist864ae9bc/all111runtimeexactBOTH/29dist. Peer task append preserved. Await manager exactONEClaude3 run/head before fresh33numeric34bool collector, signedCLIexit minimum-255 and optioncountminimum0. No actual acceptance or new developer Native/source changes.
+
+
+### Reviewed existing failure details Claude actual started — manager/1
+
+Original reviewer5776f5f2 SOURCE ACCEPTe3437738; pushed exact
+5776f5f2eb2286aabe39a65c6879b0b9a1af00bc (works/.github identical accepted source).
+ONE workflow_dispatch [47192315086](https://github.com/neprel/git-harness/actions/runs/47192315086),
+API exact head/event verified; Mac Claude three-case144560866983 active,
+Linux direct144560869812 intentionally skipped. Existing caught error code/owned
+traceback, completed CLI result and same-frame option counts only; no behavior,
+query, input, budget or acceptance relaxation. Executed33numeric34bool schema.
+Developer fresh once-only result collector, original reviewer independent actual
+assessment; no prior cause/task acceptance inferred. Prior130abd FAIL/four accepted
+components retained; cycle gated on Claude, TASK028 WORK/TASK016 held.
+
+Developer/1 verified ONE47192315086 exact5776f5f2eb2286aabe39a65c6879b0b9a1af00bc attempt1/Mac144560866983 active/Linux144560869812 directskip. Fresh `/tmp/task028-save-claude-failure-details-result.py` syntaxchecked/unexecuted pendingcompletion, new hosted-intel-claude-failure-details evidence/private0600O_EXCLraw.33numeric34bool source-derived maxima AND AST-derived minima (CLIexit-255/counts0/composer0) with exact emitterprojection/provenance/closedcounts. Old collectors FINALIZED untouched; no source/test/Native/run actions.
