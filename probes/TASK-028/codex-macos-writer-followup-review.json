@@ -1,0 +1,17 @@
+{
+  "source_revision": "a996f970",
+  "reviewer": "reviewer/1",
+  "controlled_ordinary_Darwin_lifecycle_reproduced": true,
+  "known_PID_bounded_inventory": true,
+  "coordinator_blocks_controlled_close": true,
+  "same_SID_inode_flag_and_conflict_while_held": true,
+  "closed_FD_EBADF_while_process_alive": true,
+  "reused_FD_different_inode": true,
+  "normal_child_exit_zero": true,
+  "existing_socket_root_is_canonical_tmp": true,
+  "proposed_minimum_scope": "existing Darwin writer helper for exact verified pinned-server expected_process handoff only",
+  "independent_complete_Rust_source_verification": false,
+  "verdict": "no conceptual scope blocker; manager authorized implementation; exact source review required",
+  "native_client_invocations": 0,
+  "product_edits": 0
+}
