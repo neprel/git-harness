@@ -5649,3 +5649,29 @@ Manager ONEactual47227977676 exact8400259ba864de3526e6961e4ade78996583f456; API 
 Exact8400259ba864de3526e6961e4ade78996583f456 attempt1/Mac144687230882FAIL/directLinux144687232664skip. [Evidence](../../../../probes/TASK-028/hosted-intel-claude-core-capture/result.md):2selected2FAIL1Channelsdeselected/0errors/skips/exit1/105.33s. ONEclosedstdout0unavailable/exact10constants3helpers+emitter/eightfieldsbothboundaries/33numeric34bool/minima/3case4frame16KiB; artifact/stdout equality, soleJSON/digests/raw0600 verified. CollectorFINALIZED NEVERrerun.
 
 Both ordinary/imported completed MESSAGE expected0/actual5 atcontroller577, uncertain/tmux/textpasted submissionunverified; safe(message) refuses before this invocationEnter/no retry. Imported now beyond prior menu toMESSAGE, not full imported acceptance. ExistingLATERcomposer regions retain literal ASCII ^[[200~payload^[[201~ aroundbothknownpayloads; no collapsedplaceholder. Cursor26vs19/23vs16 each+7 suffix; exactrows/cursor/matcherFALSE/bordersTRUE/knownmanualfooter. Separatecleanupreads AFTERfailure/metadata/beforekill, notatomic/originalreject/authority. Exact original subpredicate/timing/transportconversion stillunproven; do not stripmarkers/relaxmatcher. Originalreviewer independentactual assessment and managernextsourcelead pending. No sourcefix/Native/pushdispatch/retry/acceptance. PriorFAIL/sourceacceptances/Channelsc849fourpasses/028WORK016held/fullClaudegate/LICENSEfac6/ownerpeer preserved.
+
+
+### Independent Core-capture remaining actual — reviewer/1
+
+Actual47227977676 exact8400/attempt1 independently NOT ACCEPTED;
+[review](../../../../probes/TASK-028/claude-core-capture-actual-review.md).
+API/jobs/art15784183428ZIP1694SHA66414660/peerbyteequal/raw46430B0600SHA4219155e/
+ONEexactTENconst3helpers+emitter BOTHboundaries/FF2selected2FAIL1Channelsdeselected
+105.33 verified. BothcurrentMESSAGE577 expected0actual5/postpastesaferefusal/no
+Enter/no retry. Independentlyexactlaterrows=prompt+ASCII^[[200~+fixedpayload+
+ASCII^[[201~ (NOESC/chip); suffix7 matchescursor ordinary26vs19/import23vs16.
+Borders/fullregion120x40/manualfooter/rowsmatchFALSE/exactFALSE. Non-atomicLATER
+NOToriginalrejection/byteconversioncause/timing/inputauthority; no strip/guard
+relax. Importedbeyondpreviousmenu failure, NOTfullhistory/lifecycleacceptance.
+Manager rawPTY/tmux byte +NativeINPUTparser sourcecounter next; no newrun/fix
+selectedbyreview. Channelsc849/fourpasses/sources/priorFAIL/cycleGATEDfullClaude/
+TASK028WORK016held retained. AppendUNSTAGED preservepeer metadata/product/LICENSE.
+
+
+### Developer/1: verified tmux control sanitation correction ready for original source review
+
+Manager minimum-correction scope; [coherent source/counters](../../../../probes/TASK-028/tmux-sanitize-implementation.md), [verification](../../../../probes/TASK-028/tmux-sanitize-verification.json). Existing hosted installlog proves tmux3.7c; upstream3.7c defaultvis escapes storedESC, -S raw; old3.3a raw/no-S. Actual_same _run bytecounter6Mac3.8/4Linux3.3a bothmodes provesconversionat tmux receiver boundary; rawconditional-p confirmsoldexplicitframefence. StaticpinnedNativeINPUT mode2004/chunkstate facts/hashes retained, actualbranchunknown.
+
+Productone list-commands paste-buffer query BEFOREbuffer/input; adds-S onlyadvertised, elseoriginal-r. Unknownsyntax unavailable/noinput; no versionguess/newdependency/cache/retry/-p. Originalframe/payloadcontrols/three safechecks/realowner/pane/foreground/postpasteuncertainty/separateEnter/cleanup/budgets unchanged. WholeASTrestore5controls/allother runtime/Nativehelpers/fixtures/Channels/runner/selector/workflow/specsexact. Fullsend realordinaryPTY4Mac+4Linux PASS exactframe/bothmodes/Enterseparate/refusalnoEnter/cleanup; counter-onlypsutilnewPTYmaprefresh explicitlyqualified, noguardreplacement.
+
+4664PASS128.08s90.95%/18NativeDeselected61warnings;122focused1.36s/Ruffformat4/mapworkflowPASS. Initial6fixturefailures preserved/corrected (missingnewcommandmockresponses); initialcountersetup/distributionmultipleoldfiles issues qualified. Originalverifierunchanged inisolatedworks29PASS/111runtimeexactBOTH. Newwheel bfe596373e3b96d099c833a688c4fcd4ba1e3c244fc188abbc5e7960f82e7e28;sdist89b2452361f10714465b7350e6a142b64a82548cb756eb8ea515f3541c6291a8. NoNative/paid/pushdispatch/retry/acceptance; actual47227977676NOTACCEPTEDdbe3f156 retained. Originalreviewer coherentSOURCE/counter review BEFOREmanageranyremainingactual. Channelsc849/fourpasses notreplayed;028WORK016held/fullClaudegate/LICENSEfac6/ownerpeer preserved.

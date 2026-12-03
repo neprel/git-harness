@@ -28,6 +28,8 @@ def transport(workspace, monkeypatch):
             if args[-1] == "#{socket_path}":
                 return "/custom/socket\n"
             return "%7\t123\t0\t0\t0\t/dev/tty-test\t/custom/socket\n"
+        if args[0] == "list-commands":
+            return "paste-buffer (pasteb) [-dpr] [-s separator] [-b buffer-name] [-t target-pane]\n"
         return ""
 
     monkeypatch.setattr(transport, "_run", run)
@@ -251,3 +253,51 @@ def test_current_pane_discovery_requires_live_native_association(workspace, tran
     assert tmux.discover_current(current, {"TMUX_PANE": "%7"}, 1)["tmux_socket"] == "/custom/socket"
     monkeypatch.setattr(tmux, "_foreground", lambda *args: False)
     assert tmux.discover_current(current, {"TMUX_PANE": "%7"}, 1) == {}
+
+
+@pytest.mark.parametrize("flags,expected", [("dpr", ["-r"]), ("dprS", ["-r", "-S"])])
+def test_paste_preserves_frame_with_supported_flags(
+    workspace, transport, monkeypatch, flags, expected
+):
+    tmux, calls = transport
+    original = tmux._run
+
+    def run(socket, args, timeout, data=None, **kwargs):
+        if args[0] == "list-commands":
+            calls.append((socket, args, data))
+            return (
+                f"paste-buffer (pasteb) [-{flags}] "
+                "[-s separator] [-b buffer-name] [-t target-pane]\n"
+            )
+        return original(socket, args, timeout, data)
+
+    monkeypatch.setattr(tmux, "_run", run)
+    assert (
+        tmux.send(native(workspace), "世界\nsecond line", 1, state).status
+        == DeliveryStatus.ACCEPTED
+    )
+    operations = [args[0] for _, args, _ in calls]
+    assert operations.index("list-commands") < operations.index("load-buffer")
+    assert operations.index("paste-buffer") < operations.index("send-keys")
+    paste = next(args for _, args, _ in calls if args[0] == "paste-buffer")
+    assert paste[1 : 1 + len(expected)] == expected
+    assert "-p" not in paste
+
+
+@pytest.mark.parametrize(
+    "syntax",
+    ["", "paste-buffer (pasteb) [-dpS]\n", "unknown\n", "paste-buffer (pasteb) [-dprS]\nextra\n"],
+)
+def test_unknown_paste_syntax_prevents_input(workspace, transport, monkeypatch, syntax):
+    tmux, calls = transport
+    original = tmux._run
+
+    def run(socket, args, timeout, data=None, **kwargs):
+        if args[0] == "list-commands":
+            calls.append((socket, args, data))
+            return syntax
+        return original(socket, args, timeout, data)
+
+    monkeypatch.setattr(tmux, "_run", run)
+    assert tmux.send(native(workspace), "text", 1, state).status == DeliveryStatus.UNAVAILABLE
+    assert not any(args[0] in {"load-buffer", "paste-buffer", "send-keys"} for _, args, _ in calls)

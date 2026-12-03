@@ -285,9 +285,18 @@ class TmuxTransport:
                 return DeliveryResult(
                     DeliveryStatus.DEFERRED, "safe foreground pane is unverified", "tmux"
                 )
+            syntax = self._run(socket, ["list-commands", "paste-buffer"], timeout)
+            command = re.fullmatch(
+                r"paste-buffer \(pasteb\) \[-([A-Za-z]+)\](?: \[[^\]\r\n]+\])*\n?", syntax
+            )
+            if command is None or "r" not in command[1]:
+                return DeliveryResult(DeliveryStatus.UNAVAILABLE, "tmux operation failed", "tmux")
+            # Newer tmux sanitizes ESC in buffer data unless -S is given.
+            # Older tmux passes it through and does not accept that flag.
+            paste_flags = ["-r", "-S"] if "S" in command[1] else ["-r"]
             loaded = True
             # tmux's -p inserts delimiters only when its internal screen mode
-            # requests them; there is no bracket_paste_flag format to query.
+            # requests them; older tmux has no bracket_paste_flag format to query.
             # Frame once explicitly, preserving the original text for the
             # adapter's exact-input check before the separate Enter operation.
             framed = "\x1b[200~" + message + "\x1b[201~"
@@ -297,7 +306,7 @@ class TmuxTransport:
                     DeliveryStatus.DEFERRED, "pane or input state changed", "tmux"
                 )
             attempted = True
-            self._run(socket, ["paste-buffer", "-r", "-b", buffer, "-t", pane], timeout)
+            self._run(socket, ["paste-buffer", *paste_flags, "-b", buffer, "-t", pane], timeout)
             if not safe(message):
                 return DeliveryResult(
                     DeliveryStatus.UNCERTAIN, "text pasted; submission unverified", "tmux"

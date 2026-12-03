@@ -219,6 +219,10 @@ def test_common_registration_delivery_uses_original_scope_and_exact_paste(owned,
         calls.append(args[0])
         if args[0] == "display-message":
             return "%7\t600\t0\t0\t0\t/dev/tty-test\t/private/socket"
+        if args[0] == "list-commands":
+            return (
+                "paste-buffer (pasteb) [-dprS] [-s separator] [-b buffer-name] [-t target-pane]\n"
+            )
         if args[0] == "load-buffer":
             buffer.append(data)
         if args[0] == "paste-buffer":

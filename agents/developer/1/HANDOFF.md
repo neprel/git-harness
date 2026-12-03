@@ -1,3 +1,23 @@
+# CURRENT tmux raw framing source/counter packet READY original review
+
+Managerauthorized minimum correction afteractual47227977676NOTACCEPTEDdbe3f156.
+probes/TASK-028/tmux-sanitize-implementation.md +verification/source/upstream/
+byte/sendcounterJSON/scripts. Hostedtmux3.7c installlogverified; upstreamvisdefault
+converts ESC to literalcaret beforeNative. Actual_run byte6Mac3.8+4Linux3.3a PASS;
+actualsend4each realowner/foreground/birth/pane/exactframe/separateEnter/refusal
+noEnter/cleanup PASS. Counter-onlypsutilmaprefresh fornewPTYsqualified/no guard
+replacement. PinNativeINPUT mode2004/chunkstate offsets/hashes noactualbranch.
+ProductONE list-commands query beforeinput, -S ONLYadvertised/old-r preserved;
+unknownsyntax unavailable/noinput. No versionguess/newdependency/retry/-p.
+Originalpayload/controlchecks/owner/pane/safe/uncertainty/Enter/cleanup/budgets
+exact. WholeASTrestore5controls/allother runtime/Native/Channels/runner/specexact.
+4664PASS128.08s90.95%/122focused1.36/Ruffformat4/mapworkflowPASS.29distPASS/111
+runtimeexactBOTH/wheelbfe59637/sdist89b24523. Initial6mockfailures/counterfixture/
+sharedmultipleoldartifactfailurespreserved. NoNativeorLinuxfullsuiteclaim.
+Next scopedcommit thenoriginalreviewer+manager native exactsource AFTERtaskupdate;
+coherentSOURCEacceptance BEFOREmanagerremainingactual. Channelsc849/fourpasses
+NOreplay/alloldcollectorsFINALIZED/028WORK016held/fullClaudegate/LICENSEfac6/peer.
+
 # CURRENT remaining actual47227977676 FINAL2FAIL105.33s; evidence prepared
 
 Exact8400259ba864de3526e6961e4ade78996583f456 attempt1/Mac144687230882FAIL/

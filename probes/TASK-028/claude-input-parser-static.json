@@ -1,0 +1,44 @@
+{
+  "pinned_sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c",
+  "ranges": [
+    {
+      "start": 206928220,
+      "end": 206928605,
+      "sha256": "a781ab02cc4dfc517e9a75db75aff295c1c7c75fa2f647df8d90c68e47a62352"
+    },
+    {
+      "start": 208129350,
+      "end": 208130010,
+      "sha256": "6411bede864a7796e6f325432cc425255f1279ded13d3fc32ba225f023940a26"
+    },
+    {
+      "start": 208084956,
+      "end": 208087435,
+      "sha256": "4383b6ddc444c09994fefbd9618e5b6d46eeb9e1af18546d5bded0de0ccb7f24"
+    },
+    {
+      "start": 208093920,
+      "end": 208095550,
+      "sha256": "9bed8742865d6ab2905efa60af8c2bd7720502563f9c2761aef12e8a087bfccd"
+    },
+    {
+      "start": 208131200,
+      "end": 208132170,
+      "sha256": "e862b38bf2bbfce93d6face7c60f45064bb0b5e58421098c5d1c9a6fb261978b"
+    }
+  ],
+  "facts": [
+    "BRACKETED_PASTE mode constant2004 and enable/disable sequence generation",
+    "raw mode first-entry writes bracketedPaste enable; final release resets it",
+    "stdin readable loop feeds chunks through processInput/keyReader",
+    "Zy retains tokenizer/pasteBuffer/IN_PASTE across chunks; start marker alias _Ps begins paste, end alias SPs emits paste event; text appended while in paste",
+    "reader keeps incomplete escape data and separately budgets paste-mode incomplete sequences",
+    "literal text path and sequence path are distinct; no actual hosted event or parser branch retained"
+  ],
+  "unresolved": [
+    "_Ps/SPs tokenizer aliases not resolved in bounded member region",
+    "actual Native read chunk boundaries and mode at historical failure not retained"
+  ],
+  "native_invocations": 0,
+  "qualification": "Static INPUT boundary data only; no copied source, Native execution or hosted branch claim. Real raw receiver independently establishes tmux conversion before Native"
+}

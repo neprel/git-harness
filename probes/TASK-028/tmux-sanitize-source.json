@@ -1,0 +1,13 @@
+{
+  "baseline": "8400259ba864de3526e6961e4ade78996583f456",
+  "checks": {
+    "whole_tmux_AST_restores_by_removing_only_capability_query_parse_flags_and_paste_flag": true,
+    "owner_foreground_pane_safe_original_payload_control_rejection_uncertainty_Enter_cleanup_identical": true,
+    "all_other_runtime_Native_helpers_parser_matcher_deadlines_profiles_exact": true,
+    "all_Native_fixtures_accepted_Channels_runner_remaining_selector_workflow_specs_exact": true,
+    "no_version_guess_new_dependency_retry_or_conditional_p_framing": true
+  },
+  "new_tmux_queries": 1,
+  "query_before_buffer_or_input": true,
+  "native_queries_added": 0
+}

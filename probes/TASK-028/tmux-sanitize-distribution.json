@@ -1,0 +1,8 @@
+{
+  "runtime_files_exact_in_both": 111,
+  "wheel_sha256": "bfe596373e3b96d099c833a688c4fcd4ba1e3c244fc188abbc5e7960f82e7e28",
+  "sdist_sha256": "89b2452361f10714465b7350e6a142b64a82548cb756eb8ea515f3541c6291a8",
+  "distribution_checks": 29,
+  "original_verifier_pass_in_isolated_works": true,
+  "old_artifacts_preserved": true
+}

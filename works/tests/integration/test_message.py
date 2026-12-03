@@ -219,6 +219,10 @@ def test_stateful_tmux_prompt_verifies_expected_pasted_input(
     def run(self, socket, arguments, timeout, data=None):
         operation = arguments[0]
         operations.append(operation)
+        if operation == "list-commands":
+            return (
+                "paste-buffer (pasteb) [-dprS] [-s separator] [-b buffer-name] [-t target-pane]\n"
+            )
         if operation == "load-buffer":
             buffer.append(data)
         elif operation == "paste-buffer":
@@ -271,6 +275,10 @@ def test_config_error_before_paste_remains_invalid(recipient, fake_harness, monk
 
     def run(self, socket, arguments, timeout, data=None):
         operations.append(arguments[0])
+        if arguments[0] == "list-commands":
+            return (
+                "paste-buffer (pasteb) [-dprS] [-s separator] [-b buffer-name] [-t target-pane]\n"
+            )
         if arguments[0] == "load-buffer":
             recipient.path.write_text("{")
         return ""
@@ -279,4 +287,4 @@ def test_config_error_before_paste_remains_invalid(recipient, fake_harness, monk
     with pytest.raises(GitHarnessError) as error:
         deliver(recipient, "hello", HARNESSES, 1)
     assert error.value.exit_code == 2
-    assert operations == ["load-buffer", "delete-buffer"]
+    assert operations == ["list-commands", "load-buffer", "delete-buffer"]

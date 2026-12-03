@@ -1,0 +1,19 @@
+{
+  "job": 144687230882,
+  "private_log_sha256": "b8ca8bd15c96bbe391fda29472a876ff21f105352dfeab16d98dbe0c2b3f39ac",
+  "private_bytes": 92534,
+  "versions": [
+    {
+      "pattern": "tmux--([0-9][A-Za-z0-9_.-]*)\\.(?:bottle|tar)",
+      "version": "3.7c.sonoma.bottle",
+      "offset": 59365
+    },
+    {
+      "pattern": "/Cellar/tmux/([0-9][A-Za-z0-9_.-]*)",
+      "version": "3.7c",
+      "offset": 60122
+    }
+  ],
+  "installed_version": "3.7c",
+  "artifact_version_token": "3.7c.sonoma.bottle"
+}

@@ -1,0 +1,47 @@
+{
+  "baseline": "8400259ba864de3526e6961e4ade78996583f456",
+  "full_suite": {
+    "passed": 4664,
+    "native_deselected": 18,
+    "warnings": 61,
+    "seconds": 128.08,
+    "coverage_percent": 90.95
+  },
+  "focused": {
+    "passed": 122,
+    "seconds": 1.36
+  },
+  "ruff_files": 4,
+  "ruff_and_format": "PASS",
+  "acceptance_map_complete": true,
+  "workflow_lint_exit": 0,
+  "source_controls": 5,
+  "byte_counter_cases": {
+    "Mac_tmux3.8": 6,
+    "Linux_tmux3.3a": 4
+  },
+  "actual_send_cases": {
+    "Mac_tmux3.8": 4,
+    "Linux_tmux3.3a": 4
+  },
+  "distribution": {
+    "runtime_files_exact_in_both": 111,
+    "wheel_sha256": "bfe596373e3b96d099c833a688c4fcd4ba1e3c244fc188abbc5e7960f82e7e28",
+    "sdist_sha256": "89b2452361f10714465b7350e6a142b64a82548cb756eb8ea515f3541c6291a8",
+    "distribution_checks": 29,
+    "original_verifier_pass_in_isolated_works": true,
+    "old_artifacts_preserved": true
+  },
+  "initial_failures_preserved": {
+    "whole_suite": {
+      "passed": 4658,
+      "failed": 6,
+      "seconds": 121.55,
+      "cause": "Three existing command fake responders lacked new list-commands response; four parameterized stateful cases plus config and managed tests failed before paste"
+    },
+    "distribution": "Multiple old0.1/current1.0 artifacts in shared dist; unchanged verifier succeeded in isolated works with current pair; old files preserved",
+    "counter_fixture": "Initial inherited shell entrypoint, duplicate skipped-case session names, and stale pre-created psutil device cache corrected only in counter"
+  },
+  "native_invocations": 0,
+  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}
