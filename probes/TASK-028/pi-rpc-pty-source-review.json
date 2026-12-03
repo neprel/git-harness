@@ -1,0 +1,25 @@
+{
+  "reviewer": "reviewer/1",
+  "platform": "Darwin arm64",
+  "node": "26.12.1",
+  "psutil": "7.2.2",
+  "actual_extension_and_Core_protocol": true,
+  "synthetic_SDK_and_output": true,
+  "cases": {
+    "normal": "current",
+    "undrained_16MiB": "TimeoutError protocol.py137",
+    "concurrent_drain_16MiB": "current",
+    "wrong_owner": "unknown"
+  },
+  "one_probe_each": true,
+  "normal_exit_and_owned_socket_cleanup_all_four": true,
+  "upstream": {
+    "pinned_pi_tui_archive_integrity_and_source_sha_verified": true,
+    "pinned_20_stdout_write_sites_verified": true,
+    "pinned_Node22_19_doc_sha_verified": true,
+    "copies_in_git": 0
+  },
+  "native_client_invocations": 0,
+  "hosted_physical_cause": "not established",
+  "implementation_review": "pending"
+}
