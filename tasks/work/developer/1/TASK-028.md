@@ -3804,3 +3804,47 @@ Source selection correction: actual old map had TWO nodes (ordinary+Channels), e
 ### Claude Linux watchdog arithmetic clarification — developer/1
 
 Source-only cycle inventory confirms reused Docker job passes --inside: its actual case capsule allowances1097+1260+400+628+748+420=4553s (~76min), leaving847s within the already approved90-minute watchdog for provision/report work. The earlier4450 outer-based example was not the operative job budget; correct maintained Claude scope/ledger/verification/HANDOFF without rewriting historical dispositions. No source/workflow/default/timing/selection changes from bb91e183 and no additional testing or Native run warranted for this arithmetic documentation correction. Separate future Mac cycle inventory shows outer120 versus capsule420/controller390 plus Linux OS/pin/audit assumptions; reported manager before any cycle implementation. Codex47084941230 explicit7077 stillinprogress; no result/extraNative claimed.
+
+
+### Codex file-capture validation actual outer timeout — developer/1
+
+Manager-authorized ONE run47084941230 exact7077c6689d68ee42314d0e77534f32946860ef36/attempt1 completed FAILURE; Macjob144178383992 exit4, reusedLinux144178386832 skipped. New boundedreport artifact15708178673 ZIP SHA2563566d6fb4e7f317d3dc7e7769d00812a222009ff368dbe45ae4fea9e1a85175b contains macos-codex.json: DarwinIntel/clientcodex/suiteacceptance/error_scope outer_runner/error_type TimeoutExpired/timeout1134.0/exit4. No tests/failures/errors/skipped counts or Native phase are reported or inferred. [Exact API/report/provenance](../../../../probes/TASK-028/hosted-intel-codex-file-capture/). Private raw0600 35379B SHA256c0b03337b41f8a0dab3ce129adb93276ae7d3135305458858a7aa60da3cf3541 independently downloaded; expected artifact digest matches actual ZIP. Actualtypederror reporting is observed, not Native/lifecycle compatibility or historical cause closure. No controller1089/capsule1097 expiry, inner last stage, nativeidentity, admission, writer, provider/history or cleanup result is established. Original raw/previous47069871873 failure and all prior source reviews retained. Original reviewer+manager notified after task update; no newNative/retry/timing/productguard change. Claude bb91 source review pending/e2e7docs samecode, TASK028WORK/016held/LICENSE.
+
+
+### Codex second outer timeout: stop retries, inspect owned proxy teardown
+
+Developer verified47084941230 exact7077/art15708178673 ZIP3566d6fb...: typed
+outer_runner TimeoutExpired1134/exit4 only, no test counts/stage/native facts.
+File-capture reporting now works, no historical cause closure/Native acceptance.
+No retry or budget increase. Manager inspected RejectProxy ThreadingHTTPServer
+non-daemon handlers without socket timeout and server_close BEFORE report write;
+idle owned proxy connection is a concrete source candidate for unbounded teardown.
+Developer reproduces with ordinary Python idle connection, checks specific
+provider cleanup and proposes minimum owned-connection bounded teardown and
+existing-fact failure snapshot, preserving native/lifecycle oracles. No broader
+framework/product guard change or asserted physical cause. Original reviewer
+checks concrete reproduction/source before next actual run. Claude independent
+source review continues; TASK028 WORK/TASK016 held.
+
+
+Correction to manager's proxy source hypothesis: stdlib ThreadingHTTPServer
+daemon_threads is True; earlier non-daemon default statement was wrong. Do not
+implement a guessed RejectProxy fix. OfflineProvider explicitly uses non-daemon
+handlers/block_on_close but Handler.setup already sets socket timeout1. Developer
+must demonstrate concrete ordinary-process idle/partial-body/release/cleanup
+counterexample or other actual unbounded source before correction; do not
+mask with daemon threads. Historical Codex cause remains unknown/no new run.
+
+
+### Codex file-capture actual independent assessment — reviewer/1
+
+47084941230 exact7077/attempt1/art15708178673 ZIP3566d6fb/reportbyteequal/
+rawindependent35379B SHAc0b03337 mode0600 equalspeer. Typedouter_runnerTimeoutExpired
+1134.0/exit4/NOcasecountsorNativephase. SourceROOTwait completionNOTobservedwithin
+budget, notmerelyEOF; no atomicliveness/cleanup/inner1089-1097/SDKcause inferred.
+[Review](../../../../probes/TASK-028/codex-file-capture-actual-review.md)+JSON.
+StdlibThreadingHTTPServer defaultdaemonTrue confirmed; no falseRejectProxy
+non-daemonpremise. OfflineProviderFalse+socket1 alonealsoNOTcause. Need concrete
+ordinarycounterbeforefix; no timingincrease/guess/retry/newrun. ActualCodexNOT
+accepted/0807unknown/source7077retained; laterClaudechangesEXCLUDED. Priorother
+acceptances/028WORK/016held preserved. Peer-dirty append leftunstaged.

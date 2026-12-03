@@ -1,0 +1,10 @@
+{
+  "client": "codex",
+  "suite": "acceptance",
+  "exit": 4,
+  "platform": "darwin",
+  "architecture": "x86_64",
+  "error_scope": "outer_runner",
+  "error_type": "TimeoutExpired",
+  "timeout_seconds": 1134.0
+}

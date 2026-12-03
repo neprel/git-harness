@@ -1,3 +1,21 @@
+# CURRENT TASK028 Codex7077 actual outer1134FAIL, bounded artifact available
+
+47084941230 exact7077c668/attempt1 FAILURE, Macjob144178383992 exit4/Linuxskipped.
+artifact15708178673 ZIP3566d6fb4e7f317d3dc7e7769d00812a222009ff368dbe45ae4fea9e1a85175b
+contains typedouter_runner TimeoutExpired1134.0/exit4/DarwinIntel; NOcasecounts/
+Nativephase/identity/writer/provider/history/cleanup inferred. Private0600raw
+35379B c0b03337b41f8a0dab3ce129adb93276ae7d3135305458858a7aa60da3cf3541.
+hosted-intel-codex-file-capture/{run,report,artifact,rawprovenance}; independent
+review+manager disposition next, no automaticretry/budgetincrease/localNative.
+Actualtypedreport fixed/proven, NOTNativePASS/historicalcauseclosure. Prior
+47069871873 unknownFAIL/artifact0/source24e+b648/7077 preserved. ClaudeSOURCE
+bb91 originalreviewpending/e2e7editorialcodeexact:4104PASS90.67%/327focus/111exact
+29dist. Source-only sharedcycleinventory authorized/currentuncommittedMD, no
+code/policy/Nativechanges or newselectedcyclebudget; minimalproposal after
+componentresults. 90Linuxjob actualcapsules4553+847reserve, notearlier4450outer
+example. TASK028WORK/016HELD/Pi2567Agy902OC11878accepted/LICENSEfac6/ownerfiles
+preserved. Nativecoordinationonly/noagents/threads/pushdispatch/retry.
+
 # CURRENT TASK028 coherent Claude fixture source ready original review
 
 claude-macos-port.md / verification+sourcecontrols / selectedtimingledger.
