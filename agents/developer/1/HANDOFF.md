@@ -1,3 +1,19 @@
+# CURRENT TASK028 Pi47055827696 FAIL initialcurrentRPCrecvTimeoutError
+
+Exacta4e/art15694098406/ZIPd2d9caa4 verified1FAIL75.52/noouter643expiry. Controller
+480 FIRSTinitialidle->233/capsule221. TargetownerliveTrue/probeQUERIEDUNKNOWN.
+Firstwrappederror since latestreset phase2current/kind4TimeoutError/site6protocol
+137recv/callerunknown; zero/partialreply/streamclose/pendingbytes/remainingtime/
+physicalcauseUNKNOWN. LastKNOWN/firstAMONGwrapped qualifiers preserved. NO
+publiccheck/seed/busy/reload/historyreached/no priorbusyUNKNOWNclosure/SDKPASS.
+Safehosted-intel-pi-positive-timing assessment/mapping/provenance; raw0600/49100B/
+SHA5d9d4916. Commit+manager/originalreviewerSAMEartifact/no replay. Next source-
+only ordinaryNode+PythonPTY/socket eventloopbackpressure candidate (controller
+pumps once then synchronousprobe/CoreCLI waits); no assumptionactualcause or
+furtherdeadline/diag/guardchange. Concretefixturecorrection needsrepro+manager/
+originalreviewer beforeactual. No Native/localclient/newrun/retry/push/dispatch.
+OldPiFAIL/Agy902OC11878/028WORK/016held/LICENSEfac6 retained.
+
 # CURRENT TASK028 Pi selectedpositive timing implemented ready originalreview
 
 Managerselected1144proposal/reviewer549862consultation. TESTONLY positiveCore/

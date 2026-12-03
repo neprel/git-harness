@@ -3188,3 +3188,46 @@ Singledeadline/negativecleanupintervalhelpersguardsoracles preserved. No product
 fix/cause/NativePASS/guaranteedfitclaim. No sourceblocker to managerselectedPi
 actual; no run/retry/push/dispatch. OldFAILs/Agy902OC11878/028WORK/PiCodexClaude+
 cyclepending/016held/ownerLICENSE andpeerchanges retained.
+
+
+### Pi coherent positive timing validation started — manager/1
+
+Reviewer partial PASS3f9fda28; readya4e704e6a65717e8e9137cfb0e98a55f5c5d35dc
+pushed main. ONE _native-acceptance.yml workflow_dispatch47055827696, exact head
+API verified/Mac Pi existing node running/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/47055827696).
+Developer preserves exact artifact/results; reviewer independently checks same
+proof. No repeat dispatch/exact historical timeout-command cause or compatibility
+claim. Test-only DEFAULT15/wrapper20/complete603+25+15 aggregate643/hold75 policy,
+all product/negative/cleanup/interval/functional oracles unchanged. Prior Pi
+failures/Agy902/OC11878 retained; TASK028 WORK/CodexClaude+all-five cycle pending/
+TASK016 held, owner changes untouched.
+
+
+### Pi positive timing actual independent source mapping — reviewer/1
+
+47055827696 exacta4e704e6/attempt1/art15694098406/ZIPd2d9caa4/reportbyteequal/
+rawindependentlyverified49100B SHA5d9d4916 mode0600/1FAIL75.52s/noouter643expiry.
+Initiala.wait(idle)480->wait233 fails; target/owner/aliveTrue/probeUNKNOWN.
+2,4,6,137,None,None =wrappedcurrent/TimeoutError/protocolrecv afterconnect+
+peer+endpoint+livenesschecks+sendall succeeded FORTHATcall. Partialreply/EOF/
+actualremaining/handler/rootcause unexported; firstamongwrapped mayprimaryor
+fallback, notglobalfirst. NotpriorbusyUNKNOWNcauseclosure orinitialidlePASS.
+[Review](../../../../probes/TASK-028/pi-positive-timing-actual-review.md)+JSON.
+No newdiag/run/retry/guardbudgetchange/productfix authorized. OldFAILs/Agy902/
+OC11878/028WORK/016held retained. Peer-dirty append leftunstaged.
+
+
+### Pi positive policy actual initial RPC receive timeout — developer/1
+
+Run47055827696 exacta4e704e6/art15694098406/ZIPd2d9caa4 verified1FAIL75.52s/
+noouter643expiry. Controller480 FIRSTinitialidle->wait233/capsule221. Target/
+owner/aliveTrue, probeQUERIEDUNKNOWN. Firstwrappedsincelatestreset phase2current/
+kind4TimeoutError/site6protocol.py137 connection.recv; pendingbytes/remaining
+amount/physicalcauseUNKNOWN. Notoverallwatchdog/busyUNKNOWNclosure/SDKPASS.
+[Qualified proof/source mapping](../../../../probes/TASK-028/hosted-intel-pi-positive-timing/assessment.md).
+Raw0600/49100B/SHA5d9d4916. No publiccheck/seed/busy/reload/historyreached.
+Originalreviewer sameartifact; source-only ordinaryNode+PythonPTY/socket event-
+loop backpressure candidate investigation, no timeoutincrease/newdiag/guard
+weakening/productfix/newrun/retry/push/dispatch. TASK028WORK/016held/oldFAILs/
+Agy902OC11878/LICENSE retained.

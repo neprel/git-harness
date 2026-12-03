@@ -1,0 +1,26 @@
+{
+  "run_id": 47055827696,
+  "head": "a4e704e6a65717e8e9137cfb0e98a55f5c5d35dc",
+  "failing_controller_line": 480,
+  "observation_wait_expiry_line": 233,
+  "first_wrapped_error_since_latest_state_reset": {
+    "phase": 2,
+    "operation": "managed.current",
+    "kind": 4,
+    "class": "TimeoutError",
+    "site": 6,
+    "module": "harnesses/pi/protocol.py",
+    "line": 137,
+    "operation_at_line": "connection.recv",
+    "caller": null
+  },
+  "pending_bytes_or_actual_remaining_timeout": null,
+  "source_sha256": {
+    "works/tests/native/pi/controller.py": "ffff3f343abed92c29d8606c7e6572e4454d84b4fa60d0a2197670a5ce3881b1",
+    "works/src/git_harness/harnesses/pi/protocol.py": "1991b0bdfdda9319b58413b669e7ca132a9b34f98e2ed0d3673d996aa7c8eadb",
+    "works/src/git_harness/harnesses/pi/managed.py": "aed9d2afd920094c91970572655ec8a149e8f0b76df4b83514e8f7e6199b0f03",
+    "works/src/git_harness/harnesses/pi/extension.ts": "c4dff7195040ac731046c96f4d1077a6c14a4415967c321dcedf599ebf0fc425"
+  },
+  "qualification": "first caught among wrapped callbacks since latest state reset, last known allowed source frame; zero/partial reply and physical cause unknown",
+  "native_client_invocations_by_collector": 0
+}
