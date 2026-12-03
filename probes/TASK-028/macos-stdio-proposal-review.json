@@ -1,0 +1,16 @@
+{
+  "source_revision": "91c66fd3",
+  "reviewer": "reviewer/1",
+  "ordinary_counter_reproduced": true,
+  "root_exit_before_and_after_cleanup": 0,
+  "detached_known_holder_alive_after_group_cleanup": true,
+  "capture_timeout": 0.2,
+  "surfaced_cleanup_timeout": 3,
+  "holder_controlled_release_positive_exit_zero": true,
+  "network_policy": "stubbed for synthetic control, unmeasured",
+  "minimum_scope_selected_by_manager": "two Mac boundaries file-backed capture/exact-root wait/existing group cleanup/existing report typed infrastructure error",
+  "Linux_product_oracles_and_timing": "must remain unchanged",
+  "actual_run_47069871873_cause": "not established",
+  "native_client_invocations": 0,
+  "implementation_review": "pending"
+}

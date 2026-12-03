@@ -71,5 +71,6 @@
   "case_counts": "unexported; no pytest summary or public report",
   "cause": "unresolved; outer TimeoutExpired is caught by generic native_isolation_unavailable handler",
   "last_native_stage": "not exported",
-  "verdict": "Codex actual component not accepted"
+  "verdict": "Codex actual component not accepted",
+  "executor_raw_independently_byte_equal": true
 }

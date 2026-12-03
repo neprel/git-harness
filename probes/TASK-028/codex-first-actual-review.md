@@ -34,3 +34,5 @@ EXCLUDED by explicit24e checkout, so do not attribute them to this run. Successf
 Agy90245489/OpenCode11878ce1/Pi2567ca8d retained; TASK028WORK Codex/Claude/sharedcycle
 pending/TASK016held. No reviewerNative/replay/push/dispatch. OwnerLICENSE/AGENTS/
 peer changes preserved. AdjacentJSON contains independently verified fixedfacts.
+
+Executor91c66fd3 preserved the same raw34605B/d1183b33; reviewer independently byte-compared both private0600copies. The later ordinary-stdio counterexample is separate mechanism evidence and does not alter this unknown-cause actual verdict.

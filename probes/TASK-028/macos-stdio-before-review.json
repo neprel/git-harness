@@ -1,0 +1,15 @@
+{
+  "ordinary_python_only": true,
+  "network_policy_unmeasured_test_stub": true,
+  "root_exit_before_cleanup": 0,
+  "root_exit_after_cleanup": 0,
+  "holder_separate_group": true,
+  "holder_alive_after_root_cleanup": true,
+  "initial_capture_timeout_seconds": 0.2,
+  "surfaced_timeout_seconds": 3,
+  "capture_returned_root_result": false,
+  "root_complete_output_captured": null,
+  "controlled_holder_released_exit_zero": true,
+  "native_client_invocations": 0,
+  "scope": "stdio holder mechanism only; no historical Native cause/cleanup claim"
+}
