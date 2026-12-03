@@ -1,3 +1,18 @@
+# CURRENT test-only TimeoutExpired localization SOURCE READY original review
+
+Managerauthorized BOTHordinary/import main existingcaughtTimeoutExpired only.
+See probes/TASK-028/claude-timeout-projection.md +claude-timeout-source.json.
+Fiveclosedscalarfacts commandkind/op/timeoutms/fixedcallerfile+line; unknownfallback/
+optionalerror contained; no rawargv/path/output/newquery. Existing stdout18numeric/
+34bool/3cases4frames16KiB; futurecollector exactexecutedschema, oldcollectorsFINAL.
+133focusedPASS7.86s/4429fullPASS123.23s18NativeDeselected61warnings90.70%; Ruffformat/
+wholeoriginalASTreverse/directsubprocesscountsPASS. Runtime/workflow/support/other
+fixturesUNCHANGED. No parserfix justified: Bun POSIXtitle documentedno-op andactual
+ordinaryHOMEreadsuccess doNOTprove Channelsparent; precisepublicationcauseUNKNOWN.
+Need scopedsourcecommit then ORIGINALreviewer native before manager ONEactual.
+NOdeveloperNative/pushdispatch/retry. Prior4716333FAIL/f29c retained/source61eb-a18
+acceptedruntime unchanged/028WORK016held/cycleGATED/LICENSEfac6/ownerpeerspreserved.
+
 # CURRENT approved optional-token actual47163327396 FINAL3FAIL; reviewnext
 
 Exact436a5cdb attempt1/Mac144456523836FAIL/Linux144456527083skip. Evidence

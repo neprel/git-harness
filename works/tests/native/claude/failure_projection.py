@@ -1,7 +1,9 @@
 """Optional failed-case facts only; never Native identity or input authority."""
 
+import math
 import os
 import stat
+import subprocess
 import sys
 from contextlib import suppress
 from pathlib import Path
@@ -15,6 +17,75 @@ def observe(state, **values):
         return
     with suppress(Exception):
         state.setdefault("failure_observation", {}).update(values)
+
+
+def observe_timeout(state, error):
+    """Closed facts from an ALREADY caught timeout; never argv/path/output dumps."""
+    if sys.platform != "darwin" or not isinstance(error, subprocess.TimeoutExpired):
+        return
+    facts = dict.fromkeys(
+        (
+            "timeout_command_kind",
+            "timeout_operation",
+            "timeout_limit_ms",
+            "timeout_caller_file",
+            "timeout_caller_line",
+        )
+    )
+    timeout = error.timeout
+    if type(timeout) in {int, float} and 0 < timeout <= 1000 and math.isfinite(timeout):
+        facts["timeout_limit_ms"] = math.ceil(timeout * 1000)
+    command = error.cmd
+    if (
+        type(command) is list
+        and 1 <= len(command) <= 128
+        and all(type(item) is str for item in command)
+    ):
+        if command[0] == "tmux":
+            index = 2 if len(command) > 1 and command[1] == "-N" else 1
+            if len(command) > index + 2 and command[index] == "-S":
+                facts["timeout_command_kind"] = 1
+                operation = command[index + 2]
+                if type(operation) is str:
+                    facts["timeout_operation"] = {
+                        "display-message": 1,
+                        "capture-pane": 2,
+                        "send-keys": 3,
+                        "load-buffer": 4,
+                        "paste-buffer": 5,
+                        "new-session": 6,
+                        "kill-server": 7,
+                        "list-clients": 8,
+                        "set-option": 9,
+                        "detach-client": 10,
+                        "set-window-option": 11,
+                    }.get(operation)
+        elif len(command) >= 6 and command[:5] == [sys.executable, "-I", "-B", "-m", "git_harness"]:
+            facts["timeout_command_kind"] = 2
+            facts["timeout_operation"] = {
+                "config": 1,
+                "prime": 2,
+                "check": 3,
+                "message": 4,
+                "sync": 5,
+                "stop": 6,
+                "watcher": 7,
+                "timer": 8,
+            }.get(command[5])
+    frame = error.__traceback__
+    for _ in range(64):
+        if frame is None:
+            break
+        kind = {"controller.py": 1, "import_controller.py": 2, "channel_controller.py": 3}.get(
+            Path(frame.tb_frame.f_code.co_filename).name
+        )
+        if kind is not None and 1 <= frame.tb_lineno <= 1_000_000:
+            facts["timeout_caller_file"] = kind
+            facts["timeout_caller_line"] = frame.tb_lineno
+        frame = frame.tb_next
+    if frame is not None:  # A truncated stack cannot identify its nearest caller.
+        facts["timeout_caller_file"] = facts["timeout_caller_line"] = None
+    observe(state, **facts)
 
 
 def frame_facts(text):

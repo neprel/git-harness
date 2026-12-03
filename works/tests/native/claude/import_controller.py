@@ -200,6 +200,8 @@ def main():
             error_line=site.lineno,
         )
         with suppress(Exception):
+            base.observe_timeout(scenario.state, error)
+        with suppress(Exception):
             scenario.project_failed_metadata()
     finally:
         scenario.cleanup()

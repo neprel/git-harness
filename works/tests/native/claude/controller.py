@@ -39,7 +39,12 @@ from git_harness.session import (
 
 # Test support only; product imports above retain their installed origin.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tests.native.claude.failure_projection import frame_facts, metadata_facts, observe  # noqa: E402
+from tests.native.claude.failure_projection import (  # noqa: E402
+    frame_facts,
+    metadata_facts,
+    observe,
+    observe_timeout,
+)
 from tests.support.acceptance import claude_timing  # noqa: E402
 
 TIMING = claude_timing()
@@ -1034,6 +1039,8 @@ def main():
             error_line=traceback.extract_tb(error.__traceback__)[-1].lineno,
             error_file=Path(traceback.extract_tb(error.__traceback__)[-1].filename).name,
         )
+        with suppress(Exception):
+            observe_timeout(scenario.state, error)
         with suppress(Exception):
             scenario.project_failed_metadata()
     finally:

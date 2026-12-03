@@ -4971,3 +4971,13 @@ reuse existing Pi solution ONLY with concrete source/ordinary proof; do not
 assume shared cause. No new Native/input/query/budget/guard relaxation or repeat
 until minimal demonstrated source/capture scope reviewed. Owner-approved token
 limitation remains, task acceptance still pending; TASK028 WORK/TASK016 held.
+
+
+### Next localization: existing private evidence checked first — developer/1
+
+Private471633 rawcontains ZEROTimeoutExpired( /timed-out-after /Command markers andno savedcontrollerJSON/stdout/stderr filenames; soleartifactmacos-claude.json verified. No command/timeout values recoverablethere. Privatechildsourcealreadyretainsrepr(error) inowned-controller.json beforecleanup, butcompletedhostedtemporaryfilesaregone. NarrowTESTONLYexistingTimeoutExpired fields classificationBOTHmains authorised bymanager; no newquery/budget/input/resultchange. Channels staticpinnedNative has process.title='claude' at211574511 conditioneddisable-title, BUT Bunofficialprocessdocs say POSIXsetter no-op; ordinaryactualsafeviewalreadyread HOME viaNativeparent.environ. PiNode/libuvpadding relevance NOTproved/NOparserpatch justified. Tracecapture/optin/handshake catches furtherwithoutguessingcause.
+
+
+### Test-only caught-timeout localization submitted — developer/1
+
+Manager-authorized BOTH-main projection ready for original reviewer/1; [scope, closed enums, checks and limitations](../../../../probes/TASK-028/claude-timeout-projection.md), [whole-source AST/call counts](../../../../probes/TASK-028/claude-timeout-source.json). Existing TimeoutExpired.cmd/timeout/nearest fixed caller only; five nullable bounded scalars, no raw argv/path/output/new query. Both actual main entrypoints retain original error/result/metadata/cleanup even when optional observer fails. Existing stdout schema18numeric/34bool; original3cases/4frames/16KiB retained, futurecollector must match executedsource. 133focusPASS7.86s; 4429fullPASS18NativeDeselected61warnings123.23s/90.70%; Ruff/format/AST PASS. Runtime/workflow/support/otherfixtures unchanged; no new Native, push, dispatch or parser fix. Channels cause remains unproved; no Pi/Bun analogy patch. Prior actual3FAIL/f29c verdict preserved; source approval pending, TASK028WORK/TASK016held/cycle gated. Root LICENSE fac6 unchanged; owner and peer changes preserved.
