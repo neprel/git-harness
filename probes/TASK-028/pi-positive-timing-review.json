@@ -1,0 +1,28 @@
+{
+  "source_revision": "3f9fda28",
+  "base": "c8ef83de",
+  "approved_proposal": "1144cfa0",
+  "proposal_review": "549862d8",
+  "whole_controller_capsule_acceptance_AST_restored": true,
+  "only_selected_five_test_paths_changed": true,
+  "product_runner_workflow_other_fixture_bytes_unchanged": true,
+  "timing": {
+    "default": 15,
+    "command": 20,
+    "controller": 603,
+    "capsule": 628,
+    "runner": 643,
+    "provider_hold": 75
+  },
+  "provider_hold_overlaps_controller": true,
+  "tests": {
+    "passed": 668,
+    "seconds": 10.25
+  },
+  "ruff_files": 5,
+  "format_files": 5,
+  "runner_selector_controls": 80,
+  "selected_expiry_controls": 8,
+  "native_client_invocations": 0,
+  "actual_Pi_status": "unaccepted; previous failures and unknown causes retained"
+}
