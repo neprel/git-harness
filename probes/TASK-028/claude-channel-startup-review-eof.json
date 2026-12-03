@@ -1,0 +1,24 @@
+{
+  "checks": [
+    {
+      "case": "EOF",
+      "exit": 0,
+      "exact_transport_warning": false,
+      "initialize_response": false
+    },
+    {
+      "case": "initialize-then-EOF",
+      "exit": 0,
+      "exact_transport_warning": false,
+      "initialize_response": true
+    },
+    {
+      "case": "partial-frame-EOF",
+      "exit": 1,
+      "exact_transport_warning": true,
+      "initialize_response": false
+    }
+  ],
+  "Native_client_invocations": 0,
+  "scope": "real ordinary Python/stdio/thread shutdown; parent capture and Ingress denied"
+}

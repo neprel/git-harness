@@ -1,0 +1,52 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "SOURCE REVIEW PASS; not Native/task acceptance",
+  "exact_source": "9abd491b423a6b8fa8f5ea85a7e71cb93885861b",
+  "baseline": "821341a5",
+  "snapshot": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-channel-startup-v66pb1_5",
+  "selected_policy": {
+    "readiness_overall_seconds": 30,
+    "publication_seconds": 15,
+    "total_startup_seconds": 45,
+    "ready32_service_refusal_is_documented": true
+  },
+  "full": {
+    "passed": 4448,
+    "Native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.9,
+    "seconds": 126.62
+  },
+  "focused": {
+    "passed": 137,
+    "seconds": 3.21
+  },
+  "Ruff_format_files": 2,
+  "whole_original_server_AST_restored": true,
+  "wire_bytes_unchanged": true,
+  "other_runtime_workflow_fixture_support_unchanged": true,
+  "ordinary_real_Python_stdio_thread_shutdown_cases": 3,
+  "distribution": {
+    "runtime_source_files_byte_exact_wheel_and_sdist": 111,
+    "wheel_sha256": "67427badbc25e2c56625e9bb5be2ed63a087288d7787648d70133daba3d27362",
+    "sdist_sha256": "52754378373496c1b7d8b17b5631768fee59d8141989285e57b2cc0b1d22b156",
+    "isolated_checks": 29
+  },
+  "workflow_lint": "passed",
+  "acceptance_map": "complete",
+  "Native_client_invocations": 0,
+  "private_logs": {
+    "task028-review-channel-startup-full.log": {
+      "bytes": 61038,
+      "sha256": "137364716dbc636c150c94da5d9463539e645e9f719ed9232a3c9bbe0fd3782c"
+    },
+    "task028-review-channel-startup-focus.log": {
+      "bytes": 180,
+      "sha256": "aadfc0ad9f556046ab6b6f5e87e6f334b7483684f5d84f10174d4d3be123093c"
+    },
+    "task028-review-channel-startup-dist.log": {
+      "bytes": 116,
+      "sha256": "26454150b62124d43cd36cbb6e29f9260cce2a1fde42be1f15fb1655478d79ca"
+    }
+  }
+}
