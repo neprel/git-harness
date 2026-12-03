@@ -1,0 +1,80 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "f963294df2c1d3e55876a730c87f1d733b9a5bf0",
+  "works_tree": "5cdc952fbb0aad726350d6b02f0d1a55f0051b1c",
+  "github_tree": "d8131c2fd9a23c7546cd3ae2500067b28403630a",
+  "verdict": "source-only accepted",
+  "full": {
+    "passed": 4210,
+    "native_deselected": 18,
+    "warnings": 61,
+    "branch_coverage_percent": 90.67,
+    "seconds": 127.38
+  },
+  "focused": {
+    "passed": 231,
+    "seconds": 11.43
+  },
+  "ruff_format_files": 8,
+  "workflow_lint": "passed",
+  "requirement_map_complete": true,
+  "source_controls": {
+    "execution_preserved": {
+      "scripts/run_native.py": "whole execution AST identical after removing optional progress operations",
+      "tests/native/codex/controller.py": "whole execution AST identical after removing optional progress operations",
+      "tests/native/codex/capsule.py": "whole execution AST identical after removing optional progress operations"
+    },
+    "runtime_budgets_workflow_oracles_unchanged": true
+  },
+  "before": {
+    "ordinary_root_reaped": true,
+    "existing_file_recoverable_before_outer_cleanup": true,
+    "existing_confinement_stdout_recoverable": true,
+    "existing_file_removed_before_current_outer_error_report": true,
+    "current_report_progress_available": false,
+    "reported_case_counts": "unknown",
+    "ordinary_timeout_seconds": 0.1,
+    "native_client_invocations": 0,
+    "host_or_owner_config_changes": 0,
+    "source_stage_instrumentation_added": false
+  },
+  "after": {
+    "ordinary_root_reaped": true,
+    "existing_file_recoverable_before_outer_cleanup": true,
+    "existing_confinement_stdout_recoverable": true,
+    "existing_file_removed_after_closed_facts_preserved": true,
+    "current_report_progress_available": true,
+    "reported_case_counts": "unknown",
+    "ordinary_timeout_seconds": 0.1,
+    "native_client_invocations": 0,
+    "host_or_owner_config_changes": 0,
+    "source_stage_instrumentation_added": true
+  },
+  "Native_invocations": 0,
+  "case_counts": "unknown on infrastructure failure",
+  "historical_hosted_cause": "not established",
+  "current_Mac_selector": "Claude; no Codex execution authorized by review",
+  "build_repeat": "unnecessary product/resources/packaging unchanged",
+  "evidence": {
+    "codex-progress-review-full.log": {
+      "bytes": 47606,
+      "sha256": "3578c97ec125db2266b183e3dd92377dbd9db05c286d0b7ee9f7f5021d8525e3"
+    },
+    "codex-progress-review-focused.log": {
+      "bytes": 341,
+      "sha256": "a65aa40f1611a490f0e03f6386b1078fab7658048a0a444fa8ee87fb969cf596"
+    },
+    "codex-progress-review-controls.json": {
+      "bytes": 425,
+      "sha256": "fd8da0dfd6e4db9a4d2206ce05e4f4e52f4e3f731f80213ea07a6214954d6dbc"
+    },
+    "codex-progress-review-after.json": {
+      "bytes": 440,
+      "sha256": "fc63bf0789166f2efc4b26525fe0b267c8d3f3523e155882eb4acadebcd5c48b"
+    },
+    "codex-progress-review-before.json": {
+      "bytes": 447,
+      "sha256": "f49a8d7bd2e8a6cf6ee51fe16846483dfaca3adb8388f1609ef1c8f4aaa86a3a"
+    }
+  }
+}

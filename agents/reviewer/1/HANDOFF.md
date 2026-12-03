@@ -5,6 +5,22 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK028 CodexSOURCEONLY ACCEPTf963294d:4210PASS18NativeDeselected90.67%
+127.38s/231focus11.43/Ruffformat8/workflow/map. probes/TASK-028/codex-progress-
+review.md/json/logs/treeIDs. IndependentordinaryBEFORE1d48 existingfile readable
+insideerror/lostcleanup/noprogress; AFTERf963 closedincomplete stage/countsfacts
+preservedBEFOREsamecleanup/childreaped/originaltimeoutcause retained/nocasecounts.
+OnlyDarwinexistingcontroller/report checkpoints; fixed3reader/regularnonblock16KiB/
+root11casebound/closedstage+arrayLENGTHS; bad/missing optionalerrorsunknown. Stage
+islocalcodepoint NOTNativephase/completion/cleanup/PASS/atomicfacts. Whole3module
+executionASTrestoresbaseline1d48; runtime/workflow/provider/isolation/capture/
+exporter/selection/budgets1089-1097-1134/oracles exact. No newartifact/logger/
+process/query/input/raw/budget/framework. RunningClaude47110327772 exact2ee
+EXCLUDESf963/currentworkflowstillClaude. FutureCodexrequirescoherentselector/
+managerONEScope/exactready sourceverdict; no reviewerrunpermission. Taskappend
+UNSTAGED preserve nextpeerownedcommit/allpriorFAILs+otherpartialactuals/028WORK/
+016held/LICENSE/AGENTS preserved.
+
 CURRENT TASK028 ClaudeSOURCE-ONLY ACCEPT1d48a0d1:4177PASS18NativeDeselected90.67%
 128.26s/219focus17.89/Ruffformat6/workflow/map. probes/TASK-028/claude-attach-
 selection-review.md/json/logs/treeIDs. Actualconfinedordinaryoldmissingabsolute
