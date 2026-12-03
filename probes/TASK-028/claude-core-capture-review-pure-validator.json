@@ -1,0 +1,13 @@
+{
+  "exact_revision": "83b5cac5",
+  "pure_constants": 10,
+  "pure_helpers": 3,
+  "emitter_only_compiled": true,
+  "nested_unknown_composer_region_survives_both_boundaries": true,
+  "explicit_later_qualification_preserved": true,
+  "unrelated_private_key_excluded": true,
+  "fixture_product_imports_by_projection": 0,
+  "process_file_clock_queries_by_projection": 0,
+  "Native_invocations": 0,
+  "setup": "Read exact sources via Git and store result outside compiled projection; synthetic counter only."
+}

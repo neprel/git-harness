@@ -1,0 +1,31 @@
+{
+  "observations": [
+    {
+      "tail": [
+        "--help"
+      ],
+      "Core_main_argv0_origin_and_tail_exact": true,
+      "main_namespace_and_spec_exact": true,
+      "isolated_no_bytecode_preserved": true,
+      "cwd_exact": true,
+      "stdout_and_exit_exact": true,
+      "stderr_preserved_private0600": true,
+      "exit": 0
+    },
+    {
+      "tail": [
+        "--unknown-reviewed-counter-argument"
+      ],
+      "Core_main_argv0_origin_and_tail_exact": true,
+      "main_namespace_and_spec_exact": true,
+      "isolated_no_bytecode_preserved": true,
+      "cwd_exact": true,
+      "stdout_and_exit_exact": true,
+      "stderr_preserved_private0600": true,
+      "exit": 2
+    }
+  ],
+  "changed_outer_Core_OS_argv_explicitly_acknowledged": true,
+  "extra_wrapper_processes": 0,
+  "native_invocations": 0
+}
