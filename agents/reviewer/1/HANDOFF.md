@@ -5,6 +5,18 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK028 Claude47110327772 exact2ee/attempt1 ACTUALNOTACCEPTED. Mac
+144267089446 prepPASS/native1/uploadFAIL/Linuxskip144267092718/artifactsAPI0.
+Independentprivate0600raw41434B SHA84bda930...88d6fd9 matchespeerprovenance.
+ALL3existingnodesFAIL231.33s finalreport.result gates18/51/33 NOTouter1375expiry.
+UploaderfoundONEreportfile thenCreateArtifact ENOTFOUND: NOTmissingreportproof/
+NOTNativeDNS-isolationcause. JSONlost/unusableinnerselection-error-request-exit-
+cleanupfacts inraw; remainUNKNOWN/no priorfactsimported/PASS. Reviewprobes/
+TASK-028/claude-attach-actual-review.md/json. Source1d48/2ee retainsqualified
+acceptance; laterCodexf963 EXCLUDED. AllpriorFAILs+otheractualpartialacceptances
+preserved/028WORK/016held. Await managerconcreteevidencedisposition/no retry/new
+Native/budgetguardchange. Own taskappendUNSTAGED preserve nextpeerownedcommit.
+
 CURRENT TASK028 CodexSOURCEONLY ACCEPTf963294d:4210PASS18NativeDeselected90.67%
 127.38s/231focus11.43/Ruffformat8/workflow/map. probes/TASK-028/codex-progress-
 review.md/json/logs/treeIDs. IndependentordinaryBEFORE1d48 existingfile readable

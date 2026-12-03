@@ -1,0 +1,65 @@
+{
+  "reviewer": "reviewer/1",
+  "run": 47110327772,
+  "attempt": 1,
+  "head": "2ee6a7fe5df732f78414fa3f364d6baba0bdd90a",
+  "workflow_id": 438026375,
+  "event": "workflow_dispatch",
+  "Mac_job": 144267089446,
+  "Linux_skipped_job": 144267092718,
+  "API_artifact_count": 0,
+  "artifact_report": "unavailable",
+  "independent_raw": {
+    "bytes": 41434,
+    "sha256": "84bda9301fba6ee4ae027ddd0ad4943c59216a02671558bd44bbf921188d6fd9",
+    "mode": "0600",
+    "frames": [],
+    "error_types": [],
+    "fixed_summary": [
+      "3 failed in 231.33s (0:03:51)",
+      "##[error]Process completed with exit code 1."
+    ],
+    "timeout1375_present": false
+  },
+  "bounded_log": {
+    "bounded_key_values_unassigned_to_case": {
+      "error_type": [],
+      "error_file": [],
+      "error_line": [],
+      "controller_exit": [],
+      "audited_exit": [],
+      "wait_call_line": [],
+      "selection_error_at_call": [],
+      "selection_reject_predicate": [],
+      "selection_error_group": [],
+      "selection_missing_file_cause": [],
+      "selection_observed": []
+    },
+    "fixed_error_lines": [
+      "##[error]Process completed with exit code 1.",
+      "##[error]Failed to CreateArtifact: Unable to make request: ENOTFOUND"
+    ],
+    "failed_nodes": [
+      "FAILED tests/native/test_claude.py::test_owned_core_ordinary - AssertionError...",
+      "FAILED tests/native/test_claude.py::test_channels_existing_tui - AssertionErr...",
+      "FAILED tests/native/test_claude.py::test_imported_core_context - AssertionErr..."
+    ]
+  },
+  "upload": {
+    "upload_matched_one_file": true,
+    "failed_report_assert_lines": [
+      18,
+      33,
+      51
+    ],
+    "peer_provenance_digest_equal": true
+  },
+  "verdict": "actual NOT ACCEPTED",
+  "confirmed_failed_cases": 3,
+  "seconds": 231.33,
+  "native_step_exit": 1,
+  "outer_timeout": "not reported",
+  "inner_selection_error_requests_native_exit_cleanup": "unknown",
+  "prior_source_acceptance": "retained within scope",
+  "Codex_progress_f963": "excluded by exact2ee"
+}
