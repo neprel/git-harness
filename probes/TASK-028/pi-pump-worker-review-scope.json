@@ -1,0 +1,11 @@
+{
+  "result": "passed",
+  "base": "a4e704e6",
+  "whole_controller_execution_AST_restored": true,
+  "only_existing_subprocess_and_probe_slots_delegated_once": true,
+  "existing_View_pump_input_trust_render_logic_unchanged": true,
+  "join_before_return_exception_or_cleanup": true,
+  "closed_owned_descriptor_marker_only_View_change": true,
+  "all_product_other_fixtures_runner_workflow_filter_and_timing_policy_unchanged": true,
+  "native_client_invocations": 0
+}

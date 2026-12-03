@@ -3295,3 +3295,18 @@ multiview/dead+closedskip/worker+mainfailure/startfail/noorphan/deadline/noreset
 no-new-input/DSR/privateTimeouterrorPASS. Preserve4e9fpeerconsultappend; original
 reviewer coherentexactsource beforemanageractual/no Native/run/retry/push/
 dispatch. Policy15/20/603/628/643/75+alloracles unchanged/028WORK/016held/LICENSE.
+
+
+### Pi blocking-call PTY service independent source review — reviewer/1
+
+SOURCE/CONTROLS PASSe21dded6:680PASS8.47s/Ruffcheck+format2/wholecontrollerAST
+reversal/only2testpaths/allproductotherfixturesrunnerworkflowtiming unchanged.
+SAMEcallbackonce/exactargs/results/errors/mainallliveopenPTYpump/joinbefore
+returnerrorcleanup/no falsepumpPASS/deadline/noinput/multiview controlsPASS.
+Actualhelper+View+realextension/Core ordinaryNode26ARM5cases: unpumpedRPC+CLI
+fail/pumpedcurrent/wrongownerunknown/eachonce/workersjoined/5Nodeexit0cleanup/
+extra-input0/descriptorinvalidated. BaselineCLIchildexit5 deliberate, pumped0.
+[Review](../../../../probes/TASK-028/pi-pump-worker-review.md)+JSON/3logs/scope/RPC.
+No hostedcause/SDK/NativePASS/newbudgetclaim. No sourceblocker to managerselected
+existingPi actual; no run/retry/push/dispatch. OldFAILs/Agy902OC11878/028WORK/
+PiCodexClaude+cyclepending/016held/ownerLICENSE andpeerchanges retained.

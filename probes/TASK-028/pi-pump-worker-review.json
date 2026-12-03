@@ -1,0 +1,22 @@
+{
+  "source_revision": "e21dded6",
+  "base": "a4e704e6",
+  "only_works_paths": [
+    "tests/native/pi/controller.py",
+    "tests/unit/test_pi_native_suite.py"
+  ],
+  "whole_controller_execution_AST_restored": true,
+  "product_other_fixture_runner_workflow_filter_timing_bytes_unchanged": true,
+  "tests": {
+    "passed": 680,
+    "seconds": 8.47
+  },
+  "ruff_files": 2,
+  "format_files": 2,
+  "ordinary_actual_helper_cases": 5,
+  "actual_Node_actors_normal_exit_and_owned_cleanup": 5,
+  "CLI_like_baseline_expected_exit": 5,
+  "CLI_like_pumped_exit": 0,
+  "native_client_invocations": 0,
+  "hosted_physical_cause_and_actual_Pi_acceptance": "not established"
+}
