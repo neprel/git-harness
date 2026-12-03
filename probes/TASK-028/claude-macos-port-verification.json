@@ -53,5 +53,12 @@
   },
   "native_client_invocations_by_developer": 0,
   "dispatches_by_developer": 0,
-  "LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+  "LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "Linux_serial_watchdog": {
+    "minutes": 90,
+    "mode": "run_native --inside",
+    "case_capsule_sum_seconds": 4553,
+    "provision_report_margin_seconds": 847,
+    "prior_4450_outer_based_example_not_operative_for_inside_job": true
+  }
 }

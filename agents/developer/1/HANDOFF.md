@@ -13,7 +13,8 @@ ACTUALoldmap2: existingimporttestwasUNMAPPED; managerexplicitlyauthorizedsame
 importtest BOTHOS/FEATURE011R7, now3 selected/otherclients+cycleunchanged, prior
 resultsnotrelabelled.530/548+380/398+294/314=>outer1375/holds63,20,97 overlap;
 negative5/8/clear5/timerdeath.8/producthelpercallbackbounds unchanged. MacClaude
-job30/reusedLinuxONLY20->90watchdog4450+reserve/noCI-release/dispatchschema
+job30/reusedLinuxONLY20->90watchdog4553+847reserve (--inside casecapsules,
+not earlier4450 outerexample)/noCI-release/dispatchschema
 change.4104PASS18NativeDeselected90.67%119.00/327focus16.84/Ruffformat20/lint/
 map/build111exactruntime/29distributionPASS. NoactualClaudeproof. Originalreview
 next, correctionpriority. Codexcaptureb648 sourceaccepted7077; managerONEactual

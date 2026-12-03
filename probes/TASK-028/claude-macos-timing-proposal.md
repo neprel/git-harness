@@ -99,6 +99,9 @@ The existing Linux syscall proof stays unchanged. kqueue exit status cannot
 prove a signal sender or chronological batch order. Manager authorized explicit
 OS-specific functional evidence; unknown sender/order must remain unknown.
 The selected implementation follows this ledger. The reused Linux serial job
-watchdog changes only20 to90 minutes: all selected outer allowances total4450s
-(75 minutes rounded up), leaving950s for provisioning/report work. The direct
+watchdog changes only20 to90 minutes. Follow-up source inventory corrected the
+earlier4450 outer-based example: this Docker job passes --inside, so its actual
+case capsule allowances are1097+1260+400+628+748+420=4553s (76 minutes rounded
+up), leaving847s for provisioning/report work. The chosen90-minute field needs
+no further change. The direct
 Mac job retains30min. These are watchdog maxima, not expected runtimes.

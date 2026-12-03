@@ -87,8 +87,11 @@ support bootstraps after product imports, with real isolated-process checks.
 
 Only the direct candidate Mac job changes Codex to Claude, retaining the free
 Intel runner, current wheel and30-minute bound. The reused Linux serial job's
-sole change is watchdog20 to90: selected five outers plus shared cycle total4450s,
-with950s for provision/report work. These are finite watchdogs, not expected
+sole change is watchdog20 to90. The reused Docker job invokes --inside, so
+its operative capsule allowances are Codex1097 + Claude1260 + OpenCode400 +
+Pi628 + Antigravity748 + shared cycle420 =4553s (76min rounded up), leaving847s
+for provision/report work. The earlier4450 outer-based example did not describe
+this --inside job and is corrected here. These are finite watchdogs, not expected
 runtime or new latency requirements. CI/release/dispatch schemas are unchanged.
 
 ## Verification and reproduction
