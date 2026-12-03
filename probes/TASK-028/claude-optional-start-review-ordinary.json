@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "actual_macos_epoch_ms_generation_and_ns_file_stamps_accept": true,
+    "record_bytes_and_stats_unmodified": true,
+    "full_kernel_birth_preserved": true,
+    "ordinary_system_ps_exact_token": true,
+    "live_import_writer_preserves_full_birth": true,
+    "real_same_PID_old_generation_refuses_with_current_write": true,
+    "present_null_never_falls_back": true,
+    "present_exact_token_does_not_require_generation": true
+  },
+  "Native_client_invocations": 0,
+  "scope": "ordinary local macOS ARM Python process; synthetic Python pin and platform gate only; not Native acceptance"
+}

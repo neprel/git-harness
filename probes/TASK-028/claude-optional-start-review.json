@@ -1,0 +1,51 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "a18ccc248d07b9dea1468d527376cb328d2fc4c8",
+  "baseline": "2915f41a",
+  "approved_requirement": "CHANGE-011 owner-approved optional process-start token amendment, approval8e479277",
+  "snapshot": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-optional-start-mp2k8ewg",
+  "full": {
+    "passed": 4376,
+    "native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.7,
+    "seconds": 135.68
+  },
+  "focused": {
+    "passed": 199,
+    "seconds": 4.59
+  },
+  "ruff_format_files": 6,
+  "source_AST_controls_passed": 9,
+  "workflow_lint": "passed",
+  "acceptance_map": "complete",
+  "ordinary_real_macOS_Python_checks_passed": 8,
+  "distribution_runtime_files_exact": 111,
+  "wheel_sha256": "f11690d194962b6b18cd630c29e863cb94e3acf60ae5903bf800042dd56b7cd8",
+  "sdist_sha256": "87b905782b3f19e565603228932d066b23cdfe59801e8d3782f6d3d1bf587d50",
+  "native_client_invocations": 0,
+  "review_setup_errors_preserved": [
+    "Source probe initially lacked Git history in archive; reran with explicit GIT_DIR/GIT_WORK_TREE against immutable snapshot.",
+    "Initial focus command named nonexistent test_claude_channel_binding.py; zero tests ran, corrected to existing channel/channel_end files."
+  ],
+  "private_logs": {
+    "task028-review-optional-start-full.log": {
+      "bytes": 58427,
+      "sha256": "4916339ba6c93b979a333a8945ed07342b793bc74a6485e2abb1ea1ad7bb5751"
+    },
+    "task028-review-optional-start-focus.log": {
+      "bytes": 102,
+      "sha256": "07fabd612d0ef3b2666b91c5211e6e5a2326e705b0334d23ff9fc2514c50ed9f"
+    },
+    "task028-review-optional-start-focus-corrected.log": {
+      "bytes": 260,
+      "sha256": "ba9ea57b175973ec9e70696418e5be0f412da3087dc74ee1195f302a9d89e5d6"
+    },
+    "task028-review-optional-start-dist.log": {
+      "bytes": 116,
+      "sha256": "26454150b62124d43cd36cbb6e29f9260cce2a1fde42be1f15fb1655478d79ca"
+    }
+  },
+  "verdict": "SOURCE REVIEW PASS under owner-approved limitation; not Native/task acceptance",
+  "isolated_distribution_checks": 29
+}

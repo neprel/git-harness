@@ -1,5 +1,14 @@
 # Current reviewer handoff
 
+CURRENT TASK028 exacta18ccc24 optional-token SOURCE REVIEW PASS under approved
+8e479277 limited guarantee. probes/TASK028 claude-optional-start-review.md/json,
+ordinary/source JSONs+review_optional_start_ordinary.py. Immutable4376PASS135.68/
+90.70%,199focus4.59/Ruffformat6/9AST/map/workflowPASS; realMacordinaryPython8PASS;
+111exactruntime/rebuiltartifacthashessame/29isolateddistributionPASS. NO Native/
+reviewerproductedit. Manager sync limitation currentFEATURE008 + select exact
+ONEhostedClaude3case scope next. PriorClaude3FAIL/fourcomponents accepted/cycle
+gatedClaude/028WORK/016held. TaskappendUNSTAGED preserve nextpeercommit.
+
 ## CURRENT optional-token consultation (supersedes helper recommendation below)
 
 TASK028 timestamp fallback equivalence DISPROVED by pure-data two-history
