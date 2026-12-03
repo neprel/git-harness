@@ -1,4 +1,4 @@
-# CURRENT Mac Core stream capture +late composer source ready original review
+# CURRENT Mac Core capture/late composer source83b5cac5 SUBMITTED review
 
 Managerdirectauthorized afterwarning counter, no proposal gate. See probes/
 TASK-028/claude-core-capture-implementation.md/source.json/entry.json +
@@ -17,8 +17,8 @@ NOTrejection/atomic/authority/chipproof/Enterorretry. FullpinnedIM/EF/mode/
 expansion/main/elsemetadata inspected; actualPN/Kr/branchUNKNOWN/no matcherfix.
 4658PASS121.67s90.95%/123focus1.11/13new/Ruffformat4/mapworkflow5ASTPASS. No
 Native/paid/productchange/rebuild; accepteda7108e0c/698b42e4/111BOTH29dist preserved.
-Taskupdated; commit scopedsource/evidence then native ORIGINALreviewer+manager
-exact. Waitcoherentreview BEFOREremaining2actual; Channelsc849/fourpasses notreplay.
+Exact83b5cac5 deliveredverifiednative ORIGINALreviewer+manager AFTERtaskupdate.
+Waitcoherentreview BEFOREremaining2actual; Channelsc849/fourpasses notreplay.
 AlloldcollectorsFINALIZED/same33numeric34bool8fields10const3helpers/3case4frame
 16KiB. OldFAILs/sourceacceptances/028WORK016held/fullClaudegate/LICENSEfac6/peer intact.
 
