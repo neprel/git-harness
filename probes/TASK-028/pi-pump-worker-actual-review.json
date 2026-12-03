@@ -1,0 +1,39 @@
+{
+  "run": 47060428300,
+  "head": "04322d021d4936421e82032297608353e6f189e5",
+  "attempt": 1,
+  "artifact": 15696548392,
+  "digest": "sha256:b750cf9b4e3bb06b720939bb8b114b8e60eff89c1d0a7144cadf74f12cb0a4da",
+  "raw": {
+    "bytes": 35074,
+    "sha256": "be0f0865f1a1f5088f5805dde310520541f37d2e72cb1e159ab014b2e995b512",
+    "mode": "0600",
+    "independent_download_equal_peer": true
+  },
+  "report_bytes_equal_peer": true,
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 53.27,
+  "platform": "Darwin24.6.0 x86_64",
+  "Pi": {
+    "version": "0.80.6",
+    "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca",
+    "lock_sha256": "abd97ba795f2589962f851fe2ae8071870b264fd51390c98e4f03113162aa0db"
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+    "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+  },
+  "mapped_case": "tests/native/test_pi.py::test_owned_core_composition",
+  "mapped_functional_requirements": 12,
+  "required_scenario_oracles_passed": true,
+  "provider_MAIN": 3,
+  "provider_AUX": 0,
+  "normal_owned_TUI_exits": 2,
+  "historical_physical_cause": "not established",
+  "native_replays": 0,
+  "verdict": "TASK028 macOS Pi component accepted; whole task remains work"
+}
