@@ -1,5 +1,16 @@
 # Current reviewer handoff
 
+CURRENT exact99454a1f fixedloopback/incompletemenu SOURCE REVIEW PASS:
+claude-ingress-menu-review.md/json+source/lookup/paste JSONs. Immutable4622PASS
+125.39/90.95%,266focus11.14/Ruffformat4/map/workflow/6controlsPASS;111exactBOTH/
+hashessame/29distPASS. IndependentrealIngressslow/forbidden oldfail/newpasses
+same15+HTTP200close, NOT hostedDNSproof. ActualRendererpartialforever7frames0
+callbacks vscomplete4frames1afterORIGINALselection; invalidrefuse/input0.
+Bothclasses/callers/deadlines/parser/index2/keys unchanged; MESSAGEmatcher same/
+18existingobservations+pinnedthresholdsource verified NOThostedpostpasteproof.
+Manager exactONEClaude3 next; priorcdfdFAIL/sources/fourcomponents/cycleGATED
+Claude028WORK016held. TaskappendUNSTAGED preservepeercommit; no productedit/Native.
+
 CURRENT actual47206733910 NOTACCEPTED exactb56/attempt1: probes
 claude-message-pump-actual-review.md/json. Mac144612861004FAIL/Linux144612863538
 skip/art15776301339ZIP2031SHA4d4e0079/peerbyteequal/raw0600 46365SHA78649e08/

@@ -1,0 +1,56 @@
+{
+  "observations": [
+    {
+      "resolver": "slow",
+      "fixed_bind": false,
+      "wire_failed": true,
+      "calls": {
+        "lookup": 1,
+        "capture": 0,
+        "publish": 0
+      },
+      "same_publication_budget_seconds": 15,
+      "same_ready_and_total_caps": true
+    },
+    {
+      "resolver": "slow",
+      "fixed_bind": true,
+      "wire_failed": false,
+      "calls": {
+        "lookup": 0,
+        "capture": 1,
+        "publish": 1
+      },
+      "same_publication_budget_seconds": 15,
+      "same_ready_and_total_caps": true
+    },
+    {
+      "resolver": "forbidden",
+      "fixed_bind": false,
+      "wire_failed": true,
+      "calls": {
+        "lookup": 1,
+        "capture": 0,
+        "publish": 0
+      },
+      "same_publication_budget_seconds": 15,
+      "same_ready_and_total_caps": true
+    },
+    {
+      "resolver": "forbidden",
+      "fixed_bind": true,
+      "wire_failed": false,
+      "calls": {
+        "lookup": 0,
+        "capture": 1,
+        "publish": 1
+      },
+      "same_publication_budget_seconds": 15,
+      "same_ready_and_total_caps": true
+    }
+  ],
+  "actual_Handler_HTTP_200_unavailable": true,
+  "loopback_port_path_binding_and_normal_close_preserved": true,
+  "native_invocations": 0,
+  "qualification": "ordinary actual Ingress/HTTP counter with controlled resolver; not hosted DNS timing proof"
+}

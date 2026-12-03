@@ -1,0 +1,54 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "SOURCE REVIEW PASS; not Native/task acceptance",
+  "exact_source": "99454a1f5e645dbdbabebe1b8fe430bb8a3e2f7c",
+  "baseline": "b56c1dd7",
+  "snapshot": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-ingress-menu-tej2keqb",
+  "full": {
+    "passed": 4622,
+    "Native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.95,
+    "seconds": 125.39
+  },
+  "focused": {
+    "passed": 266,
+    "seconds": 11.14
+  },
+  "Ruff_format_files": 4,
+  "source_controls_passed": 6,
+  "ordinary_real_Ingress_slow_and_forbidden_lookup_controls": 4,
+  "actual_HTTP_200_unavailable_connection_close_and_socket_close": true,
+  "real_Renderer_partial_forever_frames": 7,
+  "partial_forever_synthetic_Enter_callbacks": 0,
+  "real_Renderer_partial_to_complete_frames": 4,
+  "complete_synthetic_Enter_callbacks": 1,
+  "real_Renderer_foreign_duplicate_malformed_refusals": 3,
+  "actual_Renderer_terminal_input_calls": 0,
+  "existing_composer_observations_rechecked": 18,
+  "MESSAGE_matcher_unchanged": true,
+  "startup_deadlines_and_complete_selection_predicates_unchanged": true,
+  "distribution": {
+    "runtime_files_exact_BOTH_wheel_sdist": 111,
+    "wheel_sha256": "a7108e0c0457438b7ed113d3c809ee8d54cdf5c4da6abe7758bdd579ee196bd0",
+    "sdist_sha256": "698b42e4d0e3dc2ebf7c236585dbc57f0992ee657a512291a14845afa7e21001",
+    "isolated_checks": 29
+  },
+  "workflow_lint": "passed",
+  "acceptance_map": "complete",
+  "Native_client_invocations": 0,
+  "private_logs": {
+    "task028-review-ingress-menu-full.log": {
+      "bytes": 55825,
+      "sha256": "004a8c3cef7b6c153b5df3ebd053c4b2fc0642d864228edead97dfa59bc70692"
+    },
+    "task028-review-ingress-menu-focus.log": {
+      "bytes": 341,
+      "sha256": "0f6320574e2ee50ec77bd17a9efd8e3e05da51d82ef061ab46f08016bcf9d9ce"
+    },
+    "task028-review-ingress-menu-dist.log": {
+      "bytes": 116,
+      "sha256": "26454150b62124d43cd36cbb6e29f9260cce2a1fde42be1f15fb1655478d79ca"
+    }
+  }
+}
