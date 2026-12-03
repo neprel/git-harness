@@ -3038,3 +3038,18 @@ preservesexception. Privacy/bounds/unknown/reset/precleanup controlsPASS; newpub
 sample350B underunchanged16KiB. ALLproduct/otherfixture/runner/workflow unchanged.
 Originalreviewer coherent exactsource beforemanageractual; no Native/run/retry/
 push/dispatch/causeguess/fixPASS. TASK028WORK/016held/oldproofs/LICENSE retained.
+
+
+### Pi existing probe observation independent source review — reviewer/1
+
+SOURCE/CONTROLS PASS430ad59d:658PythonPASS8.20s/Ruffcheck+format3PASS/entire
+controllerASTreversal/allproductotherfixturesrunnerworkflowfilterbudgets unchanged.
+RealManagedAdapterprobe baselinevsobserved exactresults/callorder4paths; callback
+once/exactargs/return/SAMEexception/firstretention/metadatafail/privacy/bounds/
+unknown/reset/precleanup controlsPASS. Publicsample350B<16KiB False/Nonepreserved.
+[Review](../../../../probes/TASK-028/pi-probe-observation-review.md)+JSON/3logs.
+FIRSTcaughtamong3wrappedcallbacks since laststate reset, notglobalfirstexception;
+globalbindings canobserveexistingcalls outsidestate too. LASTKNOWNframes, not
+absoluteinnermost. No productfix/cause/newquery/run/retry/NativePASSclaim.
+No sourceblocker to managerselectedexistingPi actual; no dispatchauthorization.
+OldFAILs/Agy902OC11878/028WORK/PiCodexClaude+cyclepending/016held/LICENSE retained.

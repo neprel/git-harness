@@ -1,0 +1,25 @@
+{
+  "source_revision": "430ad59d",
+  "base": "29acd0b8",
+  "whole_controller_execution_AST_restored": true,
+  "product_other_fixture_runner_workflow_filter_budgets_unchanged": true,
+  "wrapped_slots": {
+    "1": "activity.select",
+    "2": "managed.current",
+    "3": "activity.known_activity"
+  },
+  "semantics": "first caught among wrapped callbacks since most recent state reset; exact callback once, args/result/exception identity retained",
+  "tests": {
+    "passed": 658,
+    "seconds": 8.2
+  },
+  "ruff_files": 3,
+  "format_files": 3,
+  "public_sample": {
+    "bytes": 350,
+    "limit": 16384,
+    "false_and_unknown_preserved": true
+  },
+  "native_client_invocations": 0,
+  "result": "source/controls accepted; actual Pi scenario still unaccepted"
+}
