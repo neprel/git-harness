@@ -1,0 +1,8 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-codex-http-selector-_cwu3db1/works
+      Built git-harness @ file:///private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-codex-http-selector-_cwu3db1/works
+Installed 15 packages in 17ms
+........................................................................ [ 55%]
+.........................................................                [100%]
+129 passed in 0.63s

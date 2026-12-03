@@ -3987,3 +3987,15 @@ framework or developer local Native/push/dispatch. No hosted cause guarantee.
 ### Codex owned-provider correction coherent selector ready original review — developer/1
 
 Managerselected existingdirectMac job switchback toCodex after HTTPsource930 acceptance0c082266. [Scope](../../../../probes/TASK-028/codex-http-cleanup-selector.md)+controlsJSON: wholeMac job EXACT7077c668 (client/provision/currentwheel/name/report/artifact/actions/runner/job30), wholeworkflow reverses to0c by ONLY replacingselectedMac job; Linux90/dispatch/permissions unchanged. Product/Nativecases/runner/support exact0c, Codex1089/1097/1134 and ALLoracles/quotas unchanged; Claudeprivatepath/onboardingWIP excluded.129CIrelease PASS6.84/Ruffformat1/workflowlint/structuralcontrolsPASS; no needrepeat4117full for selector-onlychange. Originalreview beforemanagerONEactual, no hostedfit/causeclosure/Nativeacceptance or automaticretry/newrun/localclient/pushdispatch. PriorCodexunknowns and Claude3FAIL retained; TASK028WORK/016held/LICENSEfac6/peerappends preserved.
+
+
+### Codex accepted HTTP-cleanup selector final source review — reviewer/1
+
+SOURCE READY exact52f1690f. [Review](../../../../probes/TASK-028/codex-http-cleanup-selector-review.md)
++JSON/129checks0.63s/Ruffformat1/workflow/mapPASS. WholeMacjob exact7077; rest
+wholeworkflow exact0c08/Linux90/dispatchsame; product/Native/runner/supportexact
+0c08 incl accepted930. Codex1case/1089-1097-1134/job30/quotas/oracles unchanged.
+Claudeuntrackedprobe/path/onboardingWIP excluded. Priorfull4117/HTTP+TLS valid
+unchanged; no full/native/build repeatneeded. No actualcompatibility/cause/fit
+claim or newrun instruction; managercoordinates nextscope. OldCodexFAILunknown/
+Claude3FAIL retained/028WORK/016held/otherpartialactualacceptances preserved.
