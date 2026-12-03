@@ -1,0 +1,171 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "bb91e183",
+  "editorial_followup": "e2e7decc",
+  "source_trees_equal": true,
+  "baseline": "7077c668",
+  "verdict": "source-only accepted; actual Claude pending",
+  "full": {
+    "passed": 4104,
+    "native_deselected": 18,
+    "warnings": 61,
+    "seconds": 123.42,
+    "branch_coverage_percent": 90.67
+  },
+  "focused": {
+    "passed": 327,
+    "seconds": 18.64
+  },
+  "ruff": "passed",
+  "format_files": 18,
+  "workflow_lint": "passed",
+  "requirement_map": {
+    "complete": true,
+    "requirements": []
+  },
+  "fresh_build": "1.0.0 wheel/sdist",
+  "packaged_source_files_exact": 111,
+  "distribution_checks": 29,
+  "selected_nodes": 3,
+  "old_nodes": 2,
+  "controller_seconds": [
+    530,
+    380,
+    294
+  ],
+  "capsule_seconds": [
+    548,
+    398,
+    314
+  ],
+  "outer_seconds": 1375,
+  "provider_holds_overlap_seconds": [
+    63,
+    20,
+    97
+  ],
+  "Linux_inside_capsules_sum": 4553,
+  "Linux_watchdog_seconds": 5400,
+  "native_client_invocations": 0,
+  "actual_native_compatibility": "not established",
+  "Linux_syscall_proof": "byte-identical / extracted body AST-identical",
+  "source_controls": {
+    "accepted_product_runtime_unchanged": true,
+    "Linux_syscall_sender_order_proof_byte_identical": true,
+    "Linux_lifecycle_and_failure_observation_extraction_AST_identical": true,
+    "Channels_input_owner_history_refusal_CLI_and_hook_observation_AST_unchanged": [
+      "selected",
+      "action",
+      "select_this_mcp",
+      "onboard",
+      "transcript",
+      "canonical",
+      "core",
+      "sample_hooks",
+      "history",
+      "wait",
+      "reply_rendered",
+      "validate_automatic"
+    ],
+    "ordinary_original_receipt_timer_negative_cleanup_AST_unchanged": [
+      "track",
+      "capture_metadata",
+      "startup_pending",
+      "native_command",
+      "start_timer",
+      "verify_timer_stopped",
+      "cleanup",
+      "release_client",
+      "close_attached_client"
+    ],
+    "other_timing_helpers_and_selection_algorithm_AST_unchanged": true,
+    "whole_runner_reverses_by_removing_ONLY_Claude_budget_alias": true,
+    "reused_Linux_job_ONLY_watchdog20_to90_dispatch_schema_unchanged": true,
+    "selection_map_ONLY_authorized_preexisting_Claude_import_case": true
+  },
+  "TLS": {
+    "bind_controls": [
+      {
+        "address": "127.0.0.1",
+        "confined": false,
+        "denied": true
+      },
+      {
+        "address": "127.0.0.1",
+        "confined": true,
+        "denied": true
+      },
+      {
+        "address": "0.0.0.0",
+        "confined": false,
+        "bound_without_listen": true
+      },
+      {
+        "address": "0.0.0.0",
+        "confined": true,
+        "bound_without_listen": true
+      }
+    ],
+    "confined_TLS": {
+      "unprivileged": true,
+      "child_external_denials": {
+        "ipv4": 1,
+        "ipv6": 1,
+        "dns": 1
+      },
+      "loopback": "connected",
+      "canonical_TLS": {
+        "child_tls": "verified",
+        "hostnames": [
+          "api.anthropic.com",
+          "platform.claude.com"
+        ],
+        "http_requests": 0
+      },
+      "wrong_name_refused": true,
+      "provider_http_requests": 0,
+      "fixture_joined": true
+    },
+    "native_client_invocations": 0,
+    "host_or_OS_mutations": 0
+  },
+  "grandchild_exit": {
+    "controls": [
+      {
+        "ordinary_grandchild_exit": 0,
+        "observer_is_parent": false,
+        "result": "zero positively observed",
+        "launcher_reaped": true
+      },
+      {
+        "ordinary_grandchild_exit": 7,
+        "observer_is_parent": false,
+        "result": "nonzero refused",
+        "launcher_reaped": true
+      }
+    ],
+    "native_client_invocations": 0
+  },
+  "retained_evidence": {
+    "claude-macos-port-review-full.log": {
+      "bytes": 47485,
+      "sha256": "887dacabd7b33266e56e6564bb825b52e7e70a76e2b42f304a46575a9e0c20dd"
+    },
+    "claude-macos-port-review-tls.json": {
+      "bytes": 904,
+      "sha256": "802e58efdde5b3ba831fe424565e93ff0285e054567c7ffb2a4e6c9aa8d45e79"
+    },
+    "claude-macos-port-review-nonchild.json": {
+      "bytes": 366,
+      "sha256": "c94e8084a25878e45e1887231332ede74a879db290a9619916c0885b1ba6c9c2"
+    },
+    "claude-macos-port-review-controls.json": {
+      "bytes": 1037,
+      "sha256": "57a9ff8c4ca2626e3c3327e30af385ac34f1dc0ef0bc5a5ab97065742ed4aef0"
+    },
+    "review_claude_nonchild_exit.py": {
+      "bytes": 2390,
+      "sha256": "9c3d5cdffefb4c40528bdd49e909c12ca17ca23f7c1e202ca60775e2ddfa1d7f"
+    }
+  }
+}

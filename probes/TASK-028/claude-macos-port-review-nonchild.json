@@ -1,0 +1,17 @@
+{
+  "controls": [
+    {
+      "ordinary_grandchild_exit": 0,
+      "observer_is_parent": false,
+      "result": "zero positively observed",
+      "launcher_reaped": true
+    },
+    {
+      "ordinary_grandchild_exit": 7,
+      "observer_is_parent": false,
+      "result": "nonzero refused",
+      "launcher_reaped": true
+    }
+  ],
+  "native_client_invocations": 0
+}

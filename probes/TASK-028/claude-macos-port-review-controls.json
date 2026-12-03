@@ -1,0 +1,34 @@
+{
+  "accepted_product_runtime_unchanged": true,
+  "Linux_syscall_sender_order_proof_byte_identical": true,
+  "Linux_lifecycle_and_failure_observation_extraction_AST_identical": true,
+  "Channels_input_owner_history_refusal_CLI_and_hook_observation_AST_unchanged": [
+    "selected",
+    "action",
+    "select_this_mcp",
+    "onboard",
+    "transcript",
+    "canonical",
+    "core",
+    "sample_hooks",
+    "history",
+    "wait",
+    "reply_rendered",
+    "validate_automatic"
+  ],
+  "ordinary_original_receipt_timer_negative_cleanup_AST_unchanged": [
+    "track",
+    "capture_metadata",
+    "startup_pending",
+    "native_command",
+    "start_timer",
+    "verify_timer_stopped",
+    "cleanup",
+    "release_client",
+    "close_attached_client"
+  ],
+  "other_timing_helpers_and_selection_algorithm_AST_unchanged": true,
+  "whole_runner_reverses_by_removing_ONLY_Claude_budget_alias": true,
+  "reused_Linux_job_ONLY_watchdog20_to90_dispatch_schema_unchanged": true,
+  "selection_map_ONLY_authorized_preexisting_Claude_import_case": true
+}
