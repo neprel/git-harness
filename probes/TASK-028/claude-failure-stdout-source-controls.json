@@ -1,0 +1,26 @@
+{
+  "base": "b6cdf24e",
+  "whole_runner_AST_reversal": true,
+  "optional_helper_calls": [
+    "('\\n' + json.dumps({'native_failure_facts': list(selected.values())}, separators=(',', ':')) + '\\n').encode",
+    "OSError",
+    "fact.get",
+    "frame.get",
+    "json.dumps",
+    "len",
+    "list",
+    "observation.get",
+    "os.write",
+    "selected.values",
+    "suppress",
+    "sys.stdout.fileno",
+    "type"
+  ],
+  "only_IO_call": "one os.write to existing stdout descriptor",
+  "no_new_Native_query_read_process_clock_budget_or_artifact": true,
+  "whole_Mac_Claude_job_exact": "e1d8e444003dad9e889afee82cdf2c03d17b196e",
+  "rest_entire_workflow_exact_base": true,
+  "Linux110_schema_actions_oracles_unchanged": true,
+  "CI_only_candidate_function_replaced": true,
+  "runtime_native_cases_support_provisioning_unchanged": true
+}

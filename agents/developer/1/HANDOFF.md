@@ -1,3 +1,26 @@
+# CURRENT Claude closed stdout+wholejob coherent READY original review
+
+New coherent source:ONLYDarwinClaude failedadapter/acceptance existingreport
+AFTERsaveBEFOREcleanup ONEoptionalJSONline fromALREADYparsedfacts, fixed3IDs/
+sourcekind-fixturebasename-line/exits/max4frames/5closedselectionkeys+waitline;
+11case/whole16KiB limit/no rawPIDpath/private/arbitrarymembers/Nativequery/read/
+process/clock/budget/artifactfamily. DirectstdoutFDwrite avoidsnewPythonbuffer,
+optionalencoding/FD/write/shortwritefailures preserveoriginalexit/report/cleanup.
+4262fullPASS125.79/161focus0.79/90.67/Ruffformat5/workflowlint/map/wholeASTPASS.
+Ordinaryactualinsidefakepytest oldloss/newclosedstdout/reportbytesidentical,
+transportloss/privatevaluefiltering/repeatPASS; realordinarybrokenpipeexit1,
+originalpytestRuntimeErroridentity/cause preserved. No Nativeclientstarted.
+WHOLEMacClaudejob EXACTe1d8/3nodes/1375/job30/hostTLS/actions; RESTworkflowb6
+exact/Linux110/schema; runtime/cases/support/budgets/pins unchanged.
+probes/TASK-028/claude-failure-stdout-implementation.md +controls/verification.
+Needcoherentexactcommit->ORIGINALreview/finalready->managerONEactualClaude,
+NOdeveloperpushdispatch/localNative/retry. Codexc085+Agy902OC11878Pi2567 accepted
+NOreplay; currentcycleea273 sourceACCEPTb6, NOcycleactualuntilClaudeaccepted.
+PriorClaude2ee3FAIL/uploadfoundONEthenENOTFOUND/API0/innerunknown kept5cb/0b90/bb7.
+OldCodex3physicaltimeoutcausesunknown/acceptednew3ff actualc085 retained.
+Taskpeerappends preserved/rootLICENSEfac6/ownerAGENTS+managerHANDOFF excluded;
+TASK028WORK/016held. No collector pending; DO NOTrerun O_EXCL actualcollectors.
+
 # CURRENT Cycle source READY original review; Claude stdout correction approved NEXT
 
 Cyclemanager4e3policy implementedONLYOS/timing:1362/1427/1542/BOTHOS/P15CLI20,

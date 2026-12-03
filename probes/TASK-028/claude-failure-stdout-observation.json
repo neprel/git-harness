@@ -1,0 +1,14 @@
+{
+  "ordinary_fake_pytest_cases": 3,
+  "original_failure_exit": 1,
+  "before_stdout_closed_facts_available": false,
+  "after_stdout_closed_facts_available": true,
+  "already_written_report_bytes_identical": true,
+  "existing_case_directories_cleaned": true,
+  "report_transport_unavailable_after_control": true,
+  "one_closed_JSON_record": true,
+  "private_paths_PID_arbitrary_keys_absent": true,
+  "fake_pytest_started_no_Native_or_child_process": true,
+  "host_or_owner_configuration_changes": 0,
+  "Native_cause_or_compatibility_proof": false
+}

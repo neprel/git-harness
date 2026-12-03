@@ -8,6 +8,7 @@ Unavailable confinement means failure before any client starts.
 
 import argparse
 import json
+import os
 import platform
 import shutil
 import subprocess
@@ -27,6 +28,104 @@ from tests.support.native_isolation import (  # noqa: E402
     verify_isolation,
 )
 from tests.support.workspace import Processes, Workspace  # noqa: E402
+
+
+def emit_claude_failure_facts(facts):
+    """Optional duplicate of closed existing facts, never a private report dump."""
+    with suppress(Exception):
+        if type(facts) is not list or len(facts) > 11:
+            return
+        cases = {"claude-ordinary", "claude-imported", "claude-channels"}
+        kinds = {
+            "AssertionError",
+            "RuntimeError",
+            "TimeoutError",
+            "TimeoutExpired",
+            "OSError",
+            "ValueError",
+            "KeyError",
+            "TypeError",
+            "FileNotFoundError",
+            "PermissionError",
+            "ConnectionError",
+            "GitHarnessError",
+            "OwnedUnknown",
+            "MetadataUnknown",
+            "NoSuchProcess",
+            "AccessDenied",
+            "unknown",
+        }
+        files = {
+            "controller.py",
+            "channel_controller.py",
+            "capsule.py",
+            "channel_capsule.py",
+            "import_capsule.py",
+            "test_claude.py",
+            "native_isolation.py",
+            "run_native.py",
+        }
+        selected = {}
+        for fact in facts:
+            if type(fact) is not dict or fact.get("case") not in cases:
+                continue
+            value = {"case": fact["case"]}
+            value["error_type"] = (
+                fact.get("error_type") if fact.get("error_type") in kinds else "unknown"
+            )
+            if fact.get("error_file") in files:
+                value["error_file"] = fact["error_file"]
+            for key in ("error_line", "controller_exit", "audited_exit"):
+                number = fact.get(key)
+                low, high = (1, 1_000_000) if key == "error_line" else (-255, 255)
+                if number is None or type(number) is int and low <= number <= high:
+                    value[key] = number
+            frames = fact.get("frames")
+            if type(frames) is list and len(frames) <= 4:
+                value["frames"] = [
+                    {"file": frame["file"], "line": frame["line"]}
+                    for frame in frames
+                    if type(frame) is dict
+                    and frame.get("file") in files
+                    and type(frame.get("line")) is int
+                    and 1 <= frame["line"] <= 1_000_000
+                ]
+            observation = fact.get("observation")
+            if type(observation) is dict:
+                closed = {}
+                for key, maximum in (
+                    ("selection_error_at_call", 4),
+                    ("selection_reject_predicate", 7),
+                    ("selection_error_group", 4),
+                    ("wait_call_line", 1_000_000),
+                ):
+                    number = observation.get(key)
+                    if key in observation and (
+                        number is None or type(number) is int and 1 <= number <= maximum
+                    ):
+                        closed[key] = number
+                for key in ("selection_missing_file_cause", "selection_observed"):
+                    flag = observation.get(key)
+                    if key in observation and (flag is None or type(flag) is bool):
+                        closed[key] = flag
+                value["observation"] = closed
+            name = value["case"]
+            if name in selected and selected[name] != value:
+                return  # Conflicting duplicates are unavailable, not a chosen case.
+            selected[name] = value
+        if not selected:
+            return
+        line = (
+            "\n"
+            + json.dumps({"native_failure_facts": list(selected.values())}, separators=(",", ":"))
+            + "\n"
+        ).encode()
+        if len(line) > FAILURE_REPORT_LIMIT:
+            return
+        # Direct descriptor output adds no Python buffer that a later
+        # interpreter flush could turn into a different failure exit.
+        if os.write(sys.stdout.fileno(), line) != len(line):
+            raise OSError("optional failure-fact output was incomplete")
 
 
 def main(argv=None):
@@ -157,6 +256,13 @@ def main(argv=None):
                     }
                     args.report.parent.mkdir(parents=True, exist_ok=True)
                     args.report.write_text(json.dumps(report, indent=2) + "\n")
+                    if (
+                        sys.platform == "darwin"
+                        and args.client == "claude"
+                        and args.suite in {"acceptance", "adapter"}
+                        and result != 0
+                    ):
+                        emit_claude_failure_facts(report["failure_facts"])
                 return result
         tools = {
             name: path

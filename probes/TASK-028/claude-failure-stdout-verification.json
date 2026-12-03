@@ -1,0 +1,62 @@
+{
+  "accepted_base": "b6cdf24e",
+  "approved_plan": "daf634fc",
+  "scope": "ONLY existing Darwin Claude failed adapter-acceptance report branch optional closed-fact stdout plus coherent accepted Claude job",
+  "full": {
+    "passed": 4262,
+    "native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.67,
+    "branch_measurement": true,
+    "seconds": 125.79
+  },
+  "focused": {
+    "passed": 161,
+    "seconds": 0.79
+  },
+  "initial_focus": {
+    "passed": 159,
+    "failed": 1,
+    "seconds": 7.07,
+    "cause": "ordinary cycle fake manifest missing sha256; fixture metadata fixed"
+  },
+  "ordinary_report_bytes_identical_before_after": true,
+  "ordinary_after_observations_repeated_identical": true,
+  "ordinary_real_broken_pipe_original_exit": 1,
+  "ordinary_original_exception_identity_cause": "preserved",
+  "only_IO": "one existing stdout descriptor write",
+  "case_bound": 11,
+  "selected_cases_max": 3,
+  "whole_line_UTF8_bound": 16384,
+  "ruff_format_files": 5,
+  "workflow_lint": "passed",
+  "native_requirement_map": "complete",
+  "whole_runner_AST_reversal": "passed",
+  "whole_Mac_job_exact": "e1d8e444003dad9e889afee82cdf2c03d17b196e",
+  "remaining_entire_workflow_exact": "b6cdf24e",
+  "Linux_job_minutes": 110,
+  "Claude_runner_seconds": 1375,
+  "Native_cases_support_runtime_budgets_pins": "unchanged",
+  "native_client_invocations": 0,
+  "owner_host_or_config_changes": 0,
+  "old_Claude_actual_inner_cause": "unknown",
+  "new_Native_validation": "requires coherent original review then manager concrete ONE scope",
+  "private_logs": {
+    "task028-claude-stdout-focus.log": {
+      "bytes": 8290,
+      "sha256": "4b923e2c7c7681813dff162d76409b022e8b1d656c43c5353c54f75a6556f309"
+    },
+    "task028-claude-stdout-focus-final.log": {
+      "bytes": 260,
+      "sha256": "e6d23c9f6edc90dfcfcd7c400ec872842d9031913678fe45fdac985ee98a32da"
+    },
+    "task028-claude-stdout-selector-focus.log": {
+      "bytes": 260,
+      "sha256": "8cf7567d7624de42c528ee99e19c53b52936df2025feda8face2536f109336ac"
+    },
+    "task028-claude-stdout-selector-full.log": {
+      "bytes": 56298,
+      "sha256": "986043e56483b0c39538889411cf262fb06310d3494d0a8df22e6b74964fc4f3"
+    }
+  }
+}
