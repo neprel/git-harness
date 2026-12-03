@@ -1,0 +1,18 @@
+{
+  "base": "e4e1a673f231d657b592ca58fd3a1724266f727d",
+  "execution_preserved": {
+    "tests/native/claude/controller.py": "whole execution AST equals baseline after optional projection reversal",
+    "tests/native/claude/import_controller.py": "whole execution AST equals baseline after optional projection reversal",
+    "tests/native/claude/channel_controller.py": "whole execution AST equals baseline after optional projection reversal",
+    "scripts/run_native.py": "whole runner AST equals baseline after closed allowlist extension reversal"
+  },
+  "Channels_projection_after_existing_frame_before_existing_cleanup": true,
+  "known_file_helper_IO_counts": {
+    "os.open": 1,
+    "os.fstat": 1,
+    "os.read": 1,
+    "os.close": 1
+  },
+  "new_Native_process_query_scan_hash_clock_calls": 0,
+  "runtime_workflow_capsule_budgets_oracles_support_unchanged": true
+}

@@ -1,0 +1,101 @@
+{
+  "reviewer": "reviewer/1",
+  "ready": "411b7a7c8c55781ca4429812ce4002da039c25fe",
+  "works_tree": "4a1334f922c10271d7437881659be3364e5445cf",
+  "github_tree": "2d5ddf312cfed9d72c2e2fde7cdb0519c62a9f1c",
+  "verdict": "source-only accepted; R1 closed; coherent Claude validation ready",
+  "prior_return": "072631ae/b5ae2dac preserved",
+  "full": {
+    "passed": 4310,
+    "native_deselected": 18,
+    "warnings": 61,
+    "branch_coverage_percent": 90.67,
+    "seconds": 140.66
+  },
+  "focused": {
+    "passed": 277,
+    "seconds": 4.62
+  },
+  "ruff_format_files": 9,
+  "workflow_lint": "passed",
+  "requirement_map_complete": true,
+  "source_controls": {
+    "base": "e4e1a673f231d657b592ca58fd3a1724266f727d",
+    "execution_preserved": {
+      "tests/native/claude/controller.py": "whole execution AST equals baseline after optional projection reversal",
+      "tests/native/claude/import_controller.py": "whole execution AST equals baseline after optional projection reversal",
+      "tests/native/claude/channel_controller.py": "whole execution AST equals baseline after optional projection reversal",
+      "scripts/run_native.py": "whole runner AST equals baseline after closed allowlist extension reversal"
+    },
+    "Channels_projection_after_existing_frame_before_existing_cleanup": true,
+    "known_file_helper_IO_counts": {
+      "os.open": 1,
+      "os.fstat": 1,
+      "os.read": 1,
+      "os.close": 1
+    },
+    "new_Native_process_query_scan_hash_clock_calls": 0,
+    "runtime_workflow_capsule_budgets_oracles_support_unchanged": true
+  },
+  "import_after": {
+    "actual_import_main_exit": 1,
+    "actual_call_order": [
+      "run",
+      "project",
+      "cleanup"
+    ],
+    "required_failure_projector_called": true,
+    "actual_failure_projection_present": true,
+    "actual_projector_exported_zero_reads": true,
+    "actual_projector_preserved_cached_frame": true,
+    "Native_invocations": 0
+  },
+  "ordinary": {
+    "ordinary_control_only": true,
+    "before_after_existing_call_sequence_identical": true,
+    "pending_and_helper_validation_result_preserved": true,
+    "before_new_closed_facts_retained": false,
+    "after_new_closed_facts_retained": true,
+    "owned_prepublication_metadata_file_reads": 0,
+    "unknown_metadata_present_remains_null": true,
+    "private_values_absent": true,
+    "Native_client_invocations": 0,
+    "terminal_inputs": 0,
+    "host_configuration_changes": 0,
+    "actual_hosted_cause_proven": false
+  },
+  "owned_prepublication_metadata_reads": 0,
+  "known_metadata_open_fstat_read_close_max_each": 1,
+  "metadata_read_limit_bytes": 65537,
+  "metadata_regular_size_limit_bytes": 65536,
+  "Native_process_query_scan_hash_clock_calls_added": 0,
+  "Native_invocations": 0,
+  "actual_compatibility_cause": "not established",
+  "Mac_job": "Claude3/1375/job30 exactlye4",
+  "Linux_watchdog_minutes": 110,
+  "cycle_actual_gate": "Claude actual acceptance; sourceb6 retained",
+  "Codex_actual": "qualifiedc085 retained",
+  "build_repeat": "unnecessary product/resources/packaging unchanged",
+  "evidence": {
+    "claude-targeted-r1-review-full.log": {
+      "bytes": 46395,
+      "sha256": "6715fcddbe9d352bd99d6ef02dcee0ac861a4e4d1cb52bea161dd8c7796b1b66"
+    },
+    "claude-targeted-r1-review-focused.log": {
+      "bytes": 708,
+      "sha256": "cb0e1f31bdf1974e8ca630cd47241c8242709fbd20a11f34ae286db6a567dd84"
+    },
+    "claude-targeted-r1-review-controls.json": {
+      "bytes": 869,
+      "sha256": "9ad9f83ea8f15dcbf368109222ddbc912a380f51243a80086e00e61782741e41"
+    },
+    "claude-targeted-r1-review-ordinary.json": {
+      "bytes": 502,
+      "sha256": "88d9e642a2c932930bd90617bb41c51189d618f3a6f8c7d33577179577195135"
+    },
+    "claude-targeted-r1-review-import-after.json": {
+      "bytes": 321,
+      "sha256": "4543acbb94775546bb4b4b493be7ebeaaa9e55a06037ea8c9c4d0bb8dea94442"
+    }
+  }
+}

@@ -5,6 +5,22 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK028 targetedClaude SOURCEONLYACCEPT/READY411b7a7c R1CLOSED(072631/b5
+findingpreserved). Independent4310PASS18NativeDeselected90.67%140.66/277focus4.62/
+Ruffformat9/workflow/map/4wholeAST PASS. Reviewprobes/TASK-028/claude-targeted-r1-
+review.md/json/logs/treeIDs. Actualimportmain run→project→cleanup/zero-read/cache/
+unknownflags; successskip/observererror originalidentity-cause-report retained.
+Approved1fa18 ZEROowned-prepubreads/unavailableNativePID; samephasecache only
+AFTERpositivepublicsafeTerminal/resetlaunch; ChannelsalreadyknownPID/fixedSID
+max1open-fstat-read-close beforecleanup/nonblocknofollowregular64KiB/65537read.
+Closedmetadata/frame/pending flags ALREADYdata/no process-query-hash-scan-clock/
+input-budget/authority change. MissingNOTnever/grammarNOTbirth/flagsNOTreceipt.
+Originalowner/publication/composer/history/cleanuporacles intact. Exacte4workflow
+Claude3/1375/job30/Linux110; cycleb6sourcecoexists NOTselected/NOcycle untilClaude
+accepted. Codexc085AgyOCPIactuals retained/allClaudeFAILsunknown/no causeclaim.
+ManagerONEconcretevalidationnext/no reviewerrunpermission. TaskappendUNSTAGED
+preserve nextpeerownedcommit/028WORK/016held/LICENSE/AGENTS/peerchanges intact.
+
 CURRENT TASK028 targetedClaude SOURCE b5ae2dac RETURNEDR1/notaccepted. P2missing
 import_controller.main optionalproject_failed_metadata beforecleanup201; base
 ordinarymainhook doesn'texecuteimportedseparateentrypoint. Approvedordinary+

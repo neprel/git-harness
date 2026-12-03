@@ -1,0 +1,13 @@
+{
+  "actual_import_main_exit": 1,
+  "actual_call_order": [
+    "run",
+    "project",
+    "cleanup"
+  ],
+  "required_failure_projector_called": true,
+  "actual_failure_projection_present": true,
+  "actual_projector_exported_zero_reads": true,
+  "actual_projector_preserved_cached_frame": true,
+  "Native_invocations": 0
+}

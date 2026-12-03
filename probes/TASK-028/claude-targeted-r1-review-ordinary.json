@@ -1,0 +1,14 @@
+{
+  "ordinary_control_only": true,
+  "before_after_existing_call_sequence_identical": true,
+  "pending_and_helper_validation_result_preserved": true,
+  "before_new_closed_facts_retained": false,
+  "after_new_closed_facts_retained": true,
+  "owned_prepublication_metadata_file_reads": 0,
+  "unknown_metadata_present_remains_null": true,
+  "private_values_absent": true,
+  "Native_client_invocations": 0,
+  "terminal_inputs": 0,
+  "host_configuration_changes": 0,
+  "actual_hosted_cause_proven": false
+}
