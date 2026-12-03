@@ -1,0 +1,31 @@
+{
+  "run_id": 47110327772,
+  "head_sha": "2ee6a7fe5df732f78414fa3f364d6baba0bdd90a",
+  "attempt": 1,
+  "conclusion": "failure",
+  "mac_job_id": 144267089446,
+  "linux_job_id": 144267092718,
+  "linux_conclusion": "skipped",
+  "native_step_exit": 1,
+  "raw_pytest_summary": {
+    "failed": 3,
+    "seconds": 231.33,
+    "cases": [
+      "test_owned_core_ordinary",
+      "test_channels_existing_tui",
+      "test_imported_core_context"
+    ],
+    "visible_assertion": "report['result'] == 'passed' received 'failed'",
+    "native_inner_failure_facts": "unavailable"
+  },
+  "report_artifact": {
+    "api_total_count": 0,
+    "upload_found_files": 1,
+    "upload_error": "Failed to CreateArtifact: Unable to make request: ENOTFOUND"
+  },
+  "case_history_lifecycle_compatibility_acceptance": false,
+  "specific_native_cause": "unknown",
+  "exact_old_Renderer_cause_closed": false,
+  "selection_diagnostics": "not recoverable from retained artifact or truncated pytest log",
+  "no_retry": true
+}

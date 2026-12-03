@@ -1,3 +1,21 @@
+# CURRENT Claude47110327772 FAILED/artifacts0; Codex selector WIP
+
+Claude exact2ee actual COMPLETEFAIL: raw3FAIL231.33s, nativeexit1,
+all3 finalreport.result failed. Upload FOUNDONEFILE then CreateArtifact ENOTFOUND;
+APIartifacts0. InnerNative/selection facts unknown, no reportneverwritten/cause
+claim. Evidencehosted-intel-claude-path-selection savedONCE/private0600raw41434B
+SHA84bda9301fba6ee4ae027ddd0ad4943c59216a02671558bd44bbf921188d6fd9.
+DO NOT rerun old/new O_EXCL collectors. Originalreview+manager notifiednext.
+Codexprogressf963 accepted25321bed. Manager authorized coherent minimum
+selector: WHOLEMacjobexactf461/Codex30/1134, restworkflowexact253/Linux90.
+Workflow+CItest currently WIP;129PASS7.39/Ruffformat1/workflowmapPASS.
+Needcontrols/docs/task/HANDOFF scopedcommit ->ORIGINALreview beforemanagerONE
+actual; no developerpushdispatch/localNative/retry. PreservepeerTASK028appends.
+Sharedcycle sourceONLYproposal requestedafterselector: ledger6views/5MAIN+
+4titles/12events/12sync, positive15/CLI20, fullsetup+close+cleanup accounted;
+old55phase/390controller/420capsule/outer120 inconsistent. NOcyclecodeyet.
+LICENSEfac6/ownerAGENTS+managerHANDOFF excluded; TASK028WORK/016held.
+
 # CURRENT TASK-028 Codex progress source ready; Claude exact actual running
 
 Developer/1 thread01a21d03-3f19-7911-80e5-44e8b2cc77cd; same cwd.

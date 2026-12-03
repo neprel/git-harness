@@ -4250,3 +4250,38 @@ TASK028 WORK/shared cycle pending/TASK016 held; owner/peer edits untouched.
 ### Minimum existing Codex progress preservation — developer/1 source ready
 
 [Source/qualification/reproduction](../../../../probes/TASK-028/codex-existing-progress-preservation.md), [controls](../../../../probes/TASK-028/codex-progress-source-controls.json), [ordinary observation](../../../../probes/TASK-028/codex-progress-preservation-observation.json), [verification](../../../../probes/TASK-028/codex-progress-verification.json). Manager-selected107412bc implemented test-only: Darwin existing controller.json/report.json closed incomplete codepoints before existing helper regions; provider-exit checkpoint runs on normal/exception paths; unchanged final reports replace snapshots. Outer recovers only allowlisted stages/already-written bounded request counts BEFORE private TMPDIR cleanup, same bare-raised exception/type/cause/exit4 and unknown case counts. Optional writer/reader/close errors cannot change original result/error; no raw values/path/PID/stdout export, no new file family/Native query/input/process/clock/poll/budget. 11-case/16KiB/nonblocking regular-file bounds/alias dedup; malformed/missing/oversize unknown. Whole controller/capsule/runner execution AST equals1d48 after removing ONLY progress operations/checkpoint-only finally. Runtime/workflow/provider/isolation/capture/quotas/nodes/oracles unchanged.4210PythonPASS18NativeDeselected61warnings90.67%126.09s;231focusedPASS12.67s/Ruffformat8/workflowlint/mapPASS. Ordinary real sandbox blockedchild current files preserved as closed facts before deletion/root reaped/repeatJSONsame; old loss retained. Initialfull2FAIL retained: extracted-function namespace lacked checkpoint (fixed symbol only), unchanged OpenCode ordinary fake CLI3s timeout (no source/budget change); final fullPASS. Original reviewer source acceptance required before manager-specific actualCodex scope. No Native execution/pushdispatch/retry/actualcause/cleanup/compatibility claim. Claude actual47110327772 exact2ee6a7fe RUNNING separately/excludes progress; all old failures retained/TASK028WORK/016held/LICENSEfac6/peer appends preserved.
+
+
+### Codex existing progress independent source review — reviewer/1
+
+SOURCE-ONLY ACCEPTf963294d. [Review](../../../../probes/TASK-028/codex-progress-review.md)
++JSON/logs/treeIDs. Immutable4210PASS18NativeDeselected90.67%127.38s/231focus
+11.43s/Ruffformat8/workflow/mapPASS. Independent actualsandbox/Processes.capture
+ordinary BEFORE1d48: file/stdoutreadableinerror thenlostcleanup/noprogress; AFTER
+f963: closedincompletefacts preserved BEFOREsamecleanup/childreaped/original
+timeout-cause/error retained/no casecounts. Writerexisting2filenamesDarwinonly;
+readerfixed3names/regularnonblock16KiB/root11bound/closedstages+arraylengths only;
+invalid/missing/errors unknown/neitherPASSnorNativephase/cleanup/atomicfacts.
+Wholecontroller-capsule-runner executionASTrestores1d48; runtime/workflow/
+provider/isolation/capture/exporter/selection/budgets1089-1097-1134/oracles same.
+No newquery/input/process/logger/framework/artifactfamily/budget/raw. Running
+Claude2ee excludesf963/currentworkflowClaude; managercoherentCodexselector/scope
+nextifselected/no actualrunpermission. AllpriorFAILs retained/028WORK/016held.
+AppendUNSTAGED preserve nextownedmetadata commit; owner+peerchanges preserved.
+
+
+### Codex accepted existing-progress source: next exact selection scope
+
+Reviewer25321bed acceptedf963 source-only progress preservation/controls. Prepare
+minimum existing Mac job back to Codex, complete job exact reviewed52f/f461,
+same1134/job30/actions/client/provision/report/artifact. Rest workflow exact253/
+Linux90 unchanged. Coherentf963+selection final ready SHA to original reviewer
+before manager ONE actual Codex run; not unchanged old retry. Ongoing Claude
+explicit2ee remains untouched/excludes progress. Preserve reviewer task append/
+old unknowns; no new workflow/input/framework/replay/local Native/push/dispatch.
+Cycle source-only proposal remains eligible independent work, no execution yet.
+
+
+### Claude same-PATH/selection exact actual disposition — developer/1
+
+[Evidence/assessment](../../../../probes/TASK-028/hosted-intel-claude-path-selection/assessment.md).47110327772 attempt1 exact2ee6a7fe5df732f78414fa3f364d6baba0bdd90a FAILURE. Mac144267089446 prepPASS/nativeexit1; Linux144267092718 skipped. Rawpytest3FAIL231.33s ordinary/Channels/imported each finalreport.result failed at test_claude.py18/51/33; inner Native/error/selection/request/exit facts unavailable. Upload foundONEreportfile then CreateArtifact ENOTFOUND; APIartifacts0, so notproofreportneverwritten and uploadfailureNOTNativecause. Private0600raw41434B SHA25684bda9301fba6ee4ae027ddd0ad4943c59216a02671558bd44bbf921188d6fd9 retained; exactrun/artifact APIs/scalarassessment committed. Initialcollector oneartifactassert rejected0 beforeanywrites; zeroartifact disposition savedactualproofonce, no rerun/retry. No context/history/lifecycle/cleanup/compatibility/cause closure. Originalreview+managernextscope; priorbothClaude3FAILs/all3Codexunknown retained/TASK028WORK/016held/LICENSE. Codexprogressf963 accepted253 excludedfromexecuted2ee; selector/sourceonly currently WIP separately.
