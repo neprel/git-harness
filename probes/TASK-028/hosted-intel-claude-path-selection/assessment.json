@@ -27,5 +27,17 @@
   "specific_native_cause": "unknown",
   "exact_old_Renderer_cause_closed": false,
   "selection_diagnostics": "not recoverable from retained artifact or truncated pytest log",
-  "no_retry": true
+  "no_retry": true,
+  "retained_raw_key_occurrences": {
+    "selection_error_at_call": 0,
+    "selection_reject_predicate": 0,
+    "selection_error_group": 0,
+    "selection_missing_file_cause": 0,
+    "selection_observed": 0,
+    "failure_facts": 0,
+    "native_runner_report_unavailable": 0,
+    "native_isolation_unavailable": 0
+  },
+  "executed_capture_stdout_policy": "fstat fixed-size full snapshot with exact length check; runner writes decoded stdout/stderr without a tail cap",
+  "visible_pytest_report_dictionaries": "abbreviated repr; no inner structured report recovered"
 }

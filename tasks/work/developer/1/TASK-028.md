@@ -4338,3 +4338,23 @@ pending/TASK016 held, owner/peer edits untouched.
 ### Shared-cycle complete source-only Mac proposal — developer/1
 
 [Proposal](../../../../probes/TASK-028/shared-cycle-macos-proposal.md)+[source/arithmetic controls](../../../../probes/TASK-028/shared-cycle-macos-proposal-controls.json). Manager requested afterminimumCodexselector574/SOURCEready3ff. NOcyclecode/policy/workflow/Nativeexecution changed. Preserveone6views/5switches/5MAIN+4titles/modelPOST9/12events/12sync/exactprefix+IDs+loss/currentcandidate/originalowners/allnormal0/no-force. Sourceinspection corrects priorinventory: existingprovider permitsoneboundedAgy model-discoveryGET, separatefromPOST9; no newzero-discoverycriterion. SmallOSplan onlyLinuxARM-Docker/DarwinIntel gates, actualexistingOSpins/canonicalprivatepaths/installedwheel/inheritedchilddenials/notfakeLinuxtrace; cycleClaudeusesownedHTTPgateway, ZEROnewTLS/hostalias/Channelsmechanism. ProposedpublicP15unchanged/positivehelpers15/CLI20/independentexistingstagewindows, countlastblockingpredicateonce. Proposedactive1362/capsule1427/outer1542 includesseed,profileprepare,all6startup/read/12sync/input+closegates/service-stop/renderer/provider/failurecleanup/report/exportreserves; reservechoicesNOTmeasuredSLA/guarantee/selectedpolicy. ExistingLinuxinsideoperativesum4553-420+1427=5560>90min; preserveoutside847 ->6407s/proposed110min. FutureMaccycleONLYsourcewatchdogproposal50min(derived2793s inclthreeextraexistingnpm180+archive20/extract25), notnewworkflow/actualscope. Managerdisposition+coherentordinary/sourceoriginalreview beforeimplementation/ONEactual. No20pairmatrix/diagnosticreplay/newNativequery/default/requirement/runtimeedit. CurrentCodexactual47113300667 exact3ff RUNNING independently; preparedcollector/tmp/task028-save-codex-progress-result.py NOTfinalcollected, records0artifactifneeded/O_EXCLprivate0600rawonce. Claude2eeactual3FAIL/uploadENOTFOUND/API0 retained5cb/0b90; alloldfailures/acceptedcomponentproofs/TASK028WORK/016held/LICENSE/peerappends preserved.
+
+
+### Shared cycle source-only minimal OS/timing scope selected
+
+Manager read4e3d59f0 proposal. Approve SAME one cycle six views/five switches/
+12 events/all identity/prefix/loss/no-op/normal-exit oracles, minimal OS gates/
+pins/canonical paths/existing Mac confinement labels; no product changes.
+Select positive15/CLI20/start45/completion20/close35, active1362/capsule1427/
+outer1542 on bothOS. Existing operation-start windows clamped to ONE global
+deadline, never reset on poll/retry; no scheduler framework. Preserve echo5/
+renderer2/forced3/unmapped diagnostics/POST9+existing bounded discovery GET.
+Select Linux serial job110: operative capsules5560+old outside847 reserve;
+future cycle-ONLY Mac job50 from source composition2793. These are finite test
+allowances, no SLA/guaranteed fit. Source controls/whole execution oracle
+equivalence/coherent original review required. NO cycle actual dispatch until
+Codex and Claude component actual proofs accepted; current explicit Codex3ff
+run unchanged, no accepted-component replay/new workflow/input/matrix.
+
+
+Claude471103 raw-versus-runner followup permanager: retainedraw hasZEROoccurrences of allfiveclosedselectionkeys/failure_facts/native_runner_report_unavailable/native_isolation_unavailable; pytestreportdictrepr visiblyabbreviated. Executedcapture fixed-fstat fullsnapshot/exactlengthcheck andrunnerwholedecodedstdout/stderr haveNOtailcap; innerJSONstillunavailable/no innercause inferred. AdjacentassessmentJSON/docupdated, no Native/query/retry/sourcechange. Reviewer0b90 disposition retained.
