@@ -1,3 +1,25 @@
+# CURRENT exact47185306530 FINAL3FAIL223.03s; result review NEXT
+
+Evidence probes/TASK-028/hosted-intel-claude-private-capture/result.md +agreement.
+Exact527441740cead8c0590080f0437908af7962af50 attempt1/
+Mac144535515700FAIL/Linux144535517962directskip. Art15764677683 ZIP1641B
+SHA631c828e14c62d9a329b1f83f3a3dd7161b61c1bfd5de3afff6c2cbcfdd4463d.
+3tests3FAIL0error0skip/exit1/ONEclosedstdout0unavailable/exact23numeric34bool
+emitterprojectionmatch. Private0600raw45553B verifiedSHA
+23eff4768bef300dfae0bf398dccd52f7469c3da1735939aacb9f62b4e9ab7de.
+/tmp/task028-save-claude-private-capture-result.py FINALIZED NEVERrerun.
+NEWChannelstag phase3/type3/site5/lastnulls: normalready+Ingress reached,
+GitHarnessError at capture(budget.remaining()) expression; argumentexpiry VS
+capturebody/codeunknown, publishnotreachedTHISfailurepath. No parentparsercause.
+ChannelsregFNFcall1/wait651/onboard672/MAIN0/matchingidlecachedfile persists.
+ImportedRuntimeErrorcontroller122=unexpectedMCPconsentoptions normalizedcounts,
+failingframe/optionsUNRETAINED. OrdinaryRuntimeErrorcontroller456=completedCLI
+resultmismatch; actualoperation/exit/stdoutstderrUNRETAINEDpublicly; latest
+positiveview/owner cache notdeliveryproof. No TimeoutExpired amongfinalerrors
+NOTpriorcausefix/replayproof. Needscopedevidencecommit->ORIGINALreviewer+manager
+native taskupdatedfirst. NOnewfix/retry/Native/run. AlloldFAIL/source527935098e61eb/
+fourcomponents retained/028WORK016held/cycleGATED/LICENSEfac6/ownerpeerchanges.
+
 # CURRENT managerONEactual47185306530 RUNNING exact52744174; collectorREADY
 
 Managerselected527441740cead8c0590080f0437908af7962af50 attempt1/

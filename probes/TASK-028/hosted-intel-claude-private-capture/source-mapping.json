@@ -1,0 +1,45 @@
+{
+  "head_sha": "527441740cead8c0590080f0437908af7962af50",
+  "source_sha256": {
+    "works/tests/native/claude/controller.py": "ad066eb67194a863763779c10ae65c04ee1182e17aa0c77255d8775723deddee",
+    "works/tests/native/claude/import_controller.py": "efcb997338ed65817c11a307dc86aa273bcff4793c9713778f567598ccea35e8",
+    "works/tests/native/claude/channel_controller.py": "2837aa033b546ccd5c4a45b89cabbeebd2955664788c30bedbba9c9d70fce9fd",
+    "works/tests/native/claude/failure_projection.py": "3b6a54b56d3eada6f4e7efe48f16ff44cd6b93ef00d2cd324ba7228d5e318f82",
+    "works/src/git_harness/harnesses/claude/channel_server.py": "219efe8f092d393d9376cbdf36261a2e1645d39ddc382376d95b03b7043ee973",
+    "works/src/git_harness/harnesses/claude/channel_binding.py": "c80928d930c6a1db840db43908469f072a9a252be0451207ad78ea539a0dcd3e",
+    "works/scripts/run_native.py": "96566c3ffdd0bb9ba10bc7e1dca3d627805fad75c41cb088232742513a809fc4"
+  },
+  "channels": {
+    "phase": 3,
+    "phase_name": "capture",
+    "error_type": 3,
+    "error_name": "GitHarnessError",
+    "site": 5,
+    "site_name": "channel_binding.capture(budget.remaining())",
+    "source_file": "channel_server.py",
+    "source_line": 162,
+    "last_callback": null,
+    "last_type": null,
+    "ready_and_Ingress_reached": true,
+    "publish_not_reached_on_this_failure_path": true,
+    "remaining_argument_vs_callback_body_unresolved": true,
+    "error_code_not_retained": true,
+    "complete_helper_launch_history_unverified": true
+  },
+  "imported": {
+    "source_file": "controller.py",
+    "source_line": 122,
+    "source_function": "managed_mcp_selection",
+    "meaning": "unexpected MCP consent options: normalized expected-option counts were not all exactly one",
+    "actual_option_text_and_failure_frame_unretained": true
+  },
+  "ordinary": {
+    "source_file": "controller.py",
+    "source_line": 456,
+    "source_function": "Scenario.cli",
+    "meaning": "completed CLI returncode differed from expected",
+    "actual_operation_exit_stdout_stderr_unretained": true
+  },
+  "actual_acceptance": false,
+  "historical_failure_causes_unresolved": true
+}
