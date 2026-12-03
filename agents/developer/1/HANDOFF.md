@@ -1,3 +1,20 @@
+# CURRENT Mac Core capture/late composer SOURCE ACCEPTED8400259b
+
+Exact83b5cac5 SOURCE/EQUIVALENCEACCEPTED8400259b originalreviewer. Independent
+4658PASS125.74s90.95%/123focus1.26/Ruffformat4/mapworkflow5controls. ActualCore
+mainargv/origin/tail/name/spec/flags/cwd/stdout/exits0or2/stderr600 verified.
+OUTERCoreOSargv -m->-c explicitlychanged, NO wholeglobalsidentityclaim.
+RealViewwarning sharedrefusal vsseparateindex2/childallFDsTTY/PPIDgroupcwdenv/
+normal0. Nativeplan/helper13argvguard/profile/runtime+Channels exact3d1/no rebuild.
+ExistingLATERregion validated/pure10constants3helpers+emitter; no rejection/
+atomic/inputauthority/newquery. Pin/fullhandlerhashes verified/dataonly/no
+branchclaim. Taskreviewerappendpreserved. Managerselectingexactremaining2actual;
+awaitrunID/head BEFOREfreshoncecollector. Same10const3helpers/8fields nested
+composer_region/33numeric34bool/minima/3case4frame16KiB; actual2selected1deselected.
+Channelsc849/fourpasses NOTreplay. AlloldcollectorsFINALIZED. No source/extra
+tests/Native/developerpushdispatch/retry/acceptance. OldFAILs/sourceacceptances/
+028WORK016held/fullClaudegate/LICENSEfac6/ownerpeer intact.
+
 # CURRENT Mac Core capture/late composer source83b5cac5 SUBMITTED review
 
 Managerdirectauthorized afterwarning counter, no proposal gate. See probes/

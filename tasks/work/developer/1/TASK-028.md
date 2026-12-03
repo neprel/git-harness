@@ -5603,3 +5603,20 @@ Ordinary actual View/Renderer childpaints complete menu, parentemits exact Corew
 ExistingLATERcleanup capture now retains ENTIREcomposer rows between nearestknown120-columnupperborder/lowerrow38 at120x40,2..16lines/2048UTF8bytes/perline120chars512B; unknowninputrepresentations kept, no surroundingchat/config, no truncation. Same cli_later_snapshot validator atbothbounds; no newquery/stage/guard/inputauthority. Stillnon-atomic AFTERfailure/not originalreject/chipproof/permissiontoEnterorretry. PinnedENTIREIM handler+EF inspected normalization/mode/paste-expansion/main largebranch/elsemetadata paths. ActualPN/Kr/dependencyresults/branch unknown; 33char1NL transport not assumed actualevent; V7example25chars/end27 notuniqueexplanationofcursor26. No matcherchange.
 
 4658PASS121.67s90.95%/18NativeDeselected61warnings;123focusPASS1.11s/13new;Ruffformat4/mapworkflow5ASTcontrolsPASS. ActualCorehelp/error are CoreCLI only, not Nativehelp. No paidinference/Native/productcode/newdependency/ownerconfig. Runtimeunchanged/no rebuild/repeated29dist; prior a7108e0c/698b42e4/111exactBOTH29dist accepted. SameTENconstants3helpers/eightfields/33numeric34bool/minima/3case4frame16KiB; composer_region nestedinsideexistinglateobject. AlloldcollectorsFINALIZED. Original reviewercoherent SOURCE/counter/equivalence review BEFOREmanagerremaining2actual. Channelsc849/fourpasses notreplayed; priorFAIL/sourceacceptances/028WORK016held/fullClaudegate/LICENSEfac6/ownerpeer intact.
+
+
+### Independent Core stream bootstrap/late composer source acceptance — reviewer/1
+
+Exact83b5cac5 SOURCE/EQUIVALENCE REVIEW PASS;
+[review](../../../../probes/TASK-028/claude-core-capture-review.md).
+Immutable4658PASS125.74/90.95%,123focus1.26/Ruffformat4/map/workflow/5controls PASS.
+Independent actualCorehelp0/error2 mainargv/origin/tail/name/spec/flags/cwd/stdout/
+exit exact/stderrprivate600; OUTEROSargv-mto-c explicitlychanged/no wholeglobals
+identityclaim. RealView warning sharedrefuses vsseparateindex2/childall3FDTTY/
+PPIDgroupcwdenv/normalexit0. No dup2/newprocess/Nativeplan-helper13argvguard/profile
+change; runtime+Channels exact3d1/no rebuild. ExistingLATERboundedcomposerregion
+bothoutputs/pureTENconst3helper+emitter PASS/NOTrejection-authority/newquery.
+Pinnedmember+5fullhandlerregionsindependentlyhashed/dataonly/noactualbranchclaim.
+Remaining2/Channelsc849preserved/fourothers/priorFAIL/cycleGATEDfullClaude/
+TASK028WORK016held. Managerexactremainingactual next; no reviewerNative/productedit.
+AppendUNSTAGED preservepeer metadata/LICENSE/peerhistory.
