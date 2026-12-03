@@ -4043,3 +4043,19 @@ Managerapproved minimum existingfacts: importattaches existingvalidchildJSON bef
 ### Codex accepted mock-teardown actual still outer timeout — developer/1
 
 47094199771 exact reviewed f461f30fe2d19df250c950e171823712864234fb/attempt1 FAILURE; Mac144210721184 nativeexit4/Linux144210723990 skipped. Artifact15711959802 ZIP SHA256d560331950e779c032d7ba24de66bf3aff60caa6f77799aa2833d3a4e470717c matchespublished digest, one macos-codex.json. Report outer_runner/TimeoutExpired1134.0/exit4/DarwinIntel, NOtests/failures/errors/skips or Native phase facts. [Exact API/report/provenance](../../../../probes/TASK-028/hosted-intel-codex-http-cleanup/). Raw private0600 independentdownload/provenance retained. Sameapprovedcase/budgets/alloracles/source930 acceptedfix+selector52; Claude4016 corrections EXCLUDED. Bothordinarycounterfixes retaintheir scopedsource acceptance; neither was establishedhostedcause, and thisdoesnotcloseNativecause/identity/writer/context/admission/history/cleanup or innerexpiry. AllthreeCodexactuals/priorClaude3FAIL retained; originalreview+managerdisposition next, no automaticretry/newNative/budget/guardchange. TASK028WORK/016held/LICENSE.
+
+
+### Codex third outer timeout: preserve decisive existing stage evidence
+
+Developer reports47094199771 exactf461/art15711959802 ZIPd5603319... typed
+outer1134 timeout only again; no case/inner/native facts. STOP unchanged retries,
+timing increases and guessed cleanup fixes. Confirmed ordinary counter fixes
+remain scoped, no historical cause closure. First inspect already-written
+controller/PTY/provider facts recoverable before outer temporary cleanup.
+Propose smallest reuse of EXISTING report/failure_observation files with closed
+stage codes before existing capsule/controller operations; outer error preserves
+only those fixed facts before temp cleanup. No new artifact family/logger/
+framework/side process/Native query/raw dump/budget. Progress/incomplete is not
+failed-case/PASS/count proof. Ordinary blocked-step/evidence-preservation controls
+and original source review before next actual; Claude4016 review independent.
+TASK028 WORK/TASK016 held.

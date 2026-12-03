@@ -1,3 +1,27 @@
+# CURRENT TASK028 third Codex actual outer1134FAIL; Claude4016 originalreviewpending
+
+47094199771 exactf461/attempt1 FAILURE/Mac144210721184 exit4/Linuxskip.
+artifact15711959802 ZIPd560331950e779c032d7ba24de66bf3aff60caa6f77799aa2833d3a4e470717c
+soleJSONtyped outer_runner TimeoutExpired1134.0/DarwinIntel/exit4; NOcasecounts/
+innerNativephase/cause/identity/writer/provider/history/cleanup inferred. Raw
+private0600 35621B SHA3dc3e9ac7e5c654e6bba0860cfd7850234fea832b2d2886a43eab39652569003.
+hosted-intel-codex-http-cleanup/ assessment+API/report/provenance/sourcebinding.
+Acceptedfilecapture+ownedHTTPcorrectionsretainordinarycounter scope, NEVER
+establishedhostedcauses. All3Codexfailures retained/Claude3FAILretained. Need
+originalindependentassessment+managernextscope, NOretry/newrun/budgetincrease/
+productguardchange. Nextpossible minimum EXISTING boundedcasefacts BEFOREouter
+TempDircleanup onlyafterproposal/disposition, no diagnosticframework/Nativequery.
+Claude4016 SOURCEready originalreview: Macshortprivateworksocket +existing
+importerrorfacts/aliasdedup/closedfinalframecontrollerbooleans,4138PASS18Native
+Deselected90.67%117.92/324focus9.49/Ruffformat10/lint/map/wholeASTreversals;
+allruntime/budgets/workflow/fixednodealiases preserved, actualf461EXCLUDED4016.
+DeepactualScenario.launch ordinary/Coreintercepted pane0/serverstopped/noNative
+proves113/123B namespaceissue, hostedstderr/allcause stillnotknown. Manager
+sourceapproval socket+failuredata only, originalreview beforeanyClaudeactual.
+Cycleinventory893 only/no newpolicy/code/run. TASK028WORK/016HELD/Pi2567Agy902
+OC11878accepted/LICENSEfac6/ownerfiles+peerfiles preserved/noagents/threads/
+localNative/pushdispatch/nativecoordinationonly.
+
 # CURRENT TASK028 coherent Claude socket+existing-failure-data ready original review
 
 claude-short-socket-and-failure-data.md/sourcecontrols/verification. Manager

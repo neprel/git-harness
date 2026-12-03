@@ -1,0 +1,25 @@
+{
+  "total_count": 1,
+  "artifacts": [
+    {
+      "id": 15711959802,
+      "node_id": "MDg6QXJ0aWZhY3QxNTcxMTk1OTgwMg==",
+      "name": "macos-codex-1",
+      "size_in_bytes": 286,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15711959802",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15711959802/zip",
+      "expired": false,
+      "digest": "sha256:d560331950e779c032d7ba24de66bf3aff60caa6f77799aa2833d3a4e470717c",
+      "created_at": "2026-12-03T11:35:58Z",
+      "updated_at": "2026-12-03T11:35:58Z",
+      "expires_at": "2026-12-10T11:35:56Z",
+      "workflow_run": {
+        "id": 47094199771,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "f461f30fe2d19df250c950e171823712864234fb"
+      }
+    }
+  ]
+}
