@@ -1,0 +1,42 @@
+{
+  "source_only_control": true,
+  "results": [
+    {
+      "controlled_case": "retained_empty_pending",
+      "startup_pending": true,
+      "probe_calls": 0,
+      "outcome": "readiness_timeout",
+      "composer_empty_predicate": true,
+      "composer_lower_border": true
+    },
+    {
+      "controlled_case": "controlled_changed_pending",
+      "startup_pending": true,
+      "probe_calls": 0,
+      "outcome": "readiness_timeout",
+      "composer_empty_predicate": false,
+      "composer_lower_border": false
+    },
+    {
+      "controlled_case": "retained_empty_positive_probe",
+      "startup_pending": false,
+      "probe_calls": 1,
+      "outcome": "returned_positive_probe",
+      "composer_empty_predicate": true,
+      "composer_lower_border": true
+    },
+    {
+      "controlled_case": "retained_empty_unsafe_probe",
+      "startup_pending": false,
+      "probe_calls": 2,
+      "outcome": "readiness_timeout",
+      "composer_empty_predicate": true,
+      "composer_lower_border": true
+    }
+  ],
+  "Native_client_invocations": 0,
+  "terminal_inputs": 0,
+  "runtime_or_fixture_changes": 0,
+  "actual_Mac_frame_reconstructed": false,
+  "actual_ordinary_pending_or_probe_cause_proven": false
+}

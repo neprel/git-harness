@@ -4495,3 +4495,43 @@ ManagerONE47120262697 exactreviewede4e1a673f231d657b592ca58fd3a1724266f727d/atte
 ### Claude closed-stdout exact actual failure with preserved diagnostics — developer/1
 
 [Evidence/assessment](../../../../probes/TASK-028/hosted-intel-claude-closed-stdout/assessment.md)+[executed source mapping](../../../../probes/TASK-028/hosted-intel-claude-closed-stdout/source-mapping.json).47120262697 attempt1 exactreviewede4e1a673f231d657b592ca58fd3a1724266f727d FAILURE; Mac144302089713 nativeexit1/Linux144302093595 skipped. Artifact15729347022 ZIP1107B SHA256e6816344a555f724dd1fb8efbcba861f61419866ffa4d2b4f37cf488e8583be0 exactAPI/solemacos-claude.json;DarwinIntel/Claude2.1.295/pinlockNodeexact;3tests3fail0error0skip/raw261.42s. Private0600raw42755B SHA256e079e47b2eb368bc10b23b17c193d9f7b12240203302ed98b5172c734cfae1b7 savedONCE. ONEvalidclosedstdoutrecord/3caseprojections/0malformed/allfieldsequalartifact provesdiagnostictransportworks notNativeacceptance. ChannelsTimeout671 overallonboard/controller1; latestselectedread1=read_registration/group4GitHarnessError/immediateFileNotFoundcause/selectedFalse/no predicate: targetregistration unavailable ATTHATREAD beforeowner/native/endpoint. Whypublicationabsent/ever-neverpublished/MCPenrollment unknown; no guardrelax. Lastwait650 NOT8s-timeoutproof; shorts+sixcontrollerflags NOTreceipts; ChannelMAIN0reject0. Ordinary/imported eachaudited1/Timeoutcontroller572 wait_empty deadline; latestcomposerx2y37/uppertrue/emptyfalse/lowerfalse/knownfootertrue; earlieronboardflagsnotnecessarily sameframe, no exactprobe/registrationreason/rawscreen/UIcorrection inferred. No productfix/extraNativequery/input/deadline/retry. Originalreview+managernextscope; prior2eeinnerfactsstillunknown/notretroactivelyrecovered; alloldfailures/acceptedCodexc085Agy902OC11878Pi2567/cyclesourceb6 retained/TASK028WORK/016held/LICENSE/peerappends preserved.
+
+
+### Claude decisive failure conditions: registration and composer source review
+
+Developer45dd verified47120262697 exacte4/art15729347022 ZIPe6816344... three
+FAIL261.42s; closed stdout equals artifact. Channels latest read_registration
+GitHarnessError caused by FileNotFound, no predicate accepted; no ever/never
+publication or helper cause inferred. Ordinary/import wait_empty572: cursor
+x2y37/uppertrue/emptyfalse/lowerfalse/footertrue, not proof of user pending text.
+Investigate already-captured private frame/cells/callers against pinned UI for
+controlled counterexample, and existing MCP/helper stderr/config/native-metadata
+source for enrollment refusal. Preserve empty composer/current-frame/input/
+owner and native-registration guards; no manual init/bypass/additional input/
+query/budget/new run. Propose minimal demonstrated runtime/fixture correction
+or precise existing-fact gap, not broad diagnostics. Original reviewer same
+artifact; cycle actual blocked Claude acceptance. TASK028 WORK/TASK016 held.
+
+
+### Claude closed stdout actual independent review — reviewer/1
+
+NOT ACCEPTED47120262697 exacte4/attempt1/Mac144302089713/Linuxskip144302093595
+/art15729347022 ZIPe6816344/1107B/soleJSON independentlyAPI-head-run-digest
+verified/reportbyteequal/private0600raw42755B SHAe079e47b...cfae1b7 matchespeer.
+3FAIL0errors0skips261.42s/exit1. [Review](../../../../probes/TASK-028/claude-closed-stdout-actual-review.md)
++JSON. ONEvalidstdoutrecord EXACTartifactprojection viaexecutedpurehelper;
+diagnosticagreement NOTindependentNativeack/cause. Channels671 overallonboard
+45 incomplete/latestselected read1 group4/immediatemissingfilecause/False/no
+predicate: targetreadunavailableTHEN, NOTever-never/helperrootcause/receipt.
+Ordinary+import572 wait_empty lackspositiveavailable+safe_terminal; snapshot
+x2y37/upperTrue/emptyFalse/lowerFalse/footerTrue NOTatomicprobe/nonemptyinput/
+ownerproof. Exactprobe/registrationcause unknown. Developerexistingframe-row/
+caller+pinnedUIcontrolledrepro/MCP-helper-config-metadata source beforeminimal
+demonstratedfix/noNativeextra-query-run/input/budget/guarddrop. AllpriorFAILs+
+Codexc085/otheractualpasses retained/NOcycle untilClaudeaccepted/028WORK/016held.
+AppendUNSTAGED preserve nextownedmetadata/owner+peerchanges intact.
+
+
+### Requested publication/composer source investigation — developer/1
+
+[Trace/concrete evidence gap](../../../../probes/TASK-028/claude-publication-readiness-source-trace.md)+[controlled counterexample](../../../../probes/TASK-028/claude-readiness-order-observation.json)/reproscript. No demonstrated runtime/fixturecorrection fromcurrentactual. Ownedregister comesfromsupervisor metadata->parent/tmux->register, SessionStart hookNOOP; directMCP normalhandshake->parent/env/optin/metadata capture->revalidate->publish. Existingfirstdevelopmentflag parser/config matches source; both requiremetadata.observe beforepublication, actualfailedoperationunknown/no missingMacbranch demonstrated. wait_empty logscomposerfacts BEFOREstartup_pending maycontinueBEFOREview/publicprobe. Exactfunctioncontrolledretainedvalidempty andchangedprompt/border frames BOTHtimeoutwithpendingTrue/probe0; pendingFalse needsactualpositiveavailable+safe-terminal return, unsafeprobe timeout. Thusactualemptyfalse/lowerfalse notproofofnonemptyusertext/parserdefect/reachedprobe; no guarddrop/input. RepeatedJSONsame/RuffformatPASS/noNative/input/runtimechange. Requestedactualprivateframes/helperstderr/config/PIDrecordsnapshots were generated privately butNOTinsoleJSONartifact/stdout; case+runnerTempDirs remove them, hostedjobcomplete, cannotrecoverbyAPI/source. ConcreteONE missingoperation: targetedclosedprojection ofALREADYcreatedfailed-case snapshots atEXISTINGfailure-summaryboundary BEFOREcleanup, preservingpending/probe branch/knowncomposerrowclass/capturedmetadata-warning availability; no newNativequery/read/process/input/logger/artifactfamily/rawPIDpathframecredential. UnrecordedMCPstderr/metadata remainunknown. Manager exactfields/source-slice disposition beforeimplementation/actual, notgenericdiagnosticloop/guessedproductfix. Revieweractualaa357 disposition preserved/TASK028WORK/016held/cycleblockedClaude/acceptedcomponentsnoreplay/LICENSE/peerappendskept.

@@ -1,3 +1,26 @@
+# CURRENT Claude actual NOTACCEPTED aa357; source trace/counterexample complete
+
+Managerrequested TWOconditions sourceinvestigation: trace now
+probes/TASK-028/claude-publication-readiness-source-trace.md +controlled
+readiness-order counter/repeatedJSON. NOdemonstratedcorrection/no productedits.
+OwnedSessionStartNOOP/registersupervisor metadata-parent-tmux path; MCP handshake-
+capture(parent/env/optin/metadata)-publish path. Existingparser/config no proven
+mismatch; commonmetadata gate NOT actualcauseproof.
+wait_empty composerfacts precede startup_pending; ifpendingTrue, validemptyand
+changedframes bothTimeout572 withprobe0. PendingFalse stillrequirespositive
+available+safe-terminal; unsafefails. Actualbranch/NativeMacframeunknown.
+Actualprivate owned-controller/screens/metadata/stdout, Channelslastframe/terminal/
+config were NOTretained inJSONartifact andnowremovedbycase/runnerTempDirs.
+MCPhelperstderrnotseparatelyexported/availabilityunknown. Can'treconstruct viaAPI.
+ProposedONE missingoperation: targetedclosedprojection alreadycreatedsnapshots
+atcurrentfailure-summary BEFOREcleanup; manager mustselect exactfields/slice
+beforeimplementation/anynewactual; no genericlogger/Nativequery/input/budget/
+rawframePIDpathsecret artifactfamily or guessedregistration/composerfix.
+47120262697 exacte4:3FAIL261.42 artifact15729347022/closedstdoutmatch,
+source45dd/reviewaa357750 NOTACCEPTED. CollectorsFINALIZED/DO NOTrerunO_EXCL.
+Codexc085+Agy902OC11878Pi2567accepted/noreplay; cycleea273Sourceacceptedb6,
+actualBLOCKEDClaude. TASK028WORK/016held/rootLICENSEfac6/owner+peerpreserved.
+
 # CURRENT Claude47120262697 FAILED; artifact+closedstdout saved ONCE, review next
 
 Exacte4e1a673f231d657b592ca58fd3a1724266f727d/attempt1 completedFAIL:
