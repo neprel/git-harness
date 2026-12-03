@@ -1,0 +1,85 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "1d48a0d1a54102a5496fc85a8ef3e7ec5799228c",
+  "works_tree": "77f4988f2cce2f08cba34511c863a8eabde938f3",
+  "github_tree": "d8131c2fd9a23c7546cd3ae2500067b28403630a",
+  "verdict": "source-only accepted",
+  "full": {
+    "passed": 4177,
+    "native_deselected": 18,
+    "warnings": 61,
+    "branch_coverage_percent": 90.67,
+    "seconds": 128.26
+  },
+  "focused": {
+    "passed": 219,
+    "seconds": 17.89
+  },
+  "ruff_format_files": 6,
+  "workflow_lint": "passed",
+  "requirement_map_complete": true,
+  "controls": {
+    "whole_ordinary_controller_only_prefork_same_PATH_tool_resolution_changed": true,
+    "all_remaining_attach_argv_environment_UID_namespace_track_and_loop_guards_unchanged": true,
+    "seven_selection_predicates_same_shortcircuit_order_and_None_return": true,
+    "whole_Channels_controller_only_optional_closed_existing_selection_observation_added": true,
+    "caught_exception_set_and_native_selection_read_call_order_unchanged": true,
+    "product_workflow_runner_support_budgets_quotas_selection_unchanged": true
+  },
+  "ordinary": {
+    "same_existing_confinement": {
+      "loopback": "connected",
+      "child_denials": {
+        "ipv4": 1,
+        "ipv6": 1,
+        "dns": 1
+      }
+    },
+    "controls": [
+      {
+        "mode": "old_absolute",
+        "attached_verified": false,
+        "caught_type": "RuntimeError",
+        "ordinary_pane_exit": 0,
+        "attached_client_exit": null,
+        "all_known_ordinary_processes_inactive": true
+      },
+      {
+        "mode": "resolved_PATH",
+        "attached_verified": true,
+        "caught_type": null,
+        "ordinary_pane_exit": 0,
+        "attached_client_exit": 0,
+        "all_known_ordinary_processes_inactive": true
+      }
+    ],
+    "native_client_invocations": 0,
+    "tmux_key_input_operations": 0,
+    "owner_config_changes": 0,
+    "old_exec_failure_normalized_to_child127_to_avoid_copied_parent_cleanup": true,
+    "hosted_exact_Renderer_error_cause_established": false
+  },
+  "Native_invocations": 0,
+  "hosted_exact_Renderer_cause": "unknown; not closed",
+  "actual_compatibility": "not established",
+  "Codex_progress_implementation": "excluded (uncommitted peer WIP)",
+  "build_repeat": "unnecessary; product/resources/packaging unchanged",
+  "evidence": {
+    "claude-attach-selection-review-full.log": {
+      "bytes": 47565,
+      "sha256": "7626e866ca5eb8640e916f4a69ecbe943a9d33e2b6cd1761083abdc9d10cbb2b"
+    },
+    "claude-attach-selection-review-focused.log": {
+      "bytes": 341,
+      "sha256": "3328577eff2bc07f4fbc7d0e654ce350a8cbdd80c928cd3b3b77d530b5ad500d"
+    },
+    "claude-attach-selection-review-ordinary.json": {
+      "bytes": 858,
+      "sha256": "69191705a314e9bfc389f4a7ddf859b026fc21604080ed17f666ee5eea08002a"
+    },
+    "claude-attach-selection-review-controls.json": {
+      "bytes": 512,
+      "sha256": "97bf8751fb7c4f77de8195574d0ef9e9ed8dcafae19ee5771cbea3013305a835"
+    }
+  }
+}

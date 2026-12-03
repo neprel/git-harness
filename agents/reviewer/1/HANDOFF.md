@@ -5,6 +5,19 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK028 ClaudeSOURCE-ONLY ACCEPT1d48a0d1:4177PASS18NativeDeselected90.67%
+128.26s/219focus17.89/Ruffformat6/workflow/map. probes/TASK-028/claude-attach-
+selection-review.md/json/logs/treeIDs. Actualconfinedordinaryoldmissingabsolute
+attachfails/newfixturePATHattach+pane0/client0/allknowninactive; oldENOENTnorm127
+onlycounter NOT exacthostedRenderer318cause. Restargv/UID/socket/birth/guards/
+loops unchanged. Sevenselectedguards sameorder/returns/caught4exceptiontypes/
+4querycalls; optional5closedfacts/no newquery/input/raw/receipt. Allpredicate/
+error/count/privacy/observerfailure +wholemoduleASTcontrolsPASS. Runtime/workflow/
+runner/support/budgets/nodes exactb4ca/currentClaude3job1375/30. Codexprogress
+uncommittedpeerWIP EXCLUDED; pincoherentreviewedtree forfuturemanageractual.
+TaskappendUNSTAGED preserve nextpeerownedcommit. BothClaude3FAIL/all3Codexunknown/
+AgyOCPIpartialactuals retained/028WORK/016held. No reviewerruntime/Native/action.
+
 CURRENT TASK028 correctedClaude actual NOTACCEPTED47100316762 exactb4ca/attempt1
 Mac144232046263/Linuxskip144232048637/art15713959941 ZIP35e18f00...fab9de873B/
 soleJSON independentlyverified/private raw40788B SHA408be6c9...65ba9eb0600 equalspeer.
