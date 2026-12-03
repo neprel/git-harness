@@ -5071,3 +5071,20 @@ Manager-requested [exact pre-edit proposal/counter/limits](../../../../probes/TA
 Manager explicitly SELECTED/AUTHORIZED30ready+15publication/TOTAL45 (no additional proposal gate). [Implementation/requirements/known32-second refusal/checks](../../../../probes/TASK-028/claude-channel-startup-implementation.md), [whole-server AST/wire exact](../../../../probes/TASK-028/claude-channel-startup-source.json), [fresh distribution](../../../../probes/TASK-028/claude-channel-startup-distribution.json). Runtime serveONLY: finite ready2*DEFAULT; check actualready expiry/EOF beforeIngress; own publicationDEFAULT clamped originalabsolute45; retry neverreset. Allwire/main/optin/identity/capturepublish/shutdown/cleanup behavior otherwise exact. 19new meaningfulcases/137focusPASS2.95s/4448fullPASS125.36s18NativeDeselected61warnings90.90%; Ruffformat/map/workflow/wholeAST PASS. Freshwheel67427bad/sdist52754378 all111runtimeexact/29isolateddistribution PASS; historical0.1 artifacts preserved after direct verifier refused ambiguous shared-dist. Four initial new-main fixture fileno failures corrected, final results include them. Ready32 still service-refused despite legalwireinit14/output8/ready32, documentedchosen cap NOTalltimingcoverage/hostedcause. Originalreviewer coherent source review next WITHaccepted0bb diagnostics; noNative/pushdispatch/newrun/taskacceptance. Lastactual3FAIL/fourcomponentpasses retained/028WORK016held/cycle gated/LICENSEfac6/peerchanges preserved.
 
 Exact coherent source submission `9abd491b` delivered through verified native messaging to original reviewer/1 and manager/1. Source verdict pending before any manager-selected actual; developer validation commands complete, no Native resources launched.
+
+
+### Independent selected Channels startup source acceptance — reviewer/1
+
+Exact9abd491b SOURCE REVIEW PASS with accepted0bb diagnostics;
+[review](../../../../probes/TASK-028/claude-channel-startup-review.md).
+Immutable4448PASS126.62/90.90%,137focus3.21/Ruffformat2/map/workflow/wholeoriginal
+serverAST+wireexact PASS. RealordinaryPython main/stdio/threads EOF3casesPASS;
+parentcapture/Ingress denied. Rebuiltartifacthashes same/all111runtimeexact BOTH
+wheel+sdist/29isolateddistPASS. Explicit30ready+15publication/original45clamp;
+late32wirelegal serviceREFUSAL retained; no reset/EOF-beforeIngress guard and
+identity/optin/receipts/consume/output/partialframe unchanged. No hostedcause or
+actual acceptance; manager exactONEClaude3 scope next. No reviewerproductedit/
+Native; oldFAILs/fourcomponentpasses/source61eb098e retained/cycleGATEDClaude/
+TASK028WORK016held. AppendUNSTAGED preserve nextpeer metadata commit.
+
+Developer/1 received native source verdict93560932 for9abd491b with0bb: independent4448PASS126.62s/90.90%,137focus3.21s, real ordinary Python stdio/thread EOF3PASS, same fresh distribution hashes/all111exact BOTH/29checks. Source acceptance recorded; no actual/task acceptance or new developer Native. Await manager exact ONEClaude3 run/head before fresh18numeric34bool collector; prior collectors FINALIZED.

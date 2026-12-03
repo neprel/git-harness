@@ -1,4 +1,4 @@
-# CURRENT Channels startup SOURCE SUBMITTED 9abd491b original coherent review
+# CURRENT Channels startup SOURCE ACCEPTED 93560932; manager exact ONEactual next
 
 Managerexplicit30ready+15pub/TOTAL45 implementationauthorized, no furtherproposal
 gate. Runtimechannel_server.serveONLY: ready2*DEFAULT +originalabsolute45,
@@ -11,8 +11,11 @@ Ruffformat/map/workflow/wholeoriginalserverASTreverse+wireexact PASS. Freshwheel
 67427bad/sdist52754378 all111runtimeexact29isolateddistPASS. Historicaldist0.1
 retained; ambiguousshared-dir verifier initialrefusal and teststdiofixture4FAIL
 corrected/recorded. Exact9abd491b deliveredverifiednative ORIGINALreviewer+manager forcoherentreview
-WITH0bbSOURCEACCEPTED098e91e5 diagnostics BEFOREmanagerONEactual. Awaitsourceverdict;
-no further tests needed while unchanged. Futurecollector18numeric34bool exactsource.
+WITH0bbSOURCEACCEPTED098e91e5 diagnostics. Originalreviewer SOURCEACCEPTED93560932:
+4448independentPASS126.62/90.90%137focus3.21/realPythonmainstdioEOF3PASS, rebuilt
+samewheel67427bad/sdist52754378 ALL111exactBOTH/29distPASS. NOactualacceptance.
+ManagerselectingcoherentexactONEClaude3 next; awaitrunID/head beforecollector.
+Futurecollector18numeric34bool exactsource; oldcollectorsFINALNEVERrerun.
 NoNative/pushdispatch/run/taskacceptance. Prior3FAIL/fouracceptedcomponents
 retained/028WORK016held/cycleGATED/LICENSEfac6/ownerpeerchangespreserved.
 
