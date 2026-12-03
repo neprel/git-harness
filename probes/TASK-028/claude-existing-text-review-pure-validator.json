@@ -1,0 +1,12 @@
+{
+  "exact_revision": "84f9346c",
+  "pure_constants_and_three_functions_compiled": true,
+  "emitter_only_compiled": true,
+  "seven_text_fields_survive_exact_same_validator": true,
+  "private_unknown_key_excluded": true,
+  "fixture_product_imports": 0,
+  "scope": "synthetic privacy/schema control, not actual cause or Native proof",
+  "Native_invocations": 0,
+  "process_file_clock_queries_by_compiled_projection": 0,
+  "source_setup": "Read exact source via git show before pure projection; result JSON stored afterward."
+}

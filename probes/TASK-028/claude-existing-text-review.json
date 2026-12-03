@@ -1,0 +1,44 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "SOURCE REVIEW PASS; not Native/task acceptance",
+  "exact_source": "84f9346c63bc4a6289cf814d8d1c0e33d2033d30",
+  "baseline": "5776f5f2",
+  "snapshot": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-existing-text-s6lx6s4d",
+  "full": {
+    "passed": 4585,
+    "Native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.96,
+    "seconds": 133.23
+  },
+  "focused": {
+    "passed": 154,
+    "seconds": 1.21
+  },
+  "Ruff_format_files": 7,
+  "whole_original_ASTs_restored": 3,
+  "source_controls_passed": 7,
+  "same_existing_known_file_IO_sites": 4,
+  "packaged_runtime_bytes_unchanged": true,
+  "rebuild_needed": false,
+  "text_fields": 7,
+  "stdout_numeric_schema": 33,
+  "stdout_boolean_schema": 34,
+  "stdout_case_limit": 3,
+  "stdout_frame_limit": 4,
+  "stdout_bytes_limit": 16384,
+  "pure_constants_three_functions_and_emitter_projection_verified": true,
+  "workflow_lint": "passed",
+  "acceptance_map": "complete",
+  "Native_client_invocations": 0,
+  "private_logs": {
+    "task028-review-existing-text-full.log": {
+      "bytes": 59249,
+      "sha256": "5995c075d055b2dea8f1fb0552260a27aa48cc1126494eaf3043347eded828ee"
+    },
+    "task028-review-existing-text-focus.log": {
+      "bytes": 260,
+      "sha256": "f4a8dd027aee6de61fd74bc9cc2f13fa8ca2c67a3df19fc23c4faa670a3e9035"
+    }
+  }
+}

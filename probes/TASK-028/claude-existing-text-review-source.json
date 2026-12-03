@@ -1,0 +1,23 @@
+{
+  "baseline": "5776f5f2",
+  "numeric_schema": 33,
+  "boolean_schema": 34,
+  "text_fields": [
+    "cli_status",
+    "cli_transport",
+    "cli_reason",
+    "cli_error_code",
+    "mcp_consent_region",
+    "channel_capture_status",
+    "channel_helper_lines"
+  ],
+  "checks": {
+    "whole_controller_original_AST_only_existing_frame_result_diagnostic_arguments": true,
+    "whole_common_publisher_original_AST_only_optional_Claude_text_validation": true,
+    "whole_runner_original_AST_only_same_text_validator_numeric_boolean_and_limits_unchanged": true,
+    "all_existing_projection_functions_unchanged_except_private_file_status_and_existing_CLI_text": true,
+    "same_four_known_file_IO_sites_no_directory_walk_or_new_read": true,
+    "all_retained_reason_strings_are_exact_existing_product_literals": true,
+    "entire_runtime_all_other_fixtures_capsules_deadlines_holds_workflows_specs_byte_identical": true
+  }
+}
