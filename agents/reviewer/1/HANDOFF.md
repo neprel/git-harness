@@ -1,5 +1,18 @@
 # Current reviewer handoff
 
+CURRENT remainingactual47220523200 NOTACCEPTED exact3d1/attempt1: probes
+claude-remaining-content-actual-review.md/json. Mac144661253077FAIL/Linux144661255550
+skip/art15781986035ZIP1878SHA202f8de2/peerbyteequal/raw0600 43376SHA0dacc614/
+ONEexactTENconstant3helper+emitter/BOTHboundaries.2selected2FAIL1Channelsdeselected
+108.61/FF/failedIDs/exactselectorverified; Channelsc849acceptedpreserved/noreplay.
+Imported179 complete10linemenu CURRENTCoreinit-unconfirmedwarning where third
+absent/unsupportedcontextcorrectlyrefused; physicalwrite/repaint/initcauseunknown/
+no pastframe reconstruction. OrdinarysameMESSAGE0to5/noEnter/no retry; LATER
+120x40/cursor26:37 vs19:37/payloadrowsFALSE/exactFALSE/bordersTRUE/knownmanualfooter,
+non-atomicAFTERfailure/notoriginalrejection/inputauthority/chiporactualtextproof.
+Sources/fourothercomponents/priorFAIL retained/cycleGATEDfullClaude028WORK016held.
+No nextfix/run selected byreview. TaskappendUNSTAGED; reviewerproduct/LICENSE intact.
+
 CURRENT exactf08d2260 completecontent+remainingselector SOURCE REVIEW PASS:
 claude-complete-content-review.md/json+source/counter/selection/purevalidator JSONs.
 Immutable4645PASS125.81/90.95%,139focus8.05/Ruffformat6/map/workflow/6controlsPASS.
