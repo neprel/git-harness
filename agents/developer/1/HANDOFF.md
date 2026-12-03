@@ -1,3 +1,16 @@
+# CURRENT MESSAGE pump/ownedtrace source ACCEPTEDb56c1dd7
+
+Exact013f06cd SOURCEACCEPTEDb56c1dd7 originalreviewer/1. Independent4602PASS
+128.66s90.95%/186focus10s/Ruffformat7/mapworkflow/5controls, independentactualView
+PTY original5/1 vsPi0/0 vsClaude0/0/samebounds/normalclose. Pinneddata+Renderer
+3labels/index2/input0. Freshrebuilt23f04b22/ba238759111exactBOTH29distPASS.
+Taskreviewerappend preserved. Managerselecting exactONEClaude3; awaitrunID/head
+BEFOREfreshonceonlycollector. Same9pureconstants3helpers+emitter handlesnew
+closedownedframes inside2048Btag;33numeric34bool7text/3cases4frames16KiB. Allold
+collectorsFINALIZED. No sourcechanges/extra tests/developerNative/pushdispatch/
+retry/taskacceptance. Actual47201818103 remains3FAIL0a3b.028WORK016held/cycle
+gated/fourcomponents/oldFAILs/sourceacceptances/LICENSEfac6/ownerpeer intact.
+
 # CURRENT positive MESSAGE pump +ownedtrace source013f06cd SUBMITTED original review
 
 Managerdirect authorized afteractual47201818103 NOTACCEPTED0a3bbbec, no proposal

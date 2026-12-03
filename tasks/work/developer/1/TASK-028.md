@@ -5373,3 +5373,19 @@ Same ordinary actor262144B/requester0.6s/callback2s: no pump exit5/actor1, exact
 Pinned data-only source SHA verified/no execution: all3 existing labels exact/default no; classic pointer/gap and alternate numbered renderer inspected. Actual active branch and missing third/selected text unknown. Ordinary output-only Renderer split UTF8 counter preserves all labels/selected2/zero inputs. Consent parser/capture unchanged; no guessed correction. Existing optional tag now also keeps null or <=64 closed owned file/line pairs from SAME traceback64walk; original deepest site/code retained. Real serve/capture controls distinguish pre-call vs inner expiry chains with all real queries denied; chains survive known-file/artifact/stdout. Tag bound256->2048B solely for chain, knownfile1MiB/four I/O sites/33numeric34bool7textfields/3cases4frames16KiB unchanged. No new stages/timers/queries/functional runtime behavior.
 
 Verification4602 PASS120.06s/90.95%,18 Native deselected/61 warnings;186 focused PASS1.19s/17new;Ruffformat7/map/workflow/5sourcecontrols PASS. Fresh wheel23f04b22a122dbf9f8beb27482889923c04b4b550e6ce631abecc4be6d6ca97a/sdistba2387595484ab97238fdb42697130696f1a57ba4c0e0dfec6c9fea4cd8c515c,111 runtime files exactBOTH/29 isolateddistribution PASS. Initial probe import-path/format findings corrected before verification. No Native/paid inference. Original reviewer coherent SOURCE/counter review requested BEFOREmanagerONEactual. No actual/task acceptance/source cause fix claim/retry; old collectorsFINALIZED/oldFAILs/four components retained/028WORK016held/cycle gated/LICENSEfac6/ownerpeer preserved.
+
+
+### Independent MESSAGE pump/owned chain source acceptance — reviewer/1
+
+Exact013f06cd SOURCE REVIEW PASS;
+[review](../../../../probes/TASK-028/claude-pump-chain-review.md).
+Immutable4602PASS128.66/90.95%,186focus10.00/Ruffformat7/map/workflow/5controls PASS.
+IndependentactualView PTY no-pump5/1 vsPi0/0 vsClaude0/0/samebounds/normalclose;
+pinneddata+Renderer3labels/index2/zero input verified. Not hostedcause/menuproof.
+PositiveMESSAGE onecallback/mainpump/join/Pierror precedence only; originalargs/
+root/group/input/bounds/negative/holds unchanged. ExistingTB64chain (file,line)
+inside2048Btag/fourIOsites/1MiB/33numeric34bool7text/3case4frame16KiB; pre vsinner
+Budget chains tests PASS/no newqueries/identity/stage changes.111runtimeexactBOTH/
+hashessame/29distPASS. NoNative/actualacceptance; manager exactONEClaude3 next.
+Prior0a3bFAIL/source53435776527935098e61eb/fourcomponents retained/cycleGATEDClaude/
+TASK028WORK016held. AppendUNSTAGED preserve nextpeer metadata; product/LICENSE intact.
