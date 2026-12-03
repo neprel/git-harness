@@ -1,3 +1,23 @@
+# CURRENT exact47192315086 FINAL3FAIL286.40s; original result review NEXT
+
+Evidence probes/TASK-028/hosted-intel-claude-failure-details/result.md +agreement.
+Exact5776f5f2eb2286aabe39a65c6879b0b9a1af00bc attempt1/
+Mac144560866983FAIL/Linux144560869812directskip. Art15768322313 ZIP1720B
+SHA c3ef2afc06441c39f47543b127aafd45698e5b5cde87df2ef3bfe8e6ebbdfab8.
+3tests3FAIL0error0skip/exit1/ONEclosedstdout0unavailable/exact33numeric34bool
+projection+ASTmaxMINmatch (exit0/count0preserved). Private0600raw46860B verified
+SHA dd799ffa799756098397724f66b3b1787b767508d7df744afce714bf3902d6ca.
+/tmp/task028-save-claude-failure-details-result.py FINALIZED NEVERrerun.
+OrdinaryRuntimeError475 CLIkind2op4 expected0actual5=completedCoreMESSAGE
+timeoutORuncertaindelivery; innerreason/actualadmissionUNKNOWN; lastpositive
+view/owner cache notlaterproof. ImportedRuntimeError139 optioncounts1/1/0,
+thirdnormalizedlabelabsent, failingtext/prefix/wrap/transientcauseUNRETAINED.
+ChannelsregFNFcall1/wait651/onboard672/MAIN0; ALL8tagfieldsNULL; whyparserlacks
+acceptedtagUNRETAINED. NOcarrypriorphase3forward/nohelperneverran-orformatter
+failureclaim. Needscopedevidencecommit->ORIGINALreviewer+manager native AFTER
+taskupdate. No newfix/retry/Native/run. AlloldFAIL/sourceacceptances/fourcomponents
+retained/028WORK016held/cycleGATED/LICENSEfac6/ownerpeerchanges preserved.
+
 # CURRENT managerONEactual47192315086 RUNNING exact5776f5f2; collectorREADY
 
 Exact5776f5f2eb2286aabe39a65c6879b0b9a1af00bc attempt1/

@@ -1,0 +1,44 @@
+{
+  "head_sha": "5776f5f2eb2286aabe39a65c6879b0b9a1af00bc",
+  "source_sha256": {
+    "works/tests/native/claude/controller.py": "572d9eb876e5708f2b2bbdc13f880af0a034803416ae731bdf1d45875366431a",
+    "works/tests/native/claude/failure_projection.py": "28e10217aaef480db232ec48dbbf82764422ad26be87c8b4befd1dab79afd85b",
+    "works/src/git_harness/harnesses/claude/channel_server.py": "e10ffe384a1aa06ca090f41838a2051b8ac7453f2e6c1da5121f448cdea7495e",
+    "works/scripts/run_native.py": "0097bab9f08efa03aa572b39732fa1c3e3f4a6f1ff2c21adc66f15c0d049b58b"
+  },
+  "ordinary": {
+    "source_file": "controller.py",
+    "source_line": 475,
+    "command_kind": 2,
+    "command": "isolated Core CLI",
+    "operation": 4,
+    "operation_name": "message",
+    "expected_exit": 0,
+    "actual_exit": 5,
+    "meaning": "completed Core message returned timeout or uncertain delivery exit; inner reason/admission outcome unretained"
+  },
+  "imported": {
+    "source_file": "controller.py",
+    "source_line": 139,
+    "source_function": "managed_mcp_selection",
+    "option_counts": [
+      1,
+      1,
+      0
+    ],
+    "meaning": "expected third normalized option absent, first two exact once; cause/selected-prefix/failing-frame unretained"
+  },
+  "channels": {
+    "latest_selection_call": 1,
+    "missing_registration": true,
+    "phase": null,
+    "type": null,
+    "site": null,
+    "code": null,
+    "file": null,
+    "line": null,
+    "meaning": "all eight optional known-file parser fields unknown; missing/malformed/conflicting/truncated/unavailable tag cannot be distinguished",
+    "prior_capture_site_not_carried_forward": true
+  },
+  "actual_acceptance": false
+}
