@@ -131,11 +131,17 @@ class Handler(BaseHTTPRequestHandler):
 def serve(wire, stopped):
     """Wait for normal handshake/publication; no registration adoption after SID change."""
     timeout = duration(DEFAULTS.timeout)
-    budget = Budget(timeout)
+    budget = Budget(2 * timeout)
+    startup_deadline = budget.deadline + timeout
     try:
         while not wire.ready.wait(min(0.1, budget.remaining())):
             if stopped.is_set():
                 return
+        if stopped.is_set():
+            return
+        budget.remaining()  # Readiness must still be inside its overall cap.
+        budget = Budget(timeout)
+        budget.deadline = min(budget.deadline, startup_deadline)
         from .. import HARNESSES
 
         with Ingress(wire) as server:

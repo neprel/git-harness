@@ -1,3 +1,20 @@
+# CURRENT Channels startup SELECTED implementation SOURCE READY original coherent review
+
+Managerexplicit30ready+15pub/TOTAL45 implementationauthorized, no furtherproposal
+gate. Runtimechannel_server.serveONLY: ready2*DEFAULT +originalabsolute45,
+postwaitstop/expirychecks, freshpubDEFAULTclamped45; retriesneverreset. Wire/main/
+identity/optin/capturepublish/shutdown/cleanup unchanged. Knownlegalwire32 still
+servicerefused explicitcap, NOTall-wirecoverage/hostedcauseproof. See probes/TASK-028/
+claude-channel-startup-implementation.md/source.json/distribution.json.
+137focusPASS2.95s/4448fullPASS125.36s18NativeDeselected61warnings90.90%;19newtests/
+Ruffformat/map/workflow/wholeoriginalserverASTreverse+wireexact PASS. Freshwheel
+67427bad/sdist52754378 all111runtimeexact29isolateddistPASS. Historicaldist0.1
+retained; ambiguousshared-dir verifier initialrefusal and teststdiofixture4FAIL
+corrected/recorded. Need scopedsourcecommit then ORIGINALreviewer+manager native
+forcoherentreviewWITH0bbSOURCEACCEPTED098e91e5 diagnostics BEFOREmanagerONEactual.
+NoNative/pushdispatch/run/taskacceptance. Prior3FAIL/fouracceptedcomponents
+retained/028WORK016held/cycleGATED/LICENSEfac6/ownerpeerchangespreserved.
+
 # CURRENT Channels bounded proposal READY original reviewer disposition BEFORE EDIT
 
 probes/TASK-028/claude-channel-budget-proposal.md +candidatecounter/json.

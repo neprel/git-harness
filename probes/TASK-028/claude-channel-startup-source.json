@@ -1,0 +1,12 @@
+{
+  "baseline": "821341a5",
+  "server_whole_original_AST_restored": true,
+  "server_before_sha256": "de2663f7ecd9ab5e5ea5726387741ea5a19eb8111ab67d624f579dd39c2ba14f",
+  "server_after_sha256": "cd78b0dfa0aa828d9ac3ad279af19c1cb235d0c57e44e74ee3020d9533515680",
+  "wire_byte_identical": true,
+  "wire_sha256": "2324ddc4386dbaac682465fe8eb20445e6d04a26555e21583acdb4c4452d92b5",
+  "only_runtime_workflow_fixture_support_change": [
+    "works/src/git_harness/harnesses/claude/channel_server.py"
+  ],
+  "original_capture_publish_retry_ingress_main_EOF_shutdown_AST_unchanged": true
+}
