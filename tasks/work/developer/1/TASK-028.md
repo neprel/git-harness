@@ -3008,3 +3008,33 @@ TESTONLY already-called selection/current/knownwriter caught-error fixedphase/
 kind/site scalars ifneeded, exactcalls/results/exceptions/budgets unchanged;
 no productinterfacechange/newrun/behaviorfix/guardweakening. TASK028WORK/016held/
 oldPiFAIL/Agy902OC11878/LICENSE retained.
+
+
+### Pi unknown probe: narrow existing-call exception observation
+
+Authorize TESTONLY wrappers over existing select/current/known_activity calls,
+record FIRST caught closed phase/type/site and rethrow SAME exception. Reuse
+existing helper classifier; map returned refusal reason only when already
+available, no repeated predicates/new queries/reason inference. Preserve exact
+call order/results/unknown/cleanup and precleanup snapshot/privacy/bounds.
+No product ProbeResult/CLI/logger/interface/budget/framework change. Meaningful
+actual probe-path exception/order/firstfailure/unknown controls to original
+reviewer before next actual run. No product fix/cause guess/new run now.
+
+
+### Pi TESTONLY existing probe-call observation source — developer/1
+
+Manager-approved wrappers ONLYexisting select/current/known_activity slots,
+exactcallback once/arguments/result and SAMEexception rethrow. FIRSTcaughtamong
+these calls PERstate sample; resetNone/newmetadata can'toverwritefirst, existing
+precleanup snapshotretainsfailedfacts. Closedphase/kind/site/line/caller reuses
+helperclassifier +test-only ProtocolError14/managedsite12; no raw/extraquery/read/
+clock/poll/retry/reasonpredicate/productProbeResult/CLI/logger/budget change.
+[Scope/repro/evidence](../../../../probes/TASK-028/pi-probe-observation.md).
+658PASS7.99s/Ruff3/wholecontrollerASTreversalPASS. RealManagedAdapterprobe path
+success/currentUNKNOWN/selecterror/unchangederror baseline vsobserved exact
+ProbeResult+callorder; firstcurrentfailure survivesfallback, metadata/sinkfail
+preservesexception. Privacy/bounds/unknown/reset/precleanup controlsPASS; newpublic
+sample350B underunchanged16KiB. ALLproduct/otherfixture/runner/workflow unchanged.
+Originalreviewer coherent exactsource beforemanageractual; no Native/run/retry/
+push/dispatch/causeguess/fixPASS. TASK028WORK/016held/oldproofs/LICENSE retained.

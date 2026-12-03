@@ -497,7 +497,7 @@ def test_existing_state_facts_preserve_unknown_results_and_exact_query_order(
     native_session = object()
     namespace = {
         "target": target,
-        "report": {"failure_observation": {"frame_stable": False}},
+        "report": {"failure_observation": {"frame_stable": False, "probe_error_phase": 2}},
         "read_registration": lambda value: calls.append("read") or {"private": "PRIVATE_PAYLOAD"},
         "registered_owner": lambda *args: (
             calls.append("owner"),
@@ -527,6 +527,7 @@ def test_existing_state_facts_preserve_unknown_results_and_exact_query_order(
     assert facts["probe_available"] is (available if present and owner and alive is True else None)
     assert facts["probe_idle"] is expected
     assert facts["frame_stable"] is False and "PRIVATE_PAYLOAD" not in json.dumps(facts)
+    assert facts["probe_error_phase"] is None
 
 
 def test_pump_exports_only_existing_closed_warning_and_trust_facts(view_class, tmp_path):
@@ -574,6 +575,10 @@ def test_failure_snapshot_before_cleanup_preserves_original_renderer_and_unknown
         "probe_available": None,
         "frame_stable": False,
         "cursor_row": 0,
+        "probe_error_phase": 2,
+        "probe_error_kind": 14,
+        "probe_error_site": 6,
+        "probe_error_line": 151,
     }
     report = {"result": "failed", "failure_observation": dict(original)}
     clocks = []
@@ -585,6 +590,10 @@ def test_failure_snapshot_before_cleanup_preserves_original_renderer_and_unknown
             frame_stable=True,
             cursor_row=9,
             renderer_failed=True,
+            probe_error_phase=3,
+            probe_error_kind=8,
+            probe_error_site=4,
+            probe_error_line=999,
         )
 
     namespace = {
@@ -771,3 +780,168 @@ def test_pump_parses_only_bounded_fixed_helper_metadata(view_class, suffix, expe
         assert "PRIVATE_PAYLOAD" not in json.dumps(facts)
     finally:
         view.close()
+
+
+@pytest.fixture
+def probe_observation():
+    from git_harness.harnesses.pi import protocol, registration
+
+    path = Path(__file__).parents[1] / "native/pi/controller.py"
+    functions = [
+        node
+        for node in ast.parse(path.read_text()).body
+        if isinstance(node, ast.FunctionDef)
+        and node.name in {"_probe_error_metadata", "_observe_probe_call"}
+    ]
+    namespace = {
+        "registration": registration,
+        "protocol": protocol,
+        "report": {"failure_observation": {}},
+    }
+    exec(compile(ast.Module(body=functions, type_ignores=[]), str(path), "exec"), namespace)
+    return namespace
+
+
+def test_probe_observer_preserves_exact_return_arguments_and_order(probe_observation):
+    calls = []
+    marker = object()
+
+    def callback(*arguments, **options):
+        calls.append((arguments, options))
+        return marker
+
+    wrapped = probe_observation["_observe_probe_call"](2, callback)
+    argument = object()
+    assert wrapped(argument, phase="synthetic") is marker
+    assert calls == [((argument,), {"phase": "synthetic"})]
+    assert probe_observation["report"]["failure_observation"] == {}
+
+
+@pytest.mark.parametrize(
+    "error",
+    [ValueError("PRIVATE_PAYLOAD"), OSError("PRIVATE_PAYLOAD"), RuntimeError("PRIVATE_PAYLOAD")],
+)
+def test_probe_observer_rethrows_same_exception_and_retains_first_only(probe_observation, error):
+    def failure():
+        raise error
+
+    callback = probe_observation["_observe_probe_call"](2, failure)
+    with pytest.raises(type(error)) as caught:
+        callback()
+    assert caught.value is error
+    facts = probe_observation["report"]["failure_observation"]
+    first = dict(facts)
+    second_error = KeyError("SECOND_PRIVATE_PAYLOAD")
+
+    def later():
+        raise second_error
+
+    with pytest.raises(KeyError) as second:
+        probe_observation["_observe_probe_call"](3, later)()
+    assert second.value is second_error and facts == first
+    assert facts["probe_error_phase"] == 2
+    assert "PRIVATE_PAYLOAD" not in json.dumps(facts)
+    assert len(json.dumps(facts)) < 256
+
+
+def test_probe_observer_metadata_failure_cannot_replace_original(probe_observation):
+    error = ValueError("PRIVATE_PAYLOAD")
+
+    def failure():
+        raise error
+
+    def failed_metadata(*arguments):
+        raise RuntimeError("PRIVATE_METADATA")
+
+    probe_observation["_probe_error_metadata"] = failed_metadata
+    with pytest.raises(ValueError) as caught:
+        probe_observation["_observe_probe_call"](1, failure)()
+    assert caught.value is error
+    facts = probe_observation["report"]["failure_observation"]
+    assert facts["probe_error_phase"] == 1
+    assert all(value is None for key, value in facts.items() if key != "probe_error_phase")
+    assert "PRIVATE" not in json.dumps(facts)
+
+
+def test_probe_observer_broken_observation_sink_cannot_replace_original(probe_observation):
+    class Broken(dict):
+        def update(self, *arguments, **options):
+            raise OSError("PRIVATE_SINK")
+
+    probe_observation["report"]["failure_observation"] = Broken()
+    error = RuntimeError("PRIVATE_PAYLOAD")
+
+    def failure():
+        raise error
+
+    with pytest.raises(RuntimeError) as caught:
+        probe_observation["_observe_probe_call"](3, failure)()
+    assert caught.value is error
+
+
+@pytest.mark.parametrize(
+    "filename,error,kind,site",
+    [
+        ("/synthetic/git_harness/harnesses/pi/managed.py", "history", 8, 12),
+        ("/synthetic/git_harness/harnesses/pi/protocol.py", "protocol", 14, 6),
+        ("/synthetic/git_harness/harnesses/pi/activity.py", "unknown", None, 4),
+        ("/PRIVATE_PAYLOAD/unrelated.py", "unknown", None, None),
+    ],
+)
+def test_probe_caught_metadata_is_closed_and_source_only(
+    probe_observation, filename, error, kind, site
+):
+    from git_harness.harnesses.pi import protocol
+    from git_harness.history import HistoryConflict
+
+    errors = {
+        "history": HistoryConflict("PRIVATE_PAYLOAD"),
+        "protocol": protocol.ProtocolError("PRIVATE_PAYLOAD"),
+        "unknown": Exception("PRIVATE_PAYLOAD"),
+    }
+    namespace = {"error": errors[error]}
+    exec(compile("def fail():\n    raise error\n", filename, "exec"), namespace)
+    with pytest.raises(type(errors[error])) as caught:
+        probe_observation["_observe_probe_call"](2, namespace["fail"])()
+    assert caught.value is errors[error]
+    facts = probe_observation["report"]["failure_observation"]
+    assert facts["probe_error_kind"] == kind
+    assert facts["probe_error_site"] == site
+    assert facts["probe_error_line"] == (2 if site else None)
+    assert "PRIVATE" not in json.dumps(facts)
+
+
+@pytest.mark.parametrize(
+    "metadata",
+    [
+        (0, 1, 1, 1000000, 0, 0),
+        (0, 15, 1, 10, 0, 0),
+        (0, 1, 13, 10, 0, 0),
+        (0, 1, 1, "PRIVATE_PAYLOAD", 0, 0),
+        (0, True, 1, 10, 0, 0),
+        (0, 0, 0, 0, 0, 0),
+    ],
+)
+def test_probe_malformed_or_unknown_metadata_never_leaks_or_invents(
+    probe_observation, monkeypatch, metadata
+):
+    monkeypatch.setattr(probe_observation["registration"], "_error_diagnostic", lambda *a: metadata)
+    result = probe_observation["_probe_error_metadata"](Exception("PRIVATE_PAYLOAD"))
+    assert result == (None,) * 5
+
+
+def test_probe_truncated_traceback_never_invents_managed_site(probe_observation):
+    namespace = {"error": RuntimeError("PRIVATE_PAYLOAD")}
+    exec(
+        compile(
+            "def recurse(n):\n    if n: return recurse(n-1)\n    raise error\n",
+            "/synthetic/git_harness/harnesses/pi/managed.py",
+            "exec",
+        ),
+        namespace,
+    )
+    try:
+        namespace["recurse"](40)
+    except RuntimeError as error:
+        result = probe_observation["_probe_error_metadata"](error)
+    assert result == (13, None, None, None, None)

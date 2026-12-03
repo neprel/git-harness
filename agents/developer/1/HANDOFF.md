@@ -1,3 +1,20 @@
+# CURRENT TASK028 Pi TESTONLY probe-call observation ready originalreview
+
+Managerapproved wrappers ONLYexistingactivity.select/current/known_activity
+phase1/2/3 callbackonce/exactargs/results/SAMEexception rethrow. FirstcaughtAMONG
+these calls PERstate sample resetNone; existingprecleanup snapshotretainsfailed
+facts. Sixboundedscalars phase/kind/site/line/caller/line reusehelperclassifier+
+test-only ProtocolError14/managedsite12 unknownNone.32framebound/lastKNOWNsites,
+notfirstever/absolutefatalcause. No raw/newquery/read/clock/poll/retry/reasonpredicate/
+productProbeResult/CLI/logger/budget/framework change.658PASS7.99/Ruff3/whole
+controllerASTreversal/productotherfixture runnerworkflowbytesunchanged. Actual
+ManagedAdapterprobe path withfakes baselinevsobserved exactresult/callorder for
+success/currentunknown/selecterror/unchangederror; firstfailure+sameexception/
+metadatafail/sinkfail/privacy/bounds/reset/precleanupPASS; publicsample350B<16KiB.
+probes/TASK028/pi-probe-observation.md+repro/logs. Exactsource originalreviewer
+beforemanageractual/no Native/localclient/newrun/retry/push/dispatch/causeclaim.
+OldPiFAIL/Agy902OC11878/028WORK/016held/LICENSEfac6 retained.
+
 # CURRENT TASK028 Pi47050248564 FAIL busyprobeUNKNOWN afterregistration+seed
 
 Exact866612a2/art15692439392/ZIP1eb6a877 verified1FAIL68.40/no165timeout.

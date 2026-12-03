@@ -22,7 +22,7 @@ from git_harness.defaults import Environment
 from git_harness.delivery import DeliveryStatus, deliver
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
-from git_harness.harnesses.pi import native, read_context
+from git_harness.harnesses.pi import activity, managed, native, protocol, read_context, registration
 from git_harness.history import EventKind, HistoryStore, SourceIdentity
 from git_harness.processes import ProcessIdentity, read_workers, stop_workers
 from git_harness.session import (
@@ -335,6 +335,81 @@ class View:
                 os.close(self.master)
 
 
+def _probe_error_metadata(error):
+    # Existing helper enums: kind1..13/site1..11; test-only additions below.
+    _, kind, site, line, caller, caller_line = registration._error_diagnostic(error, ())
+    if isinstance(error, protocol.ProtocolError):
+        kind = 14
+    if not site:
+        # managed.py is outside the helper table. Supplement only an otherwise
+        # unknown site, using the same bounded already-caught traceback.
+        points = []
+        frame = error.__traceback__
+        for _ in range(32):
+            if frame is None:
+                break
+            if (
+                frame.tb_frame.f_code.co_filename.replace("\\", "/").endswith(
+                    "/git_harness/harnesses/pi/managed.py"
+                )
+                and 0 < frame.tb_lineno <= 999999
+            ):
+                points.append(frame.tb_lineno)
+            frame = frame.tb_next
+        if frame is None and points:
+            site, line = 12, points[-1]
+            if len(points) > 1:
+                caller, caller_line = 12, points[-2]
+    values = (kind, site, line, caller, caller_line)
+    limits = (14, 12, 999999, 12, 999999)
+    if any(
+        type(value) is not int or not 0 <= value <= limit
+        for value, limit in zip(values, limits, strict=True)
+    ):
+        return (None,) * 5
+    return tuple(value or None for value in values)
+
+
+def _observe_probe_call(phase, callback):
+    def observed(*arguments, **options):
+        try:
+            return callback(*arguments, **options)
+        except Exception as error:
+            try:
+                facts = report["failure_observation"]
+                if facts.get("probe_error_phase") is None:
+                    metadata = (None,) * 5
+                    try:
+                        metadata = _probe_error_metadata(error)
+                    except Exception:
+                        metadata = (None,) * 5
+                    facts.update(
+                        zip(
+                            (
+                                "probe_error_phase",
+                                "probe_error_kind",
+                                "probe_error_site",
+                                "probe_error_line",
+                                "probe_error_caller",
+                                "probe_error_caller_line",
+                            ),
+                            (phase, *metadata),
+                            strict=True,
+                        )
+                    )
+            except Exception:
+                pass  # Optional observation cannot replace the caught exception.
+            raise
+
+    return observed
+
+
+# Observe existing calls only. Native/probe callbacks and their order stay intact.
+activity.select = _observe_probe_call(1, activity.select)
+managed.current = _observe_probe_call(2, managed.current)
+activity.known_activity = _observe_probe_call(3, activity.known_activity)
+
+
 def state():
     facts = report["failure_observation"]
     present = target.path.exists()
@@ -344,6 +419,12 @@ def state():
         owner_alive=None,
         probe_available=None,
         probe_idle=None,
+        probe_error_phase=None,
+        probe_error_kind=None,
+        probe_error_site=None,
+        probe_error_line=None,
+        probe_error_caller=None,
+        probe_error_caller_line=None,
     )
     if not present:
         return None

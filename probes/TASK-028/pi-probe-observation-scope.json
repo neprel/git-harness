@@ -1,0 +1,11 @@
+{
+  "result": "passed",
+  "base": "29acd0b8",
+  "entire_controller_execution_AST_restored": true,
+  "only_three_existing_call_slots_wrapped": true,
+  "all_product_fixtures_runner_workflow_filter_budgets_unchanged": true,
+  "public_sample_bytes": 350,
+  "unchanged_failure_report_limit": 16384,
+  "sample_only_scalars_with_false_unknown_preserved": true,
+  "native_client_invocations": 0
+}

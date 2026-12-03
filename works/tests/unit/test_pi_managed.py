@@ -1,10 +1,12 @@
 """Private Pi source composition with synthetic SDK replies and native fixtures."""
 
+import ast
 import json
 import os
 import sys
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 
 import psutil
 import pytest
@@ -272,3 +274,76 @@ def test_socket_loss_during_owner_exit_does_not_hide_existing_transcript(scope, 
     with pytest.raises(HistoryConflict, match="transcript absence"):
         managed.ManagedAdapter().read_history(ReadHistoryRequest(session, 2))
     assert file.is_file() and file.read_bytes() == original
+
+
+@pytest.mark.parametrize(
+    "mode,phase",
+    [("success", None), ("current-unknown", 2), ("select-error", 1), ("unchanged-error", 3)],
+)
+def test_test_only_observation_preserves_real_probe_path_and_first_failure(
+    scope, monkeypatch, mode, phase
+):
+    from git_harness.harnesses.pi import activity, registration
+
+    session, value, _, _ = scope
+    path = Path(__file__).parents[1] / "native/pi/controller.py"
+    functions = [
+        node
+        for node in ast.parse(path.read_text()).body
+        if isinstance(node, ast.FunctionDef)
+        and node.name in {"_probe_error_metadata", "_observe_probe_call"}
+    ]
+    namespace = {
+        "registration": registration,
+        "protocol": protocol,
+        "report": {"failure_observation": {}},
+    }
+    exec(compile(ast.Module(body=functions, type_ignores=[]), str(path), "exec"), namespace)
+    calls = []
+
+    def unchanged():
+        calls.append("unchanged")
+        if mode == "unchanged-error":
+            raise HistoryConflict("PRIVATE_CHANGED")
+
+    selected = SimpleNamespace(references=(session,), unchanged=unchanged)
+
+    def select(request):
+        calls.append("select")
+        if mode == "select-error":
+            raise HistoryConflict("PRIVATE_SELECTION")
+        return selected
+
+    def exchange(selected_session, operation, timeout, **options):
+        assert selected_session == session and operation == "probe" and options == {}
+        assert 0 < timeout <= 5
+        calls.append("exchange")
+        return {
+            "status": "unknown" if mode == "current-unknown" else "current",
+            "native": value.copy(),
+        }
+
+    monkeypatch.setattr(protocol, "exchange", exchange)
+    monkeypatch.setattr(activity, "select", select)
+    monkeypatch.setattr(activity, "process_alive", lambda process: calls.append("alive") or True)
+    request = ProbeRequest(session, 5, registration_path=Path("/synthetic/registration"))
+    baseline = managed.ManagedAdapter().probe(request)
+    baseline_calls = list(calls)
+    calls.clear()
+    observe = namespace["_observe_probe_call"]
+    monkeypatch.setattr(activity, "select", observe(1, activity.select))
+    monkeypatch.setattr(managed, "current", observe(2, managed.current))
+    monkeypatch.setattr(activity, "known_activity", observe(3, activity.known_activity))
+    actual = managed.ManagedAdapter().probe(request)
+    assert actual == baseline
+    assert calls == baseline_calls
+    facts = namespace["report"]["failure_observation"]
+    if phase is None:
+        assert actual.available is True and actual.safe_queue is True and facts == {}
+    else:
+        assert actual.available is None and actual.status is Activity.UNKNOWN
+        assert facts["probe_error_phase"] == phase and facts["probe_error_kind"] == 8
+        if phase == 2:
+            assert facts["probe_error_site"] == 12
+            assert "exchange" in baseline_calls and baseline_calls.count("exchange") == 2
+    assert "PRIVATE" not in json.dumps(facts)
