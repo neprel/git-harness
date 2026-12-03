@@ -1,3 +1,23 @@
+# CURRENT remaining actual47227977676 FINAL2FAIL105.33s; evidence prepared
+
+Exact8400259ba864de3526e6961e4ade78996583f456 attempt1/Mac144687230882FAIL/
+Linux144687232664directskip. probes/TASK-028/hosted-intel-claude-core-capture/
+result.md +mapping/selection/agreement.2selected2FAIL1Channelsdeselected.
+ONEclosedstdout0unavailable/exactTENconstants3helpers+emitter/eightfields/
+33numeric34bool/minima/bothbounds. Art15784183428ZIP1694SHA66414660...;
+raw46430B0600SHA4219155e... verified. CollectorFINALIZED NEVERrerun.
+Both completedMESSAGEcontroller577 expected0/actual5 uncertain/tmux/textpasted
+unverified; noEnterafterrefusal/noretry. Importedbeyondpriormenu toMESSAGE.
+LATERwholeboundedcomposer rows literally ^[[200~payload^[[201~ BOTHcases,
+ASCIIcaret/brackets notESC. Cursor+7 exactsuffix ordinary26vs19/import23vs16.
+Exactrows/cursor/matcherFALSE, bordersTRUE/manualfooter. No collapsedchip.
+Separateexistingcleanupreads AFTERfailure/metadata/beforekill:NOTatomic/
+originalreject/inputauthority. Conversionmechanism/originalsubpredicateunknown.
+Next submit exact evidence to originalreviewer+manager AFTERscopedcommit.
+Then ordinary rawPTY/tmux counter may test explicitframing mechanism ifmanager
+authorizes sourcelead; no guessedfix/matcherstrip/Native/retry. Channelsc849/
+fourpasses preserved/no replay.028WORK016held/fullClaudegate/LICENSEfac6/peerintact.
+
 # CURRENT remaining2actual47227977676 RUNNING exact8400259b; collectorREADY
 
 Exact8400259ba864de3526e6961e4ade78996583f456 attempt1/
