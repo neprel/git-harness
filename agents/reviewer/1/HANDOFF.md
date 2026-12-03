@@ -5,6 +5,14 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK028 CodexSOURCE READY52f1690f/reviewf461f30f (sameworks/.github):
+129CIreleasePASS0.63/Ruffformat1/workflow/map. WholeMacjob exact7077; remainder
+wholeworkflow exact0c08/Linux90/dispatchschema unchanged. Product/Native/runner/
+support exact0c inclaccepted930.1case1089-1097-1134/job30/quotas/oracles unchanged;
+ClaudeWIPexcluded. works575e2512a398d5e53e54bafe9e7caeb795bacdfe/.github9b86bfa6462841f7ca3aecfa838609e6e0a3989c.
+Taskreview committed/peersnative notified. Managercoordinates nextONEactual;
+no reviewerdispatch/causeclosure/Nativeacceptance/guaranteedfit.028WORK/016held.
+
 CURRENT TASK028 mockHTTP SOURCE ACCEPT930e6ae1/review0c082266:4117PASS18Native
 Deselected90.67%123.10s/90focused8.68/Ruffformat3/workflow. Ordinary oldpartialline
 blocked independently93fca6ab; afterreturns/allknownnon-daemonjoins BEFOREclient
