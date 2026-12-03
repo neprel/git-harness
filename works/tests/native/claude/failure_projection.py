@@ -1,7 +1,9 @@
 """Optional failed-case facts only; never Native identity or input authority."""
 
+import json
 import math
 import os
+import re
 import stat
 import subprocess
 import sys
@@ -10,6 +12,239 @@ from pathlib import Path
 
 from git_harness.harnesses.claude import metadata
 from git_harness.harnesses.claude.history import _json
+
+_CLI_REASONS = {
+    "registered runtime is obsolete",
+    "runtime ownership is unverified",
+    "registered runtime changed",
+    "selected harness is unsupported",
+    "expected activation binding is missing or changed",
+    "session availability is unknown",
+    "session is offline",
+    "session cannot safely accept input",
+    "native admission is uncertain",
+    "Claude native channel is unavailable; safe tmux only",
+    "Claude channel made no native write",
+    "Claude channel write is not native admission",
+    "text contains terminal controls",
+    "safe foreground pane is unverified",
+    "pane or input state changed",
+    "text pasted; submission unverified",
+    "terminal input submitted; processing unverified",
+    "text may be pasted; ownership verification failed",
+    "tmux operation failed",
+    "invalid activation time budget",
+    "activation operation exceeded its total time budget",
+    "target mutation lock is busy",
+    "Claude history has invalid native identity",
+    "Claude history origin path is invalid",
+    "Claude history origin path is not canonical",
+    "Claude home cannot be identified",
+    "Claude home must contain an absolute path",
+    "relative Claude home is not supported",
+}
+_CLI_STATUSES = {"accepted", "unavailable", "unsupported", "deferred", "uncertain"}
+_CLI_TRANSPORTS = {"native", "tmux", "none"}
+_CLI_ERROR_CODES = {
+    "uncertain_owner",
+    "history_conflict",
+    "invalid_environment",
+    "invalid_registration",
+    "lock_timeout",
+}
+_MCP_HEADER = "New MCP server found in this project: git-harness"
+_MCP_OPTIONS = (
+    "Use this MCP server",
+    "Use this and all future MCP servers in this project",
+    "Continue without using this MCP server",
+)
+_CHANNEL_PREFIX = "git-harness: Claude channel failure "
+_CHANNEL_SCHEMA = {
+    "phase": 6,
+    "type": 8,
+    "site": 10,
+    "last_callback": 2,
+    "last_type": 8,
+    "code": 4,
+    "file": 12,
+    "line": 1_000_000,
+}
+_CHANNEL_WARNINGS = {
+    "git-harness: Claude channel parent/publication is unverified",
+    "git-harness: Claude MCP transport closed or invalid",
+    "installation_changed: configured git-harness is missing or changed; "
+    "reinstall the pinned version and rerun config",
+}
+
+
+def _channel_tag(line):
+    if (
+        type(line) is not str
+        or not line.startswith(_CHANNEL_PREFIX)
+        or len(line) > 255
+        or any(character in line for character in "\r\n\0")
+    ):
+        return None
+
+    def pairs(items):
+        value = {}
+        for key, number in items:
+            if key in value:
+                raise ValueError("duplicate tag key")
+            value[key] = number
+        return value
+
+    try:
+        value = json.loads(line[len(_CHANNEL_PREFIX) :], object_pairs_hook=pairs)
+        if type(value) is not dict or set(value) != set(_CHANNEL_SCHEMA):
+            return None
+        if any(
+            number is not None
+            and (type(number) is not int or not 1 <= number <= _CHANNEL_SCHEMA[key])
+            for key, number in value.items()
+        ):
+            return None
+        return value
+    except (ValueError, TypeError):
+        return None
+
+
+def _consent_line(line):
+    if type(line) is not str or len(line) > 120 or any(character in line for character in "\r\n\0"):
+        return False
+    try:
+        if len(line.encode()) > 256:
+            return False
+    except UnicodeError:
+        return False
+    stripped = line.strip()
+    if stripped == _MCP_HEADER:
+        return True
+    fragments = set()
+    for option in _MCP_OPTIONS:
+        words = option.split()
+        fragments.update(
+            " ".join(words[start:end])
+            for start in range(len(words))
+            for end in range(start + 1, len(words) + 1)
+        )
+    for index in range(min(8, len(stripped)) + 1):
+        if (
+            re.fullmatch(r"[ \t\u00a0❯›>]*(?:[123][.)]?)?[ \t\u00a0❯›>]*", stripped[:index])
+            and " ".join(stripped[index:].split()) in fragments
+        ):
+            return True
+    tokens = re.findall(r"\w+|[^\w\s]", stripped)
+    return (
+        bool(set(tokens) & {"Enter", "Esc", "Escape"})
+        and len(tokens) <= 18
+        and set(tokens)
+        <= {
+            "Press",
+            "Enter",
+            "Esc",
+            "Escape",
+            "to",
+            "select",
+            "confirm",
+            "cancel",
+            "↑",
+            "↓",
+            "←",
+            "→",
+            "/",
+            "·",
+            ",",
+            ".",
+        }
+    )
+
+
+def _consent_region(lines):
+    headers = [index for index, line in enumerate(lines) if line.strip() == _MCP_HEADER]
+    if len(headers) != 1:
+        return []
+    region = []
+    for line in lines[headers[0] :]:
+        if _consent_line(line):
+            if (
+                len(region) == 8
+                or sum(len(row.encode()) for row in region) + len(line.encode()) > 1024
+            ):
+                break
+            region.append(line)
+            if re.search(r"\b(?:Enter|Esc|Escape)\b", line):
+                break
+    return region
+
+
+def closed_text_facts(observation):
+    """Same privacy contract for the artifact and duplicate stdout projection."""
+    values = {}
+    for key, allowed in (
+        ("cli_status", _CLI_STATUSES),
+        ("cli_transport", _CLI_TRANSPORTS),
+        ("cli_reason", _CLI_REASONS),
+        ("cli_error_code", _CLI_ERROR_CODES),
+        (
+            "channel_capture_status",
+            {"missing", "empty", "invalid", "duplicate", "tag-found", "unavailable"},
+        ),
+    ):
+        value = observation.get(key)
+        if type(value) is str and value in allowed:
+            values[key] = value
+    region = observation.get("mcp_consent_region")
+    if (
+        type(region) is list
+        and 1 <= len(region) <= 8
+        and type(region[0]) is str
+        and region[0].strip() == _MCP_HEADER
+        and all(_consent_line(line) for line in region)
+        and sum(len(line.encode()) for line in region) <= 1024
+    ):
+        values["mcp_consent_region"] = region
+    lines = observation.get("channel_helper_lines")
+    if (
+        type(lines) is list
+        and len(lines) <= 4
+        and all(
+            type(line) is str and (line in _CHANNEL_WARNINGS or _channel_tag(line) is not None)
+            for line in lines
+        )
+    ):
+        values["channel_helper_lines"] = lines
+    return values
+
+
+def _cli_text(result, target):
+    matches = []
+    for text in (result.stdout, result.stderr):
+        if type(text) is not str or len(text) > 65536:
+            continue
+        for line in text.splitlines():
+            for status in _CLI_STATUSES:
+                for transport in _CLI_TRANSPORTS:
+                    prefix = (
+                        f"{target}: {transport} accepted: "
+                        if status == "accepted"
+                        else f"{status}: {target} via {transport}: "
+                    )
+                    if line.startswith(prefix) and line[len(prefix) :] in _CLI_REASONS:
+                        matches.append(
+                            dict(
+                                cli_status=status,
+                                cli_transport=transport,
+                                cli_reason=line[len(prefix) :],
+                            )
+                        )
+            for code in _CLI_ERROR_CODES:
+                if line.startswith(code + ": "):
+                    row = {"cli_error_code": code}
+                    if line[len(code) + 2 :] in _CLI_REASONS:
+                        row["cli_reason"] = line[len(code) + 2 :]
+                    matches.append(row)
+    return matches[0] if len(matches) == 1 else {}
 
 
 def observe(state, **values):
@@ -21,41 +256,44 @@ def observe(state, **values):
 
 def channel_failure_facts(path):
     """One known private stderr snapshot; unknown/conflicting tags stay unknown."""
-    schema = {
-        "phase": 6,
-        "type": 8,
-        "site": 10,
-        "last_callback": 2,
-        "last_type": 8,
-        "code": 4,
-        "file": 12,
-        "line": 1_000_000,
-    }
+    schema = _CHANNEL_SCHEMA
     facts = {"channel_failure_" + key: None for key in schema}
+    facts.update(channel_capture_status="unavailable", channel_helper_lines=[])
     try:
         descriptor = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
         try:
             info = os.fstat(descriptor)
             if not stat.S_ISREG(info.st_mode) or info.st_size > 1024 * 1024:
+                facts["channel_capture_status"] = "invalid"
                 return facts
             raw = os.pread(descriptor, info.st_size, 0)
             if len(raw) != info.st_size:
+                facts["channel_capture_status"] = "invalid"
                 return facts
         finally:
             os.close(descriptor)
-        prefix = b"git-harness: Claude channel failure "
+        if not raw:
+            facts["channel_capture_status"] = "empty"
+            return facts
+        prefix = _CHANNEL_PREFIX.encode()
         tags = [line for line in raw.splitlines(keepends=True) if line.startswith(prefix)]
+        for line in raw.splitlines():
+            with suppress(UnicodeError):
+                text = line.decode()
+                if text in _CHANNEL_WARNINGS or _channel_tag(text) is not None:
+                    facts["channel_helper_lines"] = (facts["channel_helper_lines"] + [text])[-4:]
+        facts["channel_capture_status"] = "duplicate" if len(tags) > 1 else "invalid"
         if len(tags) != 1 or not tags[0].endswith(b"\n") or len(tags[0]) > 256:
             return facts
-        value = _json(tags[0][len(prefix) :])
-        if type(value) is not dict or set(value) != set(schema):
+        value = _channel_tag(tags[0].decode().removesuffix("\n"))
+        if value is None:
             return facts
-        if any(
-            number is not None and (type(number) is not int or not 1 <= number <= schema[key])
-            for key, number in value.items()
-        ):
-            return facts
-        return {"channel_failure_" + key: value[key] for key in schema}
+        facts.update({"channel_failure_" + key: value[key] for key in schema})
+        facts["channel_capture_status"] = "tag-found"
+        return facts
+    except FileNotFoundError:
+        facts["channel_capture_status"] = "missing"
+        return facts
     except (OSError, ValueError, TypeError):
         return facts
 
@@ -101,13 +339,16 @@ def _command_facts(command):
     return facts
 
 
-def observe_cli(state, arguments, expected, actual):
+def observe_cli(state, arguments, expected, actual, *, target=None, result=None):
     if sys.platform != "darwin":
         return
     facts = {"cli_" + key: value for key, value in _command_facts(arguments).items()}
     for key, value in (("cli_expected_exit", expected), ("cli_actual_exit", actual)):
         facts[key] = value if type(value) is int and -255 <= value <= 255 else None
     observe(state, **facts)
+    if target is not None and result is not None:
+        with suppress(Exception):
+            observe(state, **_cli_text(result, str(target)))
 
 
 def observe_timeout(state, error):

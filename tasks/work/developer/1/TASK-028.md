@@ -5290,3 +5290,14 @@ Sources5776527935098e61eb/fourcomponents/priorFAIL retained/TASK028WORK016held.
 AppendUNSTAGED preserve nextpeer metadata. No reviewerproductedit/Native.
 
 Exact actual evidence `27045510` delivered through verified native messaging to original reviewer/1 and manager/1 after task update. Independent result assessment pending; no new correction/run selected and finalized collector not replayed.
+
+
+## Developer/1: existing failure text source submission
+
+Manager authorized direct test-only capture after actual47192315086 NOT ACCEPTED640c1ead. Retained-first audit found no recoverable CLI buffers, failing consent region or helper lines; no historical recovery/cause/fix claim. See [implementation and collector contract](../../../../probes/TASK-028/claude-existing-text-implementation.md) and [seven source controls](../../../../probes/TASK-028/claude-existing-text-source.json).
+
+Same-result exact fixed CLI status/transport/reason/error-code, same-frame filtered generated consent text and same-known-file status/safe helper lines now use one closed validator at BOTH artifact/stdout. Seven optional text fields; numeric33/boolean34/cases3/frames4/16KiB unchanged. No runtime, input predicates/actions, calls, deadlines, holds, I/O sites, workflows or current-spec changes. Runtime byte-identical accepted5776/e343; no package rebuild needed.
+
+Verification:4585 PASS120.07s/90.96%,18 Native deselected/61 warnings;154 focused PASS0.72s;39 new cases; Ruff check/format7 PASS;7 source controls PASS; acceptance map complete true; workflow lint exit0. Initial focused26 FAIL/89 PASS from old test expectations/formatting corrected before final verification. No Native/paid inference.
+
+Original reviewer/1 coherent SOURCE review requested before manager ONEactual selection. Future collector must validate seven text fields from exact executed pure constants/functions at both boundaries, retaining numeric minima and report bounds. All old collectors FINALIZED. No task close/move, retry or actual acceptance. TASK-028 WORK/TASK-016 held/cycle gated; all prior failures/four accepted components/LICENSEfac6/owner-peer changes preserved.

@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from tests.native.claude.failure_projection import closed_text_facts  # noqa: E402
 from tests.support.native_isolation import (  # noqa: E402
     FAILURE_REPORT_LIMIT,
     IsolationUnavailable,
@@ -189,6 +190,7 @@ def emit_claude_failure_facts(facts):
                     flag = observation.get(key)
                     if key in observation and (flag is None or type(flag) is bool):
                         closed[key] = flag
+                closed.update(closed_text_facts(observation))
                 value["observation"] = closed
             name = value["case"]
             if name in selected and selected[name] != value:

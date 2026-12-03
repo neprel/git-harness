@@ -9,6 +9,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+from contextlib import suppress
 from pathlib import Path
 
 FAILURE_REPORT_LIMIT = 16 * 1024
@@ -44,7 +45,7 @@ def junit_failure_locations(path: Path) -> list[dict]:
 
 
 def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -> dict:
-    """Persist only bounded source locations and scalar failure facts, never buffers."""
+    """Persist bounded facts and validated Claude diagnostic text, never buffers."""
     if report.get("result") == "passed":
         return {}
     state = report.get("controller", {})
@@ -101,6 +102,11 @@ def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -
         "timer",
     }:
         facts["observation"]["failed_command"] = observation["failed_command"]
+    if case in {"claude-ordinary", "claude-imported", "claude-channels"}:
+        with suppress(Exception):
+            from tests.native.claude.failure_projection import closed_text_facts
+
+            facts["observation"].update(closed_text_facts(observation))
     provider = state.get("provider", {})
     for key in ("main", "aux"):
         if isinstance(provider.get(key), int):

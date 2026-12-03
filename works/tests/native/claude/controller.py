@@ -42,6 +42,7 @@ from git_harness.session import (
 # Test support only; product imports above retain their installed origin.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from tests.native.claude.failure_projection import (  # noqa: E402
+    _consent_region,
     frame_facts,
     metadata_facts,
     observe,
@@ -130,6 +131,7 @@ def managed_mcp_selection(text, state=None):
                     )
                 },
             )
+            observe(state, mcp_consent_region=_consent_region(text.splitlines()))
     if [line for line in lines if line.startswith("New MCP server found in this project:")] != [
         "New MCP server found in this project: git-harness"
     ]:
@@ -471,7 +473,14 @@ class Scenario:
         )
         if expected is not None and result.returncode != expected:
             with suppress(Exception):
-                observe_cli(self.state, arguments, expected, result.returncode)
+                observe_cli(
+                    self.state,
+                    arguments,
+                    expected,
+                    result.returncode,
+                    target=self.target.path,
+                    result=result,
+                )
             raise RuntimeError("actual common CLI result differs: " + str(args))
         return result
 

@@ -117,7 +117,11 @@ def test_exact_single_private_snapshot_and_existing_public_projection(monkeypatc
         value = failure_projection.channel_failure_facts(path)
     assert [name for name, _ in calls] == ["open", "fstat", "pread", "close"]
     assert calls[0][1][0] == path
-    assert value == {"channel_failure_" + key: number for key, number in VALUE.items()}
+    assert value == {
+        **{"channel_failure_" + key: number for key, number in VALUE.items()},
+        "channel_capture_status": "tag-found",
+        "channel_helper_lines": [tag().decode().rstrip("\n")],
+    }
     report = {"result": "failed", "controller": {"failure_observation": value}}
     public = record_failure(tmp_path / "case", "claude-channels", report)
     row = fact()
@@ -149,7 +153,12 @@ def test_exact_single_private_snapshot_and_existing_public_projection(monkeypatc
 def test_malformed_truncated_conflicting_or_out_of_schema_tag_is_unknown(tmp_path, raw):
     path = tmp_path / "capture"
     path.write_bytes(raw)
-    assert failure_projection.channel_failure_facts(path) == empty()
+    value = failure_projection.channel_failure_facts(path)
+    assert {key: value[key] for key in empty()} == empty()
+    assert value["channel_capture_status"] == (
+        "empty" if not raw else "duplicate" if raw.count(PREFIX) > 1 else "invalid"
+    )
+    assert "PRIVATE" not in json.dumps(value)
 
 
 @pytest.mark.parametrize(
@@ -190,7 +199,11 @@ def test_known_file_read_is_nonblocking_bounded_and_failure_stays_unknown(
     elif kind == "short_read":
         path.write_bytes(tag())
         monkeypatch.setattr(failure_projection.os, "pread", lambda *args: b"")
-    assert failure_projection.channel_failure_facts(path) == empty()
+    value = failure_projection.channel_failure_facts(path)
+    assert {key: value[key] for key in empty()} == empty()
+    assert value["channel_capture_status"] == (
+        "missing" if kind == "missing" else "unavailable" if kind == "symlink" else "invalid"
+    )
 
 
 @pytest.fixture

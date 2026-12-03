@@ -188,12 +188,15 @@ def test_actual_consent_failure_records_exact_original_frame_counts_without_inpu
     state, actions = {}, []
     with pytest.raises(RuntimeError):
         controller.decline_managed_mcp(frame, state, lambda *args: actions.append(args))
-    assert actions == [] and state["failure_observation"] == dict(
+    expected = dict(
         zip(
             ("mcp_option_one_count", "mcp_option_two_count", "mcp_option_three_count"),
             counts,
             strict=True,
         )
+    )
+    assert (
+        actions == [] and {key: state["failure_observation"][key] for key in expected} == expected
     )
     assert "PRIVATE" not in json.dumps(state)
 
