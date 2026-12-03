@@ -1,3 +1,21 @@
+# CURRENT Codex existing-progress coherent selector READY original review
+
+Sourcef963 SOURCEaccepted25321bed; manager's minimumwholeMacCodexjob selector
+nowcode+controls+129CIreleasePASS7.39/Ruffformat1/workflowlint/mapPASS.
+WHOLEjobEXACTf461; restwholeworkflowEXACT253/Linux90/schema unchanged;
+Nativecases/scripts/support/runtime exact253, SAME1node/1089-1097-1134/job30.
+probes/TASK-028/codex-progress-selector.md +controls. SubmitcoherentexactSHA
+originalreview thenmanagerONEactual; NOdeveloperpushdispatch/localNative.
+Claude47110327772 exact2ee COMPLETEFAIL/3FAIL231.33/artifacts0 dueCreateArtifact
+ENOTFOUND afterFOUNDONEreport; innerfactsUNKNOWN. Evidence5cbf5cf3 savedonce,
+reviewer prelimsameSHA. NOcollector reruns/Nativeforupload/causalassumption.
+Cycleminimumproposal authorizedSOURCEONLY afterselector: actual6views/5switches/
+5MAIN+4titles/12events/12sync; positiveDEFAULT15/CLIgrace/fullfiniteledger,
+smallOS-equivalentobservations, no implementationuntilmanager disposition.
+Old55phase390controller420capsule/outer120 inconsistent; deriveLinuxserial90
+impact honestly. Preserveacceptedcomponentproofs/oracles/peerappend/LICENSE.
+TASK028WORK/TASK016held, manager/reviewerthreadssame.
+
 # CURRENT Claude47110327772 FAILED/artifacts0; Codex selector WIP
 
 Claude exact2ee actual COMPLETEFAIL: raw3FAIL231.33s, nativeexit1,

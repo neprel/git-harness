@@ -1,0 +1,25 @@
+{
+  "accepted_progress_source": "f963294df2c1d3e55876a730c87f1d733b9a5bf0",
+  "source_review": "25321bed",
+  "Mac_job_exact_previous_ready": "f461f30fe2d19df250c950e171823712864234fb",
+  "rest_entire_workflow_exact": "25321bed",
+  "Linux90_dispatch_schema_unchanged": true,
+  "runtime_native_cases_runner_support_exact": "25321bed",
+  "CI_test_only_candidate_function_replaced_exact_previous": true,
+  "CI_release_tests": 129,
+  "seconds": 7.39,
+  "ruff_format_files": 1,
+  "workflow_lint": "passed",
+  "native_map": "complete",
+  "controller_capsule_runner_seconds": [
+    1089,
+    1097,
+    1134
+  ],
+  "job_minutes": 30,
+  "native_invocations": 0,
+  "test_log": {
+    "bytes": 180,
+    "sha256": "3f95477cff103884b2dec88facbbf2311a9b72815f556dd124755834540cf1a0"
+  }
+}
