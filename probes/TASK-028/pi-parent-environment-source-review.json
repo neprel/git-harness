@@ -1,0 +1,60 @@
+{
+  "ordinary_node_reproduction": {
+    "platform": "Darwin",
+    "architecture": "arm64",
+    "psutil": "7.2.2",
+    "observations": [
+      {
+        "titled": false,
+        "node": "26.12.1",
+        "same_kernel_HOME_matches": true,
+        "same_kernel_all_synthetic_environment_matches": true,
+        "same_kernel_sentinel_matches": true,
+        "post_argv_padding_skipped": 0,
+        "native_node_HOME_present": true,
+        "psutil_HOME_present": true,
+        "psutil_HOME_matches": true,
+        "psutil_sentinel_matches": true,
+        "argument_count": 3,
+        "empty_arguments": 0,
+        "nonempty_title_only": false
+      },
+      {
+        "titled": true,
+        "node": "26.12.1",
+        "same_kernel_HOME_matches": true,
+        "same_kernel_all_synthetic_environment_matches": true,
+        "same_kernel_sentinel_matches": true,
+        "post_argv_padding_skipped": 222,
+        "native_node_HOME_present": true,
+        "psutil_HOME_present": false,
+        "psutil_HOME_matches": false,
+        "psutil_sentinel_matches": false,
+        "argument_count": 3,
+        "empty_arguments": 2,
+        "nonempty_title_only": true
+      }
+    ],
+    "native_client_invocations": 0,
+    "qualification": "ordinary local Node; not hosted Intel or actual Pi cause"
+  },
+  "primary_source_hashes": {
+    "uv_process_title": {
+      "url": "https://raw.githubusercontent.com/nodejs/node/v22.19.0/deps/uv/src/unix/proctitle.c",
+      "sha256": "16ff3c208dcce3798dc80bf596828a93f6ac42b1732e1ba75c331dfa3e90fffe",
+      "bytes": 4060
+    },
+    "psutil_osx_process": {
+      "url": "https://raw.githubusercontent.com/giampaolo/psutil/release-7.2.2/psutil/arch/osx/proc.c",
+      "sha256": "21dd232286a58b936233da034e00f507be2b67f7f6361d781bf5b97ca20639f9",
+      "bytes": 30618
+    },
+    "apple_sysctl_header": {
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-11215.81.4/bsd/sys/sysctl.h",
+      "sha256": "0e35deb0d24ccb849419d9655f926dce9b7fec7c8f8bac62dcbd427a35524ab0",
+      "bytes": 65479
+    }
+  },
+  "native_client_invocations": 0,
+  "actual_hosted_Intel_cause_proved": false
+}
