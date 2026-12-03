@@ -1,5 +1,16 @@
 # Current reviewer handoff
 
+CURRENT captureplan85afc03b SCOPE/EQUIVALENCE REVIEW PASS minimumimplementation:
+claude-capture-plan-review.md/json+message/ordinary JSONs. Bothordinarycounters
+independentlyexactJSON: actualMESSAGE39allops<15; rootdonePIPEtimeout vsfilesroot0/
+descendantalive/live-rootstillbounded; actualguardedMCPexec PIDbirthPPIDargv/env/
+cwd/stdinstdout+0600postreadywarn preserved. Pinnedmember+5stderrregionshash/
+staticbranchverified ASDATA/noNative. PositiveMESSAGEexpected0 ONLYcase remainder/
+privatefile/root-onlycapture; transienttestexec+5existingcatchclosedfields only.
+No newproposal/ownergate; awaitexactcoherentsource/privacy/error review BEFORE
+manageractual. Prior7f51FAIL/source935/fourcomponents/cycleGATEDClaude028WORK016held.
+TaskappendUNSTAGED preservepeercommit; no reviewerproductedit.
+
 CURRENT actual47174001945 NOTACCEPTED exact4b5/attempt1; reviewprobes
 claude-startup-timeout-actual-review.md/json. Mac144494773006FAIL/Linux144494776214
 skip/art15760591556ZIP1710SHA7eb323af/peerbyteequal/raw0600 46971SHAdcb4555b/

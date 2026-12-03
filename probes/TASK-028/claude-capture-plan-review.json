@@ -1,0 +1,30 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "SCOPE/EQUIVALENCE REVIEW PASS for minimum implementation; coherent source review still required",
+  "plan": "85afc03b4cd91506ba1b0f3bff224e58922cafe2",
+  "runtime_snapshot": "9abd491b423a6b8fa8f5ea85a7e71cb93885861b",
+  "runtime_workflow_diff_plan_vs_snapshot": "empty",
+  "actual_MessageCommand_deliver_Tmux_controlled_counter_seconds": 39,
+  "old_positive_MESSAGE_wrapper_seconds": 20,
+  "existing_imported_case_seconds": 380,
+  "after_enter_command_return_seconds": 2,
+  "provider_hold_seconds_unchanged": 20,
+  "ordinary_private_capture_and_exec_counter_matches_developer": true,
+  "pinned_Claude_data_SHA256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c",
+  "pinned_member_and_five_stderr_regions_independently_verified": true,
+  "Native_client_invocations": 0,
+  "source_copied": false,
+  "selected_scope": [
+    "positiveMESSAGEexpected0 ONLY uses existing case remainder",
+    "same subprocess.run argv/input/group/env/cwd/root-only timeout kill-reap, private files+fixedsizepread",
+    "transient test-only quoted shellexec after installedconfigure verification, no managedgrammar change",
+    "five closed nullable stderr catch scalars, preserve legacy warning/outcome/protocol",
+    "single knownprivatefile bounded read at failedcleanup, strict closed parse, rawprivate"
+  ],
+  "limits": [
+    "No proof of actual hosted root-live vs descendant-pipe cause or which MCP predicate refused.",
+    "Node listener counter is not Bun runtime equivalence; pinned static branch inspected as data.",
+    "Transient wrapper is intentionally unmanaged on reconfigure and is not production configuration."
+  ],
+  "review_setup_error": "Initial Git diff ran from archive without Git context; corrected from canonical repository; no changes or Native calls from that error."
+}
