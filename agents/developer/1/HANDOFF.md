@@ -1,3 +1,27 @@
+# CURRENT TASK028 owned mock HTTP teardown fix ready original review
+
+mock-http-teardown.md/controls+beforeafter/probe script; managerapproved OWNED
+accepted socket tracking+SHUT_RDWR afterstop before SAME non-daemonrealjoins.
+ActualproxyidlecloseRETURN/nochange; provideridle1ends; beforepartialline
+blocks1.4untilcontrolledrelease, afterjoins WITHOUTclientrelease; independent
+reviewerbeforecounter93fca6ab. No hostedcauseclaim/daemonmask/snapshot/newbudget/
+handlerwirequota/product/nativecase/workflowchange. WholeHandlerASTsame/class
+trackingreversal; constructor/finishrace/repeatclose/unexpectederror/foreign
+socket untouched/primaryTimeoutRuntimeInterrupt preserved/fixedtypenotes/
+serverjoin5evenoncloseerror.4117PASS18NativeDeselected90.67%117.90/44focus1.11/
+219scope10.12/Ruffformat3/lintPASS/beforepair+afterpairbyteidentical. Original
+reviewnext beforemanageractual. Claudeactuale1d8 47090560702 3FAIL0errors0skip
+158.12; artifact15710768833/ZIP9337/raw41105B2fec; e7c1ea16+daaf000 factual
+assessment sourcee1 acceptedbutNOactual. OrdinarygenericTmux165stderrunknown/
+Channelsoverallonboard607notlastwait8/importcausemissing4facts2pairs. Manager
+authorizedprivateordinaryTmux underconfinement/basicworkingcounter and source
+onboarding/importexistingfacts investigation BEFOREminimalcorrection/newrun.
+Codex7077 actual47084941230 unknownouter1134FAIL/artifact15708178673 typederror
+8931740b/2b67748 preserved; no retries/largerbudget/guardrelax/localNative.
+Cycleinventory893 only/no newpolicy/code/run; proposalaftercomponents.
+TASK028WORK/016HELD/Pi2567Agy902OC11878accepted/LICENSEfac6/ownerfiles/peerfiles
+preserved/noagents/threads/pushdispatch/nativecoordinationonly.
+
 # CURRENT TASK028 Claudee1 actual3FAIL, HTTPownedteardown fix verification WIP
 
 47090560702 exacte1d8e444/attempt1 FAILED nativeexit1/Mac144198078333/Linux

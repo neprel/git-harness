@@ -6,7 +6,9 @@ See LICENSE.session-migrate. Changes: bounded strict requests, query handling,
 scripted tools/failures, unique deterministic IDs, no Gemini, bounded cleanup.
 """
 
+import errno
 import json
+import socket
 import threading
 from collections import deque
 from collections.abc import Iterator
@@ -40,6 +42,8 @@ class OfflineProvider(ThreadingHTTPServer):
     block_on_close = True
 
     def __init__(self, steps: tuple[Step, ...], max_body: int, max_requests: int):
+        self._connection_lock = threading.Lock()
+        self._connections = set()
         super().__init__(("127.0.0.1", 0), Handler)
         self.steps = deque(steps)
         self.requests: list[tuple[str, dict]] = []
@@ -48,6 +52,36 @@ class OfflineProvider(ThreadingHTTPServer):
         self.max_requests = max_requests
         self.lock = threading.Lock()
         self.release = threading.Event()
+
+    def get_request(self):
+        connection, address = super().get_request()
+        with self._connection_lock:
+            self._connections.add(connection)
+        return connection, address
+
+    def shutdown_request(self, connection):
+        try:
+            super().shutdown_request(connection)
+        finally:
+            with self._connection_lock:
+                self._connections.discard(connection)
+
+    def server_close(self):
+        # The owner has stopped accepting. Wake only this mock's accepted I/O;
+        # retain the real non-daemon joins rather than treating return as cleanup.
+        with self._connection_lock:
+            connections = tuple(self._connections)
+        failure = None
+        for connection in connections:
+            try:
+                connection.shutdown(socket.SHUT_RDWR)
+            except OSError as error:
+                # A handler can finish and close its socket after the snapshot.
+                if error.errno not in {errno.ENOTCONN, errno.EBADF} and failure is None:
+                    failure = error
+        super().server_close()
+        if failure is not None:
+            raise failure
 
     @property
     def url(self) -> str:
@@ -443,11 +477,22 @@ def offline_provider(
     provider = OfflineProvider(steps, max_body, max_requests)
     thread = threading.Thread(target=provider.serve_forever, kwargs={"poll_interval": 0.01})
     thread.start()
+    failure = None
     try:
         yield provider
+    except BaseException as error:
+        failure = error
+        raise
     finally:
-        provider.release.set()
-        provider.shutdown()
-        provider.server_close()
-        thread.join(timeout=5)
-        assert not thread.is_alive(), "provider did not terminate"
+        try:
+            provider.release.set()
+            provider.shutdown()
+            try:
+                provider.server_close()
+            finally:
+                thread.join(timeout=5)
+                assert not thread.is_alive(), "provider did not terminate"
+        except Exception as error:
+            if failure is None:
+                raise
+            failure.add_note("Mock cleanup also raised " + type(error).__name__)

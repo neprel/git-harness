@@ -1,0 +1,42 @@
+{
+  "baseline": "e1d8e444003dad9e889afee82cdf2c03d17b196e",
+  "HTTP_Handler_AST_byte_semantics_unchanged": true,
+  "OfflineProvider_class_reverses_by_removing_only_owned_connection_tracking": true,
+  "non_daemon_and_block_on_close_flags_unchanged": true,
+  "actual_original_socket_timeout_1_unchanged": true,
+  "native_cases_product_workflows_runner_all_timings_unchanged": true,
+  "before_control_repeat_identical": true,
+  "after_control_repeat_identical": true,
+  "full": {
+    "passed": 4117,
+    "native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.67,
+    "branch_measurement": true,
+    "seconds": 117.9
+  },
+  "focused": {
+    "provider_tests_passed": 44,
+    "provider_seconds": 1.11,
+    "scope_passed": 219,
+    "scope_seconds": 10.12
+  },
+  "ruff_format_files": 3,
+  "workflow_lint": "passed",
+  "native_invocations": 0,
+  "hosted_failure_cause_established": false,
+  "private_logs": {
+    "task028-provider-cleanup-full.log": {
+      "bytes": 44813,
+      "sha256": "733e078d734919d3874d4b78a4d483574478bd9fad87fbf62596cc2a8320666f"
+    },
+    "task028-provider-cleanup-focused.log": {
+      "bytes": 99,
+      "sha256": "aec63473537427ceb89ee4792fb30b990dff919aa682a5d9569d5b92d367486b"
+    },
+    "task028-provider-cleanup-scope.log": {
+      "bytes": 341,
+      "sha256": "57c601d55af8a70be2471bee666a054114587200b1ffdbdd80ab1d7b770b7b89"
+    }
+  }
+}

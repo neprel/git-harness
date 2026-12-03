@@ -3936,3 +3936,10 @@ retained/sourceWIPHTTPexcluded. ManagerassignedordinaryprivateTmux/UI/importfact
 sourcecontrols beforeminimalfix/noNativeextra/retry/budgetguardchange.
 028WORK/016held/priorfailures+otheractualacceptances preserved. Peer-dirty
 append leftUNSTAGED; preserve nextownedmetadata commit.
+
+
+### Approved owned mock HTTP teardown correction ready original review — developer/1
+
+[Scope/results](../../../../probes/TASK-028/mock-http-teardown.md), [controls](../../../../probes/TASK-028/mock-http-teardown-controls.json), before/after scalarJSON and reproduction script. Actualproxyclass/cleanup idleclose RETURNS(defaultdaemonTrue), provideridle timeout1 ends; ordinary known partialline client keeps non-daemon providerclose blocked after1.4 untilcontrolledclientrelease. Independently reproducedreviewer; NOT hostedfailurecause. Managerselected OWNED accepted socket tracking/get_request+shutdown_request with lock; server_close SHUT_RDWR onlyowned snapshot thensame non-daemonrealjoins. Finishrace EBADF/ENOTCONN harmless, unexpectederror stillfails/allownedattempted; constructorstateprebind/repeatclose; primarybodytimeout/runtime/interrupt identity and privacy preservedifcleanupfails; existingjoin5 also runs aftercloseerror. No proxyfix/daemonmask/globalcensus/product/Nativecase/timing/workflow/quota/handler/protocol/diagnostic snapshot change. HandlerwholeAST and originalclassreversal PASS.
+
+4117Python PASS18NativeDeselected61warnings90.67%117.90s;44providerfocusedPASS1.11/219scopePASS10.12/Ruffformat3/workflowlintPASS. Real idle/partialline/body/pendingresponse/normalwire/race/foreignsocket/constructor/error/repeatclose checks and actualallknownthreadsjoined. Beforepair and afterpair byteidentical. Initial probeidle ENOTCONN and lint findings corrected/noNativeclaim. Originalreviewnext beforeanymanageractual; no Native/run/retry/budgetincrease/localclient/pushdispatch. Claudee1actual47090560702 FAIL3/3 recorded e7c1ea16/daaf000, Codex7077outer1134FAIL8931740b/2b67748; no actualcauseclosure. Preserveacceptedsource/priorNativeproofs/peerappends/LICENSE; TASK028WORK/016held.
