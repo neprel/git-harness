@@ -1,0 +1,43 @@
+{
+  "revision": "b648dfc2",
+  "reviewer": "reviewer/1",
+  "full_suite": {
+    "passed": 4075,
+    "native_deselected": 18,
+    "warnings": 61,
+    "seconds": 127.85,
+    "branch_coverage_percent": 90.67,
+    "log_sha256": "232ed3b8fa89a602520ab5d5964f71087bad9132504cb0c92ff7a3bd87aa0210"
+  },
+  "focused": {
+    "passed": 191,
+    "seconds": 2.4
+  },
+  "ruff_files": 6,
+  "format_files": 6,
+  "workflow_lint": "passed",
+  "capture_boundaries": [
+    "Mac audited controller",
+    "Mac outer confined pytest"
+  ],
+  "source_controls": {
+    "workspace_whole_AST_reversal": true,
+    "runner_whole_AST_reversal_except_two_Mac_branches": true,
+    "isolation_whole_AST_reversal_except_Mac_capture": true,
+    "old_group_cleanup_exact": true,
+    "Linux_default_spawn_equivalent": true,
+    "product_native_cases_lease_lifecycle_oracles_timing_workflows_unchanged": true
+  },
+  "ordinary_after_counter": {
+    "root_exit_before": 0,
+    "root_exit_after_cleanup": 0,
+    "separate_known_holder_still_alive": true,
+    "root_result_and_output_returned": true,
+    "surfaced_timeout": null,
+    "controlled_holder_release_positive_kernel_exit": 0,
+    "network_policy": "unmeasured synthetic stub"
+  },
+  "original_actual_Codex_cause": "unresolved; no retrospective closure",
+  "native_client_invocations": 0,
+  "verdict": "source/controls accepted; no native acceptance or dispatch granted"
+}
