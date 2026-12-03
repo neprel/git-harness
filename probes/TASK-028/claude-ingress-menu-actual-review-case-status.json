@@ -1,0 +1,19 @@
+{
+  "exact_selected_order": [
+    "tests/native/test_claude.py::test_owned_core_ordinary",
+    "tests/native/test_claude.py::test_channels_existing_tui",
+    "tests/native/test_claude.py::test_imported_core_context"
+  ],
+  "closed_failed_nodes": [
+    "tests/native/test_claude.py::test_owned_core_ordinary",
+    "tests/native/test_claude.py::test_imported_core_context"
+  ],
+  "statuses": {
+    "tests/native/test_claude.py::test_owned_core_ordinary": "failed",
+    "tests/native/test_claude.py::test_channels_existing_tui": "passed",
+    "tests/native/test_claude.py::test_imported_core_context": "failed"
+  },
+  "closed_progress": "F.F",
+  "method": "exact executed selector/manifest plus progress, failed IDs and counts",
+  "review_setup_correction": "Initial assertion expected filename beside progress; executed quiet output is F.F alone. Corrected bounded progress extraction after ANSI normalization, raw unchanged."
+}

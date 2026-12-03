@@ -1,5 +1,20 @@
 # Current reviewer handoff
 
+CURRENT actual47212874287 exact22889b18: QUALIFIED Channels subcase ACCEPTED,
+fullClaude NOT ACCEPTED. probes claude-ingress-menu-actual-review.md/json+
+case-status JSON. Mac144634599375FAIL/Linux144634602417skip/art15777716921ZIP1615
+SHA9590eea6/peerbyteequal/raw0600 42305SHA12abebfe/ONEexactpurevalidator+emitter.
+Exactselector/manifest/F.F/failedIDs/counts3tests2fail1pass0error0skip227.00 prove
+ChannelsPASS. Source-enforced originalcontroller/UNCERTAIN5busyDEFERRED3/oneMAIN/
+automaticEnd+prefixhistory/originaltimerexit0/no forcedcleanup; no individual
+successfulreceiptartifact/signal/kernelorder/allmodeclaims. QualifiedMacIntel
+Claude2.1.295configuredoptin+privateexecstderr mockmode only. No replayabsentrelevant
+change. Ordinary565MESSAGE0to5 postpasteguardrefusal/noEnter/no retry; imported179
+same1/1/0 filteredunsupportedcontextnoteligiblewait/actualrawcauseunknown. Manager
+boundedgeneratedmenu unknownrow capture/existingfailedscreenfacts next, no guard
+relax. Fourcomponents/priorFAIL/sourcehistory/cycleGATEDfullClaude028WORK016held.
+TaskappendUNSTAGED preservepeercommit; no reviewerproductedit/Native/LICENSEchange.
+
 CURRENT exact99454a1f fixedloopback/incompletemenu SOURCE REVIEW PASS:
 claude-ingress-menu-review.md/json+source/lookup/paste JSONs. Immutable4622PASS
 125.39/90.95%,266focus11.14/Ruffformat4/map/workflow/6controlsPASS;111exactBOTH/
