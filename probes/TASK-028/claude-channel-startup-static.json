@@ -1,0 +1,40 @@
+{
+  "native_version": "2.1.295",
+  "platform": "darwin-x86_64",
+  "artifact_sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c",
+  "read_only": true,
+  "executed": false,
+  "source_copied": false,
+  "sections": [
+    {
+      "offset": 218032600,
+      "length": 1800,
+      "sha256": "a6cb0442ea3e93464fb0d838fc96a46f5a01ae30b5740dc71412832d7f2037a3",
+      "fact": "MCP project consent UI updates enabled/disabled server configuration; no child lifetime timing proof"
+    },
+    {
+      "offset": 230548400,
+      "length": 1250,
+      "sha256": "332a38628de92043fc92fad205a18dbf2ccd668fb9228fe36bbfc1b3daff7b8b",
+      "fact": "MCP SDK connect awaits transport connection then initialize response and then sends notifications/initialized; no consent wait in this method"
+    },
+    {
+      "offset": 230595000,
+      "length": 1850,
+      "sha256": "1d7259a4af4091c27e41dd2c9d02530edbe3927c0fa5a5f32058454adea59599",
+      "fact": "stdio branch constructs transport with command/env and subsequently constructs MCP client; no UI await identified in this local slice"
+    },
+    {
+      "offset": 230596650,
+      "length": 1900,
+      "sha256": "8e452464629ea1799d6eac28774e1c768298bee880df8facd6c7e62051843cbf",
+      "fact": "Native connect wrapper calls client.connect with finite timeout and races connection timeout"
+    },
+    {
+      "offset": 231339900,
+      "length": 1250,
+      "sha256": "eb51b1d30afcb65fa00ff09a32d59bf11d6d6b347e3846ce00e03c868898f0a7",
+      "fact": "development Channels consent dialog is a distinct UI; relative child launch timing not established"
+    }
+  ]
+}

@@ -4983,3 +4983,22 @@ Private471633 rawcontains ZEROTimeoutExpired( /timed-out-after /Command markers 
 Manager-authorized BOTH-main projection ready for original reviewer/1; [scope, closed enums, checks and limitations](../../../../probes/TASK-028/claude-timeout-projection.md), [whole-source AST/call counts](../../../../probes/TASK-028/claude-timeout-source.json). Existing TimeoutExpired.cmd/timeout/nearest fixed caller only; five nullable bounded scalars, no raw argv/path/output/new query. Both actual main entrypoints retain original error/result/metadata/cleanup even when optional observer fails. Existing stdout schema18numeric/34bool; original3cases/4frames/16KiB retained, futurecollector must match executedsource. 133focusPASS7.86s; 4429fullPASS18NativeDeselected61warnings123.23s/90.70%; Ruff/format/AST PASS. Runtime/workflow/support/otherfixtures unchanged; no new Native, push, dispatch or parser fix. Channels cause remains unproved; no Pi/Bun analogy patch. Prior actual3FAIL/f29c verdict preserved; source approval pending, TASK028WORK/TASK016held/cycle gated. Root LICENSE fac6 unchanged; owner and peer changes preserved.
 
 Exact source submission `0bb31ff1` delivered through verified native messaging to original reviewer/1 and manager/1. Independent source verdict pending; no Native validation dispatched by developer.
+
+
+### Independent timeout projection source acceptance — reviewer/1
+
+Exact0bb31ff1 SOURCE REVIEW PASS; [review](../../../../probes/TASK-028/claude-timeout-review.md).
+Immutable4429PASS134.16/90.70%,133focusPASS0.68/Ruffformat5/4wholeASTs/directcalls
+unchanged. Both actual main catch paths retain originalerror/cause/result/cleanup
+and existing metadata projection even optionalobserverfails; five nullablebounded
+facts/18numeric34bool/3case4frame16KiB/no rawargv/newquery. No runtime/workflow/
+pins/profile/budget/Channelsparser change. No Native/history-cause recovery or
+actual acceptance; prior3FAIL/f29c/fourcomponentpasses/source61eb retained,
+cycleGATEDClaude/TASK028WORK/TASK016held. SeparateChannels sourcelead requires
+both serve and consume startup-deadline evidence, no guessed fix authorized.
+AppendUNSTAGED preserve nextpeer metadata commit.
+
+
+### Read-only Channels budget counter — developer/1
+
+Manager-authorized source/repro only: [phase allocation, actual serve/consume counter, pinned Native source limits and bounded candidate](../../../../probes/TASK-028/claude-channel-startup-budget.md). Ready14+publication2 exhausts shared serve15; independent consume initialize14/initialized20/EOF21 succeeds in isolation, but concurrent serve would stop at15. Missing initialized remains consume-bound29 after initialize14. Zero Native/process/socket I/O. Existing3 real-pipe/lifecycle tests PASS. Pinned SDK initialize-response->initialized direct; complete outer consent/spawn ordering and hosted phase times unproved. 45onboard alone is not post-child handshake timing or actualcause proof. NO runtime/budget/parser change selected; any separate post-ready15 operation budget requires manager scope decision and both-loop/main review. 0bb31ff1 source-only original review pending; lastactual3FAIL preserved/TASK028WORK016held/cycle gated.

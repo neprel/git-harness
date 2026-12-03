@@ -1,3 +1,13 @@
+# CURRENT read-only Channels budget counter READY manager assessment
+
+See probes/TASK-028/claude-channel-startup-budget.md +json/staticfacts/repro.
+Actualserve ready14+publication2 fails15; consume init14/initialized20/EOF21
+passesISOLATED butserve stopsconcurrentmain15. consume missinginitialized bound29.
+PinnedSDKdirectinit-response->initialized; fullconsent/spawn/hostedtimingUNKNOWN.
+45onboardNOTpost-childtimingproof. No runtime/budget/parserchange selected; bounded
+post-ready15candidate needsmanagerscopedecision+bothloop/mainreview. No Native.
+Timeoutsource0bb31ff1 originalreviewpending; sameguards/lastactual3FAIL/taskWORK.
+
 # CURRENT test-only TimeoutExpired localization SUBMITTED 0bb31ff1 original review
 
 Managerauthorized BOTHordinary/import main existingcaughtTimeoutExpired only.

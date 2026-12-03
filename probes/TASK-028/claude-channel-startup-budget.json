@@ -1,0 +1,54 @@
+{
+  "immediate_ready": {
+    "ready_at": 0,
+    "capture_delay": 2,
+    "ended_at": 2.0,
+    "failed": false,
+    "stopped": true,
+    "fixed_warning": false,
+    "capture": 21,
+    "publish": 1,
+    "ingress": 1,
+    "handled": 1
+  },
+  "delayed_ready_with_short_publication": {
+    "ready_at": 14,
+    "capture_delay": 2,
+    "ended_at": 15.0,
+    "failed": true,
+    "stopped": true,
+    "fixed_warning": true,
+    "capture": 10,
+    "publish": 0,
+    "ingress": 1,
+    "handled": 0
+  },
+  "ready_after_shared_deadline": {
+    "ready_at": 20,
+    "capture_delay": 0,
+    "ended_at": 15.0,
+    "failed": true,
+    "stopped": true,
+    "fixed_warning": true,
+    "capture": 0,
+    "publish": 0,
+    "ingress": 0,
+    "handled": 0
+  },
+  "consume_reset_allows_later_initialized": {
+    "initialized_at": 20,
+    "ended_at": 21.0,
+    "status": "EOF",
+    "negotiated": true,
+    "ready": true,
+    "responses": 1
+  },
+  "consume_still_bounds_missing_initialized": {
+    "initialized_at": 31,
+    "ended_at": 29.0,
+    "status": "TimeoutError",
+    "negotiated": true,
+    "ready": false,
+    "responses": 1
+  }
+}
