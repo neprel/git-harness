@@ -1,0 +1,80 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "ea273172c3c9e43e5cef11071e9bf09269e4e45a",
+  "works_tree": "59f395bdd252e9916275eae1d6f919f5d7309cc5",
+  "github_tree": "09ecefd93304610cf44c6206ea07f235a0a3347b",
+  "verdict": "source-only accepted; no cycle execution authorized",
+  "full": {
+    "passed": 4230,
+    "native_deselected": 18,
+    "warnings": 61,
+    "branch_coverage_percent": 90.67,
+    "seconds": 132.08
+  },
+  "focused": {
+    "passed": 221,
+    "seconds": 9.64
+  },
+  "ruff_format_files": 9,
+  "workflow_lint": "passed",
+  "requirement_map_complete": true,
+  "controls": {
+    "base": "3ff197ffd33409d231e7f8949be6e265bd184032",
+    "execution_preserved": {
+      "tests/native/cycle_controller.py": "whole execution AST equals baseline after approved OS/timing reversal",
+      "tests/native/cycle_profiles.py": "whole execution AST equals baseline after approved OS/timing reversal",
+      "tests/native/test_cross_harness_cycle.py": "whole execution AST equals baseline after approved OS/timing reversal",
+      "tests/support/acceptance.py": "whole execution AST equals baseline after approved OS/timing reversal",
+      "scripts/run_native.py": "whole execution AST equals baseline after approved OS/timing reversal"
+    },
+    "unmapped_diagnostic_execution_AST_unchanged": true,
+    "whole_workflow_only_Linux_watchdog90_to110": true,
+    "runtime_protocol_provider_oracles_pins_components_unchanged": true
+  },
+  "selected_policy": {
+    "positive": 15,
+    "CLI": 20,
+    "startup": 45,
+    "completion": 20,
+    "close": 35,
+    "controller": 1362,
+    "capsule": 1427,
+    "outer": 1542,
+    "Linux_serial_inside_capsules": 5560,
+    "outside_reserve": 847,
+    "Linux_watchdog_seconds": 6600
+  },
+  "Mac_job": "still Codex30, future approved cycle50 not selected",
+  "cycle_views": 6,
+  "switches": 5,
+  "MAIN": 5,
+  "titles_max": 4,
+  "model_POST_max": 9,
+  "existing_Agy_GET_max": 1,
+  "canonical_events": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "sync_calls": 12,
+  "Native_invocations": 0,
+  "actual_cycle_gate": "Claude acceptance plus coherent exact source review/manager execution scope",
+  "build_repeat": "unnecessary product/resources/packaging unchanged",
+  "evidence": {
+    "cycle-macos-review-full.log": {
+      "bytes": 47879,
+      "sha256": "153985c1a4ff668fb0a25923f1ffdd80e8796edf9df3d449edcc377e52698ca4"
+    },
+    "cycle-macos-review-focused.log": {
+      "bytes": 340,
+      "sha256": "fa9630d429fbf5687a3d1e675b1fa3d36a57346188476e6160fdcdab3aa19fcb"
+    },
+    "cycle-macos-review-controls.json": {
+      "bytes": 823,
+      "sha256": "990f9edbbea92874bbb616cc097a2c6bfcaa72e56750b3745db936ed68a0e844"
+    }
+  }
+}

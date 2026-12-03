@@ -5,6 +5,19 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK028 cycleSOURCEONLY ACCEPTea273172:4230PASS18NativeDeselected90.67%
+132.08/221focus9.64/Ruffformat9/workflow/map/5wholeAST reversalsPASS. Review
+probes/TASK-028/cycle-macos-review.md/json/logs/treeIDs. ApprovedOSgates/pins/
+canonicalroots/Macexistingchilddeny labels; same6views5switches5MAINmax4title
+POST9+existingAgyGET/12events12sync/owners-context-prefix-loss-normalexit-cleanup
+oracles. Selected15-20-45-20-35/1362-1427-1542 BOTHOS ONEglobaldeadline/no poll
+reset; old3diagnosticsAST/bounds unchanged. Linuxinside5560+847<=110min; WHOLE
+workflowonlyLinux90to110/currentMacstillCodex30/futurecycle50NOTselected/noSLA.
+NOcycleexecutionuntilClaudeaccepted+managercoherentexactselection/scope; Codex
+acceptedc085/3ff EXCLUDEScycle. Claude3FAILactuals retained/028WORK/016held.
+SeparateClaudeoutputWIP EXCLUDEDfromea273. TaskappendUNSTAGED preserve nextpeer
+ownedcommit/no reviewerNative/productedit/ownerchanges.
+
 CURRENT TASK028 CodexMacIntel QUALIFIED ACTUALCOMPONENT ACCEPT47113300667 exact
 3ff/attempt1/Mac144277502428PASS/Linuxskip144277505982/art15724271443 ZIPefed38f3...
 a4269/524B/soleJSON independentAPI/head/run/digest/reportbyteequal/raw35833B SHA

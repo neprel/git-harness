@@ -1,0 +1,13 @@
+{
+  "base": "3ff197ffd33409d231e7f8949be6e265bd184032",
+  "execution_preserved": {
+    "tests/native/cycle_controller.py": "whole execution AST equals baseline after approved OS/timing reversal",
+    "tests/native/cycle_profiles.py": "whole execution AST equals baseline after approved OS/timing reversal",
+    "tests/native/test_cross_harness_cycle.py": "whole execution AST equals baseline after approved OS/timing reversal",
+    "tests/support/acceptance.py": "whole execution AST equals baseline after approved OS/timing reversal",
+    "scripts/run_native.py": "whole execution AST equals baseline after approved OS/timing reversal"
+  },
+  "unmapped_diagnostic_execution_AST_unchanged": true,
+  "whole_workflow_only_Linux_watchdog90_to110": true,
+  "runtime_protocol_provider_oracles_pins_components_unchanged": true
+}
