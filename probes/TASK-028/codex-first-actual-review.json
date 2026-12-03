@@ -1,0 +1,75 @@
+{
+  "run": 47069871873,
+  "head": "24e3deee43d7194dd33bdbedb88f9473a2eed336",
+  "attempt": 1,
+  "conclusion": "failure",
+  "artifacts": 0,
+  "jobs": [
+    {
+      "id": 144126238218,
+      "name": "macOS Codex existing acceptance case",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "conclusion": "success"
+        },
+        {
+          "name": "Prepare existing renderer and pinned Codex",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run the existing Codex case under private macOS confinement",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 144126240171,
+      "name": "Required native acceptance all five and one shared cycle",
+      "conclusion": "skipped",
+      "steps": []
+    }
+  ],
+  "raw_bytes": 34605,
+  "raw_sha256": "d1183b33bf894f966cccee0a7bf3c67f1db91f4391186925467f110ee4f7c194",
+  "raw_mode": "0600",
+  "pytest_summary": [],
+  "reported_timeout_seconds": [
+    "1134.0"
+  ],
+  "isolation_unavailable_message_present": true,
+  "fixed_exit_codes": [
+    "4"
+  ],
+  "upload_no_files_message_present": true,
+  "native_client_replays": 0,
+  "case_counts": "unexported; no pytest summary or public report",
+  "cause": "unresolved; outer TimeoutExpired is caught by generic native_isolation_unavailable handler",
+  "last_native_stage": "not exported",
+  "verdict": "Codex actual component not accepted"
+}
