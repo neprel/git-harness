@@ -1,4 +1,4 @@
-# CURRENT test-only TimeoutExpired localization SOURCE READY original review
+# CURRENT test-only TimeoutExpired localization SUBMITTED 0bb31ff1 original review
 
 Managerauthorized BOTHordinary/import main existingcaughtTimeoutExpired only.
 See probes/TASK-028/claude-timeout-projection.md +claude-timeout-source.json.
@@ -9,7 +9,8 @@ optionalerror contained; no rawargv/path/output/newquery. Existing stdout18numer
 wholeoriginalASTreverse/directsubprocesscountsPASS. Runtime/workflow/support/other
 fixturesUNCHANGED. No parserfix justified: Bun POSIXtitle documentedno-op andactual
 ordinaryHOMEreadsuccess doNOTprove Channelsparent; precisepublicationcauseUNKNOWN.
-Need scopedsourcecommit then ORIGINALreviewer native before manager ONEactual.
+Exactsource0bb31ff1 submitted ORIGINALreviewer+manager via native, delivery definite.
+Await independent source verdict before manager ONEactual; no more tests needed.
 NOdeveloperNative/pushdispatch/retry. Prior4716333FAIL/f29c retained/source61eb-a18
 acceptedruntime unchanged/028WORK016held/cycleGATED/LICENSEfac6/ownerpeerspreserved.
 
