@@ -84,7 +84,9 @@ def test_unknown_code_never_gets_stringified_or_exported(code):
             raise AssertionError("no formatting")
 
     original = Error(code, "PRIVATE_MESSAGE", ExitCode.UNCERTAIN)
-    assert channel_server._failure_details(original) == dict(code=None, file=None, line=None)
+    assert channel_server._failure_details(original) == dict(
+        code=None, file=None, line=None, frames=[]
+    )
 
 
 def test_truncated_existing_traceback_does_not_claim_deepest_site():
@@ -98,7 +100,7 @@ def test_truncated_existing_traceback_does_not_claim_deepest_site():
         namespace,
     )
     error = caught(lambda: namespace["nest"](70))
-    assert channel_server._failure_details(error) == dict(code=1, file=None, line=None)
+    assert channel_server._failure_details(error) == dict(code=1, file=None, line=None, frames=None)
 
 
 @pytest.mark.parametrize("kind", [controller.Scenario, import_controller.ImportedScenario])

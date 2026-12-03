@@ -54,9 +54,17 @@ def test_runtime_tag_is_closed_and_never_formats_error_or_queries(monkeypatch, c
     channel_server._failure(error, 4, 7, 2, channel_binding.supervisor.OwnedUnknown("PRIVATE_LAST"))
     observed = capsys.readouterr()
     assert observed.out == "" and "PRIVATE" not in observed.err and "424242" not in observed.err
-    assert len(observed.err.encode()) <= 256
+    assert len(observed.err.encode()) <= 2048
     assert json.loads(observed.err.removeprefix(PREFIX.decode())) == dict(
-        phase=4, type=code, site=7, last_callback=2, last_type=2, code=None, file=None, line=None
+        phase=4,
+        type=code,
+        site=7,
+        last_callback=2,
+        last_type=2,
+        code=None,
+        file=None,
+        line=None,
+        frames=[],
     )
     deny.assert_not_called()
 

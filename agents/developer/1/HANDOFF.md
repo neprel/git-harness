@@ -1,3 +1,26 @@
+# CURRENT positive MESSAGE pump +ownedtrace source ready original review
+
+Managerdirect authorized afteractual47201818103 NOTACCEPTED0a3bbbec, no proposal
+gate. See probes/TASK-028/claude-pump-chain-implementation.md/source.json/
+distribution.json +claude-message-pty.json/claude-consent-source.json/scripts.
+ActualClaudeView+messagecallback ordinary262144B PTY no pump5/actor1 vsaccepted
+Pi andcorrectedClaude0/actor0/joined/normalclose, samebounds. PositiveMESSAGEONLY
+onecallbackworker/mainView.pump withPi join/errorprecedence; topology/argv/file
+capture/budgets/holds/predicates/actions/input unchanged. Not hostedcauseproof.
+Pinnedall3labels exact/defaultno/classicpointer+gap/alternatenumberedbranch;
+ordinaryRenderer splitUTF8 preserveslabels/selected2; actualbranch/missingthird
+unknown. NOmenuparser/input/capture change. Existingtag adds <=64closedowned
+file/line frames fromSAME64TBwalk; tagbound256->2048B only. Noquerystages/time
+inflation. Precall VSinner actualserve/capture testschainsdifferent, bothpublic
+boundaries safe.33numeric34bool7textfields/3cases4frames16KiB/knownfileIOsame.
+4602PASS120.06s90.95%/186focus1.19/17new/Ruffformat7/mapworkflow/5controlsPASS.
+Freshwheel23f04b22/sdistba238759111runtimeexactBOTH29distPASS. NoNative/paid.
+Taskupdated; commit scopedsource/evidence then ORIGINALreviewer+manager exact
+source native. Awaitcoherentreview BEFOREmanagerONEactual; newcollector would
+useexisting9pureconstants3helpers+emitter contract; oldcollectorsFINALIZED.
+No actual/taskacceptance/retry/budgetfix/causeclaim.028WORK016held/cycleGATED/
+oldFAIL/fourcomponents/LICENSEfac6/ownerpeer preserved.
+
 # CURRENT actual47201818103 FINAL3FAIL217.18s evidencee409d93d SUBMITTED review
 
 Exact5343acb34220da427bac0636b5be8431c0e56463 attempt1/

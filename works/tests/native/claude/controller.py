@@ -13,6 +13,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import traceback
 from contextlib import suppress
@@ -62,6 +63,42 @@ _spec.loader.exec_module(_probe_observer)
 PAYLOAD = "TASK012_CORE_世界\nexact second line"
 UNSENT = "TASK012_UNSENT"
 FIXED = "TASK012_FIXED_REPLY"
+
+
+def _with_pty_pump(view, callback, *arguments):
+    """Use the accepted Pi fixture pattern while this bounded CLI root waits."""
+    if view is None:
+        return callback(*arguments)
+    done = threading.Event()
+    outcome = []
+
+    def invoke():
+        try:
+            outcome.append((True, callback(*arguments)))
+        except BaseException as error:
+            outcome.append((False, error))
+        finally:
+            done.set()
+
+    worker = threading.Thread(target=invoke, name="claude-fixture-call")
+    worker.start()
+    pump_error = None
+    try:
+        while not done.is_set():
+            if view.status is None and view.master >= 0:
+                view.pump()
+            else:
+                done.wait(0.02)
+    except Exception as error:
+        pump_error = error
+    finally:
+        worker.join()
+    succeeded, value = outcome[0]
+    if not succeeded:
+        raise value
+    if pump_error is not None:
+        raise pump_error
+    return value
 
 
 def _message_command(arguments, timeout, directory):
@@ -456,8 +493,12 @@ class Scenario:
         ]
         maximum = 8 if expected is None else TIMING["command"]
         if expected == 0 and args[:1] == ("message",):
-            result = _message_command(
-                arguments, self.remaining(self.deadline - self.started), self.output
+            result = _with_pty_pump(
+                getattr(self, "client", None),
+                _message_command,
+                arguments,
+                self.remaining(self.deadline - self.started),
+                self.output,
             )
         else:
             result = subprocess.run(

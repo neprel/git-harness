@@ -220,7 +220,7 @@ def _failure_type(error):
 
 def _failure_details(error):
     """Closed code and deepest known owned frame, from the existing error only."""
-    values = dict(code=None, file=None, line=None)
+    values = dict(code=None, file=None, line=None, frames=None)
     with suppress(Exception):
         code = error.code if isinstance(error, channel.GitHarnessError) else None
         if type(code) is str:
@@ -245,6 +245,8 @@ def _failure_details(error):
             ("git_harness", "harnesses", "claude", "metadata.py"): 12,
         }
         frame = error.__traceback__
+        frames = []
+        valid = True
         for _ in range(64):
             if frame is None:
                 break
@@ -256,9 +258,15 @@ def _failure_details(error):
                         if 1 <= frame.tb_lineno <= 1_000_000
                         else (None, None)
                     )
+                    if values["line"] is None:
+                        valid = False
+                    else:
+                        frames.append([number, frame.tb_lineno])
             frame = frame.tb_next
         if frame is not None:
             values["file"] = values["line"] = None
+        elif valid:
+            values["frames"] = frames
     return values
 
 

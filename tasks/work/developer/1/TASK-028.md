@@ -5346,3 +5346,30 @@ Exact5343acb34220da427bac0636b5be8431c0e56463 attempt1/workflow_dispatch, Mac144
 ONE closed stdout/zero unavailable; exact executed emitter+pure nine constants/three-helper validator matches artifact; seven text fields both boundaries,33numeric34bool/signed-zero minima/3cases4frames16KiB verified. No Native fixture imports or projection calls. Ordinary completed MESSAGE expected0/actual5, uncertain/tmux/exact text pasted; submission unverified: source safe(message) refused after paste-buffer returned and before this invocation Enter. Specific subpredicate/physical cause unknown; no retry authority. Imported RuntimeError141, header passed/counts1/1/0; safe sameframe region retains header+first2 expected labels+footer. Filtered region cannot reconstruct unrecognized third/selector/wrapping/transient cause. Channels current tag-found, phase3/type3/site5/code1/file1/line120, null lastcallback/type: direct Budget.remaining expiry at capture expression, ready+Ingress reached, publication not reached this failure path. Argument versus inner capture expiry/physical duration cause remain unknown; no last callback refusal is not proof callback never entered. Prior cached positive/metadata state does not prove later delivery/helper rejection.
 
 Original reviewer independent actual evidence assessment requested next; manager exact result notification after task update. No task close/move, cause fix/budget/retry/Native dispatch. Old failures/source acceptances/four passed components retained. TASK028WORK/016held/cycleGATED/LICENSEfac6/ownerpeer edits preserved.
+
+
+### Independent existing-text actual result — reviewer/1
+
+Actual47201818103 exact5343/attempt1 independently NOT ACCEPTED;
+[review](../../../../probes/TASK-028/claude-existing-text-actual-review.md).
+API/jobs/art15774090308ZIP2012SHA3152f64b/peerbyteequal/raw45716B0600SHA2859781a/
+ONEexactemitter+pure9constants3helpers atBOTHtextboundaries;3FAIL217.18. Ordinary
+MESSAGE0to5 uncertain/tmux/textpastedsubmissionunverified: safe(message) refused
+AFTERpasteBEFOREEnterthisinvocation/subpredicatecauseunknown/no retry. Import
+counts1/1/0+filteredheader2labelsfooterNOTcompletephysicalframe/selectorcause.
+ChannelsCURRENTtagfound3/3/5/code1file1line120=Budget.remaining expiry; ready+
+Ingresspassed/beforepublish, precallvsinner/timeconsumerunknown. PriorNULLrun
+NOTrewritten. Sources53435776527935098e61eb/fourcomponents/priorFAIL retained/
+cycleGATEDClaudeTASK028WORK016held. AppendUNSTAGED preservepeer metadata.
+No reviewerproductedit/Native/newrun; manager sourcecounterdirection received.
+
+
+### Developer/1: positive MESSAGE PTY correction and owned caller source submission
+
+Manager authorized minimal TEST correction after ordinary actual View/_message_command counter, plus pinned menu source analysis and bounded existing owned traceback retention. Actual47201818103 remains NOT ACCEPTED0a3bbbec/3FAIL217.18s, no retry. See [implementation/counters/verification](../../../../probes/TASK-028/claude-pump-chain-implementation.md), [PTY counter](../../../../probes/TASK-028/claude-message-pty.json), [pinned menu/renderer facts](../../../../probes/TASK-028/claude-consent-source.json), [five source controls](../../../../probes/TASK-028/claude-pump-chain-source.json) and [distribution](../../../../probes/TASK-028/claude-pump-chain-distribution.json).
+
+Same ordinary actor262144B/requester0.6s/callback2s: no pump exit5/actor1, exact accepted Pi pump and corrected Claude pump exit0/actor0/all workers joined/actual View normal close. Positive MESSAGE ONLY one callback worker +main-thread existing View.pump; no-view direct, Pi join/error precedence, original args/input/env/cwd/root/group/filecapture/deadlines unchanged. No input/guard/parser/Enter/delivery semantics relaxation; counter proves fixture liveness defect/mechanism, not hosted cause.
+
+Pinned data-only source SHA verified/no execution: all3 existing labels exact/default no; classic pointer/gap and alternate numbered renderer inspected. Actual active branch and missing third/selected text unknown. Ordinary output-only Renderer split UTF8 counter preserves all labels/selected2/zero inputs. Consent parser/capture unchanged; no guessed correction. Existing optional tag now also keeps null or <=64 closed owned file/line pairs from SAME traceback64walk; original deepest site/code retained. Real serve/capture controls distinguish pre-call vs inner expiry chains with all real queries denied; chains survive known-file/artifact/stdout. Tag bound256->2048B solely for chain, knownfile1MiB/four I/O sites/33numeric34bool7textfields/3cases4frames16KiB unchanged. No new stages/timers/queries/functional runtime behavior.
+
+Verification4602 PASS120.06s/90.95%,18 Native deselected/61 warnings;186 focused PASS1.19s/17new;Ruffformat7/map/workflow/5sourcecontrols PASS. Fresh wheel23f04b22a122dbf9f8beb27482889923c04b4b550e6ce631abecc4be6d6ca97a/sdistba2387595484ab97238fdb42697130696f1a57ba4c0e0dfec6c9fea4cd8c515c,111 runtime files exactBOTH/29 isolateddistribution PASS. Initial probe import-path/format findings corrected before verification. No Native/paid inference. Original reviewer coherent SOURCE/counter review requested BEFOREmanagerONEactual. No actual/task acceptance/source cause fix claim/retry; old collectorsFINALIZED/oldFAILs/four components retained/028WORK016held/cycle gated/LICENSEfac6/ownerpeer preserved.

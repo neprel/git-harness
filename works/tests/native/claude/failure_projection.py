@@ -81,7 +81,7 @@ def _channel_tag(line):
     if (
         type(line) is not str
         or not line.startswith(_CHANNEL_PREFIX)
-        or len(line) > 255
+        or len(line) > 2047
         or any(character in line for character in "\r\n\0")
     ):
         return None
@@ -96,12 +96,31 @@ def _channel_tag(line):
 
     try:
         value = json.loads(line[len(_CHANNEL_PREFIX) :], object_pairs_hook=pairs)
-        if type(value) is not dict or set(value) != set(_CHANNEL_SCHEMA):
+        if type(value) is not dict or set(value) not in (
+            set(_CHANNEL_SCHEMA),
+            set(_CHANNEL_SCHEMA) | {"frames"},
+        ):
             return None
         if any(
             number is not None
             and (type(number) is not int or not 1 <= number <= _CHANNEL_SCHEMA[key])
             for key, number in value.items()
+            if key in _CHANNEL_SCHEMA
+        ):
+            return None
+        frames = value.get("frames")
+        if frames is not None and (
+            type(frames) is not list
+            or len(frames) > 64
+            or any(
+                type(frame) is not list
+                or len(frame) != 2
+                or type(frame[0]) is not int
+                or not 1 <= frame[0] <= 12
+                or type(frame[1]) is not int
+                or not 1 <= frame[1] <= 1_000_000
+                for frame in frames
+            )
         ):
             return None
         return value
@@ -283,7 +302,7 @@ def channel_failure_facts(path):
                 if text in _CHANNEL_WARNINGS or _channel_tag(text) is not None:
                     facts["channel_helper_lines"] = (facts["channel_helper_lines"] + [text])[-4:]
         facts["channel_capture_status"] = "duplicate" if len(tags) > 1 else "invalid"
-        if len(tags) != 1 or not tags[0].endswith(b"\n") or len(tags[0]) > 256:
+        if len(tags) != 1 or not tags[0].endswith(b"\n") or len(tags[0]) > 2048:
             return facts
         value = _channel_tag(tags[0].decode().removesuffix("\n"))
         if value is None:

@@ -1,0 +1,13 @@
+{
+  "baseline": "84f9346c",
+  "numeric_schema": 33,
+  "boolean_schema": 34,
+  "text_fields": 7,
+  "checks": {
+    "whole_runtime_original_AST_except_optional_existing_traceback_details": true,
+    "whole_controller_original_AST_except_positive_MESSAGE_PTY_service": true,
+    "accepted_Pi_worker_event_join_error_precedence_only_single_view_and_no_kwargs": true,
+    "whole_projection_original_AST_except_closed_trace_tag_validation_and_2048B_tag_bound": true,
+    "all_other_runtime_capsules_frames_inputs_parser_predicates_deadlines_holds_workflows_specs_exact": true
+  }
+}
