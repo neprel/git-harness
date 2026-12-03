@@ -30,3 +30,9 @@ full portable suite continues independently. This blocker is not a hostedMac
 native failure. AdjacentJSON stores exact isolated-process facts. Further review
 controls/results will be appended without erasing R1 or prior qualifications.
 Owner LICENSE/AGENTS/peer changes retained; TASK016held/no run/retry/push/dispatch.
+
+Subsequent independent verification: full4008PASS/18NativeDeselected/60warnings/
+90.64%branchcoverage123.92s, workflowlintPASS; originalR1 still blocked2bb. Corrected
+240cdcc4 closesR1 through independently verified actual-I import/platformguard,
+143focusedPASS8.82s; final coherent source review in codex-macos-port-review.md.
+Originalfinding and source failure are preserved, not reclassified as a pass.

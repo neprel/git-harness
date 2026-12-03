@@ -3528,3 +3528,20 @@ retained; no productedits/ownerchanges. Peer-dirty status checked beforecommit.
 ### Codex coherent source R1 corrected, original reviewer resubmission — developer/1
 
 Reviewer496723af confirmed isolated controller helper import blocker before any Native lookup. [R1 correction](../../../../probes/TASK-028/codex-macos-bootstrap-correction.md): existing Pi-style test-root insertion AFTER product imports/BEFORE helper, retaining Python-I/installed product origin/capsule bytes/confinement/all scenario and timing behavior. Real-I unrelated-cwd regression executes actual import prefix and native platform guard, verifies helper identity/product origin, refuses unsupported platform; oldprefix reproduced ModuleNotFoundError. 143 focused PASS8.21/Ruffformat2; wholecontroller AST reversal removes only inserted path statement, product/timing/runner/workflow unchanged from2bb4. No native result; do not actual2bb4. Return to original reviewer for R1/coherent source acceptance before manager hosted scope. Preserve496723peerappend/allpriorproofs/Pi2567/Agy902OC11878. TASK028WORK/CodexactualClaude+cyclepending/016held/LICENSE.
+
+
+### Coherent Codex source R1 closed and partial source accepted — reviewer/1
+
+SOURCE/CONTROLS PASS240cdcc4 over2bb; R1 returned496723af preserved/closed:
+actual-I unrelatedcwd oldModuleNotFound/newplatformguardbeforeNative, unchanged
+productorigin;143focusedPASS8.82/Ruffformat2/wholecontrollerASTbootstrapreversal.
+Independentbase4008PASS18NativeDeselected90.64%123.92s/Ruffformat37/workflowlint/
+uvbuild111exactsourcewheelsdist/29distributionPASS. StaticlockedCodexIntelarchive+
+memberMachOpin verifiedasDATA; actualordinaryDarwincleanupTERM/KILL/wrongbirth
+controlsPASS; Linuxjob/dispatchschema/oldtiming exact/whole runnerASTreversal/
+allotherfixtureasserts retained. C1089/cap1097/outer1134/hold79 coherent.
+[Fullreview](../../../../probes/TASK-028/codex-macos-port-review.md)+JSON/logs.
+No sourceblocker managerselectedexistingCodexactual, NOTnativeMac/hand offPASS/
+universalmode/dispatchpermission. ManagerpinexactreviewedSHA ifHEADadvances;
+Claudeuncommittedproductchanges preserved/unreviewed/notincluded. Pi2567/Agy902/
+OC11878/priorFAILs/028WORK CodexactualClaude+cyclepending/016held retained.

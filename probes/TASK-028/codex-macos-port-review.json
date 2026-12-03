@@ -1,0 +1,63 @@
+{
+  "reviewer": "reviewer/1",
+  "base_revision": "2bb4e1cd",
+  "corrected_revision": "240cdcc4",
+  "R1": {
+    "returned_at": "496723af",
+    "old_isolated_controller": "ModuleNotFoundError tests before guard",
+    "new_isolated_controller": "reaches actual platform refusal before native lookup on Darwin ARM",
+    "closure": "verified"
+  },
+  "full_base_suite": {
+    "passed": 4008,
+    "native_deselected": 18,
+    "warnings": 60,
+    "seconds": 123.92,
+    "branch_coverage_percent": 90.64
+  },
+  "corrected_focus": {
+    "passed": 143,
+    "seconds": 8.82,
+    "ruff_files": 2,
+    "format_files": 2
+  },
+  "base_lint_format_files": 37,
+  "workflow_lint": "passed",
+  "workflow_top_dispatch_and_Linux_native_job_exact": true,
+  "Mac_only_selection": "Codex/free macos-15-intel/job30",
+  "old_timing_functions_AST_equal": true,
+  "runner_whole_AST_reversal": true,
+  "fixture_other_assert_tests_exact": {
+    "controller": [
+      76,
+      78,
+      2,
+      4
+    ],
+    "capsule": [
+      27,
+      27,
+      3,
+      3
+    ]
+  },
+  "timing": {
+    "controller": 1089,
+    "capsule": 1097,
+    "runner": 1134,
+    "provider_hold": 79
+  },
+  "actual_ordinary_Darwin_cleanup": {
+    "TERM_exit": "passed",
+    "TERM_ignored_then_KILL": "passed",
+    "wrong_birth_not_signaled": "passed"
+  },
+  "static_PIN": "Codex0.165.0 Darwinx64 archiveSHA512/SHA256/memberhash/MachOCPU verified as DATA only",
+  "native_sha256": "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2",
+  "wheel_sdist_all_source_exact": 111,
+  "distribution_checks": 29,
+  "native_client_invocations": 0,
+  "actual_Codex_compatibility": "unverified",
+  "writer_scope": "pinned native-specific no-unlock-open invariant; not generic flag ownership; independent complete new Rust reread not claimed",
+  "Claude_worktree_edits": "unreviewed and preserved, not in reviewed product revision"
+}

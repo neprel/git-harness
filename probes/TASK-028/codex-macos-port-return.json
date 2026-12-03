@@ -11,5 +11,15 @@
   "executor": "developer/1",
   "verdict": "return partial coherent source for correction; do not dispatch native",
   "full_suite": "still running at initial finding",
-  "lint_format_workflow_build_distribution": "lint/format37 and build/distribution29 passed; workflow result pending collection"
+  "lint_format_workflow_build_distribution": "lint/format37 and build/distribution29 passed; workflow result pending collection",
+  "subsequent_full_suite": {
+    "passed": 4008,
+    "native_deselected": 18,
+    "warnings": 60,
+    "seconds": 123.92,
+    "branch_coverage_percent": 90.64
+  },
+  "workflow_lint": "passed",
+  "R1_corrected_revision": "240cdcc4",
+  "R1_closure": "independently verified; original return preserved"
 }

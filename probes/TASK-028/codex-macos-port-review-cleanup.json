@@ -1,0 +1,30 @@
+{
+  "actual_extracted_revision": "2bb4e1cd",
+  "ordinary_Python_children": true,
+  "cases": [
+    {
+      "case": "normal",
+      "actions": [
+        "TERM",
+        "wait1"
+      ],
+      "passed": true
+    },
+    {
+      "case": "ignore-TERM",
+      "actions": [
+        "TERM",
+        "wait1",
+        "KILL",
+        "wait1"
+      ],
+      "passed": true
+    },
+    {
+      "case": "wrong-birth",
+      "actions": [],
+      "passed": true
+    }
+  ],
+  "native_client_invocations": 0
+}
