@@ -5,6 +5,7 @@ import threading
 import uuid
 from contextlib import suppress
 from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
 
 import psutil
 
@@ -217,6 +218,50 @@ def _failure_type(error):
     return 8
 
 
+def _failure_details(error):
+    """Closed code and deepest known owned frame, from the existing error only."""
+    values = dict(code=None, file=None, line=None)
+    with suppress(Exception):
+        code = error.code if isinstance(error, channel.GitHarnessError) else None
+        if type(code) is str:
+            values["code"] = {
+                "uncertain_owner": 1,
+                "history_conflict": 2,
+                "invalid_environment": 3,
+                "invalid_registration": 4,
+            }.get(code)
+        files = {
+            ("git_harness", "activation.py"): 1,
+            ("git_harness", "history.py"): 2,
+            ("git_harness", "harnesses", "claude", "history.py"): 3,
+            ("git_harness", "harnesses", "claude", "read_context.py"): 4,
+            ("git_harness", "harnesses", "claude", "storage.py"): 5,
+            ("git_harness", "harnesses", "claude", "launch.py"): 6,
+            ("git_harness", "defaults.py"): 7,
+            ("git_harness", "session.py"): 8,
+            ("git_harness", "harnesses", "claude", "channel_binding.py"): 9,
+            ("git_harness", "harnesses", "claude", "channel_server.py"): 10,
+            ("git_harness", "validation.py"): 11,
+            ("git_harness", "harnesses", "claude", "metadata.py"): 12,
+        }
+        frame = error.__traceback__
+        for _ in range(64):
+            if frame is None:
+                break
+            parts = Path(frame.tb_frame.f_code.co_filename).parts
+            for suffix, number in files.items():
+                if parts[-len(suffix) :] == suffix:
+                    values["file"], values["line"] = (
+                        (number, frame.tb_lineno)
+                        if 1 <= frame.tb_lineno <= 1_000_000
+                        else (None, None)
+                    )
+            frame = frame.tb_next
+        if frame is not None:
+            values["file"] = values["line"] = None
+    return values
+
+
 def _failure(error, phase, site, last_callback=None, last_error=None):
     """One closed private stderr tag, never MCP output or session authority."""
     print(
@@ -228,6 +273,7 @@ def _failure(error, phase, site, last_callback=None, last_error=None):
                 site=site,
                 last_callback=last_callback,
                 last_type=_failure_type(last_error),
+                **_failure_details(error),
             )
         ),
         file=sys.stderr,

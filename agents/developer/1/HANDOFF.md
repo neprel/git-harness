@@ -1,3 +1,23 @@
+# CURRENT existing failure DETAIL correction SOURCE READY original coherent review
+
+Managerauthorizeddirectdiagnostics after130abd actualNOTACCEPTED/no proposalcycle.
+See probes/TASK-028/claude-failure-details-implementation.md/source.json/
+distribution.json. ProductONLYexistingoptional stderr tag addsclosed4Gitcodes+
+deepestknownownedfile(12enum)/line fromexistingTB64max, NOqueries/str/causechain.
+CaptureFIRST4codes budgetuncertain/historyconflict/envinvalid/registrationinvalid;
+metadata ownGit wrappedMetadataUnknown. ExistingCLI mismatch getskind/op +signed
+expectedactualexit viaexactsharedtimeoutclassifier; olderror/outcome/bounds same.
+Existingmenu lines get3normalized0..40counts; parsergates/actions/frameIO same,
+last-inspectedcacheNOTinputauthority. Schema33numeric34bool3cases4frames16KiB.
+Futurecollector signedCLIexitlow-255, menucountlow0 (composerlengthalso0), others1;
+alloldcollectorsFINALNEVERrerun.45newcases/223focusPASS1.37s/4546fullPASS121.82s/
+90.96%18NativeDeselected61warnings; Ruffformat7/map/workflow/whole4AST5controls
+PASS. PureparenRufffix fulltestedASTidentical/focuspassed. Freshwheel d7a53e16/
+sdist864ae9bc ALL111exactBOTH29distPASS. Needscopedsourcecommit then ORIGINAL
+reviewer+manager native exactsource review BEFOREmanagerONEactual. No Native/
+newrun/guessedbudget-envfix. Last4718533FAIL130abd/e2ee979e evidence retained/
+source527935098e61eb/fourcomponents/028WORK016held/cycleGATED/LICENSEfac6/peers.
+
 # CURRENT exact47185306530 FINAL3FAIL223.03s evidencee2ee979e SUBMITTED review
 
 Evidence probes/TASK-028/hosted-intel-claude-private-capture/result.md +agreement.

@@ -45,6 +45,7 @@ from tests.native.claude.failure_projection import (  # noqa: E402
     frame_facts,
     metadata_facts,
     observe,
+    observe_cli,
     observe_timeout,
 )
 from tests.support.acceptance import claude_timing  # noqa: E402
@@ -105,7 +106,7 @@ def _message_command(arguments, timeout, directory):
         raise
 
 
-def managed_mcp_selection(text):
+def managed_mcp_selection(text, state=None):
     """Recognize only the observed generated-project managed-server consent."""
     lines = [line.strip() for line in text.splitlines()]
     options = (
@@ -113,6 +114,22 @@ def managed_mcp_selection(text):
         "Use this and all future MCP servers in this project",
         "Continue without using this MCP server",
     )
+    if state is not None:
+        with suppress(Exception):
+            counts = [
+                sum(line.removeprefix("❯ ") == option for line in lines) for option in options
+            ]
+            observe(
+                state,
+                **{
+                    key: count if 0 <= count <= 40 else None
+                    for (key, count) in zip(
+                        ("mcp_option_one_count", "mcp_option_two_count", "mcp_option_three_count"),
+                        counts,
+                        strict=True,
+                    )
+                },
+            )
     if [line for line in lines if line.startswith("New MCP server found in this project:")] != [
         "New MCP server found in this project: git-harness"
     ]:
@@ -120,14 +137,14 @@ def managed_mcp_selection(text):
     rows = [line.removeprefix("❯ ") for line in lines]
     if any(rows.count(option) != 1 for option in options):
         raise RuntimeError("unexpected MCP consent options")
-    selected = [i for i, option in enumerate(options) if "❯ " + option in lines]
+    selected = [i for (i, option) in enumerate(options) if "❯ " + option in lines]
     if len(selected) != 1:
         raise RuntimeError("unverified MCP consent selection")
     return selected[0]
 
 
 def decline_managed_mcp(text, state, keys):
-    if managed_mcp_selection(text) != 2:
+    if managed_mcp_selection(text, state) != 2:
         raise RuntimeError("optional managed MCP decline is not freshly selected")
     if not state.get("mcp_declined", False):
         keys("decline-optional-managed-mcp-server", "Enter")
@@ -453,6 +470,8 @@ class Scenario:
             }
         )
         if expected is not None and result.returncode != expected:
+            with suppress(Exception):
+                observe_cli(self.state, arguments, expected, result.returncode)
             raise RuntimeError("actual common CLI result differs: " + str(args))
         return result
 

@@ -1,0 +1,9 @@
+{
+  "all_runtime_files_exact_both": 111,
+  "wheel_sha256": "d7a53e16aa0b28dd2fa21220df7d64888453f5be8b50d1ef10f6de10bb016b58",
+  "sdist_sha256": "864ae9bc8259741bc81812ce02f82a46bfd0e23fb9602f62be0bea97ec9b01cb",
+  "native_client_invocations": 0,
+  "isolated_distribution_checks": 29,
+  "isolated_distribution_result": "passed",
+  "historical_artifacts_preserved": true
+}

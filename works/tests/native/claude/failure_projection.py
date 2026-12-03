@@ -21,7 +21,16 @@ def observe(state, **values):
 
 def channel_failure_facts(path):
     """One known private stderr snapshot; unknown/conflicting tags stay unknown."""
-    schema = {"phase": 6, "type": 8, "site": 10, "last_callback": 2, "last_type": 8}
+    schema = {
+        "phase": 6,
+        "type": 8,
+        "site": 10,
+        "last_callback": 2,
+        "last_type": 8,
+        "code": 4,
+        "file": 12,
+        "line": 1_000_000,
+    }
     facts = {"channel_failure_" + key: None for key in schema}
     try:
         descriptor = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
@@ -51,6 +60,56 @@ def channel_failure_facts(path):
         return facts
 
 
+def _command_facts(command):
+    facts = dict(command_kind=None, operation=None)
+    if (
+        type(command) is list
+        and 1 <= len(command) <= 128
+        and all(type(item) is str for item in command)
+    ):
+        if command[0] == "tmux":
+            index = 2 if len(command) > 1 and command[1] == "-N" else 1
+            if len(command) > index + 2 and command[index] == "-S":
+                facts["command_kind"] = 1
+                operation = command[index + 2]
+                if type(operation) is str:
+                    facts["operation"] = {
+                        "display-message": 1,
+                        "capture-pane": 2,
+                        "send-keys": 3,
+                        "load-buffer": 4,
+                        "paste-buffer": 5,
+                        "new-session": 6,
+                        "kill-server": 7,
+                        "list-clients": 8,
+                        "set-option": 9,
+                        "detach-client": 10,
+                        "set-window-option": 11,
+                    }.get(operation)
+        elif len(command) >= 6 and command[:5] == [sys.executable, "-I", "-B", "-m", "git_harness"]:
+            facts["command_kind"] = 2
+            facts["operation"] = {
+                "config": 1,
+                "prime": 2,
+                "check": 3,
+                "message": 4,
+                "sync": 5,
+                "stop": 6,
+                "watcher": 7,
+                "timer": 8,
+            }.get(command[5])
+    return facts
+
+
+def observe_cli(state, arguments, expected, actual):
+    if sys.platform != "darwin":
+        return
+    facts = {"cli_" + key: value for key, value in _command_facts(arguments).items()}
+    for key, value in (("cli_expected_exit", expected), ("cli_actual_exit", actual)):
+        facts[key] = value if type(value) is int and -255 <= value <= 255 else None
+    observe(state, **facts)
+
+
 def observe_timeout(state, error):
     """Closed facts from an ALREADY caught timeout; never argv/path/output dumps."""
     if sys.platform != "darwin" or not isinstance(error, subprocess.TimeoutExpired):
@@ -67,43 +126,7 @@ def observe_timeout(state, error):
     timeout = error.timeout
     if type(timeout) in {int, float} and 0 < timeout <= 1000 and math.isfinite(timeout):
         facts["timeout_limit_ms"] = math.ceil(timeout * 1000)
-    command = error.cmd
-    if (
-        type(command) is list
-        and 1 <= len(command) <= 128
-        and all(type(item) is str for item in command)
-    ):
-        if command[0] == "tmux":
-            index = 2 if len(command) > 1 and command[1] == "-N" else 1
-            if len(command) > index + 2 and command[index] == "-S":
-                facts["timeout_command_kind"] = 1
-                operation = command[index + 2]
-                if type(operation) is str:
-                    facts["timeout_operation"] = {
-                        "display-message": 1,
-                        "capture-pane": 2,
-                        "send-keys": 3,
-                        "load-buffer": 4,
-                        "paste-buffer": 5,
-                        "new-session": 6,
-                        "kill-server": 7,
-                        "list-clients": 8,
-                        "set-option": 9,
-                        "detach-client": 10,
-                        "set-window-option": 11,
-                    }.get(operation)
-        elif len(command) >= 6 and command[:5] == [sys.executable, "-I", "-B", "-m", "git_harness"]:
-            facts["timeout_command_kind"] = 2
-            facts["timeout_operation"] = {
-                "config": 1,
-                "prime": 2,
-                "check": 3,
-                "message": 4,
-                "sync": 5,
-                "stop": 6,
-                "watcher": 7,
-                "timer": 8,
-            }.get(command[5])
+    facts.update({"timeout_" + key: value for key, value in _command_facts(error.cmd).items()})
     frame = error.__traceback__
     for _ in range(64):
         if frame is None:

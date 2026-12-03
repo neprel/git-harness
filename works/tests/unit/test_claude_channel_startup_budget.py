@@ -151,13 +151,16 @@ def test_explicit_overall_ready_cap_refuses_without_any_native_capture(run_case,
     assert result.calls == dict(ingress=0, capture=[], publish=[], handled=0)
     lines = result.warning.splitlines()
     assert lines[0] == "git-harness: Claude channel parent/publication is unverified"
-    assert json.loads(lines[1].removeprefix("git-harness: Claude channel failure ")) == dict(
+    fields = json.loads(lines[1].removeprefix("git-harness: Claude channel failure "))
+    expected = dict(
         phase=2 if ready == 30 else 1,
         type=3,
         site=3 if ready == 30 else 1,
         last_callback=None,
         last_type=None,
     )
+    assert {key: fields[key] for key in expected} == expected
+    assert fields["code"] == fields["file"] == 1 and fields["line"] > 0
 
 
 def test_readiness_observed_after_cap_cannot_bypass_it_on_scheduling_resume(run_case):
@@ -176,13 +179,15 @@ def test_one_publication_budget_never_refreshes_on_retry(run_case, phase):
     fields = json.loads(
         result.warning.splitlines()[1].removeprefix("git-harness: Claude channel failure ")
     )
-    assert fields == dict(
+    expected = dict(
         phase=3 if phase == "capture" else 4,
         type=3,
         site=5 if phase == "capture" else 8,
         last_callback=1 if phase == "capture" else 2,
         last_type=1,
     )
+    assert {key: fields[key] for key in expected} == expected
+    assert fields["code"] == fields["file"] == 1 and fields["line"] > 0
 
 
 @pytest.mark.parametrize("ready", [0, 20])
@@ -324,8 +329,9 @@ def test_actual_main_cancels_before_ingress_and_preserves_exit_join_and_transpor
     if mode == "invalid":
         lines = warning.splitlines()
         assert lines[0] == "git-harness: Claude MCP transport closed or invalid"
-        assert json.loads(lines[1].removeprefix("git-harness: Claude channel failure ")) == dict(
-            phase=6, type=6, site=10, last_callback=None, last_type=None
-        )
+        fields = json.loads(lines[1].removeprefix("git-harness: Claude channel failure "))
+        expected = dict(phase=6, type=6, site=10, last_callback=None, last_type=None)
+        assert {key: fields[key] for key in expected} == expected
+        assert fields["code"] is None and fields["file"] == 10 and fields["line"] > 0
     else:
         assert warning == ""

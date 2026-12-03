@@ -22,7 +22,7 @@ from tests.support.native_isolation import record_failure
 from tests.unit.test_claude_failure_stdout import emit, fact
 
 PREFIX = b"git-harness: Claude channel failure "
-VALUE = dict(phase=4, type=3, site=8, last_callback=2, last_type=2)
+VALUE = dict(phase=4, type=3, site=8, last_callback=2, last_type=2, code=None, file=None, line=None)
 
 
 def tag(value=VALUE):
@@ -56,7 +56,7 @@ def test_runtime_tag_is_closed_and_never_formats_error_or_queries(monkeypatch, c
     assert observed.out == "" and "PRIVATE" not in observed.err and "424242" not in observed.err
     assert len(observed.err.encode()) <= 256
     assert json.loads(observed.err.removeprefix(PREFIX.decode())) == dict(
-        phase=4, type=code, site=7, last_callback=2, last_type=2
+        phase=4, type=code, site=7, last_callback=2, last_type=2, code=None, file=None, line=None
     )
     deny.assert_not_called()
 
@@ -92,9 +92,10 @@ def test_actual_capture_catch_keeps_original_failure_warning_stop_and_stdout(
     if diagnostic_fails:
         assert len(lines) == 1
     else:
-        assert json.loads(lines[1].removeprefix(PREFIX.decode())) == dict(
-            phase=3, type=2, site=5, last_callback=None, last_type=None
-        )
+        fields = json.loads(lines[1].removeprefix(PREFIX.decode()))
+        expected = dict(phase=3, type=2, site=5, last_callback=None, last_type=None)
+        assert {key: fields[key] for key in expected} == expected
+        assert fields["code"] is None and fields["file"] == 10 and fields["line"] > 0
 
 
 def test_exact_single_private_snapshot_and_existing_public_projection(monkeypatch, tmp_path):
@@ -310,7 +311,7 @@ def test_actual_guarded_exec_same_identity_stdio_and_post_ready_closed_capture(c
         assert raw.startswith(b"git-harness: Claude channel parent/publication is unverified\n")
         value = failure_projection.channel_failure_facts(output / "mcp-helper.stderr")
         assert value["channel_failure_phase"] == 3 and value["channel_failure_site"] == 5
-        assert value["channel_failure_type"] in {2, 6}  # Unsupported host or absent Native SID.
+        assert value["channel_failure_type"] in {2, 3}  # Unsupported host or invalid Native SID.
         assert value["channel_failure_last_callback"] is None
     finally:
         if child.poll() is None:

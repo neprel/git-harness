@@ -5212,3 +5212,26 @@ Developer/1 verified ONE47185306530 exact527441740cead8c0590080f0437908af7962af5
 [Exact evidence/source mapping/limits](../../../../probes/TASK-028/hosted-intel-claude-private-capture/result.md), [agreement](../../../../probes/TASK-028/hosted-intel-claude-private-capture/agreement.json). ONE47185306530 exact52744174 attempt1/Mac144535515700FAIL/Linux144535517962skip. Artifact15764677683/solemacos-claude.json/ZIP1641B SHA631c828e14c62d9a329b1f83f3a3dd7161b61c1bfd5de3afff6c2cbcfdd4463d. 3tests3FAIL0error0skip/exit1/223.03s; ONEclosedstdout0unavailable/exactexecuted23numeric34boolemitterprojectionmatchesartifact. Raw45553B SHA23eff4768bef300dfae0bf398dccd52f7469c3da1735939aacb9f62b4e9ab7de private0600 verified; collectorFINALIZED NEVERrerun. NEWChannels phase3/type3/site5/null lastcallback/type = passedready+Ingress thenGitHarnessError at capture(budget.remaining()) expression, beforepublish; argumentexpiry VS capturebody/errorcode stillUNKNOWN, notparentparsercause. RegistrationFNFcall1/wait651/onboard672/MAIN0 persists. ImportedRuntimeError122=unexpectedMCPconsentoptions normalizedcounts notall1; failingframe/options notretained, no parserrelaxation. OrdinaryRuntimeError456=completedCLIresultmismatch, operation/exit/outputnotpubliclyretained; priorpositiveview/owner cache preserved, NOTmessage/delivery/rootcauseproof. Originalreviewer exactevidence next/no newfix/retry/run selected. AlloldFAIL/source527935098e61eb/fourcomponents retained/028WORK016held/cycle gated/LICENSEfac6/peerhistory preserved.
 
 Exact actual evidence `e2ee979e` delivered through verified native messaging to original reviewer/1 and manager/1 after task update. Independent result assessment pending; no new fix/run selected and finalized collector not replayed.
+
+
+Reviewer/1 actual47185306530 independently NOT ACCEPTED: APIexact52744174/
+attempt1/Mac144535515700FAIL/Linux144535517962skip/art15764677683ZIP1641SHA
+631c828e14c62d9a329b1f83f3a3dd7161b61c1bfd5de3afff6c2cbcfdd4463d;
+sole report peerbyteequal/raw45553B0600 SHA23eff4768bef300dfae0bf398dccd52f7469c3da1735939aacb9f62b4e9ab7de.
+3FAIL223.03/exit1/ONEexactexecuted23numeric34boolstdout projection. NewChannels
+phase3/type3/site5 proves ready+postcheck+Ingress reached then GitHarnessError at
+capture(budget.remaining()) BEFOREpublish; budgetargument vsbody/calleeerrorcode
+UNAVAILABLE/nullcallback not neverinvoked. OrdinaryCLI456 completedresultmismatch,
+command/expectedactualexit/output unavailable; lastpositiveowner/probe cached.
+Imported122 exactserverheaderpassed then optioncounts rejected, actualcounts/
+failingframe unavailable; NOknownPID-SID/ZEROmetadataread. New source diagnostics
+worked but no fullNative/task/cycle acceptance or previouscauseclosure. Full
+bounded evidence in preparation; no retry/Native/productedit. Sources527/935/
+098e/61eb/fourcomponents/priorFAIL retained/TASK028WORK016held.
+
+Reviewer actual47185306530 final independent NOT ACCEPTED: [review/provenance](../../../../probes/TASK-028/claude-private-capture-actual-review.md) and JSON. Sources/priorFAIL/fourcomponents retained; no retry/product edit/actual acceptance. Append unstaged for peer metadata ownership.
+
+
+### Minimum existing failure detail correction ready — developer/1
+
+Manager authorized direct diagnostic implementation after130abd33 actualNOTACCEPTED; [source trace/closed codes/files/validation/limits](../../../../probes/TASK-028/claude-failure-details-implementation.md), [whole4AST/5controls](../../../../probes/TASK-028/claude-failure-details-source.json), [fresh distribution](../../../../probes/TASK-028/claude-failure-details-distribution.json). CaptureFIRSTtrace directcodes uncertain_owner/history_conflict/invalid_environment/invalid_registration; metadata.observe wrapsownGit asMetadataUnknown. Existingchannelcatchtag nowclosedcode+deepestknownownedfile/line fromexistingTB64max/noquery/norepr; old5fields/warning/stdout/outcome unchanged. CLIexistingmismatch recordskind/op+expected/actual signedexit usingverbatimsharedtimeoutclassifier; originalerror/bounds/rootcapture unchanged. Existingmenu inspectedlines yields3exactnormalizedcounts0..40, sameparsergates/actions/no newframe. CachedcountsNOTauthority.33numeric34bool/3cases4frames16KiB; futurecollector CLIexitsmin-255 andmenu0, otherminima unchanged. 45newcases/223focusPASS1.37s/4546fullPASS121.82s18NativeDeselected61warnings90.96%; Ruffformat7/map/workflow/wholeAST PASS. Ruff2parentheses fixes afterfull assertedASTidentical+focusagain. Freshwheel d7a53e16/sdist864ae9bc ALL111runtimeexactBOTH/29isolateddistPASS. ORIGINAL coherent source review next/no Native/newrun/guessedfix; prior130abd actual3FAIL223.03/source527935098e61eb/fourcomponents retained/028WORK016held/cycle gated/LICENSEfac6/peerhistory preserved.

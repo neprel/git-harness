@@ -108,6 +108,16 @@ def emit_claude_failure_facts(facts):
                     ("channel_failure_site", 10),
                     ("channel_failure_last_callback", 2),
                     ("channel_failure_last_type", 8),
+                    ("channel_failure_code", 4),
+                    ("channel_failure_file", 12),
+                    ("channel_failure_line", 1_000_000),
+                    ("cli_command_kind", 2),
+                    ("cli_operation", 11),
+                    ("cli_expected_exit", 255),
+                    ("cli_actual_exit", 255),
+                    ("mcp_option_one_count", 40),
+                    ("mcp_option_two_count", 40),
+                    ("mcp_option_three_count", 40),
                     ("owned_pending_stage", 4),
                     ("owned_pending_error_group", 6),
                     ("owned_registration_error_group", 4),
@@ -122,7 +132,20 @@ def emit_claude_failure_facts(facts):
                     if key in observation and (
                         number is None
                         or type(number) is int
-                        and (0 if key in {"composer_prompt_length", "composer_lower_length"} else 1)
+                        and (
+                            -255
+                            if key in {"cli_expected_exit", "cli_actual_exit"}
+                            else 0
+                            if key
+                            in {
+                                "composer_prompt_length",
+                                "composer_lower_length",
+                                "mcp_option_one_count",
+                                "mcp_option_two_count",
+                                "mcp_option_three_count",
+                            }
+                            else 1
+                        )
                         <= number
                         <= maximum
                     ):
