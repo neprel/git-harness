@@ -1,0 +1,39 @@
+{
+  "reviewer": "reviewer/1",
+  "exact_source": "0bb31ff1dae339a8bc4667f4426e23191e5e6235",
+  "baseline": "e475fd3c",
+  "snapshot": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-timeout-projection-ycsfmij9",
+  "focused": {
+    "passed": 133,
+    "seconds": 0.68
+  },
+  "Ruff_format_files": 5,
+  "whole_original_ASTs_restored": 4,
+  "new_direct_subprocess_calls": 0,
+  "new_clock_PID_file_Native_queries": 0,
+  "stdout_numeric_fields": 18,
+  "stdout_boolean_fields": 34,
+  "stdout_case_limit": 3,
+  "stdout_frame_limit": 4,
+  "stdout_byte_limit": 16384,
+  "Native_client_invocations": 0,
+  "private_logs": {
+    "task028-review-timeout-focus.log": {
+      "bytes": 180,
+      "sha256": "511b9106021837a6afc2435d2dcb3ab5090dd3064f51ef9a4eca8d8e315a1999"
+    },
+    "task028-review-timeout-full.log": {
+      "bytes": 58970,
+      "sha256": "120302a07e54312b4a48855ebe07223cc87f8b53135035c9b56961e3cd18fc24"
+    }
+  },
+  "scope": "test-only already-caught exception localization; no historic cause recovery/Channels product fix/Native acceptance",
+  "verdict": "SOURCE REVIEW PASS; no Native/task acceptance",
+  "full": {
+    "passed": 4429,
+    "Native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.7,
+    "seconds": 134.16
+  }
+}

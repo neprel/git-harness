@@ -1,5 +1,14 @@
 # Current reviewer handoff
 
+CURRENT TASK028 caught-timeout projection exact0bb31ff1 SOURCE REVIEW PASS:
+claude-timeout-review.md/json+source JSON. Immutable4429PASS134.16/90.70%,
+133focus0.68/Ruffformat5/4wholeASTs/directcalls same. BOTHmaincatch optionalclosed
+5facts/18numeric34bool/3case4frame16KiB/errorcause-resultcleanup+privacy retained;
+NOqueries/runtime/profile/budget/Channelsparser/newNative. Historicalcause unknown.
+SeparateChannelslead: serve+consume BOTHstartupdeadlines; await provenminimal
+scope, no guessedtimeout/parserfix. Actualf29c3FAIL/source61eb/fourcomponents
+accepted/cycleGATEDClaude/028WORK016held. TaskappendUNSTAGED preserve nextpeer.
+
 CURRENT TASK028 Claudeactual47163327396 NOT ACCEPTED exact436a5cdb/attempt1.
 Review probes claude-optional-start-actual-review.md/json. Mac144456523836FAIL/
 Linux144456527083skip/art15755387380 ZIP1552 sha0c6619a7/byteequalpeer, rawprivate

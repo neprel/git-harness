@@ -1,0 +1,45 @@
+{
+  "baseline": "e475fd3c",
+  "results": {
+    "tests/native/claude/failure_projection.py": {
+      "whole_original_ast_restored": true,
+      "direct_subprocess_run_before": 0,
+      "direct_subprocess_run_after": 0,
+      "reversed": [
+        "import:math",
+        "import:subprocess",
+        "function:observe_timeout"
+      ]
+    },
+    "tests/native/claude/controller.py": {
+      "whole_original_ast_restored": true,
+      "direct_subprocess_run_before": 4,
+      "direct_subprocess_run_after": 4,
+      "reversed": [
+        "import:observe_timeout",
+        "optional:observe_timeout"
+      ]
+    },
+    "tests/native/claude/import_controller.py": {
+      "whole_original_ast_restored": true,
+      "direct_subprocess_run_before": 0,
+      "direct_subprocess_run_after": 0,
+      "reversed": [
+        "optional:observe_timeout"
+      ]
+    },
+    "scripts/run_native.py": {
+      "whole_original_ast_restored": true,
+      "direct_subprocess_run_before": 0,
+      "direct_subprocess_run_after": 0,
+      "reversed": [
+        "field:timeout_command_kind",
+        "field:timeout_operation",
+        "field:timeout_limit_ms",
+        "field:timeout_caller_file",
+        "field:timeout_caller_line"
+      ]
+    }
+  },
+  "runtime_workflow_support_and_other_fixtures_unchanged": true
+}
