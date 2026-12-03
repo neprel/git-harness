@@ -1,3 +1,19 @@
+# CURRENT complete-content/remaining-selector SOURCE ACCEPTED3d1d84a1
+
+Exactf08d2260 SOURCEACCEPTED3d1d84a1 originalreviewer. Independent4645PASS
+125.81s90.95%/139focus8.05/Ruffformat6/mapworkflow6controls. Wholemenucounter
+old4/new8/excludesoutside, latercleanupNOTrejection/atomic/inputauthority.
+TENpureconstants3helpers+emitter8fields validated independently. ActualWorkspace/
+Processes/confinementpytest exactenvDarwinClaudeacceptance2selected1deselected;
+default/unreviewed/Linux/other/cycle3. Runtime+Channels exact228/no rebuild.
+Taskreviewerappend preserved. Managerselecting exactREMAINING2 actual; await
+runID/head BEFOREfreshonceonlycollector TENconstants incl_MCP_FOOTER +3helpers/
+8fields cli_later_snapshot/33numeric34bool/minmax/3case4frame16KiB. Validate
+2selected1deselected/ordinary+imported; Channelsc849/fourothers NOTreplayed. All
+oldcollectorsFINALIZED. No extra tests/sourcechange/Native/developerpushdispatch/
+retry/taskacceptance. FullClaude/cyclegate/028WORK016held/oldFAILs/LICENSEfac6/
+ownerpeer intact.
+
 # CURRENT complete content/remaining selector sourcef08d2260 SUBMITTED review
 
 Managerdirectauthorized fullboundedmenu unknownrows +existinglatercomparison +
