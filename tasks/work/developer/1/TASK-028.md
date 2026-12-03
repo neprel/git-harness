@@ -2838,3 +2838,19 @@ hostedIntel22cause orPiSDKproof. Initialnewtestwrongexception125PASS8FAIL safely
 retained; corrected toexistingHistoryConflict, no guardchanged. Preserve d609
 reviewer consultationappend. Originalreviewer coherent source beforemanageractual;
 no Native/run/retry/push/dispatch. TASK028WORK/016held/oldproofs/LICENSE retained.
+
+
+### Darwin Pi parent environment independent partial acceptance — reviewer/1
+
+Scoped4c2ed962 SOURCE/CONTROLS accepted. Immutablearchive637PASS9.51s/Ruff+
+format2/build+native.pyresourcebytes/fullisolated29distributionPASS. Actualproduct
+snapshot ordinaryNode26DarwinARM control: baselineuntitledmatch/titleloses6keys;
+correctedBOTHcasesexact6keys/allotherfieldsidentical/fullresnapshotsame/exit0.
+NOTactualIntel22Pi cause/supportproof. Whole nativeAST restores after2private
+reader/parser+imports+1Darwinsnapshotassignment; onlynative.py+unitfile changed.
+Sameparent readonlyKERN_PROCARGS2/kernelcapacity/length/refusals, exactkeys/
+Linuxenviron/defaults/allidentityprofilehashSDK/history/ownership/resnapshot/
+budgets remain. No fallbackHOME/dependency/framework/census/heapread. Evidence
+`probes/TASK-028/pi-parent-environment-port-review.md` plusJSON/2logs. No Native/
+run/retry; managerselectsnextactual. PriorPiFAIL/Agy902OC11878 retained/028WORK/
+PiCodexClaude+cyclepending/016held; owner+peerchanges untouched.

@@ -1,0 +1,51 @@
+{
+  "entire_native_ast_only_darwin_reader_parser_imports": true,
+  "only_expected_two_works_paths": true,
+  "source_revision": "4c2ed962",
+  "base": "03f0ecf5",
+  "native_client_invocations": 0,
+  "tests": {
+    "passed": 637,
+    "seconds": 9.51
+  },
+  "ruff_and_format_files": 2,
+  "product_ordinary_node_observation": {
+    "platform": "Darwin",
+    "architecture": "arm64",
+    "psutil": "7.2.2",
+    "observations": [
+      {
+        "titled": false,
+        "node": "26.12.1",
+        "node_HOME_present": true,
+        "baseline_six_keys_match": true,
+        "corrected_six_keys_match": true,
+        "all_non_environment_snapshot_fields_unchanged": true,
+        "corrected_resnapshot_identical": true
+      },
+      {
+        "titled": true,
+        "node": "26.12.1",
+        "node_HOME_present": true,
+        "baseline_six_keys_match": false,
+        "corrected_six_keys_match": true,
+        "all_non_environment_snapshot_fields_unchanged": true,
+        "corrected_resnapshot_identical": true
+      }
+    ],
+    "native_client_invocations": 0,
+    "qualification": "ordinary local Node26 ARM; not Intel22/Pi cause or acceptance"
+  },
+  "resources": {
+    "git_harness/harnesses/pi/native.py": "721dc69ceac91c7a28205a92085641ba2833aefbc062297c9c4aa239d0d3a638"
+  },
+  "distribution": {
+    "artifacts": [
+      "git_harness-1.0.0-py3-none-any.whl",
+      "git_harness-1.0.0.tar.gz"
+    ],
+    "checks": 29,
+    "result": "passed"
+  },
+  "actual_hosted_Pi_status": "unverified"
+}
