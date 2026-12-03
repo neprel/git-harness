@@ -1,4 +1,4 @@
-# CURRENT complete dialog/late comparison +remaining selector source ready review
+# CURRENT complete content/remaining selector sourcef08d2260 SUBMITTED review
 
 Managerdirectauthorized fullboundedmenu unknownrows +existinglatercomparison +
 remaining-only directMac selection. ChannelsPASS ACCEPTEDc8493ec7 preserved/no
@@ -17,7 +17,7 @@ ActualWorkspaceProcessesconfinement ordinarypytest proves2selected1deselected,
 default/Linux/cycle/other/unreviewed3. NoNative.4645PASS119.92s90.95%/139focus0.46/
 23new/Ruffformat6/mapworkflow/6ASTcontrolsPASS. No rebuild(testonlyruntimeexact
 228; accepteda7108e0c/698b42e4/111exactBOTH29dist preserved).
-Taskupdated; commit scopedsource/evidence then native ORIGINALreviewer+manager.
+Exactf08d2260 deliveredverifiednative ORIGINALreviewer+manager AFTERtaskupdate.
 AwaitcoherentSOURCEreview BEFOREmanagerremaining2actual. FreshcollectorMUST
 TENconstants(_MCP_FOOTER),3purehelpers+emitter/eighttextstructuredfields new
 cli_later_snapshot/33numeric34bool/minmax/3case4frame16KiB. AlloldcollectorsFINAL.
