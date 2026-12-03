@@ -23,9 +23,8 @@ def owned(workspace, monkeypatch):
     client.write_bytes(b"fixture executable bytes; never executed")
     monkeypatch.setattr(supervisor, "supported_platform", lambda: True)
     monkeypatch.setattr(supervisor, "local_boot", lambda: "linux::fixture-boot")
-    monkeypatch.setattr(
-        supervisor.metadata, "_EXECUTABLE_HASHES", {hashlib.sha256(client.read_bytes()).hexdigest()}
-    )
+    allowed = {hashlib.sha256(client.read_bytes()).hexdigest()}
+    monkeypatch.setattr(supervisor.metadata, "executable_hashes", lambda: allowed)
     helper = SimpleNamespace(pid=41, create_time=lambda: 100)
     process = SimpleNamespace(
         pid=42,
@@ -209,7 +208,7 @@ def test_wrong_child_parent_cannot_register(owned):
 
 
 def test_unknown_native_build_and_platform_refuse_before_spawn(owned, monkeypatch):
-    monkeypatch.setattr(supervisor.metadata, "_EXECUTABLE_HASHES", set())
+    monkeypatch.setattr(supervisor.metadata, "executable_hashes", lambda: set())
     with pytest.raises(supervisor.OwnedUnknown):
         run(owned)
     assert owned.calls == []

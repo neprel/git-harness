@@ -23,6 +23,12 @@
       "bytes": 410,
       "sha256": "47725baac182e5d0dc1dc1a7b0bb547933b9256427ab0297f77255f20f500658",
       "static_text_fact": "Darwin branch returns literal darwin, not Linux namespace format."
+    },
+    {
+      "offset": 196178650,
+      "bytes": 1100,
+      "sha256": "80d5719bbea1721a8f87f258761801df6ed603245c92ff3e6b495819ad899eef",
+      "static_text_fact": "Published session record binds pid/sessionId/cwd/procStart via Fl and pidDomain via Wk, with pinned version/kind/entrypoint."
     }
   ],
   "upstream_source_copies_in_git": 0,

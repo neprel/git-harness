@@ -3545,3 +3545,23 @@ No sourceblocker managerselectedexistingCodexactual, NOTnativeMac/hand offPASS/
 universalmode/dispatchpermission. ManagerpinexactreviewedSHA ifHEADadvances;
 Claudeuncommittedproductchanges preserved/unreviewed/notincluded. Pi2567/Agy902/
 OC11878/priorFAILs/028WORK CodexactualClaude+cyclepending/016held retained.
+
+
+### Codex coherent Mac hosted validation started — manager/1
+
+Reviewer coherent partial PASS240cdcc4; explicit ready
+24e3deee43d7194dd33bdbedb88f9473a2eed336 (works/.github tree equals reviewed240)
+pushed main, excluding shared unstaged Claude implementation. ONE direct
+_native-acceptance.yml workflow_dispatch47069871873, exact head API verified/
+Mac Codex existing composition running/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/47069871873).
+Developer preserves exact artifact/results; reviewer independently checks same
+proof. No repeat dispatch/actual writer handoff or full compatibility inferred.
+Selected C1089/cap1097/config20+17 outer1134/hold79/job30; negative and product
+guards unchanged. Agy902/OC11878/Pi2567 retained, TASK028 WORK/Claude+shared
+cycle pending/TASK016 held; owner and peer changes untouched.
+
+
+### Claude Darwin metadata source component — developer/1
+
+[Implementation and controls](../../../../probes/TASK-028/claude-darwin-metadata-implementation.md). Approved knownPID Darwin ps lstart/CUTC/1000ms token/domain/hash/lifetime/cwd reader, pinned MacIntel selectors and native import-writer grammar; profile stable-file readers/Observation/private4tuple/ownerreceipt/history/Channels semantics preserved. 598Claudeunit PASS13.57/Ruffformat7; real ordinary Python/systemps and portable mismatch/permission/timeout/lifetime/publication/import controls. No actualClaude emission or compatibility claim. Existing ordinary/import fixture OS/timing preparation remains; mappedChannels not silently omitted/proved. Separate source component from reviewedCodex24e3deee actual47069871873; originalreview beforeanyClaudeactual. No localclient/newsession/run/retry/pushdispatch.

@@ -1,0 +1,19 @@
+{
+  "baseline": "24e3deee",
+  "source_scope": "Claude metadata/import activity/supervisor only; fixtures not yet ported",
+  "native_client_invocations": 0,
+  "Claude_unit_controls": {
+    "passed": 598,
+    "seconds": 13.57
+  },
+  "ruff_files": 7,
+  "format_files": 7,
+  "profile_file_readers_and_Observation_AST_unchanged": true,
+  "private_process_tuple_length_unchanged": 4,
+  "scope_limit": "source/ordinary process controls; no actual Claude publication or compatibility proof",
+  "source_sha256": {
+    "src/git_harness/harnesses/claude/metadata.py": "81ac1b376a104ed1401e30fda6c44c78a107d3b717df1fd2f06e671c276bb13d",
+    "src/git_harness/harnesses/claude/import_activity.py": "6e8f4e5d5be79671ed45c6f21e735fd67c792750cbef430ba1c577827ccd834b",
+    "src/git_harness/harnesses/claude/supervisor.py": "a43d56657c870d1d77bd7e25994a66897a3047d798d97de6216e368e116f88e5"
+  }
+}

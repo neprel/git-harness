@@ -23,6 +23,8 @@ pytestmark = pytest.mark.unit
 
 @pytest.fixture
 def imported(workspace, monkeypatch):
+    # Existing records model Linux token/domain independently of the test host.
+    monkeypatch.setattr(metadata, "sys", SimpleNamespace(platform="linux"))
     event = PortableEvent(
         "import-1",
         Provenance("fixture", "source", 0),
@@ -93,6 +95,29 @@ def test_live_matching_native_writer_refuses_import(imported, monkeypatch):
     )
     result = managed.probe(imported.request)
     assert result.available is True and result.status == "busy" and not result.safe_terminal
+
+
+@pytest.mark.parametrize("case", ["live", "dead", "wrong-domain", "wrong-start"])
+def test_darwin_published_writer_uses_its_native_domain_and_birth_token(
+    imported, monkeypatch, case
+):
+    start = "Thu Dec  3 11:00:00 2026"
+    monkeypatch.setattr(metadata, "sys", SimpleNamespace(platform="darwin"))
+    pid = 987654321 if case == "dead" else os.getpid()
+    publish(
+        imported,
+        pid,
+        procStart="123" if case == "wrong-start" else start,
+        pidDomain="linux::fixture" if case == "wrong-domain" else "darwin",
+    )
+    monkeypatch.setattr(
+        metadata,
+        "_process",
+        lambda incoming, deadline: (start, "darwin", "pin", imported.native.launch_directory),
+    )
+    result = managed.probe(imported.request)
+    assert result.available is (True if case == "live" else False if case == "dead" else None)
+    assert not result.safe_terminal
 
 
 @pytest.mark.parametrize(

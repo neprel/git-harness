@@ -80,10 +80,8 @@ def _writers(snapshot, native, budget):
         if (
             record.get("version") != metadata.VERSION
             or record.get("cwd") != str(native.launch_directory)
-            or record.get("pidDomain") != "linux::" + os.readlink("/proc/self/ns/pid")
-            or not isinstance(record.get("procStart"), str)
-            or not record["procStart"].isascii()
-            or not record["procStart"].isdecimal()
+            or record.get("pidDomain") != metadata.pid_domain()
+            or not metadata.valid_proc_start(record.get("procStart"))
         ):
             raise metadata.MetadataUnknown("Claude matching writer identity is unverified")
         pid = record["pid"]

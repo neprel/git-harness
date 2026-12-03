@@ -1,3 +1,18 @@
+# CURRENT TASK028 Claude metadata source component; Codex actual separate
+
+Codex coherentSOURCEaccepted24e3deee(worksghsame240), one manageractual
+47069871873 atEXACT24e inprogress; collectexactartifact/proof/read-only,
+noextraNative/localclient/retry/pushdispatch. Claude component code separate:
+metadata knownPIDDarwinps lstart/CUTC/1000ms/exactbinary/lifetime/cwd/native
+domain, importwritergrammar, MacIntel platform/pin.598ClaudeunitPASS13.57/
+Ruffformat7/actualordinaryPythonreader+systemps; noClaudeNative/emissionproof.
+claude-darwin-metadata-implementation.md+controls.json. Profile readers/
+Observation/4tuple/ownerreceipt/history/Channels mechanism preserved.
+Next existingordinary/import OSfixtures+source timing audit; currentClaude
+map alsoChannels, no omission/unprovedacceptance. OriginalreviewbeforeClaude
+actual. TASK028WORK/Claude+allfivecyclepending/016HELD/Pi2567Agy902OC11878
+accepted/LICENSEownerfilespreserved/no newagents/threads.
+
 # CURRENT TASK028 Codex R1 isolatedbootstrap correction ready originalreview
 
 2bb4e1cd NOTreadyactual: reviewer496723af found missingtests helper bootstrap

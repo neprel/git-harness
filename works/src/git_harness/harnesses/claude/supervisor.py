@@ -39,12 +39,12 @@ class Receipt:
 
 
 def supported_platform():
-    return sys.platform == "linux" and platform.machine() == "aarch64"
+    return (sys.platform, platform.machine()) in {("linux", "aarch64"), ("darwin", "x86_64")}
 
 
 def verify_client(path, timeout):
     if not supported_platform():
-        raise OwnedUnknown("Claude foreground candidate requires Linux ARM")
+        raise OwnedUnknown("Claude foreground candidate requires a pinned native platform")
     budget = Budget(timeout)
     resolved = Path(path).resolve(strict=True)
     digest = hashlib.sha256()
@@ -53,7 +53,7 @@ def verify_client(path, timeout):
             budget.remaining()
             digest.update(chunk)
     budget.remaining()
-    if digest.hexdigest() not in metadata._EXECUTABLE_HASHES:
+    if digest.hexdigest() not in metadata.executable_hashes():
         raise OwnedUnknown("Claude executable is not the verified native build")
     return resolved
 

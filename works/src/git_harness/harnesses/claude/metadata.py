@@ -1,9 +1,9 @@
-"""Read-only, exact-pin Linux session metadata observations.
+"""Read-only, exact-pin session metadata observations.
 
 This private reader never starts Claude, reads credential keys or contacts its
 messaging socket. An observation is not an activation generation, hook cleanup
 permission, terminal prompt proof or a guarantee that a missing session is dead.
-Only the independently exercised 2.1.295 Linux arm64 binary is recognized.
+Only the pinned platform binaries are recognized; native acceptance is separate.
 """
 
 from __future__ import annotations
@@ -11,18 +11,27 @@ from __future__ import annotations
 import hashlib
 import math
 import os
+import platform
 import re
 import stat
+import subprocess
 import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
 
+import psutil
+
 from ...errors import GitHarnessError
+from ...processes import ProcessIdentity
+from ...session import process_alive
 from .history import _json, session_id
 
 VERSION = "2.1.295"
 _EXECUTABLE_HASHES = frozenset({"cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"})
+_MAC_EXECUTABLE_HASHES = frozenset(
+    {"a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c"}
+)
 _LIMIT = 65536
 
 
@@ -39,6 +48,30 @@ def _budget(deadline):
         raise _unknown()
 
 
+def executable_hashes():
+    return _MAC_EXECUTABLE_HASHES if sys.platform == "darwin" else _EXECUTABLE_HASHES
+
+
+def pid_domain():
+    return "darwin" if sys.platform == "darwin" else "linux::" + os.readlink("/proc/self/ns/pid")
+
+
+def valid_proc_start(value):
+    if not isinstance(value, str) or not value.isascii():
+        return False
+    if sys.platform != "darwin":
+        return value.isdecimal()
+    # Pinned Darwin ps lstart, C locale/UTC; preserve the native string token.
+    return (
+        re.fullmatch(
+            r"(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
+            r" (?: [1-9]|[12][0-9]|3[01]) [0-2][0-9]:[0-5][0-9]:[0-6][0-9] [0-9]{4}",
+            value,
+        )
+        is not None
+    )
+
+
 @dataclass(frozen=True)
 class Observation:
     pid: int
@@ -51,6 +84,8 @@ class Observation:
 
 
 def _process(pid, deadline):
+    if sys.platform == "darwin":
+        return _darwin_process(pid, deadline)
     path = Path("/proc") / str(pid)
     fields = (path / "stat").read_text().rsplit(")", 1)[1].split()
     if fields[0] in {"Z", "X", "x"} or not re.fullmatch(r"[0-9]+", fields[19]):
@@ -64,12 +99,48 @@ def _process(pid, deadline):
             _budget(deadline)
             digest.update(chunk)
     checksum = digest.hexdigest()
-    if checksum not in _EXECUTABLE_HASHES:
+    if checksum not in executable_hashes():
         raise _unknown()
     cwd = Path(os.readlink(path / "cwd"))
     if not cwd.is_absolute() or not cwd.is_dir():
         raise _unknown()
     return fields[19], "linux::" + namespace, checksum, cwd
+
+
+def _darwin_process(pid, deadline):
+    """One known PID; pinned native lstart token, not activation authority."""
+    _budget(deadline)
+    try:
+        process = psutil.Process(pid)
+        identity = ProcessIdentity(pid, process.create_time())
+        if process_alive(identity) is not True:
+            raise _unknown()
+        executable = Path(process.exe())
+        cwd = Path(process.cwd())
+        digest = hashlib.sha256()
+        with executable.open("rb") as stream:
+            while chunk := stream.read(1024**2):
+                _budget(deadline)
+                digest.update(chunk)
+        checksum = digest.hexdigest()
+        if checksum not in executable_hashes() or not cwd.is_absolute() or not cwd.is_dir():
+            raise _unknown()
+        _budget(deadline)
+        result = subprocess.run(
+            ["/bin/ps", "-o", "lstart=", "-p", str(pid)],
+            env={"LC_ALL": "C", "TZ": "UTC"},
+            capture_output=True,
+            timeout=min(1, deadline - time.monotonic()),
+        )
+        if result.returncode != 0 or not 0 < len(result.stdout) < 256:
+            raise _unknown()
+        start = result.stdout.decode("ascii").strip()
+        if not valid_proc_start(start) or process_alive(identity) is not True:
+            raise _unknown()
+        _budget(deadline)
+        return start, "darwin", checksum, cwd
+    except (OSError, ValueError, psutil.Error, subprocess.SubprocessError) as error:
+        raise _unknown() from error
 
 
 def _directory(path, *, parent=None):
@@ -124,7 +195,10 @@ def observe(home: Path, pid: int, native_id: str, cwd: Path, timeout: float = 5)
     or infer safe terminal delivery from status=idle.
     """
     if (
-        not sys.platform.startswith("linux")
+        not (
+            sys.platform.startswith("linux")
+            or (sys.platform == "darwin" and platform.machine() == "x86_64")
+        )
         or type(pid) is not int
         or pid <= 0
         or type(timeout) not in {int, float}

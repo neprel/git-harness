@@ -166,7 +166,7 @@ def test_invalid_budget_is_unknown(published, timeout):
 
 
 def test_unknown_platform_does_not_invoke_client(published, monkeypatch):
-    monkeypatch.setattr(metadata.sys, "platform", "darwin")
+    monkeypatch.setattr(metadata.sys, "platform", "unverified")
     unknown(published)
 
 
