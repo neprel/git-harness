@@ -492,6 +492,7 @@ def test_existing_state_facts_preserve_unknown_results_and_exact_query_order(
         n for n in parsed.body if isinstance(n, ast.FunctionDef) and n.name in {"state", "idle"}
     ]
     calls = []
+    requests = []
     target = SimpleNamespace(path=SimpleNamespace(exists=lambda: calls.append("exists") or present))
     probe = SimpleNamespace(available=available, status=status)
     native_session = object()
@@ -504,8 +505,13 @@ def test_existing_state_facts_preserve_unknown_results_and_exact_query_order(
             (object() if owner else None, alive),
         )[1],
         "native_session": lambda *args: calls.append("session") or native_session,
-        "HARNESSES": {"pi": SimpleNamespace(probe=lambda request: calls.append("probe") or probe)},
+        "HARNESSES": {
+            "pi": SimpleNamespace(
+                probe=lambda request: requests.append(request) or calls.append("probe") or probe
+            )
+        },
         "budget": lambda seconds: seconds,
+        "TIMING": {"default": 15},
         "GitHarnessError": RuntimeError,
     }
     exec(compile(ast.Module(body=functions, type_ignores=[]), str(path), "exec"), namespace)
@@ -519,6 +525,10 @@ def test_existing_state_facts_preserve_unknown_results_and_exact_query_order(
         ["exists"]
         + (["read", "owner"] if present else [])
         + (["session", "probe"] if present and owner and alive is True else [])
+    )
+    assert len(requests) == (1 if present and owner and alive is True else 0)
+    assert all(
+        request.timeout == 15 and request.registration_path is target.path for request in requests
     )
     facts = namespace["report"]["failure_observation"]
     assert facts["target_present"] is present
@@ -945,3 +955,203 @@ def test_probe_truncated_traceback_never_invents_managed_site(probe_observation)
     except RuntimeError as error:
         result = probe_observation["_probe_error_metadata"](error)
     assert result == (13, None, None, None, None)
+
+
+@pytest.mark.parametrize(
+    "arguments,expected",
+    [
+        (("check", "--json"), 0),
+        (("message", "synthetic-positive"), 5),
+        (("sync", "--json"), 0),
+        (("timer", "--every", "3600s", "--background", "--name", "native-reload-preservation"), 0),
+    ],
+)
+def test_positive_core_invocation_uses_default_and_separate_startup_grace(arguments, expected):
+    from git_harness.defaults import DEFAULTS
+    from tests.support.acceptance import pi_timing
+
+    path = Path(__file__).parents[1] / "native/pi/controller.py"
+    function = next(
+        n
+        for n in ast.parse(path.read_text()).body
+        if isinstance(n, ast.FunctionDef) and n.name == "core"
+    )
+    calls, limits = [], []
+    result = SimpleNamespace(returncode=expected, stdout="synthetic-result", stderr="")
+
+    def run(argv, **options):
+        calls.append((argv, options))
+        return result
+
+    namespace = {
+        "sys": SimpleNamespace(executable="/synthetic/python"),
+        "target": SimpleNamespace(path="/synthetic/target"),
+        "DEFAULTS": DEFAULTS,
+        "TIMING": pi_timing(),
+        "budget": lambda maximum: limits.append(maximum) or maximum,
+        "run_process": run,
+        "report": {"actions": []},
+    }
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(path), "exec"), namespace)
+    assert namespace["core"](*arguments, expected=expected) == result.stdout
+    assert limits == [20] and len(calls) == 1
+    argv, options = calls[0]
+    assert argv == [
+        "/synthetic/python",
+        "-I",
+        "-m",
+        "git_harness",
+        *arguments,
+        "--target",
+        "/synthetic/target",
+        "--timeout",
+        "15s",
+    ]
+    assert options == {"input": "", "capture_output": True, "text": True, "timeout": 20}
+    assert namespace["report"]["actions"][0]["exit"] == expected
+
+
+@pytest.mark.parametrize("exit_code", [0, 5])
+def test_busy_cli_uses_same_default_grace_literal_stdin_and_uncertainty_oracle(exit_code):
+    from git_harness.defaults import DEFAULTS
+    from tests.support.acceptance import pi_timing
+
+    path = Path(__file__).parents[1] / "native/pi/controller.py"
+    main = next(n for n in ast.parse(path.read_text()).body if isinstance(n, ast.Try))
+    index = next(
+        i
+        for i, n in enumerate(main.body)
+        if isinstance(n, ast.Assign)
+        and isinstance(n.value, ast.Call)
+        and isinstance(n.value.func, ast.Name)
+        and n.value.func.id == "run_process"
+    )
+    calls = []
+
+    def run(argv, **options):
+        calls.append((argv, options))
+        return SimpleNamespace(returncode=exit_code, stderr="uncertain")
+
+    namespace = {
+        "sys": SimpleNamespace(executable="/synthetic/python"),
+        "target": SimpleNamespace(path="/synthetic/target"),
+        "DEFAULTS": DEFAULTS,
+        "TIMING": pi_timing(),
+        "budget": lambda maximum: maximum,
+        "run_process": run,
+        "FOLLOWUP": "/gh-literal synthetic-followup",
+        "report": {"actions": []},
+    }
+    code = compile(
+        ast.Module(body=main.body[index : index + 3], type_ignores=[]), str(path), "exec"
+    )
+    if exit_code == 5:
+        exec(code, namespace)
+    else:
+        with pytest.raises(AssertionError):
+            exec(code, namespace)
+    assert len(calls) == 1
+    argv, options = calls[0]
+    assert argv[-2:] == ["--timeout", "15s"]
+    assert options == {
+        "input": "/gh-literal synthetic-followup",
+        "text": True,
+        "capture_output": True,
+        "timeout": 20,
+    }
+
+
+def test_receiving_core_launch_uses_default_startup_without_interactive_session_cap():
+    from git_harness.defaults import DEFAULTS
+
+    path = Path(__file__).parents[1] / "native/pi/controller.py"
+    main = next(n for n in ast.parse(path.read_text()).body if isinstance(n, ast.Try))
+    launches = sorted(
+        (
+            n
+            for n in ast.walk(main)
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "View"
+        ),
+        key=lambda n: n.lineno,
+    )
+    calls = []
+    namespace = {
+        "sys": SimpleNamespace(executable="/synthetic/python"),
+        "target": SimpleNamespace(path="/synthetic/target"),
+        "DEFAULTS": DEFAULTS,
+        "View": lambda *arguments: calls.append(arguments),
+    }
+    eval(compile(ast.Expression(launches[1]), str(path), "eval"), namespace)
+    assert calls == [
+        (
+            "B",
+            [
+                "/synthetic/python",
+                "-I",
+                "-m",
+                "git_harness",
+                "run",
+                "--harness",
+                "pi",
+                "--target",
+                "/synthetic/target",
+                "--timeout",
+                "15s",
+            ],
+        )
+    ]
+
+
+@pytest.mark.parametrize(
+    "sequence,release,expected", [(1, True, True), (1, False, False), (2, False, True)]
+)
+def test_fixed_provider_hold_admits_composed_path_and_still_refuses_expiry(
+    native_checks, tmp_path, sequence, release, expected
+):
+    from tests.support.acceptance import pi_timing
+
+    path = Path(__file__).parents[1] / "native/pi/capsule.py"
+    function = next(
+        n
+        for n in ast.walk(ast.parse(path.read_text()))
+        if isinstance(n, ast.FunctionDef) and n.name == "fixed_chat"
+    )
+    calls, sleeps, ticks = [], [], []
+
+    def clock():
+        ticks.append(True)
+        return 100 if len(ticks) == 1 else 174 if release else 175
+
+    def sleep(seconds):
+        sleeps.append(seconds)
+        assert seconds == 0.02
+        if release:
+            (tmp_path / "release-main-1").write_text("release fixed first response")
+
+    namespace = dict(
+        native_checks,
+        OUT=tmp_path,
+        out=tmp_path,
+        report={},
+        pi_timing=pi_timing,
+        time=SimpleNamespace(monotonic=clock, sleep=sleep),
+        original_chat=lambda *arguments: calls.append(arguments) or "fixed-response",
+    )
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(path), "exec"), namespace)
+    handler = SimpleNamespace(
+        path="/v1/chat/completions", reject=lambda *arguments: pytest.fail("unexpected rejection")
+    )
+    arguments = (handler, main_body(sequence), object(), sequence)
+    if expected:
+        assert namespace["fixed_chat"](*arguments) == "fixed-response"
+        assert calls == [arguments]
+    else:
+        with pytest.raises(AssertionError, match="fixed provider release deadline"):
+            namespace["fixed_chat"](*arguments)
+        assert not calls and not sleeps
+    assert (tmp_path / "provider-count").read_text() == str(sequence)
+    if sequence == 1:
+        assert (tmp_path / "provider-held").exists()
+        assert len(ticks) == 2
+    else:
+        assert not ticks and not sleeps and not (tmp_path / "provider-held").exists()

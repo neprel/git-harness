@@ -302,7 +302,7 @@ def test_outer_native_runner_composes_only_selected_acceptance(
         if not isolation and client == "antigravity" and suite in {"acceptance", "adapter"}
         else 415
         if not isolation and client == "opencode" and suite in {"acceptance", "adapter"}
-        else 165
+        else 643
         if not isolation and client == "pi" and suite in {"acceptance", "adapter"}
         else 120
     ]
@@ -712,7 +712,7 @@ def test_opencode_watchdog_composes_actual_nodes_and_unchanged_controller_allowa
 
 @pytest.mark.parametrize("os_name", ["linux", "darwin"])
 @pytest.mark.parametrize("suite", ["adapter", "acceptance"])
-@pytest.mark.parametrize("client, timeout", [("opencode", 415), ("pi", 165)])
+@pytest.mark.parametrize("client, timeout", [("opencode", 415), ("pi", 643)])
 def test_selected_outer_expiry_closes_once_without_retry_or_deadline_reset(
     monkeypatch, tmp_path, capsys, os_name, suite, client, timeout
 ):
@@ -767,7 +767,7 @@ def test_selected_outer_expiry_closes_once_without_retry_or_deadline_reset(
     assert not report.exists()
 
 
-def test_pi_watchdog_preserves_single_actual_node_capsule150_controller125():
+def test_pi_watchdog_covers_single_existing_case_complete_positive_path():
     import ast
 
     from tests.support.acceptance import pi_timing
@@ -791,9 +791,16 @@ def test_pi_watchdog_preserves_single_actual_node_capsule150_controller125():
     timeout = next(k.value for k in calls[0].keywords if k.arg == "timeout")
     assert (
         eval(compile(ast.Expression(timeout), str(capsule), "eval"), {"pi_timing": pi_timing})
-        == 150
+        == 628
     )
-    assert pi_timing() == {"capsule": 150, "runner": 165}
+    assert pi_timing() == {
+        "default": 15,
+        "command": 20,
+        "controller": 603,
+        "capsule": 628,
+        "runner": 643,
+        "provider_hold": 75,
+    }
     controller = ast.parse((PRODUCT / "tests/native/pi/controller.py").read_text())
     deadline = next(
         n
@@ -802,4 +809,10 @@ def test_pi_watchdog_preserves_single_actual_node_capsule150_controller125():
         and any(isinstance(t, ast.Name) and t.id == "deadline" for t in n.targets)
     )
     assert isinstance(deadline.value, ast.BinOp) and isinstance(deadline.value.op, ast.Add)
-    assert deadline.value.right.value == 125
+    assert (
+        eval(
+            compile(ast.Expression(deadline.value.right), str(controller), "eval"),
+            {"TIMING": pi_timing()},
+        )
+        == 603
+    )

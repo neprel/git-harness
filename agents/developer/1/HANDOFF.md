@@ -1,3 +1,19 @@
+# CURRENT TASK028 Pi selectedpositive timing implemented ready originalreview
+
+Managerselected1144proposal/reviewer549862consultation. TESTONLY positiveCore/
+probe/startupDEFAULT15/wrapper20, ONEC603/capsule628(existing25margin)/actualPi
+aliases643 BOTHOS; hold75(20seedtail+20heldwait+15probe+20busyCLI) OVERLAPS603.
+Pureexistinghelper/testrootimport; no newdiag/framework/product/runner/workflow
+change.668PASS9.69/focused214PASS4.47/Ruff5/wholecontrollercapsuleacceptanceAST
+reversalPASS. ActualCLIargument/default/grace/literalstdin/exit5stillrequired+
+exit0refuses/probeselector/80runnercombos/8expiry/hold74releasepasses+75absence
+refuses andledgercountsPASS. Allwrongowner5/cleanup15/stop3/reap2/timerdeath3/
+interval3600/echo5/exit10/wait20/native4+5/frame2/guardsquotasoracles unchanged.
+pi-positive-timing-implementation.md+repro/logs/sourcecontrols; include549862peer
+append. Coherentexactsource originalreviewer beforemanageractual/no Native/local
+client/run/retry/push/dispatch/physicalcause/SDKclaim/guaranteedfit. OldPiFAIL/
+Agy902OC11878/028WORK/016held/LICENSEfac6 retained.
+
 # CURRENT TASK028 Pi stablepositive timing COMPLETEsourceproposal
 
 Managerstopdiagloop; NO additionaldiag/fixture/productedit/run. Source5/5positive

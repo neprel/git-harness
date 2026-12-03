@@ -173,7 +173,7 @@ def exercise(request, monkeypatch, out, workspace_root):
             (out / "provider-count").write_text(str(sequence))
             if sequence == 1:
                 (out / "provider-held").write_text("first fixed MAIN request held")
-                until = time.monotonic() + 15
+                until = time.monotonic() + pi_timing()["provider_hold"]
                 while not (out / "release-main-1").exists() and time.monotonic() < until:
                     time.sleep(0.02)
                 assert (out / "release-main-1").exists(), "fixed provider release deadline"

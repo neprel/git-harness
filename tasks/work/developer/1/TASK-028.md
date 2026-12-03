@@ -3126,3 +3126,51 @@ and authoredASTcalculator/JSON. No budgetedit untilmanagerselectedcoherent scope
 wrongowner/negative/cleanup/userinterval/helper/uncertainty guards unchanged.
 Originalreviewer exactsource beforeactual; no newdiag/productfix/causeclaim.
 TASK028WORK/016held/oldFAILs/Agy902OC11878/LICENSE retained.
+
+
+### Coherent Pi positive-operation fixture policy selected — manager/1
+
+Select1144cfa0 source ledger: positive Core/probe/startup DEFAULT15, subprocess
+wrapper20 (existing five-second startup margin). Eleven Core+one busy CLI, two
+actor/setup45 reserves, nine waits (five probing), three echoes/two exits plus
+existing negative5/timerdeath3 compose controller603; capsule628 preserves25
+margin; actual Pi acceptance/adapter outer643 bothOS. Same existing helper/one
+initial deadline, no resets/framework or product SLA. Other120/OC415/Agy763/
+Macjob20 unchanged. Provider hold75=seedtail20+heldwait20+probe15+busyCLI20 lies
+within603, not added twice; retain barrier/admission/context/quotas/uncertainty.
+Wrongowner/negative5/cleanup/timerdeath3/userinterval/native helper/product
+semantics and all functional oracles unchanged. Coherent source/actual CLI
+selectors/expiry/hold-timeout/ledger equivalence to original reviewer before
+manager validation. No exact failed-command cause/guaranteed-fit claim or new
+diagnostic loop/run/local Native/push. TASK028 WORK/TASK016 held.
+
+
+### Pi positive fixture timing source consultation — reviewer/1
+
+Verified1144cfa0 completeexactc8ef83de counts/policy/coherence, readallfixedpath/
+wait/command/quit/cleanup/provider code and reranASTcalculator.11core+1busyCLI/
+2actors/9waits5probing/3echo/2exit/negative5/timerdeath3/fullpins2/snapshots6 match.
+603sum/628existingmargin/643runner/hold75overlapping603 correct; DEFAULT15+
+wrapper20 reusedfixturepolicy, notproductSLA/physicalcause/guaranteedjobfit.
+[Consultation](../../../../probes/TASK-028/pi-positive-timing-proposal-review.md)
+plusJSON. No proposalblocker; managerselectedbeforefixtureedit. Exactsource/
+selectors/expiry/holdboundary/alloracles review stillrequired beforenewactual.
+No diag/productedit/localNative/run/retry/dispatch. PriorFAILs/028WORK/016held
+retained. Peer-dirty append leftunstaged.
+
+
+### Pi selected stable positive fixture timing implemented — developer/1
+
+Manager selected1144 proposal/independent549862 consultation. TESTONLY positive
+Core/probe/startupDEFAULT15/wrapper20; pi_timing singleC603/capsule628/selected
+runner643 BOTHOS/hold75 overlapping603. Completeactualfixedpath ledger verifies
+12CLI/2actors/9waits5probing/3echo/2exit/neg5/timerdeath3; no resetframework/newdiag.
+[Scope/repro/evidence](../../../../probes/TASK-028/pi-positive-timing-implementation.md).
+668PASS9.69s/focused214PASS4.47/Ruff5/wholecontroller+capsule+acceptanceAST reversal
+PASS. ActualCLIargv/options/default/wrapper/literalstdin/exit5+exit0refusal/probe
+selector/80runnercombinations/8expiry/hold74release+75absencefail controlsPASS.
+Allproduct/runner/workflow/otherfixtures unchanged; negatives/cleanup/userinterval/
+Nativehelpers/quotas/history/context/uncertainty guards retained. Preserve549862
+peerconsultappend. Originalreviewer coherentexactsource beforemanageractual;
+unknownfailedcommand/busyUNKNOWN/physicalcause notclosed/no guaranteedfit/native
+supportclaim/newrun/retry/push/dispatch. TASK028WORK/016held/LICENSE retained.

@@ -18,7 +18,7 @@ from contextlib import suppress
 from dataclasses import asdict, replace
 from pathlib import Path
 
-from git_harness.defaults import Environment
+from git_harness.defaults import DEFAULTS, Environment
 from git_harness.delivery import DeliveryStatus, deliver
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
@@ -34,6 +34,11 @@ from git_harness.session import (
     resolve_target,
 )
 
+# Test helpers only; product modules already resolve from the installed package.
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tests.support.acceptance import pi_timing  # noqa: E402
+
+TIMING = pi_timing()
 OUT = Path(os.environ["GIT_HARNESS_PI_EVIDENCE"])
 SEED = "TASK014_INSTALLED_SEED 世界\nsecond line"
 FOLLOWUP = "/gh-literal TASK014_INSTALLED_FOLLOWUP"
@@ -42,7 +47,7 @@ env = dict(os.environ)
 target = resolve_target(".", Path.cwd(), Environment.from_environ(env), create=True)
 store = HistoryStore(target, Environment.from_environ(env))
 report = {"actions": [], "views": [], "forced_kill": False, "failure_observation": {}}
-deadline = time.monotonic() + 125
+deadline = time.monotonic() + TIMING["controller"]
 cleanup_deadline = None
 
 
@@ -94,12 +99,12 @@ def core(*arguments, expected=0):
             "--target",
             str(target.path),
             "--timeout",
-            "5s",
+            DEFAULTS.timeout,
         ],
         input="",
         capture_output=True,
         text=True,
-        timeout=budget(5),
+        timeout=budget(TIMING["command"]),
     )
     report["actions"].append(
         {
@@ -443,7 +448,9 @@ def state():
         if error.code == "invalid_registration" and read_registration(target) != data:
             return None
         raise
-    result = HARNESSES["pi"].probe(ProbeRequest(session, budget(2), registration_path=target.path))
+    result = HARNESSES["pi"].probe(
+        ProbeRequest(session, budget(TIMING["default"]), registration_path=target.path)
+    )
     facts.update(
         probe_available=result.available,
         probe_idle={"idle": True, "busy": False}.get(result.status),
@@ -496,12 +503,12 @@ try:
             "--target",
             str(target.path),
             "--timeout",
-            "5s",
+            DEFAULTS.timeout,
         ],
         input=FOLLOWUP,
         text=True,
         capture_output=True,
-        timeout=budget(5),
+        timeout=budget(TIMING["command"]),
     )
     report["actions"].append({"busy-send-exit": result.returncode, "stderr": result.stderr})
     assert result.returncode == 5 and "uncertain" in result.stderr
@@ -570,7 +577,7 @@ try:
             "--target",
             str(target.path),
             "--timeout",
-            "5s",
+            DEFAULTS.timeout,
         ],
     )
     views.append(b)

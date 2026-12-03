@@ -63,9 +63,24 @@ def opencode_timing():
 
 
 def pi_timing():
-    """One existing Pi capsule allowance plus one aggregate startup reserve."""
-    capsule = 150
-    return {"capsule": capsule, "runner": capsule + duration(DEFAULTS.timeout)}
+    """One finite Pi fixed-path allowance; public defaults/negative gates stay fixed."""
+    positive = duration(DEFAULTS.timeout)
+    command = positive + 5
+    # Two owned setup/local-work reserves include two startup20 windows.
+    # Twelve CLI wrappers; seven other20 windows; five probe tails + busy probe.
+    # Three echo5, two exit10, wrong-owner5 and timer-death3 remain unchanged.
+    controller = 2 * 45 + 12 * command + 7 * 20 + 6 * positive + 3 * 5 + 2 * 10 + 5 + 3
+    capsule = controller + 25  # Existing cleanup15 plus residual10 margin.
+    return {
+        "default": positive,
+        "command": command,
+        "controller": controller,
+        "capsule": capsule,
+        "runner": capsule + positive,
+        # Seed can still be finishing once the provider starts its hold.
+        # This overlaps the counted controller work; never add it again.
+        "provider_hold": command + 20 + positive + command,
+    }
 
 
 def acceptance_nodes(client: str, *, root: Path = ROOT) -> list[str]:

@@ -1,0 +1,19 @@
+{
+  "result": "passed",
+  "base": "c8ef83de",
+  "actual": {
+    "default": 15.0,
+    "command": 20.0,
+    "controller": 603.0,
+    "capsule": 628.0,
+    "runner": 643.0,
+    "provider_hold": 75.0
+  },
+  "whole_controller_capsule_and_acceptance_AST_restored": true,
+  "all_product_runner_workflow_and_other_fixture_bytes_unchanged": true,
+  "all_guards_payloads_oracles_calls_and_nonselected_timeouts_unchanged": true,
+  "actual_fixedpath_counts_and_selected_ledger_match": true,
+  "held_path_overlaps_controller_not_extra_addition": true,
+  "single_initial_work_deadline_and_existing_cleanup_margin_preserved": true,
+  "native_client_invocations": 0
+}
