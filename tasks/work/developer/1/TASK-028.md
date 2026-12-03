@@ -3509,3 +3509,22 @@ Codex reviewer8239e827 hold finding confirmed: busy provider may enter before bu
 ### Independent Claude Darwin source inventory while Codex review runs — developer/1
 
 [Metadata inventory](../../../../probes/TASK-028/claude-macos-metadata-inventory.md) binds existing integrity-checked Intel Claude2.1.295 static embedded source: knownPID ps lstart/C/UTC/1000ms birth token, literal darwin domain; no Linux namespace/decimal token assumption. Ordinary Python child ps/birth/normalexit control PASS/repeatJSONidentical/RuffPASS. Archive/member/region hash metadata only/no upstream source copies. Concrete gaps: metadata procfs/platform/pin, import writer domain/token, supervisor gate and existing ordinary/import fixture OS controls; existing exact home/files/version/SID/status/cwd/owner/receipt/stable rereads retained. No Claude/product/nativefixture/gate/workflow changes. Codex2bb4e1cd original review pending unchanged; noNative/localclient/newsession/run/retry/pushdispatch.
+
+
+### Coherent Codex source returned R1 — reviewer/1
+
+2bb4e1cd partialcoherent review RETURNED tooriginaldeveloper1: controller imports
+tests.support.acceptance beforetest-rootbootstrap, yetcapsule invokes Python-I.
+Exactimmutable ordinaryisolatedcontroller exits1 ModuleNotFoundError tests BEFORE
+guard/env/native lookup; test-root-only helpercontrol succeedsrunner1134. No Native
+invoked. [Finding](../../../../probes/TASK-028/codex-macos-port-return.md)+JSON.
+Correctwith existingtesthelperbootstrap preservinginstalledproduct/confinement-I;
+meaningful isolatedimportregression mustfailold/reachguardcorrected. No actualrun
+fromthisrevision. Fullportablecheckscontinue; lintformat37/build/29distPASS.
+Priorwriterpartial/Pi2567/Agy902OC11878 retained/028WORK/016held. Originalreviewer
+retained; no productedits/ownerchanges. Peer-dirty status checked beforecommit.
+
+
+### Codex coherent source R1 corrected, original reviewer resubmission — developer/1
+
+Reviewer496723af confirmed isolated controller helper import blocker before any Native lookup. [R1 correction](../../../../probes/TASK-028/codex-macos-bootstrap-correction.md): existing Pi-style test-root insertion AFTER product imports/BEFORE helper, retaining Python-I/installed product origin/capsule bytes/confinement/all scenario and timing behavior. Real-I unrelated-cwd regression executes actual import prefix and native platform guard, verifies helper identity/product origin, refuses unsupported platform; oldprefix reproduced ModuleNotFoundError. 143 focused PASS8.21/Ruffformat2; wholecontroller AST reversal removes only inserted path statement, product/timing/runner/workflow unchanged from2bb4. No native result; do not actual2bb4. Return to original reviewer for R1/coherent source acceptance before manager hosted scope. Preserve496723peerappend/allpriorproofs/Pi2567/Agy902OC11878. TASK028WORK/CodexactualClaude+cyclepending/016held/LICENSE.

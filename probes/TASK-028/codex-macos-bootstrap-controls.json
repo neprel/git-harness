@@ -1,0 +1,16 @@
+{
+  "return_review": "496723af",
+  "baseline": "2bb4e1cd",
+  "whole_controller_AST_restored_after_removing_only_test_root_insert": true,
+  "insert_after_product_imports_before_test_helper": true,
+  "capsule_bytes_and_isolated_invocation_unchanged": true,
+  "product_timing_runner_workflow_unchanged": true,
+  "old_isolated_import": "ModuleNotFoundError: tests",
+  "new_isolated_child_from_unrelated_cwd": "PASS helper identity/product origin/native platform guard refusal",
+  "focused_tests_passed": 143,
+  "ruff_files": 2,
+  "format_files": 2,
+  "native_client_invocations": 0,
+  "controller_before_sha256": "9f8d6079081b951612559e6d3d7051c7a3dc560e735cd832f83e9dde2dc9f821",
+  "controller_after_sha256": "23dc63ea646d003de6c553b11cd239581b0477b8d87d75db9c27cddad82a5993"
+}

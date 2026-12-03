@@ -50,7 +50,10 @@ from git_harness.session import (
     read_registration,
     registered_owner,
 )
-from tests.support.acceptance import codex_timing
+
+# Test helpers only; product modules already resolve from the installed package.
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tests.support.acceptance import codex_timing  # noqa: E402
 
 # This fixture requires an explicitly confined native-test environment.
 assert (sys.platform == "linux" and Path("/.dockerenv").is_file()) or (

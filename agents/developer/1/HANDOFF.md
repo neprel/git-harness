@@ -1,3 +1,18 @@
+# CURRENT TASK028 Codex R1 isolatedbootstrap correction ready originalreview
+
+2bb4e1cd NOTreadyactual: reviewer496723af found missingtests helper bootstrap
+underPython-I beforeNative. FixedTESTONLY existingPi rootinsert AFTERproduct
+imports/BEFOREhelper. Real-I unrelatedcwd prefix/helperidentity/unchangedproduct
+origin+actualplatformguard refusal PASS;143focusedPASS8.21/Ruffformat2.
+WholecontrollerASTidenticalafterremoveinsert; capsule-I/product/timing/runner/
+workflow unchanged. codex-macos-bootstrap-correction.md+controls.json.
+Return originalreviewer R1/coherentsourceacceptance beforemanageractual.
+Claude3993cb1f sourceinventory approvedminimumknownPIDmetadata/token/domain/
+pin/existingordinary-importfixture scope, keepseparateimplementationcheckpoint
+fromreviewedCodexSHA. NoClaudeproductchangedyet. Pi2567/Agy902OC11878accepted;
+028WORK/CodexactualClaude+cyclepending/016HELD/LICENSE. No localNative/newagents/
+threads/run/retry/push/dispatch/archive/release.
+
 # CURRENT TASK028 Codex2bb4e1cd originalreview; Claude source inventory only
 
 Codex coherentIntel source2bb4e1cd withoriginalreviewer, product/jobsfrozen/no

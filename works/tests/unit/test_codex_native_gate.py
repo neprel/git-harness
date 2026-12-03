@@ -2,6 +2,8 @@
 
 import ast
 import json
+import subprocess
+import sys
 import threading
 import urllib.request
 from dataclasses import asdict
@@ -14,6 +16,41 @@ import pytest
 from git_harness.processes import ProcessIdentity
 from tests.native.codex import capsule, protocol
 from tests.support.offline_provider import Handler, offline_provider
+
+
+def test_isolated_controller_imports_test_helper_without_changing_product_origin(tmp_path):
+    import git_harness
+
+    controller = capsule.SUPPORT / "controller.py"
+    code = """import ast,sys
+from pathlib import Path
+from types import SimpleNamespace
+path=Path(sys.argv[1])
+tree=ast.parse(path.read_text())
+prefix=[]
+for node in tree.body:
+ if isinstance(node,ast.Assert):break
+ prefix.append(node)
+scope={'__file__':str(path)}
+exec(compile(ast.Module(body=prefix,type_ignores=[]),str(path),'exec'),scope)
+from tests.support import acceptance
+assert scope['codex_timing'] is acceptance.codex_timing
+assert Path(scope['git_harness'].__file__).resolve()==Path(sys.argv[2]).resolve()
+scope['sys']=SimpleNamespace(platform='unsupported')
+try:exec(compile(ast.Module(body=[node],type_ignores=[]),str(path),'exec'),scope)
+except AssertionError:pass
+else:raise AssertionError('native platform guard did not refuse')
+print('isolated helper import and product origin verified')
+"""
+    result = subprocess.run(
+        [sys.executable, "-I", "-c", code, str(controller), git_harness.__file__],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=5,
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == "isolated helper import and product origin verified"
 
 
 @pytest.mark.parametrize(
