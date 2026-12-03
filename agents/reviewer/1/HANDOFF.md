@@ -1,5 +1,18 @@
 # Current reviewer handoff
 
+CURRENT actual47185306530 NOTACCEPTED exact527/attempt1; probes
+claude-private-capture-actual-review.md/json. Mac144535515700FAIL/Linux144535517962
+skip/art15764677683 ZIP1641SHA631c828e/peerbyteequal/raw0600 45553SHA23eff476/
+ONEexact23numeric34boolprojection;3FAIL223.03. Channels NEWphase3/type3/site5
+ready+Ingressdone then GitHarnessError capture(budget.remaining()) BEFOREpublish;
+argbudgetvsbody/codeUNAVAILABLE/nullpriorcallbackNOTneverinvoked. OrdinaryCLI456
+completedexitmismatch/op+expectedactualexit+outputUNAVAILABLE/cachedpositiveview.
+Import122 exactserverheaderpassed/optioncountsrejected/counts+failingframeunknown/
+ZERONativeread. Manager minimumexistingerror.code/site, CLIresult, inspectedframe
+optioncounts diagnostics next; no guessedfix/newquery/Native/retry. Sources527935
+098e61eb/fourcomponents/priorFAIL retained/cycleGATEDClaude028WORK016held.
+TaskappendUNSTAGED preserve nextpeer metadata; reviewerproduct/LICENSE intact.
+
 CURRENT exact2ecaf142 privatecapture SOURCE REVIEW PASS (plan85af/5d):
 claude-private-capture-review.md/json+source JSON. Immutable4501PASS133.34/90.92%,
 173focus10.48/Ruffformat9/map/workflow/7controls5wholeASTsPASS; all111runtimeexact
