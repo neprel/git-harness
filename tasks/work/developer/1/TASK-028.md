@@ -4189,3 +4189,21 @@ full attach old-path failure/new same-tool success with clean server/child, no
 Native or owner's server/config; resolver missing/path controls and exact source
 to original reviewer before actual. No guessed Renderer/product change. Channels
 registration selection remains separate, no dropped predicate/new consent input.
+
+
+### Claude Channels exact existing selection rejection observation
+
+Approve narrow TEST-only existing selected() observation: four fixed call-site
+codes, closed exception group/missing-file cause boolean from already-caught
+error, closed index of EXACT existing first short-circuit rejected condition.
+Preserve read/call/short-circuit order, checks/results/None and optional
+observation must not mask existing behavior. No added exists/read/probe/input/
+clock/budget or raw PID/path/value; no new UI consent input or dropped
+registration predicate. Every predicate/error/query-count/first-rejection/
+unknown/privacy/bound and execution-equivalence controls to original reviewer
+with same-PATH ordinary attach correction before actual.
+
+
+### Codex minimum existing-report progress proposal and ordinary loss control — developer/1
+
+[Selected source plan/inventory](../../../../probes/TASK-028/codex-existing-progress-proposal.md), [ordinary closed proof](../../../../probes/TASK-028/existing-progress-cleanup-observation.json)+reproscript. Actual existing sandbox/capture/outererror path with ONLYordinaryPython blockedchild: provider-state format andconfinementstdout recoverable atcaptureerror, file removedbeforecurrentouterreport; rootreaped/sametimeout0.1/unknowncasecounts/no progress. RepeatJSONsame/RuffformatPASS/noNative/no sourceinstrumentation. Currentcasewrites provider-state/selected-root/viewevents/exportmanifests; controller/report onlyfinal, so no perhelperstagecurrentlyrecoverable. Managerselected existingcontroller.json/report.json CLOSEDincompletecodepoints beforeexistinghelperphases; outerpreserveONLYclosedstage/boundedalreadysavedcounts BEFOREcleanup/optionalstrictconfinementstdout, no newfamily/logger/clock/poll/query/raw/PID/counts/PASS/budget. Needminimumimplementation+meaningfulblockedstep/preservation/privacy/error/bounds/wholeexecutionASTcontrols andoriginalreview BEFOREactual; no implementation inthis proposal. Claudeattachresolver/selected diagnostics WIP separate; currentNativefailures retained/TASK028WORK/016held/LICENSE.
