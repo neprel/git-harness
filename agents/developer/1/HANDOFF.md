@@ -1,3 +1,21 @@
+# CURRENT TASK028 Pi actualcallbacks+PTY backpressure SOURCEcounterexample
+
+No product/fixtureedit/run. OrdinaryNode26DarwinARM syntheticSDKcontext REAL
+extension snapshot/respond/listen/close +REALCoreprotocolpeer/path/owner/inode
+checks: normalCURRENT;16MiBprocess.stdout.write undrainedPTY =>TimeoutError137;
+concurrentdrainCURRENT oneprobe; wrongownerUNKNOWN.4normalexit0/actualcloseown
+socketdirgone. Not actualIntel22hostedcause/volume/fullSDKproof. LockedTUI0.80.6
+terminalstdout sink SHA512verified; Node22docs POSIXTTYsync blocksloop. No new
+upstreamcopiesGit/Nativeclientexecution. pi-rpc-pty-backpressure.md+actor/Python
+repro/scalarresults/URLhashfacts. Preserve4bd266peeractualappend. Proposalminimum
+TESTONLY existingView.pump allOPENownedPTYs while SAMEblockingprobe/CoreCLI call
+uses temporaryPythonworker, joinbeforecleanup/exactresults/exceptions, no extra
+input/retype/queries/retries/timing/diag/framework. Need openfd/worker/pumpfailure/
+no-new-call/deadline/cleanup counterexamplecontrols +managerexactscope/original
+review beforeactual. No Codexsession/newagent/localNative/push/dispatch. Accepted
+positivepolicy15/20/603/628/643/75 unchanged/oldFAILs/Agy902OC11878/028WORK/016held/
+LICENSEfac6 retained.
+
 # CURRENT TASK028 Pi47055827696 FAIL initialcurrentRPCrecvTimeoutError
 
 Exacta4e/art15694098406/ZIPd2d9caa4 verified1FAIL75.52/noouter643expiry. Controller

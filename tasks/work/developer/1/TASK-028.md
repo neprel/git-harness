@@ -3231,3 +3231,36 @@ Originalreviewer sameartifact; source-only ordinaryNode+PythonPTY/socket event-
 loop backpressure candidate investigation, no timeoutincrease/newdiag/guard
 weakening/productfix/newrun/retry/push/dispatch. TASK028WORK/016held/oldFAILs/
 Agy902OC11878/LICENSE retained.
+
+
+### Pi PTY backpressure reproduction and test-only servicing correction
+
+Developer reproduced actual extension snapshot/respond/listen/close plus actual
+Core IPC with ordinary Node26 ARM/synthetic SDK: undrained16MiB PTY stdout
+blocks Node event loop and protocol.recv137 times out; concurrent draining
+returns current on a single probe, wrongowner unknown, normal cleanup/exits.
+Pinned Node22/TUI source supports synchronous POSIXTTY writes; not hosted Pi
+physical-cause proof. Approve minimum TESTONLY same synchronous probe/CoreCLI
+callback once in temporary Python worker while main existing View.pump services
+ALL live owned PTYs. Join before result/exception/cleanup, no orphan. Preserve
+callback args/results/SAMEexception, existing trust/render behavior, original
+budgets/one deadline; no new Codex thread/agent/product/input/query/retry/reset/
+framework. Meaningful real-PTY/exactonce/wrongowner/multiview/error/lifetime/
+deadline controls and coherent source to original reviewer before actual run.
+No further diagnostic loop/run now; TASK028 WORK/TASK016 held.
+
+
+### Pi real socket callbacks / ordinary PTY backpressure counterexample — developer/1
+
+Source-only no fixture/product edit. Actualextension snapshot/respond/listen/
+close+REALCoreprotocol owner/peer/path/inode checks on ordinaryNode26DarwinARM:
+normalCURRENT;16MiBstdout undrainedPTY=>TimeoutErrorprotocol137; concurrentdrain
+=>CURRENT SINGLEprobe; wrongowner=>UNKNOWN.4normalexit0/actualcloseowneddirgone.
+SyntheticSDK only/noPi client/SDKload. LockedTUI0.80.6 terminal stdoutwrite sink
+SHA512 verified; Node22docs POSIXTTY sync blocking source supportsmechanism.
+[Repro/facts/minimal proposed scope](../../../../probes/TASK-028/pi-rpc-pty-backpressure.md).
+NotactualIntelhostedcause/volume/SDKproof. Preserve4bd266revieweractualappend.
+Propose TESTONLY existingView.pump while SAMEblockingprobe/CoreCLI callback runs
+in temporaryPythonworker (no agent/Codexthread), joinbeforecleanup/exactresult/
+exception, openfd/input/deadline guards; no newquery/retry/diagnostic/timingchange.
+Manager scope+originalreviewer beforeactual. TASK028WORK/016held/oldproofs/LICENSE.

@@ -1,0 +1,60 @@
+{
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "psutil": "7.2.2",
+  "observations": [
+    {
+      "case": "normal",
+      "node": "26.12.1",
+      "stdout_is_pty": true,
+      "error_type": null,
+      "error_source": null,
+      "reply_status": "current",
+      "drained_synthetic_bytes": 0,
+      "normal_exit_zero": true,
+      "actual_close_removed_owned_socket_directory": true,
+      "one_probe_attempt": true
+    },
+    {
+      "case": "blocked-output",
+      "node": "26.12.1",
+      "stdout_is_pty": true,
+      "error_type": "TimeoutError",
+      "error_source": {
+        "file": "protocol.py",
+        "line": 137
+      },
+      "reply_status": null,
+      "drained_synthetic_bytes": 16777216,
+      "normal_exit_zero": true,
+      "actual_close_removed_owned_socket_directory": true,
+      "one_probe_attempt": true
+    },
+    {
+      "case": "concurrent-output-drain",
+      "node": "26.12.1",
+      "stdout_is_pty": true,
+      "error_type": null,
+      "error_source": null,
+      "reply_status": "current",
+      "drained_synthetic_bytes": 16777216,
+      "normal_exit_zero": true,
+      "actual_close_removed_owned_socket_directory": true,
+      "one_probe_attempt": true
+    },
+    {
+      "case": "wrong-owner",
+      "node": "26.12.1",
+      "stdout_is_pty": true,
+      "error_type": null,
+      "error_source": null,
+      "reply_status": "unknown",
+      "drained_synthetic_bytes": 0,
+      "normal_exit_zero": true,
+      "actual_close_removed_owned_socket_directory": true,
+      "one_probe_attempt": true
+    }
+  ],
+  "native_client_invocations": 0,
+  "qualification": "ordinary local Node host with synthetic SDK, actual extension callbacks and Core protocol; not hosted Pi causal/compatibility proof"
+}

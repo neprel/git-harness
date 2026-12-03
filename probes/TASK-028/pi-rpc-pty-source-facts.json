@@ -1,0 +1,99 @@
+{
+  "tui": {
+    "version": "0.80.6",
+    "url": "https://registry.npmjs.org/@earendil-works/pi-tui/-/pi-tui-0.80.6.tgz",
+    "integrity": "sha512-bSuzS4EVSqEPj/Qr/p9eqCESfKsGuDNbl77EGci8Iaqqt/C/XCBZL1MjXaxSWW1NsT5afjp/Cb0NTPzOLv/aPA==",
+    "archive_sha256": "8a6ef8b5e12f8c17ab7c39e509a9bfb7edc86aa612e1e68cec04479825870d61",
+    "source_member": "package/dist/terminal.js",
+    "source_sha256": "131a0b0f2f4e90ef282b927e16df56fbe390e727db4a57f90d73801bceb0f37c",
+    "stdout_write_sites": [
+      {
+        "line": 85,
+        "uses_process_stdout_write": true
+      },
+      {
+        "line": 153,
+        "uses_process_stdout_write": true
+      },
+      {
+        "line": 239,
+        "uses_process_stdout_write": true
+      },
+      {
+        "line": 245,
+        "uses_process_stdout_write": true
+      },
+      {
+        "line": 292,
+        "uses_process_stdout_write": true
+      },
+      {
+        "line": 324,
+        "uses_process_stdout_write": true
+      },
+      {
+        "line": 327,
+        "uses_process_stdout_write": true
+      },
+      {
+        "line": 332,
+        "uses_process_stdout_write": true
+      },
+      {
+        "line": 363,
+        "uses_process_stdout_write": true
+      },
+      {
+        "line": 382,
+        "uses_process_stdout_write": true
+      },
+      {
+        "line": 386,
+        "uses_process_stdout_write": true
+      },
+      {
+        "line": 391,
+        "uses_process_stdout_write": true
+      },
+      {
+        "line": 394,
+        "uses_process_stdout_write": true
+      },
+      {
+        "line": 397,
+        "uses_process_stdout_write": true
+      },
+      {
+        "line": 400,
+        "uses_process_stdout_write": true
+      },
+      {
+        "line": 403,
+        "uses_process_stdout_write": true
+      },
+      {
+        "line": 407,
+        "uses_process_stdout_write": true
+      },
+      {
+        "line": 412,
+        "uses_process_stdout_write": true
+      },
+      {
+        "line": 415,
+        "uses_process_stdout_write": true
+      },
+      {
+        "line": 422,
+        "uses_process_stdout_write": true
+      }
+    ]
+  },
+  "node_process_IO": {
+    "url": "https://raw.githubusercontent.com/nodejs/node/v22.19.0/doc/api/process.md",
+    "sha256": "721a208ead2e056ecfd872fbbd630b92a2a8fbb3de682e3f21207619024bddb0",
+    "fact": "POSIX TTY writes synchronous; synchronous writes block event loop until completed"
+  },
+  "upstream_source_copies_in_git": 0,
+  "native_client_invocations": 0
+}
