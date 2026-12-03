@@ -34,6 +34,142 @@ def test_environment_guard_precedes_native_manifest_lookup(
     assert not (tmp_path / "out").exists()
 
 
+def test_mac_intel_confinement_failure_precedes_native_lookup(monkeypatch, tmp_path):
+    from tests.support.native_isolation import IsolationUnavailable
+
+    monkeypatch.setattr(capsule, "sys", SimpleNamespace(platform="darwin"))
+    monkeypatch.setattr(capsule, "platform", SimpleNamespace(machine=lambda: "x86_64"))
+    monkeypatch.setattr(capsule, "enable_loopback", lambda: None)
+
+    def refused():
+        raise IsolationUnavailable("synthetic confinement failure")
+
+    monkeypatch.setattr(capsule, "verify_isolation", refused)
+    request = SimpleNamespace(
+        config=SimpleNamespace(getoption=lambda *args: pytest.fail("native lookup forbidden"))
+    )
+    with pytest.raises(AssertionError):
+        capsule.exercise(request, monkeypatch, tmp_path / "out", tmp_path / "native")
+    report = json.loads((tmp_path / "out/report.json").read_text())
+    assert report["audited_root_invocations"] == 0
+    assert "synthetic confinement failure" in report["error"]
+
+
+@pytest.mark.parametrize("mode", ["normal", "timeout", "wrong-birth"])
+def test_darwin_failure_cleanup_signals_only_known_current_identity(tmp_path, mode):
+    source = ast.parse((capsule.SUPPORT / "controller.py").read_text())
+    loop = next(
+        node
+        for node in ast.walk(source)
+        if isinstance(node, ast.For)
+        and isinstance(node.target, ast.Name)
+        and node.target.id == "row"
+        and isinstance(node.iter, ast.Name)
+        and node.iter.id == "candidates"
+    )
+    calls = []
+    identity = ProcessIdentity(1234, 56.0)
+
+    def wait(timeout):
+        calls.append(("wait", timeout))
+        if mode == "timeout" and calls.count(("wait", 1)) == 1:
+            raise psutil.TimeoutExpired(timeout)
+
+    child = SimpleNamespace(
+        create_time=lambda: 57.0 if mode == "wrong-birth" else 56.0,
+        terminate=lambda: calls.append("TERM"),
+        kill=lambda: calls.append("KILL"),
+        wait=wait,
+    )
+
+    def process(pid):
+        assert pid == identity.pid
+        return child
+
+    report = {"forced_cleanup": []}
+    scope = {
+        "candidates": [asdict(identity)],
+        "ProcessIdentity": ProcessIdentity,
+        "process_alive": lambda incoming: incoming == identity,
+        "sys": SimpleNamespace(platform="darwin"),
+        "psutil": SimpleNamespace(Process=process, TimeoutExpired=psutil.TimeoutExpired),
+        "report": report,
+    }
+    exec(compile(ast.Module(body=[loop], type_ignores=[]), "<owned cleanup>", "exec"), scope)
+    expected = [] if mode == "wrong-birth" else ["TERM", ("wait", 1)]
+    if mode == "timeout":
+        expected += ["KILL", ("wait", 1)]
+    assert calls == expected
+    assert report["forced_cleanup"] == ([] if mode == "wrong-birth" else [asdict(identity)])
+
+
+def test_finite_timing_covers_existing_path_and_configuration_outside_controller():
+    from tests.support.acceptance import codex_timing
+
+    timing = codex_timing()
+    assert timing == {
+        "default": 15,
+        "command": 20,
+        "startup": 45,
+        "wait": 20,
+        "close": 35,
+        "controller": 1089,
+        "capsule": 1097,
+        "runner": 1134,
+        "provider_hold": 79,
+    }
+    controller = ast.parse((capsule.SUPPORT / "controller.py").read_text())
+    calls = [node for node in ast.walk(controller) if isinstance(node, ast.Call)]
+    names = [ast.unparse(node.func) for node in calls]
+    assert names.count("View") == 4
+    assert sum(name.endswith(".timer_start") for name in names) == 4
+    assert sum(name.endswith(".message") for name in names) == 5
+    assert names.count("cli") == 4  # Two top-level CLI plus message/timer wrappers.
+    assert names.count("completed") == 4
+    assert sum(name in {"a.wait", "resumed.wait", "c.wait"} for name in names) == 5
+    assert names.count("read_with_caller") == 4  # Three positive, cold B negative5.
+    assert sum(name.endswith(".finish") for name in names) == 4
+    uncertain = next(
+        node
+        for node in controller.body
+        if isinstance(node, ast.FunctionDef) and node.name == "uncertain_once"
+    )
+    assert sorted(
+        ast.literal_eval(node.args[0])
+        for node in ast.walk(uncertain)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "remaining"
+    ) == [1, 2, 4]
+    source = ast.parse(Path(capsule.__file__).read_text())
+    config = next(
+        node
+        for node in ast.walk(source)
+        if isinstance(node, ast.Assign)
+        and any(isinstance(target, ast.Name) and target.id == "setup" for target in node.targets)
+    )
+    audited = next(
+        node
+        for node in ast.walk(source)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "run_audited_client"
+    )
+    assert config.lineno < audited.lineno
+    for call, expected in ((config.value, timing["command"]), (audited, timing["capsule"])):
+        expression = next(keyword.value for keyword in call.keywords if keyword.arg == "timeout")
+        assert (
+            eval(
+                compile(ast.Expression(expression), "<fixture timeout>", "eval"), {"timing": timing}
+            )
+            == expected
+        )
+    assert timing["runner"] == timing["capsule"] + timing["command"] + 17
+    assert timing["provider_hold"] == (
+        2 * timing["command"] + timing["wait"] + timing["default"] + 4
+    )
+
+
 def main_body(source="user"):
     sid = "01900000-0000-7000-8000-000000000001"
     turn = {"thread_id": sid, "session_id": sid, "turn_id": "turn-1", "request_kind": "turn"}
@@ -117,7 +253,7 @@ def test_real_get_prevents_metadata_zero_http_claim(monkeypatch, tmp_path):
                     "/opt/native/codex",
                     "app-server",
                     "--listen",
-                    "unix:///tmp/gh-codex-import-fake/control.sock",
+                    "unix://" + str(Path("/tmp").resolve() / "gh-codex-import-fake/control.sock"),
                 ],
                 cwd=tmp_path,
             )
@@ -138,6 +274,7 @@ def test_real_get_prevents_metadata_zero_http_claim(monkeypatch, tmp_path):
             "CLIENT": Path("/opt/native/codex"),
             "OUT": tmp_path,
             "json": json,
+            "Path": Path,
         }
         exec(
             compile(

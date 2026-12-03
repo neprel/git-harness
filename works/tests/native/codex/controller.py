@@ -5,6 +5,7 @@ import fcntl
 import hashlib
 import json
 import os
+import platform
 import pty
 import runpy
 import select
@@ -49,9 +50,16 @@ from git_harness.session import (
     read_registration,
     registered_owner,
 )
+from tests.support.acceptance import codex_timing
 
-# This fixture is never a host-native entry point.
-assert sys.platform == "linux" and Path("/.dockerenv").is_file()
+# This fixture requires an explicitly confined native-test environment.
+assert (sys.platform == "linux" and Path("/.dockerenv").is_file()) or (
+    sys.platform == "darwin" and platform.machine() == "x86_64"
+)
+if sys.platform == "darwin":
+    from tests.support.native_isolation import verify_isolation
+
+    verify_isolation()
 assert Path(os.environ["GIT_HARNESS_NATIVE_MANIFEST"]).is_file()
 assert Path(os.environ["GIT_HARNESS_NATIVE_EVIDENCE"]).is_dir()
 
@@ -66,7 +74,8 @@ HOME = Path(os.environ["CODEX_HOME"]).resolve()
 CLIENT = Path(sys.argv[1]).resolve()
 CLI = [sys.executable, "-I", "-m", "git_harness"]
 ADAPTER = HARNESSES["codex"]
-DEADLINE = time.monotonic() + 95
+TIMING = codex_timing()
+DEADLINE = time.monotonic() + TIMING["controller"]
 
 export_roots = runpy.run_path(str(SUPPORT / "exporter.py"))["export_roots"]
 protocol = runpy.run_path(str(SUPPORT / "protocol.py"))
@@ -82,9 +91,9 @@ report = {
 active = None
 
 
-def remaining(cap=5):
+def remaining(cap=TIMING["default"]):
     left = DEADLINE - time.monotonic()
-    assert left > 0, "95 second controller budget exhausted"
+    assert left > 0, "finite controller budget exhausted"
     return min(cap, left)
 
 
@@ -100,7 +109,7 @@ def cli(*arguments, environment=None, expected=0):
         stdin=subprocess.DEVNULL,
         capture_output=True,
         text=True,
-        timeout=remaining(8),
+        timeout=remaining(TIMING["command"]),
     )
     report["commands"].append(
         {
@@ -154,7 +163,7 @@ class View:
         active = self
         fcntl.ioctl(self.master, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
         self.state["core"] = asdict(self.core)
-        limit = time.monotonic() + remaining(27)
+        limit = time.monotonic() + remaining(TIMING["startup"])
         while time.monotonic() < limit:
             self.pump()
             intent = target.runtime_directory / "launch.json"
@@ -327,7 +336,7 @@ class View:
             if waited:
                 self.status = value
 
-    def wait(self, predicate, seconds=6):
+    def wait(self, predicate, seconds=TIMING["wait"]):
         limit = time.monotonic() + remaining(seconds)
         while time.monotonic() < limit:
             self.pump()
@@ -343,7 +352,7 @@ class View:
         raise AssertionError("bounded native observation did not become true")
 
     def probe(self):
-        return ADAPTER.probe(ProbeRequest(self.native, remaining(2)))
+        return ADAPTER.probe(ProbeRequest(self.native, remaining()))
 
     def message(self, marker):
         result = cli("message", "--target", str(self.target.path), marker)
@@ -376,7 +385,7 @@ class View:
         self.pump()
         time.sleep(0.2)
         os.write(self.master, b"\r")
-        limit = time.monotonic() + remaining(12)
+        limit = time.monotonic() + remaining(TIMING["close"])
         while self.status is None and time.monotonic() < limit:
             self.pump()
         self.state["exit"] = (
@@ -478,26 +487,29 @@ def write_import(request):
     assert len(created) == 1
     row = created[0][1]
     assert row["argv"][:3] == [str(CLIENT), "app-server", "--listen"]
-    assert len(row["argv"]) == 4 and row["argv"][3].startswith("unix:///tmp/gh-codex-import-")
+    assert len(row["argv"]) == 4 and row["argv"][3].startswith("unix://")
+    imported_endpoint = Path(row["argv"][3].removeprefix("unix://"))
+    assert imported_endpoint.parent.parent == Path("/tmp").resolve()
+    assert imported_endpoint.parent.name.startswith("gh-codex-import-")
     assert row["exit"] == 0 and row["known_gone"]
     assert provider_http_count() == before
     report["native_import_config_no_provider_HTTP"] = True
     return result
 
 
-def read_with_caller(native, environment):
+def read_with_caller(native, environment, timeout=TIMING["default"]):
     previous = dict(os.environ)
     try:
         os.environ.clear()
         os.environ.update(environment)
-        return ADAPTER.read_history(ReadHistoryRequest(native, remaining()))
+        return ADAPTER.read_history(ReadHistoryRequest(native, remaining(timeout)))
     finally:
         os.environ.clear()
         os.environ.update(previous)
 
 
 def completed(view, markers):
-    result = ADAPTER.read_history(ReadHistoryRequest(view.native, remaining(2)))
+    result = ADAPTER.read_history(ReadHistoryRequest(view.native, remaining()))
     events = result.events
     counts = {}
     for marker in markers:
@@ -516,7 +528,7 @@ def completed(view, markers):
         assert all(e.provenance.session_id == view.native.session_id for e in user + replies)
         counts[marker] = {"users": len(user), "replies": len(replies)}
     probe = view.probe()
-    with runtime.connection(view.native, Budget(remaining(2))) as peer:
+    with runtime.connection(view.native, Budget(remaining())) as peer:
         root = peer.thread(view.native.session_id, view.cwd)
         pending = peer._request("thread/queue/list", {"threadId": view.native.session_id})
     report.setdefault("completion_samples", []).append(
@@ -645,7 +657,7 @@ try:
                 "TASK011_CORE_UNCERTAIN",
             ],
         ),
-        10,
+        TIMING["wait"],
     )
     cli("sync", "--target", str(target_a.path), "--json")
     a.finish()
@@ -680,7 +692,7 @@ try:
     assert cold_b.history_context == b.native.history_context
     assert cold_b.history_path is None
     try:
-        read_with_caller(cold_b, wrong)
+        read_with_caller(cold_b, wrong, timeout=5)
     except HistoryConflict as error:
         assert str(error) == "Codex history has no verified path or exact-session index entry"
         report["zero_turn_B_cold_history_absent_context_retained"] = True
@@ -786,6 +798,19 @@ finally:
     for row in candidates:
         ident = ProcessIdentity(**row)
         if process_alive(ident) is True:
+            if sys.platform == "darwin":
+                # psutil checks PID reuse before signaling the captured process.
+                process = psutil.Process(ident.pid)
+                if process.create_time() != ident.created_at:
+                    continue
+                process.terminate()
+                try:
+                    process.wait(timeout=1)
+                except psutil.TimeoutExpired:
+                    process.kill()
+                    process.wait(timeout=1)
+                report["forced_cleanup"].append(row)
+                continue
             descriptor = os.pidfd_open(ident.pid)
             try:
                 assert process_alive(ident) is True

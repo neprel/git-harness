@@ -29,9 +29,8 @@ def owned(workspace, monkeypatch):
     identity = ProcessIdentity(process.pid, process.create_time())
     executable = workspace.work / "synthetic-native"
     executable.write_bytes(b"synthetic identity, never executed")
-    monkeypatch.setattr(
-        registration, "NATIVE_SHA256", hashlib.sha256(executable.read_bytes()).hexdigest()
-    )
+    checksum = hashlib.sha256(executable.read_bytes()).hexdigest()
+    monkeypatch.setattr(registration, "native_sha256", lambda: checksum)
     monkeypatch.setattr(registration, "_supported_platform", lambda: True)
     facts = (
         identity,

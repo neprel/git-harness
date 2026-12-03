@@ -83,6 +83,43 @@ def pi_timing():
     }
 
 
+def codex_timing():
+    """One existing four-view path; finite source ledger, not a native SLA."""
+    positive = duration(DEFAULTS.timeout)
+    stop = duration(DEFAULTS.stop_timeout)
+    command, startup, wait = positive + 5, 45, 20
+    close = 3 * stop + positive + 5
+    controller = (
+        4 * (startup + 2 * positive)
+        + 11 * command
+        + 4 * (wait + 3 * positive)
+        + wait
+        + positive
+        + 3 * positive
+        + positive
+        + positive
+        + stop
+        + positive
+        + stop
+        + 4
+        + 5
+        + 4 * close
+        + 25
+    )
+    capsule = controller + 8
+    return {
+        "default": positive,
+        "command": command,
+        "startup": startup,
+        "wait": wait,
+        "close": close,
+        "controller": controller,
+        "capsule": capsule,
+        "runner": capsule + command + 17,  # Public config runs outside the controller.
+        "provider_hold": command + wait + positive + command + 4,
+    }
+
+
 def acceptance_nodes(client: str, *, root: Path = ROOT) -> list[str]:
     value = json.loads((root / "tests/native/acceptance.json").read_text())
     if value.get("schema_version") != 1 or client not in CLIENTS:

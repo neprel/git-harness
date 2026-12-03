@@ -131,8 +131,8 @@ def _darwin_fd_owned(info, process, budget):
     """Pinned server only, under its SID coordinator; not generic lock ownership.
 
     RegistrationAdapter verifies the exact server before/after this sole caller.
-    Pinned WriterLockCoordinator closes every successfully locked SID File under
-    coordination; it never unlocks and retains that File. Only under this native
+    Pinned WriterLockCoordinator never unlocks and retains its SID File. Normal
+    close takes coordination; failed coordination still drops the File. Only under this native
     invariant can FWASLOCKED identify its current writer. The flag alone is sticky
     and cannot identify a generic process's current locks. No process census.
     """

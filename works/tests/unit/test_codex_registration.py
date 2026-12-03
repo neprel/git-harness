@@ -31,9 +31,8 @@ def startup(tmp_path, monkeypatch):
     home = (tmp_path / "private-home").resolve()
     executable = tmp_path / "synthetic-native"
     executable.write_bytes(b"not executable; synthetic test identity only")
-    monkeypatch.setattr(
-        bridge, "NATIVE_SHA256", hashlib.sha256(executable.read_bytes()).hexdigest()
-    )
+    checksum = hashlib.sha256(executable.read_bytes()).hexdigest()
+    monkeypatch.setattr(bridge, "native_sha256", lambda: checksum)
     monkeypatch.setattr(bridge, "_supported_platform", lambda: True)
     sid = str(uuid4())
     rollout = home / "sessions/2026/11/29" / f"rollout-2026-11-29T00-00-00-{sid}.jsonl"
@@ -391,6 +390,27 @@ def test_default_parent_lookup_and_platform_are_read_only(monkeypatch):
     assert bridge._supported_platform()
     monkeypatch.setattr(bridge.platform, "machine", lambda: "x86_64")
     assert not bridge._supported_platform()
+
+
+@pytest.mark.parametrize(
+    "system,machine,supported,checksum",
+    [
+        ("Linux", "aarch64", True, bridge.NATIVE_SHA256),
+        ("Darwin", "x86_64", True, bridge.MAC_NATIVE_SHA256),
+        ("Darwin", "arm64", False, bridge.NATIVE_SHA256),
+        ("Linux", "x86_64", False, bridge.NATIVE_SHA256),
+        ("Windows", "AMD64", False, bridge.NATIVE_SHA256),
+    ],
+)
+def test_exact_platform_selects_its_pin_without_native_execution(
+    monkeypatch, system, machine, supported, checksum
+):
+    monkeypatch.setattr(
+        bridge, "platform", SimpleNamespace(system=lambda: system, machine=lambda: machine)
+    )
+    assert bridge._supported_platform() is supported
+    assert bridge.native_sha256() == checksum
+    assert bridge.NATIVE_SHA256 != bridge.MAC_NATIVE_SHA256
 
 
 def test_end_private_entry_reaches_both_guards(monkeypatch, capsys):

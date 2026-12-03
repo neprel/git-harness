@@ -52,9 +52,11 @@ def candidate(monkeypatch):
     return HARNESSES["codex"]
 
 
-def test_verified_support_is_limited_to_pinned_linux_arm_build():
+def test_support_is_limited_to_pinned_platform_builds():
     expected = (
-        set(Capability) if sys.platform == "linux" and platform.machine() == "aarch64" else set()
+        set(Capability)
+        if (sys.platform, platform.machine()) in {("linux", "aarch64"), ("darwin", "x86_64")}
+        else set()
     )
     assert adapter.Adapter.capabilities.supported == expected
     assert adapter.Adapter.capabilities.tested_versions == ((adapter.VERSION,) if expected else ())

@@ -26,6 +26,24 @@
       "git_blob": "fd98f2097edb55bc70525ccafa4a42a91479ef86",
       "bytes": 128307,
       "sha256": "9d6d8134748d4fa301339478ed6fdeb5fa6f555d4c39a83d66aefbdf744f4054"
+    },
+    {
+      "repo": "rust-lang/rust",
+      "ref": "1.99.1",
+      "path": "library/std/src/sys/fd/unix.rs",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/1.99.1/library/std/src/sys/fd/unix.rs",
+      "git_blob": "d35a001bb6babbb6b28a223b2cca079bca5242bf",
+      "bytes": 21933,
+      "sha256": "7ae90a0b33ebe207a7025ea0637ea4b9be1ac15631079bb2ef1079a9c3d0142d"
+    },
+    {
+      "repo": "rust-lang/rust",
+      "ref": "1.99.1",
+      "path": "library/std/src/os/fd/owned.rs",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/1.99.1/library/std/src/os/fd/owned.rs",
+      "git_blob": "4ed5c43616a29198d7d074e4c64418bed17cd48f",
+      "bytes": 18520,
+      "sha256": "baea17171eb861778e6b00c6998a16682449c9122f403401a39e1a6d1f6cfedc"
     }
   ],
   "upstream_source_copies_in_git": 0,

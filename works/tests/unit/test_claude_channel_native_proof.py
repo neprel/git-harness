@@ -505,6 +505,7 @@ def test_pi_fixture_retries_only_a_positively_changed_descriptor(tmp_path):
             raise captured
 
         namespace = {
+            "report": {"failure_observation": {}},
             "target": SimpleNamespace(path=path),
             "read_registration": lambda target, values=values: next(values),
             "registered_owner": lambda *args: (object(), True),

@@ -1,4 +1,4 @@
-"""Verified pinned Linux ARM Codex operations; other builds fail closed."""
+"""Exact pinned Codex platform operations; other builds fail closed."""
 
 import platform
 import sys
@@ -30,11 +30,11 @@ IDENTITY_ENVIRONMENT = ("_GIT_HARNESS_CODEX_REGISTRATION", "CODEX_THREAD_ID")
 
 
 def supported_platform():
-    return sys.platform == "linux" and platform.machine() == "aarch64"
+    return (sys.platform, platform.machine()) in {("linux", "aarch64"), ("darwin", "x86_64")}
 
 
 def unavailable(capability):
-    return Unsupported(capability, "Codex integration requires the verified Linux ARM native build")
+    return Unsupported(capability, "Codex integration requires the pinned native platform build")
 
 
 class Adapter:

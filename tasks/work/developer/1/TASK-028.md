@@ -3429,3 +3429,78 @@ Peer-dirty append leftunstaged.
 ### Codex Darwin writer helper source ready for original review — developer/1
 
 Manager-authorized minimum existing-helper branch implemented; [scope and verification](../../../../probes/TASK-028/codex-darwin-writer-implementation.md). Known verified server PID only/bounded libproc FD inventory+exact SID inode+successful-lock flag under native coordinator/no-unlock-open invariant; lifetime and SID/coordinator namespace rechecks. Sole handoff caller/root/endpoint/predecessor/intent/Linux preserved. No platform/pin/native fixture/public interface enablement. 564 Codex unit PASS7.46s; focused90 PASS3.88s/Ruff PASS; actual ordinary Darwin Python held/close/reuse/normalexit and portable failures/handoff controls. Initial86PASS1fixtureFAIL omitted stdin corrected; no Native claim. Whole-module AST reversal preserves Linux/rest. Original source review requested; TASK028 stays WORK for coherent Codex runtime/fixture actual proof, Claude/sharedcycle. Pi2567/Agy902OC11878 accepted/TASK016held/LICENSE.
+
+
+### Codex existing-case timing source audit — developer/1
+
+[Finite timing proposal](../../../../probes/TASK-028/codex-macos-timing-proposal.md) identifies CLI8<default15, probe/history/root2-5, positive waits6/10, close12<existing stop/sync/worker allowances, busyhold12, and aggregate95/103/120 conflicts. Proposed fixture-only CLI20/startup45/positive15/wait20/close35; exact existing path controller1089/capsule1097/runner1114/job30min/providerhold59 overlaps ledger. Product/helper/native/negative bounds/quotas/oracles unchanged; no new operations. No timing implementation yet; manager receives proposal while independent pin/platform/fixture OS preparation continues. No Native run or inferred actual failure.
+
+
+### Codex pre-actual coherent fixture allowance selected — manager/1
+
+Select developer source-only timing proposal: positive CLI20/default15, actor
+startup45, wait20, close35 covering existing stop/sync/workerstop. Complete fixed
+path ledger1089, capsule1097(existing8margin), actual mapped acceptance/adapter
+outer1114(existing17margin), bothOS/one initial deadline/simple existing helper.
+Mac job30min includes provisioning/build. Hold59=busywait20+probe15+queueCLI20+
+unchanged negative lostsend4 overlaps ledger. Other120/Pi643/OC415/Agy763 remain.
+Preserve deliberate negatives4/2/1/coldB5, cleanup, native/product/helper limits,
+timer1h,6MAIN6title12HTTP and all functional oracles. No new framework/SLA/
+unbounded-poll worstcase/fit guarantee. Reviewer independently traces actual
+counts/close/hold with coherent platform/pins/fixtures/selection before manager
+actual run; no local Native/push/dispatch. TASK028 WORK/TASK016 held.
+
+
+### Codex Darwin writer helper independent partial review — reviewer/1
+
+SOURCE/CONTROLS PASS79c012fc underexplicitexactpinnedserver/no-unlock-open
+precondition:564CodexunitsPASS7.98s/Ruffcheck+format3/wholemoduleASTreversal/
+platformgatepinfixturecallerLinuxotherproduct unchanged. ActualordinaryDarwin
+helper/coordheld/closewhilealive/reuseotherinode/exit0 +portableboundspermission/
+partialmetadata/lifetime/namespace/handofffencesPASS. Freshuvbuildexactruntime/
+full29distributionPASS. [Review](../../../../probes/TASK-028/codex-darwin-writer-review.md)+JSON/4logs.
+Kernelbitstillhistorical; normalcoordinatedDrop vs errorFileclose distinct.
+CompletefreshRustblobreread/nativeexecution notclaimed; deletedsource untouched.
+No sourceblocker coherentmanagerportprep; NOTenabledDarwinCodex/actualhandoff
+acceptance/runpermission. Pi2567/Agy902OC11878/028WORK CodexClaude+cyclepending/
+016held/ownerLICENSE andpeerchanges retained.
+
+
+Codex timing composition followup: selected1089/1097/1114 being implemented. Source placement shows positive configuration CLI20 occurs OUTSIDE audited controller1097, so existing outer+17 cannot cover it plus residual. Proposed runner1134=1097+20+17 only; awaiting manager disposition before that one change. No extra operation or new Native run.
+
+
+Codex outer ledger correction selected: existing public config wrapper20 runs
+BEFORE run_audited_client1097, outside controller1089. Set actual Codex aliases
+outer1134=1097+20+existing residual17, bothOS. Controller/capsule/hold59/job30/
+other policies unchanged. Verify actual placement/no duplicate setup allowance;
+no new operation/requirement or extra approval gate.
+
+
+### Codex timing independent source consultation — reviewer/1
+
+Exact79controller/capsule inventory verified4views/4timers/5messages/2directCLI=
+11CLI/4completion+1busywait/4closes/3positivecoldimport+negativeB.1089sum/cap1097
+correct; receivedouter1134=config20OUTSIDEcontroller+1097+17, nocommanddoublecount.
+OPENhold59 omits precedingbusy-triggerCLI remaining20 ifproviderstarts before
+thatCLIreturns; no fixtureordering excludes overlap. Showpinnedordering or
+include20=>hold79, alreadycountedC1089/outer1134. Notphysicalcause/SLA/newoperation.
+[Consultation](../../../../probes/TASK-028/codex-macos-timing-proposal-review.md)+JSON.
+Importcleanup15+5 qualifiedconservativereserve, notnewproductdeadline.
+Managerdisposition/coherentexactsource review pending; no Native/run/fixtureedit.
+Pi2567/Agy902OC11878/028WORK/016held retained. Peer-dirty append leftunstaged.
+
+
+Codex provider hold correction selected after reviewer8239 source ordering:
+hold begins during busy MAIN before trigger CLI returns. Include that existing
+20-second tail: hold79=20trigger+20wait+15probe+20queue+4negative. All terms
+already overlap controller1089, no aggregate increase. Outer1134/capsule1097/
+job30 unchanged. No new ordering framework or protocol/quotas/uncertainty/
+negative/cleanup/oracle change; coherent exact implementation review pending.
+
+
+Codex reviewer8239e827 hold finding confirmed: busy provider may enter before busy-trigger CLI returns, so hold59 omits its allowed20 tail. Proposed overlapping hold79=busyCLI20+wait20+probe15+queuedCLI20+negative4; all work already in controller1089/noaggregate increase/no quotas/product change. Manager disposition requested before applying correction. Outer1134 approved (1097+config20+17). Source currently785 relevant PASS9.33/Ruff36; coherent finalreview pending.
+
+
+### Codex macOS Intel coherent source ready original review — developer/1
+
+[Scope and verification](../../../../probes/TASK-028/codex-macos-port.md), [source controls](../../../../probes/TASK-028/codex-macos-port-controls.json). Exact DarwinIntel pin/platform selectors plus accepted conditional writer helper; existing mapped four-view case/confined Mac foundation/canonical import path/known-identity failure cleanup and direct-only Codex Intel selector. Linux reused job and dispatch schema unchanged; other adapters/product/helper/native/negative bounds/quotas/oracles preserved. Approved finite controller1089/capsule1097/outer1134/configoutsidecontroller20/hold79 overlaps/job30. No extraNative operation or inference. 4008Python PASS/18Native deselected/90.64%/116.60s; Ruff+format37/workflowlint/build PASS; exact111 source-wheel-sdist runtime files/privatecurrentversion distribution29 PASS. Initial775PASS5 stale-expectation/extraction failures corrected; initialfull4007PASS1 Pi AST test report omission corrected TESTONLY without Pi product/nativefixture change; oldshared artifacts preserved. Original reviewer coherent source assessment requested before any manager-hosted actual. No actual MacCodex claim/localclient/run/retry/push/dispatch/newagents/threads. Pi2567/Agy902OC11878 accepted; TASK028WORK/CodexactualClaude+sharedcyclepending/TASK016held/LICENSEfac6.

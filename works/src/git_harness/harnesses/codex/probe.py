@@ -93,7 +93,7 @@ def _native(native, budget):
             if not chunk:
                 break
             digest.update(chunk)
-    if digest.hexdigest() != registration.NATIVE_SHA256:
+    if digest.hexdigest() != registration.native_sha256():
         return None
     return facts, process.terminal()
 

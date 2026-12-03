@@ -28,6 +28,7 @@ REGISTRATION = "_GIT_HARNESS_CODEX_REGISTRATION"
 # Exact native executable observed in the separately reviewed embedded new/resume
 # probes. Other builds/platforms require their own native integration evidence.
 NATIVE_SHA256 = "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+MAC_NATIVE_SHA256 = "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2"
 LIMIT = 1024 * 1024
 # Pinned cli/src/main.rs Subcommand names/aliases. A bare token here is parsed
 # as a native subcommand, not a TUI prompt, even after the global flags.
@@ -98,7 +99,15 @@ def launch_environment(request):
 
 
 def _supported_platform():
-    return platform.system() == "Linux" and platform.machine() == "aarch64"
+    return (platform.system(), platform.machine()) in {("Linux", "aarch64"), ("Darwin", "x86_64")}
+
+
+def native_sha256():
+    return (
+        MAC_NATIVE_SHA256
+        if (platform.system(), platform.machine()) == ("Darwin", "x86_64")
+        else NATIVE_SHA256
+    )
 
 
 def _parent():
@@ -163,7 +172,7 @@ def _discover(request):
     ):
         raise uncertain()
     with _regular_file(executable) as stream:
-        if hashlib.file_digest(stream, "sha256").hexdigest() != NATIVE_SHA256:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != native_sha256():
             raise uncertain()
     for key in (REGISTRATION, "HOME", "CODEX_HOME", "GIT_HARNESS_DIR", "GIT_HARNESS_FILE"):
         if environment.get(key) != request.environment.get(key):

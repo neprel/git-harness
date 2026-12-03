@@ -13,6 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import git_harness
+from tests.support.acceptance import codex_timing
 from tests.support.native_isolation import (
     enable_loopback,
     record_failure,
@@ -28,11 +29,16 @@ SUPPORT = Path(__file__).resolve().parent
 
 
 def exercise(request, monkeypatch, out, workspace_root):
-    assert (
+    mac = sys.platform == "darwin" and platform.machine() == "x86_64"
+    assert mac or (
         sys.platform == "linux"
         and platform.machine() == "aarch64"
         and Path("/.dockerenv").is_file()
-    ), "Codex native acceptance requires private Linux ARM Docker before any client lookup"
+    ), (
+        "Codex native acceptance requires private Linux ARM Docker or macOS Intel "
+        "before client lookup"
+    )
+    timing = codex_timing()
     out = Path(out)
     out.mkdir()
     report = {
@@ -45,9 +51,9 @@ def exercise(request, monkeypatch, out, workspace_root):
         "main_requests_limit": 6,
         "auxiliary_title_limit": 6,
         "HTTP_requests_limit": 12,
-        "controller_budget_seconds": 95,
-        "audit_budget_seconds": 103,
-        "outer_driver_budget_seconds": 120,
+        "controller_budget_seconds": timing["controller"],
+        "audit_budget_seconds": timing["capsule"],
+        "outer_driver_budget_seconds": timing["runner"],
         "private_exception_capture": "not installed; controller/PTY diagnostics retained",
     }
     proxy = None
@@ -73,9 +79,10 @@ def exercise(request, monkeypatch, out, workspace_root):
         assert manifest["schema_version"] == 1
         pin = manifest["clients"]["codex"]
         client = pin["executable"]
-        assert (
-            pin["version"] == "0.165.0"
-            and pin["sha256"] == "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+        assert pin["version"] == "0.165.0" and pin["sha256"] == (
+            "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2"
+            if mac
+            else "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
         )
         assert hashlib.sha256(Path(client).read_bytes()).hexdigest() == pin["sha256"]
         assert (
@@ -89,7 +96,11 @@ def exercise(request, monkeypatch, out, workspace_root):
         assert (
             hashlib.sha256((Path(node["directory"]) / "bin/node").read_bytes()).hexdigest()
             == node["sha256"]
-            == "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f"
+            == (
+                "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133"
+                if mac
+                else "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f"
+            )
         )
         workspace = Workspace(workspace_root)
         env = workspace.environment
@@ -110,8 +121,10 @@ def exercise(request, monkeypatch, out, workspace_root):
             GIT_HARNESS_NATIVE_EVIDENCE=str(out.resolve()),
             GIT_HARNESS_NATIVE_SUPPORT=str(SUPPORT),
         )
-        report["audit_control"] = verify_audit(
-            environment=env, cwd=workspace.work, strace="/usr/bin/strace"
+        report["audit_control"] = (
+            {"network_observation": "inherited macOS confinement verified"}
+            if mac
+            else verify_audit(environment=env, cwd=workspace.work, strace="/usr/bin/strace")
         )
 
         class RejectProxy(BaseHTTPRequestHandler):
@@ -177,13 +190,13 @@ def exercise(request, monkeypatch, out, workspace_root):
                     busy_pending = out / "busy-provider-entered.pending"
                     busy_pending.write_text(json.dumps(recognized))
                     busy_pending.replace(out / "busy-provider-entered.json")
-                    deadline = time.monotonic() + 12
+                    deadline = time.monotonic() + timing["provider_hold"]
                     while (
                         not (out / "release-busy-provider").exists() and time.monotonic() < deadline
                     ):
                         time.sleep(0.02)
                     assert (out / "release-busy-provider").exists(), (
-                        "fixture semantic busy hold exceeded12s"
+                        "fixture semantic busy hold exceeded finite allowance"
                     )
                 return original_responses(
                     self, request, replace(step, text=recognized["reply"]), sequence
@@ -239,7 +252,12 @@ def exercise(request, monkeypatch, out, workspace_root):
                 env["HOME"],
             ]
             setup = subprocess.run(
-                config_args, env=env, cwd=workspace.work, capture_output=True, text=True, timeout=8
+                config_args,
+                env=env,
+                cwd=workspace.work,
+                capture_output=True,
+                text=True,
+                timeout=timing["command"],
             )
             report["public_configuration"] = {
                 "argv": config_args,
@@ -262,8 +280,8 @@ def exercise(request, monkeypatch, out, workspace_root):
                     environment=env,
                     cwd=workspace.work,
                     trace=out / "owned-core.trace",
-                    strace="/usr/bin/strace",
-                    timeout=103,
+                    strace=None if mac else "/usr/bin/strace",
+                    timeout=timing["capsule"],
                 )
                 (out / "owned-core.stdout").write_bytes(result.stdout)
                 (out / "owned-core.stderr").write_bytes(result.stderr)
@@ -315,7 +333,8 @@ def exercise(request, monkeypatch, out, workspace_root):
                     assert has_text(body, "user", "TASK011_CORE_RESUME") and has_text(
                         body, "assistant", protocol["REPLIES"]["TASK011_CORE_RESUME"]
                     )
-            assert "127.0.0.1" in (out / "owned-core.trace").read_text()
+            if not mac:
+                assert "127.0.0.1" in (out / "owned-core.trace").read_text()
         assert all(
             item["destination"] == "raw.githubusercontent.com:443" for item in proxy_requests
         )

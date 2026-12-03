@@ -179,6 +179,14 @@ def main(argv=None):
             timeout = 120
             if (
                 not args.isolation_only
+                and args.client == "codex"
+                and args.suite in {"acceptance", "adapter"}
+            ):
+                from tests.support.acceptance import codex_timing
+
+                timeout = codex_timing()["runner"]
+            if (
+                not args.isolation_only
                 and args.client == "antigravity"
                 and args.suite in {"acceptance", "adapter"}
             ):

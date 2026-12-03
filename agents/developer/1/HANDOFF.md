@@ -1,3 +1,22 @@
+# CURRENT TASK028 coherent Codex macOS Intel port ready original source review
+
+See probes/TASK-028/codex-macos-port.md+controls.json+timing-proposal.md.
+ExactDarwinIntel/nativepin +previously sourceacceptedwriter79c/0d991542;
+existing4view6MAIN6title12HTTP composition/confinedMac/privatefoundation/
+canonicalimportpath/knownPIDbirthfailurecleanup/directIntelCodexselector.
+Linuxreusedjob/dispatchschema unchanged. ManagerselectedC1089/cap1097/outer1134
+(config20outsidecontroller+17)/hold79(busytriggerCLI20includedoverlaps)/job30.
+Defaults/native/helper/negative4,2,1,B5/cleanup1+1/timer1h/oraclesunchanged.
+4008PythonPASS18NativeDeselected90.64%116.60s/Ruffformat37/workflowlint/build
+PASS/sourcewheel-sdist111exact/privatecurrentdist29PASS. Firstfull4007PASS1
+oldPiASTtest lackedreport; correctedTESTONLYreport(noPi product/nativefixture
+change/replay). Priorrelated775PASS5 staleexpected/pathscope corrected.
+FreshRustOwnedFdDrop close/O_CLOEXEC metadata only private .data upstream.
+Originalreviewnext, managerhostedactual ONLY after coherentacceptance.
+No actualMacCodex claim/localNative/newagent/thread/run/retry/pushdispatch.
+Pi2567/Agy902OC11878accepted;028WORK/CodexactualClaude+sharedcyclepending/
+016HELD/LICENSEownerfilespreserved.
+
 # CURRENT TASK028 Codex Darwin writer helper ready original source review
 
 Manager-authorized existingruntime Darwinexpected-process branch implemented,

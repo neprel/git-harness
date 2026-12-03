@@ -1,0 +1,59 @@
+{
+  "baseline": "0d991542",
+  "native_client_invocations": 0,
+  "Linux_native_job_JSON_unchanged": true,
+  "workflow_dispatch_schema_unchanged": true,
+  "existing_timing_functions_AST_unchanged": true,
+  "runner_AST_identical_after_removing_only_Codex_allowance": true,
+  "fixture_assertion_controls": {
+    "controller.py": {
+      "before_count": 76,
+      "after_count": 78,
+      "replacement_count": 2,
+      "all_other_assertion_tests_AST_equal": true
+    },
+    "capsule.py": {
+      "before_count": 27,
+      "after_count": 27,
+      "replacement_count": 3,
+      "all_other_assertion_tests_AST_equal": true
+    }
+  },
+  "runtime_source_wheel_sdist_exact_file_count": 111,
+  "timing": {
+    "controller": 1089,
+    "capsule": 1097,
+    "runner": 1134,
+    "provider_hold": 79
+  },
+  "Mac_job": "macos-codex",
+  "Mac_platform": "macos-15-intel",
+  "job_minutes": 30,
+  "existing_mapped_nodes": 1,
+  "source_sha256": {
+    "scripts/run_native.py": "9dfbeba10968ab8785f574bb7952f32bcb5de01d9d0438ea47a116cdca989228",
+    "tests/support/acceptance.py": "5f7bc19c78b7d2b564608f48f998501d4a72283b7af8d550225e4d0f813bef08",
+    "tests/native/codex/capsule.py": "e4640de29c0bb7e74c121dc3bb7d7670ed4e3a9e02da777a98d1ca2f39b59737",
+    "tests/native/codex/controller.py": "9f8d6079081b951612559e6d3d7051c7a3dc560e735cd832f83e9dde2dc9f821",
+    "src/git_harness/harnesses/codex/registration.py": "1513327d490c7a203725c67ecf43d6e15d5dc2bb6119db1a8a005c8bbb79ea2c"
+  },
+  "verification": {
+    "full_python": {
+      "passed": 4008,
+      "deselected_native": 18,
+      "warnings": 60,
+      "elapsed_seconds": 116.6,
+      "log_bytes": 44601,
+      "log_sha256": "daa547b88bec98651884c28f1b7ec53f047be59f9e614c71e8fa75f9c110103c",
+      "coverage_percent": 90.64,
+      "branch_measurement_enabled": true
+    },
+    "ruff_files": 37,
+    "format_files": 37,
+    "workflow_lint": "PASS",
+    "build": "PASS",
+    "distribution_checks": 29,
+    "runtime_exact_files": 111,
+    "native_client_invocations": 0
+  }
+}
