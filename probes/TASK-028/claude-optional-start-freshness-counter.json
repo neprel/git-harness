@@ -1,0 +1,48 @@
+{
+  "pure_data_counter": [
+    {
+      "case": "fresh-current",
+      "candidate_current": true
+    },
+    {
+      "case": "same-PID-stale-record",
+      "candidate_current": false
+    },
+    {
+      "case": "touch-stale-file-only",
+      "candidate_current": false
+    },
+    {
+      "case": "coarse-boundary-unknown",
+      "candidate_current": false
+    },
+    {
+      "case": "claims-after-protected-write",
+      "candidate_current": false
+    },
+    {
+      "case": "missing-generation",
+      "candidate_current": false
+    },
+    {
+      "case": "wrong-type-generation",
+      "candidate_current": false
+    }
+  ],
+  "indistinguishable_histories": {
+    "identical_observations": {
+      "started_at_ms": 210000,
+      "kernel_birth_ns": 200200000000,
+      "stable_mtime_ns": 212000000000,
+      "stable_ctime_ns": 212000000000
+    },
+    "fresh_accepted": true,
+    "stale_after_rollback_and_PID_reuse_accepted": true,
+    "equivalent_stale_refusal_proved": false,
+    "present_old_birth_token_would_differ": true
+  },
+  "scope": "proposed Darwin absent-token proof only; no product acceptance, no actual record timestamps reconstructed",
+  "PID_or_Native_queries": 0,
+  "clock_calls": 0,
+  "Native_invocations": 0
+}

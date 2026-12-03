@@ -1,5 +1,18 @@
 # Current reviewer handoff
 
+## CURRENT optional-token consultation (supersedes helper recommendation below)
+
+TASK028 timestamp fallback equivalence DISPROVED by pure-data two-history
+counter (fresh and stale oldPID after clock rollback share birth200.2/generation210/
+writes212/now215). Pending CHANGE011 optional-token amendment planning REVIEW
+PASS for completeness/coherence only; owner policy decision remains pending.
+No implementation permission/Native/task acceptance. Proposal and runnable counter:
+probes/TASK-028/claude-optional-start-review-proposal.md,
+review_optional_start_freshness.py, claude-optional-start-freshness-counter.json.
+No helpers/C/profile/OS escalation. Preserve unaccepted peer product WIP; no
+reviewer product edits. Task append UNSTAGED preserve in next peer commit.
+Four qualified components accepted, Claude/cycle unresolved, TASK016 held.
+
 Identity: reviewer/1, thread01a220e2-cf30-7a21-bd3d-cc2b16bdf087.
 Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
