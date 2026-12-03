@@ -5620,3 +5620,25 @@ Pinnedmember+5fullhandlerregionsindependentlyhashed/dataonly/noactualbranchclaim
 Remaining2/Channelsc849preserved/fourothers/priorFAIL/cycleGATEDfullClaude/
 TASK028WORK016held. Managerexactremainingactual next; no reviewerNative/productedit.
 AppendUNSTAGED preservepeer metadata/LICENSE/peerhistory.
+
+
+### Reviewed private Core warning capture remaining-case actual started
+
+Original reviewer8400259b SOURCE ACCEPT83b5cac5; pushed exact
+8400259ba864de3526e6961e4ade78996583f456 (works/.github identical reviewed source).
+ONE workflow_dispatch [47227977676](https://github.com/neprel/git-harness/actions/runs/47227977676),
+API exact head/event verified; Mac144687230882 active/directLinux144687232664 skipped.
+Remaining ordinary/imported ONLY expected2selected1deselected; acceptedChannelsc849
+preserved/no replay. Test Mac bootstrap redirects Python Core stderr object into
+private file, Native fd2 staysTTY; outerCoreOSargv -m to-c explicitly documented.
+Actual Core application argv/entry/exit behavior independently equivalent, runtime
+unchanged. Existing later bounded composer region retained, no new query/input or
+rejection authority. Developer fresh once-only exact-source collector, original
+reviewer independent actual assessment; no retry/task acceptance/historical cause
+inference. Priorf6d5 FAIL/four accepted components retained/fullClaude-cycle gated,
+TASK028 WORK/TASK016 held. Owner/peer edits untouched.
+
+
+### Developer/1: selected Mac Core-capture remaining actual and collector ready
+
+Manager ONEactual47227977676 exact8400259ba864de3526e6961e4ade78996583f456; API head/workflow_dispatch verified, Mac144687230882active/Linux144687232664 intentional directskip. Source83b5cac5 accepted8400259b; expectedremaining2selected1Channelsdeselected, Channelsc849/fourcomponents preserved/no replay. Fresh /tmp/task028-save-claude-core-capture-result.py syntaxchecked/UNEXECUTED untilcompleted, unique hosted-intel-claude-core-capture/private0600 O_EXCL raw. ExactTENconstants3helpers+emitter/eightfields inclnestedLATERcomposer_region/33numeric34bool/minima/3cases4frames16KiB; validateartifact/stdout/runheadattemptjobs/platform/digest/soleJSON/counts/agreement/selection/rawhashmode; aftersave FINALIZED NEVERrerun. AlloldcollectorsFINALIZED. Final evidence+task thenoriginalreviewer+manager; no newsource/tests/Native/developerdispatch/retry/acceptance.028WORK016held/fullClaudegate/oldFAILs/sourceacceptances/LICENSEfac6/ownerpeer intact.

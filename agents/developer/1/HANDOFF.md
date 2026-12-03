@@ -1,3 +1,19 @@
+# CURRENT remaining2actual47227977676 RUNNING exact8400259b; collectorREADY
+
+Exact8400259ba864de3526e6961e4ade78996583f456 attempt1/
+Mac144687230882active/Linux144687232664directskip. Source83b5accepted8400.
+Fresh /tmp/task028-save-claude-core-capture-result.py syntaxchecked/UNEXECUTED
+untilcompleted. SaveONCE probes/TASK-028/hosted-intel-claude-core-capture +0600
+O_EXCL /tmp/task028-intel-claude-core-capture-native.raw; thenFINALIZED NEVERrerun.
+ExactTENconstants3helpers+emitter/EIGHTfields inclLATERcomposer_region nested,
+33numeric34bool/minima/3case4frame16KiB; actual2selected1Channelsdeselected.
+Validatebothboundaries/runheadattemptjobs/platform/digest/soleJSON/counts/
+agreement/rawhashmode. Identifyactualremainingnodes/progress/IDs afterresult.
+Channelsc849/fourpasses preserved/no replay. AlloldcollectorsFINALIZED. Task
+updated/managerreadynative. No newsource/tests/Native/developerpushdispatch/
+retry/acceptance. Final evidence+task then originalreviewer+manager exactresult.
+028WORK016held/fullClaudegate/oldFAIL/sourceacceptances/LICENSEfac6/ownerpeer intact.
+
 # CURRENT Mac Core capture/late composer SOURCE ACCEPTED8400259b
 
 Exact83b5cac5 SOURCE/EQUIVALENCEACCEPTED8400259b originalreviewer. Independent
