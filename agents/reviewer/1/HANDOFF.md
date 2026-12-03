@@ -5,6 +5,24 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK028 Claudeactual NOTACCEPTED47135916573 exact169/attempt1/Mac
+144357860261FAIL/Linuxskip144357863324/art15739988354 ZIP277a707c...dc70fed1503B/
+soleJSON independentlyverified/raw0600 45639B SHA2ed86acb...dc790ef5 matchespeer.
+3FAIL0errorskip253.72/exit1/ONEextendedstdout EXACTartifactprojection. Review
+probes/TASK-028/claude-targeted-actual-review.md/json. Owned/importlatestreadFNF/
+helperproof4validated/pendingTRUE/initwarningTRUE/zeroNativefilereads: public
+probe NOTreachedinthatbranch/NOTcomposerrootcause/sharedNativeproof. Channels
+knownfilepresent/object/matches/idle/typesFalse/grammarNULL =>procStartABSENT
+ONEsnapshot; source+ordinary4case shapecontrol(noNative/processqueries) verified
+review_claude_start_presence.py. NOTearlierpublicationcause/birth proof. Current
+metadata.observe requires NativeprocStart==OSstart/stablefileprocess; Feature008+
+CHANGE011 samePID/UID/birth/SID/cwd/profile/version/provenance required, verified
+Macrepresentation allowed/notguessedtoken/guarddrop/idleauthority. Manager
+pinnedproducer/subprocess/env/failure source+ordinarysameprofileknownPIDps
+inspection next; no newNative/query/input/budget/retry. R1closedsource retained/
+alloldFAILs/Codexc085AgyOCPIpasses/b6cyclesource retained/NOcycleactual/028WORK/
+016held. TaskappendUNSTAGED preserve nextpeerownedcommit/LICENSE/AGENTS intact.
+
 CURRENT TASK028 targetedClaude SOURCEONLYACCEPT/READY411b7a7c R1CLOSED(072631/b5
 findingpreserved). Independent4310PASS18NativeDeselected90.67%140.66/277focus4.62/
 Ruffformat9/workflow/map/4wholeAST PASS. Reviewprobes/TASK-028/claude-targeted-r1-
