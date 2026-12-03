@@ -1,3 +1,15 @@
+# CURRENT Channels bounded proposal READY original reviewer disposition BEFORE EDIT
+
+probes/TASK-028/claude-channel-budget-proposal.md +candidatecounter/json.
+Managerrequested readycap2*DEFAULT30 thenpublicationownDEFAULT15 onlyafterready.
+Explicitaggregate45cap NOTcoversallconsumelegaltimings: init14/output8/ready32
+reviewercounterstillrefused. Allconsume/EOF/bounds/guards untouched; proposed
+cancelcheckbeforerealIngress/noquerybeforeReady/retryneverreset. Candidate6PASS
++original5reproduced; productUNCHANGED. Firstdraftmockmisslistener interrupted
+closed/noNative; correcteddeniesrealProcess/HTTPServer0calls. Needscopedproposal
+commit then ORIGINALreviewer disposition+managerselection BEFOREproductedit.
+0bbtimeoutSOURCEACCEPTED098e91e5, actual3FAIL/source61ebretained/028WORK016held.
+
 # CURRENT read-only Channels budget counter READY manager assessment
 
 See probes/TASK-028/claude-channel-startup-budget.md +json/staticfacts/repro.

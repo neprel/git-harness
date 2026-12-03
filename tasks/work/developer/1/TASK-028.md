@@ -5002,3 +5002,65 @@ AppendUNSTAGED preserve nextpeer metadata commit.
 ### Read-only Channels budget counter — developer/1
 
 Manager-authorized source/repro only: [phase allocation, actual serve/consume counter, pinned Native source limits and bounded candidate](../../../../probes/TASK-028/claude-channel-startup-budget.md). Ready14+publication2 exhausts shared serve15; independent consume initialize14/initialized20/EOF21 succeeds in isolation, but concurrent serve would stop at15. Missing initialized remains consume-bound29 after initialize14. Zero Native/process/socket I/O. Existing3 real-pipe/lifecycle tests PASS. Pinned SDK initialize-response->initialized direct; complete outer consent/spawn ordering and hosted phase times unproved. 45onboard alone is not post-child handshake timing or actualcause proof. NO runtime/budget/parser change selected; any separate post-ready15 operation budget requires manager scope decision and both-loop/main review. 0bb31ff1 source-only original review pending; lastactual3FAIL preserved/TASK028WORK016held/cycle gated.
+
+
+Reviewer independently reproduced all five developer controlled-clock serve/
+consume budget outcomes against immutable0bb runtime, exactJSON equality/no
+Native/PID/socket/realclock experiments. Serve total15 expires readiness20 or
+readiness14+capture2; consume completeinitialize14 resets and acceptsinitialized20,
+but missinginitialized expires29. This proves separate deadline semantics and a
+possible exhausted shared budget, NOT actual hosted timings/cause or permission
+to replace total bounded startup with fresh per-phase budgets. Pinned SDK and
+actual timing/catch evidence plus requirement trace still needed for any product
+change; no parser/timeout change accepted by this probe consultation.
+
+
+### Source-valid MCP startup budget mismatch under examination
+
+Actual serve/consume ordinary controlled counter: serve ready0/publication2
+succeeds, ready14/publication2 exits15; consume independently accepts initialize14
+and initialized20 before EOF21. Missing initialized still refuses at29. This
+establishes a protocol-phase budget mismatch, not hosted failure causality or
+proof UI consent delays child handshake. Proposal requested before edit: bounded
+ready allowance for existing two15s handshake frames, then own15s publication
+budget after actual ready, total45 max/cancel on EOF/per-frame limits unchanged.
+No generic scheduler/reset-on-retry/new UI input/identity relaxation. Original
+reviewer consults exact requirements/minimum composition before selection.
+Timeout projection0bb source accepted098e91e5; no diagnostic-only actual repeat
+until coherent minimum source verdict. TASK028 WORK/TASK016 held.
+
+
+Reviewer source-composition consultation: FEATURE008 requires bounded startup,
+not literal15s; phase-local publication budget can be an implementation choice
+without new owner policy. However proposed ready30=two input frames*15 is NOT a
+complete derivation from current wire semantics: initialize response also has
+its own15s output bound, and input first-byte/partial-frame resets exist.
+Controlled existingconsume counter with initialize14, response output8 (under15),
+initialized32, EOF33 succeeds, so a proposed ready30 still refuses that permitted
+wire sequence. This is NOT hosted timing/necessity/new75s requirement. Either
+choose/document30 as an explicit overall startup cap with this limit, or provide
+precise minimal shared handshake-completion proof before claiming composition.
+No budget/product change approved by this consultation; zero Native/realclock/
+PID/socket I/O, no new security/scheduler framework.
+
+Reviewer readiness-composition counter/repro preserved in probes/TASK-028/claude-channel-ready-composition-review.md/json + review_channel_ready_composition.py. No new budget requirement or actual cause inference.
+
+
+### Channels bounded startup phase policy selected
+
+Reviewer counter confirms consume may allow ready32 after initialize14/output8;
+30 is not an exhaustive two-frame worstcase. Select SIMPLE explicit service
+ready overall cap30=2*DEFAULT15, then own publication cap15 after actual ready,
+clamped to total45 from start. Consume per-frame/output15 unchanged. Legal
+wire32 remains rejected by selected service cap, document/test rather than
+inflate75 or add scheduler. Bounded startup literal15 is not a normative limit.
+Preserve actual readiness/opt-in/identity/stdout/EOF shutdown/no retry reset.
+Minimal serve-only delta and controlled ready14/pub2 pass, ready>30 refusal,
+pub>15 refusal/total45/EOF-before-capture/32-service-refusal to original reviewer
+with accepted0bb projection before one actual. Source counter is not hosted
+cause or all-timing success proof; no further policy-counting gate.
+
+
+### Bounded Channels startup composition proposal — developer/1
+
+Manager-requested [exact pre-edit proposal/counter/limits](../../../../probes/TASK-028/claude-channel-budget-proposal.md): finite ready cap2*DEFAULT30, then own publicationDEFAULT15 only after actualready; consume perframe/partial/EOF/output unchanged, noquery beforeReady, cancellation guard, no retry reset/newframework. Explicit aggregate cap, NOT exhaustive twoframe derivation: reviewer legal initialize14/output8/initialized32 remains refused by proposed30; hostedcause UNKNOWN. In-memory-only proposed source counter6cases PASS +original5 reproduced; product files unchanged. First draft missed Ingress mock/opened ordinary loopback, interrupted/contextclosed/noNative; corrected version denies real Process/HTTPServer and records zero calls. Original reviewer disposition requested BEFORE runtime edit; noNative/newrun. Timeout0bb SOURCEACCEPTED098e91e5/4429independentPASS; actual3FAIL preserved/TASK028WORK016held.
