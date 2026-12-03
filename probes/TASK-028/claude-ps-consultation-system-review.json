@@ -1,0 +1,22 @@
+{
+  "cases": [
+    {
+      "fixture": "ordinary",
+      "ordinary_child_confined": true,
+      "outside_system_ps_success": true,
+      "inside_system_ps_spawn_EPERM": true,
+      "known_sameUID_birth_unchanged": true,
+      "child_exit_zero": true
+    },
+    {
+      "fixture": "channels",
+      "ordinary_child_confined": true,
+      "outside_system_ps_success": true,
+      "inside_system_ps_spawn_EPERM": true,
+      "known_sameUID_birth_unchanged": true,
+      "child_exit_zero": true
+    }
+  ],
+  "system_ps_root_setuid": true,
+  "Native_invocations": 0
+}

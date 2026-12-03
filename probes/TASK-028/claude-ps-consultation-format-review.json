@@ -1,0 +1,8 @@
+{
+  "date_time_zone_fraction_controls": 3456,
+  "locale": "C",
+  "matches_C_strftime_c_gmtime": true,
+  "day_padding_and_whole_second_truncation": true,
+  "native_client_invocations": 0,
+  "scope": "representation only; no fallback for missing Native procStart authorized"
+}

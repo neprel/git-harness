@@ -5,6 +5,23 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK028 c544 procStarthelper QUALIFIED FEASIBILITY consultation (NOT
+selected/implemented/Native-ready): probes/TASK-028/claude-ps-consultation-review.
+md/json+candidate/format/system/initialcounter JSONs. IndependentrealPSoutside
+SAMEconfinedchild/privatehelperoutside-inside exacttoken1s/twoenv/11invalidzero
+query/UID-birthrace refusals/3456CUTC/Ruff4 PASS. CachedpinnedNative ASDATA full
+member+5region hashes reverified; P bareps exactargv/CUTC/TOTAL1s/undefinedmiss.
+DirectsystemPSFROMconfinedPython EPERM; initialownouterwrapperbadassert retained
+thenfixedcounterboundary. Rejectedprivatecopy-9 NOTselected/notrerunbyreviewer.
+Initialhelper1s timeout UNKNOWN/laterPASS NOTcoldreliability. Recommendmanager
+ONEboundedprivateordinaryknownPIDpreflight SAMEprofile beforeNative/failclosed/
+no retry-warmloop/same1s. Pairedreader derivealreadykernelbirthCUTC butFULLprecise
+identity/liveness/hash/cwd/UID/stablefile-process resnapshots/tokenequality required;
+no metadata injection/profileexemption/newdep/Nativequery. Await managerselection
+then coherentimplementation+controls originalreview. LocalARMproof NOThosted
+cause/all3casefix. Claude8d8actual3FAIL remains/Codexc085otherpasses/b6cyclesource
+retained/NOcycle/028WORK/016held. TaskappendUNSTAGED preserve nextpeercommit.
+
 CURRENT TASK028 Claudeactual NOTACCEPTED47135916573 exact169/attempt1/Mac
 144357860261FAIL/Linuxskip144357863324/art15739988354 ZIP277a707c...dc70fed1503B/
 soleJSON independentlyverified/raw0600 45639B SHA2ed86acb...dc790ef5 matchespeer.

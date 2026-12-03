@@ -1,0 +1,6 @@
+{
+  "stage": "reviewer initial outer sandbox-exec wrapper counter",
+  "error_type": "AssertionError",
+  "issue": "expected caller PermissionError although sandbox-exec executes target internally and can return nonzero instead; replace counter with direct subprocess call from already confined Python",
+  "Native_invocations": 0
+}

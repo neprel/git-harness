@@ -1,0 +1,94 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "c5448124",
+  "verdict": "qualified source consultation: truthful feasible ordinary candidate, NOT selected/implemented/Native-ready",
+  "candidate": {
+    "cases": [
+      {
+        "fixture": "ordinary",
+        "ordinary_child_itself_confined": true,
+        "outside_real_system_ps_before_after_identical": true,
+        "helper_bare_ps_outside_inside_exact_real_system_token": true,
+        "original_one_second_subprocess_bound": true,
+        "birth_unchanged": true,
+        "normal_child_exit_zero": true,
+        "dead_pid_refused_no_stdout": true
+      },
+      {
+        "fixture": "channels",
+        "ordinary_child_itself_confined": true,
+        "outside_real_system_ps_before_after_identical": true,
+        "helper_bare_ps_outside_inside_exact_real_system_token": true,
+        "original_one_second_subprocess_bound": true,
+        "birth_unchanged": true,
+        "normal_child_exit_zero": true,
+        "dead_pid_refused_no_stdout": true
+      }
+    ],
+    "invalid_argv_zero_process_reads": 11,
+    "refusal_controls": [
+      "foreign_uid",
+      "changed_birth",
+      "changed_uid",
+      "nonfinite_birth"
+    ],
+    "static_max_known_pid_objects_birth_uid_reads_each": 2,
+    "helper_sha256": "b188c7728c5eb367d9f17d868487daa6866c0e7be303ea768923fb7a3f1612c6",
+    "native_client_invocations": 0,
+    "limits": "local ARM ordinary child only; candidate probe, not selected fixture/product source; no actual Native token emitted"
+  },
+  "format": {
+    "date_time_zone_fraction_controls": 3456,
+    "locale": "C",
+    "matches_C_strftime_c_gmtime": true,
+    "day_padding_and_whole_second_truncation": true,
+    "native_client_invocations": 0,
+    "scope": "representation only; no fallback for missing Native procStart authorized"
+  },
+  "system_ps": {
+    "cases": [
+      {
+        "fixture": "ordinary",
+        "ordinary_child_confined": true,
+        "outside_system_ps_success": true,
+        "inside_system_ps_spawn_EPERM": true,
+        "known_sameUID_birth_unchanged": true,
+        "child_exit_zero": true
+      },
+      {
+        "fixture": "channels",
+        "ordinary_child_confined": true,
+        "outside_system_ps_success": true,
+        "inside_system_ps_spawn_EPERM": true,
+        "known_sameUID_birth_unchanged": true,
+        "child_exit_zero": true
+      }
+    ],
+    "system_ps_root_setuid": true,
+    "Native_invocations": 0
+  },
+  "producer_data_only": {
+    "member_sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c",
+    "all_5_region_hashes_independently_verified": true,
+    "copies_added_to_Git": 0
+  },
+  "Apple_ps_reference": "https://github.com/apple-oss-distributions/adv_cmds/blob/6bed8737a34dbb54782a18f47dccf933a9967a12/ps/print.c#L649",
+  "initial_helper_timeout_retained": {
+    "stage": "first helper outside profile",
+    "error_type": "TimeoutExpired",
+    "seconds_bound": 1,
+    "stdout_available": false,
+    "stderr_available": false,
+    "native_client_invocations": 0,
+    "cause": "unknown; candidate not accepted"
+  },
+  "timing": "later observed same1s passes do not establish reliable cold startup or close first timeout cause",
+  "recommendation": "manager may select one bounded same-profile ordinary knownPID private helper preflight before Native; no retry/warmup loop, failure aborts before Native, unchanged1s Native bound and guards",
+  "reader_candidate": "format already captured full kernel birth to same CUTC seconds; preserve full precision identity/liveness/hash/cwd/UID/stable resnapshot and Native-published token equality",
+  "Native_invocations": 0,
+  "product_workflow_profile_fixtures_changed": false,
+  "hosted_Intel_physical_cause": "not established by local ARM ordinary proof",
+  "cycle": "still blocked Claude",
+  "whole_TASK028": "WORK",
+  "TASK016": "held"
+}
