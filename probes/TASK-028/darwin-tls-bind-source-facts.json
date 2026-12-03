@@ -1,0 +1,22 @@
+{
+  "repository": "apple-oss-distributions/xnu",
+  "tag": "xnu-11417.140.69",
+  "commit": "43a90889846e00bfb5cf1d255cdc0a701a1e05a4",
+  "path": "bsd/netinet/in_pcb.c",
+  "url": "https://github.com/apple-oss-distributions/xnu/blob/43a90889846e00bfb5cf1d255cdc0a701a1e05a4/bsd/netinet/in_pcb.c",
+  "blob": "23e28873fb4098f1b303d0443bc7babeb0ce7e98",
+  "bytes": 120565,
+  "sha256": "a1a41476ec1807695f6d5b58ebdc1aa637285ffc94e4173bfd51b4d74e607687",
+  "region": {
+    "first_line": 1030,
+    "last_line": 1043,
+    "sha256": "9538ad3346398a5a3da4db49d22af96d3cac5b13e610ab9d96ed96926269b63b"
+  },
+  "facts": {
+    "OSX_low_port_check_excludes_INADDR_ANY": true,
+    "specific_address_requires_reserved_port_privilege": true,
+    "rejection_errno": "EACCES"
+  },
+  "source_copies_added_to_Git": false,
+  "native_execution": false
+}

@@ -12,26 +12,32 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from tests.native.claude import channel_fixture
-from tests.native.claude.channel_tls import certificates
+from tests.native.claude.channel_tls import certificates, verify_mock
 from tests.native.claude.channel_trace import lifecycle_ordering
+from tests.support.acceptance import claude_timing
 
 PIN = "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
 
 
 def exercise(request, monkeypatch, output, root):
-    assert (
+    mac = sys.platform == "darwin" and platform.machine() == "x86_64"
+    assert mac or (
         sys.platform == "linux"
         and platform.machine() == "aarch64"
         and Path("/.dockerenv").is_file()
-    ), "Claude Channels requires private Linux ARM Docker before client lookup"
-    # Docker supplies these private names and NET_BIND_SERVICE; the suite never
+    ), "Claude Channels requires private Linux ARM Docker or macOS Intel before client lookup"
+    # The disposable runner supplies these private names; this capsule never
     # rewrites host DNS/hosts/trust. Refuse before any native client lookup.
     assert all(
         socket.gethostbyname(host) == "127.0.0.1"
         for host in (channel_fixture.HOST, channel_fixture.AUTH_HOST)
-    ), "private canonical-host Docker mappings required before client lookup"
+    ), "private canonical-host mappings required before client lookup"
+    if mac:
+        from tests.support.native_isolation import verify_isolation
+
+        isolation = verify_isolation()
     with socket.socket() as listener:
-        listener.bind(("127.0.0.1", 443))
+        listener.bind(("0.0.0.0" if mac else "127.0.0.1", 443))
     import git_harness
     from git_harness.harnesses import HARNESSES
     from git_harness.harnesses.base import ConfigureRequest
@@ -57,7 +63,7 @@ def exercise(request, monkeypatch, output, root):
     proxy_rows = []
     try:
         enable_loopback()
-        report["isolation"] = verify_isolation()
+        report["isolation"] = isolation if mac else verify_isolation()
         manifest_path = request.config.getoption("--native-manifest")
         assert request.config.getoption("--native-client") == "claude" and manifest_path
         manifest = json.loads(manifest_path.read_text())
@@ -70,8 +76,9 @@ def exercise(request, monkeypatch, output, root):
             == hashlib.sha256((product / "tests/native/locks/claude.json").read_bytes()).hexdigest()
         )
         client = Path(record["executable"])
-        assert hashlib.sha256(client.read_bytes()).hexdigest() == PIN
-        report["client_sha256"] = PIN
+        pin = "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c" if mac else PIN
+        assert hashlib.sha256(client.read_bytes()).hexdigest() == pin
+        report["client_sha256"] = pin
         package = Path(git_harness.__file__).resolve().parent
         runtime = {
             str(path.relative_to(package)): hashlib.sha256(path.read_bytes()).hexdigest()
@@ -121,8 +128,10 @@ def exercise(request, monkeypatch, output, root):
                 "TMUX_PANE",
             )
         )
-        report["audit_control"] = verify_audit(
-            environment=environment, cwd=workspace.work, strace="/usr/bin/strace"
+        report["audit_control"] = (
+            {"network_observation": "inherited macOS confinement verified"}
+            if mac
+            else verify_audit(environment=environment, cwd=workspace.work, strace="/usr/bin/strace")
         )
         settings = workspace.work / ".claude/settings.json"
         settings.parent.mkdir()
@@ -191,8 +200,15 @@ def exercise(request, monkeypatch, output, root):
         )
         wrapper.chmod(0o700)
         wire = json.loads((support / "wire.json").read_text())
-        with channel_fixture.fixture(output, wire, cert, key) as server:
+        with channel_fixture.fixture(output, wire, cert, key, mac_confined=mac) as server:
             try:
+                if mac:
+                    report["mock_reachability"] = verify_mock(
+                        ca,
+                        environment,
+                        workspace.work,
+                        hostnames=(channel_fixture.HOST, channel_fixture.AUTH_HOST),
+                    )
                 result = run_audited_client(
                     [
                         sys.executable,
@@ -205,8 +221,8 @@ def exercise(request, monkeypatch, output, root):
                     environment=environment,
                     cwd=workspace.work,
                     trace=output / "channel.trace",
-                    strace=str(wrapper),
-                    timeout=200,
+                    strace=None if mac else str(wrapper),
+                    timeout=claude_timing("channels")["capsule"],
                 )
                 output.joinpath("controller.stdout").write_bytes(result.stdout)
                 output.joinpath("controller.stderr").write_bytes(result.stderr)
@@ -224,72 +240,12 @@ def exercise(request, monkeypatch, output, root):
                 assert state["current_runtime_hashes"] == runtime
                 assert server.counts["main"] == 1 and not server.rejections
                 assert not output.joinpath("unexpected-request").exists()
-                raw_trace = output.joinpath("channel.trace").read_text()
-                try:
-                    report["managed_lifecycle"] = lifecycle_ordering(raw_trace, state)
-                except (AssertionError, StopIteration, ValueError):
-                    from tests.native.claude.channel_trace import trace_rows
+                if mac:
+                    from tests.native.claude.channel_darwin import functional_lifecycle
 
-                    rows = trace_rows(raw_trace)
-                    parent = state["original_owner"]["process"]["pid"]
-                    hook = next(iter(state["managed_hook_processes"].values()))["pid"]
-                    calls = [call for pid, _, call in rows if pid == parent]
-                    worker = state["timer"]["pid"]
-                    hook_calls = [call for pid, _, call in rows if pid == hook]
-                    state["failure_observation"] = {
-                        "hook_exact_worker_kill": sum(
-                            call.startswith(f"kill({worker}, SIGTERM") for call in hook_calls
-                        ),
-                        "hook_exact_worker_kill_complete": sum(
-                            call == f"kill({worker}, SIGTERM) = 0" for call in hook_calls
-                        ),
-                        "hook_exact_worker_kill_unfinished": sum(
-                            call.startswith(f"kill({worker}, SIGTERM") and "<unfinished" in call
-                            for call in hook_calls
-                        ),
-                        "hook_kill_resumed_zero": sum(
-                            call.startswith("<... kill resumed>") and call.endswith("= 0")
-                            for call in hook_calls
-                        ),
-                        "worker_sigterm_from_hook": sum(
-                            pid == worker and "--- SIGTERM" in call and f"si_pid={hook}" in call
-                            for pid, _, call in rows
-                        ),
-                        "worker_zero_exit": sum(
-                            pid == worker and "exit_group(0)" in call for pid, _, call in rows
-                        ),
-                        "worker_zero_unfinished": sum(
-                            pid == worker and "exit_group(0 <unfinished ...>" in call
-                            for pid, _, call in rows
-                        ),
-                        "worker_exit_resumed": sum(
-                            pid == worker and call.startswith("<... exit_group resumed>")
-                            for pid, _, call in rows
-                        ),
-                        "worker_terminal_zero": sum(
-                            pid == worker and call == "+++ exited with 0 +++"
-                            for pid, _, call in rows
-                        ),
-                        "worker_killed_sigterm": sum(
-                            pid == worker and call == "+++ killed by SIGTERM +++"
-                            for pid, _, call in rows
-                        ),
-                        "parent_wait_explicit_hook": sum(
-                            call.startswith(f"wait4({hook},") for call in calls
-                        ),
-                        "parent_wait_unfinished": sum(
-                            call.startswith("wait4(") and "<unfinished" in call for call in calls
-                        ),
-                        "parent_wait_resumed_zero": sum(
-                            call.startswith("<... wait4 resumed>") and "WEXITSTATUS(s) == 0" in call
-                            for call in calls
-                        ),
-                        "parent_wait_any_child": sum(
-                            call.startswith("wait4(-1,") for call in calls
-                        ),
-                        "parent_waitid_calls": sum(call.startswith("waitid(") for call in calls),
-                    }
-                    raise
+                    report["managed_lifecycle"] = functional_lifecycle(state)
+                else:
+                    linux_lifecycle(output, state, report)
             finally:
                 report["http_counts"] = server.counts
                 report["rejections"] = server.rejections
@@ -313,3 +269,65 @@ def exercise(request, monkeypatch, output, root):
         report["failure_facts"] = record_failure(output, "claude-channels", report)
         output.joinpath("channel-report.json").write_text(json.dumps(report, indent=2))
     return report
+
+
+def linux_lifecycle(output, state, report):
+    raw_trace = output.joinpath("channel.trace").read_text()
+    try:
+        report["managed_lifecycle"] = lifecycle_ordering(raw_trace, state)
+    except (AssertionError, StopIteration, ValueError):
+        from tests.native.claude.channel_trace import trace_rows
+
+        rows = trace_rows(raw_trace)
+        parent = state["original_owner"]["process"]["pid"]
+        hook = next(iter(state["managed_hook_processes"].values()))["pid"]
+        calls = [call for pid, _, call in rows if pid == parent]
+        worker = state["timer"]["pid"]
+        hook_calls = [call for pid, _, call in rows if pid == hook]
+        state["failure_observation"] = {
+            "hook_exact_worker_kill": sum(
+                call.startswith(f"kill({worker}, SIGTERM") for call in hook_calls
+            ),
+            "hook_exact_worker_kill_complete": sum(
+                call == f"kill({worker}, SIGTERM) = 0" for call in hook_calls
+            ),
+            "hook_exact_worker_kill_unfinished": sum(
+                call.startswith(f"kill({worker}, SIGTERM") and "<unfinished" in call
+                for call in hook_calls
+            ),
+            "hook_kill_resumed_zero": sum(
+                call.startswith("<... kill resumed>") and call.endswith("= 0")
+                for call in hook_calls
+            ),
+            "worker_sigterm_from_hook": sum(
+                pid == worker and "--- SIGTERM" in call and f"si_pid={hook}" in call
+                for pid, _, call in rows
+            ),
+            "worker_zero_exit": sum(
+                pid == worker and "exit_group(0)" in call for pid, _, call in rows
+            ),
+            "worker_zero_unfinished": sum(
+                pid == worker and "exit_group(0 <unfinished ...>" in call for pid, _, call in rows
+            ),
+            "worker_exit_resumed": sum(
+                pid == worker and call.startswith("<... exit_group resumed>")
+                for pid, _, call in rows
+            ),
+            "worker_terminal_zero": sum(
+                pid == worker and call == "+++ exited with 0 +++" for pid, _, call in rows
+            ),
+            "worker_killed_sigterm": sum(
+                pid == worker and call == "+++ killed by SIGTERM +++" for pid, _, call in rows
+            ),
+            "parent_wait_explicit_hook": sum(call.startswith(f"wait4({hook},") for call in calls),
+            "parent_wait_unfinished": sum(
+                call.startswith("wait4(") and "<unfinished" in call for call in calls
+            ),
+            "parent_wait_resumed_zero": sum(
+                call.startswith("<... wait4 resumed>") and "WEXITSTATUS(s) == 0" in call
+                for call in calls
+            ),
+            "parent_wait_any_child": sum(call.startswith("wait4(-1,") for call in calls),
+            "parent_waitid_calls": sum(call.startswith("waitid(") for call in calls),
+        }
+        raise

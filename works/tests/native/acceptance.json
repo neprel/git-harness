@@ -42,7 +42,7 @@
         "registration": "tests/native/test_claude.py::test_owned_core_ordinary",
         "idle_wake": "tests/native/test_claude.py::test_owned_core_ordinary",
         "check": "tests/native/test_claude.py::test_owned_core_ordinary",
-        "run_resume": "tests/native/test_claude.py::test_owned_core_ordinary",
+        "run_resume": "tests/native/test_claude.py::test_imported_core_context",
         "safe_cleanup": "tests/native/test_claude.py::test_owned_core_ordinary",
         "native_delivery": "tests/native/test_claude.py::test_channels_existing_tui",
         "busy_queue": "tests/native/test_claude.py::test_channels_existing_tui",

@@ -1,3 +1,28 @@
+# CURRENT TASK028 coherent Claude fixture source ready original review
+
+claude-macos-port.md / verification+sourcecontrols / selectedtimingledger.
+Runtime unchangedfrommetadata69/foreground890; OS/pin/private canonicalroots/
+ordinaryimportChannels minimumequivalents. MacknownoriginaltimerPIDbirth
+kernelEXITSTATUS0 beforefixturecleanup +sameautomaticEnd receipt/history
+oracles/native0/noforcedcleanup, explicitfunctionalreport leaves sender/order
+unknown. Linuxsyscallproofbyteidentical/extractedcallerASTsame. Actualordinary
+unprivileged wildcard443 under unchangedverifiedloopback-only sandbox: child
+externaldenied/canonicalTLS/wrongname refused/HTTP0/joined/repeatJSONsame; Apple
+metadataonly. HostedGitHubMactwohosts only/no ownerlocalchanges/sysctl/rootNative.
+ACTUALoldmap2: existingimporttestwasUNMAPPED; managerexplicitlyauthorizedsame
+importtest BOTHOS/FEATURE011R7, now3 selected/otherclients+cycleunchanged, prior
+resultsnotrelabelled.530/548+380/398+294/314=>outer1375/holds63,20,97 overlap;
+negative5/8/clear5/timerdeath.8/producthelpercallbackbounds unchanged. MacClaude
+job30/reusedLinuxONLY20->90watchdog4450+reserve/noCI-release/dispatchschema
+change.4104PASS18NativeDeselected90.67%119.00/327focus16.84/Ruffformat20/lint/
+map/build111exactruntime/29distributionPASS. NoactualClaudeproof. Originalreview
+next, correctionpriority. Codexcaptureb648 sourceaccepted7077; managerONEactual
+47084941230 explicit7077 inprogress/excludesClaudechanges, collectexactresults
+whencompleted/noextraNative/retry/localclient/pushdispatch. OldCodex47069871873
+FAILunknown/artifact0 preserved0807, notcauseclosed. Pi2567/Agy902OC11878accepted;
+TASK028WORK/CodexClaude+sharedcyclepending/016HELD/LICENSEfac6/ownerfiles/peer
+appends preserved. No newagents/threads/archive/release. Nativepeermessagesonly.
+
 # CURRENT TASK028 Mac capture+error evidence correction ready original review
 
 macos-file-capture.md+controls.json / beforeafterstdio experiment. Approved

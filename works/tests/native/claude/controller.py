@@ -35,6 +35,12 @@ from git_harness.session import (
     registered_owner,
 )
 
+# Test support only; product imports above retain their installed origin.
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tests.support.acceptance import claude_timing  # noqa: E402
+
+TIMING = claude_timing()
+
 _spec = importlib.util.spec_from_file_location(
     "task012_probe_observer", Path(__file__).with_name("owned_probe_observer.py")
 )
@@ -114,10 +120,12 @@ def same_process(pid, birth):
 
 
 class Scenario:
+    case = "ordinary"
+
     def __init__(self):
         self.started = time.monotonic()
-        self.deadline = self.started + 85
-        self.cleanup_deadline = self.started + 90
+        self.deadline = self.started + claude_timing(self.case)["controller"]
+        self.cleanup_deadline = self.deadline + 5
         self.output = Path(sys.argv[1]).resolve()
         self.target = Target(Path.cwd() / "owned-recipient.json", Path.cwd())
         self.adapter = HARNESSES["claude"]
@@ -305,7 +313,7 @@ class Scenario:
             not in self.tmux("list-clients", "-t", "only", "-F", "#{client_pid}").split()
         ):
             self.remaining(1)
-            if time.monotonic() >= self.launch_started + 15:
+            if time.monotonic() >= self.launch_started + TIMING["startup"]:
                 raise TimeoutError("private client did not attach within startup budget")
             self.client.pump()
             if self.client.status is not None:
@@ -365,12 +373,12 @@ class Scenario:
                 "--target",
                 str(self.target.path),
                 "--timeout",
-                "5s",
+                "5s" if expected is None else str(int(TIMING["default"])) + "s",
             ],
             capture_output=True,
             text=True,
             input="",
-            timeout=self.remaining(8),
+            timeout=self.remaining(8 if expected is None else TIMING["command"]),
         )
         self.state["cli"].append(
             {
@@ -384,7 +392,7 @@ class Scenario:
             raise RuntimeError("actual common CLI result differs: " + str(args))
         return result
 
-    def view(self):
+    def view(self, *, negative=False):
         data = read_registration(self.target)
         owner, alive = registered_owner(self.target, data)
         assert owner is not None and alive is True
@@ -400,7 +408,9 @@ class Scenario:
         diagnostic = {}
         try:
             state = _probe_observer.observe(
-                lambda: self.adapter.probe(ProbeRequest(native, 5)),
+                lambda: self.adapter.probe(
+                    ProbeRequest(native, 5 if negative else TIMING["default"])
+                ),
                 diagnostic,
                 Path(git_harness.__file__).parent,
             )
@@ -530,10 +540,12 @@ class Scenario:
             raise RuntimeError("published registration owner is unverified")
         return False
 
-    def wait_empty(self, seconds=12, startup=False):
+    def wait_empty(self, seconds=None, startup=False):
+        if seconds is None:
+            seconds = TIMING["startup"] if startup else TIMING["wait"]
         end = min(self.deadline, time.monotonic() + seconds)
         if startup:
-            end = min(end, self.launch_started + 15)
+            end = min(end, self.launch_started + TIMING["startup"])
         while time.monotonic() < end:
             self.remaining(1)
             row = self.screen()
@@ -556,7 +568,7 @@ class Scenario:
     def onboard(self):
         done = set()
         self.state["mcp_declined"] = False
-        end = min(self.deadline, self.launch_started + 15)
+        end = min(self.deadline, self.launch_started + TIMING["startup"])
         while time.monotonic() < end:
             row = self.screen()
             compact = "".join(row["text"].split())
@@ -662,7 +674,7 @@ class Scenario:
 
     def exit(self):
         self.native_command("/exit")
-        end = time.monotonic() + 10
+        end = time.monotonic() + TIMING["close"]
         while time.monotonic() < end:
             time.sleep(0.15)
             row = self.screen()
@@ -717,7 +729,7 @@ class Scenario:
         self.wait_empty()
         result = self.cli("message", PAYLOAD)
         assert "tmux" in result.stdout
-        end = time.monotonic() + 5
+        end = time.monotonic() + TIMING["wait"]
         while not (self.output / "main-seen").exists() and time.monotonic() < end:
             self.remaining(1)
             time.sleep(0.05)
@@ -726,7 +738,7 @@ class Scenario:
         assert busy.available is True and busy.status == "busy" and not busy.safe_terminal
         assert self.cli("message", "BUSY_MUST_NOT_SUBMIT", expected=None).returncode != 0
         (self.output / "allow-response").touch()
-        end = time.monotonic() + 10
+        end = time.monotonic() + TIMING["wait"]
         while FIXED not in self.screen()["text"] and time.monotonic() < end:
             time.sleep(0.1)
         assert FIXED in self.screen()["text"]
@@ -756,7 +768,7 @@ class Scenario:
         assert resumed_content_visible(self.screen()["text"])
         assert HistoryStore(self.target).snapshot().events == prefix.events
         self.native_command("/clear")
-        end = time.monotonic() + 7
+        end = time.monotonic() + TIMING["wait"]
         changed = None
         while time.monotonic() < end:
             record = json.loads(
@@ -767,7 +779,7 @@ class Scenario:
                 break
             time.sleep(0.1)
         assert changed and changed != resumed.session_id
-        current, state = self.view()
+        current, state = self.view(negative=True)
         assert not state.safe_terminal and state.available is None
         assert self.cli("message", "DIFFERENT_SID_MUST_NOT_SUBMIT", expected=None).returncode != 0
         assert read_registration(self.target)["agent_id"] == resumed.owner.agent_id
@@ -783,7 +795,7 @@ class Scenario:
         time.sleep(0.35)
         assert "❯\u00a0/exit" in self.screen()["text"]
         self.keys("submit-native-exit-after-clear", "Enter")
-        end = time.monotonic() + 10
+        end = time.monotonic() + TIMING["close"]
         while time.monotonic() < end:
             row = self.screen()
             if row["fields"][1] == "1":

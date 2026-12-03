@@ -1,0 +1,57 @@
+{
+  "scope": "coherent Claude fixture source and ordinary-process controls; no actual Claude Native result",
+  "baseline": "7077c6689d68ee42314d0e77534f32946860ef36",
+  "full": {
+    "passed": 4104,
+    "native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.67,
+    "branch_measurement": true,
+    "seconds": 119.0
+  },
+  "focused": {
+    "passed": 327,
+    "seconds": 16.84
+  },
+  "ruff_and_format_files": 20,
+  "workflow_lint": "passed",
+  "native_requirement_map": "complete",
+  "distribution": {
+    "runtime_files_exact": 111,
+    "checks": 29,
+    "result": "passed"
+  },
+  "ordinary_TLS_control": {
+    "repeat_byte_identical": true,
+    "native_invocations": 0,
+    "host_or_OS_mutations": 0
+  },
+  "selection": {
+    "prior_nodes": 2,
+    "selected_nodes": 3,
+    "existing_import_test_added_by_explicit_manager_disposition": true,
+    "both_OS": true,
+    "prior_results_not_relabelled": true
+  },
+  "logs": {
+    "task028-claude-coherent-final.log": {
+      "bytes": 46421,
+      "sha256": "bd2d54e6bd177955ec141c60dac3eb42df938a1bee1b9ca7932722c774ddb19c"
+    },
+    "task028-claude-selected-focus-final.log": {
+      "bytes": 421,
+      "sha256": "428864c7c5c99fdbe5e7b0c4d31860ad0c1472ae9c93452d383b1ed96c45f3c1"
+    },
+    "task028-claude-build.log": {
+      "bytes": 183,
+      "sha256": "ee037e806808ac654d72220f011e3e476a7606cfce0233246ebb87ab119afa09"
+    },
+    "task028-claude-distribution.log": {
+      "bytes": 170,
+      "sha256": "38ec8635ab88b8c81685c12e64b80cc32e2c3993656daa3dec4bdbe955f2e0d2"
+    }
+  },
+  "native_client_invocations_by_developer": 0,
+  "dispatches_by_developer": 0,
+  "LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}

@@ -92,6 +92,8 @@ def seed_pending_import(target, environment, timeout):
 
 
 class ImportedScenario(base.Scenario):
+    case = "imported"
+
     def expected_launch_sid(self):
         if self.previous is not None or not getattr(self, "import_sid", None):
             raise RuntimeError("import fixture lacks an exact first-launch candidate")
@@ -100,7 +102,7 @@ class ImportedScenario(base.Scenario):
     def run(self):
         self.state["scope"] = "one imported TUI, common pending import admission/reuse and one turn"
         seed, written, initial = seed_pending_import(
-            self.target, dict(os.environ), self.remaining(10)
+            self.target, dict(os.environ), self.remaining(base.TIMING["default"])
         )
         native = written.session
         original = native.history_path.read_bytes()
@@ -116,7 +118,7 @@ class ImportedScenario(base.Scenario):
             "pending_sid": native.session_id,
             "method": "file-only source/checkpoint; public write_history pending candidate",
         }
-        activity = self.adapter.probe(ProbeRequest(native, self.remaining(5)))
+        activity = self.adapter.probe(ProbeRequest(native, self.remaining(base.TIMING["default"])))
         self.state["candidate_before_launch"] = {
             "available": activity.available,
             "status": activity.status,
@@ -138,7 +140,7 @@ class ImportedScenario(base.Scenario):
         os.environ["CLAUDE_CONFIG_DIR"] = str(self.output / "unused-import-home")
         owned = self.launch("import")
         assert owned.session_id == native.session_id and owned.owner is not None
-        activity = self.adapter.probe(ProbeRequest(native, self.remaining(5)))
+        activity = self.adapter.probe(ProbeRequest(native, self.remaining(base.TIMING["default"])))
         self.state["candidate_during_native"] = {
             "available": activity.available,
             "status": activity.status,
@@ -148,7 +150,7 @@ class ImportedScenario(base.Scenario):
         self.state["import_owner_label"] = owned.owner.agent_id
         self.cli("message", PAYLOAD)
         (self.output / "allow-response").touch()
-        end = time.monotonic() + 10
+        end = time.monotonic() + base.TIMING["wait"]
         while FIXED not in self.screen()["text"] and time.monotonic() < end:
             time.sleep(0.1)
         assert FIXED in self.screen()["text"]

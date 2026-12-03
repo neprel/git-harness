@@ -49,6 +49,14 @@ def test_channels_existing_tui(request, monkeypatch, tmp_path):
             request, monkeypatch, tmp_path / "channels-evidence", Path(directory) / "native"
         )
     assert report["result"] == "passed", report
-    assert report["managed_lifecycle"]["original_worker_signalled_by_hook"]
-    assert report["managed_lifecycle"]["hook_exit_zero_before_parent"]
+    lifecycle = report["managed_lifecycle"]
+    if lifecycle.get("mode") == "darwin_functional_automatic_end":
+        assert lifecycle["original_worker_exit_zero"]
+        assert lifecycle["automatic_end_before_manual_sync"]
+        assert lifecycle["normal_native_exit_before_fixture_cleanup"]
+        assert lifecycle["signal_sender"] == "not observed"
+        assert lifecycle["kernel_exit_order"] == "not inferred"
+    else:
+        assert lifecycle["original_worker_signalled_by_hook"]
+        assert lifecycle["hook_exit_zero_before_parent"]
     assert report["controller"]["history"]["after_automatic_end"]["events"]

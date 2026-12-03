@@ -217,6 +217,7 @@ def test_lifecycle_cases_and_shared_integration_are_independent_gates():
     assert acceptance_nodes("claude") == [
         "tests/native/test_claude.py::test_owned_core_ordinary",
         "tests/native/test_claude.py::test_channels_existing_tui",
+        "tests/native/test_claude.py::test_imported_core_context",
     ]
     assert acceptance_nodes("antigravity") == [
         "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
@@ -314,6 +315,8 @@ def test_outer_native_runner_composes_only_selected_acceptance(
         if not isolation and client == "pi" and suite in {"acceptance", "adapter"}
         else 1134
         if not isolation and client == "codex" and suite in {"acceptance", "adapter"}
+        else 1375
+        if not isolation and client == "claude" and suite in {"acceptance", "adapter"}
         else 120
     ]
     assert closed == [True]
@@ -471,12 +474,12 @@ def test_native_foundation_never_executes_clients_outside_offline_docker():
     assert "scripts/run_native.py" not in dockerfile and "pytest" not in dockerfile
 
 
-def test_mac_codex_candidate_preserves_reused_linux_native_gate():
+def test_mac_claude_candidate_preserves_reused_linux_native_gate():
     from tests.support.acceptance import acceptance_nodes
 
     workflow = json.loads((WORKFLOWS / "_native-acceptance.yml").read_text())
     assert "workflow_dispatch" in workflow["on"]
-    mac = workflow["jobs"]["macos-codex"]
+    mac = workflow["jobs"]["macos-claude"]
     assert mac["runs-on"] == "macos-15-intel"
     for caller, event, mac_only in (
         (workflow["name"], "workflow_dispatch", True),
@@ -485,7 +488,7 @@ def test_mac_codex_candidate_preserves_reused_linux_native_gate():
         ("CI", "push", False),
         ("CI", "pull_request", False),
     ):
-        for job, expected in (("macos-codex", mac_only), ("native-acceptance", not mac_only)):
+        for job, expected in (("macos-claude", mac_only), ("native-acceptance", not mac_only)):
             condition = (
                 workflow["jobs"][job]["if"]
                 .replace("github.workflow", "caller")
@@ -499,12 +502,20 @@ def test_mac_codex_candidate_preserves_reused_linux_native_gate():
             )
     runs = [step["run"] for step in mac["steps"] if "run" in step]
     assert len(runs) == 2
-    assert "scripts/provision_native.py" in runs[0] and "--client codex" in runs[0]
+    assert "scripts/provision_native.py" in runs[0] and "--client claude" in runs[0]
     assert "uv build" in runs[0] and "--no-deps --reinstall dist/*.whl" in runs[0]
-    assert "--client codex --suite acceptance" in runs[1]
+    assert "--client claude --suite acceptance" in runs[1]
     assert "--inside" not in runs[1]  # The existing runner must apply confinement first.
-    assert len(acceptance_nodes("codex")) == 1
+    assert len(acceptance_nodes("claude")) == 3
     assert mac["timeout-minutes"] == 30
+
+    assert workflow["jobs"]["native-acceptance"]["timeout-minutes"] == 90
+    assert 'test "$GITHUB_ACTIONS" = true' in runs[0]
+    assert 'test "$RUNNER_OS" = macOS' in runs[0]
+    assert "127.0.0.1 api.anthropic.com platform.claude.com" in runs[0]
+    assert "sudo -n /usr/bin/tee -a /etc/hosts" in runs[0]
+    assert "sudo" not in runs[1]
+    assert "sysctl" not in runs[0]
 
 
 @pytest.mark.parametrize("denied", [True, False])

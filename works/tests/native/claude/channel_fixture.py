@@ -12,6 +12,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from tests.native.claude.channel_tls import ALLOW, EVAL, FEATURES, HOST, POLICY
+from tests.support.acceptance import claude_timing
 from tests.support.offline_provider import Handler, OfflineProvider, Step
 
 ROOT = Path(os.environ.get("GIT_HARNESS_CHANNEL_CASE_ROOT", "/tmp/gh-claude-channels"))
@@ -280,7 +281,7 @@ class Normal(Handler):
         )
         if kind == "main":
             self.server.output.joinpath("main-held").touch()
-            end = time.monotonic() + 20
+            end = time.monotonic() + claude_timing("channels")["provider_hold"]
             while (
                 not self.server.output.joinpath("release-main").exists() and time.monotonic() < end
             ):
@@ -294,11 +295,17 @@ class Normal(Handler):
 
 
 @contextmanager
-def fixture(output, wire, certificate, key, *, port=443):
+def fixture(output, wire, certificate, key, *, port=443, mac_confined=False):
+    if mac_confined:
+        from tests.support.native_isolation import verify_isolation
+
+        # Darwin unprivileged low-port bind requires INADDR_ANY. The unchanged
+        # inherited sandbox still permits inbound traffic only from loopback.
+        verify_isolation()
     server = OfflineProvider((Step(), Step()), BODY_LIMIT, 2)
     server.socket.close()
     server.socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    server.server_address = ("127.0.0.1", port)
+    server.server_address = ("0.0.0.0" if mac_confined else "127.0.0.1", port)
     server.server_bind()
     server.server_activate()
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)

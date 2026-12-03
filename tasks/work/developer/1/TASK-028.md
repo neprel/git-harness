@@ -3686,3 +3686,116 @@ Codex0807/source24e/Claude69/Pi2567/Agy902OC11878/028WORK/016held preserved.
 ### Mac bounded capture/error-evidence source ready original review — developer/1
 
 [Approved minimum correction](../../../../probes/TASK-028/macos-file-capture.md), [controls](../../../../probes/TASK-028/macos-file-capture-controls.json), before/after stdio counter. BothMacboundaries private0600 TemporaryFile capture/one exactROOTwait/sameexisting groupcleanup; fixed-fstat-size pread does not wait inheritedEOF/move writer offset/read future bytes. Exactbytes/nonzero/partialtimeout/originalexceptionidentity+cause+budget preserved; cleanupfailure cannotpass. ALLcallerknownNative/lifecycle/lease/oracles unchanged/rootcapture notcleanupPASS. ExistingMac--report typedinfraerror4/no fabricatedcasecounts/stage; reportwritefailure cannotreplaceoriginal; Linuxrest AST/defaultspawn/cleanup restored, timings/workflows/Codexcase/product unchanged.4075Python PASS18NativeDeselected90.67%119.79/Ruffformat6/workflowlintPASS;191focusedPASS8.64 includesordinarydetachedholder/root0beforeafter/controlledholderkernel0/privatebytes/errorprivacy. Initial56 legacy-mock/expectation failures corrected, no Native claim. Originalreviewbeforemanageractual/no budgetincrease/retry/localNative/pushdispatch. SeparateClaudecapsule2OSprep UNCOMMITTED; metadata69/foreground890partialaccepted. Sourcefix nothistorical47069871873 causeverdict;0807/34b/priorSDKproofs preserved/TASK028WORK/016held/LICENSE.
+
+
+### Claude Channels Mac lifecycle evidence equivalence selected
+
+Current FEATURE006R3/011R7 require functional native lifecycle/checkpoint/original
+worker cleanup; no macOS Linux-strace spelling/sender/batch-order requirement.
+Keep Linux exact trace oracle unchanged. On Mac preserve actual SessionEnd
+automatic Core checkpoint, captured original worker positive PIDbirth exit and
+normal Native0 BEFORE forced test cleanup; hook exit if already observed.
+Report explicit OS evidence mode/actual facts, unsupported sender/kernel batch
+ordering UNKNOWN, never fabricate original_worker_signalled_by_hook true.
+Preserve original receipt/wrongowner/Channels opt-in/transport/TTY and all
+functional assertions. Trace native hook route versus wrapper fallback; if
+required functional proof unavailable, report concrete gap. No product-hook
+wrapping/new audit framework/census. Coherent three mapped cases/equivalent
+observations plus timing ledger to original reviewer before any actual run.
+
+
+### Claude complete three-case allowance and hosted mock prerequisites
+
+Select source ledger ordinary548/import398/Channels314, actual three-node
+acceptance/adapter outer1375 bothOS, one existing deadline/helper; Mac job30.
+Positive ordinary/import15/CLI20/start45/wait20/close30, preserve negatives5/8/
+clearprobe5/timerdeath.8 and Channels CLI15/18/existing phase windows. Holds63/20/
+97 overlap scenario work; no product SLA/framework/fit guarantee. Original
+reviewer traces counts/outer allowances. Audit surrounding Linux job bound for
+necessary legitimate1375 conflict; report minimal field rather than blind edit.
+Authorize disposable GitHub Mac runner ONLY minimal hosts aliases
+api.anthropic.com/platform.claude.com to127.0.0.1 and existing TLS443 mock
+prerequisites. Never edit owner-local hosts/config. Preserve canonical hostname/
+certificate checks, private homes, mock-only inference and actual child external
+deny verification before real Claude runs. Existing workflow/fixtures, no new
+dependency/proxy framework. Coherent runtime/three cases/prerequisites/selection
+source review before actual run; TASK028 WORK/TASK016 held.
+
+
+Claude TLS443 prerequisite refinement: ordinary local Python bind returns
+EACCES13; no Native client or host mutation used. Conditionally approve ONLY
+disposable GitHub Mac job verified writable Darwin reservedhigh=0 sysctl,
+capture original and restore via EXIT trap, to bind existing mock under same
+unprivileged Native UID. Verify primary-source key/semantics first. Never
+owner-local mutation/root Native/proxy framework/certificate bypass/dependency.
+Unsupported/read-only setting fails before client with limitation; no invented
+fallback. Preserve hosts aliases, canonical TLS/private homes/child external deny
+and mock reachability before Native. Coherent workflow/source/restore controls
+to original reviewer before actual run.
+
+
+### Mac capture infrastructure independent source acceptance — reviewer/1
+
+SOURCE/CONTROLS PASSb648dfc2:4075PASS18NativeDeselected90.67%127.85s/191focus2.40/
+Ruffformat6/workflowlint; wholeworkspace/runner/isolationASTreversals/LINUXgroup+
+spawn/cases/product/leases/lifecycle/timings/workflows retained. Actualordinary
+counter nowreturnsroot0+bytes despiteknownholderalive, releasedpositivekernel0;
+NOTnativecleanupPASS/causeclosure. Exactbytes/primaryerror/partialtimeout/private/
+fixedpread/truthfulerror4unknowncounts+writefailure controlsPASS.
+[Review](../../../../probes/TASK-028/macos-file-capture-review.md)+JSON/full+3logs.
+No sourceblocker managerselectedexistingCodexactual, no newrun/retry/dispatch
+permission. Actual0807unknown/prioracceptances/028WORK/016held/peerWIP preserved.
+
+
+### Codex Mac file-capture correction hosted validation started
+
+Reviewer partial PASSb648dfc2; explicit ready7077c6689d68ee42314d0e77534f32946860ef36
+pushed main (works/.github equal reviewedb648), excluding Claude/runner WIP.
+ONE _native-acceptance.yml workflow_dispatch47084941230, exact head API verified/
+Mac Codex existing case running/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/47084941230).
+Developer preserves exact artifact/results; reviewer independently checks same
+proof. Same Codex deadlines/guards, no repeat dispatch/cause or writer acceptance
+inferred. Prior1134 outcome unknown/Agy902/OC11878/Pi2567 retained; TASK028 WORK/
+Claude+shared cycle pending/TASK016 held, owner/peer edits untouched.
+
+Independent Claude source audit: approve ONLY reused Linux serial all-five+cycle
+job timeout20->90min for selected aggregate4450s plus provisioning/report reserve.
+No per-case/product/order/scope/CIRelease schema change; watchdog maximum, not
+expected runtime/SLA. Field-only/count controls to original reviewer with Claude
+checkpoint, not included in explicit7077 actual run. Unsupported Mac sysctl
+abandoned, no owner-local mutation.
+
+
+Claude TLS443 minimal disposition: developer verified Apple XNU in_pcb source
+and ordinary same-UID Python controls: loopback443 EACCES, wildcard443 success
+both outside/inside existing confinement, no root/sysctl. Approve Mac fixture
+bind0.0.0.0:443 ONLY under verified unchanged loopback-only inbound confinement;
+canonical aliases127/TLS hostname+CA/child mock reachability remain before Claude.
+Linux bind127 unchanged; no network deny weakening/sudo/sysctl/root mock/proxy/
+FD framework/owner-local change. No test listener outside verified sandbox.
+Primary-source hash/scalar proof and coherent three-case/prerequisite/selection
+review before actual run. Codex explicit7077 running unaffected.
+
+
+### Claude pre-existing native import test selection omission corrected
+
+Developer found actual acceptance map selects TWO Claude nodes (ordinary and
+Channels); existing test_imported_core_context was not mapped. Earlier current
+three-mapped statements were incorrect; preserve historical runs as actually
+selected, never retroactively claim three passes. FEATURE011R7 already requires
+per-adapter native import/prior-context/suffix proof. Authorize mapping that
+EXISTING test in Claude acceptance/adapter on bothOS, same mock view/model shape/
+quotas, no new product scope. Actual three-node selection then matches selected
+1375 composition. Verify real cardinality/other-client/cycle selectors, update
+maintained task/proposal documentation directly; no new change artifact.
+Coherent original review before actual run; Codex explicit7077 unaffected.
+
+
+### Coherent Claude Mac fixture source ready original review — developer/1
+
+[Scope/results](../../../../probes/TASK-028/claude-macos-port.md), [verification](../../../../probes/TASK-028/claude-macos-port-verification.json), [preservation controls](../../../../probes/TASK-028/claude-macos-source-controls.json), [selected ledger](../../../../probes/TASK-028/claude-macos-timing-proposal.md). Runtime unchanged from accepted metadata69/foreground890. Existing ordinary/import/Channels minimum MacIntel pins/confinement/canonicalroots/knownPIDTTY; original timer kernel exit0 before any forced cleanup plus unchanged automaticEnd history/receipt oracles. Explicit Mac functional report leaves sender/order unknown, Linux syscall proof byteidentical/old caller AST preserved; no hook wrapping/new product watcher/census. Ordinary current unprivileged wildcard443 listener under unchanged verified loopback-only inbound confinement: actual child externaldeny/canonicalTLS success/wrongname refusal/HTTP0/joined, repeatJSONsame. Apple immutable source metadata only/no upstreamcopies. HostedMac-only two canonicalhost aliases, no ownerhost/sysctl/rootNative/proxy/FDframework.
+
+Source selection correction: actual old map had TWO nodes (ordinary+Channels), existing import test UNMAPPED; prior three-mapped claim was wrong. Manager explicitly authorized mapping existing import under FEATURE011R7 BOTHOS; only Claude run_resume alias changes, ordinary/resume still runs; otherclients/sharedcycle unchanged/priorresults not retroactively3PASS. Selected530/548 ordinary,380/398 import,294/314 Channels, aggregate1375/holds63/20/97 overlap; negativeCLI5/8/clearprobe5/timerdeath.8/all product/helper/native/hook bounds and quotas/oracles retained. DirectMac selector nowClaude/job30; reusedLinux job ONLY20to90 watchdog since all outers4450s plus provision/report reserve; dispatch/CI-release interfaces unchanged.
+
+4104Python PASS18NativeDeselected61warnings90.67%119.00s;327focusedPASS16.84/Ruffformat20/workflowlint/requirementmap/build/exact111runtime source-wheel-sdist/29distribution PASS. Real Python-I unrelatedcwd controller imports retain installedproduct origin; ordinary knownPID kernel0/nonzero rejection. Initial stale map/cardinality failures recorded/corrected after manager disposition; no actual Claude proof. Originalreview beforemanagerhosted actual. Codex47084941230 explicit7077 inprogress excludesClaudeWIP; earlier47069871873 FAILunknown/artifact0 preserved. No localNative/run/retry/pushdispatch/newagents/threads. TASK028WORK/ClaudeCodex+sharedcyclepending/016HELD/LICENSEfac6; all peer task appends preserved.

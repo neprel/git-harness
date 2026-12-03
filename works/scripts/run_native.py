@@ -211,6 +211,14 @@ def main(argv=None):
                 from tests.support.acceptance import pi_timing
 
                 timeout = pi_timing()["runner"]
+            if (
+                not args.isolation_only
+                and args.client == "claude"
+                and args.suite in {"acceptance", "adapter"}
+            ):
+                from tests.support.acceptance import claude_timing
+
+                timeout = claude_timing()["runner"]
             if sys.platform == "darwin":
                 result = owned.capture(confined, timeout=timeout)
                 sys.stdout.write(result.stdout.decode(errors="replace"))

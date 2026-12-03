@@ -120,6 +120,50 @@ def codex_timing():
     }
 
 
+def claude_timing(case="ordinary"):
+    """The existing three Claude paths; source allowances, not a native SLA."""
+    positive = duration(DEFAULTS.timeout)
+    command, startup, wait = positive + 5, 45, 20
+    close = 2 * duration(DEFAULTS.stop_timeout) + positive + 5
+    ordinary = (
+        2 * (startup + positive)
+        + 4 * command
+        + 3 * 8
+        + 4 * (wait + positive)
+        + 3 * wait
+        + positive
+        + 5
+        + 2 * close
+        + 1  # Existing timer-death0.8 rounded up; the actual check stays0.8.
+        + 25
+    )
+    imported = startup + positive + 5 * command + 45 + 2 * (wait + positive)
+    imported += 2 * positive + wait + close + 25
+    channels = 45 + 8 * 18 + 20 + 25 + 15 + 5 + 15 + 25
+    capsules = {"ordinary": ordinary + 5 + 13, "imported": imported + 5 + 13}
+    capsules["channels"] = channels + 20
+    controllers = {"ordinary": ordinary, "imported": imported, "channels": channels}
+    holds = {
+        "ordinary": command + wait + positive + 8,
+        "imported": command,
+        "channels": 18 + 20 + 18 + 18 + 18 + 5,
+    }
+    if case not in controllers:
+        raise ValueError("choose one existing Claude case")
+    return {
+        "default": positive,
+        "command": 18 if case == "channels" else command,
+        "startup": startup,
+        "wait": wait,
+        "close": close,
+        "controller": controllers[case],
+        "capsule": capsules[case],
+        "provider_hold": holds[case],
+        # Existing TLS3x15, three teardown10, local25 and pytest startup15.
+        "runner": sum(capsules.values()) + 45 + 3 * 10 + 25 + 15,
+    }
+
+
 def acceptance_nodes(client: str, *, root: Path = ROOT) -> list[str]:
     value = json.loads((root / "tests/native/acceptance.json").read_text())
     if value.get("schema_version") != 1 or client not in CLIENTS:

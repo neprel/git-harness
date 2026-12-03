@@ -32,6 +32,9 @@ from git_harness.session import Target, native_session, read_registration, regis
 # Test-only support; product always resolves from the installed wheel.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from tests.native.claude.channel_fixture import BUSY, FIXED, ROOT, SID, TARGET, TEXT  # noqa: E402
+from tests.support.acceptance import claude_timing  # noqa: E402
+
+TIMING = claude_timing("channels")
 
 
 def plain(raw):
@@ -329,8 +332,9 @@ class Renderer:
 class Scenario:
     def __init__(self, output, client):
         self.output, self.client = Path(output), client
-        self.deadline = time.monotonic() + 180
+        self.deadline = time.monotonic() + TIMING["controller"]
         self.view = None
+        self.timer_exit = None
         self.target = Target(TARGET, ROOT / "work")
         self.report = {
             "kind": "observation",
@@ -644,6 +648,10 @@ class Scenario:
         record = records[0]
         assert record["agent_id"] == self.report["original_owner"]["agent_id"]
         self.report.update(workers=1, timers=1, timer=record)
+        if sys.platform == "darwin":
+            from tests.native.claude.channel_darwin import OriginalTimerExit
+
+            self.timer_exit = OriginalTimerExit(record)
         self.save()
 
     def sample_hooks(self, native):
@@ -707,11 +715,12 @@ class Scenario:
     def run(self):
         from git_harness.harnesses.claude.channel_binding import DEVELOPMENT_FLAG
 
-        assert (
+        mac = sys.platform == "darwin" and platform.machine() == "x86_64"
+        assert mac or (
             sys.platform == "linux"
             and platform.machine() == "aarch64"
             and Path("/.dockerenv").is_file()
-        ), "private Linux ARM Docker required before client lookup"
+        ), "private Linux ARM Docker or macOS Intel required before client lookup"
         import git_harness
 
         package = Path(git_harness.__file__).resolve().parent
@@ -728,7 +737,9 @@ class Scenario:
         assert Path(os.environ["HOME"]).is_relative_to(ROOT)
         assert Path(os.environ["CLAUDE_CONFIG_DIR"]).is_relative_to(ROOT)
         assert hashlib.sha256(Path(self.client).read_bytes()).hexdigest() == (
-            "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
+            "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c"
+            if mac
+            else "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
         )
         if any(
             name in os.environ for name in ("TMUX", "TMUX_PANE", "_GIT_HARNESS_CLAUDE_REGISTRATION")
@@ -752,7 +763,15 @@ class Scenario:
             self.report["original_owner"] = asdict(native.owner)
             self.report["original_descriptor"] = read_registration(self.target)
             self.report["channel_endpoint"] = native.endpoints["url"]
-            native_tty = os.readlink(f"/proc/{native.owner.process.pid}/fd/0")
+            native_tty = (
+                psutil.Process(native.owner.process.pid).terminal()
+                if mac
+                else os.readlink(f"/proc/{native.owner.process.pid}/fd/0")
+            )
+            if mac:
+                assert native_tty and psutil.Process(native.owner.process.pid).create_time() == (
+                    native.owner.process.created_at
+                )
             renderer_tty = self.view.renderer.tmux(
                 "display-message", "-p", "-t", "render", "#{pane_tty}"
             ).strip()
@@ -805,6 +824,8 @@ class Scenario:
                 self.sample_hooks(native)
                 self.view.pump()
             assert self.view.status == 0, "normal native exit was not observed"
+            if mac:
+                self.report["original_timer_exit"] = self.timer_exit.observed()
             self.history(native)
             self.report.update(
                 result="observation-complete", native_exit=0, parent_exit_seen_ns=time.time_ns()
@@ -820,6 +841,13 @@ class Scenario:
             raise
         finally:
             self.output.joinpath("release-main").touch()
+            if self.timer_exit is not None:
+                try:
+                    self.timer_exit.close()
+                except OSError as error:
+                    self.report.update(
+                        result="failed", timer_observer_close_error=type(error).__name__
+                    )
             self.report["forced_worker_cleanup"] = False
             timer = self.report.get("timer")
             try:

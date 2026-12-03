@@ -3,6 +3,7 @@
 import re
 import shutil
 import subprocess
+import sys
 
 HOST = "api.anthropic.com"
 EVAL = "/api/eval/sdk-zAZezfDKGoZuXXKe"
@@ -14,6 +15,27 @@ ALLOW = {
     "monitoring_notice": None,
     "defaults": {},
 }
+
+
+def verify_mock(ca, environment, cwd, *, hostnames, port=443):
+    """Actual isolated child TLS handshake; no HTTP request or provider quota used."""
+    script = """
+import socket,ssl,sys
+context=ssl.create_default_context(cafile=sys.argv[1])
+for hostname in sys.argv[3:]:
+ with socket.create_connection(('127.0.0.1',int(sys.argv[2])),1) as connection:
+  with context.wrap_socket(connection,server_hostname=hostname):pass
+"""
+    result = subprocess.run(
+        [sys.executable, "-I", "-B", "-c", script, str(ca), str(port), *hostnames],
+        env=environment,
+        cwd=cwd,
+        stdin=subprocess.DEVNULL,
+        capture_output=True,
+        timeout=5,
+    )
+    assert result.returncode == 0, "child canonical-name verified TLS mock is unavailable"
+    return {"child_tls": "verified", "hostnames": list(hostnames), "http_requests": 0}
 
 
 def certificates(folder, *, hostnames=(HOST,)):

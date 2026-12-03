@@ -1,5 +1,8 @@
 """Portable checks of the native gate's platform boundary; never execute a client."""
 
+import subprocess
+import sys
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -55,3 +58,51 @@ def test_channel_map_scopes_busy_deferral_and_dispatches_nested_cycle_only_once(
         "test_one_core_cycle_loads_context_and_appends_at_each_switch"
     )
     assert cases["nested_layout"] not in acceptance_nodes("claude")
+
+
+@pytest.mark.parametrize(
+    "entrypoint", ["controller.py", "import_controller.py", "channel_controller.py"]
+)
+def test_isolated_controller_support_keeps_installed_product_origin(tmp_path, entrypoint):
+    import git_harness
+
+    controller = Path(capsule.__file__).with_name(entrypoint)
+    script = """import runpy,sys
+from pathlib import Path
+scope=runpy.run_path(sys.argv[1],run_name='bootstrap_control_only')
+from tests.support.acceptance import claude_timing
+helper=scope.get('claude_timing') or scope['base'].claude_timing
+assert helper is claude_timing
+assert Path(sys.modules['git_harness'].__file__).resolve()==Path(sys.argv[2]).resolve()
+print('isolated helper import and installed product origin verified')
+"""
+    result = subprocess.run(
+        [sys.executable, "-I", "-B", "-c", script, str(controller), git_harness.__file__],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=5,
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == "isolated helper import and installed product origin verified"
+
+
+@pytest.mark.parametrize("negative", [False, True])
+def test_cli_positive_allowance_and_unchanged_negative_bounds(monkeypatch, negative):
+    from tests.native.claude import controller
+
+    calls = []
+
+    def run(argv, **kwargs):
+        calls.append((argv, kwargs["timeout"]))
+        return SimpleNamespace(returncode=0, stdout="", stderr="")
+
+    monkeypatch.setattr(controller.subprocess, "run", run)
+    case = SimpleNamespace(
+        target=SimpleNamespace(path=Path("/fixture/target.json")),
+        state={"cli": []},
+        remaining=lambda maximum: maximum,
+    )
+    controller.Scenario.cli(case, "message", "fixed fixture", expected=None if negative else 0)
+    assert calls[0][0][-1] == ("5s" if negative else "15s")
+    assert calls[0][1] == (8 if negative else 20)

@@ -1,0 +1,46 @@
+{
+  "bind_controls": [
+    {
+      "address": "127.0.0.1",
+      "confined": false,
+      "denied": true
+    },
+    {
+      "address": "127.0.0.1",
+      "confined": true,
+      "denied": true
+    },
+    {
+      "address": "0.0.0.0",
+      "confined": false,
+      "bound_without_listen": true
+    },
+    {
+      "address": "0.0.0.0",
+      "confined": true,
+      "bound_without_listen": true
+    }
+  ],
+  "confined_TLS": {
+    "unprivileged": true,
+    "child_external_denials": {
+      "ipv4": 1,
+      "ipv6": 1,
+      "dns": 1
+    },
+    "loopback": "connected",
+    "canonical_TLS": {
+      "child_tls": "verified",
+      "hostnames": [
+        "api.anthropic.com",
+        "platform.claude.com"
+      ],
+      "http_requests": 0
+    },
+    "wrong_name_refused": true,
+    "provider_http_requests": 0,
+    "fixture_joined": true
+  },
+  "native_client_invocations": 0,
+  "host_or_OS_mutations": 0
+}

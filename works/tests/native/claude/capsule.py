@@ -11,6 +11,10 @@ import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from tests.support.acceptance import claude_timing
+
+TIMING = claude_timing("ordinary")
+
 PAYLOAD = "TASK012_CORE_世界\nexact second line"
 FIXED = "TASK012_FIXED_REPLY"
 
@@ -65,11 +69,15 @@ def admit(request, fixture, classes):
 
 
 def exercise(request, monkeypatch, output, root):
-    assert (
+    mac = sys.platform == "darwin" and platform.machine() == "x86_64"
+    assert mac or (
         sys.platform == "linux"
         and platform.machine() == "aarch64"
         and Path("/.dockerenv").is_file()
-    ), "Claude native acceptance requires private Linux ARM Docker before client lookup"
+    ), (
+        "Claude native acceptance requires private Linux ARM Docker or macOS Intel "
+        "before client lookup"
+    )
     import git_harness
     from git_harness.harnesses.base import ConfigureRequest
     from git_harness.invocation import installed_invocation
@@ -122,9 +130,10 @@ def exercise(request, monkeypatch, output, root):
             == hashlib.sha256((product / "tests/native/locks/claude.json").read_bytes()).hexdigest()
             == "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b"
         )
-        assert (
-            hashlib.sha256(client.read_bytes()).hexdigest()
-            == "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
+        assert hashlib.sha256(client.read_bytes()).hexdigest() == (
+            "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c"
+            if mac
+            else "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
         )
         assert manifest["node"]["version"] == "22.19.0"
         assert (
@@ -132,13 +141,21 @@ def exercise(request, monkeypatch, output, root):
                 (Path(manifest["node"]["directory"]) / "bin/node").read_bytes()
             ).hexdigest()
             == manifest["node"]["sha256"]
-            == "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f"
+            == (
+                "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133"
+                if mac
+                else "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f"
+            )
         )
         report["client"] = {
             k: record[k]
-            for k in ("version", "sha256", "lock_sha256", "architecture", "elf_machine")
+            for k in (
+                ("version", "sha256", "lock_sha256")
+                if mac
+                else ("version", "sha256", "lock_sha256", "architecture", "elf_machine")
+            )
         }
-        root = Path(root)
+        root = Path(root).resolve() if mac else Path(root)
         root.mkdir()
         workspace = Workspace(root)
         (workspace.bin / "claude").symlink_to(client)
@@ -158,8 +175,10 @@ def exercise(request, monkeypatch, output, root):
             CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1",
             CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL="1",
         )
-        report["audit_control"] = verify_audit(
-            environment=environment, cwd=workspace.work, strace="/usr/bin/strace"
+        report["audit_control"] = (
+            {"network_observation": "inherited macOS confinement verified"}
+            if mac
+            else verify_audit(environment=environment, cwd=workspace.work, strace="/usr/bin/strace")
         )
 
         class RejectProxy(BaseHTTPRequestHandler):
@@ -224,7 +243,7 @@ def exercise(request, monkeypatch, output, root):
                 return reject(self, 400, "unknown_fixed_request_shape")
             if kind == "main":
                 (output / "main-seen").touch()
-                end = time.monotonic() + 9
+                end = time.monotonic() + TIMING["provider_hold"]
                 while not (output / "allow-response").exists() and time.monotonic() < end:
                     time.sleep(0.05)
                 if not (output / "allow-response").exists():
@@ -275,8 +294,8 @@ def exercise(request, monkeypatch, output, root):
                         environment=environment,
                         cwd=workspace.work,
                         trace=output / "owned.trace",
-                        strace="/usr/bin/strace",
-                        timeout=103,
+                        strace=None if mac else "/usr/bin/strace",
+                        timeout=TIMING["capsule"],
                     )
                 except subprocess.TimeoutExpired as error:
                     report["audited_timed_out"] = True

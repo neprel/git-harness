@@ -17,7 +17,7 @@
     "native-acceptance": {
       "name": "Required native acceptance all five and one shared cycle",
       "runs-on": "ubuntu-24.04-arm",
-      "timeout-minutes": 20,
+      "timeout-minutes": 90,
       "steps": [
         {
           "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
@@ -57,8 +57,8 @@
       ],
       "if": "github.workflow != 'Required native acceptance' || github.event_name != 'workflow_dispatch'"
     },
-    "macos-codex": {
-      "name": "macOS Codex existing acceptance case",
+    "macos-claude": {
+      "name": "macOS Claude existing acceptance cases",
       "if": "github.workflow == 'Required native acceptance' && github.event_name == 'workflow_dispatch'",
       "runs-on": "macos-15-intel",
       "timeout-minutes": 30,
@@ -81,19 +81,19 @@
           }
         },
         {
-          "name": "Prepare existing renderer and pinned Codex",
-          "run": "brew install tmux\nuv sync --locked --dev\nuv run --locked python scripts/provision_native.py --destination \"$RUNNER_TEMP/git-harness-native\" --client codex\nuv build\nuv pip install --python .venv/bin/python --no-deps --reinstall dist/*.whl"
+          "name": "Prepare existing renderer and pinned Claude",
+          "run": "brew install tmux\nuv sync --locked --dev\nuv run --locked python scripts/provision_native.py --destination \"$RUNNER_TEMP/git-harness-native\" --client claude\nuv build\nuv pip install --python .venv/bin/python --no-deps --reinstall dist/*.whl\ntest \"$GITHUB_ACTIONS\" = true\ntest \"$RUNNER_OS\" = macOS\nprintf '%s\\n' '127.0.0.1 api.anthropic.com platform.claude.com' | sudo -n /usr/bin/tee -a /etc/hosts >/dev/null"
         },
         {
-          "name": "Run the existing Codex case under private macOS confinement",
-          "run": "uv run --locked --no-sync python scripts/run_native.py --manifest \"$RUNNER_TEMP/git-harness-native/manifest.json\" --client codex --suite acceptance --report reports/macos-codex.json"
+          "name": "Run the existing Claude cases under private macOS confinement",
+          "run": "uv run --locked --no-sync python scripts/run_native.py --manifest \"$RUNNER_TEMP/git-harness-native/manifest.json\" --client claude --suite acceptance --report reports/macos-claude.json"
         },
         {
           "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
           "if": "always()",
           "with": {
-            "name": "macos-codex-${{ github.run_attempt }}",
-            "path": "works/reports/macos-codex.json",
+            "name": "macos-claude-${{ github.run_attempt }}",
+            "path": "works/reports/macos-claude.json",
             "if-no-files-found": "error",
             "retention-days": 7
           }
