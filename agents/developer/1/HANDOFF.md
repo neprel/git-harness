@@ -13,7 +13,7 @@ ASCIIcaret/brackets notESC. Cursor+7 exactsuffix ordinary26vs19/import23vs16.
 Exactrows/cursor/matcherFALSE, bordersTRUE/manualfooter. No collapsedchip.
 Separateexistingcleanupreads AFTERfailure/metadata/beforekill:NOTatomic/
 originalreject/inputauthority. Conversionmechanism/originalsubpredicateunknown.
-Next submit exact evidence to originalreviewer+manager AFTERscopedcommit.
+Evidence599c6079 delivered native to VERIFIED originalreviewer+manager aftertaskupdate.
 Then ordinary rawPTY/tmux counter may test explicitframing mechanism ifmanager
 authorizes sourcelead; no guessedfix/matcherstrip/Native/retry. Channelsc849/
 fourpasses preserved/no replay.028WORK016held/fullClaudegate/LICENSEfac6/peerintact.
