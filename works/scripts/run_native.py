@@ -211,6 +211,11 @@ def main(argv=None):
                 from tests.support.acceptance import pi_timing
 
                 timeout = pi_timing()["runner"]
+            if sys.platform == "darwin":
+                result = owned.capture(confined, timeout=timeout)
+                sys.stdout.write(result.stdout.decode(errors="replace"))
+                sys.stderr.write(result.stderr.decode(errors="replace"))
+                return result.returncode
             process = owned.spawn(confined)
             try:
                 out, err = process.communicate(timeout=timeout)
@@ -220,6 +225,23 @@ def main(argv=None):
             finally:
                 owned.close()
     except (IsolationUnavailable, OSError, subprocess.TimeoutExpired, ValueError) as exc:
+        if args.report and sys.platform == "darwin":
+            failure = {
+                "client": args.client,
+                "suite": args.suite,
+                "exit": 4,
+                "platform": sys.platform,
+                "architecture": platform.machine(),
+                "error_scope": "inner_entrypoint" if args.inside else "outer_runner",
+                "error_type": type(exc).__name__,
+            }
+            if isinstance(exc, subprocess.TimeoutExpired):
+                failure["timeout_seconds"] = exc.timeout
+            try:
+                args.report.parent.mkdir(parents=True, exist_ok=True)
+                args.report.write_text(json.dumps(failure, indent=2) + "\n")
+            except OSError:
+                print("native_runner_report_unavailable", file=sys.stderr)
         print(f"native_isolation_unavailable: {exc}", file=sys.stderr)
         return 4
 

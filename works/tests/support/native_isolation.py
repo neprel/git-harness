@@ -332,12 +332,7 @@ def run_audited_client(
             workspace = Workspace(Path(temporary))
             workspace.work, workspace.environment = cwd, environment
             owned = Processes(workspace)
-            process = owned.spawn(argv)
-            try:
-                stdout, stderr = process.communicate(timeout=timeout)
-            finally:
-                owned.close()
-        return subprocess.CompletedProcess(argv, process.returncode, stdout, stderr)
+            return owned.capture(argv, timeout=timeout)
     if sys.platform != "linux" or not strace:
         raise IsolationUnavailable("audited native client execution requires Linux strace")
     verify_audit(environment=environment, cwd=cwd, strace=strace)

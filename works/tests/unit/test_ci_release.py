@@ -277,6 +277,14 @@ def test_outer_native_runner_composes_only_selected_acceptance(
         def close(self):
             closed.append(True)
 
+        def capture(self, arguments, *, timeout):
+            process = self.spawn(arguments)
+            try:
+                out, err = process.communicate(timeout=timeout)
+            finally:
+                self.close()
+            return subprocess.CompletedProcess(arguments, process.returncode, out, err)
+
     monkeypatch.chdir(PRODUCT)
     monkeypatch.setattr(run_native.sys, "platform", os_name)
     monkeypatch.setattr(run_native, "Processes", Processes)
@@ -536,7 +544,10 @@ def test_isolation_only_reports_actual_os_or_refuses_without_native_tests(
             "os_release": "24.0.0",
         }
     else:
-        assert not report.exists()
+        failure = json.loads(report.read_text())
+        assert failure["error_type"] == "IsolationUnavailable"
+        assert failure["error_scope"] == "inner_entrypoint" and failure["exit"] == 4
+        assert "tests" not in failure and "child_denials" not in failure
 
 
 @pytest.mark.parametrize("covered,expected", [(8499, 1), (8500, 0), (8501, 0)])
@@ -743,6 +754,14 @@ def test_selected_outer_expiry_closes_once_without_retry_or_deadline_reset(
         def close(self):
             closed.append(True)
 
+        def capture(self, arguments, *, timeout):
+            process = self.spawn(arguments)
+            try:
+                out, err = process.communicate(timeout=timeout)
+            finally:
+                self.close()
+            return subprocess.CompletedProcess(arguments, process.returncode, out, err)
+
     monkeypatch.chdir(PRODUCT)
     monkeypatch.setattr(run_native.sys, "platform", os_name)
     monkeypatch.setattr(run_native, "Processes", Processes)
@@ -767,7 +786,58 @@ def test_selected_outer_expiry_closes_once_without_retry_or_deadline_reset(
     output = capsys.readouterr()
     assert f"timed out after {timeout}" in output.err
     assert "PRIVATE_PARTIAL" not in output.out + output.err
-    assert not report.exists()
+    if os_name == "darwin":
+        facts = json.loads(report.read_text())
+        assert facts == {
+            "client": client,
+            "suite": suite,
+            "exit": 4,
+            "platform": "darwin",
+            "architecture": run_native.platform.machine(),
+            "error_scope": "outer_runner",
+            "error_type": "TimeoutExpired",
+            "timeout_seconds": timeout,
+        }
+        assert "PRIVATE_PARTIAL" not in report.read_text()
+    else:
+        assert not report.exists()
+
+
+def test_mac_report_write_failure_keeps_original_runner_error_exit(monkeypatch, tmp_path, capsys):
+    from scripts import run_native
+
+    class Processes:
+        def __init__(self, workspace):
+            pass
+
+        def capture(self, arguments, *, timeout):
+            raise subprocess.TimeoutExpired(arguments, timeout, output=b"PRIVATE_PARTIAL")
+
+    monkeypatch.chdir(PRODUCT)
+    monkeypatch.setattr(run_native.sys, "platform", "darwin")
+    monkeypatch.setattr(run_native, "Processes", Processes)
+    monkeypatch.setattr(run_native, "confinement_command", lambda *a, **k: ["never-executed"])
+    blocked = tmp_path / "not-a-directory"
+    blocked.touch()
+    assert (
+        run_native.main(
+            [
+                "--client",
+                "codex",
+                "--suite",
+                "acceptance",
+                "--manifest",
+                str(tmp_path / "unused"),
+                "--report",
+                str(blocked / "report.json"),
+            ]
+        )
+        == 4
+    )
+    output = capsys.readouterr()
+    assert "native_runner_report_unavailable" in output.err
+    assert "timed out after 1134" in output.err
+    assert "PRIVATE_PARTIAL" not in output.out + output.err
 
 
 def test_pi_watchdog_covers_single_existing_case_complete_positive_path():

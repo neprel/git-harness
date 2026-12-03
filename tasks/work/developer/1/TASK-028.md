@@ -3681,3 +3681,8 @@ Foregroundprerequisite ONLY, no idle/composer/input/Native/Channelsacceptance or
 Codexactualcauseclaim. No sourceblocker approvedcoherentClaudeOSfixtureprep;
 exactfixtures/timing/selectors/actualproofpending. No Native/run/retry/dispatch.
 Codex0807/source24e/Claude69/Pi2567/Agy902OC11878/028WORK/016held preserved.
+
+
+### Mac bounded capture/error-evidence source ready original review — developer/1
+
+[Approved minimum correction](../../../../probes/TASK-028/macos-file-capture.md), [controls](../../../../probes/TASK-028/macos-file-capture-controls.json), before/after stdio counter. BothMacboundaries private0600 TemporaryFile capture/one exactROOTwait/sameexisting groupcleanup; fixed-fstat-size pread does not wait inheritedEOF/move writer offset/read future bytes. Exactbytes/nonzero/partialtimeout/originalexceptionidentity+cause+budget preserved; cleanupfailure cannotpass. ALLcallerknownNative/lifecycle/lease/oracles unchanged/rootcapture notcleanupPASS. ExistingMac--report typedinfraerror4/no fabricatedcasecounts/stage; reportwritefailure cannotreplaceoriginal; Linuxrest AST/defaultspawn/cleanup restored, timings/workflows/Codexcase/product unchanged.4075Python PASS18NativeDeselected90.67%119.79/Ruffformat6/workflowlintPASS;191focusedPASS8.64 includesordinarydetachedholder/root0beforeafter/controlledholderkernel0/privatebytes/errorprivacy. Initial56 legacy-mock/expectation failures corrected, no Native claim. Originalreviewbeforemanageractual/no budgetincrease/retry/localNative/pushdispatch. SeparateClaudecapsule2OSprep UNCOMMITTED; metadata69/foreground890partialaccepted. Sourcefix nothistorical47069871873 causeverdict;0807/34b/priorSDKproofs preserved/TASK028WORK/016held/LICENSE.

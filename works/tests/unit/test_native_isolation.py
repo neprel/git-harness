@@ -198,9 +198,9 @@ def test_mac_confined_python_runner_cleans_owned_child_without_fabricating_trace
     monkeypatch.setattr(native_isolation, "verify_isolation", lambda: checks.append(True))
     spawn = Processes.spawn
 
-    def observed_spawn(self, argv):
+    def observed_spawn(self, argv, **kwargs):
         assert checks == [True]
-        child = spawn(self, argv)
+        child = spawn(self, argv, **kwargs)
         children.append(child)
         return child
 

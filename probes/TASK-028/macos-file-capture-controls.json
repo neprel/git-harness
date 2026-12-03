@@ -1,0 +1,38 @@
+{
+  "baseline": "91c66fd3",
+  "Native_case_root_guard_lifecycle_lease_oracles_unchanged": true,
+  "all_timing_helpers_and_workflows_unchanged": true,
+  "Linux_and_rest_isolation_module_AST_unchanged": true,
+  "Linux_and_rest_runner_AST_unchanged": true,
+  "existing_group_cleanup_AST_unchanged": true,
+  "mac_capture_boundaries": [
+    "audited_controller",
+    "outer_confined_pytest"
+  ],
+  "capture": "private600 regular files; one root wait same timeout; fixed fstat-size pread snapshot/no shared offset changes",
+  "original_exception_identity_and_timeout_preserved": true,
+  "infra_error_reports": "Mac only/exit4/known error type and scope/no case counts or Native stage",
+  "native_client_invocations": 0,
+  "source_sha256": {
+    "tests/support/workspace.py": "0a9ad6a6d27ccaf1364ad945bc9781afe45328817bafd50c1c20e82016739d98",
+    "tests/support/native_isolation.py": "896f39b60230a686526dc2dfd096e98399f9da0dfd422e6da784370fd74be703",
+    "scripts/run_native.py": "25cd5b89de9f1fd1e01a3f4cec7f062c8241669ba6988bffc4b5474dff4fe91f"
+  },
+  "workspace_module_AST_restored_after_removing_capture_and_restoring_identical_default_stdout_stderr": true,
+  "focused_controls": {
+    "passed": 191,
+    "seconds": 8.64
+  },
+  "full_python": {
+    "passed": 4075,
+    "native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.67,
+    "branch_measurement": true,
+    "seconds": 119.79,
+    "log_sha256": "628e3a76d50453cc9c540927f143e275c0ace34972195deac5509f524b3f6298",
+    "log_bytes": 44733
+  },
+  "ruff_files": 6,
+  "format_files": 6
+}

@@ -1,3 +1,24 @@
+# CURRENT TASK028 Mac capture+error evidence correction ready original review
+
+macos-file-capture.md+controls.json / beforeafterstdio experiment. Approved
+BOTHDarwinboundaries private0600 TemporaryFile+one ROOTwait exactbudget/same
+groupcleanup. Boundedfstatsizepread/no writer-offset or EOF dependence; bytes/
+nonzero/partialtimeout/originalexceptionidentity+cause preserved, optional
+cleanup/read/close failure can'treplaceoriginal; cleanupfailurecan'tpass.
+Macexisting--report typedinfraerror4/unknowncasecounts+Nativephase/no rawdata.
+Linux/rest runner-isolation/defaultspawn/cleanup AST restored; ALLtimings/
+workflows/Codexcase/product unchanged, callerNativeoracles retained/root0not
+cleanupPASS.4075PythonPASS18NativeDeselected90.67%119.79/Ruffformat6/lintPASS;
+191focusedPASS8.64/actualordinarydetachedstdio+controlledkernel0exit+privacy.
+Originalreviewthenmanageractualonly; NOtimingincrease/retry/localNative/push.
+Codex47069871873 exact24e remainsouter1134FAIL/artifact0/raw34605Bd118; cause
+unknown/no Native/innerexpiryfacts. 0807/34b preserved. ClaudeMetadataf202/69
+andforegroundeb0/890 partialSOURCEaccepted;2ClaudecapsuleOSprep stillUNCOMMITTED
+(no timingchangeyet), separatefromthisCodexinfrafix. Next originalreview plus
+continuecoherentClaudefixture/timings/Channels minimumOSobservations.
+Pi2567Agy902OC11878accepted;028WORK/CodexClaude+cyclepending/016HELD/LICENSE.
+No newagents/threads/run/retry/archive/release.
+
 # CURRENT TASK028 Darwin commonforeground source ready review; capturefix in progress
 
 ApprovedcommonTmux knownPIDBSDINFO136/getSID mapsSAMEexistingkernelguardfacts.

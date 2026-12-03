@@ -4,6 +4,7 @@ import os
 import signal
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 
@@ -53,17 +54,64 @@ class Processes:
         self.children: list[subprocess.Popen] = []
 
     def spawn(self, argv: list[str], **kwargs) -> subprocess.Popen:
+        kwargs.setdefault("stdout", subprocess.PIPE)
+        kwargs.setdefault("stderr", subprocess.PIPE)
         process = subprocess.Popen(
             argv,
             cwd=self.workspace.work,
             env=self.workspace.environment,
             start_new_session=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
             **kwargs,
         )
         self.children.append(process)
         return process
+
+    def capture(self, argv: list[str], *, timeout: float) -> subprocess.CompletedProcess:
+        """Bound root wait independently of descendant stdio; not a cleanup receipt."""
+        failure = None
+        try:
+            with (
+                tempfile.TemporaryFile(dir=self.workspace.work) as output,
+                tempfile.TemporaryFile(dir=self.workspace.work) as errors,
+            ):
+                process = self.spawn(argv, stdout=output, stderr=errors)
+                try:
+                    process.wait(timeout=timeout)
+                except BaseException as error:
+                    failure = error
+                try:
+                    self.close()
+                except Exception as error:
+                    if failure is None:
+                        failure = error
+                    else:
+                        failure.add_note("Owned cleanup also raised " + type(error).__name__)
+                stdout = stderr = None
+                try:
+                    output_size = os.fstat(output.fileno()).st_size
+                    error_size = os.fstat(errors.fileno()).st_size
+                    stdout = os.pread(output.fileno(), output_size, 0)
+                    stderr = os.pread(errors.fileno(), error_size, 0)
+                    if len(stdout) != output_size or len(stderr) != error_size:
+                        raise OSError("Process capture snapshot is incomplete")
+                except Exception as error:
+                    if failure is None:
+                        failure = error
+                    else:
+                        failure.add_note("Capture read also raised " + type(error).__name__)
+                if failure is not None:
+                    if isinstance(failure, subprocess.TimeoutExpired):
+                        if stdout is not None:
+                            failure.output = stdout
+                        if stderr is not None:
+                            failure.stderr = stderr
+                    raise failure
+                return subprocess.CompletedProcess(argv, process.returncode, stdout, stderr)
+        except Exception as error:
+            # Optional spool teardown cannot replace the original wait/cleanup error.
+            if failure is not None and error is not failure:
+                raise failure from failure.__cause__
+            raise
 
     def _signal_group(self, process, signum):
         try:
