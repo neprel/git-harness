@@ -1,0 +1,54 @@
+{
+  "pinned_sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c",
+  "labels": [
+    {
+      "label": "Use this MCP server",
+      "offset": 218033521
+    },
+    {
+      "label": "Use this and all future MCP servers in this project",
+      "offset": 218033563
+    },
+    {
+      "label": "Continue without using this MCP server",
+      "offset": 218033641
+    }
+  ],
+  "bounded_source_ranges": [
+    {
+      "start": 218033371,
+      "end": 218033826,
+      "sha256": "2da1d6ef84cd06a383171e7d70b768d2c85e8586f7901e4eb13c39940f6630d4"
+    },
+    {
+      "start": 217939531,
+      "end": 217942600,
+      "sha256": "6e515ba109d69de2766005a12d77b2aceb181858040d6bb7f4ec45e935a31c00"
+    },
+    {
+      "start": 217901755,
+      "end": 217905700,
+      "sha256": "f8bc98c14c3f95387ab4552749d48233958ae3fd86d473edbaee7af65ad7b3ca"
+    },
+    {
+      "start": 201440680,
+      "end": 201440850,
+      "sha256": "385595fbe4993f90125e5c361222dbe279e4c612fa539ffcb7e4ef5a978367e2"
+    },
+    {
+      "start": 217907823,
+      "end": 217913800,
+      "sha256": "ec2a574344a8e4ce3024e15e7db09c4e25e2cca08df2c2eacca8994c3a528376"
+    }
+  ],
+  "default_focus_no": true,
+  "classic_pointer_U276F": true,
+  "classic_focus_gap_columns": 1,
+  "alternate_GY_branch_uses_number_selection": true,
+  "active_hosted_branch_proven": false,
+  "ordinary_actual_Renderer_split_UTF8_selected_index": 2,
+  "original_exact_parser_unchanged": true,
+  "input_calls": 0,
+  "native_invocations": 0,
+  "qualification": "pinned source and ordinary tmux renderer counter preserve all labels; actual missing selected label remains unexplained"
+}

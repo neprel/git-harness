@@ -1,0 +1,68 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "SOURCE REVIEW PASS; not Native/task acceptance",
+  "exact_source": "013f06cd45a5cf0abe0c18253c85c2505e218234",
+  "baseline": "84f9346c",
+  "snapshot": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-pump-chain-wui4vyg3",
+  "full": {
+    "passed": 4602,
+    "Native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.95,
+    "seconds": 128.66
+  },
+  "focused": {
+    "passed": 186,
+    "seconds": 10.0
+  },
+  "Ruff_format_files": 7,
+  "source_controls_passed": 5,
+  "positive_MESSAGE_callback_invocations": 1,
+  "worker_join_and_original_error_precedence_verified": true,
+  "ordinary_actual_View_PTY_counter_callback_exits": [
+    5,
+    0,
+    0
+  ],
+  "ordinary_actor_exits": [
+    1,
+    0,
+    0
+  ],
+  "callback_bound_seconds_unchanged": 2,
+  "requester_bound_seconds_unchanged": 0.6,
+  "pinned_data_member_hash_verified": true,
+  "ordinary_actual_Renderer_all_three_labels_and_selected_index": 2,
+  "menu_input_calls": 0,
+  "closed_owned_trace_frames_max": 64,
+  "closed_tag_bound_bytes": 2048,
+  "stdout_numeric_schema": 33,
+  "stdout_boolean_schema": 34,
+  "text_fields": 7,
+  "stdout_case_limit": 3,
+  "stdout_frame_limit": 4,
+  "stdout_bytes_limit": 16384,
+  "distribution": {
+    "runtime_files_exact_BOTH_wheel_sdist": 111,
+    "wheel_sha256": "23f04b22a122dbf9f8beb27482889923c04b4b550e6ce631abecc4be6d6ca97a",
+    "sdist_sha256": "ba2387595484ab97238fdb42697130696f1a57ba4c0e0dfec6c9fea4cd8c515c",
+    "isolated_checks": 29
+  },
+  "workflow_lint": "passed",
+  "acceptance_map": "complete",
+  "Native_client_invocations": 0,
+  "private_logs": {
+    "task028-review-pump-chain-full.log": {
+      "bytes": 55659,
+      "sha256": "0b94e9cdf5de5c42a35c4756c1f5be413ca979a18599393f07cdd6477d088538"
+    },
+    "task028-review-pump-chain-focus.log": {
+      "bytes": 261,
+      "sha256": "3e5ae75501c07d089e4424292e43ae39efaf55ef83f9981a0743ba25a5e67395"
+    },
+    "task028-review-pump-chain-dist.log": {
+      "bytes": 116,
+      "sha256": "26454150b62124d43cd36cbb6e29f9260cce2a1fde42be1f15fb1655478d79ca"
+    }
+  }
+}

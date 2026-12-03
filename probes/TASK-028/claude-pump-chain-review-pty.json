@@ -1,0 +1,45 @@
+{
+  "observations": [
+    {
+      "pumping": false,
+      "callback_exit": 5,
+      "output_bytes": 262465,
+      "actor_exit": 1,
+      "same_message_callback_bound_seconds": 2,
+      "same_requester_bound_seconds": 0.6,
+      "actual_View": true,
+      "actual_message_capture": true,
+      "accepted_Pi_pump_AST": false,
+      "corrected_Claude_pump": false,
+      "workers_joined": true
+    },
+    {
+      "pumping": "accepted-Pi",
+      "callback_exit": 0,
+      "output_bytes": 262144,
+      "actor_exit": 0,
+      "same_message_callback_bound_seconds": 2,
+      "same_requester_bound_seconds": 0.6,
+      "actual_View": true,
+      "actual_message_capture": true,
+      "accepted_Pi_pump_AST": true,
+      "corrected_Claude_pump": false,
+      "workers_joined": true
+    },
+    {
+      "pumping": "corrected-Claude",
+      "callback_exit": 0,
+      "output_bytes": 262144,
+      "actor_exit": 0,
+      "same_message_callback_bound_seconds": 2,
+      "same_requester_bound_seconds": 0.6,
+      "actual_View": true,
+      "actual_message_capture": true,
+      "accepted_Pi_pump_AST": false,
+      "corrected_Claude_pump": true,
+      "workers_joined": true
+    }
+  ],
+  "native_invocations": 0,
+  "qualification": "ordinary local Python PTY output counter; not hosted Claude causal proof"
+}
