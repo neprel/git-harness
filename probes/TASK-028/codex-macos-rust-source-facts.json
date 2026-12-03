@@ -1,0 +1,33 @@
+{
+  "sources": [
+    {
+      "repo": "openai/codex",
+      "ref": "360319d8dee62d87e2d59fc0c21805d79519cfed",
+      "path": "codex-rs/rust-toolchain.toml",
+      "url": "https://raw.githubusercontent.com/openai/codex/360319d8dee62d87e2d59fc0c21805d79519cfed/codex-rs/rust-toolchain.toml",
+      "git_blob": "d73899d67f8cef30354ae0b4f65576f425349927",
+      "bytes": 78,
+      "sha256": "913d7e9d7adcd7abfeb0c4554c39a5a57c3cf84a694bc6a6aeae038a1f6ae33b"
+    },
+    {
+      "repo": "rust-lang/rust",
+      "ref": "1.99.1",
+      "path": "library/std/src/sys/fs/unix.rs",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/1.99.1/library/std/src/sys/fs/unix.rs",
+      "git_blob": "cdd1ef6146fd93e8ab9e7a33fb5e8ad0a090866c",
+      "bytes": 85443,
+      "sha256": "61f4ef3a4b679a38182e76634f96e551ef0b21b06c5695f36187f557d1efc232"
+    },
+    {
+      "repo": "rust-lang/rust",
+      "ref": "1.99.1",
+      "path": "library/std/src/fs.rs",
+      "url": "https://raw.githubusercontent.com/rust-lang/rust/1.99.1/library/std/src/fs.rs",
+      "git_blob": "fd98f2097edb55bc70525ccafa4a42a91479ef86",
+      "bytes": 128307,
+      "sha256": "9d6d8134748d4fa301339478ed6fdeb5fa6f555d4c39a83d66aefbdf744f4054"
+    }
+  ],
+  "upstream_source_copies_in_git": 0,
+  "native_client_invocations": 0
+}

@@ -66,3 +66,50 @@ environment identity, endpoint spelling, and existing actual-fixture readiness.
 No broad platform enablement is justified by this checkpoint. Any coherent
 implementation goes to the original reviewer before manager-coordinated hosted
 native execution. No local native client, push, dispatch, release or archive.
+
+## Completed source checks and minimum proposed delta
+
+[Rust source metadata](codex-macos-rust-source-facts.json) verifies the pinned
+Codex toolchain file: channel 1.99.1. Rust's matching std unix implementation
+maps Apple File.lock to flock EX (1321–1336) and File.try_lock to flock EX|NB
+(1369–1384). This is source correspondence, not execution of the packaged client.
+
+Within the pinned coordinator module, the SID File field is private and only
+constructed by acquire. It is neither exposed nor cloned there. The local store
+clones an Arc of the guard, retaining the same owning guard until its last user
+finishes; this does not create an unlocked descriptor. All successful temporary
+SID acquisitions in publication and stale cleanup close their File while under
+coordination. Guard teardown closes its File rather than explicitly unlocking
+it; an error obtaining coordination returns and lets the field close. A failed
+acquisition never returns a guard. Together these are the concrete pinned paths
+needed for the conditional argument; no generic process behavior is inferred.
+
+[Ordinary coordinated-close control](darwin-coordinated-close.json) checks the
+primitive separately. Run `uv run --locked python
+../probes/TASK-028/check_darwin_coordinated_close.py` from `works/`. The one known
+PID's bounded libproc FD inventory contains the writer. With the observer holding
+coordination, the child's announced close attempt cannot finish, its SID FD still
+matches inode/flag and its lock conflicts. Releasing coordination allows close;
+the old FD returns EBADF while the child remains alive. Reusing that FD for a
+different locked file changes the inode. The child exits zero. This control
+does not establish packaged Codex behavior or general lock-owner attribution.
+
+Requirement → observation → minimum proposed product change:
+
+| Existing requirement | Existing native fact | Proposed Darwin-only delta |
+| --- | --- | --- |
+| Attribute the successor's exact SID writer during Core handoff | Verified pinned server before/after, exact loaded root and rollout; coordinator serializes SID acquire/close | While retaining coordination, read only that PID's bounded FD inventory and vnode metadata; require same device/inode and successful-lock flag under the pinned no-unlock/open-FD invariant |
+| Preserve current OS-process and namespace identity | Existing PID/birth, endpoint and handoff checks | Recheck candidate lifetime and captured SID/coordinator inodes around the Darwin observation; refuse unreadable, oversized or changed metadata |
+| Do not broaden ordinary availability or handoff authority | Sole expected-process caller is RegistrationAdapter.probe | Keep that call site, root/endpoint/predecessor/intent fences and Linux implementation; no loaded-root-only replacement or process census |
+
+This is a proposal for the existing helper, not a new generic ownership API or
+implemented/enabled behavior. Original review consultation 63e98d46 confirmed
+the counterexample and identified the same remaining proof obligations; it did
+not accept a positive writer implementation.
+
+The fresh pinned UDS sources are also in the metadata inventory. In
+daemon_directory.rs 14–17, Codex explicitly canonicalizes `/tmp` before joining
+its per-UID directory. Existing owned._socket_directory already does this, so
+that path needs no delta. Static Intel native SHA is already recorded in
+verified-macos-artifacts.json; remaining platform/pin/fixture changes must be
+reviewed as a coherent source scope before any manager-hosted actual run.

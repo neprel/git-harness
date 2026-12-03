@@ -1,3 +1,18 @@
+# CURRENT TASK028 Codex minimum observation proposal/source only
+
+Updated codex-macos-writer-assessment.md: pinnedRusttoolchain1.99.1 Apple
+Filelock=flockEX/trylockEXNB verified; all coordinator successfulSID Filepaths
+closeundercoordination/no exposedFile/Arcguardretention. Ordinary controlled
+knownPID inventory+closeundercoordination+EBADFwhilealive+FDreuseotherinode PASS,
+repeatJSONidentical/RuffPASS. Conditional exactpinnedserver proof proposal only,
+no product/gate/fixtureenable/native. UDS/tmpcanonicalization alreadymatches.
+Reviewer63e98d46 consultation plausibleonly/notpositiveproofaccepted.
+Manager requested requirement->nativeobservation->minimaldelta; report proposal
+then coherent implementation originalreview before hostedactual. No new generic
+framework/census/adversarialthreatmodel; retain handoff/root/endpoint/intent/
+predecessor/processbirth/Linux fences. Pi2567/Agy902OC11878 accepted;028WORK/
+CodexClaude+allfivecyclepending/016HELD/LICENSEownerfilespreserved.
+
 # CURRENT TASK028 Pi ACCEPTED2567ca8d; Codex Darwin source preparation
 
 Pi47060428300 exact04322/art15696548392 ZIPb750cf9b independently accepted

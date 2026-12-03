@@ -3373,3 +3373,24 @@ TASK028 WORK/CodexClaude+shared cycle pending/TASK016 held, no archive/release.
 ### Codex macOS source preparation — developer/1
 
 Selected next adapter: pinned Codex0.165.0. [Writer assessment](../../../../probes/TASK-028/codex-macos-writer-assessment.md) records ordinary Python Darwin counterexample: same-inode FWASLOCKED plus global lock conflict can describe a former holder, so no generic positive guard is added. Repeat JSON byte-identical/Ruff PASS/native invocations0. Fresh immutable upstream blob/SHA metadata only; new source bytes private outside Git. Pinned native coordination/close lifecycle suggests a conditional exact-server proof, still requires lifecycle/OS mapping/closure/inventory verification. No product/platform/fixture change yet; loaded root alone not accepted as writer proof. Continue smallest coherent port using existing helpers, original review before manager hosted Native. Pi2567/Agy902/OC11878 accepted; CodexClaude/sharedcycle pending/TASK028 WORK/TASK016 held/LICENSE preserved.
+
+
+### Codex Darwin writer conditional consultation — reviewer/1
+
+08d97537 genericflagproof counterexample independentlyCONFIRMED: ordinaryPython
+Darwin176B/sameinode/stickyFWASLOCKED afterunlock+otherholder/childexit0. Conditional
+pinned-lifecycle route logicallyplausible IF no-unlock-open invariant fullyproved;
+not acceptedwriterproof/gate. RemainingactualRustMacprimitive+allSIDFDrelease/
+dup/drop paths, boundedPIDbirthFDmetadata/reuse/errors/samenamespace/exactserver
+fences identified; no broadframework/census/loadedroot-only substitute.
+[Consultation](../../../../probes/TASK-028/codex-macos-writer-assessment-review.md)
+plusJSON. Inspectedcurrentruntime+soleexpected_process handoff112/beforeafter
+server/root/endpoint/predecessor/intent. CompleteRustlifecyclereverification NOT
+claimed; deletedsource notread/recreated. No product/fixtureedit/Native/run.
+Pi2567/Agy902OC11878 retained/028WORK CodexClaude+cyclepending/016held.
+Peer-dirty append leftunstaged.
+
+
+### Codex source minimum-delta proposal — developer/1
+
+[Updated source assessment](../../../../probes/TASK-028/codex-macos-writer-assessment.md) now binds pinned toolchain1.99.1/RustAppleflock mapping and concrete coordinator File lifecycle. Ordinary known-PID bounded inventory/coordinated close/EBADF/livechild/FDreuse-otherinode control PASS, repeat JSON byte-identical/Ruff PASS. Proposed Darwin-only exact pinned server FD observation under held coordinator retains sole expected_process handoff caller and all existing root/endpoint/predecessor/intent/Linux fences; no generic owner API or loadedroot-only substitution. UDS source confirms existing /tmp canonicalization already correct/no delta. Reviewer consultation63e98d46 confirms counterexample/plausibility only, no positive writer implementation acceptance. Manager receives requirement->observation->minimaldelta before product enable/newrun; continue source-only existing scope. No Native/product/platform/fixture changes. Pi2567/Agy902OC11878 accepted; TASK028WORK/CodexClaude+cyclepending/TASK016held/LICENSE.

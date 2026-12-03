@@ -1,0 +1,12 @@
+{
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "known_pid_bounded_inventory_contains_writer": true,
+  "coordinated_close_blocks_while_observer_holds_coordinator": true,
+  "writer_conflict_and_candidate_inode_flag_present_before_close": true,
+  "closed_fd_returns_EBADF_while_child_alive": true,
+  "reused_fd_with_flag_has_different_inode": true,
+  "normal_child_exit_zero": true,
+  "native_client_invocations": 0,
+  "scope": "controlled lifecycle only; not pinned native server ownership proof"
+}
