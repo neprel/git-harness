@@ -1,3 +1,27 @@
+# CURRENT Claude47120262697 FAILED; artifact+closedstdout saved ONCE, review next
+
+Exacte4e1a673f231d657b592ca58fd3a1724266f727d/attempt1 completedFAIL:
+Mac144302089713/Linuxskip144302093595/artifact15729347022 ZIP1107B
+SHAe6816344a555f724dd1fb8efbcba861f61419866ffa4d2b4f37cf488e8583be0.
+3tests3fail0error0skip/exit1/raw261.42s. Private0600raw42755B
+SHAe079e47b2eb368bc10b23b17c193d9f7b12240203302ed98b5172c734cfae1b7.
+FreshcollectorFINALIZED/evidencehosted-intel-claude-closed-stdout/
+DO NOTrerun O_EXCLcollector. ONEvalidstdoutrecord matchesartifactfields,
+0malformed ->diagnostictransportworked, NOTNativeacceptance.
+ChannelsTimeout671 overallonboard/controller1/latestselectedcall1read_registration/
+group4GitHarnessError/immediateFileNotFoundcause/selectedFalse/no predicate.
+Registrationunavailable ATTHATREAD; why/ever-neverpublished unknown.
+Lastwait650 NOT8s-timeoutproof/6controllerflags+shortcuts NOTconsentreceipt.
+Ordinary/importedTimeoutcontroller572 wait_empty/audited1; x2y37/uppertrue/
+emptyfalse/lowerfalse/footertrue, earlieronboardflagsnotnecessarilysameframe.
+NOprobe-stage/registrationreason/rawscreen/UI-correction inferred there.
+Source-mapping.json binds exactregions/hash. Originalreview+managernextscope;
+no guessedproductfix/newUIinput/query/budget/retry. Taskupdate thennotify.
+Codexc085+Agy902OC11878Pi2567 acceptedNOreplay. Cycleea273 sourceacceptedb6,
+NOcycleactualuntilClaudeaccepted +managercoherentselection/scope.
+Prior2ee3FAIL/uploadENOTFOUND/API0 innerfactsSTILLunknown/allolderfails kept.
+TASK028WORK/016held/ownerAGENTS-LICENSEfac6-managerHANDOFFexcluded/peerappendskept.
+
 # CURRENT Claude exact47120262697 RUNNING; fresh collector prepared, NOT finalized
 
 ManagerONEClaudeclosedstdout validation47120262697 exact

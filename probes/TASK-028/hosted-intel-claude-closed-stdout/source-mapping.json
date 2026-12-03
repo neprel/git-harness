@@ -1,0 +1,51 @@
+{
+  "head_sha": "e4e1a673f231d657b592ca58fd3a1724266f727d",
+  "source_sha256": {
+    "works/tests/native/claude/controller.py": "c5e17ed20c6f1bb230781cc05a10176bcc23ce15a28883a03063ffc0b1238e56",
+    "works/tests/native/claude/channel_controller.py": "58caa1fc5eadf0dbcce154c18ff906dc8c039e399b3240a78c1864ea8f72f4a2",
+    "works/src/git_harness/session.py": "59ad11b4dd9b2fe9c5c4642c230d885075f3c840c8d63f49c65b79a48209d0de"
+  },
+  "channels": {
+    "final_timeout": {
+      "file": "channel_controller.py",
+      "line": 671,
+      "region": "overall onboard consent/readiness deadline"
+    },
+    "last_wait_call_line": 650,
+    "last_wait_call_not_proof_of_failing_transition": true,
+    "selection_error_at_call": {
+      "value": 1,
+      "meaning": "read_registration(target), before owner/native/endpoint reads"
+    },
+    "selection_error_group": {
+      "value": 4,
+      "meaning": "GitHarnessError"
+    },
+    "selection_missing_file_cause": true,
+    "registration_read_source": "session.py read_registration catches FileNotFoundError from opening target.path and raises invalid from it; validate_registration is in-memory schema parsing",
+    "selection_observed": false,
+    "registration_absent_at_latest_observed_read": true,
+    "ever_or_never_published": "unknown",
+    "publication_failure_cause": "unknown"
+  },
+  "ordinary_and_imported": {
+    "final_timeout": {
+      "file": "controller.py",
+      "line": 572,
+      "region": "Scenario.wait_empty overall startup readiness deadline"
+    },
+    "exact_public_probe_or_registration_failure_cause": "not established by these bounded facts",
+    "composer_wait_frame": {
+      "cursor_x": 2,
+      "cursor_y": 37,
+      "upper_border": true,
+      "empty_prompt": false,
+      "lower_border": false,
+      "known_footer": true
+    },
+    "onboarding_step_flags_may_precede_wait_frame": true,
+    "frame_contents_or_UI_correction": "unknown; not reconstructed from scalar predicates"
+  },
+  "stdout_projected_fields_equal_artifact": true,
+  "previous_run_inner_facts_not_retroactively_recovered": true
+}

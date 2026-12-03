@@ -1,0 +1,51 @@
+{
+  "run_id": 47120262697,
+  "head_sha": "e4e1a673f231d657b592ca58fd3a1724266f727d",
+  "job_id": 144302089713,
+  "raw_sha256": "e079e47b2eb368bc10b23b17c193d9f7b12240203302ed98b5172c734cfae1b7",
+  "records": [
+    {
+      "log_line": 406,
+      "facts": [
+        {
+          "case": "claude-channels",
+          "error_type": "TimeoutError",
+          "error_file": "channel_controller.py",
+          "error_line": 671,
+          "controller_exit": 1,
+          "audited_exit": null,
+          "frames": [],
+          "observation": {
+            "selection_error_at_call": 1,
+            "selection_reject_predicate": null,
+            "selection_error_group": 4,
+            "wait_call_line": 650,
+            "selection_missing_file_cause": true,
+            "selection_observed": false
+          }
+        },
+        {
+          "case": "claude-imported",
+          "error_type": "TimeoutError",
+          "error_file": "controller.py",
+          "error_line": 572,
+          "controller_exit": null,
+          "audited_exit": 1,
+          "frames": [],
+          "observation": {}
+        },
+        {
+          "case": "claude-ordinary",
+          "error_type": "TimeoutError",
+          "error_file": "controller.py",
+          "error_line": 572,
+          "controller_exit": null,
+          "audited_exit": 1,
+          "frames": [],
+          "observation": {}
+        }
+      ]
+    }
+  ],
+  "unavailable_marker_lines": 0
+}
