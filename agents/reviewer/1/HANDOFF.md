@@ -1,5 +1,17 @@
 # Current reviewer handoff
 
+CURRENT TASK028 Claudeactual47163327396 NOT ACCEPTED exact436a5cdb/attempt1.
+Review probes claude-optional-start-actual-review.md/json. Mac144456523836FAIL/
+Linux144456527083skip/art15755387380 ZIP1552 sha0c6619a7/byteequalpeer, rawprivate
+0600 45429B shaf1e69f7a; ONEstdout exactemitterprojection;3FAIL263.46/exit1.
+Ordinary/import now cached ownerpresent/alive+available/safeterminal/foreground
+TRUE/startuppendingFALSE then TimeoutExpired subprocess.py1253/audited1;
+command/phase UNAVAILABLE/no rootcause. Channels onboard672TimeoutError/latest
+registrationreadcall1 immediateFNF/False/nopredicate/MAIN0reject0; no consentreceipt.
+AbsentprocStart shape one known snapshot each/NOTfullbirth-time proof. Source61eb
+accepted/oldFAILs+fourcomponentacceptances retained/cycleGATEDClaude/028WORK016held.
+TaskappendUNSTAGED preserve nextpeer metadata. No retry/Native/productedit.
+
 CURRENT TASK028 exacta18ccc24 optional-token SOURCE REVIEW PASS under approved
 8e479277 limited guarantee. probes/TASK028 claude-optional-start-review.md/json,
 ordinary/source JSONs+review_optional_start_ordinary.py. Immutable4376PASS135.68/
