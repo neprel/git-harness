@@ -1,0 +1,15 @@
+{
+  "source_revision": "2bb4e1cd",
+  "isolated_controller_exit": 1,
+  "exception": "ModuleNotFoundError: No module named 'tests'",
+  "fails_before_environment_or_native_lookup": true,
+  "test_root_only_helper_control_exit": 0,
+  "helper_runner": 1134,
+  "native_client_invocations": 0,
+  "finding": "R1",
+  "reviewer": "reviewer/1",
+  "executor": "developer/1",
+  "verdict": "return partial coherent source for correction; do not dispatch native",
+  "full_suite": "still running at initial finding",
+  "lint_format_workflow_build_distribution": "lint/format37 and build/distribution29 passed; workflow result pending collection"
+}
