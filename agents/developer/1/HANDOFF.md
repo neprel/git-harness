@@ -1,3 +1,25 @@
+# CURRENT Codex47113300667 actual PASS saved; shared-cycle implementation WIP
+
+Codex exact3ff actualSUCCESS:1test0fail0error0skip/exit0/raw135.73s.
+Mac144277502428/Linuxskip144277505982/artifact15724271443/ZIPefed38f31431fa1a95edba134ceb3dee85a29b88e60e73e6682eff10974a4269.
+Evidencehosted-intel-codex-existing-progress savedONCE/raw0600 35833B
+SHAe4162778a8decd6bc65fe47b8392d843a92750f02a102ea9ffd5bfd8368a7408.
+DO NOT reruncollector. Originalreview+manager notificationnext; prior3outer
+causesstillUNKNOWN/no standaloneperviewcleanupreceipt/no retroactiveacceptance.
+ManagerAPPROVEDcycle4e3policy: P15/CLI20/start45/completion20/close35,
+active1362/capsule1427/outer1542 BOTHOS/Linuxserial110/futurecycleONLYMac50.
+NOcycleactualuntilCodexANDClaudeactualaccepted. Cyclecode currentlyUNCOMMITTED:
+OSgates/pins/canonicalpaths/Macexistingconfinementlabel; operation deadlines
+clampedglobal/normalrunonlypositivepolicy/diagbudgetsunchanged, seedparam15.
+218focusPASS1.12/whole5moduleASTreversalsPASS; fullPython suiteRUNNING
+/tmp/task028-cycle-full.log. Initial12focusFAIL retained outdatedseedfakekwargs
+andoldouter120 expectation; fixedfixtures only. Needmeaningfulcontrols/docs/
+verification/fullPASS/scopedcommit->ORIGINALreview, no replay/newframework.
+Current3ffCodex actualEXCLUDEScycleWIP; MacworkflowcurrentlyCodex30unchanged,
+Linuxjob110WIPonly. Claude2ee3FAIL/uploadfoundONEthenENOTFOUND/API0 retained
+5cb/0b90/bb7rawqualification; innerunknown/no Nativeforupload. Preservepeer
+TASK028appends/rootLICENSEfac6/ownerAGENTS+managerHANDOFFexcluded/028WORK/016held.
+
 # CURRENT Codex47113300667 RUNNING; shared-cycle source proposal ready disposition
 
 ManagerONECodex actual47113300667 exact3ff197ffd33409d231e7f8949be6e265bd184032

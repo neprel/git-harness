@@ -4358,3 +4358,13 @@ run unchanged, no accepted-component replay/new workflow/input/matrix.
 
 
 Claude471103 raw-versus-runner followup permanager: retainedraw hasZEROoccurrences of allfiveclosedselectionkeys/failure_facts/native_runner_report_unavailable/native_isolation_unavailable; pytestreportdictrepr visiblyabbreviated. Executedcapture fixed-fstat fullsnapshot/exactlengthcheck andrunnerwholedecodedstdout/stderr haveNOtailcap; innerJSONstillunavailable/no innercause inferred. AdjacentassessmentJSON/docupdated, no Native/query/retry/sourcechange. Reviewer0b90 disposition retained.
+
+
+### Manager shared-cycle source policy disposition
+
+Native manager/1 explicitly approved4e3 minimumOSgates/pins/canonicalpaths/existingMacconfinementlabels/no productchanges; SAME6views5switches12events/alloracles. Selectedpositive15/CLI20/start45/completion20/close35/C1362/capsule1427/outer1542 BOTHOS. Existingoperation-startdeadlinesclampedONEglobal, NEVERresetpoll/retry/no schedulerframework. Preserveecho5/renderer2/forced3/unmappeddiagnostics/POST9+existingdiscoveryGET. Linuxserialjob110 selected(5560+old847reserve); futurecycleONLYMac50 selected(2793composition). Sourceonlyimplementation+controls/originalreview first; NOcycledispatch untilCodexANDClaudecomponentactualaccepted. CurrentCodex3ffactual47113300667 unchanged/no acceptedcomponentreplay/newworkflowinput/SLAclaim. No new owner permission requested or needed for this approved test-only scope.
+
+
+### Codex existing-progress exact actual result — developer/1 submission
+
+[Evidence/assessment](../../../../probes/TASK-028/hosted-intel-codex-existing-progress/assessment.md).47113300667 attempt1 exactreviewed3ff197ffd33409d231e7f8949be6e265bd184032 SUCCESS; Mac144277502428 prep/native/uploadPASS, Linux144277505982 skipped. Artifact15724271443 ZIP SHA256efed38f31431fa1a95edba134ceb3dee85a29b88e60e73e6682eff10974a4269 exactAPIdigest/solemacos-codex.json. DarwinIntel/Codex0.165.0 expectedhashlock/Node22.19.0 expectedbinaryarchive;1test0fail0error0skip/exit0/raw135.73s/failurefacts[]observations[]. Private0600raw35833B SHA256e4162778a8decd6bc65fe47b8392d843a92750f02a102ea9ffd5bfd8368a7408 savedonce. ExactmappedoriginalCorecasepass withalloriginal4views/6MAIN/titleHTTPbounds/exits[0,5,0,0]/history-lifecycle-ownership-uncertainty-cleanup-oracles mandatory; artifactNOTstandaloneper-viewreceipt/previouscauseproof. No incompleteprogresssnapshotneededonsuccess; all3oldouter1134causes stillUNKNOWN. Originalreviewpending/no selfapproval. Sharedcycle WIP excludedfromexecuted3ff/no cycleactual untilClaudealsoaccepted. All3ClaudeFAILs andAgy902OC11878Pi2567 retained/TASK028WORK/016held/LICENSE/peerappends preserved. NOdeveloperNative/pushdispatch/retry.
