@@ -1,3 +1,19 @@
+# CURRENT managerONEactual47206733910 RUNNING exactb56c1dd7; freshcollectorREADY
+
+Exactb56c1dd70c1a95f22c6892e3bf8133b0ee5541a8 attempt1/
+Mac144612861004active/Linux144612863538directskip. Source013facceptedb56c.
+Fresh /tmp/task028-save-claude-message-pump-result.py syntaxchecked/UNEXECUTED
+untilcompleted. SaveONCE probes/TASK-028/hosted-intel-claude-message-pump +0600
+O_EXCL /tmp/task028-intel-claude-message-pump-native.raw; thenFINALIZED NEVERrerun.
+Executed9pureconstants3helpers json/re supportsframesinside2048Btag; exactemitter/
+textvalidationbothboundaries33numeric34bool7text/minmax/3case4frame16KiB. Verify
+runheadattemptjobs/platform/artifactdigest/soleJSON/counts/agreement/rawhashmode.
+No fixtureimports/projectionqueries/Native/pushdispatch/retry/sourcechange/extra
+tests. AlloldcollectorsFINALIZED. Taskupdated; native managerready; afterfinal
+result+task notify ORIGINALreviewer+manager exactevidence. Oldactual4720183FAIL
+0a3b/oldFAILs/fourpasses/sourceacceptances/028WORK016held/cycleGATED/LICENSEfac6/
+ownerpeerchanges preserved.
+
 # CURRENT MESSAGE pump/ownedtrace source ACCEPTEDb56c1dd7
 
 Exact013f06cd SOURCEACCEPTEDb56c1dd7 originalreviewer/1. Independent4602PASS

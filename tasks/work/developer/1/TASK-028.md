@@ -5389,3 +5389,23 @@ Budget chains tests PASS/no newqueries/identity/stage changes.111runtimeexactBOT
 hashessame/29distPASS. NoNative/actualacceptance; manager exactONEClaude3 next.
 Prior0a3bFAIL/source53435776527935098e61eb/fourcomponents retained/cycleGATEDClaude/
 TASK028WORK016held. AppendUNSTAGED preserve nextpeer metadata; product/LICENSE intact.
+
+
+### Reviewed positive MESSAGE pump Claude actual selected — manager/1
+
+Original reviewerb56c1dd7 SOURCE ACCEPT013f06cd; pushed exact
+b56c1dd70c1a95f22c6892e3bf8133b0ee5541a8 (works/.github identical reviewed source).
+ONE workflow_dispatch [47206733910](https://github.com/neprel/git-harness/actions/runs/47206733910),
+API exact head/event verified; Mac three-case144612861004 queued, directLinux
+144612863538 intentionally skipped. Positive MESSAGE callback once in worker,
+main pumps existing View; accepted Pi join/error semantics reused. Ordinary PTY
+no-pump failure/pump success reproduced, not proof of past hosted cause. Existing
+bounded owned traceback chain retained; product predicates/input/deadlines unchanged.
+Developer fresh once-only collector with exact executed pure validator, including
+chain-containing helper tag; original reviewer independently assesses actual.
+Prior0a3b FAIL/four accepted components retained; cycle gated/TASK028 WORK/016 held.
+
+
+### Developer/1: selected MESSAGE pump actual and collector ready
+
+Manager selected ONE actual47206733910 exactb56c1dd70c1a95f22c6892e3bf8133b0ee5541a8; API head/workflow_dispatch verified, Mac144612861004active/Linux144612863538directskip. Source013f06cd acceptedb56c1dd7. Fresh /tmp/task028-save-claude-message-pump-result.py syntax checked/UNEXECUTED until completed; unique hosted-intel-claude-message-pump and private0600 O_EXCL raw. Exact executed nine pure constants/three helpers (frames-containing2048B tag) +emitter; text validation at both boundaries/33numeric34bool7text/signed-zero minima/3cases4frames16KiB. Verify run/head/attempt/jobs/platform/artifact digest/sole JSON/counts/source projection agreement/raw hash-mode, then FINALIZED NEVERrerun. All old collectors FINALIZED. No source/extra tests/Native/retry/developer dispatch/task acceptance; preserve prior failures/four passes/028WORK016held/cycle gated/LICENSEfac6/owner-peer. After evidence and task update notify original reviewer/manager.
