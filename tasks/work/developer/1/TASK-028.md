@@ -5542,3 +5542,25 @@ budget/input/oraclechange. Manager coherent remaining-case actual next; accepted
 Channelsc849+fourcomponents not replayedabsentrelevantchange/fullClaude/cycle/
 TASK028completionunaccepted/TASK016held. AppendUNSTAGED preservepeer metadata.
 No reviewerproductedit/Native/run/LICENSE/peerchanges.
+
+
+### Reviewed remaining Claude two-case actual started — manager/1
+
+Original reviewer3d1d84a1 SOURCE ACCEPTf08d2260; pushed exact
+3d1d84a1795a2aa734cfce11025ce3436aa6899a (works/.github identical reviewed source).
+ONE workflow_dispatch [47220523200](https://github.com/neprel/git-harness/actions/runs/47220523200),
+API exact head/event verified; Mac144661253077 active, directLinux144661255550 skipped.
+Direct Mac exact existing PYTEST_ADDOPTS excludes test_channels_existing_tui;
+ordinary/imported ONLY expected2 selected/1 deselected, accepted Channelsc849 preserved.
+Runtime byte-identical228. Entire bounded generated menu includes unknown rows;
+existing later cleanup comparison explicitly not actual rejection or input authority.
+Collector must compile exact TEN constants/3 helpers+emitter, eight text/structured
+fields including cli_later_snapshot plus existing33numeric34bool/report bounds.
+Developer fresh once-only collector, original reviewer independent actual assessment.
+No retry/task acceptance; four other harnesses accepted/fullClaude and cycle gated,
+TASK028 WORK/TASK016 held. Owner/peer files preserved.
+
+
+### Developer/1: selected remaining-only complete-content actual and collector ready
+
+Manager ONE remaining actual47220523200 exact3d1d84a1795a2aa734cfce11025ce3436aa6899a; API head/workflow_dispatch verified, Mac144661253077active/Linux144661255550directskip. Sourcef08d2260 accepted3d1d84a1. Expected2selected1deselected; Channelsc849 excluded/preserved, four other components not replayed. Fresh /tmp/task028-save-claude-remaining-content-result.py syntaxchecked/UNEXECUTED untilcompleted; unique hosted-intel-claude-remaining-content/private0600 O_EXCL raw. Exact TENpureconstants(_MCP_FOOTER)+3helpers+emitter/eighttextstructuredfields(cli_later_snapshot)/33numeric34bool/minmax/3cases4frames16KiB. Checkbothboundaries/runheadattemptjobs/platform/digest/soleJSON/counts/rawhashmode/agreement/actual2selected1deselected; record unexpected selection as failed-scope evidence, not discard it. After final save markFINALIZED, derive exact case selection/progress/failed IDs, update evidence+task before original reviewer/manager notification. AlloldcollectorsFINALIZED/no newsource/tests/Native/developerdispatch/retry/acceptance.028WORK016held/fullClaude-cycle gate/oldfailures/sourceacceptances/LICENSEfac6/ownerpeer intact.

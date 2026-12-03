@@ -1,3 +1,20 @@
+# CURRENT managerREMAINING2actual47220523200 RUNNING exact3d1d84a1; collectorREADY
+
+Exact3d1d84a1795a2aa734cfce11025ce3436aa6899a attempt1/
+Mac144661253077active/Linux144661255550directskip. Sourcef08daccepted3d1d.
+Fresh /tmp/task028-save-claude-remaining-content-result.py syntaxchecked/UNEXECUTED
+untilcompleted. SaveONCE probes/TASK-028/hosted-intel-claude-remaining-content
++0600O_EXCL /tmp/task028-intel-claude-remaining-content-native.raw; thenFINALIZED.
+ExactTENconstants(_MCP_FOOTER)+3helpers/emitter/EIGHTtextstructuredfields incl
+cli_later_snapshot +33numeric34bool/minmax/3case4frame16KiB. Validatebothbounds,
+expectedreport2selected/log1deselected (recordmismatch ratherthanthrowawayfail),
+runheadattemptjobs/platform/digest/soleJSON/counts/agreement/rawhashmode. After
+result identifyordinary/imported+Channelsdeselected fromexecutedsource/progress/
+failedIDs. Channelsc849/fourothers preserved/NOTreplay. AlloldcollectorsFINALIZED.
+Taskupdated/managerready native. No source/extra tests/Native/developerpushdispatch/
+retry/acceptance. Afterfinalevidence+task notify ORIGINALreviewer+manager exact.
+028WORK016held/fullClaude-cycleGATED/oldFAIL/sourceacceptances/LICENSEfac6/peer intact.
+
 # CURRENT complete-content/remaining-selector SOURCE ACCEPTED3d1d84a1
 
 Exactf08d2260 SOURCEACCEPTED3d1d84a1 originalreviewer. Independent4645PASS
