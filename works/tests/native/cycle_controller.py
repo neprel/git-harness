@@ -41,6 +41,7 @@ from tests.native.claude.channel_controller import View as ClaudeView
 from tests.native.cycle_profiles import prepare, seed_source
 from tests.native.cycle_protocol import ORDER, REPLIES, USERS
 from tests.native.cycle_provider import provider
+from tests.support.acceptance import cycle_timing
 
 
 def controlled_view(frame, environment):
@@ -185,7 +186,27 @@ class Cycle:
         self.report = {"scope": "one five-switch Core cycle; no native pair matrix", "phases": []}
         self.responses = set()
 
-    def cli(self, *args, timeout=15):
+    def remaining(self, maximum):
+        left = self.deadline - time.monotonic()
+        if left <= 0:
+            raise TimeoutError("finite cycle observation expired")
+        return min(maximum, left)
+
+    def operation_deadline(self, seconds, fallback):
+        if getattr(self, "timing", None) is None:
+            return fallback
+        return time.monotonic() + self.remaining(seconds)
+
+    def positive_timeout(self):
+        if getattr(self, "timing", None) is None:
+            return 3
+        return self.remaining(self.timing["default"])
+
+    def cli(self, *args, timeout=None):
+        if timeout is None:
+            timeout = self.timing["command"] if getattr(self, "timing", None) else 15
+        if getattr(self, "timing", None):
+            timeout = self.remaining(timeout)
         result = subprocess.run(
             [sys.executable, "-I", "-B", "-m", "git_harness", *args],
             cwd=self.cwd,
@@ -368,7 +389,11 @@ class Cycle:
             scope = claude_managed.scope(native)
             claude_managed._owned(native, scope)
             observed = claude_metadata.observe(
-                scope["home"], owner.process.pid, native.session_id, native.launch_directory, 3
+                scope["home"],
+                owner.process.pid,
+                native.session_id,
+                native.launch_directory,
+                self.positive_timeout(),
             )
             if read_registration(self.target) != data or registered_owner(self.target, data) != (
                 owner,
@@ -381,7 +406,7 @@ class Cycle:
             }
             return observed.status == "idle"
         state = HARNESSES[native.harness].probe(
-            ProbeRequest(native, 3, registration_path=self.target.path)
+            ProbeRequest(native, self.positive_timeout(), registration_path=self.target.path)
         )
         if isinstance(state, ProbeResult):
             self.report["last_probe"] = {
@@ -412,9 +437,17 @@ class Cycle:
 
     def enter(self, name, actions, seen, value, until, *, paste=True):
         if name == "claude":
-            self.wait(name, actions, seen, self.claude_empty_input, until)
+            self.wait(
+                name, actions, seen, self.claude_empty_input, self.operation_deadline(20, until)
+            )
         if name == "antigravity":
-            self.wait(name, actions, seen, lambda frame: input_equals(self.view, frame, ""), until)
+            self.wait(
+                name,
+                actions,
+                seen,
+                lambda frame: input_equals(self.view, frame, ""),
+                self.operation_deadline(20, until),
+            )
         closing = None
         if not paste:
             closing = {
@@ -429,7 +462,11 @@ class Cycle:
         if closing is not None:
             closing["actions"].append("typed")
         self.wait(
-            name, actions, seen, lambda frame: value in frame, min(until, time.monotonic() + 5)
+            name,
+            actions,
+            seen,
+            lambda frame: value in frame,
+            self.operation_deadline(5, min(until, time.monotonic() + 5)),
         )
         if closing is not None:
             closing["actions"].append("echo observed")
@@ -442,7 +479,9 @@ class Cycle:
         try:
             if not self.receiving_idle(native):
                 return None
-            value = HARNESSES[native.harness].read_history(ReadHistoryRequest(native, 3))
+            value = HARNESSES[native.harness].read_history(
+                ReadHistoryRequest(native, self.positive_timeout())
+            )
             return value if neutral(value.events) == pairs(phase) else None
         except (
             OSError,
@@ -457,15 +496,27 @@ class Cycle:
 
     def close_normally(self, name, actions, seen, until):
         if name == "antigravity":
-            self.wait(name, actions, seen, lambda frame: input_equals(self.view, frame, ""), until)
+            self.wait(
+                name,
+                actions,
+                seen,
+                lambda frame: input_equals(self.view, frame, ""),
+                self.operation_deadline(20, until),
+            )
             self.view.write(b"\x04")
             self.wait(
-                name, actions, seen, lambda frame: "press ctrl+d again to exit" in frame, until
+                name,
+                actions,
+                seen,
+                lambda frame: "press ctrl+d again to exit" in frame,
+                self.operation_deadline(20, until),
             )
             self.view.write(b"\x04")
         else:
             command = "/quit" if name in {"codex", "pi"} else "/exit"
             self.enter(name, actions, seen, command, until, paste=False)
+        if getattr(self, "timing", None):
+            until = self.operation_deadline(self.timing["close"], until)
         while self.view.status is None and time.monotonic() < min(until, self.deadline):
             self.view.pump()
         assert self.view.status == 0, "normal foreground/native exit missing"
@@ -479,7 +530,9 @@ class Cycle:
                 cwd=self.cwd,
                 env=self.env,
                 capture_output=True,
-                timeout=15,
+                timeout=self.remaining(self.timing["command"])
+                if getattr(self, "timing", None)
+                else 15,
             )
             assert result.returncode == 0
 
@@ -675,7 +728,11 @@ class Cycle:
         self.report["result"] = "observed"
 
     def run(self):
-        first_sid = seed_source(self.target, self.env)
+        self.timing = cycle_timing()
+        self.deadline = time.monotonic() + self.timing["controller"]
+        first_sid = seed_source(
+            self.target, self.env, timeout=self.remaining(self.timing["default"])
+        )
         assert not self.server.requests, "source fixture setup made a model request"
         for phase, name in enumerate(ORDER):
             before = self.store.snapshot()
@@ -687,7 +744,7 @@ class Cycle:
                 "before_events": len(before.events),
             }
             self.report["phases"].append(row)
-            until = min(self.deadline, time.monotonic() + 55)
+            until = self.operation_deadline(self.timing["startup"], self.deadline)
             actions, seen, self.responses = [], {}, set()
             row["consent_actions"] = actions
             self.view = View(
@@ -735,7 +792,7 @@ class Cycle:
                 actions,
                 seen,
                 lambda frame, native=native, phase=phase: self.completed(native, phase),
-                until,
+                self.operation_deadline(self.timing["wait"], until),
             )
             self.cli("sync", "--target", str(self.cwd), "--json")
             after = self.store.snapshot()
@@ -783,7 +840,7 @@ class Cycle:
 def main():
     assert (
         sys.platform == "linux" and platform.machine() == "aarch64" and Path("/.dockerenv").exists()
-    )
+    ) or (sys.platform == "darwin" and platform.machine() == "x86_64")
     assert "site-packages" in Path(git_harness.__file__).parts
     assert len(sys.argv) in {4, 5}
     observe_startup = len(sys.argv) == 5
@@ -793,6 +850,8 @@ def main():
         "--observe-codex-completion",
     }
     root, out, manifest_path = map(Path, sys.argv[1:4])
+    if sys.platform == "darwin":
+        root, out, manifest_path = (path.resolve() for path in (root, out, manifest_path))
     out.mkdir(parents=True, exist_ok=True)
     manifest = json.loads(manifest_path.read_text())
     case = None

@@ -1,0 +1,69 @@
+{
+  "baseline": "3ff197ffd33409d231e7f8949be6e265bd184032",
+  "manager_selected_proposal": "4e3d59f0",
+  "scope": "test-only same one cycle OS observations and finite existing-path timing",
+  "full": {
+    "passed": 4230,
+    "native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.67,
+    "branch_measurement": true,
+    "seconds": 127.28
+  },
+  "prior_full": {
+    "passed": 4227,
+    "seconds": 122.36,
+    "qualification": "preceded 3 additional focused policy/seed15 controls"
+  },
+  "focused": {
+    "passed": 221,
+    "seconds": 1.24
+  },
+  "initial_focused": {
+    "passed": 189,
+    "failed": 12,
+    "seconds": 8.39,
+    "cause": "two seed stubs rejected new keyword; ten cycle watchdog expectations still120; corrected expected fixture policy only"
+  },
+  "ruff_format_files": 9,
+  "workflow_lint": "passed",
+  "native_requirement_map": "complete",
+  "whole_execution_AST_modules": 5,
+  "unmapped_diagnostic_method_AST": "unchanged",
+  "whole_workflow_only_Linux90_to110": true,
+  "selected_seconds": {
+    "default": 15,
+    "command": 20,
+    "startup": 45,
+    "wait": 20,
+    "close": 35,
+    "controller": 1362,
+    "capsule": 1427,
+    "runner": 1542,
+    "Linux_inside_serial_capsules": 5560
+  },
+  "Mac_job": "unchanged accepted Codex30; future approved cycle50 not selected",
+  "runtime_provider_protocol_pins_selection": "unchanged",
+  "native_client_invocations": 0,
+  "owner_host_or_config_changes": 0,
+  "cycle_actual_authorized": false,
+  "cycle_actual_gate": "Claude actual acceptance plus coherent original source review and manager exact scope",
+  "private_logs": {
+    "task028-cycle-initial-focus.log": {
+      "bytes": 41087,
+      "sha256": "035b9789d29d6df35cdb714137d80700d9f7adece3c565ce22cf1ae0e0e5d412"
+    },
+    "task028-cycle-focus-final.log": {
+      "bytes": 340,
+      "sha256": "5ca87f0684aed677351d61b7d920412356f2b44b39e7ddcc297bcd0b130cd72f"
+    },
+    "task028-cycle-full.log": {
+      "bytes": 56138,
+      "sha256": "8870a70d5e4b609ae9ae4cec2f4c1af89d82b6603d8b2a8f38c5a80b13cac027"
+    },
+    "task028-cycle-full-final.log": {
+      "bytes": 56138,
+      "sha256": "435bb79cfc98d510026731fd4f70531da114750a11214ee7424d8ba1ae0c6f6f"
+    }
+  }
+}

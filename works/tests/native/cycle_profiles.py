@@ -171,7 +171,7 @@ def prepare(root, manifest, provider_url):
     return workspace
 
 
-def seed_source(target, environment, *, prior_turns=1):
+def seed_source(target, environment, *, prior_turns=1, timeout=10):
     """Native-format fixture, then actual Core launch; no fake registration owner."""
     assert prior_turns in {1, 5}
     entries = tuple(
@@ -196,13 +196,13 @@ def seed_source(target, environment, *, prior_turns=1):
             environment,
             values,
             ProjectionBoundary(0, len(values), values[-1].event_id),
-            10,
+            timeout,
         )
     )
     assert written.verified
-    decoded = adapter.read_history(ReadHistoryRequest(written.session, 10))
+    decoded = adapter.read_history(ReadHistoryRequest(written.session, timeout))
     assert [event.content for event in decoded.events] == [event.content for event in values]
-    with HistoryStore(target).writer(create=True, timeout=10) as writer:
+    with HistoryStore(target).writer(create=True, timeout=timeout) as writer:
         snapshot = writer.checkpoint(
             SourceIdentity("codex", written.session.session_id),
             decoded.events,

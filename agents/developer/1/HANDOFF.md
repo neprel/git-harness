@@ -1,3 +1,24 @@
+# CURRENT Cycle source READY original review; Claude stdout correction approved NEXT
+
+Cyclemanager4e3policy implementedONLYOS/timing:1362/1427/1542/BOTHOS/P15CLI20,
+Linux110; MacjobunchangedCodex30/no cycleselector orNativecycleuntilClaudeaccepted.
+4230fullPASS127.28/221focus1.24/90.67/Ruffformat9/workflowmapPASS/whole5ASTPASS.
+probes/TASK-028/shared-cycle-macos-implementation.md +verification/controls.
+Needcoherentexactsourcecommit->ORIGINALreview; allnormaloracles/diagnosticAST
+unchanged, no product/pins/provider/protocol/newquery. Priorfailedfocus12retained.
+Codexactuala27 acceptedc085b0df(47113300667 exact3ff 1PASS135.73); no replay.
+Claude3failedactuals retained/last2ee artifactuploadENOTFOUND/API0, innerunknown.
+ManagerAPPROVEDdaf634 minimumClaudeexistingfactsstdout: ONLYDarwinClaude
+adapter/acceptance nonzero/existingreport AFTERsaveBEFOREcleanup; ONEoptional
+boundedJSONline fromALREADYparsedfailurefacts, ONLY3knowncaseIDs/sourcekind-
+basename-line/exits/max4frames/fiveclosedselectionkeys+waitline, no rawPIDpath/
+arbitrarykeys/reportdump/extraqueryreadNativeinputprocessbudgetartifactfamily.
+Optionalbrokenstdout/projectionerror mustkeeporiginalexit/report/cleanup.
+Needordinaryfakepytestoldloses/newpreserves/privacy/bounds/nonselected/error
+identity/ASTcontrols thenORIGINALreview beforemanagerONEexactClaudeactual.
+No Claudeproofcodeyet inthiscyclecheckpoint. Taskpeerappendspreserved/LICENSEfac6/
+ownerAGENTS+managerHANDOFFexcluded/TASK028WORK/016held. No localNative/pushdispatch.
+
 # CURRENT Codex47113300667 actual PASS saved; shared-cycle implementation WIP
 
 Codex exact3ff actualSUCCESS:1test0fail0error0skip/exit0/raw135.73s.

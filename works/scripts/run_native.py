@@ -223,6 +223,10 @@ def main(argv=None):
                 from tests.support.acceptance import claude_timing
 
                 timeout = claude_timing()["runner"]
+            if not args.isolation_only and args.suite == "cycle":
+                from tests.support.acceptance import cycle_timing
+
+                timeout = cycle_timing()["runner"]
             if sys.platform == "darwin":
                 try:
                     result = owned.capture(confined, timeout=timeout)

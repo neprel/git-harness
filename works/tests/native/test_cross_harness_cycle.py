@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 
 from tests.native.antigravity.capsule import current_runtime
+from tests.support.acceptance import cycle_timing
 from tests.support.native_isolation import (
     enable_loopback,
     record_failure,
@@ -57,11 +58,14 @@ def exercise(
     request, tmp_path, *, observe_startup=False, observe_opencode=False, observe_codex=False
 ):
     assert sum((observe_startup, observe_opencode, observe_codex)) <= 1
+    mac = sys.platform == "darwin" and platform.machine() == "x86_64"
     assert (
         sys.platform == "linux" and platform.machine() == "aarch64" and Path("/.dockerenv").exists()
-    ), "private Linux ARM Docker required before any native lookup"
+    ) or mac, "private Linux ARM Docker or macOS Intel required before any native lookup"
     manifest_path = request.config.getoption("--native-manifest")
     assert manifest_path, "explicit combined five-client manifest required"
+    if mac:
+        manifest_path, tmp_path = manifest_path.resolve(), tmp_path.resolve()
     manifest = json.loads(manifest_path.read_text())
     assert manifest["schema_version"] == 1 and set(manifest["clients"]) == set(VERSIONS)
     source = Path(__file__).resolve().parents[2]
@@ -73,23 +77,32 @@ def exercise(
         if name != "antigravity":
             assert digest(source / f"tests/native/locks/{name}.json") == record["lock_sha256"]
         else:
-            pin = json.loads((source / "tests/native/antigravity/pin.json").read_text())
+            pin_path = (
+                source / "tests/native/antigravity" / ("pin-macos-x64.json" if mac else "pin.json")
+            )
+            pin = json.loads(pin_path.read_text())
             assert all(record[key] == value for key, value in pin.items())
-            assert digest(source / "tests/native/antigravity/pin.json") == record["pin_sha256"]
-    assert (
-        manifest["clients"]["codex"]["sha256"]
-        == "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+            assert digest(pin_path) == record["pin_sha256"]
+    assert manifest["clients"]["codex"]["sha256"] == (
+        "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2"
+        if mac
+        else "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
     )
-    assert (
-        manifest["clients"]["claude"]["sha256"]
-        == "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
+    assert manifest["clients"]["claude"]["sha256"] == (
+        "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c"
+        if mac
+        else "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
     )
     node = Path(manifest["node"]["directory"]) / "bin/node"
     assert manifest["node"]["version"] == "22.19.0"
     assert (
         digest(node)
         == manifest["node"]["sha256"]
-        == "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f"
+        == (
+            "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133"
+            if mac
+            else "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f"
+        )
     )
     before = current_runtime()
     enable_loopback()
@@ -109,9 +122,14 @@ def exercise(
         "versions": VERSIONS,
         "result": "incomplete",
     }
+    if mac:
+        report["network_observation"] = (
+            "inherited Darwin sandbox; actual child external denials verified; no syscall trace"
+        )
     with tempfile.TemporaryDirectory(prefix="gh-cycle-", dir="/tmp") as directory:
-        root = Path(directory) / "native"
-        evidence = Path(directory) / "controlled"
+        private = Path(directory).resolve() if mac else Path(directory)
+        root = private / "native"
+        evidence = private / "controlled"
         bootstrap = (
             "import runpy,sys;sys.path.insert(0,sys.argv[1]);"
             "sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name='__main__')"
@@ -140,14 +158,16 @@ def exercise(
                     ),
                 ],
                 environment={
-                    "HOME": directory,
-                    "TMPDIR": directory,
+                    "HOME": str(private),
+                    "TMPDIR": str(private),
                     "PATH": f"{Path(sys.executable).parent}:/usr/bin:/bin",
                 },
-                cwd=Path(directory),
+                cwd=private,
                 trace=out / "network.trace",
-                strace="/usr/bin/strace",
-                timeout=420,
+                strace=None if mac else "/usr/bin/strace",
+                timeout=420
+                if observe_startup or observe_opencode or observe_codex
+                else cycle_timing()["capsule"],
             )
             report["controller_exit"] = result.returncode
             state = json.loads((evidence / "controller.json").read_text())

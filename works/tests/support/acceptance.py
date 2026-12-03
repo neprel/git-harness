@@ -164,6 +164,39 @@ def claude_timing(case="ordinary"):
     }
 
 
+def cycle_timing():
+    """One six-view path; approved fixture allowances, not a native SLA."""
+    positive = duration(DEFAULTS.timeout)
+    command, startup, wait = positive + 5, 45, 20
+    close = 3 * duration(DEFAULTS.stop_timeout) + positive + 5
+    controller = (
+        3 * positive  # Initial codec write/read/canonical writer.
+        + 6 * (startup + positive)
+        + 2 * wait  # Claude/Agy empty MAIN input.
+        + 5 * 5  # MAIN echo.
+        + 6 * (wait + 2 * positive)
+        + 12 * command
+        + wait  # Claude empty slash-close input.
+        + 5 * 5  # Slash-close echo.
+        + 2 * wait  # Agy empty input and second Ctrl-D confirmation.
+        + 6 * close
+        + 6 * 2  # Existing renderer close.
+        + command  # Selected OpenCode service stop.
+        + 25  # Local snapshots/exports/bookkeeping.
+    )
+    capsule = controller + 15 + 25 + 5 + 10 + 10
+    return {
+        "default": positive,
+        "command": command,
+        "startup": startup,
+        "wait": wait,
+        "close": close,
+        "controller": controller,
+        "capsule": capsule,
+        "runner": capsule + 15 + 15 + 30 + 25 + 15 + 15,
+    }
+
+
 def acceptance_nodes(client: str, *, root: Path = ROOT) -> list[str]:
     value = json.loads((root / "tests/native/acceptance.json").read_text())
     if value.get("schema_version") != 1 or client not in CLIENTS:

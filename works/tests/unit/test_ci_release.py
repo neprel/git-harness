@@ -317,6 +317,8 @@ def test_outer_native_runner_composes_only_selected_acceptance(
         if not isolation and client == "codex" and suite in {"acceptance", "adapter"}
         else 1375
         if not isolation and client == "claude" and suite in {"acceptance", "adapter"}
+        else 1542
+        if not isolation and suite == "cycle"
         else 120
     ]
     assert closed == [True]
@@ -509,7 +511,7 @@ def test_mac_codex_candidate_preserves_reused_linux_native_gate():
     assert len(acceptance_nodes("codex")) == 1
     assert mac["timeout-minutes"] == 30
 
-    assert workflow["jobs"]["native-acceptance"]["timeout-minutes"] == 90
+    assert workflow["jobs"]["native-acceptance"]["timeout-minutes"] == 110
 
 
 @pytest.mark.parametrize("denied", [True, False])

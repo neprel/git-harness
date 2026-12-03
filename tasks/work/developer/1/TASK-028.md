@@ -4407,3 +4407,26 @@ pending/016held. TaskappendUNSTAGED preserve nextownedmetadata commit.
 ### Claude existing-facts stdout minimum proposal — developer/1
 
 [Proposal](../../../../probes/TASK-028/claude-failure-stdout-proposal.md) permanagerpriority afteractual3FAIL/uploadENOTFOUND/API0. Existingraw/API cannotrecoverinnerfacts; no runnerstdouttailcap/zero5selectionkeys/failurefacts preservedbb7. Propose ONLYDarwinClaudeadapter-acceptance/nonzeroPytest/existingreportbranch: afterexistingsave,beforecleanup oneoptionalcompactJSONline fromALREADYparsedboundedfailure_facts, no newread/query/artifact/budget/Nativeoperation. Project3literalClaudeIDs/sourcekind-basename-line/exits/max4frames/fiveclosedselectionfacts+waitline; omitrawbody/path/PID/arbitrarykeys/reportdump. Existing11case andwholeline16KiB bounds/unknownunavailable/suppressoptionalerror preserveexit/report/cleanup. Needmanagerdisposition thenordinaryactualinside-fakepytest oldloses/newpreserves/privacy/malformed/bounds/nonselected/brokenstdout/ASTcontrols+originalreviewbeforeanynewexactNative. NOimplementationinproposal/no Nativefix/retry. Cycleapprovedsourcechecks finishing separately4227fullPASS122.36/221focus1.24/ASTPASS; finalfullrerun includes3additional policy/codec15 controls. Codexsuccessfula27 actualawaitsoriginalacceptance; wholeTASK028WORK/016held/LICENSE/oldfailureproofs preserved.
+
+
+### Claude existing failure facts stdout preservation authorized
+
+Existing artifact API/raw cannot recover last Claude inner facts; no stdout tail
+cap identified. Approve ONLY Darwin Claude actual adapter/acceptance nonzero
+existing-report branch: optional ONE bounded JSON line from already-parsed
+three known case facts after report save before cleanup. Project closed case
+IDs/kind-source-basename-line/exits/max4frames/five selection keys/waitline;
+no raw PID/path/value/arbitrary keys/full report. Missing/malformed/oversize
+unknown; broken stdout/optional errors cannot alter original exit/report/cleanup.
+No new Native query/read/input/budget/artifact family/product interface.
+Meaningful fake-pytest old-loss/new-preservation/privacy/bounds/nonselected/
+stdout-error/execution-equivalence controls to original reviewer before one
+actual Claude. Codexc085 independently accepted/no replay; cycle actual remains
+blocked on Claude acceptance. TASK028 WORK/TASK016 held.
+
+
+### Shared-cycle approved source implementation ready — developer/1
+
+[Implementation/qualification/repro](../../../../probes/TASK-028/shared-cycle-macos-implementation.md), [controls](../../../../probes/TASK-028/shared-cycle-macos-source-controls.json), [verification](../../../../probes/TASK-028/shared-cycle-macos-verification.json). Implementsmanager-selected4e3 ONLYOSgates/actualexistingOSpins/canonicalprivatepaths/existingMacinheriteddeniallabel andpositive15/CLI20/start45/wait20/close35/C1362/cap1427/outer1542 BOTHOS. Existingoperation-startwindowsclampedONEglobal/no resetonpoll/retry; seed15normal/10diagnostics; originalunmappeddiagnosticmethodsASTand390/55/3/15policies preserved. Echo5/renderer2/force3/SAME6views5switches/5MAIN4titlePOST9+existingoneAgyGET/12events12sync/exactprefix-ID-loss/normalowner-death/no-force-oracles unchanged. Whole5moduleASTreversalsPASS/runtime/provider/protocol/selection/pins/componentfixturesbyteunchanged. ENTIREworkflowonlyLinux90->110(inside5560+old847 fits6600); MacjobstaysacceptedCodex30/no cycleselector/TLS/hostedit/newframework.4230PythonPASS18NativeDeselected61warnings90.67%127.28s;221focusedPASS1.24/Ruffformat9/workflowlint/mapPASS. Prior4227PASS retained before3extra policy/codec15 controls; initial12focusfixtureexpectationfailures recorded/fixed. Originalreview next/sourceONLY/no cycleactual untilClaudeactualaccepted andmanagerexactscope. Codexactualacceptedc085/no replay, Agy902OC11878Pi2567 kept/ClaudeallFAILs/oldCodexphysicalcausesunknown/TASK028WORK/016held/LICENSE/peerappends preserved.
+
+ManagerALSOapproveddaf634 minimumClaude existing-facts stdout implementation: ONLYDarwinClaudeadapter-acceptance/nonzero/existingreport aftersavebeforecleanup ONEoptionalboundedJSONline fromALREADYparsed3knowncases/closedsource-error-exits/max4frames/fiveclosedselectionkeys+waitline; strictbounds/privacy/no rawPIDpathvalues/reportdump/query/read/input/budget/artifactfamily. Missingmalformedoversize unknown/optionaloutputfailure preservesoriginalexit/report/cleanup; meaningfulordinaryinsidefakepytest beforeafter/privacy/bounds/nonselected/raisingstdout/erroridentity+AST/originalreview requiredbeforemanagerONEClaude. This correction NOTimplemented incyclecheckpoint; nextpriority/no newNative.

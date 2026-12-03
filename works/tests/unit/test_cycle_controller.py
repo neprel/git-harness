@@ -54,8 +54,9 @@ def test_failed_cycle_exports_primary_site_without_private_child_data(tmp_path):
 
 
 @pytest.mark.parametrize("prior_turns", [1, 5])
+@pytest.mark.parametrize("timeout", [10, 15])
 def test_controlled_codex_seed_round_trips_actual_codec_and_core(
-    tmp_path, monkeypatch, prior_turns, codex_import_provider
+    tmp_path, monkeypatch, prior_turns, timeout, codex_import_provider
 ):
     from git_harness.harnesses.codex import adapter as codex_adapter
     from git_harness.history import HistoryStore
@@ -69,7 +70,7 @@ def test_controlled_codex_seed_round_trips_actual_codec_and_core(
     monkeypatch.setattr(codex_adapter, "supported_platform", lambda: True)
     target = Target(workspace.work / ".sessions/cycle.json", workspace.work)
     monkeypatch.setattr(subprocess, "Popen", lambda *a, **k: pytest.fail("Native process"))
-    sid = seed_source(target, workspace.environment, prior_turns=prior_turns)
+    sid = seed_source(target, workspace.environment, prior_turns=prior_turns, timeout=timeout)
     snapshot = HistoryStore(target).snapshot()
     assert neutral(snapshot.events) == pairs(prior_turns - 1)
     assert len(snapshot.events) == 2 * prior_turns
@@ -272,7 +273,7 @@ def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
     case.store = SimpleNamespace(snapshot=lambda: SimpleNamespace(events=events))
     case.report, case.deadline = {"phases": []}, float("inf")
     case.server = SimpleNamespace(requests=[], rejections=[])
-    monkeypatch.setattr(controller, "seed_source", lambda *args: "fixture")
+    monkeypatch.setattr(controller, "seed_source", lambda *args, **kwargs: "fixture")
     observed = []
 
     class BeforeNative(Exception):
