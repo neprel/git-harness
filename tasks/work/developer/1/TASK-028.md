@@ -3355,3 +3355,21 @@ Originalreviewer SAMEartifactassessment/no replay. Qualifiedmappedfixedtextcase
 ONLY/noallmodeslayouts/SDKrange/historyformat/historicalcause/sharedcycleclaim.
 OldFAILs/sourceproofs/Agy902OC11878 retained/TASK028WORK/CodexClaude+cyclepending/
 TASK016held/LICENSEfac6. No developerNative/localclient/newrun/retry/push/dispatch.
+
+
+### Pi Mac component independently accepted; remaining adapters continue
+
+Reviewer2567ca8d independently accepted47060428300 exact04322/art15696548392
+ZIPb750cf9b onePASS53.27s, all unchanged composition oracles: normal TUIs, busy
+uncertainty/wrongowner/reload/worker lifecycle/restoration/history/normal exits
+and three MAIN0AUX. Preserve exact qualified proof/old failures; no replay
+absent relevant source changes. Developer continues smallest eligible Codex or
+Claude Mac adaptation using existing helpers/pinned interfaces, coherent source
+to original reviewer before manager next hosted scope; no idle approval gate/
+new framework/local Native/push/dispatch. Agy902/OC11878/Pi2567 accepted; full
+TASK028 WORK/CodexClaude+shared cycle pending/TASK016 held, no archive/release.
+
+
+### Codex macOS source preparation — developer/1
+
+Selected next adapter: pinned Codex0.165.0. [Writer assessment](../../../../probes/TASK-028/codex-macos-writer-assessment.md) records ordinary Python Darwin counterexample: same-inode FWASLOCKED plus global lock conflict can describe a former holder, so no generic positive guard is added. Repeat JSON byte-identical/Ruff PASS/native invocations0. Fresh immutable upstream blob/SHA metadata only; new source bytes private outside Git. Pinned native coordination/close lifecycle suggests a conditional exact-server proof, still requires lifecycle/OS mapping/closure/inventory verification. No product/platform/fixture change yet; loaded root alone not accepted as writer proof. Continue smallest coherent port using existing helpers, original review before manager hosted Native. Pi2567/Agy902/OC11878 accepted; CodexClaude/sharedcycle pending/TASK028 WORK/TASK016 held/LICENSE preserved.

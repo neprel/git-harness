@@ -1,3 +1,19 @@
+# CURRENT TASK028 Pi ACCEPTED2567ca8d; Codex Darwin source preparation
+
+Pi47060428300 exact04322/art15696548392 ZIPb750cf9b independently accepted
+2567ca8d, onePASS53.27s/all unchanged mapped composition oracles. Agy902/OC11878
+also accepted; no replay absent relevant changes. Next selected Codex0.165.0.
+See probes/TASK-028/codex-macos-writer-assessment.md and scalar/source metadata.
+Ordinary Python counterexample rejects generic FWASLOCKED+sameinode+conflict
+as current-owner proof. Pinned coordinator closes writerFD under coordination;
+conditional verified-server proof still under investigation, not implemented.
+Fresh upstream source only private outsideGit .data; metadata Git blobs/SHA
+verified. Product/platform/fixture unchanged, no Native invocations. Continue
+complete lifecycle/Rust Darwin mapping and bounded FD inventory/closure proof,
+then smallest coherent port->originalreview->manager hosted Native.
+CodexClaude/sharedfivecycle pending/028WORK/016HELD/no archive-release.
+No new agents/threads/localNative/push/dispatch/ownerfile changes.
+
 # CURRENT TASK028 Pi47060428300 ACTUALPASS pending originalreview
 
 Exact04322/art15696548392/ZIPb750cf9b verifiedSUCCESS1PASS53.27/0failerrskip/exit0/

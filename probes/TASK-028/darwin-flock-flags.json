@@ -1,0 +1,38 @@
+{
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "vnode_fdinfo_bytes": 176,
+  "observations": [
+    {
+      "phase": "initial",
+      "candidate_FD_same_device_inode": true,
+      "candidate_FD_WASLOCKED": false,
+      "global_conflicting_lock_present": false,
+      "candidate_is_current_holder_by_controlled_sequence": false
+    },
+    {
+      "phase": "candidate-locked",
+      "candidate_FD_same_device_inode": true,
+      "candidate_FD_WASLOCKED": true,
+      "global_conflicting_lock_present": true,
+      "candidate_is_current_holder_by_controlled_sequence": true
+    },
+    {
+      "phase": "candidate-unlocked-open",
+      "candidate_FD_same_device_inode": true,
+      "candidate_FD_WASLOCKED": true,
+      "global_conflicting_lock_present": false,
+      "candidate_is_current_holder_by_controlled_sequence": false
+    },
+    {
+      "phase": "different-process-holds-after-candidate-unlock",
+      "candidate_FD_same_device_inode": true,
+      "candidate_FD_WASLOCKED": true,
+      "global_conflicting_lock_present": true,
+      "candidate_is_current_holder_by_controlled_sequence": false
+    }
+  ],
+  "conclusion": "FWASLOCKED plus same inode plus global conflict does NOT identify current owner",
+  "normal_child_exit_zero": true,
+  "native_client_invocations": 0
+}

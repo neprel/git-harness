@@ -1,0 +1,26 @@
+{
+  "sources": {
+    "proc_info_header": {
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-11215.81.4/bsd/sys/proc_info.h",
+      "bytes": 31420,
+      "sha256": "e0057ffeb90dfcebe891609ea9152d7728180ce4e59e45e9b2ccb0ee45216023"
+    },
+    "proc_info_impl": {
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-11215.81.4/bsd/kern/proc_info.c",
+      "bytes": 103719,
+      "sha256": "7f7560c80832bf106f369a15de4878a9e328c0eb45d0abfa717b32fcf6a27441"
+    },
+    "fcntl_header": {
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-11215.81.4/bsd/sys/fcntl.h",
+      "bytes": 35655,
+      "sha256": "4fe20805f228eef2e1b709d08edd56673065df460e55caaf30a0db53b4b49245"
+    },
+    "flock_impl": {
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-11215.81.4/bsd/kern/kern_descrip.c",
+      "bytes": 145891,
+      "sha256": "7385f86a8c0b98946f00d0993b4ece5a3707faf4443bfb0232bcc5e5ae5bb494"
+    }
+  },
+  "upstream_source_copies_in_git": 0,
+  "native_client_invocations": 0
+}
