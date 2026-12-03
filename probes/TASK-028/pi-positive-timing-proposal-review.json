@@ -1,0 +1,38 @@
+{
+  "proposal_revision": "1144cfa0",
+  "reviewer": "reviewer/1",
+  "exact_source": "c8ef83de",
+  "controller_sha256": "c16b2ccdbab6527a0824cf6ea2b216104a93b849fd51a06c286e97bdbe6ad8ca",
+  "inventory": {
+    "core": 11,
+    "direct_cli": 1,
+    "actors": 2,
+    "default_waits": 9,
+    "probe_waits": 5,
+    "direct_probe": 1,
+    "typed_reload_quit": 3,
+    "native_exits": 2,
+    "negative_delivery": 1,
+    "timer_death": 1,
+    "full_pins": 2,
+    "snapshots": 6
+  },
+  "terms": [
+    90,
+    240,
+    140,
+    90,
+    15,
+    20,
+    5,
+    3
+  ],
+  "controller": 603,
+  "capsule": 628,
+  "runner": 643,
+  "provider_hold": 75,
+  "provider_overlap_not_added_again": true,
+  "source_mutations": 0,
+  "native_client_invocations": 0,
+  "consultation": "counts/policy/coherence verified; implementation still requires exact-source review"
+}
