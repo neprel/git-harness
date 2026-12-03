@@ -1,3 +1,17 @@
+# CURRENT TASK028 Pi46973348681 FAIL classifiedprepare invalidHOMEinput
+
+Exact0c88/art15656063128/ZIP145c088d verified1FAIL59.61s/no165expiry. Firstidle
+controller392->228/capsule221. Precaptureop1/kind8/site3line17/caller3line26 maps
+prepare/GitHarnessError/read_context.path invalidvalue calledfromagent_directory
+HOMEget. LastKNOWNframes/lastMATCHINGrenderedwarning only; actualcapturedHOME
+acquisition/psutil/OS/Node-title causeUNKNOWN. No titleSDKfault/fixPASSclaim.
+TargetFalse/ownerprobeNoneUNQUERIED/trustselectionnotNativeconsent/noexitobserved.
+Safe hosted-intel-pi-helper-classification assessment/source-mapping/provenance;
+raw0600/49830B/SHA2fc4fbbc. Commit+manager/originalreviewer SAMEartifact/no replay.
+Next source-only parent.environ Darwin pinnedNode/psutil equivalent proof; no
+fallbackHOME/guardweakening/Native/localclient/newrun/retry/push/dispatch. Agy902/
+OC11878/oldPiFAIL retained/028WORK/PiCodexClaude+all5cyclepending/016held/LICENSEfac6.
+
 # CURRENT TASK028 Pi privatehelper R1 correction44dbfbd9 ready
 
 Reviewer found optionalprintValueError on stdlibstderrclosedafterfirstnewline;

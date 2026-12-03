@@ -1,0 +1,32 @@
+{
+  "run_id": 46973348681,
+  "head": "0c88f7c633f70aea4d7eb7c16e6d9358a597d81f",
+  "observed_diagnostic": {
+    "helper_operation": 1,
+    "helper_kind": 8,
+    "helper_site": 3,
+    "helper_line": 17,
+    "helper_caller": 3,
+    "helper_caller_line": 26
+  },
+  "operation": "prepare",
+  "kind": "GitHarnessError (includes subclasses)",
+  "last_known_site": {
+    "module": "harnesses/pi/read_context.py",
+    "line": 17,
+    "branch": "path rejects non-string, empty or NUL-containing value"
+  },
+  "previous_known_site": {
+    "module": "harnesses/pi/read_context.py",
+    "line": 26,
+    "call": "path(environment.get(HOME))"
+  },
+  "source_sha256": {
+    "works/src/git_harness/harnesses/pi/read_context.py": "b145fcca7c1f738bf2d1cf16e9bf36aaaef3257053e7f7cf322c572d2a788a3e",
+    "works/src/git_harness/harnesses/pi/native.py": "3500d79b6c460dd060d5fd28e3827b0ac8b59e3eb6e627d93297ebd4e8f01315",
+    "works/src/git_harness/harnesses/pi/registration.py": "eca3507dda5d8dee43848af9cb6df6aff274071b9e31e310d0aca5a0b26be45d",
+    "works/tests/native/pi/controller.py": "b284fc84a63b245a3235134af266a943f156be0075efb7a05c32ba657a1ebba3"
+  },
+  "qualification": "last known frames and last matching rendered warning; not authenticated raw exception/entire traceback; HOME acquisition cause unknown",
+  "native_invocations_by_collector": 0
+}

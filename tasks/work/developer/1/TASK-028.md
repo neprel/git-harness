@@ -2709,3 +2709,46 @@ innermost/immediate/current/fatal proof. Evidence
 `probes/TASK-028/pi-helper-classification-review.md` plusJSON/3R1logs. No Native/
 run/retry/productfix/SDKtitle/causeclaim; priorPiFAIL/Agy902/OC11878 retained/
 028WORK/PiCodexClaude+cyclepending/016held; owner+peerchanges untouched.
+
+
+### Pi private helper classification validation started — manager/1
+
+Reviewer coherent partial PASS60f44d1d+44dbfbd9; ready
+0c88f7c633f70aea4d7eb7c16e6d9358a597d81f pushed main. ONE direct
+_native-acceptance.yml workflow_dispatch46973348681, exact head API verified/
+Mac Pi existing node queued/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/46973348681).
+Developer preserves exact-head artifact/results; reviewer independently checks
+same proof. No repeat dispatch/SDK-title cause or behavior-fix claim. Diagnostic
+site/caller last known, rendered fields last matching, not absolute/fatal proof.
+Prior Pi failures/Agy90245489/OC11878ce1 retained, TASK028 WORK/CodexClaude+
+all-five cycle pending/TASK016 held; owner changes untouched.
+
+
+### Pi classified prepare failure actual — developer/1
+
+Run46973348681 exact0c88f7c6/art15656063128/ZIP145c088d verified1FAIL0errskip
+59.61s/noouter165expiry. Firstidlecontroller392->wait228/capsule221. Metadata
+op1/kind8/site3:17/caller3:26 maps prepare/GitHarnessError/read_context.path
+invalid input from agent_directory path(environment.get(HOME)). LastKNOWNframes/
+lastMATCHINGrenderedwarning qualification retained. Parentcaptured HOME invalid
+branch; actual acquisition/OS/psutil/Node-title cause UNKNOWN, no fix inferred.
+[Sameproof/source mapping](../../../../probes/TASK-028/hosted-intel-pi-helper-classification/assessment.md).
+TargetFalse/ownerprobeNoneUNQUERIED/trustselectionnotconsentreceipt/noexitobserved.
+Rawprivate0600/49830B/SHA2fc4fbbc; oldPiFAIL/Agy902OC11878 retained. Originalreviewer
+sameartifact; next source-only parent.environ proof investigation, no newNative/
+run/retry/push/dispatch/guardbudgetchange. TASK028WORK/016held/LICENSEfac6.
+
+
+### Pi classification immediate independent source mapping — reviewer/1
+
+Verified live46973348681 exact0c88/attempt1/art15656063128 ZIP145c088d/report
+member bytes. Retained1FAIL0errors/skips, initialidle targetFalse/ownerprobeNone;
+helpermetadata operation1prepare/kind8GitHarnessError/site3line17/caller3line26.
+Exact0c88 read_context.path17 raises invalidpath(type/empty/NUL); caller
+agent_directory26 passes environment.get(HOME). This narrows failure to invalid
+capturednativeHOME in profile validation, NOT canonicalpath line20, Nodehash,
+peer/title/argv or permissions. Why capturedHOMEinvalid/earlierphysicalcauses
+remain UNKNOWN; lastmatching/lastknown qualifications preserved. No newrun or
+guardrelaxation. Fullraw/provenance check follows developer savedproof.
+Peer-dirty append leftunstaged for nextownedmetadata commit.
