@@ -1,0 +1,11 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "ordinary_python_child": true,
+  "system_ps_lstart_C_locale_UTC": true,
+  "parsed_lstart_epoch_equals_truncated_psutil_birth": true,
+  "birth_unchanged_across_observation": true,
+  "normal_child_exit_zero": true,
+  "native_client_invocations": 0,
+  "scope": "OS observation only; actual Claude publication not executed"
+}

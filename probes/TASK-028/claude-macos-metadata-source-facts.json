@@ -1,0 +1,31 @@
+{
+  "version": "2.1.295",
+  "archive_url": "https://registry.npmjs.org/@anthropic-ai/claude-code-darwin-x64/-/claude-code-darwin-x64-2.1.295.tgz",
+  "archive_sha256": "d6d48fbb648fc8eb5f02aa17d0433ce7796f69ae198ec66440d29031e370fcb6",
+  "member": "package/claude",
+  "member_bytes": 248204032,
+  "member_sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c",
+  "regions": [
+    {
+      "offset": 195495956,
+      "bytes": 1550,
+      "sha256": "f45d5d90c5b45876cbbaab394840527f13a35cb36564b99b2917772af35d3485",
+      "static_text_fact": "Synchronous birth token uses ps lstart with LC_ALL=C and TZ=UTC, trims stdout, timeout1000ms."
+    },
+    {
+      "offset": 195497501,
+      "bytes": 700,
+      "sha256": "22c8dd6ee52161ab2bd0be7b38f2fdcfd265f586c9a4e6225805a388ff53798b",
+      "static_text_fact": "Asynchronous birth token uses ps -o lstart= -p knownPID, forced C/UTC, timeout1000ms; absent on failure."
+    },
+    {
+      "offset": 195499909,
+      "bytes": 410,
+      "sha256": "47725baac182e5d0dc1dc1a7b0bb547933b9256427ab0297f77255f20f500658",
+      "static_text_fact": "Darwin branch returns literal darwin, not Linux namespace format."
+    }
+  ],
+  "upstream_source_copies_in_git": 0,
+  "native_client_invocations": 0,
+  "scope": "static embedded source text only; no claim of actual metadata emission"
+}

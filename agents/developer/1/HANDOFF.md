@@ -1,3 +1,17 @@
+# CURRENT TASK028 Codex2bb4e1cd originalreview; Claude source inventory only
+
+Codex coherentIntel source2bb4e1cd withoriginalreviewer, product/jobsfrozen/no
+nativeuntilaccepted+managerselection. IndependentClaude2.1.295 Intel static
+embeddedsource metadata: nativebirth ps lstart/C/UTC/1000ms, domainliteral
+darwin (notLinuxdecimal/namespace). OrdinaryPythonps/birth/normalexitcontrol
+PASS/repeatidentical/RuffPASS. See claude-macos-metadata-inventory.md +source
+facts/observation JSON/probe. No Claudeproduct/gate/nativefixture/jobchange.
+Next managerchosenminimumknownPIDmetadata/token/domain/pin andexistingmapped
+ordinary/import OSfixture scope; preserve exactfiles/version/SID/status/cwd/
+owner/receipt/stablereads. No activation/terminal/oldhook authority fromtoken.
+Pi2567/Agy902OC11878accepted;028WORK/CodexactualClaude+cyclepending/016HELD.
+No localNative/newagents/threads/run/retry/push/dispatch/archive/release/LICENSE.
+
 # CURRENT TASK028 coherent Codex macOS Intel port ready original source review
 
 See probes/TASK-028/codex-macos-port.md+controls.json+timing-proposal.md.
