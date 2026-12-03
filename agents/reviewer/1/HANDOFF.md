@@ -5,6 +5,23 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK028 CodexMacIntel QUALIFIED ACTUALCOMPONENT ACCEPT47113300667 exact
+3ff/attempt1/Mac144277502428PASS/Linuxskip144277505982/art15724271443 ZIPefed38f3...
+a4269/524B/soleJSON independentAPI/head/run/digest/reportbyteequal/raw35833B SHA
+e4162778...68a7408 mode0600 matchespeerprovenance.1PASS135.73/0fail0errors0skips/
+exit0/Darwin24.6Intel/Codex0.165f809/Node22.19. Reviewprobes/TASK-028/codex-existing-
+progress-actual-review.md/json. ONEstrict4view installedCorecomposition expected
+0-5-0-0(Bintentionalfailedfinalsync), ownedappserver+remoteTUI/writer/queuebusy+
+ONEattemptUNCERTAIN/6MAINmax6title12HTTP/contextresume-import/prefix/staleoriginal
+receiptrefusal/normaloriginalworker+actors/endpointgone/noforcedcleanup/exports
+sourceoracles enforced. Conciseartifact NOTperviewreceipts. Prior3Codex1134causes
+UNKNOWN/notclosed/progressunusedonsuccess; currentcycleWIP EXCLUDED/no allarch/
+universalmode/freshLinux/cycleclaim. AgyOCPIactualscopedpasses retained. Claude
+threeactualFAILs unaccepted, last2ee3FAIL231.33/uploadENOTFOUND/API0.028WORK/
+Claude+sharedcyclepending/016held. NOcycleexecution untilClaudeaccepted. Task
+appendUNSTAGED preserve nextpeerownedcommit. Nextpriority cycleSOURCEscope after
+managerdisposition; no reviewerNative/productedit/pushdispatch/ownerchanges.
+
 CURRENT TASK028 Codexprogress selector SOURCE READY57419b54:129CIreleasePASS0.84/
 Ruffformat1/workflow/map. EntireMacjob exactf461/Codex1/1134/job30/actions; rest
 WHOLEworkflow exact253/Linux90/schema same. Product/Native/runner/support exact

@@ -1,0 +1,66 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "qualified Codex macOS Intel native component ACCEPTED",
+  "run": 47113300667,
+  "attempt": 1,
+  "head": "3ff197ffd33409d231e7f8949be6e265bd184032",
+  "workflow_id": 438026375,
+  "event": "workflow_dispatch",
+  "Mac_job": 144277502428,
+  "Linux_skipped_job": 144277505982,
+  "artifact": 15724271443,
+  "ZIP_sha256": "efed38f31431fa1a95edba134ceb3dee85a29b88e60e73e6682eff10974a4269",
+  "independent": {
+    "ZIP_bytes": 524,
+    "ZIP_digest_verified": true,
+    "sole_report_byte_equal_peer": true,
+    "raw_bytes": 35833,
+    "raw_sha256": "e4162778a8decd6bc65fe47b8392d843a92750f02a102ea9ffd5bfd8368a7408",
+    "raw_mode": "0600",
+    "peer_provenance_digest_equal": true,
+    "fixed_summary": [
+      "1 passed in 135.73s (0:02:15)"
+    ]
+  },
+  "report": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "failure_facts": [],
+    "observations": [],
+    "client": "codex",
+    "suite": "acceptance",
+    "exit": 0,
+    "platform": "darwin",
+    "architecture": "x86_64",
+    "os_release": "24.6.0",
+    "pin": {
+      "version": "0.165.0",
+      "sha256": "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2",
+      "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+    },
+    "node": {
+      "version": "22.19.0",
+      "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+      "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+    }
+  },
+  "seconds": 135.73,
+  "scope": "one enforced four-view installed Core composition for exact pinned DarwinIntel Codex0.165.0",
+  "foreground_expected_exits": [
+    0,
+    5,
+    0,
+    0
+  ],
+  "MAIN": 6,
+  "titles_max": 6,
+  "HTTP_max": 12,
+  "earlier_timeout_physical_causes": "unknown, not closed",
+  "per_view_raw_receipts": "not uploaded; source-enforced oracle evidence, not standalone report receipts",
+  "shared_cycle": "not run or accepted; WIP excluded",
+  "whole_TASK028": "WORK; Claude and shared cycle pending",
+  "TASK016": "held",
+  "reviewer_Native_invocations": 0
+}
