@@ -5,6 +5,7 @@ import importlib.util
 import json
 import os
 import time
+from contextlib import suppress
 from dataclasses import replace
 from pathlib import Path
 
@@ -198,6 +199,8 @@ def main():
             error_file=Path(site.filename).name,
             error_line=site.lineno,
         )
+        with suppress(Exception):
+            scenario.project_failed_metadata()
     finally:
         scenario.cleanup()
     print(json.dumps(scenario.state, indent=2))

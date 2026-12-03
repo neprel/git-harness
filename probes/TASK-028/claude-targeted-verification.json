@@ -3,16 +3,16 @@
   "manager_selected_plan": "1fa18bad",
   "scope": "targeted optional failed Darwin Claude pending/frame/known metadata projection",
   "full": {
-    "passed": 4307,
+    "passed": 4310,
     "Native_deselected": 18,
     "warnings": 61,
     "coverage_percent": 90.67,
     "branch_measurement": true,
-    "seconds": 126.68
+    "seconds": 125.93
   },
   "focused": {
-    "passed": 274,
-    "seconds": 1.31
+    "passed": 277,
+    "seconds": 1.48
   },
   "new_unit_cases": 45,
   "existing_known_metadata_file_IO": {
@@ -22,13 +22,13 @@
     "close": 1
   },
   "owned_prepublication_file_or_process_queries": 0,
-  "source_AST_module_reversals": 3,
+  "source_AST_module_reversals": 4,
   "new_process_hash_scan_clock_Native_input_calls": 0,
   "ordinary_control_repeat_identical": true,
   "original_call_counts_exception_identity_cause": "preserved",
   "stale_phase_cache": "refused",
   "raw_PID_path_token_frame_content_export": "none",
-  "ruff_format_files": 7,
+  "ruff_format_files": 9,
   "workflow_lint": "passed",
   "Native_requirement_map": "complete",
   "runtime_workflow_capsules_support_pins_oracles_budgets": "unchanged",
@@ -55,6 +55,26 @@
     "task028-claude-targeted-full-final.log": {
       "bytes": 56458,
       "sha256": "2644e6570a3ed49af89230485b1faed63f86e0b6b71da56bf3416e39dc50dfb2"
+    },
+    "task028-claude-targeted-r1-focus.log": {
+      "bytes": 340,
+      "sha256": "7dfde2ce098554cca431ef4a1de31a9a3ae7b0792dc3fa5755c563ebad5b4782"
+    },
+    "task028-claude-targeted-r1-full.log": {
+      "bytes": 59319,
+      "sha256": "23842a493aec7adc0a9233394a759967abfdae1056486d51b698bb860c6ea23a"
+    },
+    "task028-claude-targeted-r1-repeat-focus.log": {
+      "bytes": 2965,
+      "sha256": "6b74b1a5ad888ae4a2784f2e7369fb81bbcf08d0247d462a089dcb79d6d39b30"
+    },
+    "task028-r1-tmux-single.log": {
+      "bytes": 2954,
+      "sha256": "9f66cc2fc3e2c5e2bd203886b0dd7f0b43ea8206f3b08b9cddb022373be42051"
+    },
+    "task028-claude-targeted-r1-full-final.log": {
+      "bytes": 56458,
+      "sha256": "d5485e14d0bb1c65817c8e19c9a26c73675bdf9fea45786d968324389a5102cd"
     }
   },
   "prior_full": {
@@ -69,5 +89,40 @@
     "passed": 273,
     "seconds": 8.39
   },
-  "ordinary_last_captured_frame_cache": "Darwin only, reset on launch, transferred only on failure; no extra frame query"
+  "ordinary_last_captured_frame_cache": "Darwin only, reset on launch, transferred only on failure; no extra frame query",
+  "before_R1_full": {
+    "passed": 4307,
+    "Native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.67,
+    "branch_measurement": true,
+    "seconds": 126.68
+  },
+  "before_R1_focused": {
+    "passed": 274,
+    "seconds": 1.31
+  },
+  "R1": {
+    "review": "072631ae",
+    "finding": "separate imported main omitted inherited failed projector",
+    "correction": "same optional projection before original cleanup; success unchanged",
+    "actual_imported_main_regressions": 3,
+    "before_after_repeated": "passed",
+    "prior_full_failure": {
+      "passed": 4309,
+      "failed": 1,
+      "seconds": 136.97,
+      "case": "test_tmux.py::test_real_subprocess_wrapper_passes_stdin_and_arguments_without_shell",
+      "observation": "unchanged ordinary Python fake command exceeded original1s; no product/test timeout edit"
+    },
+    "auxiliary_control_only_five_second_cap": {
+      "elapsed_seconds": [
+        1.607,
+        0.309
+      ],
+      "literal_UTF8_stdin_argv": "passed",
+      "Native_clients": 0,
+      "causal_attribution": "unknown"
+    }
+  }
 }

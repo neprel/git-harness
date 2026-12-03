@@ -2,6 +2,7 @@
   "base": "e4e1a673f231d657b592ca58fd3a1724266f727d",
   "execution_preserved": {
     "tests/native/claude/controller.py": "whole execution AST equals baseline after optional projection reversal",
+    "tests/native/claude/import_controller.py": "whole execution AST equals baseline after optional projection reversal",
     "tests/native/claude/channel_controller.py": "whole execution AST equals baseline after optional projection reversal",
     "scripts/run_native.py": "whole runner AST equals baseline after closed allowlist extension reversal"
   },

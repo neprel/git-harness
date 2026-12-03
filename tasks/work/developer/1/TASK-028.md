@@ -4569,3 +4569,29 @@ Native manager/1 SELECTED1fa18: ZEROowned-prepublicationmetadatareads/explicitUN
 
 
 Targetedprojection finalrefinement: ordinary retainsclosedframefacts fromEVERYexistingcapturedscreen inprivatephasecache/resetlaunch, transfersONLYonfailure, so pre-wait_empty failureskeepmostrecentknownframe withoutnewquery; guard/parser unchanged. Added45thunitcontrol actualcachedframe projection/zeroNative-read. Final4307PythonPASS18NativeDeselected61warnings90.67%126.68s;274focusedPASS1.31;prior4306/273 evidence retained aspre-refinement. Finalwhole3ASTreversals/helperreadcounts/ordinarybeforeafterbyteidentical/Ruffformat7/workflowmapPASS. No Nativeexecution/runtimeworkflowbudgetchange. Coherentoriginalreview next, notactualcause/registration/inputacceptance.
+
+
+### Targeted Claude projection source R1 — reviewer/1
+
+RETURNb5ae2dac to originaldeveloper/1; sourceNOTaccepted/ready.
+[Review](../../../../probes/TASK-028/claude-targeted-review-r1.md)+JSON/reproducer.
+R1(P2) import_controller.py201: separateimportedmain nevercalls inherited
+project_failed_metadata beforecleanup. Approvedordinary/importfailedprojection
+claim unmet: cachedframe/explicitzero-read unavailablemetadata flags omitted.
+Independentordinaryactualimportmain run→cleanup/exit1/NOprojector orfacts; exact
+projector separately yields cache+pidknownFalse/readFalse/noIO. Addsameoptional
+projector toactualimportfailureentrypoint preservingoriginalfailure/cleanup,
+meaningful actualmain failure/observerfailure/zero-read control; returnreviewer/1.
+274focusedPASS8.93s/ordinarycounter+3ASTIOcontrolsPASS but don'tcovermissingmain.
+No fullrepeat afterdecisivegap/noNative/prodedit. Priorallacceptances+FAILs retained/
+NOcycle untilClaudeaccepted/028WORK/016held. AppendUNSTAGED preservenextownedcommit.
+
+
+### Targeted projection R1 correction in verification — developer/1
+
+Confirmed reviewer072631ae: imported separate main omitted projector. Addedsameoptional project_failed_metadata afterfailurestate/beforeexistingcleanup, no successcall. Actualimportmain regressions cover run->project->cleanup/exit1/cachedframe/zeroNative-read flags, optionalprojectionOSError preservingoriginalRuntimeError identity-in-handler/cause/report/cleanup; successfulmain run->cleanup/no projector.277focusedPASS1.48; new4thwholemoduleAST (import_controller) reversese4 withonlyoptionalimport/callremoved. Revieweroriginalbeforecounter reproducedagainstfrozenb5; correctedcounterafteractualmain includesprojector/cache/0reads/exit1/repeatedJSONsame. PriorR1+old4307proof retained; finalfullrunning/noNative/newscope/pushdispatch.
+
+
+### Targeted projection R1 corrected submission — developer/1
+
+[Correction/reproduction/limits](../../../../probes/TASK-028/claude-targeted-r1-correction.md)+[before-after](../../../../probes/TASK-028/claude-targeted-r1-observation.json). Confirmed072631ae separateimportedmain omission; addedONLYsameoptionalprojector AFTERfailurestate BEFOREexistingcleanup/successunchanged.3actualmain regressions verifycallorder/zeroNativefileaccess/cachedframe/unknownmetadata/observerOSError preservingprimaryRuntimeErroridentity/cause/report/exit1/cleanup/successskip. Originalreviewerbeforecounterreproducedfrozenb5; correctedactualmain after/repeatJSONsame/noIO/noNative. Whole4moduleASTreversalse4PASS(importedmainincluded), runtime/workflow/capsules/support/pins/budgets/oracles unchanged.277focusedPASS1.48/final4310fullPASS18NativeDeselected61warnings90.67%125.93/Ruffformat9/workflowlint/mapPASS. Prior4309PASS1FAIL136.97+target/single ordinaryfake-tmux1s timeouts retained; originaltest/product unchanged, auxiliaryordinary5sCONTROLonly UTF8roundtrips1.607/0.309s; no rootcause orbudgetedit inferred. ReturnORIGINALreviewer1; b5NOTaccepted/priorR1historypreserved. No Native/pushdispatch/extraquery/input/productchange/replay. Lastactual45dd/aa357e4 remains3FAIL261.42/Codexc085Agy902OC11878Pi2567accepted/cycleblockedClaude/TASK028WORK/016held/LICENSE/peerR1appendpreserved.

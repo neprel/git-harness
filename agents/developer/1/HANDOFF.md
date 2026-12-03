@@ -1,3 +1,34 @@
+# CURRENT R1 imported-main correction READY original re-review
+
+Reviewer072631ae RETURNb5 confirmed: separateimported main skipped projector.
+CorrectedONLYsuppress+sameoptionalcall afterfailurestatebeforecleanup, successskip.
+3actualmain controls: run-project-cleanup/exit1/zeroNativefilequeries/cache/unknown
+flags/originalRuntimeErroridentity/cause/report/cleanup surviveobserverOSError.
+Reviewerbeforecounterreproducedfrozenb5, correctedactualmainafter/repeatPASS.
+Final4310fullPASS125.93/277focus1.48/90.67/Ruffformat9/workflowmap/4wholeASTPASS.
+Earlierfull4309/1FAIL136.97+target/single fake-tmuxoriginal1s timeouts RETAINED;
+no product/testtimechanged. Auxiliaryordinary5sCONTROLonly rounds1.607/.309,
+finalfullPASS unchanged; physicaltimingcauseunknown. Do not mask oldfailures.
+Docsclaude-targeted-r1-correction.md +observation/verification/4modulecontrols.
+Needscopedcommit->ORIGINALreviewer1 beforemanageractual; b5notaccepted.
+CurrentMacClaude3/1375/job30/Linux110/runtime/support/capsules/oracles unchanged.
+No Native/newquery/input/budget/product/replay. Actuale445dd/aa3573FAILunknown;
+Codexc085Agy902OC11878Pi2567accepted/no replay/cycleea273b6SOURCEaccepted but
+actualBLOCKEDClaude. TASK028WORK/016held/rootLICENSEfac6/peerR1historypreserved.
+
+# CURRENT R1 imported-main correction VERIFYING; b5 source NOT accepted
+
+Reviewer072631ae returnedb5 for separateimport_controller.main omission.
+FixedONLYoptionalfailedprojector afterstatebeforeexistingcleanup; successno call.
+277focusedPASS1.48; actualmain tests run-project-cleanup/exit1/zeroNative-reads/
+cache, observerfailure originalerror/cause/report/cleanup preserved, successskip.
+WholeASTcontrol now4modules inclimportedmain reversese4. Reviewerbeforecounter
+reproducedfrozenb5; newcheck_claude_import_projection_correction.py after/repeatPASS.
+Finalfullrunning/tmp/task028-claude-targeted-r1-full.log; donotclaimfinalpassyet.
+NeedRuffformat9/workflowmap/finalfull/docs+task/scopedcommit->ORIGINALreviewer1.
+No Native/pushdispatch/newinput/query/budget/productchange; allprioractuals/
+sourceproofs preserved/TASK028WORK/016held/LICENSEfac6/peerR1append preserved.
+
 # CURRENT Targeted Claude projection FINAL SOURCE READY original review
 
 Final4307fullPASS126.68/274focus1.31/90.67/45newcontrols/Ruffformat7/

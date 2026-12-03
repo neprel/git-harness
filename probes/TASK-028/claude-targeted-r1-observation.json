@@ -1,0 +1,31 @@
+{
+  "before_frozen_source": "b5ae2dac",
+  "before": {
+    "actual_import_main_exit": 1,
+    "actual_call_order": [
+      "run",
+      "cleanup"
+    ],
+    "required_failure_projector_called": false,
+    "actual_failure_projection_present": false,
+    "projector_would_export_zero_reads": true,
+    "projector_would_preserve_cached_frame": true,
+    "Native_invocations": 0
+  },
+  "after_corrected_actual_main": {
+    "actual_import_main_exit": 1,
+    "actual_call_order": [
+      "run",
+      "project",
+      "cleanup"
+    ],
+    "required_failure_projector_called": true,
+    "actual_failure_projection_present": true,
+    "actual_projector_exported_zero_reads": true,
+    "actual_projector_preserved_cached_frame": true,
+    "Native_invocations": 0
+  },
+  "after_repeat_identical": true,
+  "R1_regression_actual_main_cases": 3,
+  "Native_client_invocations": 0
+}

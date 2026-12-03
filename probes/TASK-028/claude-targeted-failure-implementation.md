@@ -118,3 +118,11 @@ flags are not Native receipts or a product fix. Codexc085/Agy902/OC11878/Pi2567
 acceptance and all historical failures remain. Cycleea273/b6 is source accepted,
 its actual remains blocked by Claude acceptance. TASK028 WORK/TASK016 held/root
 LICENSE and all peer/owner changes preserved.
+
+
+R1 review072631ae found the separate imported main omitted the inherited optional
+projector. The correction and actual-main controls are documented in
+[claude-targeted-r1-correction.md](claude-targeted-r1-correction.md). Final corrected
+verification is4310 full/277 focused PASS; complete AST reversal now covers four
+modules including import_controller. Prior b5 proof remains historical, not
+accepted or retroactively described as complete imported coverage.

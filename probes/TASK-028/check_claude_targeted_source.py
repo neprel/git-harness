@@ -159,6 +159,7 @@ class Fixture(ast.NodeTransformer):
 results = {}
 for relative, ordinary in [
     ("tests/native/claude/controller.py", True),
+    ("tests/native/claude/import_controller.py", True),
     ("tests/native/claude/channel_controller.py", False),
 ]:
     before = source(relative)

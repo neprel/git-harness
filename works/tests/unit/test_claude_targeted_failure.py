@@ -388,3 +388,83 @@ def test_last_already_captured_frame_is_projected_without_new_screen_or_native_r
     facts = case.state["failure_observation"]
     assert facts["frame_owned_warning"] is True and facts["composer_prompt_form"] == 3
     assert facts["native_metadata_read"] is False
+
+
+@pytest.mark.parametrize("observer_fails", [False, True])
+def test_imported_actual_main_projects_before_cleanup_preserving_primary_error_and_zero_reads(
+    monkeypatch, tmp_path, capsys, observer_fails
+):
+    import sys
+
+    from tests.native.claude import import_controller as imported
+
+    original = RuntimeError("synthetic imported primary")
+    original.__cause__ = ValueError("synthetic original cause")
+    events, instances = [], []
+
+    class Scenario:
+        def __init__(self):
+            self.state = {}
+            self.phase = "import"
+            self.home = tmp_path
+            self.target = Target(tmp_path / "target", tmp_path)
+            self._failure_native = None
+            self._failure_frame = {"composer_prompt_form": 2, "composer_lower_form": 2}
+            instances.append(self)
+
+        def run(self):
+            events.append("run")
+            raise original
+
+        def project_failed_metadata(self):
+            events.append("project")
+            assert sys.exception() is original
+            if observer_fails:
+                raise OSError("synthetic optional projection failure")
+            imported.base.Scenario.project_failed_metadata(self)
+
+        def cleanup(self):
+            events.append("cleanup")
+            assert self.state["result"] == "failed"
+
+    monkeypatch.setattr(imported, "ImportedScenario", Scenario)
+    monkeypatch.setattr(projection.os, "open", lambda *a: pytest.fail("prepublication Native read"))
+    assert imported.main() == 1
+    report = json.loads(capsys.readouterr().out)
+    assert events == ["run", "project", "cleanup"]
+    assert report["result"] == "failed" and report["error_type"] == "RuntimeError"
+    assert report["error"] == repr(original)
+    assert original.__cause__.args == ("synthetic original cause",)
+    if not observer_fails:
+        facts = report["failure_observation"]
+        assert facts["composer_prompt_form"] == 2 and facts["composer_lower_form"] == 2
+        assert facts["native_metadata_pid_known"] is False
+        assert facts["native_metadata_read"] is False and facts["native_metadata_present"] is None
+    else:
+        assert "failure_observation" not in report
+    assert instances[0].state == report
+
+
+def test_imported_actual_success_keeps_projection_unexecuted(monkeypatch, capsys):
+    from tests.native.claude import import_controller as imported
+
+    events = []
+
+    class Scenario:
+        def __init__(self):
+            self.state = {}
+
+        def run(self):
+            events.append("run")
+            self.state["result"] = "passed"
+
+        def project_failed_metadata(self):
+            pytest.fail("success must not project failed metadata")
+
+        def cleanup(self):
+            events.append("cleanup")
+
+    monkeypatch.setattr(imported, "ImportedScenario", Scenario)
+    assert imported.main() == 0
+    assert events == ["run", "cleanup"]
+    assert json.loads(capsys.readouterr().out) == {"result": "passed"}
