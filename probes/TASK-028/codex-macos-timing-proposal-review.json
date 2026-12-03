@@ -1,0 +1,41 @@
+{
+  "reviewer": "reviewer/1",
+  "source_inventory_revision": "79c012fc",
+  "counts": {
+    "views": 4,
+    "timer_starts": 4,
+    "messages": 5,
+    "direct_cli": 2,
+    "CLI_total": 11,
+    "completion_waits": 4,
+    "busy_waits": 1,
+    "finishes": 4,
+    "cold_import_reads_positive": 3,
+    "cold_B_negative": 1
+  },
+  "controller_terms": [
+    300,
+    220,
+    260,
+    35,
+    45,
+    15,
+    20,
+    20,
+    4,
+    5,
+    140,
+    25
+  ],
+  "controller": 1089,
+  "capsule": 1097,
+  "selected_outer_corrected_by_manager": 1134,
+  "outer_placement": "capsule1097 + existing public configuration wrapper20 outside controller + preserved margin17",
+  "provider_hold_selected": 59,
+  "provider_hold_open_point": "preceding busy-trigger CLI may still be finishing when provider hold begins; its remaining20 not charged",
+  "provider_hold_with_that_tail": 79,
+  "aggregate_double_count": false,
+  "native_client_invocations": 0,
+  "product_fixture_edits": 0,
+  "verdict": "aggregate counts/policy coherent; hold derivation needs ordering proof or missing tail allowance before coherent acceptance"
+}
