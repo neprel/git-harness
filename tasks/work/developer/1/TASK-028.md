@@ -3109,3 +3109,20 @@ alreadypassedtimeout scalar; argv/partialoutput stayprivate, exactrunargs/result
 SAMEexception/actionlog and budgets unchanged. Managercoordination+sourceoriginal
 review beforeactual; no newdiagnostic/productfix/run/retry/push/dispatch here.
 TASK028WORK/016held/oldPiFAIL/Agy902OC11878/LICENSE retained.
+
+
+### Pi stable positive policy and COMPLETE ledger proposal — developer/1
+
+Per manager stopdiagloop; SOURCEONLY proposal no fixture/product edit/run.
+FEATURE001R2/R6 DEFAULT15 positive /Agyexistingwrapper+5 startup; Pi5/5CLI and
+2probe are fixturechoices notrequiredSLA, no exacthistoricalcause inferred.
+ASTinventory11core+1busyCLI/2views/9waits(5probing)/3echo/2exit/negative5/timerdeath3;
+existingActor45reserve covers startup20+localpin/historywork; singlecontroller
+603, preserveexistingcapsulemargin25=>628, runner+DEFAULT=>643 bothOSselectedPi.
+Coupled fixedproviderhold15 would cut off positive15probe+20busyCLI; propose
+20seedtail+20heldobservation+15probe+20followup=75, overlapping alreadycounted603.
+[Complete trace/ledger/scope](../../../../probes/TASK-028/pi-positive-timing-proposal.md)
+and authoredASTcalculator/JSON. No budgetedit untilmanagerselectedcoherent scope;
+wrongowner/negative/cleanup/userinterval/helper/uncertainty guards unchanged.
+Originalreviewer exactsource beforeactual; no newdiag/productfix/causeclaim.
+TASK028WORK/016held/oldFAILs/Agy902OC11878/LICENSE retained.

@@ -1,3 +1,19 @@
+# CURRENT TASK028 Pi stablepositive timing COMPLETEsourceproposal
+
+Managerstopdiagloop; NO additionaldiag/fixture/productedit/run. Source5/5positive
+CLI zero startupmargin/probe2 are notrequiredSLA; proposeDEFAULT15positive/startup/
+probe+existingAgywrapper20. CompleteASTinventory11core+1busyCLI/2actors/9waits5
+probing/3echo/2exit/wrongnegative5/timerdeath3. ReuseActor45setup/localwork reserve
+inclstartup20; singlecontroller603/capsuleexistingmargin25=>628/runner+15=>643.
+Providerheld15 conflictsnewpositive15+20: derive75=20seedtail+20heldwait+15probe+
+20followup, overlapswork603NOTextraadd. pi-positive-timing-proposal.md+authored
+calculator/JSON trace/counts. Manager selectsmallestcoherentfixturepolicy/scope;
+originalreviewer exactsource beforeactual. No physicalfailedcommand/busyUNKNOWN
+cause/fixPASS/SDKclaim. Wrongowner5/cleanup15/workerstop3/reap2/timerdeath3/interval
+3600/echo5/exit10/waits20/native4+5/frame2/allpredicatesguardsquotasUNCERTAINsame.
+No Native/localclient/newrun/retry/push/dispatch. OldFAILs/Agy902OC11878/028WORK/
+016held/LICENSEfac6 retained.
+
 # CURRENT TASK028 Pi47052671737 FAIL unknowncommand TimeoutExpired
 
 Exactc8ef/art15694080303/ZIP9c27e195 verified1FAIL49.55/no165expiry. LAST4stdlib

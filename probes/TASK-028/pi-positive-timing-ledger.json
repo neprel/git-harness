@@ -1,0 +1,89 @@
+{
+  "status": "proposal_only_not_implemented",
+  "base": "c8ef83de",
+  "controller_source_sha256": "c16b2ccdbab6527a0824cf6ea2b216104a93b849fd51a06c286e97bdbe6ad8ca",
+  "core_calls": [
+    {
+      "line": 474,
+      "command": "check"
+    },
+    {
+      "line": 484,
+      "command": "message"
+    },
+    {
+      "line": 517,
+      "command": "sync"
+    },
+    {
+      "line": 518,
+      "command": "timer"
+    },
+    {
+      "line": 545,
+      "command": "sync"
+    },
+    {
+      "line": 546,
+      "command": "sync"
+    },
+    {
+      "line": 578,
+      "command": "check"
+    },
+    {
+      "line": 585,
+      "command": "message"
+    },
+    {
+      "line": 589,
+      "command": "sync"
+    },
+    {
+      "line": 591,
+      "command": "sync"
+    },
+    {
+      "line": 611,
+      "command": "sync"
+    }
+  ],
+  "source_counts": {
+    "core_calls": 11,
+    "direct_positive_cli": 1,
+    "owned_views": 2,
+    "default_wait_calls": 9,
+    "probe_waits": 5,
+    "direct_busy_probe": 1,
+    "native_commands": 1,
+    "native_quits": 2,
+    "wrong_owner_negative": 1,
+    "timer_ended_wait": 1,
+    "full_client_pin_checks": 2,
+    "local_history_snapshots": 6
+  },
+  "selected_reserve_terms_seconds": {
+    "owned_setup_and_local_work_reserve": 90,
+    "positive_cli_wrappers": 240.0,
+    "nonstartup_wait_windows": 140,
+    "probe_wait_tail_and_direct_busy": 90.0,
+    "reload_and_quit_echo": 15,
+    "normal_native_exits": 20,
+    "wrong_owner_negative": 5,
+    "timer_death_observation": 3
+  },
+  "proposed": {
+    "positive": 15.0,
+    "command_wrapper": 20.0,
+    "controller": 603.0,
+    "capsule": 628.0,
+    "runner": 643.0,
+    "provider_hold": 75.0
+  },
+  "capsule_existing_margin_preserved": 25,
+  "provider_hold_overlaps_counted_controller_work": true,
+  "actor45_reserve_is_reused_fixture_policy_not_measured_SLA": true,
+  "predicate_tail_charged_once_per_probing_wait_not_per_poll": true,
+  "native_client_invocations": 0,
+  "source_mutations": 0
+}
