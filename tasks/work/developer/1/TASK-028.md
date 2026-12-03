@@ -5447,3 +5447,20 @@ Real Renderer partial selected-row erase reproduces header+two labels+footer; or
 MESSAGE fixed33chars/1NL at40rows below pinned800char/>2NL large-paste condition/setup-guide helperfalse;18 retained composer observations including2 exact Unicode multiline replayPASS. Current postpasteframe/failing subpredicate still unretained; composer/observation/foreground/metadata unchanged, no collapsed-token exactinput substitution.
 
 Final4622PASS119.39s90.95%/18NativeDeselected61warnings;266focusPASS3.50s/20newtests;Ruffformat4/mapworkflow/source wholeASTcontrolsPASS. EarlierIngress-only4603PASS123.20s/95focus2.83; initialpartial unit1FAIL2PASS missing ordinary output dir corrected; formatting corrected, finalfocusPASS. Freshwheela7108e0c0457438b7ed113d3c809ee8d54cdf5c4da6abe7758bdd579ee196bd0/sdist698b42e4d0e3dc2ebf7c236585dbc57f0992ee657a512291a14845afa7e21001/current111runtimeexactBOTH29isolateddistPASS; later testfixture edits excluded by existing buildconfig. No Native/paid inference/new dependency. Original reviewer coherent SOURCE review requested BEFOREmanagerONEactual. Same33numeric34bool7text/2048Btag/1MiB/3cases4frames16KiB/purecollector; alloldcollectorsFINALIZED. No actual/taskacceptance/retry/budgetincrease/pastcauseclaim.028WORK016held/cyclegated/fourcomponents/oldFAILs/LICENSEfac6/ownerpeer intact.
+
+
+### Independent loopback/incomplete-menu source acceptance — reviewer/1
+
+Exact99454a1f SOURCE REVIEW PASS;
+[review](../../../../probes/TASK-028/claude-ingress-menu-review.md).
+Immutable4622PASS125.39/90.95%,266focus11.14/Ruffformat4/map/workflow/6controls
+PASS;111runtimeexactBOTH/rebuilthashessame/29distPASS. Independent realIngress
+slow/forbiddenlookup controls oldfail/newcapturepublish/same15budget +HTTP200/
+close PASS, nothostedDNSproof. ActualRendererpartialforever7frames0callbacks,
+complete4frames1afteroriginalselection; foreign/duplicate/malformed refuse/
+terminalinput0. Bothclasses/callers/deadlines/exactcompleteparser-index2-key
+unchanged/no missingoptionacceptance.18composerobservations/sourcepayload
+thresholds verified/MESSAGEmatcherUNCHANGED/notphysicalcauseproof. NoNative/
+actualacceptance; manager exactONEClaude3 next. PriorcdfdFAIL/sources/fourpasses/
+cycleGATEDClaudeTASK028WORK016held retained. AppendUNSTAGED preservepeer metadata.
+Reviewerproduct/LICENSE/peerchanges intact.

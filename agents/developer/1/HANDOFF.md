@@ -1,3 +1,17 @@
+# CURRENT Ingress/menu source ACCEPTED22889b18
+
+Exact99454a1f SOURCEACCEPTED22889b18 originalreviewer. Independent4622PASS
+125.39s90.95%/266focus11.14/Ruffformat4/mapworkflow6controls/111exactBOTH29distPASS
+rebuilta7108e0c/698b42e4 same. Independentlookup oldfail/newcapturepubsame15budget
++HTTP200close/realRendererpartialforeverTimeout0callbacks vscomplete1AFTERoriginal
+selection/invalidrefuse/terminalinput0.18composerobservations+source thresholds
+verified/MESSAGEunchanged, nohostedcauseclaim. Taskreviewerappend preserved.
+Managerselecting exactONEClaude3; awaitrunID/head BEFOREfreshonceonlycollector.
+Same33numeric34bool7text2048Bchaintag1MiB/3cases4frames16KiB/pure9constants3helpers
++emitter. AlloldcollectorsFINALIZED. No sourcechanges/extra tests/Native/developer
+pushdispatch/retry/acceptance. Actual47206733910 remains3FAILcdfd.028WORK016held/
+cycleGATED/fourpasses/oldFAIL/sourceacceptances/LICENSEfac6/ownerpeer intact.
+
 # CURRENT Ingress/menu source99454a1f SUBMITTED original review
 
 Managerdirectauthorized concretecorrections, no proposal gate. See probes/
