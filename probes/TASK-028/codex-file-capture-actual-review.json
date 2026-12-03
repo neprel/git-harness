@@ -1,0 +1,35 @@
+{
+  "raw_bytes": 35379,
+  "raw_sha256": "c0b03337b41f8a0dab3ce129adb93276ae7d3135305458858a7aa60da3cf3541",
+  "raw_mode": "0600",
+  "independent_download_equals_executor": true,
+  "report_bytes_equal_executor": true,
+  "reported_timeout_seconds": [
+    "1134.0"
+  ],
+  "pytest_summary": [],
+  "native_step_exit_codes": [
+    "4"
+  ],
+  "run": 47084941230,
+  "attempt": 1,
+  "head": "7077c6689d68ee42314d0e77534f32946860ef36",
+  "artifact": 15708178673,
+  "digest": "sha256:3566d6fb4e7f317d3dc7e7769d00812a222009ff368dbe45ae4fea9e1a85175b",
+  "report": {
+    "client": "codex",
+    "suite": "acceptance",
+    "exit": 4,
+    "platform": "darwin",
+    "architecture": "x86_64",
+    "error_scope": "outer_runner",
+    "error_type": "TimeoutExpired",
+    "timeout_seconds": 1134.0
+  },
+  "case_counts_and_native_stage": "not exported",
+  "root_completion": "not observed within selected1134 root wait; not just EOF waiting at this boundary",
+  "cleanup_result": "not exported",
+  "actual_cause": "unresolved",
+  "native_replays": 0,
+  "verdict": "Codex actual component not accepted"
+}
