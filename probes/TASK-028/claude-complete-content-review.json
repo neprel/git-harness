@@ -1,0 +1,82 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "SOURCE REVIEW PASS; not full Claude/task acceptance",
+  "exact_source": "f08d2260a9c6800f6280fe3b7a3a14f8656ac7db",
+  "baseline": "22889b18",
+  "snapshot": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-complete-content-l0w_9unv",
+  "full": {
+    "passed": 4645,
+    "Native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.95,
+    "seconds": 125.81
+  },
+  "focused": {
+    "passed": 139,
+    "seconds": 8.05
+  },
+  "Ruff_format_files": 6,
+  "source_controls_passed": 6,
+  "full_generated_region_bounds": {
+    "lines": [
+      2,
+      16
+    ],
+    "total_UTF8_bytes": 2048,
+    "line_characters": 120,
+    "line_UTF8_bytes": 512,
+    "no_truncation": true
+  },
+  "later_snapshot_qualification": "existing pre-kill cleanup fields/text after CLI; non-atomic and not rejection-time evidence/input authority",
+  "exact_selector_cases": {
+    "reviewed_Darwin_Claude_acceptance": [
+      2,
+      1
+    ],
+    "default": [
+      3,
+      0
+    ],
+    "unreviewed_env": [
+      3,
+      0
+    ],
+    "Linux": [
+      3,
+      0
+    ],
+    "other_client": [
+      3,
+      0
+    ],
+    "cycle": [
+      3,
+      0
+    ]
+  },
+  "packaged_runtime_and_accepted_Channels_source_bytes_unchanged": true,
+  "rebuild_needed": false,
+  "stdout_numeric_schema": 33,
+  "stdout_boolean_schema": 34,
+  "text_structured_fields": 8,
+  "future_pure_constants": 10,
+  "future_pure_helpers": 3,
+  "stdout_case_limit": 3,
+  "stdout_frame_limit": 4,
+  "stdout_bytes_limit": 16384,
+  "pure_validator_emitter_control": "all eight fields survive; unrelated private key excluded; no fixture/product import",
+  "workflow_lint": "passed",
+  "acceptance_map": "complete",
+  "Native_client_invocations": 0,
+  "review_setup_correction": "Complete-content probe initially lacked Git context in archive; rerun with explicit GIT_DIR. No child/Native execution caused by that source-read failure.",
+  "private_logs": {
+    "task028-review-complete-content-full.log": {
+      "bytes": 55996,
+      "sha256": "bdf89324bed73a71333989b660c20ea802d9f147106294c84ae4025616d598fd"
+    },
+    "task028-review-complete-content-focus.log": {
+      "bytes": 180,
+      "sha256": "b17839ca8381e1d1a42df49d01b66739b31658adc42852262899b48fa81ea405"
+    }
+  }
+}

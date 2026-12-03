@@ -1,0 +1,45 @@
+{
+  "baseline": "22889b18",
+  "previous_source_sha256": "d39eb8fbd0c8e15ebfb81b9a66a0720b479f9c33ec68fa5fb5a0c64e4226a9e4",
+  "previous_filtered_region": [
+    "New MCP server found in this project: git-harness",
+    "Use this MCP server",
+    "Use this and all future MCP servers in this project",
+    "Enter to confirm \u00b7 Esc to cancel"
+  ],
+  "entire_bounded_generated_region": [
+    "New MCP server found in this project: git-harness",
+    "MCP servers may execute code or access system resources.",
+    "",
+    "Use this MCP server",
+    "Use this and all future MCP servers in this project",
+    "  \u25c9\u2009Unknown generated option with changed selector",
+    "",
+    "Enter to confirm \u00b7 Esc to cancel"
+  ],
+  "late_comparison": {
+    "width": 120,
+    "height": 40,
+    "cursor_x": 19,
+    "cursor_y": 37,
+    "later_than_cli": true,
+    "row_count": 40,
+    "payload_rows_match": true,
+    "cursor_at_payload_end": true,
+    "upper_border_match": true,
+    "lower_border_match": true,
+    "footer_known": false,
+    "exact_match": false,
+    "footer": "  Unknown generated footer"
+  },
+  "source_safe_predicates": [
+    "current registration/owner/enrollment verify returns state",
+    "available is True",
+    "status is IDLE",
+    "safe_terminal true",
+    "same existing pane/foreground check"
+  ],
+  "native_invocations": 0,
+  "terminal_input_calls": 0,
+  "qualification": "ordinary generated output and synthetic CLI-failure state; later snapshot is neither actual rejection evidence nor input authority"
+}

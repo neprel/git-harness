@@ -1,0 +1,48 @@
+{
+  "observations": [
+    {
+      "case": "default",
+      "selected_passed": 3,
+      "deselected": 0,
+      "forwarded_exact_env": false,
+      "actual_Workspace_Processes_confinement_pytest": true
+    },
+    {
+      "case": "remaining",
+      "selected_passed": 2,
+      "deselected": 1,
+      "forwarded_exact_env": true,
+      "actual_Workspace_Processes_confinement_pytest": true
+    },
+    {
+      "case": "unreviewed",
+      "selected_passed": 3,
+      "deselected": 0,
+      "forwarded_exact_env": false,
+      "actual_Workspace_Processes_confinement_pytest": true
+    },
+    {
+      "case": "Linux-unchanged",
+      "selected_passed": 3,
+      "deselected": 0,
+      "forwarded_exact_env": false,
+      "actual_Workspace_Processes_confinement_pytest": true
+    },
+    {
+      "case": "other-client",
+      "selected_passed": 3,
+      "deselected": 0,
+      "forwarded_exact_env": false,
+      "actual_Workspace_Processes_confinement_pytest": true
+    },
+    {
+      "case": "cycle-unchanged",
+      "selected_passed": 3,
+      "deselected": 0,
+      "forwarded_exact_env": false,
+      "actual_Workspace_Processes_confinement_pytest": true
+    }
+  ],
+  "native_invocations": 0,
+  "existing_default_nodes_and_Linux_cycle_preserved": true
+}

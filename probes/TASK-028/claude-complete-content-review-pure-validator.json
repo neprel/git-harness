@@ -1,0 +1,14 @@
+{
+  "exact_revision": "f08d2260",
+  "pure_constants": 10,
+  "pure_helpers": 3,
+  "emitter_only_compiled": true,
+  "text_structured_fields_preserved": 8,
+  "unknown_menu_rows_and_later_flag_preserved": true,
+  "private_outside_key_excluded": true,
+  "fixture_product_imports_in_projection": 0,
+  "Native_invocations": 0,
+  "process_file_clock_queries_by_projection": 0,
+  "source_setup": "Exact sources read via Git; synthetic input from existing ordinary counter; result stored afterward.",
+  "scope": "schema/privacy/qualification control, not Native cause or input authority"
+}
