@@ -1,5 +1,17 @@
 # Current reviewer handoff
 
+CURRENT actual47206733910 NOTACCEPTED exactb56/attempt1: probes
+claude-message-pump-actual-review.md/json. Mac144612861004FAIL/Linux144612863538
+skip/art15776301339ZIP2031SHA4d4e0079/peerbyteequal/raw0600 46365SHA78649e08/
+ONEexactpurevalidator+emitter BOTHboundaries;3FAIL232.26. Channelscompleteowned
+chain[[10,163],[1,120]] PROVESouterservebudgetargument expiry BEFOREcaptureentry/
+readyIngresspassed/no publish; physicaltimeconsumerunknown. LocalHTTPServer
+getfqdn sourceconfirmedONLYcandidate/notDNSproof/no priorrunrewrite. Ordinary
+samepostpaste safe(message) refusal withpump/noEnter/no retry; independentPTY
+countervalidNOThostedcause. Importsame1/1/0filteredregion/physicalcauseunknown/
+ZERONativeread. Sourcesb5653435776527935098e61eb/fourcomponents/priorFAIL retained/
+cycleGATEDClaude028WORK016held. TaskappendUNSTAGED; no reviewerproductedit/Native.
+
 CURRENT exact013f06cd MESSAGEpump/ownedchain SOURCE REVIEW PASS:
 claude-pump-chain-review.md/json+source/pty/consent JSONs. Immutable4602PASS128.66/
 90.95%,186focus10.00/Ruffformat7/map/workflow/5controlsPASS;111exactruntimeBOTH/
