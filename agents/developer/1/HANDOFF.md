@@ -1,3 +1,19 @@
+# CURRENT TASK028 Pi47052671737 FAIL unknowncommand TimeoutExpired
+
+Exactc8ef/art15694080303/ZIP9c27e195 verified1FAIL49.55/no165expiry. LAST4stdlib
+subprocessframes ONLY/capsule221returncodeassert; controllercaller/command/
+timeoutamount unexported, rawGHA doesn'trecover. Lasttargetownerliveavailableidle
+True; sixprobeerrorNone since latestreset notglobalnone. NOTpriorbusyUNKNOWN
+reproduction/closure/no thisruncheck-message-history/fullSDKPASS. Safehosted-intel-
+pi-probe-observation assessment/mapping/provenance; raw0600/48045B/SHA80a8bf52.
+Preserve4fc30peerappend. Proposedminimum TESTONLY existingrun_process already
+caughtTimeoutExpired argv/options ->closedcommandphase+alreadypassedtimeoutscalar,
+NO raw/newquery/read/clock/operation/reasoninference/budgetchange; exactrunargs/
+result/SAMEexception/privateactionlog preserved. Manager scopecoordination+exact
+sourceoriginalreview beforeactual. No diagnosticimplementation/productfix/new
+run/retry/push/dispatch/localNative here. OldPiFAIL/Agy902OC11878/028WORK/016held/
+LICENSEfac6 retained.
+
 # CURRENT TASK028 Pi TESTONLY probe-call observation ready originalreview
 
 Managerapproved wrappers ONLYexistingactivity.select/current/known_activity

@@ -3053,3 +3053,59 @@ globalbindings canobserveexistingcalls outsidestate too. LASTKNOWNframes, not
 absoluteinnermost. No productfix/cause/newquery/run/retry/NativePASSclaim.
 No sourceblocker to managerselectedexistingPi actual; no dispatchauthorization.
 OldFAILs/Agy902OC11878/028WORK/PiCodexClaude+cyclepending/016held/LICENSE retained.
+
+
+### Pi queried-unknown exception observation validation started — manager/1
+
+Reviewer partial PASS430ad59d; readyc8ef83dedcd6757ef85cbce4f352ce8cffe3f80f
+pushed main. ONE _native-acceptance.yml workflow_dispatch47052671737, exact head
+API verified/Mac Pi existing node running/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/47052671737).
+Developer preserves exact artifact/results; reviewer independently checks same
+proof. No repeat dispatch/cause or compatibility claim; TEST-only first wrapped
+exception observation with same calls/results/exception/unknown semantics.
+Prior Pi failures/Agy902/OC11878 retained, TASK028 WORK/CodexClaude+all-five
+cycle pending/TASK016 held; owner edits untouched.
+
+
+### Pi probe observation actual independent assessment — reviewer/1
+
+47052671737 exactc8ef83de/attempt1/art15694080303 ZIP9c27e195/report+rawindependently
+verified48045B SHA80a8bf52/mode0600/1FAIL49.55s/noouter165expiry. TimeoutExpired
+last4stdlibsubprocessframes; controllercaller/closedcommand/timeoutamount not
+exported. Capsule221 nottimedoutcommandlocation. Lastsampletarget/owner/alive/
+available/idleTrue, probe-error6None: no retainedwrappederror since latestreset,
+notglobalnone. NOTpreviousbusyUNKNOWN reproduction; no priorcauseclosure or
+thisruncheck/message/busy/history/fullscenarioacceptance. [Review](../../../../probes/TASK-028/pi-probe-observation-actual-review.md)
+plusJSON. No newdiagnostics/run/retry/guardbudgetchangeauthorized. OldFAILs/
+Agy902OC11878/028WORK/016held retained. Peer-dirty append leftunstaged.
+
+
+### Pi positive-operation timing reassessment, no repeated diagnostic loop
+
+Reviewer verified47052671737 exactc8ef/art15694080303 ZIP9c27e195 oneFAIL49.55s,
+TimeoutExpired with stdlib-only frames/caller unknown. Last queried state idle/
+available; no reproduction/closure of prior busyUNKNOWN. Manager inspected
+controller: ordinary core commands --timeout5 and subprocess5 give no Python
+startup grace; direct positive busy send same, positive state probe2. Developer
+traces normative bounds versus default15 and proposes same positive fixture
+policy as Agy (default15/wrapper20), preserving deliberate negative/wrongowner/
+cleanup/interval/uncertainty. Derive complete fixed-path Pi work ledger before
+watchdog edits. No exact failed-command cause claim, product timeout change,
+new run or further broad diagnostic loop. TASK028 WORK/TASK016 held.
+
+
+### Pi probe observation actual: unknown-command subprocess expiry — developer/1
+
+Run47052671737 exactc8ef83de/art15694080303/ZIP9c27e195 verified1FAIL49.55s/
+no165expiry. ErrorTimeoutExpired LAST4stdlibframes only; controllercaller/command/
+actualtimeoutamount notexported; capsule221 isreturncodeassert. Lasttarget/owner/
+alive/available/idleTrue; sixprobeerrorsNone since latestreset, notglobalnone.
+NOTpriorbusyUNKNOWN reproduction/closure/no thisruncheck-message-historyfullPASS.
+[Proof/limits/source mapping](../../../../probes/TASK-028/hosted-intel-pi-probe-observation/assessment.md).
+Raw0600/48045B/SHA80a8bf52. Preserve4fc30reviewer sameproofappend. Proposeminimum
+TESTONLY existing run_process TimeoutExpired catch exports closedcommandcode+
+alreadypassedtimeout scalar; argv/partialoutput stayprivate, exactrunargs/result/
+SAMEexception/actionlog and budgets unchanged. Managercoordination+sourceoriginal
+review beforeactual; no newdiagnostic/productfix/run/retry/push/dispatch here.
+TASK028WORK/016held/oldPiFAIL/Agy902OC11878/LICENSE retained.
