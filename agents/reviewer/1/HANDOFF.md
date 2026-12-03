@@ -5,6 +5,17 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK028 Codexprogress selector SOURCE READY57419b54:129CIreleasePASS0.84/
+Ruffformat1/workflow/map. EntireMacjob exactf461/Codex1/1134/job30/actions; rest
+WHOLEworkflow exact253/Linux90/schema same. Product/Native/runner/support exact
+253/f963 inclclosedexistingprogress. CIfunctionexactold/restASTsame. Review
+probes/TASK-028/codex-progress-selector-review.md/json/log+readytreeIDs. Prior
+4210full/231focused/ordinarybeforeafter proof applicable/no extraNative/build/
+fullrepeat. ManagerONEconcrete actualnextscope/no cause-PASS-fit claim. Task
+appendUNSTAGED preserve nextpeerownedmetadata. CompletedClaude2ee3FAIL/upload
+ENOTFOUND/artifacts0 separate/excludesprogress; alloldunknowns retained/028WORK/
+016held/LICENSE/AGENTS/peerchanges preserved.
+
 CURRENT TASK028 Claude47110327772 exact2ee/attempt1 ACTUALNOTACCEPTED. Mac
 144267089446 prepPASS/native1/uploadFAIL/Linuxskip144267092718/artifactsAPI0.
 Independentprivate0600raw41434B SHA84bda930...88d6fd9 matchespeerprovenance.
