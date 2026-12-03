@@ -5,6 +5,21 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK028 correctedClaude actual NOTACCEPTED47100316762 exactb4ca/attempt1
+Mac144232046263/Linuxskip144232048637/art15713959941 ZIP35e18f00...fab9de873B/
+soleJSON independentlyverified/private raw40788B SHA408be6c9...65ba9eb0600 equalspeer.
+3FAIL0errors0skips160.18s/exit1. THREEdistinctfacts inclimport/noaliasdup. Ordinary+
+import sharedRenderer.tmux318 genericnonzero/operationstderrUNKNOWN. Channels629
+=overallonboard45 incomplete/last608 NOT8timeoutproof; finalshortcutsTrue/all6
+controllerstepsTrue NOTNativeconsent-registrationreceipts; selectedreasonunknown/
+MAIN0reject0 onlycounter. No lifecycle/context/history/cleanup/PASS inferred.
+probes/TASK-028/claude-corrected-actual-review.md/json. Managerdeveloperinspect
+existingcompletedtmuxresult+pinnedUI/finalreadinesscondition beforeminimalfix/
+decisiveexistingfacts; no extraNative/run/retry/budgetguardrelaxation. Source4016/
+b4 retained/excludesCodexprogressprototype. BothClaude3FAIL/all3Codexunknown and
+priorAgyOCPIpartialactuals preserved/028WORK/016held. TaskappendUNSTAGED preserve
+nextpeerownedcommit. Reviewer no product/ownerLICENSE/AGENTS/peerchanges edit.
+
 CURRENT TASK028 correctedClaude SOURCE READYf25a0776:129CIreleasePASS0.94/
 Ruffformat1/workflow/map. EntireMacjob exacte1d8 inclhosts2/TLS/job30/actions;
 restwholeworkflow exact94/Linux90/dispatchsame. Product/Native/runner/support
