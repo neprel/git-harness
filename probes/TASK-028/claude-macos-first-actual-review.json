@@ -1,0 +1,124 @@
+{
+  "reviewer": "reviewer/1",
+  "run": 47090560702,
+  "attempt": 1,
+  "head": "e1d8e444003dad9e889afee82cdf2c03d17b196e",
+  "workflow_id": 438026375,
+  "event": "workflow_dispatch",
+  "job": 144198078333,
+  "Linux_skipped_job": 144198081237,
+  "conclusion": "failure",
+  "artifact": 15710768833,
+  "ZIP_bytes": 772,
+  "ZIP_sha256": "9337d18f7090d0826703ea0dd0d959bd0c34795aa196c5b7295bc1eaa6bb34bc",
+  "sole_report": "macos-claude.json",
+  "report_sha256": "831d67db7b191d4c8d2cffa3e8336ac2b588d1283f5e6e351ad7ecd42cc0be34",
+  "report_executor_byte_equal": true,
+  "raw": {
+    "raw_bytes": 41105,
+    "sha256": "2fecfe258171e737f948a92e1c8ecb806c9bab81e0e2549e631763d1190b8c9c",
+    "mode": "0600",
+    "executor_byte_equal": true,
+    "fixed_summary": [
+      "FAILED tests/native/test_claude.py::test_owned_core_ordinary - AssertionError...",
+      "FAILED tests/native/test_claude.py::test_channels_existing_tui - AssertionErr...",
+      "FAILED tests/native/test_claude.py::test_imported_core_context - AssertionErr...",
+      "3 failed in 158.12s (0:02:38)",
+      "##[error]Process completed with exit code 1."
+    ]
+  },
+  "reported_tests": 3,
+  "reported_failures": 3,
+  "reported_errors": 0,
+  "reported_skipped": 0,
+  "seconds": 158.12,
+  "failure_fact_rows": 4,
+  "distinct_failure_facts": 2,
+  "failure_facts_are_two_identical_pairs": true,
+  "import_cause": "not reported",
+  "actual_native_acceptance": "NOT accepted",
+  "historical_source_acceptance": "e1d8e444 retained within source-only scope",
+  "report": {
+    "tests": 3,
+    "failures": 3,
+    "errors": 0,
+    "skipped": 0,
+    "failure_facts": [
+      {
+        "case": "claude-ordinary",
+        "error_type": "RuntimeError",
+        "frames": [],
+        "stage": null,
+        "error_line": 165,
+        "controller_exit": null,
+        "audited_exit": 1,
+        "error_file": "controller.py",
+        "closing_worker": {},
+        "observation": {}
+      },
+      {
+        "case": "claude-channels",
+        "error_type": "TimeoutError",
+        "frames": [],
+        "stage": "channel_wait",
+        "error_line": 607,
+        "controller_exit": 1,
+        "audited_exit": null,
+        "error_file": "channel_controller.py",
+        "closing_worker": {},
+        "observation": {
+          "wait_call_line": 586,
+          "mcp_selected_option": null,
+          "channel_main_after_controller": 0,
+          "channel_rejects_after_controller": 0
+        }
+      },
+      {
+        "case": "claude-ordinary",
+        "error_type": "RuntimeError",
+        "frames": [],
+        "stage": null,
+        "error_line": 165,
+        "controller_exit": null,
+        "audited_exit": 1,
+        "error_file": "controller.py",
+        "closing_worker": {},
+        "observation": {}
+      },
+      {
+        "case": "claude-channels",
+        "error_type": "TimeoutError",
+        "frames": [],
+        "stage": "channel_wait",
+        "error_line": 607,
+        "controller_exit": 1,
+        "audited_exit": null,
+        "error_file": "channel_controller.py",
+        "closing_worker": {},
+        "observation": {
+          "wait_call_line": 586,
+          "mcp_selected_option": null,
+          "channel_main_after_controller": 0,
+          "channel_rejects_after_controller": 0
+        }
+      }
+    ],
+    "observations": [],
+    "client": "claude",
+    "suite": "acceptance",
+    "exit": 1,
+    "platform": "darwin",
+    "architecture": "x86_64",
+    "os_release": "24.6.0",
+    "pin": {
+      "version": "2.1.295",
+      "sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c",
+      "lock_sha256": "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b"
+    },
+    "node": {
+      "version": "22.19.0",
+      "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+      "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+    }
+  }
+}
