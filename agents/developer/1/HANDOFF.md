@@ -1,3 +1,26 @@
+# CURRENT remainingactual47220523200 FINAL2FAIL1deselected108.61s ready review
+
+Exact3d1d84a1795a2aa734cfce11025ce3436aa6899a attempt1/
+Mac144661253077FAIL/Linux144661255550directskip. Evidence probes/TASK-028/
+hosted-intel-claude-remaining-content/result.md +selection/agreement/mapping.
+2selected ordinary+importedFAIL/1ChannelsDESELECTEDc849preserved (manifest/FF/IDs/
+countsverified). Art15781986035ZIP1878B SHA202f8de2bf6bed14470373229fb3e243710d26030298011376781eb66ced316f.
+Private0600raw43376B SHA0dacc614642eb84e831512f9eb02b13235e7834e13212371f5003f01bb0938cc.
+ONEclosedstdout0unavailable/exactTENconstants3helpers+emitter/eightfieldsbothbounds
++33numeric34bool/minima/3case4frame16KiB. Collector /tmp/task028-save-claude-
+remaining-content-result.py FINALIZED NEVERrerun.
+ImportRuntimeError179 ENTIRE10line menu showsCoreinitwarning wherethirdabsent:
+nativeintegrationdidnotconfirminit/configurefirst-starthook. Matcheslaunch490-491
+source; exactwrite/repaint/selection/initcauseunproven. Narrowwaitrefusedwarning
+contextcorrectly; terminaldiagnosticinterference sourcelead/noguessedlabels.
+Ordinary565 MESSAGE0->5 sametextpasted refusal/noEnter/noretry. LATERcleanup120x40
+rows40cursor26:37/bordersTRUE/knownmanualfooter/payloadrowsFALSE/cursorendFALSE/
+exactFALSE; expectedcursor19:37. ActualinputtextUNRETAINED/nochipproof. Separate
+cleanupreads AFTERCLI+metadata/beforekill, NOTrejection/atomic/authority.
+Taskupdated; commit evidence then native ORIGINALreviewer+manager exactresult.
+Awaitactualverdict/sourcelead; no fix/Native/retry/acceptance. OldFAILs/fourpasses/
+Channelsc849/sourceacceptances/028WORK016held/fullClaudecyclegate/LICENSEfac6/peer intact.
+
 # CURRENT managerREMAINING2actual47220523200 RUNNING exact3d1d84a1; collectorREADY
 
 Exact3d1d84a1795a2aa734cfce11025ce3436aa6899a attempt1/

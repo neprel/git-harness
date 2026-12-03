@@ -1,0 +1,54 @@
+{
+  "head_sha": "3d1d84a1795a2aa734cfce11025ce3436aa6899a",
+  "source_sha256": {
+    "works/tests/native/claude/controller.py": "0f4aa8ebaaf4bf2fae78160eaabee23a78d76ebbfe24fc3e62e8e12a9a2731aa",
+    "works/tests/native/claude/failure_projection.py": "6948579c47bf49bdad5b6180549f1bf8278f7901d6070bb8a71baf1c10349bc3",
+    "works/tests/support/native_isolation.py": "10c38f196e6a2ed91cb295bdb3ed05c46916e6b90a0cd1ac5d5cc5627b565126",
+    "works/scripts/run_native.py": "4f67b7505a6ed51de304d4d556533a0405af779cacc164d2d9951ee517408cf0",
+    "works/tests/support/acceptance.py": "c85dd861ec90ccdd8873bc9da642361d92eb1ec4cd924a18e30e7842128c9050",
+    "works/tests/native/acceptance.json": "1cba96231bd83ad6dd1a96e96481817d211b00589911c3f87cbfbee893cd854b",
+    ".github/workflows/_native-acceptance.yml": "775bfa1caaceff78672745fa29cdc7cf0cebfb865c71075f44474d494286fc8c",
+    "works/src/git_harness/tmux.py": "47cb29e9896899a2db0f1c96e851321b036541e08f0db80b932aa8f6c39fb997",
+    "works/src/git_harness/launch.py": "bebbc94512bd5ae7bc6cba0d37b68ee5d4e6f649e7e7cf6dbbc799eea2be49f4"
+  },
+  "ordinary": {
+    "source_file": "controller.py",
+    "source_line": 565,
+    "expected_exit": 0,
+    "actual_exit": 5,
+    "cli_status": "uncertain",
+    "cli_transport": "tmux",
+    "cli_reason": "text pasted; submission unverified",
+    "later_snapshot": {
+      "width": 120,
+      "height": 40,
+      "cursor_x": 26,
+      "cursor_y": 37,
+      "later_than_cli": true,
+      "row_count": 40,
+      "payload_rows_match": false,
+      "cursor_at_payload_end": false,
+      "upper_border_match": true,
+      "lower_border_match": true,
+      "footer_known": true,
+      "exact_match": false,
+      "footer": "  \u23f8 manual mode on"
+    },
+    "meaning": "original postpaste safe(message) refusal before this invocation Enter; existing separate cleanup fields/text later show supported120x40 borders/footer but not expected payload/cursor. Not rejection-time data, no actual input text retained, exact refusing subpredicate/physical cause unknown"
+  },
+  "imported": {
+    "source_file": "controller.py",
+    "source_line": 179,
+    "option_counts": [
+      1,
+      1,
+      0
+    ],
+    "entire_region_lines": 10,
+    "retained_warning": "warning: native integration did not confirm init; configure its first-start hook or extension",
+    "meaning": "entire bounded generated dialog contains Core init warning where expected third option is absent. Narrow incomplete policy correctly refuses unsupported warning context. Retained capture does not independently prove exact write/paint timing or selection",
+    "retained_warning_matches_existing_Core_launch_literal": true
+  },
+  "accepted_Channels_not_replayed": true,
+  "actual_acceptance": false
+}

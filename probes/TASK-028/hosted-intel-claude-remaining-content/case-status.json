@@ -1,0 +1,23 @@
+{
+  "source_head": "3d1d84a1795a2aa734cfce11025ce3436aa6899a",
+  "default_nodes": [
+    "tests/native/test_claude.py::test_owned_core_ordinary",
+    "tests/native/test_claude.py::test_channels_existing_tui",
+    "tests/native/test_claude.py::test_imported_core_context"
+  ],
+  "selected": [
+    "tests/native/test_claude.py::test_owned_core_ordinary",
+    "tests/native/test_claude.py::test_imported_core_context"
+  ],
+  "deselected": [
+    "tests/native/test_claude.py::test_channels_existing_tui"
+  ],
+  "closed_progress": "FF",
+  "closed_failed_nodes": [
+    "tests/native/test_claude.py::test_owned_core_ordinary",
+    "tests/native/test_claude.py::test_imported_core_context"
+  ],
+  "selected_tests": 2,
+  "deselected_tests": 1,
+  "accepted_Channels_not_replayed": true
+}
