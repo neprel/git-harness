@@ -65,6 +65,67 @@ def _linux_tty(pid: int) -> tuple[int, int, int, int, int] | None:
         return None
 
 
+def _darwin_tty(pid: int) -> tuple[int, int, int, int, int] | None:
+    """Public known-PID BSD terminal facts; no input or native idle authority."""
+    import ctypes
+
+    class BSDInfo(ctypes.Structure):
+        _fields_ = [
+            (name, ctypes.c_uint32)
+            for name in (
+                "flags",
+                "status",
+                "xstatus",
+                "pid",
+                "ppid",
+                "uid",
+                "gid",
+                "ruid",
+                "rgid",
+                "svuid",
+                "svgid",
+                "reserved",
+            )
+        ] + [
+            ("comm", ctypes.c_char * 16),
+            ("name", ctypes.c_char * 32),
+            ("nfiles", ctypes.c_uint32),
+            ("pgid", ctypes.c_uint32),
+            ("jobc", ctypes.c_uint32),
+            ("device", ctypes.c_uint32),
+            ("foreground", ctypes.c_uint32),
+            ("nice", ctypes.c_int32),
+            ("birth_seconds", ctypes.c_uint64),
+            ("birth_microseconds", ctypes.c_uint64),
+        ]
+
+    try:
+        query = ctypes.CDLL("/usr/lib/libproc.dylib", use_errno=True).proc_pidinfo
+        query.argtypes = [
+            ctypes.c_int,
+            ctypes.c_int,
+            ctypes.c_uint64,
+            ctypes.c_void_p,
+            ctypes.c_int,
+        ]
+        query.restype = ctypes.c_int
+        value = BSDInfo()
+        # Public PROC_PIDTBSDINFO=3. Read only this captured PID, one fixed record.
+        if (
+            query(pid, 3, 0, ctypes.byref(value), ctypes.sizeof(value)) != ctypes.sizeof(value)
+            or value.pid != pid
+            or value.status not in {1, 2, 3, 4}  # Known live BSD states; never SZOMB/unknown.
+        ):
+            return None
+        birth = value.birth_seconds * 1_000_000 + value.birth_microseconds
+        session = os.getsid(pid)
+        if min(birth, value.pgid, session, value.foreground) <= 0 or value.device == 0:
+            return None
+        return birth, value.pgid, session, value.device, value.foreground
+    except (OSError, ValueError):
+        return None
+
+
 class TmuxTransport:
     def _run(
         self,
@@ -130,12 +191,13 @@ class TmuxTransport:
                 return False
             descriptor = os.open(tty, os.O_RDONLY | os.O_NOCTTY | os.O_NONBLOCK)
             try:
-                if sys.platform == "linux":
+                if sys.platform in {"linux", "darwin"}:
                     # tcgetpgrp requires the caller's controlling terminal. A
                     # message sender is outside the recipient's session. Bind
                     # that known PID's kernel foreground group to the actual TTY.
                     device = os.fstat(descriptor)
-                    before = _linux_tty(process.pid)
+                    reader = _linux_tty if sys.platform == "linux" else _darwin_tty
+                    before = reader(process.pid)
                     if (
                         before is None
                         or not stat.S_ISCHR(device.st_mode)
@@ -146,7 +208,7 @@ class TmuxTransport:
                         return False
                     current = os.stat(tty)
                     return (
-                        _linux_tty(process.pid) == before
+                        reader(process.pid) == before
                         and (current.st_dev, current.st_ino, current.st_rdev)
                         == (device.st_dev, device.st_ino, device.st_rdev)
                         and (

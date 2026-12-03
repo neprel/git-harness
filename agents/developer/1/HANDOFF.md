@@ -1,3 +1,21 @@
+# CURRENT TASK028 Darwin commonforeground source ready review; capturefix in progress
+
+ApprovedcommonTmux knownPIDBSDINFO136/getSID mapsSAMEexistingkernelguardfacts.
+174focusedPASS4.18/Ruffformat4/actualordinaryPTY ioctlENOTTY->transportpositive/
+foreignpane/deadchildrefuse/bothOSfullguards/LinuxASTequivalence.
+darwin-tmux-foreground.md+controls/probe, originalreviewnext. NoNative
+inputauthority alone; independentCodexouterfailurecause stillunknown.
+Codex91c66 actual47069871873 exact24e outer1134FAIL/artifact0/raw34605Bd118.
+Managerauthorizedcapturefix BOTHMacboundaries/privatefiles/boundedROOTwait/
+samegroupcleanup/originalexceptionpriority/typedexisting--report error-no
+inventedcounts; implementationUNCOMMITTED, focusedtest mocks beingupdated.
+macos-stdio-investigation.md+before/aftercontrol (root0beforeafter/holderalive,
+newcapturesrootbytes before controlledrelease kernel0exit; NOTNativecleanup
+proof). No budgetincreases/retry/newNative. ClaudeMetadataf202/69partialPASS,
+2ordinary/importcapsuleOSprepUNCOMMITTED/no timingpolicychangeyet.
+Pi2567Agy902OC11878accepted/028WORK/CodexClaude+cycle/016held/LICENSE.
+No newagents/threads/localclient/pushdispatch/archive-release.
+
 # CURRENT TASK028 Codex47069871873 failed outer1134/no artifact; source investigation
 
 Exactreviewed24e/nativejob144126238218 exit4/artifact0/no casestage/Nativefacts.

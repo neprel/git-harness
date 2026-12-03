@@ -204,7 +204,9 @@ def test_foreground_requires_owner_ancestry_tty_and_group(workspace, monkeypatch
         def terminal(self):
             return "/dev/tty-test"
 
-    monkeypatch.setattr(module.sys, "platform", "darwin")
+    # Other POSIX systems retain the legacy ioctl branch. Linux/Darwin kernel
+    # readers and their full foreground guards have dedicated controls.
+    monkeypatch.setattr(module.sys, "platform", "freebsd")
     monkeypatch.setattr(module, "process_alive", lambda identity: True)
     monkeypatch.setattr(module.psutil, "Process", lambda pid: Process())
     monkeypatch.setattr(module.os, "open", lambda *args: 42)

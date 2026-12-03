@@ -1,0 +1,14 @@
+{
+  "baseline": "f20245e7",
+  "whole_module_AST_restored_after_removing_Darwin_reader_and_selector": true,
+  "focused_tests_passed": 174,
+  "elapsed_seconds": 4.18,
+  "ruff_files": 4,
+  "format_files": 4,
+  "ordinary_real_Darwin_PTY_foreground_positive_after_ENOTTY": true,
+  "both_Linux_Darwin_same_full_guard_mismatch_controls": true,
+  "native_client_invocations": 0,
+  "scope": "foreground prerequisite only; no Native idle/input/admission authority",
+  "before_sha256": "4a89d9295c738045f7038adcc7ebbd407ad891aedab9eea67c5760729fd43329",
+  "after_sha256": "47cb29e9896899a2db0f1c96e851321b036541e08f0db80b932aa8f6c39fb997"
+}

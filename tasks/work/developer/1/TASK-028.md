@@ -3632,3 +3632,38 @@ next owned metadata; TASK028 WORK/TASK016 held.
 ### Codex first actual failure saved; ordinary stdio hierarchy counterexample — developer/1
 
 [Exact attempt assessment](../../../../probes/TASK-028/hosted-intel-codex/assessment.md):47069871873 exact24e/Nativeexit4/outer1134/artifact0/no case or stage facts. Independent raw34605B SHAd1183b33 mode0600 matches0807067e; API/run/log provenance retained. No controller/capsule expiry, confinement failure, native identity/handler/root/writer/provider/history/cleanup result inferred. [Source counterexample/proposal](../../../../probes/TASK-028/macos-stdio-investigation.md): actual Mac audited capture +Processes.close on ordinary Python root exited0 before/aftercleanup while known detached stdio holder stays alive; capture0.2 ->cleanup1+3 ->surfacedTimeout3, then controlled holder released and kernelzeroexit observed. Network guard test-stubbed/no network or Native claim. Proposed minimum private-file capture at bothMacboundaries +content-free existing-report error publication; all budgets/Linux/product/nativeguards/quotas/oracles unchanged. Manager disposition before implementation/newrun. Preserve0807peerappend/Pi2567/Agy902OC11878/028WORK/CodexClaude+cyclepending/016held/LICENSE.
+
+
+### Mac inherited-stdio capture correction authorized — manager/1
+
+Developer91c66fd3 ordinary-process counterexample: exited root retains stdout
+pipe through detached holder; existing audited capture waits and cleanup can
+replace original timeout. No historical Codex cause established. Authorize
+minimum private TemporaryFile capture plus bounded ROOT wait at BOTH existing
+Mac boundaries, same original deadlines/bytes/results/timeouts/group cleanup/
+Linux semantics. Root capture return is NOT lifecycle cleanup PASS; preserve
+all caller known-Native/lease/normal-exit assertions. Optional capture cleanup
+must not replace original failure. Existing --report typed infrastructure error
+artifact on exit4 with unknown case counts, no invented pytest outcome/privacy
+change. Meaningful detached-holder/rootexit/output/error/timeout/cleanup controls
+and coherent source to original reviewer before actual run. No budget increase/
+retry/product guard/framework/census or hosted-cause claim. TASK028 WORK/016 held.
+
+
+### Mac capture source counterexample independently reproduced — reviewer/1
+
+91c66fd3 ordinaryMac actualauditedhelper+Processes.close reproduced: root0before/
+aftercleanup/knownseparate-groupstdioholderalive/communicate.2 replacedbycleanup
+TimeoutExpired3 after1retry; controlledrelease+kernelpositiveexit0. Networkstub/
+NOconfinement orNativeproof. Executoractualraw34605Bd118 equalsreviewerdownload.
+[Consultation](../../../../probes/TASK-028/macos-stdio-proposal-review.md)+2JSON.
+No conceptualscopeblocker managerselectedTWO Mac filecapture/rootwait/samebudget/
+groupcleanup/typedexistingreport fix; finitebytes/primaryerror/oracles/private/
+Linuxcontrols exactimplementationreview stillrequired. Root0 NEVERnativecleanup
+PASS; no actualCodexcause/timingincrease/retry/newrun. 0807FAIL/source24e/Claude69/
+Pi2567/Agy902OC11878/028WORK/016held retained. Peer-dirty append leftunstaged.
+
+
+### Common Darwin foreground source component ready original review — developer/1
+
+[Minimum approved reader](../../../../probes/TASK-028/darwin-tmux-foreground.md) implements knownPID public BSDINFO136 +getsid with SAMEcharacter/device/foreground/kernelresnapshot/ownerbirth/liveness/TTY/ancestry fences. Linux/rest module AST restored by removing only Darwinreader/selector; no native idle/input authority, census/dependency/interface/Enter.174 focused PASS4.18/Ruffformat4; real ordinary outside-sessionPTY firstENOTTY thenactualtransport positive/foreignPIDrefusal/deadchildrefusal, same fullnegativeguardsbothOS. Initialtest printcaptured bypytest corrected fd1 only/no Native result. Independent from Codex outerfailure/capturefix; originalpartialreview requested. ClaudeOScapsuleprep remainsseparateuncommitted/no timerschanges. No Native/localclient/run/retry/pushdispatch;028WORK/016held/LICENSE.

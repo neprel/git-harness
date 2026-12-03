@@ -1,4 +1,4 @@
-"""Known-PID Linux foreground state; no process census, pane or harness is contacted."""
+"""Known-PID kernel foreground state; no process census, pane or harness is contacted."""
 
 import io
 import stat
@@ -71,9 +71,10 @@ def test_unreadable_proc_observation_is_unknown_not_foreground(monkeypatch):
     assert module._linux_tty(77) is None
 
 
-@pytest.fixture
-def foreground(workspace, monkeypatch):
-    monkeypatch.setattr(module.sys, "platform", "linux")
+@pytest.fixture(params=["linux", "darwin"])
+def foreground(workspace, monkeypatch, request):
+    monkeypatch.setattr(module.sys, "platform", request.param)
+    reader = "_linux_tty" if request.param == "linux" else "_darwin_tty"
     native = NativeSession(
         "fixture",
         "A",
@@ -89,7 +90,7 @@ def foreground(workspace, monkeypatch):
     monkeypatch.setattr(module.psutil, "Process", lambda pid: process)
     monkeypatch.setattr(module, "process_alive", lambda identity: True)
     state = (1000, 7, 7, 34816, 7)
-    monkeypatch.setattr(module, "_linux_tty", lambda pid: state)
+    monkeypatch.setattr(module, reader, lambda pid: state)
     original_open, original_close = module.os.open, module.os.close
     original_fstat, original_stat = module.os.fstat, module.os.stat
     closed = []
@@ -122,6 +123,7 @@ def foreground(workspace, monkeypatch):
         native=native,
         process=process,
         state=state,
+        reader=reader,
         device=device,
         closed=closed,
         check=lambda: module.TmuxTransport()._foreground(native, 123, "/dev/tty-test"),
@@ -153,9 +155,9 @@ def test_foreground_requires_stable_device_group_birth_terminal_and_ancestry(
 ):
     context = foreground
     if change == "unknown":
-        monkeypatch.setattr(module, "_linux_tty", lambda pid: None)
+        monkeypatch.setattr(module, context.reader, lambda pid: None)
     elif change == "background":
-        monkeypatch.setattr(module, "_linux_tty", lambda pid: (1000, 7, 7, 34816, 8))
+        monkeypatch.setattr(module, context.reader, lambda pid: (1000, 7, 7, 34816, 8))
     elif change == "wrong-device":
         context.device.st_rdev = 34817
     elif change == "not-character":
@@ -173,7 +175,7 @@ def test_foreground_requires_stable_device_group_birth_terminal_and_ancestry(
         )
     elif change == "changed-stat":
         values = iter([context.state, (1001, 7, 7, 34816, 7)])
-        monkeypatch.setattr(module, "_linux_tty", lambda pid: next(values))
+        monkeypatch.setattr(module, context.reader, lambda pid: next(values))
     elif change == "changed-group":
         monkeypatch.setattr(module.os, "getpgid", lambda pid: 8)
     elif change == "changed-birth":
