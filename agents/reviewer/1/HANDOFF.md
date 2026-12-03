@@ -4,8 +4,10 @@
 
 TASK028 timestamp fallback equivalence DISPROVED by pure-data two-history
 counter (fresh and stale oldPID after clock rollback share birth200.2/generation210/
-writes212/now215). Pending CHANGE011 optional-token amendment planning REVIEW
-PASS for completeness/coherence only; owner policy decision remains pending.
+writes212/now215). CHANGE011 optional-token amendment planning REVIEW
+PASS for completeness/coherence; OWNER explicitly APPROVED limited guarantee
+2026-12-03 (record verified in CHANGE011 and TASK028). Review implementation
+against this accepted exception; no renewed owner gate/full-equivalence demand.
 No implementation permission/Native/task acceptance. Proposal and runnable counter:
 probes/TASK-028/claude-optional-start-review-proposal.md,
 review_optional_start_freshness.py, claude-optional-start-freshness-counter.json.
