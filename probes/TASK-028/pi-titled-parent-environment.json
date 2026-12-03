@@ -1,0 +1,39 @@
+{
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "psutil": "7.2.2",
+  "observations": [
+    {
+      "titled": false,
+      "node": "26.12.1",
+      "same_kernel_HOME_matches": true,
+      "same_kernel_all_synthetic_environment_matches": true,
+      "same_kernel_sentinel_matches": true,
+      "post_argv_padding_skipped": 0,
+      "native_node_HOME_present": true,
+      "psutil_HOME_present": true,
+      "psutil_HOME_matches": true,
+      "psutil_sentinel_matches": true,
+      "argument_count": 3,
+      "empty_arguments": 0,
+      "nonempty_title_only": false
+    },
+    {
+      "titled": true,
+      "node": "26.12.1",
+      "same_kernel_HOME_matches": true,
+      "same_kernel_all_synthetic_environment_matches": true,
+      "same_kernel_sentinel_matches": true,
+      "post_argv_padding_skipped": 222,
+      "native_node_HOME_present": true,
+      "psutil_HOME_present": false,
+      "psutil_HOME_matches": false,
+      "psutil_sentinel_matches": false,
+      "argument_count": 3,
+      "empty_arguments": 2,
+      "nonempty_title_only": true
+    }
+  ],
+  "native_client_invocations": 0,
+  "qualification": "ordinary local Node; not hosted Intel or actual Pi cause"
+}

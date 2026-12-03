@@ -1,3 +1,16 @@
+# CURRENT TASK028 Pi parentenvironment padding sourcecounterexample
+
+OrdinarylocalNode26.12.1/DarwinARM/psutil7.2.2 noPi/nativeclient: beforetitleHOME
+captured; titlepi childstillHOMEbutpsutil losesHOME+sentinel, argv3/empty2. Probe
+sameparent KERN_PROCARGS2 skipremainingpostargvNUL222 recovers EXACTsynthetic
+wholeenv including6Core/profile keys; untitledpadding0 exact. Pinnedlibuv22.19/
+psutil7.2.2 source supportsmechanism NOTactualIntel22causeproof. No productedit/
+run/retry/fallbackHOME. pi-parent-environment-source.md+authoredrepro/scalarJSON/
+URLhashfacts(no upstreamevidencecopiesGit). ProposeDarwinONLY boundedexactparent
+retrieval/same6keys/Linuxunchanged/defaults/profilePIDUIDbirthcwdargvexe/resource/
+resnapshotguards retained. Manager/reviewer scopebeforeintegration/actual. Preserve
+b723 peeractualappends/458422actualPiFAIL/028WORK/016held/LICENSEfac6.
+
 # CURRENT TASK028 Pi46973348681 FAIL classifiedprepare invalidHOMEinput
 
 Exact0c88/art15656063128/ZIP145c088d verified1FAIL59.61s/no165expiry. Firstidle

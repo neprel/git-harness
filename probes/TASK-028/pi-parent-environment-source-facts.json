@@ -1,0 +1,21 @@
+{
+  "sources": {
+    "uv_process_title": {
+      "url": "https://raw.githubusercontent.com/nodejs/node/v22.19.0/deps/uv/src/unix/proctitle.c",
+      "bytes": 4060,
+      "sha256": "16ff3c208dcce3798dc80bf596828a93f6ac42b1732e1ba75c331dfa3e90fffe"
+    },
+    "psutil_osx_process": {
+      "url": "https://raw.githubusercontent.com/giampaolo/psutil/release-7.2.2/psutil/arch/osx/proc.c",
+      "bytes": 30618,
+      "sha256": "21dd232286a58b936233da034e00f507be2b67f7f6361d781bf5b97ca20639f9"
+    },
+    "apple_sysctl_header": {
+      "url": "https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-11215.81.4/bsd/sys/sysctl.h",
+      "bytes": 65479,
+      "sha256": "0e35deb0d24ccb849419d9655f926dce9b7fec7c8f8bac62dcbd427a35524ab0"
+    }
+  },
+  "upstream_source_copies_in_git": 0,
+  "native_client_invocations": 0
+}

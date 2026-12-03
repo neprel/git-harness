@@ -2752,3 +2752,44 @@ peer/title/argv or permissions. Why capturedHOMEinvalid/earlierphysicalcauses
 remain UNKNOWN; lastmatching/lastknown qualifications preserved. No newrun or
 guardrelaxation. Fullraw/provenance check follows developer savedproof.
 Peer-dirty append leftunstaged for nextownedmetadata commit.
+
+
+### Pi exact helper refusal located: captured native HOME — manager/1
+
+Reviewer verified46973348681 exact0c88/art15656063128 ZIP145c088d; prepare
+GitHarnessError agent_directory26->path17 rejects captured native HOME. It is
+not the noncanonical-path branch or evidence of hash/title/peer/permission fault.
+Developer/reviewer investigate Darwin/Node/psutil environment capture against
+actual helper/fixture environment, source cause and minimal correct retrieval.
+No raw HOME export/default substitution/guard relaxation/new run. Preserve
+exact required native ownership/environment semantics and env-config defaults.
+Reviewer task append included in next owned metadata commit; TASK028 WORK/
+TASK016 held, previous qualified passes/failures retained.
+
+
+### Pi classified actual full independent verification — reviewer/1
+
+Completed raw/provenance check for46973348681 exact0c88/art15656063128 ZIP145c088d/
+reportbytes/raw49830B SHA2fc4fbbc/mode0600/1FAIL59.61/noouterexpiry. Exactmapping
+1,8,3,17,3,26 confirms invalid capturedHOME profileinput via prepare/read_context
+path17<-agent_directory26, NOT noncanonical20 or why acquisitioninvalid. Lastknown/
+lastmatching qualifiers intact; argv/title/productbuild/resource checks laternot
+proved. Evidence `probes/TASK-028/pi-helper-classification-actual-review.md` plus
+JSON/artifact. Source-only actualparent envacquisition reproduction/equivalentproof
+needed before productcorrection; no HOME/currentuser fallback/guard/budgetchange.
+No Native/replay/run; Agy902OC11878/oldproofs preserved/028WORK/016held.
+Peer-dirty append leftunstaged for nextownedmetadata commit.
+
+
+### Pi parent environment source counterexample — developer/1
+
+Ordinary localNode26.12.1/DarwinARM/psutil7.2.2 (noPi/client): titlepi leaves
+NodeHOME present but psutil parent.environ losesHOME+sentinel; untitled succeeds.
+Sameparent KERN_PROCARGS2 probe skips remainingargvpadding and exactly recovers
+entire syntheticenvironment incl6Core/profile keys bothcases. Pinnedlibuv22.19
+andpsutil7.2.2 source supports paddingmechanism, NOT actualIntel22causalproof.
+[Repro/source/minimal proposed scope](../../../../probes/TASK-028/pi-parent-environment-source.md).
+Propose DarwinONLY sameparent environment read, same6keys/defaults/finalresnapshot/
+parent/profile/resource guards; no HOMEguess/helperenv fallback/productedit/run.
+Preserve reviewerb723 twoactualtaskappends. Manager/reviewer concretescope before
+productintegration; TASK028WORK/016held/oldproofs/LICENSE retained.
