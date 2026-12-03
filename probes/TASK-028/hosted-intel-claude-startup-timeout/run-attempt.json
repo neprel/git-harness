@@ -1,0 +1,8 @@
+{
+  "id": 47174001945,
+  "head_sha": "4b5f8810ae33f0332ebe8679608f58d358574bad",
+  "run_attempt": 1,
+  "status": "completed",
+  "conclusion": "failure",
+  "event": "workflow_dispatch"
+}

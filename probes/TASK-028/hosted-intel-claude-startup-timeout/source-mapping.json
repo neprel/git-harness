@@ -1,0 +1,41 @@
+{
+  "head_sha": "4b5f8810ae33f0332ebe8679608f58d358574bad",
+  "source_sha256": {
+    "works/tests/native/claude/controller.py": "58576d418b0423765d6394d90487afe7934dbad91881825b21d5a467c02c27ed",
+    "works/tests/native/claude/import_controller.py": "efcb997338ed65817c11a307dc86aa273bcff4793c9713778f567598ccea35e8",
+    "works/tests/native/claude/channel_controller.py": "2837aa033b546ccd5c4a45b89cabbeebd2955664788c30bedbba9c9d70fce9fd",
+    "works/tests/native/claude/failure_projection.py": "821a1731934e54dff332f5c5feca55b872ee6788715a6b0ecfdb5eef4d8e6b7b",
+    "works/src/git_harness/harnesses/claude/channel_server.py": "cd78b0dfa0aa828d9ac3ad279af19c1cb235d0c57e44e74ee3020d9533515680",
+    "works/scripts/run_native.py": "963fda5239a1ab11bfcba57048cb76223e576c61a33f1600353299236a3e6a1b"
+  },
+  "imported_timeout": {
+    "command_kind": 2,
+    "command": "isolated Core CLI",
+    "operation": 4,
+    "operation_name": "message",
+    "timeout_ms": 20000,
+    "caller_file": 1,
+    "caller_name": "controller.py",
+    "caller_line": 381,
+    "source_function": "Scenario.cli",
+    "limit_scope": "outer subprocess.run, not proof of internal Core timeout/physical cause"
+  },
+  "ordinary": {
+    "error_type": "TimeoutError",
+    "caller_name": "controller.py",
+    "caller_line": 672,
+    "source_function": "Scenario.wait_empty",
+    "meaning": "actual public probe did not confirm exact empty input",
+    "native_identity_unavailable": true
+  },
+  "channels": {
+    "error_type": "TimeoutError",
+    "caller_name": "channel_controller.py",
+    "caller_line": 672,
+    "wait_call_line": 651,
+    "selection_at_call": 1,
+    "meaning": "latest registration read failed with immediate FileNotFound; publication cause unknown"
+  },
+  "historical_failures_preserved": true,
+  "actual_acceptance": false
+}

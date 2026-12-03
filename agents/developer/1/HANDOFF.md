@@ -1,3 +1,22 @@
+# CURRENT exact47174001945 FINAL3FAIL248.19s; original result review NEXT
+
+Evidence probes/TASK-028/hosted-intel-claude-startup-timeout/result.md +agreement.
+Exact4b5f8810 attempt1/Mac144494773006FAIL/Linux144494776214directskip.
+Artifact15760591556ZIP1710B SHA7eb323af902a71b1a3536394044e1f00dbb03e39c6846e56bc5b7b8676d8fb03.
+3tests3FAIL0error0skip/exit1/ONEclosedstdout0unavailable/exact18numeric34bool
+emitterprojectionmatchesartifact. Private0600raw46971B verifiedSHA
+dcb4555b75256619fa65a5d4006700c63537d19bc5036e2c7e8452b239d3eb6a.
+/tmp/task028-save-claude-startup-timeout-result.py FINALIZED NEVERrerun.
+Imported newtimeoutkind2op4/20000ms/caller1:381 = outerCoreMESSAGE subprocess;
+preciseinner/physicalcause/deliveryUNKNOWN; lastpositiveview/owneralive preserved.
+Ordinarywait_emptyTimeout672/pendingtrue/registrationFNF/ownedwarning/NOknown
+PID-SID/zeroNativefilereads; notsharedcauseorregressionproof. Channels still
+onboardTimeout672/latestread_registrationFNFcall1/wait651/MAIN0; knownmatching
+idlefile/procStartabsent, nohandshake/publicationtimingproof. NOactualacceptance.
+Needscopedevidencecommit->ORIGINALreviewer+manager native taskupdatedfirst.
+No newfix/retry/run/cycle. Source93560932/098e/61eb/fourcomponentpasses/alloldFAIL
+retained/028WORK016held/LICENSEfac6/ownerpeerchangespreserved.
+
 # CURRENT managerONEactual47174001945 RUNNING exact4b5f8810; freshcollectorREADY
 
 Managerselectedreviewed4b5f8810ae33f0332ebe8679608f58d358574bad attempt1/

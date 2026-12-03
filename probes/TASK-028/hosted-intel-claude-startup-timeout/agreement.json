@@ -1,0 +1,20 @@
+{
+  "run_id": 47174001945,
+  "head_sha": "4b5f8810ae33f0332ebe8679608f58d358574bad",
+  "source_exact_emitter_projection_matches": true,
+  "artifact_report_available": true,
+  "closed_stdout_records": 1,
+  "unavailable_marker_lines": 0,
+  "raw_mode": "0600",
+  "expected_projected_records": 1,
+  "pytest_summary_seconds": [
+    248.19
+  ],
+  "pytest_summaries": [
+    {
+      "failed": 3,
+      "passed": 0,
+      "seconds": 248.19
+    }
+  ]
+}
