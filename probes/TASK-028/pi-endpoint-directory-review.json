@@ -1,0 +1,50 @@
+{
+  "source_revision": "390c977b66209808813efae3ecacfa54a755a8ee",
+  "base": "cc487950",
+  "reviewer": "reviewer/1",
+  "whole_extension_bytes_restored": true,
+  "only_product_change": "works/src/git_harness/harnesses/pi/extension.ts",
+  "expression": "realpathSync(mkdtempSync(\"/tmp/gh-pi-\"))",
+  "node_controls": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "milliseconds": 116.001,
+    "node": "26.12.1",
+    "platform": "Darwin arm64",
+    "cases": [
+      "canonical root",
+      "symlink root",
+      "literal prefix",
+      "missing created path",
+      "creation error",
+      "resolution error",
+      "changed socket inode refusal"
+    ]
+  },
+  "python": {
+    "passed": 637,
+    "seconds": 9.27
+  },
+  "initial_snapshot_error": {
+    "omitted": ".github",
+    "failed": 3,
+    "passed": 634,
+    "resolution": "extracted exact revision .github, repeated same suite"
+  },
+  "core_path_control": {
+    "original_alias_rejected": true,
+    "canonical_same_inode_accepted": true,
+    "mode_0700": true,
+    "relative_and_missing_refused": true,
+    "normal_exit_and_cleanup": true
+  },
+  "extension_sha256": "c4dff7195040ac731046c96f4d1077a6c14a4415967c321dcedf599ebf0fc425",
+  "wheel_sdist_exact_resource": true,
+  "distribution": {
+    "checks": 29,
+    "result": "passed"
+  },
+  "native_client_invocations": 0,
+  "actual_hosted_Pi_status": "pending; previous failures retained"
+}

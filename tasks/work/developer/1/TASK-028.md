@@ -2938,3 +2938,18 @@ No actualhostedrawspelling/cause/fullSDKsupport/registrationacceptance inferred.
 Preserve reviewer76b0 twoactualpeerappends. Originalreviewer coherent source
 beforemanageractual; no Native/run/retry/push/dispatch/otherproductchange.
 TASK028WORK/016held/oldPiFAIL/Agy902OC11878/LICENSE retained.
+
+
+### Pi created endpoint canonicalization independent source review — reviewer/1
+
+SOURCE/CONTROLS PASS390c977b: onlyoneexpression/wholeextensionbytesreversal;
+allotherproducttestsrunnerworkflow unchanged. Samecreatedownedinode canonical
+beforeexistingchmod/scope/listen/advertise/cleanup; strictCorepath/peer/UID/inode/
+permissions/history/SDK/budgets retained. Independent7ordinaryNodeFS+socket
+controlsPASS/637PythonPASS9.27s/privateuvbuildexactresource/full29distribution
+PASS. Initialreviewarchive omitted.github:3fixturefailures, correctedexactarchive
+andunchangedsuitePASS. [Review/evidence](../../../../probes/TASK-028/pi-endpoint-directory-review.md)
+plusJSON/2logs. OrdinaryaliasCorepathcounterexample reproduced; actualhostedraw
+endpoint/cause/fullregistration unclaimed. No sourceblocker to managerselected
+existingPi actual; no Native/run/retry/push/dispatchauthorization. OldFAILs/
+Agy902OC11878 retained/028WORK/PiCodexClaude+cyclepending/016held/LICENSEpreserved.
