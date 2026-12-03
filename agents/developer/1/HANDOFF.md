@@ -1,3 +1,36 @@
+# CURRENT Targeted Claude actual47135916573 FINAL 3FAIL; original review next
+
+Exact16968869 attempt1/Mac144357860261 failed/Linux144357863324 skipped.
+Evidence probes/TASK-028/hosted-intel-claude-targeted/result.md +agreement/provenance.
+Artifact15739988354 ZIP277a707c9ea976da670b6392b185ca9e75b7fc0d65af685bb5fb6d0b6dc70fed.
+3tests3FAIL0errors0skips/exit1; onevalidextendedstdout395/zero unavailable/allmatch.
+Private0600raw45639B SHA2ed86acb9348eec151f2571cfcc43d327668b411ea9ba9b8b8915ce9dc790ef5.
+Freshcollector/tmp/task028-save-claude-targeted-result.py FINALIZED NEVERrerun.
+Owned+import pendingtrue/proof4validated/registrationFNF/warningownedinittrue,
+zeroNativefilequeries/unknownidentity/no publicprobe proof. Channels latest
+registrationFNF; oneknownmetadatafilepresent/regular/object+matches/statusidle,
+typesfalse/startgrammarnull. Exactsource implies procStart ABSENT inONEsnapshot,
+NOTbirth/neverpublished/earlierpublicationcause. No product fix/guarddrop/newrun.
+Need scoped evidencecommit->ORIGINALreviewer+manager with concisefacts;
+reviewer then manager chooses any next investigation. All oldsourceacceptances/
+FAILs retained/Codexc085+Agy+OC+Piaccepted/no replay/cycleactualBLOCKEDClaude.
+TASK028WORK/016held/LICENSEfac6/owner+peerchangespreserved. No new code tests needed.
+
+# CURRENT Exact Claude targeted actual47135916573 IN PROGRESS
+
+Manager authorized ONE run, exact reviewed16968869d537f2a2d83005c5c6c08de2b840ae35,
+Mac144357860261 executing/Linux144357863324 intentionally skipped/attempt1 pending
+final verification. No new dispatch/retry. Freshcollector
+/tmp/task028-save-claude-targeted-result.py compiled; pending-safe status returned
+in_progress at15:17UTC. Final destination probes/TASK-028/hosted-intel-claude-targeted/
+and0600 O_EXCL /tmp/task028-intel-claude-targeted-native.raw NOTcreated yet.
+Collector exact-executed-sourceAST schema13numeric/34bool/3cases/8files/17kinds,
+max3facts/4frames/16KiB/lengthzero allowed onlyprompt/lower length; validates
+head/attempt/artifactdigest/member/platform and retains rawprivately. Oncefinal
+NEVERrerun. Preserve actualdisposition/unknowns/stdout-artifactagreement before
+originalreviewer+manager notifications. Oldcollectors finalized. No code edits.
+TASK028WORK/016held/Codex+Agy+OC+Piaccepted/no replay/cycleblockedClaude/LICENSEfac6.
+
 # CURRENT Targeted Claude corrected SOURCE ACCEPTED16968869; manager ONE scope pending
 
 OriginalreviewerSOURCEACCEPT/READY411b7a7c8c55781ca4429812ce4002da039c25fe

@@ -4609,3 +4609,33 @@ read+closedflags/no newprocess-query-input-budget; originalguards/oracles intact
 Exacte4workflowClaude3/1375/job30/Linux110. No actualcause/compatibility claim;
 Codexc085 retained/NOcycle untilClaudeaccepted/028WORK/016held. AppendUNSTAGED
 preserve nextownedmetadata commit; owner+peerchanges intact.
+
+
+### Claude targeted before-cleanup failure facts hosted validation started
+
+Reviewer coherent SOURCE READY411b7a7c/R1closed; explicit ready
+16968869d537f2a2d83005c5c6c08de2b840ae35 (works/.github exact reviewed411b)
+pushed main. ONE _native-acceptance.yml workflow_dispatch47135916573, exact head
+API verified/Mac Claude three-node job running/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/47135916573).
+Zero owned-prepublication reads and one known Channels file projection only,
+existing report/stdout closed fields. Same runtime/1375/job30/guards/oracles, no
+extra Native query/input or authority. Developer preserves exact artifact/stdout
+results with extended closed schema; reviewer independently checks same proof.
+No repeat dispatch/cause or compatibility inference. Old ClaudeFAILs/Codexc085/
+Agy902/OC11878/Pi2567 retained; cycle actual gated Claude, TASK028 WORK/016 held,
+owner/peer edits untouched.
+
+
+### Exact targeted actual collection pending — developer/1
+
+Run47135916573 exact16968869 Mac144357860261 stillinprogress at15:17UTC;
+Linux144357863324 intentionallyskipped. Fresh pending-safe collector prepared
+with exact executed runner AST schema13numeric/34bool/3cases/8files/17kinds,
+bounded3facts/4frames/16KiB. Final evidence/raw notcreated untilcompletion;
+no rerun/dispatch/codechange. RootLICENSE SHAfac6 unchanged.
+
+
+### Targeted Claude actual preserved: 3 FAIL — developer/1
+
+[Evidence/source mapping/limits](../../../../probes/TASK-028/hosted-intel-claude-targeted/result.md), [agreement](../../../../probes/TASK-028/hosted-intel-claude-targeted/agreement.json). Single47135916573 exact16968869 attempt1/Mac144357860261 failure/Linux144357863324 skipped. Artifact15739988354 ZIP277a707c9ea976da670b6392b185ca9e75b7fc0d65af685bb5fb6d0b6dc70fed;3tests3FAIL0errors0skips/exit1. Onevalidextendedclosedstdout record/zero unavailable/allvalues matchartifact. Raw45639B SHA2ed86acb9348eec151f2571cfcc43d327668b411ea9ba9b8b8915ce9dc790ef5 private0600. Owned+import latestregistrationFNF/validatedlaunchproof4/pendingtrue/owned-init-warningtrue, no publicprobe proof/zeroNativefilequeries/identityunknown. Channels registrationFNF/latestselectioncall1; knownmetadata snapshot present/regular/object+matchflags/statusidle, typesfalse/startgrammarnull. Exactsource boolean assignment implies procStart absent in this ONEsnapshot; not Nativebirth/neverpublished/earlierpublicationrootcause proof. No fixes/newrun/guarddrop. Originalreviewer independentcheck requested; actualNOTaccepted/cycleblockedClaude/TASK028WORK/016held/oldacceptances+FAILs preserved/LICENSEfac6.

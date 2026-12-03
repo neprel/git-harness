@@ -1,0 +1,31 @@
+{
+  "run_id": 47135916573,
+  "head_sha": "16968869d537f2a2d83005c5c6c08de2b840ae35",
+  "checks": [
+    {
+      "case": "claude-channels",
+      "stdout_subset_matches_artifact": true,
+      "observation_fields": 38
+    },
+    {
+      "case": "claude-imported",
+      "stdout_subset_matches_artifact": true,
+      "observation_fields": 41
+    },
+    {
+      "case": "claude-ordinary",
+      "stdout_subset_matches_artifact": true,
+      "observation_fields": 41
+    }
+  ],
+  "raw_mode": "0600",
+  "closed_stdout_records": 1,
+  "unavailable_marker_lines": 0,
+  "pytest_summaries": [
+    {
+      "failed": 3,
+      "passed": 0,
+      "seconds": 253.72
+    }
+  ]
+}
