@@ -1,4 +1,4 @@
-# CURRENT remainingactual47220523200 FINAL2FAIL1deselected108.61s ready review
+# CURRENT remainingactual47220523200 FINAL2FAIL108.61s evidence8503946d SUBMITTED review
 
 Exact3d1d84a1795a2aa734cfce11025ce3436aa6899a attempt1/
 Mac144661253077FAIL/Linux144661255550directskip. Evidence probes/TASK-028/
@@ -17,7 +17,7 @@ Ordinary565 MESSAGE0->5 sametextpasted refusal/noEnter/noretry. LATERcleanup120x
 rows40cursor26:37/bordersTRUE/knownmanualfooter/payloadrowsFALSE/cursorendFALSE/
 exactFALSE; expectedcursor19:37. ActualinputtextUNRETAINED/nochipproof. Separate
 cleanupreads AFTERCLI+metadata/beforekill, NOTrejection/atomic/authority.
-Taskupdated; commit evidence then native ORIGINALreviewer+manager exactresult.
+Exact8503946d deliveredverifiednative ORIGINALreviewer+manager AFTERtaskupdate.
 Awaitactualverdict/sourcelead; no fix/Native/retry/acceptance. OldFAILs/fourpasses/
 Channelsc849/sourceacceptances/028WORK016held/fullClaudecyclegate/LICENSEfac6/peer intact.
 
