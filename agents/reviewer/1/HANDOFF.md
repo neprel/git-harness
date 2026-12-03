@@ -1,5 +1,18 @@
 # Current reviewer handoff
 
+CURRENT remainingactual47227977676 NOTACCEPTED exact8400/attempt1: probes
+claude-core-capture-actual-review.md/json. Mac144687230882FAIL/Linux144687232664
+skip/art15784183428ZIP1694SHA66414660/peerbyteequal/raw0600 46430SHA4219155e/
+ONEexactTENconst3helpers+emitterBOTHboundaries/FF2FAIL1Channelsdeselected105.33.
+BOTHMESSAGE577 expected0actual5/postpastesaferefusal/noEnter/no retry. LATERexact
+composerrows verified=ASCII^[[200~+fixedpayload+ASCII^[[201~ (notESC/notchip);
+suffix7==cursor ordinary26vs19/import23vs16. Non-atomicAFTERfailure notoriginal
+rejection/byteconversiontiming-cause/inputauthority. Importedbeyondprior menu
+NOTfullhistory/lifecycleacceptance. ManagerrawPTY/tmuxbyte+NativeINPUTparser
+sourcecounter next/no guessedfix/strip/relax/newrun. Channelsc849/fourothers/
+sources/priorFAIL retained/cycleGATEDfullClaude028WORK016held. TaskUNSTAGED.
+No reviewerproductedit/Native/LICENSEchanges; peerhistory intact.
+
 CURRENT exact83b5cac5 Corestream/latecomposer SOURCE/EQUIVALENCE REVIEW PASS:
 claude-core-capture-review.md/json+source/entry/warning/paste-data/pure-validator
 JSONs. Immutable4658PASS125.74/90.95%,123focus1.26/Ruffformat4/mapworkflow5controls.
