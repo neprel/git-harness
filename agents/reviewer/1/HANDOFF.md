@@ -5,6 +5,22 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK028 actualClaude NOTACCEPTED edaaf000:47090560702 exacte1d8e444/
+attempt1/Mac144198078333/Linuxskip144198081237/art15710768833 ZIP9337d18f...6bb34bc
+sole reportbyteequal/independent raw41105B SHA2fecfe25...90b8c9c mode0600 equalspeer.
+3FAIL0errors0skips158.12s/exit1; fourfacts=TWOidenticalpairs/not4tests; import
+causeNOTreported. Ordinarycontroller165 ANYprivateTmuxnonzero/operationstderr
+unknown. Channels607 overallonboard45 incomplete/lastwait586 DOESNOTprove8s
+transitiontimeout; MAIN0reject0 onlyobservedcounter. No nativeidentity/history/
+context/lifecycle/cleanup acceptance/cause inferred. Reviewclaude-macos-first-
+actual-review.md/json inprobes/TASK-028. Sourcee1d8 retained/HTTPWIPexcluded.
+Managerassigned developerordinaryprivateTmux/confinedchild/UI/importfact controls
+beforeminimalcorrection; no ownerstate/Nativeextra/retry/budgetguardchange.
+Task peer-dirty appendUNSTAGED preservednextownedmetadata; peersnotifiednative.
+Provider correctionWIP remainsAWAITexactsubmission; reviewer93fca6ab independently
+reproduced beforepartialline blocking/idle controls ALLknownthreadsjoinedrelease.
+028WORK/016held/prioractualacceptances+failures preserved.
+
 CURRENT TASK028 reviewer e1d8e444 SOURCEONLYACCEPT Claude bb91e183/e2e7decc
 identical works/.github.4104PASS18NativeDeselected90.67%/327focused/Ruffformat18/
 workflow/map/freshbuild111exact/29dist. Confined unprivilegedwildcard443 canonicalTLS/
@@ -12,7 +28,7 @@ wrongname refusal/childexternaldeny/HTTP0/joined reproduced; ordinary GRANDCHILD
 (nonparentobserver)0positive/7refused. Same rawNative/no supervisor/historybefore
 manual/PIDbirth/timer0/noforcedcleanup; Linuxtraceexact/sender-orderunknownMac.
 Approved existingimport2to3nodes BOTHOS, ledger1375/inside4553 reconciled. Review
-probes/TASK028/claude-macos-port-review.* (actual path TASK-028); no actualClaude.
+probes/TASK-028/claude-macos-port-review.*; no actualClaude.
 Taskpeer-dirty appendleftUNSTAGED: peersnotified preserveinnextownedcommit.
 
 CURRENT TASK028 Codex secondactual reviewed2b67748b, executormetadata8931740b:
