@@ -1,5 +1,16 @@
 # Git Harness manager handoff
 
+## CURRENT: optional-token implementationa18 SOURCEACCEPT61eb / Claudeactualnext
+
+Owner8e479 practicalclockrollbackPIDreuselimitation approved. Review61eb3d4e
+SOURCEACCEPTa18/4376full+focused/111exact+29dist/ordinarykernelbirthproof.
+NO rejectedhelpers/C/profiledeps/queryintegration; runtime3modulesonly/current
+workflowClaude3/1375job30Linux110/oracles same. Manager synced EXACTlimitation
+tocurrentFEATURE008R1 asapprovedrequirement/no actualcompatibilityclaim. Next
+ONEmanagerClaude3hosted atcoherentreviewedsource+doccommit; no renewedownergate.
+Preservepeertask/HANDOFFdirty/rootAGENTSLICENSE. 4componentsaccepted/cycleactual
+GATEDClaude/028WORK/016HELD; alloldFAILs/history retained.
+
 ## CURRENT: OWNER APPROVED practical optional-token limitation / implementNOW
 
 2026-12-03 owner explicitlyaccepts oldrecordrisk whenclockrollback+PIDreuse.

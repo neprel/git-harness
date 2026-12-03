@@ -12,6 +12,16 @@ exit; stop is attempted even when sync fails. Do not reconstruct authority from
 the newest descriptor. Startup/cleanup are bounded; interactive lifetime is not.
 No additional backend, callback receipt store or common finalizer is required.
 
+On macOS, verify full-precision process birth from the OS. A present native
+`procStart` must match; invalid or mismatched values refuse. If the field is
+absent, require native `startedAt` generation after OS birth and no later than
+both verified stable file write timestamps. Apply the same rule to registration,
+activity and import writer observations, retaining all other identity, profile,
+stable-file/process and original receipt checks. This missing-token rule accepts
+a possible stale record when clock rollback together with PID reuse makes old
+timestamps appear fresh; the owner accepts this limitation. It does not create
+callback or cleanup authority. Linux verification remains unchanged.
+
 Merge Python-generated SessionStart/SessionEnd hooks at the native settings path
 (default .claude/settings.json), preserving unrelated configuration. Read native
 hook identity and cwd where applicable. Hooks delegate to the verified owned run;
