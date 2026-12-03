@@ -1,10 +1,12 @@
 """Pinned native parent and installed extension checks for the owned Pi pipe."""
 
+import ctypes
 import hashlib
 import json
 import os
 import platform
 import stat
+import sys
 from pathlib import Path
 
 import psutil
@@ -69,6 +71,69 @@ def package(entry):
         raise ValueError("Pi native modules differ from the verified build")
 
 
+def _procargs_environment(raw):
+    """Decode Darwin's original argc plus possibly title-overwritten argv area."""
+    width = ctypes.sizeof(ctypes.c_int)
+    if len(raw) <= width:
+        raise ValueError("Pi native parent environment is unavailable")
+    argc = int.from_bytes(raw[:width], sys.byteorder, signed=True)
+    if not 0 < argc <= len(raw) - width:
+        raise ValueError("Pi native parent argument count is invalid")
+    end = raw.find(b"\0", width)
+    if end < 0:
+        raise ValueError("Pi native parent executable is incomplete")
+    index = end + 1
+    while index < len(raw) and raw[index] == 0:
+        index += 1
+    for _ in range(argc):
+        end = raw.find(b"\0", index)
+        if end < 0:
+            raise ValueError("Pi native parent arguments are incomplete")
+        index = end + 1
+    # libuv replaces the original argv storage with the short title and NULs.
+    # Its original argc remains; the remaining NULs are not an empty environment.
+    while index < len(raw) and raw[index] == 0:
+        index += 1
+    environment = {}
+    while index < len(raw) and raw[index] != 0:
+        end = raw.find(b"\0", index)
+        if end < 0:
+            raise ValueError("Pi native parent environment is incomplete")
+        name, separator, value = raw[index:end].partition(b"=")
+        if not separator or not name:
+            raise ValueError("Pi native parent environment is invalid")
+        environment[os.fsdecode(name)] = os.fsdecode(value)
+        index = end + 1
+    if not environment or index >= len(raw):
+        raise ValueError("Pi native parent environment is unavailable")
+    return environment
+
+
+def _darwin_environment(pid):
+    # Same read-only KERN_PROCARGS2 API used by psutil; no helper-env fallback.
+    capacity = os.sysconf("SC_ARG_MAX")
+    if capacity <= 0:
+        raise ValueError("Pi native parent argument capacity is invalid")
+    data = ctypes.create_string_buffer(capacity)
+    size = ctypes.c_size_t(capacity)
+    mib = (ctypes.c_int * 3)(1, 49, pid)  # CTL_KERN, KERN_PROCARGS2, exact parent.
+    call = ctypes.CDLL(None, use_errno=True).sysctl
+    call.argtypes = [
+        ctypes.POINTER(ctypes.c_int),
+        ctypes.c_uint,
+        ctypes.c_void_p,
+        ctypes.POINTER(ctypes.c_size_t),
+        ctypes.c_void_p,
+        ctypes.c_size_t,
+    ]
+    call.restype = ctypes.c_int
+    if call(mib, 3, data, ctypes.byref(size), None, 0) != 0:
+        raise OSError(ctypes.get_errno(), "Pi native parent environment read failed")
+    if not 0 < size.value <= capacity:
+        raise ValueError("Pi native parent environment size is invalid")
+    return _procargs_environment(data.raw[: size.value])
+
+
 def snapshot(parent):
     keys = (
         "HOME",
@@ -78,7 +143,9 @@ def snapshot(parent):
         "GIT_HARNESS_HISTORY_MAX_SIZE",
         REGISTRATION,
     )
-    environment = parent.environ()
+    environment = (
+        _darwin_environment(parent.pid) if platform.system() == "Darwin" else parent.environ()
+    )
     return (
         ProcessIdentity(parent.pid, parent.create_time()),
         parent.uids().real,

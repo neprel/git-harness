@@ -1,3 +1,18 @@
+# CURRENT TASK028 Pi Darwin parentenvironment correction ready originalreview
+
+Managerapproved native.snapshot ONLY Darwinenv retrieval via bounded SAMEparent
+KERN_PROCARGS2/SC_ARG_MAX parserconsumesargc+skipremainingNUL. Linuxenvironcall/
+same6keys/defaults/PIDbirthUIDcwdexeargv/profile/hash/fullresnapshot/history/
+ownership/budgets SAME. Malformed/empty/restricted/readfail refuse/no helperHOME/
+SDK/currentenv fallback. 133focusedPASS4.98/637suitePASS9.43/Ruff2/wholeASTscope/
+privateuvbuildnative.py wheel+sdistbytesPASS. Actualproduct snapshot ordinary
+Node26DarwinARM: baselineaftertitleloses6keys/correctedbothcasesexact/allother
+fieldsidentical/resnapstable, NOTIntel22Pi cause/SDKacceptance. Initial125+8newtest
+wrongexception preservedprivate metadata; expectedexistingHistoryConflict corrected.
+probes/TASK028/pi-parent-environment-port.md+source/repro/scalars/logs. Preserve
+reviewerd609taskappend. Exactsource originalreviewer beforemanageractual; no
+Native/run/retry/push/dispatch. OldPiFAIL/Agy902OC11878/028WORK/016held/LICENSEfac6.
+
 # CURRENT TASK028 Pi parentenvironment padding sourcecounterexample
 
 OrdinarylocalNode26.12.1/DarwinARM/psutil7.2.2 noPi/nativeclient: beforetitleHOME

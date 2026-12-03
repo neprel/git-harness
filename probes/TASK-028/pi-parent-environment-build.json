@@ -1,0 +1,9 @@
+{
+  "result": "passed",
+  "private_output": true,
+  "resource": "src/git_harness/harnesses/pi/native.py",
+  "sha256": "721dc69ceac91c7a28205a92085641ba2833aefbc062297c9c4aa239d0d3a638",
+  "wheel_matches": true,
+  "sdist_matches": true,
+  "native_client_invocations": 0
+}

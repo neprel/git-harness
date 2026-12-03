@@ -1,0 +1,27 @@
+{
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "psutil": "7.2.2",
+  "observations": [
+    {
+      "titled": false,
+      "node": "26.12.1",
+      "node_HOME_present": true,
+      "baseline_six_keys_match": true,
+      "corrected_six_keys_match": true,
+      "all_non_environment_snapshot_fields_unchanged": true,
+      "corrected_resnapshot_identical": true
+    },
+    {
+      "titled": true,
+      "node": "26.12.1",
+      "node_HOME_present": true,
+      "baseline_six_keys_match": false,
+      "corrected_six_keys_match": true,
+      "all_non_environment_snapshot_fields_unchanged": true,
+      "corrected_resnapshot_identical": true
+    }
+  ],
+  "native_client_invocations": 0,
+  "qualification": "ordinary local Node26 ARM; not Intel22/Pi cause or acceptance"
+}

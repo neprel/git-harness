@@ -1,0 +1,9 @@
+{
+  "result": "passed",
+  "base": "03f0ecf5",
+  "entire_native_module_execution_AST_restored": true,
+  "Linux_environ_call_and_all_other_snapshot_fields_unchanged": true,
+  "same_six_selected_keys_and_full_resnapshot_unchanged": true,
+  "all_other_product_fixture_runner_workflow_bytes_unchanged": true,
+  "native_client_invocations": 0
+}

@@ -9,6 +9,7 @@ from types import SimpleNamespace
 import pytest
 
 from git_harness.harnesses.pi import configuration, native
+from git_harness.history import HistoryConflict
 from git_harness.invocation import installed_invocation
 
 pytestmark = pytest.mark.unit
@@ -84,6 +85,7 @@ def parent(request, workspace, monkeypatch):
     monkeypatch.setattr(native.platform, "system", lambda: request.param[0])
     monkeypatch.setattr(native.platform, "machine", lambda: request.param[1])
     monkeypatch.setattr(native, "process_alive", lambda _: True)
+    monkeypatch.setattr(native, "_darwin_environment", lambda pid: workspace.environment)
     monkeypatch.chdir(workspace.work)
     return context, extension, arguments, fake, entry
 
@@ -324,3 +326,203 @@ def test_other_os_node_pin_cannot_replace_selected_native_node_pin(parent, monke
     monkeypatch.setattr(native, selected, "0" * 64)
     with pytest.raises(ValueError, match="Node build differs"):
         native.verify(context, str(extension))
+
+
+def procargs(arguments=(b"node", b"cli.js", b"--offline"), *, padding=0, entries=None):
+    """Synthetic kernel result, never a native client or upstream snapshot."""
+    if entries is None:
+        entries = [
+            b"HOME=/synthetic/home",
+            b"PI_CODING_AGENT_DIR=relative-profile",
+            b"GIT_HARNESS_DIR=.private",
+            b"GIT_HARNESS_FILE=agent.json",
+            b"GIT_HARNESS_HISTORY_MAX_SIZE=512K",
+            b"_GIT_HARNESS_PI_REGISTRATION=/target",
+        ]
+    return (
+        len(arguments).to_bytes(4, native.sys.byteorder, signed=True)
+        + b"/synthetic/node\0\0"
+        + b"\0".join(arguments)
+        + b"\0"
+        + b"\0" * padding
+        + b"\0".join(entries)
+        + b"\0\0"
+    )
+
+
+@pytest.mark.parametrize(
+    "arguments,padding",
+    [
+        ((b"node", b"cli.js", b"--offline"), 0),
+        ((b"pi", b"", b""), 222),
+        ((b"pi",), 8192),
+    ],
+)
+def test_darwin_kernel_parser_recovers_exact_six_values(arguments, padding):
+    result = native._procargs_environment(procargs(arguments, padding=padding))
+    assert result == {
+        "HOME": "/synthetic/home",
+        "PI_CODING_AGENT_DIR": "relative-profile",
+        "GIT_HARNESS_DIR": ".private",
+        "GIT_HARNESS_FILE": "agent.json",
+        "GIT_HARNESS_HISTORY_MAX_SIZE": "512K",
+        "_GIT_HARNESS_PI_REGISTRATION": "/target",
+    }
+
+
+def test_darwin_environment_keeps_equals_fsdecoding_and_existing_last_value_semantics():
+    result = native._procargs_environment(
+        procargs(
+            entries=[
+                b"HOME=/old",
+                b"SYNTHETIC=a=b",
+                b"HOME=/new",
+                b"SYNTHETIC_FS=\xff",
+            ]
+        )
+    )
+    assert result == {"HOME": "/new", "SYNTHETIC": "a=b", "SYNTHETIC_FS": os.fsdecode(b"\xff")}
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        b"",
+        b"\0" * 4,
+        (-1).to_bytes(4, native.sys.byteorder, signed=True) + b"exe\0node\0HOME=/x\0\0",
+        (999).to_bytes(4, native.sys.byteorder, signed=True) + b"exe\0node\0HOME=/x\0\0",
+        (1).to_bytes(4, native.sys.byteorder, signed=True) + b"exe",
+        (1).to_bytes(4, native.sys.byteorder, signed=True) + b"exe\0node",
+        procargs(entries=[]),
+        procargs(entries=[b"PRIVATE_PAYLOAD"]),
+        procargs(entries=[b"=PRIVATE_PAYLOAD"]),
+        procargs()[:-2],
+        procargs()[:-1],
+    ],
+)
+def test_malformed_restricted_empty_or_truncated_kernel_environment_refuses(raw):
+    with pytest.raises(ValueError) as caught:
+        native._procargs_environment(raw)
+    assert "PRIVATE_PAYLOAD" not in str(caught.value)
+
+
+def fake_environment_sysctl(monkeypatch, raw, *, status=0, reported_size=None):
+    calls = []
+
+    class Call:
+        def __call__(self, mib, count, data, size, new, new_size):
+            calls.append((list(mib), count, new, new_size, len(data)))
+            if status:
+                return status
+            native.ctypes.memmove(data, raw, len(raw))
+            pointer = native.ctypes.cast(size, native.ctypes.POINTER(native.ctypes.c_size_t))
+            pointer[0] = len(raw) if reported_size is None else reported_size
+            return 0
+
+    call = Call()
+    monkeypatch.setattr(native.os, "sysconf", lambda name: 1024 if name == "SC_ARG_MAX" else 0)
+    monkeypatch.setattr(native.ctypes, "CDLL", lambda name, use_errno: SimpleNamespace(sysctl=call))
+    return calls, call
+
+
+def test_darwin_reader_uses_only_exact_parent_and_kernel_bound(monkeypatch):
+    calls, call = fake_environment_sysctl(monkeypatch, procargs(padding=128))
+    assert native._darwin_environment(123456)["HOME"] == "/synthetic/home"
+    assert calls == [([1, 49, 123456], 3, None, 0, 1024)]
+    assert call.restype is native.ctypes.c_int
+    assert len(call.argtypes) == 6
+
+
+@pytest.mark.parametrize("capacity", [0, -1])
+def test_darwin_reader_refuses_unknown_kernel_capacity(monkeypatch, capacity):
+    monkeypatch.setattr(native.os, "sysconf", lambda _: capacity)
+    monkeypatch.setattr(native.ctypes, "CDLL", lambda *a, **k: pytest.fail("unexpected read"))
+    with pytest.raises(ValueError, match="capacity"):
+        native._darwin_environment(123456)
+
+
+def test_darwin_read_permission_failure_does_not_use_helper_environment(monkeypatch):
+    calls, _ = fake_environment_sysctl(monkeypatch, b"", status=-1)
+    monkeypatch.setattr(native.ctypes, "get_errno", lambda: 1)
+    monkeypatch.setenv("HOME", "/helper/must-not-be-used")
+    with pytest.raises(OSError) as caught:
+        native._darwin_environment(123456)
+    assert caught.value.errno == 1
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize("reported_size", [0, 1025])
+def test_darwin_reader_refuses_invalid_return_length(monkeypatch, reported_size):
+    fake_environment_sysctl(monkeypatch, procargs(), reported_size=reported_size)
+    with pytest.raises(ValueError, match="size"):
+        native._darwin_environment(123456)
+
+
+@pytest.mark.parametrize("home", [None, "", "relative", "bad\0home"])
+def test_captured_invalid_home_cannot_use_helper_home(parent, workspace, monkeypatch, home):
+    context, extension, _, _, _ = parent
+    monkeypatch.setenv("HOME", "/helper/must-not-be-used")
+    if home is None:
+        del workspace.environment["HOME"]
+    else:
+        workspace.environment["HOME"] = home
+    with pytest.raises(HistoryConflict):
+        native.verify(context, str(extension))
+
+
+def test_six_selected_values_remain_exact_and_unrelated_environment_is_omitted(parent, workspace):
+    context, _, _, fake, _ = parent
+    workspace.environment.update(
+        {
+            "PI_CODING_AGENT_DIR": "relative-profile",
+            "GIT_HARNESS_DIR": ".custom",
+            "GIT_HARNESS_FILE": "custom.json",
+            "GIT_HARNESS_HISTORY_MAX_SIZE": "512K",
+            native.REGISTRATION: "/synthetic/target",
+            "UNRELATED": "PRIVATE_PAYLOAD",
+        }
+    )
+    environment = native.snapshot(fake)[-1]
+    assert environment == {
+        key: workspace.environment[key]
+        for key in (
+            "HOME",
+            "PI_CODING_AGENT_DIR",
+            "GIT_HARNESS_DIR",
+            "GIT_HARNESS_FILE",
+            "GIT_HARNESS_HISTORY_MAX_SIZE",
+            native.REGISTRATION,
+        )
+    }
+    assert context["pid"] == fake.pid
+
+
+def test_profile_mutation_between_snapshots_remains_refused(parent, workspace, monkeypatch):
+    context, extension, _, fake, _ = parent
+    original = native.client_files
+
+    def change_profile(*arguments):
+        original(*arguments)
+        workspace.environment["PI_CODING_AGENT_DIR"] = "/changed-profile"
+
+    monkeypatch.setattr(native, "client_files", change_profile)
+    with pytest.raises(ValueError, match="parent changed"):
+        native.verify(context, str(extension))
+
+
+def test_linux_snapshot_preserves_exact_existing_environ_call(parent, monkeypatch):
+    _, _, _, fake, _ = parent
+    monkeypatch.setattr(native.platform, "system", lambda: "Linux")
+    monkeypatch.setattr(
+        native, "_darwin_environment", lambda *a: pytest.fail("Darwin read on Linux")
+    )
+    original = fake.environ
+    calls = []
+
+    def environment():
+        calls.append(True)
+        return original()
+
+    fake.environ = environment
+    assert native.snapshot(fake)[-1]["HOME"] == original()["HOME"]
+    assert calls == [True]

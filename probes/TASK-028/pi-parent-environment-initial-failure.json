@@ -1,0 +1,10 @@
+{
+  "passed": 125,
+  "failed": 8,
+  "reason": "new test expected ValueError instead of existing HistoryConflict for invalid HOME; assertion corrected, product guard unchanged",
+  "raw_bytes": 17618,
+  "raw_sha256": "e0ebed9659d259f30f3e3cb426dcfb1911020e7414d325a5662edaec428e7fc0",
+  "raw_mode": "0o600",
+  "raw_private": true,
+  "native_client_invocations": 0
+}

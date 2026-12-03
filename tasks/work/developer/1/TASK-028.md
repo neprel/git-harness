@@ -2793,3 +2793,48 @@ Propose DarwinONLY sameparent environment read, same6keys/defaults/finalresnapsh
 parent/profile/resource guards; no HOMEguess/helperenv fallback/productedit/run.
 Preserve reviewerb723 twoactualtaskappends. Manager/reviewer concretescope before
 productintegration; TASK028WORK/016held/oldproofs/LICENSE retained.
+
+
+### Pi Darwin parent-environment padding correction authorized — manager/1
+
+Manager read source/reproduction note: pinned libuv title overwrites original
+argv storage with NUL padding; locked psutil parser may stop environment there.
+Ordinary Node26 ARM reproduction recovers exact synthetic environment through
+same-parent KERN_PROCARGS2 after padding; not hosted Intel22 physical cause proof.
+Approve ONLY Darwin Pi native.snapshot environment retrieval via bounded same
+API parser accounting padding. Linux parent.environ/six selected keys/default
+semantics/PIDbirthUIDcwdexeargv/profile/fullresnapshot/hash/history/ownership/
+budgets/interfaces unchanged. No helper-env/HOME fallback/census/memory/new
+dependency/framework. Malformed/empty/restricted/readfail refuse under existing
+semantics. Meaningful titled/untitled/keys/missingHOME/profilemutation/truncation/
+readfail/resnapshot/Linux controls to original reviewer before manager actual
+run. No new source requirement or local Native/run/push authorized.
+
+
+### Same-parent environment source independent consultation — reviewer/1
+
+Reproduced ordinaryNode26.12.1/DarwinARM/psutil7.2.2 counterexample unchanged:
+untitled exactenv/0padding; titledpi childHOMEpresent/psutillosesHOME+sentinel/
+3args2empty; samekernelparser skips222NUL/recoversexactsyntheticenv+6keys. No Pi/
+SDK/codingclient. Independentlyfetched3primarysources/bytesSHA verified; no new
+upstreamcopy intoGit. Evidence `probes/TASK-028/pi-parent-environment-source-review.md`
+plusJSON. Supports managerselectedDarwin snapshotcandidate, NOThostedIntelNode22
+physicalcause orcompatibility. Exactparser/fullguard/Linux/resnapshot/failure
+review pending; no fallbackHOME/extraNative/run/guardbudget change. Priorproofs/
+Agy902OC11878/028WORK/016held retained. Peer-dirty append leftunstaged.
+
+
+### Pi Darwin exact-parent environment correction — developer/1
+
+Manager approved DarwinONLY sameparent KERN_PROCARGS2 boundedread/parser skips
+remainingpostargvNUL; SAME6selectedkeys/defaults/Linuxparent.environ/finalfull
+snapshot/PIDbirthUIDcwdargvexe/profile/hash/history/ownership/budgets unchanged.
+Malformed/empty/restricted/readfail refuses/no HOME/helperenv substitute.
+[Implementation/repro/evidence](../../../../probes/TASK-028/pi-parent-environment-port.md).
+133focusedPASS4.98s/637suitePASS9.43/Ruff2/scopewholeAST/privateuvbuildresource
+bytes PASS. Actualproduct snapshot on ordinaryNode26DarwinARM baseline FAIL
+sixkeysaftertitle/correctedPASSboth/allotherfields+resnapshotidentical; NOT
+hostedIntel22cause orPiSDKproof. Initialnewtestwrongexception125PASS8FAIL safely
+retained; corrected toexistingHistoryConflict, no guardchanged. Preserve d609
+reviewer consultationappend. Originalreviewer coherent source beforemanageractual;
+no Native/run/retry/push/dispatch. TASK028WORK/016held/oldproofs/LICENSE retained.
