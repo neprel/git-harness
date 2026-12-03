@@ -1,0 +1,23 @@
+{
+  "source_revision": "eb0de87c",
+  "reviewer": "reviewer/1",
+  "scope": "common foreground prerequisite only",
+  "whole_module_AST_reversal": true,
+  "Linux_other_POSIX_existing_guards_unchanged": true,
+  "public_Apple_header_hash_layout_flavor_verified": true,
+  "fixed_known_PID_record_bytes": 136,
+  "tests": {
+    "passed": 174,
+    "seconds": 3.85
+  },
+  "ruff_files": 4,
+  "format_files": 4,
+  "ordinary_PTY_actual_product_guard_positive_foreign_pane_and_dead_refusal": "passed",
+  "ordinary_outside_session_ioctl_ENOTTY_and_stable_kernel_tuple": "reproduced",
+  "tmux_sha256": "47cb29e9896899a2db0f1c96e851321b036541e08f0db80b932aa8f6c39fb997",
+  "wheel_sdist_source_exact": true,
+  "distribution_checks": 29,
+  "native_client_invocations": 0,
+  "native_idle_input_Channels_and_compatibility": "not established by foreground prerequisite",
+  "Codex_outer_timeout_cause": "not established by this component"
+}

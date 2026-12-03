@@ -3667,3 +3667,17 @@ Pi2567/Agy902OC11878/028WORK/016held retained. Peer-dirty append leftunstaged.
 ### Common Darwin foreground source component ready original review — developer/1
 
 [Minimum approved reader](../../../../probes/TASK-028/darwin-tmux-foreground.md) implements knownPID public BSDINFO136 +getsid with SAMEcharacter/device/foreground/kernelresnapshot/ownerbirth/liveness/TTY/ancestry fences. Linux/rest module AST restored by removing only Darwinreader/selector; no native idle/input authority, census/dependency/interface/Enter.174 focused PASS4.18/Ruffformat4; real ordinary outside-sessionPTY firstENOTTY thenactualtransport positive/foreignPIDrefusal/deadchildrefusal, same fullnegativeguardsbothOS. Initialtest printcaptured bypytest corrected fd1 only/no Native result. Independent from Codex outerfailure/capturefix; originalpartialreview requested. ClaudeOScapsuleprep remainsseparateuncommitted/no timerschanges. No Native/localclient/run/retry/pushdispatch;028WORK/016held/LICENSE.
+
+
+### Common Darwin foreground partial independent review — reviewer/1
+
+SOURCE/CONTROLS PASSeb0de87c:174focusedPASS3.85/Ruffformat4/wholemoduleASTreversal/
+LinuxotherPOSIX+ALLownerbirthdevicegroupancestryresnapshotguardsexact. PublicAPI
+headerhash/layout/flavor3verified; actualordinaryPTY/productforegroundpositive/
+foreignpane+deadrefusal/normalexit0, standaloneoutside-sessionENOTTY+stablekernel
+136Bgroup/device/birth reproduced. Freshbuildexacttmuxmodule/full29distPASS.
+[Review](../../../../probes/TASK-028/darwin-tmux-foreground-review.md)+JSON/logs/probe.
+Foregroundprerequisite ONLY, no idle/composer/input/Native/Channelsacceptance or
+Codexactualcauseclaim. No sourceblocker approvedcoherentClaudeOSfixtureprep;
+exactfixtures/timing/selectors/actualproofpending. No Native/run/retry/dispatch.
+Codex0807/source24e/Claude69/Pi2567/Agy902OC11878/028WORK/016held preserved.

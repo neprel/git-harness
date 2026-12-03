@@ -1,0 +1,15 @@
+{
+  "platform": "Darwin",
+  "architecture": "arm64",
+  "ordinary_owned_pty": true,
+  "observer_outside_child_session": true,
+  "existing_tcgetpgrp_returns_ENOTTY": true,
+  "known_pid_bsdinfo_bytes": 136,
+  "kernel_pgid_equals_foreground_and_actual_group": true,
+  "kernel_controlling_device_matches_opened_TTY": true,
+  "kernel_birth_matches_psutil": true,
+  "relevant_identity_snapshot_stable": true,
+  "normal_child_exit_zero": true,
+  "native_client_invocations": 0,
+  "scope": "OS foreground primitive only; no Native input authority claim"
+}
