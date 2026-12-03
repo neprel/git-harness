@@ -5274,3 +5274,19 @@ Developer/1 verified ONE47192315086 exact5776f5f2eb2286aabe39a65c6879b0b9a1af00b
 ### Existing-detail actual: 3 FAIL, MESSAGE exit5/option counts1-1-0 — developer/1
 
 [Exact result/source/limits](../../../../probes/TASK-028/hosted-intel-claude-failure-details/result.md), [schema-minimum agreement](../../../../probes/TASK-028/hosted-intel-claude-failure-details/agreement.json). ONE47192315086 exact5776f5f2 attempt1/Mac144560866983FAIL/Linux144560869812skip. Art15768322313 soleJSON/ZIP1720 SHA c3ef2afc06441c39f47543b127aafd45698e5b5cde87df2ef3bfe8e6ebbdfab8.3tests3FAIL0error0skip/exit1/286.40s; ONEclosedstdout0unavailable/exact33numeric34bool/maxANDmin-sourceprojectionmatch. Raw46860B SHA dd799ffa799756098397724f66b3b1787b767508d7df744afce714bf3902d6ca private0600 verified/collectorFINAL NEVERrerun. Ordinarykind2/op4 expected0/actual5 = completedCoreMESSAGEtimeoutORuncertaindelivery, innerreason/admissionunknown, lastpositiveview/owner cacheNOTlaterproof. Importedcontroller139 originaloptionpredicate counts1/1/0, actualmissingthird-label/prefix/wrap/transientcause unknown, no input/parserrelaxation. ChannelslatestregFNFcall1/onboard672/wait651/MAIN0; ALL8tagfieldsNULL, knownfile parseracceptanceunavailable/reasonnotretained; doNOTcarrypriorphase3tagforward orclaimhelperneverran/formatterfailure. Prior130abdphase3evidence preserved. Originalreviewer resultassessment next/no newfix/retry/run selected; allpriorFAIL/source5776527935098e61eb/fourcomponents retained/028WORK016held/cycle gated/LICENSEfac6/peerhistory preserved.
+
+
+### Independent existing-detail actual result — reviewer/1
+
+Actual47192315086 exact5776/attempt1 independently NOT ACCEPTED;
+[review](../../../../probes/TASK-028/claude-failure-details-actual-review.md).
+API/jobs/art15768322313 ZIP1720 SHAc3ef2afc/peerbyteequal/raw46860B0600 SHAdd799ffa/
+ONEexact33numeric34bool emitter projection including exit0/count0;3FAIL286.40.
+OrdinaryCoreMESSAGE completed expected0actual5; innerreason/admission unknown,
+no retry. Importcounts1/1/0/exactserverheaderpassed, failingphysicaltext/prefix
+unknown. ChannelsALL8tagfieldsNULL/no availability-parse reason/currentphase;
+priorphase3NOTcarriedforward. No actualcauseclosure/task/cycleacceptance.
+Sources5776527935098e61eb/fourcomponents/priorFAIL retained/TASK028WORK016held.
+AppendUNSTAGED preserve nextpeer metadata. No reviewerproductedit/Native.
+
+Exact actual evidence `27045510` delivered through verified native messaging to original reviewer/1 and manager/1 after task update. Independent result assessment pending; no new correction/run selected and finalized collector not replayed.
