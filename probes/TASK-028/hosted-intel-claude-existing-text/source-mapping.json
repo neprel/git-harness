@@ -1,0 +1,55 @@
+{
+  "head_sha": "5343acb34220da427bac0636b5be8431c0e56463",
+  "source_sha256": {
+    "works/tests/native/claude/controller.py": "5fc42a734b3078e2f978a90b5fcd7c5295aec3ca7ff450d707f5aef5fb98f28a",
+    "works/tests/native/claude/failure_projection.py": "2694827fd07e37b296890e0d23cd399ca93d776605fd270d3842e43f266dd8fe",
+    "works/tests/native/claude/channel_controller.py": "2837aa033b546ccd5c4a45b89cabbeebd2955664788c30bedbba9c9d70fce9fd",
+    "works/src/git_harness/tmux.py": "47cb29e9896899a2db0f1c96e851321b036541e08f0db80b932aa8f6c39fb997",
+    "works/src/git_harness/activation.py": "261a605c226c36d9f9e88d1fdb202cbaef33f5e665d5eea090fc6a653be71aab",
+    "works/src/git_harness/harnesses/claude/channel_server.py": "e10ffe384a1aa06ca090f41838a2051b8ac7453f2e6c1da5121f448cdea7495e",
+    "works/src/git_harness/harnesses/claude/channel_binding.py": "c80928d930c6a1db840db43908469f072a9a252be0451207ad78ea539a0dcd3e",
+    "works/scripts/run_native.py": "83aaf933c7432775108221b7e091dba9045ea523f04ac02d3134a005dc2aa445"
+  },
+  "ordinary": {
+    "source_file": "controller.py",
+    "source_line": 484,
+    "command_kind": 2,
+    "operation": 4,
+    "operation_name": "message",
+    "expected_exit": 0,
+    "actual_exit": 5,
+    "cli_status": "uncertain",
+    "cli_transport": "tmux",
+    "cli_reason": "text pasted; submission unverified",
+    "result_site": "tmux.py:303",
+    "meaning": "paste-buffer returned; subsequent safe(message) refused before send-keys Enter; failing verify or pane subpredicate and physical cause unknown; no retry authority"
+  },
+  "imported": {
+    "source_file": "controller.py",
+    "source_line": 141,
+    "source_function": "managed_mcp_selection",
+    "option_counts": [
+      1,
+      1,
+      0
+    ],
+    "meaning": "exact generated server header and first two expected labels plus closed footer retained; third expected normalized label absent; filtered region is not full raw frame, unknown selected/third text is not recovered"
+  },
+  "channels": {
+    "source_file": "channel_controller.py",
+    "source_line": 672,
+    "wait_call_line": 651,
+    "latest_selection_call": 1,
+    "missing_registration": true,
+    "capture_status": "tag-found",
+    "phase": 3,
+    "type": 3,
+    "site": 5,
+    "code": 1,
+    "file": 1,
+    "line": 120,
+    "meaning": "existing helper reached ready/Ingress and capture expression; direct uncertain_owner from Budget.remaining expiry at activation.py:120. Call argument versus inner capture body remains unknown; no last caught callback refusal retained; publication not reached on this failure path",
+    "prior_capture_site_not_carried_forward": true
+  },
+  "actual_acceptance": false
+}

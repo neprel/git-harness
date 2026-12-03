@@ -1,3 +1,26 @@
+# CURRENT actual47201818103 FINAL3FAIL217.18s ready original evidence review
+
+Exact5343acb34220da427bac0636b5be8431c0e56463 attempt1/
+Mac144595264211FAIL/Linux144595266948directskip. Evidence probes/TASK-028/
+hosted-intel-claude-existing-text/result.md +agreement/schema/mapping/provenance.
+Art15774090308 ZIP2012B SHA3152f64b32a408c4d308becbcea28a083b7440188376a2ea48187553efbd2b68.
+Private0600raw45716B SHA2859781ae86d08b960a3a636a31ff6ea9d66ffab1dde8fe0433773328b059816.
+ONEclosedstdout0unavailable/exactexecutedemitter+pure9constants3helpersmatch.
+7textfieldsbothboundaries/33numeric34bool/minmax/3cases4frames16KiB verified.
+/tmp/task028-save-claude-existing-text-result.py FINALIZED NEVERrerun.
+OrdinaryRuntimeError484 MESSAGEexpected0actual5 uncertain/tmux/textpasted-
+submissionunverified: afterpaste-buffer return safe(message)refused beforeEnter;
+specificpredicate/physicalcauseunknown/no retry. ImportedRuntimeError141/header
+passed/counts1/1/0; retainedsameframeheader+first2labels+footer. Filteredregion
+cannotreconstructunknownthird/selectedtext/wrap/transientcause. Channelscurrent
+tagfound phase3type3site5/code1file1line120=Budget.remaining expiry atcapture
+expression; ready+Ingressreached/publicationnotreached. Precallargument VSinner
+capture/physicaldurationunknown; null lastcallback notcallbackneverenteredproof.
+Taskupdated; commit evidence then notify ORIGINALreviewer+manager exactresult
+native. No sourcefix/budget/retry/Native. Awaitactualevidence verdict/manager
+sourcelead. AlloldFAIL/fourpasses/sourceacceptances/028WORK016held/cycleGATED/
+LICENSEfac6/ownerpeerchanges preserved.
+
 # CURRENT managerONEactual47201818103 RUNNING exact5343acb3; freshcollectorREADY
 
 Exact5343acb34220da427bac0636b5be8431c0e56463 attempt1/
