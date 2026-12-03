@@ -1,0 +1,31 @@
+{
+  "run_id": 47206733910,
+  "head_sha": "b56c1dd70c1a95f22c6892e3bf8133b0ee5541a8",
+  "source_exact_emitter_projection_matches": true,
+  "artifact_report_available": true,
+  "executed_pure_text_validator": true,
+  "text_fields": [
+    "channel_capture_status",
+    "channel_helper_lines",
+    "cli_error_code",
+    "cli_reason",
+    "cli_status",
+    "cli_transport",
+    "mcp_consent_region"
+  ],
+  "closed_stdout_records": 1,
+  "unavailable_marker_lines": 0,
+  "raw_mode": "0600",
+  "expected_projected_records": 1,
+  "pytest_summary_seconds": [
+    232.26
+  ],
+  "pytest_summaries": [
+    {
+      "counts": {
+        "failed": 3
+      },
+      "seconds": 232.26
+    }
+  ]
+}

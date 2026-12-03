@@ -1,0 +1,68 @@
+{
+  "head_sha": "b56c1dd70c1a95f22c6892e3bf8133b0ee5541a8",
+  "source_sha256": {
+    "works/tests/native/claude/controller.py": "23e208a287fb7fd1bbb6f8c87aed7ecf6e1b2d030f11e923d22bba45718b901c",
+    "works/tests/native/claude/failure_projection.py": "d39eb8fbd0c8e15ebfb81b9a66a0720b479f9c33ec68fa5fb5a0c64e4226a9e4",
+    "works/tests/native/claude/channel_controller.py": "2837aa033b546ccd5c4a45b89cabbeebd2955664788c30bedbba9c9d70fce9fd",
+    "works/src/git_harness/tmux.py": "47cb29e9896899a2db0f1c96e851321b036541e08f0db80b932aa8f6c39fb997",
+    "works/src/git_harness/activation.py": "261a605c226c36d9f9e88d1fdb202cbaef33f5e665d5eea090fc6a653be71aab",
+    "works/src/git_harness/harnesses/claude/channel_server.py": "79ce94b4d880f8f31582e5d1292fe7100945e43c9e0b7f9f6dd517a9cfea2847",
+    "works/src/git_harness/harnesses/claude/channel_binding.py": "c80928d930c6a1db840db43908469f072a9a252be0451207ad78ea539a0dcd3e",
+    "works/scripts/run_native.py": "83aaf933c7432775108221b7e091dba9045ea523f04ac02d3134a005dc2aa445"
+  },
+  "ordinary": {
+    "source_file": "controller.py",
+    "source_line": 525,
+    "command_kind": 2,
+    "operation": 4,
+    "expected_exit": 0,
+    "actual_exit": 5,
+    "cli_status": "uncertain",
+    "cli_transport": "tmux",
+    "cli_reason": "text pasted; submission unverified",
+    "meaning": "same post-paste safe(message) refusal before this invocation Enter with pump installed; exact failing subpredicate/physical cause unretained; accepted ordinary counter is not an actual cause fix"
+  },
+  "imported": {
+    "source_file": "controller.py",
+    "source_line": 178,
+    "option_counts": [
+      1,
+      1,
+      0
+    ],
+    "meaning": "expected generated header passed; filtered region header/first2labels/footer only, missing third/selected raw text unknown; pinned exact labels/ordinary renderer counter not actual missing-label explanation"
+  },
+  "channels": {
+    "source_file": "channel_controller.py",
+    "source_line": 672,
+    "wait_call_line": 651,
+    "latest_selection_call": 1,
+    "missing_registration": true,
+    "capture_status": "tag-found",
+    "phase": 3,
+    "type": 3,
+    "site": 5,
+    "code": 1,
+    "file": 1,
+    "line": 120,
+    "owned_frames": [
+      [
+        10,
+        163
+      ],
+      [
+        1,
+        120
+      ]
+    ],
+    "meaning": "ready/Ingress reached; outer serve budget.remaining argument expired before capture entered; no capture/publish callback on this failure path, no last callback refusal. Physical pre-call time consumer unknown.",
+    "pre_call_source_region": "channel_server.py:152-163 includes Budget creation/deadline clamp, HARNESSES import, Ingress construction/context and stopped check",
+    "next_source_lead_only": {
+      "Ingress_constructor_calls_stdlib_HTTPServer": true,
+      "local_HTTPServer_server_bind_contains_socket_getfqdn": true,
+      "local_stdlib_function_sha256": "61b8d2865084de56a288579113b8a0cd09aaf3f4a1fc2b7fb6def6903442a96c",
+      "qualification": "source candidate only, not hosted timing or DNS attribution"
+    }
+  },
+  "actual_acceptance": false
+}

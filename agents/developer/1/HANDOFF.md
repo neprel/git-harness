@@ -1,3 +1,26 @@
+# CURRENT actual47206733910 FINAL3FAIL232.26s ready original evidence review
+
+Exactb56c1dd70c1a95f22c6892e3bf8133b0ee5541a8 attempt1/
+Mac144612861004FAIL/Linux144612863538directskip. Evidence probes/TASK-028/
+hosted-intel-claude-message-pump/result.md +agreement/schema/mapping/provenance.
+Art15776301339 ZIP2031B SHA4d4e00796e1820c6fa57dfcb04408bc11a9d9cd4c81412e002e706d5bc641add.
+Private0600raw46365B SHA78649e0806735f1dc47e378103de77a8de9d0802038e23f35b5a0a1ff5507314.
+ONEclosedstdout0unavailable/exactemitter+pure9constants3helpers match/bothbounds
+framesinsidehelper validated/33numeric34bool7text/minmax/3cases4frames16KiB.
+/tmp/task028-save-claude-message-pump-result.py FINALIZED NEVERrerun.
+OrdinaryRuntimeError525 MESSAGE0->5 uncertain/tmux/textpasted-submissionunverified
+persistswithpump; exactpredicate/physicalcauseunknown/no retry. Imported178/
+counts1/1/0/header+first2labels+footer; third/selected/rendererunknown.
+Channelscurrent tag3/3/5/code1file1line120 completeownedchain[[10,163],[1,120]]
+PROVESouter serve argumentBudgetexpiry BEFOREcaptureentry, ready+Ingressreached/
+publicationnotreached/no lastcallback. Previousdeepestonlyrun NOTrewritten.
+Physicaltimeconsumerunknown. Source152-163 includesHARNESSESimport/Ingress;
+localstdlibHTTPServer.server_bind getfqdn sourcecandidateONLY/noDNScauseproof.
+Taskupdated; commit evidence then native ORIGINALreviewer+manager exactresult.
+Awaitactualverdict/manager sourcelead. No newfix/time/retry/Native/acceptance.
+AlloldFAIL/fourcomponents/sourceacceptances/028WORK016held/cycleGATED/LICENSEfac6/
+ownerpeer preserved.
+
 # CURRENT managerONEactual47206733910 RUNNING exactb56c1dd7; freshcollectorREADY
 
 Exactb56c1dd70c1a95f22c6892e3bf8133b0ee5541a8 attempt1/
