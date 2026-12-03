@@ -1,4 +1,4 @@
-# CURRENT minimum MESSAGE/Channels capture PLAN READY original scope review
+# CURRENT minimum MESSAGE/Channels capture PLAN SUBMITTED85afc03b original scope review
 
 See probes/TASK-028/claude-message-channel-capture-plan.md +composition/private
 capture/sourcefacts JSON/counters. Manager asks originalscope/equivalence then
@@ -15,7 +15,10 @@ Native stderrconnectlistenerremoved+drained postsuccess; defaultSIDdebugfile
 availabilityunproved. Proposed privatehelper existingcatch optionalclosedstage/
 type/site/lastcallback/type tagAFTERlegacywarning +knownfileoneclosedread; stdout
 MCP/noqueries/bounds/outcomes unchanged; plan5numeric->23/34ifselected.
-NOimplementationedit/Native. Commitplan->ORIGINALreviewer+manager native now.
+NOimplementationedit/Native. Exact85afc03b deliverednative manager+ORIGINALreviewer.
+Firstreviewprompt budget rejected DEFINITE; rediscovered sameverifiedreviewer
+thread/cwd, shorterretry delivered. Awaitscope/equivalence; thenimplement minimum
+WITHOUTnewproposalgate permanager, then coherentsourcereview beforeactual.
 Latestactual47174001945 NOTACCEPTED7f51c6fd, evidence8ec70618, priorFAIL/source
 935098e61eb/fourcomponents retained/028WORK016held/cycleGATED/LICENSEfac6.
 
