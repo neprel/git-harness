@@ -1,0 +1,77 @@
+{
+  "run": 47052671737,
+  "attempt": 1,
+  "head": "c8ef83dedcd6757ef85cbce4f352ce8cffe3f80f",
+  "artifact": 15694080303,
+  "digest": "sha256:9c27e1955a70b6b75375cb58f3d4e420e276fd63a6559536eecf3ccc28792718",
+  "raw": {
+    "bytes": 48045,
+    "sha256": "80a8bf52863c1bb691a3d3c15fe47978d3deedb9082886424fb625d3e6b9f95b",
+    "mode": "0600",
+    "independent_download_equal_peer": true
+  },
+  "report_bytes_equal_peer": true,
+  "tests": 1,
+  "failures": 1,
+  "seconds": 49.55,
+  "failure_type": "TimeoutExpired",
+  "frames": [
+    {
+      "file": "subprocess.py",
+      "line": 550,
+      "function": "run"
+    },
+    {
+      "file": "subprocess.py",
+      "line": 1209,
+      "function": "communicate"
+    },
+    {
+      "file": "subprocess.py",
+      "line": 2116,
+      "function": "_communicate"
+    },
+    {
+      "file": "subprocess.py",
+      "line": 1253,
+      "function": "_check_timeout"
+    }
+  ],
+  "outer_165_expiry": false,
+  "exact_timed_out_invocation": "not exported",
+  "last_observation": {
+    "trust_prompt_seen": true,
+    "trusted": true,
+    "view_exited": false,
+    "warn_native_context": false,
+    "warn_native_mode": false,
+    "warn_native_parent": false,
+    "warn_native_command": false,
+    "warn_native_route": false,
+    "warn_native_resource": false,
+    "warn_native_changed": false,
+    "warn_native_build": false,
+    "warn_native_operation": false,
+    "warn_helper_failed": false,
+    "warn_startup": false,
+    "helper_operation": null,
+    "helper_kind": null,
+    "helper_site": null,
+    "helper_line": null,
+    "helper_caller": null,
+    "helper_caller_line": null,
+    "target_present": true,
+    "owner_present": true,
+    "owner_alive": true,
+    "probe_available": true,
+    "probe_idle": true,
+    "probe_error_phase": null,
+    "probe_error_kind": null,
+    "probe_error_site": null,
+    "probe_error_line": null,
+    "probe_error_caller": null,
+    "probe_error_caller_line": null
+  },
+  "native_replays": 0,
+  "prior_queried_unknown_cause": "unresolved; not reproduced by this failure"
+}
