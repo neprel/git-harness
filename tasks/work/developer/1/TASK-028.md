@@ -4639,3 +4639,79 @@ no rerun/dispatch/codechange. RootLICENSE SHAfac6 unchanged.
 ### Targeted Claude actual preserved: 3 FAIL — developer/1
 
 [Evidence/source mapping/limits](../../../../probes/TASK-028/hosted-intel-claude-targeted/result.md), [agreement](../../../../probes/TASK-028/hosted-intel-claude-targeted/agreement.json). Single47135916573 exact16968869 attempt1/Mac144357860261 failure/Linux144357863324 skipped. Artifact15739988354 ZIP277a707c9ea976da670b6392b185ca9e75b7fc0d65af685bb5fb6d0b6dc70fed;3tests3FAIL0errors0skips/exit1. Onevalidextendedclosedstdout record/zero unavailable/allvalues matchartifact. Raw45639B SHA2ed86acb9348eec151f2571cfcc43d327668b411ea9ba9b8b8915ce9dc790ef5 private0600. Owned+import latestregistrationFNF/validatedlaunchproof4/pendingtrue/owned-init-warningtrue, no publicprobe proof/zeroNativefilequeries/identityunknown. Channels registrationFNF/latestselectioncall1; knownmetadata snapshot present/regular/object+matchflags/statusidle, typesfalse/startgrammarnull. Exactsource boolean assignment implies procStart absent in this ONEsnapshot; not Nativebirth/neverpublished/earlierpublicationrootcause proof. No fixes/newrun/guarddrop. Originalreviewer independentcheck requested; actualNOTaccepted/cycleblockedClaude/TASK028WORK/016held/oldacceptances+FAILs preserved/LICENSEfac6.
+
+
+### Claude actual published metadata procStart absence investigation
+
+Developer251bf9aa verified47135916573 exact169/art15739988354 ZIP277a707c three
+FAIL253.72s/stdout equals artifact. Channels known file present/object/idle with
+identity/version/kind/entrypoint/domain matches; types false and start-grammar
+null. Exact projector sets grammar whenever procStart key exists, so absent
+key in THIS snapshot is supported, not publication history/root cause. Owned/
+import missing target/pending validated/helper/init-warning but ZERO Native-file
+reads, no same-cause assertion. Developer/reviewer inspect pinned Native birth
+generator subprocess/path/env/failure behavior and ordinary SAME confinement
+known-PID ps controls. No dropping birth guard/fake field/manual init/new run.
+Profile allow-default/network-only means do not assume process permission denial
+without demonstration. Need minimal supported environment/equivalent identity
+source correction and original review before actual; TASK028 WORK/TASK016 held.
+
+
+### procStart environment investigation in progress — developer/1
+
+Exact pinned source reverified from private0600data/hash: asyncFl calls bareps knownPID -o lstart= with C/UTC/1s; errors/nonzero/empty omitfield, publicationdoesnotrequireit. Existing network-only inheritedsandbox ordinaryPythonchild BOTHcapsule relevantenv: bare+absoluteps spawnPermissionError, shellps no validtoken; psutilknownPIDbirth/exe/cwd/UID/parent and directknownPIDsysctl pass. System/bin/ps mode4755 root. Concrete localARM ordinarycounterexample, nothostedcauseconfirmation. Checking minimalenvironment correction withoutguarddrop/noNative/newrun.
+
+
+### Targeted Claude actual independent assessment — reviewer/1
+
+NOT ACCEPTED47135916573 exact169/attempt1/art15739988354 ZIP277a707c/1503B/
+soleJSON independentlyAPI-head-run-digest/reportbyteequal/raw0600 45639B SHA
+2ed86acb...dc790ef5 matchespeer.3FAIL0errorskip253.72/exit1; ONEextendedstdout
+EXACTartifactprojection. [Review](../../../../probes/TASK-028/claude-targeted-actual-review.md)+JSON.
+Owned/import latestregistrationFNF/helperproof4validated/pendingTRUE/initwarning
+TRUE/ZERONativefilereads; publicprobe notreachedinthatbranch/NOTcomposerrootcause.
+Channels knownfilepresent/matches/idle/typesFalse/grammarNULL =>procStartABSENT
+ONEsnapshot (source+ordinary4shapecontrols verified), NOTearlierpublicationcause/
+Nativebirth. Currentmetadatareader requires token==OSstart; minimumsamePID/UID/
+birth/SID/cwd/profile/version/provenance facts remain; verifiedMacrepresentation
+allowed, missingtoken/idle notauthority. Managerproducer/env/ordinaryknownPIDps
+inspection next/no newNative/input/budget/guarddrop. Codexc085+otherpasses/b6
+cyclesource retained/NOcycleactual/028WORK/016held. AppendUNSTAGED preserve.
+
+
+### Claude procStart source counterexample: setuid ps inside confinement
+
+Developer ordinary SAME Darwin profile/capsule environments: bare and absolute
+ps spawn PermissionError; system /bin/ps root4755. Known-child psutil kernel
+birth/exe/cwd/UID/parent/direct known-PID sysctl work. Pinned Native async ps
+failure returns undefined, publication omits field. Local ARM counterexample,
+not yet hosted physical-cause proof. No sandbox weakening/setuid exemption or
+forged procStart. Investigate minimum two-part source-supported solution:
+private byte-identical system ps copy ownerUID0755/noSUID in test PATH for
+Native bare ps; reader exact C/UTC whole-second lstart formatting of ALREADY
+captured known-PID kernel create_time, retaining full birth/hash/cwd/resnapshot/
+budget guards. Actual ordinary outside ps comparison/day-padding/timezone and
+inside private-copy/both-environment proof before product edit; no owner binary
+change/new authority/query/dependency/framework/pin. Concrete equivalent proposal
+and original review before actual run. TASK028 WORK/TASK016 held.
+
+Ordinarycounter refinement: ownerUID0755 byte-identical/privateps copy exits-9 with emptyoutput BOTHoutside andinside currentprofile/bothcapsuleenv. Thus privatecopy selectedcandidate currentlyFAILS localARM; no productedit justified. Systemps outsideprofile returns validtoken exactlyderivedCUTC fromsamekernelbirth; currentprofile bare+absoluteEPERM1/shell126. KnownPIDsysctl/psutil pass allfourcontrols. No code-sign stripping/resign/profileweakening attempted.
+
+
+Claude ps copy candidate rejected by ordinary controls: byte-identical ownerUID
+0755 copy exits-9/empty outside and inside profile. No resign/strip/SUID escape/
+sandbox relaxation; physical kill cause unproved. Product edit not authorized
+on failed copy proof. Source-only next minimum candidate: test-private ps
+compatibility helper for ONLY pinned lstart known-PID argv, reads REAL same-UID
+kernel birth and outputs exact C/UTC token, no fixed/mock token/file injection/
+other args/census. Independently compare real system ps outside profile and
+helper inside; do not reuse product formatter as truth oracle. Reader format
+from existing kernel birth still candidate/all guards unchanged. Concrete small
+code/read counts/ordinary truth controls and original source consultation before
+selection/product edit/new actual; no product dependency/native binary change
+or generic ps framework. Report simpler supported option if found.
+
+
+### procStart source-only environment candidate ready for consultation — developer/1
+
+[Findings/repro/limits](../../../../probes/TASK-028/claude-procstart-confinement-investigation.md), sourcefacts and ordinarycontrols linkedthere. ExactpinnedFl/P bareps/CUTC/1s errors->undefined/fieldoptional; identityguard remainsrequired. Currentprofile ordinarysameenv systempsEPERM1/shell126 while samePIDkernelpsutil/sysctlPASS; outsideps tokenexactkernelbirthCUTC. Byteidentical owner0755pscopy exits-9 outside+inside, rejected/no resign/escape/profilechange.3456date-padding-zone-fraction controlsPASS. Manager's nextcandidate PROBEONLY exactargv sameUIDkernelbirth pshelper: real/bin/ps outside SAMEconfinedchildbeforeafter independentlyequalshelperoutside+inside within1s; invalid11zeroqueries/foreignchangedUIDchangedbirthnonfinite/deadrefusalsPASS/staticmax2PIDbirthUIDreads. Initialfirsthelperoutside1sTIMEOUT retained separately/causeUNKNOWN; laterfullpasses sameoriginal1sbound, no budgetedit/Native. Needoriginalreviewersourceconsultation+managerselection BEFOREfixture/runtimeedit/actual. No product change/Nativefileinjection/newdependency/guarddrop. Allpriorproof retained/LICENSEfac6/028WORK/016held/cycleblockedClaude.

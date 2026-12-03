@@ -1,3 +1,22 @@
+# CURRENT procStart confinement source-only candidate READY consultation
+
+Managerrequestedproducer/envordinarycounter: see probes/TASK-028/
+claude-procstart-confinement-investigation.md +sourcefacts +3probecontrols.
+ExactIntelproducerFl bareps CUTC1s failure->undefined/publishfieldoptional but
+NativebirthguardNOToptional. CurrentDarwinprofile systempsEPERM1/shell126,
+knownPIDpsutil/sysctlPASS; outsideps exactkernelbirthCUTC. Systemps4755;
+byteidenticalown0755privatecopy-9 outside+inside rejected/no resign/escape.
+3456date/zone/fraction/padding controlsPASS. Managernextcandidate PROBEONLY
+claude_ps_compat_candidate.py: exactargv/sameUID/REALkernelbirth twicefreshPID,
+max2knownPIDUIDbirthreads/no files/processes/census; actual/bin/ps outside
+SAMEconfinedordinarychild beforeafter equalshelperbarePATH outside+inside1s.
+11invalidzeroquery/UIDbirthchanged/nonfinite/dead refusalsPASS. Initialfirst
+helperoutside1sTIMEOUT retained/causeunknown; laterfullpasses original1s.
+Need scopedprobecommit->ORIGINALreviewerCONSULT+managerselection before any
+fixture/runtimeedit/newactual. No source changes works/.github/profile/Native.
+Taskappendpreserve reviewer8d/manager. AllactualFAILs+acceptedparts retained;
+TASK028WORK/016held/cyclegatedClaude/LICENSEfac6. No newNative allowed.
+
 # CURRENT Targeted Claude actual47135916573 FINAL 3FAIL; original review next
 
 Exact16968869 attempt1/Mac144357860261 failed/Linux144357863324 skipped.

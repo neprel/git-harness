@@ -1,0 +1,9 @@
+{
+  "stage": "first helper outside profile",
+  "error_type": "TimeoutExpired",
+  "seconds_bound": 1,
+  "stdout_available": false,
+  "stderr_available": false,
+  "native_client_invocations": 0,
+  "cause": "unknown; candidate not accepted"
+}

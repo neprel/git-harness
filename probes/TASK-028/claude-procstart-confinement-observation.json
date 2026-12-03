@@ -1,0 +1,199 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "profile": "exact confinement_command Darwin profile",
+  "system_ps_setuid": true,
+  "private_copy_byte_identical_mode_0755": true,
+  "native_client_invocations": 0,
+  "environment_limits": "same capsule HOME/cwd/PATH system suffix and relevant locale/proxy/flags; no Native, provisioned Node path, live TLS/provider or generated MCP config",
+  "cases": [
+    {
+      "fixture": "ordinary",
+      "confinement": "none",
+      "observations": {
+        "adapter_absolute_argv": {
+          "exit_zero": true,
+          "stderr_empty": true,
+          "token_equals_derived_birth_C_UTC": true,
+          "token_matches_child_birth_seconds": true
+        },
+        "bare_ps_resolves_to_system": true,
+        "known_child_process_info": {
+          "birth_unchanged": true,
+          "cwd_matches_fixture": true,
+          "exe_matches_python": true,
+          "parent_matches_controller": true,
+          "uid_matches_controller": true
+        },
+        "known_child_sysctl": {
+          "errno": 0,
+          "query_succeeded": true,
+          "read_errno": 0,
+          "read_succeeded": true,
+          "size_positive": true
+        },
+        "native_async_argv": {
+          "exit_zero": true,
+          "stderr_empty": true,
+          "token_equals_derived_birth_C_UTC": true,
+          "token_matches_child_birth_seconds": true
+        },
+        "native_sync_shell": {
+          "exit_zero": true,
+          "stderr_empty": true,
+          "token_equals_derived_birth_C_UTC": true,
+          "token_matches_child_birth_seconds": true
+        },
+        "normal_child_exit_zero": true,
+        "private_unprivileged_copy": {
+          "errno": null,
+          "error_type": "ValueError",
+          "returncode": -9,
+          "stderr_empty": true,
+          "stderr_operation_not_permitted": false,
+          "stdout_empty": true
+        }
+      }
+    },
+    {
+      "fixture": "ordinary",
+      "confinement": "current",
+      "observations": {
+        "adapter_absolute_argv": {
+          "errno": 1,
+          "error_type": "PermissionError"
+        },
+        "bare_ps_resolves_to_system": true,
+        "known_child_process_info": {
+          "birth_unchanged": true,
+          "cwd_matches_fixture": true,
+          "exe_matches_python": true,
+          "parent_matches_controller": true,
+          "uid_matches_controller": true
+        },
+        "known_child_sysctl": {
+          "errno": 0,
+          "query_succeeded": true,
+          "read_errno": 0,
+          "read_succeeded": true,
+          "size_positive": true
+        },
+        "native_async_argv": {
+          "errno": 1,
+          "error_type": "PermissionError"
+        },
+        "native_sync_shell": {
+          "errno": null,
+          "error_type": "ValueError",
+          "returncode": 126,
+          "stderr_empty": false,
+          "stderr_operation_not_permitted": true,
+          "stdout_empty": true
+        },
+        "normal_child_exit_zero": true,
+        "private_unprivileged_copy": {
+          "errno": null,
+          "error_type": "ValueError",
+          "returncode": -9,
+          "stderr_empty": true,
+          "stderr_operation_not_permitted": false,
+          "stdout_empty": true
+        }
+      }
+    },
+    {
+      "fixture": "channels",
+      "confinement": "none",
+      "observations": {
+        "adapter_absolute_argv": {
+          "exit_zero": true,
+          "stderr_empty": true,
+          "token_equals_derived_birth_C_UTC": true,
+          "token_matches_child_birth_seconds": true
+        },
+        "bare_ps_resolves_to_system": true,
+        "known_child_process_info": {
+          "birth_unchanged": true,
+          "cwd_matches_fixture": true,
+          "exe_matches_python": true,
+          "parent_matches_controller": true,
+          "uid_matches_controller": true
+        },
+        "known_child_sysctl": {
+          "errno": 0,
+          "query_succeeded": true,
+          "read_errno": 0,
+          "read_succeeded": true,
+          "size_positive": true
+        },
+        "native_async_argv": {
+          "exit_zero": true,
+          "stderr_empty": true,
+          "token_equals_derived_birth_C_UTC": true,
+          "token_matches_child_birth_seconds": true
+        },
+        "native_sync_shell": {
+          "exit_zero": true,
+          "stderr_empty": true,
+          "token_equals_derived_birth_C_UTC": true,
+          "token_matches_child_birth_seconds": true
+        },
+        "normal_child_exit_zero": true,
+        "private_unprivileged_copy": {
+          "errno": null,
+          "error_type": "ValueError",
+          "returncode": -9,
+          "stderr_empty": true,
+          "stderr_operation_not_permitted": false,
+          "stdout_empty": true
+        }
+      }
+    },
+    {
+      "fixture": "channels",
+      "confinement": "current",
+      "observations": {
+        "adapter_absolute_argv": {
+          "errno": 1,
+          "error_type": "PermissionError"
+        },
+        "bare_ps_resolves_to_system": true,
+        "known_child_process_info": {
+          "birth_unchanged": true,
+          "cwd_matches_fixture": true,
+          "exe_matches_python": true,
+          "parent_matches_controller": true,
+          "uid_matches_controller": true
+        },
+        "known_child_sysctl": {
+          "errno": 0,
+          "query_succeeded": true,
+          "read_errno": 0,
+          "read_succeeded": true,
+          "size_positive": true
+        },
+        "native_async_argv": {
+          "errno": 1,
+          "error_type": "PermissionError"
+        },
+        "native_sync_shell": {
+          "errno": null,
+          "error_type": "ValueError",
+          "returncode": 126,
+          "stderr_empty": false,
+          "stderr_operation_not_permitted": true,
+          "stdout_empty": true
+        },
+        "normal_child_exit_zero": true,
+        "private_unprivileged_copy": {
+          "errno": null,
+          "error_type": "ValueError",
+          "returncode": -9,
+          "stderr_empty": true,
+          "stderr_operation_not_permitted": false,
+          "stdout_empty": true
+        }
+      }
+    }
+  ]
+}

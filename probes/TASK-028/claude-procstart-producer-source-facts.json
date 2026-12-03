@@ -1,0 +1,37 @@
+{
+  "member_sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c",
+  "native_client_invocations": 0,
+  "upstream_source_copies_in_git": 0,
+  "regions": [
+    {
+      "offset": 195495956,
+      "bytes": 1550,
+      "sha256": "f45d5d90c5b45876cbbaab394840527f13a35cb36564b99b2917772af35d3485",
+      "static_text_fact": "sync ps shell C/UTC timeout1000; async Fl promise cache hit60000ms/miss5000ms, undefined cached on failure; explicit env bypasses cache"
+    },
+    {
+      "offset": 195497501,
+      "bytes": 700,
+      "sha256": "22c8dd6ee52161ab2bd0be7b38f2fdcfd265f586c9a4e6225805a388ff53798b",
+      "static_text_fact": "async P selects bare ps without explicit env or resolves ps in explicit PATH; argv -o/lstart=/-p/knownPID, C/UTC, timeout1000; only code0/nonempty stdout trimmed, otherwise undefined/catch"
+    },
+    {
+      "offset": 196178650,
+      "bytes": 1100,
+      "sha256": "80d5719bbea1721a8f87f258761801df6ed603245c92ff3e6b495819ad899eef",
+      "static_text_fact": "publication assigns procStart await Fl(process.pid); no required procStart presence predicate in this record construction"
+    },
+    {
+      "offset": 195197685,
+      "bytes": 337,
+      "sha256": "833a130250adc73839dbd8e5d75494a991a18f98cceffbb3bf5267d506c13f60",
+      "static_text_fact": "lt wraps ye in nonthrowing wrapper; errors become stdout empty/stderr empty/code1/error"
+    },
+    {
+      "offset": 195201292,
+      "bytes": 3200,
+      "sha256": "ccce44fdabdf1c3e05eceee2d196549e2ffe1d52cdb65f498e5347dcf55adae3",
+      "static_text_fact": "ye process spawn wrapper rejects diskless launches; otherwise child_process spawn wrapper with caller timeout/env; errors/nonzero results preserved as failure code"
+    }
+  ]
+}

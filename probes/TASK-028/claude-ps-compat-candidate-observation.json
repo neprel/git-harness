@@ -1,0 +1,35 @@
+{
+  "cases": [
+    {
+      "fixture": "ordinary",
+      "ordinary_child_itself_confined": true,
+      "outside_real_system_ps_before_after_identical": true,
+      "helper_bare_ps_outside_inside_exact_real_system_token": true,
+      "original_one_second_subprocess_bound": true,
+      "birth_unchanged": true,
+      "normal_child_exit_zero": true,
+      "dead_pid_refused_no_stdout": true
+    },
+    {
+      "fixture": "channels",
+      "ordinary_child_itself_confined": true,
+      "outside_real_system_ps_before_after_identical": true,
+      "helper_bare_ps_outside_inside_exact_real_system_token": true,
+      "original_one_second_subprocess_bound": true,
+      "birth_unchanged": true,
+      "normal_child_exit_zero": true,
+      "dead_pid_refused_no_stdout": true
+    }
+  ],
+  "invalid_argv_zero_process_reads": 11,
+  "refusal_controls": [
+    "foreign_uid",
+    "changed_birth",
+    "changed_uid",
+    "nonfinite_birth"
+  ],
+  "static_max_known_pid_objects_birth_uid_reads_each": 2,
+  "helper_sha256": "b188c7728c5eb367d9f17d868487daa6866c0e7be303ea768923fb7a3f1612c6",
+  "native_client_invocations": 0,
+  "limits": "local ARM ordinary child only; candidate probe, not selected fixture/product source; no actual Native token emitted"
+}

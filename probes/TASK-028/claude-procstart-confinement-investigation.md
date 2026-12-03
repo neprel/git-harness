@@ -1,0 +1,40 @@
+# TASK-028 procStart: concrete sandbox counterexample and probe-only candidate
+
+The current Darwin confinement prevents the pinned producer's system-ps birth lookup on an ordinary child. This is a source-supported local ARM counterexample, not yet proof of the physical cause on hosted Intel or a successful Native correction. Runtime, native fixtures, profile, workflow, pins, budgets and identity guards remain unchanged. No Native invocation, dispatch, profile relaxation, setuid escape, binary edit/signature change or metadata-file injection occurred.
+
+## Producer and required identity
+
+[Existing pinned artifact inventory](claude-macos-metadata-source-facts.json) and [reverified narrow source facts](claude-procstart-producer-source-facts.json) bind the Intel Claude2.1.295 member SHAa6066492. Its async Fl/P path launches bare ps with argv `-o lstart= -p PID`, timeout1000ms, current env overridden to LC_ALL=C/TZ=UTC. With an explicit env it resolves ps from that PATH and disables env extension. Success requires code0 plus nonempty stdout, then trim; failure/exception returns undefined. Fl caches normal results60000ms/misses5000ms unless bypassed. The synchronous g$e path uses a shell with C/UTC and the same1s bound. The nonthrowing lt/ye subprocess wrapper also returns failed code/empty stdout on spawn errors (and refuses diskless launches); none of these error branches demonstrates which exact error occurred in the hosted Native process.
+
+The published record constructs procStart from await Fl(process.pid), without requiring a successful value. Thus the field is optional to this Native record construction. That does not authorize accepting an unbound record: FEATURE-008 R1/R7 and approved CHANGE-011 still require Native PID/birth/UID/SID/cwd/profile/version/provenance, plus all existing owned/channel/stale protections. The current reader's exact record.procStart==independently observed process-start check cannot simply be skipped. The actual47135916573 evidence/review251bf9/8d8ab674 proves field absence in ONE Channels snapshot; it does not prove permanent absence, Native birth, or the earlier registration failure's cause. Owned/import Native metadata remains unknown.
+
+## Ordinary counterexample under unchanged confinement
+
+[Probe](check_claude_procstart_confinement.py), [result](claude-procstart-confinement-observation.json). The probe imports the EXACT confinement_command Darwin profile, uses disposable Workspace roots/cwd and the two capsules' relevant PATH/locale/flags/proxy shapes, and queries only its one ordinary Python child. Relevant environment limits are explicit in the result: no provisioned Node path, active TLS/provider or MCP config, and local ARM rather than hosted Intel.
+
+Outside confinement, actual /bin/ps (absolute, PATH and shell forms) returns code0/no stderr, and its token exactly equals C/UTC formatting of that child's already captured psutil kernel birth, truncated to whole seconds. Inside the same existing network-only inherited profile, bare ps and absolute /bin/ps spawn fail with PermissionError/errno1; shell form exits126, empty stdout, Operation-not-permitted marker. The system /bin/ps is root-owned mode4755. psutil known-child birth/exe/cwd/parent/UID and direct known-PID KERN_PROC_PID sysctl size/read succeed inside and outside. Thus the issue is not a demonstrated denial of all process information. No raw PID, birth/token, metadata, environment, terminal content or arbitrary error string is exported. The complete scalar result repeated byte-for-byte.
+
+Manager's first candidate, a byte-identical private system-ps copy owned by current UID/mode0755, **fails**: exit-9/empty stdout inside AND outside confinement, both relevant environments. We do not infer the kernel's exact kill/signature reason. No re-signing, stripping, setuid exemption or sandbox weakening attempted. This failed candidate is retained and not selected.
+
+## Exact representation, separate from field provenance
+
+[Representation control](check_claude_lstart_format.py), [result](claude-lstart-format-observation.json):3456 C/UTC date/day-padding/time-zone/fraction controls agree with libc strftime %c on UTC time. The real system-ps ordinary-child comparisons independently establish actual current-token equality. Apple's [ps lstarted implementation](https://github.com/apple-oss-distributions/adv_cmds/blob/main/ps/print.c#L649) uses the kernel start tv_sec and strftime %c/localtime; Native forces C/UTC. This supports deriving the same private reader token from its ALREADY captured kernel create_time while preserving full-precision process identity, executable hash/cwd/deadline and fresh process resnapshot. It is a representation candidate only: it neither fills a Native metadata file nor solves absent producer output by itself. No product edit was made.
+
+## Manager-requested source-only compatibility candidate
+
+[Small helper](claude_ps_compat_candidate.py), [independent control](check_claude_ps_compat_candidate.py), [result](claude-ps-compat-candidate-observation.json). The probe-private PATH ps accepts ONLY exact four-argument lstart known-PID syntax (ASCII positive PID>1, bounded), reads REAL same-UID kernel process birth, and outputs C/UTC whole-second format. A fresh second Process checks UID and exact full-precision birth before output (avoid psutil per-object birth cache). Max2known-PID Process/UID/birth reads each, no process census/descendants, Native process launch/query, files/metadata writes, subprocess, product formatter, pin/binary mutation or authority grant. It uses existing psutil only. All other args refuse; disappeared/unverifiable/foreign/changed identity returns nonzero without stdout.
+
+For each relevant environment, an ordinary child itself runs under the unchanged profile. The independent real /bin/ps oracle runs OUTSIDE that profile against the SAME child before/after. The helper is invoked as bare ps via private PATH outside AND inside confinement, within the original1s Native subprocess bound. Outputs exactly match the real oracle; kernel birth is unchanged and ordinary child exits0. Dead PID refuses without stdout. Eleven invalid argv forms cause ZERO process reads; controlled foreign UID/nonfinite birth/changed UID/changed birth refuse and preserve bounded reads. Static helper call-site counts verify the bound. No copied/mocked Native metadata is involved in the actual ordinary-process comparisons.
+
+**Retained limitation:** the initial first helper outside-profile attempt timed out at1s before completing these controls ([failure](claude-ps-compat-initial-failure.json)). After source lint corrections, the unchanged helper behavior completed both environments at the original bound in subsequent full controls, including the saved final result. Physical timing cause is unknown; no timeout was increased and no Native retry occurred. This history must inform original review; later passes do not erase it. Initial probe import-path/lint issues were corrected before final ordinary checks.
+
+This is a candidate for original reviewer source consultation and manager selection, not an accepted fixture/runtime implementation or hosted readiness. No simpler successful unchanged-binary private-copy option was demonstrated. Do not install this helper into Native fixture PATH or change _darwin_process until the manager selects coherent source after consultation; no new Native actual is authorized. All prior failures/acceptances remain, TASK-028 WORK/TASK-016 held, cycle gated on Claude, LICENSEfac6 unchanged.
+
+Reproduce from works/ (ordinary processes only):
+
+```sh
+uv run --locked python ../probes/TASK-028/check_claude_procstart_confinement.py
+uv run --locked python ../probes/TASK-028/check_claude_lstart_format.py
+uv run --locked python ../probes/TASK-028/check_claude_ps_compat_candidate.py
+uv run --locked ruff check ../probes/TASK-028/check_claude_procstart_confinement.py ../probes/TASK-028/check_claude_lstart_format.py ../probes/TASK-028/check_claude_ps_compat_candidate.py ../probes/TASK-028/claude_ps_compat_candidate.py
+```
