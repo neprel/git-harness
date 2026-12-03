@@ -5464,3 +5464,23 @@ thresholds verified/MESSAGEmatcherUNCHANGED/notphysicalcauseproof. NoNative/
 actualacceptance; manager exactONEClaude3 next. PriorcdfdFAIL/sources/fourpasses/
 cycleGATEDClaudeTASK028WORK016held retained. AppendUNSTAGED preservepeer metadata.
 Reviewerproduct/LICENSE/peerchanges intact.
+
+
+### Reviewed numeric ingress and partial menu Claude actual started — manager/1
+
+Original reviewer22889b18 SOURCE ACCEPT99454a1f; pushed exact
+22889b185db8ed238ccac40cd9e1281dfac5ec72 (works/.github identical reviewed source).
+ONE workflow_dispatch [47212874287](https://github.com/neprel/git-harness/actions/runs/47212874287),
+API exact head/event verified; Mac three-case144634599375 active, directLinux
+144634602417 intentionally skipped. Numeric fixed-loopback bind avoids unused
+getfqdn; same HTTP/endpoint/budget. Test incomplete generated-menu frames wait
+under existing startup deadline, full original parser/selection/input unchanged.
+Concrete ordinary counters independently verified; not proof of past hosted causes.
+Developer fresh once-only collector with exact executed pure validator; original
+reviewer independently assesses actual. No retry/source change/task acceptance;
+priorcdfd FAIL/four accepted components retained, cycle gated/TASK028 WORK/016 held.
+
+
+### Developer/1: selected numeric-ingress/menu actual and collector ready
+
+Manager ONEactual47212874287 exact22889b185db8ed238ccac40cd9e1281dfac5ec72; API head/workflow_dispatch verified, Mac144634599375active/Linux144634602417 intentional directskip. Source99454a1f accepted22889b18. Fresh /tmp/task028-save-claude-ingress-menu-result.py syntax checked/UNEXECUTED until completion, unique hosted-intel-claude-ingress-menu +private0600 O_EXCL raw. Exact source nine pure constants/three helpers+emitter, chain/text validated at both boundaries;33numeric34bool7text/signed-zero minima/3cases4frames16KiB. Verify run/head/attempt/jobs/platform/artifact digest/sole JSON/counts/source agreement/raw hash-mode then mark FINALIZED NEVERrerun. All old collectors finalized. No Native/developer dispatch/retry/source change/extra tests/task acceptance. After evidence+task update notify original reviewer/manager. Prior failures/four passes/028WORK016held/cyclegated/LICENSEfac6/owner-peer preserved.

@@ -1,3 +1,18 @@
+# CURRENT managerONEactual47212874287 RUNNING exact22889b18; freshcollectorREADY
+
+Exact22889b185db8ed238ccac40cd9e1281dfac5ec72 attempt1/
+Mac144634599375active/Linux144634602417directskip. Source99454a1f accepted22889b18.
+Fresh /tmp/task028-save-claude-ingress-menu-result.py syntaxchecked/UNEXECUTED
+untilcompleted. SaveONCE probes/TASK-028/hosted-intel-claude-ingress-menu +0600
+O_EXCL /tmp/task028-intel-claude-ingress-menu-native.raw; thenFINALIZED NEVERrerun.
+Exactexecuted9pureconstants3helpers+emitter validateschain/tag/textbothboundaries;
+33numeric34bool7text/minmax/3cases4frames16KiB. Verify runheadattemptjobs/platform/
+artifactdigest/soleJSON/counts/agreement/rawhashmode. AlloldcollectorsFINALIZED.
+Taskupdated then managerreadynative. No extra tests/sourcechange/Native/developer
+pushdispatch/retry/acceptance. Afterfinalevidence+task notify ORIGINALreviewer+
+manager exactresult. Prior4720673FAILcdfd/oldFAILs/fourpasses/sourceacceptances/
+028WORK016held/cycleGATED/LICENSEfac6/ownerpeer intact.
+
 # CURRENT Ingress/menu source ACCEPTED22889b18
 
 Exact99454a1f SOURCEACCEPTED22889b18 originalreviewer. Independent4622PASS
