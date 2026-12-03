@@ -5,6 +5,16 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK028 correctedClaude SOURCE READYf25a0776:129CIreleasePASS0.94/
+Ruffformat1/workflow/map. EntireMacjob exacte1d8 inclhosts2/TLS/job30/actions;
+restwholeworkflow exact94/Linux90/dispatchsame. Product/Native/runner/support
+exact94/4016/all1375bounds+oracles retained; Codexprogress absent. Review
+probes/TASK-028/claude-corrected-selector-review.md/json+log+treeIDs. Prior4138
+full/324focused/ordinarytmux proof applicable; no extraNative/build/fullrepeat.
+Managercoordinates ONEactual nextscope/no cause-compatibility-fit-replay claim.
+TaskappendUNSTAGED preserve nextpeerownedcommit. Oldall3Codexunknown/Claude3FAIL/
+otheractualpartialacceptances retained/028WORK/016held.
+
 CURRENT TASK028 Claude SOURCE-ONLY ACCEPT4016a6e4/review94aa1f03:4138PASS18Native
 Deselected90.67%126.22s/324focused18.67/Ruffformat10/workflow/map. Independent
 actualraw113/123B derivedpaths+kernel/tmuxrefusal; confinedordinarydeepLaunch

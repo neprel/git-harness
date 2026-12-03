@@ -1,0 +1,23 @@
+{
+  "reviewer": "reviewer/1",
+  "ready": "f25a077633f8a446efff5276f22979ade091cdcc",
+  "works_tree": "191faa81208c34fecd5e14ea00a4705a40611be4",
+  "github_tree": "d8131c2fd9a23c7546cd3ae2500067b28403630a",
+  "whole_Mac_job_exact_e1d8": true,
+  "remaining_whole_workflow_exact94aa": true,
+  "product_native_runner_support_exact94aa": true,
+  "accepted_Claude_correction_retained": "4016a6e4/94aa1f03",
+  "CI_release_passed": 129,
+  "seconds": 0.94,
+  "ruff_format_files": 1,
+  "workflow_lint": "passed",
+  "requirement_map_complete": true,
+  "Claude_nodes": 3,
+  "outer_seconds": 1375,
+  "Mac_job_minutes": 30,
+  "Linux_job_minutes": 90,
+  "Codex_progress_instrumentation": "excluded/absent",
+  "Native_invocations": 0,
+  "actual_compatibility_or_cause": "not established",
+  "test_log_sha256": "f96b99bd8115f4091b942ed4beed7e36541f34dc298b5c133f586a2b3155b298"
+}
