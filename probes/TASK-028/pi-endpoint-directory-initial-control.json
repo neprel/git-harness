@@ -1,0 +1,9 @@
+{
+  "result": "initial source-extraction assertion failed before controls",
+  "cause": "TypeScript erasure retains whitespace in annotated scope binding; extraction anchor corrected",
+  "public_raw_output": false,
+  "raw_bytes": 981,
+  "raw_sha256": "91f23ab668db5ae90f143c48e62b40541fa543bc67c331c3bf5d72b690777fb2",
+  "raw_mode": "0o600",
+  "native_client_invocations": 0
+}

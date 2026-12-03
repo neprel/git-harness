@@ -1,0 +1,9 @@
+{
+  "result": "passed",
+  "private_output": true,
+  "resource": "src/git_harness/harnesses/pi/extension.ts",
+  "sha256": "c4dff7195040ac731046c96f4d1077a6c14a4415967c321dcedf599ebf0fc425",
+  "wheel_matches": true,
+  "sdist_matches": true,
+  "native_client_invocations": 0
+}

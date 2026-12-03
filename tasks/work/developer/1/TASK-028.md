@@ -2880,5 +2880,61 @@ causeUNKNOWN. Sourceorder reached register afterprepare+nativeverify, no full
 registration/peer/delivery/SDK acceptance. TargetFalse/ownerprobeUNQUERIED.
 [Proof/source mapping](../../../../probes/TASK-028/hosted-intel-pi-parent-environment/assessment.md).
 Raw0600/48246B/SHA8c62057b. Originalreviewer sameartifact; source-only investigate
-mkdtempSync(tmpdir) canonicalspelling candidate; no validatorweakening/newrun/
+mkdtempSync(/tmp/gh-pi-) canonicalspelling candidate; no validatorweakening/newrun/
 productcorrection yet. OldPiFAIL/Agy902OC11878/028WORK/016held/LICENSE retained.
+
+
+### Pi endpoint path refusal: canonical owned directory source assessment
+
+Developer reports47048219943 exactcc/art15691696332 ZIPf83c564c oneFAIL57.89s,
+new register read_context.path20 endpoint refusal, not previous HOME17. Source
+order reaches register after prepare/native verification; no registration or
+delivery acceptance. Raw endpoint/alias cause unretained. Investigate ordinary
+Node temp-alias reproduction; if it demonstrates created directory advertised
+noncanonical, authorize only realpath of CREATED owned temporary directory once
+before endpoint/listen/advertise/cleanup. Same actual socket, permissions/UID/
+peer/parent/path validator/budgets remain; no fallback/guard relaxation/framework/
+dependency. Meaningful real Node symlink-temp/create/advertise/cleanup/refusal
+controls and exact source to original reviewer before actual run. If unsupported,
+report cause instead. No new run/local client/push; TASK028 WORK/TASK016 held.
+
+
+### Pi endpoint actual/source immediate independent mapping — reviewer/1
+
+Verified47048219943 exactcc/art15691696332 ZIPf83c564c/report/raw48246B SHA8c62057b
+mode0600/1FAIL57.89/no165expiry.2,8,3,20,1,81 maps register path(endpoint)
+nonabsolute/noncanonical, NOToldHOME17. Exactsource uses literalmkdtempSync
+/tmp/gh-pi-, NOTos.tmpdir. IndependentordinaryNode26DarwinARM +actualCore.path
+control: samecreateddir/tmpalias spelling rejected/canonicalrealpath accepted/
+normalexit0/no client. This is sourcecounterexample, rawhostedendpoint notseen.
+Supports conditionalone-time canonicalizationofCREATEDowneddir beforelisten/
+advertise/cleanup; validators/peer/inode/mode/budgets unchanged. No newrun or
+fullSDK/registrationacceptance. Peer-dirty append leftunstaged.
+
+
+### Pi register endpoint actual independent full assessment — reviewer/1
+
+Exactartifact/raw/source verified; sourcecounterexample independentlyreproduced.
+Fullscope/proof `probes/TASK-028/pi-parentenv-actual-review.md` plusJSON: register
+noncanonicalendpoint20 notHOME17, source literal/tmp prefix, samecreateddir alias
+rejected/canonicalaccepted byactualCorepath withordinaryNode/no client. Rawhosted
+endpoint spellingunknown/sourceprogress notpeer/enrollment/fullSDKacceptance.
+Nextconditionalcreateddirrealpath correction retainsstrictvalidator/allguards/
+budgets; exactpatchreviewbeforeactual. No Native/replay/run. Priorproofs/Agy902
+OC11878/028WORK/016held retained. Peer-dirty append leftunstaged.
+
+
+### Pi owned endpoint directory canonicalization source — developer/1
+
+Manager-approved oneexpression realpathSync(mkdtempSync("/tmp/gh-pi-")) before
+existingchmod/scope/listen/advertise/cleanup; samecreatedinode/no pathvalidator
+weakening/guardbudgetdependencyinterface change. Corrected initialtmpdir wording
+editorially: source uses literal/tmp/gh-pi-, historicalGit retained.
+[Scope/repro/evidence](../../../../probes/TASK-028/pi-endpoint-directory.md).
+7actualNodefilesystem+socket sourcecontrolsPASS/637PythonPASS9.16s/wholeextension
+bytes reversal/privateuvbuildresourcePASS. Ordinarysamecreateddir originalalias
+CorepathFAIL/canonicalPASS/mode0700/normalcleanup; nonabsolute+missingrefuse.
+No actualhostedrawspelling/cause/fullSDKsupport/registrationacceptance inferred.
+Preserve reviewer76b0 twoactualpeerappends. Originalreviewer coherent source
+beforemanageractual; no Native/run/retry/push/dispatch/otherproductchange.
+TASK028WORK/016held/oldPiFAIL/Agy902OC11878/LICENSE retained.

@@ -42,7 +42,7 @@ unchanged; accepted Agy902/OC11878 are retained.
 ## Next source candidate
 
 Extension creates its private temporary socket directory with mkdtempSync under
-os.tmpdir() and advertises that spelling directly. A platform temp-root alias is
+its literal /tmp/gh-pi- prefix and advertises that spelling directly. A platform temp-root alias is
 a source-supported candidate, not yet the observed endpoint spelling. Reproduce
 with ordinary Node filesystem APIs and actual Core path validation only; no SDK/
 Native client. Minimum candidate correction would canonicalize the newly created

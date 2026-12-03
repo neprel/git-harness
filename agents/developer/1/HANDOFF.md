@@ -1,3 +1,17 @@
+# CURRENT TASK028 Pi ownedendpointdirectory canonicalization ready review
+
+Managerapproved ONEexpression realpathSync(mkdtempSync("/tmp/gh-pi-")) before
+existingchmod/scope/listen/advertise/cleanup. SAMEcreatedinode/directory700/socket600/
+peerPIDUID/inode/ownership/cleanup/pathvalidator/budgets SAME. Existingrealpathimport
+no deps/interface/fallback. Corrected initialtmpdir wording: source literal/tmp.
+7actualNodeFS+socket creation/scope/listen/close sourcecontrolsPASS/637PythonPASS9.16/
+wholeextensionbytesreversal/privateuvbuildextensionresource bytesPASS. Original
+literalcreationalias CorepathFAIL/canonicalsameinodePASS/cleanup; relativepath+
+missingendpointrefuse. NO hostedrawendpointalias/physicalcause/SDKacceptanceclaim.
+probes/TASK028/pi-endpoint-directory.md+repro/logs/scalars. Preserve76b0twopeer
+actualappends. Exactsource originalreviewer beforemanageractual/no Native/local
+client/newrun/retry/push/dispatch. OldPiFAIL/Agy902OC11878/028WORK/016held/LICENSEfac6.
+
 # CURRENT TASK028 Pi47048219943 FAIL register endpointcanonicality
 
 Exactcc487950/art15691696332/ZIPf83c564c verified1FAIL57.89/no165timeout.
@@ -8,7 +22,7 @@ Sourceorder passesprepare/nativeverify beforeendpointcheck; no fullregistration/
 peer/delivery/SDKsupportclaim. TargetFalse/ownerprobeUNQUERIED/trustselectionnot
 consentreceipt/noexitobserved. Safehosted-intel-pi-parent-environment assessment/
 source-mapping/provenance; raw0600/48246B/SHA8c62057b. Commit+manager/originalreviewer
-SAMEartifact/no replay. Sourcecandidate mkdtempSync(tmpdir) uncanonical spelling:
+SAMEartifact/no replay. Sourcecandidate mkdtempSync(/tmp/gh-pi-) uncanonical spelling:
 ordinaryNodefilesystem+actualCorepath repro then managerminimumowned-directory
 canonicalizationbeforelisten, exactvalidator/peer/inode/mode/cleanupguardssame.
 No productedit/run/retry/push/dispatch/localNative. OldPiFAIL/Agy902OC11878/

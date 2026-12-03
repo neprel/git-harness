@@ -1,0 +1,11 @@
+{
+  "result": "passed",
+  "base": "cc487950",
+  "one_expression_only": true,
+  "whole_extension_bytes_restored": true,
+  "extension_sha256": "c4dff7195040ac731046c96f4d1077a6c14a4415967c321dcedf599ebf0fc425",
+  "same_owned_creation_prefix_and_directory_mode": true,
+  "same_scope_endpoint_listen_peer_inode_cleanup_guards": true,
+  "all_other_product_tests_runner_workflow_budgets_unchanged": true,
+  "native_client_invocations": 0
+}

@@ -1,0 +1,15 @@
+✔ created canonical root advertises canonical owned socket and cleans it (6.780417ms)
+✔ created symlink root advertises canonical owned socket and cleans it (1.640458ms)
+✔ literal default /tmp creation canonicalizes same directory (0.509708ms)
+✔ missing created directory refuses before chmod or advertisement (0.419ms)
+✔ creation failure preserves original error and performs no fallback (0.091083ms)
+✔ realpath failure preserves error and performs no fallback (0.132ms)
+✔ existing close refuses another socket inode before removal (0.907583ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 132.419917

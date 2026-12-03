@@ -1,0 +1,13 @@
+{
+  "node": "26.12.1",
+  "original_mkdtemp_spelling_is_canonical": false,
+  "original_endpoint_Core_path_passes": false,
+  "realpath_created_directory_endpoint_Core_path_passes": true,
+  "created_directory_same_inode": true,
+  "directory_mode_0700": true,
+  "nonabsolute_Core_path_refused": true,
+  "missing_endpoint_refused": true,
+  "native_client_invocations": 0,
+  "qualification": "ordinary local Node filesystem; actual Intel endpoint spelling not exported",
+  "normal_cleanup_removed_directory": true
+}

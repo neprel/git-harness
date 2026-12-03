@@ -180,7 +180,7 @@ export default function (pi: ExtensionAPI) {
     }
     const file = ctx.sessionManager.getSessionFile()
     if (!file) { warn("nonpersistent native session is unverified"); return }
-    const directory = mkdtempSync("/tmp/gh-pi-"); chmodSync(directory, 0o700)
+    const directory = realpathSync(mkdtempSync("/tmp/gh-pi-")); chmodSync(directory, 0o700)
     const scope: Scope = { ctx, sid: ctx.sessionManager.getSessionId(), file: canonicalFile(file),
       launch: realpathSync(ctx.cwd), directory, endpoint: directory + "/native.sock",
       server: createServer(), active: true, closing: false, connections: new Set() }
