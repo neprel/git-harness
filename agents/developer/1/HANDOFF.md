@@ -1,3 +1,22 @@
+# CURRENT Targeted failure projection plan pending known-PID disposition
+
+ManagerAUTHORIZEDtargetedfailureprojection but requiresconcretefields/readcounts/
+sourceBEFOREimplementation ifknownPIDunavailable. Plan:
+probes/TASK-028/claude-targeted-failure-projection-plan.md.
+ChannelsdirectView.pid/birth+fixedSID available ->atmostONEknownNativePIDfile
+open/fstat/boundedread<=65537/close beforecleanup; no process/hash/query/census.
+Ownedprepub knowsCore/helper/tree butNOverifiedNativePID/SID. Launch.child is
+PYTHONhelper. ProposeZEROreads/unknown metadata there; no guessing descendant.
+Laterpublicview maycacheexistingverifiedNativePID/SID taggedphase/resetonlaunch.
+Closedpending/proof/ownerflagsfromalreadyexecutedcalls; menu-warning-rowclasses
+fromalreadycapturedframes; knownfilemetadatafieldmatchflags only; no rawvalues/
+newinput/terminalquery/budget/logger/artifactfamily/guardchange. NOcodeyet.
+Needmanageracceptzero-owned-prepubreads orseparateactualPIDcapture scope.
+Existing4b1 counter proves pendingTrue canTimeout572 beforeprobeevenvalidempty;
+actuale4 47120262697 remains3FAIL261.42/45dd evidence/reviewaa357 NOTACCEPTED.
+OldcollectorsFINALIZEDdoNOTrepeat. Codexc085+Agy902OC11878Pi2567 accepted/noreplay;
+cycleea273 sourceacceptedb6 actualBLOCKEDClaude; TASK028WORK/016held/LICENSEfac6.
+
 # CURRENT Claude actual NOTACCEPTED aa357; source trace/counterexample complete
 
 Managerrequested TWOconditions sourceinvestigation: trace now
