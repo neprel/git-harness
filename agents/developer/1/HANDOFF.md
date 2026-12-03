@@ -1,3 +1,27 @@
+# CURRENT TASK028 Claudee1 actual3FAIL, HTTPownedteardown fix verification WIP
+
+47090560702 exacte1d8e444/attempt1 FAILED nativeexit1/Mac144198078333/Linux
+skipped. artifact15710768833 ZIP9337d18f7090d0826703ea0dd0d959bd0c34795aa196c5b7295bc1eaa6bb34bc;
+ONEreport3tests/3fail/0error/0skip/158.12sraw. Private0600raw41105B
+2fecfe258171e737f948a92e1c8ecb806c9bab81e0e2549e631763d1190b8c9c.
+hosted-intel-claude/ API/report/provenance; originalassessment next. Ordinary
+Runtimecontroller165 genericTmuxerror/stderrunknown; Channels Timeout607
+onboardoverall45 incomplete/lastwait586 notproof8timeout/MAIN0reject0.4facts
+are2identicalpairs/not4cases/importcauseunknown. No Nativecompatibility/
+registration/context/delivery/history/cleanup inference. Needmanagerconcrete
+corrective scope beforeNative; no retry/budget/guardchange. Claudesource bb91/
+e2e accepted e1d8, maintainedscope remainsvalid/sourceonly.
+Codex7077 actual47084941230 stillunknownouter1134FAIL/artifact1 typederror,
+8931740b/2b67748 assessments preserved. Managerapproved OfflineProvider owned
+accepted-socket tracking+SHUT_RDWR atclose, sameactualnon-daemonjoins/HTTP
+semantics/quotas/bounds. WIP:44focusedPASS/3RuffformatPASS/aftercounter joins
+partialline withoutclientrelease; beforeindependentcounter reviewerconfirmed.
+Fullsuite+scopechecks ongoing, originalreviewbeforeanyactual. Nativeoracles
+unchanged/no causeclaim/proxyfix/snapshot/newframework. AllcurrentHTTPsource
+WIP EXCLUDED fromClaude e1 actual. Source-only cycleinventory893 no policy/code/
+run; proposalaftercomponents. TASK028WORK/016HELD/Pi2567Agy902OC11878accepted/
+LICENSEfac6/ownerfiles/untrackedreviewerfile preserved/noagents/threads/push.
+
 # CURRENT TASK028 Codex7077 actual outer1134FAIL, bounded artifact available
 
 47084941230 exact7077c668/attempt1 FAILURE, Macjob144178383992 exit4/Linuxskipped.

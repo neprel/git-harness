@@ -1,0 +1,104 @@
+{
+  "conclusion": "failure",
+  "databaseId": 47090560702,
+  "event": "workflow_dispatch",
+  "headSha": "e1d8e444003dad9e889afee82cdf2c03d17b196e",
+  "jobs": [
+    {
+      "completedAt": "2026-12-03T10:57:20Z",
+      "conclusion": "failure",
+      "databaseId": 144198078333,
+      "name": "macOS Claude existing acceptance cases",
+      "startedAt": "2026-12-03T10:53:40Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-03T10:53:43Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-03T10:53:41Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T10:53:57Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-03T10:53:43Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T10:54:02Z",
+          "conclusion": "success",
+          "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 3,
+          "startedAt": "2026-12-03T10:53:57Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T10:54:34Z",
+          "conclusion": "success",
+          "name": "Prepare existing renderer and pinned Claude",
+          "number": 4,
+          "startedAt": "2026-12-03T10:54:02Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T10:57:14Z",
+          "conclusion": "failure",
+          "name": "Run the existing Claude cases under private macOS confinement",
+          "number": 5,
+          "startedAt": "2026-12-03T10:54:34Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T10:57:16Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "number": 6,
+          "startedAt": "2026-12-03T10:57:14Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T10:57:16Z",
+          "conclusion": "skipped",
+          "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 11,
+          "startedAt": "2026-12-03T10:57:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T10:57:16Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 12,
+          "startedAt": "2026-12-03T10:57:16Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T10:57:16Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-12-03T10:57:16Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/neprel/git-harness/actions/runs/47090560702/job/144198078333"
+    },
+    {
+      "completedAt": "2026-12-03T10:53:38Z",
+      "conclusion": "skipped",
+      "databaseId": 144198081237,
+      "name": "Required native acceptance all five and one shared cycle",
+      "startedAt": "2026-12-03T10:53:38Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/neprel/git-harness/actions/runs/47090560702/job/144198081237"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/neprel/git-harness/actions/runs/47090560702",
+  "workflowName": "Required native acceptance"
+}

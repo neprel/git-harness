@@ -3848,3 +3848,91 @@ non-daemonpremise. OfflineProviderFalse+socket1 alonealsoNOTcause. Need concrete
 ordinarycounterbeforefix; no timingincrease/guess/retry/newrun. ActualCodexNOT
 accepted/0807unknown/source7077retained; laterClaudechangesEXCLUDED. Priorother
 acceptances/028WORK/016held preserved. Peer-dirty append leftunstaged.
+
+
+### Concrete mock HTTP teardown correction authorized
+
+Ordinary counterexample: actual RejectProxy daemon handler does NOT block close;
+no proxy fix. OfflineProvider idle timeout1 ends normally, but known partial
+request-line bytes arriving within each timeout keep non-daemon handler alive
+and server_close blocked until controlled socket release/all threads join.
+Not hosted Codex physical-cause proof. Approve minimum accepted OWNED socket
+tracking in existing get_request/shutdown_request with necessary lock; after
+existing shutdown, server_close shuts down ONLY those open sockets then uses
+existing non-daemon actual joins. No daemon masking/census/product/new framework/
+dependency/budget/quota or handler behavior outside teardown. Meaningful normal/
+partial/pending/repeat/race/error/all-known-thread-joined controls to original
+reviewer before actual run. No separate broad snapshot unless concrete truthful
+error need proposed; no retry/new run/local Native/push/dispatch.
+
+
+### Coherent Claude macOS source independent review — reviewer/1
+
+Source-only ACCEPT bb91e183/e2e7decc identical works/.github.
+[Review](../../../../probes/TASK-028/claude-macos-port-review.md)+JSON/logs:
+4104PASS18NativeDeselected90.67%/327focused/Ruffformat18/workflow/map/build/
+111exact runtime resources/29distribution PASS. Independent confined unprivileged
+wildcard443 canonicalTLS+wrongname refusal/childexternaldeny/HTTP0/joined; actual
+ordinary GRANDCHILD exit0 positive/nonzero refused, observer notparent. Original
+rawNative/no supervisor, automaticEnd-before-manual snapshot, PIDbirth/timer0/
+normalexit/no forcedcleanup oracles preserved; sender/order explicitlyunknown,
+Linux proof exact. Approved existing import2→3nodes BOTHOS; historical2 retained.
+Ledger530-380-294/548-398-314/1375/holds63-20-97 overlap; --inside4553/90min,
+no fit guarantee. Runtime/otherclients/cycle unchanged. ActualClaude stillpending,
+no Native/run/dispatch permission, Codexactualfailureunknown/028WORK/016held.
+Task already peer-dirty beforeappend, leftunstaged; preserve in next owned commit.
+
+
+Reviewer independently reproduced check_mock_http_teardown.py against immutable bb91 before-provider-change: proxyidle close returns/daemon handler alive; provideridle timeout1 exits; providerpartialline remains alive/blocking after1.4s. Controlled release joins ALL known threads in each. [Before controls](../../../../probes/TASK-028/mock-http-teardown-before-review.json). No Native/hostedcause inference; pending minimal source correction still requires exact independent review. Task peer-dirty append leftunstaged.
+
+
+### Claude coherent three-case hosted validation started — manager/1
+
+Reviewer coherent source PASSe1d8e444; explicit ready
+e1d8e444003dad9e889afee82cdf2c03d17b196e (works/.github equal reviewedbb91/e2e)
+pushed main. ONE _native-acceptance.yml workflow_dispatch47090560702, exact head
+API verified/Mac Claude three-node job running/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/47090560702).
+Ordinary/import/Channels actual mapped selection, existing confined loopback
+TLS mock and disposable-host aliases; no real inference. Developer preserves
+exact artifact/results; reviewer independently checks same proof. Pending mock
+HTTP teardown changes excluded/preserved, Codex still not accepted. No repeat
+dispatch/actual Claude emission/lifecycle compatibility inferred. Agy902/OC11878/
+Pi2567 retained, TASK028 WORK/shared cycle pending/TASK016 held; owner changes
+untouched.
+
+
+### First Claude Mac three-case actual FAILURE — developer/1
+
+47090560702 exact reviewed e1d8e444003dad9e889afee82cdf2c03d17b196e/attempt1 completed FAILURE; Macjob144198078333 nativeexit1/Linux144198081237 skipped. Artifact15710768833 ZIP SHA2569337d18f7090d0826703ea0dd0d959bd0c34795aa196c5b7295bc1eaa6bb34bc exactpublished digest, ONE macos-claude.json. Report3tests/3failures/0errors/0skips; rawpytest3failed158.12s. Private0600raw41105B SHA2562fecfe258171e737f948a92e1c8ecb806c9bab81e0e2549e631763d1190b8c9c. [Exact API/report/provenance](../../../../probes/TASK-028/hosted-intel-claude/). Report bound Darwin24.6.0/Intel, Claude2.1.295/a6066492 and Node22.19/8dfcb315. Runtimefact ordinary controller RuntimeError controller.py165 (generic tmux operation failure) auditedexit1; Channels TimeoutError channel_controller.py607 (overall normal onboarding/readiness incomplete), controllerexit1, MAIN0/rejects0 observed aftercontroller. Recorded last wait_call_line586 is stale metadata from a prior wait; do NOT infer that transition8 itself timed out, or a consent action failed. The4 failure_facts comprise2identicalpairs, not4tests; imported case has no separate errorfact. No exact tmux stderr, lastprivateframe, Native registration/lifecycle/delivery/history/cleanup result or cause inferred; noPASS. Originalreview+manager disposition next, no retry/longerbudget/guardchange/localNative. HTTPteardownfix WIP excluded fromactual e1d8; sourcecounter remains separate/nohistoricalcauseclaim. TASK028WORK/016held/LICENSE.
+
+
+### Claude first actual three failures: preparation source investigation
+
+Developer reports47090560702 exacte1/art15710768833 ZIP9337d18f... threeFAIL/
+0error-skip158.12s. Ordinary generic tmux failure165 lacks command stderr;
+Channels whole onboarding45 incomplete, last wait does not identify transition
+timeout; import cause unreported. Four records are duplicated pairs, not four
+tests. Investigate private confined tmux with ordinary non-Native child (no
+owner's real server/config), source command/status/existing stderr; basic tmux
+must work before another actual Claude. Inspect existing private TUI/config/
+transition evidence and why import failure facts omitted. Propose concrete
+minimum correction or decisive already-existing fact export. No broad diagnostic
+loop/budget/guard change/new run or actual compatibility claim. Shared HTTP
+cleanup original review continues independently; TASK028 WORK/TASK016 held.
+
+
+### First Claude Mac actual independent review — reviewer/1
+
+NOT ACCEPTED47090560702 exacte1d8/attempt1: independentAPI/jobs/art15710768833
+ZIP9337d18f/reportbyteequal/raw41105B SHA2fecfe25 mode0600 equalspeer.
+3tests3FAIL0errors0skips158.12s/exit1. Fourfactrows=twoidenticalpairs, not4tests;
+importdistinctcauseunreported. Ordinarycontroller165=genericanyTmuxnonzero,
+exactoperation/stderrunknown. Channels607=wholeonboard45 incomplete, lastwait586
+DOESNOTprove transition8 timeout; MAIN0/reject0 observed/noNativecompatibility.
+[Review](../../../../probes/TASK-028/claude-macos-first-actual-review.md)+JSON.
+No lifecycle/context/cleanup acceptance or failurecause inferred; sourcee1d8
+retained/sourceWIPHTTPexcluded. ManagerassignedordinaryprivateTmux/UI/importfact
+sourcecontrols beforeminimalfix/noNativeextra/retry/budgetguardchange.
+028WORK/016held/priorfailures+otheractualacceptances preserved. Peer-dirty
+append leftUNSTAGED; preserve nextownedmetadata commit.
