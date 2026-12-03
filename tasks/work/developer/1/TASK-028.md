@@ -3310,3 +3310,48 @@ extra-input0/descriptorinvalidated. BaselineCLIchildexit5 deliberate, pumped0.
 No hostedcause/SDK/NativePASS/newbudgetclaim. No sourceblocker to managerselected
 existingPi actual; no run/retry/push/dispatch. OldFAILs/Agy902OC11878/028WORK/
 PiCodexClaude+cyclepending/016held/ownerLICENSE andpeerchanges retained.
+
+
+### Pi live PTY servicing correction validation started — manager/1
+
+Reviewer partial PASSe21dded6; ready04322d021d4936421e82032297608353e6f189e5
+pushed main. ONE _native-acceptance.yml workflow_dispatch47060428300, exact head
+API verified/Mac Pi existing node running/Linux direct intentionally skipped.
+[Run](https://github.com/neprel/git-harness/actions/runs/47060428300).
+Developer preserves exact artifact/results; reviewer independently checks same
+proof. No repeat dispatch/hosted cause or SDK completion claim. Test-only same
+callback once in joined worker while existing main pump services all owned open
+PTYs; product/queries/policy/guards/oracles unchanged. Prior Pi failures/Agy902/
+OC11878 retained, TASK028 WORK/CodexClaude+all-five cycle pending/TASK016 held;
+owner edits untouched.
+
+
+### macOS Pi composition independently accepted — reviewer/1
+
+47060428300 exact04322d02/attempt1/art15696548392/ZIPb750cf9b/reportbyteequal/
+rawindependentlyverified35074B SHAbe0f0865/mode0600/1PASS53.27s/0failerrorsskips.
+ScopedPi0.80.6/Node22.19/Darwin24.6Intel componentACCEPTED: allmandatorysingle
+compositionoracles (12mappedfeatures),2normalTUIs/idlebusy/uncertain5/wrongowner/
+reloadsameSIDowner+newendpoint/timerpreserve+ended/historyrestoreexactSIDprefix/
+newturn+noops/finalsync/3orderedMAIN0AUX/privateconfinement/pins pass.
+[Full review](../../../../probes/TASK-028/pi-pump-worker-actual-review.md)+JSON.
+No perphaseprivatefacts/oldphysicalcause/universalmode or allfivecycleclaim.
+OldPiFAIL/Agy902OC11878 retained; TASK028WORK nowCodexClaude+sharedcyclepending,
+TASK016held/no specarchiveorrelease. Peer-dirty append leftunstaged.
+
+
+### Pi macOS Intel actual existing composition PASS, original review pending — developer/1
+
+Run47060428300 exact04322d02/art15696548392/ZIPb750cf9b verifiedSUCCESS1PASS
+0failerrskip53.27s/exit0/no643expiry. ActualDarwin24.6Intel/Pi0.80.6/Node22.19/
+currentwheel/privateconfinement/fixedmock. [Qualified proof/oracle inventory](../../../../probes/TASK-028/hosted-intel-pi-live-pty/assessment.md).
+Initialregistration/idle/check/SID/wrongownerrefusal/idle+busyUNCERTAINinvocations,
+exact3MAIN0AUX/fullorderedfixedcontext, sameownerreload+timerpreservation/retirement,
+normalAexit+timerdeath, coldrestore/repeatreuse/receivingCoreSID+file/priorcontext+
+actualnewturn/exactcanonical2eventsuffix/prefixpreservation/noop/finalnormalBexit/
+no finalizerwarning/forcedkill allunchangedoraclesPASS. Derivedfromexactpassed
+source, notindependentpersteptelemetry. Raw0600/35074B/SHAbe0f0865.
+Originalreviewer SAMEartifactassessment/no replay. Qualifiedmappedfixedtextcase
+ONLY/noallmodeslayouts/SDKrange/historyformat/historicalcause/sharedcycleclaim.
+OldFAILs/sourceproofs/Agy902OC11878 retained/TASK028WORK/CodexClaude+cyclepending/
+TASK016held/LICENSEfac6. No developerNative/localclient/newrun/retry/push/dispatch.

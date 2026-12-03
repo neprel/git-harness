@@ -1,0 +1,104 @@
+{
+  "conclusion": "success",
+  "databaseId": 47060428300,
+  "event": "workflow_dispatch",
+  "headSha": "04322d021d4936421e82032297608353e6f189e5",
+  "jobs": [
+    {
+      "completedAt": "2026-12-03T07:46:39Z",
+      "conclusion": "success",
+      "databaseId": 144094270111,
+      "name": "macOS Pi existing acceptance case",
+      "startedAt": "2026-12-03T07:44:35Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-03T07:44:39Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-03T07:44:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T07:44:53Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 2,
+          "startedAt": "2026-12-03T07:44:40Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T07:44:55Z",
+          "conclusion": "success",
+          "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 3,
+          "startedAt": "2026-12-03T07:44:53Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T07:45:37Z",
+          "conclusion": "success",
+          "name": "Prepare existing renderer and pinned Pi",
+          "number": 4,
+          "startedAt": "2026-12-03T07:44:55Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T07:46:31Z",
+          "conclusion": "success",
+          "name": "Run the existing Pi case under private macOS confinement",
+          "number": 5,
+          "startedAt": "2026-12-03T07:45:37Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T07:46:32Z",
+          "conclusion": "success",
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "number": 6,
+          "startedAt": "2026-12-03T07:46:31Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T07:46:32Z",
+          "conclusion": "success",
+          "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "number": 11,
+          "startedAt": "2026-12-03T07:46:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T07:46:33Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "number": 12,
+          "startedAt": "2026-12-03T07:46:32Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-03T07:46:34Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "startedAt": "2026-12-03T07:46:33Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/neprel/git-harness/actions/runs/47060428300/job/144094270111"
+    },
+    {
+      "completedAt": "2026-12-03T07:44:33Z",
+      "conclusion": "skipped",
+      "databaseId": 144094272861,
+      "name": "Required native acceptance all five and one shared cycle",
+      "startedAt": "2026-12-03T07:44:33Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/neprel/git-harness/actions/runs/47060428300/job/144094272861"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/neprel/git-harness/actions/runs/47060428300",
+  "workflowName": "Required native acceptance"
+}

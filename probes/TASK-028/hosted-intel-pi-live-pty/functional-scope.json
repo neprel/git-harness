@@ -1,0 +1,33 @@
+{
+  "run_id": 47060428300,
+  "head": "04322d021d4936421e82032297608353e6f189e5",
+  "mapped_test": "tests/native/test_pi.py::test_owned_core_composition",
+  "result": "passed",
+  "seconds": 53.27,
+  "source_sha256": {
+    "works/tests/native/test_pi.py": "9a72ce1417a6d3e9d3b6d8e8098268707a62d150cc941a1392576f91c1d95bbd",
+    "works/tests/native/pi/capsule.py": "331835d7b6a11c30df2703e84d9cb7ea72272db2c2c8b1596a6cfb5ec054907c",
+    "works/tests/native/pi/controller.py": "313ee14f66c047be4ed53aea2fc35a63f39bae54451c135f8ee2fbc5b28c5630",
+    "works/src/git_harness/harnesses/pi/native.py": "721dc69ceac91c7a28205a92085641ba2833aefbc062297c9c4aa239d0d3a638",
+    "works/src/git_harness/harnesses/pi/extension.ts": "c4dff7195040ac731046c96f4d1077a6c14a4415967c321dcedf599ebf0fc425"
+  },
+  "derived_from_passing_exact_source_oracles_not_perstep_telemetry": [
+    "configure dry-run/idempotent settings preservation and exact installed resource/pins",
+    "initial registered idle and public check/SID binding",
+    "wrong-owner delivery unavailable",
+    "idle seed and busy followup Core message exit5 uncertain/no accepted receipt",
+    "busy probe and safe queue predicate",
+    "three exact ordered fixed MAIN conversations and zero auxiliary requests",
+    "one existing background timer preserved across same-SID/same-owner reload/new endpoint",
+    "old endpoint retirement and native reload completion marker before further input",
+    "normal exit of first native view and verified original timer process death",
+    "cold restore after preserving original native file, stable restored SID on repeated sync",
+    "owned Core run resumes receiving SID/file and loads prior fixed text context",
+    "one new receiving turn, exact two-event canonical suffix/provenance/source",
+    "sync repeat no-op, preserved native prefix/original source bytes",
+    "normal second native exit/finalization, endpoint retirement/owner ended/final cursor/full prefix stable",
+    "no finalizer warnings, no forced Native kill, provider audit clean"
+  ],
+  "qualification": "single configured mapped fixed-text native scenario; no all modes/all versions/all layouts/shared cycle or historical physical cause claim",
+  "native_client_invocations_by_collector": 0
+}

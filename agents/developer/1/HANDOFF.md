@@ -1,3 +1,21 @@
+# CURRENT TASK028 Pi47060428300 ACTUALPASS pending originalreview
+
+Exact04322/art15696548392/ZIPb750cf9b verifiedSUCCESS1PASS53.27/0failerrskip/exit0/
+no643expiry. ActualDarwin24.6Intel/Pi0.80.6/Node22.19/currentwheel/private sandbox/
+fixedmock. Sameexactmappedcomposition predicatesPASS: registrationidlecheckSID/
+wrongownerUNAVAILABLE/idle+busyUNCERTAINseedfollowup/exact3MAIN0AUXorderedcontext/
+reloadsameSIDowner+timerpreserved/newendpointoldretired/reloadcomplete/normalAexit+
+timerdeath/coldrestore+repeatreuse/Core receivingSIDfilepriorcontext+newturn/
+canonicaloldprefix+2eventsuffix/provenance/noop/nativeprefix+oldfileunchanged/
+normalBexit/finalcursor/retirement/no finalizerwarning/forcedkill. Derivedfrom
+PASSexactsource NOTpersteptelemetry. Safehosted-intel-pi-live-pty assessment/
+functional-scope/provenance; raw0600/35074B/SHAbe0f0865. Commit+manager/original
+reviewer SAMEartifact/no replay. QualifiedONEconfiguredfixedtextcaseonly/noall
+modes/layouts/formats/versionrange/sharedcycle/historicalcause/SLA. OldFAILs/
+sourceproofs/Agy902OC11878 retained/028WORK/CodexClaude+all5cyclepending/016held/
+LICENSEfac6. No localNative/newrun/retry/push/dispatch. AfterindependentPiacceptance
+continue smallestremainingadapter source underexistingmanagercoordination.
+
 # CURRENT TASK028 Pi TESTONLY blockingcall+PTY pump correction ready review
 
 Managerapproved ONEcallback in temporaryPythonworker whileMAINexistingView.pump
