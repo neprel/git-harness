@@ -1,4 +1,4 @@
-# CURRENT Ingress numeric bind +incomplete menu wait source ready original review
+# CURRENT Ingress/menu source99454a1f SUBMITTED original review
 
 Managerdirectauthorized concretecorrections, no proposal gate. See probes/
 TASK-028/claude-ingress-menu-implementation.md +claude-ingress-source.json/
@@ -16,8 +16,9 @@ composerobservations/twoUnicode multilinePASS. Postpasteframeunknown; NOmatcher/
 observation/foreground/metadata change/collapsedtoken substitution.
 4622PASS119.39s90.95%/266focus3.50/20new/Ruffformat4/mapworkflow/sourceASTPASS.
 Freshwheela7108e0c/sdist698b42e4 current111exactBOTH29distPASS (tests excluded).
-Taskupdated; commit scopedsource/evidence then native ORIGINALreviewer+manager
-exactsource. WaitcoherentSOURCEreview BEFOREmanagerONEactual. Alloldcollectors
+Exact99454a1f deliverednative ORIGINALreviewer+manager AFTERtaskupdate. Manager
+firstlongprompt definitivelybudgetrejected; rediscoveredverifiedsame thread/cwd
+then shorterretrydelivered. WaitcoherentSOURCEreview BEFOREmanagerONEactual. Alloldcollectors
 FINALIZED/same33numeric34bool7text2048Btag/1MiB/3case4frame16KiB/purevalidator.
 Prior47206733910 remains3FAILcdfdca90, oldfailures/fourcomponents/sourceacceptances
 retained/028WORK016held/cycleGATED/LICENSEfac6/ownerpeer intact.
