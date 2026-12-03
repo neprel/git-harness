@@ -1,0 +1,42 @@
+{
+  "assessment_revision": "08d97537",
+  "reviewer": "reviewer/1",
+  "ordinary_control_reproduced": true,
+  "platform": "Darwin arm64",
+  "vnode_fdinfo_bytes": 176,
+  "sticky_flag_sequence": [
+    false,
+    true,
+    true,
+    true
+  ],
+  "global_conflict_sequence": [
+    false,
+    true,
+    false,
+    true
+  ],
+  "candidate_controlled_holder_sequence": [
+    false,
+    true,
+    false,
+    false
+  ],
+  "normal_child_exit_zero": true,
+  "generic_flag_owner_proof": "disproved",
+  "conditional_lifecycle_argument": "plausible if all premises independently established; not accepted writer proof",
+  "independent_Rust_lifecycle_verification": "not claimed in this consultation",
+  "product_runtime_inspected": [
+    "runtime.writer_active",
+    "runtime._fd_owned",
+    "handoff.RegistrationAdapter.probe"
+  ],
+  "remaining_premises": [
+    "actual pinned Rust macOS lock primitive and release semantics",
+    "every relevant SID File lifetime/duplicate/unlock/drop path",
+    "bounded exact-process FD observation and closure/reuse/error semantics",
+    "same coordinator/SID namespace and before-after server/context identity"
+  ],
+  "native_client_invocations": 0,
+  "product_source_edits": 0
+}
