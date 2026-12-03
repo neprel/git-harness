@@ -1,5 +1,17 @@
 # Current reviewer handoff
 
+CURRENT actual47192315086 NOTACCEPTED exact5776/attempt1: probes
+claude-failure-details-actual-review.md/json. Mac144560866983FAIL/Linux144560869812
+skip/art15768322313 ZIP1720SHAc3ef2afc/peerbyteequal/raw0600 46860SHAdd799ffa/
+ONEexact33numeric34boolprojection (expectedexit0/menu0 retained);3FAIL286.40.
+Ordinary completedCoreMESSAGE expected0actual5=uncertaintyclass, innerreason/
+admission unknown/no retry. Importcounts1/1/0/exactheaderpassed/physicalframe-
+prefixtextunknown/ZERONativeread. ChannelsALL8tagNULL/no parseunavailable reason;
+priorphase3NOTcurrentfact/nohelper-neverran/formatterfailed/budgetcauseclaim.
+Sources5776527935098e61eb/fourcomponents/priorFAIL retained/cycleGATEDClaude/
+TASK028WORK016held. No nextfix/run authorized byreview; taskappendUNSTAGED.
+Reviewerproduct/LICENSE/AGENTS/peerchanges intact; rawprivate/collectorsFINAL.
+
 CURRENT exacte3437738 failure-details SOURCE REVIEW PASS:
 claude-failure-details-review.md/json+sourceJSON. Immutable4546PASS125.47/90.96%,
 223focus9.30/Ruffformat7/map/workflow/5controls4wholeASTsPASS;111exactruntimeBOTH/
