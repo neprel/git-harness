@@ -1,3 +1,27 @@
+# CURRENT TASK028 Codex acceptedHTTPfix+selector ready final original review
+
+HTTP930 SOURCEaccepted0c082266:4117full/independent90focused/knownnon-daemon
+cleanup+canonicalTLScontrols. Managerselectedswitch existingMacjob backCodex
+ONLY. codex-http-cleanup-selector.md+controls: wholeMacjobEXACT7077/client/
+provision/currentwheel/report/artifact/actions/freeIntel/job30; restwhole
+workflowexact0c/Linux90/dispatchunchanged; product/Nativecases/runner/support
+exact0c/Codex1089/1097/1134/ALLoracles preserved.129CIrelease6.84/Ruffformat1/
+workflowlint/structuralchecksPASS. Sourcecommit next/originalreview before
+managerONEactual; no developerNative/dispatch/push/retry/newcases/causeclaim.
+Claude sourceaccepted e1 actual47090560702 3FAIL/158.12 e7c1ea16/daaf000,
+ordinarygenericTmux165/Channelsonboard607 notstale8/importcausemissing. Manager
+authorizedonlyfixtureMacsocketrelocation toexistingprivatecanonicalwork after
+ordinarycontrols. UNTRACKEDcheck_claude_tmux_paths.py: actualsameconfinement
+shortprivateTmux+ordinaryPythonpane normal0/serverstopped PASS; derivedACTUAL
+ordinary113/import123B sockets rejectedtooLong bykernel+actualScenario.tmux.
+Correctearlier122 estimate=123. No pathsourceedit yet/excludedfromCodexready;
+nextdeep-output regression/minimalassignment+originalreview; Channels
+read-onlyexistingfacts/sourceinvestigation separately/no Nativequery.
+Codex7077actual47084941230 unknownouter1134FAIL+artifact typed, earlier24eFAIL
+retained; no causeclosure. Cycleinventory893 only/noproposedpolicy/code/run.
+TASK028WORK/016HELD/Pi2567Agy902OC11878accepted/LICENSEfac6/ownerfiles/peerfiles
+preserved/noagents/threads/nativecoordinationonly.
+
 # CURRENT TASK028 owned mock HTTP teardown fix ready original review
 
 mock-http-teardown.md/controls+beforeafter/probe script; managerapproved OWNED

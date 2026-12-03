@@ -1,0 +1,17 @@
+{
+  "accepted_provider_base": "0c082266",
+  "Mac_job_exact_original_ready": "7077c668",
+  "whole_workflow_only_selected_job_replaced": true,
+  "Linux90_and_dispatch_schema_unchanged": true,
+  "product_native_cases_runner_support_unchanged_from_0c": true,
+  "CI_release_tests": 129,
+  "seconds": 6.84,
+  "ruff_format_files": 1,
+  "workflow_lint": "passed",
+  "test_log": {
+    "bytes": 180,
+    "sha256": "ee847651ecf33d23a0f7716145039e79c17c40683156ac32c78445ce34c52728"
+  },
+  "native_invocations": 0,
+  "hosted_failure_cause_established": false
+}

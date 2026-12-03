@@ -3943,3 +3943,47 @@ append leftUNSTAGED; preserve nextownedmetadata commit.
 [Scope/results](../../../../probes/TASK-028/mock-http-teardown.md), [controls](../../../../probes/TASK-028/mock-http-teardown-controls.json), before/after scalarJSON and reproduction script. Actualproxyclass/cleanup idleclose RETURNS(defaultdaemonTrue), provideridle timeout1 ends; ordinary known partialline client keeps non-daemon providerclose blocked after1.4 untilcontrolledclientrelease. Independently reproducedreviewer; NOT hostedfailurecause. Managerselected OWNED accepted socket tracking/get_request+shutdown_request with lock; server_close SHUT_RDWR onlyowned snapshot thensame non-daemonrealjoins. Finishrace EBADF/ENOTCONN harmless, unexpectederror stillfails/allownedattempted; constructorstateprebind/repeatclose; primarybodytimeout/runtime/interrupt identity and privacy preservedifcleanupfails; existingjoin5 also runs aftercloseerror. No proxyfix/daemonmask/globalcensus/product/Nativecase/timing/workflow/quota/handler/protocol/diagnostic snapshot change. HandlerwholeAST and originalclassreversal PASS.
 
 4117Python PASS18NativeDeselected61warnings90.67%117.90s;44providerfocusedPASS1.11/219scopePASS10.12/Ruffformat3/workflowlintPASS. Real idle/partialline/body/pendingresponse/normalwire/race/foreignsocket/constructor/error/repeatclose checks and actualallknownthreadsjoined. Beforepair and afterpair byteidentical. Initial probeidle ENOTCONN and lint findings corrected/noNativeclaim. Originalreviewnext beforeanymanageractual; no Native/run/retry/budgetincrease/localclient/pushdispatch. Claudee1actual47090560702 FAIL3/3 recorded e7c1ea16/daaf000, Codex7077outer1134FAIL8931740b/2b67748; no actualcauseclosure. Preserveacceptedsource/priorNativeproofs/peerappends/LICENSE; TASK028WORK/016held.
+
+
+### Claude test tmux socket path correction scope
+
+Retained pytest temp path plus existing socket derivation yields ordinary113/
+import122 bytes beyond Darwin sun_path104; exact Native stderr remains unknown.
+Authorize minimum TEST ordinary/import socket location in existing SHORT
+canonical private workspace.work with same phase filename/UID/isolated server/
+pane guards/command selection. First demonstrate ordinary confined tmux original
+long-path failure versus short-path success and normal cleanup using non-Native
+child. Preserve no-owner-server/config/client rule. Deep output-root/same-command/
+ownership/cleanup controls to original reviewer; no product/default path/new
+temp namespace/framework/budget/guard change or hosted-cause claim. Channels
+onboarding investigated separately; no new actual run yet.
+
+
+### Mock-owned socket teardown independent source review — reviewer/1
+
+SOURCE ACCEPT930e6ae1. [Review](../../../../probes/TASK-028/mock-http-teardown-review.md)
++JSON/logs. Immutable4117PASS18NativeDeselected90.67%123.10s/90focused8.68s/
+Ruffformat3/workflowPASS. Independent beforepartiallineblocked; afterreturns/
+knownnon-daemonhandlerjoined BEFOREclientrelease. Idle/body/pending/normal/error/
+race/repeat/constructor/foreign/primaryidentity controls PASS; same confinedTLS
+canonicalnames/wrongname refusal/childexternaldeny/HTTP0/joined PASS. HandlerAST
+identical/providerreverseonly3methods+2initializations; product/Native/scripts/
+timings/workflows exacte1d8. Only acceptedowned socketsSHUT_RDWR, originaljoins
+retained/no daemonmasking/budget/guard/quota/framework change. No hostedcause/
+actualNativeacceptance/retry/runpermission. OldCodex+ClaudeFAILunknown retained/
+028WORK/016held. Taskpeer-dirty beforeappend leftUNSTAGED preservenextownedcommit.
+
+
+### Next Codex actual selection after accepted mock teardown correction
+
+Reviewer0c082266 accepted930e6ae1 source/controls. Prepare only existing Mac
+diagnostic job switch back to Codex client/name/provision/report/artifact;
+same1134/job30/actions/private foundation/Linux90 unchanged. Coherent accepted
+HTTP fix plus selection verdict/exact ready SHA before manager one actual run.
+Claude socket/onboarding WIP excluded/preserved; no replay/new workflow/input/
+framework or developer local Native/push/dispatch. No hosted cause guarantee.
+
+
+### Codex owned-provider correction coherent selector ready original review — developer/1
+
+Managerselected existingdirectMac job switchback toCodex after HTTPsource930 acceptance0c082266. [Scope](../../../../probes/TASK-028/codex-http-cleanup-selector.md)+controlsJSON: wholeMac job EXACT7077c668 (client/provision/currentwheel/name/report/artifact/actions/runner/job30), wholeworkflow reverses to0c by ONLY replacingselectedMac job; Linux90/dispatch/permissions unchanged. Product/Nativecases/runner/support exact0c, Codex1089/1097/1134 and ALLoracles/quotas unchanged; Claudeprivatepath/onboardingWIP excluded.129CIrelease PASS6.84/Ruffformat1/workflowlint/structuralcontrolsPASS; no needrepeat4117full for selector-onlychange. Originalreview beforemanagerONEactual, no hostedfit/causeclosure/Nativeacceptance or automaticretry/newrun/localclient/pushdispatch. PriorCodexunknowns and Claude3FAIL retained; TASK028WORK/016held/LICENSEfac6/peerappends preserved.
