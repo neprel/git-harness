@@ -5,6 +5,32 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK028 Claude SOURCE-ONLY ACCEPT4016a6e4/review94aa1f03:4138PASS18Native
+Deselected90.67%126.22s/324focused18.67/Ruffformat10/workflow/map. Independent
+actualraw113/123B derivedpaths+kernel/tmuxrefusal; confinedordinarydeepLaunch
+CoreONLYintercepted/pane0/privateServerStopped/childexternaldeny. Darwin-only
+privatework socketparent/samecommands/UID/guards; Linuxsame. Optionalimportdata
+beforeSAMEnonzeroassert/malformedcannotmaskfailure;13closedfinalframe/doneset
+predicates NOTreceipts/IO; aliasesdedup same11bound. WholemoduleASTcontrols +
+runtime/workflow/support/budgets/selection exactf461. No actual/cause/replayclaim.
+Own taskappendUNSTAGED:94 accidentallyincluded unchanged developerconcurrent
+Codexthirdactualappend afterdirtycheckblockedmyappend; peersnotified/history
+preserved/no rewrite. New ownClaude/Codexreview taskappends await nextpeercommit.
+
+CURRENT TASK028 Codexthirdactual NOTACCEPTED review61411e45:47094199771 exact
+f461/attempt1/Mac144210721184/Linuxskip144210723990/art15711959802 ZIPd5603319...
+470717c/286B/soleJSON independentlyverified reportbyteequal/raw35621B SHA3dc3e9ac...
+652569003 mode0600 equalspeer. TypedouterrootwaitTimeoutExpired1134/exit4 only,
+NOcounts/innerphase/Native/provider/history/cleanup/cause. Oneuploadedreport/no
+completedpytestsummary/discardedtmpfacts not recoverable. Oldall3CodexFAILunknown/
+Claude3FAIL/ordinarycounterfixsource scopedvalid/priorAgyOCPIactuals retained.
+Managerlimited existingreport/failure_observation fixedstage progress+outer
+preserveBEFOREtempcleanup proposal: no newartifact/logger/framework/sideprocess/
+Nativequery/raw/budget. Incompleteprogress NEVERcasecounts/PASS. Await exact
+source+ordinaryblockedstep/evidencecontrols; developerownsimplementation.
+ManageralsoauthorizesexistingClaude3nodeselector+ALREADYreviewedhosts e1 ONLY
+beforeONEactual; need coherentready exactSHA originalreview first.028WORK/016held.
+
 CURRENT TASK028 CodexSOURCE READY52f1690f/reviewf461f30f (sameworks/.github):
 129CIreleasePASS0.63/Ruffformat1/workflow/map. WholeMacjob exact7077; remainder
 wholeworkflow exact0c08/Linux90/dispatchschema unchanged. Product/Native/runner/

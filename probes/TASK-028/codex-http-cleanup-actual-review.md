@@ -23,7 +23,7 @@ observed within1134s. This is not merely an inherited pipe-EOF wait, but is not
 an atomic root-live snapshot or post-cleanup root status. No controller1089/
 capsule1097 expiry, last actor/predicate, provider teardown phase or physical
 cause inferred. Same numeric outer timeout is not proof all three runs have
-one cause. Source530? No: unchanged Codex controller1089/capsule1097/outer1134;
+one cause. Codex controller1089/capsule1097/outer1134 remain unchanged;
 no Claude timing/fixture/evidence changes apply to this exactf461 checkout.
 
 Accepted ordinary file-capture and owned-socket counter corrections remain
