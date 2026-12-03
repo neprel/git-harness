@@ -7,6 +7,7 @@ import json
 import math
 import os
 import shlex
+import shutil
 import stat
 import subprocess
 import sys
@@ -297,9 +298,14 @@ class Scenario:
         from tests.native.claude.channel_controller import View
 
         assert self.client is None
+        environment = {**os.environ, "TERM": "xterm-256color"}
+        path = environment.get("PATH")
+        tmux = shutil.which("tmux", path=path) if path else None
+        if tmux is None:
+            raise RuntimeError("private tmux client is unavailable in the fixture PATH")
         self.client = View(
-            ["/usr/bin/tmux", "-u", "-N", "-S", self.socket, "attach-session", "-t", "only"],
-            {**os.environ, "TERM": "xterm-256color"},
+            [tmux, "-u", "-N", "-S", self.socket, "attach-session", "-t", "only"],
+            environment,
             self.target.launch_directory,
         )
         self.track(self.client.pid, self.client.birth)

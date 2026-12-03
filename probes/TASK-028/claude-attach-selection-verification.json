@@ -1,0 +1,34 @@
+{
+  "baseline": "b4ca6aa01e87c448c9c7df4e55f79aa782fe1658",
+  "scope": "test-only same PATH attach and existing selection failure data",
+  "full": {
+    "passed": 4177,
+    "native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.67,
+    "branch_measurement": true,
+    "seconds": 128.83
+  },
+  "focused": {
+    "passed": 219,
+    "seconds": 8.8
+  },
+  "ruff_format_files": 6,
+  "workflow_lint": "passed",
+  "native_requirement_map": "complete",
+  "ordinary_attach_repeat_identical": true,
+  "native_invocations": 0,
+  "tmux_key_input_operations": 0,
+  "owner_host_or_config_changes": 0,
+  "hosted_exact_Renderer_error_cause_established": false,
+  "private_logs": {
+    "task028-claude-attach-selection-full-final.log": {
+      "bytes": 44749,
+      "sha256": "f961fead01006c5e8751e998caa096b4f8e9217556625872f7a69ea27d1b96f7"
+    },
+    "task028-claude-attach-selection-focus-final.log": {
+      "bytes": 340,
+      "sha256": "dff77e30c8e6a9f7f1add4e260e41f67b6b91d4ec12ddc32d6117ea8f8603ef3"
+    }
+  }
+}

@@ -18,6 +18,7 @@ import tempfile
 import termios
 import time
 import traceback
+from contextlib import suppress
 from dataclasses import asdict
 from pathlib import Path
 
@@ -443,23 +444,64 @@ class Scenario:
         return result
 
     def selected(self):
+        def observe(call=None, rejected=None, group=None, missing=None, selected=None):
+            # Optional observations cannot alter the selection result/error.
+            with suppress(Exception):
+                self.report.setdefault("failure_observation", {}).update(
+                    selection_error_at_call=call,
+                    selection_reject_predicate=rejected,
+                    selection_error_group=group,
+                    selection_missing_file_cause=missing,
+                    selection_observed=selected,
+                )
+
+        observe()
+        call = 1
         try:
             data = read_registration(self.target)
+            call = 2
             owner, live = registered_owner(self.target, data)
+            call = 3
             native = native_session(self.target, data, owner)
-            if (
-                live is not True
-                or owner is None
-                or native.session_id != SID
-                or owner.process.pid != self.view.pid
-                or owner.process.created_at != self.view.birth
-                or not owner.runtime_id.startswith("claude-channel-v1:")
-                or "tmux" in data
-            ):
+            call = None  # Later predicate errors are not failures inside native_session.
+            if live is not True:
+                observe(rejected=1, selected=False)
                 return None
+            if owner is None:
+                observe(rejected=2, selected=False)
+                return None
+            if native.session_id != SID:
+                observe(rejected=3, selected=False)
+                return None
+            if owner.process.pid != self.view.pid:
+                observe(rejected=4, selected=False)
+                return None
+            if owner.process.created_at != self.view.birth:
+                observe(rejected=5, selected=False)
+                return None
+            if not owner.runtime_id.startswith("claude-channel-v1:"):
+                observe(rejected=6, selected=False)
+                return None
+            if "tmux" in data:
+                observe(rejected=7, selected=False)
+                return None
+            call = 4
             endpoint(native.endpoints.get("url"))
+            observe(selected=True)
             return native
-        except (OSError, ValueError, KeyError, GitHarnessError):
+        except (OSError, ValueError, KeyError, GitHarnessError) as error:
+            group = next(
+                index
+                for index, kind in enumerate((OSError, ValueError, KeyError, GitHarnessError), 1)
+                if isinstance(error, kind)
+            )
+            observe(
+                call=call,
+                group=group,
+                selected=False,
+                missing=isinstance(error, FileNotFoundError)
+                or isinstance(error.__cause__, FileNotFoundError),
+            )
             return None
 
     def action(self, name, raw, expected=None):

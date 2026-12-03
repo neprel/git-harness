@@ -1,3 +1,33 @@
+# CURRENT TASK028 Claude samePATHattach+existingselectiondiagnostics ready review
+
+claude-attach-selection-correction.md/controls/verification/ordinaryproof.
+Managerapproved explicitfixturePATH sameTmux resolveBEFOREView/fork/nofallback/
+missingtoolbeforechild. Localold/usr/bin/tmuxabsent; actualconfinedordinary
+fullattach frozenb4cannot/currentattaches, pane0/clientnormal0/allknownordinary
+processesinactive/repeatJSONsame/noNative/keyinput/ownerconfig. Counterchild
+execnormalized127 toavoidcopiedparentcleanup; exacthostedRenderer318cause still
+unknown. Remainingargv/UID/socket/work/pane/birth/loopguards+Linuxsamebinary
+retained. Channelsoptionalexistingselection data:4calls/4fixederrorgroups/
+immediateFNFcause/first7shortcircuitrejection/returnobserved; SAMEreads/counts/
+guards/NativeorNone/no newquery/input/clock/budget/PIDpath/rawvalues. Observer
+failure/unexpectederror preserved; unknownNone/predicateerror notpreviouscall/
+NOTconsentreceipt. WholemoduleAST/runtime/workflow/runner/support/budgets/
+quotas/nodesexactb4ca.4177PASS18NativeDeselected90.67%128.83/219focus8.80/
+Ruffformat6/lint/mapPASS. Commit+originalreviewnext beforemanageractual.
+LatestClaude47100316762 b4ca3FAIL160.18/art15713959941ZIP35e18f/raw40788B408be6,
+6226/67e713 assessments preserved (ordinary+importRenderer318/Channels629
+selectednotobserved/footer+6controllerstepsNOTNativeconsent). Priorall3Codex
+unknown outer1134 retained. ManagerapprovedCodexminimalprogress sourceplan
+107412bc: existingcontroller/reportclosedcodepoint+incomplete beforeexisting
+helpers/outerrecoverONLYclosedstage+boundsfromALREADYwrittenfixedfiles before
+TempDircleanup; no extraNativequery/raw/logger/family/sideprocess/clock/budget/
+counts/PASS. Ordinarycheck_existing_progress_cleanup.py shows currentfacts
+recoverablebeforecleanup/lostafter; proofrepeat. NOprogressimplementationyet;
+needimplement+ordinarypreservation/error/privacy/bounds/AST+originalreview
+beforeactual. Cycleinventory893 only/no newpolicy/code/run. TASK028WORK/016HELD/
+Pi2567Agy902OC11878accepted/LICENSEfac6/ownerfiles+peerfiles preserved/
+noagents/threads/localNative/pushdispatch/nativecoordinationonly.
+
 # CURRENT TASK028 correctedClaude actual3FAIL, sourceinvestigation+Codexproposal
 
 47100316762 exactb4ca/attempt1 FAILURE/Mac144232046263 exit1/Linuxskip. Art
