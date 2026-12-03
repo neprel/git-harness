@@ -186,6 +186,7 @@ def later_message_snapshot(state):
         "footer_known",
         "exact_match",
         "footer",
+        "composer_region",
     ):
         values[key] = None
     if len(lines) == 40 and (values["width"], values["height"]) == (120, 40):
@@ -207,6 +208,15 @@ def later_message_snapshot(state):
             )
             if values["lower_border_match"] and _consent_line(lines[39]):
                 values["footer"] = lines[39]
+            borders = [index for index in range(38) if lines[index] == "─" * 120]
+            if values["lower_border_match"] and borders:
+                region = lines[borders[-1] : 39]
+                if (
+                    2 <= len(region) <= 16
+                    and all(_consent_line(line) for line in region)
+                    and sum(len(line.encode()) for line in region) <= 2048
+                ):
+                    values["composer_region"] = region
     return values
 
 
@@ -258,7 +268,7 @@ def closed_text_facts(observation):
     }
     if (
         type(snapshot) is dict
-        and set(snapshot) == set(numbers) | flags | {"later_than_cli", "footer"}
+        and set(snapshot) == set(numbers) | flags | {"later_than_cli", "footer", "composer_region"}
         and snapshot["later_than_cli"] is True
         and all(
             snapshot[key] is None or type(snapshot[key]) is int and low <= snapshot[key] <= high
@@ -280,6 +290,17 @@ def closed_text_facts(observation):
             and snapshot["height"] == 40
             and snapshot["row_count"] == 40
             and _consent_line(snapshot["footer"])
+        )
+        and (
+            snapshot["composer_region"] is None
+            or type(snapshot["composer_region"]) is list
+            and 2 <= len(snapshot["composer_region"]) <= 16
+            and snapshot["width"] == 120
+            and snapshot["height"] == snapshot["row_count"] == 40
+            and snapshot["lower_border_match"] is True
+            and snapshot["composer_region"][0] == snapshot["composer_region"][-1] == "─" * 120
+            and all(_consent_line(line) for line in snapshot["composer_region"])
+            and sum(len(line.encode()) for line in snapshot["composer_region"]) <= 2048
         )
     ):
         values["cli_later_snapshot"] = snapshot

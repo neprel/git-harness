@@ -1,0 +1,25 @@
+{
+  "observations": [
+    {
+      "mode": "shared",
+      "strict_selected_index": null,
+      "warning_in_menu": true,
+      "warning_preserved_private0600": false,
+      "child_same_parent_group_cwd_environment": true,
+      "child_stdin_stdout_stderr_all_TTY": true,
+      "normal_parent_child_exit_zero": true
+    },
+    {
+      "mode": "separate",
+      "strict_selected_index": 2,
+      "warning_in_menu": false,
+      "warning_preserved_private0600": true,
+      "child_same_parent_group_cwd_environment": true,
+      "child_stdin_stdout_stderr_all_TTY": true,
+      "normal_parent_child_exit_zero": true
+    }
+  ],
+  "native_invocations": 0,
+  "terminal_input_calls": 0,
+  "qualification": "ordinary Python parent/child with exact Core warning literal; not hosted paint timing or Native support proof"
+}

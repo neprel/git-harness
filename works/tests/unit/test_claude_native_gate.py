@@ -1,5 +1,6 @@
 """Portable checks of the native gate's platform boundary; never execute a client."""
 
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -152,7 +153,16 @@ def test_deep_evidence_root_preserves_private_socket_commands_and_original_owner
         assert calls[0][1] == {"create": True}
         assert calls[0][0][-3:-1] == ("-c", str(work))
         command = calls[0][0][-1]
-        assert "git_harness run --target" in command and "--timeout 15s" in command
+        assert "--timeout 15s" in command
+        if system == "darwin":
+            argv = shlex.split(command)[1:]
+            assert argv[:4] == [sys.executable, "-I", "-B", "-c"]
+            assert argv[4] == module._CORE_STDERR_ENTRY
+            assert Path(argv[5]) == output / (phase + "-core.stderr")
+            assert Path(argv[5]).stat().st_mode & 0o777 == 0o600
+            assert argv[6:11] == ["run", "--target", str(target.path), "--timeout", "15s"]
+        else:
+            assert "git_harness run --target" in command
         assert ("--harness claude" in command) is (phase != "resume")
         assert calls[1:] == [
             (("set-option", "-g", "status", "off"), {}),

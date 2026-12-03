@@ -1,3 +1,27 @@
+# CURRENT Mac Core stream capture +late composer source ready original review
+
+Managerdirectauthorized afterwarning counter, no proposal gate. See probes/
+TASK-028/claude-core-capture-implementation.md/source.json/entry.json +
+claude-launch-warning.json +claude-full-paste-handler.json/scripts.
+OrdinaryView/Renderer sharedCorewarning clobbersthird/strictrefusal vsPython
+stderrOBJECTfile keepswarning600/menuindex2. Childall3FDsTTY/group/parent/cwd/env
+normal0. Macbootstrap SAMEPython-I-B/runpyoriginalmain/objectredirect only,
+NOdup2/newprocess/Nativeargv/profile/env change. OUTERCoreOSargv -m->-c explicitly
+changed; actualCoremain argv0origin/tail/namespace/spec/flags/cwd/stdout/exit0or2
+exact/stderrprivate. Product/Native13argvguard/runtimebytes3d1d exact. Linux
+original-m/phase/socket/attach/budgets/holds unchanged.
+ExistingLATERcomposer region ENTIREbetweennearestknownborders120x40,row38,
+2..16lines2048B/120chars512B perline; unknownrowskept/no outsidechat/config/no
+truncation. Same8fieldlateobject/TENconstants3helpers validationbothbounds.
+NOTrejection/atomic/authority/chipproof/Enterorretry. FullpinnedIM/EF/mode/
+expansion/main/elsemetadata inspected; actualPN/Kr/branchUNKNOWN/no matcherfix.
+4658PASS121.67s90.95%/123focus1.11/13new/Ruffformat4/mapworkflow5ASTPASS. No
+Native/paid/productchange/rebuild; accepteda7108e0c/698b42e4/111BOTH29dist preserved.
+Taskupdated; commit scopedsource/evidence then native ORIGINALreviewer+manager
+exact. Waitcoherentreview BEFOREremaining2actual; Channelsc849/fourpasses notreplay.
+AlloldcollectorsFINALIZED/same33numeric34bool8fields10const3helpers/3case4frame
+16KiB. OldFAILs/sourceacceptances/028WORK016held/fullClaudegate/LICENSEfac6/peer intact.
+
 # CURRENT remainingactual47220523200 FINAL2FAIL108.61s evidence8503946d SUBMITTED review
 
 Exact3d1d84a1795a2aa734cfce11025ce3436aa6899a attempt1/

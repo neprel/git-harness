@@ -1,0 +1,51 @@
+{
+  "pinned_sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c",
+  "full_IM_handler_start": 223820364,
+  "full_IM_handler_end": 223821211,
+  "source_ranges": [
+    {
+      "start": 223820364,
+      "end": 223821211,
+      "sha256": "7501380e605a89a5b5d020d26272aedbde8b1d55427dc2689a057fe75f9c214b"
+    },
+    {
+      "start": 200472730,
+      "end": 200472950,
+      "sha256": "b9568a690e1320cc0660bc214f40a5dbc79f7aba2305d71206eab65ec5f3cd7c"
+    },
+    {
+      "start": 207744030,
+      "end": 207744070,
+      "sha256": "c639a176489100fa0eda8f8f55c4db06e3ca6d028d4c1e4edd399ea24cbd19de"
+    },
+    {
+      "start": 223800680,
+      "end": 223800760,
+      "sha256": "4a97f6381d24f4ea7917e42e11ca4158c88f6757253ac84bf89ba55aa53320d2"
+    },
+    {
+      "start": 201868300,
+      "end": 201868400,
+      "sha256": "729f36f7913eef7dc1e82bda4783c1e12bbe0a2359559a87eb0f002ec5b37c81"
+    }
+  ],
+  "full_handler_facts": [
+    "normalization via un(PN), CRLF/CR and escaped-tab replacement",
+    "empty-input mode classification and conditional KH transformation",
+    "guide-link helper in this build is false",
+    "same previous paste content can expand an existing chip before large-paste branch",
+    "EF counts CRLF/CR/LF separators",
+    "large condition length>TK800 or separator count>clamped row threshold or guide link",
+    "else still has DT/Wme/Fye/qme/B2 pasted-content metadata paths before literal typed insertion"
+  ],
+  "fixed_transport_payload_characters": 33,
+  "fixed_transport_payload_newlines": 1,
+  "conditional_threshold_at40rows": 2,
+  "actual_native_PN_Kr_helper_results_or_branch_retained": false,
+  "V7_example_format": "[Pasted text #1 +1 lines]",
+  "example_text_characters": 25,
+  "example_with_two_column_prefix_end": 27,
+  "actual_later_cursor26_not_enough_to_identify_text": true,
+  "native_invocations": 0,
+  "qualification": "static full handler/dependencies/linecount inspection only; no claim event input equals transport bytes or hosted branch selected"
+}

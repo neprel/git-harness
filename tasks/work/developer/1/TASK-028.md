@@ -5575,3 +5575,31 @@ ImportedRuntimeError179 full10line generated menu now retains Core warning nativ
 OrdinaryRuntimeError565 completedMESSAGE0->5 sameuncertain/tmux/textpasted submissionunverified, afterpaste guardrefusal before this invocation Enter. NEW existingLATERcleanup comparison120x40/40rows/cursor26:37, bothborders true, known footer manualmodeon; payloadrows false/cursoratend false/exactmatch false. Expected known payload needs cursor19:37. Actual inputrow text notexported; no collapse/representation proof fromcursoralone. Separate cleanupfields/text AFTERCLI+failedmetadata/beforekill, NOTatomic/stable/rejection/inputauthority. Preprobe/owner/file cache notlaterdeliveryproof; exactrejectsubpredicate/physicalcause unknown/no retry.
 
 Original reviewer independent actual assessment requested next; manager exact result notification AFTERtaskupdate. No sourcefix/Native/retry/task close/fullacceptance. Prior failures/sourceacceptances/fourcomponents/Channelsqualifiedpass preserved/028WORK016held/fullClaude cycle gate/LICENSEfac6/ownerpeer intact.
+
+
+### Independent remaining-case actual result — reviewer/1
+
+Actual47220523200 exact3d1/attempt1 independently NOT ACCEPTED;
+[review](../../../../probes/TASK-028/claude-remaining-content-actual-review.md).
+API/jobs/art15781986035ZIP1878SHA202f8de2/peerbyteequal/raw43376B0600SHA0dacc614/
+ONEexactTENconstant3helper+emitter/BOTHboundaries. FF/IDs/workflowselector/counts
+2selected2FAIL1ChannelsDESELECTED108.61 verified; acceptedChannelsc849 preserved.
+Imported179 complete10linemenu CURRENTCoreinit-unconfirmedwarning co-located
+where third absent/unsupportedcontext correctlyrefused; exactwrite/repaint/init
+causeunknown, no earlierframe reconstruction. OrdinarysameMESSAGE0to5/noEnter/
+no retry; LATER120x40/cursor26:37 vs19:37/payloadrowsFALSE/exactFALSE/bordersTRUE/
+knownmanualfooter, non-atomicAFTERfailure/actualinputunretained/NOTrejection-or-
+authority/chipproof. Sources/fourcomponents/priorFAIL retained/cycleGATEDfullClaude/
+TASK028WORK016held. AppendUNSTAGED preservepeer metadata; no reviewerproductedit/
+Native/run/fixselectedbyreview.
+
+
+### Developer/1: Mac Core stderr-object capture and bounded late composer source submission
+
+Manager authorized minimum fixture-only bootstrap after ordinary warning/menu counter, explicitly acknowledging changed outer CoreOSargv, preserving Native argv/environment/stdio/profile/topology/warning semantics and product unchanged. Prior remaining47220523200 remains NOT ACCEPTEDf6d5a8c3/2FAIL108.61s. See [implementation/equivalence](../../../../probes/TASK-028/claude-core-capture-implementation.md), [warning/menu counter](../../../../probes/TASK-028/claude-launch-warning.json), [actual Core entry counter](../../../../probes/TASK-028/claude-core-capture-entry.json), [full pinned paste handler facts](../../../../probes/TASK-028/claude-full-paste-handler.json), [five source controls](../../../../probes/TASK-028/claude-core-capture-source.json).
+
+Ordinary actual View/Renderer childpaints complete menu, parentemits exact Corewarning whilecursoronthird: sharedTTY warningreplacesrow/strictparserrefuses; PythonstderrOBJECT separated to0600file preserveswarning+index2. Child stdin/out/err allTTY, parent/group/cwd/env relations andnormalexits0 preserved; terminalinput0/Native0, not hostedtiming proof. Maclaunch SAMEPython-I-B bootstrap/contextlib.redirect_stderr/file/runpy._run_module_as_main, no dup2/newprocess/env/Nativeplan change. OUTERCorephysicalargv changes -m->-c explicitly; actualMain argv0installedorigin/tail/namespace/spec/flags/cwd/stdout/exit0or2 match, stderrbytes preservedprivate600. Native13argumenthelper/ownership guards/runtime sourceexact3d1d. RootfileFDclosed-by-existingclose_fds=True tochildren; inheritedfd2 remainsPTY. Linux-original-m/phase/socket/attach/group/budgets unchanged.
+
+ExistingLATERcleanup capture now retains ENTIREcomposer rows between nearestknown120-columnupperborder/lowerrow38 at120x40,2..16lines/2048UTF8bytes/perline120chars512B; unknowninputrepresentations kept, no surroundingchat/config, no truncation. Same cli_later_snapshot validator atbothbounds; no newquery/stage/guard/inputauthority. Stillnon-atomic AFTERfailure/not originalreject/chipproof/permissiontoEnterorretry. PinnedENTIREIM handler+EF inspected normalization/mode/paste-expansion/main largebranch/elsemetadata paths. ActualPN/Kr/dependencyresults/branch unknown; 33char1NL transport not assumed actualevent; V7example25chars/end27 notuniqueexplanationofcursor26. No matcherchange.
+
+4658PASS121.67s90.95%/18NativeDeselected61warnings;123focusPASS1.11s/13new;Ruffformat4/mapworkflow5ASTcontrolsPASS. ActualCorehelp/error are CoreCLI only, not Nativehelp. No paidinference/Native/productcode/newdependency/ownerconfig. Runtimeunchanged/no rebuild/repeated29dist; prior a7108e0c/698b42e4/111exactBOTH29dist accepted. SameTENconstants3helpers/eightfields/33numeric34bool/minima/3case4frame16KiB; composer_region nestedinsideexistinglateobject. AlloldcollectorsFINALIZED. Original reviewercoherent SOURCE/counter/equivalence review BEFOREmanagerremaining2actual. Channelsc849/fourpasses notreplayed; priorFAIL/sourceacceptances/028WORK016held/fullClaudegate/LICENSEfac6/ownerpeer intact.

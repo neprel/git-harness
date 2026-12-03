@@ -68,6 +68,18 @@ _MANAGED_MCP_OPTIONS = (
     "Use this and all future MCP servers in this project",
     "Continue without using this MCP server",
 )
+_CORE_STDERR_ENTRY = """import runpy, sys
+from contextlib import redirect_stderr
+with open(sys.argv.pop(1), 'a', encoding='utf-8', buffering=1) as errors:
+    with redirect_stderr(errors):
+        runpy._run_module_as_main('git_harness')
+"""
+
+
+def _core_launch_capture(arguments, path):
+    path.touch(mode=0o600, exist_ok=False)
+    # Redirect Python's object only: inherited fd2 remains the original TTY.
+    return [*arguments[:3], "-c", _CORE_STDERR_ENTRY, str(path), *arguments[5:]]
 
 
 def _with_pty_pump(view, callback, *arguments):
@@ -909,6 +921,8 @@ class Scenario:
         ]
         if not resume:
             args.extend(["--harness", "claude"])
+        if sys.platform == "darwin":
+            args = _core_launch_capture(args, self.output / (phase + "-core.stderr"))
         self.tmux(
             "-f",
             "/dev/null",
