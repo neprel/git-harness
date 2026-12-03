@@ -1,0 +1,37 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "b5ae2dacd763148a80e7ea141cecc00d1e08b319",
+  "verdict": "RETURNED to developer/1; source not accepted",
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "P2",
+      "file": "works/tests/native/claude/import_controller.py",
+      "line": 201,
+      "problem": "Imported main never calls inherited project_failed_metadata before cleanup; cached frame and explicit zero-read metadata fields omitted",
+      "source": "manager-selected1fa18 ordinary/import failure projection and submitted implementation claim",
+      "evidence": {
+        "actual_import_main_exit": 1,
+        "actual_call_order": [
+          "run",
+          "cleanup"
+        ],
+        "required_failure_projector_called": false,
+        "actual_failure_projection_present": false,
+        "projector_would_export_zero_reads": true,
+        "projector_would_preserve_cached_frame": true,
+        "Native_invocations": 0
+      },
+      "required_correction": "same optional projector in actual imported failure entrypoint before existing cleanup, preserve original error/report/result; regression executes that main"
+    }
+  ],
+  "focused": {
+    "passed": 274,
+    "seconds": 8.93
+  },
+  "whole_source_controls": "3 AST reversals and IO counts passed but do not cover imported main hook",
+  "full_suite": "not independently repeated; decisive ordinary reproduction already fails approved projection scope",
+  "Native_invocations": 0,
+  "whole_TASK028": "WORK; all earlier acceptance/failures retained",
+  "TASK016": "held"
+}

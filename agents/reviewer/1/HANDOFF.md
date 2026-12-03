@@ -5,6 +5,20 @@ Manager: manager/1, thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
 Developer: developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
 Native discovery verified launch directories. No new thread or agent.
 
+CURRENT TASK028 targetedClaude SOURCE b5ae2dac RETURNEDR1/notaccepted. P2missing
+import_controller.main optionalproject_failed_metadata beforecleanup201; base
+ordinarymainhook doesn'texecuteimportedseparateentrypoint. Approvedordinary+
+import projectionscope unmet/cachedframe+explicitzero-read flags absent. Real
+ordinaryactualmaincounter run→cleanup/exit1/NOprojector/NOobservation; exact
+projector separately gives cachedframe/pidknownFalse/readFalse/noIO. Review
+probes/TASK-028/claude-targeted-review-r1.md/json+focus/control/importresults;
+repro review_claude_import_projection.py. 274focusPASS8.93s/ordinarycounter+
+3ASTIOcontrolsPASS butmissimportmain. Need SAMEoptionalprojection beforecleanup
+plusactualmain observerfailure/zero-read regression; returnoriginalreviewer/1.
+No fullsuite repeat afterdecisivegap/Native/prodedit. Taskstaysworkdeveloper1,
+appendUNSTAGED preservenextpeerownedcommit. PriorCodexc085AgyOCPIactuals/cycleb6
+source accepted; lastClaudeaa357/e4 remains3FAIL/NOcycleactual/028WORK/016held.
+
 CURRENT TASK028 Claudeclosedstdout actual NOTACCEPTED47120262697 exacte4/attempt1
 Mac144302089713 prepPASS/native1/uploadPASS/Linuxskip144302093595/art15729347022
 ZIPe6816344...8583be0/1107B/soleJSON independentAPI-head-run-digest/reportbyteequal;
