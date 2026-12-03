@@ -1,0 +1,65 @@
+{
+  "approved_source": "CHANGE-011 owner-approved optional process-start token amendment, review42541d81/approval8e479277",
+  "baseline_code": "2915f41a",
+  "full": {
+    "passed": 4376,
+    "Native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.7,
+    "seconds": 126.09
+  },
+  "Claude_units": {
+    "passed": 833,
+    "seconds": 14.03
+  },
+  "new_optional_metadata_cases": 53,
+  "targeted_recent": {
+    "passed": 113,
+    "seconds": 0.72
+  },
+  "ruff_format_files": 6,
+  "workflow_lint": "passed",
+  "acceptance_map": "complete",
+  "distribution": {
+    "all_runtime_source_files_exact": 111,
+    "wheel_sha256": "f11690d194962b6b18cd630c29e863cb94e3acf60ae5903bf800042dd56b7cd8",
+    "sdist_sha256": "87b905782b3f19e565603228932d066b23cdfe59801e8d3782f6d3d1bf587d50",
+    "isolated_distribution_checks": "passed",
+    "native_client_invocations": 0
+  },
+  "source_controls": "claude-optional-start-source-controls.json",
+  "runtime_source_sha256": {
+    "src/git_harness/harnesses/claude/metadata.py": "200e1ee4c92f774a901d1d32fc24747bf4974b4c1fddbf28f836ae2b1ee9e81d",
+    "src/git_harness/harnesses/claude/import_activity.py": "b694f185841054007dc7d0900b9589f1e2896a81ad001ce0607af0e158552e3c",
+    "src/git_harness/harnesses/claude/channel_binding.py": "c80928d930c6a1db840db43908469f072a9a252be0451207ad78ea539a0dcd3e"
+  },
+  "new_clock_PID_file_client_queries": 0,
+  "rejected_helper_integrations_in_current_source": 0,
+  "protected_scope": "Linux, public Observation, original receipts, Native fixtures/workflows/profile/pins/budgets unchanged",
+  "accepted_limitation": "Darwin absent-token chronological generation rule may accept old record after clock rollback plus PID reuse; explicit positive regression, not exact-equivalence claim",
+  "private_logs": {
+    "task028-claude-optional-start-full.log": {
+      "bytes": 56693,
+      "sha256": "9e8014c10e79354abc6e371ed48a440f2ad1568fb4fc885430eba48e161bd532"
+    },
+    "task028-claude-optional-start-focus.log": {
+      "bytes": 981,
+      "sha256": "92643897575e8ab11787586d7edbacee581297927b61a378de1a64afd6ddd2d2"
+    },
+    "task028-claude-optional-start-focus-final.log": {
+      "bytes": 981,
+      "sha256": "ce9f025f1edac47bc4d9867707cfdae089072c10705dde1ccee9e60b76aebaf2"
+    },
+    "task028-claude-optional-start-distribution.log": {
+      "bytes": 797,
+      "sha256": "3eb5ba5758fe5aebd6dd9c1b448c2d64b6c86a870454a35c3cea248ade1947ab"
+    },
+    "task028-claude-optional-start-workflows.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "Native_client_invocations": 0,
+  "current_Native_acceptance": "pending original coherent source review and manager single hosted three-case scope; prior47135916573 stays3FAIL",
+  "initial_corrections_retained": "first selected targeted104PASS2FAIL reflected private tuple expectation updates; later250PASS2FAIL exposed noninserted float-boundary edit and were corrected before final tests; historical helper/whole-suite failures preserved separately"
+}

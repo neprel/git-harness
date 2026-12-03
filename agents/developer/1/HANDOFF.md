@@ -1,3 +1,166 @@
+# CURRENT approved optional-token SOURCE READY original review
+
+OwnerapprovedCHANGE0118e479277/proposal42541d81 rareclockrollback+PIDreuse
+staleacceptance explicitlyaccepted/counterpreserved, NOTequivalenceclaim.
+See probes/TASK-028/claude-optional-start-implementation.md +verification/source
+controls/distribution. RuntimeONLYmetadata/import_activity/channel_binding(index3).
+MacABSENTNativeprocStart: fullcapturedkernelbirth<Nativeintgeneration<=min(existing
+stablemtime,ctime), exactrationalunits/equalfloat-msambiguityunknown; presentbad
+neverfallback/Linuxsame. No additionalclock/PID/file/clientquery. Derivedkernel
+CUTC eliminatesabsoluteps; privatefifthfullbirth/Observationunchanged; original
+readprimitiveIOsame/stampsexposed; writerssameguard/fullsnapshotbeforeafter/
+missingPIDunknown/sealedprefix/receipts kept. Acceptedcounterpositiveunit.
+RejectedPythonhelperintegration archivedpatch thenremovedOWNrunner/3capsules/
+stub+3newfiles; fixtures/scripts/.github/support/pins/profile/budgets exact2915.
+No C/helper/compiler/deps/profile/OSinfrastructure/Nativefileinjection.
+FINAL4376fullPASS18NativeDeselected61warnings90.70%126.09/833ClaudePASS14.03/
+53newoptionalmetadata+writercontrols/Ruffformat6/sourceAST/map/workflowPASS.
+Freshwheel f11690d1/sdist87b90578 all111runtimebytesEXACT/29distPASS. Allprior
+helper/fulltiming/NativeFAILs preserved, initialtuple/coarseinsert edits corrected.
+Need scopedsource+evidencecommit->ORIGINALreviewer coherent acceptance BEFORE
+manager ONEactual MacClaude3. NOdeveloperNative/pushdispatch/newreviewagent.
+CurrentFeature008limitation syncONimplementationacceptance asmanagerinstructed.
+Prior47135916573 remains3FAIL/Codexc085+Agy+OC+Piaccepted/no replay/cycleGATED/
+028WORK/016held/LICENSEfac6/ownerAGENTS-LICENSE/managerHANDOFF excluded/peertask
+appendspreserve inmetadata commit. No additionaltestsneeded afterfinalpass.
+
+# CURRENT OWNERAPPROVED optional-token minimum IMPLEMENTED; full verification running
+
+ExistingCHANGE011 amendment APPROVED ownerclockrollback+PIDreuse rarestale
+caseaccepted; proposal42541d81/historycounterretained. RuntimeONLY3Claudefiles:
+metadata kernelCUTC/fullbirthfifth +existingreadstat snapshot +ABSENTMacguard,
+import_activity sameguard/stamp/fullbirthwitness (missingPIDunknown),
+channel_binding cwdtupleindexonly. Observation/publicinterfaces/receipts unchanged.
+Exactrulefullbirth<NativeintstartedAt<=mincapturedmtime/ctime; exactrationalunits/
+equalfloat-msambiguityunknown; presentbadneverfallback/Linuxsame. No extraOSclock/
+PID/filequery/helper/compile/profile/timeout/default/dependency change.
+Rejectedhelperdiffarchived withdrawn-python-ps-integration.patch thenremovedown
+runner/3capsules/stub+newhelperfiles; fixtures/scripts/support/.github exact2915.
+833ClaudeunitsPASS14.03/targeted252+113PASS; full /tmp/task028-claude-optional-start-
+full.log running, no finalpassclaim yet. Sourcecheck_claude_optional_start_source.py
+wholeprimitive/Darwin/Linux/channel/observe controlsPASS. Needfull/freshpkg111/
+workflowmap/lint/finaldocs+scopedcommit->ORIGINALreviewer beforemanageractual.
+Currentrequirementslimitation sync ONimplementation acceptance, notbefore.
+No newNative/pushdispatch; alloldFAILs/proofs preserved/028WORK/016held/NOcycle/
+LICENSEfac6/ownerrootAGENTS-LICENSE/managerHANDOFFexcluded/peerappendspreserved.
+
+# CURRENT ORIGINALreview confirms equivalenceDISPROVED; owneramendmentdecision pending
+
+Reviewer1 nativeverdict: timestampcandidate accepts identicalfresh/stale histories;
+oldpublishedbirth distinguishes. CurrentOSnow upperbound cannot distinguish either.
+Puredata executablecounter PASS/zeroOSorNativequeries. PendingCHANGE011 optional-
+token section REVIEWPASS ONLYas coherent/complete OWNERDECISIONPROPOSAL, NOTpolicy
+approval/implementation/Nativepermission. DarwinABSENTonly/presentbadrefusal/Linux/
+allidentityguards+receipts retainedinproposal; weakerclockrollback+PIDreuse limit
+explicit. Ownerdecision staysmanagerchannel. DoNOTimplementpendingamendment.
+Reviewer taskappendUNSTAGED preserve nextmetadata commit. DirtyearlierPythonhelper
+work+withdrawnCprobe/evidencepreserved, no rollback/newhelpers/profile/OSframework/
+Native. Normalindependentauthorizedchecks only; task028WORK/016held/NOcycle/LICENSE.
+
+# CURRENT minimalreader materialtradeoff identified; EXISTINGCHANGE011 amendment PENDING
+
+Ownerresume NORMALtask; C/helperescalation WITHDRAWN. Minimumselectedcandidate
+conditionalbeforeedit: MacABSENTprocStart/fullkernelbirth<NativeDateNowgeneration
+<=min(ALREADYstablewrite stamps); presentmismatchrefuse/Linuxsame/allguards.
+Concrete puredata counter shows notUNQUALIFIEDbirthbinding: freshcurrent200.2/
+gen210/write212 andOLD100.1/gen210/write212/crash213 +clockback200+NEWsamePID200.2
+observed215 exposeIDENTICALfacts, candidateacceptsboth; oldpublishedbirth100.1
+wouldrefuse. probes/TASK-028/claude-optional-start-owner-decision.md +clock-order-
+counter.json executesrevieweroriginalpurecandidate/noOSclock/process/Nativequery.
+SourceDate.now UTCms +NativeinPlacegeneration lifecycle verified; actualhosted
+startedAt/stampsunretained. Ordinaryoldgen150<newbirth200.2 correctlyrefuses.
+Manager received BEFOREEDIT materialfinding and ispreparing PENDINGowneramendment
+inEXISTINGCHANGE011. NO fallback/productguard edit untiloriginalreview+ownerdecision;
+no Native/helpers/profile/framework/newinfrastructure. Cancontinueindependent
+existingchecks only. AllpreviousdirtyPythonwork/evidencepreserved/unaccepted;
+rootLICENSEfac6/028WORK/016held/NOcycle/ownerpeerchanges intact.
+
+# CURRENT NORMALTASK RESUMED minimalreader requirementtrace; helper escalation withdrawn
+
+Manager liftedoverbroadstop afterownerresume. NOWpriorityminimumMacreader
+OPTIONALNativeprocStart vs ALREADYverifiedkernelPIDbirth; preserveactualrecord-
+currentprocessbinding/staleness/PIDreuse/SIDcwdUIDhash/stableread/receipt/original
+cleanupauthority. TraceFEATURE008R1/R7+approvedCHANGE011; coordinateoriginal
+reviewerNOW, provide2-3sentence minimaldelta+concretecounter/guardproof ORmaterial
+requirementconflict. Read-only authorized/no furtherapprovalwait. C/clang+helper
+escalation STILLWITHDRAWN; NOnewC/Pythonpshelper/profilechange/newNativeyet.
+DirtyearlierPythonTWOpart remainspreserved/unaccepted; doNOTresumeinstallers.
+Owneraskswhatnext; managerowns prioroverbroadstop. Task028WORK/016held/NOcycle/
+LICENSEfac6/ownerandpeerchangespreserved.
+
+# CURRENT ALL workaround escalation STOPPED; read-only trace only if useful
+
+Manager latestownersteering supersedes C-only stop and earlierVM/OSproposal:
+NO furtherhelper/C/Pythonworkarounds/VM-firewall-newuser-OSinfrastructure/
+newNative/testboundarychanges/guard-interfacechanges/assumedacceptance.
+Preserve dirtyunacceptedPythonTWOpart +withdrawnCprobe +ordinaryevidence/peerwork.
+Only read-only minimalrequirement trace NativeoptionalprocStart vs verifiedOSPIDbirth
+maybedone ifuseful, no implementationoracceptance inference. Nativeembedded1000ms
+ps timeout is exactupstreamfact, NOTownernewscope/permissionforworkarounds.
+Literalrecord.procStart equality iscurrentimplementation; requiredNativePID/birth/
+UID/SID/cwd/profile/version/stalerecordprotection remain. OSbirth independently
+known doesNOTautomaticallybindan oldPIDfile tothisprocess. No guarddrop authorized.
+Manager knows preciseINNERPythonhelper1s timeout/nooutercause/physicalunknown;
+allpriorcurrentfull/prereqfailures+package111/29PASS preserved. No actionable
+implementation/review request untilnewexplicitselectedscope. 028WORK/016held/
+NOcycle/LICENSEfac6/ownerandpeerchangesuntouched. Do NOTresume earlierVMproposal.
+
+# CURRENT STOP C/clang branch WITHDRAWN after owner steering
+
+Manager withdrew OWN source-evaluation proposal. No furtherCwork/compilation/
+compilerinstall/fixtureintegration/newworkaround/profileweakening/Native until
+shortconcreteproposalreviewed withmanager/ownerifmaterial. Preserveordinary
+history/allpeerwork/no rollback. probes/TASK-028/claude-ps-stop-state.md lists
+EXACTCscope4probeartifacts ONLY/33lineC/privatebinariescleaned/no dependencies/
+never worksfixture/product. EarlierselectedPythonTWOpart remainsDIRTY7tracked+
+3newworksfiles/unaccepted; DO NOTrevert/integrateC/claimNative-ready. FinalPython
+preflightFAILED INNERhelper1s bysavedchildexit1/noREADY/classes+source, notouter
+capture; rawargvunretained/physicalcauseunknown/no repeat. Currentprofilecreates
+observedstockpsEPERM beyondrequirednetwork-onlyisolation; samekernelinfoallowed.
+No verifiedsupportedNativealternative. Shortrecommendation returntestsetupboundary,
+preferunmodifiedNative+stockutilities with existingVM/OSnetwork-onlymechanism IF
+feasible; availabilityunverified/materialreview BEFOREanynewcommands. No proxyonly/
+unconfinedNative/guarddrop/helperframework. Readerrepresentation separatelyreviewable.
+Currentfull4356PASS1FAIL132.31/90.68 unmodifiedtmux1s; isolated1PASS7.47; freshpkg
+111exact/29checksPASS. Alloldfailures/sourceproof/4acceptedharnesses preserved.
+Need reportexactstopstate->manager/native; no Cconsultationpending. TASK028WORK/
+016held/cyclegatedClaude/rootLICENSEfac6/ownerAGENTS+managerhandoffuntouched.
+
+# CURRENT C ps candidate PROBE READY consultation; Python preflight blocked
+
+Managerrequestedminimalcompiledcandidate afterPython1s failures; no repeatfailing
+preflight/1sincrease. probes/TASK-028/claude-ps-compiled-candidate.md +observation/
+timeoutscope: finalPythonchildexit1/noREADY =>INNERhelper1s fromexactsource,
+NOToutercapture; rawargvunretained/physicalcauseunknown. ExistingCLTclang17/
+SDK26.2/libproc headers available/noinstall.33lineC kernelhelper PROBEONLY;
+exactargv/sameUID/knownPID2reads/fullsec+usecresnapshot/CUTC/no file/process/census.
+Actualsystempsoutside SAMEconfinedordinarychild matchesprivatehelperoutside+
+inside TOTAL1s/bothenv first547ms/inside31ms/other4+9ms. NegativeUIDbirthrace/
+dead/11invalidzero-read PASS. FirstcompilemissingSDKrootfixed -isysroot only.
+Need scopedCprobecommit->ORIGINALreviewerCONSULT->managerSELECTION before C
+fixture integration/actual. PythonselectedTWOpart source dirty/implemented with
+ONEpreflight/bareprivatePATH/currentordinaryPID/independentkernel asctime expected
+EQUALITY1s/no retry +productreaderformat allguards. ActualprerequisiteFAILED/
+notNative-ready. Coherentfull4356PASS1FAIL132.31/90.68 oldtmux1stest unchanged;
+isolatedsamecase1PASS7.47 no timeedit. Packageverificationongoing (initialsnapshot
+missingtests corrected, freshwheel/source111 verified). Preserveallfailures.
+NO newNative/dispatch/profile/guarddrop. 028WORK/016held/cyclegatedClaude/LICENSEfac6.
+
+# CURRENT procStart candidate QUALIFIED FEASIBILITY2915f41a; manager selection pending
+
+Originalreviewer consultation2915f41a independently reproduces realPSoracle /
+sameconfinedordinarychild/helper1s/twoenv/invalidzeroqueries/UIDbirthrefusal/
+3456CUTC/Ruff4; pinnedmember+5regions ASDATA/directsystempsEPERM verified.
+NOT implementation/selection/Native-ready. FIRSThelper1s timeoutUNKNOWN/laterPASS
+NOTcoldreliability. Reviewer recommends ONE bounded sameprofile privateordinary
+knownPIDpreflight BEFORENative/failclosed/no warmupretry/no1s increase. Paired
+reader deriveALREADYkernelbirthCUTC/fullpreciseidentity/hash/cwd/UID/resnapshot/
+Nativepublishedtoken equality stay. NO injection/profileweakening/newdependency.
+Manager alreadyreceivedconsultation/nativeactive; awaitselectedcoherentsource
+scope before works/.github edits or actual. No newNative allowed. Taskreviewer
+appendUNSTAGED preserve nextownedcommit. c544probe/8dactualFAIL/oldparts retained;
+028WORK/016held/NOcycle/LICENSEfac6/ownerandpeerchanges untouched.
+
 # CURRENT procStart confinement source-only candidate READY consultation
 
 Managerrequestedproducer/envordinarycounter: see probes/TASK-028/

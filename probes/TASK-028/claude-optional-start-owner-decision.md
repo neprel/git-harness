@@ -1,0 +1,25 @@
+# TASK-028 optional-start binding: owner-approved limitation; counter retained
+
+Status: owner approved the explicitly weaker rare-case guarantee on2026-12-03 in existing CHANGE-011 (review42541d81/approval8e479277). The decision text and non-equivalence evidence below remain historical; approval is not a claim that the counter is closed.
+
+## Original three-sentence decision text
+
+When pinned macOS Native omits procStart, current OS PID/birth remains verifiable, but Native startedAt plus protected file write times establish generation freshness rather than unconditional record-to-process birth equality. Accepting the Darwin-only rule `full_kernel_birth < Native_generation <= min(stable_mtime, stable_ctime)` explicitly admits the unresolved old-record case when a clock rollback and PID reuse make stale timestamps look current; all other UID/pin/SID/cwd/profile/stable reads/original receipt protections remain required. Owner may approve that qualified practical condition in the existing CHANGE-011, or retain unknown/refusal for the absent-token case; neither option authorizes helpers, guard skipping, a new infrastructure mechanism or another Native run by itself.
+
+## Exact source/unit/lifecycle facts
+
+The pinned Intel Claude2.1.295 membera6066492 publisher constructs startedAt using Date.now independently of optional procStart:awaitFl(process.pid). startedAt is registration-generation time, NOT OS birth; it is constructed for the process PID record and the source permits v5 inPlace writes, so inode birthtime cannot prove new publication. Native exit cleanup removes the PID file, while abnormal exit can leave old state. Actual startedAt/mtime/ctime from failed hosted47135916573 were not retained and are NOT reconstructed.
+
+The language defines [Date.now as UTC time of the call](https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-date.now) and [Date time values/range](https://tc39.es/ecma262/multipage/numbers-and-dates.html#sec-time-values-and-time-range) on the millisecond time scale. Existing psutil ProcessIdentity uses fractional kernel birth seconds; existing fstat write fields are st_mtime_ns/st_ctime_ns. Those are comparable time representations with explicit units; the cited Date contract does not give a cross-observation monotonicity or rollback-free-history guarantee. No arbitrary tolerance, maximum age or coarsening of current process identity is proposed.
+
+## Pure-data indistinguishability counter
+
+[Counter](claude-optional-start-clock-order-counter.json) executes the ORIGINAL reviewer's pure-data candidate function, not any product code or Native client. Both histories expose the same PID42, current full birth200.2s, absent procStart, generation210000ms and stable protected write times212s, plus identical SID/cwd/UID/pin/status. Fresh history: current process born200.2, generation210, write212. Stale history: OLD process born100.1, generation210/write212, crashes213; wall clock returns to200, NEW same-PID process born200.2, observation215 before its own publication. The temporal candidate accepts BOTH; a published old birth100.1 would distinguish and refuse the stale record against current birth200.2. No predicate over those identical available values can recover the omitted historical relation without an added assumption or source of evidence.
+
+The ordinary stale-generation case (generation150 before new birth200.2), including a freshly touched old file, is correctly rejected. Thus this counter does not deny the practical generation-freshness check; it identifies the precise weaker condition rather than claiming unqualified equivalence. This is requirement/guard analysis, not a new clock service, security framework, OS-clock experiment or request for new infrastructure.
+
+## Required retained scope if owner approves the amendment
+
+Darwin ABSENT-key only; present malformed/mismatched procStart never falls back; Linux unchanged. Independently verify actual full PID/birth, UID, pinned executable, cwd/profile, Native version/kind/entrypoint/SID/domain/status and stable current file/process/directory observations. Apply the same live-reference rule consistently to import_activity._writers; sealed-prefix/snapshot requirements and unknown-on-unverifiable/missing-PID-alone remain. Preserve original registration/finalization receipts and stale/replacement callback refusal; generation/idle data is not activation/input authority. No helper/C/compiler, Native-file injection, additional Native query, profile/infrastructure/dependency/public-interface change or deadline increase.
+
+Manager received the material-before-edit finding; original reviewer verified the proposal and owner explicitly approved the amendment in EXISTING CHANGE-011. Minimal implementation is now authorized and undergoing original coherent source review; the accepted weaker guarantee and its counter remain explicit. Earlier dirty helper work stays preserved/unaccepted and withdrawn; TASK-028 WORK/TASK-016 held/cycle gated Claude/LICENSEfac6 unchanged.

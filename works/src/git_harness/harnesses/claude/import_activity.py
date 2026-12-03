@@ -3,6 +3,7 @@
 import os
 import re
 import stat
+import sys
 
 import psutil
 
@@ -45,7 +46,11 @@ def _published(home, budget):
                         continue
                     if not re.fullmatch(r"[1-9][0-9]*\.json", name):
                         raise metadata.MetadataUnknown("Claude published PID name is unverified")
-                    records.append((name, metadata._read(sessions, name)))
+                    if sys.platform == "darwin":
+                        raw, stamp = metadata._read_snapshot(sessions, name)
+                        records.append((name, raw, stamp))
+                    else:
+                        records.append((name, metadata._read(sessions, name)))
                 opened = os.fstat(sessions)
                 current = os.stat("sessions", dir_fd=directory, follow_symlinks=False)
                 if _stamp(opened) != _stamp(current) or names != sorted(os.listdir(sessions)):
@@ -65,7 +70,9 @@ def _writers(snapshot, native, budget):
     if registry is None:
         return ()
     states = []
-    for name, raw in registry[2]:
+    for reference in registry[2]:
+        name, raw = reference[:2]
+        stamp = reference[2] if sys.platform == "darwin" and len(reference) == 3 else None
         budget.remaining()
         record = _json(raw)
         if (
@@ -77,21 +84,28 @@ def _writers(snapshot, native, budget):
         existing = session_id(record.get("sessionId"))
         if existing != native.session_id:
             continue
+        missing_start = sys.platform == "darwin" and "procStart" not in record
         if (
             record.get("version") != metadata.VERSION
             or record.get("cwd") != str(native.launch_directory)
             or record.get("pidDomain") != metadata.pid_domain()
-            or not metadata.valid_proc_start(record.get("procStart"))
+            or (not missing_start and not metadata.valid_proc_start(record.get("procStart")))
         ):
             raise metadata.MetadataUnknown("Claude matching writer identity is unverified")
         pid = record["pid"]
         if not psutil.pid_exists(pid):
+            if missing_start:
+                raise metadata.MetadataUnknown("Claude missing-token writer birth is unverified")
             states.append((pid, record["procStart"], False))
             continue
         process = metadata._process(pid, budget.deadline)
-        if process[0] != record["procStart"] or process[3] != native.launch_directory:
+        if (
+            not metadata._matches_start(record, process, stamp)
+            or process[3] != native.launch_directory
+        ):
             raise metadata.MetadataUnknown("Claude matching writer changed")
-        states.append((pid, record["procStart"], True))
+        # Preserve full Darwin birth in the existing before/after writer witness.
+        states.append((pid, process if sys.platform == "darwin" else record["procStart"], True))
     return tuple(states)
 
 

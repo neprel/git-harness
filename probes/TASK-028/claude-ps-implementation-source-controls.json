@@ -1,0 +1,15 @@
+{
+  "baseline": "2915f41a",
+  "checks": {
+    "reader_whole_module_reversed_only_kernel_token_block_import_exception_mapping": true,
+    "tests/native/claude/capsule.py_whole_module_reversed_only_Mac_private_install_PATH": true,
+    "tests/native/claude/import_capsule.py_whole_module_reversed_only_Mac_private_install_PATH": true,
+    "tests/native/claude/channel_capsule.py_whole_module_reversed_only_Mac_private_install_PATH": true,
+    "runner_whole_module_reversed_only_one_Mac_Claude_gate_before_pytest": true,
+    "actual_helper_matches_independently_real_ps_checked_candidate_except_docstring": true,
+    "helper_max_two_known_PID_UID_birth_reads_no_census_process_or_file_writes": true,
+    "one_preflight_call_no_loop_original_one_second_bound": true,
+    "workflow_pins_profile_budgets_acceptance_map_unchanged": true
+  },
+  "native_client_invocations": 0
+}

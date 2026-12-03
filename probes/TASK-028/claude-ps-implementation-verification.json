@@ -1,0 +1,81 @@
+{
+  "baseline": "2915f41a",
+  "selected_scope": "Darwin already-kernel-birth representation plus test-private knownPID ps and one1s failclosed preflight",
+  "full_current": {
+    "passed": 4356,
+    "failed": 1,
+    "failed_test": "tests/unit/test_tmux.py::test_real_subprocess_wrapper_passes_stdin_and_arguments_without_shell",
+    "failure": "original1s Python fake-tmux wrapper TimeoutExpired",
+    "Native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.68,
+    "seconds": 132.31,
+    "status": "NOT PASS; unchanged test/source retained"
+  },
+  "isolated_same_unmodified_test": {
+    "passed": 1,
+    "seconds": 7.47
+  },
+  "prefinal_full_before_expected_token_strengthening": {
+    "passed": 4356,
+    "failed": 0,
+    "seconds": 131.19,
+    "coverage_percent": 90.68
+  },
+  "initial_full_before_stdout_unit_boundary_isolation": {
+    "passed": 4354,
+    "failed": 2,
+    "seconds": 130.44
+  },
+  "focused_before_strengthening": {
+    "passed": 243,
+    "seconds": 1.21
+  },
+  "strengthened_guard_metadata_stdout_focused": {
+    "passed": 98,
+    "seconds": 7.27
+  },
+  "ruff_format_product_test_files": 10,
+  "whole_module_AST_reversals": 5,
+  "workflow_lint": "passed",
+  "acceptance_map": "complete",
+  "distribution": {
+    "checks": 29,
+    "runtime_source_files_exact": 111,
+    "status": "passed"
+  },
+  "actual_one_shot_preflight_on_final_source": "FAILED TimeoutExpired+IsolationUnavailable beforeREADY; NO retry that version",
+  "preflight_timeout_scope": "inner helper1s, source-derived not outer result capture; raw argv not retained",
+  "timing_physical_cause": "unknown; no cold reliability or actual prerequisite PASS claim",
+  "C_alternative": "WITHDRAWN by manager after owner steering; preserved probe only, never integrated",
+  "Native_client_invocations": 0,
+  "changed_profile_budgets_workflows_pins": false,
+  "runtime_token_equality_and_Linux_guards": "whole AST preserved",
+  "private_logs": {
+    "task028-claude-ps-implementation-full.log": {
+      "bytes": 65896,
+      "sha256": "b3f37de9eda9e34cef9024d6187a5509051dbf3cc1b7f0d832962de181589fcd"
+    },
+    "task028-claude-ps-implementation-full-final.log": {
+      "bytes": 56612,
+      "sha256": "492a9fcc57cf0713740fd7bdab6890d4514e0555672481d6155ac47e99995222"
+    },
+    "task028-claude-ps-implementation-coherent-full.log": {
+      "bytes": 59473,
+      "sha256": "fc021ad3446d68a03baeef5445b5fc9b0b851f3714b288ea2000177bab259eb1"
+    },
+    "task028-claude-ps-unmodified-tmux-isolated.log": {
+      "bytes": 98,
+      "sha256": "c5740e62af13ab416d1d2179d87c15daa7af0bddc2655a364b057a3073bde777"
+    },
+    "task028-claude-ps-implementation-distribution.log": {
+      "bytes": 2036,
+      "sha256": "eeec11892632ea9c29562b968fe2c3678e296a5aba3ebee89f5aceca3eae4f3a"
+    },
+    "task028-claude-ps-implementation-distribution-final.log": {
+      "bytes": 469,
+      "sha256": "7f65916236ceb8392c469af37f22ecfbab064711325637a1ead123c16699308e"
+    }
+  },
+  "current_work_state": "STOP additional workaround/fixture/product/Native work pending short proposal review; preserve dirty implementation and evidence"
+}

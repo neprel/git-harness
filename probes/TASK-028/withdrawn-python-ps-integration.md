@@ -1,0 +1,3 @@
+# Withdrawn Python ps helper integration
+
+Owner-approved optional-token reader scope excludes this earlier unaccepted integration. Exact owned tracked changes and three new helper/test files are retained in the adjacent patch; no Native source or peer work is removed. The helper/installer/preflight and Mac capsule PATH/runner integration were restored out of the selected source diff. No system/owner configuration or LICENSE was changed. Prior probe histories, failed1s prerequisites, full-suite results and source/package evidence remain unchanged; this patch is history, not an instruction to reapply.

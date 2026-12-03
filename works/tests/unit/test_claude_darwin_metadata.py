@@ -24,37 +24,31 @@ def candidate(monkeypatch, tmp_path):
     binary.write_bytes(b"synthetic executable identity; never executed")
     checksum = hashlib.sha256(binary.read_bytes()).hexdigest()
     state = SimpleNamespace(
-        identity=ProcessIdentity(42, 123.5),
+        identity=ProcessIdentity(42, 1796295600.5),
         checksum=checksum,
         binary=binary,
         cwd=tmp_path,
-        output=(START + "\n").encode(),
-        code=0,
-        error=None,
+        live=[],
         calls=[],
     )
 
     def process(pid):
         assert pid == 42
+        state.calls.append(pid)
         return SimpleNamespace(
-            create_time=lambda: 123.5, exe=lambda: str(binary), cwd=lambda: str(tmp_path)
+            create_time=lambda: state.identity.created_at,
+            exe=lambda: str(binary),
+            cwd=lambda: str(tmp_path),
         )
-
-    def run(arguments, **kwargs):
-        assert arguments == ["/bin/ps", "-o", "lstart=", "-p", "42"]
-        assert kwargs["env"] == {"LC_ALL": "C", "TZ": "UTC"}
-        assert kwargs["capture_output"] and 0 < kwargs["timeout"] <= 1
-        state.calls.append("ps")
-        if state.error:
-            raise state.error
-        return SimpleNamespace(returncode=state.code, stdout=state.output)
 
     monkeypatch.setattr(metadata, "sys", SimpleNamespace(platform="darwin"))
     monkeypatch.setattr(metadata, "psutil", SimpleNamespace(Process=process, Error=psutil.Error))
-    monkeypatch.setattr(
-        metadata, "subprocess", SimpleNamespace(run=run, SubprocessError=subprocess.SubprocessError)
-    )
-    monkeypatch.setattr(metadata, "process_alive", lambda identity: identity == state.identity)
+
+    def alive(identity):
+        state.live.append(identity)
+        return identity == state.identity
+
+    monkeypatch.setattr(metadata, "process_alive", alive)
     monkeypatch.setattr(metadata, "executable_hashes", lambda: {checksum})
     return state
 
@@ -64,30 +58,57 @@ def observed(candidate):
 
 
 def test_exact_native_birth_string_domain_hash_and_cwd(candidate):
-    assert observed(candidate) == (START, "darwin", candidate.checksum, candidate.cwd)
-    assert candidate.calls == ["ps"]
+    assert observed(candidate) == (
+        START,
+        "darwin",
+        candidate.checksum,
+        candidate.cwd,
+        candidate.identity.created_at,
+    )
+    assert candidate.calls == [42]
+    assert candidate.live == [candidate.identity, candidate.identity]
+    assert candidate.identity.created_at % 1 == 0.5
+
+
+@pytest.mark.parametrize("birth", [float("nan"), float("inf"), float("-inf"), 1e30])
+def test_unrepresentable_kernel_birth_refuses(candidate, birth):
+    candidate.identity = ProcessIdentity(42, birth)
+    with pytest.raises(metadata.MetadataUnknown):
+        observed(candidate)
 
 
 @pytest.mark.parametrize(
-    "raw", [b"", b"12345\n", b"\xff", b"x" * 256, b"Thu Dec  3 11:00:00 2026 extra"]
+    "error", [PermissionError(), psutil.AccessDenied(42), psutil.NoSuchProcess(42)]
 )
-def test_missing_malformed_or_wrong_platform_token_refuses(candidate, raw):
-    candidate.output = raw
+def test_unreadable_kernel_identity_refuses(candidate, monkeypatch, error):
+    def denied(pid):
+        raise error
+
+    monkeypatch.setattr(metadata.psutil, "Process", denied)
     with pytest.raises(metadata.MetadataUnknown):
         observed(candidate)
 
 
-@pytest.mark.parametrize("error", [PermissionError(), subprocess.TimeoutExpired("ps", 1)])
-def test_unreadable_or_stalled_ps_refuses(candidate, error):
-    candidate.error = error
-    with pytest.raises(metadata.MetadataUnknown):
-        observed(candidate)
+@pytest.mark.parametrize(
+    "birth,expected",
+    [
+        (0.5, "Thu Jan  1 00:00:00 1970"),
+        (951827696.999999, "Tue Feb 29 12:34:56 2000"),
+        (1709251199.9, "Thu Feb 29 23:59:59 2024"),
+        (2147483647.999999, "Tue Jan 19 03:14:07 2038"),
+        (4102444800.5, "Fri Jan  1 00:00:00 2100"),
+    ],
+)
+def test_exact_kernel_seconds_UTC_C_day_padding(candidate, monkeypatch, birth, expected):
+    candidate.identity = ProcessIdentity(42, birth)
+    # Locale/timezone APIs are not used or mutated by the reader.
+    import locale
 
-
-def test_failed_ps_exit_refuses(candidate):
-    candidate.code = 1
-    with pytest.raises(metadata.MetadataUnknown):
-        observed(candidate)
+    monkeypatch.setattr(locale, "setlocale", lambda *args: pytest.fail("global locale mutation"))
+    monkeypatch.setattr(time, "tzset", lambda: pytest.fail("global timezone mutation"))
+    monkeypatch.setenv("TZ", "Pacific/Honolulu")
+    assert observed(candidate)[0] == expected
+    assert candidate.live == [candidate.identity, candidate.identity]
 
 
 def test_changed_exact_process_birth_refuses(candidate, monkeypatch):
@@ -97,17 +118,24 @@ def test_changed_exact_process_birth_refuses(candidate, monkeypatch):
         observed(candidate)
 
 
-def test_unknown_binary_and_expired_deadline_precede_ps(candidate, monkeypatch):
+def test_unknown_binary_and_expired_deadline_refuse_before_formatting(candidate, monkeypatch):
     monkeypatch.setattr(metadata, "executable_hashes", lambda: set())
     with pytest.raises(metadata.MetadataUnknown):
         observed(candidate)
     with pytest.raises(metadata.MetadataUnknown):
         metadata._process(42, time.monotonic())
-    assert candidate.calls == []
+    assert candidate.calls == [42]
+    assert candidate.live == [candidate.identity]
 
 
 @pytest.mark.parametrize(
-    "field,value", [(None, None), ("procStart", "12345"), ("pidDomain", "linux::fixture")]
+    "field,value",
+    [
+        (None, None),
+        ("procStart", "12345"),
+        ("missing_procStart", None),
+        ("pidDomain", "linux::fixture"),
+    ],
 )
 def test_published_mac_record_requires_native_domain_and_token(tmp_path, monkeypatch, field, value):
     home = tmp_path / "profile"
@@ -125,7 +153,9 @@ def test_published_mac_record_requires_native_domain_and_token(tmp_path, monkeyp
         cwd=str(tmp_path),
         status="idle",
     )
-    if field:
+    if field == "missing_procStart":
+        del record["procStart"]
+    elif field:
         record[field] = value
     (folder / "42.json").write_text(json.dumps(record))
     monkeypatch.setattr(metadata, "sys", SimpleNamespace(platform="darwin"))
@@ -171,5 +201,14 @@ def test_real_ordinary_python_identity_uses_native_ps_string(monkeypatch):
         metadata._darwin_process(os.getpid(), time.monotonic() + 5)
     monkeypatch.setattr(metadata, "executable_hashes", lambda: {checksum})
     result = metadata._darwin_process(os.getpid(), time.monotonic() + 5)
-    assert metadata.valid_proc_start(result[0])
-    assert result[1:] == ("darwin", checksum, Path.cwd())
+    oracle = subprocess.run(
+        ["/bin/ps", "-o", "lstart=", "-p", str(os.getpid())],
+        env={**os.environ, "LC_ALL": "C", "TZ": "UTC"},
+        capture_output=True,
+        check=True,
+        timeout=1,
+    )
+    assert result[0] == oracle.stdout.decode("ascii").strip()
+    assert not oracle.stderr and metadata.valid_proc_start(result[0])
+    assert result[1:4] == ("darwin", checksum, Path.cwd())
+    assert result[4] == psutil.Process(os.getpid()).create_time()

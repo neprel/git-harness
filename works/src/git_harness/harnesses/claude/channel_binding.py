@@ -163,7 +163,7 @@ def ending(sid, cwd, timeout):
     # Verify the actual executable/PID domain even when Native has removed its
     # session publication during shutdown. SID authority remains the existing
     # registration's independently checked original Native scope, not hook JSON.
-    _, _, _, observed_cwd = metadata._process(identity.pid, budget.deadline)
+    observed_cwd = metadata._process(identity.pid, budget.deadline)[3]
     if observed_cwd.resolve() != cwd:
         return None
     home = storage.native_home(environment)

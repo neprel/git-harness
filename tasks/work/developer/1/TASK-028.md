@@ -4715,3 +4715,171 @@ or generic ps framework. Report simpler supported option if found.
 ### procStart source-only environment candidate ready for consultation — developer/1
 
 [Findings/repro/limits](../../../../probes/TASK-028/claude-procstart-confinement-investigation.md), sourcefacts and ordinarycontrols linkedthere. ExactpinnedFl/P bareps/CUTC/1s errors->undefined/fieldoptional; identityguard remainsrequired. Currentprofile ordinarysameenv systempsEPERM1/shell126 while samePIDkernelpsutil/sysctlPASS; outsideps tokenexactkernelbirthCUTC. Byteidentical owner0755pscopy exits-9 outside+inside, rejected/no resign/escape/profilechange.3456date-padding-zone-fraction controlsPASS. Manager's nextcandidate PROBEONLY exactargv sameUIDkernelbirth pshelper: real/bin/ps outside SAMEconfinedchildbeforeafter independentlyequalshelperoutside+inside within1s; invalid11zeroqueries/foreignchangedUIDchangedbirthnonfinite/deadrefusalsPASS/staticmax2PIDbirthUIDreads. Initialfirsthelperoutside1sTIMEOUT retained separately/causeUNKNOWN; laterfullpasses sameoriginal1sbound, no budgetedit/Native. Needoriginalreviewersourceconsultation+managerselection BEFOREfixture/runtimeedit/actual. No product change/Nativefileinjection/newdependency/guarddrop. Allpriorproof retained/LICENSEfac6/028WORK/016held/cycleblockedClaude.
+
+
+### ProcStart candidate independent source consultation — reviewer/1
+
+QUALIFIED FEASIBILITY c544; NOTimplementation/selection/Native-ready.
+[Consultation](../../../../probes/TASK-028/claude-ps-consultation-review.md)+JSON:
+independentrealPSoutside/sameconfinedchild privatehelperinside-outside exacttoken
+1s/twoenv/11invalidzeroquery/UID-birth-race refusals/3456CUTC/Ruff4 PASS; source
+member+5regions ASDATA reverified/directconfinedsystemPS EPERM reproduced.
+FIRSThelper1s timeout UNKNOWN/laterPASS NOTcoldreliability. Recommendmanager
+ONEboundedprivateordinaryknownPIDpreflight beforeNative/failclosed/no warmup-
+retryloop/sameNative1s; pairedreader deriveALREADYkernelbirthCUTC withfullprecise
+identity/hash/cwd/UID/resnapshots/token-equality intact. NO metadata injection/
+profileweakening/newdep/Nativequery; exactcoherentimplementation review nextIF
+selected. LocalARMcounter NOThostedcause/Claudeacceptance. Currentallproofs+
+FAILs retained/NOcycle/028WORK/016held. AppendUNSTAGED preserve.
+
+
+### Claude qualified two-part procStart compatibility selected
+
+Select c544/2915 feasibility scope for implementation. Test-private exact pinned
+ps argv helper reads REAL same-UID kernel birth; ONE ordinary known-PID preflight
+under same profile before Native with TOTAL native1s bound, fail closed/no retry
+or warmup loop/bound increase. First old helper timeout remains unexplained,
+later pass not cold reliability guarantee. Product Darwin reader formats EXACT
+C/UTC whole-second lstart from ALREADY captured kernel birth, retaining full
+precision identity/liveness/UID/hash/cwd/stable-file/process-resnapshot and
+Native-published-token equality. Linux unchanged. No field injection/fallback/
+guard skip/OS exemption/dependency/census/public environment default/framework/
+artifact family. Ordinary exact token/padding/locale/refusal/read counts and
+preflight failure means NO Native controls plus coherent source to original
+reviewer before one actual Claude. Local ARM feasibility not hosted physical
+cause or all-case success claim. TASK028 WORK/TASK016 held.
+
+
+### Selected ps compatibility implementation in verification — developer/1
+
+Manager selected TWOpart after2915consultation. ProductDarwinreader substitutes ONLYCUTCrepresentation ofalreadycapturedfullkernelbirth forforbiddenps; Nativepublishedtoken equality/fullidentity-live/hash/cwd/file-process guards unchanged. TestprivateexactargvsameUIDrealbirthhelper installedonlyMac3capsules/Linuxunchanged; runnerONEpreflightbeforepytest, sameprofile/privatePATH/currentordinaryPID, oneindependentordinarybirthquery, expectedasctime/gmtimeCUTC equality/helperTOTAL1s/failclosed/no retries.65initialfocusedPASS; expanded243PASS afterstdouttransportunit isolatesnewpreflightboundary(owncallorder/refusaltests). Initial243focus1FAIL oldstdouttestimplicitlyranrealpreflight; pre-stubfull4354PASS2FAIL130.44 retained. Firstactualsourceordinarycontrol failedbeforeREADY/errorunavailable, nextpassed oldreaderEPERM/newreaderrealoutsidePSoracle, savedprefinalrepeatFAILEDwithclosedTimeoutExpired+IsolationUnavailable; no causalclosure/coldreliability. Strengthenedindependentexpectedtoken guard nowunderfinalverification; noNative/timeoutincrease/profilechange.
+
+Selectedstrongpreflight source ordinary ONEattempt FAILED: TimeoutExpired+IsolationUnavailable/noREADY/exit4, before reader/Native. Savedclaude-ps-implementation-ordinary-observation.json; NOretry onthisversion. Expectedtoken nowindependentoneknownordinarykernelread+asctime/gmtime; privatebarePATH/helper1s. Thus prerequisite correctness failsclosed verified, actualprerequisitePASS NOTclaimed. Earlierfull4356PASS131.19/90.68 wasbeforethisguardstrengthening; finalcoherentfullpending. Continueindependent full/package/sourcechecks; originalreview+manager disposition needed on unresolved1s latency, no actualdispatch.
+
+
+### Smaller compiled ps source-only candidate ready for consultation — developer/1
+
+[Candidate/limits/repro](../../../../probes/TASK-028/claude-ps-compiled-candidate.md), [firstsuccessfultruth](../../../../probes/TASK-028/claude-ps-compiled-candidate-observation.json), [timeoutscope](../../../../probes/TASK-028/claude-ps-timeout-scope.json). Existingfinalchildexit1/noREADY +closedTimeoutExpired/IsolationUnavailable+exactsource isolateINNERhelper1s, NOToutercapture; rawexceptionargv notretained/physicalcauseUNKNOWN/no repeat. Existingclang17/SDK26.2/headeravailability verified/noinstall.33lineC PROBEONLY exactargv/sameUIDREALkernelbirth2knownPIDreads/fullsec+usecresnapshot/CUTC. Independentreal/bin/ps OUTSIDE SAMEconfinedordinarychildbeforeafter ==candidateprivatebarePATH outside+inside originalTOTAL1s/bothenv; first547.198ms/inside30.751/other3.747+8.773. Unknown/dead/foreignUID/UID-sec-usecrace refusal/11invalidZEROread controlsPASS. FirstcompilemissingSDKroot corrected -isysroot existingSDK(noinstall). NOCfixture/productselection/integration/Native yet; needsoriginalconsultation+managerselection. PythonTWOpart code underverification remainsprereqblocked; coherentfull4356PASS1FAIL132.31/90.68 unmodifiedtmuxPythonwrapper1stimeout, isolatedsameoriginaltest1PASS7.47; oldfailuresretained/no test/productboundedit.
+
+PythonTWOpart currentverification concrete: [implementation/limits](../../../../probes/TASK-028/claude-ps-implementation.md)+[structuredverification](../../../../probes/TASK-028/claude-ps-implementation-verification.json). Freshwheel184fa32c/sdist4c7729b3 all111runtimebytesEXACT/isolated29checksPASS (initialsnapshotmissingtests corrected/initialerrorretained). Ruffformat10/5wholeAST/workflowlint/mapPASS. Coherentfull4356PASS1FAIL132.31/90.68 originalUNCHANGEDtmuxfakePython1s timeout; sameisolated1PASS7.47; fullNOTPASS/physicalcauseUNKNOWN/no boundedit. FinalPythonpreflightFAILED innerhelper1s/noNative/no retry, noactualreadyclaim. ManagerrequestedCcandidateconsultationbeforeselection; Cstillprobeonly/sourceformatterseparatelyreviewable.
+
+
+### Owner steering: C proposal WITHDRAWN, branch STOPPED — developer/1
+
+Managerwithdraws own C/clang evaluation proposal afterownersteering. No further C work/compilerinstall/integration/Native; preserveallordinaryevidence/peerwork. [Exactcurrentfiles/timeout/shortproposal](../../../../probes/TASK-028/claude-ps-stop-state.md). CscopeONLY4probeartifacts/33line ownC+controller+result+WITHDRAWNnote; privatebinariescleaned/no dependencyinstall/neverworksfixtureorproduct. EarlierselectedPythonTWOpart dirty7tracked+3newworksfiles preserved/unaccepted; no revert/cleanup/commit/push performed. Timeout INNERhelper1s bysavedchildexit1/noREADY/classes+source, notoutercapture; rawargvunretained/physicalcauseUNKNOWN/no repeat. Chosenprofile network-onlyallowdefault stillcausesobservedstockps execEPERM althoughkernelinfoallowed; process-execconstraint NOTapprovedproductrequirement. No VERIFIED Native alternative yet. Recommendmanager/owner choose/testsetupboundary usingunmodifiedNative+stockutilities and existingVM/OSnetwork-only mechanism IFfeasible; mechanismavailabilitynotverified/materialreviewbeforecommands. No unconfinedNative/proxy-onlypass/guarddrop/newworkaround. Continueonlyindependentunchangedauthorizedchecks/028WORK/016held/LICENSEfac6.
+
+
+### Owner simplicity steering: stop helper escalation
+
+Owner questioned C/clang complexity; manager owns that proposal and withdrew
+it. Developer confirms C existed only in four probe artifacts, no product/
+fixture integration or dependency install; temporary binaries removed. Earlier
+Python two-part unaccepted dirty work preserved, no rollback of peer/owner
+changes. Native one-second limit originates in pinned Claude ps subprocess
+timeout1000; our chosen confinement blocks system setuid ps. Do not escalate
+to VM/firewall/users/OS infrastructure, further helper work, Native run or test
+boundary changes. Read-only trace of actual requirements/optional Native token
+versus independently verified OS birth is allowed; no guard/interface change
+or acceptance without concrete minimal owner-reviewed scope. Four accepted
+components remain; Claude/cycle/release unresolved, TASK028 WORK/TASK016 held.
+
+
+### Owner steering applies to whole workaround escalation — developer/1
+
+Latest manager instruction supersedes earlierC-onlystop/VMnetwork-boundaryrecommendation: NO furtherhelpers/VM-firewall-newuser-OSinfrastructure/testboundarychange/newNative/productguard-interfacechange orassumedacceptance. PreserveunacceptedPythonDIRTYcode/withdrawnCprobe/allordinaryevidence/peerwork. Onlyread-onlyminimumrequirementtrace NativeoptionalprocStart vs alreadyverifiedOSPIDbirth ifuseful. EmbeddedNative1000ms ps bound upstreamfact, notownernewscope. Optionalfielddoesnotwaiverequiredbirth/stalerecordbinding; no guarddrop authorized. No furtherimplementation/checkrerunperformed.
+
+
+### Normal task resumed: minimal reader requirement trace — developer/1
+
+Manager lifts overbroadnormalworkstop afterownerresume; C/clang/helperescalation staysWITHDRAWN. Priorityread-only FEATURE008R1/R7+CHANGE011 trace: OPTIONALNativeprocStart vs ALREADYverifiedkernelPIDbirth, actualrecord-currentprocessbinding/staleness/PIDreuse/SIDcwdUIDhash/stableread/receipt/originalauthority. CoordinateoriginalreviewerNOW; short2-3sentence minimumdelta+counterexample/guardproof ormaterialconflict. No newpshelper/profilechange/Native/implementationyet. Currentcode/evidencepreserved; taskremainsWORK.
+
+
+Read-only minimumreadertrace: [requirements/candidate/counterexample](../../../../probes/TASK-028/claude-optional-procstart-requirement-trace.md). FEATURE008R1/R7+CHANGE011 requireactualbirth/currentrecordfacts notliteralprocStart. Skipfieldunsafe: PIDreuse/sameSIDcwdpin oldrecordstable/currentbirthstable stillpasses. CandidateMacABSENTonlyfreshpublication Native startedAt+stablefiletimestamps vsALREADYcapturedFULLkernelbirth; presenttokenmismatch remainsrefusal/no arbitrarywindow/nohelpers/query/Linuxchange. Freshness equivalence notyetproved/selected; sourceDate.now+inPlace meansinodebirthagealoneinvalid. ExactactualstartedAtunretained. OriginalreviewerconsultedNOW; keepreceipt/UIDpin/stablefile-process/importwriter guards. No productedit/Native duringtrace.
+
+
+Reviewer read-only optional-start [candidate](../../../../probes/TASK-028/claude-optional-start-review-proposal.md): Native startedAt=Date.now is generation, inPlace means inodebirth unsuitable. Preserve fullkernelidentity+current stablefile/process proof; absent-only Darwin candidate needs generation-after-current-birth binding from existing Native timestamp+capturedwrite stamps, no tolerance/clock guess or unconditionalskip. Fresh-vs-stalePID/ambiguoustime/changedsnapshot counter and _writers consistency trace needed; proposalNOTselected/no productedit/newNative/helper/OSworkaround.
+
+
+Optional-start read-only proposal clarified: no extra agewindow/clockservice/securityrequirement. Absent-onlyDarwin candidate withinexistingtimestampmodel: fullkernelbirth < Native.startedAt_generation <= min(ALREADYstablefilemtime,ctime), no coarsening identity/tolerance; presentmismatchrefuses/Linuxsame. Pure-data current-vs-samePIDstale/touchedstale/coarse/malformed/write-order counter PASS withzeroqueries; NOTactualtimestamp/prodproof. See linkedproposal+claude-optional-start-freshness-counter.json; managerselection/coherentimplementation controls pending.
+
+
+### Minimum native-free optional-token Darwin binding selected
+
+Conditional on pinned producer startedAt units/lifecycle proof, select small
+Darwin-only missing-procStart rule: FULL kernel process birth < Native startedAt
+generation <= min(ALREADY captured stable file mtime,ctime), exact common units,
+no identity rounding/tolerance/freshness window or added clock/PID queries.
+Present invalid/mismatched token NEVER falls back; Linux behavior unchanged.
+Retain all UID/pin/SID/cwd/profile/stable file-process/receipt/original-owner
+guards. Reader formats exact C/UTC token from already captured kernel birth,
+removing absolute ps call; same rule in import writers, missing PID not inactive.
+No C/Python ps helper/profile/OS/dependency/framework/Native-file injection.
+Fresh and old-record/new-PID even touched-file, missing/coarse/write-future/
+mutation/units/PIDreuse/full guard controls plus original reviewer exact source
+before actual. If units/lifecycle cannot prove binding or clock semantics create
+materially weaker requirement, report owner before edit. Unaccepted helper work
+remains history, not integrated; TASK028 WORK/TASK016 held.
+
+
+Conditional manager selection received: DarwinABSENTonly fullkernelbirth<Native.startedAtgeneration<=min(stablemtime,ctime), exactunits/no tolerance/window/newqueries, importwriterconsistency/allguards. BEFOREEDIT materialequivalence question identified in puredata: freshhistory and oldPIDfile+clockrollback/PIDreuse can yield IDENTICALcurrentbirth/generation/write-stamp/SIDcwdUIDpin observations; oldpublishedbirthwoulddistinguish. No OSclockexperiment/newthreatframework/Native. Originalreviewerasked whetherthisambiguity requiresownerdecision; reportmanagerbeforeedit asselectedinstructionrequires. Units/lifecycle sourceDate.now andinPlacealreadyverified; no productcodeeditsyet.
+
+
+### Material optional-token clock ambiguity: owner decision prepared
+
+Developer's identical-observations fresh/stale histories show that chronological
+generation freshness is not equivalent to the original token check when clock
+rollback combines with PID reuse. No fallback implemented. Manager corrected
+earlier equivalent-guarantee claim and drafted a PENDING owner decision in the
+EXISTING CHANGE011: Darwin-only practical missing-token rule plus exact stated
+limitation, all OS identity/other guards and receipts retained, present mismatch
+refuses/Linux same/no helpers. Original reviewer verifies the concrete proposal
+before owner decision; no new change artifact/process. Implementation requires
+owner approval under root specification lifecycle. Independent accepted work
+remains, no all-task stop; Claude/cycle release currently blocked on this choice.
+
+
+### Optional-start exact-equivalence counter / pending owner decision — developer/1
+
+[Three-sentence tradeoff/source-units/lifecycle](../../../../probes/TASK-028/claude-optional-start-owner-decision.md)+[puredata counter](../../../../probes/TASK-028/claude-optional-start-clock-order-counter.json). Originalreviewercandidate functionaccepts BOTHidenticalfactshistories: freshcurrentbirth200.2/gen210/write212 andOLDprocess100.1/gen210/write212/crash213 +clockback200+NEWsamePIDbirth200.2/observe215. Oldpublishedbirthwouldrefuse; no unqualifiedequivalenceclaim. Ordinaryoldgeneration150<newbirth200.2 correctlyrejects. ZEROclock/process/Nativequeries/changes. Date.nowUTCms andproducerinPlacegeneration(notbirth) sourceverified; actualhostedtimesunretained. Managerprepares PENDINGamendment inEXISTINGCHANGE011; doNOTimplementuntiloriginalsource-review+ownerdecision. Allotherguards/receipts/importsealedrulesretained; nohelpers/framework/infrastructure/window/newNative.
+
+
+Reviewer/1 independent optional-token verdict: timestamp equivalence DISPROVED
+by identical fresh vs old-record/clock-rollback/PID-reuse histories; executable
+pure-data counter reproduces both accepted, zero OS/Native queries. Pending
+CHANGE-011 final optional-token amendment REVIEW PASS as complete/coherent
+owner-decision proposal ONLY, not policy approval or implementation permission.
+Specific weaker stale-record case explicit; present bad token/Linux/all other
+identity/receipt/import guards retained. See reviewer proposal and counter in
+probes/TASK-028. Existing approvals/findings preserved; no product edit, no Native,
+TASK028 WORK/TASK016 held. Task append left unstaged for peer metadata ownership.
+
+
+### Owner accepts optional-token clock/PID limitation — manager/1
+
+2026-12-03 owner explicitly accepts: «при переводе часов назад и повторном PID
+может принять старую запись за новую — принимаем, это редкий случай». Existing
+CHANGE011 amendment now APPROVED (proposal independently reviewed42541d81),
+implementation/actual acceptance still pending. Implement minimum Darwin-only
+missing-procStart generation freshness: full OS birth < Native startedAt <=
+min(stable file mtime,ctime), exact units/no added window; present invalid or
+mismatched token refuses/Linux unchanged. Derive native C/UTC representation
+from already captured full kernel birth without system ps; retain full identity/
+UID/pin/SID/cwd/profile/stable-process/file/receipt/original-owner and import
+sealed/missing-PID rules. No C/helper/compiler/profile relaxation/file injection/
+new dependency/framework. Remove rejected ps helper integration from selected
+product/fixture diff while preserving probes/history/peer files. Focused ordinary
+fresh/stale/present/missing/units/clock-counter limitation and all guard/consistent
+writer controls plus original reviewer coherent source verdict precede ONE
+manager-hosted Claude three-case validation. No repeated owner confirmation.
+Update current Claude requirement limitation at implementation acceptance;
+TASK028 WORK/cycle actual gated Claude, TASK016 held.
+
+
+### Owner-approved minimum optional-token implementation in verification — developer/1
+
+ApprovedCHANGE011 risk applied ONLYDarwinABSENTprocStart: fullalreadycapturedOSbirth<Nativeintgeneration<=min(ALREADYcapturedstablemtime/ctime), exactrationalcomparison/coarseequalfloat-msboundaryunknown; presentbadneverfallback/Linuxsame. _read_snapshot exposesoriginalfstats/noextraIO/_process retainsfullbirthfifthprivatevalue; channelendingonlyindexcwd/privateObservationunchanged. _writerssameguard/capturedstamps/fullbefore-afterbirthwitness; absenttoken+missingPID remainsunknown/sealedhistoryretained. RemovedONLYownrejectedhelperintegrationfromrunner/3capsules/unitstub+3newfiles afterarchivingexactpatch inprobes; Nativefixtures/workflows/support/budgets/pins EXACT2915/nohelpers/compile/profile/deps.833ClaudeunitsPASS14.03/targeted252+113PASS; initialtuple-testexpectationsandfloatboundaryeditassertions corrected, no Native. Fullportablecurrentrunning. SourceAST/readprimitive/Linux/channel/observe guard controlsPASS; no extra clock/PID/filequeries, acceptedclockcounter explicitlypositive/noequivalenceclaim. Originalcoherentreview beforemanageractual; no ownerconfirmationneeded.
+
+
+### Approved minimum optional-token source submission — developer/1
+
+[Implementation/repro/limits](../../../../probes/TASK-028/claude-optional-start-implementation.md), [verification](../../../../probes/TASK-028/claude-optional-start-verification.json), [sourcecontrols](../../../../probes/TASK-028/claude-optional-start-source-controls.json). OwnerapprovedCHANGE011/8e479277: DarwinABSENTonlyfullbirth<Nativeintgeneration<=min(ALREADYcapturedstablewrites), presentbadrefuses/Linuxsame. Acceptedclockrollback+PIDreusecounterexplicitpositive; no exactequivalenceclaim. KernelCUTC(noabsoluteps)/fullprivatebirth, originalreadprimitiveIOunchanged/stamps exposed; metadata+importwriterssamerule/fullfractionalbeforeafterwitness/missingPIDunknown/sealedprefix+receipts preserved. RuntimeONLY3modules/channelendingcwdindex/Observationunchanged. Rejectedhelperintegrationarchivedexactownpatch+removedonlyownrunner/3capsules/stub/newhelperfiles; currentNativefixtures/scripts/support/.github/pins/profile/budgets exact2915/no compiler/helper/deps/query/injection.4376fullPASS18NativeDeselected61warnings90.70%126.09/833ClaudePASS14.03/53newoptionalcases+owningwritercontrols/Ruffformat6/wholeprimitive-Darwin-observe-channel-LinuxAST/map/workflowlintPASS. Freshwheelf11690d1/sdist87b90578/all111runtimebytesEXACT/29isolateddistchecksPASS. Initialordinarytupleassertions/coarseguardinsertionfailures correctedbeforefinal; allolderFAILs/prototypesretained. ORIGINALreviewer coherentacceptance next BEFOREONEmanageractual; prior47135916573still3FAIL/Codexc085+Agy+OC+Piaccepted/no replay/cycleGATEDClaude/028WORK/016held/LICENSEfac6/peerappends preserved. Currentrequirementlimitation syncONimplementationacceptance.

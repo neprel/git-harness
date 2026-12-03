@@ -1,0 +1,23 @@
+{
+  "existing_observation": "claude-ps-implementation-ordinary-observation.json",
+  "child_exit": 1,
+  "ready_marker_received": false,
+  "existing_error_classes": [
+    "TimeoutExpired",
+    "IsolationUnavailable"
+  ],
+  "scope_by_source": "inner ps_compat.preflight subprocess helper call timeout=1, before READY",
+  "outer_scope": "outer child.communicate(timeout=2) returned normally in READY failure branch, not a parent TimeoutExpired",
+  "exact_raw_exception_cmd_and_timeout_values_retained": false,
+  "source_command_shape": [
+    "ps",
+    "-o",
+    "lstart=",
+    "-p",
+    "CURRENT_ORDINARY_PID"
+  ],
+  "source_timeout_seconds": 1,
+  "physical_latency_cause": "unknown",
+  "new_preflight_invocations": 0,
+  "native_client_invocations": 0
+}

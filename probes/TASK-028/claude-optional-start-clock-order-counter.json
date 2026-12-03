@@ -1,0 +1,35 @@
+{
+  "candidate_source_sha256": "c252009797bc7dc844df265b6ae306e22f75dbd25a01c168b641c4db7ea21c2f",
+  "candidate_source": "review_optional_start_freshness.py::candidate",
+  "observed_fields_both_histories": {
+    "pid": 42,
+    "kernel_birth_ns": 200200000000,
+    "native_started_at_ms": 210000,
+    "stable_mtime_ns": 212000000000,
+    "stable_ctime_ns": 212000000000,
+    "sid_cwd_uid_pin_status": "same controlled constants; no actual Native values",
+    "native_procStart": "absent"
+  },
+  "histories": [
+    {
+      "name": "fresh-current",
+      "timeline": "current process born200.2s, Native publication generation210s/write212s, observation215s",
+      "actual_record_belongs_to_current_process": true,
+      "candidate_accepts": true
+    },
+    {
+      "name": "stale-after-clock-rollback-and-PID-reuse",
+      "timeline": "OLD process born100.1s/publication210s/write212s/crash213s; wall clock set back200s; NEW samePID born200.2s, observe215s before new publication",
+      "actual_record_belongs_to_current_process": false,
+      "candidate_accepts": true
+    }
+  ],
+  "old_published_birth_if_available": "old100.1s differs from current200.2s, so exact field comparison would reject stale history",
+  "ordinary_old_generation_before_new_birth": "candidate correctly rejects; does not distinguish rollback history",
+  "source_units": "Native Date.now epoch milliseconds; kernel full birth seconds represented here by exact synthetic ns; captured write stamps ns",
+  "actual_clock_changes": 0,
+  "actual_timestamp_values_reconstructed": false,
+  "process_or_Native_queries": 0,
+  "Native_client_invocations": 0,
+  "conclusion": "candidate is not unqualified exact-equivalent binding; conditional freshness is owner amendment decision, not implementation authorization"
+}

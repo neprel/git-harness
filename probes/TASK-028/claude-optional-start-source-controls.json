@@ -1,0 +1,15 @@
+{
+  "baseline": "2915f41a",
+  "checks": {
+    "read_primitive_whole_AST_unchanged_IO_only_existing_stat_returned": true,
+    "Darwin_whole_function_reversed_only_CUTC_and_retained_full_birth": true,
+    "observe_whole_function_reversed_only_start_guard_Mac_stamp_snapshot": true,
+    "Linux_process_directories_pin_domain_token_grammar_AST_exact": true,
+    "Observation_schema_exact": true,
+    "missing_token_predicate_has_zero_clock_PID_filesystem_client_queries": true,
+    "channel_binding_whole_module_only_private_tuple_cwd_index": true,
+    "import_activity_whole_Linux_module_AST_exact_after_Mac_branch_elision": true,
+    "no_rejected_helper_integration_workflow_fixture_profile_pin_budget_changes": true
+  },
+  "Native_client_invocations": 0
+}

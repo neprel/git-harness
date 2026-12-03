@@ -1,0 +1,76 @@
+{
+  "compiler_already_available": true,
+  "compiler_version": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+  "system_headers_already_available": true,
+  "platform": "darwin",
+  "architecture": "arm64",
+  "sdk": "MacOSX26.2.sdk",
+  "source_sha256": "5783d8701f996c3555d4393b90c279f35606bcdc46f434fad76e1a674d60f6d6",
+  "private_binary_sha256": "e9d4c3cb90fabbfe2e14cbc16a745805f6796060925c885579447d775160ce5c",
+  "preserved_first_successful_control_output_without_repeat": true,
+  "ordinary_truth_cases": [
+    {
+      "fixture": "ordinary",
+      "profile": "none",
+      "exact_real_system_ps_token": true,
+      "helper_total_wall_under_one_second": true,
+      "elapsed_milliseconds": 547.198
+    },
+    {
+      "fixture": "ordinary",
+      "profile": "current",
+      "exact_real_system_ps_token": true,
+      "helper_total_wall_under_one_second": true,
+      "elapsed_milliseconds": 30.751
+    },
+    {
+      "fixture": "channels",
+      "profile": "none",
+      "exact_real_system_ps_token": true,
+      "helper_total_wall_under_one_second": true,
+      "elapsed_milliseconds": 3.747
+    },
+    {
+      "fixture": "channels",
+      "profile": "current",
+      "exact_real_system_ps_token": true,
+      "helper_total_wall_under_one_second": true,
+      "elapsed_milliseconds": 8.773
+    }
+  ],
+  "negative_shim_controls": [
+    {
+      "case": "valid",
+      "known_pid_kernel_reads": 2,
+      "refusal_or_real_shape_control": true
+    },
+    {
+      "case": "read_error",
+      "known_pid_kernel_reads": 1,
+      "refusal_or_real_shape_control": true
+    },
+    {
+      "case": "foreign_uid",
+      "known_pid_kernel_reads": 1,
+      "refusal_or_real_shape_control": true
+    },
+    {
+      "case": "changed_uid",
+      "known_pid_kernel_reads": 2,
+      "refusal_or_real_shape_control": true
+    },
+    {
+      "case": "changed_seconds",
+      "known_pid_kernel_reads": 2,
+      "refusal_or_real_shape_control": true
+    },
+    {
+      "case": "changed_microseconds",
+      "known_pid_kernel_reads": 2,
+      "refusal_or_real_shape_control": true
+    }
+  ],
+  "invalid_argv_zero_kernel_reads": 11,
+  "native_client_invocations": 0,
+  "limits": "probe-only existing system compiler; local ARM, not selected fixture/product implementation or hosted Intel proof; no dependency install/profile change"
+}

@@ -25,6 +25,7 @@ pytestmark = pytest.mark.unit
 def imported(workspace, monkeypatch):
     # Existing records model Linux token/domain independently of the test host.
     monkeypatch.setattr(metadata, "sys", SimpleNamespace(platform="linux"))
+    monkeypatch.setattr(import_activity, "sys", SimpleNamespace(platform="linux"))
     event = PortableEvent(
         "import-1",
         Provenance("fixture", "source", 0),
@@ -103,6 +104,7 @@ def test_darwin_published_writer_uses_its_native_domain_and_birth_token(
 ):
     start = "Thu Dec  3 11:00:00 2026"
     monkeypatch.setattr(metadata, "sys", SimpleNamespace(platform="darwin"))
+    monkeypatch.setattr(import_activity, "sys", SimpleNamespace(platform="darwin"))
     pid = 987654321 if case == "dead" else os.getpid()
     publish(
         imported,
@@ -242,3 +244,75 @@ def test_private_directory_or_file_permission_change_is_unknown(imported):
 
 def test_zero_timeout_never_returns_inactive(imported):
     assert managed.probe(replace(imported.request, timeout=0)).available is None
+
+
+@pytest.mark.parametrize(
+    "case", ["fresh", "stale", "present-bad", "missing-generation", "dead", "clock-limit"]
+)
+def test_owner_approved_Darwin_optional_writer_rule_retains_sealed_activity(
+    imported, monkeypatch, case
+):
+    monkeypatch.setattr(metadata, "sys", SimpleNamespace(platform="darwin"))
+    monkeypatch.setattr(import_activity, "sys", SimpleNamespace(platform="darwin"))
+    path = publish(imported, 42, pidDomain="darwin", startedAt=100001)
+    record = json.loads(path.read_bytes())
+    del record["procStart"]
+    birth, mtime = 100.000123456, 100002000000
+    if case == "stale":
+        birth, record["startedAt"], mtime = 200.654321, 150000, 202000000000
+    elif case == "present-bad":
+        record["procStart"] = "bad"
+    elif case == "missing-generation":
+        del record["startedAt"]
+    elif case == "clock-limit":
+        birth, record["startedAt"], mtime = 200.2, 210000, 212000000000
+    path.write_text(json.dumps(record))
+    os.utime(path, ns=(mtime, mtime))
+    monkeypatch.setattr(import_activity.psutil, "pid_exists", lambda pid: case != "dead")
+    monkeypatch.setattr(
+        metadata,
+        "_process",
+        lambda pid, deadline: (
+            "Thu Jan  1 00:01:40 1970",
+            "darwin",
+            "pin",
+            imported.native.launch_directory,
+            birth,
+        ),
+    )
+    before = imported.native.history_path.read_bytes(), path.read_bytes()
+    result = managed.probe(imported.request)
+    assert result.available is (True if case in {"fresh", "clock-limit"} else None)
+    assert not result.safe_terminal
+    assert before == (imported.native.history_path.read_bytes(), path.read_bytes())
+
+
+def test_Darwin_optional_writer_cannot_bypass_missing_sealed_projection(imported, monkeypatch):
+    monkeypatch.setattr(metadata, "sys", SimpleNamespace(platform="darwin"))
+    monkeypatch.setattr(import_activity, "sys", SimpleNamespace(platform="darwin"))
+    storage._sidecar_path(imported.home, imported.native.session_id).unlink()
+    assert managed.probe(imported.request).available is None
+
+
+def test_Darwin_full_fractional_writer_birth_change_is_unknown(imported, monkeypatch):
+    monkeypatch.setattr(metadata, "sys", SimpleNamespace(platform="darwin"))
+    monkeypatch.setattr(import_activity, "sys", SimpleNamespace(platform="darwin"))
+    path = publish(imported, 42, pidDomain="darwin", startedAt=100001)
+    record = json.loads(path.read_bytes())
+    del record["procStart"]
+    path.write_text(json.dumps(record))
+    os.utime(path, ns=(100002000000, 100002000000))
+    monkeypatch.setattr(import_activity.psutil, "pid_exists", lambda pid: True)
+    births = iter((100.000123, 100.000124))
+    monkeypatch.setattr(
+        metadata,
+        "_process",
+        lambda pid, deadline: (
+            "Thu Jan  1 00:01:40 1970",
+            "darwin",
+            "pin",
+            imported.native.launch_directory,
+            next(births),
+        ),
+    )
+    assert managed.probe(imported.request).available is None

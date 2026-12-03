@@ -8,13 +8,13 @@ Only the pinned platform binaries are recognized; native acceptance is separate.
 
 from __future__ import annotations
 
+import datetime
 import hashlib
 import math
 import os
 import platform
 import re
 import stat
-import subprocess
 import sys
 import time
 from dataclasses import dataclass
@@ -126,20 +126,33 @@ def _darwin_process(pid, deadline):
         if checksum not in executable_hashes() or not cwd.is_absolute() or not cwd.is_dir():
             raise _unknown()
         _budget(deadline)
-        result = subprocess.run(
-            ["/bin/ps", "-o", "lstart=", "-p", str(pid)],
-            env={"LC_ALL": "C", "TZ": "UTC"},
-            capture_output=True,
-            timeout=min(1, deadline - time.monotonic()),
+        # Native ps lstart is C/UTC strftime %c of kernel birth tv_sec.
+        # Keep the already captured full-precision identity for both live checks.
+        value = datetime.datetime.fromtimestamp(int(identity.created_at), datetime.UTC)
+        weekday = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")[value.weekday()]
+        months = (
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec",
         )
-        if result.returncode != 0 or not 0 < len(result.stdout) < 256:
-            raise _unknown()
-        start = result.stdout.decode("ascii").strip()
+        start = (
+            f"{weekday} {months[value.month - 1]} {value.day:2d} "
+            f"{value.hour:02d}:{value.minute:02d}:{value.second:02d} {value.year:04d}"
+        )
         if not valid_proc_start(start) or process_alive(identity) is not True:
             raise _unknown()
         _budget(deadline)
-        return start, "darwin", checksum, cwd
-    except (OSError, ValueError, psutil.Error, subprocess.SubprocessError) as error:
+        return start, "darwin", checksum, cwd, identity.created_at
+    except (OSError, ValueError, OverflowError, psutil.Error) as error:
         raise _unknown() from error
 
 
@@ -153,6 +166,10 @@ def _directory(path, *, parent=None):
 
 
 def _read(directory, name):
+    return _read_snapshot(directory, name)[0]
+
+
+def _read_snapshot(directory, name):
     descriptor = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
     try:
         before = os.fstat(descriptor)
@@ -182,9 +199,39 @@ def _read(directory, name):
             or identity(after) != identity(current)
         ):
             raise _unknown()
-        return raw
+        return raw, identity(after)
     finally:
         os.close(descriptor)
+
+
+def _matches_start(record, process, stamp=None):
+    """Owner-approved Darwin missing-token generation check; not exact birth binding.
+
+    Clock rollback plus PID reuse may make a stale record satisfy this ordering.
+    Present tokens never fall back, and Linux keeps its published-token equality.
+    """
+    if sys.platform != "darwin" or "procStart" in record:
+        return record.get("procStart") == process[0]
+    generation = record.get("startedAt")
+    if (
+        type(generation) is not int
+        or generation <= 0
+        or len(process) != 5
+        or stamp is None
+        or type(process[4]) not in {int, float}
+        or not math.isfinite(process[4])
+        or process[4] <= 0
+    ):
+        return False
+    numerator, denominator = process[4].as_integer_ratio()
+    generated_ns = generation * 1_000_000
+    # Preserve every bit of OS birth; equal floating millisecond boundaries
+    # are ambiguous, not positive generation-after-birth evidence.
+    return (
+        numerator * 1_000_000_000 < generated_ns * denominator
+        and generated_ns <= min(stamp[-2:])
+        and process[4] != generation / 1000
+    )
 
 
 def observe(home: Path, pid: int, native_id: str, cwd: Path, timeout: float = 5) -> Observation:
@@ -217,7 +264,10 @@ def observe(home: Path, pid: int, native_id: str, cwd: Path, timeout: float = 5)
             sessions_fd = _directory("sessions", parent=home_fd)
             try:
                 name = f"{pid}.json"
-                raw = _read(sessions_fd, name)
+                if sys.platform == "darwin":
+                    raw, stamp = _read_snapshot(sessions_fd, name)
+                else:
+                    raw, stamp = _read(sessions_fd, name), None
                 record = _json(raw)
                 process = _process(pid, deadline)
                 if (
@@ -228,7 +278,7 @@ def observe(home: Path, pid: int, native_id: str, cwd: Path, timeout: float = 5)
                     or record.get("kind") != "interactive"
                     or record.get("entrypoint") != "cli"
                     or record.get("sessionId") != native_id
-                    or record.get("procStart") != process[0]
+                    or not _matches_start(record, process, stamp)
                     or record.get("pidDomain") != process[1]
                     or not isinstance(record.get("cwd"), str)
                     or record["cwd"] != str(process[3])
@@ -236,7 +286,13 @@ def observe(home: Path, pid: int, native_id: str, cwd: Path, timeout: float = 5)
                     or record.get("status") not in {"idle", "busy"}
                 ):
                     raise _unknown()
-                if _read(sessions_fd, name) != raw or _process(pid, deadline) != process:
+                if sys.platform == "darwin":
+                    current_raw, current_stamp = _read_snapshot(sessions_fd, name)
+                    if current_raw != raw or current_stamp != stamp:
+                        raise _unknown()
+                elif _read(sessions_fd, name) != raw:
+                    raise _unknown()
+                if _process(pid, deadline) != process:
                     raise _unknown()
                 current_home = home.lstat()
                 current_sessions = os.stat("sessions", dir_fd=home_fd, follow_symlinks=False)

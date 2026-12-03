@@ -1,0 +1,6 @@
+{
+ "stage": "first actual source preflight before ordinary reader",
+ "observed": "ready marker unavailable; preflight completion not verified",
+ "inner_error": "unavailable in first control; probe now records closed error classes",
+ "Native_client_invocations": 0
+}

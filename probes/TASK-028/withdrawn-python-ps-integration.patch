@@ -1,0 +1,421 @@
+diff --git a/works/scripts/run_native.py b/works/scripts/run_native.py
+index 87f9b0c3..7963f2b2 100644
+--- a/works/scripts/run_native.py
++++ b/works/scripts/run_native.py
+@@ -234,6 +234,15 @@ def main(argv=None):
+                 else [str(ROOT / "tests/native/test_pinned_version.py")]
+             )
+ 
++            if (
++                sys.platform == "darwin"
++                and args.client == "claude"
++                and args.suite in {"acceptance", "adapter"}
++            ):
++                from tests.native.claude.ps_compat import preflight
++
++                preflight()  # Once, before pytest can start any Native case.
++
+             junit = Path(tempfile.gettempdir()) / "native-junit.xml"
+             with tempfile.TemporaryDirectory(prefix="native-tests-") as directory:
+                 result = pytest.main(
+diff --git a/works/tests/native/claude/capsule.py b/works/tests/native/claude/capsule.py
+index 72ebe802..332cab0c 100644
+--- a/works/tests/native/claude/capsule.py
++++ b/works/tests/native/claude/capsule.py
+@@ -175,6 +175,10 @@ def exercise(request, monkeypatch, output, root):
+             CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1",
+             CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL="1",
+         )
++        if mac:
++            from tests.native.claude.ps_compat import install
++
++            install(workspace.bin / "ps")
+         report["audit_control"] = (
+             {"network_observation": "inherited macOS confinement verified"}
+             if mac
+diff --git a/works/tests/native/claude/channel_capsule.py b/works/tests/native/claude/channel_capsule.py
+index 985a665e..65b895f8 100644
+--- a/works/tests/native/claude/channel_capsule.py
++++ b/works/tests/native/claude/channel_capsule.py
+@@ -102,7 +102,9 @@ def exercise(request, monkeypatch, output, root):
+             )
+         environment = workspace.environment
+         environment.update(
+-            PATH=str(Path(sys.executable).parent) + ":/usr/local/bin:/usr/bin:/bin",
++            PATH=(str(workspace.bin) + ":" if mac else "")
++            + str(Path(sys.executable).parent)
++            + ":/usr/local/bin:/usr/bin:/bin",
+             TERM="xterm-256color",
+             LANG="C.UTF-8",
+             LC_ALL="C.UTF-8",
+@@ -128,6 +130,10 @@ def exercise(request, monkeypatch, output, root):
+                 "TMUX_PANE",
+             )
+         )
++        if mac:
++            from tests.native.claude.ps_compat import install
++
++            install(workspace.bin / "ps")
+         report["audit_control"] = (
+             {"network_observation": "inherited macOS confinement verified"}
+             if mac
+diff --git a/works/tests/native/claude/import_capsule.py b/works/tests/native/claude/import_capsule.py
+index 9fcff61e..05055974 100644
+--- a/works/tests/native/claude/import_capsule.py
++++ b/works/tests/native/claude/import_capsule.py
+@@ -191,6 +191,10 @@ def exercise(request, monkeypatch, output, root):
+             CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1",
+             CLAUDE_CODE_DISABLE_OFFICIAL_MARKETPLACE_AUTOINSTALL="1",
+         )
++        if mac:
++            from tests.native.claude.ps_compat import install
++
++            install(workspace.bin / "ps")
+         report["audit_control"] = (
+             {"network_observation": "inherited macOS confinement verified"}
+             if mac
+diff --git a/works/tests/unit/test_claude_failure_stdout.py b/works/tests/unit/test_claude_failure_stdout.py
+index 4afe95c7..9fe30dc7 100644
+--- a/works/tests/unit/test_claude_failure_stdout.py
++++ b/works/tests/unit/test_claude_failure_stdout.py
+@@ -167,8 +167,12 @@ def run_inside(
+     write_fault=False,
+     error=None,
+ ):
++    from tests.native.claude import ps_compat
+     from tests.support import acceptance
+ 
++    # Prerequisite dispatch/refusal is covered by test_claude_ps_compat.
++    monkeypatch.setattr(ps_compat, "preflight", lambda: None)
++
+     monkeypatch.chdir(PRODUCT)
+     monkeypatch.setattr(run_native.sys, "platform", os_name)
+     monkeypatch.setattr(run_native, "enable_loopback", lambda: None)
+diff --git a/works/tests/native/claude/ps_compat.py b/works/tests/native/claude/ps_compat.py
+new file mode 100644
+index 00000000..8b8c4f3e
+--- /dev/null
++++ b/works/tests/native/claude/ps_compat.py
+@@ -0,0 +1,57 @@
++"""Private test ps installation and one fail-closed ordinary-Python preflight."""
++
++import os
++import subprocess
++import sys
++import tempfile
++import time
++from pathlib import Path
++
++import psutil
++
++from git_harness.harnesses.claude.metadata import valid_proc_start
++from tests.support.native_isolation import IsolationUnavailable
++
++
++def install(path):
++    """Install only in a disposable test bin; never modify a system executable."""
++    source = Path(__file__).with_name("ps_helper.py").read_text()
++    with path.open("x") as stream:
++        stream.write(f"#!{sys.executable}\n" + source)
++    path.chmod(0o700)
++    return path
++
++
++def preflight():
++    """One helper invocation, current ordinary runner PID, inherited confinement."""
++    try:
++        with tempfile.TemporaryDirectory(prefix="claude-ps-preflight-") as directory:
++            path = install(Path(directory) / "ps")
++            pid = os.getpid()
++            # One independent kernel query for this already known ordinary PID.
++            # asctime/gmtime is fixed C/UTC text, not the helper/product formatter.
++            expected = time.asctime(time.gmtime(psutil.Process(pid).create_time()))
++            result = subprocess.run(
++                ["ps", "-o", "lstart=", "-p", str(pid)],
++                env={
++                    **os.environ,
++                    "PATH": str(path.parent) + os.pathsep + os.environ.get("PATH", ""),
++                    "LC_ALL": "C",
++                    "TZ": "UTC",
++                },
++                capture_output=True,
++                timeout=1,
++            )
++            token = result.stdout.decode("ascii").strip()
++            if (
++                result.returncode != 0
++                or result.stderr
++                or not valid_proc_start(token)
++                or token != expected
++                or result.stdout != (token + "\n").encode("ascii")
++            ):
++                raise IsolationUnavailable("private Claude ps preflight failed; no client launched")
++    except (OSError, ValueError, OverflowError, psutil.Error, subprocess.SubprocessError) as error:
++        raise IsolationUnavailable(
++            "private Claude ps preflight unavailable; no client launched"
++        ) from error
+diff --git a/works/tests/native/claude/ps_helper.py b/works/tests/native/claude/ps_helper.py
+new file mode 100644
+index 00000000..0cfcf3b7
+--- /dev/null
++++ b/works/tests/native/claude/ps_helper.py
+@@ -0,0 +1,47 @@
++"""Test-private pinned ps argv compatibility; real same-UID kernel birth only."""
++
++import datetime
++import math
++import os
++import sys
++
++import psutil
++
++
++def main(argv=None):
++    argv = sys.argv[1:] if argv is None else argv
++    if (
++        len(argv) != 4
++        or argv[:3] != ["-o", "lstart=", "-p"]
++        or not argv[3].isascii()
++        or not argv[3].isdecimal()
++        or not 1 < int(argv[3]) <= 2147483647
++    ):
++        return 2
++    pid = int(argv[3])
++    try:
++        process = psutil.Process(pid)
++        if process.uids().real != os.getuid():
++            return 1
++        birth = process.create_time()
++        if not math.isfinite(birth) or birth <= 0:
++            return 1
++        value = datetime.datetime.fromtimestamp(int(birth), datetime.UTC)
++        weekday = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")[value.weekday()]
++        month = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
++        text = (
++            f"{weekday} {month[value.month - 1]} {value.day:2d} "
++            f"{value.hour:02d}:{value.minute:02d}:{value.second:02d} {value.year:04d}"
++        )
++        # Fresh Process avoids psutil's per-object birth cache on the second read.
++        current = psutil.Process(pid)
++        if current.uids().real != os.getuid() or current.create_time() != birth:
++            return 1
++    except (OSError, ValueError, OverflowError, psutil.Error):
++        return 1
++    print(text)
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/works/tests/unit/test_claude_ps_compat.py b/works/tests/unit/test_claude_ps_compat.py
+new file mode 100644
+index 00000000..399fccaa
+--- /dev/null
++++ b/works/tests/unit/test_claude_ps_compat.py
+@@ -0,0 +1,206 @@
++"""One explicit ordinary prerequisite, fail closed before any Native pytest case."""
++
++import io
++import os
++import stat
++import subprocess
++import sys
++from contextlib import redirect_stdout
++from pathlib import Path
++from types import SimpleNamespace
++from unittest.mock import Mock
++
++import psutil
++import pytest
++
++from scripts import run_native
++from tests.native.claude import ps_compat, ps_helper
++from tests.support.native_isolation import IsolationUnavailable
++
++START = b"Thu Dec  3 11:00:00 2026\n"
++
++
++@pytest.mark.parametrize(
++    "argv",
++    [
++        [],
++        ["-ef"],
++        ["-o", "args=", "-p", "42"],
++        *(
++            ["-o", "lstart=", "-p", value]
++            for value in ("0", "1", "-1", "2.0", "NaN", " 2", "٢", "2147483648")
++        ),
++    ],
++)
++def test_only_exact_bounded_known_PID_argv_without_any_query(monkeypatch, argv):
++    query = Mock(side_effect=AssertionError("invalid argv must not query"))
++    monkeypatch.setattr(ps_helper.psutil, "Process", query)
++    with redirect_stdout(io.StringIO()) as output:
++        assert ps_helper.main(argv) == 2
++    assert output.getvalue() == ""
++    query.assert_not_called()
++
++
++@pytest.mark.parametrize(
++    "rows",
++    [
++        [(11, 1796295600.5)],
++        [(10, 1796295600.5), (10, 1796295600.6)],
++        [(10, 1796295600.5), (11, 1796295600.5)],
++        [(10, float("nan"))],
++        [(10, float("inf"))],
++        [(10, -1)],
++    ],
++)
++def test_unknown_or_foreign_or_changed_precise_identity_has_no_output(monkeypatch, rows):
++    processes = [
++        SimpleNamespace(
++            uids=lambda uid=uid: SimpleNamespace(real=uid), create_time=lambda birth=birth: birth
++        )
++        for uid, birth in rows
++    ]
++    query = Mock(side_effect=processes)
++    monkeypatch.setattr(ps_helper.os, "getuid", lambda: 10)
++    monkeypatch.setattr(ps_helper.psutil, "Process", query)
++    with redirect_stdout(io.StringIO()) as output:
++        assert ps_helper.main(["-o", "lstart=", "-p", "42"]) == 1
++    assert output.getvalue() == "" and query.call_count == len(rows)
++    assert all(call.args == (42,) for call in query.call_args_list)
++
++
++@pytest.mark.parametrize("error", [psutil.NoSuchProcess(42), psutil.AccessDenied(42), OSError()])
++def test_unreadable_known_pid_has_no_output(monkeypatch, error):
++    monkeypatch.setattr(ps_helper.psutil, "Process", Mock(side_effect=error))
++    with redirect_stdout(io.StringIO()) as output:
++        assert ps_helper.main(["-o", "lstart=", "-p", "42"]) == 1
++    assert output.getvalue() == ""
++
++
++def test_helper_uses_fresh_process_objects_and_emits_exact_C_UTC(monkeypatch):
++    query = Mock(
++        side_effect=[
++            SimpleNamespace(
++                uids=lambda: SimpleNamespace(real=10), create_time=lambda: 1796295600.999999
++            )
++            for _ in range(2)
++        ]
++    )
++    monkeypatch.setattr(ps_helper.os, "getuid", lambda: 10)
++    monkeypatch.setattr(ps_helper.psutil, "Process", query)
++    monkeypatch.setenv("TZ", "America/Los_Angeles")
++    with redirect_stdout(io.StringIO()) as output:
++        assert ps_helper.main(["-o", "lstart=", "-p", "42"]) == 0
++    assert output.getvalue().encode() == START
++    assert query.call_count == 2
++
++
++def test_install_is_private_and_exclusive_and_does_not_import_product_formatter(tmp_path):
++    path = ps_compat.install(tmp_path / "ps")
++    assert path.read_text() == f"#!{sys.executable}\n" + Path(ps_helper.__file__).read_text()
++    assert stat.S_IMODE(path.stat().st_mode) == 0o700
++    assert path.stat().st_uid == os.getuid()
++    assert "git_harness" not in path.read_text()
++    with pytest.raises(FileExistsError):
++        ps_compat.install(path)
++
++
++@pytest.mark.parametrize(
++    "result",
++    [
++        SimpleNamespace(returncode=0, stdout=START, stderr=b""),
++        SimpleNamespace(returncode=1, stdout=START, stderr=b""),
++        SimpleNamespace(returncode=0, stdout=START, stderr=b"error"),
++        SimpleNamespace(returncode=0, stdout=b"", stderr=b""),
++        SimpleNamespace(returncode=0, stdout=b"bad\n", stderr=b""),
++        SimpleNamespace(returncode=0, stdout=b"Thu Dec  3 11:00:01 2026\n", stderr=b""),
++        SimpleNamespace(returncode=0, stdout=b"\xff", stderr=b""),
++        SimpleNamespace(returncode=0, stdout=START + b"\n", stderr=b""),
++        subprocess.TimeoutExpired("private ordinary ps", 1),
++        PermissionError(),
++    ],
++)
++def test_preflight_exactly_one_current_ordinary_pid_call_no_retry(monkeypatch, result):
++    calls = []
++
++    def run(argv, **kwargs):
++        calls.append((argv, kwargs))
++        assert argv[1:] == ["-o", "lstart=", "-p", str(os.getpid())]
++        assert argv[0] == "ps"
++        path = Path(kwargs["env"]["PATH"].split(os.pathsep)[0]) / "ps"
++        assert path.exists()
++        assert kwargs["timeout"] == 1 and kwargs["capture_output"] is True
++        assert kwargs["env"]["LC_ALL"] == "C" and kwargs["env"]["TZ"] == "UTC"
++        if isinstance(result, Exception):
++            raise result
++        return result
++
++    query = Mock(return_value=SimpleNamespace(create_time=lambda: 1796295600.5))
++    monkeypatch.setattr(ps_compat.psutil, "Process", query)
++    monkeypatch.setattr(ps_compat.subprocess, "run", run)
++    success = (
++        not isinstance(result, Exception)
++        and result.returncode == 0
++        and (result.stdout == START and not result.stderr)
++    )
++    if success:
++        ps_compat.preflight()
++    else:
++        with pytest.raises(IsolationUnavailable, match="no client launched"):
++            ps_compat.preflight()
++    assert len(calls) == 1
++    query.assert_called_once_with(os.getpid())
++    assert not (Path(calls[0][1]["env"]["PATH"].split(os.pathsep)[0]) / "ps").exists()
++
++
++@pytest.mark.parametrize("failure", [False, True])
++@pytest.mark.parametrize(
++    "system,client,suite,required",
++    [
++        ("darwin", "claude", "acceptance", True),
++        ("darwin", "claude", "adapter", True),
++        ("linux", "claude", "acceptance", False),
++        ("darwin", "codex", "acceptance", False),
++        ("darwin", "claude", "foundation", False),
++    ],
++)
++def test_runner_one_preflight_before_pytest_no_Native_on_failure(
++    monkeypatch, tmp_path, system, client, suite, required, failure
++):
++    events = []
++
++    def preflight():
++        events.append("ordinary-preflight")
++        if failure:
++            raise IsolationUnavailable("controlled prerequisite failed; no client launched")
++
++    def pytest_main(args):
++        events.append("pytest-cases")
++        return 0
++
++    monkeypatch.setattr(ps_compat, "preflight", preflight)
++    monkeypatch.setattr(run_native, "sys", SimpleNamespace(platform=system))
++    monkeypatch.setattr(run_native, "ROOT", Path.cwd())
++    monkeypatch.setattr(run_native, "enable_loopback", lambda: None)
++    monkeypatch.setattr(run_native, "verify_isolation", lambda: {})
++    monkeypatch.setattr(pytest, "main", pytest_main)
++    # Failure prints through the runner's normal stderr; no report requested here.
++    run_native.sys.stderr = io.StringIO()
++    result = run_native.main(
++        [
++            "--inside",
++            "--manifest",
++            str(tmp_path / "unused.json"),
++            "--client",
++            client,
++            "--suite",
++            suite,
++        ]
++    )
++    assert result == (4 if required and failure else 0)
++    assert events == (
++        ["ordinary-preflight"]
++        if required and failure
++        else ["ordinary-preflight", "pytest-cases"]
++        if required
++        else ["pytest-cases"]
++    )
