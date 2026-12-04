@@ -1,0 +1,30 @@
+{
+  "client": "codex",
+  "suite": "acceptance",
+  "exit": 4,
+  "platform": "darwin",
+  "architecture": "x86_64",
+  "error_scope": "outer_runner",
+  "error_type": "TimeoutExpired",
+  "progress": {
+    "incomplete": true,
+    "cases": [
+      {
+        "capsule": {
+          "incomplete": true,
+          "stage": "controller_wait"
+        },
+        "controller": {
+          "incomplete": true,
+          "stage": "cleanup"
+        },
+        "recognized_requests": {
+          "main": 6,
+          "title": 2,
+          "unknown": 0
+        }
+      }
+    ]
+  },
+  "timeout_seconds": 1134.0
+}

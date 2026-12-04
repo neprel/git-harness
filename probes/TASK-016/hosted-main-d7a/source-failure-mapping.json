@@ -1,0 +1,36 @@
+{
+  "head": "d7a87018509b19b7013d57f51a37d97c44d02dc6",
+  "source_sha256": {
+    "works/tests/native/opencode/send_controller.py": "2560590e034e88b63f5646ab3debe104daff0175bc640f7dbfd0cdc1d5f06313",
+    "works/tests/native/codex/controller.py": "e51b2cb39f83f26976aa8167010361c094b137441ba15c42fd0a5156009883e2",
+    "works/tests/native/codex/capsule.py": "92697f438bf4b277ac7ef6b444dbd5f112d7f26f6bdeb04e2dd60a933e91804f",
+    "works/tests/support/workspace.py": "0a9ad6a6d27ccaf1364ad945bc9781afe45328817bafd50c1c20e82016739d98",
+    "works/tests/support/native_isolation.py": "f4ad5d47234569711169d8c6d2fb7a0f156c9adf2bad56e808508bc085eccfa3",
+    "works/tests/support/codex_progress.py": "4381faf65df52c7e9f369ab6ccd94a252c662049bc8c36209f586bf59fae5137",
+    "works/scripts/run_native.py": "83aaf933c7432775108221b7e091dba9045ea523f04ac02d3134a005dc2aa445"
+  },
+  "OpenCode": {
+    "frame": "send_controller.py:142",
+    "predicate": "check returncode successful and JSON status idle before first ordinary MESSAGE",
+    "retained_return_status_reason": false,
+    "underlying_cause_established": false,
+    "source_correction": "66ea30d6 independentlyaccepted252d98d7, absent from this run"
+  },
+  "MacCodex": {
+    "outer_timeout_seconds": 1134,
+    "outer_exit": 4,
+    "capsule_last_retained_stage": "controller_wait",
+    "controller_last_retained_stage": "cleanup",
+    "recognized_requests": {
+      "main": 6,
+      "title": 2,
+      "unknown": 0
+    },
+    "checkpoint_source_boundary": "controller.py811 sets cleanup before iterating captured native/worker/active Core-child candidates; next optional checkpoint after loop and remaining-native observation is after_cleanup_export at847",
+    "last_checkpoint_is_not_exact_blocked_call_or_completed_operation": true,
+    "controller_completion_exit_normal_cleanup_owner_worker_rows_not_retained": true,
+    "regular_file_capture_source": "Processes.capture uses TemporaryFile for stdout/stderr and root process.wait(timeout), not pipe EOF as the capture completion predicate; do not assume old pipe EOF cause",
+    "capsule_boundary": "capsule.py286 controller_wait precedes run_audited_client; oracles at subsequent checkpoint were not retained",
+    "no_physical_cause_or_code_fix_selected": true
+  }
+}

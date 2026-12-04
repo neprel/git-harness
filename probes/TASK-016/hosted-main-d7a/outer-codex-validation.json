@@ -1,0 +1,18 @@
+{
+  "run": 47288602456,
+  "head": "d7a87018509b19b7013d57f51a37d97c44d02dc6",
+  "artifact_id": 15821630389,
+  "member": "macos-native-acceptance-codex.json",
+  "bytes": 594,
+  "sha256": "d9d88ff46b51021237bf2de4485f74ae7fd21c812e052efecc984eaac1ce2c61",
+  "initial_collector_validation": "Quarantined exact-source outer-timeout/progress schema, no discarded bytes; original collector records unchanged",
+  "supplementary_exact_source_closed_validation": true,
+  "source_sha256": {
+    "works/tests/support/codex_progress.py": "4381faf65df52c7e9f369ab6ccd94a252c662049bc8c36209f586bf59fae5137",
+    "works/scripts/run_native.py": "83aaf933c7432775108221b7e091dba9045ea523f04ac02d3134a005dc2aa445"
+  },
+  "pure_allowlist_only": true,
+  "producer_fixture_product_imports": 0,
+  "exact_original_member_exported": true,
+  "qualification": "Incomplete checkpoints/counts show code points reached, not completed operations or tests. No pin/Node receipt or test count in outer failure; do not fabricate them. Timeout at existing1134s, physical blocking cause not established."
+}

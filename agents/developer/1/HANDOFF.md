@@ -1,3 +1,26 @@
+# CURRENT TASK016 d7 fullCI FINALFAIL savedONCE; OCsource accepted252, Codexscope open
+
+Run47288602456 exactd7 attempt1push:13jobs11PASS/2NativeFAIL;6portableMac4748/Linux
+4742 zeroSKIP/>85branch+4versions+lintPASS. Linux12reported11P1F OCinitialcheck142
+BEFORE MESSAGE (return/status/reasonunretained throughclosedprojection). Mac11P,
+Codexouterexit4 TimeoutExpired1134 NOcompletedtestcount/pin/node. Retainedincomplete
+capsulecontroller_wait/controllercleanup/main6title2unknown0; no exactblockedcall/
+normalcleanup/rootexit/perownerworkerrows. Bothcycles/Claude3eachOSpositivequalified.
+probes/TASK-016/hosted-main-d7a/result.md/json +source-failure-mapping,12ZIP/13logs
+private0700+0600/hashverified,22exported originalbytes equalZIPmembers. Collector
+initial21regularvalidated +Codexquarantine preserved; supplementalpureclosedstage/
+count outervalidator exports594B original, no producer/fixture/productimport.
+/tmp/task016-save-main-d7a-ci.py FINALIZED savedONCE NEVERexecute; OLD39 same.
+Originalreviewer independentlyNOTACCEPTEDd922. OCfixture66ea30d6/82fd evidence now
+independentlyACCEPTED252d98d7 (own467PbothOS/29unit/6controls); reviewtaskappends
+preserved/include. NewfutureportableMac4777/Linux4771,Native12same. No newheadpush
+until currentCodexblockingboundary assessed +coherentreview. Lastmarker source
+cleanup beforecapturednative/worker/activeCore-childloop; no row/exit retained.
+Regularfilecapture/rootwait source, no establishedpipeEOFcause; noCodexfixchosen.
+Manager requests source/evidenceboundarybeforefix, no timeoutinflation/replay/new
+instrumentationframework. No Native/retry/cancel/Release/push/tagpublish/settings;
+TASK016WORK/releasegatesopen. RootLICENSEfac6/ownerAGENTS/managerHANDOFF preserved.
+
 # CURRENT TASK016 OpenCode readiness correction SOURCE READY; d7 CI MacNative pending
 
 CurrentCI47288602456 exactd7: all6portable+4versions+lintSUCCESS(11), LinuxNative

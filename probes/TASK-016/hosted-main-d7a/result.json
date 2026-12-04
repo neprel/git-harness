@@ -1,0 +1,112 @@
+{
+  "run_id": 47288602456,
+  "head_sha": "d7a87018509b19b7013d57f51a37d97c44d02dc6",
+  "url": "https://github.com/neprel/git-harness/actions/runs/47288602456",
+  "event": "push",
+  "attempt": 1,
+  "conclusion": "failure",
+  "jobs": {
+    "total": 13,
+    "success": 11,
+    "failure": 2
+  },
+  "artifacts": {
+    "count": 12,
+    "original_JSON_reports": 22,
+    "all_exported_bytes_equal_sealed_members": true,
+    "regular_reports_initially_validated": 21,
+    "MacCodex_outer_report_quarantined_then_separately_exact_source_closed_validated": true,
+    "collector_initial_records_unchanged": true
+  },
+  "portable": [
+    {
+      "artifact": "portable-ubuntu-latest-3.13-1",
+      "tests": 4742,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.70391872278665,
+      "commit": "d7a87018509b19b7013d57f51a37d97c44d02dc6"
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.12-1",
+      "tests": 4742,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.68577648766328,
+      "commit": "d7a87018509b19b7013d57f51a37d97c44d02dc6"
+    },
+    {
+      "artifact": "portable-macos-15-intel-3.12-1",
+      "tests": 4748,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.59506531204644,
+      "commit": "d7a87018509b19b7013d57f51a37d97c44d02dc6"
+    },
+    {
+      "artifact": "portable-macos-15-intel-3.13-1",
+      "tests": 4748,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.63134978229319,
+      "commit": "d7a87018509b19b7013d57f51a37d97c44d02dc6"
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.11-1",
+      "tests": 4742,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.68577648766328,
+      "commit": "d7a87018509b19b7013d57f51a37d97c44d02dc6"
+    },
+    {
+      "artifact": "portable-macos-15-intel-3.11-1",
+      "tests": 4748,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.57692307692308,
+      "commit": "d7a87018509b19b7013d57f51a37d97c44d02dc6"
+    }
+  ],
+  "portable_all_six_pass": true,
+  "native": {
+    "linux": {
+      "required_nodes": 12,
+      "reported_tests": 12,
+      "passed": 11,
+      "failed": 1,
+      "skipped": 0,
+      "failed_node": "tests/native/test_opencode.py::test_send_queue_and_retirement"
+    },
+    "darwin": {
+      "required_nodes": 12,
+      "reported_completed_tests": 11,
+      "passed": 11,
+      "failed_test_count_for_unreported_Codex_not_fabricated": true,
+      "Codex_component_result": "outer_runner TimeoutExpired1134 exit4, no completed test count",
+      "other_five_reports_positive": true
+    }
+  },
+  "both_shared_cycles_positive_qualified": true,
+  "Claude_three_cases_each_OS_positive_qualified": true,
+  "version_jobs_all_four_pass": true,
+  "workflow_lint_pass": true,
+  "all_required_gates_pass": false,
+  "private_provenance": {
+    "raw_logs": 13,
+    "ZIPs": 12,
+    "directory_mode": "0700",
+    "file_mode": "0600",
+    "all_hashes_lengths_verified": true,
+    "Linux_completed_job_and_ZIP_cache_reused_by_hash": true
+  },
+  "collector_finalized_never_execute_again": true,
+  "new_Native_or_rerun_or_Release_issued": false,
+  "qualification": "Positive counts tied to exact current source selection/assertions, not per-oracle receipts. Mac incomplete checkpoints/request counts do not prove operations completed, root exit, normal cleanup or exact blocking call. No historical physical cause inferred. OC readiness source acceptance does not close current actual CI."
+}
