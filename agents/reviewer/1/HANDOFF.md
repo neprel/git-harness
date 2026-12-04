@@ -1,5 +1,27 @@
 # Current reviewer handoff
 
+CURRENT TASK016 exactnormalpushCI47276396343 head39e6798dbbd407892260c53bac65bedf000efa7d
+inprogress/APIhead/event/jobs verified; works/.github identical acceptedde471bfa.
+13jobs: portable6 (Linux/Mac3.11/12/13), version-only4, workflowlint1, LinuxNative1,
+MacNative1; fourversions+lint completedSUCCESS, restactive atlastread. MacNative
+144851075157/LinuxNative144851075549; portable IDs144851075424/448/502/533/588/623.
+TASK016workdeveloper/originalreviewer1 deps015018028done. Manager no Releaseyet;
+onebuildonlyAFTERCI, no duplicateCI/manual/probereplays/sourceedits/tagpublish.
+Readonlysourcecandidate: fiveDarwinprimitive tests @skipif notDarwin whileconftest
+failsanyskip ->possibleLinuxportableblocker. probes/TASK016/current-ci-source-
+observation.json andtaskappend record sourceonly, NOTcompletedCI verdict; notify
+peers/awaitfinalevidence. No guard weakening/fix guessed. Need finalall6portable/
+4foundation/version/2Native reports/counts/coverage/pins/provenance, not statusalone.
+Expected functional12tests eachOS (11components+cycle); existingacceptedrecords
+remainqualified/historicalLinux11notrewritten. CurrentwholeCIcollector NOTyetbuilt;
+use fresh472763 exactrun push/attempt1/workflowCI13jobs/12artifacts expected when
+complete (portable6+versions4+NativeLinux1+Mac1); artifactdigests/members/raw0600/
+sole mappednodecounts/sourcechecks, cycle_details pureexactONLYre iffailures.
+No Native/localclient/helpversion/model/CIorReleasedispatch/product/LICENSEedit.
+OwnerAGENTS/LICENSE/managerHANDOFF andpeerTASK016dirty preserved; currenttaskappend
+unstaged. TASK028done32fb/specCHANGE011 manager syncarchive39e completed. TASK016
+stillWORK/unaccepted/releaseCI+manualartifacts pending. Awaitdevelopercompletedpacket.
+
 CURRENT TASK028 WHOLE-TASK ACCEPTED de471bfa/evidence754c6106: probes/TASK-028/
 final-independent-review.md/json+source/artifacts JSONs. Task MOVED to
  tasks/done/developer/TASK-028.md atomically/no overwrite; lastACchecked, identity/

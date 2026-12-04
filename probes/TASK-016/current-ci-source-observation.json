@@ -1,0 +1,18 @@
+{
+  "reviewer": "reviewer/1",
+  "task": "TASK-016",
+  "head": "39e6798dbbd407892260c53bac65bedf000efa7d",
+  "run": 47276396343,
+  "status": "Source-only portability risk; CI still in progress, not a completed-run verdict",
+  "observation": "Five actual Darwin primitive unit tests use skipif off Darwin; existing conftest marks skipped reports/collection as TESTS_FAILED. Linux portable jobs may fail even if no assertion fails. Preserve required-skip protection; await exact CI evidence, no source change selected here.",
+  "source_sha256": {
+    "works/tests/conftest.py": "e5420f853f485b408f74fbdbd5a5a7806b1f66c30fd92e31baa3489dc70b630d",
+    "works/tests/unit/test_process_file_capture.py": "4e3a14bdf2b28534c18c49018e393c8920a0d6c51f31bcb5998b18dcdce27f8e",
+    "works/tests/unit/test_claude_darwin_metadata.py": "ae4e6c4bbac2a9a15a3bca7bff096778e404bb05b96558be509405a48beafa11",
+    "works/tests/unit/test_claude_darwin_native_fixture.py": "cf9f4eeabc4f9aeb9ca164174b3d0c6a5d2563f9089448386f8121268a49caaa",
+    "works/tests/unit/test_codex_darwin_writer.py": "669f481a5d6612f54d93a569dd34af2ab6ea2f67668c1a0f1ab0c524db0bab76",
+    "works/tests/unit/test_tmux_darwin_tty.py": "a6ea4fa5e7d9146bc9a7f5e79cfbe38354a0312af458a3a6452b067da8f48ca6"
+  },
+  "Native_invocations": 0,
+  "CI_or_Release_dispatches": 0
+}
