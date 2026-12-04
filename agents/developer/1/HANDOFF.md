@@ -1,3 +1,39 @@
+# CURRENT ordinaryactual47239923355 RUNNING exact53d97608; collectorREADY
+
+Exact53d976085d048f99b0bd572a516ec057d07289be attempt1; directrunAPIhead/event/
+in_progress verified. Mac144728640020/name verifiedfrompublicexactrunpagejoblink,
+directMacAPI+jobslist repeatedly502. Linux144728641246 publiclink+directAPIrunid/
+name/skipverified. No testfailure/cause inferencefromAPIstatus. Source99d accepted53.
+Fresh /tmp/task028-save-claude-resume-marker-result.py syntaxchecked/UNEXECUTED
+untilcompleted ANDmetadataavailable. SaveONCE hosted-intel-claude-resume-marker/
+private0600O_EXCL /tmp/task028-intel-claude-resume-marker-native.raw thenFINALIZED
+NEVERrerun. ELEVENconstantsFOURpurehelpers+emitter/NINEfields33numeric34bool/
+minima/3case4frame16KiB/bothbounds/expected1selected2deselected. Validateexacthead/
+attempt/jobs/platform/digest/soleJSON/countselection/artifactstdout/rawhashmode.
+Ifnewfailurelaterthanresumeassert, resume_historybelongsTHATearlierassertionframe,
+notlaterfailure. APIsteps[] previouslyincomplete despiteartifact; no noexecution
+orinfrafailure claim. Import9eb/Channelsc849/fourpasses NOreplay/alloldcollectors
+FINALIZED/peerreviewappendpreserved/028WORK016held/fullClaudecyclegate/LICENSEfac6.
+No source/tests/Native/developerpushdispatch/retry/acceptance. Final evidence+task
+thenORIGINALreviewer+manager.
+
+# CURRENT assistant marker SOURCE ACCEPTED53d97608; manager selecting ordinaryactual
+
+Exact99d7ed2fcdb801e777d524d3ac4e35f84bb7121f accepted ORIGINALreviewer53d97608.
+Freshlockedimmutable4690PASS126.50s90.95%/157focus0.66/Ruffformat3/mapworkflow/
+7source4ViewPASS. Onlyfixedreply assistantglyphobservedU+23FA+legacyU+25CF
+accepted; exactuser/sameframe/alllaterhistory-clear-lifecycle/deadline/input
+gates exact. Runtimebyteexact/no rebuild/bfe59637+89b24523. Taskreviewerappend
+UNSTAGED preserved; include next ownmetadata aftermanagerselectsactualhead.
+Awaitmanager ordinaryONLY runID/head beforefreshoncecollector. SameELEVENconstants
+FOURpurehelpers+emitter/NINEfields33numeric34bool/minima/3case4frame16KiB/
+bothbounds/expected1selected2deselected. Ifnewfailurelaterthanresumeassert,
+resume_history still belongs to THAT earlierassertionscreen, not laterfailure.
+APIsteps[] knownincomplete previousrun; neverinfernoexecution/infrafromemptylist.
+AlloldcollectorsFINALIZED/import9eb+Channelsc849/fourpasses NOreplay/028WORK016held/
+fullClaudecyclegate/priorFAIL/sourceacceptances/LICENSEfac6/ownerpeerintact.
+No newsource/tests/Native/developerpushdispatch/retry/acceptance.
+
 # CURRENT observed assistant marker test clarification SOURCE READY review
 
 Managerexplicitminorclarification afteractual47238021284 NOTACCEPTEDbd5f0fb5.

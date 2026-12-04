@@ -5823,3 +5823,38 @@ import9eb/Channelsc849/fourpasses/priorFAILs preserved/fullClaudecycle gated/
 Manager explicitlyauthorized minor test clarification after actual47238021284 NOTACCEPTEDbd5f0fb5: [source/counters](../../../../probes/TASK-028/claude-resume-marker-implementation.md)/[verification](../../../../probes/TASK-028/claude-resume-marker-verification.json). Only resumed_content_visible assistantpredicate and diagnosticproducer now accept knownU+23FA+legacyU+25CF withEXACTsamefixedreply. Originaluserblock, samecapturedframe/assertion, deadline/input andsubsequentcanonical/clearSID/resumeend/prefix/lifecyclegates exact. No change document/productreq/runtime/wait/whitespacebroadening. Exactretainedcurrentactualrows now satisfycorrectedhelper; evidence/oldfalseflags neverrewritten.
 
 4690PASS121.70s90.95%/18NativeDeselected61warnings;133focus8.65s/6addedcases/Ruffformat3/mapworkflow7ASTcontrols4realViewcasesPASS. Bothknownmarkers pass; unknownmarker/wrongreply/trailingtext/leadingalteration fail; NBSPuser/missingcontent stayfalse. Runtimeunchanged/no rebuild/acceptedbfe59637+89b24523/111BOTH29dist preserved. Same11constants4helpers+emitter/NINEfields33numeric34bool/minima/3case4frame16KiB; alloldcollectorsFINALIZED/ordinaryONLYselector unchanged. Independentactualreviewpeerappend preserved; coherentoriginalSOURCEreview BEFOREmanagerordinaryactual. NoNative/developerpushdispatch/retry/acceptance; import9eb/Channelsc849/fourpasses NOreplay/028WORK016held/fullClaudegate/LICENSEfac6/ownerpeerintact.
+
+
+### Independent assistant marker source review — reviewer/1
+
+SOURCE ACCEPTED99d7ed2f;
+[review](../../../../probes/TASK-028/claude-resume-marker-review.md).
+Immutablefreshlocked4690PASS126.50s90.95%/157focus0.66/Ruffformat3/mapworkflow/
+7source4realView PASS. Only historicalreply marker+matchingdiagnostic allow observed
+U+23FA andknownU+25CF with exactwholefixedreply; exactuser/alllaterhistory-clear-
+lifecycle/deadline/input guards unchanged. Unknownmarker/changedreply/trailing/
+leadingalteration refuse. Runtimebyteexact/no rebuild/11const4helpers9fields schema
+unchanged. Currentretainedactualrows pass correctedhelper, priorFAIL/falseflags
+untouched; no previousunretainedframe reconstruction. Manager nextordinaryONLY
+actual aftersource review; import9eb/Channelsc849/fourpasses preserved/fullClaude-
+cycle gated/028WORK016held. No reviewerNative/product/LICENSE/dispatch. Unstagedappend.
+
+
+### Reviewed observed resume markers ordinary actual selected
+
+Original reviewer53d97608 SOURCE ACCEPT99d7ed2f; pushed exact
+53d976085d048f99b0bd572a516ec057d07289be (works/.github identical reviewed source).
+ONE workflow_dispatch [47239923355](https://github.com/neprel/git-harness/actions/runs/47239923355),
+API exact head/event verified queued/jobs unallocated. Ordinary ONLY expected
+1selected2deselected; acceptedimport9eb/Channelsc849 preserved. Observed U+23FA
+and legacy U+25CF assistant marker accepted ONLY with exact whole fixed reply;
+exact user block/sameframe/assertion/all later history-clear-lifecycle gates
+unchanged, runtime unchanged. Developer fresh once-only exact-source collector
+and job verification, original reviewer independent actual assessment. No retry/
+task acceptance/old failure reinterpretation. Priorbd5f FAIL/four accepted harnesses
+retained/fullClaude-cycle gated/TASK028 WORK/TASK016 held.
+
+
+### Developer/1: selected observed-marker ordinary actual collector ready
+
+ManagerONEactual47239923355 exact53d976085d048f99b0bd572a516ec057d07289be; directrunAPIhead/event/in_progress verified. Jobslist anddirectMacAPI repeatedlyHTTP502; publicexactrunpage links verifyMac144728640020/name andLinux144728641246, directLinuxAPIverifiesrunid/name/skipped. No inferredtestfailure/cause fromAPIreadingerrors. Source99d7ed2f accepted53d97608/peerappendpreserved. Fresh /tmp/task028-save-claude-resume-marker-result.py syntaxcheckedUNEXECUTED untilcompleted+metadataavailable; unique hosted-intel-claude-resume-marker/private0600O_EXCL raw. Exact11constants4purehelpers+emitter/NINEfields33numeric34bool/minima/3case4frame16KiB/bothbounds; expected1selected2deselected/import9eb+Channelsc849/fourpasses notreplay. Finalheadattempt/jobs/platform/digest/soleJSON/artifactstdout/raw verification thenFINALIZED NEVERrerun. AlloldcollectorsFINALIZED/no source/extratests/Native/developerpushdispatch/retry/acceptance. Final evidence+task thenoriginalreviewer+manager.028WORK016held/fullClaudegate/LICENSEfac6/ownerpeer intact.
