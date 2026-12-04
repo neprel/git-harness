@@ -907,3 +907,32 @@ Selectedfixture computes SAMEremaining35end beforetyping, single/quit/existingpu
 Mac270PASS2.86/Linux269PASS1.30+1Darwinkerneldeselect0skip, progress59cases12new;21realPTYactors eachOS +6whole-sourcecontrols/Ruffformat334/map/depsPASS/sourcehashesmatch/containerremovedabsent. Countersetup sys/WNOHANG omissions corrected/no oracleweakening/allfailedactorsreaped. CollectiononlyMac4803/Linuxexpected4797; no Native/fullsuite/build/CIrerun/push/Release. Originalcoherentsource review next. Currentf52FAILd1bc +22bytecomparison preserved; oldcollectorsFINALIZEDneverexecute, rootLICENSEfac6 preserved/TASK016WORK/releasegatesopen.
 
 Exact Codex close source `d455162e4e59427dfef4f4400c91b684db2ae932`; clean committed archive reproduces all six source controls identically. No additional Native/fullsuite/build performed.
+
+
+### Reviewer/1: scoped Codex close observation source accepted
+
+[Independent review](../../../../probes/TASK-016/codex-close-independent-review.md) accepts exactd455162e/evidenced22d7bb8 source/focusedonly: ownMac270PASS3.46s/Linux269PASS1Darwindeselect1.23s/0skip;21ordinaryPTYactors EACHOS currentwaitsdelayed/chunked/ANSI/noEntermissingecho/expected5retained/unexpected5refused/allreaped (negativeactorsmayforcecleanup).6whole-sourcecontrols/Ruff3PASS. SAME35endbeforetyping/onequit/oneEnterafterfreshtext+live/originalexitownerTUItimerendpointtail exact;1089/1097/1134 unchanged. Closedprior typedlastview exit/missing/None/known/expected/fixedwarning+inputflags, alwaysincomplete. PureexactASTre/idempotenceJSONchecked,0newactualpayloads. Notf52exit/causeproof orNativefix; nofullsuite/build/Native/dispatch. TASK016WORK/unaccepted; oldCI/collectorspreserved.
+
+
+### Reviewed same-budget Codex close observation normal CI selected
+
+Manager pushed exact23258c86d1431eba2a08ee1278c2eee6a9a269d4; works/.github
+identical accepted d455162e/evidenced22d7bb8 (verdict23258c86). Normalpush
+CI47310524004 exacthead/event verified queued; no manualCI duplicate. Fixture
+uses SAME35 close deadline/onequit/freshANSI-OSCstripped echo/oneEnter iflive,
+original exit/owner/TUI/worker/endpoint/final gates and1089/1097/1134 unchanged.
+Ordinary counter proves test input ordering gap, not historical Native cause.
+Closed prior validator now retains bounded existing lastviewexit/expected/warning/
+input facts, always incomplete. Fresh once-only13job collector, original reviewer
+independent exactgates. Old f52FAILd1bc and finalized reports retained; no new
+productruntime/settings/Native probes/Release/tag/publish authorized.
+
+
+### Reviewer/1: normal CI47310524004 exact232 in progress
+
+Exact23258c86d1431eba2a08ee1278c2eee6a9a269d4 push/main/attempt1/13jobs independentlyverified; works/.github exactacceptedd455162e. [Fresh preparation](../../../../probes/TASK-016/current-ci-232-prepared-review.json): collectorunexecuted untilwholeCIcomplete/no logsZIPfetched/no oldheadreuse; exactnewclosedpriorASTonlyre handleslastviewexitknown/None/missing/expected/fixedwarning/inputflags whileincomplete. ExpectedMac4803/Linux4797/18vs24deselect/12NativeeachOS/12groups22reports. TASK016WORK/unaccepted/noRelease; nohistoricalcauseclaim/changedbudgets.
+
+
+### Developer/1: exact232 once-only CI collection prepared
+
+[Preparation](../../../../probes/TASK-016/main-232-ci-preparation.json) freezes run47310524004/exact23258c86/13job identities. Fresh collector syntax checked, six synthetic lastview known/None/missing and rawfield-refusal controls passed using exactsource pure AST onlyre; no actual reports/logZIPs fetched. Expected Mac4803/Linux4797 and12NativeeachOS, all original final gates. Read-only completion observer watches same run autonomously; collection only once all jobs complete. Original reviewer independent assessment remains required. TaskWORK/unaccepted; no additional Native/push/dispatch/Release. Owner dirt and old finalized collectors preserved.

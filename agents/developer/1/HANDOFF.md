@@ -1,3 +1,19 @@
+# CURRENT TASK016 normal CI47310524004 exact232 IN PROGRESS
+
+Source d455162e/evidence d22d7bb8 independently ACCEPTED23258c86; manager pushed
+exact23258c86d1431eba2a08ee1278c2eee6a9a269d4 normalpush attempt1,13jobs.
+Fresh /tmp/task016-save-main-232-ci.py PREPARED UNEXECUTED until wholeCIcomplete;
+probes/TASK-016/main-232-ci-preparation.json exactjobs/hash and6syntheticcontrols.
+ExactHEAD closedprior AST onlyre retains lastviewknown/None/missing/expected/fixed
+warning/inputflags, alwaysincomplete. FutureMac4803/Linux4797/Native12eachOS.
+Read-only45s completion observer running; no newactualpayload/logZIPfetch yet.
+Once complete saveONCE/self-finalize, original reviewer independent exactgates.
+All39/d7/f52 actualFAIL packets/FINALIZEDcollectors preserved NEVERexecute oldones.
+Source accepted only, not Nativefix/historicalcauseproof; SAME35/1089/1097/1134.
+TASK016WORK/unaccepted, noRelease/push/dispatch/newNative/tagpublish/settings.
+OwnerLICENSEfac6/AGENTS/managerHANDOFF preserved. Reviewer+manager taskappends
+preserved in next developer metadata commit; no product/runtime source changed.
+
 # CURRENT TASK016 Codexclose observation SOURCE READY; f52actualFAILd1bc retained
 
 probes/TASK-016/codex-close-observation/README+verification/source6. Managerexit/

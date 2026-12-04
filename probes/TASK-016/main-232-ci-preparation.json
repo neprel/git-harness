@@ -1,0 +1,65 @@
+{
+  "run": 47310524004,
+  "head": "23258c86d1431eba2a08ee1278c2eee6a9a269d4",
+  "jobs": {
+    "144964397253": "Native Linux all five and one shared cycle",
+    "144964397304": "Native versions pi",
+    "144964397402": "Workflow lint",
+    "144964397428": "Native versions claude",
+    "144964397478": "Portable macos-15-intel Python 3.12",
+    "144964397487": "Portable ubuntu-latest Python 3.13",
+    "144964397518": "Portable ubuntu-latest Python 3.12",
+    "144964397576": "Native versions opencode",
+    "144964397612": "Native macOS all five and one shared cycle",
+    "144964397685": "Native versions codex",
+    "144964397716": "Portable macos-15-intel Python 3.13",
+    "144964398076": "Portable ubuntu-latest Python 3.11",
+    "144964398426": "Portable macos-15-intel Python 3.11"
+  },
+  "executed": false,
+  "expected_portable": {
+    "Mac": 4803,
+    "Linux": 4797
+  },
+  "expectedNative": 12,
+  "collector": "/tmp/task016-save-main-232-ci.py",
+  "collector_prepared_sha256": "90f01d6fe37b9cb7848986eddc758c3c286d0ef3c6758dff5d225dd56398a670",
+  "syntax_checked_only": true,
+  "synthetic_outer_controls": [
+    {
+      "case": "known",
+      "closed_valid": true,
+      "positive_case": false
+    },
+    {
+      "case": "known-raw-field",
+      "closed_valid": false,
+      "positive_case": false
+    },
+    {
+      "case": "none",
+      "closed_valid": true,
+      "positive_case": false
+    },
+    {
+      "case": "none-raw-field",
+      "closed_valid": false,
+      "positive_case": false
+    },
+    {
+      "case": "missing",
+      "closed_valid": true,
+      "positive_case": false
+    },
+    {
+      "case": "missing-raw-field",
+      "closed_valid": false,
+      "positive_case": false
+    }
+  ],
+  "progress_source_sha256": "f2bc541f684ffa4964ed2681654ff11a9e84a77696056464105a8d5acff4e1b5",
+  "actual_new_payloads": 0,
+  "Native_invocations": 0,
+  "old39_d7_f52_collectors_finalized_never_execute": true,
+  "exact_source_helper_verified": true
+}
