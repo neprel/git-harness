@@ -1,0 +1,27 @@
+{
+  "manifest_nodes": [
+    "tests/native/test_claude.py::test_owned_core_ordinary",
+    "tests/native/test_claude.py::test_channels_existing_tui",
+    "tests/native/test_claude.py::test_imported_core_context"
+  ],
+  "selected": [
+    "tests/native/test_claude.py::test_owned_core_ordinary"
+  ],
+  "deselected": [
+    "tests/native/test_claude.py::test_channels_existing_tui",
+    "tests/native/test_claude.py::test_imported_core_context"
+  ],
+  "closed_progress": "F",
+  "counts_match": true,
+  "peer_report_byte_equal": true,
+  "same_assertion_source_sha256": "bdfdaac6aa2aae200d3c712f72c145f5ce5347fb03e9b03686e7cc642ba3d2cd",
+  "assertion_line": 1052,
+  "exact_retained_rows_verified": true,
+  "observed_assistant_marker": "U+23FA",
+  "fixture_assistant_marker": "U+25CF",
+  "reply_text_after_marker_exact": true,
+  "original_matcher_on_retained_rows": false,
+  "counter_replacing_only_marker_on_retained_rows": true,
+  "counter_is_synthetic_not_replayed_native_screen": true,
+  "previous_actual_screen_unretained_not_reconstructed": true
+}

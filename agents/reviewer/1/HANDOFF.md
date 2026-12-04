@@ -1,5 +1,20 @@
 # Current reviewer handoff
 
+CURRENT actual47238021284 exact87ab attempt1 ordinary NOT ACCEPTED: probes
+claude-resume-history-actual-review.md/json+case-status. Mac144722074827FAIL/Linux
+144722076531skip/art15790220954ZIP1410SHA8f8cee9c/peerbyteequal/raw0600 39762
+SHA1bdbdb82/ONEpure ELEVENconstants FOURhelpers+emitter/NINEfields BOTHbounds.
+F/soleordinaryfailedID/1FAIL2deselected131.75. SAMEassert1052 userTRUE/replyFALSE/
+exactFALSE/all3tokensTRUE; rows exact userblock+U+23FA space fixedreply vsfixture
+U+25CF. Originalhelper FALSE/synthetic ONLYmarker substitution TRUE. Concrete
+currentglyph mismatch, no missingcontent/async/prior unretainedframe reconstruction.
+Latercanonicalequality/clearSID/resumeend/prefix/positivecleanup unverified.
+Manager authorized minimumtest-only observed+known glyph exactcontent/negative
+controls; developer correction/source review before anyordinaryONLY actual.
+Import9eb/Channelsc849/fourpasses/sources/priorFAILs preserved/fullClaudecycleGATED/
+028WORK016held. TaskappendUNSTAGED peerinclude. No product/Native/LICENSE edits.
+/tmp/task028-review-resume-actual.py FINALIZED NEVERrerun.
+
 CURRENT pendingordinaryONLY actual47238021284 exact87ab8525ecfc425c7b11e50fe1b4e8047d947e81
 APIhead/event/source match verified; Mac144722074827 in_progress (no finalsteps/
 result yet), Linux144722076531 directskip. Expected1selected2deselected; import9eb
