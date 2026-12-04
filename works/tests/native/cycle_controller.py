@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import platform
+import re
 import signal
 import subprocess
 import sys
@@ -39,6 +40,7 @@ from tests.native.antigravity.oracle import consent as gemini_consent
 from tests.native.antigravity.oracle import input_equals
 from tests.native.claude.channel_controller import View as ClaudeView
 from tests.native.claude.controller import _with_pty_pump
+from tests.native.cycle_observation import empty_input_facts
 from tests.native.cycle_profiles import prepare, seed_source
 from tests.native.cycle_protocol import ORDER, REPLIES, USERS
 from tests.native.cycle_provider import provider
@@ -267,6 +269,19 @@ class Cycle:
                 if label in "".join(frame.split())
             ],
         }
+        with suppress(Exception):
+            if name == "claude" and isinstance(getattr(self, "env", None), dict):
+                safe = frame.replace(str(self.cwd), "[fixture project]")
+                home = self.env.get("HOME")
+                if home and home != "/":
+                    safe = safe.replace(home, "[fixture home]")
+                safe = re.sub(
+                    r"(?i)\b[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}\b",
+                    "[fixture session]",
+                    safe,
+                )
+                safe = re.sub(r"(?i)\bpid[ :=]+[0-9]{1,10}\b", "PID [fixture]", safe)
+                self.report["last_frame"]["rows"] = controlled_view(safe, self.env)
         if getattr(self, "startup_observation", False) and "mcp-select" in actions:
             return frame
         choice = None
@@ -425,9 +440,13 @@ class Cycle:
 
     def claude_empty_input(self, frame):
         if not frame:
+            with suppress(Exception):
+                self.report["claude_empty_input"] = empty_input_facts(frame, None)
             return False
         rows = frame.splitlines()
         x, y = self.view.renderer.cursor()
+        with suppress(Exception):
+            self.report["claude_empty_input"] = empty_input_facts(frame, (x, y))
         return (
             len(rows) == 40
             and 0 < y < 39

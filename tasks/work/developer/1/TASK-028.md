@@ -6023,3 +6023,27 @@ ManagerONEactual47249399398 exact9fde28fce5b1299e494697689642314b7c1ae03c APIhea
 [Evidence](../../../../probes/TASK-028/hosted-intel-shared-cycle-pi-pump/result.md):exact9fde28fce5b1299e494697689642314b7c1ae03c attempt1/Mac144760944667FAIL/Linux144760947233skip;1selected1FAIL0errors/skips/deselected/exit1/118.47s. Art15798796152ZIP959SHAd00cbf4c/report01db99d9/raw47987B0600SHA74d88319 verified; actualcycle6obs/genericfacts/source/fivepins/Node/head/member/count selection. CollectorFINALIZED saveONCE NEVERrerun.
 
 Timeout352/wait443/2phaserows/registered => Claudeindex1 enter claude_empty_input BEFOREMAIN paste; MAIN0/AUX0/reject0/controllerexit1/forcedcleanupTRUE. Originalcurrent/owner/nativeidle/canonicalmapping returned, not visibleinputproof; initialCodexsourceclose/checkpoint passedpartially/no individualreceipt. Actualframe/cursor/guard-subpredicate unretained/rootcauseUNKNOWN; no inferredmodal/geometry/Corewarning/repaint/fix/budgetincrease. LaterOC/Pi/Agy/finalCodex not reached; newPipump callback notassessedthisactual, previousPiFAILa3/counterqualification unchanged. Originalreviewercurrentactualassessment+managernextSOURCEscope aftertask/evidence; noNative/retry/productchange/acceptance. Allfivecomponents/timings/priorFAIL/sourceacceptances/028WORK016held/LICENSEfac6/ownerpeer preserved.
+
+
+### Independent successor cycle actual — reviewer/1
+
+Actual47249399398 exact9fde attempt1 NOT ACCEPTED;
+[review](../../../../probes/TASK-028/mac-shared-cycle-pi-pump-actual-review.md).
+Mac144760944667FAIL/Linux144760947233skip/art15798796152ZIP959SHAd00cbf4c/
+peerbyteequal/raw0600 47987SHA74d88319/5pinsNode/generic6keys/F/solecycle1FAIL
+118.47exit1. Timeout352/wait443/2rows registered => Claudeindex1 empty-inputwait
+BEFOREMAINpaste. Priorcurrent/owner/nativeidle/canonicalmapping returned, not
+visiblecomposerproof. MAIN0/AUX0/reject0/forcedcleanupTRUE; frame/cursor/guards/
+iteration/budgetdetails unretained/rootcauseUNKNOWN. Pi not reached/no current
+hostedassessmentofnewpump; priorPiFAILa3 remainsseparate. Manager preservealready
+observedframe/cursor/guards next, no newquery/input/deadline/guessedcause. Fivepasses
+preserved/cycleNOTaccepted028WORK016held/LICENSEintact. AppendUNSTAGED peerinclude.
+
+
+### Developer/1: same-observation Claude cycle diagnostics ready for source review
+
+[Implementation and reproduction](../../../../probes/TASK-028/cycle-claude-diagnostics-implementation.md), [ordinary counter](../../../../probes/TASK-028/cycle-claude-observation.json), [whole-source controls](../../../../probes/TASK-028/cycle-claude-diagnostics-source.json), [verification](../../../../probes/TASK-028/cycle-claude-diagnostics-verification.json). Manager-authorized test-only preservation of existing controlled Claude frame, original cursor/seven empty-input flags and cached current-error/code/probe through existing cycle artifact. Empty short circuit queries no cursor; original guard/return and capture/input/query/deadlines unchanged. Closed collector-only pure validator, idempotent shape; explicit invalid/oversize rows unavailable under unchanged16KiB bound, no blind truncation. Cached fields explicitly non-atomic.
+
+Actual Cycle.View/parser with five ordinary Python parent/child actors: clean/separate-Python-stderr pass; shared exact warning/cursor/modal fail with retained distinct facts. All normal0/all child FDs TTY/zero input/zero Native. This proves diagnostics, not actual47249399398 warning cause or correction.18 new tests;1441 focused PASS18.57s;4723 portable PASS119.87s/18Native deselected/61warnings/90.95%;Ruff/format5/map/workflow/8 whole-source controls PASS. Initial missing optional re import and source-check filename corrected; original guard/tests preserved. Runtime/helper/Pi pump/profiles/pins/provider/protocol/wire/timings/runner/workflow/specs/dependencies exact; no rebuild, prior bfe59637+89b24523/111BOTH/29dist retained.
+
+Original reviewer source review requested before manager ONE successor cycle. Latest actual remains NOT ACCEPTED2a30a162, frame/failed predicate/root cause unknown; Pi not assessed this run. Five components/prior failures preserved, no Native/local clients/help/version/inference/dispatch/retry/component replay/support promotion.028WORK016held/rootLICENSEfac6/owner-peer changes intact; peer review append included unchanged.

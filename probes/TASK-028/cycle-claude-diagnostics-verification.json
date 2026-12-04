@@ -1,0 +1,63 @@
+{
+  "task": "TASK-028",
+  "executor": "developer/1",
+  "baseline": "9fde28fce5b1299e494697689642314b7c1ae03c",
+  "scope": "optional same-observation Claude cycle failure facts, test-only",
+  "source_sha256": {
+    "works/tests/native/cycle_controller.py": "16e230b1795bcc4305ffe0415a61935d4e715f538193fb9fd059f023f00dc6b8",
+    "works/tests/native/cycle_observation.py": "ba29c3155140eb7ed95624e7209f5bfcea4c219a43553739f3be0e86196bc836",
+    "works/tests/native/test_cross_harness_cycle.py": "e9dc5d2e192afc531240dacbebad8d534f952f99661d6cddc326b75523af85dd",
+    "works/tests/support/native_isolation.py": "f4ad5d47234569711169d8c6d2fb7a0f156c9adf2bad56e808508bc085eccfa3",
+    "works/tests/unit/test_cycle_claude_observation.py": "c9246683785d0e954026e5d6766a4d81d18b51eb3531559f8ba97828576c16d6",
+    "probes/TASK-028/check_cycle_claude_observation.py": "b9509ff56c68c81a3b51bc383a159e2e3b408e6f2b4ab941499ac5af37503aff",
+    "probes/TASK-028/check_cycle_claude_diagnostics_source.py": "7715e4b5e18b8bf4ca2205b8c3fdd0042ee3076d7d36c7623ae12828ecd640e4"
+  },
+  "checks": {
+    "new_unit": {
+      "passed": 18,
+      "seconds": 0.19
+    },
+    "focused": {
+      "passed": 1441,
+      "seconds": 18.57
+    },
+    "portable": {
+      "passed": 4723,
+      "deselected_Native": 18,
+      "warnings": 61,
+      "seconds": 119.87,
+      "coverage_percent": 90.95
+    },
+    "ruff_check": "PASS 5 files",
+    "ruff_format": "PASS 5 files",
+    "acceptance_map": {
+      "complete": true,
+      "requirements": []
+    },
+    "workflow_lint": "PASS exit0",
+    "whole_source_controls": {
+      "passed": 8
+    },
+    "ordinary_counter": {
+      "actors": 5,
+      "normal_parent_child_exit_zero": true,
+      "terminal_input_calls": 0,
+      "Native_invocations": 0
+    }
+  },
+  "runtime_unchanged": true,
+  "rebuild_performed": false,
+  "prior_distribution_checks_retained": {
+    "checks": 29,
+    "runtime_files_exact_both": 111,
+    "wheel_sha256": "bfe596373e3b96d099c833a688c4fcd4ba1e3c244fc188abbc5e7960f82e7e28",
+    "sdist_sha256": "89b2452361f10714465b7350e6a142b64a82548cb756eb8ea515f3541c6291a8"
+  },
+  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "limitations": [
+    "Actual47249399398 remains NOT ACCEPTED; actual failed frame/subpredicate unretained and cause unknown.",
+    "Ordinary Python actors demonstrate diagnostic usefulness, not hosted warning causation or Native support.",
+    "No guard/bootstrap/input/query/deadline correction, local Native invocation, CI dispatch/rerun or component replay.",
+    "Original source review before manager-selected one successor cycle; TASK-028 WORK, TASK-016 held."
+  ]
+}

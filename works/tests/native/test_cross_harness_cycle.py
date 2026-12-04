@@ -51,6 +51,18 @@ def record_cycle_failure(out, report, state):
             "provider_aux": sum(state.get("aux", [])),
         },
     )
+    report["controller"].update(
+        {
+            key: state.get(key)
+            for key in (
+                "last_frame",
+                "claude_empty_input",
+                "last_current_error",
+                "last_current_code",
+                "last_probe",
+            )
+        }
+    )
     report["failure_facts"] = record_failure(out, "shared-cycle", report)
 
 

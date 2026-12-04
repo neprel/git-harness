@@ -116,11 +116,23 @@ def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -
                 with suppress(Exception):
                     projected["cli_later_snapshot"] = later_message_snapshot(state)
             facts["observation"].update(closed_text_facts(projected))
+    if case == "shared-cycle":
+        with suppress(Exception):
+            from tests.native.cycle_observation import closed_cycle_details
+
+            details = closed_cycle_details(state)
+            if details:
+                facts["cycle_details"] = details
     provider = state.get("provider", {})
     for key in ("main", "aux"):
         if isinstance(provider.get(key), int):
             facts["observation"]["provider_" + key + "_after_cleanup"] = provider[key]
     encoded = json.dumps(facts, separators=(",", ":"))
+    if len(encoded.encode()) + 1 > FAILURE_REPORT_LIMIT and "cycle_details" in facts:
+        frame = facts["cycle_details"].get("last_frame")
+        if frame is not None:
+            frame.update(rows=None, rows_status="oversize")
+            encoded = json.dumps(facts, separators=(",", ":"))
     assert len(encoded.encode()) + 1 <= FAILURE_REPORT_LIMIT
     (output.parent / "native-failure.json").write_text(encoded + "\n")
     return facts

@@ -1,0 +1,17 @@
+{
+  "baseline": "9fde28fce5b1299e494697689642314b7c1ae03c",
+  "checks": {
+    "whole_controller_restores_only_optional_imports_and_three_diagnostic_blocks": true,
+    "exact_empty_guard_shortcircuit_cursor_query_return_and_Pi_helper_unchanged": true,
+    "all_captures_inputs_queries_waits_budgets_oracles_and_cleanup_unchanged": true,
+    "whole_capsule_restores_only_five_existing_state_fields_projection": true,
+    "whole_generic_publisher_restores_only_optional_cycle_details_and_explicit_oversize_fallback": true,
+    "entire_runtime_standalone_helper_profiles_pins_protocol_provider_wire_timings_runner_workflow_specs_dependencies_exact": true,
+    "collector_can_compile_closed_validator_only_with_re_no_producer_fixture_product_imports": true,
+    "owner_root_LICENSE_preserved": true
+  },
+  "Native_invocations": 0,
+  "new_terminal_inputs": 0,
+  "new_capture_or_cursor_queries": 0,
+  "new_deadlines": 0
+}

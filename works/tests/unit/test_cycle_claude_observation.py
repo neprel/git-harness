@@ -1,0 +1,203 @@
+"""Optional facts preserve the actual guard and the existing single capture."""
+
+import ast
+import hashlib
+import json
+import re
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock
+
+import pytest
+
+from tests.native import cycle_controller as module
+from tests.native.cycle_observation import closed_cycle_details, empty_input_facts
+from tests.native.test_cross_harness_cycle import record_cycle_failure
+from tests.support.native_isolation import FAILURE_REPORT_LIMIT, record_failure
+
+
+def composer():
+    rows = [" " * 120 for _ in range(40)]
+    rows[36], rows[37], rows[38] = "─" * 120, "❯\u00a0" + " " * 118, "─" * 120
+    return "\n".join(rows)
+
+
+def case(tmp_path, frame, cursor=(2, 37)):
+    result = module.Cycle.__new__(module.Cycle)
+    result.report = {}
+    result.cwd = tmp_path
+    result.env = {"HOME": str(tmp_path / "home"), "TEST_API_KEY": "synthetic-secret"}
+    result.responses = set()
+    result.view = SimpleNamespace(
+        pump=Mock(),
+        screen=Mock(return_value=frame),
+        output=b"",
+        write=Mock(),
+        renderer=SimpleNamespace(cursor=Mock(return_value=cursor)),
+    )
+    return result
+
+
+@pytest.mark.parametrize(
+    "failure",
+    [
+        None,
+        "rows_40",
+        "cursor_inside",
+        "cursor_x_two",
+        "prompt_empty",
+        "prompt_prefix",
+        "upper_border",
+        "lower_border",
+    ],
+)
+def test_original_predicate_and_single_cursor_report_actual_failed_flags(tmp_path, failure):
+    rows, cursor = composer().splitlines(), (2, 37)
+    if failure == "rows_40":
+        rows.append("extra")
+    elif failure == "cursor_inside":
+        cursor = (2, 0)
+    elif failure == "cursor_x_two":
+        cursor = (3, 37)
+    elif failure == "prompt_empty":
+        rows[37] += "pending text"
+    elif failure == "prompt_prefix":
+        rows[37] = "❯ "
+    elif failure == "upper_border":
+        rows[36] = "x"
+    elif failure == "lower_border":
+        rows[38] = "x"
+    frame = "\n".join(rows)
+    cycle = case(tmp_path, frame, cursor)
+    assert cycle.claude_empty_input(frame) is (failure is None)
+    cycle.view.renderer.cursor.assert_called_once_with()
+    facts = cycle.report["claude_empty_input"]
+    assert facts["exact_match"] is (failure is None)
+    assert facts["frame_sha256"] == hashlib.sha256(frame.encode()).hexdigest()
+    if failure:
+        assert facts[failure] is False
+    cycle.view.screen.assert_not_called()
+    cycle.view.write.assert_not_called()
+
+
+def test_empty_shortcircuit_has_no_cursor_or_capture_and_diagnostics_optional(
+    tmp_path, monkeypatch
+):
+    cycle = case(tmp_path, "")
+    assert cycle.claude_empty_input("") is False
+    facts = cycle.report["claude_empty_input"]
+    assert facts["cursor_x"] is facts["cursor_y"] is facts["rows_40"] is None
+    assert facts["frame_nonempty"] is False
+    cycle.view.renderer.cursor.assert_not_called()
+    cycle.view.screen.assert_not_called()
+    monkeypatch.setattr(module, "empty_input_facts", Mock(side_effect=ValueError("optional")))
+    assert cycle.claude_empty_input(composer()) is True
+    error = RuntimeError("original cursor")
+    cycle.view.renderer.cursor.side_effect = error
+    with pytest.raises(RuntimeError) as caught:
+        cycle.claude_empty_input(composer())
+    assert caught.value is error
+
+
+def test_existing_capture_retains_unknown_content_spacing_and_masks_fixture_labels(tmp_path):
+    raw = "\n".join(
+        [
+            "unknown modal   unrecognized content",
+            "",
+            str(tmp_path),
+            str(tmp_path / "home"),
+            "synthetic-secret 01234567-1234-1234-1234-0123456789ab PID: 12345",
+            "end",
+        ]
+    )
+    cycle = case(tmp_path, raw)
+    assert cycle.frame("claude", [], {}) == raw
+    cycle.view.screen.assert_called_once_with()
+    cycle.view.pump.assert_called_once_with()
+    cycle.view.write.assert_not_called()
+    rows = cycle.report["last_frame"]["rows"]
+    assert rows[:2] == ["unknown modal   unrecognized content", ""]
+    # The project path is a prefix of HOME; either fixture placeholder masks it.
+    assert rows[2] == "[fixture project]"
+    assert "synthetic-secret" not in str(rows) and "01234567" not in str(rows)
+    assert "12345" not in str(rows) and str(tmp_path) not in str(rows)
+    assert "[fixture credential]" in rows[4] and "[fixture session]" in rows[4]
+    assert cycle.report["last_frame"]["sha256"] == hashlib.sha256(raw.encode()).hexdigest()
+
+
+def state():
+    return {
+        "last_frame": {
+            "harness": "claude",
+            "sha256": "a" * 64,
+            "rows": composer().splitlines(),
+            "consent_actions": [],
+            "known_labels": [],
+        },
+        "claude_empty_input": empty_input_facts(composer(), (2, 37)),
+        "last_current_error": "RegistrationError",
+        "last_current_code": "unavailable",
+        "last_probe": {"harness": "codex", "available": True, "activity": "idle"},
+        "private_transcript": "do not export",
+        "phases": [{"stage": "registered"}],
+        "main": [0],
+        "aux": [0],
+    }
+
+
+def test_artifact_pipeline_keeps_same_capture_facts_and_cached_not_atomic_state(tmp_path):
+    report = {"result": "failed", "controller_exit": 1}
+    private = state()
+    record_cycle_failure(tmp_path / "result.json", report, private)
+    facts = json.loads((tmp_path / "native-failure.json").read_text())
+    assert facts == report["failure_facts"]
+    details = facts["cycle_details"]
+    assert details["cached_state"] is True
+    assert details["last_probe"]["harness"] == "codex"  # Deliberately prior harness.
+    assert details["last_current_error"] == "RegistrationError"
+    assert details["last_current_code"] == "unavailable"
+    assert details["last_frame"]["rows"] == private["last_frame"]["rows"]
+    assert details["claude_empty_input"] == private["claude_empty_input"]
+    assert closed_cycle_details(details) == details
+    assert "do not export" not in json.dumps(report)
+    assert len((tmp_path / "native-failure.json").read_bytes()) <= FAILURE_REPORT_LIMIT
+
+
+@pytest.mark.parametrize("rows", [["x"] * 41, ["x" * 121], ["\ud800"], ["\x00"], "not rows"])
+def test_invalid_frame_rows_are_unavailable_without_weakening_other_facts(rows):
+    original = state()
+    original["last_frame"]["rows"] = rows
+    details = closed_cycle_details(original)
+    assert details["last_frame"]["rows"] is None
+    assert details["last_frame"]["rows_status"] == "invalid"
+    assert details["claude_empty_input"]["exact_match"] is True
+    assert closed_cycle_details(details) == details
+
+
+def test_oversize_unicode_rows_explicitly_unavailable_keep_predicates_and_private_state(tmp_path):
+    original = state()
+    original["last_frame"]["rows"] = ["界" * 120] * 40
+    facts = record_failure(tmp_path / "out.json", "shared-cycle", {"controller": original})
+    details = facts["cycle_details"]
+    assert details["last_frame"]["rows"] is None
+    assert details["last_frame"]["rows_status"] == "oversize"
+    assert details["claude_empty_input"]["exact_match"] is True
+    assert original["last_frame"]["rows"] == ["界" * 120] * 40
+    assert closed_cycle_details(details) == details
+    assert len((tmp_path / "native-failure.json").read_bytes()) <= FAILURE_REPORT_LIMIT
+
+
+def test_closed_validator_collectible_without_fixture_or_producer_imports():
+    path = Path(module.__file__).with_name("cycle_observation.py")
+    tree = ast.parse(path.read_text())
+    function = next(
+        node
+        for node in tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "closed_cycle_details"
+    )
+    assert not any(isinstance(node, (ast.Import, ast.ImportFrom)) for node in ast.walk(function))
+    namespace = {"re": re}
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(path), "exec"), namespace)
+    assert namespace["closed_cycle_details"](state()) == closed_cycle_details(state())
+    assert closed_cycle_details({}) == {}
+    assert closed_cycle_details({"claude_empty_input": {"unexpected": True}}) == {}

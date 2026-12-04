@@ -1,3 +1,27 @@
+# CURRENT Claude cycle same-observation diagnostic SOURCE READY original review
+
+Managerauthorized test-only optional existingcontrolled frame + originalcursor/7flags +
+cachedcurrenterror/code/probe through existing16KiBcycleartifact. Source/counter/docs:
+probes/TASK-028/cycle-claude-diagnostics-implementation.md +verification/sourceJSON
++cycle-claude-observation.json/scripts. Originalemptyguard/return/shortcircuit exact;
+emptyfilteredframe no cursor; rawlastframevsfilteredpredicate SHA distinguish.
+Masks existingcredential/project/HOME/UUID/PIDlabels;40x120 unknownfixturecontent
+preserved. Pureclosedvalidator compilealone with re/no fixtureimports/idempotent;
+explicitinvalid/oversizerows unavailable/no blindtruncation. Cachedfields NONATOMIC.
+ActualCycleView/parser5ordinaryPythonactors clean/separatewarningPASS; shared
+exactCorewarning/cursor/modalFAILdistinctfacts. Allparentchildnormal0/child3FDsTTY/
+zero terminalinput/Native. Diagnosticproof NOTcurrenthostedwarningcause/fix.
+18new/1441focus18.57/4723full119.87s90.95/18Native deselect61warnings/Ruffformat5/
+mapworkflow/8wholeASTcontrolsPASS. Initial missingre import/checkfilename fixed.
+Runtime/Pihelper/profiles/pins/provider/wire/timings/runner/workflow/specs exact;
+no rebuild/bfe59637wheel89b24523sdist/111BOTH29dist retained. Source review BEFORE
+managerONEcyclesuccessor. Latest47249399398 staysNOTACCEPTED2a30a162/actualframe
+unretained/causeUNKNOWN/PiNOTassessed; previousPi failure/counter separate. Five
+componentacceptances/priorFAILs/028WORK016held/LICENSEfac6/ownerpeer intact.
+No Native/localhelpversion/inference/developerpushdispatch/retry/componentreplay/
+selfacceptance/supportpromotion. Taskupdated/peerappendpreserved; next native
+ORIGINALreviewer+manager exactcommit submission then wait sourceassessment.
+
 # CURRENT successorcycle47249399398 FINALFAIL118.47s earlierClaudeemptyinput
 
 Exact9fde28fce5b1299e494697689642314b7c1ae03c attempt1/Mac144760944667FAIL/
