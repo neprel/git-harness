@@ -1,0 +1,59 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "d7e3456c7696ec35bf4ba8d0e7545ca2a0a4055c",
+  "baseline": "7b27dbc4fa6bb64364e4ffefc589017a96fcbd08",
+  "verdict": "SOURCE ACCEPTED; ordinary actual and full Claude acceptance pending",
+  "immutable_snapshot": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-resume-diagnostics-mczka2z1",
+  "locked_clean_environment": "/tmp/task028-review-resume-clean-venv",
+  "full_suite": {
+    "passed": 4684,
+    "seconds": 131.19,
+    "native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.95
+  },
+  "focused": {
+    "passed": 151,
+    "seconds": 8.3
+  },
+  "Ruff_and_format_files": 5,
+  "acceptance_map_complete": true,
+  "workflow_lint_exit": 0,
+  "source_controls": 7,
+  "real_View_cases": 3,
+  "confined_selection_cases": 6,
+  "runtime_and_dependencies_byte_unchanged": true,
+  "fresh_build": false,
+  "accepted_distribution_review": "7b27dbc4",
+  "native_invocations": 0,
+  "initial_verification_failure": {
+    "passed": 4667,
+    "failed": 17,
+    "seconds": 129.54,
+    "coverage_percent": 90.35,
+    "log_path": "/tmp/task028-review-resume-suite.log",
+    "log_sha256": "5858a5bf93fcfae819f409fbe8151d8be2027e3296e1ef9a007d7a751a3d5d7c",
+    "failed_nodes": [
+      "tests/unit/test_opencode_configuration.py::test_native_startup_resolver_uses_own_environment_and_creates_nothing",
+      "tests/unit/test_opencode_launch.py::test_exact_file_handoff_without_completion_or_parent_mutation[one.json]",
+      "tests/unit/test_opencode_launch.py::test_exact_file_handoff_without_completion_or_parent_mutation[two.json]",
+      "tests/unit/test_opencode_launch.py::test_exact_file_handoff_without_completion_or_parent_mutation[state/record]",
+      "tests/unit/test_opencode_launch.py::test_exact_file_handoff_without_completion_or_parent_mutation[.harness/agent.json]",
+      "tests/unit/test_process_file_capture.py::test_detached_stdio_holder_does_not_delay_completed_root_capture",
+      "tests/unit/test_worker_gc.py::test_global_two_targets_preserves_current_and_cleans_old_owner",
+      "tests/unit/test_worker_gc.py::test_removed_registration_actual_cli_smoke",
+      "tests/unit/test_worker_gc.py::test_ended_owner_and_restarted_pid_birth_are_orphans",
+      "tests/unit/test_worker_gc.py::test_reused_worker_pid_is_stale_metadata_not_signal",
+      "tests/unit/test_worker_gc.py::test_uncertain_and_missing_worker_proof_skipped",
+      "tests/unit/test_worker_gc.py::test_partial_stop_failure_preserves_record_and_continues",
+      "tests/unit/test_worker_gc.py::test_dead_record_cleaned_at_explicit_target",
+      "tests/unit/test_worker_gc.py::test_missing_whole_record_reported_and_worker_kept",
+      "tests/unit/test_worker_gc.py::test_explicit_target_restricts_scan_without_omitting_stale_records",
+      "tests/unit/test_worker_gc.py::test_worker_changes_before_signal_and_budget_failure",
+      "tests/unit/test_worker_gc.py::test_actual_uv_launcher_and_child_cleanup_has_no_bogus_unknown"
+    ],
+    "observed_environment": "Snapshot .venv psutil/pluggy Python source files absent; namespace imports with __file__None; subsequent pytest import failed. Directory mtime03:35:07. Initial files/environment preserved. File removal cause unknown; no product attribution. Fresh separate locked copy-mode venv passed.",
+    "followup_probe": "TypeError reading Path(psutil.__file__) because it was None; subsequent pytest failed importing pluggy HookimplMarker."
+  },
+  "initial_focused_setup_failure": "Named nonexistent test_claude_failure_projection.py: no tests ran/exit4. Corrected to actual text/details/evidence files;151pass before environment damage and151pass after clean rerun."
+}

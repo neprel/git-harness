@@ -1,5 +1,21 @@
 # Current reviewer handoff
 
+CURRENT SOURCE ACCEPTEDd7e3456c resume diagnostic+ordinaryONLY: probes/TASK-028/
+claude-resume-diagnostics-review.md/json +source/View/selection/assertion JSONs.
+Cleanlockedexternalvenv4684PASS131.19s90.95%/151focus8.30/Ruffformat5/mapworkflow/
+7controls3View6confinedselectionPASS. SAMEoneassertionscreen/optionaldiagerrors
+stilloriginalassert/no extraquerywaitinput/knownsyntheticonlyrows. New9thfield
+futurecollector ELEVENconst FOURpurehelpers+exactemitter (producer excluded);
+33numeric34bool/minima3case4frame16KiB. Ordinary-only exactliteral1sel2deselect;
+import9eb Channelsc849/defaultLinuxcycle preserved. Runtimeexact/no rebuild.
+Initialfull4667PASS17FAIL129.54 dependency .py filesdisappeared/.venvnamespace
+psutil/pluggy importsfailed; unknowncause/no productattribution/log+envpreserved.
+Manageronecleanrerunallowed/no broaderinvestigation; allchecksPASS cleanvenv
+/tmp/task028-review-resume-clean-venv. Initialfocusedwrongfilenamecorrected151.
+Manager selectsordinaryactual aftersourceaccept; fullClaude/cycleGATED028WORK016held,
+priorFAIL/source/fourpassespreserved. TaskappendUNSTAGED peerinclude/no Native/
+product/LICENSE/peer edits. OldactualcollectorsFINALIZED.
+
 CURRENT actual47234202727 exact7b27 attempt1: QUALIFIED imported-context ACCEPTED,
 ordinary/fullClaude NOT ACCEPTED. probes tmux-sanitize-actual-review.md/json+
 case-status.json. Mac144708863118FAIL/Linux144708865752skip/art15788681994ZIP1251

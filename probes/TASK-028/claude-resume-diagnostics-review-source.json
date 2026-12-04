@@ -1,0 +1,19 @@
+{
+  "baseline": "7b27dbc4fa6bb64364e4ffefc589017a96fcbd08",
+  "checks": {
+    "whole_controller_exact_after_reverting_only_same_screen_assignment_optional_diagnostic": true,
+    "original_assertion_helper_criteria_deadlines_input_and_existing_captures_unchanged": true,
+    "whole_projection_only_new_closed_history_row_producer_validator": true,
+    "whole_publisher_only_optional_ordinary_history_via_same_closed_validator": true,
+    "whole_runner_workflow_only_existing_exact_ordinary_selector_seam": true,
+    "runtime_accepted_import_and_Channels_other_capsules_specs_budget_profile_helper_bytes_exact": true,
+    "exact_future_pure11constants4helpers_no_producer_or_fixture_import_and_fixed_tokens_bound": true
+  },
+  "pure_constants": 11,
+  "pure_helpers": 4,
+  "text_structured_fields": 9,
+  "numeric_schema": 33,
+  "boolean_schema": 34,
+  "native_queries_added": 0,
+  "native_invocations": 0
+}
