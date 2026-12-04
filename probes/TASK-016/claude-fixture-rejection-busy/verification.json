@@ -124,5 +124,11 @@
     "Persisted rejection validated against official docs, exact pinned source key, real configuration merge and parser controls; no local Native execution.",
     "Historical busy unknown cause unretained; model proves bounded full-BUSY acceptance, not historical transient cause.",
     "One reviewed combined manager-selected head must still pass exact normal CI and TASK-016 release artifact gates."
-  ]
+  ],
+  "committed_source": "345a82e4c0a371c36065ff398a0380d8bfd9576a",
+  "clean_archive": {
+    "whole_source_controls": 6,
+    "identical_result": true,
+    "read_only_git_history_pointer": true
+  }
 }
