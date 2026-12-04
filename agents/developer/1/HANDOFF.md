@@ -1,3 +1,15 @@
+# CURRENT TASK016 R1-R5 narrow corrections independently ACCEPTED; manager CI next
+
+R5source345a82e4/evidence784868b6 accepted b01fe1ae. Originalreview ownMac209P10.27/
+Linux209P23.70 zeroSKIP,bothconfig+busycontrolledcounters/6sourcecontrols/Ruff5/map/
+primarydocs+pinnedDATAwhole/range/12offsetsPASS (notNativeconsumption). Taskappend
+preserved/included. R1R2accepted957/R3R4accepted912. TASK016WORK/unaccepted pending
+ONE manager-selected coherent reviewedhead exactnormalCI then coordinatedbuild-only
+Release/artifactgates. No developerpush/dispatch/Native/fullsuite/build/tagpublish/
+settings. OldCI39FINALFAIL retained, oldcollectorFINALIZED NEVERexecute. Freshonce
+collector needs newrun/head plus currentMac4748/Linux4742portable counts, Native12
+perOS. RootLICENSEfac6/ownerAGENTS/managerHANDOFF untouched. Awaitmanager CI scope.
+
 # CURRENT TASK016 R5 fixture-only source ready for original review
 
 probes/TASK-016/claude-fixture-rejection-busy/README+verification+sixsourcecontrols.
