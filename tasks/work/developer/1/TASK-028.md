@@ -5971,3 +5971,48 @@ Managerfocusedcounter+minimumtest-onlycorrection authorized; [coherent source](.
 Frozenactualc97 current/receiving_idle+actualCycle.View withordinaryNode26ARM syntheticSDK/actualextension+CoreRPC:1MiBbaseline15s UNKNOWN vsacceptedstandalonepattern/currentcorrected SAMEsessionIDLE; wrongownerunknown underboth. Fiveactorsexit0/socketremoved/workersjoined/inputwrites0. Descriptor/adapterboundarycontrolled, NOTactualIntelSDK/platform/hostedcauseproof. Existingraw hasno lastcurrenterror/code/probefields/frame, no inventeddiagnostics. Nativeactual47243278851 staysNOTACCEPTEDa3bd0a64/forcedcleanupTRUE; no historicalcauseclaim.
 
 4705PASS121.18s90.95%/18NativeDeselected61warnings;280focus8.67s/12newcases/Ruffformat2/mapworkflow6wholeASTcontrols5NodecasesPASS. WholecycleASTrestoresonlyhelperimport+Pi callslot; reusedhelper/Pistandalone/actor/protocol/extension/allruntime/profiles/pins/provider/wire/fixturetimings1362-1427-1542/Mac50/Linux110/runner/workflow/schema/specsexact. Runtimeunchanged/no rebuild/bfe59637+89b24523/111BOTH29dist preserved. CoherentoriginalSOURCE/counter review BEFOREmanageranycycle successor. NoNative/developerpushdispatch/retry/taskmove/supportpromotion; allfivecomponentpasses/priorFAILs preserved/028WORK016held/LICENSEfac6/ownerpeer intact.
+
+
+### Independent cycle Pi probe pump source review — reviewer/1
+
+SOURCE ACCEPTEDdf5f6bed;
+[review](../../../../probes/TASK-028/cycle-pi-pump-review.md).
+Immutablefreshlocked4705PASS125.46s90.95%/280focus1.50/Ruffformat2/mapworkflow/
+6controls5ordinaryNodeactors PASS. Pi-only existingprobe callbackonce/SAMErequest/
+original15s andresidual/acceptedhelper mainpump workerjoin; otherharness/Claude/
+current/results/input/lateroracles/budgets exact. OriginalcounterUNKNOWN vswrapper
+andactualcorrected SAMEsessionIDLE; wrongownerUNKNOWNboth, pumpinput0/normal0/
+socketremoved. Controlledboundary/syntheticNode26ARM NOTNativeSDK/hostedcauseproof.
+Runtime/RPC/extension/fixtures/pins/profiles/provider/protocol/wire/workflow/schema
+unchanged/no rebuild. Previousa3 cycleFAIL preserved, fivecomponents retained/
+cycleNOTaccepted028WORK016held. Manager nextONEcycle aftersource review, no reviewer
+Native/product/LICENSE/dispatch. TaskappendUNSTAGED peerinclude.
+
+
+### Reviewed Pi-probe pump shared cycle actual started
+
+Original reviewer9fde28fc SOURCE ACCEPTdf5f6bed; pushed exact
+9fde28fce5b1299e494697689642314b7c1ae03c (works/.github identical reviewed source).
+ONE workflow_dispatch [47249399398](https://github.com/neprel/git-harness/actions/runs/47249399398),
+API exact head/event verified; Mac144760944667 active/directLinux144760947233 skipped.
+Only Pi receiving probe uses accepted single-view worker/pump helper; same callback/
+request/budget once/main pump/join, runtime/guards/cycle timings unchanged. Ordinary
+Node/PTY counter demonstrates fixture gap, not historical hosted cause.
+ONE cycle/zero individual-component cases; all component passes preserved.
+Developer fresh once-only actual-cycle-schema collector; reviewer independent
+actual assessment. Prior a3bd FAIL preserved/no retry of uncertain messages or
+task acceptance/cycle completion claim; TASK028 WORK/TASK016 held.
+
+
+### Reviewer/1: selected Pi-pump cycle actual pending
+
+Actual47249399398 exact9fde APIhead/event/source independently verified;
+Mac144760944667 active/Linux144760947233skip. Freshactual-cycle-schema reviewer
+collector prepared UNEXECUTED untilcompleted; original cyclefailure preserved.
+No currentcycleacceptance/Native/retry; fivecomponents retained/028WORK016held.
+Pendinghandoff saved; taskappendUNSTAGED peerinclude.
+
+
+### Developer/1: selected Pi-probe-pump cycle successor collector ready
+
+ManagerONEactual47249399398 exact9fde28fce5b1299e494697689642314b7c1ae03c APIhead/event/attempt anddirectjobsMac144760944667/sharedcycle+Linux144760947233/directskip verified. Sourcedf5f6bed accepted9fde28fc/peerappendpreserved. Fresh /tmp/task028-save-macos-shared-cycle-pi-pump-result.py syntaxcheckedUNEXECUTED untilcompleted; unique hosted-intel-shared-cycle-pi-pump/private0600O_EXCL raw. Sameactualcycle schema sixboundedobs/genericfacts+counts/fivepins/Node/Codexpin, noClaudevalidatorreuse/producerfixtureproductimports/Nativequeries. Expected1cycle0deselected, exactheadattempt/jobs/platform/pins/source/digest/soleJSON/count/raw aftercompletion; saveONCE thenFINALIZED NEVERrerun. Oldcollector/result47243278851 staysFINALIZED/FAILa3/no historicalcauseclaim. No newsource/tests/Native/developerpushdispatch/retry/taskacceptance/individualcomponentcasereplay. Final evidence+task thenoriginalreviewer+manager. Allfivecomponents/priorFAILs/budgets1362-1427-1542-Mac50-Linux110/028WORK016held/LICENSEfac6/ownerpeer intact.

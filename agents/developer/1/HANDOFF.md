@@ -1,3 +1,37 @@
+# CURRENT ONE cycle successor47249399398 RUNNING exact9fde28fc; collectorREADY
+
+Exact9fde28fce5b1299e494697689642314b7c1ae03c attempt1/workflow_dispatch verified.
+Directjobs Mac144760944667/sharedcycle andLinux144760947233/directskip verified.
+Sourcedf5f6bed accepted9fde. Fresh /tmp/task028-save-macos-shared-cycle-pi-pump-
+result.py syntaxchecked/UNEXECUTED untilcompleted. SaveONCE unique probes/TASK-028/
+hosted-intel-shared-cycle-pi-pump +0600O_EXCL /tmp/task028-intel-shared-cycle-
+pi-pump-native.raw thenFINALIZED NEVERrerun. SameACTUALCYCLEschema sixboundedobs
++genericfailurefacts/counts/fiveversions+hashes/Node/Codexpin, noClaude11/4/9reuse,
+no producer/fixture/productimport/Nativequery. Expected1selectedcycle0deselected;
+verifyexactheadattempt/jobs/platform/pins/source/digest/soleJSON/counts/rawhashmode.
+Prior47243278851 remainsFAILa3/collectorFINALIZED/historycauseUNKNOWN. Allfive
+componentacceptances preserved/no individualcomponentcasereplay/no newsource/
+extratests/Native/developerpushdispatch/retry/acceptance. Budgets1362/1427/1542/
+Mac50/Linux110 same. Final evidence+task thenORIGINALreviewer+manager.
+028WORK016held/completionplanpreparatory/LICENSEfac6/ownerpeer/priorFAILs intact.
+
+# CURRENT Pi cycle probe/pump SOURCE ACCEPTED9fde28fc; manager selecting successor
+
+Exactdf5f6bed60d515813014bb416b87d33d5f8da29e originalreviewer9fde28fc.
+Freshlockedimmutable4705PASS125.46s90.95%/280focus1.50/Ruffformat2/mapworkflow/
+6controls5NodeactorsPASS. Reusedhelper/callbackonce/SAMErequest15s+residual/
+mainpump/join/result+error/otherharness+Claude/current/guards/lateroracles unchanged.
+SyntheticNode26ARM controlleddescriptor+adapterboundary NOTNativeSDK/Intel or
+historicalcauseproof. Runtime/RPC/extension/pins/profiles/provider/wire/timings/
+workflow/schema exact/no rebuild/bfe59637+89b24523/111BOTH29dist.
+TaskreviewappendUNSTAGED preserved; include next ownmetadata aftermanagerchooses
+exactactualhead. AwaitrunID/head beforefreshonce ACTUALcycle-schema collector,
+NOTClaude diagnostics. Originalcollector47243278851 FINALIZED NEVERrerun; next
+unique folder/raw/script. Expected1cycle0deselected/fivepins+Node/6obs fields.
+Current47243278851 remainsNOTACCEPTEDa3/forcedcleanupTRUE/rootcauseUNKNOWN.
+Fivecomponentspassed/no componentcasereplay/028WORK016held/nextcyclepending/
+no newsource/tests/Native/developerpushdispatch/retry/selfacceptance/LICENSEfac6/peer.
+
 # CURRENT minimum Pi cycle probe/pump SOURCE READY original review
 
 Managerauthorized focusedordinarycounter+test-onlycorrection aftercycleFAILa3bd0a64.
