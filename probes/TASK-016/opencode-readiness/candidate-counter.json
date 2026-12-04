@@ -1,0 +1,149 @@
+{
+  "baseline": "d7a87018509b19b7013d57f51a37d97c44d02dc6",
+  "cases": [
+    {
+      "candidate": false,
+      "mode": "unknown-then-idle",
+      "passed": false,
+      "check_calls": 1,
+      "MESSAGE_calls": 0,
+      "existing_start": 0,
+      "existing_end": 65,
+      "final_time": 64.2,
+      "Native_invocations": 0
+    },
+    {
+      "candidate": true,
+      "mode": "unknown-then-idle",
+      "passed": true,
+      "check_calls": 2,
+      "MESSAGE_calls": 1,
+      "existing_start": 0,
+      "existing_end": 65,
+      "final_time": 64.45,
+      "Native_invocations": 0
+    },
+    {
+      "candidate": true,
+      "mode": "busy-then-idle",
+      "passed": true,
+      "check_calls": 2,
+      "MESSAGE_calls": 1,
+      "existing_start": 0,
+      "existing_end": 65,
+      "final_time": 64.45,
+      "Native_invocations": 0
+    },
+    {
+      "candidate": true,
+      "mode": "offline-then-idle",
+      "passed": true,
+      "check_calls": 2,
+      "MESSAGE_calls": 1,
+      "existing_start": 0,
+      "existing_end": 65,
+      "final_time": 64.45,
+      "Native_invocations": 0
+    },
+    {
+      "candidate": true,
+      "mode": "permanent-unknown",
+      "passed": false,
+      "check_calls": 4,
+      "MESSAGE_calls": 0,
+      "existing_start": 0,
+      "existing_end": 65,
+      "final_time": 65.0,
+      "Native_invocations": 0
+    },
+    {
+      "candidate": true,
+      "mode": "malformed",
+      "passed": false,
+      "check_calls": 1,
+      "MESSAGE_calls": 0,
+      "existing_start": 0,
+      "existing_end": 65,
+      "final_time": 64.2,
+      "Native_invocations": 0
+    },
+    {
+      "candidate": true,
+      "mode": "foreign-owner",
+      "passed": false,
+      "check_calls": 1,
+      "MESSAGE_calls": 0,
+      "existing_start": 0,
+      "existing_end": 65,
+      "final_time": 64.2,
+      "Native_invocations": 0
+    },
+    {
+      "candidate": true,
+      "mode": "foreign-session",
+      "passed": false,
+      "check_calls": 1,
+      "MESSAGE_calls": 0,
+      "existing_start": 0,
+      "existing_end": 65,
+      "final_time": 64.2,
+      "Native_invocations": 0
+    },
+    {
+      "candidate": true,
+      "mode": "foreign-agent",
+      "passed": false,
+      "check_calls": 1,
+      "MESSAGE_calls": 0,
+      "existing_start": 0,
+      "existing_end": 65,
+      "final_time": 64.2,
+      "Native_invocations": 0
+    },
+    {
+      "candidate": true,
+      "mode": "foreign-target",
+      "passed": false,
+      "check_calls": 1,
+      "MESSAGE_calls": 0,
+      "existing_start": 0,
+      "existing_end": 65,
+      "final_time": 64.2,
+      "Native_invocations": 0
+    },
+    {
+      "candidate": true,
+      "mode": "invalid-status",
+      "passed": false,
+      "check_calls": 1,
+      "MESSAGE_calls": 0,
+      "existing_start": 0,
+      "existing_end": 65,
+      "final_time": 64.2,
+      "Native_invocations": 0
+    },
+    {
+      "candidate": true,
+      "mode": "late-idle",
+      "passed": false,
+      "check_calls": 1,
+      "MESSAGE_calls": 0,
+      "existing_start": 0,
+      "existing_end": 65,
+      "final_time": 66.0,
+      "Native_invocations": 0
+    },
+    {
+      "candidate": true,
+      "mode": "expired",
+      "passed": false,
+      "check_calls": 0,
+      "MESSAGE_calls": 0,
+      "existing_start": 0,
+      "existing_end": 65,
+      "final_time": 65.0,
+      "Native_invocations": 0
+    }
+  ],
+  "qualification": "Existing exercise prefix and original admission assertions; controlled CLI/registration/clock boundaries only. Not the historical CLI status/reason or Native cause. Candidate helper remains probe code until coherent source implementation/review."
+}
