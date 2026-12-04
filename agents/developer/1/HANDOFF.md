@@ -16,8 +16,8 @@ semantics; no newquery/input/deadline/retry. WholeASTrestore6controls proves
 allruntime/RPC/extension/standalone/helper/profiles/pins/provider/wire/timings
 1362-1427-1542/Mac50/Linux110/runner/workflow/schema/specs unchanged.
 4705PASS121.18s90.95%/280focus8.67/12new/Ruffformat2/mapworkflow/6controls5NodePASS.
-Runtimeexact/no rebuild/bfe59637+89b24523/111BOTH29dist. Next scopedcommit/task then
-nativeORIGINALreviewer+manager, coherentSOURCEreview BEFOREmanagerONEcyclesuccessor.
+Runtimeexact/no rebuild/bfe59637+89b24523/111BOTH29dist. Exactdf5f6bed deliverednative VERIFIED
+ORIGINALreviewer+manager AFTERtaskupdate, coherentSOURCEreview BEFOREmanagerONEcyclesuccessor.
 Current47243278851 remainsFAILa3/forcedcleanupTRUE/rootcauseUNKNOWN; alloldNative
 collectorsFINALIZED/no componentcasereplay. Fivecomponentacceptances/priorFAILs/
 028WORK016held/no supportpromotion/LICENSEfac6/ownerpeerpreserved.
