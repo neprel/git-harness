@@ -1,0 +1,91 @@
+{
+  "run": 47288602456,
+  "head": "d7a87018509b19b7013d57f51a37d97c44d02dc6",
+  "artifact_id": 15819471286,
+  "zip_bytes": 3760,
+  "zip_sha256": "235e360a22788a619c7f9872f50afc3814b4b5745d226fac202c13092bea52e9",
+  "closed_linux_reports": [
+    {
+      "case": "antigravity",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    {
+      "case": "claude",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    {
+      "case": "codex",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    {
+      "case": "cycle",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    {
+      "case": "opencode",
+      "tests": 4,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1
+    },
+    {
+      "case": "pi",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    }
+  ],
+  "opencode_failure_facts": [
+    {
+      "case": "opencode-send",
+      "error_type": "AssertionError",
+      "frames": [
+        {
+          "file": "send_controller.py",
+          "line": 318,
+          "function": "<module>"
+        },
+        {
+          "file": "send_controller.py",
+          "line": 142,
+          "function": "exercise"
+        }
+      ],
+      "stage": null,
+      "error_line": null,
+      "controller_exit": 1,
+      "audited_exit": null,
+      "closing_worker": {},
+      "observation": {}
+    }
+  ],
+  "full_run_pending": true,
+  "Native_invocations": 0,
+  "qualification": "Closed validated completed Linux artifact only; no physical cause/other OS/fullCI acceptance inferred.",
+  "exact_source_failure_mapping": {
+    "file": "works/tests/native/opencode/send_controller.py",
+    "line": 142,
+    "source_sha256": "2560590e034e88b63f5646ab3debe104daff0175bc640f7dbfd0cdc1d5f06313",
+    "assertion": "check.returncode == 0 and json.loads(check.stdout)['status'] == 'idle'",
+    "boundary": "Initial common check requires successful exit and idle status, before first ordinary MESSAGE. Which part failed/underlying reason not established by closed fact."
+  }
+}

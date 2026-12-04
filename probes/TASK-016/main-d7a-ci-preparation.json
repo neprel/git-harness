@@ -17,7 +17,7 @@
     "144891248658": "Native versions codex"
   },
   "collector": "/tmp/task016-save-main-d7a-ci.py",
-  "collector_prepared_sha256": "a454501d3426d6f698a60b285be0de8a1cbc6835426e21234df511be7e630b1f",
+  "collector_prepared_sha256": "82ba5a663b5f37ad41c13b1ad9e45044971d2ffa7f7e31d642d4cca3e95249e0",
   "executed": false,
   "expected_portable": {
     "Mac": 4748,
@@ -35,6 +35,32 @@
     "raw_file": "/tmp/task016-main-d7a-completed-cache/job-144891248442.raw",
     "raw_bytes": 56284,
     "raw_sha256": "6fd3c020466a0049b733075575832b07a5b92148ddddd6607d7316fa45beac70",
+    "mode": "0600"
+  },
+  "completed_artifact_cache": {
+    "artifact": {
+      "id": 15819471286,
+      "node_id": "MDg6QXJ0aWZhY3QxNTgxOTQ3MTI4Ng==",
+      "name": "native-acceptance-all-1",
+      "size_in_bytes": 3760,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15819471286",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15819471286/zip",
+      "expired": false,
+      "digest": "sha256:235e360a22788a619c7f9872f50afc3814b4b5745d226fac202c13092bea52e9",
+      "created_at": "2026-12-04T07:27:50Z",
+      "updated_at": "2026-12-04T07:27:50Z",
+      "expires_at": "2026-12-11T07:27:50Z",
+      "workflow_run": {
+        "id": 47288602456,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "d7a87018509b19b7013d57f51a37d97c44d02dc6"
+      }
+    },
+    "file": "/tmp/task016-main-d7a-completed-cache/artifact-15819471286.zip",
+    "bytes": 3760,
+    "sha256": "235e360a22788a619c7f9872f50afc3814b4b5745d226fac202c13092bea52e9",
     "mode": "0600"
   }
 }
