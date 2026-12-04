@@ -1,0 +1,53 @@
+{
+  "client": "codex",
+  "suite": "acceptance",
+  "exit": 4,
+  "platform": "darwin",
+  "architecture": "x86_64",
+  "error_scope": "outer_runner",
+  "error_type": "TimeoutExpired",
+  "progress": {
+    "incomplete": true,
+    "cases": [
+      {
+        "capsule": {
+          "incomplete": true,
+          "stage": "controller_wait"
+        },
+        "controller": {
+          "incomplete": true,
+          "stage": "cleanup",
+          "prior": {
+            "result_before_cleanup": "failed",
+            "error_type": "AssertionError",
+            "frames": [
+              {
+                "file": "controller.py",
+                "line": 677,
+                "function": "<module>"
+              },
+              {
+                "file": "controller.py",
+                "line": 403,
+                "function": "finish"
+              }
+            ],
+            "counts": {
+              "views": 1,
+              "commands": 6,
+              "known_native": 2,
+              "known_workers": 1,
+              "forced_cleanup": 0
+            }
+          }
+        },
+        "recognized_requests": {
+          "main": 4,
+          "title": 1,
+          "unknown": 0
+        }
+      }
+    ]
+  },
+  "timeout_seconds": 1134.0
+}

@@ -1,0 +1,107 @@
+{
+  "run_id": 47297996500,
+  "head_sha": "f52d5afd10c098ce251c0025ef4c096c23054b79",
+  "url": "https://github.com/neprel/git-harness/actions/runs/47297996500",
+  "attempt": 1,
+  "event": "push",
+  "conclusion": "failure",
+  "jobs": {
+    "total": 13,
+    "success": 12,
+    "failure": 1
+  },
+  "portable": [
+    {
+      "artifact": "portable-macos-15-intel-3.11-1",
+      "tests": 4791,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.61320754716981,
+      "commit": "f52d5afd10c098ce251c0025ef4c096c23054b79"
+    },
+    {
+      "artifact": "portable-macos-15-intel-3.13-1",
+      "tests": 4791,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.61320754716981,
+      "commit": "f52d5afd10c098ce251c0025ef4c096c23054b79"
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.11-1",
+      "tests": 4785,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.68577648766328,
+      "commit": "f52d5afd10c098ce251c0025ef4c096c23054b79"
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.13-1",
+      "tests": 4785,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.70391872278665,
+      "commit": "f52d5afd10c098ce251c0025ef4c096c23054b79"
+    },
+    {
+      "artifact": "portable-macos-15-intel-3.12-1",
+      "tests": 4791,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.59506531204644,
+      "commit": "f52d5afd10c098ce251c0025ef4c096c23054b79"
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.12-1",
+      "tests": 4785,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.68577648766328,
+      "commit": "f52d5afd10c098ce251c0025ef4c096c23054b79"
+    }
+  ],
+  "all_six_portable_pass": true,
+  "versions_all_four_pass": true,
+  "workflow_lint_pass": true,
+  "Native": {
+    "linux": {
+      "reports": 6,
+      "reported_tests": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "all_required_selections_positive": true
+    },
+    "darwin": {
+      "reports": 6,
+      "reported_completed_tests": 11,
+      "passed": 11,
+      "Codex_component": "outer_timeout1134exit4 with incompletepriorfailed first-a finish expected0",
+      "Codex_completed_test_count_not_fabricated": true,
+      "all_required_selections_positive": false
+    }
+  },
+  "both_cycles_and_Claude3_OpenCode4_each_OS_positive_qualified": true,
+  "all_required_gates_pass": false,
+  "evidence": {
+    "artifacts": 12,
+    "original_JSON_reports": 22,
+    "all_closed_validation_pass": true,
+    "all_exported_bytes_equal_sealed_ZIP_members": true,
+    "private_logs": 13,
+    "directory_mode": "0700",
+    "file_mode": "0600",
+    "all_hashes_modes_lengths_verified": true,
+    "Codexprior_exact_f52_closed_AST_onlyre": true,
+    "producer_fixture_product_imports": 0
+  },
+  "collector_saved_once_FINALIZED_never_execute_again": true,
+  "new_Native_rerun_Release_or_push_issued": false,
+  "qualification": "Positive counts tied to exact node selection/source assertions, not per-oracle receipts. Main failure beforecleanup is now retained; actualviewexit and exact blockedcleanupcall remain unavailable. CurrentCodexprior is diagnostic not testcasePASS or timeoutfix; do not retroactively infer old causes."
+}

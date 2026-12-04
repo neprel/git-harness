@@ -1,0 +1,69 @@
+{
+  "head": "f52d5afd10c098ce251c0025ef4c096c23054b79",
+  "source_sha256": {
+    "works/tests/native/codex/controller.py": "58350310ea2e0a4547ae1c763e0eeb57affd62acbcbdc55311234b61b5221fa6",
+    "works/tests/native/codex/capsule.py": "92697f438bf4b277ac7ef6b444dbd5f112d7f26f6bdeb04e2dd60a933e91804f",
+    "works/tests/support/codex_progress.py": "3a8e872c7db806d8cc98b746f73fbce93526ac5221d1eb4a7fef4acd8286c7e0",
+    "works/tests/support/workspace.py": "0a9ad6a6d27ccaf1364ad945bc9781afe45328817bafd50c1c20e82016739d98",
+    "works/scripts/run_native.py": "83aaf933c7432775108221b7e091dba9045ea523f04ac02d3134a005dc2aa445"
+  },
+  "new_retained_prior": {
+    "result_before_cleanup": "failed",
+    "error_type": "AssertionError",
+    "frames": [
+      {
+        "file": "controller.py",
+        "line": 677,
+        "function": "<module>"
+      },
+      {
+        "file": "controller.py",
+        "line": 403,
+        "function": "finish"
+      }
+    ],
+    "counts": {
+      "views": 1,
+      "commands": 6,
+      "known_native": 2,
+      "known_workers": 1,
+      "forced_cleanup": 0
+    }
+  },
+  "exact_first_failure": {
+    "call_site": "controller.py677 a.finish(), expected default0, first a view",
+    "assertion_site": "controller.py403",
+    "predicate": "self.state['exit'] == expected",
+    "close_bound_seconds": 35,
+    "actual_exit_retained": false,
+    "alternatives_not_distinguished": "No observed status by close-end (storedNone) OR observed nonzero exit; actualvalue absent, not inferred",
+    "source_context": "After completed first-view four marked turns and explicit sync, before cold-read/resume/new-b/imported-c sequence",
+    "subsequent_checks_unreached_by_this_failure": [
+      "owner/Core and TUI process absence assertion404",
+      "timer closing details405+",
+      "post-finish cold/history reads following677"
+    ]
+  },
+  "retained_raw_log_inspection": {
+    "job_id": 144922214596,
+    "sha256": "76f44c9f8a846a31e04b32d86595eecdd9c5fd8181a7f46a989b3c1bf9992aa7",
+    "token_counts": {
+      "self.state": 0,
+      "self.status": 0,
+      "'exit':": 0,
+      "check.stdout": 0,
+      "Traceback (most recent call last):": 0
+    },
+    "raw_controller_error_tuple_not_present": true
+  },
+  "separate_outer_failure": {
+    "exit": 4,
+    "scope": "outer_runner",
+    "error_type": "TimeoutExpired",
+    "seconds": 1134,
+    "last_retained_stage": "cleanup",
+    "exact_cleanup_blocked_call_not_retained": true,
+    "normal_cleanup_or_completed_test_not_proven": true
+  },
+  "historical_limit": "Do not map this new first-a failure onto d7: old d7 main6/title2 had no prior, current main4/title1 and one view. Sameoutertimeout/stage does not establish same underlying cause."
+}

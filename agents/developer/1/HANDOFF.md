@@ -1,3 +1,24 @@
+# CURRENT TASK016 f52 fullCI FINALFAIL savedONCE; firsta.finish exit assertion nowknown
+
+Run47297996500 exactf52d5afd10c098ce251c0025ef4c096c23054b79 attempt1push complete:
+13jobs12PASS/1MacNativeFAIL.6portableMac4791/Linux4785 zeroSKIP/>85branch,4versions+
+lintPASS; Linuxall12NativeP, Mac11P+Codexouter1134exit4 NOcompletedtestcount/pin/node.
+Newincompleteprior mainresultfailed AssertionError controller.py677 a.finish()->403
+self.stateexit==expected, firstaview expecteddefault0 after4turnwait+sync/beforecold/
+resume/b/import. Closecap35; actualexitNone/nonzeroUNRETAINED/rawlognorecovery. Checks
+404ownerTUIabsence/405timerbranchNOTexecuted. Priorcountsviews1 commands6 knownNative2
+knownWorkers1 forcedCleanup0 PREloop/main4title1unknown0. Separateouterstagecleanup/
+capsulewait exactblockedcall/rootexit/normalcleanupunknown. NotoldD7cause(main6title2).
+probes/TASK-016/hosted-main-f52/result.md/json/source-failure-mapping +12ZIP13logs
+private0700/0600 verified,22originalJSONbyteequalmembers; ALLclosedvalidationPASS.
+EXACTf52priorASTonlyre/builtins/pureSTAGES, no producers/fixtures/productimports.
+/tmp/task016-save-main-f52-ci.py FINALIZED savedONCE NEVERexecute; old39/d7same.
+Taskrecord first thencommitpacket, ORIGINALindependentfullassessment+manager scope
+beforeanynewreviewedhead. No Native/retry/cancel/push/Release/timeoutinflation or
+quit/Enter/PTYguess. SourceOC66accepted252, Codexprior2eacceptedf52 diagnosticonly;
+notactualtimeoutfix. CurrentNative/releasegatesopen/TASK016WORK/rootLICENSEfac6/
+ownerAGENTS/managerHANDOFF untouched.
+
 # CURRENT TASK016 nextnormalCI47297996500 exactf52 RUNNING; freshcollector PREPAREDONLY
 
 Managerpushed f52d5afd10c098ce251c0025ef4c096c23054b79 main; product/.github exact
