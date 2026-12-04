@@ -5872,3 +5872,19 @@ Positiveexacttest/controller/capsule oracles enforcefreshdelivery/reply/sync/nor
 Managerauthorized nextSOURCEscope afterordinary47239923355PASS/pendingindependentverdict; [coherent source](../../../../probes/TASK-028/mac-cycle-job-implementation.md)/[verification](../../../../probes/TASK-028/mac-cycle-job-verification.json)/[remainingAC/docs reconciliation plan](../../../../probes/TASK-028/mac-cycle-completion-plan.md). ExistingdirectMacjob (samekey/no newjob) nowonealreadyacceptedea273172/b6cdf24e cycle, existing provision_native --client all5pins, run_native --client codex --suite cycle, reportmacos-cycle, approved50min. RemovedonlytemporaryClaudePYTEST_ADDOPTS forwarding+env/unusedClaudehosts amendment; build/reinstall/hostedguards/confinement/actions/defaults retained. WholeLinuxall5+cycle110/CIreleaseconditions/matrix/workflows exact. No componentacceptancecasereplay/newinputs/matrix/budgetredesign. Entirecyclefixture/provider/protocol/wire/timinghelper byteequalacceptedea273.
 
 4693PASS120.35s90.95%/18NativeDeselected61warnings;261focus8.75s/Ruffformat3/mapworkflow6wholecontrolsPASS. Existingprovisionfakes nowverifycompletefiveentrymanifest/4lockedcalls+AGY/exactOSarch onbothOS; realWorkspace inheritedselector scrub andinsidecycleunique-node bothOS tests,nochildNative. Runtime/provisioner/pins/components/helpers/profiles/specsexact/no rebuild/bfe59637+89b24523/111BOTH29dist preserved. OriginalordinaryactualverdictANDcoherentcyclesourcereview required BEFOREmanagerONEactual. Reconciliationpreparedonly/publicsupportdocs+checkboxes notchanged. NoNative/developerpushdispatch/retry/taskacceptance; import9eb/Channelsc849/fourpasses/priorFAILs preserved/028WORK016held/LICENSEfac6/ownerpeer intact.
+
+
+### Independent ordinary actual acceptance — reviewer/1
+
+Qualified ordinary actual47239923355 exact53d97608 attempt1 ACCEPTED;
+[review](../../../../probes/TASK-028/claude-resume-marker-actual-review.md).
+Mac144728640020SUCCESS/Linux144728641246skip/art15791242356ZIP530SHA04aae571/
+peerbyteequal/raw0600 35655SHAf81ad8c8/dot1PASS2deselected132.35/0failerror skip/exit0.
+Exactsource/manifest/selector/counts verified;0failurefacts/stdout, noindividualsuccess
+receipts. Positiveoracles include exact delivery/reply/busyrefusal/freshnormalexit/
+originaltimerdeath/coldresumehistory+canonical equality/clearSID originalowner
+refusal/resumenormalexit0/finalprefix/noforcedcleanup/knownremaining[]/2mockrequests.
+With import9eb andChannelsc849, qualifiedMacClaude component complete; existingmode
+limits preserved/no replay. Sharedcycle now eligible managerverification, NOTaccepted;
+028WORK016held/fouradapters/priorFAILs preserved. No reviewerNative/product/LICENSE/
+cycle dispatch/taskclosure. TaskappendUNSTAGED preserve/include peer metadata.
