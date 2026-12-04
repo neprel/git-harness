@@ -5941,3 +5941,24 @@ ManagerONEactual47243278851 exactc97eafea57e4e71efca99d17fbe1538362d1059e APIhea
 [Evidence](../../../../probes/TASK-028/hosted-intel-shared-cycle/result.md):exactc97eafea57e4e71efca99d17fbe1538362d1059e attempt1/Mac144739207389FAIL/Linux144739209383directskip;1selected1FAIL0errors/skips/deselected/exit1/154.73s. Art15793175121ZIP957SHA721d4de0/reporta1a0fc62/raw46806B0600SHA61c745d8 verified, soleJSON/fivepins/Node/exacthead/source/selection. Actualcycle schema6failureobservationkeys+boundedgenericfacts, noClaudeemittercontract/producerorfixtureimport. CollectorFINALIZED savedONCE NEVERrerun.
 
 TimeoutErrorcycle_controller351/waitcall766/cycle_phases4/stagestarting => ORDERindex3 Pi initialself.current registration/owner/live/receiving-idle wait, NOTtopreportclientCodex failure. providerMAIN2/AUX0/rejections0/controllerexit1/forcedcleanupTRUE. Earlier3phases sourceordering reachedordinaryclose/receivinghistoryappend gates; no individual receipts/fullcyclepass. Pi positivecurrent/receivingMAIN not reached; last_currenterror/code/Piprobe/TUI frame unretained, exact failedsubpredicate/rootcauseUNKNOWN. NormalAgy/finalCodex not reached, forcedcleanupnotnormalpass/knownremainingnotretained. No guessedfix/budgetincrease/Native/retry/acceptance. Originalrevieweractualassessment+managernextsourcecounter scope aftertask/evidence. Allfivequalifiedcomponentpasses/priorFAIL/sourceacceptances/timings1362/1427/1542/Mac50/028WORK016held/completionplanpreparatory/LICENSEfac6/ownerpeer preserved.
+
+
+### Independent shared Mac cycle actual — reviewer/1
+
+Actual47243278851 exactc97 attempt1 NOT ACCEPTED;
+[review](../../../../probes/TASK-028/mac-shared-cycle-actual-review.md).
+Mac144739207389FAIL/Linux144739209383skip/art15793175121ZIP957SHA721d4de0/
+peerbyteequal/raw0600 46806SHA61c745d8/5pinsNode/sourcegeneric6fieldschema verified.
+F/solemappedcycle/1FAIL0skiperror0deselected154.73/exit1. Timeout351/wait766/
+4rows starting mapsPiindex3 initialcurrent/registration-owner-live-idle wait;
+topCodex dispatchanchor NOTfailedharness. MAIN2/AUX0/reject0/forcedcleanupTRUE.
+Exactsubpredicate/last_current_error-code/Piprobe/startupframe unretained/rootcause
+UNKNOWN. First3close/history gates source-enforced partial only; Agy/finalCodex
+normalphases not reached/no fullcyclecleanup acceptance. Manager focused ordinary
+probe/pump counter next, no guessedfix/budgetincrease. Fivecomponents preserved/
+cycleNOTaccepted/028WORK016held/LICENSEintact. AppendUNSTAGED peerinclude.
+
+
+### Developer/1: same-cycle ordinary Pi probe/pump counter demonstrated fixture liveness gap
+
+Managerfocusedsourcecounter scope afteractual47243278851 NOTACCEPTEDa3bd0a64. [Initialordinarycounter](../../../../probes/TASK-028/cycle-pi-probe-pump-initial.json)/check_cycle_pi_probe_pump.py: FROZENexactc97 Cycle.current/receiving_idle +actualCycle.View, controlledregistration/adapterboundary, actualCore protocol.exchange/extension snapshot/listen/close inordinaryNode26ARM syntheticSDK(noPiSDK/client).1MiBstdoutbaseline15sprobe callbackonce returnsUNKNOWN/currentNone whilepumpstops; acceptedstandalonePiworker+pump onSAMEcyclemethods returnsSAMEsession/idle withSAME15s; wrongowner staysunknown. All3normalactor0/socketremoved/workerjoined/inputwrites0. Nativehostedcause remainsUNKNOWN/controlledcounternotplatformacceptance. Existingretainedraw haszero last_current_error/code/last_probe occurrences; scalarreportdrops them/frameunretained, no guessedcontents/diagnosticwidening. Nextminimumtest-onlysourcereuse accepted single-view worker/pump forPi receivingprobeonly, preservingcallbackonce/results/errors/join/requesttimeout/casedeadline/input/allguards, originalsource review beforeanycycleactual. No product/budgetchange/Native/retry.
