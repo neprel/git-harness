@@ -1,5 +1,23 @@
 # Current reviewer handoff
 
+CURRENT TASK028 WHOLE-TASK ACCEPTED de471bfa/evidence754c6106: probes/TASK-028/
+final-independent-review.md/json+source/artifacts JSONs. Task MOVED to
+ tasks/done/developer/TASK-028.md atomically/no overwrite; lastACchecked, identity/
+dependencies017018/history preserved/Markdown links rebase4to3. Exactfinalimmutable
+4725PASS130.37s90.95%/134focus1.08/2realBashfakeuv/Ruffall332format/maprequirements/
+actionlint2workflows/9controls/fresh29dist111runtimeexactBOTH/wheel334e67d2/
+sdist1bf78332 allPASS. TwoCI/Release only; sameportable/nativeversions+bothOS12case
+map, serialall5+cycle/failureaggregation;5872+720<=6600Mac110/Linux110 unchanged;
+ReleaseCI reusedonce/identity/build/firstv1.0manualexclusion/publishOIDC/downloadonly
+exact. Readonlymainstatuschecks404BranchNotProtected/rulesets[]/publicmain, no settings.
+FivequalifiedMaccomponents +sharedcycle1cc accepted; previousLinuxevidence/historical
+11counts/priorFAILs/owneracceptedClaudeclock-PID exception preserved. Newaggregate
+source/synthetic only; exactreleaseCI/artifactverification belongsTASK016, mayproceed.
+Manager current-specsync/CHANGE011archive AFTERtaskacceptance, not reviewerproduct
+work. No Native/client/model/replay/dispatch/product/LICENSE/ownerpeer edit/tagpublish/
+newagent/ownerapproval. Acceptance recorded; native result notifications and next-review queue check follow.
+ Owner AGENTS/LICENSE and managerHANDOFFdirty untouched.
+
 CURRENT finalreconciliation scope ownerclarified via manager/1: ONLY .github/
 workflows/ci.yml +release.yml. Inline sameportable/foundation/nativeBOTHOS jobs
 inCI, workflow_call forRelease singleCIverification gate thenidentity/build/publish.

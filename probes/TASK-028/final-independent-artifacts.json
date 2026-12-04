@@ -1,0 +1,13 @@
+{
+  "runtime_files_exact_both": 111,
+  "artifacts": {
+    "git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 317968,
+      "sha256": "334e67d27cf2fb40efb35daf03f609a4daf3e9faaa4c13b6b8eec4b28ddb0f09"
+    },
+    "git_harness-1.0.0.tar.gz": {
+      "bytes": 318420,
+      "sha256": "1bf783323656970581e523fe713a814c039e15563e8fa129eb6329cdddb6a381"
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "task": "TASK-028",
+  "reviewer": "reviewer/1",
+  "thread": "01a220e2-cf30-7a21-bd3d-cc2b16bdf087",
+  "verdict": "ACCEPTED",
+  "submitted_source": "de471bfaf3e3491aac2ba936a9403d70d04eda8a",
+  "submitted_clean_evidence": "754c6106",
+  "accepted_runtime_and_native_fixture_baseline": "4292542d11211014100c6067b571afc05d836863",
+  "immutable_snapshot": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-final-4fyre1lp",
+  "locked_environment": "/tmp/task028-review-final-venv",
+  "full_suite": {
+    "passed": 4725,
+    "seconds": 130.37,
+    "coverage_percent": 90.95,
+    "Native_deselected": 18,
+    "warnings": 61
+  },
+  "focused_CI": {
+    "passed": 134,
+    "seconds": 1.08,
+    "ordinary_shell_dispatch_cases_included": 2
+  },
+  "ruff_all_src_tests_scripts": "PASS",
+  "format_files": 332,
+  "native_map_complete": true,
+  "requirements_exit": 0,
+  "actionlint_workflows": 2,
+  "actionlint_exit": 0,
+  "whole_source_controls": 9,
+  "distribution_checks": 29,
+  "runtime_files_exact_BOTH": 111,
+  "artifacts": {
+    "git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 317968,
+      "sha256": "334e67d27cf2fb40efb35daf03f609a4daf3e9faaa4c13b6b8eec4b28ddb0f09"
+    },
+    "git_harness-1.0.0.tar.gz": {
+      "bytes": 318420,
+      "sha256": "1bf783323656970581e523fe713a814c039e15563e8fa129eb6329cdddb6a381"
+    }
+  },
+  "native_case_map_per_OS": {
+    "codex": 1,
+    "claude": 3,
+    "opencode": 4,
+    "pi": 1,
+    "antigravity": 2,
+    "shared_cycle": 1,
+    "total": 12
+  },
+  "Mac_outer_aggregate_seconds": 5872,
+  "Mac_setup_build_upload_allowance_seconds": 720,
+  "Mac_job_seconds": 6600,
+  "Linux_job_seconds": 6600,
+  "required_check_readonly_inspection": {
+    "repository_public": true,
+    "default_branch": "main",
+    "classic_main_status_checks": "404 Branch not protected",
+    "repository_rulesets": [],
+    "settings_changed": false
+  },
+  "known_scope_limits": [
+    "Qualified existing Linux ARM64 and hosted Mac Intel pins/configured modes; not arbitrary architectures/attachments/versions.",
+    "Native components and shared cycle have separate exact accepted runs; current two-workflow aggregate is source/synthetic verified, not a fictional new hosted aggregate. Exact-release CI is TASK-016.",
+    "Claude Darwin missing-procStart rule retains the owner-accepted rollback+PID-reuse stale-record limitation documented in FEATURE-008/CHANGE-011.",
+    "Shared native cycle fixed plain messages/five switches, not twenty Native pairs; broader event/loss proof remains synthetic/per-adapter.",
+    "Counts-only successful Native artifacts lack per-action receipts; positive selected-case/source assertions and provenance support acceptance."
+  ],
+  "Native_client_invocations_by_reviewer_this_final_review": 0,
+  "component_or_cycle_replays": 0,
+  "publication_or_tag_actions": 0,
+  "owner_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "task_destination": "tasks/done/developer/TASK-028.md",
+  "manager_followup": "Sync approved current specs/archive CHANGE-011 after acceptance; coordinate TASK-016 exact-release verification. No owner approval or publication request."
+}

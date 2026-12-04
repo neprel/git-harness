@@ -1,0 +1,52 @@
+{
+  "baseline": "4292542d11211014100c6067b571afc05d836863",
+  "checks": {
+    "exactly_two_workflows_CI_complete_gate_Release_single_reuse": true,
+    "portable_matrix_lint_requirements_coverage_build_install_and_native_version_actions_steps_artifacts_bounds_exact": true,
+    "Linux_native_job_entire_structure_exact_except_displayname_and_removed_diagnostic_condition": true,
+    "Mac_only_standard_loop_map_accepted_hosts_percase_artifact_and_aggregate_bound_change": true,
+    "Release_only_reuse_needs_and_duplicate_PR_trigger_changes_identity_permissions_first1_0_manual_guard_publish_steps_exact": true,
+    "all_runtime_native_fixtures_helpers_profiles_pins_provider_protocol_wire_deadlines_runner_maps_specs_dependencies_exact": true,
+    "operative_outer_limits_once_total5872_plus12min_setup_fit110min": true,
+    "same_current_component_nodes11_plus_exact_one_shared_cycle": true,
+    "committed_LICENSE_unchanged_from_baseline": true
+  },
+  "outer_bounds_seconds": {
+    "codex": 1134.0,
+    "claude": 1375.0,
+    "opencode": 415.0,
+    "pi": 643.0,
+    "antigravity": 763.0,
+    "cycle": 1542.0
+  },
+  "aggregate_seconds": 5872,
+  "setup_reserve_seconds": 720,
+  "job_minutes": 110,
+  "component_nodes": {
+    "codex": [
+      "tests/native/test_codex.py::test_owned_core_composition"
+    ],
+    "claude": [
+      "tests/native/test_claude.py::test_owned_core_ordinary",
+      "tests/native/test_claude.py::test_channels_existing_tui",
+      "tests/native/test_claude.py::test_imported_core_context"
+    ],
+    "opencode": [
+      "tests/native/test_opencode.py::test_root_family",
+      "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
+      "tests/native/test_opencode.py::test_send_queue_and_retirement",
+      "tests/native/test_opencode.py::test_cold_history_and_core_resume"
+    ],
+    "pi": [
+      "tests/native/test_pi.py::test_owned_core_composition"
+    ],
+    "antigravity": [
+      "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
+      "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers"
+    ]
+  },
+  "expected_normal_native_tests_each_OS": 12,
+  "Native_invocations": 0,
+  "job_steps_and_actions_copied_not_reimplemented": true,
+  "qualification": "standard aggregate wiring source/synthetic verification only; exact releaseCI later executes required same selection"
+}

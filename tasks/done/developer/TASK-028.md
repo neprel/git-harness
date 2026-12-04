@@ -12,9 +12,11 @@ depends_on: ["TASK-017", "TASK-018"]
 
 # Native macOS parity
 
+Accepted by reviewer/1 on2026-12-04 at submitted sourcede471bfa; final independent review below.
+
 ## Source and scope
 
-Owner-approved [CHANGE-011](../../../../specs/changes/CHANGE-011-macos-native-parity/CHANGE.md).
+Owner-approved [CHANGE-011](../../../specs/changes/CHANGE-011-macos-native-parity/CHANGE.md).
 Product commands run from works/. Evidence belongs in probes/TASK-028/.
 Specification/task review must pass before implementation. TASK-016 release
 assembly is held; only this task becomes active after that review.
@@ -41,7 +43,7 @@ assembly is held; only this task becomes active after that review.
       changes require manager/owner coordination under existing instructions.
 - [x] Preserve accepted Linux behavior/evidence. Record exact hosted commits,
       versions, architecture, commands, outcomes and remaining limitations.
-- [ ] Original reviewer independently accepts source and hosted functional proof;
+- [x] Original reviewer independently accepts source and hosted functional proof;
       update actual support documentation, without claiming unverified modes.
 
 ## Execution
@@ -54,7 +56,7 @@ hosted job and accepted no implementation or macOS support.
 ## Review
 
 Specification/task REVIEW PASS — reviewer/1,2026-12-02. [Requirement/feasibility
-review and minimum source blockers](../../../../specs/changes/CHANGE-011-macos-native-parity/CHANGE.md#review).
+review and minimum source blockers](../../../specs/changes/CHANGE-011-macos-native-parity/CHANGE.md#review).
 Owner same-functional/free-hosted macOS scope is explicit; prior local Codex/Claude
 protection remains. Public repository/free standard Mac runner availability was
 independently checked against GitHub primary docs/API. Existing accepted017/018
@@ -75,9 +77,9 @@ hosted evidence later; this is planning acceptance only.
 ### Pre-implementation inventory — developer/1
 
 Source/artifact inventory only while specification review is pending.
-[Findings](../../../../probes/TASK-028/source-inventory.md),
-[official availability facts](../../../../probes/TASK-028/artifact-inventory.json)
-and [reproduction](../../../../probes/TASK-028/inventory_artifacts.py). Nine locked
+[Findings](../../../probes/TASK-028/source-inventory.md),
+[official availability facts](../../../probes/TASK-028/artifact-inventory.json)
+and [reproduction](../../../probes/TASK-028/inventory_artifacts.py). Nine locked
 npm Mac archive URLs200; officialAgy1.5.20 hasARM64+Intel assets/digests and
 Node22.19.0 officialchecksums coverboth. No binarydownload/hashverification or
 functionalityclaim. Standardfreepublic ARM/IntelGitHubVM choices documented;
@@ -125,7 +127,7 @@ this preparation. No additional owner bootstrap confirmation is required.
 
 ### First Python-only macOS source checkpoint — developer/1
 
-[Checkpoint](../../../../probes/TASK-028/preflight-checkpoint.md) reuses direct
+[Checkpoint](../../../probes/TASK-028/preflight-checkpoint.md) reuses direct
 _native-foundation workflowdispatch forONEfree macos-15-intel Python/data-only
 job, and retains existingLinuxreusableCI/manualRelease/tag gates bycheckingboth
 callerworkflow name andevent. ExistingNode-only provisioning gains official
@@ -150,7 +152,7 @@ No commit fortrial while first4a767 exactsource/cleanupreview pending.
 ### Independent first preflight source/cleanup review — reviewer/1
 
 Qualified4a76722d SOURCE/CONTROLSPASS; ownercleanup5ba0ab9c SCOPEPASS.
-[Review/evidence](../../../../probes/TASK-028/preflight-review.md). DirectMacPython
+[Review/evidence](../../../probes/TASK-028/preflight-review.md). DirectMacPython
 job requiresworkflowname+event; reusedReleaseworkflow_dispatch/CI/tag retain
 identicalLinuxfoundation. OfficialNodeDarwinx64hash verified; optionalisolation
 report OS/CPU onlyafteractualdenial success. Independent81checks1.50s/Ruff3/
@@ -180,7 +182,7 @@ actualMacclientparitystillUNPROVED/TASK016HELD/no additionaldispatch.
 
 ### Coherent Darwin peer source port — developer/1
 
-Manager authorized commit afterfirstpreflightpinned. [Peerport](../../../../probes/TASK-028/macos-peer-port.md):
+Manager authorized commit afterfirstpreflightpinned. [Peerport](../../../probes/TASK-028/macos-peer-port.md):
 existingCodex/OpenCode/Pi peerhelpers addpublicDarwin getpeereid/LOCAL_PEERPID
 via stdlibctypes; originalLinuxpaths unchanged. ThreeexistingUDSproofs nowuse
 actualMaccredentials; three realprivatePythonserver-child PIDchecks pass.
@@ -196,7 +198,7 @@ releasebytes verification continues separately withoutclientexecution.
 
 ### Independent Darwin peer source checkpoint — reviewer/1
 
-Qualified `6d430c44` SOURCE/CONTROLS PASS. [Review and evidence](../../../../probes/TASK-028/peer-port-review.md).
+Qualified `6d430c44` SOURCE/CONTROLS PASS. [Review and evidence](../../../probes/TASK-028/peer-port-review.md).
 Exact isolated snapshot: 148 tests passed in 3.62s; Ruff passed for six files.
 All three real Python child peer-PID checks pass; wrong-PID/UID refusals remain.
 Apple API/types verified; original Linux module ASTs match after removing only
@@ -230,7 +232,7 @@ configuration delta with the pending Antigravity macOS source before hosted use.
 
 ### Antigravity macOS functional source candidate — developer/1
 
-[Source checkpoint](../../../../probes/TASK-028/macos-agy-source.md) prepares ONLY
+[Source checkpoint](../../../probes/TASK-028/macos-agy-source.md) prepares ONLY
 existing2Agycases onFREE macos-15-intel: actual1.5.20MachOpin/lockeddata provisioning,
 existingprivateMac process runner/capsule+truthfulOS-confinement evidence. Linux
 strace/audit/control AST unchanged; no fakeMactrace. RequiredprivateUnixIPC
@@ -241,7 +243,7 @@ tool; allfunctionalpredicates/testAST/provider/request/response/45s/60s unchange
 Macmanifest verifiesstatic239817072B SHA3fb6ce2b, archive57f24d70; all6static
 Intelartifacts validated. Priorpartialtransfer preserved; updater1.5.22 NOTadopted.
 
-[Controls](../../../../probes/TASK-028/macos-agy-source-controls.json):484PASS8.12s/
+[Controls](../../../probes/TASK-028/macos-agy-source-controls.json):484PASS8.12s/
 Ruff12/format/workflowlint/nativemap PASS. Existingnativeworkflow directroute
 Mac2cases only; reusableCI/manualRelease/tag retainoriginalLinuxjobbody. Portable
 R8labelnowapprovedIntel, same6OS/Pythoncases/coverage/install/tests; docsupdated.
@@ -253,7 +255,7 @@ TASK016HELD. Sourcepeer6d alreadyacceptedfc2; oldLinuxFAILs/unknowncauses preser
 
 ### Partial Antigravity macOS source consultation — reviewer/1
 
-Qualified `073d4bc1` SOURCE/CONTROLS PASS. [Independent consultation](../../../../probes/TASK-028/macos-agy-review.md):
+Qualified `073d4bc1` SOURCE/CONTROLS PASS. [Independent consultation](../../../probes/TASK-028/macos-agy-review.md):
 484 tests passed in 8.05s; Ruff/format12, workflow lint and native map passed.
 Existing two-case assertions/provider/guards/bounds preserved; Linux audit AST
 and reusable job body preserved. Approved Intel portable label retains six cases.
@@ -306,7 +308,7 @@ PASS staysqualified, no fullparity/TASK016releaseclaim.
 
 Actual run46866555877 at d621db5d independently verified FAILED: two failures,
 zero errors/skips. Artifact15596741922 ZIP digest and saved bytes match live API.
-[Bounded assessment and concrete corrections](../../../../probes/TASK-028/hosted-agy-review.md):
+[Bounded assessment and concrete corrections](../../../probes/TASK-028/hosted-agy-review.md):
 (1) runtime.native_parent still requires Linux size263738080, rejecting the actual
 Mac239817072-byte executable before hash verification; reproduced with actual
 data and modeled parent, zero native launches. (2) controller owner.json still
@@ -342,7 +344,7 @@ harness, blind rerun, new pin, deadline increase or release action now.
 
 ### Selected OS identity correction — developer/1
 
-[Correction](../../../../probes/TASK-028/agy-identity-correction.md): native_parent
+[Correction](../../../probes/TASK-028/agy-identity-correction.md): native_parent
 usesverifiedselectedexactsize (Linux263738080/Mac239817072), preservinghash/
 ancestry/UID/cwd/home guards. Observerowner.json usesexistingOSpin_path; exact
 hookhash/freshStop checks remain. Existingfailureobservation addsonly twoallowed
@@ -358,7 +360,7 @@ TASK028 staysWORK/all5sharedcyclepending/TASK016HELD.
 
 ### Partial identity correction consultation — reviewer/1
 
-Qualified `e25a4e90` SOURCE/CONTROLS PASS; [independent review](../../../../probes/TASK-028/agy-identity-review.md).
+Qualified `e25a4e90` SOURCE/CONTROLS PASS; [independent review](../../../probes/TASK-028/agy-identity-review.md).
 Both definite source findings from the failed first Mac run are corrected.
 Isolated494 tests passed in 8.02s; Ruff/format5 passed. Actual verified Mac data
 with modeled parent now passes one hash read; wrong size/hash/UID refuse. Both
@@ -490,7 +492,7 @@ hosted/push/dispatch/retry/release. Earlier actual failures remain unchanged.
 
 ### Partial passive-observation consultation completed — reviewer/1
 
-Qualified final `c4c7e043` SOURCE/CONTROLS PASS; [independent consultation](../../../../probes/TASK-028/agy-passive-review.md).
+Qualified final `c4c7e043` SOURCE/CONTROLS PASS; [independent consultation](../../../probes/TASK-028/agy-passive-review.md).
 Initial b9b17686 isolated245 PASS7.29s/Ruff5; final changed controls97 PASS5.85s/
 Ruff4. Config spelling finding closed; both main modes retain early failed-config
 facts before Actor creation. Existing admission mismatch vs barrier expiry now
@@ -604,7 +606,7 @@ partial consultation; TASK028 stays work/all-five+cycle pending,016held.
 
 ### Partial Darwin delegate/passive consultation — reviewer/1
 
-Qualified `f53cf02f` SOURCE/CONTROLS PASS; [independent consultation](../../../../probes/TASK-028/agy-delegate-review.md).
+Qualified `f53cf02f` SOURCE/CONTROLS PASS; [independent consultation](../../../probes/TASK-028/agy-delegate-review.md).
 Isolated267 PASS8.17s/Ruff+format6. Unshimmed actual Darwin Python/shell delegate
 preserves binary stdin/stdout/environment/exec PID and leaves private TMPDIR empty.
 Linux delegate whole-module AST remains exact after removing only the Mac branch.
@@ -708,7 +710,7 @@ and016HELD. No new behavioral repair or native acceptance is claimed.
 
 ### Partial unconfirmed-send/phase consultation — reviewer/1
 
-Qualified `ca75f8b9` SOURCE/CONTROLS PASS; [independent consultation](../../../../probes/TASK-028/agy-unconfirmed-review.md).
+Qualified `ca75f8b9` SOURCE/CONTROLS PASS; [independent consultation](../../../probes/TASK-028/agy-unconfirmed-review.md).
 Isolated273 PASS7.01s/Ruff+format4. Possible-admission and existing RPC HTTP/body
 failure categories preserve started/confirmed tuples, uncertainty, no retry and
 short-circuit reads. Whole native AST passive reversal matches original; whole
@@ -849,7 +851,7 @@ TASK028work/016held/no developerNative/push/dispatch/retry.
 
 ### Partial composed fixture policy consultation completed — reviewer/1
 
-Qualified final `5174d206` SOURCE/CONTROLS PASS; [independent consultation](../../../../probes/TASK-028/agy-budget-review.md).
+Qualified final `5174d206` SOURCE/CONTROLS PASS; [independent consultation](../../../probes/TASK-028/agy-budget-review.md).
 Initial c7 isolated329 PASS11.34s/Ruff7; exact final selector controls72 PASS0.76s/
 Ruff2. Isolation-only finding closed;40 selector combinations prove both actual
 Agy aliases315/every isolation path120/other clients-suites120. Shared approved
@@ -952,7 +954,7 @@ validation if needed. Native/push/dispatch/retry0; priorFAILs retained,028WORK/0
 
 ### Partial observe caller/phase consultation — reviewer/1
 
-Qualified `50bde1f4` SOURCE/CONTROLS PASS; [independent consultation](../../../../probes/TASK-028/agy-observe-review.md).
+Qualified `50bde1f4` SOURCE/CONTROLS PASS; [independent consultation](../../../probes/TASK-028/agy-observe-review.md).
 Isolated549 PASS10.96s/Ruff+format5. Outer/inner/pre-lock/acquisition/body controls
 preserve original exception and delegation, with fixed partial phase/caller
 facts only. Whole runtime/registration/controller AST reversals match baseline
@@ -1086,7 +1088,7 @@ dispatch/retry. Prior actual FAILs retained; all-five+cycle pending/TASK016held.
 
 ### Partial existing watcher/Core facts consultation — reviewer/1
 
-Qualified `e3af7f9b` SOURCE/CONTROLS PASS; [independent consultation](../../../../probes/TASK-028/agy-watcher-review.md).
+Qualified `e3af7f9b` SOURCE/CONTROLS PASS; [independent consultation](../../../probes/TASK-028/agy-watcher-review.md).
 Isolated563 PASS13.91s/Ruff+format3. Fixed watcher CLI versus diagnostic/Native-RPC
 parsing and on_stop caller7 retain unknown semantics. Exact IDLE/Core/pending/error
 scalars reuse existing computed data; no extra read/query/send/clock/budget change.
@@ -1191,7 +1193,7 @@ all-five/shared-cycle pending/TASK016held/ownerLICENSEfac6 unchanged.
 
 ### Partial internal callback allocation correction — reviewer/1
 
-Qualified `634bb138` SOURCE/CONTROLS PASS; [independent consultation](../../../../probes/TASK-028/agy-callback-budget-review.md).
+Qualified `634bb138` SOURCE/CONTROLS PASS; [independent consultation](../../../probes/TASK-028/agy-callback-budget-review.md).
 Isolated569 PASS11.13s/Ruff+format3. Byte comparison proves exactly two authorized
 min(DEFAULT,1)->min(DEFAULT,3) substitutions; all other product/configuration/
 Native5/Stop3/public15/fixture/workflow bytes unchanged. Status1.6s/decreasing
@@ -1305,7 +1307,7 @@ selection has two cases, one failure only delivery, zero errors/skips: existing
 checkpoint case PASS on DarwinIntel/Agy1.5.20 within its recorded scope. Required
 regular/nested automatic-before-sync/no-op/original-owner/disabled-history/Main4/
 normal-exit assertions remain unchanged; no unexported success timings invented.
-[Retained actual proof and qualified assessment](../../../../probes/TASK-028/hosted-intel-agy-callback-budget/assessment.md).
+[Retained actual proof and qualified assessment](../../../probes/TASK-028/hosted-intel-agy-callback-budget/assessment.md).
 Delivery still fails required worker liveness with recognized delivery_uncertain.
 The last unverified pre-SEND frame cannot be assigned to the fatal attempt from
 two-batch summary alone; no retry/fallback/guard weakening. Positive fixture
@@ -1316,7 +1318,7 @@ WORK/all-five+shared-cycle pending; TASK-016 held; prior failures stay failed.
 
 ### Partial positive-worker fixture consultation — reviewer/1
 
-Qualified `673791fa` SOURCE/CONTROLS PASS; [independent consultation](../../../../probes/TASK-028/agy-positive-worker-review.md).
+Qualified `673791fa` SOURCE/CONTROLS PASS; [independent consultation](../../../probes/TASK-028/agy-positive-worker-review.md).
 Whole controller bytes differ only at the two authorized positive watcher/timer
 arguments3s->DEFAULTS.timeout. Exact isolated relevant194 PASS9.25s/Ruff+format1;
 actual argument lists through real CLI parser select15s default and honor1ms.
@@ -1413,7 +1415,7 @@ Live46910885702/attempt1/workflow_dispatch/head98c0bb35 and artifact15622556235
 ZIP503e5a0ebef2d1a0cce0e4cabbee729200c4ce4d900682db4352f4d537d4aaa1
 independently verified; downloaded report equals retained bytes. Checkpoint case
 again PASS within its exact DarwinIntel/Agy1.5.20 scope (two selected nodes, one
-failure only delivery, zero errors/skips). [Retained proof](../../../../probes/TASK-028/hosted-intel-agy-worker-default/assessment.md).
+failure only delivery, zero errors/skips). [Retained proof](../../../probes/TASK-028/hosted-intel-agy-worker-default/assessment.md).
 Delivery still FAIL: actual accepting watcher1/running1/batch1/accepted1/Main4
 with no retained CLI/Native error, but fresh matching Stop count2 equals floor2;
 timer never reached before case deadline. Previous liveness/uncertainty failure
@@ -1445,7 +1447,7 @@ all-five+cycle pending/TASK016held/LICENSEfac6 unchanged.
 
 ### Partial verified-event observer consultation — reviewer/1
 
-Qualified `185d6dcf` SOURCE/CONTROLS PASS; [independent consultation](../../../../probes/TASK-028/agy-stop-observer-review.md).
+Qualified `185d6dcf` SOURCE/CONTROLS PASS; [independent consultation](../../../probes/TASK-028/agy-stop-observer-review.md).
 Whole hook bytes show only approved four-line optional enrichment deletion;
 product/controller/oracle/helper-finalcall/config/hooks3/bounds/guards unchanged.
 Exact isolated relevant205 PASS9.38s/Ruff+format2. Eleven actual hook.main plus
@@ -2026,7 +2028,7 @@ hosted dispatch, push or support acceptance. TASK-028 stays WORK/016 held.
 ### OpenCode macOS Intel source checkpoint — developer/1
 
 Prepared minimum existing-adapter/plugin platform port and canonical private
-fixture/network observation delta. [Scope, evidence and reproduction](../../../../probes/TASK-028/opencode-macos-port.md).
+fixture/network observation delta. [Scope, evidence and reproduction](../../../probes/TASK-028/opencode-macos-port.md).
 370 focused passes/21.25s +149 runner/peer/provision controls/5.64s; Ruff/format,
 complete source-delta restoration and wheel/sdist resource-byte checks pass.
 First fakeCLI timeout retained; unchanged repeat passes, cause unproved. Build
@@ -2074,7 +2076,7 @@ Only job/step names, existing --client opencode selector and report/artifact
 paths change. Same free Intel runner/job20min, direct-only condition, locked
 provisioning/private installed wheel and confinement. Reusable Linux CI/Release,
 functional controllers, runner120/controller100 and accepted Agy90245489 unchanged.
-[Selection evidence/reproduction](../../../../probes/TASK-028/opencode-macos-selection.md).
+[Selection evidence/reproduction](../../../probes/TASK-028/opencode-macos-selection.md).
 105 tests/0.88s and Ruff/format pass; original reviewer must accept coherent
 runtime+selection before manager dispatch. No developer Native/push/dispatch.
 Reviewer independently resolved executor distribution glob limitation using a
@@ -2119,7 +2121,7 @@ Run46937766481 exact0bf87806, artifact15639915011/digesteea930ba verified:4tests
 unchanged assertions. Launchcases KeyError cases_controller153; coldhistory
 psutil exe frames fail. Missing initial fixture directory/global process scan
 are source candidates; actual location/exception subtype/PID/caller absent,
-no stronger cause claim. [Exact proof and limitations](../../../../probes/TASK-028/hosted-intel-opencode/assessment.md).
+no stronger cause claim. [Exact proof and limitations](../../../probes/TASK-028/hosted-intel-opencode/assessment.md).
 Private raw36901B/SHA932261ce/mode0600; report/provenance/public counts retained.
 No timeout widening/guard weakening/native retry inferred. Originalreviewer same
 artifact assessment next; no newrun requested. Agy90245489 retained/TASK028WORK/
@@ -2160,7 +2162,7 @@ unchanged exact directory/parent/env/registration checks. Cold global observer
 filters foreign real UID before exe using existing backend UID requirement;
 current-UID OpenCode still counted and AccessDenied/unexpected errors propagate,
 only original NoSuchProcess caught. No product/guard/budget/quota/workflow change.
-[Scope and reproduction](../../../../probes/TASK-028/opencode-fixture-correction.md).
+[Scope and reproduction](../../../probes/TASK-028/opencode-fixture-correction.md).
 523PASS19.69s/Ruff3/sourceAST+bytes reversal PASS; meaningful original readiness/
 foreignUID counterexamples fail old code and pass corrected code. Actual failure
 subtype/PID/context remain unproved; native correction success not claimed.
@@ -2199,7 +2201,7 @@ Run46940958640 exactbc5afea5 FAILED: existing outer confined command120s timeout
 runnerexit4, artifactcount0/reportabsent/no pytestsummary or pertestfacts.
 No percase PASS/FAIL or fixturecorrection result can be claimed; generic
 isolation_unavailable prefix also catches TimeoutExpired, not isolationfailure.
-[Exact evidence and bound assessment](../../../../probes/TASK-028/hosted-intel-opencode-fixture/assessment.md).
+[Exact evidence and bound assessment](../../../probes/TASK-028/hosted-intel-opencode-fixture/assessment.md).
 Rawprivate0600/34917B/SHAe6483b77. Four mapped cases each reserve100s but share
 outer120 including teststartup/teardown: demonstrated outerbound conflict, exact
 runningcase/physicalcause unknown. Recommend composing outer from4existing100s
@@ -2241,7 +2243,7 @@ Manager-authorized BOTHOS non-isolation OC acceptance/adapter outer415 via one
 small helper in existing acceptance module: actual4nodes *existingcontroller100
 +DEFAULT15. Native wrapper reads unchanged100 from samehelper. Allotherpaths
 120/Agy763, oneinitialdeadline/cleanup/expiryexit4/no retry remain.
-[Source/evidence/reproduction](../../../../probes/TASK-028/opencode-aggregate-watchdog.md).
+[Source/evidence/reproduction](../../../probes/TASK-028/opencode-aggregate-watchdog.md).
 568PASS25.71s/Ruff4/fullmoduleASTreversal PASS.80actualrunnerselectorcases cover
 allclients/suites/isolation/bothOS; actualnodefunctions/cardinality/wrapper100
 verified;4expirynegatives preserveonecall/cleanup/exit4/noreset/report/partialleak.
@@ -2284,7 +2286,7 @@ qualifyPASS again. Cases244->launch_case162->wait_for73: first actualdirectory/
 PIDparent/env/UI/inputecho pass, selectedfile absent15s; plugin error/route/cause
 unretained, latecontextlocation refusal onlycandidate. Cold202->start_view122
 KeyError: SECOND samefixture pid-only consumer121 was missed in executorfix.
-[Exact evidence/limitations](../../../../probes/TASK-028/hosted-intel-opencode-watchdog/assessment.md).
+[Exact evidence/limitations](../../../probes/TASK-028/hosted-intel-opencode-watchdog/assessment.md).
 Rawprivate0600/36503B/SHA204f3e19. Sameproof to reviewer, correctsecondconsumer
 and diagnose missingregistration source; no guard/budget weakening/newrun.
 Agy902/oldOC2PASS2FAIL/120unknown retained/028WORK/allfivecycle/016held/LICENSEfac6.
@@ -2326,7 +2328,7 @@ source-only actualplugin/fakehelpers experiment reproduces immediate pre-helper
 refusal and no later restart. Home location effect is gated on plugins.ready,
 so blocking setup await can deadlock readiness. Actual hosted pluginerror still
 unretained: candidate source initialization gap, not actualcause verdict.
-[Verified source/proposal/repro](../../../../probes/TASK-028/opencode-registration-location-assessment.md).
+[Verified source/proposal/repro](../../../probes/TASK-028/opencode-registration-location-assessment.md).
 No productedit. Candidate managercoordination: existing Solid ownedreactivity,
 returncleanup soHome mounts, once actualcontextavailable run existing5s prepare/
 exact bridge checks with stale/dispose protection; no cwd/default fallback/poll/
@@ -2360,7 +2362,7 @@ nochild; disposeobserver/killprepare/waitpending/finally/disposedstale gate; one
 cleanupPromise/no retry. No cwd/default fallback/poll/dependency/query/guardbudget
 weakening. Coldstart_view nowbothkeys15s wait; BOTH consumer realASTregressions
 fail original0bf/passthecorrectedexactdir/parent checks.
-[Integrated scope/evidence/reproduction](../../../../probes/TASK-028/opencode-location-and-cold-readiness.md).
+[Integrated scope/evidence/reproduction](../../../probes/TASK-028/opencode-location-and-cold-readiness.md).
 569PythonPASS20.08s/Ruff2 +17actualplugin/actualregistrationentryguard source-unit
 controls PASS; controlledNativehost/Solid/Bun fakes, NOTNativeproof. FullcoldAST/
 prepareblock/versionplatformguard/bridgecall/otherproductscriptworkflow controls
@@ -2407,7 +2409,7 @@ Run46950471937 exactf2d6d0ac/art15643567359/ZIP9dfaf69b verifiedSUCCESS4PASS/
 currentwheel/privateconfinement/mock. Rootfamily, ALL4launchconfigs/nestedtargets,
 actualidle+busy/uncertain1attempt/threeinputsonce/retirement/normalexits and cold
 preview/export/import/recovery/profile-refusal/Core-resume/oldprefix+newcontext
-assertions pass unchanged. [Exact proof and scope](../../../../probes/TASK-028/hosted-intel-opencode-location/assessment.md).
+assertions pass unchanged. [Exact proof and scope](../../../probes/TASK-028/hosted-intel-opencode-location/assessment.md).
 Rawprivate0600/35613B/SHAcf3c43af. ActualSolid/plugin/helperpath exercised; no
 historicalphysicalcause/guaranteedtiming/allmode claim. Originalreviewer SAME
 artifact assessment before componentacceptance, no replayrequested. PriorOC
@@ -2481,7 +2483,7 @@ Canonical privatefixture +Mac inherited childconfinement/threeactualfixedordered
 provider requests; soleexistingnode/controller125/capsule150 same, outer165 ONLY
 Pi aliases BOTHOS; others120/OC415/Agy763 same/one initialdeadline. ExistingMac
 job switched Pi-only fields, LinuxCIRelease/conditions/actions/job20 unchanged.
-[Full scope/evidence/repro](../../../../probes/TASK-028/pi-macos-port.md).
+[Full scope/evidence/repro](../../../probes/TASK-028/pi-macos-port.md).
 553PythonPASS8.00s/Ruff11/6actualJSguard sourcePASS/workflowlint0/privateuvbuild+
 wheel/sdist2resources/fullAST+extensionbytesreversal PASS. Initial552+1 stale
 unsupportedOS unit failure preserved privately; explicitLinuxx86 unsupported
@@ -2526,7 +2528,7 @@ Run46957085879 exactb63c9c9f/art15645988242/ZIP16e7f65a verified1FAIL0errors/ski
 capsule221 asserts controllerexit. No initialregisteredidle established; target/
 owner/probe/trust/helperfixedwarning facts unretained. Nativeargv/title/SDKfault
 or specificcause UNKNOWN; downstreamdelivery/reload/history cases not reached.
-[Exact proof/limits/proposed existing-facts observation](../../../../probes/TASK-028/hosted-intel-pi/assessment.md).
+[Exact proof/limits/proposed existing-facts observation](../../../probes/TASK-028/hosted-intel-pi/assessment.md).
 Rawprivate0600/48996B/SHAef80242b; duplicatefactentries not2FAIL. Sameproof to
 originalreviewer; no guard/budget/native retry inferred. Proposed TESTonlycopy
 alreadyobserved pump/state values to existing failure_observation scalar dict,
@@ -2569,7 +2571,7 @@ to failure_observation. Unknown staysNone; no Nativequery/read/clock/poll/gate/
 budget/product/commonfilter change. Existingrenderer facts merge via per-key
 setdefault (False0None preserved); failed-work dict snapshot BEFOREcleanup and
 restorebeforereport prevents lateoverwrite. Originalexceptions/queries/results/
-rendereractions unchanged. [Scope/repro](../../../../probes/TASK-028/pi-existing-facts.md).
+rendereractions unchanged. [Scope/repro](../../../probes/TASK-028/pi-existing-facts.md).
 568PASS7.39s/Ruff2/fullcontroller executionAST reversal PASS.15meaningful controls
 cover unknown/malformed/falsezero/bound/privacy, queryorder/reread/exceptions,
 actualPythonPTY/fixedwarnings and actualfinally snapshot/rendererfact retention.
@@ -2611,7 +2613,7 @@ Run46963299687 exactf967a2e9/art15651325677/ZIPd105ebca verified1FAIL0errskip
 58.69s/noouter165expiry; firstidle controller369->205/capsule221. Precapture:
 targetFalse, owner/probeNone UNQUERIED, trustprompt/controllerselectionTrue,
 viewexitnotobserved, genericwarn_native_operationTrue/allotherwarnFalse.
-[Proof and source qualification](../../../../probes/TASK-028/hosted-intel-pi-existing-facts/assessment.md).
+[Proof and source qualification](../../../probes/TASK-028/hosted-intel-pi-existing-facts/assessment.md).
 Rawprivate0600/49182B/SHAb46db52e; no newrawcontents. Existinghelper generic
 catch code doesn't identify exception/type/site or prepare/register; no native
 title/SDK/permission/deadline fault inferred. Sameproof toreviewer. Propose
@@ -2660,7 +2662,7 @@ original first stderr/basecode/exit/stdout retained. Optional metadata failure
 cannot replace refusal. Existing extension parser/warning and controller private
 buffer carry validated fixed scalars; malformed/unknown fallback and precleanup
 snapshot preserved. No extra queries/reads/clocks/retry/budget/guard or public
-interface change. [Scope/repro/evidence](../../../../probes/TASK-028/pi-helper-classification.md).
+interface change. [Scope/repro/evidence](../../../probes/TASK-028/pi-helper-classification.md).
 601PythonPASS7.65s/27actualJSsource-controlsPASS/Ruff4PASS/wholeAST+bytes reversal/
 privateuvbuild two resources PASS. No Native/run/push/dispatch or SDK/title/cause/
 fixPASS claim. Preserve reviewer70bc6c21 sameproof failed verdict. Originalreviewer
@@ -2689,7 +2691,7 @@ violating original return1. Correction44dbfbd9 catches ValueError with OSError
 ONLY around optional write. Actual submitted60f44 main regression FAIL/newPASS;
 stdlib closedstream/exactfirstline/emptystdout/return1 verified. Registration47PASS
 2.02s/fullfocused602PASS9.30s/Ruff4/source reversal/privatebuild2resources match.
-[Evidence](../../../../probes/TASK-028/pi-helper-classification.md#source-return-r1-closed-optional-stderr).
+[Evidence](../../../probes/TASK-028/pi-helper-classification.md#source-return-r1-closed-optional-stderr).
 Originalreviewer re-review beforemanageractual. No Native/run/query/budget/guard/
 framework/causeclaim; TASK028WORK/016held/oldproofs/LICENSE retained.
 
@@ -2733,7 +2735,7 @@ op1/kind8/site3:17/caller3:26 maps prepare/GitHarnessError/read_context.path
 invalid input from agent_directory path(environment.get(HOME)). LastKNOWNframes/
 lastMATCHINGrenderedwarning qualification retained. Parentcaptured HOME invalid
 branch; actual acquisition/OS/psutil/Node-title cause UNKNOWN, no fix inferred.
-[Sameproof/source mapping](../../../../probes/TASK-028/hosted-intel-pi-helper-classification/assessment.md).
+[Sameproof/source mapping](../../../probes/TASK-028/hosted-intel-pi-helper-classification/assessment.md).
 TargetFalse/ownerprobeNoneUNQUERIED/trustselectionnotconsentreceipt/noexitobserved.
 Rawprivate0600/49830B/SHA2fc4fbbc; oldPiFAIL/Agy902OC11878 retained. Originalreviewer
 sameartifact; next source-only parent.environ proof investigation, no newNative/
@@ -2788,7 +2790,7 @@ NodeHOME present but psutil parent.environ losesHOME+sentinel; untitled succeeds
 Sameparent KERN_PROCARGS2 probe skips remainingargvpadding and exactly recovers
 entire syntheticenvironment incl6Core/profile keys bothcases. Pinnedlibuv22.19
 andpsutil7.2.2 source supports paddingmechanism, NOT actualIntel22causalproof.
-[Repro/source/minimal proposed scope](../../../../probes/TASK-028/pi-parent-environment-source.md).
+[Repro/source/minimal proposed scope](../../../probes/TASK-028/pi-parent-environment-source.md).
 Propose DarwinONLY sameparent environment read, same6keys/defaults/finalresnapshot/
 parent/profile/resource guards; no HOMEguess/helperenv fallback/productedit/run.
 Preserve reviewerb723 twoactualtaskappends. Manager/reviewer concretescope before
@@ -2830,7 +2832,7 @@ Manager approved DarwinONLY sameparent KERN_PROCARGS2 boundedread/parser skips
 remainingpostargvNUL; SAME6selectedkeys/defaults/Linuxparent.environ/finalfull
 snapshot/PIDbirthUIDcwdargvexe/profile/hash/history/ownership/budgets unchanged.
 Malformed/empty/restricted/readfail refuses/no HOME/helperenv substitute.
-[Implementation/repro/evidence](../../../../probes/TASK-028/pi-parent-environment-port.md).
+[Implementation/repro/evidence](../../../probes/TASK-028/pi-parent-environment-port.md).
 133focusedPASS4.98s/637suitePASS9.43/Ruff2/scopewholeAST/privateuvbuildresource
 bytes PASS. Actualproduct snapshot on ordinaryNode26DarwinARM baseline FAIL
 sixkeysaftertitle/correctedPASSboth/allotherfields+resnapshotidentical; NOT
@@ -2878,7 +2880,7 @@ noouter165timeout. Initialidlecontroller392->228/capsule221. Diagnostic2,8,3,20,
 endpoint at registration81. LastKNOWN/lastMATCHING; rawendpoint spelling/alias
 causeUNKNOWN. Sourceorder reached register afterprepare+nativeverify, no full
 registration/peer/delivery/SDK acceptance. TargetFalse/ownerprobeUNQUERIED.
-[Proof/source mapping](../../../../probes/TASK-028/hosted-intel-pi-parent-environment/assessment.md).
+[Proof/source mapping](../../../probes/TASK-028/hosted-intel-pi-parent-environment/assessment.md).
 Raw0600/48246B/SHA8c62057b. Originalreviewer sameartifact; source-only investigate
 mkdtempSync(/tmp/gh-pi-) canonicalspelling candidate; no validatorweakening/newrun/
 productcorrection yet. OldPiFAIL/Agy902OC11878/028WORK/016held/LICENSE retained.
@@ -2930,7 +2932,7 @@ Manager-approved oneexpression realpathSync(mkdtempSync("/tmp/gh-pi-")) before
 existingchmod/scope/listen/advertise/cleanup; samecreatedinode/no pathvalidator
 weakening/guardbudgetdependencyinterface change. Corrected initialtmpdir wording
 editorially: source uses literal/tmp/gh-pi-, historicalGit retained.
-[Scope/repro/evidence](../../../../probes/TASK-028/pi-endpoint-directory.md).
+[Scope/repro/evidence](../../../probes/TASK-028/pi-endpoint-directory.md).
 7actualNodefilesystem+socket sourcecontrolsPASS/637PythonPASS9.16s/wholeextension
 bytes reversal/privateuvbuildresourcePASS. Ordinarysamecreateddir originalalias
 CorepathFAIL/canonicalPASS/mode0700/normalcleanup; nonabsolute+missingrefuse.
@@ -2948,7 +2950,7 @@ beforeexistingchmod/scope/listen/advertise/cleanup; strictCorepath/peer/UID/inod
 permissions/history/SDK/budgets retained. Independent7ordinaryNodeFS+socket
 controlsPASS/637PythonPASS9.27s/privateuvbuildexactresource/full29distribution
 PASS. Initialreviewarchive omitted.github:3fixturefailures, correctedexactarchive
-andunchangedsuitePASS. [Review/evidence](../../../../probes/TASK-028/pi-endpoint-directory-review.md)
+andunchangedsuitePASS. [Review/evidence](../../../probes/TASK-028/pi-endpoint-directory-review.md)
 plusJSON/2logs. OrdinaryaliasCorepathcounterexample reproduced; actualhostedraw
 endpoint/cause/fullregistration unclaimed. No sourceblocker to managerselected
 existingPi actual; no Native/run/retry/push/dispatchauthorization. OldFAILs/
@@ -2976,7 +2978,7 @@ assertion afterinitialidle/publiccheck/initialmessageexit5/provider-held gates
 passed. Lasttarget/owner/aliveTrue; probeavailableNone/idleNone means QUERIED
 unknown here (notunqueried), underlyingcurrent/selection/protocol errorunexported;
 no busy/idle/safequeuefalse or physicalcause verdict. No startupwarningobserved.
-[Full review](../../../../probes/TASK-028/pi-endpoint-directory-actual-review.md)
+[Full review](../../../probes/TASK-028/pi-endpoint-directory-actual-review.md)
 plusJSON; sameartifactbytes independentlyverified. ActualPi fullscenarioFAIL,
 sourcecontrols retained/no correction/run/retry/guardbudgetrelaxation authorized.
 PriorPiFAIL/Agy902OC11878/028WORK/016held retained. Peer-dirty append leftunstaged.
@@ -3002,7 +3004,7 @@ SID/wrongownerUNAVAILABLE/seedmessageexit5/provider-held marker. TargetTrue/
 ownerTrue/aliveTrue; probeAVAILABLE None/idleNone were QUERIED UNKNOWN, not
 unqueried. No observedstartupwarnings/helpermetadata; exactprobeexception/phase/
 SDK/peer/budget/historycauseUNKNOWN. Laterqueue/reload/history/contextnotreached.
-[Qualified proof/source mapping](../../../../probes/TASK-028/hosted-intel-pi-endpoint-directory/assessment.md).
+[Qualified proof/source mapping](../../../probes/TASK-028/hosted-intel-pi-endpoint-directory/assessment.md).
 Raw0600/50850B/SHA621dfdff. Originalreviewer SAMEartifact; propose coordinated
 TESTONLY already-called selection/current/knownwriter caught-error fixedphase/
 kind/site scalars ifneeded, exactcalls/results/exceptions/budgets unchanged;
@@ -3030,7 +3032,7 @@ these calls PERstate sample; resetNone/newmetadata can'toverwritefirst, existing
 precleanup snapshotretainsfailedfacts. Closedphase/kind/site/line/caller reuses
 helperclassifier +test-only ProtocolError14/managedsite12; no raw/extraquery/read/
 clock/poll/retry/reasonpredicate/productProbeResult/CLI/logger/budget change.
-[Scope/repro/evidence](../../../../probes/TASK-028/pi-probe-observation.md).
+[Scope/repro/evidence](../../../probes/TASK-028/pi-probe-observation.md).
 658PASS7.99s/Ruff3/wholecontrollerASTreversalPASS. RealManagedAdapterprobe path
 success/currentUNKNOWN/selecterror/unchangederror baseline vsobserved exact
 ProbeResult+callorder; firstcurrentfailure survivesfallback, metadata/sinkfail
@@ -3047,7 +3049,7 @@ controllerASTreversal/allproductotherfixturesrunnerworkflowfilterbudgets unchang
 RealManagedAdapterprobe baselinevsobserved exactresults/callorder4paths; callback
 once/exactargs/return/SAMEexception/firstretention/metadatafail/privacy/bounds/
 unknown/reset/precleanup controlsPASS. Publicsample350B<16KiB False/Nonepreserved.
-[Review](../../../../probes/TASK-028/pi-probe-observation-review.md)+JSON/3logs.
+[Review](../../../probes/TASK-028/pi-probe-observation-review.md)+JSON/3logs.
 FIRSTcaughtamong3wrappedcallbacks since laststate reset, notglobalfirstexception;
 globalbindings canobserveexistingcalls outsidestate too. LASTKNOWNframes, not
 absoluteinnermost. No productfix/cause/newquery/run/retry/NativePASSclaim.
@@ -3076,7 +3078,7 @@ last4stdlibsubprocessframes; controllercaller/closedcommand/timeoutamount not
 exported. Capsule221 nottimedoutcommandlocation. Lastsampletarget/owner/alive/
 available/idleTrue, probe-error6None: no retainedwrappederror since latestreset,
 notglobalnone. NOTpreviousbusyUNKNOWN reproduction; no priorcauseclosure or
-thisruncheck/message/busy/history/fullscenarioacceptance. [Review](../../../../probes/TASK-028/pi-probe-observation-actual-review.md)
+thisruncheck/message/busy/history/fullscenarioacceptance. [Review](../../../probes/TASK-028/pi-probe-observation-actual-review.md)
 plusJSON. No newdiagnostics/run/retry/guardbudgetchangeauthorized. OldFAILs/
 Agy902OC11878/028WORK/016held retained. Peer-dirty append leftunstaged.
 
@@ -3102,7 +3104,7 @@ no165expiry. ErrorTimeoutExpired LAST4stdlibframes only; controllercaller/comman
 actualtimeoutamount notexported; capsule221 isreturncodeassert. Lasttarget/owner/
 alive/available/idleTrue; sixprobeerrorsNone since latestreset, notglobalnone.
 NOTpriorbusyUNKNOWN reproduction/closure/no thisruncheck-message-historyfullPASS.
-[Proof/limits/source mapping](../../../../probes/TASK-028/hosted-intel-pi-probe-observation/assessment.md).
+[Proof/limits/source mapping](../../../probes/TASK-028/hosted-intel-pi-probe-observation/assessment.md).
 Raw0600/48045B/SHA80a8bf52. Preserve4fc30reviewer sameproofappend. Proposeminimum
 TESTONLY existing run_process TimeoutExpired catch exports closedcommandcode+
 alreadypassedtimeout scalar; argv/partialoutput stayprivate, exactrunargs/result/
@@ -3121,7 +3123,7 @@ existingActor45reserve covers startup20+localpin/historywork; singlecontroller
 603, preserveexistingcapsulemargin25=>628, runner+DEFAULT=>643 bothOSselectedPi.
 Coupled fixedproviderhold15 would cut off positive15probe+20busyCLI; propose
 20seedtail+20heldobservation+15probe+20followup=75, overlapping alreadycounted603.
-[Complete trace/ledger/scope](../../../../probes/TASK-028/pi-positive-timing-proposal.md)
+[Complete trace/ledger/scope](../../../probes/TASK-028/pi-positive-timing-proposal.md)
 and authoredASTcalculator/JSON. No budgetedit untilmanagerselectedcoherent scope;
 wrongowner/negative/cleanup/userinterval/helper/uncertainty guards unchanged.
 Originalreviewer exactsource beforeactual; no newdiag/productfix/causeclaim.
@@ -3152,7 +3154,7 @@ wait/command/quit/cleanup/provider code and reranASTcalculator.11core+1busyCLI/
 2actors/9waits5probing/3echo/2exit/negative5/timerdeath3/fullpins2/snapshots6 match.
 603sum/628existingmargin/643runner/hold75overlapping603 correct; DEFAULT15+
 wrapper20 reusedfixturepolicy, notproductSLA/physicalcause/guaranteedjobfit.
-[Consultation](../../../../probes/TASK-028/pi-positive-timing-proposal-review.md)
+[Consultation](../../../probes/TASK-028/pi-positive-timing-proposal-review.md)
 plusJSON. No proposalblocker; managerselectedbeforefixtureedit. Exactsource/
 selectors/expiry/holdboundary/alloracles review stillrequired beforenewactual.
 No diag/productedit/localNative/run/retry/dispatch. PriorFAILs/028WORK/016held
@@ -3165,7 +3167,7 @@ Manager selected1144 proposal/independent549862 consultation. TESTONLY positive
 Core/probe/startupDEFAULT15/wrapper20; pi_timing singleC603/capsule628/selected
 runner643 BOTHOS/hold75 overlapping603. Completeactualfixedpath ledger verifies
 12CLI/2actors/9waits5probing/3echo/2exit/neg5/timerdeath3; no resetframework/newdiag.
-[Scope/repro/evidence](../../../../probes/TASK-028/pi-positive-timing-implementation.md).
+[Scope/repro/evidence](../../../probes/TASK-028/pi-positive-timing-implementation.md).
 668PASS9.69s/focused214PASS4.47/Ruff5/wholecontroller+capsule+acceptanceAST reversal
 PASS. ActualCLIargv/options/default/wrapper/literalstdin/exit5+exit0refusal/probe
 selector/80runnercombinations/8expiry/hold74release+75absencefail controlsPASS.
@@ -3183,7 +3185,7 @@ capsule+acceptanceASTreversal/allproductrunnerworkflowotherfixture unchanged.
 DEFAULT15/wrapper20/C603/cap628/runner643bothOSselectedaliases/hold75overlaps603
 matchselectedledger. ActualCLIstdin/exit5vsfalse0/probe15selectors/80runnercombos/
 8expiry/hold74release+75absencefail/oracle equivalence controlsPASS.
-[Review](../../../../probes/TASK-028/pi-positive-timing-review.md)+JSON/3logs.
+[Review](../../../probes/TASK-028/pi-positive-timing-review.md)+JSON/3logs.
 Singledeadline/negativecleanupintervalhelpersguardsoracles preserved. No product
 fix/cause/NativePASS/guaranteedfitclaim. No sourceblocker to managerselectedPi
 actual; no run/retry/push/dispatch. OldFAILs/Agy902OC11878/028WORK/PiCodexClaude+
@@ -3213,7 +3215,7 @@ Initiala.wait(idle)480->wait233 fails; target/owner/aliveTrue/probeUNKNOWN.
 peer+endpoint+livenesschecks+sendall succeeded FORTHATcall. Partialreply/EOF/
 actualremaining/handler/rootcause unexported; firstamongwrapped mayprimaryor
 fallback, notglobalfirst. NotpriorbusyUNKNOWNcauseclosure orinitialidlePASS.
-[Review](../../../../probes/TASK-028/pi-positive-timing-actual-review.md)+JSON.
+[Review](../../../probes/TASK-028/pi-positive-timing-actual-review.md)+JSON.
 No newdiag/run/retry/guardbudgetchange/productfix authorized. OldFAILs/Agy902/
 OC11878/028WORK/016held retained. Peer-dirty append leftunstaged.
 
@@ -3225,7 +3227,7 @@ noouter643expiry. Controller480 FIRSTinitialidle->wait233/capsule221. Target/
 owner/aliveTrue, probeQUERIEDUNKNOWN. Firstwrappedsincelatestreset phase2current/
 kind4TimeoutError/site6protocol.py137 connection.recv; pendingbytes/remaining
 amount/physicalcauseUNKNOWN. Notoverallwatchdog/busyUNKNOWNclosure/SDKPASS.
-[Qualified proof/source mapping](../../../../probes/TASK-028/hosted-intel-pi-positive-timing/assessment.md).
+[Qualified proof/source mapping](../../../probes/TASK-028/hosted-intel-pi-positive-timing/assessment.md).
 Raw0600/49100B/SHA5d9d4916. No publiccheck/seed/busy/reload/historyreached.
 Originalreviewer sameartifact; source-only ordinaryNode+PythonPTY/socket event-
 loop backpressure candidate investigation, no timeoutincrease/newdiag/guard
@@ -3258,7 +3260,7 @@ normalCURRENT;16MiBstdout undrainedPTY=>TimeoutErrorprotocol137; concurrentdrain
 =>CURRENT SINGLEprobe; wrongowner=>UNKNOWN.4normalexit0/actualcloseowneddirgone.
 SyntheticSDK only/noPi client/SDKload. LockedTUI0.80.6 terminal stdoutwrite sink
 SHA512 verified; Node22docs POSIXTTY sync blocking source supportsmechanism.
-[Repro/facts/minimal proposed scope](../../../../probes/TASK-028/pi-rpc-pty-backpressure.md).
+[Repro/facts/minimal proposed scope](../../../probes/TASK-028/pi-rpc-pty-backpressure.md).
 NotactualIntelhostedcause/volume/SDKproof. Preserve4bd266revieweractualappend.
 Propose TESTONLY existingView.pump while SAMEblockingprobe/CoreCLI callback runs
 in temporaryPythonworker (no agent/Codexthread), joinbeforecleanup/exactresult/
@@ -3272,7 +3274,7 @@ OrdinaryNode26DarwinARM actualextensioncallbacks+actualCoreprotocol reproduced:
 normalcurrent/undrained16MiBTimeoutErrorrecv137/concurrentdraincurrent/wrongowner
 unknown; oneprobeeach/all4normalexit0+ownedsocketcleanup. PinnedPi-tuiarchive/
 lock/source/20stdoutwrites andNode22doc hashes independentlyverified asDATAonly.
-[Consultation](../../../../probes/TASK-028/pi-rpc-pty-source-review.md)+JSON.
+[Consultation](../../../probes/TASK-028/pi-rpc-pty-source-review.md)+JSON.
 Localmechanism supports authorizedminimalTESTONLY worker+alllivePTYmainpump;
 NO hostedPi output/blocking/physicalcause or oldbusyUNKNOWNclosure claim.
 Exactimplementation/callbackonce/results/errors/multiview/deadline/join review
@@ -3286,7 +3288,7 @@ Manager-approved SAMEprobe/CoreCLI once temporaryPythonworker, mainexisting
 View.pump ALLliveOPENownedPTYs; joinbeforeresult/error/cleanup. Exactargs/return/
 SAMEcallbackexception, pumpfailurecan'tfalsepass, callbackerrorpreferredifboth;
 closedmaster=-1 lifetime marker. No product/inputcommand/query/retry/diag/timing/
-framework change. [Scope/repro/evidence](../../../../probes/TASK-028/pi-pump-worker.md).
+framework change. [Scope/repro/evidence](../../../probes/TASK-028/pi-pump-worker.md).
 680PASS8.64s/focused226PASS4.58/Ruff2/wholecontrollerASTreversalPASS. Actualhelper+
 View.pump+realextension/Core onordinaryNode26ARM1MiBPTY: RPC/CLI-likechild fail
 withoutpump/passwithONEcall, wrongownerUNKNOWN;5exit0/ownedcleanup/workersjoined/
@@ -3306,7 +3308,7 @@ returnerrorcleanup/no falsepumpPASS/deadline/noinput/multiview controlsPASS.
 Actualhelper+View+realextension/Core ordinaryNode26ARM5cases: unpumpedRPC+CLI
 fail/pumpedcurrent/wrongownerunknown/eachonce/workersjoined/5Nodeexit0cleanup/
 extra-input0/descriptorinvalidated. BaselineCLIchildexit5 deliberate, pumped0.
-[Review](../../../../probes/TASK-028/pi-pump-worker-review.md)+JSON/3logs/scope/RPC.
+[Review](../../../probes/TASK-028/pi-pump-worker-review.md)+JSON/3logs/scope/RPC.
 No hostedcause/SDK/NativePASS/newbudgetclaim. No sourceblocker to managerselected
 existingPi actual; no run/retry/push/dispatch. OldFAILs/Agy902OC11878/028WORK/
 PiCodexClaude+cyclepending/016held/ownerLICENSE andpeerchanges retained.
@@ -3334,7 +3336,7 @@ ScopedPi0.80.6/Node22.19/Darwin24.6Intel componentACCEPTED: allmandatorysingle
 compositionoracles (12mappedfeatures),2normalTUIs/idlebusy/uncertain5/wrongowner/
 reloadsameSIDowner+newendpoint/timerpreserve+ended/historyrestoreexactSIDprefix/
 newturn+noops/finalsync/3orderedMAIN0AUX/privateconfinement/pins pass.
-[Full review](../../../../probes/TASK-028/pi-pump-worker-actual-review.md)+JSON.
+[Full review](../../../probes/TASK-028/pi-pump-worker-actual-review.md)+JSON.
 No perphaseprivatefacts/oldphysicalcause/universalmode or allfivecycleclaim.
 OldPiFAIL/Agy902OC11878 retained; TASK028WORK nowCodexClaude+sharedcyclepending,
 TASK016held/no specarchiveorrelease. Peer-dirty append leftunstaged.
@@ -3344,7 +3346,7 @@ TASK016held/no specarchiveorrelease. Peer-dirty append leftunstaged.
 
 Run47060428300 exact04322d02/art15696548392/ZIPb750cf9b verifiedSUCCESS1PASS
 0failerrskip53.27s/exit0/no643expiry. ActualDarwin24.6Intel/Pi0.80.6/Node22.19/
-currentwheel/privateconfinement/fixedmock. [Qualified proof/oracle inventory](../../../../probes/TASK-028/hosted-intel-pi-live-pty/assessment.md).
+currentwheel/privateconfinement/fixedmock. [Qualified proof/oracle inventory](../../../probes/TASK-028/hosted-intel-pi-live-pty/assessment.md).
 Initialregistration/idle/check/SID/wrongownerrefusal/idle+busyUNCERTAINinvocations,
 exact3MAIN0AUX/fullorderedfixedcontext, sameownerreload+timerpreservation/retirement,
 normalAexit+timerdeath, coldrestore/repeatreuse/receivingCoreSID+file/priorcontext+
@@ -3372,7 +3374,7 @@ TASK028 WORK/CodexClaude+shared cycle pending/TASK016 held, no archive/release.
 
 ### Codex macOS source preparation — developer/1
 
-Selected next adapter: pinned Codex0.165.0. [Writer assessment](../../../../probes/TASK-028/codex-macos-writer-assessment.md) records ordinary Python Darwin counterexample: same-inode FWASLOCKED plus global lock conflict can describe a former holder, so no generic positive guard is added. Repeat JSON byte-identical/Ruff PASS/native invocations0. Fresh immutable upstream blob/SHA metadata only; new source bytes private outside Git. Pinned native coordination/close lifecycle suggests a conditional exact-server proof, still requires lifecycle/OS mapping/closure/inventory verification. No product/platform/fixture change yet; loaded root alone not accepted as writer proof. Continue smallest coherent port using existing helpers, original review before manager hosted Native. Pi2567/Agy902/OC11878 accepted; CodexClaude/sharedcycle pending/TASK028 WORK/TASK016 held/LICENSE preserved.
+Selected next adapter: pinned Codex0.165.0. [Writer assessment](../../../probes/TASK-028/codex-macos-writer-assessment.md) records ordinary Python Darwin counterexample: same-inode FWASLOCKED plus global lock conflict can describe a former holder, so no generic positive guard is added. Repeat JSON byte-identical/Ruff PASS/native invocations0. Fresh immutable upstream blob/SHA metadata only; new source bytes private outside Git. Pinned native coordination/close lifecycle suggests a conditional exact-server proof, still requires lifecycle/OS mapping/closure/inventory verification. No product/platform/fixture change yet; loaded root alone not accepted as writer proof. Continue smallest coherent port using existing helpers, original review before manager hosted Native. Pi2567/Agy902/OC11878 accepted; CodexClaude/sharedcycle pending/TASK028 WORK/TASK016 held/LICENSE preserved.
 
 
 ### Codex Darwin writer conditional consultation — reviewer/1
@@ -3383,7 +3385,7 @@ pinned-lifecycle route logicallyplausible IF no-unlock-open invariant fullyprove
 not acceptedwriterproof/gate. RemainingactualRustMacprimitive+allSIDFDrelease/
 dup/drop paths, boundedPIDbirthFDmetadata/reuse/errors/samenamespace/exactserver
 fences identified; no broadframework/census/loadedroot-only substitute.
-[Consultation](../../../../probes/TASK-028/codex-macos-writer-assessment-review.md)
+[Consultation](../../../probes/TASK-028/codex-macos-writer-assessment-review.md)
 plusJSON. Inspectedcurrentruntime+soleexpected_process handoff112/beforeafter
 server/root/endpoint/predecessor/intent. CompleteRustlifecyclereverification NOT
 claimed; deletedsource notread/recreated. No product/fixtureedit/Native/run.
@@ -3393,7 +3395,7 @@ Peer-dirty append leftunstaged.
 
 ### Codex source minimum-delta proposal — developer/1
 
-[Updated source assessment](../../../../probes/TASK-028/codex-macos-writer-assessment.md) now binds pinned toolchain1.99.1/RustAppleflock mapping and concrete coordinator File lifecycle. Ordinary known-PID bounded inventory/coordinated close/EBADF/livechild/FDreuse-otherinode control PASS, repeat JSON byte-identical/Ruff PASS. Proposed Darwin-only exact pinned server FD observation under held coordinator retains sole expected_process handoff caller and all existing root/endpoint/predecessor/intent/Linux fences; no generic owner API or loadedroot-only substitution. UDS source confirms existing /tmp canonicalization already correct/no delta. Reviewer consultation63e98d46 confirms counterexample/plausibility only, no positive writer implementation acceptance. Manager receives requirement->observation->minimaldelta before product enable/newrun; continue source-only existing scope. No Native/product/platform/fixture changes. Pi2567/Agy902OC11878 accepted; TASK028WORK/CodexClaude+cyclepending/TASK016held/LICENSE.
+[Updated source assessment](../../../probes/TASK-028/codex-macos-writer-assessment.md) now binds pinned toolchain1.99.1/RustAppleflock mapping and concrete coordinator File lifecycle. Ordinary known-PID bounded inventory/coordinated close/EBADF/livechild/FDreuse-otherinode control PASS, repeat JSON byte-identical/Ruff PASS. Proposed Darwin-only exact pinned server FD observation under held coordinator retains sole expected_process handoff caller and all existing root/endpoint/predecessor/intent/Linux fences; no generic owner API or loadedroot-only substitution. UDS source confirms existing /tmp canonicalization already correct/no delta. Reviewer consultation63e98d46 confirms counterexample/plausibility only, no positive writer implementation acceptance. Manager receives requirement->observation->minimaldelta before product enable/newrun; continue source-only existing scope. No Native/product/platform/fixture changes. Pi2567/Agy902OC11878 accepted; TASK028WORK/CodexClaude+cyclepending/TASK016held/LICENSE.
 
 
 ### Codex exact pinned-server writer observation scope authorized
@@ -3418,7 +3420,7 @@ a996f970 controlledknownPID/coordination/FDclosure+reuse independentlyreproduced
 heldSIDinode+flag+conflict untilcoordrelease, oldFDEBADFwhilealive, reusedFDdifferent
 inode, childexit0. Existingcanonical/tmpUDSroot needsnodelta. No conceptualscope
 blocker to managerauthorizedminimumDarwinhelper/exactpinnedserver/solehandoff;
-no genericownerAPI/census/newrequirement/owner gate. [Consultation](../../../../probes/TASK-028/codex-macos-writer-followup-review.md)+JSON.
+no genericownerAPI/census/newrequirement/owner gate. [Consultation](../../../probes/TASK-028/codex-macos-writer-followup-review.md)+JSON.
 FullnewRustblobindependentverification notclaimed/deletedsource untouched.
 Exactconcreteinvariant+helper/failure/closure/reuse/namespace/handoff/runtime/
 fixture/selectors originalreview beforeactual. No productedit/Native/newrun.
@@ -3428,12 +3430,12 @@ Peer-dirty append leftunstaged.
 
 ### Codex Darwin writer helper source ready for original review — developer/1
 
-Manager-authorized minimum existing-helper branch implemented; [scope and verification](../../../../probes/TASK-028/codex-darwin-writer-implementation.md). Known verified server PID only/bounded libproc FD inventory+exact SID inode+successful-lock flag under native coordinator/no-unlock-open invariant; lifetime and SID/coordinator namespace rechecks. Sole handoff caller/root/endpoint/predecessor/intent/Linux preserved. No platform/pin/native fixture/public interface enablement. 564 Codex unit PASS7.46s; focused90 PASS3.88s/Ruff PASS; actual ordinary Darwin Python held/close/reuse/normalexit and portable failures/handoff controls. Initial86PASS1fixtureFAIL omitted stdin corrected; no Native claim. Whole-module AST reversal preserves Linux/rest. Original source review requested; TASK028 stays WORK for coherent Codex runtime/fixture actual proof, Claude/sharedcycle. Pi2567/Agy902OC11878 accepted/TASK016held/LICENSE.
+Manager-authorized minimum existing-helper branch implemented; [scope and verification](../../../probes/TASK-028/codex-darwin-writer-implementation.md). Known verified server PID only/bounded libproc FD inventory+exact SID inode+successful-lock flag under native coordinator/no-unlock-open invariant; lifetime and SID/coordinator namespace rechecks. Sole handoff caller/root/endpoint/predecessor/intent/Linux preserved. No platform/pin/native fixture/public interface enablement. 564 Codex unit PASS7.46s; focused90 PASS3.88s/Ruff PASS; actual ordinary Darwin Python held/close/reuse/normalexit and portable failures/handoff controls. Initial86PASS1fixtureFAIL omitted stdin corrected; no Native claim. Whole-module AST reversal preserves Linux/rest. Original source review requested; TASK028 stays WORK for coherent Codex runtime/fixture actual proof, Claude/sharedcycle. Pi2567/Agy902OC11878 accepted/TASK016held/LICENSE.
 
 
 ### Codex existing-case timing source audit — developer/1
 
-[Finite timing proposal](../../../../probes/TASK-028/codex-macos-timing-proposal.md) identifies CLI8<default15, probe/history/root2-5, positive waits6/10, close12<existing stop/sync/worker allowances, busyhold12, and aggregate95/103/120 conflicts. Proposed fixture-only CLI20/startup45/positive15/wait20/close35; exact existing path controller1089/capsule1097/runner1114/job30min/providerhold59 overlaps ledger. Product/helper/native/negative bounds/quotas/oracles unchanged; no new operations. No timing implementation yet; manager receives proposal while independent pin/platform/fixture OS preparation continues. No Native run or inferred actual failure.
+[Finite timing proposal](../../../probes/TASK-028/codex-macos-timing-proposal.md) identifies CLI8<default15, probe/history/root2-5, positive waits6/10, close12<existing stop/sync/worker allowances, busyhold12, and aggregate95/103/120 conflicts. Proposed fixture-only CLI20/startup45/positive15/wait20/close35; exact existing path controller1089/capsule1097/runner1114/job30min/providerhold59 overlaps ledger. Product/helper/native/negative bounds/quotas/oracles unchanged; no new operations. No timing implementation yet; manager receives proposal while independent pin/platform/fixture OS preparation continues. No Native run or inferred actual failure.
 
 
 ### Codex pre-actual coherent fixture allowance selected — manager/1
@@ -3458,7 +3460,7 @@ precondition:564CodexunitsPASS7.98s/Ruffcheck+format3/wholemoduleASTreversal/
 platformgatepinfixturecallerLinuxotherproduct unchanged. ActualordinaryDarwin
 helper/coordheld/closewhilealive/reuseotherinode/exit0 +portableboundspermission/
 partialmetadata/lifetime/namespace/handofffencesPASS. Freshuvbuildexactruntime/
-full29distributionPASS. [Review](../../../../probes/TASK-028/codex-darwin-writer-review.md)+JSON/4logs.
+full29distributionPASS. [Review](../../../probes/TASK-028/codex-darwin-writer-review.md)+JSON/4logs.
 Kernelbitstillhistorical; normalcoordinatedDrop vs errorFileclose distinct.
 CompletefreshRustblobreread/nativeexecution notclaimed; deletedsource untouched.
 No sourceblocker coherentmanagerportprep; NOTenabledDarwinCodex/actualhandoff
@@ -3484,7 +3486,7 @@ correct; receivedouter1134=config20OUTSIDEcontroller+1097+17, nocommanddoublecou
 OPENhold59 omits precedingbusy-triggerCLI remaining20 ifproviderstarts before
 thatCLIreturns; no fixtureordering excludes overlap. Showpinnedordering or
 include20=>hold79, alreadycountedC1089/outer1134. Notphysicalcause/SLA/newoperation.
-[Consultation](../../../../probes/TASK-028/codex-macos-timing-proposal-review.md)+JSON.
+[Consultation](../../../probes/TASK-028/codex-macos-timing-proposal-review.md)+JSON.
 Importcleanup15+5 qualifiedconservativereserve, notnewproductdeadline.
 Managerdisposition/coherentexactsource review pending; no Native/run/fixtureedit.
 Pi2567/Agy902OC11878/028WORK/016held retained. Peer-dirty append leftunstaged.
@@ -3503,12 +3505,12 @@ Codex reviewer8239e827 hold finding confirmed: busy provider may enter before bu
 
 ### Codex macOS Intel coherent source ready original review — developer/1
 
-[Scope and verification](../../../../probes/TASK-028/codex-macos-port.md), [source controls](../../../../probes/TASK-028/codex-macos-port-controls.json). Exact DarwinIntel pin/platform selectors plus accepted conditional writer helper; existing mapped four-view case/confined Mac foundation/canonical import path/known-identity failure cleanup and direct-only Codex Intel selector. Linux reused job and dispatch schema unchanged; other adapters/product/helper/native/negative bounds/quotas/oracles preserved. Approved finite controller1089/capsule1097/outer1134/configoutsidecontroller20/hold79 overlaps/job30. No extraNative operation or inference. 4008Python PASS/18Native deselected/90.64%/116.60s; Ruff+format37/workflowlint/build PASS; exact111 source-wheel-sdist runtime files/privatecurrentversion distribution29 PASS. Initial775PASS5 stale-expectation/extraction failures corrected; initialfull4007PASS1 Pi AST test report omission corrected TESTONLY without Pi product/nativefixture change; oldshared artifacts preserved. Original reviewer coherent source assessment requested before any manager-hosted actual. No actual MacCodex claim/localclient/run/retry/push/dispatch/newagents/threads. Pi2567/Agy902OC11878 accepted; TASK028WORK/CodexactualClaude+sharedcyclepending/TASK016held/LICENSEfac6.
+[Scope and verification](../../../probes/TASK-028/codex-macos-port.md), [source controls](../../../probes/TASK-028/codex-macos-port-controls.json). Exact DarwinIntel pin/platform selectors plus accepted conditional writer helper; existing mapped four-view case/confined Mac foundation/canonical import path/known-identity failure cleanup and direct-only Codex Intel selector. Linux reused job and dispatch schema unchanged; other adapters/product/helper/native/negative bounds/quotas/oracles preserved. Approved finite controller1089/capsule1097/outer1134/configoutsidecontroller20/hold79 overlaps/job30. No extraNative operation or inference. 4008Python PASS/18Native deselected/90.64%/116.60s; Ruff+format37/workflowlint/build PASS; exact111 source-wheel-sdist runtime files/privatecurrentversion distribution29 PASS. Initial775PASS5 stale-expectation/extraction failures corrected; initialfull4007PASS1 Pi AST test report omission corrected TESTONLY without Pi product/nativefixture change; oldshared artifacts preserved. Original reviewer coherent source assessment requested before any manager-hosted actual. No actual MacCodex claim/localclient/run/retry/push/dispatch/newagents/threads. Pi2567/Agy902OC11878 accepted; TASK028WORK/CodexactualClaude+sharedcyclepending/TASK016held/LICENSEfac6.
 
 
 ### Independent Claude Darwin source inventory while Codex review runs — developer/1
 
-[Metadata inventory](../../../../probes/TASK-028/claude-macos-metadata-inventory.md) binds existing integrity-checked Intel Claude2.1.295 static embedded source: knownPID ps lstart/C/UTC/1000ms birth token, literal darwin domain; no Linux namespace/decimal token assumption. Ordinary Python child ps/birth/normalexit control PASS/repeatJSONidentical/RuffPASS. Archive/member/region hash metadata only/no upstream source copies. Concrete gaps: metadata procfs/platform/pin, import writer domain/token, supervisor gate and existing ordinary/import fixture OS controls; existing exact home/files/version/SID/status/cwd/owner/receipt/stable rereads retained. No Claude/product/nativefixture/gate/workflow changes. Codex2bb4e1cd original review pending unchanged; noNative/localclient/newsession/run/retry/pushdispatch.
+[Metadata inventory](../../../probes/TASK-028/claude-macos-metadata-inventory.md) binds existing integrity-checked Intel Claude2.1.295 static embedded source: knownPID ps lstart/C/UTC/1000ms birth token, literal darwin domain; no Linux namespace/decimal token assumption. Ordinary Python child ps/birth/normalexit control PASS/repeatJSONidentical/RuffPASS. Archive/member/region hash metadata only/no upstream source copies. Concrete gaps: metadata procfs/platform/pin, import writer domain/token, supervisor gate and existing ordinary/import fixture OS controls; existing exact home/files/version/SID/status/cwd/owner/receipt/stable rereads retained. No Claude/product/nativefixture/gate/workflow changes. Codex2bb4e1cd original review pending unchanged; noNative/localclient/newsession/run/retry/pushdispatch.
 
 
 ### Coherent Codex source returned R1 — reviewer/1
@@ -3517,7 +3519,7 @@ Codex reviewer8239e827 hold finding confirmed: busy provider may enter before bu
 tests.support.acceptance beforetest-rootbootstrap, yetcapsule invokes Python-I.
 Exactimmutable ordinaryisolatedcontroller exits1 ModuleNotFoundError tests BEFORE
 guard/env/native lookup; test-root-only helpercontrol succeedsrunner1134. No Native
-invoked. [Finding](../../../../probes/TASK-028/codex-macos-port-return.md)+JSON.
+invoked. [Finding](../../../probes/TASK-028/codex-macos-port-return.md)+JSON.
 Correctwith existingtesthelperbootstrap preservinginstalledproduct/confinement-I;
 meaningful isolatedimportregression mustfailold/reachguardcorrected. No actualrun
 fromthisrevision. Fullportablecheckscontinue; lintformat37/build/29distPASS.
@@ -3527,7 +3529,7 @@ retained; no productedits/ownerchanges. Peer-dirty status checked beforecommit.
 
 ### Codex coherent source R1 corrected, original reviewer resubmission — developer/1
 
-Reviewer496723af confirmed isolated controller helper import blocker before any Native lookup. [R1 correction](../../../../probes/TASK-028/codex-macos-bootstrap-correction.md): existing Pi-style test-root insertion AFTER product imports/BEFORE helper, retaining Python-I/installed product origin/capsule bytes/confinement/all scenario and timing behavior. Real-I unrelated-cwd regression executes actual import prefix and native platform guard, verifies helper identity/product origin, refuses unsupported platform; oldprefix reproduced ModuleNotFoundError. 143 focused PASS8.21/Ruffformat2; wholecontroller AST reversal removes only inserted path statement, product/timing/runner/workflow unchanged from2bb4. No native result; do not actual2bb4. Return to original reviewer for R1/coherent source acceptance before manager hosted scope. Preserve496723peerappend/allpriorproofs/Pi2567/Agy902OC11878. TASK028WORK/CodexactualClaude+cyclepending/016held/LICENSE.
+Reviewer496723af confirmed isolated controller helper import blocker before any Native lookup. [R1 correction](../../../probes/TASK-028/codex-macos-bootstrap-correction.md): existing Pi-style test-root insertion AFTER product imports/BEFORE helper, retaining Python-I/installed product origin/capsule bytes/confinement/all scenario and timing behavior. Real-I unrelated-cwd regression executes actual import prefix and native platform guard, verifies helper identity/product origin, refuses unsupported platform; oldprefix reproduced ModuleNotFoundError. 143 focused PASS8.21/Ruffformat2; wholecontroller AST reversal removes only inserted path statement, product/timing/runner/workflow unchanged from2bb4. No native result; do not actual2bb4. Return to original reviewer for R1/coherent source acceptance before manager hosted scope. Preserve496723peerappend/allpriorproofs/Pi2567/Agy902OC11878. TASK028WORK/CodexactualClaude+cyclepending/016held/LICENSE.
 
 
 ### Coherent Codex source R1 closed and partial source accepted — reviewer/1
@@ -3540,7 +3542,7 @@ uvbuild111exactsourcewheelsdist/29distributionPASS. StaticlockedCodexIntelarchiv
 memberMachOpin verifiedasDATA; actualordinaryDarwincleanupTERM/KILL/wrongbirth
 controlsPASS; Linuxjob/dispatchschema/oldtiming exact/whole runnerASTreversal/
 allotherfixtureasserts retained. C1089/cap1097/outer1134/hold79 coherent.
-[Fullreview](../../../../probes/TASK-028/codex-macos-port-review.md)+JSON/logs.
+[Fullreview](../../../probes/TASK-028/codex-macos-port-review.md)+JSON/logs.
 No sourceblocker managerselectedexistingCodexactual, NOTnativeMac/hand offPASS/
 universalmode/dispatchpermission. ManagerpinexactreviewedSHA ifHEADadvances;
 Claudeuncommittedproductchanges preserved/unreviewed/notincluded. Pi2567/Agy902/
@@ -3564,7 +3566,7 @@ cycle pending/TASK016 held; owner and peer changes untouched.
 
 ### Claude Darwin metadata source component — developer/1
 
-[Implementation and controls](../../../../probes/TASK-028/claude-darwin-metadata-implementation.md). Approved knownPID Darwin ps lstart/CUTC/1000ms token/domain/hash/lifetime/cwd reader, pinned MacIntel selectors and native import-writer grammar; profile stable-file readers/Observation/private4tuple/ownerreceipt/history/Channels semantics preserved. 598Claudeunit PASS13.57/Ruffformat7; real ordinary Python/systemps and portable mismatch/permission/timeout/lifetime/publication/import controls. No actualClaude emission or compatibility claim. Existing ordinary/import fixture OS/timing preparation remains; mappedChannels not silently omitted/proved. Separate source component from reviewedCodex24e3deee actual47069871873; originalreview beforeanyClaudeactual. No localclient/newsession/run/retry/pushdispatch.
+[Implementation and controls](../../../probes/TASK-028/claude-darwin-metadata-implementation.md). Approved knownPID Darwin ps lstart/CUTC/1000ms token/domain/hash/lifetime/cwd reader, pinned MacIntel selectors and native import-writer grammar; profile stable-file readers/Observation/private4tuple/ownerreceipt/history/Channels semantics preserved. 598Claudeunit PASS13.57/Ruffformat7; real ordinary Python/systemps and portable mismatch/permission/timeout/lifetime/publication/import controls. No actualClaude emission or compatibility claim. Existing ordinary/import fixture OS/timing preparation remains; mappedChannels not silently omitted/proved. Separate source component from reviewedCodex24e3deee actual47069871873; originalreview beforeanyClaudeactual. No localclient/newsession/run/retry/pushdispatch.
 
 
 ### Claude Darwin metadata partial independent review — reviewer/1
@@ -3574,7 +3576,7 @@ format7/actualordinaryPython+systemps under syntheticpin/defaultpinrefusal;
 Observation/profile/stableread/wholeobserveexceptplatform ASTunchanged/Linux
 processASTrestored. LockedMacmember+4embeddedregions independentlyverifiedDATA;
 CUTC/nativebirth/domain/publication staticfacts, NOTactualemission. Freshbuild/
-111exactsourcewheelsdist/full29distributionPASS. [Review](../../../../probes/TASK-028/claude-darwin-metadata-review.md)+JSON/4logs.
+111exactsourcewheelsdist/full29distributionPASS. [Review](../../../probes/TASK-028/claude-darwin-metadata-review.md)+JSON/4logs.
 No newauthority/dependency/census/Channels mechanism/productreceipt change.
 Coherentordinary/import/Channels fixtures/timingaudit/selectors andactualproof
 pending; no nativeClaudeacceptance/runpermission. Codex47069871873 exact24e
@@ -3609,7 +3611,7 @@ PASS/nativeexit4/uploadmissingreport/ARTIFACT0. Independentprivate0600raw34605B
 SHAd1183b33; emitted1134.0timeout/genericnative_isolation_unavailable/NOpercase
 summary. SourcecatchincludesTimeoutExpired so NOTconfinementfailureproof.
 Native laststage/identity/roots/writer/provider/admission/history/cleanup unexported;
-no inner1089/1097 expiry inferred. [Review](../../../../probes/TASK-028/codex-first-actual-review.md)+JSON.
+no inner1089/1097 expiry inferred. [Review](../../../probes/TASK-028/codex-first-actual-review.md)+JSON.
 ActualCodexNOTaccepted/source24eR1closure retained/no blindretry/timingincrease/
 diag/guardrelaxation/newrun authorized. Claude69sourceEXCLUDEDfrom24erun.
 Agy902OC11878Pi2567/028WORK/016held retained. Peer-dirty append leftunstaged.
@@ -3631,7 +3633,7 @@ next owned metadata; TASK028 WORK/TASK016 held.
 
 ### Codex first actual failure saved; ordinary stdio hierarchy counterexample — developer/1
 
-[Exact attempt assessment](../../../../probes/TASK-028/hosted-intel-codex/assessment.md):47069871873 exact24e/Nativeexit4/outer1134/artifact0/no case or stage facts. Independent raw34605B SHAd1183b33 mode0600 matches0807067e; API/run/log provenance retained. No controller/capsule expiry, confinement failure, native identity/handler/root/writer/provider/history/cleanup result inferred. [Source counterexample/proposal](../../../../probes/TASK-028/macos-stdio-investigation.md): actual Mac audited capture +Processes.close on ordinary Python root exited0 before/aftercleanup while known detached stdio holder stays alive; capture0.2 ->cleanup1+3 ->surfacedTimeout3, then controlled holder released and kernelzeroexit observed. Network guard test-stubbed/no network or Native claim. Proposed minimum private-file capture at bothMacboundaries +content-free existing-report error publication; all budgets/Linux/product/nativeguards/quotas/oracles unchanged. Manager disposition before implementation/newrun. Preserve0807peerappend/Pi2567/Agy902OC11878/028WORK/CodexClaude+cyclepending/016held/LICENSE.
+[Exact attempt assessment](../../../probes/TASK-028/hosted-intel-codex/assessment.md):47069871873 exact24e/Nativeexit4/outer1134/artifact0/no case or stage facts. Independent raw34605B SHAd1183b33 mode0600 matches0807067e; API/run/log provenance retained. No controller/capsule expiry, confinement failure, native identity/handler/root/writer/provider/history/cleanup result inferred. [Source counterexample/proposal](../../../probes/TASK-028/macos-stdio-investigation.md): actual Mac audited capture +Processes.close on ordinary Python root exited0 before/aftercleanup while known detached stdio holder stays alive; capture0.2 ->cleanup1+3 ->surfacedTimeout3, then controlled holder released and kernelzeroexit observed. Network guard test-stubbed/no network or Native claim. Proposed minimum private-file capture at bothMacboundaries +content-free existing-report error publication; all budgets/Linux/product/nativeguards/quotas/oracles unchanged. Manager disposition before implementation/newrun. Preserve0807peerappend/Pi2567/Agy902OC11878/028WORK/CodexClaude+cyclepending/016held/LICENSE.
 
 
 ### Mac inherited-stdio capture correction authorized — manager/1
@@ -3656,7 +3658,7 @@ retry/product guard/framework/census or hosted-cause claim. TASK028 WORK/016 hel
 aftercleanup/knownseparate-groupstdioholderalive/communicate.2 replacedbycleanup
 TimeoutExpired3 after1retry; controlledrelease+kernelpositiveexit0. Networkstub/
 NOconfinement orNativeproof. Executoractualraw34605Bd118 equalsreviewerdownload.
-[Consultation](../../../../probes/TASK-028/macos-stdio-proposal-review.md)+2JSON.
+[Consultation](../../../probes/TASK-028/macos-stdio-proposal-review.md)+2JSON.
 No conceptualscopeblocker managerselectedTWO Mac filecapture/rootwait/samebudget/
 groupcleanup/typedexistingreport fix; finitebytes/primaryerror/oracles/private/
 Linuxcontrols exactimplementationreview stillrequired. Root0 NEVERnativecleanup
@@ -3666,7 +3668,7 @@ Pi2567/Agy902OC11878/028WORK/016held retained. Peer-dirty append leftunstaged.
 
 ### Common Darwin foreground source component ready original review — developer/1
 
-[Minimum approved reader](../../../../probes/TASK-028/darwin-tmux-foreground.md) implements knownPID public BSDINFO136 +getsid with SAMEcharacter/device/foreground/kernelresnapshot/ownerbirth/liveness/TTY/ancestry fences. Linux/rest module AST restored by removing only Darwinreader/selector; no native idle/input authority, census/dependency/interface/Enter.174 focused PASS4.18/Ruffformat4; real ordinary outside-sessionPTY firstENOTTY thenactualtransport positive/foreignPIDrefusal/deadchildrefusal, same fullnegativeguardsbothOS. Initialtest printcaptured bypytest corrected fd1 only/no Native result. Independent from Codex outerfailure/capturefix; originalpartialreview requested. ClaudeOScapsuleprep remainsseparateuncommitted/no timerschanges. No Native/localclient/run/retry/pushdispatch;028WORK/016held/LICENSE.
+[Minimum approved reader](../../../probes/TASK-028/darwin-tmux-foreground.md) implements knownPID public BSDINFO136 +getsid with SAMEcharacter/device/foreground/kernelresnapshot/ownerbirth/liveness/TTY/ancestry fences. Linux/rest module AST restored by removing only Darwinreader/selector; no native idle/input authority, census/dependency/interface/Enter.174 focused PASS4.18/Ruffformat4; real ordinary outside-sessionPTY firstENOTTY thenactualtransport positive/foreignPIDrefusal/deadchildrefusal, same fullnegativeguardsbothOS. Initialtest printcaptured bypytest corrected fd1 only/no Native result. Independent from Codex outerfailure/capturefix; originalpartialreview requested. ClaudeOScapsuleprep remainsseparateuncommitted/no timerschanges. No Native/localclient/run/retry/pushdispatch;028WORK/016held/LICENSE.
 
 
 ### Common Darwin foreground partial independent review — reviewer/1
@@ -3676,7 +3678,7 @@ LinuxotherPOSIX+ALLownerbirthdevicegroupancestryresnapshotguardsexact. PublicAPI
 headerhash/layout/flavor3verified; actualordinaryPTY/productforegroundpositive/
 foreignpane+deadrefusal/normalexit0, standaloneoutside-sessionENOTTY+stablekernel
 136Bgroup/device/birth reproduced. Freshbuildexacttmuxmodule/full29distPASS.
-[Review](../../../../probes/TASK-028/darwin-tmux-foreground-review.md)+JSON/logs/probe.
+[Review](../../../probes/TASK-028/darwin-tmux-foreground-review.md)+JSON/logs/probe.
 Foregroundprerequisite ONLY, no idle/composer/input/Native/Channelsacceptance or
 Codexactualcauseclaim. No sourceblocker approvedcoherentClaudeOSfixtureprep;
 exactfixtures/timing/selectors/actualproofpending. No Native/run/retry/dispatch.
@@ -3685,7 +3687,7 @@ Codex0807/source24e/Claude69/Pi2567/Agy902OC11878/028WORK/016held preserved.
 
 ### Mac bounded capture/error-evidence source ready original review — developer/1
 
-[Approved minimum correction](../../../../probes/TASK-028/macos-file-capture.md), [controls](../../../../probes/TASK-028/macos-file-capture-controls.json), before/after stdio counter. BothMacboundaries private0600 TemporaryFile capture/one exactROOTwait/sameexisting groupcleanup; fixed-fstat-size pread does not wait inheritedEOF/move writer offset/read future bytes. Exactbytes/nonzero/partialtimeout/originalexceptionidentity+cause+budget preserved; cleanupfailure cannotpass. ALLcallerknownNative/lifecycle/lease/oracles unchanged/rootcapture notcleanupPASS. ExistingMac--report typedinfraerror4/no fabricatedcasecounts/stage; reportwritefailure cannotreplaceoriginal; Linuxrest AST/defaultspawn/cleanup restored, timings/workflows/Codexcase/product unchanged.4075Python PASS18NativeDeselected90.67%119.79/Ruffformat6/workflowlintPASS;191focusedPASS8.64 includesordinarydetachedholder/root0beforeafter/controlledholderkernel0/privatebytes/errorprivacy. Initial56 legacy-mock/expectation failures corrected, no Native claim. Originalreviewbeforemanageractual/no budgetincrease/retry/localNative/pushdispatch. SeparateClaudecapsule2OSprep UNCOMMITTED; metadata69/foreground890partialaccepted. Sourcefix nothistorical47069871873 causeverdict;0807/34b/priorSDKproofs preserved/TASK028WORK/016held/LICENSE.
+[Approved minimum correction](../../../probes/TASK-028/macos-file-capture.md), [controls](../../../probes/TASK-028/macos-file-capture-controls.json), before/after stdio counter. BothMacboundaries private0600 TemporaryFile capture/one exactROOTwait/sameexisting groupcleanup; fixed-fstat-size pread does not wait inheritedEOF/move writer offset/read future bytes. Exactbytes/nonzero/partialtimeout/originalexceptionidentity+cause+budget preserved; cleanupfailure cannotpass. ALLcallerknownNative/lifecycle/lease/oracles unchanged/rootcapture notcleanupPASS. ExistingMac--report typedinfraerror4/no fabricatedcasecounts/stage; reportwritefailure cannotreplaceoriginal; Linuxrest AST/defaultspawn/cleanup restored, timings/workflows/Codexcase/product unchanged.4075Python PASS18NativeDeselected90.67%119.79/Ruffformat6/workflowlintPASS;191focusedPASS8.64 includesordinarydetachedholder/root0beforeafter/controlledholderkernel0/privatebytes/errorprivacy. Initial56 legacy-mock/expectation failures corrected, no Native claim. Originalreviewbeforemanageractual/no budgetincrease/retry/localNative/pushdispatch. SeparateClaudecapsule2OSprep UNCOMMITTED; metadata69/foreground890partialaccepted. Sourcefix nothistorical47069871873 causeverdict;0807/34b/priorSDKproofs preserved/TASK028WORK/016held/LICENSE.
 
 
 ### Claude Channels Mac lifecycle evidence equivalence selected
@@ -3742,7 +3744,7 @@ spawn/cases/product/leases/lifecycle/timings/workflows retained. Actualordinary
 counter nowreturnsroot0+bytes despiteknownholderalive, releasedpositivekernel0;
 NOTnativecleanupPASS/causeclosure. Exactbytes/primaryerror/partialtimeout/private/
 fixedpread/truthfulerror4unknowncounts+writefailure controlsPASS.
-[Review](../../../../probes/TASK-028/macos-file-capture-review.md)+JSON/full+3logs.
+[Review](../../../probes/TASK-028/macos-file-capture-review.md)+JSON/full+3logs.
 No sourceblocker managerselectedexistingCodexactual, no newrun/retry/dispatch
 permission. Actual0807unknown/prioracceptances/028WORK/016held/peerWIP preserved.
 
@@ -3794,7 +3796,7 @@ Coherent original review before actual run; Codex explicit7077 unaffected.
 
 ### Coherent Claude Mac fixture source ready original review — developer/1
 
-[Scope/results](../../../../probes/TASK-028/claude-macos-port.md), [verification](../../../../probes/TASK-028/claude-macos-port-verification.json), [preservation controls](../../../../probes/TASK-028/claude-macos-source-controls.json), [selected ledger](../../../../probes/TASK-028/claude-macos-timing-proposal.md). Runtime unchanged from accepted metadata69/foreground890. Existing ordinary/import/Channels minimum MacIntel pins/confinement/canonicalroots/knownPIDTTY; original timer kernel exit0 before any forced cleanup plus unchanged automaticEnd history/receipt oracles. Explicit Mac functional report leaves sender/order unknown, Linux syscall proof byteidentical/old caller AST preserved; no hook wrapping/new product watcher/census. Ordinary current unprivileged wildcard443 listener under unchanged verified loopback-only inbound confinement: actual child externaldeny/canonicalTLS success/wrongname refusal/HTTP0/joined, repeatJSONsame. Apple immutable source metadata only/no upstreamcopies. HostedMac-only two canonicalhost aliases, no ownerhost/sysctl/rootNative/proxy/FDframework.
+[Scope/results](../../../probes/TASK-028/claude-macos-port.md), [verification](../../../probes/TASK-028/claude-macos-port-verification.json), [preservation controls](../../../probes/TASK-028/claude-macos-source-controls.json), [selected ledger](../../../probes/TASK-028/claude-macos-timing-proposal.md). Runtime unchanged from accepted metadata69/foreground890. Existing ordinary/import/Channels minimum MacIntel pins/confinement/canonicalroots/knownPIDTTY; original timer kernel exit0 before any forced cleanup plus unchanged automaticEnd history/receipt oracles. Explicit Mac functional report leaves sender/order unknown, Linux syscall proof byteidentical/old caller AST preserved; no hook wrapping/new product watcher/census. Ordinary current unprivileged wildcard443 listener under unchanged verified loopback-only inbound confinement: actual child externaldeny/canonicalTLS success/wrongname refusal/HTTP0/joined, repeatJSONsame. Apple immutable source metadata only/no upstreamcopies. HostedMac-only two canonicalhost aliases, no ownerhost/sysctl/rootNative/proxy/FDframework.
 
 Source selection correction: actual old map had TWO nodes (ordinary+Channels), existing import test UNMAPPED; prior three-mapped claim was wrong. Manager explicitly authorized mapping existing import under FEATURE011R7 BOTHOS; only Claude run_resume alias changes, ordinary/resume still runs; otherclients/sharedcycle unchanged/priorresults not retroactively3PASS. Selected530/548 ordinary,380/398 import,294/314 Channels, aggregate1375/holds63/20/97 overlap; negativeCLI5/8/clearprobe5/timerdeath.8/all product/helper/native/hook bounds and quotas/oracles retained. DirectMac selector nowClaude/job30; reusedLinux job ONLY20to90 watchdog since all outers4450s plus provision/report reserve; dispatch/CI-release interfaces unchanged.
 
@@ -3808,7 +3810,7 @@ Source-only cycle inventory confirms reused Docker job passes --inside: its actu
 
 ### Codex file-capture validation actual outer timeout — developer/1
 
-Manager-authorized ONE run47084941230 exact7077c6689d68ee42314d0e77534f32946860ef36/attempt1 completed FAILURE; Macjob144178383992 exit4, reusedLinux144178386832 skipped. New boundedreport artifact15708178673 ZIP SHA2563566d6fb4e7f317d3dc7e7769d00812a222009ff368dbe45ae4fea9e1a85175b contains macos-codex.json: DarwinIntel/clientcodex/suiteacceptance/error_scope outer_runner/error_type TimeoutExpired/timeout1134.0/exit4. No tests/failures/errors/skipped counts or Native phase are reported or inferred. [Exact API/report/provenance](../../../../probes/TASK-028/hosted-intel-codex-file-capture/). Private raw0600 35379B SHA256c0b03337b41f8a0dab3ce129adb93276ae7d3135305458858a7aa60da3cf3541 independently downloaded; expected artifact digest matches actual ZIP. Actualtypederror reporting is observed, not Native/lifecycle compatibility or historical cause closure. No controller1089/capsule1097 expiry, inner last stage, nativeidentity, admission, writer, provider/history or cleanup result is established. Original raw/previous47069871873 failure and all prior source reviews retained. Original reviewer+manager notified after task update; no newNative/retry/timing/productguard change. Claude bb91 source review pending/e2e7docs samecode, TASK028WORK/016held/LICENSE.
+Manager-authorized ONE run47084941230 exact7077c6689d68ee42314d0e77534f32946860ef36/attempt1 completed FAILURE; Macjob144178383992 exit4, reusedLinux144178386832 skipped. New boundedreport artifact15708178673 ZIP SHA2563566d6fb4e7f317d3dc7e7769d00812a222009ff368dbe45ae4fea9e1a85175b contains macos-codex.json: DarwinIntel/clientcodex/suiteacceptance/error_scope outer_runner/error_type TimeoutExpired/timeout1134.0/exit4. No tests/failures/errors/skipped counts or Native phase are reported or inferred. [Exact API/report/provenance](../../../probes/TASK-028/hosted-intel-codex-file-capture/). Private raw0600 35379B SHA256c0b03337b41f8a0dab3ce129adb93276ae7d3135305458858a7aa60da3cf3541 independently downloaded; expected artifact digest matches actual ZIP. Actualtypederror reporting is observed, not Native/lifecycle compatibility or historical cause closure. No controller1089/capsule1097 expiry, inner last stage, nativeidentity, admission, writer, provider/history or cleanup result is established. Original raw/previous47069871873 failure and all prior source reviews retained. Original reviewer+manager notified after task update; no newNative/retry/timing/productguard change. Claude bb91 source review pending/e2e7docs samecode, TASK028WORK/016held/LICENSE.
 
 
 ### Codex second outer timeout: stop retries, inspect owned proxy teardown
@@ -3842,7 +3844,7 @@ mask with daemon threads. Historical Codex cause remains unknown/no new run.
 rawindependent35379B SHAc0b03337 mode0600 equalspeer. Typedouter_runnerTimeoutExpired
 1134.0/exit4/NOcasecountsorNativephase. SourceROOTwait completionNOTobservedwithin
 budget, notmerelyEOF; no atomicliveness/cleanup/inner1089-1097/SDKcause inferred.
-[Review](../../../../probes/TASK-028/codex-file-capture-actual-review.md)+JSON.
+[Review](../../../probes/TASK-028/codex-file-capture-actual-review.md)+JSON.
 StdlibThreadingHTTPServer defaultdaemonTrue confirmed; no falseRejectProxy
 non-daemonpremise. OfflineProviderFalse+socket1 alonealsoNOTcause. Need concrete
 ordinarycounterbeforefix; no timingincrease/guess/retry/newrun. ActualCodexNOT
@@ -3869,7 +3871,7 @@ error need proposed; no retry/new run/local Native/push/dispatch.
 ### Coherent Claude macOS source independent review — reviewer/1
 
 Source-only ACCEPT bb91e183/e2e7decc identical works/.github.
-[Review](../../../../probes/TASK-028/claude-macos-port-review.md)+JSON/logs:
+[Review](../../../probes/TASK-028/claude-macos-port-review.md)+JSON/logs:
 4104PASS18NativeDeselected90.67%/327focused/Ruffformat18/workflow/map/build/
 111exact runtime resources/29distribution PASS. Independent confined unprivileged
 wildcard443 canonicalTLS+wrongname refusal/childexternaldeny/HTTP0/joined; actual
@@ -3883,7 +3885,7 @@ no Native/run/dispatch permission, Codexactualfailureunknown/028WORK/016held.
 Task already peer-dirty beforeappend, leftunstaged; preserve in next owned commit.
 
 
-Reviewer independently reproduced check_mock_http_teardown.py against immutable bb91 before-provider-change: proxyidle close returns/daemon handler alive; provideridle timeout1 exits; providerpartialline remains alive/blocking after1.4s. Controlled release joins ALL known threads in each. [Before controls](../../../../probes/TASK-028/mock-http-teardown-before-review.json). No Native/hostedcause inference; pending minimal source correction still requires exact independent review. Task peer-dirty append leftunstaged.
+Reviewer independently reproduced check_mock_http_teardown.py against immutable bb91 before-provider-change: proxyidle close returns/daemon handler alive; provideridle timeout1 exits; providerpartialline remains alive/blocking after1.4s. Controlled release joins ALL known threads in each. [Before controls](../../../probes/TASK-028/mock-http-teardown-before-review.json). No Native/hostedcause inference; pending minimal source correction still requires exact independent review. Task peer-dirty append leftunstaged.
 
 
 ### Claude coherent three-case hosted validation started — manager/1
@@ -3904,7 +3906,7 @@ untouched.
 
 ### First Claude Mac three-case actual FAILURE — developer/1
 
-47090560702 exact reviewed e1d8e444003dad9e889afee82cdf2c03d17b196e/attempt1 completed FAILURE; Macjob144198078333 nativeexit1/Linux144198081237 skipped. Artifact15710768833 ZIP SHA2569337d18f7090d0826703ea0dd0d959bd0c34795aa196c5b7295bc1eaa6bb34bc exactpublished digest, ONE macos-claude.json. Report3tests/3failures/0errors/0skips; rawpytest3failed158.12s. Private0600raw41105B SHA2562fecfe258171e737f948a92e1c8ecb806c9bab81e0e2549e631763d1190b8c9c. [Exact API/report/provenance](../../../../probes/TASK-028/hosted-intel-claude/). Report bound Darwin24.6.0/Intel, Claude2.1.295/a6066492 and Node22.19/8dfcb315. Runtimefact ordinary controller RuntimeError controller.py165 (generic tmux operation failure) auditedexit1; Channels TimeoutError channel_controller.py607 (overall normal onboarding/readiness incomplete), controllerexit1, MAIN0/rejects0 observed aftercontroller. Recorded last wait_call_line586 is stale metadata from a prior wait; do NOT infer that transition8 itself timed out, or a consent action failed. The4 failure_facts comprise2identicalpairs, not4tests; imported case has no separate errorfact. No exact tmux stderr, lastprivateframe, Native registration/lifecycle/delivery/history/cleanup result or cause inferred; noPASS. Originalreview+manager disposition next, no retry/longerbudget/guardchange/localNative. HTTPteardownfix WIP excluded fromactual e1d8; sourcecounter remains separate/nohistoricalcauseclaim. TASK028WORK/016held/LICENSE.
+47090560702 exact reviewed e1d8e444003dad9e889afee82cdf2c03d17b196e/attempt1 completed FAILURE; Macjob144198078333 nativeexit1/Linux144198081237 skipped. Artifact15710768833 ZIP SHA2569337d18f7090d0826703ea0dd0d959bd0c34795aa196c5b7295bc1eaa6bb34bc exactpublished digest, ONE macos-claude.json. Report3tests/3failures/0errors/0skips; rawpytest3failed158.12s. Private0600raw41105B SHA2562fecfe258171e737f948a92e1c8ecb806c9bab81e0e2549e631763d1190b8c9c. [Exact API/report/provenance](../../../probes/TASK-028/hosted-intel-claude/). Report bound Darwin24.6.0/Intel, Claude2.1.295/a6066492 and Node22.19/8dfcb315. Runtimefact ordinary controller RuntimeError controller.py165 (generic tmux operation failure) auditedexit1; Channels TimeoutError channel_controller.py607 (overall normal onboarding/readiness incomplete), controllerexit1, MAIN0/rejects0 observed aftercontroller. Recorded last wait_call_line586 is stale metadata from a prior wait; do NOT infer that transition8 itself timed out, or a consent action failed. The4 failure_facts comprise2identicalpairs, not4tests; imported case has no separate errorfact. No exact tmux stderr, lastprivateframe, Native registration/lifecycle/delivery/history/cleanup result or cause inferred; noPASS. Originalreview+manager disposition next, no retry/longerbudget/guardchange/localNative. HTTPteardownfix WIP excluded fromactual e1d8; sourcecounter remains separate/nohistoricalcauseclaim. TASK028WORK/016held/LICENSE.
 
 
 ### Claude first actual three failures: preparation source investigation
@@ -3930,7 +3932,7 @@ ZIP9337d18f/reportbyteequal/raw41105B SHA2fecfe25 mode0600 equalspeer.
 importdistinctcauseunreported. Ordinarycontroller165=genericanyTmuxnonzero,
 exactoperation/stderrunknown. Channels607=wholeonboard45 incomplete, lastwait586
 DOESNOTprove transition8 timeout; MAIN0/reject0 observed/noNativecompatibility.
-[Review](../../../../probes/TASK-028/claude-macos-first-actual-review.md)+JSON.
+[Review](../../../probes/TASK-028/claude-macos-first-actual-review.md)+JSON.
 No lifecycle/context/cleanup acceptance or failurecause inferred; sourcee1d8
 retained/sourceWIPHTTPexcluded. ManagerassignedordinaryprivateTmux/UI/importfact
 sourcecontrols beforeminimalfix/noNativeextra/retry/budgetguardchange.
@@ -3940,7 +3942,7 @@ append leftUNSTAGED; preserve nextownedmetadata commit.
 
 ### Approved owned mock HTTP teardown correction ready original review — developer/1
 
-[Scope/results](../../../../probes/TASK-028/mock-http-teardown.md), [controls](../../../../probes/TASK-028/mock-http-teardown-controls.json), before/after scalarJSON and reproduction script. Actualproxyclass/cleanup idleclose RETURNS(defaultdaemonTrue), provideridle timeout1 ends; ordinary known partialline client keeps non-daemon providerclose blocked after1.4 untilcontrolledclientrelease. Independently reproducedreviewer; NOT hostedfailurecause. Managerselected OWNED accepted socket tracking/get_request+shutdown_request with lock; server_close SHUT_RDWR onlyowned snapshot thensame non-daemonrealjoins. Finishrace EBADF/ENOTCONN harmless, unexpectederror stillfails/allownedattempted; constructorstateprebind/repeatclose; primarybodytimeout/runtime/interrupt identity and privacy preservedifcleanupfails; existingjoin5 also runs aftercloseerror. No proxyfix/daemonmask/globalcensus/product/Nativecase/timing/workflow/quota/handler/protocol/diagnostic snapshot change. HandlerwholeAST and originalclassreversal PASS.
+[Scope/results](../../../probes/TASK-028/mock-http-teardown.md), [controls](../../../probes/TASK-028/mock-http-teardown-controls.json), before/after scalarJSON and reproduction script. Actualproxyclass/cleanup idleclose RETURNS(defaultdaemonTrue), provideridle timeout1 ends; ordinary known partialline client keeps non-daemon providerclose blocked after1.4 untilcontrolledclientrelease. Independently reproducedreviewer; NOT hostedfailurecause. Managerselected OWNED accepted socket tracking/get_request+shutdown_request with lock; server_close SHUT_RDWR onlyowned snapshot thensame non-daemonrealjoins. Finishrace EBADF/ENOTCONN harmless, unexpectederror stillfails/allownedattempted; constructorstateprebind/repeatclose; primarybodytimeout/runtime/interrupt identity and privacy preservedifcleanupfails; existingjoin5 also runs aftercloseerror. No proxyfix/daemonmask/globalcensus/product/Nativecase/timing/workflow/quota/handler/protocol/diagnostic snapshot change. HandlerwholeAST and originalclassreversal PASS.
 
 4117Python PASS18NativeDeselected61warnings90.67%117.90s;44providerfocusedPASS1.11/219scopePASS10.12/Ruffformat3/workflowlintPASS. Real idle/partialline/body/pendingresponse/normalwire/race/foreignsocket/constructor/error/repeatclose checks and actualallknownthreadsjoined. Beforepair and afterpair byteidentical. Initial probeidle ENOTCONN and lint findings corrected/noNativeclaim. Originalreviewnext beforeanymanageractual; no Native/run/retry/budgetincrease/localclient/pushdispatch. Claudee1actual47090560702 FAIL3/3 recorded e7c1ea16/daaf000, Codex7077outer1134FAIL8931740b/2b67748; no actualcauseclosure. Preserveacceptedsource/priorNativeproofs/peerappends/LICENSE; TASK028WORK/016held.
 
@@ -3961,7 +3963,7 @@ onboarding investigated separately; no new actual run yet.
 
 ### Mock-owned socket teardown independent source review — reviewer/1
 
-SOURCE ACCEPT930e6ae1. [Review](../../../../probes/TASK-028/mock-http-teardown-review.md)
+SOURCE ACCEPT930e6ae1. [Review](../../../probes/TASK-028/mock-http-teardown-review.md)
 +JSON/logs. Immutable4117PASS18NativeDeselected90.67%123.10s/90focused8.68s/
 Ruffformat3/workflowPASS. Independent beforepartiallineblocked; afterreturns/
 knownnon-daemonhandlerjoined BEFOREclientrelease. Idle/body/pending/normal/error/
@@ -3986,12 +3988,12 @@ framework or developer local Native/push/dispatch. No hosted cause guarantee.
 
 ### Codex owned-provider correction coherent selector ready original review — developer/1
 
-Managerselected existingdirectMac job switchback toCodex after HTTPsource930 acceptance0c082266. [Scope](../../../../probes/TASK-028/codex-http-cleanup-selector.md)+controlsJSON: wholeMac job EXACT7077c668 (client/provision/currentwheel/name/report/artifact/actions/runner/job30), wholeworkflow reverses to0c by ONLY replacingselectedMac job; Linux90/dispatch/permissions unchanged. Product/Nativecases/runner/support exact0c, Codex1089/1097/1134 and ALLoracles/quotas unchanged; Claudeprivatepath/onboardingWIP excluded.129CIrelease PASS6.84/Ruffformat1/workflowlint/structuralcontrolsPASS; no needrepeat4117full for selector-onlychange. Originalreview beforemanagerONEactual, no hostedfit/causeclosure/Nativeacceptance or automaticretry/newrun/localclient/pushdispatch. PriorCodexunknowns and Claude3FAIL retained; TASK028WORK/016held/LICENSEfac6/peerappends preserved.
+Managerselected existingdirectMac job switchback toCodex after HTTPsource930 acceptance0c082266. [Scope](../../../probes/TASK-028/codex-http-cleanup-selector.md)+controlsJSON: wholeMac job EXACT7077c668 (client/provision/currentwheel/name/report/artifact/actions/runner/job30), wholeworkflow reverses to0c by ONLY replacingselectedMac job; Linux90/dispatch/permissions unchanged. Product/Nativecases/runner/support exact0c, Codex1089/1097/1134 and ALLoracles/quotas unchanged; Claudeprivatepath/onboardingWIP excluded.129CIrelease PASS6.84/Ruffformat1/workflowlint/structuralcontrolsPASS; no needrepeat4117full for selector-onlychange. Originalreview beforemanagerONEactual, no hostedfit/causeclosure/Nativeacceptance or automaticretry/newrun/localclient/pushdispatch. PriorCodexunknowns and Claude3FAIL retained; TASK028WORK/016held/LICENSEfac6/peerappends preserved.
 
 
 ### Codex accepted HTTP-cleanup selector final source review — reviewer/1
 
-SOURCE READY exact52f1690f. [Review](../../../../probes/TASK-028/codex-http-cleanup-selector-review.md)
+SOURCE READY exact52f1690f. [Review](../../../probes/TASK-028/codex-http-cleanup-selector-review.md)
 +JSON/129checks0.63s/Ruffformat1/workflow/mapPASS. WholeMacjob exact7077; rest
 wholeworkflow exact0c08/Linux90/dispatchsame; product/Native/runner/supportexact
 0c08 incl accepted930. Codex1case/1089-1097-1134/job30/quotas/oracles unchanged.
@@ -4033,7 +4035,7 @@ Codex explicitf461 running excludes WIP. TASK028 WORK/TASK016 held.
 
 ### Claude short-private socket and existing failure data ready original review — developer/1
 
-[Scope/results](../../../../probes/TASK-028/claude-short-socket-and-failure-data.md), [whole-module source controls](../../../../probes/TASK-028/claude-correction-source-controls.json), [verification](../../../../probes/TASK-028/claude-correction-verification.json). Actual raw pytest roots derive ordinary113/import123B Unixsocket paths (earlier122 corrected), exceeding immutableApple sun_path104; ordinary AF_UNIX+actualScenario.tmux under SAMEconfinement refusesboth. ShortPRIVATEserver/ordinaryPythonpane normal0/stopped/childexternaldenied PASS, basic+deepactualScenario.launch (Corecommandintercepted/noNative) repeatbyteidentical. Managerapproved Darwin-only socketparent->existing canonicalprivatework/samephasefilename/UID/commands/guards; Linuxpath unchanged. No hostedexactstderr/allcause claim or Nativecompatibility proof.
+[Scope/results](../../../probes/TASK-028/claude-short-socket-and-failure-data.md), [whole-module source controls](../../../probes/TASK-028/claude-correction-source-controls.json), [verification](../../../probes/TASK-028/claude-correction-verification.json). Actual raw pytest roots derive ordinary113/import123B Unixsocket paths (earlier122 corrected), exceeding immutableApple sun_path104; ordinary AF_UNIX+actualScenario.tmux under SAMEconfinement refusesboth. ShortPRIVATEserver/ordinaryPythonpane normal0/stopped/childexternaldenied PASS, basic+deepactualScenario.launch (Corecommandintercepted/noNative) repeatbyteidentical. Managerapproved Darwin-only socketparent->existing canonicalprivatework/samephasefilename/UID/commands/guards; Linuxpath unchanged. No hostedexactstderr/allcause claim or Nativecompatibility proof.
 
 Managerapproved minimum existingfacts: importattaches existingvalidchildJSON before same nonzeroassert +recorderlabelclaude-imported; optionalbad/missingJSON cannotmasknonzerofailure/type orPASS, zero stillrequiresevidence/alloracles. Existingcaught parent/childexception type/basename/line only. Globalfailureglob dedup resolvedpaths likeexistingobservations/same11x16KiB/counts/privacy. Channels exports13closedbooleans onlyfromalreadycapturedfinalframe/existingcompletedstep set; controllerobservationsNOTconsentreceipts/no extraread/key/probe/rawupload/guarddeadlinechange. WholemoduleAST reversals matchdescribed changes; product/workflow/support/timings/node-selection exactf461.
 
@@ -4042,7 +4044,7 @@ Managerapproved minimum existingfacts: importattaches existingvalidchildJSON bef
 
 ### Codex accepted mock-teardown actual still outer timeout — developer/1
 
-47094199771 exact reviewed f461f30fe2d19df250c950e171823712864234fb/attempt1 FAILURE; Mac144210721184 nativeexit4/Linux144210723990 skipped. Artifact15711959802 ZIP SHA256d560331950e779c032d7ba24de66bf3aff60caa6f77799aa2833d3a4e470717c matchespublished digest, one macos-codex.json. Report outer_runner/TimeoutExpired1134.0/exit4/DarwinIntel, NOtests/failures/errors/skips or Native phase facts. [Exact API/report/provenance](../../../../probes/TASK-028/hosted-intel-codex-http-cleanup/). Raw private0600 independentdownload/provenance retained. Sameapprovedcase/budgets/alloracles/source930 acceptedfix+selector52; Claude4016 corrections EXCLUDED. Bothordinarycounterfixes retaintheir scopedsource acceptance; neither was establishedhostedcause, and thisdoesnotcloseNativecause/identity/writer/context/admission/history/cleanup or innerexpiry. AllthreeCodexactuals/priorClaude3FAIL retained; originalreview+managerdisposition next, no automaticretry/newNative/budget/guardchange. TASK028WORK/016held/LICENSE.
+47094199771 exact reviewed f461f30fe2d19df250c950e171823712864234fb/attempt1 FAILURE; Mac144210721184 nativeexit4/Linux144210723990 skipped. Artifact15711959802 ZIP SHA256d560331950e779c032d7ba24de66bf3aff60caa6f77799aa2833d3a4e470717c matchespublished digest, one macos-codex.json. Report outer_runner/TimeoutExpired1134.0/exit4/DarwinIntel, NOtests/failures/errors/skips or Native phase facts. [Exact API/report/provenance](../../../probes/TASK-028/hosted-intel-codex-http-cleanup/). Raw private0600 independentdownload/provenance retained. Sameapprovedcase/budgets/alloracles/source930 acceptedfix+selector52; Claude4016 corrections EXCLUDED. Bothordinarycounterfixes retaintheir scopedsource acceptance; neither was establishedhostedcause, and thisdoesnotcloseNativecause/identity/writer/context/admission/history/cleanup or innerexpiry. AllthreeCodexactuals/priorClaude3FAIL retained; originalreview+managerdisposition next, no automaticretry/newNative/budget/guardchange. TASK028WORK/016held/LICENSE.
 
 
 ### Codex third outer timeout: preserve decisive existing stage evidence
@@ -4063,7 +4065,7 @@ TASK028 WORK/TASK016 held.
 
 ### Claude socket/failure-fact correction independent source review — reviewer/1
 
-SOURCE-ONLY ACCEPT4016a6e4/review94aa1f03. [Review](../../../../probes/TASK-028/claude-correction-review.md)
+SOURCE-ONLY ACCEPT4016a6e4/review94aa1f03. [Review](../../../probes/TASK-028/claude-correction-review.md)
 +JSON/logs/ASTcontrols:4138PASS18NativeDeselected90.67%126.22s/324focus18.67s/
 Ruffformat10/workflow/mapPASS. Independent actualrawderived113/123B/socketrefusal;
 confinedordinarydeepLaunch CoreONLYintercepted/pane0/privateServerStopped/child
@@ -4096,7 +4098,7 @@ NOT ACCEPTED47094199771 exactf461/attempt1/Mac144210721184/Linuxskip/art15711959
 ZIPd5603319 independentlyAPI/head/run/digest/soleJSON/byteequal; raw35621B SHA
 3dc3e9ac mode0600 equalspeer. TypedouterrootwaitTimeoutExpired1134/exit4 ONLY,
 NOcasecounts/innerphase/Nativeidentity/provider/history/cleanup/cause.
-[Review](../../../../probes/TASK-028/codex-http-cleanup-actual-review.md)+JSON.
+[Review](../../../probes/TASK-028/codex-http-cleanup-actual-review.md)+JSON.
 Oneuploadedtypedreport/no completedpytestsummary/no recoverablecasefacts from
 discardedtemporarydirs. Ordinarycounterfixesremain scoped; no historicalcause
 closure/unchangedretry/budgetincrease/guess. Managerlimitedexistingfacts/stage
@@ -4107,12 +4109,12 @@ no newquery/raw/framework. Claude4016 excluded/old3CodexFAIL+Claude3FAIL preserv
 
 ### Corrected Claude coherent selector ready final original review — developer/1
 
-Managerselected sourceaccepted4016/94aa +existingMacClaudejob ONLY. [Scope](../../../../probes/TASK-028/claude-corrected-selector.md)+controlsJSON: wholeMacjob EXACTreviewede1d8 (client/name/provision/currentwheel/report/artifact/actions/freeIntel/job30/GitHubonlyhosts2/TLSprivateprereqs), restwholeworkflowexact94aa/Linux90/dispatch/permissions unchanged. Product/Nativecases/runner/support/budgets exact94aa/4016, same3nodes/outer1375/alloracles; Codexprogresswork EXCLUDED(noinstrumentation yet).129CIreleasePASS7.87/Ruffformat1/workflowlint/map/structuralchecksPASS; prior4138fullproof remainsvalid/no extrafullrun for selector-onlychange. Originalreview finalreadySHA beforemanagerONEactualClaude; no developerNative/pushdispatch/retry/cause/fit/cleanup inference. OldClaude3FAIL and all3Codexunknowns retained/TASK028WORK/016held/LICENSEfac6/peerappends preserved.
+Managerselected sourceaccepted4016/94aa +existingMacClaudejob ONLY. [Scope](../../../probes/TASK-028/claude-corrected-selector.md)+controlsJSON: wholeMacjob EXACTreviewede1d8 (client/name/provision/currentwheel/report/artifact/actions/freeIntel/job30/GitHubonlyhosts2/TLSprivateprereqs), restwholeworkflowexact94aa/Linux90/dispatch/permissions unchanged. Product/Nativecases/runner/support/budgets exact94aa/4016, same3nodes/outer1375/alloracles; Codexprogresswork EXCLUDED(noinstrumentation yet).129CIreleasePASS7.87/Ruffformat1/workflowlint/map/structuralchecksPASS; prior4138fullproof remainsvalid/no extrafullrun for selector-onlychange. Originalreview finalreadySHA beforemanagerONEactualClaude; no developerNative/pushdispatch/retry/cause/fit/cleanup inference. OldClaude3FAIL and all3Codexunknowns retained/TASK028WORK/016held/LICENSEfac6/peerappends preserved.
 
 
 ### Corrected Claude selector final independent source review — reviewer/1
 
-SOURCE READY exactf25a0776. [Review](../../../../probes/TASK-028/claude-corrected-selector-review.md)
+SOURCE READY exactf25a0776. [Review](../../../probes/TASK-028/claude-corrected-selector-review.md)
 +JSON/treeIDs/129CIrelease0.94s/Ruffformat1/workflow/mapPASS. EntireMacjob exact
 e1d8 inclClaude3/hosts2/TLS/job30/actions; restWHOLEworkflow exact94aa/Linux90/
 dispatchschema unchanged. Product/Native/runner/support exact94/4016/source
@@ -4157,7 +4159,7 @@ smallest decisive subset, no framework. Claude explicitb4ca unaffected.
 
 ### Corrected Claude three-case actual still FAILURE with distinct existing facts — developer/1
 
-47100316762 exact reviewed b4ca6aa01e87c448c9c7df4e55f79aa782fe1658/attempt1 FAILURE; Mac144232046263 exit1/Linux144232048637 skipped. Artifact15713959941 ZIP SHA25635e18f007bf10650efefd8eb3acdd60d9fadc42247cbb4fda52e45e408fab9de exactpublished digest/sole macos-claude.json.3tests/3fail/0error/0skip. Private0600raw40788B SHA256408be6c98d90d736bb091627bf3967b4da8d1beb6387dddcb06569cd065ba9eb. [API/report/provenance](../../../../probes/TASK-028/hosted-intel-claude-corrected/). Facts nowdistinct3: ordinary AND imported RuntimeError channel_controller.py318 (genericRenderer.tmux nonzero/audited1), operation/stderr unknown; Channels TimeoutError channel_controller.py629 (overallonboard/readiness incomplete/controller1), MAIN0/reject0; lastwait608 notprooftransition8failed. Existingfinalframe shortcutsvisibleTrue/otherclosedmenuvisibilityFalse; allsixcontrollerstepdoneflagsTrue. ThosearecontrollerobservationsNOTNativeconsent/registrationreceipts; requiredselectionwasnotobservedbeforeonboardfailure, no claimofever/neverpublishing orcause. No Native context/lifecycle/history/cleanup/compatibility acceptance. PriorClause3FAIL and all3Codexunknown retained/sourcecorrectionscopequalified; originalindependentassessment+managernextscope, no repeatNative/budget/guardchange. Codexprogress sourceproposal/testonly notincluded; TASK028WORK/016held/LICENSE.
+47100316762 exact reviewed b4ca6aa01e87c448c9c7df4e55f79aa782fe1658/attempt1 FAILURE; Mac144232046263 exit1/Linux144232048637 skipped. Artifact15713959941 ZIP SHA25635e18f007bf10650efefd8eb3acdd60d9fadc42247cbb4fda52e45e408fab9de exactpublished digest/sole macos-claude.json.3tests/3fail/0error/0skip. Private0600raw40788B SHA256408be6c98d90d736bb091627bf3967b4da8d1beb6387dddcb06569cd065ba9eb. [API/report/provenance](../../../probes/TASK-028/hosted-intel-claude-corrected/). Facts nowdistinct3: ordinary AND imported RuntimeError channel_controller.py318 (genericRenderer.tmux nonzero/audited1), operation/stderr unknown; Channels TimeoutError channel_controller.py629 (overallonboard/readiness incomplete/controller1), MAIN0/reject0; lastwait608 notprooftransition8failed. Existingfinalframe shortcutsvisibleTrue/otherclosedmenuvisibilityFalse; allsixcontrollerstepdoneflagsTrue. ThosearecontrollerobservationsNOTNativeconsent/registrationreceipts; requiredselectionwasnotobservedbeforeonboardfailure, no claimofever/neverpublishing orcause. No Native context/lifecycle/history/cleanup/compatibility acceptance. PriorClause3FAIL and all3Codexunknown retained/sourcecorrectionscopequalified; originalindependentassessment+managernextscope, no repeatNative/budget/guardchange. Codexprogress sourceproposal/testonly notincluded; TASK028WORK/016held/LICENSE.
 
 
 ### Corrected Claude second actual independent review — reviewer/1
@@ -4165,7 +4167,7 @@ smallest decisive subset, no framework. Claude explicitb4ca unaffected.
 NOT ACCEPTED47100316762 exactb4ca/attempt1/Mac144232046263/Linuxskip/art15713959941
 ZIP35e18f00/873B/soleJSON API/head/run/digest verified/byteequal. Privateindependent
 raw40788B SHA408be6c9 mode0600 equalspeer;3FAIL0errors0skips160.18s/exit1.
-[Review](../../../../probes/TASK-028/claude-corrected-actual-review.md)+JSON.
+[Review](../../../probes/TASK-028/claude-corrected-actual-review.md)+JSON.
 THREEdistinctfacts now inclimport/noaliases. Ordinary+importRenderer.tmux318
 genericnonzero/operationstderrunknown; sharedobserverbasename NOTChannelcase.
 Channels629=overallonboard45 incomplete, last608 NOT8timeoutproof. Finalshortcuts
@@ -4206,19 +4208,19 @@ with same-PATH ordinary attach correction before actual.
 
 ### Codex minimum existing-report progress proposal and ordinary loss control — developer/1
 
-[Selected source plan/inventory](../../../../probes/TASK-028/codex-existing-progress-proposal.md), [ordinary closed proof](../../../../probes/TASK-028/existing-progress-cleanup-observation.json)+reproscript. Actual existing sandbox/capture/outererror path with ONLYordinaryPython blockedchild: provider-state format andconfinementstdout recoverable atcaptureerror, file removedbeforecurrentouterreport; rootreaped/sametimeout0.1/unknowncasecounts/no progress. RepeatJSONsame/RuffformatPASS/noNative/no sourceinstrumentation. Currentcasewrites provider-state/selected-root/viewevents/exportmanifests; controller/report onlyfinal, so no perhelperstagecurrentlyrecoverable. Managerselected existingcontroller.json/report.json CLOSEDincompletecodepoints beforeexistinghelperphases; outerpreserveONLYclosedstage/boundedalreadysavedcounts BEFOREcleanup/optionalstrictconfinementstdout, no newfamily/logger/clock/poll/query/raw/PID/counts/PASS/budget. Needminimumimplementation+meaningfulblockedstep/preservation/privacy/error/bounds/wholeexecutionASTcontrols andoriginalreview BEFOREactual; no implementation inthis proposal. Claudeattachresolver/selected diagnostics WIP separate; currentNativefailures retained/TASK028WORK/016held/LICENSE.
+[Selected source plan/inventory](../../../probes/TASK-028/codex-existing-progress-proposal.md), [ordinary closed proof](../../../probes/TASK-028/existing-progress-cleanup-observation.json)+reproscript. Actual existing sandbox/capture/outererror path with ONLYordinaryPython blockedchild: provider-state format andconfinementstdout recoverable atcaptureerror, file removedbeforecurrentouterreport; rootreaped/sametimeout0.1/unknowncasecounts/no progress. RepeatJSONsame/RuffformatPASS/noNative/no sourceinstrumentation. Currentcasewrites provider-state/selected-root/viewevents/exportmanifests; controller/report onlyfinal, so no perhelperstagecurrentlyrecoverable. Managerselected existingcontroller.json/report.json CLOSEDincompletecodepoints beforeexistinghelperphases; outerpreserveONLYclosedstage/boundedalreadysavedcounts BEFOREcleanup/optionalstrictconfinementstdout, no newfamily/logger/clock/poll/query/raw/PID/counts/PASS/budget. Needminimumimplementation+meaningfulblockedstep/preservation/privacy/error/bounds/wholeexecutionASTcontrols andoriginalreview BEFOREactual; no implementation inthis proposal. Claudeattachresolver/selected diagnostics WIP separate; currentNativefailures retained/TASK028WORK/016held/LICENSE.
 
 
 ### Claude same-tool attach and existing selection diagnostics ready original review — developer/1
 
-[Scope/results](../../../../probes/TASK-028/claude-attach-selection-correction.md), sourcecontrols/verification/ordinaryattach JSON+repro. Managerapproved test-onlyresolve SAMEexplicitPATH tmux BEFOREView/fork, fixedmissingtool failure; oldhardcoded /usr/bin/tmux unavailablecurrentDarwin/availablePATH. Actualconfinedordinaryfullattach oldcannotattach/currentattaches, pane0/close_attached_client0/ALLknownordinaryprocessesinactive, noNative/keyinput/ownerconfig/repeatJSONsame. Probe normalizes missingexecchild127 toavoidcopiedparentcleanup, DOESNOTprove exacthostedRenderer318cause; allremainingargv/UID/namespace/track/loopguards andLinuxavailablebinarysemantics retained.
+[Scope/results](../../../probes/TASK-028/claude-attach-selection-correction.md), sourcecontrols/verification/ordinaryattach JSON+repro. Managerapproved test-onlyresolve SAMEexplicitPATH tmux BEFOREView/fork, fixedmissingtool failure; oldhardcoded /usr/bin/tmux unavailablecurrentDarwin/availablePATH. Actualconfinedordinaryfullattach oldcannotattach/currentattaches, pane0/close_attached_client0/ALLknownordinaryprocessesinactive, noNative/keyinput/ownerconfig/repeatJSONsame. Probe normalizes missingexecchild127 toavoidcopiedparentcleanup, DOESNOTprove exacthostedRenderer318cause; allremainingargv/UID/namespace/track/loopguards andLinuxavailablebinarysemantics retained.
 
 Channels optionalexistingfailure_observation captures fixed4callsite/4exceptiongroup/directmissing-filecause/first7predicateindex/selectionreturn; SAMEcalls/readcounts/checks/shortcircuitorder/Native-or-None, no extraexists/read/probe/input/clock/budget/PIDpathstring. Unknown/observerfailure cannotchangeoriginalresult/error; predicateexceptionsnotmisattributedpreviouscall, flagsNOTconsentreceipts. Wholemoduleexecutionreversals PASS/runtime/workflow/runner/support/budgets/quotas/nodes exactb4ca.4177PythonPASS18NativeDeselected61warnings90.67%128.83s;219focusedPASS8.80/Ruffformat6/workflowlint/mapPASS. Prior4176 beforediagnosticattributionrefinement retained. Originalreviewnext beforemanageractual; allpreviousClaude3FAIL+Codexunknown/sourceproofs retained/TASK028WORK/016held/LICENSEfac6/peerappends preserved. Codexprogress separate107412bc proposal+ordinarylosscontrol, no progressimplementation/newNative/retry/pushdispatch.
 
 
 ### Claude attachment/selection source independent review — reviewer/1
 
-SOURCE-ONLY ACCEPT1d48a0d1. [Review](../../../../probes/TASK-028/claude-attach-selection-review.md)
+SOURCE-ONLY ACCEPT1d48a0d1. [Review](../../../probes/TASK-028/claude-attach-selection-review.md)
 +JSON/logs/treeIDs. Immutable4177PASS18NativeDeselected90.67%128.26s/219focus
 17.89s/Ruffformat6/workflow/mapPASS. Actualconfinedordinaryoldmissingabsolute
 attachfails/newSAMEfixturePATHattach+pane0/client0/allknowninactive; oldexecENOENT
@@ -4249,12 +4251,12 @@ TASK028 WORK/shared cycle pending/TASK016 held; owner/peer edits untouched.
 
 ### Minimum existing Codex progress preservation — developer/1 source ready
 
-[Source/qualification/reproduction](../../../../probes/TASK-028/codex-existing-progress-preservation.md), [controls](../../../../probes/TASK-028/codex-progress-source-controls.json), [ordinary observation](../../../../probes/TASK-028/codex-progress-preservation-observation.json), [verification](../../../../probes/TASK-028/codex-progress-verification.json). Manager-selected107412bc implemented test-only: Darwin existing controller.json/report.json closed incomplete codepoints before existing helper regions; provider-exit checkpoint runs on normal/exception paths; unchanged final reports replace snapshots. Outer recovers only allowlisted stages/already-written bounded request counts BEFORE private TMPDIR cleanup, same bare-raised exception/type/cause/exit4 and unknown case counts. Optional writer/reader/close errors cannot change original result/error; no raw values/path/PID/stdout export, no new file family/Native query/input/process/clock/poll/budget. 11-case/16KiB/nonblocking regular-file bounds/alias dedup; malformed/missing/oversize unknown. Whole controller/capsule/runner execution AST equals1d48 after removing ONLY progress operations/checkpoint-only finally. Runtime/workflow/provider/isolation/capture/quotas/nodes/oracles unchanged.4210PythonPASS18NativeDeselected61warnings90.67%126.09s;231focusedPASS12.67s/Ruffformat8/workflowlint/mapPASS. Ordinary real sandbox blockedchild current files preserved as closed facts before deletion/root reaped/repeatJSONsame; old loss retained. Initialfull2FAIL retained: extracted-function namespace lacked checkpoint (fixed symbol only), unchanged OpenCode ordinary fake CLI3s timeout (no source/budget change); final fullPASS. Original reviewer source acceptance required before manager-specific actualCodex scope. No Native execution/pushdispatch/retry/actualcause/cleanup/compatibility claim. Claude actual47110327772 exact2ee6a7fe RUNNING separately/excludes progress; all old failures retained/TASK028WORK/016held/LICENSEfac6/peer appends preserved.
+[Source/qualification/reproduction](../../../probes/TASK-028/codex-existing-progress-preservation.md), [controls](../../../probes/TASK-028/codex-progress-source-controls.json), [ordinary observation](../../../probes/TASK-028/codex-progress-preservation-observation.json), [verification](../../../probes/TASK-028/codex-progress-verification.json). Manager-selected107412bc implemented test-only: Darwin existing controller.json/report.json closed incomplete codepoints before existing helper regions; provider-exit checkpoint runs on normal/exception paths; unchanged final reports replace snapshots. Outer recovers only allowlisted stages/already-written bounded request counts BEFORE private TMPDIR cleanup, same bare-raised exception/type/cause/exit4 and unknown case counts. Optional writer/reader/close errors cannot change original result/error; no raw values/path/PID/stdout export, no new file family/Native query/input/process/clock/poll/budget. 11-case/16KiB/nonblocking regular-file bounds/alias dedup; malformed/missing/oversize unknown. Whole controller/capsule/runner execution AST equals1d48 after removing ONLY progress operations/checkpoint-only finally. Runtime/workflow/provider/isolation/capture/quotas/nodes/oracles unchanged.4210PythonPASS18NativeDeselected61warnings90.67%126.09s;231focusedPASS12.67s/Ruffformat8/workflowlint/mapPASS. Ordinary real sandbox blockedchild current files preserved as closed facts before deletion/root reaped/repeatJSONsame; old loss retained. Initialfull2FAIL retained: extracted-function namespace lacked checkpoint (fixed symbol only), unchanged OpenCode ordinary fake CLI3s timeout (no source/budget change); final fullPASS. Original reviewer source acceptance required before manager-specific actualCodex scope. No Native execution/pushdispatch/retry/actualcause/cleanup/compatibility claim. Claude actual47110327772 exact2ee6a7fe RUNNING separately/excludes progress; all old failures retained/TASK028WORK/016held/LICENSEfac6/peer appends preserved.
 
 
 ### Codex existing progress independent source review — reviewer/1
 
-SOURCE-ONLY ACCEPTf963294d. [Review](../../../../probes/TASK-028/codex-progress-review.md)
+SOURCE-ONLY ACCEPTf963294d. [Review](../../../probes/TASK-028/codex-progress-review.md)
 +JSON/logs/treeIDs. Immutable4210PASS18NativeDeselected90.67%127.38s/231focus
 11.43s/Ruffformat8/workflow/mapPASS. Independent actualsandbox/Processes.capture
 ordinary BEFORE1d48: file/stdoutreadableinerror thenlostcleanup/noprogress; AFTER
@@ -4284,19 +4286,19 @@ Cycle source-only proposal remains eligible independent work, no execution yet.
 
 ### Claude same-PATH/selection exact actual disposition — developer/1
 
-[Evidence/assessment](../../../../probes/TASK-028/hosted-intel-claude-path-selection/assessment.md).47110327772 attempt1 exact2ee6a7fe5df732f78414fa3f364d6baba0bdd90a FAILURE. Mac144267089446 prepPASS/nativeexit1; Linux144267092718 skipped. Rawpytest3FAIL231.33s ordinary/Channels/imported each finalreport.result failed at test_claude.py18/51/33; inner Native/error/selection/request/exit facts unavailable. Upload foundONEreportfile then CreateArtifact ENOTFOUND; APIartifacts0, so notproofreportneverwritten and uploadfailureNOTNativecause. Private0600raw41434B SHA25684bda9301fba6ee4ae027ddd0ad4943c59216a02671558bd44bbf921188d6fd9 retained; exactrun/artifact APIs/scalarassessment committed. Initialcollector oneartifactassert rejected0 beforeanywrites; zeroartifact disposition savedactualproofonce, no rerun/retry. No context/history/lifecycle/cleanup/compatibility/cause closure. Originalreview+managernextscope; priorbothClaude3FAILs/all3Codexunknown retained/TASK028WORK/016held/LICENSE. Codexprogressf963 accepted253 excludedfromexecuted2ee; selector/sourceonly currently WIP separately.
+[Evidence/assessment](../../../probes/TASK-028/hosted-intel-claude-path-selection/assessment.md).47110327772 attempt1 exact2ee6a7fe5df732f78414fa3f364d6baba0bdd90a FAILURE. Mac144267089446 prepPASS/nativeexit1; Linux144267092718 skipped. Rawpytest3FAIL231.33s ordinary/Channels/imported each finalreport.result failed at test_claude.py18/51/33; inner Native/error/selection/request/exit facts unavailable. Upload foundONEreportfile then CreateArtifact ENOTFOUND; APIartifacts0, so notproofreportneverwritten and uploadfailureNOTNativecause. Private0600raw41434B SHA25684bda9301fba6ee4ae027ddd0ad4943c59216a02671558bd44bbf921188d6fd9 retained; exactrun/artifact APIs/scalarassessment committed. Initialcollector oneartifactassert rejected0 beforeanywrites; zeroartifact disposition savedactualproofonce, no rerun/retry. No context/history/lifecycle/cleanup/compatibility/cause closure. Originalreview+managernextscope; priorbothClaude3FAILs/all3Codexunknown retained/TASK028WORK/016held/LICENSE. Codexprogressf963 accepted253 excludedfromexecuted2ee; selector/sourceonly currently WIP separately.
 
 
 ### Coherent Codex existing-progress selector ready — developer/1
 
-[Scope](../../../../probes/TASK-028/codex-progress-selector.md)+[controls](../../../../probes/TASK-028/codex-progress-selector-controls.json). Manager-selected acceptedf963/253 existing-report progress plus WHOLEMacCodexjob EXACTf461f30fe2d19df250c950e171823712864234fb. RestENTIREworkflowexact253/Linux90/schema/permissions/callers unchanged; existingCIcandidatefunctiononly exactpriorCodex, restASTsame. Runtime/Nativecases/scripts/support exact253, same1node/1089-1097-1134/job30/oracles/quota.129CIreleasePASS7.39/Ruffformat1/workflowlint/map/structuralchecksPASS; prior4210full+independent253 remainvalid. Needoriginalreview finalreadySHA beforemanagerONEexactactual, no developerNative/pushdispatch/retry/fit/cleanup/cause inference. ExactClaude2eeactual3FAIL/artifacts0 retained5cb; sourceprogress excludedthere. AlloldCodexunknown/ClaudeFAILs/Agy902OC11878Pi2567 retained/TASK028WORK/016held/LICENSEfac6/peerappends preserved. Cycleproposal sourceONLY next; no cyclecode/policy selected.
+[Scope](../../../probes/TASK-028/codex-progress-selector.md)+[controls](../../../probes/TASK-028/codex-progress-selector-controls.json). Manager-selected acceptedf963/253 existing-report progress plus WHOLEMacCodexjob EXACTf461f30fe2d19df250c950e171823712864234fb. RestENTIREworkflowexact253/Linux90/schema/permissions/callers unchanged; existingCIcandidatefunctiononly exactpriorCodex, restASTsame. Runtime/Nativecases/scripts/support exact253, same1node/1089-1097-1134/job30/oracles/quota.129CIreleasePASS7.39/Ruffformat1/workflowlint/map/structuralchecksPASS; prior4210full+independent253 remainvalid. Needoriginalreview finalreadySHA beforemanagerONEexactactual, no developerNative/pushdispatch/retry/fit/cleanup/cause inference. ExactClaude2eeactual3FAIL/artifacts0 retained5cb; sourceprogress excludedthere. AlloldCodexunknown/ClaudeFAILs/Agy902OC11878Pi2567 retained/TASK028WORK/016held/LICENSEfac6/peerappends preserved. Cycleproposal sourceONLY next; no cyclecode/policy selected.
 
 
 ### Claude same-PATH/selection actual independent review — reviewer/1
 
 NOT ACCEPTED47110327772 exact2ee/attempt1/Mac144267089446/Linuxskip144267092718.
 IndependentAPI/head/jobs/artifacts0/private0600raw41434B SHA84bda930...88d6fd9
-matchespeerprovenance. [Review](../../../../probes/TASK-028/claude-attach-actual-review.md)
+matchespeerprovenance. [Review](../../../probes/TASK-028/claude-attach-actual-review.md)
 +JSON. RawALL3existingnodesFAIL/231.33s/exit1 atfinalreport.result gates18/51/33;
 NOTouter1375 expiry. UploaderfoundONEreportfile thenCreateArtifact ENOTFOUND;
 artifact0 NOTmissingreportproof/NOTNativeDNS-isolationcause. JSONunavailable/
@@ -4308,7 +4310,7 @@ budgetguardchange; appendUNSTAGED preserve nextownedcommit.
 
 ### Codex existing-progress selector final independent source review — reviewer/1
 
-SOURCE READY exact57419b54. [Review](../../../../probes/TASK-028/codex-progress-selector-review.md)
+SOURCE READY exact57419b54. [Review](../../../probes/TASK-028/codex-progress-selector-review.md)
 +JSON/treeIDs/129CIrelease0.84s/Ruffformat1/workflow/mapPASS. EntireMacjob exact
 f461/Codex1/1134/job30/actions/provision/currentwheel/report/artifact; remainder
 WHOLEworkflow exact253/Linux90/dispatchsame. Selectorfunction exactformerCodex/
@@ -4337,7 +4339,7 @@ pending/TASK016 held, owner/peer edits untouched.
 
 ### Shared-cycle complete source-only Mac proposal — developer/1
 
-[Proposal](../../../../probes/TASK-028/shared-cycle-macos-proposal.md)+[source/arithmetic controls](../../../../probes/TASK-028/shared-cycle-macos-proposal-controls.json). Manager requested afterminimumCodexselector574/SOURCEready3ff. NOcyclecode/policy/workflow/Nativeexecution changed. Preserveone6views/5switches/5MAIN+4titles/modelPOST9/12events/12sync/exactprefix+IDs+loss/currentcandidate/originalowners/allnormal0/no-force. Sourceinspection corrects priorinventory: existingprovider permitsoneboundedAgy model-discoveryGET, separatefromPOST9; no newzero-discoverycriterion. SmallOSplan onlyLinuxARM-Docker/DarwinIntel gates, actualexistingOSpins/canonicalprivatepaths/installedwheel/inheritedchilddenials/notfakeLinuxtrace; cycleClaudeusesownedHTTPgateway, ZEROnewTLS/hostalias/Channelsmechanism. ProposedpublicP15unchanged/positivehelpers15/CLI20/independentexistingstagewindows, countlastblockingpredicateonce. Proposedactive1362/capsule1427/outer1542 includesseed,profileprepare,all6startup/read/12sync/input+closegates/service-stop/renderer/provider/failurecleanup/report/exportreserves; reservechoicesNOTmeasuredSLA/guarantee/selectedpolicy. ExistingLinuxinsideoperativesum4553-420+1427=5560>90min; preserveoutside847 ->6407s/proposed110min. FutureMaccycleONLYsourcewatchdogproposal50min(derived2793s inclthreeextraexistingnpm180+archive20/extract25), notnewworkflow/actualscope. Managerdisposition+coherentordinary/sourceoriginalreview beforeimplementation/ONEactual. No20pairmatrix/diagnosticreplay/newNativequery/default/requirement/runtimeedit. CurrentCodexactual47113300667 exact3ff RUNNING independently; preparedcollector/tmp/task028-save-codex-progress-result.py NOTfinalcollected, records0artifactifneeded/O_EXCLprivate0600rawonce. Claude2eeactual3FAIL/uploadENOTFOUND/API0 retained5cb/0b90; alloldfailures/acceptedcomponentproofs/TASK028WORK/016held/LICENSE/peerappends preserved.
+[Proposal](../../../probes/TASK-028/shared-cycle-macos-proposal.md)+[source/arithmetic controls](../../../probes/TASK-028/shared-cycle-macos-proposal-controls.json). Manager requested afterminimumCodexselector574/SOURCEready3ff. NOcyclecode/policy/workflow/Nativeexecution changed. Preserveone6views/5switches/5MAIN+4titles/modelPOST9/12events/12sync/exactprefix+IDs+loss/currentcandidate/originalowners/allnormal0/no-force. Sourceinspection corrects priorinventory: existingprovider permitsoneboundedAgy model-discoveryGET, separatefromPOST9; no newzero-discoverycriterion. SmallOSplan onlyLinuxARM-Docker/DarwinIntel gates, actualexistingOSpins/canonicalprivatepaths/installedwheel/inheritedchilddenials/notfakeLinuxtrace; cycleClaudeusesownedHTTPgateway, ZEROnewTLS/hostalias/Channelsmechanism. ProposedpublicP15unchanged/positivehelpers15/CLI20/independentexistingstagewindows, countlastblockingpredicateonce. Proposedactive1362/capsule1427/outer1542 includesseed,profileprepare,all6startup/read/12sync/input+closegates/service-stop/renderer/provider/failurecleanup/report/exportreserves; reservechoicesNOTmeasuredSLA/guarantee/selectedpolicy. ExistingLinuxinsideoperativesum4553-420+1427=5560>90min; preserveoutside847 ->6407s/proposed110min. FutureMaccycleONLYsourcewatchdogproposal50min(derived2793s inclthreeextraexistingnpm180+archive20/extract25), notnewworkflow/actualscope. Managerdisposition+coherentordinary/sourceoriginalreview beforeimplementation/ONEactual. No20pairmatrix/diagnosticreplay/newNativequery/default/requirement/runtimeedit. CurrentCodexactual47113300667 exact3ff RUNNING independently; preparedcollector/tmp/task028-save-codex-progress-result.py NOTfinalcollected, records0artifactifneeded/O_EXCLprivate0600rawonce. Claude2eeactual3FAIL/uploadENOTFOUND/API0 retained5cb/0b90; alloldfailures/acceptedcomponentproofs/TASK028WORK/016held/LICENSE/peerappends preserved.
 
 
 ### Shared cycle source-only minimal OS/timing scope selected
@@ -4367,7 +4369,7 @@ Native manager/1 explicitly approved4e3 minimumOSgates/pins/canonicalpaths/exist
 
 ### Codex existing-progress exact actual result — developer/1 submission
 
-[Evidence/assessment](../../../../probes/TASK-028/hosted-intel-codex-existing-progress/assessment.md).47113300667 attempt1 exactreviewed3ff197ffd33409d231e7f8949be6e265bd184032 SUCCESS; Mac144277502428 prep/native/uploadPASS, Linux144277505982 skipped. Artifact15724271443 ZIP SHA256efed38f31431fa1a95edba134ceb3dee85a29b88e60e73e6682eff10974a4269 exactAPIdigest/solemacos-codex.json. DarwinIntel/Codex0.165.0 expectedhashlock/Node22.19.0 expectedbinaryarchive;1test0fail0error0skip/exit0/raw135.73s/failurefacts[]observations[]. Private0600raw35833B SHA256e4162778a8decd6bc65fe47b8392d843a92750f02a102ea9ffd5bfd8368a7408 savedonce. ExactmappedoriginalCorecasepass withalloriginal4views/6MAIN/titleHTTPbounds/exits[0,5,0,0]/history-lifecycle-ownership-uncertainty-cleanup-oracles mandatory; artifactNOTstandaloneper-viewreceipt/previouscauseproof. No incompleteprogresssnapshotneededonsuccess; all3oldouter1134causes stillUNKNOWN. Originalreviewpending/no selfapproval. Sharedcycle WIP excludedfromexecuted3ff/no cycleactual untilClaudealsoaccepted. All3ClaudeFAILs andAgy902OC11878Pi2567 retained/TASK028WORK/016held/LICENSE/peerappends preserved. NOdeveloperNative/pushdispatch/retry.
+[Evidence/assessment](../../../probes/TASK-028/hosted-intel-codex-existing-progress/assessment.md).47113300667 attempt1 exactreviewed3ff197ffd33409d231e7f8949be6e265bd184032 SUCCESS; Mac144277502428 prep/native/uploadPASS, Linux144277505982 skipped. Artifact15724271443 ZIP SHA256efed38f31431fa1a95edba134ceb3dee85a29b88e60e73e6682eff10974a4269 exactAPIdigest/solemacos-codex.json. DarwinIntel/Codex0.165.0 expectedhashlock/Node22.19.0 expectedbinaryarchive;1test0fail0error0skip/exit0/raw135.73s/failurefacts[]observations[]. Private0600raw35833B SHA256e4162778a8decd6bc65fe47b8392d843a92750f02a102ea9ffd5bfd8368a7408 savedonce. ExactmappedoriginalCorecasepass withalloriginal4views/6MAIN/titleHTTPbounds/exits[0,5,0,0]/history-lifecycle-ownership-uncertainty-cleanup-oracles mandatory; artifactNOTstandaloneper-viewreceipt/previouscauseproof. No incompleteprogresssnapshotneededonsuccess; all3oldouter1134causes stillUNKNOWN. Originalreviewpending/no selfapproval. Sharedcycle WIP excludedfromexecuted3ff/no cycleactual untilClaudealsoaccepted. All3ClaudeFAILs andAgy902OC11878Pi2567 retained/TASK028WORK/016held/LICENSE/peerappends preserved. NOdeveloperNative/pushdispatch/retry.
 
 
 ### Codex actual success pending independent component acceptance
@@ -4392,7 +4394,7 @@ QUALIFIED COMPONENT ACCEPTED47113300667 exact3ff/attempt1/Mac144277502428PASS/
 Linux144277505982skip/art15724271443 ZIPefed38f3/524B/soleJSON independentlyAPI-
 head-run-digest verified/reportbyteequal/raw35833B SHAe4162778 mode0600 matches
 peerprovenance.1PASS135.73s/0fail0errors0skips/exit0.
-[Review](../../../../probes/TASK-028/codex-existing-progress-actual-review.md)+JSON.
+[Review](../../../probes/TASK-028/codex-existing-progress-actual-review.md)+JSON.
 ExactCodex0.165Darwin24.6Intel/Node22.19; ONEstrict4view installedCorecomposition,
 expectedexits0-5-0-0(Bintentionalfinalsyncfailure), actualownedserver/TUI/writer/
 queuebusy+ONEattemptUNCERTAIN/6MAIN-max6title-12HTTP/contextresumeimport/prefix/
@@ -4406,7 +4408,7 @@ pending/016held. TaskappendUNSTAGED preserve nextownedmetadata commit.
 
 ### Claude existing-facts stdout minimum proposal — developer/1
 
-[Proposal](../../../../probes/TASK-028/claude-failure-stdout-proposal.md) permanagerpriority afteractual3FAIL/uploadENOTFOUND/API0. Existingraw/API cannotrecoverinnerfacts; no runnerstdouttailcap/zero5selectionkeys/failurefacts preservedbb7. Propose ONLYDarwinClaudeadapter-acceptance/nonzeroPytest/existingreportbranch: afterexistingsave,beforecleanup oneoptionalcompactJSONline fromALREADYparsedboundedfailure_facts, no newread/query/artifact/budget/Nativeoperation. Project3literalClaudeIDs/sourcekind-basename-line/exits/max4frames/fiveclosedselectionfacts+waitline; omitrawbody/path/PID/arbitrarykeys/reportdump. Existing11case andwholeline16KiB bounds/unknownunavailable/suppressoptionalerror preserveexit/report/cleanup. Needmanagerdisposition thenordinaryactualinside-fakepytest oldloses/newpreserves/privacy/malformed/bounds/nonselected/brokenstdout/ASTcontrols+originalreviewbeforeanynewexactNative. NOimplementationinproposal/no Nativefix/retry. Cycleapprovedsourcechecks finishing separately4227fullPASS122.36/221focus1.24/ASTPASS; finalfullrerun includes3additional policy/codec15 controls. Codexsuccessfula27 actualawaitsoriginalacceptance; wholeTASK028WORK/016held/LICENSE/oldfailureproofs preserved.
+[Proposal](../../../probes/TASK-028/claude-failure-stdout-proposal.md) permanagerpriority afteractual3FAIL/uploadENOTFOUND/API0. Existingraw/API cannotrecoverinnerfacts; no runnerstdouttailcap/zero5selectionkeys/failurefacts preservedbb7. Propose ONLYDarwinClaudeadapter-acceptance/nonzeroPytest/existingreportbranch: afterexistingsave,beforecleanup oneoptionalcompactJSONline fromALREADYparsedboundedfailure_facts, no newread/query/artifact/budget/Nativeoperation. Project3literalClaudeIDs/sourcekind-basename-line/exits/max4frames/fiveclosedselectionfacts+waitline; omitrawbody/path/PID/arbitrarykeys/reportdump. Existing11case andwholeline16KiB bounds/unknownunavailable/suppressoptionalerror preserveexit/report/cleanup. Needmanagerdisposition thenordinaryactualinside-fakepytest oldloses/newpreserves/privacy/malformed/bounds/nonselected/brokenstdout/ASTcontrols+originalreviewbeforeanynewexactNative. NOimplementationinproposal/no Nativefix/retry. Cycleapprovedsourcechecks finishing separately4227fullPASS122.36/221focus1.24/ASTPASS; finalfullrerun includes3additional policy/codec15 controls. Codexsuccessfula27 actualawaitsoriginalacceptance; wholeTASK028WORK/016held/LICENSE/oldfailureproofs preserved.
 
 
 ### Claude existing failure facts stdout preservation authorized
@@ -4427,7 +4429,7 @@ blocked on Claude acceptance. TASK028 WORK/TASK016 held.
 
 ### Shared-cycle approved source implementation ready — developer/1
 
-[Implementation/qualification/repro](../../../../probes/TASK-028/shared-cycle-macos-implementation.md), [controls](../../../../probes/TASK-028/shared-cycle-macos-source-controls.json), [verification](../../../../probes/TASK-028/shared-cycle-macos-verification.json). Implementsmanager-selected4e3 ONLYOSgates/actualexistingOSpins/canonicalprivatepaths/existingMacinheriteddeniallabel andpositive15/CLI20/start45/wait20/close35/C1362/cap1427/outer1542 BOTHOS. Existingoperation-startwindowsclampedONEglobal/no resetonpoll/retry; seed15normal/10diagnostics; originalunmappeddiagnosticmethodsASTand390/55/3/15policies preserved. Echo5/renderer2/force3/SAME6views5switches/5MAIN4titlePOST9+existingoneAgyGET/12events12sync/exactprefix-ID-loss/normalowner-death/no-force-oracles unchanged. Whole5moduleASTreversalsPASS/runtime/provider/protocol/selection/pins/componentfixturesbyteunchanged. ENTIREworkflowonlyLinux90->110(inside5560+old847 fits6600); MacjobstaysacceptedCodex30/no cycleselector/TLS/hostedit/newframework.4230PythonPASS18NativeDeselected61warnings90.67%127.28s;221focusedPASS1.24/Ruffformat9/workflowlint/mapPASS. Prior4227PASS retained before3extra policy/codec15 controls; initial12focusfixtureexpectationfailures recorded/fixed. Originalreview next/sourceONLY/no cycleactual untilClaudeactualaccepted andmanagerexactscope. Codexactualacceptedc085/no replay, Agy902OC11878Pi2567 kept/ClaudeallFAILs/oldCodexphysicalcausesunknown/TASK028WORK/016held/LICENSE/peerappends preserved.
+[Implementation/qualification/repro](../../../probes/TASK-028/shared-cycle-macos-implementation.md), [controls](../../../probes/TASK-028/shared-cycle-macos-source-controls.json), [verification](../../../probes/TASK-028/shared-cycle-macos-verification.json). Implementsmanager-selected4e3 ONLYOSgates/actualexistingOSpins/canonicalprivatepaths/existingMacinheriteddeniallabel andpositive15/CLI20/start45/wait20/close35/C1362/cap1427/outer1542 BOTHOS. Existingoperation-startwindowsclampedONEglobal/no resetonpoll/retry; seed15normal/10diagnostics; originalunmappeddiagnosticmethodsASTand390/55/3/15policies preserved. Echo5/renderer2/force3/SAME6views5switches/5MAIN4titlePOST9+existingoneAgyGET/12events12sync/exactprefix-ID-loss/normalowner-death/no-force-oracles unchanged. Whole5moduleASTreversalsPASS/runtime/provider/protocol/selection/pins/componentfixturesbyteunchanged. ENTIREworkflowonlyLinux90->110(inside5560+old847 fits6600); MacjobstaysacceptedCodex30/no cycleselector/TLS/hostedit/newframework.4230PythonPASS18NativeDeselected61warnings90.67%127.28s;221focusedPASS1.24/Ruffformat9/workflowlint/mapPASS. Prior4227PASS retained before3extra policy/codec15 controls; initial12focusfixtureexpectationfailures recorded/fixed. Originalreview next/sourceONLY/no cycleactual untilClaudeactualaccepted andmanagerexactscope. Codexactualacceptedc085/no replay, Agy902OC11878Pi2567 kept/ClaudeallFAILs/oldCodexphysicalcausesunknown/TASK028WORK/016held/LICENSE/peerappends preserved.
 
 ManagerALSOapproveddaf634 minimumClaude existing-facts stdout implementation: ONLYDarwinClaudeadapter-acceptance/nonzero/existingreport aftersavebeforecleanup ONEoptionalboundedJSONline fromALREADYparsed3knowncases/closedsource-error-exits/max4frames/fiveclosedselectionkeys+waitline; strictbounds/privacy/no rawPIDpathvalues/reportdump/query/read/input/budget/artifactfamily. Missingmalformedoversize unknown/optionaloutputfailure preservesoriginalexit/report/cleanup; meaningfulordinaryinsidefakepytest beforeafter/privacy/bounds/nonselected/raisingstdout/erroridentity+AST/originalreview requiredbeforemanagerONEClaude. This correction NOTimplemented incyclecheckpoint; nextpriority/no newNative.
 
@@ -4435,7 +4437,7 @@ ManagerALSOapproveddaf634 minimumClaude existing-facts stdout implementation: ON
 ### Shared-cycle Mac source independent review — reviewer/1
 
 SOURCE-ONLY ACCEPTea273172; NOcycleexecution (Claudeprerequisiteunaccepted).
-[Review](../../../../probes/TASK-028/cycle-macos-review.md)+JSON/logs/treeIDs.
+[Review](../../../probes/TASK-028/cycle-macos-review.md)+JSON/logs/treeIDs.
 Immutable4230PASS18NativeDeselected90.67%132.08s/221focus9.64s/Ruffformat9/
 workflow/map/5wholeAST reversalsPASS. Same6views5switches/5MAINmax4titlePOST9+
 existingAgyGET/12events12sync/owners-prefix-eventIDs-context-loss-normalexit-
@@ -4450,12 +4452,12 @@ EXCLUDED. TaskappendUNSTAGED preserve nextownedcommit/owner+peerchanges intact.
 
 ### Coherent Claude closed-fact stdout and existing selector ready — developer/1
 
-[Implementation/qualification/repro](../../../../probes/TASK-028/claude-failure-stdout-implementation.md), [controls](../../../../probes/TASK-028/claude-failure-stdout-source-controls.json), [ordinary before-after](../../../../probes/TASK-028/claude-failure-stdout-observation.json), [verification](../../../../probes/TASK-028/claude-failure-stdout-verification.json). Implementsmanagerdaf634 scope ONLYDarwinClaudeadapter-acceptance/nonzeroresult/existingreport AFTERsaveBEFOREcleanup: ONEoptionalwhole16KiBJSONline fromALREADYparsedfailurefacts/11casebound/3knowncaseIDs/closedkind+fixturebasename+line/exits/max4frames/5closedselectionkeys+waitline. Identicalprojectionduplicatescollapse/conflictsunknown; no rawPID/path/value/worker/function/arbitrarykeys/reportdump/query/read/clock/process/Nativeinput/budget/artifactfamily. OnlyIOsingleos.write existingstdoutFD; projection/encode/fileno/write/shortwriteerrors suppressed/no newPythonbufferpendingflush. Report/exit/exception/cleanup/oracles unchanged. Ordinaryactual--insidefakepytest3failedcounter BEFOREnodiagnostic/AFTERoneclosedJSON survivesreporttransportloss/reportbytesIDENTICAL/privatevaluesabsent/casedirscleaned/repeatJSONsame; no Native/childstartduringfakepytest. RealordinaryPythonbrokenpipe keepsoriginalexit1/stderrEMPTY; primarypytestRuntimeErroridentity/cause/cleanup preserved. WholeRUNNERASTreversalPASS/IOcallinventoryclosed/runtimeNativecasessupportprovisioningbudgetspinsunchanged. WHOLEMacClaudejob EXACTe1d8e444003dad9e889afee82cdf2c03d17b196e(hosts/TLS/client/actions/report/job30); RESTENTIREworkflowEXACTb6/Linux110/schema; candidateCIfunctionexactoldClaudeexceptselected110/resttestASTsame. SAME3nodes/outer1375/alloracles, reviewedcyclecodecoexistsNOTselected.4262PythonPASS18NativeDeselected61warnings90.67%125.79s;161focusedPASS0.79/Ruffformat5/workflowlint/mapPASS. Initialfocusedfakecyclemanifestsha256 omission+ordinarycounter import-timefile-probe guard/lint construction failures retained/corrected, notNative. ONEcoherentoriginalreview/finalreadySHA thenmanagerONEactualClaude; no intermediategate/developerNative/pushdispatch/retry. Last2ee3FAIL/uploadENOTFOUND/API0/innerunknown andallolderfailures unchanged; Codexc085+Agy902OC11878Pi2567 accepted/no replay; cycleea273SOURCEacceptedb6/no cycleactualuntilClaudeaccepted. TASK028WORK/016held/LICENSEfac6/peerappends preserved.
+[Implementation/qualification/repro](../../../probes/TASK-028/claude-failure-stdout-implementation.md), [controls](../../../probes/TASK-028/claude-failure-stdout-source-controls.json), [ordinary before-after](../../../probes/TASK-028/claude-failure-stdout-observation.json), [verification](../../../probes/TASK-028/claude-failure-stdout-verification.json). Implementsmanagerdaf634 scope ONLYDarwinClaudeadapter-acceptance/nonzeroresult/existingreport AFTERsaveBEFOREcleanup: ONEoptionalwhole16KiBJSONline fromALREADYparsedfailurefacts/11casebound/3knowncaseIDs/closedkind+fixturebasename+line/exits/max4frames/5closedselectionkeys+waitline. Identicalprojectionduplicatescollapse/conflictsunknown; no rawPID/path/value/worker/function/arbitrarykeys/reportdump/query/read/clock/process/Nativeinput/budget/artifactfamily. OnlyIOsingleos.write existingstdoutFD; projection/encode/fileno/write/shortwriteerrors suppressed/no newPythonbufferpendingflush. Report/exit/exception/cleanup/oracles unchanged. Ordinaryactual--insidefakepytest3failedcounter BEFOREnodiagnostic/AFTERoneclosedJSON survivesreporttransportloss/reportbytesIDENTICAL/privatevaluesabsent/casedirscleaned/repeatJSONsame; no Native/childstartduringfakepytest. RealordinaryPythonbrokenpipe keepsoriginalexit1/stderrEMPTY; primarypytestRuntimeErroridentity/cause/cleanup preserved. WholeRUNNERASTreversalPASS/IOcallinventoryclosed/runtimeNativecasessupportprovisioningbudgetspinsunchanged. WHOLEMacClaudejob EXACTe1d8e444003dad9e889afee82cdf2c03d17b196e(hosts/TLS/client/actions/report/job30); RESTENTIREworkflowEXACTb6/Linux110/schema; candidateCIfunctionexactoldClaudeexceptselected110/resttestASTsame. SAME3nodes/outer1375/alloracles, reviewedcyclecodecoexistsNOTselected.4262PythonPASS18NativeDeselected61warnings90.67%125.79s;161focusedPASS0.79/Ruffformat5/workflowlint/mapPASS. Initialfocusedfakecyclemanifestsha256 omission+ordinarycounter import-timefile-probe guard/lint construction failures retained/corrected, notNative. ONEcoherentoriginalreview/finalreadySHA thenmanagerONEactualClaude; no intermediategate/developerNative/pushdispatch/retry. Last2ee3FAIL/uploadENOTFOUND/API0/innerunknown andallolderfailures unchanged; Codexc085+Agy902OC11878Pi2567 accepted/no replay; cycleea273SOURCEacceptedb6/no cycleactualuntilClaudeaccepted. TASK028WORK/016held/LICENSEfac6/peerappends preserved.
 
 
 ### Coherent Claude closed stdout independent source review — reviewer/1
 
-SOURCE-ONLY ACCEPT/READY exactf28bfe37. [Review](../../../../probes/TASK-028/claude-failure-stdout-review.md)
+SOURCE-ONLY ACCEPT/READY exactf28bfe37. [Review](../../../probes/TASK-028/claude-failure-stdout-review.md)
 +JSON/logs/treeIDs. Immutable4262PASS18NativeDeselected90.67%127.03s/161focus
 0.88s/Ruffformat5/workflow/mapPASS. Ordinaryactualinside fakepytest BEFOREold
 report-only/AFTER1closedstdout; reportbytesidentical/exit1/cleanup same/deliberate
@@ -4494,7 +4496,7 @@ ManagerONE47120262697 exactreviewede4e1a673f231d657b592ca58fd3a1724266f727d/atte
 
 ### Claude closed-stdout exact actual failure with preserved diagnostics — developer/1
 
-[Evidence/assessment](../../../../probes/TASK-028/hosted-intel-claude-closed-stdout/assessment.md)+[executed source mapping](../../../../probes/TASK-028/hosted-intel-claude-closed-stdout/source-mapping.json).47120262697 attempt1 exactreviewede4e1a673f231d657b592ca58fd3a1724266f727d FAILURE; Mac144302089713 nativeexit1/Linux144302093595 skipped. Artifact15729347022 ZIP1107B SHA256e6816344a555f724dd1fb8efbcba861f61419866ffa4d2b4f37cf488e8583be0 exactAPI/solemacos-claude.json;DarwinIntel/Claude2.1.295/pinlockNodeexact;3tests3fail0error0skip/raw261.42s. Private0600raw42755B SHA256e079e47b2eb368bc10b23b17c193d9f7b12240203302ed98b5172c734cfae1b7 savedONCE. ONEvalidclosedstdoutrecord/3caseprojections/0malformed/allfieldsequalartifact provesdiagnostictransportworks notNativeacceptance. ChannelsTimeout671 overallonboard/controller1; latestselectedread1=read_registration/group4GitHarnessError/immediateFileNotFoundcause/selectedFalse/no predicate: targetregistration unavailable ATTHATREAD beforeowner/native/endpoint. Whypublicationabsent/ever-neverpublished/MCPenrollment unknown; no guardrelax. Lastwait650 NOT8s-timeoutproof; shorts+sixcontrollerflags NOTreceipts; ChannelMAIN0reject0. Ordinary/imported eachaudited1/Timeoutcontroller572 wait_empty deadline; latestcomposerx2y37/uppertrue/emptyfalse/lowerfalse/knownfootertrue; earlieronboardflagsnotnecessarily sameframe, no exactprobe/registrationreason/rawscreen/UIcorrection inferred. No productfix/extraNativequery/input/deadline/retry. Originalreview+managernextscope; prior2eeinnerfactsstillunknown/notretroactivelyrecovered; alloldfailures/acceptedCodexc085Agy902OC11878Pi2567/cyclesourceb6 retained/TASK028WORK/016held/LICENSE/peerappends preserved.
+[Evidence/assessment](../../../probes/TASK-028/hosted-intel-claude-closed-stdout/assessment.md)+[executed source mapping](../../../probes/TASK-028/hosted-intel-claude-closed-stdout/source-mapping.json).47120262697 attempt1 exactreviewede4e1a673f231d657b592ca58fd3a1724266f727d FAILURE; Mac144302089713 nativeexit1/Linux144302093595 skipped. Artifact15729347022 ZIP1107B SHA256e6816344a555f724dd1fb8efbcba861f61419866ffa4d2b4f37cf488e8583be0 exactAPI/solemacos-claude.json;DarwinIntel/Claude2.1.295/pinlockNodeexact;3tests3fail0error0skip/raw261.42s. Private0600raw42755B SHA256e079e47b2eb368bc10b23b17c193d9f7b12240203302ed98b5172c734cfae1b7 savedONCE. ONEvalidclosedstdoutrecord/3caseprojections/0malformed/allfieldsequalartifact provesdiagnostictransportworks notNativeacceptance. ChannelsTimeout671 overallonboard/controller1; latestselectedread1=read_registration/group4GitHarnessError/immediateFileNotFoundcause/selectedFalse/no predicate: targetregistration unavailable ATTHATREAD beforeowner/native/endpoint. Whypublicationabsent/ever-neverpublished/MCPenrollment unknown; no guardrelax. Lastwait650 NOT8s-timeoutproof; shorts+sixcontrollerflags NOTreceipts; ChannelMAIN0reject0. Ordinary/imported eachaudited1/Timeoutcontroller572 wait_empty deadline; latestcomposerx2y37/uppertrue/emptyfalse/lowerfalse/knownfootertrue; earlieronboardflagsnotnecessarily sameframe, no exactprobe/registrationreason/rawscreen/UIcorrection inferred. No productfix/extraNativequery/input/deadline/retry. Originalreview+managernextscope; prior2eeinnerfactsstillunknown/notretroactivelyrecovered; alloldfailures/acceptedCodexc085Agy902OC11878Pi2567/cyclesourceb6 retained/TASK028WORK/016held/LICENSE/peerappends preserved.
 
 
 ### Claude decisive failure conditions: registration and composer source review
@@ -4518,7 +4520,7 @@ artifact; cycle actual blocked Claude acceptance. TASK028 WORK/TASK016 held.
 NOT ACCEPTED47120262697 exacte4/attempt1/Mac144302089713/Linuxskip144302093595
 /art15729347022 ZIPe6816344/1107B/soleJSON independentlyAPI-head-run-digest
 verified/reportbyteequal/private0600raw42755B SHAe079e47b...cfae1b7 matchespeer.
-3FAIL0errors0skips261.42s/exit1. [Review](../../../../probes/TASK-028/claude-closed-stdout-actual-review.md)
+3FAIL0errors0skips261.42s/exit1. [Review](../../../probes/TASK-028/claude-closed-stdout-actual-review.md)
 +JSON. ONEvalidstdoutrecord EXACTartifactprojection viaexecutedpurehelper;
 diagnosticagreement NOTindependentNativeack/cause. Channels671 overallonboard
 45 incomplete/latestselected read1 group4/immediatemissingfilecause/False/no
@@ -4534,12 +4536,12 @@ AppendUNSTAGED preserve nextownedmetadata/owner+peerchanges intact.
 
 ### Requested publication/composer source investigation — developer/1
 
-[Trace/concrete evidence gap](../../../../probes/TASK-028/claude-publication-readiness-source-trace.md)+[controlled counterexample](../../../../probes/TASK-028/claude-readiness-order-observation.json)/reproscript. No demonstrated runtime/fixturecorrection fromcurrentactual. Ownedregister comesfromsupervisor metadata->parent/tmux->register, SessionStart hookNOOP; directMCP normalhandshake->parent/env/optin/metadata capture->revalidate->publish. Existingfirstdevelopmentflag parser/config matches source; both requiremetadata.observe beforepublication, actualfailedoperationunknown/no missingMacbranch demonstrated. wait_empty logscomposerfacts BEFOREstartup_pending maycontinueBEFOREview/publicprobe. Exactfunctioncontrolledretainedvalidempty andchangedprompt/border frames BOTHtimeoutwithpendingTrue/probe0; pendingFalse needsactualpositiveavailable+safe-terminal return, unsafeprobe timeout. Thusactualemptyfalse/lowerfalse notproofofnonemptyusertext/parserdefect/reachedprobe; no guarddrop/input. RepeatedJSONsame/RuffformatPASS/noNative/input/runtimechange. Requestedactualprivateframes/helperstderr/config/PIDrecordsnapshots were generated privately butNOTinsoleJSONartifact/stdout; case+runnerTempDirs remove them, hostedjobcomplete, cannotrecoverbyAPI/source. ConcreteONE missingoperation: targetedclosedprojection ofALREADYcreatedfailed-case snapshots atEXISTINGfailure-summaryboundary BEFOREcleanup, preservingpending/probe branch/knowncomposerrowclass/capturedmetadata-warning availability; no newNativequery/read/process/input/logger/artifactfamily/rawPIDpathframecredential. UnrecordedMCPstderr/metadata remainunknown. Manager exactfields/source-slice disposition beforeimplementation/actual, notgenericdiagnosticloop/guessedproductfix. Revieweractualaa357 disposition preserved/TASK028WORK/016held/cycleblockedClaude/acceptedcomponentsnoreplay/LICENSE/peerappendskept.
+[Trace/concrete evidence gap](../../../probes/TASK-028/claude-publication-readiness-source-trace.md)+[controlled counterexample](../../../probes/TASK-028/claude-readiness-order-observation.json)/reproscript. No demonstrated runtime/fixturecorrection fromcurrentactual. Ownedregister comesfromsupervisor metadata->parent/tmux->register, SessionStart hookNOOP; directMCP normalhandshake->parent/env/optin/metadata capture->revalidate->publish. Existingfirstdevelopmentflag parser/config matches source; both requiremetadata.observe beforepublication, actualfailedoperationunknown/no missingMacbranch demonstrated. wait_empty logscomposerfacts BEFOREstartup_pending maycontinueBEFOREview/publicprobe. Exactfunctioncontrolledretainedvalidempty andchangedprompt/border frames BOTHtimeoutwithpendingTrue/probe0; pendingFalse needsactualpositiveavailable+safe-terminal return, unsafeprobe timeout. Thusactualemptyfalse/lowerfalse notproofofnonemptyusertext/parserdefect/reachedprobe; no guarddrop/input. RepeatedJSONsame/RuffformatPASS/noNative/input/runtimechange. Requestedactualprivateframes/helperstderr/config/PIDrecordsnapshots were generated privately butNOTinsoleJSONartifact/stdout; case+runnerTempDirs remove them, hostedjobcomplete, cannotrecoverbyAPI/source. ConcreteONE missingoperation: targetedclosedprojection ofALREADYcreatedfailed-case snapshots atEXISTINGfailure-summaryboundary BEFOREcleanup, preservingpending/probe branch/knowncomposerrowclass/capturedmetadata-warning availability; no newNativequery/read/process/input/logger/artifactfamily/rawPIDpathframecredential. UnrecordedMCPstderr/metadata remainunknown. Manager exactfields/source-slice disposition beforeimplementation/actual, notgenericdiagnosticloop/guessedproductfix. Revieweractualaa357 disposition preserved/TASK028WORK/016held/cycleblockedClaude/acceptedcomponentsnoreplay/LICENSE/peerappendskept.
 
 
 ### Targeted projection concrete fields/read-count identity constraint — developer/1
 
-[Preimplementation disposition](../../../../probes/TASK-028/claude-targeted-failure-projection-plan.md) permanagerconditional knownPIDrequirement. ChannelsalreadyknowsdirectNativeView.pid/birth+fixedSID, canONEknownhome/sessions/PID.json open/fstat/bounded<=65537read/close BEFOREexistingcleanup; no proc/hash/query/census. Ownedprepublication knowsCore/helper/tree butNOverifiedNative-rolePID/SID; pending_launch.child isPythonhelper, notNative. ProposeZEROmetadatareads/explicitunavailable there, neverpickdescendant/self-assertedrecordPID. Laterownedpublicview cancachealreadyverifiedNativePID/SID taggedexactphase/resetonlaunch; eligiblefailurereadmax1otherwise0. Closedfield/sourceplan: existingpending/errorgroup/missingcause/proof-stage+alreadyowner/alive validations; fixedmenus/helperwarnings+knownprompt/lower-rowclass/length fromALREADYcapturedframes, no newterminalquery/input/acceptedpattern; Nativeknownfilepresence/type/object/version-kind-entrypoint-status/domain/startgrammar/PID-SID-cwdmatchflags only. No rawvalues/PIDpath/frame/context; samefailure/report/stdoutbounds/optionalerrorprotection/guards. NOimplementationyet becausemanagerrequestedconcretefields/sourcefirstifPIDunavailable; needzero-owned-read disposition orseparatelyapproved actualPIDcapture, notguess. Counter4b1/sourceactual45dd/aa357 retained/TASK028WORK/016held/cycleblockedClaude/LICENSE/peerappends preserved.
+[Preimplementation disposition](../../../probes/TASK-028/claude-targeted-failure-projection-plan.md) permanagerconditional knownPIDrequirement. ChannelsalreadyknowsdirectNativeView.pid/birth+fixedSID, canONEknownhome/sessions/PID.json open/fstat/bounded<=65537read/close BEFOREexistingcleanup; no proc/hash/query/census. Ownedprepublication knowsCore/helper/tree butNOverifiedNative-rolePID/SID; pending_launch.child isPythonhelper, notNative. ProposeZEROmetadatareads/explicitunavailable there, neverpickdescendant/self-assertedrecordPID. Laterownedpublicview cancachealreadyverifiedNativePID/SID taggedexactphase/resetonlaunch; eligiblefailurereadmax1otherwise0. Closedfield/sourceplan: existingpending/errorgroup/missingcause/proof-stage+alreadyowner/alive validations; fixedmenus/helperwarnings+knownprompt/lower-rowclass/length fromALREADYcapturedframes, no newterminalquery/input/acceptedpattern; Nativeknownfilepresence/type/object/version-kind-entrypoint-status/domain/startgrammar/PID-SID-cwdmatchflags only. No rawvalues/PIDpath/frame/context; samefailure/report/stdoutbounds/optionalerrorprotection/guards. NOimplementationyet becausemanagerrequestedconcretefields/sourcefirstifPIDunavailable; needzero-owned-read disposition orseparatelyapproved actualPIDcapture, notguess. Counter4b1/sourceactual45dd/aa357 retained/TASK028WORK/016held/cycleblockedClaude/LICENSE/peerappends preserved.
 
 
 ### Claude targeted failure projection exact identity/read disposition
@@ -4565,7 +4567,7 @@ Native manager/1 SELECTED1fa18: ZEROowned-prepublicationmetadatareads/explicitUN
 
 ### Targeted failed Claude projection source ready — developer/1
 
-[Implementation/repro/limits](../../../../probes/TASK-028/claude-targeted-failure-implementation.md), [wholeAST controls](../../../../probes/TASK-028/claude-targeted-source-controls.json), [ordinary before-after](../../../../probes/TASK-028/claude-targeted-ordinary-observation.json), [verification](../../../../probes/TASK-028/claude-targeted-verification.json). Managerselected1fa18: Darwinfailedcases onlyexistingpending/owner/helperguardobservations+capturedfixedframeclasses/warnings andatmostONEknownNativePIDfile snapshot BEFOREcleanup. ZEROownedprepubfilesystem/processqueries/metadataunavailable; helperPIDNOTNative/no guessing. SamephaseNativePID/SID cache onlyafterpositiveexistingpublicview/resetonlaunch/refuseotherphase, notauthority. ChannelsdirectknownViewPID/fixedSID read1open/fstat/read<=65537/close/regular64KiB/no-follow; no census/hash/_process/ps/metadata.observe/additionalNativequery. Snapshotflagsclosedshape/version-kind-entrypoint-status/domain/startgrammar/PID-SID-cwdmatches, no rawvalues. Existingframeonly(no query/input); empty-rowclassesdiagnostic NOTnewacceptedcomposerpatterns. Pendingoriginalcalls/guards/shortcircuit/errors/cause unchanged; optionalerrors unknown, sameexistingfailure/report/stdout11case3case16KiB bounds. Whole3moduleAST reversalse4 PASS/helperIOsitecounts1/no process-hash-scan-clock; runtime/workflow/capsules/support/pins/budgets/oracles exacte4. Controlledold/new SAMEread+predicatecalls/results, newclosedfactsretained/privatevaluesabsent/repeatJSONsame.44newunitcases/273focusPASS8.39/4306fullPASS18NativeDeselected61warnings90.67%128.96/Ruffformat7/workflowlint/mapPASS. Initiallint/reversal construction issues corrected(notNative). Needscoherentoriginalreview beforemanagerexactactual; no Nativeclient/input/pushdispatch/retry/productfix/causeclaim. Existing45dd/aa3573FAIL261.42 unchanged/Codexc085Agy902OC11878Pi2567accepted/no replay/cycleb6actualblockedClaude/TASK028WORK/016held/LICENSE/peerappends preserved.
+[Implementation/repro/limits](../../../probes/TASK-028/claude-targeted-failure-implementation.md), [wholeAST controls](../../../probes/TASK-028/claude-targeted-source-controls.json), [ordinary before-after](../../../probes/TASK-028/claude-targeted-ordinary-observation.json), [verification](../../../probes/TASK-028/claude-targeted-verification.json). Managerselected1fa18: Darwinfailedcases onlyexistingpending/owner/helperguardobservations+capturedfixedframeclasses/warnings andatmostONEknownNativePIDfile snapshot BEFOREcleanup. ZEROownedprepubfilesystem/processqueries/metadataunavailable; helperPIDNOTNative/no guessing. SamephaseNativePID/SID cache onlyafterpositiveexistingpublicview/resetonlaunch/refuseotherphase, notauthority. ChannelsdirectknownViewPID/fixedSID read1open/fstat/read<=65537/close/regular64KiB/no-follow; no census/hash/_process/ps/metadata.observe/additionalNativequery. Snapshotflagsclosedshape/version-kind-entrypoint-status/domain/startgrammar/PID-SID-cwdmatches, no rawvalues. Existingframeonly(no query/input); empty-rowclassesdiagnostic NOTnewacceptedcomposerpatterns. Pendingoriginalcalls/guards/shortcircuit/errors/cause unchanged; optionalerrors unknown, sameexistingfailure/report/stdout11case3case16KiB bounds. Whole3moduleAST reversalse4 PASS/helperIOsitecounts1/no process-hash-scan-clock; runtime/workflow/capsules/support/pins/budgets/oracles exacte4. Controlledold/new SAMEread+predicatecalls/results, newclosedfactsretained/privatevaluesabsent/repeatJSONsame.44newunitcases/273focusPASS8.39/4306fullPASS18NativeDeselected61warnings90.67%128.96/Ruffformat7/workflowlint/mapPASS. Initiallint/reversal construction issues corrected(notNative). Needscoherentoriginalreview beforemanagerexactactual; no Nativeclient/input/pushdispatch/retry/productfix/causeclaim. Existing45dd/aa3573FAIL261.42 unchanged/Codexc085Agy902OC11878Pi2567accepted/no replay/cycleb6actualblockedClaude/TASK028WORK/016held/LICENSE/peerappends preserved.
 
 
 Targetedprojection finalrefinement: ordinary retainsclosedframefacts fromEVERYexistingcapturedscreen inprivatephasecache/resetlaunch, transfersONLYonfailure, so pre-wait_empty failureskeepmostrecentknownframe withoutnewquery; guard/parser unchanged. Added45thunitcontrol actualcachedframe projection/zeroNative-read. Final4307PythonPASS18NativeDeselected61warnings90.67%126.68s;274focusedPASS1.31;prior4306/273 evidence retained aspre-refinement. Finalwhole3ASTreversals/helperreadcounts/ordinarybeforeafterbyteidentical/Ruffformat7/workflowmapPASS. No Nativeexecution/runtimeworkflowbudgetchange. Coherentoriginalreview next, notactualcause/registration/inputacceptance.
@@ -4574,7 +4576,7 @@ Targetedprojection finalrefinement: ordinary retainsclosedframefacts fromEVERYex
 ### Targeted Claude projection source R1 — reviewer/1
 
 RETURNb5ae2dac to originaldeveloper/1; sourceNOTaccepted/ready.
-[Review](../../../../probes/TASK-028/claude-targeted-review-r1.md)+JSON/reproducer.
+[Review](../../../probes/TASK-028/claude-targeted-review-r1.md)+JSON/reproducer.
 R1(P2) import_controller.py201: separateimportedmain nevercalls inherited
 project_failed_metadata beforecleanup. Approvedordinary/importfailedprojection
 claim unmet: cachedframe/explicitzero-read unavailablemetadata flags omitted.
@@ -4594,13 +4596,13 @@ Confirmed reviewer072631ae: imported separate main omitted projector. Addedsameo
 
 ### Targeted projection R1 corrected submission — developer/1
 
-[Correction/reproduction/limits](../../../../probes/TASK-028/claude-targeted-r1-correction.md)+[before-after](../../../../probes/TASK-028/claude-targeted-r1-observation.json). Confirmed072631ae separateimportedmain omission; addedONLYsameoptionalprojector AFTERfailurestate BEFOREexistingcleanup/successunchanged.3actualmain regressions verifycallorder/zeroNativefileaccess/cachedframe/unknownmetadata/observerOSError preservingprimaryRuntimeErroridentity/cause/report/exit1/cleanup/successskip. Originalreviewerbeforecounterreproducedfrozenb5; correctedactualmain after/repeatJSONsame/noIO/noNative. Whole4moduleASTreversalse4PASS(importedmainincluded), runtime/workflow/capsules/support/pins/budgets/oracles unchanged.277focusedPASS1.48/final4310fullPASS18NativeDeselected61warnings90.67%125.93/Ruffformat9/workflowlint/mapPASS. Prior4309PASS1FAIL136.97+target/single ordinaryfake-tmux1s timeouts retained; originaltest/product unchanged, auxiliaryordinary5sCONTROLonly UTF8roundtrips1.607/0.309s; no rootcause orbudgetedit inferred. ReturnORIGINALreviewer1; b5NOTaccepted/priorR1historypreserved. No Native/pushdispatch/extraquery/input/productchange/replay. Lastactual45dd/aa357e4 remains3FAIL261.42/Codexc085Agy902OC11878Pi2567accepted/cycleblockedClaude/TASK028WORK/016held/LICENSE/peerR1appendpreserved.
+[Correction/reproduction/limits](../../../probes/TASK-028/claude-targeted-r1-correction.md)+[before-after](../../../probes/TASK-028/claude-targeted-r1-observation.json). Confirmed072631ae separateimportedmain omission; addedONLYsameoptionalprojector AFTERfailurestate BEFOREexistingcleanup/successunchanged.3actualmain regressions verifycallorder/zeroNativefileaccess/cachedframe/unknownmetadata/observerOSError preservingprimaryRuntimeErroridentity/cause/report/exit1/cleanup/successskip. Originalreviewerbeforecounterreproducedfrozenb5; correctedactualmain after/repeatJSONsame/noIO/noNative. Whole4moduleASTreversalse4PASS(importedmainincluded), runtime/workflow/capsules/support/pins/budgets/oracles unchanged.277focusedPASS1.48/final4310fullPASS18NativeDeselected61warnings90.67%125.93/Ruffformat9/workflowlint/mapPASS. Prior4309PASS1FAIL136.97+target/single ordinaryfake-tmux1s timeouts retained; originaltest/product unchanged, auxiliaryordinary5sCONTROLonly UTF8roundtrips1.607/0.309s; no rootcause orbudgetedit inferred. ReturnORIGINALreviewer1; b5NOTaccepted/priorR1historypreserved. No Native/pushdispatch/extraquery/input/productchange/replay. Lastactual45dd/aa357e4 remains3FAIL261.42/Codexc085Agy902OC11878Pi2567accepted/cycleblockedClaude/TASK028WORK/016held/LICENSE/peerR1appendpreserved.
 
 
 ### Targeted Claude corrected source acceptance — reviewer/1
 
 SOURCE-ONLY ACCEPT/READY411b7a7c; R1(072631/b5) CLOSED, finding retained.
-[Review](../../../../probes/TASK-028/claude-targeted-r1-review.md)+JSON/treeIDs/logs:
+[Review](../../../probes/TASK-028/claude-targeted-r1-review.md)+JSON/treeIDs/logs:
 4310PASS18NativeDeselected90.67%140.66s/277focus4.62/Ruffformat9/workflow/map/
 4wholeAST PASS. Actualimportmain nowrun→project→cleanup/zero-read/cache/unknown
 flags; successskip and observererror originalidentity-cause-report preserved.
@@ -4638,7 +4640,7 @@ no rerun/dispatch/codechange. RootLICENSE SHAfac6 unchanged.
 
 ### Targeted Claude actual preserved: 3 FAIL — developer/1
 
-[Evidence/source mapping/limits](../../../../probes/TASK-028/hosted-intel-claude-targeted/result.md), [agreement](../../../../probes/TASK-028/hosted-intel-claude-targeted/agreement.json). Single47135916573 exact16968869 attempt1/Mac144357860261 failure/Linux144357863324 skipped. Artifact15739988354 ZIP277a707c9ea976da670b6392b185ca9e75b7fc0d65af685bb5fb6d0b6dc70fed;3tests3FAIL0errors0skips/exit1. Onevalidextendedclosedstdout record/zero unavailable/allvalues matchartifact. Raw45639B SHA2ed86acb9348eec151f2571cfcc43d327668b411ea9ba9b8b8915ce9dc790ef5 private0600. Owned+import latestregistrationFNF/validatedlaunchproof4/pendingtrue/owned-init-warningtrue, no publicprobe proof/zeroNativefilequeries/identityunknown. Channels registrationFNF/latestselectioncall1; knownmetadata snapshot present/regular/object+matchflags/statusidle, typesfalse/startgrammarnull. Exactsource boolean assignment implies procStart absent in this ONEsnapshot; not Nativebirth/neverpublished/earlierpublicationrootcause proof. No fixes/newrun/guarddrop. Originalreviewer independentcheck requested; actualNOTaccepted/cycleblockedClaude/TASK028WORK/016held/oldacceptances+FAILs preserved/LICENSEfac6.
+[Evidence/source mapping/limits](../../../probes/TASK-028/hosted-intel-claude-targeted/result.md), [agreement](../../../probes/TASK-028/hosted-intel-claude-targeted/agreement.json). Single47135916573 exact16968869 attempt1/Mac144357860261 failure/Linux144357863324 skipped. Artifact15739988354 ZIP277a707c9ea976da670b6392b185ca9e75b7fc0d65af685bb5fb6d0b6dc70fed;3tests3FAIL0errors0skips/exit1. Onevalidextendedclosedstdout record/zero unavailable/allvalues matchartifact. Raw45639B SHA2ed86acb9348eec151f2571cfcc43d327668b411ea9ba9b8b8915ce9dc790ef5 private0600. Owned+import latestregistrationFNF/validatedlaunchproof4/pendingtrue/owned-init-warningtrue, no publicprobe proof/zeroNativefilequeries/identityunknown. Channels registrationFNF/latestselectioncall1; knownmetadata snapshot present/regular/object+matchflags/statusidle, typesfalse/startgrammarnull. Exactsource boolean assignment implies procStart absent in this ONEsnapshot; not Nativebirth/neverpublished/earlierpublicationrootcause proof. No fixes/newrun/guarddrop. Originalreviewer independentcheck requested; actualNOTaccepted/cycleblockedClaude/TASK028WORK/016held/oldacceptances+FAILs preserved/LICENSEfac6.
 
 
 ### Claude actual published metadata procStart absence investigation
@@ -4667,7 +4669,7 @@ Exact pinned source reverified from private0600data/hash: asyncFl calls bareps k
 NOT ACCEPTED47135916573 exact169/attempt1/art15739988354 ZIP277a707c/1503B/
 soleJSON independentlyAPI-head-run-digest/reportbyteequal/raw0600 45639B SHA
 2ed86acb...dc790ef5 matchespeer.3FAIL0errorskip253.72/exit1; ONEextendedstdout
-EXACTartifactprojection. [Review](../../../../probes/TASK-028/claude-targeted-actual-review.md)+JSON.
+EXACTartifactprojection. [Review](../../../probes/TASK-028/claude-targeted-actual-review.md)+JSON.
 Owned/import latestregistrationFNF/helperproof4validated/pendingTRUE/initwarning
 TRUE/ZERONativefilereads; publicprobe notreachedinthatbranch/NOTcomposerrootcause.
 Channels knownfilepresent/matches/idle/typesFalse/grammarNULL =>procStartABSENT
@@ -4714,13 +4716,13 @@ or generic ps framework. Report simpler supported option if found.
 
 ### procStart source-only environment candidate ready for consultation — developer/1
 
-[Findings/repro/limits](../../../../probes/TASK-028/claude-procstart-confinement-investigation.md), sourcefacts and ordinarycontrols linkedthere. ExactpinnedFl/P bareps/CUTC/1s errors->undefined/fieldoptional; identityguard remainsrequired. Currentprofile ordinarysameenv systempsEPERM1/shell126 while samePIDkernelpsutil/sysctlPASS; outsideps tokenexactkernelbirthCUTC. Byteidentical owner0755pscopy exits-9 outside+inside, rejected/no resign/escape/profilechange.3456date-padding-zone-fraction controlsPASS. Manager's nextcandidate PROBEONLY exactargv sameUIDkernelbirth pshelper: real/bin/ps outside SAMEconfinedchildbeforeafter independentlyequalshelperoutside+inside within1s; invalid11zeroqueries/foreignchangedUIDchangedbirthnonfinite/deadrefusalsPASS/staticmax2PIDbirthUIDreads. Initialfirsthelperoutside1sTIMEOUT retained separately/causeUNKNOWN; laterfullpasses sameoriginal1sbound, no budgetedit/Native. Needoriginalreviewersourceconsultation+managerselection BEFOREfixture/runtimeedit/actual. No product change/Nativefileinjection/newdependency/guarddrop. Allpriorproof retained/LICENSEfac6/028WORK/016held/cycleblockedClaude.
+[Findings/repro/limits](../../../probes/TASK-028/claude-procstart-confinement-investigation.md), sourcefacts and ordinarycontrols linkedthere. ExactpinnedFl/P bareps/CUTC/1s errors->undefined/fieldoptional; identityguard remainsrequired. Currentprofile ordinarysameenv systempsEPERM1/shell126 while samePIDkernelpsutil/sysctlPASS; outsideps tokenexactkernelbirthCUTC. Byteidentical owner0755pscopy exits-9 outside+inside, rejected/no resign/escape/profilechange.3456date-padding-zone-fraction controlsPASS. Manager's nextcandidate PROBEONLY exactargv sameUIDkernelbirth pshelper: real/bin/ps outside SAMEconfinedchildbeforeafter independentlyequalshelperoutside+inside within1s; invalid11zeroqueries/foreignchangedUIDchangedbirthnonfinite/deadrefusalsPASS/staticmax2PIDbirthUIDreads. Initialfirsthelperoutside1sTIMEOUT retained separately/causeUNKNOWN; laterfullpasses sameoriginal1sbound, no budgetedit/Native. Needoriginalreviewersourceconsultation+managerselection BEFOREfixture/runtimeedit/actual. No product change/Nativefileinjection/newdependency/guarddrop. Allpriorproof retained/LICENSEfac6/028WORK/016held/cycleblockedClaude.
 
 
 ### ProcStart candidate independent source consultation — reviewer/1
 
 QUALIFIED FEASIBILITY c544; NOTimplementation/selection/Native-ready.
-[Consultation](../../../../probes/TASK-028/claude-ps-consultation-review.md)+JSON:
+[Consultation](../../../probes/TASK-028/claude-ps-consultation-review.md)+JSON:
 independentrealPSoutside/sameconfinedchild privatehelperinside-outside exacttoken
 1s/twoenv/11invalidzeroquery/UID-birth-race refusals/3456CUTC/Ruff4 PASS; source
 member+5regions ASDATA reverified/directconfinedsystemPS EPERM reproduced.
@@ -4759,14 +4761,14 @@ Selectedstrongpreflight source ordinary ONEattempt FAILED: TimeoutExpired+Isolat
 
 ### Smaller compiled ps source-only candidate ready for consultation — developer/1
 
-[Candidate/limits/repro](../../../../probes/TASK-028/claude-ps-compiled-candidate.md), [firstsuccessfultruth](../../../../probes/TASK-028/claude-ps-compiled-candidate-observation.json), [timeoutscope](../../../../probes/TASK-028/claude-ps-timeout-scope.json). Existingfinalchildexit1/noREADY +closedTimeoutExpired/IsolationUnavailable+exactsource isolateINNERhelper1s, NOToutercapture; rawexceptionargv notretained/physicalcauseUNKNOWN/no repeat. Existingclang17/SDK26.2/headeravailability verified/noinstall.33lineC PROBEONLY exactargv/sameUIDREALkernelbirth2knownPIDreads/fullsec+usecresnapshot/CUTC. Independentreal/bin/ps OUTSIDE SAMEconfinedordinarychildbeforeafter ==candidateprivatebarePATH outside+inside originalTOTAL1s/bothenv; first547.198ms/inside30.751/other3.747+8.773. Unknown/dead/foreignUID/UID-sec-usecrace refusal/11invalidZEROread controlsPASS. FirstcompilemissingSDKroot corrected -isysroot existingSDK(noinstall). NOCfixture/productselection/integration/Native yet; needsoriginalconsultation+managerselection. PythonTWOpart code underverification remainsprereqblocked; coherentfull4356PASS1FAIL132.31/90.68 unmodifiedtmuxPythonwrapper1stimeout, isolatedsameoriginaltest1PASS7.47; oldfailuresretained/no test/productboundedit.
+[Candidate/limits/repro](../../../probes/TASK-028/claude-ps-compiled-candidate.md), [firstsuccessfultruth](../../../probes/TASK-028/claude-ps-compiled-candidate-observation.json), [timeoutscope](../../../probes/TASK-028/claude-ps-timeout-scope.json). Existingfinalchildexit1/noREADY +closedTimeoutExpired/IsolationUnavailable+exactsource isolateINNERhelper1s, NOToutercapture; rawexceptionargv notretained/physicalcauseUNKNOWN/no repeat. Existingclang17/SDK26.2/headeravailability verified/noinstall.33lineC PROBEONLY exactargv/sameUIDREALkernelbirth2knownPIDreads/fullsec+usecresnapshot/CUTC. Independentreal/bin/ps OUTSIDE SAMEconfinedordinarychildbeforeafter ==candidateprivatebarePATH outside+inside originalTOTAL1s/bothenv; first547.198ms/inside30.751/other3.747+8.773. Unknown/dead/foreignUID/UID-sec-usecrace refusal/11invalidZEROread controlsPASS. FirstcompilemissingSDKroot corrected -isysroot existingSDK(noinstall). NOCfixture/productselection/integration/Native yet; needsoriginalconsultation+managerselection. PythonTWOpart code underverification remainsprereqblocked; coherentfull4356PASS1FAIL132.31/90.68 unmodifiedtmuxPythonwrapper1stimeout, isolatedsameoriginaltest1PASS7.47; oldfailuresretained/no test/productboundedit.
 
-PythonTWOpart currentverification concrete: [implementation/limits](../../../../probes/TASK-028/claude-ps-implementation.md)+[structuredverification](../../../../probes/TASK-028/claude-ps-implementation-verification.json). Freshwheel184fa32c/sdist4c7729b3 all111runtimebytesEXACT/isolated29checksPASS (initialsnapshotmissingtests corrected/initialerrorretained). Ruffformat10/5wholeAST/workflowlint/mapPASS. Coherentfull4356PASS1FAIL132.31/90.68 originalUNCHANGEDtmuxfakePython1s timeout; sameisolated1PASS7.47; fullNOTPASS/physicalcauseUNKNOWN/no boundedit. FinalPythonpreflightFAILED innerhelper1s/noNative/no retry, noactualreadyclaim. ManagerrequestedCcandidateconsultationbeforeselection; Cstillprobeonly/sourceformatterseparatelyreviewable.
+PythonTWOpart currentverification concrete: [implementation/limits](../../../probes/TASK-028/claude-ps-implementation.md)+[structuredverification](../../../probes/TASK-028/claude-ps-implementation-verification.json). Freshwheel184fa32c/sdist4c7729b3 all111runtimebytesEXACT/isolated29checksPASS (initialsnapshotmissingtests corrected/initialerrorretained). Ruffformat10/5wholeAST/workflowlint/mapPASS. Coherentfull4356PASS1FAIL132.31/90.68 originalUNCHANGEDtmuxfakePython1s timeout; sameisolated1PASS7.47; fullNOTPASS/physicalcauseUNKNOWN/no boundedit. FinalPythonpreflightFAILED innerhelper1s/noNative/no retry, noactualreadyclaim. ManagerrequestedCcandidateconsultationbeforeselection; Cstillprobeonly/sourceformatterseparatelyreviewable.
 
 
 ### Owner steering: C proposal WITHDRAWN, branch STOPPED — developer/1
 
-Managerwithdraws own C/clang evaluation proposal afterownersteering. No further C work/compilerinstall/integration/Native; preserveallordinaryevidence/peerwork. [Exactcurrentfiles/timeout/shortproposal](../../../../probes/TASK-028/claude-ps-stop-state.md). CscopeONLY4probeartifacts/33line ownC+controller+result+WITHDRAWNnote; privatebinariescleaned/no dependencyinstall/neverworksfixtureorproduct. EarlierselectedPythonTWOpart dirty7tracked+3newworksfiles preserved/unaccepted; no revert/cleanup/commit/push performed. Timeout INNERhelper1s bysavedchildexit1/noREADY/classes+source, notoutercapture; rawargvunretained/physicalcauseUNKNOWN/no repeat. Chosenprofile network-onlyallowdefault stillcausesobservedstockps execEPERM althoughkernelinfoallowed; process-execconstraint NOTapprovedproductrequirement. No VERIFIED Native alternative yet. Recommendmanager/owner choose/testsetupboundary usingunmodifiedNative+stockutilities and existingVM/OSnetwork-only mechanism IFfeasible; mechanismavailabilitynotverified/materialreviewbeforecommands. No unconfinedNative/proxy-onlypass/guarddrop/newworkaround. Continueonlyindependentunchangedauthorizedchecks/028WORK/016held/LICENSEfac6.
+Managerwithdraws own C/clang evaluation proposal afterownersteering. No further C work/compilerinstall/integration/Native; preserveallordinaryevidence/peerwork. [Exactcurrentfiles/timeout/shortproposal](../../../probes/TASK-028/claude-ps-stop-state.md). CscopeONLY4probeartifacts/33line ownC+controller+result+WITHDRAWNnote; privatebinariescleaned/no dependencyinstall/neverworksfixtureorproduct. EarlierselectedPythonTWOpart dirty7tracked+3newworksfiles preserved/unaccepted; no revert/cleanup/commit/push performed. Timeout INNERhelper1s bysavedchildexit1/noREADY/classes+source, notoutercapture; rawargvunretained/physicalcauseUNKNOWN/no repeat. Chosenprofile network-onlyallowdefault stillcausesobservedstockps execEPERM althoughkernelinfoallowed; process-execconstraint NOTapprovedproductrequirement. No VERIFIED Native alternative yet. Recommendmanager/owner choose/testsetupboundary usingunmodifiedNative+stockutilities and existingVM/OSnetwork-only mechanism IFfeasible; mechanismavailabilitynotverified/materialreviewbeforecommands. No unconfinedNative/proxy-onlypass/guarddrop/newworkaround. Continueonlyindependentunchangedauthorizedchecks/028WORK/016held/LICENSEfac6.
 
 
 ### Owner simplicity steering: stop helper escalation
@@ -4794,10 +4796,10 @@ Latest manager instruction supersedes earlierC-onlystop/VMnetwork-boundaryrecomm
 Manager lifts overbroadnormalworkstop afterownerresume; C/clang/helperescalation staysWITHDRAWN. Priorityread-only FEATURE008R1/R7+CHANGE011 trace: OPTIONALNativeprocStart vs ALREADYverifiedkernelPIDbirth, actualrecord-currentprocessbinding/staleness/PIDreuse/SIDcwdUIDhash/stableread/receipt/originalauthority. CoordinateoriginalreviewerNOW; short2-3sentence minimumdelta+counterexample/guardproof ormaterialconflict. No newpshelper/profilechange/Native/implementationyet. Currentcode/evidencepreserved; taskremainsWORK.
 
 
-Read-only minimumreadertrace: [requirements/candidate/counterexample](../../../../probes/TASK-028/claude-optional-procstart-requirement-trace.md). FEATURE008R1/R7+CHANGE011 requireactualbirth/currentrecordfacts notliteralprocStart. Skipfieldunsafe: PIDreuse/sameSIDcwdpin oldrecordstable/currentbirthstable stillpasses. CandidateMacABSENTonlyfreshpublication Native startedAt+stablefiletimestamps vsALREADYcapturedFULLkernelbirth; presenttokenmismatch remainsrefusal/no arbitrarywindow/nohelpers/query/Linuxchange. Freshness equivalence notyetproved/selected; sourceDate.now+inPlace meansinodebirthagealoneinvalid. ExactactualstartedAtunretained. OriginalreviewerconsultedNOW; keepreceipt/UIDpin/stablefile-process/importwriter guards. No productedit/Native duringtrace.
+Read-only minimumreadertrace: [requirements/candidate/counterexample](../../../probes/TASK-028/claude-optional-procstart-requirement-trace.md). FEATURE008R1/R7+CHANGE011 requireactualbirth/currentrecordfacts notliteralprocStart. Skipfieldunsafe: PIDreuse/sameSIDcwdpin oldrecordstable/currentbirthstable stillpasses. CandidateMacABSENTonlyfreshpublication Native startedAt+stablefiletimestamps vsALREADYcapturedFULLkernelbirth; presenttokenmismatch remainsrefusal/no arbitrarywindow/nohelpers/query/Linuxchange. Freshness equivalence notyetproved/selected; sourceDate.now+inPlace meansinodebirthagealoneinvalid. ExactactualstartedAtunretained. OriginalreviewerconsultedNOW; keepreceipt/UIDpin/stablefile-process/importwriter guards. No productedit/Native duringtrace.
 
 
-Reviewer read-only optional-start [candidate](../../../../probes/TASK-028/claude-optional-start-review-proposal.md): Native startedAt=Date.now is generation, inPlace means inodebirth unsuitable. Preserve fullkernelidentity+current stablefile/process proof; absent-only Darwin candidate needs generation-after-current-birth binding from existing Native timestamp+capturedwrite stamps, no tolerance/clock guess or unconditionalskip. Fresh-vs-stalePID/ambiguoustime/changedsnapshot counter and _writers consistency trace needed; proposalNOTselected/no productedit/newNative/helper/OSworkaround.
+Reviewer read-only optional-start [candidate](../../../probes/TASK-028/claude-optional-start-review-proposal.md): Native startedAt=Date.now is generation, inPlace means inodebirth unsuitable. Preserve fullkernelidentity+current stablefile/process proof; absent-only Darwin candidate needs generation-after-current-birth binding from existing Native timestamp+capturedwrite stamps, no tolerance/clock guess or unconditionalskip. Fresh-vs-stalePID/ambiguoustime/changedsnapshot counter and _writers consistency trace needed; proposalNOTselected/no productedit/newNative/helper/OSworkaround.
 
 
 Optional-start read-only proposal clarified: no extra agewindow/clockservice/securityrequirement. Absent-onlyDarwin candidate withinexistingtimestampmodel: fullkernelbirth < Native.startedAt_generation <= min(ALREADYstablefilemtime,ctime), no coarsening identity/tolerance; presentmismatchrefuses/Linuxsame. Pure-data current-vs-samePIDstale/touchedstale/coarse/malformed/write-order counter PASS withzeroqueries; NOTactualtimestamp/prodproof. See linkedproposal+claude-optional-start-freshness-counter.json; managerselection/coherentimplementation controls pending.
@@ -4840,7 +4842,7 @@ remains, no all-task stop; Claude/cycle release currently blocked on this choice
 
 ### Optional-start exact-equivalence counter / pending owner decision — developer/1
 
-[Three-sentence tradeoff/source-units/lifecycle](../../../../probes/TASK-028/claude-optional-start-owner-decision.md)+[puredata counter](../../../../probes/TASK-028/claude-optional-start-clock-order-counter.json). Originalreviewercandidate functionaccepts BOTHidenticalfactshistories: freshcurrentbirth200.2/gen210/write212 andOLDprocess100.1/gen210/write212/crash213 +clockback200+NEWsamePIDbirth200.2/observe215. Oldpublishedbirthwouldrefuse; no unqualifiedequivalenceclaim. Ordinaryoldgeneration150<newbirth200.2 correctlyrejects. ZEROclock/process/Nativequeries/changes. Date.nowUTCms andproducerinPlacegeneration(notbirth) sourceverified; actualhostedtimesunretained. Managerprepares PENDINGamendment inEXISTINGCHANGE011; doNOTimplementuntiloriginalsource-review+ownerdecision. Allotherguards/receipts/importsealedrulesretained; nohelpers/framework/infrastructure/window/newNative.
+[Three-sentence tradeoff/source-units/lifecycle](../../../probes/TASK-028/claude-optional-start-owner-decision.md)+[puredata counter](../../../probes/TASK-028/claude-optional-start-clock-order-counter.json). Originalreviewercandidate functionaccepts BOTHidenticalfactshistories: freshcurrentbirth200.2/gen210/write212 andOLDprocess100.1/gen210/write212/crash213 +clockback200+NEWsamePIDbirth200.2/observe215. Oldpublishedbirthwouldrefuse; no unqualifiedequivalenceclaim. Ordinaryoldgeneration150<newbirth200.2 correctlyrejects. ZEROclock/process/Nativequeries/changes. Date.nowUTCms andproducerinPlacegeneration(notbirth) sourceverified; actualhostedtimesunretained. Managerprepares PENDINGamendment inEXISTINGCHANGE011; doNOTimplementuntiloriginalsource-review+ownerdecision. Allotherguards/receipts/importsealedrulesretained; nohelpers/framework/infrastructure/window/newNative.
 
 
 Reviewer/1 independent optional-token verdict: timestamp equivalence DISPROVED
@@ -4882,7 +4884,7 @@ ApprovedCHANGE011 risk applied ONLYDarwinABSENTprocStart: fullalreadycapturedOSb
 
 ### Approved minimum optional-token source submission — developer/1
 
-[Implementation/repro/limits](../../../../probes/TASK-028/claude-optional-start-implementation.md), [verification](../../../../probes/TASK-028/claude-optional-start-verification.json), [sourcecontrols](../../../../probes/TASK-028/claude-optional-start-source-controls.json). OwnerapprovedCHANGE011/8e479277: DarwinABSENTonlyfullbirth<Nativeintgeneration<=min(ALREADYcapturedstablewrites), presentbadrefuses/Linuxsame. Acceptedclockrollback+PIDreusecounterexplicitpositive; no exactequivalenceclaim. KernelCUTC(noabsoluteps)/fullprivatebirth, originalreadprimitiveIOunchanged/stamps exposed; metadata+importwriterssamerule/fullfractionalbeforeafterwitness/missingPIDunknown/sealedprefix+receipts preserved. RuntimeONLY3modules/channelendingcwdindex/Observationunchanged. Rejectedhelperintegrationarchivedexactownpatch+removedonlyownrunner/3capsules/stub/newhelperfiles; currentNativefixtures/scripts/support/.github/pins/profile/budgets exact2915/no compiler/helper/deps/query/injection.4376fullPASS18NativeDeselected61warnings90.70%126.09/833ClaudePASS14.03/53newoptionalcases+owningwritercontrols/Ruffformat6/wholeprimitive-Darwin-observe-channel-LinuxAST/map/workflowlintPASS. Freshwheelf11690d1/sdist87b90578/all111runtimebytesEXACT/29isolateddistchecksPASS. Initialordinarytupleassertions/coarseguardinsertionfailures correctedbeforefinal; allolderFAILs/prototypesretained. ORIGINALreviewer coherentacceptance next BEFOREONEmanageractual; prior47135916573still3FAIL/Codexc085+Agy+OC+Piaccepted/no replay/cycleGATEDClaude/028WORK/016held/LICENSEfac6/peerappends preserved. Currentrequirementlimitation syncONimplementationacceptance.
+[Implementation/repro/limits](../../../probes/TASK-028/claude-optional-start-implementation.md), [verification](../../../probes/TASK-028/claude-optional-start-verification.json), [sourcecontrols](../../../probes/TASK-028/claude-optional-start-source-controls.json). OwnerapprovedCHANGE011/8e479277: DarwinABSENTonlyfullbirth<Nativeintgeneration<=min(ALREADYcapturedstablewrites), presentbadrefuses/Linuxsame. Acceptedclockrollback+PIDreusecounterexplicitpositive; no exactequivalenceclaim. KernelCUTC(noabsoluteps)/fullprivatebirth, originalreadprimitiveIOunchanged/stamps exposed; metadata+importwriterssamerule/fullfractionalbeforeafterwitness/missingPIDunknown/sealedprefix+receipts preserved. RuntimeONLY3modules/channelendingcwdindex/Observationunchanged. Rejectedhelperintegrationarchivedexactownpatch+removedonlyownrunner/3capsules/stub/newhelperfiles; currentNativefixtures/scripts/support/.github/pins/profile/budgets exact2915/no compiler/helper/deps/query/injection.4376fullPASS18NativeDeselected61warnings90.70%126.09/833ClaudePASS14.03/53newoptionalcases+owningwritercontrols/Ruffformat6/wholeprimitive-Darwin-observe-channel-LinuxAST/map/workflowlintPASS. Freshwheelf11690d1/sdist87b90578/all111runtimebytesEXACT/29isolateddistchecksPASS. Initialordinarytupleassertions/coarseguardinsertionfailures correctedbeforefinal; allolderFAILs/prototypesretained. ORIGINALreviewer coherentacceptance next BEFOREONEmanageractual; prior47135916573still3FAIL/Codexc085+Agy+OC+Piaccepted/no replay/cycleGATEDClaude/028WORK/016held/LICENSEfac6/peerappends preserved. Currentrequirementlimitation syncONimplementationacceptance.
 
 Submission commit a18ccc24 (approvedDarwinoptional-tokenminimum) ready ORIGINALreviewer coherent source review. Immutable proof/code and archivedwithdrawnhistory included; runtime3modules/testsonly, Nativeintegrationunchanged.4376/833/111exact29distribution verified; noNative invoked. TaskWORK/016held/currentlimitation syncONimplementationacceptance; sourceacceptance/actualpending.
 
@@ -4890,7 +4892,7 @@ Submission commit a18ccc24 (approvedDarwinoptional-tokenminimum) ready ORIGINALr
 ### Independent approved optional-token source acceptance — reviewer/1
 
 Exacta18ccc24 SOURCE REVIEW PASS under owner-approved8e479277 limitation;
-[review/evidence](../../../../probes/TASK-028/claude-optional-start-review.md).
+[review/evidence](../../../probes/TASK-028/claude-optional-start-review.md).
 Immutable4376PASS135.68/90.70%,199focusPASS4.59/Ruffformat6/9AST/map/workflowPASS;
 realordinaryMacPython8checksPASS/fullbirth+epochunits+realfile+writer+psoracle,
 noNative. Freshwheel/sdist hashesmatch/all111bytesexact/29isolatedchecksPASS.
@@ -4951,7 +4953,7 @@ to pinned Claude is unproved. No parser/guard changes justified by this trace.
 
 ### Approved optional-token actual preserved: 3 FAIL — developer/1
 
-[Evidence/source mapping/limits](../../../../probes/TASK-028/hosted-intel-claude-optional-start/result.md), [agreement](../../../../probes/TASK-028/hosted-intel-claude-optional-start/agreement.json). ONE47163327396 exact436a5cdb attempt1/Mac144456523836 fail/Linux144456527083 skip. Artifact15755387380 ZIP0c6619a7446adc617cb666c913c410a6776de743dfd9e8a4b64518718cd15ff0/soleJSON/3tests3FAIL0error0skip/exit1. ONEvalidextendedstdout393/0unavailable/allprojectedfields matchartifact. Raw45429B SHAf1e69f7aa0081c69650c5d8f10891c5387cd180b1092f0a7b890f70f08ea77e4 private0600/finalizedcollectorNEVERrerun. Owned+import nowpendingFALSE/ownerpresentaliveTRUE/publicprobeavailable+safeterminal+geometry+stableframesTRUE/exactemptycomposer/noinitwarning, then stdlibsubprocess.py1253 TimeoutExpired/audited1; exactcommand/callsite/budgetNOTretained. SamephaseNativeidentitycache+knownfilesnapshot validmatches/idle/procStartabsent; legacydiagnostictypesFalseNOTnewruntime-rejectionproof. Channels stilllatestread_registrationFNF/call1/onboardTimeout672/MAIN0; knownfilematches/idle/no warnings, publicationcauseunknown. No actualacceptance/deliverycleanup/phasecauseclaim. Originalindependentresultreviewnext; no codefix/retry/newNative. Sources61eb/a18approvedlimit retained/fouracceptedcomponents/cycleGATEDClaude/028WORK/016held/LICENSEfac6/peerhistorypreserved.
+[Evidence/source mapping/limits](../../../probes/TASK-028/hosted-intel-claude-optional-start/result.md), [agreement](../../../probes/TASK-028/hosted-intel-claude-optional-start/agreement.json). ONE47163327396 exact436a5cdb attempt1/Mac144456523836 fail/Linux144456527083 skip. Artifact15755387380 ZIP0c6619a7446adc617cb666c913c410a6776de743dfd9e8a4b64518718cd15ff0/soleJSON/3tests3FAIL0error0skip/exit1. ONEvalidextendedstdout393/0unavailable/allprojectedfields matchartifact. Raw45429B SHAf1e69f7aa0081c69650c5d8f10891c5387cd180b1092f0a7b890f70f08ea77e4 private0600/finalizedcollectorNEVERrerun. Owned+import nowpendingFALSE/ownerpresentaliveTRUE/publicprobeavailable+safeterminal+geometry+stableframesTRUE/exactemptycomposer/noinitwarning, then stdlibsubprocess.py1253 TimeoutExpired/audited1; exactcommand/callsite/budgetNOTretained. SamephaseNativeidentitycache+knownfilesnapshot validmatches/idle/procStartabsent; legacydiagnostictypesFalseNOTnewruntime-rejectionproof. Channels stilllatestread_registrationFNF/call1/onboardTimeout672/MAIN0; knownfilematches/idle/no warnings, publicationcauseunknown. No actualacceptance/deliverycleanup/phasecauseclaim. Originalindependentresultreviewnext; no codefix/retry/newNative. Sources61eb/a18approvedlimit retained/fouracceptedcomponents/cycleGATEDClaude/028WORK/016held/LICENSEfac6/peerhistorypreserved.
 
 Preservedactual263.46s/f29c2f05 originalreviewer independentNOTACCEPTED. Agreement exactexecutedemitter projection/rawhash/ZIP1552B verifiedbothpeers. Manager nextscope source-basedlocalization: existingTimeoutExpired.cmd+timeout/fixedcallerclassification BOTHordinary/importmain, no rawargv/newquery/input/budget/guard/newrun; Channels actualMCPcapture/enrollmentrefusals inspectsource, PiDarwinparent-environ padding relevanceUNPROVED. Completeevidencecommit then read-onlycounter/minimalexistingfactproposal, notguessoldmetadatafailure.
 
@@ -4980,14 +4982,14 @@ Private471633 rawcontains ZEROTimeoutExpired( /timed-out-after /Command markers 
 
 ### Test-only caught-timeout localization submitted — developer/1
 
-Manager-authorized BOTH-main projection ready for original reviewer/1; [scope, closed enums, checks and limitations](../../../../probes/TASK-028/claude-timeout-projection.md), [whole-source AST/call counts](../../../../probes/TASK-028/claude-timeout-source.json). Existing TimeoutExpired.cmd/timeout/nearest fixed caller only; five nullable bounded scalars, no raw argv/path/output/new query. Both actual main entrypoints retain original error/result/metadata/cleanup even when optional observer fails. Existing stdout schema18numeric/34bool; original3cases/4frames/16KiB retained, futurecollector must match executedsource. 133focusPASS7.86s; 4429fullPASS18NativeDeselected61warnings123.23s/90.70%; Ruff/format/AST PASS. Runtime/workflow/support/otherfixtures unchanged; no new Native, push, dispatch or parser fix. Channels cause remains unproved; no Pi/Bun analogy patch. Prior actual3FAIL/f29c verdict preserved; source approval pending, TASK028WORK/TASK016held/cycle gated. Root LICENSE fac6 unchanged; owner and peer changes preserved.
+Manager-authorized BOTH-main projection ready for original reviewer/1; [scope, closed enums, checks and limitations](../../../probes/TASK-028/claude-timeout-projection.md), [whole-source AST/call counts](../../../probes/TASK-028/claude-timeout-source.json). Existing TimeoutExpired.cmd/timeout/nearest fixed caller only; five nullable bounded scalars, no raw argv/path/output/new query. Both actual main entrypoints retain original error/result/metadata/cleanup even when optional observer fails. Existing stdout schema18numeric/34bool; original3cases/4frames/16KiB retained, futurecollector must match executedsource. 133focusPASS7.86s; 4429fullPASS18NativeDeselected61warnings123.23s/90.70%; Ruff/format/AST PASS. Runtime/workflow/support/otherfixtures unchanged; no new Native, push, dispatch or parser fix. Channels cause remains unproved; no Pi/Bun analogy patch. Prior actual3FAIL/f29c verdict preserved; source approval pending, TASK028WORK/TASK016held/cycle gated. Root LICENSE fac6 unchanged; owner and peer changes preserved.
 
 Exact source submission `0bb31ff1` delivered through verified native messaging to original reviewer/1 and manager/1. Independent source verdict pending; no Native validation dispatched by developer.
 
 
 ### Independent timeout projection source acceptance — reviewer/1
 
-Exact0bb31ff1 SOURCE REVIEW PASS; [review](../../../../probes/TASK-028/claude-timeout-review.md).
+Exact0bb31ff1 SOURCE REVIEW PASS; [review](../../../probes/TASK-028/claude-timeout-review.md).
 Immutable4429PASS134.16/90.70%,133focusPASS0.68/Ruffformat5/4wholeASTs/directcalls
 unchanged. Both actual main catch paths retain originalerror/cause/result/cleanup
 and existing metadata projection even optionalobserverfails; five nullablebounded
@@ -5001,7 +5003,7 @@ AppendUNSTAGED preserve nextpeer metadata commit.
 
 ### Read-only Channels budget counter — developer/1
 
-Manager-authorized source/repro only: [phase allocation, actual serve/consume counter, pinned Native source limits and bounded candidate](../../../../probes/TASK-028/claude-channel-startup-budget.md). Ready14+publication2 exhausts shared serve15; independent consume initialize14/initialized20/EOF21 succeeds in isolation, but concurrent serve would stop at15. Missing initialized remains consume-bound29 after initialize14. Zero Native/process/socket I/O. Existing3 real-pipe/lifecycle tests PASS. Pinned SDK initialize-response->initialized direct; complete outer consent/spawn ordering and hosted phase times unproved. 45onboard alone is not post-child handshake timing or actualcause proof. NO runtime/budget/parser change selected; any separate post-ready15 operation budget requires manager scope decision and both-loop/main review. 0bb31ff1 source-only original review pending; lastactual3FAIL preserved/TASK028WORK016held/cycle gated.
+Manager-authorized source/repro only: [phase allocation, actual serve/consume counter, pinned Native source limits and bounded candidate](../../../probes/TASK-028/claude-channel-startup-budget.md). Ready14+publication2 exhausts shared serve15; independent consume initialize14/initialized20/EOF21 succeeds in isolation, but concurrent serve would stop at15. Missing initialized remains consume-bound29 after initialize14. Zero Native/process/socket I/O. Existing3 real-pipe/lifecycle tests PASS. Pinned SDK initialize-response->initialized direct; complete outer consent/spawn ordering and hosted phase times unproved. 45onboard alone is not post-child handshake timing or actualcause proof. NO runtime/budget/parser change selected; any separate post-ready15 operation budget requires manager scope decision and both-loop/main review. 0bb31ff1 source-only original review pending; lastactual3FAIL preserved/TASK028WORK016held/cycle gated.
 
 
 Reviewer independently reproduced all five developer controlled-clock serve/
@@ -5063,12 +5065,12 @@ cause or all-timing success proof; no further policy-counting gate.
 
 ### Bounded Channels startup composition proposal — developer/1
 
-Manager-requested [exact pre-edit proposal/counter/limits](../../../../probes/TASK-028/claude-channel-budget-proposal.md): finite ready cap2*DEFAULT30, then own publicationDEFAULT15 only after actualready; consume perframe/partial/EOF/output unchanged, noquery beforeReady, cancellation guard, no retry reset/newframework. Explicit aggregate cap, NOT exhaustive twoframe derivation: reviewer legal initialize14/output8/initialized32 remains refused by proposed30; hostedcause UNKNOWN. In-memory-only proposed source counter6cases PASS +original5 reproduced; product files unchanged. First draft missed Ingress mock/opened ordinary loopback, interrupted/contextclosed/noNative; corrected version denies real Process/HTTPServer and records zero calls. Original reviewer disposition requested BEFORE runtime edit; noNative/newrun. Timeout0bb SOURCEACCEPTED098e91e5/4429independentPASS; actual3FAIL preserved/TASK028WORK016held.
+Manager-requested [exact pre-edit proposal/counter/limits](../../../probes/TASK-028/claude-channel-budget-proposal.md): finite ready cap2*DEFAULT30, then own publicationDEFAULT15 only after actualready; consume perframe/partial/EOF/output unchanged, noquery beforeReady, cancellation guard, no retry reset/newframework. Explicit aggregate cap, NOT exhaustive twoframe derivation: reviewer legal initialize14/output8/initialized32 remains refused by proposed30; hostedcause UNKNOWN. In-memory-only proposed source counter6cases PASS +original5 reproduced; product files unchanged. First draft missed Ingress mock/opened ordinary loopback, interrupted/contextclosed/noNative; corrected version denies real Process/HTTPServer and records zero calls. Original reviewer disposition requested BEFORE runtime edit; noNative/newrun. Timeout0bb SOURCEACCEPTED098e91e5/4429independentPASS; actual3FAIL preserved/TASK028WORK016held.
 
 
 ### Selected bounded Channels startup implementation ready — developer/1
 
-Manager explicitly SELECTED/AUTHORIZED30ready+15publication/TOTAL45 (no additional proposal gate). [Implementation/requirements/known32-second refusal/checks](../../../../probes/TASK-028/claude-channel-startup-implementation.md), [whole-server AST/wire exact](../../../../probes/TASK-028/claude-channel-startup-source.json), [fresh distribution](../../../../probes/TASK-028/claude-channel-startup-distribution.json). Runtime serveONLY: finite ready2*DEFAULT; check actualready expiry/EOF beforeIngress; own publicationDEFAULT clamped originalabsolute45; retry neverreset. Allwire/main/optin/identity/capturepublish/shutdown/cleanup behavior otherwise exact. 19new meaningfulcases/137focusPASS2.95s/4448fullPASS125.36s18NativeDeselected61warnings90.90%; Ruffformat/map/workflow/wholeAST PASS. Freshwheel67427bad/sdist52754378 all111runtimeexact/29isolateddistribution PASS; historical0.1 artifacts preserved after direct verifier refused ambiguous shared-dist. Four initial new-main fixture fileno failures corrected, final results include them. Ready32 still service-refused despite legalwireinit14/output8/ready32, documentedchosen cap NOTalltimingcoverage/hostedcause. Originalreviewer coherent source review next WITHaccepted0bb diagnostics; noNative/pushdispatch/newrun/taskacceptance. Lastactual3FAIL/fourcomponentpasses retained/028WORK016held/cycle gated/LICENSEfac6/peerchanges preserved.
+Manager explicitly SELECTED/AUTHORIZED30ready+15publication/TOTAL45 (no additional proposal gate). [Implementation/requirements/known32-second refusal/checks](../../../probes/TASK-028/claude-channel-startup-implementation.md), [whole-server AST/wire exact](../../../probes/TASK-028/claude-channel-startup-source.json), [fresh distribution](../../../probes/TASK-028/claude-channel-startup-distribution.json). Runtime serveONLY: finite ready2*DEFAULT; check actualready expiry/EOF beforeIngress; own publicationDEFAULT clamped originalabsolute45; retry neverreset. Allwire/main/optin/identity/capturepublish/shutdown/cleanup behavior otherwise exact. 19new meaningfulcases/137focusPASS2.95s/4448fullPASS125.36s18NativeDeselected61warnings90.90%; Ruffformat/map/workflow/wholeAST PASS. Freshwheel67427bad/sdist52754378 all111runtimeexact/29isolateddistribution PASS; historical0.1 artifacts preserved after direct verifier refused ambiguous shared-dist. Four initial new-main fixture fileno failures corrected, final results include them. Ready32 still service-refused despite legalwireinit14/output8/ready32, documentedchosen cap NOTalltimingcoverage/hostedcause. Originalreviewer coherent source review next WITHaccepted0bb diagnostics; noNative/pushdispatch/newrun/taskacceptance. Lastactual3FAIL/fourcomponentpasses retained/028WORK016held/cycle gated/LICENSEfac6/peerchanges preserved.
 
 Exact coherent source submission `9abd491b` delivered through verified native messaging to original reviewer/1 and manager/1. Source verdict pending before any manager-selected actual; developer validation commands complete, no Native resources launched.
 
@@ -5076,7 +5078,7 @@ Exact coherent source submission `9abd491b` delivered through verified native me
 ### Independent selected Channels startup source acceptance — reviewer/1
 
 Exact9abd491b SOURCE REVIEW PASS with accepted0bb diagnostics;
-[review](../../../../probes/TASK-028/claude-channel-startup-review.md).
+[review](../../../probes/TASK-028/claude-channel-startup-review.md).
 Immutable4448PASS126.62/90.90%,137focus3.21/Ruffformat2/map/workflow/wholeoriginal
 serverAST+wireexact PASS. RealordinaryPython main/stdio/threads EOF3casesPASS;
 parentcapture/Ingress denied. Rebuiltartifacthashes same/all111runtimeexact BOTH
@@ -5109,7 +5111,7 @@ Developer/1 verified exact47174001945/4b5f8810ae33f0332ebe8679608f58d358574bad a
 
 ### Selected startup plus timeout localization actual: 3 FAIL — developer/1
 
-[Final evidence/source mapping/limits](../../../../probes/TASK-028/hosted-intel-claude-startup-timeout/result.md), [exact projection agreement](../../../../probes/TASK-028/hosted-intel-claude-startup-timeout/agreement.json). ONE47174001945 exact4b5f8810 attempt1/Mac144494773006FAIL/Linux144494776214skip. Artifact15760591556/solemacos-claude.json/ZIP1710B SHA7eb323af902a71b1a3536394044e1f00dbb03e39c6846e56bc5b7b8676d8fb03. 3tests3FAIL0error0skip/exit1/248.19s; ONEclosedstdout0unavailable/18numeric34bool/exactexecutedemitterprojectionmatchesartifact. Raw46971B SHAdcb4555b75256619fa65a5d4006700c63537d19bc5036e2c7e8452b239d3eb6a private0600 hash/modeverified; collectorFINALIZED NEVERrerun. Imported newfacts kind2/op4/20000ms/caller1:381 = outer Core message subprocess in Scenario.cli, preciseinner/physicalcause/deliveryUNKNOWN; priorpositiveview/owner snapshot preserved. Ordinary nowwait_emptyTimeoutError672/pendingTRUE/registrationFNF/warning/no knownPID-SID/zeroNativefilereads; differspriorpositiveview WITHOUTcausalregressionclaim. Channels stillonboardTimeout672/latestread_registrationFNFcall1/wait651/MAIN0; matchingidleoneNativefile/procStartabsent/no publicationtimingproof. Originalreviewer exactevidence next; NOnewfix/retry/run/taskacceptance. Source93560932/098e/61eb+fourcomponentpasses+allpriorFAILs retained/028WORK016held/cycle gated/LICENSEfac6/peerhistory preserved.
+[Final evidence/source mapping/limits](../../../probes/TASK-028/hosted-intel-claude-startup-timeout/result.md), [exact projection agreement](../../../probes/TASK-028/hosted-intel-claude-startup-timeout/agreement.json). ONE47174001945 exact4b5f8810 attempt1/Mac144494773006FAIL/Linux144494776214skip. Artifact15760591556/solemacos-claude.json/ZIP1710B SHA7eb323af902a71b1a3536394044e1f00dbb03e39c6846e56bc5b7b8676d8fb03. 3tests3FAIL0error0skip/exit1/248.19s; ONEclosedstdout0unavailable/18numeric34bool/exactexecutedemitterprojectionmatchesartifact. Raw46971B SHAdcb4555b75256619fa65a5d4006700c63537d19bc5036e2c7e8452b239d3eb6a private0600 hash/modeverified; collectorFINALIZED NEVERrerun. Imported newfacts kind2/op4/20000ms/caller1:381 = outer Core message subprocess in Scenario.cli, preciseinner/physicalcause/deliveryUNKNOWN; priorpositiveview/owner snapshot preserved. Ordinary nowwait_emptyTimeoutError672/pendingTRUE/registrationFNF/warning/no knownPID-SID/zeroNativefilereads; differspriorpositiveview WITHOUTcausalregressionclaim. Channels stillonboardTimeout672/latestread_registrationFNFcall1/wait651/MAIN0; matchingidleoneNativefile/procStartabsent/no publicationtimingproof. Originalreviewer exactevidence next; NOnewfix/retry/run/taskacceptance. Source93560932/098e/61eb+fourcomponentpasses+allpriorFAILs retained/028WORK016held/cycle gated/LICENSEfac6/peerhistory preserved.
 
 Exact result evidence `8ec70618` delivered through verified native messaging to original reviewer/1 and manager/1 after task update. Independent result assessment pending; no new fix/run selected and no failed collector replay.
 
@@ -5126,7 +5128,7 @@ failure implied. Channels overallonboard672/latestcall1readFNF/MAIN0; handshake/
 capture/publication timing/cause absent. Full review evidence in preparation;
 no retry/Native/productedit/cycle/taskacceptance; priorFAIL/source935 retained.
 
-Reviewer actual47174001945 final independent NOT ACCEPTED: [bounded assessment](../../../../probes/TASK-028/claude-startup-timeout-actual-review.md) and JSON provenance/report. Prior facts and accepted sources retained; no new Native/retry/product edit. Append unstaged for peer metadata ownership.
+Reviewer actual47174001945 final independent NOT ACCEPTED: [bounded assessment](../../../probes/TASK-028/claude-startup-timeout-actual-review.md) and JSON provenance/report. Prior facts and accepted sources retained; no new Native/retry/product edit. Append unstaged for peer metadata ownership.
 
 
 Reviewer read-only innerCLI capture consultation: existing Processes.capture
@@ -5142,7 +5144,7 @@ This is a concrete semantic caveat, not a new process framework/Native cause.
 
 ### Coherent minimum MESSAGE/Channels capture plan — developer/1
 
-[Concrete pre-edit scope/equivalence plan](../../../../probes/TASK-028/claude-message-channel-capture-plan.md), [valid39-second per-op composition](../../../../probes/TASK-028/claude-message-composition.json), [ordinary guarded exec/stdio/pipe-root counters](../../../../probes/TASK-028/claude-private-capture-plan.json), [pinned stderr sink source](../../../../probes/TASK-028/claude-native-stderr-source.json). Manager scope: positive MESSAGE ONLY existingremainingcase deadline, notnewbiggernumber; same subprocess.run rootonly semantics/privatefile snapshot, no groupcleanup; otherCLI/negative windows/product15/globalcase380/holds/cleanup unchanged. Actualcommand/deliver/tmux counter39 with everyop<15 and2s postEnter<hold20 proves20wrappernotcontract-derived, NOTactualcause. OrdinaryactualguardedMCP sh exec preservesPID/fullbirth/PPID/finalargv/env/cwd/stdin/stdout; postreadywarning inknown0600file. Transienttestconfig deliberatelyunmanaged after originalconfigure verification; NOmanagedgrammar relaxation/reconfigure. PIPEcompletedroot+descendant causes0.3timeout, filesroot0samebytes/descendantalive, livetimeoutpartial preserved/fixturecleanup verified. ExistingNativeconnectstderr listener removed/drained on success: defaultSIDdebugfile availability/postreadyretention UNPROVED, no logwalk. Proposed existingprivatehelpercatch legacywarning+oneoptional closedphase/type/site/lastcallback/type tag, knownfile singleclosed parse -> existingfailurefacts; no MCPstdout/guard/budget/logger/query change. Source scope/equivalence ORIGINALreview first, then managerauthorisedminimumimplementation+coherent source review BEFOREactual. No product/test implementation edit orNative/newrun. Lastactual NOTACCEPTED7f51c6fd/allpriorfailures retained/028WORK016held/cycle gated.
+[Concrete pre-edit scope/equivalence plan](../../../probes/TASK-028/claude-message-channel-capture-plan.md), [valid39-second per-op composition](../../../probes/TASK-028/claude-message-composition.json), [ordinary guarded exec/stdio/pipe-root counters](../../../probes/TASK-028/claude-private-capture-plan.json), [pinned stderr sink source](../../../probes/TASK-028/claude-native-stderr-source.json). Manager scope: positive MESSAGE ONLY existingremainingcase deadline, notnewbiggernumber; same subprocess.run rootonly semantics/privatefile snapshot, no groupcleanup; otherCLI/negative windows/product15/globalcase380/holds/cleanup unchanged. Actualcommand/deliver/tmux counter39 with everyop<15 and2s postEnter<hold20 proves20wrappernotcontract-derived, NOTactualcause. OrdinaryactualguardedMCP sh exec preservesPID/fullbirth/PPID/finalargv/env/cwd/stdin/stdout; postreadywarning inknown0600file. Transienttestconfig deliberatelyunmanaged after originalconfigure verification; NOmanagedgrammar relaxation/reconfigure. PIPEcompletedroot+descendant causes0.3timeout, filesroot0samebytes/descendantalive, livetimeoutpartial preserved/fixturecleanup verified. ExistingNativeconnectstderr listener removed/drained on success: defaultSIDdebugfile availability/postreadyretention UNPROVED, no logwalk. Proposed existingprivatehelpercatch legacywarning+oneoptional closedphase/type/site/lastcallback/type tag, knownfile singleclosed parse -> existingfailurefacts; no MCPstdout/guard/budget/logger/query change. Source scope/equivalence ORIGINALreview first, then managerauthorisedminimumimplementation+coherent source review BEFOREactual. No product/test implementation edit orNative/newrun. Lastactual NOTACCEPTED7f51c6fd/allpriorfailures retained/028WORK016held/cycle gated.
 
 Plan source `85afc03b` delivered natively to manager/1 and original reviewer/1. First reviewer notification was definitively rejected for prompt budget; recipient was rediscovered/identity verified and shorter notification delivered successfully. Scope/equivalence confirmation pending; then minimum implementation is manager-authorized without another proposal/owner gate, followed by coherent source review before actual. No product/test implementation changes or Native resources launched.
 
@@ -5150,7 +5152,7 @@ Plan source `85afc03b` delivered natively to manager/1 and original reviewer/1. 
 ### Independent minimum capture-plan scope confirmation — reviewer/1
 
 Plan85afc03b SCOPE/EQUIVALENCE REVIEW PASS for minimumimplementation permanager;
-[review/evidence](../../../../probes/TASK-028/claude-capture-plan-review.md).
+[review/evidence](../../../probes/TASK-028/claude-capture-plan-review.md).
 Bothordinarycounters independently reproduce EXACTJSON against immutable9abd:
 actualMessage/deliver/Tmux39s allops<15/Entercleanup2<hold20; rootdonePIPEtimeout vs
 sameargv-topologyfilesroot0/descendantalive, liveroottimeout; guardedMCPexec
@@ -5167,7 +5169,7 @@ beforemanageractual. No implementationreview/actualacceptance yet; priorFAILs/
 
 ### Coherent minimum MESSAGE/Channels capture implemented — developer/1
 
-Manager implementation authorized after ORIGINAL scopePASS5d77697a for85af. [Source submission, exact codes/limitations/checks](../../../../probes/TASK-028/claude-private-capture-implementation.md), [whole5AST boundary controls](../../../../probes/TASK-028/claude-private-capture-source.json), [fresh distribution](../../../../probes/TASK-028/claude-private-capture-distribution.json). PositiveMESSAGEexpected0 ONLY existingcase remainder/no newclock/number; privateTemporaryFile subprocess.run root-only capture/sameargv cwd/env/group/input/text/timeoutkillreap; originalexceptions/partialbytes/errorpaths preserved. OtherCLI/negative/product15/casecapsuleholds/cleanup unchanged. ProductONLYchannel_server existingcatch5closedoptionalphase/type/site/lastcallback/type stderr AFTERexactlegacywarning; stdoutMCP/guards/bounds/outcomes same. Callbackpre-budgetfailure cannotoverwrite actuallastcallback. MacONLYtestexec redirect AFTERownexactconfigvalidate+unchanged check; finalguardPID/birth/PPID/argv/env/cwd/stdin/stdout same, transientunmanaged/no reconfigure/grammarrelax. FailureONLYsingleknown0600file boundedclosedparse intoexistingfacts;23numeric34bool/3cases4frames16KiB. 53newcases/173focusPASS1.81s/4501fullPASS125.13s18NativeDeselected61warnings90.92%; Ruffformat9/map/workflow/wholeAST PASS. Firstfull4500PASS1FAILoldpositiveCLI teststub lackeddeadline/output, updatedowningtest preservesnegativebound; priorfailures and initialsite/callback/fixture corrections recorded. Freshwheel498803cc/sdist8961547c all111runtimeexactBOTH/29isolateddistPASS. No Native/pushdispatch/newrun/actualcauseclaim; ORIGINAL coherent source review next BEFOREmanagerONEactual. Last7f51actual3FAIL/source935098e61eb/fourcomponentpasses retained/028WORK016held/cycle gated/LICENSEfac6/ownerpeerchanges preserved.
+Manager implementation authorized after ORIGINAL scopePASS5d77697a for85af. [Source submission, exact codes/limitations/checks](../../../probes/TASK-028/claude-private-capture-implementation.md), [whole5AST boundary controls](../../../probes/TASK-028/claude-private-capture-source.json), [fresh distribution](../../../probes/TASK-028/claude-private-capture-distribution.json). PositiveMESSAGEexpected0 ONLY existingcase remainder/no newclock/number; privateTemporaryFile subprocess.run root-only capture/sameargv cwd/env/group/input/text/timeoutkillreap; originalexceptions/partialbytes/errorpaths preserved. OtherCLI/negative/product15/casecapsuleholds/cleanup unchanged. ProductONLYchannel_server existingcatch5closedoptionalphase/type/site/lastcallback/type stderr AFTERexactlegacywarning; stdoutMCP/guards/bounds/outcomes same. Callbackpre-budgetfailure cannotoverwrite actuallastcallback. MacONLYtestexec redirect AFTERownexactconfigvalidate+unchanged check; finalguardPID/birth/PPID/argv/env/cwd/stdin/stdout same, transientunmanaged/no reconfigure/grammarrelax. FailureONLYsingleknown0600file boundedclosedparse intoexistingfacts;23numeric34bool/3cases4frames16KiB. 53newcases/173focusPASS1.81s/4501fullPASS125.13s18NativeDeselected61warnings90.92%; Ruffformat9/map/workflow/wholeAST PASS. Firstfull4500PASS1FAILoldpositiveCLI teststub lackeddeadline/output, updatedowningtest preservesnegativebound; priorfailures and initialsite/callback/fixture corrections recorded. Freshwheel498803cc/sdist8961547c all111runtimeexactBOTH/29isolateddistPASS. No Native/pushdispatch/newrun/actualcauseclaim; ORIGINAL coherent source review next BEFOREmanagerONEactual. Last7f51actual3FAIL/source935098e61eb/fourcomponentpasses retained/028WORK016held/cycle gated/LICENSEfac6/ownerpeerchanges preserved.
 
 Exact coherent implementation `2ecaf142` delivered through verified native messaging to original reviewer/1 and manager/1 after task update. All validation commands complete; source verdict pending before manager-selected actual. Future collector must use exact executed23numeric34bool schema; all past collectors FINALIZED. No Native resources, push or dispatch by developer.
 
@@ -5175,7 +5177,7 @@ Exact coherent implementation `2ecaf142` delivered through verified native messa
 ### Independent coherent private capture source acceptance — reviewer/1
 
 Exact2ecaf142 SOURCE REVIEW PASS under plan85af/5d scope;
-[review](../../../../probes/TASK-028/claude-private-capture-review.md).
+[review](../../../probes/TASK-028/claude-private-capture-review.md).
 Immutable4501PASS133.34/90.92%,173focus10.48/Ruffformat9/map/workflow/7controls+
 5wholeoriginalASTs PASS. Realordinaryroot/descriptor/liveroot/guardedMCPexec tests
 PASS; sameargs-input-group-env/text/error preserved/positiveMESSAGEONLY case
@@ -5209,7 +5211,7 @@ Developer/1 verified ONE47185306530 exact527441740cead8c0590080f0437908af7962af5
 
 ### Coherent private capture actual: 3 FAIL, Channels path localized — developer/1
 
-[Exact evidence/source mapping/limits](../../../../probes/TASK-028/hosted-intel-claude-private-capture/result.md), [agreement](../../../../probes/TASK-028/hosted-intel-claude-private-capture/agreement.json). ONE47185306530 exact52744174 attempt1/Mac144535515700FAIL/Linux144535517962skip. Artifact15764677683/solemacos-claude.json/ZIP1641B SHA631c828e14c62d9a329b1f83f3a3dd7161b61c1bfd5de3afff6c2cbcfdd4463d. 3tests3FAIL0error0skip/exit1/223.03s; ONEclosedstdout0unavailable/exactexecuted23numeric34boolemitterprojectionmatchesartifact. Raw45553B SHA23eff4768bef300dfae0bf398dccd52f7469c3da1735939aacb9f62b4e9ab7de private0600 verified; collectorFINALIZED NEVERrerun. NEWChannels phase3/type3/site5/null lastcallback/type = passedready+Ingress thenGitHarnessError at capture(budget.remaining()) expression, beforepublish; argumentexpiry VS capturebody/errorcode stillUNKNOWN, notparentparsercause. RegistrationFNFcall1/wait651/onboard672/MAIN0 persists. ImportedRuntimeError122=unexpectedMCPconsentoptions normalizedcounts notall1; failingframe/options notretained, no parserrelaxation. OrdinaryRuntimeError456=completedCLIresultmismatch, operation/exit/outputnotpubliclyretained; priorpositiveview/owner cache preserved, NOTmessage/delivery/rootcauseproof. Originalreviewer exactevidence next/no newfix/retry/run selected. AlloldFAIL/source527935098e61eb/fourcomponents retained/028WORK016held/cycle gated/LICENSEfac6/peerhistory preserved.
+[Exact evidence/source mapping/limits](../../../probes/TASK-028/hosted-intel-claude-private-capture/result.md), [agreement](../../../probes/TASK-028/hosted-intel-claude-private-capture/agreement.json). ONE47185306530 exact52744174 attempt1/Mac144535515700FAIL/Linux144535517962skip. Artifact15764677683/solemacos-claude.json/ZIP1641B SHA631c828e14c62d9a329b1f83f3a3dd7161b61c1bfd5de3afff6c2cbcfdd4463d. 3tests3FAIL0error0skip/exit1/223.03s; ONEclosedstdout0unavailable/exactexecuted23numeric34boolemitterprojectionmatchesartifact. Raw45553B SHA23eff4768bef300dfae0bf398dccd52f7469c3da1735939aacb9f62b4e9ab7de private0600 verified; collectorFINALIZED NEVERrerun. NEWChannels phase3/type3/site5/null lastcallback/type = passedready+Ingress thenGitHarnessError at capture(budget.remaining()) expression, beforepublish; argumentexpiry VS capturebody/errorcode stillUNKNOWN, notparentparsercause. RegistrationFNFcall1/wait651/onboard672/MAIN0 persists. ImportedRuntimeError122=unexpectedMCPconsentoptions normalizedcounts notall1; failingframe/options notretained, no parserrelaxation. OrdinaryRuntimeError456=completedCLIresultmismatch, operation/exit/outputnotpubliclyretained; priorpositiveview/owner cache preserved, NOTmessage/delivery/rootcauseproof. Originalreviewer exactevidence next/no newfix/retry/run selected. AlloldFAIL/source527935098e61eb/fourcomponents retained/028WORK016held/cycle gated/LICENSEfac6/peerhistory preserved.
 
 Exact actual evidence `e2ee979e` delivered through verified native messaging to original reviewer/1 and manager/1 after task update. Independent result assessment pending; no new fix/run selected and finalized collector not replayed.
 
@@ -5229,12 +5231,12 @@ worked but no fullNative/task/cycle acceptance or previouscauseclosure. Full
 bounded evidence in preparation; no retry/Native/productedit. Sources527/935/
 098e/61eb/fourcomponents/priorFAIL retained/TASK028WORK016held.
 
-Reviewer actual47185306530 final independent NOT ACCEPTED: [review/provenance](../../../../probes/TASK-028/claude-private-capture-actual-review.md) and JSON. Sources/priorFAIL/fourcomponents retained; no retry/product edit/actual acceptance. Append unstaged for peer metadata ownership.
+Reviewer actual47185306530 final independent NOT ACCEPTED: [review/provenance](../../../probes/TASK-028/claude-private-capture-actual-review.md) and JSON. Sources/priorFAIL/fourcomponents retained; no retry/product edit/actual acceptance. Append unstaged for peer metadata ownership.
 
 
 ### Minimum existing failure detail correction ready — developer/1
 
-Manager authorized direct diagnostic implementation after130abd33 actualNOTACCEPTED; [source trace/closed codes/files/validation/limits](../../../../probes/TASK-028/claude-failure-details-implementation.md), [whole4AST/5controls](../../../../probes/TASK-028/claude-failure-details-source.json), [fresh distribution](../../../../probes/TASK-028/claude-failure-details-distribution.json). CaptureFIRSTtrace directcodes uncertain_owner/history_conflict/invalid_environment/invalid_registration; metadata.observe wrapsownGit asMetadataUnknown. Existingchannelcatchtag nowclosedcode+deepestknownownedfile/line fromexistingTB64max/noquery/norepr; old5fields/warning/stdout/outcome unchanged. CLIexistingmismatch recordskind/op+expected/actual signedexit usingverbatimsharedtimeoutclassifier; originalerror/bounds/rootcapture unchanged. Existingmenu inspectedlines yields3exactnormalizedcounts0..40, sameparsergates/actions/no newframe. CachedcountsNOTauthority.33numeric34bool/3cases4frames16KiB; futurecollector CLIexitsmin-255 andmenu0, otherminima unchanged. 45newcases/223focusPASS1.37s/4546fullPASS121.82s18NativeDeselected61warnings90.96%; Ruffformat7/map/workflow/wholeAST PASS. Ruff2parentheses fixes afterfull assertedASTidentical+focusagain. Freshwheel d7a53e16/sdist864ae9bc ALL111runtimeexactBOTH/29isolateddistPASS. ORIGINAL coherent source review next/no Native/newrun/guessedfix; prior130abd actual3FAIL223.03/source527935098e61eb/fourcomponents retained/028WORK016held/cycle gated/LICENSEfac6/peerhistory preserved.
+Manager authorized direct diagnostic implementation after130abd33 actualNOTACCEPTED; [source trace/closed codes/files/validation/limits](../../../probes/TASK-028/claude-failure-details-implementation.md), [whole4AST/5controls](../../../probes/TASK-028/claude-failure-details-source.json), [fresh distribution](../../../probes/TASK-028/claude-failure-details-distribution.json). CaptureFIRSTtrace directcodes uncertain_owner/history_conflict/invalid_environment/invalid_registration; metadata.observe wrapsownGit asMetadataUnknown. Existingchannelcatchtag nowclosedcode+deepestknownownedfile/line fromexistingTB64max/noquery/norepr; old5fields/warning/stdout/outcome unchanged. CLIexistingmismatch recordskind/op+expected/actual signedexit usingverbatimsharedtimeoutclassifier; originalerror/bounds/rootcapture unchanged. Existingmenu inspectedlines yields3exactnormalizedcounts0..40, sameparsergates/actions/no newframe. CachedcountsNOTauthority.33numeric34bool/3cases4frames16KiB; futurecollector CLIexitsmin-255 andmenu0, otherminima unchanged. 45newcases/223focusPASS1.37s/4546fullPASS121.82s18NativeDeselected61warnings90.96%; Ruffformat7/map/workflow/wholeAST PASS. Ruff2parentheses fixes afterfull assertedASTidentical+focusagain. Freshwheel d7a53e16/sdist864ae9bc ALL111runtimeexactBOTH/29isolateddistPASS. ORIGINAL coherent source review next/no Native/newrun/guessedfix; prior130abd actual3FAIL223.03/source527935098e61eb/fourcomponents retained/028WORK016held/cycle gated/LICENSEfac6/peerhistory preserved.
 
 Exact coherent diagnostic source `e3437738` delivered through verified native messaging to original reviewer/1 and manager/1 after task update. Source verdict pending; validation commands complete/no Native resources launched. Future collector exact33numeric34bool with signed CLI exit minima and zero option counts; all old collectors FINALIZED.
 
@@ -5242,7 +5244,7 @@ Exact coherent diagnostic source `e3437738` delivered through verified native me
 ### Independent existing failure-details source acceptance — reviewer/1
 
 Exacte3437738 SOURCE REVIEW PASS;
-[review](../../../../probes/TASK-028/claude-failure-details-review.md).
+[review](../../../probes/TASK-028/claude-failure-details-review.md).
 Immutable4546PASS125.47/90.96%,223focus9.30/Ruffformat7/map/workflow/5controls+
 4wholeoriginalASTs PASS. Rebuiltartifacthashessame/all111runtimeexactBOTH/29distPASS.
 Existingerrorcode/ownedTB64site/CLIresult/sameframecounts only; predicates/actions/
@@ -5273,13 +5275,13 @@ Developer/1 verified ONE47192315086 exact5776f5f2eb2286aabe39a65c6879b0b9a1af00b
 
 ### Existing-detail actual: 3 FAIL, MESSAGE exit5/option counts1-1-0 — developer/1
 
-[Exact result/source/limits](../../../../probes/TASK-028/hosted-intel-claude-failure-details/result.md), [schema-minimum agreement](../../../../probes/TASK-028/hosted-intel-claude-failure-details/agreement.json). ONE47192315086 exact5776f5f2 attempt1/Mac144560866983FAIL/Linux144560869812skip. Art15768322313 soleJSON/ZIP1720 SHA c3ef2afc06441c39f47543b127aafd45698e5b5cde87df2ef3bfe8e6ebbdfab8.3tests3FAIL0error0skip/exit1/286.40s; ONEclosedstdout0unavailable/exact33numeric34bool/maxANDmin-sourceprojectionmatch. Raw46860B SHA dd799ffa799756098397724f66b3b1787b767508d7df744afce714bf3902d6ca private0600 verified/collectorFINAL NEVERrerun. Ordinarykind2/op4 expected0/actual5 = completedCoreMESSAGEtimeoutORuncertaindelivery, innerreason/admissionunknown, lastpositiveview/owner cacheNOTlaterproof. Importedcontroller139 originaloptionpredicate counts1/1/0, actualmissingthird-label/prefix/wrap/transientcause unknown, no input/parserrelaxation. ChannelslatestregFNFcall1/onboard672/wait651/MAIN0; ALL8tagfieldsNULL, knownfile parseracceptanceunavailable/reasonnotretained; doNOTcarrypriorphase3tagforward orclaimhelperneverran/formatterfailure. Prior130abdphase3evidence preserved. Originalreviewer resultassessment next/no newfix/retry/run selected; allpriorFAIL/source5776527935098e61eb/fourcomponents retained/028WORK016held/cycle gated/LICENSEfac6/peerhistory preserved.
+[Exact result/source/limits](../../../probes/TASK-028/hosted-intel-claude-failure-details/result.md), [schema-minimum agreement](../../../probes/TASK-028/hosted-intel-claude-failure-details/agreement.json). ONE47192315086 exact5776f5f2 attempt1/Mac144560866983FAIL/Linux144560869812skip. Art15768322313 soleJSON/ZIP1720 SHA c3ef2afc06441c39f47543b127aafd45698e5b5cde87df2ef3bfe8e6ebbdfab8.3tests3FAIL0error0skip/exit1/286.40s; ONEclosedstdout0unavailable/exact33numeric34bool/maxANDmin-sourceprojectionmatch. Raw46860B SHA dd799ffa799756098397724f66b3b1787b767508d7df744afce714bf3902d6ca private0600 verified/collectorFINAL NEVERrerun. Ordinarykind2/op4 expected0/actual5 = completedCoreMESSAGEtimeoutORuncertaindelivery, innerreason/admissionunknown, lastpositiveview/owner cacheNOTlaterproof. Importedcontroller139 originaloptionpredicate counts1/1/0, actualmissingthird-label/prefix/wrap/transientcause unknown, no input/parserrelaxation. ChannelslatestregFNFcall1/onboard672/wait651/MAIN0; ALL8tagfieldsNULL, knownfile parseracceptanceunavailable/reasonnotretained; doNOTcarrypriorphase3tagforward orclaimhelperneverran/formatterfailure. Prior130abdphase3evidence preserved. Originalreviewer resultassessment next/no newfix/retry/run selected; allpriorFAIL/source5776527935098e61eb/fourcomponents retained/028WORK016held/cycle gated/LICENSEfac6/peerhistory preserved.
 
 
 ### Independent existing-detail actual result — reviewer/1
 
 Actual47192315086 exact5776/attempt1 independently NOT ACCEPTED;
-[review](../../../../probes/TASK-028/claude-failure-details-actual-review.md).
+[review](../../../probes/TASK-028/claude-failure-details-actual-review.md).
 API/jobs/art15768322313 ZIP1720 SHAc3ef2afc/peerbyteequal/raw46860B0600 SHAdd799ffa/
 ONEexact33numeric34bool emitter projection including exit0/count0;3FAIL286.40.
 OrdinaryCoreMESSAGE completed expected0actual5; innerreason/admission unknown,
@@ -5294,7 +5296,7 @@ Exact actual evidence `27045510` delivered through verified native messaging to 
 
 ## Developer/1: existing failure text source submission
 
-Manager authorized direct test-only capture after actual47192315086 NOT ACCEPTED640c1ead. Retained-first audit found no recoverable CLI buffers, failing consent region or helper lines; no historical recovery/cause/fix claim. See [implementation and collector contract](../../../../probes/TASK-028/claude-existing-text-implementation.md) and [seven source controls](../../../../probes/TASK-028/claude-existing-text-source.json).
+Manager authorized direct test-only capture after actual47192315086 NOT ACCEPTED640c1ead. Retained-first audit found no recoverable CLI buffers, failing consent region or helper lines; no historical recovery/cause/fix claim. See [implementation and collector contract](../../../probes/TASK-028/claude-existing-text-implementation.md) and [seven source controls](../../../probes/TASK-028/claude-existing-text-source.json).
 
 Same-result exact fixed CLI status/transport/reason/error-code, same-frame filtered generated consent text and same-known-file status/safe helper lines now use one closed validator at BOTH artifact/stdout. Seven optional text fields; numeric33/boolean34/cases3/frames4/16KiB unchanged. No runtime, input predicates/actions, calls, deadlines, holds, I/O sites, workflows or current-spec changes. Runtime byte-identical accepted5776/e343; no package rebuild needed.
 
@@ -5306,7 +5308,7 @@ Original reviewer/1 coherent SOURCE review requested before manager ONEactual se
 ### Independent existing safe-text source acceptance — reviewer/1
 
 Exact84f9346c SOURCE REVIEW PASS;
-[review](../../../../probes/TASK-028/claude-existing-text-review.md).
+[review](../../../probes/TASK-028/claude-existing-text-review.md).
 Immutable4585PASS133.23/90.96%,154focus1.21/Ruffformat7/map/workflow/7controls+
 3wholeoriginalASTs PASS. Runtime bytes exact5776/e343: no rebuild needed.
 FixedCLIresult/sameframefilteredgeneratedmenu/knownfile status+safelines ONLY;
@@ -5341,7 +5343,7 @@ Manager selected ONE actual47201818103 exact5343acb34220da427bac0636b5be8431c0e5
 
 ### Developer/1: existing-text actual47201818103 failed result submission
 
-Exact5343acb34220da427bac0636b5be8431c0e56463 attempt1/workflow_dispatch, Mac144595264211FAIL/Linux144595266948directskip.3tests3FAIL0error0skip/exit1/217.18s. Evidence [result](../../../../probes/TASK-028/hosted-intel-claude-existing-text/result.md), agreement, executed schema/source mapping/provenance and sole report retained. Artifact15774090308 ZIP2012B SHA3152f64b32a408c4d308becbcea28a083b7440188376a2ea48187553efbd2b68. Private raw45716B SHA2859781ae86d08b960a3a636a31ff6ea9d66ffab1dde8fe0433773328b059816 verified0600; no raw copied. Fresh collector FINALIZED NEVERrerun.
+Exact5343acb34220da427bac0636b5be8431c0e56463 attempt1/workflow_dispatch, Mac144595264211FAIL/Linux144595266948directskip.3tests3FAIL0error0skip/exit1/217.18s. Evidence [result](../../../probes/TASK-028/hosted-intel-claude-existing-text/result.md), agreement, executed schema/source mapping/provenance and sole report retained. Artifact15774090308 ZIP2012B SHA3152f64b32a408c4d308becbcea28a083b7440188376a2ea48187553efbd2b68. Private raw45716B SHA2859781ae86d08b960a3a636a31ff6ea9d66ffab1dde8fe0433773328b059816 verified0600; no raw copied. Fresh collector FINALIZED NEVERrerun.
 
 ONE closed stdout/zero unavailable; exact executed emitter+pure nine constants/three-helper validator matches artifact; seven text fields both boundaries,33numeric34bool/signed-zero minima/3cases4frames16KiB verified. No Native fixture imports or projection calls. Ordinary completed MESSAGE expected0/actual5, uncertain/tmux/exact text pasted; submission unverified: source safe(message) refused after paste-buffer returned and before this invocation Enter. Specific subpredicate/physical cause unknown; no retry authority. Imported RuntimeError141, header passed/counts1/1/0; safe sameframe region retains header+first2 expected labels+footer. Filtered region cannot reconstruct unrecognized third/selector/wrapping/transient cause. Channels current tag-found, phase3/type3/site5/code1/file1/line120, null lastcallback/type: direct Budget.remaining expiry at capture expression, ready+Ingress reached, publication not reached this failure path. Argument versus inner capture expiry/physical duration cause remain unknown; no last callback refusal is not proof callback never entered. Prior cached positive/metadata state does not prove later delivery/helper rejection.
 
@@ -5351,7 +5353,7 @@ Original reviewer independent actual evidence assessment requested next; manager
 ### Independent existing-text actual result — reviewer/1
 
 Actual47201818103 exact5343/attempt1 independently NOT ACCEPTED;
-[review](../../../../probes/TASK-028/claude-existing-text-actual-review.md).
+[review](../../../probes/TASK-028/claude-existing-text-actual-review.md).
 API/jobs/art15774090308ZIP2012SHA3152f64b/peerbyteequal/raw45716B0600SHA2859781a/
 ONEexactemitter+pure9constants3helpers atBOTHtextboundaries;3FAIL217.18. Ordinary
 MESSAGE0to5 uncertain/tmux/textpastedsubmissionunverified: safe(message) refused
@@ -5366,7 +5368,7 @@ No reviewerproductedit/Native/newrun; manager sourcecounterdirection received.
 
 ### Developer/1: positive MESSAGE PTY correction and owned caller source submission
 
-Manager authorized minimal TEST correction after ordinary actual View/_message_command counter, plus pinned menu source analysis and bounded existing owned traceback retention. Actual47201818103 remains NOT ACCEPTED0a3bbbec/3FAIL217.18s, no retry. See [implementation/counters/verification](../../../../probes/TASK-028/claude-pump-chain-implementation.md), [PTY counter](../../../../probes/TASK-028/claude-message-pty.json), [pinned menu/renderer facts](../../../../probes/TASK-028/claude-consent-source.json), [five source controls](../../../../probes/TASK-028/claude-pump-chain-source.json) and [distribution](../../../../probes/TASK-028/claude-pump-chain-distribution.json).
+Manager authorized minimal TEST correction after ordinary actual View/_message_command counter, plus pinned menu source analysis and bounded existing owned traceback retention. Actual47201818103 remains NOT ACCEPTED0a3bbbec/3FAIL217.18s, no retry. See [implementation/counters/verification](../../../probes/TASK-028/claude-pump-chain-implementation.md), [PTY counter](../../../probes/TASK-028/claude-message-pty.json), [pinned menu/renderer facts](../../../probes/TASK-028/claude-consent-source.json), [five source controls](../../../probes/TASK-028/claude-pump-chain-source.json) and [distribution](../../../probes/TASK-028/claude-pump-chain-distribution.json).
 
 Same ordinary actor262144B/requester0.6s/callback2s: no pump exit5/actor1, exact accepted Pi pump and corrected Claude pump exit0/actor0/all workers joined/actual View normal close. Positive MESSAGE ONLY one callback worker +main-thread existing View.pump; no-view direct, Pi join/error precedence, original args/input/env/cwd/root/group/filecapture/deadlines unchanged. No input/guard/parser/Enter/delivery semantics relaxation; counter proves fixture liveness defect/mechanism, not hosted cause.
 
@@ -5378,7 +5380,7 @@ Verification4602 PASS120.06s/90.95%,18 Native deselected/61 warnings;186 focused
 ### Independent MESSAGE pump/owned chain source acceptance — reviewer/1
 
 Exact013f06cd SOURCE REVIEW PASS;
-[review](../../../../probes/TASK-028/claude-pump-chain-review.md).
+[review](../../../probes/TASK-028/claude-pump-chain-review.md).
 Immutable4602PASS128.66/90.95%,186focus10.00/Ruffformat7/map/workflow/5controls PASS.
 IndependentactualView PTY no-pump5/1 vsPi0/0 vsClaude0/0/samebounds/normalclose;
 pinneddata+Renderer3labels/index2/zero input verified. Not hostedcause/menuproof.
@@ -5413,7 +5415,7 @@ Manager selected ONE actual47206733910 exactb56c1dd70c1a95f22c6892e3bf8133b0ee55
 
 ### Developer/1: MESSAGE-pump actual47206733910 failed result submission
 
-Exactb56c1dd70c1a95f22c6892e3bf8133b0ee5541a8 attempt1/workflow_dispatch, Mac144612861004FAIL/Linux144612863538directskip.3tests3FAIL0error0skip/exit1/232.26s. [Evidence/result](../../../../probes/TASK-028/hosted-intel-claude-message-pump/result.md), agreement, executed schema/source mapping/provenance and sole report preserved. Artifact15776301339 ZIP2031B SHA4d4e00796e1820c6fa57dfcb04408bc11a9d9cd4c81412e002e706d5bc641add; private46365B0600 hash78649e0806735f1dc47e378103de77a8de9d0802038e23f35b5a0a1ff5507314 verified. Collector FINALIZED NEVERrerun.
+Exactb56c1dd70c1a95f22c6892e3bf8133b0ee5541a8 attempt1/workflow_dispatch, Mac144612861004FAIL/Linux144612863538directskip.3tests3FAIL0error0skip/exit1/232.26s. [Evidence/result](../../../probes/TASK-028/hosted-intel-claude-message-pump/result.md), agreement, executed schema/source mapping/provenance and sole report preserved. Artifact15776301339 ZIP2031B SHA4d4e00796e1820c6fa57dfcb04408bc11a9d9cd4c81412e002e706d5bc641add; private46365B0600 hash78649e0806735f1dc47e378103de77a8de9d0802038e23f35b5a0a1ff5507314 verified. Collector FINALIZED NEVERrerun.
 
 ONE closed stdout/zero unavailable; exact executed emitter+pure9constants3helpers matches artifact, chain-containing helper line validated at BOTH boundaries;33numeric34bool7text/signed-zero minima/3cases4frames16KiB. OrdinaryRuntimeError525 MESSAGE0->5 uncertain/tmux/exact text pasted; submission unverified persists with pump installed: same safe(message) refusal after paste before this invocation Enter, precise predicate/physical cause unknown/no retry. Accepted ordinary counter remains fixture evidence, not hosted cause/fix proof. ImportedRuntimeError178 header passed/counts1/1/0/same filtered header+2labels+footer; actual third/selection/renderer unknown, no menu change. Channelscurrent tag3/3/5/code1file1line120 with complete ownedchain [[10,163],[1,120]]: OUTER serve budget.remaining argument expired BEFORE capture entry; ready+Ingress reached, no capture/publish callback this failure path, null lastcallback/type. This now distinguishes pre-call expiry; previous deepest-only run remains ambiguous.
 
@@ -5423,7 +5425,7 @@ Pre-call time consumer remains unknown. Source152-163 includes HARNESSES import/
 ### Independent MESSAGE-pump actual result — reviewer/1
 
 Actual47206733910 exactb56/attempt1 independently NOT ACCEPTED;
-[review](../../../../probes/TASK-028/claude-message-pump-actual-review.md).
+[review](../../../probes/TASK-028/claude-message-pump-actual-review.md).
 API/jobs/art15776301339ZIP2031SHA4d4e0079/peerbyteequal/raw46365B0600SHA78649e08/
 ONEexactpurevalidator+emitter BOTHboundaries/3FAIL232.26. Channelscompleteowned
 chain[[10,163],[1,120]] PROVESouterserve argumentBudgetexpiry BEFOREcaptureentry,
@@ -5438,7 +5440,7 @@ Native/newrun/fix selected byreview.
 
 ### Developer/1: fixed-loopback bind and incomplete generated-menu wait source submission
 
-Manager directly authorized numeric Ingress correction after ordinary resolver counter, then narrow incomplete-menu wait after actual Renderer counter; no new proposal gate. Prior actual47206733910 remains NOT ACCEPTEDcdfdca90/3FAIL232.26s. See [implementation/counters/verification](../../../../probes/TASK-028/claude-ingress-menu-implementation.md), [Ingress lookup counter](../../../../probes/TASK-028/claude-ingress-lookup.json), [paste/menu source-counter facts](../../../../probes/TASK-028/claude-paste-menu.json), [source controls](../../../../probes/TASK-028/claude-ingress-source.json), [distribution](../../../../probes/TASK-028/claude-ingress-bind-distribution.json).
+Manager directly authorized numeric Ingress correction after ordinary resolver counter, then narrow incomplete-menu wait after actual Renderer counter; no new proposal gate. Prior actual47206733910 remains NOT ACCEPTEDcdfdca90/3FAIL232.26s. See [implementation/counters/verification](../../../probes/TASK-028/claude-ingress-menu-implementation.md), [Ingress lookup counter](../../../probes/TASK-028/claude-ingress-lookup.json), [paste/menu source-counter facts](../../../probes/TASK-028/claude-paste-menu.json), [source controls](../../../probes/TASK-028/claude-ingress-source.json), [distribution](../../../probes/TASK-028/claude-ingress-bind-distribution.json).
 
 Ordinary actual Ingress inherited HTTPServer getfqdn: controlled16s lookup consumes unchanged15s pubbudget before capture; forbidden lookup fails construction. Minimal override calls same TCPServer.bind then sets numeric server_name/server_port from bound address; no lookup, same socket/listen/path/port/identity/budgets/HTTP Handler200 unavailable/normal close. No hosted DNS timing attribution.
 
@@ -5452,7 +5454,7 @@ Final4622PASS119.39s90.95%/18NativeDeselected61warnings;266focusPASS3.50s/20newt
 ### Independent loopback/incomplete-menu source acceptance — reviewer/1
 
 Exact99454a1f SOURCE REVIEW PASS;
-[review](../../../../probes/TASK-028/claude-ingress-menu-review.md).
+[review](../../../probes/TASK-028/claude-ingress-menu-review.md).
 Immutable4622PASS125.39/90.95%,266focus11.14/Ruffformat4/map/workflow/6controls
 PASS;111runtimeexactBOTH/rebuilthashessame/29distPASS. Independent realIngress
 slow/forbiddenlookup controls oldfail/newcapturepublish/same15budget +HTTP200/
@@ -5488,7 +5490,7 @@ Manager ONEactual47212874287 exact22889b185db8ed238ccac40cd9e1281dfac5ec72; API 
 
 ### Developer/1: numeric-ingress/menu actual47212874287 one pass/two failures submission
 
-Exact22889b185db8ed238ccac40cd9e1281dfac5ec72 attempt1/workflow_dispatch, Mac144634599375FAIL/Linux144634602417directskip.3tests1PASS2FAIL0error0skip/exit1/227.00s. [Evidence/result](../../../../probes/TASK-028/hosted-intel-claude-ingress-menu/result.md), agreement, case-status/executed source/schema/provenance and sole report preserved. Artifact15777716921 ZIP1615B SHA9590eea6e0f8faf4e37bd5068d65ace080066f710bd0b77d31b23a29313ae046; private42305B0600 SHA12abebfe7db3e77234985a97e5acd84ab26931c7b73b51943a117ec8ad53d014 verified. Collector FINALIZED NEVERrerun. ONEclosedstdout0unavailable/exactexecuted emitter+pure9constants3helpers matches artifact;33numeric34bool7text/minmax/3cases4frames16KiB.
+Exact22889b185db8ed238ccac40cd9e1281dfac5ec72 attempt1/workflow_dispatch, Mac144634599375FAIL/Linux144634602417directskip.3tests1PASS2FAIL0error0skip/exit1/227.00s. [Evidence/result](../../../probes/TASK-028/hosted-intel-claude-ingress-menu/result.md), agreement, case-status/executed source/schema/provenance and sole report preserved. Artifact15777716921 ZIP1615B SHA9590eea6e0f8faf4e37bd5068d65ace080066f710bd0b77d31b23a29313ae046; private42305B0600 SHA12abebfe7db3e77234985a97e5acd84ab26931c7b73b51943a117ec8ad53d014 verified. Collector FINALIZED NEVERrerun. ONEclosedstdout0unavailable/exactexecuted emitter+pure9constants3helpers matches artifact;33numeric34bool7text/minmax/3cases4frames16KiB.
 
 Channels test_channels_existing_tui PASSED: identified from exact manifest-selected ordinary/Channels/imported order, closed F.F progress, two exact failed IDs and counts, not merely missing failurefacts. Existing Darwin functional automatic-end/history/worker0/normalNativeexit-beforefixturecleanup assertions held. This is subcase evidence, not full Claude/task/cycle acceptance. Prior outer Budget expiry remains prior evidence; current success does not prove historical hosted DNS timing.
 
@@ -5500,7 +5502,7 @@ Original reviewer independent actual assessment requested next; manager exact re
 ### Independent Channels subcase acceptance; full actual still failed — reviewer/1
 
 Actual47212874287 exact22889b18/attempt1: qualified Channels ACCEPTED, fullClaude
-NOT ACCEPTED; [review](../../../../probes/TASK-028/claude-ingress-menu-actual-review.md).
+NOT ACCEPTED; [review](../../../probes/TASK-028/claude-ingress-menu-actual-review.md).
 API/jobs/art15777716921ZIP1615SHA9590eea6/peerbyteequal/raw42305B0600SHA12abebfe/
 ONEexactpurevalidator+emitter bothboundaries. Exactexecutedselector+manifest/F.F/
 failedIDs/counts3tests2fail1pass0error0skip227.00 identifyChannelsPASS. Original
@@ -5516,7 +5518,7 @@ UNSTAGED preservepeer metadata; no reviewerproductedit/Native/run.
 
 ### Developer/1: entire dialog/later comparison and remaining-only source submission
 
-Manager authorized retaining ENTIRE bounded generated menu including unknown labels/selectors/spacing, existing cleanup snapshot comparison, and exact existing pytest selector through directMac boundary. Channels qualified subcase ACCEPTEDc8493ec7 preserved; avoid replay absent relevant change. FullClaude/task/cycle still incomplete. See [implementation/collector contract](../../../../probes/TASK-028/claude-complete-content-implementation.md), [old-filter vs entire-region/late comparison counter](../../../../probes/TASK-028/claude-complete-content.json), [actual Workspace/Processes/confinement pytest selection](../../../../probes/TASK-028/claude-remaining-selection.json), [six whole source controls](../../../../probes/TASK-028/claude-complete-content-source.json).
+Manager authorized retaining ENTIRE bounded generated menu including unknown labels/selectors/spacing, existing cleanup snapshot comparison, and exact existing pytest selector through directMac boundary. Channels qualified subcase ACCEPTEDc8493ec7 preserved; avoid replay absent relevant change. FullClaude/task/cycle still incomplete. See [implementation/collector contract](../../../probes/TASK-028/claude-complete-content-implementation.md), [old-filter vs entire-region/late comparison counter](../../../probes/TASK-028/claude-complete-content.json), [actual Workspace/Processes/confinement pytest selection](../../../probes/TASK-028/claude-remaining-selection.json), [six whole source controls](../../../probes/TASK-028/claude-complete-content-source.json).
 
 Retained-first current artifact/private raw has no rawscreen/payload/thirdlabel; no historical recovery. New mcp region includes ALL rows between exact unique synthetic header/footer,2..16lines/2048UTF8bytes/120chars512bytes perline; unknown rows/blanks/spacing kept, no label allowlist, outside chat/config excluded. Invalid/missing/duplicate/reversed/oversize regions unavailable, never truncated. Both artifact/stdout exact same validation. Existing cleanup text+fields now project cli_later_snapshot against known last MESSAGE payload; SAME existing fields call adds4geometry fields/no new query/time. ExplicitLATER flag, separate fields/text reads/nonstable/notrejection/neverinputauthority. No rawpayload/chat/config/IDs/path; only dimensions/row/cursor/payload/border/footer/matcher comparisons plus bounded generated footer under known lowerborder. Optional comparison fault preserves oldfacts.
 
@@ -5530,7 +5532,7 @@ Future freshcollector TENpureconstants including_MCP_FOOTER +same3helpers+emitte
 ### Independent complete-content/remaining-selector source acceptance — reviewer/1
 
 Exactf08d2260 SOURCE REVIEW PASS;
-[review](../../../../probes/TASK-028/claude-complete-content-review.md).
+[review](../../../probes/TASK-028/claude-complete-content-review.md).
 Immutable4645PASS125.81/90.95%,139focus8.05/Ruffformat6/map/workflow/6controls PASS.
 Runtime+Channels exact228/no rebuild. Independent contentcounter old4/new8whole
 boundedmenu/outsideexcluded; laterexistingcleanup comparisons explicitlyNOT
@@ -5568,7 +5570,7 @@ Manager ONE remaining actual47220523200 exact3d1d84a1795a2aa734cfce11025ce3436aa
 
 ### Developer/1: remaining-only complete-content actual47220523200 failed result submission
 
-Exact3d1d84a1795a2aa734cfce11025ce3436aa6899a attempt1/workflow_dispatch, Mac144661253077FAIL/Linux144661255550directskip.2selected2FAIL1deselected0error0skip/exit1/108.61s. [Evidence/result](../../../../probes/TASK-028/hosted-intel-claude-remaining-content/result.md), case-status/source mapping/agreement/schema/provenance/sole JSON retained. Exact source selector/manifest/two failed IDs/FF/counts verify ordinary+imported selected, Channelsc849 DESELECTED/notreplayed. Artifact15781986035 ZIP1878B SHA202f8de2bf6bed14470373229fb3e243710d26030298011376781eb66ced316f; private43376B0600 SHA0dacc614642eb84e831512f9eb02b13235e7834e13212371f5003f01bb0938cc verified. Collector FINALIZED NEVERrerun. ONEclosedstdout0unavailable/exactTENconstants3helpers+emitter matches artifact/eightfields bothbounds+33numeric34bool/minima/3case4frame16KiB.
+Exact3d1d84a1795a2aa734cfce11025ce3436aa6899a attempt1/workflow_dispatch, Mac144661253077FAIL/Linux144661255550directskip.2selected2FAIL1deselected0error0skip/exit1/108.61s. [Evidence/result](../../../probes/TASK-028/hosted-intel-claude-remaining-content/result.md), case-status/source mapping/agreement/schema/provenance/sole JSON retained. Exact source selector/manifest/two failed IDs/FF/counts verify ordinary+imported selected, Channelsc849 DESELECTED/notreplayed. Artifact15781986035 ZIP1878B SHA202f8de2bf6bed14470373229fb3e243710d26030298011376781eb66ced316f; private43376B0600 SHA0dacc614642eb84e831512f9eb02b13235e7834e13212371f5003f01bb0938cc verified. Collector FINALIZED NEVERrerun. ONEclosedstdout0unavailable/exactTENconstants3helpers+emitter matches artifact/eightfields bothbounds+33numeric34bool/minima/3case4frame16KiB.
 
 ImportedRuntimeError179 full10line generated menu now retains Core warning native integration did not confirm init; configure its first-start hook or extension where expected third option absent, plus source disclaimer/first2labels/footer/blanks. Literal matches launch.py490-491/init-unconfirmed warning source. Narrow wait correctly refuses this unsupported warning context; exact terminal write/repaint timing/selection/init cause remain unproven. Concrete terminal diagnostic interference source lead, no guessed label/selection fix. Prior filtered artifacts not rewritten.
 
@@ -5580,7 +5582,7 @@ Original reviewer independent actual assessment requested next; manager exact re
 ### Independent remaining-case actual result — reviewer/1
 
 Actual47220523200 exact3d1/attempt1 independently NOT ACCEPTED;
-[review](../../../../probes/TASK-028/claude-remaining-content-actual-review.md).
+[review](../../../probes/TASK-028/claude-remaining-content-actual-review.md).
 API/jobs/art15781986035ZIP1878SHA202f8de2/peerbyteequal/raw43376B0600SHA0dacc614/
 ONEexactTENconstant3helper+emitter/BOTHboundaries. FF/IDs/workflowselector/counts
 2selected2FAIL1ChannelsDESELECTED108.61 verified; acceptedChannelsc849 preserved.
@@ -5596,7 +5598,7 @@ Native/run/fixselectedbyreview.
 
 ### Developer/1: Mac Core stderr-object capture and bounded late composer source submission
 
-Manager authorized minimum fixture-only bootstrap after ordinary warning/menu counter, explicitly acknowledging changed outer CoreOSargv, preserving Native argv/environment/stdio/profile/topology/warning semantics and product unchanged. Prior remaining47220523200 remains NOT ACCEPTEDf6d5a8c3/2FAIL108.61s. See [implementation/equivalence](../../../../probes/TASK-028/claude-core-capture-implementation.md), [warning/menu counter](../../../../probes/TASK-028/claude-launch-warning.json), [actual Core entry counter](../../../../probes/TASK-028/claude-core-capture-entry.json), [full pinned paste handler facts](../../../../probes/TASK-028/claude-full-paste-handler.json), [five source controls](../../../../probes/TASK-028/claude-core-capture-source.json).
+Manager authorized minimum fixture-only bootstrap after ordinary warning/menu counter, explicitly acknowledging changed outer CoreOSargv, preserving Native argv/environment/stdio/profile/topology/warning semantics and product unchanged. Prior remaining47220523200 remains NOT ACCEPTEDf6d5a8c3/2FAIL108.61s. See [implementation/equivalence](../../../probes/TASK-028/claude-core-capture-implementation.md), [warning/menu counter](../../../probes/TASK-028/claude-launch-warning.json), [actual Core entry counter](../../../probes/TASK-028/claude-core-capture-entry.json), [full pinned paste handler facts](../../../probes/TASK-028/claude-full-paste-handler.json), [five source controls](../../../probes/TASK-028/claude-core-capture-source.json).
 
 Ordinary actual View/Renderer childpaints complete menu, parentemits exact Corewarning whilecursoronthird: sharedTTY warningreplacesrow/strictparserrefuses; PythonstderrOBJECT separated to0600file preserveswarning+index2. Child stdin/out/err allTTY, parent/group/cwd/env relations andnormalexits0 preserved; terminalinput0/Native0, not hostedtiming proof. Maclaunch SAMEPython-I-B bootstrap/contextlib.redirect_stderr/file/runpy._run_module_as_main, no dup2/newprocess/env/Nativeplan change. OUTERCorephysicalargv changes -m->-c explicitly; actualMain argv0installedorigin/tail/namespace/spec/flags/cwd/stdout/exit0or2 match, stderrbytes preservedprivate600. Native13argumenthelper/ownership guards/runtime sourceexact3d1d. RootfileFDclosed-by-existingclose_fds=True tochildren; inheritedfd2 remainsPTY. Linux-original-m/phase/socket/attach/group/budgets unchanged.
 
@@ -5608,7 +5610,7 @@ ExistingLATERcleanup capture now retains ENTIREcomposer rows between nearestknow
 ### Independent Core stream bootstrap/late composer source acceptance — reviewer/1
 
 Exact83b5cac5 SOURCE/EQUIVALENCE REVIEW PASS;
-[review](../../../../probes/TASK-028/claude-core-capture-review.md).
+[review](../../../probes/TASK-028/claude-core-capture-review.md).
 Immutable4658PASS125.74/90.95%,123focus1.26/Ruffformat4/map/workflow/5controls PASS.
 Independent actualCorehelp0/error2 mainargv/origin/tail/name/spec/flags/cwd/stdout/
 exit exact/stderrprivate600; OUTEROSargv-mto-c explicitlychanged/no wholeglobals
@@ -5646,7 +5648,7 @@ Manager ONEactual47227977676 exact8400259ba864de3526e6961e4ade78996583f456; API 
 
 ### Developer/1: Core-capture remaining actual47227977676 FAILED
 
-Exact8400259ba864de3526e6961e4ade78996583f456 attempt1/Mac144687230882FAIL/directLinux144687232664skip. [Evidence](../../../../probes/TASK-028/hosted-intel-claude-core-capture/result.md):2selected2FAIL1Channelsdeselected/0errors/skips/exit1/105.33s. ONEclosedstdout0unavailable/exact10constants3helpers+emitter/eightfieldsbothboundaries/33numeric34bool/minima/3case4frame16KiB; artifact/stdout equality, soleJSON/digests/raw0600 verified. CollectorFINALIZED NEVERrerun.
+Exact8400259ba864de3526e6961e4ade78996583f456 attempt1/Mac144687230882FAIL/directLinux144687232664skip. [Evidence](../../../probes/TASK-028/hosted-intel-claude-core-capture/result.md):2selected2FAIL1Channelsdeselected/0errors/skips/exit1/105.33s. ONEclosedstdout0unavailable/exact10constants3helpers+emitter/eightfieldsbothboundaries/33numeric34bool/minima/3case4frame16KiB; artifact/stdout equality, soleJSON/digests/raw0600 verified. CollectorFINALIZED NEVERrerun.
 
 Both ordinary/imported completed MESSAGE expected0/actual5 atcontroller577, uncertain/tmux/textpasted submissionunverified; safe(message) refuses before this invocationEnter/no retry. Imported now beyond prior menu toMESSAGE, not full imported acceptance. ExistingLATERcomposer regions retain literal ASCII ^[[200~payload^[[201~ aroundbothknownpayloads; no collapsedplaceholder. Cursor26vs19/23vs16 each+7 suffix; exactrows/cursor/matcherFALSE/bordersTRUE/knownmanualfooter. Separatecleanupreads AFTERfailure/metadata/beforekill, notatomic/originalreject/authority. Exact original subpredicate/timing/transportconversion stillunproven; do not stripmarkers/relaxmatcher. Originalreviewer independentactual assessment and managernextsourcelead pending. No sourcefix/Native/pushdispatch/retry/acceptance. PriorFAIL/sourceacceptances/Channelsc849fourpasses/028WORK016held/fullClaudegate/LICENSEfac6/ownerpeer preserved.
 
@@ -5654,7 +5656,7 @@ Both ordinary/imported completed MESSAGE expected0/actual5 atcontroller577, unce
 ### Independent Core-capture remaining actual — reviewer/1
 
 Actual47227977676 exact8400/attempt1 independently NOT ACCEPTED;
-[review](../../../../probes/TASK-028/claude-core-capture-actual-review.md).
+[review](../../../probes/TASK-028/claude-core-capture-actual-review.md).
 API/jobs/art15784183428ZIP1694SHA66414660/peerbyteequal/raw46430B0600SHA4219155e/
 ONEexactTENconst3helpers+emitter BOTHboundaries/FF2selected2FAIL1Channelsdeselected
 105.33 verified. BothcurrentMESSAGE577 expected0actual5/postpastesaferefusal/no
@@ -5670,7 +5672,7 @@ TASK028WORK016held retained. AppendUNSTAGED preservepeer metadata/product/LICENS
 
 ### Developer/1: verified tmux control sanitation correction ready for original source review
 
-Manager minimum-correction scope; [coherent source/counters](../../../../probes/TASK-028/tmux-sanitize-implementation.md), [verification](../../../../probes/TASK-028/tmux-sanitize-verification.json). Existing hosted installlog proves tmux3.7c; upstream3.7c defaultvis escapes storedESC, -S raw; old3.3a raw/no-S. Actual_same _run bytecounter6Mac3.8/4Linux3.3a bothmodes provesconversionat tmux receiver boundary; rawconditional-p confirmsoldexplicitframefence. StaticpinnedNativeINPUT mode2004/chunkstate facts/hashes retained, actualbranchunknown.
+Manager minimum-correction scope; [coherent source/counters](../../../probes/TASK-028/tmux-sanitize-implementation.md), [verification](../../../probes/TASK-028/tmux-sanitize-verification.json). Existing hosted installlog proves tmux3.7c; upstream3.7c defaultvis escapes storedESC, -S raw; old3.3a raw/no-S. Actual_same _run bytecounter6Mac3.8/4Linux3.3a bothmodes provesconversionat tmux receiver boundary; rawconditional-p confirmsoldexplicitframefence. StaticpinnedNativeINPUT mode2004/chunkstate facts/hashes retained, actualbranchunknown.
 
 Productone list-commands paste-buffer query BEFOREbuffer/input; adds-S onlyadvertised, elseoriginal-r. Unknownsyntax unavailable/noinput; no versionguess/newdependency/cache/retry/-p. Originalframe/payloadcontrols/three safechecks/realowner/pane/foreground/postpasteuncertainty/separateEnter/cleanup/budgets unchanged. WholeASTrestore5controls/allother runtime/Nativehelpers/fixtures/Channels/runner/selector/workflow/specsexact. Fullsend realordinaryPTY4Mac+4Linux PASS exactframe/bothmodes/Enterseparate/refusalnoEnter/cleanup; counter-onlypsutilnewPTYmaprefresh explicitlyqualified, noguardreplacement.
 
@@ -5679,7 +5681,7 @@ Productone list-commands paste-buffer query BEFOREbuffer/input; adds-S onlyadver
 
 ### Independent tmux raw-framing source review — reviewer/1
 
-SOURCE ACCEPTED41e1d29b; [review](../../../../probes/TASK-028/tmux-sanitize-review.md).
+SOURCE ACCEPTED41e1d29b; [review](../../../probes/TASK-028/tmux-sanitize-review.md).
 Immutable4664PASS125.50s/90.95%;70focused0.65s/Ruffformat4/mapworkflow/5controls;
 freshbuild29dist/111runtimeexactBOTH/hashes match. Independent Mac3.8 byte6/send4
 and Linux3.3a byte4/send4 PASS exactframe/bothmodes/realowner/separateEnter/refusal
@@ -5717,7 +5719,7 @@ ManagerONEactual47234202727 exact7b27dbc4fa6bb64364e4ffefc589017a96fcbd08 APIhea
 ### Independent raw-framing actual assessment — reviewer/1
 
 Qualified imported-context ACCEPTED; ordinary/fullClaude NOT ACCEPTED.
-[Review](../../../../probes/TASK-028/tmux-sanitize-actual-review.md).
+[Review](../../../probes/TASK-028/tmux-sanitize-actual-review.md).
 Actual47234202727 exact7b27/attempt1/Mac144708863118FAIL/Linux144708865752skip;
 art15788681994ZIP1251SHA294bbc82/peerbyteequal/raw0600 39919SHAa3183156/
 ONEexactpureTENconstants3helpers+emitter BOTHboundaries. Exactselection/F./sole
@@ -5734,14 +5736,14 @@ AppendUNSTAGED preserve/include peer metadata.
 
 ### Developer/1: raw-framing remaining actual47234202727 finalized
 
-[Evidence](../../../../probes/TASK-028/hosted-intel-claude-tmux-raw/result.md):exact7b27dbc4fa6bb64364e4ffefc589017a96fcbd08 attempt1/Mac144708863118FAIL/Linux144708865752directskip;2tests1PASS1FAIL1Channelsdeselected/0errors/skips/exit1/159.41s. F./soleordinaryfailedID/counts/exactselection jointly proveimportPASS, originalreviewer qualifiedACCEPT9eb26189. ONEclosedstdout0unavailable/exact10constants3helpers+emitter/eightfieldsbothbounds/33numeric34bool/minima/3case4frame16KiB; digest/soleJSON/raw39919B0600SHAa3183156 verified. CollectorFINALIZED NEVERrerun.
+[Evidence](../../../probes/TASK-028/hosted-intel-claude-tmux-raw/result.md):exact7b27dbc4fa6bb64364e4ffefc589017a96fcbd08 attempt1/Mac144708863118FAIL/Linux144708865752directskip;2tests1PASS1FAIL1Channelsdeselected/0errors/skips/exit1/159.41s. F./soleordinaryfailedID/counts/exactselection jointly proveimportPASS, originalreviewer qualifiedACCEPT9eb26189. ONEclosedstdout0unavailable/exact10constants3helpers+emitter/eightfieldsbothbounds/33numeric34bool/minima/3case4frame16KiB; digest/soleJSON/raw39919B0600SHAa3183156 verified. CollectorFINALIZED NEVERrerun.
 
 OrdinaryAssertionError1048 atone-shotresumed_content_visible afterfreshdelivery/reply/sync/normalexit/timerdeath/sameSIDnewlabel/capturedhomeresume; actualhistoryrows/user-replysubpredicate/timing unretained. No guessedcosmetic/async cause; postresume canonicalequality/clear/finalend notverified. Importpositiveexacttestoracles qualifiednormalimportexit0/prefixes/receivingcontext/admissionreuse/noforcedcleanup, noindividualsuccessreceipts retained. Manager nextSOURCE assess existingfailedscreen/source, boundedsynthetichistory+predicates ifmissing, ordinaryONLYselector excludingimport+Channels afterreview. No Native/retry/fix/acceptancehere. Peerappendpreserved/Channelsc849/fourpasses/028WORK016held/fullClaudegate/LICENSEfac6/ownerpeer intact.
 
 
 ### Developer/1: same-frame resume diagnostics and ordinary-only selection ready for review
 
-Manager authorized SOURCE aftercurrentordinary1048; [coherent packet](../../../../probes/TASK-028/claude-resume-diagnostics-implementation.md)/[verification](../../../../probes/TASK-028/claude-resume-diagnostics-verification.json). No historicalrows/subpredicate/timing retained inexistingraw/report; no guessedwhitespace/async fix. SAMEone screen atoriginalassertionsite, optionalsuppressed resume_history computesoriginaluser/reply/exact flags+threesynthetictokenpresence; originalmatcher/assertion/deadline unchanged. Onlyfixedsynthetictokenrowsprefix<=16nonalnum/suffixwhitespace retainedverbatim,6rows2048B/120chars512B each; outsideconfig/chat/path refused, oversizeNone/no truncation. Sameclosedvalidator BOTHoutputs/newnested9thfield/11constants4purehelpers+emitter;33numeric34bool/minima/3case4frame16KiB unchanged. No addedquery/input/wait/callback/authority.
+Manager authorized SOURCE aftercurrentordinary1048; [coherent packet](../../../probes/TASK-028/claude-resume-diagnostics-implementation.md)/[verification](../../../probes/TASK-028/claude-resume-diagnostics-verification.json). No historicalrows/subpredicate/timing retained inexistingraw/report; no guessedwhitespace/async fix. SAMEone screen atoriginalassertionsite, optionalsuppressed resume_history computesoriginaluser/reply/exact flags+threesynthetictokenpresence; originalmatcher/assertion/deadline unchanged. Onlyfixedsynthetictokenrowsprefix<=16nonalnum/suffixwhitespace retainedverbatim,6rows2048B/120chars512B each; outsideconfig/chat/path refused, oversizeNone/no truncation. Sameclosedvalidator BOTHoutputs/newnested9thfield/11constants4purehelpers+emitter;33numeric34bool/minima/3case4frame16KiB unchanged. No addedquery/input/wait/callback/authority.
 
 ExistingMacexactquotedselection seam now-k test_owned_core_ordinary;1selected2acceptedcasesdeselected. Defaults/allotherclient/suite/Linux/cycle scrub unchanged; import9eb+Channelsc849 notreplay. ActualWorkspace/Processes/confinementpytest6cases PASS, realView3ordinaryframes distinguishASCII/NBSP/missingreply, NOTactualcauseproof.7wholeASTcontrols allruntime/acceptedcapsules/helpers/profile/spec/budgets exact.4684PASS120.31s90.95%/18NativeDeselected61warnings;127focus0.91s/20new/Ruffformat5/mapworkflowPASS. InitialoneinvalidTABtestexpectation/sys.path/Ruff findings correctedwithoutproductconstraint. Runtimeunchanged/no rebuild;acceptedbfe59637/89b24523/111BOTH29dist preserved. CoherentoriginalSOURCEreview BEFOREmanagerordinaryONLYactual. NoNative/developerpushdispatch/retry/acceptance; alloldcollectorsFINALIZED/priorFAILs/fourcomponents/028WORK016held/fullClaudegate/LICENSEfac6/ownerpeer intact.
 
@@ -5753,7 +5755,7 @@ Reviewer native report: d7e3456c source/7AST/3View/6selection/151focused pass; i
 
 ### Independent resume diagnostics source review — reviewer/1
 
-SOURCE ACCEPTEDd7e3456c; [review](../../../../probes/TASK-028/claude-resume-diagnostics-review.md).
+SOURCE ACCEPTEDd7e3456c; [review](../../../probes/TASK-028/claude-resume-diagnostics-review.md).
 Immutable fresh locked externalvenv4684PASS131.19s90.95%/151focus8.30/Ruffformat5/
 mapworkflow/7controls/3realView/6confinedselection PASS; original sameframeassertion
 preserved even diagnosticerrors. New9thfield pure11constants4helpers BOTHboundaries;
@@ -5797,7 +5799,7 @@ No Native/dispatch/retry/acceptance; import9eb/Channelsc849 preserved. Appenduns
 
 ### Developer/1: ordinary-only resume history actual47238021284 finalized
 
-[Evidence](../../../../probes/TASK-028/hosted-intel-claude-resume-history/result.md):exact87ab8525ecfc425c7b11e50fe1b4e8047d947e81 attempt1/Mac144722074827FAIL/Linux144722076531directskip;1selected1FAIL2acceptedcasesdeselected/0errors/skips/exit1/131.75s. ONEclosedstdout0unavailable/exact11constants4helpers+emitter/NINEfieldsbothbounds/33numeric34bool/minima/3case4frame16KiB; soleJSON/digest/raw39762B0600SHA1bdbdb82 verified. CollectorFINALIZED NEVERrerun. APIsteps[] despiteartifact/testoutput: not noexecution/infraerror proof.
+[Evidence](../../../probes/TASK-028/hosted-intel-claude-resume-history/result.md):exact87ab8525ecfc425c7b11e50fe1b4e8047d947e81 attempt1/Mac144722074827FAIL/Linux144722076531directskip;1selected1FAIL2acceptedcasesdeselected/0errors/skips/exit1/131.75s. ONEclosedstdout0unavailable/exact11constants4helpers+emitter/NINEfieldsbothbounds/33numeric34bool/minima/3case4frame16KiB; soleJSON/digest/raw39762B0600SHA1bdbdb82 verified. CollectorFINALIZED NEVERrerun. APIsteps[] despiteartifact/testoutput: not noexecution/infraerror proof.
 
 OrdinaryAssertionError1052 SAMEassertionscreen: userblockTRUE/replyrowFALSE/exactFALSE; allthreesynthetictokensTRUE. Retainedverbatimrows userASCIIprompt+exactcontinuation and `⏺ TASK012_FIXED_REPLY`. ActualU+23FAassistantmarker differsrequiredU+25CF●; exactreplytextpresent. Concretefixturemarker mismatch/subpredicate nowproven, NOTmissinghistory/asynccause; do notrewritepriorunretainedrun. Freshdelivery/reply/sync/normalexit/timerdeath/sameSIDnewlabel/capturedhomeresume reached; postassertcanonicalequality/clear/finalend notverified. Originalreviewer currentactualassessment/manager minimumsourcelead preservebothknownmarkers+exactcontent/userblock/allgates beforeanyordinaryactual. No fix/Native/retry/acceptancehere. Import9eb/Channelsc849/fourpasses notreplayed/028WORK016held/fullClaudegate/LICENSEfac6/ownerpeer preserved.
 
@@ -5805,7 +5807,7 @@ OrdinaryAssertionError1052 SAMEassertionscreen: userblockTRUE/replyrowFALSE/exac
 ### Independent ordinary resume-history actual — reviewer/1
 
 Actual47238021284 exact87ab/attempt1 NOT ACCEPTED;
-[review](../../../../probes/TASK-028/claude-resume-history-actual-review.md).
+[review](../../../probes/TASK-028/claude-resume-history-actual-review.md).
 Mac144722074827FAIL/Linux144722076531skip/art15790220954ZIP1410SHA8f8cee9c/
 peerbyteequal/raw0600 39762SHA1bdbdb82/ONEpure11constants4helpers+emitter BOTHbounds.
 F/soleordinaryfailedID/1FAIL2deselected131.75 verified. SAMEassertion1052 userblock
@@ -5820,7 +5822,7 @@ import9eb/Channelsc849/fourpasses/priorFAILs preserved/fullClaudecycle gated/
 
 ### Developer/1: observed assistant marker clarification ready for original source review
 
-Manager explicitlyauthorized minor test clarification after actual47238021284 NOTACCEPTEDbd5f0fb5: [source/counters](../../../../probes/TASK-028/claude-resume-marker-implementation.md)/[verification](../../../../probes/TASK-028/claude-resume-marker-verification.json). Only resumed_content_visible assistantpredicate and diagnosticproducer now accept knownU+23FA+legacyU+25CF withEXACTsamefixedreply. Originaluserblock, samecapturedframe/assertion, deadline/input andsubsequentcanonical/clearSID/resumeend/prefix/lifecyclegates exact. No change document/productreq/runtime/wait/whitespacebroadening. Exactretainedcurrentactualrows now satisfycorrectedhelper; evidence/oldfalseflags neverrewritten.
+Manager explicitlyauthorized minor test clarification after actual47238021284 NOTACCEPTEDbd5f0fb5: [source/counters](../../../probes/TASK-028/claude-resume-marker-implementation.md)/[verification](../../../probes/TASK-028/claude-resume-marker-verification.json). Only resumed_content_visible assistantpredicate and diagnosticproducer now accept knownU+23FA+legacyU+25CF withEXACTsamefixedreply. Originaluserblock, samecapturedframe/assertion, deadline/input andsubsequentcanonical/clearSID/resumeend/prefix/lifecyclegates exact. No change document/productreq/runtime/wait/whitespacebroadening. Exactretainedcurrentactualrows now satisfycorrectedhelper; evidence/oldfalseflags neverrewritten.
 
 4690PASS121.70s90.95%/18NativeDeselected61warnings;133focus8.65s/6addedcases/Ruffformat3/mapworkflow7ASTcontrols4realViewcasesPASS. Bothknownmarkers pass; unknownmarker/wrongreply/trailingtext/leadingalteration fail; NBSPuser/missingcontent stayfalse. Runtimeunchanged/no rebuild/acceptedbfe59637+89b24523/111BOTH29dist preserved. Same11constants4helpers+emitter/NINEfields33numeric34bool/minima/3case4frame16KiB; alloldcollectorsFINALIZED/ordinaryONLYselector unchanged. Independentactualreviewpeerappend preserved; coherentoriginalSOURCEreview BEFOREmanagerordinaryactual. NoNative/developerpushdispatch/retry/acceptance; import9eb/Channelsc849/fourpasses NOreplay/028WORK016held/fullClaudegate/LICENSEfac6/ownerpeerintact.
 
@@ -5828,7 +5830,7 @@ Manager explicitlyauthorized minor test clarification after actual47238021284 NO
 ### Independent assistant marker source review — reviewer/1
 
 SOURCE ACCEPTED99d7ed2f;
-[review](../../../../probes/TASK-028/claude-resume-marker-review.md).
+[review](../../../probes/TASK-028/claude-resume-marker-review.md).
 Immutablefreshlocked4690PASS126.50s90.95%/157focus0.66/Ruffformat3/mapworkflow/
 7source4realView PASS. Only historicalreply marker+matchingdiagnostic allow observed
 U+23FA andknownU+25CF with exactwholefixedreply; exactuser/alllaterhistory-clear-
@@ -5862,14 +5864,14 @@ ManagerONEactual47239923355 exact53d976085d048f99b0bd572a516ec057d07289be; direc
 
 ### Developer/1: observed-marker ordinary actual47239923355 PASS submitted for independent assessment
 
-[Evidence](../../../../probes/TASK-028/hosted-intel-claude-resume-marker/result.md):exact53d976085d048f99b0bd572a516ec057d07289be attempt1/Mac144728640020SUCCESS/Linux144728641246directskip;1PASS2acceptedcasesdeselected/0failures/errors/skips/exit0/132.35s. Exactselection/./positivecounts proveordinaryPASS, noindividualsuccessreceipts retained. Reportfailurefacts[]/0closedfailurestdout0unavailable/exact11constants4helpers+emitter/NINEfieldsbothbounds/33numeric34bool/minima/3case4frame16KiB; artifact15791242356ZIP530SHA04aae571/report23099a34/raw35655B0600SHAf81ad8c8 verified. InitialcollectorABORTEDjobs-list502beforeANYsave; freshdirect-run+individual-known-jobAPIcollector savedONCE FINALIZED NEVERrerun/purevalidatorsidentical/noNative retry.
+[Evidence](../../../probes/TASK-028/hosted-intel-claude-resume-marker/result.md):exact53d976085d048f99b0bd572a516ec057d07289be attempt1/Mac144728640020SUCCESS/Linux144728641246directskip;1PASS2acceptedcasesdeselected/0failures/errors/skips/exit0/132.35s. Exactselection/./positivecounts proveordinaryPASS, noindividualsuccessreceipts retained. Reportfailurefacts[]/0closedfailurestdout0unavailable/exact11constants4helpers+emitter/NINEfieldsbothbounds/33numeric34bool/minima/3case4frame16KiB; artifact15791242356ZIP530SHA04aae571/report23099a34/raw35655B0600SHAf81ad8c8 verified. InitialcollectorABORTEDjobs-list502beforeANYsave; freshdirect-run+individual-known-jobAPIcollector savedONCE FINALIZED NEVERrerun/purevalidatorsidentical/noNative retry.
 
 Positiveexacttest/controller/capsule oracles enforcefreshdelivery/reply/sync/normalexit/timerdeath, sameSIDnewlabel/capturedhomeresume/exacthistory, canonicalequality, clearSIDchange+originalownerrefusal/descriptorpreserved, resumednormalexit0/finalprefix/originalsourceSID, noforcedcleanup/knownremaining[], exact2mockrequests main+title. Independentoriginalreviewer currentactualassessment next; developerdoesnotaccept task/fullClaude/sharedcycle/allmodes. Sourcefix99d/sourceaccept53/priorFAIL/oldfalsefacts preserved. Import9eb/Channelsc849/fourpasses notreplayed. No newsource/tests/Native/developerpushdispatch/retry/acceptance;028WORK016held/fullClaudecyclegatependingindependentreview/LICENSEfac6/ownerpeer intact.
 
 
 ### Developer/1: minimum existing Mac shared-cycle job source ready for review
 
-Managerauthorized nextSOURCEscope afterordinary47239923355PASS/pendingindependentverdict; [coherent source](../../../../probes/TASK-028/mac-cycle-job-implementation.md)/[verification](../../../../probes/TASK-028/mac-cycle-job-verification.json)/[remainingAC/docs reconciliation plan](../../../../probes/TASK-028/mac-cycle-completion-plan.md). ExistingdirectMacjob (samekey/no newjob) nowonealreadyacceptedea273172/b6cdf24e cycle, existing provision_native --client all5pins, run_native --client codex --suite cycle, reportmacos-cycle, approved50min. RemovedonlytemporaryClaudePYTEST_ADDOPTS forwarding+env/unusedClaudehosts amendment; build/reinstall/hostedguards/confinement/actions/defaults retained. WholeLinuxall5+cycle110/CIreleaseconditions/matrix/workflows exact. No componentacceptancecasereplay/newinputs/matrix/budgetredesign. Entirecyclefixture/provider/protocol/wire/timinghelper byteequalacceptedea273.
+Managerauthorized nextSOURCEscope afterordinary47239923355PASS/pendingindependentverdict; [coherent source](../../../probes/TASK-028/mac-cycle-job-implementation.md)/[verification](../../../probes/TASK-028/mac-cycle-job-verification.json)/[remainingAC/docs reconciliation plan](../../../probes/TASK-028/mac-cycle-completion-plan.md). ExistingdirectMacjob (samekey/no newjob) nowonealreadyacceptedea273172/b6cdf24e cycle, existing provision_native --client all5pins, run_native --client codex --suite cycle, reportmacos-cycle, approved50min. RemovedonlytemporaryClaudePYTEST_ADDOPTS forwarding+env/unusedClaudehosts amendment; build/reinstall/hostedguards/confinement/actions/defaults retained. WholeLinuxall5+cycle110/CIreleaseconditions/matrix/workflows exact. No componentacceptancecasereplay/newinputs/matrix/budgetredesign. Entirecyclefixture/provider/protocol/wire/timinghelper byteequalacceptedea273.
 
 4693PASS120.35s90.95%/18NativeDeselected61warnings;261focus8.75s/Ruffformat3/mapworkflow6wholecontrolsPASS. Existingprovisionfakes nowverifycompletefiveentrymanifest/4lockedcalls+AGY/exactOSarch onbothOS; realWorkspace inheritedselector scrub andinsidecycleunique-node bothOS tests,nochildNative. Runtime/provisioner/pins/components/helpers/profiles/specsexact/no rebuild/bfe59637+89b24523/111BOTH29dist preserved. OriginalordinaryactualverdictANDcoherentcyclesourcereview required BEFOREmanagerONEactual. Reconciliationpreparedonly/publicsupportdocs+checkboxes notchanged. NoNative/developerpushdispatch/retry/taskacceptance; import9eb/Channelsc849/fourpasses/priorFAILs preserved/028WORK016held/LICENSEfac6/ownerpeer intact.
 
@@ -5877,7 +5879,7 @@ Managerauthorized nextSOURCEscope afterordinary47239923355PASS/pendingindependen
 ### Independent ordinary actual acceptance — reviewer/1
 
 Qualified ordinary actual47239923355 exact53d97608 attempt1 ACCEPTED;
-[review](../../../../probes/TASK-028/claude-resume-marker-actual-review.md).
+[review](../../../probes/TASK-028/claude-resume-marker-actual-review.md).
 Mac144728640020SUCCESS/Linux144728641246skip/art15791242356ZIP530SHA04aae571/
 peerbyteequal/raw0600 35655SHAf81ad8c8/dot1PASS2deselected132.35/0failerror skip/exit0.
 Exactsource/manifest/selector/counts verified;0failurefacts/stdout, noindividualsuccess
@@ -5893,7 +5895,7 @@ cycle dispatch/taskclosure. TaskappendUNSTAGED preserve/include peer metadata.
 ### Independent Mac cycle job source review — reviewer/1
 
 SOURCE ACCEPTED1567e37f;
-[review](../../../../probes/TASK-028/mac-cycle-job-review.md).
+[review](../../../probes/TASK-028/mac-cycle-job-review.md).
 Immutablefreshlocked4693PASS126.50s90.95%/261focus1.31/Ruffformat3/mapworkflow/
 6sourcecontrols PASS. ExistingMacjob only all5pins+onecycle/currentwheel/50min;
 retiredClaudeenv/hosts; original confinement/guards retained. EntireLinux110job,
@@ -5938,7 +5940,7 @@ ManagerONEactual47243278851 exactc97eafea57e4e71efca99d17fbe1538362d1059e APIhea
 
 ### Developer/1: ONE Mac shared cycle47243278851 FAILED finalized
 
-[Evidence](../../../../probes/TASK-028/hosted-intel-shared-cycle/result.md):exactc97eafea57e4e71efca99d17fbe1538362d1059e attempt1/Mac144739207389FAIL/Linux144739209383directskip;1selected1FAIL0errors/skips/deselected/exit1/154.73s. Art15793175121ZIP957SHA721d4de0/reporta1a0fc62/raw46806B0600SHA61c745d8 verified, soleJSON/fivepins/Node/exacthead/source/selection. Actualcycle schema6failureobservationkeys+boundedgenericfacts, noClaudeemittercontract/producerorfixtureimport. CollectorFINALIZED savedONCE NEVERrerun.
+[Evidence](../../../probes/TASK-028/hosted-intel-shared-cycle/result.md):exactc97eafea57e4e71efca99d17fbe1538362d1059e attempt1/Mac144739207389FAIL/Linux144739209383directskip;1selected1FAIL0errors/skips/deselected/exit1/154.73s. Art15793175121ZIP957SHA721d4de0/reporta1a0fc62/raw46806B0600SHA61c745d8 verified, soleJSON/fivepins/Node/exacthead/source/selection. Actualcycle schema6failureobservationkeys+boundedgenericfacts, noClaudeemittercontract/producerorfixtureimport. CollectorFINALIZED savedONCE NEVERrerun.
 
 TimeoutErrorcycle_controller351/waitcall766/cycle_phases4/stagestarting => ORDERindex3 Pi initialself.current registration/owner/live/receiving-idle wait, NOTtopreportclientCodex failure. providerMAIN2/AUX0/rejections0/controllerexit1/forcedcleanupTRUE. Earlier3phases sourceordering reachedordinaryclose/receivinghistoryappend gates; no individual receipts/fullcyclepass. Pi positivecurrent/receivingMAIN not reached; last_currenterror/code/Piprobe/TUI frame unretained, exact failedsubpredicate/rootcauseUNKNOWN. NormalAgy/finalCodex not reached, forcedcleanupnotnormalpass/knownremainingnotretained. No guessedfix/budgetincrease/Native/retry/acceptance. Originalrevieweractualassessment+managernextsourcecounter scope aftertask/evidence. Allfivequalifiedcomponentpasses/priorFAIL/sourceacceptances/timings1362/1427/1542/Mac50/028WORK016held/completionplanpreparatory/LICENSEfac6/ownerpeer preserved.
 
@@ -5946,7 +5948,7 @@ TimeoutErrorcycle_controller351/waitcall766/cycle_phases4/stagestarting => ORDER
 ### Independent shared Mac cycle actual — reviewer/1
 
 Actual47243278851 exactc97 attempt1 NOT ACCEPTED;
-[review](../../../../probes/TASK-028/mac-shared-cycle-actual-review.md).
+[review](../../../probes/TASK-028/mac-shared-cycle-actual-review.md).
 Mac144739207389FAIL/Linux144739209383skip/art15793175121ZIP957SHA721d4de0/
 peerbyteequal/raw0600 46806SHA61c745d8/5pinsNode/sourcegeneric6fieldschema verified.
 F/solemappedcycle/1FAIL0skiperror0deselected154.73/exit1. Timeout351/wait766/
@@ -5961,12 +5963,12 @@ cycleNOTaccepted/028WORK016held/LICENSEintact. AppendUNSTAGED peerinclude.
 
 ### Developer/1: same-cycle ordinary Pi probe/pump counter demonstrated fixture liveness gap
 
-Managerfocusedsourcecounter scope afteractual47243278851 NOTACCEPTEDa3bd0a64. [Initialordinarycounter](../../../../probes/TASK-028/cycle-pi-probe-pump-initial.json)/check_cycle_pi_probe_pump.py: FROZENexactc97 Cycle.current/receiving_idle +actualCycle.View, controlledregistration/adapterboundary, actualCore protocol.exchange/extension snapshot/listen/close inordinaryNode26ARM syntheticSDK(noPiSDK/client).1MiBstdoutbaseline15sprobe callbackonce returnsUNKNOWN/currentNone whilepumpstops; acceptedstandalonePiworker+pump onSAMEcyclemethods returnsSAMEsession/idle withSAME15s; wrongowner staysunknown. All3normalactor0/socketremoved/workerjoined/inputwrites0. Nativehostedcause remainsUNKNOWN/controlledcounternotplatformacceptance. Existingretainedraw haszero last_current_error/code/last_probe occurrences; scalarreportdrops them/frameunretained, no guessedcontents/diagnosticwidening. Nextminimumtest-onlysourcereuse accepted single-view worker/pump forPi receivingprobeonly, preservingcallbackonce/results/errors/join/requesttimeout/casedeadline/input/allguards, originalsource review beforeanycycleactual. No product/budgetchange/Native/retry.
+Managerfocusedsourcecounter scope afteractual47243278851 NOTACCEPTEDa3bd0a64. [Initialordinarycounter](../../../probes/TASK-028/cycle-pi-probe-pump-initial.json)/check_cycle_pi_probe_pump.py: FROZENexactc97 Cycle.current/receiving_idle +actualCycle.View, controlledregistration/adapterboundary, actualCore protocol.exchange/extension snapshot/listen/close inordinaryNode26ARM syntheticSDK(noPiSDK/client).1MiBstdoutbaseline15sprobe callbackonce returnsUNKNOWN/currentNone whilepumpstops; acceptedstandalonePiworker+pump onSAMEcyclemethods returnsSAMEsession/idle withSAME15s; wrongowner staysunknown. All3normalactor0/socketremoved/workerjoined/inputwrites0. Nativehostedcause remainsUNKNOWN/controlledcounternotplatformacceptance. Existingretainedraw haszero last_current_error/code/last_probe occurrences; scalarreportdrops them/frameunretained, no guessedcontents/diagnosticwidening. Nextminimumtest-onlysourcereuse accepted single-view worker/pump forPi receivingprobeonly, preservingcallbackonce/results/errors/join/requesttimeout/casedeadline/input/allguards, originalsource review beforeanycycleactual. No product/budgetchange/Native/retry.
 
 
 ### Developer/1: demonstrated Pi cycle callback-pump correction ready for original source review
 
-Managerfocusedcounter+minimumtest-onlycorrection authorized; [coherent source](../../../../probes/TASK-028/cycle-pi-probe-pump-implementation.md)/[verification](../../../../probes/TASK-028/cycle-pi-pump-verification.json)/[initialcounter](../../../../probes/TASK-028/cycle-pi-probe-pump-initial.json)/[correctedcounter](../../../../probes/TASK-028/cycle-pi-probe-pump.json). Cycle receiving_idle ONLYPi reusesacceptedunchanged single-view _with_pty_pump helper; exactboundprobe/ProbeRequest/session/registrationpath/positive residual evaluatedonce originalorder. Otherprobes synchronous/Claudebranch/result/current/owner/live/idleguards unchanged. Callbackonce/exactreturn/SAMEerrors/callbackerrorprecedence/mainonlyexistingpump/joinbeforeexit preserved; no extraNativequery/input/deadline/retry/framework.
+Managerfocusedcounter+minimumtest-onlycorrection authorized; [coherent source](../../../probes/TASK-028/cycle-pi-probe-pump-implementation.md)/[verification](../../../probes/TASK-028/cycle-pi-pump-verification.json)/[initialcounter](../../../probes/TASK-028/cycle-pi-probe-pump-initial.json)/[correctedcounter](../../../probes/TASK-028/cycle-pi-probe-pump.json). Cycle receiving_idle ONLYPi reusesacceptedunchanged single-view _with_pty_pump helper; exactboundprobe/ProbeRequest/session/registrationpath/positive residual evaluatedonce originalorder. Otherprobes synchronous/Claudebranch/result/current/owner/live/idleguards unchanged. Callbackonce/exactreturn/SAMEerrors/callbackerrorprecedence/mainonlyexistingpump/joinbeforeexit preserved; no extraNativequery/input/deadline/retry/framework.
 
 Frozenactualc97 current/receiving_idle+actualCycle.View withordinaryNode26ARM syntheticSDK/actualextension+CoreRPC:1MiBbaseline15s UNKNOWN vsacceptedstandalonepattern/currentcorrected SAMEsessionIDLE; wrongownerunknown underboth. Fiveactorsexit0/socketremoved/workersjoined/inputwrites0. Descriptor/adapterboundarycontrolled, NOTactualIntelSDK/platform/hostedcauseproof. Existingraw hasno lastcurrenterror/code/probefields/frame, no inventeddiagnostics. Nativeactual47243278851 staysNOTACCEPTEDa3bd0a64/forcedcleanupTRUE; no historicalcauseclaim.
 
@@ -5976,7 +5978,7 @@ Frozenactualc97 current/receiving_idle+actualCycle.View withordinaryNode26ARM sy
 ### Independent cycle Pi probe pump source review — reviewer/1
 
 SOURCE ACCEPTEDdf5f6bed;
-[review](../../../../probes/TASK-028/cycle-pi-pump-review.md).
+[review](../../../probes/TASK-028/cycle-pi-pump-review.md).
 Immutablefreshlocked4705PASS125.46s90.95%/280focus1.50/Ruffformat2/mapworkflow/
 6controls5ordinaryNodeactors PASS. Pi-only existingprobe callbackonce/SAMErequest/
 original15s andresidual/acceptedhelper mainpump workerjoin; otherharness/Claude/
@@ -6020,7 +6022,7 @@ ManagerONEactual47249399398 exact9fde28fce5b1299e494697689642314b7c1ae03c APIhea
 
 ### Developer/1: Pi-pump cycle successor47249399398 failed earlier at Claude empty input
 
-[Evidence](../../../../probes/TASK-028/hosted-intel-shared-cycle-pi-pump/result.md):exact9fde28fce5b1299e494697689642314b7c1ae03c attempt1/Mac144760944667FAIL/Linux144760947233skip;1selected1FAIL0errors/skips/deselected/exit1/118.47s. Art15798796152ZIP959SHAd00cbf4c/report01db99d9/raw47987B0600SHA74d88319 verified; actualcycle6obs/genericfacts/source/fivepins/Node/head/member/count selection. CollectorFINALIZED saveONCE NEVERrerun.
+[Evidence](../../../probes/TASK-028/hosted-intel-shared-cycle-pi-pump/result.md):exact9fde28fce5b1299e494697689642314b7c1ae03c attempt1/Mac144760944667FAIL/Linux144760947233skip;1selected1FAIL0errors/skips/deselected/exit1/118.47s. Art15798796152ZIP959SHAd00cbf4c/report01db99d9/raw47987B0600SHA74d88319 verified; actualcycle6obs/genericfacts/source/fivepins/Node/head/member/count selection. CollectorFINALIZED saveONCE NEVERrerun.
 
 Timeout352/wait443/2phaserows/registered => Claudeindex1 enter claude_empty_input BEFOREMAIN paste; MAIN0/AUX0/reject0/controllerexit1/forcedcleanupTRUE. Originalcurrent/owner/nativeidle/canonicalmapping returned, not visibleinputproof; initialCodexsourceclose/checkpoint passedpartially/no individualreceipt. Actualframe/cursor/guard-subpredicate unretained/rootcauseUNKNOWN; no inferredmodal/geometry/Corewarning/repaint/fix/budgetincrease. LaterOC/Pi/Agy/finalCodex not reached; newPipump callback notassessedthisactual, previousPiFAILa3/counterqualification unchanged. Originalreviewercurrentactualassessment+managernextSOURCEscope aftertask/evidence; noNative/retry/productchange/acceptance. Allfivecomponents/timings/priorFAIL/sourceacceptances/028WORK016held/LICENSEfac6/ownerpeer preserved.
 
@@ -6028,7 +6030,7 @@ Timeout352/wait443/2phaserows/registered => Claudeindex1 enter claude_empty_inpu
 ### Independent successor cycle actual — reviewer/1
 
 Actual47249399398 exact9fde attempt1 NOT ACCEPTED;
-[review](../../../../probes/TASK-028/mac-shared-cycle-pi-pump-actual-review.md).
+[review](../../../probes/TASK-028/mac-shared-cycle-pi-pump-actual-review.md).
 Mac144760944667FAIL/Linux144760947233skip/art15798796152ZIP959SHAd00cbf4c/
 peerbyteequal/raw0600 47987SHA74d88319/5pinsNode/generic6keys/F/solecycle1FAIL
 118.47exit1. Timeout352/wait443/2rows registered => Claudeindex1 empty-inputwait
@@ -6042,7 +6044,7 @@ preserved/cycleNOTaccepted028WORK016held/LICENSEintact. AppendUNSTAGED peerinclu
 
 ### Developer/1: same-observation Claude cycle diagnostics ready for source review
 
-[Implementation and reproduction](../../../../probes/TASK-028/cycle-claude-diagnostics-implementation.md), [ordinary counter](../../../../probes/TASK-028/cycle-claude-observation.json), [whole-source controls](../../../../probes/TASK-028/cycle-claude-diagnostics-source.json), [verification](../../../../probes/TASK-028/cycle-claude-diagnostics-verification.json). Manager-authorized test-only preservation of existing controlled Claude frame, original cursor/seven empty-input flags and cached current-error/code/probe through existing cycle artifact. Empty short circuit queries no cursor; original guard/return and capture/input/query/deadlines unchanged. Closed collector-only pure validator, idempotent shape; explicit invalid/oversize rows unavailable under unchanged16KiB bound, no blind truncation. Cached fields explicitly non-atomic.
+[Implementation and reproduction](../../../probes/TASK-028/cycle-claude-diagnostics-implementation.md), [ordinary counter](../../../probes/TASK-028/cycle-claude-observation.json), [whole-source controls](../../../probes/TASK-028/cycle-claude-diagnostics-source.json), [verification](../../../probes/TASK-028/cycle-claude-diagnostics-verification.json). Manager-authorized test-only preservation of existing controlled Claude frame, original cursor/seven empty-input flags and cached current-error/code/probe through existing cycle artifact. Empty short circuit queries no cursor; original guard/return and capture/input/query/deadlines unchanged. Closed collector-only pure validator, idempotent shape; explicit invalid/oversize rows unavailable under unchanged16KiB bound, no blind truncation. Cached fields explicitly non-atomic.
 
 Actual Cycle.View/parser with five ordinary Python parent/child actors: clean/separate-Python-stderr pass; shared exact warning/cursor/modal fail with retained distinct facts. All normal0/all child FDs TTY/zero input/zero Native. This proves diagnostics, not actual47249399398 warning cause or correction.18 new tests;1441 focused PASS18.57s;4723 portable PASS119.87s/18Native deselected/61warnings/90.95%;Ruff/format5/map/workflow/8 whole-source controls PASS. Initial missing optional re import and source-check filename corrected; original guard/tests preserved. Runtime/helper/Pi pump/profiles/pins/provider/protocol/wire/timings/runner/workflow/specs/dependencies exact; no rebuild, prior bfe59637+89b24523/111BOTH/29dist retained.
 
@@ -6051,13 +6053,13 @@ Original reviewer source review requested before manager ONE successor cycle. La
 
 ### Developer/1: original review probe-only reproducibility correction
 
-Reviewer identified committed-snapshot failures in the source-control probe: new untracked module omitted pre-add, and root LICENSE assertion used owner dirty bytes. Source correction f9c4f2e9cb6ff0cecb275afcbdcd018660151839 and [results](../../../../probes/TASK-028/cycle-claude-diagnostics-source.json) now use exact BASE-to-HEAD scoped paths including cycle_observation.py and committed LICENSE unchanged from baseline. Eight controls pass both worktree and clean committed git-archive regular-file snapshot with identical results; owner dirty LICENSE untouched. [Verification](../../../../probes/TASK-028/cycle-claude-diagnostics-verification.json) records correction and exact31ed3ae5 implementation/unit bytes. Probe/docs/evidence only, no repeated full/Native tests or dispatch. Original reviewer continues source/full/counter assessment; no task acceptance or support claim.
+Reviewer identified committed-snapshot failures in the source-control probe: new untracked module omitted pre-add, and root LICENSE assertion used owner dirty bytes. Source correction f9c4f2e9cb6ff0cecb275afcbdcd018660151839 and [results](../../../probes/TASK-028/cycle-claude-diagnostics-source.json) now use exact BASE-to-HEAD scoped paths including cycle_observation.py and committed LICENSE unchanged from baseline. Eight controls pass both worktree and clean committed git-archive regular-file snapshot with identical results; owner dirty LICENSE untouched. [Verification](../../../probes/TASK-028/cycle-claude-diagnostics-verification.json) records correction and exact31ed3ae5 implementation/unit bytes. Probe/docs/evidence only, no repeated full/Native tests or dispatch. Original reviewer continues source/full/counter assessment; no task acceptance or support claim.
 
 
 ### Independent same-observation cycle diagnostics source review — reviewer/1
 
 SOURCE ACCEPTED31ed3ae5 +probe-only correctionf9c4f2e/evidence24015d3f;
-[review](../../../../probes/TASK-028/cycle-claude-diagnostics-review.md).
+[review](../../../probes/TASK-028/cycle-claude-diagnostics-review.md).
 Immutable4723PASS126.64s90.95%/169focus8.80/Ruffformat5/mapworkflow/8controls/
 5ordinaryCycleViewactors PASS. Originalguard/emptyshortcircuit/singlecursor/
 Pihelper/input/queries/deadlines unchanged; optional cachednonatomic maskedrows+
@@ -6102,7 +6104,7 @@ Manager selected ONE47255549111 exact4292542d11211014100c6067b571afc05d836863 at
 
 ### Developer/1: sole Mac shared cycle47255549111 positive actual ready for original review
 
-[Result and limits](../../../../probes/TASK-028/hosted-intel-shared-cycle-claude-observation/result.md): exact4292542d11211014100c6067b571afc05d836863 attempt1/Mac144781796071SUCCESS/Linux144781798121 directskip.1PASS0failures/errors/skips/deselected/exit0/146.59s, exact sole normal cycle, no component replay. Art15803614549ZIP756 SHA c82b2d84/report51b5d3ae/raw060035918SHA d46c9b9b verified; fivepinsNode/source/head/digest/member/progress/counts validated. New closed validator compiled ONLYwith re/idempotence/roundtrip/cachedNONATOMIC/16KiB; success has no failure details. Fresh collector savedONCE/selfFINALIZED immediate refusal, NEVERrerun.
+[Result and limits](../../../probes/TASK-028/hosted-intel-shared-cycle-claude-observation/result.md): exact4292542d11211014100c6067b571afc05d836863 attempt1/Mac144781796071SUCCESS/Linux144781798121 directskip.1PASS0failures/errors/skips/deselected/exit0/146.59s, exact sole normal cycle, no component replay. Art15803614549ZIP756 SHA c82b2d84/report51b5d3ae/raw060035918SHA d46c9b9b verified; fivepinsNode/source/head/digest/member/progress/counts validated. New closed validator compiled ONLYwith re/idempotence/roundtrip/cachedNONATOMIC/16KiB; success has no failure details. Fresh collector savedONCE/selfFINALIZED immediate refusal, NEVERrerun.
 
 Positive passing dot and matching counts tied to executed six-phase source assertions: current/owner/receiving context, MAIN[0,1,1,1,1,1], events[2,4,6,8,10,12], suffix/prefix/loss/IDs/repeated-sync no-op, normal0/all ownersgone/no forcedcleanup/provider rejection/confinement/runtimeexact. Counts-only report has no individual success receipts; no previous failure cause or universal mode/window/architecture claim. Original independent assessment pending; after accepted cycle reconcile remaining AC/support docs/standard workflow scope before original whole-task submission. No local Native/inference/rerun/dispatch/acceptance. Fivecomponents/priorFAILs/028WORK016held/LICENSE/ownerpeer intact.
 
@@ -6110,7 +6112,7 @@ Positive passing dot and matching counts tied to executed six-phase source asser
 ### Independent Mac shared cycle acceptance — reviewer/1
 
 Qualified actual47255549111 exact4292542d attempt1 ACCEPTED;
-[review](../../../../probes/TASK-028/mac-shared-cycle-success-review.md).
+[review](../../../probes/TASK-028/mac-shared-cycle-success-review.md).
 Mac144781796071SUCCESS/Linux144781798121skip/art15803614549ZIP756SHAc82b2d84/
 peerbyteequal/raw0600 35918SHAd46c9b9b/5pinsNode/source+dot+solecycle/counts
 1PASS0failerror skip deselect146.59exit0. Six actualviews/five MAIN exactcontext/
@@ -6141,8 +6143,28 @@ manager does not concurrently edit workflow files. Original evidence/history sta
 
 ### Developer/1: final Mac parity/support and owner two-workflow reconciliation submitted
 
-[Final change/reproduction](../../../../probes/TASK-028/final-reconciliation.md), [criterion map](../../../../probes/TASK-028/mac-cycle-completion-plan.md), [whole-source controls](../../../../probes/TASK-028/final-reconciliation-source.json), [verification](../../../../probes/TASK-028/final-reconciliation-verification.json), [package checks](../../../../probes/TASK-028/final-docs-distribution.json). Cycle independently accepted1cc112d1; five original components retain exact recorded scope. Owner via manager explicitly requested only CI/Release: existing checks/actions/artifacts inlined into CI; Release verify reuses complete CI once, identity/build/publish safeguards retained; helper/direct diagnostic/preflight selectors and duplicate Release PR trigger removed. Required-check API404/unprotected and rulesets[] before deletion, no settings changed. Standard bothOS map11component nodes+onecycle, outer5872s+12min fits110min; Linux inner steps/portable matrix exact. README/testing/PUBLISHING now describe accepted LinuxARM64/MacIntel modes/limitations and pending exact-release gates.
+[Final change/reproduction](../../../probes/TASK-028/final-reconciliation.md), [criterion map](../../../probes/TASK-028/mac-cycle-completion-plan.md), [whole-source controls](../../../probes/TASK-028/final-reconciliation-source.json), [verification](../../../probes/TASK-028/final-reconciliation-verification.json), [package checks](../../../probes/TASK-028/final-docs-distribution.json). Cycle independently accepted1cc112d1; five original components retain exact recorded scope. Owner via manager explicitly requested only CI/Release: existing checks/actions/artifacts inlined into CI; Release verify reuses complete CI once, identity/build/publish safeguards retained; helper/direct diagnostic/preflight selectors and duplicate Release PR trigger removed. Required-check API404/unprotected and rulesets[] before deletion, no settings changed. Standard bothOS map11component nodes+onecycle, outer5872s+12min fits110min; Linux inner steps/portable matrix exact. README/testing/PUBLISHING now describe accepted LinuxARM64/MacIntel modes/limitations and pending exact-release gates.
 
 4725portable PASS127.07s/90.95%/18Native deselected/61warnings;134CI focused PASS1.23s;2ordinary shellcases exactsix/no hidden earlyfailure;Ruff/format332/map/requirements/actionlint/9sourcecontrols PASS. Final isolated documentation build29dist PASS/111runtimefilesexactBOTH; wheel334e67d2/sdist1bf78332; shared historicaldist preserved. Earlier pre-simplification build/suite retained as intermediate, not final proof. Product runtime/Nativefixtures/helper/pins/provider/protocol/wire/runner/deadlines/specs/deps unchanged4292542d. Initial fixture bin/PATH issues and probe import corrected without weaker assertions.
 
 Executor criteria verified; final independent source/docs/workflow/whole-task acceptance checkbox remains for original reviewer. Task transferred to original reviewer/1 queue; no self acceptance. Current standard combined gate is source/synthetic verified, not an invented hosted aggregate; TASK-016 remains held and later verifies exact releaseCI. No accepted Native replay/localclient/help/version/inference/developerpushdispatch/tagpublish/support beyond recordedmodes. All prior failure causes/history, peer task append, ownerrootLICENSEfac6/AGENTS/HANDOFF changes preserved. Manager sync/archive follows acceptance.
+
+
+### Final whole-task acceptance — reviewer/1,2026-12-04
+
+ACCEPTED exactde471bfaf3e3491aac2ba936a9403d70d04eda8a/evidence754c6106;
+[final independent review](../../../probes/TASK-028/final-independent-review.md).
+All eight approved criteria verified against current+CHANGE011+ownerclarifications;
+executor developer/1/reviewer reviewer/1/dependencies017/018 and prior findings/
+FAILhistory preserved. Finalimmutable4725PASS130.37s90.95%/134focused1.08/
+Ruffall+332format/maprequirements/actionlint/9controls/2ordinaryshellcases PASS;
+fresh29dist/111runtimeexactBOTH/wheel334e67d2/sdist1bf78332 match submitted.
+FivequalifiedMaccomponents+sharedcycle1cc112d1 and acceptedLinux evidence retained;
+standardbothOS aggregate source/synthetic verified, exactreleaseCI/artifacts still
+TASK016. TwoCI/Release workflows preserve all original gates/pins/permissions/
+first1.0manualpublish guard; readonlyrequiredcheck inspection no blocker. Qualified
+support/docs/rareowneracceptedClaudeclock-PID limitation preserved, no blanket
+mode/architecture/pairmatrix claims. No Native/componentreplay/productedit/dispatch/
+account/tagpublish/ownerapproval action. Moved atomically without overwrite to
+ done/developer; relative Markdown links rebased only for new depth. Manager may
+sync approvedspecs/archiveCHANGE011 and coordinateTASK016 after this acceptance.
