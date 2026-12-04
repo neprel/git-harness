@@ -1,0 +1,76 @@
+{
+  "reviewer": "reviewer/1",
+  "task": "TASK-016",
+  "source": "345a82e4c0a371c36065ff398a0380d8bfd9576a",
+  "evidence_only_followup": "784868b6",
+  "baseline": "8e34453599f3ef3afd3090d1d0cbea028da386c3",
+  "verdict": "R5 source/focused correction accepted only; no current Native or TASK-016 acceptance",
+  "Mac": {
+    "passed": 209,
+    "seconds": 10.27,
+    "skipped": 0,
+    "environment": "immutable Git archive and fresh external uv locked/copy environment"
+  },
+  "Linux": {
+    "passed": 209,
+    "seconds": 23.7,
+    "skipped": 0,
+    "network": "none",
+    "image": "git-harness-task018-readonly-reply:current",
+    "entrypoint": "/bin/sh",
+    "runtime_wheel_SHA256": "334e67d27cf2fb40efb35daf03f609a4daf3e9faaa4c13b6b8eec4b28ddb0f09",
+    "installation": "offline/no-deps accepted runtime in disposable image; no source PYTHONPATH",
+    "test_source": "read-only exact snapshot",
+    "uv": "run --locked --no-sync",
+    "cleanup": "docker --rm normal0"
+  },
+  "both_OS_counters": {
+    "configuration": "PASS exact helper13argv and guarded MCP entry bytes preserved; noMCP/Native startup; malformed retained menu rejected; valid three-option menu selected index2",
+    "busy": "PASS actual managed.probe with controlled boundaries; unknown-then-fullBUSY accepted on second probe; permanentunknown/unsafeBUSY refused; no new input; phase20/providerhold63 unchanged",
+    "qualification": "controlled counters do not establish the historical unknown was transient"
+  },
+  "source_controls": {
+    "baseline": "8e34453599f3ef3afd3090d1d0cbea028da386c3",
+    "checks": {
+      "ordinary_import_capsules_only_same_persisted_private_rejection_and_preservation_assert": true,
+      "controller_only_same_end_verified_busy_wait_and_optional_probe_budget_clamp": true,
+      "original_busy_predicate_MAIN_receipt_single_send_negative_send_release_and_hold_exact": true,
+      "original_configuration_unit_oracles_preserved_plus_rejection_preservation": true,
+      "all_other_tracked_product_tests_runtime_Channels_cycle_helper_argv_warnings_fd2_pins_workflows_specs_dependencies_exact": true,
+      "committed_root_license_unchanged_owner_worktree_excluded": true
+    },
+    "new_busy_unit_sha256": "aa14ad60814ff572514ffaaf1c0b86423ba28fad7f86110ffa613eec7a7db634",
+    "Native_invocations": 0
+  },
+  "pinned_DATA": {
+    "data_only": true,
+    "whole_sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c",
+    "bounded_range_sha256": "9428fb31a9f7afed089bdd21c4581ba00089830bea6da6779df4fb95a1c8dfcf",
+    "first_12_key_offsets": [
+      194732510,
+      194920634,
+      195051441,
+      195052297,
+      195052330,
+      195052371,
+      196267748,
+      203648944,
+      203649187,
+      211020166,
+      211098228,
+      211301515
+    ],
+    "official_reference": "https://code.claude.com/docs/en/settings-reference#disabledmcpjsonservers",
+    "qualification": "Exact pinned key presence and current documented rejection contract; no Native execution or proof of current pinned settings consumption.",
+    "Native_invocations": 0
+  },
+  "ruff_five_changed_files": "PASS",
+  "native_acceptance_map": {
+    "complete": true,
+    "requirements": []
+  },
+  "product_runtime_Channels_helper_argv_fd2_warnings_workflows_pins_deadlines_dependencies_changed": false,
+  "Native_invocations": 0,
+  "workflow_dispatches": 0,
+  "full_suite_builds": 0
+}
