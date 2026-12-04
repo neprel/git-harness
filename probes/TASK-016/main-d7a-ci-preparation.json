@@ -1,0 +1,28 @@
+{
+  "run": 47288602456,
+  "head": "d7a87018509b19b7013d57f51a37d97c44d02dc6",
+  "jobs": {
+    "144891248050": "Native versions opencode",
+    "144891248342": "Native versions claude",
+    "144891248344": "Portable macos-15-intel Python 3.12",
+    "144891248363": "Portable ubuntu-latest Python 3.12",
+    "144891248411": "Portable macos-15-intel Python 3.11",
+    "144891248430": "Portable ubuntu-latest Python 3.13",
+    "144891248440": "Portable macos-15-intel Python 3.13",
+    "144891248442": "Native Linux all five and one shared cycle",
+    "144891248476": "Native macOS all five and one shared cycle",
+    "144891248486": "Portable ubuntu-latest Python 3.11",
+    "144891248487": "Native versions pi",
+    "144891248496": "Workflow lint",
+    "144891248658": "Native versions codex"
+  },
+  "collector": "/tmp/task016-save-main-d7a-ci.py",
+  "collector_prepared_sha256": "bdcc49b530509a1c5a218f607a4343c4aa303e01a4dd3e34fb8910ee862b69bc",
+  "executed": false,
+  "expected_portable": {
+    "Mac": 4748,
+    "Linux": 4742
+  },
+  "expectedNativeCases": 12,
+  "Native_invocations": 0
+}

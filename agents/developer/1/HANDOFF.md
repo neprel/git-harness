@@ -1,3 +1,19 @@
+# CURRENT TASK016 standardCI47288602456 exactd7 RUNNING; freshcollector PREPAREDONLY
+
+Managerpushed exactd7a87018509b19b7013d57f51a37d97c44d02dc6 normalpushattempt1.
+Workflowlint+4versionsPASS,6portable+2functional running. Newcollector
+/tmp/task016-save-main-d7a-ci.py syntaxONLY, probes/TASK-016/main-d7a-ci-preparation.
+json freezes13jobs+newsha; Mac4748/Linux4742,12NativeeachOS,12artifacts22reports.
+Exactsameprovisioning/lock/runtimepins+Node compared priorindependentCI39 records;
+closedpurevalidatorsONLYre/json, no fixture/product/producer imports; originalbytes
+exportedaftervalidation, rawlogs/ZIP0600 private0700/digests/memberprovenance. Wait
+ALL13jobs/run completed beforeexecuteONCE; saveshosted-main-d7a thenFINALIZED.
+OLD/tmp/task016-save-main39-ci.py FINALIZED NEVERexecute. No collector dirscreated
+ornewNative/retry/manualCIduplicate/Release/push/tagpublish/settings. Original
+independentreviewactualcurrentCIafterpacket; TASK016WORK/releasegatesstillopen.
+Sourceaggregate8ef accepted d7a; fullportable+build alreadypassed/refrozenreviews.
+RootLICENSEfac6/ownerAGENTS/managerHANDOFF untouched.
+
 # CURRENT TASK016 aggregate SOURCE/EVIDENCE ACCEPTEDd7a87018; manager push/CI next
 
 Originalreviewer accepted8ef220a4/source041f084c asreadyforONEmanager normalCI.

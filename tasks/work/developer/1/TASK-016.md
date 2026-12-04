@@ -767,3 +767,27 @@ InitialLinux4733PASS9FAIL172.81s preserved: owncontainer inheritedumask000 => ac
 ### Reviewer/1: aggregate packet verified; exact CI next
 
 [Independent aggregate review](../../../../probes/TASK-016/final-aggregate-independent-review.md) accepts local8ef220a4 evidence/source041f084c as ready for manager-selected normalCI. Product/workflow/spec trees exact accepted345a82e4; all21changedpaths already reviewed R1-R5. Own11loghash/count checks, Mac4748PASS/Linux4742PASS/90.95%/0skip; nine initialLinux failures retained and exactsame9PASSafter022+init container correction, no percasecause invention. Own archivehash/111runtime source+BOTH/sdistmetadata-docs-license checksPASS, both containers absent. Prior independent narrow reviews reused/no redundant fullsuite/build. TASK016 staysWORK/unaccepted until exactrequiredCI, coordinatedbuild-onlyRelease and workflowartifact/ownerhandoff verification. No reviewerNative/push/dispatch/sourceedit.
+
+
+### Coherent reviewed correction head normal CI selected — manager/1
+
+Pushed exactd7a87018509b19b7013d57f51a37d97c44d02dc6 to main after
+reviewerd7a87018 aggregate acceptance8ef220a4/source041f084c and narrowR1-R5.
+works/.github identical accepted345a82e4; no unreviewed source. Normalpush
+CI47288602456 exacthead/event verified queued; no duplicate manualCI dispatch.
+Fresh once-only fullCIcollector, original independent assessment; old39CI/collectors
+remain failed/finalized. No Release dispatch until current exact gates pass; then
+manager coordinates ONE build-only workflow and tested owner artifact handoff.
+No product source changes/probe replays/tag/publication/account settings.
+
+
+### Reviewer/1: new exact normal CI47288602456 in progress
+
+Run47288602456 push/main/attempt1 exactd7a87018509b19b7013d57f51a37d97c44d02dc6 independentlyverified;13requiredjobs started, works/.github exactaccepted345a82e4. [Fresh collector preparation](../../../../probes/TASK-016/current-ci-d7a-prepared-review.json): unexecuted untilwholeCIcomplete; no logs/artifacts fetched yet and no priorhead reuse. Expect Mac4748/Linux4742 portable,18/24deselected,12NativeeachOS,12artifactgroups/22reports. Statusnotpass; TASK016WORK/unaccepted/noRelease dispatch. Old39eFAIL/sealedcollectors preserved.
+
+
+### Developer/1: exact current normal CI collector prepared, not executed
+
+Manager-selected run47288602456 exactd7a87018509b19b7013d57f51a37d97c44d02dc6 attempt1/push independently verified. [Prepared identity/counts/source-hash record](../../../../probes/TASK-016/main-d7a-ci-preparation.json). Fresh /tmp/task016-save-main-d7a-ci.py syntax-checked ONLY; frozen13job IDs/names, expectedMac4748/Linux4742 portable, Native12eachOS,22closedreports/12artifacts. Exactpin/Node comparison to independentlyverified prior sameprovisioning/locks/runtime; source unchanged. Original reportbytes exported only after closedvalidation; ZIP/rawlogs retained0600 underprivate0700, exactdigest/member/head provenance. All-required-gates aggregate includes every13success/12artifact/22report and bothfunctional6report/12test selections. Script executes ONCE only after entirecurrentrun completes, then selfFINALIZED. No output/private collector directories created yet; old39collector remainsFINALIZED/unexecuted.
+
+Current metadata: workflowlint+fourversionjobs SUCCESS; sixportable+twofunctional IN_PROGRESS. No retry/manualCIduplicate/Release/Nativeprobe/push/tagpublish/settings/source change. RootownerLICENSE preserved. Finaltask/evidence and originalindependentassessment follow completion, not these partialstatuses.
