@@ -6069,3 +6069,32 @@ implementationbytes exact/no repeatfull/no Native. Currentactual2a30FAIL unchang
 rootcauseUNKNOWN/Pi not reached. Fivepasses preserved/cyclepending028WORK016held.
 Manager nextONEcycle aftersource verdict/no reviewerproduct/LICENSE/dispatch.
 TaskappendUNSTAGED preserve/include.
+
+
+### Reviewed same-observation cycle diagnostics actual started
+
+Original reviewer4292542d SOURCE ACCEPT31ed3ae5+probe f9c4f2e; pushed exact
+4292542d11211014100c6067b571afc05d836863 (works/.github identical reviewed source).
+ONE workflow_dispatch [47255549111](https://github.com/neprel/git-harness/actions/runs/47255549111),
+API exact head/event verified; Mac144781796071 active/directLinux144781798121 skipped.
+Same existing Claude frame/cursor/subpredicates/current error/probe retained as
+bounded cached NONATOMIC cycle_details; exact original guard/input/queries/Pi pump/
+deadlines/runtime unchanged. Future collector compiles exact closed_cycle_details
+only with re, verifies idempotence; not Claude component projection. Developer
+fresh once-only cycle collector, reviewer independent actual assessment.
+Prior2a30FAIL/root cause unknown/Pi not reached preserved; five component passes
+retained/cycle pending/TASK028 WORK/TASK016 held. Owner/peer edits preserved.
+
+
+### Reviewer/1: selected same-observation cycle pending
+
+Actual47255549111 exact4292542d/APIhead/event/source/jobs verified;
+Mac144781796071 preparing/Linux144781798121skip. Freshcycle collector prepared
+UNEXECUTED with exactpure closed_cycle_details onlyre/idempotence/newnestedfield/
+boundedcachedNONATOMIC qualification. No currentcycleacceptance/Native/retry;
+fivecomponents/prior2a30FAIL preserved/028WORK016held. AppendUNSTAGED peerinclude.
+
+
+### Developer/1: source-accepted same-observation cycle actual collector ready
+
+Manager selected ONE47255549111 exact4292542d11211014100c6067b571afc05d836863 attempt1/workflow_dispatch; API head/event/jobs Mac144781796071/shared cycle active and Linux144781798121 directskip verified. Accepted diagnostics31ed+f9 at4292542d, no source changes. Fresh /tmp/task028-save-macos-shared-cycle-claude-observation-result.py AST/compile checked UNEXECUTED until completed. Unique hosted-intel-shared-cycle-claude-observation output/private0600O_EXCL raw; saves ONCE then self-finalizes to immediate refusal, never rerun. Exact closed_cycle_details AST compiles ONLYwith re/no fixture-producer-product imports, requires idempotence/JSONroundtrip/cachedNONATOMIC/16KiB; original six scalar facts, known pins/source/head/progress/selection rules retained. Expected1cycle/0deselected; no component replay/Native/localclient/help/version/developerdispatch/retry. Old collectors/results finalized and preserved. Final artifact/schema/provenance/task before original reviewer assessment;028WORK016held/fivecomponents/LICENSE preserved.

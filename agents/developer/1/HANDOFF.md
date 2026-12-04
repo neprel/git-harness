@@ -1,3 +1,21 @@
+# CURRENT ONE diagnostic cycle47255549111 RUNNING exact4292542d; collectorREADY
+
+Managerselected exact4292542d11211014100c6067b571afc05d836863 attempt1/workflowdispatch
+APIhead/event/jobs verified Mac144781796071 sharedcycle active/Linux144781798121
+intentionaldirectskip. Source31ed+f9 ACCEPT4292542d. Fresh /tmp/task028-save-macos-
+shared-cycle-claude-observation-result.py syntaxchecked UNEXECUTED untilcompleted.
+Unique probes/TASK-028/hosted-intel-shared-cycle-claude-observation +0600O_EXCL
+/tmp/task028-intel-shared-cycle-claude-observation-native.raw savesONCE and
+self-finalizes immediateSystemExit; NEVERrerun. Exactclosed_cycle_details AST
+ONLYwith re; optionalnestedcycle_details idempotence/JSONroundtrip/cachedNONATOMIC/
+16KiB +original6scalarfacts/pins/source/head/attempt/progress/counts. No fixture/
+producer/productimports/Nativequeries. Expected1cycle0deselected; aftercompletion
+validate exactsource/jobs/platform/fivepinsNode/digest/soleJSON/counts/raw0600hash.
+AlloldcollectorsFINALIZED/history unchanged. Final evidence+task THEN original
+reviewer+manager, no selfacceptance. No newsource/extratests/Native/localhelpversion/
+developerdispatch/retry/componentreplay. Fivecomponents accepted/028WORK016held/
+latestpriorcycle2a30FAIL/rootcauseUNKNOWN/Pi notreached/LICENSEfac6/ownerpeerintact.
+
 # CURRENT Claude cycle diagnostics SOURCE ACCEPTED4292542d; await manager actual
 
 Originalreviewer accepts31ed3ae5 +probe f9c4f2e/evidence24015d3f at4292542d.
