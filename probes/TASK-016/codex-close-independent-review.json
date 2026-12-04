@@ -1,0 +1,421 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "d455162e4e59427dfef4f4400c91b684db2ae932",
+  "evidence_only_followup": "d22d7bb8",
+  "baseline": "f52d5afd10c098ce251c0025ef4c096c23054b79",
+  "verdict": "Scoped source/focused correction accepted; no demonstrated Native timeout fix or TASK-016 acceptance",
+  "Mac": {
+    "passed": 270,
+    "seconds": 3.46,
+    "skipped": 0,
+    "environment": "immutable archive/fresh external locked copy"
+  },
+  "Linux": {
+    "passed": 269,
+    "Darwin_kernel_deselected": 1,
+    "seconds": 1.23,
+    "skipped": 0,
+    "network": "none",
+    "init": true,
+    "umask": "022",
+    "source": "read-only exact snapshot",
+    "runtime": "accepted334e offline/no-deps wheel",
+    "uv": "run --locked --no-sync",
+    "cleanup": "normal driver0/docker --rm"
+  },
+  "ordinary_PTY_comparison_each_OS": {
+    "mac": {
+      "cases": [
+        {
+          "approach": "legacy",
+          "mode": "immediate",
+          "expected_exit": 0,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "legacy",
+          "mode": "delayed",
+          "expected_exit": 0,
+          "accepted": false,
+          "early_Enter_observed": true,
+          "counter_forced_cleanup": true
+        },
+        {
+          "approach": "legacy",
+          "mode": "chunked",
+          "expected_exit": 0,
+          "accepted": false,
+          "early_Enter_observed": true,
+          "counter_forced_cleanup": true
+        },
+        {
+          "approach": "legacy",
+          "mode": "ansi",
+          "expected_exit": 0,
+          "accepted": false,
+          "early_Enter_observed": true,
+          "counter_forced_cleanup": true
+        },
+        {
+          "approach": "legacy",
+          "mode": "missing",
+          "expected_exit": 0,
+          "accepted": false,
+          "early_Enter_observed": true,
+          "counter_forced_cleanup": true
+        },
+        {
+          "approach": "legacy",
+          "mode": "exit5",
+          "expected_exit": 0,
+          "accepted": false,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "legacy",
+          "mode": "exit5",
+          "expected_exit": 5,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "accepted-cycle-enter",
+          "mode": "immediate",
+          "expected_exit": 0,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "accepted-cycle-enter",
+          "mode": "delayed",
+          "expected_exit": 0,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "accepted-cycle-enter",
+          "mode": "chunked",
+          "expected_exit": 0,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "accepted-cycle-enter",
+          "mode": "ansi",
+          "expected_exit": 0,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "accepted-cycle-enter",
+          "mode": "missing",
+          "expected_exit": 0,
+          "accepted": false,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": true
+        },
+        {
+          "approach": "accepted-cycle-enter",
+          "mode": "exit5",
+          "expected_exit": 0,
+          "accepted": false,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "accepted-cycle-enter",
+          "mode": "exit5",
+          "expected_exit": 5,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "current-source",
+          "mode": "immediate",
+          "expected_exit": 0,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "current-source",
+          "mode": "delayed",
+          "expected_exit": 0,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "current-source",
+          "mode": "chunked",
+          "expected_exit": 0,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "current-source",
+          "mode": "ansi",
+          "expected_exit": 0,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "current-source",
+          "mode": "missing",
+          "expected_exit": 0,
+          "accepted": false,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": true
+        },
+        {
+          "approach": "current-source",
+          "mode": "exit5",
+          "expected_exit": 0,
+          "accepted": false,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "current-source",
+          "mode": "exit5",
+          "expected_exit": 5,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        }
+      ],
+      "all_children_reaped": true,
+      "qualification": "Exact View legacy methods and accepted cycle enter/wait with ordinary PTY actor and controlled screen boundary. Delayed/chunked echo model is not proof of the hosted Native cause or its missing actual exit."
+    },
+    "linux": {
+      "cases": [
+        {
+          "approach": "legacy",
+          "mode": "immediate",
+          "expected_exit": 0,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "legacy",
+          "mode": "delayed",
+          "expected_exit": 0,
+          "accepted": false,
+          "early_Enter_observed": true,
+          "counter_forced_cleanup": true
+        },
+        {
+          "approach": "legacy",
+          "mode": "chunked",
+          "expected_exit": 0,
+          "accepted": false,
+          "early_Enter_observed": true,
+          "counter_forced_cleanup": true
+        },
+        {
+          "approach": "legacy",
+          "mode": "ansi",
+          "expected_exit": 0,
+          "accepted": false,
+          "early_Enter_observed": true,
+          "counter_forced_cleanup": true
+        },
+        {
+          "approach": "legacy",
+          "mode": "missing",
+          "expected_exit": 0,
+          "accepted": false,
+          "early_Enter_observed": true,
+          "counter_forced_cleanup": true
+        },
+        {
+          "approach": "legacy",
+          "mode": "exit5",
+          "expected_exit": 0,
+          "accepted": false,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "legacy",
+          "mode": "exit5",
+          "expected_exit": 5,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "accepted-cycle-enter",
+          "mode": "immediate",
+          "expected_exit": 0,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "accepted-cycle-enter",
+          "mode": "delayed",
+          "expected_exit": 0,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "accepted-cycle-enter",
+          "mode": "chunked",
+          "expected_exit": 0,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "accepted-cycle-enter",
+          "mode": "ansi",
+          "expected_exit": 0,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "accepted-cycle-enter",
+          "mode": "missing",
+          "expected_exit": 0,
+          "accepted": false,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": true
+        },
+        {
+          "approach": "accepted-cycle-enter",
+          "mode": "exit5",
+          "expected_exit": 0,
+          "accepted": false,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "accepted-cycle-enter",
+          "mode": "exit5",
+          "expected_exit": 5,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "current-source",
+          "mode": "immediate",
+          "expected_exit": 0,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "current-source",
+          "mode": "delayed",
+          "expected_exit": 0,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "current-source",
+          "mode": "chunked",
+          "expected_exit": 0,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "current-source",
+          "mode": "ansi",
+          "expected_exit": 0,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "current-source",
+          "mode": "missing",
+          "expected_exit": 0,
+          "accepted": false,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": true
+        },
+        {
+          "approach": "current-source",
+          "mode": "exit5",
+          "expected_exit": 0,
+          "accepted": false,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        },
+        {
+          "approach": "current-source",
+          "mode": "exit5",
+          "expected_exit": 5,
+          "accepted": true,
+          "early_Enter_observed": false,
+          "counter_forced_cleanup": false
+        }
+      ],
+      "all_children_reaped": true,
+      "qualification": "Exact View legacy methods and accepted cycle enter/wait with ordinary PTY actor and controlled screen boundary. Delayed/chunked echo model is not proof of the hosted Native cause or its missing actual exit."
+    }
+  },
+  "source_controls": {
+    "baseline": "f52d5afd10c098ce251c0025ef4c096c23054b79",
+    "source_SHA256": {
+      "finish": "090b571ff1c4fe745cbf712ad7e90ff47d7c6186004d78175f8703c1eebf8553",
+      "closed_controller_details": "9c41e3bd522e33fd61db55f4606a255a12027d7836cbfee3c4873517dee72866",
+      "controller_details": "e59ae30b077f47e3687d90e6d11541d7a7a5286246b5888deec7e0e2de293871"
+    },
+    "checks": {
+      "one_shared_remaining_close_deadline_exact_same_quit_and_one_Enter_after_fresh_echo": true,
+      "original_exit_owner_TUI_timer_endpoint_guards_and_remaining_worker_wait_tail_exact": true,
+      "all_other_controller_startup_messages_history_main_cleanup_queries_signals_exports_final_gates_exact": true,
+      "closed_last_view_exit_presence_None_expected_fixed_warning_and_input_flags_only_no_raw_data": true,
+      "original_progress_writer_reader_quotas_and_prior_unit_oracles_unchanged": true,
+      "runtime_cycle_renderer_provider_pins_workflows_specs_deps_committed_root_LICENSE_exact": true
+    },
+    "Native_invocations": 0
+  },
+  "pure_prior_validator": {
+    "exact_function_AST_only_re": true,
+    "synthetic_distinct_prior_vectors": [
+      {
+        "expected_exit": 0
+      },
+      {
+        "exit": null,
+        "exit_known": false,
+        "expected_exit": 0
+      },
+      {
+        "exit": 5,
+        "exit_known": true,
+        "expected_exit": 5,
+        "quit_echo_observed": true,
+        "quit_enter_sent": true,
+        "warnings": {
+          "final_sync_warning": true
+        }
+      }
+    ],
+    "idempotence_JSON_roundtrip": true,
+    "actual_new_Native_payloads": 0
+  },
+  "ruff_three_changed_files": "PASS",
+  "Native_invocations": 0,
+  "full_suite_build_dispatches": 0
+}

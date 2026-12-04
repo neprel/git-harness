@@ -1,3 +1,19 @@
+CURRENT TASK016 Codexclose d455162e/evidenced22d7bb8 ACCEPTEDsourcefocusedONLY:
+probes/TASK-016/codex-close-independent-review.md/json. OwnMac270P3.46/Linux269P
+1Darwindeselect1.23/0skip;21realordinaryPTYactorsEACHOS legacy/cycle/current*7:current
+delayedchunkANSIwaitPASS/missingechoNOEnter/unexpected5REFUSE/expected5PASS. All
+childrenreaped (negativeactorsintentionalforcecleanup), notNativeUI/causeproof.
+6wholeASTscope/Ruff3PASS. SAME35endbeforetyping/singlequit/freshANSItext/single
+Enteriflive/originalexitownerTUIworkerendpointtail exact/1089/1097/1134unchanged.
+Closedpriorlastviewexpected/exit+derivedknown/missingvsNone/3fixedwarningflags/
+inputbools; alwaysincomplete/notopPASS/no rawidentities. Futurecollectorcompile
+CURRENTclosed_controller_details ASTonlyre/idempotence+JSONroundtrip (newfields).
+3purepriorvectorsPASS/0newactualNativepayloads. Allotherfixtures/runtime/workflows
+pinsdeps exactf52. No fullsuite/build/Native/dispatch/replay/producteditbyreviewer.
+TASK016WORKunaccepted/old39d7f52FAIL+collectorsFINALIZEDpreserved. Managerselects
+nextcoherenthead/normalCI thenexactgates/releasearchives. TaskappendUNSTAGEDpeer
+include; owncommit/nativeverdictnotificationsnext; ownerLICENSEfac6untouched.
+
 CURRENT TASK016 f52CI47297996500 FINALFAIL independentreview complete:
 probes/TASK-016/ci-f52-final-independent-review.md/json. Exactf52d5afd/attempt1/
 push/main13jobs12SUCCESS1MacNativeFAIL. Ownonce12ZIP22reports13private0600raw/
