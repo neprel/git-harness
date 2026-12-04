@@ -1,3 +1,24 @@
+# CURRENT minimum Mac shared-cycle job SOURCE READY original review
+
+Managerauthorized nextSOURCEscope. probes/TASK-028/mac-cycle-job-implementation.md
++verification/sourcecontrols/check_mac_cycle_job_source.py; mac-cycle-completion-
+plan.md preparesremainingAC/evidence/docs AFTERcycle, no supportpromotion/checkbox.
+ExistingdirectMacjob samekeymacos-claude visiblecycle name/approved50min, provision
+existing--clientall5pins/runexisting--clientcodex--suitecycle/reportmacos-cycle.
+RemovedONLYtemporaryClaudeaddoptsforwarding+env/unusedhostsline; existingbuild/
+reinstall/hostedguards/confinement/actionpins retained. WholeLinuxall5+cycle110/
+conditions/defaults/matrix/otherworkflows exact. Cycle6-viewfixture/protocol/
+provider/wire/timinghelper byteequalacceptedea273172/b6cdf24e;1362/1427/1542 exact.
+4693PASS120.35s90.95%/261focus8.75/Ruffformat3/mapworkflow6controlsPASS. Existing
+provisionfakescomplete5manifest/4locked+AGY/OSarch; realWorkspaceoldscrub/inside
+bothOSunique-cycle-node; noNative/childexecution. Runtime/provisioner/pins/
+componentfixtures/profiles/specsexact/no rebuild/bfe59637+89b24523/111BOTH29dist.
+Next scopedcommit/task thennativeORIGINALreviewer+manager; BOTHordinaryactual
+independentacceptance ANDexactcycleworkflowreview BEFOREmanagerONEcycleactual.
+Ordinary47239923355PASS evidence9cc stillpendingreviewatthischeckpoint; no self
+accept/taskmove/newNative/developerpushdispatch/retry. Import9eb/Channelsc849/four
+components/priorFAILs/sourceacceptances/LICENSEfac6/ownerpeer preserved/028WORK016held.
+
 # CURRENT ordinaryactual47239923355 FINAL PASS132.35s awaitingindependentreview
 
 Exact53d976085d048f99b0bd572a516ec057d07289be attempt1/Mac144728640020SUCCESS/

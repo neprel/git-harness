@@ -266,7 +266,7 @@ def test_outer_native_runner_composes_only_selected_acceptance(
 
     class Processes:
         def __init__(self, workspace):
-            pass
+            assert "PYTEST_ADDOPTS" not in workspace.environment
 
         def spawn(self, arguments):
             def communicate(timeout):
@@ -287,6 +287,7 @@ def test_outer_native_runner_composes_only_selected_acceptance(
             return subprocess.CompletedProcess(arguments, process.returncode, out, err)
 
     monkeypatch.chdir(PRODUCT)
+    monkeypatch.setenv("PYTEST_ADDOPTS", '-k "test_owned_core_ordinary"')
     monkeypatch.setattr(run_native.sys, "platform", os_name)
     monkeypatch.setattr(run_native, "Processes", Processes)
     monkeypatch.setattr(
@@ -337,7 +338,10 @@ def test_native_release_report_checks_executable_map_without_claiming_execution(
 
 
 @pytest.mark.parametrize("suite", ["adapter", "acceptance", "cycle"])
-def test_native_runner_keeps_shared_cycle_out_of_per_client_jobs(monkeypatch, tmp_path, suite):
+@pytest.mark.parametrize("os_name", ["linux", "darwin"])
+def test_native_runner_keeps_shared_cycle_out_of_per_client_jobs(
+    monkeypatch, tmp_path, suite, os_name
+):
     from types import SimpleNamespace
 
     from scripts import run_native
@@ -347,7 +351,7 @@ def test_native_runner_keeps_shared_cycle_out_of_per_client_jobs(monkeypatch, tm
     monkeypatch.chdir(PRODUCT)
     monkeypatch.setattr(run_native, "enable_loopback", lambda: None)
     monkeypatch.setattr(run_native, "verify_isolation", lambda: {})
-    monkeypatch.setattr(run_native.sys, "platform", "linux")
+    monkeypatch.setattr(run_native.sys, "platform", os_name)
     monkeypatch.setitem(
         run_native.sys.modules, "pytest", SimpleNamespace(main=lambda args: calls.append(args) or 0)
     )
@@ -476,7 +480,7 @@ def test_native_foundation_never_executes_clients_outside_offline_docker():
     assert "scripts/run_native.py" not in dockerfile and "pytest" not in dockerfile
 
 
-def test_mac_claude_candidate_preserves_reused_linux_native_gate():
+def test_mac_shared_cycle_candidate_preserves_reused_linux_native_gate():
     from tests.support.acceptance import acceptance_nodes
 
     workflow = json.loads((WORKFLOWS / "_native-acceptance.yml").read_text())
@@ -504,18 +508,21 @@ def test_mac_claude_candidate_preserves_reused_linux_native_gate():
             )
     runs = [step["run"] for step in mac["steps"] if "run" in step]
     assert len(runs) == 2
-    assert "scripts/provision_native.py" in runs[0] and "--client claude" in runs[0]
+    assert "scripts/provision_native.py" in runs[0] and "--client all" in runs[0]
     assert "uv build" in runs[0] and "--no-deps --reinstall dist/*.whl" in runs[0]
-    assert "--client claude --suite acceptance" in runs[1]
+    assert "--client codex --suite cycle" in runs[1]
+    assert "--suite acceptance" not in runs[1]
+    assert all("env" not in step for step in mac["steps"])
     assert "--inside" not in runs[1]  # The existing runner must apply confinement first.
     assert len(acceptance_nodes("claude")) == 3
-    assert mac["timeout-minutes"] == 30
+    assert mac["timeout-minutes"] == 50
 
     assert workflow["jobs"]["native-acceptance"]["timeout-minutes"] == 110
     assert 'test "$GITHUB_ACTIONS" = true' in runs[0]
     assert 'test "$RUNNER_OS" = macOS' in runs[0]
-    assert "127.0.0.1 api.anthropic.com platform.claude.com" in runs[0]
-    assert "sudo -n /usr/bin/tee -a /etc/hosts" in runs[0]
+    assert "/etc/hosts" not in runs[0]
+    assert "sudo" not in runs[0]
+    assert set(workflow["jobs"]) == {"native-acceptance", "macos-claude"}
     assert "sudo" not in runs[1]
     assert "sysctl" not in runs[0]
 

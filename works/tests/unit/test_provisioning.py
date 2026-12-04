@@ -273,7 +273,7 @@ def test_pi_provision_records_only_verified_platform_addon(
     from tests.native.antigravity import provision as agy
 
     destination = tmp_path / "new"
-    checked, installs = [], []
+    checked, installs, agy_calls = [], [], []
     arm_hash = "38ce36bb76a741d23d3bcedafd4f84965ed9b7e12aef30f80cfb2b07035df0cf"
     mac_hash = "57a7dad2e361cf1f5537c5e0f4b7d40d6ca793a8aa133d14f1330bd7c5670d70"
     real_sha = provision.sha256
@@ -333,7 +333,12 @@ def test_pi_provision_records_only_verified_platform_addon(
     monkeypatch.setattr(provision, "install_client", install)
     monkeypatch.setattr(provision, "sha256", digest)
     monkeypatch.setattr(native, "client_files", lambda *values: checked.append(values))
-    monkeypatch.setattr(agy, "provision", lambda *args, **options: {"version": "1.5.20"})
+
+    def provision_agy(path, **options):
+        agy_calls.append((path, options))
+        return {"version": "1.5.20"}
+
+    monkeypatch.setattr(agy, "provision", provision_agy)
     monkeypatch.setattr(
         sys, "argv", ["provision_native", "--destination", str(destination), "--client", client]
     )
@@ -353,4 +358,16 @@ def test_pi_provision_records_only_verified_platform_addon(
         )
         assert ("optional_arm_addon" if os_name == "darwin" else "optional_darwin_addon") not in pin
         assert len(installs) == (1 if client == "pi" else 4)
+        if client == "all":
+            assert set(manifest["clients"]) == {*provision.CLIENTS, "antigravity"}
+            assert {name for name, _ in installs} == set(provision.CLIENTS)
+            assert all(
+                options == {"architecture": architecture, "platform": os_name}
+                for _, options in installs
+            )
+            assert agy_calls == [
+                (destination / "antigravity", {"platform": os_name, "architecture": architecture})
+            ]
+        else:
+            assert agy_calls == []
     assert len(checked) == 1

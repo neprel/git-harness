@@ -1,0 +1,25 @@
+{
+  "baseline": "53d976085d048f99b0bd572a516ec057d07289be",
+  "checks": {
+    "whole_workflow_only_existing_Mac_job_cycle_selection_allpins_artifact50_and_remove_Claude_env_hosts": true,
+    "whole_Linux_allfive_and_cycle110_job_actions_conditions_permissions_matrix_defaults_exact": true,
+    "whole_runner_only_retired_temporary_Claude_addopts_forwarding_no_other_behavior_change": true,
+    "accepted_ea273_b6cdf_entire_cycle_fixtures_wire_protocol_provider_and_approved_timing_byte_exact": true,
+    "entire_runtime_all_provisioners_pins_component_cases_helpers_profiles_and_specs_byte_exact": true,
+    "existing_one_cycle_node_finite_1362_1427_1542_and_five_pin_provisioning_interface_preserved": true
+  },
+  "cycle_node": "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch",
+  "Mac_job_minutes": 50,
+  "Linux_job_minutes": 110,
+  "provision_clients": [
+    "codex",
+    "claude",
+    "opencode",
+    "pi",
+    "antigravity"
+  ],
+  "native_invocations": 0,
+  "new_workflow_jobs": 0,
+  "new_input_queries": 0,
+  "runtime_unchanged": true
+}
