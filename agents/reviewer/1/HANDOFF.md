@@ -1,3 +1,24 @@
+CURRENT TASK016 f52CI47297996500 FINALFAIL independentreview complete:
+probes/TASK-016/ci-f52-final-independent-review.md/json. Exactf52d5afd/attempt1/
+push/main13jobs12SUCCESS1MacNativeFAIL. Ownonce12ZIP22reports13private0600raw/
+APIhead-digests/pins; all22developer9f095354exports BYTEEQUALownsealedZIPs.
+/tmp/task016-review-ci-47297996500.py FINALIZED NEVERrerun/cacheprivate0700;
+no39/d7reuse. SixportableMac4791/Linux4785/18vs24deselect/noSKIP/85.5951–85.7039
++4versions/lintPASS. Linux12NativePASS/Mac11reportedPASS/Codexouter1134exit4NOcount.
+ACTUALprior compiledexactclosed_controller_details+STAGES ASTonlyre/idempotence
+JSONroundtrip: precleanupFAILEDAssertionError677a.finish()->403exit==expected0,
+firsta after4turncompletion+sync/beforecoldresumeBimportC. ExitactualNone/nonzero
+UNRETAINED/fullrawtokens0/SHA76f44c9f. Closecap35clampedresidual; subsequent404
+ownerTUI+405timerchecksUNREACHED. Countsviews1commands6native2workers1forced0
+PREloop/main4title1unknown0 notnormalcleanup. Separatetimeoutcleanupblockedcall
+UNKNOWN; no /quit/Enter/PTY/exitcauseguess. DoNOTmapnewfirsta onto d7(no prior,
+main6title2). Managernextscope existinglastexit knownvsNone/expected+fixedwarning
+facts inSAMEclosedprior/noqueries; ordinaryfinishPTY exactecho counterbeforefix.
+No35/1134increase/cleanupbypass/framework. Awaitdevelopercoherentsource; original
+reviewbeforeactual. TASK016WORKunaccepted/noRelease/tagpublish/retry. Taskappend
+UNSTAGEDpeerinclude/ownerLICENSEfac6andpeerchangespreserved. Owncommit/native
+fullverdictnotificationsfollow.
+
 CURRENT TASK016 NEWCI47297996500 exactf52d5afd10c098ce251c0025ef4c096c23054b79
 push/main/attempt1 INPROGRESS/13jobs independentlyverified;works/githubexact
 accepted2e60c7b1 inclOC66ea/Codexpriordiagnostic. probes/TASK-016/current-ci-f52-
