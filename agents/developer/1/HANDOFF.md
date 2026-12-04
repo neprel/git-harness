@@ -1,3 +1,24 @@
+# CURRENT successorcycle47249399398 FINALFAIL118.47s earlierClaudeemptyinput
+
+Exact9fde28fce5b1299e494697689642314b7c1ae03c attempt1/Mac144760944667FAIL/
+Linux144760947233skip.1selected1FAIL0error skipdeselected/exit1.
+probes/TASK-028/hosted-intel-shared-cycle-pi-pump/result.md+mapping/schema/selection.
+Art15798796152ZIP959SHAd00cbf4c/report01db99d9/raw47987B0600SHA74d88319verified.
+Actualcycle6obs+boundedgenericfacts/fivepinsNode/exactsource/head/digest/member/
+counts validated, noClaudecontract/Nativequery/import. CollectorFINALIZED saveONCE
+NEVERrerun. Timeoutcycle352/wait443/2rows/registered => Claudeindex1 enter
+claude_empty_input BEFOREfirstMAINpaste; MAIN0/AUX0/reject0/controllerexit1/
+forcedcleanupTRUE. Precedingcurrent/owner/idle/canonicalmapping returned, not
+composerproof. SourceinitialCodexclose/checkpoint partial only/noindividualreceipt.
+Actualemptyguardframe/cursor/subpredicate UNRETAINED/rootcauseUNKNOWN; no assumed
+modal/prompt/geometry/Corewarning/repaint or fix/budgetincrease. LaterOC/Pi/Agy/
+finalCodex normalphases notreached. NewPiPump NOTassessedthisrun; old47243278851
+PiFAILa3+controlledcounter proof remainseparate/notrewritten.
+Nextscopedevidencecommit/task thennativeORIGINALreviewer+manager; awaitcurrent
+actualassessment/nextSOURCEcounter scope. No Native/retry/sourcefix/acceptance/
+supportpromotion/componentcasereplay. Allfivepasses/approvedtimings/priorFAILs/
+028WORK016held/LICENSEfac6/ownerpeerintact.
+
 # CURRENT ONE cycle successor47249399398 RUNNING exact9fde28fc; collectorREADY
 
 Exact9fde28fce5b1299e494697689642314b7c1ae03c attempt1/workflow_dispatch verified.

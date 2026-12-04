@@ -1,0 +1,35 @@
+{
+  "head_sha": "9fde28fce5b1299e494697689642314b7c1ae03c",
+  "producer": "record_cycle_failure + record_failure, statically inspected, NOT executed",
+  "cycle_source_sha256": "ffc919706032956ab2db63ad6ed07b877e3717d01b99ef2e9a021f55154cf048",
+  "observation_keys": [
+    "cycle_phases",
+    "forced_cleanup",
+    "provider_aux",
+    "provider_main",
+    "provider_rejections",
+    "wait_call_line"
+  ],
+  "versions": {
+    "codex": "0.165.0",
+    "claude": "2.1.295",
+    "opencode": "2.0.23",
+    "pi": "0.80.6",
+    "antigravity": "1.5.20"
+  },
+  "source_sha256": {
+    "works/tests/native/test_cross_harness_cycle.py": "ffc919706032956ab2db63ad6ed07b877e3717d01b99ef2e9a021f55154cf048",
+    "works/tests/native/cycle_controller.py": "33022351540daaf48abc55622e4095cf20a257cd2b526629d4c363656dab80bb",
+    "works/tests/native/cycle_profiles.py": "26ed7eed423ab12444dea71db30617d22ca71e21c37faa4818a61462ad7a913f",
+    "works/tests/native/cycle_protocol.py": "634b9dc63f91ac3f00d710bab6527ad88ea54faa1df03c91d250ae187821ad5f",
+    "works/tests/native/cycle_provider.py": "a7fea57fe7b33204bcc034a53bf63747cd075851a0c15c40620e63cfe5fa083b",
+    "works/tests/native/cycle_wire.json": "3ebcfb8d318aae7410e9ce6ff6824b025ab6437ddbbc31990d4fd315031f7a41",
+    "works/tests/support/native_isolation.py": "28a6091b90925e174be49332939477f8dac573650d8dd92deedbf24c3393f9d2",
+    "works/tests/support/acceptance.py": "c85dd861ec90ccdd8873bc9da642361d92eb1ec4cd924a18e30e7842128c9050",
+    "works/scripts/run_native.py": "83aaf933c7432775108221b7e091dba9045ea523f04ac02d3134a005dc2aa445",
+    "works/scripts/provision_native.py": "5cc66afae23970b99ebb0fac37e009bc9694f6e12b237cbc6fdad3e3b8aba992",
+    "works/tests/support/provisioning.py": "441558a9a56f963d023f96c2892c720be4d55da774fa8144173607d2b574e44d",
+    ".github/workflows/_native-acceptance.yml": "bde7916cea03a0b0fd41c1b481d4ca4621161987b51a5c0d3f05008725b96c97"
+  },
+  "fixture_product_or_Native_imports": 0
+}

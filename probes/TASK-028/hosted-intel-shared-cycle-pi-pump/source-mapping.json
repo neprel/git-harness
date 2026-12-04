@@ -1,0 +1,42 @@
+{
+  "head_sha": "9fde28fce5b1299e494697689642314b7c1ae03c",
+  "order": [
+    "codex",
+    "claude",
+    "opencode",
+    "pi",
+    "antigravity",
+    "codex"
+  ],
+  "mapped_current_phase_index": 1,
+  "mapped_current_harness": "claude",
+  "reported_stage": "registered",
+  "error_type": "TimeoutError",
+  "error_line": 352,
+  "wait_call_line": 443,
+  "source_file": "cycle_controller.py",
+  "predicate": "claude_empty_input before first enter paste",
+  "empty_predicate_requires": [
+    "nonempty stable frame",
+    "40 rows",
+    "cursor 0<y<39",
+    "cursor_x2",
+    "prompt row rstrip equals U+276F and prefix U+276F NBSP",
+    "120dash upper and lower borders"
+  ],
+  "actual_frame_cursor_guard_subpredicates_retained": false,
+  "controller_exit": 1,
+  "forced_cleanup": true,
+  "provider_main": 0,
+  "provider_aux": 0,
+  "provider_rejections": 0,
+  "Pi_probe_pump_change_reached": false,
+  "remaining_normal_phases_not_reached": [
+    "opencode",
+    "pi",
+    "antigravity",
+    "codex"
+  ],
+  "historical_or_current_cause_proven": false,
+  "actual_cycle_acceptance": false
+}
