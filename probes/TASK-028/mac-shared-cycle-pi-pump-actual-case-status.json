@@ -1,0 +1,44 @@
+{
+  "selected": [
+    "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch"
+  ],
+  "progress": "F",
+  "failed_nodes": [
+    "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch"
+  ],
+  "tests": 1,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "deselected": 0,
+  "report_byte_equal_peer": true,
+  "cycle_observation_keys": [
+    "cycle_phases",
+    "forced_cleanup",
+    "provider_aux",
+    "provider_main",
+    "provider_rejections",
+    "wait_call_line"
+  ],
+  "controller_sha256": "33022351540daaf48abc55622e4095cf20a257cd2b526629d4c363656dab80bb",
+  "order": [
+    "codex",
+    "claude",
+    "opencode",
+    "pi",
+    "antigravity",
+    "codex"
+  ],
+  "phase_index": 1,
+  "phase_harness": "claude",
+  "phase_rows": 2,
+  "stage": "registered",
+  "error_line": 352,
+  "wait_call_line": 443,
+  "failed_wait": "enter -> claude_empty_input before phase MAIN paste",
+  "earlier_current_and_canonical_mapping_returned": true,
+  "actual_predicate_iteration_or_cursor_frame_details_retained": false,
+  "Pi_phase_reached": false,
+  "component_acceptance_cases_replayed": false,
+  "source_schema_fixture_product_Native_imports": 0
+}

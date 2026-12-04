@@ -1,0 +1,110 @@
+{
+  "reviewer": "reviewer/1",
+  "run": 47249399398,
+  "attempt": 1,
+  "head": "9fde28fce5b1299e494697689642314b7c1ae03c",
+  "workflow_id": 438026375,
+  "event": "workflow_dispatch",
+  "conclusion": "failure",
+  "Mac_job": 144760944667,
+  "Mac_conclusion": "failure",
+  "Mac_API_steps": 9,
+  "Linux_skipped_job": 144760947233,
+  "artifact": {
+    "id": 15798796152,
+    "ZIP_bytes": 959,
+    "ZIP_sha256": "d00cbf4c134497dc8feffe54c8c0d59ba1463a2836c34bf6b02cc0a6bb892329",
+    "report_sha256": "01db99d9d0f4d5d050911cd3b3aae698a9a945933b9259de2bbe4dd67796ec4f",
+    "sole_member": "macos-cycle.json"
+  },
+  "raw_path": "/tmp/task028-review-mac-cycle-pump-actual.raw",
+  "raw_bytes": 47987,
+  "raw_sha256": "74d88319a884ea9aa35abcec361c546be0352fd709261ee2b7aad3db6725f681",
+  "raw_mode": "0o600",
+  "pytest_lines": [
+    "2026-12-04T02:14:26.9654930Z /Users/runner/work/git-harness/git-harness/works/tests/native/test_cross_harness_cycle.py:223: ",
+    "2026-12-04T02:14:27.0973830Z /Users/runner/work/git-harness/git-harness/works/tests/native/test_cross_harness_cycle.py:176: AssertionError",
+    "2026-12-04T02:14:27.0981210Z FAILED tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch",
+    "2026-12-04T02:14:27.0986730Z 1 failed in 118.47s (0:01:58)"
+  ],
+  "report": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "failure_facts": [
+      {
+        "case": "shared-cycle",
+        "error_type": "TimeoutError",
+        "frames": [],
+        "stage": "registered",
+        "error_line": 352,
+        "controller_exit": 1,
+        "audited_exit": null,
+        "error_file": "cycle_controller.py",
+        "closing_worker": {},
+        "observation": {
+          "cycle_phases": 2,
+          "wait_call_line": 443,
+          "provider_rejections": 0,
+          "forced_cleanup": true,
+          "provider_main": 0,
+          "provider_aux": 0
+        }
+      }
+    ],
+    "observations": [],
+    "client": "codex",
+    "suite": "cycle",
+    "exit": 1,
+    "platform": "darwin",
+    "architecture": "x86_64",
+    "os_release": "24.6.0",
+    "pin": {
+      "version": "0.165.0",
+      "sha256": "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2",
+      "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+    },
+    "clients": {
+      "codex": {
+        "version": "0.165.0",
+        "sha256": "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2"
+      },
+      "claude": {
+        "version": "2.1.295",
+        "sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c"
+      },
+      "opencode": {
+        "version": "2.0.23",
+        "sha256": "ced055494689873e5fc805e993fe0f6d3ba7733c53a7acbf68a16ddb59ac54c7"
+      },
+      "pi": {
+        "version": "0.80.6",
+        "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca"
+      },
+      "antigravity": {
+        "version": "1.5.20",
+        "sha256": "3fb6ce2be2e39af040edb59e80ad8e975e2d9a6eba7892f99741f5543bfdc86d"
+      }
+    },
+    "node": {
+      "version": "22.19.0",
+      "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+      "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+    }
+  },
+  "Native_client_invocations_by_reviewer": 0,
+  "verdict": "Mac successor cycle NOT ACCEPTED; Claude empty-composer wait before MAIN; cause unknown; Pi path not reached",
+  "report_byte_equal_peer": true,
+  "actual_selected_tests": 1,
+  "actual_deselected_tests": 0,
+  "closed_progress": "F",
+  "pytest_summary": "1 failed in 118.47s",
+  "cycle_failure_observation_fields": 6,
+  "limits": [
+    "No actual frame/cursor/empty-guard subpredicates or remaining wait budget retained.",
+    "Pi pump phase not reached; no hosted confirmation/refutation of source correction or prior Pi cause.",
+    "Forced cleanup TRUE and later phase/known-remaining normal lifecycle unavailable.",
+    "Zero MAIN/AUX/rejection counters does not prove no other network/input activity."
+  ]
+}
