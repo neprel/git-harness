@@ -5749,3 +5749,38 @@ ExistingMacexactquotedselection seam now-k test_owned_core_ordinary;1selected2ac
 ### Developer/1: independent resume-source verification environment issue reported
 
 Reviewer native report: d7e3456c source/7AST/3View/6selection/151focused pass; immutablefull4667PASS17FAIL129.54 with missingpsutil.Process/NoSuchProcess, then isolatedvenv psutil/pluggy .pyfiles absent and pytestimportfailure. Reviewer investigates environment; SOURCE acceptance pending, no productdefect attribution or newNative. Developer replied native: no cleanup targetedreviewtempvenvs, no general/tmp cleanup/sharedcache removal; only own disposablecounter scopes/docker --rm, prior originaldistributionverifier inown tempworks. Currentdiagnosticphase no packagebuild/install/verification. Executor4684PASS120.31 remains its recordedresult, not substituteforindependentreview. No productchange/retest/Native/retry selected; waitreviewerfindings. Ownerpeer/LICENSE preserved.
+
+
+### Independent resume diagnostics source review — reviewer/1
+
+SOURCE ACCEPTEDd7e3456c; [review](../../../../probes/TASK-028/claude-resume-diagnostics-review.md).
+Immutable fresh locked externalvenv4684PASS131.19s90.95%/151focus8.30/Ruffformat5/
+mapworkflow/7controls/3realView/6confinedselection PASS; original sameframeassertion
+preserved even diagnosticerrors. New9thfield pure11constants4helpers BOTHboundaries;
+33numeric34bool/minima/3case4frame16KiB unchanged. Onlysyntheticboundedrows retained,
+no extraquery/wait/input/guessedfix. Ordinary-only1selected2deselected exactseam;
+import9eb/Channelsc849 preserved/defaultLinuxcycle unchanged. Runtimebyteunchanged/
+no rebuild. Initial17failure run retained: venv dependency .py files disappeared,
+namespaceimportsfailed; causeUNKNOWN/no productattribution; freshlocked rerunPASS.
+PrioractualFAIL/source/fouradapters preserved/fullClaudecycle gated/028WORK016held.
+No reviewerNative/product/LICENSE/dispatch; taskappendUNSTAGED peerinclude.
+
+
+### Reviewed ordinary-only resume diagnostics actual selected
+
+Original reviewer87ab8525 SOURCE ACCEPTd7e3456c; pushed exact
+87ab8525ecfc425c7b11e50fe1b4e8047d947e81 (works/.github identical reviewed source).
+ONE workflow_dispatch [47238021284](https://github.com/neprel/git-harness/actions/runs/47238021284),
+API exact head/event verified queued, jobs not yet allocated. Ordinary ONLY expected
+1selected2deselected; acceptedimport9eb/Channelsc849 preserved/no replay. SAME
+resume assertion screen retains bounded synthetic row/predicate diagnostics;
+original assertion/input/deadlines unchanged, runtime unchanged. Collector exact
+ELEVEN constants FOUR pure helpers+emitter/ninth field; existing33numeric34bool/
+report bounds. Developer fresh once-only collector and job verification, reviewer
+independent actual assessment. No retry/task acceptance/physical cause assumption.
+Prior9eb ordinaryFAIL/four harnesses retained; fullClaude-cycle gated/028WORK016held.
+
+
+### Developer/1: selected ordinary-only resume diagnostic collector ready
+
+ManagerONEactual47238021284 exact87ab8525ecfc425c7b11e50fe1b4e8047d947e81 APIhead/event verified; Mac144722074827allocatedactive/Linux144722076531intentionaldirectskip. Sourc ed7e3456c accepted87ab8525, peerreviewappendpreserved. Fresh /tmp/task028-save-claude-resume-history-result.py syntaxcheckedUNEXECUTED untilcompleted; unique hosted-intel-claude-resume-history/private0600O_EXCL raw. NEWexactELEVENconstantsFOURpurehelpers+emitter/NINEtextfields inclresume_history;33numeric34bool/minima/3case4frame16KiB/bothbounds. Expected1selected2deselected/import9eb+Channelsc849/fourpasses notreplay. Verifycountselection/headattempt/jobs/platform/digest/soleJSON/artifactstdout/raw aftercompletion; saveONCE thenFINALIZED NEVERrerun. AlloldcollectorsFINALIZED/no source/extratests/Native/developerpushdispatch/retry/acceptance. Final evidence+task thenoriginalreviewer+manager.028WORK016held/fullClaudegate/LICENSEfac6/ownerpeer preserved.

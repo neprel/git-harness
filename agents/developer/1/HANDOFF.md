@@ -1,3 +1,36 @@
+# CURRENT ordinaryONLY actual47238021284 RUNNING exact87ab8525; collectorREADY
+
+Exact87ab8525ecfc425c7b11e50fe1b4e8047d947e81 attempt1/Mac144722074827active/
+Linux144722076531directskip; APIhead/eventverified. d7e3456c SOURCEaccepted87ab.
+Fresh /tmp/task028-save-claude-resume-history-result.py syntaxchecked/UNEXECUTED
+untilcompleted. SaveONCE probes/TASK-028/hosted-intel-claude-resume-history +0600
+O_EXCL/tmp/task028-intel-claude-resume-history-native.raw thenFINALIZED NEVERrerun.
+NEWexact ELEVENconstants FOURpurehelpers+emitter NINEtextstructuredfields incl
+resume_history;33numeric34bool/minima/3case4frame16KiB/bothbounds. Expected
+1ordinaryselected2acceptedcasesdeselected; import9eb+Channelsc849/fourpasses NOreplay.
+Afterresult validateheadattempt/jobs/platform/digest/soleJSON/countselection/
+artifactstdout/rawhashmode; identifyactualassertion/subpredicates/retainedrows
+withoutcauseguess. AlloldcollectorsFINALIZED. Peerreviewappendpreserved.
+No productchange/extratests/Native/developerpushdispatch/retry/acceptance.
+Final evidence+task thenORIGINALreviewer+manager.028WORK016held/fullClaudegate/
+priorFAIL/sourceacceptances/LICENSEfac6/ownerpeerintact.
+
+# CURRENT same-frame resume diagnostics SOURCE ACCEPTED87ab8525
+
+Exactd7e3456c7696ec35bf4ba8d0e7545ca2a0a4055c accepted ORIGINALreviewer87ab8525.
+Freshlockedexternalvenv4684PASS131.19s90.95%/151focus8.30/Ruffformat5/mapworkflow/
+7controls3View6selection PASS; originalsameframeassert/criteria/deadline/input
+preserved/no extraquerywait. Initial17fails kept/oldvenvdependencyfilesmissing
+causeUNKNOWN/no productattribution; cleanrerunPASS. TaskreviewerappendUNSTAGED
+preserved, include next metadata aftermanagerselectsactualhead.
+Manager selecting ONEordinaryONLY actual. AwaitrunID/head before freshcollector.
+NEWcontract ELEVENconstants FOURpurehelpers+exactemitter NINEtextstructuredfields
+inclresume_history; 33numeric34bool/minima/3case4frame16KiB unchanged. Expected
+1ordinaryselected2acceptedcasesdeselected; import9eb/Channelsc849/fourpasses NOreplay.
+AlloldcollectorsFINALIZED. No productchanges/extratests/Native/developerpushdispatch/
+retry/acceptance. Runtimeexact/no rebuild/bfe59637+89b24523/111BOTH29dist preserved.
+028WORK016held/fullClaudecyclegate/priorFAIL/sourceacceptances/LICENSEfac6/ownerpeer.
+
 # CURRENT d7e3456c independentreview PENDING environment verification
 
 Reviewerreports source/7AST/3View/6selection/151focusedPASS; immutablefull
