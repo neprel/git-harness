@@ -1,0 +1,20 @@
+{
+  "ruff": {
+    "exit": 0
+  },
+  "format": {
+    "exit": 0
+  },
+  "map": {
+    "exit": 0
+  },
+  "requirements": {
+    "exit": 0
+  },
+  "workflow": {
+    "exit": 0
+  },
+  "distribution": {
+    "exit": 0
+  }
+}

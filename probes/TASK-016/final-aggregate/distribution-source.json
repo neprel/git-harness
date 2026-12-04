@@ -1,0 +1,58 @@
+{
+  "source": "041f084cc9246c7a984cc564f6b8014724497249",
+  "baseline_previous_failed_CI": "39e6798dbbd407892260c53bac65bedf000efa7d",
+  "changed_product_paths": [
+    "works/docs/testing.md",
+    "works/pyproject.toml",
+    "works/tests/conftest.py",
+    "works/tests/integration/test_interfaces.py",
+    "works/tests/integration/test_pi_public.py",
+    "works/tests/native/claude/capsule.py",
+    "works/tests/native/claude/controller.py",
+    "works/tests/native/claude/import_capsule.py",
+    "works/tests/unit/test_activation.py",
+    "works/tests/unit/test_antigravity_history.py",
+    "works/tests/unit/test_antigravity_write.py",
+    "works/tests/unit/test_claude_busy_fixture.py",
+    "works/tests/unit/test_claude_channel_failure_capture.py",
+    "works/tests/unit/test_claude_channel_native_suite.py",
+    "works/tests/unit/test_claude_configuration.py",
+    "works/tests/unit/test_claude_darwin_metadata.py",
+    "works/tests/unit/test_claude_darwin_native_fixture.py",
+    "works/tests/unit/test_codex_darwin_writer.py",
+    "works/tests/unit/test_foundation.py",
+    "works/tests/unit/test_process_file_capture.py",
+    "works/tests/unit/test_tmux_darwin_tty.py"
+  ],
+  "changes_limited_to_independently_accepted_R1_R5_tests_marker_policy_docs": true,
+  "runtime_workflows_specifications_lock_product_licenses_exact_previous_CI": true,
+  "artifacts": {
+    "git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 317968,
+      "sha256": "334e67d27cf2fb40efb35daf03f609a4daf3e9faaa4c13b6b8eec4b28ddb0f09"
+    },
+    "git_harness-1.0.0.tar.gz": {
+      "bytes": 318600,
+      "sha256": "ea795f31dbddff3caec9a9adc0a11b7e267937ce2efcc01c5725d04f0e2fe1c8"
+    }
+  },
+  "runtime_files_exact_source_wheel_sdist": 111,
+  "root_owner_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "Native_invocations": 0,
+  "qualification": "Local clean-source build and portable proof; exact manager-selected CI/release workflow archives remain required.",
+  "aggregate_product_tree_exact_final_accepted_source": "345a82e4c0a371c36065ff398a0380d8bfd9576a",
+  "independent_acceptance_chain": {
+    "R1_R2": {
+      "source": "51cfa94fe65944b0104d8a27ed62d52458ef03a1",
+      "review": "957342a7"
+    },
+    "R3_R4": {
+      "source": "8e34453599f3ef3afd3090d1d0cbea028da386c3",
+      "review": "91248b91"
+    },
+    "R5": {
+      "source": "345a82e4c0a371c36065ff398a0380d8bfd9576a",
+      "review": "b01fe1ae"
+    }
+  }
+}

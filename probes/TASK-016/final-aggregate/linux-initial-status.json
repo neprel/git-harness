@@ -1,0 +1,24 @@
+{
+  "exit": 1,
+  "argv": [
+    "docker",
+    "exec",
+    "--user",
+    "1000:1000",
+    "--workdir",
+    "/tmp/task016-final/works",
+    "--env",
+    "PYTHONPATH=/tmp/task016-final/works",
+    "--env",
+    "HOME=/tmp/task016-final-home",
+    "e9ee26f8b0cc7b8588c1c0d1bbd1c713667ce87fb3443f7fe4699927eaf911af",
+    "uv",
+    "run",
+    "--no-sync",
+    "--project",
+    "/workspace/works",
+    "python",
+    "-m",
+    "pytest"
+  ]
+}

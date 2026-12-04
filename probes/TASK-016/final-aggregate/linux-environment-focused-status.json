@@ -1,0 +1,16 @@
+{
+  "exit": 0,
+  "nodes": [
+    "tests/integration/test_timer.py::test_background_ready_actual_pid_original_cwd_duplicate_and_stop",
+    "tests/integration/test_watcher.py::test_background_preserves_original_cwd_and_returns_existing_equivalent_worker",
+    "tests/integration/test_watcher.py::test_explicit_log_appends_once_and_does_not_record_default_message[True]",
+    "tests/integration/test_watcher.py::test_only_own_log_is_automatically_excluded_and_reported[True]",
+    "tests/unit/test_claude_darwin_metadata.py::test_published_mac_record_requires_native_domain_and_token[None-None]",
+    "tests/unit/test_claude_message_capture.py::test_completed_root_does_not_wait_for_descendant_pipe_eof_or_kill_descendant",
+    "tests/unit/test_claude_optional_start.py::test_current_native_generation_uses_existing_stamps_and_birth_without_writes",
+    "tests/unit/test_claude_optional_start.py::test_present_matching_token_keeps_prior_path_without_generation",
+    "tests/unit/test_claude_optional_start.py::test_owner_accepted_clock_rollback_PID_reuse_limitation_is_explicit"
+  ],
+  "umask": "022",
+  "docker_init": true
+}

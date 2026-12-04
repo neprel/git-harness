@@ -1,0 +1,27 @@
+{
+  "exit": 0,
+  "argv": [
+    "docker",
+    "exec",
+    "--user",
+    "1000:1000",
+    "--workdir",
+    "/tmp/task016-final/works",
+    "--env",
+    "PYTHONPATH=/tmp/task016-final/works",
+    "--env",
+    "HOME=/tmp/task016-final-home",
+    "40a6121a08e9e36bca600429791f08c19496be1634d5488473b07a0b81df5a64",
+    "uv",
+    "run",
+    "--no-sync",
+    "--project",
+    "/workspace/works",
+    "python",
+    "-c",
+    "import os,pytest;os.umask(0o022);raise SystemExit(pytest.main())"
+  ],
+  "same_source": "041f084cc9246c7a984cc564f6b8014724497249",
+  "umask": "022",
+  "docker_init": true
+}

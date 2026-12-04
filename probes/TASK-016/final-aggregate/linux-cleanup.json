@@ -1,0 +1,9 @@
+{
+  "containers": [
+    "e9ee26f8b0cc7b8588c1c0d1bbd1c713667ce87fb3443f7fe4699927eaf911af",
+    "40a6121a08e9e36bca600429791f08c19496be1634d5488473b07a0b81df5a64"
+  ],
+  "both_removed_absent": true,
+  "image_build_or_Native_provision": false,
+  "Native_invocations": 0
+}

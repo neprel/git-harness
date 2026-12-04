@@ -1,0 +1,1408 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.12, pytest-9.2.0, pluggy-1.7.0
+rootdir: /tmp/task016-final/works
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0
+collected 4766 items / 24 deselected / 4742 selected
+
+tests/integration/test_claude_finalization.py .....                      [  0%]
+tests/integration/test_claude_materialization.py ....                    [  0%]
+tests/integration/test_config_command.py ............................... [  0%]
+....................                                                     [  1%]
+tests/integration/test_cross_harness_routes.py ......................    [  1%]
+tests/integration/test_entrypoints.py ...                                [  1%]
+tests/integration/test_history_recovery.py ................              [  2%]
+tests/integration/test_interfaces.py .......                             [  2%]
+tests/integration/test_launch_handoff.py ............................... [  2%]
+...                                                                      [  2%]
+tests/integration/test_message.py ........................               [  3%]
+tests/integration/test_opencode_materialization.py ....                  [  3%]
+tests/integration/test_pi_cold_checkpoint.py ..........                  [  3%]
+tests/integration/test_pi_import_selection.py ............               [  4%]
+tests/integration/test_pi_public.py ....                                 [  4%]
+tests/integration/test_prime.py .                                        [  4%]
+tests/integration/test_probe_selection.py ....                           [  4%]
+tests/integration/test_registration.py ..............                    [  4%]
+tests/integration/test_run_command.py .................................. [  5%]
+........                                                                 [  5%]
+tests/integration/test_sync_command.py .......                           [  5%]
+tests/integration/test_synchronization.py .............................. [  6%]
+.........                                                                [  6%]
+tests/integration/test_timer.py .F.....                                  [  6%]
+tests/integration/test_watcher.py .F..........F...F..                    [  6%]
+tests/integration/test_worker_lifecycle.py ................              [  7%]
+tests/integration/test_worker_shutdown.py .......                        [  7%]
+tests/unit/test_activation.py .......................................... [  8%]
+........................................................................ [  9%]
+........................                                                 [ 10%]
+tests/unit/test_activation_io.py .....                                   [ 10%]
+tests/unit/test_antigravity_acceptance_protocol.py ..................... [ 10%]
+........................................................................ [ 12%]
+..............                                                           [ 12%]
+tests/unit/test_antigravity_checkpoint.py .............................. [ 13%]
+........................                                                 [ 13%]
+tests/unit/test_antigravity_compaction.py .........                      [ 14%]
+tests/unit/test_antigravity_delivery.py ................                 [ 14%]
+tests/unit/test_antigravity_foreground.py ............                   [ 14%]
+tests/unit/test_antigravity_history.py ................................. [ 15%]
+............                                                             [ 15%]
+tests/unit/test_antigravity_images.py .................                  [ 15%]
+tests/unit/test_antigravity_integration.py ............................. [ 16%]
+........................................................................ [ 18%]
+                                                                         [ 18%]
+tests/unit/test_antigravity_native.py .................................. [ 18%]
+...........................                                              [ 19%]
+tests/unit/test_antigravity_registration.py ...                          [ 19%]
+tests/unit/test_antigravity_selection.py .............                   [ 19%]
+tests/unit/test_antigravity_terminal.py ............                     [ 19%]
+tests/unit/test_antigravity_tools.py ..............................      [ 20%]
+tests/unit/test_antigravity_write.py ........................            [ 21%]
+tests/unit/test_boot_identity.py .........                               [ 21%]
+tests/unit/test_ci_release.py .......................................... [ 22%]
+........................................................................ [ 23%]
+....................                                                     [ 24%]
+tests/unit/test_claude_attach_path.py ......                             [ 24%]
+tests/unit/test_claude_busy_fixture.py ..................                [ 24%]
+tests/unit/test_claude_channel.py ...................................... [ 25%]
+...........................                                              [ 25%]
+tests/unit/test_claude_channel_end.py .....................              [ 26%]
+tests/unit/test_claude_channel_failure_capture.py ...................... [ 26%]
+................                                                         [ 27%]
+tests/unit/test_claude_channel_failure_frames.py ..........              [ 27%]
+tests/unit/test_claude_channel_history.py .....................          [ 27%]
+tests/unit/test_claude_channel_native_proof.py ......................... [ 28%]
+...........................................                              [ 29%]
+tests/unit/test_claude_channel_native_suite.py ......................... [ 29%]
+.......................................................................  [ 31%]
+tests/unit/test_claude_channel_startup_budget.py ...................     [ 31%]
+tests/unit/test_claude_composer.py .............................         [ 32%]
+tests/unit/test_claude_configuration.py .................                [ 32%]
+tests/unit/test_claude_core_stderr_capture.py .............              [ 32%]
+tests/unit/test_claude_darwin_metadata.py ...............F.......        [ 33%]
+tests/unit/test_claude_darwin_native_fixture.py ......................   [ 33%]
+tests/unit/test_claude_failure_details.py .............................. [ 34%]
+...............                                                          [ 34%]
+tests/unit/test_claude_failure_evidence.py ...............               [ 35%]
+tests/unit/test_claude_failure_stdout.py ............................... [ 35%]
+.                                                                        [ 35%]
+tests/unit/test_claude_failure_text.py ................................. [ 36%]
+......                                                                   [ 36%]
+tests/unit/test_claude_full_failure_content.py .......................   [ 37%]
+tests/unit/test_claude_history.py ...................................... [ 37%]
+...........................                                              [ 38%]
+tests/unit/test_claude_import_activity.py .............................. [ 39%]
+......                                                                   [ 39%]
+tests/unit/test_claude_ingress_binding.py .                              [ 39%]
+tests/unit/test_claude_launch.py ......                                  [ 39%]
+tests/unit/test_claude_managed.py ................                       [ 39%]
+tests/unit/test_claude_message_capture.py ............F..                [ 40%]
+tests/unit/test_claude_message_pump.py .......                           [ 40%]
+tests/unit/test_claude_metadata.py ..................................... [ 41%]
+                                                                         [ 41%]
+tests/unit/test_claude_native_gate.py ................                   [ 41%]
+tests/unit/test_claude_observation.py .................................  [ 42%]
+tests/unit/test_claude_optional_start.py F....................F.F....... [ 42%]
+......................                                                   [ 43%]
+tests/unit/test_claude_partial_menu.py ...................               [ 43%]
+tests/unit/test_claude_read_context.py ..................                [ 43%]
+tests/unit/test_claude_resume_history.py ..........................      [ 44%]
+tests/unit/test_claude_selection_evidence.py ........................... [ 45%]
+......                                                                   [ 45%]
+tests/unit/test_claude_storage.py .....................................  [ 45%]
+tests/unit/test_claude_supervisor.py .................                   [ 46%]
+tests/unit/test_claude_support.py ..                                     [ 46%]
+tests/unit/test_claude_targeted_failure.py ............................. [ 46%]
+...................                                                      [ 47%]
+tests/unit/test_claude_timeout_projection.py ........................... [ 47%]
+..........................                                               [ 48%]
+tests/unit/test_cli.py ................................................. [ 49%]
+........................................................................ [ 51%]
+...........................                                              [ 51%]
+tests/unit/test_codex_adapter.py ........                                [ 51%]
+tests/unit/test_codex_api.py ........................................... [ 52%]
+............................................                             [ 53%]
+tests/unit/test_codex_configuration.py ..........                        [ 53%]
+tests/unit/test_codex_darwin_writer.py .................                 [ 54%]
+tests/unit/test_codex_handoff.py ....................................... [ 55%]
+....                                                                     [ 55%]
+tests/unit/test_codex_history.py ....................................    [ 55%]
+tests/unit/test_codex_import_config.py ......                            [ 55%]
+tests/unit/test_codex_native_gate.py ...............                     [ 56%]
+tests/unit/test_codex_owned_launch.py .................................. [ 57%]
+.............................                                            [ 57%]
+tests/unit/test_codex_owned_runtime.py .............................     [ 58%]
+tests/unit/test_codex_probe.py .......................................   [ 59%]
+tests/unit/test_codex_progress.py .................................      [ 59%]
+tests/unit/test_codex_registration.py .................................. [ 60%]
+...................................                                      [ 61%]
+tests/unit/test_codex_storage.py ....................................... [ 62%]
+.................                                                        [ 62%]
+tests/unit/test_codex_terminal.py ...................................... [ 63%]
+..........................................................               [ 64%]
+tests/unit/test_configuration.py ................................        [ 65%]
+tests/unit/test_cycle_claude_observation.py ..................           [ 65%]
+tests/unit/test_cycle_controller.py ...............................      [ 66%]
+tests/unit/test_cycle_macos.py ..................                        [ 66%]
+tests/unit/test_cycle_pi_probe_pump.py ............                      [ 66%]
+tests/unit/test_cycle_protocol.py ...................................... [ 67%]
+.....                                                                    [ 67%]
+tests/unit/test_fixture_corpus.py ...                                    [ 67%]
+tests/unit/test_foundation.py ...........                                [ 67%]
+tests/unit/test_history_codec.py ..............................          [ 68%]
+tests/unit/test_history_preview.py ......                                [ 68%]
+tests/unit/test_history_rotation.py ..........                           [ 68%]
+tests/unit/test_history_store.py ....................................... [ 69%]
+.........................                                                [ 70%]
+tests/unit/test_identity_environment.py .........                        [ 70%]
+tests/unit/test_import_candidate.py ....                                 [ 70%]
+tests/unit/test_invocation.py ...........                                [ 70%]
+tests/unit/test_launch.py ..............................                 [ 71%]
+tests/unit/test_native_contexts.py ..........................            [ 71%]
+tests/unit/test_native_isolation.py .................................... [ 72%]
+..........                                                               [ 72%]
+tests/unit/test_offline_provider.py ...............................      [ 73%]
+tests/unit/test_offline_provider_cleanup.py .............                [ 73%]
+tests/unit/test_opencode_api.py ........................................ [ 74%]
+..........................................                               [ 75%]
+tests/unit/test_opencode_cold.py ....................................... [ 76%]
+...............                                                          [ 76%]
+tests/unit/test_opencode_configuration.py ....                           [ 76%]
+tests/unit/test_opencode_history.py .................................... [ 77%]
+............................                                             [ 78%]
+tests/unit/test_opencode_launch.py .........                             [ 78%]
+tests/unit/test_opencode_missing.py ...................................  [ 79%]
+tests/unit/test_opencode_origin.py ..................................... [ 79%]
+........                                                                 [ 80%]
+tests/unit/test_opencode_registration.py ..................              [ 80%]
+tests/unit/test_opencode_witness.py .................................... [ 81%]
+...                                                                      [ 81%]
+tests/unit/test_opencode_write.py ................                       [ 81%]
+tests/unit/test_pi_configuration.py ...                                  [ 81%]
+tests/unit/test_pi_history.py .......................................... [ 82%]
+.........................................                                [ 83%]
+tests/unit/test_pi_launch.py .......                                     [ 83%]
+tests/unit/test_pi_managed.py ..........................                 [ 84%]
+tests/unit/test_pi_native.py ........................................... [ 85%]
+........................................................................ [ 86%]
+..................                                                       [ 86%]
+tests/unit/test_pi_native_suite.py ..................................... [ 87%]
+.................................................................        [ 89%]
+tests/unit/test_pi_protocol.py ......................                    [ 89%]
+tests/unit/test_pi_read_context.py ................................      [ 90%]
+tests/unit/test_pi_registration.py ..................................... [ 90%]
+..........                                                               [ 91%]
+tests/unit/test_pi_storage.py ............                               [ 91%]
+tests/unit/test_pi_support.py ...                                        [ 91%]
+tests/unit/test_process_file_capture.py ...............                  [ 91%]
+tests/unit/test_provisioning.py .....................................    [ 92%]
+tests/unit/test_session.py .........................................     [ 93%]
+tests/unit/test_timer_command.py ....                                    [ 93%]
+tests/unit/test_timers.py ..............................                 [ 94%]
+tests/unit/test_tmux.py ..............................                   [ 94%]
+tests/unit/test_tmux_darwin_tty.py .............                         [ 95%]
+tests/unit/test_tmux_foreground.py ..................................... [ 95%]
+.                                                                        [ 95%]
+tests/unit/test_values.py .............................................. [ 96%]
+.....................                                                    [ 97%]
+tests/unit/test_watcher_batches.py ...................                   [ 97%]
+tests/unit/test_watcher_command.py .....                                 [ 97%]
+tests/unit/test_watcher_options.py ..........                            [ 98%]
+tests/unit/test_watcher_runtime.py ..........................            [ 98%]
+tests/unit/test_worker_gc.py .................................           [ 99%]
+tests/unit/test_worker_session.py ..............                         [ 99%]
+tests/unit/test_workers.py .....................                         [100%]
+
+=================================== FAILURES ===================================
+_______ test_background_ready_actual_pid_original_cwd_duplicate_and_stop _______
+
+target = Target(path=PosixPath('/tmp/pytest-of-unknown/pytest-0/test_background_ready_actual_p0/work/.harness/agent.json'), launch_directory=PosixPath('/tmp/pytest-of-unknown/pytest-0/test_background_ready_actual_p0/work'))
+workspace = <tests.support.workspace.Workspace object at 0xffff8c61b7d0>
+processes = <tests.support.workspace.Processes object at 0xffff8c093440>
+
+    def test_background_ready_actual_pid_original_cwd_duplicate_and_stop(target, workspace, processes):
+        log = workspace.work / "explicit.log"
+        log.write_text("keep existing\n")
+        process = spawn(
+            processes,
+            target,
+            "--every",
+            "1h",
+            "--background",
+            "--name",
+            "clock",
+            "--log-file",
+            "explicit.log",
+        )
+        stdout, stderr = process.communicate(timeout=5)
+        assert process.returncode == 0 and not stderr
+        record = read_workers(target, "timers")[0]
+        assert record["status"] == "running" and record["pid"] != process.pid
+        assert str(record["pid"]).encode() in stdout and record["id"].encode() in stdout
+        assert record["cwd"] == str(workspace.work)
+        assert record["created_at"] == psutil.Process(record["pid"]).create_time()
+        assert record["command"][0] == psutil.Process(record["pid"]).cmdline()[0]
+        assert "--worker-bootstrap" not in record["command"]
+        assert record["command"][1] == str(PROGRAM)
+        duplicate = spawn(processes, target, "--every", "60m", "--name", "other", "--quiet")
+        out, err = duplicate.communicate(timeout=5)
+        assert duplicate.returncode == 0 and out == b"" and err == b""
+        assert len(read_workers(target, "timers")) == 1
+        before = target.path.read_bytes()
+>       assert stop_workers(target, 2, timer="clock") == [record["id"]]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tmp/task016-final/works/tests/integration/test_timer.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+target = Target(path=PosixPath('/tmp/pytest-of-unknown/pytest-0/test_background_ready_actual_p0/work/.harness/agent.json'), launch_directory=PosixPath('/tmp/pytest-of-unknown/pytest-0/test_background_ready_actual_p0/work'))
+timeout = 2, watcher = None, timer = 'clock', agent_id = None, session_id = None
+expected_owner = None, expected_enrollment = None, adapters = None
+
+    def stop_workers(
+        target: Target,
+        timeout: float,
+        *,
+        watcher: str | None = None,
+        timer: str | None = None,
+        agent_id: str | None = None,
+        session_id: str | None = None,
+        expected_owner: RuntimeOwner | None = None,
+        expected_enrollment: Enrollment | None = None,
+        adapters: Mapping[str, Harness] | None = None,
+    ) -> list[str]:
+        from .activation import ActivationState, Budget, binding, conflict, runtime_owner, verify
+        from .session import mutation_lock, read_registration, registered_owner
+    
+        budget = Budget(timeout)
+        if expected_enrollment is not None:
+            captured = runtime_owner(expected_enrollment)
+            if expected_owner is not None and captured != expected_owner:
+                raise conflict("callback owner disagrees with immutable enrollment")
+            expected_owner = captured
+        stopped = []
+        failures = []
+        deadline = time.monotonic() + timeout
+        with mutation_lock(target, timeout):
+            data = read_registration(target)
+            try:
+                owner, _ = registered_owner(target, data)
+            except (OSError, GitHarnessError):
+                if expected_owner is not None:
+                    raise
+                # Explicit user stop is authorized by verified worker records, not
+                # the availability or integrity of native activation proof.
+                owner = None
+            if (
+                (agent_id is not None and agent_id != data["agent_id"])
+                or (session_id is not None and session_id != data[data["harness"]]["session_id"])
+                or (expected_owner is not None and owner != expected_owner)
+            ):
+                raise GitHarnessError(
+                    "owner_changed", "expected runtime no longer owns target", ExitCode.CONFLICT
+                )
+            enrolled = binding(target, data) if expected_owner is not None else None
+    
+            def callback_proof():
+                if expected_owner is None:
+                    return
+                if enrolled is not None:
+                    if enrolled != expected_enrollment or verify(
+                        (adapters or {}).get(data["harness"]), enrolled, budget
+                    ) not in (ActivationState.CURRENT, ActivationState.REVOKED):
+                        raise conflict("callback has no exact current or revoked captured enrollment")
+                    if read_registration(target) != data or binding(target, data) != enrolled:
+                        raise conflict("callback binding changed during verification")
+                elif expected_enrollment is not None:
+                    raise conflict("callback enrollment is absent")
+    
+            callback_proof()
+            selection = []
+            for kind, selector in (("watchers", watcher), ("timers", timer)):
+                if (watcher is not None or timer is not None) and selector is None:
+                    continue
+                selection.extend(
+                    (kind, report) for report in select_workers(read_workers(target, kind), selector)
+                )
+            for kind, report in selection:
+                if report["status"] == "unknown":
+                    failures.append(report["id"])
+                    continue
+                record = _record(report, kind)
+                if (agent_id is not None and record.agent_id != agent_id) or (
+                    expected_owner is not None and record.agent_id != expected_owner.agent_id
+                ):
+                    continue
+                status = worker_status(target, record)
+                if status == "unknown":
+                    failures.append(record.identifier)
+                    continue
+                if status == "running":
+                    if record.pid == (owner.process.pid if owner else None):
+                        failures.append(record.identifier)
+                        continue
+                    try:
+                        process = psutil.Process(record.pid)
+                        proof = _load(_proof_path(target, record.identifier))
+                        if (
+                            process.create_time() != record.created_at
+                            or process.cmdline() != proof["argv"]
+                            or read_registration(target) != data
+                            or time.monotonic() >= deadline
+                        ):
+                            failures.append(record.identifier)
+                            continue
+                        callback_proof()
+                        if expected_enrollment is not None:
+                            # Native verification can wait while a worker closes its lease.
+                            # Never signal from the worker snapshot captured before that wait.
+                            fresh_status = worker_status(target, record)
+                            if fresh_status == "stale":
+                                _remove(target, record)
+                                stopped.append(record.identifier)
+                                continue
+                            if fresh_status != "running":
+                                failures.append(record.identifier)
+                                continue
+                            proof = _load(_proof_path(target, record.identifier))
+                            if (
+                                process.create_time() != record.created_at
+                                or process.cmdline() != proof["argv"]
+                                or time.monotonic() >= deadline
+                            ):
+                                failures.append(record.identifier)
+                                continue
+                        if expected_enrollment is not None and proof.get("enrollment") != asdict(
+                            expected_enrollment
+                        ):
+                            raise conflict("callback worker enrollment differs from captured binding")
+                        if expected_owner is not None and proof.get("owner") != asdict(expected_owner):
+                            raise conflict("callback worker is not owned by its captured runtime")
+                        process.terminate()  # psutil rechecks PID reuse before signaling.
+                        process.wait(timeout=max(0, deadline - time.monotonic()))
+                    except psutil.NoSuchProcess:
+                        pass
+                    except (psutil.Error, OSError, GitHarnessError, KeyError):
+                        failures.append(record.identifier)
+                        continue
+                _remove(target, record)
+                stopped.append(record.identifier)
+        if failures:
+>           raise GitHarnessError(
+                "worker_stop_failed", "some workers could not be verified or stopped; records preserved"
+            )
+E           git_harness.errors.GitHarnessError: some workers could not be verified or stopped; records preserved
+
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/processes.py:825: GitHarnessError
+_ test_background_preserves_original_cwd_and_returns_existing_equivalent_worker _
+
+watcher = <test_watcher.watcher.<locals>.Watcher object at 0xffff8c54ba70>
+
+    def test_background_preserves_original_cwd_and_returns_existing_equivalent_worker(watcher):
+        parent = watcher.start("--background", "--name", "first")
+        stdout, stderr = parent.communicate(timeout=5)
+        assert parent.returncode == 0, stderr.decode()
+        record = watcher.records()[0]
+        assert record["pid"] != parent.pid and record["cwd"] == str(watcher.tasks.parent)
+        assert str(record["pid"]) in stdout.decode() and record["id"] in stdout.decode()
+        duplicate = watcher.start("-b", "--name", "other")
+        duplicate_out, duplicate_err = duplicate.communicate(timeout=5)
+        assert duplicate.returncode == 0, duplicate_err.decode()
+        assert len(watcher.records()) == 1 and record["id"] in duplicate_out.decode()
+        (watcher.tasks / "relative.md").write_text("observed from caller cwd")
+        until(lambda: any(value.get("path") == "tasks/relative.md" for value in changes(watcher)))
+>       assert stop_workers(watcher.target, 2) == [record["id"]]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tmp/task016-final/works/tests/integration/test_watcher.py:162: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+target = Target(path=PosixPath('/tmp/pytest-of-unknown/pytest-0/test_background_preserves_orig0/work/agents/manager/1/.harness/...), launch_directory=PosixPath('/tmp/pytest-of-unknown/pytest-0/test_background_preserves_orig0/work/agents/manager/1'))
+timeout = 2, watcher = None, timer = None, agent_id = None, session_id = None
+expected_owner = None, expected_enrollment = None, adapters = None
+
+    def stop_workers(
+        target: Target,
+        timeout: float,
+        *,
+        watcher: str | None = None,
+        timer: str | None = None,
+        agent_id: str | None = None,
+        session_id: str | None = None,
+        expected_owner: RuntimeOwner | None = None,
+        expected_enrollment: Enrollment | None = None,
+        adapters: Mapping[str, Harness] | None = None,
+    ) -> list[str]:
+        from .activation import ActivationState, Budget, binding, conflict, runtime_owner, verify
+        from .session import mutation_lock, read_registration, registered_owner
+    
+        budget = Budget(timeout)
+        if expected_enrollment is not None:
+            captured = runtime_owner(expected_enrollment)
+            if expected_owner is not None and captured != expected_owner:
+                raise conflict("callback owner disagrees with immutable enrollment")
+            expected_owner = captured
+        stopped = []
+        failures = []
+        deadline = time.monotonic() + timeout
+        with mutation_lock(target, timeout):
+            data = read_registration(target)
+            try:
+                owner, _ = registered_owner(target, data)
+            except (OSError, GitHarnessError):
+                if expected_owner is not None:
+                    raise
+                # Explicit user stop is authorized by verified worker records, not
+                # the availability or integrity of native activation proof.
+                owner = None
+            if (
+                (agent_id is not None and agent_id != data["agent_id"])
+                or (session_id is not None and session_id != data[data["harness"]]["session_id"])
+                or (expected_owner is not None and owner != expected_owner)
+            ):
+                raise GitHarnessError(
+                    "owner_changed", "expected runtime no longer owns target", ExitCode.CONFLICT
+                )
+            enrolled = binding(target, data) if expected_owner is not None else None
+    
+            def callback_proof():
+                if expected_owner is None:
+                    return
+                if enrolled is not None:
+                    if enrolled != expected_enrollment or verify(
+                        (adapters or {}).get(data["harness"]), enrolled, budget
+                    ) not in (ActivationState.CURRENT, ActivationState.REVOKED):
+                        raise conflict("callback has no exact current or revoked captured enrollment")
+                    if read_registration(target) != data or binding(target, data) != enrolled:
+                        raise conflict("callback binding changed during verification")
+                elif expected_enrollment is not None:
+                    raise conflict("callback enrollment is absent")
+    
+            callback_proof()
+            selection = []
+            for kind, selector in (("watchers", watcher), ("timers", timer)):
+                if (watcher is not None or timer is not None) and selector is None:
+                    continue
+                selection.extend(
+                    (kind, report) for report in select_workers(read_workers(target, kind), selector)
+                )
+            for kind, report in selection:
+                if report["status"] == "unknown":
+                    failures.append(report["id"])
+                    continue
+                record = _record(report, kind)
+                if (agent_id is not None and record.agent_id != agent_id) or (
+                    expected_owner is not None and record.agent_id != expected_owner.agent_id
+                ):
+                    continue
+                status = worker_status(target, record)
+                if status == "unknown":
+                    failures.append(record.identifier)
+                    continue
+                if status == "running":
+                    if record.pid == (owner.process.pid if owner else None):
+                        failures.append(record.identifier)
+                        continue
+                    try:
+                        process = psutil.Process(record.pid)
+                        proof = _load(_proof_path(target, record.identifier))
+                        if (
+                            process.create_time() != record.created_at
+                            or process.cmdline() != proof["argv"]
+                            or read_registration(target) != data
+                            or time.monotonic() >= deadline
+                        ):
+                            failures.append(record.identifier)
+                            continue
+                        callback_proof()
+                        if expected_enrollment is not None:
+                            # Native verification can wait while a worker closes its lease.
+                            # Never signal from the worker snapshot captured before that wait.
+                            fresh_status = worker_status(target, record)
+                            if fresh_status == "stale":
+                                _remove(target, record)
+                                stopped.append(record.identifier)
+                                continue
+                            if fresh_status != "running":
+                                failures.append(record.identifier)
+                                continue
+                            proof = _load(_proof_path(target, record.identifier))
+                            if (
+                                process.create_time() != record.created_at
+                                or process.cmdline() != proof["argv"]
+                                or time.monotonic() >= deadline
+                            ):
+                                failures.append(record.identifier)
+                                continue
+                        if expected_enrollment is not None and proof.get("enrollment") != asdict(
+                            expected_enrollment
+                        ):
+                            raise conflict("callback worker enrollment differs from captured binding")
+                        if expected_owner is not None and proof.get("owner") != asdict(expected_owner):
+                            raise conflict("callback worker is not owned by its captured runtime")
+                        process.terminate()  # psutil rechecks PID reuse before signaling.
+                        process.wait(timeout=max(0, deadline - time.monotonic()))
+                    except psutil.NoSuchProcess:
+                        pass
+                    except (psutil.Error, OSError, GitHarnessError, KeyError):
+                        failures.append(record.identifier)
+                        continue
+                _remove(target, record)
+                stopped.append(record.identifier)
+        if failures:
+>           raise GitHarnessError(
+                "worker_stop_failed", "some workers could not be verified or stopped; records preserved"
+            )
+E           git_harness.errors.GitHarnessError: some workers could not be verified or stopped; records preserved
+
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/processes.py:825: GitHarnessError
+___ test_explicit_log_appends_once_and_does_not_record_default_message[True] ___
+
+watcher = <test_watcher.watcher.<locals>.Watcher object at 0xffff8c549b50>
+workspace = <tests.support.workspace.Workspace object at 0xffff8c5b7ad0>
+background = True
+
+    @pytest.mark.parametrize("background", [False, True])
+    def test_explicit_log_appends_once_and_does_not_record_default_message(
+        watcher, workspace, background
+    ):
+        log = workspace.root / "watcher.log"
+        log.write_text("preserved prefix\n")
+        process = watcher.start("--log-file", str(log), *(["--background"] if background else []))
+        if background:
+            stdout, stderr = process.communicate(timeout=5)
+            assert process.returncode == 0, stderr.decode()
+            assert "PID" in stdout.decode()
+        until(watcher.records)
+        (watcher.tasks / "logged.md").write_text("filesystem content must not be logged")
+        until(watcher.captured)
+>       stop_workers(watcher.target, 2)
+
+/tmp/task016-final/works/tests/integration/test_watcher.py:266: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+target = Target(path=PosixPath('/tmp/pytest-of-unknown/pytest-0/test_explicit_log_appends_once1/work/agents/manager/1/.harness/...), launch_directory=PosixPath('/tmp/pytest-of-unknown/pytest-0/test_explicit_log_appends_once1/work/agents/manager/1'))
+timeout = 2, watcher = None, timer = None, agent_id = None, session_id = None
+expected_owner = None, expected_enrollment = None, adapters = None
+
+    def stop_workers(
+        target: Target,
+        timeout: float,
+        *,
+        watcher: str | None = None,
+        timer: str | None = None,
+        agent_id: str | None = None,
+        session_id: str | None = None,
+        expected_owner: RuntimeOwner | None = None,
+        expected_enrollment: Enrollment | None = None,
+        adapters: Mapping[str, Harness] | None = None,
+    ) -> list[str]:
+        from .activation import ActivationState, Budget, binding, conflict, runtime_owner, verify
+        from .session import mutation_lock, read_registration, registered_owner
+    
+        budget = Budget(timeout)
+        if expected_enrollment is not None:
+            captured = runtime_owner(expected_enrollment)
+            if expected_owner is not None and captured != expected_owner:
+                raise conflict("callback owner disagrees with immutable enrollment")
+            expected_owner = captured
+        stopped = []
+        failures = []
+        deadline = time.monotonic() + timeout
+        with mutation_lock(target, timeout):
+            data = read_registration(target)
+            try:
+                owner, _ = registered_owner(target, data)
+            except (OSError, GitHarnessError):
+                if expected_owner is not None:
+                    raise
+                # Explicit user stop is authorized by verified worker records, not
+                # the availability or integrity of native activation proof.
+                owner = None
+            if (
+                (agent_id is not None and agent_id != data["agent_id"])
+                or (session_id is not None and session_id != data[data["harness"]]["session_id"])
+                or (expected_owner is not None and owner != expected_owner)
+            ):
+                raise GitHarnessError(
+                    "owner_changed", "expected runtime no longer owns target", ExitCode.CONFLICT
+                )
+            enrolled = binding(target, data) if expected_owner is not None else None
+    
+            def callback_proof():
+                if expected_owner is None:
+                    return
+                if enrolled is not None:
+                    if enrolled != expected_enrollment or verify(
+                        (adapters or {}).get(data["harness"]), enrolled, budget
+                    ) not in (ActivationState.CURRENT, ActivationState.REVOKED):
+                        raise conflict("callback has no exact current or revoked captured enrollment")
+                    if read_registration(target) != data or binding(target, data) != enrolled:
+                        raise conflict("callback binding changed during verification")
+                elif expected_enrollment is not None:
+                    raise conflict("callback enrollment is absent")
+    
+            callback_proof()
+            selection = []
+            for kind, selector in (("watchers", watcher), ("timers", timer)):
+                if (watcher is not None or timer is not None) and selector is None:
+                    continue
+                selection.extend(
+                    (kind, report) for report in select_workers(read_workers(target, kind), selector)
+                )
+            for kind, report in selection:
+                if report["status"] == "unknown":
+                    failures.append(report["id"])
+                    continue
+                record = _record(report, kind)
+                if (agent_id is not None and record.agent_id != agent_id) or (
+                    expected_owner is not None and record.agent_id != expected_owner.agent_id
+                ):
+                    continue
+                status = worker_status(target, record)
+                if status == "unknown":
+                    failures.append(record.identifier)
+                    continue
+                if status == "running":
+                    if record.pid == (owner.process.pid if owner else None):
+                        failures.append(record.identifier)
+                        continue
+                    try:
+                        process = psutil.Process(record.pid)
+                        proof = _load(_proof_path(target, record.identifier))
+                        if (
+                            process.create_time() != record.created_at
+                            or process.cmdline() != proof["argv"]
+                            or read_registration(target) != data
+                            or time.monotonic() >= deadline
+                        ):
+                            failures.append(record.identifier)
+                            continue
+                        callback_proof()
+                        if expected_enrollment is not None:
+                            # Native verification can wait while a worker closes its lease.
+                            # Never signal from the worker snapshot captured before that wait.
+                            fresh_status = worker_status(target, record)
+                            if fresh_status == "stale":
+                                _remove(target, record)
+                                stopped.append(record.identifier)
+                                continue
+                            if fresh_status != "running":
+                                failures.append(record.identifier)
+                                continue
+                            proof = _load(_proof_path(target, record.identifier))
+                            if (
+                                process.create_time() != record.created_at
+                                or process.cmdline() != proof["argv"]
+                                or time.monotonic() >= deadline
+                            ):
+                                failures.append(record.identifier)
+                                continue
+                        if expected_enrollment is not None and proof.get("enrollment") != asdict(
+                            expected_enrollment
+                        ):
+                            raise conflict("callback worker enrollment differs from captured binding")
+                        if expected_owner is not None and proof.get("owner") != asdict(expected_owner):
+                            raise conflict("callback worker is not owned by its captured runtime")
+                        process.terminate()  # psutil rechecks PID reuse before signaling.
+                        process.wait(timeout=max(0, deadline - time.monotonic()))
+                    except psutil.NoSuchProcess:
+                        pass
+                    except (psutil.Error, OSError, GitHarnessError, KeyError):
+                        failures.append(record.identifier)
+                        continue
+                _remove(target, record)
+                stopped.append(record.identifier)
+        if failures:
+>           raise GitHarnessError(
+                "worker_stop_failed", "some workers could not be verified or stopped; records preserved"
+            )
+E           git_harness.errors.GitHarnessError: some workers could not be verified or stopped; records preserved
+
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/processes.py:825: GitHarnessError
+________ test_only_own_log_is_automatically_excluded_and_reported[True] ________
+
+watcher = <test_watcher.watcher.<locals>.Watcher object at 0xffff8cc110d0>
+background = True
+
+    @pytest.mark.parametrize("background", [False, True])
+    def test_only_own_log_is_automatically_excluded_and_reported(watcher, background):
+        own_log, other_log = watcher.tasks / "own.log", watcher.tasks / "other.log"
+        process = watcher.start(
+            "--path",
+            "tasks/**/*.log",
+            "--log-file",
+            str(own_log),
+            *(["--background"] if background else []),
+        )
+        parent_stdout = b""
+        if background:
+            parent_stdout, stderr = process.communicate(timeout=5)
+            assert process.returncode == 0, stderr.decode()
+            assert stderr.decode().count("excluding own log:") == 1
+        until(watcher.records)
+        other_log.write_text("another log follows ordinary patterns")
+        until(lambda: any(value.get("path") == "tasks/other.log" for value in changes(watcher)))
+        (watcher.tasks / "source.md").write_text("watched source")
+        until(lambda: any(value.get("path") == "tasks/source.md" for value in changes(watcher)))
+        time.sleep(0.3)
+        assert not any(value.get("path") == "tasks/own.log" for value in changes(watcher))
+>       stop_workers(watcher.target, 2)
+
+/tmp/task016-final/works/tests/integration/test_watcher.py:321: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+target = Target(path=PosixPath('/tmp/pytest-of-unknown/pytest-0/test_only_own_log_is_automatic1/work/agents/manager/1/.harness/...), launch_directory=PosixPath('/tmp/pytest-of-unknown/pytest-0/test_only_own_log_is_automatic1/work/agents/manager/1'))
+timeout = 2, watcher = None, timer = None, agent_id = None, session_id = None
+expected_owner = None, expected_enrollment = None, adapters = None
+
+    def stop_workers(
+        target: Target,
+        timeout: float,
+        *,
+        watcher: str | None = None,
+        timer: str | None = None,
+        agent_id: str | None = None,
+        session_id: str | None = None,
+        expected_owner: RuntimeOwner | None = None,
+        expected_enrollment: Enrollment | None = None,
+        adapters: Mapping[str, Harness] | None = None,
+    ) -> list[str]:
+        from .activation import ActivationState, Budget, binding, conflict, runtime_owner, verify
+        from .session import mutation_lock, read_registration, registered_owner
+    
+        budget = Budget(timeout)
+        if expected_enrollment is not None:
+            captured = runtime_owner(expected_enrollment)
+            if expected_owner is not None and captured != expected_owner:
+                raise conflict("callback owner disagrees with immutable enrollment")
+            expected_owner = captured
+        stopped = []
+        failures = []
+        deadline = time.monotonic() + timeout
+        with mutation_lock(target, timeout):
+            data = read_registration(target)
+            try:
+                owner, _ = registered_owner(target, data)
+            except (OSError, GitHarnessError):
+                if expected_owner is not None:
+                    raise
+                # Explicit user stop is authorized by verified worker records, not
+                # the availability or integrity of native activation proof.
+                owner = None
+            if (
+                (agent_id is not None and agent_id != data["agent_id"])
+                or (session_id is not None and session_id != data[data["harness"]]["session_id"])
+                or (expected_owner is not None and owner != expected_owner)
+            ):
+                raise GitHarnessError(
+                    "owner_changed", "expected runtime no longer owns target", ExitCode.CONFLICT
+                )
+            enrolled = binding(target, data) if expected_owner is not None else None
+    
+            def callback_proof():
+                if expected_owner is None:
+                    return
+                if enrolled is not None:
+                    if enrolled != expected_enrollment or verify(
+                        (adapters or {}).get(data["harness"]), enrolled, budget
+                    ) not in (ActivationState.CURRENT, ActivationState.REVOKED):
+                        raise conflict("callback has no exact current or revoked captured enrollment")
+                    if read_registration(target) != data or binding(target, data) != enrolled:
+                        raise conflict("callback binding changed during verification")
+                elif expected_enrollment is not None:
+                    raise conflict("callback enrollment is absent")
+    
+            callback_proof()
+            selection = []
+            for kind, selector in (("watchers", watcher), ("timers", timer)):
+                if (watcher is not None or timer is not None) and selector is None:
+                    continue
+                selection.extend(
+                    (kind, report) for report in select_workers(read_workers(target, kind), selector)
+                )
+            for kind, report in selection:
+                if report["status"] == "unknown":
+                    failures.append(report["id"])
+                    continue
+                record = _record(report, kind)
+                if (agent_id is not None and record.agent_id != agent_id) or (
+                    expected_owner is not None and record.agent_id != expected_owner.agent_id
+                ):
+                    continue
+                status = worker_status(target, record)
+                if status == "unknown":
+                    failures.append(record.identifier)
+                    continue
+                if status == "running":
+                    if record.pid == (owner.process.pid if owner else None):
+                        failures.append(record.identifier)
+                        continue
+                    try:
+                        process = psutil.Process(record.pid)
+                        proof = _load(_proof_path(target, record.identifier))
+                        if (
+                            process.create_time() != record.created_at
+                            or process.cmdline() != proof["argv"]
+                            or read_registration(target) != data
+                            or time.monotonic() >= deadline
+                        ):
+                            failures.append(record.identifier)
+                            continue
+                        callback_proof()
+                        if expected_enrollment is not None:
+                            # Native verification can wait while a worker closes its lease.
+                            # Never signal from the worker snapshot captured before that wait.
+                            fresh_status = worker_status(target, record)
+                            if fresh_status == "stale":
+                                _remove(target, record)
+                                stopped.append(record.identifier)
+                                continue
+                            if fresh_status != "running":
+                                failures.append(record.identifier)
+                                continue
+                            proof = _load(_proof_path(target, record.identifier))
+                            if (
+                                process.create_time() != record.created_at
+                                or process.cmdline() != proof["argv"]
+                                or time.monotonic() >= deadline
+                            ):
+                                failures.append(record.identifier)
+                                continue
+                        if expected_enrollment is not None and proof.get("enrollment") != asdict(
+                            expected_enrollment
+                        ):
+                            raise conflict("callback worker enrollment differs from captured binding")
+                        if expected_owner is not None and proof.get("owner") != asdict(expected_owner):
+                            raise conflict("callback worker is not owned by its captured runtime")
+                        process.terminate()  # psutil rechecks PID reuse before signaling.
+                        process.wait(timeout=max(0, deadline - time.monotonic()))
+                    except psutil.NoSuchProcess:
+                        pass
+                    except (psutil.Error, OSError, GitHarnessError, KeyError):
+                        failures.append(record.identifier)
+                        continue
+                _remove(target, record)
+                stopped.append(record.identifier)
+        if failures:
+>           raise GitHarnessError(
+                "worker_stop_failed", "some workers could not be verified or stopped; records preserved"
+            )
+E           git_harness.errors.GitHarnessError: some workers could not be verified or stopped; records preserved
+
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/processes.py:825: GitHarnessError
+____ test_published_mac_record_requires_native_domain_and_token[None-None] _____
+
+tmp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_published_mac_record_requ0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffff8c82d820>
+field = None, value = None
+
+    @pytest.mark.parametrize(
+        "field,value",
+        [
+            (None, None),
+            ("procStart", "12345"),
+            ("missing_procStart", None),
+            ("pidDomain", "linux::fixture"),
+        ],
+    )
+    def test_published_mac_record_requires_native_domain_and_token(tmp_path, monkeypatch, field, value):
+        home = tmp_path / "profile"
+        folder = home / "sessions"
+        folder.mkdir(parents=True, mode=0o700)
+        native_id = "10000000-0000-4000-8000-000000000000"
+        record = dict(
+            pid=42,
+            version=metadata.VERSION,
+            kind="interactive",
+            entrypoint="cli",
+            sessionId=native_id,
+            procStart=START,
+            pidDomain="darwin",
+            cwd=str(tmp_path),
+            status="idle",
+        )
+        if field == "missing_procStart":
+            del record["procStart"]
+        elif field:
+            record[field] = value
+        (folder / "42.json").write_text(json.dumps(record))
+        monkeypatch.setattr(metadata, "sys", SimpleNamespace(platform="darwin"))
+        monkeypatch.setattr(metadata, "platform", SimpleNamespace(machine=lambda: "x86_64"))
+        monkeypatch.setattr(
+            metadata, "_process", lambda pid, deadline: (START, "darwin", "pin", tmp_path)
+        )
+        if field:
+            with pytest.raises(metadata.MetadataUnknown):
+                metadata.observe(home, 42, native_id, tmp_path)
+        else:
+            before = (folder / "42.json").read_bytes()
+>           result = metadata.observe(home, 42, native_id, tmp_path)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tmp/task016-final/works/tests/unit/test_claude_darwin_metadata.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/metadata.py:262: in observe
+    home_fd = _directory(home)
+              ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_published_mac_record_requ0/profile')
+parent = None
+
+    def _directory(path, *, parent=None):
+        descriptor = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+        info = os.fstat(descriptor)
+        if info.st_uid != os.geteuid() or info.st_mode & 0o022:
+            os.close(descriptor)
+>           raise _unknown()
+E           git_harness.harnesses.claude.metadata.MetadataUnknown: Claude native metadata cannot be verified
+
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/metadata.py:164: MetadataUnknown
+_ test_completed_root_does_not_wait_for_descendant_pipe_eof_or_kill_descendant _
+
+pid = 1631, timeout = 3
+
+    def _waitpid(pid, timeout):
+        """Wrapper around os.waitpid(). PID is supposed to be gone already,
+        it just returns the exit code.
+        """
+        try:
+>           retpid, status = os.waitpid(pid, 0)
+                             ^^^^^^^^^^^^^^^^^^
+E           ChildProcessError: [Errno 10] No child processes
+
+/workspace/works/.venv/lib/python3.12/site-packages/psutil/_psposix.py:168: ChildProcessError
+
+During handling of the above exception, another exception occurred:
+
+pid = 1631, timeout = 3, _waitpid = <built-in function waitpid>
+_timer = <built-in function monotonic>, _min = <built-in function min>
+_sleep = <built-in function sleep>
+_pid_exists = <function pid_exists at 0xffff8eb99d00>
+
+    def wait_pid_posix(
+        pid,
+        timeout=None,
+        _waitpid=os.waitpid,
+        _timer=getattr(time, 'monotonic', time.time),  # noqa: B008
+        _min=min,
+        _sleep=time.sleep,
+        _pid_exists=pid_exists,
+    ):
+        """Wait for a process PID to terminate.
+    
+        If the process terminated normally by calling exit(3) or _exit(2),
+        or by returning from main(), the return value is the positive integer
+        passed to *exit().
+    
+        If it was terminated by a signal it returns the negated value of the
+        signal which caused the termination (e.g. -SIGTERM).
+    
+        If PID is not a children of os.getpid() (current process) just
+        wait until the process disappears and return None.
+    
+        If PID does not exist at all return None immediately.
+    
+        If timeout is specified and process is still alive raise
+        TimeoutExpired.
+    
+        If timeout=0 either return immediately or raise TimeoutExpired
+        (non-blocking).
+        """
+        interval = 0.0001
+        max_interval = 0.04
+        flags = 0
+        stop_at = None
+    
+        if timeout is not None:
+            flags |= os.WNOHANG
+            if timeout != 0:
+                stop_at = _timer() + timeout
+    
+        def sleep_or_timeout(interval):
+            # Sleep for some time and return a new increased interval.
+            if timeout == 0 or (stop_at is not None and _timer() >= stop_at):
+                raise TimeoutExpired(timeout)
+            _sleep(interval)
+            return _min(interval * 2, max_interval)
+    
+        # See: https://linux.die.net/man/2/waitpid
+        while True:
+            try:
+>               retpid, status = os.waitpid(pid, flags)
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+E               ChildProcessError: [Errno 10] No child processes
+
+/workspace/works/.venv/lib/python3.12/site-packages/psutil/_psposix.py:144: ChildProcessError
+
+During handling of the above exception, another exception occurred:
+
+self = psutil.Process(pid=1631, name='python3', status='zombie'), timeout = 3
+
+    def wait(self, timeout=None):
+        """Wait for process to terminate, and if process is a children
+        of os.getpid(), also return its exit code, else None.
+        On Windows there's no such limitation (exit code is always
+        returned).
+    
+        If the process is already terminated, immediately return None
+        instead of raising NoSuchProcess.
+    
+        If *timeout* (in seconds) is specified and process is still
+        alive, raise TimeoutExpired.
+    
+        If *timeout=0* either return immediately or raise
+        TimeoutExpired (non-blocking).
+    
+        To wait for multiple Process objects use psutil.wait_procs().
+        """
+        if self.pid == 0:
+            msg = "can't wait for PID 0"
+            raise ValueError(msg)
+        if timeout is not None:
+            if not isinstance(timeout, (int, float)):
+                msg = f"timeout must be an int or float (got {type(timeout)})"
+                raise TypeError(msg)
+            if timeout < 0:
+                msg = f"timeout must be positive or zero (got {timeout})"
+                raise ValueError(msg)
+    
+        if self._exitcode is not _SENTINEL:
+            return self._exitcode
+    
+        try:
+>           self._exitcode = self._proc.wait(timeout)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^
+
+/workspace/works/.venv/lib/python3.12/site-packages/psutil/__init__.py:1374: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/workspace/works/.venv/lib/python3.12/site-packages/psutil/_pslinux.py:1593: in wrapper
+    return fun(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/works/.venv/lib/python3.12/site-packages/psutil/_pslinux.py:1846: in wait
+    return _psposix.wait_pid(self.pid, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/works/.venv/lib/python3.12/site-packages/psutil/_psposix.py:304: in wait_pid
+    return wait_pid_pidfd_open(pid, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/works/.venv/lib/python3.12/site-packages/psutil/_psposix.py:207: in wait_pid_pidfd_open
+    return _waitpid(pid, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^
+/workspace/works/.venv/lib/python3.12/site-packages/psutil/_psposix.py:171: in _waitpid
+    return wait_pid_posix(pid, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/works/.venv/lib/python3.12/site-packages/psutil/_psposix.py:153: in wait_pid_posix
+    interval = sleep_or_timeout(interval)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+interval = 0.04
+
+    def sleep_or_timeout(interval):
+        # Sleep for some time and return a new increased interval.
+        if timeout == 0 or (stop_at is not None and _timer() >= stop_at):
+>           raise TimeoutExpired(timeout)
+E           psutil.TimeoutExpired: timeout after 3 seconds
+
+/workspace/works/.venv/lib/python3.12/site-packages/psutil/_psposix.py:137: TimeoutExpired
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_completed_root_does_not_w0')
+
+    def test_completed_root_does_not_wait_for_descendant_pipe_eof_or_kill_descendant(tmp_path):
+        import psutil
+    
+        pidfile = tmp_path / "ordinary-child"
+        code = """import subprocess,sys
+    from pathlib import Path
+    p=subprocess.Popen([sys.executable,"-I","-B","-c","import time;time.sleep(10)"])
+    Path(sys.argv[1]).write_text(str(p.pid))
+    sys.stdout.write("ROOT\\r\\n");sys.stdout.flush()
+    sys.stderr.write("ERROR\\r\\n");sys.stderr.flush()
+    """
+        try:
+            result = controller._message_command(
+                [sys.executable, "-I", "-B", "-c", code, str(pidfile)], 2, tmp_path
+            )
+            child = psutil.Process(int(pidfile.read_text()))
+            assert result.returncode == 0 and result.stdout == "ROOT\n" and result.stderr == "ERROR\n"
+            assert child.is_running()
+        finally:
+            if pidfile.exists():
+                child = psutil.Process(int(pidfile.read_text()))
+                child.terminate()
+>               child.wait(timeout=3)
+
+/tmp/task016-final/works/tests/unit/test_claude_message_capture.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = psutil.Process(pid=1631, name='python3', status='zombie'), timeout = 3
+
+    def wait(self, timeout=None):
+        """Wait for process to terminate, and if process is a children
+        of os.getpid(), also return its exit code, else None.
+        On Windows there's no such limitation (exit code is always
+        returned).
+    
+        If the process is already terminated, immediately return None
+        instead of raising NoSuchProcess.
+    
+        If *timeout* (in seconds) is specified and process is still
+        alive, raise TimeoutExpired.
+    
+        If *timeout=0* either return immediately or raise
+        TimeoutExpired (non-blocking).
+    
+        To wait for multiple Process objects use psutil.wait_procs().
+        """
+        if self.pid == 0:
+            msg = "can't wait for PID 0"
+            raise ValueError(msg)
+        if timeout is not None:
+            if not isinstance(timeout, (int, float)):
+                msg = f"timeout must be an int or float (got {type(timeout)})"
+                raise TypeError(msg)
+            if timeout < 0:
+                msg = f"timeout must be positive or zero (got {timeout})"
+                raise ValueError(msg)
+    
+        if self._exitcode is not _SENTINEL:
+            return self._exitcode
+    
+        try:
+            self._exitcode = self._proc.wait(timeout)
+        except TimeoutExpired as err:
+            exc = TimeoutExpired(timeout, pid=self.pid, name=self._name)
+>           raise exc from err
+E           psutil.TimeoutExpired: timeout after 3 seconds (pid=1631)
+
+/workspace/works/.venv/lib/python3.12/site-packages/psutil/__init__.py:1377: TimeoutExpired
+_ test_current_native_generation_uses_existing_stamps_and_birth_without_writes _
+
+publication = namespace(home=PosixPath('/tmp/pytest-of-unknown/pytest-0/test_current_native_generation0/profile'), cwd=PosixPath('/t...ion0', 'status': 'idle', 'startedAt': 100001}, calls=[], write=<function publication.<locals>.write at 0xffff8aa8b060>)
+
+    def test_current_native_generation_uses_existing_stamps_and_birth_without_writes(publication):
+        state = publication
+        before = state.path.read_bytes(), state.path.stat()
+>       result = observed(state)
+                 ^^^^^^^^^^^^^^^
+
+/tmp/task016-final/works/tests/unit/test_claude_optional_start.py:63: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/task016-final/works/tests/unit/test_claude_optional_start.py:57: in observed
+    return metadata.observe(state.home, 42, SID, state.cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/metadata.py:262: in observe
+    home_fd = _directory(home)
+              ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_current_native_generation0/profile')
+parent = None
+
+    def _directory(path, *, parent=None):
+        descriptor = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+        info = os.fstat(descriptor)
+        if info.st_uid != os.geteuid() or info.st_mode & 0o022:
+            os.close(descriptor)
+>           raise _unknown()
+E           git_harness.harnesses.claude.metadata.MetadataUnknown: Claude native metadata cannot be verified
+
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/metadata.py:164: MetadataUnknown
+_______ test_present_matching_token_keeps_prior_path_without_generation ________
+
+publication = namespace(home=PosixPath('/tmp/pytest-of-unknown/pytest-0/test_present_matching_token_ke0/profile'), cwd=PosixPath('/t...le', 'procStart': 'Thu Jan  1 00:01:40 1970'}, calls=[], write=<function publication.<locals>.write at 0xffff8aac5d00>)
+
+    def test_present_matching_token_keeps_prior_path_without_generation(publication):
+        publication.record["procStart"] = TOKEN
+        del publication.record["startedAt"]
+        publication.write(mtime_ns=1)
+>       assert observed(publication).proc_start == TOKEN
+               ^^^^^^^^^^^^^^^^^^^^^
+
+/tmp/task016-final/works/tests/unit/test_claude_optional_start.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/task016-final/works/tests/unit/test_claude_optional_start.py:57: in observed
+    return metadata.observe(state.home, 42, SID, state.cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/metadata.py:262: in observe
+    home_fd = _directory(home)
+              ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_present_matching_token_ke0/profile')
+parent = None
+
+    def _directory(path, *, parent=None):
+        descriptor = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+        info = os.fstat(descriptor)
+        if info.st_uid != os.geteuid() or info.st_mode & 0o022:
+            os.close(descriptor)
+>           raise _unknown()
+E           git_harness.harnesses.claude.metadata.MetadataUnknown: Claude native metadata cannot be verified
+
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/metadata.py:164: MetadataUnknown
+_____ test_owner_accepted_clock_rollback_PID_reuse_limitation_is_explicit ______
+
+publication = namespace(home=PosixPath('/tmp/pytest-of-unknown/pytest-0/test_owner_accepted_clock_roll0/profile'), cwd=PosixPath('/t...oll0', 'status': 'idle', 'startedAt': 210000}, calls=[], write=<function publication.<locals>.write at 0xffff8aac5300>)
+
+    def test_owner_accepted_clock_rollback_PID_reuse_limitation_is_explicit(publication):
+        # These SAME observations can describe fresh current or old pre-rollback data.
+        # Owner approved the weaker Darwin absent-token guarantee in CHANGE-011.
+        publication.birth = 200.2
+        publication.record["startedAt"] = 210000
+        publication.write(mtime_ns=212000000000)
+>       assert observed(publication).pid == 42
+               ^^^^^^^^^^^^^^^^^^^^^
+
+/tmp/task016-final/works/tests/unit/test_claude_optional_start.py:138: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/task016-final/works/tests/unit/test_claude_optional_start.py:57: in observed
+    return metadata.observe(state.home, 42, SID, state.cwd)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/metadata.py:262: in observe
+    home_fd = _directory(home)
+              ^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-unknown/pytest-0/test_owner_accepted_clock_roll0/profile')
+parent = None
+
+    def _directory(path, *, parent=None):
+        descriptor = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+        info = os.fstat(descriptor)
+        if info.st_uid != os.geteuid() or info.st_mode & 0o022:
+            os.close(descriptor)
+>           raise _unknown()
+E           git_harness.harnesses.claude.metadata.MetadataUnknown: Claude native metadata cannot be verified
+
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/metadata.py:164: MetadataUnknown
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.12-final-0 _______________
+
+Name                                                                                                     Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------------------------------------------------------------------------------------
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/__init__.py                                  1      0      0      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/__main__.py                                  2      2      0      0     0%   3-5
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/activation.py                              549     57    224     43    87%   114, 135-137, 146, 188, 191, 202, 210, 277, 281, 289, 336, 347, 382-383, 432-434, 440, 453-454, 464-465, 522-524, 549, 554, 556-557, 566, 621, 625, 631, 662, 667, 677, 682, 688, 701, 723->722, 727, 745, 748, 768, 790, 793, 798, 800, 802, 804, 812, 840, 850, 883, 913, 919
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/cli.py                                      54      0     12      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/commands/__init__.py                        12      0      0      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/commands/base.py                             6      0      0      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/commands/check.py                           26      0     12      1    97%   40->35
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/commands/config.py                         133      3     70      1    98%   122-123, 209
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/commands/init.py                            61      2     24      1    96%   94-96
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/commands/message.py                         27      0      6      1    97%   51->53
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/commands/prime.py                           11      0      0      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/commands/run.py                             31      0      4      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/commands/stop.py                            64      5     26      2    90%   80-89, 103->105
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/commands/sync.py                            49      0     14      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/commands/timer.py                           45      0      8      1    98%   77->82
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/commands/watcher.py                        409     25    148     12    93%   141->145, 149, 260-278, 397-398, 401->exit, 434->exit, 449->exit, 467, 475->482, 488->exit, 492-497, 500->exit, 503, 577
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/configuration.py                           162      6     62      5    95%   51, 68, 99, 118, 221, 223
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/defaults.py                                 47      0      0      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/delivery.py                                 84      5     30      3    93%   84, 101, 107, 117-118
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/errors.py                                   16      1      0      0    94%   25
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/__init__.py                        9      0      0      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/antigravity/__init__.py            0      0      0      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/antigravity/adapter.py           118      8     44      4    91%   104, 108, 117-118, 125, 135-136, 142
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/antigravity/checkpoint.py        110      9     52      9    89%   43, 60, 82, 85, 88, 130, 174, 176, 214
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/antigravity/configuration.py      97     13     36     11    82%   19, 33->35, 36, 38, 40-41, 49->51, 57-58, 65, 68, 84, 93, 95, 98
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/antigravity/delivery.py           23      0     12      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/antigravity/foreground.py        137     24     42      3    82%   52, 156, 178-179, 197-200, 209-225
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/antigravity/history.py           426     17    190     16    95%   79, 101, 147, 288->286, 300, 306-307, 400, 441, 449, 486, 503, 510, 587, 634-635, 728, 748
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/antigravity/native.py            319     30    112     21    88%   40-41, 89, 109, 116, 189, 193, 196, 203, 210->213, 252, 259, 280, 356, 379, 389, 458, 461-464, 471, 497, 511, 531, 540-543, 547-548
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/antigravity/read_context.py       85      6     20      6    89%   24, 56, 62, 69, 158, 162
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/antigravity/registration.py       86     20     20      5    73%   26-43, 59, 65, 70->94, 132, 146
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/antigravity/runtime.py           316     15    156     15    93%   60, 80, 107, 129->125, 132, 333->335, 346, 362, 367, 386, 410, 435, 438, 443-445, 459
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/antigravity/selection.py         241     22     68     17    87%   44, 47, 51, 53-54, 160->157, 162-163, 186, 196, 206, 243, 268, 274, 290, 295, 332, 344, 369-370, 386, 389, 404
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/antigravity/storage.py            63     10     20      6    78%   34, 43-47, 51, 64, 70, 75->77, 82-83
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/antigravity/terminal.py           60     10     22      8    78%   24, 36, 42, 46, 49, 66, 79, 85, 108-117
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/antigravity/wire.py               68      9     34      8    83%   16, 27, 33->43, 35, 48, 71, 82, 89, 91-92
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/antigravity/write.py              63      9     18      9    78%   22, 32, 42, 45, 49, 52, 56, 62, 92
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/base.py                          142      0      8      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/__init__.py                 0      0      0      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/adapter.py                 31      2      0      0    94%   60-62
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/channel.py                124      2     34      0    99%   194-195
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/channel_binding.py        149      4     56      5    96%   43->48, 148, 168, 229, 264
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/channel_server.py         201      8     58     11    93%   65, 78, 115, 118, 121, 175, 178->193, 197->203, 267, 273->275, 315
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/channel_wire.py           121      4     56      5    95%   48, 50, 92, 151->exit, 165->167, 174
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/composer.py                23      0     10      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/configuration.py           63      5     24      5    89%   18, 40, 44, 48, 99
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/history.py                420     25    214     21    93%   132-133, 143, 179, 217, 238, 268, 271, 335, 338, 349, 367, 379->370, 382, 384, 388, 494, 504-505, 527, 608-609, 611, 613, 635-636, 660->682
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/hooks.py                   32      6      8      2    80%   14, 23->39, 43-47
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/import_activity.py        107      9     40      9    88%   41, 46, 48, 57, 62, 83, 116, 125, 139
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/launch.py                  76      8     20      5    86%   60, 74, 78, 97, 105, 119-121
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/managed.py                159     22     58     16    82%   38, 47, 59, 61, 80, 148, 158-160, 175, 228-231, 253, 264, 286, 295, 299, 306, 311, 317
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/metadata.py               168     11     52      8    90%   61, 92, 95, 106, 117, 201, 268, 290-292, 319
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/observation.py             75      2     20      2    96%   37, 93
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/read_context.py            26      0     10      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/storage.py                226     19     90     16    88%   61, 66, 76, 79, 84-86, 114->118, 129, 133, 146, 205, 214, 229, 240, 248, 264, 326, 349, 365
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/supervisor.py             128      6     26      3    94%   125, 128, 202-205
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/codex/__init__.py                  0      0      0      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/codex/adapter.py                  52      0     16      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/codex/api.py                     271     12    106      4    95%   61-73, 212, 308, 412
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/codex/configuration.py            45      0     16      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/codex/handoff.py                  66      5     30      5    90%   52, 73, 90, 94, 111
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/codex/history.py                 254     19    124     16    91%   64, 74-76, 148, 216, 225-226, 229, 235, 243, 251, 273, 293, 302, 306, 312, 343, 406
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/codex/import_config.py            56      7     12      4    84%   72-82, 87->89, 92, 95->97, 96
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/codex/launch.py                  213     18     50      8    89%   62-68, 107, 140-141, 152, 211, 240, 254, 263, 267, 294-297, 312
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/codex/owned.py                    98      3     38      2    96%   36, 75, 81
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/codex/probe.py                    94      0     28      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/codex/read_context.py             26      0     10      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/codex/registration.py            132      0     46      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/codex/runtime.py                 223     17     88     11    90%   47, 58, 106, 108-109, 112, 117, 234, 241, 254, 275, 277-279, 301, 325, 360-362
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/codex/storage.py                 227     18     84     14    89%   57, 62, 76-78, 191, 195, 211, 231, 247, 265, 274, 288, 292->303, 304, 344, 374-375, 391
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/codex/terminal.py                115      0     56      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/opencode/__init__.py               0      0      0      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/opencode/adapter.py               47      8      6      2    81%   81, 88, 96-98, 101-103, 106-108
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/opencode/api.py                  199      7     54      3    96%   157, 179-180, 220, 268, 351-352
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/opencode/cold.py                 104     12     34     10    83%   50->52, 57->61, 68, 70, 103-106, 108, 120, 137, 150, 181, 183
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/opencode/configuration.py         26      0     10      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/opencode/history.py              348     35    176     32    87%   73, 105-106, 112, 114->113, 141, 146, 148-149, 155, 158, 172, 180, 224, 232, 235, 256, 262, 356, 358->360, 372, 375-376, 384, 386->323, 391, 394, 397, 410, 417, 504, 507, 511, 513-514, 554, 587-589
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/opencode/launch.py                47      9     22      3    77%   47-50, 60, 67-70
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/opencode/origin.py               138     18     60     10    84%   21, 30, 39, 63-66, 125, 150, 173-178, 189, 207, 220
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/opencode/profile.py               35      2     16      2    92%   28, 44
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/opencode/read.py                  74      5     28      3    92%   42, 82, 86-87, 114
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/opencode/read_context.py          60      4     22      4    90%   29, 44, 53, 87
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/opencode/registration.py         156     22     44      6    85%   47-58, 86, 119, 126-128, 141, 155-156, 196, 235, 268, 272
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/opencode/send.py                  30      0      6      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/opencode/witness.py              196     29     82     20    82%   49, 65, 78, 86-98, 100, 114, 122, 125, 165, 185, 193, 196, 217, 219, 254, 270, 275, 302, 307, 325, 346
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/opencode/write.py                 42      1      6      1    96%   39
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/pi/__init__.py                     0      0      0      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/pi/activity.py                    94     10     40      5    87%   51, 64, 68, 101-102, 104-112
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/pi/adapter.py                     30      0      0      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/pi/configuration.py               22      0      4      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/pi/history.py                    391     26    194     22    92%   59, 127-128, 159, 163, 169, 174-176, 213, 305, 310, 315, 318, 356, 391, 405-406, 419, 440, 509-510, 588, 650-652, 696->618, 698, 708
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/pi/launch.py                      72      5     28      5    90%   27, 58, 73, 77, 99
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/pi/managed.py                    154      8     50      8    92%   75, 81, 147, 196, 225-228, 240->242, 293, 302
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/pi/native.py                     156      5     74      5    96%   46, 54, 62, 218, 225
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/pi/protocol.py                    90     14     34      6    82%   29-41, 43, 87, 102, 107, 131
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/pi/read_context.py                82      5     38      4    92%   32, 34, 45, 57, 148
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/pi/registration.py               190     22     72     15    85%   27, 39, 64, 66, 70, 87, 89, 120, 152, 155, 157, 162, 231, 244, 318, 321-327
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/pi/storage.py                    110      8     30      5    89%   31, 36-38, 66, 105, 130, 186
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/history.py                                1445     94    602     83    91%   197-198, 278, 291, 301, 310, 329, 472, 528, 555, 558-559, 562, 573, 575-576, 623, 632, 666, 675, 683, 701, 707, 710, 715, 717, 719, 759, 765, 777, 787, 821, 832, 844, 846, 909, 916, 931, 990, 1014, 1017, 1021, 1061-1062, 1069, 1071->1073, 1084, 1086, 1095-1097, 1104, 1112, 1119, 1121, 1127, 1140, 1160, 1164, 1171, 1181->1187, 1184, 1322, 1397, 1447, 1458, 1519, 1602, 1619, 1720, 1728, 1743, 1774-1775, 1783, 1790->exit, 1801, 1805, 1958, 1978, 1990, 2070, 2089, 2098, 2110, 2169, 2178, 2205, 2252, 2260, 2266-2267, 2270, 2279, 2329, 2377, 2383
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/invocation.py                               28      0      4      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/launch.py                                  266     21    114     13    91%   64, 109, 152->148, 161, 174, 195, 197, 236, 349, 356, 359-365, 377, 462-465, 496->505, 503-504, 507-510
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/options.py                                  18      0      2      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/processes.py                               529     49    204     38    88%   123-125, 144->142, 149, 228-229, 233-234, 351, 353, 370, 395, 401, 413, 421, 428, 432, 437-439, 444, 447-448, 488, 525-527, 550, 554, 559, 565->572, 566->565, 568->565, 573, 577->583, 597, 617->623, 644, 749, 751, 772-773, 776-777, 787-788, 807-808, 812, 814, 818, 847, 886, 910-912, 959->965, 965->968
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/session.py                                 609     25    276     20    95%   137, 206, 257->254, 261, 267, 309, 372, 390-397, 489, 513->516, 516->519, 542-545, 581-582, 624, 682, 685, 692-694, 761->763, 768, 788, 1021, 1087->1089, 1100-1102
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/timers.py                                  180      4     46      2    97%   163, 177-178, 255
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/tmux.py                                    151      8     46      4    94%   163, 176-177, 186, 225-226, 232, 239
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/validation.py                               62      0     20      0   100%
+/workspace/works/.venv/lib/python3.12/site-packages/git_harness/worker_gc.py                               193     33     94     15    82%   37, 52, 67, 86, 87->89, 101, 108, 118, 123->94, 125-128, 135-136, 138, 143-146, 151-152, 169, 191-194, 210-211, 218-221, 243-244, 251-252, 264-265
+----------------------------------------------------------------------------------------------------------------------------------------------------
+TOTAL                                                                                                    14527   1029   5512    726    91%
+Required test coverage of 85% reached. Total coverage: 90.90%
+=========================== short test summary info ============================
+FAILED tests/integration/test_timer.py::test_background_ready_actual_pid_original_cwd_duplicate_and_stop
+FAILED tests/integration/test_watcher.py::test_background_preserves_original_cwd_and_returns_existing_equivalent_worker
+FAILED tests/integration/test_watcher.py::test_explicit_log_appends_once_and_does_not_record_default_message[True]
+FAILED tests/integration/test_watcher.py::test_only_own_log_is_automatically_excluded_and_reported[True]
+FAILED tests/unit/test_claude_darwin_metadata.py::test_published_mac_record_requires_native_domain_and_token[None-None]
+FAILED tests/unit/test_claude_message_capture.py::test_completed_root_does_not_wait_for_descendant_pipe_eof_or_kill_descendant
+FAILED tests/unit/test_claude_optional_start.py::test_current_native_generation_uses_existing_stamps_and_birth_without_writes
+FAILED tests/unit/test_claude_optional_start.py::test_present_matching_token_keeps_prior_path_without_generation
+FAILED tests/unit/test_claude_optional_start.py::test_owner_accepted_clock_rollback_PID_reuse_limitation_is_explicit
+========== 9 failed, 4733 passed, 24 deselected in 172.81s (0:02:52) ===========

@@ -1,0 +1,50 @@
+{
+  "logs": {
+    "build.log": {
+      "bytes": 183,
+      "sha256": "ee037e806808ac654d72220f011e3e476a7606cfce0233246ebb87ab119afa09"
+    },
+    "distribution.log": {
+      "bytes": 116,
+      "sha256": "26454150b62124d43cd36cbb6e29f9260cce2a1fde42be1f15fb1655478d79ca"
+    },
+    "format.log": {
+      "bytes": 28,
+      "sha256": "d41739a0e38ec9abb2bc2ae356d036c5546577b301b6d272319075ddf708a259"
+    },
+    "linux-environment-focused.log": {
+      "bytes": 98,
+      "sha256": "c30e9a9631a7d34fc5bb28913dcf5f827523e2bc9f8cf189003df3622d69b77b"
+    },
+    "linux-initial-environment-failure.log": {
+      "bytes": 92842,
+      "sha256": "9a6709c686db0a242dd94d44eec224e7e8c27ddaa46b3653825d4d3c3cc79f3e"
+    },
+    "linux-portable.log": {
+      "bytes": 37479,
+      "sha256": "fc2cd64f1b3d36851c6fab93684351f76edb8dd0cffebc1cac7b8df3b8e068b3"
+    },
+    "mac-portable.log": {
+      "bytes": 56373,
+      "sha256": "6791d10dfbf64742ec8071b557fa33435efe25922d12b23cc67620e359d4e4d1"
+    },
+    "map.log": {
+      "bytes": 39,
+      "sha256": "4f711c96de15dae663be989169ad629a2d1b4036ed9853bcfacb96c052af363b"
+    },
+    "requirements.log": {
+      "bytes": 68,
+      "sha256": "7a76e8e915d92967b787465536a62091d1be61035efa214d085adcca58a5c19f"
+    },
+    "ruff.log": {
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "workflow.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "unmodified_initial_failed_log_preserved_including_pytest_trailing_spaces": true,
+  "qualification": "Locally generated synthetic/portable logs; no Native or hosted run"
+}

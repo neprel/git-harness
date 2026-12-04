@@ -1,0 +1,73 @@
+{
+  "task": "TASK-016",
+  "source": "041f084cc9246c7a984cc564f6b8014724497249",
+  "clean_git_archive": true,
+  "independent_source_reviews_reused": [
+    "957342a7",
+    "91248b91",
+    "b01fe1ae"
+  ],
+  "portable": {
+    "mac": {
+      "passed": 4748,
+      "deselected": 18,
+      "skipped": 0,
+      "seconds": 145.03,
+      "coverage_percent": 90.95,
+      "warnings": 61,
+      "warning_details": "47 SQLite ResourceWarnings and 14 forkpty DeprecationWarnings retained in full log; not suppressed"
+    },
+    "linux_corrected_environment": {
+      "passed": 4742,
+      "deselected": 24,
+      "native_deselected": 18,
+      "darwin_kernel_deselected": 6,
+      "skipped": 0,
+      "seconds": 145.47,
+      "coverage_percent": 90.95,
+      "warnings": 0
+    }
+  },
+  "checks": {
+    "ruff": {
+      "exit": 0
+    },
+    "format": {
+      "exit": 0
+    },
+    "map": {
+      "exit": 0
+    },
+    "requirements": {
+      "exit": 0
+    },
+    "workflow": {
+      "exit": 0
+    },
+    "distribution": {
+      "exit": 0
+    }
+  },
+  "distribution_checks": 29,
+  "runtime_files_exact_source_wheel_sdist_and_Linux_installed": 111,
+  "initial_Linux_environment_failure": {
+    "passed": 4733,
+    "failed": 9,
+    "seconds": 172.81,
+    "inherited_umask": "000",
+    "actual_profile_mode": "0777",
+    "pid1": "sleep infinity",
+    "retained_zombies": 10,
+    "scope": "Own container setup, no source change",
+    "corrected": "022 inherited by test actors and Docker --init",
+    "same_nine_then_passed": 9,
+    "focused_seconds": 2.11,
+    "full_Linux_repeated_only_after_concrete_environment_failure": true,
+    "all_original_tracebacks_and_setup_facts_retained": true
+  },
+  "owner_root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "Native_invocations": 0,
+  "product_or_workflow_source_changes": false,
+  "local_archives_are_final_workflow_owner_upload_pair": false,
+  "remaining": "Original aggregate source/evidence review; manager ONE coherent push => exact normal CI; coordinated build-only Release and exact archive handoff remain open."
+}

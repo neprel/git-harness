@@ -1,3 +1,19 @@
+# CURRENT TASK016 final aggregate041f084c portable/build packet READY originalreview
+
+probes/TASK-016/final-aggregate/README+verification/distribution-source+fulllogs.
+Cleanproducttree exactaccepted345a82e4; R1R2accepted957/R3R4accepted912/R5acceptedb01
+reused. Mac4748PASS145.03/Linux4742PASS145.47, each90.95%/0skip; Mac61warnings
+47SQLiteResource+14forkptydeprecated retained, Linux0. Ruff/format333/map/deps/
+actionlint2workflows/cleanuvbuild/29dist/111runtime source+BOTH+LinuxinstalledPASS.
+Localwheel334e unchanged/sdistea795f31, pointer/tmp/task016-final-aggregate-build-
+location; NOTfinalworkflowownerupload pair. InitialLinux4733P9F172.81 retained:
+myumask000 createdactual0777guardrefused+PID1sleep/noinit10zombies; ownenvonly
+022+Dockerinit =>same9P2.11 thennecessaryLinuxfullPASS. Bothcontainersremovedabsent.
+No product/guardedit/Native/imagebuild/pushdispatch/Release/tagpublish/settings/
+ownerLICENSEfac6 edits. Commitaggregate then ORIGINALsource/evidence review only,
+manager ONE coherent acceptedheadpush triggersstandardCI. TASK016WORK/exactCI/
+build-onlyRelease/provenancehandoff stillopen. OldCI39FAILcollectorFINALIZEDneverrun.
+
 # CURRENT TASK016 R1-R5 narrow corrections independently ACCEPTED; manager CI next
 
 R5source345a82e4/evidence784868b6 accepted b01fe1ae. Originalreview ownMac209P10.27/
