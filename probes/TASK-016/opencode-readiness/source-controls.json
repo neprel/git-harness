@@ -1,0 +1,14 @@
+{
+  "baseline": "d7a87018509b19b7013d57f51a37d97c44d02dc6",
+  "helper_source_sha256": "44c029cb0f024bfe6220925f8df9bd415f3e61b3f88b894e35116d528a7d9afe",
+  "checks": {
+    "whole_controller_matches_only_explicit_readiness_changes": true,
+    "original_check_assertion_MESSAGE_content_single_send_negative_checks_history_retirement_lifecycle_cleanup_and_other_operational_budgets_exact": true,
+    "only_existing_start_plus_65_passed_no_new_window_or_reset": true,
+    "helper_read_only_check_only_with_pinned_registration_owner_bytes_and_exact_IDs": true,
+    "CLI_default_ten_unchanged_optional_remaining_process_and_public_probe_clamp_only": true,
+    "all_other_product_tests_runtime_Claude_cycle_Native_pins_workflows_specs_locks_dependencies_committed_root_LICENSE_exact": true
+  },
+  "new_unit_sha256": "fd57c65d8db940f94162b13f153f49b19f461e9cb769f64a3d696998ec23f2c3",
+  "Native_invocations": 0
+}

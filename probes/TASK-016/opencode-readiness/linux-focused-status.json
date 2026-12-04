@@ -1,0 +1,25 @@
+{
+  "exit": 0,
+  "files": [
+    "tests/unit/test_opencode_api.py",
+    "tests/unit/test_opencode_cold.py",
+    "tests/unit/test_opencode_configuration.py",
+    "tests/unit/test_opencode_history.py",
+    "tests/unit/test_opencode_launch.py",
+    "tests/unit/test_opencode_missing.py",
+    "tests/unit/test_opencode_origin.py",
+    "tests/unit/test_opencode_readiness_fixture.py",
+    "tests/unit/test_opencode_registration.py",
+    "tests/unit/test_opencode_witness.py",
+    "tests/unit/test_opencode_write.py",
+    "tests/unit/test_native_isolation.py",
+    "tests/unit/test_native_contexts.py"
+  ],
+  "umask": "022",
+  "docker_init": true,
+  "network": "none",
+  "source_directory_owner": "501:20",
+  "setup_chmod_initial_root_denied_no_test_started": true,
+  "setup_chmod_as_actual_owner_succeeded": true,
+  "Native_invocations": 0
+}

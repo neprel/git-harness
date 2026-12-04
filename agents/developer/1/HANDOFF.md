@@ -1,3 +1,27 @@
+# CURRENT TASK016 OpenCode readiness correction SOURCE READY; d7 CI MacNative pending
+
+CurrentCI47288602456 exactd7: all6portable+4versions+lintSUCCESS(11), LinuxNative
+12selected11P1F initialOpenCodecheck142 BEFORE MESSAGE; Claude3P/cycleP qualified.
+Completecached56284Blog/3760BZIP inspected+purevalidated, onlyclosedfact persisted;
+rawchecktuple discardedbytestwrapper/record_failure, return/status/reasonunretained.
+No guessedcause. Records main-d7a-linux-preliminary/closed/retained-cli-assessment.
+Managerauthorizedminimumreadiness after13casecounter. ImplementedonlyOCsendfixture:
+publicfullIDLE under SAMEstart+65, process+probeclampvaliddecimalunits; pinnedoriginal
+reg/ownerbytes+NativeSID/agent/target/harness; noearlyMESSAGE/nomessageretry/latefail.
+Allotheroriginalassertions/delivery/negative/history/lifecycle/cleanup/budgets exact.
+Newunit29 (ASTfunctions/prefix only, neverNative top-level), Mac467P16.48/Linux467P
+10.88/0skip;6sourcecontrols/Ruffformat334/map/depsPASS. Owncontainerremovedabsent.
+probes/TASK-016/opencode-readiness/README+verification/source. Conceptual13proto
+fakedCLI omitteddurationunit; preservedqualification/finalactualparser29validates.
+SourcecounterASTcrossPythonhashsetup fixedtosourcebytes; Dockerchmodasowner before
+Linux tests; no product/guard weakening. Commit+cleanarchive then ORIGINALsource
+review BEFOREanypush, while wholecurrentCI/MacNative stillpending.
+Fresh /tmp/task016-save-main-d7a-ci.py syntaxONLY notexecuted; preparedhashrecord
+main-d7a-ci-preparation.json includes verifiedlog+ZIP caches; waitall13complete then
+executeONCE/savehosted-main-d7a/selfFINALIZED. OLD39collectorFINALIZED NEVERexecute.
+No Native/retry/newCI/Release/push/tagpublish/settings. TASK016WORK/releaseopen,
+rootLICENSEfac6/ownerAGENTS/managerHANDOFF untouched.
+
 # CURRENT TASK016 standardCI47288602456 exactd7 RUNNING; freshcollector PREPAREDONLY
 
 Managerpushed exactd7a87018509b19b7013d57f51a37d97c44d02dc6 normalpushattempt1.

@@ -19,6 +19,7 @@ import threading
 import time
 import urllib.request
 import uuid
+from decimal import Decimal
 from pathlib import Path
 
 out = Path(os.environ["TASK013_EVIDENCE"])
@@ -47,7 +48,7 @@ def request(url, body=None):
         return json.load(response)
 
 
-def cli(args, environment):
+def cli(args, environment, *, timeout=10):
     before = len(transcript)
     started = time.monotonic()
     try:
@@ -57,7 +58,7 @@ def cli(args, environment):
             input="",
             capture_output=True,
             text=True,
-            timeout=10,
+            timeout=timeout,
         )
     finally:
         report.setdefault("cli_io", []).append(
@@ -67,6 +68,52 @@ def cli(args, environment):
                 "tty_bytes_during_wait": len(transcript) - before,
             }
         )
+
+
+def wait_initial_idle(target, caller, until, data, sid, original):
+    paths = target.path, target.runtime_directory / "owners.json"
+    assert json.loads(original[0]) == data
+    assert data["harness"] == "opencode" and data["opencode"]["session_id"] == sid
+    while True:
+        left = until - time.monotonic()
+        if left <= 0:
+            raise TimeoutError("initial idle readiness exceeded existing controller end")
+        assert tuple(path.read_bytes() for path in paths) == original
+        limit = min(10, left)
+        check = cli(
+            [
+                "check",
+                "--target",
+                str(target.path),
+                "--json",
+                "--timeout",
+                format(Decimal(str(limit)), "f") + "s",
+            ],
+            caller,
+            timeout=limit,
+        )
+        if time.monotonic() >= until:
+            raise TimeoutError("initial idle readiness exceeded existing controller end")
+        assert tuple(path.read_bytes() for path in paths) == original
+        payload = json.loads(check.stdout)
+        assert isinstance(payload, dict)
+        assert payload["target"] == str(target.path)
+        assert payload["agent_id"] == data["agent_id"] and payload["harness"] == "opencode"
+        assert payload["session_id"] == sid
+        assert payload["available"] is None or type(payload["available"]) is bool
+        state = check.returncode, payload["available"], payload["status"]
+        assert state in {
+            (5, None, "unknown"),
+            (3, False, "offline"),
+            (0, True, "busy"),
+            (0, True, "idle"),
+        }
+        if state == (0, True, "idle"):
+            return check
+        left = until - time.monotonic()
+        if left <= 0:
+            raise TimeoutError("initial idle readiness exceeded existing controller end")
+        time.sleep(min(0.05, left))
 
 
 def count():
@@ -114,7 +161,7 @@ def pump(delay=0.02):
         time.sleep(delay)
 
 
-def exercise(url, sid, target, environment):
+def exercise(url, sid, target, environment, until):
     from git_harness.activation import ActivationState, EnrollmentRequest, binding
     from git_harness.cli import main
     from git_harness.harnesses.opencode import send as operation
@@ -125,6 +172,7 @@ def exercise(url, sid, target, environment):
     from git_harness.session import read_registration
 
     data = read_registration(target)
+    readiness = target.path.read_bytes(), (target.runtime_directory / "owners.json").read_bytes()
     binding(target, data)
     caller = {**environment, "OPENCODE_PASSWORD": "unrelated-caller-password"}
     sender = Path.cwd() / "sender/state/record"
@@ -138,7 +186,7 @@ def exercise(url, sid, target, environment):
     envelope = json.dumps({"from": str(sender), "message": idle_text}, ensure_ascii=False)
     busy_text = "SEND_BUSY\nUnicode 世界"
     transition_text = "SEND_TRANSITION_EXACTLY_ONCE"
-    check = cli(["check", "--target", str(target.path), "--json"], caller)
+    check = wait_initial_idle(target, caller, until, data, sid, readiness)
     assert check.returncode == 0 and json.loads(check.stdout)["status"] == "idle", (
         check.stdout,
         check.stderr,
@@ -315,7 +363,7 @@ try:
     while time.monotonic() - start < 65:
         pump()
         if not exercised and target.path.is_file():
-            exercise(url, sid, target, env)
+            exercise(url, sid, target, env, start + 65)
             exercised = True
             os.write(master, b"/exit")
             exit_typed = time.monotonic()

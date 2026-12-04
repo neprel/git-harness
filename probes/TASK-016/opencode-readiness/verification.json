@@ -1,0 +1,64 @@
+{
+  "task": "TASK-016",
+  "baseline": "d7a87018509b19b7013d57f51a37d97c44d02dc6",
+  "scope": "Approved fixture-only read-only initial full-IDLE observation within SAME controller start+65",
+  "source_sha256": {
+    "works/tests/native/opencode/send_controller.py": "e04b22ebae0c47590bec0f9f16efab4173a785efaf91e33210d1d1832a4049a0",
+    "works/tests/unit/test_opencode_readiness_fixture.py": "fd57c65d8db940f94162b13f153f49b19f461e9cb769f64a3d696998ec23f2c3"
+  },
+  "focused": {
+    "mac": {
+      "passed": 467,
+      "seconds": 16.48,
+      "skipped": 0
+    },
+    "linux": {
+      "passed": 467,
+      "seconds": 10.88,
+      "skipped": 0
+    }
+  },
+  "new_unit_cases": 29,
+  "whole_source_controls": 6,
+  "checks": {
+    "ruff": {
+      "exit": 0
+    },
+    "format": {
+      "exit": 0
+    },
+    "acceptance-map": {
+      "exit": 0
+    },
+    "requirements": {
+      "exit": 0
+    }
+  },
+  "original_gates_preserved": [
+    "initial original successful-check/idle assertion",
+    "all original MESSAGE exact bytes/from/target/admission",
+    "negative/uncertain/retired/queue/history checks",
+    "single delivery/no retry",
+    "Native input/lifecycle/cleanup",
+    "controller start/65 and other existing operational/global limits",
+    "CLI subprocess default10 for all other calls"
+  ],
+  "actual_helper_proofs": [
+    "pinned original descriptor/owner bytes before binding and throughout checks",
+    "exact original Native SID, agent, target, harness",
+    "only full successful available true IDLE may return",
+    "valid common UNKNOWN/BUSY/OFFLINE may be observed until same end",
+    "malformed/foreign/permanent/late/expired fail without MESSAGE",
+    "subprocess and public --timeout operation budget clamped to existing remaining time",
+    "public duration grammar verified via actual build_parser, including tiny remaining fractions"
+  ],
+  "prototype_counter_qualification": "Initial13-case prototype used controlled CLI and omitted public duration unit; abstract status sequence remains useful but does not prove actual argv validity. Actual fixture corrected to fixed decimal seconds and29 actual-function/public-parser cases passed before any Native execution. Historical initial probe evidence retained.",
+  "source_counter_infrastructure_correction": "Initial helper AST hash generated under host Python3.9 differs from Python3.13 AST structure; exact helper source-byte SHA now stable across interpreters, whole-module AST comparison remains within current interpreter. No product assertion change.",
+  "linux_setup_correction": "Copied snapshot source directory owned UID501; chmod by root with all capabilities dropped was refused before tests. Applied chmod as its actual owner, then ran UID1000/umask022/Dockerinit/networknone once. No product/guard change.",
+  "runtime_workflows_specs_pins_dependencies_or_docs_changed": false,
+  "full_suite_build_or_hosted_replayed": false,
+  "Native_invocations": 0,
+  "owner_root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "current_actual_CI": "47288602456 exact baseline still pending MacNative; Linux OpenCode initialcheck failure retained. No historical cause/transience inferred.",
+  "remaining": "Original coherent source/focused review and whole current CI packet/independent assessment before manager chooses any new push. No developer push/dispatch/Release."
+}
