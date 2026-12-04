@@ -1,0 +1,20 @@
+{
+  "exact_manifest_order": [
+    "tests/native/test_claude.py::test_owned_core_ordinary",
+    "tests/native/test_claude.py::test_channels_existing_tui",
+    "tests/native/test_claude.py::test_imported_core_context"
+  ],
+  "selected": [
+    "tests/native/test_claude.py::test_owned_core_ordinary",
+    "tests/native/test_claude.py::test_imported_core_context"
+  ],
+  "deselected": "tests/native/test_claude.py::test_channels_existing_tui",
+  "progress": "F.",
+  "failed_nodes": [
+    "tests/native/test_claude.py::test_owned_core_ordinary"
+  ],
+  "counts_match": true,
+  "imported_pass_proven_by_exact_selection_progress_failed_id_counts": true,
+  "successful_subcase_individual_receipts_retained": false,
+  "initial_review_setup_error": "Isolated acceptance_nodes compile omitted integration_nodes; added exact pure helper, no Native or collector rerun"
+}

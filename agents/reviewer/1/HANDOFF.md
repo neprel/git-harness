@@ -1,5 +1,20 @@
 # Current reviewer handoff
 
+CURRENT actual47234202727 exact7b27 attempt1: QUALIFIED imported-context ACCEPTED,
+ordinary/fullClaude NOT ACCEPTED. probes tmux-sanitize-actual-review.md/json+
+case-status.json. Mac144708863118FAIL/Linux144708865752skip/art15788681994ZIP1251
+SHA294bbc82/peerbyteequal/raw0600 39919SHAa3183156/ONEpureTENconstants3helpers+
+emitter BOTHboundaries/F./soleordinaryfailedID/2tests1FAIL1PASS1Channelsdeselected
+159.41. Source-enforced importMAIN/exactpriorcontext/newpayload/prefixes/admission
+reuse/normalexit0/no forcedcleanup; no individual successfulreceipt retained.
+OrdinaryAssertionErrorcontroller1048 resumed_content_visible AFTERfreshdelivery/
+reply/historysync/normalCoreexit/timerdeath andsameSIDnewlabelresume. Actualdisplay/
+subpredicate/timing notretained; laterclear/resumeexit/prefix gatesunverified.
+No guessedfix/oraclerelax/retry/newactual selectedbyreview; managernextsourcelead.
+Channelsc849/fouradapters/source7b27/priorFAILs retained/cycleGATEDfullClaude028WORK
+016held. TaskappendUNSTAGED peerinclude/no reviewerproduct/Native/LICENSEchanges.
+Freshreviewcollector /tmp/task028-review-tmux-actual.py FINALIZED DO NOTrerun.
+
 CURRENT SOURCE ACCEPTED41e1d29b tmux raw correction: probes/TASK-028/
 tmux-sanitize-review.md/json plus five byte/send/source JSONs. Immutable4664PASS
 125.50s90.95%/70focus0.65/Ruffformat4/mapworkflow5controls;29dist111exactBOTH
