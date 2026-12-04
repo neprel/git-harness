@@ -1,0 +1,48 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "51cfa94fe65944b0104d8a27ed62d52458ef03a1",
+  "baseline": "39e6798dbbd407892260c53bac65bedf000efa7d",
+  "verdict": "Narrow R1/R2 source correction accepted; TASK-016 and overall CI not accepted",
+  "macOS": {
+    "passed": 203,
+    "seconds": 12.94,
+    "skipped": 0
+  },
+  "Linux": {
+    "passed": 197,
+    "deselected": 6,
+    "seconds": 22.33,
+    "skipped": 0,
+    "image": "git-harness-task018-readonly-reply:current",
+    "network": "none",
+    "entrypoint": "/bin/sh",
+    "uv": "run --locked --no-sync",
+    "snapshot": "read-only mount; PYTHONPATH exact snapshot src; existing image venv ordinary Python only",
+    "cleanup": "docker run --rm exited0"
+  },
+  "source_controls": {
+    "baseline": "39e6798dbbd407892260c53bac65bedf000efa7d",
+    "checks": {
+      "five_whole_primitive_test_modules_restore_only_skipif_to_explicit_marker_and_unused_sys_imports": true,
+      "entire_conftest_restores_only_sys_import_and_applicable_kernel_deselection_hook_skip_fatal_hooks_unchanged": true,
+      "existing_unexpected_runtime_and_collection_skip_failures_preserved_three_added_OS_selection_controls_only": true,
+      "whole_channels_unit_module_restores_only_mocked_unsupported_Darwin_arm64_pair_runtime_guard_unchanged": true,
+      "pyproject_only_one_registered_test_marker_metadata_dependencies_coverage_threshold_and_marker_defaults_unchanged": true,
+      "all_runtime_native_fixtures_guards_workflows_pins_protocol_provider_wire_deadlines_runner_maps_specs_lock_exact": true
+    },
+    "kernel_functions": [
+      "works/tests/unit/test_process_file_capture.py::test_detached_stdio_holder_does_not_delay_completed_root_capture",
+      "works/tests/unit/test_claude_darwin_metadata.py::test_real_ordinary_python_identity_uses_native_ps_string",
+      "works/tests/unit/test_claude_darwin_native_fixture.py::test_actual_ordinary_python_status_is_not_inferred_from_nonchild_wait",
+      "works/tests/unit/test_codex_darwin_writer.py::test_real_coordinated_python_holder_close_and_fd_reuse",
+      "works/tests/unit/test_tmux_darwin_tty.py::test_real_outside_observer_verifies_ordinary_pty_without_ioctl"
+    ],
+    "kernel_parameterized_cases": 6,
+    "Native_invocations": 0,
+    "runtime_queries_inputs_deadlines_changed": false,
+    "required_skip_policy_unchanged": true
+  },
+  "ruff": "8 changed Python files PASS",
+  "Native_client_invocations": 0,
+  "workflow_dispatches": 0
+}

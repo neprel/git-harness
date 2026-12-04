@@ -1,3 +1,19 @@
+CURRENT TASK016 CI39e FINALFAIL independentlyverified13jobs/12artifacts/22reports:
+probes/TASK-016/ci39e-final-independent-review.md/json. SixportableFAIL (Linux1F6S,
+Mac8F0S)/bothNativeFAIL (Linux10P2F Claudeordinary+import, Mac11P1F import); four
+versionjobs+lintPASS. R3sixstaleMacIntel platformassertions/R4frameworkPythonargv0
+vsvenv/R5consentoptions192bothOS+Linuxmainmissing1019, causesnotinvented. Once
+collectorFINALIZED/tmp/task016-review-ci-47276396343.py NEVERrerun/cacheprivate
+0600 allraw13/allZIP12. Existingsealedpartialcachesreused. NarrowR1R2source
+51cfa94f ACCEPTEDonly: ownplatform-selection-independent-review.md/json; clean
+Mac203PASS12.94/Linux197PASS6deselect0skip22.33/networknoneordinaryPythononly/
+6wholeASTTOMLscope/Ruff8PASS. RuntimeNativefixturesworkflowspinsdepsidentical39e.
+TASK016WORKunaccepted; newtaskappendunstaged peerinclude. No reviewerproduct/
+Native/dispatch/Release/tagpublish/settings/ownerapproval/newthread. Need scoped
+remainingcorrection source fromdeveloper; manager decides subsequentCIafterreview.
+PriorTASK028qualifiedacceptance andallfailedhistoriespreserved; LICENSEownerdirty
+untouched. Native manager/developer notices follow ownprobecommit.
+
 # Current reviewer handoff
 
 CURRENT TASK016 completedLinux3.12 CI47276396343 exact39e job144851075424 NOT

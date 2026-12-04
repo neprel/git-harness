@@ -1,0 +1,1055 @@
+{
+  "reviewer": "reviewer/1",
+  "task": "TASK-016",
+  "run": 47276396343,
+  "head": "39e6798dbbd407892260c53bac65bedf000efa7d",
+  "attempt": 1,
+  "event": "push",
+  "status": "completed",
+  "conclusion": "failure",
+  "workflow_id": 432697560,
+  "jobs": [
+    {
+      "id": 144851075157,
+      "name": "Native macOS all five and one shared cycle",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144851075424,
+      "name": "Portable ubuntu-latest Python 3.12",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144851075448,
+      "name": "Portable ubuntu-latest Python 3.11",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144851075502,
+      "name": "Portable macos-15-intel Python 3.13",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144851075521,
+      "name": "Native versions claude",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144851075533,
+      "name": "Portable macos-15-intel Python 3.11",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144851075548,
+      "name": "Native versions opencode",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144851075549,
+      "name": "Native Linux all five and one shared cycle",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144851075588,
+      "name": "Portable ubuntu-latest Python 3.13",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144851075593,
+      "name": "Native versions codex",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144851075623,
+      "name": "Portable macos-15-intel Python 3.12",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 144851075644,
+      "name": "Native versions pi",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144851075671,
+      "name": "Workflow lint",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "portable-ubuntu-latest-3.13-1",
+      "id": 15814365292,
+      "ZIP_sha256": "a7eb0c18979d3b81139edddb30d0443bfe81c4101e4cea7f96f61888ff787bd0",
+      "ZIP_bytes": 269,
+      "reports": {
+        "portable.json": {
+          "tests": 4725,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 6,
+          "branch_coverage": 85.70391872278665,
+          "commit": "39e6798dbbd407892260c53bac65bedf000efa7d"
+        }
+      }
+    },
+    {
+      "name": "portable-macos-15-intel-3.12-1",
+      "id": 15814316267,
+      "ZIP_sha256": "93ff2361622ecaa80793c0ce50356605b67f1304c0339f2e20e403c30b2e37cd",
+      "ZIP_bytes": 267,
+      "reports": {
+        "portable.json": {
+          "tests": 4725,
+          "failures": 8,
+          "errors": 0,
+          "skipped": 0,
+          "branch_coverage": 85.59506531204644,
+          "commit": "39e6798dbbd407892260c53bac65bedf000efa7d"
+        }
+      }
+    },
+    {
+      "name": "portable-macos-15-intel-3.11-1",
+      "id": 15813997857,
+      "ZIP_sha256": "c92e5678d1e3c60a1cd7b649fc0bd20a7227522c0d950a7f6fc3a9508607fe5b",
+      "ZIP_bytes": 265,
+      "reports": {
+        "portable.json": {
+          "tests": 4725,
+          "failures": 8,
+          "errors": 0,
+          "skipped": 0,
+          "branch_coverage": 85.57692307692308,
+          "commit": "39e6798dbbd407892260c53bac65bedf000efa7d"
+        }
+      }
+    },
+    {
+      "name": "portable-macos-15-intel-3.13-1",
+      "id": 15813846808,
+      "ZIP_sha256": "04ab0c593a350a4bec24797d3aff116df36b5fe86f1caadff7caa611d3b9b900",
+      "ZIP_bytes": 267,
+      "reports": {
+        "portable.json": {
+          "tests": 4725,
+          "failures": 8,
+          "errors": 0,
+          "skipped": 0,
+          "branch_coverage": 85.59506531204644,
+          "commit": "39e6798dbbd407892260c53bac65bedf000efa7d"
+        }
+      }
+    },
+    {
+      "name": "native-acceptance-all-1",
+      "id": 15813648654,
+      "ZIP_sha256": "de0af44580de2d6e91e544aaa59afec71c3ea256d377fa918af2b4e34895b3f3",
+      "ZIP_bytes": 4071,
+      "reports": {
+        "native-acceptance-antigravity.json": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [
+            {
+              "primary_native_canonical_events": 7,
+              "final_history_after_normal_exit": true,
+              "persisted_native_core_equal": true,
+              "persisted_native_loss_counts_equal": true,
+              "displayed_trigger_events_not_persisted": 3
+            }
+          ],
+          "client": "antigravity",
+          "suite": "acceptance",
+          "exit": 0,
+          "platform": "linux",
+          "architecture": "aarch64",
+          "os_release": "7.0.0-1020-azure",
+          "pin": {
+            "version": "1.5.20",
+            "sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+            "pin_sha256": "124f4f2f0dd13472d8624dbff61747030235e3ba4ff9f7df8063b7ff2372d5ce"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+            "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+          }
+        },
+        "native-acceptance-claude.json": {
+          "tests": 3,
+          "failures": 2,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [
+            {
+              "case": "claude-imported",
+              "error_type": "RuntimeError",
+              "frames": [],
+              "stage": null,
+              "error_line": 192,
+              "controller_exit": null,
+              "audited_exit": 1,
+              "error_file": "controller.py",
+              "closing_worker": {},
+              "observation": {
+                "theme_visible": false,
+                "key_confirmation_visible": false,
+                "security_visible": false,
+                "trust_visible": false,
+                "shortcuts_visible": false,
+                "theme_action_sent": true,
+                "key_action_sent": true,
+                "trust_action_sent": true,
+                "optional_mcp_declined": true,
+                "pane_dead": false,
+                "visible_characters": 547
+              }
+            },
+            {
+              "case": "claude-ordinary",
+              "error_type": "AssertionError",
+              "frames": [],
+              "stage": null,
+              "error_line": 1019,
+              "controller_exit": null,
+              "audited_exit": 1,
+              "error_file": "controller.py",
+              "closing_worker": {},
+              "observation": {
+                "theme_visible": false,
+                "key_confirmation_visible": false,
+                "security_visible": false,
+                "trust_visible": false,
+                "shortcuts_visible": false,
+                "theme_action_sent": true,
+                "key_action_sent": true,
+                "trust_action_sent": true,
+                "optional_mcp_declined": false,
+                "pane_dead": false,
+                "visible_characters": 40,
+                "screen_rows": 40,
+                "screen_width": 120,
+                "screen_height": 40,
+                "screen_cursor_x": 2,
+                "screen_cursor_y": 37,
+                "composer_upper_border": true,
+                "composer_empty_prompt": true,
+                "composer_lower_border": true,
+                "composer_known_footer": true,
+                "composer_footer_characters": 28,
+                "probe_available": false,
+                "probe_unknown": true,
+                "probe_safe_terminal": false,
+                "probe_foreground": true,
+                "probe_geometry_valid": true,
+                "probe_before_present": true,
+                "probe_endpoint_present": true,
+                "probe_geometry_present": true,
+                "probe_visible_present": true,
+                "probe_frames_equal": true,
+                "probe_geometry_equal": true,
+                "probe_native_observations_equal": true
+              }
+            }
+          ],
+          "observations": [],
+          "client": "claude",
+          "suite": "acceptance",
+          "exit": 1,
+          "platform": "linux",
+          "architecture": "aarch64",
+          "os_release": "7.0.0-1020-azure",
+          "pin": {
+            "version": "2.1.295",
+            "sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+            "lock_sha256": "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+            "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+          }
+        },
+        "native-acceptance-codex.json": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "codex",
+          "suite": "acceptance",
+          "exit": 0,
+          "platform": "linux",
+          "architecture": "aarch64",
+          "os_release": "7.0.0-1020-azure",
+          "pin": {
+            "version": "0.165.0",
+            "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f",
+            "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+            "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+          }
+        },
+        "native-acceptance-cycle.json": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "codex",
+          "suite": "cycle",
+          "exit": 0,
+          "platform": "linux",
+          "architecture": "aarch64",
+          "os_release": "7.0.0-1020-azure",
+          "pin": {
+            "version": "0.165.0",
+            "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f",
+            "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+          },
+          "clients": {
+            "codex": {
+              "version": "0.165.0",
+              "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+            },
+            "claude": {
+              "version": "2.1.295",
+              "sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
+            },
+            "opencode": {
+              "version": "2.0.23",
+              "sha256": "371820cf2721c90459f9a7c36a3d64ede2250d94af4d1bed3cad37849e200671"
+            },
+            "pi": {
+              "version": "0.80.6",
+              "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca"
+            },
+            "antigravity": {
+              "version": "1.5.20",
+              "sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64"
+            }
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+            "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+          }
+        },
+        "native-acceptance-opencode.json": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "opencode",
+          "suite": "acceptance",
+          "exit": 0,
+          "platform": "linux",
+          "architecture": "aarch64",
+          "os_release": "7.0.0-1020-azure",
+          "pin": {
+            "version": "2.0.23",
+            "sha256": "371820cf2721c90459f9a7c36a3d64ede2250d94af4d1bed3cad37849e200671",
+            "lock_sha256": "f89f1483b9104cb7eeb9164fff046592c72927f7a662b75ce8848d50db4c1117"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+            "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+          }
+        },
+        "native-acceptance-pi.json": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "pi",
+          "suite": "acceptance",
+          "exit": 0,
+          "platform": "linux",
+          "architecture": "aarch64",
+          "os_release": "7.0.0-1020-azure",
+          "pin": {
+            "version": "0.80.6",
+            "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca",
+            "lock_sha256": "abd97ba795f2589962f851fe2ae8071870b264fd51390c98e4f03113162aa0db"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+            "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+          }
+        }
+      }
+    },
+    {
+      "name": "native-opencode-1",
+      "id": 15813642532,
+      "ZIP_sha256": "520e7b7bb03a56c233cc0e280cef04afc5227fc0bdd77666444a3675e5bb2a08",
+      "ZIP_bytes": 551,
+      "reports": {
+        "native-foundation.json": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "opencode",
+          "suite": "foundation",
+          "exit": 0,
+          "platform": "linux",
+          "architecture": "x86_64",
+          "os_release": "7.0.0-1020-azure",
+          "pin": {
+            "version": "2.0.23",
+            "sha256": "a233de331f4438336e604d8e006fdab18e5911c4ece16de8e502eb61394c3586",
+            "lock_sha256": "f89f1483b9104cb7eeb9164fff046592c72927f7a662b75ce8848d50db4c1117"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+            "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+          }
+        }
+      }
+    },
+    {
+      "name": "native-codex-1",
+      "id": 15813627382,
+      "ZIP_sha256": "3b4992633d10a5ed409cec59f689d91fde69514abff04fa4a679c0c0dc2100c0",
+      "ZIP_bytes": 547,
+      "reports": {
+        "native-foundation.json": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "codex",
+          "suite": "foundation",
+          "exit": 0,
+          "platform": "linux",
+          "architecture": "x86_64",
+          "os_release": "7.0.0-1020-azure",
+          "pin": {
+            "version": "0.165.0",
+            "sha256": "c06a67fd8ac76508dc78bd99ce20c9f317b8d568beda59485f3f4134df9962d5",
+            "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+            "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+          }
+        }
+      }
+    },
+    {
+      "name": "native-claude-1",
+      "id": 15813242529,
+      "ZIP_sha256": "37b177104d72b0e3ebaea378c755b804aff7772cf5c2af5efe6d755389ba233f",
+      "ZIP_bytes": 549,
+      "reports": {
+        "native-foundation.json": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "claude",
+          "suite": "foundation",
+          "exit": 0,
+          "platform": "linux",
+          "architecture": "x86_64",
+          "os_release": "7.0.0-1020-azure",
+          "pin": {
+            "version": "2.1.295",
+            "sha256": "4503bfe11a6c7fcc1e0b39b5e0d347c04248f750b03b0977b3ad6b531fe6f358",
+            "lock_sha256": "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+            "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+          }
+        }
+      }
+    },
+    {
+      "name": "macos-native-acceptance-all-1",
+      "id": 15813234121,
+      "ZIP_sha256": "6f0493cde59bedd7e17ebff8c12c2443f6e8b7da8130880c31c6d11d35809afa",
+      "ZIP_bytes": 4352,
+      "reports": {
+        "macos-native-acceptance-claude.json": {
+          "tests": 3,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [
+            {
+              "case": "claude-imported",
+              "error_type": "RuntimeError",
+              "frames": [],
+              "stage": null,
+              "error_line": 192,
+              "controller_exit": null,
+              "audited_exit": 1,
+              "error_file": "controller.py",
+              "closing_worker": {},
+              "observation": {
+                "theme_visible": false,
+                "key_confirmation_visible": false,
+                "security_visible": false,
+                "trust_visible": false,
+                "shortcuts_visible": false,
+                "theme_action_sent": true,
+                "key_action_sent": true,
+                "trust_action_sent": true,
+                "optional_mcp_declined": true,
+                "pane_dead": false,
+                "visible_characters": 508,
+                "mcp_option_one_count": 1,
+                "mcp_option_two_count": 1,
+                "mcp_option_three_count": 0,
+                "frame_theme_visible": false,
+                "frame_key_visible": false,
+                "frame_security_visible": false,
+                "frame_trust_visible": false,
+                "frame_mcp_visible": true,
+                "frame_dev_visible": false,
+                "frame_owned_warning": true,
+                "frame_channel_warning": false,
+                "frame_transport_warning": false,
+                "composer_prompt_form": 4,
+                "composer_lower_form": 2,
+                "composer_prompt_length": 0,
+                "composer_lower_length": 0,
+                "native_metadata_present": null,
+                "native_metadata_regular": null,
+                "native_metadata_size_ok": null,
+                "native_metadata_object": null,
+                "native_metadata_types_ok": null,
+                "native_metadata_error_group": null,
+                "native_metadata_missing_cause": null,
+                "native_metadata_pid_match": null,
+                "native_metadata_sid_match": null,
+                "native_metadata_cwd_match": null,
+                "native_metadata_version_match": null,
+                "native_metadata_kind_match": null,
+                "native_metadata_entrypoint_match": null,
+                "native_metadata_status": null,
+                "native_metadata_domain_match": null,
+                "native_metadata_start_grammar": null,
+                "native_metadata_pid_known": false,
+                "native_metadata_sid_known": false,
+                "native_metadata_read": false,
+                "mcp_consent_region": [
+                  "  New MCP server found in this project: git-harness",
+                  "",
+                  "  MCP servers may execute code or access system resources. All tool calls require approval. Learn more in the MCP",
+                  "  documentation.",
+                  "",
+                  "    Use this MCP server",
+                  "    Use this and all future MCP servers in this project",
+                  "  git-harness: Claude owned startup did not confirm init",
+                  "",
+                  "  Enter to confirm \u00b7 Esc to cancel"
+                ]
+              }
+            }
+          ],
+          "observations": [],
+          "client": "claude",
+          "suite": "acceptance",
+          "exit": 1,
+          "platform": "darwin",
+          "architecture": "x86_64",
+          "os_release": "24.6.0",
+          "pin": {
+            "version": "2.1.295",
+            "sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c",
+            "lock_sha256": "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+            "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+          }
+        },
+        "macos-native-acceptance-codex.json": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "codex",
+          "suite": "acceptance",
+          "exit": 0,
+          "platform": "darwin",
+          "architecture": "x86_64",
+          "os_release": "24.6.0",
+          "pin": {
+            "version": "0.165.0",
+            "sha256": "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2",
+            "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+            "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+          }
+        },
+        "macos-native-acceptance-cycle.json": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "codex",
+          "suite": "cycle",
+          "exit": 0,
+          "platform": "darwin",
+          "architecture": "x86_64",
+          "os_release": "24.6.0",
+          "pin": {
+            "version": "0.165.0",
+            "sha256": "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2",
+            "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+          },
+          "clients": {
+            "codex": {
+              "version": "0.165.0",
+              "sha256": "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2"
+            },
+            "claude": {
+              "version": "2.1.295",
+              "sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c"
+            },
+            "opencode": {
+              "version": "2.0.23",
+              "sha256": "ced055494689873e5fc805e993fe0f6d3ba7733c53a7acbf68a16ddb59ac54c7"
+            },
+            "pi": {
+              "version": "0.80.6",
+              "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca"
+            },
+            "antigravity": {
+              "version": "1.5.20",
+              "sha256": "3fb6ce2be2e39af040edb59e80ad8e975e2d9a6eba7892f99741f5543bfdc86d"
+            }
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+            "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+          }
+        },
+        "macos-native-acceptance-antigravity.json": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [
+            {
+              "primary_native_canonical_events": 7,
+              "final_history_after_normal_exit": true,
+              "persisted_native_core_equal": true,
+              "persisted_native_loss_counts_equal": true,
+              "displayed_trigger_events_not_persisted": 3
+            }
+          ],
+          "client": "antigravity",
+          "suite": "acceptance",
+          "exit": 0,
+          "platform": "darwin",
+          "architecture": "x86_64",
+          "os_release": "24.6.0",
+          "pin": {
+            "version": "1.5.20",
+            "sha256": "3fb6ce2be2e39af040edb59e80ad8e975e2d9a6eba7892f99741f5543bfdc86d",
+            "pin_sha256": "15737a3a442b6aa3a39710bc2ab908ce5f705bffca13260e0c854e461e10620f"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+            "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+          }
+        },
+        "macos-native-acceptance-opencode.json": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "opencode",
+          "suite": "acceptance",
+          "exit": 0,
+          "platform": "darwin",
+          "architecture": "x86_64",
+          "os_release": "24.6.0",
+          "pin": {
+            "version": "2.0.23",
+            "sha256": "ced055494689873e5fc805e993fe0f6d3ba7733c53a7acbf68a16ddb59ac54c7",
+            "lock_sha256": "f89f1483b9104cb7eeb9164fff046592c72927f7a662b75ce8848d50db4c1117"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+            "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+          }
+        },
+        "macos-native-acceptance-pi.json": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "pi",
+          "suite": "acceptance",
+          "exit": 0,
+          "platform": "darwin",
+          "architecture": "x86_64",
+          "os_release": "24.6.0",
+          "pin": {
+            "version": "0.80.6",
+            "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca",
+            "lock_sha256": "abd97ba795f2589962f851fe2ae8071870b264fd51390c98e4f03113162aa0db"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+            "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+          }
+        }
+      }
+    },
+    {
+      "name": "portable-ubuntu-latest-3.12-1",
+      "id": 15813177622,
+      "ZIP_sha256": "b308eb2d350c74120bd454639b1256d7f0e7497e94f4dadcdf9441af18246d14",
+      "ZIP_bytes": 268,
+      "reports": {
+        "portable.json": {
+          "tests": 4725,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 6,
+          "branch_coverage": 85.68577648766328,
+          "commit": "39e6798dbbd407892260c53bac65bedf000efa7d"
+        }
+      }
+    },
+    {
+      "name": "native-pi-1",
+      "id": 15813172508,
+      "ZIP_sha256": "5757db6a1f0327d1830f297cab802c14b40aec74af0321ff79bb09fa0be46ef9",
+      "ZIP_bytes": 546,
+      "reports": {
+        "native-foundation.json": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "pi",
+          "suite": "foundation",
+          "exit": 0,
+          "platform": "linux",
+          "architecture": "x86_64",
+          "os_release": "7.0.0-1020-azure",
+          "pin": {
+            "version": "0.80.6",
+            "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca",
+            "lock_sha256": "abd97ba795f2589962f851fe2ae8071870b264fd51390c98e4f03113162aa0db"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+            "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+          }
+        }
+      }
+    },
+    {
+      "name": "portable-ubuntu-latest-3.11-1",
+      "id": 15813043063,
+      "ZIP_sha256": "ad54d5fc096e3986524c6db5075d3d65bd751f2e7ac739202757e8c1a3efde37",
+      "ZIP_bytes": 268,
+      "reports": {
+        "portable.json": {
+          "tests": 4725,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 6,
+          "branch_coverage": 85.68577648766328,
+          "commit": "39e6798dbbd407892260c53bac65bedf000efa7d"
+        }
+      }
+    }
+  ],
+  "logs": [
+    {
+      "job": 144851075157,
+      "name": "Native macOS all five and one shared cycle",
+      "raw_bytes": 41344,
+      "raw_sha256": "1ce28f6b590dceefd334eca8bd18e4e47465f7e3ea1b9235a8eb1510871436b0",
+      "mode": "0600",
+      "summary": [
+        "2026-12-04T05:50:08.1596550Z 1 passed in 103.45s (0:01:43)",
+        "2026-12-04T05:54:20.2437370Z FAILED tests/native/test_claude.py::test_imported_core_context - AssertionErr...",
+        "2026-12-04T05:54:20.2452140Z 1 failed, 2 passed in 250.80s (0:04:10)",
+        "2026-12-04T05:56:07.8565890Z 4 passed in 106.66s (0:01:46)",
+        "2026-12-04T05:57:03.5803530Z 1 passed in 54.72s",
+        "2026-12-04T05:59:16.1424500Z 2 passed in 131.56s (0:02:11)",
+        "2026-12-04T06:00:58.4216450Z 1 passed in 101.37s (0:01:41)"
+      ],
+      "failed_nodes": [
+        "tests/native/test_claude.py::test_imported_core_context"
+      ]
+    },
+    {
+      "job": 144851075424,
+      "name": "Portable ubuntu-latest Python 3.12",
+      "raw_bytes": 72064,
+      "raw_sha256": "6c3bc3f4ea0949ec4d1f64932fdfd29a32d1d1b7fcdea4af01ea3ced0aa65060",
+      "mode": "0600",
+      "summary": [
+        "2026-12-04T05:49:22.6224481Z FAILED tests/unit/test_claude_channel_native_suite.py::test_controller_refuses_host_before_native_lookup_or_pty - FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-runner/pytest-0/test_controller_refuses_host_b0/current-runtime.json'",
+        "2026-12-04T05:49:22.6225095Z ===== 1 failed, 4718 passed, 6 skipped, 18 deselected in 129.89s (0:02:09) ====="
+      ],
+      "failed_nodes": [
+        "tests/unit/test_claude_channel_native_suite.py::test_controller_refuses_host_before_native_lookup_or_pty"
+      ]
+    },
+    {
+      "job": 144851075448,
+      "name": "Portable ubuntu-latest Python 3.11",
+      "raw_bytes": 73409,
+      "raw_sha256": "e0d20b0eec1dabc826350c775a731ee7a20b1bdd7adbf7e278af01fcb4f56ef5",
+      "mode": "0600",
+      "summary": [
+        "2026-12-04T05:49:56.0576745Z FAILED tests/unit/test_claude_channel_native_suite.py::test_controller_refuses_host_before_native_lookup_or_pty - FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-runner/pytest-0/test_controller_refuses_host_b0/current-runtime.json'",
+        "2026-12-04T05:49:56.0577998Z ===== 1 failed, 4718 passed, 6 skipped, 18 deselected in 162.02s (0:02:42) ====="
+      ],
+      "failed_nodes": [
+        "tests/unit/test_claude_channel_native_suite.py::test_controller_refuses_host_before_native_lookup_or_pty"
+      ]
+    },
+    {
+      "job": 144851075502,
+      "name": "Portable macos-15-intel Python 3.13",
+      "raw_bytes": 116484,
+      "raw_sha256": "b1607310e6fafb87990d872ff21b8567307f457c94491b03040d868cb770e211",
+      "mode": "0600",
+      "summary": [
+        "2026-12-04T05:53:58.4038760Z FAILED tests/integration/test_interfaces.py::test_native_capabilities_match_the_verified_platform[opencode] - AssertionError: assert Capabilities(...wnership=True) == Capabilities(...nership=False)",
+        "2026-12-04T05:53:58.4053540Z FAILED tests/integration/test_interfaces.py::test_native_capabilities_match_the_verified_platform[pi] - AssertionError: assert Capabilities(...nership=False) == Capabilities(...nership=False)",
+        "2026-12-04T05:53:58.4064750Z FAILED tests/integration/test_pi_public.py::test_public_probe_read_and_uncertain_send_use_existing_view - AssertionError: assert True == (('Darwin' == 'Linux'",
+        "2026-12-04T05:53:58.4087820Z FAILED tests/unit/test_activation.py::test_only_native_opencode_wiring_opts_into_enrollment_on_linux - AssertionError: assert {'opencode'} == set()",
+        "2026-12-04T05:53:58.4096120Z FAILED tests/unit/test_antigravity_history.py::test_candidate_bytes_are_not_an_installer_or_an_advertised_native_capability - AssertionError: assert <Capability.WRITE_HISTORY: 'write_history'> not in frozenset({<Capability.CONFIGURE: 'configure'>, <Capability.DISCOVER: 'discover'>, <Capability.LAUNCH: 'launch'>, <Capability.PROBE: 'probe'>, <Capability.READ_HISTORY: 'read_history'>, <Capability.SEND: 'send'>, ...})",
+        "2026-12-04T05:53:58.4123870Z FAILED tests/unit/test_antigravity_write.py::test_writer_origin_projection_old_history_and_offline_probe - AssertionError: assert <Capability.WRITE_HISTORY: 'write_history'> not in frozenset({<Capability.CONFIGURE: 'configure'>, <Capability.DISCOVER: 'discover'>, <Capability.LAUNCH: 'launch'>, <Capability.PROBE: 'probe'>, <Capability.READ_HISTORY: 'read_history'>, <Capability.SEND: 'send'>, ...})",
+        "2026-12-04T05:53:58.4150830Z FAILED tests/unit/test_claude_channel_failure_capture.py::test_actual_guarded_exec_same_identity_stdio_and_post_ready_closed_capture - AssertionError: assert ['/Library/Fr... '1.0.0', ...] == ['/Users/runn... '1.0.0', ...]",
+        "2026-12-04T05:53:58.4158400Z FAILED tests/unit/test_claude_channel_native_suite.py::test_controller_refuses_host_before_native_lookup_or_pty - FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/pytest-of-runner/pytest-0/test_controller_refuses_host_b0/current-runtime.json'",
+        "2026-12-04T05:53:58.4161180Z ==== 8 failed, 4717 passed, 18 deselected, 27 warnings in 392.77s (0:06:32) ===="
+      ],
+      "failed_nodes": [
+        "tests/integration/test_interfaces.py::test_native_capabilities_match_the_verified_platform[opencode]",
+        "tests/integration/test_interfaces.py::test_native_capabilities_match_the_verified_platform[pi]",
+        "tests/integration/test_pi_public.py::test_public_probe_read_and_uncertain_send_use_existing_view",
+        "tests/unit/test_activation.py::test_only_native_opencode_wiring_opts_into_enrollment_on_linux",
+        "tests/unit/test_antigravity_history.py::test_candidate_bytes_are_not_an_installer_or_an_advertised_native_capability",
+        "tests/unit/test_antigravity_write.py::test_writer_origin_projection_old_history_and_offline_probe",
+        "tests/unit/test_claude_channel_failure_capture.py::test_actual_guarded_exec_same_identity_stdio_and_post_ready_closed_capture",
+        "tests/unit/test_claude_channel_native_suite.py::test_controller_refuses_host_before_native_lookup_or_pty"
+      ]
+    },
+    {
+      "job": 144851075521,
+      "name": "Native versions claude",
+      "raw_bytes": 55470,
+      "raw_sha256": "cbe7cd23691a2b6abe8764474e47e2beb4d41c9edc86af652e923798c0696e2d",
+      "mode": "0600",
+      "summary": [
+        "2026-12-04T05:48:21.5546331Z 1 passed in 0.67s"
+      ],
+      "failed_nodes": []
+    },
+    {
+      "job": 144851075533,
+      "name": "Portable macos-15-intel Python 3.11",
+      "raw_bytes": 106654,
+      "raw_sha256": "c3343d746dc2dd7755c6f8fa5b0da7128af6fd047c5040093506ecc73891fd65",
+      "mode": "0600",
+      "summary": [
+        "2026-12-04T05:53:19.5073440Z FAILED tests/integration/test_interfaces.py::test_native_capabilities_match_the_verified_platform[opencode] - AssertionError: assert Capabilities(...wnership=True) == Capabilities(...nership=False)",
+        "2026-12-04T05:53:19.5087080Z FAILED tests/integration/test_interfaces.py::test_native_capabilities_match_the_verified_platform[pi] - AssertionError: assert Capabilities(...nership=False) == Capabilities(...nership=False)",
+        "2026-12-04T05:53:19.5100670Z FAILED tests/integration/test_pi_public.py::test_public_probe_read_and_uncertain_send_use_existing_view - AssertionError: assert True == (('Darwin' == 'Linux'",
+        "2026-12-04T05:53:19.5124810Z FAILED tests/unit/test_activation.py::test_only_native_opencode_wiring_opts_into_enrollment_on_linux - AssertionError: assert {'opencode'} == set()",
+        "2026-12-04T05:53:19.5132280Z FAILED tests/unit/test_antigravity_history.py::test_candidate_bytes_are_not_an_installer_or_an_advertised_native_capability - AssertionError: assert <Capability.WRITE_HISTORY: 'write_history'> not in frozenset({<Capability.CONFIGURE: 'configure'>, <Capability.DISCOVER: 'discover'>, <Capability.LAUNCH: 'launch'>, <Capability.PROBE: 'probe'>, <Capability.READ_HISTORY: 'read_history'>, <Capability.SEND: 'send'>, ...})",
+        "2026-12-04T05:53:19.5158330Z FAILED tests/unit/test_antigravity_write.py::test_writer_origin_projection_old_history_and_offline_probe - AssertionError: assert <Capability.WRITE_HISTORY: 'write_history'> not in frozenset({<Capability.CONFIGURE: 'configure'>, <Capability.DISCOVER: 'discover'>, <Capability.LAUNCH: 'launch'>, <Capability.PROBE: 'probe'>, <Capability.READ_HISTORY: 'read_history'>, <Capability.SEND: 'send'>, ...})",
+        "2026-12-04T05:53:19.5182850Z FAILED tests/unit/test_claude_channel_failure_capture.py::test_actual_guarded_exec_same_identity_stdio_and_post_ready_closed_capture - AssertionError: assert ['/Library/Fr... '1.0.0', ...] == ['/Users/runn... '1.0.0', ...]",
+        "2026-12-04T05:53:19.5192410Z FAILED tests/unit/test_claude_channel_native_suite.py::test_controller_refuses_host_before_native_lookup_or_pty - FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/pytest-of-runner/pytest-0/test_controller_refuses_host_b0/current-runtime.json'",
+        "2026-12-04T05:53:19.5195920Z ========== 8 failed, 4717 passed, 18 deselected in 353.70s (0:05:53) ==========="
+      ],
+      "failed_nodes": [
+        "tests/integration/test_interfaces.py::test_native_capabilities_match_the_verified_platform[opencode]",
+        "tests/integration/test_interfaces.py::test_native_capabilities_match_the_verified_platform[pi]",
+        "tests/integration/test_pi_public.py::test_public_probe_read_and_uncertain_send_use_existing_view",
+        "tests/unit/test_activation.py::test_only_native_opencode_wiring_opts_into_enrollment_on_linux",
+        "tests/unit/test_antigravity_history.py::test_candidate_bytes_are_not_an_installer_or_an_advertised_native_capability",
+        "tests/unit/test_antigravity_write.py::test_writer_origin_projection_old_history_and_offline_probe",
+        "tests/unit/test_claude_channel_failure_capture.py::test_actual_guarded_exec_same_identity_stdio_and_post_ready_closed_capture",
+        "tests/unit/test_claude_channel_native_suite.py::test_controller_refuses_host_before_native_lookup_or_pty"
+      ]
+    },
+    {
+      "job": 144851075548,
+      "name": "Native versions opencode",
+      "raw_bytes": 54279,
+      "raw_sha256": "6ddac4036d388427238dc2a9c5d9baa1158edfe6801839731e692b568437dd6c",
+      "mode": "0600",
+      "summary": [
+        "2026-12-04T05:48:37.2236323Z 1 passed in 0.60s"
+      ],
+      "failed_nodes": []
+    },
+    {
+      "job": 144851075549,
+      "name": "Native Linux all five and one shared cycle",
+      "raw_bytes": 59431,
+      "raw_sha256": "9613301a74c84f2b30db205cdece250f2b28454f7c90bec7f0282f91b47469a2",
+      "mode": "0600",
+      "summary": [
+        "2026-12-04T05:48:41.5449641Z 1 passed in 32.75s",
+        "2026-12-04T05:50:49.3470899Z FAILED tests/native/test_claude.py::test_owned_core_ordinary - AssertionError...",
+        "2026-12-04T05:50:49.3471406Z FAILED tests/native/test_claude.py::test_imported_core_context - AssertionErr...",
+        "2026-12-04T05:50:49.3471798Z 2 failed, 1 passed in 126.73s (0:02:06)",
+        "2026-12-04T05:52:00.2897047Z 4 passed in 69.89s (0:01:09)",
+        "2026-12-04T05:52:19.8075784Z 1 passed in 18.59s",
+        "2026-12-04T05:53:06.3192513Z 2 passed in 45.52s",
+        "2026-12-04T05:54:04.9332662Z 1 passed in 57.62s"
+      ],
+      "failed_nodes": [
+        "tests/native/test_claude.py::test_owned_core_ordinary",
+        "tests/native/test_claude.py::test_imported_core_context"
+      ]
+    },
+    {
+      "job": 144851075588,
+      "name": "Portable ubuntu-latest Python 3.13",
+      "raw_bytes": 108253,
+      "raw_sha256": "3a4296700746cfc06ed32f05373915de522dab6d3842a77fed13af4460468dc9",
+      "mode": "0600",
+      "summary": [
+        "2026-12-04T05:49:35.3748808Z FAILED tests/unit/test_claude_channel_native_suite.py::test_controller_refuses_host_before_native_lookup_or_pty - FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-runner/pytest-0/test_controller_refuses_host_b0/current-runtime.json'",
+        "2026-12-04T05:49:35.3749793Z = 1 failed, 4718 passed, 6 skipped, 18 deselected, 47 warnings in 141.76s (0:02:21) ="
+      ],
+      "failed_nodes": [
+        "tests/unit/test_claude_channel_native_suite.py::test_controller_refuses_host_before_native_lookup_or_pty"
+      ]
+    },
+    {
+      "job": 144851075593,
+      "name": "Native versions codex",
+      "raw_bytes": 54071,
+      "raw_sha256": "2646efc6882ce6f4cd8114ca2555054591e6286a17fe5a251b65e6caf7c6b3b3",
+      "mode": "0600",
+      "summary": [
+        "2026-12-04T05:48:19.6274453Z 1 passed in 0.58s"
+      ],
+      "failed_nodes": []
+    },
+    {
+      "job": 144851075623,
+      "name": "Portable macos-15-intel Python 3.12",
+      "raw_bytes": 108401,
+      "raw_sha256": "110070a2c1c1b361c68297aeeed584b0badb866ccdd10f2f3b2fd5fb122524cb",
+      "mode": "0600",
+      "summary": [
+        "2026-12-04T05:55:22.3521780Z FAILED tests/integration/test_interfaces.py::test_native_capabilities_match_the_verified_platform[opencode] - AssertionError: assert Capabilities(...wnership=True) == Capabilities(...nership=False)",
+        "2026-12-04T05:55:22.3534300Z FAILED tests/integration/test_interfaces.py::test_native_capabilities_match_the_verified_platform[pi] - AssertionError: assert Capabilities(...nership=False) == Capabilities(...nership=False)",
+        "2026-12-04T05:55:22.3546390Z FAILED tests/integration/test_pi_public.py::test_public_probe_read_and_uncertain_send_use_existing_view - AssertionError: assert True == (('Darwin' == 'Linux'",
+        "2026-12-04T05:55:22.3567090Z FAILED tests/unit/test_activation.py::test_only_native_opencode_wiring_opts_into_enrollment_on_linux - AssertionError: assert {'opencode'} == set()",
+        "2026-12-04T05:55:22.3573920Z FAILED tests/unit/test_antigravity_history.py::test_candidate_bytes_are_not_an_installer_or_an_advertised_native_capability - AssertionError: assert <Capability.WRITE_HISTORY: 'write_history'> not in frozenset({<Capability.CONFIGURE: 'configure'>, <Capability.DISCOVER: 'discover'>, <Capability.LAUNCH: 'launch'>, <Capability.PROBE: 'probe'>, <Capability.READ_HISTORY: 'read_history'>, <Capability.SEND: 'send'>, ...})",
+        "2026-12-04T05:55:22.3597570Z FAILED tests/unit/test_antigravity_write.py::test_writer_origin_projection_old_history_and_offline_probe - AssertionError: assert <Capability.WRITE_HISTORY: 'write_history'> not in frozenset({<Capability.CONFIGURE: 'configure'>, <Capability.DISCOVER: 'discover'>, <Capability.LAUNCH: 'launch'>, <Capability.PROBE: 'probe'>, <Capability.READ_HISTORY: 'read_history'>, <Capability.SEND: 'send'>, ...})",
+        "2026-12-04T05:55:22.3618930Z FAILED tests/unit/test_claude_channel_failure_capture.py::test_actual_guarded_exec_same_identity_stdio_and_post_ready_closed_capture - AssertionError: assert ['/Library/Fr... '1.0.0', ...] == ['/Users/runn... '1.0.0', ...]",
+        "2026-12-04T05:55:22.3627100Z FAILED tests/unit/test_claude_channel_native_suite.py::test_controller_refuses_host_before_native_lookup_or_pty - FileNotFoundError: [Errno 2] No such file or directory: '/private/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/pytest-of-runner/pytest-0/test_controller_refuses_host_b0/current-runtime.json'",
+        "2026-12-04T05:55:22.3630640Z ==== 8 failed, 4717 passed, 18 deselected, 14 warnings in 466.47s (0:07:46) ===="
+      ],
+      "failed_nodes": [
+        "tests/integration/test_interfaces.py::test_native_capabilities_match_the_verified_platform[opencode]",
+        "tests/integration/test_interfaces.py::test_native_capabilities_match_the_verified_platform[pi]",
+        "tests/integration/test_pi_public.py::test_public_probe_read_and_uncertain_send_use_existing_view",
+        "tests/unit/test_activation.py::test_only_native_opencode_wiring_opts_into_enrollment_on_linux",
+        "tests/unit/test_antigravity_history.py::test_candidate_bytes_are_not_an_installer_or_an_advertised_native_capability",
+        "tests/unit/test_antigravity_write.py::test_writer_origin_projection_old_history_and_offline_probe",
+        "tests/unit/test_claude_channel_failure_capture.py::test_actual_guarded_exec_same_identity_stdio_and_post_ready_closed_capture",
+        "tests/unit/test_claude_channel_native_suite.py::test_controller_refuses_host_before_native_lookup_or_pty"
+      ]
+    },
+    {
+      "job": 144851075644,
+      "name": "Native versions pi",
+      "raw_bytes": 54357,
+      "raw_sha256": "8a204f39c93833bcf038bc5b5a3025bef903851c6f280532e99a4e2cf5ec2161",
+      "mode": "0600",
+      "summary": [
+        "2026-12-04T05:48:12.0434091Z 1 passed in 1.76s"
+      ],
+      "failed_nodes": []
+    },
+    {
+      "job": 144851075671,
+      "name": "Workflow lint",
+      "raw_bytes": 22548,
+      "raw_sha256": "8ad0a1d5a2d352e86dca57dfd304a2e5669993fabce8b67b0042bd39f6fd0b86",
+      "mode": "0600",
+      "summary": [],
+      "failed_nodes": []
+    }
+  ],
+  "pure_cycle_validator_source_sha256": "ba29c3155140eb7ed95624e7209f5bfcea4c219a43553739f3be0e86196bc836",
+  "Native_local_invocations": 0,
+  "CI_Release_dispatches": 0,
+  "verdict": "NOT ACCEPTED: six portable and two functional gates fail; no Release successor authorized as passing",
+  "limitations": [
+    "Counts-only successful Native reports plus exact selected assertions; no per-success receipts retained.",
+    "No reconstruction of unretained Linux consent frame; no inferred physical cause for missing ordinary main request.",
+    "Prior qualified TASK-028 acceptance is preserved; this is exact TASK-016 release-gate failure."
+  ],
+  "closed_claude_text_validation": "Compiled exact private constants + 4 pure helper ASTs (re only), no producer/fixtures; three failure-fact text projections idempotent, retained values equal, serialized facts <=16KiB. Mac consent region valid; Linux no retained text projection."
+}
