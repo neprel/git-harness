@@ -1,0 +1,97 @@
+{
+  "run": 47276396343,
+  "head": "39e6798dbbd407892260c53bac65bedf000efa7d",
+  "attempt": 1,
+  "event": "push",
+  "result": "failure",
+  "jobs": {
+    "success": 5,
+    "failure": 8,
+    "total": 13
+  },
+  "portable": [
+    {
+      "artifact": "portable-ubuntu-latest-3.13-1",
+      "tests": 4725,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 6,
+      "branch_coverage": 85.70391872278665
+    },
+    {
+      "artifact": "portable-macos-15-intel-3.12-1",
+      "tests": 4725,
+      "failures": 8,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.59506531204644
+    },
+    {
+      "artifact": "portable-macos-15-intel-3.11-1",
+      "tests": 4725,
+      "failures": 8,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.57692307692308
+    },
+    {
+      "artifact": "portable-macos-15-intel-3.13-1",
+      "tests": 4725,
+      "failures": 8,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.59506531204644
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.12-1",
+      "tests": 4725,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 6,
+      "branch_coverage": 85.68577648766328
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.11-1",
+      "tests": 4725,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 6,
+      "branch_coverage": 85.68577648766328
+    }
+  ],
+  "native": {
+    "linux": {
+      "passed": 10,
+      "failed": 2,
+      "selected": 12,
+      "failed_cases": [
+        "claude-ordinary",
+        "claude-imported"
+      ]
+    },
+    "darwin": {
+      "passed": 11,
+      "failed": 1,
+      "selected": 12,
+      "failed_cases": [
+        "claude-imported"
+      ]
+    }
+  },
+  "known_sites": {
+    "both_imports": "controller.py192 managed_mcp_selection requires each exact option once; Linux decisive frame unretained, Mac option3 missing with owned-startup warning row",
+    "Linux_ordinary": "controller.py1019 first MAIN seen then one-shot busy observation requires availableTrue/statusbusy/not safe; retained availableFalse/unknownTrue/safeFalse/foregroundTrue and equal frame/geometry/native observations; underlying cause unknown",
+    "portable": "Linux1negativehostfixtureFAIL+6Darwinkernelskips allthree versions; Mac8FAIL each version incl stale platform capability assertions, argv0 observation and hostfixture"
+  },
+  "raw_and_artifact_validation": {
+    "artifact_count": 12,
+    "all_ZIP_digests_heads_members_report_schemas": true,
+    "private_log_count": 13,
+    "private_mode": "0700 directory,0600 files",
+    "pure_cycle_re_only_and_Claude_json_re_closed_validators": true,
+    "producer_fixture_product_imports": 0,
+    "repository_reports_all_byte_equal_original": true
+  },
+  "collector": "/tmp/task016-save-main39-ci.py FINALIZED savedONCE immediate refusal NEVERexecute again",
+  "next": "Original independent fullCI assessment; narrow51cfa R1R2 source review separate, other confirmed failures remain; no rerun/Release/taskacceptance."
+}

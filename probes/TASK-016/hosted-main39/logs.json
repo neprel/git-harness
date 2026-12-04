@@ -1,0 +1,405 @@
+[
+  {
+    "job_id": 144851075157,
+    "job_name": "Native macOS all five and one shared cycle",
+    "private_raw": {
+      "file": "job-144851075157.raw",
+      "bytes": 41344,
+      "sha256": "1ce28f6b590dceefd334eca8bd18e4e47465f7e3ea1b9235a8eb1510871436b0",
+      "mode": "0600",
+      "from_completed_job_cache": false
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "passed": 1
+        },
+        "seconds": 103.45
+      },
+      {
+        "counts": {
+          "failed": 1,
+          "passed": 2
+        },
+        "seconds": 250.8
+      },
+      {
+        "counts": {
+          "passed": 4
+        },
+        "seconds": 106.66
+      },
+      {
+        "counts": {
+          "passed": 1
+        },
+        "seconds": 54.72
+      },
+      {
+        "counts": {
+          "passed": 2
+        },
+        "seconds": 131.56
+      },
+      {
+        "counts": {
+          "passed": 1
+        },
+        "seconds": 101.37
+      }
+    ],
+    "failed_nodes": [
+      "tests/native/test_claude.py::test_imported_core_context"
+    ],
+    "positive_terminal_progress": [
+      ".",
+      "..F",
+      "....",
+      ".",
+      "..",
+      "."
+    ]
+  },
+  {
+    "job_id": 144851075424,
+    "job_name": "Portable ubuntu-latest Python 3.12",
+    "private_raw": {
+      "file": "job-144851075424.raw",
+      "bytes": 72064,
+      "sha256": "6c3bc3f4ea0949ec4d1f64932fdfd29a32d1d1b7fcdea4af01ea3ced0aa65060",
+      "mode": "0600",
+      "from_completed_job_cache": true
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "failed": 1,
+          "passed": 4718,
+          "skipped": 6,
+          "deselected": 18
+        },
+        "seconds": 129.89
+      }
+    ],
+    "failed_nodes": [
+      "tests/unit/test_claude_channel_native_suite.py::test_controller_refuses_host_before_native_lookup_or_pty"
+    ],
+    "positive_terminal_progress": []
+  },
+  {
+    "job_id": 144851075448,
+    "job_name": "Portable ubuntu-latest Python 3.11",
+    "private_raw": {
+      "file": "job-144851075448.raw",
+      "bytes": 73409,
+      "sha256": "e0d20b0eec1dabc826350c775a731ee7a20b1bdd7adbf7e278af01fcb4f56ef5",
+      "mode": "0600",
+      "from_completed_job_cache": false
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "failed": 1,
+          "passed": 4718,
+          "skipped": 6,
+          "deselected": 18
+        },
+        "seconds": 162.02
+      }
+    ],
+    "failed_nodes": [
+      "tests/unit/test_claude_channel_native_suite.py::test_controller_refuses_host_before_native_lookup_or_pty"
+    ],
+    "positive_terminal_progress": []
+  },
+  {
+    "job_id": 144851075502,
+    "job_name": "Portable macos-15-intel Python 3.13",
+    "private_raw": {
+      "file": "job-144851075502.raw",
+      "bytes": 116484,
+      "sha256": "b1607310e6fafb87990d872ff21b8567307f457c94491b03040d868cb770e211",
+      "mode": "0600",
+      "from_completed_job_cache": false
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "failed": 8,
+          "passed": 4717,
+          "deselected": 18
+        },
+        "seconds": 392.77
+      }
+    ],
+    "failed_nodes": [
+      "tests/integration/test_interfaces.py::test_native_capabilities_match_the_verified_platform[opencode]",
+      "tests/integration/test_interfaces.py::test_native_capabilities_match_the_verified_platform[pi]",
+      "tests/integration/test_pi_public.py::test_public_probe_read_and_uncertain_send_use_existing_view",
+      "tests/unit/test_activation.py::test_only_native_opencode_wiring_opts_into_enrollment_on_linux",
+      "tests/unit/test_antigravity_history.py::test_candidate_bytes_are_not_an_installer_or_an_advertised_native_capability",
+      "tests/unit/test_antigravity_write.py::test_writer_origin_projection_old_history_and_offline_probe",
+      "tests/unit/test_claude_channel_failure_capture.py::test_actual_guarded_exec_same_identity_stdio_and_post_ready_closed_capture",
+      "tests/unit/test_claude_channel_native_suite.py::test_controller_refuses_host_before_native_lookup_or_pty"
+    ],
+    "positive_terminal_progress": []
+  },
+  {
+    "job_id": 144851075521,
+    "job_name": "Native versions claude",
+    "private_raw": {
+      "file": "job-144851075521.raw",
+      "bytes": 55470,
+      "sha256": "cbe7cd23691a2b6abe8764474e47e2beb4d41c9edc86af652e923798c0696e2d",
+      "mode": "0600",
+      "from_completed_job_cache": false
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "passed": 1
+        },
+        "seconds": 0.67
+      }
+    ],
+    "failed_nodes": [],
+    "positive_terminal_progress": [
+      "."
+    ]
+  },
+  {
+    "job_id": 144851075533,
+    "job_name": "Portable macos-15-intel Python 3.11",
+    "private_raw": {
+      "file": "job-144851075533.raw",
+      "bytes": 106654,
+      "sha256": "c3343d746dc2dd7755c6f8fa5b0da7128af6fd047c5040093506ecc73891fd65",
+      "mode": "0600",
+      "from_completed_job_cache": false
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "failed": 8,
+          "passed": 4717,
+          "deselected": 18
+        },
+        "seconds": 353.7
+      }
+    ],
+    "failed_nodes": [
+      "tests/integration/test_interfaces.py::test_native_capabilities_match_the_verified_platform[opencode]",
+      "tests/integration/test_interfaces.py::test_native_capabilities_match_the_verified_platform[pi]",
+      "tests/integration/test_pi_public.py::test_public_probe_read_and_uncertain_send_use_existing_view",
+      "tests/unit/test_activation.py::test_only_native_opencode_wiring_opts_into_enrollment_on_linux",
+      "tests/unit/test_antigravity_history.py::test_candidate_bytes_are_not_an_installer_or_an_advertised_native_capability",
+      "tests/unit/test_antigravity_write.py::test_writer_origin_projection_old_history_and_offline_probe",
+      "tests/unit/test_claude_channel_failure_capture.py::test_actual_guarded_exec_same_identity_stdio_and_post_ready_closed_capture",
+      "tests/unit/test_claude_channel_native_suite.py::test_controller_refuses_host_before_native_lookup_or_pty"
+    ],
+    "positive_terminal_progress": []
+  },
+  {
+    "job_id": 144851075548,
+    "job_name": "Native versions opencode",
+    "private_raw": {
+      "file": "job-144851075548.raw",
+      "bytes": 54279,
+      "sha256": "6ddac4036d388427238dc2a9c5d9baa1158edfe6801839731e692b568437dd6c",
+      "mode": "0600",
+      "from_completed_job_cache": false
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "passed": 1
+        },
+        "seconds": 0.6
+      }
+    ],
+    "failed_nodes": [],
+    "positive_terminal_progress": [
+      "."
+    ]
+  },
+  {
+    "job_id": 144851075549,
+    "job_name": "Native Linux all five and one shared cycle",
+    "private_raw": {
+      "file": "job-144851075549.raw",
+      "bytes": 59431,
+      "sha256": "9613301a74c84f2b30db205cdece250f2b28454f7c90bec7f0282f91b47469a2",
+      "mode": "0600",
+      "from_completed_job_cache": true
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "passed": 1
+        },
+        "seconds": 32.75
+      },
+      {
+        "counts": {
+          "failed": 2,
+          "passed": 1
+        },
+        "seconds": 126.73
+      },
+      {
+        "counts": {
+          "passed": 4
+        },
+        "seconds": 69.89
+      },
+      {
+        "counts": {
+          "passed": 1
+        },
+        "seconds": 18.59
+      },
+      {
+        "counts": {
+          "passed": 2
+        },
+        "seconds": 45.52
+      },
+      {
+        "counts": {
+          "passed": 1
+        },
+        "seconds": 57.62
+      }
+    ],
+    "failed_nodes": [
+      "tests/native/test_claude.py::test_owned_core_ordinary",
+      "tests/native/test_claude.py::test_imported_core_context"
+    ],
+    "positive_terminal_progress": [
+      ".",
+      "F.F",
+      "....",
+      ".",
+      "..",
+      "."
+    ]
+  },
+  {
+    "job_id": 144851075588,
+    "job_name": "Portable ubuntu-latest Python 3.13",
+    "private_raw": {
+      "file": "job-144851075588.raw",
+      "bytes": 108253,
+      "sha256": "3a4296700746cfc06ed32f05373915de522dab6d3842a77fed13af4460468dc9",
+      "mode": "0600",
+      "from_completed_job_cache": false
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "failed": 1,
+          "passed": 4718,
+          "skipped": 6,
+          "deselected": 18
+        },
+        "seconds": 141.76
+      }
+    ],
+    "failed_nodes": [
+      "tests/unit/test_claude_channel_native_suite.py::test_controller_refuses_host_before_native_lookup_or_pty"
+    ],
+    "positive_terminal_progress": []
+  },
+  {
+    "job_id": 144851075593,
+    "job_name": "Native versions codex",
+    "private_raw": {
+      "file": "job-144851075593.raw",
+      "bytes": 54071,
+      "sha256": "2646efc6882ce6f4cd8114ca2555054591e6286a17fe5a251b65e6caf7c6b3b3",
+      "mode": "0600",
+      "from_completed_job_cache": false
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "passed": 1
+        },
+        "seconds": 0.58
+      }
+    ],
+    "failed_nodes": [],
+    "positive_terminal_progress": [
+      "."
+    ]
+  },
+  {
+    "job_id": 144851075623,
+    "job_name": "Portable macos-15-intel Python 3.12",
+    "private_raw": {
+      "file": "job-144851075623.raw",
+      "bytes": 108401,
+      "sha256": "110070a2c1c1b361c68297aeeed584b0badb866ccdd10f2f3b2fd5fb122524cb",
+      "mode": "0600",
+      "from_completed_job_cache": true
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "failed": 8,
+          "passed": 4717,
+          "deselected": 18
+        },
+        "seconds": 466.47
+      }
+    ],
+    "failed_nodes": [
+      "tests/integration/test_interfaces.py::test_native_capabilities_match_the_verified_platform[opencode]",
+      "tests/integration/test_interfaces.py::test_native_capabilities_match_the_verified_platform[pi]",
+      "tests/integration/test_pi_public.py::test_public_probe_read_and_uncertain_send_use_existing_view",
+      "tests/unit/test_activation.py::test_only_native_opencode_wiring_opts_into_enrollment_on_linux",
+      "tests/unit/test_antigravity_history.py::test_candidate_bytes_are_not_an_installer_or_an_advertised_native_capability",
+      "tests/unit/test_antigravity_write.py::test_writer_origin_projection_old_history_and_offline_probe",
+      "tests/unit/test_claude_channel_failure_capture.py::test_actual_guarded_exec_same_identity_stdio_and_post_ready_closed_capture",
+      "tests/unit/test_claude_channel_native_suite.py::test_controller_refuses_host_before_native_lookup_or_pty"
+    ],
+    "positive_terminal_progress": []
+  },
+  {
+    "job_id": 144851075644,
+    "job_name": "Native versions pi",
+    "private_raw": {
+      "file": "job-144851075644.raw",
+      "bytes": 54357,
+      "sha256": "8a204f39c93833bcf038bc5b5a3025bef903851c6f280532e99a4e2cf5ec2161",
+      "mode": "0600",
+      "from_completed_job_cache": false
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "passed": 1
+        },
+        "seconds": 1.76
+      }
+    ],
+    "failed_nodes": [],
+    "positive_terminal_progress": [
+      "."
+    ]
+  },
+  {
+    "job_id": 144851075671,
+    "job_name": "Workflow lint",
+    "private_raw": {
+      "file": "job-144851075671.raw",
+      "bytes": 22548,
+      "sha256": "8ad0a1d5a2d352e86dca57dfd304a2e5669993fabce8b67b0042bd39f6fd0b86",
+      "mode": "0600",
+      "from_completed_job_cache": false
+    },
+    "pytest_summaries": [],
+    "failed_nodes": [],
+    "positive_terminal_progress": []
+  }
+]
