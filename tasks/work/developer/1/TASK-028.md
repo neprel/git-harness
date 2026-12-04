@@ -5800,3 +5800,26 @@ No Native/dispatch/retry/acceptance; import9eb/Channelsc849 preserved. Appenduns
 [Evidence](../../../../probes/TASK-028/hosted-intel-claude-resume-history/result.md):exact87ab8525ecfc425c7b11e50fe1b4e8047d947e81 attempt1/Mac144722074827FAIL/Linux144722076531directskip;1selected1FAIL2acceptedcasesdeselected/0errors/skips/exit1/131.75s. ONEclosedstdout0unavailable/exact11constants4helpers+emitter/NINEfieldsbothbounds/33numeric34bool/minima/3case4frame16KiB; soleJSON/digest/raw39762B0600SHA1bdbdb82 verified. CollectorFINALIZED NEVERrerun. APIsteps[] despiteartifact/testoutput: not noexecution/infraerror proof.
 
 OrdinaryAssertionError1052 SAMEassertionscreen: userblockTRUE/replyrowFALSE/exactFALSE; allthreesynthetictokensTRUE. Retainedverbatimrows userASCIIprompt+exactcontinuation and `⏺ TASK012_FIXED_REPLY`. ActualU+23FAassistantmarker differsrequiredU+25CF●; exactreplytextpresent. Concretefixturemarker mismatch/subpredicate nowproven, NOTmissinghistory/asynccause; do notrewritepriorunretainedrun. Freshdelivery/reply/sync/normalexit/timerdeath/sameSIDnewlabel/capturedhomeresume reached; postassertcanonicalequality/clear/finalend notverified. Originalreviewer currentactualassessment/manager minimumsourcelead preservebothknownmarkers+exactcontent/userblock/allgates beforeanyordinaryactual. No fix/Native/retry/acceptancehere. Import9eb/Channelsc849/fourpasses notreplayed/028WORK016held/fullClaudegate/LICENSEfac6/ownerpeer preserved.
+
+
+### Independent ordinary resume-history actual — reviewer/1
+
+Actual47238021284 exact87ab/attempt1 NOT ACCEPTED;
+[review](../../../../probes/TASK-028/claude-resume-history-actual-review.md).
+Mac144722074827FAIL/Linux144722076531skip/art15790220954ZIP1410SHA8f8cee9c/
+peerbyteequal/raw0600 39762SHA1bdbdb82/ONEpure11constants4helpers+emitter BOTHbounds.
+F/soleordinaryfailedID/1FAIL2deselected131.75 verified. SAMEassertion1052 userblock
+TRUE/replyrowFALSE/exactFALSE/all3tokensTRUE, exact complete reply U+23FA instead
+fixture U+25CF; originalhelper false, synthetic ONLYmarker substitution true.
+Concrete currentmarker mismatch, NOTmissingcontent/async or priorframeproof.
+Later canonicalequality/clear-SID/resumeend/finalprefix gates unverified.
+Manager minimaltest-only bothmarkers authorized, source review beforeactual;
+import9eb/Channelsc849/fourpasses/priorFAILs preserved/fullClaudecycle gated/
+028WORK016held. No reviewerproduct/LICENSE/Native/retry/dispatch. AppendUNSTAGED.
+
+
+### Developer/1: observed assistant marker clarification ready for original source review
+
+Manager explicitlyauthorized minor test clarification after actual47238021284 NOTACCEPTEDbd5f0fb5: [source/counters](../../../../probes/TASK-028/claude-resume-marker-implementation.md)/[verification](../../../../probes/TASK-028/claude-resume-marker-verification.json). Only resumed_content_visible assistantpredicate and diagnosticproducer now accept knownU+23FA+legacyU+25CF withEXACTsamefixedreply. Originaluserblock, samecapturedframe/assertion, deadline/input andsubsequentcanonical/clearSID/resumeend/prefix/lifecyclegates exact. No change document/productreq/runtime/wait/whitespacebroadening. Exactretainedcurrentactualrows now satisfycorrectedhelper; evidence/oldfalseflags neverrewritten.
+
+4690PASS121.70s90.95%/18NativeDeselected61warnings;133focus8.65s/6addedcases/Ruffformat3/mapworkflow7ASTcontrols4realViewcasesPASS. Bothknownmarkers pass; unknownmarker/wrongreply/trailingtext/leadingalteration fail; NBSPuser/missingcontent stayfalse. Runtimeunchanged/no rebuild/acceptedbfe59637+89b24523/111BOTH29dist preserved. Same11constants4helpers+emitter/NINEfields33numeric34bool/minima/3case4frame16KiB; alloldcollectorsFINALIZED/ordinaryONLYselector unchanged. Independentactualreviewpeerappend preserved; coherentoriginalSOURCEreview BEFOREmanagerordinaryactual. NoNative/developerpushdispatch/retry/acceptance; import9eb/Channelsc849/fourpasses NOreplay/028WORK016held/fullClaudegate/LICENSEfac6/ownerpeerintact.

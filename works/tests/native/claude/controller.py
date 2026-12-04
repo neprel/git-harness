@@ -267,7 +267,7 @@ def resumed_content_visible(text):
     lines = text.splitlines()
     parts = PAYLOAD.split("\n")
     rendered = ["❯ " + parts[0], *["  " + part for part in parts[1:]]]
-    return "● " + FIXED in lines and any(
+    return any(marker + FIXED in lines for marker in ("● ", "⏺ ")) and any(
         lines[index : index + len(rendered)] == rendered for index in range(len(lines))
     )
 

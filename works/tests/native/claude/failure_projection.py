@@ -100,7 +100,7 @@ def resume_history_facts(text):
     first, second, reply = _RESUME_HISTORY_TOKENS
     rendered = ["❯ " + first, "  " + second]
     user = any(lines[index : index + 2] == rendered for index in range(len(lines)))
-    assistant = "● " + reply in lines
+    assistant = any(marker + reply in lines for marker in ("● ", "⏺ "))
     rows = [line for line in lines if _resume_history_line(line)]
     return {
         "at_resume_assertion": True,

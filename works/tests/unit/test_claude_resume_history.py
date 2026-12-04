@@ -32,7 +32,7 @@ def both(monkeypatch, tmp_path, history):
     [
         ("❯ ", "● ", True, True),
         ("❯\u00a0", "● ", False, True),
-        ("❯ ", "⏺ ", True, False),
+        ("❯ ", "⏺ ", True, True),
         ("", "", False, False),
     ],
 )
@@ -140,3 +140,27 @@ def test_same_one_existing_capture_and_assertion_survive_optional_diagnostic_fai
     )
     namespace["check"](type("Fixture", (), {"screen": staticmethod(screen), "state": {}})())
     screen.assert_called_once_with()
+
+
+@pytest.mark.parametrize("marker", ["● ", "⏺ "])
+def test_known_assistant_markers_keep_exact_user_and_reply_content(marker):
+    first, second, fixed = projection._RESUME_HISTORY_TOKENS
+    text = "\n".join(["❯ " + first, "  " + second, marker + fixed])
+    assert controller.resumed_content_visible(text)
+    assert projection.resume_history_facts(text)["exact_match"] is True
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [
+        "◉ TASK012_FIXED_REPLY",
+        "⏺ WRONG_REPLY",
+        "⏺ TASK012_FIXED_REPLY extra",
+        " ⏺ TASK012_FIXED_REPLY",
+    ],
+)
+def test_marker_correction_never_accepts_unknown_marker_or_changed_reply(reply):
+    first, second, _ = projection._RESUME_HISTORY_TOKENS
+    text = "\n".join(["❯ " + first, "  " + second, reply])
+    assert not controller.resumed_content_visible(text)
+    assert projection.resume_history_facts(text)["reply_row_match"] is False

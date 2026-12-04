@@ -1,3 +1,22 @@
+# CURRENT observed assistant marker test clarification SOURCE READY review
+
+Managerexplicitminorclarification afteractual47238021284 NOTACCEPTEDbd5f0fb5.
+probes/TASK-028/claude-resume-marker-implementation.md/verification/source/View
+JSON+scripts. ONLY originalhelper assistantpredicate+matchingdiagnosticproducer
+accept U+23FA⏺ andlegacyU+25CF● withEXACTsamefixedreply. Originalexactuserblock/
+samecapturedframe/assertion/casebudget/input/alllatercanonicalclearSIDresumeend
+prefixlifecycle gates unchanged. No asyncwait/whitespacerelax/runtime/productreq/
+change document. Sameactualretainedrows now satisfyhelper; oldevidence/falseflags
+neverrewritten. 4690PASS121.70s90.95%/133focus8.65/6new/Ruffformat3/mapworkflow/
+7ASTcontrols4realViewPASS. Bothknownmarkers pass/unknownmarker changedreply
+trailing/leadingalterationsfail/NBSPuser+missingcontentstillfalse. Runtimeexact/
+no rebuild/bfe59637+89b24523/111BOTH29distpreserved. ELEVENconstantsFOURpurehelpers
++emitter/NINEfields33numeric34bool/minima/3case4frame16KiB unchanged.
+Next scopedcommit thennativeORIGINALreviewer+manager AFTERtaskupdate; coherent
+SOURCEreview BEFOREmanagerordinaryONLYactual. Import9eb/Channelsc849/fourpasses
+NOreplay/alloldcollectorsFINALIZED/028WORK016held/fullClaudecyclegate/LICENSEfac6/
+ownerpeerintact.
+
 # CURRENT ordinaryactual47238021284 FINAL1FAIL131.75s; SAMEframe markeridentified
 
 Exact87ab8525ecfc425c7b11e50fe1b4e8047d947e81 attempt1/Mac144722074827FAIL/
