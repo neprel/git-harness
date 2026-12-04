@@ -1,3 +1,20 @@
+# CURRENT TASK016 coherent OC+Codexprior sources accepted; manager nexthead pending
+
+Originalreviewer f52d5afd ACCEPTS Codexprior2e60c7b1/evidence127e5347 diagnosticONLY:
+ownMac258P3.47/Linux257P1Darwindeselect1.29/0skip,47progress14new/2ordinaryfinally
+children+partialgate,6wholecontrols/Ruff3, pureclosedpriorASTonlyre syntheticidempotent.
+No actualnewpayload or timeoutcause/fix/budgetclaim. Taskappendpreserved+included.
+OCsource66ea accepted252, Codexpriorf52; manager selectsnextcoherenthead/standardCI
+scope. FutureportableMac4791/Linux4785 Native12same. Diagnosticnewouterpriorvalidator
+mustcompile closed_controller_details fromEXACTnexthead withre ONLY and validate
+boundedprior, retainold/quarantinedfacts; do notimportproducers/fixture/product.
+Currentd7CI47288602456 FINALFAILd922; ownfullpacketd0ae30a5 22exportsbyteverifiedc549.
+LinuxOCinitial142 beforeMESSAGE; MacCodexouter1134exit4 NOtestcount/pin/node,
+incompletecleanup/capsulewait/main6title2unknown0 no exactblockedcall/normalcleanup.
+Both old39 andd7 collectors FINALIZED NEVERexecuteagain. No developerNative/retry/
+newCI/push/Release/tagpublish/settings; TASK016WORK/exactgates/releaseopen. Runtime/
+workflows/bounds/ownerLICENSEfac6/AGENTS/managerHANDOFF preserved.
+
 # CURRENT TASK016 Codexclosedprior SOURCE READY; OC66 accepted252; d7FAILd922
 
 probes/TASK-016/codex-precleanup-prior/README+verification/source6. Onlyexisting3

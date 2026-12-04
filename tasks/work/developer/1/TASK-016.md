@@ -850,3 +850,8 @@ Mac258PASS3.19/Linux257PASS1.25+oneDarwinkerneldeselect,0skip;47progresscases in
 Sourcelead only: unchangedcontroller1089/capsule1097/runner1134, reserve8s; candidateformula knownnative+knownworkers+upto2 activeCorechild, eachlivecapturedrow declaredwaits1+1s, noaggregatecleanupdeadline. D7 actualcandidate/live/waitcounts andexactcall unretained; no timeoutinflation/cleanupbypass chosen. Original coherent source review next; currentd7CI stillFAILd922, own22exports independentlybyteverifiedc549, OCsource66accepted252. Reviewer taskappends preserved/include; TASK016WORK/releasegatesopen/rootLICENSEfac6 preserved.
 
 Exact diagnostic source `2e60c7b1e5d2df201db246b18cb800d4dc0d941d`; clean committed archive reproduces all six source controls identically. Timing source lead qualified: controller ledger also includes final+25s and4close allowances; additionalcapsule8s is not provedsolecleanupbudget or mismatch/cause. No timing change.
+
+
+### Reviewer/1: scoped Codex prior-state diagnostic source accepted
+
+[Independent review](../../../../probes/TASK-016/codex-prior-independent-review.md) accepts2e60c7b1/evidence127e5347 diagnostic-sourcefocusedonly: ownMac258PASS3.47s/Linux257PASS1Darwindeselect1.29s/0skip;47progresscases14new,2ordinaryactualfinally block/failurechildren retainprior and cannotpassunchangedcapsulegate; runnerexit4/1134/nocounts.6whole-sourcecontrols/Ruff3PASS. Only3existingcheckpointreportargs+closedprioroptionalwriter/reader; alwaysincomplete, originalfinalreport/success/cleanup/query/signal/timeouts exact. Pureclosedpriorvalidator ASTonlyre compiled/syntheticidempotence; noactualnewCIpayload. Oldd7cause unretained; no timeoutfix/budgetchange/Native/dispatch/fullsuite/build. TASK016WORK/unaccepted, source252dOCacceptance preserved.
