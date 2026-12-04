@@ -1,5 +1,19 @@
 # Current reviewer handoff
 
+CURRENT SOURCE ACCEPTED1567e37f existingMacsharedcyclejob: probes/TASK-028/
+mac-cycle-job-review.md/json+source.json. Freshlockedimmutable4693PASS126.50s
+90.95%/261focus1.31/Ruffformat3/mapworkflow6controlsPASS. OnlyMacjob all5provision/
+originalonecycle/currentwheel/approved50; retireClaudeenvforward+hosts; existing
+confinement/hostedguards retained. WholeLinux110job/cycleea273 b6cdf fixtures/
+protocol/provider/profiles/wire/timing1362/1427/1542/runtime/provisioners/pins/
+components/specs exact/no newjob/build. Initialfocusbadfilename no tests corrected
+actual5files261PASS. Completionplanpreparatory/no task or supportpromotion.
+Qualifiedordinarybc8c +import9eb+Channelsc849 +fourothercomponents accepted; manager
+mayselectONEexistingMacsharedcycle. Actualcycle/task remainNOTACCEPTED/028WORK016held.
+Await exactselected cycle run/API/artifact/pins/node/counts/normalcleanup proof,
+not fictionalLinux fromdirectskip. TaskappendUNSTAGED peerinclude. No reviewer
+Native/product/LICENSE/pushdispatch/taskmove/ownerapproval. OldcollectorsFINALIZED.
+
 CURRENT qualifiedordinary actual47239923355 exact53d97608 ACCEPTED: probes
 claude-resume-marker-actual-review.md/json+case-status. Mac144728640020SUCCESS/
 Linux144728641246skip/art15791242356ZIP530SHA04aae571/peerbyteequal/raw0600 35655

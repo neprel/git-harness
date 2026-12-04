@@ -1,0 +1,42 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "1567e37fa680822f0877978b18d815ee9bf913a2",
+  "baseline": "53d976085d048f99b0bd572a516ec057d07289be",
+  "verdict": "SOURCE ACCEPTED; Mac shared cycle actual and TASK-028 acceptance pending",
+  "immutable_snapshot": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-mac-cycle-job-u5xy0wrg",
+  "locked_environment": "/tmp/task028-review-mac-cycle-job-venv",
+  "full_suite": {
+    "passed": 4693,
+    "seconds": 126.5,
+    "native_deselected": 18,
+    "warnings": 61,
+    "coverage_percent": 90.95
+  },
+  "focused": {
+    "passed": 261,
+    "seconds": 1.31,
+    "files": [
+      "test_ci_release.py",
+      "test_provisioning.py",
+      "test_cycle_protocol.py",
+      "test_cycle_controller.py",
+      "test_cycle_macos.py"
+    ]
+  },
+  "Ruff_and_format_files": 3,
+  "acceptance_map_complete": true,
+  "workflow_lint_exit": 0,
+  "source_controls": 6,
+  "approved_cycle_source": "ea273172",
+  "approved_cycle_review": "b6cdf24e",
+  "controller_seconds": 1362,
+  "capsule_seconds": 1427,
+  "outer_seconds": 1542,
+  "Mac_job_minutes": 50,
+  "Linux_job_minutes": 110,
+  "runtime_and_dependencies_unchanged": true,
+  "fresh_distribution_build": false,
+  "native_invocations": 0,
+  "product_edits_by_reviewer": 0,
+  "initial_focused_setup_error": "Command named nonexistent test_cycle_profiles.py; exit4/no tests ran. Corrected to existing cycle_protocol/controller/macos and CI/provisioning files;261PASS. Full suite unchanged and passed."
+}
