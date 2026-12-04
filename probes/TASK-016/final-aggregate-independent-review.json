@@ -1,0 +1,75 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "041f084cc9246c7a984cc564f6b8014724497249",
+  "accepted_product_source": "345a82e4c0a371c36065ff398a0380d8bfd9576a",
+  "tree_exact": [
+    "works",
+    ".github",
+    "specs"
+  ],
+  "changed_since39e": [
+    "works/docs/testing.md",
+    "works/pyproject.toml",
+    "works/tests/conftest.py",
+    "works/tests/integration/test_interfaces.py",
+    "works/tests/integration/test_pi_public.py",
+    "works/tests/native/claude/capsule.py",
+    "works/tests/native/claude/controller.py",
+    "works/tests/native/claude/import_capsule.py",
+    "works/tests/unit/test_activation.py",
+    "works/tests/unit/test_antigravity_history.py",
+    "works/tests/unit/test_antigravity_write.py",
+    "works/tests/unit/test_claude_busy_fixture.py",
+    "works/tests/unit/test_claude_channel_failure_capture.py",
+    "works/tests/unit/test_claude_channel_native_suite.py",
+    "works/tests/unit/test_claude_configuration.py",
+    "works/tests/unit/test_claude_darwin_metadata.py",
+    "works/tests/unit/test_claude_darwin_native_fixture.py",
+    "works/tests/unit/test_codex_darwin_writer.py",
+    "works/tests/unit/test_foundation.py",
+    "works/tests/unit/test_process_file_capture.py",
+    "works/tests/unit/test_tmux_darwin_tty.py"
+  ],
+  "logs_SHA256_and_bytes_verified": 11,
+  "portable_summaries_and_coverage_match": true,
+  "artifacts": {
+    "git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 317968,
+      "sha256": "334e67d27cf2fb40efb35daf03f609a4daf3e9faaa4c13b6b8eec4b28ddb0f09"
+    },
+    "git_harness-1.0.0.tar.gz": {
+      "bytes": 318600,
+      "sha256": "ea795f31dbddff3caec9a9adc0a11b7e267937ce2efcc01c5725d04f0e2fe1c8"
+    }
+  },
+  "runtime_files_source_wheel_sdist_exact": 111,
+  "sdist_metadata_notice_docs_lock_exact": true,
+  "both_executor_containers_independently_absent": true,
+  "Native_invocations": 0,
+  "full_suite_or_build_replays": 0,
+  "initial_environment_failure": {
+    "nine_exact_failed_nodes_verified_against_followup": true,
+    "same_nine_passed_in_seconds": 2.11,
+    "full_repeat_passed": true,
+    "concrete_initial_facts": {
+      "euid": 1000,
+      "umask": "0o0",
+      "directory_mode": "0o777",
+      "directory_uid": 1000,
+      "pid1": "sleep infinity ",
+      "zombies": [
+        "528",
+        "766",
+        "791",
+        "868",
+        "898",
+        "1182",
+        "1631",
+        "1837",
+        "2434",
+        "2436"
+      ]
+    },
+    "qualification": "0777 profile guard refusal and unreaped zombie tracebacks support container setup diagnosis; no one-to-one physical cause asserted for every process failure."
+  }
+}
