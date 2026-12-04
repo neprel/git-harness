@@ -1,0 +1,66 @@
+{
+  "task": "TASK-016",
+  "scope": "R3/R4 portable assertions/observation only, not R5 or whole CI fix",
+  "baseline": "51cfa94fe65944b0104d8a27ed62d52458ef03a1",
+  "source_sha256": {
+    "works/tests/integration/test_interfaces.py": "67ca07a5ae29e6164f1ddf5c1b879e2b82ea53dff90ef2bc2cfcb36765296039",
+    "works/tests/integration/test_pi_public.py": "f8ff943586ddc46d6b1331d86617edec0456e816afa50a11a0bb11a600df3fc5",
+    "works/tests/unit/test_activation.py": "8a8977f5831d833f3ae2f427504c673fd1d18b9f45ce9b64a0b9037114fc8f3c",
+    "works/tests/unit/test_antigravity_history.py": "1996e2c5bbfc81e8ec69bcbc97c25fa14b635f21c95092f320ff6313987e497f",
+    "works/tests/unit/test_antigravity_write.py": "16063f0fd52387b044a886662ebf92ec050484c68894f8e98352e0302ce2f711",
+    "works/tests/unit/test_claude_channel_failure_capture.py": "f65e6b34f8cf3050dd03e5e516b0991a6f3c7528cbcce0a8d88a5f24d8332f68",
+    "probes/TASK-016/check_python_exec_identity.py": "dd870f4fbc57600d2151b014e87727d15249cbcd0fa7996d62a2eb16a5bf2acf",
+    "probes/TASK-016/check_mac_capability_expectations.py": "efbbba1c91564e3a348b1764aeb348684182bd324979615c6cbfe705777fb451",
+    "probes/TASK-016/check_portable_platform_exec_source.py": "9b43f6edb3e0a5423154e128dd61a8286cf119711c0eb3521c70f9c9783dd694"
+  },
+  "actual_evidence": "39e CI Mac each8FAIL includes six stale capability assertions and framework argv0 path mismatch; exact tails/later checks were not proven by old failed assertion",
+  "checks": {
+    "mac_focused": {
+      "passed": 256,
+      "seconds": 4.4
+    },
+    "Linux_focused": {
+      "passed": 256,
+      "seconds": 4.91,
+      "skipped": 0
+    },
+    "module_local_MacIntel_expectation_model": {
+      "baseline_failed": 6,
+      "corrected_passed": 6,
+      "seconds": 0.38,
+      "qualification": "test-module predicates only, actual LinuxARM metadata/fake operations; not Darwin kernel execution"
+    },
+    "ordinary_exec_counter_each_OS": {
+      "actors": 4,
+      "all_normal_zero": true,
+      "positive": [
+        "nominal",
+        "canonical argv0 alias with same kernel executable/exact tail"
+      ],
+      "negative": [
+        "changed argument tail",
+        "foreign cat executable with spoofed Python argv0"
+      ],
+      "Native_invocations": 0
+    },
+    "whole_source_controls": 5,
+    "pure_existing_platform_predicates": 18,
+    "ruff": "PASS src/tests/scripts",
+    "format": "PASS332files",
+    "requirements": "PASS"
+  },
+  "container_environment_correction": {
+    "initial_mixed_source_vs_installed_runtime_refused_by_guard": true,
+    "intermediate_failures": 2,
+    "intermediate_passed": 254,
+    "intermediate_foreign_actor_race": true,
+    "correction": "Install accepted334e runtime wheel offline/no-deps in own container and use installed product origin, not PYTHONPATH source; add actual stdout readiness to foreign actor before process facts",
+    "runtime_guard_or_identity_assertions_weakened": false,
+    "image_build_or_Native_provision": false
+  },
+  "runtime_Native_fixtures_guards_protocol_queries_inputs_deadlines_pins_workflows_specs_deps_changed": false,
+  "full_suite_build_or_hosted_replayed": false,
+  "Native_invocations": 0,
+  "cleanup": "owned network-none container normal driver0/removed/absence verified",
+  "open": "R5 current Native Claude failures remain uncorrected, fullCI39 staysFAIL; original source review before one coherent manager push. No Native/rerun/Release/tagpublish/settings."
+}

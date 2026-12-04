@@ -1,0 +1,6 @@
+{
+  "exit": 1,
+  "six_stale_expectations_reproduced": true,
+  "Native_invocations": 0,
+  "qualification": "module-local DarwinIntel expectation inputs; actual product metadata/fake operations on LinuxARM; not Darwin kernel execution"
+}

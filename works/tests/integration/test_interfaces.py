@@ -116,7 +116,10 @@ def test_new_command_and_harness_need_only_explicit_registry_entries(monkeypatch
 def test_native_capabilities_match_the_verified_platform(name, tmp_path):
     adapter = HARNESSES[name]
     assert isinstance(adapter, Harness)
-    if name == "opencode" and sys.platform == "linux":
+    mac_intel = sys.platform == "darwin" and platform.machine() == "x86_64"
+    opencode_supported = sys.platform == "linux" or mac_intel
+    pi_supported = (sys.platform == "linux" and platform.machine() == "aarch64") or mac_intel
+    if name == "opencode" and opencode_supported:
         from git_harness.harnesses.base import Capability
 
         assert adapter.capabilities.supported == frozenset(
@@ -130,7 +133,7 @@ def test_native_capabilities_match_the_verified_platform(name, tmp_path):
             }
         )
         assert adapter.capabilities.activation_ownership
-    elif name == "pi" and sys.platform == "linux" and platform.machine() == "aarch64":
+    elif name == "pi" and pi_supported:
         from git_harness.harnesses.base import Capability
 
         assert adapter.capabilities == Capabilities(
@@ -159,9 +162,9 @@ def test_native_capabilities_match_the_verified_platform(name, tmp_path):
         if (
             name == "opencode"
             and method in {"launch", "read_history", "write_history"}
-            and sys.platform == "linux"
+            and opencode_supported
         ):
-            continue  # Linux launch/history paths have dedicated checks.
+            continue  # Supported launch/history paths have dedicated checks.
         if name == "opencode" and method in {"probe", "configure", "send"}:
             continue  # Implemented below the unchanged capability gate; tested separately.
         if name == "pi":

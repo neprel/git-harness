@@ -34,7 +34,7 @@ def test_public_probe_read_and_uncertain_send_use_existing_view(scope):
     assert result.status is DeliveryStatus.UNCERTAIN
     assert sum(call[1] == "send" for call in calls) == 1
     assert bool(adapter.capabilities.supported) == (
-        platform.system() == "Linux" and platform.machine() == "aarch64"
+        (platform.system(), platform.machine()) in {("Linux", "aarch64"), ("Darwin", "x86_64")}
     )
 
 

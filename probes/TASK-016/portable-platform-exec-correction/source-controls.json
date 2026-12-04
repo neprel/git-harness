@@ -1,0 +1,68 @@
+{
+  "baseline": "51cfa94fe65944b0104d8a27ed62d52458ef03a1",
+  "checks": {
+    "whole_six_test_modules_match_only_explicit_approved_platform_expectations_and_Python_exec_identity_checks": true,
+    "common_functional_assertions_requests_history_prefixes_and_negative_flows_unchanged": true,
+    "PID_birth_parent_initialized_stdio_cwd_environment_postready_failure_and_capture_oracles_unchanged": true,
+    "all_runtime_native_fixtures_guards_callbacks_queries_inputs_pins_provider_protocol_wire_deadlines_workflows_specs_deps_exact": true,
+    "existing_source_platform_gates_match_explicit_supported_and_unsupported_pairs_18_pure_predicates": true
+  },
+  "platform_rows": [
+    {
+      "system": "linux",
+      "machine": "x86_64",
+      "unchanged_source_gates": {
+        "opencode": true,
+        "pi": false,
+        "antigravity": false
+      }
+    },
+    {
+      "system": "linux",
+      "machine": "aarch64",
+      "unchanged_source_gates": {
+        "opencode": true,
+        "pi": true,
+        "antigravity": true
+      }
+    },
+    {
+      "system": "linux",
+      "machine": "arm64",
+      "unchanged_source_gates": {
+        "opencode": true,
+        "pi": false,
+        "antigravity": true
+      }
+    },
+    {
+      "system": "darwin",
+      "machine": "x86_64",
+      "unchanged_source_gates": {
+        "opencode": true,
+        "pi": true,
+        "antigravity": true
+      }
+    },
+    {
+      "system": "darwin",
+      "machine": "arm64",
+      "unchanged_source_gates": {
+        "opencode": false,
+        "pi": false,
+        "antigravity": false
+      }
+    },
+    {
+      "system": "win32",
+      "machine": "AMD64",
+      "unchanged_source_gates": {
+        "opencode": false,
+        "pi": false,
+        "antigravity": false
+      }
+    }
+  ],
+  "Native_invocations": 0,
+  "qualification": "Pure existing source gates and fake test expectations, not execution on modeled kernels or a broadened native support claim."
+}

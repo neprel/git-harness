@@ -4,6 +4,7 @@ import json
 import os
 import selectors
 import subprocess
+import sys
 import threading
 from pathlib import Path
 from unittest.mock import Mock
@@ -318,7 +319,9 @@ def test_actual_guarded_exec_same_identity_stdio_and_post_ready_closed_capture(c
             and process.ppid() == os.getpid()
         )
         expected = original["mcpServers"]["git-harness"]
-        assert process.cmdline() == [expected["command"], *expected["args"]]
+        assert process.cmdline()[1:] == expected["args"]
+        assert Path(process.exe()).samefile(psutil.Process().exe())
+        assert Path(expected["command"]).samefile(sys.executable)
         assert Path(process.cwd()) == request.config_directory
         assert process.environ()["TASK028_MARKER"] == "private-counter"
         child.stdin.write(

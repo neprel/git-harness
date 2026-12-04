@@ -1,3 +1,32 @@
+# CURRENT TASK016 R3/R4 narrow SOURCE READY; R5 setup authorized but not implemented
+
+probes/TASK-016/portable-platform-exec-correction/README+verification/source/
+Linuxmodelcounter/cleanup +check_portable_platform_exec_source.py/check_python_exec_
+identity.py/check_mac_capability_expectations.py. Six testcap expectations explicit
+approvedLinux/MacIntel; no runtimechanges. GuardedPythonexec nowexacttail +kernelexe
+parentidentity +configuredcommandcurrentinterpreter; PID/birth/PPID/stdIO/protocol/
+cwd/env/postreadycapture/timeouts exact. OriginalCI onlyargv0diff proven, tail/later
+unreached. Mac256PASS4.40/Linux256PASS4.91; modulelocalMacIntel modelold6FAILnew6PASS
+0.38 (notkernelproof);4ordinaryactors eachOS allnormal0/twoidentity-tailnegatives.
+5wholecontrols+18puregates/Ruffformat332/requirementsPASS. Initialmixedorigin
+container2fails addressedbyinstallingexact334ewheel offline/nodeps, no guardchange;
+foreigncat actorREADY beforefacts avoidsstartup race. Ownnetworknonecontainer
+removedabsent. Commit+cleanarchive then ORIGINALsource review+manager, no push.
+R1R2 independentlyACCEPT957; source51cfa/evidence5e1. FullCI39 actualpacketccb77da5
+independentlyreviewed957/9edmappingcorrection (1017MAINseen then1019busyassert, not
+missingMAIN). All22reports byteequaloriginal,12ZIP/13logsprivate0600collectorFINALIZED.
+R5ordinarybusyunknowncauseunretained; manager says inspectmetadata/probe/errorbefore
+fix; SAME-end20 wait mayonlyacceptfullyverifiedBUSY/providerhold, no newdeadline.
+Manager authorized fixture-onlypre-rejectUNUSED git-harness MCPforordinary/import
+bothOS via disabledMcpjsonServers; Channelsunchanged/strict3optionoracle stays/
+helper13argv+Nativefd2TTY+warnings+timeouts unchanged. Need pinnedNativekey/doc/source
+configurationcounter/unitbefore review; no R5implementationyet. Officialprimary
+https://code.claude.com/docs/en/settings-reference#disabledmcpjsonservers confirms
+projectMCP rejection=noconnect/noprompt/sameNativepersisteddecline. DataONLYpin
+claude.data boundedJS194m..232m keyoffset194732510+11others, noexec/rawsnapshot.
+No Native/retry/Release/extra fullsuite/build/imageprovision/tagpublish/settings/
+rootLICENSEfac6/ownerAGENTS edits. ManagerONEcoherent reviewedheadafterallneededfixes.
+
 # CURRENT TASK016 CI39 FINALFAIL packetREADY; narrowfix51cfa sourcependingreview
 
 NormalCI47276396343 exact39e6798dbbd407892260c53bac65bedf000efa7d attempt1push

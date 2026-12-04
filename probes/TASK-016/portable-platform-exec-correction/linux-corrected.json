@@ -1,0 +1,61 @@
+{
+  "MacIntel_module_expectation_model": {
+    "exit": 0,
+    "summary": [
+      "6 passed, 1 warning in 0.38s"
+    ]
+  },
+  "actual_Linux_focused": {
+    "exit": 0,
+    "summary": [
+      "256 passed, 1 warning in 4.91s"
+    ],
+    "failed_nodes": []
+  },
+  "exec_identity_counter": {
+    "exit": 0,
+    "facts": {
+      "observations": [
+        {
+          "mode": "nominal",
+          "same_PID_birth_parent": true,
+          "old_full_argv_equality": true,
+          "same_kernel_executable_as_parent": true,
+          "exact_tail": true,
+          "accepted_identity_and_tail": true,
+          "normal_exit_zero": true
+        },
+        {
+          "mode": "rewritten-argv0",
+          "same_PID_birth_parent": true,
+          "old_full_argv_equality": false,
+          "same_kernel_executable_as_parent": true,
+          "exact_tail": true,
+          "accepted_identity_and_tail": true,
+          "normal_exit_zero": true
+        },
+        {
+          "mode": "different-tail",
+          "same_PID_birth_parent": true,
+          "old_full_argv_equality": false,
+          "same_kernel_executable_as_parent": true,
+          "exact_tail": false,
+          "accepted_identity_and_tail": false,
+          "normal_exit_zero": true
+        },
+        {
+          "mode": "foreign-executable",
+          "same_PID_birth_parent": true,
+          "old_full_argv_equality": true,
+          "same_kernel_executable_as_parent": false,
+          "exact_tail": true,
+          "accepted_identity_and_tail": false,
+          "normal_exit_zero": true
+        }
+      ],
+      "Native_invocations": 0,
+      "qualification": "Ordinary Python/cat counter, not CPython framework launcher or Native support replay; original CI demonstrates framework argv0 difference, exact current fixture verifies remaining protocol/stdio checks separately."
+    }
+  },
+  "Native_invocations": 0
+}
