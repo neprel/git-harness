@@ -31,11 +31,12 @@ Maintain a requirement-to-test map in `works/docs/testing.md`. Measure branch co
 
 ## R7 - Native acceptance without inference
 
-Owner clarification: execute native Codex and Claude verification only in Linux
-Docker containers with private HOME/configuration/state/workspace and mock APIs.
-Do not invoke the owner's host-installed clients, including version/help checks,
-or access/mount their local instance settings, sessions or credentials. Portable
-tests using fakes do not authorize access to actual local clients or user state.
+Execute native client verification in disposable Linux Docker containers or
+isolated standard GitHub-hosted macOS runners, with private HOME/configuration/
+state/workspace and local mock APIs. The approved macOS parity extends the earlier
+Linux-only test location; it never authorizes the owner's host-installed clients,
+including version/help checks, or access to their settings, sessions or credentials.
+Portable fakes do not authorize access to actual local clients or user state.
 
 Use the MIT-licensed session-migrate test provider and synthetic fixture techniques as source references. Inspect tests/offline_provider.py and native test scripts at the reviewed revision. Reuse only required code and retain notices. Keep the provider under `works/tests/support/`. Do not include it in the runtime package.
 
@@ -59,9 +60,16 @@ Local Linux verification may run in disposable Docker containers. Record the sou
 
 ## R8 - GitHub Actions CI
 
-Use free standard GitHub-hosted runners for the public repository. Add `.github/workflows/ci.yml` at the repository root. Run product steps from `works/`; resolve cache, report, script and distribution paths from that directory. Run on pull_request, push to the default branch and workflow_dispatch. Use ubuntu-latest and macos-latest for the default portable suite. Test Python 3.11, 3.12 and 3.13 on each. Test any additional Python version advertised as supported before release. Windows is not a release requirement.
+Use free standard GitHub-hosted runners for the public repository. Add `.github/workflows/ci.yml` at the repository root. Run product steps from `works/`; resolve cache, report, script and distribution paths from that directory. Run on pull_request, push to the default branch and workflow_dispatch. Use ubuntu-latest and macos-15-intel for the default portable suite. Test Python 3.11, 3.12 and 3.13 on each. Test any additional Python version advertised as supported before release. Windows is not a release requirement.
 
-Use the official setup-uv action. Pin all external actions to reviewed full commit SHAs and pin uv and native client versions. Use uv sync --locked --dev and uv run --locked pytest. Run lint, requirement coverage, architecture tests and package build/install checks. Run the required native acceptance matrix on provisioned Linux runners; test macOS native support before advertising it (use isolated macOS hosted runners where feasible, otherwise report a local verification gate). Upload concise test reports and sanitized diagnostics. Do not upload real histories, credentials, or agent session state. Use contents: read, no id-token permission and no publishing secrets. Do not use pull_request_target to execute untrusted code. Set finite job timeouts. Do not require a self-hosted runner.
+Use the official setup-uv action. Pin all external actions to reviewed full commit SHAs and pin uv and native client versions. Use uv sync --locked --dev and uv run --locked pytest. Run lint, requirement coverage, architecture tests and package build/install checks. Run the same five native adapter scenarios and one shared history cycle on provisioned Linux and macOS runners, using platform-specific setup and observations with the same functional criteria. Upload concise test reports and sanitized diagnostics. Do not upload real histories, credentials, or agent session state. Use contents: read, no id-token permission and no publishing secrets. Do not use pull_request_target to execute untrusted code. Set finite job timeouts. Do not require a self-hosted runner.
+
+Keep only two workflow files: `ci.yml` (CI) contains portable tests, workflow lint,
+pinned native-version checks and Linux/macOS functional checks. It also supports
+`workflow_call`. `release.yml` (Release) reuses this complete CI gate, then performs
+release identity, build and publication steps. Release runs on version tags and
+manual build-only dispatch, not pull requests; CI already covers pull requests.
+Do not duplicate the test jobs or retain separate helper/diagnostic workflows.
 
 ## R9 - GitHub release and Trusted Publishing
 

@@ -31,7 +31,7 @@ Finalize documentation, compatibility table, licenses, build and install tests. 
 
 - [ ] Verify documented defaults and environment variables match the installed CLI and tests.
 
-- [ ] CI passes on the required Linux/macOS Python matrix. Required Linux native acceptance gates pass. Record macOS native compatibility evidence and any limitations.
+- [ ] CI passes on the required Linux/macOS Python matrix and the same native functional gates on both platforms. Record compatibility evidence and limitations.
 - [ ] Verify requirement-to-test map and at least 85% branch coverage. Verify wheel and sdist clean-install smoke tests.
 - [ ] Verify release workflow build-only dry run and artifact handoff. Verify OIDC permission separation and nonpublishing bootstrap/build-only paths without publishing; subsequent configured version tags publish automatically without a required manual environment approval.
 - [ ] Give the owner the exact repository and workflow values for PyPI Trusted Publishing. List manual actions. Do not create a release tag or publish.
@@ -651,3 +651,14 @@ TASK-016 dependency is now satisfied. Manager coordinates CHANGE-011 sync/archiv
 [Audit and remaining gates](../../../../probes/TASK-016/post-parity-audit/README.md), [facts](../../../../probes/TASK-016/post-parity-audit/audit.json), [fresh public name lookup](../../../../probes/TASK-016/post-parity-audit/pypi-name.json).1.0.0 metadata/runtime/entrypoint/Python/dependencies/license/resources agree; current locally rebuilt documentation wheel has111exact runtime files/OpenCode+Pi resources/MIT+upstream notices/no JSON hook templates. Existing independent32fb2335/29dist/4725defaults-env/90.95% reused with qualifications. Fresh PyPI JSON404 on2026-12-04 is no reservation/upload authority; owner rechecks. Exact publisher values unchanged.
 
 Manager syncing approvedCHANGE011/current specs/archive then one normalCI head; exact full standard CI/manual-release workflow archives/provenance and original016acceptance remain pending. Current local archives are not final workflow owner-upload artifacts. Oldfcf dispatch scope remains superseded/no dispatch. No source/workflow/runtime edits/localNative/help/version/inference/replay/additionalfullsuite/tagupload/settingschange.
+
+
+### Manager resumes exact release verification after TASK-028 acceptance
+
+TASK-028 independently accepted32fb2335; approved CHANGE-011 synchronized and
+archived. Existing task assignment/dependencies/history preserved. Current final
+workflow source de471bfa is independently accepted: only CI and Release, both-OS
+functional gates and one shared cycle. Manager will provide one exact pushed head
+and normal CI run, then coordinate manual build-only Release. Developer collects
+exact-source/commit/counts/artifact provenance and owner handoff; reviewer verifies
+independently. No probe replay, tag, publication or account changes authorized.

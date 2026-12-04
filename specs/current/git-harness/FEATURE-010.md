@@ -10,9 +10,10 @@ Record exact tested harness version, OS, supported features, commands and reprod
 ### Accepted implementation scope
 
 TASK-014 is independently accepted434aad5, submissionc5b61e8/productabb68c5,
-for Pi0.80.6 on Linux ARM. All seven common capabilities are declared only on the
-verified platform. The configured ordinary TUI and Core run operate on the actual
-native conversation. Other platforms and safe tmux submission are unverified.
+for Pi0.80.6 on Linux ARM. TASK-028 independently extends the configured native
+capabilities to macOS Intel at the same pin. The configured ordinary TUI and Core
+run operate on the actual native conversation. Other platforms and safe tmux
+submission remain unverified.
 
 Native sendUserMessage is asynchronous/void. Successful local invocation returns
 UNCERTAIN (exit5), never a fabricated acceptance receipt, and forbids automatic

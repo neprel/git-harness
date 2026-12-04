@@ -8,6 +8,18 @@ Use one local CLI to register, start, resume, contact and monitor coding-agent s
 
 Support Codex, Claude Code, OpenCode, Pi and Antigravity CLI interactive local sessions. Prefer native message delivery. Use tmux only when delivery is safe. Support Linux and macOS first. Keep Windows-compatible core code; do not claim Windows integration support until tests pass. Support regular projects and nested agent role/instance directories. One active registered session per target directory.
 
+## Verified platforms
+
+TASK-028 independently accepts the five configured adapters and one shared history
+cycle on Linux ARM64 and macOS Intel in their recorded scopes. macOS pins are
+Codex 0.165.0, Claude Code 2.1.295, OpenCode 2.0.23, Pi 0.80.6 and Antigravity CLI
+1.5.20. Use the existing interfaces and delivery/history/ownership semantics on
+both platforms, with OS-appropriate observations. Other architectures, versions
+and unconfigured attachment modes require their own evidence. Historical Linux
+acceptance records retain their original scope. See
+[TASK-028](../../../tasks/done/developer/TASK-028.md) and the support table in
+[works/README.md](../../../works/README.md).
+
 ## Interactive workflow
 
 The user-facing integration target is the native interactive TUI already open

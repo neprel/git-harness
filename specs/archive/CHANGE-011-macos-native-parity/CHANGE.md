@@ -1,6 +1,6 @@
 # CHANGE-011: Native Linux/macOS parity
 
-Status: owner-approved requirement; independent specification/task review PASS; implementation pending.
+Status: implemented and independently accepted; synchronized and archived 2026-12-04.
 Manager: manager/1. Reviewer: reviewer/1. Implementation: TASK-028.
 Date: 2026-12-02.
 
@@ -113,7 +113,7 @@ CHANGE-011; leave CHANGE-010/history intact.
 
 ## Owner-approved amendment: Claude optional process-start token
 
-Status: owner-approved 2026-12-03; implementation and independent acceptance pending.
+Status: owner-approved 2026-12-03; implemented and independently accepted under TASK-028.
 
 Owner decision: «при переводе часов назад и повторном PID может принять старую
 запись за новую — принимаем, это редкий случай». Proposal review:42541d81;
@@ -142,3 +142,16 @@ other ambiguous or invalid observations remain unknown.
 
 Source/counterexample: TASK-028 optional-procStart requirement trace and reviewer
 proposal. Earlier approval/review records remain unchanged.
+
+
+## Completion
+
+TASK-028 accepted32fb2335 after independent source/functional/component reviews
+and shared macOS cycle acceptance1cc112d1 (run47255549111). Final source de471bfa
+retains the verified configured modes and limitations. Current SPEC/platform
+requirements and FEATURE-010/011/012 are synchronized; the Claude missing-token
+limitation was already synchronized in FEATURE-008. All prior approvals, findings
+and failed actuals remain in the task/probes/Git history. Owner's minor workflow
+clarification is directly in current FEATURE-011: only CI and Release.
+Exact final aggregate CI, build-only artifacts and publication handoff remain
+TASK-016; this archive does not authorize tagging or publishing.

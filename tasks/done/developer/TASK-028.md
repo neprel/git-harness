@@ -16,7 +16,7 @@ Accepted by reviewer/1 on2026-12-04 at submitted sourcede471bfa; final independe
 
 ## Source and scope
 
-Owner-approved [CHANGE-011](../../../specs/changes/CHANGE-011-macos-native-parity/CHANGE.md).
+Owner-approved [CHANGE-011](../../../specs/archive/CHANGE-011-macos-native-parity/CHANGE.md).
 Product commands run from works/. Evidence belongs in probes/TASK-028/.
 Specification/task review must pass before implementation. TASK-016 release
 assembly is held; only this task becomes active after that review.
@@ -56,7 +56,7 @@ hosted job and accepted no implementation or macOS support.
 ## Review
 
 Specification/task REVIEW PASS — reviewer/1,2026-12-02. [Requirement/feasibility
-review and minimum source blockers](../../../specs/changes/CHANGE-011-macos-native-parity/CHANGE.md#review).
+review and minimum source blockers](../../../specs/archive/CHANGE-011-macos-native-parity/CHANGE.md#review).
 Owner same-functional/free-hosted macOS scope is explicit; prior local Codex/Claude
 protection remains. Public repository/free standard Mac runner availability was
 independently checked against GitHub primary docs/API. Existing accepted017/018

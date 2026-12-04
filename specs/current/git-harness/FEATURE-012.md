@@ -156,6 +156,8 @@ documentation or a synthetic pass.
 ## R6 - Verified support boundary
 
 TASK-026 is independently accepted for Linux ARM64 / Antigravity CLI 1.5.20.
+TASK-028 independently extends the same configured native support to macOS Intel
+at this pin; the following history and ownership limitations remain applicable.
 Use selective local session settings via the verified `--settings PATH` form
 and the actual launch directory's managed Stop hook; preserve HOME settings
 and unrelated status commands/hooks. Configure each actual nested launch cwd.

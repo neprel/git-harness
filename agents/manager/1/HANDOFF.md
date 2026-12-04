@@ -1,5 +1,38 @@
 # Git Harness manager handoff
 
+## CURRENT: Claudeboundedstartup+Timeoutfacts actual47174001945 running
+
+CoherentSOURCEACCEPT9abd+0bb/93560932 explicit4b5f8810ae33f0332ebe8679608f58d358574bad
+pushedmain(worksgithubsame9abd). ONEdirect_native-acceptance47174001945 exacthead
+APIverified/MacClaude3nodesrunning/LinuxdirectSKIP. Developer savesartifact+
+executed18numeric34boolclosedstdout/reviewer independentproof; NOredispatch
+/resultyet. Service30ready/15pub/TOTAL45/EOFbeforeIngress/no retryreset, wire
+legalready32serviceREFUSED documented/noalltimingguarantee. Existingtimeout
+fixedcmd/bound/callerbothmains/no newcalls. Allidentityoptinreceiptoracles same.
+PriorClaudeFAIL/4accepted/cycleactualGATEDClaude/028WORK/016HELD/ownerfilesuntouched.
+
+## CURRENT: optional-token actual improvedownedreadiness, nextClaude failures
+
+47163327396 exact436/art15755387380 ZIP0c6619a7... reviewerverified3FAIL263.46.
+Owned/import ownerlive+available/safe_terminal/foregroundTRUE/startuppendingFALSE
+thenTimeoutExpired subprocess1253/commandphaseUNKNOWN. Channels read1FNF remains
+noenrollment/MAIN0. Notsharedcause/earlierbirthproof; source61eb accepted.
+Developer existingTimeout.cmd/timeout/caller closedclassification+MCPpipeline
+beyondmetadata (parent.environDarwinBunpaddingcandidate sourceproofbefore reuse
+ofPi knownkernelreader). NO newinputqueryNative/budget/guardchange/newrun.
+Ownerapprovedlimitpreserved/4othercomponentsaccepted/cycleGATEDClaude/
+028WORK/016HELD/ownerfilesuntouched.
+
+## CURRENT: approvedoptional-token Claudeactual47163327396 running
+
+SOURCEACCEPTa18/61eb3d4e+owner8e479limit; manager436a5cdb syncedcurrentFeature008R1
+EXACTlimit, worksgithubcodeunchangeda18. Explicit436a5cdbbdd27311f19c3b2fb488cc290630ffa6
+pushedmain. ONEdirect_native-acceptance47163327396 exactheadAPIverified/MacClaude
+3nodesrunning/LinuxdirectSKIP. Developer savesartifact+extendedstdout/reviewer
+independentproof; NOredispatch/resultyet. NOps/C/helper/compiler/profileintegration;
+allotherguardsreceipts/importoracles/same1375job30. 4componentsaccepted/oldClaude
+FAILsretained/cycleactualGATEDClaude/028WORK/016HELD/ownerfilesuntouched.
+
 ## CURRENT: optional-token implementationa18 SOURCEACCEPT61eb / Claudeactualnext
 
 Owner8e479 practicalclockrollbackPIDreuselimitation approved. Review61eb3d4e
@@ -1745,3 +1778,282 @@ Preserve the pre-existing root LICENSE modification. Do not stage, revert or dis
 Pending release setup: protected default branch/required CI; pypi environment with owner approval and version-tag restrictions; PyPI Trusted Publisher for neprel/git-harness, release.yml, pypi, distribution git-harness. PyPI endpoint returned 404 on 2026-11-27; recheck before release. No account settings were changed by the agents. No tags or publication without explicit owner approval.
 
 All agents must stop with handoffs after rename acceptance. Do not wake them for further implementation until owner continuation.
+
+
+### Reviewed private capture Claude actual started — manager/1
+
+Original reviewer52744174 SOURCE ACCEPT2ecaf142; pushed exact
+527441740cead8c0590080f0437908af7962af50 (works/.github identical reviewed source).
+ONE workflow_dispatch [47185306530](https://github.com/neprel/git-harness/actions/runs/47185306530),
+API exact head/event verified; Mac Claude three-case job144535515700 running,
+Linux direct144535517962 intentionally skipped. Positive MESSAGE uses existing
+case remainder and root-only private file capture; other operation/product/negative/
+hold/global bounds preserved. Existing MCP catches provide five closed fields,
+Mac test-only verified-config exec stderr capture; executed schema23numeric34bool.
+Developer collects fresh exact result once; original reviewer independently checks.
+No past cause/task acceptance inferred; previous failures/four accepted components
+retained, cycle gated on Claude/TASK028 WORK/TASK016 held. Owner/peer edits preserved.
+
+
+### Reviewed existing failure details Claude actual started — manager/1
+
+Original reviewer5776f5f2 SOURCE ACCEPTe3437738; pushed exact
+5776f5f2eb2286aabe39a65c6879b0b9a1af00bc (works/.github identical accepted source).
+ONE workflow_dispatch [47192315086](https://github.com/neprel/git-harness/actions/runs/47192315086),
+API exact head/event verified; Mac Claude three-case144560866983 active,
+Linux direct144560869812 intentionally skipped. Existing caught error code/owned
+traceback, completed CLI result and same-frame option counts only; no behavior,
+query, input, budget or acceptance relaxation. Executed33numeric34bool schema.
+Developer fresh once-only result collector, original reviewer independent actual
+assessment; no prior cause/task acceptance inferred. Prior130abd FAIL/four accepted
+components retained; cycle gated on Claude, TASK028 WORK/TASK016 held.
+
+
+### Reviewed existing text Claude actual selected — manager/1
+
+Original reviewer5343acb3 SOURCE ACCEPT84f9346c; pushed exact
+5343acb34220da427bac0636b5be8431c0e56463 (works/.github identical reviewed source).
+ONE workflow_dispatch [47201818103](https://github.com/neprel/git-harness/actions/runs/47201818103),
+API exact head/event verified; Mac three-case144595264211 queued, directLinux
+144595266948 intentionally skipped. Runtime byte-identical5776/e343. Existing
+fixed CLI result, filtered same-frame generated consent and known-file disposition/
+safe helper lines only; shared artifact/stdout validator, seven text fields plus
+33numeric34bool under original report bounds. No queries/predicates/actions/IO/
+budgets changed. Fresh collector must use exact pure source validator; developer
+collects once, reviewer independently assesses actual. Prior640c FAIL/four accepted
+components retained; cycle gated on Claude/TASK028 WORK/TASK016 held.
+
+
+### Reviewed positive MESSAGE pump Claude actual selected — manager/1
+
+Original reviewerb56c1dd7 SOURCE ACCEPT013f06cd; pushed exact
+b56c1dd70c1a95f22c6892e3bf8133b0ee5541a8 (works/.github identical reviewed source).
+ONE workflow_dispatch [47206733910](https://github.com/neprel/git-harness/actions/runs/47206733910),
+API exact head/event verified; Mac three-case144612861004 queued, directLinux
+144612863538 intentionally skipped. Positive MESSAGE callback once in worker,
+main pumps existing View; accepted Pi join/error semantics reused. Ordinary PTY
+no-pump failure/pump success reproduced, not proof of past hosted cause. Existing
+bounded owned traceback chain retained; product predicates/input/deadlines unchanged.
+Developer fresh once-only collector with exact executed pure validator, including
+chain-containing helper tag; original reviewer independently assesses actual.
+Prior0a3b FAIL/four accepted components retained; cycle gated/TASK028 WORK/016 held.
+
+
+### Reviewed numeric ingress and partial menu Claude actual started — manager/1
+
+Original reviewer22889b18 SOURCE ACCEPT99454a1f; pushed exact
+22889b185db8ed238ccac40cd9e1281dfac5ec72 (works/.github identical reviewed source).
+ONE workflow_dispatch [47212874287](https://github.com/neprel/git-harness/actions/runs/47212874287),
+API exact head/event verified; Mac three-case144634599375 active, directLinux
+144634602417 intentionally skipped. Numeric fixed-loopback bind avoids unused
+getfqdn; same HTTP/endpoint/budget. Test incomplete generated-menu frames wait
+under existing startup deadline, full original parser/selection/input unchanged.
+Concrete ordinary counters independently verified; not proof of past hosted causes.
+Developer fresh once-only collector with exact executed pure validator; original
+reviewer independently assesses actual. No retry/source change/task acceptance;
+priorcdfd FAIL/four accepted components retained, cycle gated/TASK028 WORK/016 held.
+
+
+### Current checkpoint: Claude Channels independently accepted
+
+Reviewer c8493ec7 independently accepts ONLY Channels subcase of run47212874287
+exact22889b185db8ed238ccac40cd9e1281dfac5ec72: 3 tests/1PASS2FAIL227s; exact
+selector/F.F/failed IDs identify Channels PASS. Original assertions cover native
+message outcomes, automatic End/history/original timer/normal exit/no forced cleanup.
+Not full Claude/task/cycle acceptance or historical DNS proof. Preserve this result;
+avoid replay absent relevant source change. Ordinary still postpaste safe(message)
+refusal; imported menu now failure179 unsupported context/counts1/1/0. Developer
+explicitly directed preserve entire bounded generated-menu region (unknown rows/
+spacing included) from failing existing frame; compare ordinary existing later
+screen with fixedpayload/footer/cursor and source subpredicates. No uncertain retry,
+guard/budget relaxation or new actual until coherent source/counter accepted.
+Four other harnesses accepted; TASK028 WORK/TASK016 held/shared cycle gated.
+
+
+### Reviewed remaining Claude two-case actual started — manager/1
+
+Original reviewer3d1d84a1 SOURCE ACCEPTf08d2260; pushed exact
+3d1d84a1795a2aa734cfce11025ce3436aa6899a (works/.github identical reviewed source).
+ONE workflow_dispatch [47220523200](https://github.com/neprel/git-harness/actions/runs/47220523200),
+API exact head/event verified; Mac144661253077 active, directLinux144661255550 skipped.
+Direct Mac exact existing PYTEST_ADDOPTS excludes test_channels_existing_tui;
+ordinary/imported ONLY expected2 selected/1 deselected, accepted Channelsc849 preserved.
+Runtime byte-identical228. Entire bounded generated menu includes unknown rows;
+existing later cleanup comparison explicitly not actual rejection or input authority.
+Collector must compile exact TEN constants/3 helpers+emitter, eight text/structured
+fields including cli_later_snapshot plus existing33numeric34bool/report bounds.
+Developer fresh once-only collector, original reviewer independent actual assessment.
+No retry/task acceptance; four other harnesses accepted/fullClaude and cycle gated,
+TASK028 WORK/TASK016 held. Owner/peer files preserved.
+
+
+### Reviewed private Core warning capture remaining-case actual started
+
+Original reviewer8400259b SOURCE ACCEPT83b5cac5; pushed exact
+8400259ba864de3526e6961e4ade78996583f456 (works/.github identical reviewed source).
+ONE workflow_dispatch [47227977676](https://github.com/neprel/git-harness/actions/runs/47227977676),
+API exact head/event verified; Mac144687230882 active/directLinux144687232664 skipped.
+Remaining ordinary/imported ONLY expected2selected1deselected; acceptedChannelsc849
+preserved/no replay. Test Mac bootstrap redirects Python Core stderr object into
+private file, Native fd2 staysTTY; outerCoreOSargv -m to-c explicitly documented.
+Actual Core application argv/entry/exit behavior independently equivalent, runtime
+unchanged. Existing later bounded composer region retained, no new query/input or
+rejection authority. Developer fresh once-only exact-source collector, original
+reviewer independent actual assessment; no retry/task acceptance/historical cause
+inference. Priorf6d5 FAIL/four accepted components retained/fullClaude-cycle gated,
+TASK028 WORK/TASK016 held. Owner/peer edits untouched.
+
+
+### Reviewed tmux raw-byte correction remaining Claude actual started
+
+Original reviewer7b27dbc4 SOURCE ACCEPT41e1d29b; pushed exact
+7b27dbc4fa6bb64364e4ffefc589017a96fcbd08 (works/.github identical reviewed source).
+ONE workflow_dispatch [47234202727](https://github.com/neprel/git-harness/actions/runs/47234202727),
+API exact head/event verified; Mac144708863118 active/directLinux144708865752 skipped.
+Remaining ordinary/imported ONLY expected2selected1deselected; acceptedChannelsc849
+preserved/no replay. Exact raw bracket bytes retained on modern tmux via advertised
+-S capability, older raw behavior unchanged. Independent actual tmux3.8/3.3a byte
+and send counters verify exact frames/real owner/separate Enter/refusal-noEnter/
+buffer cleanup. Hosted prior install3.7c and upstream defaultvis verified; not
+proof of every historical physical failure. No retry or exact-input relaxation.
+Developer fresh once-only exact-source collector; reviewer independent actual
+assessment. Four other harnesses/Channels remain accepted, fullClaude/cycle gated,
+TASK028 WORK/TASK016 held. Owner/peer edits preserved.
+
+
+### Current checkpoint: imported Claude independently accepted; ordinary resume remains
+
+Reviewer9eb26189 accepts qualified imported-context subcase of47234202727 exact
+7b27dbc4fa6bb64364e4ffefc589017a96fcbd08: 2selected/1PASS1FAIL/Channelsdeselected
+159.41s. Source-enforced prior context/new payload/prefix/admission reuse/normal
+exit/no forced cleanup gates held. Preserve import+Channelsc849; no replay absent
+relevant changes. Ordinary now reaches1048 resumed_content_visible assertion:
+fresh delivery/reply/sync/normalexit/timerdeath/sameSID newlabel resume earlier
+assertions passed; later history equality/clear/second exit still unaccepted.
+Directed developer retained existing screen/source first, no guessed cosmetic
+requirement or relaxation; historical user+reply content mandatory. Next actual
+ordinary ONLY via existing selection seam after coherent source/counter review.
+Four other harnesses accepted/fullClaude-cycle gated/TASK028 WORK/TASK016 held.
+
+
+### Reviewed ordinary-only resume diagnostics actual selected
+
+Original reviewer87ab8525 SOURCE ACCEPTd7e3456c; pushed exact
+87ab8525ecfc425c7b11e50fe1b4e8047d947e81 (works/.github identical reviewed source).
+ONE workflow_dispatch [47238021284](https://github.com/neprel/git-harness/actions/runs/47238021284),
+API exact head/event verified queued, jobs not yet allocated. Ordinary ONLY expected
+1selected2deselected; acceptedimport9eb/Channelsc849 preserved/no replay. SAME
+resume assertion screen retains bounded synthetic row/predicate diagnostics;
+original assertion/input/deadlines unchanged, runtime unchanged. Collector exact
+ELEVEN constants FOUR pure helpers+emitter/ninth field; existing33numeric34bool/
+report bounds. Developer fresh once-only collector and job verification, reviewer
+independent actual assessment. No retry/task acceptance/physical cause assumption.
+Prior9eb ordinaryFAIL/four harnesses retained; fullClaude-cycle gated/028WORK016held.
+
+
+### Reviewed observed resume markers ordinary actual selected
+
+Original reviewer53d97608 SOURCE ACCEPT99d7ed2f; pushed exact
+53d976085d048f99b0bd572a516ec057d07289be (works/.github identical reviewed source).
+ONE workflow_dispatch [47239923355](https://github.com/neprel/git-harness/actions/runs/47239923355),
+API exact head/event verified queued/jobs unallocated. Ordinary ONLY expected
+1selected2deselected; acceptedimport9eb/Channelsc849 preserved. Observed U+23FA
+and legacy U+25CF assistant marker accepted ONLY with exact whole fixed reply;
+exact user block/sameframe/assertion/all later history-clear-lifecycle gates
+unchanged, runtime unchanged. Developer fresh once-only exact-source collector
+and job verification, original reviewer independent actual assessment. No retry/
+task acceptance/old failure reinterpretation. Priorbd5f FAIL/four accepted harnesses
+retained/fullClaude-cycle gated/TASK028 WORK/TASK016 held.
+
+
+### Current checkpoint: all five macOS components independently accepted
+
+Reviewerbc8c3e1c accepts ordinary47239923355 exact53d976085d048f99b0bd572a516ec057d07289be
+1PASS2deselected132.35s/exit0; original fresh/resume/history/clearSID/originalowner/
+normalexit/timerdeath/no forced cleanup gates held. Combined with import9eb26189
+and Channelsc8493ec7, qualified Claude component complete in recorded scopes;
+not a fictional single-three-case pass or arbitrary-mode proof. Four other
+components retained, so all five qualified Mac components accepted.
+Developer1567e37f minimal direct Mac cycle scope prepared; reviewer reviewing.
+Already accepted cycle source ea273172/b6cdf24e and timings preserved, no new
+cycle design/inputs/matrix/workflow. Manager ONE actual only after exact source
+acceptance. TASK028 still WORK/sharedcycle unaccepted/TASK016 held.
+
+
+### Reviewed Mac shared history cycle actual started
+
+Original reviewerc97eafea SOURCE ACCEPT1567e37f; pushed exact
+c97eafea57e4e71efca99d17fbe1538362d1059e (works/.github identical reviewed source).
+ONE workflow_dispatch [47243278851](https://github.com/neprel/git-harness/actions/runs/47243278851),
+API exact head/event verified; Mac sharedcycle144739207389 active/directLinux
+144739209383 intentionally skipped. ONE accepted-source cycle Codex->Claude->
+OpenCode->Pi->Antigravity->Codex; original priorcontext/prefix/12events/5switches/
+normalexit/no forced cleanup gates and1362/1427/1542 deadlines retained, job50min.
+No individual-component replays; all five components independently accepted in
+recorded scopes. Existing five pins/mocks/private state/installed wheel used.
+Developer fresh once-only cycle collector (actual cycle report schema, not Claude
+component schema), original reviewer independent actual assessment. No retry/task
+acceptance; cycle pending/TASK028 WORK/TASK016 held. Owner/peer edits preserved.
+
+
+### Reviewed Pi-probe pump shared cycle actual started
+
+Original reviewer9fde28fc SOURCE ACCEPTdf5f6bed; pushed exact
+9fde28fce5b1299e494697689642314b7c1ae03c (works/.github identical reviewed source).
+ONE workflow_dispatch [47249399398](https://github.com/neprel/git-harness/actions/runs/47249399398),
+API exact head/event verified; Mac144760944667 active/directLinux144760947233 skipped.
+Only Pi receiving probe uses accepted single-view worker/pump helper; same callback/
+request/budget once/main pump/join, runtime/guards/cycle timings unchanged. Ordinary
+Node/PTY counter demonstrates fixture gap, not historical hosted cause.
+ONE cycle/zero individual-component cases; all component passes preserved.
+Developer fresh once-only actual-cycle-schema collector; reviewer independent
+actual assessment. Prior a3bd FAIL preserved/no retry of uncertain messages or
+task acceptance/cycle completion claim; TASK028 WORK/TASK016 held.
+
+
+### Reviewed same-observation cycle diagnostics actual started
+
+Original reviewer4292542d SOURCE ACCEPT31ed3ae5+probe f9c4f2e; pushed exact
+4292542d11211014100c6067b571afc05d836863 (works/.github identical reviewed source).
+ONE workflow_dispatch [47255549111](https://github.com/neprel/git-harness/actions/runs/47255549111),
+API exact head/event verified; Mac144781796071 active/directLinux144781798121 skipped.
+Same existing Claude frame/cursor/subpredicates/current error/probe retained as
+bounded cached NONATOMIC cycle_details; exact original guard/input/queries/Pi pump/
+deadlines/runtime unchanged. Future collector compiles exact closed_cycle_details
+only with re, verifies idempotence; not Claude component projection. Developer
+fresh once-only cycle collector, reviewer independent actual assessment.
+Prior2a30FAIL/root cause unknown/Pi not reached preserved; five component passes
+retained/cycle pending/TASK028 WORK/TASK016 held. Owner/peer edits preserved.
+
+
+### Current checkpoint: shared Mac cycle independently accepted
+
+Reviewer1cc112d1 accepts47255549111 exact4292542d11211014100c6067b571afc05d836863
+1PASS146.59s: source-enforced six views/five Main/context/canonical2..12/prefix/
+IDs/noop/normalexit0/originalowners gone/no forced cleanup. Counts-only retained
+artifact, not individual receipts; all prior failures retained. All five qualified
+Mac components plus shared cycle accepted. TASK028 still WORK/TASK016 held.
+Final developer scope: SAME two native Linux/Mac jobs (no extra diagnostic job),
+remove direct-only/cycle-only gating; Mac normal CI/release serial5components+one
+cycle using existing accepted pin/provision/confinement/Claudehosts recipes and
+percase artifacts, finite110min only if operative bounds+setup fit. Linux job/
+portable matrix unchanged. Update support docs/AC/evidence and submit to original
+reviewer. No component replay merely for evidence; normal exact releaseCI later
+verifies standard workflow. Manager sync/archive CHANGE011 after task acceptance;
+CHANGE010/release16 after their actual acceptance, no publishing/tag now.
+
+
+### Owner clarification: simplify visible GitHub workflows — manager/1
+
+Owner requested simpler Actions workflow purpose/list. Final reconciliation uses
+only CI(ci.yml) and Release(release.yml). CI owns existing portable matrix,
+workflow lint, pinned native versions and both-OS functional native cases/cycle.
+CI is reusable via workflow_call; Release reuses that full gate then performs
+identity/build/publication under existing manual1.0.0/trusted-publish conditions.
+Remove duplicate Release PR trigger and three helper workflow files after
+references are updated; retire obsolete diagnostic-only Mac preflight/selectors.
+No test/required behavior removal, new framework, dependency, matrix or owner
+settings change. Main required_status_checks API404 Branch not protected and
+rules/branches/main=[]; no configured required-check migration blocker observed.
+Developer coordinates exact implementation/docs/tests, original reviewer checks;
+manager does not concurrently edit workflow files. Original evidence/history stays.
