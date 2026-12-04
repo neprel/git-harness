@@ -1,0 +1,43 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "df5f6bed60d515813014bb416b87d33d5f8da29e",
+  "baseline": "c97eafea57e4e71efca99d17fbe1538362d1059e",
+  "verdict": "SOURCE ACCEPTED; shared-cycle actual and TASK-028 acceptance pending",
+  "immutable_snapshot": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-cycle-pi-pump-6qa2qnoh",
+  "locked_environment": "/tmp/task028-review-cycle-pi-pump-venv",
+  "full_suite": {
+    "passed": 4705,
+    "seconds": 125.46,
+    "coverage_percent": 90.95,
+    "native_deselected": 18,
+    "warnings": 61
+  },
+  "focused": {
+    "passed": 280,
+    "seconds": 1.5,
+    "files": [
+      "test_ci_release.py",
+      "test_provisioning.py",
+      "test_cycle_protocol.py",
+      "test_cycle_controller.py",
+      "test_cycle_macos.py",
+      "test_cycle_pi_probe_pump.py",
+      "test_claude_message_pump.py"
+    ]
+  },
+  "source_controls": 6,
+  "ordinary_Node_counter_cases": 5,
+  "Ruff_and_format_files": 2,
+  "acceptance_map_complete": true,
+  "workflow_lint_exit": 0,
+  "callback_attempts_per_call": 1,
+  "counter_probe_budget_seconds": 15,
+  "pump_input_writes": 0,
+  "all_counter_workers_joined": true,
+  "all_counter_actors_normal_exit_zero_and_socket_removed": true,
+  "runtime_unchanged": true,
+  "distribution_rebuild": false,
+  "Native_client_invocations": 0,
+  "historical_hosted_cause_proven": false,
+  "counter_limits": "Local Node26 ARM synthetic SDK context; actual Cycle/View/Core protocol and selected extension callbacks, controlled descriptor/registration/adapter boundary, not Native Pi SDK or Intel hosted acceptance."
+}

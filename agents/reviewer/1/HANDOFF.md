@@ -1,5 +1,21 @@
 # Current reviewer handoff
 
+CURRENT SOURCE ACCEPTEDdf5f6bed cyclePi probepump: probes/TASK-028/
+cycle-pi-pump-review.md/json+source/counter JSONs. Freshlockedimmutable4705PASS
+125.46s90.95%/280focus1.50/Ruffformat2/mapworkflow6controls5NodeactorsPASS.
+OnlyPi existingboundprobe+request once/originalorder/SAMEbudgetresidual usesaccepted
+unchanged singleViewhelper callbackworker/mainpump/join/sameerrorprecedence;
+otherharness/Claude/current/result/laterguards unchanged. Counterfrozenactualc97
+Cycle/View/CoreRPC+extension syntheticNode26ARM controlleddescriptor/adapter:
+original15sUNKNOWN vsstandalonepattern+actualcorrected SAMEsessionIDLE/wrongowner
+UNKNOWNboth/callback1/join/pumpinput0/allnormal0/socketremoved. NOTNativeSDK/Intel
+hostedcauseproof; prioractuala3FAIL/unknowncause preserved. Runtime/RPC/extension/
+fixtures/profile/pins/provider/protocol/wire/timing/workflow/schema exact/norebuild.
+Manager nextONEcycle AFTERsourceverdict. Fivecomponents retained/cycleNOTaccepted/
+028WORK016held/taskappendUNSTAGED peerinclude/no reviewerNative/product/LICENSE/
+pushdispatch/newagent/taskmove. OldactualcollectorsFINALIZED; futurefreshschema
+cyclecollector required for newselectedactual.
+
 CURRENT Macsharedcycle actual47243278851 exactc97 attempt1 NOT ACCEPTED: probes
 mac-shared-cycle-actual-review.md/json+case-status. Mac144739207389FAIL/Linux
 144739209383skip/art15793175121ZIP957SHA721d4de0/peerbyteequal/raw0600 46806

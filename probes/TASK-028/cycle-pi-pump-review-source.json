@@ -1,0 +1,17 @@
+{
+  "baseline": "c97eafea57e4e71efca99d17fbe1538362d1059e",
+  "checks": {
+    "whole_cycle_controller_AST_restores_by_only_import_and_Pi_probe_call_slot": true,
+    "exact_bound_callback_and_ProbeRequest_args_constructed_once_original_order_timeout": true,
+    "all_other_harness_calls_sync_claude_branch_current_and_result_oracles_unchanged": true,
+    "accepted_singleview_helper_and_standalone_Pi_pattern_and_ordinary_actor_bytes_exact": true,
+    "entire_runtime_RPC_extension_profiles_pins_protocol_provider_wire_timings_helpers_workflow_schema_specs_exact": true,
+    "initial_counter_uses_exact_failed_hosted_source_hash_and_no_Native_cause_claim": true
+  },
+  "Native_queries_added": 0,
+  "callback_attempts_per_call": 1,
+  "new_input_actions": 0,
+  "new_deadlines": 0,
+  "reused_helper": "tests.native.claude.controller._with_pty_pump",
+  "runtime_unchanged": true
+}
