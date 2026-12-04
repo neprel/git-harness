@@ -1,0 +1,125 @@
+{
+  "reviewer": "reviewer/1",
+  "task": "TASK-016",
+  "developer_packet": "d0ae30a5",
+  "run": 47288602456,
+  "head": "d7a87018509b19b7013d57f51a37d97c44d02dc6",
+  "exported_report_members_exact_own_sealed_ZIP": [
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/macos-native-acceptance-all-1--macos-native-acceptance-antigravity.json",
+      "bytes": 924,
+      "sha256": "91f61d5e8952dce39a5e4e6b63559eb064c7d38274f0279f66a5e91c5c1a33e3"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/macos-native-acceptance-all-1--macos-native-acceptance-claude.json",
+      "bytes": 672,
+      "sha256": "9a34f46133c671e2891c971c943ef85d4246049470ac12d591a2f8f88b096b36"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/macos-native-acceptance-all-1--macos-native-acceptance-codex.json",
+      "bytes": 594,
+      "sha256": "d9d88ff46b51021237bf2de4485f74ae7fd21c812e052efecc984eaac1ce2c61"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/macos-native-acceptance-all-1--macos-native-acceptance-cycle.json",
+      "bytes": 1354,
+      "sha256": "51b5d3ae4ee997f48c7bd5b4e9b68ef0d78abade448f9e664d8922db2bd28b8a"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/macos-native-acceptance-all-1--macos-native-acceptance-opencode.json",
+      "bytes": 673,
+      "sha256": "834b25cee49505f0c6989da150efe7eae5de0a758a2de9178794eee6d253bbe9"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/macos-native-acceptance-all-1--macos-native-acceptance-pi.json",
+      "bytes": 667,
+      "sha256": "f1607e6f5553a0c5338b9db0f3fab522bfa847c9de87174691f367fc9611ec47"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/portable-ubuntu-latest-3.13-1--portable.json",
+      "bytes": 164,
+      "sha256": "c97daac074f82dbeeab273ed647ddfc30026377ac84a8d5d1d2778ee03fed366"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/portable-ubuntu-latest-3.12-1--portable.json",
+      "bytes": 164,
+      "sha256": "4b459e33171c0a0f00021550bd8faa9cff95e02f7aea0490eca3fb1f6baaf4c1"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/native-claude-1--native-foundation.json",
+      "bytes": 681,
+      "sha256": "c5239153eebab886ded9989dd1006ee1d3fa6e8a127b36831694bb42620b4a85"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/portable-macos-15-intel-3.12-1--portable.json",
+      "bytes": 164,
+      "sha256": "10f5a96acd39ba892800d288ba0ad4c8908cac9ed78836004389660289ebea9e"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/native-acceptance-all-1--native-acceptance-antigravity.json",
+      "bytes": 934,
+      "sha256": "51eeca43199f76740154fd5afe06d9291cf37376b7afb477b29f24cf9467b6db"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/native-acceptance-all-1--native-acceptance-claude.json",
+      "bytes": 682,
+      "sha256": "72802e0e1b077f257bfbf63a698658e4f47d4850b94ceef92880195789e4a13e"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/native-acceptance-all-1--native-acceptance-codex.json",
+      "bytes": 681,
+      "sha256": "147505be7a49dbe195da853c3a09c970e3b372f5b03d551b2eefe3685709a88f"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/native-acceptance-all-1--native-acceptance-cycle.json",
+      "bytes": 1364,
+      "sha256": "2f1a12b27f5e6cafd094cbda0138aee4e3e5c7a1bff1e446abb4d13ac72915c6"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/native-acceptance-all-1--native-acceptance-opencode.json",
+      "bytes": 1182,
+      "sha256": "e54c96302a2f29e51faff4304de31a006aacb885d421aea0fee0b16730ea8241"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/native-acceptance-all-1--native-acceptance-pi.json",
+      "bytes": 677,
+      "sha256": "f9cd432025b5436d71383ba59aab61c48ffc139be07b82ddea648ef7b39efb37"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/native-codex-1--native-foundation.json",
+      "bytes": 678,
+      "sha256": "f76ab93682b004495356a8e6c31c7738f11cc59883abaaf2218480d9c3926131"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/native-pi-1--native-foundation.json",
+      "bytes": 676,
+      "sha256": "f0ee6f6a281e74c8c55c910808f63ed74b94eb56698d1d99d22be80fde733446"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/native-opencode-1--native-foundation.json",
+      "bytes": 682,
+      "sha256": "14260099fdf7f510d8cc15d39902895091914ab4ca64f29ffd201cf829a31fad"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/portable-macos-15-intel-3.13-1--portable.json",
+      "bytes": 164,
+      "sha256": "0506b751b5db61fa92042a311368966f5af089d3053e0f6e531e6be318a3a05d"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/portable-ubuntu-latest-3.11-1--portable.json",
+      "bytes": 164,
+      "sha256": "4b459e33171c0a0f00021550bd8faa9cff95e02f7aea0490eca3fb1f6baaf4c1"
+    },
+    {
+      "file": "probes/TASK-016/hosted-main-d7a/portable-macos-15-intel-3.11-1--portable.json",
+      "bytes": 164,
+      "sha256": "feac4b6fc711cb030a8241bb308e79eedd03d8c154eb69bee48cedd59dcb5c3f"
+    }
+  ],
+  "pure_STAGES_only_source_sha256": "4381faf65df52c7e9f369ab6ccd94a252c662049bc8c36209f586bf59fae5137",
+  "outer_Codex594B_schema_stages_counts_verified": true,
+  "fixture_producer_product_imports": 0,
+  "verdict": "Executor report bytes agree with d9222a2f independent final CI failure; no new Native/CI/task acceptance",
+  "Native_invocations": 0,
+  "remote_refetches": 0
+}

@@ -1,3 +1,12 @@
+CURRENT TASK016 developerfullpacketd0ae30a5 independentlyBYTE-MATCHEDall22exports
+toownsealed12ZIPmembers; probes/TASK-016/ci-d7a-executor-packet-comparison.json.
+Codexouter594B schema/stages/counts validated fromexactd7pureSTAGES ASTonly, no
+fixtureproducerproductimports. Cleanupbeforecandidateloop/optionalaftercheckpoint
+andregularfile/rootwaitcapture read; no exactblockedcall/normalcleanup/EOFcause
+claim. d922fullCIverdictFAIL unchanged/TASK016WORKunaccepted. No refetch/Native/
+replay/newpush/Release/sourceedit. TaskappendUNSTAGEDpeerinclude. Needmanager
+scopedMacCodexevidence beforeanynewCIhead; OCsource66ea accepted252d preserved.
+
 CURRENT TASK016 d7CI47288602456 FINALFAIL independent13jobs11SUCCESS2NativeFAIL/
 12artifacts22reports/13private0600raw validated. probes/TASK-016/ci-d7a-final-
 independent-review.md/json. Fresh /tmp/task016-review-ci-47288602456.py FINALIZED
