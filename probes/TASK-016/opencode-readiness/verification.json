@@ -60,5 +60,16 @@
   "Native_invocations": 0,
   "owner_root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
   "current_actual_CI": "47288602456 exact baseline still pending MacNative; Linux OpenCode initialcheck failure retained. No historical cause/transience inferred.",
-  "remaining": "Original coherent source/focused review and whole current CI packet/independent assessment before manager chooses any new push. No developer push/dispatch/Release."
+  "remaining": "Original coherent source/focused review and whole current CI packet/independent assessment before manager chooses any new push. No developer push/dispatch/Release.",
+  "committed_source": "66ea30d616872be8594c29fa2f71ca7192886f7f",
+  "clean_archive": {
+    "six_source_controls_identical": true,
+    "read_only_Git_history_pointer": true
+  },
+  "collection_only": {
+    "Mac_portable": 4777,
+    "Native_deselected": 18,
+    "Linux_expected": 4771,
+    "Linux_collection_not_executed": true
+  }
 }
