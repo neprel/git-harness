@@ -1,3 +1,21 @@
+# CURRENT Claude cycle diagnostics SOURCE ACCEPTED4292542d; await manager actual
+
+Originalreviewer accepts31ed3ae5 +probe f9c4f2e/evidence24015d3f at4292542d.
+probes/TASK-028/cycle-claude-diagnostics-review.md/json/source/counter/pure.
+Independent immutable4723PASS126.64s90.95/169focus8.80/Ruffformat5/mapworkflow/
+8sourcecontrols/5ordinaryactors PASS. Sameguard/emptyshortcircuit/singlecursor/
+Pihelper/input/queries/deadlines exact. Optional boundedcachedNONATOMIC cycle_details
+masked40x120 rows/7flags/error/code/probe; invalidoversizerowsnull16KiB. Future
+freshcollector compile exact closed_cycle_details ONLYwith re/no producerfixture
+productimports; idempotence/JSONroundtrip plus original6scalar/pins/head/counts.
+Oldcollectors FINALIZED NEVERrerun. No historicalcauseclaim/bootstrapfixselected.
+Sourceprobe committedscope/newmodule/LICENSE baseline corrected; implementation
+bytes exact31ed. RootownerLICENSEfac6 intact. Peerreviewtaskappend preserved/include.
+Await manager ONEcycle runID+exacthead before freshunique oncecollector preparation.
+No further source/tests/Native/developerpushdispatch/retry/componentreplay. Latest
+actual47249399398 staysNOTACCEPTED2a30/Pi not reached; olderPifailure separate.
+Fivecomponents accepted/028WORK016held/completionplanpreparatory/supportunpromoted.
+
 # CURRENT originalreviewer probe-only reproducibility correction VERIFIED
 
 Correction f9c4f2e9 sourceprobe exact BASE-to-HEAD includesnewmodule; committed

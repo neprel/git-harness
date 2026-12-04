@@ -6052,3 +6052,20 @@ Original reviewer source review requested before manager ONE successor cycle. La
 ### Developer/1: original review probe-only reproducibility correction
 
 Reviewer identified committed-snapshot failures in the source-control probe: new untracked module omitted pre-add, and root LICENSE assertion used owner dirty bytes. Source correction f9c4f2e9cb6ff0cecb275afcbdcd018660151839 and [results](../../../../probes/TASK-028/cycle-claude-diagnostics-source.json) now use exact BASE-to-HEAD scoped paths including cycle_observation.py and committed LICENSE unchanged from baseline. Eight controls pass both worktree and clean committed git-archive regular-file snapshot with identical results; owner dirty LICENSE untouched. [Verification](../../../../probes/TASK-028/cycle-claude-diagnostics-verification.json) records correction and exact31ed3ae5 implementation/unit bytes. Probe/docs/evidence only, no repeated full/Native tests or dispatch. Original reviewer continues source/full/counter assessment; no task acceptance or support claim.
+
+
+### Independent same-observation cycle diagnostics source review — reviewer/1
+
+SOURCE ACCEPTED31ed3ae5 +probe-only correctionf9c4f2e/evidence24015d3f;
+[review](../../../../probes/TASK-028/cycle-claude-diagnostics-review.md).
+Immutable4723PASS126.64s90.95%/169focus8.80/Ruffformat5/mapworkflow/8controls/
+5ordinaryCycleViewactors PASS. Originalguard/emptyshortcircuit/singlecursor/
+Pihelper/input/queries/deadlines unchanged; optional cachednonatomic maskedrows+
+7pureflags/error/code/probe bounded16KiB/invalid-oversize rowsnull. Pureexact
+closed_cycle_details compileONLYwithre/idempotent/roundtrip; futurecollectoradd
+newnestedfield validation, oldcollectorsFINALIZED. Sourceprobeoriginalscope/
+ownerdirtyLICENSE assumption failed archive; correctedprobe reproduces8controls,
+implementationbytes exact/no repeatfull/no Native. Currentactual2a30FAIL unchanged/
+rootcauseUNKNOWN/Pi not reached. Fivepasses preserved/cyclepending028WORK016held.
+Manager nextONEcycle aftersource verdict/no reviewerproduct/LICENSE/dispatch.
+TaskappendUNSTAGED preserve/include.
