@@ -1,0 +1,43 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "66ea30d616872be8594c29fa2f71ca7192886f7f",
+  "baseline": "d7a87018509b19b7013d57f51a37d97c44d02dc6",
+  "verdict": "Scoped OpenCode initial readiness source/focused correction accepted; no Native/CI/task acceptance",
+  "Mac": {
+    "passed": 467,
+    "seconds": 24.2,
+    "skipped": 0,
+    "fresh_external_locked_copy_environment": true
+  },
+  "Linux": {
+    "passed": 467,
+    "seconds": 11.18,
+    "skipped": 0,
+    "network": "none",
+    "docker_init": true,
+    "umask": "022",
+    "snapshot": "read-only exact66ea30d6",
+    "runtime": "accepted334e wheel installed offline/no-deps",
+    "uv": "run --locked --no-sync",
+    "cleanup": "normal0 and docker --rm"
+  },
+  "actual_AST_fixture_function_and_public_parser_cases": 29,
+  "whole_source_controls": {
+    "baseline": "d7a87018509b19b7013d57f51a37d97c44d02dc6",
+    "helper_source_sha256": "44c029cb0f024bfe6220925f8df9bd415f3e61b3f88b894e35116d528a7d9afe",
+    "checks": {
+      "whole_controller_matches_only_explicit_readiness_changes": true,
+      "original_check_assertion_MESSAGE_content_single_send_negative_checks_history_retirement_lifecycle_cleanup_and_other_operational_budgets_exact": true,
+      "only_existing_start_plus_65_passed_no_new_window_or_reset": true,
+      "helper_read_only_check_only_with_pinned_registration_owner_bytes_and_exact_IDs": true,
+      "CLI_default_ten_unchanged_optional_remaining_process_and_public_probe_clamp_only": true,
+      "all_other_product_tests_runtime_Claude_cycle_Native_pins_workflows_specs_locks_dependencies_committed_root_LICENSE_exact": true
+    },
+    "new_unit_sha256": "fd57c65d8db940f94162b13f153f49b19f461e9cb769f64a3d696998ec23f2c3",
+    "Native_invocations": 0
+  },
+  "ruff_two_changed_modules": "PASS",
+  "Native_invocations": 0,
+  "full_suite_builds_dispatches": 0,
+  "qualification": "No inference of historical initial check return/status/reason; fixed readiness source does not prove correction of current Native CI failure."
+}
