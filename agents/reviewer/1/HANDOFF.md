@@ -1,3 +1,22 @@
+CURRENT TASK016 d7CI47288602456 FINALFAIL independent13jobs11SUCCESS2NativeFAIL/
+12artifacts22reports/13private0600raw validated. probes/TASK-016/ci-d7a-final-
+independent-review.md/json. Fresh /tmp/task016-review-ci-47288602456.py FINALIZED
+NEVERrerun/cache /tmp/task016-review-ci-47288602456; no39reuse. All6portablePASS
+Mac4748/Linux4742/18vs24deselect/0skip/85.5769–85.7039%;4versions+lintPASS.
+Linux11P1F OpenCodesend142 initialcheckbeforeMESSAGE/statusreasonunretained.
+Mac11reportedP/CodexNOcount/outerTimeoutExpired1134s/exit4/incompletecapsule
+controller_wait/controllercleanup/main6title2unknown0; notexactblockedcall/normal
+cleanup/casePASS, causeunknown. Macartifact15821630389ZIPSHAc12a50b3. Allnormal15
+nonportablepinNodeclientreports matchpriorunchangedpins/counts; Codexenvelope
+separatelyincomplete notnormalpin/countreport. BothcyclesClaude3bothOSPASSqualified.
+OCreadiness66ea30d6 sourceACCEPTED252d98d7: ownMac467P24.20/Linux467P11.18/0skip/
+29actualASTparsercases/6controls/Ruff2PASS; SAMEstart+65/processpublicprobebounds/
+originalownerdescriptorbytes/fullIDLE/identities/noearlyorretiredMESSAGE. Source
+absentfromd7run; nohistoricalcause/transienceclaim. No newpushbeforewholeassessment
+andMacCodexscope. TASK016WORKunaccepted/noRelease; developerwholepacketmayfollow
+forbytecomparison. TaskappendUNSTAGEDpeerinclude. No reviewerNative/retry/budget
+extension/dispatch/productedit. Owncommit/nativeverdictnotificationsfollow.
+
 CURRENT TASK016 NEWCI47288602456 exactd7a87018509b19b7013d57f51a37d97c44d02dc6
 normalpush/main/attempt1 INPROGRESS/13jobindependentlyverified; works/githubexact
 accepted345a82e4. probes/TASK-016/current-ci-d7a-prepared-review.json storesfresh
