@@ -1,0 +1,41 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "99d7ed2fcdb801e777d524d3ac4e35f84bb7121f",
+  "baseline": "87ab8525ecfc425c7b11e50fe1b4e8047d947e81",
+  "verdict": "SOURCE ACCEPTED; Native ordinary actual and full Claude acceptance pending",
+  "immutable_snapshot": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-resume-marker-hesa7cuj",
+  "locked_environment": "/tmp/task028-review-marker-venv",
+  "full_suite": {
+    "passed": 4690,
+    "seconds": 126.5,
+    "coverage_percent": 90.95,
+    "native_deselected": 18,
+    "warnings": 61
+  },
+  "focused": {
+    "passed": 157,
+    "seconds": 0.66,
+    "files": [
+      "test_claude_resume_history.py",
+      "test_claude_failure_stdout.py",
+      "test_claude_failure_text.py",
+      "test_claude_failure_details.py",
+      "test_claude_failure_evidence.py"
+    ]
+  },
+  "Ruff_and_format_files": 3,
+  "source_controls": 7,
+  "real_View_cases": 4,
+  "acceptance_map_complete": true,
+  "workflow_lint_exit": 0,
+  "runtime_and_dependencies_unchanged": true,
+  "rebuild": false,
+  "previous_distribution_evidence_preserved": "7b27dbc4 bfe59637/89b24523 111 runtime exact BOTH/29 distribution checks",
+  "pure_constants": 11,
+  "pure_helpers": 4,
+  "text_structured_fields": 9,
+  "numeric_fields": 33,
+  "boolean_fields": 34,
+  "native_invocations": 0,
+  "product_edits_by_reviewer": 0
+}

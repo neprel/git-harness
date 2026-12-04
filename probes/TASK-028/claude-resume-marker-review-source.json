@@ -1,0 +1,19 @@
+{
+  "baseline": "87ab8525ecfc425c7b11e50fe1b4e8047d947e81",
+  "checks": {
+    "whole_controller_only_resumed_helper_assistant_marker_test_changed": true,
+    "whole_projection_only_same_assistant_predicate_in_diagnostic_producer": true,
+    "original_exact_user_block_and_reply_content_no_whitespace_or_wait_broadening": true,
+    "all_runtime_Native_helpers_same_frame_capture_lifecycle_deadlines_profiles_and_later_gates_exact": true,
+    "ordinary_only_selector_import_Channels_and_other_cases_runner_workflow_specs_exact": true,
+    "pure11constants4helpers9fields_same_validator_schema_and_all_old_collectors_finalized": true,
+    "same_retained_actual_rows_satisfy_corrected_helper_without_modifying_evidence": true
+  },
+  "runtime_unchanged": true,
+  "pure_constants": 11,
+  "pure_helpers": 4,
+  "text_structured_fields": 9,
+  "numeric_schema": 33,
+  "boolean_schema": 34,
+  "native_invocations": 0
+}

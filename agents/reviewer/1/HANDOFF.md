@@ -1,5 +1,19 @@
 # Current reviewer handoff
 
+CURRENT SOURCE ACCEPTED99d7ed2f assistantmarker minorfixtureclarification: probes
+claude-resume-marker-review.md/json+source/View JSONs. Freshlockedexternalvenv
+4690PASS126.50s90.95%/157focus0.66/Ruffformat3/mapworkflow7source4View PASS.
+Historicalreply+matchingdiagnostic only U+25CF/U+23FA +EXACTwholefixedreply;
+exactuser/sameframe/assert/alllaterhistory-clear-lifecycle/timing/input guards
+unchanged. Unknownmarker/changedreply/trailing/leadingalteration refuse.
+Runtime/selector/workflow/import/Channels exact/no rebuild/11const4helpers9fields
+schema same. Currentretainedrows satisfycorrectedhelper; oldactualFALSE/FAIL
+unmodified. No inferredpriorframe/async/wait. Manager nextordinaryONLY actual;
+import9eb/Channelsc849/fourpasses/sources/priorFAIL retained/fullClaude cycleGATED/
+028WORK016held. TaskappendUNSTAGED peerinclude/no reviewerproduct/Native/LICENSE.
+Latestcollector /tmp/task028-review-resume-actual.py FINALIZED. Newactual requires
+fresh exactselectedsource11constants4purehelpers+emitter9fields33numeric34bool.
+
 CURRENT actual47238021284 exact87ab attempt1 ordinary NOT ACCEPTED: probes
 claude-resume-history-actual-review.md/json+case-status. Mac144722074827FAIL/Linux
 144722076531skip/art15790220954ZIP1410SHA8f8cee9c/peerbyteequal/raw0600 39762
