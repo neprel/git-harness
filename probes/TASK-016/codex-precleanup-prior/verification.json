@@ -1,0 +1,84 @@
+{
+  "task": "TASK-016",
+  "baseline": "66ea30d616872be8594c29fa2f71ca7192886f7f",
+  "scope": "Existing Codex pre-cleanup checkpoint retains already constructed closed prior state; diagnostic only, no timeout fix claimed",
+  "source_sha256": {
+    "works/tests/native/codex/controller.py": "58350310ea2e0a4547ae1c763e0eeb57affd62acbcbdc55311234b61b5221fa6",
+    "works/tests/support/codex_progress.py": "3a8e872c7db806d8cc98b746f73fbce93526ac5221d1eb4a7fef4acd8286c7e0",
+    "works/tests/unit/test_codex_progress.py": "e324c4856c348c0827cb01d5dd0c9f99dd53c2623edb64114620e750e74a12b5"
+  },
+  "focused": {
+    "Mac": {
+      "passed": 258,
+      "seconds": 3.19,
+      "skipped": 0
+    },
+    "Linux": {
+      "passed": 257,
+      "deselected_Darwin_kernel": 1,
+      "seconds": 1.25,
+      "skipped": 0
+    }
+  },
+  "progress_module_cases": 47,
+  "new_unit_cases": 14,
+  "ordinary_blocked_cleanup_children": {
+    "cases": 2,
+    "prior_results": [
+      "passed",
+      "failed"
+    ],
+    "both_initially_alive_blocked": true,
+    "both_exit_nonzero_on_released_cleanup_failure": true,
+    "prior_survives_unchanged": true,
+    "partial_cannot_pass_original_capsule_success_gate_even_if_root_exit_faked_zero": true,
+    "all_ordinary_children_reaped": true,
+    "historical_Codex_cause_not_modeled_or_inferred": true
+  },
+  "checks": {
+    "ruff": {
+      "exit": 0
+    },
+    "format": {
+      "exit": 0
+    },
+    "acceptance-map": {
+      "exit": 0
+    },
+    "requirements": {
+      "exit": 0
+    }
+  },
+  "whole_source_controls": 6,
+  "projection_fields": [
+    "result_before_cleanup",
+    "error_type",
+    "up to4 basename/line/function source frames",
+    "bounded counts for views commands known_native known_workers forced_cleanup"
+  ],
+  "projection_privacy": "No raw error messages/tracebacks, paths, PID/birth/token/session/transcript/content/native responses",
+  "writer": "Same3 existing checkpoints and same controller.json path; optional projection/write failures stay suppressed; final original complete report write unchanged",
+  "unchanged": [
+    "Native queries/signals/threads",
+    "cleanup identity checks and waits",
+    "provider shutdown/file capture",
+    "original final oracles/test selection",
+    "controller1089/capsule1097/runner1134 and other limits",
+    "runtime/pins/CLI/dependencies/workflows/specs"
+  ],
+  "collection_only": "4791/4809 tests collected (18 deselected) in 0.65s",
+  "source_lead_not_cause": {
+    "existing_controller_seconds": 1089,
+    "existing_capsule_seconds": 1097,
+    "existing_runner_seconds": 1134,
+    "capsule_over_controller_reserve": 8,
+    "candidate_count_formula": "len(known_native)+len(known_workers)+at most2 active Core-child rows",
+    "Darwin_declared_waits_per_candidate": "up to1s terminate wait +1s kill wait, only if captured identity still live",
+    "retained_d7_candidate_count_live_count_wait_count": null,
+    "qualification": "No aggregate cleanup deadline in this block; source wait allowance could exceed8s for multiple live candidates, but actual list/live/wait counts and blocked call were not retained. This is a source lead, not a proven hosted cause. No timing change selected."
+  },
+  "Native_invocations": 0,
+  "full_suite_build_newCI_or_Release_replayed": false,
+  "owner_root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "remaining": "Original coherent diagnostic-source review before any manager push/new current CI. Current d7 CI stays failed/d922; old collect scripts finalized."
+}

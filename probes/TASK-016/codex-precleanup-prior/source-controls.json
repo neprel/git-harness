@@ -1,0 +1,16 @@
+{
+  "baseline": "66ea30d616872be8594c29fa2f71ca7192886f7f",
+  "helper_source_SHA256": {
+    "closed_controller_details": "14cdc2d6ca73558f0917884a34ce621d4e76d09eefd96a72786a7939e05addc2",
+    "controller_details": "0edeb0c36b342dd9cd27b6bb24c71089f09a144671bcd4e874df748b5c9a6673"
+  },
+  "checks": {
+    "whole_controller_only_existing_three_checkpoint_report_arguments": true,
+    "original_cleanup_signals_identity_checks_waits_exports_and_final_success_oracles_exact": true,
+    "pure_existing_state_projection_no_queries_threads_deadlines_owners_transcripts_or_messages": true,
+    "original_checkpoint_optional_platform_stage_guard_and_bounded_reader_preserved": true,
+    "original_progress_unit_oracles_unchanged_plus_new_counter_and_privacy_controls": true,
+    "all_other_product_tests_runtime_capture_provider_capsule_pins_workflows_specs_deps_committed_root_LICENSE_exact": true
+  },
+  "Native_invocations": 0
+}

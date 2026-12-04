@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 import stat
 import sys
 from contextlib import suppress
@@ -45,15 +46,86 @@ STAGES = {
 FILES = {"capsule": "report.json", "controller": "controller.json"}
 
 
-def checkpoint(output, scope, stage):
+def closed_controller_details(value):
+    """Closed pre-cleanup facts, never controller completion or raw error text."""
+    if type(value) is not dict:
+        return {}
+    details = {}
+    result = value.get("result_before_cleanup")
+    if type(result) is str and result in {"passed", "failed"}:
+        details["result_before_cleanup"] = result
+    error = value.get("error_type")
+    if type(error) is str and re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]{0,63}", error):
+        details["error_type"] = error
+    frames = value.get("frames")
+    if type(frames) is list and len(frames) <= 4:
+        valid = []
+        for frame in frames:
+            if (
+                type(frame) is dict
+                and set(frame) == {"file", "line", "function"}
+                and type(frame["file"]) is str
+                and re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]{0,75}\.py", frame["file"])
+                and type(frame["line"]) is int
+                and 0 < frame["line"] <= 1000000
+                and type(frame["function"]) is str
+                and re.fullmatch(r"[A-Za-z_<>][A-Za-z_0-9<>]{0,79}", frame["function"])
+            ):
+                valid.append(frame)
+        if valid:
+            details["frames"] = valid
+    counts = value.get("counts")
+    if type(counts) is dict:
+        valid = {
+            key: count
+            for key, count in counts.items()
+            if key in {"views", "commands", "known_native", "known_workers", "forced_cleanup"}
+            and type(count) is int
+            and 0 <= count <= 1000000
+        }
+        if valid:
+            details["counts"] = valid
+    return details
+
+
+def controller_details(report):
+    """Project only already constructed state; no process, file or Native query."""
+    if type(report) is not dict:
+        return {}
+    details = {"result_before_cleanup": report.get("result")}
+    error = report.get("error")
+    if type(error) is str:
+        kind = re.match(r"[A-Za-z_][A-Za-z_0-9]{0,63}", error[:128])
+        if kind:
+            details["error_type"] = kind.group()
+    trace = report.get("traceback")
+    if type(trace) is str:
+        details["frames"] = [
+            {"file": Path(path).name, "line": int(line), "function": name}
+            for path, line, name in re.findall(
+                r'File "([^"\n]+)", line (\d+), in ([\w<>]+)', trace[-65536:]
+            )[-4:]
+        ]
+    details["counts"] = {
+        key: len(value)
+        for key in ("views", "commands", "known_native", "known_workers", "forced_cleanup")
+        if type(value := report.get(key)) is list
+    }
+    return closed_controller_details(details)
+
+
+def checkpoint(output, scope, stage, *, report=None):
     """Reaching a code point proves neither its operation nor a test completed."""
     if sys.platform != "darwin":
         return
     with suppress(Exception):
         if stage in STAGES[scope]:
-            (output / FILES[scope]).write_text(
-                json.dumps({"incomplete": True, "stage": stage}) + "\n"
-            )
+            value = {"incomplete": True, "stage": stage}
+            if scope == "controller" and (details := controller_details(report)):
+                value["prior"] = details
+            encoded = json.dumps(value) + "\n"
+            assert len(encoded.encode()) <= LIMIT
+            (output / FILES[scope]).write_text(encoded)
 
 
 def _read(path, root):
@@ -99,6 +171,10 @@ def recover(temporary):
                         and value["stage"] in STAGES[scope]
                     ):
                         case[scope] = {"incomplete": True, "stage": value["stage"]}
+                        if scope == "controller" and (
+                            details := closed_controller_details(value.get("prior"))
+                        ):
+                            case[scope]["prior"] = details
             with suppress(Exception):
                 value = _read(output / "provider-state.json", root)
                 if type(value) is dict and all(

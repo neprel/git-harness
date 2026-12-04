@@ -799,7 +799,7 @@ except Exception as error:
 finally:
     (OUT / "release-busy-provider").touch()
     try:
-        checkpoint(OUT, "controller", "before_cleanup_export")
+        checkpoint(OUT, "controller", "before_cleanup_export", report=report)
         report["before_cleanup_export"] = export_roots(
             {"core": WORK, "native": HOME}, OUT / "before-cleanup"
         )
@@ -808,7 +808,7 @@ finally:
         report["before_cleanup_export_error"] = repr(error)
     if active is not None:
         (OUT / (active.name + "-terminal.bin")).write_bytes(active.transcript)
-    checkpoint(OUT, "controller", "cleanup")
+    checkpoint(OUT, "controller", "cleanup", report=report)
     candidates = report["known_native"] + report.get("known_workers", [])
     if active is not None:
         candidates.append(asdict(active.core))
@@ -844,7 +844,7 @@ finally:
         row for row in report["known_native"] if process_alive(ProcessIdentity(**row)) is True
     ]
     try:
-        checkpoint(OUT, "controller", "after_cleanup_export")
+        checkpoint(OUT, "controller", "after_cleanup_export", report=report)
         report["after_cleanup_export"] = export_roots(
             {"core": WORK, "native": HOME}, OUT / "after-cleanup"
         )

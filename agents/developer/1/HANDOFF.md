@@ -1,3 +1,26 @@
+# CURRENT TASK016 Codexclosedprior SOURCE READY; OC66 accepted252; d7FAILd922
+
+probes/TASK-016/codex-precleanup-prior/README+verification/source6. Onlyexisting3
+Codexcheckpointcalls passreport; optionalclosedprior result/error-type/4sourcesites/
+counts retainedbeforecleanup inSAMEcontroller.json withalwaysincomplete/notopresult.
+No rawidentities/messages/transcripts/queries/signals/threads/stages/deadlines/files;
+originalcleanup/capture/provider/finalwrite/oracles/bounds exact. Not actualtimeoutfix.
+Mac258P3.19/Linux257P1.25+1Darwindeselect0SKIP,47progress14new; twoordinarychildren
+actualcontrollerASTcleanupblock/fail preservespriorpassed/failed; partialfailsactual
+capsulegate evenfakezeroexit; runnerexit4/1134 preserved, no fabricatedcounts.
+Sixsourcecontrols/Ruffformat334/map/depsPASS, ownedcontainerremovedabsent/hashmatch.
+Collection4791Mac/Linuxexpected4785; no Native/fullsuite/build/push/Release.
+Sourcelead1089controller/1097capsule8reserve/1134outer unchanged; candidatesknown
+native+workers+upto2, perlivewait1+1/noaggregatedeadline, actualN/live/waits unretained.
+No cause/timeoutinflation chosen. Commit+cleanarchive then ORIGINALcoherentsource
+review beforemanagerselects nexthead. Currentd7CI47288602456 FINALFAIL13jobs11PASS
+2NativeFAIL; fullpacketd0ae30a5 independentlyNOTACCEPTEDd922 and22byteverifiedc549.
+MacCodexouter1134exit4incompletecleanup/capsulewait/main6title2unknown0; no casePASS.
+LinuxOCinitial142 beforeMESSAGE, source66ea/82fdaccepted252 absentcurrentrun.
+Both old39 andnew/tmp/task016-save-main-d7a-ci.py collectors FINALIZED NEVERexecute.
+Taskreviewappends preserved/include. TASK016WORK/releasegatesopen/rootLICENSEfac6/
+ownerAGENTS/managerHANDOFF untouched. No Native/retry/cancel/newCI/publish/settings.
+
 # CURRENT TASK016 d7 fullCI FINALFAIL savedONCE; OCsource accepted252, Codexscope open
 
 Run47288602456 exactd7 attempt1push:13jobs11PASS/2NativeFAIL;6portableMac4748/Linux

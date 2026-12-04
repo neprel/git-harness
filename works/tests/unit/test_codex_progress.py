@@ -3,11 +3,198 @@
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
 from tests.support import codex_progress as progress
+
+
+def test_precleanup_projection_retains_failure_site_and_counts_without_private_state():
+    private = "PRIVATE_SESSION_PID_TOKEN_TRANSCRIPT_MESSAGE"
+    state = {
+        "result": "failed",
+        "error": f"AssertionError({private!r})",
+        "traceback": f'File "/private/{private}/controller.py", line 789, in exercise\n{private}',
+        "views": [private] * 4,
+        "commands": [private] * 3,
+        "known_native": [{"pid": private}] * 2,
+        "forced_cleanup": [],
+        "private": private,
+    }
+    before = json.dumps(state)
+    details = progress.controller_details(state)
+    assert details == {
+        "result_before_cleanup": "failed",
+        "error_type": "AssertionError",
+        "frames": [{"file": "controller.py", "line": 789, "function": "exercise"}],
+        "counts": {"views": 4, "commands": 3, "known_native": 2, "forced_cleanup": 0},
+    }
+    assert private not in json.dumps(details) and json.dumps(state) == before
+
+
+@pytest.mark.parametrize(
+    "value",
+    [None, [], {"result_before_cleanup": []}, {"frames": [None]}, {"counts": []}],
+)
+def test_malformed_prior_cannot_become_a_result_or_raw_export(value):
+    assert progress.closed_controller_details(value) == {}
+
+
+def test_closed_prior_filters_unknown_fields_paths_booleans_and_oversize_counts():
+    assert progress.closed_controller_details(
+        {
+            "result_before_cleanup": "passed",
+            "private": "PRIVATE_RAW",
+            "error_type": "PRIVATE message",
+            "frames": [
+                {"file": "/private/controller.py", "line": 2, "function": "run"},
+                {"file": "controller.py", "line": True, "function": "run"},
+                {"file": "controller.py", "line": 1, "function": "PRIVATE\n"},
+            ],
+            "counts": {"known_native": True, "views": 1000001, "private": 1},
+        }
+    ) == {"result_before_cleanup": "passed"}
+
+
+@pytest.mark.parametrize("stage", ["before_cleanup_export", "cleanup", "after_cleanup_export"])
+def test_existing_controller_markers_retain_bounded_incomplete_prior(monkeypatch, tmp_path, stage):
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(progress, "sys", SimpleNamespace(platform="darwin"))
+    out = output(tmp_path)
+    progress.checkpoint(
+        out,
+        "controller",
+        stage,
+        report={"result": "failed", "error": "ValueError('PRIVATE')", "views": []},
+    )
+    value = json.loads((out / "controller.json").read_text())
+    assert value == {
+        "incomplete": True,
+        "stage": stage,
+        "prior": {
+            "result_before_cleanup": "failed",
+            "error_type": "ValueError",
+            "counts": {"views": 0},
+        },
+    }
+    assert len((out / "controller.json").read_bytes()) <= progress.LIMIT
+    assert progress.recover(tmp_path) == [{"controller": value}]
+    assert "PRIVATE" not in json.dumps(value) and "result" not in value
+
+
+def test_projection_failure_stays_optional_and_does_not_skip_callers_cleanup(monkeypatch, tmp_path):
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(progress, "sys", SimpleNamespace(platform="darwin"))
+
+    def broken(_report):
+        raise RuntimeError("optional projection failed")
+
+    monkeypatch.setattr(progress, "controller_details", broken)
+    state = {"result": "failed", "error": "AssertionError('original')"}
+    original = AssertionError("original")
+    cleaned = []
+    with pytest.raises(AssertionError) as caught:
+        try:
+            raise original
+        finally:
+            progress.checkpoint(tmp_path, "controller", "cleanup", report=state)
+            cleaned.append("original cleanup")
+    assert caught.value is original and cleaned == ["original cleanup"]
+    assert state == {"result": "failed", "error": "AssertionError('original')"}
+    assert not (tmp_path / "controller.json").exists()
+
+
+@pytest.mark.parametrize("prior_result", ["passed", "failed"])
+def test_actual_finally_preserves_prior_while_ordinary_cleanup_blocks_then_fails(
+    tmp_path, prior_result
+):
+    import ast
+    import select
+
+    out = output(tmp_path)
+    root = Path(__file__).resolve().parents[2]
+    code = r"""
+import ast,copy,json,sys
+from pathlib import Path
+from types import SimpleNamespace
+sys.path.insert(0,sys.argv[1])
+from tests.support import codex_progress as progress
+progress.sys=SimpleNamespace(platform='darwin')
+source=Path(sys.argv[1])/'tests/native/codex/controller.py'
+tree=ast.parse(source.read_text())
+node=copy.deepcopy(next(
+ n for n in tree.body if isinstance(n,ast.Try) and any(
+  isinstance(x,ast.Call) and isinstance(x.func,ast.Name)
+  and x.func.id=='checkpoint' and len(x.args)>2
+  and isinstance(x.args[2],ast.Constant) and x.args[2].value=='cleanup'
+  for statement in n.finalbody for x in ast.walk(statement)
+ )
+))
+node.body=ast.parse('operation()').body
+report={'views':[],'commands':[],'known_native':[{'pid':123,'created_at':1.0}],'forced_cleanup':[]}
+def operation():
+ if sys.argv[3]=='failed':raise AssertionError('PRIVATE_ORIGINAL_FAILURE')
+ report['result']='passed'
+def process_alive(_identity):
+ print('ORDINARY_CLEANUP_BLOCKED',flush=True)
+ sys.stdin.buffer.read(1)
+ raise RuntimeError('controlled cleanup failure')
+scope={
+ 'operation':operation,'report':report,
+ 'OUT':Path(sys.argv[2]),'WORK':Path(sys.argv[2]),'HOME':Path(sys.argv[2]),
+ 'checkpoint':progress.checkpoint,
+ 'export_roots':lambda *args:{'complete_regular_files':True},
+ 'active':None,'ProcessIdentity':SimpleNamespace,'process_alive':process_alive,
+}
+exec(compile(ast.fix_missing_locations(ast.Module(body=[node],type_ignores=[])),str(source),'exec'),scope)
+"""
+    child = subprocess.Popen(
+        [sys.executable, "-I", "-c", code, str(root), str(out), prior_result],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    try:
+        assert select.select([child.stdout], [], [], 5)[0]
+        assert child.stdout.readline() == b"ORDINARY_CLEANUP_BLOCKED\n"
+        assert child.poll() is None
+        value = json.loads((out / "controller.json").read_text())
+        assert value["incomplete"] is True and value["stage"] == "cleanup"
+        assert value["prior"]["result_before_cleanup"] == prior_result
+        assert value["prior"]["counts"]["known_native"] == 1
+        if prior_result == "failed":
+            assert value["prior"]["error_type"] == "AssertionError"
+            assert value["prior"]["frames"][-1]["file"] == "controller.py"
+        assert "PRIVATE" not in json.dumps(value) and "pid" not in json.dumps(value)
+        # Execute the existing capsule's first success gate unchanged.
+        capsule = ast.parse((root / "tests/native/codex/capsule.py").read_text())
+        gate = next(
+            n
+            for n in ast.walk(capsule)
+            if isinstance(n, ast.Assert)
+            and ast.unparse(n.test)
+            == "result.returncode == 0 and report['controller']['result'] == 'passed'"
+        )
+        with pytest.raises(KeyError):
+            exec(
+                compile(ast.Module(body=[gate], type_ignores=[]), "original-capsule-gate", "exec"),
+                {
+                    "result": type("Result", (), {"returncode": 0})(),
+                    "report": {"controller": value},
+                },
+            )
+        child.communicate(input=b"x", timeout=5)
+        assert child.returncode != 0
+        assert json.loads((out / "controller.json").read_text()) == value
+        assert progress.recover(tmp_path) == [{"controller": value}]
+    finally:
+        if child.poll() is None:
+            child.kill()
+        child.communicate(timeout=5)
 
 
 def output(root):
@@ -338,3 +525,66 @@ def test_successful_runner_does_not_recover_or_change_original_output(
     output = capsys.readouterr()
     assert output.out == "ordinary-out" and output.err == "ordinary-err"
     assert not report.exists()
+
+
+def test_outer_timeout_retains_closed_precleanup_failure_without_a_success_receipt(
+    monkeypatch, tmp_path, capsys
+):
+    from scripts import run_native
+
+    monkeypatch.chdir(Path(__file__).resolve().parents[2])
+    monkeypatch.setattr(run_native.sys, "platform", "darwin")
+    monkeypatch.setattr(run_native, "confinement_command", lambda *args, **kwargs: ["unexecuted"])
+    original = subprocess.TimeoutExpired(["ordinary"], 1134)
+    expected = {
+        "result_before_cleanup": "failed",
+        "error_type": "AssertionError",
+        "counts": {"views": 3, "forced_cleanup": 0},
+    }
+
+    class Processes:
+        def __init__(self, workspace):
+            self.workspace = workspace
+
+        def capture(self, argv, *, timeout):
+            assert timeout == 1134
+            out = output(Path(self.workspace.environment["TMPDIR"]))
+            progress.checkpoint(
+                out,
+                "controller",
+                "cleanup",
+                report={
+                    "result": "failed",
+                    "error": "AssertionError('PRIVATE')",
+                    "views": [1] * 3,
+                    "forced_cleanup": [],
+                },
+            )
+            raise original
+
+    monkeypatch.setattr(run_native, "Processes", Processes)
+    destination = tmp_path / "outer.json"
+    assert (
+        run_native.main(
+            [
+                "--client",
+                "codex",
+                "--suite",
+                "acceptance",
+                "--manifest",
+                str(tmp_path / "unused"),
+                "--report",
+                str(destination),
+            ]
+        )
+        == 4
+    )
+    result = json.loads(destination.read_text())
+    assert result["exit"] == 4 and result["error_type"] == "TimeoutExpired"
+    assert result["timeout_seconds"] == 1134
+    assert not {"tests", "failures", "errors", "skipped"} & result.keys()
+    assert result["progress"] == {
+        "incomplete": True,
+        "cases": [{"controller": {"incomplete": True, "stage": "cleanup", "prior": expected}}],
+    }
+    assert "PRIVATE" not in destination.read_text() + capsys.readouterr().out

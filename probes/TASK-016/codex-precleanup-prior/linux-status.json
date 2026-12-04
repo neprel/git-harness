@@ -1,0 +1,14 @@
+{
+  "exit": 0,
+  "paths": [
+    "tests/unit/test_codex_progress.py",
+    "tests/unit/test_codex_native_gate.py",
+    "tests/unit/test_process_file_capture.py",
+    "tests/unit/test_native_isolation.py",
+    "tests/unit/test_ci_release.py"
+  ],
+  "Native_invocations": 0,
+  "network": "none",
+  "umask": "022",
+  "docker_init": true
+}
