@@ -1,0 +1,80 @@
+{
+  "run_id": 47238021284,
+  "head_sha": "87ab8525ecfc425c7b11e50fe1b4e8047d947e81",
+  "job_id": 144722074827,
+  "raw_sha256": "1bdbdb82cfc7515c9dead7d3d88bd4c58e2e13227f6daea35ee737bfba520ba9",
+  "records": [
+    {
+      "log_line": 401,
+      "facts": [
+        {
+          "case": "claude-ordinary",
+          "error_type": "AssertionError",
+          "error_file": "controller.py",
+          "error_line": 1052,
+          "controller_exit": null,
+          "audited_exit": 1,
+          "frames": [],
+          "observation": {
+            "owned_pending_stage": 4,
+            "owned_pending_error_group": null,
+            "owned_registration_error_group": null,
+            "composer_prompt_form": 1,
+            "composer_lower_form": 1,
+            "composer_prompt_length": 2,
+            "composer_lower_length": 120,
+            "native_metadata_error_group": null,
+            "native_metadata_status": 1,
+            "owned_startup_pending": false,
+            "owned_registration_missing_cause": null,
+            "owned_owner_present": true,
+            "owned_owner_alive": true,
+            "owned_pending_missing_cause": false,
+            "owned_pending_validated": true,
+            "frame_theme_visible": false,
+            "frame_key_visible": false,
+            "frame_security_visible": false,
+            "frame_trust_visible": false,
+            "frame_mcp_visible": false,
+            "frame_dev_visible": false,
+            "frame_owned_warning": false,
+            "frame_channel_warning": false,
+            "frame_transport_warning": false,
+            "native_metadata_pid_known": true,
+            "native_metadata_sid_known": true,
+            "native_metadata_read": true,
+            "native_metadata_present": true,
+            "native_metadata_regular": true,
+            "native_metadata_size_ok": true,
+            "native_metadata_object": true,
+            "native_metadata_types_ok": false,
+            "native_metadata_missing_cause": null,
+            "native_metadata_pid_match": true,
+            "native_metadata_sid_match": true,
+            "native_metadata_cwd_match": true,
+            "native_metadata_version_match": true,
+            "native_metadata_kind_match": true,
+            "native_metadata_entrypoint_match": true,
+            "native_metadata_domain_match": true,
+            "native_metadata_start_grammar": null,
+            "resume_history": {
+              "at_resume_assertion": true,
+              "user_block_match": true,
+              "reply_row_match": false,
+              "exact_match": false,
+              "first_user_token_visible": true,
+              "second_user_token_visible": true,
+              "reply_token_visible": true,
+              "token_rows": [
+                "\u276f TASK012_CORE_\u4e16\u754c",
+                "  exact second line",
+                "\u23fa TASK012_FIXED_REPLY"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "unavailable_marker_lines": 0
+}

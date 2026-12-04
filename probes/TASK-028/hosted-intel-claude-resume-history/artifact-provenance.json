@@ -1,0 +1,28 @@
+{
+  "artifact": {
+    "id": 15790220954,
+    "node_id": "MDg6QXJ0aWZhY3QxNTc5MDIyMDk1NA==",
+    "name": "macos-claude-1",
+    "size_in_bytes": 1410,
+    "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15790220954",
+    "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15790220954/zip",
+    "expired": false,
+    "digest": "sha256:8f8cee9cf95257cc5a9240038f9a80332315ade5c0acdd74c01fe7e7e0382545",
+    "created_at": "2026-12-04T00:46:09Z",
+    "updated_at": "2026-12-04T00:46:09Z",
+    "expires_at": "2026-12-11T00:46:08Z",
+    "workflow_run": {
+      "id": 47238021284,
+      "repository_id": 1472945224,
+      "head_repository_id": 1472945224,
+      "head_branch": "main",
+      "head_sha": "87ab8525ecfc425c7b11e50fe1b4e8047d947e81"
+    }
+  },
+  "zip_sha256": "8f8cee9cf95257cc5a9240038f9a80332315ade5c0acdd74c01fe7e7e0382545",
+  "zip_bytes": 1410,
+  "report_sha256": "cddc5695c07d5cf12a7cf3cfae1e1f3d1d5f1d4789ba7a7dbd73520d9725ff49",
+  "members": [
+    "macos-claude.json"
+  ]
+}

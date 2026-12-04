@@ -1,3 +1,26 @@
+# CURRENT ordinaryactual47238021284 FINAL1FAIL131.75s; SAMEframe markeridentified
+
+Exact87ab8525ecfc425c7b11e50fe1b4e8047d947e81 attempt1/Mac144722074827FAIL/
+Linux144722076531directskip.1selected1FAIL2acceptedcasesdeselected.
+probes/TASK-028/hosted-intel-claude-resume-history/result.md +mapping/casestatus/
+agreement. Art15790220954ZIP1410SHA8f8cee9c/reportcddc5695; raw39762B0600
+SHA1bdbdb82 verified. ONEclosedstdout0unavailable/exactELEVENconstantsFOUR
+purehelpers+emitter/NINEfieldsbothbounds/33numeric34bool/minima/3case4frame16KiB.
+CollectorFINALIZED NEVERrerun. APIsteps[] wasincomplete despiteactualartifact: no
+noexecution/infraerrorclaim. Originalassertion1052 SAMEcapturedframe: userblock
+TRUE/replyrowFALSE/exactFALSE, all3tokensTRUE. Actualrows:
+❯ TASK012_CORE_世界
+  exact second line
+⏺ TASK012_FIXED_REPLY
+ActualassistantU+23FA⏺ vsfixtureU+25CF●, exactreplytextpresent; concretefixture
+marker mismatch, NOTmissinghistory/asyncproof/no oldrunrewrite. Freshdelivery/
+reply/sync/normalexit/timerdeath/sameSIDnewlabel/capturedhomeresume predecessors
+passed; postassertcanonicalequality/clear/finalend UNVERIFIED.
+Nextscopedevidencecommit/task thennativeORIGINALreviewer+manager; minimumsource
+lead recognizeobservedmarker+preserveknownLinuxmarker/exactreply/user/allgates.
+No fix/Native/retry/acceptancehere. Import9eb/Channelsc849/fourpasses NOreplay.
+AlloldcollectorsFINALIZED/028WORK016held/fullClaudecyclegate/LICENSEfac6/ownerpeer.
+
 # CURRENT ordinaryONLY actual47238021284 RUNNING exact87ab8525; collectorREADY
 
 Exact87ab8525ecfc425c7b11e50fe1b4e8047d947e81 attempt1/Mac144722074827active/

@@ -1,0 +1,31 @@
+{
+  "conclusion": "failure",
+  "databaseId": 47238021284,
+  "event": "workflow_dispatch",
+  "headSha": "87ab8525ecfc425c7b11e50fe1b4e8047d947e81",
+  "jobs": [
+    {
+      "completedAt": "2026-12-04T00:48:28Z",
+      "conclusion": "failure",
+      "databaseId": 144722074827,
+      "name": "macOS Claude existing acceptance cases",
+      "startedAt": "2026-12-04T00:41:57Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/neprel/git-harness/actions/runs/47238021284/job/144722074827"
+    },
+    {
+      "completedAt": "2026-12-04T00:41:50Z",
+      "conclusion": "skipped",
+      "databaseId": 144722076531,
+      "name": "Required native acceptance all five and one shared cycle",
+      "startedAt": "2026-12-04T00:41:51Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/neprel/git-harness/actions/runs/47238021284/job/144722076531"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/neprel/git-harness/actions/runs/47238021284",
+  "workflowName": "Required native acceptance"
+}

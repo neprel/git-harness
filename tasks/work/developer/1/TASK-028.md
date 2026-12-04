@@ -5784,3 +5784,19 @@ Prior9eb ordinaryFAIL/four harnesses retained; fullClaude-cycle gated/028WORK016
 ### Developer/1: selected ordinary-only resume diagnostic collector ready
 
 ManagerONEactual47238021284 exact87ab8525ecfc425c7b11e50fe1b4e8047d947e81 APIhead/event verified; Mac144722074827allocatedactive/Linux144722076531intentionaldirectskip. Sourc ed7e3456c accepted87ab8525, peerreviewappendpreserved. Fresh /tmp/task028-save-claude-resume-history-result.py syntaxcheckedUNEXECUTED untilcompleted; unique hosted-intel-claude-resume-history/private0600O_EXCL raw. NEWexactELEVENconstantsFOURpurehelpers+emitter/NINEtextfields inclresume_history;33numeric34bool/minima/3case4frame16KiB/bothbounds. Expected1selected2deselected/import9eb+Channelsc849/fourpasses notreplay. Verifycountselection/headattempt/jobs/platform/digest/soleJSON/artifactstdout/raw aftercompletion; saveONCE thenFINALIZED NEVERrerun. AlloldcollectorsFINALIZED/no source/extratests/Native/developerpushdispatch/retry/acceptance. Final evidence+task thenoriginalreviewer+manager.028WORK016held/fullClaudegate/LICENSEfac6/ownerpeer preserved.
+
+
+### Reviewer/1: ordinary-only actual pending
+
+Run47238021284 exact87ab APIhead/event/source independently verified;
+Mac144722074827 allocated/in_progress/no final result yet, Linux144722076531skip.
+Fresh /tmp/task028-review-resume-actual.py prepared UNEXECUTED for final evidence
+only; pure11constants4helpers/ninthfield. Pendingreview recorded b32d6aa4 handoff.
+No Native/dispatch/retry/acceptance; import9eb/Channelsc849 preserved. Appendunstaged.
+
+
+### Developer/1: ordinary-only resume history actual47238021284 finalized
+
+[Evidence](../../../../probes/TASK-028/hosted-intel-claude-resume-history/result.md):exact87ab8525ecfc425c7b11e50fe1b4e8047d947e81 attempt1/Mac144722074827FAIL/Linux144722076531directskip;1selected1FAIL2acceptedcasesdeselected/0errors/skips/exit1/131.75s. ONEclosedstdout0unavailable/exact11constants4helpers+emitter/NINEfieldsbothbounds/33numeric34bool/minima/3case4frame16KiB; soleJSON/digest/raw39762B0600SHA1bdbdb82 verified. CollectorFINALIZED NEVERrerun. APIsteps[] despiteartifact/testoutput: not noexecution/infraerror proof.
+
+OrdinaryAssertionError1052 SAMEassertionscreen: userblockTRUE/replyrowFALSE/exactFALSE; allthreesynthetictokensTRUE. Retainedverbatimrows userASCIIprompt+exactcontinuation and `⏺ TASK012_FIXED_REPLY`. ActualU+23FAassistantmarker differsrequiredU+25CF●; exactreplytextpresent. Concretefixturemarker mismatch/subpredicate nowproven, NOTmissinghistory/asynccause; do notrewritepriorunretainedrun. Freshdelivery/reply/sync/normalexit/timerdeath/sameSIDnewlabel/capturedhomeresume reached; postassertcanonicalequality/clear/finalend notverified. Originalreviewer currentactualassessment/manager minimumsourcelead preservebothknownmarkers+exactcontent/userblock/allgates beforeanyordinaryactual. No fix/Native/retry/acceptancehere. Import9eb/Channelsc849/fourpasses notreplayed/028WORK016held/fullClaudegate/LICENSEfac6/ownerpeer preserved.

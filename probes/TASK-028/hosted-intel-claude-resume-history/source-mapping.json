@@ -1,0 +1,28 @@
+{
+  "head_sha": "87ab8525ecfc425c7b11e50fe1b4e8047d947e81",
+  "source_sha256": {
+    "works/tests/native/claude/controller.py": "bdfdaac6aa2aae200d3c712f72c145f5ce5347fb03e9b03686e7cc642ba3d2cd",
+    "works/tests/native/claude/failure_projection.py": "2e577606ad676722c94fa42eeefcfe7fc55cbf7212b9e89da43bcc77983b5ca7",
+    "works/tests/support/native_isolation.py": "28a6091b90925e174be49332939477f8dac573650d8dd92deedbf24c3393f9d2",
+    "works/scripts/run_native.py": "c16bb40c420bf7eefc5736396e9b612e64588fae94f868b93045a91e7607df73",
+    "works/tests/support/acceptance.py": "c85dd861ec90ccdd8873bc9da642361d92eb1ec4cd924a18e30e7842128c9050",
+    "works/tests/native/acceptance.json": "1cba96231bd83ad6dd1a96e96481817d211b00589911c3f87cbfbee893cd854b",
+    ".github/workflows/_native-acceptance.yml": "6625e1f306b1cc42927b814d1ecee0393352b1d6bde89043908ebf09dc81debf",
+    "works/src/git_harness/tmux.py": "086ce98e5e9f1f98ab20cf947b864ad4c5756ae27d6c5c78c54e3e30eca02675"
+  },
+  "case": "claude-ordinary",
+  "error_type": "AssertionError",
+  "source_line": 1052,
+  "same_assertion_frame": true,
+  "user_block_match": true,
+  "reply_row_match": false,
+  "all_fixed_tokens_present": true,
+  "actual_reply_marker": "\u23fa",
+  "actual_reply_marker_codepoint": "U+23FA",
+  "required_fixture_marker": "\u25cf",
+  "required_fixture_marker_codepoint": "U+25CF",
+  "exact_reply_content": "TASK012_FIXED_REPLY",
+  "postassertion_clear_and_resume_end_unverified": true,
+  "async_repaint_cause_established": false,
+  "full_Claude_accepted": false
+}
