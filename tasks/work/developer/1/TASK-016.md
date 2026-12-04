@@ -855,3 +855,27 @@ Exact diagnostic source `2e60c7b1e5d2df201db246b18cb800d4dc0d941d`; clean commit
 ### Reviewer/1: scoped Codex prior-state diagnostic source accepted
 
 [Independent review](../../../../probes/TASK-016/codex-prior-independent-review.md) accepts2e60c7b1/evidence127e5347 diagnostic-sourcefocusedonly: ownMac258PASS3.47s/Linux257PASS1Darwindeselect1.29s/0skip;47progresscases14new,2ordinaryactualfinally block/failurechildren retainprior and cannotpassunchangedcapsulegate; runnerexit4/1134/nocounts.6whole-sourcecontrols/Ruff3PASS. Only3existingcheckpointreportargs+closedprioroptionalwriter/reader; alwaysincomplete, originalfinalreport/success/cleanup/query/signal/timeouts exact. Pureclosedpriorvalidator ASTonlyre compiled/syntheticidempotence; noactualnewCIpayload. Oldd7cause unretained; no timeoutfix/budgetchange/Native/dispatch/fullsuite/build. TASK016WORK/unaccepted, source252dOCacceptance preserved.
+
+
+### Reviewed OpenCode readiness and Codex prior-report head normal CI
+
+Manager pushed exactf52d5afd10c098ce251c0025ef4c096c23054b79; works/.github
+identical accepted2e60c7b1, including acceptedOC66ea30d6. NormalpushCI47297996500
+head/event verified queued, no manualCI duplicate. OpenCode readiness correction
+keeps original65s deadline/fullIDLE/originalowner; Codex precleanup prior report is
+DIAGNOSTIC only, always incomplete and cannot pass or excuse1134s timeout.
+No productruntime/guard/deadline changes. Fresh once-only fullCI collector must
+compile exact Codex prior validator ASTonlyre if payload present, preserve absence
+and original generic bounds; reviewer independently assesses all exact gates.
+Prior39/d7FAIL and finalized collectors retained. No Release dispatch until gates
+pass; no tag/publication/settings or separate Native probe replay.
+
+
+### Reviewer/1: normal CI47297996500 exact f52 in progress
+
+Run47297996500 exactf52d5afd10c098ce251c0025ef4c096c23054b79 push/main/attempt1 independentlyverified13jobs; works/.github exactaccepted2e60c7b1 includingOCreadiness66ea. [Fresh collector preparation](../../../../probes/TASK-016/current-ci-f52-prepared-review.json) unexecuted untilwholeCIcomplete/no logsZIPfetched/no oldheadreuse; optionalCodexprior validates exactpureASTonlyre/stages/bounds/incomplete/idempotence. ExpectedMac4791/Linux4785/18vs24deselect/12NativeeachOS/12groups22reports. Statusnotpass/priornotfinalsuccess; TASK016WORK/unaccepted/noRelease.
+
+
+### Developer/1: fresh f52 normal CI collector prepared only
+
+Manager-selected normalpushrun47297996500 exactf52d5afd10c098ce251c0025ef4c096c23054b79 attempt1 independently verified IN_PROGRESS. [Prepared13job identity/counts/source record](../../../../probes/TASK-016/main-f52-ci-preparation.json). Fresh /tmp/task016-save-main-f52-ci.py syntaxONLY, no output/private dirscreated, expectedMac4791/Linux4785/Native12eachOS/12artifacts22reports. ExactCodexSTAGES + closed_controller_details compiled fromf52AST withonlyre/builtins, nevercheckpoint/recover/producers/fixtures/productimports. Five syntheticoutercontrols: priorfailed/priorpassed bothdiagnosticnotpositive; rawprivatefield/faketestcount/wrongstageprior refused,0actualnewpayloads. Outererrors retainlackofcounts/pins; gatecannotacceptincompleteprior. Existinggenericshapes/pins/quotas/sourcebindings enforced. No oldcache references or mutableoldcollector; old39/d7FINALIZED neverexecute. Entirecurrentrun mustcomplete beforefreshsaveONCE/selfFINALIZED/originalindependentassessment. No extraNative/CIduplicate/retry/Release/push/tagpublish/settings/sourcechange, ownerLICENSEfac6 preserved.
