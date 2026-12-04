@@ -1,0 +1,26 @@
+{
+  "run_id": 47243278851,
+  "head_sha": "c97eafea57e4e71efca99d17fbe1538362d1059e",
+  "selected": [
+    "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch"
+  ],
+  "expected_selected_tests": 1,
+  "expected_deselected_tests": 0,
+  "progress": [
+    "F"
+  ],
+  "failed_nodes": [
+    "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch"
+  ],
+  "summaries": [
+    {
+      "counts": {
+        "failed": 1
+      },
+      "seconds": 154.73
+    }
+  ],
+  "report_available": true,
+  "selection_counts_match": true,
+  "component_acceptance_cases_not_replayed": true
+}

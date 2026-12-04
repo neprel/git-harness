@@ -1,3 +1,25 @@
+# CURRENT ONE Mac sharedcycle47243278851 FINALFAIL154.73s Pi initialcurrent wait
+
+Exactc97eafea57e4e71efca99d17fbe1538362d1059e attempt1/Mac144739207389FAIL/
+Linux144739209383directskip.1selected1FAIL0errors/skips/deselected/exit1.
+probes/TASK-028/hosted-intel-shared-cycle/result.md +schema/selection/mapping.
+Art15793175121ZIP957SHA721d4de0/reporta1a0fc62/raw46806B0600SHA61c745d8verified.
+Actualcycleproducer/schemaSIXobservationkeys+boundedgenericfacts; noClaude
+closedstdoutcontract/producerfixtureproductimports. Collector savedONCE FINALIZED
+NEVERrerun. Exactfivepins/Node/head/attempt/digest/soleJSON/counts validated.
+TimeoutErrorcycle_controller351/waitcall766/4phase rows/stagestarting => Pi
+ORDERindex3 initialself.current(registration/harness/owner/live/native_session/
+receiving_idlepublicprobe). MAIN2/AUX0/rejections0/controllerexit1/forcedcleanup
+TRUE. EarlierCodexClaudeOC phases reachedsourceordinaryclose+historygates, no
+individualreceipts/wholecyclepass. Pi positivecurrent/MAIN not returned; exact
+lastcurrenterror/code/probe/TUI frame UNRETAINED/rootcauseUNKNOWN. Agy/finalCodex
+normalphases notreached. ForcedcleanupNOTnormalpass/knownremainingunretained.
+Nextscopedevidencecommit/task thennativeORIGINALreviewer+manager; awaitcurrent
+actualassessment/nextSOURCEcounter scope. NO guessedfix/budgetincrease/Native
+retry/acceptance. Allfivecomponentpasses preserved, no componentcasereplay.
+Accepted1362/1427/1542/Mac50 unchanged/028WORK016held/completionplanpreparatory/
+priorFAIL/sourceacceptances/LICENSEfac6/ownerpeerintact.
+
 # CURRENT ONE Mac sharedcycle47243278851 RUNNING exactc97eafea; collectorREADY
 
 Exactc97eafea57e4e71efca99d17fbe1538362d1059e attempt1/workflow_dispatch verified.

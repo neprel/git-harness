@@ -1,0 +1,33 @@
+{
+  "head_sha": "c97eafea57e4e71efca99d17fbe1538362d1059e",
+  "order": [
+    "codex",
+    "claude",
+    "opencode",
+    "pi",
+    "antigravity",
+    "codex"
+  ],
+  "reported_cycle_phases": 4,
+  "reported_stage": "starting",
+  "mapped_current_phase_index": 3,
+  "mapped_current_harness": "pi",
+  "error_file": "cycle_controller.py",
+  "error_line": 351,
+  "wait_call_line": 766,
+  "predicate": "self.current(name): registration harness/owner/live/native_session + receiving_idle(public Pi probe)",
+  "underlying_failed_current_or_probe_subpredicate_retained": false,
+  "last_current_error_code_retained": false,
+  "actual_startup_TUI_frame_retained": false,
+  "controller_exit": 1,
+  "forced_cleanup": true,
+  "provider_main": 2,
+  "provider_aux": 0,
+  "provider_rejections": 0,
+  "previous_phase_progress": "source ordering reached next phase after first three ordinary closes; not individual retained success receipts or whole-cycle acceptance",
+  "remaining_normal_phases_not_reached": [
+    "antigravity",
+    "codex"
+  ],
+  "actual_cycle_acceptance": false
+}

@@ -1,0 +1,18 @@
+{
+  "Mac": {
+    "id": 144739207389,
+    "run_id": 47243278851,
+    "name": "macOS shared native history cycle",
+    "status": "completed",
+    "conclusion": "failure",
+    "started_at": "2026-12-04T01:24:57Z",
+    "completed_at": "2026-12-04T01:29:47Z"
+  },
+  "Linux": {
+    "id": 144739209383,
+    "run_id": 47243278851,
+    "name": "Required native acceptance all five and one shared cycle",
+    "status": "completed",
+    "conclusion": "skipped"
+  }
+}

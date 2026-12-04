@@ -1,0 +1,28 @@
+{
+  "artifact": {
+    "id": 15793175121,
+    "node_id": "MDg6QXJ0aWZhY3QxNTc5MzE3NTEyMQ==",
+    "name": "macos-cycle-1",
+    "size_in_bytes": 957,
+    "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15793175121",
+    "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15793175121/zip",
+    "expired": false,
+    "digest": "sha256:721d4de029178f4b1867b430a618b16c28899c0265ee26d3219d866240ce576d",
+    "created_at": "2026-12-04T01:29:37Z",
+    "updated_at": "2026-12-04T01:29:37Z",
+    "expires_at": "2026-12-11T01:29:36Z",
+    "workflow_run": {
+      "id": 47243278851,
+      "repository_id": 1472945224,
+      "head_repository_id": 1472945224,
+      "head_branch": "main",
+      "head_sha": "c97eafea57e4e71efca99d17fbe1538362d1059e"
+    }
+  },
+  "zip_bytes": 957,
+  "zip_sha256": "721d4de029178f4b1867b430a618b16c28899c0265ee26d3219d866240ce576d",
+  "report_sha256": "a1a0fc62c2cdacd4ff31b9599ed6dfce317f4b4ce3f70be975fc73036630d32c",
+  "members": [
+    "macos-cycle.json"
+  ]
+}

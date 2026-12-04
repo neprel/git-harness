@@ -1,0 +1,9 @@
+{
+  "id": 47243278851,
+  "head_sha": "c97eafea57e4e71efca99d17fbe1538362d1059e",
+  "run_attempt": 1,
+  "event": "workflow_dispatch",
+  "status": "completed",
+  "conclusion": "failure",
+  "html_url": "https://github.com/neprel/git-harness/actions/runs/47243278851"
+}
