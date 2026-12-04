@@ -1,3 +1,17 @@
+CURRENT TASK016 NEWCI47310524004 exact23258c86d1431eba2a08ee1278c2eee6a9a269d4
+push/main/attempt1/13jobs INPROGRESS independentlyverified; works/githubexact
+acceptedd455162e. probes/TASK-016/current-ci-232-prepared-review.json. Fresh
+/tmp/task016-review-ci-47310524004.py PREPARED UNEXECUTED untilwholeCIcomplete;
+outputdirabsent/no rawZIPfetched/nooldheadreuse. ExactHEADclosed_controller_details
++STAGES ASTonlyre dynamically coversnewlastviewexitknown/None/missing/expected/
+fixedwarning/inputflags; identity+JSONroundtrip/incomplete/stage/countbounds;
+priorneverpositivePASS. ExpectedMac4803/Linux4797/18vs24deselect/12NativeeachOS/
+12groups22reports. Oncompletion freshcollectorONCE/fullindependentgates/pins/
+provenance/raw0600. Old39/d7/f52FAIL+collectorsFINALIZEDNEVERrerun. TASK016WORK
+unaccepted; managerONEbuildonlyReleaseAFTERexactCIgreen; no reviewerNative/new
+source/pushdispatch/retry/tagpublish/settings. TaskappendUNSTAGEDpeerinclude;
+ownerLICENSEfac6andpeerchangespreserved.
+
 CURRENT TASK016 Codexclose d455162e/evidenced22d7bb8 ACCEPTEDsourcefocusedONLY:
 probes/TASK-016/codex-close-independent-review.md/json. OwnMac270P3.46/Linux269P
 1Darwindeselect1.23/0skip;21realordinaryPTYactorsEACHOS legacy/cycle/current*7:current
