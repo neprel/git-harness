@@ -1,0 +1,30 @@
+{
+  "client": "Claude2.1.295 macOS Intel",
+  "artifact_sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c",
+  "source_data_only": true,
+  "Native_invocations": 0,
+  "bounded_JS_range": [
+    194000000,
+    232000000
+  ],
+  "range_sha256": "9428fb31a9f7afed089bdd21c4581ba00089830bea6da6779df4fb95a1c8dfcf",
+  "exact_key": "disabledMcpjsonServers",
+  "first_12_key_offsets": [
+    194732510,
+    194920634,
+    195051441,
+    195052297,
+    195052330,
+    195052371,
+    196267748,
+    203648944,
+    203649187,
+    211020166,
+    211098228,
+    211301515
+  ],
+  "official_primary_reference": "https://code.claude.com/docs/en/settings-reference#disabledmcpjsonservers",
+  "checked_at": "2026-12-04T06:54:24.669489+00:00",
+  "documented_semantics": "Reject named project .mcp.json server; no approval/connect prompt. Native writes the same setting on rejection; this is not opt-in or automatic approval.",
+  "scope": "Official setting contract plus presence in exact pinned embedded JS, not an executed Native config or a new hosted pass. Original strict menu oracle remains if the dialog unexpectedly occurs."
+}

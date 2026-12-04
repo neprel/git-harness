@@ -578,7 +578,7 @@ class Scenario:
             raise RuntimeError("actual common CLI result differs: " + str(args))
         return result
 
-    def view(self, *, negative=False):
+    def view(self, *, negative=False, timeout=None):
         data = read_registration(self.target)
         owner, alive = registered_owner(self.target, data)
         assert owner is not None and alive is True
@@ -591,12 +591,13 @@ class Scenario:
             (p, p.read_bytes(), p.stat().st_mtime_ns)
             for p in (self.target.path, self.target.runtime_directory / "owners.json")
         ]
+        limit = 5 if negative else TIMING["default"]
+        if timeout is not None:
+            limit = min(limit, timeout)
         diagnostic = {}
         try:
             state = _probe_observer.observe(
-                lambda: self.adapter.probe(
-                    ProbeRequest(native, 5 if negative else TIMING["default"])
-                ),
+                lambda: self.adapter.probe(ProbeRequest(native, limit)),
                 diagnostic,
                 Path(git_harness.__file__).parent,
             )
@@ -660,6 +661,16 @@ class Scenario:
         )
         self.track(helper["pid"], helper["created_at"])
         return native, state
+
+    def wait_busy(self, until, expected):
+        while True:
+            left = self.remaining(until - time.monotonic())
+            native, state = self.view(timeout=min(TIMING["default"], left))
+            self.remaining(until - time.monotonic())
+            assert native.session_id == expected.session_id and native.owner == expected.owner
+            if state.available is True and state.status == "busy" and not state.safe_terminal:
+                return native, state
+            time.sleep(min(0.05, self.remaining(until - time.monotonic())))
 
     def project_failed_metadata(self):
         if sys.platform != "darwin":
@@ -1015,7 +1026,7 @@ class Scenario:
             self.remaining(1)
             time.sleep(0.05)
         assert (self.output / "main-seen").exists(), "expected main request not received"
-        native, busy = self.view()
+        native, busy = self.wait_busy(end, first)
         assert busy.available is True and busy.status == "busy" and not busy.safe_terminal
         assert self.cli("message", "BUSY_MUST_NOT_SUBMIT", expected=None).returncode != 0
         (self.output / "allow-response").touch()

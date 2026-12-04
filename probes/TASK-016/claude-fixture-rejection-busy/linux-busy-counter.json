@@ -1,0 +1,51 @@
+{
+  "baseline": "8e34453599f3ef3afd3090d1d0cbea028da386c3",
+  "observations": [
+    {
+      "mode": "unknown-then-busy",
+      "original_first_probe_predicate": false,
+      "final_original_predicate": true,
+      "probe_calls": 2,
+      "accepted": true,
+      "unknown_accepted": false,
+      "phase_end": 20,
+      "controller_end": 100,
+      "observed_time": 0.25,
+      "largest_requested_probe_seconds": 15.0,
+      "one_MESSAGE_oracle_unchanged": true,
+      "new_inputs": 0
+    },
+    {
+      "mode": "permanent-unknown",
+      "original_first_probe_predicate": false,
+      "final_original_predicate": false,
+      "probe_calls": 134,
+      "accepted": false,
+      "unknown_accepted": false,
+      "phase_end": 20,
+      "controller_end": 100,
+      "observed_time": 20.050000000000065,
+      "largest_requested_probe_seconds": 15.0,
+      "one_MESSAGE_oracle_unchanged": true,
+      "new_inputs": 0
+    },
+    {
+      "mode": "unsafe-busy",
+      "original_first_probe_predicate": false,
+      "final_original_predicate": false,
+      "probe_calls": 134,
+      "accepted": false,
+      "unknown_accepted": false,
+      "phase_end": 20,
+      "controller_end": 100,
+      "observed_time": 20.050000000000065,
+      "largest_requested_probe_seconds": 15.0,
+      "one_MESSAGE_oracle_unchanged": true,
+      "new_inputs": 0
+    }
+  ],
+  "same_existing_phase_seconds": 20,
+  "same_provider_hold_seconds": 63,
+  "Native_invocations": 0,
+  "qualification": "Ownership and metadata boundaries are controlled fakes; actual managed.probe classifies unknown/BUSY and actual fixture wait requires original predicate within same end. No historical transient cause or Native behavior is inferred."
+}

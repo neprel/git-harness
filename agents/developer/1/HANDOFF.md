@@ -1,3 +1,20 @@
+# CURRENT TASK016 R5 fixture-only source ready for original review
+
+probes/TASK-016/claude-fixture-rejection-busy/README+verification+sixsourcecontrols.
+Ordinary+import private settings persist disabledMcpjsonServers git-harness only;
+fullMCPregistration/strict3menuoracle unchanged, officialdocs+exactpinDATAkey+
+realconfigcounters. Channels/helper13argv/Nativefd2/warnings exact. OrdinaryBUSY
+wait uses SAME originalend beforeMAIN, originalfullBUSY plus sameowner/SID,
+remainingprobeclamp+latefailure; same20phase/63hold/oneMESSAGE/negative/release.
+Historicalunknowncause unretained, LinuximportsamephysicalcauseNOTproven.
+Mac209PASS9.61/Linux209PASS21.58 zeroSKIP+bothconfig/busycounters PASS; Ruff5/
+format5/map/depsPASS; Maccollectonly4748/18Native deselected, Linuxexpected4742.
+LinuxcounterGitinfra failure corrected withSHAcheckedbaselinefile; onlycounterrerun.
+Ownnetworknonecontainerremovedabsent. No Native/fullsuite/build/push/dispatch/
+Release/tagpublish/settings/ownerLICENSEfac6 changes. Commit+cleanarchive then
+ORIGINALreviewer+manager native source review; TASK016WORK/exactCIreleaseopen.
+R1R2 accepted957/R3R4 accepted912; manager ONE coherent reviewed head next.
+
 # CURRENT TASK016 R3/R4 narrow SOURCE READY; R5 setup authorized but not implemented
 
 probes/TASK-016/portable-platform-exec-correction/README+verification/source/

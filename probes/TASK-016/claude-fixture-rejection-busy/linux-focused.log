@@ -1,0 +1,10 @@
+........................................................................ [ 34%]
+........................................................................ [ 68%]
+.................................................................        [100%]
+=============================== warnings summary ===============================
+../../../workspace/works/.venv/lib/python3.12/site-packages/_pytest/cacheprovider.py:487
+  /workspace/works/.venv/lib/python3.12/site-packages/_pytest/cacheprovider.py:487: PytestCacheWarning: could not create cache path /tmp/task016-r5/works/.pytest_cache/v/cache/nodeids: [Errno 13] Permission denied: '/tmp/task016-r5/works/pytest-cache-files-9me3gf2p'
+    config.cache.set("cache/nodeids", sorted(str(n) for n in self.cached_nodeids))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+209 passed, 1 warning in 21.58s

@@ -1,0 +1,13 @@
+{
+  "baseline": "8e34453599f3ef3afd3090d1d0cbea028da386c3",
+  "checks": {
+    "ordinary_import_capsules_only_same_persisted_private_rejection_and_preservation_assert": true,
+    "controller_only_same_end_verified_busy_wait_and_optional_probe_budget_clamp": true,
+    "original_busy_predicate_MAIN_receipt_single_send_negative_send_release_and_hold_exact": true,
+    "original_configuration_unit_oracles_preserved_plus_rejection_preservation": true,
+    "all_other_tracked_product_tests_runtime_Channels_cycle_helper_argv_warnings_fd2_pins_workflows_specs_dependencies_exact": true,
+    "committed_root_license_unchanged_owner_worktree_excluded": true
+  },
+  "new_busy_unit_sha256": "aa14ad60814ff572514ffaaf1c0b86423ba28fad7f86110ffa613eec7a7db634",
+  "Native_invocations": 0
+}

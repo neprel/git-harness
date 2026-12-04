@@ -1,0 +1,18 @@
+{
+  "fixture_seed_capsule_sha256": "b18b0007d6bdcf9a126e5b52ffa3fb0adb40da80bbb5233965334857b89568ba",
+  "fixture_seed_import_capsule_sha256": "12bc3e3a92137b6b7f0c046fa5510f9e43160c0a53925f7e63c541ee97c3b933",
+  "persisted_rejection_only": [
+    "git-harness"
+  ],
+  "source_seed_is_same_for_ordinary_import_and_both_OS": true,
+  "owned_hook_and_public_configuration_preserve_rejection_and_unrelated_entries": true,
+  "guarded_MCP_entry_bytes_unchanged_by_setting": true,
+  "helper_original_13_argv_unchanged": true,
+  "Python_validation_children": 0,
+  "MCP_starts": 0,
+  "Native_starts": 0,
+  "strict_retained_bad_menu_rejected": true,
+  "strict_valid_three_option_menu_selected_index": 2,
+  "official_semantics_source": "https://code.claude.com/docs/en/settings-reference#disabledmcpjsonservers",
+  "qualification": "Configuration/source/ordinary parser counter only; no Native execution or claim that current failed CI used the setting. Warning output, Native fd2 and launch code are unchanged by source controls."
+}

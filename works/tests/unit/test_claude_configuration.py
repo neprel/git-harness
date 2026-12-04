@@ -30,11 +30,18 @@ def test_private_owned_hooks_preserve_user_settings_without_mcp(workspace):
     path.parent.mkdir()
     user = {"type": "command", "command": "/usr/bin/true"}
     path.write_text(
-        json.dumps({"env": {"KEEP": "literal"}, "hooks": {"SessionStart": [{"hooks": [user]}]}})
+        json.dumps(
+            {
+                "env": {"KEEP": "literal"},
+                "hooks": {"SessionStart": [{"hooks": [user]}]},
+                "disabledMcpjsonServers": ["git-harness"],
+            }
+        )
     )
     configure_owned_hooks(request(workspace))
     data = json.loads(path.read_text())
     assert data["env"] == {"KEEP": "literal"}
+    assert data["disabledMcpjsonServers"] == ["git-harness"]
     assert data["hooks"]["SessionStart"][0]["hooks"] == [user]
     for event in ("SessionStart", "SessionEnd"):
         assert configuration.MARKER in data["hooks"][event][-1]["hooks"][0]["command"]
@@ -198,3 +205,55 @@ def test_installed_guarded_channel_initializes_without_native_execution(workspac
     assert json.loads(result.stdout)["result"]["capabilities"] == {
         "experimental": {"claude/channel": {}}
     }
+
+
+@pytest.mark.parametrize("owned_first", [False, True])
+def test_private_declined_mcp_survives_owned_and_public_config_without_starting_it(
+    workspace, monkeypatch, owned_first
+):
+    import subprocess
+    import sys
+    from pathlib import Path
+    from unittest.mock import Mock
+
+    from git_harness.harnesses.claude import channel_server, supervisor
+    from tests.native.claude.capsule import configure_owned_hooks
+
+    req = request(workspace)
+    path = workspace.work / ".claude/settings.json"
+    path.parent.mkdir()
+    user = {"env": {"KEEP": "literal"}, "disabledMcpjsonServers": ["git-harness"]}
+    path.write_text(json.dumps(user))
+    original = subprocess.Popen
+    calls = []
+
+    def popen(argv, *args, **kwargs):
+        calls.append(argv)
+        assert not any("claude.channel_server" in str(value) for value in argv)
+        assert Path(argv[0]).samefile(sys.executable)
+        return original(argv, *args, **kwargs)
+
+    monkeypatch.setattr(subprocess, "Popen", popen)
+    server = Mock(side_effect=AssertionError("configuration must not start MCP"))
+    native = Mock(side_effect=AssertionError("configuration must not launch Native"))
+    monkeypatch.setattr(channel_server, "main", server)
+    monkeypatch.setattr(supervisor, "supervise", native)
+    if owned_first:
+        configure_owned_hooks(req)
+    assert not (workspace.work / ".mcp.json").exists()
+    Adapter().configure(req)
+    capture = (workspace.work / ".mcp.json").read_bytes()
+    data = json.loads(path.read_text())
+    assert data["env"] == user["env"] and data["disabledMcpjsonServers"] == ["git-harness"]
+    del data["disabledMcpjsonServers"]
+    path.write_text(json.dumps(data))
+    Adapter().configure(req)
+    assert (workspace.work / ".mcp.json").read_bytes() == capture
+    data = json.loads(path.read_text())
+    data["disabledMcpjsonServers"] = ["git-harness"]
+    path.write_text(json.dumps(data))
+    Adapter().configure(req)
+    assert (workspace.work / ".mcp.json").read_bytes() == capture
+    assert json.loads(path.read_text())["disabledMcpjsonServers"] == ["git-harness"]
+    server.assert_not_called()
+    native.assert_not_called()

@@ -1,0 +1,128 @@
+{
+  "task": "TASK-016",
+  "scope": "R5 fixture-only correction; original CI39 remains failed, new Native CI pending",
+  "baseline": "8e34453599f3ef3afd3090d1d0cbea028da386c3",
+  "source_sha256": {
+    "works/tests/native/claude/capsule.py": "b18b0007d6bdcf9a126e5b52ffa3fb0adb40da80bbb5233965334857b89568ba",
+    "works/tests/native/claude/import_capsule.py": "12bc3e3a92137b6b7f0c046fa5510f9e43160c0a53925f7e63c541ee97c3b933",
+    "works/tests/native/claude/controller.py": "a1a766beb9efc5cca359113c2f981970fac9e4fb95ec7e666f643e1323deba76",
+    "works/tests/unit/test_claude_configuration.py": "10eb1556472b8159c035a891c76de0f5867f92d10d3901d27c8bdf2e78078ece",
+    "works/tests/unit/test_claude_busy_fixture.py": "aa14ad60814ff572514ffaaf1c0b86423ba28fad7f86110ffa613eec7a7db634"
+  },
+  "focused": {
+    "mac": {
+      "passed": 209,
+      "seconds": 9.61,
+      "skipped": 0
+    },
+    "linux": {
+      "passed": 209,
+      "seconds": 21.58,
+      "skipped": 0,
+      "warnings": 1,
+      "warning": "pytest cache write permission only"
+    }
+  },
+  "checks": {
+    "source-controls": {
+      "exit": 0,
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "python",
+        "../probes/TASK-016/check_claude_fixture_correction_source.py"
+      ]
+    },
+    "mac-busy-counter": {
+      "exit": 0,
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "python",
+        "../probes/TASK-016/check_claude_busy_phase.py"
+      ]
+    },
+    "acceptance-map": {
+      "exit": 0,
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "python",
+        "scripts/check_native_acceptance.py"
+      ]
+    },
+    "requirements": {
+      "exit": 0,
+      "command": [
+        "uv",
+        "pip",
+        "check"
+      ]
+    },
+    "ruff": {
+      "exit": 0,
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "check",
+        "tests/native/claude/capsule.py",
+        "tests/native/claude/import_capsule.py",
+        "tests/native/claude/controller.py",
+        "tests/unit/test_claude_configuration.py",
+        "tests/unit/test_claude_busy_fixture.py"
+      ]
+    },
+    "format": {
+      "exit": 0,
+      "command": [
+        "uv",
+        "run",
+        "--locked",
+        "ruff",
+        "format",
+        "--check",
+        "tests/native/claude/capsule.py",
+        "tests/native/claude/import_capsule.py",
+        "tests/native/claude/controller.py",
+        "tests/unit/test_claude_configuration.py",
+        "tests/unit/test_claude_busy_fixture.py"
+      ]
+    }
+  },
+  "collection_only": {
+    "mac_portable": 4748,
+    "native_deselected": 18,
+    "seconds": 0.62,
+    "linux_expected_after_kernel_deselection": 4742,
+    "linux_collection_not_executed_here": true
+  },
+  "linux_environment": {
+    "network": "none",
+    "accepted_wheel_sha256": "334e67d27cf2fb40efb35daf03f609a4daf3e9faaa4c13b6b8eec4b28ddb0f09",
+    "offline_no_deps_install": true,
+    "source_tests_installed_runtime_coherent": true,
+    "image_id": "sha256:ddb40b77d46e11b4bdfd255b71c33dfd57f43797c444108ddf9ac812fcd15fe0"
+  },
+  "counter_infrastructure_failure": {
+    "initial_linux_busy_counter": "Git baseline source unavailable in copied non-Git snapshot",
+    "corrected": "Optional frozen baseline file with exact SHA verification; only standalone counter rerun",
+    "product_assertions_or_guards_weakened": false
+  },
+  "initial_unit_test_setup_corrections": [
+    "Use current Target constructor",
+    "Initialize fixture started timestamp"
+  ],
+  "Native_invocations": 0,
+  "full_suite_build_image_build_hosted_or_Release_replayed": false,
+  "owner_root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "limitations": [
+    "Persisted rejection validated against official docs, exact pinned source key, real configuration merge and parser controls; no local Native execution.",
+    "Historical busy unknown cause unretained; model proves bounded full-BUSY acceptance, not historical transient cause.",
+    "One reviewed combined manager-selected head must still pass exact normal CI and TASK-016 release artifact gates."
+  ]
+}
