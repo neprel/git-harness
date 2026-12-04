@@ -1,3 +1,17 @@
+# CURRENT TASK016 aggregate SOURCE/EVIDENCE ACCEPTEDd7a87018; manager push/CI next
+
+Originalreviewer accepted8ef220a4/source041f084c asreadyforONEmanager normalCI.
+probes/TASK-016/final-aggregate-independent-review.md/json: own11loghashcounts/
+Mac4748P/Linux4742P90.95/0skip, initial9F retained/exactsame9Pafter022+init,
+111runtime source+BOTH+sdisthashesmetadata-docs-licensePASS, containersabsent.
+No redundantfullsuite/build; acceptedsource producttree exact345a82e4/R1-R5.
+Reviewer taskappendpreserved+included. Awaitmanager exactpushedhead/newCIrun;
+no developerpush/dispatch/Native/Release/tagpublish/settings. TASK016WORK/unaccepted
+until exactCI/build-onlyRelease/workflowarchives/ownerhandoff. Currentlocalwheel334e/
+sdistea795f31 NOTfinalworkflowpair. OldCI39FAILcollectorFINALIZEDneverexecute.
+RootLICENSEfac6/ownerAGENTS/managerHANDOFF preserved. Currentthread01a21d03-3f19-
+7911-80e5-44e8b2cc77cd; manager01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
+
 # CURRENT TASK016 final aggregate041f084c portable/build packet READY originalreview
 
 probes/TASK-016/final-aggregate/README+verification/distribution-source+fulllogs.
