@@ -57,5 +57,10 @@
   "full_suite_or_build_replayed": false,
   "Native_invocations": 0,
   "container_cleanup": "normal driver0/container removed and absence verified",
-  "other_gate_issues": "FullCI still in progress; other completed Mac portable and LinuxClaude failures remain unassessed/unfixed by this narrow patch. No retry/Release dispatch."
+  "other_gate_issues": "FullCI still in progress; other completed Mac portable and LinuxClaude failures remain unassessed/unfixed by this narrow patch. No retry/Release dispatch.",
+  "committed_source": "51cfa94fe65944b0104d8a27ed62d52458ef03a1",
+  "clean_archive_controls": {
+    "passed": 6,
+    "identical_to_worktree": true
+  }
 }
