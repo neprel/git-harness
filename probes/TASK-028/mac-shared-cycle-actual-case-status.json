@@ -1,0 +1,53 @@
+{
+  "selected": [
+    "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch"
+  ],
+  "progress": "F",
+  "failed_nodes": [
+    "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch"
+  ],
+  "actual_selected_tests": 1,
+  "actual_deselected_tests": 0,
+  "counts_match": true,
+  "report_byte_equal_peer": true,
+  "source_observation_keys": [
+    "cycle_phases",
+    "forced_cleanup",
+    "provider_aux",
+    "provider_main",
+    "provider_rejections",
+    "wait_call_line"
+  ],
+  "source_hashes": {
+    "works/tests/native/test_cross_harness_cycle.py": "ffc919706032956ab2db63ad6ed07b877e3717d01b99ef2e9a021f55154cf048",
+    "works/tests/native/cycle_controller.py": "57835fab07fe75d75ca495c4a35147074603ca23d65f97546f6310ab7971b46b",
+    "works/tests/native/cycle_protocol.py": "634b9dc63f91ac3f00d710bab6527ad88ea54faa1df03c91d250ae187821ad5f",
+    "works/tests/support/native_isolation.py": "28a6091b90925e174be49332939477f8dac573650d8dd92deedbf24c3393f9d2",
+    "works/tests/support/acceptance.py": "c85dd861ec90ccdd8873bc9da642361d92eb1ec4cd924a18e30e7842128c9050",
+    "works/scripts/run_native.py": "83aaf933c7432775108221b7e091dba9045ea523f04ac02d3134a005dc2aa445"
+  },
+  "order": [
+    "codex",
+    "claude",
+    "opencode",
+    "pi",
+    "antigravity",
+    "codex"
+  ],
+  "phase_row_count": 4,
+  "phase_index": 3,
+  "phase_harness": "pi",
+  "stage": "starting",
+  "wait_call_line": 766,
+  "error_line": 351,
+  "failed_predicate": "current(name): registration harness/owner/live/native session and receiving_idle; Pi public adapter probe",
+  "exact_rejected_subpredicate_known": false,
+  "last_current_error_code_available": false,
+  "startup_screen_available": false,
+  "forced_cleanup": true,
+  "provider_main": 2,
+  "provider_aux": 0,
+  "provider_rejections": 0,
+  "component_cases_replayed": false,
+  "fixture_product_Native_imports": 0
+}

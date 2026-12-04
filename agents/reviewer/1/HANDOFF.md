@@ -1,5 +1,22 @@
 # Current reviewer handoff
 
+CURRENT Macsharedcycle actual47243278851 exactc97 attempt1 NOT ACCEPTED: probes
+mac-shared-cycle-actual-review.md/json+case-status. Mac144739207389FAIL/Linux
+144739209383skip/art15793175121ZIP957SHA721d4de0/peerbyteequal/raw0600 46806
+SHA61c745d8/5pinsNode/generic6fieldschema/F/solecycle1FAIL154.73exit1.
+Timeoutcycle_controller351/wait766/4phaserows starting -> Piindex3 initial
+current registration/owner/live/receivingidle wait. TopreportCodex dispatchanchor.
+MAIN2/AUX0/reject0/forcedcleanupTRUE. Rootcause/subpredicate/last_current_error-code/
+Piprobe/startupframe unretained; no neverlaunched/timeoutincrease assertion.
+First3phases normalclose/history gates source-enforced partial only/no receipts;
+Agy/finalCodex normalphases not reached/no fullcyclecleanup acceptance.
+Manager developer focused ordinary current/Piprobe-vs-Viewpump counter; candidate
+notprovenhistoricalcause, minimalfixturefixonlyif demonstrated andsource reviewed.
+No budget/product/guardbroadening. Fivecomponents/source/priorFAIL preserved/
+cycleNOTaccepted028WORK016held. TaskappendUNSTAGED peerinclude/no Native/product/
+LICENSE/pushdispatch/taskmove. /tmp/task028-review-mac-cycle-actual.py FINALIZED
+NEVERrerun; fresh cycle collector requiredforfutureselectedactual.
+
 CURRENT pendingMacsharedcycle actual47243278851 exactc97eafea57e4e71efca99d17fbe1538362d1059e
 APIhead/event/source match verified; Mac144739207389 active (steps[] metadata),
 Linux144739209383 directskip. Originalonecycle/fivepins/finite50min/no component
