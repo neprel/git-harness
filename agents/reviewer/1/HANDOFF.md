@@ -1,5 +1,17 @@
 # Current reviewer handoff
 
+CURRENT finalreconciliation scope ownerclarified via manager/1: ONLY .github/
+workflows/ci.yml +release.yml. Inline sameportable/foundation/nativeBOTHOS jobs
+inCI, workflow_call forRelease singleCIverification gate thenidentity/build/publish.
+Release tags/manualONLY/no duplicatePR run; retainfirst1.0.0manualguard/alltests/
+pins/artifacts/finitebounds. Retire3helpers/obsoletepreflightselectors; update
+refs/tests/docs/checkrequired-check references beforedeletion. No newframework/
+input/dependency/Nativecomponentreplay. Developer implements; originalreviewer
+independentfinalsource/taskreview. No managerconcurrentedits. Ownerdirective
+supersedes prior5workflowlayout, not functionalcriteria. Awaitcoherentfinalpacket;
+TASK028stillWORK/016held despitequalifiedcycle1cc+fivecomponents accepted.
+No reviewerproductedit/Native/dispatch/tagpublish/ownerapprovalrequest.
+
 CURRENT qualifiedMacsharedcycle47255549111 exact4292542d attempt1 ACCEPTED:
 probes mac-shared-cycle-success-review.md/json+case-status. Mac144781796071SUCCESS/
 Linux144781798121directskip/art15803614549ZIP756SHAc82b2d84/peerbyteequal/raw0600
