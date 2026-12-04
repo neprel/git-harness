@@ -1,3 +1,18 @@
+# CURRENT tmux raw framing SOURCE ACCEPTED7b27dbc4; manager selecting remaining actual
+
+Exact41e1d29b54ad04f1e3739058896012dd3620645c accepted originalreviewer7b27dbc4.
+Immutable4664PASS125.50s90.95%/70focus0.65/Ruffformat4/mapworkflow5controls;
+fresh29dist/111runtimeexactBOTH/hashesmatch. IndependentMac3.8byte6/send4 and
+Linux3.3abyte4/send4 PASS exactframes/bothmodes/realowner/separateEnter/refusal
+noEnter/cleanup. Hostedinstall3.7c+pinINPUT5rangesverified/actualbranchunknown.
+Task reviewerappend preserved/included in ownmetadata commit; manager already
+pushed/dispatched exact7b27dbc4fa6bb64364e4ffefc589017a96fcbd08. AwaitrunID.
+No productchanges/extratests/Native/developerpushdispatch/retry/acceptance.
+Awaitmanager runID/head beforefreshoncecollector; exactTENconstants3helpers+
+emitter/eightfields33numeric34bool/minima/3case4frame16KiB/bothboundaries.
+Expectedremaining2selected1Channelsdeselected/c849preserved/fourpasses NOreplay.
+AlloldcollectorsFINALIZED/028WORK016held/fullClaudegate/LICENSEfac6/ownerpeerintact.
+
 # CURRENT tmux raw framing source/counter packet READY original review
 
 Managerauthorized minimum correction afteractual47227977676NOTACCEPTEDdbe3f156.

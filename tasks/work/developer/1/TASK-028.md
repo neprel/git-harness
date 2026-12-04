@@ -5675,3 +5675,18 @@ Manager minimum-correction scope; [coherent source/counters](../../../../probes/
 Productone list-commands paste-buffer query BEFOREbuffer/input; adds-S onlyadvertised, elseoriginal-r. Unknownsyntax unavailable/noinput; no versionguess/newdependency/cache/retry/-p. Originalframe/payloadcontrols/three safechecks/realowner/pane/foreground/postpasteuncertainty/separateEnter/cleanup/budgets unchanged. WholeASTrestore5controls/allother runtime/Nativehelpers/fixtures/Channels/runner/selector/workflow/specsexact. Fullsend realordinaryPTY4Mac+4Linux PASS exactframe/bothmodes/Enterseparate/refusalnoEnter/cleanup; counter-onlypsutilnewPTYmaprefresh explicitlyqualified, noguardreplacement.
 
 4664PASS128.08s90.95%/18NativeDeselected61warnings;122focused1.36s/Ruffformat4/mapworkflowPASS. Initial6fixturefailures preserved/corrected (missingnewcommandmockresponses); initialcountersetup/distributionmultipleoldfiles issues qualified. Originalverifierunchanged inisolatedworks29PASS/111runtimeexactBOTH. Newwheel bfe596373e3b96d099c833a688c4fcd4ba1e3c244fc188abbc5e7960f82e7e28;sdist89b2452361f10714465b7350e6a142b64a82548cb756eb8ea515f3541c6291a8. NoNative/paid/pushdispatch/retry/acceptance; actual47227977676NOTACCEPTEDdbe3f156 retained. Originalreviewer coherentSOURCE/counter review BEFOREmanageranyremainingactual. Channelsc849/fourpasses notreplayed;028WORK016held/fullClaudegate/LICENSEfac6/ownerpeer preserved.
+
+
+### Independent tmux raw-framing source review — reviewer/1
+
+SOURCE ACCEPTED41e1d29b; [review](../../../../probes/TASK-028/tmux-sanitize-review.md).
+Immutable4664PASS125.50s/90.95%;70focused0.65s/Ruffformat4/mapworkflow/5controls;
+freshbuild29dist/111runtimeexactBOTH/hashes match. Independent Mac3.8 byte6/send4
+and Linux3.3a byte4/send4 PASS exactframe/bothmodes/realowner/separateEnter/refusal
+noEnter/buffercleanup. Hosted installlog independently hash/version3.7c verified.
+One bounded same-server capabilityquery beforeinput/advertised-S/old-r preserved;
+unknownsyntax noinput; original payload/ownership/exactmatcher/uncertainty/cleanup
+unchanged. Pinned INPUT5ranges hashes match; actualhostedbranch unresolved.
+Not Native acceptance: prior47227977676FAILdbe3f156/Channelsc849/fourcomponents
+preserved; fullClaude/sharedcycle gated,028WORK016held. No reviewerproduct or
+LICENSE edits/Native/pushdispatch. Task append unstaged for peer metadata commit.
