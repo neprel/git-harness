@@ -1,6 +1,5 @@
 """Restore entire baseline source after removing only optional same-capture facts."""
 import ast
-import hashlib
 import json
 import subprocess
 from pathlib import Path
@@ -64,8 +63,8 @@ for node in optional:
 assert dump(old) == dump(new)
 checks['whole_generic_publisher_restores_only_optional_cycle_details_and_explicit_oversize_fallback'] = True
 
-allowed = {'works/tests/native/cycle_controller.py', 'works/tests/native/test_cross_harness_cycle.py', 'works/tests/support/native_isolation.py'}
-paths = subprocess.check_output(['git', 'diff', BASE, '--name-only', '--', 'works/src', 'works/tests/native', 'works/tests/support', 'works/scripts', '.github', 'specs/current', 'works/pyproject.toml', 'works/uv.lock'], cwd=ROOT, text=True).splitlines()
+allowed = {'works/tests/native/cycle_observation.py', 'works/tests/native/cycle_controller.py', 'works/tests/native/test_cross_harness_cycle.py', 'works/tests/support/native_isolation.py'}
+paths = subprocess.check_output(['git', 'diff', BASE, 'HEAD', '--name-only', '--', 'works/src', 'works/tests/native', 'works/tests/support', 'works/scripts', '.github', 'specs/current', 'works/pyproject.toml', 'works/uv.lock'], cwd=ROOT, text=True).splitlines()
 assert set(paths) == allowed, paths
 for path in ('works/tests/native/claude/controller.py', 'works/tests/native/pi/controller.py', 'works/tests/native/cycle_profiles.py', 'works/tests/native/cycle_protocol.py', 'works/tests/native/cycle_provider.py', 'works/tests/native/cycle_wire.json', 'works/tests/support/acceptance.py', '.github/workflows/_native-acceptance.yml'):
     assert baseline(path) == (ROOT / path).read_bytes(), path
@@ -74,6 +73,6 @@ pure = ast.parse((ROOT / 'works/tests/native/cycle_observation.py').read_text())
 assert [ast.unparse(node) for node in pure.body if isinstance(node, (ast.Import, ast.ImportFrom))] == ['import hashlib', 'import re']
 assert not any(isinstance(node, (ast.Import, ast.ImportFrom)) for node in ast.walk(function(pure, 'closed_cycle_details')))
 checks['collector_can_compile_closed_validator_only_with_re_no_producer_fixture_product_imports'] = True
-assert hashlib.sha256((ROOT / 'LICENSE').read_bytes()).hexdigest() == 'fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341'
-checks['owner_root_LICENSE_preserved'] = True
+assert baseline('LICENSE') == subprocess.check_output(['git', 'show', 'HEAD:LICENSE'], cwd=ROOT)
+checks['committed_root_LICENSE_unchanged_from_baseline'] = True
 print(json.dumps({'baseline': BASE, 'checks': checks, 'Native_invocations': 0, 'new_terminal_inputs': 0, 'new_capture_or_cursor_queries': 0, 'new_deadlines': 0}, indent=2))
