@@ -1,3 +1,17 @@
+# CURRENT remaining actual47234202727 RUNNING exact7b27dbc4; collectorREADY
+
+Exact7b27dbc4fa6bb64364e4ffefc589017a96fcbd08 attempt1/Mac144708863118active/
+Linux144708865752directskip; APIhead/eventverified. Source41e1d29b accepted7b27.
+Fresh /tmp/task028-save-claude-tmux-raw-result.py syntaxchecked/UNEXECUTED until
+completed; unique hosted-intel-claude-tmux-raw/private0600O_EXCL raw. SaveONCE
+thenFINALIZED NEVERrerun. ExactTENconstants3helpers+emitter/eightfields inclLATER
+region/33numeric34bool/minima/3case4frame16KiB. Countselection/headattempt/jobs/
+platform/digest/soleJSON/artifactstdoutagreement/rawhashmode aftercompleted.
+Expected2remainingselected1Channelsdeselected; c849/fourpasses notreplay.
+AlloldcollectorsFINALIZED. No newsource/extratests/Native/developerpushdispatch/
+retry/acceptance. Final evidence+task thenoriginalreviewer+manager exactresult.
+028WORK016held/fullClaudegate/oldFAIL/sourceacceptances/LICENSEfac6/ownerpeerintact.
+
 # CURRENT tmux raw framing SOURCE ACCEPTED7b27dbc4; manager selecting remaining actual
 
 Exact41e1d29b54ad04f1e3739058896012dd3620645c accepted originalreviewer7b27dbc4.

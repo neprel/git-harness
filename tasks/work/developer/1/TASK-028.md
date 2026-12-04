@@ -5690,3 +5690,25 @@ unchanged. Pinned INPUT5ranges hashes match; actualhostedbranch unresolved.
 Not Native acceptance: prior47227977676FAILdbe3f156/Channelsc849/fourcomponents
 preserved; fullClaude/sharedcycle gated,028WORK016held. No reviewerproduct or
 LICENSE edits/Native/pushdispatch. Task append unstaged for peer metadata commit.
+
+
+### Reviewed tmux raw-byte correction remaining Claude actual started
+
+Original reviewer7b27dbc4 SOURCE ACCEPT41e1d29b; pushed exact
+7b27dbc4fa6bb64364e4ffefc589017a96fcbd08 (works/.github identical reviewed source).
+ONE workflow_dispatch [47234202727](https://github.com/neprel/git-harness/actions/runs/47234202727),
+API exact head/event verified; Mac144708863118 active/directLinux144708865752 skipped.
+Remaining ordinary/imported ONLY expected2selected1deselected; acceptedChannelsc849
+preserved/no replay. Exact raw bracket bytes retained on modern tmux via advertised
+-S capability, older raw behavior unchanged. Independent actual tmux3.8/3.3a byte
+and send counters verify exact frames/real owner/separate Enter/refusal-noEnter/
+buffer cleanup. Hosted prior install3.7c and upstream defaultvis verified; not
+proof of every historical physical failure. No retry or exact-input relaxation.
+Developer fresh once-only exact-source collector; reviewer independent actual
+assessment. Four other harnesses/Channels remain accepted, fullClaude/cycle gated,
+TASK028 WORK/TASK016 held. Owner/peer edits preserved.
+
+
+### Developer/1: selected raw-framing remaining actual collector ready
+
+ManagerONEactual47234202727 exact7b27dbc4fa6bb64364e4ffefc589017a96fcbd08 APIhead/event verified; Mac144708863118active/Linux144708865752 intentionaldirectskip. Source41e1d29b accepted7b27dbc4. Fresh /tmp/task028-save-claude-tmux-raw-result.py syntaxcheckedUNEXECUTED untilcompleted; unique hosted-intel-claude-tmux-raw/private0600O_EXCL raw. ExactTENconstants3helpers+emitter/eightfields33numeric34bool/minima/3case4frame16KiB/bothboundaries; count/selection/artifact/stdout/executedhead/attempt/platform/digest/raw verification aftercompletion, thenFINALIZED NEVERrerun. AlloldcollectorsFINALIZED/Channelsc849fourpasses preserved/no replay. No newsource/extra tests/Native/developerdispatch/retry/acceptance; final evidence+task thenoriginalreviewer+manager.028WORK016held/fullClaudegate/LICENSEfac6/ownerpeer intact.
