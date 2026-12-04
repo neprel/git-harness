@@ -79,3 +79,19 @@ and29 distribution checks remain applicable. Owner root LICENSE `fac6b5d1...`
 unchanged. Five qualified components remain accepted; shared cycle is pending,
 TASK-028 stays WORK and TASK-016 remains held. Original independent source review
 must precede a manager-selected single successor cycle.
+
+## Original review: probe reproducibility correction
+
+Reviewer found the initial source-control script depended on pre-add worktree
+state: its tracked diff omitted new `cycle_observation.py`, and its LICENSE check
+used the owner's intentionally dirty worktree bytes. Probe correction f9c4f2e9
+compares BASE-to-HEAD revisions, includes the new module in its exact scope, and
+verifies committed LICENSE bytes against baseline. It does not write owner LICENSE.
+All eight controls pass in both the shared worktree and a clean git-archive
+snapshot of committed f9c4f2e9, with identical results. The clean LICENSE differs
+from the owner's dirty file as expected. The snapshot contains regular files
+under works/specs/.github, LICENSE and this probe; unrelated historical probe
+symlinks are excluded. It uses a Git-history pointer only for read-only show/diff,
+without creating a repository/worktree or agent thread. Implementation/unit bytes
+remain exact31ed3ae5; no repeated full suite or Native run is warranted. Earlier
+executor source-control success was worktree-dependent, now explicitly corrected.

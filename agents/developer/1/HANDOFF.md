@@ -1,3 +1,13 @@
+# CURRENT originalreviewer probe-only reproducibility correction VERIFIED
+
+Correction f9c4f2e9 sourceprobe exact BASE-to-HEAD includesnewmodule; committed
+LICENSE equalsbaseline.8controlsPASS sharedANDclean committedgitarchive scoped
+regularfiles/identicalJSON; ownerdirtyLICENSEuntouched. Original31ed pre-addprobe
+omittednewmodule/dependeddirtyLICENSE; originalsuccess worktree-dependent.
+Implementation/unitbytes exact31ed/no repeatfullNative warranted. Evidence/docs/
+taskupdated; native ORIGINALreviewer+manager correction/evidence exactcommit next.
+Independent source/full/counterassessment ongoing; no dispatch/acceptance/taskmove.
+
 # CURRENT Claude cycle same-observation diagnostic SOURCE READY original review
 
 Managerauthorized test-only optional existingcontrolled frame + originalcursor/7flags +

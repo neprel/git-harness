@@ -10,7 +10,7 @@
     "works/tests/support/native_isolation.py": "f4ad5d47234569711169d8c6d2fb7a0f156c9adf2bad56e808508bc085eccfa3",
     "works/tests/unit/test_cycle_claude_observation.py": "c9246683785d0e954026e5d6766a4d81d18b51eb3531559f8ba97828576c16d6",
     "probes/TASK-028/check_cycle_claude_observation.py": "b9509ff56c68c81a3b51bc383a159e2e3b408e6f2b4ab941499ac5af37503aff",
-    "probes/TASK-028/check_cycle_claude_diagnostics_source.py": "7715e4b5e18b8bf4ca2205b8c3fdd0042ee3076d7d36c7623ae12828ecd640e4"
+    "probes/TASK-028/check_cycle_claude_diagnostics_source.py": "6acb15d9f05552a2294139d81435b05c50b24085b1042104c5e201f9c576c4b9"
   },
   "checks": {
     "new_unit": {
@@ -59,5 +59,17 @@
     "Ordinary Python actors demonstrate diagnostic usefulness, not hosted warning causation or Native support.",
     "No guard/bootstrap/input/query/deadline correction, local Native invocation, CI dispatch/rerun or component replay.",
     "Original source review before manager-selected one successor cycle; TASK-028 WORK, TASK-016 held."
-  ]
+  ],
+  "probe_reproducibility_correction": {
+    "source_commit": "f9c4f2e9cb6ff0cecb275afcbdcd018660151839",
+    "scope": "probe-only; no implementation/test changes",
+    "finding": "pre-add worktree diff omitted untracked cycle_observation module and LICENSE check depended on owner dirty bytes",
+    "correction": "revision BASE-to-HEAD scope includes new module; committed LICENSE compared with baseline revision",
+    "worktree_controls_passed": 8,
+    "clean_archive_controls_passed": 8,
+    "clean_archive_result_equal_to_worktree": true,
+    "archive_scope": "regular files under works/specs/.github plus LICENSE and corrected probe; no historical probe symlinks extracted",
+    "owner_dirty_LICENSE_not_modified": true,
+    "implementation_and_unit_bytes_exact_31ed3ae5": true
+  }
 }
