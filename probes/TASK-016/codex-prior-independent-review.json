@@ -1,0 +1,64 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "2e60c7b1e5d2df201db246b18cb800d4dc0d941d",
+  "evidence_only_followup": "127e5347",
+  "baseline": "66ea30d616872be8594c29fa2f71ca7192886f7f",
+  "verdict": "Diagnostic source/focused accepted; not a timeout fix, Native pass, CI or TASK-016 acceptance",
+  "Mac": {
+    "passed": 258,
+    "seconds": 3.47,
+    "skipped": 0,
+    "environment": "immutable archive/fresh external uv locked copy"
+  },
+  "Linux": {
+    "passed": 257,
+    "deselected_Darwin_kernel": 1,
+    "seconds": 1.29,
+    "skipped": 0,
+    "network": "none",
+    "docker_init": true,
+    "umask": "022",
+    "uv": "run --locked --no-sync",
+    "runtime": "accepted334e wheel offline/no-deps",
+    "source": "read-only exact snapshot",
+    "cleanup": "normal0/docker --rm"
+  },
+  "new_cases": 14,
+  "progress_module_cases": 47,
+  "ordinary_actual_finally_children": {
+    "prior_passed_and_failed_survive_blocked_then_failed_cleanup": true,
+    "incomplete_snapshot_rejected_by_actual_capsule_gate_even_faked_root_zero": true,
+    "children_reaped": true,
+    "qualification": "controlled ordinary boundary, not hosted timeout cause"
+  },
+  "unchanged_runner_control": {
+    "exit": 4,
+    "timeout_seconds": 1134,
+    "fabricated_test_counts": false
+  },
+  "pure_prior_validator_AST_only_re": {
+    "source_sha256": "3a8e872c7db806d8cc98b746f73fbce93526ac5221d1eb4a7fef4acd8286c7e0",
+    "compiled": true,
+    "synthetic_fixed_prior_idempotence_and_JSON_roundtrip": true,
+    "actual_current_CI_prior_payloads": 0
+  },
+  "whole_source_controls": {
+    "baseline": "66ea30d616872be8594c29fa2f71ca7192886f7f",
+    "helper_source_SHA256": {
+      "closed_controller_details": "14cdc2d6ca73558f0917884a34ce621d4e76d09eefd96a72786a7939e05addc2",
+      "controller_details": "0edeb0c36b342dd9cd27b6bb24c71089f09a144671bcd4e874df748b5c9a6673"
+    },
+    "checks": {
+      "whole_controller_only_existing_three_checkpoint_report_arguments": true,
+      "original_cleanup_signals_identity_checks_waits_exports_and_final_success_oracles_exact": true,
+      "pure_existing_state_projection_no_queries_threads_deadlines_owners_transcripts_or_messages": true,
+      "original_checkpoint_optional_platform_stage_guard_and_bounded_reader_preserved": true,
+      "original_progress_unit_oracles_unchanged_plus_new_counter_and_privacy_controls": true,
+      "all_other_product_tests_runtime_capture_provider_capsule_pins_workflows_specs_deps_committed_root_LICENSE_exact": true
+    },
+    "Native_invocations": 0
+  },
+  "ruff_three_changed_modules": "PASS",
+  "Native_invocations": 0,
+  "full_suite_builds_dispatches": 0
+}

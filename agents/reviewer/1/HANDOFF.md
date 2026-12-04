@@ -1,3 +1,18 @@
+CURRENT TASK016 CodexDIAGNOSTIC2e60c7b1/evidence127e5347 ACCEPTEDsourcefocused
+ONLY: probes/TASK-016/codex-prior-independent-review.md/json. OwnMac258P3.47/
+Linux257P1Darwindeselect1.29/0skip;47progress14new;2ordinaryactualfinallyblocked
+thenfailedcleanupchildren preservepriorpassed/failed, partialcannotpassactual
+capsulegateevenfakezeroexit; runner4/1134/nocounts.6wholeASTscope/Ruff3PASS.
+Only3existingcheckpointreportargs+2pureclosedprojectors/optionalwriterreader;
+SAMEcontroller.json/incompleteTRUE/prior—notopresult/newsuccessreceipt. Original
+finalreport/cleanup/signals/queries/waits/budgets/pins/runtime/workflows exact.
+FutureCIcollector mustvalidateoptionalcontrollerprior viaexactclosed_controller_
+details AST ONLYre/idempotence+JSONroundtrip/factbound. Compiledsyntheticchecknow,
+0actualnewCIpriorpayloads. d7historyimmutable/causeunknown/no timeoutfix. Ledger
+1089/1097/1134+25/fourcloses;extra8notsolecleanupbudgetproof. TASK016WORKunaccepted;
+managerselectsnextcoherenthead/CI,no reviewerpushNative/dispatch/fullsuite/build.
+TaskappendUNSTAGEDpeerinclude; owncommit/nativeverdictnotificationsnext.
+
 CURRENT TASK016 developerfullpacketd0ae30a5 independentlyBYTE-MATCHEDall22exports
 toownsealed12ZIPmembers; probes/TASK-016/ci-d7a-executor-packet-comparison.json.
 Codexouter594B schema/stages/counts validated fromexactd7pureSTAGES ASTonly, no
