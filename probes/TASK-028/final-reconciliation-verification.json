@@ -86,5 +86,11 @@
     "Current cycle is fixed plain-message context proof; broader event/loss coverage retains synthetic/per-component evidence.",
     "No local Native/client help/version/inference, component replay, developer push/dispatch/tag/publish or account changes."
   ],
-  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "committed_source": "de471bfaf3e3491aac2ba936a9403d70d04eda8a",
+  "clean_committed_archive_source_controls": {
+    "passed": 9,
+    "result_identical_to_worktree": true,
+    "archive_scope": "regular files works/specs/.github/LICENSE/probe; read-only Git history pointer, no new repository/worktree/thread"
+  }
 }
