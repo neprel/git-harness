@@ -93,5 +93,10 @@
   "Linux_future_expected_portable": 4797,
   "root_owner_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
   "current_actual_gate": "f52 run47297996500 FAIL independentlyd1bc; 22byteequals, oldcollectors finalized, do not mutate oldfacts",
-  "remaining": "Original coherent source/focused review before manager selects next head. No developer Native/rerun/push/Release."
+  "remaining": "Original coherent source/focused review before manager selects next head. No developer Native/rerun/push/Release.",
+  "committed_source": "d455162e4e59427dfef4f4400c91b684db2ae932",
+  "clean_archive": {
+    "six_source_controls_identical": true,
+    "read_only_Git_history_pointer": true
+  }
 }
