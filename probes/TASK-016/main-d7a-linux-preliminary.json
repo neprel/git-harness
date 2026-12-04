@@ -1,0 +1,16 @@
+{
+  "run": 47288602456,
+  "head": "d7a87018509b19b7013d57f51a37d97c44d02dc6",
+  "job_id": 144891248442,
+  "job_name": "Native Linux all five and one shared cycle",
+  "status": "completed",
+  "conclusion": "failure",
+  "raw_file": "/tmp/task016-main-d7a-completed-cache/job-144891248442.raw",
+  "raw_bytes": 56284,
+  "raw_sha256": "6fd3c020466a0049b733075575832b07a5b92148ddddd6607d7316fa45beac70",
+  "mode": "0600",
+  "failed_nodes": [
+    "tests/native/test_opencode.py::test_send_queue_and_retirement"
+  ],
+  "qualification": "Preliminary completed Linux job log only; complete run/closed report validation/other OS assessment pending. No retry or Native probe."
+}
