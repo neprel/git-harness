@@ -1,3 +1,20 @@
+# CURRENT TASK016 read-only post-parity audit READY; manager CI head pending
+
+TASK028done32fb2335/de471bfa finalsource accepted. Manager syncingCHANGE011/specs
+andarchiving then pushesonecurrenthead; standardCI auto, manager coordinatesONE
+manualReleaseaftergates. Oldfcf scope NOTreused/no developerdispatch.
+probes/TASK-016/post-parity-audit/README.md/audit.json/pypi-name.json: freshpublic
+PyPI4042026-12-04/no reservation;1.0.0 metadata/runtime/entrypoint/Python/deps/
+MITupstreamnotices/OpenCodePi resources/noJSONtemplates agree. Localtask028wheel
+111runtimeexact; independent32fb/29dist/4725defaults-env90.95 reused. Localarchives
+NOTfinalworkflowownerupload pair. Exactrepo neprel/git-harness/release.yml/pypi/
+initial1.0.0 owner manual thenTrustedPublishing stabletags, no agentpublication.
+AwaitmanagerexactnormalCIrun/head, finalmatrix/native12eachOS+pins/progress/artifacts
+provenance, ONEnewmanualscope, exacttestedpair/checksums/ownerhandoff ORIGINALreview.
+No source/workflow/runtimeedit/Native/helpversion/inference/replay/newfullsuite/
+developerpushdispatch/tagpublish/settings. Task016WORK/ACpending, ownerLICENSEfac6/
+AGENTS/managerHANDOFF/priorhistoricalresults preserved.
+
 # CURRENT TASK028 ACCEPTED32fb2335; TASK016 dependency satisfied/manager CI next
 
 Originalreviewer accepted finalde471bfa at32fb2335; task moved done/developer/

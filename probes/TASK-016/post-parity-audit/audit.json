@@ -1,0 +1,67 @@
+{
+  "task": "TASK-016",
+  "audit": "read-only post-parity release handoff preparation",
+  "version": "1.0.0",
+  "distribution": "git-harness",
+  "python": ">=3.11",
+  "entry_point": {
+    "git-harness": "git_harness.cli:main"
+  },
+  "approved_runtime_dependencies": [
+    "watchdog>=7.1.1",
+    "croniter>=7.0.0",
+    "unique-namer>=1",
+    "psutil>=7"
+  ],
+  "resources": [
+    "git_harness/harnesses/opencode/plugin.ts",
+    "git_harness/harnesses/pi/extension.ts"
+  ],
+  "no_JSON_hook_templates": true,
+  "MIT_and_upstream_notices_in_wheel": true,
+  "local_distribution_evidence": {
+    "source": "probes/TASK-028/final-docs-distribution.json",
+    "checks": 29,
+    "runtime_files_exact_both": 111,
+    "artifacts": {
+      "git_harness-1.0.0-py3-none-any.whl": {
+        "bytes": 317968,
+        "sha256": "334e67d27cf2fb40efb35daf03f609a4daf3e9faaa4c13b6b8eec4b28ddb0f09"
+      },
+      "git_harness-1.0.0.tar.gz": {
+        "bytes": 318420,
+        "sha256": "1bf783323656970581e523fe713a814c039e15563e8fa129eb6329cdddb6a381"
+      }
+    },
+    "independent_acceptance": "32fb2335"
+  },
+  "publisher": {
+    "repository": "neprel/git-harness",
+    "package": "git-harness",
+    "workflow": "release.yml",
+    "environment": "pypi",
+    "first_version": "1.0.0",
+    "initial_upload": "owner manual from exact final tested workflow artifacts",
+    "subsequent": "owner configures existing-project Trusted Publishing, then stable version tags pass exact gates before publication"
+  },
+  "defaults_and_env_evidence": {
+    "source": "FEATURE-001 R6 + defaults.py + existing CLI/default/environment unit/integration/clean-install tests",
+    "latest_independent_suite": {
+      "accepted_source": "de471bfaf3e3491aac2ba936a9403d70d04eda8a",
+      "passed": 4725,
+      "coverage_percent": 90.95
+    },
+    "public_variables": [
+      "GIT_HARNESS_DIR",
+      "GIT_HARNESS_FILE",
+      "GIT_HARNESS_HISTORY_MAX_SIZE"
+    ]
+  },
+  "open_release_gates": [
+    "Manager exact current normal CI run/head with full portable and both Native12test jobs",
+    "One newly coordinated Release manual build-only at exact reviewed head after necessary gates",
+    "Download and validate exact workflow artifact pair/provenance before owner handoff",
+    "Original independent TASK-016 acceptance"
+  ],
+  "authority": "Old fcf manual scope superseded; no developer dispatch until current manager coordination. No tag/upload/settings/source/runtime edit or Native invocation."
+}
