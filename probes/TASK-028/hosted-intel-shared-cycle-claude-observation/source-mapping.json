@@ -1,0 +1,45 @@
+{
+  "run_id": 47255549111,
+  "head_sha": "4292542d11211014100c6067b571afc05d836863",
+  "selection": [
+    "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch"
+  ],
+  "result": "1 passed, 0 failures/errors/skips/deselected, exit0,146.59s",
+  "positive_evidence": [
+    "exact sole selected node from accepted runner source",
+    "single passing progress dot, matching one-test summary and artifact counts",
+    "complete unchanged six-phase positive assertions in executed source, not absence of failure facts alone"
+  ],
+  "anchors": {
+    "works/tests/native/test_cross_harness_cycle.py": {
+      "assert state[\"result\"] == \"passed\" and len(state[\"phases\"]) == 6": 214,
+      "assert state[\"main\"] == [0, 1, 1, 1, 1, 1]": 215,
+      "assert [row[\"canonical_events\"] for row in state[\"phases\"]] == [2, 4, 6, 8, 10, 12]": 220,
+      "assert not state[\"provider_rejections\"] and not state.get(\"forced_cleanup\")": 221,
+      "assert report[\"runtime_unchanged\"]": 231
+    },
+    "works/tests/native/cycle_controller.py": {
+      "def run(self):": 752,
+      "assert neutral(before.events) == pairs(max(0, phase - 1))": 761,
+      "assert mapping.boundary == self.store.snapshot().boundary": 804,
+      "self.enter(name, actions, seen, USERS[phase], until)": 811,
+      "assert after.events[: len(before.events)] == before.events": 821,
+      "assert self.store.index_path.read_bytes() == index": 827,
+      "self.close_normally(name, actions, seen, until)": 844,
+      "assert row[\"known_original_owner_gone\"]": 847,
+      "assert len(self.store.snapshot().events) == 12": 850
+    }
+  },
+  "oracles": [
+    "six configured views Codex/Claude/OpenCode/Pi/Antigravity/Codex",
+    "registration/current actual owner and receiving-idle checks before delivery",
+    "canonical receiving context and fixture suffix/prefix equality/loss/event IDs",
+    "canonical event counts2,4,6,8,10,12 and repeated sync no-op",
+    "MAIN counts0,1,1,1,1,1 with fixed local mocks and approved auxiliary calls",
+    "normal foreground exit0 and original owner gone all phases",
+    "no provider rejection/forced cleanup and current runtime bytes unchanged",
+    "existing private macOS confinement/audit checks and existing finite deadlines"
+  ],
+  "qualification": "Counts-only public success report has no per-oracle success receipts. Exact selection, source assertions and matching positive progress/counts support the qualified whole cycle, not standalone/all-mode/all-architecture passes. No failure cycle_details exists on success; cannot infer previous failure cause or atomic cached state.",
+  "independent_acceptance": "pending original reviewer"
+}
