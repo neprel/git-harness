@@ -1,3 +1,11 @@
+CURRENT TASK016 exactsource correction: prior957342a7 wronglymapped controller.py
+1019 toMAINmissing. Actual39e1017 MAINexistence passed,1019 subsequentbusyassert
+failed; retainedbusyUNKNOWN/unavailable causeunretained. probes/TASK-016/ci39e-
+source-mapping-correction.json records exactlines/controllerSHA+22byteidentical
+reports fromdeveloperpacketccb77da5 vs ownsealedZIPs. Finalreviewmd/json corrected;
+priorhistory/tasktext preserved with explicitappendcorrection. OverallCIverdict
+FAIL/R1R2narrowacceptanceunchanged. No product/Native/dispatch/ownerapproval.
+
 CURRENT TASK016 CI39e FINALFAIL independentlyverified13jobs/12artifacts/22reports:
 probes/TASK-016/ci39e-final-independent-review.md/json. SixportableFAIL (Linux1F6S,
 Mac8F0S)/bothNativeFAIL (Linux10P2F Claudeordinary+import, Mac11P1F import); four

@@ -46,10 +46,13 @@ Claude-imported facts identify controller.py192: unexpected MCP consent options.
 Mac retains a closed valid consent region with two options and an owned-startup
 warning; option3 count0. Linux retains no consent region or option counts. Do not
 reconstruct Linux missing rows or attribute both failures to an identical cause.
-Linux ordinary fails controller.py1019, expected main request not received after
-message reports tmux. Last retained non-atomic observation has foreground true,
-probe unknown/unavailable, safe-terminal false; it does not prove the earlier CLI
-rejection cause or exact native frame. No retry/timeout/guard weakening is justified
+Linux ordinary fails controller.py1019 at the subsequent busy-state assertion,
+after the line1017 MAIN-existence assertion passed and message reports tmux.
+Last retained non-atomic observation has foreground true, probe unknown/unavailable,
+safe-terminal false; it does not prove the underlying probe refusal cause or exact
+native frame. This corrects reviewer957342a7, which mapped1019 to the preceding
+MAIN-existence assertion. [Exact source mapping and22 byte-identical executor
+reports](ci39e-source-mapping-correction.json). No retry/timeout/guard weakening is justified
 by these observations. All three facts pass the exact pure closed-text projection
 (idempotent retained values, <=16KiB); no fixture/producer imports or execution.
 

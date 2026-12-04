@@ -1048,7 +1048,7 @@
   "verdict": "NOT ACCEPTED: six portable and two functional gates fail; no Release successor authorized as passing",
   "limitations": [
     "Counts-only successful Native reports plus exact selected assertions; no per-success receipts retained.",
-    "No reconstruction of unretained Linux consent frame; no inferred physical cause for missing ordinary main request.",
+    "No reconstruction of unretained Linux consent frame; no inferred physical cause for ordinary busy-state refusal after MAIN seen. Corrected original957342a7 line mapping; raw facts unchanged.",
     "Prior qualified TASK-028 acceptance is preserved; this is exact TASK-016 release-gate failure."
   ],
   "closed_claude_text_validation": "Compiled exact private constants + 4 pure helper ASTs (re only), no producer/fixtures; three failure-fact text projections idempotent, retained values equal, serialized facts <=16KiB. Mac consent region valid; Linux no retained text projection."
