@@ -4,7 +4,6 @@ import hashlib
 import json
 import os
 import subprocess
-import sys
 import time
 from pathlib import Path
 from types import SimpleNamespace
@@ -193,7 +192,7 @@ def test_platform_and_native_pin_selection(monkeypatch, platform, machine, suppo
     assert metadata._MAC_EXECUTABLE_HASHES.isdisjoint(metadata._EXECUTABLE_HASHES)
 
 
-@pytest.mark.skipif(sys.platform != "darwin", reason="actual Darwin system ps primitive")
+@pytest.mark.darwin_kernel
 def test_real_ordinary_python_identity_uses_native_ps_string(monkeypatch):
     path = Path(psutil.Process().exe())
     checksum = hashlib.sha256(path.read_bytes()).hexdigest()

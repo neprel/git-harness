@@ -603,6 +603,7 @@ def test_startup_gets_reject_other_host_and_method(tmp_path, path):
 def test_controller_refuses_host_before_native_lookup_or_pty(tmp_path, monkeypatch):
     case = controller.Scenario(tmp_path, "/must-not-be-read-or-executed")
     monkeypatch.setattr(controller.sys, "platform", "darwin")
+    monkeypatch.setattr(controller.platform, "machine", lambda: "arm64")
     monkeypatch.setattr(controller, "View", lambda *args: pytest.fail("no native/PTY start"))
     with pytest.raises(AssertionError, match="Linux ARM Docker"):
         case.run()

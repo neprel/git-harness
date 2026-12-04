@@ -1,0 +1,61 @@
+{
+  "scope": "TASK-016 confirmed CI39 R1/R2 test-only correction, not whole CI fix",
+  "baseline": "39e6798dbbd407892260c53bac65bedf000efa7d",
+  "source_sha256": {
+    "works/pyproject.toml": "5354180fdaf1705224c11ef0c30ba33544aa79f79901777f9426d66c547585b8",
+    "works/tests/conftest.py": "ec7d32b42aef817ef3ed41f760ac76dddc1d1185eeb8bc62e412bd67e399f553",
+    "works/tests/unit/test_foundation.py": "243f0b6dea4af8b8f66a48aad2494e818b945f91ebdc726da30e938b5a73c2dc",
+    "works/tests/unit/test_process_file_capture.py": "59708737860e7192810f13d9963af82fa0ae4bb97384d4a4eb21580ba2e48ba1",
+    "works/tests/unit/test_claude_darwin_metadata.py": "a529ce9311faf9fc4dc1d2dff2b795b4a3d260e593ff886eace0d8307f2daa51",
+    "works/tests/unit/test_claude_darwin_native_fixture.py": "f43e28010b2596abe42e615e47d2c34c6274cdb51940c7c7b1ee0c7587f6be3d",
+    "works/tests/unit/test_codex_darwin_writer.py": "b16edb68e3fee0a9148693478de61ff20a63af0c1b865070886e5df1e1342209",
+    "works/tests/unit/test_tmux_darwin_tty.py": "5f118bfc91af016e281f137c074b4ea8cdd895eadd2c7ed949390d31c3774a6b",
+    "works/tests/unit/test_claude_channel_native_suite.py": "444a1933e2fa2199f62de10710735bef5c7efc5ab15382a02dd768278ab4d95c",
+    "works/docs/testing.md": "80c3b215d707eabb6fb5a6ff3324677fafff097b09736c704a98f1ed9a592cd2"
+  },
+  "completed_actual": {
+    "run": 47276396343,
+    "job": 144851075424,
+    "status": "failure",
+    "passed": 4718,
+    "failed": 1,
+    "skipped": 6,
+    "deselected": 18,
+    "seconds": 129.89,
+    "raw_bytes": 72064,
+    "raw_sha256": "6c3bc3f4ea0949ec4d1f64932fdfd29a32d1d1b7fcdea4af01ea3ced0aa65060",
+    "independent_partial_review": "29db9fc8"
+  },
+  "focused": {
+    "macOS": {
+      "passed": 203,
+      "seconds": 12.2,
+      "skipped": 0
+    },
+    "Linux_ordinary_container": {
+      "kernel_and_foundation_passed": 101,
+      "kernel_deselected": 6,
+      "seconds": 2.0,
+      "explicit_Intel_host_guard_passed": 1,
+      "host_guard_seconds": 0.19,
+      "skipped": 0,
+      "qualification": "Linux aarch64 existing image, explicit machine=x86_64 model only for unsupported-host negative fixture; no Native execution"
+    }
+  },
+  "controls": {
+    "whole_source": 6,
+    "new_subprocess_platform_controls": 3,
+    "unexpected_runtime_and_collection_skip_fatal_preserved": true,
+    "common_functional_tests_not_marked_or_deselected": true,
+    "ruff": "PASS src/tests/scripts",
+    "format": "PASS332files",
+    "requirements": "PASS",
+    "native_map": "complete"
+  },
+  "runtime_workflows_pins_Native_guards_queries_inputs_deadlines_changed": false,
+  "dependencies_and_lock_changed": false,
+  "full_suite_or_build_replayed": false,
+  "Native_invocations": 0,
+  "container_cleanup": "normal driver0/container removed and absence verified",
+  "other_gate_issues": "FullCI still in progress; other completed Mac portable and LinuxClaude failures remain unassessed/unfixed by this narrow patch. No retry/Release dispatch."
+}

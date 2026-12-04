@@ -6,7 +6,6 @@ import os
 import pty
 import select
 import signal
-import sys
 from contextlib import suppress
 from pathlib import Path
 from types import SimpleNamespace
@@ -100,9 +99,7 @@ def test_unavailable_known_session_refuses(metadata, monkeypatch):
     assert module._darwin_tty(77) is None
 
 
-@pytest.mark.skipif(
-    sys.platform != "darwin", reason="actual Darwin BSDINFO and outside-session PTY"
-)
+@pytest.mark.darwin_kernel
 def test_real_outside_observer_verifies_ordinary_pty_without_ioctl(tmp_path):
     pid, master = pty.fork()
     if pid == 0:

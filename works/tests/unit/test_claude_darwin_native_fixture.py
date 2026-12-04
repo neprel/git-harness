@@ -102,7 +102,7 @@ def test_original_birth_must_still_be_alive_across_subscription(
     assert queue.closed is changed_after_registration
 
 
-@pytest.mark.skipif(sys.platform != "darwin", reason="Darwin known-process kernel status")
+@pytest.mark.darwin_kernel
 @pytest.mark.parametrize("status", [0, 7])
 def test_actual_ordinary_python_status_is_not_inferred_from_nonchild_wait(status):
     process = subprocess.Popen(

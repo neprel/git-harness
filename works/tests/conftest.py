@@ -1,6 +1,7 @@
 """Initial portable isolation; native execution is never implicit."""
 
 import os
+import sys
 from pathlib import Path
 
 import pytest
@@ -16,6 +17,20 @@ COLLECTION_SKIPS = []
 
 def pytest_sessionstart(session):
     COLLECTION_SKIPS.clear()
+
+
+def pytest_collection_modifyitems(config, items):
+    if sys.platform == "darwin":
+        return
+    selected, deselected = [], []
+    for item in items:
+        if item.get_closest_marker("darwin_kernel"):
+            deselected.append(item)
+        else:
+            selected.append(item)
+    if deselected:
+        items[:] = selected
+        config.hook.pytest_deselected(items=deselected)
 
 
 def pytest_collectreport(report):

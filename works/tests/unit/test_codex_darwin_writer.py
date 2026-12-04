@@ -125,7 +125,7 @@ def test_dead_candidate_or_expired_budget_precedes_fd_lookup(metadata, monkeypat
     assert metadata.calls == []
 
 
-@pytest.mark.skipif(sys.platform != "darwin", reason="actual Darwin libproc primitive")
+@pytest.mark.darwin_kernel
 def test_real_coordinated_python_holder_close_and_fd_reuse(processes, tmp_path):
     import fcntl
 

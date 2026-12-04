@@ -14,9 +14,7 @@ import pytest
 from tests.support import workspace as module
 
 
-@pytest.mark.skipif(
-    sys.platform != "darwin", reason="actual Mac capture and known-holder exit status"
-)
+@pytest.mark.darwin_kernel
 def test_detached_stdio_holder_does_not_delay_completed_root_capture():
     product = Path(__file__).resolve().parents[2]
     probe = product.parent / "probes/TASK-028/check_macos_descendant_stdio.py"

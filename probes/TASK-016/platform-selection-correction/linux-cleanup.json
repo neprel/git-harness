@@ -1,0 +1,8 @@
+{
+  "driver_normal_exit_zero": true,
+  "container_removed_and_absent": true,
+  "network": "none",
+  "image_id": "sha256:ddb40b77d46e11b4bdfd255b71c33dfd57f43797c444108ddf9ac812fcd15fe0",
+  "ordinary_Linux_aarch64_with_explicit_Intel_model_for_negative_fixture": true,
+  "Native_invocations": 0
+}

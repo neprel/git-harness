@@ -1,0 +1,22 @@
+{
+  "ordinary_Linux_fake_tests_only": true,
+  "Native_invocations": 0,
+  "results": {
+    "kernel_selection": {
+      "exit": 0,
+      "summaries": [
+        "101 passed, 6 deselected, 1 warning in 2.00s"
+      ],
+      "FileNotFoundError": false,
+      "skipped": []
+    },
+    "host_guard_Intel_model": {
+      "exit": 0,
+      "summaries": [
+        "1 passed, 1 warning in 0.19s"
+      ],
+      "FileNotFoundError": false,
+      "skipped": []
+    }
+  }
+}

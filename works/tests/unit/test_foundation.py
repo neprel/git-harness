@@ -122,3 +122,66 @@ def test_unexpected_skip_is_a_failure(workspace, body):
         timeout=10,
     )
     assert result.returncode == 1 and "1 skipped" in result.stdout
+
+
+@pytest.mark.parametrize(
+    "platform,kernel_skip,passed,deselected,exit_code",
+    [("linux", False, 1, 2, 0), ("darwin", False, 2, 1, 0), ("darwin", True, 1, 1, 1)],
+)
+def test_kernel_selection_keeps_common_tests_and_required_skip_policy(
+    workspace, platform, kernel_skip, passed, deselected, exit_code
+):
+    test = workspace.work / "test_platform_selection.py"
+    marker = workspace.work / "kernel-executed"
+    test.write_text(
+        "import pytest\n"
+        "def test_common(): pass\n"
+        "@pytest.mark.native\n"
+        "def test_native(): pytest.fail('Native must remain deselected')\n"
+        "@pytest.mark.darwin_kernel\n"
+        "def test_kernel():\n"
+        + (
+            "    pytest.skip('unexpected selected-kernel skip')\n"
+            if kernel_skip
+            else f"    from pathlib import Path; Path({str(marker)!r}).touch()\n"
+        )
+    )
+    driver = (
+        "import pytest,sys\n"
+        "from types import SimpleNamespace\n"
+        "import tests.conftest as selection\n"
+        f"selection.sys=SimpleNamespace(platform={platform!r})\n"
+        "raise SystemExit(pytest.main(sys.argv[1:]))\n"
+    )
+    env = dict(workspace.environment)
+    env["PYTHONPATH"] = str(Path(__file__).resolve().parents[2])
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            driver,
+            "-q",
+            "-c",
+            os.devnull,
+            "-p",
+            "tests.conftest",
+            "--strict-markers",
+            "-o",
+            "markers=native: explicit native\ndarwin_kernel: OS kernel",
+            "-m",
+            "not native",
+            str(test),
+        ],
+        cwd=workspace.work,
+        env=env,
+        text=True,
+        capture_output=True,
+        timeout=15,
+    )
+    assert result.returncode == exit_code, result.stdout + result.stderr
+    assert f"{passed} passed" in result.stdout and f"{deselected} deselected" in result.stdout
+    assert marker.exists() is (platform == "darwin" and not kernel_skip)
+    if kernel_skip:
+        assert "1 skipped" in result.stdout
+    else:
+        assert "skipped" not in result.stdout

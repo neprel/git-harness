@@ -22,6 +22,12 @@ native prerequisites fail instead of skipping. Both runtime and collection
 skips fail the session; deliberate deselection of native tests in the default
 suite is not a skip. No synthetic test result certifies native compatibility.
 
+Five ordinary-Python tests of actual Darwin kernel primitives (six parameterized
+cases) carry `darwin_kernel`. They run on Darwin and are explicitly deselected
+elsewhere. Simulated platform/metadata checks and common functional tests remain
+on both OSes. This does not exempt any executed or collected skip from the
+existing failed-session policy, including required Native cases.
+
 Every current test runs in a temporary working directory with a newly built
 environment, temporary HOME/XDG roots, and an empty controlled PATH. No harness,
 tmux, credentials, external endpoint, GPU or model is required. The tests start

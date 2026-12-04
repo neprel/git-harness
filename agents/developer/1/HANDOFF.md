@@ -1,3 +1,28 @@
+# CURRENT TASK016 CI39 R1/R2 narrow SOURCE READY; fullCI stillpending otherfailures
+
+Baselineexact39e6798dbbd407892260c53bac65bedf000efa7d run47276396343 normalpushCI.
+Linux312144851075424 FAIL4718PASS1FAIL6SKIP18deselect129.89/partialreview29db.
+Private060072064SHA6c3bc3f4 cache /tmp/task016-main39-linux312-portable.raw.
+R1hostfixture mocksDarwin leavesIntel valid; addONLYmachinearm64 unsupportedpair.
+R2fiveDarwinkernel functions/sixcases skipfatal; markdarwin_kernel+deselectelsewhere,
+Darwinrunsmandatory/commonfunction+Native selection unchanged/all skipfatal retained.
+probes/TASK-016/platform-selection-correction/README+verification/source/counters/
+cleanup; check_platform_selection_source.py6wholeASTcontrolsPASS. Mac203focus12.20/
+Linuxordinaryimage101PASS6deselect+Intelnegative1PASS/3subprocessOSskipfatal controls/
+Ruffformat332/maprequirementsPASS. Runtime/Nativeguards/workflows/pins/deadlines/
+specs/lock/deps unchanged; marker-onlypyproject+docspolicy. No fullsuite/build/Native.
+Dockerrootdriver0/ownedcontainerremovedabsent. Commit+cleanarchive6controls then
+ORIGINALreviewer+manager exactnarrowSOURCE; not completeCI fix/taskacceptance.
+Other completedMac3128FAIL4717PASS466.47 andLinuxNative10PASS2ClaudeFAIL are
+separate pendingassessment. Caches /tmp/task016-main39-completed-cache/manifest.json
++2raw0600. FullCI MacNative stillrunning/no cancel/retry/Release.
+Fresh /tmp/task016-save-main39-ci.py syntaxONLY UNEXECUTED untilfullcompleted;
+13knownjobs/12expectedartifacts, purecycleONLYre/Claudeclosedpurejsonre, allrawZIP+logs
+private0600/unknownpayloadprivate/no discardedfacts; reusecompletedLinux312cache.
+Mustextendcache reuse for2newcompletedjobs beforefinalexecution. Then saveONCE/
+selfFINALIZED, schema/provenance/actualtask FIRST originalreview+manager.
+No sourceexpansion/newNative/dispatch/tagpublish/settings/rootLICENSEfac6 edits.
+
 # CURRENT TASK016 read-only post-parity audit READY; manager CI head pending
 
 TASK028done32fb2335/de471bfa finalsource accepted. Manager syncingCHANGE011/specs

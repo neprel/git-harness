@@ -662,3 +662,46 @@ functional gates and one shared cycle. Manager will provide one exact pushed hea
 and normal CI run, then coordinate manual build-only Release. Developer collects
 exact-source/commit/counts/artifact provenance and owner handoff; reviewer verifies
 independently. No probe replay, tag, publication or account changes authorized.
+
+
+### Exact standard CI after accepted parity and two-workflow simplification
+
+Manager pushed39e6798dbbd407892260c53bac65bedf000efa7d; works/.github byte-identical
+acceptedde471bfa. Approved CHANGE011 synchronized/archived, task graph valid.
+GitHub API confirms only CI and Release active. Normal push CI47276396343 exact
+head queued; no duplicate manual CI dispatch. Developer records exact portable/
+nativebothOS reports/counts/artifact provenance, reviewer verifies independently.
+Manager coordinates ONE manual build-only Release after these gates; not yet
+dispatched. No tag/publication/account settings or component probe replay.
+
+
+### Reviewer/1: exact normal CI observation pending
+
+NormalpushCI47276396343 exact39e6798dbbd407892260c53bac65bedf000efa7d/head/event/
+13-job selection verified; source identical acceptedde471bfa. Four version-only
+jobs+workflowlint completeSUCCESS; portable/functionaljobs stillactive, not gatepass.
+[Source-only risk](../../../../probes/TASK-016/current-ci-source-observation.json):
+five Darwinprimitive unit skipif offDarwin vs existing anyskip-fails sessionpolicy.
+AwaitcompletedCI evidence before attribution/fix; no sourceedits/Nativeprobe/retry/
+Release dispatch. Exact allreports/artifacts/provenance acceptance remains pending.
+
+
+### Independent completed Linux3.12 CI gate finding — reviewer/1
+
+Exact39e/normalCI47276396343 job144851075424 NOT ACCEPTED;
+[review](../../../../probes/TASK-016/ci39e-linux312-independent-review.md).
+API/head/art15813177622ZIP268SHAb308eb2d/private0600 raw72064SHA6c3bc3f4 agree.
+4718PASS1FAIL6SKIP18deselect129.89;coverage85.6858% passes buttestgatefails.
+R1 negativehostunit mocksDarwin only, actualx86_64 is supportedMacpair ->missing
+current-runtime.json; minimumtestfixture mustpinunsupportedpair/runtimeguardkept.
+R2 fiveDarwin-only functions6cases skipvs existinganyskipfails; explicitOSselection
+needed without weakeningrequiredskip/Native/coverage rules. FullCI stillpending,
+otherjobsnotassessed; no sourceedit/Native/retry/Release/tagpublish. Partialcache
+preserved forfreshfinalCIcollector; taskWORK/unaccepted/appendUNSTAGED peerinclude.
+
+
+### Developer/1: confirmed CI39 R1/R2 minimum platform-selection correction ready
+
+CompletedLinux312144851075424 exact39e has4718PASS1FAIL6SKIP18deselect129.89; partialindependent29db9fc8 confirmsR1/R2. [Narrow patch/proof](../../../../probes/TASK-016/platform-selection-correction/README.md) and [verification](../../../../probes/TASK-016/platform-selection-correction/verification.json). Five realDarwin-only functions/sixcases now explicitly marked/deselected offDarwin, executed onDarwin; existing any-runtime/collection-skip-fails policy and common/Native selection unchanged. NegativeChannels hostfixture now explicitly mocks unsupportedDarwin/arm64, avoiding accidental validIntel pair; realguard unchanged. Three subprocesscontrols coverbothOSselection and fatal applicable-kernel skip.
+
+Ordinary Linuxnetwork-none baseline reproduces90PASS6SKIPexit1 and explicitIntel-modeled guardFAIL/FileNotFound; corrected101PASS6deselectedzeroSkipexit0 plusguard1PASS. Mac203focusPASS12.20;Ruff/format332/requirements/map/6wholeASTcontrolsPASS. Productruntime/Nativefixture/guards/workflows/pins/deadlines/specs/lock/deps unchanged; pyproject marker-only/docs policy. Ownedcontainer normal0 removed/absenceverified, zeroNative/inference/provision/imagebuild. No fullsuite/package/hosted replay orRelease dispatch. Originalsource review requested; otherMacportable andLinuxClaude failures remain separate, currentfullCI stillpending. Peerreviewappend preserved.

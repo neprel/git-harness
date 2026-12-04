@@ -28,7 +28,7 @@ exclude = ["/tests", "/scripts"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra -m 'not native' --strict-markers --cov=git_harness --cov-branch --cov-report=term-missing --cov-fail-under=85"
-markers = ["unit: isolated unit tests", "integration: synthetic integration tests", "native: explicit opt-in pinned native harness tests"]
+markers = ["unit: isolated unit tests", "integration: synthetic integration tests", "native: explicit opt-in pinned native harness tests", "darwin_kernel: actual Darwin OS primitives; deselected on other operating systems"]
 
 [tool.coverage.run]
 branch = true
