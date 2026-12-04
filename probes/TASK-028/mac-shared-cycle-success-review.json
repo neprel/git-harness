@@ -1,0 +1,91 @@
+{
+  "reviewer": "reviewer/1",
+  "run": 47255549111,
+  "attempt": 1,
+  "head": "4292542d11211014100c6067b571afc05d836863",
+  "workflow_id": 438026375,
+  "event": "workflow_dispatch",
+  "conclusion": "success",
+  "Mac_job": 144781796071,
+  "Mac_conclusion": "success",
+  "Mac_API_steps": 9,
+  "Linux_skipped_job": 144781798121,
+  "artifact": {
+    "id": 15803614549,
+    "ZIP_bytes": 756,
+    "ZIP_sha256": "c82b2d84dc4003a91ef839f8a23facec4148a269da42e9f8322e4b3471d7746a",
+    "report_sha256": "51b5d3ae4ee997f48c7bd5b4e9b68ef0d78abade448f9e664d8922db2bd28b8a",
+    "sole_member": "macos-cycle.json"
+  },
+  "raw_path": "/tmp/task028-review-mac-cycle-details-actual.raw",
+  "raw_bytes": 35918,
+  "raw_sha256": "d46c9b9b77c90d43ad941d4873c29f4b91094c6f95bfc79ba058296a1cecca7f",
+  "raw_mode": "0o600",
+  "pytest_lines": [
+    "2026-12-04T03:02:08.8152940Z 1 passed in 146.59s (0:02:26)"
+  ],
+  "report": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "failure_facts": [],
+    "observations": [],
+    "client": "codex",
+    "suite": "cycle",
+    "exit": 0,
+    "platform": "darwin",
+    "architecture": "x86_64",
+    "os_release": "24.6.0",
+    "pin": {
+      "version": "0.165.0",
+      "sha256": "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2",
+      "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+    },
+    "clients": {
+      "codex": {
+        "version": "0.165.0",
+        "sha256": "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2"
+      },
+      "claude": {
+        "version": "2.1.295",
+        "sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c"
+      },
+      "opencode": {
+        "version": "2.0.23",
+        "sha256": "ced055494689873e5fc805e993fe0f6d3ba7733c53a7acbf68a16ddb59ac54c7"
+      },
+      "pi": {
+        "version": "0.80.6",
+        "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca"
+      },
+      "antigravity": {
+        "version": "1.5.20",
+        "sha256": "3fb6ce2be2e39af040edb59e80ad8e975e2d9a6eba7892f99741f5543bfdc86d"
+      }
+    },
+    "node": {
+      "version": "22.19.0",
+      "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+      "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+    }
+  },
+  "Native_client_invocations_by_reviewer": 0,
+  "cycle_details_validator": "exact closed_cycle_details AST; globals re only; no producer/fixture/product imports",
+  "cycle_details_source_sha256": "ba29c3155140eb7ed95624e7209f5bfcea4c219a43553739f3be0e86196bc836",
+  "cycle_details_payloads_validated": 0,
+  "cached_details_explicitly_nonatomic": true,
+  "verdict": "Qualified Mac shared cycle ACCEPTED; whole TASK-028 acceptance pending final reconciliation",
+  "report_byte_equal_peer": true,
+  "actual_selected_tests": 1,
+  "actual_deselected_tests": 0,
+  "closed_progress": ".",
+  "pytest_summary": "1 passed in 146.59s",
+  "limits": [
+    "Counts-only report and exact positive executed-source assertions; no separate per-phase success receipts/full controller report retained.",
+    "Zero failure facts/cycle_details payloads; exact pure validator compiled but no failure diagnostic content exists to validate/reconstruct.",
+    "Five-switch fixed plain-message context cycle, not twenty native pair runs or arbitrary tools/events/all attachment modes.",
+    "Pinned Darwin Intel private configured mock-TUI scope only; existing Linux evidence separate.",
+    "TASK-028 final support/docs/workflow/AC reconciliation and original whole-task review still pending; TASK-016 held."
+  ]
+}

@@ -1,5 +1,23 @@
 # Current reviewer handoff
 
+CURRENT qualifiedMacsharedcycle47255549111 exact4292542d attempt1 ACCEPTED:
+probes mac-shared-cycle-success-review.md/json+case-status. Mac144781796071SUCCESS/
+Linux144781798121directskip/art15803614549ZIP756SHAc82b2d84/peerbyteequal/raw0600
+35918SHAd46c9b9b/5pinsNode/source+dot+solecycle/1PASS146.59exit0/0failerror skips.
+Source-enforced sixviews/CodexClaudeOCPiAgyCodex/fiveMAIN exactreceivingcontext/
+canonical2,4,6,8,10,12/prefix+uniqueIDs/repeatindexnoop/normalforeground0/alloriginal
+ownersgone/noforcedcleanup/runtimeunchanged. Counts-only/noindividualsuccessreceipts;
+0failurefacts/details; exactpureclosed_cycle_detailsONLYre compiled, no diagnostic
+payload tovalidate/reconstruct. Fixedplain-message/nativeTUI/pinModeMacIntel scope,
+not20nativepairs/allmodes/globalprocesscensus/signalorder. Fivecomponentpasses/
+Channels+import+ordinary retained/no replay; priora3PiFAIL2a30ClaudeFAIL unchanged/
+causesUNKNOWN. Manager finalAC/supportdocs/standardworkflow reconciliation then
+submitTASK028 tooriginalreviewer; whole-taskNOTaccepted/WORK016held. Specs/archive
+manageronlyAFTERtaskacceptance/no tagpublish. TaskappendUNSTAGED peerinclude.
+No reviewerproduct/LICENSE/Native/pushdispatch/taskmove/newagent/ownerapproval.
+/tmp/task028-review-mac-cycle-details-actual.py FINALIZED NEVERrerun. Awaitfinal
+reconciledtasksource submission; review queues otherwise empty.
+
 CURRENT pendingcycle47255549111 exact4292542d11211014100c6067b571afc05d836863
 APIhead/event/source/jobs independently verified; Mac144781796071 preparing5pins,
 Linux144781798121 intentionaldirectskip. Sameonecycle/fivepins/Pipump/guards/

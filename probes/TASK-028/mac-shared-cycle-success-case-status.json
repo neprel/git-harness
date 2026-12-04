@@ -1,0 +1,65 @@
+{
+  "selected": [
+    "tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch"
+  ],
+  "progress": ".",
+  "failed_nodes": [],
+  "tests": 1,
+  "passed": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "deselected": 0,
+  "report_byte_equal_peer": true,
+  "source_versions_match_report": true,
+  "order": [
+    "codex",
+    "claude",
+    "opencode",
+    "pi",
+    "antigravity",
+    "codex"
+  ],
+  "source_hashes": {
+    "works/tests/native/test_cross_harness_cycle.py": "e9dc5d2e192afc531240dacbebad8d534f952f99661d6cddc326b75523af85dd",
+    "works/tests/native/cycle_controller.py": "16e230b1795bcc4305ffe0415a61935d4e715f538193fb9fd059f023f00dc6b8",
+    "works/tests/native/cycle_protocol.py": "634b9dc63f91ac3f00d710bab6527ad88ea54faa1df03c91d250ae187821ad5f",
+    "works/tests/native/cycle_profiles.py": "26ed7eed423ab12444dea71db30617d22ca71e21c37faa4818a61462ad7a913f",
+    "works/tests/native/cycle_provider.py": "a7fea57fe7b33204bcc034a53bf63747cd075851a0c15c40620e63cfe5fa083b",
+    "works/tests/native/cycle_wire.json": "3ebcfb8d318aae7410e9ce6ff6824b025ab6437ddbbc31990d4fd315031f7a41",
+    "works/tests/native/cycle_observation.py": "ba29c3155140eb7ed95624e7209f5bfcea4c219a43553739f3be0e86196bc836",
+    "works/tests/support/acceptance.py": "c85dd861ec90ccdd8873bc9da642361d92eb1ec4cd924a18e30e7842128c9050",
+    "works/scripts/run_native.py": "83aaf933c7432775108221b7e091dba9045ea523f04ac02d3134a005dc2aa445",
+    ".github/workflows/_native-acceptance.yml": "bde7916cea03a0b0fd41c1b481d4ca4621161987b51a5c0d3f05008725b96c97"
+  },
+  "component_cases_replayed": false,
+  "diagnostic_cases_selected": false,
+  "individual_success_phase_receipts_retained": false,
+  "positive_pass_source_enforced": {
+    "six_phase_rows": true,
+    "five_MAIN": [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "canonical_event_counts": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+    ],
+    "normal_foreground_exit_zero_all_six": true,
+    "known_original_owner_gone_all_six": true,
+    "provider_rejections_empty": true,
+    "forced_cleanup_false": true,
+    "runtime_unchanged": true
+  },
+  "cycle_details_payloads_available": 0,
+  "historical_failure_causes_reconstructed": false,
+  "source_schema_fixture_product_Native_imports": 0
+}
