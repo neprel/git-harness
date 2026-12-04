@@ -1,0 +1,63 @@
+{
+  "pure_function": "closed_cycle_details",
+  "globals": [
+    "re"
+  ],
+  "producer_fixture_product_imports": false,
+  "all_counter_details_idempotent_and_JSON_roundtrip": true,
+  "cases": [
+    {
+      "mode": "clean",
+      "guard_result": true,
+      "pure_validator_idempotent": true,
+      "rows_status": "available",
+      "frame_nonempty": true,
+      "cursor_x": 2,
+      "cursor_y": 37,
+      "original_guard_and_frame_hash_equal": true
+    },
+    {
+      "mode": "shared",
+      "guard_result": false,
+      "pure_validator_idempotent": true,
+      "rows_status": "available",
+      "frame_nonempty": true,
+      "cursor_x": 0,
+      "cursor_y": 38,
+      "original_guard_and_frame_hash_equal": true
+    },
+    {
+      "mode": "separate",
+      "guard_result": true,
+      "pure_validator_idempotent": true,
+      "rows_status": "available",
+      "frame_nonempty": true,
+      "cursor_x": 2,
+      "cursor_y": 37,
+      "original_guard_and_frame_hash_equal": true
+    },
+    {
+      "mode": "cursor",
+      "guard_result": false,
+      "pure_validator_idempotent": true,
+      "rows_status": "available",
+      "frame_nonempty": true,
+      "cursor_x": 3,
+      "cursor_y": 37,
+      "original_guard_and_frame_hash_equal": true
+    },
+    {
+      "mode": "modal",
+      "guard_result": false,
+      "pure_validator_idempotent": true,
+      "rows_status": "available",
+      "frame_nonempty": false,
+      "cursor_x": null,
+      "cursor_y": null,
+      "original_guard_and_frame_hash_equal": false
+    }
+  ],
+  "new_capture_queries": 0,
+  "new_cursor_queries": 0,
+  "Native_invocations": 0
+}

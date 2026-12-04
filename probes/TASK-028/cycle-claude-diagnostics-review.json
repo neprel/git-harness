@@ -1,0 +1,53 @@
+{
+  "reviewer": "reviewer/1",
+  "implementation_source": "31ed3ae5e2a9256d7372b2a024c91bb6e9f55a5f",
+  "probe_correction": "f9c4f2e9cb6ff0cecb275afcbdcd018660151839",
+  "evidence_metadata": "24015d3f536b580a69c2897f9db713b8d0b8507d",
+  "baseline": "9fde28fce5b1299e494697689642314b7c1ae03c",
+  "verdict": "SOURCE ACCEPTED; shared cycle actual/task acceptance pending",
+  "immutable_snapshot": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-cycle-claude-diag-mwwvmr66",
+  "locked_environment": "/tmp/task028-review-cycle-claude-diag-venv",
+  "full_suite": {
+    "passed": 4723,
+    "seconds": 126.64,
+    "coverage_percent": 90.95,
+    "Native_deselected": 18,
+    "warnings": 61
+  },
+  "focused": {
+    "passed": 169,
+    "seconds": 8.8,
+    "files": [
+      "test_cycle_claude_observation.py",
+      "test_cycle_controller.py",
+      "test_cycle_pi_probe_pump.py",
+      "test_cycle_macos.py",
+      "test_cycle_protocol.py",
+      "test_claude_failure_evidence.py",
+      "test_claude_failure_stdout.py"
+    ]
+  },
+  "Ruff_and_format_files": 5,
+  "acceptance_map_complete": true,
+  "workflow_lint_exit": 0,
+  "source_controls": 8,
+  "ordinary_actor_counter_cases": 5,
+  "pure_collector_function": "closed_cycle_details",
+  "pure_collector_globals": [
+    "re"
+  ],
+  "pure_projection_idempotent": true,
+  "new_capture_or_cursor_queries": 0,
+  "new_terminal_inputs": 0,
+  "new_deadlines": 0,
+  "runtime_unchanged": true,
+  "distribution_rebuild": false,
+  "Native_invocations": 0,
+  "owner_root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "initial_source_probe_failure": {
+    "log": "/tmp/task028-review-cycle-claude-diag-source-initial.log",
+    "reason": "Allowed tracked path set omitted newly committed cycle_observation.py. Root LICENSE assertion also assumed owner uncommitted bytes in archive.",
+    "corrected_by": "f9c4f2e probe only: include new module, BASE-to-HEAD exact scope and committed LICENSE unchanged from baseline.",
+    "implementation_unit_workflow_specs_unchanged_after_correction": true
+  }
+}

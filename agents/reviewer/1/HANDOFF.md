@@ -1,5 +1,24 @@
 # Current reviewer handoff
 
+CURRENT SOURCE ACCEPTED31ed3ae5 diagnostics +probe-onlyf9c4f2e/evidence24015d3f:
+probes/TASK-028/cycle-claude-diagnostics-review.md/json+source/counter/pure JSONs.
+Freshlockedimmutable4723PASS126.64s90.95%/169focus8.80/Ruffformat5/mapworkflow/
+8controls5ordinaryCycleViewactorsPASS. Samecapturedmaskedcontrolledrows/original
+cursor+7pureflags/cachederror-code-probe; cached_stateTRUE explicitlyNONATOMIC/
+notinputauthority. Empty/filteredshortcircuit NOcursor/flagsnull; originalguard/
+exceptions/Pihelper/queries/input/deadlines/runtimefixtures exact/no rebuild.
+OriginalframeSHA PREMASK not maskedrows digest; guardfilteredframeSHA separate.
+Invalid/oversize rowlist wholeNULLstatus/16KiB retains scalars. Futurecyclecollector
+compile exactclosed_cycle_details function ONLYwith re (no producer/fixtures),
+requireidempotentprojection; addoptionalcycle_details to generic6scalar schema.
+Originalprobe scopeomittednewmodule +wrong ownerdirtyLICENSE hash assumption;
+reviewerreproducedfailure; f9correctedBASE-HEADscope+committedLICENSEbaseline,
+8controlsPASS implementationbytesunchanged/source31ed testsnotrepeated. Ownerfac6
+LICENSEpreserved. Actual2a30FAIL/rootcauseUNKNOWN/Pi notreached remainsunchanged.
+Fivepasses/priorFAILs/sourcehistory preserved/cyclePENDING028WORK016held.
+Manager nextONEcycle afterreview. TaskappendUNSTAGED peerinclude/no reviewerNative/
+product/LICENSE/pushdispatch/taskmove/newagent/ownerapproval. OldcollectorsFINALIZED.
+
 CURRENT successorcycle47249399398 exact9fde attempt1 NOT ACCEPTED: probes
 mac-shared-cycle-pi-pump-actual-review.md/json+case-status. Mac144760944667FAIL/
 Linux144760947233skip/art15798796152ZIP959SHAd00cbf4c/peerbyteequal/raw0600 47987
