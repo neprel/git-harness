@@ -1,0 +1,32 @@
+{
+  "scope": "final README/testing/publishing documentation rebuild after owner two-workflow simplification; isolated works, no Native/publication",
+  "artifacts": {
+    "git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 317968,
+      "sha256": "334e67d27cf2fb40efb35daf03f609a4daf3e9faaa4c13b6b8eec4b28ddb0f09"
+    },
+    "git_harness-1.0.0.tar.gz": {
+      "bytes": 318420,
+      "sha256": "1bf783323656970581e523fe713a814c039e15563e8fa129eb6329cdddb6a381"
+    }
+  },
+  "distribution_checks": 29,
+  "runtime_files_exact_both": 111,
+  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "superseded_pre_simplification_build": {
+    "scope": "documentation-only package rebuild in isolated works; no Native invocation/publication",
+    "artifacts": {
+      "git_harness-1.0.0-py3-none-any.whl": {
+        "bytes": 317968,
+        "sha256": "334e67d27cf2fb40efb35daf03f609a4daf3e9faaa4c13b6b8eec4b28ddb0f09"
+      },
+      "git_harness-1.0.0.tar.gz": {
+        "bytes": 318231,
+        "sha256": "4512d5cbf20c9d18320a18b0e7741f24de5775a607a5672e77ad4b2f8dc14ee0"
+      }
+    },
+    "distribution_checks": 29,
+    "runtime_files_exact_both": 111,
+    "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+  }
+}

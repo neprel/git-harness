@@ -1,44 +1,52 @@
-# TASK-028 remaining acceptance reconciliation — pending cycle
+# TASK-028 final acceptance reconciliation
 
-Preparation by developer/1, not acceptance or support promotion. Task stays WORK;
-TASK-016 held. Original ordinary actual47239923355 is qualified ACCEPTEDbc8c3e1c, completing
-the recorded Claude component with import9eb and Channelsc849. Manager selects
-any successor cycle after focused fixture correction source acceptance. Workflow
-source c97eafea was accepted; first actual47243278851 is NOT ACCEPTEDa3bd0a64
-at Pi initial-current wait. Current ordinary counter reproduces a Pi probe/PTY
-pump gap; focused test-only correction awaits source review, not historical
-cause attribution or task acceptance.
+Developer/1 executor map; independent whole-task review pending. Task is not
+self-accepted. TASK-016 stays held until original reviewer acceptance, then owns
+final exact-release CI/artifact verification. No tag/publication is authorized.
 
-| TASK-028 criterion | Retained evidence | Remaining condition before final submission |
-|---|---|---|
-| Official artifact inventory/minimum gaps | Approved CHANGE-011, inventory/source reviews; existing five Mac pins | Preserve versions/qualifications; no new artifact/interface scope |
-| Existing commands and outcomes on macOS | Codex c085b0df; Antigravity90245489; OpenCode11878ce1; Pi2567ca8d; Claude Channelsc8493ec7/import9eb26189; ordinary47239923355 PASS | Ordinary acceptedbc8c3e1c; retain exact configured modes and known limitations |
-| Both-OS real native scenarios/shared cycle and portable matrix | Accepted TASK018 ac9ce28e hosted CI46823880731/manual46825344541, each11NativePASS including one cycle;18portable reports3472PASS; Mac individual component reviews | ONE accepted Mac shared cycle; preserve prior Linux evidence and exact-final-release gates; do not substitute Mac result for current Linux release execution |
-| Private state/local mocks/no paid inference/owner client | Each component's existing confinement/audit/source and private raw provenance; accepted cycle inherited-confinement policy | Actual cycle verifies required audit/denials/provider/cleanup assertions; no owner data or paid resource |
-| Actual native artifacts/identity/history/context | Individually accepted component pins and functional oracles | Current combined manifest hashes plus cycle receiving context and append/suffix/prefix/loss/event-ID/owner/lifecycle assertions; counts tied to exact selected source |
-| Stable OS observations/no new interfaces/deps | Accepted Mac runtime/source reviews and timing policy; current cycle selection source controls | Any actual failure remains failure; fix only concrete requirement-backed defects; no arbitrary matrix/window/pair claim |
-| Preserve Linux/record exact hosted outcomes | Existing done TASK018 and all prior Task028 qualified/failing records; current Linux job byte-exact | Save cycle run/head/attempt/jobs/platform/pins/digest/case counts/raw hashes; no historical reinterpretation |
-| Independent acceptance/support docs | All per-component original reviewer records/source controls | Original cycle and whole-task review; update below documentation, record final commit/checks/limitations; reviewer moves task, manager coordinates spec sync/archive |
+| Criterion | Executor evidence and final boundary |
+|---|---|
+| Official existing-pin artifacts/minimum gaps | Approved CHANGE-011 inventory and source reviews, retained exact Mac artifact manifests. No new pin/dependency/interface requirement. |
+| Existing commands/outcomes on Mac | Original component acceptance: Codex c085b0df; Antigravity90245489; OpenCode11878ce1; Pi2567ca8d; Claude Channelsc8493ec7/import9eb26189/ordinarybc8c3e1c. Preserve recorded configured-mode limits; no invented all-three Claude run. |
+| Both-OS real scenarios/cycle/portable matrix | Linux accepted TASK018 exactac9ce28e: CI46823880731/manual46825344541 each historical11NativePASS inclcycle;18portable reports3472PASS. Mac components above plus cycle47255549111 exact4292542d independently accepted1cc112d1. Current standard map selects11component nodes+onecycle perOS; historical Linux11 is not rewritten. Unchanged six portable OS/Python combinations. |
+| Private state/mocks/no owner-client/inference | Each accepted capsule/cycle preserves per-case private HOME/config/profiles/work, fixed local mocks, egress-denial and required lifecycle/cleanup checks. Linux network-none Docker/strace; hosted Mac inherited sandbox with actual child denial. No local owner Native/help/version/inference. |
+| Native artifacts/identity/history/context | Exact five-pin+Node manifest, accepted component delivery/import/worker evidence; accepted six-view cycle proves fixed plain-message prior/new context, canonical2..12/prefix/suffix/unique IDs/no-op/normal0/original owners gone/no forced cleanup. Counts-only report has no per-oracle receipts; broader event/loss cases retain separate proof. |
+| Stable observations/interfaces/dependencies | Accepted Mac runtime/transport/source changes, same original guard/input/query/owner/protocol/history semantics. Final reconciliation changes only workflow wiring, tests and support docs; runtime/Native fixtures/helper/pins/budgets exact4292542d. |
+| Preserve Linux/exact hosted outcomes | Prior accepted Linux and every failed/partial Mac record preserved. Successful cycle artifact15803614549 ZIP756SHAc82b2d84/report51b5d3ae/raw060035918SHAd46c9b9b. No old collector rerun or historical cause reinterpretation. |
+| Independent acceptance/support docs | All five components and Mac cycle independently accepted; README/testing/PUBLISHING now state verified Linux ARM64/Mac Intel modes, limits and final release gates. Final source/whole-task review pending. Owner two-workflow simplification preserves all current checks; standard aggregate wiring is source/synthetic verified, not claimed as a new combined hosted run. |
 
 Primary component records: codex-existing-progress-actual-review.md,
 agy-owned-fixture-actual-review.md, opencode-location-actual-review.md,
-pi-pump-worker-actual-review.md, claude-ingress-menu-actual-review.md (Channels),
-tmux-sanitize-actual-review.md (import), claude-resume-marker-actual-review.md (ordinarybc8c3e1c).
-Use task/review links as source of truth, not aggregate invented pass counts.
-Earlier failed actuals and unknown causes stay recorded, including API read502
-and old reviewer venv file loss; neither is silently relabeled a product fix.
+pi-pump-worker-actual-review.md, claude-ingress-menu-actual-review.md,
+tmux-sanitize-actual-review.md, claude-resume-marker-actual-review.md.
+Cycle: mac-shared-cycle-success-review.md and
+hosted-intel-shared-cycle-claude-observation/result.md.
 
-After accepted cycle, reconcile maintained product support text in works/README.md
-(current Linux-only table/platform statement) and works/docs/testing.md (Linux-only
-execution statements/local-Mac gate, current timing and hosted selection sections).
-Add verified Mac Intel/configured-mode scope with exact proof references; Windows,
-arbitrary unconfigured/existing-window/all-architecture claims stay unverified.
-Document Linux Docker versus disposable hosted Mac inherited confinement accurately,
-current Mac cycle50/Linux110 selection and current accepted finite fixture policy.
-Preserve explicit history losses, uncertainty/no blind retry, required lifecycle/
-audit protections and original evidence/history. Do not publish or claim universal
-safe tmux/Channels/delivery modes. Then build/check requested documentation package
-changes and final appropriate portable/lint/workflow/map checks; no unnecessary
-accepted Native case replay. Owner root LICENSE and unrelated changes remain intact.
+Owner's final Actions simplification, relayed by manager, leaves exactly CI and
+Release. CI directly contains portable, workflow lint, native versions, native
+Linux and native Mac groups and supports workflow_call; Release calls the same
+complete CI via verify, then identity/build/guarded publish. Three helper workflow
+files and obsolete direct Mac diagnostic/preflight selectors are removed. CI owns
+PR/main checks; Release runs manual/version tags only. First1.0.0 manual publishing,
+read-only default permissions, pinned actions, artifacts, immutable native pins,
+portable matrix, failure aggregation and Linux Docker steps are preserved.
 
-No public support text or task checkboxes are changed by this preparatory plan.
+Before removal, main required-status-check API returned404 Branch not protected,
+and repository rulesets were[]; no required-check migration blocker was observed.
+No settings were changed. Normal gate names change with inlining; owner can require
+new CI names when configuring branch protection. No new composite framework,
+input/dependency or verification matrix.
+
+Mac's six existing outer limits are1134+1375+415+643+763+1542=5872s. These include
+nested controller/capsule/audit limits once. Rounded98min plus12min setup fits
+110min; Linux110 unchanged. Same six serial dispatches produce per-case summaries,
+retain any failure while continuing, and fail the job overall. Current normal map
+has12Native tests perOS. No accepted case was replayed solely for final evidence;
+normal exact-release CI later executes the restored complete selection.
+
+Final [source controls](final-reconciliation-source.json),
+[executor checks](final-reconciliation-verification.json) and
+[documentation distribution check](final-docs-distribution.json) support review.
+Runtime111files remain exact in both rebuilt distributions. Root owner LICENSE,
+unrelated dirty files and original reviewer/task history are preserved. Manager
+coordinates approved spec synchronization/archive only after task acceptance.

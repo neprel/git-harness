@@ -50,14 +50,18 @@ ownership checks. See the [context guide](https://github.com/neprel/git-harness/
 | Harness | Verified native version | Mode |
 |---|---|---|
 | Codex | 0.165.0 | Owned embedded TUI |
-| Claude Code | 2.1.295 glibc | Explicit Channels opt-in; verified idle tmux fallback |
+| Claude Code | 2.1.295 | Explicit Channels opt-in; verified idle tmux fallback |
 | OpenCode | 2.0.23 | Configured native TUI/service |
 | Pi | 0.80.6 | Configured native extension |
 | Antigravity | 1.5.20 | Configured native TUI commands |
 
-Native integration is verified on these **Linux ARM64** builds and configured
-modes. Python 3.11+ is required; portable CI covers Linux/macOS on 3.11–3.13.
-macOS native integration and Windows support are not advertised.
+Native integration is verified on these **Linux ARM64 and macOS Intel** builds
+and configured modes. The five native components and shared history cycle have
+separate accepted evidence on each OS; this does not verify every terminal,
+attachment mode or architecture. Python 3.11+ is required; portable CI covers
+Linux/macOS on 3.11–3.13. Windows integration remains unverified. See the
+[verification scope](https://github.com/neprel/git-harness/blob/main/works/docs/testing.md#hosted-macos-native-verification)
+for exact pins, evidence and release gates.
 
 Admission can be uncertain; do not retry blindly. History transfer has explicit
 losses: for example, displayed Antigravity trigger replies can be absent from

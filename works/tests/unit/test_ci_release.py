@@ -386,7 +386,8 @@ def test_native_runner_keeps_shared_cycle_out_of_per_client_jobs(
 
 def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
     workflows = {p.stem: json.loads(p.read_text()) for p in WORKFLOWS.glob("*.yml")}
-    portable = workflows["_portable"]["jobs"]["portable"]
+    assert set(workflows) == {"ci", "release"}
+    portable = workflows["ci"]["jobs"]["portable"]
     assert portable["strategy"]["matrix"] == {
         "os": ["ubuntu-latest", "macos-15-intel"],
         "python": ["3.11", "3.12", "3.13"],
@@ -410,9 +411,7 @@ def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
     assert publish["environment"]["name"] == "pypi"
     assert "github.event_name == 'push'" in publish["if"]
     assert "github.ref != 'refs/tags/v1.0.0'" in publish["if"]
-    assert {"build", "native-acceptance", "portable", "native-foundation", "identity"} == set(
-        publish["needs"]
-    )
+    assert {"build", "verify", "identity"} == set(publish["needs"])
     assert len(publish["steps"]) == 2
     assert all("run" not in s and "checkout" not in s["uses"] for s in publish["steps"])
     assert publish["steps"][0]["with"]["name"] == "distributions-${{ github.sha }}"
@@ -421,45 +420,28 @@ def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
         "attestations": True,
         "skip-existing": False,
     }
-    assert "workflow_dispatch" in release["on"]
-    assert "native-acceptance" in release["jobs"]["build"]["needs"]
-    # CI owns PR Native execution. Manual/tag Release still executes the gate
-    # and produces its exact artifacts; PR keeps portable build/install checks.
-    assert release["jobs"]["native-acceptance"]["if"] == "github.event_name != 'pull_request'"
-    assert release["jobs"]["build"]["if"] == "github.event_name != 'pull_request'"
-    assert "if" not in workflows["ci"]["jobs"]["native-acceptance"]
+    assert set(release["on"]) == {"push", "workflow_dispatch"}
+    assert release["jobs"]["verify"] == {"uses": "./.github/workflows/ci.yml"}
+    assert set(release["jobs"]["build"]["needs"]) == {"verify", "identity"}
+    assert "if" not in release["jobs"]["build"]
+    ci = workflows["ci"]
+    assert set(ci["on"]) == {"pull_request", "push", "workflow_dispatch", "workflow_call"}
+    assert set(ci["jobs"]) == {
+        "portable",
+        "workflow-lint",
+        "native-versions",
+        "native-linux",
+        "native-macos",
+    }
+    assert all("if" not in job and "uses" not in job for job in ci["jobs"].values())
 
 
 def test_native_foundation_never_executes_clients_outside_offline_docker():
-    workflow = json.loads((WORKFLOWS / "_native-foundation.yml").read_text())
-    assert "workflow_dispatch" in workflow["on"]
-    mac = workflow["jobs"]["macos-isolation"]
-    assert mac["runs-on"] == "macos-15-intel"
-    for caller, event, mac_only in (
-        (workflow["name"], "workflow_dispatch", True),
-        ("Release", "workflow_dispatch", False),
-        ("Release", "push", False),
-        ("CI", "push", False),
-        ("CI", "pull_request", False),
-    ):
-        for job, expected in (("macos-isolation", mac_only), ("native-foundation", not mac_only)):
-            condition = (
-                workflow["jobs"][job]["if"]
-                .replace("github.workflow", "caller")
-                .replace("github.event_name", "event")
-                .replace("&&", "and")
-                .replace("||", "or")
-            )
-            assert (
-                eval(condition, {"__builtins__": {}}, {"caller": caller, "event": event})
-                is expected
-            )
-    mac_runs = [step["run"] for step in mac["steps"] if "run" in step]
-    assert len(mac_runs) == 1
-    assert "scripts/provision_native.py" in mac_runs[0] and "--node-only" in mac_runs[0]
-    assert "scripts/run_native.py --isolation-only --report" in mac_runs[0]
-    assert "--client" not in mac_runs[0] and "--inside" not in mac_runs[0]
-    steps = workflow["jobs"]["native-foundation"]["steps"]
+    workflow = json.loads((WORKFLOWS / "ci.yml").read_text())
+    job = workflow["jobs"]["native-versions"]
+    assert "if" not in job
+    assert job["strategy"]["matrix"]["client"] == ["codex", "claude", "opencode", "pi"]
+    steps = job["steps"]
     runs = [step["run"] for step in steps if "run" in step]
     assert len(runs) == 2
     build, execute = runs
@@ -480,51 +462,111 @@ def test_native_foundation_never_executes_clients_outside_offline_docker():
     assert "scripts/run_native.py" not in dockerfile and "pytest" not in dockerfile
 
 
-def test_mac_shared_cycle_candidate_preserves_reused_linux_native_gate():
-    from tests.support.acceptance import acceptance_nodes
+def test_both_native_jobs_keep_required_selection_and_finite_aggregate_budget():
+    import math
 
-    workflow = json.loads((WORKFLOWS / "_native-acceptance.yml").read_text())
-    assert "workflow_dispatch" in workflow["on"]
-    mac = workflow["jobs"]["macos-claude"]
+    from tests.support.acceptance import (
+        acceptance_nodes,
+        antigravity_timing,
+        claude_timing,
+        codex_timing,
+        cycle_timing,
+        opencode_timing,
+        pi_timing,
+    )
+
+    workflow = json.loads((WORKFLOWS / "ci.yml").read_text())
+    assert "workflow_call" in workflow["on"]
+    assert {"native-linux", "native-macos"} <= set(workflow["jobs"])
+    assert all("if" not in job for job in workflow["jobs"].values())
+    mac = workflow["jobs"]["native-macos"]
     assert mac["runs-on"] == "macos-15-intel"
-    for caller, event, mac_only in (
-        (workflow["name"], "workflow_dispatch", True),
-        ("Release", "workflow_dispatch", False),
-        ("Release", "push", False),
-        ("CI", "push", False),
-        ("CI", "pull_request", False),
-    ):
-        for job, expected in (("macos-claude", mac_only), ("native-acceptance", not mac_only)):
-            condition = (
-                workflow["jobs"][job]["if"]
-                .replace("github.workflow", "caller")
-                .replace("github.event_name", "event")
-                .replace("&&", "and")
-                .replace("||", "or")
-            )
-            assert (
-                eval(condition, {"__builtins__": {}}, {"caller": caller, "event": event})
-                is expected
-            )
     runs = [step["run"] for step in mac["steps"] if "run" in step]
     assert len(runs) == 2
     assert "scripts/provision_native.py" in runs[0] and "--client all" in runs[0]
     assert "uv build" in runs[0] and "--no-deps --reinstall dist/*.whl" in runs[0]
-    assert "--client codex --suite cycle" in runs[1]
-    assert "--suite acceptance" not in runs[1]
+    assert "scripts/check_native_acceptance.py" in runs[0]
     assert all("env" not in step for step in mac["steps"])
-    assert "--inside" not in runs[1]  # The existing runner must apply confinement first.
+    assert "--inside" not in runs[1]  # Runner applies macOS confinement first.
     assert len(acceptance_nodes("claude")) == 3
-    assert mac["timeout-minutes"] == 50
-
-    assert workflow["jobs"]["native-acceptance"]["timeout-minutes"] == 110
     assert 'test "$GITHUB_ACTIONS" = true' in runs[0]
     assert 'test "$RUNNER_OS" = macOS' in runs[0]
-    assert "/etc/hosts" not in runs[0]
-    assert "sudo" not in runs[0]
-    assert set(workflow["jobs"]) == {"native-acceptance", "macos-claude"}
-    assert "sudo" not in runs[1]
-    assert "sysctl" not in runs[0]
+    assert "127.0.0.1 api.anthropic.com platform.claude.com" in runs[0]
+    assert "sudo -n /usr/bin/tee -a /etc/hosts" in runs[0]
+    assert "sudo" not in runs[1] and "sysctl" not in runs[0]
+    assert mac["steps"][-1]["if"] == "always()"
+    artifact = mac["steps"][-1]["with"]
+    assert artifact["path"] == "works/reports/macos-native-acceptance-*.json"
+    assert artifact["if-no-files-found"] == "error"
+    outer = sum(
+        timing()["runner"]
+        for timing in (codex_timing, claude_timing, opencode_timing, pi_timing, cycle_timing)
+    )
+    outer += (
+        sum(
+            antigravity_timing(**{flag: True})["capsule"]
+            for flag in ("checkpoint_only", "delivery_only")
+        )
+        + antigravity_timing()["default"]
+    )
+    # Each runner owns its internal controller/capsule/audit bounds already.
+    assert math.ceil(outer / 60) + 12 <= mac["timeout-minutes"] == 110
+    assert workflow["jobs"]["native-linux"]["timeout-minutes"] == 110
+
+
+@pytest.mark.parametrize("failed_client", [None, "claude"])
+def test_mac_serial_dispatch_runs_exact_six_cases_and_keeps_failure(tmp_path, failed_client):
+    workflow = json.loads((WORKFLOWS / "ci.yml").read_text())
+    script = workflow["jobs"]["native-macos"]["steps"][3]["run"]
+    binary = tmp_path / "dispatch-tools"
+    binary.mkdir()
+    log = tmp_path / "calls.jsonl"
+    uv = binary / "uv"
+    uv.write_text(
+        f"#!{sys.executable}\n"
+        "import json,os,sys\n"
+        "with open(os.environ['COMMAND_LOG'],'a') as stream: "
+        "stream.write(json.dumps(sys.argv[1:])+'\\n')\n"
+        "client=sys.argv[sys.argv.index('--client')+1]\n"
+        "raise SystemExit(1 if client==os.environ.get('FAILED_CLIENT') else 0)\n"
+    )
+    uv.chmod(0o755)
+    result = subprocess.run(
+        ["/bin/bash", "-e", "-c", script],
+        cwd=tmp_path,
+        env={
+            "PATH": str(binary),
+            "RUNNER_TEMP": str(tmp_path / "runner space"),
+            "COMMAND_LOG": str(log),
+            "FAILED_CLIENT": failed_client or "",
+        },
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == (1 if failed_client else 0), result.stderr
+    calls = [json.loads(line) for line in log.read_text().splitlines()]
+    assert len(calls) == 6
+    clients, suites, reports = [], [], []
+    for call in calls:
+        assert call[:6] == [
+            "run",
+            "--locked",
+            "--no-sync",
+            "python",
+            "scripts/run_native.py",
+            "--manifest",
+        ]
+        assert call[6] == str(tmp_path / "runner space/git-harness-native/manifest.json")
+        assert "--inside" not in call
+        clients.append(call[call.index("--client") + 1])
+        suites.append(call[call.index("--suite") + 1])
+        reports.append(call[call.index("--report") + 1])
+    assert clients == ["codex", "claude", "opencode", "pi", "antigravity", "codex"]
+    assert suites == ["acceptance"] * 5 + ["cycle"]
+    assert reports == [
+        f"reports/macos-native-acceptance-{case}.json"
+        for case in ("codex", "claude", "opencode", "pi", "antigravity", "cycle")
+    ]
 
 
 @pytest.mark.parametrize("denied", [True, False])

@@ -1,0 +1,90 @@
+{
+  "task": "TASK-028",
+  "executor": "developer/1",
+  "reviewer": "reviewer/1",
+  "accepted_cycle_head": "4292542d11211014100c6067b571afc05d836863",
+  "accepted_cycle_actual": 47255549111,
+  "cycle_review": "1cc112d1",
+  "source_sha256": {
+    ".github/workflows/ci.yml": "647879ebb270da6f333af402c5d69388bab43e8b1f07aea7b011988f93ac9f1c",
+    ".github/workflows/release.yml": "8bde44b4686772e4f040ce8674c6fd9b155b3c286f74e0a1aa322f7a0745ea2f",
+    "works/README.md": "9fff8c6b1047696939784528803a78a1f8fe3272eb347eef74f7f5c4e090eb52",
+    "works/docs/testing.md": "b705975ec08c6fa6b735d88662017fdd9456d151c5341cbe303864ff4889befe",
+    "works/PUBLISHING.md": "b6774a2e157430578492cab52104c77c3c3edc4ebbb50ce7f561d487f858ae85",
+    "works/tests/unit/test_ci_release.py": "9f94d6ce5df5a87be17b56de2a847c08b32eb5ad0529b00fa54aaf27e0a44c36",
+    "probes/TASK-028/check_final_reconciliation_source.py": "a0a7d19f0aa5d28193a418b94d6e5eabaf2962c0295d266fd94324a42863adbe"
+  },
+  "checks": {
+    "portable": {
+      "passed": 4725,
+      "seconds": 127.07,
+      "coverage_percent": 90.95,
+      "Native_deselected": 18,
+      "warnings": 61
+    },
+    "focused_CI": {
+      "passed": 134,
+      "seconds": 1.23
+    },
+    "shell_dispatch_cases": {
+      "passed": 2,
+      "Native_invocations": 0,
+      "exact_six_once_and_early_failure_retained": true
+    },
+    "ruff": "PASS all src/tests/scripts",
+    "format": "PASS 332 files",
+    "requirements": "PASS exit0",
+    "native_map": {
+      "complete": true,
+      "requirements": []
+    },
+    "actionlint": "PASS exit0 two workflows",
+    "whole_source_controls": 9
+  },
+  "distribution": {
+    "scope": "final README/testing/publishing documentation rebuild after owner two-workflow simplification; isolated works, no Native/publication",
+    "artifacts": {
+      "git_harness-1.0.0-py3-none-any.whl": {
+        "bytes": 317968,
+        "sha256": "334e67d27cf2fb40efb35daf03f609a4daf3e9faaa4c13b6b8eec4b28ddb0f09"
+      },
+      "git_harness-1.0.0.tar.gz": {
+        "bytes": 318420,
+        "sha256": "1bf783323656970581e523fe713a814c039e15563e8fa129eb6329cdddb6a381"
+      }
+    },
+    "distribution_checks": 29,
+    "runtime_files_exact_both": 111,
+    "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+    "superseded_pre_simplification_build": {
+      "scope": "documentation-only package rebuild in isolated works; no Native invocation/publication",
+      "artifacts": {
+        "git_harness-1.0.0-py3-none-any.whl": {
+          "bytes": 317968,
+          "sha256": "334e67d27cf2fb40efb35daf03f609a4daf3e9faaa4c13b6b8eec4b28ddb0f09"
+        },
+        "git_harness-1.0.0.tar.gz": {
+          "bytes": 318231,
+          "sha256": "4512d5cbf20c9d18320a18b0e7741f24de5775a607a5672e77ad4b2f8dc14ee0"
+        }
+      },
+      "distribution_checks": 29,
+      "runtime_files_exact_both": 111,
+      "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+    }
+  },
+  "branch_check_before_deletion": {
+    "main_required_status_checks_API": "404 Branch not protected",
+    "rulesets": [],
+    "settings_modified": false,
+    "observed_required_check_reference_blocker": false
+  },
+  "workflow_scope": "owner-authorized two files CI and Release; complete CI reused once; standard both-OS same12Native mapping, exact-release execution remains TASK-016",
+  "limitations": [
+    "Original whole-task source/docs/wiring review pending; no self acceptance.",
+    "Accepted Native components and cycle have their recorded separate exact heads/modes; current standard aggregate has source/synthetic proof, not a new combined hosted run.",
+    "Current cycle is fixed plain-message context proof; broader event/loss coverage retains synthetic/per-component evidence.",
+    "No local Native/client help/version/inference, component replay, developer push/dispatch/tag/publish or account changes."
+  ],
+  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}

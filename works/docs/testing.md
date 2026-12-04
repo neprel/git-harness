@@ -48,7 +48,7 @@ that subprocess coverage is not merged into the parent coverage report.
 | FEATURE-011 R1/R6 fake time/processes/corpus | `unit/test_foundation.py`, `unit/test_fixture_corpus.py` | Literal fake executables, clean homes, bounded forced worker cleanup, wall rollback versus monotonic time, immutable four-harness native corpus and explicit lifecycle/failure scenarios. Actual product parsing follows adapter tasks. |
 | FEATURE-004 R1/R3 watcher and FEATURE-001 R6 defaults | `unit/test_watcher_batches.py`, `unit/test_watcher_options.py`, `unit/test_watcher_runtime.py`, `unit/test_watcher_command.py`, `integration/test_watcher.py` | Hidden/component globs, both move endpoints, exclusions, default/override timing, ordered bounded batches/rescan, native loss/root recreation, real foreground/background watchdog processes, own-log exclusion/notice and move, other logs, current enrollment, busy/unknown/offline/owner change and no retry after uncertain admission. Synthetic adapter only, no inference. |
 | FEATURE-011 R7 provider | `unit/test_offline_provider.py` | Chat Completions, Responses and Anthropic Messages JSON/SSE, tools/results, terminal events, bounded/strict requests, query matching, errors/timeouts/malformed streams, local-only dummy keys and cleanup. No model inference. |
-| FEATURE-011 R7 confinement | `unit/test_native_isolation.py`, `scripts/run_native.py --isolation-only` | Unit gate/audit tests plus host preflight: child loopback succeeds, IPv4/IPv6/DNS egress is denied; timeouts do not count as proof. Actual Linux namespace/strace gates remain runner verification work. |
+| FEATURE-011 R7 confinement | `unit/test_native_isolation.py`, `scripts/run_native.py --isolation-only` | Unit gate/audit tests plus host preflight: child loopback succeeds, IPv4/IPv6/DNS egress is denied; timeouts do not count as proof. Linux namespace/strace and inherited macOS sandbox controls are verified separately by their real-client hosted gates. |
 | FEATURE-011 R7 pinned provisioning | `unit/test_provisioning.py`, `native/test_pinned_version.py`, `scripts/provision_native.py` | Exact Node hashes and npm integrity locks, no install scripts or inherited credentials, fail-closed native version gate. Provisioned client execution is opt-in and not a resume/delivery acceptance pass. |
 
 Do not weaken coverage or skip a required test to hide a missing native client.
@@ -133,9 +133,10 @@ target with failed sync, same-SID resume/stale receipt refusal, and fresh native
 import with context, prefix and normal finalization. Direct native hook limitations
 remain documented in configuration.md.
 
-Codex execution requires a private Linux ARM64 Docker container and refuses other
-environments before native client lookup. Invoke the existing adapter suite inside
-that container with `--suite adapter --client codex` and its provisioned manifest.
+Codex execution requires private Linux ARM64 Docker or the disposable hosted
+macOS Intel environment described below. Other native test environments refuse
+before client lookup. Invoke the existing adapter suite under that confinement
+with `--suite adapter --client codex` and its provisioned manifest.
 The current-environment suite retains PTY/controller/trace diagnostics but does not
 install the probe-only Python exception observer or claim private exception capture.
 Hosted Docker/architecture verification remains a separate release gate.
@@ -158,8 +159,8 @@ Hosted all-five provisioning and the shared cycle are verified by the required
 CI and build-only release gates. A map reference alone is not execution evidence.
 Adapter cases alone do not close
 release acceptance. Shell discovery without the owned native
-plugin channel stays unsupported. macOS native support remains unadvertised and
-subject to its local verification gate.
+plugin channel stays unsupported. macOS evidence is limited to the configured
+hosted Intel modes below; no owner-installed local client is used.
 
 Before any native client, the audit must capture a real synthetic grandchild
 loopback connection; missing or empty capture refuses execution. The local amd64
@@ -178,13 +179,12 @@ traffic and provider evidence. Attempted external IPv4/IPv6/DNS destinations fai
 Unknown internet-address trace forms fail closed. Missing namespaces, audit
 tools, manifests, binaries or tests are failures, never passed skips.
 
-On macOS, `uv run --locked python scripts/run_native.py --isolation-only`
-verifies the loopback-bind/outbound policy and child denial using sandbox-exec.
-Audited native client execution is unavailable there and is explicitly refused;
-no installed user client is used as a fallback. The macOS Node prerequisite can
-be checked with `provision_native.py --destination NEW_PATH --node-only`.
-Linux provisioning and audited execution still require real runner verification;
-local macOS preflight success does not establish Linux or native adapter support.
+On the disposable hosted macOS runner, the outer runner applies `sandbox-exec`
+and verifies loopback bind/outbound and child non-loopback denial before Native
+lookup. Native children inherit this sandbox. This is the Mac network observation;
+it does not fabricate a Linux syscall trace. Linux retains its namespace/strace
+controls. Missing prerequisites fail. Local owner clients, including version/help,
+are excluded from these tests; local preflight alone proves no native support.
 
 Future adapter/integration tasks add native hook/ownership/delivery/resume and
 all 12 cross-harness gates to this entry point. The current version check cannot
@@ -193,15 +193,17 @@ prove imported context, same-session append or safe lifecycle cleanup.
 
 Claude's ordinary owned Core case is `tests/native/test_claude.py`, using the
 current package and the finite controller/provider in `tests/native/claude/`.
-The verified scope is Linux aarch64, Claude2.1.295 glibc and Node22.19.0, inside a
-private unmounted Docker container with egress denial and positive syscall audit.
+The verified scope is Claude2.1.295 and Node22.19.0 on Linux aarch64 glibc in
+private unmounted Docker, and on disposable hosted macOS Intel with its native
+artifact and inherited sandbox. The respective egress/ownership controls apply.
 The case checks exact Unicode/multiline safe tmux submission, unsent/busy refusal,
 history checkpoint, original timer cleanup, cold resume, clear identity refusal
 and normal original-owner finalization. Exactly one user turn plus one title
-auxiliary uses two fixed mock responses. Controller budget is85s plus at most5s
-cleanup within90s; audit budget103s. Native messaging admission, busy queuing,
-nested layout, fresh ownerless history import and migration routes remain outside
-this case. The partial acceptance mapping intentionally leaves those gates open.
+auxiliary uses two fixed mock responses. Current finite controller/capsule/runner
+limits come from `claude_timing` in `tests/support/acceptance.py`; earlier timings
+remain historical evidence. Native queue admission and busy queuing remain outside
+this case. Imported context, Channels and the shared nested cycle are separate
+required cases; ordinary success does not substitute for them.
 
 To run only this case in that already confined container after provisioning:
 
@@ -246,7 +248,7 @@ configuration merge, conflict, idempotence and installed helper checks.
 | FEATURE-006 direct End; FEATURE-008 original owner | `unit/test_claude_channel_end.py`, `unit/test_claude_supervisor.py` | Fake Native OS boundary with real Core sync/disposable workers, captured environment, failed-sync stop, duplicate/delayed callbacks and same-SID newer owner protection. MCP publication can be gone. r8 verifies real automatic unsynced suffix/cursor and original timer stop after MCPdeath, before manualsync, within3s |
 | FEATURE-005 R4/R5; FEATURE-008 history | `unit/test_claude_import_activity.py`, `integration/test_claude_materialization.py`, `native/test_claude.py::test_imported_core_context` | Sealed projection/known writers, common admission/recovery/reuse, actual receiving prior context/new turn/prefix and normal finalization |
 | FEATURE-006 config | `unit/test_claude_configuration.py`, ordinary native case, clean installed-wheel check | Python-generated selective hooks, preserved unrelated entries, installed helper origin; native trust remains manual |
-| FEATURE-011 platform | `unit/test_claude_support.py`, `unit/test_claude_native_gate.py` | Exact Linux aarch64/295 scope; all native gates refuse before lookup on other architectures |
+| FEATURE-011 platform | `unit/test_claude_support.py`, `unit/test_claude_native_gate.py` | Verified Linux aarch64/macOS Intel295 configured scope; unsupported native test environments refuse before lookup |
 
 The maintained Channels case is `tests/native/test_claude.py::test_channels_existing_tui`,
 with `tests/native/claude/channel_*.py`. It uses the current Python package and
@@ -258,7 +260,8 @@ explicit opt-in and excluded from portable runs. This promoted composition was
 source/portable checked; its actual evidence is the qualified r7/r8 executions,
 not a new native run during promotion.
 
-The case refuses outside private Linux ARM64 Docker before client lookup. The
+The case permits private Linux ARM64 Docker or disposable hosted macOS Intel
+under the respective confinement before client lookup. The
 private container must have canonical `api.anthropic.com` and
 `platform.claude.com` mapped to127.0.0.1 (Docker `--add-host`), capability to bind
 its loopback443 fixture, existing OpenSSL/tmux/strace, and the provisioned pin.
@@ -306,11 +309,11 @@ channel flag first; no new Core command option or automatic opt-in is introduced
 
 `tests/native/test_pi.py` and `tests/native/pi/` promote the accepted TASK-014
 oracles to the current Python package. They do not execute a frozen product,
-old wheel or passing report. Runtime path and all91Python/TypeScript resources
-are checked again in the controller. Installed-wheel/sdist parity is a separate
-distribution gate. The suite refuses non-Linux/aarch64/private-Docker environments
-before native client lookup, then uses the existing provisioning and syscall
-audit foundation, private profiles and dummy local credentials.
+old wheel or passing report. Runtime path and current packaged Python/TypeScript
+resources are checked again in the controller. Installed-wheel/sdist parity is a
+separate distribution gate. The suite permits private Linux ARM64 Docker or
+disposable hosted macOS Intel before native lookup, then uses existing provisioning,
+OS-appropriate confinement, private profiles and dummy local credentials.
 
 Invoke `scripts/run_native.py --manifest /path/manifest.json --client pi --suite adapter`
 through uv inside the private provisioned Linux ARM container. Native tests remain
@@ -321,8 +324,10 @@ wrong-owner refusal, idle/busy uncertain delivery, same-SID reload/timer preserv
 normal shutdown, missing-source restore/reuse, nested explicit loading and Core
 B resume with ordered prior context, exact canonical suffix/source/no-op/finalizer.
 PTY input waits for new actual echo; unknown input gets no Enter/retyping. Owned
-work/cleanup/audit budgets are125/15/150s; partial reports, TTY, native/canonical
-files and provider/audit diagnostics are retained on failure.
+limits come from `pi_timing` in `tests/support/acceptance.py`; partial reports,
+TTY, native/canonical files and provider/audit diagnostics stay in private failure
+evidence. The current outer Pi runner bound is643s; original timing records remain
+historical.
 
 The current-runtime port was source/fake and collection checked without repeating
 accepted native/model runs solely for promotion. Original qualified evidence is
@@ -334,29 +339,28 @@ cross-harness routes or replace the required hosted release gates.
 ## Antigravity adapter acceptance
 
 `tests/native/test_antigravity.py` and `tests/native/antigravity/` use the current
-installed wheel and the pinned Linux ARM64 Antigravity CLI1.5.20 direct artifact.
+installed wheel and the pinned Linux ARM64 or macOS Intel Antigravity CLI1.5.20
+direct artifact.
 The data-only provisioner validates the existing official archive and binary;
 it does not use npm or execute a host client. `provision_native.py --client all`
-combines the four existing npm locks and this artifact on Linux ARM64, including
-the existing Claude ELF and Pi addon integrity metadata. `--native-client antigravity`
+combines the four existing npm locks and this artifact on each verified OS, with
+its exact Claude executable and Pi addon integrity metadata. `--native-client antigravity`
 selects its two maintained cases. See the
 [test instructions](../tests/native/antigravity/README.md) for explicit invocation.
 
-The shared finite fixture budget is45s per planned actor plus DEFAULTS.timeout
-(currently15s) per fixed MAIN exchange: delivery120s/checkpoint150s/full180s,
-with capsule finalization15s (135/165/195s). The two-case Antigravity acceptance
-runner and its existing `adapter` alias allow135+165+15=315s; other clients and
-foundation/cycle retain120s. Positive controller messages/history reads use default15s
-and CLI wrappers allow20s including startup/finish grace. The first-response hold
-uses the remaining controller deadline. This changes test allocation on both OSes,
-not product defaults, deliberate negative/polling timeouts, configured3s hooks,
-request quotas or functional assertions. All prior accepted and failed records
-retain their original timing qualifications. See the linked test instructions;
-macOS native parity still requires complete actual acceptance.
+Current finite Antigravity allocations come from `antigravity_timing` in
+`tests/support/acceptance.py`; the two-case outer acceptance bound is763s. Positive
+controller messages/history reads use default15s and CLI wrappers20s. The first
+response hold uses the remaining controller deadline. This is test allocation,
+not changed product defaults, negative/polling timeouts, configured3s hooks,
+request quotas or functional assertions. Earlier accepted/failed records retain
+their original timing qualifications. See the linked test instructions and the
+current aggregate policy below.
 
 
-Run only in a private provisioned Linux ARM64 Docker environment with network
-`none`, fresh state, loopback fixed responses and the existing syscall audit.
+Run only in private provisioned Linux ARM64 Docker with network `none` and syscall
+audit, or disposable hosted macOS Intel with inherited sandbox confinement. Both
+use fresh state and fixed loopback responses.
 The finite composition uses two sequential ordinary-terminal TUIs, four fixed Main
 responses and at most two exact title requests. A tmux cat pane renders output;
 the Native processes run separately without TMUX environment or pane authority.
@@ -422,13 +426,14 @@ new Native replies, owning readback/canonical suffix, original prefix/event IDs,
 repeat sync no-op, normal exits and original owner cleanup. Startup wrappers and
 known title requests never substitute for a Main turn or history proof.
 
-Exact verified Linux ARM64 pins are Codex0.165.0, Claude2.1.295, OpenCode2.0.23,
-Pi0.80.6 and Antigravity1.5.20. Provisioning is separate from execution. Native
-execution requires private network-none Docker, controlled HOME/cwd/credentials,
-fixed loopback responses, finite request/time bounds, verified non-loopback denial
-including descendants, syscall audit and actual container removal. Never launch
-Codex or Claude on the host. Other native platforms remain unclaimed; hosted
-acceptance uses the isolated Linux ARM64 execution below.
+Exact verified Linux ARM64 and macOS Intel pins are Codex0.165.0, Claude2.1.295,
+OpenCode2.0.23, Pi0.80.6 and Antigravity1.5.20. Provisioning is separate from
+execution. Both use controlled HOME/cwd/credentials, fixed loopback responses,
+finite bounds and verified non-loopback denial including children. Linux adds
+network-none Docker, syscall audit and actual container removal; hosted Mac uses
+inherited sandbox policy and owned process cleanup. Never invoke owner-installed
+Codex or Claude, including version/help. Other native architectures/platforms and
+unconfigured attachment modes remain unverified.
 Missing prerequisites or required skips fail; diagnostics are separate opt-in
 nodes and never an implicit extra replay. No paid inference is used.
 
@@ -445,24 +450,75 @@ separately. Publication remains an owner action.
 
 ### Hosted execution selection
 
-The reusable native acceptance workflow builds the current installed wheel and
-combined manifest on standard public ubuntu-24.04-arm. Six sequential private
-offline Docker containers run codex, claude, opencode, pi, antigravity and finally
-the one shared cycle. Each adapter node is deduplicated within its selection;
-the shared cycle is excluded from per-client dispatch. The synthetic20route
-cohort remains in portable pytest. Existing controller/model/budget/ownership/
-audit assertions remain unchanged. Claude busy coverage means DEFERRED refusal;
-shared nested coverage means receiving/registration, not nested Channels delivery.
-Antigravity delivery uses the independently assessed oneTUI/fiveMain/twoAux prefix;
-its separate fourMain checkpoint case remains required. No sixMain replay.
+The `CI` workflow has five clearly named job groups: portable, workflow lint,
+pinned native versions, native Linux and native macOS. `Release` calls this same
+complete CI gate through its `verify` job before build/publication. These are the
+only two workflow files; there are no helper workflows or duplicate Release PR
+checks. The two functional native jobs use standard public runners:
+`ubuntu-24.04-arm` and `macos-15-intel`. Both normal CI and release calls select
+codex, claude, opencode, pi, antigravity and then the shared cycle, once each.
+Adapter nodes are deduplicated; the cycle is excluded from per-client dispatch.
+The twenty synthetic routes stay in the unchanged portable Python3.11/3.12/3.13
+Linux/macOS matrix. Direct CI workflow dispatch uses the same required selection; there is no retained
+diagnostic selector or new verification matrix.
 
-All native execution, including client versions, stays inside Docker. Networknone,
-loopback DNS, private canonical Claude hosts, audited descendants, no mounts,
-finite CPU/memory/PID limits, inner exit checking and export/removal/absence checks
-apply. Only content-free summary JSON is uploaded; private Native state and raw
-transcripts stay in disposable containers. CI owns Native execution on PRs; Release
-PR runs portable build/install checks and skips its duplicate Native gate and
-release-artifact build. Manual build-only and tag Release execute all gates and
-produce exact tested artifacts; manual runs never publish. Required jobs report
-their actual test counts and fail on missing prerequisites, required skips or
-failed assertions. Each release must pass the gates for its exact commit.
+Each job builds/installs the current wheel and provisions the exact combined
+manifest. Linux uses six sequential private offline containers with loopback DNS,
+private canonical Claude hosts, audited descendants, no mounts, finite resource
+limits, inner exit checking and export/removal/absence checks. Mac uses six
+sequential existing confined runner calls, fresh per-case state, the existing
+cat-only renderer, and canonical Claude hosts mapped to127.0.0.1 only on the
+throwaway runner. Each required case has its own summary artifact; a failure is
+retained while remaining cases run, and the job fails overall. Missing required
+prerequisites/skips fail. Private Native state/raw transcripts are not uploaded;
+optional bounded diagnostics contain only controlled synthetic fixture views.
+
+Existing outer runner limits are Codex1134s, Claude1375s (all three cases),
+OpenCode415s, Pi643s, Antigravity763s (both cases), and cycle1542s: total5872s.
+Each outer limit already includes its nested controller/capsule/audit allowances;
+these are not counted again. Both jobs allow110min; Mac reserves12min for
+setup/build/upload after rounding the total up to98min. Per-operation default15s,
+CLI20s, cycle startup45s/completion20s/close35s and all functional predicates stay
+unchanged. Time budgets are finite fixture allowances, not native service SLAs.
+
+CI owns checks on PRs and main pushes. Release runs only for manual build-only
+dispatch or version tags, reusing CI once; it has no PR trigger. Both release paths
+execute required gates and produce tested artifacts; manual runs never publish.
+The first1.0.0 automatic publication guard is preserved. The restored standard two-OS aggregate selection has source/portable
+verification; the separately accepted component/cycle runs below do not pretend
+to be one combined standard run. Final release gates must pass at their exact
+commit; TASK-016 remains responsible for that final release verification.
+
+### Hosted macOS native verification
+
+Mac evidence is for Intel/Darwin24.6.0 and the five versions above, with
+Node22.19.0. It verifies the recorded configured interactive modes: Codex owned
+embedded TUI; Claude explicit Channels opt-in and guarded idle tmux; configured
+OpenCode TUI/service, Pi extension and Antigravity TUI commands. This does not
+establish every standalone window/attachment mode, Windows, other architectures,
+arbitrary client versions or universal safe tmux delivery. Busy Claude deferral
+is not queue admission; the nested shared cycle proves receiving/registration,
+not nested Channels delivery. History losses and uncertain admission remain
+explicit; never retry an uncertain send blindly.
+
+Accepted component records are [Codex](../../probes/TASK-028/codex-existing-progress-actual-review.md),
+[Antigravity](../../probes/TASK-028/agy-owned-fixture-actual-review.md),
+[OpenCode](../../probes/TASK-028/opencode-location-actual-review.md),
+[Pi](../../probes/TASK-028/pi-pump-worker-actual-review.md), and Claude
+[Channels](../../probes/TASK-028/claude-ingress-menu-actual-review.md),
+[import](../../probes/TASK-028/tmux-sanitize-actual-review.md) and
+[ordinary resume](../../probes/TASK-028/claude-resume-marker-actual-review.md).
+Claude's three subcases passed in separate recorded runs, not an invented
+all-three success run. Each record retains exact head, artifact, pin and mode
+qualifications; Linux TASK-018 evidence remains separately accepted.
+
+The [accepted Mac shared cycle](../../probes/TASK-028/mac-shared-cycle-success-review.md)
+ran as47255549111 at4292542d11211014100c6067b571afc05d836863:1PASS146.59s,
+zero errors/failures/skips/deselected. Its positive dot/counts and exact selected
+source enforce six views, five Main turns, canonical event counts2..12, receiving
+context, plain-message suffix/prefix/unique IDs, repeated sync no-op, normal0/original
+owners gone and no forced cleanup. The public counts-only report has no individual
+success receipts. Broader event/loss coverage retains separate synthetic and
+per-adapter proof. Earlier failed cycles remain failures with their recorded
+unknown causes; later success does not explain them. No accepted case was replayed
+solely for this documentation reconciliation.

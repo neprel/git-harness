@@ -6,14 +6,7 @@
         "v*"
       ]
     },
-    "workflow_dispatch": {},
-    "pull_request": {
-      "paths": [
-        ".github/workflows/**",
-        "works/scripts/**",
-        "works/PUBLISHING.md"
-      ]
-    }
+    "workflow_dispatch": {}
   },
   "permissions": {
     "contents": "read"
@@ -29,11 +22,8 @@
     "cancel-in-progress": false
   },
   "jobs": {
-    "portable": {
-      "uses": "./.github/workflows/_portable.yml"
-    },
-    "native-foundation": {
-      "uses": "./.github/workflows/_native-foundation.yml"
+    "verify": {
+      "uses": "./.github/workflows/ci.yml"
     },
     "identity": {
       "runs-on": "ubuntu-latest",
@@ -65,16 +55,10 @@
         }
       ]
     },
-    "native-acceptance": {
-      "uses": "./.github/workflows/_native-acceptance.yml",
-      "if": "github.event_name != 'pull_request'"
-    },
     "build": {
       "needs": [
-        "portable",
-        "native-foundation",
-        "identity",
-        "native-acceptance"
+        "verify",
+        "identity"
       ],
       "runs-on": "ubuntu-latest",
       "timeout-minutes": 10,
@@ -108,16 +92,13 @@
             "retention-days": 14
           }
         }
-      ],
-      "if": "github.event_name != 'pull_request'"
+      ]
     },
     "publish": {
       "if": "github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.ref != 'refs/tags/v1.0.0'",
       "needs": [
-        "portable",
-        "native-foundation",
+        "verify",
         "identity",
-        "native-acceptance",
         "build"
       ],
       "runs-on": "ubuntu-latest",

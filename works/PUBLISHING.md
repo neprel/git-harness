@@ -15,9 +15,9 @@ public repository, release commit, approved support claims, package name and
 reserve the name; the owner must verify name availability/ownership at upload.
 Do not rename the distribution automatically if the name is unavailable.
 
-Run CI and the manual build-only `release.yml` workflow. Manual dispatch and
-relevant infrastructure PRs cannot publish, even with tag-like refs, and do not
-require a PyPI publisher or `pypi` environment setup. First-release automatic
+Run CI and the manual build-only `release.yml` workflow. Manual dispatch cannot publish, even with tag-like refs, and does not require
+a PyPI publisher or `pypi` environment setup. PRs use CI; Release has only manual
+and version-tag triggers and reuses the same complete CI gate before building. First-release automatic
 publication via `v1.0.0` is refused by the identity check and excluded from the
 publish job. Download the exact tested wheel and sdist from artifact
 `distributions-COMMIT`. The owner uploads those files with their local PyPI
@@ -63,7 +63,10 @@ the protected default branch. Existing PyPI versions are refused, never replaced
 or silently skipped. Inspect partial-upload failures before choosing a new version;
 do not automatically overwrite/delete distributions or enable skip-existing.
 
-The portable Linux/macOS Python3.11/3.12/3.13 jobs, pinned native foundation,
+The two workflows are `ci.yml` (portable Linux/macOS Python3.11/3.12/3.13,
+workflow lint, pinned native versions and both-OS functional gates) and
+`release.yml` (one reusable CI verification, identity, build and guarded publish).
+The portable Linux/macOS jobs, pinned native foundation,
 actual adapter acceptance and shared integration gates remain required for the
 advertised support. The local TASK-015 strategy is twenty synthetic actual-Core/
 owning-codec directions, accepted per-adapter native proofs and one all-five
@@ -88,7 +91,9 @@ artifact checks. Keep only the intended wheel/sdist pair in the verifier's input
 directory; do not delete historical evidence to resolve an ambiguous dist folder.
 CI reports aggregate counts/coverage and sanitized diagnostics, never native homes,
 auth stores, raw transcripts or request bodies. Native verification uses private
-profiles and audited non-loopback denial. macOS native support is not advertised.
+profiles and verified OS-appropriate non-loopback denial. Verified support is
+limited to the recorded Linux ARM64/macOS Intel pins and configured modes; see
+the test guide for accepted component/cycle evidence and exact-release gates.
 
 Pending owner actions are separate from implementation completion: accept release
 checks, perform the first manual upload, verify installation, then configure

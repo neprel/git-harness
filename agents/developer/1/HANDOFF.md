@@ -1,3 +1,25 @@
+# CURRENT TASK028 FINAL source/docs/two-workflow reconciliation READY originalreview
+
+All5qualifiedMaccomponents+cycle accepted1cc112d1(actual47255549111 exact4292542d
+1PASS146.59); priorfailuresunknowncauses preserved. Finalprobes: final-reconciliation.md/
+sourceJSON/verificationJSON/check_final_reconciliation_source.py/mac-cycle-completion-
+plan.md/final-docs-distribution.json. Owner via manager requests ONLYCI/Release.
+CI inlines unchangedportable/workflowlint/nativeversions +same12Native perOS Linux/
+Macserial5acceptance+onecycle. Release verify usesCI once; identity/build/publish
+steps/permissions/first1.0manualguard exact. Threehelpers/directdiagnostic/preflight/
+ReleasePRduplicate removed. RequiredchecksAPI404unprotected/rulesets[] beforedelete,
+no settingschanged. Macouter5872s+12minsetup fits110; Linuxsteps/portable exact.
+README/testing/PUBLISHING qualifiedLinuxARM64/MacIntel; currentaggregatewiring
+source/synthetic only, exactreleaseCI TASK016later. No Native/componentreplay.
+4725PASS127.07s90.95/18Native deselect61warnings/134focus1.23/2shell/Ruffformat332/
+maprequirementsactionlint/9wholecontrols PASS. Isolateddocsbuild29dist/111runtime
+filesexactBOTH; newwheel334e67d2/sdist1bf78332, sharedhistoricaldist untouched.
+Runtime/fixtures/helpers/pins/provider/wire/runner/deadlines/specs/deps exact4292542d.
+Task noworiginalreviewerqueue; executorACverified exceptfinalindependentreview.
+Peerappend included. Commit+cleanarchive9controls then native exactsource ORIGINAL
+reviewer+manager. No selfacceptance/016release/tagpublish/dispatch/sourceexpansion.
+OwnerrootLICENSEfac6/AGENTS/managerHANDOFF intact; managersyncarchiveafteraccept.
+
 # CURRENT ONE Mac cycle47255549111 SUCCESS146.59s; original actualreview next
 
 Exact4292542d11211014100c6067b571afc05d836863 attempt1/Mac144781796071SUCCESS/

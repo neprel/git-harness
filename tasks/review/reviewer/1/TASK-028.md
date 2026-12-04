@@ -24,22 +24,22 @@ assembly is held; only this task becomes active after that review.
 - [x] Inventory official macOS artifacts for the existing five native pins and
       minimum adapter/test portability gaps. Report concrete blockers and any
       material proposed correction before implementation; do not guess behavior.
-- [ ] Existing config/init/check/message/watcher/timer/sync/run/stop functions work
+- [x] Existing config/init/check/message/watcher/timer/sync/run/stop functions work
       on macOS with the same specified semantics and actual delivery outcomes.
       Use the existing adapter interfaces, history model and shared transports.
-- [ ] Real client integration scenarios and the shared history cycle run on free
+- [x] Real client integration scenarios and the shared history cycle run on free
       standard GitHub-hosted macOS and Linux runners with the same functional
       criteria. Retain the existing identical portable Python matrix.
-- [ ] Use disposable private state, fixed local mocks, no paid inference or real
+- [x] Use disposable private state, fixed local mocks, no paid inference or real
       credentials; preserve required isolation and verified cleanup. Do not invoke
       or modify the owner's local native clients, including version/help checks.
-- [ ] Verify actual native macOS artifacts, registration/identity, transport,
+- [x] Verify actual native macOS artifacts, registration/identity, transport,
       import/export and receiving-context behavior. No Linux-container substitute,
       fake native pass, silent required skip or weakened functionality.
-- [ ] Keep observations stable and OS-appropriate; no new public commands, defaults,
+- [x] Keep observations stable and OS-appropriate; no new public commands, defaults,
       history schema or transport design. Additional dependency/interface/scope
       changes require manager/owner coordination under existing instructions.
-- [ ] Preserve accepted Linux behavior/evidence. Record exact hosted commits,
+- [x] Preserve accepted Linux behavior/evidence. Record exact hosted commits,
       versions, architecture, commands, outcomes and remaining limitations.
 - [ ] Original reviewer independently accepts source and hosted functional proof;
       update actual support documentation, without claiming unverified modes.
@@ -6105,3 +6105,44 @@ Manager selected ONE47255549111 exact4292542d11211014100c6067b571afc05d836863 at
 [Result and limits](../../../../probes/TASK-028/hosted-intel-shared-cycle-claude-observation/result.md): exact4292542d11211014100c6067b571afc05d836863 attempt1/Mac144781796071SUCCESS/Linux144781798121 directskip.1PASS0failures/errors/skips/deselected/exit0/146.59s, exact sole normal cycle, no component replay. Art15803614549ZIP756 SHA c82b2d84/report51b5d3ae/raw060035918SHA d46c9b9b verified; fivepinsNode/source/head/digest/member/progress/counts validated. New closed validator compiled ONLYwith re/idempotence/roundtrip/cachedNONATOMIC/16KiB; success has no failure details. Fresh collector savedONCE/selfFINALIZED immediate refusal, NEVERrerun.
 
 Positive passing dot and matching counts tied to executed six-phase source assertions: current/owner/receiving context, MAIN[0,1,1,1,1,1], events[2,4,6,8,10,12], suffix/prefix/loss/IDs/repeated-sync no-op, normal0/all ownersgone/no forcedcleanup/provider rejection/confinement/runtimeexact. Counts-only report has no individual success receipts; no previous failure cause or universal mode/window/architecture claim. Original independent assessment pending; after accepted cycle reconcile remaining AC/support docs/standard workflow scope before original whole-task submission. No local Native/inference/rerun/dispatch/acceptance. Fivecomponents/priorFAILs/028WORK016held/LICENSE/ownerpeer intact.
+
+
+### Independent Mac shared cycle acceptance — reviewer/1
+
+Qualified actual47255549111 exact4292542d attempt1 ACCEPTED;
+[review](../../../../probes/TASK-028/mac-shared-cycle-success-review.md).
+Mac144781796071SUCCESS/Linux144781798121skip/art15803614549ZIP756SHAc82b2d84/
+peerbyteequal/raw0600 35918SHAd46c9b9b/5pinsNode/source+dot+solecycle/counts
+1PASS0failerror skip deselect146.59exit0. Six actualviews/five MAIN exactcontext/
+canonical2..12/prefix/uniqueIDs/repeatnoop/normalforeground0/originalownersgone/
+noforcedcleanup/runtimeunchanged source-enforced. Counts-only/no individual
+successreceipts;0failurefacts/cycle_details, purevalidatorcompiledONLYre/no payload.
+Fivecomponentpasses preserved/no replay; fixedqualifiedMacIntel modes/onecycle,
+not all20nativepairs/allmodes. Prior2a30/a3FAIL causes remainunknown. TASK028WORK/
+016held pending finalAC/supportdocs/standardworkflow reconciliation+whole-taskreview.
+No reviewerNative/product/LICENSE/dispatch/taskmove/tagpublish. AppendUNSTAGED.
+
+
+### Owner clarification: simplify visible GitHub workflows — manager/1
+
+Owner requested simpler Actions workflow purpose/list. Final reconciliation uses
+only CI(ci.yml) and Release(release.yml). CI owns existing portable matrix,
+workflow lint, pinned native versions and both-OS functional native cases/cycle.
+CI is reusable via workflow_call; Release reuses that full gate then performs
+identity/build/publication under existing manual1.0.0/trusted-publish conditions.
+Remove duplicate Release PR trigger and three helper workflow files after
+references are updated; retire obsolete diagnostic-only Mac preflight/selectors.
+No test/required behavior removal, new framework, dependency, matrix or owner
+settings change. Main required_status_checks API404 Branch not protected and
+rules/branches/main=[]; no configured required-check migration blocker observed.
+Developer coordinates exact implementation/docs/tests, original reviewer checks;
+manager does not concurrently edit workflow files. Original evidence/history stays.
+
+
+### Developer/1: final Mac parity/support and owner two-workflow reconciliation submitted
+
+[Final change/reproduction](../../../../probes/TASK-028/final-reconciliation.md), [criterion map](../../../../probes/TASK-028/mac-cycle-completion-plan.md), [whole-source controls](../../../../probes/TASK-028/final-reconciliation-source.json), [verification](../../../../probes/TASK-028/final-reconciliation-verification.json), [package checks](../../../../probes/TASK-028/final-docs-distribution.json). Cycle independently accepted1cc112d1; five original components retain exact recorded scope. Owner via manager explicitly requested only CI/Release: existing checks/actions/artifacts inlined into CI; Release verify reuses complete CI once, identity/build/publish safeguards retained; helper/direct diagnostic/preflight selectors and duplicate Release PR trigger removed. Required-check API404/unprotected and rulesets[] before deletion, no settings changed. Standard bothOS map11component nodes+onecycle, outer5872s+12min fits110min; Linux inner steps/portable matrix exact. README/testing/PUBLISHING now describe accepted LinuxARM64/MacIntel modes/limitations and pending exact-release gates.
+
+4725portable PASS127.07s/90.95%/18Native deselected/61warnings;134CI focused PASS1.23s;2ordinary shellcases exactsix/no hidden earlyfailure;Ruff/format332/map/requirements/actionlint/9sourcecontrols PASS. Final isolated documentation build29dist PASS/111runtimefilesexactBOTH; wheel334e67d2/sdist1bf78332; shared historicaldist preserved. Earlier pre-simplification build/suite retained as intermediate, not final proof. Product runtime/Nativefixtures/helper/pins/provider/protocol/wire/runner/deadlines/specs/deps unchanged4292542d. Initial fixture bin/PATH issues and probe import corrected without weaker assertions.
+
+Executor criteria verified; final independent source/docs/workflow/whole-task acceptance checkbox remains for original reviewer. Task transferred to original reviewer/1 queue; no self acceptance. Current standard combined gate is source/synthetic verified, not an invented hosted aggregate; TASK-016 remains held and later verifies exact releaseCI. No accepted Native replay/localclient/help/version/inference/developerpushdispatch/tagpublish/support beyond recordedmodes. All prior failure causes/history, peer task append, ownerrootLICENSEfac6/AGENTS/HANDOFF changes preserved. Manager sync/archive follows acceptance.

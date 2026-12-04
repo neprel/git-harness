@@ -7,7 +7,8 @@
         "main"
       ]
     },
-    "workflow_dispatch": {}
+    "workflow_dispatch": {},
+    "workflow_call": {}
   },
   "permissions": {
     "contents": "read"
@@ -24,13 +25,239 @@
   },
   "jobs": {
     "portable": {
-      "uses": "./.github/workflows/_portable.yml"
+      "name": "Portable ${{ matrix.os }} Python ${{ matrix.python }}",
+      "runs-on": "${{ matrix.os }}",
+      "timeout-minutes": 15,
+      "strategy": {
+        "fail-fast": false,
+        "matrix": {
+          "os": [
+            "ubuntu-latest",
+            "macos-15-intel"
+          ],
+          "python": [
+            "3.11",
+            "3.12",
+            "3.13"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "with": {
+            "version": "0.13.0",
+            "python-version": "${{ matrix.python }}",
+            "working-directory": "works",
+            "enable-cache": true,
+            "cache-dependency-glob": "uv.lock",
+            "require-checksums": true
+          }
+        },
+        {
+          "run": "uv sync --locked --dev"
+        },
+        {
+          "name": "Lint and requirement map",
+          "run": "uv run --locked ruff check src tests scripts\nuv run --locked ruff format --check src tests scripts\nuv run --locked python scripts/report_ci.py --requirements"
+        },
+        {
+          "name": "Portable tests and branch coverage",
+          "run": "uv run --locked pytest --junitxml=\"$RUNNER_TEMP/portable.xml\" --cov-report=\"json:$RUNNER_TEMP/coverage.json\""
+        },
+        {
+          "name": "Sanitized test report",
+          "if": "always()",
+          "run": "uv run --locked python scripts/report_ci.py --junit \"$RUNNER_TEMP/portable.xml\" --coverage \"$RUNNER_TEMP/coverage.json\" --output reports/portable.json"
+        },
+        {
+          "name": "Build and clean-install both distributions",
+          "run": "uv build\nuv run --locked python scripts/verify_distribution.py"
+        },
+        {
+          "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "if": "always()",
+          "with": {
+            "name": "portable-${{ matrix.os }}-${{ matrix.python }}-${{ github.run_attempt }}",
+            "path": "works/reports/*.json",
+            "if-no-files-found": "warn",
+            "retention-days": 7
+          }
+        }
+      ]
     },
-    "native-foundation": {
-      "uses": "./.github/workflows/_native-foundation.yml"
+    "workflow-lint": {
+      "runs-on": "ubuntu-latest",
+      "timeout-minutes": 5,
+      "steps": [
+        {
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "with": {
+            "version": "0.13.0",
+            "python-version": "3.12",
+            "working-directory": "works",
+            "enable-cache": true,
+            "cache-dependency-glob": "uv.lock",
+            "require-checksums": true
+          }
+        },
+        {
+          "run": "uv sync --locked --dev\nuv run --locked python scripts/lint_workflows.py"
+        }
+      ],
+      "name": "Workflow lint"
     },
-    "native-acceptance": {
-      "uses": "./.github/workflows/_native-acceptance.yml"
+    "native-versions": {
+      "name": "Native versions ${{ matrix.client }}",
+      "runs-on": "ubuntu-latest",
+      "timeout-minutes": 15,
+      "strategy": {
+        "fail-fast": false,
+        "matrix": {
+          "client": [
+            "codex",
+            "claude",
+            "opencode",
+            "pi"
+          ]
+        }
+      },
+      "env": {
+        "NATIVE_CLIENT": "${{ matrix.client }}"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "with": {
+            "version": "0.13.0",
+            "python-version": "3.12",
+            "working-directory": "works",
+            "enable-cache": true,
+            "cache-dependency-glob": "uv.lock",
+            "require-checksums": true
+          }
+        },
+        {
+          "name": "Prepare pinned data-only Docker image",
+          "run": "mkdir -p .native-tools\ncp \"$(command -v uv)\" .native-tools/uv\ncp \"$(command -v uvx)\" .native-tools/uvx\nuv --version\ndocker build --build-arg \"NATIVE_CLIENT=$NATIVE_CLIENT\" --file tests/native/Dockerfile.foundation --tag \"git-harness-native-foundation:$NATIVE_CLIENT\" ."
+        },
+        {
+          "name": "Verify pinned versions only inside audited offline Docker",
+          "run": "harness_container=$(docker create --network none --dns 127.0.0.1 --init --cpus 2 --memory 2g --pids-limit 256 --cap-drop ALL --cap-add SYS_PTRACE --security-opt no-new-privileges --workdir /workspace/works --entrypoint /usr/local/bin/uv \"git-harness-native-foundation:$NATIVE_CLIENT\" run --locked --offline --no-sync python scripts/run_native.py --inside --manifest /opt/native/manifest.json --client \"$NATIVE_CLIENT\" --suite foundation --report /tmp/native-foundation.json)\nfinish() {\n  harness_result=$?\n  trap - EXIT\n  harness_native_exit=$(docker inspect --format '{{.State.ExitCode}}' \"$harness_container\") || harness_result=1\n  if [ \"$harness_native_exit\" != 0 ]; then harness_result=1; fi\n  mkdir -p reports || harness_result=1\n  docker cp \"$harness_container:/tmp/native-foundation.json\" reports/native-foundation.json || harness_result=1\n  docker rm --force \"$harness_container\" >/dev/null || harness_result=1\n  if docker inspect \"$harness_container\" >/dev/null 2>&1; then harness_result=1; fi\n  exit \"$harness_result\"\n}\ntrap finish EXIT\ndocker start --attach \"$harness_container\""
+        },
+        {
+          "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "if": "always()",
+          "with": {
+            "name": "native-${{ matrix.client }}-${{ github.run_attempt }}",
+            "path": "works/reports/*.json",
+            "if-no-files-found": "warn",
+            "retention-days": 7
+          }
+        }
+      ]
+    },
+    "native-linux": {
+      "name": "Native Linux all five and one shared cycle",
+      "runs-on": "ubuntu-24.04-arm",
+      "timeout-minutes": 110,
+      "steps": [
+        {
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "with": {
+            "version": "0.13.0",
+            "python-version": "3.12",
+            "working-directory": "works",
+            "enable-cache": true,
+            "cache-dependency-glob": "uv.lock",
+            "require-checksums": true
+          }
+        },
+        {
+          "name": "Prepare pinned data-only Docker image",
+          "run": "uv sync --locked --dev\nuv run --locked python scripts/check_native_acceptance.py\nmkdir -p .native-tools\ncp \"$(command -v uv)\" .native-tools/uv\ncp \"$(command -v uvx)\" .native-tools/uvx\nuv --version\ndocker build --build-arg NATIVE_CLIENT=all --file tests/native/Dockerfile.foundation --tag git-harness-native-acceptance:all ."
+        },
+        {
+          "name": "Run each adapter once and the shared cycle once inside offline Docker",
+          "run": "harness_failed=0\nfor harness_case in codex claude opencode pi antigravity cycle; do\n  harness_client=$harness_case\n  harness_suite=acceptance\n  if [ \"$harness_case\" = cycle ]; then harness_client=codex; harness_suite=cycle; fi\n  export harness_case harness_client harness_suite\n  if bash -e <<'NATIVE_CASE'\nharness_container=$(docker create --network none --dns 127.0.0.1 --init --cpus 2 --memory 2g --pids-limit 256 --cap-drop ALL --cap-add SYS_PTRACE --cap-add NET_BIND_SERVICE --add-host api.anthropic.com:127.0.0.1 --add-host platform.claude.com:127.0.0.1 --security-opt no-new-privileges --workdir /workspace/works --entrypoint /usr/local/bin/uv git-harness-native-acceptance:all run --locked --offline --no-sync python scripts/run_native.py --inside --manifest /opt/native/manifest.json --client \"$harness_client\" --suite \"$harness_suite\" --report /tmp/native-acceptance.json)\nfinish() {\n  harness_result=$?\n  trap - EXIT\n  harness_native_exit=$(docker inspect --format '{{.State.ExitCode}}' \"$harness_container\") || harness_result=1\n  if [ \"$harness_native_exit\" != 0 ]; then harness_result=1; fi\n  mkdir -p reports || harness_result=1\n  docker cp \"$harness_container:/tmp/native-acceptance.json\" \"reports/native-acceptance-$harness_case.json\" || harness_result=1\n  docker rm --force \"$harness_container\" >/dev/null || harness_result=1\n  if docker inspect \"$harness_container\" >/dev/null 2>&1; then harness_result=1; fi\n  exit \"$harness_result\"\n}\ntrap finish EXIT\ndocker start --attach \"$harness_container\"\nNATIVE_CASE\n  then :; else harness_failed=1; fi\ndone\nexit \"$harness_failed\""
+        },
+        {
+          "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "if": "always()",
+          "with": {
+            "name": "native-acceptance-all-${{ github.run_attempt }}",
+            "path": "works/reports/*.json",
+            "if-no-files-found": "warn",
+            "retention-days": 7
+          }
+        }
+      ]
+    },
+    "native-macos": {
+      "name": "Native macOS all five and one shared cycle",
+      "runs-on": "macos-15-intel",
+      "timeout-minutes": 110,
+      "steps": [
+        {
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "uses": "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+          "with": {
+            "version": "0.13.0",
+            "python-version": "3.12",
+            "working-directory": "works",
+            "enable-cache": true,
+            "cache-dependency-glob": "uv.lock",
+            "require-checksums": true
+          }
+        },
+        {
+          "name": "Prepare existing renderer and all five pinned clients",
+          "run": "brew install tmux\nuv sync --locked --dev\nuv run --locked python scripts/check_native_acceptance.py\nuv run --locked python scripts/provision_native.py --destination \"$RUNNER_TEMP/git-harness-native\" --client all\nuv build\nuv pip install --python .venv/bin/python --no-deps --reinstall dist/*.whl\ntest \"$GITHUB_ACTIONS\" = true\ntest \"$RUNNER_OS\" = macOS\nprintf '%s\\n' '127.0.0.1 api.anthropic.com platform.claude.com' | sudo -n /usr/bin/tee -a /etc/hosts >/dev/null"
+        },
+        {
+          "name": "Run each adapter once and the shared cycle once under private macOS confinement",
+          "run": "harness_failed=0\nfor harness_case in codex claude opencode pi antigravity cycle; do\n  harness_client=$harness_case\n  harness_suite=acceptance\n  if [ \"$harness_case\" = cycle ]; then harness_client=codex; harness_suite=cycle; fi\n  if uv run --locked --no-sync python scripts/run_native.py --manifest \"$RUNNER_TEMP/git-harness-native/manifest.json\" --client \"$harness_client\" --suite \"$harness_suite\" --report \"reports/macos-native-acceptance-$harness_case.json\"; then\n    :\n  else\n    harness_failed=1\n  fi\ndone\nexit \"$harness_failed\""
+        },
+        {
+          "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "if": "always()",
+          "with": {
+            "name": "macos-native-acceptance-all-${{ github.run_attempt }}",
+            "path": "works/reports/macos-native-acceptance-*.json",
+            "if-no-files-found": "error",
+            "retention-days": 7
+          }
+        }
+      ]
     }
   }
 }
