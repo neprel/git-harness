@@ -60,7 +60,7 @@ uv run --locked python ../probes/TASK-016/check_portable_platform_exec_source.py
 For the ordinary LinuxARM expectation-input counter, use a coherent current
 installed runtime plus repository tests and run
 `uv run --locked python ../probes/TASK-016/check_mac_capability_expectations.py`.
-The same command at39e fails six stale assertions; no Native client is invoked.
+The counter against frozen39e test files fails six stale assertions; no Native client is invoked.
 Existing Linux image identity and accepted334e runtime wheel are recorded in cleanup.
 An initial container mixed copied source imports with an older installed runtime:
 two guard-dependent tests correctly refused it. Installing the exact accepted

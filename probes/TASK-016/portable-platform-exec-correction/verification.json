@@ -62,5 +62,11 @@
   "full_suite_build_or_hosted_replayed": false,
   "Native_invocations": 0,
   "cleanup": "owned network-none container normal driver0/removed/absence verified",
-  "open": "R5 current Native Claude failures remain uncorrected, fullCI39 staysFAIL; original source review before one coherent manager push. No Native/rerun/Release/tagpublish/settings."
+  "open": "R5 current Native Claude failures remain uncorrected, fullCI39 staysFAIL; original source review before one coherent manager push. No Native/rerun/Release/tagpublish/settings.",
+  "committed_source": "8e34453599f3ef3afd3090d1d0cbea028da386c3",
+  "clean_archive": {
+    "whole_controls": 5,
+    "pure_platform_predicates": 18,
+    "result_identical_to_worktree": true
+  }
 }
