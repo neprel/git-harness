@@ -1,3 +1,25 @@
+# CURRENT same-frame resume diagnostics +ordinaryONLY SOURCE READY review
+
+Managerauthorized diagnostic-only afteractual47234202727/importACCEPT9eb/
+ordinary1048FAIL. probes/TASK-028/claude-resume-diagnostics-implementation.md +
+verification/source/View/selectionJSON/scripts. Nohistoricalrows/subpredicate/
+timing inexistingraw/report. SAMEoneexistingassertionscreen captured; optional
+resume_history flags originaluser/reply/exact+3tokenpresence and ONLYfixed
+syntheticrows withboundednonalnumprefix/suffixwhitespace.6rows2048B/120chars512B/
+oversizeNone/no truncation/nooutsideconfigchat. Originalmatcher/assertion/input/
+deadlines exact, NO wait/query/callback/cosmeticrelax/asyncguess. Newnested9th
+field atbothbounds; FUTUREcollector ELEVENconstantsFOURpurehelpers+emitter,
+33numeric34bool/minima/3case4frame16KiB same; DONOTuseold10/3/8collectors.
+Macexistingexactselector -k test_owned_core_ordinary ONLY; default/allotherclient/
+suite/Linux/cycle scrub unchanged. Import9eb/Channelsc849/fourpasses NOreplay.
+4684PASS120.31s90.95%/127focus0.91/20new/Ruffformat5/mapworkflow/7ASTcontrols/
+3realViewactors/6actualWorkspaceconfinementpytest PASS. Runtimeunchanged/no
+rebuild; bfe59637/89b24523/111BOTH29dist acceptedbytes preserved. InitialTABtest/
+countersys.path/Rufffindings corrected/qualified. Next scopedcommit thennative
+ORIGINALreviewer+manager AFTERtaskupdate; coherentreview BEFOREordinaryactual.
+NoNative/developerpushdispatch/retry/acceptance; alloldcollectorsFINALIZED/
+priorFAILs/028WORK016held/fullClaudecyclegate/LICENSEfac6/ownerpeerintact.
+
 # CURRENT actual47234202727 FINAL importPASS accepted9eb26189 / ordinary1048FAIL
 
 Exact7b27dbc4fa6bb64364e4ffefc589017a96fcbd08 attempt1/Mac144708863118FAIL/

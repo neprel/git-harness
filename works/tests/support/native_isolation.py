@@ -110,6 +110,8 @@ def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -
             )
 
             projected = dict(observation)
+            if case == "claude-ordinary":
+                projected["resume_history"] = state.get("resume_history")
             if case in {"claude-ordinary", "claude-imported"}:
                 with suppress(Exception):
                     projected["cli_later_snapshot"] = later_message_snapshot(state)

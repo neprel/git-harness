@@ -372,9 +372,9 @@ def main(argv=None):
                 and not args.isolation_only
                 and args.client == "claude"
                 and args.suite == "acceptance"
-                and os.environ.get("PYTEST_ADDOPTS") == '-k "not test_channels_existing_tui"'
+                and os.environ.get("PYTEST_ADDOPTS") == '-k "test_owned_core_ordinary"'
             ):
-                workspace.environment["PYTEST_ADDOPTS"] = '-k "not test_channels_existing_tui"'
+                workspace.environment["PYTEST_ADDOPTS"] = '-k "test_owned_core_ordinary"'
             workspace.work = ROOT
             owned = Processes(workspace)
             timeout = 120

@@ -49,6 +49,7 @@ from tests.native.claude.failure_projection import (  # noqa: E402
     observe,
     observe_cli,
     observe_timeout,
+    resume_history_facts,
 )
 from tests.support.acceptance import claude_timing  # noqa: E402
 
@@ -1045,7 +1046,10 @@ class Scenario:
         assert resumed.launch_directory == first.launch_directory
         self.state["resume_label"] = resumed.owner.agent_id
         assert self.home == Path(json.loads(resumed.history_context)["home"])
-        assert resumed_content_visible(self.screen()["text"])
+        resume_screen = self.screen()
+        with suppress(Exception):
+            self.state["resume_history"] = resume_history_facts(resume_screen["text"])
+        assert resumed_content_visible(resume_screen["text"])
         assert HistoryStore(self.target).snapshot().events == prefix.events
         self.native_command("/clear")
         end = time.monotonic() + TIMING["wait"]

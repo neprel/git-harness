@@ -1,0 +1,35 @@
+{
+  "baseline": "7b27dbc4fa6bb64364e4ffefc589017a96fcbd08",
+  "full_suite": {
+    "passed": 4684,
+    "seconds": 120.31,
+    "coverage_percent": 90.95,
+    "native_deselected": 18,
+    "warnings": 61
+  },
+  "focused": {
+    "passed": 127,
+    "seconds": 0.91,
+    "new_tests": 20
+  },
+  "ruff_format_files": 5,
+  "acceptance_map_complete": true,
+  "workflow_lint_exit": 0,
+  "source_controls": 7,
+  "ordinary_View_counter_cases": 3,
+  "actual_Workspace_Processes_confinement_pytest_selection_cases": 6,
+  "selected_ordinary_cases": 1,
+  "deselected_accepted_cases": 2,
+  "pure_constants": 11,
+  "pure_helpers": 4,
+  "text_structured_fields": 9,
+  "numeric_schema": 33,
+  "boolean_schema": 34,
+  "runtime_unchanged": true,
+  "rebuild_needed": false,
+  "accepted_wheel_sha256": "bfe596373e3b96d099c833a688c4fcd4ba1e3c244fc188abbc5e7960f82e7e28",
+  "accepted_sdist_sha256": "89b2452361f10714465b7350e6a142b64a82548cb756eb8ea515f3541c6291a8",
+  "native_invocations": 0,
+  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "initial_counter_test_failures": "One TAB invalid-prefix expectation contradicted existing bounded whitespace contract; corrected test to invalid Unicode, producer unchanged. Source control initial sys.path omission fixed. Initial Ruff import/format fixed."
+}

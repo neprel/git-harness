@@ -77,6 +77,45 @@ _CHANNEL_WARNINGS = {
 }
 
 
+_RESUME_HISTORY_TOKENS = ("TASK012_CORE_世界", "exact second line", "TASK012_FIXED_REPLY")
+
+
+def _resume_history_line(line):
+    if not _consent_line(line):
+        return False
+    for token in _RESUME_HISTORY_TOKENS:
+        before, found, after = line.partition(token)
+        if (
+            found
+            and len(before) <= 16
+            and all(not character.isalnum() for character in before)
+            and (not after or after.isspace())
+        ):
+            return True
+    return False
+
+
+def resume_history_facts(text):
+    lines = text.splitlines()
+    first, second, reply = _RESUME_HISTORY_TOKENS
+    rendered = ["❯ " + first, "  " + second]
+    user = any(lines[index : index + 2] == rendered for index in range(len(lines)))
+    assistant = "● " + reply in lines
+    rows = [line for line in lines if _resume_history_line(line)]
+    return {
+        "at_resume_assertion": True,
+        "user_block_match": user,
+        "reply_row_match": assistant,
+        "exact_match": user and assistant,
+        "first_user_token_visible": first in text,
+        "second_user_token_visible": second in text,
+        "reply_token_visible": reply in text,
+        "token_rows": rows
+        if len(rows) <= 6 and sum(len(row.encode()) for row in rows) <= 2048
+        else None,
+    }
+
+
 def _channel_tag(line):
     if (
         type(line) is not str
@@ -304,6 +343,30 @@ def closed_text_facts(observation):
         )
     ):
         values["cli_later_snapshot"] = snapshot
+    history = observation.get("resume_history")
+    history_flags = {
+        "user_block_match",
+        "reply_row_match",
+        "exact_match",
+        "first_user_token_visible",
+        "second_user_token_visible",
+        "reply_token_visible",
+    }
+    if (
+        type(history) is dict
+        and set(history) == history_flags | {"at_resume_assertion", "token_rows"}
+        and history["at_resume_assertion"] is True
+        and all(type(history[key]) is bool for key in history_flags)
+        and history["exact_match"] == (history["user_block_match"] and history["reply_row_match"])
+        and (
+            history["token_rows"] is None
+            or type(history["token_rows"]) is list
+            and len(history["token_rows"]) <= 6
+            and all(_resume_history_line(line) for line in history["token_rows"])
+            and sum(len(line.encode()) for line in history["token_rows"]) <= 2048
+        )
+    ):
+        values["resume_history"] = history
     lines = observation.get("channel_helper_lines")
     if (
         type(lines) is list

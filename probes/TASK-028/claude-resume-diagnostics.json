@@ -1,0 +1,63 @@
+{
+  "observations": [
+    {
+      "case": "ASCII",
+      "facts": {
+        "at_resume_assertion": true,
+        "user_block_match": true,
+        "reply_row_match": true,
+        "exact_match": true,
+        "first_user_token_visible": true,
+        "second_user_token_visible": true,
+        "reply_token_visible": true,
+        "token_rows": [
+          "\u276f TASK012_CORE_\u4e16\u754c",
+          "  exact second line",
+          "\u25cf TASK012_FIXED_REPLY"
+        ]
+      },
+      "unchanged_original_matcher_result": true,
+      "normal_actor_exit": 0
+    },
+    {
+      "case": "NBSP",
+      "facts": {
+        "at_resume_assertion": true,
+        "user_block_match": false,
+        "reply_row_match": true,
+        "exact_match": false,
+        "first_user_token_visible": true,
+        "second_user_token_visible": true,
+        "reply_token_visible": true,
+        "token_rows": [
+          "\u276f\u00a0TASK012_CORE_\u4e16\u754c",
+          "  exact second line",
+          "\u25cf TASK012_FIXED_REPLY"
+        ]
+      },
+      "unchanged_original_matcher_result": false,
+      "normal_actor_exit": 0
+    },
+    {
+      "case": "missing-reply",
+      "facts": {
+        "at_resume_assertion": true,
+        "user_block_match": true,
+        "reply_row_match": false,
+        "exact_match": false,
+        "first_user_token_visible": true,
+        "second_user_token_visible": true,
+        "reply_token_visible": false,
+        "token_rows": [
+          "\u276f TASK012_CORE_\u4e16\u754c",
+          "  exact second line"
+        ]
+      },
+      "unchanged_original_matcher_result": false,
+      "normal_actor_exit": 0
+    }
+  ],
+  "native_invocations": 0,
+  "input_calls": 0,
+  "qualification": "Ordinary View rendering diagnostic only; no proof of historical Native text, whitespace cause or async repaint cause, and no acceptance matcher/wait change"
+}

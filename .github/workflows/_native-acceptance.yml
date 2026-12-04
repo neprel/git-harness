@@ -88,7 +88,7 @@
           "name": "Run the existing Claude cases under private macOS confinement",
           "run": "uv run --locked --no-sync python scripts/run_native.py --manifest \"$RUNNER_TEMP/git-harness-native/manifest.json\" --client claude --suite acceptance --report reports/macos-claude.json",
           "env": {
-            "PYTEST_ADDOPTS": "-k \"not test_channels_existing_tui\""
+            "PYTEST_ADDOPTS": "-k \"test_owned_core_ordinary\""
           }
         },
         {
