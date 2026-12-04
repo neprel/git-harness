@@ -58,7 +58,9 @@ progress test, LIMIT, stage allowlist, nonblocking reader and quotas.
 ## Source lead and limits
 
 Existing timings remain controller1089s/capsule1097s/runner1134s. The capsule has
-8s beyond the controller allowance. Cleanup candidates are the known-native and
+8s beyond the controller allowance; the controller ledger already includes a
+final25s term and four close allowances, so8s is not proved to be the sole cleanup
+budget. Cleanup candidates are the known-native and
 known-worker lists plus at most two active Core-child rows. Each still-live
 captured identity has declared terminate wait1s, then kill wait1s on timeout;
 there is no aggregate deadline in this block. Thus multiple live candidates

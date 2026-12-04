@@ -75,10 +75,17 @@
     "candidate_count_formula": "len(known_native)+len(known_workers)+at most2 active Core-child rows",
     "Darwin_declared_waits_per_candidate": "up to1s terminate wait +1s kill wait, only if captured identity still live",
     "retained_d7_candidate_count_live_count_wait_count": null,
-    "qualification": "No aggregate cleanup deadline in this block; source wait allowance could exceed8s for multiple live candidates, but actual list/live/wait counts and blocked call were not retained. This is a source lead, not a proven hosted cause. No timing change selected."
+    "qualification": "No aggregate cleanup deadline in this block; source wait allowance could exceed8s for multiple live candidates, but actual list/live/wait counts and blocked call were not retained. This is a source lead, not a proven hosted cause. No timing change selected.",
+    "controller_ledger_final_additive_term_seconds": 25,
+    "extra_reserve_not_sole_cleanup_budget": "The existing controller source ledger already includes final+25s and four close allowances. The additional8s capsule reserve is not proved to be the sole cleanup budget; no mismatch/cause is established."
   },
   "Native_invocations": 0,
   "full_suite_build_newCI_or_Release_replayed": false,
   "owner_root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
-  "remaining": "Original coherent diagnostic-source review before any manager push/new current CI. Current d7 CI stays failed/d922; old collect scripts finalized."
+  "remaining": "Original coherent diagnostic-source review before any manager push/new current CI. Current d7 CI stays failed/d922; old collect scripts finalized.",
+  "committed_source": "2e60c7b1e5d2df201db246b18cb800d4dc0d941d",
+  "clean_archive": {
+    "six_whole_source_controls_identical": true,
+    "read_only_Git_history_pointer": true
+  }
 }
