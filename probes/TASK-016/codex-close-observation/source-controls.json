@@ -1,0 +1,17 @@
+{
+  "baseline": "f52d5afd10c098ce251c0025ef4c096c23054b79",
+  "source_SHA256": {
+    "finish": "090b571ff1c4fe745cbf712ad7e90ff47d7c6186004d78175f8703c1eebf8553",
+    "closed_controller_details": "9c41e3bd522e33fd61db55f4606a255a12027d7836cbfee3c4873517dee72866",
+    "controller_details": "e59ae30b077f47e3687d90e6d11541d7a7a5286246b5888deec7e0e2de293871"
+  },
+  "checks": {
+    "one_shared_remaining_close_deadline_exact_same_quit_and_one_Enter_after_fresh_echo": true,
+    "original_exit_owner_TUI_timer_endpoint_guards_and_remaining_worker_wait_tail_exact": true,
+    "all_other_controller_startup_messages_history_main_cleanup_queries_signals_exports_final_gates_exact": true,
+    "closed_last_view_exit_presence_None_expected_fixed_warning_and_input_flags_only_no_raw_data": true,
+    "original_progress_writer_reader_quotas_and_prior_unit_oracles_unchanged": true,
+    "runtime_cycle_renderer_provider_pins_workflows_specs_deps_committed_root_LICENSE_exact": true
+  },
+  "Native_invocations": 0
+}

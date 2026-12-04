@@ -1,0 +1,97 @@
+{
+  "task": "TASK-016",
+  "baseline": "f52d5afd10c098ce251c0025ef4c096c23054b79",
+  "scope": "Selected minimum fixture quit-echo observation +existing lastview close metadata, not historical cause or demonstrated Native timeout fix",
+  "source_sha256": {
+    "works/tests/native/codex/controller.py": "5f455244ac199267a5cfdb00b7f10fb419aa5138d80fac85e3221d7077834096",
+    "works/tests/support/codex_progress.py": "f2bc541f684ffa4964ed2681654ff11a9e84a77696056464105a8d5acff4e1b5",
+    "works/tests/unit/test_codex_progress.py": "d1b6867167ca33e8ac36ee1f9b61d0478f84a151c6517ac1d4545ed99046a3ad"
+  },
+  "focused": {
+    "Mac": {
+      "passed": 270,
+      "seconds": 2.86,
+      "skipped": 0
+    },
+    "Linux": {
+      "passed": 269,
+      "Darwin_kernel_deselected": 1,
+      "seconds": 1.3,
+      "skipped": 0
+    }
+  },
+  "progress_module_cases": 59,
+  "new_unit_cases_since_f52": 12,
+  "ordinary_PTY_counter_each_OS": {
+    "cases": 21,
+    "baseline_legacy_actual_View_methods": 7,
+    "accepted_cycle_enter_wait_controlled_screen": 7,
+    "current_actual_View_methods": 7,
+    "modes": [
+      "immediate",
+      "delayed",
+      "chunked",
+      "ANSI-chunked",
+      "missing echo",
+      "unexpected5/expected0",
+      "expected5/observed5"
+    ],
+    "current_passes_delayed_chunked_ANSI": true,
+    "missing_echo_no_Enter": true,
+    "unexpected5_not_accepted": true,
+    "expected5_still_accepted": true,
+    "all_children_reaped": true,
+    "hosted_cause_not_inferred": true,
+    "counter_remaining_budget_seconds": 1.0,
+    "real_fixture_close_cap_unchanged": 35
+  },
+  "counter_setup_corrections": [
+    "First accepted-cycle AST namespace lacked sys used only for wait-call-site diagnostic; repaired, finally reaped actor",
+    "Tracked os proxy initially omitted WNOHANG constant; repaired, finally reaped actor",
+    "Chunked actor commits two split output fragments with deterministic pump-gated readiness; no wall-clock flakiness relied upon"
+  ],
+  "source_controls": 6,
+  "checks": {
+    "ruff": {
+      "exit": 0
+    },
+    "format": {
+      "exit": 0
+    },
+    "acceptance-map": {
+      "exit": 0
+    },
+    "requirements": {
+      "exit": 0
+    }
+  },
+  "input_order": [
+    "single /quit write",
+    "existing pump +fresh captured text, existing ANSI/OSC stripping pattern",
+    "one Enter only after echo and live root",
+    "same shared close end for wait and original worker-end checks"
+  ],
+  "preserved": [
+    "original exit expected0 or5 assert",
+    "owner/TUI absence",
+    "timer shutdown proof/deadline",
+    "socket/endpoint removal",
+    "remaining main/cleanup/original final gates",
+    "35 close/1089controller/1097capsule/1134runner",
+    "all runtime/specs/workflows/pins/dependencies/provider/capture/cycle code"
+  ],
+  "closed_prior_new_fields": [
+    "last_view.exit +derived exit_known, preserving missing vsstoredNone",
+    "last_view.expected_exit",
+    "fixed three warning-presence flags from existing transcript only",
+    "quit_echo_observed and quit_enter_sent booleans"
+  ],
+  "privacy": "No identities/PID/birth/session/path/transcript/message/raw errors exported; always incomplete/no top-levelsuccess",
+  "Native_invocations": 0,
+  "fullsuite_build_or_newCI_replayed": false,
+  "collection_only": "4803/4821 tests collected (18 deselected) in 0.66s",
+  "Linux_future_expected_portable": 4797,
+  "root_owner_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "current_actual_gate": "f52 run47297996500 FAIL independentlyd1bc; 22byteequals, oldcollectors finalized, do not mutate oldfacts",
+  "remaining": "Original coherent source/focused review before manager selects next head. No developer Native/rerun/push/Release."
+}

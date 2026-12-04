@@ -1,0 +1,411 @@
+{
+  "baseline": "f52d5afd10c098ce251c0025ef4c096c23054b79",
+  "current_source_sha256": "5f455244ac199267a5cfdb00b7f10fb419aa5138d80fac85e3221d7077834096",
+  "cases": [
+    {
+      "approach": "legacy",
+      "mode": "immediate",
+      "expected_exit": 0,
+      "accepted": true,
+      "early_Enter_observed": false,
+      "legacy_recorded_exit": 0,
+      "counter_forced_cleanup": false,
+      "accepted_cycle_actions": [],
+      "writes_hex": [
+        "2f71756974",
+        "0d"
+      ],
+      "current_close_fields": {}
+    },
+    {
+      "approach": "legacy",
+      "mode": "delayed",
+      "expected_exit": 0,
+      "accepted": false,
+      "early_Enter_observed": true,
+      "legacy_recorded_exit": null,
+      "counter_forced_cleanup": true,
+      "accepted_cycle_actions": [],
+      "writes_hex": [
+        "2f71756974",
+        "0d"
+      ],
+      "current_close_fields": {}
+    },
+    {
+      "approach": "legacy",
+      "mode": "chunked",
+      "expected_exit": 0,
+      "accepted": false,
+      "early_Enter_observed": true,
+      "legacy_recorded_exit": null,
+      "counter_forced_cleanup": true,
+      "accepted_cycle_actions": [],
+      "writes_hex": [
+        "2f71756974",
+        "0d"
+      ],
+      "current_close_fields": {}
+    },
+    {
+      "approach": "legacy",
+      "mode": "ansi",
+      "expected_exit": 0,
+      "accepted": false,
+      "early_Enter_observed": true,
+      "legacy_recorded_exit": null,
+      "counter_forced_cleanup": true,
+      "accepted_cycle_actions": [],
+      "writes_hex": [
+        "2f71756974",
+        "0d"
+      ],
+      "current_close_fields": {}
+    },
+    {
+      "approach": "legacy",
+      "mode": "missing",
+      "expected_exit": 0,
+      "accepted": false,
+      "early_Enter_observed": true,
+      "legacy_recorded_exit": null,
+      "counter_forced_cleanup": true,
+      "accepted_cycle_actions": [],
+      "writes_hex": [
+        "2f71756974",
+        "0d"
+      ],
+      "current_close_fields": {}
+    },
+    {
+      "approach": "legacy",
+      "mode": "exit5",
+      "expected_exit": 0,
+      "accepted": false,
+      "early_Enter_observed": false,
+      "legacy_recorded_exit": 5,
+      "counter_forced_cleanup": false,
+      "accepted_cycle_actions": [],
+      "writes_hex": [
+        "2f71756974",
+        "0d"
+      ],
+      "current_close_fields": {}
+    },
+    {
+      "approach": "legacy",
+      "mode": "exit5",
+      "expected_exit": 5,
+      "accepted": true,
+      "early_Enter_observed": false,
+      "legacy_recorded_exit": 5,
+      "counter_forced_cleanup": false,
+      "accepted_cycle_actions": [],
+      "writes_hex": [
+        "2f71756974",
+        "0d"
+      ],
+      "current_close_fields": {}
+    },
+    {
+      "approach": "accepted-cycle-enter",
+      "mode": "immediate",
+      "expected_exit": 0,
+      "accepted": true,
+      "early_Enter_observed": false,
+      "legacy_recorded_exit": null,
+      "counter_forced_cleanup": false,
+      "accepted_cycle_actions": [
+        "typed",
+        "echo observed",
+        "Enter sent"
+      ],
+      "writes_hex": [
+        "2f71756974",
+        "0d"
+      ],
+      "current_close_fields": {}
+    },
+    {
+      "approach": "accepted-cycle-enter",
+      "mode": "delayed",
+      "expected_exit": 0,
+      "accepted": true,
+      "early_Enter_observed": false,
+      "legacy_recorded_exit": null,
+      "counter_forced_cleanup": false,
+      "accepted_cycle_actions": [
+        "typed",
+        "echo observed",
+        "Enter sent"
+      ],
+      "writes_hex": [
+        "2f71756974",
+        "0d"
+      ],
+      "current_close_fields": {}
+    },
+    {
+      "approach": "accepted-cycle-enter",
+      "mode": "chunked",
+      "expected_exit": 0,
+      "accepted": true,
+      "early_Enter_observed": false,
+      "legacy_recorded_exit": null,
+      "counter_forced_cleanup": false,
+      "accepted_cycle_actions": [
+        "typed",
+        "echo observed",
+        "Enter sent"
+      ],
+      "writes_hex": [
+        "2f71756974",
+        "0d"
+      ],
+      "current_close_fields": {}
+    },
+    {
+      "approach": "accepted-cycle-enter",
+      "mode": "ansi",
+      "expected_exit": 0,
+      "accepted": true,
+      "early_Enter_observed": false,
+      "legacy_recorded_exit": null,
+      "counter_forced_cleanup": false,
+      "accepted_cycle_actions": [
+        "typed",
+        "echo observed",
+        "Enter sent"
+      ],
+      "writes_hex": [
+        "2f71756974",
+        "0d"
+      ],
+      "current_close_fields": {}
+    },
+    {
+      "approach": "accepted-cycle-enter",
+      "mode": "missing",
+      "expected_exit": 0,
+      "accepted": false,
+      "early_Enter_observed": false,
+      "legacy_recorded_exit": null,
+      "counter_forced_cleanup": true,
+      "accepted_cycle_actions": [],
+      "writes_hex": [
+        "2f71756974"
+      ],
+      "current_close_fields": {}
+    },
+    {
+      "approach": "accepted-cycle-enter",
+      "mode": "exit5",
+      "expected_exit": 0,
+      "accepted": false,
+      "early_Enter_observed": false,
+      "legacy_recorded_exit": null,
+      "counter_forced_cleanup": false,
+      "accepted_cycle_actions": [
+        "typed",
+        "echo observed",
+        "Enter sent"
+      ],
+      "writes_hex": [
+        "2f71756974",
+        "0d"
+      ],
+      "current_close_fields": {}
+    },
+    {
+      "approach": "accepted-cycle-enter",
+      "mode": "exit5",
+      "expected_exit": 5,
+      "accepted": true,
+      "early_Enter_observed": false,
+      "legacy_recorded_exit": null,
+      "counter_forced_cleanup": false,
+      "accepted_cycle_actions": [
+        "typed",
+        "echo observed",
+        "Enter sent"
+      ],
+      "writes_hex": [
+        "2f71756974",
+        "0d"
+      ],
+      "current_close_fields": {}
+    },
+    {
+      "approach": "current-source",
+      "mode": "immediate",
+      "expected_exit": 0,
+      "accepted": true,
+      "early_Enter_observed": false,
+      "legacy_recorded_exit": 0,
+      "counter_forced_cleanup": false,
+      "accepted_cycle_actions": [],
+      "writes_hex": [
+        "2f71756974",
+        "0d"
+      ],
+      "current_close_fields": {
+        "expected_close_exit": 0,
+        "quit_echo_observed": true,
+        "quit_enter_sent": true,
+        "close_warnings": {
+          "owner_stop_warning": false,
+          "final_sync_warning": false,
+          "shutdown_uncertain_warning": false
+        }
+      }
+    },
+    {
+      "approach": "current-source",
+      "mode": "delayed",
+      "expected_exit": 0,
+      "accepted": true,
+      "early_Enter_observed": false,
+      "legacy_recorded_exit": 0,
+      "counter_forced_cleanup": false,
+      "accepted_cycle_actions": [],
+      "writes_hex": [
+        "2f71756974",
+        "0d"
+      ],
+      "current_close_fields": {
+        "expected_close_exit": 0,
+        "quit_echo_observed": true,
+        "quit_enter_sent": true,
+        "close_warnings": {
+          "owner_stop_warning": false,
+          "final_sync_warning": false,
+          "shutdown_uncertain_warning": false
+        }
+      }
+    },
+    {
+      "approach": "current-source",
+      "mode": "chunked",
+      "expected_exit": 0,
+      "accepted": true,
+      "early_Enter_observed": false,
+      "legacy_recorded_exit": 0,
+      "counter_forced_cleanup": false,
+      "accepted_cycle_actions": [],
+      "writes_hex": [
+        "2f71756974",
+        "0d"
+      ],
+      "current_close_fields": {
+        "expected_close_exit": 0,
+        "quit_echo_observed": true,
+        "quit_enter_sent": true,
+        "close_warnings": {
+          "owner_stop_warning": false,
+          "final_sync_warning": false,
+          "shutdown_uncertain_warning": false
+        }
+      }
+    },
+    {
+      "approach": "current-source",
+      "mode": "ansi",
+      "expected_exit": 0,
+      "accepted": true,
+      "early_Enter_observed": false,
+      "legacy_recorded_exit": 0,
+      "counter_forced_cleanup": false,
+      "accepted_cycle_actions": [],
+      "writes_hex": [
+        "2f71756974",
+        "0d"
+      ],
+      "current_close_fields": {
+        "expected_close_exit": 0,
+        "quit_echo_observed": true,
+        "quit_enter_sent": true,
+        "close_warnings": {
+          "owner_stop_warning": false,
+          "final_sync_warning": false,
+          "shutdown_uncertain_warning": false
+        }
+      }
+    },
+    {
+      "approach": "current-source",
+      "mode": "missing",
+      "expected_exit": 0,
+      "accepted": false,
+      "early_Enter_observed": false,
+      "legacy_recorded_exit": null,
+      "counter_forced_cleanup": true,
+      "accepted_cycle_actions": [],
+      "writes_hex": [
+        "2f71756974"
+      ],
+      "current_close_fields": {
+        "expected_close_exit": 0,
+        "quit_echo_observed": false,
+        "quit_enter_sent": false,
+        "close_warnings": {
+          "owner_stop_warning": false,
+          "final_sync_warning": false,
+          "shutdown_uncertain_warning": false
+        }
+      }
+    },
+    {
+      "approach": "current-source",
+      "mode": "exit5",
+      "expected_exit": 0,
+      "accepted": false,
+      "early_Enter_observed": false,
+      "legacy_recorded_exit": 5,
+      "counter_forced_cleanup": false,
+      "accepted_cycle_actions": [],
+      "writes_hex": [
+        "2f71756974",
+        "0d"
+      ],
+      "current_close_fields": {
+        "expected_close_exit": 0,
+        "quit_echo_observed": true,
+        "quit_enter_sent": true,
+        "close_warnings": {
+          "owner_stop_warning": false,
+          "final_sync_warning": false,
+          "shutdown_uncertain_warning": false
+        }
+      }
+    },
+    {
+      "approach": "current-source",
+      "mode": "exit5",
+      "expected_exit": 5,
+      "accepted": true,
+      "early_Enter_observed": false,
+      "legacy_recorded_exit": 5,
+      "counter_forced_cleanup": false,
+      "accepted_cycle_actions": [],
+      "writes_hex": [
+        "2f71756974",
+        "0d"
+      ],
+      "current_close_fields": {
+        "expected_close_exit": 5,
+        "quit_echo_observed": true,
+        "quit_enter_sent": true,
+        "close_warnings": {
+          "owner_stop_warning": false,
+          "final_sync_warning": false,
+          "shutdown_uncertain_warning": false
+        }
+      }
+    }
+  ],
+  "all_children_reaped": true,
+  "fixture_close_cap_unchanged": 35,
+  "counter_remaining_clamped_to": 1.0,
+  "Native_invocations": 0,
+  "qualification": "Exact View legacy methods and accepted cycle enter/wait with ordinary PTY actor and controlled screen boundary. Delayed/chunked echo model is not proof of the hosted Native cause or its missing actual exit."
+}

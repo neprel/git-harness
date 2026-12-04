@@ -1,3 +1,27 @@
+# CURRENT TASK016 Codexclose observation SOURCE READY; f52actualFAILd1bc retained
+
+probes/TASK-016/codex-close-observation/README+verification/source6. Managerexit/
+expected/None/warningmetadata+realViewcounter scope. 12legacy-vscycleactors showed
+0.2sleep/earlyEnter fails delayed/chunked; cycletyped/echo/Enterpasses, missing/non0
+stillrefused. Selectedminimumfreshcapturedtext ANSI/OSC stripped viaexistingpump,
+ONE/quit thenEnteronlyecho+live, SAMEsharedremaining35end beforetyping/no reset.
+No newrenderer/querymechanism/keys/messages/bounds, originalpostexitowner/TUI/timer/
+endpoint+remainingcontroller/cleanup/finaloracles exact. Priorlastviewexitknown/None/
+missing+expected+3fixedwarningpresence+inputbools closed/incomplete/notPASS.
+Mac270P2.86/Linux269P1.30+1Darwindeselect0skip/progress59cases12new;21PTYcountercases
+EACHOS old/cycle/current immediate/delayed/chunk/ANSI/missing/unexpected5/expected5.
+Allordinarychildrenreaped/currenthashesmatch/containerremovedabsent. Ruffformat334/
+map/deps/6sourcecontrolsPASS. CollectionMac4803/Linuxexpected4797. Commit+cleanarchive
+then ORIGINALcoherentsource review beforemanagernexthead. Not hostedcause/timeoutfix.
+Currentf52CI47297996500 finalFAIL13jobs12P1MacFAIL, Linux12NativeP/Mac11P+Codexouter
+1134exit4 no testcount. Actualpriorfirsta.finish677->403expected0; actualexitunretained
+inoldrun, owner/timerchecks404/405unreached; views1 cmds6 native2 worker1forced0PREloop,
+main4title1unknown0. d1bc independentlyNOTACCEPTED/22byteequal; oldD7causeunknown6main.
+All /tmp/task016-save-main39-ci.py +main-d7a +main-f52 collectors FINALIZED NEVERrun.
+No newNative/replay/CI/push/Release/tagpublish/settings, TASK016WORK/releaseopen,
+ownerLICENSEfac6/AGENTS/managerHANDOFF untouched. Counterinitialsys/WNOHANGsetup fixed
+andactorsreaped; no oracleweakening. Exactsource/datalimits preserved.
+
 # CURRENT TASK016 f52 fullCI FINALFAIL savedONCE; firsta.finish exit assertion nowknown
 
 Run47297996500 exactf52d5afd10c098ce251c0025ef4c096c23054b79 attempt1push complete:

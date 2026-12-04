@@ -7,6 +7,7 @@ import json
 import os
 import platform
 import pty
+import re
 import runpy
 import select
 import signal
@@ -390,16 +391,33 @@ class View:
     def finish(self, expected=0):
         checkpoint(OUT, "controller", "normal_close")
         global active
-        os.write(self.master, b"/quit")
-        self.pump()
-        time.sleep(0.2)
-        os.write(self.master, b"\r")
+        self.state["expected_close_exit"] = expected
+        self.state["quit_echo_observed"] = False
+        self.state["quit_enter_sent"] = False
         limit = time.monotonic() + remaining(TIMING["close"])
+        mark = len(self.transcript)
+        os.write(self.master, b"/quit")
+        while self.status is None and time.monotonic() < limit:
+            self.pump()
+            fresh = re.sub(rb"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)", b"", self.transcript[mark:])
+            fresh = re.sub(rb"\x1b\[[0-?]*[ -/]*[@-~]", b"", fresh)
+            if b"/quit" in fresh:
+                self.state["quit_echo_observed"] = True
+                break
+        if self.state["quit_echo_observed"] and self.status is None:
+            os.write(self.master, b"\r")
+            self.state["quit_enter_sent"] = True
         while self.status is None and time.monotonic() < limit:
             self.pump()
         self.state["exit"] = (
             os.waitstatus_to_exitcode(self.status) if self.status is not None else None
         )
+        self.state["close_warnings"] = {
+            "owner_stop_warning": b"Codex original-owner worker stop failed" in self.transcript,
+            "final_sync_warning": b"Codex final history sync failed" in self.transcript,
+            "shutdown_uncertain_warning": b"Codex shutdown is uncertain" in self.transcript,
+        }
+        assert self.state["quit_echo_observed"] and self.state["quit_enter_sent"]
         assert self.state["exit"] == expected, self.state
         assert process_alive(self.owner.process) is False and process_alive(self.tui) is False
         timer_alive = process_alive(self.timer) if self.timer is not None else False

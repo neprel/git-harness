@@ -11,6 +11,196 @@ import pytest
 from tests.support import codex_progress as progress
 
 
+@pytest.mark.parametrize("code", [None, 0, 5, -9])
+def test_last_view_exit_is_distinct_from_missing_and_has_no_identity(code):
+    state = {
+        "result": "failed",
+        "views": [
+            {
+                "exit": code,
+                "expected_close_exit": 0,
+                "pid": 123,
+                "target": "PRIVATE",
+                "close_warnings": {
+                    "owner_stop_warning": True,
+                    "final_sync_warning": False,
+                    "shutdown_uncertain_warning": False,
+                    "private": "PRIVATE",
+                },
+            }
+        ],
+    }
+    value = progress.controller_details(state)
+    assert value["last_view"] == {
+        "exit": code,
+        "exit_known": code is not None,
+        "expected_exit": 0,
+        "warnings": {
+            "owner_stop_warning": True,
+            "final_sync_warning": False,
+            "shutdown_uncertain_warning": False,
+        },
+    }
+    assert progress.closed_controller_details(value) == value
+    assert "PRIVATE" not in json.dumps(value) and "pid" not in json.dumps(value)
+
+
+def test_absent_exit_is_not_fabricated_as_observed_none_or_success():
+    value = progress.controller_details({"views": [{"expected_close_exit": 0}]})
+    assert value["last_view"] == {"expected_exit": 0}
+    assert "exit" not in value["last_view"] and "exit_known" not in value["last_view"]
+
+
+def test_invalid_exit_expected_and_warning_values_stay_unknown():
+    assert (
+        progress.closed_controller_details(
+            {
+                "last_view": {
+                    "exit": True,
+                    "exit_known": True,
+                    "expected_exit": False,
+                    "warnings": {"owner_stop_warning": "PRIVATE", "private": True},
+                },
+            }
+        )
+        == {}
+    )
+    assert progress.closed_controller_details({"last_view": {"exit": 256}}) == {}
+
+
+@pytest.mark.parametrize("actual,expected", [(None, 0), (5, 0), (0, 0), (5, 5)])
+def test_actual_finish_records_exit_expectation_and_existing_warning_flags_before_assert(
+    tmp_path, actual, expected
+):
+    import ast
+    import copy
+    import re
+    from types import SimpleNamespace
+
+    source = Path(__file__).resolve().parents[1] / "native/codex/controller.py"
+    cls = next(
+        n
+        for n in ast.parse(source.read_text()).body
+        if isinstance(n, ast.ClassDef) and n.name == "View"
+    )
+    fn = copy.deepcopy(
+        next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "finish")
+    )
+    index = next(
+        i
+        for i, n in enumerate(fn.body)
+        if isinstance(n, ast.Assert) and ast.unparse(n.test) == "self.state['exit'] == expected"
+    )
+    fn.body = fn.body[: index + 1]
+    clock = [0.0]
+    view = SimpleNamespace(
+        master=123,
+        state={},
+        status=None,
+        transcript=bytearray(
+            b"Codex original-owner worker stop failed\n"
+            b"Codex final history sync failed\nCodex shutdown is uncertain\n"
+        ),
+    )
+
+    def pump():
+        clock[0] += 0.1
+        if actual is not None and b"\r" in writes:
+            view.status = actual << 8
+
+    view.pump = pump
+    writes = []
+
+    def write(fd, raw):
+        writes.append(raw)
+        if raw == b"/quit":
+            view.transcript.extend(raw)
+
+    scope = {
+        "re": re,
+        "checkpoint": lambda *args: None,
+        "OUT": tmp_path,
+        "os": SimpleNamespace(
+            write=write,
+            waitstatus_to_exitcode=os.waitstatus_to_exitcode,
+        ),
+        "time": SimpleNamespace(
+            monotonic=lambda: clock[0], sleep=lambda delay: clock.__setitem__(0, clock[0] + delay)
+        ),
+        "remaining": lambda cap: min(cap, 1),
+        "TIMING": {"close": 35},
+    }
+    exec(compile(ast.Module(body=[fn], type_ignores=[]), str(source), "exec"), scope)
+    if actual == expected:
+        scope["finish"](view, expected)
+    else:
+        with pytest.raises(AssertionError):
+            scope["finish"](view, expected)
+    value = progress.controller_details({"views": [view.state]})["last_view"]
+    assert value["exit"] == actual and value["expected_exit"] == expected
+    assert value["exit_known"] is (actual is not None)
+    assert set(value["warnings"]) == {
+        "owner_stop_warning",
+        "final_sync_warning",
+        "shutdown_uncertain_warning",
+    }
+    assert all(value["warnings"].values())
+    assert writes == [b"/quit", b"\r"]
+
+
+@pytest.mark.parametrize("premature", [None, 5])
+def test_old_quit_text_or_premature_exit_cannot_trigger_enter_without_fresh_echo(
+    tmp_path, premature
+):
+    import ast
+    import copy
+    import re
+    from types import SimpleNamespace
+
+    source = Path(__file__).resolve().parents[1] / "native/codex/controller.py"
+    cls = next(
+        n
+        for n in ast.parse(source.read_text()).body
+        if isinstance(n, ast.ClassDef) and n.name == "View"
+    )
+    fn = copy.deepcopy(
+        next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "finish")
+    )
+    index = next(
+        i
+        for i, n in enumerate(fn.body)
+        if isinstance(n, ast.Assert) and ast.unparse(n.test) == "self.state['exit'] == expected"
+    )
+    fn.body = fn.body[: index + 1]
+    clock, writes = [0.0], []
+    view = SimpleNamespace(master=123, state={}, status=None, transcript=bytearray(b"old /quit\n"))
+
+    def pump():
+        clock[0] += 0.1
+        if premature is not None:
+            view.status = premature << 8
+
+    view.pump = pump
+    scope = {
+        "re": re,
+        "checkpoint": lambda *args: None,
+        "OUT": tmp_path,
+        "os": SimpleNamespace(
+            write=lambda fd, raw: writes.append(raw),
+            waitstatus_to_exitcode=os.waitstatus_to_exitcode,
+        ),
+        "time": SimpleNamespace(monotonic=lambda: clock[0]),
+        "remaining": lambda cap: min(cap, 0.4),
+        "TIMING": {"close": 35},
+    }
+    exec(compile(ast.Module(body=[fn], type_ignores=[]), str(source), "exec"), scope)
+    with pytest.raises(AssertionError):
+        scope["finish"](view)
+    assert writes == [b"/quit"] and view.state["quit_echo_observed"] is False
+    assert view.state["quit_enter_sent"] is False
+    assert view.state["exit"] == premature and clock[0] <= 0.4
+
+
 def test_precleanup_projection_retains_failure_site_and_counts_without_private_state():
     private = "PRIVATE_SESSION_PID_TOKEN_TRANSCRIPT_MESSAGE"
     state = {

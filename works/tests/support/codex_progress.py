@@ -85,6 +85,31 @@ def closed_controller_details(value):
         }
         if valid:
             details["counts"] = valid
+    view = value.get("last_view")
+    if type(view) is dict:
+        valid = {}
+        if "exit" in view and (
+            view["exit"] is None or type(view["exit"]) is int and -255 <= view["exit"] <= 255
+        ):
+            valid.update(exit=view["exit"], exit_known=view["exit"] is not None)
+        expected = view.get("expected_exit")
+        if type(expected) is int and -255 <= expected <= 255:
+            valid["expected_exit"] = expected
+        for key in ("quit_echo_observed", "quit_enter_sent"):
+            if type(view.get(key)) is bool:
+                valid[key] = view[key]
+        warnings = view.get("warnings")
+        if type(warnings) is dict:
+            flags = {
+                key: flag
+                for key, flag in warnings.items()
+                if key in {"owner_stop_warning", "final_sync_warning", "shutdown_uncertain_warning"}
+                and type(flag) is bool
+            }
+            if flags:
+                valid["warnings"] = flags
+        if valid:
+            details["last_view"] = valid
     return details
 
 
@@ -111,6 +136,17 @@ def controller_details(report):
         for key in ("views", "commands", "known_native", "known_workers", "forced_cleanup")
         if type(value := report.get(key)) is list
     }
+    views = report.get("views")
+    if type(views) is list and views and type(views[-1]) is dict:
+        view = views[-1]
+        details["last_view"] = {"expected_exit": view.get("expected_close_exit")}
+        if "exit" in view:
+            details["last_view"]["exit"] = view["exit"]
+        if "close_warnings" in view:
+            details["last_view"]["warnings"] = view["close_warnings"]
+        for key in ("quit_echo_observed", "quit_enter_sent"):
+            if key in view:
+                details["last_view"][key] = view[key]
     return closed_controller_details(details)
 
 
