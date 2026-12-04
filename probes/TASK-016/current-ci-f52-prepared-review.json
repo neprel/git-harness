@@ -1,0 +1,33 @@
+{
+  "reviewer": "reviewer/1",
+  "run": 47297996500,
+  "head": "f52d5afd10c098ce251c0025ef4c096c23054b79",
+  "event": "push",
+  "attempt": 1,
+  "branch": "main",
+  "workflow": ".github/workflows/ci.yml",
+  "status_at_read": "in_progress",
+  "jobs": 13,
+  "source_works_and_workflows_exact_accepted2e60c7b1": true,
+  "prepared_once_collector": "/tmp/task016-review-ci-47297996500.py",
+  "collector_sha256": "770e3daa574d0cb8d07b2daeeb6fcfe0a1245118b2e4cd665406cb2eeaaa0489",
+  "collector_executed": false,
+  "raw_or_artifact_collection_started": false,
+  "completion_required_before_collection": true,
+  "no_old_head_evidence_reuse": true,
+  "expected_portable_tests": {
+    "Mac": 4791,
+    "Linux": 4785
+  },
+  "expected_deselected": {
+    "Mac": 18,
+    "Linux": 24
+  },
+  "expected_native_tests_each_OS": 12,
+  "expected_artifact_groups": 12,
+  "expected_reports": 22,
+  "optional_Codex_prior_validator": "Exact closed_controller_details + STAGES AST only with re; incomplete true, scope/stage allowlist, bounded counts, prior projection identity and JSON roundtrip. No Native/producer imports or synthetic test result.",
+  "old_failed_evidence_preserved": true,
+  "Native_invocations": 0,
+  "workflow_dispatches": 0
+}

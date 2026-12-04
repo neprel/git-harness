@@ -1,3 +1,17 @@
+CURRENT TASK016 NEWCI47297996500 exactf52d5afd10c098ce251c0025ef4c096c23054b79
+push/main/attempt1 INPROGRESS/13jobs independentlyverified;works/githubexact
+accepted2e60c7b1 inclOC66ea/Codexpriordiagnostic. probes/TASK-016/current-ci-f52-
+prepared-review.json. Fresh /tmp/task016-review-ci-47297996500.py PREPARED
+UNEXECUTED untilwholeCIcomplete/outputdirabsent/no rawZIPfetched/no oldheadreuse.
+ExpectedMac4791/Linux4785 portable/18vs24deselect/12NativeeachOS/12groups22reports.
+Freshscriptvalidatesoptionalprogress/controllerprior viaexactclosed_controller_
+details+STAGES ASTonlyre/incomplete/scope/stages/countbounds/idempotenceJSONroundtrip.
+Priorpassednotfinalresult/diagnosticnotfix. IfcompleteexecutecollectorONCE then
+assessallreports/pins/provenance/counts/private0600raw, notstatusalone. Old39/d7
+FAIL+collectorsFINALIZEDNEVERrerun. TASK016WORKunaccepted/noRelease untilmanager
+onebuildonlyafterexactCIgreen. No reviewerNative/push/dispatch/newsource/tagpublish.
+TaskappendUNSTAGEDpeerinclude/ownerLICENSEfac6andpeerchangespreserved.
+
 CURRENT TASK016 CodexDIAGNOSTIC2e60c7b1/evidence127e5347 ACCEPTEDsourcefocused
 ONLY: probes/TASK-016/codex-prior-independent-review.md/json. OwnMac258P3.47/
 Linux257P1Darwindeselect1.29/0skip;47progress14new;2ordinaryactualfinallyblocked
