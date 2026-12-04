@@ -1,0 +1,60 @@
+{
+  "task": "TASK-016",
+  "reviewer": "reviewer/1",
+  "run": 47276396343,
+  "head": "39e6798dbbd407892260c53bac65bedf000efa7d",
+  "job": 144851075424,
+  "job_name": "Portable ubuntu-latest Python 3.12",
+  "job_conclusion": "failure",
+  "artifact": 15813177622,
+  "artifact_name": "portable-ubuntu-latest-3.12-1",
+  "ZIP_sha256": "b308eb2d350c74120bd454639b1256d7f0e7497e94f4dadcdf9441af18246d14",
+  "ZIP_bytes": 268,
+  "raw_bytes": 72064,
+  "raw_sha256": "6c3bc3f4ea0949ec4d1f64932fdfd29a32d1d1b7fcdea4af01ea3ced0aa65060",
+  "raw_mode": "0600",
+  "failed_nodes": [
+    "tests/unit/test_claude_channel_native_suite.py::test_controller_refuses_host_before_native_lookup_or_pty"
+  ],
+  "summary": [
+    "2026-12-04T05:49:22.3058936Z     expected = json.loads(self.output.joinpath(\"current-runtime.json\").read_text())",
+    "2026-12-04T05:49:22.3061213Z self = PosixPath('/tmp/pytest-of-runner/pytest-0/test_controller_refuses_host_b0/current-runtime.json')",
+    "2026-12-04T05:49:22.3063896Z E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-runner/pytest-0/test_controller_refuses_host_b0/current-runtime.json'",
+    "2026-12-04T05:49:22.6222341Z SKIPPED [1] tests/unit/test_claude_darwin_metadata.py:196: actual Darwin system ps primitive",
+    "2026-12-04T05:49:22.6222697Z SKIPPED [2] tests/unit/test_claude_darwin_native_fixture.py:105: Darwin known-process kernel status",
+    "2026-12-04T05:49:22.6223033Z SKIPPED [1] tests/unit/test_codex_darwin_writer.py:128: actual Darwin libproc primitive",
+    "2026-12-04T05:49:22.6223371Z SKIPPED [1] tests/unit/test_process_file_capture.py:17: actual Mac capture and known-holder exit status",
+    "2026-12-04T05:49:22.6223731Z SKIPPED [1] tests/unit/test_tmux_darwin_tty.py:103: actual Darwin BSDINFO and outside-session PTY",
+    "2026-12-04T05:49:22.6224481Z FAILED tests/unit/test_claude_channel_native_suite.py::test_controller_refuses_host_before_native_lookup_or_pty - FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-runner/pytest-0/test_controller_refuses_host_b0/current-runtime.json'",
+    "2026-12-04T05:49:22.6225095Z ===== 1 failed, 4718 passed, 6 skipped, 18 deselected in 129.89s (0:02:09) ====="
+  ],
+  "report": {
+    "tests": 4725,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 6,
+    "branch_coverage": 85.68577648766328,
+    "commit": "39e6798dbbd407892260c53bac65bedf000efa7d"
+  },
+  "workflow_status": "still in progress at collection",
+  "Native_local_calls": 0,
+  "dispatches": 0,
+  "report_sha256": "5a96281f65a6a9a0ab31dad9431c689e4665571b5dc65ef6d5231a99c17f526a",
+  "verdict": "Exact39e Linux Python3.12 portable release gate NOT ACCEPTED; full CI still pending",
+  "findings": [
+    {
+      "id": "R1",
+      "file": "works/tests/unit/test_claude_channel_native_suite.py",
+      "line": 603,
+      "issue": "Negative host fixture mocks Darwin but not machine; Linux x86_64 satisfies approved Darwin Intel guard and reaches missing runtime fixture. Pin an actually unsupported OS/arch pair in test, preserve runtime guard."
+    },
+    {
+      "id": "R2",
+      "file": "works/tests/conftest.py",
+      "line": 41,
+      "issue": "Six Darwin primitive cases skipped on Linux by five skipif functions; existing session policy intentionally fails on any skip. Correct explicit OS applicability/selection without weakening skip-fatal or Native gates."
+    }
+  ],
+  "partial_cache": "/tmp/task016-review-linux312",
+  "full_CI_collector": "/tmp/task016-review-ci-47276396343.py (prepared, unexecuted; reuse sealed partial cache)"
+}
