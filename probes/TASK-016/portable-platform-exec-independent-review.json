@@ -1,0 +1,119 @@
+{
+  "reviewer": "reviewer/1",
+  "task": "TASK-016",
+  "source": "8e34453599f3ef3afd3090d1d0cbea028da386c3",
+  "evidence_only_followup": "ba59642f",
+  "baseline": "51cfa94fe65944b0104d8a27ed62d52458ef03a1",
+  "verdict": "R3/R4 source correction accepted narrowly; TASK-016 and exact CI remain unaccepted",
+  "macOS": {
+    "passed": 256,
+    "seconds": 4.82,
+    "skipped": 0,
+    "environment": "fresh external locked/copy venv in immutable Git archive"
+  },
+  "Linux": {
+    "passed": 256,
+    "seconds": 5.23,
+    "skipped": 0,
+    "network": "none",
+    "image": "git-harness-task018-readonly-reply:current",
+    "entrypoint": "/bin/sh",
+    "uv": "run --locked --no-sync",
+    "runtime_wheel_sha256": "334e67d27cf2fb40efb35daf03f609a4daf3e9faaa4c13b6b8eec4b28ddb0f09",
+    "installation": "offline no-deps reinstall in disposable container, no source PYTHONPATH",
+    "test_snapshot": "read-only exact8e344535 snapshot",
+    "cleanup": "docker run --rm exited0"
+  },
+  "module_local_MacIntel_model": {
+    "passed": 6,
+    "seconds": 0.3,
+    "actual_kernel": "Linux aarch64",
+    "qualification": "test expectation inputs only, not Darwin kernel execution",
+    "warning": "read-only snapshot cache write refused; no result failure"
+  },
+  "ordinary_actor_counter": {
+    "each_OS_actors": 4,
+    "all_normal_exit0": true,
+    "accepted": [
+      "nominal",
+      "rewritten-argv0"
+    ],
+    "rejected": [
+      "different-tail",
+      "foreign-executable with spoofed Python argv0"
+    ],
+    "qualification": "Python/cat actors, no Native client or framework launcher replay"
+  },
+  "whole_source_checks": {
+    "baseline": "51cfa94fe65944b0104d8a27ed62d52458ef03a1",
+    "checks": {
+      "whole_six_test_modules_match_only_explicit_approved_platform_expectations_and_Python_exec_identity_checks": true,
+      "common_functional_assertions_requests_history_prefixes_and_negative_flows_unchanged": true,
+      "PID_birth_parent_initialized_stdio_cwd_environment_postready_failure_and_capture_oracles_unchanged": true,
+      "all_runtime_native_fixtures_guards_callbacks_queries_inputs_pins_provider_protocol_wire_deadlines_workflows_specs_deps_exact": true,
+      "existing_source_platform_gates_match_explicit_supported_and_unsupported_pairs_18_pure_predicates": true
+    },
+    "platform_rows": [
+      {
+        "system": "linux",
+        "machine": "x86_64",
+        "unchanged_source_gates": {
+          "opencode": true,
+          "pi": false,
+          "antigravity": false
+        }
+      },
+      {
+        "system": "linux",
+        "machine": "aarch64",
+        "unchanged_source_gates": {
+          "opencode": true,
+          "pi": true,
+          "antigravity": true
+        }
+      },
+      {
+        "system": "linux",
+        "machine": "arm64",
+        "unchanged_source_gates": {
+          "opencode": true,
+          "pi": false,
+          "antigravity": true
+        }
+      },
+      {
+        "system": "darwin",
+        "machine": "x86_64",
+        "unchanged_source_gates": {
+          "opencode": true,
+          "pi": true,
+          "antigravity": true
+        }
+      },
+      {
+        "system": "darwin",
+        "machine": "arm64",
+        "unchanged_source_gates": {
+          "opencode": false,
+          "pi": false,
+          "antigravity": false
+        }
+      },
+      {
+        "system": "win32",
+        "machine": "AMD64",
+        "unchanged_source_gates": {
+          "opencode": false,
+          "pi": false,
+          "antigravity": false
+        }
+      }
+    ],
+    "Native_invocations": 0,
+    "qualification": "Pure existing source gates and fake test expectations, not execution on modeled kernels or a broadened native support claim."
+  },
+  "ruff_changed_six_Python_modules": "PASS",
+  "Native_client_invocations": 0,
+  "dispatches": 0,
+  "full_suite_builds": 0
+}
