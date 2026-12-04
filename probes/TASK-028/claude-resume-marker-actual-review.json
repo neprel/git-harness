@@ -1,0 +1,86 @@
+{
+  "reviewer": "reviewer/1",
+  "run": 47239923355,
+  "attempt": 1,
+  "head": "53d976085d048f99b0bd572a516ec057d07289be",
+  "workflow_id": 438026375,
+  "event": "workflow_dispatch",
+  "conclusion": "success",
+  "Mac_job": 144728640020,
+  "Mac_conclusion": "success",
+  "Linux_skipped_job": 144728641246,
+  "artifact": 15791242356,
+  "ZIP_bytes": 530,
+  "ZIP_sha256": "04aae571f8cbe0dd6d9608267eba71a84c5c0a802b2e05a35557fca23d240cc1",
+  "report_sha256": "23099a34b80c402c492c0c79855e18734189729c2a3ebc5a4a606f1a48448af2",
+  "raw_bytes": 35655,
+  "raw_sha256": "f81ad8c837e72a6f137846deb3a3aff8218a8df762b7336cb4ccbd36ccc0dde4",
+  "raw_mode": "0o600",
+  "raw_path": "/tmp/task028-review-marker-actual.raw",
+  "stdout_records": 0,
+  "exact_pure_text_validator_both_boundaries": true,
+  "exact_executed_emitter_projection_matches": true,
+  "pure_constants": 11,
+  "pure_helpers": 4,
+  "pytest_lines": [
+    "2026-12-04T01:03:33.0568640Z 1 passed, 2 deselected in 132.35s (0:02:12)"
+  ],
+  "report": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "failure_facts": [],
+    "observations": [],
+    "client": "claude",
+    "suite": "acceptance",
+    "exit": 0,
+    "platform": "darwin",
+    "architecture": "x86_64",
+    "os_release": "24.6.0",
+    "pin": {
+      "version": "2.1.295",
+      "sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c",
+      "lock_sha256": "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b"
+    },
+    "node": {
+      "version": "22.19.0",
+      "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+      "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+    }
+  },
+  "Native_client_invocations_by_reviewer": 0,
+  "verdict": "Qualified ordinary Claude subcase ACCEPTED; qualified Mac Claude component complete by composition; shared cycle and task pending",
+  "actual_selected_tests": 1,
+  "actual_deselected_tests": 2,
+  "closed_progress": ".",
+  "pytest_summary": "1 passed, 2 deselected in 132.35s",
+  "report_byte_equal_peer": true,
+  "text_structured_field_schema": 9,
+  "stdout_numeric_schema": 33,
+  "stdout_boolean_schema": 34,
+  "failure_payload_available": false,
+  "qualified_Claude_component": {
+    "ordinary": {
+      "review": "this review",
+      "run": 47239923355,
+      "source": "53d976085d048f99b0bd572a516ec057d07289be"
+    },
+    "imported": {
+      "review": "9eb26189",
+      "run": 47234202727,
+      "source": "7b27dbc4fa6bb64364e4ffefc589017a96fcbd08"
+    },
+    "Channels": {
+      "review": "c8493ec7",
+      "run": 47212874287,
+      "source": "22889b185db8ed238ccac40cd9e1281dfac5ec72"
+    }
+  },
+  "limits": [
+    "Success counts/selection/progress and exact positive source oracles; no separate individual successful receipt/subcase report retained.",
+    "Zero failure facts/stdout records; pure validator/emitter compiled and zero-output projection agrees, no diagnostic payload exists to inspect.",
+    "Pinned Darwin Intel configured mock-TUI mode only; no blanket attachment/all-mode/all-architecture claims.",
+    "Shared cycle and TASK-028 remain pending; TASK-016 held."
+  ]
+}

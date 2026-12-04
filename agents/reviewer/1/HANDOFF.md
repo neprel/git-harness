@@ -1,5 +1,21 @@
 # Current reviewer handoff
 
+CURRENT qualifiedordinary actual47239923355 exact53d97608 ACCEPTED: probes
+claude-resume-marker-actual-review.md/json+case-status. Mac144728640020SUCCESS/
+Linux144728641246skip/art15791242356ZIP530SHA04aae571/peerbyteequal/raw0600 35655
+SHAf81ad8c8/dot/1PASS2deselected132.35/exit0/nofailerror skip. Exactsource manifest/
+selector/counts verified;0failurefacts/stdout/noindividualsuccess receipts.
+Positiveoracles wholefreshdelivery-reply-busyrefusal/sync/normalfresh0/timerdeath/
+coldresumedhistory+canonical equality/clearSID+originalownerrefusal/resumenormal0/
+finalprefix/noforcedcleanup/knownremaining[]/2mockrequests. With import9eb and
+Channelsc849, qualifiedMacClaude component COMPLETE at recordedpin/mode/OSlimits.
+Do not inventall3same-run or arbitrarymode/signalorder proof. Fouradapters preserved.
+Sharedallfivecycle now eligible manager coordinatedactual, NOTACCEPTED;028WORK016held.
+PriorFAIL/sourcehistory/ownerpeerLICENSE intact. TaskappendUNSTAGED peerinclude.
+Reviewercollector /tmp/task028-review-marker-actual.py FINALIZED NEVERrerun.
+No reviewerproduct/Native/cycledispatch/taskclosure/ownerapproval. Awaitmanagercycle
+scope/actualsubmission; review queues otherwise empty.
+
 CURRENT SOURCE ACCEPTED99d7ed2f assistantmarker minorfixtureclarification: probes
 claude-resume-marker-review.md/json+source/View JSONs. Freshlockedexternalvenv
 4690PASS126.50s90.95%/157focus0.66/Ruffformat3/mapworkflow7source4View PASS.

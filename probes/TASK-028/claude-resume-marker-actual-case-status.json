@@ -1,0 +1,30 @@
+{
+  "manifest_nodes": [
+    "tests/native/test_claude.py::test_owned_core_ordinary",
+    "tests/native/test_claude.py::test_channels_existing_tui",
+    "tests/native/test_claude.py::test_imported_core_context"
+  ],
+  "selected": [
+    "tests/native/test_claude.py::test_owned_core_ordinary"
+  ],
+  "deselected": [
+    "tests/native/test_claude.py::test_channels_existing_tui",
+    "tests/native/test_claude.py::test_imported_core_context"
+  ],
+  "progress": ".",
+  "counts_match": true,
+  "failed_nodes": [],
+  "peer_report_byte_equal": true,
+  "positive_case_acceptance_from_exact_selection_progress_counts_and_source_enforced_oracles": true,
+  "separate_success_receipts_retained": false,
+  "executed_source_sha256": {
+    "works/tests/native/test_claude.py": "c674819a31ac2a234e30b9697aa6a0172c9a29844df256e1ea4410808ebd11f0",
+    "works/tests/native/claude/controller.py": "358d067b120e92a8e33da6debe9cbeabbbb8be7c70ded092615a866820ba0488",
+    "works/tests/native/claude/capsule.py": "0b838bd7c03d7915eb405e52c638355658c078aa69e482b9410ac7ab5ece754f",
+    "works/tests/support/acceptance.py": "c85dd861ec90ccdd8873bc9da642361d92eb1ec4cd924a18e30e7842128c9050",
+    "works/scripts/run_native.py": "c16bb40c420bf7eefc5736396e9b612e64588fae94f868b93045a91e7607df73",
+    ".github/workflows/_native-acceptance.yml": "6625e1f306b1cc42927b814d1ecee0393352b1d6bde89043908ebf09dc81debf"
+  },
+  "failure_diagnostic_stdout_records": 0,
+  "failure_diagnostic_payload_available": false
+}
