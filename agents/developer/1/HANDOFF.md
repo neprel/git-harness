@@ -1,3 +1,27 @@
+# CURRENT minimum Pi cycle probe/pump SOURCE READY original review
+
+Managerauthorized focusedordinarycounter+test-onlycorrection aftercycleFAILa3bd0a64.
+probes/TASK-028/cycle-pi-probe-pump-implementation.md +verification/sourcecontrols/
+initialJSON/finalcounterJSON/scripts. Frozenactualc97 Cycle.current/receiving_idle
++actualCycle.View/ordinaryNode26ARM syntheticSDK+actualextension/CoreRPC:1MiBstdout
+original15s oneprobeUNKNOWN/currentNone; acceptedstandalonewrapper ANDcorrected
+ACTUALCycle returnSAMEsession/idle/SAME15s; wrongownerunknownboth.5actorsnormal0/
+workersjoined/socketremoved/inputwrites0. Descriptor/adapterboundary controlled,
+NOTactualPiSDK/Intelplatform/hostedcauseproof. Initialfrozenhashmatchesfailedsource.
+ImplementationONLYPi receivingprobe reusesacceptedunchanged singleview helper
+claude.controller._with_pty_pump; no newthreadhelper/framework. Boundcallback+
+ProbeRequest originalorder/args/budget once; otherharness sync/Claude/result/current/
+guards exact. Callbackonce/main-onlypump/exactreturn/SAMEerror/precedence/join
+semantics; no newquery/input/deadline/retry. WholeASTrestore6controls proves
+allruntime/RPC/extension/standalone/helper/profiles/pins/provider/wire/timings
+1362-1427-1542/Mac50/Linux110/runner/workflow/schema/specs unchanged.
+4705PASS121.18s90.95%/280focus8.67/12new/Ruffformat2/mapworkflow/6controls5NodePASS.
+Runtimeexact/no rebuild/bfe59637+89b24523/111BOTH29dist. Next scopedcommit/task then
+nativeORIGINALreviewer+manager, coherentSOURCEreview BEFOREmanagerONEcyclesuccessor.
+Current47243278851 remainsFAILa3/forcedcleanupTRUE/rootcauseUNKNOWN; alloldNative
+collectorsFINALIZED/no componentcasereplay. Fivecomponentacceptances/priorFAILs/
+028WORK016held/no supportpromotion/LICENSEfac6/ownerpeerpreserved.
+
 # CURRENT ONE Mac sharedcycle47243278851 FINALFAIL154.73s Pi initialcurrent wait
 
 Exactc97eafea57e4e71efca99d17fbe1538362d1059e attempt1/Mac144739207389FAIL/

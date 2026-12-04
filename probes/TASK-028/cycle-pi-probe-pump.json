@@ -1,0 +1,110 @@
+{
+  "baseline": "c97eafea57e4e71efca99d17fbe1538362d1059e",
+  "baseline_controller_sha256": "57835fab07fe75d75ca495c4a35147074603ca23d65f97546f6310ab7971b46b",
+  "standalone_controller_sha256": "313ee14f66c047be4ed53aea2fc35a63f39bae54451c135f8ee2fbc5b28c5630",
+  "observations": [
+    {
+      "case": "original-cycle",
+      "Node": "26.12.1",
+      "same_actual_Cycle_current_receiving_idle": true,
+      "controlled_registration_and_adapter_boundary": true,
+      "actual_Core_protocol_and_extension_snapshot_rpc": true,
+      "returned_same_session": false,
+      "last_probe": {
+        "harness": "pi",
+        "available": null,
+        "activity": "unknown"
+      },
+      "callback_calls": 1,
+      "callback_timeout_seconds": 15,
+      "all_workers_joined": true,
+      "pump_input_writes": 0,
+      "synthetic_stdout_bytes": 1048797,
+      "normal_actor_exit": 0,
+      "owned_socket_removed": true
+    },
+    {
+      "case": "accepted-standalone-wrapper",
+      "Node": "26.12.1",
+      "same_actual_Cycle_current_receiving_idle": true,
+      "controlled_registration_and_adapter_boundary": true,
+      "actual_Core_protocol_and_extension_snapshot_rpc": true,
+      "returned_same_session": true,
+      "last_probe": {
+        "harness": "pi",
+        "available": true,
+        "activity": "idle"
+      },
+      "callback_calls": 1,
+      "callback_timeout_seconds": 15,
+      "all_workers_joined": true,
+      "pump_input_writes": 0,
+      "synthetic_stdout_bytes": 1048820,
+      "normal_actor_exit": 0,
+      "owned_socket_removed": true
+    },
+    {
+      "case": "wrong-owner-with-wrapper",
+      "Node": "26.12.1",
+      "same_actual_Cycle_current_receiving_idle": true,
+      "controlled_registration_and_adapter_boundary": true,
+      "actual_Core_protocol_and_extension_snapshot_rpc": true,
+      "returned_same_session": false,
+      "last_probe": {
+        "harness": "pi",
+        "available": null,
+        "activity": "unknown"
+      },
+      "callback_calls": 1,
+      "callback_timeout_seconds": 15,
+      "all_workers_joined": true,
+      "pump_input_writes": 0,
+      "synthetic_stdout_bytes": 206,
+      "normal_actor_exit": 0,
+      "owned_socket_removed": true
+    },
+    {
+      "case": "corrected-cycle",
+      "Node": "26.12.1",
+      "same_actual_Cycle_current_receiving_idle": true,
+      "controlled_registration_and_adapter_boundary": true,
+      "actual_Core_protocol_and_extension_snapshot_rpc": true,
+      "returned_same_session": true,
+      "last_probe": {
+        "harness": "pi",
+        "available": true,
+        "activity": "idle"
+      },
+      "callback_calls": 1,
+      "callback_timeout_seconds": 15,
+      "all_workers_joined": true,
+      "pump_input_writes": 0,
+      "synthetic_stdout_bytes": 1048820,
+      "normal_actor_exit": 0,
+      "owned_socket_removed": true
+    },
+    {
+      "case": "wrong-owner-corrected-cycle",
+      "Node": "26.12.1",
+      "same_actual_Cycle_current_receiving_idle": true,
+      "controlled_registration_and_adapter_boundary": true,
+      "actual_Core_protocol_and_extension_snapshot_rpc": true,
+      "returned_same_session": false,
+      "last_probe": {
+        "harness": "pi",
+        "available": null,
+        "activity": "unknown"
+      },
+      "callback_calls": 1,
+      "callback_timeout_seconds": 15,
+      "all_workers_joined": true,
+      "pump_input_writes": 0,
+      "synthetic_stdout_bytes": 206,
+      "normal_actor_exit": 0,
+      "owned_socket_removed": true
+    }
+  ],
+  "Native_client_invocations": 0,
+  "qualification": "ordinary local Node26 ARM synthetic SDK, actual extension/Core RPC and actual Cycle/View methods; controlled descriptor/adapter facts, not Native Pi/hosted causal or platform acceptance proof",
+  "actual_controller_sha256": "33022351540daaf48abc55622e4095cf20a257cd2b526629d4c363656dab80bb"
+}

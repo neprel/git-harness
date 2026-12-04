@@ -3,7 +3,11 @@
 Preparation by developer/1, not acceptance or support promotion. Task stays WORK;
 TASK-016 held. Original ordinary actual47239923355 is qualified ACCEPTEDbc8c3e1c, completing
 the recorded Claude component with import9eb and Channelsc849. Manager selects
-any cycle actual after exact cycle-workflow source acceptance.
+any successor cycle after focused fixture correction source acceptance. Workflow
+source c97eafea was accepted; first actual47243278851 is NOT ACCEPTEDa3bd0a64
+at Pi initial-current wait. Current ordinary counter reproduces a Pi probe/PTY
+pump gap; focused test-only correction awaits source review, not historical
+cause attribution or task acceptance.
 
 | TASK-028 criterion | Retained evidence | Remaining condition before final submission |
 |---|---|---|

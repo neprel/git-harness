@@ -38,6 +38,7 @@ from git_harness.session import (
 from tests.native.antigravity.oracle import consent as gemini_consent
 from tests.native.antigravity.oracle import input_equals
 from tests.native.claude.channel_controller import View as ClaudeView
+from tests.native.claude.controller import _with_pty_pump
 from tests.native.cycle_profiles import prepare, seed_source
 from tests.native.cycle_protocol import ORDER, REPLIES, USERS
 from tests.native.cycle_provider import provider
@@ -405,8 +406,10 @@ class Cycle:
                 "status": observed.status,
             }
             return observed.status == "idle"
-        state = HARNESSES[native.harness].probe(
-            ProbeRequest(native, self.positive_timeout(), registration_path=self.target.path)
+        probe = HARNESSES[native.harness].probe
+        request = ProbeRequest(native, self.positive_timeout(), registration_path=self.target.path)
+        state = (
+            _with_pty_pump(self.view, probe, request) if native.harness == "pi" else probe(request)
         )
         if isinstance(state, ProbeResult):
             self.report["last_probe"] = {

@@ -1,0 +1,33 @@
+{
+  "baseline": "c97eafea57e4e71efca99d17fbe1538362d1059e",
+  "initial_counter_commit": "fa12a322",
+  "full_suite": {
+    "passed": 4705,
+    "seconds": 121.18,
+    "coverage_percent": 90.95,
+    "native_deselected": 18,
+    "warnings": 61
+  },
+  "focused": {
+    "passed": 280,
+    "seconds": 8.67,
+    "new_cases": 12
+  },
+  "source_controls": 6,
+  "ordinary_Node_counter_cases": 5,
+  "ruff_format_files": 2,
+  "acceptance_map_complete": true,
+  "workflow_lint_exit": 0,
+  "runtime_unchanged": true,
+  "rebuild_needed": false,
+  "accepted_wheel_sha256": "bfe596373e3b96d099c833a688c4fcd4ba1e3c244fc188abbc5e7960f82e7e28",
+  "accepted_sdist_sha256": "89b2452361f10714465b7350e6a142b64a82548cb756eb8ea515f3541c6291a8",
+  "callback_calls_each": 1,
+  "callback_timeout_seconds": 15,
+  "pump_input_writes": 0,
+  "all_counter_actors_normal_exit_zero": true,
+  "all_workers_joined": true,
+  "Native_client_invocations": 0,
+  "historical_hosted_cause_proven": false,
+  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}

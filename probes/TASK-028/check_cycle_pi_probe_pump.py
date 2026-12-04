@@ -30,8 +30,8 @@ pi_path=Path('tests/native/pi/controller.py')
 accepted_helper=next(n for n in ast.parse(pi_path.read_text()).body if isinstance(n,ast.FunctionDef) and n.name=='_with_pty_pump')
 actor=Path(__file__).with_name('pi_rpc_pty_actor.mjs').resolve()
 rows=[]
-cases=[('original-cycle',False,True,False),('accepted-standalone-wrapper',True,True,False),('wrong-owner-with-wrapper',True,False,True)]
-for name,pumped,flood,wrong in cases:
+cases=[('original-cycle',False,True,False,False),('accepted-standalone-wrapper',True,True,False,False),('wrong-owner-with-wrapper',True,False,True,False),('corrected-cycle',False,True,False,True),('wrong-owner-corrected-cycle',False,False,True,True)]
+for name,pumped,flood,wrong,actual in cases:
  with tempfile.TemporaryDirectory(prefix='gh-cycle-pi-probe-',dir='/tmp') as directory:
   root=Path(directory).resolve();node=shutil.which('node');assert node
   view=cycle.View([node,str(actor),str(root)],{'PATH':os.environ['PATH'],'TERM':'xterm-256color','NODE_NO_WARNINGS':'1'},root)
@@ -69,18 +69,20 @@ for name,pumped,flood,wrong in cases:
     original=namespace['Cycle'].__new__(namespace['Cycle']);original.__dict__.update(case.__dict__)
     if flood:send('flood',chunks=16);wait_file('output-start',False);time.sleep(.05)
     active[0]=True
-    try:result=original.current('pi')
+    try:
+     invoked=case if actual else original
+     result=invoked.current('pi')
     finally:active[0]=False
    assert len(calls)==1 and not writes
-   assert (result is session) if pumped and not wrong else result is None
+   assert (result is session) if (pumped or actual) and not wrong else result is None
    assert all(not worker.is_alive() for worker in workers if worker is not threading.current_thread())
    if flood:wait_file('output-done',True)
    send('quit');until=time.monotonic()+5
    while view.status is None:assert time.monotonic()<until;view.pump()
    assert view.status==0 and not (root/'socket').exists()
    amount=len(view.output);assert not view.close();view.master=-1
-   rows.append({'case':name,'Node':ready['node'],'same_actual_Cycle_current_receiving_idle':True,'controlled_registration_and_adapter_boundary':True,'actual_Core_protocol_and_extension_snapshot_rpc':True,'returned_same_session':result is session,'last_probe':original.report.get('last_probe'),'callback_calls':len(calls),'callback_timeout_seconds':calls[0].timeout,'all_workers_joined':True,'pump_input_writes':len(writes),'synthetic_stdout_bytes':amount,'normal_actor_exit':0,'owned_socket_removed':True})
+   rows.append({'case':name,'Node':ready['node'],'same_actual_Cycle_current_receiving_idle':True,'controlled_registration_and_adapter_boundary':True,'actual_Core_protocol_and_extension_snapshot_rpc':True,'returned_same_session':result is session,'last_probe':invoked.report.get('last_probe'),'callback_calls':len(calls),'callback_timeout_seconds':calls[0].timeout,'all_workers_joined':True,'pump_input_writes':len(writes),'synthetic_stdout_bytes':amount,'normal_actor_exit':0,'owned_socket_removed':True})
   finally:
    if view.master>=0:
     with contextlib.suppress(Exception):view.close()
-print(json.dumps({'baseline':BASE,'baseline_controller_sha256':hashlib.sha256(old).hexdigest(),'standalone_controller_sha256':hashlib.sha256(pi_path.read_bytes()).hexdigest(),'observations':rows,'Native_client_invocations':0,'qualification':'ordinary local Node26 ARM synthetic SDK, actual extension/Core RPC and actual Cycle/View methods; controlled descriptor/adapter facts, not Native Pi/hosted causal or platform acceptance proof'},indent=2))
+print(json.dumps({'baseline':BASE,'baseline_controller_sha256':hashlib.sha256(old).hexdigest(),'actual_controller_sha256':hashlib.sha256(Path(cycle.__file__).read_bytes()).hexdigest(),'standalone_controller_sha256':hashlib.sha256(pi_path.read_bytes()).hexdigest(),'observations':rows,'Native_client_invocations':0,'qualification':'ordinary local Node26 ARM synthetic SDK, actual extension/Core RPC and actual Cycle/View methods; controlled descriptor/adapter facts, not Native Pi/hosted causal or platform acceptance proof'},indent=2))
