@@ -14,7 +14,7 @@ Exactselectedtest/capsule/controller positiveoracles nowallPASS inclsameSIDresum
 history/canonicalequality/clearSID/originalownerrefusal/resumenormalexit0/final
 prefix/sourceSID/timerdeath/no forcedcleanup/knownremaining[]/2mockrequests.
 Noindividualsuccessreceipts retained, no all-mode/architecture/wholeTask/cycle
-claim. First scopedcommit/task thennativeORIGINALreviewer+manager exactresult.
+claim. Exact9cc74426 deliverednative VERIFIEDoriginalreviewer+manager AFTERtaskupdate.
 Awaitindependentactualassessment/managernextscope; no newsource/extratests/
 Native/developerpushdispatch/retry/selfacceptance. Import9eb/Channelsc849/four
 components NOreplay;priorFAIL/oldfalseflags/sourceacceptances preserved.
