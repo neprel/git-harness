@@ -1,3 +1,25 @@
+# CURRENT ordinaryactual47239923355 FINAL PASS132.35s awaitingindependentreview
+
+Exact53d976085d048f99b0bd572a516ec057d07289be attempt1/Mac144728640020SUCCESS/
+Linux144728641246directskip.1selected1PASS2acceptedcasesdeselected/0failures/
+errors/skips/exit0. probes/TASK-028/hosted-intel-claude-resume-marker/result.md
++mapping/selection/agreement/metadata-route. Art15791242356ZIP530SHA04aae571/
+report23099a34/raw35655B0600SHAf81ad8c8 verified.0failurefacts/0closedfailurestdout/
+0unavailable/exactELEVENconstantsFOURpurehelpers+emitter/NINEfieldsbothbounds/
+33numeric34bool/minima/3case4frame16KiB. Initialcollector abortedjobslist502
+BEFOREANYsave, markedABORTED NEVERRERUN. Fresh /tmp/task028-save-claude-resume-
+marker-direct-result.py usedknownrun+individualjobs, savedONCE nowFINALIZED NEVER
+rerun. Samepurevalidators/emitter/source, noNative retry.
+Exactselectedtest/capsule/controller positiveoracles nowallPASS inclsameSIDresume
+history/canonicalequality/clearSID/originalownerrefusal/resumenormalexit0/final
+prefix/sourceSID/timerdeath/no forcedcleanup/knownremaining[]/2mockrequests.
+Noindividualsuccessreceipts retained, no all-mode/architecture/wholeTask/cycle
+claim. First scopedcommit/task thennativeORIGINALreviewer+manager exactresult.
+Awaitindependentactualassessment/managernextscope; no newsource/extratests/
+Native/developerpushdispatch/retry/selfacceptance. Import9eb/Channelsc849/four
+components NOreplay;priorFAIL/oldfalseflags/sourceacceptances preserved.
+028WORK016held/fullClaudecyclegatependingreview/LICENSEfac6/ownerpeerintact.
+
 # CURRENT ordinaryactual47239923355 RUNNING exact53d97608; collectorREADY
 
 Exact53d976085d048f99b0bd572a516ec057d07289be attempt1; directrunAPIhead/event/

@@ -1,0 +1,31 @@
+{
+  "head_sha": "53d976085d048f99b0bd572a516ec057d07289be",
+  "source_sha256": {
+    "works/tests/native/test_claude.py": "c674819a31ac2a234e30b9697aa6a0172c9a29844df256e1ea4410808ebd11f0",
+    "works/tests/native/claude/controller.py": "358d067b120e92a8e33da6debe9cbeabbbb8be7c70ded092615a866820ba0488",
+    "works/tests/native/claude/capsule.py": "0b838bd7c03d7915eb405e52c638355658c078aa69e482b9410ac7ab5ece754f",
+    "works/tests/native/claude/failure_projection.py": "a5dc03e9a901fd7b3ad69196f3d5c2e0162886f36756ee34ede40f5d4b51e232",
+    "works/tests/support/native_isolation.py": "28a6091b90925e174be49332939477f8dac573650d8dd92deedbf24c3393f9d2",
+    "works/tests/support/acceptance.py": "c85dd861ec90ccdd8873bc9da642361d92eb1ec4cd924a18e30e7842128c9050",
+    "works/tests/native/acceptance.json": "1cba96231bd83ad6dd1a96e96481817d211b00589911c3f87cbfbee893cd854b",
+    "works/scripts/run_native.py": "c16bb40c420bf7eefc5736396e9b612e64588fae94f868b93045a91e7607df73",
+    ".github/workflows/_native-acceptance.yml": "6625e1f306b1cc42927b814d1ecee0393352b1d6bde89043908ebf09dc81debf",
+    "works/src/git_harness/tmux.py": "086ce98e5e9f1f98ab20cf947b864ad4c5756ae27d6c5c78c54e3e30eca02675"
+  },
+  "positive_result": "ordinary selected positive test/controller/capsule oracles all passed; individual success receipts not retained",
+  "normal_core_exit_required": {
+    "fresh": 0,
+    "resume": 0
+  },
+  "exact_history_content_required": true,
+  "clear_changes_sid_and_original_owner_message_refusal_required": true,
+  "normal_timer_finalization_required": true,
+  "canonical_prefix_after_resume_and_clear_required": true,
+  "no_forced_cleanup_and_no_known_remaining_required": true,
+  "provider_requests_required": 2,
+  "provider_classes_required": [
+    "main",
+    "title"
+  ],
+  "full_task_or_shared_cycle_acceptance": false
+}

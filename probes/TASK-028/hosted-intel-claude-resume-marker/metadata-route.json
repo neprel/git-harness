@@ -1,0 +1,8 @@
+{
+  "initial_collector_aborted_before_save": true,
+  "initial_error": "jobs-list HTTP502",
+  "fallback": "exact run API and both individually verified job APIs",
+  "mac_job_run_id": 47239923355,
+  "linux_job_run_id": 47239923355,
+  "pure_validator_and_emitter_unchanged": true
+}

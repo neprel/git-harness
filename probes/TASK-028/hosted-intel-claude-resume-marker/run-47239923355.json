@@ -1,0 +1,67 @@
+{
+  "databaseId": 47239923355,
+  "headSha": "53d976085d048f99b0bd572a516ec057d07289be",
+  "status": "completed",
+  "conclusion": "success",
+  "event": "workflow_dispatch",
+  "url": "https://github.com/neprel/git-harness/actions/runs/47239923355",
+  "workflowName": "Required native acceptance",
+  "jobs": [
+    {
+      "id": 144728640020,
+      "run_id": 47239923355,
+      "workflow_name": "Required native acceptance",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/neprel/git-harness/actions/runs/47239923355",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV8tcSM8AAAAhsn_KFA",
+      "head_sha": "53d976085d048f99b0bd572a516ec057d07289be",
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/jobs/144728640020",
+      "html_url": "https://github.com/neprel/git-harness/actions/runs/47239923355/job/144728640020",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-04T01:00:04Z",
+      "started_at": "2026-12-04T01:00:10Z",
+      "completed_at": "2026-12-04T01:03:42Z",
+      "name": "macOS Claude existing acceptance cases",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/neprel/git-harness/check-runs/144728640020",
+      "labels": [
+        "macos-15-intel"
+      ],
+      "runner_id": 1000004726,
+      "runner_name": "GitHub Actions 1000004726",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "databaseId": 144728640020
+    },
+    {
+      "id": 144728641246,
+      "run_id": 47239923355,
+      "workflow_name": "Required native acceptance",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/neprel/git-harness/actions/runs/47239923355",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOV8tcSM8AAAAhsn_O3g",
+      "head_sha": "53d976085d048f99b0bd572a516ec057d07289be",
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/jobs/144728641246",
+      "html_url": "https://github.com/neprel/git-harness/actions/runs/47239923355/job/144728641246",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-04T01:00:04Z",
+      "started_at": "2026-12-04T01:00:04Z",
+      "completed_at": "2026-12-04T01:00:03Z",
+      "name": "Required native acceptance all five and one shared cycle",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/neprel/git-harness/check-runs/144728641246",
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null,
+      "databaseId": 144728641246
+    }
+  ]
+}
