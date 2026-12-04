@@ -1,0 +1,40 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "41e1d29b54ad04f1e3739058896012dd3620645c",
+  "baseline": "8400259ba864de3526e6961e4ade78996583f456",
+  "verdict": "SOURCE ACCEPTED; Native functional acceptance pending",
+  "immutable_snapshot": "/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task028-review-tmux-sanitize-_j7fbuab",
+  "full_suite": {
+    "passed": 4664,
+    "deselected": 18,
+    "warnings": 61,
+    "seconds": 125.5,
+    "coverage_percent": 90.95
+  },
+  "focused": {
+    "passed": 70,
+    "seconds": 0.65,
+    "files": [
+      "tests/unit/test_tmux.py",
+      "tests/unit/test_claude_managed.py",
+      "tests/integration/test_message.py"
+    ]
+  },
+  "ruff_and_format_files": 4,
+  "source_controls": 5,
+  "acceptance_map_complete": true,
+  "workflow_lint_exit": 0,
+  "distribution_checks": 29,
+  "runtime_files_exact_in_both": 111,
+  "wheel_sha256": "bfe596373e3b96d099c833a688c4fcd4ba1e3c244fc188abbc5e7960f82e7e28",
+  "sdist_sha256": "89b2452361f10714465b7350e6a142b64a82548cb756eb8ea515f3541c6291a8",
+  "existing_hosted_install_log": {
+    "bytes": 92534,
+    "sha256": "b8ca8bd15c96bbe391fda29472a876ff21f105352dfeab16d98dbe0c2b3f39ac",
+    "tmux_version": "3.7c",
+    "mode": "0600"
+  },
+  "pinned_INPUT_ranges_hashes_independently_verified": 5,
+  "native_invocations": 0,
+  "product_edits": 0
+}

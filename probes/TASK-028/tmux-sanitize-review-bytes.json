@@ -1,0 +1,109 @@
+{
+  "tmux_version": "tmux 3.8",
+  "observations": [
+    {
+      "mode": "off",
+      "variant": "product-explicit-r",
+      "flags": [
+        "-r"
+      ],
+      "bracket_paste_flag": "0",
+      "supports_raw_flag": true,
+      "command_syntax": "paste-buffer (pasteb) [-dprS] [-s separator] [-b buffer-name] [-t target-pane]",
+      "loaded_bytes_exact": true,
+      "actual_TmuxTransport_run_load_save_paste": true,
+      "received_hex": "5e5b5b3230307e5441534b3031325f434f52455fe4b896e7958c0a6578616374207365636f6e64206c696e655e5b5b3230317e",
+      "received_sha256": "ad7df7159e0282e48b724d4de6d01c5c16ff62afb8a97d7139172b358d855aef",
+      "expected_match": true,
+      "literal_caret_framing": true
+    },
+    {
+      "mode": "off",
+      "variant": "explicit-r-S",
+      "flags": [
+        "-r",
+        "-S"
+      ],
+      "bracket_paste_flag": "0",
+      "supports_raw_flag": true,
+      "command_syntax": "paste-buffer (pasteb) [-dprS] [-s separator] [-b buffer-name] [-t target-pane]",
+      "loaded_bytes_exact": true,
+      "actual_TmuxTransport_run_load_save_paste": true,
+      "received_hex": "1b5b3230307e5441534b3031325f434f52455fe4b896e7958c0a6578616374207365636f6e64206c696e651b5b3230317e",
+      "received_sha256": "d82c5a673dfe6292cd808ebc7eecee80f34b259fd5f37ff3f3dd98e5f03c4985",
+      "expected_match": true,
+      "literal_caret_framing": false
+    },
+    {
+      "mode": "off",
+      "variant": "payload-r-p",
+      "flags": [
+        "-r",
+        "-p"
+      ],
+      "bracket_paste_flag": "0",
+      "supports_raw_flag": true,
+      "command_syntax": "paste-buffer (pasteb) [-dprS] [-s separator] [-b buffer-name] [-t target-pane]",
+      "loaded_bytes_exact": true,
+      "actual_TmuxTransport_run_load_save_paste": true,
+      "received_hex": "5441534b3031325f434f52455fe4b896e7958c0a6578616374207365636f6e64206c696e65",
+      "received_sha256": "fa5ff1ada0391289a5c3507cd85e35d150600162643be41d6a86f62384367c45",
+      "expected_match": true,
+      "literal_caret_framing": false
+    },
+    {
+      "mode": "on",
+      "variant": "product-explicit-r",
+      "flags": [
+        "-r"
+      ],
+      "bracket_paste_flag": "1",
+      "supports_raw_flag": true,
+      "command_syntax": "paste-buffer (pasteb) [-dprS] [-s separator] [-b buffer-name] [-t target-pane]",
+      "loaded_bytes_exact": true,
+      "actual_TmuxTransport_run_load_save_paste": true,
+      "received_hex": "5e5b5b3230307e5441534b3031325f434f52455fe4b896e7958c0a6578616374207365636f6e64206c696e655e5b5b3230317e",
+      "received_sha256": "ad7df7159e0282e48b724d4de6d01c5c16ff62afb8a97d7139172b358d855aef",
+      "expected_match": true,
+      "literal_caret_framing": true
+    },
+    {
+      "mode": "on",
+      "variant": "explicit-r-S",
+      "flags": [
+        "-r",
+        "-S"
+      ],
+      "bracket_paste_flag": "1",
+      "supports_raw_flag": true,
+      "command_syntax": "paste-buffer (pasteb) [-dprS] [-s separator] [-b buffer-name] [-t target-pane]",
+      "loaded_bytes_exact": true,
+      "actual_TmuxTransport_run_load_save_paste": true,
+      "received_hex": "1b5b3230307e5441534b3031325f434f52455fe4b896e7958c0a6578616374207365636f6e64206c696e651b5b3230317e",
+      "received_sha256": "d82c5a673dfe6292cd808ebc7eecee80f34b259fd5f37ff3f3dd98e5f03c4985",
+      "expected_match": true,
+      "literal_caret_framing": false
+    },
+    {
+      "mode": "on",
+      "variant": "payload-r-p",
+      "flags": [
+        "-r",
+        "-p"
+      ],
+      "bracket_paste_flag": "1",
+      "supports_raw_flag": true,
+      "command_syntax": "paste-buffer (pasteb) [-dprS] [-s separator] [-b buffer-name] [-t target-pane]",
+      "loaded_bytes_exact": true,
+      "actual_TmuxTransport_run_load_save_paste": true,
+      "received_hex": "1b5b3230307e5441534b3031325f434f52455fe4b896e7958c0a6578616374207365636f6e64206c696e651b5b3230317e",
+      "received_sha256": "d82c5a673dfe6292cd808ebc7eecee80f34b259fd5f37ff3f3dd98e5f03c4985",
+      "expected_match": true,
+      "literal_caret_framing": false
+    }
+  ],
+  "native_invocations": 0,
+  "agent_panes_accessed": 0,
+  "enter_keys_sent": 0,
+  "limits": "Local tmux/raw actor mechanism only; not hosted original rejection-time frame or Native parser branch"
+}

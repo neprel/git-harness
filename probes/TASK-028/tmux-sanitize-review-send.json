@@ -1,0 +1,72 @@
+{
+  "tmux_version": "tmux 3.8",
+  "observations": [
+    {
+      "mode": "off",
+      "postpaste_refusal": false,
+      "real_owner_foreground_and_pane_verified": true,
+      "fixture_new_pty_device_map_refreshed": true,
+      "stored_and_received_frame_exact": true,
+      "paste_flags": [
+        "-r",
+        "-S"
+      ],
+      "verify_calls_original_payload": true,
+      "result": "accepted",
+      "separate_enter_received": true,
+      "no_enter_on_refusal": false,
+      "buffers_removed": true
+    },
+    {
+      "mode": "off",
+      "postpaste_refusal": true,
+      "real_owner_foreground_and_pane_verified": true,
+      "fixture_new_pty_device_map_refreshed": true,
+      "stored_and_received_frame_exact": true,
+      "paste_flags": [
+        "-r",
+        "-S"
+      ],
+      "verify_calls_original_payload": true,
+      "result": "uncertain",
+      "separate_enter_received": false,
+      "no_enter_on_refusal": true,
+      "buffers_removed": true
+    },
+    {
+      "mode": "on",
+      "postpaste_refusal": false,
+      "real_owner_foreground_and_pane_verified": true,
+      "fixture_new_pty_device_map_refreshed": true,
+      "stored_and_received_frame_exact": true,
+      "paste_flags": [
+        "-r",
+        "-S"
+      ],
+      "verify_calls_original_payload": true,
+      "result": "accepted",
+      "separate_enter_received": true,
+      "no_enter_on_refusal": false,
+      "buffers_removed": true
+    },
+    {
+      "mode": "on",
+      "postpaste_refusal": true,
+      "real_owner_foreground_and_pane_verified": true,
+      "fixture_new_pty_device_map_refreshed": true,
+      "stored_and_received_frame_exact": true,
+      "paste_flags": [
+        "-r",
+        "-S"
+      ],
+      "verify_calls_original_payload": true,
+      "result": "uncertain",
+      "separate_enter_received": false,
+      "no_enter_on_refusal": true,
+      "buffers_removed": true
+    }
+  ],
+  "native_invocations": 0,
+  "agent_panes_accessed": 0,
+  "limits": "Ordinary byte/owner guard proof, not Native delivery acceptance or original hosted rejection-time facts"
+}

@@ -1,5 +1,16 @@
 # Current reviewer handoff
 
+CURRENT SOURCE ACCEPTED41e1d29b tmux raw correction: probes/TASK-028/
+tmux-sanitize-review.md/json plus five byte/send/source JSONs. Immutable4664PASS
+125.50s90.95%/70focus0.65/Ruffformat4/mapworkflow5controls;29dist111exactBOTH
+hashessame. Mac3.8 byte6/send4 Linux3.3a byte4/send4 PASS allbothmodes/exactframe/
+realowner/separateEnter/refusalnoEnter/cleanup. Hostedinstalllog92534Bhashb8ca
+independent3.7c. PinnedINPUT5ranges/fullhashmatch/actualbranchunresolved.
+Query beforeinput advertised-S elseoriginal-r, unknownsyntaxnoinput/oldguards
+unchanged/no retry. Manager nextremainingactual aftersourceverdict; no reviewer
+Native/dispatch/product/LICENSEedits. Prior actualdbe3FAIL/Channelsc849/fourpasses
+retained/fullClaude cycleGATED028WORK016held. TaskappendUNSTAGED peerinclude.
+
 CURRENT remainingactual47227977676 NOTACCEPTED exact8400/attempt1: probes
 claude-core-capture-actual-review.md/json. Mac144687230882FAIL/Linux144687232664
 skip/art15784183428ZIP1694SHA66414660/peerbyteequal/raw0600 46430SHA4219155e/
