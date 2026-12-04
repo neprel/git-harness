@@ -1,3 +1,22 @@
+# CURRENT ONE Mac sharedcycle47243278851 RUNNING exactc97eafea; collectorREADY
+
+Exactc97eafea57e4e71efca99d17fbe1538362d1059e attempt1/workflow_dispatch verified.
+Mac144739207389 sharedcycleactive/Linux144739209383intentionaldirectskip.
+Source1567 acceptedc97; ordinarybc8c/allfivecomponents acceptedwithinlimits.
+Fresh /tmp/task028-save-macos-shared-cycle-result.py syntaxchecked/UNEXECUTED
+untilcompleted. SaveONCE probes/TASK-028/hosted-intel-shared-cycle +0600O_EXCL
+/tmp/task028-intel-shared-cycle-native.raw thenFINALIZED NEVERrerun.
+ACTUALCYCLEschema, NOTClaude11/4/9diagnostics: counts/fiveversions+hashes/Node/
+Codexpin, sourceASTsixfailureobservationkeys+boundedgenericrecord_failure fields.
+No producer/fixture/productimports or Nativequeries; no closedClaudestdoutclaim.
+Directrun+individualjobAPIroute; aftercompletionvalidateexactheadattempt/jobs/
+platform/pins/digest/soleJSON/1cycle selected0deselected/counts/rawhashmode.
+No acceptedcomponentcasereplay/Native/developerpushdispatch/retry/sourcechanges/
+extratests/acceptance. Existing1362/1427/1542/Mac50 policy unchanged. AlloldClaude
+collectorsFINALIZED or initialoneABORTEDbeforesave, neverrerun. Peerreviewappend
+preserved. Final evidence+task thenORIGINALreviewer+manager.028WORK016held/
+cycleNOTaccepted/completionplanpreparatory/LICENSEfac6/ownerpeer/priorFAILintact.
+
 # CURRENT ordinary QUALIFIED ACCEPTEDbc8c3e1c / MacClaudecomponent COMPLETE
 
 Originalreviewer accepts actual47239923355 exact53d97608:1PASS2deselected132.35s/

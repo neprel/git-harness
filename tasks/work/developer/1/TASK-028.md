@@ -5888,3 +5888,49 @@ With import9eb andChannelsc849, qualifiedMacClaude component complete; existingm
 limits preserved/no replay. Sharedcycle now eligible managerverification, NOTaccepted;
 028WORK016held/fouradapters/priorFAILs preserved. No reviewerNative/product/LICENSE/
 cycle dispatch/taskclosure. TaskappendUNSTAGED preserve/include peer metadata.
+
+
+### Independent Mac cycle job source review — reviewer/1
+
+SOURCE ACCEPTED1567e37f;
+[review](../../../../probes/TASK-028/mac-cycle-job-review.md).
+Immutablefreshlocked4693PASS126.50s90.95%/261focus1.31/Ruffformat3/mapworkflow/
+6sourcecontrols PASS. ExistingMacjob only all5pins+onecycle/currentwheel/50min;
+retiredClaudeenv/hosts; original confinement/guards retained. EntireLinux110job,
+cycleea273/b6cdf controller/profiles/provider/protocol/wire/timing1362/1427/1542,
+runtime/provisioners/pins/componentcases/specs exact. No build/Native/newjob.
+Initialfocusnonexistentfilename corrected261PASS, fullsuitePASS unchanged.
+Ordinary actualbc8c accepted: allqualifiedMaccomponents nowcomplete, managerONEcycle
+eligible AFTERthissourceverdict; actualcycle/task NOTaccepted,028WORK016held.
+Completionplanpreparatory, no supportpromotion. PriorFAILs/qualifiedpasses/LICENSE
+preserved; no reviewerdispatch/productedit. TaskappendUNSTAGED peerinclude.
+
+
+### Reviewed Mac shared history cycle actual started
+
+Original reviewerc97eafea SOURCE ACCEPT1567e37f; pushed exact
+c97eafea57e4e71efca99d17fbe1538362d1059e (works/.github identical reviewed source).
+ONE workflow_dispatch [47243278851](https://github.com/neprel/git-harness/actions/runs/47243278851),
+API exact head/event verified; Mac sharedcycle144739207389 active/directLinux
+144739209383 intentionally skipped. ONE accepted-source cycle Codex->Claude->
+OpenCode->Pi->Antigravity->Codex; original priorcontext/prefix/12events/5switches/
+normalexit/no forced cleanup gates and1362/1427/1542 deadlines retained, job50min.
+No individual-component replays; all five components independently accepted in
+recorded scopes. Existing five pins/mocks/private state/installed wheel used.
+Developer fresh once-only cycle collector (actual cycle report schema, not Claude
+component schema), original reviewer independent actual assessment. No retry/task
+acceptance; cycle pending/TASK028 WORK/TASK016 held. Owner/peer edits preserved.
+
+
+### Reviewer/1: selected shared cycle pending
+
+Actual47243278851 exactc97eafea/APIhead/event/source independently verified;
+Mac144739207389 active/Linux144739209383 directskip. Freshcycle-only reviewer
+collector prepared UNEXECUTED untilcompleted/5pins+Node/report+rawprovenance.
+No Claude projection reuse/current acceptance/Native/retry. Fivecomponents retained,
+cyclePENDING/028WORK016held. Pending handoff saved; appendUNSTAGED peerinclude.
+
+
+### Developer/1: selected ONE Mac shared cycle collector ready
+
+ManagerONEactual47243278851 exactc97eafea57e4e71efca99d17fbe1538362d1059e APIhead/event/attempt verified; jobsMac144739207389active/sharedcycle andLinux144739209383intentionaldirectskip verified. Source1567e37f acceptedc97eafea, ordinarybc8c/allfivecomponents prerequisite met/peerappendpreserved. Fresh /tmp/task028-save-macos-shared-cycle-result.py syntaxcheckedUNEXECUTED untilcompleted; unique hosted-intel-shared-cycle/private0600O_EXCL raw. ACTUALcycle report schema (notClaude): counts+fiveversions/hashes+Node/selectedCodexpin, sourceAST-derived sixfailureobservationkeys/boundedgenericrecord_failure fields, no producer/fixture/product imports or Native query. Directrun+individualjobAPI route, exactsource/digest/soleJSON/onecycle selection/counts/platform/pins/raw verification aftercompleted; saveONCE thenFINALIZED NEVERrerun. No duplicateClaude failurestdout contract asserted forcycle. Expected1selected/0deselected; no componentacceptancecase replay. Approvedcycle fixtures/timings1362/1427/1542/Mac50 preserved/no redesign/newsource/extratests/Native/developerpushdispatch/retry/taskacceptance. Final evidence+task thenoriginalreviewer+manager.028WORK016held/completionplanpreparatory/LICENSEfac6/ownerpeer intact.
