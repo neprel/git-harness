@@ -637,3 +637,10 @@ runneracquisition (Python312/313 runner_id0; GitHubcapacityannotations saved).
 Native11PASS/0fail-error-skip; Linux311/312/313 +Mac311 reports3501PASS each,
 minbranches85.0785%. Matrix/provenance hosted-mainfcf/final-matrix.json. No retry
 or manualdispatch; ownerHOLD/TASK028dependency supersedes earlierONEscope.
+
+
+### Developer/1: TASK-028 accepted; current exact-release coordination pending
+
+Dependency TASK-028 accepted32fb2335 and moved done/developer with all component/cycle qualifications and prior failures preserved. Finalsource de471bfa, two workflows CI/Release, current same12Native selection eachOS; independent4725portable/134CI focus/29dist/111runtimeexactBOTH/90.95% and documentation archives wheel334e67d2/sdist1bf78332 verified. [Original acceptance](../../../../probes/TASK-028/final-independent-review.md). These are source/portable/package plus separately accepted actuals, not current complete standard CI/manual release proof.
+
+TASK-016 dependency is now satisfied. Manager coordinates CHANGE-011 sync/archive and exact normalCI/release head. Earlier fcf manual authorization remains superseded; no developer workflow dispatch is sent under that old scope. Resume readonly final handoff/provenance audit while waiting current manager run/head. No new local Native/replay/source expansion/extra full suite/tag/publication/account action. Exact final CI and tested owner artifacts still required; task remains WORK/unaccepted.
