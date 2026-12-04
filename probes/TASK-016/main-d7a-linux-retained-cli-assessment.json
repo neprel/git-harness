@@ -1,0 +1,24 @@
+{
+  "run": 47288602456,
+  "head": "d7a87018509b19b7013d57f51a37d97c44d02dc6",
+  "job_id": 144891248442,
+  "raw_sha256": "6fd3c020466a0049b733075575832b07a5b92148ddddd6607d7316fa45beac70",
+  "complete_cached_log_inspected": true,
+  "log_closed_fact_exact_artifact_fact": true,
+  "closed_fact_occurrences": 1,
+  "missing_raw_CLI_tuple_marker_counts": {
+    "AssertionError:": 0,
+    "Traceback": 0,
+    "check.stdout": 0,
+    "check.stderr": 0,
+    "\"status\"": 0
+  },
+  "reason_not_recoverable_from_retained_log_or_closed_report": true,
+  "source_pipeline": [
+    "send_controller.py142 embeds check stdout/stderr in AssertionError tuple",
+    "test_opencode.py136-145 passes captured controller stderr to record_failure then pytest.fail ONLY closed fact with pytrace=False",
+    "native_isolation.py47-137 projects traceback frames/error type and writes ONLY closed native-failure.json; OpenCode observation empty"
+  ],
+  "readiness_source_boundary": "send_controller main loop enters exercise as soon as target.path.is_file(); exercise binding then initial one-shot check; registration file is not an explicit full-idle readiness wait. No failed status/return/reason or physical cause is inferred.",
+  "Native_invocations": 0
+}
