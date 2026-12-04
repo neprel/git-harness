@@ -1,3 +1,25 @@
+# CURRENT actual47234202727 FINAL importPASS accepted9eb26189 / ordinary1048FAIL
+
+Exact7b27dbc4fa6bb64364e4ffefc589017a96fcbd08 attempt1/Mac144708863118FAIL/
+Linux144708865752directskip.2tests1PASS1FAIL1Channelsdeselected159.41s.
+probes/TASK-028/hosted-intel-claude-tmux-raw/result.md +mapping/casestatus/agreement.
+Art15788681994ZIP1251SHA294bbc82/report1f046555; raw39919B0600SHAa3183156.
+ONEclosedstdout0unavailable/exactTENconstants3helpers+emitter/eightfieldsbothbounds/
+33numeric34bool/minima/3case4frame16KiB. CollectorFINALIZED NEVERrerun.
+F./soleordinaryfailedID/exactselection+counts proveimportPASS; originalreviewer
+qualified9eb26189, noindividualsuccessreceipts/normalimport0/prefixes/context/
+admissionreuse/noforcedcleanup sourceenforced. Import+Channelsc849/fourpasses
+NOreplay. Ordinary1048 one-shotresumed_content_visible AFTERfreshdelivery/reply/
+sync/normalexit/timerdeath/sameSIDnewlabel/capturedhomeresume. Actualhistorical
+rows/subpredicate/timing UNRETAINED; geometrypositive NOTcontentproof.
+Next managerSOURCE: inspectexistingfailedscreendata+source; ifmissingretainbounded
+synthetichistoryrows+user/replypredicates onexistingcapture, noconfig/chat/query.
+Asyncwait onlyifdemonstrated/casedeadline/contentcriteria preserved. NOguessed
+whitespace-relax. Nextactual ORDINARYONLY viaexistingselectionseam aftercoherent
+review. Firstscopedevidencecommit/task thennativeoriginalreviewer+manager.
+No Native/retry/developerpushdispatch/taskacceptance;028WORK016held/fullClaude
+cyclegate/alloldFAIL/sourceacceptances/LICENSEfac6/ownerpeer intact.
+
 # CURRENT remaining actual47234202727 RUNNING exact7b27dbc4; collectorREADY
 
 Exact7b27dbc4fa6bb64364e4ffefc589017a96fcbd08 attempt1/Mac144708863118active/

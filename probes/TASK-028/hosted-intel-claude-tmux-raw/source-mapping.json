@@ -1,0 +1,29 @@
+{
+  "head_sha": "7b27dbc4fa6bb64364e4ffefc589017a96fcbd08",
+  "source_sha256": {
+    "works/tests/native/claude/controller.py": "843f1a391689949bb338aed397d1d6b7abcb83b85323e029b590d8ed04f617c8",
+    "works/tests/native/claude/import_controller.py": "efcb997338ed65817c11a307dc86aa273bcff4793c9713778f567598ccea35e8",
+    "works/tests/native/claude/failure_projection.py": "a87315a80d8e8ed87f170aa487f6e04bc58b8063807c0bf3eb14b491f239c43f",
+    "works/tests/native/test_claude.py": "c674819a31ac2a234e30b9697aa6a0172c9a29844df256e1ea4410808ebd11f0",
+    "works/tests/native/claude/capsule.py": "0b838bd7c03d7915eb405e52c638355658c078aa69e482b9410ac7ab5ece754f",
+    "works/tests/native/claude/import_capsule.py": "641db738546a99f61ca482defeea9310408d04f9a57611191027e97a2f2c99d7",
+    "works/tests/support/acceptance.py": "c85dd861ec90ccdd8873bc9da642361d92eb1ec4cd924a18e30e7842128c9050",
+    "works/tests/native/acceptance.json": "1cba96231bd83ad6dd1a96e96481817d211b00589911c3f87cbfbee893cd854b",
+    "works/scripts/run_native.py": "4f67b7505a6ed51de304d4d556533a0405af779cacc164d2d9951ee517408cf0",
+    ".github/workflows/_native-acceptance.yml": "775bfa1caaceff78672745fa29cdc7cf0cebfb865c71075f44474d494286fc8c",
+    "works/src/git_harness/tmux.py": "086ce98e5e9f1f98ab20cf947b864ad4c5756ae27d6c5c78c54e3e30eca02675"
+  },
+  "ordinary_failure": {
+    "error_type": "AssertionError",
+    "source_file": "controller.py",
+    "source_line": 1048,
+    "assertion": "resumed_content_visible(self.screen()[\"text\"])",
+    "fresh_delivery_reply_sync_normal_exit_timer_death_reached": true,
+    "same_SID_new_label_captured_home_resume_reached": true,
+    "actual_historical_screen_rows_or_predicate_subresults_retained": false,
+    "resume_postassertion_clear_and_final_end_unverified": true
+  },
+  "imported_qualified_acceptance": "9eb26189",
+  "accepted_Channels_not_replayed": true,
+  "full_Claude_accepted": false
+}

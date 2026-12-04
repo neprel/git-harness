@@ -1,0 +1,27 @@
+{
+  "source_head": "7b27dbc4fa6bb64364e4ffefc589017a96fcbd08",
+  "default_nodes": [
+    "tests/native/test_claude.py::test_owned_core_ordinary",
+    "tests/native/test_claude.py::test_channels_existing_tui",
+    "tests/native/test_claude.py::test_imported_core_context"
+  ],
+  "selected": [
+    "tests/native/test_claude.py::test_owned_core_ordinary",
+    "tests/native/test_claude.py::test_imported_core_context"
+  ],
+  "deselected": [
+    "tests/native/test_claude.py::test_channels_existing_tui"
+  ],
+  "closed_progress": "F.",
+  "closed_failed_nodes": [
+    "tests/native/test_claude.py::test_owned_core_ordinary"
+  ],
+  "selected_tests": 2,
+  "deselected_tests": 1,
+  "accepted_Channels_not_replayed": true,
+  "passed": [
+    "tests/native/test_claude.py::test_imported_core_context"
+  ],
+  "imported_qualified_accepted_review": "9eb26189",
+  "successful_subcase_individual_receipts_retained": false
+}

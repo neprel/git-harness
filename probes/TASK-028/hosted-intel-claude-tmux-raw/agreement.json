@@ -1,0 +1,37 @@
+{
+  "run_id": 47234202727,
+  "head_sha": "7b27dbc4fa6bb64364e4ffefc589017a96fcbd08",
+  "source_exact_emitter_projection_matches": true,
+  "artifact_report_available": true,
+  "executed_pure_text_validator": true,
+  "text_fields": [
+    "channel_capture_status",
+    "channel_helper_lines",
+    "cli_error_code",
+    "cli_later_snapshot",
+    "cli_reason",
+    "cli_status",
+    "cli_transport",
+    "mcp_consent_region"
+  ],
+  "expected_selected_tests": 2,
+  "expected_deselected_tests": 1,
+  "remaining_selection_matches": true,
+  "closed_stdout_records": 1,
+  "unavailable_marker_lines": 0,
+  "raw_mode": "0600",
+  "expected_projected_records": 1,
+  "pytest_summary_seconds": [
+    159.41
+  ],
+  "pytest_summaries": [
+    {
+      "counts": {
+        "failed": 1,
+        "passed": 1,
+        "deselected": 1
+      },
+      "seconds": 159.41
+    }
+  ]
+}

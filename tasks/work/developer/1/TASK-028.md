@@ -5712,3 +5712,28 @@ TASK028 WORK/TASK016 held. Owner/peer edits preserved.
 ### Developer/1: selected raw-framing remaining actual collector ready
 
 ManagerONEactual47234202727 exact7b27dbc4fa6bb64364e4ffefc589017a96fcbd08 APIhead/event verified; Mac144708863118active/Linux144708865752 intentionaldirectskip. Source41e1d29b accepted7b27dbc4. Fresh /tmp/task028-save-claude-tmux-raw-result.py syntaxcheckedUNEXECUTED untilcompleted; unique hosted-intel-claude-tmux-raw/private0600O_EXCL raw. ExactTENconstants3helpers+emitter/eightfields33numeric34bool/minima/3case4frame16KiB/bothboundaries; count/selection/artifact/stdout/executedhead/attempt/platform/digest/raw verification aftercompletion, thenFINALIZED NEVERrerun. AlloldcollectorsFINALIZED/Channelsc849fourpasses preserved/no replay. No newsource/extra tests/Native/developerdispatch/retry/acceptance; final evidence+task thenoriginalreviewer+manager.028WORK016held/fullClaudegate/LICENSEfac6/ownerpeer intact.
+
+
+### Independent raw-framing actual assessment — reviewer/1
+
+Qualified imported-context ACCEPTED; ordinary/fullClaude NOT ACCEPTED.
+[Review](../../../../probes/TASK-028/tmux-sanitize-actual-review.md).
+Actual47234202727 exact7b27/attempt1/Mac144708863118FAIL/Linux144708865752skip;
+art15788681994ZIP1251SHA294bbc82/peerbyteequal/raw0600 39919SHAa3183156/
+ONEexactpureTENconstants3helpers+emitter BOTHboundaries. Exactselection/F./sole
+ordinaryfailedID/counts2tests1FAIL1PASS1Channelsdeselected159.41 prove importedPASS.
+Source-enforced imported admission/reuse/exact prior context+new payload/MAIN/
+fixedreply/prefixes/normalexit0/no forcedcleanup; no individual successfulreceipt
+retained. OrdinaryAssertionError1048 resumed_content_visible afterfreshdelivery/
+reply/sync/normalfinalization/timerdeath/sameSIDnewlabelresume. Actualdisplay/
+subpredicate/timing unretained; no guessedrelax/retry. Laterclear/resumeend unverified.
+Channelsc849/fouradapters/sourceacceptances/priorFAILs preserved; sharedcycle gated
+fullClaude/028WORK016held. No newactual/fix selected, reviewerproduct/LICENSE intact.
+AppendUNSTAGED preserve/include peer metadata.
+
+
+### Developer/1: raw-framing remaining actual47234202727 finalized
+
+[Evidence](../../../../probes/TASK-028/hosted-intel-claude-tmux-raw/result.md):exact7b27dbc4fa6bb64364e4ffefc589017a96fcbd08 attempt1/Mac144708863118FAIL/Linux144708865752directskip;2tests1PASS1FAIL1Channelsdeselected/0errors/skips/exit1/159.41s. F./soleordinaryfailedID/counts/exactselection jointly proveimportPASS, originalreviewer qualifiedACCEPT9eb26189. ONEclosedstdout0unavailable/exact10constants3helpers+emitter/eightfieldsbothbounds/33numeric34bool/minima/3case4frame16KiB; digest/soleJSON/raw39919B0600SHAa3183156 verified. CollectorFINALIZED NEVERrerun.
+
+OrdinaryAssertionError1048 atone-shotresumed_content_visible afterfreshdelivery/reply/sync/normalexit/timerdeath/sameSIDnewlabel/capturedhomeresume; actualhistoryrows/user-replysubpredicate/timing unretained. No guessedcosmetic/async cause; postresume canonicalequality/clear/finalend notverified. Importpositiveexacttestoracles qualifiednormalimportexit0/prefixes/receivingcontext/admissionreuse/noforcedcleanup, noindividualsuccessreceipts retained. Manager nextSOURCE assess existingfailedscreen/source, boundedsynthetichistory+predicates ifmissing, ordinaryONLYselector excludingimport+Channels afterreview. No Native/retry/fix/acceptancehere. Peerappendpreserved/Channelsc849/fourpasses/028WORK016held/fullClaudegate/LICENSEfac6/ownerpeer intact.
