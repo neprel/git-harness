@@ -1,3 +1,16 @@
+CURRENT TASK016 NEWCI47288602456 exactd7a87018509b19b7013d57f51a37d97c44d02dc6
+normalpush/main/attempt1 INPROGRESS/13jobindependentlyverified; works/githubexact
+accepted345a82e4. probes/TASK-016/current-ci-d7a-prepared-review.json storesfresh
+collectorSHA. /tmp/task016-review-ci-47288602456.py PREPAREDUNEXECUTED untilwhole
+CIcompleted; outputdirabsent/noartifactsrawfetched. NEVERreuse39headpartials/logs/
+artifacts. Expected13jobs/12groups22reports: portableMac4748P18deselect, Linux4742
+P24deselect(6kernel+18Native),12functionalNativeeachOS. Fourversionsfoundation
+notfunctional. OncompletionrunfreshcollectorONCE thenindependentallreports/counts/
+pins/provenance/sourceandprivate0600rawchecks; currentstatusnotpass. Managerowns
+ONEbuildonlyReleaseAFTERCIgreen; no reviewerpush/dispatch/Native/tagpublish. Old
+39FAIL+collectorsfinalizedpreserved. TASK016WORKunaccepted. TaskappendUNSTAGED
+peerinclude; ownerLICENSEfac6andpeerchangesuntouched.
+
 CURRENT TASK016 aggregate8ef220a4/source041f084c ACCEPTEDlocalSOURCEEVIDENCEonly:
 probes/TASK-016/final-aggregate-independent-review.md/json. Treesworks/github/specs
 exactaccepted345a82e4;21changedpathsfrom39e preciselyR1-R5. Own11loghashes/counts/

@@ -1,0 +1,33 @@
+{
+  "reviewer": "reviewer/1",
+  "run": 47288602456,
+  "head": "d7a87018509b19b7013d57f51a37d97c44d02dc6",
+  "event": "push",
+  "attempt": 1,
+  "branch": "main",
+  "workflow": ".github/workflows/ci.yml",
+  "status_at_read": "in_progress",
+  "jobs": 13,
+  "jobs_selection": "six portable Linux/Mac Python3.11/12/13, four version-only, workflowlint, Linux12Native and Mac12Native",
+  "source_works_and_workflows_exact_accepted345a82e4": true,
+  "prepared_once_collector": "/tmp/task016-review-ci-47288602456.py",
+  "collector_sha256": "72bd07198b68086b82d7150f201e2cdf74f53f41503ec43a8bd2062950d70063",
+  "collector_executed": false,
+  "raw_or_artifact_collection_started": false,
+  "completion_required_before_collection": true,
+  "no_previous_head_artifact_or_log_reuse": true,
+  "expected_portable_tests": {
+    "Mac": 4748,
+    "Linux": 4742
+  },
+  "expected_deselected": {
+    "Mac": 18,
+    "Linux": 24
+  },
+  "expected_native_tests_each_OS": 12,
+  "expected_artifact_groups": 12,
+  "expected_reports": 22,
+  "previous39e_failed_evidence_preserved": true,
+  "Native_invocations": 0,
+  "workflow_dispatches": 0
+}
