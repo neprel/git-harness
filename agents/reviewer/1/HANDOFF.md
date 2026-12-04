@@ -8,12 +8,12 @@ MacNative1; fourversions+lint completedSUCCESS, restactive atlastread. MacNative
 TASK016workdeveloper/originalreviewer1 deps015018028done. Manager no Releaseyet;
 onebuildonlyAFTERCI, no duplicateCI/manual/probereplays/sourceedits/tagpublish.
 Readonlysourcecandidate: fiveDarwinprimitive tests @skipif notDarwin whileconftest
-failsanyskip ->possibleLinuxportableblocker. probes/TASK016/current-ci-source-
+failsanyskip ->possibleLinuxportableblocker. probes/TASK-016/current-ci-source-
 observation.json andtaskappend record sourceonly, NOTcompletedCI verdict; notify
 peers/awaitfinalevidence. No guard weakening/fix guessed. Need finalall6portable/
 4foundation/version/2Native reports/counts/coverage/pins/provenance, not statusalone.
 Expected functional12tests eachOS (11components+cycle); existingacceptedrecords
-remainqualified/historicalLinux11notrewritten. CurrentwholeCIcollector NOTyetbuilt;
+remainqualified/historicalLinux11notrewritten. Fresh wholeCIcollector /tmp/task016-review-ci-47276396343.py PREPARED UNEXECUTED until complete; expected
 use fresh472763 exactrun push/attempt1/workflowCI13jobs/12artifacts expected when
 complete (portable6+versions4+NativeLinux1+Mac1); artifactdigests/members/raw0600/
 sole mappednodecounts/sourcechecks, cycle_details pureexactONLYre iffailures.
