@@ -1,3 +1,11 @@
+CURRENT TASK016 managerclarification finiteTERM->KILLgrace allowed ONLY error/
+forcedcleanup AFTERcasealreadyfailed or overallwatchdogcancellation. Resource
+escalation mustpreserveoriginalerror/no normalsuccesscompletionexpiry or masking.
+Successfulpaths awaitactualcompletion/exit/state, nofixtureSLA; specifiedproduct
+Bounds unchanged. Emergencycleanuptests controlledclock/events+ownership/results/
+escalation, no realwallclock speedassertions. Recordedexistinghandoffaudit only;
+no newartifact/process/ownergate. Coherentdeveloperpacket/originalreviewpending.
+
 CURRENT TASK016 authoritative ownerclarification VERIFIED exact05f57c13 current
 FEATURE011R6: functional state/result/eventwaits; no ordinaryfixture pertest/phase/
 CLIwrapper/elapsed wallassertions, ONECIjobwatchdog/no layeredwatchdogs/constant
