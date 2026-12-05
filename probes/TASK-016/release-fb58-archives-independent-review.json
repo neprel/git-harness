@@ -1,0 +1,28 @@
+{
+  "reviewer": "reviewer/1",
+  "task": "TASK-016",
+  "release_run": 47524966710,
+  "head": "fb58d681d99ea7d0ae147cf4567ad5671873393c",
+  "name": "git-harness",
+  "version": "1.0.0",
+  "Requires-Python": ">=3.11",
+  "runtime_files_BYTEEQUAL_source_in_BOTH_archives": 111,
+  "README_metadata_BYTEEQUAL_source": true,
+  "entrypoint": "git-harness = git_harness.cli:main",
+  "wheel_and_sdist_licenses_BYTEEQUAL_source": true,
+  "third_party_notices_BYTEEQUAL_source": true,
+  "no_JSON_hook_templates": true,
+  "runtime_requirements": [
+    "croniter>=7.0.0",
+    "psutil>=7",
+    "unique-namer>=1",
+    "watchdog>=7.1.1"
+  ],
+  "source_resource_sha256": {
+    "harnesses/pi/extension.ts": "c4dff7195040ac731046c96f4d1077a6c14a4415967c321dcedf599ebf0fc425",
+    "harnesses/opencode/plugin.ts": "6a63a6fe92dc871a16838dcc249de7be32da0b602acdd59f892e07ff01dc8d25",
+    "harnesses/opencode/registration.ts": "52301890df77d249c63f98cde6e4b4a20f89c3e58855dd4fc6f8d8fd58bc71ad"
+  },
+  "sdist_all_non_generated_files_BYTEEQUAL_exact_source": 128,
+  "sdist_declared_selection_verified": true
+}

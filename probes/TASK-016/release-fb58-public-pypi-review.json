@@ -1,0 +1,26 @@
+{
+  "checked_at_UTC": "2026-12-05T13:29:40.595926+00:00",
+  "url": "https://pypi.org/pypi/git-harness/1.0.0/json",
+  "HTTP_status": 200,
+  "metadata_sha256": "d5cff175965cb42b34e9e96184745d6d4c169ae2065a209db0b48f2bdee9c97c",
+  "files": [
+    {
+      "filename": "git_harness-1.0.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/24/15/d5404ada113c98675179516fe0243a8a32498f1979c0f9a8305e5486db68/git_harness-1.0.0-py3-none-any.whl",
+      "size": 317968,
+      "yanked": false,
+      "upload_time_iso_8601": "2026-12-05T13:27:11.227269Z",
+      "sha256": "334e67d27cf2fb40efb35daf03f609a4daf3e9faaa4c13b6b8eec4b28ddb0f09"
+    },
+    {
+      "filename": "git_harness-1.0.0.tar.gz",
+      "url": "https://files.pythonhosted.org/packages/fc/66/4ab9a532f293dbd1e3127156539b780ae98d6e8576b06d14a8cc586c23e5/git_harness-1.0.0.tar.gz",
+      "size": 318546,
+      "yanked": false,
+      "upload_time_iso_8601": "2026-12-05T13:27:12.685812Z",
+      "sha256": "61105cb4dd2a0b3baa6f62232ccfa33adc3b7244e7d66ba9e67d633e2ad8bf59"
+    }
+  ],
+  "both_public_downloads_BYTEEQUAL_Release_originals": true,
+  "publication_actions_by_reviewer": 0
+}

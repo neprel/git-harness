@@ -1,0 +1,54 @@
+[
+  {
+    "filename": "git_harness-1.0.0-py3-none-any.whl",
+    "url": "https://pypi.org/integrity/git-harness/1.0.0/git_harness-1.0.0-py3-none-any.whl/provenance",
+    "HTTP_status": 200,
+    "provenance_sha256": "0a7a9864a78d92101bcfdb746f06cab2c528a9906f79042f0a1620e06e7ab16a",
+    "publisher": {
+      "environment": "pypi",
+      "kind": "GitHub",
+      "repository": "neprel/git-harness",
+      "workflow": "release.yml"
+    },
+    "statement": {
+      "_type": "https://in-toto.io/Statement/v1",
+      "subject": [
+        {
+          "name": "git_harness-1.0.0-py3-none-any.whl",
+          "digest": {
+            "sha256": "334e67d27cf2fb40efb35daf03f609a4daf3e9faaa4c13b6b8eec4b28ddb0f09"
+          }
+        }
+      ],
+      "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+      "predicate": null
+    },
+    "qualification": "Public provenance identity/subject metadata inspected; no independent signature-chain verification or new attestation tooling installed."
+  },
+  {
+    "filename": "git_harness-1.0.0.tar.gz",
+    "url": "https://pypi.org/integrity/git-harness/1.0.0/git_harness-1.0.0.tar.gz/provenance",
+    "HTTP_status": 200,
+    "provenance_sha256": "4e98c7a77b0156beff58bedfda97d3f0d9b8044aebd7b7f175c7717cdfce9d9f",
+    "publisher": {
+      "environment": "pypi",
+      "kind": "GitHub",
+      "repository": "neprel/git-harness",
+      "workflow": "release.yml"
+    },
+    "statement": {
+      "_type": "https://in-toto.io/Statement/v1",
+      "subject": [
+        {
+          "name": "git_harness-1.0.0.tar.gz",
+          "digest": {
+            "sha256": "61105cb4dd2a0b3baa6f62232ccfa33adc3b7244e7d66ba9e67d633e2ad8bf59"
+          }
+        }
+      ],
+      "predicateType": "https://docs.pypi.org/attestations/publish/v1",
+      "predicate": null
+    },
+    "qualification": "Public provenance identity/subject metadata inspected; no independent signature-chain verification or new attestation tooling installed."
+  }
+]

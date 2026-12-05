@@ -1,0 +1,22 @@
+{
+  "reviewer": "reviewer/1",
+  "run": 47524966710,
+  "head": "fb58d681d99ea7d0ae147cf4567ad5671873393c",
+  "event": "push",
+  "tag": "v1.0.0",
+  "attempt": 1,
+  "expected_jobs": [
+    "identity",
+    "build",
+    "publish"
+  ],
+  "accepted_CI_run": 47522825603,
+  "expected_artifact": "distributions-fb58d681d99ea7d0ae147cf4567ad5671873393c",
+  "collector": "/tmp/task016-review-release-47524966710.py",
+  "collector_sha256": "261588b223f47ff30fd77b30060cd450feb266ea7a0fbefdda43b282cea3a9f8",
+  "watcher": "/tmp/task016-review-watch-release-47524966710.py",
+  "fresh_output_absent": true,
+  "Native_invocations": 0,
+  "workflow_dispatches": 0,
+  "publication_actions_by_reviewer": 0
+}

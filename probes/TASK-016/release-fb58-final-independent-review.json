@@ -1,0 +1,178 @@
+{
+  "reviewer": "reviewer/1",
+  "task": "TASK-016",
+  "run": 47524966710,
+  "head": "fb58d681d99ea7d0ae147cf4567ad5671873393c",
+  "attempt": 1,
+  "event": "push",
+  "tag": "v1.0.0",
+  "status": "completed",
+  "conclusion": "success",
+  "jobs": [
+    {
+      "id": 145689361366,
+      "name": "identity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145689452865,
+      "name": "build",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145689645277,
+      "name": "publish",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "distributions-fb58d681d99ea7d0ae147cf4567ad5671873393c",
+      "id": 15934783097,
+      "ZIP_sha256": "994ed27dbba13489da3862ac9201bc442fed7be4c10e079a0783facd69133d9b",
+      "ZIP_bytes": 626055,
+      "files": {
+        "git_harness-1.0.0-py3-none-any.whl": {
+          "bytes": 317968,
+          "sha256": "334e67d27cf2fb40efb35daf03f609a4daf3e9faaa4c13b6b8eec4b28ddb0f09",
+          "mode": "0600"
+        },
+        "git_harness-1.0.0.tar.gz": {
+          "bytes": 318546,
+          "sha256": "61105cb4dd2a0b3baa6f62232ccfa33adc3b7244e7d66ba9e67d633e2ad8bf59",
+          "mode": "0600"
+        }
+      }
+    }
+  ],
+  "logs": [
+    {
+      "job": 145689361366,
+      "name": "identity",
+      "raw_bytes": 25041,
+      "raw_sha256": "50035b15ee5279d50b8d4a3c3367427bf398135a8a6f869f1d740ed18e73a9e9",
+      "mode": "0600",
+      "closed_JSON_facts": [
+        {
+          "ci_run_id": 47522825603,
+          "ci_run_attempt": 1,
+          "commit": "fb58d681d99ea7d0ae147cf4567ad5671873393c",
+          "version": "1.0.0",
+          "mode": "tag-release"
+        }
+      ]
+    },
+    {
+      "job": 145689452865,
+      "name": "build",
+      "raw_bytes": 27486,
+      "raw_sha256": "ba93316479ccac3258b6b261339e247cca35b0da1f3973a8e62f305abf3db927",
+      "mode": "0600",
+      "closed_JSON_facts": [
+        {
+          "artifacts": [
+            "git_harness-1.0.0-py3-none-any.whl",
+            "git_harness-1.0.0.tar.gz"
+          ],
+          "checks": 29,
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "job": 145689645277,
+      "name": "publish",
+      "raw_bytes": 45509,
+      "raw_sha256": "3892c1d4836078f93d2fe30757fef76ee659be52f53851d00598e6e59ba2b00a",
+      "mode": "0600",
+      "closed_JSON_facts": []
+    }
+  ],
+  "Native_invocations": 0,
+  "workflow_dispatches": 0,
+  "tag_mutations": 0,
+  "publication_actions_by_reviewer": 0,
+  "independent_final_acceptance": {
+    "task": "TASK-016",
+    "verdict": "ACCEPTED",
+    "reviewer": "reviewer/1",
+    "executor": "developer/1",
+    "accepted_source": "fb58d681d99ea7d0ae147cf4567ad5671873393c",
+    "accepted_CI_run": 47522825603,
+    "release_run": 47524966710,
+    "public_version": "1.0.0",
+    "criteria": [
+      {
+        "criterion": "Version",
+        "result": "PASS",
+        "evidence": "Name/version1.0.0 match metadata,tag,filenames,CLI and publicPyPI."
+      },
+      {
+        "criterion": "Release gates",
+        "result": "PASS",
+        "evidence": "ExactCI13SUCCESS and Releaseidentity/build/publish3SUCCESS."
+      },
+      {
+        "criterion": "Wheel resources/licenses",
+        "result": "PASS",
+        "evidence": "111runtime files,TSresources,MITlicense,third-party notices; noJSONhooktemplates."
+      },
+      {
+        "criterion": "PyPI name/clean install",
+        "result": "PASS",
+        "evidence": "Preflight404 and postpublication200; independentpublicdownloads/cleanpairchecks/freshpublicinstall."
+      },
+      {
+        "criterion": "Exact standard publication",
+        "result": "PASS",
+        "evidence": "Ownerauthorizedv1.0.0/fb58; publictwofilesBYTEEQUALtestedReleasepair."
+      },
+      {
+        "criterion": "All local resources installable",
+        "result": "PASS",
+        "evidence": "Installedwheel resources/config/interface testsPASS in own29distribution checks."
+      },
+      {
+        "criterion": "Defaults/environment",
+        "result": "PASS",
+        "evidence": "Installedpublic111/sourceequal; allDEFAULTS and threeENVunset/override/empty/invalid independentlyverified."
+      },
+      {
+        "criterion": "Required CI/platform evidence",
+        "result": "PASS",
+        "evidence": "Sixportable311/312/313 jobs and Native12each LinuxARM64/MacIntel passed; scopequalificationsretained."
+      },
+      {
+        "criterion": "Requirements/coverage/cleanwheel+sdist",
+        "result": "PASS",
+        "evidence": "Requirementmapcomplete; branch85.6132\u201385.7039%; both exactdistributions cleaninstall/fakeinterface checksPASS."
+      },
+      {
+        "criterion": "Workflow identity/OIDC/artifacts",
+        "result": "PASS",
+        "evidence": "RecordedexactCIreuse; 29buildchecks; publishonlyOIDC/downloadsamepair/attestations/no checkout-rebuild; manualdispatchbuildonly source+counters."
+      },
+      {
+        "criterion": "Publisher values/owner actions",
+        "result": "PASS",
+        "evidence": "neprel/git-harness release.yml environmentpypi matchespublicprovenance; authorizedtag/pubcompleted; no remainingmanual1.0setup/uploadaction."
+      }
+    ],
+    "own_distribution_checks": 29,
+    "own_distribution_checks_result": "passed",
+    "public_both_downloads_BYTEEQUAL_exact_Release_pair": true,
+    "public_provenance_expected_publisher_and_subjects_verified": true,
+    "public_provenance_qualification": "Metadata/subject inspection; no independent signature-chain verification tool introduced.",
+    "developer_workflow_receipts_and3raw_compared_to_originals": true,
+    "developer_public_install_command_log_hash_verified": true,
+    "all111_runtime_files_equal_source_wheel_sdist_installed": true,
+    "all128_non_generated_sdist_files_equal_exact_source": true,
+    "original_artifacts_unchanged_after29checks": true,
+    "remaining_required_owner_actions": [],
+    "no_GitHub_Release_created_or_requested": true,
+    "reviewer_Native_tag_publish_account_mutations": 0
+  }
+}

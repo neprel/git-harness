@@ -20,21 +20,21 @@ Finalize documentation, compatibility table, licenses, build and install tests. 
 
 ## Acceptance criteria
 
-- [ ] Use the owner-approved 1.0.x series: initial release 1.0.0, matching package metadata, --version, distribution filenames and release examples.
+- [x] Use the owner-approved 1.0.x series: initial release 1.0.0, matching package metadata, --version, distribution filenames and release examples.
 
-- [ ] All release gates pass or blockers explicitly reported.
-- [ ] Wheel includes executable plugins/extensions and license notices. No JSON hook templates.
-- [ ] PyPI name checked; clean install verified.
-- [ ] Publish the exact tested wheel and sdist through the standard version-tag/Trusted Publishing workflow, including the owner-authorized initial 1.0.0 release. Verify the public version and clean installation.
+- [x] All release gates pass or blockers explicitly reported.
+- [x] Wheel includes executable plugins/extensions and license notices. No JSON hook templates.
+- [x] PyPI name checked; clean install verified.
+- [x] Publish the exact tested wheel and sdist through the standard version-tag/Trusted Publishing workflow, including the owner-authorized initial 1.0.0 release. Verify the public version and clean installation.
 
-- [ ] Verify that all harness-local integration resources are included in the wheel and can be installed from it.
+- [x] Verify that all harness-local integration resources are included in the wheel and can be installed from it.
 
-- [ ] Verify documented defaults and environment variables match the installed CLI and tests.
+- [x] Verify documented defaults and environment variables match the installed CLI and tests.
 
-- [ ] CI passes on the required Linux/macOS Python matrix and the same native functional gates on both platforms. Record compatibility evidence and limitations.
-- [ ] Verify requirement-to-test map and at least 85% branch coverage. Verify wheel and sdist clean-install smoke tests.
-- [ ] Verify release workflow identity, build/install checks, exact artifact publication and OIDC permission separation. Manual dispatch stays build-only; configured version tags, including 1.0.0, publish automatically without a required manual environment approval.
-- [ ] Document exact repository/workflow/publisher values and report any remaining owner actions. Manager coordinates the authorized release tag and publication after independent review and successful exact-commit CI.
+- [x] CI passes on the required Linux/macOS Python matrix and the same native functional gates on both platforms. Record compatibility evidence and limitations.
+- [x] Verify requirement-to-test map and at least 85% branch coverage. Verify wheel and sdist clean-install smoke tests.
+- [x] Verify release workflow identity, build/install checks, exact artifact publication and OIDC permission separation. Manual dispatch stays build-only; configured version tags, including 1.0.0, publish automatically without a required manual environment approval.
+- [x] Document exact repository/workflow/publisher values and report any remaining owner actions. Manager coordinates the authorized release tag and publication after independent review and successful exact-commit CI.
 
 ## Execution
 
@@ -97,7 +97,7 @@ Documentation audit: manager aaaebbac authorizes exact editorial corrections to 
 Exact01f340bd recipe correction required before newbuild: testing.md lists
 Antigravity as a standalone provision/foundation choice, but direct provisioning
 and test_pinned_version use the four-client npm CLIENTS registry; Agy is added
-only with --client all and uses its adapter/acceptance case. [Concrete evidence/correction](../../../../probes/TASK-016/review-documentation.md).
+only with --client all and uses its adapter/acceptance case. [Concrete evidence/correction](../../../probes/TASK-016/review-documentation.md).
 Other5Markdown editorial changes align accepted scope; runtime/tests/scripts/
 workflows/lock/version unchangedac9. Correct prose only; originalreviewer rechecks
 exactsource beforebuild. Whole016OPEN/no Native/build/push/dispatch/upload fromreview.
@@ -106,7 +106,7 @@ exactsource beforebuild. Whole016OPEN/no Native/build/push/dispatch/upload fromr
 ### Corrected documentation source acceptance — reviewer/1
 
 R1CLOSED; exactf5f8aea5 documentation SOURCEPASS. Directfourclientfoundation
-versus combinedall+Agyacceptance correctly distinguished. [Review/evidence](../../../../probes/TASK-016/review-documentation.md).
+versus combinedall+Agyacceptance correctly distinguished. [Review/evidence](../../../probes/TASK-016/review-documentation.md).
 FiveMarkdownpathsONLY changedfromac9;111runtimefiles and tests/scripts/workflows/
 deps/version unchanged. Independentexact-snapshot requirementmapPASS. No source
 blocker to alreadyplanned newtestedarchives/normalCI thenbuildonly; ac9artifact
@@ -124,7 +124,7 @@ and PKG-INFO. Repository PUBLISHING.md is not in the configured sdist include li
 287 existing tests pass8.39s against the newly installed wheel's site-packages,
 covering defaults/env/CLI, selective five-harness resource configuration and typed
 interfaces. No coding client/model/localNative/image/fullsuite replay. [Local
-candidate validation](../../../../probes/TASK-016/local-candidate-validation.json)
+candidate validation](../../../probes/TASK-016/local-candidate-validation.json)
 and archive manifest preserve exact hashes; these are not yet final hosted inputs.
 Reviewer task append preserved/included. Next one ordinary canonical CI, green
 before one build-only manual; old ac9 archive remains unchanged historical input.
@@ -134,7 +134,7 @@ Normalpush bcba0575109a85b13a241d14e6dddcced0205395 confirmed0. CI46829011067+PR
 
 ### Owner short README source review — reviewer/1
 
-SOURCEPASS exactd907741b root77lines/package74lines. [Review/facts](../../../../probes/TASK-016/review-short-readme.md).
+SOURCEPASS exactd907741b root77lines/package74lines. [Review/facts](../../../probes/TASK-016/review-short-readme.md).
 FourCLIexamples parse without execution;8repositorylinktargets exist in intended
 mergetree. Fivepins/configuredLinuxARMscope, portablematrix, uncertainty/Agyhistory
 loss and detailedguides retained; no runtime/tests/scripts/workflows/deps/version
@@ -146,7 +146,7 @@ freezeallfurthercommits/push/branch/manual untilmanagerproceeds. Whole016OPEN.
 RootREADME workflow addition SOURCEPASS exactf5411324 — reviewer/1. Short
 approved-spec/manager-developer-independentreview/work-review-done/ownerapproval/
 archive-probe-Git summary matches projectrules;3relative links resolve. RootREADME
-ONLY changed; works/workflows remain exactd907. [Review](../../../../probes/TASK-016/review-short-readme.md).
+ONLY changed; works/workflows remain exactd907. [Review](../../../probes/TASK-016/review-short-readme.md).
 No tests/Native/build required orrun; restoreallcommit/push/branch/manualfreeze
 afterthisreviewrecord. Whole016pendingnewMAINartifact/finalproof.
 
@@ -176,7 +176,7 @@ Only this positive function's ordinary read/write request budgets use existing
 wrong ambient HOME and guarded plan assertions are unchanged. Whole-module AST
 is identical after reversing exactly those two arguments and local default imports.
 50 existing Codex adapter/history/import controls pass3.08s; file lint/format pass.
-[Controls](../../../../probes/TASK-016/codex-positive-budget-controls.json).
+[Controls](../../../probes/TASK-016/codex-positive-budget-controls.json).
 No production/native/script/workflow/dependency/version change or full-local/native
 replay. Current857 unit failure and separate cycle failure remain failed, with
 underlying I/O/startup causes unknown. Exact source review, then ready SHA and
@@ -186,7 +186,7 @@ all-commit freeze; manager owns push/merge/main/manual. No developer dispatch.
 ### Independent Codex positive-budget source review — reviewer/1
 
 Qualified SOURCE/CONTROLSPASS exactfad6c283; ONLYpositivefixture write/read1s
-replaced by existingduration(DEFAULTS.timeout)=15s. [Review/evidence](../../../../probes/TASK-016/review-codex-positive-budget.md).
+replaced by existingduration(DEFAULTS.timeout)=15s. [Review/evidence](../../../probes/TASK-016/review-codex-positive-budget.md).
 WholemoduleAST reconstructsoriginal afteronly2args+3localsetup statements;8other
 functions/dedicatedshortdeadline tests unchanged. Popenfail/capturedHOME/wrongHOME/
 readback/guardedplan unchanged. Independent100affectedchecks1.87s+fileRuffPASS.
@@ -204,7 +204,7 @@ unchanged. Reuse existing configure_owned_hooks with fresh MCP-absence refusal.
 The existing explicit observe-Claude-startup diagnostic calls full real public
 configuration before View launch, preserving its MCP/menu assertions and selector.
 No product configuration, flags, keys, Core/history/context/owner/budgets/provider/
-cleanup or11 required nodes change. [AST and139 existing controls](../../../../probes/TASK-016/cycle-prerequisite-controls.json)
+cleanup or11 required nodes change. [AST and139 existing controls](../../../probes/TASK-016/cycle-prerequisite-controls.json)
 pass8.59s; lint/format3files pass. New test functions0, Native/model/image/full-local
 runs0. Full Channels fixture/product configuration unchanged. 857 actual startup
 cause remains unknown and failed results stay failed. Exact original source review
@@ -213,7 +213,7 @@ next, then ready SHA/all-commit freeze; manager owns push/merge/main artifact.
 
 ### Independent cycle prerequisite source review — reviewer/1
 
-Qualified SOURCE/CONTROLSPASS exact97ffdfa2. [Review/contract/scope/evidence](../../../../probes/TASK-016/review-cycle-prerequisite.md).
+Qualified SOURCE/CONTROLSPASS exact97ffdfa2. [Review/contract/scope/evidence](../../../probes/TASK-016/review-cycle-prerequisite.md).
 NormalClaude usesSAMEguardedhooks-only/freshMCPabsence; other4configure paths
 equivalent. ExistingClaudeMCPdiagnostic fullrealconfigure BEFOREView preserves
 menu/selector/assertions. WholecontrollerAST unchangedafteronly4diagprep statements;
@@ -228,7 +228,7 @@ Customer-oriented rootREADME R1CLOSED/SOURCEPASS exact1552ca59 — reviewer/1.
 Priorfeeddc23 all-five-tmux claim corrected to adapter-verified safeidle input
 afterdefinite native nondelivery; otherharnesses requireadapters. Capabilities,
 recurringtimer/modelchoice/GC/current5pins/platform/historyloss/workflow claims
-agreeapprovedspecs;13relativelinks resolve/examples unchanged. [Finding/verdict](../../../../probes/TASK-016/review-short-readme.md).
+agreeapprovedspecs;13relativelinks resolve/examples unchanged. [Finding/verdict](../../../probes/TASK-016/review-short-readme.md).
 Allworks/workflows unchanged508; no tests/Native/build or productedit. Explicit
 exception commits ONLYthis task+existingreviewrecord, thenrestoreALLfreeze.
 Whole016stillneedsfinalMAINgates/newtestedartifact; oldFAILs/unknowncausesretained.
@@ -261,7 +261,7 @@ RootREADME featureexamples/registration/Mermaid SOURCEPASS exactd17546fb —
 reviewer/1. EightCLIexamples parse/noexecution; sampleJSON passesactualvalidator;
 .harness/agent.json defaults+GIT_HARNESS_DIR/FILE overrides/targetresolution/current-
 versus-latestidentity/liveness matchsource. Diagramconceptual native/safe-tmux/
-historyflow coherent;13relativelinks resolve. [Review](../../../../probes/TASK-016/review-short-readme.md).
+historyflow coherent;13relativelinks resolve. [Review](../../../probes/TASK-016/review-short-readme.md).
 Allworks/workflows unchanged57; no Native/build/command/backgroundworkerexecution.
 Authorizedmetadata-onlycommit preserves existingmanager/developertaskappend;
 ONLYtask+existingreviewfile changed, thenrestorefullfreeze. Remote57/manualhead
@@ -309,7 +309,7 @@ worker SIGTERM entry to the next same-PID non-signal syscall row, requiring matc
 kill resume/result0 and entry < resume < hook exit. Entry feeds the original
 signal-before-worker-exit order; valid resume after worker exit is accepted.
 All original received-SIGTERM/workerzero/parent-hook-wait/deadline/order/<3s guards
-are AST unchanged. [Proof](../../../../probes/TASK-016/split-kill-parser-controls.json):
+are AST unchanged. [Proof](../../../probes/TASK-016/split-kill-parser-controls.json):
 180 affected existing Python checks pass10.26s; file lint/format2 PASS. Existing
 proof gains3 positive modes and12 negative modes, no new pytest functions/framework.
 Historical trace fixtures remain byte-for-byte. No production/package/workflow/
@@ -320,7 +320,7 @@ original exact-source review and manager scope.
 
 ### Independent split-kill parser source review — reviewer/1
 
-Qualified SOURCE/CONTROLSPASS exacta7865415. [Review/contract/proof/evidence](../../../../probes/TASK-016/review-split-kill-parser.md).
+Qualified SOURCE/CONTROLSPASS exacta7865415. [Review/contract/proof/evidence](../../../probes/TASK-016/review-split-kill-parser.md).
 Completepredicate/firstmatch unchanged. Splitrequires exacthook/exactworkerSIGTERM
 entry,nextsamePIDnon-signal row matchingzeroresume, entry<resume<hookexit; ENTRY
 stamp retainsoldstrictorder andlate-resumeafterworkerexit passes. WholemoduleAST
@@ -458,7 +458,7 @@ before further hosted scope. Whole016OPEN/newtestedarchives pending.
 
 ### Independent read-only current trigger source review — reviewer/1
 
-Qualified SOURCE/CONTROLSPASS exact8a39d210. [Review/scope/controls/artifact](../../../../probes/TASK-016/hosted-mainbff/review-readonly-trigger-source.md).
+Qualified SOURCE/CONTROLSPASS exact8a39d210. [Review/scope/controls/artifact](../../../probes/TASK-016/hosted-mainbff/review-readonly-trigger-source.md).
 ENTIREcontrollerAST oldafteronly2replyargument reversals. CurrentrendererONLY
 forwatcher/timer reply afterexistingowner/SID/idle/phase; exactline/freshStop/
 inputframes/consent/history/counts/45s/cleanup unchanged. Independent76checks4.37s/
@@ -519,7 +519,7 @@ requirements. No local Native/image/full-suite/push/hosted/manual/retry now.
 
 ### Owner-requested bounded oracle audit and root mechanisms — reviewer/1
 
-Read-only sourceaudit recorded in [bounded findings](../../../../probes/TASK-016/review-short-readme.md#bounded-oracle-audit).
+Read-only sourceaudit recorded in [bounded findings](../../../probes/TASK-016/review-short-readme.md#bounded-oracle-audit).
 A0currentreplyfalse-negative alreadyclosed8a39. A1cycle readonlyregistration
 nonempty-frame gate andA2exitliteralresume despiteindependentstatus are small
 source-control candidates for ownerconsideration; A3global45s/setup coupling is
@@ -529,7 +529,7 @@ coverage/no-skip/cleanup/artifact gates. No new acceptancegates/waivers/framewor
 Rootmechanisms finaledc242af SOURCEPASS; RPC/API/extension/resume names match
 local5adapters;12relativelinks resolve. Ownerarch/footer/blockmove edits honored;
 no AMDnativeproof inferred, actualacceptance runnerARM remainsqualified.
-[Rootreview](../../../../probes/TASK-016/review-short-readme.md). No tests/reruns/Native/
+[Rootreview](../../../probes/TASK-016/review-short-readme.md). No tests/reruns/Native/
 product/sourcebudget/interface changes from audit. Metadataappends preservepeer
 updates; no commit/push/branch/manual action, managerchoosesownerdecisions.
 
@@ -557,8 +557,8 @@ fixture controls exercise hook+parentterminal fallback with all3kill forms; focu
 negative controls refuse missing/foreign/nonzeroentry/terminal, killedprocess,
 early/equalterminal and nonzeroconfirmation. Originalfixture bytes preserved.
 
-[Scope/proof/command](../../../../probes/TASK-016/audit-a1a2-controls.json) and
-[affectedchecks](../../../../probes/TASK-016/audit-a1a2-controls.log):266PASS9.55s/
+[Scope/proof/command](../../../probes/TASK-016/audit-a1a2-controls.json) and
+[affectedchecks](../../../probes/TASK-016/audit-a1a2-controls.log):266PASS9.55s/
 Ruff4PASS. ASTreversal reconstructs previous entirecyclemodule afteronlymainlambda
 gate; entiretracemodule afteronlyexitfallback/docstring. Allotherguards unchanged.
 A3global45s/outer60 and3shook unchanged. No product/workflow/pins/nodecounts/Native/
@@ -568,7 +568,7 @@ ownerfiles preserved. Exactsource originalreview next; whole016OPEN.
 
 ### Independent authorized A1/A2 source review — reviewer/1
 
-Qualified SOURCE/CONTROLSPASS exacta06cf775. [Detailed verdict/evidence](../../../../probes/TASK-016/review-short-readme.md#owner-authorized-a1a2-exact-implementation-review).
+Qualified SOURCE/CONTROLSPASS exacta06cf775. [Detailed verdict/evidence](../../../probes/TASK-016/review-short-readme.md#owner-authorized-a1a2-exact-implementation-review).
 A1ONLYordinaryrun registrationlambda; wait/frame/consent/currentunknown-to-ready
 proof preserved. A2exactPIDzeroentry+laterterminal0+independent0 returnsactual
 terminalstamp, oldcomplete/resumepaths unchanged. EntiremoduleASTs reconstruct
@@ -603,7 +603,7 @@ CondensedrootREADME SOURCEPASS exact25962654 — reviewer/1: feature/reference
 tables,quickstart,actual5native mechanisms,JSON/flow/spec-taskroles and required
 qualifications retained. Independent9inlinecommands parse/noexecute,actualJSON
 validatorPASS,11relativelinks resolve; allworks/workflows unchangedfcf.
-[Review](../../../../probes/TASK-016/review-short-readme.md#condensed-engineering-reference).
+[Review](../../../probes/TASK-016/review-short-readme.md#condensed-engineering-reference).
 Onlyexistingreview/task metadata committed,preservingpeerappends; no newtests/
 framework/gates/Native/build/productedit/push/ref/manual. Remote pinnedfcf stays
 unchanged; restorefreeze/whole016finalartifactpending.
@@ -641,14 +641,14 @@ or manualdispatch; ownerHOLD/TASK028dependency supersedes earlierONEscope.
 
 ### Developer/1: TASK-028 accepted; current exact-release coordination pending
 
-Dependency TASK-028 accepted32fb2335 and moved done/developer with all component/cycle qualifications and prior failures preserved. Finalsource de471bfa, two workflows CI/Release, current same12Native selection eachOS; independent4725portable/134CI focus/29dist/111runtimeexactBOTH/90.95% and documentation archives wheel334e67d2/sdist1bf78332 verified. [Original acceptance](../../../../probes/TASK-028/final-independent-review.md). These are source/portable/package plus separately accepted actuals, not current complete standard CI/manual release proof.
+Dependency TASK-028 accepted32fb2335 and moved done/developer with all component/cycle qualifications and prior failures preserved. Finalsource de471bfa, two workflows CI/Release, current same12Native selection eachOS; independent4725portable/134CI focus/29dist/111runtimeexactBOTH/90.95% and documentation archives wheel334e67d2/sdist1bf78332 verified. [Original acceptance](../../../probes/TASK-028/final-independent-review.md). These are source/portable/package plus separately accepted actuals, not current complete standard CI/manual release proof.
 
 TASK-016 dependency is now satisfied. Manager coordinates CHANGE-011 sync/archive and exact normalCI/release head. Earlier fcf manual authorization remains superseded; no developer workflow dispatch is sent under that old scope. Resume readonly final handoff/provenance audit while waiting current manager run/head. No new local Native/replay/source expansion/extra full suite/tag/publication/account action. Exact final CI and tested owner artifacts still required; task remains WORK/unaccepted.
 
 
 ### Developer/1: post-parity readonly final handoff audit
 
-[Audit and remaining gates](../../../../probes/TASK-016/post-parity-audit/README.md), [facts](../../../../probes/TASK-016/post-parity-audit/audit.json), [fresh public name lookup](../../../../probes/TASK-016/post-parity-audit/pypi-name.json).1.0.0 metadata/runtime/entrypoint/Python/dependencies/license/resources agree; current locally rebuilt documentation wheel has111exact runtime files/OpenCode+Pi resources/MIT+upstream notices/no JSON hook templates. Existing independent32fb2335/29dist/4725defaults-env/90.95% reused with qualifications. Fresh PyPI JSON404 on2026-12-04 is no reservation/upload authority; owner rechecks. Exact publisher values unchanged.
+[Audit and remaining gates](../../../probes/TASK-016/post-parity-audit/README.md), [facts](../../../probes/TASK-016/post-parity-audit/audit.json), [fresh public name lookup](../../../probes/TASK-016/post-parity-audit/pypi-name.json).1.0.0 metadata/runtime/entrypoint/Python/dependencies/license/resources agree; current locally rebuilt documentation wheel has111exact runtime files/OpenCode+Pi resources/MIT+upstream notices/no JSON hook templates. Existing independent32fb2335/29dist/4725defaults-env/90.95% reused with qualifications. Fresh PyPI JSON404 on2026-12-04 is no reservation/upload authority; owner rechecks. Exact publisher values unchanged.
 
 Manager syncing approvedCHANGE011/current specs/archive then one normalCI head; exact full standard CI/manual-release workflow archives/provenance and original016acceptance remain pending. Current local archives are not final workflow owner-upload artifacts. Oldfcf dispatch scope remains superseded/no dispatch. No source/workflow/runtime edits/localNative/help/version/inference/replay/additionalfullsuite/tagupload/settingschange.
 
@@ -680,7 +680,7 @@ dispatched. No tag/publication/account settings or component probe replay.
 NormalpushCI47276396343 exact39e6798dbbd407892260c53bac65bedf000efa7d/head/event/
 13-job selection verified; source identical acceptedde471bfa. Four version-only
 jobs+workflowlint completeSUCCESS; portable/functionaljobs stillactive, not gatepass.
-[Source-only risk](../../../../probes/TASK-016/current-ci-source-observation.json):
+[Source-only risk](../../../probes/TASK-016/current-ci-source-observation.json):
 five Darwinprimitive unit skipif offDarwin vs existing anyskip-fails sessionpolicy.
 AwaitcompletedCI evidence before attribution/fix; no sourceedits/Nativeprobe/retry/
 Release dispatch. Exact allreports/artifacts/provenance acceptance remains pending.
@@ -689,7 +689,7 @@ Release dispatch. Exact allreports/artifacts/provenance acceptance remains pendi
 ### Independent completed Linux3.12 CI gate finding — reviewer/1
 
 Exact39e/normalCI47276396343 job144851075424 NOT ACCEPTED;
-[review](../../../../probes/TASK-016/ci39e-linux312-independent-review.md).
+[review](../../../probes/TASK-016/ci39e-linux312-independent-review.md).
 API/head/art15813177622ZIP268SHAb308eb2d/private0600 raw72064SHA6c3bc3f4 agree.
 4718PASS1FAIL6SKIP18deselect129.89;coverage85.6858% passes buttestgatefails.
 R1 negativehostunit mocksDarwin only, actualx86_64 is supportedMacpair ->missing
@@ -702,7 +702,7 @@ preserved forfreshfinalCIcollector; taskWORK/unaccepted/appendUNSTAGED peerinclu
 
 ### Developer/1: confirmed CI39 R1/R2 minimum platform-selection correction ready
 
-CompletedLinux312144851075424 exact39e has4718PASS1FAIL6SKIP18deselect129.89; partialindependent29db9fc8 confirmsR1/R2. [Narrow patch/proof](../../../../probes/TASK-016/platform-selection-correction/README.md) and [verification](../../../../probes/TASK-016/platform-selection-correction/verification.json). Five realDarwin-only functions/sixcases now explicitly marked/deselected offDarwin, executed onDarwin; existing any-runtime/collection-skip-fails policy and common/Native selection unchanged. NegativeChannels hostfixture now explicitly mocks unsupportedDarwin/arm64, avoiding accidental validIntel pair; realguard unchanged. Three subprocesscontrols coverbothOSselection and fatal applicable-kernel skip.
+CompletedLinux312144851075424 exact39e has4718PASS1FAIL6SKIP18deselect129.89; partialindependent29db9fc8 confirmsR1/R2. [Narrow patch/proof](../../../probes/TASK-016/platform-selection-correction/README.md) and [verification](../../../probes/TASK-016/platform-selection-correction/verification.json). Five realDarwin-only functions/sixcases now explicitly marked/deselected offDarwin, executed onDarwin; existing any-runtime/collection-skip-fails policy and common/Native selection unchanged. NegativeChannels hostfixture now explicitly mocks unsupportedDarwin/arm64, avoiding accidental validIntel pair; realguard unchanged. Three subprocesscontrols coverbothOSselection and fatal applicable-kernel skip.
 
 Ordinary Linuxnetwork-none baseline reproduces90PASS6SKIPexit1 and explicitIntel-modeled guardFAIL/FileNotFound; corrected101PASS6deselectedzeroSkipexit0 plusguard1PASS. Mac203focusPASS12.20;Ruff/format332/requirements/map/6wholeASTcontrolsPASS. Productruntime/Nativefixture/guards/workflows/pins/deadlines/specs/lock/deps unchanged; pyproject marker-only/docs policy. Ownedcontainer normal0 removed/absenceverified, zeroNative/inference/provision/imagebuild. No fullsuite/package/hosted replay orRelease dispatch. Originalsource review requested; otherMacportable andLinuxClaude failures remain separate, currentfullCI stillpending. Peerreviewappend preserved.
 
@@ -710,14 +710,14 @@ Ordinary Linuxnetwork-none baseline reproduces90PASS6SKIPexit1 and explicitIntel
 ### Reviewer/1: final39e CI rejected; narrow R1/R2 source correction accepted
 
 Exact normalCI47276396343/head39e completedFAIL: six portable and two functional
-gates fail; four version-only+lint pass. [Independent final evidence](../../../../probes/TASK-016/ci39e-final-independent-review.md) verifies13jobs/12artifacts/22reports/digests/private raw logs. R3 six stale MacIntel capability/platform assertions; R4 Python framework argv0 vs configured venv path; R5 Claude-imported consent-option refusal bothOS (Linux frame unretained) and Linuxordinary main-request absence. Concrete sites/limits in report; no guessed physical cause or weakened guards. Prior histories preserved.
+gates fail; four version-only+lint pass. [Independent final evidence](../../../probes/TASK-016/ci39e-final-independent-review.md) verifies13jobs/12artifacts/22reports/digests/private raw logs. R3 six stale MacIntel capability/platform assertions; R4 Python framework argv0 vs configured venv path; R5 Claude-imported consent-option refusal bothOS (Linux frame unretained) and Linuxordinary main-request absence. Concrete sites/limits in report; no guessed physical cause or weakened guards. Prior histories preserved.
 
-Separately [independent R1/R2 source review](../../../../probes/TASK-016/platform-selection-independent-review.md) accepts exact51cfa94f narrow correction:203PASS Mac12.94s;197PASS/6deselected/zero skips Linux22.33s; six whole-source controls and Ruff pass. Runtime/Native/workflows/pins/deadlines/deps unchanged; applicable skip-failure preserved. This source was not in39e CI and does not close wholeTASK016. Task staysWORK/developer1; no release/tag/publish/Native invocation or source edit by reviewer.
+Separately [independent R1/R2 source review](../../../probes/TASK-016/platform-selection-independent-review.md) accepts exact51cfa94f narrow correction:203PASS Mac12.94s;197PASS/6deselected/zero skips Linux22.33s; six whole-source controls and Ruff pass. Runtime/Native/workflows/pins/deadlines/deps unchanged; applicable skip-failure preserved. This source was not in39e CI and does not close wholeTASK016. Task staysWORK/developer1; no release/tag/publish/Native invocation or source edit by reviewer.
 
 
 ### Developer/1: current exact standard CI39 FINAL FAILURE collected once
 
-[Full packet](../../../../probes/TASK-016/hosted-main39/result.md), [matrix](../../../../probes/TASK-016/hosted-main39/final-matrix.json), [provenance](../../../../probes/TASK-016/hosted-main39/artifacts.json):47276396343 exact39e attempt1/push completedFAILURE;13jobs5SUCCESS8FAIL/12artifacts. Fourversionchecks+workflowlint PASS; all6portable fail (Linuxeach1FAIL6SKIP, Maceach8FAIL),4725tests/report. NativeLinux12selected10PASS2ClaudeFAIL; NativeMac12selected11PASS1ClaudeimportFAIL; other4adaptersets+bothcycles source-enforcedPASS. Allclosedreport/head/pins/digest/member/raw0600hash checksPASS;13logs/12ZIPprivate0700+0600, publicreports validated. Collector savedONCE/selfFINALIZED neverrerun; completedjob caches reused by verifiedhash.
+[Full packet](../../../probes/TASK-016/hosted-main39/result.md), [matrix](../../../probes/TASK-016/hosted-main39/final-matrix.json), [provenance](../../../probes/TASK-016/hosted-main39/artifacts.json):47276396343 exact39e attempt1/push completedFAILURE;13jobs5SUCCESS8FAIL/12artifacts. Fourversionchecks+workflowlint PASS; all6portable fail (Linuxeach1FAIL6SKIP, Maceach8FAIL),4725tests/report. NativeLinux12selected10PASS2ClaudeFAIL; NativeMac12selected11PASS1ClaudeimportFAIL; other4adaptersets+bothcycles source-enforcedPASS. Allclosedreport/head/pins/digest/member/raw0600hash checksPASS;13logs/12ZIPprivate0700+0600, publicreports validated. Collector savedONCE/selfFINALIZED neverrerun; completedjob caches reused by verifiedhash.
 
 Exactobserved failures and limits inpacket: Macimport MCPoptioncounts1/1/0, thirdrowoccupiedbyownedstartupwarning; Linuximportsameexactoptionpredicate but decisiveframeunretained; LinuxordinaryfirstMAINseen thenbusyprobeunknown/unavailable at1019, underlyingreasonunretained. No crossOScause/timing/productfix guessed. Narrow51cfaR1R2 source remains separate/notwholeCIfix; remaining staleMacexpectations/argv0 andClaudefailures require concrete ordinary/source analysis, originalreview and one coherentmanagerhead before newCI. OriginalindependentfullCIassessment requested; no retry/Release/cancel/Native/tagpublish/taskacceptance. Earlieracceptedproofs/failures/ownerfilespreserved.
 
@@ -728,24 +728,24 @@ Prior957342a7 review incorrectly mapped error_line1019 to MAIN-request absence.
 Exact39e source has MAIN-existence assertion1017, then busy-state assertion1019.
 The latter failed after MAIN was seen; retained busy observation is unknown/
 unavailable, underlying cause unretained. Previous finding above is superseded
-only on this mapping. [Exact source and report comparison](../../../../probes/TASK-016/ci39e-source-mapping-correction.json) independently verifies developerpacketccb77da5 all22 report bytes equal own sealed ZIP members. Final independent review corrected; raw evidence unchanged. CI remainsFAIL/TASK016WORK/unaccepted; narrow51cfaR1R2 acceptance unchanged. No Native/replay/source edit.
+only on this mapping. [Exact source and report comparison](../../../probes/TASK-016/ci39e-source-mapping-correction.json) independently verifies developerpacketccb77da5 all22 report bytes equal own sealed ZIP members. Final independent review corrected; raw evidence unchanged. CI remainsFAIL/TASK016WORK/unaccepted; narrow51cfaR1R2 acceptance unchanged. No Native/replay/source edit.
 
 
 ### Developer/1: confirmed R3/R4 portable expectation/exec observation correction ready
 
-[Scope/reproduction](../../../../probes/TASK-016/portable-platform-exec-correction/README.md), [verification](../../../../probes/TASK-016/portable-platform-exec-correction/verification.json), [source proof](../../../../probes/TASK-016/portable-platform-exec-correction/source-controls.json). Six stale capability assertions now explicitly retain original Linuxrules plusapprovedMacIntel (commonfunctional/negative/history/uncertaintyoracles unchanged). GuardedPythonexec fixture checks exactargumenttail + actualkernelexe equalparent + configuredcommand samefilecurrentinterpreter; samePID/birth/parent/stdIO/protocol/cwd/env/postreadycapture retained. Actual39eonlyprovedargv0mismatch, notlaterassertions; correctedfixture executesfulloriginalchecks.
+[Scope/reproduction](../../../probes/TASK-016/portable-platform-exec-correction/README.md), [verification](../../../probes/TASK-016/portable-platform-exec-correction/verification.json), [source proof](../../../probes/TASK-016/portable-platform-exec-correction/source-controls.json). Six stale capability assertions now explicitly retain original Linuxrules plusapprovedMacIntel (commonfunctional/negative/history/uncertaintyoracles unchanged). GuardedPythonexec fixture checks exactargumenttail + actualkernelexe equalparent + configuredcommand samefilecurrentinterpreter; samePID/birth/parent/stdIO/protocol/cwd/env/postreadycapture retained. Actual39eonlyprovedargv0mismatch, notlaterassertions; correctedfixture executesfulloriginalchecks.
 
 Mac256focusPASS4.40; coherentinstalledcurrentwheel Linux256focusPASS4.91. ModulelocalMacIntel expectationmodel reproduces6baselineFAIL then6PASS0.38 (notDarwinkernelproof). Ordinary4actorcounter eachOS nominal/canonicalargv0 positive, changedtail/foreigncat negative, allnormal0/noNative.5wholemodule/scopecontrols+18pure existingplatformpredicates/Ruffformat332/requirementsPASS. Initialmixedsource/installedcontainer correctlyrefused2guardtests; fixedowncontainerorigin withaccepted334ewheel offline/no-deps, noguardweakening. Foreignactorreadiness synchronizedbeforeprocessfacts. Ownednetworknonecontainerremoved/absenceverified. Runtime/Nativefixtures/guards/pins/deadlines/workflows/deps exact51cfa, nofullsuite/build/Native/dispatch. Originalsource review next; R5currentClaudefailures remain separate/unfixed, wholeCI39FAIL/task016WORK. R1/R2 independentlyaccepted957; correctedbusy1019mapping9ed preserved.
 
 
 ### Reviewer/1: narrow R3/R4 correction accepted
 
-[Independent source/focused review](../../../../probes/TASK-016/portable-platform-exec-independent-review.md) accepts exact8e344535 (evidence-onlyba59642f): immutableMac256PASS4.82s/Linux256PASS5.23s, bothOS4ordinaryactors allnormal0 with changedtail/foreignexe refused, LinuxmodulelocalMacIntel6PASS0.30s (notDarwinkernelproof),5whole-sourcecontrols/18puregates/Ruff6PASS. Runtime/Native/workflows/pins/deadlines/deps exact51cfa. All existing identity/protocol/stdIO/capture checks retained; six stale platform assertions match approved pairs. No Native/fullsuite/build/dispatch. TASK016 staysWORK/unaccepted; R5/required exactCI/releaseartifact gates remain open.
+[Independent source/focused review](../../../probes/TASK-016/portable-platform-exec-independent-review.md) accepts exact8e344535 (evidence-onlyba59642f): immutableMac256PASS4.82s/Linux256PASS5.23s, bothOS4ordinaryactors allnormal0 with changedtail/foreignexe refused, LinuxmodulelocalMacIntel6PASS0.30s (notDarwinkernelproof),5whole-sourcecontrols/18puregates/Ruff6PASS. Runtime/Native/workflows/pins/deadlines/deps exact51cfa. All existing identity/protocol/stdIO/capture checks retained; six stale platform assertions match approved pairs. No Native/fullsuite/build/dispatch. TASK016 staysWORK/unaccepted; R5/required exactCI/releaseartifact gates remain open.
 
 
 ### Developer/1: R5 private Claude fixture correction ready for source review
 
-[Scope/reproduction](../../../../probes/TASK-016/claude-fixture-rejection-busy/README.md), [verification](../../../../probes/TASK-016/claude-fixture-rejection-busy/verification.json), [source controls](../../../../probes/TASK-016/claude-fixture-rejection-busy/source-controls.json). Ordinary/import private project settings persist only the existing fixture's MCP decline via documented/pinned-source `disabledMcpjsonServers`; full guarded registration and strict unexpected-menu oracle remain. Channels/helper13argv/Nativefd2/warnings unchanged. Ordinary BUSY proof waits only inside the original end created before MAIN, clamps probes to remaining time, requires original fullBUSY plus sameowner/SID and rejects late success. Same20s phase/63s hold/oneMESSAGE/negativeBUSYsend/release; no product change. Historical unknown cause remains unretained, Linuximport physical cause unproven.
+[Scope/reproduction](../../../probes/TASK-016/claude-fixture-rejection-busy/README.md), [verification](../../../probes/TASK-016/claude-fixture-rejection-busy/verification.json), [source controls](../../../probes/TASK-016/claude-fixture-rejection-busy/source-controls.json). Ordinary/import private project settings persist only the existing fixture's MCP decline via documented/pinned-source `disabledMcpjsonServers`; full guarded registration and strict unexpected-menu oracle remain. Channels/helper13argv/Nativefd2/warnings unchanged. Ordinary BUSY proof waits only inside the original end created before MAIN, clamps probes to remaining time, requires original fullBUSY plus sameowner/SID and rejects late success. Same20s phase/63s hold/oneMESSAGE/negativeBUSYsend/release; no product change. Historical unknown cause remains unretained, Linuximport physical cause unproven.
 
 Mac209PASS9.61/Linux209PASS21.58, zero skips; configuration and actual-managed-probe controlled counters bothOS PASS; sixwhole-source/scopecontrols, fivefileRuff/format, acceptance map and dependency check PASS. Maccollectiononly4748portable/18Native deselected, Linuxexpected4742 after6kernel deselections. Initial Linuxcounter lacked Git history; only standalonecounter rerun with SHA-checked frozenbaseline. Initial unitsetup errors corrected; no oracle/guardweakening. Ownednetworknonecontainer removed/absenceverified. No Native/fullsuite/build/dispatch/push/Release. RootLICENSEfac6 ownerbytes preserved. Original narrow source review next; task remainsWORK/unaccepted and manager chooses ONE combined reviewedhead before exactCI/release gates.
 
@@ -754,19 +754,19 @@ Exact R5 source `345a82e4c0a371c36065ff398a0380d8bfd9576a`; clean committed arch
 
 ### Reviewer/1: R5 fixture source correction accepted narrowly
 
-[Independent review](../../../../probes/TASK-016/claude-fixture-independent-review.md) accepts exact345a82e4/evidence784868b6 at source/focused level: ownimmutableMac209PASS10.27s/Linux209PASS23.70s/zeroSKIP; bothOS config/parser/actualmanagedprobe-controlled counters PASS;6whole-sourcecontrols/Ruff5/acceptancemapPASS. Primarysettingsemantics and pinnedDATAwhole/range/12offsets independentlyverified, notNativeconsumption. SameprivateMCPdecline, strictmenu/Channels/helper13argv/warnings/fd2 unchanged. BUSY uses sameoriginalend20/hold63, samefullpredicate/SID/owner and latenessrefusal; noMESSAGEretry/newbudget. Historicalunknowncause unretained. Runtime/workflows/pins/depsunchanged. TASK016 staysWORK/unaccepted until exact requiredCI/build-onlyrelease/artifactverification; no reviewerNative/fullsuite/build/dispatch/tagpublish/sourceedit. Priorfailures/R1-R4acceptances preserved.
+[Independent review](../../../probes/TASK-016/claude-fixture-independent-review.md) accepts exact345a82e4/evidence784868b6 at source/focused level: ownimmutableMac209PASS10.27s/Linux209PASS23.70s/zeroSKIP; bothOS config/parser/actualmanagedprobe-controlled counters PASS;6whole-sourcecontrols/Ruff5/acceptancemapPASS. Primarysettingsemantics and pinnedDATAwhole/range/12offsets independentlyverified, notNativeconsumption. SameprivateMCPdecline, strictmenu/Channels/helper13argv/warnings/fd2 unchanged. BUSY uses sameoriginalend20/hold63, samefullpredicate/SID/owner and latenessrefusal; noMESSAGEretry/newbudget. Historicalunknowncause unretained. Runtime/workflows/pins/depsunchanged. TASK016 staysWORK/unaccepted until exact requiredCI/build-onlyrelease/artifactverification; no reviewerNative/fullsuite/build/dispatch/tagpublish/sourceedit. Priorfailures/R1-R4acceptances preserved.
 
 
 ### Developer/1: final aggregate portable/build packet ready
 
-[Aggregate evidence/reproduction](../../../../probes/TASK-016/final-aggregate/README.md), [verification](../../../../probes/TASK-016/final-aggregate/verification.json), [distribution/source proof](../../../../probes/TASK-016/final-aggregate/distribution-source.json). Clean committed041f084c product/workflow/spec tree exactly finalaccepted345a82e4; R1R2/R3R4/R5 independent reviews reused, no productedit. Mac4748PASS145.03s/Linux4742PASS145.47s, each90.95%coverage/zeroSKIP;18Native deselected each plus6LinuxDarwinkernel deselections. Mac61warnings retained (47SQLiteResource/14forkptydeprecation), successfulLinux0warnings. Ruff/format333/map/dependencies/pinnedactionlint2workflows PASS; cleanuvbuild/29distributionchecks/111runtime exactsource+wheel+sdist+Linuxinstalled PASS. Localwheel334e unchanged, currentsdistea795f31; localarchives are NOT finalworkflowownerupload pair.
+[Aggregate evidence/reproduction](../../../probes/TASK-016/final-aggregate/README.md), [verification](../../../probes/TASK-016/final-aggregate/verification.json), [distribution/source proof](../../../probes/TASK-016/final-aggregate/distribution-source.json). Clean committed041f084c product/workflow/spec tree exactly finalaccepted345a82e4; R1R2/R3R4/R5 independent reviews reused, no productedit. Mac4748PASS145.03s/Linux4742PASS145.47s, each90.95%coverage/zeroSKIP;18Native deselected each plus6LinuxDarwinkernel deselections. Mac61warnings retained (47SQLiteResource/14forkptydeprecation), successfulLinux0warnings. Ruff/format333/map/dependencies/pinnedactionlint2workflows PASS; cleanuvbuild/29distributionchecks/111runtime exactsource+wheel+sdist+Linuxinstalled PASS. Localwheel334e unchanged, currentsdistea795f31; localarchives are NOT finalworkflowownerupload pair.
 
 InitialLinux4733PASS9FAIL172.81s preserved: owncontainer inheritedumask000 => actualprofile0777 rejected byunchangedguard; PID1sleep/noinit left10zombies withworkerstop/descendantfailures. Correctedownenvironment only022+Dockerinit; same9PASS2.11 before necessaryfullLinuxrepeatPASS. No product/oracleweakening; per-failurephysicalisolation notclaimed. Both ownedcontainersremoved/absenceverified, existingimage/networknone/currentwheeloffline-nodeps/coherentorigin; no imagebuild/Native. OwnerLICENSEfac6/AGENTS/managerHANDOFF preserved. Original aggregate SOURCE/EVIDENCE review next, no redundantfullreplay requested; manager ONEcoherentheadpush/standardCI follows acceptance. TASK016WORK/exactCI/build-onlyRelease/artifacthandoffgates stillopen; no developerpush/dispatch/tagpublish.
 
 
 ### Reviewer/1: aggregate packet verified; exact CI next
 
-[Independent aggregate review](../../../../probes/TASK-016/final-aggregate-independent-review.md) accepts local8ef220a4 evidence/source041f084c as ready for manager-selected normalCI. Product/workflow/spec trees exact accepted345a82e4; all21changedpaths already reviewed R1-R5. Own11loghash/count checks, Mac4748PASS/Linux4742PASS/90.95%/0skip; nine initialLinux failures retained and exactsame9PASSafter022+init container correction, no percasecause invention. Own archivehash/111runtime source+BOTH/sdistmetadata-docs-license checksPASS, both containers absent. Prior independent narrow reviews reused/no redundant fullsuite/build. TASK016 staysWORK/unaccepted until exactrequiredCI, coordinatedbuild-onlyRelease and workflowartifact/ownerhandoff verification. No reviewerNative/push/dispatch/sourceedit.
+[Independent aggregate review](../../../probes/TASK-016/final-aggregate-independent-review.md) accepts local8ef220a4 evidence/source041f084c as ready for manager-selected normalCI. Product/workflow/spec trees exact accepted345a82e4; all21changedpaths already reviewed R1-R5. Own11loghash/count checks, Mac4748PASS/Linux4742PASS/90.95%/0skip; nine initialLinux failures retained and exactsame9PASSafter022+init container correction, no percasecause invention. Own archivehash/111runtime source+BOTH/sdistmetadata-docs-license checksPASS, both containers absent. Prior independent narrow reviews reused/no redundant fullsuite/build. TASK016 staysWORK/unaccepted until exactrequiredCI, coordinatedbuild-onlyRelease and workflowartifact/ownerhandoff verification. No reviewerNative/push/dispatch/sourceedit.
 
 
 ### Coherent reviewed correction head normal CI selected — manager/1
@@ -783,33 +783,33 @@ No product source changes/probe replays/tag/publication/account settings.
 
 ### Reviewer/1: new exact normal CI47288602456 in progress
 
-Run47288602456 push/main/attempt1 exactd7a87018509b19b7013d57f51a37d97c44d02dc6 independentlyverified;13requiredjobs started, works/.github exactaccepted345a82e4. [Fresh collector preparation](../../../../probes/TASK-016/current-ci-d7a-prepared-review.json): unexecuted untilwholeCIcomplete; no logs/artifacts fetched yet and no priorhead reuse. Expect Mac4748/Linux4742 portable,18/24deselected,12NativeeachOS,12artifactgroups/22reports. Statusnotpass; TASK016WORK/unaccepted/noRelease dispatch. Old39eFAIL/sealedcollectors preserved.
+Run47288602456 push/main/attempt1 exactd7a87018509b19b7013d57f51a37d97c44d02dc6 independentlyverified;13requiredjobs started, works/.github exactaccepted345a82e4. [Fresh collector preparation](../../../probes/TASK-016/current-ci-d7a-prepared-review.json): unexecuted untilwholeCIcomplete; no logs/artifacts fetched yet and no priorhead reuse. Expect Mac4748/Linux4742 portable,18/24deselected,12NativeeachOS,12artifactgroups/22reports. Statusnotpass; TASK016WORK/unaccepted/noRelease dispatch. Old39eFAIL/sealedcollectors preserved.
 
 
 ### Developer/1: exact current normal CI collector prepared, not executed
 
-Manager-selected run47288602456 exactd7a87018509b19b7013d57f51a37d97c44d02dc6 attempt1/push independently verified. [Prepared identity/counts/source-hash record](../../../../probes/TASK-016/main-d7a-ci-preparation.json). Fresh /tmp/task016-save-main-d7a-ci.py syntax-checked ONLY; frozen13job IDs/names, expectedMac4748/Linux4742 portable, Native12eachOS,22closedreports/12artifacts. Exactpin/Node comparison to independentlyverified prior sameprovisioning/locks/runtime; source unchanged. Original reportbytes exported only after closedvalidation; ZIP/rawlogs retained0600 underprivate0700, exactdigest/member/head provenance. All-required-gates aggregate includes every13success/12artifact/22report and bothfunctional6report/12test selections. Script executes ONCE only after entirecurrentrun completes, then selfFINALIZED. No output/private collector directories created yet; old39collector remainsFINALIZED/unexecuted.
+Manager-selected run47288602456 exactd7a87018509b19b7013d57f51a37d97c44d02dc6 attempt1/push independently verified. [Prepared identity/counts/source-hash record](../../../probes/TASK-016/main-d7a-ci-preparation.json). Fresh /tmp/task016-save-main-d7a-ci.py syntax-checked ONLY; frozen13job IDs/names, expectedMac4748/Linux4742 portable, Native12eachOS,22closedreports/12artifacts. Exactpin/Node comparison to independentlyverified prior sameprovisioning/locks/runtime; source unchanged. Original reportbytes exported only after closedvalidation; ZIP/rawlogs retained0600 underprivate0700, exactdigest/member/head provenance. All-required-gates aggregate includes every13success/12artifact/22report and bothfunctional6report/12test selections. Script executes ONCE only after entirecurrentrun completes, then selfFINALIZED. No output/private collector directories created yet; old39collector remainsFINALIZED/unexecuted.
 
 Current metadata: workflowlint+fourversionjobs SUCCESS; sixportable+twofunctional IN_PROGRESS. No retry/manualCIduplicate/Release/Nativeprobe/push/tagpublish/settings/source change. RootownerLICENSE preserved. Finaltask/evidence and originalindependentassessment follow completion, not these partialstatuses.
 
 
 ### Developer/1: current d7 CI Linux functional failure; full run pending
 
-[Preliminary completed-job facts](../../../../probes/TASK-016/main-d7a-linux-preliminary.json): currentrun47288602456 Linuxfunctional144891248442 FAILURE. Exact failed node `tests/native/test_opencode.py::test_send_queue_and_retirement`; remaining per-selection summaries are positive (1P/3P/3P1F/1P/2P/1P in source order). No physical cause inferred and no closed artifact/full-run acceptance yet. Raw56284bytes SHA6fd3c020466a0049b733075575832b07a5b92148ddddd6607d7316fa45beac70 cached0600 underprivate0700 once; freshfinalcollector updated/syntaxONLY to reuse exactcachedbytes and verifydigest instead of redownload. Old39collector untouched. All3Linuxportable+4versions+lint pass;3Macportable+Macfunctional stillrunning at this checkpoint. No retry/cancel/Release/Nativeprobe/sourcechange. Final13job/fullartifact packet and originalindependentassessment remain required.
+[Preliminary completed-job facts](../../../probes/TASK-016/main-d7a-linux-preliminary.json): currentrun47288602456 Linuxfunctional144891248442 FAILURE. Exact failed node `tests/native/test_opencode.py::test_send_queue_and_retirement`; remaining per-selection summaries are positive (1P/3P/3P1F/1P/2P/1P in source order). No physical cause inferred and no closed artifact/full-run acceptance yet. Raw56284bytes SHA6fd3c020466a0049b733075575832b07a5b92148ddddd6607d7316fa45beac70 cached0600 underprivate0700 once; freshfinalcollector updated/syntaxONLY to reuse exactcachedbytes and verifydigest instead of redownload. Old39collector untouched. All3Linuxportable+4versions+lint pass;3Macportable+Macfunctional stillrunning at this checkpoint. No retry/cancel/Release/Nativeprobe/sourcechange. Final13job/fullartifact packet and originalindependentassessment remain required.
 
 
-CurrentLinux [closed preliminary artifact](../../../../probes/TASK-016/main-d7a-linux-closed-preliminary.json) independentlyvalidated with only pureclosed validators:12tests11PASS1FAIL0SKIP; Claude3PASS and Codex/Pi/Agy/cycle positive by exactselection/counts (notindividualreceipts). ZIP15819471286 3760bytes SHA235e360a22788a619c7f9872f50afc3814b4b5745d226fac202c13092bea52e9 cachedonce0600 for finalcollector reuse. OpenCode failure frame maps exactsource `send_controller.py:142`: initialcommoncheck successful-exit+idle predicate BEFORE firstordinaryMESSAGE, not evidence of failedbusyqueue/native delivery. Closedobservation empty, failedpredicatepart/underlyingcause notestablished. Fullrun/Mac stillpending; no sourcefix/rerun/Release.
+CurrentLinux [closed preliminary artifact](../../../probes/TASK-016/main-d7a-linux-closed-preliminary.json) independentlyvalidated with only pureclosed validators:12tests11PASS1FAIL0SKIP; Claude3PASS and Codex/Pi/Agy/cycle positive by exactselection/counts (notindividualreceipts). ZIP15819471286 3760bytes SHA235e360a22788a619c7f9872f50afc3814b4b5745d226fac202c13092bea52e9 cachedonce0600 for finalcollector reuse. OpenCode failure frame maps exactsource `send_controller.py:142`: initialcommoncheck successful-exit+idle predicate BEFORE firstordinaryMESSAGE, not evidence of failedbusyqueue/native delivery. Closedobservation empty, failedpredicatepart/underlyingcause notestablished. Fullrun/Mac stillpending; no sourcefix/rerun/Release.
 
 
-Manager-requested [retained CLI assessment](../../../../probes/TASK-016/main-d7a-linux-retained-cli-assessment.json) reads the COMPLETE alreadycached56284byte joblog withoutrefetch: only the exactclosed artifactfact occurs, no rawAssertionError tuple/Traceback/checkstdout/checkstderr/statusJSON. Source embeds tuple atsend_controller142, but test_opencode136-145 sends capturedstderr through record_failure then pytest.fail(closedfacts,pytrace=False); native_isolation47-137 persists onlyclosedframes/type/projection, notrawbuffers. Thus failedcheckreturn/status/reason cannotberecovered from retainedlog/closedZIP, rather than simply assuming absent. Readinesssource enters exercise on target.path.is_file(), thenbinding andone-shotinitialcheck; no explicit fullidle-wait atthishandoff. This sourcegap is NOT a provenphysicalcause. No newfix/counter/nativeinvocation; awaitwholeCI/coherentassessment.
+Manager-requested [retained CLI assessment](../../../probes/TASK-016/main-d7a-linux-retained-cli-assessment.json) reads the COMPLETE alreadycached56284byte joblog withoutrefetch: only the exactclosed artifactfact occurs, no rawAssertionError tuple/Traceback/checkstdout/checkstderr/statusJSON. Source embeds tuple atsend_controller142, but test_opencode136-145 sends capturedstderr through record_failure then pytest.fail(closedfacts,pytrace=False); native_isolation47-137 persists onlyclosedframes/type/projection, notrawbuffers. Thus failedcheckreturn/status/reason cannotberecovered from retainedlog/closedZIP, rather than simply assuming absent. Readinesssource enters exercise on target.path.is_file(), thenbinding andone-shotinitialcheck; no explicit fullidle-wait atthishandoff. This sourcegap is NOT a provenphysicalcause. No newfix/counter/nativeinvocation; awaitwholeCI/coherentassessment.
 
 
-Manager-authorized ordinary [readiness counter](../../../../probes/TASK-016/opencode-readiness/README.md), [13cases](../../../../probes/TASK-016/opencode-readiness/candidate-counter.json): exactd7 exercise prefix throughoriginalfirstMESSAGE/assertion withcontrolledCLI/registration/binding/clock. BaselineUNKNOWNfirstfails; candidateUNKNOWN/BUSY/OFFLINE=>fullIDLE positives3 withinSAMEexistingstart0/end65, bothCLIprocess/probe boundsclamped. Nine candidate negatives/permanentunknown/malformed/foreignownerproof/session/agent/target/invalidstatus/late/expired allzeroMESSAGE. No Native/productedit yet; supportsfixture readiness correction, nothistoricalstatus/cause. AllsixportableCI PASS, Macfunctional stillrunning; fullCIpacket/originalcoherentreview remainrequired beforepush.
+Manager-authorized ordinary [readiness counter](../../../probes/TASK-016/opencode-readiness/README.md), [13cases](../../../probes/TASK-016/opencode-readiness/candidate-counter.json): exactd7 exercise prefix throughoriginalfirstMESSAGE/assertion withcontrolledCLI/registration/binding/clock. BaselineUNKNOWNfirstfails; candidateUNKNOWN/BUSY/OFFLINE=>fullIDLE positives3 withinSAMEexistingstart0/end65, bothCLIprocess/probe boundsclamped. Nine candidate negatives/permanentunknown/malformed/foreignownerproof/session/agent/target/invalidstatus/late/expired allzeroMESSAGE. No Native/productedit yet; supportsfixture readiness correction, nothistoricalstatus/cause. AllsixportableCI PASS, Macfunctional stillrunning; fullCIpacket/originalcoherentreview remainrequired beforepush.
 
 
 ### Developer/1: approved OpenCode initial readiness fixture correction ready
 
-[Scope/reproduction](../../../../probes/TASK-016/opencode-readiness/README.md), [verification](../../../../probes/TASK-016/opencode-readiness/verification.json), [six source controls](../../../../probes/TASK-016/opencode-readiness/source-controls.json). Initial publiccheck now waits fullsuccessful availableIDLE under SAME existingcontroller start+65, bothCLIprocess/probe boundsclamped. Originalregistration/ownerbytes pinnedbeforeexistingbinding andeachobservation; exactNativeSID/agent/target/harness, malformed/foreign/permanent/expired/latefail, noMESSAGEbeforereadiness andneverretryMESSAGE. Originalinitialcheckassertion andallremainingdelivery/negative/history/retirement/lifecycle/cleanup/operationalbudgets remainexact; otherCLIdefault10 unchanged. Runtime/Claude/cycle/pins/workflows/specs/deps/docs unchanged.
+[Scope/reproduction](../../../probes/TASK-016/opencode-readiness/README.md), [verification](../../../probes/TASK-016/opencode-readiness/verification.json), [six source controls](../../../probes/TASK-016/opencode-readiness/source-controls.json). Initial publiccheck now waits fullsuccessful availableIDLE under SAME existingcontroller start+65, bothCLIprocess/probe boundsclamped. Originalregistration/ownerbytes pinnedbeforeexistingbinding andeachobservation; exactNativeSID/agent/target/harness, malformed/foreign/permanent/expired/latefail, noMESSAGEbeforereadiness andneverretryMESSAGE. Originalinitialcheckassertion andallremainingdelivery/negative/history/retirement/lifecycle/cleanup/operationalbudgets remainexact; otherCLIdefault10 unchanged. Runtime/Claude/cycle/pins/workflows/specs/deps/docs unchanged.
 
 Mac467PASS16.48/Linux467PASS10.88 zeroSKIP, including29actual-function/public-parser cases; sixwhole-sourcecontrols/Ruffformat334/map/depsPASS. Conceptual13caseprototype preserved withqualification: fakeCLI omitteddurationunit, notactualargvproof; finalfixeddecimalsecondsspelling validated byactualparser beforeNative. SourcecontrolcrossPythonASThash setup corrected tosourcebytes; copiedsourcechmodpermission setup correctedasowner beforeLinux tests, noguardweakening. Ownedinit/022/networknonecontainer removed/absent, sameacceptedwheel coherentorigin/sourcehashes. No newNative/fullsuite/build/pushdispatch/Release. Currentd7fullCIstillpendingMacNative; historicalinitialcheckcause/return/status unretained, notclaimedtransient. Original coherent SOURCE/focusedreview next, currentcompleteCIpacket+assessment beforeanynewmanagerpush. RootLICENSEfac6 preserved; TASK016WORK/unaccepted.
 
@@ -818,7 +818,7 @@ Exact OpenCode readiness source `66ea30d616872be8594c29fa2f71ca7192886f7f`; clea
 
 ### Reviewer/1: OpenCode initial readiness source accepted narrowly
 
-[Independent review](../../../../probes/TASK-016/opencode-readiness-independent-review.md) accepts exact66ea30d6 source/focusedonly: ownfrozenMac467PASS24.20s/Linux467PASS11.18s/0skip,29actualASTfunction/publicparsercases,6whole-sourcecontrols/Ruff2PASS. SAMEstart+65, bothprocess/publicprobe boundsclamped, originaldescriptor/ownerbytes+NativeSID/agent/target/harness/fullIDLE; malformed/foreign/permanent/late/expiredrefuse; noMESSAGEbeforereadiness/noMESSAGEretry. Allremainingoracles/budgets/runtime/pins/workflows exactd7. Prototypegrammar qualification preserved, historicalcheckstatus/cause unretained. CurrentCI nowcompletedFAIL; independentfullpacketassessment follows separately, no newpush/Release/Native. TASK016WORK/unaccepted.
+[Independent review](../../../probes/TASK-016/opencode-readiness-independent-review.md) accepts exact66ea30d6 source/focusedonly: ownfrozenMac467PASS24.20s/Linux467PASS11.18s/0skip,29actualASTfunction/publicparsercases,6whole-sourcecontrols/Ruff2PASS. SAMEstart+65, bothprocess/publicprobe boundsclamped, originaldescriptor/ownerbytes+NativeSID/agent/target/harness/fullIDLE; malformed/foreign/permanent/late/expiredrefuse; noMESSAGEbeforereadiness/noMESSAGEretry. Allremainingoracles/budgets/runtime/pins/workflows exactd7. Prototypegrammar qualification preserved, historicalcheckstatus/cause unretained. CurrentCI nowcompletedFAIL; independentfullpacketassessment follows separately, no newpush/Release/Native. TASK016WORK/unaccepted.
 
 
 Reviewer finald7collection completedONCE/private0600:13jobs12artifacts22reports exact47288602456/d7a87018. All6portable+4versions+lintSUCCESS; bothNativeFAIL. NewMacCodexreport exit4 outer_runner TimeoutExpired1134seconds; progressincomplete capsulecontroller_wait/controllercleanup/recognizedmain6title2unknown0. NoCodexpytestcount/pass/normalcleanup inferred. LinuxOpenCodesend142 failure retained. Fullindependentreport/provenanceassessment follows; noRelease/newpush selected by sourceacceptance252d98d7.
@@ -826,24 +826,24 @@ Reviewer finald7collection completedONCE/private0600:13jobs12artifacts22reports 
 
 ### Reviewer/1: exact d7 CI47288602456 NOT ACCEPTED
 
-[Final independent review](../../../../probes/TASK-016/ci-d7a-final-independent-review.md) verifies exactd7a87018/attempt1/push:13jobs11SUCCESS2functionalFAIL,12artifacts22reports/private13rawlogs/digests/pins. All6portablePASS Mac4748/Linux4742/noSKIP/85.5769–85.7039%;4versions+lintPASS. Linux12tests11PASS1OpenCodesendFAIL142 beforeMESSAGE, decisivecheckstatus/reason unretained; proposedreadiness66ea acceptedsource252d is absent. Mac11reportedPASS, CodexouterTimeoutExpired1134s/exit4/incompletecontrollercleanup+capsulewait/main6title2unknown0; noCodexcount/pass/normalcleanup/causeclaim. Finalcollector/cachesealed NEVERrerun, no39reuse. TASK016WORK/unaccepted; MacCodex blocker needs scoped evidence assessment, noRelease/newpush selected. No reviewerNative/retry/sourceedit.
+[Final independent review](../../../probes/TASK-016/ci-d7a-final-independent-review.md) verifies exactd7a87018/attempt1/push:13jobs11SUCCESS2functionalFAIL,12artifacts22reports/private13rawlogs/digests/pins. All6portablePASS Mac4748/Linux4742/noSKIP/85.5769–85.7039%;4versions+lintPASS. Linux12tests11PASS1OpenCodesendFAIL142 beforeMESSAGE, decisivecheckstatus/reason unretained; proposedreadiness66ea acceptedsource252d is absent. Mac11reportedPASS, CodexouterTimeoutExpired1134s/exit4/incompletecontrollercleanup+capsulewait/main6title2unknown0; noCodexcount/pass/normalcleanup/causeclaim. Finalcollector/cachesealed NEVERrerun, no39reuse. TASK016WORK/unaccepted; MacCodex blocker needs scoped evidence assessment, noRelease/newpush selected. No reviewerNative/retry/sourceedit.
 
 
 ### Developer/1: current exact d7 full CI FINAL FAILURE saved once
 
-[Full packet](../../../../probes/TASK-016/hosted-main-d7a/result.md), [assessed matrix](../../../../probes/TASK-016/hosted-main-d7a/result.json), [source/boundary mapping](../../../../probes/TASK-016/hosted-main-d7a/source-failure-mapping.json). Run47288602456 exactd7 attempt1/push completes13jobs11SUCCESS2NativeFAIL. Sixportable PASS (Maceach4748/Linuxeach4742,0skip,branch85.5769..85.7039%);4versions+lintPASS. Linux12reported11PASS1FAIL initialOpenCodecheck142 BEFORE MESSAGE, underlyingreturn/status/reasonunretained. Mac11reportedPASS, Codexouterrunnerexit4 TimeoutExpired1134s has NO completedtestcount/pin/node receipt; incompletecapsulecontroller_wait/controllercleanup/main6title2unknown0. These markers do not prove operations completed, exactblockedcall, rootexit ornormalcleanup. Bothcycles andClaude3eachOS positive qualifiedcounts/source; earlierCodexpass remainsqualifiedhistory.
+[Full packet](../../../probes/TASK-016/hosted-main-d7a/result.md), [assessed matrix](../../../probes/TASK-016/hosted-main-d7a/result.json), [source/boundary mapping](../../../probes/TASK-016/hosted-main-d7a/source-failure-mapping.json). Run47288602456 exactd7 attempt1/push completes13jobs11SUCCESS2NativeFAIL. Sixportable PASS (Maceach4748/Linuxeach4742,0skip,branch85.5769..85.7039%);4versions+lintPASS. Linux12reported11PASS1FAIL initialOpenCodecheck142 BEFORE MESSAGE, underlyingreturn/status/reasonunretained. Mac11reportedPASS, Codexouterrunnerexit4 TimeoutExpired1134s has NO completedtestcount/pin/node receipt; incompletecapsulecontroller_wait/controllercleanup/main6title2unknown0. These markers do not prove operations completed, exactblockedcall, rootexit ornormalcleanup. Bothcycles andClaude3eachOS positive qualifiedcounts/source; earlierCodexpass remainsqualifiedhistory.
 
 All12ZIP/13logs provenance/hash/length/mode0700+0600 verified;22originalJSONexportbytes equalsealedmembers. Maincollector quarantined MacCodexouter/progressschema; original21regular-validationrecords unchanged, supplementaryexact-source pureclosedstage/count validator nowexports original594B safely. Nothingdiscarded/normalized; initialmatrixfalse preserved plusassessedresult. Linuxlog+ZIP caches reusedbyhash/no refetch. Freshcollector savedONCE/selfFINALIZED NEVERexecuteagain; old39collector untouched. Sourcecomparison placeslastretainedCodexcleanup marker beforecapturedowner-worker loop, no perrow/exitfacts; regularfilecapture/rootwaitsource doesnotestablisholdpipeEOF cause. No Codexfix/timeoutinflation chosen. Fulloriginalassessmentd922 independentlyNOTACCEPTED; OConlysource66ea accepted252 absentfromrun. No newNative/retry/cancel/push/Release. TASK016WORK/exactcurrentCI/releasearchivesopen, ownerLICENSEfac6 preserved.
 
 
 ### Reviewer/1: developer d0ae30a5 report exports independently matched
 
-[Comparison](../../../../probes/TASK-016/ci-d7a-executor-packet-comparison.json) verifies all22exported originalreportbytes equal ownsealed12ZIPmembers withoutrefetch. Supplemental594BCodexouter schema/stages/counts independentlyvalidated fromexactd7pureSTAGES AST only/nofixture-producerimports. Cleanup checkpoint beforecandidate loop/optionalaftermarker and regularfile/rootwait capture source support recordedlimits, notexactblockedcall/EOFcause/normalcleanup. Reusesd9222a2f finalCIFAILassessment; TASK016WORK/unaccepted. NoNative/replay/sourceedit/newpush/Release.
+[Comparison](../../../probes/TASK-016/ci-d7a-executor-packet-comparison.json) verifies all22exported originalreportbytes equal ownsealed12ZIPmembers withoutrefetch. Supplemental594BCodexouter schema/stages/counts independentlyvalidated fromexactd7pureSTAGES AST only/nofixture-producerimports. Cleanup checkpoint beforecandidate loop/optionalaftermarker and regularfile/rootwait capture source support recordedlimits, notexactblockedcall/EOFcause/normalcleanup. Reusesd9222a2f finalCIFAILassessment; TASK016WORK/unaccepted. NoNative/replay/sourceedit/newpush/Release.
 
 
 ### Developer/1: approved minimum Codex pre-cleanup diagnostic source ready
 
-[Scope/reproduction](../../../../probes/TASK-016/codex-precleanup-prior/README.md), [verification](../../../../probes/TASK-016/codex-precleanup-prior/verification.json), [six source controls](../../../../probes/TASK-016/codex-precleanup-prior/source-controls.json). Onlythreeexistingcontrollercheckpoint calls pass alreadyconstructedreport; existingoptionalwriter/reader retainclosedprior result/error-type/source-site/counts inSAMEcontroller.json withalwaysincomplete/no top-levelresult. No rawmessage/trace/path/PID/owner/transcript, extraquery/signal/thread/file/stage/deadline. Finalcompletewrite, cleanupidentity/signals/waits/exports, provider/filecapture, alloriginaloracles/gates exact. Not a physicaltimeoutcause/fix claim.
+[Scope/reproduction](../../../probes/TASK-016/codex-precleanup-prior/README.md), [verification](../../../probes/TASK-016/codex-precleanup-prior/verification.json), [six source controls](../../../probes/TASK-016/codex-precleanup-prior/source-controls.json). Onlythreeexistingcontrollercheckpoint calls pass alreadyconstructedreport; existingoptionalwriter/reader retainclosedprior result/error-type/source-site/counts inSAMEcontroller.json withalwaysincomplete/no top-levelresult. No rawmessage/trace/path/PID/owner/transcript, extraquery/signal/thread/file/stage/deadline. Finalcompletewrite, cleanupidentity/signals/waits/exports, provider/filecapture, alloriginaloracles/gates exact. Not a physicaltimeoutcause/fix claim.
 
 Mac258PASS3.19/Linux257PASS1.25+oneDarwinkerneldeselect,0skip;47progresscases including14new. Twoordinarychildren executeactualcontrollertry/except/finally AST atcontrolledcleanupblock/failure: originalpassed/failed+error-site persists, bothnonzeroexit afterreleasedfault, partialcannotpassunchangedcapsulegate evenfakezeroexit. Actualrunner retainsclosedprior withoriginalouterexit4/1134/no fabricatedcounts; privacy/malformed/optionalprojectionexception-originalerror controlsPASS. Sixsourcecontrols/Ruffformat334/map/depsPASS, owninit/022/networknonecontainer removed/absent/sourcehashesexact. CollectiononlyMac4791/Linuxexpected4785; no Native/fullsuite/build/replay/push/Release.
 
@@ -854,7 +854,7 @@ Exact diagnostic source `2e60c7b1e5d2df201db246b18cb800d4dc0d941d`; clean commit
 
 ### Reviewer/1: scoped Codex prior-state diagnostic source accepted
 
-[Independent review](../../../../probes/TASK-016/codex-prior-independent-review.md) accepts2e60c7b1/evidence127e5347 diagnostic-sourcefocusedonly: ownMac258PASS3.47s/Linux257PASS1Darwindeselect1.29s/0skip;47progresscases14new,2ordinaryactualfinally block/failurechildren retainprior and cannotpassunchangedcapsulegate; runnerexit4/1134/nocounts.6whole-sourcecontrols/Ruff3PASS. Only3existingcheckpointreportargs+closedprioroptionalwriter/reader; alwaysincomplete, originalfinalreport/success/cleanup/query/signal/timeouts exact. Pureclosedpriorvalidator ASTonlyre compiled/syntheticidempotence; noactualnewCIpayload. Oldd7cause unretained; no timeoutfix/budgetchange/Native/dispatch/fullsuite/build. TASK016WORK/unaccepted, source252dOCacceptance preserved.
+[Independent review](../../../probes/TASK-016/codex-prior-independent-review.md) accepts2e60c7b1/evidence127e5347 diagnostic-sourcefocusedonly: ownMac258PASS3.47s/Linux257PASS1Darwindeselect1.29s/0skip;47progresscases14new,2ordinaryactualfinally block/failurechildren retainprior and cannotpassunchangedcapsulegate; runnerexit4/1134/nocounts.6whole-sourcecontrols/Ruff3PASS. Only3existingcheckpointreportargs+closedprioroptionalwriter/reader; alwaysincomplete, originalfinalreport/success/cleanup/query/signal/timeouts exact. Pureclosedpriorvalidator ASTonlyre compiled/syntheticidempotence; noactualnewCIpayload. Oldd7cause unretained; no timeoutfix/budgetchange/Native/dispatch/fullsuite/build. TASK016WORK/unaccepted, source252dOCacceptance preserved.
 
 
 ### Reviewed OpenCode readiness and Codex prior-report head normal CI
@@ -873,17 +873,17 @@ pass; no tag/publication/settings or separate Native probe replay.
 
 ### Reviewer/1: normal CI47297996500 exact f52 in progress
 
-Run47297996500 exactf52d5afd10c098ce251c0025ef4c096c23054b79 push/main/attempt1 independentlyverified13jobs; works/.github exactaccepted2e60c7b1 includingOCreadiness66ea. [Fresh collector preparation](../../../../probes/TASK-016/current-ci-f52-prepared-review.json) unexecuted untilwholeCIcomplete/no logsZIPfetched/no oldheadreuse; optionalCodexprior validates exactpureASTonlyre/stages/bounds/incomplete/idempotence. ExpectedMac4791/Linux4785/18vs24deselect/12NativeeachOS/12groups22reports. Statusnotpass/priornotfinalsuccess; TASK016WORK/unaccepted/noRelease.
+Run47297996500 exactf52d5afd10c098ce251c0025ef4c096c23054b79 push/main/attempt1 independentlyverified13jobs; works/.github exactaccepted2e60c7b1 includingOCreadiness66ea. [Fresh collector preparation](../../../probes/TASK-016/current-ci-f52-prepared-review.json) unexecuted untilwholeCIcomplete/no logsZIPfetched/no oldheadreuse; optionalCodexprior validates exactpureASTonlyre/stages/bounds/incomplete/idempotence. ExpectedMac4791/Linux4785/18vs24deselect/12NativeeachOS/12groups22reports. Statusnotpass/priornotfinalsuccess; TASK016WORK/unaccepted/noRelease.
 
 
 ### Developer/1: fresh f52 normal CI collector prepared only
 
-Manager-selected normalpushrun47297996500 exactf52d5afd10c098ce251c0025ef4c096c23054b79 attempt1 independently verified IN_PROGRESS. [Prepared13job identity/counts/source record](../../../../probes/TASK-016/main-f52-ci-preparation.json). Fresh /tmp/task016-save-main-f52-ci.py syntaxONLY, no output/private dirscreated, expectedMac4791/Linux4785/Native12eachOS/12artifacts22reports. ExactCodexSTAGES + closed_controller_details compiled fromf52AST withonlyre/builtins, nevercheckpoint/recover/producers/fixtures/productimports. Five syntheticoutercontrols: priorfailed/priorpassed bothdiagnosticnotpositive; rawprivatefield/faketestcount/wrongstageprior refused,0actualnewpayloads. Outererrors retainlackofcounts/pins; gatecannotacceptincompleteprior. Existinggenericshapes/pins/quotas/sourcebindings enforced. No oldcache references or mutableoldcollector; old39/d7FINALIZED neverexecute. Entirecurrentrun mustcomplete beforefreshsaveONCE/selfFINALIZED/originalindependentassessment. No extraNative/CIduplicate/retry/Release/push/tagpublish/settings/sourcechange, ownerLICENSEfac6 preserved.
+Manager-selected normalpushrun47297996500 exactf52d5afd10c098ce251c0025ef4c096c23054b79 attempt1 independently verified IN_PROGRESS. [Prepared13job identity/counts/source record](../../../probes/TASK-016/main-f52-ci-preparation.json). Fresh /tmp/task016-save-main-f52-ci.py syntaxONLY, no output/private dirscreated, expectedMac4791/Linux4785/Native12eachOS/12artifacts22reports. ExactCodexSTAGES + closed_controller_details compiled fromf52AST withonlyre/builtins, nevercheckpoint/recover/producers/fixtures/productimports. Five syntheticoutercontrols: priorfailed/priorpassed bothdiagnosticnotpositive; rawprivatefield/faketestcount/wrongstageprior refused,0actualnewpayloads. Outererrors retainlackofcounts/pins; gatecannotacceptincompleteprior. Existinggenericshapes/pins/quotas/sourcebindings enforced. No oldcache references or mutableoldcollector; old39/d7FINALIZED neverexecute. Entirecurrentrun mustcomplete beforefreshsaveONCE/selfFINALIZED/originalindependentassessment. No extraNative/CIduplicate/retry/Release/push/tagpublish/settings/sourcechange, ownerLICENSEfac6 preserved.
 
 
 ### Developer/1: exact f52 full CI FINAL FAILURE; new prior identifies first-view close
 
-[Full packet](../../../../probes/TASK-016/hosted-main-f52/result.md), [result](../../../../probes/TASK-016/hosted-main-f52/result.json), [exactsource/failuremapping](../../../../probes/TASK-016/hosted-main-f52/source-failure-mapping.json). Run47297996500 exactf52 attempt1/push completes13jobs12SUCCESS/1MacNativeFAIL. SixportableeachMac4791/Linux4785 zeroFAIL/ERROR/SKIP,branch85.5951..85.7039%;4versions+lintPASS. Linuxall12reportedPASS; Mac11reportedPASS plusCodexouterexit4 TimeoutExpired1134 with NOcompletedtestcount/pin/node receipt. Bothcycles/Claude3/OpenCode4eachOS positivequalifiedcounts/source, notindividualreceipts orhistoricalcauseproof.
+[Full packet](../../../probes/TASK-016/hosted-main-f52/result.md), [result](../../../probes/TASK-016/hosted-main-f52/result.json), [exactsource/failuremapping](../../../probes/TASK-016/hosted-main-f52/source-failure-mapping.json). Run47297996500 exactf52 attempt1/push completes13jobs12SUCCESS/1MacNativeFAIL. SixportableeachMac4791/Linux4785 zeroFAIL/ERROR/SKIP,branch85.5951..85.7039%;4versions+lintPASS. Linuxall12reportedPASS; Mac11reportedPASS plusCodexouterexit4 TimeoutExpired1134 with NOcompletedtestcount/pin/node receipt. Bothcycles/Claude3/OpenCode4eachOS positivequalifiedcounts/source, notindividualreceipts orhistoricalcauseproof.
 
 Newclosedprior: originalresultBEFOREcleanup failed/AssertionError, exactframescontroller.py677 a.finish() ->403 finish exit==expected. Thisisfirsta view expecteddefault0, afterfirstfourturnwait+sync, beforecold/resume/b/import; closecap35. ActualexitNoneversusnonzero NOTretained; cachedfullMaclogno rawstate/trace/tuple. Subsequentowner/TUI absence assertion404 andtimerclosingbranch405+unreached. Countsviews1/commands6/knownnative2/knownworkers1/forcedcleanup0 BEFOREloop, main4/title1/unknown0. Separateouterhanglastcapsulecontroller_wait/controllercleanup stillno exactblockedcall/rootexit/normalcleanup. DoNOTmap ontooldd7main6/title2/no prior; no guessedquit/Enter/PTYcause orfix.
 
@@ -892,15 +892,15 @@ All12ZIP/13logs hashes/lengths/modes0600 under0700 verified;22originalJSONbytes 
 
 ### Reviewer/1: exact f52 CI47297996500 NOT ACCEPTED
 
-[Independent final review](../../../../probes/TASK-016/ci-f52-final-independent-review.md): exactf52/attempt1/push/main13jobs12SUCCESS1MacNativeFAIL; ownfresh12ZIP22reports13raw/API-digests/head/pins plus all22developer9f095354exports BYTEEQUAL. All6portableMac4791/Linux4785/noSKIP/>85%+4versions/lintPASS. Linux12NativePASS; Mac11reportedPASS/Codexouter1134exit4 NOcount. Actualprior exactpureASTvalidated: precleanupfailedAssertionError677a.finish->403expectedexit0, firsta; actualexitNone/nonzero unretained/fullrawno tuple. Source35closecapclampedbyresidual, later404ownerTUI/405timerchecks unreached. Preloopcounts1view/6commands/2native/1worker/forced0 notcleanupreceipt/main4title1unknown0; exactcleanupblockedcall unknown. DoNOTretrofit onto d7 priorabsent/main6title2. TASK016WORK/unaccepted; no newfix/push/Release selected. CollectorFINALIZED NEVERrerun/no oldheadreuse; no reviewerNative/retry/sourceedit.
+[Independent final review](../../../probes/TASK-016/ci-f52-final-independent-review.md): exactf52/attempt1/push/main13jobs12SUCCESS1MacNativeFAIL; ownfresh12ZIP22reports13raw/API-digests/head/pins plus all22developer9f095354exports BYTEEQUAL. All6portableMac4791/Linux4785/noSKIP/>85%+4versions/lintPASS. Linux12NativePASS; Mac11reportedPASS/Codexouter1134exit4 NOcount. Actualprior exactpureASTvalidated: precleanupfailedAssertionError677a.finish->403expectedexit0, firsta; actualexitNone/nonzero unretained/fullrawno tuple. Source35closecapclampedbyresidual, later404ownerTUI/405timerchecks unreached. Preloopcounts1view/6commands/2native/1worker/forced0 notcleanupreceipt/main4title1unknown0; exactcleanupblockedcall unknown. DoNOTretrofit onto d7 priorabsent/main6title2. TASK016WORK/unaccepted; no newfix/push/Release selected. CollectorFINALIZED NEVERrerun/no oldheadreuse; no reviewerNative/retry/sourceedit.
 
 
-Manager-selected nextscope: retainexistinglastview exit/known-vsNone/expected andfixedexisting shutdownwarning flags (alreadycapturedtranscript), then compareactualView delayed/chunkedinput againstacceptedcycle beforefix. [Ordinary realPTY/source counter](../../../../probes/TASK-016/codex-close-observation/legacy-cycle-counter.json), scriptcheck_codex_quit_echo.py:12actors fromexactf52 Viewpump/finish andacceptedcycleenter/wait, controlledscreenboundary. Legacy immediate/expected5 positive, delayed/chunked earlyEnter->storedNone/refusal; accepted typed/echo/Enter passesdelayed/chunked under SAMEtestremaining1s<=original35, missingecho andunexpected5 refuse, allchildrenreaped. CountermodelsdelayedUI, NOT hostedactualexit/cause. Initialcounternamespace lackedcyclewaitsys diagnostic import; fixedbeforefinal12cases, failedactorreaped; noNative. Selectedminimumreceiptcheckusingexistingpump/capturedfreshtext beforeoneEnter andsharedoriginalcloseend, no newrenderer/query/key/clockwindow; exactexit/owner/worker/endpointoraclesremain. Diagnosticextensionexisting57progresscasesPASS0.64; finalcoherentsource+bothOS controls/reviewbeforeanypush. Fullf52NOTACCEPTEDd1bc and22bytecomparison taskappend preserved; no Native/replay/Release.
+Manager-selected nextscope: retainexistinglastview exit/known-vsNone/expected andfixedexisting shutdownwarning flags (alreadycapturedtranscript), then compareactualView delayed/chunkedinput againstacceptedcycle beforefix. [Ordinary realPTY/source counter](../../../probes/TASK-016/codex-close-observation/legacy-cycle-counter.json), scriptcheck_codex_quit_echo.py:12actors fromexactf52 Viewpump/finish andacceptedcycleenter/wait, controlledscreenboundary. Legacy immediate/expected5 positive, delayed/chunked earlyEnter->storedNone/refusal; accepted typed/echo/Enter passesdelayed/chunked under SAMEtestremaining1s<=original35, missingecho andunexpected5 refuse, allchildrenreaped. CountermodelsdelayedUI, NOT hostedactualexit/cause. Initialcounternamespace lackedcyclewaitsys diagnostic import; fixedbeforefinal12cases, failedactorreaped; noNative. Selectedminimumreceiptcheckusingexistingpump/capturedfreshtext beforeoneEnter andsharedoriginalcloseend, no newrenderer/query/key/clockwindow; exactexit/owner/worker/endpointoraclesremain. Diagnosticextensionexisting57progresscasesPASS0.64; finalcoherentsource+bothOS controls/reviewbeforeanypush. Fullf52NOTACCEPTEDd1bc and22bytecomparison taskappend preserved; no Native/replay/Release.
 
 
 ### Developer/1: selected minimum Codex close observation +last-view metadata ready
 
-[Scope/reproduction](../../../../probes/TASK-016/codex-close-observation/README.md), [verification](../../../../probes/TASK-016/codex-close-observation/verification.json), [sixsourcecontrols](../../../../probes/TASK-016/codex-close-observation/source-controls.json). Managerrequestedexistingexit/expected/None+warningpredicates andrealView delayed/chunkedcounter vsacceptedcyclebeforefix. Counter12baseline/cyclecases supportsminimum typed/echo/Enter; final21cases eachOS addsactualcurrentView andANSI-chunked profiles. Missingecho->NOEnter, unexpected5refused, expected5accepted, allordinarychildrenreaped; controlledUI model NOT hostedcause/actualexit proof.
+[Scope/reproduction](../../../probes/TASK-016/codex-close-observation/README.md), [verification](../../../probes/TASK-016/codex-close-observation/verification.json), [sixsourcecontrols](../../../probes/TASK-016/codex-close-observation/source-controls.json). Managerrequestedexistingexit/expected/None+warningpredicates andrealView delayed/chunkedcounter vsacceptedcyclebeforefix. Counter12baseline/cyclecases supportsminimum typed/echo/Enter; final21cases eachOS addsactualcurrentView andANSI-chunked profiles. Missingecho->NOEnter, unexpected5refused, expected5accepted, allordinarychildrenreaped; controlledUI model NOT hostedcause/actualexit proof.
 
 Selectedfixture computes SAMEremaining35end beforetyping, single/quit/existingpump/freshcapturedANSI-strippedtext/ONEEnter whenecho+live, sameendforexit/workerwait. No newrenderer/querymechanism/key/message retry/window/increased35/1089/1097/1134; originalexit/owner/TUI/timer/endpoint/lifecycle/history/cleanup/finalgates exact. Closedprior nowretainsalreadylastview exit+known/None/missing distinction, expectedexit, 3fixedexistingwarningflags+quitobservation/Enterbools; no rawidentity/path/message/transcript. Alwaysincomplete/notopresult; no NativecasePASS waiver.
 
@@ -911,7 +911,7 @@ Exact Codex close source `d455162e4e59427dfef4f4400c91b684db2ae932`; clean commi
 
 ### Reviewer/1: scoped Codex close observation source accepted
 
-[Independent review](../../../../probes/TASK-016/codex-close-independent-review.md) accepts exactd455162e/evidenced22d7bb8 source/focusedonly: ownMac270PASS3.46s/Linux269PASS1Darwindeselect1.23s/0skip;21ordinaryPTYactors EACHOS currentwaitsdelayed/chunked/ANSI/noEntermissingecho/expected5retained/unexpected5refused/allreaped (negativeactorsmayforcecleanup).6whole-sourcecontrols/Ruff3PASS. SAME35endbeforetyping/onequit/oneEnterafterfreshtext+live/originalexitownerTUItimerendpointtail exact;1089/1097/1134 unchanged. Closedprior typedlastview exit/missing/None/known/expected/fixedwarning+inputflags, alwaysincomplete. PureexactASTre/idempotenceJSONchecked,0newactualpayloads. Notf52exit/causeproof orNativefix; nofullsuite/build/Native/dispatch. TASK016WORK/unaccepted; oldCI/collectorspreserved.
+[Independent review](../../../probes/TASK-016/codex-close-independent-review.md) accepts exactd455162e/evidenced22d7bb8 source/focusedonly: ownMac270PASS3.46s/Linux269PASS1Darwindeselect1.23s/0skip;21ordinaryPTYactors EACHOS currentwaitsdelayed/chunked/ANSI/noEntermissingecho/expected5retained/unexpected5refused/allreaped (negativeactorsmayforcecleanup).6whole-sourcecontrols/Ruff3PASS. SAME35endbeforetyping/onequit/oneEnterafterfreshtext+live/originalexitownerTUItimerendpointtail exact;1089/1097/1134 unchanged. Closedprior typedlastview exit/missing/None/known/expected/fixedwarning+inputflags, alwaysincomplete. PureexactASTre/idempotenceJSONchecked,0newactualpayloads. Notf52exit/causeproof orNativefix; nofullsuite/build/Native/dispatch. TASK016WORK/unaccepted; oldCI/collectorspreserved.
 
 
 ### Reviewed same-budget Codex close observation normal CI selected
@@ -930,12 +930,12 @@ productruntime/settings/Native probes/Release/tag/publish authorized.
 
 ### Reviewer/1: normal CI47310524004 exact232 in progress
 
-Exact23258c86d1431eba2a08ee1278c2eee6a9a269d4 push/main/attempt1/13jobs independentlyverified; works/.github exactacceptedd455162e. [Fresh preparation](../../../../probes/TASK-016/current-ci-232-prepared-review.json): collectorunexecuted untilwholeCIcomplete/no logsZIPfetched/no oldheadreuse; exactnewclosedpriorASTonlyre handleslastviewexitknown/None/missing/expected/fixedwarning/inputflags whileincomplete. ExpectedMac4803/Linux4797/18vs24deselect/12NativeeachOS/12groups22reports. TASK016WORK/unaccepted/noRelease; nohistoricalcauseclaim/changedbudgets.
+Exact23258c86d1431eba2a08ee1278c2eee6a9a269d4 push/main/attempt1/13jobs independentlyverified; works/.github exactacceptedd455162e. [Fresh preparation](../../../probes/TASK-016/current-ci-232-prepared-review.json): collectorunexecuted untilwholeCIcomplete/no logsZIPfetched/no oldheadreuse; exactnewclosedpriorASTonlyre handleslastviewexitknown/None/missing/expected/fixedwarning/inputflags whileincomplete. ExpectedMac4803/Linux4797/18vs24deselect/12NativeeachOS/12groups22reports. TASK016WORK/unaccepted/noRelease; nohistoricalcauseclaim/changedbudgets.
 
 
 ### Developer/1: exact232 once-only CI collection prepared
 
-[Preparation](../../../../probes/TASK-016/main-232-ci-preparation.json) freezes run47310524004/exact23258c86/13job identities. Fresh collector syntax checked, six synthetic lastview known/None/missing and rawfield-refusal controls passed using exactsource pure AST onlyre; no actual reports/logZIPs fetched. Expected Mac4803/Linux4797 and12NativeeachOS, all original final gates. Read-only completion observer watches same run autonomously; collection only once all jobs complete. Original reviewer independent assessment remains required. TaskWORK/unaccepted; no additional Native/push/dispatch/Release. Owner dirt and old finalized collectors preserved.
+[Preparation](../../../probes/TASK-016/main-232-ci-preparation.json) freezes run47310524004/exact23258c86/13job identities. Fresh collector syntax checked, six synthetic lastview known/None/missing and rawfield-refusal controls passed using exactsource pure AST onlyre; no actual reports/logZIPs fetched. Expected Mac4803/Linux4797 and12NativeeachOS, all original final gates. Read-only completion observer watches same run autonomously; collection only once all jobs complete. Original reviewer independent assessment remains required. TaskWORK/unaccepted; no additional Native/push/dispatch/Release. Owner dirt and old finalized collectors preserved.
 
 
 ### Owner restored internet; TASK-016 resumed 2026-12-05
@@ -953,12 +953,12 @@ No localNative/Release/tag/publication/settings change; ownerAGENTS/LICENSE inta
 
 ### Developer/1: exact232 full CI final FAIL collected once
 
-[Exact packet](../../../../probes/TASK-016/hosted-main-232/README.md), CI47310524004/head23258c86/attempt1push:13jobs11PASS/2FAIL.12ZIP/13logs hashes+0600/0700 verified;22closedJSON exactoriginalbytes; Mac311completedcache reused SHA5021d30e/no refetch; collector FINALIZED NEVERexecute. Linuxportable4797each/Mac312+3134803each/0skip; Mac3114802P1F False-current absent-row expectedTrue gotUNKNOWN source237/caughtcauseunretained. LinuxNative12PASS; MacNative10P2F (ClaudeChannels TimeoutExpired lastcheckpointwait651; sharedcycle TimeoutError367/wait529 firstAntigravityCtrlDconfirmation). MacCodex1PASS154.31s, no historicalcauseclaim. Fourversions/lintPASS; allclosedvalidationPASS but requiredgatesFALSE. Originalreviewer independent22byte/gates next. No newNative/push/retry/Release; ownerdirt preserved/TASK016WORK.
+[Exact packet](../../../probes/TASK-016/hosted-main-232/README.md), CI47310524004/head23258c86/attempt1push:13jobs11PASS/2FAIL.12ZIP/13logs hashes+0600/0700 verified;22closedJSON exactoriginalbytes; Mac311completedcache reused SHA5021d30e/no refetch; collector FINALIZED NEVERexecute. Linuxportable4797each/Mac312+3134803each/0skip; Mac3114802P1F False-current absent-row expectedTrue gotUNKNOWN source237/caughtcauseunretained. LinuxNative12PASS; MacNative10P2F (ClaudeChannels TimeoutExpired lastcheckpointwait651; sharedcycle TimeoutError367/wait529 firstAntigravityCtrlDconfirmation). MacCodex1PASS154.31s, no historicalcauseclaim. Fourversions/lintPASS; allclosedvalidationPASS but requiredgatesFALSE. Originalreviewer independent22byte/gates next. No newNative/push/retry/Release; ownerdirt preserved/TASK016WORK.
 
 
 ### Reviewer/1: exact232 CI47310524004 NOT ACCEPTED
 
-[Independent final review](../../../../probes/TASK-016/ci-232-final-independent-review.md) verifies13jobs11SUCCESS2FAIL,12ZIP22reports13raw/head/digests/pins;22fd424d33exports BYTEEQUALownsealedmembers. Mac3114802P1F Opencodeabsentrow[False-current]237 expectedTrue/genericUNKNOWN, caughtcauseunretained; other5portablePASS/noSKIP/>85%+versions/lintPASS. Linux12NativePASS/Mac10P2F: Codex1PASS154.31s qualifiedcurrentclose/finalgates, nohistoricalcauseclaim; ClaudeChannelsTimeoutExpired/subprocess1253/lastwait651 onboardingtransition, exactcommand/limit/causeunretained; cycleTimeout367/lastwait529 firstAgyCtrlDconfirmation, secondCtrlD/finalCodex/normalcloseunreached/forcedcleanupTRUE, cachedcrossharnessfactsnon-atomic/no rows. No timeoutincrease/fix/guardweakeningselected. TASK016WORK/unaccepted; owncollectorFINALIZED NEVERrerun; no reviewerNative/pushRelease/sourceedit.
+[Independent final review](../../../probes/TASK-016/ci-232-final-independent-review.md) verifies13jobs11SUCCESS2FAIL,12ZIP22reports13raw/head/digests/pins;22fd424d33exports BYTEEQUALownsealedmembers. Mac3114802P1F Opencodeabsentrow[False-current]237 expectedTrue/genericUNKNOWN, caughtcauseunretained; other5portablePASS/noSKIP/>85%+versions/lintPASS. Linux12NativePASS/Mac10P2F: Codex1PASS154.31s qualifiedcurrentclose/finalgates, nohistoricalcauseclaim; ClaudeChannelsTimeoutExpired/subprocess1253/lastwait651 onboardingtransition, exactcommand/limit/causeunretained; cycleTimeout367/lastwait529 firstAgyCtrlDconfirmation, secondCtrlD/finalCodex/normalcloseunreached/forcedcleanupTRUE, cachedcrossharnessfactsnon-atomic/no rows. No timeoutincrease/fix/guardweakeningselected. TASK016WORK/unaccepted; owncollectorFINALIZED NEVERrerun; no reviewerNative/pushRelease/sourceedit.
 
 
 ### Developer/1: two ordinary-counter fixture gaps corrected; Agy unresolved
@@ -975,12 +975,12 @@ Native manager message selects existing bounded/redacted last_frame.rows forAnti
 
 ### Developer/1: coherent corrections573ce004 verified on both OSes
 
-[Evidence](../../../../probes/TASK-016/channels-renderer-capture/README.md)/verification/sourcecontrols: Mac263PASS9.90s/Linux263PASS23.09s/0skip;3loopback+8actualRendererordinaryactors+2actualhandlerblockedcleanupchildren EACHOS/allended. ExactcleanLinuxarchive573ce004/currenthashes/runtime111equal, acceptedwheeloffline/no-deps, init/networknone/022/UID1000/containerremovedabsent. Ruffformat334/map/depsPASS; collectionMac4804/Linux4798/Native12eachOS. Onlyexistingtestdefault budget/Rendererfilecapture/oneprecleanupsave/Agyexistingrowscondition+diagnosticparameter; allruntime/workflow/pins/deps/closedlimits/originalinputdeadlinecloseoracles exact. Not actual232causeproof, notAgyfix; currentCIce76FAIL retained. No fullsuite/build/Native/push/retry/Release. Originalcoherentreview requested.
+[Evidence](../../../probes/TASK-016/channels-renderer-capture/README.md)/verification/sourcecontrols: Mac263PASS9.90s/Linux263PASS23.09s/0skip;3loopback+8actualRendererordinaryactors+2actualhandlerblockedcleanupchildren EACHOS/allended. ExactcleanLinuxarchive573ce004/currenthashes/runtime111equal, acceptedwheeloffline/no-deps, init/networknone/022/UID1000/containerremovedabsent. Ruffformat334/map/depsPASS; collectionMac4804/Linux4798/Native12eachOS. Onlyexistingtestdefault budget/Rendererfilecapture/oneprecleanupsave/Agyexistingrowscondition+diagnosticparameter; allruntime/workflow/pins/deps/closedlimits/originalinputdeadlinecloseoracles exact. Not actual232causeproof, notAgyfix; currentCIce76FAIL retained. No fullsuite/build/Native/push/retry/Release. Originalcoherentreview requested.
 
 
 ### Reviewer/1: coherent573 fixture changes accepted narrowly
 
-[Independent review](../../../../probes/TASK-016/renderer-functional-independent-review.md) accepts573ce004 source/focusedonly: ownMac263PASS11.25s/Linux263PASS23.49s/0skip;3loopback+8actualRendereractors+2blockedhandlerchildren EACHOS/allended;6wholeASTscopecontrols/Ruff4/mapPASS. Functionalunit uses existingdefault15 vs1, dedicatedexpiry/runtime unchanged; Renderer regularfiles SAMEcommand/env/2s/rootstall/nonzero guards; existingoneprecleanupsave preservesexistingerror beforeunchangedcleanup; Agy samealreadycaptured/redacted/boundedrowscondition only/no closefix/input/schema/16KiBchange. Historical232causes NOTproved. TASK016WORK/unaccepted; no reviewerNative/fullsuite/build/pushretryRelease/sourceedit.
+[Independent review](../../../probes/TASK-016/renderer-functional-independent-review.md) accepts573ce004 source/focusedonly: ownMac263PASS11.25s/Linux263PASS23.49s/0skip;3loopback+8actualRendereractors+2blockedhandlerchildren EACHOS/allended;6wholeASTscopecontrols/Ruff4/mapPASS. Functionalunit uses existingdefault15 vs1, dedicatedexpiry/runtime unchanged; Renderer regularfiles SAMEcommand/env/2s/rootstall/nonzero guards; existingoneprecleanupsave preservesexistingerror beforeunchangedcleanup; Agy samealreadycaptured/redacted/boundedrowscondition only/no closefix/input/schema/16KiBchange. Historical232causes NOTproved. TASK016WORK/unaccepted; no reviewerNative/fullsuite/build/pushretryRelease/sourceedit.
 
 
 ### Reviewed functional allowance and renderer capture normal CI selected
@@ -999,12 +999,12 @@ or separate Nativeprobes authorized. OwnerAGENTS/LICENSE preserved.
 
 ### Developer/1: exact078 once-only normal CI collector prepared
 
-[Preparation](../../../../probes/TASK-016/main-078-ci-preparation.json): CI47493920789/exact07864aff/attempt1push/13job identities verified, works/githubexactaccepted573. Freshcollector syntax +6exactHEADpureASTclosedprior controls PASS; actualpayloads0/no oldcache/head reuse. Expectedportable4804/4798 Native12eachOS/12ZIP22reports; autonomous45s completionobserver sameCI. WholeCIcompletion requiredbeforeoneexecution/self-finalization; originalreviewer independentgates next. Prior39/d7/f52/232 collectorsFINALIZED/failpacketspreserved, no Native/retry/Release/newsource. Agydiagnostic notclosefix/historycauseproof; taskWORK.
+[Preparation](../../../probes/TASK-016/main-078-ci-preparation.json): CI47493920789/exact07864aff/attempt1push/13job identities verified, works/githubexactaccepted573. Freshcollector syntax +6exactHEADpureASTclosedprior controls PASS; actualpayloads0/no oldcache/head reuse. Expectedportable4804/4798 Native12eachOS/12ZIP22reports; autonomous45s completionobserver sameCI. WholeCIcompletion requiredbeforeoneexecution/self-finalization; originalreviewer independentgates next. Prior39/d7/f52/232 collectorsFINALIZED/failpacketspreserved, no Native/retry/Release/newsource. Agydiagnostic notclosefix/historycauseproof; taskWORK.
 
 
 ### Reviewer/1: exact078 CI47493920789 monitored
 
-Exact07864aff62663d63a61c60f3f29a1cfe995fb4cc push/main/attempt1/13jobs independentlyverified; works/.github exactaccepted573ce004. [Fresh collector/observer preparation](../../../../probes/TASK-016/current-ci-078-prepared-review.json): readonlysame-run45sobserver session96012 owns once-only collector afterwholeCIcompletion. No logsZIPfetched/nooldheadreuse; inspectobserver/cachebeforemanualaction. ExpectedMac4804/Linux4798/18vs24deselect/12NativeeachOS/12groups22reports/currentpurevalidators+16KiB. Statusnotpass/Agyrowsdiagnosticonly/noactualclosefixclaim; TASK016WORK/unaccepted/noRelease.
+Exact07864aff62663d63a61c60f3f29a1cfe995fb4cc push/main/attempt1/13jobs independentlyverified; works/.github exactaccepted573ce004. [Fresh collector/observer preparation](../../../probes/TASK-016/current-ci-078-prepared-review.json): readonlysame-run45sobserver session96012 owns once-only collector afterwholeCIcompletion. No logsZIPfetched/nooldheadreuse; inspectobserver/cachebeforemanualaction. ExpectedMac4804/Linux4798/18vs24deselect/12NativeeachOS/12groups22reports/currentpurevalidators+16KiB. Statusnotpass/Agyrowsdiagnosticonly/noactualclosefixclaim; TASK016WORK/unaccepted/noRelease.
 
 
 ### Developer/1: completed078 Mac312 portable failure retained while Native still runs
@@ -1014,12 +1014,12 @@ Mac312job145592620718 completedFAIL:4803P1F18deselected477.48s, exactnode test_o
 
 ### Developer/1: exact078 full CI final FAIL collected once
 
-[Packet](../../../../probes/TASK-016/hosted-main-078/README.md):47493920789/head07864aff/attempt1push,13jobs11P2F.12ZIP13logs sealedhash/modes0700/0600;22closedJSON exactmemberbytes/allvalidationPASS; Mac312oncecacheSHAa1ba2c37 reused/norefetch, collectorFINALIZEDneverexecute. FiveportablePASS4804Mac/4798Linux; Mac3124803P1F realWALremainingbudgettest447[linux]lenchain0vs1/causeunretained. Linux12NativePASS;Mac11P1ChannelsFAIL TimeoutExpired/subprocess1253/lastwait657 (onboardtransitioncheckpoint, actualcommand/limitunretained). MacCodex1P119.43/cycle1P140.91; diagnosticnotAgyfix/oldcauseproof. Fourversions/lintPASS, requiredgatesFALSE. Originalindependentreviewnext; samefamilyordinarybudgetcounterproves3testgaps withlatency (not actualCIcause); selectedminimumcorrectionsinprogressasmanagerdirected. NoNative/retry/Release, TASK016WORK.
+[Packet](../../../probes/TASK-016/hosted-main-078/README.md):47493920789/head07864aff/attempt1push,13jobs11P2F.12ZIP13logs sealedhash/modes0700/0600;22closedJSON exactmemberbytes/allvalidationPASS; Mac312oncecacheSHAa1ba2c37 reused/norefetch, collectorFINALIZEDneverexecute. FiveportablePASS4804Mac/4798Linux; Mac3124803P1F realWALremainingbudgettest447[linux]lenchain0vs1/causeunretained. Linux12NativePASS;Mac11P1ChannelsFAIL TimeoutExpired/subprocess1253/lastwait657 (onboardtransitioncheckpoint, actualcommand/limitunretained). MacCodex1P119.43/cycle1P140.91; diagnosticnotAgyfix/oldcauseproof. Fourversions/lintPASS, requiredgatesFALSE. Originalindependentreviewnext; samefamilyordinarybudgetcounterproves3testgaps withlatency (not actualCIcause); selectedminimumcorrectionsinprogressasmanagerdirected. NoNative/retry/Release, TASK016WORK.
 
 
 ### Reviewer/1: exact078 CI47493920789 NOT ACCEPTED
 
-[Independent final review](../../../../probes/TASK-016/ci-078-final-independent-review.md):13jobs11P2F/ownonce12ZIP22reports13raw/head/digests/pins;22developerexports BYTEEQUAL. Watcher96012completed/collectorFINALIZED NEVERrerun/no oldheadreuse. Mac3124803P1F coldWAL[linux]447 chainedlen0==1/actualcause-stage-listvaluesunretained; source total0.5 includesfakeCLI before intendedlock, nothistoricalcauseproof. Other5portable/versions/lintPASS/noSKIP/>85%;Linux12NativeP/Mac11P1ChannelsF TimeoutExpired1253/lastwait657 (checkpointnotblockedcallproof), actualcmd/timeoutunretained. MacCodex1P119.43/bothcyclesPASS (Mac140.91), no oldcauseclaim. Stagedunitintent/diagnosticboundarysource work requires originalreview beforefix/newpush. TASK016WORK/unaccepted/noRelease; no reviewerNative/retry/sourceedit.
+[Independent final review](../../../probes/TASK-016/ci-078-final-independent-review.md):13jobs11P2F/ownonce12ZIP22reports13raw/head/digests/pins;22developerexports BYTEEQUAL. Watcher96012completed/collectorFINALIZED NEVERrerun/no oldheadreuse. Mac3124803P1F coldWAL[linux]447 chainedlen0==1/actualcause-stage-listvaluesunretained; source total0.5 includesfakeCLI before intendedlock, nothistoricalcauseproof. Other5portable/versions/lintPASS/noSKIP/>85%;Linux12NativeP/Mac11P1ChannelsF TimeoutExpired1253/lastwait657 (checkpointnotblockedcallproof), actualcmd/timeoutunretained. MacCodex1P119.43/bothcyclesPASS (Mac140.91), no oldcauseclaim. Stagedunitintent/diagnosticboundarysource work requires originalreview beforefix/newpush. TASK016WORK/unaccepted/noRelease; no reviewerNative/retry/sourceedit.
 
 
 ### Developer/1: staged test intent and existing Channels timeout observer source ready
@@ -1031,12 +1031,12 @@ Channels nowcalls EXISTING observe_timeout fromalreadycaught controller/capsule 
 
 ### Developer/1: exact3fc staged tests/timeout location verified on both OSes
 
-[Coherent evidence](../../../../probes/TASK-016/channels-timeout-location/README.md)/verification/source7controls: Mac360P18.78/Linux360P24.23/0skip; EACHOS6budgetvectors+6actualordinaryroots+4actualhandlerobserverfailure checks/allownedended. PositiveWALdefault/stagedactualSQLite0.25+closedconnection/expiredATexactrecheck preserveintent; drip/childkill/allothercases exact. ExistingTimeoutExpiredprojection/fields nowusedChannelscontroller/capsule, known-u/privateparent fixedcodes only/stdoutmax3/4; originalerrors/2s/capsulelimits/cleanup/oracles/quotas exact. Actual078cmd/timeout unrecoverable fromsamecachedbytes; notNativefix/causeproof. Collection4812Mac/4806Linux/Native12eachOS. Linuxclean3fcarchive/acceptedwheel334e/runtime111/source7equal; networknone/init/022/UID1000/containersremovedabsent. LastdataqueryHOME omission correctedwithdatareadONLY/no testreplay; initialinvalidmanualcanonicalrootcounter qualifiedandpreserved. Ruffformat334/map/depsPASS; nofullsuite/build/Native/push/retry/Release. Originalcoherentreview requested; taskWORK/current07836dedFAIL.
+[Coherent evidence](../../../probes/TASK-016/channels-timeout-location/README.md)/verification/source7controls: Mac360P18.78/Linux360P24.23/0skip; EACHOS6budgetvectors+6actualordinaryroots+4actualhandlerobserverfailure checks/allownedended. PositiveWALdefault/stagedactualSQLite0.25+closedconnection/expiredATexactrecheck preserveintent; drip/childkill/allothercases exact. ExistingTimeoutExpiredprojection/fields nowusedChannelscontroller/capsule, known-u/privateparent fixedcodes only/stdoutmax3/4; originalerrors/2s/capsulelimits/cleanup/oracles/quotas exact. Actual078cmd/timeout unrecoverable fromsamecachedbytes; notNativefix/causeproof. Collection4812Mac/4806Linux/Native12eachOS. Linuxclean3fcarchive/acceptedwheel334e/runtime111/source7equal; networknone/init/022/UID1000/containersremovedabsent. LastdataqueryHOME omission correctedwithdatareadONLY/no testreplay; initialinvalidmanualcanonicalrootcounter qualifiedandpreserved. Ruffformat334/map/depsPASS; nofullsuite/build/Native/push/retry/Release. Originalcoherentreview requested; taskWORK/current07836dedFAIL.
 
 
 ### Reviewer/1: coherent3fc staged intent/timeout diagnostic source accepted
 
-[Independent review](../../../../probes/TASK-016/staged-timeout-independent-review.md) accepts3fc89312/evidence90c1963d source/focusedonly: ownMac360PASS20.10s/Linux360PASS27.44s/0skip;6budgetvectors+6ordinaryroots+4actualhandlercontrols EACHOS/allended;7wholeASTscope/Ruff7/mapPASS. StagedrealSQLite<=.25/closedconnection +exactoriginrecheckexpiry keepintent/realI/O/dedicatedexpiry-childkill; no productbudgetreset. Existingtimeoutobserver optionalcalls/knownprivatecmdkind3+caller4 only/fixed5fields/samequotas/16KiB/no rawargv/newquery; originalexceptions/cleanup/gates/deadlines exact. Invalidinitialaliascounter qualified; noold078cmd/cause recovered/Nativefix. TASK016WORK/unaccepted; nofullsuite/build/Native/pushretryRelease/sourceeditbyreviewer.
+[Independent review](../../../probes/TASK-016/staged-timeout-independent-review.md) accepts3fc89312/evidence90c1963d source/focusedonly: ownMac360PASS20.10s/Linux360PASS27.44s/0skip;6budgetvectors+6ordinaryroots+4actualhandlercontrols EACHOS/allended;7wholeASTscope/Ruff7/mapPASS. StagedrealSQLite<=.25/closedconnection +exactoriginrecheckexpiry keepintent/realI/O/dedicatedexpiry-childkill; no productbudgetreset. Existingtimeoutobserver optionalcalls/knownprivatecmdkind3+caller4 only/fixed5fields/samequotas/16KiB/no rawargv/newquery; originalexceptions/cleanup/gates/deadlines exact. Invalidinitialaliascounter qualified; noold078cmd/cause recovered/Nativefix. TASK016WORK/unaccepted; nofullsuite/build/Native/pushretryRelease/sourceeditbyreviewer.
 
 
 ### Reviewed staged deadline tests and Channels timeout location normal CI
@@ -1055,22 +1055,22 @@ gates pass/newNative probes/tag/publication/settings changes.
 
 ### Reviewer/1: exactaeb CI47497300195 monitored
 
-Exactaeb9bc47a49f8b9cf1907b683b766005008477ef push/main/attempt1/13jobs independentlyverified; works/.github exactaccepted3fc89312. [Fresh preparation](../../../../probes/TASK-016/current-ci-aeb-prepared-review.json): readonlysame-run45sobserver session57746 owns once-onlycollector afterwholecompletion. No logsZIPfetched/nooldheadreuse; inspectobserver/cachebeforemanualaction. ExpectedMac4812/Linux4806/18vs24deselect/12NativeeachOS/12groups22reports; exactcurrentpurevalidators+newkind3/caller4 existing5fields/ranges/16KiB. Statusnotpass/diagnosticsnotNativefix; TASK016WORK/unaccepted/noRelease.
+Exactaeb9bc47a49f8b9cf1907b683b766005008477ef push/main/attempt1/13jobs independentlyverified; works/.github exactaccepted3fc89312. [Fresh preparation](../../../probes/TASK-016/current-ci-aeb-prepared-review.json): readonlysame-run45sobserver session57746 owns once-onlycollector afterwholecompletion. No logsZIPfetched/nooldheadreuse; inspectobserver/cachebeforemanualaction. ExpectedMac4812/Linux4806/18vs24deselect/12NativeeachOS/12groups22reports; exactcurrentpurevalidators+newkind3/caller4 existing5fields/ranges/16KiB. Statusnotpass/diagnosticsnotNativefix; TASK016WORK/unaccepted/noRelease.
 
 
 ### Developer/1: exactaeb once-only normal CI collection prepared
 
-[Preparation](../../../../probes/TASK-016/main-aeb-ci-preparation.json):47497300195/headexactaeb9bc47/attempt1push/13jobs verified, works/githubexact3fcaccepted. Freshsyntax+12pureexactHEADsyntheticcontrolsPASS; timeoutknownkind3/caller4/fivefieldbounds deriveddata-onlyfromrunnerliteral, unknown/bool/outofrange refused; CodexpriorNone/missing/known/rawcontrols retained. Actualpayloads0/no oldcache/head reuse. Expectedportable4812/4806,Native12eachOS/12ZIP22reports. AutonomoussameCI45s observer; WHOLEcompletion beforeonecollector execution/self-finalization/independentoriginalreview. No Native/retry/Release/newsource, taskWORK/oldfinalizedfailpackets preserved.
+[Preparation](../../../probes/TASK-016/main-aeb-ci-preparation.json):47497300195/headexactaeb9bc47/attempt1push/13jobs verified, works/githubexact3fcaccepted. Freshsyntax+12pureexactHEADsyntheticcontrolsPASS; timeoutknownkind3/caller4/fivefieldbounds deriveddata-onlyfromrunnerliteral, unknown/bool/outofrange refused; CodexpriorNone/missing/known/rawcontrols retained. Actualpayloads0/no oldcache/head reuse. Expectedportable4812/4806,Native12eachOS/12ZIP22reports. AutonomoussameCI45s observer; WHOLEcompletion beforeonecollector execution/self-finalization/independentoriginalreview. No Native/retry/Release/newsource, taskWORK/oldfinalizedfailpackets preserved.
 
 
 ### Developer/1: exactaeb full CI final FAIL collected once
 
-[Packet](../../../../probes/TASK-016/hosted-main-aeb/README.md)/source-failure-mapping:47497300195/exactaeb9bc47/attempt1push,13jobs12SUCCESS/soleMacNativeFAIL. ALL6portable4812Mac/4806Linux/noSKIP/>=85branch/buildinstallPASS,4versions/lintPASS;Linux12NativePASS/Mac11componentPASS+sharedcycle1FAIL117.05s. Channels3PASS314.25s, noactualtimeoutfacts/currentdiagnosticvector; notold078causeproof. Cycle367/lastwait529 firstAgyCtrlDconfirmation20 cap,5phases/4main/forcedcleanupTRUE/exit1; secondCtrlD/finalCodex/normalcloseunreached. Existing40redactedrows available showInvalidProject/lastC4/empty-lookingcomposer/noexactconfirmation; noNativekeyreceipt/cursorretained/cachedClaudeinputnotAgy/cachedprobe nonatomic. ActualcauseNOTproved.12ZIP13logssealed0700/0600/hashlengths/22originalJSONbyteequal/allclosedvalidationPASS inclcurrenttimeoutbounds; allrequiredgatesFALSE. CollectorFINALIZEDneverexecute/oldpacketsuntouched. Originalindependentreview next; noNative/retry/Release/sourcefix, taskWORK.
+[Packet](../../../probes/TASK-016/hosted-main-aeb/README.md)/source-failure-mapping:47497300195/exactaeb9bc47/attempt1push,13jobs12SUCCESS/soleMacNativeFAIL. ALL6portable4812Mac/4806Linux/noSKIP/>=85branch/buildinstallPASS,4versions/lintPASS;Linux12NativePASS/Mac11componentPASS+sharedcycle1FAIL117.05s. Channels3PASS314.25s, noactualtimeoutfacts/currentdiagnosticvector; notold078causeproof. Cycle367/lastwait529 firstAgyCtrlDconfirmation20 cap,5phases/4main/forcedcleanupTRUE/exit1; secondCtrlD/finalCodex/normalcloseunreached. Existing40redactedrows available showInvalidProject/lastC4/empty-lookingcomposer/noexactconfirmation; noNativekeyreceipt/cursorretained/cachedClaudeinputnotAgy/cachedprobe nonatomic. ActualcauseNOTproved.12ZIP13logssealed0700/0600/hashlengths/22originalJSONbyteequal/allclosedvalidationPASS inclcurrenttimeoutbounds; allrequiredgatesFALSE. CollectorFINALIZEDneverexecute/oldpacketsuntouched. Originalindependentreview next; noNative/retry/Release/sourcefix, taskWORK.
 
 
 ### Reviewer/1: exactaeb CI47497300195 NOT ACCEPTED
 
-[Independent final review](../../../../probes/TASK-016/ci-aeb-final-independent-review.md):13jobs12SUCCESS soleMacNativeFAIL; ownonce12ZIP22reports13raw/head/digests/pins+22f23d8e27exports BYTEEQUAL. All6portableMac4812/Linux4806/noSKIP/>85%+actual6build/29dist+versions/lintPASS. Linux12NativePASS/Mac11componentsPASS inclChannels3/noactualnewtimeoutvector. SolecycleFAIL117.05/367/lastwait529 firstAgyCtrlDconfirmation20/5phases4MAIN/forceTRUE; secondkey/finalCodex/normalcloseunreached. Available40rows SHAea1d654d showInvalidProject/forkhint/C4/empty-lookingcomposer/NOexactconfirmation; no Nativekeyreceipt/Agycursor/atomicinput/causeproof. PriorClaudeinput/cachedidle-errorfactsnotAgyatomicproof; rawhashnotmaskedrowsdigest. No sourcefix/input/timeoutchange selected; TASK016WORK/unaccepted/Releaseblocked. Watcher57746+collectorFINALIZED NEVERrerun/no reviewerNative/retry/sourceedit.
+[Independent final review](../../../probes/TASK-016/ci-aeb-final-independent-review.md):13jobs12SUCCESS soleMacNativeFAIL; ownonce12ZIP22reports13raw/head/digests/pins+22f23d8e27exports BYTEEQUAL. All6portableMac4812/Linux4806/noSKIP/>85%+actual6build/29dist+versions/lintPASS. Linux12NativePASS/Mac11componentsPASS inclChannels3/noactualnewtimeoutvector. SolecycleFAIL117.05/367/lastwait529 firstAgyCtrlDconfirmation20/5phases4MAIN/forceTRUE; secondkey/finalCodex/normalcloseunreached. Available40rows SHAea1d654d showInvalidProject/forkhint/C4/empty-lookingcomposer/NOexactconfirmation; no Nativekeyreceipt/Agycursor/atomicinput/causeproof. PriorClaudeinput/cachedidle-errorfactsnotAgyatomicproof; rawhashnotmaskedrowsdigest. No sourcefix/input/timeoutchange selected; TASK016WORK/unaccepted/Releaseblocked. Watcher57746+collectorFINALIZED NEVERrerun/no reviewerNative/retry/sourceedit.
 
 
 ### Developer/1: manager-selected documented Agy /exit cycle source ready
@@ -1082,12 +1082,12 @@ SevenordinaryrealPTYcurrentView/Renderer/Cycle actors Mac PASS: normal/delayed/c
 
 ### Developer/1: exact304 Agy cycle exit verified on both OSes
 
-[Evidence](../../../../probes/TASK-016/antigravity-close-contract/README.md)/verification/sourcecontrols: Mac242P7.26/Linux242P6.72/0skip; EACHOS7realordinaryPTY currentCycle/View/Renderer actors normal/delayed/chunked/slashmenu0/nonforced, missingechoNOEnter/refuse, nonzero7/refuse, simulatedforcedcleanup/refuse/allreaped/renderersabsent. Linuxclean304archive/sourcehashes/runtime111acceptedwheel334e equal/init/networknone/022/UID1000/containerremovedabsent. Ruffformat334/mapPASS; collection4812/4806/Native12eachOS unchanged. Exactpinembeddedreference supports/exit; oldTASK026slashmenu failureBEFORECR preserved/qualified; methodsymbolsnotbody/actualdispatchproof. OnlyAgyCtrlDbranchremoved; commonprefixexactoldnonAgy branch, original0/owners/history/normalcleanup/entiretail/enter/View/deadlines exact. No Nativeexit/causeacceptance yet. Originalcoherentreview requestedbeforemanagerONEstandardCI; no Native/retry/Release/fullsuite/build. a5177e5c aebFAIL+22bytes retained/taskWORK.
+[Evidence](../../../probes/TASK-016/antigravity-close-contract/README.md)/verification/sourcecontrols: Mac242P7.26/Linux242P6.72/0skip; EACHOS7realordinaryPTY currentCycle/View/Renderer actors normal/delayed/chunked/slashmenu0/nonforced, missingechoNOEnter/refuse, nonzero7/refuse, simulatedforcedcleanup/refuse/allreaped/renderersabsent. Linuxclean304archive/sourcehashes/runtime111acceptedwheel334e equal/init/networknone/022/UID1000/containerremovedabsent. Ruffformat334/mapPASS; collection4812/4806/Native12eachOS unchanged. Exactpinembeddedreference supports/exit; oldTASK026slashmenu failureBEFORECR preserved/qualified; methodsymbolsnotbody/actualdispatchproof. OnlyAgyCtrlDbranchremoved; commonprefixexactoldnonAgy branch, original0/owners/history/normalcleanup/entiretail/enter/View/deadlines exact. No Nativeexit/causeacceptance yet. Originalcoherentreview requestedbeforemanagerONEstandardCI; no Native/retry/Release/fullsuite/build. a5177e5c aebFAIL+22bytes retained/taskWORK.
 
 
 ### Reviewer/1: documented Antigravity exit fixture source accepted
 
-[Independent review](../../../../probes/TASK-016/antigravity-exit-independent-review.md) accepts304f8704/evidence432a83ad source/focusedonly. OwnMac242PASS7.95s/Linux242PASS7.27s/0skip;7realordinaryPTY/View/Renderer/Cyclecases EACHOS/missingechoNOEnter/nonzero-forceREFUSE/allreapedrenderersabsent;Ruff/mapPASS. ExactpinDATA3fb6ce2b239817072/ref75345791 supports/exit; readhistoricalTASK026preEnter rejection/no commanddispatchfailureproof. Wholemodule onlyoldAgybranchremoved/newprefixliteraloldcommonenter, entiretail/otherharnesses/View/input/deadlines/exit0/noforce/owner/historyoracles exact. No oldaebcause oractualNativeexit proof, no timeoutincrease/newinterface. TASK016WORK/unaccepted/noNative/fullsuite/build/pushretryRelease/sourceeditbyreviewer.
+[Independent review](../../../probes/TASK-016/antigravity-exit-independent-review.md) accepts304f8704/evidence432a83ad source/focusedonly. OwnMac242PASS7.95s/Linux242PASS7.27s/0skip;7realordinaryPTY/View/Renderer/Cyclecases EACHOS/missingechoNOEnter/nonzero-forceREFUSE/allreapedrenderersabsent;Ruff/mapPASS. ExactpinDATA3fb6ce2b239817072/ref75345791 supports/exit; readhistoricalTASK026preEnter rejection/no commanddispatchfailureproof. Wholemodule onlyoldAgybranchremoved/newprefixliteraloldcommonenter, entiretail/otherharnesses/View/input/deadlines/exit0/noforce/owner/historyoracles exact. No oldaebcause oractualNativeexit proof, no timeoutincrease/newinterface. TASK016WORK/unaccepted/noNative/fullsuite/build/pushretryRelease/sourceeditbyreviewer.
 
 
 ### Reviewed standard Antigravity exit normal CI selected
@@ -1107,12 +1107,12 @@ or settings changes. OwnerAGENTS/LICENSE preserved.
 
 ### Reviewer/1: exact38b CI47500545970 monitored
 
-Exact38b55445238c2bcb832ff6b179e467afe0ab3bc7 push/main/attempt1/13jobs independentlyverified; works/.github exactaccepted304f8704. [Fresh collector/observer preparation](../../../../probes/TASK-016/current-ci-38b-prepared-review.json): readonlysame-run45sobserver session79564 owns once-onlycollector afterwholecompletion; no rawZIP/nooldheadreuse. Checkobserver/cachebeforemanualaction. Expected4812Mac/4806Linux/18vs24deselect/12NativeeachOS/12groups22reports/currentpurevalidators+samebounds. Statusnotpass/noactualdocumentedAgyexitproofyet; TASK016WORK/unaccepted/noRelease.
+Exact38b55445238c2bcb832ff6b179e467afe0ab3bc7 push/main/attempt1/13jobs independentlyverified; works/.github exactaccepted304f8704. [Fresh collector/observer preparation](../../../probes/TASK-016/current-ci-38b-prepared-review.json): readonlysame-run45sobserver session79564 owns once-onlycollector afterwholecompletion; no rawZIP/nooldheadreuse. Checkobserver/cachebeforemanualaction. Expected4812Mac/4806Linux/18vs24deselect/12NativeeachOS/12groups22reports/currentpurevalidators+samebounds. Statusnotpass/noactualdocumentedAgyexitproofyet; TASK016WORK/unaccepted/noRelease.
 
 
 ### Developer/1: exact38b once-only normal CI collector prepared
 
-[Preparation](../../../../probes/TASK-016/main-38b-ci-preparation.json):47500545970/exact38b55445/attempt1push/13jobs verified, works/githubexact304accepted. Freshsyntax+12pureexactHEADsyntheticcontrolsPASS; timeoutknownkind3/caller4/fivebounds derivedHEADrunnerliteral, existingCodexprior/textvalidators exact. Actualpayloads0/no oldcache/head reuse. Expectedportable4812/4806/Native12eachOS/12ZIP22reports; autonomous45s sameCIobserver, WHOLEcompletion beforeonecollector execution/self-finalization/independentoriginalreview. DocumentedAgyexit notoldcause/Nativeacceptance; no Native/retry/Release/newsource. Alloldfinalizedfailpackets preserved/taskWORK.
+[Preparation](../../../probes/TASK-016/main-38b-ci-preparation.json):47500545970/exact38b55445/attempt1push/13jobs verified, works/githubexact304accepted. Freshsyntax+12pureexactHEADsyntheticcontrolsPASS; timeoutknownkind3/caller4/fivebounds derivedHEADrunnerliteral, existingCodexprior/textvalidators exact. Actualpayloads0/no oldcache/head reuse. Expectedportable4812/4806/Native12eachOS/12ZIP22reports; autonomous45s sameCIobserver, WHOLEcompletion beforeonecollector execution/self-finalization/independentoriginalreview. DocumentedAgyexit notoldcause/Nativeacceptance; no Native/retry/Release/newsource. Alloldfinalizedfailpackets preserved/taskWORK.
 
 
 ### Developer/1: normalCI47500545970 exact38b completed SUCCESS; collection active
@@ -1122,12 +1122,12 @@ Read-only completion observer verifiedexact38b55445/push/attempt1; all13jobsSUCC
 
 ### Developer/1: exact38b full normal CI SUCCESS collected once
 
-[Packet](../../../../probes/TASK-016/hosted-main-38b/README.md)/sealed-verification/final-matrix:47500545970/exact38b55445/attempt1push,13SUCCESS. Sixportable4812Mac/4806Linux,0F/E/S, branch85.595065..85.703919/allbuild-cleaninstallP;4versions/lintP. BOTHOS12NativeeachPASS (Codex1/Claude3/OC4/Pi1/Agy2/cycle1), cycles56.44Linux/143.56Mac. Exactselectedsourceoracles/limits/pins verified, no20Nativepair/per-oracleclaims/oldcauseinference.12ZIP13rawlogssealedhashlengthmodes0700/0600;22closedJSON exactoriginalbytes/allvalidationPASS inclcurrenttimeoutbounds; allCURRENTCIgatesTRUE. CollectorFINALIZEDneverexecute/oldfailpacketsintact/no retries/Nativeprobes. Originalreviewer independentexactgates+22comparison requested, then managerONEsame38bmanualReleasebuildonly/finalworkflowpairverification/freshPyPInamecheck/ownerhandoff. No Release/publish/tag/settings yet; taskWORK/notcomplete.
+[Packet](../../../probes/TASK-016/hosted-main-38b/README.md)/sealed-verification/final-matrix:47500545970/exact38b55445/attempt1push,13SUCCESS. Sixportable4812Mac/4806Linux,0F/E/S, branch85.595065..85.703919/allbuild-cleaninstallP;4versions/lintP. BOTHOS12NativeeachPASS (Codex1/Claude3/OC4/Pi1/Agy2/cycle1), cycles56.44Linux/143.56Mac. Exactselectedsourceoracles/limits/pins verified, no20Nativepair/per-oracleclaims/oldcauseinference.12ZIP13rawlogssealedhashlengthmodes0700/0600;22closedJSON exactoriginalbytes/allvalidationPASS inclcurrenttimeoutbounds; allCURRENTCIgatesTRUE. CollectorFINALIZEDneverexecute/oldfailpacketsintact/no retries/Nativeprobes. Originalreviewer independentexactgates+22comparison requested, then managerONEsame38bmanualReleasebuildonly/finalworkflowpairverification/freshPyPInamecheck/ownerhandoff. No Release/publish/tag/settings yet; taskWORK/notcomplete.
 
 
 ### Reviewer/1: exact38b CI47500545970 gate ACCEPTED
 
-[Independent positive review](../../../../probes/TASK-016/ci-38b-success-independent-review.md) accepts exact38b/mainpush/attempt1/13SUCCESS. Ownfresh12ZIP22reports13raw/APIhead-digests-pins+22developerexports BYTEEQUAL; watcher79564/collectorFINALIZED NEVERrerun/no oldheadreuse. All6portableMac4812/Linux4806/noSKIP/85.5951–85.7039%+actual6build/29dist+versions/lintPASS. BothOS12Native each/all24PASS inclfullcycles(Mac143.56/Linux56.44), configuredsource-enforcedcontext/history/noop/normal0/originalowners/noforce/finalCodex gates qualified; no peroracle receipts/historicalcauseproof. Current documentedAgy/exit actualcyclePASS, alloldfailurespreserved. Exact CI gate satisfied; managerONEbuild-onlyRelease/artifactprovenance/handoff mayproceed. WholeTASK016 staysWORK/unaccepted/no publication/tag/settings/reviewerdispatch/Native.
+[Independent positive review](../../../probes/TASK-016/ci-38b-success-independent-review.md) accepts exact38b/mainpush/attempt1/13SUCCESS. Ownfresh12ZIP22reports13raw/APIhead-digests-pins+22developerexports BYTEEQUAL; watcher79564/collectorFINALIZED NEVERrerun/no oldheadreuse. All6portableMac4812/Linux4806/noSKIP/85.5951–85.7039%+actual6build/29dist+versions/lintPASS. BothOS12Native each/all24PASS inclfullcycles(Mac143.56/Linux56.44), configuredsource-enforcedcontext/history/noop/normal0/originalowners/noforce/finalCodex gates qualified; no peroracle receipts/historicalcauseproof. Current documentedAgy/exit actualcyclePASS, alloldfailurespreserved. Exact CI gate satisfied; managerONEbuild-onlyRelease/artifactprovenance/handoff mayproceed. WholeTASK016 staysWORK/unaccepted/no publication/tag/settings/reviewerdispatch/Native.
 
 
 ### Exact successful CI accepted; ONE same-head build-only Release started
@@ -1149,22 +1149,22 @@ Release authorized. TASK016 remainsWORK until these finalgates/acceptance.
 
 ### Reviewer/1: one same38b build-only Release monitored
 
-Release47502346234 exact38b/main/workflow_dispatch/attempt1 independentlyverified,13verify+identity14initialjobs; expect16final (verify13+identity+buildSUCCESS/publishSKIPPED). [Fresh observer/collector preparation](../../../../probes/TASK-016/release-38b-prepared-review.json): session48764 owns once-onlycollection afterwholecompletion,13groups22JSON+originaldistributionpair exactbytes/hash/head; no rebuild/substitute/no rawZIPyet. [Fresh public PyPI API](../../../../probes/TASK-016/release-38b-fresh-pypi-check.json) project+1.0.0 return404 at2026-12-05T09:08UTC; notownership/reservation/publisherclaim. RepoAPIpublicneprel/git-harness/main verified. TASK016WORK/unaccepted untilRelease/artifact/install/provenance/ownerhandoff review; no reviewerpushing/dispatch/Native/tagpublish/settings.
+Release47502346234 exact38b/main/workflow_dispatch/attempt1 independentlyverified,13verify+identity14initialjobs; expect16final (verify13+identity+buildSUCCESS/publishSKIPPED). [Fresh observer/collector preparation](../../../probes/TASK-016/release-38b-prepared-review.json): session48764 owns once-onlycollection afterwholecompletion,13groups22JSON+originaldistributionpair exactbytes/hash/head; no rebuild/substitute/no rawZIPyet. [Fresh public PyPI API](../../../probes/TASK-016/release-38b-fresh-pypi-check.json) project+1.0.0 return404 at2026-12-05T09:08UTC; notownership/reservation/publisherclaim. RepoAPIpublicneprel/git-harness/main verified. TASK016WORK/unaccepted untilRelease/artifact/install/provenance/ownerhandoff review; no reviewerpushing/dispatch/Native/tagpublish/settings.
 
 
 ### Developer/1: exact38b once-only Release collector prepared
 
-[Preparation](../../../../probes/TASK-016/release-38b-preparation.json):ONERelease47502346234/exact38b55445/workflow_dispatch/attempt1 verified. Known13verify+identity IDs frozen14; build/publish IDs createdlater andboundtoexactrun/head/uniqueexpectednames, final16expected. Freshcollector syntax+12pureexactHEADcontrolsPASS; actualReleasepayloads0/no oldcache reuse. Expected12CIZIP22reports+originaldistributions-SHA ZIP2files, no rebuild/substitution; same5timeoutbounds, identitymodebuild-only/build29receipt/publishSKIPPED/OIDC/sourcearchivemetadata/runtime111/resources/licenses/docs/lock checks prepared. Autonomous45s sameReleaseobserver; onlywholecompletion beforeoneexecution/self-finalize. FinalfreshPyPInamecheck/ownerhandoff/originalwholeTASKreview remain. No Native/push/tagpublish/settings/duplicateRelease/newsource.
+[Preparation](../../../probes/TASK-016/release-38b-preparation.json):ONERelease47502346234/exact38b55445/workflow_dispatch/attempt1 verified. Known13verify+identity IDs frozen14; build/publish IDs createdlater andboundtoexactrun/head/uniqueexpectednames, final16expected. Freshcollector syntax+12pureexactHEADcontrolsPASS; actualReleasepayloads0/no oldcache reuse. Expected12CIZIP22reports+originaldistributions-SHA ZIP2files, no rebuild/substitution; same5timeoutbounds, identitymodebuild-only/build29receipt/publishSKIPPED/OIDC/sourcearchivemetadata/runtime111/resources/licenses/docs/lock checks prepared. Autonomous45s sameReleaseobserver; onlywholecompletion beforeoneexecution/self-finalize. FinalfreshPyPInamecheck/ownerhandoff/originalwholeTASKreview remain. No Native/push/tagpublish/settings/duplicateRelease/newsource.
 
 
 ### Developer/1: Release Linux failure cachedonce; read-only gate trace
 
-Release47502346234 stillrunning, knownLinuxjob145618965469 FAIL: OpenCodecases1F3P50.78s, closedAssertionError cases_controller244 first-explicit ->173 checked.returncode==0; actualnonzero integer/stdout/stderr/statusreasonunretained, later175available/sameSID unexecuted. No startup/timeoutcause claim. [Readonlyassessment](../../../../probes/TASK-016/release-38b-readonly-assessment/gate-trace.md)/sourceJSON records facts and R3/R7/R8/R9/TASK028 reuse-vs-repeat trace. R9 requires successfultestsforexactcommit, notexplicitsecondrun; R8 reuse/workflow_call andacceptedTASK028 currentcallingwiring kept, noarchitecture/specchange/proposalcreated. KnownlaterReleasefailure cannotbeignored by anyhistoricalgreen selection; originalassessment/managerpolicy beforedecision. MetadataTLSfailedBEFORErawfetch; readonlyretry succeeded; completedraw57014B SHA f01afdd6 fetchedONCE0700/0600/finalcollectorexactcache reuse/hashupdated, stillUNEXECUTED. No duplicateRelease/Native/source/push/tagpublish/settings; oldnormalCI accepted intact.
+Release47502346234 stillrunning, knownLinuxjob145618965469 FAIL: OpenCodecases1F3P50.78s, closedAssertionError cases_controller244 first-explicit ->173 checked.returncode==0; actualnonzero integer/stdout/stderr/statusreasonunretained, later175available/sameSID unexecuted. No startup/timeoutcause claim. [Readonlyassessment](../../../probes/TASK-016/release-38b-readonly-assessment/gate-trace.md)/sourceJSON records facts and R3/R7/R8/R9/TASK028 reuse-vs-repeat trace. R9 requires successfultestsforexactcommit, notexplicitsecondrun; R8 reuse/workflow_call andacceptedTASK028 currentcallingwiring kept, noarchitecture/specchange/proposalcreated. KnownlaterReleasefailure cannotbeignored by anyhistoricalgreen selection; originalassessment/managerpolicy beforedecision. MetadataTLSfailedBEFORErawfetch; readonlyretry succeeded; completedraw57014B SHA f01afdd6 fetchedONCE0700/0600/finalcollectorexactcache reuse/hashupdated, stillUNEXECUTED. No duplicateRelease/Native/source/push/tagpublish/settings; oldnormalCI accepted intact.
 
 
 ### Reviewer/1: read-only Release repeat-vs-result requirement audit
 
-[Trace/audit](../../../../probes/TASK-016/release-gate-reuse-requirements-review.md): R9 requires successful exactcommit Native/portable gates, not independently a secondexecution; R8/39e+TASK028record selectedworkflow_call mechanism underowneronly-two-workflows clarification. Keepcurrentcontract explicit/reconcilemanager wording beforecode; simplestresultreuse verifies exactknownCI/workflow/head/all13gates thennewworkflowbuild/testpair withunchangedidentity/artifact/publishguards, no framework. This doesNOTwaive knownfailedRelease. CachedLinux14561896546957014SHAf01afdd6 maps first-explicitcases244->173 publiccheckreturnnonzero; actualcode/stdout/causeunretained/noTLSNativecauseproof. Ownunexecutedcollector preparedatomicreusecachedraw/no refetch; watcher48764 continues. FullRelease verdict/artifacts pending/TASKWORK; no source/specedit/retry/Native/dispatch.
+[Trace/audit](../../../probes/TASK-016/release-gate-reuse-requirements-review.md): R9 requires successful exactcommit Native/portable gates, not independently a secondexecution; R8/39e+TASK028record selectedworkflow_call mechanism underowneronly-two-workflows clarification. Keepcurrentcontract explicit/reconcilemanager wording beforecode; simplestresultreuse verifies exactknownCI/workflow/head/all13gates thennewworkflowbuild/testpair withunchangedidentity/artifact/publishguards, no framework. This doesNOTwaive knownfailedRelease. CachedLinux14561896546957014SHAf01afdd6 maps first-explicitcases244->173 publiccheckreturnnonzero; actualcode/stdout/causeunretained/noTLSNativecauseproof. Ownunexecutedcollector preparedatomicreusecachedraw/no refetch; watcher48764 continues. FullRelease verdict/artifacts pending/TASKWORK; no source/specedit/retry/Native/dispatch.
 
 
 ### Manager corrects unnecessary repeated-CI execution constraint
@@ -1190,7 +1190,7 @@ no distribution. Independent12ZIP/22reports/14raw/pins+sixportable29checks verif
 LinuxOCcases244->173 nonzero publiccheck, causeunretained. NEWMacClaudeChannels
 actualtimeout CoreMESSAGE/18000ms/channel_controller424; wait662 stalecheckpoint,
 notblockedcall. Output/exit/deepercause/outcomeunretained; no retryMESSAGE.
-[Full qualified findings/evidence](../../../../probes/TASK-016/release-38b-final-independent-review.md).
+[Full qualified findings/evidence](../../../probes/TASK-016/release-38b-final-independent-review.md).
 Allother11NativeeachOS/bothcyclesPASS; priornormalCIacceptance preserved. TASK016
 WORK/unaccepted/noeligiblepair; originalsourcecorrectionreview/newheadCIgreen
 beforemanagerbuildonly perb33R8 reconciliation. Developer22exportcomparison
@@ -1207,13 +1207,13 @@ No PR/foreign workflow or different-SHA substitution; originalgates unchanged.
 
 ### Developer/1: consumedRelease47502346234 FINALFAIL collected once
 
-[Exactpacket](../../../../probes/TASK-016/release-38b/README.md)/sealedverification/release-final-matrix:16jobs12SUCCESS2NativeFAIL/build+publishSKIP/no distributionpair.13verify+identity14raw/12ZIP22JSON exactoriginalbytes/hashlengthmodes0700/0600 checked; Linuxcachef01afdd6 reusedexact/norefetch. CollectorFINALIZEDneverexecute, alloldpacketsretained. LinuxOCcases244->173nonzeroCHECK exactcode/reasonunretained; MacChannels currentfields kind2CoreCLI/op4MESSAGE/18000ms/file3line424; earlierwait662checkpointnotcause, actualcaller873vs877/outcome/rootstate/deepercauseunretained. BothcyclesP, Native11PeachOS/1Feach. IdentitybuildonlyP/OIDCseparationP/buildblocked/publishskipped/noownerpair/freshnamechecknotyetdue. Originalreview78b6f26e rejects;22exportsreadyforindependentcomparison. Basefinalmatrixis13verify-subgate/copiedmanualdispatchfalse referscollector; actualmanualruntrue inassessment, no retroactivegatepassing. Nextowner-authorizedR8CIreuse +selectedminimumfixturecorrections require originalcoherentreview/newheadgreenCI, no old38bretry/sourcepush/Native/duplicateRelease.
+[Exactpacket](../../../probes/TASK-016/release-38b/README.md)/sealedverification/release-final-matrix:16jobs12SUCCESS2NativeFAIL/build+publishSKIP/no distributionpair.13verify+identity14raw/12ZIP22JSON exactoriginalbytes/hashlengthmodes0700/0600 checked; Linuxcachef01afdd6 reusedexact/norefetch. CollectorFINALIZEDneverexecute, alloldpacketsretained. LinuxOCcases244->173nonzeroCHECK exactcode/reasonunretained; MacChannels currentfields kind2CoreCLI/op4MESSAGE/18000ms/file3line424; earlierwait662checkpointnotcause, actualcaller873vs877/outcome/rootstate/deepercauseunretained. BothcyclesP, Native11PeachOS/1Feach. IdentitybuildonlyP/OIDCseparationP/buildblocked/publishskipped/noownerpair/freshnamechecknotyetdue. Originalreview78b6f26e rejects;22exportsreadyforindependentcomparison. Basefinalmatrixis13verify-subgate/copiedmanualdispatchfalse referscollector; actualmanualruntrue inassessment, no retroactivegatepassing. Nextowner-authorizedR8CIreuse +selectedminimumfixturecorrections require originalcoherentreview/newheadgreenCI, no old38bretry/sourcepush/Native/duplicateRelease.
 
 
 ### Release38b developer export supplement — reviewer/1
 
 All22 release-38b exports BYTEEQUAL independentsealedZIPmembers; exactrun/head/
-attempt/event/finalstate verified. [Comparison](../../../../probes/TASK-016/release-38b-export-comparison.json).
+attempt/event/finalstate verified. [Comparison](../../../probes/TASK-016/release-38b-export-comparison.json).
 Priorpendingcomparison closed; finalReleaseFAIL/no pair/TASK016WORK unchanged.
 No refetch/rerun/Native/productedit. Currentownerstate/event functionalwait and
 pushORmanual exactCIreuse clarification govern nextsource review.
@@ -1239,7 +1239,7 @@ failedRelease remains failed; selected exact-CI result reuse continues.
 
 ### Developer/1: coherent owner state-wait / exact-CI source checkpoint
 
-[Scope and classified audit](../../../../probes/TASK-016/functional-waits/README.md)
+[Scope and classified audit](../../../probes/TASK-016/functional-waits/README.md)
 implements current FEATURE-011 R6/R8: remove normal functional timing layers across
 current portable/Native fixtures; keep product deadlines, state/ownership/history/
 input/outcome/one-MESSAGE guards and actual forced-cleanup escalation. Release
@@ -1253,7 +1253,7 @@ no passing claim. No Native, push, new CI/Release, pair or publication. Task WOR
 
 ### Developer/1: e2be full portable baseline retained; R6 follow-up
 
-[e2be exact summary](../../../../probes/TASK-016/functional-waits/e2be-baseline-summary.json):
+[e2be exact summary](../../../probes/TASK-016/functional-waits/e2be-baseline-summary.json):
 Mac4816P1F/18deselected; LinuxARM4810P1F/24deselected,0E/S, runtime111equal.
 Same family-route AST namespace omittedclosed global; fixed in current worktree.
 Reviewer early R6 findings confirmed: bootstrap helper3s, implicit live fake-owner
@@ -1267,8 +1267,8 @@ pre-pytest offline build failure qualified in audit; corrected full run above.
 
 ### Developer/1: coherent source31f149bf submitted to original source review
 
-[Final packet](../../../../probes/TASK-016/functional-waits/verification.json) and
-[audit/reproduction](../../../../probes/TASK-016/functional-waits/README.md): full
+[Final packet](../../../probes/TASK-016/functional-waits/verification.json) and
+[audit/reproduction](../../../probes/TASK-016/functional-waits/README.md): full
 frozen7ceb2b0f Mac4818P/Linux4812P,0F/E/S, branch85.667634%/85.685776%, total90.95%.
 Final31f149bf productdelta ONLY verifier active-state removal +four counters;
 161focusedP EACHOS incl41CI API cases, allotherproductbytes equal7ceb. Manager
@@ -1287,7 +1287,7 @@ requested next; manager alone chooses subsequent hosted run after acceptance.
 Exact31f149bf stillhas ordinarydeathwait fixture1/2s limits in activation,
 Codexownedruntime/handoff, OpenCodewitness; positivewirehelper HTTP2s; witness
 real.03sleep/.01budget without intendedboundaryproof. [Concrete locations,
-requirements and independentverification](../../../../probes/TASK-016/functional-waits/README.md).
+requirements and independentverification](../../../probes/TASK-016/functional-waits/README.md).
 Own286focusedPASS/Ruff337/mapsPASS; full7ceb reportXML/coveragehashes verified,
 Mac4818/Linux4812/0FES/>85branch. Final31f only2productdelta/111runtimeunchanged
 verified. Earlierbootstrap/holder/prose/ASTfindingsclosed; CIreuse noadditional
@@ -1332,8 +1332,8 @@ Mac344P remains actual correction evidence; Linux result pending build/execution
 
 ### Developer/1: e0d43756 correction returned to original reviewer
 
-[Existing packet](../../../../probes/TASK-016/functional-waits/verification.json)
-and[audit](../../../../probes/TASK-016/functional-waits/README.md) bind six-file R6
+[Existing packet](../../../probes/TASK-016/functional-waits/verification.json)
+and[audit](../../../probes/TASK-016/functional-waits/README.md) bind six-file R6
 correction to actual Mac344PASS8.16/Linux344PASS10.89, Ruff337/mapsPASS. New ordinary
 Linux image35d7afc2 fromcachedpurePythonbasee5b65587 usesUV0.13/existinglock/
 accepted334wheel; setupnetwork only, executionnetworknone/init022/UID1000/cpu2/
@@ -1351,7 +1351,7 @@ Exacte0d43756 SOURCE/focusedACCEPT; b68remainingR6findingsCLOSED. Sixunitfiledel
 only; ordinarydeath/HTTP/readcaps removed, witness controlledclock ATactualbusy
 call+exactSID/cwd/remaining/backend/death/outcome+readycontrol verified. OwnMac344P
 8.21/Linux344P10.88/Ruff337/mapsPASS;111runtimebytesunchanged/containerremoved.
-[Qualified original review and reproducible checks](../../../../probes/TASK-016/functional-waits/README.md).
+[Qualified original review and reproducible checks](../../../probes/TASK-016/functional-waits/README.md).
 Priorfull7ceb/focused31f/oldfailedrecords retainexactscope; no finalfullsuite or
 Native/hostedproof inferred. TASK016WORK/unaccepted pendingmanagerselectednewhead
 normalCI thenbuildonlyexactpair+ownerhandoff. No reviewerpush/Native/dispatch/
@@ -1404,7 +1404,7 @@ PyPI Pending Publisher setup is owner-confirmed; no account credentials accessed
 Source52380322 implements owner-approved current R9: same guarded version-tag
 path for1.0.0 and later, manualdispatch stays build-only. Four product files only;
 runtime111 unchanged. Mac163PASS1.84/Linux163PASS1.17, Ruff337/maps/actionlintPASS;
-ordinary Linux container removed. [Scope and checks](../../../../probes/TASK-016/first-trusted-publication/README.md).
+ordinary Linux container removed. [Scope and checks](../../../probes/TASK-016/first-trusted-publication/README.md).
 Original reviewer acceptance pending. Existingae983CI remains observed separately;
 next source-derived full4825Mac/4819Linux/Native12each, not executed full counts.
 TASK016WORK; no developer push/Native/dispatch/tag/publication/accountsettings.
@@ -1415,7 +1415,7 @@ TASK016WORK; no developer push/Native/dispatch/tag/publication/accountsettings.
 Exact52380322 SOURCE/focusedACCEPT against ownerauthorized63adeR9. Fourproduct
 paths only; firstversionexceptions removed, manualbuildonly/allremaininggates/
 OIDC/testedpair/refusalguards preserved. OwnMac163P2.05/Linux163P1.05/Ruff337PASS.
-[Original qualified review](../../../../probes/TASK-016/first-trusted-publication/README.md).
+[Original qualified review](../../../probes/TASK-016/first-trusted-publication/README.md).
 Runtime111/deps/versionunchanged; no fullsuite/Native/newhostedproof. Current
 ae983CI not523proof; managercoherentnewheadCI AFTERcurrentrunfinishes. TASKWORK
 pendingfinalgates/artifact/publicationverification; no reviewerexternalmutation.
@@ -1441,7 +1441,7 @@ Do not relabel ae983 evidence as newheadproof. Preserve old failed packets.
 
 Exact47515941004/ae983 completedSUCCESS/all13SUCCESS; this is not523proof.
 First artifact download15931780843/macNative hit TLS handshake timeout, no bytes
-saved. Collector ATTEMPTED, no retry/refetch. [Failure state](../../../../probes/TASK-016/hosted-main-ae983/README.md)
+saved. Collector ATTEMPTED, no retry/refetch. [Failure state](../../../probes/TASK-016/hosted-main-ae983/README.md)
 preserved. Original reviewer local-original reuse requested, no evidence acceptance
 inferred. Manager notified completion and issue; accepted523source ready for next
 selected coherent CI, avoiding cancellation/oldheadretry. TASK016WORK.
@@ -1464,7 +1464,7 @@ Standardfirstpublication fullyauthorized; no extra ownerconfirmation.
 
 ### Developer/1: ae983 original CI packet recovered locally
 
-Evidenceb6966237 [exact ae983 packet](../../../../probes/TASK-016/hosted-main-ae983/README.md):
+Evidenceb6966237 [exact ae983 packet](../../../probes/TASK-016/hosted-main-ae983/README.md):
 12ZIP/13raw/22closedJSON from original reviewer's savedcache, LOCALONLY recovery;
 22exportsBYTEEQUAL, hashes/lengths0700/0600 sealed. All13jobsSUCCESS, sixportable
 Mac4823each/Linux4817each/0FES/>85branch, Native12each plus4versions/lint PASS.
@@ -1478,7 +1478,7 @@ TASK016WORK, no extraCI/Native/tag/publication action bydeveloper.
 
 47515941004/ae983/mainpush/attempt1 all13SUCCESS independentlyverified:12ZIP/
 22reports/13raw/pins/counts/6portablebuild29PASS. Mac4823Linux4817each/0FES/>85branch,
-Native12Peach/bothcyclesPASSqualified. [Review](../../../../probes/TASK-016/ci-ae983-success-independent-review.md).
+Native12Peach/bothcyclesPASSqualified. [Review](../../../probes/TASK-016/ci-ae983-success-independent-review.md).
 CollectionEOF/TLS savedcompletebytes reusedmissingONLY/noNativeCIretry; finalcache
 sealed/shareddeveloperforlocalexports(comparepending). This isNOT finalfc256CI
 proof/pair/TASKacceptance. Final47517275037 observeractive/requiredforpublication.
@@ -1514,7 +1514,7 @@ Publication authorization remains valid, gated by successful exact-commit CI.
 ### Final fc256 CI rejected after owner cancellation — reviewer/1
 
 47517275037/exactfc256/mainpush/attempt1 CANCELLED byOWNERexplicitaction:11jobP/
-Mac311FAIL/LinuxNativeCANCELLED. [Qualified complete assessment](../../../../probes/TASK-016/ci-fc256-final-independent-review.md).
+Mac311FAIL/LinuxNativeCANCELLED. [Qualified complete assessment](../../../probes/TASK-016/ci-fc256-final-independent-review.md).
 12ZIP20reports13rawhashes verified; ownconditional-savebug caught/corrected with
 originalhash-matching missingfiles recovery; originalrecord preserved/no saved
 MacZIPrefetch. Mac2failedPOST0vs1 assertions unchanged; causeunretained/1sbudget
@@ -1527,7 +1527,7 @@ verification/originalreviewpending/TASKWORK. Developer20exportbytecomparepending
 ### fc256 export reconciliation — reviewer/1
 
 All20 hosted-main-fc256 JSON exports BYTEEQUAL originalsealedZIPmembers;
-[Comparison supplement](../../../../probes/TASK-016/ci-fc256-final-independent-review.md).
+[Comparison supplement](../../../probes/TASK-016/ci-fc256-final-independent-review.md).
 LOCALONLY/no network/rerun; pendingcomparisonCLOSED. RequiredgateREJECT unchanged: 
 Mac3112F/LinuxOWNERcancel/missingAgycycle. Not correctedbabsource proof; TASKWORK.
 
@@ -1539,12 +1539,12 @@ files, no runtime/workflow/API/deps/default changes. Controlled logical clocks,
 actualI/O state waits/negative deadline boundaries, exactadmission/no-retry/owned
 cleanup oracles retained; no constant increases/newframework. Original audit
 missed ordinary and positional fixture budgets; concrete fcMac2F and762Mac tmux1s
-failure preserved with failed LinuxGitsetup checkpoints in[category audit](../../../../probes/TASK-016/functional-waits/r6-protocol-audit.md).
+failure preserved with failed LinuxGitsetup checkpoints in[category audit](../../../probes/TASK-016/functional-waits/r6-protocol-audit.md).
 
 Exactbab fullMac4825PASS129.69/Linux4819PASS191.88/0FES; branch85.667634%/85.703919%,
 Ruff337/mapsPASS, installed111runtimeequal. OrdinaryGitcache74cf adds existing
 required testGit only (CI already supplies it), networksetup only; testsnetworknone/
-init022/UID1000/2CPU2GiB. Owncontainersremoved/absenceverified. [Bound results](../../../../probes/TASK-016/functional-waits/verification.json).
+init022/UID1000/2CPU2GiB. Owncontainersremoved/absenceverified. [Bound results](../../../probes/TASK-016/functional-waits/verification.json).
 Original source review pending. No newCI/Native/tag/publication bydeveloper.
 
 Cancelledfc256 originalpacketada48857 has12ZIP/13actualraw/20BYTEEQUALexports,
@@ -1557,7 +1557,7 @@ Ownercancel explains Linux cancellation, not physicaltestcause. TASK016WORK.
 Exactbab54442 SOURCE/focusedACCEPT; reopenedAPIcategory+heldlockargumentfinding
 CLOSED.25test/helperpaths ONLY/111runtime/API/default/workflow/deps unchanged;
 logicalclock+actualI/Oboundaries preserveoutcomes/ownership/POSTexactone/no-retry
-anddedicateddeadline/cleanup semantics. [Original qualified review](../../../../probes/TASK-016/functional-waits/r6-protocol-audit.md).
+anddedicateddeadline/cleanup semantics. [Original qualified review](../../../probes/TASK-016/functional-waits/r6-protocol-audit.md).
 OwnMac967P23.37/Linux965P2Darwindeselected21.29/Ruff337/mapsPASS; containerremoved.
 Developerfull4825Mac4819Linux/0FES/>85branch originalXML/coverage/log/reporthashes
 independentlyverified/exactbab/localreporterqualified. No redundantfullsuite/
@@ -1591,7 +1591,7 @@ Priorfc20export comparison closed;0575 gateREJECT remains historical. TASKWORK.
 
 ### Developer/1: final fb58 CI all gates pass, original acceptance pending
 
-Exact47522825603/fb58 completedSUCCESS/13SUCCESS. [Packet3d2f7ce7](../../../../probes/TASK-016/hosted-main-fb58/README.md)
+Exact47522825603/fb58 completedSUCCESS/13SUCCESS. [Packet3d2f7ce7](../../../probes/TASK-016/hosted-main-fb58/README.md)
 seals12ZIP/13raw/22closedJSON BYTEEQUAL, hashes/lengths0700/0600; LOCALONLY reuse
 of originalreviewer's finalizedonce cache, no extra network/recovery/refetch.
 Sixportable4825Mac/4819Linux/0FES/branch85.613208..85.703919%, sixbuild/cleaninstalls,
@@ -1605,7 +1605,7 @@ dispatch/tag/publication/settings; Releasepair+actualpublicationverification nex
 ### Exact final fb58 CI gate acceptance — reviewer/1
 
 47522825603/exactfb58/mainpush/attempt1 ALL13SUCCESS independentlyACCEPTED.
-[Original full review](../../../../probes/TASK-016/ci-fb58-success-independent-review.md):
+[Original full review](../../../probes/TASK-016/ci-fb58-success-independent-review.md):
 12ZIP22reports13ACTUALrawhashes/pins/counts/6build29PASS; all22developerexports
 BYTEEQUAL/localonly. Mac4825each/Linux4819each/0FES/>85branch/Native12Peach/both
 cyclesPASSqualified. Freshoncecollection/no oldreuse/refetch/SAVEdefect. Exact
@@ -1645,7 +1645,7 @@ publish. No GitHubRelease requested. LocalmetadataHEAD mustNOTreplacetagtarget.
 
 Owner-authorized manager v1.0.0→testedfb58 triggered Release47524966710. All3jobs
 identity/build/publishSUCCESS; identity reuses acceptedCI47522825603, build29P.
-[Final release packet](../../../../probes/TASK-016/release-v1.0.0/README.md): one
+[Final release packet](../../../probes/TASK-016/release-v1.0.0/README.md): one
 originalartifactZIP/exactwheel+sdist/3raw/API hashes+modes+BYTEEQUAL,111runtime to
 source/botharchives, metadata/entrypoint/resources/license/notices/docs/lock/
 exclusions/OIDC safeguards verified. Fresh publicPyPI1.0.0 files/non-yank/sizes/
@@ -1658,3 +1658,18 @@ and peer/owner changes preserved. No remaining ownerpublicationstep for1.0.0.
 All current acceptance criteria verified against currentR9/approvedsource; prior
 failures/history remain. Executor developer/1 submits wholeTASK016 to original
 reviewer/1; acceptance boxes and final lifecycle closure remain reviewer authority.
+
+
+### WHOLE TASK-016 independently accepted — reviewer/1
+
+ALL11 currentACs PASS; developer/1 work ACCEPTED. Exactfb58/v1.0.0/CI47522825603
+13SUCCESS/Release47524966710 identity-build-publish3SUCCESS;1ZIP/exacttestedpair
+publicPyPI1.0.0BYTEEQUAL/actualpublicprovenance identity+subjects verified. Own29
+wheel+sdistcleaninstall checksPASS; all111runtime source/archives/publicinstalled
+equal/all128sdistnongeneratedfiles equal/defaults+3ENVmatrix verified.
+[Final original review/criterion trace](../../../probes/TASK-016/release-fb58-final-independent-review.md).
+Dependency015/018/028DONE; reporthistory/identities/limitations preserved. Current
+ownerstandardinitialpublicationauthorization satisfied; no required manualowner
+upload/setup remains. Oldfailed/cancelledruns and collectiondefect/recovery stay
+qualified. Reviewer no productedit/Native/tagpublish/settings mutation. Move
+atomically to tasks/done/developer; manager handles approvedspecarchive.
