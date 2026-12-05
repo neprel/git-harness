@@ -1,3 +1,11 @@
+CURRENT TASK016 cleanupnuance: EXPECTEDproducterror mayPASSnegativecase; not
+'casealreadyfailed'. Classify assert_owned_fake_child_dead callers semantically:
+ordinarycleanupcompletion waits/verifiesrequireddeath withoutfixtureSLA; finite
+grace onlyactualforcederrorcleanup/escalation. SpecifiedPRODUCTstop_timeout is
+deadlinetestsubject controlledclock/events. Mocksterminateatsemanticterminalstate,
+no unboundedgrowingcalllists. Preserveoriginalowner/terminationassertions. This
+refines precedingexception/no newNative/artifact/process/gate; packetpending.
+
 CURRENT TASK016 managerclarification finiteTERM->KILLgrace allowed ONLY error/
 forcedcleanup AFTERcasealreadyfailed or overallwatchdogcancellation. Resource
 escalation mustpreserveoriginalerror/no normalsuccesscompletionexpiry or masking.
