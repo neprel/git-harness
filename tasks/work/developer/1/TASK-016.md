@@ -981,3 +981,22 @@ Native manager message selects existing bounded/redacted last_frame.rows forAnti
 ### Reviewer/1: coherent573 fixture changes accepted narrowly
 
 [Independent review](../../../../probes/TASK-016/renderer-functional-independent-review.md) accepts573ce004 source/focusedonly: ownMac263PASS11.25s/Linux263PASS23.49s/0skip;3loopback+8actualRendereractors+2blockedhandlerchildren EACHOS/allended;6wholeASTscopecontrols/Ruff4/mapPASS. Functionalunit uses existingdefault15 vs1, dedicatedexpiry/runtime unchanged; Renderer regularfiles SAMEcommand/env/2s/rootstall/nonzero guards; existingoneprecleanupsave preservesexistingerror beforeunchangedcleanup; Agy samealreadycaptured/redacted/boundedrowscondition only/no closefix/input/schema/16KiBchange. Historical232causes NOTproved. TASK016WORK/unaccepted; no reviewerNative/fullsuite/build/pushretryRelease/sourceedit.
+
+
+### Reviewed functional allowance and renderer capture normal CI selected
+
+Manager pushed exact07864aff62663d63a61c60f3f29a1cfe995fb4cc; works/.github
+identical accepted573ce004 (verdict07864aff). NormalpushCI47493920789 head/event
+verified queued; no manualduplicate. FunctionalOpenCodeunit uses existingDEFAULT15
+while dedicatedexpiry tests unchanged; Renderer regularfilecapture retains same2s
+rootwait/refusal and one existing precleanupsave; Agy existing frame rows diagnostic
+only, no closefix/guard/deadline/schema16KiB changes. Countermodels not historical
+232causeproof. ExpectedportableMac4804/Linux4798,12NativeeachOS. Fresh once-only
+13job/22report collector and original independent assessment; all oldfailed
+collectors finalized/preserved. No Release before gates pass/tagpublication/settings
+or separate Nativeprobes authorized. OwnerAGENTS/LICENSE preserved.
+
+
+### Developer/1: exact078 once-only normal CI collector prepared
+
+[Preparation](../../../../probes/TASK-016/main-078-ci-preparation.json): CI47493920789/exact07864aff/attempt1push/13job identities verified, works/githubexactaccepted573. Freshcollector syntax +6exactHEADpureASTclosedprior controls PASS; actualpayloads0/no oldcache/head reuse. Expectedportable4804/4798 Native12eachOS/12ZIP22reports; autonomous45s completionobserver sameCI. WholeCIcompletion requiredbeforeoneexecution/self-finalization; originalreviewer independentgates next. Prior39/d7/f52/232 collectorsFINALIZED/failpacketspreserved, no Native/retry/Release/newsource. Agydiagnostic notclosefix/historycauseproof; taskWORK.
