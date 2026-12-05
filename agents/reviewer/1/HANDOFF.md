@@ -1,3 +1,19 @@
+CURRENT TASK016 NEWCI47497300195 exactaeb9bc47a49f8b9cf1907b683b766005008477ef
+push/main/attempt1/13jobs INPROGRESS independentlyverified;works/githubexact
+accepted3fc89312. probes/TASK-016/current-ci-aeb-prepared-review.json. ACTIVE
+readonly45s SAMErunobserver /tmp/task016-review-watch-47497300195.py unifiedexec
+session57746 OWNS freshcollector /tmp/task016-review-ci-47497300195.py after
+wholecompletion. CHECKwrite_stdin/session/cacheBEFOREmanualcollection; NEVER
+compete/rerunfinalized/partialblindly. Atpreparationoutputdirabsent/no rawZIP/
+nooldreuse. Exactcycle/text/prior+STAGES ASTonlyre, existingtimeout5fieldsstrict
+None/int rangeskind<=3/op<=11/limit<=1m/callerfile<=4/line<=1m/16KiB/current
+newcodes; diagnosticnotPASS. ExpectedMac4812/Linux4806/18vs24deselect/12Native
+eachOS/12groups22reports. Oncecachecollected.json existsindependentallgates/pins/
+raw0600/provenance+developer22bytecomparison; noNativefix/causeclaim. Old39d7f52-
+232-078FAIL+collectorsFINALIZEDpreserved. TASK016WORK/noRelease untilexactgates
+managerONEbuildonly. TaskappendUNSTAGEDpeerinclude/ownerLICENSEfac6+peerdirt
+preserved.
+
 CURRENT TASK016 coherent3fc89312/evidence90c1963d ACCEPTEDsourcefocusedONLY:
 probes/TASK-016/staged-timeout-independent-review.md/json. OwnMac360P20.10/Linux
 360P27.44/0skip; EACHOS6budgetvectors6ordinaryroots4actualhandlercontrols/allended;
