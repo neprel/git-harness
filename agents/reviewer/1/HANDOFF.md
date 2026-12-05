@@ -1,3 +1,25 @@
+CURRENT TASK016 078CI47493920789 FINALFAIL independentlyreviewed:
+probes/TASK-016/ci-078-final-independent-review.md/json. Exact07864aff/mainpush/
+attempt1/13jobs11SUCCESS2FAIL. Ownwatcher96012 EXITEDcompletedonce12ZIP22reports
+13raw0600/head-digests-pins;22developerhosted-main-078exportsBYTEEQUAL. /tmp/
+task016-review-ci-47493920789.py+watcherFINALIZED NEVERrerun/cacheprivate0700/
+no oldheadreuse. Mac3124803P1F4804tests coldWAL[linux]447 len(sqlite_timeouts)==
+len(metadata_remaining)==1 shows0==1; actualcause/stagetimings/listidentities
+UNRETAINED, later449diagnosticunreached. TotalRead0.5 includesfakeCLI startup
+beforemetadata/reallock SOURCELEADnotcauseproof. Raw80053SHAa1ba2c37. Other5
+portablePASS(Linux4798/Mac4804)/noSKIP/>85%;versions4/lintPASS. Linux12NativeP/
+Mac11P1ChannelsF:TimeoutExpiredsubprocess1253/controller1/lastwait657 stagechannel_
+wait checkpoint mayoutlivecall/NOTexactblockedcallproof;actualcommandtimeout
+UNRETAINEDdespiteprecleanupsave, MAIN0/reject0/helperempty/cachedflagsnoncausal.
+MacCodex1P119.43+sharedcycle1P140.91; bothcyclesPASSqualified/no232causeproof.
+CurrentregularfilecounterdoesNOTproveinheritedEOFcauseofactualtimeout. Manager
+nextscope samefamily3OpenCode deterministicstageintent afterordinarycounter/
+dedicateddrip-childkillunchanged; Channels exactexisting .cmd/.timeout/ownedtrace
+classifyKNOWNfixturecommand only/no rawargv/newquery/framework/limitinflation.
+Awaitcoherentsourceoriginalreview BEFOREfixactual/newpush. TASK016WORKunaccepted
+old39d7f52-232FAILpreserved/noRelease. TaskappendUNSTAGEDpeerinclude/ownerLICENSE
+fac6andpeerchangespreserved; owncommit/nativeverdictnoticesnext.
+
 CURRENT TASK016 NEWCI47493920789 exact07864aff62663d63a61c60f3f29a1cfe995fb4cc
 push/main/attempt1/13jobs INPROGRESS independentlyverified;works/githubexact
 accepted573ce004. probes/TASK-016/current-ci-078-prepared-review.json. ACTIVE

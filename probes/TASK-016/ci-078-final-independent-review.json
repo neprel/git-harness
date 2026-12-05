@@ -1,0 +1,1031 @@
+{
+  "reviewer": "reviewer/1",
+  "task": "TASK-016",
+  "run": 47493920789,
+  "head": "07864aff62663d63a61c60f3f29a1cfe995fb4cc",
+  "attempt": 1,
+  "event": "push",
+  "status": "completed",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "id": 145592620456,
+      "name": "Workflow lint",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145592620600,
+      "name": "Native versions claude",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145592620613,
+      "name": "Native Linux all five and one shared cycle",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145592620647,
+      "name": "Native macOS all five and one shared cycle",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 145592620651,
+      "name": "Native versions pi",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145592620661,
+      "name": "Portable ubuntu-latest Python 3.13",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145592620665,
+      "name": "Native versions codex",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145592620718,
+      "name": "Portable macos-15-intel Python 3.12",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 145592620729,
+      "name": "Native versions opencode",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145592620731,
+      "name": "Portable ubuntu-latest Python 3.12",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145592620736,
+      "name": "Portable macos-15-intel Python 3.11",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145592620741,
+      "name": "Portable macos-15-intel Python 3.13",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145592620932,
+      "name": "Portable ubuntu-latest Python 3.11",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "macos-native-acceptance-all-1",
+      "id": 15922695308,
+      "ZIP_sha256": "ac7cc8a28347350957a696d211adf498a2d5b9dba24f0947e96c595ca0a6d2f5",
+      "ZIP_bytes": 4259,
+      "reports": {
+        "macos-native-acceptance-antigravity.json": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [
+            {
+              "primary_native_canonical_events": 7,
+              "final_history_after_normal_exit": true,
+              "persisted_native_core_equal": true,
+              "persisted_native_loss_counts_equal": true,
+              "displayed_trigger_events_not_persisted": 3
+            }
+          ],
+          "client": "antigravity",
+          "suite": "acceptance",
+          "exit": 0,
+          "platform": "darwin",
+          "architecture": "x86_64",
+          "os_release": "24.6.0",
+          "pin": {
+            "version": "1.5.20",
+            "sha256": "3fb6ce2be2e39af040edb59e80ad8e975e2d9a6eba7892f99741f5543bfdc86d",
+            "pin_sha256": "15737a3a442b6aa3a39710bc2ab908ce5f705bffca13260e0c854e461e10620f"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+            "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+          }
+        },
+        "macos-native-acceptance-claude.json": {
+          "tests": 3,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [
+            {
+              "case": "claude-channels",
+              "error_type": "TimeoutExpired",
+              "frames": [],
+              "stage": "channel_wait",
+              "error_line": 1253,
+              "controller_exit": 1,
+              "audited_exit": null,
+              "error_file": "subprocess.py",
+              "closing_worker": {},
+              "observation": {
+                "wait_call_line": 657,
+                "selection_error_at_call": null,
+                "selection_reject_predicate": null,
+                "selection_error_group": null,
+                "selection_missing_file_cause": null,
+                "selection_observed": true,
+                "frame_theme_visible": false,
+                "frame_key_visible": false,
+                "frame_security_visible": false,
+                "frame_trust_visible": false,
+                "frame_mcp_visible": false,
+                "frame_dev_visible": false,
+                "frame_owned_warning": false,
+                "frame_channel_warning": false,
+                "frame_transport_warning": false,
+                "composer_prompt_form": 4,
+                "composer_lower_form": 2,
+                "composer_prompt_length": 0,
+                "composer_lower_length": 0,
+                "native_metadata_present": true,
+                "native_metadata_regular": true,
+                "native_metadata_size_ok": true,
+                "native_metadata_object": true,
+                "native_metadata_types_ok": false,
+                "native_metadata_error_group": null,
+                "native_metadata_missing_cause": null,
+                "native_metadata_pid_match": true,
+                "native_metadata_sid_match": true,
+                "native_metadata_cwd_match": true,
+                "native_metadata_version_match": true,
+                "native_metadata_kind_match": true,
+                "native_metadata_entrypoint_match": true,
+                "native_metadata_status": 1,
+                "native_metadata_domain_match": true,
+                "native_metadata_start_grammar": null,
+                "native_metadata_pid_known": true,
+                "native_metadata_sid_known": true,
+                "native_metadata_read": true,
+                "mcp_selected_option": null,
+                "onboard_theme_visible": false,
+                "onboard_key_visible": false,
+                "onboard_security_visible": false,
+                "onboard_trust_visible": false,
+                "onboard_mcp_visible": false,
+                "onboard_dev_warning_visible": false,
+                "onboard_shortcuts_visible": true,
+                "controller_theme_step_done": true,
+                "controller_key_step_done": true,
+                "controller_security_step_done": true,
+                "controller_trust_step_done": true,
+                "controller_mcp_step_done": true,
+                "controller_dev_step_done": true,
+                "channel_main_after_controller": 0,
+                "channel_rejects_after_controller": 0,
+                "channel_failure_phase": null,
+                "channel_failure_type": null,
+                "channel_failure_site": null,
+                "channel_failure_last_callback": null,
+                "channel_failure_last_type": null,
+                "channel_failure_code": null,
+                "channel_failure_file": null,
+                "channel_failure_line": null,
+                "channel_capture_status": "empty",
+                "channel_helper_lines": []
+              }
+            }
+          ],
+          "observations": [],
+          "client": "claude",
+          "suite": "acceptance",
+          "exit": 1,
+          "platform": "darwin",
+          "architecture": "x86_64",
+          "os_release": "24.6.0",
+          "pin": {
+            "version": "2.1.295",
+            "sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c",
+            "lock_sha256": "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+            "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+          }
+        },
+        "macos-native-acceptance-codex.json": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "codex",
+          "suite": "acceptance",
+          "exit": 0,
+          "platform": "darwin",
+          "architecture": "x86_64",
+          "os_release": "24.6.0",
+          "pin": {
+            "version": "0.165.0",
+            "sha256": "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2",
+            "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+            "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+          }
+        },
+        "macos-native-acceptance-cycle.json": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "codex",
+          "suite": "cycle",
+          "exit": 0,
+          "platform": "darwin",
+          "architecture": "x86_64",
+          "os_release": "24.6.0",
+          "pin": {
+            "version": "0.165.0",
+            "sha256": "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2",
+            "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+          },
+          "clients": {
+            "codex": {
+              "version": "0.165.0",
+              "sha256": "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2"
+            },
+            "claude": {
+              "version": "2.1.295",
+              "sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c"
+            },
+            "opencode": {
+              "version": "2.0.23",
+              "sha256": "ced055494689873e5fc805e993fe0f6d3ba7733c53a7acbf68a16ddb59ac54c7"
+            },
+            "pi": {
+              "version": "0.80.6",
+              "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca"
+            },
+            "antigravity": {
+              "version": "1.5.20",
+              "sha256": "3fb6ce2be2e39af040edb59e80ad8e975e2d9a6eba7892f99741f5543bfdc86d"
+            }
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+            "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+          }
+        },
+        "macos-native-acceptance-opencode.json": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "opencode",
+          "suite": "acceptance",
+          "exit": 0,
+          "platform": "darwin",
+          "architecture": "x86_64",
+          "os_release": "24.6.0",
+          "pin": {
+            "version": "2.0.23",
+            "sha256": "ced055494689873e5fc805e993fe0f6d3ba7733c53a7acbf68a16ddb59ac54c7",
+            "lock_sha256": "f89f1483b9104cb7eeb9164fff046592c72927f7a662b75ce8848d50db4c1117"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+            "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+          }
+        },
+        "macos-native-acceptance-pi.json": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "pi",
+          "suite": "acceptance",
+          "exit": 0,
+          "platform": "darwin",
+          "architecture": "x86_64",
+          "os_release": "24.6.0",
+          "pin": {
+            "version": "0.80.6",
+            "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca",
+            "lock_sha256": "abd97ba795f2589962f851fe2ae8071870b264fd51390c98e4f03113162aa0db"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+            "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+          }
+        }
+      }
+    },
+    {
+      "name": "native-codex-1",
+      "id": 15922020225,
+      "ZIP_sha256": "1cea686dac72a764b57a444536b894158407fdac48c03b6970777baf5bf9f5a1",
+      "ZIP_bytes": 547,
+      "reports": {
+        "native-foundation.json": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "codex",
+          "suite": "foundation",
+          "exit": 0,
+          "platform": "linux",
+          "architecture": "x86_64",
+          "os_release": "7.0.0-1020-azure",
+          "pin": {
+            "version": "0.165.0",
+            "sha256": "c06a67fd8ac76508dc78bd99ce20c9f317b8d568beda59485f3f4134df9962d5",
+            "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+            "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+          }
+        }
+      }
+    },
+    {
+      "name": "portable-macos-15-intel-3.13-1",
+      "id": 15921888689,
+      "ZIP_sha256": "cd695f2cbaa2115c427b2ad0eb8e6cc7662d5ea628b66647e675463f2578f51f",
+      "ZIP_bytes": 266,
+      "reports": {
+        "portable.json": {
+          "tests": 4804,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "branch_coverage": 85.61320754716981,
+          "commit": "07864aff62663d63a61c60f3f29a1cfe995fb4cc"
+        }
+      }
+    },
+    {
+      "name": "native-claude-1",
+      "id": 15921852804,
+      "ZIP_sha256": "0f3a6b2c8bec24464508541e4341df9484b94a4b933b0c0c2ca6991f730f7a29",
+      "ZIP_bytes": 549,
+      "reports": {
+        "native-foundation.json": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "claude",
+          "suite": "foundation",
+          "exit": 0,
+          "platform": "linux",
+          "architecture": "x86_64",
+          "os_release": "7.0.0-1020-azure",
+          "pin": {
+            "version": "2.1.295",
+            "sha256": "4503bfe11a6c7fcc1e0b39b5e0d347c04248f750b03b0977b3ad6b531fe6f358",
+            "lock_sha256": "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+            "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+          }
+        }
+      }
+    },
+    {
+      "name": "portable-macos-15-intel-3.11-1",
+      "id": 15921808916,
+      "ZIP_sha256": "21f4d0c32741a1be91bf0af1e3d5330909d7311065453d244e5601b69466c59a",
+      "ZIP_bytes": 266,
+      "reports": {
+        "portable.json": {
+          "tests": 4804,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "branch_coverage": 85.59506531204644,
+          "commit": "07864aff62663d63a61c60f3f29a1cfe995fb4cc"
+        }
+      }
+    },
+    {
+      "name": "portable-ubuntu-latest-3.12-1",
+      "id": 15921788281,
+      "ZIP_sha256": "d8d71e8e07480349c22b659f5260097db0bac5b6f866cd487713bd08d0810ab2",
+      "ZIP_bytes": 267,
+      "reports": {
+        "portable.json": {
+          "tests": 4798,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "branch_coverage": 85.68577648766328,
+          "commit": "07864aff62663d63a61c60f3f29a1cfe995fb4cc"
+        }
+      }
+    },
+    {
+      "name": "native-acceptance-all-1",
+      "id": 15921708457,
+      "ZIP_sha256": "8f08c71624c18721c22639e3f1eaa953a75479f076d89c0f7ba5ab602f223929",
+      "ZIP_bytes": 3592,
+      "reports": {
+        "native-acceptance-antigravity.json": {
+          "tests": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [
+            {
+              "primary_native_canonical_events": 7,
+              "final_history_after_normal_exit": true,
+              "persisted_native_core_equal": true,
+              "persisted_native_loss_counts_equal": true,
+              "displayed_trigger_events_not_persisted": 3
+            }
+          ],
+          "client": "antigravity",
+          "suite": "acceptance",
+          "exit": 0,
+          "platform": "linux",
+          "architecture": "aarch64",
+          "os_release": "7.0.0-1020-azure",
+          "pin": {
+            "version": "1.5.20",
+            "sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64",
+            "pin_sha256": "124f4f2f0dd13472d8624dbff61747030235e3ba4ff9f7df8063b7ff2372d5ce"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+            "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+          }
+        },
+        "native-acceptance-claude.json": {
+          "tests": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "claude",
+          "suite": "acceptance",
+          "exit": 0,
+          "platform": "linux",
+          "architecture": "aarch64",
+          "os_release": "7.0.0-1020-azure",
+          "pin": {
+            "version": "2.1.295",
+            "sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b",
+            "lock_sha256": "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+            "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+          }
+        },
+        "native-acceptance-codex.json": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "codex",
+          "suite": "acceptance",
+          "exit": 0,
+          "platform": "linux",
+          "architecture": "aarch64",
+          "os_release": "7.0.0-1020-azure",
+          "pin": {
+            "version": "0.165.0",
+            "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f",
+            "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+            "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+          }
+        },
+        "native-acceptance-cycle.json": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "codex",
+          "suite": "cycle",
+          "exit": 0,
+          "platform": "linux",
+          "architecture": "aarch64",
+          "os_release": "7.0.0-1020-azure",
+          "pin": {
+            "version": "0.165.0",
+            "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f",
+            "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+          },
+          "clients": {
+            "codex": {
+              "version": "0.165.0",
+              "sha256": "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+            },
+            "claude": {
+              "version": "2.1.295",
+              "sha256": "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
+            },
+            "opencode": {
+              "version": "2.0.23",
+              "sha256": "371820cf2721c90459f9a7c36a3d64ede2250d94af4d1bed3cad37849e200671"
+            },
+            "pi": {
+              "version": "0.80.6",
+              "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca"
+            },
+            "antigravity": {
+              "version": "1.5.20",
+              "sha256": "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64"
+            }
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+            "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+          }
+        },
+        "native-acceptance-opencode.json": {
+          "tests": 4,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "opencode",
+          "suite": "acceptance",
+          "exit": 0,
+          "platform": "linux",
+          "architecture": "aarch64",
+          "os_release": "7.0.0-1020-azure",
+          "pin": {
+            "version": "2.0.23",
+            "sha256": "371820cf2721c90459f9a7c36a3d64ede2250d94af4d1bed3cad37849e200671",
+            "lock_sha256": "f89f1483b9104cb7eeb9164fff046592c72927f7a662b75ce8848d50db4c1117"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+            "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+          }
+        },
+        "native-acceptance-pi.json": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "pi",
+          "suite": "acceptance",
+          "exit": 0,
+          "platform": "linux",
+          "architecture": "aarch64",
+          "os_release": "7.0.0-1020-azure",
+          "pin": {
+            "version": "0.80.6",
+            "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca",
+            "lock_sha256": "abd97ba795f2589962f851fe2ae8071870b264fd51390c98e4f03113162aa0db"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+            "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+          }
+        }
+      }
+    },
+    {
+      "name": "portable-macos-15-intel-3.12-1",
+      "id": 15921549138,
+      "ZIP_sha256": "cc162734512498bb0a4245329ebd74f6d0c33061b90e38a0f42801601a2bfc9b",
+      "ZIP_bytes": 268,
+      "reports": {
+        "portable.json": {
+          "tests": 4804,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0,
+          "branch_coverage": 85.61320754716981,
+          "commit": "07864aff62663d63a61c60f3f29a1cfe995fb4cc"
+        }
+      }
+    },
+    {
+      "name": "portable-ubuntu-latest-3.13-1",
+      "id": 15921359020,
+      "ZIP_sha256": "a5b32e2487a877f488d90af5c974f7eb57bc3ba93de51f796f7c9070c199d2c5",
+      "ZIP_bytes": 267,
+      "reports": {
+        "portable.json": {
+          "tests": 4798,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "branch_coverage": 85.70391872278665,
+          "commit": "07864aff62663d63a61c60f3f29a1cfe995fb4cc"
+        }
+      }
+    },
+    {
+      "name": "native-pi-1",
+      "id": 15921288180,
+      "ZIP_sha256": "5bea4993cb19dc31cdbadb16c400a9084bf808c72431ab4e7df74a8355cee91f",
+      "ZIP_bytes": 546,
+      "reports": {
+        "native-foundation.json": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "pi",
+          "suite": "foundation",
+          "exit": 0,
+          "platform": "linux",
+          "architecture": "x86_64",
+          "os_release": "7.0.0-1020-azure",
+          "pin": {
+            "version": "0.80.6",
+            "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca",
+            "lock_sha256": "abd97ba795f2589962f851fe2ae8071870b264fd51390c98e4f03113162aa0db"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+            "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+          }
+        }
+      }
+    },
+    {
+      "name": "portable-ubuntu-latest-3.11-1",
+      "id": 15921208487,
+      "ZIP_sha256": "3b692260595e8ece725191faca9326878de378dc3bf77ca8b321a7b3cf5af64b",
+      "ZIP_bytes": 267,
+      "reports": {
+        "portable.json": {
+          "tests": 4798,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "branch_coverage": 85.68577648766328,
+          "commit": "07864aff62663d63a61c60f3f29a1cfe995fb4cc"
+        }
+      }
+    },
+    {
+      "name": "native-opencode-1",
+      "id": 15921188480,
+      "ZIP_sha256": "b5f031253aeeecbf58abf1092834e1a93cbffcac3465f8f093213581ad278b23",
+      "ZIP_bytes": 550,
+      "reports": {
+        "native-foundation.json": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "failure_facts": [],
+          "observations": [],
+          "client": "opencode",
+          "suite": "foundation",
+          "exit": 0,
+          "platform": "linux",
+          "architecture": "x86_64",
+          "os_release": "7.0.0-1018-aws",
+          "pin": {
+            "version": "2.0.23",
+            "sha256": "a233de331f4438336e604d8e006fdab18e5911c4ece16de8e502eb61394c3586",
+            "lock_sha256": "f89f1483b9104cb7eeb9164fff046592c72927f7a662b75ce8848d50db4c1117"
+          },
+          "node": {
+            "version": "22.19.0",
+            "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+            "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+          }
+        }
+      }
+    }
+  ],
+  "logs": [
+    {
+      "job": 145592620456,
+      "name": "Workflow lint",
+      "raw_bytes": 23767,
+      "raw_sha256": "1ffed5d1b0c375e80043da4bcbec53053c33f330a998a89fb15a4a44b3b3e4c0",
+      "mode": "0600",
+      "summary": []
+    },
+    {
+      "job": 145592620600,
+      "name": "Native versions claude",
+      "raw_bytes": 53604,
+      "raw_sha256": "9ac3dc2fbcd3a81e8390df2d0d1e5ce8b3ac3b78436c06e6a48bbc39fe0ae8aa",
+      "mode": "0600",
+      "summary": [
+        "2026-12-05T07:26:04.4540532Z 1 passed in 0.45s"
+      ]
+    },
+    {
+      "job": 145592620613,
+      "name": "Native Linux all five and one shared cycle",
+      "raw_bytes": 55995,
+      "raw_sha256": "7e5549ceb8d051b50230a520c6f91ca038358fd764ae6857b3b63d7601e9ec02",
+      "mode": "0600",
+      "summary": [
+        "2026-12-05T07:26:27.5941000Z 1 passed in 30.36s",
+        "2026-12-05T07:27:43.7142704Z 3 passed in 75.21s (0:01:15)",
+        "2026-12-05T07:28:49.5492649Z 4 passed in 64.77s (0:01:04)",
+        "2026-12-05T07:29:07.8046160Z 1 passed in 17.56s",
+        "2026-12-05T07:29:52.2703371Z 2 passed in 43.38s",
+        "2026-12-05T07:30:47.9781679Z 1 passed in 54.84s"
+      ]
+    },
+    {
+      "job": 145592620647,
+      "name": "Native macOS all five and one shared cycle",
+      "raw_bytes": 41278,
+      "raw_sha256": "9e1894a4fed900d8eba9cd6a8ad8e9e22c3a98d6438e903af13b67486f5c2668",
+      "mode": "0600",
+      "summary": [
+        "2026-12-05T07:28:20.6478550Z 1 passed in 119.43s (0:01:59)",
+        "2026-12-05T07:33:34.0770420Z FAILED tests/native/test_claude.py::test_channels_existing_tui - AssertionErr...",
+        "2026-12-05T07:33:34.0771940Z 1 failed, 2 passed in 311.43s (0:05:11)",
+        "2026-12-05T07:35:38.1706790Z 4 passed in 122.88s (0:02:02)",
+        "2026-12-05T07:36:38.8215460Z 1 passed in 59.55s",
+        "2026-12-05T07:39:19.9626960Z 2 passed in 159.85s (0:02:39)",
+        "2026-12-05T07:41:41.9271700Z 1 passed in 140.91s (0:02:20)"
+      ]
+    },
+    {
+      "job": 145592620651,
+      "name": "Native versions pi",
+      "raw_bytes": 56836,
+      "raw_sha256": "6e745c6af175aae4afba4d90ca0edd3801205610cd216cb2dd38cbad910eed73",
+      "mode": "0600",
+      "summary": [
+        "2026-12-05T07:26:09.7520571Z 1 passed in 2.28s"
+      ]
+    },
+    {
+      "job": 145592620661,
+      "name": "Portable ubuntu-latest Python 3.13",
+      "raw_bytes": 105753,
+      "raw_sha256": "a7c3da5911e7788be300a08b926b887d8756d9e8706f51b76b013b96ae3f625c",
+      "mode": "0600",
+      "summary": [
+        "2026-12-05T07:27:30.4051386Z ========= 4798 passed, 24 deselected, 47 warnings in 145.60s (0:02:25) ========="
+      ]
+    },
+    {
+      "job": 145592620665,
+      "name": "Native versions codex",
+      "raw_bytes": 54353,
+      "raw_sha256": "7282ffc6e3184425681ae3250d403f20a1df334c3d5e7198e5538913a14b8bcd",
+      "mode": "0600",
+      "summary": [
+        "2026-12-05T07:26:10.0071937Z 1 passed in 0.58s"
+      ]
+    },
+    {
+      "job": 145592620718,
+      "name": "Portable macos-15-intel Python 3.12",
+      "raw_bytes": 80053,
+      "raw_sha256": "a1ba2c3779d2c2d2208c5d3f5f95f9e567f901827a9bbc4273fa6b541e2e5b02",
+      "mode": "0600",
+      "summary": [
+        "2026-12-05T07:33:17.1392960Z FAILED tests/unit/test_opencode_cold.py::test_cold_read_passes_remaining_budget_to_real_exclusive_wal_lock[linux] - assert 0 == 1",
+        "2026-12-05T07:33:17.1395120Z ==== 1 failed, 4803 passed, 18 deselected, 14 warnings in 477.48s (0:07:57) ===="
+      ]
+    },
+    {
+      "job": 145592620729,
+      "name": "Native versions opencode",
+      "raw_bytes": 52113,
+      "raw_sha256": "260f9d5aa1c4e6f37557333f7dbb9f19365e003db509387205c493da27ef3ae2",
+      "mode": "0600",
+      "summary": [
+        "2026-12-05T07:26:15.4024750Z 1 passed in 0.51s"
+      ]
+    },
+    {
+      "job": 145592620731,
+      "name": "Portable ubuntu-latest Python 3.12",
+      "raw_bytes": 68979,
+      "raw_sha256": "32f2f7de5b3be60a48159b09aef6a2bcaeb0d6d7109eb13151c63194a21d0230",
+      "mode": "0600",
+      "summary": [
+        "2026-12-05T07:27:09.4361818Z =============== 4798 passed, 24 deselected in 125.27s (0:02:05) ================"
+      ]
+    },
+    {
+      "job": 145592620736,
+      "name": "Portable macos-15-intel Python 3.11",
+      "raw_bytes": 75307,
+      "raw_sha256": "e203767f2ebd592ef955ef0d82ad18beaf38d8f280e55ca19dd1e459a3e29937",
+      "mode": "0600",
+      "summary": [
+        "2026-12-05T07:30:34.6580170Z =============== 4804 passed, 18 deselected in 319.89s (0:05:19) ================"
+      ]
+    },
+    {
+      "job": 145592620741,
+      "name": "Portable macos-15-intel Python 3.13",
+      "raw_bytes": 109628,
+      "raw_sha256": "84c4f28a9b5163f4ece7d8b75894ab8f05d4fd49e3248b741fdff3577719e040",
+      "mode": "0600",
+      "summary": [
+        "2026-12-05T07:30:32.7924130Z ========= 4804 passed, 18 deselected, 61 warnings in 316.45s (0:05:16) ========="
+      ]
+    },
+    {
+      "job": 145592620932,
+      "name": "Portable ubuntu-latest Python 3.11",
+      "raw_bytes": 68784,
+      "raw_sha256": "deb4ce12c3dd7cffb9079affc0e174f0b49dd363915cbb0a829c584c752e921a",
+      "mode": "0600",
+      "summary": [
+        "2026-12-05T07:27:12.5740237Z =============== 4798 passed, 24 deselected in 125.54s (0:02:05) ================"
+      ]
+    }
+  ],
+  "cycle_validator_source_sha256": "ba29c3155140eb7ed95624e7209f5bfcea4c219a43553739f3be0e86196bc836",
+  "text_validator_source_sha256": "a5dc03e9a901fd7b3ad69196f3d5c2e0162886f36756ee34ede40f5d4b51e232",
+  "prior_validator_source_sha256": "f2bc541f684ffa4964ed2681654ff11a9e84a77696056464105a8d5acff4e1b5",
+  "pure_validators_only_re": true,
+  "Native_invocations": 0,
+  "workflow_dispatches": 0,
+  "verdict": "NOT ACCEPTED: Mac312 cold-read functional deadline test and Mac Claude Channels fail; Linux functional all12 and both shared cycles pass",
+  "exported_report_bytes_equal_own_sealed_ZIP": [
+    {
+      "export": "probes/TASK-016/hosted-main-078/macos-native-acceptance-all-1--macos-native-acceptance-antigravity.json",
+      "bytes": 924,
+      "sha256": "91f61d5e8952dce39a5e4e6b63559eb064c7d38274f0279f66a5e91c5c1a33e3"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/macos-native-acceptance-all-1--macos-native-acceptance-claude.json",
+      "bytes": 3607,
+      "sha256": "d104d635fa8a340d02a7553dc2f5a2d68b7ccb105f1083a505d192508cda40b2"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/macos-native-acceptance-all-1--macos-native-acceptance-codex.json",
+      "bytes": 671,
+      "sha256": "a06023cfa250d680e3767baac375ed61a03d6dafee8bac6602fac885b5e07719"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/macos-native-acceptance-all-1--macos-native-acceptance-cycle.json",
+      "bytes": 1354,
+      "sha256": "51b5d3ae4ee997f48c7bd5b4e9b68ef0d78abade448f9e664d8922db2bd28b8a"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/macos-native-acceptance-all-1--macos-native-acceptance-opencode.json",
+      "bytes": 673,
+      "sha256": "834b25cee49505f0c6989da150efe7eae5de0a758a2de9178794eee6d253bbe9"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/macos-native-acceptance-all-1--macos-native-acceptance-pi.json",
+      "bytes": 667,
+      "sha256": "f1607e6f5553a0c5338b9db0f3fab522bfa847c9de87174691f367fc9611ec47"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/native-codex-1--native-foundation.json",
+      "bytes": 680,
+      "sha256": "c244bdf1fcb9a73b670c0562eb88004e519ced5e4c383afadd556f2ab8df5dca"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/portable-macos-15-intel-3.13-1--portable.json",
+      "bytes": 164,
+      "sha256": "0a19a566b83ff9dd7dc94f616a982573f687e5cf301e31230bc565400df3c705"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/native-claude-1--native-foundation.json",
+      "bytes": 681,
+      "sha256": "c5239153eebab886ded9989dd1006ee1d3fa6e8a127b36831694bb42620b4a85"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/portable-macos-15-intel-3.11-1--portable.json",
+      "bytes": 164,
+      "sha256": "b2df57c2cf9b160395a7f1adab46ba44f51525406b6472d67436a49ac296e592"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/portable-ubuntu-latest-3.12-1--portable.json",
+      "bytes": 164,
+      "sha256": "c5f8612c54f6068352548daf25ec220d00d4005e40821d9867a21c15f505492f"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/native-acceptance-all-1--native-acceptance-antigravity.json",
+      "bytes": 934,
+      "sha256": "51eeca43199f76740154fd5afe06d9291cf37376b7afb477b29f24cf9467b6db"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/native-acceptance-all-1--native-acceptance-claude.json",
+      "bytes": 682,
+      "sha256": "72802e0e1b077f257bfbf63a698658e4f47d4850b94ceef92880195789e4a13e"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/native-acceptance-all-1--native-acceptance-codex.json",
+      "bytes": 681,
+      "sha256": "147505be7a49dbe195da853c3a09c970e3b372f5b03d551b2eefe3685709a88f"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/native-acceptance-all-1--native-acceptance-cycle.json",
+      "bytes": 1364,
+      "sha256": "2f1a12b27f5e6cafd094cbda0138aee4e3e5c7a1bff1e446abb4d13ac72915c6"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/native-acceptance-all-1--native-acceptance-opencode.json",
+      "bytes": 683,
+      "sha256": "50a2beaeac829c2af8fd01a242e064a51a2e1cd2e6ae3a54792e6d5bd93c61c8"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/native-acceptance-all-1--native-acceptance-pi.json",
+      "bytes": 677,
+      "sha256": "f9cd432025b5436d71383ba59aab61c48ffc139be07b82ddea648ef7b39efb37"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/portable-macos-15-intel-3.12-1--portable.json",
+      "bytes": 164,
+      "sha256": "d8bf83243de4633b52fee17b9148fd5101d4ace4c2e8ec011c37ebebb9d3e8fd"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/portable-ubuntu-latest-3.13-1--portable.json",
+      "bytes": 164,
+      "sha256": "aba5d9b89bd8134255f701823014b2cb74e603135d5de98c97524ec6be72315c"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/native-pi-1--native-foundation.json",
+      "bytes": 676,
+      "sha256": "f0ee6f6a281e74c8c55c910808f63ed74b94eb56698d1d99d22be80fde733446"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/portable-ubuntu-latest-3.11-1--portable.json",
+      "bytes": 164,
+      "sha256": "c5f8612c54f6068352548daf25ec220d00d4005e40821d9867a21c15f505492f"
+    },
+    {
+      "export": "probes/TASK-016/hosted-main-078/native-opencode-1--native-foundation.json",
+      "bytes": 680,
+      "sha256": "68f88685f2a1e27259bb7127fbc37de60b817a2de0c99bbae9b1d40e3dc9b175"
+    }
+  ],
+  "normal_nonportable_pin_Node_client_count_checks": 16,
+  "actual_Codex_prior_or_cycle_failure_detail_payloads": 0,
+  "qualified_component_results": {
+    "MacCodex": "1PASS119.43s",
+    "MacCycle": "1PASS140.91s",
+    "LinuxCycle": "1PASS",
+    "qualification": "counts+exact selected source assertions; no per-oracle receipt or historical cause proof"
+  },
+  "failure_mapping": {
+    "Mac312": "test_opencode_cold.py447 [linux] chained len(sqlite_timeouts)==len(metadata_remaining)==1 shows0==1; actual list identities/timings/caughtcause unretained. ReadHistoryRequest total0.5 includes fakeCLI startup before metadata/lock.",
+    "Claude": "TimeoutExpired/subprocess.py1253, last recorded channel_wait caller657 transition wait after dev consent; lastwait can outlive a call, actualcmd/timeout/blockedcall/cause unretained. No MAIN aftercontroller and helperfailurecaptureempty."
+  }
+}
