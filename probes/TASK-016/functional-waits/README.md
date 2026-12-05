@@ -289,3 +289,36 @@ identity/effective13job/recheck/firstmanual/OIDC/testedpair guards. Manager may
 select the reviewed coherent head for normal CI; reviewer does not push, dispatch,
 retry, run Native, tag or publish. TASK-016 stays WORK until exact newheadCI,
 build-only distributions and owner handoff are independently verified.
+
+## Reopened R6 functional API timing category after finalfc256 failure
+
+Owner/manager explicitly rejects surviving short real API budgets after the
+state-wait clarification. Reviewer missed this category in earlier source review;
+those source acceptances do not waive the new failed gates or this correction.
+No product deadline/default change is authorized. Developer is assigned the
+minimum category-wide fixture correction with original independent review.
+
+Completed fc256 Mac311 job145665547346 original79148B/SHA
+3434ab1ceda638c5984683151975d1d7382ca83413a930d4911bc5f5ef7ee330 at
+/tmp/task016-fc256-completed-mac311/job-145665547346.raw (0700/0600) independently
+binds exactrun47517275037/headfc256. Two failures: test_opencode_api.py414
+unverified_admission[duplicate-dataJSON],543 acknowledgement_fields[delivery].
+queue(...,1) returns requiredUNCERTAIN, but POSTcount0 !=1. Exact underlying
+APIerror/phase/physical cause unretained. Real1s budget across _info/_session/POST
+is a source timing lead, not recovered actual cause. Preserve exact-one POST and
+no retry assertions; changing expected count would lose the required oracle.
+
+Comparable reviewed source locations sent to developer: test_opencode_missing.py
+uses the same real-server helper with1s busy/export/queue calls;
+test_codex_api.py77/95 ordinary listener/read2s plus client default1s at253;
+test_pi_protocol.py34 ordinary listener accept1s. Classify actual functional paths
+and deadline subjects; controlled time and observed I/O boundaries must remove
+runner-speed coupling while retaining actual API/protocol/ownership/outcome logic.
+Deadline-specific subjects still need controlled stage evidence, not a larger
+constant or runtime change. Whole finalCI remains active; no blind rerun or tag.
+
+Completed-log requests crossed peer messages: reviewer saved the original; both
+developer attempts failed before payload and now reuse that local cache. No
+further log download. The unexecuted whole collector was SHA-patched BEFORE
+output creation to reuse these bytes. Current-ci-fc256-prepared-review.json
+retains that binding. Whole final assessment and revised source are pending.

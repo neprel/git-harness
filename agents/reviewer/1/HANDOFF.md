@@ -1,3 +1,15 @@
+CURRENT TASK016 ownerR6APIcategory correction REOPENED afterfcMac3112FAIL.
+Reviewerexplicitlyacknowledgedmiss ordinaryreal1sAPIbudgets inpriorreview. Existing
+functional-waits/READMEappendreopenedcategory. Developerauthorizedminimum
+category-widecontrolledtime/actualIOboundary fixtures, not2rowpatch/inflation/
+runtimechange/framework. Reviewercomparablelocationssent: opencode_missing same
+server/exportbusyqueue1; codex_api77listener2/95read2/client253default1; pi_protocol34
+listener1 ordinaryRPC. PreserveactualAPI/protocol/POSTexactone/no retry/ownership/
+outcomes, controlledstageevidencefordeadlines. No sourcepatchsubmittedyet.
+Wholefinalfc47517275037 observer15155active; Mac311F/Nativebothactive/other10P.
+Owncompletedrawcached/SHAreusedbybothcollectors; currentpreparedSHAupdated.
+PublicationBLOCKED/no oldaePASScrossheadsubstitution/no CIretry/tagpublish.
+
 CURRENT TASK016 FINALfc256CI requiredMac311 job145665547346 actual2FAIL: unit/
 test_opencode_api.py414 unverified_admission[duplicatedataJSON],543 acknowledgement
 [delivery]: queue(...,1).statusUNCERTAIN passes, POSTcountexpected1 got0. Actual
