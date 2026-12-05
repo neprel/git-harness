@@ -27,8 +27,8 @@ def verify_ci(repository: str, branch: str, sha: str) -> dict:
     """Reuse the latest exact-commit CI result, including its current attempt."""
     api = f"https://api.github.com/repos/{repository}"
     workflow = read_json(f"{api}/actions/workflows/ci.yml")
-    if workflow["path"] != ".github/workflows/ci.yml" or workflow["state"] != "active":
-        raise ValueError("required CI workflow is not active")
+    if workflow["path"] != ".github/workflows/ci.yml":
+        raise ValueError("required CI workflow identity does not match")
     query = f"branch={quote(branch, safe='')}&head_sha={sha}&per_page=100"
 
     def latest():

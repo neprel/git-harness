@@ -38,12 +38,18 @@ def api(monkeypatch):
         )
         for name in sorted(gate.REQUIRED_CI_JOBS)
     ]
-    state = dict(runs=[run], jobs=jobs, reads=[], mutate=None)
+    state = dict(
+        runs=[run],
+        jobs=jobs,
+        reads=[],
+        mutate=None,
+        workflow=dict(id=11, path=".github/workflows/ci.yml", state="active"),
+    )
 
     def read(url):
         state["reads"].append(url)
         if url.endswith("/actions/workflows/ci.yml"):
-            return dict(id=11, path=".github/workflows/ci.yml", state="active")
+            return copy.deepcopy(state["workflow"])
         if "/runs?" in url:
             return dict(total_count=len(state["runs"]), workflow_runs=copy.deepcopy(state["runs"]))
         assert "/actions/runs/23/jobs?filter=all&per_page=100&page=" in url
@@ -260,3 +266,17 @@ def test_effective_job_selection_reads_all_pages_before_deciding(api, failed):
     else:
         assert gate.verify_ci(REPO, "main", SHA)["ci_run_attempt"] == 8
     assert any("jobs?filter=all&per_page=100&page=2" in url for url in api["reads"])
+
+
+@pytest.mark.parametrize("workflow_state", ["disabled_manually", "disabled_inactivity"])
+def test_disabling_workflow_after_success_does_not_add_a_release_gate(api, workflow_state):
+    api["workflow"]["state"] = workflow_state
+    assert gate.verify_ci(REPO, "main", SHA)["ci_run_id"] == 23
+
+
+@pytest.mark.parametrize("field,value", [("id", 12), ("path", ".github/workflows/foreign.yml")])
+def test_disabled_workflow_still_requires_exact_workflow_identity(api, field, value):
+    api["workflow"].update(state="disabled_manually")
+    api["workflow"][field] = value
+    with pytest.raises(ValueError, match="identity|no trusted"):
+        gate.verify_ci(REPO, "main", SHA)
