@@ -1,3 +1,14 @@
+CURRENT TASK016 OWNERclarification via verifiedmanager native message supersedes
+priorfixturedeadlinepreservation: functionalportable+Native wait actualstates/
+events; remove runner-speed perstep/perCLI/perphase/walltime constraints. Keep
+ONEoverallCIhangwatchdog. Deadline-specific tests usecontrolledtime/explicitIO
+boundaries; preserve specifiedPRODUCTCLI/runtime/ownership/delivery/cleanup
+semantics. No constantinflation/framework/NativeSLA. Developer audits related
+patterns together/reconcilesnarrowpatches+exactCIreuse beforecoherentsourcereview
+andpush. FailedRelease retained/nobypass. Atread no correspondingcurrentFEATURE011
+wordingcommit yet; manager synchronizes normativewording, reviewerchangesnone.
+Pending sourcepacket/queueempty; no productedit/Native/dispatch byreviewer.
+
 CURRENT TASK016 managercorrection AFTER78b6f26e/b33: currentFEATURE011R8 allows
 latesteligible exactSHA/defaultbranch ci.yml run PUSH OR MANUALworkflow_dispatch,
 latestattempt/all13SUCCESS. Newerfailed/incompletemanualblocksoldergreenpush.
