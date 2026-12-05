@@ -2295,3 +2295,42 @@ Developer/reviewer discover exactfc256 CI and observe completion; expected
 4825Mac/4819Linux/Native12each. They notify manager upon final assessment.
 No newsource/push/CIduplicate; manager onlytagsv1.0.0 after newexactgates accepted.
 Standardfirstpublication fullyauthorized; no extra ownerconfirmation.
+
+
+### Owner reiterates removal of test time limits — manager/1, 2026-12-05
+
+Owner: “В обоих остался лимит в 1 секунду - зачем? мы убирали лимиты и таймауты”.
+The earlier R6 correction and review missed ordinary OpenCode API tests using
+real one-second budgets. Finalfc256 Mac311 failed two POST-count assertions;
+pre-POST expiry is a source-based lead, not yet proven as the observed cause.
+Correct the whole affected fixture category and audit comparable remaining
+ordinary functional constraints, not just the two failing cases. Use controlled
+time and explicit real I/O stages for deadline behavior; preserve product API
+timeouts, response/request assertions, ownership, admission and no-retry semantics.
+No timeout inflation, runtime changes, new requirements or timing framework.
+Developer implements/verifies; original reviewer independently checks scope and
+remaining categories. Existing CI continues and failed evidence is preserved;
+no blind retry or publication. Owner publication authorization remains effective.
+
+
+### Failed final CI cancelled by owner — manager/1, 2026-12-05
+
+Owner confirms: “я сделал cancel для очевидно неуспешного прогона на github”.
+Cancellation of47517275037 is an owner action; do not investigate an unknown
+cancellation cause. Preserve observed Mac311 failures and completed successes;
+record unavailable/cancelled remaining gates accurately. No pass substitution
+fromae983. Continue the already authorized category-wide R6 fixture correction,
+verification and original independent review before one new coherent CI push.
+Publication authorization remains valid, gated by successful exact-commit CI.
+
+
+### R6 comparable fixture correction verified, awaiting original review
+
+Developer sourcebab54442/evidence6df1d425 changes25test/helperfiles only, no
+runtime/API/workflows/dependencies/defaultchanges. FullMac4825P129.69/Linux4819P
+191.88/0FES/branch>85; originalreview pending. Failedfc256CI preserved as
+OWNERcancel/11S1MacF1Linuxcancel; no historicalgreen substitution.
+Manager next: after independentbabacceptance verify exactcleanproducttree,
+pushonecoherenthead main; expect4825Mac/4819Linux/Native12each. ThenexactnewCI
+independentgateacceptance before authorizedv1.0.0 standardpublication.
+No newownerapproval/manualfirst step; ownerAGENTS/LICENSE dirty untouched.
