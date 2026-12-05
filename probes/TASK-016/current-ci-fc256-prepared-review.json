@@ -15,10 +15,18 @@
   "expected_artifact_groups": 12,
   "expected_reports": 22,
   "collector": "/tmp/task016-review-ci-47517275037.py",
-  "collector_sha256": "0b2b05c6f9d7f4847d81c3daa10c95860788bd8c29caef630ab6d48dd57c824b",
+  "collector_sha256": "964c8f5656f6ca6a14abc443f25d849668460fff179a550830adadf4bf672c20",
   "watcher": "/tmp/task016-review-watch-47517275037.py",
   "observer_session": 15155,
   "fresh_output_absent_before_start": true,
   "Native_invocations": 0,
-  "workflow_dispatches": 0
+  "workflow_dispatches": 0,
+  "completed_job_reuse": {
+    "job": 145665547346,
+    "path": "/tmp/task016-fc256-completed-mac311/job-145665547346.raw",
+    "bytes": 79148,
+    "sha256": "3434ab1ceda638c5984683151975d1d7382ca83413a930d4911bc5f5ef7ee330",
+    "exact_run_head_verified": true,
+    "collector_patched_before_output_creation": true
+  }
 }
