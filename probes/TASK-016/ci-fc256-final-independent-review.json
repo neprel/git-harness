@@ -877,7 +877,112 @@
       "cycle"
     ],
     "owner_cancel": "Explicit owner action confirmed by verified manager; no cancellation cause investigation or inference",
-    "developer_export_comparison": "pending local20 exports",
+    "developer_export_comparison": {
+      "original_JSON_byte_equal": 20,
+      "exports": [
+        {
+          "export": "probes/TASK-016/hosted-main-fc256/native-acceptance-all-1--native-acceptance-claude.json",
+          "sha256": "72802e0e1b077f257bfbf63a698658e4f47d4850b94ceef92880195789e4a13e",
+          "bytes": 682
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-fc256/native-acceptance-all-1--native-acceptance-codex.json",
+          "sha256": "147505be7a49dbe195da853c3a09c970e3b372f5b03d551b2eefe3685709a88f",
+          "bytes": 681
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-fc256/native-acceptance-all-1--native-acceptance-opencode.json",
+          "sha256": "50a2beaeac829c2af8fd01a242e064a51a2e1cd2e6ae3a54792e6d5bd93c61c8",
+          "bytes": 683
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-fc256/native-acceptance-all-1--native-acceptance-pi.json",
+          "sha256": "f9cd432025b5436d71383ba59aab61c48ffc139be07b82ddea648ef7b39efb37",
+          "bytes": 677
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-fc256/macos-native-acceptance-all-1--macos-native-acceptance-antigravity.json",
+          "sha256": "91f61d5e8952dce39a5e4e6b63559eb064c7d38274f0279f66a5e91c5c1a33e3",
+          "bytes": 924
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-fc256/macos-native-acceptance-all-1--macos-native-acceptance-claude.json",
+          "sha256": "9a34f46133c671e2891c971c943ef85d4246049470ac12d591a2f8f88b096b36",
+          "bytes": 672
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-fc256/macos-native-acceptance-all-1--macos-native-acceptance-codex.json",
+          "sha256": "a06023cfa250d680e3767baac375ed61a03d6dafee8bac6602fac885b5e07719",
+          "bytes": 671
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-fc256/macos-native-acceptance-all-1--macos-native-acceptance-cycle.json",
+          "sha256": "51b5d3ae4ee997f48c7bd5b4e9b68ef0d78abade448f9e664d8922db2bd28b8a",
+          "bytes": 1354
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-fc256/macos-native-acceptance-all-1--macos-native-acceptance-opencode.json",
+          "sha256": "834b25cee49505f0c6989da150efe7eae5de0a758a2de9178794eee6d253bbe9",
+          "bytes": 673
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-fc256/macos-native-acceptance-all-1--macos-native-acceptance-pi.json",
+          "sha256": "f1607e6f5553a0c5338b9db0f3fab522bfa847c9de87174691f367fc9611ec47",
+          "bytes": 667
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-fc256/portable-macos-15-intel-3.13-1--portable.json",
+          "sha256": "bba4808b206227b07c567811e4cb0fdd66260b89024dc27bb3527121e262e974",
+          "bytes": 164
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-fc256/portable-macos-15-intel-3.12-1--portable.json",
+          "sha256": "3565fe77a51d25766d4f98bb00927bbbfa6b1aa598924533887bd544aec83fb4",
+          "bytes": 164
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-fc256/portable-ubuntu-latest-3.11-1--portable.json",
+          "sha256": "07d612b0f6fa3a3e25f7e2c7f06f6745dc5339a6de7bee4cb0a5729cad6ff8c6",
+          "bytes": 164
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-fc256/portable-ubuntu-latest-3.12-1--portable.json",
+          "sha256": "07d612b0f6fa3a3e25f7e2c7f06f6745dc5339a6de7bee4cb0a5729cad6ff8c6",
+          "bytes": 164
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-fc256/native-opencode-1--native-foundation.json",
+          "sha256": "14260099fdf7f510d8cc15d39902895091914ab4ca64f29ffd201cf829a31fad",
+          "bytes": 682
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-fc256/portable-ubuntu-latest-3.13-1--portable.json",
+          "sha256": "c9a2ae1f8d8b8f8600d151aea0d6c5b2d1bc84f99b70cada1a590b64054c290c",
+          "bytes": 164
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-fc256/native-claude-1--native-foundation.json",
+          "sha256": "c5239153eebab886ded9989dd1006ee1d3fa6e8a127b36831694bb42620b4a85",
+          "bytes": 681
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-fc256/portable-macos-15-intel-3.11-1--portable.json",
+          "sha256": "8bfb71125f47337c21d2c8573db6fa0e1d082532d3cab31452a4fc5ebda91aeb",
+          "bytes": 164
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-fc256/native-codex-1--native-foundation.json",
+          "sha256": "c244bdf1fcb9a73b670c0562eb88004e519ced5e4c383afadd556f2ab8df5dca",
+          "bytes": 680
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-fc256/native-pi-1--native-foundation.json",
+          "sha256": "81825a8993c48e297bd6682c94242463bb7ad9556df7ec9a2696f013a44257f1",
+          "bytes": 674
+        }
+      ],
+      "network_calls": 0
+    },
     "completed_Mac311_raw_reused_exact": true,
     "collector_save_bug": "Cache patch placed save inside Mac-only if. All13 raw hashes retained but12 files unwritten. Original collected.json/script preserved. Only missing12 files recovered, each EXACT original retained hash/length. SavedMac+ZIPs neverrefetched. Initial13savedraw claim and APIexit guess corrected.",
     "Native_invocations": 0,

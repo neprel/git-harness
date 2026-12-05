@@ -1,3 +1,14 @@
+CURRENT TASK016 fc256 finalpacket RECONCILED: all20developerhosted-main-fc256
+closedJSON BYTEEQUAL ownoriginalsealedZIPmembers/localonly/no network/rerun.
+ci-fc256-final-independent-review.md/json supplement; pendingcomparisonCLOSED.
+0575b6a5 requiredgateREJECT unchanged/ownerCANCEL/Mac3112F/Linux9P+missingAgycycle;
+collectorSAVEbug/recovery/misstatements preserved. NOobserveractive/alloldcache
+FINALIZEDNEVERrerun. Developerbab54442fullLinuxrunningordinaryGitimage74cache;
+fullMac4825P, formalpacketpending. SourceearlywireLock.01assertclosedonread;
+remainingoriginalfullsource/focusedindependentreview aftercompletepacket.
+TASKWORK/publicationblocked/oldfcNOTbabproof. Owncommitnoticesnext/taskappend
+UNSTAGEDpeerinclude; LICENSE/peerchangespreserved.
+
 CURRENT TASK016 fc25647517275037 WHOLEFINALREJECTED: ownerCANCEL confirmed,
 11jobsP/Mac3112F/LinuxNativecancelled. ci-fc256-final-independent-review.md/json.
 Own12ZIP20reports13rawhashes/pins/counts/5portable29 verified; MacNative12Pcycle

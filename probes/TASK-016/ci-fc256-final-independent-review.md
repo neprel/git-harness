@@ -71,3 +71,5 @@ they do not waive this failed/cancelled exacthead gate. Owner standard1.0.0Trust
 Publishing authorization remains effective, but required newhead CI/build/artifact
 and publication-result checks remain. No reviewer Native/client/inference/push/
 CIretry/cancel/Release/tagpublish/account action. LICENSE and peer changes intact.
+
+Developer export supplement: all20 hosted-main-fc256 closed JSON exports BYTEEQUAL originalsealedZIPmembers; LOCALONLY/no network/collector rerun. Pendingcomparison CLOSED. Cancelled/incomplete requiredgate rejection remains unchanged; not correctedbabsource proof.
