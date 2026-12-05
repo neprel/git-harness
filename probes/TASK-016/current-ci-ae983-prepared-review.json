@@ -1,0 +1,24 @@
+{
+  "reviewer": "reviewer/1",
+  "run": 47515941004,
+  "head": "ae983cdb7ce7630835ca3af3f6f1d37a3ecc9330",
+  "event": "push",
+  "branch": "main",
+  "attempt": 1,
+  "source_equal_accepted": "e0d43756",
+  "expected_portable": {
+    "macos": 4823,
+    "linux": 4817
+  },
+  "Native_expected_per_OS": 12,
+  "expected_jobs": 13,
+  "expected_artifact_groups": 12,
+  "expected_reports": 22,
+  "collector": "/tmp/task016-review-ci-47515941004.py",
+  "collector_sha256": "65be1fa6743c40b28f6dea7ce12d8e310faa0c1598a4ac6eece9277efaa39fba",
+  "watcher": "/tmp/task016-review-watch-47515941004.py",
+  "fresh_output_absent_before_start": true,
+  "Native_invocations": 0,
+  "workflow_dispatches": 0,
+  "policy": "State/event functional waits and overall CI job watchdog; specified product semantics remain. Final assessment only after whole completion; never rerun finalized/partial collector blindly."
+}

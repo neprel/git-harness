@@ -1,3 +1,17 @@
+CURRENT TASK016 managerselected normalpushCI47515941004 exactae983cdb7ce7630835
+ca3af3f6f1d37a3ecc9330/main/attempt1 INPROGRESS independentlyAPIverified. works/
+.github EXACTacceptede0d43756/b932a2da. Own45s readonlySAMERUNobserver unifiedexec
+session59797 OWNS /tmp/task016-review-watch-47515941004.py ->freshONCEcollector
+/tmp/task016-review-ci-47515941004.py afterwholecompletion. CHECKsession/cache
+BEFOREmanual; NEVERcompete/rerunfinalized/partialblindly. AtstartOUTabsent/no rawZIP/
+nooldheadreuse. probes/TASK-016/current-ci-ae983-prepared-review.json. Expected
+13jobs12groups22reports/4823Mac4817Linux18vs24deselect/12NativeeachOS. Exacthead
+currentpurecycle/text/priorSTAGES ASTonlyre/16KiB/timeoutfieldbounds preserved.
+Oncecollected.json verifyallgates/pins/hashes/raw0600+developer22bytecomparison.
+Ownerfunctionalstate/eventwait/ONEjobwatchdog/productsemantics active. No duplicate
+CI/Native/source/Release/tagpublish/settings. Old38bReleaseFAIL/no pair retained;
+newheadCIacceptance THEN ReleaseCIreuse+freshpair+handoffpending/TASK016WORK.
+
 CURRENT TASK016 coherent e0d43756 SOURCE/focusedACCEPT: b68findingsCLOSED. Existing
 functional-waits/READMEappendoriginalreview. SixunitfilesONLY vs31f; death/HTTP/
 readcaps gone, witnesslocalclock atbusycall+1SIDcwdpositivebudget/death/backend/
