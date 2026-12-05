@@ -15,6 +15,7 @@ from pathlib import Path
 from tests.native.claude import channel_fixture
 from tests.native.claude.channel_tls import certificates, verify_mock
 from tests.native.claude.channel_trace import lifecycle_ordering
+from tests.native.claude.failure_projection import observe_timeout
 from tests.support.acceptance import claude_timing
 
 PIN = "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
@@ -273,6 +274,8 @@ def exercise(request, monkeypatch, output, root):
                 report["rejections"] = server.rejections
         report["result"] = "passed"
     except Exception as error:
+        with suppress(Exception):
+            observe_timeout(report.setdefault("controller", {}), error)
         report.update(
             result="failed",
             error=repr(error),

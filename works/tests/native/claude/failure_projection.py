@@ -469,10 +469,16 @@ def _command_facts(command):
         and all(type(item) is str for item in command)
     ):
         if command[0] == "tmux":
-            index = 2 if len(command) > 1 and command[1] == "-N" else 1
+            index = 1
+            if len(command) > index and command[index] == "-u":
+                index += 1
+            if len(command) > index and command[index] == "-N":
+                index += 1
             if len(command) > index + 2 and command[index] == "-S":
                 facts["command_kind"] = 1
                 operation = command[index + 2]
+                if command[index + 2 : index + 4] == ["-f", "/dev/null"]:
+                    operation = command[index + 4] if len(command) > index + 4 else None
                 if type(operation) is str:
                     facts["operation"] = {
                         "display-message": 1,
@@ -499,6 +505,12 @@ def _command_facts(command):
                 "watcher": 7,
                 "timer": 8,
             }.get(command[5])
+        elif (
+            len(command) == 6
+            and command[:3] == [sys.executable, "-I", "-B"]
+            and Path(command[3]).name == "channel_controller.py"
+        ):
+            facts.update(command_kind=3, operation=3)
     return facts
 
 
@@ -535,9 +547,12 @@ def observe_timeout(state, error):
     for _ in range(64):
         if frame is None:
             break
-        kind = {"controller.py": 1, "import_controller.py": 2, "channel_controller.py": 3}.get(
-            Path(frame.tb_frame.f_code.co_filename).name
-        )
+        kind = {
+            "controller.py": 1,
+            "import_controller.py": 2,
+            "channel_controller.py": 3,
+            "channel_capsule.py": 4,
+        }.get(Path(frame.tb_frame.f_code.co_filename).name)
         if kind is not None and 1 <= frame.tb_lineno <= 1_000_000:
             facts["timeout_caller_file"] = kind
             facts["timeout_caller_line"] = frame.tb_lineno

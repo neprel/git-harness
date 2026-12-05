@@ -387,7 +387,9 @@ def test_metadata_reads_committed_wal_without_writing_database_or_wal(native):
         wal = Path(str(path) + "-wal")
         assert wal.exists() and wal.stat().st_size > 32
         before = (path.read_bytes(), wal.read_bytes())
-        cold.metadata(selected, "ses_wal", request.launch_directory, budget=Budget(0.5))
+        cold.metadata(
+            selected, "ses_wal", request.launch_directory, budget=Budget(duration(DEFAULTS.timeout))
+        )
         assert (path.read_bytes(), wal.read_bytes()) == before
     finally:
         writer.close()
@@ -396,6 +398,7 @@ def test_metadata_reads_committed_wal_without_writing_database_or_wal(native):
 def test_cold_read_passes_remaining_budget_to_real_exclusive_wal_lock(native, monkeypatch):
     import time
 
+    from git_harness import activation
     from git_harness.defaults import DEFAULTS
     from git_harness.validation import duration
 
@@ -410,11 +413,20 @@ def test_cold_read_passes_remaining_budget_to_real_exclusive_wal_lock(native, mo
     timings = []
     original_call, original_metadata = cold._call, cold.metadata
     original_connect = cold.sqlite3.connect
-    metadata_remaining, sqlite_timeouts = [], []
+    metadata_remaining, sqlite_timeouts, connections = [], [], []
+    elapsed = [0.0]
+
+    def staged_now():
+        return time.monotonic() + elapsed[0]
+
+    monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=staged_now))
+    monkeypatch.setattr(cold, "time", SimpleNamespace(monotonic=staged_now, sleep=time.sleep))
 
     def observed_connect(*args, **kwargs):
         sqlite_timeouts.append(kwargs["timeout"])
-        return original_connect(*args, **kwargs)
+        connection = original_connect(*args, **kwargs)
+        connections.append(connection)
+        return connection
 
     def observed_call(cli, arguments, environment, cwd, path, budget):
         started = time.monotonic()
@@ -425,6 +437,11 @@ def test_cold_read_passes_remaining_budget_to_real_exclusive_wal_lock(native, mo
 
     def observed_metadata(*args, **kwargs):
         started = time.monotonic()
+        # Real setup uses the public allowance. Consume it at this boundary so
+        # the real SQLite lock receives a small, known remaining budget.
+        remaining = kwargs["budget"].remaining()
+        assert remaining > 0.25
+        elapsed[0] += remaining - 0.25
         metadata_remaining.append(kwargs["budget"].remaining())
         try:
             return original_metadata(*args, **kwargs)
@@ -439,15 +456,21 @@ def test_cold_read_passes_remaining_budget_to_real_exclusive_wal_lock(native, mo
         lock.execute("BEGIN EXCLUSIVE")
         started = time.monotonic()
         with pytest.raises(GitHarnessError) as error:
-            read.read(ReadHistoryRequest(written.session, 0.5))
-        elapsed = time.monotonic() - started
+            read.read(ReadHistoryRequest(written.session, duration(DEFAULTS.timeout)))
+        actual_elapsed = time.monotonic() - started
         # The SQLite busy handler is an opaque platform wait; do not invent a
         # subsecond wall-time guarantee. Verify the actual remaining allowance
         # at the driver boundary and retain the existing public operation bound.
-        assert len(sqlite_timeouts) == len(metadata_remaining) == 1
-        assert 0 < sqlite_timeouts[0] <= metadata_remaining[0] < 0.5
-        assert error.value.exit_code == 5 and elapsed < duration(DEFAULTS.timeout), {
-            "elapsed": elapsed,
+        assert len(sqlite_timeouts) == len(metadata_remaining) == 1, {
+            "stages": timings,
+            "cause_type": type(error.value.__cause__).__name__,
+        }
+        assert 0 < sqlite_timeouts[0] <= metadata_remaining[0] <= 0.25
+        assert len(connections) == 1
+        with pytest.raises(sqlite3.ProgrammingError):
+            connections[0].execute("SELECT 1")
+        assert error.value.exit_code == 5 and actual_elapsed < duration(DEFAULTS.timeout), {
+            "elapsed": actual_elapsed,
             "stages": timings,
             "cause_type": type(error.value.__cause__).__name__,
         }

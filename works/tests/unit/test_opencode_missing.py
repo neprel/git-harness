@@ -129,6 +129,10 @@ def test_typed_absence_after_changed_health_stays_unverified(monkeypatch):
 
 @pytest.mark.parametrize("change", ["same", "backend", "origin", "deadline"])
 def test_adapter_attests_only_after_backend_origin_and_deadline_recheck(monkeypatch, change):
+    from types import SimpleNamespace
+
+    from git_harness import activation
+
     with server() as (state, client):
         missing_export(state)
         selected = {
@@ -143,17 +147,31 @@ def test_adapter_attests_only_after_backend_origin_and_deadline_recheck(monkeypa
         monkeypatch.setattr(origin, "connect", lambda *args, **kw: (client, "actual-backend"))
         monkeypatch.setattr(read, "process_alive", lambda actual: change != "backend")
         calls = []
+        deadline_budgets, elapsed = [], [0.0]
 
         def recheck(*args):
             calls.append(args)
             if change == "origin":
                 raise APIError("changed origin")
             if change == "deadline":
-                time.sleep(0.03)
+                elapsed[0] += deadline_budgets[0].remaining() + 0.01
 
         monkeypatch.setattr(origin, "recheck", recheck)
         if change == "deadline":
-            request = replace(request, timeout=0.02)
+            original_budget = read.Budget
+
+            def tracked_budget(timeout):
+                budget = original_budget(timeout)
+                deadline_budgets.append(budget)
+                return budget
+
+            monkeypatch.setattr(
+                activation,
+                "time",
+                SimpleNamespace(monotonic=lambda: time.monotonic() + elapsed[0]),
+            )
+            monkeypatch.setattr(read, "Budget", tracked_budget)
+            request = replace(request, timeout=duration(DEFAULTS.timeout))
         if change == "same":
             result = read.read(request)
             assert isinstance(result, MissingHistory) and result.session == native
@@ -162,6 +180,8 @@ def test_adapter_attests_only_after_backend_origin_and_deadline_recheck(monkeypa
             with pytest.raises(GitHarnessError) as error:
                 read.read(request)
             assert error.value.exit_code == 5
+            if change == "deadline":
+                assert len(deadline_budgets) == len(calls) == 1
 
 
 @pytest.mark.parametrize("busy", [False, True])

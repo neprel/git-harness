@@ -33,7 +33,12 @@ from git_harness.session import Target, native_session, read_registration, regis
 # Test-only support; product always resolves from the installed wheel.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from tests.native.claude.channel_fixture import BUSY, FIXED, ROOT, SID, TARGET, TEXT  # noqa: E402
-from tests.native.claude.failure_projection import frame_facts, metadata_facts, observe  # noqa: E402
+from tests.native.claude.failure_projection import (  # noqa: E402
+    frame_facts,
+    metadata_facts,
+    observe,
+    observe_timeout,
+)
 from tests.support.acceptance import claude_timing  # noqa: E402
 
 TIMING = claude_timing("channels")
@@ -902,6 +907,8 @@ class Scenario:
                 result="observation-complete", native_exit=0, parent_exit_seen_ns=time.time_ns()
             )
         except Exception as error:
+            with suppress(Exception):
+                observe_timeout(self.report, error)
             self.report.update(
                 result="failed",
                 error=repr(error),

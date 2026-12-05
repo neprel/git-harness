@@ -50,6 +50,15 @@ def core(command="message"):
     "command,kind,operation",
     [
         (["tmux", "-N", "-S", "/PRIVATE_SOCKET", "capture-pane", "-p"], 1, 2),
+        (["tmux", "-u", "-N", "-S", "/PRIVATE_SOCKET", "capture-pane", "-p"], 1, 2),
+        (["tmux", "-u", "-N", "-S", "/PRIVATE_SOCKET", "display-message", "-p"], 1, 1),
+        (["tmux", "-u", "-N", "-S", "/PRIVATE_SOCKET", "kill-server"], 1, 7),
+        (["tmux", "-u", "-S", "/PRIVATE_SOCKET", "-f", "/dev/null", "new-session"], 1, 6),
+        (
+            [sys.executable, "-I", "-B", "/PRIVATE/channel_controller.py", "PRIVATE", "PRIVATE"],
+            3,
+            3,
+        ),
         (["tmux", "-S", "/PRIVATE_SOCKET", "new-session", "-d", "PRIVATE_ARGV"], 1, 6),
         (core("check"), 2, 3),
         (core("message"), 2, 4),
@@ -96,6 +105,8 @@ def test_original_error_fields_are_closed_codes_without_mutation_or_raw_data(
         ["/PRIVATE/tmux", "-S", "PRIVATE", "capture-pane"],
         ["PRIVATE"] * 129,
         [sys.executable, "-m", "git_harness", "check"],
+        [sys.executable, "-I", "-B", "/PRIVATE/unknown.py", "PRIVATE", "PRIVATE"],
+        ["/PRIVATE/python", "-I", "-B", "/PRIVATE/channel_controller.py", "PRIVATE", "PRIVATE"],
     ],
 )
 def test_unsupported_command_stays_unknown_without_inspecting_or_stringifying(command):
@@ -137,6 +148,7 @@ def test_timeout_milliseconds_are_bounded_optional_facts_not_a_changed_budget(va
         ("controller.py", 1),
         ("import_controller.py", 2),
         ("channel_controller.py", 3),
+        ("channel_capsule.py", 4),
         ("PRIVATE_UNKNOWN.py", None),
     ],
 )
@@ -284,11 +296,11 @@ def test_existing_stdout_fixed_allowlist_transports_only_new_closed_fields(monke
 @pytest.mark.parametrize(
     "key,value",
     [
-        ("timeout_command_kind", 3),
+        ("timeout_command_kind", 4),
         ("timeout_operation", 12),
         ("timeout_limit_ms", 0),
         ("timeout_limit_ms", 1000001),
-        ("timeout_caller_file", 4),
+        ("timeout_caller_file", 5),
         ("timeout_caller_line", True),
         ("timeout_caller_line", 1000001),
     ],
