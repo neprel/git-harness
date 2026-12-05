@@ -1,3 +1,17 @@
+CURRENT TASK016 managerauthorized READONLYparallel source review e2be8c67 begun;
+NOTformalpacket/verdict/no fulltestduplication untildeveloperMacLinuxvalidation.
+ReadCIverifier/workflow+APInegativecounter source: filterall/pagination/highest
+attemptperfixed13name/SAMErunSHA/carriedsuccess/newerreplacementreject/recheck
+runattempt alignsselectedsemantics onsource, noacceptanceyet. ReadNativeClaude/
+Channels/Codex/Pi/cycle/OCreadiness/cases/family/send/Agyprovider andportable
+lifecycle/timer/watcher/history/run diff. Runtime/src untouchedincheckpoint.
+EARLYCONCRETER6finding nativelysentboth: support/worker_program.py34-38 positive
+--wait-bootstrap-removal retains3sdeadline->RuntimeError; lifecycle153usesit.
+Also livefakeowner sleep30/60 implicitlifetimes lifecycle235/248,crossroutes175/268,
+Pi cold35etc requiresemanticlifetimeaudit, notinflation. Developerreconciliation
+pending; no newartifact/stage/productedit/Native. Preservee2reviewfindings until
+affectednewsource; inspectremainingdiff+exactfullpacket beforeverdict.
+
 CURRENT TASK016 CIreuse partialrerunclarification: effectiveLATESTeachrequired13
 job SAME latesteligibleCIrun/exactSHA; earlierattemptsuccesscarryvalid, latest
 overallattemptcompletedSUCCESS. NewerreplacementF/incomplete/skipped blocksolderP;
