@@ -8,6 +8,7 @@ from dataclasses import replace
 import pytest
 
 from git_harness.activation import ActivationState, VerifyResult
+from git_harness.defaults import DEFAULTS
 from git_harness.delivery import DeliveryStatus
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.base import MissingHistory, ProbeRequest
@@ -15,6 +16,7 @@ from git_harness.harnesses.opencode import api, origin, read, read_context, witn
 from git_harness.harnesses.opencode.api import APIError, SessionAbsent
 from git_harness.processes import ProcessIdentity
 from git_harness.session import NativeSession
+from git_harness.validation import duration
 from tests.unit.test_opencode_api import CWD, PAYLOAD, SID, history_request, server
 
 
@@ -224,7 +226,7 @@ def test_absent_row_never_bypasses_busy_or_existing_view_rules(monkeypatch, view
                 )
             ),
         )
-        result = witness.WitnessAdapter().probe(ProbeRequest(native, 1))
+        result = witness.WitnessAdapter().probe(ProbeRequest(native, duration(DEFAULTS.timeout)))
         expected = (
             None
             if view == "v1-backend-dead"

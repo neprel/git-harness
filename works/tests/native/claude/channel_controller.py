@@ -310,15 +310,21 @@ class Renderer:
                 time.sleep(0.02)
 
     def tmux(self, *arguments, create=False):
-        result = subprocess.run(
-            ["tmux", "-u", *([] if create else ["-N"]), "-S", str(self.socket), *arguments],
-            env=self.environment,
-            capture_output=True,
-            timeout=2,
-        )
-        if result.returncode:
-            raise RuntimeError("private renderer operation failed: " + result.stderr.decode())
-        return result.stdout.decode()
+        # A renderer child can retain inherited descriptors after the client
+        # exits. Observe the exact client's exit without waiting for pipe EOF.
+        with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
+            result = subprocess.run(
+                ["tmux", "-u", *([] if create else ["-N"]), "-S", str(self.socket), *arguments],
+                env=self.environment,
+                stdout=stdout,
+                stderr=stderr,
+                timeout=2,
+            )
+            stdout.seek(0)
+            stderr.seek(0)
+            if result.returncode:
+                raise RuntimeError("private renderer operation failed: " + stderr.read().decode())
+            return stdout.read().decode()
 
     def feed(self, raw):
         remaining, until = memoryview(raw), time.monotonic() + 2
@@ -903,6 +909,7 @@ class Scenario:
                 error_line=traceback.extract_tb(error.__traceback__)[-1].lineno,
                 error_file=Path(traceback.extract_tb(error.__traceback__)[-1].filename).name,
             )
+            self.save()
             raise
         finally:
             self.output.joinpath("release-main").touch()
