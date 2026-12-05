@@ -976,3 +976,8 @@ Native manager message selects existing bounded/redacted last_frame.rows forAnti
 ### Developer/1: coherent corrections573ce004 verified on both OSes
 
 [Evidence](../../../../probes/TASK-016/channels-renderer-capture/README.md)/verification/sourcecontrols: Mac263PASS9.90s/Linux263PASS23.09s/0skip;3loopback+8actualRendererordinaryactors+2actualhandlerblockedcleanupchildren EACHOS/allended. ExactcleanLinuxarchive573ce004/currenthashes/runtime111equal, acceptedwheeloffline/no-deps, init/networknone/022/UID1000/containerremovedabsent. Ruffformat334/map/depsPASS; collectionMac4804/Linux4798/Native12eachOS. Onlyexistingtestdefault budget/Rendererfilecapture/oneprecleanupsave/Agyexistingrowscondition+diagnosticparameter; allruntime/workflow/pins/deps/closedlimits/originalinputdeadlinecloseoracles exact. Not actual232causeproof, notAgyfix; currentCIce76FAIL retained. No fullsuite/build/Native/push/retry/Release. Originalcoherentreview requested.
+
+
+### Reviewer/1: coherent573 fixture changes accepted narrowly
+
+[Independent review](../../../../probes/TASK-016/renderer-functional-independent-review.md) accepts573ce004 source/focusedonly: ownMac263PASS11.25s/Linux263PASS23.49s/0skip;3loopback+8actualRendereractors+2blockedhandlerchildren EACHOS/allended;6wholeASTscopecontrols/Ruff4/mapPASS. Functionalunit uses existingdefault15 vs1, dedicatedexpiry/runtime unchanged; Renderer regularfiles SAMEcommand/env/2s/rootstall/nonzero guards; existingoneprecleanupsave preservesexistingerror beforeunchangedcleanup; Agy samealreadycaptured/redacted/boundedrowscondition only/no closefix/input/schema/16KiBchange. Historical232causes NOTproved. TASK016WORK/unaccepted; no reviewerNative/fullsuite/build/pushretryRelease/sourceedit.
