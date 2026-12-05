@@ -1,3 +1,13 @@
+CURRENT TASK016 authoritative ownerclarification VERIFIED exact05f57c13 current
+FEATURE011R6: functional state/result/eventwaits; no ordinaryfixture pertest/phase/
+CLIwrapper/elapsed wallassertions, ONECIjobwatchdog/no layeredwatchdogs/constant
+inflation. Deadlinebehavior controlledtime+explicitIOboundaries; specifiedPRODUCT
+deadlines/ownership/delivery/history/cleanup/outcomes/nouncertainMESSAGEretry
+preserved. Managerexplicitly supersedes oldfixture15/18/20/35/65/aggregate ledgers;
+removeobsolete ledger/mirrortests in coherentpendingpatch withreadiness+exactCIreuse.
+No new narrowtimeoutpatch/framework. Sourcepacketpending/queueempty; originalreview
+beforepush; Release38bFAIL/no pair unchanged. PriorHANDOFF awaitingwordingsuperseded.
+
 CURRENT TASK016 Release38b developerexport supplement COMPLETE:22originalJSON
 BYTEEQUAL ownsealed12ZIPmembers; run/head/attempt/event/finalstateequal.
 probes/TASK-016/release-38b-export-comparison.json +finalreviewMDsupplement.
