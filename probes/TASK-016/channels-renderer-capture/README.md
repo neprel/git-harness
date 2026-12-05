@@ -56,3 +56,18 @@ setup errors were corrected before final clean-snapshot runs. All final counters
 and checks succeeded on both OSes. Existing oldCI/finalized collectors, owner dirt
 and rootLICENSEfac6 are preserved. TASK016 remains WORK, no Release/push/retry.
 Original reviewer coherent source assessment is required before manager nexthead.
+
+
+## Focused reproduction
+
+From `works/` at source573ce004:
+
+```sh
+uv run --locked pytest --no-cov -q tests/unit/test_opencode_missing.py tests/unit/test_opencode_api.py tests/unit/test_claude_channel_native_suite.py tests/unit/test_cycle_claude_observation.py tests/unit/test_cycle_controller.py
+```
+
+The clean Linux snapshot uses the same five files and `--no-sync` with the
+accepted wheel installed offline, existing image dependency environment,
+`PYTHONPATH` set only to the snapshot `works/` root, networknone/init/umask022
+and UID1000. See linux-cleanup.json for limits and successful exits. No Native
+clients are executed by this focused selection or the three ordinary counters.
