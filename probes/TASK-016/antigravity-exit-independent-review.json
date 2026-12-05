@@ -1,0 +1,304 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "304f8704f760b060ad29da90b1b5bcb29ba91815",
+  "evidence_only_followup": "432a83ad",
+  "baseline": "aeb9bc47a49f8b9cf1907b683b766005008477ef",
+  "verdict": "Documented Agy exit fixture source/focused accepted; not actual Native exit/old cause or TASK-016 acceptance",
+  "Mac": {
+    "passed": 242,
+    "seconds": 7.95,
+    "skipped": 0,
+    "environment": "immutable archive/fresh external uv locked copy"
+  },
+  "Linux": {
+    "passed": 242,
+    "seconds": 7.27,
+    "skipped": 0,
+    "source": "read-only exact snapshot",
+    "runtime": "accepted334e wheel offline/no-deps",
+    "network": "none",
+    "init": true,
+    "umask": "022",
+    "uv": "run --locked --no-sync",
+    "cleanup": "normal driver0/docker --rm"
+  },
+  "source_and_DATA_only_proof": {
+    "source": "304f8704f760b060ad29da90b1b5bcb29ba91815",
+    "baseline": "aeb9bc47a49f8b9cf1907b683b766005008477ef",
+    "only_changed_product_file": "works/tests/native/cycle_controller.py",
+    "new_prefix_exact_old_nonAgy_branch": true,
+    "common_tail_and_entire_remaining_module_View_enter_oracles_deadlines_exact": true,
+    "pin_DATA_only_whole_SHA256": "3fb6ce2be2e39af040edb59e80ad8e975e2d9a6eba7892f99741f5543bfdc86d",
+    "pin_DATA_bytes": 239817072,
+    "embedded_exit_reference_offset": 75345791,
+    "embedded_documented_alternatives": [
+      "Ctrl+D Ctrl+D",
+      "/exit",
+      "/quit"
+    ],
+    "Native_invocations": 0,
+    "method_bodies_not_executed_or_interpreted": true
+  },
+  "both_OS_real_ordinary_PTY_counters": {
+    "mac": {
+      "cases": [
+        {
+          "mode": "normal",
+          "error_type": null,
+          "writes": [
+            "/exit",
+            "\r"
+          ],
+          "observed_exit": 0,
+          "close_actions": [
+            "typed",
+            "echo observed",
+            "Enter sent"
+          ],
+          "owned_child_reaped": true,
+          "private_renderer_absent": true,
+          "counter_negative_cleanup_not_acceptance": true
+        },
+        {
+          "mode": "delayed",
+          "error_type": null,
+          "writes": [
+            "/exit",
+            "\r"
+          ],
+          "observed_exit": 0,
+          "close_actions": [
+            "typed",
+            "echo observed",
+            "Enter sent"
+          ],
+          "owned_child_reaped": true,
+          "private_renderer_absent": true,
+          "counter_negative_cleanup_not_acceptance": true
+        },
+        {
+          "mode": "chunked",
+          "error_type": null,
+          "writes": [
+            "/exit",
+            "\r"
+          ],
+          "observed_exit": 0,
+          "close_actions": [
+            "typed",
+            "echo observed",
+            "Enter sent"
+          ],
+          "owned_child_reaped": true,
+          "private_renderer_absent": true,
+          "counter_negative_cleanup_not_acceptance": true
+        },
+        {
+          "mode": "slash-menu",
+          "error_type": null,
+          "writes": [
+            "/exit",
+            "\r"
+          ],
+          "observed_exit": 0,
+          "close_actions": [
+            "typed",
+            "echo observed",
+            "Enter sent"
+          ],
+          "owned_child_reaped": true,
+          "private_renderer_absent": true,
+          "counter_negative_cleanup_not_acceptance": true
+        },
+        {
+          "mode": "missing-echo",
+          "error_type": "TimeoutError",
+          "writes": [
+            "/exit"
+          ],
+          "observed_exit": -9,
+          "close_actions": [
+            "typed"
+          ],
+          "owned_child_reaped": true,
+          "private_renderer_absent": true,
+          "counter_negative_cleanup_not_acceptance": true
+        },
+        {
+          "mode": "nonzero",
+          "error_type": "AssertionError",
+          "writes": [
+            "/exit",
+            "\r"
+          ],
+          "observed_exit": 7,
+          "close_actions": [
+            "typed",
+            "echo observed",
+            "Enter sent"
+          ],
+          "owned_child_reaped": true,
+          "private_renderer_absent": true,
+          "counter_negative_cleanup_not_acceptance": true
+        },
+        {
+          "mode": "forced-cleanup",
+          "error_type": "AssertionError",
+          "writes": [
+            "/exit",
+            "\r"
+          ],
+          "observed_exit": 0,
+          "close_actions": [
+            "typed",
+            "echo observed",
+            "Enter sent"
+          ],
+          "owned_child_reaped": true,
+          "private_renderer_absent": true,
+          "counter_negative_cleanup_not_acceptance": true
+        }
+      ],
+      "Native_invocations": 0,
+      "actual_current_Cycle_enter_wait_close_and_View_Renderer": true,
+      "same_accepted_input_and_exit_oracles": true,
+      "counter_remaining_cap": 1,
+      "actual_fixture_bounds_changed": false,
+      "historical_CI_cause_proved": false
+    },
+    "linux": {
+      "cases": [
+        {
+          "mode": "normal",
+          "error_type": null,
+          "writes": [
+            "/exit",
+            "\r"
+          ],
+          "observed_exit": 0,
+          "close_actions": [
+            "typed",
+            "echo observed",
+            "Enter sent"
+          ],
+          "owned_child_reaped": true,
+          "private_renderer_absent": true,
+          "counter_negative_cleanup_not_acceptance": true
+        },
+        {
+          "mode": "delayed",
+          "error_type": null,
+          "writes": [
+            "/exit",
+            "\r"
+          ],
+          "observed_exit": 0,
+          "close_actions": [
+            "typed",
+            "echo observed",
+            "Enter sent"
+          ],
+          "owned_child_reaped": true,
+          "private_renderer_absent": true,
+          "counter_negative_cleanup_not_acceptance": true
+        },
+        {
+          "mode": "chunked",
+          "error_type": null,
+          "writes": [
+            "/exit",
+            "\r"
+          ],
+          "observed_exit": 0,
+          "close_actions": [
+            "typed",
+            "echo observed",
+            "Enter sent"
+          ],
+          "owned_child_reaped": true,
+          "private_renderer_absent": true,
+          "counter_negative_cleanup_not_acceptance": true
+        },
+        {
+          "mode": "slash-menu",
+          "error_type": null,
+          "writes": [
+            "/exit",
+            "\r"
+          ],
+          "observed_exit": 0,
+          "close_actions": [
+            "typed",
+            "echo observed",
+            "Enter sent"
+          ],
+          "owned_child_reaped": true,
+          "private_renderer_absent": true,
+          "counter_negative_cleanup_not_acceptance": true
+        },
+        {
+          "mode": "missing-echo",
+          "error_type": "TimeoutError",
+          "writes": [
+            "/exit"
+          ],
+          "observed_exit": -9,
+          "close_actions": [
+            "typed"
+          ],
+          "owned_child_reaped": true,
+          "private_renderer_absent": true,
+          "counter_negative_cleanup_not_acceptance": true
+        },
+        {
+          "mode": "nonzero",
+          "error_type": "AssertionError",
+          "writes": [
+            "/exit",
+            "\r"
+          ],
+          "observed_exit": 7,
+          "close_actions": [
+            "typed",
+            "echo observed",
+            "Enter sent"
+          ],
+          "owned_child_reaped": true,
+          "private_renderer_absent": true,
+          "counter_negative_cleanup_not_acceptance": true
+        },
+        {
+          "mode": "forced-cleanup",
+          "error_type": "AssertionError",
+          "writes": [
+            "/exit",
+            "\r"
+          ],
+          "observed_exit": 0,
+          "close_actions": [
+            "typed",
+            "echo observed",
+            "Enter sent"
+          ],
+          "owned_child_reaped": true,
+          "private_renderer_absent": true,
+          "counter_negative_cleanup_not_acceptance": true
+        }
+      ],
+      "Native_invocations": 0,
+      "actual_current_Cycle_enter_wait_close_and_View_Renderer": true,
+      "same_accepted_input_and_exit_oracles": true,
+      "counter_remaining_cap": 1,
+      "actual_fixture_bounds_changed": false,
+      "historical_CI_cause_proved": false
+    }
+  },
+  "ruff_changed_module": "PASS",
+  "native_acceptance_map": {
+    "complete": true,
+    "requirements": []
+  },
+  "historical_TASK026_fence": "Read original initialized-sidecar-results.md: slash menu rejected before Enter; no normal command-dispatch failure demonstrated.",
+  "Native_invocations": 0,
+  "full_suite_build_dispatches": 0
+}
