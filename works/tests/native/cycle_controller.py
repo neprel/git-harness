@@ -270,7 +270,7 @@ class Cycle:
             ],
         }
         with suppress(Exception):
-            if name == "claude" and isinstance(getattr(self, "env", None), dict):
+            if name in {"claude", "antigravity"} and isinstance(getattr(self, "env", None), dict):
                 safe = frame.replace(str(self.cwd), "[fixture project]")
                 home = self.env.get("HOME")
                 if home and home != "/":

@@ -99,7 +99,8 @@ def test_empty_shortcircuit_has_no_cursor_or_capture_and_diagnostics_optional(
     assert caught.value is error
 
 
-def test_existing_capture_retains_unknown_content_spacing_and_masks_fixture_labels(tmp_path):
+@pytest.mark.parametrize("name", ["claude", "antigravity"])
+def test_existing_capture_retains_unknown_content_spacing_and_masks_fixture_labels(tmp_path, name):
     raw = "\n".join(
         [
             "unknown modal   unrecognized content",
@@ -108,15 +109,18 @@ def test_existing_capture_retains_unknown_content_spacing_and_masks_fixture_labe
             str(tmp_path / "home"),
             "synthetic-secret 01234567-1234-1234-1234-0123456789ab PID: 12345",
             "end",
+            "press ctrl+d again to ex",
         ]
     )
     cycle = case(tmp_path, raw)
-    assert cycle.frame("claude", [], {}) == raw
+    assert cycle.frame(name, [], {}) == raw
     cycle.view.screen.assert_called_once_with()
     cycle.view.pump.assert_called_once_with()
     cycle.view.write.assert_not_called()
+    cycle.view.renderer.cursor.assert_not_called()
     rows = cycle.report["last_frame"]["rows"]
     assert rows[:2] == ["unknown modal   unrecognized content", ""]
+    assert rows[-1] == "press ctrl+d again to ex"
     # The project path is a prefix of HOME; either fixture placeholder masks it.
     assert rows[2] == "[fixture project]"
     assert "synthetic-secret" not in str(rows) and "01234567" not in str(rows)
