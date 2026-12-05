@@ -1,3 +1,23 @@
+CURRENT TASK016 232CI47310524004 FINALFAIL independentlyreviewed:
+probes/TASK-016/ci-232-final-independent-review.md/json. Exact23258c86/mainpush/
+attempt1/13jobs11SUCCESS2FAIL. Ownfreshonce12ZIP22reports13raw0600/head/digests/
+pins;22developerfd424d33exports BYTEEQUALownsealedmembers. /tmp/task016-review-ci-
+47310524004.py FINALIZEDNEVERrerun/cacheprivate0700;no oldheadreuse. Mac3114802P1F
+Opencode_missing237[False-current] expectedTrue/genericUNKNOWN, actualcaughtcause
+UNRETAINED/ProbeRequest1s notproofcause. Raw79944SHA5021d30e. Other5portablePASS
+Linux4797/Mac4803/0skip/>85%;4versions/lintPASS. Linux12NativePASS/Mac10P2F.
+CODEx1PASS154.31 qualifiednewclose+original4view/finalgates, notoldtimeoutcause.
+ClaudeChannelsTimeoutExpired/subprocess1253/lastwait651 devwarningtransition8s;
+renderercommands2s butactualcommand/limit/causeUNRETAINED/no nativeMESSAGEclaim;
+MAIN0/reject0/helperempty/cachedmetadataflagsnoncausal. CycleTimeout367/lastwait529
+firstAgyCtrlDconfirmation;secondCtrlD536/normalexit544/finalCodexunreached. Phase5
+checkpointed/MAIN4/AUX0/reject0/forceTRUE, lastframeAGYhashrowsunavailable/idleprobe/
+oldinvalid_registration cachednon-atomic;ClaudeemptyflagsnotAGYcloseframe. No
+actualmissingprompt/cause reconstructed. Old39d7f52historiespreserved. TASK016WORK
+unaccepted; managerselectscopedordinaryevidence beforefix/newCI. No timeout/guard
+change/reviewerNative/retry/pushRelease/sourceedit;ownerLICENSEfac6/peerchanges
+preserved. TaskappendUNSTAGEDpeerinclude; owncommit/nativeverdictnoticesnext.
+
 CURRENT TASK016 NEWCI47310524004 exact23258c86d1431eba2a08ee1278c2eee6a9a269d4
 push/main/attempt1/13jobs INPROGRESS independentlyverified; works/githubexact
 acceptedd455162e. probes/TASK-016/current-ci-232-prepared-review.json. Fresh
