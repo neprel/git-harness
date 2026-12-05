@@ -78,7 +78,6 @@ def native_witness(workspace, monkeypatch):
                 except OSError:
                     break
                 with connection:
-                    connection.settimeout(1)
                     raw = bytearray()
                     try:
                         while b"\n" not in raw:
@@ -255,12 +254,13 @@ def test_activity_checks_exact_view_death_only_after_backend_inactivity(
         )
 
 
-@pytest.mark.parametrize("change", ["backend-exited", "deadline"])
+@pytest.mark.parametrize("change", ["backend-exited", "deadline", "ready"])
 def test_dead_view_still_requires_live_backend_and_remaining_deadline(
     workspace, processes, monkeypatch, change
 ):
-    import time
+    from git_harness import activation
 
+    clock = [0.0]
     with native_witness(workspace, monkeypatch) as (enrolled, _):
         children = [
             processes.spawn(
@@ -273,7 +273,7 @@ def test_dead_view_still_requires_live_backend_and_remaining_deadline(
             for child in children
         ]
         children[0].terminate()
-        children[0].wait(timeout=2)
+        children[0].wait()
         key = replace(enrolled.owner.key, process=identities[0])
         metadata = json.loads(enrolled.responder.identity)
         metadata["backend"] = asdict(identities[1])
@@ -285,13 +285,17 @@ def test_dead_view_still_requires_live_backend_and_remaining_deadline(
             ),
         )
 
+        monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+        calls = []
+
         class Client:
             def busy(self, sid, cwd, timeout):
+                calls.append((sid, cwd, timeout))
                 if change == "backend-exited":
                     children[1].terminate()
-                    children[1].wait(timeout=2)
-                else:
-                    time.sleep(0.03)
+                    children[1].wait()
+                elif change == "deadline":
+                    clock[0] += 0.03
                 return False
 
         monkeypatch.setattr(service, "native_client", lambda reference: (Client(), identities[1]))
@@ -299,7 +303,13 @@ def test_dead_view_still_requires_live_backend_and_remaining_deadline(
             NativeSession("opencode", key.session_id, workspace.work, enrollment=enrolled),
             0.01 if change == "deadline" else 1,
         )
-        assert service.WitnessAdapter().probe(request).available is None
+        result = service.WitnessAdapter().probe(request)
+        assert len(calls) == 1 and calls[0][:2] == (key.session_id, workspace.work)
+        assert 0 < calls[0][2] <= request.timeout
+        assert children[0].poll() is not None
+        assert (children[1].poll() is not None) is (change == "backend-exited")
+        assert clock[0] == (0.03 if change == "deadline" else 0)
+        assert result.available is (False if change == "ready" else None)
 
 
 @pytest.mark.parametrize(

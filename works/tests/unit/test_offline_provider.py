@@ -11,7 +11,7 @@ from tests.support.offline_provider import Step, offline_provider
 pytestmark = pytest.mark.unit
 
 
-def request(provider, path, value, *, timeout=2, headers=None):
+def request(provider, path, value, *, timeout=None, headers=None):
     connection = http.client.HTTPConnection("127.0.0.1", provider.server_port, timeout=timeout)
     try:
         connection.request(

@@ -245,7 +245,7 @@ def test_other_python_process_holding_selected_sid_blocks_cold_launch(
     result = runtime.OwnedAdapter().probe(ProbeRequest(imported, 1))
     assert result.available is True and result.status == Activity.BUSY and not result.safe_queue
     holder.terminate()
-    holder.wait(timeout=1)
+    holder.wait()
     assert runtime.OwnedAdapter().probe(ProbeRequest(imported, 1)).available is False
     assert coordinator.exists() and writer.exists()
 

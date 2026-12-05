@@ -343,7 +343,7 @@ def test_successor_or_core_changes_after_writer_check_refuse_without_repair(
             monkeypatch.setattr(owned, "endpoint_identity", lambda path: "replacement")
         else:
             state.child.terminate()
-            state.child.wait(timeout=1)
+            state.child.wait()
 
     state.changed = change
     result = adapter(state).probe(ProbeRequest(state.old, 1))

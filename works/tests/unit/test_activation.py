@@ -1893,7 +1893,7 @@ def test_legacy_successor_cannot_overflow_retained_activation_proofs(
     before = path.read_bytes()
     dead = psutil.Process(old.owner.process.pid)
     dead.terminate()
-    dead.wait(timeout=2)
+    dead.wait()
     child = processes.spawn(
         [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
     )

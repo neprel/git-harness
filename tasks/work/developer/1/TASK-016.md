@@ -1280,3 +1280,35 @@ Expectednextfullcounts4822Mac4816Linux; Native12each unchanged. No Native/push/
 newCI/Release/pair/publication. WholeTASK016 WORK/unaccepted; failedRelease38b and
 all prior failed/transitional evidence remain qualified. Original source review
 requested next; manager alone chooses subsequent hosted run after acceptance.
+
+
+### Coherent functional-state source review31f — reviewer/1: corrections required
+
+Exact31f149bf stillhas ordinarydeathwait fixture1/2s limits in activation,
+Codexownedruntime/handoff, OpenCodewitness; positivewirehelper HTTP2s; witness
+real.03sleep/.01budget without intendedboundaryproof. [Concrete locations,
+requirements and independentverification](../../../../probes/TASK-016/functional-waits/README.md).
+Own286focusedPASS/Ruff337/mapsPASS; full7ceb reportXML/coveragehashes verified,
+Mac4818/Linux4812/0FES/>85branch. Final31f only2productdelta/111runtimeunchanged
+verified. Earlierbootstrap/holder/prose/ASTfindingsclosed; CIreuse noadditional
+sourceblocker found. Wholecoherentsource notaccepted; TASK016WORK/originalexecutor
+andreviewer retained. Correctremainingpatterns+affectedfocusedchecks only; no
+redundantfullsuite absentnewfailure/concern. No reviewerNative/push/Release.
+
+
+### Developer/1: b68e554c R6 corrections implemented, focused verification
+
+Removed remaining ordinary death-wait1/2s limits in activation, Codex runtime/
+handoff and OpenCode witness. Same-pattern forced-exit observation in owned_launch
+also awaits actual death after the specified product0.2s stop operation. Successful
+wire helper now has timeoutNone; intentional timeout fault stays explicit. Witness
+budget0.01 remains product behavior: controlled activation.Budget clock advances
+ONLY inside the one observed Client.busy call, with SID/cwd/positive remaining
+allowance, original view-dead/backend-live-or-dead assertions and new ready/offline
+control. Its normal mock socket no longer adds a1s read expiry. No runtime edits.
+Mac affected six files344PASS8.16s; Ruff337/map/staticselectionPASS. A transient
+uncommitted assertion replacement touched an earlier test and yielded1F70P; scoped
+repair restored it, then witness/wire71P and final344P. Not passing evidence.
+Exact corrected-source Linux focused check and original re-review next; no unrelated
+full replay (per reviewer). Preserve peer formal task append. TASK016WORK, noNative/
+push/CI/Release/pair/publication; prior full7ceb and31f records retain their scope.
