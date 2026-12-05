@@ -1,3 +1,19 @@
+CURRENT TASK016 fc25647517275037 WHOLEFINALREJECTED: ownerCANCEL confirmed,
+11jobsP/Mac3112F/LinuxNativecancelled. ci-fc256-final-independent-review.md/json.
+Own12ZIP20reports13rawhashes/pins/counts/5portable29 verified; MacNative12Pcycle
+114.90/Linux9completedP(Agy/cycleREPORTSMISSING)qualified/incomplete/no causes
+inferred. PublicationBLOCKED/TASKWORK. MYconditionalSAVEbug fixedbyMISSING12
+unwrittenraw recovery40166 COMPLETE: eachEXACTretainedoriginalSHA/len; savedMac
+ZIPneverrefetched, originalscript+collected.jsonpreserved; wrong13saved/APIexit
+claimscorrectedtobothpeers. CacheFINALIZED/tmp/task016-review-ci-47517275037
+NEVERrerunANYcollector. DeveloperLOCAL20export/sealpending/readycachetold.
+Need20BYTEcomparethenfinalsupplement. No observeractive (15155EXITED).
+PendingR6categorysourcebab54442 vs523 TOTAL25test/helperfiles, fullMac4825P
+129.69/>85branch, LinuxGitcachebuild after762environment14F requiredGitmissing;
+originalformalpacketawaitLinux/verification. Readonlysourcecontinued; wireLock
+exactpositive.01/blockingassert closesearlyfinding onsource; reload/provider
+stagesaddressed. No newNative/CI/tagpublish/pushbyreviewer. Owncommitnoticesnext.
+
 CURRENT TASK016 fc25647517275037 ENDEDCANCELLED: OWNERexplicitlycancelled per
 manager, no cancellationcause/infra/productinvestigation. Actual11jobsSUCCESS,
 Mac3112FAIL, LinuxNativeCANCELLED. Wholeobserver15155EXITED/collectorFINALIZED
