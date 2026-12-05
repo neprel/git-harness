@@ -44,3 +44,39 @@ https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/
 Owner-reported Pending Publisher is not an independently verified PyPI account
 setting, nor a project-name reservation. First successful publication creates the
 project and converts the publisher; name ownership must still be checked.
+
+## Original independent source acceptance52380322
+
+Reviewer/1 accepts exact523803220918bdb0df45930bdf1c837a6beaf79c source in this
+focused scope, against owner-authorized currentR9/specPUBLISHING63ade4a1.
+Verified EXACTfour product paths versus ae983: publishjob removes only1.0.0
+exclusion; verifier removes only1.0.0 rejection; tests exercise1.0.0/1.0.1 with
+matchingtag and existingversion refusal; product guide uses Pending Publisher.
+All111 runtime bytes, dependencies/version and remaining workflow guards unchanged.
+Manual dispatch remains build-only for tag-like refs; tagged publication requires
+exactSHA latesteligibleCI/effective13success, identity/ancestry/owner guards, build/
+29distributionchecks and same-run artifact. Publish remains OIDC-only/download-
+only, pinnedPyPA/attestations/no checkout/rebuild/skip-existing.
+
+Own exact gitarchive snapshot pointer/tmp/task016-review-first-publish-location,
+uvlocked isolated environment:163PASS2.05s on Mac and163PASS1.05s on Linux in
+existing35d7 ordinaryimage, readonlysnapshot/networknone/init/capdropALL/UID1000/
+umask022/2CPU/2GiB/pids256/testrootonlyPYTHONPATH/uvlockednosync, --rm. Same focused
+command above; Ruff/check+format337 PASS. No Native clients or full-suite replay.
+Earlier e0d focused/full7ceb source qualifications remain unchanged; expected
+4825Mac4819Linux/12Nativeeach are not executed finalsource counts.
+
+Independent readonly GitHub configuration checks observed pypi customtagv*ONLY,
+no reviewers/wait timer, adminbypassfalse; mainprotected existing13CIcontexts,
+forcepush/deletefalse, enforce_adminsfalse. No reviewer settings mutation.
+Primary PyPI guide linked above confirms firstuse projectcreation/conversion and
+no namereservation. Actual Pending Publisher remains owner-reported accountstate,
+not independently verified by public API or inferred from project absence.
+
+No source blocker to manager selecting a coherent newhead normalCI AFTER current
+ae983CI47515941004 finishes (avoid cancel-in-progress). The active ae983 run is
+NOT523source proof. Standard firstpublication is owner-authorized; manualfirst
+requirements in older reviews are historical/superseded. TASK016 remainsWORK
+until finalexactcommit gates/artifacts/publication-result verification. Current
+old38bReleaseFAIL/no pair preserved. No reviewer push/dispatch/tag/publication/
+account change. OwnerLICENSE unchangedfac6b5d1 and peer changes preserved.

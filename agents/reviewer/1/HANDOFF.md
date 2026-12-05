@@ -1,3 +1,19 @@
+CURRENT TASK016 exact52380322 firstTrustedPublication SOURCE/focusedACCEPT:
+probes/TASK-016/first-trusted-publication/READMEappend. Fourproductdeltaonlyvs
+ae983/verifier+workflowfirst1.0exceptionsremoved/test1.0+1.0.1+guide. Manual
+buildonly/exactCI/effective13/identityancestry/owner/OIDC/downloadonlytestedpair/
+existingversionrefusal unchanged/111runtime-deps-versionexact. OwnMac163P2.05
+Linux163P1.05/Ruff337; externalexactarchivepointer/tmp/task016-review-first-publish-
+location, sharedisolatedenv prior. Linuxordinary35d7readonly/networknone/init022/
+UID1000/testrootonly/uvnosync --rm. No Native/fullsuite/dispatch. CurrentR963ade
+read; primaryPyPIdocpendingcreation+noreservationverified; readonlyGitHubpypi
+customtagv*only/noreviewwait/adminbypassfalse/main13checks/no force-deletechecked.
+PendingPublisheraccountownerreportonly. Managerwaitcurrentae98347515941004
+(last12P/MacNativeactive) BEFOREnewcoherentpushduecancelinprogress; sameobserver
+59797OWNScollection, CHECKsession/cacheNEVERrerun. ae983NOT523proof. Old38bFAIL/
+no pair/TASKWORK; ownerstandard1.0publicationauthorized historicalmanualfirst
+superseded. TaskappendUNSTAGEDpeerinclude/owncommitnoticesnext.
+
 CURRENT TASK016 OWNERpublicationsteering via manager: PendingTrustedPublisher
 added, standardpublicationINCLUDING1.0.0 authorized; prior manualfirst/no-tag
 prohibition SUPERSEDED. ManagerupdatesR9/task; developerfirstversionexception/
