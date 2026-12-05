@@ -25,7 +25,7 @@ Finalize documentation, compatibility table, licenses, build and install tests. 
 - [ ] All release gates pass or blockers explicitly reported.
 - [ ] Wheel includes executable plugins/extensions and license notices. No JSON hook templates.
 - [ ] PyPI name checked; clean install verified.
-- [ ] Prepare exact tested artifacts for the owner's manual first publication; after that, document Trusted Publishing setup for automatic subsequent version-tag releases. Agents do not perform the initial upload.
+- [ ] Publish the exact tested wheel and sdist through the standard version-tag/Trusted Publishing workflow, including the owner-authorized initial 1.0.0 release. Verify the public version and clean installation.
 
 - [ ] Verify that all harness-local integration resources are included in the wheel and can be installed from it.
 
@@ -33,8 +33,8 @@ Finalize documentation, compatibility table, licenses, build and install tests. 
 
 - [ ] CI passes on the required Linux/macOS Python matrix and the same native functional gates on both platforms. Record compatibility evidence and limitations.
 - [ ] Verify requirement-to-test map and at least 85% branch coverage. Verify wheel and sdist clean-install smoke tests.
-- [ ] Verify release workflow build-only dry run and artifact handoff. Verify OIDC permission separation and nonpublishing bootstrap/build-only paths without publishing; subsequent configured version tags publish automatically without a required manual environment approval.
-- [ ] Give the owner the exact repository and workflow values for PyPI Trusted Publishing. List manual actions. Do not create a release tag or publish.
+- [ ] Verify release workflow identity, build/install checks, exact artifact publication and OIDC permission separation. Manual dispatch stays build-only; configured version tags, including 1.0.0, publish automatically without a required manual environment approval.
+- [ ] Document exact repository/workflow/publisher values and report any remaining owner actions. Manager coordinates the authorized release tag and publication after independent review and successful exact-commit CI.
 
 ## Execution
 
@@ -1356,3 +1356,44 @@ Priorfull7ceb/focused31f/oldfailedrecords retainexactscope; no finalfullsuite or
 Native/hostedproof inferred. TASK016WORK/unaccepted pendingmanagerselectednewhead
 normalCI thenbuildonlyexactpair+ownerhandoff. No reviewerpush/Native/dispatch/
 tag/publish; no old38bretry/failurebypass.
+
+
+### Owner timing clarification coherent head normal CI selected
+
+Manager pushed exactae983cdb7ce7630835ca3af3f6f1d37a3ecc9330; works/.github
+identical accepted e0d43756 (reviewb932a2da), fullchecked7ceb/31f scopes plus
+current344focusedbothOS retained. NormalpushCI47515941004 exacthead/event
+verified queued; no manualduplicate. Functional fixture command/phase/controller/
+aggregate watchdog layers and short walltime SLAs removed; await semantic states/
+events. Specified producttimeouts and ownership/admission/no-retry/history/normal
+exit/cleanup checks remain; only overallCIjob watchdog and actualerrorcleanup
+escalation. Deadline tests use controlledtime/explicitIOboundaries. Release now
+verifies latesteligible exactSHA CI/effective13success, no secondfullCIexecution.
+Expected4823Mac/4817Linux/12NativeeachOS. Fresh once-only13job/22report collector,
+original independent exactgate assessment. OldfailedRelease38b/no pair preserved;
+newheadgreenCI required before newbuildonlyRelease. No Nativeprobes/tag/publication
+or accountchanges; ownerAGENTS/LICENSE untouched.
+
+
+### Owner authorizes standard publication including first version — manager/1, 2026-12-05
+
+Owner: “добавил. тогда можно публиковать все по стандартному процессу включая первую версию”.
+The owner added the Pending Trusted Publisher and authorizes standard publication
+including 1.0.0. This supersedes historical manual-first, no-tag/no-publication
+instructions below; preserve them as history. Apply current FEATURE-011 R9.
+Developer removes only the first-version exception and updates related tests/docs;
+original reviewer checks the coherent change. Manager coordinates necessary
+existing release setup, one reviewed exact-commit CI, then v1.0.0 and standard
+Release. Manual dispatch remains build-only; no extra first-release dry run.
+Preserve exact-CI, identity, tested-artifact, OIDC and existing-version checks.
+Current ae983 CI evidence remains scoped to its actual source, not the new head.
+
+
+### Standard release GitHub setup — manager/1, 2026-12-05
+
+Within the owner's standard-release authorization, created `pypi` environment:
+version-tag policy `v*` only, no required reviewer/wait, admin bypass disabled.
+Protected `main` with the 13 existing required CI job names; force-push/deletion
+prohibited. No new checks, secrets, workflow or approval layer. Existing admin
+maintenance access retained. GitHub API readback confirmed configuration.
+PyPI Pending Publisher setup is owner-confirmed; no account credentials accessed.

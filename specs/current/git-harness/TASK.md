@@ -5,10 +5,10 @@ TASK-015 is independently accepted at reviewed28d16dd2: twenty synthetic Core/
 codec combinations, valid per-adapter native proofs and the qualified all-five
 native cycle. TASK-018 is independently accepted e2527084, including successful hostedCI and
 tested build-only distributions. TASK-016 is assigned for final1.0.0 documentation,
-artifact verification and owner handoff; publication remains an owner action.
+artifact verification and owner-authorized standard publication including 1.0.0.
 TASK-028 is independently accepted at32fb2335 for native Linux/macOS parity;
 CHANGE-011 is synchronized and archived. TASK-016 proceeds with exact final CI,
-build-only release verification and owner artifact handoff. Existing evidence
+standard version-tag release verification and publication. Existing evidence
 keeps its recorded scope.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.

@@ -2223,3 +2223,44 @@ removes obsolete fixture timing layers without a new abstraction; original
 independent review before coherent push. This supersedes earlier manager requests
 to preserve arbitrary fixture15/18/20/35/65/aggregate sub-watchdogs. Current known
 failedRelease remains failed; selected exact-CI result reuse continues.
+
+
+### Owner timing clarification coherent head normal CI selected
+
+Manager pushed exactae983cdb7ce7630835ca3af3f6f1d37a3ecc9330; works/.github
+identical accepted e0d43756 (reviewb932a2da), fullchecked7ceb/31f scopes plus
+current344focusedbothOS retained. NormalpushCI47515941004 exacthead/event
+verified queued; no manualduplicate. Functional fixture command/phase/controller/
+aggregate watchdog layers and short walltime SLAs removed; await semantic states/
+events. Specified producttimeouts and ownership/admission/no-retry/history/normal
+exit/cleanup checks remain; only overallCIjob watchdog and actualerrorcleanup
+escalation. Deadline tests use controlledtime/explicitIOboundaries. Release now
+verifies latesteligible exactSHA CI/effective13success, no secondfullCIexecution.
+Expected4823Mac/4817Linux/12NativeeachOS. Fresh once-only13job/22report collector,
+original independent exactgate assessment. OldfailedRelease38b/no pair preserved;
+newheadgreenCI required before newbuildonlyRelease. No Nativeprobes/tag/publication
+or accountchanges; ownerAGENTS/LICENSE untouched.
+
+
+### Current owner authorization: standard first publication
+
+2026-12-05 owner added Pending Trusted Publisher and authorizes the standard
+publication process INCLUDING1.0.0. Previous manual-first/no-tag/no-publication
+restrictions are superseded. Current FEATURE-011R9/TASK016/plan/PUBLISHING updated.
+Developer removes first-version guards/docs/tests; original reviewer verifies.
+Manager owns necessary existing R9 GitHubsetup, reviewed coherent push/oneCI,
+then v1.0.0/tag-triggered Release/publicPyPIverification. No additional approval
+or manual-first/dry-run gate needed. Currentae983 CI still running at handoff;
+collect exactevidence but newpublisher-sourcehead needs its ownCI.
+GitHub readAPI: pypi environment absent/main unprotected before setup.
+Owner AGENTS/LICENSE remain untouched.
+
+
+### Standard release GitHub setup — manager/1, 2026-12-05
+
+Within the owner's standard-release authorization, created `pypi` environment:
+version-tag policy `v*` only, no required reviewer/wait, admin bypass disabled.
+Protected `main` with the 13 existing required CI job names; force-push/deletion
+prohibited. No new checks, secrets, workflow or approval layer. Existing admin
+maintenance access retained. GitHub API readback confirmed configuration.
+PyPI Pending Publisher setup is owner-confirmed; no account credentials accessed.
