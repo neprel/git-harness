@@ -1694,8 +1694,8 @@ replay/capability/task completion. Full adapter/remaining actual gates continue.
 Owner approved CHANGE-010 implementation2026-11-30 and prioritized Antigravity
 before route execution. Assigned developer/1 and original reviewer/1. Applicable
 approved requirements:
-[CHANGE-010](../../../specs/changes/CHANGE-010-antigravity-cli/CHANGE.md) and
-[FEATURE-012](../../../specs/changes/CHANGE-010-antigravity-cli/FEATURE-012.md).
+[CHANGE-010](../../../specs/archive/CHANGE-010-antigravity-cli/CHANGE.md) and
+[FEATURE-012](../../../specs/archive/CHANGE-010-antigravity-cli/FEATURE-012.md).
 
 Implement `antigravity` for real existing interactive `agy` sessions in tmux and
 ordinary terminal windows. Use works/ for product code/commands and

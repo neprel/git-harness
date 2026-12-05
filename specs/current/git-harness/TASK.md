@@ -1,15 +1,14 @@
 # Implementation graph
 
-TASK-026 is independently accepted; current FEATURE-012 defines Antigravity.
-TASK-015 is independently accepted at reviewed28d16dd2: twenty synthetic Core/
-codec combinations, valid per-adapter native proofs and the qualified all-five
-native cycle. TASK-018 is independently accepted e2527084, including successful hostedCI and
-tested build-only distributions. TASK-016 is assigned for final1.0.0 documentation,
-artifact verification and owner-authorized standard publication including 1.0.0.
-TASK-028 is independently accepted at32fb2335 for native Linux/macOS parity;
-CHANGE-011 is synchronized and archived. TASK-016 proceeds with exact final CI,
-standard version-tag release verification and publication. Existing evidence
-keeps its recorded scope.
+All 28 tasks are independently accepted. TASK-016 was accepted at 890ce2b8
+after publication of `git-harness 1.0.0`: exact-commit CI 47522825603 and
+Release 47524966710 passed, and the public wheel/sdist and clean installation
+were independently verified. The release tag `v1.0.0` points to
+`fb58d681d99ea7d0ae147cf4567ad5671873393c`.
+
+TASK-028 accepts Linux/macOS parity in its recorded pins and modes. CHANGE-010
+and CHANGE-011 are synchronized and archived. Earlier evidence retains its
+original scope; no universal native pairwise support claim is added.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 
@@ -141,7 +140,7 @@ remain limited to actual verified platforms; all-route integration is TASK-015.
 
 TASK-024 is accepted and CHANGE-005 is archived. The owner's own-log clarification
 is in FEATURE-004 and TASK-006; that policy blocker is resolved. Task metadata remains authoritative. Accepted Antigravity requirements are in
-current FEATURE-012; related local TASK-015 integration is accepted. CHANGE-010
-remains open until finalTASK-016 is independently accepted. Its reviewed
-verification refinement is owner-approved: twenty synthetic combinations plus
+current FEATURE-012; related TASK-015 integration and final TASK-016 release
+are independently accepted. CHANGE-010 is archived. Its reviewed verification
+refinement is owner-approved: twenty synthetic combinations plus
 native per-adapter/all-five-cycle proofs, not twenty native pair runs. Local integration evidence does not establish hosted native or release support.

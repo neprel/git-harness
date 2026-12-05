@@ -2,7 +2,9 @@
 
 Current requirements synchronized from owner-approved CHANGE-010 after
 independent TASK-026 acceptance (2026-12-01). Native support is limited to the
-verified version/platform/modes below; integration and release gates remain open.
+verified version/platform/modes below. Related integration and release gates
+are independently accepted through TASK-015, TASK-028 and TASK-016; CHANGE-010
+is archived after the 1.0.0 publication.
 
 ## R1 - Interactive sessions and identity
 

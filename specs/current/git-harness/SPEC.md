@@ -113,7 +113,7 @@ The package MUST NOT make LLM calls. The receiving harness can use inference to 
 
 ## Status
 
-Target specification for implementation. Adapter support is subject to native integration tests. See SOURCES.md for reference material and TASK.md for task dependencies.
+Released as `git-harness 1.0.0` on 2026-12-05 after independent TASK-016 acceptance. Adapter support retains the verified versions, platforms and configured modes above. See SOURCES.md for reference material and TASK.md for task dependencies and release evidence.
 
 ## Defaults
 

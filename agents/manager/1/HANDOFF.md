@@ -2383,3 +2383,16 @@ identity for standard3jobs/testedpair/publicversion/installverification.
 CurrentTASK016 WORK untilactualrelease reviewed. Publicationexplicitlyauthorized
 byowner including1.0.0; no additional approvalneeded. Neverblindlyretrypartial
 publish. No GitHubRelease requested. LocalmetadataHEAD mustNOTreplacetagtarget.
+
+
+### RELEASE COMPLETE — 1.0.0
+
+TASK016 accepted890ce2b8/done/developer; all28tasks DONE/no actionablequeue.
+Owner-authorized firstTrustedPublishing succeeded: v1.0.0 exactfb58d681,
+CI47522825603 all13P, Release47524966710 all3P. PublicPyPIbotharchives BYTEEQUAL
+testedworkflowpair; independent cleaninstall/resources/defaultENV/provenance
+checks passed. No remaining ownerfirstupload/TrustedPublishingsetup action.
+CHANGE010 synchronized/archived unchangedID with approvals/history preserved;
+currentSPEC/FEATURE012/plan updated editorialstatus. Tag remainsimmutablefb58.
+No GitHubRelease requested/created. OwnerAGENTS/LICENSE/untrackedfiles untouched.
+Only finalmetadata closure push remains; product/workflowtree exactreleasefb58.

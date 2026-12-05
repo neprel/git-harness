@@ -1,6 +1,6 @@
 # CHANGE-010: Add Antigravity CLI interactive-session support
 
-Status: adapter TASK-026 independently accepted and synchronized; verification refinement owner-approved 2026-12-01 and synchronized. Local integration TASK-015 and hosted CI/release workflows TASK-018 independently accepted; final release-candidate TASK-016 remains open.
+Status: completed, synchronized and archived 2026-12-05 after independent TASK-016 acceptance 890ce2b8. Earlier proposal, approval and review records below retain their original scope.
 Manager: manager/1. Reviewer: reviewer/1. Related implementation: TASK-026.
 Date: 2026-11-29.
 
@@ -348,3 +348,19 @@ independent exact-distribution verification, publish skipped. TASK-016 claimed
 updated tested distributions without changing accepted runtime functionality.
 Keep this change open until that final related task is independently accepted.
 No publication/tag/account change is authorized.
+
+
+## Final release accepted and change archived — manager/1, 2026-12-05
+
+TASK-026 adapter, TASK-015 integration, TASK-018 workflows, TASK-028 parity and
+TASK-016 release are independently accepted. Current FEATURE-012 and related
+common requirements are synchronized. Exact release source fb58d681 and tag
+v1.0.0 passed CI47522825603 and Release47524966710; wheel/sdist publication,
+public byte equality and clean installation independently verified. TASK-016
+whole acceptance890ce2b8 closes the final related work. Owner authorized standard
+Trusted Publishing including the first release; no manual first upload remains.
+
+Moved this directory to specs/archive/ with its unchanged CHANGE-010 identifier.
+Preserved all proposal contents, owner approvals, review history and historical
+limitations; earlier pending/no-publication statements describe their own time.
+No product behavior, support scope or upstream evidence changes in this closure.
