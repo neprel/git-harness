@@ -1,0 +1,29 @@
+{
+  "version": "1.5.20",
+  "platform": "darwin",
+  "architecture": "x86_64",
+  "data_sha256": "3fb6ce2be2e39af040edb59e80ad8e975e2d9a6eba7892f99741f5543bfdc86d",
+  "data_bytes": 239817072,
+  "data_mode": "0600",
+  "existing_data_only_no_download_execution": true,
+  "embedded_reference_excerpt_offset": 75345791,
+  "embedded_reference_excerpt": "-   **Exit**: `Ctrl+D Ctrl+D` (or `/exit` or `/quit`).",
+  "confirmation_format_offset": 72995262,
+  "confirmation_format": "press %s again to exit",
+  "approved_pin_source": "works/tests/native/antigravity/pin-macos-x64.json",
+  "source_bytes_unmodified": true,
+  "no_actual_Native_invocation": true,
+  "historical_failure_cause_proved": false,
+  "candidate_for_manager_selection": "reuse existing Cycle.enter(name,actions,seen,/exit,until,paste=False), same original exit0/owner/history/cleanup gates; existing allowedkey and exactpin documented exit, no confirmation guard weakening",
+  "compiled_command_method_names": {
+    "Name": 114178066,
+    "Aliases": 114178135,
+    "Description": 114178207,
+    "Execute": 114178283
+  },
+  "compiled_method_bodies_not_interpreted": true,
+  "manager_selected_method": "existing Cycle.enter /exit,paste=False",
+  "historical_TASK026_reason": "initialized-sidecar-results.md: typed /exit, old composer_candidate rejected slash-menu/footer BEFORE Enter; no normal command-dispatch failure established",
+  "selected_by_manager_native_message_TASK016": true,
+  "no_claim_of_executed_native_exit_or_method_body_semantics": true
+}

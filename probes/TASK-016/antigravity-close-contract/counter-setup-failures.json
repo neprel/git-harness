@@ -1,0 +1,7 @@
+{
+  "initial_missing_server_stub": "AttributeError before cycle wait; finally closed owned child/renderer",
+  "actor_raw_source_escape_corrected_before_final_runs": true,
+  "negative_forcedcleanup_counter_double_closed_master": "OSError badFD after first close had already reaped child/removed renderer; added local closed tracker",
+  "product_oracles_or_controls_relaxed": false,
+  "all_final_mac_cases_pass": true
+}

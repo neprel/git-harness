@@ -1,0 +1,126 @@
+{
+  "cases": [
+    {
+      "mode": "normal",
+      "error_type": null,
+      "writes": [
+        "/exit",
+        "\r"
+      ],
+      "observed_exit": 0,
+      "close_actions": [
+        "typed",
+        "echo observed",
+        "Enter sent"
+      ],
+      "owned_child_reaped": true,
+      "private_renderer_absent": true,
+      "counter_negative_cleanup_not_acceptance": true
+    },
+    {
+      "mode": "delayed",
+      "error_type": null,
+      "writes": [
+        "/exit",
+        "\r"
+      ],
+      "observed_exit": 0,
+      "close_actions": [
+        "typed",
+        "echo observed",
+        "Enter sent"
+      ],
+      "owned_child_reaped": true,
+      "private_renderer_absent": true,
+      "counter_negative_cleanup_not_acceptance": true
+    },
+    {
+      "mode": "chunked",
+      "error_type": null,
+      "writes": [
+        "/exit",
+        "\r"
+      ],
+      "observed_exit": 0,
+      "close_actions": [
+        "typed",
+        "echo observed",
+        "Enter sent"
+      ],
+      "owned_child_reaped": true,
+      "private_renderer_absent": true,
+      "counter_negative_cleanup_not_acceptance": true
+    },
+    {
+      "mode": "slash-menu",
+      "error_type": null,
+      "writes": [
+        "/exit",
+        "\r"
+      ],
+      "observed_exit": 0,
+      "close_actions": [
+        "typed",
+        "echo observed",
+        "Enter sent"
+      ],
+      "owned_child_reaped": true,
+      "private_renderer_absent": true,
+      "counter_negative_cleanup_not_acceptance": true
+    },
+    {
+      "mode": "missing-echo",
+      "error_type": "TimeoutError",
+      "writes": [
+        "/exit"
+      ],
+      "observed_exit": -9,
+      "close_actions": [
+        "typed"
+      ],
+      "owned_child_reaped": true,
+      "private_renderer_absent": true,
+      "counter_negative_cleanup_not_acceptance": true
+    },
+    {
+      "mode": "nonzero",
+      "error_type": "AssertionError",
+      "writes": [
+        "/exit",
+        "\r"
+      ],
+      "observed_exit": 7,
+      "close_actions": [
+        "typed",
+        "echo observed",
+        "Enter sent"
+      ],
+      "owned_child_reaped": true,
+      "private_renderer_absent": true,
+      "counter_negative_cleanup_not_acceptance": true
+    },
+    {
+      "mode": "forced-cleanup",
+      "error_type": "AssertionError",
+      "writes": [
+        "/exit",
+        "\r"
+      ],
+      "observed_exit": 0,
+      "close_actions": [
+        "typed",
+        "echo observed",
+        "Enter sent"
+      ],
+      "owned_child_reaped": true,
+      "private_renderer_absent": true,
+      "counter_negative_cleanup_not_acceptance": true
+    }
+  ],
+  "Native_invocations": 0,
+  "actual_current_Cycle_enter_wait_close_and_View_Renderer": true,
+  "same_accepted_input_and_exit_oracles": true,
+  "counter_remaining_cap": 1,
+  "actual_fixture_bounds_changed": false,
+  "historical_CI_cause_proved": false
+}

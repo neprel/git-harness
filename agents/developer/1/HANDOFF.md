@@ -1,3 +1,23 @@
+# CURRENT TASK016 Agyexit source304 VERIFIED; ORIGINALreview next
+
+Source304f8704f760b060ad29da90b1b5bcb29ba91815 onlycyclecloseAgybranch: documented
+/exit via existingenter,pasteFalse, commonexit0/noforce/owners/historytail exact.
+probes/TASK-016/antigravity-close-contract/README+verification/sourcecontrols:
+Mac242P7.26/Linux242P6.72/0skip;eachOS7realordinaryPythonPTY/View/Renderer/Cycle
+actors positive/delay/chunk/slashmenu; missingechoNOEnter/nonzero/forceREFUSE,
+allreaped/privateRenderersabsent. CleanLinux304/sourcehash/runtime111accepted334e
+wheel equal, init/networknone/022/UID1000/containerremovedabsent. Ruffformat334/mapP,
+collection4812/4806/Native12eachOS unchanged. No Native/fullsuite/build/retry/Release.
+ExactpinMacDATA3fb6ce2b readonlyembeddedref75345791 supports/exit or/quit; compiled
+exitCommand Name/Aliases/Description/Execute symbolsfacts, NOTbody/dispatchproof.
+TASK02692986a6 oldslashmenu failed BEFORECR (oldcomposerfilter), notactual/exit
+refusal; preserved. Countersetupserver/escapes/doubleclose correctedonlyprobe.
+Not historicalCtrlDcauseproof/Nativeexitacceptance. Originalcoherentreview before
+managernexthead/ONECI. Currentaeb47497300195 FAIL independentlya5177e5c/22byteequal:
+all6portableP/Linux12NativeP/Mac11componentsP+cycle1F firstCtrlDconfirmation.
+AlloldcollectorsFINALIZED NEVERexecute; no activechecks/containers. OwnerAGENTS/
+LICENSEfac6/managerHANDOFF untouched; TASK016WORK/releaseopen.
+
 # CURRENT TASK016 aebCI FINALFAIL savedONCE; soleAgycycle -> ORIGINALreview
 
 Run47497300195/exactaeb9bc47 final13jobs12SUCCESS/soleMacNativeFAIL. Packet

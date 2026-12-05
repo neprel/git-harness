@@ -1,0 +1,24 @@
+{
+  "container": "de8542a031d8d8e36b924f6d22a14528e4551221b6008831794067cb6a1fce33",
+  "head": "304f8704f760b060ad29da90b1b5bcb29ba91815",
+  "removed_absent": true,
+  "checks": [
+    {
+      "check": "focused",
+      "exit": 0
+    },
+    {
+      "check": "ordinary-counter",
+      "exit": 0
+    },
+    {
+      "check": "collection",
+      "exit": 0
+    }
+  ],
+  "Native_invocations": 0,
+  "network": "none",
+  "init": true,
+  "umask": "022",
+  "uid": 1000
+}

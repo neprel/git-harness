@@ -1,0 +1,43 @@
+{
+  "source": "304f8704f760b060ad29da90b1b5bcb29ba91815",
+  "baseline": "aeb9bc47a49f8b9cf1907b683b766005008477ef",
+  "Mac": {
+    "passed": 242,
+    "seconds": 7.26,
+    "skipped": 0
+  },
+  "Linux": {
+    "passed": 242,
+    "seconds": 6.72,
+    "skipped": 0
+  },
+  "ordinary_real_PTY_View_Renderer_Cycle_cases_each_OS": 7,
+  "profiles": [
+    "normal",
+    "delayed",
+    "chunked",
+    "slash-menu",
+    "missing-echo",
+    "nonzero7",
+    "forced-cleanup"
+  ],
+  "missing_echo_no_Enter": true,
+  "nonzero_and_forced_cleanup_refused": true,
+  "one_exit_write_and_one_Enter_no_CtrlD_in_positive_cases": true,
+  "all_owned_children_and_private_renderers_ended": true,
+  "source_hashes_equal_clean_archive": true,
+  "runtime_files_accepted_wheel_equal_current_source": 111,
+  "Linux_container_removed_absent": true,
+  "existing_normal_exit0_original_owner_history_prefix_no_forced_cleanup_gates_exact": true,
+  "existing_enter_and_all_other_module_code_exact": true,
+  "new_native_timeout_or_window": false,
+  "future_portable": {
+    "Mac": 4812,
+    "Linux": 4806
+  },
+  "Native_cases_each_OS": 12,
+  "new_Native_invocations": 0,
+  "historical_CI_cause_proved": false,
+  "Native_exit_acceptance_established": false,
+  "LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}

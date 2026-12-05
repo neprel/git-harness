@@ -1,0 +1,14 @@
+{
+  "baseline": "aeb9bc47",
+  "only_product_tree_file_changed": "works/tests/native/cycle_controller.py",
+  "source_sha256": "15aaef7d11580c346d639d704b2eb1879549d1840bedb0bbca2939a6522d7654",
+  "new_common_close_prefix_exact_old_nonAgy_branch": true,
+  "all_other_Cycle_methods_and_View_and_entire_module_exact": true,
+  "original_close_exit0_no_forced_cleanup_tail_exact": true,
+  "existing_enter_empty_input_echo_oneEnter_and_input_vocabulary_exact": true,
+  "all_other_harnesses_behavior_exact": true,
+  "runtime_workflow_provider_specs_pins_dependencies_deadlines_unchanged": true,
+  "Agy_original20empty_plus20confirmation_reservation_covers20empty_plus5echo": true,
+  "new_timeout_window_or_increase": false,
+  "historical_failure_cause_proved": false
+}
