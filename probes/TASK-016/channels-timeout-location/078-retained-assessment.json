@@ -1,0 +1,24 @@
+{
+  "run": 47493920789,
+  "head": "07864aff62663d63a61c60f3f29a1cfe995fb4cc",
+  "retained_Channels_timeout_fields": {
+    "timeout_command_kind": null,
+    "timeout_operation": null,
+    "timeout_limit_ms": null,
+    "timeout_caller_file": null,
+    "timeout_caller_line": null
+  },
+  "timeout_fields_present": 0,
+  "raw_log_marker_counts": {
+    "timed out after": 0,
+    "TimeoutExpired(": 0,
+    "timeout_command_kind": 0,
+    "timeout_limit_ms": 0
+  },
+  "artifact_members_are_only_closed_reports": true,
+  "source_Captured_error_has_cmd_timeout_but_Channels_observer_not_called": true,
+  "current_private_controller_report_not_uploaded": true,
+  "actual_command_and_timeout_recoverable": false,
+  "no_actual_payload_refetched": true,
+  "historical_cause_inferred": false
+}

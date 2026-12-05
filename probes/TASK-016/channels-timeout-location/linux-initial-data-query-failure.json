@@ -1,0 +1,9 @@
+{
+  "focused_and_both_counters_and_collection_all_exit_zero": true,
+  "final_source_hash_query_exit": 2,
+  "query_body_executed": false,
+  "reason": "forgot HOME on separate uv query: cache /.cache permission denied",
+  "original_container_removed_absent": true,
+  "tests_not_replayed": true,
+  "data_query_only_repeated_with_HOME": true
+}

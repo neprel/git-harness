@@ -1,0 +1,70 @@
+{
+  "cases": [
+    {
+      "stage": "baseline",
+      "profile": "positive-WAL",
+      "error_type": "GitHarnessError",
+      "target_recheck_calls": 0,
+      "elapsed_seconds": 0.6236026668921113,
+      "all_handler_threads_ended": true,
+      "all_owned_children_reaped": true
+    },
+    {
+      "stage": "baseline",
+      "profile": "remaining-lock",
+      "error_type": "AssertionError",
+      "target_recheck_calls": 0,
+      "elapsed_seconds": 0.7280470002442598,
+      "all_handler_threads_ended": true,
+      "all_owned_children_reaped": true
+    },
+    {
+      "stage": "baseline",
+      "profile": "expiry-recheck",
+      "error_type": null,
+      "target_recheck_calls": 0,
+      "elapsed_seconds": 0.07456924999132752,
+      "all_handler_threads_ended": true,
+      "all_owned_children_reaped": true
+    },
+    {
+      "stage": "current",
+      "profile": "positive-WAL",
+      "error_type": "GitHarnessError",
+      "target_recheck_calls": 0,
+      "elapsed_seconds": 0.6261525838635862,
+      "all_handler_threads_ended": true,
+      "all_owned_children_reaped": true
+    },
+    {
+      "stage": "current",
+      "profile": "remaining-lock",
+      "error_type": "AssertionError",
+      "target_recheck_calls": 0,
+      "elapsed_seconds": 0.4515350409783423,
+      "all_handler_threads_ended": true,
+      "all_owned_children_reaped": true
+    },
+    {
+      "stage": "current",
+      "profile": "expiry-recheck",
+      "error_type": null,
+      "target_recheck_calls": 0,
+      "elapsed_seconds": 0.057035834062844515,
+      "all_handler_threads_ended": true,
+      "all_owned_children_reaped": true
+    }
+  ],
+  "source_sha256": {
+    "baseline": [
+      "6d705799d65d993d6719be99f5cc0af2fd781028b3c60aad3abe8829edff87ac",
+      "69a6b5240a7a75c55414972bb02af612302c6051484a834e22c49182891cf12f"
+    ],
+    "current": [
+      "6d705799d65d993d6719be99f5cc0af2fd781028b3c60aad3abe8829edff87ac",
+      "69a6b5240a7a75c55414972bb02af612302c6051484a834e22c49182891cf12f"
+    ]
+  },
+  "Native_invocations": 0,
+  "historical_CI_cause_proved": false
+}

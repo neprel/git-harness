@@ -1,0 +1,56 @@
+{
+  "baseline": "07864aff",
+  "controls": [
+    {
+      "file": "works/tests/unit/test_opencode_cold.py",
+      "only_selected_test_functions_changed": [
+        "test_cold_read_passes_remaining_budget_to_real_exclusive_wal_lock",
+        "test_metadata_reads_committed_wal_without_writing_database_or_wal"
+      ],
+      "all_other_test_intent_unchanged": true
+    },
+    {
+      "file": "works/tests/unit/test_opencode_missing.py",
+      "only_selected_test_functions_changed": [
+        "test_adapter_attests_only_after_backend_origin_and_deadline_recheck"
+      ],
+      "all_other_test_intent_unchanged": true
+    },
+    {
+      "file": "works/tests/native/claude/channel_controller.py",
+      "only_optional_existing_timeout_observer_import_call_added": true,
+      "original_finally_and_error_success_gates_exact": true
+    },
+    {
+      "file": "works/tests/native/claude/channel_capsule.py",
+      "only_optional_existing_timeout_observer_import_call_added": true,
+      "original_finally_and_error_success_gates_exact": true
+    },
+    {
+      "file": "works/tests/native/claude/failure_projection.py",
+      "only_existing_known_command_classifier_and_caller_enum_extended": true,
+      "other_projection_fields_helpers_readers_limits_exact": true
+    },
+    {
+      "file": "works/scripts/run_native.py",
+      "only_two_existing_closed_enum_maxima_extended": true,
+      "report_selection_success_timeout_gates_and_quotas_exact": true
+    },
+    {
+      "file": "works/tests/unit/test_claude_timeout_projection.py",
+      "only_existing_parameter_vectors_extended_or_updated_to_new_known_enum": true,
+      "all_existing_test_bodies_unchanged": true
+    }
+  ],
+  "source_sha256": {
+    "works/tests/unit/test_opencode_cold.py": "dc4cbd5a63fb0fe256b45fe31d59ebb1c97eb9dcda63011a14a62ecd7dc4b510",
+    "works/tests/unit/test_opencode_missing.py": "553d1b698a9d1af8d576c0378847fb69519c830ff4441d0fb074b8a3c39eb705",
+    "works/tests/native/claude/channel_controller.py": "23b2cfbac9fee8e19405e7546ca413561d1fcec24f9d5a6736abb56874acaefc",
+    "works/tests/native/claude/channel_capsule.py": "e75e65a6bc9b3390e2afb2a278de22f0fff25f5c9f1546f3b3ab66fed579d4d4",
+    "works/tests/native/claude/failure_projection.py": "4f57c3cb335c0cf8d9ad778a0899bfe87745bd25f0db7cd2f59a673f3e73883e",
+    "works/scripts/run_native.py": "dd2e504a1fc32aa95ddd078be166c1ac292f0ad803030189b6c90fb699d92d3f",
+    "works/tests/unit/test_claude_timeout_projection.py": "571046b240f70e349498981e5a8a94cc66ef51f48790e41ede4cec80c76eebe8"
+  },
+  "protected_runtime_workflow_source_deadlines_input_native_oracles_provider_specs_dependencies_unchanged": true,
+  "new_native_invocations": 0
+}

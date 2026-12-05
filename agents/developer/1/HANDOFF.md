@@ -1,3 +1,23 @@
+# CURRENT TASK016 coherent3fc SOURCE VERIFIED; ORIGINALreview next
+
+Source3fc89312b5d6e1f39f6c83bdd40d4b004a95e243: 3samefamilytestcorrections
+(defaultpositiveWAL/stagedrealSQLite0.25+closedconnection/expiryATexactrecheck),
+existingobserve_timeout reusedcaughtChannelscontroller/capsule; knownprivate-u/
+parentkind3/caller4, samefields/stdout2enummaxima only. No Nativefix/oldcauseproof.
+probes/TASK-016/channels-timeout-location/README+verification/source7controls:
+Mac360P18.78/Linux360P24.23/0skip;eachOS6budget+6ordinaryroots4handlercontrols,
+allended. Collection4812/4806/Native12eachOS. Runtime111/source7equal accepted334e
+wheel/cleanLinux3fcarchive; init/networknone/022/UID1000/containersremovedabsent.
+InitialdataqueryHOME omitted; ONLYdataread repeated/no testreplay, bothcontainers
+removed. Initialmanual/varaliaslockedcounter invalid; correctedcanonicalroot+
+delay/phasecontrols6PASS, invalidrecordpreserved/qualified. Ruffformat334/map/depsP.
+Current078CI47493920789 fullFAIL independently36ded0e3/22byteequal: Mac312cold447F,
+MacChannelsTimeoutExpired1253/lastwait657checkpoint/actualcmdlimitunretained.
+Linux12NativeP/Mac11P1F/Codex119.43/cycle140.91; no historicalcauseclaim.
+All39/d7/f52/232/078collectorsFINALIZED NEVERexecute; no activechecks/containers.
+Originalreview beforemanager nexthead/ONECI; no developerNative/push/retry/Release.
+OwnerAGENTS/LICENSEfac6/managerHANDOFF untouched; TASK016WORK/releaseopen.
+
 # CURRENT TASK016 exact078 FINALFAIL savedONCE; testsstaging workauthorized
 
 Run47493920789/head07864aff final13jobs11P2F; packetprobes/TASK-016/hosted-main-078.

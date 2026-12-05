@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "kind": "renderer",
+      "mode": "normal",
+      "exception_type": null,
+      "timeout_facts": null,
+      "all_owned_children_reaped": true,
+      "nonpositive_timeout_never_acceptance": true
+    },
+    {
+      "kind": "renderer",
+      "mode": "nonzero",
+      "exception_type": "RuntimeError",
+      "timeout_facts": null,
+      "all_owned_children_reaped": true,
+      "nonpositive_timeout_never_acceptance": true
+    },
+    {
+      "kind": "renderer",
+      "mode": "stall",
+      "exception_type": "TimeoutExpired",
+      "timeout_facts": {
+        "timeout_command_kind": 1,
+        "timeout_operation": 2,
+        "timeout_limit_ms": 2000,
+        "timeout_caller_file": 3,
+        "timeout_caller_line": 321
+      },
+      "all_owned_children_reaped": true,
+      "nonpositive_timeout_never_acceptance": true
+    },
+    {
+      "kind": "controller-root",
+      "mode": "normal",
+      "exception_type": null,
+      "timeout_facts": null,
+      "all_owned_children_reaped": true,
+      "nonpositive_timeout_never_acceptance": true
+    },
+    {
+      "kind": "controller-root",
+      "mode": "nonzero",
+      "exception_type": null,
+      "timeout_facts": null,
+      "all_owned_children_reaped": true,
+      "nonpositive_timeout_never_acceptance": true
+    },
+    {
+      "kind": "controller-root",
+      "mode": "stall",
+      "exception_type": "TimeoutExpired",
+      "timeout_facts": {
+        "timeout_command_kind": 3,
+        "timeout_operation": 3,
+        "timeout_limit_ms": 1000,
+        "timeout_caller_file": 4,
+        "timeout_caller_line": 1
+      },
+      "all_owned_children_reaped": true,
+      "nonpositive_timeout_never_acceptance": true
+    }
+  ],
+  "actual_handlers_checked_with_optional_observer_failure": 4,
+  "Native_invocations": 0,
+  "new_subprocesses_only_ordinary_controlled_actors": true,
+  "historical_CI_cause_proved": false
+}

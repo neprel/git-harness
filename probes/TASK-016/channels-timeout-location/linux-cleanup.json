@@ -1,0 +1,28 @@
+{
+  "container": "09593bc47a89032345f09348932dccf28dcbdddb3b5a5f497decc1de9156a1e6",
+  "head": "3fc89312b5d6e1f39f6c83bdd40d4b004a95e243",
+  "removed_absent": true,
+  "checks": [
+    {
+      "check": "focused",
+      "exit": 0
+    },
+    {
+      "check": "budget-counter",
+      "exit": 0
+    },
+    {
+      "check": "timeout-counter",
+      "exit": 0
+    },
+    {
+      "check": "collection",
+      "exit": 0
+    }
+  ],
+  "Native_invocations": 0,
+  "network": "none",
+  "init": true,
+  "umask": "022",
+  "uid": 1000
+}

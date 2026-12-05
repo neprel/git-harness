@@ -1,0 +1,102 @@
+{
+  "cases": [
+    {
+      "stage": "baseline",
+      "profile": "positive-WAL",
+      "error_type": "GitHarnessError",
+      "target_recheck_calls": 0,
+      "error_frames": [
+        {
+          "line": 163,
+          "function": "<module>"
+        },
+        {
+          "line": 390,
+          "function": "test_metadata_reads_committed_wal_without_writing_database_or_wal"
+        },
+        {
+          "line": 85,
+          "function": "delayed_metadata"
+        },
+        {
+          "line": 48,
+          "function": "metadata"
+        },
+        {
+          "line": 120,
+          "function": "remaining"
+        }
+      ],
+      "elapsed_seconds": 0.6498813941143453,
+      "all_handler_threads_ended": true,
+      "all_owned_children_reaped": true
+    },
+    {
+      "stage": "baseline",
+      "profile": "remaining-lock",
+      "error_type": "AssertionError",
+      "target_recheck_calls": 0,
+      "error_frames": [
+        {
+          "line": 163,
+          "function": "<module>"
+        },
+        {
+          "line": 447,
+          "function": "test_cold_read_passes_remaining_budget_to_real_exclusive_wal_lock"
+        }
+      ],
+      "elapsed_seconds": 0.756725488929078,
+      "all_handler_threads_ended": true,
+      "all_owned_children_reaped": true
+    },
+    {
+      "stage": "baseline",
+      "profile": "expiry-recheck",
+      "error_type": null,
+      "target_recheck_calls": 0,
+      "elapsed_seconds": 0.05775412800721824,
+      "all_handler_threads_ended": true,
+      "all_owned_children_reaped": true
+    },
+    {
+      "stage": "current",
+      "profile": "positive-WAL",
+      "error_type": null,
+      "target_recheck_calls": 0,
+      "elapsed_seconds": 0.6392071390291676,
+      "all_handler_threads_ended": true,
+      "all_owned_children_reaped": true
+    },
+    {
+      "stage": "current",
+      "profile": "remaining-lock",
+      "error_type": null,
+      "target_recheck_calls": 0,
+      "elapsed_seconds": 1.1245891839498654,
+      "all_handler_threads_ended": true,
+      "all_owned_children_reaped": true
+    },
+    {
+      "stage": "current",
+      "profile": "expiry-recheck",
+      "error_type": null,
+      "target_recheck_calls": 1,
+      "elapsed_seconds": 0.058537574019283056,
+      "all_handler_threads_ended": true,
+      "all_owned_children_reaped": true
+    }
+  ],
+  "source_sha256": {
+    "baseline": [
+      "6d705799d65d993d6719be99f5cc0af2fd781028b3c60aad3abe8829edff87ac",
+      "69a6b5240a7a75c55414972bb02af612302c6051484a834e22c49182891cf12f"
+    ],
+    "current": [
+      "dc4cbd5a63fb0fe256b45fe31d59ebb1c97eb9dcda63011a14a62ecd7dc4b510",
+      "553d1b698a9d1af8d576c0378847fb69519c830ff4441d0fb074b8a3c39eb705"
+    ]
+  },
+  "Native_invocations": 0,
+  "historical_CI_cause_proved": false
+}

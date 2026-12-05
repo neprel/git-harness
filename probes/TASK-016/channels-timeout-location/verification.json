@@ -1,0 +1,38 @@
+{
+  "source": "3fc89312b5d6e1f39f6c83bdd40d4b004a95e243",
+  "baseline": "07864aff62663d63a61c60f3f29a1cfe995fb4cc",
+  "Mac": {
+    "focused_passed": 360,
+    "seconds": 18.78,
+    "skipped": 0,
+    "future_portable": 4812
+  },
+  "Linux": {
+    "focused_passed": 360,
+    "seconds": 24.23,
+    "skipped": 0,
+    "future_portable": 4806
+  },
+  "each_OS": {
+    "budget_vectors": 6,
+    "old_profiles": 3,
+    "current_profiles": 3,
+    "actual_ordinary_root_controls": 6,
+    "actual_Channels_handler_optional_observer_failure_controls": 4,
+    "all_owned_children_reaped": true
+  },
+  "source_controls": 7,
+  "source_hashes_equal_clean_archive": true,
+  "runtime_files_accepted_wheel_current_source_equal": 111,
+  "accepted_wheel_sha256": "334e67d27cf2fb40efb35daf03f609a4daf3e9faaa4c13b6b8eec4b28ddb0f09",
+  "all_containers_removed_absent": true,
+  "initial_query_HOME_failure_corrected_with_data_read_only_no_test_replay": true,
+  "Native_cases_each_OS_unchanged": 12,
+  "new_Native_invocations": 0,
+  "fullsuite_build_not_replayed": true,
+  "product_runtime_workflow_provider_input_oracles_quotas_deadlines_unchanged": true,
+  "only_existing_timeout_facts_and_two_known_enum_maxima_extended": true,
+  "actual_078_command_timeout_cause_NOT_recovered": true,
+  "historical_CI_causes_proved": false,
+  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}
