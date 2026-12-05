@@ -517,26 +517,8 @@ class Cycle:
             return None
 
     def close_normally(self, name, actions, seen, until):
-        if name == "antigravity":
-            self.wait(
-                name,
-                actions,
-                seen,
-                lambda frame: input_equals(self.view, frame, ""),
-                self.operation_deadline(20, until),
-            )
-            self.view.write(b"\x04")
-            self.wait(
-                name,
-                actions,
-                seen,
-                lambda frame: "press ctrl+d again to exit" in frame,
-                self.operation_deadline(20, until),
-            )
-            self.view.write(b"\x04")
-        else:
-            command = "/quit" if name in {"codex", "pi"} else "/exit"
-            self.enter(name, actions, seen, command, until, paste=False)
+        command = "/quit" if name in {"codex", "pi"} else "/exit"
+        self.enter(name, actions, seen, command, until, paste=False)
         if getattr(self, "timing", None):
             until = self.operation_deadline(self.timing["close"], until)
         while self.view.status is None and time.monotonic() < min(until, self.deadline):
