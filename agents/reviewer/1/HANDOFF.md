@@ -1,3 +1,18 @@
+CURRENT TASK016 NEWreviewedfb58d681d99ea7d0ae147cf4567ad5671873393c normal
+pushCI47522825603/main/attempt1 INPROGRESS independentlyAPIverified. works/.github
+EXACTacceptedbab54442/e88cebc6. ACTIVE45sreadonlySAMERUNobserver unifiedsession
+25460 OWNSfreshonce/tmp/task016-review-ci-47522825603.py viawatchsameID; OUTabsent
+atstart/no oldreuse. current-ci-fb58-prepared-review.json. Expected13jobs12ZIP
+22reports/4825Mac4819Linux18vs24deselect/12Nativeeach. CHECKsession/cacheBEFORE
+manual; NEVERcompete/rerunfinalizedorpartialblind. Collectorrawsave standalone
+unconditional(ASTverified) plusfinalmetadata=>ACTUALfilehash/lenassert avoids
+priorconditionalSAVEbug; stderrPIPE suppressesredirectURL. Currentpurecycle/text/
+priorSTAGES ASTonlyre/16KiB/timeoutbounds. Oncecomplete independentlyallgates/
+pins/counts/rawmodes/build29 anddeveloperlocal22bytecompare; no verdictyet.
+No duplicateCI/Native/source/tagpublish/settings; managerexactreviewedheadpub
+afterrequiredgates. Allold38bFAIL/fcOWNERcancel0575/20byteequal1ea0/collectorerror
+qualificationspreserved. TASK016WORK; owncommitnoticesnext.
+
 CURRENT TASK016 exactbab54442 coherentR6category SOURCE/focusedACCEPT; reopened
 APIcategory/heldlocktimeoutargfindingCLOSED. Existingfunctional-waits/r6-protocol-
 audit.md appendedoriginalqualifiedreview.25test/helperpathsONLYvs523/fc/111runtime
