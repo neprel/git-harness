@@ -1,3 +1,16 @@
+CURRENT TASK016 coherent e0d43756 SOURCE/focusedACCEPT: b68findingsCLOSED. Existing
+functional-waits/READMEappendoriginalreview. SixunitfilesONLY vs31f; death/HTTP/
+readcaps gone, witnesslocalclock atbusycall+1SIDcwdpositivebudget/death/backend/
+clock/outcomes exact/newreadycontrol. OwnMac344P8.21/Linux344P10.88/Ruff337/mapsPASS;
+111runtime==38b. Exacte0darchive pointer/tmp/task016-review-functional-corrected-
+location, Macenv/tmp/task016-review-functional-venv; Linuxexistingordinary35d7
+read-only/networknone/init/022/UID1000/testrootonly/uvlockednosync, --rm/absence
+verified. Full7ceb4818Mac4812Linux scopepreserved/31ffocused286own preserved;
+NOclaim finalfullsuite/Native/hosted/Release. Expected4823Mac4817Linux/12Native
+eachsource-derived. ManagercoherentselectionnormalCI next, reviewer no push/
+Native/dispatch. OldRelease38bFAIL/no pair/TASK016WORKuntilnewheadCI+buildonly
+pair/ownerhandoff. TaskappendUNSTAGEDpeerinclude; owncommit/finalnoticesnext.
+
 CURRENT TASK016 formalSOURCE31f149bf REJECTED forremainingR6omissions, audit
 appendprobes/TASK-016/functional-waits/README.md (no newartifact/stage). Concrete
 ordinarydeathwaits activation1896 2s/codex_owned_runtime248 1s/codex_handoff346 1s/

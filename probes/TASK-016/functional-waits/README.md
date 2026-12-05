@@ -243,3 +243,49 @@ small boundary smoke had an uncommitted assertion replacement outside the target
 (1F70P); scoped repair restored the unrelated test, witness/wire71PASS and final
 six-file checks pass. No failed smoke is represented as passing evidence. Formal
 re-review belongs to original reviewer/1; no self-approval or whole-task acceptance.
+
+## Original independent corrected source acceptance:e0d43756
+
+Reviewer/1 closes b68e554c findings and accepts exact coherent source
+e0d43756fdd1dc14f940fd89fff0b6e1c2f57b4f in this source/focused scope.
+No whole TASK-016 acceptance or new-source Native/hosted/Release proof.
+
+Verified correction from31f changes EXACTLY six unit files. Five ordinary
+process-death limits and the additional owned-launch post-stop observation limit
+are removed; original death/ownership/outcome assertions remain. Positive wire
+HTTP defaults to no wrapper timeout; witness accepted-read cap removed.
+Witness deadline case now replaces activation's local clock, advances only AT
+Client.busy, asserts exactly one call with originalSID/cwd/positive remaining
+within request.timeout, old view dead, backend state exact and clock advancement
+exact. Backend-death/deadline remain UNKNOWN; new ready control returns offline.
+No product timing change, MESSAGE retry or assertion weakening.
+
+Own exact e0d gitarchive snapshot pointer:
+/tmp/task016-review-functional-corrected-location. Isolated locked Mac environment
+/tmp/task016-review-functional-venv; uv run --locked --no-sync pytest --no-cov -q
+against test_activation, test_codex_owned_runtime, test_codex_handoff,
+test_codex_owned_launch, test_opencode_witness and test_offline_provider:344PASS
+8.21s. Same344 PASS10.88s in existing ordinary Linux image
+sha256:35d7afc22b409cb37f6c55167fc35246c18de34d074a93f89bf6cb0265d13440,
+readonly exact snapshot, networknone/capdropALL/init/UID1000/umask022/2CPU/2GiB/
+pids256, tests-root PYTHONPATH only, locked --no-sync installed unchanged runtime,
+no project build or Native provision. --rm container completed; absence confirmed.
+Ruff/check+format337, requirement map and static Native selection map PASS.
+All111 runtime files independently equal exact38b; no package/source change.
+
+Earlier full7ceb Mac4818/Linux4812/0FES/>85branch results retain their exact
+source scope;31f effectiveCI/disabled-state focused proof retains its scope.
+Own prior286 focused checks and this344 correction check are ordinary verification,
+not a claim that final e0d had a full-suite execution or actual Native acceptance.
+Expected next full4823Mac/4817Linux and12Native each are source-derived, not
+executed final counts. Existing GitHub old38b parser control is API compatibility
+only, not newsource CI success or physical-cause proof. No redundant full-suite
+replay was performed. All transitional/oldRelease failures remain recorded.
+
+The coherent source implements owner state/event functional waits with one CIjob
+watchdog; specified product deadlines, owned emergency cleanup, admission/no-retry/
+history/input/exit assertions remain. Exact latest trusted CI result reuse retains
+identity/effective13job/recheck/firstmanual/OIDC/testedpair guards. Manager may
+select the reviewed coherent head for normal CI; reviewer does not push, dispatch,
+retry, run Native, tag or publish. TASK-016 stays WORK until exact newheadCI,
+build-only distributions and owner handoff are independently verified.
