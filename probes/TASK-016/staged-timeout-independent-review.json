@@ -1,0 +1,409 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "3fc89312b5d6e1f39f6c83bdd40d4b004a95e243",
+  "evidence_only_followup": "90c1963d",
+  "baseline": "07864aff62663d63a61c60f3f29a1cfe995fb4cc",
+  "verdict": "Scoped test-intent corrections and diagnostic source accepted; not historical cause/Native fix or TASK-016 acceptance",
+  "Mac": {
+    "passed": 360,
+    "seconds": 20.1,
+    "skipped": 0,
+    "environment": "immutable archive/fresh external uv locked copy"
+  },
+  "Linux": {
+    "passed": 360,
+    "seconds": 27.44,
+    "skipped": 0,
+    "source": "read-only exact archive",
+    "runtime": "accepted334e wheel offline/no-deps",
+    "network": "none",
+    "init": true,
+    "umask": "022",
+    "uv": "run --locked --no-sync",
+    "cleanup": "normal driver0/docker --rm"
+  },
+  "both_OS_counters": {
+    "mac": {
+      "budget": {
+        "cases": [
+          {
+            "stage": "baseline",
+            "profile": "positive-WAL",
+            "error_type": "GitHarnessError",
+            "target_recheck_calls": 0,
+            "error_frames": [
+              {
+                "line": 163,
+                "function": "<module>"
+              },
+              {
+                "line": 390,
+                "function": "test_metadata_reads_committed_wal_without_writing_database_or_wal"
+              },
+              {
+                "line": 85,
+                "function": "delayed_metadata"
+              },
+              {
+                "line": 48,
+                "function": "metadata"
+              },
+              {
+                "line": 120,
+                "function": "remaining"
+              }
+            ],
+            "elapsed_seconds": 0.616393166128546,
+            "all_handler_threads_ended": true,
+            "all_owned_children_reaped": true
+          },
+          {
+            "stage": "baseline",
+            "profile": "remaining-lock",
+            "error_type": "AssertionError",
+            "target_recheck_calls": 0,
+            "error_frames": [
+              {
+                "line": 163,
+                "function": "<module>"
+              },
+              {
+                "line": 447,
+                "function": "test_cold_read_passes_remaining_budget_to_real_exclusive_wal_lock"
+              }
+            ],
+            "elapsed_seconds": 1.0102084591053426,
+            "all_handler_threads_ended": true,
+            "all_owned_children_reaped": true
+          },
+          {
+            "stage": "baseline",
+            "profile": "expiry-recheck",
+            "error_type": null,
+            "target_recheck_calls": 0,
+            "elapsed_seconds": 0.08351879194378853,
+            "all_handler_threads_ended": true,
+            "all_owned_children_reaped": true
+          },
+          {
+            "stage": "current",
+            "profile": "positive-WAL",
+            "error_type": null,
+            "target_recheck_calls": 0,
+            "elapsed_seconds": 0.6192173748277128,
+            "all_handler_threads_ended": true,
+            "all_owned_children_reaped": true
+          },
+          {
+            "stage": "current",
+            "profile": "remaining-lock",
+            "error_type": null,
+            "target_recheck_calls": 0,
+            "elapsed_seconds": 1.5413944167084992,
+            "all_handler_threads_ended": true,
+            "all_owned_children_reaped": true
+          },
+          {
+            "stage": "current",
+            "profile": "expiry-recheck",
+            "error_type": null,
+            "target_recheck_calls": 1,
+            "elapsed_seconds": 0.07401891704648733,
+            "all_handler_threads_ended": true,
+            "all_owned_children_reaped": true
+          }
+        ],
+        "source_sha256": {
+          "baseline": [
+            "6d705799d65d993d6719be99f5cc0af2fd781028b3c60aad3abe8829edff87ac",
+            "69a6b5240a7a75c55414972bb02af612302c6051484a834e22c49182891cf12f"
+          ],
+          "current": [
+            "dc4cbd5a63fb0fe256b45fe31d59ebb1c97eb9dcda63011a14a62ecd7dc4b510",
+            "553d1b698a9d1af8d576c0378847fb69519c830ff4441d0fb074b8a3c39eb705"
+          ]
+        },
+        "Native_invocations": 0,
+        "historical_CI_cause_proved": false
+      },
+      "timeouts": {
+        "cases": [
+          {
+            "kind": "renderer",
+            "mode": "normal",
+            "exception_type": null,
+            "timeout_facts": null,
+            "all_owned_children_reaped": true,
+            "nonpositive_timeout_never_acceptance": true
+          },
+          {
+            "kind": "renderer",
+            "mode": "nonzero",
+            "exception_type": "RuntimeError",
+            "timeout_facts": null,
+            "all_owned_children_reaped": true,
+            "nonpositive_timeout_never_acceptance": true
+          },
+          {
+            "kind": "renderer",
+            "mode": "stall",
+            "exception_type": "TimeoutExpired",
+            "timeout_facts": {
+              "timeout_command_kind": 1,
+              "timeout_operation": 2,
+              "timeout_limit_ms": 2000,
+              "timeout_caller_file": 3,
+              "timeout_caller_line": 321
+            },
+            "all_owned_children_reaped": true,
+            "nonpositive_timeout_never_acceptance": true
+          },
+          {
+            "kind": "controller-root",
+            "mode": "normal",
+            "exception_type": null,
+            "timeout_facts": null,
+            "all_owned_children_reaped": true,
+            "nonpositive_timeout_never_acceptance": true
+          },
+          {
+            "kind": "controller-root",
+            "mode": "nonzero",
+            "exception_type": null,
+            "timeout_facts": null,
+            "all_owned_children_reaped": true,
+            "nonpositive_timeout_never_acceptance": true
+          },
+          {
+            "kind": "controller-root",
+            "mode": "stall",
+            "exception_type": "TimeoutExpired",
+            "timeout_facts": {
+              "timeout_command_kind": 3,
+              "timeout_operation": 3,
+              "timeout_limit_ms": 1000,
+              "timeout_caller_file": 4,
+              "timeout_caller_line": 1
+            },
+            "all_owned_children_reaped": true,
+            "nonpositive_timeout_never_acceptance": true
+          }
+        ],
+        "actual_handlers_checked_with_optional_observer_failure": 4,
+        "Native_invocations": 0,
+        "new_subprocesses_only_ordinary_controlled_actors": true,
+        "historical_CI_cause_proved": false
+      }
+    },
+    "linux": {
+      "budget": {
+        "cases": [
+          {
+            "stage": "baseline",
+            "profile": "positive-WAL",
+            "error_type": "GitHarnessError",
+            "target_recheck_calls": 0,
+            "error_frames": [
+              {
+                "line": 163,
+                "function": "<module>"
+              },
+              {
+                "line": 390,
+                "function": "test_metadata_reads_committed_wal_without_writing_database_or_wal"
+              },
+              {
+                "line": 85,
+                "function": "delayed_metadata"
+              },
+              {
+                "line": 48,
+                "function": "metadata"
+              },
+              {
+                "line": 120,
+                "function": "remaining"
+              }
+            ],
+            "elapsed_seconds": 0.6633373820222914,
+            "all_handler_threads_ended": true,
+            "all_owned_children_reaped": true
+          },
+          {
+            "stage": "baseline",
+            "profile": "remaining-lock",
+            "error_type": "AssertionError",
+            "target_recheck_calls": 0,
+            "error_frames": [
+              {
+                "line": 163,
+                "function": "<module>"
+              },
+              {
+                "line": 447,
+                "function": "test_cold_read_passes_remaining_budget_to_real_exclusive_wal_lock"
+              }
+            ],
+            "elapsed_seconds": 0.7486885519465432,
+            "all_handler_threads_ended": true,
+            "all_owned_children_reaped": true
+          },
+          {
+            "stage": "baseline",
+            "profile": "expiry-recheck",
+            "error_type": null,
+            "target_recheck_calls": 0,
+            "elapsed_seconds": 0.05886561400257051,
+            "all_handler_threads_ended": true,
+            "all_owned_children_reaped": true
+          },
+          {
+            "stage": "current",
+            "profile": "positive-WAL",
+            "error_type": null,
+            "target_recheck_calls": 0,
+            "elapsed_seconds": 0.6353082519490272,
+            "all_handler_threads_ended": true,
+            "all_owned_children_reaped": true
+          },
+          {
+            "stage": "current",
+            "profile": "remaining-lock",
+            "error_type": null,
+            "target_recheck_calls": 0,
+            "elapsed_seconds": 1.1362571489298716,
+            "all_handler_threads_ended": true,
+            "all_owned_children_reaped": true
+          },
+          {
+            "stage": "current",
+            "profile": "expiry-recheck",
+            "error_type": null,
+            "target_recheck_calls": 1,
+            "elapsed_seconds": 0.06172775896266103,
+            "all_handler_threads_ended": true,
+            "all_owned_children_reaped": true
+          }
+        ],
+        "source_sha256": {
+          "baseline": [
+            "6d705799d65d993d6719be99f5cc0af2fd781028b3c60aad3abe8829edff87ac",
+            "69a6b5240a7a75c55414972bb02af612302c6051484a834e22c49182891cf12f"
+          ],
+          "current": [
+            "dc4cbd5a63fb0fe256b45fe31d59ebb1c97eb9dcda63011a14a62ecd7dc4b510",
+            "553d1b698a9d1af8d576c0378847fb69519c830ff4441d0fb074b8a3c39eb705"
+          ]
+        },
+        "Native_invocations": 0,
+        "historical_CI_cause_proved": false
+      },
+      "timeouts": {
+        "cases": [
+          {
+            "kind": "renderer",
+            "mode": "normal",
+            "exception_type": null,
+            "timeout_facts": null,
+            "all_owned_children_reaped": true,
+            "nonpositive_timeout_never_acceptance": true
+          },
+          {
+            "kind": "renderer",
+            "mode": "nonzero",
+            "exception_type": "RuntimeError",
+            "timeout_facts": null,
+            "all_owned_children_reaped": true,
+            "nonpositive_timeout_never_acceptance": true
+          },
+          {
+            "kind": "renderer",
+            "mode": "stall",
+            "exception_type": "TimeoutExpired",
+            "timeout_facts": {
+              "timeout_command_kind": 1,
+              "timeout_operation": 2,
+              "timeout_limit_ms": 2000,
+              "timeout_caller_file": 3,
+              "timeout_caller_line": 321
+            },
+            "all_owned_children_reaped": true,
+            "nonpositive_timeout_never_acceptance": true
+          },
+          {
+            "kind": "controller-root",
+            "mode": "normal",
+            "exception_type": null,
+            "timeout_facts": null,
+            "all_owned_children_reaped": true,
+            "nonpositive_timeout_never_acceptance": true
+          },
+          {
+            "kind": "controller-root",
+            "mode": "nonzero",
+            "exception_type": null,
+            "timeout_facts": null,
+            "all_owned_children_reaped": true,
+            "nonpositive_timeout_never_acceptance": true
+          },
+          {
+            "kind": "controller-root",
+            "mode": "stall",
+            "exception_type": "TimeoutExpired",
+            "timeout_facts": {
+              "timeout_command_kind": 3,
+              "timeout_operation": 3,
+              "timeout_limit_ms": 1000,
+              "timeout_caller_file": 4,
+              "timeout_caller_line": 1
+            },
+            "all_owned_children_reaped": true,
+            "nonpositive_timeout_never_acceptance": true
+          }
+        ],
+        "actual_handlers_checked_with_optional_observer_failure": 4,
+        "Native_invocations": 0,
+        "new_subprocesses_only_ordinary_controlled_actors": true,
+        "historical_CI_cause_proved": false
+      }
+    }
+  },
+  "source_controls": {
+    "baseline": "07864aff62663d63a61c60f3f29a1cfe995fb4cc",
+    "source": "3fc89312b5d6e1f39f6c83bdd40d4b004a95e243",
+    "checks": {
+      "whole_cold_unit_only_two_selected_intent_functions_all_other_deadline_tests_exact": true,
+      "whole_missing_unit_only_selected_exact_recheck_expiry_function": true,
+      "whole_Channels_controller_and_capsule_only_optional_existing_observer_imports_calls_original_failures_cleanup_oracles_exact": true,
+      "whole_projection_only_known_command_classifier_and_owned_caller_enum_extensions": true,
+      "whole_runner_only_existing_stdout_kind_and_caller_maxima": true,
+      "whole_timeout_unit_only_declared_param_vectors_all_test_bodies_exact": true,
+      "seven_path_scope_runtime_input_provider_workflow_specs_dependencies_finite_limits_unchanged": true
+    },
+    "changed": [
+      "works/scripts/run_native.py",
+      "works/tests/native/claude/channel_capsule.py",
+      "works/tests/native/claude/channel_controller.py",
+      "works/tests/native/claude/failure_projection.py",
+      "works/tests/unit/test_claude_timeout_projection.py",
+      "works/tests/unit/test_opencode_cold.py",
+      "works/tests/unit/test_opencode_missing.py"
+    ]
+  },
+  "ruff_seven_modules": "PASS",
+  "native_acceptance_map": {
+    "complete": true,
+    "requirements": []
+  },
+  "known_diagnostic_codes": {
+    "command_kind_1": "known private tmux renderer forms",
+    "command_kind_2": "existing isolated Core CLI",
+    "command_kind_3_operation3": "known currentPython isolated channel_controller.py parent",
+    "caller_file4": "channel_capsule.py",
+    "timeout_limit_ms_max": 1000000,
+    "caller_line_max": 1000000
+  },
+  "actual_new_Native_timeout_payloads": 0,
+  "Native_invocations": 0,
+  "full_suite_build_dispatches": 0
+}

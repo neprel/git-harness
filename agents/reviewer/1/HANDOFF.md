@@ -1,3 +1,23 @@
+CURRENT TASK016 coherent3fc89312/evidence90c1963d ACCEPTEDsourcefocusedONLY:
+probes/TASK-016/staged-timeout-independent-review.md/json. OwnMac360P20.10/Linux
+360P27.44/0skip; EACHOS6budgetvectors6ordinaryroots4actualhandlercontrols/allended;
+7wholeASTscope/Ruff7/mapPASS. Threeunitintentfixes: DEFAULTpositiveWAL; realsetup
+default thenmetadataentrylocalBudgetconsumption<=.25/reallock/oneclosedconnection;
+realHTTP thenexpiryAToriginrecheck/oneBudgetonecall. Dedicateddrip/childkill/all
+otherunitbodiesexact. ExistingChannelsobserve_timeout calledoptional inalready
+caughthandlers, observerfailure preservesoriginalexception/save/cleanup/failed
+result. Commandkind1knownprivate-u/-N/-S/-f renderer,2Coreold,3currentPython-I-B
+channel_controller.py parent/op3; caller4channel_capsule. Same5fields/maxkind3/
+caller4/limitms<=1m,line<=1m/16KiB/no rawargv/newquery/process/framework/inflation.
+Futureactualtimeoutfacts decodeusingexactnewcodes/source, notlastwaitassumption;
+0newNativepayloads/old078cmdtimeoutcauseNOTrecovered. Initial/varaliascounter
+INVALIDqualified/canonicalfinalvalid. Linuxreadonlyarchive/accepted334eoffline
+networknoneinit022/normal0--rm. RuntimeworkflowsothergatespinsdepsUNCHANGED.
+Expectedfuture4812Mac/4806Linux/Native12eachOS; nofullsuite/build/Native/replay/
+pushretryRelease/productedit. TASK016WORKunaccepted/oldCIhistoriescollectors
+FINALIZEDpreserved. TaskappendUNSTAGEDpeerinclude/ownerLICENSEfac6untouched.
+Owncommit/nativeverdictnoticesnext.
+
 CURRENT TASK016 078CI47493920789 FINALFAIL independentlyreviewed:
 probes/TASK-016/ci-078-final-independent-review.md/json. Exact07864aff/mainpush/
 attempt1/13jobs11SUCCESS2FAIL. Ownwatcher96012 EXITEDcompletedonce12ZIP22reports
