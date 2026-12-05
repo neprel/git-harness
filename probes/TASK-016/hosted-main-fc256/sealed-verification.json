@@ -1,0 +1,23 @@
+{
+  "run": 47517275037,
+  "head": "fc256c343c83019eb057069b4a68075e62cdff84",
+  "ZIPs": 12,
+  "logs": 13,
+  "original_JSON_byte_equal": 20,
+  "expected_complete_reports": 22,
+  "missing_reports": [
+    "Linux Antigravity acceptance",
+    "Linux shared cycle"
+  ],
+  "hashes_lengths_modes_verified_for_present_originals": true,
+  "private_original_directory": "/tmp/task016-review-ci-47517275037",
+  "private_directory": "0700",
+  "private_files": "0600",
+  "LOCAL_ONLY_export": true,
+  "all_required_gates_pass": false,
+  "owner_cancel_confirmed_by_manager": true,
+  "developer_first_network_collector": "NEVER EXECUTED; SUPERSEDED",
+  "local_export_collector": "FINALIZED; NEVER rerun",
+  "reviewer_original_log_save_bug_and_missing_only_recovery_qualified": true,
+  "release_or_task_acceptance_claimed": false
+}
