@@ -2264,3 +2264,19 @@ Protected `main` with the 13 existing required CI job names; force-push/deletion
 prohibited. No new checks, secrets, workflow or approval layer. Existing admin
 maintenance access retained. GitHub API readback confirmed configuration.
 PyPI Pending Publisher setup is owner-confirmed; no account credentials accessed.
+
+
+### Initial publication ready for coherent CI — manager/1, 2026-12-05
+
+Source52380322 independently accepted19c982d3; 163 focused tests per OS.
+Current HEAD product/workflow tree equals52380322. First1.0.0 exception removed;
+manualdispatch remains build-only. PyPI1.0.0 publicJSON404 checked2026-12-05
+11:53UTC; owner confirms PendingPublisher. GitHub existingR9 setup verified.
+Current ae983CI47515941004 stillrunning onlyMacNative (other12SUCCESS); its
+observer owns collection. WAIT completion before newpush because CIcancel-in-
+progress would cancel currentproof. Agent must notify manager oncompletion.
+Then manager verifies unchanged acceptedtree, pushes one coherenthead to main,
+collects/reviews exactnewCI (expected4825Mac/4819Linux/Native12each), pushes
+v1.0.0 only after gates, monitors standardRelease and verifies publicpair/install.
+No further ownerpublicationapproval needed; no manualfirst/dryrun required.
+Do not relabel ae983 evidence as newheadproof. Preserve old failed packets.
