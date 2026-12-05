@@ -1,0 +1,20 @@
+{
+  "run_id": 47502346234,
+  "head_sha": "38b55445238c2bcb832ff6b179e467afe0ab3bc7",
+  "event": "workflow_dispatch",
+  "conclusion": "failure",
+  "expected_jobs": 16,
+  "successful_jobs": 12,
+  "skipped_jobs": 2,
+  "verification_13jobs_gates_pass": false,
+  "identity_positive": true,
+  "build_29_distribution_checks_pass": false,
+  "publish_skipped": true,
+  "workflow_OIDC_separation_verified": true,
+  "initial_v1_0_0_automatic_tag_refused_pure_source_check": true,
+  "original_pair_validated": false,
+  "local_rebuild_or_replacement": false,
+  "PyPI_fresh_name_check_pending_final_handoff": true,
+  "whole_TASK_acceptance_claimed": false,
+  "all_Release_required_gates_pass": false
+}

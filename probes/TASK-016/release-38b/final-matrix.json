@@ -1,0 +1,87 @@
+{
+  "run_id": 47502346234,
+  "head_sha": "38b55445238c2bcb832ff6b179e467afe0ab3bc7",
+  "status": "completed",
+  "conclusion": "failure",
+  "expected_jobs": 13,
+  "successful_jobs": 11,
+  "expected_artifacts": 12,
+  "artifacts": 12,
+  "portable": [
+    {
+      "artifact": "portable-macos-15-intel-3.12-1",
+      "tests": 4812,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.59506531204644,
+      "commit": "38b55445238c2bcb832ff6b179e467afe0ab3bc7"
+    },
+    {
+      "artifact": "portable-macos-15-intel-3.11-1",
+      "tests": 4812,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.59506531204644,
+      "commit": "38b55445238c2bcb832ff6b179e467afe0ab3bc7"
+    },
+    {
+      "artifact": "portable-macos-15-intel-3.13-1",
+      "tests": 4812,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.61320754716981,
+      "commit": "38b55445238c2bcb832ff6b179e467afe0ab3bc7"
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.11-1",
+      "tests": 4806,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.68577648766328,
+      "commit": "38b55445238c2bcb832ff6b179e467afe0ab3bc7"
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.12-1",
+      "tests": 4806,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.68577648766328,
+      "commit": "38b55445238c2bcb832ff6b179e467afe0ab3bc7"
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.13-1",
+      "tests": 4806,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.70391872278665,
+      "commit": "38b55445238c2bcb832ff6b179e467afe0ab3bc7"
+    }
+  ],
+  "portable_all_six_pass": true,
+  "native": {
+    "linux": {
+      "reports": 6,
+      "tests": 12,
+      "expected_tests": 12,
+      "positive": false
+    },
+    "darwin": {
+      "reports": 6,
+      "tests": 12,
+      "expected_tests": 12,
+      "positive": false
+    }
+  },
+  "versions_positive": true,
+  "all_closed_report_validation_pass": true,
+  "manual_release_dispatched": false,
+  "retry_issued": false,
+  "qualification": "Counts tied to exact current node selection and source assertions; no per-oracle success receipts. CI green alone not task acceptance. Unvalidated payloads stay private with hashes, not discarded/exported.",
+  "all_required_gates_pass": false
+}

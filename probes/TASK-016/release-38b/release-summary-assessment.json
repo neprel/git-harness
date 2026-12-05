@@ -1,0 +1,13 @@
+{
+  "verification_subgate_final_matrix_scope": "13 verification jobs only; copied manual_release_dispatchedFalse means collector did not dispatch, not the run event",
+  "actual_run_event": "workflow_dispatch",
+  "actual_manual_Release_dispatched_by_manager": true,
+  "collector_dispatched_or_retried": false,
+  "final_jobs": 16,
+  "success": 12,
+  "failure": 2,
+  "skipped": 2,
+  "build_and_publish_skipped": true,
+  "distribution_artifact_absent": true,
+  "whole_TASK_acceptance": false
+}

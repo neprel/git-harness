@@ -1,3 +1,32 @@
+# CURRENT TASK016 consumedRelease38b FINALFAIL packet; THREEauthorized source scopes
+
+Release47502346234 exact38b final16jobs12SUCCESS/2NativeFAIL/buildpublishSKIP/no pair.
+probes/TASK-016/release-38b README+sealed+release-final-matrix:12ZIP22JSONoriginal
+bytes/14raw/hashmodesPASS/Linuxcachef01afdd6 reused; collectorFINALIZED NEVERrun.
+OldnormalCI47500545970 ea6 acceptedhistory, notfailedRelease/pairsubstitute.
+Reviewer78b6f26e rejects; independent22bytecomparison pendingreadyexportnotification.
+LinuxOCcases244first-explicit->173checknonzero exactcode/JSONreasonunretained.
+MacChannels actualfixedfieldsCoreCLI MESSAGE18s line424; stalecheckpoint662;
+873expected5 vs877expected3 NOTretained, noactualrootexit/EOF/pumpcauseproof.
+No watchers/checksessions/containers active. TASK016WORK/noeligibleownerpair.
+
+Managerowner-authorizedscopes, source NOTedited yet:
+1) OCcases15registration+availableTrue sameSID/originalowner shareONEend, noIDLE
+requirement; auditfamilyinitial65samegap, sendalreadyidle65/coldnofirstcheck keep.
+Ordinaryactualprefix proof required beforeminimumfixture changes.
+2) AllChannel.core outcomescheck0/message5/busy3/syncNone are FUNCTIONAL not18sSLA;
+provevalidcompound>18/casecap +regularfileRootwait/acceptedViewpump/realalive
+refusal, preserveproduct15,args,cwd/env/DEVNULL/group/hold97/phasewindows/oneMESSAGE.
+No guessedpositivecaller873vs877; retainknownhighercaller viaexisting boundedframes.
+3) CurrentSPEC R8 correctedb33f7a43+managerlatestmessage: ReleaseREUSE latesttrusted
+ci.yml defaultbranch exactSHA pushORmanual/currentattempt/all13P/noskips, newer
+failed/incomplete manualblocksoldergreenpush. Reuse existingverify_release/read_json
+minimum gate inidentity/verify; only2workflows/noinputs/deps/framework, keepidentity/
+build29/publishOIDC/pair safeguards. No duplicateCIexecution/old38bretry.
+Coherent3fixes+originalsource review +NEWheadgreenCI beforefutureRelease, manager
+alone selects/pushes/dispatches. No localNative/extraRelease/tagpub/settings.
+OwnerAGENTS/LICENSEfac6/managerHANDOFF preserved. ReadrootupdatedR8beforecode.
+
 # CURRENT TASK016 Release stillrunning; LinuxOpenCodecasesFAIL retained
 
 Release47502346234/exact38b, Linuxjob145618965469 completedFAIL. Exactcached

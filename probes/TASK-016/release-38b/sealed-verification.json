@@ -1,0 +1,14 @@
+{
+  "run": 47502346234,
+  "head": "38b55445238c2bcb832ff6b179e467afe0ab3bc7",
+  "ZIPs": 12,
+  "actual_completed_logs": 14,
+  "skipped_job_logs_expected": false,
+  "original_JSON_byte_equal": 22,
+  "hashes_lengths_modes_verified": true,
+  "private_directory": "0700",
+  "private_files": "0600",
+  "Linux_completed_cache_reused_exact_no_refetch": true,
+  "collector_FINALIZED_never_execute_again": true,
+  "eligible_distribution_pair": false
+}

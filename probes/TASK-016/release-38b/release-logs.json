@@ -1,0 +1,25 @@
+[
+  {
+    "job_id": 145618965092,
+    "job_name": "identity",
+    "conclusion": "success",
+    "private_raw": {
+      "file": "job-145618965092.raw",
+      "bytes": 21442,
+      "sha256": "e9f4ae37be0221a4762c5350e47a28305048378cda7dd275a944aa9a905786e1",
+      "mode": "0600"
+    }
+  },
+  {
+    "job_id": 145623966745,
+    "job_name": "build",
+    "conclusion": "skipped",
+    "raw_log_expected": false
+  },
+  {
+    "job_id": 145623967202,
+    "job_name": "publish",
+    "conclusion": "skipped",
+    "raw_log_expected": false
+  }
+]

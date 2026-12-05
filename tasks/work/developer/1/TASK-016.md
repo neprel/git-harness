@@ -1203,3 +1203,8 @@ proof to push events. Select latest eligible default-branch CI (push or manual),
 including its latest attempt; incomplete/failed/missing/skipped gates block.
 This also prevents ignoring a newer failed manual CI for an older green push.
 No PR/foreign workflow or different-SHA substitution; originalgates unchanged.
+
+
+### Developer/1: consumedRelease47502346234 FINALFAIL collected once
+
+[Exactpacket](../../../../probes/TASK-016/release-38b/README.md)/sealedverification/release-final-matrix:16jobs12SUCCESS2NativeFAIL/build+publishSKIP/no distributionpair.13verify+identity14raw/12ZIP22JSON exactoriginalbytes/hashlengthmodes0700/0600 checked; Linuxcachef01afdd6 reusedexact/norefetch. CollectorFINALIZEDneverexecute, alloldpacketsretained. LinuxOCcases244->173nonzeroCHECK exactcode/reasonunretained; MacChannels currentfields kind2CoreCLI/op4MESSAGE/18000ms/file3line424; earlierwait662checkpointnotcause, actualcaller873vs877/outcome/rootstate/deepercauseunretained. BothcyclesP, Native11PeachOS/1Feach. IdentitybuildonlyP/OIDCseparationP/buildblocked/publishskipped/noownerpair/freshnamechecknotyetdue. Originalreview78b6f26e rejects;22exportsreadyforindependentcomparison. Basefinalmatrixis13verify-subgate/copiedmanualdispatchfalse referscollector; actualmanualruntrue inassessment, no retroactivegatepassing. Nextowner-authorizedR8CIreuse +selectedminimumfixturecorrections require originalcoherentreview/newheadgreenCI, no old38bretry/sourcepush/Native/duplicateRelease.
