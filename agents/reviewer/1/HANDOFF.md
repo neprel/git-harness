@@ -1,3 +1,16 @@
+CURRENT TASK016 CIreuse partialrerunclarification: effectiveLATESTeachrequired13
+job SAME latesteligibleCIrun/exactSHA; earlierattemptsuccesscarryvalid, latest
+overallattemptcompletedSUCCESS. NewerreplacementF/incomplete/skipped blocksolderP;
+missing/ambiguousREFUSE/no crossrunSHA mix/no all13sameattemptexecutionrequirement.
+Primarydocs https://docs.github.com/en/rest/actions/workflow-jobs#list-jobs-for-a-workflow-run
+read: filterlatest mostrecentexecution; all includesoldexecutions. Currentrepo100
+runmetadata onlyrerun46837517455attempt2; readonlylatest+attempt2jobs both12all
+attempt2(fullrerun), NOTempiricalpartialcarryproof. Existingsealed47500545970
+13jobs allattempt1 irrelevantpartialproof. Workingunsubmittedverify_release.py
+stillattempt-specific endpoint; noverdict/productedit. Simplestverifiedeffective
+selection+partialrerun/newerfailurecounterpendingdeveloper, nogenericengine/rerun.
+Manager/developernativelyinformed docs/currentpayloadlimits.
+
 CURRENT TASK016 cleanupnuance: EXPECTEDproducterror mayPASSnegativecase; not
 'casealreadyfailed'. Classify assert_owned_fake_child_dead callers semantically:
 ordinarycleanupcompletion waits/verifiesrequireddeath withoutfixtureSLA; finite
