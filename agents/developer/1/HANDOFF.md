@@ -1,3 +1,30 @@
+# CURRENT TASK-016: FINAL CI47517275037 at fc256; observe SAMErun
+
+Manager pushed exactfc256c343c83019eb057069b4a68075e62cdff84, works/workflows equal
+accepted52380322/19c982d3. Final normalpush/mainCI47517275037 inprogress,13identities
+verified; prepared fresh /tmp/task016-save-main-fc256-ci.py NOTEXECUTED. Expected
+4825Mac4819Linux/Native12each,12ZIP13raw22JSON. Waitcompleted SAMErun, collectonce
+with exactsource purevalidators. Newcollector savesmetadata/perZIPrecords early,
+suppresses signedURLs in ghstderr. No duplicateCI/sourcepush/localNative.
+Only TESTED REMOTE fc256 is eligible for manager tag after exactCI review;
+localmetadata89f3/newer commits are NOTreleasehead. Manageralone tag/publish.
+
+Oldae983 CI47515941004 completedSUCCESS/13SUCCESS. DeveloperfirstZIP15931780843
+redirect TLS handshake failed BEFOREanysavedbytes. /tmp/task016-save-main-ae983-ci.py
+ATTEMPTED doNOTrerun; existinghosted-main-ae983/README+failureJSON preserve issue.
+Reviewerprivate /tmp/task016-review-ci-47515941004 has5savedZIPand sole explicit
+missing-onlyresume session19563; awaitcollected.json FINALIZED, then consume LOCAL
+12ZIP13raw22originals for closed exports/sealing, no developerduplicatefetch.
+Managerauthorizes ordinary retryable read-only transport when no complete bytes
+exist; doNOTturn issue into newgate/approval/process. Neverrefetch complete originals.
+No oldsource proof inferred for finalfc; old38bReleaseFAIL preserved.
+
+CurrentR9 ownerauthorizes standard first1.0.0 OIDC, PendingPublisherownerconfirmed,
+GitHubsettingsmanagerverified, manualdispatch stillbuildonly. TASKWORKpendingfinal
+CI/artifacts/actualpublicationresult. No extra firstrelease manualdryrun gate.
+RootLICENSEfac6+ownerAGENTS/unrelatedcaches preserved. Notify manager oncompletion
+and originalreview assessment evenidle; nativepeerIDs belowunchanged.
+
 # CURRENT TASK-016: initial OIDC source accepted19c982d3, SAME ae983 CI running
 
 Originalreviewer accepted52380322 coherentSOURCE/focused in19c982d3; ownMac163P

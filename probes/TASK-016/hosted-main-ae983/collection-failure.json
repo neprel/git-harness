@@ -1,0 +1,20 @@
+{
+  "run_id": 47515941004,
+  "head_sha": "ae983cdb7ce7630835ca3af3f6f1d37a3ecc9330",
+  "observed_status": "completed",
+  "observed_conclusion": "success",
+  "successful_jobs": 13,
+  "collector": "/tmp/task016-save-main-ae983-ci.py",
+  "collector_state": "ATTEMPTED; NEVER rerun",
+  "failed_first_artifact_id": 15931780843,
+  "failure_type": "redirected artifact TLS handshake timeout",
+  "artifact_name": "macos-native-acceptance-all-1",
+  "private_zip_count": 0,
+  "private_raw_log_count": 0,
+  "closed_export_count": 0,
+  "retry_or_refetch": false,
+  "delivery_uncertain": true,
+  "independent_review_requested_local_original_reuse": true,
+  "evidence_acceptance": false,
+  "new_initial_oidc_source_proof": false
+}
