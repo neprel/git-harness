@@ -1,3 +1,9 @@
+CURRENT TASK016 e2be8c67 additionalEARLYdocfinding sentdeveloper: works/docs/
+testing.md457-459 stillsaysReleasecallscompleteCIthroughverifyjob, contradicts
+removedverifyjob/resultreuse andlatercorrectparagraph. Reconcilebeforefreeze.
+Readadditionalcapsule/provision/isolation/build/doc/ordinarywrapperdiff; noverdict
+awaitdeveloperfullpacket. No fulltestduplication/Native/productedits/newartifact.
+
 CURRENT TASK016 managerauthorized READONLYparallel source review e2be8c67 begun;
 NOTformalpacket/verdict/no fulltestduplication untildeveloperMacLinuxvalidation.
 ReadCIverifier/workflow+APInegativecounter source: filterall/pagination/highest
