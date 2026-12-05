@@ -1,3 +1,11 @@
+CURRENT TASK016 managercorrection AFTER78b6f26e/b33: currentFEATURE011R8 allows
+latesteligible exactSHA/defaultbranch ci.yml run PUSH OR MANUALworkflow_dispatch,
+latestattempt/all13SUCCESS. Newerfailed/incompletemanualblocksoldergreenpush.
+PR/foreignworkflow/differentSHA ineligible. DoNOTenforceobsoletepush-only wording
+inprecedinghistoricalreviews. Managerdirectcurrentdiff read/verified; sourcepacket
+notyet submitted/queueempty. AllretainedReleasefailures/newheadgreenCI prerequisite
+unchanged. Reviewer no productspecedit/Native/dispatch.
+
 CURRENT TASK016 Release47502346234 FINALFAIL independentlyverified ownobserver
 completedONCE/cacheFINALIZED /tmp/task016-review-release-47502346234 NEVERrerun.
 probes/TASK-016/release-38b-final-independent-review.md/json.16jobs12P/2NativeF/
