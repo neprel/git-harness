@@ -1,3 +1,24 @@
+CURRENT TASK016 ONE build-onlyRelease47502346234 exact38b55445238c2bcb832ff6b
+179e467afe0ab3bc7 workflow_dispatch/main/attempt1 INPROGRESS independentlyverified;
+identitySUCCESS/verify13active+lintP initial14jobs EXPECTfinal16 (13verify+identity
++buildSUCCESS/publishSKIPPED). Read exactrelease.yml/verify_release.py contract:manual
+identitybuildonly; tagpushonlypublish excludesv1.0.0;topcontentsread/OIDConlypublish;
+buildafterverify+identity;publishdownload-only exacttestedpair/no checkout/rebuild.
+ACTIVEreadonly45s observer /tmp/task016-review-watch-release-47502346234.py unified
+execsession48764 OWNS fresh /tmp/task016-review-release-47502346234.py afterwhole
+completion. CHECKobserver/cachebeforemanual;nevercompete/rerunfinalizedpartial.
+AtpreparationOUTabsent/no rawZIP/no CIoldreuse. EXPECT13artifactgroups22JSON+
+distributions-38b55445238c2bcb832ff6b179e467afe0ab3bc7 ZIP exact2members .whl/.tar.gz
+version1.0.0; innerbytes saved0600hash no rebuild/substitute. Thenindependentall
+verifyreports/pins/counts/15raw+publishskip/identitybuildonly+build29/archivesmetadata
+licenses111source/installresources/CLIdefaults/provenance/ownerhandoff. Local334e/
+ea795pairNOTsubstitute. Preparation probes/TASK-016/release-38b-prepared-review.json.
+FreshreadonlyPyPI project+versionAPI404 2026-12-05T09:08UTC stored release-38b-fresh-
+pypi-check.json (HTTPonly/noownershipreservation/publishersetupclaim). RepoAPIpublic
+neprel/git-harness/main verified. NormalCI47500545970 accepted ea6f4e1c unchanged.
+TASK016WORKunaccepted untilwholefinalreview; no reviewerNative/push/dispatch/tag
+publish/settings. TaskappendUNSTAGEDpeerinclude/ownerLICENSEfac6+peerdirtpreserved.
+
 CURRENT TASK016 EXACTCI38b47500545970 GATE ACCEPTEDindependently:
 probes/TASK-016/ci-38b-success-independent-review.md/json. Exact38b55445/mainpush/
 attempt1/all13SUCCESS. Ownwatcher79564 EXITEDfreshonce12ZIP22reports13raw0600/API

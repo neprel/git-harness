@@ -1,0 +1,44 @@
+{
+  "reviewer": "reviewer/1",
+  "run": 47502346234,
+  "head": "38b55445238c2bcb832ff6b179e467afe0ab3bc7",
+  "event": "workflow_dispatch",
+  "attempt": 1,
+  "branch": "main",
+  "workflow": ".github/workflows/release.yml",
+  "status_at_read": "in_progress",
+  "jobs_initial_count": 14,
+  "jobs_expected_final": 16,
+  "required_final_jobs": "13 verify success +identity success+build success+publish skipped",
+  "prepared_once_collector": "/tmp/task016-review-release-47502346234.py",
+  "collector_sha256": "ec661782df4b0784b290c893032dc573d0eb88488de3ff7313a1d989cc857f5e",
+  "collector_executed": false,
+  "observer": {
+    "path": "/tmp/task016-review-watch-release-47502346234.py",
+    "sha256": "e193502252cc4b14c8b25322c72c402413fcd092258f7c446197e80796f7682d",
+    "session": 48764,
+    "poll_seconds": 45,
+    "read_only_same_run": true,
+    "owns_collector_on_completion": true,
+    "instruction": "Check observer/cache before manual action; never compete or rerun finalized/partial blindly"
+  },
+  "raw_or_artifact_collection_started": false,
+  "no_CI_or_old_head_evidence_reuse": true,
+  "expected_artifact_groups": 13,
+  "expected_JSON_reports": 22,
+  "expected_distribution_artifact": "distributions-38b55445238c2bcb832ff6b179e467afe0ab3bc7",
+  "expected_original_pair": [
+    "git_harness-1.0.0-py3-none-any.whl",
+    "git_harness-1.0.0.tar.gz"
+  ],
+  "distributions_handling": "Verify outer API ZIPdigest/head, save exact inner member bytes0600 with hashes; no rebuild or substitute. Independent install/metadata/source checks after completion.",
+  "source_nonpublishing_contract": "manual dispatch identity returns build-only; publish guarded tag-push excludingv1.0.0; contentsread top/OIDCwrite onlypublish; build dependsverify+identity; publishdownload-only testedpair",
+  "repository_read_only_API_observed": {
+    "full_name": "neprel/git-harness",
+    "private": false,
+    "default_branch": "main",
+    "owner": "neprel"
+  },
+  "Native_invocations": 0,
+  "reviewer_workflow_dispatches": 0
+}

@@ -1,0 +1,24 @@
+{
+  "reviewer": "reviewer/1",
+  "task": "TASK-016",
+  "public_read_only_checks": [
+    {
+      "url": "https://pypi.org/pypi/git-harness/json",
+      "HTTP_status": 404,
+      "response_Date": "Sat, 05 Dec 2026 09:08:06 GMT",
+      "body_bytes": 24,
+      "body_SHA256": "b82014934f66beeb9e05a37f65357c4b50db0349d25d68d818ed0319dd4feb40",
+      "checked_at_UTC": "2026-12-05T09:08:06.249859+00:00"
+    },
+    {
+      "url": "https://pypi.org/pypi/git-harness/1.0.0/json",
+      "HTTP_status": 404,
+      "response_Date": "Sat, 05 Dec 2026 09:08:07 GMT",
+      "body_bytes": 24,
+      "body_SHA256": "b82014934f66beeb9e05a37f65357c4b50db0349d25d68d818ed0319dd4feb40",
+      "checked_at_UTC": "2026-12-05T09:08:06.976583+00:00"
+    }
+  ],
+  "no_credentials_read_or_supplied": true,
+  "qualification": "HTTP results only; no project ownership/reservation/account/publisher setup or publication claim."
+}
