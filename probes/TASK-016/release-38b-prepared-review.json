@@ -11,7 +11,7 @@
   "jobs_expected_final": 16,
   "required_final_jobs": "13 verify success +identity success+build success+publish skipped",
   "prepared_once_collector": "/tmp/task016-review-release-47502346234.py",
-  "collector_sha256": "ec661782df4b0784b290c893032dc573d0eb88488de3ff7313a1d989cc857f5e",
+  "collector_sha256": "0a8f293f7cc6d9a1252ea67606aaa10a2f28bac06259e3573aed78062adfbec3",
   "collector_executed": false,
   "observer": {
     "path": "/tmp/task016-review-watch-release-47502346234.py",
@@ -40,5 +40,18 @@
     "owner": "neprel"
   },
   "Native_invocations": 0,
-  "reviewer_workflow_dispatches": 0
+  "reviewer_workflow_dispatches": 0,
+  "initial_prepared_collector_sha256": "ec661782df4b0784b290c893032dc573d0eb88488de3ff7313a1d989cc857f5e",
+  "completed_failure_cache_reuse_prepared_before_collection": {
+    "run": 47502346234,
+    "head": "38b55445238c2bcb832ff6b179e467afe0ab3bc7",
+    "job": 145618965469,
+    "file": "/tmp/task016-release-38b-completed-cache/job-145618965469.raw",
+    "bytes": 57014,
+    "sha256": "f01afdd60a9083ed3742ce65e9a325d3499913cb75e72fd77a4a5dd4bd5df1f8",
+    "own_sha_bytes_verified": true,
+    "known_completed_job_API_identity_verified": true,
+    "collector_updated_atomically_if_output_dir_absent": true,
+    "no_refetch_of_this_job": true
+  }
 }
