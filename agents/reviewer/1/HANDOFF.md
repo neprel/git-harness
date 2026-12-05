@@ -1,3 +1,23 @@
+CURRENT TASK016 coherent573ce004 fixturechanges ACCEPTEDsourcefocusedONLY:
+probes/TASK-016/renderer-functional-independent-review.md/json. OwnMac263P11.25/
+Linux263P23.49/0skip; eachOS3loopback8Rendereractors2blockedhandlerchildrenPASS/
+allended;6wholeASTscope/Ruff4/mapPASS. Only4producttestfiles changedfrom232:
+functionalabsentrowunit existingDEFAULT15vs1/dedicatedexpiryexact; Renderer
+regularTemporaryFiles/SAMEcmd-env-return-error-decode-2s/rootstallnonzeroREFUSE;
+oneexistingfailurehandler self.save BEFOREunchangedcleanup (no newfields/PASS);
+cyclealreadycapturedredactedboundedrows includesAgy alongsideClaude+sameunit
+parameter, no input/query/cursor/deadline/schema/16KiBchange/Agyclosefix. Linux
+read-onlysnapshot/accepted334ewheeloffline-nodeps/networknoneinit022/normal0--rm.
+263filegroup: opencode_missing,opencode_api,claude_channel_native_suite,
+cycle_claude_observation,cycle_controller; --no-cov focused/nofullcoverageclaim.
+3counters check_opencode_functional_budget/check_channel_renderer_capture/
+check_channel_failure_save accept exact232baselinefiles/hashcheck; no Native
+toplevel. Historical232unknown/Channelscommand/cyclepromptcausesNOTproved.
+TASK016WORKunaccepted/old39d7f52-232FAIL+collectorsFINALIZEDpreserved. Awaitmanager
+nextcoherenthead/normalCI or scopedAgy evidence; no reviewerNative/fullsuite/build/
+pushretryRelease/productedit. TaskappendUNSTAGEDpeerinclude/ownerLICENSEfac6
+untouched. Owncommit/nativeverdictnotificationsnext.
+
 CURRENT TASK016 232CI47310524004 FINALFAIL independentlyreviewed:
 probes/TASK-016/ci-232-final-independent-review.md/json. Exact23258c86/mainpush/
 attempt1/13jobs11SUCCESS2FAIL. Ownfreshonce12ZIP22reports13raw0600/head/digests/

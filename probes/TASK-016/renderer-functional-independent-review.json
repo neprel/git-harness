@@ -1,0 +1,367 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "573ce004d3a7eea6cde79bd8784ef09aa045ece5",
+  "baseline": "23258c86d1431eba2a08ee1278c2eee6a9a269d4",
+  "verdict": "Scoped fixture source/focused accepted; Agy diagnostic only, no demonstrated current CI cause/fix or TASK-016 acceptance",
+  "Mac": {
+    "passed": 263,
+    "seconds": 11.25,
+    "skipped": 0,
+    "environment": "immutable archive/fresh external uv locked copy"
+  },
+  "Linux": {
+    "passed": 263,
+    "seconds": 23.49,
+    "skipped": 0,
+    "network": "none",
+    "init": true,
+    "umask": "022",
+    "source": "read-only exact snapshot",
+    "runtime": "accepted334e wheel offline/no-deps; runtime unchanged",
+    "uv": "run --locked --no-sync",
+    "cleanup": "normal driver0/docker --rm"
+  },
+  "each_OS_ordinary_counters": {
+    "mac": {
+      "loopback": {
+        "source_function_sha256": "aab9b2945721d083fcdbc70598d646bccfc0edeceb77ae3afb51716aa53d8662",
+        "current_function_sha256": "9dda4f5d6c782d56a8c4ab61f49e47219a640d6130697b79bb666b363fdf7a56",
+        "default_timeout": "15s",
+        "function_assertions_unchanged": true,
+        "only_AST_request_budget_varies": true,
+        "runtime_changed": false,
+        "Native_invocations": 0,
+        "historical_CI_cause_proved": false,
+        "cases": [
+          {
+            "case": "original-fast",
+            "first_health_delay_seconds": 0,
+            "test_assertions_pass": true,
+            "request_timeout": 1,
+            "elapsed": 0.002798166126012802,
+            "available": true,
+            "status": "idle",
+            "known_unverified_reason": false,
+            "requests": [
+              "/api/info",
+              "/api/session/ses_65cdf1d15b774576a3630b9f57ce35c3",
+              "/api/session/active",
+              "/api/info"
+            ],
+            "all_handler_threads_ended": true
+          },
+          {
+            "case": "original-delayed",
+            "first_health_delay_seconds": 1.2,
+            "test_assertions_pass": false,
+            "request_timeout": 1,
+            "elapsed": 1.0015063746832311,
+            "available": null,
+            "status": "unknown",
+            "known_unverified_reason": true,
+            "requests": [
+              "/api/info"
+            ],
+            "all_handler_threads_ended": true
+          },
+          {
+            "case": "default-delayed",
+            "first_health_delay_seconds": 1.2,
+            "test_assertions_pass": true,
+            "request_timeout": 15.0,
+            "elapsed": 1.2068010419607162,
+            "available": true,
+            "status": "idle",
+            "known_unverified_reason": false,
+            "requests": [
+              "/api/info",
+              "/api/session/ses_65cdf1d15b774576a3630b9f57ce35c3",
+              "/api/session/active",
+              "/api/info"
+            ],
+            "all_handler_threads_ended": true
+          }
+        ]
+      },
+      "renderer": {
+        "exact_renderer_source_sha256": "89e87344d0ce7896c9a30b68f366af908a0bf3efa1c81fb0154ab2aa312344dc",
+        "original_timeout_seconds": 2,
+        "file_capture_timeout_seconds": 2,
+        "cases": [
+          {
+            "method": "legacy",
+            "mode": "normal",
+            "error_type": null,
+            "known_current_frame_equal": true,
+            "elapsed_seconds": 0.4697174159809947,
+            "owned_descendant_absent": true
+          },
+          {
+            "method": "legacy",
+            "mode": "held-pipe",
+            "error_type": "TimeoutExpired",
+            "known_current_frame_equal": false,
+            "elapsed_seconds": 2.0148832919076085,
+            "owned_descendant_absent": true
+          },
+          {
+            "method": "legacy",
+            "mode": "nonzero",
+            "error_type": "RuntimeError",
+            "known_current_frame_equal": false,
+            "elapsed_seconds": 0.014296208042651415,
+            "owned_descendant_absent": true
+          },
+          {
+            "method": "legacy",
+            "mode": "stall",
+            "error_type": "TimeoutExpired",
+            "known_current_frame_equal": false,
+            "elapsed_seconds": 2.003560916054994,
+            "owned_descendant_absent": true
+          },
+          {
+            "method": "file",
+            "mode": "normal",
+            "error_type": null,
+            "known_current_frame_equal": true,
+            "elapsed_seconds": 0.02128845825791359,
+            "owned_descendant_absent": true
+          },
+          {
+            "method": "file",
+            "mode": "held-pipe",
+            "error_type": null,
+            "known_current_frame_equal": true,
+            "elapsed_seconds": 0.03181895799934864,
+            "owned_descendant_absent": true
+          },
+          {
+            "method": "file",
+            "mode": "nonzero",
+            "error_type": "RuntimeError",
+            "known_current_frame_equal": false,
+            "elapsed_seconds": 0.020407541655004025,
+            "owned_descendant_absent": true
+          },
+          {
+            "method": "file",
+            "mode": "stall",
+            "error_type": "TimeoutExpired",
+            "known_current_frame_equal": false,
+            "elapsed_seconds": 2.0024885409511626,
+            "owned_descendant_absent": true
+          }
+        ],
+        "Native_invocations": 0,
+        "historical_CI_cause_proved": false
+      },
+      "save": {
+        "exact_current_source_sha256": "89e87344d0ce7896c9a30b68f366af908a0bf3efa1c81fb0154ab2aa312344dc",
+        "Native_invocations": 0,
+        "historical_CI_cause_proved": false,
+        "cases": [
+          {
+            "case": "baseline",
+            "prior_failure_retained_while_cleanup_blocked": false,
+            "stage": "channel_wait",
+            "child_exit": 1,
+            "child_reaped": true,
+            "blocked_cleanup_cannot_be_counted_positive": true
+          },
+          {
+            "case": "current",
+            "prior_failure_retained_while_cleanup_blocked": true,
+            "stage": "channel_wait",
+            "child_exit": 1,
+            "child_reaped": true,
+            "blocked_cleanup_cannot_be_counted_positive": true
+          }
+        ]
+      }
+    },
+    "linux": {
+      "loopback": {
+        "source_function_sha256": "aab9b2945721d083fcdbc70598d646bccfc0edeceb77ae3afb51716aa53d8662",
+        "current_function_sha256": "9dda4f5d6c782d56a8c4ab61f49e47219a640d6130697b79bb666b363fdf7a56",
+        "default_timeout": "15s",
+        "function_assertions_unchanged": true,
+        "only_AST_request_budget_varies": true,
+        "runtime_changed": false,
+        "Native_invocations": 0,
+        "historical_CI_cause_proved": false,
+        "cases": [
+          {
+            "case": "original-fast",
+            "first_health_delay_seconds": 0,
+            "test_assertions_pass": true,
+            "request_timeout": 1,
+            "elapsed": 0.001641698065213859,
+            "available": true,
+            "status": "idle",
+            "known_unverified_reason": false,
+            "requests": [
+              "/api/info",
+              "/api/session/ses_65cdf1d15b774576a3630b9f57ce35c3",
+              "/api/session/active",
+              "/api/info"
+            ],
+            "all_handler_threads_ended": true
+          },
+          {
+            "case": "original-delayed",
+            "first_health_delay_seconds": 1.2,
+            "test_assertions_pass": false,
+            "request_timeout": 1,
+            "elapsed": 1.0023452300811186,
+            "available": null,
+            "status": "unknown",
+            "known_unverified_reason": true,
+            "requests": [
+              "/api/info"
+            ],
+            "all_handler_threads_ended": true
+          },
+          {
+            "case": "default-delayed",
+            "first_health_delay_seconds": 1.2,
+            "test_assertions_pass": true,
+            "request_timeout": 15.0,
+            "elapsed": 1.2135249560233206,
+            "available": true,
+            "status": "idle",
+            "known_unverified_reason": false,
+            "requests": [
+              "/api/info",
+              "/api/session/ses_65cdf1d15b774576a3630b9f57ce35c3",
+              "/api/session/active",
+              "/api/info"
+            ],
+            "all_handler_threads_ended": true
+          }
+        ]
+      },
+      "renderer": {
+        "exact_renderer_source_sha256": "89e87344d0ce7896c9a30b68f366af908a0bf3efa1c81fb0154ab2aa312344dc",
+        "original_timeout_seconds": 2,
+        "file_capture_timeout_seconds": 2,
+        "cases": [
+          {
+            "method": "legacy",
+            "mode": "normal",
+            "error_type": null,
+            "known_current_frame_equal": true,
+            "elapsed_seconds": 0.009699902031570673,
+            "owned_descendant_absent": true
+          },
+          {
+            "method": "legacy",
+            "mode": "held-pipe",
+            "error_type": "TimeoutExpired",
+            "known_current_frame_equal": false,
+            "elapsed_seconds": 2.0145286950282753,
+            "owned_descendant_absent": true
+          },
+          {
+            "method": "legacy",
+            "mode": "nonzero",
+            "error_type": "RuntimeError",
+            "known_current_frame_equal": false,
+            "elapsed_seconds": 0.021772456006146967,
+            "owned_descendant_absent": true
+          },
+          {
+            "method": "legacy",
+            "mode": "stall",
+            "error_type": "TimeoutExpired",
+            "known_current_frame_equal": false,
+            "elapsed_seconds": 2.003726009046659,
+            "owned_descendant_absent": true
+          },
+          {
+            "method": "file",
+            "mode": "normal",
+            "error_type": null,
+            "known_current_frame_equal": true,
+            "elapsed_seconds": 0.02047475497238338,
+            "owned_descendant_absent": true
+          },
+          {
+            "method": "file",
+            "mode": "held-pipe",
+            "error_type": null,
+            "known_current_frame_equal": true,
+            "elapsed_seconds": 0.02376715198624879,
+            "owned_descendant_absent": true
+          },
+          {
+            "method": "file",
+            "mode": "nonzero",
+            "error_type": "RuntimeError",
+            "known_current_frame_equal": false,
+            "elapsed_seconds": 0.011999555048532784,
+            "owned_descendant_absent": true
+          },
+          {
+            "method": "file",
+            "mode": "stall",
+            "error_type": "TimeoutExpired",
+            "known_current_frame_equal": false,
+            "elapsed_seconds": 2.0023092670599,
+            "owned_descendant_absent": true
+          }
+        ],
+        "Native_invocations": 0,
+        "historical_CI_cause_proved": false
+      },
+      "save": {
+        "exact_current_source_sha256": "89e87344d0ce7896c9a30b68f366af908a0bf3efa1c81fb0154ab2aa312344dc",
+        "Native_invocations": 0,
+        "historical_CI_cause_proved": false,
+        "cases": [
+          {
+            "case": "baseline",
+            "prior_failure_retained_while_cleanup_blocked": false,
+            "stage": "channel_wait",
+            "child_exit": 1,
+            "child_reaped": true,
+            "blocked_cleanup_cannot_be_counted_positive": true
+          },
+          {
+            "case": "current",
+            "prior_failure_retained_while_cleanup_blocked": true,
+            "stage": "channel_wait",
+            "child_exit": 1,
+            "child_reaped": true,
+            "blocked_cleanup_cannot_be_counted_positive": true
+          }
+        ]
+      }
+    }
+  },
+  "source_controls": {
+    "baseline": "23258c86d1431eba2a08ee1278c2eee6a9a269d4",
+    "source": "573ce004d3a7eea6cde79bd8784ef09aa045ece5",
+    "checks": {
+      "entire_missing_module_only_DEFAULTS_budget_imports_and_one_selected_call_dedicated_expiry_bodies_exact": true,
+      "entire_Channels_controller_only_Renderer_tmux_and_one_existing_save_before_cleanup": true,
+      "Renderer_actual_command_env_success_error_decode_and_2s_root_timeout_preserved_by_inspection": true,
+      "entire_cycle_only_same_captured_frame_diagnostic_condition_adds_antigravity": true,
+      "entire_cycle_observation_test_only_two_name_parameter_partial_text_and_zero_cursor_assertions": true,
+      "all_other_runtime_tests_deadlines_close_oracles_captureprovider_pins_workflows_specs_dependencies_exact": true
+    },
+    "changed_files": [
+      "works/tests/native/claude/channel_controller.py",
+      "works/tests/native/cycle_controller.py",
+      "works/tests/unit/test_cycle_claude_observation.py",
+      "works/tests/unit/test_opencode_missing.py"
+    ]
+  },
+  "ruff_four_changed_modules": "PASS",
+  "native_acceptance_map": {
+    "complete": true,
+    "requirements": []
+  },
+  "Native_invocations": 0,
+  "full_suite_build_dispatches": 0
+}
