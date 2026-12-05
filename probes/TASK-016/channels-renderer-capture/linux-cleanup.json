@@ -1,0 +1,28 @@
+{
+  "container": "a7216330dfa24321a8b10c64ba260591e02183e138c1c7b0be011275cf3389ab",
+  "removed_absent": true,
+  "checks": [
+    {
+      "check": "focused",
+      "exit": 0
+    },
+    {
+      "check": "unit-counter",
+      "exit": 0
+    },
+    {
+      "check": "renderer-counter",
+      "exit": 0
+    },
+    {
+      "check": "save-counter",
+      "exit": 0
+    }
+  ],
+  "Native_invocations": 0,
+  "network": "none",
+  "init": true,
+  "umask": "022",
+  "uid": 1000,
+  "image": "sha256:ddb40b77d46e11b4bdfd255b71c33dfd57f43797c444108ddf9ac812fcd15fe0"
+}

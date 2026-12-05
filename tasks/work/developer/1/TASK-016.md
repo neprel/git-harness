@@ -971,3 +971,8 @@ Channels Renderer.tmux actualordinary8actors demonstrate inheritedPIPEEOF falseT
 ### Manager-selected minimum Agy diagnostic scope applied
 
 Native manager message selects existing bounded/redacted last_frame.rows forAntigravity via samecontrolled_view/16KiBclosedpath; no closefix or newcapture/cursor/input/deadline/schema. Condition now includesAgy alongsideClaude; existingredaction/masking/helper unchanged. Existing sameframe/secretmask test nowparametrizedbothnames andretains partialconfirmation literally with no write/cursorquery. No existing close-input record forfirst/secondCtrlD, so no actionfields/newrecord introduced. Sourceclosepredicate/confirmation/twoCtrlD recipe unchanged; actualCIcause remainsunknown. Futureportable4804Mac/4798Linux (+oneexistingtestparameter), Native12eachOS. CoherentbothOS/review next.
+
+
+### Developer/1: coherent corrections573ce004 verified on both OSes
+
+[Evidence](../../../../probes/TASK-016/channels-renderer-capture/README.md)/verification/sourcecontrols: Mac263PASS9.90s/Linux263PASS23.09s/0skip;3loopback+8actualRendererordinaryactors+2actualhandlerblockedcleanupchildren EACHOS/allended. ExactcleanLinuxarchive573ce004/currenthashes/runtime111equal, acceptedwheeloffline/no-deps, init/networknone/022/UID1000/containerremovedabsent. Ruffformat334/map/depsPASS; collectionMac4804/Linux4798/Native12eachOS. Onlyexistingtestdefault budget/Rendererfilecapture/oneprecleanupsave/Agyexistingrowscondition+diagnosticparameter; allruntime/workflow/pins/deps/closedlimits/originalinputdeadlinecloseoracles exact. Not actual232causeproof, notAgyfix; currentCIce76FAIL retained. No fullsuite/build/Native/push/retry/Release. Originalcoherentreview requested.

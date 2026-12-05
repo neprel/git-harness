@@ -1,0 +1,73 @@
+{
+  "exact_renderer_source_sha256": "89e87344d0ce7896c9a30b68f366af908a0bf3efa1c81fb0154ab2aa312344dc",
+  "original_timeout_seconds": 2,
+  "file_capture_timeout_seconds": 2,
+  "cases": [
+    {
+      "method": "legacy",
+      "mode": "normal",
+      "error_type": null,
+      "known_current_frame_equal": true,
+      "elapsed_seconds": 0.009859484038315713,
+      "owned_descendant_absent": true
+    },
+    {
+      "method": "legacy",
+      "mode": "held-pipe",
+      "error_type": "TimeoutExpired",
+      "known_current_frame_equal": false,
+      "elapsed_seconds": 2.0166326420148835,
+      "owned_descendant_absent": true
+    },
+    {
+      "method": "legacy",
+      "mode": "nonzero",
+      "error_type": "RuntimeError",
+      "known_current_frame_equal": false,
+      "elapsed_seconds": 0.022043953998945653,
+      "owned_descendant_absent": true
+    },
+    {
+      "method": "legacy",
+      "mode": "stall",
+      "error_type": "TimeoutExpired",
+      "known_current_frame_equal": false,
+      "elapsed_seconds": 2.0079210669500753,
+      "owned_descendant_absent": true
+    },
+    {
+      "method": "file",
+      "mode": "normal",
+      "error_type": null,
+      "known_current_frame_equal": true,
+      "elapsed_seconds": 0.02324261493049562,
+      "owned_descendant_absent": true
+    },
+    {
+      "method": "file",
+      "mode": "held-pipe",
+      "error_type": null,
+      "known_current_frame_equal": true,
+      "elapsed_seconds": 0.02850058302283287,
+      "owned_descendant_absent": true
+    },
+    {
+      "method": "file",
+      "mode": "nonzero",
+      "error_type": "RuntimeError",
+      "known_current_frame_equal": false,
+      "elapsed_seconds": 0.01591244898736477,
+      "owned_descendant_absent": true
+    },
+    {
+      "method": "file",
+      "mode": "stall",
+      "error_type": "TimeoutExpired",
+      "known_current_frame_equal": false,
+      "elapsed_seconds": 2.0027889299672097,
+      "owned_descendant_absent": true
+    }
+  ],
+  "Native_invocations": 0,
+  "historical_CI_cause_proved": false
+}

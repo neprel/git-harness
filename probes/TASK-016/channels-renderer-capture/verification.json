@@ -1,0 +1,40 @@
+{
+  "head": "573ce004d3a7eea6cde79bd8784ef09aa045ece5",
+  "source_commits": [
+    "bd54bf60",
+    "573ce004"
+  ],
+  "baseline": "23258c86",
+  "Mac_focused": {
+    "passed": 263,
+    "seconds": 9.9,
+    "skipped": 0
+  },
+  "Linux_focused": {
+    "passed": 263,
+    "seconds": 23.09,
+    "skipped": 0
+  },
+  "each_OS_counters": {
+    "loopback": 3,
+    "actual_Renderer_methods_ordinary_actors": 8,
+    "actual_failure_handlers_blocked_cleanup_children": 2
+  },
+  "all_owned_children_reaped": true,
+  "Linux_container_removed_absent": true,
+  "Linux_runtime_files_equal_current_source": 111,
+  "source_files_equal_clean_committed_archive": true,
+  "cycle_only_changed_condition_adds_antigravity_to_same_redacted_rows_path": true,
+  "cycle_input_confirmation_close_recipe_unchanged": true,
+  "runtime_workflow_deadline_spec_dependency_provider_unchanged": true,
+  "existing_cycle_closed_shape_16KiB_limit_unchanged": true,
+  "fullsuite_build_Native_not_replayed": true,
+  "future_portable": {
+    "Mac": 4804,
+    "Linux": 4798
+  },
+  "future_Native_cases_each_OS": 12,
+  "Native_invocations": 0,
+  "historical_CI_causes_proved": false,
+  "root_LICENSE_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}

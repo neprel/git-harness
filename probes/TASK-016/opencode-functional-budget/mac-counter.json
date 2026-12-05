@@ -1,0 +1,59 @@
+{
+  "source_function_sha256": "827d1fb95f8486a7b44804a875e98c390bb0425f3d67cb90d2133136316de9f7",
+  "default_timeout": "15s",
+  "function_assertions_unchanged": true,
+  "only_AST_request_budget_varies": true,
+  "runtime_changed": false,
+  "Native_invocations": 0,
+  "historical_CI_cause_proved": false,
+  "cases": [
+    {
+      "case": "original-fast",
+      "first_health_delay_seconds": 0,
+      "test_assertions_pass": true,
+      "request_timeout": 1,
+      "elapsed": 0.0026103327982127666,
+      "available": true,
+      "status": "idle",
+      "known_unverified_reason": false,
+      "requests": [
+        "/api/info",
+        "/api/session/ses_65cdf1d15b774576a3630b9f57ce35c3",
+        "/api/session/active",
+        "/api/info"
+      ],
+      "all_handler_threads_ended": true
+    },
+    {
+      "case": "original-delayed",
+      "first_health_delay_seconds": 1.2,
+      "test_assertions_pass": false,
+      "request_timeout": 1,
+      "elapsed": 1.0016588331200182,
+      "available": null,
+      "status": "unknown",
+      "known_unverified_reason": true,
+      "requests": [
+        "/api/info"
+      ],
+      "all_handler_threads_ended": true
+    },
+    {
+      "case": "default-delayed",
+      "first_health_delay_seconds": 1.2,
+      "test_assertions_pass": true,
+      "request_timeout": 15.0,
+      "elapsed": 1.2083276668563485,
+      "available": true,
+      "status": "idle",
+      "known_unverified_reason": false,
+      "requests": [
+        "/api/info",
+        "/api/session/ses_65cdf1d15b774576a3630b9f57ce35c3",
+        "/api/session/active",
+        "/api/info"
+      ],
+      "all_handler_threads_ended": true
+    }
+  ]
+}

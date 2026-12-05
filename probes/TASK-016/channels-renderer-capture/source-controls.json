@@ -1,0 +1,18 @@
+{
+  "baseline": "23258c86",
+  "controls": [
+    {
+      "file": "works/tests/unit/test_opencode_missing.py",
+      "only_selected_edits": true,
+      "source_sha256": "69a6b5240a7a75c55414972bb02af612302c6051484a834e22c49182891cf12f"
+    },
+    {
+      "file": "works/tests/native/claude/channel_controller.py",
+      "only_selected_edits": true,
+      "source_sha256": "89e87344d0ce7896c9a30b68f366af908a0bf3efa1c81fb0154ab2aa312344dc"
+    }
+  ],
+  "runtime_workflows_deadlines_cycle_standalone_specs_dependencies_unchanged": true,
+  "dedicated_unit_deadline_expiry_tests_unchanged": true,
+  "scope_stage": "bd54bf60 before manager-selected573ce004 Agy diagnostic extension"
+}

@@ -1,3 +1,19 @@
+# CURRENT TASK016 coherent573ce004 SOURCE VERIFIED; ORIGINALreview next
+
+Sourcebd54bf60 +573ce004: functionalunitusesexistingDEFAULT15 vs1; Channels
+Rendererregularfilecapture SAME2; existingerror self.save beforeunchangedcleanup;
+managerselectedAgyexistingbounded/redactedlastframecondition (NOTclosefix).
+probes/TASK-016/channels-renderer-capture/README+verification/sourcecontrols:
+Mac263P9.90/Linux263P23.09/0skip;eachOS3loopback8Rendereractors2blockedcleanup
+actualhandlerchildren/allended. Linuxclean573archive/currenthash/runtime111equal,
+acceptedwheeloffline, init/networknone/022/UID1000/containerremovedabsent.
+Ruffformat334/map/depsPASS; futureportable4804Mac/4798Linux/Native12eachOS.
+Sourceonlyfixturegaps/diagnostics, actual232physicalcausesNOTproved/Agyunresolved.
+Exact232CI47310524004 FAIL independentlyce76;22exportsbyteequal/oldcollectors
+FINALIZEDneverexecute. No newNative/fullsuite/build/push/retry/Release/tagpublish.
+OwnerAGENTS/LICENSEfac6/managerHANDOFF untouched. Originalreviewer coherentreview
+beforemanager nexthead; no activecontainers/checksessions remain.
+
 # CURRENT TASK016 exact232 CI FINALFAIL savedONCE; originalreview next
 
 Run47310524004/head23258c86/attempt1push:13jobs11P2F. Packet

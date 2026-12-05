@@ -1,0 +1,23 @@
+{
+  "exact_current_source_sha256": "89e87344d0ce7896c9a30b68f366af908a0bf3efa1c81fb0154ab2aa312344dc",
+  "Native_invocations": 0,
+  "historical_CI_cause_proved": false,
+  "cases": [
+    {
+      "case": "baseline",
+      "prior_failure_retained_while_cleanup_blocked": false,
+      "stage": "channel_wait",
+      "child_exit": 1,
+      "child_reaped": true,
+      "blocked_cleanup_cannot_be_counted_positive": true
+    },
+    {
+      "case": "current",
+      "prior_failure_retained_while_cleanup_blocked": true,
+      "stage": "channel_wait",
+      "child_exit": 1,
+      "child_reaped": true,
+      "blocked_cleanup_cannot_be_counted_positive": true
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "source_function_sha256": "aab9b2945721d083fcdbc70598d646bccfc0edeceb77ae3afb51716aa53d8662",
+  "current_function_sha256": "9dda4f5d6c782d56a8c4ab61f49e47219a640d6130697b79bb666b363fdf7a56",
+  "default_timeout": "15s",
+  "function_assertions_unchanged": true,
+  "only_AST_request_budget_varies": true,
+  "runtime_changed": false,
+  "Native_invocations": 0,
+  "historical_CI_cause_proved": false,
+  "cases": [
+    {
+      "case": "original-fast",
+      "first_health_delay_seconds": 0,
+      "test_assertions_pass": true,
+      "request_timeout": 1,
+      "elapsed": 0.0027130250819027424,
+      "available": true,
+      "status": "idle",
+      "known_unverified_reason": false,
+      "requests": [
+        "/api/info",
+        "/api/session/ses_65cdf1d15b774576a3630b9f57ce35c3",
+        "/api/session/active",
+        "/api/info"
+      ],
+      "all_handler_threads_ended": true
+    },
+    {
+      "case": "original-delayed",
+      "first_health_delay_seconds": 1.2,
+      "test_assertions_pass": false,
+      "request_timeout": 1,
+      "elapsed": 1.0009221140062436,
+      "available": null,
+      "status": "unknown",
+      "known_unverified_reason": true,
+      "requests": [
+        "/api/info"
+      ],
+      "all_handler_threads_ended": true
+    },
+    {
+      "case": "default-delayed",
+      "first_health_delay_seconds": 1.2,
+      "test_assertions_pass": true,
+      "request_timeout": 15.0,
+      "elapsed": 1.2053722951095551,
+      "available": true,
+      "status": "idle",
+      "known_unverified_reason": false,
+      "requests": [
+        "/api/info",
+        "/api/session/ses_65cdf1d15b774576a3630b9f57ce35c3",
+        "/api/session/active",
+        "/api/info"
+      ],
+      "all_handler_threads_ended": true
+    }
+  ]
+}
