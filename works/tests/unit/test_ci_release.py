@@ -22,9 +22,10 @@ def test_manual_and_pr_builds_cannot_be_publications_even_for_tag_like_refs():
     assert release_identity("push", "refs/tags/v1.0.1", SHA, "1.0.1") is True
 
 
-def test_initial_version_cannot_enter_automatic_tag_publication():
-    with pytest.raises(ValueError, match="initial 1.0.0 manually"):
-        release_identity("push", "refs/tags/v1.0.0", SHA, "1.0.0")
+def test_initial_version_uses_the_same_exact_tag_identity_as_subsequent_releases():
+    assert release_identity("push", "refs/tags/v1.0.0", SHA, "1.0.0") is True
+    with pytest.raises(ValueError, match="exactly match"):
+        release_identity("push", "refs/tags/v1.0.1", SHA, "1.0.0")
 
 
 def test_first_manual_build_never_reads_publishing_accounts(tmp_path, monkeypatch, capsys):
@@ -51,20 +52,23 @@ def test_first_manual_build_never_reads_publishing_accounts(tmp_path, monkeypatc
     assert json.loads(capsys.readouterr().out)["mode"] == "build-only"
 
 
+@pytest.mark.parametrize("version", ["1.0.0", "1.0.1"])
 @pytest.mark.parametrize("already_published", [False, True])
-def test_subsequent_release_preserves_identity_settings_and_existing_version_refusal(
-    tmp_path, monkeypatch, capsys, already_published
+def test_release_preserves_identity_settings_and_existing_version_refusal(
+    tmp_path, monkeypatch, capsys, already_published, version
 ):
     from urllib.error import HTTPError
 
     from scripts import verify_release
 
-    (tmp_path / "pyproject.toml").write_text('[project]\nname="git-harness"\nversion="1.0.1"\n')
+    (tmp_path / "pyproject.toml").write_text(
+        f'[project]\nname="git-harness"\nversion="{version}"\n'
+    )
     monkeypatch.chdir(tmp_path)
     for key, value in {
         "GITHUB_SHA": SHA,
         "GITHUB_EVENT_NAME": "push",
-        "GITHUB_REF": "refs/tags/v1.0.1",
+        "GITHUB_REF": f"refs/tags/v{version}",
         "GITHUB_REPOSITORY": "neprel/git-harness",
         "DEFAULT_BRANCH": "main",
     }.items():
@@ -82,9 +86,9 @@ def test_subsequent_release_preserves_identity_settings_and_existing_version_ref
             return environment
         if url.endswith("/deployment-branch-policies"):
             return policies
-        assert url == "https://pypi.org/pypi/git-harness/1.0.1/json"
+        assert url == f"https://pypi.org/pypi/git-harness/{version}/json"
         if already_published:
-            return {"info": {"version": "1.0.1"}}
+            return {"info": {"version": version}}
         raise HTTPError(url, 404, "fixture missing version", {}, None)
 
     monkeypatch.setattr(verify_release, "read_json", read)
@@ -397,7 +401,7 @@ def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
     assert publish["permissions"] == {"id-token": "write"}
     assert publish["environment"]["name"] == "pypi"
     assert "github.event_name == 'push'" in publish["if"]
-    assert "github.ref != 'refs/tags/v1.0.0'" in publish["if"]
+    assert publish["if"] == ("github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')")
     assert {"build", "identity"} == set(publish["needs"])
     assert len(publish["steps"]) == 2
     assert all("run" not in s and "checkout" not in s["uses"] for s in publish["steps"])

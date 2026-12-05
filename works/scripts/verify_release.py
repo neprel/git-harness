@@ -108,8 +108,6 @@ def release_identity(event: str, ref: str, sha: str, version: str) -> bool:
         return False
     if event != "push" or ref != f"refs/tags/v{version}":
         raise ValueError("release tag must exactly match the package version")
-    if version == "1.0.0":
-        raise ValueError("the owner publishes initial 1.0.0 manually from build-only artifacts")
     return True
 
 

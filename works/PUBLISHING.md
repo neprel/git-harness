@@ -1,18 +1,19 @@
 # Owner publishing guide
 
 The owner approved PyPI distribution/executable `git-harness`, Python package
-`git_harness` and repository `neprel/git-harness`. The owner manually publishes
-first version1.0.0 from the exact tested workflow artifacts, then configures
-Trusted Publishing for subsequent automatic version-tag releases. This chosen
-sequence is the owner's release plan, not a PyPI prerequisite. Agents must not
-publish, create tags or change account settings without explicit authorization.
+`git_harness` and repository `neprel/git-harness`. All configured stable releases,
+including initial version 1.0.0, use Trusted Publishing through `release.yml`.
+The owner has added a Pending Trusted Publisher and authorized this standard
+publication path. The manager coordinates the reviewed release commit and tag;
+implementation work alone does not authorize tags or account changes.
 
-## First release: owner manual publication
+## Prepare the release
 
 Complete TASK-018 and TASK-016 checks before publication. Verify the intended
 public repository, release commit, approved support claims, package name and
 `works/pyproject.toml` version1.0.0. The recorded PyPI404 from2026-11-27 did not
-reserve the name; the owner must verify name availability/ownership at upload.
+reserve the name; verify current name availability/ownership before publication.
+A Pending Trusted Publisher also does not reserve the project name.
 Do not rename the distribution automatically if the name is unavailable.
 
 Run CI and the manual build-only `release.yml` workflow. Manual dispatch cannot publish, even with tag-like refs, and does not require
@@ -21,30 +22,32 @@ and version-tag triggers. Before building it verifies the latest trusted default
 CI run (push or manual) for the exact release commit, including its current attempt
 and all thirteen required successful jobs. Missing, pending, failed or skipped gates
 block the release; an older green run cannot bypass a newer failure. Release records
-the CI run identity and does not run those test jobs again. First-release automatic
-publication via `v1.0.0` is refused by the identity check and excluded from the
-publish job. Download the exact tested wheel and sdist from artifact
-`distributions-COMMIT`. The owner uploads those files with their local PyPI
-account; do not rebuild them for upload or store upload credentials in repository,
-workflow artifacts or task records. Verify the resulting project/version and a
-clean installation. A pending Trusted Publisher is not part of this sequence.
+the CI run identity and does not run those test jobs again. Manual dispatch stays
+build-only for every version, including 1.0.0. Its exact tested wheel and sdist
+are available as artifact `distributions-COMMIT`; this is a dry run, not publication.
+A version-tag run builds, tests and publishes its own exact artifact pair. Do not
+rebuild or substitute files in the publish job. Verify the resulting project/version
+and a clean installation after publication.
 
 New workflows may require default-branch registration before GitHub accepts a
 manual dispatch. An infrastructure PR build does not establish that registration.
 No tag, release, merge, upload or account change is authorized by this guide alone.
 
-## Configure subsequent automatic publication
+## Trusted Publishing configuration
 
-After the first owner upload, protect the default branch, require complete CI,
+Protect the default branch, require complete CI,
 and restrict workflow/tag changes to maintainers. Keep workflow permissions
 read-only except the publishing job's OIDC permission. Create GitHub environment
 `pypi` with custom deployment policy restricted to version tags (`v*`), keeping
 admin bypass disabled for those restrictions. Configure no required environment
-reviewers: subsequent releases must proceed automatically after checks/build,
+reviewers: configured releases proceed automatically after checks/build,
 without another manual deployment approval. The verifier checks these existing
 settings; it does not create or modify them. Do not store a PyPI API token.
 
-On the existing PyPI project's Manage > Publishing page, the owner configures:
+For the first release, the owner configures a Pending Trusted Publisher under
+their PyPI account's Publishing page. After its first successful use, PyPI creates
+the project and converts it to a normal publisher without further configuration.
+For an existing project, the same values appear under Manage > Publishing:
 
 | Field | Value |
 | --- | --- |
@@ -56,11 +59,12 @@ On the existing PyPI project's Manage > Publishing page, the owner configures:
 
 Verify actual repository/workflow values before setup. Do not push an automatic
 publication tag until setup and release gates are complete. Account/environment
-setup remains an owner action. Never republish the first manual version by tag.
+setup remains an owner action. The pending configuration is owner-reported;
+verify that its values and the GitHub environment match before publication.
 
-## Subsequent release behavior
+## Version-tag release behavior
 
-An owner-controlled stable `vX.Y.Z` tag after1.0.0 triggers automatic publication
+An owner-controlled stable `vX.Y.Z` tag, including `v1.0.0`, triggers publication
 only after successful checks and build. Prerelease publication is not configured.
 Tag/package version must match; checkout must match the event SHA and belong to
 the protected default branch. Existing PyPI versions are refused, never replaced
@@ -99,12 +103,13 @@ profiles and verified OS-appropriate non-loopback denial. Verified support is
 limited to the recorded Linux ARM64/macOS Intel pins and configured modes; see
 the test guide for accepted component/cycle evidence and exact-release gates.
 
-Pending owner actions are separate from implementation completion: accept release
-checks, perform the first manual upload, verify installation, then configure
-project Trusted Publishing/environment/tag restrictions. No account settings,
-publication or tag have been changed by this implementation.
+Remaining release actions are separate from implementation completion: verify
+publisher/environment/tag restrictions, accept exact-commit CI and release checks,
+then use the authorized version-tag publication path and verify installation.
+No account settings, publication or tag have been changed by this implementation.
 
-References: [PyPI existing project publisher](https://docs.pypi.org/trusted-publishers/adding-a-publisher/),
+References: [PyPI Pending Trusted Publisher](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/),
+[PyPI existing project publisher](https://docs.pypi.org/trusted-publishers/adding-a-publisher/),
 [PyPI OIDC publishing](https://docs.pypi.org/trusted-publishers/using-a-publisher/),
 [GitHub environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments),
 [uv GitHub Actions](https://docs.astral.sh/uv/guides/integration/github/).
