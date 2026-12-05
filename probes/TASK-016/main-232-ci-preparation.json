@@ -23,7 +23,7 @@
   },
   "expectedNative": 12,
   "collector": "/tmp/task016-save-main-232-ci.py",
-  "collector_prepared_sha256": "90f01d6fe37b9cb7848986eddc758c3c286d0ef3c6758dff5d225dd56398a670",
+  "collector_prepared_sha256": "51cf240012d7d81b803b7713d8dd4687ea596d1eaecfa3e449f38ed0164bda50",
   "syntax_checked_only": true,
   "synthetic_outer_controls": [
     {
@@ -58,8 +58,21 @@
     }
   ],
   "progress_source_sha256": "f2bc541f684ffa4964ed2681654ff11a9e84a77696056464105a8d5acff4e1b5",
-  "actual_new_payloads": 0,
+  "actual_new_payloads": 1,
   "Native_invocations": 0,
   "old39_d7_f52_collectors_finalized_never_execute": true,
-  "exact_source_helper_verified": true
+  "exact_source_helper_verified": true,
+  "collector_original_prepared_sha256": "90f01d6fe37b9cb7848986eddc758c3c286d0ef3c6758dff5d225dd56398a670",
+  "completed_failed_job_once_cache": {
+    "run": 47310524004,
+    "head": "23258c86d1431eba2a08ee1278c2eee6a9a269d4",
+    "job": 144964398426,
+    "status": "completed",
+    "conclusion": "failure",
+    "file": "job-144964398426.raw",
+    "bytes": 79944,
+    "sha256": "5021d30e3c5ff226dfec515f316adf4e5a8c9858afbe828baf614c0e11b1801b",
+    "mode": "0600"
+  },
+  "cache_reused_exact_bytes_without_refetch": true
 }

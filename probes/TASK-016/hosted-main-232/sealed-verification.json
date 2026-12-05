@@ -1,0 +1,12 @@
+{
+  "run": 47310524004,
+  "head": "23258c86d1431eba2a08ee1278c2eee6a9a269d4",
+  "ZIPs": 12,
+  "logs": 13,
+  "original_JSON_byte_equal": 22,
+  "private_directory_mode": "0700",
+  "private_file_modes": "0600",
+  "all_hashes_lengths_verified": true,
+  "cached_Mac311_reused_exact_without_refetch": true,
+  "collector_FINALIZED_never_execute_again": true
+}

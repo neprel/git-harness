@@ -1,3 +1,20 @@
+# CURRENT TASK016 exact232 CI FINALFAIL savedONCE; originalreview next
+
+Run47310524004/head23258c86/attempt1push:13jobs11P2F. Packet
+probes/TASK-016/hosted-main-232/README+sealed-verification:12ZIP13logs0600private0700,
+22JSONoriginalbytes/hash/modesPASS; allclosedvalidationPASS/allrequiredgatesFALSE.
+Fresh /tmp/task016-save-main-232-ci.py FINALIZED NEVERexecute; old39/d7/f52also.
+Mac311cached79944B SHA5021d30e reusedexact/norefetch; no observer remains afterrestart.
+Linux4797portableeach;Mac312/3134803each;Mac3114802P1F absent-row False-current
+expectedTrue gotUNKNOWN source237/caughtcauseNOTretained. Managerallows source/
+ordinarycounter delay>1<DEFAULT15 lead AFTERfullindependentassessment; no guessedfix.
+LinuxNative12P/Mac10P2F: ClaudeChannels TimeoutExpired subprocess1253/lastwait651
+(channel_controller self.wait transitioned8), cycleTimeoutError367/lastwait529
+(firstAntigravityCtrlDconfirmation20). Cachedfacts are NOT rootcauseproof.
+MacCodex completed1PASS154.31s, other4OC/Pi/Agy componentP; nohistoricalcauseproof.
+No newNative/push/retry/Release/tagpublish/settings; TASK016WORK/unaccepted.
+OwnerAGENTS/LICENSEfac6 andmanagerHANDOFF preserved. Originalreviewer exactgatesnext.
+
 # CURRENT TASK016 normal CI47310524004 exact232 IN PROGRESS
 
 Source d455162e/evidence d22d7bb8 independently ACCEPTED23258c86; manager pushed

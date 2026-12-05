@@ -1,0 +1,24 @@
+{
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "failure_facts": [],
+  "observations": [],
+  "client": "codex",
+  "suite": "foundation",
+  "exit": 0,
+  "platform": "linux",
+  "architecture": "x86_64",
+  "os_release": "7.0.0-1020-azure",
+  "pin": {
+    "version": "0.165.0",
+    "sha256": "c06a67fd8ac76508dc78bd99ce20c9f317b8d568beda59485f3f4134df9962d5",
+    "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+    "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+  }
+}

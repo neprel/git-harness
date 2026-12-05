@@ -1,0 +1,10 @@
+{
+  "id": 47310524004,
+  "head_sha": "23258c86d1431eba2a08ee1278c2eee6a9a269d4",
+  "run_attempt": 1,
+  "event": "push",
+  "name": "CI",
+  "status": "completed",
+  "conclusion": "failure",
+  "html_url": "https://github.com/neprel/git-harness/actions/runs/47310524004"
+}

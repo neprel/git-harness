@@ -1,0 +1,108 @@
+{
+  "tests": 1,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "failure_facts": [
+    {
+      "case": "shared-cycle",
+      "error_type": "TimeoutError",
+      "frames": [],
+      "stage": "checkpointed",
+      "error_line": 367,
+      "controller_exit": 1,
+      "audited_exit": null,
+      "error_file": "cycle_controller.py",
+      "closing_worker": {},
+      "observation": {
+        "cycle_phases": 5,
+        "wait_call_line": 529,
+        "provider_rejections": 0,
+        "forced_cleanup": true,
+        "provider_main": 4,
+        "provider_aux": 0
+      },
+      "cycle_details": {
+        "cached_state": true,
+        "last_frame": {
+          "harness": "antigravity",
+          "sha256": "271225c45a86540644e766f71dd08d670a3626f718b72e297a41445c57eb1bf2",
+          "rows": null,
+          "rows_status": "unavailable",
+          "consent_actions": [
+            "theme",
+            "terms_focus",
+            "terms_right",
+            "terms",
+            "trust"
+          ],
+          "known_labels": [
+            "?forshortcuts"
+          ]
+        },
+        "claude_empty_input": {
+          "at_empty_predicate": true,
+          "frame_sha256": "cd57b8e29ffa5a056b6607c64a14cc75cedfb17338a99982c14fac9619228c1e",
+          "frame_nonempty": true,
+          "row_count": 40,
+          "cursor_x": 2,
+          "cursor_y": 37,
+          "rows_40": true,
+          "cursor_inside": true,
+          "cursor_x_two": true,
+          "prompt_empty": true,
+          "prompt_prefix": true,
+          "upper_border": true,
+          "lower_border": true,
+          "exact_match": true
+        },
+        "last_current_error": "GitHarnessError",
+        "last_current_code": "invalid_registration",
+        "last_probe": {
+          "harness": "antigravity",
+          "available": true,
+          "activity": "idle"
+        }
+      }
+    }
+  ],
+  "observations": [],
+  "client": "codex",
+  "suite": "cycle",
+  "exit": 1,
+  "platform": "darwin",
+  "architecture": "x86_64",
+  "os_release": "24.6.0",
+  "pin": {
+    "version": "0.165.0",
+    "sha256": "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2",
+    "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+  },
+  "clients": {
+    "codex": {
+      "version": "0.165.0",
+      "sha256": "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2"
+    },
+    "claude": {
+      "version": "2.1.295",
+      "sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c"
+    },
+    "opencode": {
+      "version": "2.0.23",
+      "sha256": "ced055494689873e5fc805e993fe0f6d3ba7733c53a7acbf68a16ddb59ac54c7"
+    },
+    "pi": {
+      "version": "0.80.6",
+      "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca"
+    },
+    "antigravity": {
+      "version": "1.5.20",
+      "sha256": "3fb6ce2be2e39af040edb59e80ad8e975e2d9a6eba7892f99741f5543bfdc86d"
+    }
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+    "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+  }
+}

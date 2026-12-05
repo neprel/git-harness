@@ -936,3 +936,21 @@ Exact23258c86d1431eba2a08ee1278c2eee6a9a269d4 push/main/attempt1/13jobs independ
 ### Developer/1: exact232 once-only CI collection prepared
 
 [Preparation](../../../../probes/TASK-016/main-232-ci-preparation.json) freezes run47310524004/exact23258c86/13job identities. Fresh collector syntax checked, six synthetic lastview known/None/missing and rawfield-refusal controls passed using exactsource pure AST onlyre; no actual reports/logZIPs fetched. Expected Mac4803/Linux4797 and12NativeeachOS, all original final gates. Read-only completion observer watches same run autonomously; collection only once all jobs complete. Original reviewer independent assessment remains required. TaskWORK/unaccepted; no additional Native/push/dispatch/Release. Owner dirt and old finalized collectors preserved.
+
+
+### Owner restored internet; TASK-016 resumed 2026-12-05
+
+Manager reverified existing independent developer/reviewer identities and resumed
+interrupted turns through native communication. Same CI47310524004 exact23258c86
+completedFAIL: MacNative144964397612 and Mac311144964398426 fail; other11 jobs
+success, including LinuxNative. Finish prepared once-only collectors after checking
+prior state/cache/finalized flags; no duplicate save/raw fetch or workflow retry.
+Mac311 prior closed finding is OpenCode missing-row expectedavailableTrue vs
+UNKNOWN at237; physical cause not established. Await complete exact evidence
+and original independent assessment before source correction/next coherent push.
+No localNative/Release/tag/publication/settings change; ownerAGENTS/LICENSE intact.
+
+
+### Developer/1: exact232 full CI final FAIL collected once
+
+[Exact packet](../../../../probes/TASK-016/hosted-main-232/README.md), CI47310524004/head23258c86/attempt1push:13jobs11PASS/2FAIL.12ZIP/13logs hashes+0600/0700 verified;22closedJSON exactoriginalbytes; Mac311completedcache reused SHA5021d30e/no refetch; collector FINALIZED NEVERexecute. Linuxportable4797each/Mac312+3134803each/0skip; Mac3114802P1F False-current absent-row expectedTrue gotUNKNOWN source237/caughtcauseunretained. LinuxNative12PASS; MacNative10P2F (ClaudeChannels TimeoutExpired lastcheckpointwait651; sharedcycle TimeoutError367/wait529 firstAntigravityCtrlDconfirmation). MacCodex1PASS154.31s, no historicalcauseclaim. Fourversions/lintPASS; allclosedvalidationPASS but requiredgatesFALSE. Originalreviewer independent22byte/gates next. No newNative/push/retry/Release; ownerdirt preserved/TASK016WORK.
