@@ -1639,3 +1639,22 @@ identity for standard3jobs/testedpair/publicversion/installverification.
 CurrentTASK016 WORK untilactualrelease reviewed. Publicationexplicitlyauthorized
 byowner including1.0.0; no additional approvalneeded. Neverblindlyretrypartial
 publish. No GitHubRelease requested. LocalmetadataHEAD mustNOTreplacetagtarget.
+
+
+### Developer/1: published exact1.0.0 release submitted for original whole review
+
+Owner-authorized manager v1.0.0→testedfb58 triggered Release47524966710. All3jobs
+identity/build/publishSUCCESS; identity reuses acceptedCI47522825603, build29P.
+[Final release packet](../../../../probes/TASK-016/release-v1.0.0/README.md): one
+originalartifactZIP/exactwheel+sdist/3raw/API hashes+modes+BYTEEQUAL,111runtime to
+source/botharchives, metadata/entrypoint/resources/license/notices/docs/lock/
+exclusions/OIDC safeguards verified. Fresh publicPyPI1.0.0 files/non-yank/sizes/
+digests EXACTworkflowpair; TrustedPublishing/provenance page references sameSHA/run.
+Fresh isolatedpublicindex uvinstall7commands PASS/help/version/git-alias/prime/
+111installedruntime/resources/defaults. No localrebuild/substitution/Native or
+extraCI/manualdispatch/retag/publication retry/settings bydeveloper. LICENSEfac6
+and peer/owner changes preserved. No remaining ownerpublicationstep for1.0.0.
+
+All current acceptance criteria verified against currentR9/approvedsource; prior
+failures/history remain. Executor developer/1 submits wholeTASK016 to original
+reviewer/1; acceptance boxes and final lifecycle closure remain reviewer authority.

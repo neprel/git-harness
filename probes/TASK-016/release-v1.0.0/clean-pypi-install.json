@@ -1,0 +1,136 @@
+{
+  "release_run": 47524966710,
+  "commit": "fb58d681d99ea7d0ae147cf4567ad5671873393c",
+  "project": "git-harness",
+  "version": "1.0.0",
+  "source": "Fresh public PyPI index with uv --no-config --no-cache, isolated venv/HOME; no local wheel install/rebuild/substitution",
+  "public_pair_digests_equal_workflow_pair": true,
+  "commands": [
+    {
+      "argv": [
+        "/Users/neprel/.local/bin/uv",
+        "--no-config",
+        "--no-cache",
+        "venv",
+        "--python",
+        "/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python",
+        "/tmp/task016-pypi-clean-7bv5iyz9/venv"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/Users/neprel/.local/bin/uv",
+        "--no-config",
+        "--no-cache",
+        "pip",
+        "install",
+        "--python",
+        "/tmp/task016-pypi-clean-7bv5iyz9/venv/bin/python",
+        "--index-url",
+        "https://pypi.org/simple",
+        "git-harness==1.0.0"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/tmp/task016-pypi-clean-7bv5iyz9/venv/bin/git-harness",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/tmp/task016-pypi-clean-7bv5iyz9/venv/bin/git-harness",
+        "--help"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/git",
+        "harness",
+        "--version"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/tmp/task016-pypi-clean-7bv5iyz9/venv/bin/git-harness",
+        "prime"
+      ],
+      "exit": 0
+    },
+    {
+      "argv": [
+        "/tmp/task016-pypi-clean-7bv5iyz9/venv/bin/python",
+        "-I",
+        "-c",
+        "import json,pathlib,hashlib,zipfile,sys,shutil\nfrom dataclasses import asdict\nfrom importlib import metadata,resources\nimport git_harness\nfrom git_harness.defaults import DEFAULTS\npackage=pathlib.Path(git_harness.__file__).parent\ndist=metadata.distribution('git-harness')\nassert dist.version=='1.0.0' and 'site-packages' in str(package)\nassert [(e.name,e.value) for e in dist.entry_points if e.group=='console_scripts']==[('git-harness','git_harness.cli:main')]\nwith zipfile.ZipFile(sys.argv[1]) as z:\n names=[n for n in z.namelist() if n.startswith('git_harness/') and n.endswith(('.py','.ts'))]\n assert len(names)==111\n assert all((package.parent/n).read_bytes()==z.read(n) for n in names)\n for n in ('opencode/plugin.ts','pi/extension.ts'):\n  assert resources.files('git_harness.harnesses').joinpath(n).is_file()\n native={n:shutil.which(n) for n in ('codex','claude','opencode','pi','antigravity','gemini')}\n assert not any(native.values())\n print(json.dumps({'version':dist.version,'installed_root':str(package),'runtime111_equal_workflow_wheel':True,'resources_present':True,'entrypoint_verified':True,'defaults':asdict(DEFAULTS),'native_paths':native}))\n",
+        "/tmp/task016-review-release-47524966710/distributions/git_harness-1.0.0-py3-none-any.whl"
+      ],
+      "exit": 0
+    }
+  ],
+  "installed": {
+    "version": "1.0.0",
+    "installed_root": "/tmp/task016-pypi-clean-7bv5iyz9/venv/lib/python3.13/site-packages/git_harness",
+    "runtime111_equal_workflow_wheel": true,
+    "resources_present": true,
+    "entrypoint_verified": true,
+    "defaults": {
+      "target": ".",
+      "timeout": "15s",
+      "stop_timeout": "5s",
+      "config_dir": ".",
+      "verbose": false,
+      "quiet": false,
+      "flag": false,
+      "automatic": null,
+      "empty": [],
+      "events": [
+        "created",
+        "modified",
+        "deleted",
+        "moved"
+      ],
+      "debounce": "10s",
+      "max_wait": "60s",
+      "check_interval": "30s",
+      "unavailable_timeout": "10m",
+      "session_dir": ".harness",
+      "session_file": "agent.json",
+      "history_max_size": "256K",
+      "max_changes": 50,
+      "pending_watcher_batches": 1,
+      "pending_timer_ticks": 1,
+      "first_tick": "next_scheduled",
+      "history_timezone": "UTC",
+      "history_retention": null,
+      "history_compression": null,
+      "history_enabled": false,
+      "transport_priority": [
+        "native",
+        "tmux"
+      ],
+      "agent_category": "animal",
+      "agent_suffix_length": 4,
+      "agent_suffix_alphabet": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+    },
+    "native_paths": {
+      "codex": null,
+      "claude": null,
+      "opencode": null,
+      "pi": null,
+      "antigravity": null,
+      "gemini": null
+    }
+  },
+  "defaults_equal_exact_release_source": true,
+  "native_invocations": 0,
+  "publication_or_tag_mutations": 0,
+  "temporary_root": "/tmp/task016-pypi-clean-7bv5iyz9",
+  "private_log_sha256": "861961689c22d8ae2c9631b763b47cee31495575797c5a054965da4b61fd5c38",
+  "result": "passed"
+}

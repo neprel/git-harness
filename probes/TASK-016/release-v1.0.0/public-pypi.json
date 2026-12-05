@@ -1,0 +1,29 @@
+{
+  "project": "git-harness",
+  "version": "1.0.0",
+  "requires_python": ">=3.11",
+  "files": [
+    {
+      "filename": "git_harness-1.0.0-py3-none-any.whl",
+      "size": 317968,
+      "url": "https://files.pythonhosted.org/packages/24/15/d5404ada113c98675179516fe0243a8a32498f1979c0f9a8305e5486db68/git_harness-1.0.0-py3-none-any.whl",
+      "packagetype": "bdist_wheel",
+      "yanked": false,
+      "upload_time_iso_8601": "2026-12-05T13:27:11.227269Z",
+      "sha256": "334e67d27cf2fb40efb35daf03f609a4daf3e9faaa4c13b6b8eec4b28ddb0f09",
+      "equal_original_workflow_pair": true
+    },
+    {
+      "filename": "git_harness-1.0.0.tar.gz",
+      "size": 318546,
+      "url": "https://files.pythonhosted.org/packages/fc/66/4ab9a532f293dbd1e3127156539b780ae98d6e8576b06d14a8cc586c23e5/git_harness-1.0.0.tar.gz",
+      "packagetype": "sdist",
+      "yanked": false,
+      "upload_time_iso_8601": "2026-12-05T13:27:12.685812Z",
+      "sha256": "61105cb4dd2a0b3baa6f62232ccfa33adc3b7244e7d66ba9e67d633e2ad8bf59",
+      "equal_original_workflow_pair": true
+    }
+  ],
+  "source": "https://pypi.org/pypi/git-harness/1.0.0/json",
+  "no_name_reservation_claim": true
+}

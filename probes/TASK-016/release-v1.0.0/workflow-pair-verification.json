@@ -1,0 +1,114 @@
+{
+  "run": 47524966710,
+  "tag": "v1.0.0",
+  "commit": "fb58d681d99ea7d0ae147cf4567ad5671873393c",
+  "event": "push",
+  "attempt": 1,
+  "result": "passed",
+  "jobs": [
+    {
+      "id": 145689361366,
+      "name": "identity",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145689452865,
+      "name": "build",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 145689645277,
+      "name": "publish",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "artifact": {
+    "id": 15934783097,
+    "name": "distributions-fb58d681d99ea7d0ae147cf4567ad5671873393c",
+    "ZIP_bytes": 626055,
+    "ZIP_sha256": "994ed27dbba13489da3862ac9201bc442fed7be4c10e079a0783facd69133d9b"
+  },
+  "files": {
+    "git_harness-1.0.0-py3-none-any.whl": {
+      "bytes": 317968,
+      "sha256": "334e67d27cf2fb40efb35daf03f609a4daf3e9faaa4c13b6b8eec4b28ddb0f09",
+      "mode": "0600"
+    },
+    "git_harness-1.0.0.tar.gz": {
+      "bytes": 318546,
+      "sha256": "61105cb4dd2a0b3baa6f62232ccfa33adc3b7244e7d66ba9e67d633e2ad8bf59",
+      "mode": "0600"
+    }
+  },
+  "raw": [
+    {
+      "job": 145689361366,
+      "name": "identity",
+      "bytes": 25041,
+      "sha256": "50035b15ee5279d50b8d4a3c3367427bf398135a8a6f869f1d740ed18e73a9e9",
+      "mode": "0600"
+    },
+    {
+      "job": 145689452865,
+      "name": "build",
+      "bytes": 27486,
+      "sha256": "ba93316479ccac3258b6b261339e247cca35b0da1f3973a8e62f305abf3db927",
+      "mode": "0600"
+    },
+    {
+      "job": 145689645277,
+      "name": "publish",
+      "bytes": 45509,
+      "sha256": "3892c1d4836078f93d2fe30757fef76ee659be52f53851d00598e6e59ba2b00a",
+      "mode": "0600"
+    }
+  ],
+  "identity_receipt": {
+    "ci_run_id": 47522825603,
+    "ci_run_attempt": 1,
+    "commit": "fb58d681d99ea7d0ae147cf4567ad5671873393c",
+    "version": "1.0.0",
+    "mode": "tag-release"
+  },
+  "build_receipt": {
+    "artifacts": [
+      "git_harness-1.0.0-py3-none-any.whl",
+      "git_harness-1.0.0.tar.gz"
+    ],
+    "checks": 29,
+    "result": "passed"
+  },
+  "runtime111_equal_exact_source_and_both_archives": true,
+  "metadata_entrypoint_resources_licenses_notices_docs_lock_exclusions_verified": true,
+  "sdist_approved_include": [
+    "src",
+    "docs",
+    "pyproject.toml",
+    "uv.lock",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "sdist_docs_exact_source": [
+    "docs/activation-ownership.md",
+    "docs/antigravity.md",
+    "docs/configuration.md",
+    "docs/delivery.md",
+    "docs/history.md",
+    "docs/interfaces.md",
+    "docs/registration.md",
+    "docs/testing.md",
+    "docs/timers.md",
+    "docs/watchers.md",
+    "docs/workers.md"
+  ],
+  "local_probe_assumption_correction": "Repository-only PUBLISHING.md is absent by approved Hatch selection; initial unapproved assumption removed, no package failure/source change/rebuild/retry",
+  "publish_job_OIDC_only_downloaded_same_run_pair_attestations_no_rebuild": true,
+  "LOCAL_only_workflow_pair_verification": true,
+  "private_original_cache": "/tmp/task016-review-release-47524966710",
+  "no_local_rebuild_or_substitution": true,
+  "publication_actions_by_developer": 0
+}
