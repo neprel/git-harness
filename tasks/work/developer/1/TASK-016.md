@@ -1600,3 +1600,30 @@ nodeassertion qualification retained; no oldfailedcause inference/20nativepaircl
 Original independent22comparison/CIacceptance requested. TASKWORK; manageronly
 TESTEDREMOTEfb58tag/standardRelease afterthatverdict. No developerNative/push/
 dispatch/tag/publication/settings; Releasepair+actualpublicationverification next.
+
+
+### Exact final fb58 CI gate acceptance — reviewer/1
+
+47522825603/exactfb58/mainpush/attempt1 ALL13SUCCESS independentlyACCEPTED.
+[Original full review](../../../../probes/TASK-016/ci-fb58-success-independent-review.md):
+12ZIP22reports13ACTUALrawhashes/pins/counts/6build29PASS; all22developerexports
+BYTEEQUAL/localonly. Mac4825each/Linux4819each/0FES/>85branch/Native12Peach/both
+cyclesPASSqualified. Freshoncecollection/no oldreuse/refetch/SAVEdefect. Exact
+product/workflow==reviewedbab. Managerauthorizedexactfb58tagstandard1.0.0 path
+mayproceed; releasepair/publicversion/cleaninstall/provenanceverification remains
+required/TASKWORK. Priorfailures/cancelledscope preserved; no reviewerexternal
+mutation/Native/dispatch/tagpublish.
+
+
+### Authorized initial tag publication intent — manager/1, 2026-12-05
+
+Original reviewer accepts exact47522825603/fb58 CI gates and all22export
+comparisons; all13SUCCESS/4825Mac4819Linux/12Nativeeach/6build29PASS/>85branch.
+Sourceacceptedbab/e88, failedfc256/ownercancel preserved. Manager will create
+andpush v1.0.0 pointing EXACTtestedremote fb58d681d99ea7d0ae147cf4567ad5671873393c,
+notcurrentlocalmetadata. Owner already authorizes standardfirstpublication.
+GitHubbranchprotected/pypienv v*only/adminbypassfalse/nomanualreview confirmed;
+ownerPendingPublisher confirmed, publicproject/version404 freshreviewpreflight.
+ONE tagpush triggers Release3jobs identity/build/publish. No manualdispatch or
+extraCI. Verify exactCIreuse, exacttestedpair/publicversion/cleaninstall after
+publication; do not blindly retry partialfailedpublication. TASK016 stillWORK.

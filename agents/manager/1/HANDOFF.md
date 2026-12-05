@@ -2357,3 +2357,17 @@ Developer/reviewer notifiedsame-runobservation/currentvalidators; notify manager
 aftercompletion/independentfinalgateassessment. No secondCI/push/sourcechanges.
 Afterallgatesaccepted manager tagsv1.0.0 ontestedREMOTEfb58 (notlaterlocalmetadata)
 andmonitorsstandardRelease; useralreadyauthorizedfirstpublication.
+
+
+### Authorized initial tag publication intent — manager/1, 2026-12-05
+
+Original reviewer accepts exact47522825603/fb58 CI gates and all22export
+comparisons; all13SUCCESS/4825Mac4819Linux/12Nativeeach/6build29PASS/>85branch.
+Sourceacceptedbab/e88, failedfc256/ownercancel preserved. Manager will create
+andpush v1.0.0 pointing EXACTtestedremote fb58d681d99ea7d0ae147cf4567ad5671873393c,
+notcurrentlocalmetadata. Owner already authorizes standardfirstpublication.
+GitHubbranchprotected/pypienv v*only/adminbypassfalse/nomanualreview confirmed;
+ownerPendingPublisher confirmed, publicproject/version404 freshreviewpreflight.
+ONE tagpush triggers Release3jobs identity/build/publish. No manualdispatch or
+extraCI. Verify exactCIreuse, exacttestedpair/publicversion/cleaninstall after
+publication; do not blindly retry partialfailedpublication. TASK016 stillWORK.
