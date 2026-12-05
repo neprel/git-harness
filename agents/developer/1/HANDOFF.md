@@ -1,3 +1,77 @@
+# CURRENT TASK016 correctione0d43756 VERIFIED344EACHOS, ORIGINAL RE-REVIEW next
+
+Sourcee0d43756fdd1dc14f940fd89fff0b6e1c2f57b4f fixesb68 formalR6findings ONLY6
+unitfiles:5ordinarydeathwaitcaps gone,+owned_launch observationcapgone;positive
+HTTPdefaultNone,witnessmockreadnocap; actualBudgetclockcontrolledatONEobserved
+busycall/remainingSIDcwd+actualview/backenddeath asserts+ready/offline control.
+Runtime111/CIgate31f unchanged. Mac344P8.16/Linux344P10.89, Ruff337/mapsP.
+LinuxNEWpureordinary image35d7afc22b409cb37f6c55167fc35246c18de34d074a93f89bf6cb0265d13440
+(basee5b65587/UV0.13/Python3.12.12/existinglockeddeps/accepted334wheel) builtwith
+networkONLYdeps; runnetworknone/init022/UID1000/cpu2/mem2g/pids256, NO Nativepaths,
+runtime111byteequal. Ownedcontainergh-task016-functional-r6 REMOVED/absenceverified;
+ordinaryimage retainedcache forroutinefuturechecks. No activechecksession/watcher.
+OldddbNative-containingcache disappeared; failedcreateBEFOREtests preserved,
+statuscorrected; managerexplicitroutineordinaryenvrecreationauthoritypersists,
+DO NOTaskagain forcache/declareddepfetchchoices. No repoDockerfile/infra/depschanges.
+
+Actual verify_ci parser GHAPIcompatibility PASS (oldCI38b47500545970/attempt1/
+defaultmain/exact38b/effective13SUCCESS,4ghGETs/no tokenstore). NOT newsourceCIproof
+oroldReleasepermission. Existingfunctional-waits/README+verification.json updated;
+full7ceb4818Mac4812Linux/>85 and31f161focusedboth retainedbytheirproperSHA.
+Currentexpectedfull4823Mac4817Linux=full7ceb+4CIidentity+1readycontrol; Native12each.
+No redundantfullreplay peroriginalreviewer. Correctionpending ORIGINAL re-review;
+TaskWORK, old31fsourceRejectb68 preserved; allpreviousFAILpackets intact.
+
+Metadata commit/notifications next. No Native(evenhelp/version)/paidinference/
+newagents/threads/push/CI/Release/tag/upload/accountsettings. Manageralone chooses
+hostedrunAFTERoriginalsourceacceptance. Release38b remainsFAILED/noownerpair.
+OwnerrootLICENSEfac6/AGENTS andunrelateduntrackedartifacts untouched. Nativepeer
+threadIDsunchangedbelow; useNATIVEonly. Continue correctionsornewauthorizedCI step.
+
+# CURRENT TASK016 b68 SOURCE correction e0d43756; Mac344P, Linux ordinary env BUILDING
+
+Original31f source review b68e554c CORRECTIONSREQUIRED, TaskWORK. Earlier31fready
+header below is historical. Correctede0d43756fdd1dc14f940fd89fff0b6e1c2f57b4f changes
+ONLY6unitfiles: remove5ordinarydeathwait1/2s +samepattern owned_launchexternal1s;
+positiveofflineHTTPhelper timeoutNone; witnessactualBudgetclockfake advanced ONLY
+insideobservedClient.busy (SID/cwd/positiveallowance asserted), realview/backend
+live/dead asserted, newready/offline positivecontrol. No real.03sleep/.01race;
+product.01timeoutpreserved. Normalmockwitnessread1scapremoved. Runtime111unchanged.
+Mac6files344PASS8.16s, witness/wire71PASS, Ruff337/mapsPASS. Transientbroadassert
+edit produced1F70P, scopedrepairandfinalpasses recordedintask; notpassingclaim.
+Peerformalreviewtaskappend preservedine0d commit. No newfullreplay perreviewer.
+
+Actual final verify_ci parser REAL GitHubcompatibility PASS onexistingCI38b:
+47500545970/attempt1/38b/defaultmain/effective13SUCCESS;4authenticatedghGETs,
+no tokenprinted/stored. verification.json newreceipt, ONLYAPIcompatibility;
+notCIproofchangedtree/notretry/releaseold38b. Manageraskedthisread-onlycheck.
+
+Oldapproved testimage ddb40.../git-harness-task018-readonly-reply:current DISAPPEARED
+externallyafterourcontainersremoved. AttemptednewR6createfailedBEFOREtests, prior
+'Linuxrunning' statuscorrectedtomgr. Managerexplicitlyauthorizesroutineordinary
+image/env recreation+lockeddevdepsnetworksetup, nofurtherconfirmation needed.
+BUILDING pureordinary image git-harness-task016-ordinary-r6:local fromcached
+uvPython3.12 base digest e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58,
+pinUV0.13.0/existinglockedruntime+devdeps/accepted334wheel, NO Nativeclients.
+Buildsession27459, /tmp/task016-ordinary-r6-build.log; contextlocation file
+/tmp/task016-ordinary-r6-context-location ->private/tmp/task016-ordinary-r6-p1ixshdl
+(actualreadlocationfile, spellingmaydiffer). DockerfileoutsideRepo onlydependency
+setup, --no-install-project. UV16.5MiBdownloadtook190s, nowruff9.8MiBdownload;
+notblocked/no capraised. No newrepoDockerfile/infra/deps. Afterbuild createowned
+container --networknone --init --cap-dropALL --cpus2 --memory2g --pids-limit256,
+sourcegitarchiveEXACTe0d, UID1000 HOMEprivate/tmp/task016-user PYTHONPATH snapshot/
+works NEVERsrc, UV_PROJECT_ENVIRONMENT=/opt/task016-venv PATH/opt/uv-tools/bin,
+umask022 uv run --locked --no-sync pytest --no-cov sixaffectedunitfiles (seetask).
+RecordimageID/UV/Python/lockeddeps/runtime111/actualresults; removeownedcontainer.
+No LinuxcorrectionPASSyet. Earlier full7cebMac4818/Linux4812/>85and31f161each
+remainqualifiedhistoricalproof; finaldelta6tests requiresfocusedonly, nofullrerun.
+
+No Nativeclients(evenhelp/version)/paidinference/newagents/threads/push/CI/
+Release/tagpublish/settings. Nativepeerthreadsbelowunchanged. LICENSEfac6/owner
+AGENTS/unrelatedcacheartifacts preserved. Returncorrectionpacket originalreviewer
+AFTERnewLinuxresult(oractualblocker), updateexistingREADME/verification/task;
+no newreviewstage/artifactframework. OldRelease38bFINALFAIL/noownerpair preserved.
+
 # CURRENT TASK016 final source31f149bf / full7ceb PASS, ORIGINAL SOURCE review next
 
 Source31f149bf4b954289281be7fd3d5123c12f19dcd9=e2be mainstatewait/CIreuse +7ceb

@@ -1,3 +1,27 @@
+# CURRENT: correction sourcee0d43756 ready for original re-review
+
+Source31f was returned at b68e554c; see original findings below. Correctione0d43756
+changes ONLY six unit-test files. Actual affected checks:344PASS on macOS8.16s /
+Linux10.89s; no unrelated full-suite replay. Product code111 and CI-gate code are
+unchanged. Ruff337/map/staticselection PASS. [Existing packet](verification.json)
+retains full7ceb, focused31f and corrected e0d scopes separately.
+
+The ordinary Linux environment was recreated after the prior cached image vanished:
+base uv/Python3.12 e5b65587, pinnedUV0.13, existing uv.lock and accepted334wheel,
+network only for dependency setup; execution networknone/init/umask022/UID1000/
+cpu2/mem2g/pids256. Image35d7afc2 contains no Native client executables; installed
+runtime111 byte-equal. Exact image/dependency/Dockerfile hashes and versions are
+in the same packet; temporary setup is outside the repository. Owned container
+removed and absence verified. No new repo infrastructure/dependency, Native
+provision/execution, CI/Release/push/publication. Source-derived next portable
+counts4823Mac/4817Linux; Native12each unchanged.
+
+Actual verify_ci parser also passed a read-only compatibility check against REAL
+CI38b run47500545970/attempt1/defaultmain/exact38b/effective13SUCCESS using existing
+authenticated gh GET transport (4GETs, no token printed/stored). This is API shape/
+parser compatibility ONLY, not new-source CI proof or old38b release permission.
+Original source acceptance remains pending; TASK016WORK/no eligible owner pair.
+
 # CURRENT: final source31f149bf ready for original independent review
 
 [Verification packet](verification.json): full frozen7ceb2b0f on macOS4818PASS /
@@ -197,3 +221,25 @@ remaining patterns in place, run affected focused checks, and return to original
 reviewer. Do not repeat already-verified unrelated full suites without a new
 failure/concern. Release38b remains FAILED/no pair. No push/CI/Native/Release/tag/
 publish/account action by reviewer. Owner LICENSE and peer changes preserved.
+
+## Developer correction of b68e554c
+
+All five ordinary1/2s death waits now observe actual termination. The same-pattern
+owned_launch post-forced-exit one-second observation envelope is also removed;
+the specified product0.2s stop deadline and its ready/forced-exit assertions remain.
+The positive HTTP request helper defaults to None; the explicit negative timeout
+case remains. Normal witness mock connection also adds no read expiry.
+
+The witness now replaces only activation's clock source, leaving standard-library
+process and socket clocks alone. It starts its actual product0.01 budget before
+the observed Client.busy I/O boundary and advances the controlled clock0.03 ONLY
+inside that call. Assertions prove one call, correct SID/cwd, positive supplied
+remaining budget, original view actual death, backend actual live/dead state and
+controlled clock value. A new ready/live-backend positive control returns offline
+instead of unknown, proving setup is otherwise admissible. Runtime code unchanged.
+
+Mac six affected files344PASS8.16s; Linux exact gitarchivee0d344PASS10.89s. First
+small boundary smoke had an uncommitted assertion replacement outside the target
+(1F70P); scoped repair restored the unrelated test, witness/wire71PASS and final
+six-file checks pass. No failed smoke is represented as passing evidence. Formal
+re-review belongs to original reviewer/1; no self-approval or whole-task acceptance.

@@ -1312,3 +1312,34 @@ repair restored it, then witness/wire71P and final344P. Not passing evidence.
 Exact corrected-source Linux focused check and original re-review next; no unrelated
 full replay (per reviewer). Preserve peer formal task append. TASK016WORK, noNative/
 push/CI/Release/pair/publication; prior full7ceb and31f records retain their scope.
+
+
+### Developer/1: actual GitHub parser compatibility and ordinary environment recreation
+
+Current verify_ci parser (unchanged31f/e0d) executed against REAL existing CI38b
+metadata through existing authenticated gh GET transport. Defaultbranchmain,
+run47500545970/attempt1/exact38b/effective13SUCCESS parsed;4API GETs, no token
+printed/stored. Receipt appended to existing verification.json. API compatibility
+ONLY: not CI proof for changedtree, not authorization to retry/release old38b.
+The earlier approved Native-containing test image/tag disappeared externally
+before e0d Linux creation; no Linux test started in that attempt (status corrected
+to manager). Manager reauthorizes routine ordinary environment recreation: cached
+pure uv/Python3.12 imagee5b65587, pinnedUV0.13, existing locked deps and accepted334
+wheel; network onlydependencysetup, offlineinit022 execution next. Temporary
+Docker context outside repo, no new repoinfra/deps/Native clients or provisioning.
+Mac344P remains actual correction evidence; Linux result pending build/execution.
+
+
+### Developer/1: e0d43756 correction returned to original reviewer
+
+[Existing packet](../../../../probes/TASK-016/functional-waits/verification.json)
+and[audit](../../../../probes/TASK-016/functional-waits/README.md) bind six-file R6
+correction to actual Mac344PASS8.16/Linux344PASS10.89, Ruff337/mapsPASS. New ordinary
+Linux image35d7afc2 fromcachedpurePythonbasee5b65587 usesUV0.13/existinglock/
+accepted334wheel; setupnetwork only, executionnetworknone/init022/UID1000/cpu2/
+mem2g/pids256, noNativeexecutables, runtime111equal. No repoinfra/dep changes.
+Ownedcontainerremoved/absenceverified. Parser's actualCI38b13job compatibility
+receipt is separate from changedtree CIproof. Full7ceb and focused31f remain
+qualified; no newfullrepeat perreviewer. Sourceexpected4823Mac4817Linux/Native12each.
+Original b68findings addressed, acceptance pending originalreviewer. TaskWORK/
+oldRelease38bFAIL/noeligiblepair; noNative/push/newCI/Release/tagpub/settings.

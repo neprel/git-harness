@@ -115,12 +115,12 @@
   "hosted_ci_dispatched": false,
   "release_dispatched": false,
   "eligible_owner_distribution_pair": false,
-  "independent_acceptance": "pending",
+  "independent_acceptance": "31f corrections required b68e554c; e0d correction pending original re-review",
   "owned_container_removed": true,
   "expected_next_full_portable": {
-    "macos": 4822,
-    "linux": 4816,
-    "basis": "full7ceb4818/4812 plus four platform-neutral gate counters executed in focused161 on both OSes; Mac current collection4822/4840 with18deselected"
+    "macos": 4823,
+    "linux": 4817,
+    "basis": "7ceb4818/4812 +4disabled-state/identity cases +1witnessready control; addedcases executed focused on bothOSes"
   },
   "read_only_github_identity_control": {
     "workflow_id": 432697560,
@@ -136,5 +136,154 @@
     "status": "completed",
     "conclusion": "success",
     "scope": "metadata binding/field verification only; no new CI/Native/partial-rerun proof"
-  }
+  },
+  "actual_github_parser_compatibility": {
+    "scope": "API compatibility only, NOT CI proof for changed source or authorization to release old38b",
+    "parser_source": "e0d43756 (verify_release.py byte-identical31f149bf)",
+    "transport": "existing gh api authenticated GET; no token printed/stored",
+    "default_branch": "main",
+    "result": {
+      "ci_run_id": 47500545970,
+      "ci_run_attempt": 1,
+      "commit": "38b55445238c2bcb832ff6b179e467afe0ab3bc7"
+    },
+    "api_gets": 4,
+    "effective_required_jobs": 13,
+    "complete": true,
+    "new_ci_or_native_execution": false
+  },
+  "correction_e0d43756": {
+    "source": "e0d43756fdd1dc14f940fd89fff0b6e1c2f57b4f",
+    "review": "31f corrections required b68e554c, affected-focused checks only",
+    "product_delta_from_31f": [],
+    "tests": {
+      "macos": "344 passed in 8.16s",
+      "linux": "344 passed in 10.89s"
+    },
+    "runtime": {
+      "python": "3.12.12",
+      "architecture": "aarch64",
+      "uid": 1000,
+      "runtime_package": "/opt/task016-venv/lib/python3.12/site-packages/git_harness",
+      "runtime_files": 111,
+      "runtime_all_bytes_equal": true,
+      "native_client_paths": {
+        "codex": null,
+        "claude": null,
+        "opencode": null,
+        "pi": null,
+        "antigravity": null,
+        "gemini": null
+      },
+      "process_names": [
+        {
+          "name": "docker-init",
+          "pid": 1
+        },
+        {
+          "name": "sleep",
+          "pid": 6
+        },
+        {
+          "name": "python",
+          "pid": 414
+        }
+      ]
+    },
+    "ordinary_image": "sha256:35d7afc22b409cb37f6c55167fc35246c18de34d074a93f89bf6cb0265d13440",
+    "base_image": "ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58",
+    "uv": "0.13.0",
+    "dependency_setup": "existing uv.lock; uv sync --locked --dev --no-install-project; accepted334wheel offline/no-deps; network ONLY setup",
+    "dependencies": [
+      {
+        "name": "coverage",
+        "version": "7.17.5"
+      },
+      {
+        "name": "croniter",
+        "version": "7.0.0"
+      },
+      {
+        "name": "git-harness",
+        "version": "1.0.0"
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.1"
+      },
+      {
+        "name": "packaging",
+        "version": "26.4"
+      },
+      {
+        "name": "pluggy",
+        "version": "1.7.0"
+      },
+      {
+        "name": "psutil",
+        "version": "7.2.2"
+      },
+      {
+        "name": "pygments",
+        "version": "2.21.0"
+      },
+      {
+        "name": "pytest",
+        "version": "9.2.0"
+      },
+      {
+        "name": "pytest-cov",
+        "version": "7.1.0"
+      },
+      {
+        "name": "python-dateutil",
+        "version": "4.0.0"
+      },
+      {
+        "name": "ruff",
+        "version": "0.17.6"
+      },
+      {
+        "name": "tzdata",
+        "version": "2026.6"
+      },
+      {
+        "name": "unique-namer",
+        "version": "1.6.2"
+      },
+      {
+        "name": "watchdog",
+        "version": "7.1.1"
+      }
+    ],
+    "temporary_dockerfile_sha256": "f507c36b1f9c4a413844c79a34472ce8f8019b2c92406fa15d07d2a5add29ff2",
+    "lock_sha256": "0f4865b5fa03d3572d2c634ea86fab1772b88c8659ea37a8925a991d418e4170",
+    "repo_infrastructure_or_dependency_changes": false,
+    "network_during_tests": "none",
+    "init": true,
+    "umask": "022",
+    "uid": "1000:1000",
+    "cpus": 2,
+    "memory": "2g",
+    "pids_limit": 256,
+    "full_suite_repeated": false,
+    "native_provision_or_execution": false,
+    "ordinary_container_removed": true,
+    "independent_correction_acceptance": "pending",
+    "prior_cache_loss": "ddb40/tag absent, createfailed BEFOREtests; status corrected; manager authorizes routine ordinaryenvrecreation",
+    "ordinary_image_retained_as_cache": true,
+    "temporary_dockerfile_contents": [
+      "FROM ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58",
+      "WORKDIR /workspace/works",
+      "COPY pyproject.toml uv.lock ./",
+      "COPY git_harness-1.0.0-py3-none-any.whl /tmp/",
+      "RUN uv venv /opt/uv-tools && uv pip install --python /opt/uv-tools/bin/python uv==0.13.0",
+      "RUN UV_PROJECT_ENVIRONMENT=/opt/task016-venv /opt/uv-tools/bin/uv sync --locked --dev --no-install-project",
+      "RUN /opt/uv-tools/bin/uv pip install --offline --no-deps --python /opt/task016-venv/bin/python /tmp/git_harness-1.0.0-py3-none-any.whl",
+      "ENV PATH=\"/opt/uv-tools/bin:$PATH\" UV_PROJECT_ENVIRONMENT=\"/opt/task016-venv\"",
+      "ENTRYPOINT [\"/bin/sh\"]",
+      "CMD [\"-c\", \"exec sleep infinity\"]"
+    ]
+  },
+  "latest_submitted_source": "e0d43756fdd1dc14f940fd89fff0b6e1c2f57b4f"
 }
