@@ -2057,3 +2057,143 @@ settings change. Main required_status_checks API404 Branch not protected and
 rules/branches/main=[]; no configured required-check migration blocker observed.
 Developer coordinates exact implementation/docs/tests, original reviewer checks;
 manager does not concurrently edit workflow files. Original evidence/history stays.
+
+
+### Exact standard CI after accepted parity and two-workflow simplification
+
+Manager pushed39e6798dbbd407892260c53bac65bedf000efa7d; works/.github byte-identical
+acceptedde471bfa. Approved CHANGE011 synchronized/archived, task graph valid.
+GitHub API confirms only CI and Release active. Normal push CI47276396343 exact
+head queued; no duplicate manual CI dispatch. Developer records exact portable/
+nativebothOS reports/counts/artifact provenance, reviewer verifies independently.
+Manager coordinates ONE manual build-only Release after these gates; not yet
+dispatched. No tag/publication/account settings or component probe replay.
+
+
+### Coherent reviewed correction head normal CI selected — manager/1
+
+Pushed exactd7a87018509b19b7013d57f51a37d97c44d02dc6 to main after
+reviewerd7a87018 aggregate acceptance8ef220a4/source041f084c and narrowR1-R5.
+works/.github identical accepted345a82e4; no unreviewed source. Normalpush
+CI47288602456 exacthead/event verified queued; no duplicate manualCI dispatch.
+Fresh once-only fullCIcollector, original independent assessment; old39CI/collectors
+remain failed/finalized. No Release dispatch until current exact gates pass; then
+manager coordinates ONE build-only workflow and tested owner artifact handoff.
+No product source changes/probe replays/tag/publication/account settings.
+
+
+### Reviewed OpenCode readiness and Codex prior-report head normal CI
+
+Manager pushed exactf52d5afd10c098ce251c0025ef4c096c23054b79; works/.github
+identical accepted2e60c7b1, including acceptedOC66ea30d6. NormalpushCI47297996500
+head/event verified queued, no manualCI duplicate. OpenCode readiness correction
+keeps original65s deadline/fullIDLE/originalowner; Codex precleanup prior report is
+DIAGNOSTIC only, always incomplete and cannot pass or excuse1134s timeout.
+No productruntime/guard/deadline changes. Fresh once-only fullCI collector must
+compile exact Codex prior validator ASTonlyre if payload present, preserve absence
+and original generic bounds; reviewer independently assesses all exact gates.
+Prior39/d7FAIL and finalized collectors retained. No Release dispatch until gates
+pass; no tag/publication/settings or separate Native probe replay.
+
+
+### Reviewed same-budget Codex close observation normal CI selected
+
+Manager pushed exact23258c86d1431eba2a08ee1278c2eee6a9a269d4; works/.github
+identical accepted d455162e/evidenced22d7bb8 (verdict23258c86). Normalpush
+CI47310524004 exacthead/event verified queued; no manualCI duplicate. Fixture
+uses SAME35 close deadline/onequit/freshANSI-OSCstripped echo/oneEnter iflive,
+original exit/owner/TUI/worker/endpoint/final gates and1089/1097/1134 unchanged.
+Ordinary counter proves test input ordering gap, not historical Native cause.
+Closed prior validator now retains bounded existing lastviewexit/expected/warning/
+input facts, always incomplete. Fresh once-only13job collector, original reviewer
+independent exactgates. Old f52FAILd1bc and finalized reports retained; no new
+productruntime/settings/Native probes/Release/tag/publish authorized.
+
+
+### Owner restored internet; TASK-016 resumed 2026-12-05
+
+Manager reverified existing independent developer/reviewer identities and resumed
+interrupted turns through native communication. Same CI47310524004 exact23258c86
+completedFAIL: MacNative144964397612 and Mac311144964398426 fail; other11 jobs
+success, including LinuxNative. Finish prepared once-only collectors after checking
+prior state/cache/finalized flags; no duplicate save/raw fetch or workflow retry.
+Mac311 prior closed finding is OpenCode missing-row expectedavailableTrue vs
+UNKNOWN at237; physical cause not established. Await complete exact evidence
+and original independent assessment before source correction/next coherent push.
+No localNative/Release/tag/publication/settings change; ownerAGENTS/LICENSE intact.
+
+
+### Reviewed functional allowance and renderer capture normal CI selected
+
+Manager pushed exact07864aff62663d63a61c60f3f29a1cfe995fb4cc; works/.github
+identical accepted573ce004 (verdict07864aff). NormalpushCI47493920789 head/event
+verified queued; no manualduplicate. FunctionalOpenCodeunit uses existingDEFAULT15
+while dedicatedexpiry tests unchanged; Renderer regularfilecapture retains same2s
+rootwait/refusal and one existing precleanupsave; Agy existing frame rows diagnostic
+only, no closefix/guard/deadline/schema16KiB changes. Countermodels not historical
+232causeproof. ExpectedportableMac4804/Linux4798,12NativeeachOS. Fresh once-only
+13job/22report collector and original independent assessment; all oldfailed
+collectors finalized/preserved. No Release before gates pass/tagpublication/settings
+or separate Nativeprobes authorized. OwnerAGENTS/LICENSE preserved.
+
+
+### Reviewed staged deadline tests and Channels timeout location normal CI
+
+Manager pushed exactaeb9bc47a49f8b9cf1907b683b766005008477ef; works/.github
+identical accepted3fc89312/evidence90c1963d. NormalpushCI47497300195 exacthead/event
+verified queued, no manualduplicate. Three ordinarytest intent corrections retain
+realHTTP/SQLite/deadline propagation, productlimits unchanged. Existingoptional
+Channels timeout observer adds known privatecommand/caller values in SAME5fields/
+quotas/16KiB, no original error/cleanup/gate changes; not old078cause recovery or
+Nativefix. Expectedportable4812Mac/4806Linux/12NativeeachOS. Fresh once-only
+13job/22report collector/exact currentpurevalidators; original reviewer verifies
+all exactgates. All priorFAIL/finalizedcollectors preserved. No Release before
+gates pass/newNative probes/tag/publication/settings changes.
+
+
+### Reviewed standard Antigravity exit normal CI selected
+
+Manager pushed exact38b55445238c2bcb832ff6b179e467afe0ab3bc7; works/.github
+identical accepted304f8704/evidence432a83ad. NormalpushCI47500545970 head/event
+verified queued; no manualduplicate. Agy cycle uses existing guarded enter
+/exit,pasteFalse from pinned Native documented exit contract, no transient
+CtrlDconfirmation requirement. Common exactinput/oneEnter/normal0/no forcedcleanup/
+originalowner/history-prefix tail and all deadlines remain unchanged. Source/
+ordinaryactor acceptance not historical cause or actual Native exit proof.
+Expectedportable4812Mac/4806Linux/12NativeeachOS. Fresh once-only13job/22report
+collector/currentpurevalidators; original reviewer exactgates. AlloldFAIL packets/
+finalizedcollectors retained. No Release before gates pass/Nativeprobes/tagpublish
+or settings changes. OwnerAGENTS/LICENSE preserved.
+
+
+### Exact successful CI accepted; ONE same-head build-only Release started
+
+Reviewer ea6f4e1c independently accepts normalCI47500545970 exact
+38b55445238c2bcb832ff6b179e467afe0ab3bc7:13/13SUCCESS,all24Nativecases,
+sixportable/buildinstall/version/lint gates,22originalreports/provenance.
+Manager verified remote main still exact38b and no prior same-head Release.
+ONE workflow_dispatch release.yml [47502346234](https://github.com/neprel/git-harness/actions/runs/47502346234)
+started, API exacthead/eventverified. Manualdispatch cannot satisfy publish's
+push/version-tag predicate; no tag/account/OIDCdeployment/publication action.
+Existing Release reuses completeCI before identity/build/artifact gates.
+Developer fresh once-only Release collector verifies all gatejobs, publishSKIPPED,
+exact tested wheel+sdist artifact pair/hash/metadata/cleaninstall/resources/licenses,
+freshPyPIname check and ownerhandoff. Reviewer independently verifies whole task.
+No rebuild/substitution of uploaded pair/extraNativeprobes/sourcechange/duplicate
+Release authorized. TASK016 remainsWORK until these finalgates/acceptance.
+
+
+### Manager corrects unnecessary repeated-CI execution constraint
+
+Owner's only-two-workflows/keep-simple request and existing R9 require successful
+exact-commit gates. Readonly review0fbb44a7 found no owner source requiring a
+second execution; manager's earlier workflow_call mechanism overconstrained it.
+Current FEATURE-011 R8 now specifies latest trusted default-branch-push CI for
+exact releaseSHA, completedSUCCESS/all13requiredjobsSUCCESS/no skipped or missing
+gates, recordedrun identity, no older-green selection over newer failure.
+Release identity/build/testedpair/firstmanual/OIDC/publish safeguards stay intact.
+Developer implements minimal reuse in existing release verifier/workflow; no new
+workflow/input/framework/dependency. Original source/API-negative review before
+push. Current failedRelease47502346234 remains failed and must be assessed;
+OpenCodecases readiness correction/newhead greenCI required before another
+build-only Release. No retry of oldhead or bypass of knownfailure authorized.

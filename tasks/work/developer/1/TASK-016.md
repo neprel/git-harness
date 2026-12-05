@@ -1160,3 +1160,24 @@ Release47502346234 exact38b/main/workflow_dispatch/attempt1 independentlyverifie
 ### Developer/1: Release Linux failure cachedonce; read-only gate trace
 
 Release47502346234 stillrunning, knownLinuxjob145618965469 FAIL: OpenCodecases1F3P50.78s, closedAssertionError cases_controller244 first-explicit ->173 checked.returncode==0; actualnonzero integer/stdout/stderr/statusreasonunretained, later175available/sameSID unexecuted. No startup/timeoutcause claim. [Readonlyassessment](../../../../probes/TASK-016/release-38b-readonly-assessment/gate-trace.md)/sourceJSON records facts and R3/R7/R8/R9/TASK028 reuse-vs-repeat trace. R9 requires successfultestsforexactcommit, notexplicitsecondrun; R8 reuse/workflow_call andacceptedTASK028 currentcallingwiring kept, noarchitecture/specchange/proposalcreated. KnownlaterReleasefailure cannotbeignored by anyhistoricalgreen selection; originalassessment/managerpolicy beforedecision. MetadataTLSfailedBEFORErawfetch; readonlyretry succeeded; completedraw57014B SHA f01afdd6 fetchedONCE0700/0600/finalcollectorexactcache reuse/hashupdated, stillUNEXECUTED. No duplicateRelease/Native/source/push/tagpublish/settings; oldnormalCI accepted intact.
+
+
+### Reviewer/1: read-only Release repeat-vs-result requirement audit
+
+[Trace/audit](../../../../probes/TASK-016/release-gate-reuse-requirements-review.md): R9 requires successful exactcommit Native/portable gates, not independently a secondexecution; R8/39e+TASK028record selectedworkflow_call mechanism underowneronly-two-workflows clarification. Keepcurrentcontract explicit/reconcilemanager wording beforecode; simplestresultreuse verifies exactknownCI/workflow/head/all13gates thennewworkflowbuild/testpair withunchangedidentity/artifact/publishguards, no framework. This doesNOTwaive knownfailedRelease. CachedLinux14561896546957014SHAf01afdd6 maps first-explicitcases244->173 publiccheckreturnnonzero; actualcode/stdout/causeunretained/noTLSNativecauseproof. Ownunexecutedcollector preparedatomicreusecachedraw/no refetch; watcher48764 continues. FullRelease verdict/artifacts pending/TASKWORK; no source/specedit/retry/Native/dispatch.
+
+
+### Manager corrects unnecessary repeated-CI execution constraint
+
+Owner's only-two-workflows/keep-simple request and existing R9 require successful
+exact-commit gates. Readonly review0fbb44a7 found no owner source requiring a
+second execution; manager's earlier workflow_call mechanism overconstrained it.
+Current FEATURE-011 R8 now specifies latest trusted default-branch-push CI for
+exact releaseSHA, completedSUCCESS/all13requiredjobsSUCCESS/no skipped or missing
+gates, recordedrun identity, no older-green selection over newer failure.
+Release identity/build/testedpair/firstmanual/OIDC/publish safeguards stay intact.
+Developer implements minimal reuse in existing release verifier/workflow; no new
+workflow/input/framework/dependency. Original source/API-negative review before
+push. Current failedRelease47502346234 remains failed and must be assessed;
+OpenCodecases readiness correction/newhead greenCI required before another
+build-only Release. No retry of oldhead or bypass of knownfailure authorized.

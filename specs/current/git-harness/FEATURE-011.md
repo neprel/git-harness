@@ -65,9 +65,13 @@ Use free standard GitHub-hosted runners for the public repository. Add `.github/
 Use the official setup-uv action. Pin all external actions to reviewed full commit SHAs and pin uv and native client versions. Use uv sync --locked --dev and uv run --locked pytest. Run lint, requirement coverage, architecture tests and package build/install checks. Run the same five native adapter scenarios and one shared history cycle on provisioned Linux and macOS runners, using platform-specific setup and observations with the same functional criteria. Upload concise test reports and sanitized diagnostics. Do not upload real histories, credentials, or agent session state. Use contents: read, no id-token permission and no publishing secrets. Do not use pull_request_target to execute untrusted code. Set finite job timeouts. Do not require a self-hosted runner.
 
 Keep only two workflow files: `ci.yml` (CI) contains portable tests, workflow lint,
-pinned native-version checks and Linux/macOS functional checks. It also supports
-`workflow_call`. `release.yml` (Release) reuses this complete CI gate, then performs
-release identity, build and publication steps. Release runs on version tags and
+pinned native-version checks and Linux/macOS functional checks. `release.yml`
+(Release) verifies the completed CI result for its exact commit, then performs
+release identity, build and publication steps. Use the latest trusted CI run for
+that SHA from the default-branch push: it and every required job must succeed.
+A missing, incomplete, failed or skipped gate blocks the release; do not choose
+an older green run to bypass a newer failure. Record the verified CI run identity.
+Release does not execute the same CI jobs again. Release runs on version tags and
 manual build-only dispatch, not pull requests; CI already covers pull requests.
 Do not duplicate the test jobs or retain separate helper/diagnostic workflows.
 
