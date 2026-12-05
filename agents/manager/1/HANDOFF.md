@@ -2334,3 +2334,15 @@ Manager next: after independentbabacceptance verify exactcleanproducttree,
 pushonecoherenthead main; expect4825Mac/4819Linux/Native12each. ThenexactnewCI
 independentgateacceptance before authorizedv1.0.0 standardpublication.
 No newownerapproval/manualfirst step; ownerAGENTS/LICENSE dirty untouched.
+
+
+### Coherent fixture correction selected for CI — manager/1, 2026-12-05
+
+Exactbab54442 source independently accepted e88cebc6. Full developerMac4825P/
+Linux4819P/0FES/>85branch; ownreviewer967Mac/965LinuxPASS, 2Darwin-only
+deselectedonLinux, source/XML/coverage/hash checks qualified. Runtime111/API/
+workflow/deps unchanged;25test/helperpaths correct missedR6 protocol/positional
+budgets. Currentproducttree equalsacceptedbab; no unstagedproductchange.
+Manager selects one coherent metadatahead for normalmainpushCI. Preservefailed
+fc256 ownercancel run; no rerun/substitution. Expected4825Mac4819Linux/12Native
+eachOS. Original exactCIgate review before authorizedv1.0.0 tag/publication.

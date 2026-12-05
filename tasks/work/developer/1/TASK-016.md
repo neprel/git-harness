@@ -1550,3 +1550,28 @@ Original source review pending. No newCI/Native/tag/publication bydeveloper.
 Cancelledfc256 originalpacketada48857 has12ZIP/13actualraw/20BYTEEQUALexports,
 requiredgatesFALSE; original0575 rejection retained, reviewer20bytecompare next.
 Ownercancel explains Linux cancellation, not physicaltestcause. TASK016WORK.
+
+
+### Coherent R6 protocol category correction acceptance bab — reviewer/1
+
+Exactbab54442 SOURCE/focusedACCEPT; reopenedAPIcategory+heldlockargumentfinding
+CLOSED.25test/helperpaths ONLY/111runtime/API/default/workflow/deps unchanged;
+logicalclock+actualI/Oboundaries preserveoutcomes/ownership/POSTexactone/no-retry
+anddedicateddeadline/cleanup semantics. [Original qualified review](../../../../probes/TASK-016/functional-waits/r6-protocol-audit.md).
+OwnMac967P23.37/Linux965P2Darwindeselected21.29/Ruff337/mapsPASS; containerremoved.
+Developerfull4825Mac4819Linux/0FES/>85branch originalXML/coverage/log/reporthashes
+independentlyverified/exactbab/localreporterqualified. No redundantfullsuite/
+Native/newhostedproof. ManagerONEreviewednewheadCI next; oldfc0575REJECT/ownercancel
+retained. TASKWORK pendingexactgates/releasepair/publicationverification.
+
+
+### Coherent fixture correction selected for CI — manager/1, 2026-12-05
+
+Exactbab54442 source independently accepted e88cebc6. Full developerMac4825P/
+Linux4819P/0FES/>85branch; ownreviewer967Mac/965LinuxPASS, 2Darwin-only
+deselectedonLinux, source/XML/coverage/hash checks qualified. Runtime111/API/
+workflow/deps unchanged;25test/helperpaths correct missedR6 protocol/positional
+budgets. Currentproducttree equalsacceptedbab; no unstagedproductchange.
+Manager selects one coherent metadatahead for normalmainpushCI. Preservefailed
+fc256 ownercancel run; no rerun/substitution. Expected4825Mac4819Linux/12Native
+eachOS. Original exactCIgate review before authorizedv1.0.0 tag/publication.
