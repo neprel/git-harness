@@ -1000,3 +1000,13 @@ or separate Nativeprobes authorized. OwnerAGENTS/LICENSE preserved.
 ### Developer/1: exact078 once-only normal CI collector prepared
 
 [Preparation](../../../../probes/TASK-016/main-078-ci-preparation.json): CI47493920789/exact07864aff/attempt1push/13job identities verified, works/githubexactaccepted573. Freshcollector syntax +6exactHEADpureASTclosedprior controls PASS; actualpayloads0/no oldcache/head reuse. Expectedportable4804/4798 Native12eachOS/12ZIP22reports; autonomous45s completionobserver sameCI. WholeCIcompletion requiredbeforeoneexecution/self-finalization; originalreviewer independentgates next. Prior39/d7/f52/232 collectorsFINALIZED/failpacketspreserved, no Native/retry/Release/newsource. Agydiagnostic notclosefix/historycauseproof; taskWORK.
+
+
+### Reviewer/1: exact078 CI47493920789 monitored
+
+Exact07864aff62663d63a61c60f3f29a1cfe995fb4cc push/main/attempt1/13jobs independentlyverified; works/.github exactaccepted573ce004. [Fresh collector/observer preparation](../../../../probes/TASK-016/current-ci-078-prepared-review.json): readonlysame-run45sobserver session96012 owns once-only collector afterwholeCIcompletion. No logsZIPfetched/nooldheadreuse; inspectobserver/cachebeforemanualaction. ExpectedMac4804/Linux4798/18vs24deselect/12NativeeachOS/12groups22reports/currentpurevalidators+16KiB. Statusnotpass/Agyrowsdiagnosticonly/noactualclosefixclaim; TASK016WORK/unaccepted/noRelease.
+
+
+### Developer/1: completed078 Mac312 portable failure retained while Native still runs
+
+Mac312job145592620718 completedFAIL:4803P1F18deselected477.48s, exactnode test_opencode_cold.py::test_cold_read_passes_remaining_budget_to_real_exclusive_wal_lock[linux], source447 len(sqlite_timeouts)==len(metadata_remaining)==1 assertion shows0==1. Underlying caughtcause/stagetimings/listidentities notretained infailure; no budgetcause/fix claim. Rawcompletedlog fetchedONCE80053B SHAa1ba2c3779d2c2d2208c5d3f5f95f9e567f901827a9bbc4273fa6b541e2e5b02 private0700/0600; fresh finalcollector amended reuseexactcache/norefetch, preparedhashupdated. Other11completedjobsPASSinclLinuxNative/other5portable; MacNative stillrunning. ContinueSAMECI, wholecompletion/oncepacket/originalreview beforecorrection; no Native/retry/Release.

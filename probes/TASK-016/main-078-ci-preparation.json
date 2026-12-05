@@ -17,9 +17,9 @@
     "145592620932": "Portable ubuntu-latest Python 3.11"
   },
   "collector": "/tmp/task016-save-main-078-ci.py",
-  "collector_prepared_sha256": "a5895730fcd25fb6765f01369e1ae39ffe2790951d1c57c7132ed33fdd3a5041",
+  "collector_prepared_sha256": "388196db5d236d39c18b6b66a6adbab2d5d10ee648acba43c1ea0193dfb0ddf5",
   "executed": false,
-  "actual_payloads": 0,
+  "actual_payloads": 1,
   "expected_portable": {
     "Mac": 4804,
     "Linux": 4798
@@ -62,5 +62,16 @@
   "progress_source_sha256": "f2bc541f684ffa4964ed2681654ff11a9e84a77696056464105a8d5acff4e1b5",
   "old39_d7_f52_232_collectors_FINALIZED_never_execute": true,
   "old_caches_not_reused": true,
-  "Native_invocations": 0
+  "Native_invocations": 0,
+  "original_prepared_sha256": "a5895730fcd25fb6765f01369e1ae39ffe2790951d1c57c7132ed33fdd3a5041",
+  "completed_failed_job_once_cache": {
+    "run": 47493920789,
+    "head": "07864aff62663d63a61c60f3f29a1cfe995fb4cc",
+    "job": 145592620718,
+    "file": "job-145592620718.raw",
+    "bytes": 80053,
+    "sha256": "a1ba2c3779d2c2d2208c5d3f5f95f9e567f901827a9bbc4273fa6b541e2e5b02",
+    "mode": "0600"
+  },
+  "cache_reuse_exact_no_refetch": true
 }

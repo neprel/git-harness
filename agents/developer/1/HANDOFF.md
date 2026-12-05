@@ -1,3 +1,17 @@
+# CURRENT TASK016 CI078 Mac312FAIL; MacNative STILLRUNNING
+
+Run47493920789 exact07864aff:11completedSUCCESS/1Mac312FAIL, MacNative145592620647
+stillinprogress. Failednode test_opencode_cold.py447 realexclusiveWALlock[linux]
+len(sqlite_timeouts)==len(metadata_remaining)==1 shows0==1; caughtcause/timings
+unretained, no guessedbudgetfix. Rawjob145592620718 fetchedONCE80053B
+SHAa1ba2c3779d2c2d2208c5d3f5f95f9e567f901827a9bbc4273fa6b541e2e5b02;
+/tmp/task016-main-078-completed-cache private0700/log0600, manifest. Fresh
+/tmp/task016-save-main-078-ci.py stillPREPAREDUNEXECUTED, amendedghreuseexactcache
+NOrefetch/preparedhashupdated inprobes/TASK-016/main-078-ci-preparation.json.
+Read-onlycompletion observer session3386 active; only wholeCIcomplete runcollector
+ONCE/self-finalize/hashmodes22byteproof/originalreview. OldcollectorsFINALIZED.
+No newsource/Native/retry/Release; ownerdirtpreserved/TASK016WORK.
+
 # CURRENT TASK016 normalCI47493920789 exact078 INPROGRESS
 
 Managerpushed07864aff62663d63a61c60f3f29a1cfe995fb4cc (works/githubexact573accepted).
