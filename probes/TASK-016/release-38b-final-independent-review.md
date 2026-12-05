@@ -61,3 +61,17 @@ build-only Release. Original reviewer must inspect submitted source/mock API
 negative evidence first. No reviewer product/spec edits, Native/client execution,
 retry/dispatch/push/tag/publication/settings action. LICENSE and peer changes
 preserved. Exact workflow wheel/sdist verification and owner handoff remain open.
+
+## Developer export verification supplement
+
+All22 release-38b developer exports independently compared BYTE-FOR-BYTE with
+original members of the sealed12artifact ZIPs. Exact run/head/attempt/event/
+status/conclusion also match. [Member hashes and comparisons](release-38b-export-comparison.json).
+No network fetch or collector rerun. Prior pending-export statement is now
+satisfied; finalFAIL/no distribution/TASK016unaccepted verdict remains unchanged.
+Current owner clarification supersedes historical fixture-deadline preservation: 
+state/event functional waits and one CIhangwatchdog; specified product/runtime/
+ownership/delivery/cleanup semantics remain required. CurrentCIreuse permits
+latesteligible exactSHA/defaultbranch PUSH OR MANUAL, latestattempt/all13SUCCESS,
+never older-green bypass. These corrections apply to pending source review and
+do not retroactively relabel the consumed failed Release.

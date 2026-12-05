@@ -1,3 +1,9 @@
+CURRENT TASK016 Release38b developerexport supplement COMPLETE:22originalJSON
+BYTEEQUAL ownsealed12ZIPmembers; run/head/attempt/event/finalstateequal.
+probes/TASK-016/release-38b-export-comparison.json +finalreviewMDsupplement.
+No refetch/rerun/Native; previouspendingexportstatement superseded. FinalFAIL/
+no distribution/TASK016WORK unchanged. Owncommitnext/taskappendUNSTAGEDpeerinclude.
+
 CURRENT TASK016 OWNERclarification via verifiedmanager native message supersedes
 priorfixturedeadlinepreservation: functionalportable+Native wait actualstates/
 events; remove runner-speed perstep/perCLI/perphase/walltime constraints. Keep
