@@ -171,3 +171,70 @@ Original source review pending; fulllocal passes do not approve source or replac
 required hosted Native/CI. Cancelledfc256packet ada48857 preserves12ZIP/13actualraw/
 20originalJSON and requiredgatesFALSE;0575 originalreview rejects it. No claim
 that this unit-fixture correction proves the canceledLinux Native physicalcause.
+
+## Original independent corrected source acceptance bab54442
+
+Reviewer/1 accepts exactbab54442aea0f60866442fe77bba19084e1037f9 in this coherent
+source/focused scope. The reopened ordinary API timing category and earlier
+held-lock deadline-interface finding are closed. No wholeTASK016, hostedNative,
+release or publication-result acceptance is implied. Prior0575/cancelledfc256 and
+all failed preparation/full checkpoints remain unchanged.
+
+Independent exactdiff:25test/helperpaths ONLY versus reviewed523/fc256; all111
+runtime source/resources, public interfaces/defaults, workflows, metadata/version
+and dependencies unchanged. No runtime API timeout was enlarged or removed.
+Existing FakeClock and local boundary shims replace ordinary fixture wall limits;
+original logical remaining checks still execute before actual untimed I/O.
+Functional request/response/ownership/PID/UID/SID/cwd/admission/receipt/history/
+exact-onePOST/no-retry/input/normalexit assertions are retained. Deadline subjects
+advance controlled time at actual RPC, pipe, lock, process-output/header/body or
+configuration callbacks, with real owned descriptors and required outcomes.
+
+Specific original-review controls independently read and exercised: sharedOpenCode
+server covers the whole malformed/refusal/import/missing-history category; real
+header socketpair callback shuts only owned socket/cancels+joins; body404 deadline
+advances inside actual response writes; Codex handshake/queue and Pi exchange
+advance at received requests; heldwirelock requires blocking and exactpositive.01
+timeout before forced acquisition failure. Thus dropping the product's bounded
+acquire argument cannot silently pass that test. UnaryHTTP asserts one stopped
+timer and actual peerEOF. Reload completion uses a real release pipe, observes
+endpoint predicateFALSE before release, then verifies normalquit; provider timeout
+starts only after held-handler entry. Owned descendant, config and bootstrap
+stages use explicit observed output/exit/callbacks. Synthetic metadata/FD clocks
+and actual flock state replace incidental elapsed time/poll counts.
+
+No optional generic timing framework, new dependency, real Native client or
+Native state was introduced. Remaining short public values are logical test
+inputs, deliberate subject deadlines/actual forced cleanup, polling or bounded
+optional diagnostics as classified above. Specified product15s/runtime ownership/
+admission/history/cleanup semantics remain. Inventory is a discovery aid and
+source-bound record, not automated completeness or physical-cause proof.
+
+Own exactgitarchive snapshot pointer/tmp/task016-review-r6-protocol-location.
+Independent affected23unit-file selection from works/, existing external locked
+environment /tmp/task016-review-functional-venv:
+`uv run --locked --no-sync pytest --no-cov -q` plus all23changedunitpaths.
+macOS967PASS23.37s; isolatedLinux965PASS/2Darwin-onlydeselected21.29s/0skip.
+Linux ordinaryGitimage74cf7588, readonly exactsnapshot/networknone/init/capdropALL/
+UID1000/umask022/2CPU/2GiB/pids256/tests-rootPYTHONPATH/uvlockednosync; --rm and
+absence verified. Ordinary Python/loopback/PTY/kernel/file actors only.
+Ruff/check+format337, requirement mapcomplete and staticNative selection mapPASS.
+Own installed runtime111 bytes equal exactsnapshot. No redundant full-suite
+replay, source build, Native provision/execution or paid inference by reviewer.
+
+Independently matched developer originalfull XML/coverage/log/report SHA256 for
+BOTHplatforms to verification.json correction_bab54442:4825Mac/4819Linux/0FES,
+branch85.66763425253991%/85.70391872278665%. Reportercommit=local stays qualified;
+wrapper binds exactbab source, not hostedCI. Linux ordinaryGit setup/cache and
+prior missing-tool failures are environment evidence, not new product dependency
+or Native proof. Earlier762Macfailed1s tmux wrapper and14LinuxmissingGit failures
+remain retained. Controlled pre-POST reproduction explains a possible mechanism
+without proving the historical fc256 caughtAPIerror or canceledLinux cause.
+
+No source blocker remains to manager selecting ONEcoherent newhead normalCI.
+Required all13/effective latest exactcommit gates, bothOSNative12each and final
+release/build/publication checks remain. Owner standardTrustedPublishing1.0.0
+authorization remains effective; failed/cancelledoldhead cannot be substituted
+or relabeled. TASK016WORK pending those gates. Reviewer did not push/dispatch/
+retry/cancel/executeNative/tagpublish/changeaccounts or editproductcode.
+OwnerLICENSEfac6b5d1 and peer changes preserved.
