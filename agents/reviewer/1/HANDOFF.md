@@ -1,3 +1,19 @@
+CURRENT TASK016 NEWCI47500545970 exact38b55445238c2bcb832ff6b179e467afe0ab3bc7
+push/main/attempt1/13jobs INPROGRESS independentlyverified;works/githubexact
+accepted304f8704. probes/TASK-016/current-ci-38b-prepared-review.json. ACTIVE
+readonly45s SAMErunobserver /tmp/task016-review-watch-47500545970.py unifiedexec
+session79564 OWNS fresh /tmp/task016-review-ci-47500545970.py onceafterwhole
+completion. CHECKwrite_stdin/session/cachebeforemanualcollection;NEVERcompete/
+rerunfinalizedorpartialblindly. Atpreparationoutputdirabsent/no rawZIP/noold
+headreuse. Expected4812Mac/4806Linux/18vs24deselect/12NativeeachOS/12groups22
+reports/currentcycle-text-prior-STAGES ASTonlyre/timeout5bounds3-11-1m-4-1m/
+16KiB. Oncecollected.json existsindependentallgates/pins/raw0600/provenance+
+developer22exportcomparison. NewAgy/exit sourceacceptednotactualNativeproofyet.
+Old39d7f52-232-078-aebFAIL+collectorsFINALIZEDpreserved. TASK016WORKunaccepted;
+managerONEbuildonlyReleaseAFTERexactCIgreen. No reviewerNative/pushretryRelease/
+newsource/tagpublish/settings. TaskappendUNSTAGEDpeerinclude/ownerLICENSEfac6
+andpeerdirtpreserved.
+
 CURRENT TASK016 Agy/exit fixture304f8704/evidence432a83ad ACCEPTEDsourcefocused
 ONLY: probes/TASK-016/antigravity-exit-independent-review.md/json. OwnMac242P7.95/
 Linux242P7.27/0skip;7realordinaryPTY/View/Renderer/Cyclecases EACHOS normal/delay/
