@@ -1,3 +1,37 @@
+# CURRENT TASK016: bab SOURCEACCEPTe88cebc6; SAMEfinalfb58CI47522825603 running
+
+Originalreviewer accepted exactbab54442 SOURCE/focused e88cebc6; ownMac967P23.37/
+Linux965P2Darwindeselected21.29/Ruff337/mapsP/runtime111equal/containerremoved;
+fullbab4825Mac4819Linux/>85hashes independentlyverified. ReopenedAPIcategory and
+heldlockargfinding CLOSED; no wholeTASK/native/hostedacceptance inferred.
+Managerselected/pushedtestedremote fb58d681d99ea7d0ae147cf4567ad5671873393c,
+works/workflows BYTEEQUALbab. NormalpushCI4752282560313jobs inprogress, current
+8SUCCESS(3Linuxportable+4versions+lint),5running(3Macportable+2Native). Mac311tests
+passed/buildinprogress. No failuresobserved/no finalconclusionyet.
+
+Observe SAMErun only. Reviewer has soleonce-networkcollector/currentpurevalidators,
+rawpersistence fixed; developerpreparedNEW /tmp/task016-export-main-fb58-local.py
+LOCALONLY/NOTEXECUTED expecting reviewerfinalcache
+/tmp/task016-review-ci-47522825603/collected.json. Waitreviewer confirms actual
+12ZIP13raw22reports complete, then localexport/verify hasheslength0700/0600/
+22BYTEEQUAL/currentcounts4825Mac4819Linux/Native12each; no networkduplicate.
+OUTprobes/TASK-016/hosted-main-fb58 absentuntilactualexport. No rerunfinalized
+scripts/oldheadreuse, no sourcechanges/push/newCI/localNative/tag/settings.
+Manageronlytag EXACTrEMOTEfb58 AFTERgreenCIoriginalindependentgates acceptance;
+localmetadataHEADisNOTreleasehead. PendingPublisher/standardfirst1.0.0authorized.
+No extra manualfirstdryrun gate; finalworkflowtestedpair/publicationverification
+stillrequired. Notify managerthread onfinalstatus/evidence evenidle.
+
+Priorfc256CI47517275037 OWNERcancel:11SUCCESS/Mac3112FAIL/LinuxNativecancel,
+Agy+cyclemissing. Original0575GATEREJECT preserved; ada48857packet12ZIP13raw20
+BYTEEQUAL, reviewer20comparisonCLOSED. Metadata/rawsavebugmissing-onlyrecovery
+historyqualified. OwnfreshfcnetworkcollectorNEVEREXECUTED/SUPERSEDED; localexport
+FINALIZED. Oldae983PASSaccepted5ddd/old38bReleaseFAIL retain exactscopes.
+
+Ordinaryimage74cfGitexistingtool cached;fullbab bothOSPASS0FES. Allownedcontainers
+REMOVED/absenceverified/no activecheck/watcher/native fromdeveloper. RootLICENSEfac6/
+ownerAGENTS/unrelatedcaches preserved. NativepeerIDs belowunchanged; taskWORK.
+
 # CURRENT TASK016: R6 correctionbab54442 FULL PASSbothOS; ORIGINAL source review next
 
 Sourcebab54442aea0f60866442fe77bba19084e1037f9 corrects ownerR6 comparablecategory25test/helperfiles
