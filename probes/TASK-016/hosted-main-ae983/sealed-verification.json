@@ -1,0 +1,17 @@
+{
+  "run": 47515941004,
+  "head": "ae983cdb7ce7630835ca3af3f6f1d37a3ecc9330",
+  "ZIPs": 12,
+  "logs": 13,
+  "original_JSON_byte_equal": 22,
+  "hashes_lengths_modes_verified": true,
+  "private_original_directory": "/tmp/task016-review-ci-47515941004",
+  "private_directory": "0700",
+  "private_files": "0600",
+  "developer_initial_TLS_failure_preserved": true,
+  "recovered_from_reviewer_originals_locally_only": true,
+  "developer_original_collector_ATTEMPTED_never_rerun": true,
+  "local_export_collector_FINALIZED_never_rerun": true,
+  "all_exact_ae983_CI_gates_pass": true,
+  "final_fc256_or_Release_acceptance_claimed": false
+}

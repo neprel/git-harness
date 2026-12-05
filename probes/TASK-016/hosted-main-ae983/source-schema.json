@@ -1,0 +1,50 @@
+{
+  "head_sha": "ae983cdb7ce7630835ca3af3f6f1d37a3ecc9330",
+  "source_sha256": {
+    ".github/workflows/ci.yml": "647879ebb270da6f333af402c5d69388bab43e8b1f07aea7b011988f93ac9f1c",
+    ".github/workflows/release.yml": "fb75689f934c696ad928f23cb89b4afc0542509c4dea44442ca7568c9ea8247d",
+    "works/scripts/run_native.py": "c74ff9bc74e19cf86355374e2bca387468403ab3add53b4ff02742c8ec2e0b62",
+    "works/scripts/report_ci.py": "da15f385215d81ea47e6c3b8f1d1d780f2bb90d982821960700cf944ef75a487",
+    "works/tests/native/acceptance.json": "1cba96231bd83ad6dd1a96e96481817d211b00589911c3f87cbfbee893cd854b",
+    "works/tests/support/acceptance.py": "763c141711a8e541b25f0e468dfa18b25b7fe772e5f77483b668f74f5d9f9fd9",
+    "works/tests/support/native_isolation.py": "cb9566ec9f0373155e80c6a0ff86c36947e85732ee03bc3635860649b5cb2468",
+    "works/tests/native/cycle_controller.py": "d39c078ca4d67ac4ee05e2201deae877c342fda7e7d244577623f1f4465cf011",
+    "works/tests/native/test_cross_harness_cycle.py": "79d4bac212198b5418de6afd7ddcdfeef080772593a0962e215be0557fde79f1",
+    "works/tests/native/cycle_observation.py": "ba29c3155140eb7ed95624e7209f5bfcea4c219a43553739f3be0e86196bc836",
+    "works/tests/native/claude/failure_projection.py": "4f57c3cb335c0cf8d9ad778a0899bfe87745bd25f0db7cd2f59a673f3e73883e",
+    "works/tests/support/codex_progress.py": "f2bc541f684ffa4964ed2681654ff11a9e84a77696056464105a8d5acff4e1b5",
+    "works/tests/native/codex/controller.py": "989ec224bee3ebc3989c3ebde4d829d99492c866260d710bcc82a7b0046e6fa2",
+    "works/tests/native/opencode/send_controller.py": "ca771ce52457cdcf8d273e55ba01e4596f4125215394a0b8ddc5bd443f27f1dc"
+  },
+  "closed_cycle_pure_only_re": true,
+  "closed_Codex_prior_exact_source_AST_only_re": true,
+  "outer_incomplete_never_counted_as_completed_test_or_positive_case": true,
+  "closed_text_pure_only_json_re": true,
+  "optional_product_timeout_observation_bounds": {
+    "timeout_command_kind": 3,
+    "timeout_operation": 11,
+    "timeout_limit_ms": 1000000,
+    "timeout_caller_file": 4,
+    "timeout_caller_line": 1000000
+  },
+  "functional_wait_policy": "state/event completion; containing CI job watchdog only; product deadlines and actual error cleanup preserved",
+  "fixture_product_or_producer_imports": 0,
+  "expected_cases": {
+    "codex": 1,
+    "claude": 3,
+    "opencode": 4,
+    "pi": 1,
+    "antigravity": 2,
+    "cycle": 1
+  },
+  "expected_portable_tests": {
+    "macos-15-intel": 4823,
+    "ubuntu-latest": 4817
+  },
+  "pins_match_independently_verified_prior_same_provisioning_locks_runtime": true,
+  "private_logs_and_zip_mode": "0600",
+  "collector_sha256_before_finalization": "8e13d6c94bdbcbf02151dae809b30b7e921184d12e035ded3a192b44d8a1581d",
+  "private_original_directory": "/tmp/task016-review-ci-47515941004",
+  "recovery_transport": "LOCAL ONLY; no gh/API/download calls",
+  "source_review": "b932a2da coherent e0d43756 source/focused acceptance; works/workflows identical selected ae983 head"
+}
