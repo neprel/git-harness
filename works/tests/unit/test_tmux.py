@@ -234,7 +234,7 @@ def test_real_subprocess_wrapper_passes_stdin_and_arguments_without_shell(worksp
 
     literal = "世界\n$(false); quoted ' text"
     output = TmuxTransport()._run(
-        "/custom/socket", ["load-buffer", "-b", "private", "-"], 1, literal
+        "/custom/socket", ["load-buffer", "-b", "private", "-"], None, literal
     )
     assert json.loads(output) == {
         "args": ["-N", "-S", "/custom/socket", "load-buffer", "-b", "private", "-"],

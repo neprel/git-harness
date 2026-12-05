@@ -9,10 +9,12 @@ import sys
 import tempfile
 from dataclasses import asdict
 from pathlib import Path
+from types import SimpleNamespace
 
 import psutil
 import pytest
 
+from git_harness import activation
 from git_harness.activation import Budget
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.pi import native, protocol, registration
@@ -25,7 +27,34 @@ SID = "10000000-0000-4000-8000-000000000000"
 
 
 @pytest.fixture
-def runtime(workspace, monkeypatch):
+def pipe_io(monkeypatch, fake_clock):
+    original_selector = registration.selectors.DefaultSelector
+
+    class Selector(original_selector):
+        poll = False
+        ready = []
+
+        def select(self, timeout=None):
+            if not self.poll:
+                return super().select(None)
+            ready = super().select(0)
+            self.ready.append(bool(ready))
+            if not ready:
+                fake_clock.advance(timeout)
+            return ready
+
+    monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
+    monkeypatch.setattr(
+        registration,
+        "selectors",
+        SimpleNamespace(**dict(vars(registration.selectors), DefaultSelector=Selector)),
+    )
+    return Selector
+
+
+@pytest.fixture
+def runtime(workspace, monkeypatch, fake_clock):
+    monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
     process = ProcessIdentity(os.getpid(), psutil.Process().create_time())
     profile = workspace.root / "pi-profile"
     folder = profile / "sessions/known"
@@ -210,7 +239,7 @@ def test_unknown_fields_and_closing_registration_are_refused(runtime):
 
 
 @pytest.mark.parametrize("raw", [b'{"value":1}\n', b"{}\n{}\n", b'{"a":1,"a":2}\n', b"{}"])
-def test_owned_pipe_requires_one_unambiguous_complete_frame(raw):
+def test_owned_pipe_requires_one_unambiguous_complete_frame(raw, pipe_io):
     incoming, writer = os.pipe()
     reader, outgoing = os.pipe()
     try:
@@ -228,13 +257,15 @@ def test_owned_pipe_requires_one_unambiguous_complete_frame(raw):
                 os.close(fd)
 
 
-def test_owned_pipe_deadline_does_not_wait_for_open_writer():
+def test_owned_pipe_deadline_does_not_wait_for_open_writer(pipe_io):
+    pipe_io.poll = True
     incoming, writer = os.pipe()
     reader, outgoing = os.pipe()
     try:
         os.write(writer, b"{}\n")
         with pytest.raises((ValueError, GitHarnessError)):
             registration.read_pipe(Budget(0.02), incoming, outgoing)
+        assert pipe_io.ready == [True, False]
     finally:
         for fd in (incoming, writer, reader, outgoing):
             os.close(fd)

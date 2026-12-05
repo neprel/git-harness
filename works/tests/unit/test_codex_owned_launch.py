@@ -14,6 +14,7 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
+from git_harness import activation
 from git_harness.activation import Budget
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.base import LaunchRequest
@@ -28,7 +29,8 @@ OTHER = "01900000-0000-7000-8000-000000000002"
 
 
 @pytest.fixture(autouse=True)
-def protected_directory(monkeypatch):
+def protected_directory(monkeypatch, fake_clock):
+    monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
     # Simulate the native protected root without accessing the host Codex root.
     with tempfile.TemporaryDirectory(prefix="gh-uds-", dir="/tmp") as directory:
         root = Path(directory).resolve()
@@ -480,9 +482,15 @@ def test_resume_without_captured_origin_refuses_ambient_home(workspace):
         launch.plan(request)
 
 
-def test_bootstrap_wait_has_one_total_budget_without_starting_thread(workspace):
+def test_bootstrap_wait_has_one_total_budget_without_starting_thread(workspace, fake_clock):
     calls = []
-    client = SimpleNamespace(loaded=lambda: calls.append("loaded") or ())
+
+    def loaded():
+        calls.append("loaded")
+        fake_clock.advance(0.03)
+        return ()
+
+    client = SimpleNamespace(loaded=loaded)
     running = SimpleNamespace(poll=lambda: None)
     with pytest.raises(GitHarnessError, match="time budget"):
         launch._bootstrap(client, running, running, workspace.work, SID, Budget(0.02))
@@ -510,12 +518,15 @@ def test_bootstrap_waits_for_verified_not_loaded_root_to_be_ready(workspace, rea
     assert calls == ["loaded", "thread", "loaded", "thread"]
 
 
-def test_not_loaded_root_does_not_extend_startup_budget_or_register(workspace):
+def test_not_loaded_root_does_not_extend_startup_budget_or_register(workspace, fake_clock):
     calls = []
-    client = SimpleNamespace(
-        loaded=lambda: (SID,),
-        thread=lambda sid, cwd: calls.append("thread") or row(cwd, status="notLoaded"),
-    )
+
+    def thread(sid, cwd):
+        calls.append("thread")
+        fake_clock.advance(0.03)
+        return row(cwd, status="notLoaded")
+
+    client = SimpleNamespace(loaded=lambda: (SID,), thread=thread)
     assert owned.root(client, workspace.work, SID) is None
     running = SimpleNamespace(poll=lambda: None)
     with pytest.raises(GitHarnessError, match="time budget"):
@@ -530,13 +541,14 @@ def test_bootstrap_child_exit_is_not_idle_registration(workspace):
         launch._bootstrap(None, ended, ended, workspace.work, SID, Budget(1))
 
 
-def test_startup_connection_retries_only_not_yet_listening(workspace, monkeypatch):
+def test_startup_connection_retries_only_not_yet_listening(workspace, monkeypatch, fake_clock):
     calls = []
     token = object()
 
     def client(*args):
         calls.append(args)
         if len(calls) == 1:
+            fake_clock.advance(0.2)
             raise FileNotFoundError
         return token
 

@@ -3,6 +3,7 @@
 import json
 import os
 import sqlite3
+import subprocess
 import time
 from dataclasses import replace
 from pathlib import Path
@@ -11,6 +12,7 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
+from git_harness import activation
 from git_harness.activation import ActivationState, Budget, VerifyResult
 from git_harness.defaults import DEFAULTS
 from git_harness.errors import GitHarnessError
@@ -40,7 +42,24 @@ from tests.unit.test_opencode_origin import dead_child, enrolled_origin
 
 
 @pytest.fixture(params=["linux", "darwin"])
-def native(request, workspace, monkeypatch):
+def native(request, workspace, monkeypatch, fake_clock):
+    controlled_time = SimpleNamespace(monotonic=fake_clock.monotonic, sleep=time.sleep)
+    monkeypatch.setattr(activation, "time", controlled_time)
+    original_popen, original_metadata = subprocess.Popen, cold.metadata
+
+    def popen(*args, **kwargs):
+        child = original_popen(*args, **kwargs)
+        wait = child.wait
+        child.wait = lambda timeout=None: wait()
+        return child
+
+    def metadata(*args, **kwargs):
+        with monkeypatch.context() as scoped:
+            scoped.setattr(cold, "time", controlled_time)
+            return original_metadata(*args, **kwargs)
+
+    monkeypatch.setattr(cold, "subprocess", SimpleNamespace(**dict(vars(subprocess), Popen=popen)))
+    monkeypatch.setattr(cold, "metadata", metadata)
     selected, environment = profile.selected(workspace.environment)
     database = Path(selected["database"])
     database.parent.mkdir(parents=True, exist_ok=True)
@@ -283,7 +302,8 @@ def test_child_cleanup_observation_waits_for_known_death_without_fixture_expiry(
     assert seen and all(value is identity for value in seen)
 
 
-def test_deadline_kills_owned_fake_command_group(native, workspace):
+def test_deadline_kills_owned_fake_command_group(native, workspace, monkeypatch):
+    monkeypatch.setattr(cold, "subprocess", subprocess)
     import time
 
     _, request, control, _ = native

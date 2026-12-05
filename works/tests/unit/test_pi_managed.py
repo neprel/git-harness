@@ -11,6 +11,7 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
+from git_harness import activation
 from git_harness.delivery import DeliveryStatus
 from git_harness.harnesses.base import Activity, ProbeRequest, ReadHistoryRequest, SendRequest
 from git_harness.harnesses.pi import managed, native, protocol, read_context
@@ -24,7 +25,8 @@ FIXTURE = Path(__file__).parents[1] / "fixtures/v1/pi-0.80.6.jsonl"
 
 
 @pytest.fixture
-def scope(workspace, monkeypatch):
+def scope(workspace, monkeypatch, fake_clock):
+    monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
     records = [json.loads(line) for line in FIXTURE.read_bytes().splitlines()]
     records[0]["cwd"] = str(workspace.work)
     folder = workspace.root / "profile/sessions/known"

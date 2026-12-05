@@ -70,7 +70,10 @@ def wire_io(monkeypatch, fake_clock):
             self.value = original_lock()
 
         def acquire(self, blocking=True, timeout=-1):
-            return self.value.acquire(False if self.try_only else blocking)
+            if self.try_only:
+                assert blocking and timeout == pytest.approx(0.01)
+                return self.value.acquire(False)
+            return self.value.acquire(blocking)
 
         def release(self):
             self.value.release()

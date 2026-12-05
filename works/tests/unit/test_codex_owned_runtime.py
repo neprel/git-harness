@@ -10,6 +10,7 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
+from git_harness import activation
 from git_harness.activation import Budget
 from git_harness.delivery import DeliveryStatus
 from git_harness.harnesses.base import (
@@ -33,7 +34,10 @@ def current():
 
 
 @pytest.fixture
-def imported(workspace):
+def imported(workspace, monkeypatch, fake_clock):
+    controlled_time = SimpleNamespace(monotonic=fake_clock.monotonic)
+    monkeypatch.setattr(activation, "time", controlled_time)
+    monkeypatch.setattr(storage, "time", controlled_time)
     native = storage.materialize(
         WriteHistoryRequest(
             workspace.work, workspace.environment, (), ProjectionBoundary(0, 0, None), 1

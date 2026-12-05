@@ -693,6 +693,7 @@ def test_connect_unary_has_exact_route_no_retry_and_total_socket_deadline(
                     # Fire the actual owned-socket timer only at partial I/O.
                     unary_io.clock.advance(0.08)
                     unary_io.timers[0].function()
+                    assert self.connection.recv(1) == b""
                 return
             self.send_response(200)
             if mode != "missing_type":
@@ -720,6 +721,7 @@ def test_connect_unary_has_exact_route_no_retry_and_total_socket_deadline(
             b"native request",
             unary_io.Budget(0.08),
         )
+        assert len(unary_io.timers) == 1 and not unary_io.timers[0].is_alive()
         assert started and body == (b"" if mode == "success" else None)
         assert observed == [(native._SERVICE + native._SEND, b"native request", "LOCAL_TEST_ONLY")]
         diagnostic = capsys.readouterr().err

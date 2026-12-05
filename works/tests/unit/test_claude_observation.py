@@ -8,6 +8,7 @@ from types import SimpleNamespace
 
 import pytest
 
+from git_harness import activation
 from git_harness.harnesses.base import ProbeRequest
 from git_harness.harnesses.claude import observation
 from git_harness.harnesses.claude.metadata import MetadataUnknown, Observation
@@ -21,7 +22,8 @@ RECORDS = json.loads(
 
 
 @pytest.fixture
-def view(workspace, monkeypatch):
+def view(workspace, monkeypatch, fake_clock):
+    monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
     owner = RuntimeOwner("fixture", ProcessIdentity(501, 100), "process-only-not-activation")
     native = NativeSession(
         "claude", "10000000-0000-4000-8000-000000000000", workspace.work, owner=owner

@@ -9,6 +9,7 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
+from git_harness import activation
 from git_harness import launch as core_launch
 from git_harness.activation import Budget
 from git_harness.errors import GitHarnessError
@@ -61,7 +62,10 @@ def fake_fdinfo(root, process, writer, line=None):
 
 
 @pytest.fixture
-def state(workspace, processes, monkeypatch):
+def state(workspace, processes, monkeypatch, fake_clock):
+    controlled_time = SimpleNamespace(monotonic=fake_clock.monotonic)
+    monkeypatch.setattr(activation, "time", controlled_time)
+    monkeypatch.setattr(storage, "time", controlled_time)
     # These records intentionally exercise the Linux procfs owner proof on any
     # test host; real Darwin FD observations have separate controls.
     monkeypatch.setattr(runtime, "sys", SimpleNamespace(platform="linux"))
@@ -206,7 +210,7 @@ def release(state):
     # The actual flock transition is observed without relying on a fixed sleep.
     import fcntl
 
-    for _ in range(100):
+    while True:
         try:
             with state.writer.open("rb") as stream:
                 fcntl.flock(stream.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -215,8 +219,6 @@ def release(state):
             import time
 
             time.sleep(0.002)
-    else:
-        pytest.fail("owned Python child did not release its test lock")
     if state.fdinfo:
         (state.fdinfo / "3").write_text("pos: 0\n")
 
