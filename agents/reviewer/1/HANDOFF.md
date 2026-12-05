@@ -1,3 +1,18 @@
+CURRENT TASK016 NEWCI47493920789 exact07864aff62663d63a61c60f3f29a1cfe995fb4cc
+push/main/attempt1/13jobs INPROGRESS independentlyverified;works/githubexact
+accepted573ce004. probes/TASK-016/current-ci-078-prepared-review.json. ACTIVE
+readonly45s SAMErunobserver /tmp/task016-review-watch-47493920789.py unifiedexec
+session96012 OWNS freshcollector /tmp/task016-review-ci-47493920789.py andwill
+executeONCEonlyafterwholeCIcomplete. CHECKobserverviawrite_stdin/session/cache
+BEFOREmanualcollection; doNOTstartcompetingcollector/rerunfinalized/partial.
+Atpreparationoutputdirabsent/no rawZIP/nooldheadreuse. Oncecachecollected.json
+exists assessallreports/head/pins/counts/raw0600 andcomparedeveloper22exports.
+ExpectedMac4804/Linux4798/18vs24deselect/12NativeeachOS/12groups22reports. Exact
+cycle/text/prior+STAGES ASTonlyre/16KiB, sameboundedmaskedAgyrowsdiagnosticonly.
+NoAgyclosefix/232causeclaim/newNative/pushretryRelease. Old39d7f52-232FAIL+
+collectorsFINALIZEDNEVERrerun. TASK016WORKunaccepted/ownerLICENSEfac6+peerchanges
+preserved/taskappendUNSTAGEDpeerinclude. Nativepreparationnoticetomanagernext.
+
 CURRENT TASK016 coherent573ce004 fixturechanges ACCEPTEDsourcefocusedONLY:
 probes/TASK-016/renderer-functional-independent-review.md/json. OwnMac263P11.25/
 Linux263P23.49/0skip; eachOS3loopback8Rendereractors2blockedhandlerchildrenPASS/

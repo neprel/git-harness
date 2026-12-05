@@ -1,0 +1,40 @@
+{
+  "reviewer": "reviewer/1",
+  "run": 47493920789,
+  "head": "07864aff62663d63a61c60f3f29a1cfe995fb4cc",
+  "event": "push",
+  "attempt": 1,
+  "branch": "main",
+  "workflow": ".github/workflows/ci.yml",
+  "status_at_read": "in_progress",
+  "jobs": 13,
+  "source_works_and_workflows_exact_accepted573ce004": true,
+  "prepared_once_collector": "/tmp/task016-review-ci-47493920789.py",
+  "collector_sha256": "933e222428311c03af5e706d50914ce1d48c002f2052a39b646d79244ff3ba7c",
+  "collector_executed": false,
+  "observer": {
+    "path": "/tmp/task016-review-watch-47493920789.py",
+    "sha256": "dfc0e8227f8e994c0a223031e7e2cea1e01a4e917b00d155eadf8bb5d45880c6",
+    "session": 96012,
+    "poll_seconds": 45,
+    "read_only_same_run": true,
+    "owns_collector_on_completion": true,
+    "instruction": "Check observer/session/cache before any manual collection; never start a competing collector or rerun finalized/partial output blindly."
+  },
+  "raw_or_artifact_collection_started": false,
+  "no_old_head_evidence_reuse": true,
+  "expected_portable_tests": {
+    "Mac": 4804,
+    "Linux": 4798
+  },
+  "expected_deselected": {
+    "Mac": 18,
+    "Linux": 24
+  },
+  "expected_native_tests_each_OS": 12,
+  "expected_artifact_groups": 12,
+  "expected_reports": 22,
+  "validators": "Exact current cycle/text/prior+STAGES AST only re; prior always incomplete; Agy rows same bounded masked shape/fact16KiB",
+  "Native_invocations": 0,
+  "workflow_dispatches": 0
+}
