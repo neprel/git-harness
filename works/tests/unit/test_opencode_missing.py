@@ -273,7 +273,7 @@ def test_absence_body_drip_cannot_extend_total_deadline():
             for byte in raw:
                 handler.wfile.write(bytes([byte]))
                 handler.wfile.flush()
-                time.sleep(0.01)
+                state["clock"].advance(0.01)
         except OSError:
             pass
 

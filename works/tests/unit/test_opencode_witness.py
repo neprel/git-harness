@@ -15,6 +15,7 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
+from git_harness import activation
 from git_harness.activation import (
     ActivationKey,
     ActivationState,
@@ -28,10 +29,20 @@ from git_harness.harnesses.base import Activity, ProbeRequest, SendRequest
 from git_harness.harnesses.opencode import witness as service
 from git_harness.processes import ProcessIdentity
 from git_harness.session import NativeSession, local_boot
+from tests.support.clock import FakeClock
 
 
 @contextmanager
 def native_witness(workspace, monkeypatch):
+    clock = FakeClock()
+    monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=clock.monotonic))
+    original_socket = socket.socket
+
+    class Socket(original_socket):
+        def settimeout(self, timeout):
+            super().settimeout(None)
+
+    monkeypatch.setattr(service, "socket", SimpleNamespace(**dict(vars(socket), socket=Socket)))
     with tempfile.TemporaryDirectory(prefix="gh-oc-unit-") as directory:
         path = Path(directory) / "view.sock"
         listener = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)

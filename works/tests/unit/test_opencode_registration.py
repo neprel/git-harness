@@ -15,6 +15,22 @@ from git_harness.harnesses.opencode import registration as service
 from git_harness.session import read_registration
 
 
+@pytest.fixture
+def pipe_io(monkeypatch, fake_clock):
+    original_selector = service.selectors.DefaultSelector
+
+    class Selector(original_selector):
+        def select(self, timeout=None):
+            return super().select(None)
+
+    monkeypatch.setattr(service, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
+    monkeypatch.setattr(
+        service,
+        "selectors",
+        SimpleNamespace(**dict(vars(service.selectors), DefaultSelector=Selector)),
+    )
+
+
 @pytest.fixture(params=["linux", "darwin"])
 def bridge(request, workspace, processes, monkeypatch):
     child = processes.spawn(
@@ -212,7 +228,7 @@ def test_helper_parent_context_and_malformed_operation_fail_before_commit(bridge
     assert not service.Path(channel.context["target"]).exists()
 
 
-def test_pipe_frames_deadline_eof_and_regular_file_refusal(tmp_path, monkeypatch):
+def test_pipe_frames_deadline_eof_and_regular_file_refusal(tmp_path, monkeypatch, pipe_io):
     incoming, writer = os.pipe()
     reader, outgoing = os.pipe()
     try:
@@ -225,8 +241,10 @@ def test_pipe_frames_deadline_eof_and_regular_file_refusal(tmp_path, monkeypatch
             os.write(writer, raw)
             with pytest.raises(GitHarnessError, match="invalid"):
                 pipe.read()
-        with pytest.raises(GitHarnessError, match="deadline"):
-            pipe.read(0.01)
+        with monkeypatch.context() as expired:
+            expired.setattr(service, "time", SimpleNamespace(monotonic=lambda: pipe.deadline))
+            with pytest.raises(GitHarnessError, match="deadline"):
+                pipe.read(0.01)
         monkeypatch.setattr(service, "MAX_FRAME", 32)
         os.write(writer, b"x" * 33)
         with pytest.raises(GitHarnessError, match="limit"):
@@ -253,7 +271,7 @@ def test_pipe_frames_deadline_eof_and_regular_file_refusal(tmp_path, monkeypatch
             os.close(fd)
 
 
-def test_owned_socketpair_uses_same_bounded_frames():
+def test_owned_socketpair_uses_same_bounded_frames(pipe_io):
     parent, child = socket.socketpair()
     with parent, child:
         pipe = service.Pipe(child.fileno(), child.fileno(), timeout=1)

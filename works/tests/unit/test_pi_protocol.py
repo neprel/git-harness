@@ -8,10 +8,12 @@ import tempfile
 import threading
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 
 import psutil
 import pytest
 
+from git_harness import activation
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.pi import protocol
 from git_harness.processes import ProcessIdentity
@@ -22,7 +24,17 @@ SID = "10000000-0000-4000-8000-000000000000"
 
 
 @pytest.fixture
-def endpoint(monkeypatch):
+def endpoint(monkeypatch, fake_clock):
+    monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
+    original_budget = protocol.Budget
+
+    class Budget(original_budget):
+        def remaining(self):
+            super().remaining()
+            return None
+
+    # Logical expiry remains test-controlled; socket I/O awaits its actual result.
+    monkeypatch.setattr(protocol, "Budget", Budget)
     with tempfile.TemporaryDirectory(prefix="gh-pi-wire-", dir="/tmp") as directory:
         root = Path(directory).resolve()
         root.chmod(0o700)
@@ -31,7 +43,6 @@ def endpoint(monkeypatch):
         listener.bind(str(path))
         path.chmod(0o600)
         listener.listen(1)
-        listener.settimeout(1)
         process = ProcessIdentity(os.getpid(), psutil.Process().create_time())
         owner = RuntimeOwner("fixture-agent", process, "pi:" + SID)
         native = NativeSession("pi", SID, root, {"socket": str(path)}, owner=owner)
@@ -179,8 +190,8 @@ def test_unverified_endpoint_or_runtime_fails_before_request(endpoint, monkeypat
         native = replace(native, harness="other")
     with pytest.raises(protocol.ProtocolError):
         protocol.exchange(native, "probe", 1)
-    listener.settimeout(0.02)
-    with pytest.raises(socket.timeout):
+    listener.setblocking(False)
+    with pytest.raises(BlockingIOError):
         listener.accept()
 
 
@@ -226,17 +237,15 @@ def test_known_path_replacement_during_reply_is_unknown(endpoint):
         replacement.close()
 
 
-def test_total_deadline_has_no_automatic_retry(endpoint):
-    import time
+def test_total_deadline_has_no_automatic_retry(endpoint, fake_clock):
 
     listener, native, _ = endpoint
 
     def delayed(reply):
-        time.sleep(0.15)
+        fake_clock.advance(0.04)
         return reply
 
     thread, observed, _ = serve(listener, delayed)
-    time.monotonic()
     try:
         with pytest.raises((TimeoutError, GitHarnessError)):
             protocol.exchange(native, "send", 0.03, message="literal")
@@ -249,6 +258,6 @@ def test_oversized_message_is_not_sent(endpoint):
     listener, native, _ = endpoint
     with pytest.raises(protocol.ProtocolError, match="request exceeds"):
         protocol.exchange(native, "send", 1, message="界" * protocol.MAX_FRAME)
-    listener.settimeout(0.02)
-    with pytest.raises(socket.timeout):
+    listener.setblocking(False)
+    with pytest.raises(BlockingIOError):
         listener.accept()

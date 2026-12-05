@@ -101,17 +101,34 @@ def test_owned_python_pty_failed_case_is_reaped_and_marked_failed(view_class):
 
 def test_reload_endpoint_does_not_imply_restored_native_editor(view_class):
     marker = "Reloaded keybindings, extensions, skills, prompts, themes, and context files"
+    incoming, release = os.pipe()
+    os.set_inheritable(incoming, True)
     fixture = (
-        "import select,sys,time;print('NEW_ENDPOINT',flush=True);"
-        "assert not select.select([sys.stdin],[],[],0.2)[0];"
+        "import os,select,sys;print('NEW_ENDPOINT',flush=True);"
+        "assert os.read(int(sys.argv[1]),1)==b'R';"
+        "assert not select.select([sys.stdin],[],[],0)[0];"
         f"print({marker!r},flush=True);assert input() == '/quit'"
     )
-    view = view_class["View"]("reload", [sys.executable, "-I", "-c", fixture])
+    view = view_class["View"]("reload", [sys.executable, "-I", "-c", fixture, str(incoming)])
+    os.close(incoming)
+    checked = []
+    original_wait = view.wait
+
+    def wait(predicate):
+        checked.append(predicate())
+        assert checked == [False]  # The endpoint alone cannot satisfy native completion.
+        os.write(release, b"R")
+        return original_wait(predicate)
+
     try:
         view.wait(lambda: b"NEW_ENDPOINT" in view.output)
+        view.wait = wait
         view.wait_reload_complete(0)
+        view.wait = original_wait
+        assert checked == [False]
         view.quit()
     finally:
+        os.close(release)
         view.close()
     assert view.record["normal_exit"]
     assert not view_class["report"]["forced_kill"]

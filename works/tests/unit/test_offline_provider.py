@@ -11,8 +11,8 @@ from tests.support.offline_provider import Step, offline_provider
 pytestmark = pytest.mark.unit
 
 
-def request(provider, path, value, *, timeout=None, headers=None):
-    connection = http.client.HTTPConnection("127.0.0.1", provider.server_port, timeout=timeout)
+def request(provider, path, value, *, headers=None):
+    connection = http.client.HTTPConnection("127.0.0.1", provider.server_port, timeout=None)
     try:
         connection.request(
             "POST", path, json.dumps(value), headers or {"Content-Type": "application/json"}
@@ -255,8 +255,20 @@ def test_provider_error_and_malformed_events(protocol, path):
 def test_timeout_cleanup_releases_handlers_and_listener():
     with offline_provider((Step(kind="timeout"),)) as provider:
         port = provider.server_port
-        with pytest.raises(socket.timeout):
-            request(provider, "/responses", payload("responses"), timeout=0.05)
+        connection = http.client.HTTPConnection("127.0.0.1", port)
+        try:
+            connection.request(
+                "POST",
+                "/responses",
+                json.dumps(payload("responses")),
+                {"Content-Type": "application/json"},
+            )
+            assert provider.timeout_entered.wait()
+            connection.sock.settimeout(0.05)
+            with pytest.raises(socket.timeout):
+                connection.getresponse()
+        finally:
+            connection.close()
     with pytest.raises(OSError):
         socket.create_connection(("127.0.0.1", port))
 

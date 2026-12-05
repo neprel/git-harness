@@ -204,7 +204,7 @@ def verify_isolation() -> dict:
         listener.listen(2)
         script = f"""
 import errno,json,socket
-socket.create_connection(('127.0.0.1',{listener.getsockname()[1]}),1).close()
+socket.create_connection(('127.0.0.1',{listener.getsockname()[1]})).close()
 results={{}}
 for name,family,kind,address in [
  ('ipv4',socket.AF_INET,socket.SOCK_STREAM,('198.51.100.1',443)),

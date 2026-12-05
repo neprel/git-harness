@@ -5,6 +5,7 @@ import json
 import os
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -15,7 +16,8 @@ HASH = "a" * 64
 
 
 @pytest.fixture
-def published(tmp_path, monkeypatch):
+def published(tmp_path, monkeypatch, fake_clock):
+    monkeypatch.setattr(metadata, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
     home = tmp_path / "native-profile"
     home.mkdir(mode=0o700)
     sessions = home / "sessions"
@@ -170,17 +172,17 @@ def test_unknown_platform_does_not_invoke_client(published, monkeypatch):
     unknown(published)
 
 
-def test_linux_process_snapshot_refuses_foreign_executable(monkeypatch):
+def test_linux_process_snapshot_refuses_foreign_executable(monkeypatch, fake_clock):
+    monkeypatch.setattr(metadata, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
     # Exercise OS birth/hash/cwd collection against this local Python, never a client.
     if not sys.platform.startswith("linux"):
         return
-    from time import monotonic
 
     with pytest.raises(metadata.MetadataUnknown):
-        metadata._process(os.getpid(), monotonic() + 5)
+        metadata._process(os.getpid(), fake_clock.monotonic() + 5)
     checksum = hashlib.sha256(Path("/proc/self/exe").read_bytes()).hexdigest()
     monkeypatch.setattr(metadata, "_EXECUTABLE_HASHES", {checksum})
-    value = metadata._process(os.getpid(), monotonic() + 5)
+    value = metadata._process(os.getpid(), fake_clock.monotonic() + 5)
     assert value[0] == Path("/proc/self/stat").read_text().rsplit(")", 1)[1].split()[19]
     assert value[2:] == (checksum, Path.cwd())
 

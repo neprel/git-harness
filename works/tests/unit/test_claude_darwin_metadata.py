@@ -18,7 +18,8 @@ START = "Thu Dec  3 11:00:00 2026"
 
 
 @pytest.fixture
-def candidate(monkeypatch, tmp_path):
+def candidate(monkeypatch, tmp_path, fake_clock):
+    monkeypatch.setattr(metadata, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
     binary = tmp_path / "not-native"
     binary.write_bytes(b"synthetic executable identity; never executed")
     checksum = hashlib.sha256(binary.read_bytes()).hexdigest()
@@ -29,6 +30,7 @@ def candidate(monkeypatch, tmp_path):
         cwd=tmp_path,
         live=[],
         calls=[],
+        clock=fake_clock,
     )
 
     def process(pid):
@@ -53,7 +55,7 @@ def candidate(monkeypatch, tmp_path):
 
 
 def observed(candidate):
-    return metadata._process(42, time.monotonic() + 5)
+    return metadata._process(42, candidate.clock.monotonic() + 5)
 
 
 def test_exact_native_birth_string_domain_hash_and_cwd(candidate):
@@ -122,7 +124,7 @@ def test_unknown_binary_and_expired_deadline_refuse_before_formatting(candidate,
     with pytest.raises(metadata.MetadataUnknown):
         observed(candidate)
     with pytest.raises(metadata.MetadataUnknown):
-        metadata._process(42, time.monotonic())
+        metadata._process(42, candidate.clock.monotonic())
     assert candidate.calls == [42]
     assert candidate.live == [candidate.identity]
 
@@ -193,13 +195,14 @@ def test_platform_and_native_pin_selection(monkeypatch, platform, machine, suppo
 
 
 @pytest.mark.darwin_kernel
-def test_real_ordinary_python_identity_uses_native_ps_string(monkeypatch):
+def test_real_ordinary_python_identity_uses_native_ps_string(monkeypatch, fake_clock):
+    monkeypatch.setattr(metadata, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
     path = Path(psutil.Process().exe())
     checksum = hashlib.sha256(path.read_bytes()).hexdigest()
     with pytest.raises(metadata.MetadataUnknown):
-        metadata._darwin_process(os.getpid(), time.monotonic() + 5)
+        metadata._darwin_process(os.getpid(), fake_clock.monotonic() + 5)
     monkeypatch.setattr(metadata, "executable_hashes", lambda: {checksum})
-    result = metadata._darwin_process(os.getpid(), time.monotonic() + 5)
+    result = metadata._darwin_process(os.getpid(), fake_clock.monotonic() + 5)
     oracle = subprocess.run(
         ["/bin/ps", "-o", "lstart=", "-p", str(os.getpid())],
         env={**os.environ, "LC_ALL": "C", "TZ": "UTC"},

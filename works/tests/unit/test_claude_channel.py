@@ -13,6 +13,7 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
+from git_harness import activation
 from git_harness.delivery import DeliveryResult, DeliveryStatus, deliver, message_payload
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.base import Activity, ProbeRequest, SendRequest
@@ -44,6 +45,44 @@ from git_harness.session import (
 
 pytestmark = pytest.mark.unit
 SID = "10000000-0000-4000-8000-000000000001"
+
+
+@pytest.fixture
+def wire_io(monkeypatch, fake_clock):
+    original_selector = wire.selectors.DefaultSelector
+    original_lock = threading.Lock
+
+    class Selector(original_selector):
+        poll = False
+
+        def select(self, timeout=None):
+            if self.poll:
+                ready = super().select(0)
+                if not ready:
+                    fake_clock.advance(timeout or 0)
+                return ready
+            return super().select(None)
+
+    class Lock:
+        try_only = False
+
+        def __init__(self):
+            self.value = original_lock()
+
+        def acquire(self, blocking=True, timeout=-1):
+            return self.value.acquire(False if self.try_only else blocking)
+
+        def release(self):
+            self.value.release()
+
+    controlled_time = SimpleNamespace(monotonic=fake_clock.monotonic)
+    monkeypatch.setattr(activation, "time", controlled_time)
+    monkeypatch.setattr(wire, "time", controlled_time)
+    monkeypatch.setattr(wire, "threading", SimpleNamespace(**dict(vars(threading), Lock=Lock)))
+    monkeypatch.setattr(
+        wire, "selectors", SimpleNamespace(**dict(vars(wire.selectors), DefaultSelector=Selector))
+    )
+    return Selector
 
 
 def initialized(output=None):
@@ -120,7 +159,7 @@ def test_partial_output_poison_prevents_another_channel_frame():
         protocol.receive(wire.frame({"jsonrpc": "2.0", "method": "notifications/initialized"}), 1)
 
 
-def test_partial_response_poison_blocks_an_already_queued_channel_writer(monkeypatch):
+def test_partial_response_poison_blocks_an_already_queued_channel_writer(monkeypatch, wire_io):
     reader, writer = os.pipe()
     entered, queued, release = threading.Event(), threading.Event(), threading.Event()
     errors, writes = [], []
@@ -183,7 +222,7 @@ def test_partial_response_poison_blocks_an_already_queued_channel_writer(monkeyp
         os.close(writer)
 
 
-def test_pipe_output_serializes_frames_and_bounds_full_pipe():
+def test_pipe_output_serializes_frames_and_bounds_full_pipe(wire_io):
     reader, writer = os.pipe()
     try:
         output = wire.Output(writer)
@@ -197,6 +236,7 @@ def test_pipe_output_serializes_frames_and_bounds_full_pipe():
             assert not thread.is_alive()
         values = [json.loads(line)["n"] for line in os.read(reader, 4096).splitlines()]
         assert sorted(values) == list(range(8))
+        wire_io.poll = True
         with pytest.raises((TimeoutError, GitHarnessError)):
             output(b"x" * wire.LIMIT, 0.05)
     finally:
@@ -219,11 +259,12 @@ def test_mcp_duplicate_initialize_ping_and_unknown_notification():
     assert stream.getvalue() == before
 
 
-def test_output_lock_deadline_and_input_truncated_at_eof():
+def test_output_lock_deadline_and_input_truncated_at_eof(wire_io):
     reader, writer = os.pipe()
     try:
         output = wire.Output(writer)
         output.lock.acquire()
+        output.lock.try_only = True
         try:
             with pytest.raises(TimeoutError):
                 output(wire.frame({"n": 1}), 0.01)
@@ -242,7 +283,8 @@ def test_output_lock_deadline_and_input_truncated_at_eof():
 
 
 @pytest.mark.parametrize("partial", [False, True])
-def test_input_startup_or_partial_frame_timeout_and_eof(partial):
+def test_input_startup_or_partial_frame_timeout_and_eof(partial, wire_io):
+    wire_io.poll = True
     reader, writer = os.pipe()
     try:
         protocol, _ = initialized() if partial else (wire.Wire(lambda *args: None), None)
@@ -710,10 +752,21 @@ def test_owned_endpoint_publication_keeps_original_receipt_and_safe_fallback(
     assert read_registration(target)["agent_id"] == receipt.owner.agent_id
 
 
-def test_http_deadline_bounds_dripping_peer():
+def test_http_deadline_bounds_dripping_peer(monkeypatch):
+    timers = []
+
+    def timer(timeout, callback):
+        assert timeout == 0.04
+        result = threading.Timer(None, callback)
+        timers.append(result)
+        return result
+
+    monkeypatch.setattr(channel, "threading", SimpleNamespace(Timer=timer))
     first, second = socket.socketpair()
     try:
         with channel.connection_deadline(first, 0.04):
+            assert len(timers) == 1
+            timers[0].function()
             assert first.recv(1) == b""
     finally:
         first.close()

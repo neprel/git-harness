@@ -2,6 +2,7 @@
 
 import base64
 import copy
+import http.client
 import json
 import socket
 import threading
@@ -11,6 +12,7 @@ from contextlib import contextmanager, suppress
 from dataclasses import replace
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -19,6 +21,7 @@ from git_harness.harnesses.opencode import api
 from git_harness.harnesses.opencode.api import APIError, Client, Endpoint
 from git_harness.harnesses.opencode.history import VERSION
 from git_harness.history import HistoryConflict
+from tests.support.clock import FakeClock
 
 
 def history_request():
@@ -301,17 +304,31 @@ def server(*, accept_imports=False):
             with suppress(OSError):
                 self.wfile.write(raw)
 
+    # Ordinary protocol cases await real I/O, with logical time under test control.
+    # None keeps socket/Timer waits from introducing a wall-clock fixture expiry.
+    clock = FakeClock()
+    patch = pytest.MonkeyPatch()
+    original_remaining = api._remaining
+
+    def remaining(deadline):
+        original_remaining(deadline)
+        return None
+
+    state["clock"] = clock
     instance = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
     instance.daemon_threads = True
     thread = threading.Thread(target=instance.serve_forever, kwargs={"poll_interval": 0.01})
     thread.start()
     try:
+        patch.setattr(api, "time", SimpleNamespace(monotonic=clock.monotonic))
+        patch.setattr(api, "_remaining", remaining)
         endpoint = Endpoint("http://127.0.0.1:" + str(instance.server_port), password="local-dummy")
         yield state, Client(endpoint, 5151)
     finally:
         instance.shutdown()
         instance.server_close()
         thread.join()
+        patch.undo()
 
 
 @pytest.mark.parametrize(
@@ -488,23 +505,69 @@ def test_socket_disconnect_after_post_is_uncertain_without_retry():
         assert sum(row[0] == "POST" for row in state["requests"]) == 1
 
 
-def test_total_deadline_stops_slow_drip_headers_and_closes_socket():
-    ended = threading.Event()
+def test_total_deadline_stops_partial_headers_and_closes_owned_socket(monkeypatch):
+    clock = FakeClock()
+    first, second = socket.socketpair()
+    timers = []
 
-    def drip(handler):
-        try:
-            for byte in b"HTTP/1.0 200 OK\r\nContent-Length: 2\r\n\r\n{}":
-                handler.connection.sendall(bytes([byte]))
-                time.sleep(0.03)
-        except OSError:
-            ended.set()
+    class Timer:
+        def __init__(self, interval, callback):
+            assert interval == pytest.approx(0.15)
+            self.callback = callback
+            self.cancelled = self.joined = False
+            timers.append(self)
 
-    with server() as (state, client):
-        state["overrides"]["GET", "/api/info"] = drip
+        def start(self):
+            pass
+
+        def cancel(self):
+            self.cancelled = True
+
+        def join(self):
+            self.joined = True
+
+    class Connection:
+        def __init__(self, host, port, *, timeout):
+            assert timeout == pytest.approx(0.15)
+            self.sock = first
+
+        def connect(self):
+            pass
+
+        def request(self, method, path, **kwargs):
+            assert method == "GET" and path == "/api/info"
+
+        def getresponse(self):
+            # Real partial-header I/O precedes the controlled total-deadline event.
+            second.sendall(b"HTTP/1.0")
+            assert first.recv(8) == b"HTTP/1.0"
+            clock.advance(0.15)
+            timers[0].callback()
+            assert second.recv(1) == b""
+            raise OSError("owned socket closed at controlled total deadline")
+
+        def close(self):
+            first.close()
+
+    monkeypatch.setattr(api, "time", SimpleNamespace(monotonic=clock.monotonic))
+    monkeypatch.setattr(api, "threading", SimpleNamespace(Timer=Timer))
+    monkeypatch.setattr(
+        api,
+        "http",
+        SimpleNamespace(
+            client=SimpleNamespace(
+                HTTPConnection=Connection, HTTPException=http.client.HTTPException
+            )
+        ),
+    )
+    try:
         with pytest.raises(APIError):
-            client.busy(SID, CWD, 0.15)
-        assert ended.wait()
-        assert len(state["requests"]) == 1
+            Client(Endpoint("http://127.0.0.1:99"), 5151).busy(SID, CWD, 0.15)
+        assert len(timers) == 1 and timers[0].cancelled and timers[0].joined
+        assert first.fileno() == -1
+    finally:
+        first.close()
+        second.close()
 
 
 def test_size_bound_refuses_large_response(monkeypatch):

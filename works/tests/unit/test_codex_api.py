@@ -8,7 +8,6 @@ import os
 import socket
 import struct
 import threading
-import time
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -17,6 +16,7 @@ import pytest
 
 from git_harness.harnesses.codex import api
 from git_harness.processes import ProcessIdentity
+from tests.support.clock import FakeClock
 
 pytestmark = pytest.mark.unit
 SID = "01900000-0000-7000-8000-000000000001"
@@ -61,6 +61,16 @@ def frame(value, opcode=1, final=True):
 @pytest.fixture
 def server(workspace, monkeypatch):
     # Both Linux and macOS exercise actual kernel peer credentials here.
+    clock = FakeClock()
+    monkeypatch.setattr(api, "time", SimpleNamespace(monotonic=clock.monotonic))
+    original_remaining = api.Client._remaining
+
+    def remaining(client):
+        original_remaining(client)
+        return None
+
+    # Preserve logical-budget checks; actual protocol I/O has no fixture expiry.
+    monkeypatch.setattr(api.Client, "_remaining", remaining)
     process = psutil.Process()
     backend = ProcessIdentity(process.pid, process.create_time())
 
@@ -74,7 +84,6 @@ def server(workspace, monkeypatch):
             listener = socket.socket(socket.AF_UNIX)
             listener.bind(str(path))
             listener.listen()
-            listener.settimeout(2)
             state = SimpleNamespace(calls=[], errors=[], closed=False)
             row = {
                 "id": SID,
@@ -92,7 +101,6 @@ def server(workspace, monkeypatch):
             def run():
                 try:
                     with listener.accept()[0] as connection:
-                        connection.settimeout(2)
                         header = bytearray()
                         while not header.endswith(b"\r\n\r\n"):
                             header.extend(exact(connection, 1))
@@ -175,7 +183,7 @@ def server(workspace, monkeypatch):
                                 if mode == "queue_drop":
                                     return
                                 if mode == "queue_timeout":
-                                    time.sleep(0.2)
+                                    clock.advance(2)
                                 receipt = {
                                     "id": "queued-native-1",
                                     "input": params["input"],
@@ -204,7 +212,8 @@ def server(workspace, monkeypatch):
                                 connection.sendall(b"\x81\x7f" + struct.pack(">Q", api.LIMIT + 1))
                                 continue
                             if mode == "timeout":
-                                time.sleep(0.2)
+                                clock.advance(2)
+                                connection.sendall(frame(response))
                                 continue
                             frames = {
                                 "reserved_frame": b"\xc1\x00",

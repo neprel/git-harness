@@ -2,13 +2,13 @@
 
 import json
 import os
-import time
 from dataclasses import replace
 from types import SimpleNamespace
 
 import psutil
 import pytest
 
+from git_harness import activation
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.base import Unsupported, WriteHistoryRequest
 from git_harness.harnesses.opencode import adapter, origin, read_context
@@ -26,7 +26,8 @@ from git_harness.processes import ProcessIdentity
 
 
 @pytest.fixture(params=["linux", "darwin"])
-def writer(request, workspace, monkeypatch):
+def writer(request, workspace, monkeypatch, fake_clock):
+    monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
     events = (
         PortableEvent(
             "original",
@@ -106,7 +107,7 @@ def test_no_write_cases_return_defined_unsupported_before_api_attempt(writer, mo
 
 
 @pytest.mark.parametrize("mode", ["api", "post-origin", "deadline"])
-def test_unknown_write_result_is_uncertain_and_never_retried(writer, monkeypatch, mode):
+def test_unknown_write_result_is_uncertain_and_never_retried(writer, monkeypatch, mode, fake_clock):
     request, _, _, client, attempts, _, _ = writer
     original = client.import_history
 
@@ -115,7 +116,7 @@ def test_unknown_write_result_is_uncertain_and_never_retried(writer, monkeypatch
         if mode == "api":
             raise APIError("synthetic ambiguous native result", ambiguous=True)
         if mode == "deadline":
-            time.sleep(0.03)
+            fake_clock.advance(0.03)
         return result
 
     monkeypatch.setattr(client, "import_history", import_history)

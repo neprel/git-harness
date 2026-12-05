@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import selectors
 import subprocess
 import sys
 from dataclasses import replace
@@ -11,6 +12,7 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
+from git_harness import activation
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.antigravity import native
 from git_harness.processes import ProcessIdentity
@@ -20,7 +22,18 @@ SID = "11111111-2222-4333-8444-555555555555"
 
 
 @pytest.fixture
-def current(tmp_path, monkeypatch):
+def current(tmp_path, monkeypatch, fake_clock):
+    controlled_time = SimpleNamespace(monotonic=fake_clock.monotonic)
+    monkeypatch.setattr(activation, "time", controlled_time)
+    monkeypatch.setattr(native, "time", controlled_time)
+
+    class Selector(selectors.DefaultSelector):
+        def select(self, timeout=None):
+            return super().select(None)
+
+    monkeypatch.setattr(
+        native, "selectors", SimpleNamespace(**dict(vars(selectors), DefaultSelector=Selector))
+    )
     workspace = tmp_path / "work"
     workspace.mkdir(exist_ok=True)
     home = tmp_path / "home"
@@ -159,9 +172,12 @@ def test_real_bounded_standin_reply_and_refusal_redaction(current, monkeypatch, 
     def standin(argv, **kwargs):
         calls.append(argv)
         assert argv[0] == str(executable) and kwargs["start_new_session"]
-        return original(
+        child = original(
             [sys.executable, "-I", "-B", "-c", f"print({json.dumps(payload)!r})"], **kwargs
         )
+        wait = child.wait
+        child.wait = lambda timeout=None: wait()
+        return child
 
     monkeypatch.setattr(native.subprocess, "Popen", standin)
     result = native.invoke(session, "get-conversation-metadata", 2)
@@ -169,8 +185,12 @@ def test_real_bounded_standin_reply_and_refusal_redaction(current, monkeypatch, 
     assert result.ok is (expected is None)
 
 
-@pytest.mark.parametrize("script", ["import time;time.sleep(5)", "print('x'*70000)"])
+@pytest.mark.parametrize(
+    "script", ["import threading;threading.Event().wait()", "print('x'*70000)"]
+)
 def test_timeout_or_excess_output_is_uncertain_and_child_is_reaped(current, monkeypatch, script):
+    import time
+
     from git_harness.defaults import DEFAULTS
     from git_harness.validation import duration
 
@@ -180,6 +200,8 @@ def test_timeout_or_excess_output_is_uncertain_and_child_is_reaped(current, monk
     output_fds, output_bytes = set(), []
     attempts, startup_errors = [], []
     original_read = os.read
+    monkeypatch.setattr(activation, "time", time)
+    monkeypatch.setattr(native, "selectors", selectors)
     budget_type = native.Budget
     normal_timeout = duration(DEFAULTS.timeout)
     setup_budget, io_budgets = budget_type(normal_timeout), []
@@ -277,7 +299,9 @@ def test_resamples_birth_instead_of_trusting_a_cached_process_object(current, mo
     assert result.started and not result.complete and not result.ok
 
 
-def test_exited_leader_does_not_leave_pipe_holding_descendant_alive(tmp_path):
+def test_exited_leader_does_not_leave_pipe_holding_descendant_alive(
+    tmp_path, monkeypatch, fake_clock
+):
     import contextlib
     import signal
     import time
@@ -287,17 +311,43 @@ def test_exited_leader_does_not_leave_pipe_holding_descendant_alive(tmp_path):
     child_file = tmp_path / "standin-child.pid"
     script = (
         "import subprocess,sys,pathlib,json;"
-        "child=subprocess.Popen([sys.executable,'-c','import time;time.sleep(5)']);"
+        "child=subprocess.Popen([sys.executable,'-c','import threading;threading.Event().wait()']);"
         "pathlib.Path(sys.argv[1]).write_text(str(child.pid));"
         "print(json.dumps({'response':{}}),flush=True)"
     )
+    monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
+    spawned = []
+    original_popen, original_read = subprocess.Popen, os.read
+
+    class IOBudget(Budget):
+        def remaining(self):
+            super().remaining()
+            return None
+
+    def popen(*args, **kwargs):
+        child = original_popen(*args, **kwargs)
+        spawned.append(child)
+        return child
+
+    def read(fd, size):
+        raw = original_read(fd, size)
+        if raw and fd == spawned[0].stdout.fileno():
+            assert child_file.exists()
+            assert spawned[0].wait() == 0
+            fake_clock.advance(0.31)
+        return raw
+
+    monkeypatch.setattr(
+        native, "subprocess", SimpleNamespace(**dict(vars(subprocess), Popen=popen))
+    )
+    monkeypatch.setattr(native, "os", SimpleNamespace(**dict(vars(os), read=read)))
     child_pid = None
     try:
         result = native._run(
             [sys.executable, "-I", "-B", "-c", script, str(child_file)],
             dict(os.environ),
             tmp_path,
-            Budget(0.3),
+            IOBudget(0.3),
         )
         assert result.started and not result.complete
         child_pid = int(child_file.read_text())
@@ -564,18 +614,55 @@ def test_unconfirmed_diagnostic_write_failure_preserves_original_outcome(
     assert calls == ([native._MODEL_CONFIG, native._SEND] if started else [native._MODEL_CONFIG])
 
 
+@pytest.fixture
+def unary_io(monkeypatch, fake_clock):
+    import threading
+
+    original_budget = native.Budget
+    original_connection = native.http.client.HTTPConnection
+    original_http_client = native.http.client
+    headers = threading.Event()
+    timers = []
+    monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
+
+    class Budget(original_budget):
+        def remaining(self):
+            super().remaining()
+            return None
+
+    class Connection(original_connection):
+        def getresponse(self):
+            response = super().getresponse()
+            headers.set()
+            return response
+
+    def timer(interval, callback):
+        assert interval is None
+        value = threading.Timer(None, callback)
+        timers.append(value)
+        return value
+
+    monkeypatch.setattr(native, "Budget", Budget)
+    monkeypatch.setattr(native, "threading", SimpleNamespace(Timer=timer))
+    monkeypatch.setattr(
+        native,
+        "http",
+        SimpleNamespace(
+            client=SimpleNamespace(**dict(vars(original_http_client), HTTPConnection=Connection))
+        ),
+    )
+    return SimpleNamespace(clock=fake_clock, headers=headers, timers=timers, Budget=Budget)
+
+
 @pytest.mark.parametrize(
     "mode", ["success", "redirect", "wrong_type", "missing_type", "slow_header", "slow_body"]
 )
 def test_connect_unary_has_exact_route_no_retry_and_total_socket_deadline(
-    mode, monkeypatch, capsys
+    mode, monkeypatch, capsys, unary_io
 ):
     import contextlib
     import threading
-    import time
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-
-    from git_harness.activation import Budget
 
     observed = []
 
@@ -599,9 +686,13 @@ def test_connect_unary_has_exact_route_no_retry_and_total_socket_deadline(
                 with contextlib.suppress(OSError):
                     if mode == "slow_body":
                         self.connection.sendall(header)
-                    for byte in header if mode == "slow_header" else b"x" * 100:
-                        self.connection.sendall(bytes([byte]))
-                        time.sleep(0.02)
+                        unary_io.headers.wait()
+                        self.connection.sendall(b"x")
+                    else:
+                        self.connection.sendall(header[:1])
+                    # Fire the actual owned-socket timer only at partial I/O.
+                    unary_io.clock.advance(0.08)
+                    unary_io.timers[0].function()
                 return
             self.send_response(200)
             if mode != "missing_type":
@@ -627,7 +718,7 @@ def test_connect_unary_has_exact_route_no_retry_and_total_socket_deadline(
             "LOCAL_TEST_ONLY",
             native._SEND,
             b"native request",
-            Budget(0.08),
+            unary_io.Budget(0.08),
         )
         assert started and body == (b"" if mode == "success" else None)
         assert observed == [(native._SERVICE + native._SEND, b"native request", "LOCAL_TEST_ONLY")]
@@ -669,7 +760,7 @@ def test_catalog_error_does_not_silently_use_a_partial_or_cached_match():
 
 @pytest.mark.parametrize("truncated", ["catalog", "ack"])
 def test_real_socket_truncated_framing_never_confirms_or_uses_partial_catalog(
-    selected_current, monkeypatch, truncated
+    selected_current, monkeypatch, truncated, unary_io
 ):
     import threading
     from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -748,11 +839,9 @@ def test_catalog_model_alias_oneof_presence_conflict_is_definite_no_send(
         ),
     ],
 )
-def test_empty_body_requires_complete_headers_and_chunk_trailer(response):
+def test_empty_body_requires_complete_headers_and_chunk_trailer(response, unary_io):
     import socketserver
     import threading
-
-    from git_harness.activation import Budget
 
     class Handler(socketserver.BaseRequestHandler):
         def handle(self):
@@ -764,7 +853,12 @@ def test_empty_body_requires_complete_headers_and_chunk_trailer(response):
         thread.start()
         try:
             assert native._unary(
-                "127.0.0.1", server.server_address[1], "local-only", native._SEND, b"", Budget(1)
+                "127.0.0.1",
+                server.server_address[1],
+                "local-only",
+                native._SEND,
+                b"",
+                unary_io.Budget(1),
             ) == (True, None)
         finally:
             thread.join()

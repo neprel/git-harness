@@ -11,6 +11,7 @@ from types import SimpleNamespace
 import psutil
 import pytest
 
+from git_harness import activation
 from git_harness.activation import Budget
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.codex import api, runtime
@@ -18,7 +19,8 @@ from git_harness.processes import ProcessIdentity
 
 
 @pytest.fixture
-def metadata(monkeypatch, tmp_path):
+def metadata(monkeypatch, tmp_path, fake_clock):
+    monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
     path = tmp_path / "writer"
     path.touch()
     state = SimpleNamespace(
@@ -126,7 +128,10 @@ def test_dead_candidate_or_expired_budget_precedes_fd_lookup(metadata, monkeypat
 
 
 @pytest.mark.darwin_kernel
-def test_real_coordinated_python_holder_close_and_fd_reuse(processes, tmp_path):
+def test_real_coordinated_python_holder_close_and_fd_reuse(
+    processes, tmp_path, monkeypatch, fake_clock
+):
+    monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
     import fcntl
 
     paths = [tmp_path / name for name in ("coordinate", "writer", "other")]

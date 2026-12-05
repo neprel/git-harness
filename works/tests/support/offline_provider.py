@@ -52,6 +52,7 @@ class OfflineProvider(ThreadingHTTPServer):
         self.max_requests = max_requests
         self.lock = threading.Lock()
         self.release = threading.Event()
+        self.timeout_entered = threading.Event()
 
     def get_request(self):
         connection, address = super().get_request()
@@ -221,7 +222,8 @@ class Handler(BaseHTTPRequestHandler):
                 step.status,
             )
         elif step.kind == "timeout":
-            self.server.release.wait(timeout=2)
+            self.server.timeout_entered.set()
+            self.server.release.wait()
             self.json({"error": {"type": "synthetic_timeout"}}, 504)
         elif step.kind == "malformed":
             self.body(b"data: {not-json}\n\n", "text/event-stream")
