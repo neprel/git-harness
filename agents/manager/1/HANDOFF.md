@@ -2371,3 +2371,15 @@ ownerPendingPublisher confirmed, publicproject/version404 freshreviewpreflight.
 ONE tagpush triggers Release3jobs identity/build/publish. No manualdispatch or
 extraCI. Verify exactCIreuse, exacttestedpair/publicversion/cleaninstall after
 publication; do not blindly retry partialfailedpublication. TASK016 stillWORK.
+
+
+### First-release tag pushed, publication workflow active
+
+Manager created/pushed ONEv1.0.0→fb58d681d99ea7d0ae147cf4567ad5671873393c
+exit0 after original exactCI47522825603 GATEACCEPT/all22comparison.
+Tag-triggeredRelease47524966710 verifiedpush/v1.0.0/exactfb58/IN_PROGRESS.
+No manualdispatch/duplicateCI/retag/rebuild. Developer/reviewer notifiedactualrun
+identity for standard3jobs/testedpair/publicversion/installverification.
+CurrentTASK016 WORK untilactualrelease reviewed. Publicationexplicitlyauthorized
+byowner including1.0.0; no additional approvalneeded. Neverblindlyretrypartial
+publish. No GitHubRelease requested. LocalmetadataHEAD mustNOTreplacetagtarget.
