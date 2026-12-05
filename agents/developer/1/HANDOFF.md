@@ -1,3 +1,24 @@
+# CURRENT TASK016 exact078 FINALFAIL savedONCE; testsstaging workauthorized
+
+Run47493920789/head07864aff final13jobs11P2F; packetprobes/TASK-016/hosted-main-078.
+12ZIP13logs0600/private0700/allhashes/modes/22closedJSONoriginalbytesPASS.
+Mac312cachedSHAa1ba2c37 reusedexact/norefetch; collectorFINALIZED NEVERexecute.
+Old39/d7/f52/232alsoFINALIZED. No watchers/checksessions remain.
+FiveportablePASS;Mac3124803P1F realWALremainingbudget447[linux]lenchain0vs1,
+caughtcauseunretained. Linux12NativeP/Mac11P1ChannelsFAIL TimeoutExpired1253/
+lastwait657 onboardtransition; actualcmd/timeoutvalueNOTretained. Codex1P119.43/
+cycle1P140.91; noAgyfix/historicalcauseproof. Originalindependentreviewnext.
+Managerexplicitly authorizes samefamilyteststability corrections NOW independent
+ofCI:positiveWALDEFAULT15; stagedBudgetclock at metadata smallremainder withREAL
+SQLite; missingdeadline stageexpiry AT recheck/exactcall, actualHTTP retained.
+No newclockframework/runtimechange; preserve drip andchildkill negativecases.
+Ordinaryexactfunctioncounter baseline3profiles withlatency proves oldpositiveWAL
+failsbeforetarget, oldlocklen0, oldmissingdeadline passeswithoutrecheck. Script
+probes/TASK-016/check_opencode_budget_stages.py+opencode-staged-budget/mac-original-counter.
+CurrentproducttestsourceUNCHANGED yet; implementdemonstratedminimum/reverifybothOS/
+originalsource reviewbeforenextmanagerpush. OwnerAGENTS/LICENSEfac6 untouched.
+TASK016WORK/noNative/retry/Release/tagpublish/settings; Channelscauseunresolved.
+
 # CURRENT TASK016 CI078 Mac312FAIL; MacNative STILLRUNNING
 
 Run47493920789 exact07864aff:11completedSUCCESS/1Mac312FAIL, MacNative145592620647

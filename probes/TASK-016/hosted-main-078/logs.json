@@ -1,0 +1,349 @@
+[
+  {
+    "job_id": 145592620456,
+    "job_name": "Workflow lint",
+    "private_raw": {
+      "file": "job-145592620456.raw",
+      "bytes": 23767,
+      "sha256": "1ffed5d1b0c375e80043da4bcbec53053c33f330a998a89fb15a4a44b3b3e4c0",
+      "mode": "0600"
+    },
+    "pytest_summaries": [],
+    "failed_nodes": [],
+    "positive_terminal_progress": []
+  },
+  {
+    "job_id": 145592620600,
+    "job_name": "Native versions claude",
+    "private_raw": {
+      "file": "job-145592620600.raw",
+      "bytes": 53604,
+      "sha256": "9ac3dc2fbcd3a81e8390df2d0d1e5ce8b3ac3b78436c06e6a48bbc39fe0ae8aa",
+      "mode": "0600"
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "passed": 1
+        },
+        "seconds": 0.45
+      }
+    ],
+    "failed_nodes": [],
+    "positive_terminal_progress": [
+      "."
+    ]
+  },
+  {
+    "job_id": 145592620613,
+    "job_name": "Native Linux all five and one shared cycle",
+    "private_raw": {
+      "file": "job-145592620613.raw",
+      "bytes": 55995,
+      "sha256": "7e5549ceb8d051b50230a520c6f91ca038358fd764ae6857b3b63d7601e9ec02",
+      "mode": "0600"
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "passed": 1
+        },
+        "seconds": 30.36
+      },
+      {
+        "counts": {
+          "passed": 3
+        },
+        "seconds": 75.21
+      },
+      {
+        "counts": {
+          "passed": 4
+        },
+        "seconds": 64.77
+      },
+      {
+        "counts": {
+          "passed": 1
+        },
+        "seconds": 17.56
+      },
+      {
+        "counts": {
+          "passed": 2
+        },
+        "seconds": 43.38
+      },
+      {
+        "counts": {
+          "passed": 1
+        },
+        "seconds": 54.84
+      }
+    ],
+    "failed_nodes": [],
+    "positive_terminal_progress": [
+      ".",
+      "...",
+      "....",
+      ".",
+      "..",
+      "."
+    ]
+  },
+  {
+    "job_id": 145592620647,
+    "job_name": "Native macOS all five and one shared cycle",
+    "private_raw": {
+      "file": "job-145592620647.raw",
+      "bytes": 41278,
+      "sha256": "9e1894a4fed900d8eba9cd6a8ad8e9e22c3a98d6438e903af13b67486f5c2668",
+      "mode": "0600"
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "passed": 1
+        },
+        "seconds": 119.43
+      },
+      {
+        "counts": {
+          "failed": 1,
+          "passed": 2
+        },
+        "seconds": 311.43
+      },
+      {
+        "counts": {
+          "passed": 4
+        },
+        "seconds": 122.88
+      },
+      {
+        "counts": {
+          "passed": 1
+        },
+        "seconds": 59.55
+      },
+      {
+        "counts": {
+          "passed": 2
+        },
+        "seconds": 159.85
+      },
+      {
+        "counts": {
+          "passed": 1
+        },
+        "seconds": 140.91
+      }
+    ],
+    "failed_nodes": [
+      "tests/native/test_claude.py::test_channels_existing_tui"
+    ],
+    "positive_terminal_progress": [
+      ".",
+      ".F.",
+      "....",
+      ".",
+      "..",
+      "."
+    ]
+  },
+  {
+    "job_id": 145592620651,
+    "job_name": "Native versions pi",
+    "private_raw": {
+      "file": "job-145592620651.raw",
+      "bytes": 56836,
+      "sha256": "6e745c6af175aae4afba4d90ca0edd3801205610cd216cb2dd38cbad910eed73",
+      "mode": "0600"
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "passed": 1
+        },
+        "seconds": 2.28
+      }
+    ],
+    "failed_nodes": [],
+    "positive_terminal_progress": [
+      "."
+    ]
+  },
+  {
+    "job_id": 145592620661,
+    "job_name": "Portable ubuntu-latest Python 3.13",
+    "private_raw": {
+      "file": "job-145592620661.raw",
+      "bytes": 105753,
+      "sha256": "a7c3da5911e7788be300a08b926b887d8756d9e8706f51b76b013b96ae3f625c",
+      "mode": "0600"
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "passed": 4798,
+          "deselected": 24
+        },
+        "seconds": 145.6
+      }
+    ],
+    "failed_nodes": [],
+    "positive_terminal_progress": []
+  },
+  {
+    "job_id": 145592620665,
+    "job_name": "Native versions codex",
+    "private_raw": {
+      "file": "job-145592620665.raw",
+      "bytes": 54353,
+      "sha256": "7282ffc6e3184425681ae3250d403f20a1df334c3d5e7198e5538913a14b8bcd",
+      "mode": "0600"
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "passed": 1
+        },
+        "seconds": 0.58
+      }
+    ],
+    "failed_nodes": [],
+    "positive_terminal_progress": [
+      "."
+    ]
+  },
+  {
+    "job_id": 145592620718,
+    "job_name": "Portable macos-15-intel Python 3.12",
+    "private_raw": {
+      "file": "job-145592620718.raw",
+      "bytes": 80053,
+      "sha256": "a1ba2c3779d2c2d2208c5d3f5f95f9e567f901827a9bbc4273fa6b541e2e5b02",
+      "mode": "0600"
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "failed": 1,
+          "passed": 4803,
+          "deselected": 18
+        },
+        "seconds": 477.48
+      }
+    ],
+    "failed_nodes": [
+      "tests/unit/test_opencode_cold.py::test_cold_read_passes_remaining_budget_to_real_exclusive_wal_lock[linux]"
+    ],
+    "positive_terminal_progress": []
+  },
+  {
+    "job_id": 145592620729,
+    "job_name": "Native versions opencode",
+    "private_raw": {
+      "file": "job-145592620729.raw",
+      "bytes": 52113,
+      "sha256": "260f9d5aa1c4e6f37557333f7dbb9f19365e003db509387205c493da27ef3ae2",
+      "mode": "0600"
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "passed": 1
+        },
+        "seconds": 0.51
+      }
+    ],
+    "failed_nodes": [],
+    "positive_terminal_progress": [
+      "."
+    ]
+  },
+  {
+    "job_id": 145592620731,
+    "job_name": "Portable ubuntu-latest Python 3.12",
+    "private_raw": {
+      "file": "job-145592620731.raw",
+      "bytes": 68979,
+      "sha256": "32f2f7de5b3be60a48159b09aef6a2bcaeb0d6d7109eb13151c63194a21d0230",
+      "mode": "0600"
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "passed": 4798,
+          "deselected": 24
+        },
+        "seconds": 125.27
+      }
+    ],
+    "failed_nodes": [],
+    "positive_terminal_progress": []
+  },
+  {
+    "job_id": 145592620736,
+    "job_name": "Portable macos-15-intel Python 3.11",
+    "private_raw": {
+      "file": "job-145592620736.raw",
+      "bytes": 75307,
+      "sha256": "e203767f2ebd592ef955ef0d82ad18beaf38d8f280e55ca19dd1e459a3e29937",
+      "mode": "0600"
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "passed": 4804,
+          "deselected": 18
+        },
+        "seconds": 319.89
+      }
+    ],
+    "failed_nodes": [],
+    "positive_terminal_progress": []
+  },
+  {
+    "job_id": 145592620741,
+    "job_name": "Portable macos-15-intel Python 3.13",
+    "private_raw": {
+      "file": "job-145592620741.raw",
+      "bytes": 109628,
+      "sha256": "84c4f28a9b5163f4ece7d8b75894ab8f05d4fd49e3248b741fdff3577719e040",
+      "mode": "0600"
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "passed": 4804,
+          "deselected": 18
+        },
+        "seconds": 316.45
+      }
+    ],
+    "failed_nodes": [],
+    "positive_terminal_progress": []
+  },
+  {
+    "job_id": 145592620932,
+    "job_name": "Portable ubuntu-latest Python 3.11",
+    "private_raw": {
+      "file": "job-145592620932.raw",
+      "bytes": 68784,
+      "sha256": "deb4ce12c3dd7cffb9079affc0e174f0b49dd363915cbb0a829c584c752e921a",
+      "mode": "0600"
+    },
+    "pytest_summaries": [
+      {
+        "counts": {
+          "passed": 4798,
+          "deselected": 24
+        },
+        "seconds": 125.54
+      }
+    ],
+    "failed_nodes": [],
+    "positive_terminal_progress": []
+  }
+]
