@@ -2205,3 +2205,21 @@ proof to push events. Select latest eligible default-branch CI (push or manual),
 including its latest attempt; incomplete/failed/missing/skipped gates block.
 This also prevents ignoring a newer failed manual CI for an older green push.
 No PR/foreign workflow or different-SHA substitution; originalgates unchanged.
+
+
+### Owner clarification: remove runner-speed constraints from functional tests
+
+Owner: repeated timeout failures vary with runner resources and make CI fragile;
+do not introduce those timeouts. Effective immediately: remove artificial short
+per-test/per-phase/per-functional-CLI wrapper deadlines and elapsed-time success
+assertions, rather than increasing constants. Await semantic readiness/completion/
+input/lifecycle events; one overall CI job hang watchdog remains. Deadline-specific
+tests use controlled time/explicit I/O stages while preserving their actual intent.
+Specified PRODUCT CLI/runtime deadlines and all required identity/ownership/
+admission/no-uncertain-retry/history/cleanup/outcome checks remain unchanged.
+Current FEATURE-011 R6 updated directly as explicit minor owner clarification;
+no new change/task/process/artifact. Developer audits same patterns together,
+removes obsolete fixture timing layers without a new abstraction; original
+independent review before coherent push. This supersedes earlier manager requests
+to preserve arbitrary fixture15/18/20/35/65/aggregate sub-watchdogs. Current known
+failedRelease remains failed; selected exact-CI result reuse continues.

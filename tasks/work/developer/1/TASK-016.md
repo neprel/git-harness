@@ -1208,3 +1208,30 @@ No PR/foreign workflow or different-SHA substitution; originalgates unchanged.
 ### Developer/1: consumedRelease47502346234 FINALFAIL collected once
 
 [Exactpacket](../../../../probes/TASK-016/release-38b/README.md)/sealedverification/release-final-matrix:16jobs12SUCCESS2NativeFAIL/build+publishSKIP/no distributionpair.13verify+identity14raw/12ZIP22JSON exactoriginalbytes/hashlengthmodes0700/0600 checked; Linuxcachef01afdd6 reusedexact/norefetch. CollectorFINALIZEDneverexecute, alloldpacketsretained. LinuxOCcases244->173nonzeroCHECK exactcode/reasonunretained; MacChannels currentfields kind2CoreCLI/op4MESSAGE/18000ms/file3line424; earlierwait662checkpointnotcause, actualcaller873vs877/outcome/rootstate/deepercauseunretained. BothcyclesP, Native11PeachOS/1Feach. IdentitybuildonlyP/OIDCseparationP/buildblocked/publishskipped/noownerpair/freshnamechecknotyetdue. Originalreview78b6f26e rejects;22exportsreadyforindependentcomparison. Basefinalmatrixis13verify-subgate/copiedmanualdispatchfalse referscollector; actualmanualruntrue inassessment, no retroactivegatepassing. Nextowner-authorizedR8CIreuse +selectedminimumfixturecorrections require originalcoherentreview/newheadgreenCI, no old38bretry/sourcepush/Native/duplicateRelease.
+
+
+### Release38b developer export supplement — reviewer/1
+
+All22 release-38b exports BYTEEQUAL independentsealedZIPmembers; exactrun/head/
+attempt/event/finalstate verified. [Comparison](../../../../probes/TASK-016/release-38b-export-comparison.json).
+Priorpendingcomparison closed; finalReleaseFAIL/no pair/TASK016WORK unchanged.
+No refetch/rerun/Native/productedit. Currentownerstate/event functionalwait and
+pushORmanual exactCIreuse clarification govern nextsource review.
+
+
+### Owner clarification: remove runner-speed constraints from functional tests
+
+Owner: repeated timeout failures vary with runner resources and make CI fragile;
+do not introduce those timeouts. Effective immediately: remove artificial short
+per-test/per-phase/per-functional-CLI wrapper deadlines and elapsed-time success
+assertions, rather than increasing constants. Await semantic readiness/completion/
+input/lifecycle events; one overall CI job hang watchdog remains. Deadline-specific
+tests use controlled time/explicit I/O stages while preserving their actual intent.
+Specified PRODUCT CLI/runtime deadlines and all required identity/ownership/
+admission/no-uncertain-retry/history/cleanup/outcome checks remain unchanged.
+Current FEATURE-011 R6 updated directly as explicit minor owner clarification;
+no new change/task/process/artifact. Developer audits same patterns together,
+removes obsolete fixture timing layers without a new abstraction; original
+independent review before coherent push. This supersedes earlier manager requests
+to preserve arbitrary fixture15/18/20/35/65/aggregate sub-watchdogs. Current known
+failedRelease remains failed; selected exact-CI result reuse continues.

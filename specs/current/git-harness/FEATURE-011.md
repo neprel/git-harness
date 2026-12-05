@@ -29,6 +29,16 @@ Test all ten commands, all public options and defaults, all environment variable
 
 Maintain a requirement-to-test map in `works/docs/testing.md`. Measure branch coverage with a development-only coverage tool. Require at least 85% total branch coverage of product code. Coverage does not replace requirement tests. Do not exempt a module to meet the threshold. Document justified exclusions. Fail CI on a failed required test, unexpected skip or coverage below the threshold.
 
+Owner clarification: functional CI tests verify states and results, not runner
+speed. Do not add short per-test, per-phase or CLI-wrapper time limits or elapsed
+wall-time assertions to ordinary functional verification. Wait for the required
+readiness, completion, input and lifecycle events. Use the overall CI job watchdog
+for a hang; do not build additional fixture watchdog layers or increase constants
+to mask a failure. Test deadline behavior with controlled time and explicit I/O
+boundaries so the test reaches the intended stage. Preserve specified product
+CLI/runtime deadlines, original ownership/delivery/history/cleanup protections,
+exact outcome assertions and the prohibition on retrying uncertain messages.
+
 ## R7 - Native acceptance without inference
 
 Execute native client verification in disposable Linux Docker containers or
