@@ -1,3 +1,29 @@
+# CURRENT: final source31f149bf ready for original independent review
+
+[Verification packet](verification.json): full frozen7ceb2b0f on macOS4818PASS /
+Linux4812PASS,0F/E/S; branch85.667634% /85.685776%, total90.95%. Reports below
+retain their original reporter commit=local; the packet binds exact source.
+Final source31f149bf differs in ONLY two product files: remove the unsupported
+workflow-active requirement and add four platform-neutral identity/disabled-state
+counters. Final focused161PASS on EACH OS (including41CI API cases); every other
+product file is byte-identical to the fully checked tree. Intervening reviewer
+HANDOFF metadata is identified separately. Manager explicitly directed focused
+checks for this small correction, without redundant full-suite repetition.
+Ruff337, requirement map, static Native map and checksum-pinned actionlint PASS.
+Runtime111 unchanged/installed-wheel111 equal; owned container removed and absence
+verified. Source-derived next full counts4822Mac/4816Linux; Native12each unchanged.
+
+Full commands from works/:
+`uv run --locked pytest -q --junitxml=/tmp/task016-functional-final-macos.xml --cov-report=json:/tmp/task016-functional-final-macos-coverage.json`
+Linux exact gitarchive7ceb, existing image/imageID in packet, UID1000/privateHOME,
+networknone/capdropall/cpu2/mem2g/pids256/init, installed unchanged334wheel offline,
+tests-root PYTHONPATH (never src), `uv run --locked --no-sync pytest -q` with XML/
+coverage outputs. Final exact31f focused on both OSes:
+`uv run --locked --no-sync pytest --no-cov -q tests/unit/test_release_ci_result.py tests/unit/test_ci_release.py`.
+All records are ordinary Python/Node/PTY/local mock verification, not real Native
+acceptance. No push/newCI/Release/ownerpair/publication; oldRelease38b staysFAILED.
+TASK016WORK; this is a SOURCE/focused review request, not whole-task acceptance.
+
 # TASK-016 functional-state waits and exact CI-result reuse
 
 Current source scope follows owner clarification in FEATURE-011 R6/R8 and manager

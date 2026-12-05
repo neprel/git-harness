@@ -1,3 +1,30 @@
+# CURRENT TASK016 final source31f149bf / full7ceb PASS, ORIGINAL SOURCE review next
+
+Source31f149bf4b954289281be7fd3d5123c12f19dcd9=e2be mainstatewait/CIreuse +7ceb
+remainingfixturelifetimes/primitivewaits/docs +minimalapprovedactive-state removal.
+Full7ceb2b0f9eb64ba6e40002b9cac15129e09a3c64 PASS Mac4818/Linux4812/0FES,
+branch85.667634/85.685776,total90.95. Final31fONLY2productfiles: verifieractive
+checkremoved/fourdisabled+identitycounters. BothOS161focusedPASS incl41CIcases;
+allotherproductbytesidenticalfull7ceb, peerreviewerHANDOFFmetadata separate.
+Ruff337/requirementmap/staticNativemap/pinnedactionlintP. Runtime111unchanged/
+installed334wheel111equal. CurrentMaccollection4822/4840,18d; derivedfuturefull
+Linux4816=4812+4executedportablecases. Native12eachOS unchanged.
+probes/TASK-016/functional-waits/README+verification.json+7ceb{OS}portable reports
+are ready ORIGINAL SOURCE/focused review packet. TaskWORK/no wholeacceptance.
+Metadata commit will include thiscurrentHANDOFF/task before native notifications.
+All ownedtest/observer sessions ended; Docker gh-task016-functional-e2be/caa6
+REMOVED/absenceverified. No activecontainers/watchers/Native. OldLinuxinitial
+--no-sync omission prepytestofflinebuildFAIL preserved; correctedrunsno-sync P.
+e2be baselineMac4816P1F/Linux4810P1F retained; currentnamespace/implicitlifetime/
+bootstrap/prose corrections are verified, not retroactively e2bePASS.
+OwnerrootLICENSEfac6/AGENTS/unrelateduntrackedcaches intact. No paidinference/
+actualhostNative(evenhelp/version)/newthreads/imagebuild/provision/push/CI/
+Release/tag/upload/settings. Manageralone chooses/pushesCI AFTERoriginalcoherent
+review; then fresh exactrun collector/currentcounts; no rerunfinalizedcollectors.
+Release47502346234 exact38b remainsFAILED/no eligibleownerpair; oldgreenCI38b
+historynotpairsubstitute. Await reviewer corrections/acceptance throughNATIVE
+manager/reviewer threads verified below; continue taskuntilnextauthorizedstep.
+
 # CURRENT TASK016 state-wait / exactCI source WIP after e2be baseline
 
 Identity developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd, same renamedcwd.

@@ -1263,3 +1263,20 @@ wrapper waits audited with the same policy. Focused194+151P; complete corrected
 frozen checks and original independent review pending. No Native/push/newCI/
 Release/pair/publication; TASK016WORK. Initial Linux setup --no-sync omission and
 pre-pytest offline build failure qualified in audit; corrected full run above.
+
+
+### Developer/1: coherent source31f149bf submitted to original source review
+
+[Final packet](../../../../probes/TASK-016/functional-waits/verification.json) and
+[audit/reproduction](../../../../probes/TASK-016/functional-waits/README.md): full
+frozen7ceb2b0f Mac4818P/Linux4812P,0F/E/S, branch85.667634%/85.685776%, total90.95%.
+Final31f149bf productdelta ONLY verifier active-state removal +four counters;
+161focusedP EACHOS incl41CI API cases, allotherproductbytes equal7ceb. Manager
+approved this targeted correction/check scope; no repeatedfullsuite claimed.
+Ruff337/map/staticselection/pinnedactionlintPASS; runtime111unchanged and Linux
+installedwheel111equal; ownedDockerremoved/absenceverified. Early reviewer R6
+bootstrap/ownerlifetime/prose findings addressed, independent verification pending.
+Expectednextfullcounts4822Mac4816Linux; Native12each unchanged. No Native/push/
+newCI/Release/pair/publication. WholeTASK016 WORK/unaccepted; failedRelease38b and
+all prior failed/transitional evidence remain qualified. Original source review
+requested next; manager alone chooses subsequent hosted run after acceptance.

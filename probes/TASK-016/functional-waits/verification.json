@@ -1,0 +1,140 @@
+{
+  "final_source": "31f149bf4b954289281be7fd3d5123c12f19dcd9",
+  "full_checked_source": "7ceb2b0f9eb64ba6e40002b9cac15129e09a3c64",
+  "final_product_delta_paths": [
+    "works/scripts/verify_release.py",
+    "works/tests/unit/test_release_ci_result.py"
+  ],
+  "intervening_peer_metadata_only": [
+    "agents/reviewer/1/HANDOFF.md"
+  ],
+  "final_delta": "Remove unapproved workflow active-only condition; two disabled states and two workflow identity negative counters. Manager directed focused checks only, no redundant full replay.",
+  "platforms": {
+    "macos": {
+      "tests": 4818,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.66763425253991,
+      "commit": "local",
+      "full_checked_source": "7ceb2b0f9eb64ba6e40002b9cac15129e09a3c64",
+      "report_commit_field": "local reporter default; not hostedCI identity",
+      "report_sha256": "c23ef907faf8f331ac9ac7de8ac5a2b6af79a0f6d84770cc575333389ecb32e4",
+      "junit_sha256": "013c95ff08252cf08a5376222ffe8247c8c0254d6b3672a5c26e46068018b3b1",
+      "coverage_sha256": "41f43838c116c6fb28b44d4380af1e06e82dd98761a6ff906344b8ff7220f887",
+      "coverage_totals": {
+        "covered_lines": 13504,
+        "num_statements": 14527,
+        "percent_covered": 90.95264234742253,
+        "percent_covered_display": "91",
+        "missing_lines": 1023,
+        "excluded_lines": 47,
+        "percent_statements_covered": 92.95794038686583,
+        "percent_statements_covered_display": "93",
+        "num_branches": 5512,
+        "num_partial_branches": 720,
+        "covered_branches": 4722,
+        "missing_branches": 790,
+        "percent_branches_covered": 85.66763425253991,
+        "percent_branches_covered_display": "86"
+      }
+    },
+    "linux": {
+      "tests": 4812,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.68577648766328,
+      "commit": "local",
+      "full_checked_source": "7ceb2b0f9eb64ba6e40002b9cac15129e09a3c64",
+      "report_commit_field": "local reporter default; not hostedCI identity",
+      "report_sha256": "c2db3fa7e6df899bc5422424299c0f48f2d3a17e1de163e2b38276c0904eaaaa",
+      "junit_sha256": "1105a23a5b51b7c97e164c9c309e0e7d3f0461dbbc086a01ba5889edba7525e0",
+      "coverage_sha256": "208fecda9ba02639f1c8cd87193b3388ee5c01041820a1a257e3728ad383a007",
+      "coverage_totals": {
+        "covered_lines": 13503,
+        "num_statements": 14527,
+        "percent_covered": 90.95264234742253,
+        "percent_covered_display": "91",
+        "missing_lines": 1024,
+        "excluded_lines": 47,
+        "percent_statements_covered": 92.95105665312866,
+        "percent_statements_covered_display": "93",
+        "num_branches": 5512,
+        "num_partial_branches": 723,
+        "covered_branches": 4723,
+        "missing_branches": 789,
+        "percent_branches_covered": 85.68577648766328,
+        "percent_branches_covered_display": "86"
+      }
+    }
+  },
+  "final_gate_focused": {
+    "macos": "161 passed in 1.81s",
+    "linux": "161 passed in 0.47s"
+  },
+  "source_control_hashes": {
+    "works/scripts/verify_release.py": "4e524149bd755cc6da57e47c9c01b05aa86485f44b955eb6c3d337af5477957a",
+    "works/tests/unit/test_release_ci_result.py": "a268d056da8dc0687ef4fdd68cf4353be918344ef91363231abf92ef7e531d2b"
+  },
+  "runtime_files_unchanged": 111,
+  "linux_runtime": {
+    "package": "/workspace/works/.venv/lib/python3.12/site-packages/git_harness",
+    "architecture": "aarch64",
+    "python": "3.12.12",
+    "files": 111,
+    "all_runtime_bytes_equal": true
+  },
+  "macos_environment": {
+    "architecture": "arm64",
+    "python": "3.13.0"
+  },
+  "linux_image": "sha256:ddb40b77d46e11b4bdfd255b71c33dfd57f43797c444108ddf9ac812fcd15fe0",
+  "linux_isolation": {
+    "network": "none",
+    "capabilities": "ALL dropped",
+    "cpus": 2,
+    "memory": "2g",
+    "pids_limit": 256,
+    "user": "1000:1000",
+    "init": true,
+    "source": "git archive exact commit",
+    "pythonpath": "tests root only, never src",
+    "uv": "--locked --no-sync",
+    "runtime_wheel_sha256": "334e67d27cf2fb40efb35daf03f609a4daf3e9faaa4c13b6b8eec4b28ddb0f09"
+  },
+  "quality": {
+    "ruff_check": "PASS",
+    "ruff_format": "337 files PASS",
+    "requirement_map": "complete true",
+    "static_native_selection_map": "PASS",
+    "pinned_actionlint_1_7_12": "PASS"
+  },
+  "root_owner_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "native_executed": false,
+  "hosted_ci_dispatched": false,
+  "release_dispatched": false,
+  "eligible_owner_distribution_pair": false,
+  "independent_acceptance": "pending",
+  "owned_container_removed": true,
+  "expected_next_full_portable": {
+    "macos": 4822,
+    "linux": 4816,
+    "basis": "full7ceb4818/4812 plus four platform-neutral gate counters executed in focused161 on both OSes; Mac current collection4822/4840 with18deselected"
+  },
+  "read_only_github_identity_control": {
+    "workflow_id": 432697560,
+    "workflow_path": ".github/workflows/ci.yml",
+    "run_id": 47500545970,
+    "run_path": ".github/workflows/ci.yml",
+    "head_sha": "38b55445238c2bcb832ff6b179e467afe0ab3bc7",
+    "branch": "main",
+    "event": "push",
+    "run_attempt": 1,
+    "repository": "neprel/git-harness",
+    "head_repository": "neprel/git-harness",
+    "status": "completed",
+    "conclusion": "success",
+    "scope": "metadata binding/field verification only; no new CI/Native/partial-rerun proof"
+  }
+}
