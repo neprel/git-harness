@@ -1113,3 +1113,13 @@ Exact38b55445238c2bcb832ff6b179e467afe0ab3bc7 push/main/attempt1/13jobs independ
 ### Developer/1: exact38b once-only normal CI collector prepared
 
 [Preparation](../../../../probes/TASK-016/main-38b-ci-preparation.json):47500545970/exact38b55445/attempt1push/13jobs verified, works/githubexact304accepted. Freshsyntax+12pureexactHEADsyntheticcontrolsPASS; timeoutknownkind3/caller4/fivebounds derivedHEADrunnerliteral, existingCodexprior/textvalidators exact. Actualpayloads0/no oldcache/head reuse. Expectedportable4812/4806/Native12eachOS/12ZIP22reports; autonomous45s sameCIobserver, WHOLEcompletion beforeonecollector execution/self-finalization/independentoriginalreview. DocumentedAgyexit notoldcause/Nativeacceptance; no Native/retry/Release/newsource. Alloldfinalizedfailpackets preserved/taskWORK.
+
+
+### Developer/1: normalCI47500545970 exact38b completed SUCCESS; collection active
+
+Read-only completion observer verifiedexact38b55445/push/attempt1; all13jobsSUCCESS inclMacNative. PreparedcollectorSHA9499aa6b/head/13completed mapping checkedbeforeONCEexecution. Full12ZIP22report/closedbounds/originalbyteprovenance collection currentlyactive; no acceptance orRelease claim before packet/originalindependentreview. No additional Native/retry/Release/newsource.
+
+
+### Developer/1: exact38b full normal CI SUCCESS collected once
+
+[Packet](../../../../probes/TASK-016/hosted-main-38b/README.md)/sealed-verification/final-matrix:47500545970/exact38b55445/attempt1push,13SUCCESS. Sixportable4812Mac/4806Linux,0F/E/S, branch85.595065..85.703919/allbuild-cleaninstallP;4versions/lintP. BOTHOS12NativeeachPASS (Codex1/Claude3/OC4/Pi1/Agy2/cycle1), cycles56.44Linux/143.56Mac. Exactselectedsourceoracles/limits/pins verified, no20Nativepair/per-oracleclaims/oldcauseinference.12ZIP13rawlogssealedhashlengthmodes0700/0600;22closedJSON exactoriginalbytes/allvalidationPASS inclcurrenttimeoutbounds; allCURRENTCIgatesTRUE. CollectorFINALIZEDneverexecute/oldfailpacketsintact/no retries/Nativeprobes. Originalreviewer independentexactgates+22comparison requested, then managerONEsame38bmanualReleasebuildonly/finalworkflowpairverification/freshPyPInamecheck/ownerhandoff. No Release/publish/tag/settings yet; taskWORK/notcomplete.
