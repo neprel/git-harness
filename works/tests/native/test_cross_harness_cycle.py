@@ -11,7 +11,6 @@ from pathlib import Path
 import pytest
 
 from tests.native.antigravity.capsule import current_runtime
-from tests.support.acceptance import cycle_timing
 from tests.support.native_isolation import (
     enable_loopback,
     record_failure,
@@ -177,9 +176,6 @@ def exercise(
                 cwd=private,
                 trace=out / "network.trace",
                 strace=None if mac else "/usr/bin/strace",
-                timeout=420
-                if observe_startup or observe_opencode or observe_codex
-                else cycle_timing()["capsule"],
             )
             report["controller_exit"] = result.returncode
             state = json.loads((evidence / "controller.json").read_text())

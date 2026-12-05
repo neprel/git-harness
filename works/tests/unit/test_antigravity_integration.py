@@ -453,7 +453,6 @@ delegate(
     result = subprocess.run(
         [sys.executable, "-I", "-B", "-c", code],
         capture_output=True,
-        timeout=2,
         env={**os.environ, "TMPDIR": str(scratch), "GIT_HARNESS_DELEGATE_TEST": "preserved"},
     )
     assert result.returncode == 0

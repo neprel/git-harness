@@ -16,6 +16,9 @@ import threading
 import time
 from pathlib import Path
 
+sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
+from tests.native.opencode.readiness import wait_initial
+
 out = Path(os.environ["TASK013_EVIDENCE"])
 client = sys.argv[1]
 root = Path.cwd()
@@ -31,6 +34,8 @@ base = dict(os.environ)
 
 
 def cli(args, environment, cwd):
+    if pid is not None and status is None and closed:
+        raise RuntimeError("TUI ended before required Core observation")
     return subprocess.run(
         [sys.executable, "-I", "-m", "git_harness", *args],
         env=environment,
@@ -38,7 +43,6 @@ def cli(args, environment, cwd):
         input="",
         capture_output=True,
         text=True,
-        timeout=12,
     )
 
 
@@ -63,25 +67,25 @@ def drain():
             os.write(master, b"\x1b[1;1R")
 
 
-def wait_for(fn, timeout=15):
-    deadline = time.monotonic() + timeout
-    while time.monotonic() < deadline:
+def wait_for(fn):
+    while True:
         value = fn()
         if value:
             return value
+        if pid is not None and status is None and closed:
+            raise RuntimeError("TUI ended before required observation")
         time.sleep(0.02)
-    raise AssertionError("bounded launch-case observation timed out")
 
 
 def exit_tui():
     global status
     if pid is None or status is not None:
         return
+    mark = len(transcript)
     os.write(master, b"/exit")
-    time.sleep(0.5)
+    wait_for(lambda: b"/exit" in transcript[mark:])
     os.write(master, b"\r")
-    deadline = time.monotonic() + 8
-    while time.monotonic() < deadline:
+    while True:
         waited, value = os.waitpid(pid, os.WNOHANG)
         if waited:
             status = value
@@ -161,6 +165,7 @@ def launch_case(label, cwd, argument, selected, names):
     os.write(master, b"\r")
     wait_for(lambda: selected.is_file())
     data = read_registration(target)
+    original = target.path.read_bytes(), (target.runtime_directory / "owners.json").read_bytes()
     enrolled = binding(target, data)
     sid = data["opencode"]["session_id"]
     record["session_id"] = sid
@@ -169,10 +174,13 @@ def launch_case(label, cwd, argument, selected, names):
     assert enrolled.owner.key.target == str(
         selected
     ) and enrolled.owner.key.launch_directory == str(cwd)
-    checked = cli(["check", "--target", str(selected), "--json"], env, cwd)
-    assert checked.returncode == 0, (checked.stdout, checked.stderr)
-    value = json.loads(checked.stdout)
-    assert value["available"] is True and value["session_id"] == sid
+    wait_initial(
+        target,
+        data,
+        sid,
+        original,
+        lambda: cli(["check", "--target", str(selected), "--json"], env, cwd),
+    )
     connection = json.loads((Path(env["XDG_STATE_HOME"]) / "opencode/service.json").read_text())
     reference = json.loads(enrolled.responder.identity)
     assert (
@@ -183,7 +191,7 @@ def launch_case(label, cwd, argument, selected, names):
     assert connection["password"] != env["OPENCODE_PASSWORD"]
     record["backend_pid"] = connection["pid"]
     api = Client(Endpoint(connection["url"], password=connection["password"]), connection["pid"])
-    wait_for(lambda: not api.busy(sid, cwd, 3), 8)
+    wait_for(lambda: not api.busy(sid, cwd, 3))
     message = "LAUNCH_CORE_MESSAGE_" + label
     sent = cli(
         ["message", "--target", str(selected), message],
@@ -199,8 +207,8 @@ def launch_case(label, cwd, argument, selected, names):
             if event.kind == EventKind.MESSAGE and event.role == Role.USER
         ]
 
-    wait_for(lambda: texts() == [text, message], 8)
-    wait_for(lambda: not api.busy(sid, cwd, 3), 8)
+    wait_for(lambda: texts() == [text, message])
+    wait_for(lambda: not api.busy(sid, cwd, 3))
     assert env == before and not any("error" in row for row in rows()), rows()
     exit_tui()
     record["run_exit"] = os.waitstatus_to_exitcode(status)
@@ -209,7 +217,7 @@ def launch_case(label, cwd, argument, selected, names):
     assert record["backend_alive_after_view"]
     assert b"native integration did not confirm init" not in transcript
     stop_io.set()
-    drainer.join(timeout=2)
+    drainer.join()
     os.close(master)
     (out / (label + ".tui.bin")).write_bytes(transcript)
     pid = None
@@ -289,12 +297,10 @@ finally:
                 os.waitpid(pid, 0)
     stop_io.set()
     if drainer:
-        drainer.join(timeout=2)
+        drainer.join()
     if master is not None:
         os.close(master)
-    stopped = subprocess.run(
-        [client, "service", "stop"], env=base, capture_output=True, text=True, timeout=15
-    )
+    stopped = subprocess.run([client, "service", "stop"], env=base, capture_output=True, text=True)
     report["native_service_stop_exit"] = stopped.returncode
     (out / "controller.json").write_text(json.dumps(report, indent=2) + "\n")
     if master is not None:

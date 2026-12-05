@@ -328,7 +328,7 @@ def test_actual_guarded_exec_same_identity_stdio_and_post_ready_closed_capture(c
             channel_wire.frame(dict(jsonrpc="2.0", method="notifications/initialized"))
         )
         child.stdin.flush()
-        child.wait(timeout=3)
+        child.wait()
         child.stdin.close()
         assert child.returncode == 1 and child.stdout.read() == b"" and child.stderr.read() == b""
         raw = (output / "mcp-helper.stderr").read_bytes()

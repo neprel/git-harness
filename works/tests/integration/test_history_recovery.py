@@ -276,13 +276,13 @@ with store.writer():
 """
     child = processes.spawn([sys.executable, "-c", script, str(other)], stdin=subprocess.PIPE)
     with ThreadPoolExecutor(max_workers=1) as executor:
-        assert executor.submit(child.stdout.readline).result(timeout=5) == b"locked\n"
+        assert executor.submit(child.stdout.readline).result() == b"locked\n"
     before = store.index_path.read_bytes()
     with pytest.raises(GitHarnessError) as error, store.writer(timeout=0.02):
         pytest.fail("two processes acquired the same history lease")
     assert error.value.exit_code == 5
     assert store.index_path.read_bytes() == before
-    child.communicate(b"release\n", timeout=5)
+    child.communicate(b"release\n")
     assert child.returncode == 0
     with store.writer() as writer:
         updated = writer.checkpoint(SOURCE, (event(1),), cursor(2), validated_from=cursor(1))

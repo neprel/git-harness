@@ -83,7 +83,7 @@ def pi_source(workspace, monkeypatch, processes, request):
         2,
     )
     child.terminate()
-    child.wait(timeout=2)
+    child.wait()
     pi = HARNESSES["pi"]
     adapters = {"alpha": source, "pi": pi}
     monkeypatch.setattr(native, "supported_platform", lambda: True)
@@ -285,7 +285,7 @@ def test_selected_known_backend_positive_death_can_establish_inactivity(
     process = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     native_reference(target, session, adapters, process=process)
     child.terminate()
-    child.wait(timeout=2)
+    child.wait()
     assert (
         adapters["pi"].probe(ProbeRequest(session, 2, registration_path=target.path)).available
         is False

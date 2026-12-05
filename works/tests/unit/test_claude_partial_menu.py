@@ -17,7 +17,7 @@ COMPLETE = "\n".join((HEADER, OPTIONS[0], OPTIONS[1], "❯ " + OPTIONS[2], FOOTE
 @pytest.mark.parametrize("kind", [controller.Scenario, import_controller.ImportedScenario])
 @pytest.mark.parametrize("method", ["onboard", "wait_empty"])
 @pytest.mark.parametrize("completes", [False, True])
-def test_actual_startup_callers_fresh_frame_same_deadline_no_premature_input(
+def test_actual_startup_callers_wait_for_complete_fresh_frame_without_premature_input(
     monkeypatch, tmp_path, kind, method, completes
 ):
     clock = [0]
@@ -41,6 +41,8 @@ def test_actual_startup_callers_fresh_frame_same_deadline_no_premature_input(
 
     def screen():
         assert case.deadline == 1 and case.launch_started == 0
+        if not completes and len(frames) == 3:
+            raise RuntimeError("controlled observation ended")
         text = PARTIAL
         if completes and len(frames) == 1:
             assert not actions
@@ -55,13 +57,13 @@ def test_actual_startup_callers_fresh_frame_same_deadline_no_premature_input(
         result = case.onboard() if method == "onboard" else case.wait_empty(startup=True)
         assert result is native and case.state["mcp_declined"] is True
         assert actions == [("decline-optional-managed-mcp-server", "Enter")]
-        assert len(frames) >= 3 and clock[0] < 1
+        assert len(frames) >= 3
     else:
-        with pytest.raises(TimeoutError):
+        with pytest.raises(RuntimeError, match="controlled observation"):
             case.onboard() if method == "onboard" else case.wait_empty(startup=True)
         assert not actions and not case.state.get("mcp_declined", False)
         case.view.assert_not_called()
-        assert clock[0] >= 1 and len(frames) > 1
+        assert len(frames) == 3
 
 
 @pytest.mark.parametrize(

@@ -177,7 +177,7 @@ def test_former_read_does_not_choose_between_distinct_native_processes(
     register(target, adapter, old)
     process = psutil.Process(old.owner.process.pid)
     process.terminate()
-    process.wait(timeout=2)
+    process.wait()
     child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     successor = native(process=identity)
@@ -956,7 +956,7 @@ def test_exact_dead_uncommitted_native_can_abort_without_native_response(activat
         register(target, adapter, current)
     process = psutil.Process(current.owner.process.pid)
     process.terminate()
-    process.wait(timeout=2)
+    process.wait()
     assert service.recover(target, {adapter.name: adapter}, 2) is None
     assert not target.path.exists() and not service.intent_path(target).exists()
     assert service.known_enrollments(target)[0].owner.key == current.invocation.key
@@ -2044,7 +2044,7 @@ def test_valid_dead_legacy_predecessor_can_adopt_optional_enrollment(
     first = session.register(target, legacy, fake_harness, 1)
     process = psutil.Process(old.owner.process.pid)
     process.terminate()
-    process.wait(timeout=2)
+    process.wait()
     child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
     candidate = native(
         sid="B", process=ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
@@ -2174,7 +2174,7 @@ def test_new_labels_do_not_alias_retained_activation_labels_across_legacy_handof
     second = register(target, adapter, native(sid="B"))
     process = psutil.Process(old.owner.process.pid)
     process.terminate()
-    process.wait(timeout=2)
+    process.wait()
     legacy_child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
     legacy_process = ProcessIdentity(
         legacy_child.pid, psutil.Process(legacy_child.pid).create_time()
@@ -2192,7 +2192,7 @@ def test_new_labels_do_not_alias_retained_activation_labels_across_legacy_handof
     assert session.register(target, legacy, fake_harness, 1) == third
     process = psutil.Process(legacy_child.pid)
     process.terminate()
-    process.wait(timeout=2)
+    process.wait()
     next_child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
     candidate = native(
         sid="D",

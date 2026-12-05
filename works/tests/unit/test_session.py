@@ -242,7 +242,7 @@ def test_stale_process_resume_replaces_label_and_preserves_all_ids(
     proof["owner"]["agent_id"] = first["agent_id"]
     service.atomic_json(target.runtime_directory / "owners.json", {service._digest(first): proof})
     process.terminate()
-    process.wait(timeout=5)
+    process.wait()
     new = service.register(target, native(workspace), fake_harness, 1)
     assert new["agent_id"] != first["agent_id"]
     assert new["fake"]["session_id"] == first["fake"]["session_id"]
@@ -394,6 +394,6 @@ with mutation_lock(Target(Path(sys.argv[1]), Path(sys.argv[1]).parent), 1):
     with pytest.raises(GitHarnessError), service.mutation_lock(target, 0.02):
         pytest.fail("lock acquired from a live process")
     process.terminate()
-    process.wait(timeout=5)
+    process.wait()
     with service.mutation_lock(target, 0.1):
         pass

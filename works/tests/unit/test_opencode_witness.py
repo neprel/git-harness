@@ -205,7 +205,7 @@ def test_activity_checks_exact_view_death_only_after_backend_inactivity(
         identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
         if view == "dead":
             child.terminate()
-            child.wait(timeout=2)
+            child.wait()
         elif view == "reused":
             identity = replace(identity, created_at=identity.created_at - 1)
         key = replace(enrolled.owner.key, process=identity)

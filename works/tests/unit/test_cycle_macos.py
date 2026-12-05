@@ -8,7 +8,6 @@ import pytest
 
 from tests.native import cycle_controller as controller
 from tests.native import test_cross_harness_cycle as capsule
-from tests.support.acceptance import cycle_timing
 
 
 @pytest.mark.parametrize(
@@ -102,7 +101,7 @@ def test_capsule_verifies_os_pins_then_uses_same_confined_child_and_canonical_pa
     def audited(argv, **kwargs):
         calls.append((argv, kwargs))
         assert kwargs["strace"] == (None if mac else "/usr/bin/strace")
-        assert kwargs["timeout"] == 1427
+        assert "timeout" not in kwargs
         assert argv[-1] == str(manifest.resolve() if mac else manifest)
         if mac:
             assert kwargs["cwd"] == kwargs["cwd"].resolve()
@@ -126,35 +125,9 @@ def case(monkeypatch, *, active=True):
     value = object.__new__(controller.Cycle)
     value.deadline, value.report = 100, {}
     value.env, value.cwd = {}, Path("/ordinary")
-    if active:
-        value.timing = cycle_timing()
     clock = [10.0]
     monkeypatch.setattr(controller.time, "monotonic", lambda: clock[0])
     return value, clock
-
-
-def test_operation_windows_are_fresh_but_never_extend_global(monkeypatch):
-    value, clock = case(monkeypatch)
-    assert value.operation_deadline(45, 11) == 55
-    assert value.deadline == 100
-    clock[0] = 90
-    assert value.operation_deadline(45, 11) == 100
-    assert value.positive_timeout() == 10
-    clock[0] = 100
-    with pytest.raises(TimeoutError):
-        value.operation_deadline(20, 11)
-    with pytest.raises(TimeoutError):
-        value.positive_timeout()
-    assert value.deadline == 100
-
-
-def test_diagnostic_windows_keep_original_until_and_three_second_positive(monkeypatch):
-    value, clock = case(monkeypatch, active=False)
-    assert value.operation_deadline(20, 31) == 31
-    assert value.positive_timeout() == 3
-    clock[0] = 99
-    assert value.operation_deadline(20, 31) == 31
-    assert value.positive_timeout() == 3
 
 
 @pytest.mark.parametrize("active,now,expected", [(True, 10, 20), (True, 95, 5), (False, 10, 15)])
@@ -173,7 +146,7 @@ def test_cli_uses_positive_wrapper_and_global_residual_without_changing_command(
     value.cli("sync", "--target", "/ordinary", "--json")
     argv, kwargs = calls[0]
     assert argv[-4:] == ["sync", "--target", "/ordinary", "--json"]
-    assert "--timeout" not in argv and kwargs["timeout"] == expected
+    assert "--timeout" not in argv and "timeout" not in kwargs
     assert value.deadline == 100
 
 
@@ -183,32 +156,14 @@ def test_empty_composer_and_echo_have_separate_windows_and_no_added_input(monkey
     writes, deadlines = [], []
     value.view = SimpleNamespace(write=writes.append)
 
-    def wait(_name, _actions, _seen, _predicate, until):
-        deadlines.append(until)
+    def wait(_name, _actions, _seen, _predicate):
+        deadlines.append("state")
         clock[0] += 4
 
     value.wait = wait
-    value.enter(name, [], {}, "ordinary literal", 11)
-    assert deadlines == [30, 19]  # empty20 at10, echo5 at14.
+    value.enter(name, [], {}, "ordinary literal")
+    assert deadlines == ["state", "state"]
     assert writes == [b"\x1b[200~ordinary literal\x1b[201~", b"\r"]
-    assert value.deadline == 100
-
-
-def test_wait_polling_never_resets_operation_or_global_deadline(monkeypatch):
-    value, clock = case(monkeypatch)
-    value.server = SimpleNamespace(rejections=[])
-    value.view = SimpleNamespace(status=None)
-    observed = []
-
-    def frame(*args):
-        observed.append(clock[0])
-        clock[0] += 4
-        return ""
-
-    value.frame = frame
-    with pytest.raises(TimeoutError):
-        value.wait("codex", [], {}, lambda _: None, 17)
-    assert observed == [10, 14] and clock[0] == 18
     assert value.deadline == 100
 
 
@@ -234,37 +189,9 @@ def test_normal_close_gets_new_exit_window_but_keeps_exit_and_force_oracles(
     view.pump = pump
     value.enter = enter
     if succeeds:
-        value.close_normally("codex", [], {}, 11)
+        value.close_normally("codex", [], {})
         assert value.view is None
     else:
         with pytest.raises(AssertionError):
-            value.close_normally("codex", [], {}, 11)
+            value.close_normally("codex", [], {})
     assert seen == [70] and value.deadline == 100
-
-
-def test_cycle_policy_covers_source_selected_serial_composition():
-    from tests.support.acceptance import (
-        antigravity_timing,
-        claude_timing,
-        codex_timing,
-        pi_timing,
-    )
-
-    value = cycle_timing()
-    assert value == {
-        "default": 15,
-        "command": 20,
-        "startup": 45,
-        "wait": 20,
-        "close": 35,
-        "controller": 1362,
-        "capsule": 1427,
-        "runner": 1542,
-    }
-    serial = codex_timing()["capsule"]
-    serial += sum(claude_timing(name)["capsule"] for name in ["ordinary", "imported", "channels"])
-    serial += 4 * 100 + pi_timing()["capsule"]
-    serial += antigravity_timing(checkpoint_only=True)["capsule"]
-    serial += antigravity_timing(delivery_only=True)["capsule"]
-    serial += value["capsule"]
-    assert serial == 5560 and serial + 847 <= 110 * 60

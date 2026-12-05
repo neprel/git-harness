@@ -1235,3 +1235,17 @@ removes obsolete fixture timing layers without a new abstraction; original
 independent review before coherent push. This supersedes earlier manager requests
 to preserve arbitrary fixture15/18/20/35/65/aggregate sub-watchdogs. Current known
 failedRelease remains failed; selected exact-CI result reuse continues.
+
+
+### Developer/1: coherent owner state-wait / exact-CI source checkpoint
+
+[Scope and classified audit](../../../../probes/TASK-016/functional-waits/README.md)
+implements current FEATURE-011 R6/R8: remove normal functional timing layers across
+current portable/Native fixtures; keep product deadlines, state/ownership/history/
+input/outcome/one-MESSAGE guards and actual forced-cleanup escalation. Release
+verifies latest trusted exactSHA push/manual CI and all13 effective latest job
+results (carried success allowed, newer replacement authoritative), without rerun.
+Runtime111 unchanged; owner root LICENSEfac6/AGENTS preserved. Focused ordinary
+checks and Ruff/map pass; exact full Mac/Linux checks and original independent
+source review pending. Transitional failed/interrupted mocks documented in audit,
+no passing claim. No Native, push, new CI/Release, pair or publication. Task WORK.

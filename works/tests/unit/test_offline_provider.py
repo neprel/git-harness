@@ -3,7 +3,6 @@
 import http.client
 import json
 import socket
-import time
 
 import pytest
 
@@ -254,12 +253,10 @@ def test_provider_error_and_malformed_events(protocol, path):
 
 
 def test_timeout_cleanup_releases_handlers_and_listener():
-    start = time.monotonic()
     with offline_provider((Step(kind="timeout"),)) as provider:
         port = provider.server_port
         with pytest.raises(socket.timeout):
             request(provider, "/responses", payload("responses"), timeout=0.05)
-    assert time.monotonic() - start < 5
     with pytest.raises(OSError):
         socket.create_connection(("127.0.0.1", port), timeout=0.1)
 

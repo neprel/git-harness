@@ -13,7 +13,6 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import git_harness
-from tests.support.acceptance import codex_timing
 from tests.support.codex_progress import checkpoint
 from tests.support.native_isolation import (
     enable_loopback,
@@ -39,7 +38,6 @@ def exercise(request, monkeypatch, out, workspace_root):
         "Codex native acceptance requires private Linux ARM Docker or macOS Intel "
         "before client lookup"
     )
-    timing = codex_timing()
     out = Path(out)
     out.mkdir()
     report = {
@@ -52,9 +50,6 @@ def exercise(request, monkeypatch, out, workspace_root):
         "main_requests_limit": 6,
         "auxiliary_title_limit": 6,
         "HTTP_requests_limit": 12,
-        "controller_budget_seconds": timing["controller"],
-        "audit_budget_seconds": timing["capsule"],
-        "outer_driver_budget_seconds": timing["runner"],
         "private_exception_capture": "not installed; controller/PTY diagnostics retained",
     }
     proxy = None
@@ -192,10 +187,7 @@ def exercise(request, monkeypatch, out, workspace_root):
                     busy_pending = out / "busy-provider-entered.pending"
                     busy_pending.write_text(json.dumps(recognized))
                     busy_pending.replace(out / "busy-provider-entered.json")
-                    deadline = time.monotonic() + timing["provider_hold"]
-                    while (
-                        not (out / "release-busy-provider").exists() and time.monotonic() < deadline
-                    ):
+                    while not (out / "release-busy-provider").exists():
                         time.sleep(0.02)
                     assert (out / "release-busy-provider").exists(), (
                         "fixture semantic busy hold exceeded finite allowance"
@@ -265,7 +257,6 @@ def exercise(request, monkeypatch, out, workspace_root):
                     cwd=workspace.work,
                     capture_output=True,
                     text=True,
-                    timeout=timing["command"],
                 )
                 report["public_configuration"] = {
                     "argv": config_args,
@@ -290,7 +281,6 @@ def exercise(request, monkeypatch, out, workspace_root):
                         cwd=workspace.work,
                         trace=out / "owned-core.trace",
                         strace=None if mac else "/usr/bin/strace",
-                        timeout=timing["capsule"],
                     )
                     (out / "owned-core.stdout").write_bytes(result.stdout)
                     (out / "owned-core.stderr").write_bytes(result.stderr)

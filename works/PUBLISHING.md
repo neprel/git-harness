@@ -17,7 +17,11 @@ Do not rename the distribution automatically if the name is unavailable.
 
 Run CI and the manual build-only `release.yml` workflow. Manual dispatch cannot publish, even with tag-like refs, and does not require
 a PyPI publisher or `pypi` environment setup. PRs use CI; Release has only manual
-and version-tag triggers and reuses the same complete CI gate before building. First-release automatic
+and version-tag triggers. Before building it verifies the latest trusted default-branch
+CI run (push or manual) for the exact release commit, including its current attempt
+and all thirteen required successful jobs. Missing, pending, failed or skipped gates
+block the release; an older green run cannot bypass a newer failure. Release records
+the CI run identity and does not run those test jobs again. First-release automatic
 publication via `v1.0.0` is refused by the identity check and excluded from the
 publish job. Download the exact tested wheel and sdist from artifact
 `distributions-COMMIT`. The owner uploads those files with their local PyPI
@@ -65,7 +69,7 @@ do not automatically overwrite/delete distributions or enable skip-existing.
 
 The two workflows are `ci.yml` (portable Linux/macOS Python3.11/3.12/3.13,
 workflow lint, pinned native versions and both-OS functional gates) and
-`release.yml` (one reusable CI verification, identity, build and guarded publish).
+`release.yml` (completed exact-commit CI result verification, identity, build and guarded publish).
 The portable Linux/macOS jobs, pinned native foundation,
 actual adapter acceptance and shared integration gates remain required for the
 advertised support. The local TASK-015 strategy is twenty synthetic actual-Core/

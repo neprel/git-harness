@@ -308,9 +308,7 @@ def test_git_ignore_rules_are_literal_and_leave_persistent_history_visible(
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
     monkeypatch.setenv("GIT_HARNESS_DIR", directory)
     monkeypatch.setenv("GIT_HARNESS_FILE", filename)
-    subprocess.run(
-        [git, "init", "--quiet", str(workspace.work)], check=True, capture_output=True, timeout=15
-    )
+    subprocess.run([git, "init", "--quiet", str(workspace.work)], check=True, capture_output=True)
     assert config() == 0
     ignored = [
         f"{directory}/watchers/a.pid",
@@ -343,7 +341,6 @@ def test_git_ignore_rules_are_literal_and_leave_persistent_history_visible(
             [git, "check-ignore", "--quiet", "--", relative],
             cwd=workspace.work,
             capture_output=True,
-            timeout=15,
         )
         assert result.returncode == (0 if relative in ignored else 1), relative
 
@@ -465,7 +462,7 @@ def test_persistent_name_collisions_keep_history_visible_and_actual_helpers_igno
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
     monkeypatch.setenv("GIT_HARNESS_DIR", directory)
     monkeypatch.setenv("GIT_HARNESS_FILE", filename)
-    subprocess.run([git, "init", "-q", str(workspace.work)], check=True, timeout=15)
+    subprocess.run([git, "init", "-q", str(workspace.work)], check=True)
     user = "# user first\nuser-only/\n"
     (workspace.work / ".gitignore").write_text(user)
     staged = []
@@ -486,7 +483,6 @@ def test_persistent_name_collisions_keep_history_visible_and_actual_helpers_igno
         result = subprocess.run(
             [git, "check-ignore", "--no-index", "-q", "--", relative],
             cwd=workspace.work,
-            timeout=15,
         )
         assert result.returncode in (0, 1)
         return result.returncode == 0
@@ -530,7 +526,7 @@ def test_ignore_collision_fix_does_not_override_existing_user_choices(
     monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
     monkeypatch.setenv("GIT_HARNESS_FILE", ".git-harness-config-agent.json")
-    subprocess.run([git, "init", "-q", str(workspace.work)], check=True, timeout=15)
+    subprocess.run([git, "init", "-q", str(workspace.work)], check=True)
     user = "# user's independent choice\n*.json\n"
     (workspace.work / ".gitignore").write_text(user)
     assert config() == 0
@@ -540,6 +536,5 @@ def test_ignore_collision_fix_does_not_override_existing_user_choices(
         cwd=workspace.work,
         capture_output=True,
         text=True,
-        timeout=15,
     )
     assert result.returncode == 0 and "*.json" in result.stdout

@@ -39,9 +39,6 @@ from tests.native.claude.failure_projection import (  # noqa: E402
     observe,
     observe_timeout,
 )
-from tests.support.acceptance import claude_timing  # noqa: E402
-
-TIMING = claude_timing("channels")
 
 
 def plain(raw):
@@ -304,13 +301,12 @@ class Renderer:
             termios.tcsetattr(descriptor, termios.TCSANOW, attributes)
         finally:
             os.close(descriptor)
-        until = time.monotonic() + 2
         while True:
             try:
                 self.writer = os.open(self.fifo, os.O_WRONLY | os.O_NONBLOCK)
                 break
             except OSError as error:
-                if error.errno != errno.ENXIO or time.monotonic() >= until:
+                if error.errno != errno.ENXIO:
                     raise
                 time.sleep(0.02)
 
@@ -323,7 +319,6 @@ class Renderer:
                 env=self.environment,
                 stdout=stdout,
                 stderr=stderr,
-                timeout=2,
             )
             stdout.seek(0)
             stderr.seek(0)
@@ -332,10 +327,8 @@ class Renderer:
             return stdout.read().decode()
 
     def feed(self, raw):
-        remaining, until = memoryview(raw), time.monotonic() + 2
+        remaining = memoryview(raw)
         while remaining:
-            if time.monotonic() >= until:
-                raise TimeoutError("renderer output pipe blocked")
             if not select.select([], [self.writer], [], 0.05)[1]:
                 continue
             try:
@@ -366,7 +359,6 @@ class Renderer:
 class Scenario:
     def __init__(self, output, client):
         self.output, self.client = Path(output), client
-        self.deadline = time.monotonic() + TIMING["controller"]
         self.view = None
         self.timer_exit = None
         self.target = Target(TARGET, ROOT / "work")
@@ -388,18 +380,14 @@ class Scenario:
     def remaining(self, maximum=15):
         if self.output.joinpath("unexpected-request").exists():
             raise RuntimeError("fixed fixture rejected unexpected request")
-        value = min(maximum, self.deadline - time.monotonic())
-        if value <= 0:
-            raise TimeoutError("finite observation deadline")
-        return value
+        return maximum
 
-    def wait(self, predicate, seconds):
+    def wait(self, predicate):
         self.report["stage"] = "channel_wait"
         self.report.setdefault("failure_observation", {})["wait_call_line"] = sys._getframe(
             1
         ).f_lineno
-        until = time.monotonic() + self.remaining(seconds)
-        while time.monotonic() < until:
+        while True:
             self.remaining()
             self.view.pump()
             result = predicate()
@@ -407,7 +395,6 @@ class Scenario:
                 return result
             if self.view.status is not None:
                 raise RuntimeError("TUI ended before observation")
-        raise TimeoutError("finite observation phase expired")
 
     def reply_rendered(self):
         # Output observation only: replay cursor movement in the existing
@@ -421,26 +408,41 @@ class Scenario:
         return rendered
 
     def core(self, *arguments, expected=0):
-        result = subprocess.run(
-            [
-                sys.executable,
-                "-I",
-                "-B",
-                "-m",
-                "git_harness",
-                *arguments,
-                "--target",
-                str(TARGET),
-                "--timeout",
-                "15s",
-            ],
-            cwd=self.target.launch_directory,
-            env=dict(os.environ),
-            stdin=subprocess.DEVNULL,
-            capture_output=True,
-            text=True,
-            timeout=self.remaining(18),
-        )
+        from tests.native.claude.controller import _with_pty_pump
+
+        def invoke():
+            # Wait for the root CLI, independent of inherited descriptor EOF.
+            # Keep the native PTY moving while that one invocation is active.
+            with tempfile.TemporaryFile() as output, tempfile.TemporaryFile() as errors:
+                result = subprocess.run(
+                    [
+                        sys.executable,
+                        "-I",
+                        "-B",
+                        "-m",
+                        "git_harness",
+                        *arguments,
+                        "--target",
+                        str(TARGET),
+                        "--timeout",
+                        "15s",
+                    ],
+                    cwd=self.target.launch_directory,
+                    env=dict(os.environ),
+                    stdin=subprocess.DEVNULL,
+                    stdout=output,
+                    stderr=errors,
+                    text=True,
+                )
+                result.stdout = os.pread(
+                    output.fileno(), os.fstat(output.fileno()).st_size, 0
+                ).decode()
+                result.stderr = os.pread(
+                    errors.fileno(), os.fstat(errors.fileno()).st_size, 0
+                ).decode()
+                return result
+
+        result = _with_pty_pump(self.view, invoke)
         self.report["cli"].append(
             {
                 "argv": list(arguments),
@@ -542,9 +544,7 @@ class Scenario:
 
         # The two selections share the original three-second budget. Each key
         # follows a fresh readback; never submit the future-server selection.
-        until = time.monotonic() + self.remaining(3)
         for before, after in ((2, 1), (1, 0)):
-            self.remaining(until - time.monotonic())
             self.action(
                 "select-this-mcp-step-" + str(after),
                 b"\x1b[A",
@@ -552,14 +552,12 @@ class Scenario:
             )
             self.wait(
                 lambda after=after: selected(self.view.screen(), after),
-                until - time.monotonic(),
             )
 
     def onboard(self):
         done = set()
         self.onboard_steps = done
-        until = time.monotonic() + self.remaining(45)
-        while time.monotonic() < until:
+        while True:
             self.remaining()
             self.view.pump()
             frame = self.view.screen()
@@ -576,7 +574,6 @@ class Scenario:
                         "❯Yes" in "".join(self.view.screen().split())
                         or "❯1.Yes" in "".join(self.view.screen().split())
                     ),
-                    3,
                 )
                 choice = ("key", b"\r")
             elif "Securitynotes:" in compact and "security" not in done:
@@ -594,7 +591,6 @@ class Scenario:
                             "❯Yes,Itrustthisfolder" in "".join(self.view.screen().split())
                             or "❯1.Yes,Itrustthisfolder" in "".join(self.view.screen().split())
                         ),
-                        3,
                     )
                 elif (
                     "❯Yes,Itrustthisfolder" not in compact
@@ -659,7 +655,7 @@ class Scenario:
                             )
                         )
 
-                    self.wait(transitioned, 8)
+                    self.wait(transitioned)
                     done.add("dev")
             elif "?forshortcuts" in compact and "dev" in done and self.selected() is not None:
                 return self.selected()
@@ -871,7 +867,7 @@ class Scenario:
             assert check["available"] is True and check["status"] == "idle"
             self.start_timer()
             self.core("message", TEXT, "--from", str(TARGET), expected=5)
-            self.wait(lambda: self.output.joinpath("main-held").exists(), 20)
+            self.wait(lambda: self.output.joinpath("main-held").exists())
             check = json.loads(self.core("check", "--json").stdout)
             assert check["available"] is True and check["status"] == "busy"
             self.core("message", BUSY, expected=3)
@@ -880,9 +876,9 @@ class Scenario:
             self.report["history"]["baseline_sync_exit"] = baseline_sync.returncode
             self.canonical("before_reply")
             self.output.joinpath("release-main").touch()
-            self.wait(self.reply_rendered, 25)
+            self.wait(self.reply_rendered)
             self.wait(
-                lambda: json.loads(self.core("check", "--json").stdout).get("status") == "idle", 15
+                lambda: json.loads(self.core("check", "--json").stdout).get("status") == "idle"
             )
             self.report["history"]["reply_native"] = self.transcript("reply-unsynced")
             self.canonical("before_exit_unsynced")
@@ -893,10 +889,9 @@ class Scenario:
             self.report["exit_submitted_ns"] = time.time_ns()
             self.save()
             self.action("type-native-exit", b"/exit")
-            self.wait(lambda: "❯/exit" in "".join(self.view.screen().split()), 5)
+            self.wait(lambda: "❯/exit" in "".join(self.view.screen().split()))
             self.action("submit-native-exit", b"\r")
-            until = time.monotonic() + self.remaining(15)
-            while self.view.status is None and time.monotonic() < until:
+            while self.view.status is None:
                 self.sample_hooks(native)
                 self.view.pump()
             assert self.view.status == 0, "normal native exit was not observed"
@@ -909,6 +904,17 @@ class Scenario:
         except Exception as error:
             with suppress(Exception):
                 observe_timeout(self.report, error)
+            # Reuse the existing closed frame projection, retaining the caller
+            # before core even when the exception crosses the pumping worker.
+            owned_frames = [
+                frame
+                for frame in traceback.extract_tb(error.__traceback__)
+                if Path(frame.filename).name in {"channel_controller.py", "controller.py"}
+            ][:4]
+            self.report["traceback"] = "".join(
+                f'  File "{Path(frame.filename).name}", line {frame.lineno}, in {frame.name}\n'
+                for frame in owned_frames
+            )
             self.report.update(
                 result="failed",
                 error=repr(error),

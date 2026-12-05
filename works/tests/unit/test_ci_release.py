@@ -41,6 +41,7 @@ def test_first_manual_build_never_reads_publishing_accounts(tmp_path, monkeypatc
     }.items():
         monkeypatch.setenv(key, value)
     calls = []
+    monkeypatch.setattr(verify_release, "verify_ci", lambda *a: {"commit": SHA})
     monkeypatch.setattr(verify_release, "verify_repository", lambda *a, **k: calls.append(k))
     monkeypatch.setattr(
         verify_release, "read_json", lambda *a: pytest.fail("publishing setup read")
@@ -69,6 +70,7 @@ def test_subsequent_release_preserves_identity_settings_and_existing_version_ref
     }.items():
         monkeypatch.setenv(key, value)
     calls, reads = [], []
+    monkeypatch.setattr(verify_release, "verify_ci", lambda *a: {"commit": SHA})
     monkeypatch.setattr(verify_release, "verify_repository", lambda *a, **k: calls.append((a, k)))
     branch, environment, policies = guards()
 
@@ -152,7 +154,7 @@ def test_exact_checkout_and_default_branch_ancestry_checks_use_argument_arrays(m
 
     def git(argv, **kwargs):
         calls.append(argv)
-        assert kwargs["timeout"] == 30
+        assert "timeout" not in kwargs
         return SHA + "\n" if argv[1:3] == ["rev-parse", "HEAD"] else ""
 
     monkeypatch.setattr(subprocess, "check_output", git)
@@ -269,7 +271,7 @@ def test_outer_native_runner_composes_only_selected_acceptance(
             assert "PYTEST_ADDOPTS" not in workspace.environment
 
         def spawn(self, arguments):
-            def communicate(timeout):
+            def communicate(timeout=None):
                 calls.append(timeout)
                 return b"", b""
 
@@ -278,7 +280,7 @@ def test_outer_native_runner_composes_only_selected_acceptance(
         def close(self):
             closed.append(True)
 
-        def capture(self, arguments, *, timeout):
+        def capture(self, arguments, *, timeout=None):
             process = self.spawn(arguments)
             try:
                 out, err = process.communicate(timeout=timeout)
@@ -307,21 +309,7 @@ def test_outer_native_runner_composes_only_selected_acceptance(
         )
         == 0
     )
-    assert calls == [
-        763
-        if not isolation and client == "antigravity" and suite in {"acceptance", "adapter"}
-        else 415
-        if not isolation and client == "opencode" and suite in {"acceptance", "adapter"}
-        else 643
-        if not isolation and client == "pi" and suite in {"acceptance", "adapter"}
-        else 1134
-        if not isolation and client == "codex" and suite in {"acceptance", "adapter"}
-        else 1375
-        if not isolation and client == "claude" and suite in {"acceptance", "adapter"}
-        else 1542
-        if not isolation and suite == "cycle"
-        else 120
-    ]
+    assert calls == [None]
     assert closed == [True]
 
 
@@ -331,7 +319,6 @@ def test_native_release_report_checks_executable_map_without_claiming_execution(
         cwd=PRODUCT,
         capture_output=True,
         text=True,
-        timeout=10,
     )
     assert result.returncode == 0
     assert json.loads(result.stdout) == {"complete": True, "requirements": []}
@@ -411,7 +398,7 @@ def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
     assert publish["environment"]["name"] == "pypi"
     assert "github.event_name == 'push'" in publish["if"]
     assert "github.ref != 'refs/tags/v1.0.0'" in publish["if"]
-    assert {"build", "verify", "identity"} == set(publish["needs"])
+    assert {"build", "identity"} == set(publish["needs"])
     assert len(publish["steps"]) == 2
     assert all("run" not in s and "checkout" not in s["uses"] for s in publish["steps"])
     assert publish["steps"][0]["with"]["name"] == "distributions-${{ github.sha }}"
@@ -421,8 +408,8 @@ def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
         "skip-existing": False,
     }
     assert set(release["on"]) == {"push", "workflow_dispatch"}
-    assert release["jobs"]["verify"] == {"uses": "./.github/workflows/ci.yml"}
-    assert set(release["jobs"]["build"]["needs"]) == {"verify", "identity"}
+    assert set(release["jobs"]) == {"identity", "build", "publish"}
+    assert set(release["jobs"]["build"]["needs"]) == {"identity"}
     assert "if" not in release["jobs"]["build"]
     ci = workflows["ci"]
     assert set(ci["on"]) == {"pull_request", "push", "workflow_dispatch", "workflow_call"}
@@ -463,17 +450,7 @@ def test_native_foundation_never_executes_clients_outside_offline_docker():
 
 
 def test_both_native_jobs_keep_required_selection_and_finite_aggregate_budget():
-    import math
-
-    from tests.support.acceptance import (
-        acceptance_nodes,
-        antigravity_timing,
-        claude_timing,
-        codex_timing,
-        cycle_timing,
-        opencode_timing,
-        pi_timing,
-    )
+    from tests.support.acceptance import acceptance_nodes
 
     workflow = json.loads((WORKFLOWS / "ci.yml").read_text())
     assert "workflow_call" in workflow["on"]
@@ -498,19 +475,7 @@ def test_both_native_jobs_keep_required_selection_and_finite_aggregate_budget():
     artifact = mac["steps"][-1]["with"]
     assert artifact["path"] == "works/reports/macos-native-acceptance-*.json"
     assert artifact["if-no-files-found"] == "error"
-    outer = sum(
-        timing()["runner"]
-        for timing in (codex_timing, claude_timing, opencode_timing, pi_timing, cycle_timing)
-    )
-    outer += (
-        sum(
-            antigravity_timing(**{flag: True})["capsule"]
-            for flag in ("checkpoint_only", "delivery_only")
-        )
-        + antigravity_timing()["default"]
-    )
-    # Each runner owns its internal controller/capsule/audit bounds already.
-    assert math.ceil(outer / 60) + 12 <= mac["timeout-minutes"] == 110
+    assert mac["timeout-minutes"] == 110
     assert workflow["jobs"]["native-linux"]["timeout-minutes"] == 110
 
 
@@ -756,116 +721,6 @@ def test_native_failure_facts_are_exported_before_owned_pytest_directory_is_remo
     assert not roots[0].exists()
 
 
-def test_opencode_watchdog_composes_actual_nodes_and_unchanged_controller_allowance():
-    import ast
-
-    from tests.support.acceptance import opencode_timing
-
-    nodes = acceptance_nodes("opencode")
-    assert len(nodes) == 4 and len(set(nodes)) == 4
-    for node in nodes:
-        filename, name = node.split("::")
-        tree = ast.parse((PRODUCT / filename).read_text())
-        assert any(isinstance(n, ast.FunctionDef) and n.name == name for n in tree.body)
-    source = PRODUCT / "tests/native/test_opencode.py"
-    calls = [
-        n
-        for n in ast.walk(ast.parse(source.read_text()))
-        if isinstance(n, ast.Call)
-        and isinstance(n.func, ast.Name)
-        and n.func.id == "run_audited_client"
-    ]
-    assert len(calls) == 1
-    timeout = next(keyword.value for keyword in calls[0].keywords if keyword.arg == "timeout")
-    assert (
-        eval(
-            compile(ast.Expression(timeout), str(source), "eval"),
-            {"opencode_timing": opencode_timing},
-        )
-        == 100
-    )
-    assert opencode_timing() == {"controller": 100, "runner": 415}
-
-
-@pytest.mark.parametrize("os_name", ["linux", "darwin"])
-@pytest.mark.parametrize("suite", ["adapter", "acceptance"])
-@pytest.mark.parametrize("client, timeout", [("opencode", 415), ("pi", 643), ("codex", 1134)])
-def test_selected_outer_expiry_closes_once_without_retry_or_deadline_reset(
-    monkeypatch, tmp_path, capsys, os_name, suite, client, timeout
-):
-    from types import SimpleNamespace
-
-    from scripts import run_native
-
-    calls, closed, spawned = [], [], []
-
-    class Processes:
-        def __init__(self, workspace):
-            pass
-
-        def spawn(self, arguments):
-            spawned.append(arguments)
-
-            def communicate(timeout):
-                calls.append(timeout)
-                raise subprocess.TimeoutExpired(
-                    arguments, timeout, output=b"PRIVATE_PARTIAL", stderr=b"PRIVATE_PARTIAL"
-                )
-
-            return SimpleNamespace(communicate=communicate)
-
-        def close(self):
-            closed.append(True)
-
-        def capture(self, arguments, *, timeout):
-            process = self.spawn(arguments)
-            try:
-                out, err = process.communicate(timeout=timeout)
-            finally:
-                self.close()
-            return subprocess.CompletedProcess(arguments, process.returncode, out, err)
-
-    monkeypatch.chdir(PRODUCT)
-    monkeypatch.setattr(run_native.sys, "platform", os_name)
-    monkeypatch.setattr(run_native, "Processes", Processes)
-    monkeypatch.setattr(run_native, "confinement_command", lambda *args, **kwargs: ["unexecuted"])
-    report = tmp_path / "report.json"
-    assert (
-        run_native.main(
-            [
-                "--client",
-                client,
-                "--suite",
-                suite,
-                "--manifest",
-                str(tmp_path / "manifest.json"),
-                "--report",
-                str(report),
-            ]
-        )
-        == 4
-    )
-    assert calls == [timeout] and closed == [True] and spawned == [["unexecuted"]]
-    output = capsys.readouterr()
-    assert f"timed out after {timeout}" in output.err
-    assert "PRIVATE_PARTIAL" not in output.out + output.err
-    if os_name == "darwin":
-        facts = json.loads(report.read_text())
-        assert facts == {
-            "client": client,
-            "suite": suite,
-            "exit": 4,
-            "platform": "darwin",
-            "architecture": run_native.platform.machine(),
-            "error_scope": "outer_runner",
-            "error_type": "TimeoutExpired",
-            "timeout_seconds": timeout,
-        }
-        assert "PRIVATE_PARTIAL" not in report.read_text()
-    else:
-        assert not report.exists()
-
-
 def test_mac_report_write_failure_keeps_original_runner_error_exit(monkeypatch, tmp_path, capsys):
     from scripts import run_native
 
@@ -873,8 +728,8 @@ def test_mac_report_write_failure_keeps_original_runner_error_exit(monkeypatch, 
         def __init__(self, workspace):
             pass
 
-        def capture(self, arguments, *, timeout):
-            raise subprocess.TimeoutExpired(arguments, timeout, output=b"PRIVATE_PARTIAL")
+        def capture(self, arguments, *, timeout=None):
+            raise subprocess.TimeoutExpired(arguments, 1134, output=b"PRIVATE_PARTIAL")
 
     monkeypatch.chdir(PRODUCT)
     monkeypatch.setattr(run_native.sys, "platform", "darwin")
@@ -901,54 +756,3 @@ def test_mac_report_write_failure_keeps_original_runner_error_exit(monkeypatch, 
     assert "native_runner_report_unavailable" in output.err
     assert "timed out after 1134" in output.err
     assert "PRIVATE_PARTIAL" not in output.out + output.err
-
-
-def test_pi_watchdog_covers_single_existing_case_complete_positive_path():
-    import ast
-
-    from tests.support.acceptance import pi_timing
-
-    nodes = acceptance_nodes("pi")
-    assert nodes == ["tests/native/test_pi.py::test_owned_core_composition"]
-    entry = ast.parse((PRODUCT / "tests/native/test_pi.py").read_text())
-    assert any(
-        isinstance(n, ast.FunctionDef) and n.name == "test_owned_core_composition"
-        for n in entry.body
-    )
-    capsule = PRODUCT / "tests/native/pi/capsule.py"
-    calls = [
-        n
-        for n in ast.walk(ast.parse(capsule.read_text()))
-        if isinstance(n, ast.Call)
-        and isinstance(n.func, ast.Name)
-        and n.func.id == "run_audited_client"
-    ]
-    assert len(calls) == 1
-    timeout = next(k.value for k in calls[0].keywords if k.arg == "timeout")
-    assert (
-        eval(compile(ast.Expression(timeout), str(capsule), "eval"), {"pi_timing": pi_timing})
-        == 628
-    )
-    assert pi_timing() == {
-        "default": 15,
-        "command": 20,
-        "controller": 603,
-        "capsule": 628,
-        "runner": 643,
-        "provider_hold": 75,
-    }
-    controller = ast.parse((PRODUCT / "tests/native/pi/controller.py").read_text())
-    deadline = next(
-        n
-        for n in controller.body
-        if isinstance(n, ast.Assign)
-        and any(isinstance(t, ast.Name) and t.id == "deadline" for t in n.targets)
-    )
-    assert isinstance(deadline.value, ast.BinOp) and isinstance(deadline.value.op, ast.Add)
-    assert (
-        eval(
-            compile(ast.Expression(deadline.value.right), str(controller), "eval"),
-            {"TIMING": pi_timing()},
-        )
-        == 603
-    )

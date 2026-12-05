@@ -37,9 +37,9 @@ from git_harness.session import (
 
 # Test helpers only; product modules already resolve from the installed package.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tests.support.acceptance import pi_timing  # noqa: E402
+from git_harness.validation import duration  # noqa: E402
 
-TIMING = pi_timing()
+DEFAULT_TIMEOUT = duration(DEFAULTS.timeout)
 OUT = Path(os.environ["GIT_HARNESS_PI_EVIDENCE"])
 SEED = "TASK014_INSTALLED_SEED 世界\nsecond line"
 FOLLOWUP = "/gh-literal TASK014_INSTALLED_FOLLOWUP"
@@ -48,24 +48,15 @@ env = dict(os.environ)
 target = resolve_target(".", Path.cwd(), Environment.from_environ(env), create=True)
 store = HistoryStore(target, Environment.from_environ(env))
 report = {"actions": [], "views": [], "forced_kill": False, "failure_observation": {}}
-deadline = time.monotonic() + TIMING["controller"]
-cleanup_deadline = None
-
-
-def phase_end():
-    return cleanup_deadline if cleanup_deadline is not None else deadline
+cleaning_up = False
 
 
 def budget(maximum):
-    remaining = phase_end() - time.monotonic()
-    if remaining <= 0:
-        raise TimeoutError("finite work/cleanup budget exhausted")
-    return min(maximum, remaining)
+    return maximum
 
 
 def ended_timer(identity):
-    until = min(phase_end(), time.monotonic() + 3)
-    while time.monotonic() < until:
+    while True:
         if process_alive(identity) is False:
             return True
         time.sleep(0.01)
@@ -105,7 +96,6 @@ def core(*arguments, expected=0):
         input="",
         capture_output=True,
         text=True,
-        timeout=budget(TIMING["command"]),
     )
     report["actions"].append(
         {
@@ -259,15 +249,13 @@ class View:
                     (key, value or None) for key, value in zip(fields, values, strict=True)
                 )
 
-    def wait(self, predicate, seconds=20):
-        until = min(phase_end(), time.monotonic() + seconds)
-        while time.monotonic() < until:
+    def wait(self, predicate):
+        while True:
             self.pump()
             result = predicate()
             if result:
                 return result
             assert self.status is None, "TUI exited before required observation"
-        raise AssertionError("bounded TUI observation expired")
 
     def command(self, text):
         assert self.status is None
@@ -278,12 +266,11 @@ class View:
                 lambda: (
                     text
                     in re.sub(
-                        r"\x1b\[[0-?]*[ -/]*[@-~]",
+                        "\\x1b\\[[0-?]*[ -/]*[@-~]",
                         "",
                         self.output[offset:].decode(errors="replace"),
                     )
-                ),
-                seconds=5,
+                )
             )
         except Exception:
             self.record["input_uncertain"] = True
@@ -300,7 +287,7 @@ class View:
                 visible = renderer.capture()
                 x, y = renderer.cursor()
                 observation = {
-                    "ui_observation_cleanup": cleanup_deadline is not None,
+                    "ui_observation_cleanup": cleaning_up,
                     "kitty_query_seen": b"\x1b[?u" in self.output,
                     "sync_output_query_seen": b"\x1b[?2026$p" in self.output,
                     "grapheme_query_seen": b"\x1b[?2027$p" in self.output,
@@ -328,8 +315,7 @@ class View:
 
     def quit(self):
         self.command("/quit")
-        until = min(phase_end(), time.monotonic() + 10)
-        while self.status is None and time.monotonic() < until:
+        while self.status is None:
             self.pump()
         assert self.status is not None and os.waitstatus_to_exitcode(self.status) == 0
         self.record["normal_exit"] = True
@@ -359,7 +345,7 @@ class View:
                 # Include only that owned group, including the foreground launcher.
                 with suppress(ProcessLookupError):
                     os.killpg(self.pid, signal.SIGKILL)
-                until = min(phase_end(), time.monotonic() + 2)
+                until = time.monotonic() + 2
                 while self.status is None and time.monotonic() < until:
                     waited, status = os.waitpid(self.pid, os.WNOHANG)
                     if waited:
@@ -488,7 +474,7 @@ def state():
         raise
     result = _with_pty_pump(
         HARNESSES["pi"].probe,
-        ProbeRequest(session, budget(TIMING["default"]), registration_path=target.path),
+        ProbeRequest(session, budget(DEFAULT_TIMEOUT), registration_path=target.path),
     )
     facts.update(
         probe_available=result.available,
@@ -547,7 +533,6 @@ try:
         input=FOLLOWUP,
         text=True,
         capture_output=True,
-        timeout=budget(TIMING["command"]),
     )
     report["actions"].append({"busy-send-exit": result.returncode, "stderr": result.stderr})
     assert result.returncode == 5 and "uncertain" in result.stderr
@@ -685,7 +670,7 @@ finally:
     failure_snapshot = (
         report["failure_observation"].copy() if report.get("result") == "failed" else None
     )
-    cleanup_deadline = time.monotonic() + 15
+    cleaning_up = True
     for view in reversed(views):
         try:
             view.close()

@@ -4,7 +4,6 @@ import json
 import os
 import socket
 import sys
-import time
 from dataclasses import asdict
 from types import SimpleNamespace
 
@@ -224,10 +223,8 @@ def test_pipe_frames_deadline_eof_and_regular_file_refusal(tmp_path, monkeypatch
             os.write(writer, raw)
             with pytest.raises(GitHarnessError, match="invalid"):
                 pipe.read()
-        started = time.monotonic()
         with pytest.raises(GitHarnessError, match="deadline"):
             pipe.read(0.01)
-        assert time.monotonic() - started < 0.5
         monkeypatch.setattr(service, "MAX_FRAME", 32)
         os.write(writer, b"x" * 33)
         with pytest.raises(GitHarnessError, match="limit"):

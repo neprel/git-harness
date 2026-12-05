@@ -15,7 +15,7 @@ from pathlib import Path
 import psutil
 
 import git_harness
-from git_harness.defaults import Environment
+from git_harness.defaults import DEFAULTS, Environment
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import Activity, ProbeRequest, ProbeResult, ReadHistoryRequest
@@ -36,6 +36,7 @@ from git_harness.session import (
     read_registration,
     registered_owner,
 )
+from git_harness.validation import duration
 from tests.native.antigravity.oracle import consent as gemini_consent
 from tests.native.antigravity.oracle import input_equals
 from tests.native.claude.channel_controller import View as ClaudeView
@@ -44,7 +45,6 @@ from tests.native.cycle_observation import empty_input_facts
 from tests.native.cycle_profiles import prepare, seed_source
 from tests.native.cycle_protocol import ORDER, REPLIES, USERS
 from tests.native.cycle_provider import provider
-from tests.support.acceptance import cycle_timing
 
 
 def controlled_view(frame, environment):
@@ -185,37 +185,18 @@ class Cycle:
         self.target = Target(self.cwd / ".sessions/cycle.json", self.cwd)
         self.store = HistoryStore(self.target, Environment.from_environ(self.env))
         self.view = None
-        self.deadline = time.monotonic() + 390
         self.report = {"scope": "one five-switch Core cycle; no native pair matrix", "phases": []}
         self.responses = set()
 
-    def remaining(self, maximum):
-        left = self.deadline - time.monotonic()
-        if left <= 0:
-            raise TimeoutError("finite cycle observation expired")
-        return min(maximum, left)
-
-    def operation_deadline(self, seconds, fallback):
-        if getattr(self, "timing", None) is None:
-            return fallback
-        return time.monotonic() + self.remaining(seconds)
-
     def positive_timeout(self):
-        if getattr(self, "timing", None) is None:
-            return 3
-        return self.remaining(self.timing["default"])
+        return duration(DEFAULTS.timeout)
 
-    def cli(self, *args, timeout=None):
-        if timeout is None:
-            timeout = self.timing["command"] if getattr(self, "timing", None) else 15
-        if getattr(self, "timing", None):
-            timeout = self.remaining(timeout)
+    def cli(self, *args):
         result = subprocess.run(
             [sys.executable, "-I", "-B", "-m", "git_harness", *args],
             cwd=self.cwd,
             env=self.env,
             capture_output=True,
-            timeout=timeout,
         )
         self.report["last_cli"] = {
             "command": args[0],
@@ -350,9 +331,9 @@ class Cycle:
         )
         return "" if blocked else frame
 
-    def wait(self, name, actions, seen, predicate, until):
+    def wait(self, name, actions, seen, predicate):
         self.report["wait_call_line"] = sys._getframe(1).f_lineno
-        while time.monotonic() < min(until, self.deadline):
+        while True:
             assert not self.server.rejections, "fixed provider refused a request"
             frame = self.frame(name, actions, seen)
             value = predicate(frame)
@@ -364,7 +345,6 @@ class Cycle:
                     self.view.output
                 ).hexdigest()
                 raise AssertionError("Core/native exited before required evidence")
-        raise TimeoutError("finite cycle observation expired")
 
     def current(self, name):
         try:
@@ -457,18 +437,15 @@ class Cycle:
             and rows[y + 1] == "─" * 120
         )
 
-    def enter(self, name, actions, seen, value, until, *, paste=True):
+    def enter(self, name, actions, seen, value, *, paste=True):
         if name == "claude":
-            self.wait(
-                name, actions, seen, self.claude_empty_input, self.operation_deadline(20, until)
-            )
+            self.wait(name, actions, seen, self.claude_empty_input)
         if name == "antigravity":
             self.wait(
                 name,
                 actions,
                 seen,
                 lambda frame: input_equals(self.view, frame, ""),
-                self.operation_deadline(20, until),
             )
         closing = None
         if not paste:
@@ -488,7 +465,6 @@ class Cycle:
             actions,
             seen,
             lambda frame: value in frame,
-            self.operation_deadline(5, min(until, time.monotonic() + 5)),
         )
         if closing is not None:
             closing["actions"].append("echo observed")
@@ -516,12 +492,10 @@ class Cycle:
             self.report["last_read_error"] = type(error).__name__
             return None
 
-    def close_normally(self, name, actions, seen, until):
+    def close_normally(self, name, actions, seen):
         command = "/quit" if name in {"codex", "pi"} else "/exit"
-        self.enter(name, actions, seen, command, until, paste=False)
-        if getattr(self, "timing", None):
-            until = self.operation_deadline(self.timing["close"], until)
-        while self.view.status is None and time.monotonic() < min(until, self.deadline):
+        self.enter(name, actions, seen, command, paste=False)
+        while self.view.status is None:
             self.view.pump()
         assert self.view.status == 0, "normal foreground/native exit missing"
         assert not self.view.close(), "normal close required forced cleanup"
@@ -534,9 +508,6 @@ class Cycle:
                 cwd=self.cwd,
                 env=self.env,
                 capture_output=True,
-                timeout=self.remaining(self.timing["command"])
-                if getattr(self, "timing", None)
-                else 15,
             )
             assert result.returncode == 0
 
@@ -564,26 +535,23 @@ class Cycle:
             self.cwd,
         )
         actions, seen = [], {}
-        until = min(self.deadline, time.monotonic() + 55)
         native = self.wait(
-            "codex", actions, seen, lambda frame: self.current("codex") if frame else None, until
+            "codex", actions, seen, lambda frame: self.current("codex") if frame else None
         )
         # Diagnostic-only prior-context fixture; no preceding Native turns are claimed.
         with self.server.state.lock:
             self.server.state.phase, self.server.state.sid = 5, native.session_id
         try:
             self.report["diagnostic_stage"] = "entering fixed Main"
-            self.enter("codex", actions, seen, USERS[5], until)
+            self.enter("codex", actions, seen, USERS[5])
             self.report["diagnostic_stage"] = "waiting for owning readback and idle"
-            readback = self.wait(
-                "codex", actions, seen, lambda frame: self.completed(native, 5), until
-            )
+            readback = self.wait("codex", actions, seen, lambda frame: self.completed(native, 5))
             self.cli("sync", "--target", str(self.cwd), "--json")
             assert neutral(readback.events) == pairs(5)
             assert neutral(self.store.snapshot().events) == pairs(5)
             self.report["completion_checkpointed"] = True
             self.report["diagnostic_stage"] = "closing normally"
-            self.close_normally("codex", actions, seen, until)
+            self.close_normally("codex", actions, seen)
             self.report["normal_close"] = True
             self.report["known_original_owner_gone"] = process_alive(native.owner.process) is False
             assert self.report["known_original_owner_gone"]
@@ -644,7 +612,6 @@ class Cycle:
             self.cwd,
         )
         try:
-            until = min(self.deadline, time.monotonic() + 55)
             try:
                 self.wait(
                     "opencode",
@@ -655,7 +622,6 @@ class Cycle:
                         if frame
                         else None
                     ),
-                    until,
                 )
             except TimeoutError:
                 self.report["startup_observation_timeout"] = True
@@ -672,7 +638,6 @@ class Cycle:
                 cwd=self.cwd,
                 env=self.env,
                 capture_output=True,
-                timeout=15,
             )
             self.report["observation_service_stop"] = stopped.returncode
             assert stopped.returncode == 0
@@ -708,7 +673,6 @@ class Cycle:
             self.env,
             self.cwd,
         )
-        until = min(self.deadline, time.monotonic() + 55)
         frame = self.wait(
             "claude",
             actions,
@@ -723,7 +687,6 @@ class Cycle:
                 )
                 else None
             ),
-            until,
         )
         self.report["mcp_after"] = mcp_region(frame)
         self.report["mcp_output_after"] = len(self.view.output)
@@ -732,11 +695,7 @@ class Cycle:
         self.report["result"] = "observed"
 
     def run(self):
-        self.timing = cycle_timing()
-        self.deadline = time.monotonic() + self.timing["controller"]
-        first_sid = seed_source(
-            self.target, self.env, timeout=self.remaining(self.timing["default"])
-        )
+        first_sid = seed_source(self.target, self.env, timeout=self.positive_timeout())
         assert not self.server.requests, "source fixture setup made a model request"
         for phase, name in enumerate(ORDER):
             before = self.store.snapshot()
@@ -748,7 +707,6 @@ class Cycle:
                 "before_events": len(before.events),
             }
             self.report["phases"].append(row)
-            until = self.operation_deadline(self.timing["startup"], self.deadline)
             actions, seen, self.responses = [], {}, set()
             row["consent_actions"] = actions
             self.view = View(
@@ -772,7 +730,6 @@ class Cycle:
                 actions,
                 seen,
                 lambda frame, name=name: self.current(name),
-                until,
             )
             row.update(
                 sid=native.session_id,
@@ -790,13 +747,12 @@ class Cycle:
             assert mapping.boundary.last_event_id == before.events[-1].event_id
             self.server.state.begin(phase, native.session_id)
             if phase:
-                self.enter(name, actions, seen, USERS[phase], until)
+                self.enter(name, actions, seen, USERS[phase])
             readback = self.wait(
                 name,
                 actions,
                 seen,
                 lambda frame, native=native, phase=phase: self.completed(native, phase),
-                self.operation_deadline(self.timing["wait"], until),
             )
             self.cli("sync", "--target", str(self.cwd), "--json")
             after = self.store.snapshot()
@@ -823,7 +779,7 @@ class Cycle:
                 consent_actions=actions,
                 stage="checkpointed",
             )
-            self.close_normally(name, actions, seen, until)
+            self.close_normally(name, actions, seen)
             row["foreground_exit"] = 0
             row["known_original_owner_gone"] = process_alive(native.owner.process) is False
             assert row["known_original_owner_gone"], "original Native owner did not end"

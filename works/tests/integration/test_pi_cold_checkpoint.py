@@ -60,7 +60,7 @@ def test_ended_writer_checkpoint_preserves_known_branch_and_gates_cold_resume(
     assert cursor.last_record_id == ("00000006" if inactive_branch else "00000005")
     original = file.read_bytes(), store.index_path.read_bytes()
     child.terminate()
-    child.wait(timeout=2)
+    child.wait()
     observed = len(calls)
     cold = adapter.read_history(ReadHistoryRequest(session, 2, cursor))
     assert cold.cursor == cursor and not cold.events
@@ -104,7 +104,7 @@ def test_former_backend_survives_b_registration_and_reload(
     synchronize(store, {"pi": adapter}, workspace.environment, SyncRequest(2, enable=True))
     checkpoint = store.snapshot().sessions[SourceIdentity("pi", session.session_id).key]
     child.terminate()
-    child.wait(timeout=2)
+    child.wait()
 
     # Same-SID resume must keep the original opaque context, including its first
     # backend. Current replacement evidence is separate from that stable value.
@@ -195,7 +195,7 @@ def test_actual_core_restores_missing_ended_source_to_fresh_pi_and_reuses(
     checkpoint = store.snapshot().sessions[SourceIdentity("pi", session.session_id).key]
     original = file.read_bytes()
     child.terminate()
-    child.wait(timeout=2)
+    child.wait()
     observed = len(calls)
     former = replace(session, owner=None)
     assert (
@@ -271,7 +271,7 @@ def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
     store = HistoryStore(target)
     synchronize(store, {"pi": adapter}, workspace.environment, SyncRequest(2, enable=True))
     child.terminate()
-    child.wait(timeout=2)
+    child.wait()
     file.rename(file.with_suffix(".preserved"))
     observed = len(calls)
     command = ["sync", "--harness", "pi", "--target", str(target.path), "--timeout", "5s"]

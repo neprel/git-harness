@@ -12,6 +12,7 @@ import sys
 import time
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import Mock
 from urllib.parse import urlencode
 
 import pytest
@@ -30,12 +31,12 @@ REGISTRY_QUERY = urlencode(
 
 def test_wait_failure_reports_predicate_call_site_without_native(tmp_path):
     case = controller.Scenario(tmp_path, "never-executed")
-    case.view = SimpleNamespace(pump=lambda: None, status=None)
+    case.view = SimpleNamespace(pump=lambda: None, status=0)
 
     def caller():
-        return case.wait(lambda: False, 0)
+        return case.wait(lambda: False)
 
-    with pytest.raises(TimeoutError):
+    with pytest.raises(RuntimeError, match="TUI ended"):
         caller()
     assert case.report["stage"] == "channel_wait"
     assert (
@@ -105,6 +106,7 @@ def test_mcp_keys_require_each_readback_with_one_shared_budget(tmp_path, monkeyp
         def __init__(self):
             self.keys = []
             self.pending = False
+            self.pumps = 0
 
         def screen(self):
             options = (
@@ -124,6 +126,9 @@ def test_mcp_keys_require_each_readback_with_one_shared_budget(tmp_path, monkeyp
 
         def pump(self):
             clock[0] += 0.1
+            self.pumps += 1
+            if mode in {"stuck", "slow"} and self.pumps == 100:
+                raise RuntimeError("controlled observation ended")
             if self.pending and (
                 mode == "success" or mode == "slow" and len(self.keys) == 1 and clock[0] >= 2.5
             ):
@@ -139,10 +144,9 @@ def test_mcp_keys_require_each_readback_with_one_shared_budget(tmp_path, monkeyp
             case.select_this_mcp()
         assert not case.view.keys
     else:
-        with pytest.raises(TimeoutError):
+        with pytest.raises(RuntimeError, match="controlled observation"):
             case.select_this_mcp()
         assert len(case.view.keys) == (1 if mode == "stuck" else 2)
-        assert 3 <= clock[0] < 3.2
 
 
 TOOL_PATHS = tuple(str(Path(tool).parent) for name in ("openssl",) if (tool := shutil.which(name)))
@@ -201,7 +205,6 @@ def test_isolated_controller_import_does_not_depend_on_pytest_path(tmp_path):
         cwd=tmp_path,
         env={"PATH": os.defpath},
         capture_output=True,
-        timeout=10,
     )
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip() == b"ISOLATED_CONTROLLER_IMPORTED_WITHOUT_NATIVE"
@@ -621,11 +624,11 @@ def test_historical_warning_cannot_authorize_current_dialog_input(tmp_path, monk
         ),
         status=None,
         pump=lambda: None,
-        screen=lambda: "? for shortcuts",
+        screen=Mock(side_effect=["? for shortcuts"] * 3 + [RuntimeError("observation ended")]),
         write=lambda value: writes.append(value),
     )
     monkeypatch.setattr(case, "selected", lambda: object())
-    with pytest.raises(TimeoutError):
+    with pytest.raises(RuntimeError, match="observation ended"):
         case.onboard()
     assert not writes
 
@@ -704,11 +707,11 @@ def test_unknown_or_untransitioned_dialog_never_gets_a_key_retry(tmp_path, monke
         output=bytearray(),
         status=None,
         pump=lambda: None,
-        screen=lambda: frame,
+        screen=Mock(side_effect=[frame] * 3 + [RuntimeError("observation ended")]),
         write=lambda raw: writes.append(raw),
     )
     monkeypatch.setattr(case, "selected", lambda: object())
-    with pytest.raises(TimeoutError):
+    with pytest.raises(RuntimeError, match="observation ended"):
         case.onboard()
     assert writes == ([b"1"] if indexed else [])
 

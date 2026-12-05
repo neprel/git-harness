@@ -205,7 +205,6 @@ def test_real_ordinary_python_identity_uses_native_ps_string(monkeypatch):
         env={**os.environ, "LC_ALL": "C", "TZ": "UTC"},
         capture_output=True,
         check=True,
-        timeout=1,
     )
     assert result[0] == oracle.stdout.decode("ascii").strip()
     assert not oracle.stderr and metadata.valid_proc_start(result[0])

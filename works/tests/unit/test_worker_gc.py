@@ -66,14 +66,9 @@ def live_workers(tmp_path, processes, fake_harness, monkeypatch):
             )
             command = [UV_EXECUTABLE, "run", *command[1:]]
         child = processes.spawn(command)
-        deadline = time.monotonic() + 5
-        while (
-            not (directory / "ready.json").exists()
-            and child.poll() is None
-            and time.monotonic() < deadline
-        ):
+        while not (directory / "ready.json").exists() and child.poll() is None:
             time.sleep(0.01)
-        assert (directory / "ready.json").exists(), child.communicate(timeout=1)
+        assert (directory / "ready.json").exists(), child.communicate()
         ready = json.loads((directory / "ready.json").read_text())
         record = workers._record(workers.read_workers(target, ready["kind"])[0], ready["kind"])
         assert workers.worker_status(target, record) == "running"
@@ -119,10 +114,10 @@ def test_removed_registration_actual_cli_smoke(live_workers, processes):
     command = processes.spawn(
         [sys.executable, "-m", "git_harness", "stop", "--gc", "--target", str(target.path)]
     )
-    output, error = command.communicate(timeout=5)
+    output, error = command.communicate()
     assert command.returncode == 0, (output, error)
     assert record.identifier.encode() in output and b"cleaned 1" in output
-    child.wait(timeout=2)
+    child.wait()
     assert native.poll() is None and not target.path.exists()
     assert not workers.read_workers(target, "timers")
 
@@ -130,7 +125,7 @@ def test_removed_registration_actual_cli_smoke(live_workers, processes):
 def test_ended_owner_and_restarted_pid_birth_are_orphans(live_workers):
     first, native, child, record = live_workers("ended")
     native.terminate()
-    native.wait(timeout=2)
+    native.wait()
     assert gc.collect(2, first).cleaned == [record.identifier]
     second, native2, child2, record2 = live_workers("restarted")
     proof_path = workers._proof_path(second, record2.identifier)
@@ -187,7 +182,7 @@ def test_dead_record_cleaned_at_explicit_target(live_workers):
     target, native, child, record = live_workers("stale")
     # Simulate abrupt worker loss retaining its known record/proof.
     child.kill()
-    child.wait(timeout=2)
+    child.wait()
     assert gc.collect(1, target).cleaned == [record.identifier]
     assert native.poll() is None
 
@@ -347,12 +342,12 @@ def test_actual_uv_launcher_and_child_cleanup_has_no_bogus_unknown(live_workers,
     command = processes.spawn(
         [sys.executable, "-m", "git_harness", "stop", "--gc", "--target", str(target.path)]
     )
-    output, error = command.communicate(timeout=8)
+    output, error = command.communicate()
     assert command.returncode == 0, (output, error)
     assert b"cleaned 1, skipped 0, failed 0" in output
     assert record.identifier.encode() in output
     assert not workers.read_workers(target, "timers")
-    launcher.communicate(timeout=3)
+    launcher.communicate()
     assert native.poll() is None
 
 

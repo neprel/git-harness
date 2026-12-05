@@ -11,7 +11,6 @@ import hashlib
 import json
 import subprocess
 import tarfile
-import time
 import urllib.request
 from pathlib import Path
 
@@ -51,10 +50,9 @@ def sha256(path: Path) -> str:
 
 
 def download(url: str, path: Path, expected: str) -> None:
-    deadline = time.monotonic() + 120
-    with urllib.request.urlopen(url, timeout=20) as response, path.open("xb") as stream:
+    with urllib.request.urlopen(url) as response, path.open("xb") as stream:
         while chunk := response.read(1024**2):
-            if stream.tell() + len(chunk) > 200 * 1024**2 or time.monotonic() > deadline:
+            if stream.tell() + len(chunk) > 200 * 1024**2:
                 raise ValueError("native prerequisite download exceeded budget")
             stream.write(chunk)
     if sha256(path) != expected:
@@ -175,7 +173,6 @@ def install_client(
         cwd=destination,
         env=environment,
         check=True,
-        timeout=180,
         capture_output=True,
     )
     executable = client_executable(

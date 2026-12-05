@@ -73,8 +73,7 @@ def test_current_plain_pty_is_separate_from_cat_only_renderer(tmp_path):
     )
     view = controller.View([sys.executable, "-I", "-B", "-c", code], env, tmp_path)
     try:
-        until = time.monotonic() + 3
-        while "OLD WARNING" not in view.screen() and time.monotonic() < until:
+        while "OLD WARNING" not in view.screen():
             view.pump()
         frame = view.screen()
         tty = re.search(r"TTY=(\S+)", frame)
@@ -84,18 +83,15 @@ def test_current_plain_pty_is_separate_from_cat_only_renderer(tmp_path):
         ).strip()
         assert tty[1] != renderer_tty
         view.write(b"1")
-        until = time.monotonic() + 3
         frame = ""
-        while "NEW FRAME" not in frame and time.monotonic() < until:
+        while "NEW FRAME" not in frame:
             frame = view.screen()
         assert "NEW FRAME" in frame and "OLD WARNING" not in frame
         view.write(b"/exit")
-        until = time.monotonic() + 3
-        while "/exit" not in view.screen() and time.monotonic() < until:
+        while "/exit" not in view.screen():
             view.pump()
         view.write(b"\r")
-        until = time.monotonic() + 3
-        while view.status is None and time.monotonic() < until:
+        while view.status is None:
             view.pump()
         assert view.status == 0
     finally:

@@ -33,8 +33,6 @@ for node in tree.body:
  prefix.append(node)
 scope={'__file__':str(path)}
 exec(compile(ast.Module(body=prefix,type_ignores=[]),str(path),'exec'),scope)
-from tests.support import acceptance
-assert scope['codex_timing'] is acceptance.codex_timing
 assert Path(scope['git_harness'].__file__).resolve()==Path(sys.argv[2]).resolve()
 scope['sys']=SimpleNamespace(platform='unsupported')
 try:exec(compile(ast.Module(body=[node],type_ignores=[]),str(path),'exec'),scope)
@@ -47,7 +45,6 @@ print('isolated helper import and product origin verified')
         cwd=tmp_path,
         capture_output=True,
         text=True,
-        timeout=5,
     )
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip() == "isolated helper import and product origin verified"
@@ -138,73 +135,6 @@ def test_darwin_failure_cleanup_signals_only_known_current_identity(tmp_path, mo
         expected += ["KILL", ("wait", 1)]
     assert calls == expected
     assert report["forced_cleanup"] == ([] if mode == "wrong-birth" else [asdict(identity)])
-
-
-def test_finite_timing_covers_existing_path_and_configuration_outside_controller():
-    from tests.support.acceptance import codex_timing
-
-    timing = codex_timing()
-    assert timing == {
-        "default": 15,
-        "command": 20,
-        "startup": 45,
-        "wait": 20,
-        "close": 35,
-        "controller": 1089,
-        "capsule": 1097,
-        "runner": 1134,
-        "provider_hold": 79,
-    }
-    controller = ast.parse((capsule.SUPPORT / "controller.py").read_text())
-    calls = [node for node in ast.walk(controller) if isinstance(node, ast.Call)]
-    names = [ast.unparse(node.func) for node in calls]
-    assert names.count("View") == 4
-    assert sum(name.endswith(".timer_start") for name in names) == 4
-    assert sum(name.endswith(".message") for name in names) == 5
-    assert names.count("cli") == 4  # Two top-level CLI plus message/timer wrappers.
-    assert names.count("completed") == 4
-    assert sum(name in {"a.wait", "resumed.wait", "c.wait"} for name in names) == 5
-    assert names.count("read_with_caller") == 4  # Three positive, cold B negative5.
-    assert sum(name.endswith(".finish") for name in names) == 4
-    uncertain = next(
-        node
-        for node in controller.body
-        if isinstance(node, ast.FunctionDef) and node.name == "uncertain_once"
-    )
-    assert sorted(
-        ast.literal_eval(node.args[0])
-        for node in ast.walk(uncertain)
-        if isinstance(node, ast.Call)
-        and isinstance(node.func, ast.Name)
-        and node.func.id == "remaining"
-    ) == [1, 2, 4]
-    source = ast.parse(Path(capsule.__file__).read_text())
-    config = next(
-        node
-        for node in ast.walk(source)
-        if isinstance(node, ast.Assign)
-        and any(isinstance(target, ast.Name) and target.id == "setup" for target in node.targets)
-    )
-    audited = next(
-        node
-        for node in ast.walk(source)
-        if isinstance(node, ast.Call)
-        and isinstance(node.func, ast.Name)
-        and node.func.id == "run_audited_client"
-    )
-    assert config.lineno < audited.lineno
-    for call, expected in ((config.value, timing["command"]), (audited, timing["capsule"])):
-        expression = next(keyword.value for keyword in call.keywords if keyword.arg == "timeout")
-        assert (
-            eval(
-                compile(ast.Expression(expression), "<fixture timeout>", "eval"), {"timing": timing}
-            )
-            == expected
-        )
-    assert timing["runner"] == timing["capsule"] + timing["command"] + 17
-    assert timing["provider_hold"] == (
-        2 * timing["command"] + timing["wait"] + timing["default"] + 4
-    )
 
 
 def main_body(source="user"):

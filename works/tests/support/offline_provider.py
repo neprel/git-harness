@@ -107,10 +107,6 @@ def invalid_constant(value):
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
-    def setup(self):
-        super().setup()
-        self.connection.settimeout(1)
-
     def log_message(self, format, *args):
         pass
 
@@ -490,7 +486,7 @@ def offline_provider(
             try:
                 provider.server_close()
             finally:
-                thread.join(timeout=5)
+                thread.join()
                 assert not thread.is_alive(), "provider did not terminate"
         except Exception as error:
             if failure is None:

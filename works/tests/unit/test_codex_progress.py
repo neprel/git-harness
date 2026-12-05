@@ -68,7 +68,7 @@ def test_invalid_exit_expected_and_warning_values_stay_unknown():
     assert progress.closed_controller_details({"last_view": {"exit": 256}}) == {}
 
 
-@pytest.mark.parametrize("actual,expected", [(None, 0), (5, 0), (0, 0), (5, 5)])
+@pytest.mark.parametrize("actual,expected", [(5, 0), (0, 0), (5, 5)])
 def test_actual_finish_records_exit_expectation_and_existing_warning_flags_before_assert(
     tmp_path, actual, expected
 ):
@@ -148,7 +148,7 @@ def test_actual_finish_records_exit_expectation_and_existing_warning_flags_befor
     assert writes == [b"/quit", b"\r"]
 
 
-@pytest.mark.parametrize("premature", [None, 5])
+@pytest.mark.parametrize("premature", [0, 5])
 def test_old_quit_text_or_premature_exit_cannot_trigger_enter_without_fresh_echo(
     tmp_path, premature
 ):
@@ -377,7 +377,7 @@ exec(compile(ast.fix_missing_locations(ast.Module(body=[node],type_ignores=[])),
                     "report": {"controller": value},
                 },
             )
-        child.communicate(input=b"x", timeout=5)
+        child.communicate(input=b"x")
         assert child.returncode != 0
         assert json.loads((out / "controller.json").read_text()) == value
         assert progress.recover(tmp_path) == [{"controller": value}]
@@ -547,8 +547,8 @@ def test_actual_runner_recovers_before_temp_cleanup_without_changing_original_er
         def __init__(self, workspace):
             self.workspace = workspace
 
-        def capture(self, argv, *, timeout):
-            assert timeout == 1134
+        def capture(self, argv, *, timeout=None):
+            assert timeout is None
             out = output(Path(self.workspace.environment["TMPDIR"]))
             paths.append(out)
             progress.checkpoint(out, "controller", "normal_close")
@@ -687,8 +687,8 @@ def test_successful_runner_does_not_recover_or_change_original_output(
         def __init__(self, workspace):
             pass
 
-        def capture(self, arguments, *, timeout):
-            assert timeout == 1134
+        def capture(self, arguments, *, timeout=None):
+            assert timeout is None
             return subprocess.CompletedProcess(arguments, 0, b"ordinary-out", b"ordinary-err")
 
     def unexpected(_root):
@@ -736,8 +736,8 @@ def test_outer_timeout_retains_closed_precleanup_failure_without_a_success_recei
         def __init__(self, workspace):
             self.workspace = workspace
 
-        def capture(self, argv, *, timeout):
-            assert timeout == 1134
+        def capture(self, argv, *, timeout=None):
+            assert timeout is None
             out = output(Path(self.workspace.environment["TMPDIR"]))
             progress.checkpoint(
                 out,

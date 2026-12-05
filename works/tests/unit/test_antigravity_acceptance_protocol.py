@@ -18,35 +18,6 @@ WATCH = {
 TIMER = {"event": "timer.tick", "timestamp": "2026-12-01T00:00:00Z", "message": p.TIMER}
 
 
-@pytest.mark.parametrize(
-    "checkpoint,delivery,controller,capsule",
-    [(False, True, 378, 393), (True, False, 340, 355), (False, False, 536, 551)],
-)
-def test_composed_timing_covers_existing_actors_and_fixed_turns(
-    checkpoint, delivery, controller, capsule
-):
-    from tests.support.acceptance import antigravity_timing
-
-    result = antigravity_timing(checkpoint_only=checkpoint, delivery_only=delivery)
-    assert result == {"default": 15, "command": 20, "controller": controller, "capsule": capsule}
-    with p.fixture(SENDER, checkpoint_only=checkpoint, delivery_only=delivery) as provider:
-        actors = 1 if delivery else 2
-        cli = 5 if checkpoint else 8 if delivery else 10
-        reads = 4 if checkpoint else 3 if delivery else 5
-        sends = 0 if checkpoint else 2
-        wait = 0 if checkpoint else 8
-        restore = 0 if checkpoint or delivery else 13
-        assert result["controller"] == (
-            actors * 45
-            + cli * result["command"]
-            + (provider.main_limit + sends + reads + actors) * result["default"]
-            + wait
-            + restore
-        )
-    with pytest.raises(ValueError):
-        antigravity_timing(checkpoint_only=True, delivery_only=True)
-
-
 def test_callback_summary_exports_only_existing_fixed_source_categories():
     from tests.native.antigravity.controller import callback_failure_facts
 
@@ -163,33 +134,33 @@ def test_failed_command_keeps_fixed_pre_send_facts_and_final_public_reason(
     assert "PRIVATE_" not in json.dumps(output)
 
 
-@pytest.mark.parametrize("barrier", ["admission", "future", "expired"])
-def test_provider_refusal_distinguishes_admission_from_first_response_expiry(barrier, monkeypatch):
+@pytest.mark.parametrize("held", [False, True])
+def test_provider_preserves_admission_and_waits_for_explicit_first_response_release(held):
     from types import SimpleNamespace
 
-    monkeypatch.setattr(p, "time", SimpleNamespace(monotonic=lambda: 100.0))
     waits = []
     with p.fixture(SENDER, delivery_only=True) as server:
-        held = barrier != "admission"
         server.allowed = 0 if held else 1
-        server.deadline = 107.0 if barrier == "future" else 99.0
         server.release_first = SimpleNamespace(
-            wait=lambda seconds: waits.append(seconds) or False, set=lambda: None
+            wait=lambda: waits.append("release event"), set=lambda: None
         )
         request = urllib.request.Request(
             f"http://127.0.0.1:{server.server_port}" + p.PREFIX + ":generateContent",
             data=json.dumps(body(0)).encode(),
             headers={"x-goog-api-key": p.KEY},
         )
-        with pytest.raises(urllib.error.HTTPError) as refusal:
-            urllib.request.urlopen(request, timeout=2)
-        assert refusal.value.code == 400
-        refusal.value.close()
-        assert server.last_refusal["guard"] == (9 if held else 5)
-        assert server.main == int(held)
-        assert server.first_blocked.is_set() is held
-        assert waits == ([] if not held else [7.0] if barrier == "future" else [0])
-        assert not server.written_turns
+        if held:
+            with urllib.request.urlopen(request) as response:
+                assert response.status == 200
+            assert waits == ["release event"] and server.main == 1
+            assert not server.first_blocked.is_set()
+        else:
+            with pytest.raises(urllib.error.HTTPError) as refusal:
+                urllib.request.urlopen(request)
+            assert refusal.value.code == 400
+            refusal.value.close()
+            assert server.last_refusal["guard"] == 5
+            assert not waits and not server.main
 
 
 @pytest.mark.parametrize("mode", ["success", "uncertain", "unavailable", "unknown", "timeout"])
@@ -218,9 +189,7 @@ def test_failed_public_command_exports_only_fixed_categories(monkeypatch, tmp_pa
     def run(arguments, **options):
         calls.append((arguments, options))
         if mode == "timeout":
-            raise subprocess.TimeoutExpired(
-                arguments, options["timeout"], output=secret, stderr=secret
-            )
+            raise subprocess.TimeoutExpired(arguments, 20, output=secret, stderr=secret)
         return result
 
     monkeypatch.setattr(controller.subprocess, "run", run)
@@ -256,7 +225,6 @@ def test_failed_public_command_exports_only_fixed_categories(monkeypatch, tmp_pa
         "env": {},
         "capture_output": True,
         "text": True,
-        "timeout": 20,
     }
 
 
@@ -357,8 +325,7 @@ def test_both_case_failure_reports_share_cached_provider_and_phase_facts(
     report = json.loads((root / "evidence/controller.json").read_text())
     facts = report["failure_observation"]
     assert report["error_type"] == "ValueError"  # Work still runs after the measured37s setup.
-    assert facts["setup_ms"] == 37000 and facts["active_ms"] == 10000
-    assert facts["deadline_exhausted"] is False
+    assert facts["setup_ms"] == 37000 and facts["active_ms"] == 8000
     assert facts["provider_main"] == facts["provider_responses_written"] == 1
     assert facts["provider_response_write_errors"] == facts["provider_refused_count"] == 0
     assert facts["history_read_calls"] == facts["history_read_result"] == 0
@@ -413,7 +380,7 @@ def test_failed_config_before_actor_keeps_command_facts_in_both_cases(
     report = json.loads((root / "evidence/controller.json").read_text())
     assert report["stage"] == "configure-primary"
     assert len(calls) == 1 and calls[0][0][5] == "config"
-    assert calls[0][1]["timeout"] == 20
+    assert "timeout" not in calls[0][1]
     observation = report["failure_observation"]
     assert observation["failed_command"] == "config"
     assert observation["command_returncode"] == 1
@@ -636,7 +603,6 @@ def test_diagnostic_wrapper_preserves_exec_stdin_output_and_exit(tmp_path, statu
         input=b"exact controlled callback input",
         env={"PATH": "/usr/bin:/bin"},
         capture_output=True,
-        timeout=2,
     )
     assert result.returncode == status
     assert result.stdout == b"exact controlled callback input"
@@ -728,7 +694,7 @@ def test_normal_native_exit_keeps_observer_resources_for_postexit_failure():
     actor.view = SimpleNamespace(status=0, renderer=SimpleNamespace(cursor=cursor), close=close)
     actor.exit_requested = actor.exit_confirmed = True
     try:
-        actor.close_normally(0)
+        actor.close_normally()
         try:
             raise AssertionError("original postexit history refusal")
         except AssertionError as error:
@@ -1217,8 +1183,16 @@ def test_actual_primary_iteration_stops_acknowledged_timer_before_unavailable_pr
         calls.append("probe")
         return None, state
 
+    frames = []
+
+    def frame():
+        if frames:
+            raise StopIteration("one controlled iteration completed")
+        frames.append(True)
+        return "frame"
+
     actor = SimpleNamespace(
-        frame=lambda: "frame",
+        frame=frame,
         submission={"submitted": True},
         current=current,
         stops=lambda: pytest.fail("unknown/busy probe cannot satisfy completion"),
@@ -1246,10 +1220,11 @@ def test_actual_primary_iteration_stops_acknowledged_timer_before_unavailable_pr
         "caller": caller,
         "sent": True,
     }
-    exec(
-        compile(ast.Module(body=loops, type_ignores=[]), "<actual-primary-iteration>", "exec"),
-        namespace,
-    )
+    with pytest.raises(StopIteration, match="controlled iteration"):
+        exec(
+            compile(ast.Module(body=loops, type_ignores=[]), "<actual-primary-iteration>", "exec"),
+            namespace,
+        )
     assert calls == (["stop", "probe"] if accepted and not already_stopped else ["probe"])
     assert namespace["timer_stopped"] is (already_stopped or accepted)
 

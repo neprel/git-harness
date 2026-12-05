@@ -72,9 +72,6 @@ def test_isolated_controller_support_keeps_installed_product_origin(tmp_path, en
     script = """import runpy,sys
 from pathlib import Path
 scope=runpy.run_path(sys.argv[1],run_name='bootstrap_control_only')
-from tests.support.acceptance import claude_timing
-helper=scope.get('claude_timing') or scope['base'].claude_timing
-assert helper is claude_timing
 assert Path(sys.modules['git_harness'].__file__).resolve()==Path(sys.argv[2]).resolve()
 print('isolated helper import and installed product origin verified')
 """
@@ -83,7 +80,6 @@ print('isolated helper import and installed product origin verified')
         cwd=tmp_path,
         capture_output=True,
         text=True,
-        timeout=5,
     )
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip() == "isolated helper import and installed product origin verified"
@@ -96,7 +92,7 @@ def test_cli_positive_allowance_and_unchanged_negative_bounds(monkeypatch, tmp_p
     calls = []
 
     def run(argv, **kwargs):
-        calls.append((argv, kwargs["timeout"]))
+        calls.append((argv, kwargs.get("timeout")))
         return SimpleNamespace(returncode=0, stdout="", stderr="")
 
     monkeypatch.setattr(controller.subprocess, "run", run)
@@ -105,12 +101,11 @@ def test_cli_positive_allowance_and_unchanged_negative_bounds(monkeypatch, tmp_p
         state={"cli": []},
         remaining=lambda maximum: maximum,
         started=0,
-        deadline=controller.claude_timing()["controller"],
         output=tmp_path,
     )
     controller.Scenario.cli(case, "message", "fixed fixture", expected=None if negative else 0)
     assert calls[0][0][-1] == ("5s" if negative else "15s")
-    assert calls[0][1] == (8 if negative else case.deadline)
+    assert calls[0][1] is None
 
 
 @pytest.mark.parametrize("system", ["darwin", "linux"])

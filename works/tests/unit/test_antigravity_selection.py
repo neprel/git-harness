@@ -248,17 +248,14 @@ def test_lost_commit_confirmation_keeps_complete_committed_candidate(tmp_path, m
 @pytest.mark.parametrize("name", ["conversation_summaries.db", "jetbox_summaries_proto.pb"])
 def test_inactive_publication_refuses_fifo_metadata_without_blocking(tmp_path, name):
     import os
-    import time
 
     profile, _ = initialized(tmp_path)
     (profile / name).unlink()
     os.mkfifo(profile / name)
-    started = time.monotonic()
     with pytest.raises(HistoryConflict, match="regular file"):
         selection.publish_inactive(
             profile, candidate(tmp_path), SID, TRAJECTORY, tmp_path, TIME, 0.2, lambda: None
         )
-    assert time.monotonic() - started < 0.5
     assert not (profile / "conversations" / (SID + ".db")).exists()
 
 

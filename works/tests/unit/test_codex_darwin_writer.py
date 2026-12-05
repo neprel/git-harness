@@ -181,5 +181,5 @@ assert sys.stdin.readline()=='quit\\n'
     command("reuse")
     assert line() == b"reused\n"
     assert runtime._darwin_fd_owned(info, identity, Budget(1)) is False
-    child.communicate(b"quit\n", timeout=2)
+    child.communicate(b"quit\n")
     assert child.returncode == 0

@@ -199,7 +199,7 @@ def ended_checkpoint(scope, processes):
     value["pid"] = child.pid
     snapshot = managed.live_read(ReadHistoryRequest(session, 2))
     child.terminate()
-    child.wait(timeout=2)
+    child.wait()
     return session, snapshot, file, calls
 
 

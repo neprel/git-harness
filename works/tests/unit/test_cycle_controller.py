@@ -229,7 +229,7 @@ def test_changed_consent_frame_gets_no_key_until_freshly_revalidated(tmp_path):
     assert writes == [b"\r"]
 
 
-def test_continuously_changed_consent_expires_without_input(tmp_path, monkeypatch):
+def test_continuously_changed_consent_gets_no_input(tmp_path, monkeypatch):
     from tests.native import cycle_controller as controller
 
     ticks = iter(i / 100 for i in range(105))
@@ -246,8 +246,9 @@ def test_continuously_changed_consent_expires_without_input(tmp_path, monkeypatc
         write=writes.append,
         status=None,
     )
-    with pytest.raises(TimeoutError):
-        case.wait("antigravity", actions, {}, lambda frame: False, 1)
+    monkeypatch.setattr(controller.time, "sleep", lambda delay: None)
+    with pytest.raises(StopIteration):
+        case.wait("antigravity", actions, {}, lambda frame: False)
     assert not writes and not actions
 
 
@@ -296,15 +297,10 @@ def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
         pumped.append(True)
         return frame
 
-    def wait(name, actions, seen, predicate, until):
+    def wait(name, actions, seen, predicate):
         # The actual run registration callback needs independent owner/idle
         # proof, even when the pumped read-only renderer frame is empty.
-        assert (
-            Cycle.wait(
-                case, name, actions, seen, predicate, min(until, controller.time.monotonic() + 0.05)
-            )
-            is native
-        )
+        assert Cycle.wait(case, name, actions, seen, predicate) is native
         raise BeforeNative
 
     monkeypatch.setattr(controller, "View", launch)
@@ -381,13 +377,12 @@ def test_failed_cycle_cleanup_includes_native_child_in_separate_session(monkeypa
 
         def close_core(self):
             parent.kill()
-            parent.wait(timeout=3)
+            parent.wait()
             return True
 
         monkeypatch.setattr(ClaudeView, "close", close_core)
         assert view.close() is True
-        until = time.monotonic() + 3
-        while process_alive(child) is True and time.monotonic() < until:
+        while process_alive(child) is True:
             time.sleep(0.01)
         assert process_alive(child) is False
     finally:
@@ -464,7 +459,7 @@ def test_claude_receiving_oracle_uses_native_metadata_without_public_idle_claim(
 
     monkeypatch.setattr(controller.claude_metadata, "observe", metadata)
     assert case.receiving_idle(native) is (status == "idle")
-    assert observed == [(tmp_path, 123, "selected", tmp_path, 3)]
+    assert observed == [(tmp_path, 123, "selected", tmp_path, 15)]
     assert "last_probe" not in case.report
     assert case.report["claude_receiving_state"]["status"] == status
 

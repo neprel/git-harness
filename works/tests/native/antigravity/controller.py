@@ -45,6 +45,7 @@ from git_harness.session import (  # noqa: E402
     read_registration,
     registered_owner,
 )
+from git_harness.validation import duration  # noqa: E402
 from tests.native.antigravity import protocol as wire  # noqa: E402
 from tests.native.antigravity.hook import read_facts  # noqa: E402
 from tests.native.antigravity.oracle import (  # noqa: E402
@@ -59,7 +60,6 @@ from tests.native.antigravity.oracle import (  # noqa: E402
 )
 from tests.native.antigravity.provision import pin_path  # noqa: E402
 from tests.native.claude.channel_controller import View  # noqa: E402
-from tests.support.acceptance import antigravity_timing  # noqa: E402
 from tests.support.history_harness import HistoryHarness  # noqa: E402
 
 # Temporary diagnostic composition; final acceptance must use the generated
@@ -206,8 +206,7 @@ class Actor:
             environment,
             cwd,
         )
-        until = time.monotonic() + 1
-        while time.monotonic() < until:
+        while True:
             process = psutil.Process(self.view.pid)
             if (
                 process.create_time() == self.view.birth
@@ -216,8 +215,6 @@ class Actor:
             ):
                 break
             self.view.pump()
-        else:
-            raise AssertionError("actual Native executable/cwd not bound")
         (root / "owner.json").write_text(
             json.dumps(
                 {
@@ -289,7 +286,7 @@ class Actor:
         self.read_calls += 1
         try:
             result = HARNESSES["antigravity"].read_history(
-                ReadHistoryRequest(session, antigravity_timing()["default"])
+                ReadHistoryRequest(session, duration(DEFAULTS.timeout))
             )
         except HistoryConflict:
             self.read_error = 1  # Existing caught HistoryConflict; no error text.
@@ -367,8 +364,8 @@ class Actor:
         )
         return view.get("state") == "idle" and fresh
 
-    def close_normally(self, deadline):
-        while time.monotonic() < deadline and self.view.status is None:
+    def close_normally(self):
+        while self.view.status is None:
             frame = self.frame()
             if not frame:
                 continue
@@ -474,7 +471,6 @@ def call(cwd, environment, arguments):
             env=environment,
             capture_output=True,
             text=True,
-            timeout=antigravity_timing()["command"],
         )
         assert result.returncode == 0, "public command failed: " + arguments[0]
     except (AssertionError, subprocess.TimeoutExpired) as error:
@@ -641,7 +637,7 @@ def install_history(root, cwd, environment):
     source.create("controlled-source", tuple(prefix))
     prior = source.read_history(
         ReadHistoryRequest(
-            NativeSession("fixture", "controlled-source", cwd), antigravity_timing()["default"]
+            NativeSession("fixture", "controlled-source", cwd), duration(DEFAULTS.timeout)
         )
     )
     store = HistoryStore(target, Environment.from_environ(environment))
@@ -730,17 +726,10 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
         None,
     )
     setup_started = time.monotonic()
-    deadline = (
-        setup_started
-        + antigravity_timing(checkpoint_only=checkpoint_only, delivery_only=delivery_only)[
-            "controller"
-        ]
-    )
     active_started = None
     with wire.fixture(
         str(target.path), checkpoint_only=checkpoint_only, delivery_only=delivery_only
     ) as provider:
-        provider.deadline = deadline
         environment["GOOGLE_GEMINI_BASE_URL"] = f"http://127.0.0.1:{provider.server_port}"
         caller = {**environment, "HOME": str(root / "caller")}
         try:
@@ -754,7 +743,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
             watch = timer = None
             timer_stopped = False
             watch_stop_floor = timer_stop_floor = None
-            while time.monotonic() < deadline:
+            while True:
                 frame = actor.frame()
                 assert not provider.refused.is_set()
                 if not actor.submission.get("submitted"):
@@ -855,7 +844,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                         assert store_for(actor).index_path.read_bytes() == before
                         report["nested_public_sync_repeat_noop"] = True
                         report["primary_sid"] = session.session_id
-                        actor.close_normally(deadline)
+                        actor.close_normally()
                         report["primary_reply_sources"] = actor.reply_sources
                         report["primary_native_exit"] = 0
                         assert actor.view.close() is False
@@ -942,13 +931,13 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                         assert not store_for(actor).index_path.exists()
                         report["history_disabled_until_final_sync"] = True
                     report["stage"] = "primary-exit"
-                    actor.close_normally(deadline)
+                    actor.close_normally()
                     if delivery_only:
                         assert not store_for(actor).index_path.exists()
                     report["stage"] = "final-sync"
                     call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
                     actual = HARNESSES["antigravity"].read_history(
-                        ReadHistoryRequest(session, antigravity_timing()["default"])
+                        ReadHistoryRequest(session, duration(DEFAULTS.timeout))
                     )
                     assert actual.session.session_id == actor.sid
                     absent = verify_trigger_history(
@@ -996,7 +985,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                 actor = Actor(root, binary, environment, receive, sid)
                 report["stage"] = "receiving-checkpoint"
                 regular_enabled = False
-                while time.monotonic() < deadline:
+                while True:
                     frame = actor.frame()
                     assert not provider.refused.is_set()
                     if not frame and not actor.submission.get("submitted"):
@@ -1056,7 +1045,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                         )
                         assert store_for(actor).index_path.read_bytes() == before
                         report["public_sync_repeat_noop"] = True
-                        actor.close_normally(deadline)
+                        actor.close_normally()
                         report["receiving_reply_sources"] = actor.reply_sources
                         report["receiving_native_exit"] = 0
                         assert actor.view.close() is False
@@ -1093,7 +1082,6 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                 "provider_responses_written": len(provider.written_turns),
                 "provider_response_write_errors": len(provider.failed_writes),
                 "provider_refused_count": len(provider.rejected),
-                "deadline_exhausted": observed_at >= deadline,
             }
             report["failure_observation"].update(
                 {"refusal_" + key: value for key, value in provider.last_refusal.items()}

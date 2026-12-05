@@ -47,13 +47,13 @@ def test_actual_inherited_cli_bound_arguments_stdio_and_single_clock(
             "--timeout",
             "5s" if expected is None else "15s",
         ]
-        assert kwargs["timeout"] == limit and kwargs["text"] is True and kwargs["input"] == ""
+        assert "timeout" not in kwargs and kwargs["text"] is True and kwargs["input"] == ""
         if spooled:
-            assert set(kwargs) == {"stdout", "stderr", "text", "input", "timeout"}
+            assert set(kwargs) == {"stdout", "stderr", "text", "input"}
             os.write(kwargs["stdout"].fileno(), stdout)
             os.write(kwargs["stderr"].fileno(), stderr)
             return subprocess.CompletedProcess(argv, 0)
-        assert set(kwargs) == {"capture_output", "text", "input", "timeout"}
+        assert set(kwargs) == {"capture_output", "text", "input"}
         assert kwargs["capture_output"] is True
         return subprocess.CompletedProcess(argv, expected or 0, "original", "original error")
 
@@ -62,7 +62,7 @@ def test_actual_inherited_cli_bound_arguments_stdio_and_single_clock(
     assert result.stdout == ("世界\nnext\n" if spooled else "original")
     assert result.stderr == ("PRIVATE_ERROR\n" if spooled else "original error")
     assert case.state["cli"][0]["argv"] == (command, "PRIVATE_PAYLOAD")
-    clock.assert_called_once_with()
+    clock.assert_not_called()
 
 
 @pytest.mark.parametrize("read_fails", [False, True])
@@ -82,7 +82,7 @@ def test_original_timeout_identity_cause_and_byte_partial_output_survive_optiona
     if read_fails:
         monkeypatch.setattr(controller.os, "pread", Mock(side_effect=OSError("capture failed")))
     with pytest.raises(subprocess.TimeoutExpired) as caught:
-        controller._message_command(["PRIVATE"], 3, tmp_path)
+        controller._message_command(["PRIVATE"], tmp_path)
     assert caught.value is original and original.__cause__ is cause
     assert original.output == (b"old" if read_fails else b"PARTIAL\r\n")
     assert original.stderr == (b"old error" if read_fails else b"ERROR\r\n")
@@ -94,14 +94,14 @@ def test_completed_root_does_not_wait_for_descendant_pipe_eof_or_kill_descendant
     pidfile = tmp_path / "ordinary-child"
     code = """import subprocess,sys
 from pathlib import Path
-p=subprocess.Popen([sys.executable,"-I","-B","-c","import time;time.sleep(10)"])
+p=subprocess.Popen([sys.executable,"-I","-B","-c","import threading;threading.Event().wait()"])
 Path(sys.argv[1]).write_text(str(p.pid))
 sys.stdout.write("ROOT\\r\\n");sys.stdout.flush()
 sys.stderr.write("ERROR\\r\\n");sys.stderr.flush()
 """
     try:
         result = controller._message_command(
-            [sys.executable, "-I", "-B", "-c", code, str(pidfile)], 2, tmp_path
+            [sys.executable, "-I", "-B", "-c", code, str(pidfile)], tmp_path
         )
         child = psutil.Process(int(pidfile.read_text()))
         assert result.returncode == 0 and result.stdout == "ROOT\n" and result.stderr == "ERROR\n"
@@ -113,13 +113,6 @@ sys.stderr.write("ERROR\\r\\n");sys.stderr.flush()
             child.wait(timeout=3)
 
 
-def test_live_root_is_still_bounded_and_partial_output_is_bytes(tmp_path):
-    code = 'import sys,time;print("PARTIAL",flush=True);time.sleep(10)'
-    with pytest.raises(subprocess.TimeoutExpired) as caught:
-        controller._message_command([sys.executable, "-I", "-B", "-c", code], 0.3, tmp_path)
-    assert caught.value.output == b"PARTIAL\n" and caught.value.stderr == b""
-
-
 def test_incomplete_success_snapshot_cannot_be_accepted(monkeypatch, tmp_path):
     def run(argv, **kwargs):
         os.write(kwargs["stdout"].fileno(), b"complete")
@@ -128,4 +121,28 @@ def test_incomplete_success_snapshot_cannot_be_accepted(monkeypatch, tmp_path):
     monkeypatch.setattr(controller.subprocess, "run", run)
     monkeypatch.setattr(controller.os, "pread", lambda *args: b"")
     with pytest.raises(OSError, match="snapshot is incomplete"):
-        controller._message_command(["fixture"], 1, tmp_path)
+        controller._message_command(["fixture"], tmp_path)
+
+
+@pytest.mark.parametrize("ends", [False, True])
+def test_native_command_waits_for_input_echo_and_never_enters_after_terminal_end(monkeypatch, ends):
+    case = controller.Scenario.__new__(controller.Scenario)
+    writes = []
+    frames = iter(
+        [
+            {"text": "partial /ex", "fields": ["1", "0"]},
+            {"text": "❯\u00a0/exit", "fields": ["1", "1" if ends else "0"]},
+        ]
+    )
+    case.keys = lambda *args: writes.append(args)
+    case.wait_empty = lambda: None
+    case.screen = lambda: next(frames)
+    monkeypatch.setattr(controller.time, "sleep", lambda _: None)
+    if ends:
+        with pytest.raises(RuntimeError, match="ended before"):
+            case.native_command("/exit")
+    else:
+        case.native_command("/exit")
+    assert writes == [("type-native-command", "-l", "/exit")] + (
+        [] if ends else [("submit-native-command", "Enter")]
+    )

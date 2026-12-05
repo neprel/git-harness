@@ -19,6 +19,9 @@ import time
 import urllib.request
 from pathlib import Path
 
+sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
+from tests.native.opencode.readiness import wait_initial
+
 out = Path(os.environ["TASK013_EVIDENCE"])
 client = sys.argv[1]
 server = None
@@ -40,19 +43,19 @@ def request(url, body=None):
             data=None if body is None else json.dumps(body).encode(),
             headers={"Authorization": "Basic " + auth, "Content-Type": "application/json"},
         ),
-        timeout=5,
     ) as response:
         return json.load(response)
 
 
 def cli(args, environment):
+    if pid is not None and status is None and closed:
+        raise RuntimeError("TUI ended before required Core observation")
     return subprocess.run(
         [sys.executable, "-I", "-m", "git_harness", *args],
         env=environment,
         input="",
         capture_output=True,
         text=True,
-        timeout=12,
     )
 
 
@@ -82,8 +85,8 @@ def route(phase, sid, hydrate):
     temporary = command.with_suffix(".pending")
     temporary.write_text(json.dumps({"phase": phase, "sid": sid, "hydrate": hydrate}))
     temporary.replace(command)
-    deadline = time.monotonic() + 5
-    while time.monotonic() < deadline:
+    while True:
+        assert not closed, "TUI ended before route observation"
         path = out / "routes.jsonl"
         rows = [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
         assert not any("error" in row for row in rows), rows
@@ -111,13 +114,19 @@ def exercise(url, ids, target, environment):
     a, b, c, d = ids
     data = read_registration(target)
     assert data["opencode"]["session_id"] == a, data
-    enrolled = binding(target, data)
     first = (target.path.read_bytes(), (target.runtime_directory / "owners.json").read_bytes())
+    enrolled = binding(target, data)
     first_label = data["agent_id"]
     first_token = enrolled.owner.key.token
     first_endpoint = enrolled.responder
     caller = {**environment, "OPENCODE_PASSWORD": "unrelated-caller"}
-    check(target, a, caller)
+    wait_initial(
+        target,
+        data,
+        a,
+        first,
+        lambda: cli(["check", "--target", str(target.path), "--json"], caller),
+    )
     timer = cli(
         [
             "timer",
@@ -156,8 +165,8 @@ def exercise(url, ids, target, environment):
         result = cli(["message", "--target", str(target.path), text], caller)
         assert result.returncode == 0, (result.stdout, result.stderr)
         texts.append(text)
-        deadline = time.monotonic() + 12
-        while api.busy(a, Path.cwd(), 3) and time.monotonic() < deadline:
+        while api.busy(a, Path.cwd(), 3):
+            assert not closed, "TUI ended before reply completion"
             time.sleep(0.05)
         assert not api.busy(a, Path.cwd(), 3)
 
@@ -189,8 +198,8 @@ def exercise(url, ids, target, environment):
     report["root_delivery_texts"] = texts
     report["children_have_no_user_input"] = True
     route("unrelated", b, [b])
-    deadline = time.monotonic() + 10
-    while time.monotonic() < deadline:
+    while True:
+        assert not closed, "TUI ended before registration transition"
         current = read_registration(target)
         if current["opencode"]["session_id"] == b:
             break
@@ -201,8 +210,8 @@ def exercise(url, ids, target, environment):
     assert second.responder == first_endpoint and not read_workers(target, "timers")
     report["unrelated_root_new_owner_and_old_timer_clean"] = True
     route("return", a, [a])
-    deadline = time.monotonic() + 10
-    while time.monotonic() < deadline:
+    while True:
+        assert not closed, "TUI ended before registration transition"
         current = read_registration(target)
         if current["opencode"]["session_id"] == a:
             break
@@ -245,7 +254,7 @@ try:
         stderr=subprocess.DEVNULL,
     )
     assert (
-        select.select([server.stdout], [], [], 20)[0]
+        select.select([server.stdout], [], [])[0]
         and json.loads(server.stdout.readline())["url"] == url
     )
     a = request(
@@ -267,17 +276,16 @@ try:
     fcntl.ioctl(master, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
     drainer = threading.Thread(target=drain)
     drainer.start()
-    start = time.monotonic()
     exercised = False
     exit_typed = None
     entered = False
-    while time.monotonic() - start < 65:
+    while True:
         if not exercised and target.path.is_file():
             exercise(url, (a, b, c, d), target, env)
             exercised = True
+            exit_typed = len(transcript)
             os.write(master, b"/exit")
-            exit_typed = time.monotonic()
-        if exit_typed is not None and time.monotonic() - exit_typed > 0.5 and not entered:
+        if exit_typed is not None and b"/exit" in transcript[exit_typed:] and not entered:
             os.write(master, b"\r")
             entered = True
         waited, value = os.waitpid(pid, os.WNOHANG)
@@ -306,13 +314,15 @@ finally:
             os.waitpid(pid, 0)
     stop_io.set()
     if drainer:
-        drainer.join(timeout=2)
+        drainer.join()
     if master is not None:
         os.close(master)
     if server:
         server.stdin.close()
         try:
-            report["server_exit"] = server.wait(timeout=8)
+            report["server_exit"] = server.wait(
+                timeout=None if report.get("result") == "passed" else 8
+            )
         except subprocess.TimeoutExpired:
             report["forced_server"] = True
             server.terminate()

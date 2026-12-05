@@ -15,7 +15,7 @@ pytestmark = pytest.mark.integration
 def test_real_entrypoints_have_same_version_and_help(invocation):
     for option in ("--version", "--help"):
         result = subprocess.run(
-            [*invocation, option], env=dict(os.environ), capture_output=True, text=True, timeout=10
+            [*invocation, option], env=dict(os.environ), capture_output=True, text=True
         )
         assert result.returncode == 0 and "git-harness" in result.stdout
         assert not result.stderr
@@ -27,6 +27,5 @@ def test_entrypoint_preserves_cli_error_exit():
         env=dict(os.environ),
         capture_output=True,
         text=True,
-        timeout=10,
     )
     assert result.returncode == 2 and not result.stdout and "required" in result.stderr

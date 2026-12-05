@@ -52,7 +52,7 @@ def sources(workspace, processes):
 
     def end(child):
         child.terminate()
-        child.wait(timeout=5)
+        child.wait()
 
     return SimpleNamespace(
         target=target, adapters=adapters, register=register, end=end, children=children
@@ -421,7 +421,7 @@ def test_retained_enrollment_refuses_context_from_another_valid_boot(activation,
     session.register(target, native, adapter, 2)
     process = psutil.Process(native.owner.process.pid)
     process.terminate()
-    process.wait(timeout=3)
+    process.wait()
     child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     other = Adapter("other")

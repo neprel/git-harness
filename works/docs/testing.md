@@ -354,14 +354,11 @@ its exact Claude executable and Pi addon integrity metadata. `--native-client an
 selects its two maintained cases. See the
 [test instructions](../tests/native/antigravity/README.md) for explicit invocation.
 
-Current finite Antigravity allocations come from `antigravity_timing` in
-`tests/support/acceptance.py`; the two-case outer acceptance bound is763s. Positive
-controller messages/history reads use default15s and CLI wrappers20s. The first
-response hold uses the remaining controller deadline. This is test allocation,
-not changed product defaults, negative/polling timeouts, configured3s hooks,
-request quotas or functional assertions. Earlier accepted/failed records retain
-their original timing qualifications. See the linked test instructions and the
-current aggregate policy below.
+Functional Antigravity observations wait for the required state and release events.
+They have no per-step, CLI-wrapper, controller or capsule watchdog. The containing
+CI job has the hang watchdog. Product deadlines, hook/status budgets, the timer
+interval, request quotas, identity checks and functional outcomes stay unchanged.
+Deadline tests use controlled time or explicit I/O boundaries.
 
 
 Run only in private provisioned Linux ARM64 Docker with network `none` and syscall
@@ -461,7 +458,7 @@ pinned native versions, native Linux and native macOS. `Release` calls this same
 complete CI gate through its `verify` job before build/publication. These are the
 only two workflow files; there are no helper workflows or duplicate Release PR
 checks. The two functional native jobs use standard public runners:
-`ubuntu-24.04-arm` and `macos-15-intel`. Both normal CI and release calls select
+`ubuntu-24.04-arm` and `macos-15-intel`. Normal CI selects
 codex, claude, opencode, pi, antigravity and then the shared cycle, once each.
 Adapter nodes are deduplicated; the cycle is excluded from per-client dispatch.
 The twenty synthetic routes stay in the unchanged portable Python3.11/3.12/3.13
@@ -479,17 +476,19 @@ retained while remaining cases run, and the job fails overall. Missing required
 prerequisites/skips fail. Private Native state/raw transcripts are not uploaded;
 optional bounded diagnostics contain only controlled synthetic fixture views.
 
-Existing outer runner limits are Codex1134s, Claude1375s (all three cases),
-OpenCode415s, Pi643s, Antigravity763s (both cases), and cycle1542s: total5872s.
-Each outer limit already includes its nested controller/capsule/audit allowances;
-these are not counted again. Both jobs allow110min; Mac reserves12min for
-setup/build/upload after rounding the total up to98min. Per-operation default15s,
-CLI20s, cycle startup45s/completion20s/close35s and all functional predicates stay
-unchanged. Time budgets are finite fixture allowances, not native service SLAs.
+Both Native jobs retain their overall110-minute CI hang watchdog. Functional
+fixtures await required readiness, input echo, completion and normal lifecycle
+states without additional per-step, CLI-wrapper or aggregate expiry layers.
+Polling intervals only yield between observations. Product CLI/runtime deadlines
+and exact ownership, delivery, history and cleanup assertions remain in force.
+Finite TERM-to-KILL grace is reserved for emergency cleanup after failure.
 
-CI owns checks on PRs and main pushes. Release runs only for manual build-only
-dispatch or version tags, reusing CI once; it has no PR trigger. Both release paths
-execute required gates and produce tested artifacts; manual runs never publish.
+CI owns checks on PRs, main pushes and manual CI dispatch. Release verifies the
+latest trusted default-branch CI result for its exact commit (push or manual),
+including the current attempt and all thirteen required successful jobs. Missing,
+incomplete, failed or skipped gates block; an older green run cannot bypass a
+newer failure. Release records that run identity, then builds and tests the exact
+artifacts without executing the CI jobs again. Manual Release never publishes.
 The first1.0.0 automatic publication guard is preserved. The restored standard two-OS aggregate selection has source/portable
 verification; the separately accepted component/cycle runs below do not pretend
 to be one combined standard run. Final release gates must pass at their exact

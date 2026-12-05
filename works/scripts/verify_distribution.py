@@ -80,16 +80,13 @@ def main():
                 cwd=root,
                 env=env,
                 capture_output=True,
-                timeout=10,
             ).returncode
             != 0
         )
         commands = []
 
         def run(arguments):
-            result = subprocess.run(
-                arguments, cwd=root, env=env, capture_output=True, text=True, timeout=120
-            )
+            result = subprocess.run(arguments, cwd=root, env=env, capture_output=True, text=True)
             assert result.returncode == 0, result.stderr
             commands.append({"argv": [str(a) for a in arguments], "exit": result.returncode})
             return result.stdout

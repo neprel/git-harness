@@ -224,7 +224,6 @@ print(json.dumps(results))
             env=dict(os.environ),
             capture_output=True,
             text=True,
-            timeout=5,
         )
     if result.returncode:
         raise IsolationUnavailable("loopback/child confinement check failed")
@@ -264,7 +263,7 @@ def _run_traced(
     cwd: Path,
     trace: Path,
     strace: str | None,
-    timeout=20,
+    timeout=None,
 ) -> subprocess.CompletedProcess:
     from tests.support.workspace import Processes, Workspace
 
@@ -325,7 +324,6 @@ def verify_audit(*, environment: dict[str, str], cwd: Path, strace: str) -> dict
             cwd=cwd,
             trace=trace,
             strace=strace,
-            timeout=5,
         )
         if result.returncode != 0 or result.stdout.strip() != b"GIT_HARNESS_AUDIT_CONTROL":
             raise IsolationUnavailable("syscall audit positive control failed")
@@ -347,7 +345,7 @@ def run_audited_client(
     cwd: Path,
     trace: Path,
     strace: str | None,
-    timeout=20,
+    timeout=None,
 ) -> subprocess.CompletedProcess:
     verify_isolation()
     if sys.platform == "darwin":

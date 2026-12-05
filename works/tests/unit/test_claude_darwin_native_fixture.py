@@ -10,7 +10,6 @@ import psutil
 import pytest
 
 from tests.native.claude import channel_controller, channel_darwin
-from tests.support.acceptance import claude_timing
 
 pytestmark = pytest.mark.unit
 
@@ -126,7 +125,7 @@ def test_actual_ordinary_python_status_is_not_inferred_from_nonchild_wait(status
         observer = channel_darwin.OriginalTimerExit(
             {"pid": process.pid, "created_at": psutil.Process(process.pid).create_time()}
         )
-        process.communicate(b"x", timeout=3)
+        process.communicate(b"x")
         assert process.returncode == status
         if status:
             with pytest.raises(AssertionError, match="zero status"):
@@ -228,15 +227,3 @@ def test_functional_report_preserves_required_end_facts_without_fabricated_sende
         assert report["kernel_exit_order"] == "not inferred"
         assert "original_worker_signalled_by_hook" not in report
         assert "hook_exit_zero_before_parent" not in report
-
-
-def test_selected_three_case_timing_and_hold_overlap_preserve_exact_path():
-    ordinary, imported, channels = [
-        claude_timing(case) for case in ("ordinary", "imported", "channels")
-    ]
-    assert [item["controller"] for item in (ordinary, imported, channels)] == [530, 380, 294]
-    assert [item["capsule"] for item in (ordinary, imported, channels)] == [548, 398, 314]
-    assert [item["provider_hold"] for item in (ordinary, imported, channels)] == [63, 20, 97]
-    assert {item["runner"] for item in (ordinary, imported, channels)} == {1375}
-    with pytest.raises(ValueError):
-        claude_timing("extra-view")

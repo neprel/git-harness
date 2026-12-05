@@ -34,7 +34,6 @@ def test_exact_file_handoff_without_completion_or_parent_mutation(workspace, nam
         env=prepared.environment,
         capture_output=True,
         text=True,
-        timeout=5,
     )
     assert completed.returncode == 0, completed.stderr
     assert json.loads(completed.stdout) == {
@@ -54,7 +53,6 @@ def test_invalid_selection_does_not_fall_back_to_native_defaults(workspace, valu
         env=environment,
         capture_output=True,
         text=True,
-        timeout=5,
     )
     assert completed.returncode != 0 and not completed.stdout
     assert list(workspace.work.iterdir()) == []

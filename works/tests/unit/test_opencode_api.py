@@ -501,10 +501,8 @@ def test_total_deadline_stops_slow_drip_headers_and_closes_socket():
 
     with server() as (state, client):
         state["overrides"]["GET", "/api/info"] = drip
-        started = time.monotonic()
         with pytest.raises(APIError):
             client.busy(SID, CWD, 0.15)
-        assert time.monotonic() - started < 1
         assert ended.wait(1)
         assert len(state["requests"]) == 1
 

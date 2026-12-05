@@ -149,7 +149,6 @@ def test_real_broken_pipe_does_not_change_original_process_failure_exit():
             [sys.executable, "-I", "-B", "-c", script, str(PRODUCT)],
             stdout=write,
             stderr=subprocess.PIPE,
-            timeout=5,
         )
     finally:
         os.close(write)

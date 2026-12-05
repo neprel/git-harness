@@ -32,7 +32,6 @@ for hostname in sys.argv[3:]:
         cwd=cwd,
         stdin=subprocess.DEVNULL,
         capture_output=True,
-        timeout=5,
     )
     assert result.returncode == 0, "child canonical-name verified TLS mock is unavailable"
     return {"child_tls": "verified", "hostnames": list(hostnames), "http_requests": 0}
@@ -114,7 +113,7 @@ def certificates(folder, *, hostnames=(HOST,)):
         ],
     ]
     for command in commands:
-        subprocess.run([openssl, *command], check=True, capture_output=True, timeout=15)
+        subprocess.run([openssl, *command], check=True, capture_output=True)
     for name in ("ca.key", "server.key"):
         (folder / name).chmod(0o600)
     return folder / "ca.pem", folder / "server.pem", folder / "server.key"

@@ -23,9 +23,8 @@ pytestmark = pytest.mark.integration
 PROGRAM = Path(__file__).resolve().parents[1] / "support/watcher_program.py"
 
 
-def until(predicate, timeout=5):
-    deadline = time.monotonic() + timeout
-    while time.monotonic() < deadline:
+def until(predicate):
+    while True:
         value = predicate()
         if value:
             return value
@@ -136,7 +135,7 @@ def test_foreground_actual_hidden_moves_exclusions_and_ctrl_c(watcher):
         )
     )
     process.send_signal(signal.SIGINT)
-    stdout, stderr = process.communicate(timeout=5)
+    stdout, stderr = process.communicate()
     assert process.returncode == 0 and watcher.records() == []
     assert "Inspect 世界" not in stdout.decode() + stderr.decode()
     assert all(entry["message"].get("message") == "Inspect 世界" for entry in watcher.captured())
@@ -148,13 +147,13 @@ def test_foreground_actual_hidden_moves_exclusions_and_ctrl_c(watcher):
 
 def test_background_preserves_original_cwd_and_returns_existing_equivalent_worker(watcher):
     parent = watcher.start("--background", "--name", "first")
-    stdout, stderr = parent.communicate(timeout=5)
+    stdout, stderr = parent.communicate()
     assert parent.returncode == 0, stderr.decode()
     record = watcher.records()[0]
     assert record["pid"] != parent.pid and record["cwd"] == str(watcher.tasks.parent)
     assert str(record["pid"]) in stdout.decode() and record["id"] in stdout.decode()
     duplicate = watcher.start("-b", "--name", "other")
-    duplicate_out, duplicate_err = duplicate.communicate(timeout=5)
+    duplicate_out, duplicate_err = duplicate.communicate()
     assert duplicate.returncode == 0, duplicate_err.decode()
     assert len(watcher.records()) == 1 and record["id"] in duplicate_out.decode()
     (watcher.tasks / "relative.md").write_text("observed from caller cwd")
@@ -185,7 +184,7 @@ def test_uncertain_actual_admission_exits_once_without_retry(watcher):
     process = watcher.start()
     until(watcher.records)
     (watcher.tasks / "one.md").write_text("one uncertain payload")
-    process.communicate(timeout=5)
+    process.communicate()
     assert process.returncode == 5 and len(watcher.captured()) == 1
     assert watcher.records() == []
 
@@ -196,7 +195,7 @@ def test_failed_initialization_has_no_worker(watcher, background, state, code):
     watcher.state(**state)
     options = ["--unavailable-timeout", "0"] + (["--background"] if background else [])
     process = watcher.start(*options)
-    process.communicate(timeout=5)
+    process.communicate()
     assert process.returncode == code and watcher.records() == []
 
 
@@ -219,7 +218,7 @@ def test_owner_change_ends_worker_without_admitting_pending_batch(watcher):
     data = read_registration(watcher.target)
     data["agent_id"] = "new-owner"
     atomic_json(watcher.target.path, data)
-    process.communicate(timeout=5)
+    process.communicate()
     assert process.returncode == 6 and watcher.captured() == [] and watcher.records() == []
 
 
@@ -257,7 +256,7 @@ def test_explicit_log_appends_once_and_does_not_record_default_message(
     log.write_text("preserved prefix\n")
     process = watcher.start("--log-file", str(log), *(["--background"] if background else []))
     if background:
-        stdout, stderr = process.communicate(timeout=5)
+        stdout, stderr = process.communicate()
         assert process.returncode == 0, stderr.decode()
         assert "PID" in stdout.decode()
     until(watcher.records)
@@ -265,7 +264,7 @@ def test_explicit_log_appends_once_and_does_not_record_default_message(
     until(watcher.captured)
     stop_workers(watcher.target, 2)
     if not background:
-        process.communicate(timeout=5)
+        process.communicate()
         assert process.returncode == 0
     content = log.read_text()
     assert content.startswith("preserved prefix\n")
@@ -279,7 +278,7 @@ def test_foreground_failure_is_logged_once_and_never_retried(watcher, workspace)
     process = watcher.start("--log-file", str(log))
     until(watcher.records)
     (watcher.tasks / "one.md").write_text("one attempt")
-    _, stderr = process.communicate(timeout=5)
+    _, stderr = process.communicate()
     assert process.returncode == 5 and len(watcher.captured()) == 1
     assert log.read_text().count("delivery_uncertain:") == 1
     assert stderr.decode().count("delivery_uncertain:") == 1
@@ -308,7 +307,7 @@ def test_only_own_log_is_automatically_excluded_and_reported(watcher, background
     )
     parent_stdout = b""
     if background:
-        parent_stdout, stderr = process.communicate(timeout=5)
+        parent_stdout, stderr = process.communicate()
         assert process.returncode == 0, stderr.decode()
         assert stderr.decode().count("excluding own log:") == 1
     until(watcher.records)
@@ -320,7 +319,7 @@ def test_only_own_log_is_automatically_excluded_and_reported(watcher, background
     assert not any(value.get("path") == "tasks/own.log" for value in changes(watcher))
     stop_workers(watcher.target, 2)
     if not background:
-        _, stderr = process.communicate(timeout=5)
+        _, stderr = process.communicate()
         assert process.returncode == 0
         assert stderr.decode().count("excluding own log:") == 1
     assert own_log.read_text().count("excluding own log:") == 1
@@ -348,7 +347,7 @@ def test_quiet_still_reports_own_log_exclusion_once(watcher):
     process = watcher.start("--quiet", "--log-file", str(log))
     until(watcher.records)
     stop_workers(watcher.target, 2)
-    stdout, stderr = process.communicate(timeout=5)
+    stdout, stderr = process.communicate()
     assert process.returncode == 0 and stdout == b""
     assert stderr.decode().count("excluding own log:") == 1
     assert log.read_text().count("excluding own log:") == 1

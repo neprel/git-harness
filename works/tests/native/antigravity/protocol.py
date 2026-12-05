@@ -11,10 +11,10 @@ import threading
 import time
 from contextlib import contextmanager
 from datetime import UTC, datetime
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from urllib.parse import urlsplit
 
-from tests.support.acceptance import antigravity_timing
+from tests.support.offline_provider import OfflineProvider
 
 SEED = "TASK026_NATIVE_CONTEXT_SEED"
 REPLY = "TASK026_NATIVE_CONTEXT_REPLY"
@@ -161,10 +161,6 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, *_):
         pass
 
-    def setup(self):
-        super().setup()
-        self.connection.settimeout(2)
-
     def answer(self, status, value, kind="application/json"):
         raw = value if isinstance(value, bytes) else json.dumps(value).encode()
         self.send_response(status)
@@ -270,11 +266,7 @@ class Handler(BaseHTTPRequestHandler):
                     main_turn = turn
                 if turn == 0 and not self.server.checkpoint_only:
                     self.server.first_blocked.set()
-                    self.refusal_guard = 9  # Existing first-response barrier expiry.
-                    if not self.server.release_first.wait(
-                        max(0, self.server.deadline - time.monotonic())
-                    ):
-                        raise ValueError
+                    self.server.release_first.wait()
                     self.server.first_blocked.clear()
                 replies = (
                     (REPLY, IDLE_REPLY, REPLY, IDLE_REPLY)
@@ -308,8 +300,8 @@ class Handler(BaseHTTPRequestHandler):
 @contextmanager
 def fixture(sender, *, checkpoint_only=False, delivery_only=False):
     assert not (checkpoint_only and delivery_only)
-    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
-    server.daemon_threads = True
+    server = OfflineProvider((), max_body=1024**2, max_requests=8)
+    server.RequestHandlerClass = Handler
     server.checkpoint_only = checkpoint_only
     server.main_limit = 4 if checkpoint_only else 5 if delivery_only else 6
     server.budget = threading.Lock()
@@ -320,12 +312,6 @@ def fixture(sender, *, checkpoint_only=False, delivery_only=False):
     server.last_refusal = {}
     server.refused, server.first_blocked = threading.Event(), threading.Event()
     server.release_first = threading.Event()
-    server.deadline = (
-        time.monotonic()
-        + antigravity_timing(checkpoint_only=checkpoint_only, delivery_only=delivery_only)[
-            "controller"
-        ]
-    )
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
@@ -334,4 +320,4 @@ def fixture(sender, *, checkpoint_only=False, delivery_only=False):
         server.release_first.set()
         server.shutdown()
         server.server_close()
-        thread.join(timeout=2)
+        thread.join()

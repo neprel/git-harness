@@ -11,10 +11,6 @@ import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from tests.support.acceptance import claude_timing
-
-TIMING = claude_timing("ordinary")
-
 PAYLOAD = "TASK012_CORE_世界\nexact second line"
 FIXED = "TASK012_FIXED_REPLY"
 
@@ -243,8 +239,7 @@ def exercise(request, monkeypatch, output, root):
                 return reject(self, 400, "unknown_fixed_request_shape")
             if kind == "main":
                 (output / "main-seen").touch()
-                end = time.monotonic() + TIMING["provider_hold"]
-                while not (output / "allow-response").exists() and time.monotonic() < end:
+                while not (output / "allow-response").exists():
                     time.sleep(0.05)
                 if not (output / "allow-response").exists():
                     return reject(self, 504, "finite_busy_check_gate_expired")
@@ -297,7 +292,6 @@ def exercise(request, monkeypatch, output, root):
                         cwd=workspace.work,
                         trace=output / "owned.trace",
                         strace=None if mac else "/usr/bin/strace",
-                        timeout=TIMING["capsule"],
                     )
                 except subprocess.TimeoutExpired as error:
                     report["audited_timed_out"] = True

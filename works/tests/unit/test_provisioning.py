@@ -110,8 +110,8 @@ def test_download_checksum_and_private_artifact_creation(tmp_path, monkeypatch):
     import urllib.request
 
     @contextmanager
-    def fake_response(url, timeout):
-        assert url == "https://example.invalid/pinned" and timeout == 20
+    def fake_response(url):
+        assert url == "https://example.invalid/pinned"
         yield io.BytesIO(b"synthetic archive")
 
     monkeypatch.setattr(urllib.request, "urlopen", fake_response)

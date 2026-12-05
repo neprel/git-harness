@@ -26,7 +26,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="as-actionlint-") as temporary:
         root = Path(temporary)
         url = f"https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_{target}.tar.gz"
-        with urlopen(url, timeout=30) as response:
+        with urlopen(url) as response:
             data = response.read(10 * 1024**2)
         if hashlib.sha256(data).hexdigest() != digest:
             raise ValueError("actionlint archive checksum mismatch")
@@ -41,7 +41,7 @@ def main():
             binary.chmod(0o700)
         files = sorted(Path("../.github/workflows").glob("*.yml"))
         return subprocess.run(
-            [str(binary), "-shellcheck=", "-pyflakes=", *map(str, files)], timeout=30
+            [str(binary), "-shellcheck=", "-pyflakes=", *map(str, files)]
         ).returncode
 
 

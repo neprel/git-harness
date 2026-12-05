@@ -369,56 +369,9 @@ def main(argv=None):
             workspace.environment["PYTEST_DISABLE_PLUGIN_AUTOLOAD"] = "1"
             workspace.work = ROOT
             owned = Processes(workspace)
-            timeout = 120
-            if (
-                not args.isolation_only
-                and args.client == "codex"
-                and args.suite in {"acceptance", "adapter"}
-            ):
-                from tests.support.acceptance import codex_timing
-
-                timeout = codex_timing()["runner"]
-            if (
-                not args.isolation_only
-                and args.client == "antigravity"
-                and args.suite in {"acceptance", "adapter"}
-            ):
-                from tests.support.acceptance import antigravity_timing
-
-                checkpoint = antigravity_timing(checkpoint_only=True)
-                delivery = antigravity_timing(delivery_only=True)
-                timeout = checkpoint["capsule"] + delivery["capsule"] + checkpoint["default"]
-            if (
-                not args.isolation_only
-                and args.client == "opencode"
-                and args.suite in {"acceptance", "adapter"}
-            ):
-                from tests.support.acceptance import opencode_timing
-
-                timeout = opencode_timing()["runner"]
-            if (
-                not args.isolation_only
-                and args.client == "pi"
-                and args.suite in {"acceptance", "adapter"}
-            ):
-                from tests.support.acceptance import pi_timing
-
-                timeout = pi_timing()["runner"]
-            if (
-                not args.isolation_only
-                and args.client == "claude"
-                and args.suite in {"acceptance", "adapter"}
-            ):
-                from tests.support.acceptance import claude_timing
-
-                timeout = claude_timing()["runner"]
-            if not args.isolation_only and args.suite == "cycle":
-                from tests.support.acceptance import cycle_timing
-
-                timeout = cycle_timing()["runner"]
             if sys.platform == "darwin":
                 try:
-                    result = owned.capture(confined, timeout=timeout)
+                    result = owned.capture(confined)
                 except (IsolationUnavailable, OSError, subprocess.TimeoutExpired, ValueError):
                     if (
                         args.report
@@ -436,7 +389,7 @@ def main(argv=None):
                 return result.returncode
             process = owned.spawn(confined)
             try:
-                out, err = process.communicate(timeout=timeout)
+                out, err = process.communicate()
                 sys.stdout.write(out.decode(errors="replace"))
                 sys.stderr.write(err.decode(errors="replace"))
                 return process.returncode

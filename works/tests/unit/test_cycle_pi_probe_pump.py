@@ -119,15 +119,4 @@ def test_probe_keeps_global_remaining_budget_without_reset(monkeypatch, tmp_path
 
     monkeypatch.setitem(module.HARNESSES, "pi", SimpleNamespace(probe=probe))
     assert case.receiving_idle(SimpleNamespace(harness="pi"))
-    assert len(requests) == 1 and 0 < requests[0].timeout <= 0.5 and case.deadline == deadline
-
-
-def test_expired_budget_invokes_no_probe_or_pump(monkeypatch, tmp_path):
-    case, pumps = fixture_case(tmp_path, threading.Event())
-    case.deadline = time.monotonic() - 1
-    monkeypatch.setitem(
-        module.HARNESSES, "pi", SimpleNamespace(probe=lambda request: pytest.fail("probe"))
-    )
-    with pytest.raises(TimeoutError):
-        case.receiving_idle(SimpleNamespace(harness="pi"))
-    assert not pumps
+    assert len(requests) == 1 and requests[0].timeout == 15 and case.deadline == deadline

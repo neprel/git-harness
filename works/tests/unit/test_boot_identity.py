@@ -39,7 +39,6 @@ def test_current_os_boot_identity_is_stable_in_minimal_path(workspace):
         env=workspace.environment,
         capture_output=True,
         text=True,
-        timeout=5,
         check=True,
     )
     assert result.stdout.strip() == local_boot()
@@ -95,7 +94,6 @@ print(owner is not None and alive is True)
         env=workspace.environment,
         capture_output=True,
         text=True,
-        timeout=5,
         check=True,
     )
     assert result.stdout.strip() == "True"

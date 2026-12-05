@@ -33,7 +33,7 @@ def test_current_installed_guard_dispatches_prime_without_writes(workspace):
     before = tree(workspace.root)
     verify_invocation(invocation, workspace.work)
     result = subprocess.run(
-        (*invocation, "prime"), cwd=workspace.work, capture_output=True, text=True, timeout=15
+        (*invocation, "prime"), cwd=workspace.work, capture_output=True, text=True
     )
     assert result.returncode == 0 and "# Git Harness" in result.stdout and not result.stderr
     assert len(result.stdout.split()) <= 200 and tree(workspace.root) == before
@@ -64,7 +64,6 @@ def test_guard_mismatch_refuses_before_initialization_side_effects(workspace, ch
         cwd=workspace.work,
         capture_output=True,
         text=True,
-        timeout=15,
     )
     assert result.returncode == 4 and result.stdout == ""
     assert "installation_changed" in result.stderr and tree(workspace.root) == before
@@ -87,7 +86,6 @@ def test_guard_ignores_shadow_module_in_cwd_and_pythonpath(workspace, monkeypatc
         env=environment,
         capture_output=True,
         text=True,
-        timeout=15,
     )
     assert result.returncode == 0 and result.stdout.strip() == f"git-harness {__version__}"
     assert not result.stderr and not sentinel.exists()
@@ -106,7 +104,6 @@ def test_missing_distribution_fails_before_dispatch_in_clean_environment(workspa
         cwd=workspace.work,
         capture_output=True,
         text=True,
-        timeout=15,
     )
     assert smoke.returncode == 0 and not smoke.stderr
     assert Path(smoke.stdout.strip()) == fresh
@@ -128,7 +125,6 @@ def test_missing_distribution_fails_before_dispatch_in_clean_environment(workspa
         cwd=workspace.work,
         capture_output=True,
         text=True,
-        timeout=15,
     )
     assert result.returncode == 4 and "installation_changed" in result.stderr
     assert not result.stdout and tree(workspace.work) == before

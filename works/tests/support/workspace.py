@@ -66,7 +66,9 @@ class Processes:
         self.children.append(process)
         return process
 
-    def capture(self, argv: list[str], *, timeout: float) -> subprocess.CompletedProcess:
+    def capture(
+        self, argv: list[str], *, timeout: float | None = None
+    ) -> subprocess.CompletedProcess:
         """Bound root wait independently of descendant stdio; not a cleanup receipt."""
         failure = None
         try:

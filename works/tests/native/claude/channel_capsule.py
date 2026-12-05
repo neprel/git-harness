@@ -16,7 +16,6 @@ from tests.native.claude import channel_fixture
 from tests.native.claude.channel_tls import certificates, verify_mock
 from tests.native.claude.channel_trace import lifecycle_ordering
 from tests.native.claude.failure_projection import observe_timeout
-from tests.support.acceptance import claude_timing
 
 PIN = "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
 
@@ -245,7 +244,6 @@ def exercise(request, monkeypatch, output, root):
                     cwd=workspace.work,
                     trace=output / "channel.trace",
                     strace=None if mac else str(wrapper),
-                    timeout=claude_timing("channels")["capsule"],
                 )
                 output.joinpath("controller.stdout").write_bytes(result.stdout)
                 output.joinpath("controller.stderr").write_bytes(result.stderr)
@@ -287,7 +285,7 @@ def exercise(request, monkeypatch, output, root):
         if proxy is not None:
             proxy.shutdown()
             proxy.server_close()
-            proxy_thread.join(timeout=3)
+            proxy_thread.join()
         report["proxy_rejections"] = proxy_rows
         if mac and report.get("result") == "failed":
             with suppress(Exception):

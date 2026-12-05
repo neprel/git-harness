@@ -196,7 +196,7 @@ def stale_local_owner(context, processes, *, foreign_boot=False):
     previous = session.register(
         target, session.NativeSession("alpha", "A", target.launch_directory, owner=owner), a, 1
     )
-    child.wait(timeout=2)
+    child.wait()
     if foreign_boot:
         proofs = session._proofs(target)
         proofs[session._digest(previous)]["boot"] = "os-boot-v1:" + "0" * 64

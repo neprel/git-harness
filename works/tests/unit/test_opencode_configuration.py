@@ -58,7 +58,7 @@ def test_native_startup_resolver_uses_own_environment_and_creates_nothing(worksp
         "GIT_HARNESS_FILE": "record",
     }
     completed = subprocess.run(
-        command, cwd=workspace.work, env=environment, capture_output=True, text=True, timeout=5
+        command, cwd=workspace.work, env=environment, capture_output=True, text=True
     )
     assert completed.returncode == 0 and not completed.stderr, completed.stderr
     assert json.loads(completed.stdout) == {
@@ -72,7 +72,7 @@ def test_native_startup_resolver_uses_own_environment_and_creates_nothing(worksp
         helper_invocation(invocation, "unrecognized")
     environment["GIT_HARNESS_DIR"] = "../outside"
     completed = subprocess.run(
-        command, cwd=workspace.work, env=environment, capture_output=True, text=True, timeout=5
+        command, cwd=workspace.work, env=environment, capture_output=True, text=True
     )
     assert completed.returncode != 0 and not completed.stdout
     assert list(workspace.work.iterdir()) == []

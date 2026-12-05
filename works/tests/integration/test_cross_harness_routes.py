@@ -197,7 +197,7 @@ def test_real_core_source_codec_to_destination_codec(routes, source, destination
     assert meaningful(observed.events) == meaningful(values, source)
     native = observed.session
     child.terminate()
-    child.wait(timeout=5)
+    child.wait()
     register(target, replace(native, history_context=None), adapters[source], 5, adapters=adapters)
     before = store.snapshot()
     source_bytes = native.history_path.read_bytes() if native.history_path else dict(payloads)
@@ -288,7 +288,7 @@ def register_ended_model(target, native, adapters, processes):
         adapters=adapters,
     )
     child.terminate()
-    child.wait(timeout=5)
+    child.wait()
 
 
 def test_two_complete_core_codec_cycles_reuse_prefix_without_duplicates(routes, processes):
@@ -381,7 +381,7 @@ def test_nested_histories_and_foreground_background_cleanup_are_independent(rout
         peer_index = second[1].index_path.read_bytes()
         peer_events = second[1].snapshot().events
         assert stop_workers(first[0], 3) == [report["id"]]
-        foreground.wait(timeout=3)
+        foreground.wait()
         assert read_workers(first[0], "watchers") == []
         assert read_workers(second[0], "watchers"), (
             request.launch_directory / "worker.log"

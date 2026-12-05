@@ -67,7 +67,7 @@ def test_installed_guarded_helper_refuses_bad_mode_without_native_spawn(launch_r
     plan = launch.plan(launch_request)
     argv = (*plan.argv[:-1], "invalid-mode")
     result = subprocess.run(
-        argv, env=plan.environment, cwd=plan.cwd, capture_output=True, text=True, timeout=5
+        argv, env=plan.environment, cwd=plan.cwd, capture_output=True, text=True
     )
     assert result.returncode == 1 and result.stdout == ""
     assert "unverified" in result.stderr and "Traceback" not in result.stderr

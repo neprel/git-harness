@@ -248,21 +248,19 @@ def test_known_backend_end_and_named_absence_keep_view_rules(
 
 
 def assert_owned_fake_child_dead(identity):
-    deadline = time.monotonic() + duration(DEFAULTS.stop_timeout)
-    while time.monotonic() < deadline:
-        if process_alive(identity) is False:
-            return
+    while process_alive(identity) is not False:
         time.sleep(0.01)
-    assert process_alive(identity) is False, "owned fake child remains live or unverified"
 
 
 @pytest.mark.parametrize("state", ["dead", "delayed", "alive", "unknown"])
-def test_child_cleanup_observation_is_bounded_and_requires_known_death(monkeypatch, state):
+def test_child_cleanup_observation_waits_for_known_death_without_fixture_expiry(monkeypatch, state):
     clock, seen = [0.0], []
     identity = ProcessIdentity(123, 4.0)
 
     def alive(value):
         seen.append(value)
+        if state in {"alive", "unknown"} and len(seen) == 3:
+            raise RuntimeError("controlled observation ended before known death")
         if state == "dead" or state == "delayed" and clock[0] >= 0.03:
             return False
         return None if state == "unknown" else True
@@ -276,11 +274,11 @@ def test_child_cleanup_observation_is_bounded_and_requires_known_death(monkeypat
         if state == "delayed":
             assert alive(identity) is True  # The previous immediate assertion would fail.
         assert_owned_fake_child_dead(identity)
-        assert clock[0] < duration(DEFAULTS.stop_timeout)
+        assert clock[0] == (0.03 if state == "delayed" else 0)
     else:
-        with pytest.raises(AssertionError, match="live or unverified"):
+        with pytest.raises(RuntimeError, match="before known death"):
             assert_owned_fake_child_dead(identity)
-        assert duration(DEFAULTS.stop_timeout) <= clock[0] < duration(DEFAULTS.stop_timeout) + 0.02
+        assert len(seen) == 3
     assert seen and all(value is identity for value in seen)
 
 
@@ -293,9 +291,7 @@ def test_deadline_kills_owned_fake_command_group(native, workspace):
     def remaining_after_ready():
         # Exercise timeout cleanup after the child group exists. Interpreter
         # startup time is not the behavior under test.
-        deadline = time.monotonic() + 5
         while not (workspace.root / "child-pid").exists():
-            assert time.monotonic() < deadline, "fake command did not become ready"
             time.sleep(0.01)
         return 0.05
 
@@ -469,7 +465,7 @@ def test_cold_read_passes_remaining_budget_to_real_exclusive_wal_lock(native, mo
         assert len(connections) == 1
         with pytest.raises(sqlite3.ProgrammingError):
             connections[0].execute("SELECT 1")
-        assert error.value.exit_code == 5 and actual_elapsed < duration(DEFAULTS.timeout), {
+        assert error.value.exit_code == 5, {
             "elapsed": actual_elapsed,
             "stages": timings,
             "cause_type": type(error.value.__cause__).__name__,

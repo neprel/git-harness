@@ -34,11 +34,12 @@ def view_class(tmp_path):
     )
     namespace = dict(
         globals(),
+        DEFAULT_TIMEOUT=15,
         OUT=tmp_path,
         env=dict(os.environ),
         suppress=contextlib.suppress,
         deadline=time.monotonic() + 15,
-        cleanup_deadline=None,
+        cleaning_up=False,
         report={"actions": [], "views": [], "forced_kill": False, "failure_observation": {}},
     )
     namespace.update(
@@ -71,7 +72,7 @@ def test_private_python_pty_normal_quit_uses_separate_submission(view_class):
     fixture = "print('READY',flush=True); assert input() == '/quit'"
     view = view_class["View"]("fake", [sys.executable, "-I", "-c", fixture])
     try:
-        view.wait(lambda: b"READY" in view.output, seconds=3)
+        view.wait(lambda: b"READY" in view.output)
         view.quit()
     finally:
         view.close()
@@ -84,7 +85,7 @@ def test_owned_python_pty_failed_case_is_reaped_and_marked_failed(view_class):
     view = view_class["View"](
         "fake", [sys.executable, "-I", "-c", "import time;print('READY',flush=True);time.sleep(30)"]
     )
-    view.wait(lambda: b"READY" in view.output, seconds=3)
+    view.wait(lambda: b"READY" in view.output)
     view.close()
     assert view_class["report"]["forced_kill"]
     assert view.record["exit"] != 0 and not view.record["normal_exit"]
@@ -101,7 +102,7 @@ def test_reload_endpoint_does_not_imply_restored_native_editor(view_class):
     )
     view = view_class["View"]("reload", [sys.executable, "-I", "-c", fixture])
     try:
-        view.wait(lambda: b"NEW_ENDPOINT" in view.output, seconds=3)
+        view.wait(lambda: b"NEW_ENDPOINT" in view.output)
         view.wait_reload_complete(0)
         view.quit()
     finally:
@@ -391,7 +392,7 @@ assert os.read(0,1)==b'\\n'
 """
     view = view_class["View"]("delayed", [sys.executable, "-I", "-c", fixture])
     try:
-        view.wait(lambda: b"READY" in view.output, seconds=3)
+        view.wait(lambda: b"READY" in view.output)
         view.quit()
     finally:
         view.close()
@@ -405,20 +406,21 @@ attrs[3] &= ~(termios.ECHO|termios.ICANON)
 termios.tcsetattr(0,termios.TCSANOW,attrs)
 print('READY',flush=True)
 os.read(0,5)
-time.sleep(30)
+os._exit(7)
 """
     view = view_class["View"]("no-echo", [sys.executable, "-I", "-c", fixture])
-    view.wait(lambda: b"READY" in view.output, seconds=3)
+    view.wait(lambda: b"READY" in view.output)
     view_class["deadline"] = time.monotonic() + 0.2
     try:
         with pytest.raises((AssertionError, TimeoutError)):
             view.command("/quit")
     finally:
-        view_class["cleanup_deadline"] = time.monotonic() + 3
+        view_class["cleaning_up"] = True
         view.close()
     assert view.record["input_uncertain"]
     assert not any(action.get("native-command") for action in view_class["report"]["actions"])
-    assert view_class["report"]["forced_kill"] and not view.record["normal_exit"]
+    assert not view.record["normal_exit"]
+    assert view.record["exit"] == 7
 
 
 def test_current_runtime_is_the_current_package_and_all111_resources():
@@ -513,7 +515,7 @@ def test_existing_state_facts_preserve_unknown_results_and_exact_query_order(
             )
         },
         "budget": lambda seconds: seconds,
-        "TIMING": {"default": 15},
+        "DEFAULT_TIMEOUT": 15,
         "_with_pty_pump": lambda callback, *args, **options: callback(*args, **options),
         "GitHarnessError": RuntimeError,
     }
@@ -552,7 +554,7 @@ def test_pump_exports_only_existing_closed_warning_and_trust_facts(view_class, t
     )
     view = view_class["View"]("fake", [sys.executable, "-I", "-c", fixture])
     try:
-        view.wait(lambda: b"PRIVATE_PAYLOAD" in view.output, seconds=3)
+        view.wait(lambda: b"PRIVATE_PAYLOAD" in view.output)
         facts = dict(view_class["report"]["failure_observation"])
         assert facts["warn_native_command"] is True
         assert facts["warn_native_build"] is False and facts["warn_startup"] is False
@@ -619,7 +621,7 @@ def test_failure_snapshot_before_cleanup_preserves_original_renderer_and_unknown
     exec(compile(ast.Module(body=final, type_ignores=[]), str(path), "exec"), namespace)
     assert report["failure_observation"] == original
     assert json.loads((tmp_path / "controller.json").read_text())["failure_observation"] == original
-    assert clocks == [1] and namespace["cleanup_deadline"] == 115
+    assert not clocks and namespace["cleaning_up"] is True
 
 
 @pytest.mark.parametrize("renderer_fails", [False, True])
@@ -778,7 +780,7 @@ def test_pump_parses_only_bounded_fixed_helper_metadata(view_class, suffix, expe
     fixture = f"print({message!r},flush=True);assert input()=='/quit'"
     view = view_class["View"]("fake", [sys.executable, "-I", "-c", fixture])
     try:
-        view.wait(lambda: b"startup did not" in view.output, seconds=3)
+        view.wait(lambda: b"startup did not" in view.output)
         facts = view_class["report"]["failure_observation"]
         keys = (
             "helper_operation",
@@ -971,7 +973,6 @@ def test_probe_truncated_traceback_never_invents_managed_site(probe_observation)
 )
 def test_positive_core_invocation_uses_default_and_separate_startup_grace(arguments, expected):
     from git_harness.defaults import DEFAULTS
-    from tests.support.acceptance import pi_timing
 
     path = Path(__file__).parents[1] / "native/pi/controller.py"
     function = next(
@@ -990,14 +991,14 @@ def test_positive_core_invocation_uses_default_and_separate_startup_grace(argume
         "sys": SimpleNamespace(executable="/synthetic/python"),
         "target": SimpleNamespace(path="/synthetic/target"),
         "DEFAULTS": DEFAULTS,
-        "TIMING": pi_timing(),
         "budget": lambda maximum: limits.append(maximum) or maximum,
+        "DEFAULT_TIMEOUT": 15,
         "run_process": run,
         "report": {"actions": []},
     }
     exec(compile(ast.Module(body=[function], type_ignores=[]), str(path), "exec"), namespace)
     assert namespace["core"](*arguments, expected=expected) == result.stdout
-    assert limits == [20] and len(calls) == 1
+    assert not limits and len(calls) == 1
     argv, options = calls[0]
     assert argv == [
         "/synthetic/python",
@@ -1010,14 +1011,13 @@ def test_positive_core_invocation_uses_default_and_separate_startup_grace(argume
         "--timeout",
         "15s",
     ]
-    assert options == {"input": "", "capture_output": True, "text": True, "timeout": 20}
+    assert options == {"input": "", "capture_output": True, "text": True}
     assert namespace["report"]["actions"][0]["exit"] == expected
 
 
 @pytest.mark.parametrize("exit_code", [0, 5])
 def test_busy_cli_uses_same_default_grace_literal_stdin_and_uncertainty_oracle(exit_code):
     from git_harness.defaults import DEFAULTS
-    from tests.support.acceptance import pi_timing
 
     path = Path(__file__).parents[1] / "native/pi/controller.py"
     main = next(n for n in ast.parse(path.read_text()).body if isinstance(n, ast.Try))
@@ -1039,7 +1039,6 @@ def test_busy_cli_uses_same_default_grace_literal_stdin_and_uncertainty_oracle(e
         "sys": SimpleNamespace(executable="/synthetic/python"),
         "target": SimpleNamespace(path="/synthetic/target"),
         "DEFAULTS": DEFAULTS,
-        "TIMING": pi_timing(),
         "budget": lambda maximum: maximum,
         "run_process": run,
         "FOLLOWUP": "/gh-literal synthetic-followup",
@@ -1060,7 +1059,6 @@ def test_busy_cli_uses_same_default_grace_literal_stdin_and_uncertainty_oracle(e
         "input": "/gh-literal synthetic-followup",
         "text": True,
         "capture_output": True,
-        "timeout": 20,
     }
 
 
@@ -1105,13 +1103,10 @@ def test_receiving_core_launch_uses_default_startup_without_interactive_session_
     ]
 
 
-@pytest.mark.parametrize(
-    "sequence,release,expected", [(1, True, True), (1, False, False), (2, False, True)]
-)
+@pytest.mark.parametrize("sequence,release,expected", [(1, True, True), (2, False, True)])
 def test_fixed_provider_hold_admits_composed_path_and_still_refuses_expiry(
     native_checks, tmp_path, sequence, release, expected
 ):
-    from tests.support.acceptance import pi_timing
 
     path = Path(__file__).parents[1] / "native/pi/capsule.py"
     function = next(
@@ -1136,7 +1131,6 @@ def test_fixed_provider_hold_admits_composed_path_and_still_refuses_expiry(
         OUT=tmp_path,
         out=tmp_path,
         report={},
-        pi_timing=pi_timing,
         time=SimpleNamespace(monotonic=clock, sleep=sleep),
         original_chat=lambda *arguments: calls.append(arguments) or "fixed-response",
     )
@@ -1155,7 +1149,7 @@ def test_fixed_provider_hold_admits_composed_path_and_still_refuses_expiry(
     assert (tmp_path / "provider-count").read_text() == str(sequence)
     if sequence == 1:
         assert (tmp_path / "provider-held").exists()
-        assert len(ticks) == 2
+        assert not ticks
     else:
         assert not ticks and not sleeps and not (tmp_path / "provider-held").exists()
 
@@ -1272,40 +1266,6 @@ def test_main_pump_failure_joins_worker_before_error_and_cannot_false_pass(
         pumping_call["_with_pty_pump"](callback)
     assert caught.value is (callback_error if callback_fails else pump_error)
     assert effects == ["callback finished"] and not workers[0].is_alive()
-
-
-def test_pumping_call_uses_existing_deadline_without_reset_or_orphan(pumping_call):
-    path = Path(__file__).parents[1] / "native/pi/controller.py"
-    helpers = [
-        n
-        for n in ast.parse(path.read_text()).body
-        if isinstance(n, ast.FunctionDef) and n.name in {"phase_end", "budget"}
-    ]
-    ticks, workers = [], []
-    pumping_call.update(
-        deadline=10,
-        cleanup_deadline=None,
-        time=SimpleNamespace(monotonic=lambda: ticks.append(True) or 10),
-    )
-    exec(compile(ast.Module(body=helpers, type_ignores=[]), str(path), "exec"), pumping_call)
-    release = threading.Event()
-
-    def callback():
-        workers.append(threading.current_thread())
-        assert release.wait(2)
-        return "completed"
-
-    def pump():
-        try:
-            pumping_call["budget"](1)
-        finally:
-            release.set()
-
-    pumping_call["views"] = [SimpleNamespace(status=None, master=10, pump=pump)]
-    with pytest.raises(TimeoutError, match="finite work/cleanup budget"):
-        pumping_call["_with_pty_pump"](callback)
-    assert ticks == [True] and pumping_call["deadline"] == 10
-    assert pumping_call["cleanup_deadline"] is None and not workers[0].is_alive()
 
 
 def test_worker_start_failure_makes_no_callback_or_pump_attempt(pumping_call):

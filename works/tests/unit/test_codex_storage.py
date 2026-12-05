@@ -369,7 +369,7 @@ else:raise AssertionError('nonregular rollout accepted')
             json.dumps(source.environment),
         ]
     )
-    stdout, stderr = child.communicate(timeout=5)
+    stdout, stderr = child.communicate()
     assert child.returncode == 0 and stdout.strip() == b"REJECTED_NONREGULAR", stderr
 
 

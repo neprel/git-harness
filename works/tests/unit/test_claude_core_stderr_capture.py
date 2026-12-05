@@ -14,10 +14,10 @@ from tests.unit.test_claude_full_failure_content import both, snapshot_state
 @pytest.mark.parametrize("tail", [["--help"], ["--unknown-reviewed-counter-argument"]])
 def test_actual_Core_main_stdout_stderr_exit_and_arguments_unchanged(tmp_path, tail):
     arguments = [sys.executable, "-I", "-B", "-m", "git_harness", *tail]
-    baseline = subprocess.run(arguments, capture_output=True, timeout=5)
+    baseline = subprocess.run(arguments, capture_output=True)
     path = tmp_path / "private path 世界-core.stderr"
     changed = controller._core_launch_capture(arguments, path)
-    captured = subprocess.run(changed, capture_output=True, timeout=5)
+    captured = subprocess.run(changed, capture_output=True)
     assert changed[:3] == arguments[:3] and changed[6:] == arguments[5:]
     assert arguments[3:5] == ["-m", "git_harness"]
     assert path.stat().st_mode & 0o777 == 0o600

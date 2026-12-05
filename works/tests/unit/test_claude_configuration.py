@@ -122,7 +122,6 @@ def test_installed_end_hook_cannot_adopt_or_modify_newer_registration(workspace)
         cwd=workspace.work,
         capture_output=True,
         text=True,
-        timeout=5,
     )
     assert result.returncode == 0 and result.stdout == "" and target.read_bytes() == before
 
@@ -199,7 +198,6 @@ def test_installed_guarded_channel_initializes_without_native_execution(workspac
         cwd=workspace.work,
         env=workspace.environment,
         capture_output=True,
-        timeout=3,
     )
     assert result.returncode == 0 and not result.stderr
     assert json.loads(result.stdout)["result"]["capabilities"] == {

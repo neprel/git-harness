@@ -1,4 +1,4 @@
-"""Same phase deadline, original fully verified BUSY and unchanged one-send boundary."""
+"""Wait for original fully verified BUSY without adding a fixture expiry."""
 
 from types import SimpleNamespace
 from unittest.mock import Mock
@@ -27,9 +27,7 @@ def fixture(tmp_path, monkeypatch, until=20, controller_end=100):
     return case, native, clock, until
 
 
-def test_actual_probe_unknown_then_fully_verified_busy_with_same_original_phase_end(
-    tmp_path, monkeypatch
-):
+def test_actual_probe_unknown_then_fully_verified_busy_with_original_owner(tmp_path, monkeypatch):
     case, native, clock, until = fixture(tmp_path, monkeypatch)
     monkeypatch.setattr(managed.supervisor, "supported_platform", lambda: True)
     monkeypatch.setattr(channel, "probe", lambda request: None)
@@ -54,7 +52,7 @@ def test_actual_probe_unknown_then_fully_verified_busy_with_same_original_phase_
     native.launch_directory = tmp_path
     requests, results = [], []
 
-    def view(*, timeout):
+    def view(*, timeout=15):
         request = ProbeRequest(native, timeout)
         requests.append(request)
         result = managed.probe(request)
@@ -63,12 +61,11 @@ def test_actual_probe_unknown_then_fully_verified_busy_with_same_original_phase_
         return native, result
 
     case.view = view
-    assert case.wait_busy(until, native) == (native, results[-1])
+    assert case.wait_busy(native) == (native, results[-1])
     assert results[0].available is None and results[0].status is Activity.UNKNOWN
     assert results[1].available is True and results[1].status is Activity.BUSY
     assert all(request.session is native and request.timeout == 15 for request in requests)
     assert len(requests) == 2 and clock[0] == 2.05 and case.deadline == 100 and until == 20
-    assert module.TIMING["provider_hold"] == 63  # Includes existing20s phase, not another20.
 
 
 @pytest.mark.parametrize(
@@ -81,38 +78,40 @@ def test_actual_probe_unknown_then_fully_verified_busy_with_same_original_phase_
         (None, Activity.BUSY, False),
     ],
 )
-def test_nonverified_busy_never_passes_and_no_probe_after_same_deadline(
+def test_nonverified_busy_never_passes_before_controlled_observation_ends(
     tmp_path, monkeypatch, available, status, safe
 ):
     case, native, clock, until = fixture(tmp_path, monkeypatch, until=2)
     calls = []
 
-    def view(*, timeout):
+    def view(*, timeout=15):
         calls.append(timeout)
-        assert timeout <= until - clock[0]
+        if len(calls) == 2:
+            raise RuntimeError("controlled observation ended")
         clock[0] += 0.5
         return native, ProbeResult(available, status, "controlled", safe_terminal=safe)
 
     case.view = view
-    with pytest.raises(TimeoutError):
-        case.wait_busy(until, native)
-    assert clock[0] <= until + 0.5 and len(calls) == 4 and case.deadline == 100
+    with pytest.raises(RuntimeError, match="controlled observation"):
+        case.wait_busy(native)
+    assert len(calls) == 2 and case.deadline == 100
 
 
 @pytest.mark.parametrize("late,controller_end", [(True, 100), (False, 0)])
-def test_late_busy_or_expired_controller_never_passes(tmp_path, monkeypatch, late, controller_end):
+def test_ready_busy_ignores_obsolete_fixture_time_markers(
+    tmp_path, monkeypatch, late, controller_end
+):
     case, native, clock, until = fixture(tmp_path, monkeypatch, controller_end=controller_end)
     calls = []
 
-    def view(*, timeout):
+    def view(*, timeout=15):
         calls.append(timeout)
         clock[0] = until + 1
         return native, ProbeResult(True, Activity.BUSY, "late")
 
     case.view = view
-    with pytest.raises(TimeoutError):
-        case.wait_busy(until, native)
-    assert len(calls) == (1 if late else 0)
+    assert case.wait_busy(native)[0] is native
+    assert calls == [15]
 
 
 @pytest.mark.parametrize("field", ["owner", "session_id"])
@@ -122,7 +121,7 @@ def test_busy_wait_cannot_adopt_a_different_session_or_owner(tmp_path, monkeypat
     setattr(other, field, "different")
     case.view = Mock(return_value=(other, ProbeResult(True, Activity.BUSY, "other")))
     with pytest.raises(AssertionError):
-        case.wait_busy(until, native)
+        case.wait_busy(native)
     case.view.assert_called_once()
 
 
@@ -131,7 +130,7 @@ def test_original_view_error_is_not_swallowed_or_retried(tmp_path, monkeypatch):
     error = RuntimeError("original observation error")
     case.view = Mock(side_effect=error)
     with pytest.raises(RuntimeError) as caught:
-        case.wait_busy(until, native)
+        case.wait_busy(native)
     assert caught.value is error
     case.view.assert_called_once()
 
@@ -189,11 +188,11 @@ def test_actual_view_retains_default_negative_budgets_and_clamps_only_supplied_b
     assert len(requests) == 1 and requests[0].session is native and requests[0].timeout == expected
 
 
-def test_busy_proof_clamps_to_shorter_controller_without_reset(tmp_path, monkeypatch):
+def test_busy_proof_uses_product_default_without_fixture_clamping(tmp_path, monkeypatch):
     case, native, clock, until = fixture(tmp_path, monkeypatch, controller_end=0.6)
     calls = []
 
-    def view(*, timeout):
+    def view(*, timeout=15):
         calls.append(timeout)
         clock[0] += 0.1
         return native, ProbeResult(
@@ -203,14 +202,13 @@ def test_busy_proof_clamps_to_shorter_controller_without_reset(tmp_path, monkeyp
         )
 
     case.view = view
-    assert case.wait_busy(until, native)[0] is native
-    assert calls == pytest.approx([0.6, 0.45]) and clock[0] == pytest.approx(0.25)
+    assert case.wait_busy(native)[0] is native
+    assert calls == [15, 15] and clock[0] == pytest.approx(0.25)
     assert case.deadline == 0.6 and until == 20
 
 
-def test_expired_phase_does_not_query_or_accept_even_ready_busy(tmp_path, monkeypatch):
+def test_obsolete_fixture_expiry_does_not_refuse_ready_busy(tmp_path, monkeypatch):
     case, native, clock, until = fixture(tmp_path, monkeypatch, until=0)
     case.view = Mock(return_value=(native, ProbeResult(True, Activity.BUSY, "ready")))
-    with pytest.raises(TimeoutError):
-        case.wait_busy(until, native)
-    case.view.assert_not_called()
+    assert case.wait_busy(native)[0] is native
+    case.view.assert_called_once()

@@ -153,7 +153,7 @@ def test_reaped_test_group_permission_error_does_not_hide_live_failure(workspace
         owned.close()
     monkeypatch.setattr("os.killpg", original)
     process.terminate()
-    process.wait(timeout=3)
+    process.wait()
     monkeypatch.setattr("os.killpg", denied)
     owned.close()
     assert process.stdout.closed and process.stderr.closed
@@ -176,7 +176,7 @@ def test_owner_death_during_initialization_is_not_published(worker_spec):
     def initialize():
         native = psutil.Process(worker_spec.owner.process.pid)
         native.terminate()
-        native.wait(timeout=2)
+        native.wait()
 
     with pytest.raises(GitHarnessError), service.worker(worker_spec, initialize):
         pytest.fail("published worker for dead native runtime")

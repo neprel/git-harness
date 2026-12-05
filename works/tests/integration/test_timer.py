@@ -42,9 +42,8 @@ def target(workspace, fake_harness):
             stop_workers(target, 2)
 
 
-def wait_for(predicate, seconds=5):
-    deadline = time.monotonic() + seconds
-    while time.monotonic() < deadline:
+def wait_for(predicate):
+    while True:
         value = predicate()
         if value:
             return value
@@ -52,13 +51,11 @@ def wait_for(predicate, seconds=5):
     raise AssertionError("timed out waiting for disposable timer")
 
 
-def wait_output(process, marker, seconds=5):
+def wait_output(process, marker):
     """Wait for the worker outcome before interrupting its next loop iteration."""
     captured = bytearray()
-    deadline = time.monotonic() + seconds
     while marker not in captured:
-        remaining = deadline - time.monotonic()
-        assert remaining > 0 and select.select([process.stdout], [], [], remaining)[0]
+        assert select.select([process.stdout], [], [])[0]
         part = os.read(process.stdout.fileno(), 65536)
         assert part, "timer exited before reporting admission"
         captured.extend(part)
@@ -99,7 +96,7 @@ def test_actual_foreground_timer_delivers_utf8_scheduled_instant_and_ctrl_c_clea
     assert datetime.fromisoformat(delivered[0]["observed_at"]).timestamp() >= scheduled
     completed = wait_output(process, b"send: accepted")
     os.kill(process.pid, signal.SIGINT)
-    remaining, stderr = process.communicate(timeout=3)
+    remaining, stderr = process.communicate()
     stdout = completed + remaining
     assert process.returncode == 0 and not stderr
     assert b"tick: 1 pending" in stdout and b"send: accepted" in stdout
@@ -121,7 +118,7 @@ def test_background_ready_actual_pid_original_cwd_duplicate_and_stop(target, wor
         "--log-file",
         "explicit.log",
     )
-    stdout, stderr = process.communicate(timeout=5)
+    stdout, stderr = process.communicate()
     assert process.returncode == 0 and not stderr
     record = read_workers(target, "timers")[0]
     assert record["status"] == "running" and record["pid"] != process.pid
@@ -132,7 +129,7 @@ def test_background_ready_actual_pid_original_cwd_duplicate_and_stop(target, wor
     assert "--worker-bootstrap" not in record["command"]
     assert record["command"][1] == str(PROGRAM)
     duplicate = spawn(processes, target, "--every", "60m", "--name", "other", "--quiet")
-    out, err = duplicate.communicate(timeout=5)
+    out, err = duplicate.communicate()
     assert duplicate.returncode == 0 and out == b"" and err == b""
     assert len(read_workers(target, "timers")) == 1
     before = target.path.read_bytes()
@@ -150,7 +147,7 @@ def test_confirmed_offline_or_uncertain_admission_exits_without_retry(
 ):
     atomic_json(workspace.root / "timer-state.json", state)
     process = spawn(processes, target, "--every", "50ms", "--unavailable-timeout", "0")
-    out, err = process.communicate(timeout=5)
+    out, err = process.communicate()
     assert process.returncode == code
     assert read_workers(target, "timers") == []
     assert len(admissions(workspace)) == (1 if code == 5 else 0)
@@ -175,7 +172,7 @@ def test_busy_unknown_and_offline_recover_same_owner_without_native_queue_flood(
     assert len(admissions(workspace)) <= 2
     assert all("message" not in entry["payload"] for entry in admissions(workspace))
     stop_workers(target, 2)
-    process.wait(timeout=3)
+    process.wait()
     assert process.returncode == 0
 
 
@@ -183,7 +180,7 @@ def test_owner_removal_exits_and_releases_resources(target, workspace, processes
     process = spawn(processes, target, "--every", "1h")
     wait_for(lambda: read_workers(target, "timers"))
     target.path.unlink()
-    out, err = process.communicate(timeout=5)
+    out, err = process.communicate()
     assert process.returncode == 6 and b"owner_changed" in err
     assert read_workers(target, "timers") == [] and admissions(workspace) == []
 
@@ -195,6 +192,6 @@ def test_background_initialization_failure_preserves_typed_offline_exit_and_no_r
     process = spawn(
         processes, target, "--every", "1h", "--background", "--unavailable-timeout", "0"
     )
-    out, err = process.communicate(timeout=5)
+    out, err = process.communicate()
     assert process.returncode == 3 and not out and b"worker_start_failed" in err
     assert read_workers(target, "timers") == [] and admissions(workspace) == []

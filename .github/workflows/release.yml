@@ -22,9 +22,6 @@
     "cancel-in-progress": false
   },
   "jobs": {
-    "verify": {
-      "uses": "./.github/workflows/ci.yml"
-    },
     "identity": {
       "runs-on": "ubuntu-latest",
       "timeout-minutes": 5,
@@ -57,7 +54,6 @@
     },
     "build": {
       "needs": [
-        "verify",
         "identity"
       ],
       "runs-on": "ubuntu-latest",
@@ -97,7 +93,6 @@
     "publish": {
       "if": "github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.ref != 'refs/tags/v1.0.0'",
       "needs": [
-        "verify",
         "identity",
         "build"
       ],

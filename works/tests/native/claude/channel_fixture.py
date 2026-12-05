@@ -12,7 +12,6 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from tests.native.claude.channel_tls import ALLOW, EVAL, FEATURES, HOST, POLICY
-from tests.support.acceptance import claude_timing
 from tests.support.offline_provider import Handler, OfflineProvider, Step
 
 ROOT = Path(os.environ.get("GIT_HARNESS_CHANNEL_CASE_ROOT", "/tmp/gh-claude-channels"))
@@ -95,10 +94,6 @@ def classify(body, wire):
 
 
 class Normal(Handler):
-    def setup(self):
-        super().setup()
-        self.connection.settimeout(2)
-
     def reject(self, status, code):
         self.server.output.joinpath("unexpected-request").touch()
         with self.server.lock:
@@ -281,10 +276,7 @@ class Normal(Handler):
         )
         if kind == "main":
             self.server.output.joinpath("main-held").touch()
-            end = time.monotonic() + claude_timing("channels")["provider_hold"]
-            while (
-                not self.server.output.joinpath("release-main").exists() and time.monotonic() < end
-            ):
+            while not self.server.output.joinpath("release-main").exists():
                 if self.server.release.wait(0.02):
                     break
             if not self.server.output.joinpath("release-main").exists():
@@ -311,7 +303,6 @@ def fixture(output, wire, certificate, key, *, port=443, mac_confined=False):
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     context.load_cert_chain(certificate, key)
     server.socket = context.wrap_socket(server.socket, server_side=True)
-    server.socket.settimeout(2)
     server.RequestHandlerClass = Normal
     server.output, server.wire = output, wire
     server.counts, server.events = dict.fromkeys(LIMITS, 0), []
@@ -324,5 +315,5 @@ def fixture(output, wire, certificate, key, *, port=443, mac_confined=False):
         server.release.set()
         server.shutdown()
         server.server_close()
-        thread.join(timeout=5)
+        thread.join()
         assert not thread.is_alive(), "fixture server was not joined"

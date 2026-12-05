@@ -16,7 +16,6 @@ from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import ConfigureRequest
 from git_harness.harnesses.pi import native
 from git_harness.invocation import installed_invocation
-from tests.support.acceptance import pi_timing
 from tests.support.native_isolation import (
     enable_loopback,
     record_failure,
@@ -173,8 +172,7 @@ def exercise(request, monkeypatch, out, workspace_root):
             (out / "provider-count").write_text(str(sequence))
             if sequence == 1:
                 (out / "provider-held").write_text("first fixed MAIN request held")
-                until = time.monotonic() + pi_timing()["provider_hold"]
-                while not (out / "release-main-1").exists() and time.monotonic() < until:
+                while not (out / "release-main-1").exists():
                     time.sleep(0.02)
                 assert (out / "release-main-1").exists(), "fixed provider release deadline"
             return original_chat(handler, request, step, sequence)
@@ -212,7 +210,6 @@ def exercise(request, monkeypatch, out, workspace_root):
                     cwd=workspace.work,
                     trace=out / "installed-core.trace",
                     strace="/usr/bin/strace",
-                    timeout=pi_timing()["capsule"],
                 )
                 (out / "controller.stdout").write_bytes(result.stdout)
                 (out / "controller.stderr").write_bytes(result.stderr)

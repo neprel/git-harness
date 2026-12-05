@@ -308,7 +308,7 @@ def dead_child(processes):
     child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     child.terminate()
-    child.wait(timeout=2)
+    child.wait()
     return identity
 
 

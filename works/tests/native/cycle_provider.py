@@ -175,5 +175,5 @@ def provider():
         server.release.set()
         server.shutdown()
         server.server_close()
-        thread.join(timeout=5)
+        thread.join()
         assert not thread.is_alive(), "cycle mock did not terminate"

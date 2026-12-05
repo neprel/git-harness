@@ -42,6 +42,8 @@ from git_harness.session import (
 
 # Test support only; product imports above retain their installed origin.
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from git_harness.defaults import DEFAULTS  # noqa: E402
+from git_harness.validation import duration  # noqa: E402
 from tests.native.claude.failure_projection import (  # noqa: E402
     _consent_region,
     frame_facts,
@@ -51,9 +53,8 @@ from tests.native.claude.failure_projection import (  # noqa: E402
     observe_timeout,
     resume_history_facts,
 )
-from tests.support.acceptance import claude_timing  # noqa: E402
 
-TIMING = claude_timing()
+DEFAULT_TIMEOUT = duration(DEFAULTS.timeout)
 
 _spec = importlib.util.spec_from_file_location(
     "task012_probe_observer", Path(__file__).with_name("owned_probe_observer.py")
@@ -84,7 +85,7 @@ def _core_launch_capture(arguments, path):
 
 
 def _with_pty_pump(view, callback, *arguments):
-    """Use the accepted Pi fixture pattern while this bounded CLI root waits."""
+    """Use the accepted Pi fixture pattern while this single CLI root waits."""
     if view is None:
         return callback(*arguments)
     done = threading.Event()
@@ -119,7 +120,7 @@ def _with_pty_pump(view, callback, *arguments):
     return value
 
 
-def _message_command(arguments, timeout, directory):
+def _message_command(arguments, directory):
     """Wait for this CLI root, not descendant pipe EOF; keep its process group."""
     failure = None
     try:
@@ -129,7 +130,7 @@ def _message_command(arguments, timeout, directory):
         ):
             try:
                 result = subprocess.run(
-                    arguments, stdout=output, stderr=errors, text=True, input="", timeout=timeout
+                    arguments, stdout=output, stderr=errors, text=True, input=""
                 )
             except BaseException as error:
                 failure = error
@@ -286,8 +287,6 @@ class Scenario:
 
     def __init__(self):
         self.started = time.monotonic()
-        self.deadline = self.started + claude_timing(self.case)["controller"]
-        self.cleanup_deadline = self.deadline + 5
         self.output = Path(sys.argv[1]).resolve()
         self.target = Target(Path.cwd() / "owned-recipient.json", Path.cwd())
         self.adapter = HARNESSES["claude"]
@@ -308,12 +307,9 @@ class Scenario:
         }
 
     def remaining(self, maximum):
-        value = min(maximum, self.deadline - time.monotonic())
-        if value <= 0:
-            raise TimeoutError("finite installed Core scenario deadline")
         if (self.output / "unexpected-request").exists():
             raise RuntimeError("unknown mock request; stop case")
-        return value
+        return maximum
 
     def tmux(self, *args, data=None, create=False):
         result = subprocess.run(
@@ -321,7 +317,6 @@ class Scenario:
             input=data,
             text=True,
             capture_output=True,
-            timeout=self.remaining(3),
         )
         if result.returncode:
             raise RuntimeError("private tmux operation failed: " + result.stderr)
@@ -452,7 +447,7 @@ class Scenario:
         if sys.platform == "darwin":
             with suppress(Exception):
                 self._failure_frame = frame_facts(row["text"])
-        self.capture_metadata(min(self.deadline, time.monotonic() + 0.5))
+        self.capture_metadata(time.monotonic() + 0.5)
         return row
 
     def attach_client(self):
@@ -483,8 +478,6 @@ class Scenario:
             not in self.tmux("list-clients", "-t", "only", "-F", "#{client_pid}").split()
         ):
             self.remaining(1)
-            if time.monotonic() >= self.launch_started + TIMING["startup"]:
-                raise TimeoutError("private client did not attach within startup budget")
             self.client.pump()
             if self.client.status is not None:
                 raise RuntimeError("private attached client exited before startup")
@@ -511,12 +504,12 @@ class Scenario:
                 finally:
                     client.renderer.temporary.cleanup()
 
-    def close_attached_client(self, end):
+    def close_attached_client(self):
         if self.client is None:
             assert self.socket is None
             return
         self.tmux("detach-client", "-s", "only")
-        while self.client.status is None and time.monotonic() < end:
+        while self.client.status is None:
             self.client.pump()
         assert self.client.status == 0, "attached client did not exit normally"
         self.tmux("kill-server")
@@ -542,21 +535,17 @@ class Scenario:
             "--target",
             str(self.target.path),
             "--timeout",
-            "5s" if expected is None else str(int(TIMING["default"])) + "s",
+            "5s" if expected is None else str(int(DEFAULT_TIMEOUT)) + "s",
         ]
-        maximum = 8 if expected is None else TIMING["command"]
         if expected == 0 and args[:1] == ("message",):
             result = _with_pty_pump(
                 getattr(self, "client", None),
                 _message_command,
                 arguments,
-                self.remaining(self.deadline - self.started),
                 self.output,
             )
         else:
-            result = subprocess.run(
-                arguments, capture_output=True, text=True, input="", timeout=self.remaining(maximum)
-            )
+            result = subprocess.run(arguments, capture_output=True, text=True, input="")
         self.state["cli"].append(
             {
                 "argv": args,
@@ -591,7 +580,7 @@ class Scenario:
             (p, p.read_bytes(), p.stat().st_mtime_ns)
             for p in (self.target.path, self.target.runtime_directory / "owners.json")
         ]
-        limit = 5 if negative else TIMING["default"]
+        limit = 5 if negative else DEFAULT_TIMEOUT
         if timeout is not None:
             limit = min(limit, timeout)
         diagnostic = {}
@@ -662,15 +651,14 @@ class Scenario:
         self.track(helper["pid"], helper["created_at"])
         return native, state
 
-    def wait_busy(self, until, expected):
+    def wait_busy(self, expected):
         while True:
-            left = self.remaining(until - time.monotonic())
-            native, state = self.view(timeout=min(TIMING["default"], left))
-            self.remaining(until - time.monotonic())
+            self.remaining(1)
+            native, state = self.view()
             assert native.session_id == expected.session_id and native.owner == expected.owner
             if state.available is True and state.status == "busy" and not state.safe_terminal:
                 return native, state
-            time.sleep(min(0.05, self.remaining(until - time.monotonic())))
+            time.sleep(0.05)
 
     def project_failed_metadata(self):
         if sys.platform != "darwin":
@@ -820,13 +808,8 @@ class Scenario:
         observe(self.state, owned_startup_pending=False)
         return False
 
-    def wait_empty(self, seconds=None, startup=False):
-        if seconds is None:
-            seconds = TIMING["startup"] if startup else TIMING["wait"]
-        end = min(self.deadline, time.monotonic() + seconds)
-        if startup:
-            end = min(end, self.launch_started + TIMING["startup"])
-        while time.monotonic() < end:
+    def wait_empty(self, *, startup=False):
+        while True:
             self.remaining(1)
             row = self.screen()
             self.state.setdefault("failure_observation", {}).update(composer_facts(row))
@@ -834,10 +817,10 @@ class Scenario:
                 raise RuntimeError("actual Core/helper exited before verified input")
             if startup and "NewMCPserverfoundinthisproject:" in "".join(row["text"].split()):
                 decline_managed_mcp(row["text"], self.state, self.keys)
-                time.sleep(min(0.15, max(0, end - time.monotonic())))
+                time.sleep(0.15)
                 continue
             if startup and self.startup_pending():
-                time.sleep(min(0.15, max(0, end - time.monotonic())))
+                time.sleep(0.15)
                 continue
             native, state = self.view()
             if state.available is True and state.safe_terminal:
@@ -849,14 +832,13 @@ class Scenario:
                         native.launch_directory,
                     )
                 return native
-            time.sleep(min(0.15, max(0, end - time.monotonic())))
+            time.sleep(0.15)
         raise TimeoutError("actual public probe did not confirm exact empty input")
 
     def onboard(self):
         done = set()
         self.state["mcp_declined"] = False
-        end = min(self.deadline, self.launch_started + TIMING["startup"])
-        while time.monotonic() < end:
+        while True:
             row = self.screen()
             compact = "".join(row["text"].split())
             self.state["failure_observation"] = {
@@ -877,7 +859,11 @@ class Scenario:
                 done.add("theme")
             elif "DoyouwanttousethisAPIkey?" in compact and "key" not in done:
                 self.keys("select-private-dummy-key", "Up")
-                time.sleep(0.35)
+                self.wait_screen(
+                    lambda row: any(
+                        selected in "".join(row["text"].split()) for selected in ("❯Yes", "❯1.Yes")
+                    )
+                )
                 self.keys("confirm-private-dummy-key", "Enter")
                 done.add("key")
             elif "Securitynotes:" in compact and "security" not in done:
@@ -891,7 +877,12 @@ class Scenario:
                 assert str(self.target.launch_directory) in compact
                 if "❯No" in compact or "❯2.No" in compact:
                     self.keys("select-generated-workspace-trust", "Up")
-                    time.sleep(0.35)
+                    self.wait_screen(
+                        lambda row: any(
+                            selected in "".join(row["text"].split())
+                            for selected in ("❯Yes,Itrustthisfolder", "❯1.Yes,Itrustthisfolder")
+                        )
+                    )
                 self.keys("confirm-generated-workspace-trust", "Enter")
                 done.add("trust")
             elif "NewMCPserverfoundinthisproject:" in compact:
@@ -956,27 +947,31 @@ class Scenario:
         self.attach_client()
         return self.onboard()
 
+    def wait_screen(self, predicate):
+        while True:
+            row = self.screen()
+            if row["fields"][1] == "1":
+                raise RuntimeError("Core/native ended before required input observation")
+            if predicate(row):
+                return row
+            time.sleep(0.05)
+
     def native_command(self, text):
         self.wait_empty()
         self.keys("type-native-command", "-l", text)
-        time.sleep(0.35)
-        row = self.screen()
-        assert ("❯\u00a0" + text) in row["text"]
+        self.wait_screen(lambda row: ("❯\u00a0" + text) in row["text"])
         self.keys("submit-native-command", "Enter")
 
     def exit(self):
         self.native_command("/exit")
-        end = time.monotonic() + TIMING["close"]
-        while time.monotonic() < end:
+        while True:
             time.sleep(0.15)
             row = self.screen()
             if row["fields"][1] == "1":
                 assert row["fields"][2] == "0", "native/helper/Core did not exit cleanly"
                 self.state.setdefault("normal_core_exit", {})[self.phase] = 0
                 break
-        else:
-            raise TimeoutError("normal Core exit not observed")
-        self.close_attached_client(end)
+        self.close_attached_client()
 
     def start_timer(self, native):
         self.cli(
@@ -999,8 +994,7 @@ class Scenario:
         return timer
 
     def verify_timer_stopped(self, timer):
-        end = min(self.deadline, time.monotonic() + 0.8)
-        while same_process(timer["pid"], timer["created_at"]) is True and time.monotonic() < end:
+        while same_process(timer["pid"], timer["created_at"]) is True:
             time.sleep(0.05)
         assert same_process(timer["pid"], timer["created_at"]) is False
         assert read_workers(self.target, "timers") == []
@@ -1013,7 +1007,7 @@ class Scenario:
         self.cli("check", "--json")
         timer = self.start_timer(first)
         self.keys("type-unsent-marker", "-l", UNSENT)
-        time.sleep(0.35)
+        self.wait_screen(lambda row: ("❯\u00a0" + UNSENT) in row["text"])
         result = self.cli("message", "MUST_NOT_SUBMIT", expected=None)
         assert result.returncode != 0 and not (self.output / "main-seen").exists()
         assert UNSENT in self.screen()["text"]
@@ -1021,17 +1015,15 @@ class Scenario:
         self.wait_empty()
         result = self.cli("message", PAYLOAD)
         assert "tmux" in result.stdout
-        end = time.monotonic() + TIMING["wait"]
-        while not (self.output / "main-seen").exists() and time.monotonic() < end:
+        while not (self.output / "main-seen").exists():
             self.remaining(1)
             time.sleep(0.05)
         assert (self.output / "main-seen").exists(), "expected main request not received"
-        native, busy = self.wait_busy(end, first)
+        native, busy = self.wait_busy(first)
         assert busy.available is True and busy.status == "busy" and not busy.safe_terminal
         assert self.cli("message", "BUSY_MUST_NOT_SUBMIT", expected=None).returncode != 0
         (self.output / "allow-response").touch()
-        end = time.monotonic() + TIMING["wait"]
-        while FIXED not in self.screen()["text"] and time.monotonic() < end:
+        while FIXED not in self.screen()["text"]:
             time.sleep(0.1)
         assert FIXED in self.screen()["text"]
         self.wait_empty()
@@ -1063,9 +1055,8 @@ class Scenario:
         assert resumed_content_visible(resume_screen["text"])
         assert HistoryStore(self.target).snapshot().events == prefix.events
         self.native_command("/clear")
-        end = time.monotonic() + TIMING["wait"]
         changed = None
-        while time.monotonic() < end:
+        while True:
             record = json.loads(
                 (self.home / "sessions" / (str(resumed.owner.process.pid) + ".json")).read_text()
             )
@@ -1087,20 +1078,16 @@ class Scenario:
         f = row["fields"]
         assert match_visible(row["text"], int(f[5]), int(f[6]), int(f[3]), int(f[4])) is not None
         self.keys("type-native-exit-after-clear", "-l", "/exit")
-        time.sleep(0.35)
-        assert "❯\u00a0/exit" in self.screen()["text"]
+        self.wait_screen(lambda row: "❯\u00a0/exit" in row["text"])
         self.keys("submit-native-exit-after-clear", "Enter")
-        end = time.monotonic() + TIMING["close"]
-        while time.monotonic() < end:
+        while True:
             row = self.screen()
             if row["fields"][1] == "1":
                 assert row["fields"][2] == "0"
                 self.state.setdefault("normal_core_exit", {})["resume"] = 0
                 break
             time.sleep(0.15)
-        else:
-            raise TimeoutError("resumed original-owner finalization did not finish")
-        self.close_attached_client(end)
+        self.close_attached_client()
         final = HistoryStore(self.target).snapshot()
         assert final.events[: len(prefix.events)] == prefix.events
         assert final.source.session_id == first.session_id
@@ -1127,7 +1114,7 @@ class Scenario:
             return remaining
 
         began = time.monotonic()
-        until_cleanup = min(self.cleanup_deadline, began + 5)
+        until_cleanup = began + 5
         try:
             self.capture_metadata(min(until_cleanup, time.monotonic() + 0.5))
         except (OSError, RuntimeError) as error:

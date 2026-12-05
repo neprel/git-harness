@@ -16,7 +16,6 @@ from pathlib import Path
 import pytest
 
 import git_harness
-from tests.support.acceptance import opencode_timing
 from tests.support.native_isolation import record_failure, run_audited_client, verify_isolation
 from tests.support.offline_provider import Handler, Step, offline_provider
 from tests.support.provisioning import CLIENTS, NODE_VERSION, sha256
@@ -89,9 +88,7 @@ def _exercise(request, monkeypatch, scenario):
                 and not (out / "provider-held").exists()
             ):
                 (out / "provider-held").write_text("fixed local response held")
-                deadline = time.monotonic() + 20
                 while not Path(environment["TASK013_RELEASE"]).exists():
-                    assert time.monotonic() < deadline, "fixed response was not released"
                     time.sleep(0.02)
             return original_chat(self, value, step, sequence)
 
@@ -131,7 +128,6 @@ def _exercise(request, monkeypatch, scenario):
                 cwd=workspace.work,
                 trace=out / "native.trace",
                 strace="/usr/bin/strace",
-                timeout=opencode_timing()["controller"],
             )
             if result.returncode:
                 controller_path = out / "controller.json"

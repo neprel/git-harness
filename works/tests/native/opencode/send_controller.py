@@ -19,8 +19,10 @@ import threading
 import time
 import urllib.request
 import uuid
-from decimal import Decimal
 from pathlib import Path
+
+sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
+from tests.native.opencode.readiness import wait_initial
 
 out = Path(os.environ["TASK013_EVIDENCE"])
 client = sys.argv[1]
@@ -43,12 +45,13 @@ def request(url, body=None):
             data=None if body is None else json.dumps(body).encode(),
             headers={"Authorization": "Basic " + auth, "Content-Type": "application/json"},
         ),
-        timeout=5,
     ) as response:
         return json.load(response)
 
 
-def cli(args, environment, *, timeout=10):
+def cli(args, environment):
+    if pid is not None and status is None and closed:
+        raise RuntimeError("TUI ended before required Core observation")
     before = len(transcript)
     started = time.monotonic()
     try:
@@ -58,7 +61,6 @@ def cli(args, environment, *, timeout=10):
             input="",
             capture_output=True,
             text=True,
-            timeout=timeout,
         )
     finally:
         report.setdefault("cli_io", []).append(
@@ -68,52 +70,6 @@ def cli(args, environment, *, timeout=10):
                 "tty_bytes_during_wait": len(transcript) - before,
             }
         )
-
-
-def wait_initial_idle(target, caller, until, data, sid, original):
-    paths = target.path, target.runtime_directory / "owners.json"
-    assert json.loads(original[0]) == data
-    assert data["harness"] == "opencode" and data["opencode"]["session_id"] == sid
-    while True:
-        left = until - time.monotonic()
-        if left <= 0:
-            raise TimeoutError("initial idle readiness exceeded existing controller end")
-        assert tuple(path.read_bytes() for path in paths) == original
-        limit = min(10, left)
-        check = cli(
-            [
-                "check",
-                "--target",
-                str(target.path),
-                "--json",
-                "--timeout",
-                format(Decimal(str(limit)), "f") + "s",
-            ],
-            caller,
-            timeout=limit,
-        )
-        if time.monotonic() >= until:
-            raise TimeoutError("initial idle readiness exceeded existing controller end")
-        assert tuple(path.read_bytes() for path in paths) == original
-        payload = json.loads(check.stdout)
-        assert isinstance(payload, dict)
-        assert payload["target"] == str(target.path)
-        assert payload["agent_id"] == data["agent_id"] and payload["harness"] == "opencode"
-        assert payload["session_id"] == sid
-        assert payload["available"] is None or type(payload["available"]) is bool
-        state = check.returncode, payload["available"], payload["status"]
-        assert state in {
-            (5, None, "unknown"),
-            (3, False, "offline"),
-            (0, True, "busy"),
-            (0, True, "idle"),
-        }
-        if state == (0, True, "idle"):
-            return check
-        left = until - time.monotonic()
-        if left <= 0:
-            raise TimeoutError("initial idle readiness exceeded existing controller end")
-        time.sleep(min(0.05, left))
 
 
 def count():
@@ -161,7 +117,7 @@ def pump(delay=0.02):
         time.sleep(delay)
 
 
-def exercise(url, sid, target, environment, until):
+def exercise(url, sid, target, environment):
     from git_harness.activation import ActivationState, EnrollmentRequest, binding
     from git_harness.cli import main
     from git_harness.harnesses.opencode import send as operation
@@ -186,7 +142,14 @@ def exercise(url, sid, target, environment, until):
     envelope = json.dumps({"from": str(sender), "message": idle_text}, ensure_ascii=False)
     busy_text = "SEND_BUSY\nUnicode 世界"
     transition_text = "SEND_TRANSITION_EXACTLY_ONCE"
-    check = wait_initial_idle(target, caller, until, data, sid, readiness)
+    check = wait_initial(
+        target,
+        data,
+        sid,
+        readiness,
+        lambda: cli(["check", "--target", str(target.path), "--json"], caller),
+        idle=True,
+    )
     assert check.returncode == 0 and json.loads(check.stdout)["status"] == "idle", (
         check.stdout,
         check.stderr,
@@ -198,8 +161,8 @@ def exercise(url, sid, target, environment, until):
     )
     assert idle.returncode == 0, (idle.stdout, idle.stderr)
     report["idle_cli_admission_exit"] = idle.returncode
-    deadline = time.monotonic() + 10
-    while not (out / "provider-held").exists() and time.monotonic() < deadline:
+    while not (out / "provider-held").exists():
+        assert not closed, "TUI ended before provider hold"
         pump()
     assert (out / "provider-held").exists(), "fixed main request not held"
     busy = cli(["check", "--target", str(target.path), "--json"], caller)
@@ -228,7 +191,7 @@ def exercise(url, sid, target, environment, until):
     started = time.monotonic()
     admitted = cli(["message", "--target", str(target.path), busy_text], caller)
     duration = time.monotonic() - started
-    assert admitted.returncode == 0 and duration < 5, (admitted.stdout, admitted.stderr, duration)
+    assert admitted.returncode == 0, (admitted.stdout, admitted.stderr, duration)
     time.sleep(0.1)
     assert count() == before_count
     report["busy_cli_admission"] = {
@@ -250,8 +213,7 @@ def exercise(url, sid, target, environment, until):
                 Path(os.environ["TASK013_ROUTE_HOME"]).write_text(
                     "retire the actual native view after its real receipt"
                 )
-                deadline = time.monotonic() + 2
-                while time.monotonic() < deadline:
+                while True:
                     pump()
                     state = verify(EnrollmentRequest(captured, uuid.uuid4().hex, 0.25)).state
                     if state == ActivationState.REVOKED:
@@ -278,20 +240,17 @@ def exercise(url, sid, target, environment, until):
     assert count() == before_count
     report["transition_cli_exit"] = exit_code
     report["transition_native_api_attempts"] = len(attempts)
-    deadline = time.monotonic() + 6
-    while read_workers(target, "timers") and time.monotonic() < deadline:
+    while read_workers(target, "timers"):
         pump()
     assert not read_workers(target, "timers"), "retired activation did not clean its own timer"
     report["retired_activation_cleaned_own_timer"] = True
     Path(os.environ["TASK013_RELEASE"]).write_text("release fixed local response")
     api = Client(Endpoint(url, password="local-dummy"), server.pid)
-    deadline = time.monotonic() + 20
-    while time.monotonic() < deadline:
+    while True:
+        assert not closed, "TUI ended before reply completion"
         pump()
         if not api.busy(sid, Path.cwd(), 3):
             break
-    else:
-        raise AssertionError("native backend remained busy")
     exported = api.export(sid, Path.cwd(), 5)
     texts = [
         event.content.text
@@ -341,7 +300,7 @@ try:
         stdout=subprocess.PIPE,
         stderr=subprocess.DEVNULL,
     )
-    assert select.select([server.stdout], [], [], 20)[0]
+    assert select.select([server.stdout], [], [])[0]
     assert json.loads(server.stdout.readline())["url"] == url
     sid = request(
         url + "/api/session", {"title": "public-send", "location": {"directory": str(Path.cwd())}}
@@ -356,18 +315,17 @@ try:
     fcntl.ioctl(master, termios.TIOCSWINSZ, struct.pack("HHHH", 40, 120, 0, 0))
     drainer = threading.Thread(target=drain)
     drainer.start()
-    start = time.monotonic()
     exercised = False
     exit_typed = None
     entered = False
-    while time.monotonic() - start < 65:
+    while True:
         pump()
         if not exercised and target.path.is_file():
-            exercise(url, sid, target, env, start + 65)
+            exercise(url, sid, target, env)
             exercised = True
+            exit_typed = len(transcript)
             os.write(master, b"/exit")
-            exit_typed = time.monotonic()
-        if exit_typed is not None and time.monotonic() - exit_typed > 0.5 and not entered:
+        if exit_typed is not None and b"/exit" in transcript[exit_typed:] and not entered:
             os.write(master, b"\r")
             entered = True
         waited, value = os.waitpid(pid, os.WNOHANG)
@@ -398,13 +356,15 @@ finally:
             os.waitpid(pid, 0)
     stop_io.set()
     if drainer:
-        drainer.join(timeout=2)
+        drainer.join()
     if master is not None:
         os.close(master)
     if server:
         server.stdin.close()
         try:
-            report["server_exit"] = server.wait(timeout=8)
+            report["server_exit"] = server.wait(
+                timeout=None if report.get("result") == "passed" else 8
+            )
         except subprocess.TimeoutExpired:
             report["forced_server"] = True
             server.terminate()

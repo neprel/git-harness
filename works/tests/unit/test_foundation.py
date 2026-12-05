@@ -21,7 +21,7 @@ def test_temporary_roots_and_fake_executable_preserve_literal_arguments(workspac
     )
     literal = "Unicode 世界\n$(false); quoted ' text"
     child = processes.spawn([str(fake), literal])
-    stdout, stderr = child.communicate(timeout=5)
+    stdout, stderr = child.communicate()
     assert child.returncode == 0 and not stderr
     result = json.loads(stdout)
     assert result == {"args": [literal], "home": workspace.environment["HOME"]}
@@ -119,7 +119,6 @@ def test_unexpected_skip_is_a_failure(workspace, body):
         env=environment,
         capture_output=True,
         text=True,
-        timeout=10,
     )
     assert result.returncode == 1 and "1 skipped" in result.stdout
 
@@ -176,7 +175,6 @@ def test_kernel_selection_keeps_common_tests_and_required_skip_policy(
         env=env,
         text=True,
         capture_output=True,
-        timeout=15,
     )
     assert result.returncode == exit_code, result.stdout + result.stderr
     assert f"{passed} passed" in result.stdout and f"{deselected} deselected" in result.stdout

@@ -102,7 +102,6 @@ def test_real_cold_installed_hook_quoting_and_end_refusal(workspace):
         input=b'{"hook_event_name":"SessionEnd"}',
         cwd=workspace.work,
         capture_output=True,
-        timeout=15,
         env=workspace.environment,
     )
     assert result.returncode == 5, result.stderr
@@ -122,7 +121,6 @@ def test_changed_installed_origin_is_refused_before_hook_dispatch(workspace):
         input=b'{"hook_event_name":"SessionEnd"}',
         cwd=workspace.work,
         capture_output=True,
-        timeout=15,
         env=workspace.environment,
     )
     assert result.returncode == 4

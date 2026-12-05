@@ -135,7 +135,7 @@ def test_direct_end_after_mcp_death_syncs_original_context_and_stops_actual_work
         "receipt": {"owner": "wrong"},
     }
     assert hooks.handle(json.dumps(payload).encode()) is True
-    child.wait(timeout=3)
+    child.wait()
     assert workers.read_workers(direct.target, "watchers") == []
     assert [(event.role.value, event.content.text) for event in direct.store.snapshot().events] == [
         ("user", TEXT),
@@ -157,7 +157,7 @@ def test_direct_end_failed_sync_still_stops_only_captured_worker(direct, process
 
     monkeypatch.setattr(supervisor, "synchronize", fail)
     assert hooks.handle(json.dumps(direct.payload).encode()) is False
-    child.wait(timeout=3)
+    child.wait()
     assert workers.read_workers(direct.target, "watchers") == []
     assert direct.store.snapshot() == previous
 
@@ -299,7 +299,7 @@ def test_delayed_end_and_captured_receipt_preserve_newer_owner_worker(
     workers.stop_workers(
         direct.target, 2, expected_owner=current, adapters={"claude": direct.adapter}
     )
-    child.wait(timeout=3)
+    child.wait()
 
 
 @pytest.mark.parametrize("direct", [False], indirect=True)
@@ -308,7 +308,7 @@ def test_direct_end_preserves_disabled_history_while_stopping_worker(direct, pro
     child = spawn_worker(direct, processes)
     before = direct.path.read_bytes()
     assert hooks.handle(json.dumps(direct.payload).encode()) is True
-    child.wait(timeout=3)
+    child.wait()
     assert direct.store.snapshot() is None and direct.store.status() == {"status": "disabled"}
     assert direct.path.read_bytes() == before
     assert workers.read_workers(direct.target, "watchers") == []

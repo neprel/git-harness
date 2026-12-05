@@ -75,21 +75,10 @@ is retained in `tests/support/LICENSE.session-migrate`. Accepted TASK-026 recipe
 for sender, trigger and summary context supply the bounded test behavior; no
 historical product snapshot, pass fixture or probe module is imported at runtime.
 
-The maintained functional fixture uses one composed finite watchdog on both OSes.
-It includes the existing45s per Actor setup reserve (up to config/prime/owned launch),
-each actual20s CLI wrapper outside setup,15s per fixed MAIN observation, worker send,
-Native/history read and normal-exit observation, plus the first8s timer interval.
-The full legacy composition also includes its writer3+sync5+reuse5 preparation.
-Checkpoint counts are2 Actors/5 CLIs/4 MAIN/0 worker sends/4 reads/2 exits;
-delivery1/8/5/2/3/1; full2/10/6/2/5/2. Receiver setup has no prime; its existing
-45s reserve is conservative. These are fixture allowances, not product SLAs or
-an upper bound for arbitrary polling/scheduler delays.
-
-Controller bounds are340s checkpoint,378s delivery and536s full; capsule
-finalization adds15s (355/393/551). The existing two-case acceptance/adapter
-aliases get355+393+15=763s. Other clients/suites and isolation-only keep120s.
-The dedicated Mac job gets20minutes, matching the existing Linux job, for
-provisioning plus the composed two-case watchdog. No new phase/deadline resets.
+The maintained functional fixture waits for the required readiness, response,
+input and normal exit events. The containing CI job supplies the hang watchdog;
+there are no additional per-step, CLI-wrapper, controller or capsule expiry layers.
+Deadline behavior is tested with controlled time or explicit I/O boundaries.
 
 Public CLI defaults, hook/status budgets, negative timeout tests, timer8s interval,
 provider quotas and every functional assertion remain unchanged. The3s test-only
@@ -99,7 +88,7 @@ PID/birth/cwd/path, and each callback still verifies live identity, path/cwd,
 ancestry, Native SID and completion flags. Product full SHA checks stay intact.
 Native HOME/config/state is private and no artifact-verification cache is added.
 
-The first-response barrier waits only until the same finite controller deadline;
+The first-response barrier waits for the explicit release event;
 cleanup still releases it, without adding a request or changing context/response
 quotas. Earlier qualified passes and failed macOS runs remain exact-source
-historical evidence. This timing policy does not establish macOS acceptance.
+historical evidence. This fixture policy does not establish additional Native acceptance.

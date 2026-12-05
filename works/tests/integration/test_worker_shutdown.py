@@ -83,7 +83,7 @@ def test_owner_death_closes_own_lease_before_original_sync_and_keeps_history_opt
     def run(_):
         adapter.append("A", message(1))
         native.terminate()
-        native.wait(timeout=2)
+        native.wait()
         adapter.active.remove("A")
         # A later environment mutation must not alter the captured finalizer.
         monkeypatch.setenv("GIT_HARNESS_HISTORY_MAX_SIZE", "invalid later value")
@@ -115,7 +115,7 @@ def test_removed_successor_unknown_and_manual_stop_do_not_checkpoint(context, mo
         if change == "manual":
             return
         native.terminate()
-        native.wait(timeout=2)
+        native.wait()
         adapter.active.remove("A")
         monitor.check_owner()
 
@@ -148,7 +148,7 @@ def test_failed_final_sync_leaves_own_lease_closed_and_does_not_stop_other_worke
         adapter.append("A", message(1))
         adapter.fail_reads.add("A")
         native.terminate()
-        native.wait(timeout=2)
+        native.wait()
         monitor.check_owner()
 
     try:
