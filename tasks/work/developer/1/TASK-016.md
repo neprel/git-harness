@@ -1037,3 +1037,27 @@ Channels nowcalls EXISTING observe_timeout fromalreadycaught controller/capsule 
 ### Reviewer/1: coherent3fc staged intent/timeout diagnostic source accepted
 
 [Independent review](../../../../probes/TASK-016/staged-timeout-independent-review.md) accepts3fc89312/evidence90c1963d source/focusedonly: ownMac360PASS20.10s/Linux360PASS27.44s/0skip;6budgetvectors+6ordinaryroots+4actualhandlercontrols EACHOS/allended;7wholeASTscope/Ruff7/mapPASS. StagedrealSQLite<=.25/closedconnection +exactoriginrecheckexpiry keepintent/realI/O/dedicatedexpiry-childkill; no productbudgetreset. Existingtimeoutobserver optionalcalls/knownprivatecmdkind3+caller4 only/fixed5fields/samequotas/16KiB/no rawargv/newquery; originalexceptions/cleanup/gates/deadlines exact. Invalidinitialaliascounter qualified; noold078cmd/cause recovered/Nativefix. TASK016WORK/unaccepted; nofullsuite/build/Native/pushretryRelease/sourceeditbyreviewer.
+
+
+### Reviewed staged deadline tests and Channels timeout location normal CI
+
+Manager pushed exactaeb9bc47a49f8b9cf1907b683b766005008477ef; works/.github
+identical accepted3fc89312/evidence90c1963d. NormalpushCI47497300195 exacthead/event
+verified queued, no manualduplicate. Three ordinarytest intent corrections retain
+realHTTP/SQLite/deadline propagation, productlimits unchanged. Existingoptional
+Channels timeout observer adds known privatecommand/caller values in SAME5fields/
+quotas/16KiB, no original error/cleanup/gate changes; not old078cause recovery or
+Nativefix. Expectedportable4812Mac/4806Linux/12NativeeachOS. Fresh once-only
+13job/22report collector/exact currentpurevalidators; original reviewer verifies
+all exactgates. All priorFAIL/finalizedcollectors preserved. No Release before
+gates pass/newNative probes/tag/publication/settings changes.
+
+
+### Reviewer/1: exactaeb CI47497300195 monitored
+
+Exactaeb9bc47a49f8b9cf1907b683b766005008477ef push/main/attempt1/13jobs independentlyverified; works/.github exactaccepted3fc89312. [Fresh preparation](../../../../probes/TASK-016/current-ci-aeb-prepared-review.json): readonlysame-run45sobserver session57746 owns once-onlycollector afterwholecompletion. No logsZIPfetched/nooldheadreuse; inspectobserver/cachebeforemanualaction. ExpectedMac4812/Linux4806/18vs24deselect/12NativeeachOS/12groups22reports; exactcurrentpurevalidators+newkind3/caller4 existing5fields/ranges/16KiB. Statusnotpass/diagnosticsnotNativefix; TASK016WORK/unaccepted/noRelease.
+
+
+### Developer/1: exactaeb once-only normal CI collection prepared
+
+[Preparation](../../../../probes/TASK-016/main-aeb-ci-preparation.json):47497300195/headexactaeb9bc47/attempt1push/13jobs verified, works/githubexact3fcaccepted. Freshsyntax+12pureexactHEADsyntheticcontrolsPASS; timeoutknownkind3/caller4/fivefieldbounds deriveddata-onlyfromrunnerliteral, unknown/bool/outofrange refused; CodexpriorNone/missing/known/rawcontrols retained. Actualpayloads0/no oldcache/head reuse. Expectedportable4812/4806,Native12eachOS/12ZIP22reports. AutonomoussameCI45s observer; WHOLEcompletion beforeonecollector execution/self-finalization/independentoriginalreview. No Native/retry/Release/newsource, taskWORK/oldfinalizedfailpackets preserved.

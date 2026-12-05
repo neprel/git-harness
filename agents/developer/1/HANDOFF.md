@@ -1,3 +1,17 @@
+# CURRENT TASK016 normalCI47497300195 exactaeb INPROGRESS
+
+Managerpushedaeb9bc47a49f8b9cf1907b683b766005008477ef, works/githubexact3fcaccepted.
+13jobs verifiedattempt1push. Fresh /tmp/task016-save-main-aeb-ci.py PREPARED
+UNEXECUTED untilWHOLECIcomplete; probes/TASK-016/main-aeb-ci-preparation.json
+SHA/jobs/12syntheticclosedcontrols. ExpectedMac4812/Linux4806/Native12eachOS,
+12ZIP22reports. Exactcurrentpuretext/prior AST, timeout5fieldbounds derivedONLY
+fromexactHEADrunner literal (kind3/caller4 etc); rejectsunknown/private/bool/outof
+range. No oldactualpayload/cache reused. Read-only45s completionobserver active.
+Oncomplete verifySHA+13completed thenrunONCE/self-finalize/22bytes/modes/hashes,
+originalreviewer independentexactgates. Allold39/d7/f52/232/078 FINALIZED NEVERrun.
+Source3fcacceptedaeb; noNativefix/old078cmdcauseclaim; taskWORK/releaseopen.
+NoNative/newsource/retry/Release/tagpublish/settings authorized; ownerdirtintact.
+
 # CURRENT TASK016 source3fc ACCEPTEDaeb9bc47; manager nexthead pending
 
 Originalreviewer aeb9bc47 accepts3fc89312/evidence90c1963d source/focusedONLY;
