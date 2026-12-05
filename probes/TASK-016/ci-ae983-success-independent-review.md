@@ -43,3 +43,5 @@ compared when ready. Final normalCI47517275037 exactfc256 remains required
 before manager-authorized1.0.0 publication. Runtime/package pair verification and
 publication result remain pending; no owner-upload pair substituted. TASK016WORK.
 No reviewer push/Native/client/inference/CIretry/Release/tagpublish/settings.
+
+Developer export supplement: all22 hosted-main-ae983 JSON exports BYTEEQUAL originalsealedZIPmembers; localonly/no network or collector rerun. Pendingcomparison CLOSED. Finalfc256CI remains separate.

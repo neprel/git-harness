@@ -960,7 +960,122 @@
     ],
     "all16_nonportable_selection_and_pin_Node_client_checks": true,
     "six_portable_build29_pass": true,
-    "developer_export_comparison": "pending local exports from this original cache",
+    "developer_export_comparison": {
+      "original_JSON_byte_equal": 22,
+      "exports": [
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/macos-native-acceptance-all-1--macos-native-acceptance-antigravity.json",
+          "sha256": "91f61d5e8952dce39a5e4e6b63559eb064c7d38274f0279f66a5e91c5c1a33e3",
+          "bytes": 924
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/macos-native-acceptance-all-1--macos-native-acceptance-codex.json",
+          "sha256": "a06023cfa250d680e3767baac375ed61a03d6dafee8bac6602fac885b5e07719",
+          "bytes": 671
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/macos-native-acceptance-all-1--macos-native-acceptance-claude.json",
+          "sha256": "9a34f46133c671e2891c971c943ef85d4246049470ac12d591a2f8f88b096b36",
+          "bytes": 672
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/macos-native-acceptance-all-1--macos-native-acceptance-cycle.json",
+          "sha256": "51b5d3ae4ee997f48c7bd5b4e9b68ef0d78abade448f9e664d8922db2bd28b8a",
+          "bytes": 1354
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/macos-native-acceptance-all-1--macos-native-acceptance-opencode.json",
+          "sha256": "834b25cee49505f0c6989da150efe7eae5de0a758a2de9178794eee6d253bbe9",
+          "bytes": 673
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/macos-native-acceptance-all-1--macos-native-acceptance-pi.json",
+          "sha256": "f1607e6f5553a0c5338b9db0f3fab522bfa847c9de87174691f367fc9611ec47",
+          "bytes": 667
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/portable-macos-15-intel-3.12-1--portable.json",
+          "sha256": "1d3eb349b3b15b07a8bae5d85e6d598ef182f03eed18a9612ea9e5291891b43f",
+          "bytes": 164
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/native-codex-1--native-foundation.json",
+          "sha256": "f76ab93682b004495356a8e6c31c7738f11cc59883abaaf2218480d9c3926131",
+          "bytes": 678
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/native-claude-1--native-foundation.json",
+          "sha256": "39ac33687c303cb343ed8f931ee6137e1bdf88642caa745edd0241e733205877",
+          "bytes": 679
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/portable-ubuntu-latest-3.11-1--portable.json",
+          "sha256": "6ccbe5a5c5bad16cf659effa9f32581120c00812f9608b36a0650091a17259d3",
+          "bytes": 164
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/portable-ubuntu-latest-3.12-1--portable.json",
+          "sha256": "6ccbe5a5c5bad16cf659effa9f32581120c00812f9608b36a0650091a17259d3",
+          "bytes": 164
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/portable-ubuntu-latest-3.13-1--portable.json",
+          "sha256": "5c9980a3ead10bee778b35fa7ca645fdb7d972666a9ba7b881292224738c7083",
+          "bytes": 164
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/native-pi-1--native-foundation.json",
+          "sha256": "f0ee6f6a281e74c8c55c910808f63ed74b94eb56698d1d99d22be80fde733446",
+          "bytes": 676
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/native-acceptance-all-1--native-acceptance-antigravity.json",
+          "sha256": "51eeca43199f76740154fd5afe06d9291cf37376b7afb477b29f24cf9467b6db",
+          "bytes": 934
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/native-acceptance-all-1--native-acceptance-claude.json",
+          "sha256": "72802e0e1b077f257bfbf63a698658e4f47d4850b94ceef92880195789e4a13e",
+          "bytes": 682
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/native-acceptance-all-1--native-acceptance-codex.json",
+          "sha256": "147505be7a49dbe195da853c3a09c970e3b372f5b03d551b2eefe3685709a88f",
+          "bytes": 681
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/native-acceptance-all-1--native-acceptance-cycle.json",
+          "sha256": "2f1a12b27f5e6cafd094cbda0138aee4e3e5c7a1bff1e446abb4d13ac72915c6",
+          "bytes": 1364
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/native-acceptance-all-1--native-acceptance-opencode.json",
+          "sha256": "50a2beaeac829c2af8fd01a242e064a51a2e1cd2e6ae3a54792e6d5bd93c61c8",
+          "bytes": 683
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/native-acceptance-all-1--native-acceptance-pi.json",
+          "sha256": "f9cd432025b5436d71383ba59aab61c48ffc139be07b82ddea648ef7b39efb37",
+          "bytes": 677
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/portable-macos-15-intel-3.13-1--portable.json",
+          "sha256": "a309289acdbd76fd9b66d082de7c986bb5c9be2a64f0b3816e9381e470584f61",
+          "bytes": 164
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/portable-macos-15-intel-3.11-1--portable.json",
+          "sha256": "a309289acdbd76fd9b66d082de7c986bb5c9be2a64f0b3816e9381e470584f61",
+          "bytes": 164
+        },
+        {
+          "export": "probes/TASK-016/hosted-main-ae983/native-opencode-1--native-foundation.json",
+          "sha256": "14260099fdf7f510d8cc15d39902895091914ab4ca64f29ffd201cf829a31fad",
+          "bytes": 682
+        }
+      ],
+      "network_calls": 0
+    },
     "collection_recovery": "Initial EOF at15931101790 after5ZIP; missing-only resume TLS at15931101734 after6ZIP; finalmissing-only resume reusedallcompletebytes,12ZIP13rawcomplete. No CI or Native retry.",
     "current_release_head_proof": false,
     "final_newhead_CI": 47517275037,
