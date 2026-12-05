@@ -454,8 +454,9 @@ separately. Publication remains an owner action.
 ### Hosted execution selection
 
 The `CI` workflow has five clearly named job groups: portable, workflow lint,
-pinned native versions, native Linux and native macOS. `Release` calls this same
-complete CI gate through its `verify` job before build/publication. These are the
+pinned native versions, native Linux and native macOS. `Release` verifies the
+latest trusted exact-commit CI result in its identity job before build/publication;
+it does not execute the CI jobs again. These are the
 only two workflow files; there are no helper workflows or duplicate Release PR
 checks. The two functional native jobs use standard public runners:
 `ubuntu-24.04-arm` and `macos-15-intel`. Normal CI selects

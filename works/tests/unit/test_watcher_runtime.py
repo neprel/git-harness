@@ -244,7 +244,7 @@ def test_observer_shutdown_is_bounded_even_if_dependency_stop_blocks():
     release = threading.Event()
     observer = Observer()
     observer.start()
-    observer.stop = lambda: release.wait(2)
+    observer.stop = lambda: release.wait()
     try:
         with pytest.raises(GitHarnessError) as error:
             stop_observer(observer, 0.01)

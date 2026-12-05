@@ -110,7 +110,7 @@ sys.stderr.write("ERROR\\r\\n");sys.stderr.flush()
         if pidfile.exists():
             child = psutil.Process(int(pidfile.read_text()))
             child.terminate()
-            child.wait(timeout=3)
+            child.wait()
 
 
 def test_incomplete_success_snapshot_cannot_be_accepted(monkeypatch, tmp_path):

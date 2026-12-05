@@ -1249,3 +1249,17 @@ Runtime111 unchanged; owner root LICENSEfac6/AGENTS preserved. Focused ordinary
 checks and Ruff/map pass; exact full Mac/Linux checks and original independent
 source review pending. Transitional failed/interrupted mocks documented in audit,
 no passing claim. No Native, push, new CI/Release, pair or publication. Task WORK.
+
+
+### Developer/1: e2be full portable baseline retained; R6 follow-up
+
+[e2be exact summary](../../../../probes/TASK-016/functional-waits/e2be-baseline-summary.json):
+Mac4816P1F/18deselected; LinuxARM4810P1F/24deselected,0E/S, runtime111equal.
+Same family-route AST namespace omittedclosed global; fixed in current worktree.
+Reviewer early R6 findings confirmed: bootstrap helper3s, implicit live fake-owner
+lifetimes and stale verify-job prose. Current correction uses semantic consumption/
+owner lifetime/events and reconciles docs; additional positive primitive/HTTP
+wrapper waits audited with the same policy. Focused194+151P; complete corrected
+frozen checks and original independent review pending. No Native/push/newCI/
+Release/pair/publication; TASK016WORK. Initial Linux setup --no-sync omission and
+pre-pytest offline build failure qualified in audit; corrected full run above.

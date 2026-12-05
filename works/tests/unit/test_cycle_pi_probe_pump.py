@@ -51,7 +51,7 @@ def test_pi_probe_pumps_main_thread_once_callback_original_request_and_joins(
     def probe(request):
         workers.append(threading.current_thread())
         requests.append(request)
-        assert release.wait(2)
+        assert release.wait()
         return result
 
     monkeypatch.setitem(module.HARNESSES, "pi", SimpleNamespace(probe=probe))
@@ -79,7 +79,7 @@ def test_same_callback_error_precedes_pump_error_and_worker_is_joined(
 
     def probe(request):
         workers.append(threading.current_thread())
-        assert release.wait(2)
+        assert release.wait()
         if callback_fails:
             raise callback_error
         return ProbeResult(True, Activity.IDLE, "controlled")
@@ -114,7 +114,7 @@ def test_probe_keeps_global_remaining_budget_without_reset(monkeypatch, tmp_path
 
     def probe(request):
         requests.append(request)
-        assert release.wait(2)
+        assert release.wait()
         return ProbeResult(True, Activity.IDLE, "controlled")
 
     monkeypatch.setitem(module.HARNESSES, "pi", SimpleNamespace(probe=probe))

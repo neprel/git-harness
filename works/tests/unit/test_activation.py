@@ -29,7 +29,9 @@ from tests.support.activation_harness import ActivationHarness
 
 @pytest.fixture
 def activation(workspace, processes):
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     process = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     target = Target(workspace.work / "agent.json", workspace.work)
     adapter = ActivationHarness()
@@ -178,7 +180,9 @@ def test_former_read_does_not_choose_between_distinct_native_processes(
     process = psutil.Process(old.owner.process.pid)
     process.terminate()
     process.wait()
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     successor = native(process=identity)
     register(target, adapter, successor)
@@ -439,7 +443,9 @@ def test_registration_keeps_unverified_spawn_intent(activation, processes, mode)
     elif mode == "extra":
         intent["unknown"] = True
     elif mode == "unrelated":
-        child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+        child = processes.spawn(
+            [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+        )
         intent["child"] = asdict(
             ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
         )
@@ -983,7 +989,9 @@ def test_distinct_live_process_not_authorized_by_old_revocation(activation, proc
     old = native()
     first = register(target, adapter, old)
     adapter.retire(old.invocation.key)
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     with pytest.raises(GitHarnessError):
         register(target, adapter, native(sid="B", process=identity))
@@ -1103,7 +1111,11 @@ def test_manual_stop_verified_worker_survives_unknown_native_endpoint(
     data = register(target, adapter, current)
     enrollment = service.binding(target, data)
     child = processes.spawn(
-        [sys.executable, "-c", "import time;print('ready',flush=True);time.sleep(60)"]
+        [
+            sys.executable,
+            "-c",
+            "import time;print('ready',flush=True);import threading;threading.Event().wait()",
+        ]
     )
     # Capture the actual worker after any framework launcher exec has finished.
     assert child.stdout.readline().strip() == b"ready"
@@ -1511,7 +1523,11 @@ def test_matching_captured_callback_may_stop_only_its_verified_worker(
     data = register(target, adapter, current)
     enrolled = service.binding(target, data)
     child = processes.spawn(
-        [sys.executable, "-c", "import time;print('ready',flush=True);time.sleep(60)"]
+        [
+            sys.executable,
+            "-c",
+            "import time;print('ready',flush=True);import threading;threading.Event().wait()",
+        ]
     )
     # A framework launcher can still exec Python.app after Popen returns.
     assert child.stdout.readline().strip() == b"ready"
@@ -1878,7 +1894,9 @@ def test_legacy_successor_cannot_overflow_retained_activation_proofs(
     dead = psutil.Process(old.owner.process.pid)
     dead.terminate()
     dead.wait(timeout=2)
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     process = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     legacy = NativeSession(
         "fake", "B", target.launch_directory, owner=RuntimeOwner("", process, "legacy-runtime")
@@ -1902,7 +1920,11 @@ def test_callback_rechecks_worker_after_native_verification_wait(
     data = register(target, adapter, current)
     enrolled = service.binding(target, data)
     child = processes.spawn(
-        [sys.executable, "-c", "import time;print('ready',flush=True);time.sleep(60)"]
+        [
+            sys.executable,
+            "-c",
+            "import time;print('ready',flush=True);import threading;threading.Event().wait()",
+        ]
     )
     assert child.stdout.readline().strip() == b"ready"
     live = psutil.Process(child.pid)
@@ -2045,7 +2067,9 @@ def test_valid_dead_legacy_predecessor_can_adopt_optional_enrollment(
     process = psutil.Process(old.owner.process.pid)
     process.terminate()
     process.wait()
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     candidate = native(
         sid="B", process=ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     )
@@ -2062,7 +2086,9 @@ def test_unproved_legacy_predecessor_blocks_opt_in_even_when_logically_offline(
     target, adapter, native = activation
     old = native()
     first = session.register(target, replace(old, invocation=None), fake_harness, 1)
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     candidate = native(
         sid="B", process=ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     )
@@ -2175,7 +2201,9 @@ def test_new_labels_do_not_alias_retained_activation_labels_across_legacy_handof
     process = psutil.Process(old.owner.process.pid)
     process.terminate()
     process.wait()
-    legacy_child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    legacy_child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     legacy_process = ProcessIdentity(
         legacy_child.pid, psutil.Process(legacy_child.pid).create_time()
     )
@@ -2193,7 +2221,9 @@ def test_new_labels_do_not_alias_retained_activation_labels_across_legacy_handof
     process = psutil.Process(legacy_child.pid)
     process.terminate()
     process.wait()
-    next_child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    next_child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     candidate = native(
         sid="D",
         process=ProcessIdentity(next_child.pid, psutil.Process(next_child.pid).create_time()),

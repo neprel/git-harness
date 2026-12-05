@@ -108,7 +108,7 @@ def test_real_outside_observer_verifies_ordinary_pty_without_ioctl(tmp_path):
         os._exit(0)
     ended = False
     try:
-        assert select.select([master], [], [], 2)[0]
+        assert select.select([master], [], [])[0]
         tty = os.read(master, 1024).decode().strip()
         assert os.getsid(0) != os.getsid(pid)
         identity = ProcessIdentity(pid, psutil.Process(pid).create_time())

@@ -442,7 +442,7 @@ def test_delivery_prefix_allows_exact_five_turns_and_refuses_a_receiver_turn():
                 data=json.dumps(body(turn)).encode(),
                 headers={"x-goog-api-key": p.KEY},
             )
-            with urllib.request.urlopen(request, timeout=2) as response:
+            with urllib.request.urlopen(request) as response:
                 assert response.status == 200
         assert server.main == server.main_limit == 5 and len(server.requests) == 5
         server.allowed = 5
@@ -452,7 +452,7 @@ def test_delivery_prefix_allows_exact_five_turns_and_refuses_a_receiver_turn():
             headers={"x-goog-api-key": p.KEY},
         )
         with pytest.raises(urllib.error.HTTPError) as refusal:
-            urllib.request.urlopen(request, timeout=2)
+            urllib.request.urlopen(request)
         assert refusal.value.code == 400 and server.main == 5
         refusal.value.close()
         assert server.refused.is_set() and len(server.requests) == 5
@@ -469,7 +469,7 @@ def test_refused_aux_reports_only_fixed_structural_facts(data):
             headers={"x-goog-api-key": p.KEY},
         )
         with pytest.raises(urllib.error.HTTPError) as refusal:
-            urllib.request.urlopen(request, timeout=2)
+            urllib.request.urlopen(request)
         assert refusal.value.code == 400
         refusal.value.close()
         facts = server.last_refusal
@@ -583,7 +583,7 @@ def test_finite_actual_http_recipe_and_imported_summary():
                 data=json.dumps(body(turn)).encode(),
                 headers={"x-goog-api-key": p.KEY},
             )
-            with urllib.request.urlopen(request, timeout=2) as response:
+            with urllib.request.urlopen(request) as response:
                 assert response.status == 200
         assert server.main == 6 and not server.rejected
         assert server.requests[-1]["facts"]["imported_summary_once"] is True
@@ -904,7 +904,7 @@ def test_minimal_checkpoint_http_has_four_fixed_replies_and_no_busy_hold():
                 data=json.dumps(checkpoint_body(turn)).encode(),
                 headers={"x-goog-api-key": p.KEY},
             )
-            with urllib.request.urlopen(request, timeout=2) as response:
+            with urllib.request.urlopen(request) as response:
                 assert response.status == 200
         assert server.main == 4 and not server.rejected and not server.first_blocked.is_set()
     with pytest.raises(ValueError):

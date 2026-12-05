@@ -193,7 +193,9 @@ def test_unreachable_old_view_does_not_claim_no_writer(scope, monkeypatch):
 @pytest.fixture
 def ended_checkpoint(scope, processes):
     session, value, file, calls = scope
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     session = replace(session, owner=replace(session.owner, process=identity))
     value["pid"] = child.pid

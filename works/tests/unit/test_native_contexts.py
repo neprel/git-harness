@@ -35,7 +35,9 @@ def sources(workspace, processes):
     children = []
 
     def register(name="alpha", sid="SID-A", context="opaque-origin-A", *, cwd=None):
-        child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+        child = processes.spawn(
+            [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+        )
         children.append(child)
         identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
         adapter = adapters.setdefault(name, Adapter(name))
@@ -422,7 +424,9 @@ def test_retained_enrollment_refuses_context_from_another_valid_boot(activation,
     process = psutil.Process(native.owner.process.pid)
     process.terminate()
     process.wait()
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     other = Adapter("other")
     current = session.register(

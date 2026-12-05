@@ -31,10 +31,7 @@ def main():
         def replace(source, destination):
             original_replace(source, destination)
             if Path(destination) == args.worker_bootstrap:
-                deadline = time.monotonic() + 3
                 while args.worker_bootstrap.parent.exists():
-                    if time.monotonic() >= deadline:
-                        raise RuntimeError("parent did not consume ready publication")
                     time.sleep(0.001)
 
         session.os.replace = replace

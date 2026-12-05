@@ -55,7 +55,9 @@ def test_fake_executable_rejects_path_escape(workspace):
 
 def test_worker_cleanup_even_when_assertion_fails(workspace):
     owned = Processes(workspace)
-    process = owned.spawn([sys.executable, "-c", "import time; time.sleep(3600)"])
+    process = owned.spawn(
+        [sys.executable, "-c", "import time; import threading;threading.Event().wait()"]
+    )
     try:
         raise RuntimeError("simulated test failure")
     except RuntimeError:
@@ -72,10 +74,10 @@ def test_force_cleanup_of_worker_ignoring_termination(workspace, processes):
             sys.executable,
             "-c",
             "import signal,time; signal.signal(signal.SIGTERM,signal.SIG_IGN); "
-            "print('ready',flush=True); time.sleep(3600)",
+            "print('ready',flush=True); import threading;threading.Event().wait()",
         ]
     )
-    assert select.select([process.stdout], [], [], 5)[0]
+    assert select.select([process.stdout], [], [])[0]
     assert process.stdout.readline() == b"ready\n"
     owned.close()
     assert process.returncode < 0

@@ -203,7 +203,8 @@ def _holder(processes, path):
             "-I",
             "-c",
             "import fcntl,sys,time; f=open(sys.argv[1],'rb'); "
-            "fcntl.flock(f,fcntl.LOCK_EX); print('ready',flush=True); time.sleep(60)",
+            "fcntl.flock(f,fcntl.LOCK_EX); print('ready',flush=True); "
+            "import threading;threading.Event().wait()",
             str(path),
         ]
     )

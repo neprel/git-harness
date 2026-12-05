@@ -23,7 +23,9 @@ pytestmark = pytest.mark.unit
 
 @pytest.fixture
 def worker_spec(workspace, processes, fake_harness):
-    native = processes.spawn([sys.executable, "-c", "import time; time.sleep(30)"])
+    native = processes.spawn(
+        [sys.executable, "-c", "import time; import threading;threading.Event().wait()"]
+    )
     process = psutil.Process(native.pid)
     owner = RuntimeOwner(
         "", service.ProcessIdentity(process.pid, process.create_time()), "native-run"
@@ -142,7 +144,9 @@ def test_reaped_test_group_permission_error_does_not_hide_live_failure(workspace
     from tests.support.workspace import Processes
 
     owned = Processes(workspace)
-    process = owned.spawn([sys.executable, "-c", "import time; time.sleep(30)"])
+    process = owned.spawn(
+        [sys.executable, "-c", "import time; import threading;threading.Event().wait()"]
+    )
     original = __import__("os").killpg
 
     def denied(*args):

@@ -359,9 +359,10 @@ def test_failed_cycle_cleanup_includes_native_child_in_separate_session(monkeypa
 
     program = (
         "import subprocess,sys,time;"
-        "p=subprocess.Popen([sys.executable,'-c','import time;time.sleep(30)'],"
+        "p=subprocess.Popen([sys.executable,'-c',"
+        "'import threading;threading.Event().wait()'],"
         "start_new_session=True);"
-        "print(p.pid,flush=True);time.sleep(30)"
+        "print(p.pid,flush=True);import threading;threading.Event().wait()"
     )
     parent = subprocess.Popen([sys.executable, "-c", program], stdout=subprocess.PIPE, text=True)
     child = None
@@ -388,7 +389,7 @@ def test_failed_cycle_cleanup_includes_native_child_in_separate_session(monkeypa
     finally:
         if parent.poll() is None:
             parent.kill()
-            parent.wait(timeout=3)
+            parent.wait()
         parent.stdout.close()
         if child and process_alive(child) is True:
             os.kill(child.pid, signal.SIGKILL)

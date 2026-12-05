@@ -83,7 +83,13 @@ def test_private_python_pty_normal_quit_uses_separate_submission(view_class):
 
 def test_owned_python_pty_failed_case_is_reaped_and_marked_failed(view_class):
     view = view_class["View"](
-        "fake", [sys.executable, "-I", "-c", "import time;print('READY',flush=True);time.sleep(30)"]
+        "fake",
+        [
+            sys.executable,
+            "-I",
+            "-c",
+            "import time;print('READY',flush=True);import threading;threading.Event().wait()",
+        ],
     )
     view.wait(lambda: b"READY" in view.output)
     view.close()
@@ -1181,7 +1187,7 @@ def test_pumping_call_runs_once_exact_arguments_returns_identity_and_joins(pumpi
     def callback(value, *, timeout):
         workers.append(threading.current_thread())
         calls.append((value, timeout))
-        assert release.wait(2)
+        assert release.wait()
         return marker
 
     def pump():
@@ -1215,7 +1221,7 @@ def test_pumping_call_services_all_live_owned_views_skips_dead_and_closed(pumpin
 
     def callback():
         workers.append(threading.current_thread())
-        assert release.wait(2)
+        assert release.wait()
         return "same-result"
 
     assert pumping_call["_with_pty_pump"](callback) == "same-result"
@@ -1230,7 +1236,7 @@ def test_pumping_call_rethrows_same_worker_error_once_after_join(pumping_call, e
     def callback():
         workers.append(threading.current_thread())
         calls.append(True)
-        assert release.wait(2)
+        assert release.wait()
         raise error
 
     pumping_call["views"] = [SimpleNamespace(status=None, master=10, pump=release.set)]
@@ -1251,7 +1257,7 @@ def test_main_pump_failure_joins_worker_before_error_and_cannot_false_pass(
 
     def callback():
         workers.append(threading.current_thread())
-        assert release.wait(2)
+        assert release.wait()
         effects.append("callback finished")
         if callback_fails:
             raise callback_error
@@ -1300,7 +1306,7 @@ def test_pumped_run_process_preserves_timeout_exception_partial_private_action_a
     def run(arguments, **options):
         workers.append(threading.current_thread())
         calls.append((arguments, options))
-        assert release.wait(2)
+        assert release.wait()
         raise error
 
     pumping_call["subprocess"] = SimpleNamespace(run=run, TimeoutExpired=subprocess.TimeoutExpired)
@@ -1343,7 +1349,7 @@ def test_waiting_callback_reuses_existing_pump_without_extra_user_input(
         release.set()
 
     pumping_call["views"] = [SimpleNamespace(status=None, master=10, pump=pump)]
-    assert pumping_call["_with_pty_pump"](lambda: release.wait(2)) is True
+    assert pumping_call["_with_pty_pump"](lambda: release.wait()) is True
     assert writes == expected and view.output == output
     assert view_class["report"]["actions"] == []
 
@@ -1374,7 +1380,7 @@ def test_no_live_views_waits_for_same_completion_without_new_poll_or_deadline(pu
 
     def callback():
         workers.append(threading.current_thread())
-        assert release.wait(2)
+        assert release.wait()
         return "unchanged"
 
     assert pumping_call["_with_pty_pump"](callback) == "unchanged"

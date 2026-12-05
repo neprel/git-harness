@@ -205,14 +205,18 @@ def test_mac_confined_python_runner_cleans_owned_child_without_fabricating_trace
         return child
 
     monkeypatch.setattr(Processes, "spawn", observed_spawn)
-    program = "import time;time.sleep(60)" if timeout else "print('private Python control')"
+    program = (
+        "import time;import threading;threading.Event().wait()"
+        if timeout
+        else "print('private Python control')"
+    )
     trace = workspace.work / "not-a-syscall-trace"
     arguments = dict(
         environment=workspace.environment,
         cwd=workspace.work,
         trace=trace,
         strace=None,
-        timeout=0.05 if timeout else 2,
+        timeout=0.05 if timeout else None,
     )
     if timeout:
         with pytest.raises(subprocess.TimeoutExpired):
@@ -366,7 +370,14 @@ def test_family_fixture_never_exposes_partial_command_to_its_native_reader(tmp_p
     function = next(
         node for node in module.body if isinstance(node, ast.FunctionDef) and node.name == "route"
     )
-    namespace = {"Path": Path, "os": os, "time": time, "json": json, "out": tmp_path}
+    namespace = {
+        "Path": Path,
+        "os": os,
+        "time": time,
+        "json": json,
+        "out": tmp_path,
+        "closed": False,
+    }
     exec(compile(ast.Module(body=[function], type_ignores=[]), str(source), "exec"), namespace)
     command = tmp_path / "command.json"
     command.write_text(json.dumps({"phase": "initial"}))
@@ -556,3 +567,40 @@ def test_opencode_launch_waits_for_native_directory_then_preserves_exact_parent_
 
 def test_opencode_cold_view_waits_for_native_directory_then_preserves_exact_parent_assertion():
     _assert_opencode_directory_readiness("cold_controller.py", "start_view")
+
+
+def test_worker_bootstrap_publication_waits_for_parent_consumption_without_fixture_expiry(
+    tmp_path,
+):
+    import ast
+    from pathlib import Path
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+
+    source = Path(__file__).parents[1] / "support/worker_program.py"
+    replace = next(
+        n
+        for n in ast.walk(ast.parse(source.read_text()))
+        if isinstance(n, ast.FunctionDef) and n.name == "replace"
+    )
+    bootstrap = tmp_path / "publication"
+    states = iter([True] * 5 + [False])
+    sleeps, clock = [], Mock(side_effect=AssertionError("fixture clock must not gate readiness"))
+
+    class Parent:
+        def exists(self):
+            return next(states)
+
+    selected = SimpleNamespace(parent=Parent())
+    original = Mock()
+    namespace = dict(
+        original_replace=original,
+        args=SimpleNamespace(worker_bootstrap=selected),
+        Path=lambda value: selected,
+        time=SimpleNamespace(monotonic=clock, sleep=sleeps.append),
+    )
+    exec(compile(ast.Module(body=[replace], type_ignores=[]), str(source), "exec"), namespace)
+    namespace["replace"](tmp_path / "pending", bootstrap)
+    original.assert_called_once_with(tmp_path / "pending", bootstrap)
+    assert sleeps == [0.001] * 5
+    clock.assert_not_called()

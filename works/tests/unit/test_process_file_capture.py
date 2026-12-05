@@ -49,7 +49,7 @@ def test_real_output_bytes_and_nonzero_root_result_are_preserved(workspace, monk
         "import sys;sys.stdout.buffer.write(b'\\xffout\\x00');"
         "sys.stderr.buffer.write(b'\\xfeerr\\x00');sys.exit(" + str(code) + ")"
     )
-    result = owned.capture([sys.executable, "-I", "-c", program], timeout=2)
+    result = owned.capture([sys.executable, "-I", "-c", program])
     assert result.returncode == code
     assert result.stdout == b"\xffout\x00" and result.stderr == b"\xfeerr\x00"
     assert len(owned.children) == 1 and owned.children[0].poll() == code
@@ -62,7 +62,7 @@ def test_real_timeout_keeps_exact_budget_partial_bytes_and_reaps_root(workspace,
         "import sys,time;from pathlib import Path;"
         "sys.stdout.buffer.write(b'partial-out');sys.stdout.flush();"
         "sys.stderr.buffer.write(b'partial-err');sys.stderr.flush();"
-        "Path(sys.argv[1]).touch();time.sleep(30)"
+        "Path(sys.argv[1]).touch();import threading;threading.Event().wait()"
     )
     original = owned.spawn
 

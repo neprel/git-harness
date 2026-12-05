@@ -86,7 +86,7 @@ def test_current_read_is_bound_to_actual_peer_and_fresh_challenge(endpoint):
     try:
         reply = protocol.exchange(native, "probe", 1)
     finally:
-        thread.join(2)
+        thread.join()
     assert not thread.is_alive() and errors == []
     assert reply["status"] == "current" and reply["owner"]["agent_id"] == "fixture-agent"
     assert len(observed) == 1 and len(observed[0]["challenge"]) == 32
@@ -100,7 +100,7 @@ def test_unicode_multiline_mutator_returns_only_uncertainty(endpoint):
     try:
         reply = protocol.exchange(native, "send", 1, message="/literal 世界\nsecond line")
     finally:
-        thread.join(2)
+        thread.join()
     assert reply["status"] == "uncertain" and errors == []
     assert observed[0]["message"] == "/literal 世界\nsecond line"
 
@@ -148,7 +148,7 @@ def test_wrong_or_malformed_reply_cannot_authorize_action(endpoint, change):
         with pytest.raises((protocol.ProtocolError, ValueError, GitHarnessError)):
             protocol.exchange(native, "probe", 1)
     finally:
-        thread.join(2)
+        thread.join()
     assert not thread.is_alive()
 
 
@@ -159,7 +159,7 @@ def test_void_mutation_cannot_be_reported_as_current_or_accepted(endpoint):
         with pytest.raises(protocol.ProtocolError, match="exact request"):
             protocol.exchange(native, "send", 1, message="literal")
     finally:
-        thread.join(2)
+        thread.join()
 
 
 @pytest.mark.parametrize(
@@ -222,7 +222,7 @@ def test_known_path_replacement_during_reply_is_unknown(endpoint):
             protocol.exchange(native, "probe", 1)
         assert path.exists()  # The client never deletes a replacement endpoint.
     finally:
-        thread.join(2)
+        thread.join()
         replacement.close()
 
 
@@ -241,7 +241,7 @@ def test_total_deadline_has_no_automatic_retry(endpoint):
         with pytest.raises((TimeoutError, GitHarnessError)):
             protocol.exchange(native, "send", 0.03, message="literal")
     finally:
-        thread.join(2)
+        thread.join()
     assert len(observed) == 1
 
 

@@ -84,3 +84,32 @@ mock. Its counter grew during the loop; SIGINT then forced termination freed the
 owned Python process. No Native client ran. The final mock uses explicit terminal
 observation and the helper awaits real death, per manager clarification. Subsequent
 focused corrections pass. Final exact-snapshot results will be recorded below.
+
+## First frozen baseline e2be and confirmed follow-up
+
+[e2be-baseline-summary.json](e2be-baseline-summary.json) retains exact full results:
+macOS4816PASS/1FAIL/18deselected; offline Linux ARM4810PASS/1FAIL/24deselected,
+no errors or skips. Same AST-only family-route test lacked the newly observed
+closed=False global; this was a test fixture namespace defect, not Native evidence.
+Both source baselines remain failed. Linux installed wheel runtime111 byte-match
+PASS. Initial Linux command omitted --no-sync, attempted project build and failed
+resolving hatchling in network-none BEFORE pytest; accepted wheel reinstalled
+offline and corrected --no-sync execution produced the recorded full result.
+No local tested owner pair resulted. Original raw XML/coverage/logs remain in /tmp.
+
+Reviewer early read-only feedback identifies additional R6 omissions in e2be:
+worker_program's bootstrap-consumption3s window, implicit30/60s Python-owner/lock/
+PTY lifetimes, and the obsolete docs/testing.md verify-job paragraph. The current
+follow-up removes the bootstrap expiry, waits on actual parent consumption,
+replaces those artificial lifetimes with an ordinary threading.Event wait ended
+by the owning test, and reconciles that paragraph. Positive Event/select/process/
+thread and verification HTTP-client waits also use completion events without
+secondary wrapper deadlines. Polling yields, specified product limits, deliberate
+short negative I/O fault stages and actual forced cleanup escalation remain.
+The actual bootstrap replace function has a state-sequence regression that forbids
+consulting a fixture clock. The family-route AST namespace is repaired. Focused
+194-case holder and151-case follow-up checks pass. Independent acceptance and a
+new exact frozen full Mac/Linux run are still required; e2be results cannot be
+represented as the corrected source's final verification.
+
+Current follow-up targeted I/O/event/holder checks:437PASS23.22s; Ruff337format/check, requirement map and static Native selection map PASS. New full frozen checks remain pending.

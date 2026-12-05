@@ -106,7 +106,7 @@ def test_lookup_reaps_own_child_and_removes_private_directory(workspace, monkeyp
         for child in spawned:
             if child.poll() is None:
                 child.kill()
-            child.wait(timeout=2)
+            child.wait()
 
 
 def test_missing_executable_never_starts_backend(workspace, monkeypatch):

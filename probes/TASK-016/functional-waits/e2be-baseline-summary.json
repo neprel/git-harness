@@ -1,0 +1,69 @@
+{
+  "source_commit": "e2be8c67954deb504baf8582baf4534738b832ec",
+  "scope": "portable baseline only; known R6 follow-up and one shared AST fixture failure; not accepted",
+  "native_executed": false,
+  "release_dispatched": false,
+  "platforms": {
+    "macos": {
+      "tests": 4817,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "coverage_totals": {
+        "covered_lines": 13504,
+        "num_statements": 14527,
+        "percent_covered": 90.95264234742253,
+        "percent_covered_display": "91",
+        "missing_lines": 1023,
+        "excluded_lines": 47,
+        "percent_statements_covered": 92.95794038686583,
+        "percent_statements_covered_display": "93",
+        "num_branches": 5512,
+        "num_partial_branches": 720,
+        "covered_branches": 4722,
+        "missing_branches": 790,
+        "percent_branches_covered": 85.66763425253991,
+        "percent_branches_covered_display": "86"
+      },
+      "failed_nodes": [
+        "tests/unit/test_native_isolation.py::test_family_fixture_never_exposes_partial_command_to_its_native_reader"
+      ],
+      "junit_sha256": "ccd0e88df4ef443ec46d3c15535487e2373473c31748fd56c47e61f1e1d33490",
+      "coverage_sha256": "247dc4cfd1a50f371417aa0b380a5bb34ea1324b79435a77ad6ceebf78739014"
+    },
+    "linux": {
+      "tests": 4811,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "coverage_totals": {
+        "covered_lines": 13503,
+        "num_statements": 14527,
+        "percent_covered": 90.95264234742253,
+        "percent_covered_display": "91",
+        "missing_lines": 1024,
+        "excluded_lines": 47,
+        "percent_statements_covered": 92.95105665312866,
+        "percent_statements_covered_display": "93",
+        "num_branches": 5512,
+        "num_partial_branches": 723,
+        "covered_branches": 4723,
+        "missing_branches": 789,
+        "percent_branches_covered": 85.68577648766328,
+        "percent_branches_covered_display": "86"
+      },
+      "failed_nodes": [
+        "tests/unit/test_native_isolation.py::test_family_fixture_never_exposes_partial_command_to_its_native_reader"
+      ],
+      "junit_sha256": "0bfea8b85d17dc5bd3dcb22727bf920db876201c9f3361fb3e60af964b714483",
+      "coverage_sha256": "9fcebba1d0b8a2309cf3851ac39849ac50bd6b7df6d756e1868288c05dd33732"
+    }
+  },
+  "linux_runtime": {
+    "package": "/workspace/works/.venv/lib/python3.12/site-packages/git_harness",
+    "architecture": "aarch64",
+    "files": 111,
+    "all_runtime_bytes_equal": true
+  },
+  "linux_setup_correction": "Initial uv run without --no-sync attempted a local project build, failed resolving hatchling in network-none container before pytest. No build artifact/Native execution. Accepted wheel reinstalled offline, corrected --no-sync run completed; not a tested owner artifact."
+}

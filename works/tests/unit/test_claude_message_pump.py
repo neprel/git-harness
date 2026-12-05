@@ -21,7 +21,7 @@ def test_callback_once_on_worker_pump_on_main_original_errors_and_join(callback_
     def callback(argument):
         workers.append(threading.current_thread())
         calls.append(argument)
-        assert pumped.wait(2)
+        assert pumped.wait()
         if callback_fails:
             raise callback_error
         return value

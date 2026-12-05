@@ -110,7 +110,7 @@ def native_witness(workspace, monkeypatch):
         finally:
             stop.set()
             listener.close()
-            thread.join(timeout=2)
+            thread.join()
 
 
 def test_exact_external_verification_and_endpoint_loss(workspace, monkeypatch):
@@ -201,7 +201,9 @@ def test_activity_checks_exact_view_death_only_after_backend_inactivity(
     workspace, processes, monkeypatch, busy, view
 ):
     with native_witness(workspace, monkeypatch) as (enrolled, _):
-        child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+        child = processes.spawn(
+            [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+        )
         identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
         if view == "dead":
             child.terminate()
@@ -261,7 +263,10 @@ def test_dead_view_still_requires_live_backend_and_remaining_deadline(
 
     with native_witness(workspace, monkeypatch) as (enrolled, _):
         children = [
-            processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"]) for _ in range(2)
+            processes.spawn(
+                [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+            )
+            for _ in range(2)
         ]
         identities = [
             ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())

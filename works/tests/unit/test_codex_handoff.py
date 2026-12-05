@@ -77,7 +77,12 @@ def state(workspace, processes, monkeypatch):
     coordinator.touch()
     writer.touch()
     old = processes.spawn(
-        [sys.executable, "-I", "-c", "import time;print('ready',flush=True);time.sleep(60)"]
+        [
+            sys.executable,
+            "-I",
+            "-c",
+            "import time;print('ready',flush=True);import threading;threading.Event().wait()",
+        ]
     )
     assert old.stdout.readline().strip() == b"ready"
     old_native = replace(
@@ -88,7 +93,7 @@ def state(workspace, processes, monkeypatch):
     fake.name = "codex"
     previous = register(target, old_native, fake, 1)
     old.terminate()
-    old.wait(timeout=1)
+    old.wait()
     child = processes.spawn(
         [
             sys.executable,
@@ -96,7 +101,7 @@ def state(workspace, processes, monkeypatch):
             "-c",
             "import fcntl,signal,sys,time;f=open(sys.argv[1],'rb');fcntl.flock(f,fcntl.LOCK_EX);"
             "signal.signal(signal.SIGUSR1,lambda *args:f.close());"
-            "print('ready',flush=True);time.sleep(60)",
+            "print('ready',flush=True);import threading;threading.Event().wait()",
             str(writer),
         ]
     )
@@ -308,7 +313,7 @@ def test_other_pid_holding_same_sid_cannot_be_attributed_to_loaded_candidate(sta
             "-I",
             "-c",
             "import fcntl,sys,time;f=open(sys.argv[1],'rb');fcntl.flock(f,fcntl.LOCK_EX);"
-            "print('ready',flush=True);time.sleep(60)",
+            "print('ready',flush=True);import threading;threading.Event().wait()",
             str(state.writer),
         ]
     )

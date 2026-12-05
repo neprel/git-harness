@@ -46,7 +46,9 @@ def message(index):
 def context(workspace, processes, monkeypatch):
     for key, value in workspace.environment.items():
         monkeypatch.setenv(key, value)
-    native = processes.spawn([sys.executable, "-c", "import time; time.sleep(30)"])
+    native = processes.spawn(
+        [sys.executable, "-c", "import time; import threading;threading.Event().wait()"]
+    )
     process = psutil.Process(native.pid)
     owner = RuntimeOwner("", service.ProcessIdentity(process.pid, process.create_time()), "native")
     adapter = HistoryHarness("fake", workspace.root / "native")

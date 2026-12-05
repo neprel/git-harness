@@ -226,7 +226,9 @@ def test_different_runtime_even_same_native_id_cannot_replace_live_owner(workspa
 def test_stale_process_resume_replaces_label_and_preserves_all_ids(
     workspace, fake_harness, processes
 ):
-    process = processes.spawn([sys.executable, "-c", "import time; time.sleep(30)"])
+    process = processes.spawn(
+        [sys.executable, "-c", "import time; import threading;threading.Event().wait()"]
+    )
     target = Target(workspace.work / "agent.json", workspace.work)
     old = replace(native(workspace), owner=owner(process.pid))
     first = service.register(target, old, fake_harness, 1)
@@ -386,10 +388,10 @@ import sys, time
 from git_harness.session import Target, mutation_lock
 with mutation_lock(Target(Path(sys.argv[1]), Path(sys.argv[1]).parent), 1):
     print("locked", flush=True)
-    time.sleep(30)
+    import threading;threading.Event().wait()
 """
     process = processes.spawn([sys.executable, "-c", code, str(target.path)])
-    assert select.select([process.stdout], [], [], 5)[0], "child did not acquire lock"
+    assert select.select([process.stdout], [], [])[0], "child did not acquire lock"
     assert process.stdout.readline() == b"locked\n"
     with pytest.raises(GitHarnessError), service.mutation_lock(target, 0.02):
         pytest.fail("lock acquired from a live process")

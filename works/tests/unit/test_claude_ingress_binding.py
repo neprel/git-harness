@@ -19,7 +19,7 @@ def test_actual_loopback_bind_and_HTTP_response_with_resolver_forbidden(monkeypa
         assert server.url == f"http://127.0.0.1:{server.server_port}{server.path}"
         worker = threading.Thread(target=server.handle_request)
         worker.start()
-        client = http.client.HTTPConnection("127.0.0.1", server.server_port, timeout=2)
+        client = http.client.HTTPConnection("127.0.0.1", server.server_port)
         try:
             client.request(
                 "POST", server.path + "/probe", "{}", {"Content-Type": "application/json"}
@@ -31,7 +31,7 @@ def test_actual_loopback_bind_and_HTTP_response_with_resolver_forbidden(monkeypa
             assert json.loads(response.read()) == {"status": "unavailable"}
         finally:
             client.close()
-            worker.join(3)
+            worker.join()
             assert not worker.is_alive()
     assert server.socket.fileno() == -1
     lookup.assert_not_called()

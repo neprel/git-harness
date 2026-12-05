@@ -349,7 +349,7 @@ exec(compile(ast.fix_missing_locations(ast.Module(body=[node],type_ignores=[])),
         stderr=subprocess.PIPE,
     )
     try:
-        assert select.select([child.stdout], [], [], 5)[0]
+        assert select.select([child.stdout], [], [])[0]
         assert child.stdout.readline() == b"ORDINARY_CLEANUP_BLOCKED\n"
         assert child.poll() is None
         value = json.loads((out / "controller.json").read_text())
@@ -384,7 +384,7 @@ exec(compile(ast.fix_missing_locations(ast.Module(body=[node],type_ignores=[])),
     finally:
         if child.poll() is None:
             child.kill()
-        child.communicate(timeout=5)
+        child.communicate()
 
 
 def output(root):

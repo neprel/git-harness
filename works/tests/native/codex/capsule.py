@@ -368,7 +368,7 @@ def exercise(request, monkeypatch, out, workspace_root):
         if proxy:
             proxy.shutdown()
             proxy.server_close()
-            proxy_thread.join(2)
+            proxy_thread.join()
         report["proxy_requests"] = proxy_requests
         (out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     facts = record_failure(out, "codex", report)

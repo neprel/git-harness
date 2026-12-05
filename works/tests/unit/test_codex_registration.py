@@ -441,7 +441,9 @@ def test_start_callback_handoff_rechecks_previous_adapter(
     target = Target(workspace.work / "chosen.json", workspace.work)
     previous_adapter = HistoryHarness("previous", workspace.root / "native")
     monkeypatch.setitem(HARNESSES, previous_adapter.name, previous_adapter)
-    old = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    old = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     core.register(
         target,
         core.NativeSession(
@@ -458,9 +460,11 @@ def test_start_callback_handoff_rechecks_previous_adapter(
         1,
     )
     old.terminate()
-    old.wait(timeout=3)
+    old.wait()
     previous, before = read_registration(target), target.path.read_bytes()
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     native = core.NativeSession(
         "codex",
         str(uuid4()),

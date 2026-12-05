@@ -21,7 +21,9 @@ def context(workspace, processes):
     target = session.Target(workspace.work / "agent.json", workspace.work)
     a, b = [HistoryHarness(name, workspace.root / "native") for name in ("alpha", "beta")]
     session.register(target, session.NativeSession("alpha", "A", workspace.work), a, 1)
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(20)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     process, parent = psutil.Process(child.pid), psutil.Process()
     identity = ProcessIdentity(process.pid, process.create_time())
     owner = session.RuntimeOwner("", identity, "owned-launch")
@@ -162,9 +164,10 @@ def test_handoff_accepts_descendant_and_rejects_sibling(context, processes):
     target, a, b, native, intent = context
     code = (
         "import subprocess,sys,psutil,json,time;"
-        "p=subprocess.Popen([sys.executable,'-c','import time;time.sleep(20)']);"
+        "p=subprocess.Popen([sys.executable,'-c',"
+        "'import threading;threading.Event().wait()']);"
         "print(json.dumps({'pid':p.pid,'created_at':psutil.Process(p.pid).create_time()}),flush=True);"
-        "time.sleep(20)"
+        "import threading;threading.Event().wait()"
     )
     child = processes.spawn([sys.executable, "-c", code])
     descendant = ProcessIdentity(**json.loads(child.stdout.readline()))

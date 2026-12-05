@@ -120,7 +120,7 @@ def test_actual_ordinary_python_status_is_not_inferred_from_nonchild_wait(status
     )
     observer = None
     try:
-        assert select.select([process.stdout], [], [], 3)[0]
+        assert select.select([process.stdout], [], [])[0]
         assert process.stdout.readline() == b"ready\n"
         observer = channel_darwin.OriginalTimerExit(
             {"pid": process.pid, "created_at": psutil.Process(process.pid).create_time()}
@@ -137,7 +137,7 @@ def test_actual_ordinary_python_status_is_not_inferred_from_nonchild_wait(status
             observer.close()
         if process.poll() is None:
             process.kill()
-        process.communicate(timeout=3)
+        process.communicate()
 
 
 def functional_state():

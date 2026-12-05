@@ -340,6 +340,6 @@ def test_actual_guarded_exec_same_identity_stdio_and_post_ready_closed_capture(c
     finally:
         if child.poll() is None:
             child.kill()
-        child.wait(timeout=3)
+        child.wait()
         for stream in (child.stdin, child.stdout, child.stderr):
             stream.close()

@@ -42,7 +42,7 @@ def live_workers(tmp_path, processes, fake_harness, monkeypatch):
         "{'every':60},public_invocation(tuple(sys.orig_argv)))\n"
         "with worker(spec,lambda:None) as (record,duplicate):\n"
         " Path('ready.json').write_text(json.dumps({'id':record.identifier,'kind':record.kind}))\n"
-        " time.sleep(60)\n"
+        " import threading;threading.Event().wait()\n"
     )
     script.chmod(0o700)
     created = []
@@ -51,7 +51,9 @@ def live_workers(tmp_path, processes, fake_harness, monkeypatch):
         directory = tmp_path / name
         directory.mkdir()
         target = Target(directory / "agent.json", directory)
-        native = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+        native = processes.spawn(
+            [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+        )
         owner = RuntimeOwner(
             "",
             workers.ProcessIdentity(native.pid, psutil.Process(native.pid).create_time()),
@@ -138,7 +140,9 @@ def test_ended_owner_and_restarted_pid_birth_are_orphans(live_workers):
 
 def test_reused_worker_pid_is_stale_metadata_not_signal(live_workers, processes):
     target, native, child, record = live_workers("reused")
-    unrelated = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    unrelated = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     bad = replace(
         record, pid=unrelated.pid, created_at=psutil.Process(unrelated.pid).create_time() - 10
     )

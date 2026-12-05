@@ -158,7 +158,7 @@ assert sys.stdin.readline()=='quit\\n'
     )
 
     def line():
-        assert select.select([child.stdout], [], [], 2)[0]
+        assert select.select([child.stdout], [], [])[0]
         return child.stdout.readline()
 
     def command(value):
@@ -173,7 +173,7 @@ assert sys.stdin.readline()=='quit\\n'
         assert runtime._darwin_fd_owned(info, identity, Budget(1)) is True
         command("close")
         assert line() == b"attempt\n"
-        assert not select.select([child.stdout], [], [], 0.05)[0]
+        assert not select.select([child.stdout], [], [], 0)[0]
         assert runtime._darwin_fd_owned(info, identity, Budget(1)) is True
     assert line() == b"closed\n"
     assert child.poll() is None

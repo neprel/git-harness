@@ -246,12 +246,12 @@ def test_loopback_envelope_returns_fixed_reply_and_refuses_duplicate(phase):
         request = urllib.request.Request(
             server.url + path, json.dumps(value).encode(), headers=headers
         )
-        with urllib.request.urlopen(request, timeout=2) as response:
+        with urllib.request.urlopen(request) as response:
             assert p.REPLIES[phase] in response.read().decode()
         assert server.state.main[phase] == 1
         server.assert_clean()
         with pytest.raises(urllib.error.HTTPError) as error:
-            urllib.request.urlopen(request, timeout=2)
+            urllib.request.urlopen(request)
         assert error.value.code == 400 and server.state.main[phase] == 1
         assert server.rejections
         if phase != 4:
@@ -268,12 +268,12 @@ def test_verified_destination_model_discovery_is_metadata_only_and_bounded():
         request = urllib.request.Request(
             server.url + "/v1beta/models", headers={"x-goog-api-key": "local-dummy"}
         )
-        with urllib.request.urlopen(request, timeout=2) as response:
+        with urllib.request.urlopen(request) as response:
             value = json.load(response)
         assert value["models"][0]["name"] == "models/" + p.gemini.MODEL
         assert server.discoveries == 1 and not any(server.state.main)
         with pytest.raises(urllib.error.HTTPError):
-            urllib.request.urlopen(request, timeout=2)
+            urllib.request.urlopen(request)
         assert server.discoveries == 1 and not any(server.state.main)
 
 

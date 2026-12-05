@@ -68,7 +68,9 @@ def pi_source(workspace, monkeypatch, processes, request):
     target = resolve_target(
         ".", workspace.work, Environment.from_environ(workspace.environment), create=True
     )
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     register(
         target,
@@ -281,7 +283,9 @@ def test_selected_known_backend_positive_death_can_establish_inactivity(
     imported, processes, workspace
 ):
     target, session, adapters = imported
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     process = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     native_reference(target, session, adapters, process=process)
     child.terminate()

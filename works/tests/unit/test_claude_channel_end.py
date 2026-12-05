@@ -115,7 +115,7 @@ def direct(workspace, monkeypatch, request):
 
 def spawn_worker(direct, processes):
     child = processes.spawn([sys.executable, str(PROGRAM), "--target", str(direct.target.path)])
-    assert select.select([child.stdout], [], [], 5)[0], "disposable worker did not start"
+    assert select.select([child.stdout], [], [])[0], "disposable worker did not start"
     report = json.loads(child.stdout.readline())
     assert workers.read_workers(direct.target, "watchers")[0]["id"] == report["id"]
     return child
@@ -257,7 +257,9 @@ def test_delayed_end_and_captured_receipt_preserve_newer_owner_worker(
     direct, processes, monkeypatch, sid
 ):
     receipt, environment = binding.ending(SID, direct.target.launch_directory, 1)
-    replacement = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    replacement = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     process = psutil.Process(replacement.pid)
     identity = workers.ProcessIdentity(process.pid, process.create_time())
     live = sessions.process_alive

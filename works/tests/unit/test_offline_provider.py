@@ -194,7 +194,7 @@ def test_invalid_request_shapes(provider, value):
     "body", [b'{"model":"x","model":"y","messages":[]}', b'{"model":NaN}', b"\xff", b"{broken"]
 )
 def test_malformed_json_never_records_content(provider, body):
-    connection = http.client.HTTPConnection("127.0.0.1", provider.server_port, timeout=2)
+    connection = http.client.HTTPConnection("127.0.0.1", provider.server_port)
     try:
         connection.request("POST", "/messages", body, {"Content-Type": "application/json"})
         assert connection.getresponse().status == 400
@@ -258,12 +258,12 @@ def test_timeout_cleanup_releases_handlers_and_listener():
         with pytest.raises(socket.timeout):
             request(provider, "/responses", payload("responses"), timeout=0.05)
     with pytest.raises(OSError):
-        socket.create_connection(("127.0.0.1", port), timeout=0.1)
+        socket.create_connection(("127.0.0.1", port))
 
 
 def test_health_models_and_unknown_get(provider):
     for path, status in [("/health", 200), ("/v1/models", 200), ("/unknown", 404)]:
-        connection = http.client.HTTPConnection("127.0.0.1", provider.server_port, timeout=2)
+        connection = http.client.HTTPConnection("127.0.0.1", provider.server_port)
         try:
             connection.request("GET", path)
             response = connection.getresponse()

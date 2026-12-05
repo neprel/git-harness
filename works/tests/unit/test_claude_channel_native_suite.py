@@ -172,7 +172,7 @@ def tls_request(
 ):
     """Connect only to loopback while retaining normal hostname and chain verification."""
     context = ssl.create_default_context(cafile=str(ca) if trust else None)
-    client = http.client.HTTPSConnection(hostname, server.server_port, context=context, timeout=3)
+    client = http.client.HTTPSConnection(hostname, server.server_port, context=context)
     import socket
 
     client._create_connection = lambda address, timeout, source_address=None: (
@@ -309,7 +309,7 @@ def test_verified_tls_head_is_only_available_on_api_host(tmp_path, host, status)
     ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
     with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
         client = http.client.HTTPSConnection(
-            host, server.server_port, context=ssl.create_default_context(cafile=str(ca)), timeout=3
+            host, server.server_port, context=ssl.create_default_context(cafile=str(ca))
         )
         client._create_connection = lambda address, timeout, source_address=None: (
             socket.create_connection(("127.0.0.1", server.server_port), timeout, source_address)
@@ -399,10 +399,7 @@ def test_opaque_ack_requires_a_bounded_content_length(tmp_path, length, path):
     ca, cert, key = tls.certificates(tmp_path)
     with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
         client = http.client.HTTPSConnection(
-            tls.HOST,
-            server.server_port,
-            context=ssl.create_default_context(cafile=str(ca)),
-            timeout=3,
+            tls.HOST, server.server_port, context=ssl.create_default_context(cafile=str(ca))
         )
         client._create_connection = lambda address, timeout, source_address=None: (
             socket.create_connection(("127.0.0.1", server.server_port), timeout, source_address)

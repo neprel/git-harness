@@ -364,7 +364,7 @@ def exercise(request, monkeypatch, output, root):
         if proxy is not None:
             proxy.shutdown()
             proxy.server_close()
-            proxy_thread.join(3)
+            proxy_thread.join()
             report["proxy_thread_stopped"] = not proxy_thread.is_alive()
         from tests.support.native_isolation import record_failure
 

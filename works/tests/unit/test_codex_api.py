@@ -243,7 +243,7 @@ def server(workspace, monkeypatch):
             try:
                 yield path, backend, state
             finally:
-                thread.join(timeout=3)
+                thread.join()
                 listener.close()
                 assert not thread.is_alive() and not state.errors, state.errors
 
@@ -407,7 +407,7 @@ def test_kernel_peer_identity_is_the_actual_python_server_child(processes, adapt
     with tempfile.TemporaryDirectory(prefix="gh-kernel-peer-", dir="/tmp") as directory:
         path = str(Path(directory) / "peer.sock")
         child = processes.spawn([sys.executable, "-I", "-B", "-c", program, path])
-        assert select.select([child.stdout], [], [], 2)[0]
+        assert select.select([child.stdout], [], [])[0]
         assert child.stdout.readline() == b"ready\n"
         with socket.socket(socket.AF_UNIX) as connection:
             connection.connect(path)

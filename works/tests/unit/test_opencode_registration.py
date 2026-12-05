@@ -17,7 +17,9 @@ from git_harness.session import read_registration
 
 @pytest.fixture(params=["linux", "darwin"])
 def bridge(request, workspace, processes, monkeypatch):
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     process = psutil.Process(child.pid)
     parent = SimpleNamespace(
         pid=child.pid,
@@ -275,7 +277,9 @@ def test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter(
     target = core.Target(service.Path(channel.context["target"]), workspace.work)
     previous_adapter = HistoryHarness("previous", workspace.root / "native")
     monkeypatch.setitem(HARNESSES, previous_adapter.name, previous_adapter)
-    old = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    old = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     identity = ProcessIdentity(old.pid, psutil.Process(old.pid).create_time())
     core.register(
         target,
@@ -289,7 +293,7 @@ def test_cross_harness_helper_rechecks_previous_backend_with_owning_adapter(
         1,
     )
     old.terminate()
-    old.wait(timeout=3)
+    old.wait()
     previous = read_registration(target)
     before = target.path.read_bytes()
     parent = psutil.Process()

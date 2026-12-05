@@ -224,7 +224,7 @@ def test_real_get_prevents_metadata_zero_http_claim(monkeypatch, tmp_path):
                 ],
                 cwd=tmp_path,
             )
-            with urllib.request.urlopen(provider.url + "/models", timeout=2) as response:
+            with urllib.request.urlopen(provider.url + "/models") as response:
                 assert response.status == 200
                 response.read()
             return request

@@ -1,3 +1,52 @@
+# CURRENT TASK016 state-wait / exactCI source WIP after e2be baseline
+
+Identity developer/1, thread01a21d03-3f19-7911-80e5-44e8b2cc77cd, same renamedcwd.
+Native manager01a21d03-2e07-7d80-91ac-a4ee0cfc3481/reviewer01a220e2-cf30-7a21-bd3d-cc2b16bdf087 verified; native messaging ONLY, no newagents/threads.
+OwnercurrentFEATURE011R6/R8 supersedes old fixture15/18/20/35/65/aggregateSLAs:
+await required states/events; ONLY containing CIjobhangwatchdog. ProductCLI/
+runtime deadlines and identity/admission/oneMESSAGE/history/outcomes unchanged.
+Finitegrace only actual forcedcleanup/escalation, NOT successful negative-test
+observation. Normalpost-error childdeath helper hasNOexpiry; syntheticpermanent
+unknown/live tests stop with controlled observation exception, no growingloop.
+
+e2be8c67954deb504baf8582baf4534738b832ec SOURCE checkpoint implements broadnormal
+waits +OCstableinitialreadiness(cases/family availableTrue inclBUSY/sendIDLE/coldno
+firstcheck) +ChannelsONErootfilecapture/acceptedPTYpump/originalargsproduct15 +
+Release identityCIreuse(latestexactSHAdefaultbranch pushORmanual/currentoverall
+SUCCESS/effectivehighestjob.run_attempt per13name SAMErun/head/allSUCCESS,
+carriedoldsuccessvalid/newerfailedpendingSKIPblocks/duplicatesforeignmissingrefuse/
+pagination+racereread). Existingread_json/git/provision/build wrappers no short
+SLA, onlyCIjobwatchdog; firstmanual/OIDC/build29/artifactguard unchanged.
+
+probes/TASK-016 functional-waits/README+inventory+e2be-baseline-summary retains
+FAILEDexactfullMac4816P1F/18d/LinuxARM4810P1F/24d/0E/S/runtime111byteequal.
+SharedF=familyrouteASTtest missingclosedFalse namespace, currentfixdone.
+EarlyreviewerR6 omissions: worker_program bootstrap3s, implicitfakePythonowner/
+lock/PTY30/60lifetimes, docs/testingobsoleteverifyjobparagraph. CurrentUNCOMMITTED
+followup fixes these, uses ownedEventlifetimes +positiveprimitive/verificationHTTP
+statewaits, retainsproduct/negativeIOboundaries/forcedcleanup. Focused194+151P;
+remainingIO proof437P23.22s/Ruff337/mapP. No active test session; prepare
+newfreeze/full checks. New frozen sourcefullMac/Linux +originalreview stillpending.
+
+Owned Docker gh-task016-functional-e2be/caa63498904c6c13c6f75945551993ae86ec50ea04b5be33369a8815e4941c30
+is RUNNING IDLE (onlyinit/sleep), networknone/capdropall/cpu2/mem2g/pids256,
+image ddb40b77d46e11b4bdfd255b71c33dfd57f43797c444108ddf9ac812fcd15fe0.
+Snapshot/tmp/task016-e2be; accepted334wheelinstalled /workspace/works/.venv.
+Use UID1000 HOME/tmp/task016-user PYTHONPATH snapshot/works (NEVERsrc),
+UV_PROJECT_ENVIRONMENT/workspace/works/.venv, uv run --locked --no-sync.
+Initial omission--no-sync caused offlinehatchlingbuildFAIL BEFOREpytest; reinstalled
+acceptedwheeloffline andcorrectedfullresult above. NoNative/noartifactpair.
+OldMac/Linuxrawlogs/XML/coverage in/tmp/task016-functional-e2be-*; LinuxruntimeJSON.
+DoNOTmistake these forfuture correctedsourcepass. Containerreusefreshsnapshot
+orremoveafterverification; ensure no ownedchildren remain.
+
+All111runtime resources unchanged; ownerrootLICENSEfac6/AGENTS and unrelated
+probeuntracked caches preserved. Release47502346234/exact38b remainsFINALFAIL,
+no eligibleownerpair; oldnormalCI38baccepted ea6 ishistoryonly. Old collectors all
+FINALIZED NEVERexecute. No localNative (evenhelp/version), imagebuild/provision,
+paidinference, push/CI/Release/tag/upload/settings. Manageralone chooses/dispatches
+AFTERcoherentoriginalsource review/newheadgreenCI. TASK016WORK, not accepted.
+
 # CURRENT TASK016 consumedRelease38b FINALFAIL packet; THREEauthorized source scopes
 
 Release47502346234 exact38b final16jobs12SUCCESS/2NativeFAIL/buildpublishSKIP/no pair.

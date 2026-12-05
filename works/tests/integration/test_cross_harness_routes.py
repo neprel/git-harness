@@ -172,7 +172,9 @@ def test_real_core_source_codec_to_destination_codec(routes, source, destination
     )
     seed.create("original", values)
     target = Target(request.launch_directory / ".sessions/chosen.json", request.launch_directory)
-    child = processes.spawn([sys.executable, "-c", "import time; time.sleep(60)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time; import threading;threading.Event().wait()"]
+    )
     owner = RuntimeOwner(
         "", ProcessIdentity(child.pid, psutil.Process(child.pid).create_time()), "seed"
     )
@@ -265,7 +267,9 @@ def register_ended_model(target, native, adapters, processes):
     This supplies only synthetic callback authority. Native ancestry, executable
     verification and live enrollment remain the separate accepted adapter tests.
     """
-    child = processes.spawn([sys.executable, "-c", "import time; time.sleep(60)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time; import threading;threading.Event().wait()"]
+    )
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     runtime_id = "synthetic-ended-" + native.harness
     if native.harness == "antigravity":

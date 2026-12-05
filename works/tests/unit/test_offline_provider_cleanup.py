@@ -47,18 +47,18 @@ def test_context_closes_only_its_accepted_io_and_joins_non_daemon_handlers(monke
 
         def pending(handler, *_):
             replying.set()
-            assert handler.server.release.wait(3)
+            assert handler.server.release.wait()
 
         monkeypatch.setattr(support.Handler, "_chat", pending)
     context = support.offline_provider()
     provider = context.__enter__()
     provider.handle_error = lambda *_: None  # Expected EOF during fixture cleanup.
-    client = socket.create_connection(provider.server_address, timeout=1)
+    client = socket.create_connection(provider.server_address)
     feeder = None
     teardown = None
     closed = threading.Event()
     try:
-        assert accepted.wait(2)
+        assert accepted.wait()
         if mode == "pending_reply":
             data = b'{"model":"fixture","messages":[{"role":"user","content":"fixed"}]}'
             client.sendall(
@@ -68,7 +68,7 @@ def test_context_closes_only_its_accepted_io_and_joins_non_daemon_handlers(monke
                 + b"\r\n\r\n"
                 + data
             )
-            assert replying.wait(2)
+            assert replying.wait()
         elif mode == "partial_body":
             client.sendall(
                 b"POST /v1/chat/completions HTTP/1.1\r\nHost: localhost\r\n"
@@ -103,7 +103,7 @@ def test_context_closes_only_its_accepted_io_and_joins_non_daemon_handlers(monke
     finally:
         stop.set()
         if feeder is not None:
-            feeder.join(1)
+            feeder.join()
         try:
             client.shutdown(socket.SHUT_RDWR)
         except OSError as error:
@@ -111,11 +111,11 @@ def test_context_closes_only_its_accepted_io_and_joins_non_daemon_handlers(monke
         finally:
             client.close()
         if teardown is not None:
-            teardown.join(2)
+            teardown.join()
         else:
             context.__exit__(None, None, None)
         for handler in handlers:
-            handler.join(2)
+            handler.join()
     assert completed_without_client_release and not errors
     assert len(server_threads) == len(handlers) == 1
     assert not server_threads[0].is_alive() and not handlers[0].is_alive()

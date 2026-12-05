@@ -61,9 +61,10 @@ args=sys.argv[1:]
 with Path({str(log)!r}).open('a') as output:output.write(json.dumps(args)+'\\n')
 if control.get('hang'):
     import subprocess
-    child=subprocess.Popen([sys.executable,'-c','import time;time.sleep(60)'])
+    child_code='import threading;threading.Event().wait()'
+    child=subprocess.Popen([sys.executable,'-c',child_code])
     Path({str(workspace.root / "child-pid")!r}).write_text(str(child.pid))
-    time.sleep(60)
+    import threading;threading.Event().wait()
 database=Path(os.environ['OPENCODE_DB'])
 if args==['--version']:
     print(control.get('version','2.0.23'));raise SystemExit(0)

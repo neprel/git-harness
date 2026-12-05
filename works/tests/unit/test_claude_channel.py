@@ -141,7 +141,7 @@ def test_partial_response_poison_blocks_an_already_queued_channel_writer(monkeyp
         writes.append(bytes(raw))
         original_write(descriptor, raw[:4])
         entered.set()
-        assert release.wait(2), "test did not release partial writer"
+        assert release.wait(), "test did not release partial writer"
         raise BrokenPipeError("synthetic partial ping response")
 
     def run(function):
@@ -162,9 +162,9 @@ def test_partial_response_poison_blocks_an_already_queued_channel_writer(monkeyp
     monkeypatch.setattr(wire.os, "write", partial)
     try:
         ping.start()
-        assert entered.wait(2)
+        assert entered.wait()
         notification.start()
-        assert queued.wait(2), "channel writer did not reach existing output lock"
+        assert queued.wait(), "channel writer did not reach existing output lock"
         release.set()
         for thread in (ping, notification):
             thread.join()
@@ -178,7 +178,7 @@ def test_partial_response_poison_blocks_an_already_queued_channel_writer(monkeyp
         release.set()
         for thread in (ping, notification):
             if thread.ident is not None:
-                thread.join(timeout=3)
+                thread.join()
         os.close(reader)
         os.close(writer)
 
@@ -468,7 +468,7 @@ def registered(workspace, monkeypatch):
         )
     finally:
         stopped.set()
-        thread.join(timeout=3)
+        thread.join()
         server.server_close()
         assert not thread.is_alive()
 

@@ -52,7 +52,7 @@ def arguments(target, *args):
 
 def spawn(processes, target, *args):
     process = processes.spawn([sys.executable, *arguments(target, *args)])
-    assert select.select([process.stdout], [], [], 5)[0], "worker did not initialize"
+    assert select.select([process.stdout], [], [])[0], "worker did not initialize"
     line = process.stdout.readline()
     assert line, process.stderr.read().decode()
     return process, json.loads(line)
@@ -232,7 +232,9 @@ def test_delayed_hook_cannot_stop_same_native_id_new_runtime(
     from git_harness.harnesses import HARNESSES
     from git_harness.harnesses.base import DiscoverResult
 
-    native_one = processes.spawn([sys.executable, "-c", "import time; time.sleep(30)"])
+    native_one = processes.spawn(
+        [sys.executable, "-c", "import time; import threading;threading.Event().wait()"]
+    )
     one = psutil.Process(native_one.pid)
     owner_one = RuntimeOwner("", ProcessIdentity(one.pid, one.create_time()), "runtime-one")
     target = Target(workspace.work / "agent.json", workspace.work)
@@ -245,7 +247,9 @@ def test_delayed_hook_cannot_stop_same_native_id_new_runtime(
     old = registered_owner(target, read_registration(target))[0]
     native_one.terminate()
     native_one.wait()
-    native_two = processes.spawn([sys.executable, "-c", "import time; time.sleep(30)"])
+    native_two = processes.spawn(
+        [sys.executable, "-c", "import time; import threading;threading.Event().wait()"]
+    )
     two = psutil.Process(native_two.pid)
     owner_two = RuntimeOwner("", ProcessIdentity(two.pid, two.create_time()), "runtime-two")
     register(

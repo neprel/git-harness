@@ -655,7 +655,7 @@ def test_connect_unary_has_exact_route_no_retry_and_total_socket_deadline(
     finally:
         server.shutdown()
         server.server_close()
-        thread.join(1)
+        thread.join()
         assert not thread.is_alive()
 
 
@@ -713,7 +713,7 @@ def test_real_socket_truncated_framing_never_confirms_or_uses_partial_catalog(
     finally:
         server.shutdown()
         server.server_close()
-        thread.join(1)
+        thread.join()
         assert not thread.is_alive()
 
 
@@ -767,7 +767,7 @@ def test_empty_body_requires_complete_headers_and_chunk_trailer(response):
                 "127.0.0.1", server.server_address[1], "local-only", native._SEND, b"", Budget(1)
             ) == (True, None)
         finally:
-            thread.join(1)
+            thread.join()
             assert not thread.is_alive()
 
 

@@ -32,7 +32,9 @@ def test_ended_writer_checkpoint_preserves_known_branch_and_gates_cold_resume(
     inactive_branch,
 ):
     session, value, file, calls = scope
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     process = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     session = replace(session, owner=replace(session.owner, process=process))
     value["pid"] = child.pid
@@ -88,7 +90,9 @@ def test_former_backend_survives_b_registration_and_reload(
     from git_harness.session import local_boot, retained_native_sessions
 
     session, value, file, _ = scope
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     session = replace(session, owner=replace(session.owner, process=identity))
     if backend_state != "missing":
@@ -180,7 +184,9 @@ def test_actual_core_restores_missing_ended_source_to_fresh_pi_and_reuses(
 
     session, value, file, calls = scope
     adapter = HARNESSES["pi"]
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     session = replace(session, owner=replace(session.owner, process=identity))
     session = replace(
@@ -259,7 +265,9 @@ def test_actual_core_explicit_file_restore_distinct_cwd_exercises_driver(
     selected = workspace.work / "selected"
     selected.mkdir()
     target = Target(selected / "agent.json", workspace.work)
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     session = replace(session, owner=replace(session.owner, process=identity))
     session = replace(

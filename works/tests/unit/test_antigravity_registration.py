@@ -24,7 +24,9 @@ def test_status_handoff_uses_previous_adapter_and_keeps_refusals(
     target = core.Target(workspace.work / ".sessions/chosen.json", workspace.work)
     previous_adapter = HistoryHarness("previous", workspace.root / "native")
     monkeypatch.setitem(HARNESSES, previous_adapter.name, previous_adapter)
-    old = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    old = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     old_identity = ProcessIdentity(old.pid, psutil.Process(old.pid).create_time())
     core.register(
         target,
@@ -38,10 +40,12 @@ def test_status_handoff_uses_previous_adapter_and_keeps_refusals(
         1,
     )
     old.terminate()
-    old.wait(timeout=3)
+    old.wait()
     previous = core.read_registration(target)
     before = target.path.read_bytes()
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(30)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     native = core.NativeSession(
         "antigravity",

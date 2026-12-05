@@ -305,7 +305,9 @@ def enrolled_origin(workspace, old, selected):
 
 
 def dead_child(processes):
-    child = processes.spawn([sys.executable, "-c", "import time;time.sleep(60)"])
+    child = processes.spawn(
+        [sys.executable, "-c", "import time;import threading;threading.Event().wait()"]
+    )
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     child.terminate()
     child.wait()

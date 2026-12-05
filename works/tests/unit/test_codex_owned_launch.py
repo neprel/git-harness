@@ -416,7 +416,7 @@ def test_real_python_child_forced_cleanup_is_bounded(processes, monkeypatch):
             "-I",
             "-c",
             "import signal,time; signal.signal(signal.SIGTERM,signal.SIG_IGN); "
-            "print('ready',flush=True); time.sleep(60)",
+            "print('ready',flush=True); import threading;threading.Event().wait()",
         ]
     )
     assert child.stdout.readline().strip() == b"ready"
