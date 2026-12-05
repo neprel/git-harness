@@ -1,3 +1,25 @@
+CURRENT TASK016 FINALheadfc256c343c83019eb057069b4a68075e62cdff84/pushmain/
+attempt1 normalCI47517275037 INPROGRESS independentlyverified. EXACTworks/github
+accepted52380322/19c982d3. ACTIVEreadonly45sSAMERUNobserver15155 OWNSfreshonce
+/tmp/task016-review-ci-47517275037.py viawatchsameID. OUTabsentatstart. Prepared
+probes/TASK-016/current-ci-fc256-prepared-review.json. Expected13jobs12ZIP22reports/
+4825Mac4819Linux18vs24deselect/12Nativeeach. CHECKobserver/cacheBEFOREmanual;
+NEVERcompete/rerunfinalized/partialblindly. OwnerinitialTrustedPublication
+authorized; managerwilltagexactremoteFINALfc256 AFTERindependentgates, local
+metadataheadsNOTreleasehead. No duplicatesourceCI/Native/source/Release.
+OLDERae983CI47515941004 completedSUCCESS/13job butowncollector59797 stopped
+transportEOF at15931101790 after5ZIP, explicitmissingresume19563 stoppedTLS at
+15931101734 afteroneextraZIP. SIXoriginalZIP+metadata preserved0700/0600.
+ACTIVEinspectedmissingONLYresume43601 owns /tmp/task016-review-ci-47515941004-
+resume-missing.py: ghmetadata/artifact/joblog cache reuse/no overwrite/refetch;
+fetchonly6missingZIP+13logs, stderrPIPEpreventsignedredirectURLdisplay. No
+collected.jsonyet. Checksession/cache, neverblindoriginalrerun. Developerfailed
+FIRSTMacZIPtransport(no bytes), nowawaitourfinalcachelocation forlocalexport
+noextrafetch; givenprivateOUTbuttoldWAITcollected.json/soleowner. Managerendorses
+missingGETretry/no inventedapprovalblocker. ThesearecollectionTLS/EOF, NOTNative
+causes. Finishae983packet+shareoriginals whilewatchfinalfc. Old38bFAIL/no pair/
+TASKWORK; owncommitnoticesnext/taskappendspeeralreadycommittedpreserved.
+
 CURRENT TASK016 exact52380322 firstTrustedPublication SOURCE/focusedACCEPT:
 probes/TASK-016/first-trusted-publication/READMEappend. Fourproductdeltaonlyvs
 ae983/verifier+workflowfirst1.0exceptionsremoved/test1.0+1.0.1+guide. Manual

@@ -1,0 +1,24 @@
+{
+  "reviewer": "reviewer/1",
+  "run": 47517275037,
+  "head": "fc256c343c83019eb057069b4a68075e62cdff84",
+  "event": "push",
+  "branch": "main",
+  "attempt": 1,
+  "source_equal_accepted": "52380322",
+  "expected_portable": {
+    "macos": 4825,
+    "linux": 4819
+  },
+  "Native_expected_per_OS": 12,
+  "expected_jobs": 13,
+  "expected_artifact_groups": 12,
+  "expected_reports": 22,
+  "collector": "/tmp/task016-review-ci-47517275037.py",
+  "collector_sha256": "0b2b05c6f9d7f4847d81c3daa10c95860788bd8c29caef630ab6d48dd57c824b",
+  "watcher": "/tmp/task016-review-watch-47517275037.py",
+  "observer_session": 15155,
+  "fresh_output_absent_before_start": true,
+  "Native_invocations": 0,
+  "workflow_dispatches": 0
+}
