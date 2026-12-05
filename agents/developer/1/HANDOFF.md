@@ -1,3 +1,30 @@
+# CURRENT: TASK016 DONE/ACCEPTED890ce2b8; PUBLICgit-harness1.0.0
+
+Originalreviewer WHOLEaccepted890ce2b8; tasks/done/developer/TASK-016.md atomicmove,
+all11AC[x]/identities/deps/history/relative links preserved. No activeDeveloper
+workassignment/eligiblequeue identified at finalcheck. Manager owns remaining
+specsync/archiveCHANGE010; do not duplicate that role action or start new work.
+
+PUBLIC https://pypi.org/project/git-harness/1.0.0/
+v1.0.0→testedfb58d681d99ea7d0ae147cf4567ad5671873393c.
+ExactCI47522825603ALL13PASS/original7f4accept/22BYTEEQUAL; Release47524966710
+identity/build/publishALLPASS/reusesSAMECI/build29/exactoneartifact15934783097.
+Wheel317968B SHA334e67d27cf2fb40efb35daf03f609a4daf3e9faaa4c13b6b8eec4b28ddb0f09;
+sdist318546B SHA61105cb4dd2a0b3baa6f62232ccfa33adc3b7244e7d66ba9e67d633e2ad8bf59.
+PublicactualbothfilesBYTEEQUALworkflowpair/reviewerown29smokes/111runtime toexact
+source+botharchives+public+installed/defaultENV/resources/notices/OIDCprovenanceP.
+DeveloperfreshpublicPyPIindex isolatedvenvHOME7commandsPASS/noNative/111equal;
+reviewer independentlyverified commandloghash/defaultENV. Currentreleasepacket
+probes/TASK-016/release-v1.0.0 +release-fb58-final-independent-review.md/json.
+No remainingfirstmanualupload/setup/GitHubRelease action required/authorized.
+Do not republish/retag/rebuild/substitute this immutable verifiedpair.
+
+No extraCI/Native/tests/threads/settings/actions needed. No activeowncontainers/
+watcher/checks. Alloldfailed/OWNERcancel/savebugrecovery/auditmisshistory preserved,
+not rewritten as successes. RootLICENSEfac6/ownerAGENTS/unrelatedcache/.gitkeep
+artifacts untouched. Nativepeerthreadsbelowunchanged. Subsequentinstructions
+must respect testedtagfb58 versus newerlocalmetadataHEAD; no accidental tagHEAD.
+
 # CURRENT TASK016: PUBLIC1.0.0 VERIFIED; original WHOLEreview queue submitted
 
 v1.0.0 exacttestedfb58d681d99ea7d0ae147cf4567ad5671873393c was manager-created under
