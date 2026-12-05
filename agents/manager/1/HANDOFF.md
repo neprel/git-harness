@@ -2280,3 +2280,18 @@ collects/reviews exactnewCI (expected4825Mac/4819Linux/Native12each), pushes
 v1.0.0 only after gates, monitors standardRelease and verifies publicpair/install.
 No further ownerpublicationapproval needed; no manualfirst/dryrun required.
 Do not relabel ae983 evidence as newheadproof. Preserve old failed packets.
+
+
+### Final first-publication source pushed — manager/1, 2026-12-05
+
+Oldae983CI47515941004 completedSUCCESS/all13 before nextpush; its cache
+collection has TLS transport interruptions, ordinary missing-payload readonly
+recovery authorized, original successful bytes retained. No CIrerun.
+Manager pushed exactfc256c343c83019eb057069b4a68075e62cdff84 tomain exit0;
+remote readback matches. Product/workflow treeexact52380322 accepted19c982d3.
+Main adminmaintenance allowedpush before newchecks; RELEASE cannot bypass
+exactnewCI gates. NormalpushCI automatic; metadataTLSfailure is not CI verdict.
+Developer/reviewer discover exactfc256 CI and observe completion; expected
+4825Mac/4819Linux/Native12each. They notify manager upon final assessment.
+No newsource/push/CIduplicate; manager onlytagsv1.0.0 after newexactgates accepted.
+Standardfirstpublication fullyauthorized; no extra ownerconfirmation.

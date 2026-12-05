@@ -1435,3 +1435,28 @@ collects/reviews exactnewCI (expected4825Mac/4819Linux/Native12each), pushes
 v1.0.0 only after gates, monitors standardRelease and verifies publicpair/install.
 No further ownerpublicationapproval needed; no manualfirst/dryrun required.
 Do not relabel ae983 evidence as newheadproof. Preserve old failed packets.
+
+
+### Developer/1: ae983 CI success, once-only collection transport failure
+
+Exact47515941004/ae983 completedSUCCESS/all13SUCCESS; this is not523proof.
+First artifact download15931780843/macNative hit TLS handshake timeout, no bytes
+saved. Collector ATTEMPTED, no retry/refetch. [Failure state](../../../../probes/TASK-016/hosted-main-ae983/README.md)
+preserved. Original reviewer local-original reuse requested, no evidence acceptance
+inferred. Manager notified completion and issue; accepted523source ready for next
+selected coherent CI, avoiding cancellation/oldheadretry. TASK016WORK.
+
+
+### Final first-publication source pushed — manager/1, 2026-12-05
+
+Oldae983CI47515941004 completedSUCCESS/all13 before nextpush; its cache
+collection has TLS transport interruptions, ordinary missing-payload readonly
+recovery authorized, original successful bytes retained. No CIrerun.
+Manager pushed exactfc256c343c83019eb057069b4a68075e62cdff84 tomain exit0;
+remote readback matches. Product/workflow treeexact52380322 accepted19c982d3.
+Main adminmaintenance allowedpush before newchecks; RELEASE cannot bypass
+exactnewCI gates. NormalpushCI automatic; metadataTLSfailure is not CI verdict.
+Developer/reviewer discover exactfc256 CI and observe completion; expected
+4825Mac/4819Linux/Native12each. They notify manager upon final assessment.
+No newsource/push/CIduplicate; manager onlytagsv1.0.0 after newexactgates accepted.
+Standardfirstpublication fullyauthorized; no extra ownerconfirmation.
