@@ -1,0 +1,12 @@
+{
+  "run": 47497300195,
+  "head": "aeb9bc47a49f8b9cf1907b683b766005008477ef",
+  "ZIPs": 12,
+  "logs": 13,
+  "original_JSON_byte_equal": 22,
+  "hashes_lengths_modes_verified": true,
+  "private_directory": "0700",
+  "private_files": "0600",
+  "old_caches_or_heads_reused": false,
+  "collector_FINALIZED_never_execute_again": true
+}

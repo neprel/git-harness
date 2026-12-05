@@ -1,0 +1,24 @@
+{
+  "tests": 4,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "failure_facts": [],
+  "observations": [],
+  "client": "opencode",
+  "suite": "acceptance",
+  "exit": 0,
+  "platform": "darwin",
+  "architecture": "x86_64",
+  "os_release": "24.6.0",
+  "pin": {
+    "version": "2.0.23",
+    "sha256": "ced055494689873e5fc805e993fe0f6d3ba7733c53a7acbf68a16ddb59ac54c7",
+    "lock_sha256": "f89f1483b9104cb7eeb9164fff046592c72927f7a662b75ce8848d50db4c1117"
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+    "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+  }
+}

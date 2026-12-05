@@ -1,0 +1,538 @@
+[
+  {
+    "artifact": {
+      "id": 15923815860,
+      "node_id": "MDg6QXJ0aWZhY3QxNTkyMzgxNTg2MA==",
+      "name": "portable-macos-15-intel-3.13-1",
+      "size_in_bytes": 265,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15923815860",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15923815860/zip",
+      "expired": false,
+      "digest": "sha256:5c2c10b2d7b38e436c6a56338701b66e00d4915925216b0eedac609d3a41142e",
+      "created_at": "2026-12-05T08:15:24Z",
+      "updated_at": "2026-12-05T08:15:24Z",
+      "expires_at": "2026-12-12T08:15:22Z",
+      "workflow_run": {
+        "id": 47497300195,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "aeb9bc47a49f8b9cf1907b683b766005008477ef"
+      }
+    },
+    "private_zip": {
+      "file": "artifact-15923815860.zip",
+      "bytes": 265,
+      "sha256": "5c2c10b2d7b38e436c6a56338701b66e00d4915925216b0eedac609d3a41142e",
+      "mode": "0600"
+    },
+    "members": [
+      {
+        "name": "portable.json",
+        "bytes": 164,
+        "sha256": "ea18355ec45ec527bb20d6deb17ca65bc0592d7a1f3f89e96db412a5a6250eb6",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      }
+    ]
+  },
+  {
+    "artifact": {
+      "id": 15923600760,
+      "node_id": "MDg6QXJ0aWZhY3QxNTkyMzYwMDc2MA==",
+      "name": "portable-macos-15-intel-3.11-1",
+      "size_in_bytes": 265,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15923600760",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15923600760/zip",
+      "expired": false,
+      "digest": "sha256:6d37c07a8c8c5fa6f9527dd5c35e4e7310010a5c42356b6b74f045e0ae98e610",
+      "created_at": "2026-12-05T08:12:57Z",
+      "updated_at": "2026-12-05T08:12:57Z",
+      "expires_at": "2026-12-12T08:12:56Z",
+      "workflow_run": {
+        "id": 47497300195,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "aeb9bc47a49f8b9cf1907b683b766005008477ef"
+      }
+    },
+    "private_zip": {
+      "file": "artifact-15923600760.zip",
+      "bytes": 265,
+      "sha256": "6d37c07a8c8c5fa6f9527dd5c35e4e7310010a5c42356b6b74f045e0ae98e610",
+      "mode": "0600"
+    },
+    "members": [
+      {
+        "name": "portable.json",
+        "bytes": 164,
+        "sha256": "5002da0905715c6cc544eae89cfa0d88bc5ad345cbf88a78597c89839d59ce8a",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      }
+    ]
+  },
+  {
+    "artifact": {
+      "id": 15923567389,
+      "node_id": "MDg6QXJ0aWZhY3QxNTkyMzU2NzM4OQ==",
+      "name": "macos-native-acceptance-all-1",
+      "size_in_bytes": 4636,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15923567389",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15923567389/zip",
+      "expired": false,
+      "digest": "sha256:a6b5f26f074966d9b21fd50cbce5fc271919f7a83161b929a8a6f481d4dd7ebd",
+      "created_at": "2026-12-05T08:21:48Z",
+      "updated_at": "2026-12-05T08:21:48Z",
+      "expires_at": "2026-12-12T08:21:47Z",
+      "workflow_run": {
+        "id": 47497300195,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "aeb9bc47a49f8b9cf1907b683b766005008477ef"
+      }
+    },
+    "private_zip": {
+      "file": "artifact-15923567389.zip",
+      "bytes": 4636,
+      "sha256": "a6b5f26f074966d9b21fd50cbce5fc271919f7a83161b929a8a6f481d4dd7ebd",
+      "mode": "0600"
+    },
+    "members": [
+      {
+        "name": "macos-native-acceptance-antigravity.json",
+        "bytes": 924,
+        "sha256": "91f61d5e8952dce39a5e4e6b63559eb064c7d38274f0279f66a5e91c5c1a33e3",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      },
+      {
+        "name": "macos-native-acceptance-claude.json",
+        "bytes": 672,
+        "sha256": "9a34f46133c671e2891c971c943ef85d4246049470ac12d591a2f8f88b096b36",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      },
+      {
+        "name": "macos-native-acceptance-codex.json",
+        "bytes": 671,
+        "sha256": "a06023cfa250d680e3767baac375ed61a03d6dafee8bac6602fac885b5e07719",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      },
+      {
+        "name": "macos-native-acceptance-cycle.json",
+        "bytes": 7844,
+        "sha256": "a1e5d8ac77b8062a2515830d8c099c64678b9e320027b47837716283c47c3712",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      },
+      {
+        "name": "macos-native-acceptance-opencode.json",
+        "bytes": 673,
+        "sha256": "834b25cee49505f0c6989da150efe7eae5de0a758a2de9178794eee6d253bbe9",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      },
+      {
+        "name": "macos-native-acceptance-pi.json",
+        "bytes": 667,
+        "sha256": "f1607e6f5553a0c5338b9db0f3fab522bfa847c9de87174691f367fc9611ec47",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      }
+    ]
+  },
+  {
+    "artifact": {
+      "id": 15923445514,
+      "node_id": "MDg6QXJ0aWZhY3QxNTkyMzQ0NTUxNA==",
+      "name": "portable-ubuntu-latest-3.13-1",
+      "size_in_bytes": 265,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15923445514",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15923445514/zip",
+      "expired": false,
+      "digest": "sha256:31c5f6296abc091788fb9ce2e99a788bb3579a3d0aa27763a3284a97042f7ec9",
+      "created_at": "2026-12-05T08:08:15Z",
+      "updated_at": "2026-12-05T08:08:15Z",
+      "expires_at": "2026-12-12T08:08:14Z",
+      "workflow_run": {
+        "id": 47497300195,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "aeb9bc47a49f8b9cf1907b683b766005008477ef"
+      }
+    },
+    "private_zip": {
+      "file": "artifact-15923445514.zip",
+      "bytes": 265,
+      "sha256": "31c5f6296abc091788fb9ce2e99a788bb3579a3d0aa27763a3284a97042f7ec9",
+      "mode": "0600"
+    },
+    "members": [
+      {
+        "name": "portable.json",
+        "bytes": 164,
+        "sha256": "91d5d1b046c5fcb84d55958998eca404be7a1f189663f7ea283e5b958db45803",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      }
+    ]
+  },
+  {
+    "artifact": {
+      "id": 15923410521,
+      "node_id": "MDg6QXJ0aWZhY3QxNTkyMzQxMDUyMQ==",
+      "name": "native-opencode-1",
+      "size_in_bytes": 551,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15923410521",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15923410521/zip",
+      "expired": false,
+      "digest": "sha256:9aac8cdd844ca25c0325f095a1cb5a8a6ccb617c926e868bb2e68aab094f43d4",
+      "created_at": "2026-12-05T08:07:05Z",
+      "updated_at": "2026-12-05T08:07:05Z",
+      "expires_at": "2026-12-12T08:07:05Z",
+      "workflow_run": {
+        "id": 47497300195,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "aeb9bc47a49f8b9cf1907b683b766005008477ef"
+      }
+    },
+    "private_zip": {
+      "file": "artifact-15923410521.zip",
+      "bytes": 551,
+      "sha256": "9aac8cdd844ca25c0325f095a1cb5a8a6ccb617c926e868bb2e68aab094f43d4",
+      "mode": "0600"
+    },
+    "members": [
+      {
+        "name": "native-foundation.json",
+        "bytes": 682,
+        "sha256": "14260099fdf7f510d8cc15d39902895091914ab4ca64f29ffd201cf829a31fad",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      }
+    ]
+  },
+  {
+    "artifact": {
+      "id": 15923306170,
+      "node_id": "MDg6QXJ0aWZhY3QxNTkyMzMwNjE3MA==",
+      "name": "native-codex-1",
+      "size_in_bytes": 547,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15923306170",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15923306170/zip",
+      "expired": false,
+      "digest": "sha256:dc8d5cc7aea944baa501fb18fd1225a51ea5f388ad2e81f2cefebc7259a7cfd5",
+      "created_at": "2026-12-05T08:06:50Z",
+      "updated_at": "2026-12-05T08:06:50Z",
+      "expires_at": "2026-12-12T08:06:49Z",
+      "workflow_run": {
+        "id": 47497300195,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "aeb9bc47a49f8b9cf1907b683b766005008477ef"
+      }
+    },
+    "private_zip": {
+      "file": "artifact-15923306170.zip",
+      "bytes": 547,
+      "sha256": "dc8d5cc7aea944baa501fb18fd1225a51ea5f388ad2e81f2cefebc7259a7cfd5",
+      "mode": "0600"
+    },
+    "members": [
+      {
+        "name": "native-foundation.json",
+        "bytes": 680,
+        "sha256": "c244bdf1fcb9a73b670c0562eb88004e519ced5e4c383afadd556f2ab8df5dca",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      }
+    ]
+  },
+  {
+    "artifact": {
+      "id": 15923296319,
+      "node_id": "MDg6QXJ0aWZhY3QxNTkyMzI5NjMxOQ==",
+      "name": "portable-ubuntu-latest-3.11-1",
+      "size_in_bytes": 265,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15923296319",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15923296319/zip",
+      "expired": false,
+      "digest": "sha256:9bcc33805948cee036cd7d45b558dc7f1f2e12bd070141da9dfd7e507fdd7a38",
+      "created_at": "2026-12-05T08:08:12Z",
+      "updated_at": "2026-12-05T08:08:12Z",
+      "expires_at": "2026-12-12T08:08:12Z",
+      "workflow_run": {
+        "id": 47497300195,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "aeb9bc47a49f8b9cf1907b683b766005008477ef"
+      }
+    },
+    "private_zip": {
+      "file": "artifact-15923296319.zip",
+      "bytes": 265,
+      "sha256": "9bcc33805948cee036cd7d45b558dc7f1f2e12bd070141da9dfd7e507fdd7a38",
+      "mode": "0600"
+    },
+    "members": [
+      {
+        "name": "portable.json",
+        "bytes": 164,
+        "sha256": "842eeca10abf91c70c98b8eea034dfdd791ed613acb0bba557943339d63a4c57",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      }
+    ]
+  },
+  {
+    "artifact": {
+      "id": 15923179954,
+      "node_id": "MDg6QXJ0aWZhY3QxNTkyMzE3OTk1NA==",
+      "name": "portable-macos-15-intel-3.12-1",
+      "size_in_bytes": 265,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15923179954",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15923179954/zip",
+      "expired": false,
+      "digest": "sha256:c916e90f7fa14cd7f861550cec94dce9067ab0168295f481f988d7d98de57750",
+      "created_at": "2026-12-05T08:18:29Z",
+      "updated_at": "2026-12-05T08:18:29Z",
+      "expires_at": "2026-12-12T08:18:28Z",
+      "workflow_run": {
+        "id": 47497300195,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "aeb9bc47a49f8b9cf1907b683b766005008477ef"
+      }
+    },
+    "private_zip": {
+      "file": "artifact-15923179954.zip",
+      "bytes": 265,
+      "sha256": "c916e90f7fa14cd7f861550cec94dce9067ab0168295f481f988d7d98de57750",
+      "mode": "0600"
+    },
+    "members": [
+      {
+        "name": "portable.json",
+        "bytes": 164,
+        "sha256": "5002da0905715c6cc544eae89cfa0d88bc5ad345cbf88a78597c89839d59ce8a",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      }
+    ]
+  },
+  {
+    "artifact": {
+      "id": 15922829257,
+      "node_id": "MDg6QXJ0aWZhY3QxNTkyMjgyOTI1Nw==",
+      "name": "portable-ubuntu-latest-3.12-1",
+      "size_in_bytes": 265,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15922829257",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15922829257/zip",
+      "expired": false,
+      "digest": "sha256:c9c3f0864d0c8699f2f3f95c4e80a53a1fa0b10581ecf054a08b0ff3b4d33502",
+      "created_at": "2026-12-05T08:08:49Z",
+      "updated_at": "2026-12-05T08:08:49Z",
+      "expires_at": "2026-12-12T08:08:48Z",
+      "workflow_run": {
+        "id": 47497300195,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "aeb9bc47a49f8b9cf1907b683b766005008477ef"
+      }
+    },
+    "private_zip": {
+      "file": "artifact-15922829257.zip",
+      "bytes": 265,
+      "sha256": "c9c3f0864d0c8699f2f3f95c4e80a53a1fa0b10581ecf054a08b0ff3b4d33502",
+      "mode": "0600"
+    },
+    "members": [
+      {
+        "name": "portable.json",
+        "bytes": 164,
+        "sha256": "842eeca10abf91c70c98b8eea034dfdd791ed613acb0bba557943339d63a4c57",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      }
+    ]
+  },
+  {
+    "artifact": {
+      "id": 15922394140,
+      "node_id": "MDg6QXJ0aWZhY3QxNTkyMjM5NDE0MA==",
+      "name": "native-acceptance-all-1",
+      "size_in_bytes": 3592,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15922394140",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15922394140/zip",
+      "expired": false,
+      "digest": "sha256:80d1ac831dab7b8efae1b3803235a68bed0284ab7ccb3a4201c20eca98d3121e",
+      "created_at": "2026-12-05T08:10:23Z",
+      "updated_at": "2026-12-05T08:10:23Z",
+      "expires_at": "2026-12-12T08:10:23Z",
+      "workflow_run": {
+        "id": 47497300195,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "aeb9bc47a49f8b9cf1907b683b766005008477ef"
+      }
+    },
+    "private_zip": {
+      "file": "artifact-15922394140.zip",
+      "bytes": 3592,
+      "sha256": "80d1ac831dab7b8efae1b3803235a68bed0284ab7ccb3a4201c20eca98d3121e",
+      "mode": "0600"
+    },
+    "members": [
+      {
+        "name": "native-acceptance-claude.json",
+        "bytes": 682,
+        "sha256": "72802e0e1b077f257bfbf63a698658e4f47d4850b94ceef92880195789e4a13e",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      },
+      {
+        "name": "native-acceptance-codex.json",
+        "bytes": 681,
+        "sha256": "147505be7a49dbe195da853c3a09c970e3b372f5b03d551b2eefe3685709a88f",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      },
+      {
+        "name": "native-acceptance-antigravity.json",
+        "bytes": 934,
+        "sha256": "51eeca43199f76740154fd5afe06d9291cf37376b7afb477b29f24cf9467b6db",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      },
+      {
+        "name": "native-acceptance-cycle.json",
+        "bytes": 1364,
+        "sha256": "2f1a12b27f5e6cafd094cbda0138aee4e3e5c7a1bff1e446abb4d13ac72915c6",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      },
+      {
+        "name": "native-acceptance-opencode.json",
+        "bytes": 683,
+        "sha256": "50a2beaeac829c2af8fd01a242e064a51a2e1cd2e6ae3a54792e6d5bd93c61c8",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      },
+      {
+        "name": "native-acceptance-pi.json",
+        "bytes": 677,
+        "sha256": "f9cd432025b5436d71383ba59aab61c48ffc139be07b82ddea648ef7b39efb37",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      }
+    ]
+  },
+  {
+    "artifact": {
+      "id": 15922139422,
+      "node_id": "MDg6QXJ0aWZhY3QxNTkyMjEzOTQyMg==",
+      "name": "native-pi-1",
+      "size_in_bytes": 546,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15922139422",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15922139422/zip",
+      "expired": false,
+      "digest": "sha256:5643cbcb9d7d564503e15f28b970bc3a20129bddc3c0e2aeb20e59b6a68edb46",
+      "created_at": "2026-12-05T08:06:25Z",
+      "updated_at": "2026-12-05T08:06:25Z",
+      "expires_at": "2026-12-12T08:06:25Z",
+      "workflow_run": {
+        "id": 47497300195,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "aeb9bc47a49f8b9cf1907b683b766005008477ef"
+      }
+    },
+    "private_zip": {
+      "file": "artifact-15922139422.zip",
+      "bytes": 546,
+      "sha256": "5643cbcb9d7d564503e15f28b970bc3a20129bddc3c0e2aeb20e59b6a68edb46",
+      "mode": "0600"
+    },
+    "members": [
+      {
+        "name": "native-foundation.json",
+        "bytes": 676,
+        "sha256": "f0ee6f6a281e74c8c55c910808f63ed74b94eb56698d1d99d22be80fde733446",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      }
+    ]
+  },
+  {
+    "artifact": {
+      "id": 15921944883,
+      "node_id": "MDg6QXJ0aWZhY3QxNTkyMTk0NDg4Mw==",
+      "name": "native-claude-1",
+      "size_in_bytes": 549,
+      "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15921944883",
+      "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/15921944883/zip",
+      "expired": false,
+      "digest": "sha256:ca05ad7ecfe20a4883c35e0afc3893df941641ea8914a23173ce7740d7991a0a",
+      "created_at": "2026-12-05T08:06:45Z",
+      "updated_at": "2026-12-05T08:06:45Z",
+      "expires_at": "2026-12-12T08:06:45Z",
+      "workflow_run": {
+        "id": 47497300195,
+        "repository_id": 1472945224,
+        "head_repository_id": 1472945224,
+        "head_branch": "main",
+        "head_sha": "aeb9bc47a49f8b9cf1907b683b766005008477ef"
+      }
+    },
+    "private_zip": {
+      "file": "artifact-15921944883.zip",
+      "bytes": 549,
+      "sha256": "ca05ad7ecfe20a4883c35e0afc3893df941641ea8914a23173ce7740d7991a0a",
+      "mode": "0600"
+    },
+    "members": [
+      {
+        "name": "native-foundation.json",
+        "bytes": 681,
+        "sha256": "c5239153eebab886ded9989dd1006ee1d3fa6e8a127b36831694bb42620b4a85",
+        "closed_validation_error": null,
+        "exact_JSON_exported": true,
+        "unvalidated_original_retained_private": false
+      }
+    ]
+  }
+]

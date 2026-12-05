@@ -1,0 +1,149 @@
+{
+  "tests": 1,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "failure_facts": [
+    {
+      "case": "shared-cycle",
+      "error_type": "TimeoutError",
+      "frames": [],
+      "stage": "checkpointed",
+      "error_line": 367,
+      "controller_exit": 1,
+      "audited_exit": null,
+      "error_file": "cycle_controller.py",
+      "closing_worker": {},
+      "observation": {
+        "cycle_phases": 5,
+        "wait_call_line": 529,
+        "provider_rejections": 0,
+        "forced_cleanup": true,
+        "provider_main": 4,
+        "provider_aux": 0
+      },
+      "cycle_details": {
+        "cached_state": true,
+        "last_frame": {
+          "harness": "antigravity",
+          "sha256": "ea1d654d07c53993b98db62684e41672426d4265467fae8f5ea82dbb281684af",
+          "rows": [
+            "\u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+            "\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.1 Pro (Low)",
+            "   \u2584\u2580\u2580    \u2580\u2580\u2584     [fixture project]",
+            "  \u2584\u2580\u2580      \u2580\u2580\u2584",
+            "",
+            "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+            "> TASK015_USER_C0_\u4e16\u754c",
+            "  repeated \u03bb\ud83d\ude42",
+            "",
+            "  TASK015_ASSISTANT_C0_\u4e16\u754c",
+            "",
+            "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+            "> TASK015_USER_C1_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+            "",
+            "  TASK015_ASSISTANT_C1_\u4e16\u754c",
+            "",
+            "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+            "> TASK015_USER_C2_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+            "",
+            "  TASK015_ASSISTANT_C2_\u4e16\u754c",
+            "",
+            "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+            "> TASK015_USER_C3_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+            "",
+            "  TASK015_ASSISTANT_C3_\u4e16\u754c",
+            "",
+            "\u26a0 Invalid Project",
+            "  \u23bf  The project associated with this conversation is no longer valid.",
+            "Use /fork to continue in a new project.",
+            "",
+            "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+            "> TASK015_USER_C4_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+            "",
+            "  TASK015_ASSISTANT_C4_\u4e16\u754c",
+            "",
+            "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+            ">",
+            "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+            "? for shortcuts                                                                                     Gemini 3.1 Pro \u00b7 low",
+            "TASK015_PRIVATE_STATUS"
+          ],
+          "rows_status": "available",
+          "consent_actions": [
+            "theme",
+            "terms_focus",
+            "terms_right",
+            "terms",
+            "trust"
+          ],
+          "known_labels": [
+            "?forshortcuts"
+          ]
+        },
+        "claude_empty_input": {
+          "at_empty_predicate": true,
+          "frame_sha256": "5fd41dd2e38c48446fc208f6e9e2cb8597731d8e17b083c64fe0e9177ff05c27",
+          "frame_nonempty": true,
+          "row_count": 40,
+          "cursor_x": 2,
+          "cursor_y": 37,
+          "rows_40": true,
+          "cursor_inside": true,
+          "cursor_x_two": true,
+          "prompt_empty": true,
+          "prompt_prefix": true,
+          "upper_border": true,
+          "lower_border": true,
+          "exact_match": true
+        },
+        "last_current_error": "GitHarnessError",
+        "last_current_code": "invalid_registration",
+        "last_probe": {
+          "harness": "antigravity",
+          "available": true,
+          "activity": "idle"
+        }
+      }
+    }
+  ],
+  "observations": [],
+  "client": "codex",
+  "suite": "cycle",
+  "exit": 1,
+  "platform": "darwin",
+  "architecture": "x86_64",
+  "os_release": "24.6.0",
+  "pin": {
+    "version": "0.165.0",
+    "sha256": "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2",
+    "lock_sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
+  },
+  "clients": {
+    "codex": {
+      "version": "0.165.0",
+      "sha256": "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2"
+    },
+    "claude": {
+      "version": "2.1.295",
+      "sha256": "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c"
+    },
+    "opencode": {
+      "version": "2.0.23",
+      "sha256": "ced055494689873e5fc805e993fe0f6d3ba7733c53a7acbf68a16ddb59ac54c7"
+    },
+    "pi": {
+      "version": "0.80.6",
+      "sha256": "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca"
+    },
+    "antigravity": {
+      "version": "1.5.20",
+      "sha256": "3fb6ce2be2e39af040edb59e80ad8e975e2d9a6eba7892f99741f5543bfdc86d"
+    }
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+    "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+  }
+}

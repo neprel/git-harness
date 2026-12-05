@@ -1,0 +1,46 @@
+{
+  "head_sha": "aeb9bc47a49f8b9cf1907b683b766005008477ef",
+  "source_sha256": {
+    ".github/workflows/ci.yml": "647879ebb270da6f333af402c5d69388bab43e8b1f07aea7b011988f93ac9f1c",
+    ".github/workflows/release.yml": "8bde44b4686772e4f040ce8674c6fd9b155b3c286f74e0a1aa322f7a0745ea2f",
+    "works/scripts/run_native.py": "dd2e504a1fc32aa95ddd078be166c1ac292f0ad803030189b6c90fb699d92d3f",
+    "works/scripts/report_ci.py": "da15f385215d81ea47e6c3b8f1d1d780f2bb90d982821960700cf944ef75a487",
+    "works/tests/native/acceptance.json": "1cba96231bd83ad6dd1a96e96481817d211b00589911c3f87cbfbee893cd854b",
+    "works/tests/support/acceptance.py": "c85dd861ec90ccdd8873bc9da642361d92eb1ec4cd924a18e30e7842128c9050",
+    "works/tests/support/native_isolation.py": "f4ad5d47234569711169d8c6d2fb7a0f156c9adf2bad56e808508bc085eccfa3",
+    "works/tests/native/cycle_controller.py": "1585d1fe715de9e57792037712a92858f72c0d223f2a4dd629805c3a8d1e4b3c",
+    "works/tests/native/test_cross_harness_cycle.py": "e9dc5d2e192afc531240dacbebad8d534f952f99661d6cddc326b75523af85dd",
+    "works/tests/native/cycle_observation.py": "ba29c3155140eb7ed95624e7209f5bfcea4c219a43553739f3be0e86196bc836",
+    "works/tests/native/claude/failure_projection.py": "4f57c3cb335c0cf8d9ad778a0899bfe87745bd25f0db7cd2f59a673f3e73883e",
+    "works/tests/support/codex_progress.py": "f2bc541f684ffa4964ed2681654ff11a9e84a77696056464105a8d5acff4e1b5",
+    "works/tests/native/codex/controller.py": "5f455244ac199267a5cfdb00b7f10fb419aa5138d80fac85e3221d7077834096",
+    "works/tests/native/opencode/send_controller.py": "e04b22ebae0c47590bec0f9f16efab4173a785efaf91e33210d1d1832a4049a0"
+  },
+  "closed_cycle_pure_only_re": true,
+  "closed_Codex_prior_exact_source_AST_only_re": true,
+  "outer_incomplete_never_counted_as_completed_test_or_positive_case": true,
+  "closed_text_pure_only_json_re": true,
+  "timeout_limits_exact_HEAD_runner_literals": {
+    "timeout_command_kind": 3,
+    "timeout_operation": 11,
+    "timeout_limit_ms": 1000000,
+    "timeout_caller_file": 4,
+    "timeout_caller_line": 1000000
+  },
+  "fixture_product_or_producer_imports": 0,
+  "expected_cases": {
+    "codex": 1,
+    "claude": 3,
+    "opencode": 4,
+    "pi": 1,
+    "antigravity": 2,
+    "cycle": 1
+  },
+  "expected_portable_tests": {
+    "macos-15-intel": 4812,
+    "ubuntu-latest": 4806
+  },
+  "pins_match_independently_verified_prior_same_provisioning_locks_runtime": true,
+  "private_logs_and_zip_mode": "0600",
+  "collector_sha256_before_finalization": "eadb8ba57c12d5c3d226c03e848ac99ec177d33c510a9f812dd0b669af536554"
+}

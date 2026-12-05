@@ -1,0 +1,22 @@
+{
+  "run": 47497300195,
+  "head": "aeb9bc47a49f8b9cf1907b683b766005008477ef",
+  "cycle_error_file": "cycle_controller.py",
+  "error_line": 367,
+  "last_wait_call_line": 529,
+  "exact_source_scope": "first Antigravity Ctrl-D confirmation after empty input / first write; second Ctrl-D and final Codex re-entry not reached",
+  "confirmation_predicate": "press ctrl+d again to exit",
+  "original_operation_cap_seconds": 20,
+  "controller_exit": 1,
+  "forced_cleanup": true,
+  "last_captured_frame_sha256": "ea1d654d07c53993b98db62684e41672426d4265467fae8f5ea82dbb281684af",
+  "last_frame_rows_status": "available",
+  "rows_count": 40,
+  "invalid_project_visible": true,
+  "exact_confirmation_visible_in_last_frame": false,
+  "first_key_native_receipt_retained": false,
+  "Agy_cursor_or_current_input_facts_retained": false,
+  "cached_claude_empty_input_is_from_prior_other_harness_not_Agy": true,
+  "last_probe_is_cached_not_atomic_with_frame_or_failure": true,
+  "actual_cause_proved": false
+}

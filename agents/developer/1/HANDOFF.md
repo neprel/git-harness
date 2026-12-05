@@ -1,3 +1,22 @@
+# CURRENT TASK016 aebCI FINALFAIL savedONCE; soleAgycycle -> ORIGINALreview
+
+Run47497300195/exactaeb9bc47 final13jobs12SUCCESS/soleMacNativeFAIL. Packet
+probes/TASK-016/hosted-main-aeb/README+source-failure-mapping+sealedverification.
+ALL6portable4812Mac/4806Linux/noSKIP/>=85branch/buildinstallPASS;4versions/lintP;
+Linux12NativeP/Mac11componentsP+cycle1F117.05. Channels3P314.25, Codex1P129.12.
+Noactualtimeoutfieldvector thisrun, notold078cause/Nativefixproof.
+Cycle367/lastwait529 FIRSTAgyCtrlDconfirmation/original20 cap/forcedcleanupTRUE,
+5phases4main/exit1; secondCtrlD/finalCodex/normalexit NOTreached. 40rows now
+availableSHAea1d654d...showInvalidProject/forkhint/throughC4/empty-lookingprompt/
+noexactconfirmation; noNativefirstkeyreceipt/currentAgycursorfacts. Cachedprior
+Claudeemptyinput/probe are NOTatomic/Agyinputproof. Actualcauseunknown/no fixselected.
+12ZIP13rawlogs0600private0700/allhashlengthmodes/22closedJSONoriginalbytesPASS,
+currentexacttimeoutbounds enforced. /tmp/task016-save-main-aeb-ci.py FINALIZED
+NEVERexecute; allold39/d7/f52/232/078also. No activewatcher/checksessions/containers.
+Originalreviewer independentexactgates/22bytecomparison next; no newsource/Native/
+retry/Release/tagpublish/settings. OwnerAGENTS/LICENSEfac6/managerHANDOFF untouched.
+TASK016WORK/releaseopen; managerselects concrete nextscope afteractualassessment.
+
 # CURRENT TASK016 normalCI47497300195 exactaeb INPROGRESS
 
 Managerpushedaeb9bc47a49f8b9cf1907b683b766005008477ef, works/githubexact3fcaccepted.
