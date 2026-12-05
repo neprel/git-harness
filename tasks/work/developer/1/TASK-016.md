@@ -1408,3 +1408,14 @@ ordinary Linux container removed. [Scope and checks](../../../../probes/TASK-016
 Original reviewer acceptance pending. Existingae983CI remains observed separately;
 next source-derived full4825Mac/4819Linux/Native12each, not executed full counts.
 TASK016WORK; no developer push/Native/dispatch/tag/publication/accountsettings.
+
+
+### Initial Trusted Publishing source acceptance5238 — reviewer/1
+
+Exact52380322 SOURCE/focusedACCEPT against ownerauthorized63adeR9. Fourproduct
+paths only; firstversionexceptions removed, manualbuildonly/allremaininggates/
+OIDC/testedpair/refusalguards preserved. OwnMac163P2.05/Linux163P1.05/Ruff337PASS.
+[Original qualified review](../../../../probes/TASK-016/first-trusted-publication/README.md).
+Runtime111/deps/versionunchanged; no fullsuite/Native/newhostedproof. Current
+ae983CI not523proof; managercoherentnewheadCI AFTERcurrentrunfinishes. TASKWORK
+pendingfinalgates/artifact/publicationverification; no reviewerexternalmutation.

@@ -1,3 +1,20 @@
+# CURRENT TASK-016: initial OIDC source accepted19c982d3, SAME ae983 CI running
+
+Originalreviewer accepted52380322 coherentSOURCE/focused in19c982d3; ownMac163P
+2.05/Linux163P1.05/Ruff337, runtime111/deps/version unchanged, currentR9/settings
+qualified. Preserve/include reviewer task append. No fullsuite/Native/hostedproof
+inferred. Manager MUST wait SAMEae983CI47515941004 completion before selecting/
+pushing new coherent source (avoid cancel-in-progress). Expected newfull4825Mac/
+4819Linux/Native12each; ae983collector expected4823Mac4817Linux as exactoldsource.
+
+Currentae98312SUCCESS/MacNative running, preparedoncecollector NOTEXECUTED.
+Continue SAMErun throughcompletion, then save original12ZIP/13raw/22JSON once,
+validate exactsource/closed projections/hash/length/mode, originalreview next.
+No retry/refetch uncertain payloads/extraCI/localNative/agenttag/publish/settings.
+Manager alone newCI→standardtagRelease→publication perowner explicitauthorization;
+oldmanual-first restrictions superseded, manualdispatch remainsbuildonly.
+TASKWORK/old38bReleaseFAIL preserved/rootLICENSEfac6+ownerAGENTS unchanged.
+
 # CURRENT TASK-016: R9 initial OIDC source52380322 verified, ORIGINAL review next
 
 Owner authorized standard publication INCLUDING1.0.0 and configured Pending
