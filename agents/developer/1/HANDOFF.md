@@ -1,3 +1,21 @@
+# CURRENT TASK016 Release stillrunning; LinuxOpenCodecasesFAIL retained
+
+Release47502346234/exact38b, Linuxjob145618965469 completedFAIL. Exactcached
+57014B SHA f01afdd60a9083ed3742ce65e9a325d3499913cb75e72fd77a4a5dd4bd5df1f8,
+/tmp/task016-release-38b-completed-cache private0700/log0600/manifest; collector
+/tmp/task016-save-release-38b.py stillPREPAREDUNEXECUTED/cacheghamended/prepSHAupdated
+inrelease-38b-preparation.json. MetadataTLSfailedBEFORElogfetch; retryREADONLYok.
+OpenCodecases1F3P50.78, AssertionErrorcases_controller244first-explicit->173
+checked.returncode==0, actualnonzero exactexit/JSONreasonNOTretained;175notreached.
+No guessedreadiness/budget/cause. probes/TASK-016/release-38b-readonly-assessment/
+gate-trace.md sourceJSON read-onlyR8/R9 reuse-evidencevsreexecution analysis;
+managerrequested NOarchitectureimplementation/newchangeartifact. Knownlaterfailed
+requiredcheck mustnotbehidden by anyhistoricalgreen reuse. OriginalnormalCI38b
+accepted ea6 remainsvalidhistory; currentReleasefailure noteligiblepair.
+SameReleasewatcher13714active; wholecompletion/16jobs beforeONCEcollector/
+sealcurrentfailure/fulloriginalreview. No duplicateRelease/Nativeprobes/source/
+push/tagpublish/settings; ownerAGENTS/LICENSEfac6 untouched, taskWORK.
+
 # CURRENT TASK016 Release47502346234 exact38b INPROGRESS; oncecollector PREPARED
 
 ManagerdispatchedONEworkflow_dispatch Release47502346234 exact38b55445238c2bcb832ff6b179e467afe0ab3bc7

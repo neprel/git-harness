@@ -17,9 +17,9 @@
     "145618965755": "verify / Native macOS all five and one shared cycle"
   },
   "collector": "/tmp/task016-save-release-38b.py",
-  "collector_prepared_sha256": "309759e70c92f2b2f4a3647c4931dfcb96f46ab38e5f9cc3ff78cad6e07b1e5e",
+  "collector_prepared_sha256": "ebe0dea0fcbc5f7649029112810f0b002f085aec19f81b12ff88b2800362b0ea",
   "executed": false,
-  "actual_payloads": 0,
+  "actual_payloads": 1,
   "expected_portable": {
     "Mac": 4812,
     "Linux": 4806
@@ -125,5 +125,16 @@
   "build_publish_ids_resolved_only_when_created_by_this_run": true,
   "archive_validation_data_only_no_rebuild": true,
   "manual_publish_must_be_skipped": true,
-  "whole_TASK_acceptance_claimed": false
+  "whole_TASK_acceptance_claimed": false,
+  "original_prepared_sha256": "309759e70c92f2b2f4a3647c4931dfcb96f46ab38e5f9cc3ff78cad6e07b1e5e",
+  "completed_Linux_failure_once_cache": {
+    "run": 47502346234,
+    "head": "38b55445238c2bcb832ff6b179e467afe0ab3bc7",
+    "job_id": 145618965469,
+    "file": "/tmp/task016-release-38b-completed-cache/job-145618965469.raw",
+    "bytes": 57014,
+    "sha256": "f01afdd60a9083ed3742ce65e9a325d3499913cb75e72fd77a4a5dd4bd5df1f8",
+    "mode": "0600"
+  },
+  "completed_cache_exact_reuse_no_refetch": true
 }

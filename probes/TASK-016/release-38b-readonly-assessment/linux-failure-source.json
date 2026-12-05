@@ -1,0 +1,31 @@
+{
+  "run": 47502346234,
+  "head": "38b55445238c2bcb832ff6b179e467afe0ab3bc7",
+  "job_id": 145618965469,
+  "failed_node": "tests/native/test_opencode.py::test_launch_configuration_and_nested_targets",
+  "completed_tests": 4,
+  "passed": 3,
+  "failed": 1,
+  "seconds": 50.78,
+  "closed_error_type": "AssertionError",
+  "frames": [
+    {
+      "file": "cases_controller.py",
+      "line": 244,
+      "function": "<module>"
+    },
+    {
+      "file": "cases_controller.py",
+      "line": 173,
+      "function": "launch_case"
+    }
+  ],
+  "failed_predicate": "checked.returncode == 0",
+  "actual_returncode": "nonzero; exact integer not retained",
+  "public_status_reason_not_retained": true,
+  "first_label_from_exact244": "first-explicit",
+  "available_sameSID_checks175_not_reached": true,
+  "actual_cause_proved": false,
+  "raw_cache_sha256": "f01afdd60a9083ed3742ce65e9a325d3499913cb75e72fd77a4a5dd4bd5df1f8",
+  "source_workflow_changes": 0
+}
