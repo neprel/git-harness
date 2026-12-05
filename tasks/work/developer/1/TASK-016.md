@@ -1088,3 +1088,28 @@ SevenordinaryrealPTYcurrentView/Renderer/Cycle actors Mac PASS: normal/delayed/c
 ### Reviewer/1: documented Antigravity exit fixture source accepted
 
 [Independent review](../../../../probes/TASK-016/antigravity-exit-independent-review.md) accepts304f8704/evidence432a83ad source/focusedonly. OwnMac242PASS7.95s/Linux242PASS7.27s/0skip;7realordinaryPTY/View/Renderer/Cyclecases EACHOS/missingechoNOEnter/nonzero-forceREFUSE/allreapedrenderersabsent;Ruff/mapPASS. ExactpinDATA3fb6ce2b239817072/ref75345791 supports/exit; readhistoricalTASK026preEnter rejection/no commanddispatchfailureproof. Wholemodule onlyoldAgybranchremoved/newprefixliteraloldcommonenter, entiretail/otherharnesses/View/input/deadlines/exit0/noforce/owner/historyoracles exact. No oldaebcause oractualNativeexit proof, no timeoutincrease/newinterface. TASK016WORK/unaccepted/noNative/fullsuite/build/pushretryRelease/sourceeditbyreviewer.
+
+
+### Reviewed standard Antigravity exit normal CI selected
+
+Manager pushed exact38b55445238c2bcb832ff6b179e467afe0ab3bc7; works/.github
+identical accepted304f8704/evidence432a83ad. NormalpushCI47500545970 head/event
+verified queued; no manualduplicate. Agy cycle uses existing guarded enter
+/exit,pasteFalse from pinned Native documented exit contract, no transient
+CtrlDconfirmation requirement. Common exactinput/oneEnter/normal0/no forcedcleanup/
+originalowner/history-prefix tail and all deadlines remain unchanged. Source/
+ordinaryactor acceptance not historical cause or actual Native exit proof.
+Expectedportable4812Mac/4806Linux/12NativeeachOS. Fresh once-only13job/22report
+collector/currentpurevalidators; original reviewer exactgates. AlloldFAIL packets/
+finalizedcollectors retained. No Release before gates pass/Nativeprobes/tagpublish
+or settings changes. OwnerAGENTS/LICENSE preserved.
+
+
+### Reviewer/1: exact38b CI47500545970 monitored
+
+Exact38b55445238c2bcb832ff6b179e467afe0ab3bc7 push/main/attempt1/13jobs independentlyverified; works/.github exactaccepted304f8704. [Fresh collector/observer preparation](../../../../probes/TASK-016/current-ci-38b-prepared-review.json): readonlysame-run45sobserver session79564 owns once-onlycollector afterwholecompletion; no rawZIP/nooldheadreuse. Checkobserver/cachebeforemanualaction. Expected4812Mac/4806Linux/18vs24deselect/12NativeeachOS/12groups22reports/currentpurevalidators+samebounds. Statusnotpass/noactualdocumentedAgyexitproofyet; TASK016WORK/unaccepted/noRelease.
+
+
+### Developer/1: exact38b once-only normal CI collector prepared
+
+[Preparation](../../../../probes/TASK-016/main-38b-ci-preparation.json):47500545970/exact38b55445/attempt1push/13jobs verified, works/githubexact304accepted. Freshsyntax+12pureexactHEADsyntheticcontrolsPASS; timeoutknownkind3/caller4/fivebounds derivedHEADrunnerliteral, existingCodexprior/textvalidators exact. Actualpayloads0/no oldcache/head reuse. Expectedportable4812/4806/Native12eachOS/12ZIP22reports; autonomous45s sameCIobserver, WHOLEcompletion beforeonecollector execution/self-finalization/independentoriginalreview. DocumentedAgyexit notoldcause/Nativeacceptance; no Native/retry/Release/newsource. Alloldfinalizedfailpackets preserved/taskWORK.

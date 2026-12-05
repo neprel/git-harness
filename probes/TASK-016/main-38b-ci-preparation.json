@@ -1,0 +1,103 @@
+{
+  "run": 47500545970,
+  "head": "38b55445238c2bcb832ff6b179e467afe0ab3bc7",
+  "jobs": {
+    "145613356275": "Native Linux all five and one shared cycle",
+    "145613356387": "Native macOS all five and one shared cycle",
+    "145613356410": "Native versions codex",
+    "145613356424": "Portable macos-15-intel Python 3.11",
+    "145613356446": "Native versions opencode",
+    "145613356467": "Portable ubuntu-latest Python 3.13",
+    "145613356477": "Portable macos-15-intel Python 3.12",
+    "145613356491": "Portable ubuntu-latest Python 3.12",
+    "145613356499": "Native versions claude",
+    "145613356528": "Workflow lint",
+    "145613356531": "Portable macos-15-intel Python 3.13",
+    "145613356533": "Portable ubuntu-latest Python 3.11",
+    "145613356566": "Native versions pi"
+  },
+  "collector": "/tmp/task016-save-main-38b-ci.py",
+  "collector_prepared_sha256": "9499aa6b8787ce7af76c73b1661b23c96c4f2e793715568ce3636f213754239d",
+  "executed": false,
+  "actual_payloads": 0,
+  "expected_portable": {
+    "Mac": 4812,
+    "Linux": 4806
+  },
+  "expected_Native_each_OS": 12,
+  "expected_artifacts": 12,
+  "expected_reports": 22,
+  "timeout_limits_exact_HEAD_runner_literal": {
+    "timeout_command_kind": 3,
+    "timeout_operation": 11,
+    "timeout_limit_ms": 1000000,
+    "timeout_caller_file": 4,
+    "timeout_caller_line": 1000000
+  },
+  "synthetic_controls": [
+    {
+      "case": "known-parent-kind3-caller4",
+      "valid": true,
+      "positive": false
+    },
+    {
+      "case": "timeout_command_kind-4",
+      "valid": false,
+      "positive": false
+    },
+    {
+      "case": "timeout_caller_file-5",
+      "valid": false,
+      "positive": false
+    },
+    {
+      "case": "timeout_limit_ms-0",
+      "valid": false,
+      "positive": false
+    },
+    {
+      "case": "timeout_limit_ms-True",
+      "valid": false,
+      "positive": false
+    },
+    {
+      "case": "timeout_private_argv-None",
+      "valid": false,
+      "positive": false
+    },
+    {
+      "case": "prior-known",
+      "valid": true,
+      "positive": false
+    },
+    {
+      "case": "prior-known-raw",
+      "valid": false,
+      "positive": false
+    },
+    {
+      "case": "prior-none",
+      "valid": true,
+      "positive": false
+    },
+    {
+      "case": "prior-none-raw",
+      "valid": false,
+      "positive": false
+    },
+    {
+      "case": "prior-missing",
+      "valid": true,
+      "positive": false
+    },
+    {
+      "case": "prior-missing-raw",
+      "valid": false,
+      "positive": false
+    }
+  ],
+  "purevalidators_exact_HEAD": true,
+  "old39_d7_f52_232_078_aeb_collectors_FINALIZED_never_execute": true,
+  "old_caches_not_reused": true,
+  "Native_invocations": 0
+}
