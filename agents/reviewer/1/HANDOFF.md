@@ -1,3 +1,23 @@
+CURRENT TASK016 WIPcategorysource FROZEN762cf5bb (17test/helperfiles/111runtime
+unchanged), developerFULLMac/Linuxvalidationrunning/noformalpacket/verdictyet.
+Existingfunctional-waits/r6-protocol-audit.md +patternsJSON developeruntracked.
+ReviewerREADONLY762 begun; OC/Codex/Pi fakeclock+physicalNone/sharedhelpers;
+reloadpipe barrier and providerentered-handler stage addressearlierflags.
+EARLYCONCRETEnative developerfinding: test_claude_channel wire_io.Lock.acquire
+ignores timeout and try_only forcesFalse; deadline testcase couldPASS evenif
+PRODUCTdropsboundedacquire(timeout=...), since defaulttimeout=-1 alsoFalse.
+Askedretainpositive/requestedremainingtimeoutarg assertionATactualheldlock
+boundarybeforeFalse injection, no framework/timer/runtimechange. Otherfullsource
+read/packetpending. Additionalcomparableflags sentearlier: Pi native_suite106
+.2negativeinputwindow nowpipebarrierfixed; offline_provider timeoutcleanup.05
+nowentered-handlerboundaryfixed. NOnewtestsrunbyreviewerfor762whiledeveloper
+fullchecks pending/no duplication.
+Finalfc256CI47517275037 observer15155active: Mac3112FAIL/other11SUCCESSinclMacNative,
+LinuxNativeSOLEunfinished. PUBLICATIONBLOCKED. OwncompletedMacrawcached79148/
+3434ab1c SHA+runhead; wholecollectorpatchedreuseBEFOREOUTcreation; neverrefetch.
+WholefinalcacheOUTnotcreatedyet; CHECKsession/cachebeforemanual/no blindrerun.
+Ownerstandard1.0publicationauthremains, no tag/newsourcepush whilefailedgates.
+
 CURRENT TASK016 ownerR6APIcategory correction REOPENED afterfcMac3112FAIL.
 Reviewerexplicitlyacknowledgedmiss ordinaryreal1sAPIbudgets inpriorreview. Existing
 functional-waits/READMEappendreopenedcategory. Developerauthorizedminimum
