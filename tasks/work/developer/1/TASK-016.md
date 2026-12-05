@@ -1397,3 +1397,14 @@ Protected `main` with the 13 existing required CI job names; force-push/deletion
 prohibited. No new checks, secrets, workflow or approval layer. Existing admin
 maintenance access retained. GitHub API readback confirmed configuration.
 PyPI Pending Publisher setup is owner-confirmed; no account credentials accessed.
+
+
+### Developer/1: standard initial Trusted Publishing submitted for source review
+
+Source52380322 implements owner-approved current R9: same guarded version-tag
+path for1.0.0 and later, manualdispatch stays build-only. Four product files only;
+runtime111 unchanged. Mac163PASS1.84/Linux163PASS1.17, Ruff337/maps/actionlintPASS;
+ordinary Linux container removed. [Scope and checks](../../../../probes/TASK-016/first-trusted-publication/README.md).
+Original reviewer acceptance pending. Existingae983CI remains observed separately;
+next source-derived full4825Mac/4819Linux/Native12each, not executed full counts.
+TASK016WORK; no developer push/Native/dispatch/tag/publication/accountsettings.

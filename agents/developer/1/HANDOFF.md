@@ -1,3 +1,42 @@
+# CURRENT TASK-016: R9 initial OIDC source52380322 verified, ORIGINAL review next
+
+Owner authorized standard publication INCLUDING1.0.0 and configured Pending
+Trusted Publisher. Current R9/task/spec guide in manager63ade4a1 supersedes old
+manual-first/no-tag/no-publication constraints. Manager owns actualpush/tag/
+publication/setup sequence. Developer must NOT push/dispatch/tag/publish/settings.
+Source52380322 removes firstversion-only verifier/workflow refusal, parameterizes
+same guard/refusal checks1.0.0/1.0.1, works guideupdated. Only4 productfiles;
+runtime111 unchanged. Mac163P1.84/Linux163P1.17/Ruff337/maps/actionlintP.
+OrdinaryLinuxcontainer removed. probes/TASK-016/first-trusted-publication/README
+records exact scope; original review next, then manager-selected ONE new CI.
+Expected full4825Mac4819Linux/Native12each (derived, not execution claim).
+
+Continue monitoring SAME existing CI47515941004/exactae983, currently12SUCCESS,
+MacNative running. Existingprepared collector /tmp/task016-save-main-ae983-ci.py
+must collect completed SAMErun once; counts4823Mac4817Linux (oldhead correct).
+Do NOT conflate this run with523source. No extra firstrelease manual dryrun gate;
+manager standard versiontag Release AFTER exactnewCI acceptance. Old38b Release
+FAIL preserved. RootLICENSEfac6/ownerAGENTS/unrelatedcaches unchanged.
+
+# CURRENT TASK-016: SAME normal CI47515941004 running at exact ae983cdb
+
+Manager pushed ae983cdb7ce7630835ca3af3f6f1d37a3ecc9330; normal push/main CI
+47515941004 attempt1 is the ONLY authorized current run. Works/workflows identical
+to original accepted e0d43756/b932a2da. All13 job identities verified; current
+8SUCCESS (workflow lint,4version jobs,3Linux portable),5running (3Mac portable,
+2Native). No conclusion/newhead gate proof yet. Do not dispatch/retry/cancel.
+
+NEW once-only collector /tmp/task016-save-main-ae983-ci.py PREPARED NOT EXECUTED;
+wait for completed SAMErun. Expected12ZIP/13raw/22closedJSON, pure exactHEAD AST
+validators (no producer/fixture imports), pins/schema/counts4823Mac4817Linux,
+Native12each. OUT probes/TASK-016/hosted-main-ae983 and private
+/tmp/task016-main-ae983-ci-private MUST remain absent until save. Collector marks
+ATTEMPTED before first download, self-finalizes; never rerun on uncertain delivery.
+Old finalized collectors/failed packets untouched. No implementation/Nativeprobes/
+Release/tagpublish/settings/newthreads. Manager alone selects fresh build-only
+Release AFTER original exactCI evidence acceptance, reusing SAMEexactCI.
+TaskWORK; old38bReleaseFAIL/no eligiblepair. RootLICENSEfac6/ownerAGENTS preserved.
+
 # CURRENT TASK-016: original source review ACCEPTED, manager-selected CI next
 
 Original reviewer/1 accepted coherent source e0d43756 in b932a2da; b68 R6 findings
