@@ -1,3 +1,14 @@
+CURRENT TASK016 OWNERpublicationsteering via manager: PendingTrustedPublisher
+added, standardpublicationINCLUDING1.0.0 authorized; prior manualfirst/no-tag
+prohibition SUPERSEDED. ManagerupdatesR9/task; developerfirstversionexception/
+docs/tests coherentpatch pendingoriginalreview; manualdispatchBUILDONLY, exactCI/
+artifact/OIDC preserved. ManagerhandlesnewheadnormalCI then tag/publication, no
+reviewerdispatch/account/tagaction inferred. ReadoldR9stillmanualfirst atmessage
+time, syncpending. Currentae983CI47515941004 observer59797 remainsACTIVE/owns
+freshoncecollector: last11jobsSUCCESS inclLinuxNative, Mac312+MacNativeactive.
+DoNOTstop/reruncollector. Prioracceptances/failuresretainhistoricalscope; new
+releasepatch notcoveredbye0dsourceacceptance.
+
 CURRENT TASK016 managerselected normalpushCI47515941004 exactae983cdb7ce7630835
 ca3af3f6f1d37a3ecc9330/main/attempt1 INPROGRESS independentlyAPIverified. works/
 .github EXACTacceptede0d43756/b932a2da. Own45s readonlySAMERUNobserver unifiedexec
