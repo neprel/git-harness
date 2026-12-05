@@ -1,3 +1,24 @@
+CURRENT TASK016 fc25647517275037 ENDEDCANCELLED: OWNERexplicitlycancelled per
+manager, no cancellationcause/infra/productinvestigation. Actual11jobsSUCCESS,
+Mac3112FAIL, LinuxNativeCANCELLED. Wholeobserver15155EXITED/collectorFINALIZED
+/tmp/task016-review-ci-47517275037/collected.json:12ZIP20reports. Linuxcompleted
+Codex1Claude3OC4Pi1=9P; Agy/cycleREPORTSMISSING/incomplete/no extrapolation.
+MYCOLLECTORBUG foundindependentallrawcheck: cachepatch made save insideMacif;
+all13rawfetched+hashed/summarized butONLYMacfileWRITTEN. Originalscriptand
+collected.json PRESERVED; previous13savedrawclaimandAPIexitguessCORRECTEDvia
+manager/developernative. ActiveMISSINGONLYrecovery unifiedsession40166 executes
+/tmp/task016-fc256-recover-unwritten-logs.py: retrieves12UNWRITTENfiles, REQUIRE
+exactoriginalretainedhash+length before0600save, skipsallalreadycompletefiles,
+savedMac/ZIP NEVERrefetched. CHECKsession/cachebeforeresume, don'treruncollector.
+Developer toldWAIT13rawseal/localexports. No finalassessmentaccepted yet. Need
+finishrecovery+verifyallpins/counts/raw5portablebuild29+cancelledqualifiedreview/
+20developerexportsbytecompare. No Native/CIretry/cancel/source/tagpublish byreviewer.
+Currentcategorycorrection developerLATESTbab54442 (25test/helperfiles TOTAL vs
+523) fullMac4825PASS129.69/>85branch; LinuxGitcachebuilding after762Linux14missing
+GittoolFs/4805P. 762Mac1tmux_run1sF4824P preserved; babfixremainingpositional
+caps/polling+wireLockexactpositive.01/blockingassert (earlyfindingCLOSEDsource).
+Actualfullpacketpending/originalreviewneeded/no wholeTASKacceptance.
+
 CURRENT TASK016 WIPcategorysource FROZEN762cf5bb (17test/helperfiles/111runtime
 unchanged), developerFULLMac/Linuxvalidationrunning/noformalpacket/verdictyet.
 Existingfunctional-waits/r6-protocol-audit.md +patternsJSON developeruntracked.
