@@ -1,3 +1,42 @@
+# CURRENT TASK016: R6 correctionbab54442 FULL PASSbothOS; ORIGINAL source review next
+
+Sourcebab54442aea0f60866442fe77bba19084e1037f9 corrects ownerR6 comparablecategory25test/helperfiles
+vsfailedfc256;762firstcheckpoint retained. NO runtime/API/default/workflow/deps
+changes. Logicalclocks+actualIOboundaries, no inflatedconstants/framework; held
+lockexact.01oracle/unaryownedTimer+EOF/onePOST/no uncertainretry remain. Added
+positional/finitepoll categories afterfull762exposedtmux1s fixture timeout.
+Exactbab fullMac4825P129.69/Linux4819P191.88/0FES, branch85.667634/85.703919,
+Ruff337/mapsP. probes/TASK-016/functional-waits README/audit/patterns/verification
+andbabportableJSON complete; originalsource review next. Currentcountsunchanged
+4825Mac4819Linux/Native12each (no newNativeproof). No activechecks/containers.
+
+NewordinaryGitimage74cf758823bc8a2cc1e6cecc8cc56feb3208ddee47d04366d88215b5007762fe
+retainedcache, basedverified35rootfslayers+1Gitlayer; Git2.39.5/UV0.13/Python3.12.12/
+existinglockeddeps/accepted334wheel/runtime111equal/all6NativepathsABSENT.
+Dockerfile/tmp/task016-r6-git-build outsideRepo/networkONLYtoolsetup (410s), no
+repoInfra/deps. Executionnetworknone/init/capdropALL/UID1000/022/2CPU2GiB/pids256,
+archiveextractedasUID1000 (chownwithoutCAP_CHOWNfailedBEFOREfirsttests).
+762fullMac4824P1Factualtmux1stimeout; Linux4805P14FALLmissingGit. PreservednotPASS.
+Finalbabcorrected/checksboundverificationJSON; originalerrorsrecordedinaudit.
+BothordinarycontainersREMOVED/absenceverified; no activewatcher/paidNative.
+
+fc256CI47517275037 completedCANCELLEDbyOWNERexplicitinstruction.11SUCCESS/
+Mac3112FAIL/LinuxNativecancel. Original0575b6a5WHOLEGATEREJECT preserved; packet
+ada48857 probes/TASK-016/hosted-main-fc25612ZIP13raw20closedBYTEEQUAL(20NOT22),
+MacNative12P/Linux4reports9P/MISSINGAgy+cycle. No Linuxphysicalcauseinferred.
+Reviewerprivate/tmp/task016-review-ci-47517275037 originalsavebug12unwrittenlogs
+recoveredONLYmissing matchingoriginalhashes; earliermisstatementsqualified.
+DeveloperLOCALexportFINALIZEDneverrerun; /tmp/task016-save-main-fc256-ci.py
+NEVEREXECUTED/SUPERSEDED. Original20bytecomparisonpending/reviewer notified.
+No cancellationinvestigation/oldheadretry. Oldae983PASSaccepted5ddd; old38bReleaseFAIL.
+
+TASKWORK. ManagerONEnewcoherentCI AFTERsourceoriginalacceptance; doNOTpush/dispatch/
+Native/tag/publish/settings yourself. CurrentR9 ownerauthorizes standard1.0.0OIDC,
+PendingPublisherownerconfirmed/GitHubsettingsverified; manualdispatchstillbuildonly,
+no extra firstdryrun gate. Finaltestedremotehead+CIreview thenmanagertagRelease/
+actualtestedpair+publicationverificationpending. RootLICENSEfac6/ownerAGENTS and
+peer/untrackedartifacts preserved. Nativepeerthreads belowunchanged.
+
 # CURRENT TASK-016: finalfc256 CI47517275037 running; ae983 packet recovered
 
 FinalCI SAME47517275037 exactfc256c343c83019eb057069b4a68075e62cdff84 inprogress:

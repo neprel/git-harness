@@ -1,3 +1,15 @@
+# CURRENT R6 protocol fixture correction: bab54442 full portable PASS, original review next
+
+Owner-directed category follow-up addresses missed ordinary/positional budgets,
+not only two failed parameters.25 test/helper files; runtime111/workflows/API/
+deps/defaults unchanged. [Audit + preserved failures](r6-protocol-audit.md),
+[inventory](r6-protocol-patterns.json), [bound proof](verification.json).
+Exactbab fullMac4825PASS129.69/Linux4819PASS191.88/0FES/>85branch; Ruff337/mapsPASS.
+OrdinaryLinuxGitcache74cf uses existing requiredGit testtool, no Native; execution
+networknone/init022/runtime111equal, owncontainersremoved. Source review pending.
+No newCI/Native/Release/tag/publication. Existingfc256FAILED+OWNERcancel evidence
+and0575rejection preserved; oldae983PASS remains oldsource only. TASK016WORK.
+
 # CURRENT: correction sourcee0d43756 ready for original re-review
 
 Source31f was returned at b68e554c; see original findings below. Correctione0d43756

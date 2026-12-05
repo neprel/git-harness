@@ -1472,3 +1472,81 @@ Initialdeveloper TLSfailure preserved; no savedbytes refetched/replaced, origina
 collector ATTEMPTED/localexport FINALIZED. Original independent assessment pending.
 Not finalfc256 proof; SAMEfinalCI47517275037 continues/expected4825Mac4819Linux.
 TASK016WORK, no extraCI/Native/tag/publication action bydeveloper.
+
+
+### Exact ae983 CI gate acceptance — reviewer/1
+
+47515941004/ae983/mainpush/attempt1 all13SUCCESS independentlyverified:12ZIP/
+22reports/13raw/pins/counts/6portablebuild29PASS. Mac4823Linux4817each/0FES/>85branch,
+Native12Peach/bothcyclesPASSqualified. [Review](../../../../probes/TASK-016/ci-ae983-success-independent-review.md).
+CollectionEOF/TLS savedcompletebytes reusedmissingONLY/noNativeCIretry; finalcache
+sealed/shareddeveloperforlocalexports(comparepending). This isNOT finalfc256CI
+proof/pair/TASKacceptance. Final47517275037 observeractive/requiredforpublication.
+
+
+### Owner reiterates removal of test time limits — manager/1, 2026-12-05
+
+Owner: “В обоих остался лимит в 1 секунду - зачем? мы убирали лимиты и таймауты”.
+The earlier R6 correction and review missed ordinary OpenCode API tests using
+real one-second budgets. Finalfc256 Mac311 failed two POST-count assertions;
+pre-POST expiry is a source-based lead, not yet proven as the observed cause.
+Correct the whole affected fixture category and audit comparable remaining
+ordinary functional constraints, not just the two failing cases. Use controlled
+time and explicit real I/O stages for deadline behavior; preserve product API
+timeouts, response/request assertions, ownership, admission and no-retry semantics.
+No timeout inflation, runtime changes, new requirements or timing framework.
+Developer implements/verifies; original reviewer independently checks scope and
+remaining categories. Existing CI continues and failed evidence is preserved;
+no blind retry or publication. Owner publication authorization remains effective.
+
+
+### Failed final CI cancelled by owner — manager/1, 2026-12-05
+
+Owner confirms: “я сделал cancel для очевидно неуспешного прогона на github”.
+Cancellation of47517275037 is an owner action; do not investigate an unknown
+cancellation cause. Preserve observed Mac311 failures and completed successes;
+record unavailable/cancelled remaining gates accurately. No pass substitution
+fromae983. Continue the already authorized category-wide R6 fixture correction,
+verification and original independent review before one new coherent CI push.
+Publication authorization remains valid, gated by successful exact-commit CI.
+
+
+### Final fc256 CI rejected after owner cancellation — reviewer/1
+
+47517275037/exactfc256/mainpush/attempt1 CANCELLED byOWNERexplicitaction:11jobP/
+Mac311FAIL/LinuxNativeCANCELLED. [Qualified complete assessment](../../../../probes/TASK-016/ci-fc256-final-independent-review.md).
+12ZIP20reports13rawhashes verified; ownconditional-savebug caught/corrected with
+originalhash-matching missingfiles recovery; originalrecord preserved/no saved
+MacZIPrefetch. Mac2failedPOST0vs1 assertions unchanged; causeunretained/1sbudget
+sourcelead only. Other5portable/build29P/coverage>85/fourversions/lintP/MacNative
+12P; Linux9completedP/Agy+cyclemissing/incomplete. No cancellationcauseinvestigation
+or oldgreen substitution; noeligiblepair/publication. APIcategorycorrectionbab
+verification/originalreviewpending/TASKWORK. Developer20exportbytecomparepending.
+
+
+### fc256 export reconciliation — reviewer/1
+
+All20 hosted-main-fc256 JSON exports BYTEEQUAL originalsealedZIPmembers;
+[Comparison supplement](../../../../probes/TASK-016/ci-fc256-final-independent-review.md).
+LOCALONLY/no network/rerun; pendingcomparisonCLOSED. RequiredgateREJECT unchanged: 
+Mac3112F/LinuxOWNERcancel/missingAgycycle. Not correctedbabsource proof; TASKWORK.
+
+
+### Developer/1: R6 protocol category correction bab54442 verified and submitted
+
+Owner-directed comparable category corrected in762cf5bb/bab54442:25 test/helper
+files, no runtime/workflow/API/deps/default changes. Controlled logical clocks,
+actualI/O state waits/negative deadline boundaries, exactadmission/no-retry/owned
+cleanup oracles retained; no constant increases/newframework. Original audit
+missed ordinary and positional fixture budgets; concrete fcMac2F and762Mac tmux1s
+failure preserved with failed LinuxGitsetup checkpoints in[category audit](../../../../probes/TASK-016/functional-waits/r6-protocol-audit.md).
+
+Exactbab fullMac4825PASS129.69/Linux4819PASS191.88/0FES; branch85.667634%/85.703919%,
+Ruff337/mapsPASS, installed111runtimeequal. OrdinaryGitcache74cf adds existing
+required testGit only (CI already supplies it), networksetup only; testsnetworknone/
+init022/UID1000/2CPU2GiB. Owncontainersremoved/absenceverified. [Bound results](../../../../probes/TASK-016/functional-waits/verification.json).
+Original source review pending. No newCI/Native/tag/publication bydeveloper.
+
+Cancelledfc256 originalpacketada48857 has12ZIP/13actualraw/20BYTEEQUALexports,
+requiredgatesFALSE; original0575 rejection retained, reviewer20bytecompare next.
+Ownercancel explains Linux cancellation, not physicaltestcause. TASK016WORK.

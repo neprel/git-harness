@@ -1,0 +1,6379 @@
+{
+  "source": "762cf5bb5ceff02f34d1d91dfc71ea66d0d4b616",
+  "scope": "Exact-source direct timeout/settimeout/monotonic-plus/sleep patterns; discovery aid, not automated completeness or acceptance proof",
+  "patterns": [
+    {
+      "file": "works/tests/integration/test_cross_harness_routes.py",
+      "line": 188,
+      "source": "with store.writer(timeout=5) as writer:"
+    },
+    {
+      "file": "works/tests/integration/test_cross_harness_routes.py",
+      "line": 213,
+      "source": "with store.writer(timeout=5) as writer:"
+    },
+    {
+      "file": "works/tests/integration/test_history_recovery.py",
+      "line": 281,
+      "source": "with pytest.raises(GitHarnessError) as error, store.writer(timeout=0.02):"
+    },
+    {
+      "file": "works/tests/integration/test_launch_handoff.py",
+      "line": 194,
+      "source": "child = processes.spawn([sys.executable, \"-c\", \"import time;time.sleep(0.1)\"])"
+    },
+    {
+      "file": "works/tests/integration/test_run_command.py",
+      "line": 84,
+      "source": "child = a.processes.spawn([sys.executable, \"-c\", \"import time; time.sleep(0.1)\"])"
+    },
+    {
+      "file": "works/tests/integration/test_run_command.py",
+      "line": 105,
+      "source": "time.sleep(0.01)"
+    },
+    {
+      "file": "works/tests/integration/test_run_command.py",
+      "line": 200,
+      "source": "child = b.processes.spawn([sys.executable, \"-c\", \"import time; time.sleep(0.1)\"])"
+    },
+    {
+      "file": "works/tests/integration/test_run_command.py",
+      "line": 460,
+      "source": "with store.writer(timeout=1) as writer:"
+    },
+    {
+      "file": "works/tests/integration/test_run_command.py",
+      "line": 539,
+      "source": "store.enable(timeout=0.02)"
+    },
+    {
+      "file": "works/tests/integration/test_run_command.py",
+      "line": 556,
+      "source": "assert store.enable(timeout=0.05).revision == 0"
+    },
+    {
+      "file": "works/tests/integration/test_run_command.py",
+      "line": 649,
+      "source": "with store.writer(timeout=1):"
+    },
+    {
+      "file": "works/tests/integration/test_timer.py",
+      "line": 50,
+      "source": "time.sleep(0.01)"
+    },
+    {
+      "file": "works/tests/integration/test_timer.py",
+      "line": 163,
+      "source": "time.sleep(0.25)  # Unknown must not exhaust the confirmed-offline budget."
+    },
+    {
+      "file": "works/tests/integration/test_timer.py",
+      "line": 166,
+      "source": "time.sleep(0.2)"
+    },
+    {
+      "file": "works/tests/integration/test_timer.py",
+      "line": 169,
+      "source": "time.sleep(0.04)"
+    },
+    {
+      "file": "works/tests/integration/test_watcher.py",
+      "line": 31,
+      "source": "time.sleep(0.01)"
+    },
+    {
+      "file": "works/tests/integration/test_watcher.py",
+      "line": 117,
+      "source": "time.sleep(0.1)"
+    },
+    {
+      "file": "works/tests/integration/test_watcher.py",
+      "line": 171,
+      "source": "time.sleep(0.3)"
+    },
+    {
+      "file": "works/tests/integration/test_watcher.py",
+      "line": 207,
+      "source": "time.sleep(0.2)"
+    },
+    {
+      "file": "works/tests/integration/test_watcher.py",
+      "line": 293,
+      "source": "time.sleep(0.15)"
+    },
+    {
+      "file": "works/tests/integration/test_watcher.py",
+      "line": 318,
+      "source": "time.sleep(0.3)"
+    },
+    {
+      "file": "works/tests/integration/test_watcher.py",
+      "line": 335,
+      "source": "time.sleep(0.3)"
+    },
+    {
+      "file": "works/tests/integration/test_worker_lifecycle.py",
+      "line": 159,
+      "source": "time.sleep(0.005)"
+    },
+    {
+      "file": "works/tests/integration/test_worker_lifecycle.py",
+      "line": 206,
+      "source": "time.sleep(0.01)"
+    },
+    {
+      "file": "works/tests/native/antigravity/controller.py",
+      "line": 644,
+      "source": "with store.writer(create=True, timeout=3) as writer:"
+    },
+    {
+      "file": "works/tests/native/antigravity/oracle.py",
+      "line": 179,
+      "source": "end = time.monotonic() + 0.5"
+    },
+    {
+      "file": "works/tests/native/antigravity/oracle.py",
+      "line": 180,
+      "source": "with closing(sqlite3.connect(path.as_uri() + \"?mode=ro\", uri=True, timeout=0.05)) as db:"
+    },
+    {
+      "file": "works/tests/native/claude/capsule.py",
+      "line": 243,
+      "source": "time.sleep(0.05)"
+    },
+    {
+      "file": "works/tests/native/claude/channel_controller.py",
+      "line": 248,
+      "source": "until = time.monotonic() + 3"
+    },
+    {
+      "file": "works/tests/native/claude/channel_controller.py",
+      "line": 258,
+      "source": "time.sleep(0.03)"
+    },
+    {
+      "file": "works/tests/native/claude/channel_controller.py",
+      "line": 311,
+      "source": "time.sleep(0.02)"
+    },
+    {
+      "file": "works/tests/native/claude/channel_controller.py",
+      "line": 663,
+      "source": "time.sleep(0.25)"
+    },
+    {
+      "file": "works/tests/native/claude/channel_controller.py",
+      "line": 943,
+      "source": "process.wait(timeout=3)"
+    },
+    {
+      "file": "works/tests/native/claude/controller.py",
+      "line": 450,
+      "source": "self.capture_metadata(time.monotonic() + 0.5)"
+    },
+    {
+      "file": "works/tests/native/claude/controller.py",
+      "line": 661,
+      "source": "time.sleep(0.05)"
+    },
+    {
+      "file": "works/tests/native/claude/controller.py",
+      "line": 820,
+      "source": "time.sleep(0.15)"
+    },
+    {
+      "file": "works/tests/native/claude/controller.py",
+      "line": 823,
+      "source": "time.sleep(0.15)"
+    },
+    {
+      "file": "works/tests/native/claude/controller.py",
+      "line": 835,
+      "source": "time.sleep(0.15)"
+    },
+    {
+      "file": "works/tests/native/claude/controller.py",
+      "line": 896,
+      "source": "time.sleep(0.15)"
+    },
+    {
+      "file": "works/tests/native/claude/controller.py",
+      "line": 957,
+      "source": "time.sleep(0.05)"
+    },
+    {
+      "file": "works/tests/native/claude/controller.py",
+      "line": 968,
+      "source": "time.sleep(0.15)"
+    },
+    {
+      "file": "works/tests/native/claude/controller.py",
+      "line": 998,
+      "source": "time.sleep(0.05)"
+    },
+    {
+      "file": "works/tests/native/claude/controller.py",
+      "line": 1020,
+      "source": "time.sleep(0.05)"
+    },
+    {
+      "file": "works/tests/native/claude/controller.py",
+      "line": 1027,
+      "source": "time.sleep(0.1)"
+    },
+    {
+      "file": "works/tests/native/claude/controller.py",
+      "line": 1066,
+      "source": "time.sleep(0.1)"
+    },
+    {
+      "file": "works/tests/native/claude/controller.py",
+      "line": 1089,
+      "source": "time.sleep(0.15)"
+    },
+    {
+      "file": "works/tests/native/claude/controller.py",
+      "line": 1112,
+      "source": "time.sleep(min(0.05, left))"
+    },
+    {
+      "file": "works/tests/native/claude/controller.py",
+      "line": 1119,
+      "source": "self.capture_metadata(min(until_cleanup, time.monotonic() + 0.5))"
+    },
+    {
+      "file": "works/tests/native/claude/controller.py",
+      "line": 1169,
+      "source": "remaining = settle(min(until_cleanup, time.monotonic() + 0.5))"
+    },
+    {
+      "file": "works/tests/native/claude/controller.py",
+      "line": 1186,
+      "source": "until_cleanup if operation == \"kill\" else min(until_cleanup, time.monotonic() + 0.5)"
+    },
+    {
+      "file": "works/tests/native/claude/import_capsule.py",
+      "line": 259,
+      "source": "time.sleep(0.05)"
+    },
+    {
+      "file": "works/tests/native/claude/import_controller.py",
+      "line": 155,
+      "source": "time.sleep(0.1)"
+    },
+    {
+      "file": "works/tests/native/codex/capsule.py",
+      "line": 191,
+      "source": "time.sleep(0.02)"
+    },
+    {
+      "file": "works/tests/native/codex/controller.py",
+      "line": 717,
+      "source": "read_with_caller(cold_b, wrong, timeout=5)"
+    },
+    {
+      "file": "works/tests/native/codex/controller.py",
+      "line": 834,
+      "source": "process.wait(timeout=1)"
+    },
+    {
+      "file": "works/tests/native/codex/controller.py",
+      "line": 837,
+      "source": "process.wait(timeout=1)"
+    },
+    {
+      "file": "works/tests/native/cycle_profiles.py",
+      "line": 174,
+      "source": "def seed_source(target, environment, *, prior_turns=1, timeout=10):"
+    },
+    {
+      "file": "works/tests/native/opencode/cases_controller.py",
+      "line": 77,
+      "source": "time.sleep(0.02)"
+    },
+    {
+      "file": "works/tests/native/opencode/cases_controller.py",
+      "line": 93,
+      "source": "time.sleep(0.02)"
+    },
+    {
+      "file": "works/tests/native/opencode/cold_controller.py",
+      "line": 74,
+      "source": "time.sleep(0.02)"
+    },
+    {
+      "file": "works/tests/native/opencode/cold_controller.py",
+      "line": 90,
+      "source": "time.sleep(0.02)"
+    },
+    {
+      "file": "works/tests/native/opencode/family_controller.py",
+      "line": 95,
+      "source": "time.sleep(0.02)"
+    },
+    {
+      "file": "works/tests/native/opencode/family_controller.py",
+      "line": 170,
+      "source": "time.sleep(0.05)"
+    },
+    {
+      "file": "works/tests/native/opencode/family_controller.py",
+      "line": 180,
+      "source": "time.sleep(0.3)"
+    },
+    {
+      "file": "works/tests/native/opencode/family_controller.py",
+      "line": 206,
+      "source": "time.sleep(0.02)"
+    },
+    {
+      "file": "works/tests/native/opencode/family_controller.py",
+      "line": 218,
+      "source": "time.sleep(0.02)"
+    },
+    {
+      "file": "works/tests/native/opencode/family_controller.py",
+      "line": 295,
+      "source": "time.sleep(0.02)"
+    },
+    {
+      "file": "works/tests/native/opencode/family_controller.py",
+      "line": 330,
+      "source": "server.wait(timeout=2)"
+    },
+    {
+      "file": "works/tests/native/opencode/readiness.py",
+      "line": 30,
+      "source": "time.sleep(0.05)"
+    },
+    {
+      "file": "works/tests/native/opencode/send_controller.py",
+      "line": 83,
+      "source": "time.sleep(0.01)"
+    },
+    {
+      "file": "works/tests/native/opencode/send_controller.py",
+      "line": 117,
+      "source": "time.sleep(delay)"
+    },
+    {
+      "file": "works/tests/native/opencode/send_controller.py",
+      "line": 195,
+      "source": "time.sleep(0.1)"
+    },
+    {
+      "file": "works/tests/native/opencode/send_controller.py",
+      "line": 372,
+      "source": "server.wait(timeout=2)"
+    },
+    {
+      "file": "works/tests/native/pi/capsule.py",
+      "line": 176,
+      "source": "time.sleep(0.02)"
+    },
+    {
+      "file": "works/tests/native/pi/controller.py",
+      "line": 62,
+      "source": "time.sleep(0.01)"
+    },
+    {
+      "file": "works/tests/native/pi/controller.py",
+      "line": 348,
+      "source": "until = time.monotonic() + 2"
+    },
+    {
+      "file": "works/tests/native/pi/controller.py",
+      "line": 354,
+      "source": "time.sleep(0.01)"
+    },
+    {
+      "file": "works/tests/native/test_claude_channel_renderer.py",
+      "line": 37,
+      "source": "time.sleep(0.1)"
+    },
+    {
+      "file": "works/tests/native/test_claude_channel_renderer.py",
+      "line": 42,
+      "source": "time.sleep(0.1)"
+    },
+    {
+      "file": "works/tests/native/test_claude_channel_renderer.py",
+      "line": 49,
+      "source": "time.sleep(0.1)"
+    },
+    {
+      "file": "works/tests/native/test_opencode.py",
+      "line": 92,
+      "source": "time.sleep(0.02)"
+    },
+    {
+      "file": "works/tests/support/native_isolation.py",
+      "line": 215,
+      "source": "client.settimeout(1)"
+    },
+    {
+      "file": "works/tests/support/run_program.py",
+      "line": 49,
+      "source": "time.sleep(request[\"duration\"])"
+    },
+    {
+      "file": "works/tests/support/worker_program.py",
+      "line": 35,
+      "source": "time.sleep(0.001)"
+    },
+    {
+      "file": "works/tests/support/worker_program.py",
+      "line": 52,
+      "source": "time.sleep(args.delay)"
+    },
+    {
+      "file": "works/tests/support/worker_program.py",
+      "line": 63,
+      "source": "time.sleep(0.01)"
+    },
+    {
+      "file": "works/tests/support/workspace.py",
+      "line": 134,
+      "source": "process.communicate(timeout=1)"
+    },
+    {
+      "file": "works/tests/support/workspace.py",
+      "line": 137,
+      "source": "process.communicate(timeout=3)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_native.py",
+      "line": 360,
+      "source": "time.sleep(0.01)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 206,
+      "source": "with store.writer(timeout=2) as writer:"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 214,
+      "source": "with store.writer(timeout=2) as writer:"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 290,
+      "source": "with store.writer(create=True, timeout=2) as writer:"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 300,
+      "source": "with store.writer(timeout=2) as writer:"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 343,
+      "source": "with store.writer(timeout=2) as writer:"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 372,
+      "source": "with store.writer(create=True, timeout=2) as writer:"
+    },
+    {
+      "file": "works/tests/unit/test_channel_core_wait.py",
+      "line": 45,
+      "source": "'exec(\"while not p.exists(): time.sleep(0.01)\")',sys.argv[2]])"
+    },
+    {
+      "file": "works/tests/unit/test_claude_busy_fixture.py",
+      "line": 55,
+      "source": "def view(*, timeout=15):"
+    },
+    {
+      "file": "works/tests/unit/test_claude_busy_fixture.py",
+      "line": 87,
+      "source": "def view(*, timeout=15):"
+    },
+    {
+      "file": "works/tests/unit/test_claude_busy_fixture.py",
+      "line": 107,
+      "source": "def view(*, timeout=15):"
+    },
+    {
+      "file": "works/tests/unit/test_claude_busy_fixture.py",
+      "line": 195,
+      "source": "def view(*, timeout=15):"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel_end.py",
+      "line": 291,
+      "source": "receipt, {\"claude\": direct.adapter}, environment, timeout=0.3, stop_timeout=0.3"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel_native_proof.py",
+      "line": 467,
+      "source": "deadline=time.monotonic() + 1,"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel_native_suite.py",
+      "line": 615,
+      "source": "case.deadline = time.monotonic() + 0.05"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel_native_suite.py",
+      "line": 702,
+      "source": "case.deadline = time.monotonic() + 0.05"
+    },
+    {
+      "file": "works/tests/unit/test_claude_darwin_metadata.py",
+      "line": 58,
+      "source": "return metadata._process(42, candidate.clock.monotonic() + 5)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_darwin_metadata.py",
+      "line": 203,
+      "source": "metadata._darwin_process(os.getpid(), fake_clock.monotonic() + 5)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_darwin_metadata.py",
+      "line": 205,
+      "source": "result = metadata._darwin_process(os.getpid(), fake_clock.monotonic() + 5)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_import_activity.py",
+      "line": 246,
+      "source": "assert managed.probe(replace(imported.request, timeout=0)).available is None"
+    },
+    {
+      "file": "works/tests/unit/test_claude_metadata.py",
+      "line": 182,
+      "source": "metadata._process(os.getpid(), fake_clock.monotonic() + 5)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_metadata.py",
+      "line": 185,
+      "source": "value = metadata._process(os.getpid(), fake_clock.monotonic() + 5)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_timeout_projection.py",
+      "line": 22,
+      "source": "def raised(command, timeout=20, filename=\"/PRIVATE_SOURCE/controller.py\", line=31):"
+    },
+    {
+      "file": "works/tests/unit/test_codex_api.py",
+      "line": 262,
+      "source": "def client(path, backend, workspace, timeout=1):"
+    },
+    {
+      "file": "works/tests/unit/test_codex_api.py",
+      "line": 545,
+      "source": "client(path, backend, workspace, timeout=0.1) as native,"
+    },
+    {
+      "file": "works/tests/unit/test_codex_darwin_writer.py",
+      "line": 67,
+      "source": "def observed(state, timeout=1):"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 217,
+      "source": "time.sleep(0.002)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_import_config.py",
+      "line": 40,
+      "source": "+ \"Path(sys.argv[1]).touch()\\nwhile True:time.sleep(.01)\\n\""
+    },
+    {
+      "file": "works/tests/unit/test_codex_import_config.py",
+      "line": 78,
+      "source": "time.sleep(0.005)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_import_config.py",
+      "line": 91,
+      "source": "deadline = fake_clock.monotonic() + 1.5"
+    },
+    {
+      "file": "works/tests/unit/test_codex_import_config.py",
+      "line": 126,
+      "source": "import_config.provider(workspace.work, workspace.environment, time.monotonic() + 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_probe.py",
+      "line": 253,
+      "source": "assert probe.capture_owned(replace(owned.request, timeout=0), owned.transport) is None"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 198,
+      "source": "storage.materialize(replace(source, timeout=10, dry_run=True))"
+    },
+    {
+      "file": "works/tests/unit/test_cycle_controller.py",
+      "line": 387,
+      "source": "time.sleep(0.01)"
+    },
+    {
+      "file": "works/tests/unit/test_cycle_pi_probe_pump.py",
+      "line": 29,
+      "source": "case.deadline = time.monotonic() + 60"
+    },
+    {
+      "file": "works/tests/unit/test_cycle_pi_probe_pump.py",
+      "line": 112,
+      "source": "case.deadline = time.monotonic() + 0.5"
+    },
+    {
+      "file": "works/tests/unit/test_foundation.py",
+      "line": 88,
+      "source": "deadline = fake_clock.monotonic() + 10"
+    },
+    {
+      "file": "works/tests/unit/test_foundation.py",
+      "line": 89,
+      "source": "fake_clock.sleep(6)"
+    },
+    {
+      "file": "works/tests/unit/test_native_isolation.py",
+      "line": 219,
+      "source": "timeout=0.05 if timeout else None,"
+    },
+    {
+      "file": "works/tests/unit/test_offline_provider.py",
+      "line": 267,
+      "source": "connection.sock.settimeout(0.05)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 668,
+      "source": "\"/api/experimental/session/import\", time.monotonic() + 1, {\"text\": \"too long\"}"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_cold.py",
+      "line": 253,
+      "source": "time.sleep(0.01)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_cold.py",
+      "line": 269,
+      "source": "def sleep(seconds):"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_cold.py",
+      "line": 296,
+      "source": "time.sleep(0.01)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_missing.py",
+      "line": 100,
+      "source": "client._request(path, time.monotonic() + 1, body)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_registration.py",
+      "line": 235,
+      "source": "pipe = service.Pipe(incoming, outgoing, timeout=1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_registration.py",
+      "line": 277,
+      "source": "pipe = service.Pipe(child.fileno(), child.fileno(), timeout=1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_witness.py",
+      "line": 52,
+      "source": "listener.settimeout(0.05)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_write.py",
+      "line": 130,
+      "source": "request = replace(request, timeout=0.01)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_native_suite.py",
+      "line": 41,
+      "source": "deadline=time.monotonic() + 15,"
+    },
+    {
+      "file": "works/tests/unit/test_pi_native_suite.py",
+      "line": 412,
+      "source": "time.sleep(.7)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_native_suite.py",
+      "line": 436,
+      "source": "view_class[\"deadline\"] = time.monotonic() + 0.2"
+    },
+    {
+      "file": "works/tests/unit/test_pi_native_suite.py",
+      "line": 1146,
+      "source": "def sleep(seconds):"
+    },
+    {
+      "file": "works/tests/unit/test_pi_native_suite.py",
+      "line": 1216,
+      "source": "assert pumping_call[\"_with_pty_pump\"](callback, argument, timeout=15) is marker"
+    },
+    {
+      "file": "works/tests/unit/test_pi_native_suite.py",
+      "line": 1332,
+      "source": "pumping_call[\"run_process\"](argv, timeout=20, input=\"\", capture_output=True)"
+    },
+    {
+      "file": "works/tests/unit/test_process_file_capture.py",
+      "line": 72,
+      "source": "time.sleep(0.01)"
+    },
+    {
+      "file": "works/tests/unit/test_process_file_capture.py",
+      "line": 78,
+      "source": "owned.capture([sys.executable, \"-I\", \"-c\", program, str(ready)], timeout=0.05)"
+    },
+    {
+      "file": "works/tests/unit/test_process_file_capture.py",
+      "line": 132,
+      "source": "owned.capture([\"never-executed\"], timeout=0.75)"
+    },
+    {
+      "file": "works/tests/unit/test_process_file_capture.py",
+      "line": 147,
+      "source": "owned.capture([\"never-executed\"], timeout=1)"
+    },
+    {
+      "file": "works/tests/unit/test_process_file_capture.py",
+      "line": 166,
+      "source": "owned.capture([\"never-executed\"], timeout=1)"
+    },
+    {
+      "file": "works/tests/unit/test_process_file_capture.py",
+      "line": 195,
+      "source": "result = owned.capture([\"never-executed\"], timeout=1)"
+    },
+    {
+      "file": "works/tests/unit/test_timers.py",
+      "line": 259,
+      "source": "def sleep(seconds):"
+    },
+    {
+      "file": "works/tests/unit/test_worker_gc.py",
+      "line": 72,
+      "source": "time.sleep(0.01)"
+    },
+    {
+      "file": "works/tests/unit/test_worker_gc.py",
+      "line": 288,
+      "source": "assert gc.discover_targets(time.monotonic() + 1, result) == []"
+    },
+    {
+      "file": "works/tests/unit/test_worker_gc.py",
+      "line": 305,
+      "source": "assert not gc.discover_targets(time.monotonic() + 1, result)"
+    }
+  ],
+  "followup_source": "bab54442aea0f60866442fe77bba19084e1037f9",
+  "positional_discovery_scope": "Supplemental numeric literal arguments in known deadline/I/O/request helpers; includes data/mock calls. Manual classification, not automated acceptance.",
+  "numeric_positional_candidates": [
+    {
+      "file": "works/tests/integration/test_claude_finalization.py",
+      "line": 44,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(target, native, adapter, 2, return_receipt=True)"
+    },
+    {
+      "file": "works/tests/integration/test_claude_materialization.py",
+      "line": 40,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          5
+        ]
+      ],
+      "source": "register(target, NativeSession(\"alpha\", \"A\", workspace.work), source, 5)"
+    },
+    {
+      "file": "works/tests/integration/test_cross_harness_routes.py",
+      "line": 181,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          5
+        ]
+      ],
+      "source": "register(\n        target, NativeSession(\"fixture\", \"original\", request.launch_directory, owner=owner), seed, 5\n    )"
+    },
+    {
+      "file": "works/tests/integration/test_cross_harness_routes.py",
+      "line": 203,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          5
+        ]
+      ],
+      "source": "register(target, replace(native, history_context=None), adapters[source], 5, adapters=adapters)"
+    },
+    {
+      "file": "works/tests/integration/test_cross_harness_routes.py",
+      "line": 287,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          5
+        ]
+      ],
+      "source": "register(\n        target,\n        replace(native, owner=RuntimeOwner(\"\", identity, runtime_id)),\n        adapters[native.harness],\n        5,\n        adapters=adapters,\n    )"
+    },
+    {
+      "file": "works/tests/integration/test_cross_harness_routes.py",
+      "line": 198,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          5
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 5)"
+    },
+    {
+      "file": "works/tests/integration/test_cross_harness_routes.py",
+      "line": 223,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          5
+        ]
+      ],
+      "source": "ReadHistoryRequest(receiving, 5)"
+    },
+    {
+      "file": "works/tests/integration/test_cross_harness_routes.py",
+      "line": 358,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          5
+        ]
+      ],
+      "source": "register(target, NativeSession(\"fixture\", str(index), cwd, owner=owner), seed, 5)"
+    },
+    {
+      "file": "works/tests/integration/test_cross_harness_routes.py",
+      "line": 327,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          5
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 5)"
+    },
+    {
+      "file": "works/tests/integration/test_cross_harness_routes.py",
+      "line": 364,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          5
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 5)"
+    },
+    {
+      "file": "works/tests/integration/test_interfaces.py",
+      "line": 154,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(native, 1)"
+    },
+    {
+      "file": "works/tests/integration/test_interfaces.py",
+      "line": 156,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "SendRequest(native, \"hello\", 1, owner)"
+    },
+    {
+      "file": "works/tests/integration/test_interfaces.py",
+      "line": 157,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 1)"
+    },
+    {
+      "file": "works/tests/integration/test_interfaces.py",
+      "line": 158,
+      "call": "WriteHistoryRequest",
+      "numeric_positional": [
+        [
+          4,
+          1
+        ]
+      ],
+      "source": "WriteHistoryRequest(tmp_path, {}, (), ProjectionBoundary(0, 0, None), 1)"
+    },
+    {
+      "file": "works/tests/integration/test_interfaces.py",
+      "line": 70,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          2
+        ]
+      ],
+      "source": "SendRequest(replace(native, owner=owner), payload, 2, owner)"
+    },
+    {
+      "file": "works/tests/integration/test_interfaces.py",
+      "line": 85,
+      "call": "WriteHistoryRequest",
+      "numeric_positional": [
+        [
+          4,
+          2
+        ]
+      ],
+      "source": "WriteHistoryRequest(args.launch_directory, {}, events, projection, 2)"
+    },
+    {
+      "file": "works/tests/integration/test_interfaces.py",
+      "line": 89,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(written.session, 2)"
+    },
+    {
+      "file": "works/tests/integration/test_interfaces.py",
+      "line": 60,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(native, 2)"
+    },
+    {
+      "file": "works/tests/integration/test_launch_handoff.py",
+      "line": 23,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "session.register(target, session.NativeSession(\"alpha\", \"A\", workspace.work), a, 1)"
+    },
+    {
+      "file": "works/tests/integration/test_launch_handoff.py",
+      "line": 46,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "session.register(target, native, b, 1, adapters={a.name: a, b.name: b})"
+    },
+    {
+      "file": "works/tests/integration/test_launch_handoff.py",
+      "line": 186,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "session.register(target, native, b, 1, adapters={a.name: a, b.name: b})"
+    },
+    {
+      "file": "works/tests/integration/test_launch_handoff.py",
+      "line": 199,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "session.register(\n        target, session.NativeSession(\"alpha\", \"A\", target.launch_directory, owner=owner), a, 1\n    )"
+    },
+    {
+      "file": "works/tests/integration/test_launch_handoff.py",
+      "line": 158,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "session.register(target, native, b, 1)"
+    },
+    {
+      "file": "works/tests/integration/test_message.py",
+      "line": 26,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(\n        target,\n        NativeSession(\n            \"fake\",\n            \"A\",\n            workspace.work,\n            owner=owner,\n            endpoints={\"tmux_pane_id\": \"%7\", \"tmux_socket\": \"/private/tmux\"},\n        ),\n        fake_harness,\n"
+    },
+    {
+      "file": "works/tests/integration/test_message.py",
+      "line": 186,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(\n        second, replace(native_session(recipient, data, owner), session_id=\"B\"), fake_harness, 1\n    )"
+    },
+    {
+      "file": "works/tests/integration/test_opencode_materialization.py",
+      "line": 46,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(target, NativeSession(\"alpha\", \"A\", workspace.work), source, 1)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_cold_checkpoint.py",
+      "line": 54,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(target, session, adapter, 2)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_cold_checkpoint.py",
+      "line": 105,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(target, session, adapter, 2)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_cold_checkpoint.py",
+      "line": 145,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(target, base_b, adapter, 2)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_cold_checkpoint.py",
+      "line": 146,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(target, base_b, adapter, 2)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_cold_checkpoint.py",
+      "line": 197,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(target, session, adapter, 2)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_cold_checkpoint.py",
+      "line": 278,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(target, session, adapter, 2)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_cold_checkpoint.py",
+      "line": 348,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(target, receiving, adapter, 2)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_cold_checkpoint.py",
+      "line": 67,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 2, cursor)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_cold_checkpoint.py",
+      "line": 165,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(former, 2, registration_path=target.path)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_cold_checkpoint.py",
+      "line": 214,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 2, checkpoint.cursor)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_cold_checkpoint.py",
+      "line": 217,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(former, 2, checkpoint.cursor)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_cold_checkpoint.py",
+      "line": 125,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          2
+        ]
+      ],
+      "source": "Budget(2)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_cold_checkpoint.py",
+      "line": 208,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(former, 2, checkpoint.cursor)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_cold_checkpoint.py",
+      "line": 231,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(receiving, 2, registration_path=target.path)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_cold_checkpoint.py",
+      "line": 172,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(former, 2, registration_path=target.path)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_import_selection.py",
+      "line": 75,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(\n        target,\n        NativeSession(\n            \"alpha\",\n            \"A\",\n            workspace.work,\n            owner=RuntimeOwner(\"\", identity, \"synthetic-alpha-runtime\"),\n            history_context=\"synthetic-source-context\",\n      "
+    },
+    {
+      "file": "works/tests/integration/test_pi_import_selection.py",
+      "line": 140,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(target, captured, adapters[\"pi\"], 2, adapters=adapters)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_import_selection.py",
+      "line": 177,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(other, NativeSession(\"alpha\", \"A\", other_folder), adapters[\"alpha\"], 2)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_import_selection.py",
+      "line": 222,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(session, 2, registration_path=target.path)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_import_selection.py",
+      "line": 139,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          2
+        ]
+      ],
+      "source": "Budget(2)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_import_selection.py",
+      "line": 252,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(session, 2, registration_path=target.path)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_import_selection.py",
+      "line": 260,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(session, 2, registration_path=target.path)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_import_selection.py",
+      "line": 157,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(session, 2)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_import_selection.py",
+      "line": 159,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(session, 2, registration_path=target.path)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_import_selection.py",
+      "line": 168,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(session, 2, registration_path=unrelated)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_import_selection.py",
+      "line": 179,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(session, 2, registration_path=other.path)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_import_selection.py",
+      "line": 184,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(session, 2, registration_path=alias)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_import_selection.py",
+      "line": 189,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(session, 2, registration_path=selected.path)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_import_selection.py",
+      "line": 277,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(session, 2, registration_path=target.path)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_import_selection.py",
+      "line": 294,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(session, 2, registration_path=target.path)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_import_selection.py",
+      "line": 314,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(replace(session, history_context=None), 2, registration_path=target.path)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_import_selection.py",
+      "line": 325,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(\n                replace(session, history_context=changed), 2, registration_path=target.path\n            )"
+    },
+    {
+      "file": "works/tests/integration/test_pi_import_selection.py",
+      "line": 349,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(session, 2, registration_path=target.path)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_public.py",
+      "line": 64,
+      "call": "WriteHistoryRequest",
+      "numeric_positional": [
+        [
+          4,
+          2
+        ]
+      ],
+      "source": "WriteHistoryRequest(\n        workspace.work, workspace.environment, (), ProjectionBoundary(0, 0, None), 2\n    )"
+    },
+    {
+      "file": "works/tests/integration/test_pi_public.py",
+      "line": 80,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(target, session, adapter, 2)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_public.py",
+      "line": 33,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          2
+        ]
+      ],
+      "source": "SendRequest(session, \"literal /hello \u4e16\u754c\\nline\", 2, session.owner)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_public.py",
+      "line": 32,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 2)"
+    },
+    {
+      "file": "works/tests/integration/test_pi_public.py",
+      "line": 31,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(session, 2)"
+    },
+    {
+      "file": "works/tests/integration/test_probe_selection.py",
+      "line": 53,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(native, 2, \"literal input\")"
+    },
+    {
+      "file": "works/tests/integration/test_probe_selection.py",
+      "line": 57,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(native, 2, \"literal input\", workspace.work / \"custom.json\")"
+    },
+    {
+      "file": "works/tests/integration/test_probe_selection.py",
+      "line": 89,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(target, native, alpha, 2)"
+    },
+    {
+      "file": "works/tests/integration/test_probe_selection.py",
+      "line": 91,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(target, native, alpha, 2)"
+    },
+    {
+      "file": "works/tests/integration/test_probe_selection.py",
+      "line": 145,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(target, NativeSession(\"alpha\", \"A\", workspace.work), adapter, 2)"
+    },
+    {
+      "file": "works/tests/integration/test_probe_selection.py",
+      "line": 54,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(native, 2, expected_input=\"literal input\", registration_path=None)"
+    },
+    {
+      "file": "works/tests/integration/test_probe_selection.py",
+      "line": 126,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(target, NativeSession(\"alpha\", sid, folder, owner=owner), adapter, 2)"
+    },
+    {
+      "file": "works/tests/integration/test_run_command.py",
+      "line": 87,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(target, NativeSession(\"alpha\", \"A\", target.launch_directory, owner=owner), a, 1)"
+    },
+    {
+      "file": "works/tests/integration/test_run_command.py",
+      "line": 203,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(target, NativeSession(\"beta\", \"B\", target.launch_directory, owner=owner), b, 1)"
+    },
+    {
+      "file": "works/tests/integration/test_run_command.py",
+      "line": 274,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(target, NativeSession(\"alpha\", \"A\", target.launch_directory), a, 1)"
+    },
+    {
+      "file": "works/tests/integration/test_sync_command.py",
+      "line": 54,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(target, NativeSession(\"alpha\", \"A\", workspace.work), a, 1)"
+    },
+    {
+      "file": "works/tests/integration/test_sync_command.py",
+      "line": 105,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(target, NativeSession(\"alpha\", \"A\", target.launch_directory, owner=owner), a, 1)"
+    },
+    {
+      "file": "works/tests/integration/test_synchronization.py",
+      "line": 59,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(target, NativeSession(a.name, \"A\", workspace.work), a, 1)"
+    },
+    {
+      "file": "works/tests/integration/test_timer.py",
+      "line": 26,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(\n        target,\n        NativeSession(\n            \"fake\",\n            str(workspace.root),\n            workspace.work,\n            owner=RuntimeOwner(\"\", ProcessIdentity(owner.pid, owner.create_time()), \"timer-owner\"),\n        ),\n        f"
+    },
+    {
+      "file": "works/tests/integration/test_watcher.py",
+      "line": 44,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(target, NativeSession(\"fake\", \"native-A\", launch, owner=owner), fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/integration/test_worker_lifecycle.py",
+      "line": 43,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(\n        target, NativeSession(\"fake\", \"native-A\", workspace.work, owner=owner), fake_harness, 1\n    )"
+    },
+    {
+      "file": "works/tests/integration/test_worker_lifecycle.py",
+      "line": 241,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(\n        target,\n        NativeSession(\"fake\", \"same-native\", workspace.work, owner=owner_one),\n        fake_harness,\n        1,\n    )"
+    },
+    {
+      "file": "works/tests/integration/test_worker_lifecycle.py",
+      "line": 255,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(\n        target,\n        NativeSession(\"fake\", \"same-native\", workspace.work, owner=owner_two),\n        fake_harness,\n        1,\n    )"
+    },
+    {
+      "file": "works/tests/integration/test_worker_shutdown.py",
+      "line": 58,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(target, NativeSession(\"fake\", \"A\", workspace.work, owner=owner), adapter, 1)"
+    },
+    {
+      "file": "works/tests/native/antigravity/controller.py",
+      "line": 271,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(session, 1, registration_path=self.target.path)"
+    },
+    {
+      "file": "works/tests/native/antigravity/hook.py",
+      "line": 58,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 1)"
+    },
+    {
+      "file": "works/tests/native/claude/channel_controller.py",
+      "line": 209,
+      "call": "select",
+      "numeric_positional": [
+        [
+          3,
+          0.02
+        ]
+      ],
+      "source": "select.select([self.master], [], [], 0.02)"
+    },
+    {
+      "file": "works/tests/native/claude/channel_controller.py",
+      "line": 332,
+      "call": "select",
+      "numeric_positional": [
+        [
+          3,
+          0.05
+        ]
+      ],
+      "source": "select.select([], [self.writer], [], 0.05)"
+    },
+    {
+      "file": "works/tests/native/claude/channel_fixture.py",
+      "line": 280,
+      "call": "wait",
+      "numeric_positional": [
+        [
+          0,
+          0.02
+        ]
+      ],
+      "source": "self.server.release.wait(0.02)"
+    },
+    {
+      "file": "works/tests/native/claude/controller.py",
+      "line": 110,
+      "call": "wait",
+      "numeric_positional": [
+        [
+          0,
+          0.02
+        ]
+      ],
+      "source": "done.wait(0.02)"
+    },
+    {
+      "file": "works/tests/native/codex/controller.py",
+      "line": 322,
+      "call": "select",
+      "numeric_positional": [
+        [
+          3,
+          0.02
+        ]
+      ],
+      "source": "select.select([self.master], [], [], 0.02)"
+    },
+    {
+      "file": "works/tests/native/codex/controller.py",
+      "line": 844,
+      "call": "select",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "select.select([descriptor], [], [], 1)"
+    },
+    {
+      "file": "works/tests/native/codex/controller.py",
+      "line": 846,
+      "call": "select",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "select.select([descriptor], [], [], 1)"
+    },
+    {
+      "file": "works/tests/native/opencode/cases_controller.py",
+      "line": 53,
+      "call": "wait",
+      "numeric_positional": [
+        [
+          0,
+          0.02
+        ]
+      ],
+      "source": "stop_io.wait(0.02)"
+    },
+    {
+      "file": "works/tests/native/opencode/cases_controller.py",
+      "line": 55,
+      "call": "select",
+      "numeric_positional": [
+        [
+          3,
+          0.02
+        ]
+      ],
+      "source": "select.select([master], [], [], 0.02)"
+    },
+    {
+      "file": "works/tests/native/opencode/cases_controller.py",
+      "line": 194,
+      "call": "busy",
+      "numeric_positional": [
+        [
+          2,
+          3
+        ]
+      ],
+      "source": "api.busy(sid, cwd, 3)"
+    },
+    {
+      "file": "works/tests/native/opencode/cases_controller.py",
+      "line": 211,
+      "call": "busy",
+      "numeric_positional": [
+        [
+          2,
+          3
+        ]
+      ],
+      "source": "api.busy(sid, cwd, 3)"
+    },
+    {
+      "file": "works/tests/native/opencode/cases_controller.py",
+      "line": 206,
+      "call": "export",
+      "numeric_positional": [
+        [
+          2,
+          3
+        ]
+      ],
+      "source": "api.export(sid, cwd, 3)"
+    },
+    {
+      "file": "works/tests/native/opencode/cold_controller.py",
+      "line": 232,
+      "call": "export",
+      "numeric_positional": [
+        [
+          2,
+          5
+        ]
+      ],
+      "source": "api.export(sid, launch, 5)"
+    },
+    {
+      "file": "works/tests/native/opencode/cold_controller.py",
+      "line": 341,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          3
+        ]
+      ],
+      "source": "register(imported_target, NativeSession(\"fixture\", \"A\", import_launch), source, 3)"
+    },
+    {
+      "file": "works/tests/native/opencode/cold_controller.py",
+      "line": 419,
+      "call": "export",
+      "numeric_positional": [
+        [
+          2,
+          5
+        ]
+      ],
+      "source": "api.export(sid, launch, 5)"
+    },
+    {
+      "file": "works/tests/native/opencode/cold_controller.py",
+      "line": 50,
+      "call": "wait",
+      "numeric_positional": [
+        [
+          0,
+          0.02
+        ]
+      ],
+      "source": "stop_io.wait(0.02)"
+    },
+    {
+      "file": "works/tests/native/opencode/cold_controller.py",
+      "line": 52,
+      "call": "select",
+      "numeric_positional": [
+        [
+          3,
+          0.02
+        ]
+      ],
+      "source": "select.select([master], [], [], 0.02)"
+    },
+    {
+      "file": "works/tests/native/opencode/cold_controller.py",
+      "line": 421,
+      "call": "export",
+      "numeric_positional": [
+        [
+          2,
+          5
+        ]
+      ],
+      "source": "api.export(sid, launch, 5, cursor=original.cursor)"
+    },
+    {
+      "file": "works/tests/native/opencode/cold_controller.py",
+      "line": 422,
+      "call": "EnrollmentRequest",
+      "numeric_positional": [
+        [
+          2,
+          2
+        ]
+      ],
+      "source": "EnrollmentRequest(old, \"old-after-resume\", 2)"
+    },
+    {
+      "file": "works/tests/native/opencode/cold_controller.py",
+      "line": 221,
+      "call": "export",
+      "numeric_positional": [
+        [
+          2,
+          3
+        ]
+      ],
+      "source": "api.export(sid, launch, 3)"
+    },
+    {
+      "file": "works/tests/native/opencode/cold_controller.py",
+      "line": 229,
+      "call": "busy",
+      "numeric_positional": [
+        [
+          2,
+          3
+        ]
+      ],
+      "source": "api.busy(sid, launch, 3)"
+    },
+    {
+      "file": "works/tests/native/opencode/cold_controller.py",
+      "line": 416,
+      "call": "busy",
+      "numeric_positional": [
+        [
+          2,
+          3
+        ]
+      ],
+      "source": "api.busy(sid, launch, 3)"
+    },
+    {
+      "file": "works/tests/native/opencode/cold_controller.py",
+      "line": 228,
+      "call": "export",
+      "numeric_positional": [
+        [
+          2,
+          3
+        ]
+      ],
+      "source": "api.export(sid, launch, 3)"
+    },
+    {
+      "file": "works/tests/native/opencode/cold_controller.py",
+      "line": 415,
+      "call": "export",
+      "numeric_positional": [
+        [
+          2,
+          3
+        ]
+      ],
+      "source": "api.export(sid, launch, 3)"
+    },
+    {
+      "file": "works/tests/native/opencode/family_controller.py",
+      "line": 192,
+      "call": "export",
+      "numeric_positional": [
+        [
+          2,
+          5
+        ]
+      ],
+      "source": "api.export(a, Path.cwd(), 5)"
+    },
+    {
+      "file": "works/tests/native/opencode/family_controller.py",
+      "line": 168,
+      "call": "busy",
+      "numeric_positional": [
+        [
+          2,
+          3
+        ]
+      ],
+      "source": "api.busy(a, Path.cwd(), 3)"
+    },
+    {
+      "file": "works/tests/native/opencode/family_controller.py",
+      "line": 66,
+      "call": "wait",
+      "numeric_positional": [
+        [
+          0,
+          0.02
+        ]
+      ],
+      "source": "stop_io.wait(0.02)"
+    },
+    {
+      "file": "works/tests/native/opencode/family_controller.py",
+      "line": 171,
+      "call": "busy",
+      "numeric_positional": [
+        [
+          2,
+          3
+        ]
+      ],
+      "source": "api.busy(a, Path.cwd(), 3)"
+    },
+    {
+      "file": "works/tests/native/opencode/family_controller.py",
+      "line": 68,
+      "call": "select",
+      "numeric_positional": [
+        [
+          3,
+          0.02
+        ]
+      ],
+      "source": "select.select([master], [], [], 0.02)"
+    },
+    {
+      "file": "works/tests/native/opencode/send_controller.py",
+      "line": 254,
+      "call": "export",
+      "numeric_positional": [
+        [
+          2,
+          5
+        ]
+      ],
+      "source": "api.export(sid, Path.cwd(), 5)"
+    },
+    {
+      "file": "works/tests/native/opencode/send_controller.py",
+      "line": 108,
+      "call": "wait",
+      "numeric_positional": [
+        [
+          0,
+          0.02
+        ]
+      ],
+      "source": "stop_io.wait(0.02)"
+    },
+    {
+      "file": "works/tests/native/opencode/send_controller.py",
+      "line": 252,
+      "call": "busy",
+      "numeric_positional": [
+        [
+          2,
+          3
+        ]
+      ],
+      "source": "api.busy(sid, Path.cwd(), 3)"
+    },
+    {
+      "file": "works/tests/native/opencode/send_controller.py",
+      "line": 218,
+      "call": "EnrollmentRequest",
+      "numeric_positional": [
+        [
+          2,
+          0.25
+        ]
+      ],
+      "source": "EnrollmentRequest(captured, uuid.uuid4().hex, 0.25)"
+    },
+    {
+      "file": "works/tests/native/pi/controller.py",
+      "line": 176,
+      "call": "select",
+      "numeric_positional": [
+        [
+          3,
+          0.02
+        ]
+      ],
+      "source": "select.select([self.master], [], [], 0.02)"
+    },
+    {
+      "file": "works/tests/native/pi/controller.py",
+      "line": 135,
+      "call": "wait",
+      "numeric_positional": [
+        [
+          0,
+          0.02
+        ]
+      ],
+      "source": "done.wait(0.02)"
+    },
+    {
+      "file": "works/tests/support/activation_run_program.py",
+      "line": 45,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "session.register(target, native, adapter, 2, adapters={adapter.name: adapter})"
+    },
+    {
+      "file": "works/tests/support/run_program.py",
+      "line": 33,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(\n            target,\n            NativeSession(selected, session_id, Path.cwd(), owner=owner),\n            adapter,\n            1,\n            adapters=adapters,\n        )"
+    },
+    {
+      "file": "works/tests/unit/test_activation.py",
+      "line": 1647,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "session.register(target, legacy, fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_activation.py",
+      "line": 2066,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "session.register(target, legacy, fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_activation.py",
+      "line": 2088,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "session.register(target, replace(old, invocation=None), fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_activation.py",
+      "line": 2117,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "session.register(target, old, fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_activation.py",
+      "line": 2122,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "session.register(target, replace(old, session_id=\"B\"), fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_activation.py",
+      "line": 2218,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "session.register(target, legacy, fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_activation.py",
+      "line": 1906,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "session.register(target, legacy, fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_activation.py",
+      "line": 2055,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "session.register(target, new, fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_activation.py",
+      "line": 2220,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "session.register(target, legacy, fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_activation.py",
+      "line": 2289,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "session.register(target, candidate, fake_harness, 1, adapters={\"fake\": adapter})"
+    },
+    {
+      "file": "works/tests/unit/test_activation_io.py",
+      "line": 118,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "session.register(target, native, fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_activation_io.py",
+      "line": 122,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "session.register(target, native, fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_checkpoint.py",
+      "line": 44,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(target, observed, Adapter(), 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_checkpoint.py",
+      "line": 45,
+      "call": "capture",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "checkpoint.capture(observed, data, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_checkpoint.py",
+      "line": 480,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          3
+        ]
+      ],
+      "source": "activation.Budget(3)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_delivery.py",
+      "line": 16,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          1.5
+        ]
+      ],
+      "source": "SendRequest(SESSION, \"\u041f\u0440\u0438\u0432\u0435\u0442\\n\u03bb\ud83d\ude42\", 1.5, OWNER)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_foreground.py",
+      "line": 181,
+      "call": "capture",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "foreground.capture(target, identity, OTHER, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_foreground.py",
+      "line": 182,
+      "call": "capture",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "foreground.capture(target, ProcessIdentity(43, 100), SID, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_foreground.py",
+      "line": 186,
+      "call": "capture",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "foreground.capture(target, identity, SID, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_foreground.py",
+      "line": 194,
+      "call": "capture",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "foreground.capture(target, identity, SID, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_foreground.py",
+      "line": 196,
+      "call": "capture",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "foreground.capture(replace(target, launch_directory=tmp_path / \"other\"), identity, SID, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_foreground.py",
+      "line": 180,
+      "call": "capture",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "foreground.capture(target, identity, SID, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_integration.py",
+      "line": 141,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "SendRequest(session, \"message\", 1, session.owner)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_integration.py",
+      "line": 158,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_integration.py",
+      "line": 198,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "SendRequest(session, \"one attempt\", 1, session.owner)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_integration.py",
+      "line": 750,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(candidate, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_integration.py",
+      "line": 768,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(session, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_integration.py",
+      "line": 779,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "SendRequest(\n            session, \"controlled text\", 1, replace(session.owner, runtime_id=\"different runtime\")\n        )"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_integration.py",
+      "line": 799,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(session, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_integration.py",
+      "line": 933,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(session, 1, registration_path=source.work / \"other.json\")"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_integration.py",
+      "line": 945,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(session, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_integration.py",
+      "line": 161,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 1, dry_run=True)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_integration.py",
+      "line": 163,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ReadHistoryRequest(replace(session, history_path=Path(\"/unrelated\")), 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_integration.py",
+      "line": 294,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          0
+        ]
+      ],
+      "source": "Budget(0)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_integration.py",
+      "line": 397,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          0
+        ]
+      ],
+      "source": "Budget(0)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_integration.py",
+      "line": 160,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 1, result.cursor)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_integration.py",
+      "line": 491,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(session, 1, registration_path=target.path)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_integration.py",
+      "line": 514,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(session, 1, registration_path=target.path)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_integration.py",
+      "line": 925,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(original, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_integration.py",
+      "line": 337,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          0
+        ]
+      ],
+      "source": "Budget(0)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_integration.py",
+      "line": 508,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_native.py",
+      "line": 722,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          0.08
+        ]
+      ],
+      "source": "unary_io.Budget(0.08)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_native.py",
+      "line": 863,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "unary_io.Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_registration.py",
+      "line": 31,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "core.register(\n        target,\n        core.NativeSession(\n            \"previous\",\n            \"old-session\",\n            workspace.work,\n            owner=core.RuntimeOwner(\"\", old_identity, \"previous-runtime\"),\n        ),\n        previous_adapter,\n"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_terminal.py",
+      "line": 107,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(native, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_terminal.py",
+      "line": 123,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(native, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_terminal.py",
+      "line": 139,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(native, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_terminal.py",
+      "line": 110,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(native, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 96,
+      "call": "WriteHistoryRequest",
+      "numeric_positional": [
+        [
+          4,
+          2
+        ]
+      ],
+      "source": "WriteHistoryRequest(\n        work, env, events(), ProjectionBoundary(1, 2, events()[-1].event_id), 2\n    )"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 183,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(target, NativeSession(\"source\", \"original\", request.launch_directory), source, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 260,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(target, NativeSession(\"source\", \"original\", request.launch_directory), source, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 338,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(target, observed, adapter, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 110,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(result.session, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 115,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(result.session, 2, registration_path=origin.target.path)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 286,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(NativeSession(\"source\", \"original\", request.launch_directory), 2)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 352,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(replace(session, launch_directory=caller), 2)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 370,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(NativeSession(\"source\", \"original\", request.launch_directory), 2)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 450,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(NativeSession(\"source\", \"original\", request.launch_directory), 2)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 478,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(native_session, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 504,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(written.session, 1, registration_path=request.launch_directory / \"other.json\")"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 131,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 151,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 250,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_antigravity_write.py",
+      "line": 404,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(replace(session, owner=owner), 2)"
+    },
+    {
+      "file": "works/tests/unit/test_boot_identity.py",
+      "line": 32,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(target, NativeSession(\"fake\", \"A\", workspace.work, owner=owner), fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel.py",
+      "line": 343,
+      "call": "capture",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "binding.capture(1)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel.py",
+      "line": 356,
+      "call": "capture",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "binding.capture(1)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel.py",
+      "line": 654,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(\n        r.binding.target,\n        replace(r.native, endpoints={\"url\": r.server.url + \"changed\"}),\n        r.adapter,\n        1,\n    )"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel.py",
+      "line": 693,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(target, native, adapter, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel.py",
+      "line": 349,
+      "call": "capture",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "binding.capture(1)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel.py",
+      "line": 383,
+      "call": "capture",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "binding.capture(1)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel.py",
+      "line": 419,
+      "call": "capture",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "binding.capture(1)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel.py",
+      "line": 529,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(r.native, 2, registration_path=r.binding.target.path)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel.py",
+      "line": 566,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          2
+        ]
+      ],
+      "source": "SendRequest(r.native, \"one\", 2, replace(r.native.owner, agent_id=\"other\"))"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel.py",
+      "line": 568,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          2
+        ]
+      ],
+      "source": "SendRequest(r.native, \"one\", 2, r.native.owner)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel.py",
+      "line": 799,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "SendRequest(r.native, \"one\", 1, r.native.owner)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel.py",
+      "line": 571,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(r.binding.target, fresh, r.adapter, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel.py",
+      "line": 614,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "SendRequest(\n                native, \"x\" * wire.LIMIT if change == \"oversize\" else \"one\", 1, native.owner\n            )"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel.py",
+      "line": 60,
+      "call": "select",
+      "numeric_positional": [
+        [
+          0,
+          0
+        ]
+      ],
+      "source": "super().select(0)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel.py",
+      "line": 348,
+      "call": "capture",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "binding.capture(1)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel.py",
+      "line": 604,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(\n                    native, 1, registration_path=r.binding.target.path.parent / \"other.json\"\n                )"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel_end.py",
+      "line": 85,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(target, native, adapter, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel_end.py",
+      "line": 283,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(direct.target, native, direct.adapter, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel_failure_capture.py",
+      "line": 313,
+      "call": "select",
+      "numeric_positional": [
+        [
+          0,
+          3
+        ]
+      ],
+      "source": "selector.select(3)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_channel_history.py",
+      "line": 173,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "register(target, native, adapter, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_darwin_metadata.py",
+      "line": 172,
+      "call": "observe",
+      "numeric_positional": [
+        [
+          1,
+          42
+        ]
+      ],
+      "source": "metadata.observe(home, 42, native_id, tmp_path)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_darwin_metadata.py",
+      "line": 169,
+      "call": "observe",
+      "numeric_positional": [
+        [
+          1,
+          42
+        ]
+      ],
+      "source": "metadata.observe(home, 42, native_id, tmp_path)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_failure_details.py",
+      "line": 34,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          0
+        ]
+      ],
+      "source": "Budget(0)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_import_activity.py",
+      "line": 36,
+      "call": "WriteHistoryRequest",
+      "numeric_positional": [
+        [
+          4,
+          5
+        ]
+      ],
+      "source": "WriteHistoryRequest(\n        workspace.work, workspace.environment, (event,), ProjectionBoundary(1, 1, \"import-1\"), 5\n    )"
+    },
+    {
+      "file": "works/tests/unit/test_claude_import_activity.py",
+      "line": 43,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          5
+        ]
+      ],
+      "source": "ProbeRequest(native, 5)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_managed.py",
+      "line": 209,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          5
+        ]
+      ],
+      "source": "session.register(owned.target, native, adapter, 5)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_managed.py",
+      "line": 278,
+      "call": "WriteHistoryRequest",
+      "numeric_positional": [
+        [
+          4,
+          5
+        ]
+      ],
+      "source": "WriteHistoryRequest(\n        workspace.work.resolve(),\n        workspace.environment,\n        (event,),\n        ProjectionBoundary(1, 1, event.event_id),\n        5,\n    )"
+    },
+    {
+      "file": "works/tests/unit/test_claude_managed.py",
+      "line": 289,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          5
+        ]
+      ],
+      "source": "ReadHistoryRequest(written.session, 5)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_managed.py",
+      "line": 75,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          5
+        ]
+      ],
+      "source": "ProbeRequest(native, 5)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_metadata.py",
+      "line": 49,
+      "call": "observe",
+      "numeric_positional": [
+        [
+          1,
+          42
+        ]
+      ],
+      "source": "metadata.observe(home, 42, SID, cwd)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_metadata.py",
+      "line": 167,
+      "call": "observe",
+      "numeric_positional": [
+        [
+          1,
+          42
+        ]
+      ],
+      "source": "metadata.observe(home, 42, SID, cwd, timeout)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_observation.py",
+      "line": 75,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          5
+        ]
+      ],
+      "source": "ProbeRequest(native, 5)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_optional_start.py",
+      "line": 57,
+      "call": "observe",
+      "numeric_positional": [
+        [
+          1,
+          42
+        ]
+      ],
+      "source": "metadata.observe(state.home, 42, SID, state.cwd)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_storage.py",
+      "line": 35,
+      "call": "WriteHistoryRequest",
+      "numeric_positional": [
+        [
+          4,
+          10
+        ]
+      ],
+      "source": "WriteHistoryRequest(\n        tmp_path,\n        {\"CLAUDE_CONFIG_DIR\": str(tmp_path / \"native-home\")},\n        (\n            event,\n            replace(\n                event, event_id=\"canonical-2\", provenance=replace(event.provenance, record_index=1)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_storage.py",
+      "line": 58,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(replace(first.session, history_path=None), 10)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_storage.py",
+      "line": 74,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_storage.py",
+      "line": 81,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 10, before.cursor)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_storage.py",
+      "line": 273,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(materialized.session, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_storage.py",
+      "line": 89,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_storage.py",
+      "line": 97,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_storage.py",
+      "line": 101,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(unknown, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_storage.py",
+      "line": 108,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(supplied, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_storage.py",
+      "line": 179,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_storage.py",
+      "line": 211,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(replace(native, history_path=foreign), 10)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_storage.py",
+      "line": 251,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_claude_storage.py",
+      "line": 248,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_adapter.py",
+      "line": 82,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(native, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_adapter.py",
+      "line": 86,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "SendRequest(native, \"one\", 1, owner)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_adapter.py",
+      "line": 87,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_adapter.py",
+      "line": 88,
+      "call": "WriteHistoryRequest",
+      "numeric_positional": [
+        [
+          4,
+          1
+        ]
+      ],
+      "source": "WriteHistoryRequest(\n            workspace.work, workspace.environment, (), ProjectionBoundary(0, 0, None), 1\n        )"
+    },
+    {
+      "file": "works/tests/unit/test_codex_adapter.py",
+      "line": 111,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(native, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_adapter.py",
+      "line": 116,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_adapter.py",
+      "line": 114,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "SendRequest(native, \"one\", 1, owner)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_api.py",
+      "line": 663,
+      "call": "Client",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "api.Client(path, backend, home, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_darwin_writer.py",
+      "line": 185,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_darwin_writer.py",
+      "line": 188,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_darwin_writer.py",
+      "line": 178,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_darwin_writer.py",
+      "line": 181,
+      "call": "select",
+      "numeric_positional": [
+        [
+          3,
+          0
+        ]
+      ],
+      "source": "select.select([child.stdout], [], [], 0)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_darwin_writer.py",
+      "line": 182,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 98,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(target, old_native, fake, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 495,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(state.target, state.candidate, scoped, 1, adapters={\"codex\": scoped})"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 205,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          2
+        ]
+      ],
+      "source": "Budget(2)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 237,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(\n            state.target,\n            state.candidate,\n            scoped,\n            1,\n            adapters={\"codex\": scoped},\n            return_receipt=True,\n        )"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 262,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(state.old, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 306,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(state.old, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 351,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(state.old, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 444,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(state.old, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 73,
+      "call": "WriteHistoryRequest",
+      "numeric_positional": [
+        [
+          4,
+          1
+        ]
+      ],
+      "source": "WriteHistoryRequest(\n            workspace.work, workspace.environment, (), ProjectionBoundary(0, 0, None), 1\n        )"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 234,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(state.target, state.candidate, generic, 1, adapters={\"codex\": generic})"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 401,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 403,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 413,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 415,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          0
+        ]
+      ],
+      "source": "Budget(0)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 228,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(state.old, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 254,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(state.old, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 279,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(native, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 299,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(state.old, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 305,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(state.old, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 323,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(state.old, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 324,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(state.old, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 364,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(state.old, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 492,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(state.old, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 504,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(state.old, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 525,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(state.old, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_handoff.py",
+      "line": 570,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(state.old, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_launch.py",
+      "line": 385,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(target, native, adapter, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_launch.py",
+      "line": 464,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(target, native, adapter, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_launch.py",
+      "line": 516,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_launch.py",
+      "line": 143,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_launch.py",
+      "line": 169,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_launch.py",
+      "line": 177,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_launch.py",
+      "line": 496,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          0.02
+        ]
+      ],
+      "source": "Budget(0.02)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_launch.py",
+      "line": 533,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          0.02
+        ]
+      ],
+      "source": "Budget(0.02)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_launch.py",
+      "line": 541,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_launch.py",
+      "line": 562,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_launch.py",
+      "line": 578,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_launch.py",
+      "line": 653,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_launch.py",
+      "line": 661,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_launch.py",
+      "line": 665,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_launch.py",
+      "line": 693,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_runtime.py",
+      "line": 123,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(native, 1, \"unrelated terminal composer\")"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_runtime.py",
+      "line": 141,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(native, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_runtime.py",
+      "line": 148,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "SendRequest(native, \"literal text\", 1, other)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_runtime.py",
+      "line": 153,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "SendRequest(native, \"literal \u03a9\\n\u4e16\u754c\", 1, native.owner)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_runtime.py",
+      "line": 167,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "SendRequest(native, \"one\", 1, native.owner)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_runtime.py",
+      "line": 175,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "SendRequest(native, \"one\", 1, native.owner)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_runtime.py",
+      "line": 190,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "SendRequest(native, \"one\", 1, native.owner)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_runtime.py",
+      "line": 225,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(imported, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_runtime.py",
+      "line": 249,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(imported, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_runtime.py",
+      "line": 261,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(imported, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_runtime.py",
+      "line": 272,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(native, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_runtime.py",
+      "line": 303,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ReadHistoryRequest(imported, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_runtime.py",
+      "line": 42,
+      "call": "WriteHistoryRequest",
+      "numeric_positional": [
+        [
+          4,
+          1
+        ]
+      ],
+      "source": "WriteHistoryRequest(\n            workspace.work, workspace.environment, (), ProjectionBoundary(0, 0, None), 1\n        )"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_runtime.py",
+      "line": 234,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_runtime.py",
+      "line": 307,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ReadHistoryRequest(replace(imported, history_context=None), 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_runtime.py",
+      "line": 253,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(imported, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_runtime.py",
+      "line": 281,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(native, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_runtime.py",
+      "line": 295,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(imported, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_owned_runtime.py",
+      "line": 311,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(replace(imported, history_context=None), 1)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_probe.py",
+      "line": 95,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(native, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_registration.py",
+      "line": 447,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "core.register(\n        target,\n        core.NativeSession(\n            \"previous\",\n            \"old-session\",\n            workspace.work,\n            owner=core.RuntimeOwner(\n                \"\",\n                ProcessIdentity(old.pid, psutil.Process"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 40,
+      "call": "WriteHistoryRequest",
+      "numeric_positional": [
+        [
+          4,
+          10
+        ]
+      ],
+      "source": "WriteHistoryRequest(\n        tmp_path,\n        {\"HOME\": str(tmp_path / \"private-home\")},\n        (\n            event,\n            replace(\n                event, event_id=\"canonical-2\", provenance=replace(event.provenance, record_index=1)\n           "
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 63,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(first.session, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 79,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 87,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 10, before.cursor)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 405,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(no_path, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 510,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 530,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(result.session, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 92,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 128,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(no_path, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 156,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(candidate, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 188,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 247,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 268,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(replace(native, history_path=None), 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 385,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(replace(native, history_path=link), 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 432,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 440,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(replace(native, history_context=context), 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 465,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(replace(native, history_path=None), 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 476,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 492,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(replace(native, history_context=context), 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 559,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 71,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(no_path, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 122,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(no_path, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 211,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 339,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(replace(native, history_path=None), 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_storage.py",
+      "line": 453,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          10
+        ]
+      ],
+      "source": "ReadHistoryRequest(changed, 10)"
+    },
+    {
+      "file": "works/tests/unit/test_codex_terminal.py",
+      "line": 39,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(NativeSession(harness, sid, Path(\"/tmp/task011-api/work\")), 1, expected)"
+    },
+    {
+      "file": "works/tests/unit/test_launch.py",
+      "line": 51,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(target, NativeSession(\"alpha\", \"A\", target.launch_directory), adapter, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_launch.py",
+      "line": 123,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(\n        target,\n        NativeSession(\"alpha\", \"A\", target.launch_directory, owner=owner),\n        adapters[\"alpha\"],\n        1,\n    )"
+    },
+    {
+      "file": "works/tests/unit/test_native_contexts.py",
+      "line": 224,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "session.register(\n        target, new_native(), adapter, 2, adapters={**sources.adapters, adapter.name: adapter}\n    )"
+    },
+    {
+      "file": "works/tests/unit/test_native_contexts.py",
+      "line": 332,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "session.register(\n        target, candidate, adapter, 2, adapters={**sources.adapters, adapter.name: adapter}\n    )"
+    },
+    {
+      "file": "works/tests/unit/test_native_contexts.py",
+      "line": 409,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "session.register(\n        target, native, adapter, 2, adapters={**sources.adapters, adapter.name: adapter}\n    )"
+    },
+    {
+      "file": "works/tests/unit/test_native_contexts.py",
+      "line": 423,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "session.register(target, native, adapter, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_native_contexts.py",
+      "line": 432,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "session.register(\n        target,\n        NativeSession(\n            \"other\",\n            \"OTHER\",\n            target.launch_directory,\n            owner=RuntimeOwner(\"\", identity, \"other-runtime\"),\n        ),\n        other,\n        2,\n        adapte"
+    },
+    {
+      "file": "works/tests/unit/test_native_contexts.py",
+      "line": 52,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "session.register(target, native, adapter, 2, adapters=adapters)"
+    },
+    {
+      "file": "works/tests/unit/test_native_contexts.py",
+      "line": 276,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(restored, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_native_contexts.py",
+      "line": 321,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "session.register(\n            target, candidate, adapter, 2, adapters={**sources.adapters, adapter.name: adapter}\n        )"
+    },
+    {
+      "file": "works/tests/unit/test_native_contexts.py",
+      "line": 390,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          2
+        ]
+      ],
+      "source": "session.register(\n            target, candidate, adapter, 2, adapters={**sources.adapters, adapter.name: adapter}\n        )"
+    },
+    {
+      "file": "works/tests/unit/test_offline_provider.py",
+      "line": 267,
+      "call": "settimeout",
+      "numeric_positional": [
+        [
+          0,
+          0.05
+        ]
+      ],
+      "source": "connection.sock.settimeout(0.05)"
+    },
+    {
+      "file": "works/tests/unit/test_offline_provider_cleanup.py",
+      "line": 81,
+      "call": "wait",
+      "numeric_positional": [
+        [
+          0,
+          0.02
+        ]
+      ],
+      "source": "stop.wait(0.02)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 68,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(NativeSession(\"opencode\", SID, CWD, enrollment=enrolled), 2)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 684,
+      "call": "Client",
+      "numeric_positional": [
+        [
+          1,
+          5151
+        ]
+      ],
+      "source": "Client(Endpoint(\"http://127.0.0.1:\" + str(port)), 5151)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 110,
+      "call": "export",
+      "numeric_positional": [
+        [
+          2,
+          2
+        ]
+      ],
+      "source": "client.export(SID, CWD, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 131,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(\n            NativeSession(\"opencode\", SID, Path(\"/different/caller\"), history_context=context), 2\n        )"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 396,
+      "call": "export",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "client.export(SID, CWD, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 441,
+      "call": "queue",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "client.queue(SID, CWD, \"hello\", 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 448,
+      "call": "import_history",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "client.import_history(json.dumps(PAYLOAD).encode(), CWD, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 686,
+      "call": "busy",
+      "numeric_positional": [
+        [
+          2,
+          0.2
+        ]
+      ],
+      "source": "client.busy(SID, CWD, 0.2)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 387,
+      "call": "busy",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "client.busy(SID, CWD, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 412,
+      "call": "import_history",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "client.import_history(json.dumps(PAYLOAD).encode(), CWD, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 460,
+      "call": "import_history",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "client.import_history(json.dumps(PAYLOAD).encode(), CWD, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 474,
+      "call": "import_history",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "client.import_history(json.dumps(PAYLOAD).encode(), CWD, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 486,
+      "call": "busy",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "client.busy(SID, CWD, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 565,
+      "call": "busy",
+      "numeric_positional": [
+        [
+          2,
+          0.15
+        ]
+      ],
+      "source": "Client(Endpoint(\"http://127.0.0.1:99\"), 5151).busy(SID, CWD, 0.15)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 577,
+      "call": "busy",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "client.busy(SID, CWD, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 642,
+      "call": "import_history",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "client.import_history(raw, cwd, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 653,
+      "call": "import_history",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "client.import_history(json.dumps(PAYLOAD).encode(), CWD, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 687,
+      "call": "queue",
+      "numeric_positional": [
+        [
+          3,
+          0.2
+        ]
+      ],
+      "source": "client.queue(SID, CWD, \"hello\", 0.2)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 326,
+      "call": "Client",
+      "numeric_positional": [
+        [
+          1,
+          5151
+        ]
+      ],
+      "source": "Client(endpoint, 5151)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 398,
+      "call": "export",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "client.export(SID, CWD, 1, cursor=initial.cursor)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 410,
+      "call": "queue",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "client.queue(SID, CWD, \"hello\", 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 418,
+      "call": "queue",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "client.queue(SID, CWD, \"hello\", 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 430,
+      "call": "queue",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "client.queue(SID, CWD, \"hello\", 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 504,
+      "call": "queue",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "client.queue(SID, CWD, \"hello\", 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 605,
+      "call": "queue",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "client.queue(SID, CWD, \"hello\", 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 622,
+      "call": "queue",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "client.queue(SID, CWD, \"hello\", 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 659,
+      "call": "queue",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "client.queue(SID, Path(\"/wrong\"), \"hello\", 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_api.py",
+      "line": 565,
+      "call": "Client",
+      "numeric_positional": [
+        [
+          1,
+          5151
+        ]
+      ],
+      "source": "Client(Endpoint(\"http://127.0.0.1:99\"), 5151)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_cold.py",
+      "line": 115,
+      "call": "WriteHistoryRequest",
+      "numeric_positional": [
+        [
+          4,
+          3
+        ]
+      ],
+      "source": "WriteHistoryRequest(\n        workspace.work, environment, (event,), ProjectionBoundary(1, 1, \"old\"), 3\n    )"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_cold.py",
+      "line": 352,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(target, NativeSession(\"alpha\", \"A\", workspace.work), source, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_cold.py",
+      "line": 512,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(target, NativeSession(\"alpha\", \"A\", workspace.work), source, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_cold.py",
+      "line": 133,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          3
+        ]
+      ],
+      "source": "ReadHistoryRequest(written.session, 3)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_cold.py",
+      "line": 136,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          3
+        ]
+      ],
+      "source": "ReadHistoryRequest(written.session, 3, loaded.cursor)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_cold.py",
+      "line": 265,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(session, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_cold.py",
+      "line": 151,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ReadHistoryRequest(native_session, 1, dry_run=True)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_cold.py",
+      "line": 171,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          3
+        ]
+      ],
+      "source": "ReadHistoryRequest(written.session, 3)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_cold.py",
+      "line": 140,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(written.session, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_configuration.py",
+      "line": 82,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(NativeSession(\"opencode\", \"unverified\", tmp_path), 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_missing.py",
+      "line": 42,
+      "call": "export",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "client.export(SID, CWD, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_missing.py",
+      "line": 53,
+      "call": "busy",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "client.busy(SID, CWD, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_missing.py",
+      "line": 83,
+      "call": "export",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "client.export(SID, CWD, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_missing.py",
+      "line": 126,
+      "call": "export",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "client.export(SID, CWD, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_missing.py",
+      "line": 213,
+      "call": "export",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "client.export(SID, CWD, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_missing.py",
+      "line": 283,
+      "call": "export",
+      "numeric_positional": [
+        [
+          2,
+          0.08
+        ]
+      ],
+      "source": "client.export(SID, CWD, 0.08)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_missing.py",
+      "line": 108,
+      "call": "queue",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "client.queue(SID, CWD, \"fixed owned input\", 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_missing.py",
+      "line": 203,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(native, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_origin.py",
+      "line": 363,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(native, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_origin.py",
+      "line": 397,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ReadHistoryRequest(native, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_origin.py",
+      "line": 395,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(native, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_origin.py",
+      "line": 187,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(request.session, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_origin.py",
+      "line": 198,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(request.session, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_registration.py",
+      "line": 302,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "core.register(\n        target,\n        core.NativeSession(\n            \"previous\",\n            \"previous-session\",\n            workspace.work,\n            owner=core.RuntimeOwner(\"\", identity, \"previous-runtime\"),\n        ),\n        previous_adapter,"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_witness.py",
+      "line": 52,
+      "call": "settimeout",
+      "numeric_positional": [
+        [
+          0,
+          0.05
+        ]
+      ],
+      "source": "listener.settimeout(0.05)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_witness.py",
+      "line": 128,
+      "call": "EnrollmentRequest",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "EnrollmentRequest(enrolled, uuid.uuid4().hex, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_witness.py",
+      "line": 167,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(native, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_witness.py",
+      "line": 190,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(\n            NativeSession(\n                \"opencode\", enrolled.owner.key.session_id, workspace.work, enrollment=enrolled\n            ),\n            1,\n        )"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_witness.py",
+      "line": 254,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(\n            NativeSession(\"opencode\", key.session_id, workspace.work, enrollment=enrolled), 1\n        )"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_witness.py",
+      "line": 390,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "SendRequest(native, text, 1, owner)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_witness.py",
+      "line": 204,
+      "call": "EnrollmentRequest",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "EnrollmentRequest(legacy, \"fresh\", 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_witness.py",
+      "line": 263,
+      "call": "EnrollmentRequest",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "EnrollmentRequest(enrolled, \"fresh\", 1)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_witness.py",
+      "line": 437,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "SendRequest(native, \"not admitted\", 1, owner)"
+    },
+    {
+      "file": "works/tests/unit/test_opencode_write.py",
+      "line": 41,
+      "call": "WriteHistoryRequest",
+      "numeric_positional": [
+        [
+          4,
+          1
+        ]
+      ],
+      "source": "WriteHistoryRequest(\n        workspace.work, workspace.environment, events, ProjectionBoundary(1, 1, \"original\"), 1\n    )"
+    },
+    {
+      "file": "works/tests/unit/test_pi_managed.py",
+      "line": 168,
+      "call": "SendRequest",
+      "numeric_positional": [
+        [
+          2,
+          1
+        ]
+      ],
+      "source": "SendRequest(session, message, 1, session.owner)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_managed.py",
+      "line": 333,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          5
+        ]
+      ],
+      "source": "ProbeRequest(session, 5, registration_path=Path(\"/synthetic/registration\"))"
+    },
+    {
+      "file": "works/tests/unit/test_pi_managed.py",
+      "line": 88,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(session, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_managed.py",
+      "line": 113,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(session, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_managed.py",
+      "line": 119,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_managed.py",
+      "line": 204,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_managed.py",
+      "line": 213,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 2, snapshot.cursor)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_managed.py",
+      "line": 338,
+      "call": "observe",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "observe(1, activity.select)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_managed.py",
+      "line": 339,
+      "call": "observe",
+      "numeric_positional": [
+        [
+          0,
+          2
+        ]
+      ],
+      "source": "observe(2, managed.current)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_managed.py",
+      "line": 340,
+      "call": "observe",
+      "numeric_positional": [
+        [
+          0,
+          3
+        ]
+      ],
+      "source": "observe(3, activity.known_activity)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_managed.py",
+      "line": 140,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_managed.py",
+      "line": 155,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_managed.py",
+      "line": 162,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_managed.py",
+      "line": 232,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 2, cursor)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_managed.py",
+      "line": 244,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_managed.py",
+      "line": 255,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_managed.py",
+      "line": 279,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(session, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_managed.py",
+      "line": 92,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(session, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_managed.py",
+      "line": 94,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(session, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_managed.py",
+      "line": 192,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          1
+        ]
+      ],
+      "source": "ProbeRequest(session, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_registration.py",
+      "line": 161,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_registration.py",
+      "line": 214,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_registration.py",
+      "line": 40,
+      "call": "select",
+      "numeric_positional": [
+        [
+          0,
+          0
+        ]
+      ],
+      "source": "super().select(0)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_registration.py",
+      "line": 184,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_registration.py",
+      "line": 225,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_registration.py",
+      "line": 236,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_registration.py",
+      "line": 106,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_registration.py",
+      "line": 267,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          0.02
+        ]
+      ],
+      "source": "Budget(0.02)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_registration.py",
+      "line": 250,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_registration.py",
+      "line": 253,
+      "call": "Budget",
+      "numeric_positional": [
+        [
+          0,
+          1
+        ]
+      ],
+      "source": "Budget(1)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_storage.py",
+      "line": 42,
+      "call": "WriteHistoryRequest",
+      "numeric_positional": [
+        [
+          4,
+          2
+        ]
+      ],
+      "source": "WriteHistoryRequest(\n        workspace.work,\n        workspace.environment,\n        events,\n        ProjectionBoundary(2, 2, events[-1].event_id),\n        2,\n    )"
+    },
+    {
+      "file": "works/tests/unit/test_pi_storage.py",
+      "line": 56,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(first.session, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_storage.py",
+      "line": 123,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(replace(session, history_context=json.dumps(value)), 2)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_storage.py",
+      "line": 132,
+      "call": "ReadHistoryRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ReadHistoryRequest(result.session, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_pi_storage.py",
+      "line": 75,
+      "call": "ProbeRequest",
+      "numeric_positional": [
+        [
+          1,
+          2
+        ]
+      ],
+      "source": "ProbeRequest(first.session, 2)"
+    },
+    {
+      "file": "works/tests/unit/test_session.py",
+      "line": 203,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "service.register(target, current, fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_session.py",
+      "line": 204,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "service.register(target, current, fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_session.py",
+      "line": 219,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "service.register(target, current, fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_session.py",
+      "line": 234,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "service.register(target, old, fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_session.py",
+      "line": 248,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "service.register(target, native(workspace), fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_session.py",
+      "line": 263,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "service.register(target, native(workspace), fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_session.py",
+      "line": 275,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "service.register(target, native(workspace), fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_session.py",
+      "line": 352,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "service.register(target, current, fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_session.py",
+      "line": 355,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "service.register(target, replace(current, harness=\"second\"), fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_session.py",
+      "line": 363,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "service.register(target, native(workspace), fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_session.py",
+      "line": 221,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "service.register(target, replace(current, owner=owner(token=\"another\")), fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_session.py",
+      "line": 256,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "service.register(target, old, fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_session.py",
+      "line": 286,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "service.register(\n            target, native(workspace, endpoints={\"socket\": \"changed\"}), fake_harness, 1\n        )"
+    },
+    {
+      "file": "works/tests/unit/test_session.py",
+      "line": 377,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "service.register(target, native(workspace), fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_session.py",
+      "line": 303,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "service.register(target, native(workspace), fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_session.py",
+      "line": 308,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "service.register(target, native(workspace), fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_timer_command.py",
+      "line": 20,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(\n        target,\n        NativeSession(\n            \"fake\",\n            \"native-A\",\n            workspace.work,\n            owner=RuntimeOwner(\n                \"\", ProcessIdentity(process.pid, process.create_time()), \"timer-command\"\n        "
+    },
+    {
+      "file": "works/tests/unit/test_timers.py",
+      "line": 33,
+      "call": "wait",
+      "numeric_positional": [
+        [
+          0,
+          0
+        ]
+      ],
+      "source": "schedule.wait(0, fake_clock.now())"
+    },
+    {
+      "file": "works/tests/unit/test_timers.py",
+      "line": 62,
+      "call": "wait",
+      "numeric_positional": [
+        [
+          0,
+          0
+        ]
+      ],
+      "source": "schedule.wait(0, instant(\"2026-01-01T00:00:59Z\"))"
+    },
+    {
+      "file": "works/tests/unit/test_watcher_command.py",
+      "line": 21,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(\n        target, NativeSession(\"fake\", \"native-A\", workspace.work, owner=owner), fake_harness, 1\n    )"
+    },
+    {
+      "file": "works/tests/unit/test_worker_gc.py",
+      "line": 62,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(target, NativeSession(\"fake\", \"A\", directory, owner=owner), fake_harness, 1)"
+    },
+    {
+      "file": "works/tests/unit/test_worker_session.py",
+      "line": 28,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(\n        target, NativeSession(\"fake\", \"native-A\", workspace.work, owner=owner), fake_harness, 1\n    )"
+    },
+    {
+      "file": "works/tests/unit/test_workers.py",
+      "line": 34,
+      "call": "register",
+      "numeric_positional": [
+        [
+          3,
+          1
+        ]
+      ],
+      "source": "register(target, NativeSession(\"fake\", \"A\", workspace.work, owner=owner), fake_harness, 1)"
+    }
+  ]
+}
