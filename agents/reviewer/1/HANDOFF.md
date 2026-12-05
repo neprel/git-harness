@@ -1,3 +1,23 @@
+CURRENT TASK016 aebCI47497300195 FINALFAIL independentlyreviewed:
+probes/TASK-016/ci-aeb-final-independent-review.md/json. Exactaeb9bc47/mainpush/
+attempt1/13jobs12SUCCESS soleMacNativeFAIL. Ownwatcher57746 EXITEDfreshonce
+12ZIP22reports13raw0600/APIhead-digests-pins;22developerf23d8e27exportsBYTEEQUAL.
+/tmp/task016-review-ci-47497300195.py+watcherFINALIZEDNEVERrerun/cacheprivate0700
+nooldheadreuse. All6portableMac4812/Linux4806/18vs24deselect/noSKIP/>85% +all6
+rawbuild/29distPASS/4versions/lintPASS. Linux12NativePASS/Mac11componentsPASS
+Codex1/Claude3/OC4/Pi1/Agy2. SolecycleFAIL117.05/Timeout367/lastwait529 firstAgy
+CtrlDconfirmation20;stagecheckpointed5phases/MAIN4/AUX0/reject0/forceTRUE/root1.
+SecondCtrlD536/finalCodex/normalexit544/fullfinalgatesUNREACHED. Actualrows40
+AGYavailable SHAea1d654d... show InvalidProject/forkhint/fixedC4/emptylooking
+composer/NOexactconfirmation. No newinputauthority/keyNativeReceipt/Agycursor/
+atomicinputstate/causeproof. PriorClaudeinput/cachedAGYidle+oldinvalidregistration
+non-atomic; rawpre-maskSHA NOTmaskedrowsdigest. Purecycle_details1validated;
+newactualtimeoutfields0/Codexprior0. CurrentChannelspassNOTold078causeproof.
+TASK016WORKunaccepted/Releaseblocked. Managerconcretenextsource/evidencescope
+needed beforefix/newkey/timeouts/queryframework; no reviewerNative/retry/push/
+Release/productedit. Old39d7f52-232-078FAILhistoriespreserved. TaskappendUNSTAGED
+peerinclude/ownerLICENSEfac6andpeerdirtuntouched. Owncommit/nativeverdictnext.
+
 CURRENT TASK016 NEWCI47497300195 exactaeb9bc47a49f8b9cf1907b683b766005008477ef
 push/main/attempt1/13jobs INPROGRESS independentlyverified;works/githubexact
 accepted3fc89312. probes/TASK-016/current-ci-aeb-prepared-review.json. ACTIVE
