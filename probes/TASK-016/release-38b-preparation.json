@@ -1,0 +1,129 @@
+{
+  "run": 47502346234,
+  "head": "38b55445238c2bcb832ff6b179e467afe0ab3bc7",
+  "jobs": {
+    "145618965297": "verify / Native versions codex",
+    "145618965300": "verify / Native versions pi",
+    "145618965305": "verify / Native versions claude",
+    "145618965306": "verify / Native versions opencode",
+    "145618965309": "verify / Portable macos-15-intel Python 3.12",
+    "145618965314": "verify / Portable ubuntu-latest Python 3.12",
+    "145618965336": "verify / Portable macos-15-intel Python 3.13",
+    "145618965342": "verify / Portable ubuntu-latest Python 3.11",
+    "145618965375": "verify / Portable macos-15-intel Python 3.11",
+    "145618965418": "verify / Portable ubuntu-latest Python 3.13",
+    "145618965469": "verify / Native Linux all five and one shared cycle",
+    "145618965709": "verify / Workflow lint",
+    "145618965755": "verify / Native macOS all five and one shared cycle"
+  },
+  "collector": "/tmp/task016-save-release-38b.py",
+  "collector_prepared_sha256": "309759e70c92f2b2f4a3647c4931dfcb96f46ab38e5f9cc3ff78cad6e07b1e5e",
+  "executed": false,
+  "actual_payloads": 0,
+  "expected_portable": {
+    "Mac": 4812,
+    "Linux": 4806
+  },
+  "expected_Native_each_OS": 12,
+  "expected_artifacts": 12,
+  "expected_reports": 22,
+  "timeout_limits_exact_HEAD_runner_literal": {
+    "timeout_command_kind": 3,
+    "timeout_operation": 11,
+    "timeout_limit_ms": 1000000,
+    "timeout_caller_file": 4,
+    "timeout_caller_line": 1000000
+  },
+  "synthetic_controls": [
+    {
+      "case": "known-parent-kind3-caller4",
+      "valid": true,
+      "positive": false
+    },
+    {
+      "case": "timeout_command_kind-4",
+      "valid": false,
+      "positive": false
+    },
+    {
+      "case": "timeout_caller_file-5",
+      "valid": false,
+      "positive": false
+    },
+    {
+      "case": "timeout_limit_ms-0",
+      "valid": false,
+      "positive": false
+    },
+    {
+      "case": "timeout_limit_ms-True",
+      "valid": false,
+      "positive": false
+    },
+    {
+      "case": "timeout_private_argv-None",
+      "valid": false,
+      "positive": false
+    },
+    {
+      "case": "prior-known",
+      "valid": true,
+      "positive": false
+    },
+    {
+      "case": "prior-known-raw",
+      "valid": false,
+      "positive": false
+    },
+    {
+      "case": "prior-none",
+      "valid": true,
+      "positive": false
+    },
+    {
+      "case": "prior-none-raw",
+      "valid": false,
+      "positive": false
+    },
+    {
+      "case": "prior-missing",
+      "valid": true,
+      "positive": false
+    },
+    {
+      "case": "prior-missing-raw",
+      "valid": false,
+      "positive": false
+    }
+  ],
+  "purevalidators_exact_HEAD": true,
+  "old39_d7_f52_232_078_aeb_38b_collectors_FINALIZED_never_execute": true,
+  "old_caches_not_reused": true,
+  "Native_invocations": 0,
+  "event": "workflow_dispatch",
+  "workflow": "Release",
+  "known_14_job_bindings": {
+    "145618965297": "verify / Native versions codex",
+    "145618965300": "verify / Native versions pi",
+    "145618965305": "verify / Native versions claude",
+    "145618965306": "verify / Native versions opencode",
+    "145618965309": "verify / Portable macos-15-intel Python 3.12",
+    "145618965314": "verify / Portable ubuntu-latest Python 3.12",
+    "145618965336": "verify / Portable macos-15-intel Python 3.13",
+    "145618965342": "verify / Portable ubuntu-latest Python 3.11",
+    "145618965375": "verify / Portable macos-15-intel Python 3.11",
+    "145618965418": "verify / Portable ubuntu-latest Python 3.13",
+    "145618965469": "verify / Native Linux all five and one shared cycle",
+    "145618965709": "verify / Workflow lint",
+    "145618965755": "verify / Native macOS all five and one shared cycle",
+    "145618965092": "identity"
+  },
+  "expected_final_jobs": 16,
+  "expected_verify_jobs": 13,
+  "expected_total_artifacts": 13,
+  "expected_original_distribution_files": 2,
+  "build_publish_ids_resolved_only_when_created_by_this_run": true,
+  "archive_validation_data_only_no_rebuild": true,
+  "manual_publish_must_be_skipped": true,
+  "whole_TASK_acceptance_claimed": false
+}

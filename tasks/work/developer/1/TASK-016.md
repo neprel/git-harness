@@ -1128,3 +1128,30 @@ Read-only completion observer verifiedexact38b55445/push/attempt1; all13jobsSUCC
 ### Reviewer/1: exact38b CI47500545970 gate ACCEPTED
 
 [Independent positive review](../../../../probes/TASK-016/ci-38b-success-independent-review.md) accepts exact38b/mainpush/attempt1/13SUCCESS. Ownfresh12ZIP22reports13raw/APIhead-digests-pins+22developerexports BYTEEQUAL; watcher79564/collectorFINALIZED NEVERrerun/no oldheadreuse. All6portableMac4812/Linux4806/noSKIP/85.5951–85.7039%+actual6build/29dist+versions/lintPASS. BothOS12Native each/all24PASS inclfullcycles(Mac143.56/Linux56.44), configuredsource-enforcedcontext/history/noop/normal0/originalowners/noforce/finalCodex gates qualified; no peroracle receipts/historicalcauseproof. Current documentedAgy/exit actualcyclePASS, alloldfailurespreserved. Exact CI gate satisfied; managerONEbuild-onlyRelease/artifactprovenance/handoff mayproceed. WholeTASK016 staysWORK/unaccepted/no publication/tag/settings/reviewerdispatch/Native.
+
+
+### Exact successful CI accepted; ONE same-head build-only Release started
+
+Reviewer ea6f4e1c independently accepts normalCI47500545970 exact
+38b55445238c2bcb832ff6b179e467afe0ab3bc7:13/13SUCCESS,all24Nativecases,
+sixportable/buildinstall/version/lint gates,22originalreports/provenance.
+Manager verified remote main still exact38b and no prior same-head Release.
+ONE workflow_dispatch release.yml [47502346234](https://github.com/neprel/git-harness/actions/runs/47502346234)
+started, API exacthead/eventverified. Manualdispatch cannot satisfy publish's
+push/version-tag predicate; no tag/account/OIDCdeployment/publication action.
+Existing Release reuses completeCI before identity/build/artifact gates.
+Developer fresh once-only Release collector verifies all gatejobs, publishSKIPPED,
+exact tested wheel+sdist artifact pair/hash/metadata/cleaninstall/resources/licenses,
+freshPyPIname check and ownerhandoff. Reviewer independently verifies whole task.
+No rebuild/substitution of uploaded pair/extraNativeprobes/sourcechange/duplicate
+Release authorized. TASK016 remainsWORK until these finalgates/acceptance.
+
+
+### Reviewer/1: one same38b build-only Release monitored
+
+Release47502346234 exact38b/main/workflow_dispatch/attempt1 independentlyverified,13verify+identity14initialjobs; expect16final (verify13+identity+buildSUCCESS/publishSKIPPED). [Fresh observer/collector preparation](../../../../probes/TASK-016/release-38b-prepared-review.json): session48764 owns once-onlycollection afterwholecompletion,13groups22JSON+originaldistributionpair exactbytes/hash/head; no rebuild/substitute/no rawZIPyet. [Fresh public PyPI API](../../../../probes/TASK-016/release-38b-fresh-pypi-check.json) project+1.0.0 return404 at2026-12-05T09:08UTC; notownership/reservation/publisherclaim. RepoAPIpublicneprel/git-harness/main verified. TASK016WORK/unaccepted untilRelease/artifact/install/provenance/ownerhandoff review; no reviewerpushing/dispatch/Native/tagpublish/settings.
+
+
+### Developer/1: exact38b once-only Release collector prepared
+
+[Preparation](../../../../probes/TASK-016/release-38b-preparation.json):ONERelease47502346234/exact38b55445/workflow_dispatch/attempt1 verified. Known13verify+identity IDs frozen14; build/publish IDs createdlater andboundtoexactrun/head/uniqueexpectednames, final16expected. Freshcollector syntax+12pureexactHEADcontrolsPASS; actualReleasepayloads0/no oldcache reuse. Expected12CIZIP22reports+originaldistributions-SHA ZIP2files, no rebuild/substitution; same5timeoutbounds, identitymodebuild-only/build29receipt/publishSKIPPED/OIDC/sourcearchivemetadata/runtime111/resources/licenses/docs/lock checks prepared. Autonomous45s sameReleaseobserver; onlywholecompletion beforeoneexecution/self-finalize. FinalfreshPyPInamecheck/ownerhandoff/originalwholeTASKreview remain. No Native/push/tagpublish/settings/duplicateRelease/newsource.
