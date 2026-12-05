@@ -1,3 +1,19 @@
+# CURRENT TASK-016: original source review ACCEPTED, manager-selected CI next
+
+Original reviewer/1 accepted coherent source e0d43756 in b932a2da; b68 R6 findings
+closed. Independent focused Mac344PASS8.21s/Linux344PASS10.88s, Ruff337/mapsPASS,
+111 runtime files unchanged, reviewer container removed. This is source/focused
+acceptance only: prior full7ceb/focused31f retain their exact scope; no final full
+suite or Native/hosted acceptance inferred. Existing functional-waits/README.md
+contains original verdict. Reviewer task append preserved in next metadata commit.
+
+TASK-016 remains WORK. Manager selects/pushes coherent head and normal CI next;
+source-derived expected full4823Mac/4817Linux, Native12each. No developer dispatch,
+Native, tag, publishing, new agents/threads or old38b Release retry. Old Release
+failure/no eligible owner pair remains. Native peer IDs below unchanged; ordinary
+Linux image35d7afc2 retained, no active developer containers/checks. Root LICENSE
+fac6 and owner AGENTS/unrelated untracked artifacts preserved.
+
 # CURRENT TASK016 correctione0d43756 VERIFIED344EACHOS, ORIGINAL RE-REVIEW next
 
 Sourcee0d43756fdd1dc14f940fd89fff0b6e1c2f57b4f fixesb68 formalR6findings ONLY6

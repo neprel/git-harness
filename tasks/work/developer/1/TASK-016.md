@@ -1343,3 +1343,16 @@ receipt is separate from changedtree CIproof. Full7ceb and focused31f remain
 qualified; no newfullrepeat perreviewer. Sourceexpected4823Mac4817Linux/Native12each.
 Original b68findings addressed, acceptance pending originalreviewer. TaskWORK/
 oldRelease38bFAIL/noeligiblepair; noNative/push/newCI/Release/tagpub/settings.
+
+
+### Corrected coherent source acceptance e0d — reviewer/1
+
+Exacte0d43756 SOURCE/focusedACCEPT; b68remainingR6findingsCLOSED. Sixunitfiledelta
+only; ordinarydeath/HTTP/readcaps removed, witness controlledclock ATactualbusy
+call+exactSID/cwd/remaining/backend/death/outcome+readycontrol verified. OwnMac344P
+8.21/Linux344P10.88/Ruff337/mapsPASS;111runtimebytesunchanged/containerremoved.
+[Qualified original review and reproducible checks](../../../../probes/TASK-016/functional-waits/README.md).
+Priorfull7ceb/focused31f/oldfailedrecords retainexactscope; no finalfullsuite or
+Native/hostedproof inferred. TASK016WORK/unaccepted pendingmanagerselectednewhead
+normalCI thenbuildonlyexactpair+ownerhandoff. No reviewerpush/Native/dispatch/
+tag/publish; no old38bretry/failurebypass.
