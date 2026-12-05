@@ -68,7 +68,7 @@ Keep only two workflow files: `ci.yml` (CI) contains portable tests, workflow li
 pinned native-version checks and Linux/macOS functional checks. `release.yml`
 (Release) verifies the completed CI result for its exact commit, then performs
 release identity, build and publication steps. Use the latest trusted CI run for
-that SHA from the default-branch push: it and every required job must succeed.
+that SHA on the default branch (push or manual CI): it and every required job must succeed.
 A missing, incomplete, failed or skipped gate blocks the release; do not choose
 an older green run to bypass a newer failure. Record the verified CI run identity.
 Release does not execute the same CI jobs again. Release runs on version tags and

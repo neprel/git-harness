@@ -1181,3 +1181,25 @@ workflow/input/framework/dependency. Original source/API-negative review before
 push. Current failedRelease47502346234 remains failed and must be assessed;
 OpenCodecases readiness correction/newhead greenCI required before another
 build-only Release. No retry of oldhead or bypass of knownfailure authorized.
+
+
+### Build-only Release38b final rejection — reviewer/1
+
+Release47502346234 exact38b completedFAIL: both Native jobsFAIL, build/publishSKIP,
+no distribution. Independent12ZIP/22reports/14raw/pins+sixportable29checks verified.
+LinuxOCcases244->173 nonzero publiccheck, causeunretained. NEWMacClaudeChannels
+actualtimeout CoreMESSAGE/18000ms/channel_controller424; wait662 stalecheckpoint,
+notblockedcall. Output/exit/deepercause/outcomeunretained; no retryMESSAGE.
+[Full qualified findings/evidence](../../../../probes/TASK-016/release-38b-final-independent-review.md).
+Allother11NativeeachOS/bothcyclesPASS; priornormalCIacceptance preserved. TASK016
+WORK/unaccepted/noeligiblepair; originalsourcecorrectionreview/newheadCIgreen
+beforemanagerbuildonly perb33R8 reconciliation. Developer22exportcomparison
+pendinglocation; no reviewerproductedit/Native/dispatch/publish.
+
+
+CI-result reuse clarification: existing CI workflow_dispatch on the default
+branch is also a valid CI run at the exact SHA; no owner requirement restricts
+proof to push events. Select latest eligible default-branch CI (push or manual),
+including its latest attempt; incomplete/failed/missing/skipped gates block.
+This also prevents ignoring a newer failed manual CI for an older green push.
+No PR/foreign workflow or different-SHA substitution; originalgates unchanged.

@@ -2197,3 +2197,11 @@ workflow/input/framework/dependency. Original source/API-negative review before
 push. Current failedRelease47502346234 remains failed and must be assessed;
 OpenCodecases readiness correction/newhead greenCI required before another
 build-only Release. No retry of oldhead or bypass of knownfailure authorized.
+
+
+CI-result reuse clarification: existing CI workflow_dispatch on the default
+branch is also a valid CI run at the exact SHA; no owner requirement restricts
+proof to push events. Select latest eligible default-branch CI (push or manual),
+including its latest attempt; incomplete/failed/missing/skipped gates block.
+This also prevents ignoring a newer failed manual CI for an older green push.
+No PR/foreign workflow or different-SHA substitution; originalgates unchanged.
