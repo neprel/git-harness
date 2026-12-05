@@ -139,3 +139,61 @@ new exact frozen full Mac/Linux run are still required; e2be results cannot be
 represented as the corrected source's final verification.
 
 Current follow-up targeted I/O/event/holder checks:437PASS23.22s; Ruff337format/check, requirement map and static Native selection map PASS. New full frozen checks remain pending.
+
+## Original independent source review:31f149bf — corrections required
+
+Reviewer/1 rejects the submitted coherent source31f149bf for the remaining
+FEATURE-011 R6 omissions below. This is a source verdict; TASK-016 stays WORK
+with original developer/1. No whole-task, Native or hosted gate acceptance.
+
+- Ordinary/expected-negative process-death assertions still expire at fixture
+  speed: works/tests/unit/test_activation.py1896 `dead.wait(timeout=2)`;
+  test_codex_owned_runtime.py248 `holder.wait(timeout=1)`;
+  test_codex_handoff.py346 `state.child.wait(timeout=1)`;
+  test_opencode_witness.py276/292 child waits(timeout=2). These follow deliberate
+  termination/setup or an expected negative case, not emergency cleanup after
+  test failure. Await and verify actual death; preserve ownership/result oracles.
+- works/tests/unit/test_offline_provider.py14 defaults its request helper to a
+  two-second HTTPConnection timeout used by successful wire cases. This is an
+  ordinary functional I/O wrapper SLA. Normal wire requests should await results;
+  keep deliberate timeout/error cases explicit and controlled.
+- test_opencode_witness.py294-305 uses real sleep0.03 to consume a0.01 product
+  deadline inside Client.busy, without proving that intended boundary was reached.
+  Setup can consume that budget first and still yield expected UNKNOWN. Use
+  controlled time/explicit boundary evidence and retain backend/live/deadline
+  outcome assertions. Do not remove the specified product deadline.
+
+Earlier e2be findings are corrected in31f: bootstrap publication has no clock
+expiry; synthetic owner/lock-holder lifetimes use owned event wait; stale
+Release verify-job prose reconciled; family-route AST closed global supplied.
+CI reuse source implements latest eligible exactSHA/defaultbranch push ORmanual,
+all historical executions in that SAME run, effective maximum attempt per fixed
+required13job name, rejects foreign/missing/ambiguous/newer unsuccessful results,
+requires latest overallSUCCESS and rechecks run/attempt. Disabled-after-success
+is allowed. Identity/manual1.0.0/OIDC/publish/testedpair guards remain. No distinct
+CI source blocker found in this review; whole coherent source still needs fixes.
+
+Independent exact gitarchive31f snapshot (external temporary directory), uvlocked
+isolated environment, product commands from works/:286PASS7.43s across
+`tests/unit/test_release_ci_result.py tests/unit/test_ci_release.py
+ tests/unit/test_opencode_readiness_fixture.py tests/unit/test_channel_core_wait.py
+ tests/unit/test_native_isolation.py tests/unit/test_worker_gc.py tests/unit/test_workers.py`
+using `uv run --locked --no-sync pytest --no-cov -q`. Ruff/check+format337 PASS;
+report_ci.py --requirements complete true; check_native_acceptance.py PASS.
+No Native top-level client execution/import, new full-suite/build/release or
+network inference. Ordinary Python/PTy/loopback actors only.
+
+Independently matched original developer full7ceb XML/coverage SHA256 to
+verification.json: macOS4818/Linux4812,0failure/error/skip, both branch>85%. These
+full results cover7ceb2b0f, not final31f. Verified final productdelta EXACTLY
+verify_release.py +test_release_ci_result.py (active-only removal/four counters);
+all other productbytes equal. All111 runtime files equal exact38b. Final focused
+gate cases are included in own286; no redundant full-suite replay warranted by
+this narrow delta. A first check referenced nonexistent check_requirements.py;
+correct report_ci.py --requirements subsequently passed, no source change.
+
+Preserve all prior failures and original upstream evidence. Correct these
+remaining patterns in place, run affected focused checks, and return to original
+reviewer. Do not repeat already-verified unrelated full suites without a new
+failure/concern. Release38b remains FAILED/no pair. No push/CI/Native/Release/tag/
+publish/account action by reviewer. Owner LICENSE and peer changes preserved.

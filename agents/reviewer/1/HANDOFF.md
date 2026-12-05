@@ -1,3 +1,17 @@
+CURRENT TASK016 formalSOURCE31f149bf REJECTED forremainingR6omissions, audit
+appendprobes/TASK-016/functional-waits/README.md (no newartifact/stage). Concrete
+ordinarydeathwaits activation1896 2s/codex_owned_runtime248 1s/codex_handoff346 1s/
+opencode_witness276/292 2s; positiveoffline_provider unittestHTTPhelper14 2s;
+witness294-305 real.03sleep/.01budget no intendedboundaryproof. Developer+manager
+earlynotified, finalnoticesnext. Earlierbootstrap/holders/prose/familyASTfixed.
+Ownexact31farchive /tmp/task016-review-functional-location pointer; external
+/tmp/task016-review-functional-venv uvlocked;286focusedPASS7.43/Ruff337/mapsPASS.
+Verifieddeveloperfull7ceb XMLcoveragehashes4818Mac4812Linux/0FES/>85branch;31fonly
+2productdelta exact/111runtime==38b. CIreuse source noadditionalblocker; no whole
+sourceacceptance/Native/fullsuite/rebuild/dispatch. Correctaffectedfocusedchecks
+only/no redundantfullsuite absentnewconcern. TASK016WORK/taskappendUNSTAGEDpeer
+include. OldRelease38bFAIL/no pair unchanged; ownerLICENSE/peerdirtpreserved.
+
 CURRENT TASK016 managerdisposition active-onlyCIworkflowguard UNSUPPORTED: noR8
 orownersource requiresCIstillenabled AFTERsuccessful exactcommitrun. Pending
 minimaldeveloperpatch removesstateactivecondition, keepsworkflowidentity/path/
