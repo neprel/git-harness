@@ -25,19 +25,19 @@ no behavior fix is justified by the retained facts.
 
 ## Acceptance criteria
 
-- [ ] Retain the actual decoded signed timer exit status through existing
+- [x] Retain the actual decoded signed timer exit status through existing
   controller failure_observation and numeric record_failure reporting, only
   after original PID/filter/event flags are validated and status is decoded.
   Use the existing report; no raw logs, output, paths or new collection route.
-- [ ] Preserve status==0 assertion, original event wait, exact captured worker
+- [x] Preserve status==0 assertion, original event wait, exact captured worker
   identity, normal native-exit ordering, before-cleanup evidence and all functional
   success criteria. No fabricated status, message/stop retry, idle wait, timeout
   increase or runtime/public-interface/workflow/native-pin change.
-- [ ] Verify using the actual existing helper with ordinary local Python
+- [x] Verify using the actual existing helper with ordinary local Python
   children: normal0, nonzero7 and signal exit; exercise the existing closed
   report path and unknown/malformed/privacy controls. No native harnesses or paid
   inference. Do not weaken nonzero/signal failure assertions to make tests pass.
-- [ ] Submit exact verified work to original reviewer/1. No push or hosted CI.
+- [x] Submit exact verified work to original reviewer/1. No push or hosted CI.
   Preserve earlier task/review history and all failure/cancellation records.
   Historical actual status and its cause remain unknown.
 
@@ -50,5 +50,13 @@ Read-only tracing of existing worker exit paths may continue, but coordinate any
 proposed behavioral correction separately before implementation.
 
 ## Review
+
+Executor submission: source `c83e7c57`; exact five owned paths verified after
+coordinated checked staging/--only commit, index empty. Actual Darwin helper
+normal0/nonzero7/SIGTERM(-15), existing JSON/stdout roundtrip and refusal/privacy
+controls pass. Focused143 and broader Claude/isolation1280 tests pass; Ruff and
+diff checks pass. Evidence/reproduction: [README](../../../../probes/TASK-038/README.md).
+Historical status/cause remain unknown; no behavior fix or native/CI/push.
+Root LICENSE hash preserved. Original reviewer acceptance remains pending.
 
 Assigned reviewer/1 for independent actual-helper and report-path verification.

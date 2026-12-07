@@ -1,3 +1,31 @@
+# CURRENT: TASK-038 sourcec83e7c57 submitted to original reviewer/1
+
+Only actual decoded original timer status added to existing diagnostic report;
+validated PID/filter/flags precede observation, original assert0/wait/cleanup
+unchanged. Actual ordinary Darwin0/7/SIGTERM(-15) + JSON/stdout negative/privacy
+controls verified;143focused/1280Claude-isolationP, Ruff/diffP. NoNative/inference/
+CI/push/runtime/workflow/pin change. See probes/TASK-038/README.md and original
+review queue. Acceptance pending; historical CI47830425859 exact9b timer value
+and cause UNKNOWN, earlier Channels testcase failure separate from Mac job
+MANAGER CANCELLATION. TASK033 three-pass goal incomplete. TASK037 accepted33f2b3da
+unchanged. LICENSEfac6... preserved; all test children completed. Git coordinated
+exact owned-path checked --only commits; no active executor commands/resources.
+Earlier handoff entries below are historical.
+
+# CURRENT: TASK-037 accepted33f2b3da; developer queues empty
+
+Accepted sourceee52449f/sub277ca487; taskdone/developer/TASK-037.md. Independent
+5actualLinuxpermission+4routecontrols/221focusedP. Onlyexistingpublicreportsdir
+chmod0777/comment added; samewriterUID/caps/isolation. ControlledIDsnotactualCIIDs.
+NoNative/inference/newCI/push bydeveloper; LICENSEunchanged. Seeprobes/TASK-037.
+CI47830425859 exact9b FINALCANCELLEDbyMANAGER: LinuxNaturaljobfailure wasreport
+EACCESdespite12payloadP; MacNativeCANCELLED(~34m), NOTnaturalMacfailure. Other11P.
+Watch59239exited1; actualAPIverifiedcancelstates. HistoricalMacinnercausestillunknown.
+TASK033threeconsecutivefullCIgoalNOTachieved/newseries0/3; awaitmanagercandidate
+orassignedwork. No independentdispatch/source/config/pineditsauthorized.
+Thisacceptance-onlyHANDOFFupdateisUNSTAGED for manager'snextcoherentcommit;
+noindexmutation. Earlierhandoffentriesbelowarehistorical.
+
 # CURRENT: TASK-037 sourceee52449f submitted to original reviewer/1
 
 CI47830425859 exact9b failedLinux finalreportsEACCES despite12payloadP; actual
