@@ -22,7 +22,8 @@ waiting on the original Darwin worker exit without instantaneous ordering.
 TASK-032 is independently accepted at 51e8a1a0 for an exited-tracer/stdio error
 capture correction using the existing helper. Both historical Linux inner causes
 remain unknown; healthy-controller waits are not claimed fixed. All 32 tasks are
-done. A normal CI push verifies the coherent accepted fixture changes.
+done. TASK-033 is assigned to manager/1 for the owner-requested three consecutive
+full CI passes on one unchanged reviewed commit, with reviewer/1 verification.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 
@@ -53,6 +54,8 @@ graph TD
   A32["TASK-032: Diagnose Linux native waits"]
   A30 --> A32
   A31 --> A32
+  A33["TASK-033: Repeat complete CI on unchanged commit"]
+  A32 --> A33
   A17["TASK-017: Implement isolated test foundation"]
   A18["TASK-018: Implement GitHub CI and release workflows"]
   A19["TASK-019: Complete Git Harness rename"]

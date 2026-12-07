@@ -6,8 +6,11 @@ Manager: manager/1. Updated: 2026-12-07.
 
 TASK-029 documentation is accepted at18b15841; TASK-030 fixture corrections at
 d616b43a; TASK-031 original Darwin exit observation at7b88223f; TASK-032 exited
-tracer/file-capture correction at51e8a1a0. All32tasks are done, queues are empty,
-and 1.0.0 remains published. The manager selects one coherent normal CI push.
+tracer/file-capture correction at51e8a1a0. All32implementation tasks are done.
+TASK-033 is assigned to manager/1 for three sequential full CI passes on one
+unchanged commit, per the owner. Current candidate47800092025/exact06d8973a is
+in progress; two further full dispatches only follow success. Remote main stays
+frozen for the series; no peer dispatch/push. 1.0.0 remains published.
 Historical Linux inner causes remain unknown; no speculative cause/fix is claimed.
 
 Current task files and specifications are authoritative. Earlier coordination

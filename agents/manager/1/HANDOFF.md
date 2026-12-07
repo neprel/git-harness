@@ -2533,3 +2533,20 @@ alive-controllerwaitsnotclaimedfixed.
 ManagernextONEreviewedcoherentmainpush; expected4840Mac4834Linux/Native12each.
 AgentsobserveSAMEautomaticrun; minimalexistingreports/no rawpipeline/extra
 Native/retry/publish. OwnerAGENTS/LICENSE/supervisoruntrackedfiles untouched.
+
+
+### CURRENT OWNER REQUEST — repeat successful CI twice more
+
+Owner2026-12-07 explicitlyrequests2–3repeatstoestablishstability. TASK033
+assignedmanager1/reviewer1: three consecutive FULLSUCCESSruns total onONE
+unchangedreviewedcommit(firstgreen+2freshfullmanualCIruns), existingci.ymlonly.
+Currentcandidate47800092025/push1/exact06d8973abfbda1557159a886f051f43cc6a3a3ce
+IN_PROGRESS, notcounteduntilwhole13gatesP. Expected4840M4834L/12Nativeeach.
+AftercandidateSUCCESS+independentconfirmation, managerdispatchesONEnext
+ci.yml --refmain afterremoteSHAcheck, verifiesactualnewrunhead/event; waits
+wholeSUCCESS beforethird. Neverconcurrent/cancelprior. Failurespreserved,
+investigatebeforefurtherrepeats; newsource=>newseries/nocross-headcombination.
+FREEZE remoteMAIN/source/config/pins; localtask/planning/resultcommitsONLY
+untilseriescomplete, no metadata push merelytocauseextraCI. No newworkflow/
+collector/deadlines/nativehost/publish. Agentsreadonlywatch, ONLYmanager
+dispatch; originalreviewerconfirmsall3. Userapprovalalreadygiven/noACKwait.
