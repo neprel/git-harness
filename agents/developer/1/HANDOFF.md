@@ -1,3 +1,24 @@
+# CURRENT: TASK-030 verified, submitted to original independent review
+
+2026-12-07 developer/1, same currentthread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
+Source a5bfaa7e +63f5f5e6: sharedClaude ingress FakeClock/realblockingHTTP/
+malformeddispatch+decode/controlledprewriteexpiry; Agytwo readinessguards refuse
+knownexit0/7/-9 insteadofpollingemptyframe. Oldsource4red/native0proven, normal
+close/oracles unchanged. Runtime/default/deps/workflow/productrequirements0change.
+FinalMac4836P90.95%117.46/Linux4830P90.96%128.49; Ruffformat/diffPASS.
+OriginalCI477756 exact1b425 remainsFAILED+managerCANCELLED; rawlogs/fourLinuxPASS
+reports preserved. HistoricalMacexception andAgy57mininnerwait UNKNOWN.
+ONEauthorizedLinuxARM64 AgycheckpointtestPASS15.30/4MAIN2AUX/rejected[]/
+bothNativeexit0/runtime111byteequal; no matrix/cycle/replay.11-stageobserverASTsame
+otherwise. Bothcontainersremoved/absenceverified. Imagee969cached/toolsretained.
+InitialLinuxportable4825P5Fmissingrootworkflows correctedONLYcontainerlayout,
+full4830PASS; originalfailurelog preserved. No newCI/sourcepush/nativeauthorized.
+Probeprobes/TASK-030 README/logs/capsule/sourcehashidentity. Originalreviewer
+01a220e2-cf30-7a21-bd3d-cc2b16bdf087; manager01a21d03-2e07-7d80-91ac-a4ee0cfc3481.
+Task to review/reviewer/1, independentacceptancepending. Correctconfirmedfindings
+andreturnoriginalreviewer; doNOTselfclose orclaimhistoricalcauseidentified.
+LICENSEfac6/ownerAGENTS/unrelatedsupervisor+peerfiles preserved. Earlierhistorical.
+
 # CURRENT: TASK-030 WORK — Claude fixture corrected; Linux inner cause UNKNOWN
 
 Developer/1,2026-12-07; same verified current/native manager/reviewer threads below.

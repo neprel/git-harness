@@ -29,17 +29,17 @@ completed logs. Attribute cancellation to manager, not product/infrastructure.
 
 ## Acceptance criteria
 
-- [ ] Inspect exact completed Mac/Linux job logs and source; identify the last
+- [x] Inspect exact completed Mac/Linux job logs and source; identify the last
   observable Linux case/stage and distinguish evidence from unproven causes.
   Preserve failed/canceled results; do not substitute earlier green CI.
-- [ ] Correct the demonstrated ordinary Claude ingress fixture timing/staging
+- [x] Correct the demonstrated ordinary Claude ingress fixture timing/staging
   defect across its shared users, using controlled time/actual I/O boundaries.
   Prove malformed replies reach the intended branch; preserve actual protocol,
   request counts, no-write/admission/uncertain/no-retry and ownership assertions.
-- [ ] For Linux, reproduce the concrete wait/cleanup defect before changing it;
+- [x] For Linux, reproduce the concrete wait/cleanup defect before changing it;
   make the smallest sufficient fixture correction. Report unknowns or any needed
   product change to manager instead of guessing or silently changing behavior.
-- [ ] Do not inflate limits, restore per-test/case/controller watchdog layers,
+- [x] Do not inflate limits, restore per-test/case/controller watchdog layers,
   weaken outcomes, add frameworks/dependencies/workflows, or replay the entire
   native matrix merely for diagnosis. Preserve specified product deadlines and
   overall job watchdog. Native reproduction, if necessary, uses existing isolated
@@ -55,15 +55,30 @@ test/fixture defects under existing requirements. Keep concise findings and
 reproduction steps in probes/TASK-030/; reuse saved original logs. No additional
 report-collection process is required.
 
-Developer status 2026-12-07: exact failed/canceled logs and Linux four-report
-artifact preserved in [findings](../../../../probes/TASK-030/README.md). Last
-observable Linux stage is the first Antigravity checkpoint case; no inner cause
-or concrete wait defect is yet reproduced, so no Linux fixture/runtime change.
-Shared Claude ingress correction uses controlled time and actual HTTP boundaries;
-malformed reply assertions now prove one dispatch and actual invalid-status decode.
-181 focused tests pass (5.31s), Ruff passes. No budget increase, native execution,
-CI retry, workflow/dependency/runtime change or owner state/configuration change.
-Task remains work; original independent source review and Linux disposition pending.
+Developer verification 2026-12-07, source a5bfaa7e/63f5f5e6:
+
+- Preserved exact failed/canceled CI logs and four successful Linux reports in
+  [findings](../../../../probes/TASK-030/README.md); manager owns cancellation.
+  Historical Antigravity inner wait and Mac caught exception remain unknown.
+- Shared Claude ingress fixture uses controlled logical time with real HTTP I/O;
+  malformed response proves one exact dispatch, client decode and no native write.
+  Controlled expiry after actual connect proves definite pre-request non-delivery.
+- Reproduced a separate known-exit/empty-frame readiness loop with old source:
+  four red controls, then immediate semantic-failure guards in both readiness
+  loops; normal exit0/original oracles unchanged. No deadline or limit inflation.
+- Final portable suites: macOS4836P/90.95%/117.46s; Linux4830P/90.96%/128.49s.
+  Ruff/format/diff clean. Earlier incomplete Linux layout5F4825P is preserved,
+  qualified and corrected only by supplying exact missing root workflows.
+- One manager-authorized isolated Linux ARM64 Antigravity checkpoint case passed
+  in15.30s,4MAIN/2AUX/rejected[], both native exits0,111 runtime source/install files
+  equal. Temporary11-stage observer preserves remaining AST. Historical57-minute
+  wait did not reproduce; no repeated native/matrix/cycle run or causal claim.
+- Both owned containers removed/absence verified. No product/default/workflow/
+  dependency/requirement change, owner state/configuration, paid inference, push,
+  CI retry or publication. LICENSE/owner edits preserved.
+
+See probe source/hash/identity and original capsule/JUnit/log files. Submitted to
+original reviewer/1 for coherent independent acceptance; no self-approval.
 
 ## Review
 
