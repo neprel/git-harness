@@ -37,7 +37,12 @@ This is a one-off verification request, not a permanent new workflow/release gat
 ## Execution
 
 Current first candidate: CI47800092025, push/main,
-06d8973abfbda1557159a886f051f43cc6a3a3ce, IN_PROGRESS. It is not counted yet.
+06d8973abfbda1557159a886f051f43cc6a3a3ce: Macnative failed; manager canceled
+the still-running Linux job to obtain logs. Final statusCANCELLED:11jobSUCCESS,
+MacnativeFAILURE, LinuxnativeCANCELLED. Linuxcompletedfour adapters then waited
+in first Antigravity case for~22m49 without inner facts. Candidate is not counted;
+series0/3.
+TASK-034 investigates the native Channels first-check failure before another CI.
 Expected current selection:4840portabletests on each Mac job,4834 on each Linux
 job;12native cases per OS, plus existing lint/version/build checks.
 Freeze remote main while the series runs. Planning/results may be recorded
@@ -47,7 +52,7 @@ observation; no independent dispatch.
 
 | Sequence | Run | Event/attempt | Commit | Result |
 |---|---|---|---|---|
-| Candidate1 | 47800092025 | push/1 | 06d8973a | Pending |
+| Candidate1 (not counted) | 47800092025 | push/1 | 06d8973a | Macnative failed; manager cancellation |
 | Repeat2 | — | — | — | Not started |
 | Repeat3 | — | — | — | Not started |
 

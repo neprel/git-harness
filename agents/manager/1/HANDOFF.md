@@ -2550,3 +2550,23 @@ FREEZE remoteMAIN/source/config/pins; localtask/planning/resultcommitsONLY
 untilseriescomplete, no metadata push merelytocauseextraCI. No newworkflow/
 collector/deadlines/nativehost/publish. Agentsreadonlywatch, ONLYmanager
 dispatch; originalreviewerconfirmsall3. Userapprovalalreadygiven/noACKwait.
+
+
+### CURRENT — TASK0330/3; TASK034 firstChannelscheck + neededLinuxphasefacts
+
+Candidate47800092025 exact06d FAILEDnativeMac; managerCANCELLEDremainingLinux
+10:53UTC. Final11jobsSUCCESS/MacnativeFAIL/Linuxcancel. All6portable4840M4834L
+0FES/>85branch verified. Macnative11P1F: controller866firstCorecheck(expected0)
+raisesat457 NONZERO BEFOREtimer/message/MAIN(0); actualexit/JSON/stderrnotretained
+publiclythoughprivatecli recordhasit. NativeMetadataidentitymatches/idle,
+types_okfalsebecauseoptionalprocStartabsent MAYbevalidonDarwin, notcauseproof.
+TASK034assigneddeveloper/reviewer fordocumentedselection-not-readinesssnapshot
+assumption proof/minimalreadinesswait+boundedactualexit/checkprojection. No
+Native/code/runtime/workflowchangesbeforeproof/review. Originalownerstrict.
+Linuxraw/tmp/task033-ci478000-linux-job.log54869B: Codex1/Claude3/OC4/Pi1PASS
+thenFIRSTAgyisolation10:30:19.742→cancel10:53:08.486, noresult/cyclenotreached.
+Original4reportartifact16053135741 verifiedbydeveloper. InnerstateUNKNOWN.
+Before nextCI needminimalcurrentcase/phase recoverableoncancel inEXISTINGreport
+(no newpipeline/PIDbroker/timeouts). Coordinating034scopewithexecutorfirst;
+noextraNative/fullCI or guessedLinuxsemanticfix. TASK033series0/3/norepeats,
+remotemain06dfrozen untilcoherentreviewedsourcefix, newsource=>newseries.

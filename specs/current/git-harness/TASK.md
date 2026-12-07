@@ -24,6 +24,8 @@ capture correction using the existing helper. Both historical Linux inner causes
 remain unknown; healthy-controller waits are not claimed fixed. All 32 tasks are
 done. TASK-033 is assigned to manager/1 for the owner-requested three consecutive
 full CI passes on one unchanged reviewed commit, with reviewer/1 verification.
+Candidate47800092025 failed; series0/3. TASK-034 is assigned to inspect native
+Channels initial readiness and retain the actual check outcome before a new CI.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 
@@ -56,6 +58,8 @@ graph TD
   A31 --> A32
   A33["TASK-033: Repeat complete CI on unchanged commit"]
   A32 --> A33
+  A34["TASK-034: Verify Channels startup readiness"]
+  A32 --> A34
   A17["TASK-017: Implement isolated test foundation"]
   A18["TASK-018: Implement GitHub CI and release workflows"]
   A19["TASK-019: Complete Git Harness rename"]

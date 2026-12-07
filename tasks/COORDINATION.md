@@ -9,7 +9,9 @@ d616b43a; TASK-031 original Darwin exit observation at7b88223f; TASK-032 exited
 tracer/file-capture correction at51e8a1a0. All32implementation tasks are done.
 TASK-033 is assigned to manager/1 for three sequential full CI passes on one
 unchanged commit, per the owner. Current candidate47800092025/exact06d8973a is
-in progress; two further full dispatches only follow success. Remote main stays
+failedMacnative; series0/3. TASK-034 is assigned to developer/1 for the native
+Channels first-check assumption and minimal actual-result projection. Two further
+full dispatches only follow a complete success. Remote main stays
 frozen for the series; no peer dispatch/push. 1.0.0 remains published.
 Historical Linux inner causes remain unknown; no speculative cause/fix is claimed.
 
