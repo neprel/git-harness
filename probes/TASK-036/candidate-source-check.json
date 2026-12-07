@@ -1,0 +1,14 @@
+{
+  "baseline": "d308de764928a284c7435d96303e5241ff0cbcbe",
+  "baseline_checkpoint": "f95067b0",
+  "baseline_step_sha256": "1d0745175ca512048ce3d666bd9e3e79e4f03bbdf0b1b583459b2dd842108fef",
+  "candidate_step_sha256": "a3e0e0a53346716aab646b8a167998b555d4dd3c13622296700899afb277c3a4",
+  "only_linux_run_step_changed": true,
+  "undoing_only_approved_route_recovers_baseline_exactly": true,
+  "bash_syntax_pass": true,
+  "owned_containers_remaining": 0,
+  "native_execution": false,
+  "workflow_file_sha256": "cf4eedee13ca0c1e0f33b618988ec981a3e84d2353449bc2bbbc56bd3d326ab9",
+  "probe_sha256": "7a1602ce72e45c07d3cc69b28a87caccf8b6a752d05bbbbf47159cf0a7fd13f6",
+  "source_commit": "c1d7793f"
+}

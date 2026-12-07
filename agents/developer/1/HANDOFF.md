@@ -1,3 +1,18 @@
+# CURRENT: TASK-036 sourcec1d7793f submitted to original reviewer/1
+
+Baselineprobecheckpointf95067b0 ordinaryDocker demonstrates late-copy modeledgap;
+manager-approved same-reportdirectorybind correctionc1d7793f. Sameartifact and
+case filenames, exit/failure/cleanup/isolation/normalfinalwriter retained. No
+Native/harness/inference/newCI/push/timeinflation. ActualGitHubsignals, whether
+historicalstubexisted, and innerLinuxhang stillUNKNOWN. See taskreview queue
+TASK036 and probes/TASK-036/README.md. Eight ordinary0/7/TERM/missing-file controls
+and180focusedtestsP; source reversal/Bashsyntax/Ruff pass; actionlintunavailable.
+TASK035 independentlyaccepted879d344d, source8e3991de; no Macbehaviorfix claimed.
+TASK033 notachieved: d308first2CIwholepasses, thirdMacAgy stop5 fail +LinuxMANAGER
+cancel (notnaturaltestfailure). LICENSEfac6... preserved; no newrun authorized.
+Originalreviewer/1 mustaccept036. Gitcommitsuse checked --only ownedpaths and
+coordinatedindexwindow. Earlierhandoffsectionsbelowarehistorical.
+
 # CURRENT: TASK-035 source8e3991de submitted to original reviewer/1
 
 TASK035 adds onlyclosednumericCLIerrorcategory at existingAgycallfailureboundary:
