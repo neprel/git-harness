@@ -13,10 +13,17 @@ existing artifact directory, avoiding late copy. New exact9b942f89 pushed by
 manager, automatic CI47830425859 verified push/head. Linux job146667537179 failed
 report writes EACCES after ALL12 payload cases passed; upload nofiles. Mac still
 runs. Ordinary Darwin Docker proof missed Linux ownership/mode compatibility;
-actual historical UID/mode unmeasured. TASK-037 is now sole developer work:
-ordinary Linux permissions reproduction and minimal existing-directory correction,
-preserving container UID/caps/isolation/all timing and functional behavior.
-Original reviewer retained; no native runs, new CI or push before acceptance.
+actual historical UID/mode unmeasured. Manager canceled Mac after~34min;
+final run CANCELLED, Linux FAILURE, Mac CANCELLED,11othersSUCCESS.
+TASK-037 is independently accepted at33f2b3da/sourceee52449f: existingreports
+chmod0777, actual controlled Linux owner/capability old-red/new-green controls,
+UID/caps/isolation/timing preserved. Manager selects next reviewed candidate;
+next push is HELD: recovered Mac Claude Channels testcase actually failed before
+cancellation. Normal native0 then validated timerexit event/nonzero decodedstatus
+assertion; actual value unretained. TASK-038 is sole developer assignment for actual signed timer exit status
+through existing numeric failure facts, preserving assert0/event/wait/order;
+ordinary Python0/7/signal tests only. No behavioral fix/native/replay yet. Agy/cycle reports absent, innercauseunknown.
+Do not erase actual Claude failure behind canceled job status. No peer push/CI.
 
 TASK-033 remains manager work, new series0/3. Prior successes stay historical.
 Root cause of old Mac stop and Linux hang remains unknown. Reviewer owns minimal

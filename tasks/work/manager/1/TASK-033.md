@@ -58,7 +58,7 @@ observation; no independent dispatch.
 | First success | [47812149141](https://github.com/neprel/git-harness/actions/runs/47812149141) | push/1 | d308de764928a284c7435d96303e5241ff0cbcbe | All 13 jobs successful; independently confirmed by reviewer/1 |
 | Repeat2 | [47815309535](https://github.com/neprel/git-harness/actions/runs/47815309535) | workflow_dispatch/1 | d308de764928a284c7435d96303e5241ff0cbcbe | All 13 jobs successful; independently confirmed by reviewer/1 |
 | Repeat3 | [47818605267](https://github.com/neprel/git-harness/actions/runs/47818605267) | workflow_dispatch/1 | d308de764928a284c7435d96303e5241ff0cbcbe | Mac Native failed; manager canceled remaining Linux Native; remaining 11 jobs successful |
-| New candidate | [47830425859](https://github.com/neprel/git-harness/actions/runs/47830425859) | push/1 | 9b942f89f7ecb79cf9bf9d2a26a4cd9f1907cda2 | Linux report writes failed EACCES after all12 payload cases passed; Mac running; series 0/3 |
+| New candidate | [47830425859](https://github.com/neprel/git-harness/actions/runs/47830425859) | push/1 | 9b942f89f7ecb79cf9bf9d2a26a4cd9f1907cda2 | Linux report writes failed EACCES after all12 payload cases passed; manager canceled Mac; series 0/3 |
 
 ## Review
 
@@ -141,3 +141,24 @@ compatibility. Exact historical host UID/mode are unmeasured. TASK-037 is assign
 for ordinary Linux permission reproduction and the smallest existing-directory
 correction, preserving container capabilities/isolation. Mac jobs continue;
 no new run before independent acceptance. This is no native-hang cause claim.
+
+Manager canceled already-failed CI47830425859 after Mac remained active ~34min.
+Direct final API: run CANCELLED, Mac Native CANCELLED, Linux Native FAILURE,
+11 other jobs SUCCESS. Mac cancellation is not a natural Mac failure or proof
+of its inner cause. TASK-037 is independently accepted at33f2b3da/sourceee52449f:
+existing reports directory chmod0777 fixes demonstrated Linux owner/capability
+write denial while preserving writer UID, capabilities, isolation and deadlines.
+Controlled owner1001/1002 old-red/new-green proofs do not measure historical
+runner IDs. Manager selects the next coherent reviewed CI candidate at0/3.
+
+Additional Mac evidence recovered before the next push: artifact16068075126 has
+four adapter reports, Codex1P/Claude2P1F/OpenCode4P/Pi1P (8P1F). Claude Channels
+failed at13:37:24 UTC, BEFORE manager cancellation. controller951 asserted normal
+native exit0; controller953 called original timer observer, which validated the
+known-PID exit event then failed channel_darwin.py57 decoded status==0. Actual
+nonzero timer status was not retained. This is different from TASK-031's absent
+immediate event. Metadata-missing snapshots are not a proven cause. Antigravity
+and cycle reports absent; Agy selected after Pi ended13:41:05, no inner result
+before cancellation13:59:56. Next push is held for read-only diagnosis; no native
+replay or behavioral fix authorized. Job CANCELLED does not erase earlier actual
+Claude testcase failure.

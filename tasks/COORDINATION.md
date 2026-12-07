@@ -18,9 +18,15 @@ TASK-036 is independently accepted at350e54b3 for direct existing-report
 visibility through the existing artifact directory (sourcec1d7793f), verified
 with ordinary Docker payloads. Historical stop category and Linux hang cause
 remain unknown. New CI47830425859/exact9b942f89 failed Linux report writes with
-EACCES after all12 payload cases passed; Mac continues. TASK-037 is assigned to
-developer/1 for the smallest demonstrated existing-directory permission fix and
-ordinary Linux ownership regression. New series0/3. No peer
+EACCES after all12 payload cases passed; manager canceled remaining Mac after
+~34minutes. TASK-037 is independently accepted at33f2b3da/sourceee52449f for
+existing-directory permissions, verified on actual controlled Linux ownership.
+No native runtime/UID/capability/timing change. Recovered Mac evidence also shows
+Claude Channels testcase failed before cancellation: native exit0, original timer
+exit event validated but decoded timer status nonzero/unretained. Next candidate
+is held; TASK-038 is sole developer work for actual signed timer status in the
+existing failure report, preserving all event and zero-exit assertions. No
+behavioral fix is authorized; series0/3, previous heads stay historical. No peer
 dispatch/push. 1.0.0 remains published.
 Historical Linux inner causes remain unknown; no speculative cause/fix is claimed.
 

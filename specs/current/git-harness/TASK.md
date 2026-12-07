@@ -34,8 +34,13 @@ for existing-report recovery via the artifact directory, verified with ordinary
 Docker payloads. Historical native causes remain unknown. Manager selects the
 next coherent full CI candidate; a new three-pass series starts at0/3.
 CI47830425859 failed Linux report writes with EACCES after all12 payload cases
-passed. TASK-037 is assigned for a demonstrated directory-permission correction
-and ordinary Linux ownership regression; native/root-cause claims stay qualified.
+passed; manager canceled remaining Mac. TASK-037 is independently accepted at
+33f2b3da/sourceee52449f for existing-directory permissions and actual ordinary
+Linux ownership controls. Recovered Mac Claude Channels testcase failed before
+cancellation on original timer nonzero exit after normal native exit0; actual
+timer status unretained. TASK-038 is assigned to retain that actual signed status
+through existing failure facts, preserving all assertions. Next candidate held at0/3;
+native/root-cause claims stay qualified.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 
@@ -76,6 +81,8 @@ graph TD
   A34 --> A36
   A37["TASK-037: Correct Linux report write permissions"]
   A36 --> A37
+  A38["TASK-038: Retain original Claude timer exit status"]
+  A31 --> A38
   A17["TASK-017: Implement isolated test foundation"]
   A18["TASK-018: Implement GitHub CI and release workflows"]
   A19["TASK-019: Complete Git Harness rename"]
