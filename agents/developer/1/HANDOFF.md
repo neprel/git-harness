@@ -1,3 +1,20 @@
+# CURRENT: TASK040 source48f719c5 submitted to original reviewer/1
+
+Dependency039accepted96405390 beforeimplementation. Ownerapproved narrowtestonly
+ClaudecontrolledEnd0/6 conditionalfullhistory/cleanup/identity; defaulthelper0only,
+otherstatuses/signalsstillfail. Actualstatusretained;6=>exit_zeroFalse. Runtime
+unchanged. OCsameexistingcontroller-return incompletewrite now5boundedactual
+result/forcedflags/exits; no newroute/collector/processwait/audit modification.
+Final183focusedP inclactualordinaryDarwin0/6/7/SIGTERMdefault+controlled andevery
+functionalproof0/6negative, OCastproducerbranches/unknown/privacy/overwrite.
+Broader1781P before7additionalfinalOCcontrols(nowin183). Ruff/format8/sourceAST/
+diffP. Seeprobes/TASK-040/README.md andreview/reviewer/1/TASK-040.md; acceptance
+pending. NoNative/inference/Docker/CI/retry/push/deadline/runtime/workflow/pinchange;
+LICENSEfac6...preserved. Noactiveexecutorcommands/resources/watchers. Queuesempty.
+CI47839909697 exact5814 historicalFAILURE/series0 remains, causesUNKNOWN; newfacts
+arefutureobservations, notLinuxhangfix norretroactiveMacproof. ManagerownsnextCI.
+Gitcoordinatedchecked--only exactownedpaths. Earlierentriesbelowarehistorical.
+
 # CURRENT: TASK039 probee8d05975 submitted to original reviewer/1
 
 Actualordinaryowner+CLI/worker/TimerRuntime.initialize/tick/stop control5casesP:
