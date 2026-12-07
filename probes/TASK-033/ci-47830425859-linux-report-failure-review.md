@@ -38,3 +38,7 @@ Manager subsequently reported canceling the already-failed run with Mac still
 active after approximately34minutes. Final API/report recovery is pending at
 this checkpoint. Cancellation must remain separate from a natural Mac failure;
 no Mac inner cause is inferred. Manager owns the next CI disposition.
+
+Final recovery is now recorded in [final review](ci-47830425859-final-review.md):
+run/Mac CANCELLED, Linux FAILURE,11jobs SUCCESS. A Claude testcase failed before
+cancellation; see original report and exact assertion assessment.
