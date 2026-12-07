@@ -1,0 +1,43 @@
+{
+  "run": 47788606508,
+  "head": "aa41e54956ef0446c9155f9dcc140e6acbd9cfb2",
+  "conclusion": "cancelled by manager after macOS native failure",
+  "linux_job": 146524955177,
+  "macos_job": 146524954609,
+  "files": {
+    "linux-job.log": {
+      "bytes": 54389,
+      "sha256": "f97bc3083c0889ef4d0bacf044ebe1bd77f1e021c164d3937832736a1595c790"
+    },
+    "linux-reports.zip": {
+      "bytes": 1092,
+      "sha256": "b790e3c3995ef4430003c3e64d55ef487714464cece2fa1e05e822a4f452bbb4"
+    },
+    "macos-native-job.log": {
+      "bytes": 42049,
+      "sha256": "673e0ef44689bf37d78b57794e4e3ff2d7633c270e43aa4e67763ce224bacadb"
+    },
+    "macos-claude-result.json": {
+      "bytes": 3855,
+      "sha256": "69af74cbc804e68c6577067d42bdaa4c590a59f76a048685de8aec07d4ce038b"
+    },
+    "delayed-exit-red.log": {
+      "bytes": 24755,
+      "sha256": "8ff0567cff2bfe40f2a701d77c9cb5b1b95288dc6a97f998400a187cda15f2fa"
+    },
+    "focused-green.log": {
+      "bytes": 181,
+      "sha256": "7a45536d5a4b6a20fad312687dbb8fd4ccfc800ad4031004f06f8328124748ea"
+    }
+  },
+  "source": {
+    "works/tests/native/claude/channel_darwin.py": {
+      "bytes": 4089,
+      "sha256": "22e5eaae005e1ba491910f826136cc552c48d34885d0472ba3badb10c61da400"
+    },
+    "works/tests/unit/test_claude_darwin_native_fixture.py": {
+      "bytes": 8708,
+      "sha256": "9465540c31737f7b57ae09a1d1d5d04d91ca7f6f2c94879f8d11296c9a60975d"
+    }
+  }
+}

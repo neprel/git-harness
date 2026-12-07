@@ -1,0 +1,585 @@
+FFFFFFFFF..FF..........                                                  [100%]
+=================================== FAILURES ===================================
+_______ test_only_exact_positive_original_timer_status_is_evidence[None] _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104821350>
+change = None
+
+    @pytest.mark.parametrize(
+        "change",
+        [None, "absent", "pid", "filter", "error", "no_exit", "no_status", "nonzero", "signal"],
+    )
+    def test_only_exact_positive_original_timer_status_is_evidence(monkeypatch, change):
+        queue = fake_queue(monkeypatch)
+        record = {"pid": 4321, "created_at": 123.25}
+        observer = channel_darwin.OriginalTimerExit(record)
+        event = SimpleNamespace(
+            ident=4321, filter=-5, flags=0, fflags=0x80000000 | channel_darwin.NOTE_EXITSTATUS, data=0
+        )
+        if change == "pid":
+            event.ident += 1
+        elif change == "filter":
+            event.filter = -1
+        elif change == "error":
+            event.flags = 0x4000
+        elif change == "no_exit":
+            event.fflags = channel_darwin.NOTE_EXITSTATUS
+        elif change == "no_status":
+            event.fflags = 0x80000000
+        elif change == "nonzero":
+            event.data = 7 << 8
+        elif change == "signal":
+            event.data = 15
+        queue.events = [] if change == "absent" else [event]
+        if change:
+            with pytest.raises(AssertionError):
+                observer.observed()
+        else:
+            assert observer.observed() == {
+                **record,
+                "exit": 0,
+                "method": "known-PID Darwin NOTE_EXITSTATUS",
+                "before_fixture_cleanup": True,
+            }
+>       assert queue.calls[-1] == (None, 1, None)
+E       assert (None, 1, 0) == (None, 1, None)
+E         
+E         At index 2 diff: 0 != None
+E         Use -v to get more diff
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_darwin_native_fixture.py:86: AssertionError
+______ test_only_exact_positive_original_timer_status_is_evidence[absent] ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x102e1a650>
+change = 'absent'
+
+    @pytest.mark.parametrize(
+        "change",
+        [None, "absent", "pid", "filter", "error", "no_exit", "no_status", "nonzero", "signal"],
+    )
+    def test_only_exact_positive_original_timer_status_is_evidence(monkeypatch, change):
+        queue = fake_queue(monkeypatch)
+        record = {"pid": 4321, "created_at": 123.25}
+        observer = channel_darwin.OriginalTimerExit(record)
+        event = SimpleNamespace(
+            ident=4321, filter=-5, flags=0, fflags=0x80000000 | channel_darwin.NOTE_EXITSTATUS, data=0
+        )
+        if change == "pid":
+            event.ident += 1
+        elif change == "filter":
+            event.filter = -1
+        elif change == "error":
+            event.flags = 0x4000
+        elif change == "no_exit":
+            event.fflags = channel_darwin.NOTE_EXITSTATUS
+        elif change == "no_status":
+            event.fflags = 0x80000000
+        elif change == "nonzero":
+            event.data = 7 << 8
+        elif change == "signal":
+            event.data = 15
+        queue.events = [] if change == "absent" else [event]
+        if change:
+            with pytest.raises(AssertionError):
+                observer.observed()
+        else:
+            assert observer.observed() == {
+                **record,
+                "exit": 0,
+                "method": "known-PID Darwin NOTE_EXITSTATUS",
+                "before_fixture_cleanup": True,
+            }
+>       assert queue.calls[-1] == (None, 1, None)
+E       assert (None, 1, 0) == (None, 1, None)
+E         
+E         At index 2 diff: 0 != None
+E         Use -v to get more diff
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_darwin_native_fixture.py:86: AssertionError
+_______ test_only_exact_positive_original_timer_status_is_evidence[pid] ________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103259b50>
+change = 'pid'
+
+    @pytest.mark.parametrize(
+        "change",
+        [None, "absent", "pid", "filter", "error", "no_exit", "no_status", "nonzero", "signal"],
+    )
+    def test_only_exact_positive_original_timer_status_is_evidence(monkeypatch, change):
+        queue = fake_queue(monkeypatch)
+        record = {"pid": 4321, "created_at": 123.25}
+        observer = channel_darwin.OriginalTimerExit(record)
+        event = SimpleNamespace(
+            ident=4321, filter=-5, flags=0, fflags=0x80000000 | channel_darwin.NOTE_EXITSTATUS, data=0
+        )
+        if change == "pid":
+            event.ident += 1
+        elif change == "filter":
+            event.filter = -1
+        elif change == "error":
+            event.flags = 0x4000
+        elif change == "no_exit":
+            event.fflags = channel_darwin.NOTE_EXITSTATUS
+        elif change == "no_status":
+            event.fflags = 0x80000000
+        elif change == "nonzero":
+            event.data = 7 << 8
+        elif change == "signal":
+            event.data = 15
+        queue.events = [] if change == "absent" else [event]
+        if change:
+            with pytest.raises(AssertionError):
+                observer.observed()
+        else:
+            assert observer.observed() == {
+                **record,
+                "exit": 0,
+                "method": "known-PID Darwin NOTE_EXITSTATUS",
+                "before_fixture_cleanup": True,
+            }
+>       assert queue.calls[-1] == (None, 1, None)
+E       assert (None, 1, 0) == (None, 1, None)
+E         
+E         At index 2 diff: 0 != None
+E         Use -v to get more diff
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_darwin_native_fixture.py:86: AssertionError
+______ test_only_exact_positive_original_timer_status_is_evidence[filter] ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10360a360>
+change = 'filter'
+
+    @pytest.mark.parametrize(
+        "change",
+        [None, "absent", "pid", "filter", "error", "no_exit", "no_status", "nonzero", "signal"],
+    )
+    def test_only_exact_positive_original_timer_status_is_evidence(monkeypatch, change):
+        queue = fake_queue(monkeypatch)
+        record = {"pid": 4321, "created_at": 123.25}
+        observer = channel_darwin.OriginalTimerExit(record)
+        event = SimpleNamespace(
+            ident=4321, filter=-5, flags=0, fflags=0x80000000 | channel_darwin.NOTE_EXITSTATUS, data=0
+        )
+        if change == "pid":
+            event.ident += 1
+        elif change == "filter":
+            event.filter = -1
+        elif change == "error":
+            event.flags = 0x4000
+        elif change == "no_exit":
+            event.fflags = channel_darwin.NOTE_EXITSTATUS
+        elif change == "no_status":
+            event.fflags = 0x80000000
+        elif change == "nonzero":
+            event.data = 7 << 8
+        elif change == "signal":
+            event.data = 15
+        queue.events = [] if change == "absent" else [event]
+        if change:
+            with pytest.raises(AssertionError):
+                observer.observed()
+        else:
+            assert observer.observed() == {
+                **record,
+                "exit": 0,
+                "method": "known-PID Darwin NOTE_EXITSTATUS",
+                "before_fixture_cleanup": True,
+            }
+>       assert queue.calls[-1] == (None, 1, None)
+E       assert (None, 1, 0) == (None, 1, None)
+E         
+E         At index 2 diff: 0 != None
+E         Use -v to get more diff
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_darwin_native_fixture.py:86: AssertionError
+______ test_only_exact_positive_original_timer_status_is_evidence[error] _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10360a9c0>
+change = 'error'
+
+    @pytest.mark.parametrize(
+        "change",
+        [None, "absent", "pid", "filter", "error", "no_exit", "no_status", "nonzero", "signal"],
+    )
+    def test_only_exact_positive_original_timer_status_is_evidence(monkeypatch, change):
+        queue = fake_queue(monkeypatch)
+        record = {"pid": 4321, "created_at": 123.25}
+        observer = channel_darwin.OriginalTimerExit(record)
+        event = SimpleNamespace(
+            ident=4321, filter=-5, flags=0, fflags=0x80000000 | channel_darwin.NOTE_EXITSTATUS, data=0
+        )
+        if change == "pid":
+            event.ident += 1
+        elif change == "filter":
+            event.filter = -1
+        elif change == "error":
+            event.flags = 0x4000
+        elif change == "no_exit":
+            event.fflags = channel_darwin.NOTE_EXITSTATUS
+        elif change == "no_status":
+            event.fflags = 0x80000000
+        elif change == "nonzero":
+            event.data = 7 << 8
+        elif change == "signal":
+            event.data = 15
+        queue.events = [] if change == "absent" else [event]
+        if change:
+            with pytest.raises(AssertionError):
+                observer.observed()
+        else:
+            assert observer.observed() == {
+                **record,
+                "exit": 0,
+                "method": "known-PID Darwin NOTE_EXITSTATUS",
+                "before_fixture_cleanup": True,
+            }
+>       assert queue.calls[-1] == (None, 1, None)
+E       assert (None, 1, 0) == (None, 1, None)
+E         
+E         At index 2 diff: 0 != None
+E         Use -v to get more diff
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_darwin_native_fixture.py:86: AssertionError
+_____ test_only_exact_positive_original_timer_status_is_evidence[no_exit] ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104898f50>
+change = 'no_exit'
+
+    @pytest.mark.parametrize(
+        "change",
+        [None, "absent", "pid", "filter", "error", "no_exit", "no_status", "nonzero", "signal"],
+    )
+    def test_only_exact_positive_original_timer_status_is_evidence(monkeypatch, change):
+        queue = fake_queue(monkeypatch)
+        record = {"pid": 4321, "created_at": 123.25}
+        observer = channel_darwin.OriginalTimerExit(record)
+        event = SimpleNamespace(
+            ident=4321, filter=-5, flags=0, fflags=0x80000000 | channel_darwin.NOTE_EXITSTATUS, data=0
+        )
+        if change == "pid":
+            event.ident += 1
+        elif change == "filter":
+            event.filter = -1
+        elif change == "error":
+            event.flags = 0x4000
+        elif change == "no_exit":
+            event.fflags = channel_darwin.NOTE_EXITSTATUS
+        elif change == "no_status":
+            event.fflags = 0x80000000
+        elif change == "nonzero":
+            event.data = 7 << 8
+        elif change == "signal":
+            event.data = 15
+        queue.events = [] if change == "absent" else [event]
+        if change:
+            with pytest.raises(AssertionError):
+                observer.observed()
+        else:
+            assert observer.observed() == {
+                **record,
+                "exit": 0,
+                "method": "known-PID Darwin NOTE_EXITSTATUS",
+                "before_fixture_cleanup": True,
+            }
+>       assert queue.calls[-1] == (None, 1, None)
+E       assert (None, 1, 0) == (None, 1, None)
+E         
+E         At index 2 diff: 0 != None
+E         Use -v to get more diff
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_darwin_native_fixture.py:86: AssertionError
+____ test_only_exact_positive_original_timer_status_is_evidence[no_status] _____
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104899250>
+change = 'no_status'
+
+    @pytest.mark.parametrize(
+        "change",
+        [None, "absent", "pid", "filter", "error", "no_exit", "no_status", "nonzero", "signal"],
+    )
+    def test_only_exact_positive_original_timer_status_is_evidence(monkeypatch, change):
+        queue = fake_queue(monkeypatch)
+        record = {"pid": 4321, "created_at": 123.25}
+        observer = channel_darwin.OriginalTimerExit(record)
+        event = SimpleNamespace(
+            ident=4321, filter=-5, flags=0, fflags=0x80000000 | channel_darwin.NOTE_EXITSTATUS, data=0
+        )
+        if change == "pid":
+            event.ident += 1
+        elif change == "filter":
+            event.filter = -1
+        elif change == "error":
+            event.flags = 0x4000
+        elif change == "no_exit":
+            event.fflags = channel_darwin.NOTE_EXITSTATUS
+        elif change == "no_status":
+            event.fflags = 0x80000000
+        elif change == "nonzero":
+            event.data = 7 << 8
+        elif change == "signal":
+            event.data = 15
+        queue.events = [] if change == "absent" else [event]
+        if change:
+            with pytest.raises(AssertionError):
+                observer.observed()
+        else:
+            assert observer.observed() == {
+                **record,
+                "exit": 0,
+                "method": "known-PID Darwin NOTE_EXITSTATUS",
+                "before_fixture_cleanup": True,
+            }
+>       assert queue.calls[-1] == (None, 1, None)
+E       assert (None, 1, 0) == (None, 1, None)
+E         
+E         At index 2 diff: 0 != None
+E         Use -v to get more diff
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_darwin_native_fixture.py:86: AssertionError
+_____ test_only_exact_positive_original_timer_status_is_evidence[nonzero] ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1035ffe30>
+change = 'nonzero'
+
+    @pytest.mark.parametrize(
+        "change",
+        [None, "absent", "pid", "filter", "error", "no_exit", "no_status", "nonzero", "signal"],
+    )
+    def test_only_exact_positive_original_timer_status_is_evidence(monkeypatch, change):
+        queue = fake_queue(monkeypatch)
+        record = {"pid": 4321, "created_at": 123.25}
+        observer = channel_darwin.OriginalTimerExit(record)
+        event = SimpleNamespace(
+            ident=4321, filter=-5, flags=0, fflags=0x80000000 | channel_darwin.NOTE_EXITSTATUS, data=0
+        )
+        if change == "pid":
+            event.ident += 1
+        elif change == "filter":
+            event.filter = -1
+        elif change == "error":
+            event.flags = 0x4000
+        elif change == "no_exit":
+            event.fflags = channel_darwin.NOTE_EXITSTATUS
+        elif change == "no_status":
+            event.fflags = 0x80000000
+        elif change == "nonzero":
+            event.data = 7 << 8
+        elif change == "signal":
+            event.data = 15
+        queue.events = [] if change == "absent" else [event]
+        if change:
+            with pytest.raises(AssertionError):
+                observer.observed()
+        else:
+            assert observer.observed() == {
+                **record,
+                "exit": 0,
+                "method": "known-PID Darwin NOTE_EXITSTATUS",
+                "before_fixture_cleanup": True,
+            }
+>       assert queue.calls[-1] == (None, 1, None)
+E       assert (None, 1, 0) == (None, 1, None)
+E         
+E         At index 2 diff: 0 != None
+E         Use -v to get more diff
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_darwin_native_fixture.py:86: AssertionError
+______ test_only_exact_positive_original_timer_status_is_evidence[signal] ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10487c5f0>
+change = 'signal'
+
+    @pytest.mark.parametrize(
+        "change",
+        [None, "absent", "pid", "filter", "error", "no_exit", "no_status", "nonzero", "signal"],
+    )
+    def test_only_exact_positive_original_timer_status_is_evidence(monkeypatch, change):
+        queue = fake_queue(monkeypatch)
+        record = {"pid": 4321, "created_at": 123.25}
+        observer = channel_darwin.OriginalTimerExit(record)
+        event = SimpleNamespace(
+            ident=4321, filter=-5, flags=0, fflags=0x80000000 | channel_darwin.NOTE_EXITSTATUS, data=0
+        )
+        if change == "pid":
+            event.ident += 1
+        elif change == "filter":
+            event.filter = -1
+        elif change == "error":
+            event.flags = 0x4000
+        elif change == "no_exit":
+            event.fflags = channel_darwin.NOTE_EXITSTATUS
+        elif change == "no_status":
+            event.fflags = 0x80000000
+        elif change == "nonzero":
+            event.data = 7 << 8
+        elif change == "signal":
+            event.data = 15
+        queue.events = [] if change == "absent" else [event]
+        if change:
+            with pytest.raises(AssertionError):
+                observer.observed()
+        else:
+            assert observer.observed() == {
+                **record,
+                "exit": 0,
+                "method": "known-PID Darwin NOTE_EXITSTATUS",
+                "before_fixture_cleanup": True,
+            }
+>       assert queue.calls[-1] == (None, 1, None)
+E       assert (None, 1, 0) == (None, 1, None)
+E         
+E         At index 2 diff: 0 != None
+E         Use -v to get more diff
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_darwin_native_fixture.py:86: AssertionError
+___ test_actual_ordinary_python_status_is_not_inferred_from_nonchild_wait[0] ___
+
+status = 0
+
+    @pytest.mark.darwin_kernel
+    @pytest.mark.parametrize("status", [0, 7])
+    def test_actual_ordinary_python_status_is_not_inferred_from_nonchild_wait(status):
+        process = subprocess.Popen(
+            [
+                sys.executable,
+                "-I",
+                "-B",
+                "-c",
+                "import sys; print('ready',flush=True); assert sys.stdin.buffer.read(1)==b'x'; "
+                "raise SystemExit(int(sys.argv[1]))",
+                str(status),
+            ],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        observer = None
+        try:
+            assert select.select([process.stdout], [], [])[0]
+            assert process.stdout.readline() == b"ready\n"
+            observer = channel_darwin.OriginalTimerExit(
+                {"pid": process.pid, "created_at": psutil.Process(process.pid).create_time()}
+            )
+            queue = observer.queue
+            observing = threading.Event()
+    
+            def control(changes, count, timeout):
+                if timeout is None:
+                    observing.set()
+                    return queue.control(changes, count, timeout)
+                # The old instantaneous poll sees no event while the child is still
+                # held at stdin; publish that completed read before releasing it.
+                events = queue.control(changes, count, timeout)
+                observing.set()
+                return events
+    
+            observer.queue = SimpleNamespace(control=control, close=queue.close)
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                result = pool.submit(observer.observed)
+                try:
+                    observing.wait()
+                    assert process.poll() is None
+                finally:
+                    process.communicate(b"x")
+                assert process.returncode == status
+                if status:
+                    with pytest.raises(AssertionError, match="zero status"):
+                        result.result()
+                else:
+>                   assert result.result()["exit"] == 0
+                           ^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_darwin_native_fixture.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py:449: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/concurrent/futures/thread.py:58: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <tests.native.claude.channel_darwin.OriginalTimerExit object at 0x10487cd70>
+
+    def observed(self):
+        # Read only after normal Native exit, before fixture-forced cleanup.
+        # A missing status is unknown, never a successful exit or extra wait.
+        events = self.queue.control(None, 1, 0)
+>       assert len(events) == 1, "original timer exit was not positively observed"
+               ^^^^^^^^^^^^^^^^
+E       AssertionError: original timer exit was not positively observed
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/native/claude/channel_darwin.py:50: AssertionError
+___ test_actual_ordinary_python_status_is_not_inferred_from_nonchild_wait[7] ___
+
+status = 7
+
+    @pytest.mark.darwin_kernel
+    @pytest.mark.parametrize("status", [0, 7])
+    def test_actual_ordinary_python_status_is_not_inferred_from_nonchild_wait(status):
+        process = subprocess.Popen(
+            [
+                sys.executable,
+                "-I",
+                "-B",
+                "-c",
+                "import sys; print('ready',flush=True); assert sys.stdin.buffer.read(1)==b'x'; "
+                "raise SystemExit(int(sys.argv[1]))",
+                str(status),
+            ],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        observer = None
+        try:
+            assert select.select([process.stdout], [], [])[0]
+            assert process.stdout.readline() == b"ready\n"
+            observer = channel_darwin.OriginalTimerExit(
+                {"pid": process.pid, "created_at": psutil.Process(process.pid).create_time()}
+            )
+            queue = observer.queue
+            observing = threading.Event()
+    
+            def control(changes, count, timeout):
+                if timeout is None:
+                    observing.set()
+                    return queue.control(changes, count, timeout)
+                # The old instantaneous poll sees no event while the child is still
+                # held at stdin; publish that completed read before releasing it.
+                events = queue.control(changes, count, timeout)
+                observing.set()
+                return events
+    
+            observer.queue = SimpleNamespace(control=control, close=queue.close)
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                result = pool.submit(observer.observed)
+                try:
+                    observing.wait()
+                    assert process.poll() is None
+                finally:
+                    process.communicate(b"x")
+                assert process.returncode == status
+                if status:
+>                   with pytest.raises(AssertionError, match="zero status"):
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError: Regex pattern did not match.
+E                     Expected regex: 'zero status'
+E                     Actual message: 'original timer exit was not positively observed'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_darwin_native_fixture.py:153: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_claude_darwin_native_fixture.py::test_only_exact_positive_original_timer_status_is_evidence[None]
+FAILED tests/unit/test_claude_darwin_native_fixture.py::test_only_exact_positive_original_timer_status_is_evidence[absent]
+FAILED tests/unit/test_claude_darwin_native_fixture.py::test_only_exact_positive_original_timer_status_is_evidence[pid]
+FAILED tests/unit/test_claude_darwin_native_fixture.py::test_only_exact_positive_original_timer_status_is_evidence[filter]
+FAILED tests/unit/test_claude_darwin_native_fixture.py::test_only_exact_positive_original_timer_status_is_evidence[error]
+FAILED tests/unit/test_claude_darwin_native_fixture.py::test_only_exact_positive_original_timer_status_is_evidence[no_exit]
+FAILED tests/unit/test_claude_darwin_native_fixture.py::test_only_exact_positive_original_timer_status_is_evidence[no_status]
+FAILED tests/unit/test_claude_darwin_native_fixture.py::test_only_exact_positive_original_timer_status_is_evidence[nonzero]
+FAILED tests/unit/test_claude_darwin_native_fixture.py::test_only_exact_positive_original_timer_status_is_evidence[signal]
+FAILED tests/unit/test_claude_darwin_native_fixture.py::test_actual_ordinary_python_status_is_not_inferred_from_nonchild_wait[0]
+FAILED tests/unit/test_claude_darwin_native_fixture.py::test_actual_ordinary_python_status_is_not_inferred_from_nonchild_wait[7]
+11 failed, 12 passed in 0.46s

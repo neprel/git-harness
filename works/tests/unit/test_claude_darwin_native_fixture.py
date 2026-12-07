@@ -4,6 +4,8 @@ import copy
 import select
 import subprocess
 import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 
 import psutil
@@ -81,7 +83,7 @@ def test_only_exact_positive_original_timer_status_is_evidence(monkeypatch, chan
             "method": "known-PID Darwin NOTE_EXITSTATUS",
             "before_fixture_cleanup": True,
         }
-    assert queue.calls[-1] == (None, 1, 0)
+    assert queue.calls[-1] == (None, 1, None)
     subscription = queue.calls[0][0]
     assert len(subscription) == 1 and subscription[0].ident == record["pid"]
     assert subscription[0].fflags == 0x80000000 | channel_darwin.NOTE_EXITSTATUS
@@ -125,13 +127,33 @@ def test_actual_ordinary_python_status_is_not_inferred_from_nonchild_wait(status
         observer = channel_darwin.OriginalTimerExit(
             {"pid": process.pid, "created_at": psutil.Process(process.pid).create_time()}
         )
-        process.communicate(b"x")
-        assert process.returncode == status
-        if status:
-            with pytest.raises(AssertionError, match="zero status"):
-                observer.observed()
-        else:
-            assert observer.observed()["exit"] == 0
+        queue = observer.queue
+        observing = threading.Event()
+
+        def control(changes, count, timeout):
+            if timeout is None:
+                observing.set()
+                return queue.control(changes, count, timeout)
+            # The old instantaneous poll sees no event while the child is still
+            # held at stdin; publish that completed read before releasing it.
+            events = queue.control(changes, count, timeout)
+            observing.set()
+            return events
+
+        observer.queue = SimpleNamespace(control=control, close=queue.close)
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            result = pool.submit(observer.observed)
+            try:
+                observing.wait()
+                assert process.poll() is None
+            finally:
+                process.communicate(b"x")
+            assert process.returncode == status
+            if status:
+                with pytest.raises(AssertionError, match="zero status"):
+                    result.result()
+            else:
+                assert result.result()["exit"] == 0
     finally:
         if observer is not None:
             observer.close()

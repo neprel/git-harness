@@ -44,9 +44,10 @@ class OriginalTimerExit:
             raise
 
     def observed(self):
-        # Read only after normal Native exit, before fixture-forced cleanup.
-        # A missing status is unknown, never a successful exit or extra wait.
-        events = self.queue.control(None, 1, 0)
+        # Await the original worker after normal Native exit, before fixture
+        # cleanup. Only its positive exit event is evidence; the CI job watchdog
+        # handles a genuinely missing event without an extra fixture deadline.
+        events = self.queue.control(None, 1, None)
         assert len(events) == 1, "original timer exit was not positively observed"
         event = events[0]
         assert event.ident == self.pid and event.filter == select.KQ_FILTER_PROC
