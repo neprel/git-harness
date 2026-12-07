@@ -24,10 +24,12 @@ capture correction using the existing helper. Both historical Linux inner causes
 remain unknown; healthy-controller waits are not claimed fixed. All 32 tasks are
 done. TASK-033 is assigned to manager/1 for the owner-requested three consecutive
 full CI passes on one unchanged reviewed commit, with reviewer/1 verification.
-Candidate47800092025 failed; series0/3. TASK-034 is independently accepted at
+Candidate47800092025 failed. TASK-034 is independently accepted at
 7ace28c1 for native Channels readiness and bounded actual-outcome/incomplete-phase
-observations. A new coherent normal CI candidate is selected; two further full
-runs follow only after complete success on the unchanged candidate commit.
+observations. Exact d308de76 passed CI47812149141 and CI47815309535 completely;
+third CI47818605267 failed Mac Antigravity stop with exit5. The three-consecutive
+goal remains incomplete. TASK-035 is assigned to developer/1 for the missing
+actual error-code observation; no behavioral fix or further CI is authorized yet.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 
@@ -62,6 +64,8 @@ graph TD
   A32 --> A33
   A34["TASK-034: Native readiness and interrupted progress"]
   A32 --> A34
+  A35["TASK-035: Retain actual Antigravity stop error"]
+  A34 --> A35
   A17["TASK-017: Implement isolated test foundation"]
   A18["TASK-018: Implement GitHub CI and release workflows"]
   A19["TASK-019: Complete Git Harness rename"]

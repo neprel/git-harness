@@ -21,7 +21,7 @@ This is a one-off verification request, not a permanent new workflow/release gat
 
 ## Acceptance criteria
 
-- [ ] First obtain a complete successful CI run, with all13requiredjobs and their
+- [x] First obtain a complete successful CI run, with all13requiredjobs and their
   portable/native checks passing; no missing/failed/skipped/canceled gate.
 - [ ] Execute two further complete fresh runs sequentially using existing CI
   workflow_dispatch, on the same commit and unchanged configuration/pins. Manager
@@ -55,9 +55,9 @@ observation; no independent dispatch.
 | Sequence | Run | Event/attempt | Commit | Result |
 |---|---|---|---|---|
 | Candidate1 (not counted) | 47800092025 | push/1 | 06d8973a | Macnative failed; manager cancellation |
-| Candidate2 | [47812149141](https://github.com/neprel/git-harness/actions/runs/47812149141) | push/1 | d308de764928a284c7435d96303e5241ff0cbcbe | Queued, not counted |
-| Repeat2 | — | — | — | Not started |
-| Repeat3 | — | — | — | Not started |
+| First success | [47812149141](https://github.com/neprel/git-harness/actions/runs/47812149141) | push/1 | d308de764928a284c7435d96303e5241ff0cbcbe | All 13 jobs successful; independently confirmed by reviewer/1 |
+| Repeat2 | [47815309535](https://github.com/neprel/git-harness/actions/runs/47815309535) | workflow_dispatch/1 | d308de764928a284c7435d96303e5241ff0cbcbe | All 13 jobs successful; independently confirmed by reviewer/1 |
+| Repeat3 | [47818605267](https://github.com/neprel/git-harness/actions/runs/47818605267) | workflow_dispatch/1 | d308de764928a284c7435d96303e5241ff0cbcbe | Mac Native failed; manager canceled remaining Linux Native; remaining 11 jobs successful |
 
 ## Review
 
@@ -70,3 +70,41 @@ Manager selected and pushed exactd308de764928a284c7435d96303e5241ff0cbcbe
 CI47812149141 event/head verified; this is the current candidate. Freeze remote
 main at d308de76 during verification. Subsequent full manual dispatches must use
 that unchanged remote head; local metadata commits are not a new CI target.
+
+First full success: all six portable reports independently verified: 4873 tests
+per Mac job and 4867 per Linux job, zero failures/errors/skips, branch coverage
+85.6132–85.7039%. Both Linux and Mac Native completed all 12 cases successfully
+per OS, with final complete reports and zero failures/errors/skips. Reviewer/1
+independently confirmed all 13 jobs successful. Series is 1/3. Manager verified
+remote main still d308de764928a284c7435d96303e5241ff0cbcbe and intends to dispatch
+fresh full repeat 2 through existing ci.yml on that unchanged remote head.
+
+Repeat 2 dispatched once by manager; command exited 0 and returned run
+47815309535. Actual workflow_dispatch event, attempt 1 and exact frozen head
+verified after dispatch. No source/configuration/pin changes or pushes.
+
+Repeat 2 completed successfully. Reviewer/1 independently confirmed all 13 jobs,
+six portable reports with expected counts and coverage, and all 12 native cases
+per OS with complete reports and zero failures/errors/skips. Series is 2/3.
+An observer API TCP timeout required reconnecting the same read-only watch;
+there was no CI/test retry. Remote main remains the frozen d308de76. Manager
+intends one fresh full final repeat 3 through existing ci.yml on that same head;
+no other run is active.
+
+Final repeat 3 dispatched once by manager: command exited 0, returned run
+47818605267. Actual workflow_dispatch event, attempt 1 and exact frozen head
+verified after dispatch. No source/configuration/pin changes or pushes.
+
+Repeat 3 failed Mac Native job 146627032360 after 21m12s. Manager directly
+confirmed the failed job and remaining Linux Native job 146627031969 still
+running. All six portable jobs and existing version/lint jobs succeeded. The
+three-consecutive-success objective is not achieved; preserve the first two
+successes as historical evidence. No further dispatch before diagnosis. Reviewer
+owns minimal failure reports/logs; developer reuses caches for read-only
+diagnosis. Manager then canceled the failed run after Linux remained active for
+26+ minutes. Final direct GitHub state: run CANCELLED, Linux job CANCELLED,
+Mac job FAILURE, 11 other jobs SUCCESS. Linux cancellation is not a natural test
+failure. Reviewer recovers existing last-observed-phase evidence. TASK-035 is
+assigned for the missing actual stop error-code observation only; neither a
+behavioral fix nor another hosted run is authorized yet.
+

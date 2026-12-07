@@ -1,5 +1,27 @@
 # Git Harness manager handoff
 
+## Current status — 2026-12-07, third repetition failed
+
+This section supersedes older status sections below. Owner requests three full
+consecutive CI passes on one unchanged reviewed commit. Exact remote main
+`d308de764928a284c7435d96303e5241ff0cbcbe` passed 47812149141 and 47815309535;
+third 47818605267 failed Mac Antigravity delivery: public stop returned 5,
+actual error category unretained. Other 11 Mac native cases passed. Manager
+canceled remaining Linux after 26+ minutes; final run/Linux CANCELLED, Mac FAILURE,
+11 other jobs SUCCESS. Three-consecutive goal is unmet; do not dispatch again yet.
+Reviewer owns existing Linux phase/log recovery and Mac evidence in
+`/tmp/task033-review-ci-47818605267/`. Last observed phase cannot prove root cause.
+
+TASK-035 is assigned to developer/1 for minimal actual CLI error-code projection
+at existing Antigravity call() failure boundary plus focused distinction/privacy
+checks. No behavioral fix, idle wait, retry, timeout increase, runtime/workflow/
+pin changes, native run, inference or CI authorized. Original reviewer reviews.
+TASK-033 stays with manager and incomplete; preserve prior successes/failures.
+Manager owns all dispatch/cancellation/push. Keep current metadata local until
+review/next coherent source selection. Owner AGENTS.md/LICENSE and all untracked
+peer artifacts must remain untouched. Native communication only; current peer
+identities unchanged. Current task files and root instructions are authoritative.
+
 ## CURRENT: Claudeboundedstartup+Timeoutfacts actual47174001945 running
 
 CoherentSOURCEACCEPT9abd+0bb/93560932 explicit4b5f8810ae33f0332ebe8679608f58d358574bad

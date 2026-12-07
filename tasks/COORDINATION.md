@@ -6,14 +6,16 @@ Manager: manager/1. Updated: 2026-12-07.
 
 TASK-029 documentation is accepted at18b15841; TASK-030 fixture corrections at
 d616b43a; TASK-031 original Darwin exit observation at7b88223f; TASK-032 exited
-tracer/file-capture correction at51e8a1a0. All32implementation tasks are done.
+tracer/file-capture correction at51e8a1a0. TASK-034 is independently accepted
+at7ace28c1 for readiness and existing-report interrupted phase facts.
 TASK-033 is assigned to manager/1 for three sequential full CI passes on one
-unchanged commit, per the owner. Current candidate47800092025/exact06d8973a is
-failedMacnative; series0/3. TASK-034 is independently accepted at7ace28c1
-(source0b131c37) for readiness and existing-report interrupted phase facts. Manager
-selects one new coherent candidate. Two further
-full dispatches only follow a complete success. Remote main stays
-frozen for the series; no peer dispatch/push. 1.0.0 remains published.
+unchanged commit, per the owner. Exact d308de76 passed CI47812149141 and
+CI47815309535 completely; third CI47818605267 failed Mac Antigravity stop with
+exit5. Three consecutive successes are not achieved. Manager canceled remaining
+Linux after26+minutes to recover phase evidence. TASK-035 is assigned to
+developer/1 for the missing actual stop error-code observation only; no behavior
+fix is justified yet. No further CI dispatch before diagnosis and independent
+acceptance. No peer dispatch/push. 1.0.0 remains published.
 Historical Linux inner causes remain unknown; no speculative cause/fix is claimed.
 
 Current task files and specifications are authoritative. Earlier coordination
