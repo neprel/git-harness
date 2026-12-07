@@ -1,62 +1,25 @@
 # Implementation graph
 
-All 28 release tasks are independently accepted. TASK-016 was accepted at 890ce2b8
-after publication of `git-harness 1.0.0`: exact-commit CI 47522825603 and
-Release 47524966710 passed, and the public wheel/sdist and clean installation
-were independently verified. The release tag `v1.0.0` points to
-`fb58d681d99ea7d0ae147cf4567ad5671873393c`.
+All 40 tasks are independently accepted. [TASK-033](../../../tasks/done/manager/TASK-033.md)
+was independently accepted at `f6ae358a` and records the owner's completed
+three-run verification: CI 47918486902,
+47922774739 and 47926376114 each passed all 13 jobs sequentially on unchanged
+`cae85889c59e2ccaabb12f69ffacdea8e876bf2a`. Full portable and native reports
+were independently verified; earlier failed candidates remain in task/probe
+history. No active implementation or additional CI is pending.
 
-TASK-028 accepts Linux/macOS parity in its recorded pins and modes. CHANGE-010
-and CHANGE-011 are synchronized and archived. Earlier evidence retains its
-original scope; no universal native pairwise support claim is added.
+`git-harness 1.0.0` was published after TASK-016 acceptance 890ce2b8, CI 47522825603
+and Release 47524966710. Tag v1.0.0 points to
+`fb58d681d99ea7d0ae147cf4567ad5671873393c`. This verification does not publish
+another release.
 
-Post-release TASK-029 is independently accepted at 18b15841: the
-[CLI reference](../../../works/docs/cli.md) and related documentation were verified
-against the code, actual parser/help and isolated tests;
-no product behavior or release version changed in this documentation update.
-TASK-030 is independently accepted at d616b43a for controlled Claude fixture
-time and failure on known early Antigravity exit. The historical CI47775672633
-inner cause remains unknown; the narrow native reproduction passed.
-TASK-031 is independently accepted at 7b88223f for
-waiting on the original Darwin worker exit without instantaneous ordering.
-TASK-032 is independently accepted at 51e8a1a0 for an exited-tracer/stdio error
-capture correction using the existing helper. Both historical Linux inner causes
-remain unknown; healthy-controller waits are not claimed fixed. All 32 tasks are
-done. TASK-033 is assigned to manager/1 for the owner-requested three consecutive
-full CI passes on one unchanged reviewed commit, with reviewer/1 verification.
-Candidate47800092025 failed. TASK-034 is independently accepted at
-7ace28c1 for native Channels readiness and bounded actual-outcome/incomplete-phase
-observations. Exact d308de76 passed CI47812149141 and CI47815309535 completely;
-third CI47818605267 failed Mac Antigravity stop with exit5. The three-consecutive
-goal remains incomplete. TASK-035 source8e3991de is independently accepted for
-actual error-code observation only. TASK-036 is independently accepted at350e54b3
-for existing-report recovery via the artifact directory, verified with ordinary
-Docker payloads. Historical native causes remain unknown. Manager selects the
-next coherent full CI candidate; a new three-pass series starts at0/3.
-CI47830425859 failed Linux report writes with EACCES after all12 payload cases
-passed; manager canceled remaining Mac. TASK-037 is independently accepted at
-33f2b3da/sourceee52449f for existing-directory permissions and actual ordinary
-Linux ownership controls. Recovered Mac Claude Channels testcase failed before
-cancellation on original timer nonzero exit after normal native exit0; actual
-timer status unretained. TASK-038 independently accepted at3971e50d/sourcec83e7c57
-retains actual signed status through existing failure facts, preserving all
-assertions. Manager selects next reviewed candidate at0/3;
-native/root-cause claims stay qualified.
-CI47839909697 failed Mac Channels original timer exit+6 after native0;
-Linux hit existing110min job watchdog with OC controller-return incomplete.
-TASK-039 independently accepted96405390 for ordinary-process lifecycle ordering
-and reuse of existing tracer evidence. Owner approved fixture-only Claude0/6
-conditional full End/cleanup/history proof. TASK-040 is independently accepted
-at10cee78f/source48f719c5 for that correction and bounded OC same-marker cleanup
-facts, with runtime/waits/audit unchanged. Manager selects next coherent reviewed
-candidate; TASK-033 stays0/3.
-
-Current completion checkpoint: owner-requested three-run series is3/3 on
-exactcae85889c59e2ccaabb12f69ffacdea8e876bf2a. CI47918486902,47922774739 and
-47926376114 each completed all13jobs successfully; full portable/native reports
-independently verified. TASK-033 submitted to original reviewer/1 for formal
-acceptance; no further implementation/CI/publication work is pending here.
-Earlier paragraphs retain the prior failed candidate history.
+TASK-028 accepts Linux/macOS parity in its recorded pins and modes; CHANGE-010
+and CHANGE-011 are synchronized and archived. TASK-029's accepted
+[CLI reference](../../../works/docs/cli.md) documents actual command behavior.
+Later verification corrections preserve product runtime and tested native pins;
+FEATURE-011 R7 records the owner's fixture-only Claude End clarification.
+Earlier evidence retains its original scope; no universal native pairwise support
+claim is added.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 
