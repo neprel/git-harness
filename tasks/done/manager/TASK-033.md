@@ -284,3 +284,23 @@ All failed earlier candidates and their qualified causes/cancellations remain
 above and in probes/TASK-033/. Records are local-only to preserve the tested
 remote SHA and avoid an unnecessary fourth automatic CI run. Submitted to
 original reviewer/1 for task acceptance, not self-approved.
+
+### Independent acceptance — reviewer/1, 2026-12-08
+
+Accepted executor submission `b262c9b2`; all four acceptance criteria verified.
+Three consecutive complete successes on exact
+`cae85889c59e2ccaabb12f69ffacdea8e876bf2a`:47918486902 push/1,47922774739
+and47926376114 fresh workflow_dispatch/1, each created after prior completion.
+All39required jobs successful; perrun6portable reports5022Mac/5010Linux,
+0failures/errors/skips/>85branch/exacthead,12passing nativecases perOS with six
+complete exit0reports and unchanged pins/Node/cycle clients. Head-filteredCIlist
+contains exactlythose3successes; remotehead unchanged. All54originalreport hashes
+verified. See [final independent review](../../../probes/TASK-033/cae85889-three-run-series-review.md)
+and individual receipts linked there.
+
+Failed attempts, causal/cancellation limits, old-head successes, executor identity,
+reviewer identity and dependency/history preserved. Same-run observer TCP reconnect
+was not aCI retry. No reviewer source/native/CI/push/publication; LICENSE and peer
+changes preserved. All observers ended. This completes the one-off3/3request, not
+a permanent new gate or universal stability guarantee. Task accepted and moved
+atomically without overwrite to done/manager.

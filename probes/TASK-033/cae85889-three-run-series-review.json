@@ -1,0 +1,52 @@
+{
+  "reviewer": "reviewer/1",
+  "task": "TASK-033",
+  "source_head": "cae85889c59e2ccaabb12f69ffacdea8e876bf2a",
+  "verified_full_successes": 3,
+  "required_full_successes": 3,
+  "sequence": [
+    {
+      "id": 47918486902,
+      "event": "push",
+      "run_attempt": 1,
+      "created_at": "2026-12-07T21:03:33Z",
+      "updated_at": "2026-12-07T21:24:11Z",
+      "head_sha": "cae85889c59e2ccaabb12f69ffacdea8e876bf2a",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47922774739,
+      "event": "workflow_dispatch",
+      "run_attempt": 1,
+      "created_at": "2026-12-07T21:25:43Z",
+      "updated_at": "2026-12-07T21:43:16Z",
+      "head_sha": "cae85889c59e2ccaabb12f69ffacdea8e876bf2a",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 47926376114,
+      "event": "workflow_dispatch",
+      "run_attempt": 1,
+      "created_at": "2026-12-07T21:44:58Z",
+      "updated_at": "2026-12-07T22:02:52Z",
+      "head_sha": "cae85889c59e2ccaabb12f69ffacdea8e876bf2a",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "exactly_three_runs_in_head_filtered_list": true,
+  "original_reports_verified": 54,
+  "all_jobs_successful": 39,
+  "configuration_and_pins_unchanged": true,
+  "sequential_fresh_dispatches": true,
+  "prior_failed_attempts_and_old_head_successes_preserved": true,
+  "no_product_or_workflow_change_during_series": true,
+  "scope": "one-off repeatability evidence, not a permanent gate or universal stability guarantee",
+  "executor": "manager/1",
+  "executor_submission": "b262c9b2",
+  "independent_acceptance": "accepted",
+  "accepted_on": "2026-12-08",
+  "task_final_path": "tasks/done/manager/TASK-033.md"
+}
