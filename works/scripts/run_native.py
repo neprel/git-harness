@@ -31,7 +31,7 @@ from tests.support.native_isolation import (  # noqa: E402
 from tests.support.workspace import Processes, Workspace  # noqa: E402
 
 
-def write_incomplete_report(path, case, phase, *, launch=None):
+def write_incomplete_report(path, case, phase):
     """Last observed stage only; this is never a test result or a cause."""
     phases = {
         "antigravity": {"pytest"},
@@ -44,14 +44,17 @@ def write_incomplete_report(path, case, phase, *, launch=None):
             "receiving-checkpoint",
             "controller-return",
         },
-        "opencode-cases": {
+        "opencode-family": {
             "configure",
-            "launch",
+            "backend-start",
             "registration",
             "readiness",
+            "timer",
+            "route",
             "message",
-            "message-observation",
+            "reply",
             "exit",
+            "cleanup",
             "controller-return",
         },
     }
@@ -64,21 +67,7 @@ def write_incomplete_report(path, case, phase, *, launch=None):
         or phase not in phases[case]
     ):
         return
-    if launch is not None and (
-        case != "opencode-cases"
-        or type(launch) is not str
-        or launch
-        not in {
-            "first-explicit",
-            "second-explicit",
-            "default-directory",
-            "custom-directory",
-        }
-    ):
-        return
     value = {"result": "incomplete", "case": case, "phase": phase}
-    if launch is not None:
-        value["launch"] = launch
     with suppress(OSError, ValueError, TypeError):
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)

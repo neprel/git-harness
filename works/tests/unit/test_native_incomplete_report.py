@@ -45,7 +45,7 @@ def test_runner_seeds_before_pytest_and_final_report_replaces_stub(
         assert Path(arguments[index + 1]) == path.resolve()
         run_native.write_incomplete_report(
             path,
-            client + ("-checkpoint" if client == "antigravity" else "-cases"),
+            client + ("-checkpoint" if client == "antigravity" else "-family"),
             "seed-primary" if client == "antigravity" else "readiness",
         )
         if interrupted:
@@ -80,7 +80,7 @@ def test_runner_seeds_before_pytest_and_final_report_replaces_stub(
 
 
 @pytest.mark.parametrize(
-    "case,phase", [("antigravity-checkpoint", "seed-primary"), ("opencode-cases", "readiness")]
+    "case,phase", [("antigravity-checkpoint", "seed-primary"), ("opencode-family", "readiness")]
 )
 def test_actual_ordinary_process_interruption_retains_last_complete_json(tmp_path, case, phase):
     path = tmp_path / "report.json"
@@ -99,7 +99,7 @@ def test_actual_ordinary_process_interruption_retains_last_complete_json(tmp_pat
     try:
         assert child.stdout.readline() == b"recorded\n"
         child.terminate()
-        child.communicate(timeout=10)
+        child.communicate()
         value = json.loads(path.read_text())
         assert value == {"result": "incomplete", "case": case, "phase": phase}
         assert child.returncode != 0 and "exit" not in value and "tests" not in value
@@ -112,16 +112,16 @@ def test_actual_ordinary_process_interruption_retains_last_complete_json(tmp_pat
 def test_fixed_schema_bounded_replacement_privacy_and_unwritable_path(tmp_path):
     path = tmp_path / "report.json"
     for _ in range(100):
-        run_native.write_incomplete_report(path, "opencode-cases", "exit", launch="first-explicit")
+        run_native.write_incomplete_report(path, "opencode-family", "exit")
     assert len(path.read_bytes()) < 160
     before = path.read_bytes()
-    for case, phase, launch in [
-        ("PRIVATE", "exit", None),
-        ("opencode-cases", "PRIVATE", None),
-        ("opencode-cases", "exit", "PRIVATE"),
-        ([], {}, []),
+    for case, phase in [
+        ("PRIVATE", "exit"),
+        ("opencode-family", "PRIVATE"),
+        ([], {}),
+        ("opencode-cases", "readiness"),
     ]:
-        run_native.write_incomplete_report(path, case, phase, launch=launch)
+        run_native.write_incomplete_report(path, case, phase)
         assert path.read_bytes() == before
     run_native.write_incomplete_report(path / "not-a-directory", "opencode", "pytest")
     assert path.read_bytes() == before

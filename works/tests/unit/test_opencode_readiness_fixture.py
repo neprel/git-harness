@@ -144,6 +144,8 @@ def test_actual_initial_prefix_waits_for_verified_available_busy_without_message
 
     def cli(arguments, *unused):
         calls.append(arguments)
+        if fixture == "family":
+            assert json.loads((tmp_path / "progress.json").read_text())["phase"] == "readiness"
         assert arguments == ["check", "--target", str(case.target.path), "--json"]
         return SimpleNamespace(
             returncode=5 if len(calls) == 1 else 0,
@@ -185,7 +187,7 @@ def test_actual_initial_prefix_waits_for_verified_available_busy_without_message
         wait_initial=wait_initial,
         cli=cli,
     )
-    if fixture == "cases":
+    if fixture == "family":
         from scripts.run_native import write_incomplete_report
 
         progress_function = next(
@@ -196,7 +198,6 @@ def test_actual_initial_prefix_waits_for_verified_available_busy_without_message
         namespace.update(
             progress_report=tmp_path / "progress.json",
             write_incomplete_report=write_incomplete_report,
-            label="first-explicit",
         )
         exec(
             compile(ast.Module(body=[progress_function], type_ignores=[]), str(source), "exec"),
@@ -205,10 +206,9 @@ def test_actual_initial_prefix_waits_for_verified_available_busy_without_message
     exec(compile(prefix, str(source), "exec"), namespace)
     assert len(calls) == 2
     binding.assert_called_once_with(case.target, data)
-    if fixture == "cases":
+    if fixture == "family":
         assert json.loads((tmp_path / "progress.json").read_text()) == {
             "result": "incomplete",
-            "case": "opencode-cases",
-            "phase": "readiness",
-            "launch": "first-explicit",
+            "case": "opencode-family",
+            "phase": "timer",
         }

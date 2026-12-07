@@ -20,7 +20,19 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
+from scripts.run_native import write_incomplete_report
 from tests.native.opencode.readiness import wait_initial
+
+progress_report = (
+    Path(sys.argv[sys.argv.index("--progress-report") + 1])
+    if "--progress-report" in sys.argv[2:]
+    else None
+)
+
+
+def progress(phase):
+    write_incomplete_report(progress_report, "opencode-family", phase)
+
 
 out = Path(os.environ["TASK013_EVIDENCE"])
 client = sys.argv[1]
@@ -120,6 +132,7 @@ def exercise(url, ids, target, environment):
     first_token = enrolled.owner.key.token
     first_endpoint = enrolled.responder
     caller = {**environment, "OPENCODE_PASSWORD": "unrelated-caller"}
+    progress("readiness")
     wait_initial(
         target,
         data,
@@ -127,6 +140,7 @@ def exercise(url, ids, target, environment):
         first,
         lambda: cli(["check", "--target", str(target.path), "--json"], caller),
     )
+    progress("timer")
     timer = cli(
         [
             "timer",
@@ -162,9 +176,11 @@ def exercise(url, ids, target, environment):
         check(target, a, caller)
 
     def message(text):
+        progress("message")
         result = cli(["message", "--target", str(target.path), text], caller)
         assert result.returncode == 0, (result.stdout, result.stderr)
         texts.append(text)
+        progress("reply")
         while api.busy(a, Path.cwd(), 3):
             assert not closed, "TUI ended before reply completion"
             time.sleep(0.05)
@@ -172,6 +188,7 @@ def exercise(url, ids, target, environment):
 
     same_family()
     message("ROOT_FAMILY_INITIAL_GRANDCHILD 世界")
+    progress("route")
     route("root", a, [a])
     same_family()
     background = request(url + "/api/session", {"title": "background-child", "parentID": a})[
@@ -180,9 +197,11 @@ def exercise(url, ids, target, environment):
     time.sleep(0.3)
     same_family()
     report["background_child_not_registered"] = background
+    progress("route")
     route("child", c, [a, c])
     same_family()
     message("ROOT_FAMILY_CHILD_DELIVERY")
+    progress("route")
     route("grandchild", d, [a, c, d])
     same_family()
     for sid in (c, d, background):
@@ -197,7 +216,9 @@ def exercise(url, ids, target, environment):
     ] == texts
     report["root_delivery_texts"] = texts
     report["children_have_no_user_input"] = True
+    progress("route")
     route("unrelated", b, [b])
+    progress("registration")
     while True:
         assert not closed, "TUI ended before registration transition"
         current = read_registration(target)
@@ -209,7 +230,9 @@ def exercise(url, ids, target, environment):
     assert current["agent_id"] != first_label and second.owner.key.token != first_token
     assert second.responder == first_endpoint and not read_workers(target, "timers")
     report["unrelated_root_new_owner_and_old_timer_clean"] = True
+    progress("route")
     route("return", a, [a])
+    progress("registration")
     while True:
         assert not closed, "TUI ended before registration transition"
         current = read_registration(target)
@@ -236,6 +259,7 @@ try:
         "GIT_HARNESS_DIR": "state",
         "GIT_HARNESS_FILE": "record",
     }
+    progress("configure")
     configured = cli(["config", "--harness", "opencode"], env)
     assert configured.returncode == 0, (configured.stdout, configured.stderr)
     fixture = Path.cwd() / ".opencode/plugins/family-fixture/tui.ts"
@@ -246,6 +270,7 @@ try:
         port = reserve.getsockname()[1]
     url = f"http://127.0.0.1:{port}"
     report["backend_url"] = url
+    progress("backend-start")
     server = subprocess.Popen(
         [client, "serve", "--stdio", "--hostname", "127.0.0.1", "--port", str(port)],
         env=env,
@@ -268,6 +293,7 @@ try:
     env["TASK013_FAMILY_IDS"] = json.dumps({"initial": [a, c, d]})
     report["sessions"] = {"root_a": a, "root_b": b, "child": c, "grandchild": d}
     target = Target(Path.cwd() / "state/record", Path.cwd())
+    progress("registration")
     pid, master = pty.fork()
     if pid == 0:
         os.execve(client, [client, "--server", url, "--session", d], env)
@@ -283,6 +309,7 @@ try:
         if not exercised and target.path.is_file():
             exercise(url, (a, b, c, d), target, env)
             exercised = True
+            progress("exit")
             exit_typed = len(transcript)
             os.write(master, b"/exit")
         if exit_typed is not None and b"/exit" in transcript[exit_typed:] and not entered:
@@ -306,6 +333,7 @@ except Exception as error:
     report["error"] = repr(error)
     report["traceback"] = traceback.format_exc()
 finally:
+    progress("cleanup")
     if pid and status is None:
         report["forced_tui"] = True
         with contextlib.suppress(ProcessLookupError):
@@ -334,6 +362,7 @@ finally:
         server.stdout.close()
     (out / "controller.json").write_text(json.dumps(report, indent=2) + "\n")
     (out / "tui.bin").write_bytes(transcript)
+progress("controller-return")
 print(json.dumps(report, indent=2))
 raise SystemExit(
     0

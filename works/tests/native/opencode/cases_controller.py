@@ -17,19 +17,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, os.environ["TASK013_TEST_ROOT"])
-from scripts.run_native import write_incomplete_report
 from tests.native.opencode.readiness import wait_initial
-
-progress_report = (
-    Path(sys.argv[sys.argv.index("--progress-report") + 1])
-    if "--progress-report" in sys.argv[2:]
-    else None
-)
-
-
-def progress(phase, label=None):
-    write_incomplete_report(progress_report, "opencode-cases", phase, launch=label)
-
 
 out = Path(os.environ["TASK013_EVIDENCE"])
 client = sys.argv[1]
@@ -122,7 +110,6 @@ def launch_case(label, cwd, argument, selected, names):
     target = Target(selected, cwd)
     record = {"label": label, "target": str(selected), "cwd": str(cwd)}
     report["cases"].append(record)
-    progress("launch", label)
     preview = cli(["run", "--target", str(argument), "--harness", "opencode", "--print"], env, cwd)
     assert preview.returncode == 0, (preview.stdout, preview.stderr)
     assert not target.path.exists() and not target.runtime_directory.exists()
@@ -164,7 +151,6 @@ def launch_case(label, cwd, argument, selected, names):
             else []
         )
 
-    progress("registration", label)
     native = wait_for(
         lambda: next((row for row in rows() if "pid" in row and "directory" in row), None)
     )
@@ -188,7 +174,6 @@ def launch_case(label, cwd, argument, selected, names):
     assert enrolled.owner.key.target == str(
         selected
     ) and enrolled.owner.key.launch_directory == str(cwd)
-    progress("readiness", label)
     wait_initial(
         target,
         data,
@@ -208,7 +193,6 @@ def launch_case(label, cwd, argument, selected, names):
     api = Client(Endpoint(connection["url"], password=connection["password"]), connection["pid"])
     wait_for(lambda: not api.busy(sid, cwd, 3))
     message = "LAUNCH_CORE_MESSAGE_" + label
-    progress("message", label)
     sent = cli(
         ["message", "--target", str(selected), message],
         {**env, "OPENCODE_PASSWORD": "unrelated-caller"},
@@ -223,11 +207,9 @@ def launch_case(label, cwd, argument, selected, names):
             if event.kind == EventKind.MESSAGE and event.role == Role.USER
         ]
 
-    progress("message-observation", label)
     wait_for(lambda: texts() == [text, message])
     wait_for(lambda: not api.busy(sid, cwd, 3))
     assert env == before and not any("error" in row for row in rows()), rows()
-    progress("exit", label)
     exit_tui()
     record["run_exit"] = os.waitstatus_to_exitcode(status)
     assert record["run_exit"] == 0
@@ -262,7 +244,6 @@ try:
     report["native_project_boundary"] = (
         "isolated Git root; same discovery fixture as earlier accepted public wiring"
     )
-    progress("configure")
     configured = cli(["config", "--harness", "opencode"], base, root)
     assert configured.returncode == 0, (configured.stdout, configured.stderr)
     fixture = root / ".opencode/plugins/aaa-launch-cases/tui.ts"
@@ -324,7 +305,6 @@ finally:
     (out / "controller.json").write_text(json.dumps(report, indent=2) + "\n")
     if master is not None:
         (out / "failed-case.tui.bin").write_bytes(transcript)
-progress("controller-return")
 print(json.dumps(report, indent=2))
 raise SystemExit(
     0

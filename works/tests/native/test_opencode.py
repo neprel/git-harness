@@ -131,7 +131,7 @@ def _exercise(request, monkeypatch, scenario):
                     str(client),
                     *(
                         ["--progress-report", str(progress)]
-                        if scenario == "cases" and progress
+                        if scenario == "family" and progress
                         else []
                     ),
                 ],
