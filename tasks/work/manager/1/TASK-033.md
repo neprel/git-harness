@@ -223,3 +223,10 @@ source assessment, no product changes. TASK-040 now assigned/eligible for the
 owner-approved exact fixture correction and manager-approved bounded OC cleanup
 facts at the same existing incomplete marker. Current FEATURE-011 R7 records the
 owner clarification directly. No native run or CI before independent acceptance.
+
+TASK-040 independently accepted10cee78f/source48f719c5: owner-approved fixture
+Claude0/6 with all original End/cleanup/history proof and default strictness,
+plus bounded actual OC same-marker facts. Runtime/workflow/waits/audit unchanged.
+Manager selects next coherent full candidate at0/3; prior successful runs do not
+transfer across heads. Reviewer must remain active through final result/report
+and notify failures promptly; a background process alone does not wake an agent.

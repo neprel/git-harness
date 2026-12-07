@@ -1,40 +1,31 @@
 # Git Harness manager handoff
 
-## Current status — 2026-12-07 20:22 UTC, completed CI failures
+## Current status — 2026-12-08, next reviewed CI candidate
 
-This section supersedes older status below. Owner requests three consecutive
-complete full CI passes on one unchanged reviewed SHA. NOT ACHIEVED, series0/3.
-Current remote main exact5814ae29b7ed04447f89b6671187c8734f172d41.
-CI47839909697 FINAL FAILURE:11jobsSUCCESS, MacNativeFAILURE, LinuxNativeCANCELLED.
-Mac native12cases=11P1F: Claude Channels normalnative0 then original validated
-worker exit event has actualdecodedstatus+6, assert0 fails. Errorcategory/cause
-unknown. Linux actualcheckannotation110min jobwatchdog, NOTmanagercancel.
-Reports Codex1P/Claude3P/OCvalidincomplete phasecontroller-return; latercasesabsent.
-Phase follows report/cleanup beforeprint/SystemExit, doesnotprove process/tracer/
-capture/pytestfinished orpass. Innerblockinglocationunknown.
+This section supersedes older status. Owner requires THREE consecutive complete
+full CI successes on ONE unchanged reviewed SHA, initial+two fresh sequential
+ci.yml manualdispatches, independentlyverified. Goal NOT achieved; newseries0/3.
+TASK-033 is only active task/manager1. Other tasks through040 independentlydone.
 
-Both existing peer sessions were idle with stale in-progress claims: background
-ghwatch does NOT wake agent. Manager missed completion until ownerstatusrequest;
-resumed both. They must remain active through finalfindings, no futureassumption
-ofbackgroundnotification. Reviewer owns minimalcache/logs, developer reuses:
-/tmp/task033-review-ci-47839909697 and -macos-native.log/-linux-native.log.
-All6portablepass4902M/4895L/0FES/branch85.6132–85.7039%.
+TASK040 accepted10cee78f/source48f719c5: owner explicitly approved fixture-only
+Claude timer0/6 conditional all original normal-native/identity/cleanup/history
+proof; default helperothercontextsstrict, actualsignedstatus6zeroFalse. Same-marker
+boundedactual OC cleanupfacts retainedinexistingincompletereport. Runtime/workflow/
+waits/pins/audit unchanged. No oldhangcause/fixclaim. Managerselects next coherent
+push/main candidate; freeze its remoteSHA during newthreepassseries. No pushes
+merelyforplanningmetadata. Onlymanagerpushes/dispatches/cancels.
 
-TASK035–038 accepted:8e3991de Agyerrorobs, c1d7793f directreport, ee52449f
-permission0777, c83e7c57 actualsignedtimerexit. Reportpermissions/recovery nowwork.
-No behavior/timing/nativepin change. Developer is READ-ONLY tracing timerexit6
-and OCphasewait; no fix/native/retry/push/newCI authorized before concreteproposal.
-TASK-039 independently accepted96405390: ordinaryowner/worker0/0/6/6/6,
-source assessment says zero-only is stronger fixture assumption, not productnorm.
-Owner explicitly approved fixture-only0/6 conditional ALL original End/history/
-cleanup/identity proof; FEATURE011R7 directlyclarified. TASK-040 is NOW sole
-active developer task: exact approved Claude test correction (defaulthelperother
-contextsstrict, truthfulsignedstatus) plus bounded actual OC result/forced/exits
-at SAME existing incomplete marker. No runtime/native/CI/push/deadline/framework
-changes. Original reviewer retained;040 eligible after039done verified.
-TASK-033 remains manager work and incomplete. Preserve all
-historical failures/successes and owner-dirty AGENTS.md/LICENSE/untrackedartifacts.
-Onlymanagerpushes/dispatches/cancels. NativeCodexmessaging, peerIDsunchanged.
+Previous5814ae29 CI47839909697 FINALFAILURE:MacClaude timeractual+6 afterNative0,
+Linux110minjobwatchdog/OCcontroller-return incomplete, other11jobsSUCCESS.
+Details/allpriorhistoryinTASK033/probes; no priorgreen transfers acrossheads.
+Ownerapprovedtestclarification alreadyrecordedF011R7; no morepermissionneeded.
+
+Monitoringlapse fixedbyexecution: reviewer SOLEstandardghwatch/artifactfetch and
+mustREMAINACTIVE through finalfindings; backgroundprocess doesNOTwakeidleagent.
+Developerreusescache/sourceassistance, no redundantwatchneeded. Notifyfirstfailure
+promptly; managerhandlesdisposition. No paidinference/ownerhostnativecalls.
+Preserveowner-dirtyAGENTS.md/LICENSE/alluntrackedpeerfiles. NativeCodexmessaging;
+peerIDsunchanged. Currenttasks/rootinstructionsauthoritative.
 
 
 ## CURRENT: Claudeboundedstartup+Timeoutfacts actual47174001945 running

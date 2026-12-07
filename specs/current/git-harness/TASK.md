@@ -46,8 +46,10 @@ CI47839909697 failed Mac Channels original timer exit+6 after native0;
 Linux hit existing110min job watchdog with OC controller-return incomplete.
 TASK-039 independently accepted96405390 for ordinary-process lifecycle ordering
 and reuse of existing tracer evidence. Owner approved fixture-only Claude0/6
-conditional full End/cleanup/history proof. TASK-040 implements that correction
-and bounded OC same-marker cleanup facts; no runtime change. TASK-033 stays0/3.
+conditional full End/cleanup/history proof. TASK-040 is independently accepted
+at10cee78f/source48f719c5 for that correction and bounded OC same-marker cleanup
+facts, with runtime/waits/audit unchanged. Manager selects next coherent reviewed
+candidate; TASK-033 stays0/3.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 

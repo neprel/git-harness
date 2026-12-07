@@ -1,43 +1,25 @@
 # Git Harness coordination
 
-Manager: manager/1. Updated: 2026-12-07.
+Manager: manager/1. Updated: 2026-12-08.
 
-## Current coordination — 2026-12-07
+## Current coordination — 2026-12-08
 
-TASK-029 documentation is accepted at18b15841; TASK-030 fixture corrections at
-d616b43a; TASK-031 original Darwin exit observation at7b88223f; TASK-032 exited
-tracer/file-capture correction at51e8a1a0. TASK-034 is independently accepted
-at7ace28c1 for readiness and existing-report interrupted phase facts.
-TASK-033 is assigned to manager/1 for three sequential full CI passes on one
-unchanged commit, per the owner. Exact d308de76 passed CI47812149141 and
-CI47815309535 completely; third CI47818605267 failed Mac Antigravity stop with
-exit5. Three consecutive successes are not achieved. Manager canceled remaining
-Linux after26+minutes; no Agy phase was recovered. TASK-035 is independently
-accepted at879d344d for actual stop error-code observation (source8e3991de).
-TASK-036 is independently accepted at350e54b3 for direct existing-report
-visibility through the existing artifact directory (sourcec1d7793f), verified
-with ordinary Docker payloads. Historical stop category and Linux hang cause
-remain unknown. New CI47830425859/exact9b942f89 failed Linux report writes with
-EACCES after all12 payload cases passed; manager canceled remaining Mac after
-~34minutes. TASK-037 is independently accepted at33f2b3da/sourceee52449f for
-existing-directory permissions, verified on actual controlled Linux ownership.
-No native runtime/UID/capability/timing change. Recovered Mac evidence also shows
-Claude Channels testcase failed before cancellation: native exit0, original timer
-exit event validated but decoded timer status nonzero/unretained. Next candidate
-is resolved for diagnostic selection: TASK-038 independently accepted at3971e50d/
-sourcec83e7c57 retains actual signed timer status through existing failure facts,
-preserving event and zero-exit assertions. No behavioral fix is claimed. Manager
-selects next reviewed candidate; series0/3, previous heads stay historical. No peer
-dispatch/push. 1.0.0 remains published.
-Current CI47839909697/exact5814ae29 finished FAILURE:11jobsSUCCESS,
-Mac Channels timer actual+6 after native0, Linux110min job-watchdog cancellation
-with valid OC controller-return incomplete report. No historical inner-cause
-claim. TASK-039 independently accepted96405390: ordinary owner/worker ordering
-0/0/6/6/6 and qualified OC source assessment. Owner approved fixture-only Claude
-0/6 conditional full cleanup/history proof; FEATURE-011 R7 clarified. TASK-040
-is sole developer work for that test correction plus bounded actual OC cleanup
-facts in the existing incomplete report. No runtime/native/CI/push authorized.
-Historical Linux inner causes remain unknown; no speculative cause/fix is claimed.
+TASK-033 is the only active task, assigned to manager/1 for three consecutive
+complete CI passes on one unchanged reviewed commit. The goal remains unmet.
+All other tasks through TASK-040 are independently accepted.
+
+Latest acceptance: TASK-040 at10cee78f/source48f719c5 implements the owner's
+fixture-only Claude0/6 clarification with all original End/cleanup/history proof,
+plus bounded actual OC cleanup facts in the existing incomplete report. Runtime,
+waits, native pins, audit and workflow unchanged. Historical causes stay unknown.
+
+Previous CI47839909697/exact5814ae29 failed Mac timer+6 and hit Linux110min job
+watchdog; all11 other jobs succeeded. TASK-033 retains full run/history/evidence.
+Manager selects a new coherent reviewed candidate, new series0/3. Only manager
+pushes/dispatches/cancels. Reviewer owns continuous active watch and minimal
+report fetch through final findings; developer reuses caches. Do not assume a
+background watcher wakes an idle agent. No peer source/pin/config change or push.
+1.0.0 remains published; this verification does not publish another release.
 
 Current task files and specifications are authoritative. Earlier coordination
 entries below are historical and do not reopen completed work or override current
