@@ -90,7 +90,14 @@ def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -
     facts["observation"] = {
         key: value
         for key, value in observation.items()
-        if re.fullmatch(r"[a-z_]{1,48}", key) and (isinstance(value, (int, bool)) or value is None)
+        if re.fullmatch(r"[a-z_]{1,48}", key)
+        and (isinstance(value, (int, bool)) or value is None)
+        and (
+            key != "original_timer_exit_status"
+            or value is None
+            or type(value) is int
+            and -255 <= value <= 255
+        )
     }
     if isinstance(observation.get("failed_command"), str) and observation["failed_command"] in {
         "config",

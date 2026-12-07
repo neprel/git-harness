@@ -162,6 +162,7 @@ def emit_claude_failure_facts(facts):
                     ("cli_operation", 11),
                     ("cli_expected_exit", 255),
                     ("cli_actual_exit", 255),
+                    ("original_timer_exit_status", 255),
                     ("mcp_option_one_count", 40),
                     ("mcp_option_two_count", 40),
                     ("mcp_option_three_count", 40),
@@ -181,7 +182,12 @@ def emit_claude_failure_facts(facts):
                         or type(number) is int
                         and (
                             -255
-                            if key in {"cli_expected_exit", "cli_actual_exit"}
+                            if key
+                            in {
+                                "cli_expected_exit",
+                                "cli_actual_exit",
+                                "original_timer_exit_status",
+                            }
                             else 0
                             if key
                             in {

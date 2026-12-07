@@ -6,6 +6,8 @@ import sys
 
 import psutil
 
+from tests.native.claude.failure_projection import observe
+
 # Public Darwin sys/event.h: request the wait status as well as NOTE_EXIT.
 # Python exposes NOTE_EXIT but does not expose NOTE_EXITSTATUS.
 NOTE_EXITSTATUS = 0x04000000
@@ -43,7 +45,7 @@ class OriginalTimerExit:
             self.queue.close()
             raise
 
-    def observed(self):
+    def observed(self, state=None):
         # Await the original worker after normal Native exit, before fixture
         # cleanup. Only its positive exit event is evidence; the CI job watchdog
         # handles a genuinely missing event without an extra fixture deadline.
@@ -54,6 +56,8 @@ class OriginalTimerExit:
         assert not event.flags & select.KQ_EV_ERROR
         assert event.fflags & select.KQ_NOTE_EXIT and event.fflags & NOTE_EXITSTATUS
         status = os.waitstatus_to_exitcode(event.data)
+        if state is not None:
+            observe(state, original_timer_exit_status=status)
         assert status == 0, "original timer did not exit normally with zero status"
         return {
             "pid": self.pid,

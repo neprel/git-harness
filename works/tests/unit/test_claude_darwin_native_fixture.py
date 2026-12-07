@@ -1,6 +1,7 @@
 """Portable refusal controls and ordinary-process Darwin exit observation only."""
 
 import copy
+import json
 import select
 import subprocess
 import sys
@@ -12,6 +13,8 @@ import psutil
 import pytest
 
 from tests.native.claude import channel_controller, channel_darwin
+from tests.support.native_isolation import record_failure
+from tests.unit.test_claude_failure_stdout import emit
 
 pytestmark = pytest.mark.unit
 
@@ -49,9 +52,21 @@ def fake_queue(monkeypatch):
 
 @pytest.mark.parametrize(
     "change",
-    [None, "absent", "pid", "filter", "error", "no_exit", "no_status", "nonzero", "signal"],
+    [
+        None,
+        "absent",
+        "pid",
+        "filter",
+        "error",
+        "no_exit",
+        "no_status",
+        "nonzero",
+        "signal",
+        "malformed",
+        "undecodable",
+    ],
 )
-def test_only_exact_positive_original_timer_status_is_evidence(monkeypatch, change):
+def test_only_exact_positive_original_timer_status_is_evidence(monkeypatch, tmp_path, change):
     queue = fake_queue(monkeypatch)
     record = {"pid": 4321, "created_at": 123.25}
     observer = channel_darwin.OriginalTimerExit(record)
@@ -72,17 +87,42 @@ def test_only_exact_positive_original_timer_status_is_evidence(monkeypatch, chan
         event.data = 7 << 8
     elif change == "signal":
         event.data = 15
+    elif change == "malformed":
+        event.data = "PRIVATE_PATH_OUTPUT"
+    elif change == "undecodable":
+        event.data = 0x7F
     queue.events = [] if change == "absent" else [event]
+    state = {}
     if change:
-        with pytest.raises(AssertionError):
-            observer.observed()
+        error = (
+            TypeError
+            if change == "malformed"
+            else ValueError
+            if change == "undecodable"
+            else AssertionError
+        )
+        with pytest.raises(error):
+            observer.observed(state)
     else:
-        assert observer.observed() == {
+        assert observer.observed(state) == {
             **record,
             "exit": 0,
             "method": "known-PID Darwin NOTE_EXITSTATUS",
             "before_fixture_cleanup": True,
         }
+    expected = {None: 0, "nonzero": 7, "signal": -15}
+    observation = state.get("failure_observation", {})
+    if change in expected:
+        assert observation == {"original_timer_exit_status": expected[change]}
+    else:
+        assert "original_timer_exit_status" not in observation
+    assert_status_report(
+        monkeypatch,
+        tmp_path,
+        state,
+        observation.get("original_timer_exit_status"),
+        present=change in expected,
+    )
     assert queue.calls[-1] == (None, 1, None)
     subscription = queue.calls[0][0]
     assert len(subscription) == 1 and subscription[0].ident == record["pid"]
@@ -104,8 +144,10 @@ def test_original_birth_must_still_be_alive_across_subscription(
 
 
 @pytest.mark.darwin_kernel
-@pytest.mark.parametrize("status", [0, 7])
-def test_actual_ordinary_python_status_is_not_inferred_from_nonchild_wait(status):
+@pytest.mark.parametrize("status", [0, 7, -15])
+def test_actual_ordinary_python_status_is_not_inferred_from_nonchild_wait(
+    monkeypatch, tmp_path, status
+):
     process = subprocess.Popen(
         [
             sys.executable,
@@ -121,6 +163,7 @@ def test_actual_ordinary_python_status_is_not_inferred_from_nonchild_wait(status
         stderr=subprocess.PIPE,
     )
     observer = None
+    state = {}
     try:
         assert select.select([process.stdout], [], [])[0]
         assert process.stdout.readline() == b"ready\n"
@@ -142,24 +185,78 @@ def test_actual_ordinary_python_status_is_not_inferred_from_nonchild_wait(status
 
         observer.queue = SimpleNamespace(control=control, close=queue.close)
         with ThreadPoolExecutor(max_workers=1) as pool:
-            result = pool.submit(observer.observed)
+            result = pool.submit(observer.observed, state)
             try:
                 observing.wait()
                 assert process.poll() is None
             finally:
-                process.communicate(b"x")
+                if status < 0:
+                    process.terminate()
+                    process.communicate()
+                else:
+                    process.communicate(b"x")
             assert process.returncode == status
             if status:
                 with pytest.raises(AssertionError, match="zero status"):
                     result.result()
             else:
                 assert result.result()["exit"] == 0
+        assert state["failure_observation"]["original_timer_exit_status"] == status
+        assert_status_report(monkeypatch, tmp_path, state, status)
     finally:
         if observer is not None:
             observer.close()
         if process.poll() is None:
             process.kill()
         process.communicate()
+
+
+def assert_status_report(monkeypatch, tmp_path, state, expected, *, present=True):
+    report = {"controller": {**state, "error_type": "AssertionError"}}
+    saved = record_failure(tmp_path / "case", "claude-channels", report)
+    raw = emit(monkeypatch, [saved])
+    public = json.loads(raw)["native_failure_facts"][0]["observation"]
+    persisted = json.loads((tmp_path / "native-failure.json").read_text())
+    assert persisted == saved
+    for observation in (saved["observation"], public):
+        if present:
+            assert "original_timer_exit_status" in observation
+            assert observation["original_timer_exit_status"] == expected
+        else:
+            assert "original_timer_exit_status" not in observation
+    assert b"PRIVATE" not in raw and "PRIVATE" not in json.dumps(saved)
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        None,
+        -255,
+        255,
+        True,
+        False,
+        -256,
+        256,
+        7.0,
+        "PRIVATE_PATH_OUTPUT",
+        {"private": "PRIVATE"},
+        [],
+    ],
+)
+def test_timer_exit_status_closed_type_range_and_privacy(monkeypatch, tmp_path, value):
+    state = {
+        "failure_observation": {"original_timer_exit_status": value},
+        "private": "PRIVATE_PATH_OUTPUT",
+    }
+    valid = value is None or type(value) is int and -255 <= value <= 255
+    assert_status_report(monkeypatch, tmp_path, state, value, present=valid)
+    # The independent stdout boundary must also reject malformed direct input.
+    raw = emit(
+        monkeypatch, [{"case": "claude-channels", "observation": state["failure_observation"]}]
+    )
+    observation = json.loads(raw)["native_failure_facts"][0]["observation"]
+    assert ("original_timer_exit_status" in observation) is valid
+    assert b"PRIVATE" not in raw
 
 
 def functional_state():
