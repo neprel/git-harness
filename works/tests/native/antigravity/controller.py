@@ -745,6 +745,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
             watch_stop_floor = timer_stop_floor = None
             while True:
                 frame = actor.frame()
+                assert actor.view.status is None, "Antigravity exited before the primary checkpoint"
                 assert not provider.refused.is_set()
                 if not actor.submission.get("submitted"):
                     if not frame:
@@ -987,6 +988,9 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                 regular_enabled = False
                 while True:
                     frame = actor.frame()
+                    assert actor.view.status is None, (
+                        "Antigravity exited before the receiving checkpoint"
+                    )
                     assert not provider.refused.is_set()
                     if not frame and not actor.submission.get("submitted"):
                         continue

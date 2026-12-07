@@ -1,0 +1,372 @@
+..FFFF                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_both_case_failure_reports_share_cached_provider_and_phase_facts[0-True] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x101e36d50>
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3805/test_both_case_failure_reports2')
+checkpoint = True, native_exit = 0
+
+    @pytest.mark.parametrize("checkpoint", [True, False])
+    @pytest.mark.parametrize("native_exit", [None, 0, 7])
+    def test_both_case_failure_reports_share_cached_provider_and_phase_facts(
+        monkeypatch, tmp_path, checkpoint, native_exit
+    ):
+        import os
+        from contextlib import contextmanager
+        from types import SimpleNamespace
+    
+        from tests.native.antigravity import controller
+    
+        frames = []
+    
+        @contextmanager
+        def fixture(*args, **kwargs):
+            yield SimpleNamespace(
+                server_port=1,
+                release_first=SimpleNamespace(set=lambda: None),
+                refused=SimpleNamespace(is_set=lambda: False),
+                main=1,
+                aux=1,
+                requests=[],
+                rejected=[],
+                written_turns={0},
+                failed_writes=set(),
+                last_refusal={},
+            )
+    
+        class Actor:
+            def __init__(self, root, binary, environment, cwd):
+                self.root, self.cwd, self.environment = root, cwd, environment
+                self.target = SimpleNamespace(path=cwd / ".sessions/chosen.json")
+                self.sid, self.reply_sources, self.watch_facts = "fixture", {}, {}
+                self.read_error, self.read_calls, self.read_result, self.read_events = 0, 0, 0, None
+                self.actions, self.submission = [], {}
+                self.view = SimpleNamespace(
+                    status=None,
+                    pid=os.getpid(),
+                    birth=1,
+                    renderer=SimpleNamespace(cursor=lambda: (0, 0)),
+                    close=lambda: False,
+                )
+    
+            def frame(self):
+                frames.append(self.view.status)
+                if native_exit is None:
+                    raise ValueError("PRIVATE_FRAME_FAILURE")
+                if self.view.status is not None:
+                    raise RuntimeError("completed native view was polled again")
+                self.view.status = native_exit
+                return ""
+    
+            def stops(self):
+                return []
+    
+        monkeypatch.setattr(controller.wire, "fixture", fixture)
+        monkeypatch.setattr(controller, "Actor", Actor)
+        monkeypatch.setattr(controller, "configure", lambda *args: None)
+        monkeypatch.setattr(controller, "call", lambda *args: SimpleNamespace(stdout="Git Harness"))
+        monkeypatch.setattr(controller, "workers", lambda *args: [])
+        monkeypatch.setattr(controller, "events", lambda *args: [])
+        monkeypatch.setattr(controller, "read_facts", lambda *args: {})
+        monkeypatch.setattr(controller.resource, "setrlimit", lambda *args: None)
+        monkeypatch.setattr(controller.shutil, "which", lambda *args, **kwargs: "/usr/bin/true")
+        clock = iter([10.0, 47.0, 55.0, 57.0])
+        monkeypatch.setattr(controller, "time", SimpleNamespace(monotonic=lambda: next(clock)))
+        root = tmp_path / "case"
+        assert (
+            controller.main(
+                root,
+                tmp_path / "unexecuted.data",
+                checkpoint_only=checkpoint,
+                delivery_only=not checkpoint,
+            )
+            == 1
+        )
+        report = json.loads((root / "evidence/controller.json").read_text())
+        facts = report["failure_observation"]
+>       assert report["error_type"] == ("ValueError" if native_exit is None else "AssertionError")
+E       AssertionError: assert 'RuntimeError' == 'AssertionError'
+E         
+E         - AssertionError
+E         + RuntimeError
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_acceptance_protocol.py:337: AssertionError
+_ test_both_case_failure_reports_share_cached_provider_and_phase_facts[0-False] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x102184c00>
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3805/test_both_case_failure_reports3')
+checkpoint = False, native_exit = 0
+
+    @pytest.mark.parametrize("checkpoint", [True, False])
+    @pytest.mark.parametrize("native_exit", [None, 0, 7])
+    def test_both_case_failure_reports_share_cached_provider_and_phase_facts(
+        monkeypatch, tmp_path, checkpoint, native_exit
+    ):
+        import os
+        from contextlib import contextmanager
+        from types import SimpleNamespace
+    
+        from tests.native.antigravity import controller
+    
+        frames = []
+    
+        @contextmanager
+        def fixture(*args, **kwargs):
+            yield SimpleNamespace(
+                server_port=1,
+                release_first=SimpleNamespace(set=lambda: None),
+                refused=SimpleNamespace(is_set=lambda: False),
+                main=1,
+                aux=1,
+                requests=[],
+                rejected=[],
+                written_turns={0},
+                failed_writes=set(),
+                last_refusal={},
+            )
+    
+        class Actor:
+            def __init__(self, root, binary, environment, cwd):
+                self.root, self.cwd, self.environment = root, cwd, environment
+                self.target = SimpleNamespace(path=cwd / ".sessions/chosen.json")
+                self.sid, self.reply_sources, self.watch_facts = "fixture", {}, {}
+                self.read_error, self.read_calls, self.read_result, self.read_events = 0, 0, 0, None
+                self.actions, self.submission = [], {}
+                self.view = SimpleNamespace(
+                    status=None,
+                    pid=os.getpid(),
+                    birth=1,
+                    renderer=SimpleNamespace(cursor=lambda: (0, 0)),
+                    close=lambda: False,
+                )
+    
+            def frame(self):
+                frames.append(self.view.status)
+                if native_exit is None:
+                    raise ValueError("PRIVATE_FRAME_FAILURE")
+                if self.view.status is not None:
+                    raise RuntimeError("completed native view was polled again")
+                self.view.status = native_exit
+                return ""
+    
+            def stops(self):
+                return []
+    
+        monkeypatch.setattr(controller.wire, "fixture", fixture)
+        monkeypatch.setattr(controller, "Actor", Actor)
+        monkeypatch.setattr(controller, "configure", lambda *args: None)
+        monkeypatch.setattr(controller, "call", lambda *args: SimpleNamespace(stdout="Git Harness"))
+        monkeypatch.setattr(controller, "workers", lambda *args: [])
+        monkeypatch.setattr(controller, "events", lambda *args: [])
+        monkeypatch.setattr(controller, "read_facts", lambda *args: {})
+        monkeypatch.setattr(controller.resource, "setrlimit", lambda *args: None)
+        monkeypatch.setattr(controller.shutil, "which", lambda *args, **kwargs: "/usr/bin/true")
+        clock = iter([10.0, 47.0, 55.0, 57.0])
+        monkeypatch.setattr(controller, "time", SimpleNamespace(monotonic=lambda: next(clock)))
+        root = tmp_path / "case"
+        assert (
+            controller.main(
+                root,
+                tmp_path / "unexecuted.data",
+                checkpoint_only=checkpoint,
+                delivery_only=not checkpoint,
+            )
+            == 1
+        )
+        report = json.loads((root / "evidence/controller.json").read_text())
+        facts = report["failure_observation"]
+>       assert report["error_type"] == ("ValueError" if native_exit is None else "AssertionError")
+E       AssertionError: assert 'RuntimeError' == 'AssertionError'
+E         
+E         - AssertionError
+E         + RuntimeError
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_acceptance_protocol.py:337: AssertionError
+_ test_both_case_failure_reports_share_cached_provider_and_phase_facts[7-True] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1038f5bf0>
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3805/test_both_case_failure_reports4')
+checkpoint = True, native_exit = 7
+
+    @pytest.mark.parametrize("checkpoint", [True, False])
+    @pytest.mark.parametrize("native_exit", [None, 0, 7])
+    def test_both_case_failure_reports_share_cached_provider_and_phase_facts(
+        monkeypatch, tmp_path, checkpoint, native_exit
+    ):
+        import os
+        from contextlib import contextmanager
+        from types import SimpleNamespace
+    
+        from tests.native.antigravity import controller
+    
+        frames = []
+    
+        @contextmanager
+        def fixture(*args, **kwargs):
+            yield SimpleNamespace(
+                server_port=1,
+                release_first=SimpleNamespace(set=lambda: None),
+                refused=SimpleNamespace(is_set=lambda: False),
+                main=1,
+                aux=1,
+                requests=[],
+                rejected=[],
+                written_turns={0},
+                failed_writes=set(),
+                last_refusal={},
+            )
+    
+        class Actor:
+            def __init__(self, root, binary, environment, cwd):
+                self.root, self.cwd, self.environment = root, cwd, environment
+                self.target = SimpleNamespace(path=cwd / ".sessions/chosen.json")
+                self.sid, self.reply_sources, self.watch_facts = "fixture", {}, {}
+                self.read_error, self.read_calls, self.read_result, self.read_events = 0, 0, 0, None
+                self.actions, self.submission = [], {}
+                self.view = SimpleNamespace(
+                    status=None,
+                    pid=os.getpid(),
+                    birth=1,
+                    renderer=SimpleNamespace(cursor=lambda: (0, 0)),
+                    close=lambda: False,
+                )
+    
+            def frame(self):
+                frames.append(self.view.status)
+                if native_exit is None:
+                    raise ValueError("PRIVATE_FRAME_FAILURE")
+                if self.view.status is not None:
+                    raise RuntimeError("completed native view was polled again")
+                self.view.status = native_exit
+                return ""
+    
+            def stops(self):
+                return []
+    
+        monkeypatch.setattr(controller.wire, "fixture", fixture)
+        monkeypatch.setattr(controller, "Actor", Actor)
+        monkeypatch.setattr(controller, "configure", lambda *args: None)
+        monkeypatch.setattr(controller, "call", lambda *args: SimpleNamespace(stdout="Git Harness"))
+        monkeypatch.setattr(controller, "workers", lambda *args: [])
+        monkeypatch.setattr(controller, "events", lambda *args: [])
+        monkeypatch.setattr(controller, "read_facts", lambda *args: {})
+        monkeypatch.setattr(controller.resource, "setrlimit", lambda *args: None)
+        monkeypatch.setattr(controller.shutil, "which", lambda *args, **kwargs: "/usr/bin/true")
+        clock = iter([10.0, 47.0, 55.0, 57.0])
+        monkeypatch.setattr(controller, "time", SimpleNamespace(monotonic=lambda: next(clock)))
+        root = tmp_path / "case"
+        assert (
+            controller.main(
+                root,
+                tmp_path / "unexecuted.data",
+                checkpoint_only=checkpoint,
+                delivery_only=not checkpoint,
+            )
+            == 1
+        )
+        report = json.loads((root / "evidence/controller.json").read_text())
+        facts = report["failure_observation"]
+>       assert report["error_type"] == ("ValueError" if native_exit is None else "AssertionError")
+E       AssertionError: assert 'RuntimeError' == 'AssertionError'
+E         
+E         - AssertionError
+E         + RuntimeError
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_acceptance_protocol.py:337: AssertionError
+_ test_both_case_failure_reports_share_cached_provider_and_phase_facts[7-False] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103933950>
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3805/test_both_case_failure_reports5')
+checkpoint = False, native_exit = 7
+
+    @pytest.mark.parametrize("checkpoint", [True, False])
+    @pytest.mark.parametrize("native_exit", [None, 0, 7])
+    def test_both_case_failure_reports_share_cached_provider_and_phase_facts(
+        monkeypatch, tmp_path, checkpoint, native_exit
+    ):
+        import os
+        from contextlib import contextmanager
+        from types import SimpleNamespace
+    
+        from tests.native.antigravity import controller
+    
+        frames = []
+    
+        @contextmanager
+        def fixture(*args, **kwargs):
+            yield SimpleNamespace(
+                server_port=1,
+                release_first=SimpleNamespace(set=lambda: None),
+                refused=SimpleNamespace(is_set=lambda: False),
+                main=1,
+                aux=1,
+                requests=[],
+                rejected=[],
+                written_turns={0},
+                failed_writes=set(),
+                last_refusal={},
+            )
+    
+        class Actor:
+            def __init__(self, root, binary, environment, cwd):
+                self.root, self.cwd, self.environment = root, cwd, environment
+                self.target = SimpleNamespace(path=cwd / ".sessions/chosen.json")
+                self.sid, self.reply_sources, self.watch_facts = "fixture", {}, {}
+                self.read_error, self.read_calls, self.read_result, self.read_events = 0, 0, 0, None
+                self.actions, self.submission = [], {}
+                self.view = SimpleNamespace(
+                    status=None,
+                    pid=os.getpid(),
+                    birth=1,
+                    renderer=SimpleNamespace(cursor=lambda: (0, 0)),
+                    close=lambda: False,
+                )
+    
+            def frame(self):
+                frames.append(self.view.status)
+                if native_exit is None:
+                    raise ValueError("PRIVATE_FRAME_FAILURE")
+                if self.view.status is not None:
+                    raise RuntimeError("completed native view was polled again")
+                self.view.status = native_exit
+                return ""
+    
+            def stops(self):
+                return []
+    
+        monkeypatch.setattr(controller.wire, "fixture", fixture)
+        monkeypatch.setattr(controller, "Actor", Actor)
+        monkeypatch.setattr(controller, "configure", lambda *args: None)
+        monkeypatch.setattr(controller, "call", lambda *args: SimpleNamespace(stdout="Git Harness"))
+        monkeypatch.setattr(controller, "workers", lambda *args: [])
+        monkeypatch.setattr(controller, "events", lambda *args: [])
+        monkeypatch.setattr(controller, "read_facts", lambda *args: {})
+        monkeypatch.setattr(controller.resource, "setrlimit", lambda *args: None)
+        monkeypatch.setattr(controller.shutil, "which", lambda *args, **kwargs: "/usr/bin/true")
+        clock = iter([10.0, 47.0, 55.0, 57.0])
+        monkeypatch.setattr(controller, "time", SimpleNamespace(monotonic=lambda: next(clock)))
+        root = tmp_path / "case"
+        assert (
+            controller.main(
+                root,
+                tmp_path / "unexecuted.data",
+                checkpoint_only=checkpoint,
+                delivery_only=not checkpoint,
+            )
+            == 1
+        )
+        report = json.loads((root / "evidence/controller.json").read_text())
+        facts = report["failure_observation"]
+>       assert report["error_type"] == ("ValueError" if native_exit is None else "AssertionError")
+E       AssertionError: assert 'RuntimeError' == 'AssertionError'
+E         
+E         - AssertionError
+E         + RuntimeError
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_acceptance_protocol.py:337: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_antigravity_acceptance_protocol.py::test_both_case_failure_reports_share_cached_provider_and_phase_facts[0-True]
+FAILED tests/unit/test_antigravity_acceptance_protocol.py::test_both_case_failure_reports_share_cached_provider_and_phase_facts[0-False]
+FAILED tests/unit/test_antigravity_acceptance_protocol.py::test_both_case_failure_reports_share_cached_provider_and_phase_facts[7-True]
+FAILED tests/unit/test_antigravity_acceptance_protocol.py::test_both_case_failure_reports_share_cached_provider_and_phase_facts[7-False]
+4 failed, 2 passed, 101 deselected in 0.31s

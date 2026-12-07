@@ -1,0 +1,7 @@
+{
+  "base_sha256": "ea2ed11a7368666a296a1e255879baa4f0bb66069aee9f68a818fc2beea62024",
+  "observed_sha256": "357c70d71bf5964cdf9c25dcf5339959f0a8058a057a51f9802d7e818f86b2c9",
+  "stage_writes": 11,
+  "remaining_ast_equal": true,
+  "native_executions": 0
+}

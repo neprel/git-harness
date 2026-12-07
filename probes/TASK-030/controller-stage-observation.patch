@@ -1,0 +1,85 @@
+--- tests/native/antigravity/controller.py
++++ tests/native/antigravity/controller.py
+@@ -734,11 +734,13 @@
+         caller = {**environment, "HOME": str(root / "caller")}
+         try:
+             report["stage"] = "configure-primary"
++            (root / "evidence/current-stage").write_text("configure-primary")
+             configure(root, cwd, environment)
+             assert "Git Harness" in call(cwd, caller, ["prime"]).stdout
+             actor = Actor(root, binary, environment, cwd)
+             active_started = time.monotonic()
+             report["stage"] = "seed-primary"
++            (root / "evidence/current-stage").write_text("seed-primary")
+             sent, enabled = checkpoint_only, False
+             watch = timer = None
+             timer_stopped = False
+@@ -771,6 +773,7 @@
+                     ):
+                         continue
+                     report["stage"] = "busy-from"
++                    (root / "evidence/current-stage").write_text("busy-from")
+                     provider.allowed = 1
+                     response = call(
+                         cwd,
+@@ -809,6 +812,7 @@
+                         actor.submission = {}
+                         enabled = True
+                         report["stage"] = "nested-checkpoint"
++                        (root / "evidence/current-stage").write_text("nested-checkpoint")
+                         continue
+                     provider.allowed = 2
+                     response = call(
+@@ -826,6 +830,7 @@
+                     assert "native accepted:" in response.stdout
+                     enabled = True
+                     report["stage"] = "nested-checkpoint"
++                    (root / "evidence/current-stage").write_text("nested-checkpoint")
+                     continue
+                 if watch is None:
+                     if (
+@@ -852,6 +857,7 @@
+                         actor = None
+                         break
+                     report["stage"] = "watcher"
++                    (root / "evidence/current-stage").write_text("watcher")
+                     actor.pretrigger_events = actor.last_read_events
+                     assert len(actor.pretrigger_events) == 6
+                     provider.allowed = 3
+@@ -898,6 +904,7 @@
+                     stopped(actor, watch, caller)
+                     timer_stop_floor = len(actor.stops())
+                     report["stage"] = "timer"
++                    (root / "evidence/current-stage").write_text("timer")
+                     provider.allowed, provider.timer_started = 4, time.time()
+                     call(
+                         cwd,
+@@ -932,10 +939,12 @@
+                         assert not store_for(actor).index_path.exists()
+                         report["history_disabled_until_final_sync"] = True
+                     report["stage"] = "primary-exit"
++                    (root / "evidence/current-stage").write_text("primary-exit")
+                     actor.close_normally()
+                     if delivery_only:
+                         assert not store_for(actor).index_path.exists()
+                     report["stage"] = "final-sync"
++                    (root / "evidence/current-stage").write_text("final-sync")
+                     call(cwd, caller, ["sync", "--target", str(target.path), "--timeout", "3s"])
+                     actual = HARNESSES["antigravity"].read_history(
+                         ReadHistoryRequest(session, duration(DEFAULTS.timeout))
+@@ -974,6 +983,7 @@
+             call(cwd, caller, ["stop", "--gc", "--target", str(target.path), "--timeout", "3s"])
+             if not delivery_only:
+                 report["stage"] = "prepare-receiver"
++                (root / "evidence/current-stage").write_text("prepare-receiver")
+                 receive = root / "work/receiver"
+                 receive.mkdir()
+                 configure(root, receive, environment)
+@@ -985,6 +995,7 @@
+                 provider.allowed = 2 if checkpoint_only else 5
+                 actor = Actor(root, binary, environment, receive, sid)
+                 report["stage"] = "receiving-checkpoint"
++                (root / "evidence/current-stage").write_text("receiving-checkpoint")
+                 regular_enabled = False
+                 while True:
+                     frame = actor.frame()

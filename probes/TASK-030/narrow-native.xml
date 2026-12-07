@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="15.301" timestamp="2026-12-07T09:07:21.410434+00:00" hostname="eb9bed39a73b"><testcase classname="tests.native.test_antigravity" name="test_existing_tui_core_and_completed_turns" time="15.278" /></testsuite></testsuites>

@@ -257,8 +257,9 @@ def test_existing_caught_history_conflict_is_cached_without_an_extra_read(monkey
 
 
 @pytest.mark.parametrize("checkpoint", [True, False])
+@pytest.mark.parametrize("native_exit", [None, 0, 7])
 def test_both_case_failure_reports_share_cached_provider_and_phase_facts(
-    monkeypatch, tmp_path, checkpoint
+    monkeypatch, tmp_path, checkpoint, native_exit
 ):
     import os
     from contextlib import contextmanager
@@ -266,11 +267,14 @@ def test_both_case_failure_reports_share_cached_provider_and_phase_facts(
 
     from tests.native.antigravity import controller
 
+    frames = []
+
     @contextmanager
     def fixture(*args, **kwargs):
         yield SimpleNamespace(
             server_port=1,
             release_first=SimpleNamespace(set=lambda: None),
+            refused=SimpleNamespace(is_set=lambda: False),
             main=1,
             aux=1,
             requests=[],
@@ -296,7 +300,13 @@ def test_both_case_failure_reports_share_cached_provider_and_phase_facts(
             )
 
         def frame(self):
-            raise ValueError("PRIVATE_FRAME_FAILURE")
+            frames.append(self.view.status)
+            if native_exit is None:
+                raise ValueError("PRIVATE_FRAME_FAILURE")
+            if self.view.status is not None:
+                raise RuntimeError("completed native view was polled again")
+            self.view.status = native_exit
+            return ""
 
         def stops(self):
             return []
@@ -324,12 +334,52 @@ def test_both_case_failure_reports_share_cached_provider_and_phase_facts(
     )
     report = json.loads((root / "evidence/controller.json").read_text())
     facts = report["failure_observation"]
-    assert report["error_type"] == "ValueError"  # Work still runs after the measured37s setup.
+    assert report["error_type"] == ("ValueError" if native_exit is None else "AssertionError")
+    assert frames == [None]  # No polling again after a known terminal exit.
     assert facts["setup_ms"] == 37000 and facts["active_ms"] == 8000
     assert facts["provider_main"] == facts["provider_responses_written"] == 1
     assert facts["provider_response_write_errors"] == facts["provider_refused_count"] == 0
     assert facts["history_read_calls"] == facts["history_read_result"] == 0
     assert facts["history_read_events"] is None
+
+
+@pytest.mark.parametrize("phase", [0, 1])
+@pytest.mark.parametrize("status", [0, 7, -9])
+def test_actual_readiness_loops_reject_known_exit_without_another_poll(phase, status):
+    import ast
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    from tests.native.antigravity import controller
+
+    tree = ast.parse(Path(controller.__file__).read_text())
+    main = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "main")
+    loops = [
+        node
+        for node in ast.walk(main)
+        if isinstance(node, ast.While)
+        and any(
+            isinstance(child, ast.Assign)
+            and isinstance(child.value, ast.Call)
+            and ast.unparse(child.value.func) == "actor.frame"
+            for child in node.body
+        )
+    ]
+    assert len(loops) == 2
+    frames = []
+
+    def ended_frame():
+        assert not frames, "a known terminal exit must not be polled again"
+        frames.append(True)
+        return ""
+
+    actor = SimpleNamespace(view=SimpleNamespace(status=status), frame=ended_frame)
+    with pytest.raises(AssertionError, match="Antigravity exited before"):
+        exec(
+            compile(ast.Module(body=[loops[phase]], type_ignores=[]), "<readiness>", "exec"),
+            {"actor": actor},
+        )
+    assert frames == [True]
 
 
 @pytest.mark.parametrize("checkpoint", [True, False])
@@ -1193,6 +1243,7 @@ def test_actual_primary_iteration_stops_acknowledged_timer_before_unavailable_pr
 
     actor = SimpleNamespace(
         frame=frame,
+        view=SimpleNamespace(status=None),
         submission={"submitted": True},
         current=current,
         stops=lambda: pytest.fail("unknown/busy probe cannot satisfy completion"),

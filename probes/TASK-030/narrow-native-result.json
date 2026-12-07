@@ -1,0 +1,44 @@
+{
+  "result": "passed",
+  "controller_exit": 0,
+  "current_runtime_unchanged": true,
+  "source_installed_equal_files": 111,
+  "controller": {
+    "result": "passed",
+    "stage": "complete",
+    "checkpoint_only": true,
+    "native_limit": 2,
+    "fixed_main_limit": 4,
+    "primary_native_exit": 0,
+    "receiving_native_exit": 0,
+    "regular_original_owner_before_checkpoint_turn": true,
+    "nested_public_sync_repeat_noop": true,
+    "nested_automatic_checkpoint_before_explicit_sync": true,
+    "regular_automatic_checkpoint_before_explicit_sync": true,
+    "disabled_history_not_created": true,
+    "public_sync_repeat_noop": true,
+    "diagnostic_managed_wrapper": false
+  },
+  "provider": {
+    "main": 4,
+    "aux": 2,
+    "rejected": []
+  },
+  "native_test_count": 1,
+  "replays": 0,
+  "historical_inner_cause": "unknown/not reproduced",
+  "image": "sha256:e969475ffb5e6d3f569f151df3be446a00e02873f714d9777d6b95260900735f",
+  "container": "eb9bed39a73b46aef1e336dba42f7d2c9497becdcb84da80879f5f4a802682c2",
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "audit_passed": true,
+  "audit_bytes": 385287,
+  "normal_exit_assertions_preserved": true,
+  "container_removed": true
+}
