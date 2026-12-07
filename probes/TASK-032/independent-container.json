@@ -1,0 +1,21 @@
+{
+  "container": "215553d975136fea40ac01518a3811b4fc34d0048eaad67eff2a86a76c55d7a6",
+  "image": "sha256:e969475ffb5e6d3f569f151df3be446a00e02873f714d9777d6b95260900735f",
+  "network": "none",
+  "init": true,
+  "mounts": [],
+  "cpus": 2000000000,
+  "memory": 2147483648,
+  "pids": 256,
+  "cap_drop": [
+    "ALL"
+  ],
+  "cap_add": [
+    "CAP_SYS_PTRACE"
+  ],
+  "security": [
+    "no-new-privileges"
+  ],
+  "removed_and_absence_verified": true,
+  "native_client_invocations": 0
+}

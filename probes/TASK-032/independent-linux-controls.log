@@ -1,0 +1,15 @@
+exited-tracer-after.py
+{"actual_tracer_exited": true, "actual_tracer_status": -9, "helper_pending": true, "native_client_invocations": 0, "tracee_alive_after_tracer_exit": true}
+{"actual_tracer_exited": true, "actual_tracer_status": -9, "audit_file_present": true, "captured_stderr": true, "captured_stdout": true, "helper_pending": true, "historical_ci_cause": "unknown; not inferred", "manual_tracee_release": false, "native_client_invocations": 0, "returned_status": -9, "tracee_alive_after_tracer_exit": true, "tracee_ended": true}
+
+live-tracer-root0.py
+{"held_child_ended": true, "helper_result_pending": true, "historical_ci_cause": "unknown; not inferred", "native_client_invocations": 0, "remaining_child_alive": true, "returned_root_exit": 0, "root_expected_exit": 0, "root_terminated_before_release": true, "tracer_exited": true, "tracer_still_alive": true}
+
+live-tracer-root7.py
+{"held_child_ended": true, "helper_result_pending": true, "historical_ci_cause": "unknown; not inferred", "native_client_invocations": 0, "remaining_child_alive": true, "returned_root_exit": 7, "root_expected_exit": 7, "root_terminated_before_release": true, "tracer_exited": true, "tracer_still_alive": true}
+
+real-audit-controls.py
+{"isolation": {"child_denials": {"dns": 101, "ipv4": 101, "ipv6": 101}, "loopback": "connected"}, "native_client_invocations": 0, "ordinary_controls": [{"audit": "accepted", "root_exit": 0, "scope": "loopback", "stdout_stderr_exact": true}, {"audit": "rejected", "root_exit": 0, "scope": "non-loopback denied"}, {"audit": "accepted", "root_exit": 7, "scope": "loopback", "stdout_stderr_exact": true}, {"audit": "rejected", "root_exit": 7, "scope": "non-loopback denied"}]}
+
+
+Focused Linux: 66 passed, 1 Darwin deselected in 0.39s; exit0.

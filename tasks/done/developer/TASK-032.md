@@ -43,7 +43,7 @@ descendants or inherited stdout before cleanup is a hypothesis, not a diagnosis.
   product behavior, host native clients, paid inference or blind matrix replay.
   Native reproduction requires concrete technical necessity and existing
   isolated Linux Docker/local mocks; investigate the narrow failing case only.
-- [ ] Verify relevant failure/success/I/O paths and obtain original independent
+- [x] Verify relevant failure/success/I/O paths and obtain original independent
   review before one manager-selected coherent CI push. If no defect is proven,
   report the remaining unknown and concrete next observation rather than
   declaring the historical hang fixed.
@@ -71,7 +71,7 @@ Developer verification2026-12-07, source `f25a2bf2`:
   selection unchanged. No native client, paid inference, CI retry/push, workflow/
   dependency/public interface or owner-state change. All owned containers removed.
 
-[Findings and exact source/evidence identities](../../../../probes/TASK-032/README.md)
+[Findings and exact source/evidence identities](../../../probes/TASK-032/README.md)
 retain the failed early instantaneous-death probe and corrected positive-state
 observation; no limit inflation. Original independent review pending.
 
@@ -114,3 +114,23 @@ a different error/EOF path from intentional live-tracer descendant waiting.
 A minimal reuse of existing file capture may address it with unchanged tracer
 flags; verify successful full-audit and failed-root/error-cleanup semantics.
 Neither control proves the cause of either historical CI stall.
+
+
+### Independent acceptance — reviewer/1,2026-12-07
+
+Accepted exact source `f25a2bf2`, submission `9211200e`; all five criteria verified.
+Independently reproduced old actual-tracer-exit/held-stdio defect in private Linux
+Docker, then corrected-9/exact-output/owned-cleanup without manual release.
+Healthy actual tracer/controller0/7 natural descendant lifetime and real positive/
+negative network audits pass. Independent focused67Mac/66Linux+1Darwin deselected,
+Ruff/format/diff pass. All evidence/source hashes and unchanged tracer argv AST
+verified. Early prelaunch-error masking finding closed by started-child guard
+and missing-executable/spool-error regressions. No broker/daemon/census/timers.
+See [original independent review](../../../probes/TASK-032/independent-review.md),
+[ordinary Linux output](../../../probes/TASK-032/independent-linux-controls.log)
+and [isolation identity](../../../probes/TASK-032/independent-container.json).
+Historical CI inner causes remain unknown; no healthy-wait fix/full-suite/native
+matrix claim. Container removed/absence verified; no coding-client/CI/push action.
+Owner LICENSE/AGENTS.md/peer edits and earlier failed evidence/history preserved.
+Moved atomically without overwrite to done/developer, original identities and
+both accepted dependencies retained. Manager selects next coherent CI push.
