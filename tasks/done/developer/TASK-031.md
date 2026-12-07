@@ -33,7 +33,7 @@ FEATURE-011 R6 clarification. TASK-030 acceptance and historical results remain.
   without a new test deadline. Preserve PID/birth subscription, filter/error/
   NOTE_EXIT/NOTE_EXITSTATUS and exit0 assertions before fixture cleanup. Preserve
   actual automatic-history/no-op and normal-exit evidence; no forced success.
-- [ ] Verify delayed-event handling and refusal of wrong PID/filter/flags/nonzero
+- [x] Verify delayed-event handling and refusal of wrong PID/filter/flags/nonzero
   status. Use meaningful focused checks and original independent review before
   a manager-selected CI push. No host native harness, paid inference, new
   dependency/framework/workflow or runtime behavior change.
@@ -52,7 +52,7 @@ Darwin child0/7 tests to hold the child at stdin until observation begins. Old
 helper:11expected failures/12passes, including both real delayed-exit controls;
 corrected source:140focused tests passed11.36s, Ruff/format/diff clean.
 No new deadline, native client, product/dependency/workflow or user-state change.
-[Findings and reproduction](../../../../probes/TASK-031/README.md) preserve exact
+[Findings and reproduction](../../../probes/TASK-031/README.md) preserve exact
 Macfailure/manager-canceled Linux evidence and source/log hash identities.
 New Linux wait was at OpenCode after Codex/Claude passed; unlike prior Antigravity
 wait, its inner cause is unknown. No speculative Linux change or replay.
@@ -61,3 +61,19 @@ Original independent review pending; no self-approval or CI push.
 ## Review
 
 Assigned reviewer/1 for independent source/semantic verification.
+
+
+### Independent acceptance — reviewer/1,2026-12-07
+
+Accepted source `5028b8a2`, submission `3f3a735a`; all four criteria verified.
+Independently reproduced both actual ordinary-child delayed-exit controls against
+oldaa41 helper (2expected failures), then140focused tests passed3.06s with exact
+corrected source. Ruff/format/diff pass. Preserved exact captured PID/birth,
+event/filter/error/EXITSTATUS/status0 and before-cleanup/history/no-op oracles.
+Verified source/evidence hashes, original Maccache byte equality and Linux2-report
+ZIP/log sequence. Manager cancellation and unknown LinuxOpenCode inner wait remain
+qualified; no speculative Linux fix or historical timer-outcome claim.
+See [original independent review](../../../probes/TASK-031/independent-review.md).
+No reviewer product/native client/CI/push/publication action; owner/peer edits and
+prior acceptance/history preserved. Task moved atomically without overwrite to
+done/developer, retaining original executor/reviewer/dependency identity.
