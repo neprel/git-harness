@@ -1,3 +1,33 @@
+# CURRENT: TASK033 firstcandidate478000 CANCELLED,0/3; upcomingTASK034notassignedyet
+
+Ownerrequires3consecutiveWHOLEfullSUCCESSruns ONEunchangedcommit; TASK033manager
+assigned. Onlymanagerdispatchessequentialafterfullgreen. CurrentremoteMAINfrozen
+06d8973abfbda1557159a886f051f43cc6a3a3ce; developerNOsource/pins/config/push/dispatch.
+Candidate47800092025 FINALCANCELLEDbyMANAGER10:53UTC afterMacnativeFAIL;0/3/no repeat.
+All6portable4840Macx3/4834Linuxx3/0FES/branch85.6132..85.7039+versions/lintSUCCESS11jobs.
+SixJSONcache/tmp/task033-ci478000-reports; standardghwatch38781EXITED1 normallyon
+cancel, rawstandardwatch/tmp/task032-ci478000-watch.log.
+
+MacreviewerSOLEfetch cache/tmp/task032-review-ci-47800092025/macos-native-acceptance-all-1
++raw/tmp/task032-review-ci-47800092025-macos-native.log. Claude11totalMacP1FAIL:
+FIRSTcorecheck--json controller866→457expected0 gotNONZERO, beforetimer/message,
+MAIN0/reject0. ActualCLIexit/stdout/stderrunretainedPUBLIC. DiagnosticprocStart
+ABSENT (typesfalse/startnull) butDarwinmetadata._matches_start207 explicitlyallows
+absenttokenwithfreshstartedAt/stampproof; notcause. Registrationselectedtrue only
+identity, notprobe/readiness660. ReadinessracePOSSIBLEnotproven/don'tpatch yet.
+ManagerplansTASK034actualexit/checkprojection+readinessscope; WORKONLYAFTERassignment.
+No native/source/test/retryauthorizedyet. OtherMac11nativecasesPASS.
+
+DeveloperownedLinuxONCEfetchraw/tmp/task033-ci478000-linux-job.log54869B; Codex1P
+32.09,Claude3P74.24,OC4P65.29,Pi1P18.59; fifthAgyisolation10:30:19.742 thennoresult
+untilmanagercancel10:53:08.486 (~22m49), job146563607464cancel10:53:11. CycleNOTreached.
+Artifact16053135741local/tmp/task033-ci478000-linux-reports.zip2162Bexact4JSONall0FES/
+exit0. SHAZIP45393216317ba236a56303965c56f6eeeee3bf1e1473f85eedd99e1ed8de5dc9.
+Actualcontroller/tracer/EOFinnerstateUNKNOWN; no samecauseaspriorAgy57min/OC23min
+claim, nohistoricalhangfixedclaim. Managerhaspaths/facts, reuseLOCALnorefetchextra.
+TASK031/032acceptedunchanged; all32tasksdone. LICENSEfac6/ownerAGENTS/peerfilespreserved.
+Earliersectionsbelowhistorical. No activeownwatchers/containers/checks.
+
 # CURRENT: TASK-032 independently accepted51e8a1a0
 
 Originalreviewer accepted exactsourcef25a2bf2/submission9211200e, all5ACverified;
