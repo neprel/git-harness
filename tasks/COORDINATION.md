@@ -13,7 +13,10 @@ unchanged commit, per the owner. Exact d308de76 passed CI47812149141 and
 CI47815309535 completely; third CI47818605267 failed Mac Antigravity stop with
 exit5. Three consecutive successes are not achieved. Manager canceled remaining
 Linux after26+minutes to recover phase evidence. TASK-035 is assigned to
-developer/1 for the missing actual stop error-code observation only; no behavior
+developer/1 for the missing actual stop error-code observation only; independently
+accepted source8e3991de preserves behavior. TASK-036 is now the sole developer
+assignment: ordinary-Docker interrupted-report recovery investigation, with
+manager coordination before any demonstrated workflow correction. No behavior
 fix is justified yet. No further CI dispatch before diagnosis and independent
 acceptance. No peer dispatch/push. 1.0.0 remains published.
 Historical Linux inner causes remain unknown; no speculative cause/fix is claimed.

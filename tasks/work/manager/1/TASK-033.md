@@ -108,3 +108,12 @@ failure. Reviewer recovers existing last-observed-phase evidence. TASK-035 is
 assigned for the missing actual stop error-code observation only; neither a
 behavioral fix nor another hosted run is authorized yet.
 
+Reviewer recovered Linux artifact 16060539784: only four final adapter reports
+(Codex 1, Claude 3, OpenCode 4, Pi 1: nine passing cases). No Antigravity final or
+incomplete-phase report and no cycle report were retained. Logs show first Agy
+isolation from 12:22:07.752 UTC until manager cancellation at 12:45:00.043 UTC,
+without an inner result. Phase and blocking cause remain unknown. TASK-034's
+ordinary interruption proof did not establish report recovery for this actual
+CI cancellation; reviewer is assessing the existing cancellation/copy route
+source-only. Missing artifact does not prove whether the stub was ever written.
+
