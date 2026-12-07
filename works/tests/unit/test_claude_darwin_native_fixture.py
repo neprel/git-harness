@@ -62,11 +62,15 @@ def fake_queue(monkeypatch):
         "no_status",
         "nonzero",
         "signal",
+        "conflict",
         "malformed",
         "undecodable",
     ],
 )
-def test_only_exact_positive_original_timer_status_is_evidence(monkeypatch, tmp_path, change):
+@pytest.mark.parametrize("controlled_end", [False, True])
+def test_only_exact_positive_original_timer_status_is_evidence(
+    monkeypatch, tmp_path, change, controlled_end
+):
     queue = fake_queue(monkeypatch)
     record = {"pid": 4321, "created_at": 123.25}
     observer = channel_darwin.OriginalTimerExit(record)
@@ -87,13 +91,15 @@ def test_only_exact_positive_original_timer_status_is_evidence(monkeypatch, tmp_
         event.data = 7 << 8
     elif change == "signal":
         event.data = 15
+    elif change == "conflict":
+        event.data = 6 << 8
     elif change == "malformed":
         event.data = "PRIVATE_PATH_OUTPUT"
     elif change == "undecodable":
         event.data = 0x7F
     queue.events = [] if change == "absent" else [event]
     state = {}
-    if change:
+    if change and not (change == "conflict" and controlled_end):
         error = (
             TypeError
             if change == "malformed"
@@ -102,15 +108,15 @@ def test_only_exact_positive_original_timer_status_is_evidence(monkeypatch, tmp_
             else AssertionError
         )
         with pytest.raises(error):
-            observer.observed(state)
+            observer.observed(state, controlled_end=controlled_end)
     else:
-        assert observer.observed(state) == {
+        assert observer.observed(state, controlled_end=controlled_end) == {
             **record,
-            "exit": 0,
+            "exit": 6 if change == "conflict" else 0,
             "method": "known-PID Darwin NOTE_EXITSTATUS",
             "before_fixture_cleanup": True,
         }
-    expected = {None: 0, "nonzero": 7, "signal": -15}
+    expected = {None: 0, "nonzero": 7, "signal": -15, "conflict": 6}
     observation = state.get("failure_observation", {})
     if change in expected:
         assert observation == {"original_timer_exit_status": expected[change]}
@@ -144,9 +150,10 @@ def test_original_birth_must_still_be_alive_across_subscription(
 
 
 @pytest.mark.darwin_kernel
-@pytest.mark.parametrize("status", [0, 7, -15])
+@pytest.mark.parametrize("status", [0, 6, 7, -15])
+@pytest.mark.parametrize("controlled_end", [False, True])
 def test_actual_ordinary_python_status_is_not_inferred_from_nonchild_wait(
-    monkeypatch, tmp_path, status
+    monkeypatch, tmp_path, status, controlled_end
 ):
     process = subprocess.Popen(
         [
@@ -185,7 +192,7 @@ def test_actual_ordinary_python_status_is_not_inferred_from_nonchild_wait(
 
         observer.queue = SimpleNamespace(control=control, close=queue.close)
         with ThreadPoolExecutor(max_workers=1) as pool:
-            result = pool.submit(observer.observed, state)
+            result = pool.submit(observer.observed, state, controlled_end=controlled_end)
             try:
                 observing.wait()
                 assert process.poll() is None
@@ -196,11 +203,11 @@ def test_actual_ordinary_python_status_is_not_inferred_from_nonchild_wait(
                 else:
                     process.communicate(b"x")
             assert process.returncode == status
-            if status:
+            if status and not (status == 6 and controlled_end):
                 with pytest.raises(AssertionError, match="zero status"):
                     result.result()
             else:
-                assert result.result()["exit"] == 0
+                assert result.result()["exit"] == status
         assert state["failure_observation"]["original_timer_exit_status"] == status
         assert_status_report(monkeypatch, tmp_path, state, status)
     finally:
@@ -346,3 +353,87 @@ def test_functional_report_preserves_required_end_facts_without_fabricated_sende
         assert report["kernel_exit_order"] == "not inferred"
         assert "original_worker_signalled_by_hook" not in report
         assert "hook_exit_zero_before_parent" not in report
+
+
+@pytest.mark.parametrize("status", [0, 6])
+def test_controlled_end_status_is_truthful_only_after_all_functional_proofs(status):
+    state = functional_state()
+    state["original_timer_exit"]["exit"] = status
+    report = channel_darwin.functional_lifecycle(state)
+    assert report["original_worker_exit_status"] == status
+    assert report["original_worker_exit_zero"] is (status == 0)
+
+
+@pytest.mark.parametrize("status", [0, 6])
+@pytest.mark.parametrize(
+    "path,value",
+    [
+        (("result",), "failed"),
+        (("native_exit",), 6),
+        (("forced_fixture_cleanup",), True),
+        (("forced_worker_cleanup",), True),
+        (("forced_fixture_cleanup",), None),
+        (("forced_worker_cleanup",), None),
+        (("original_timer_exit", "pid"), 4322),
+        (("original_timer_exit", "created_at"), 123.5),
+        (("original_timer_exit", "before_fixture_cleanup"), False),
+        (("original_timer_exit", "method"), "unknown"),
+        (("timer_alive_before_exit",), False),
+        (("timer_alive_before_exit",), None),
+        (("timer_after_end", "same_process_alive"), True),
+        (("timer_after_end", "same_process_alive"), None),
+        (("timer_after_end", "records"), [{}]),
+        (("timer_after_end", "records"), None),
+        (("descriptor_after_end",), {"agent_id": "replacement"}),
+        (("descriptor_after_end",), None),
+        (("history", "baseline_sync_exit"), 1),
+        (("history", "before_reply", "events"), []),
+        (("history", "before_exit_unsynced"), {}),
+        (("history", "after_automatic_end", "events"), []),
+        (("history", "after_automatic_end", "sessions"), {"native": {"cursor": 1}}),
+        (
+            ("history", "after_automatic_end", "source"),
+            {"harness": "claude", "session_id": "foreign"},
+        ),
+        (("history", "post_exit_sync_exit"), 1),
+        (("history", "after_manual_noop", "events"), []),
+        (("history", "after_manual_noop", "source"), {}),
+        (("history", "native_original_prefix_preserved"), False),
+        (("history", "automatic_cursors_match_native_prefix"), False),
+        (("history", "native_unchanged_by_manual_sync"), False),
+    ],
+)
+def test_every_controlled_end_proof_remains_required_for_both_statuses(status, path, value):
+    state = functional_state()
+    state["original_timer_exit"]["exit"] = status
+    node = state
+    for key in path[:-1]:
+        node = node[key]
+    node[path[-1]] = value
+    with pytest.raises(AssertionError):
+        channel_darwin.functional_lifecycle(state)
+
+
+@pytest.mark.parametrize("status", [0, 6])
+@pytest.mark.parametrize("change", ["missing_assistant", "wrong_assistant", "missing_channel_user"])
+def test_actual_unsynced_reply_and_channel_user_are_required_for_both_statuses(status, change):
+    state = functional_state()
+    state["original_timer_exit"]["exit"] = status
+    history = state["history"]
+    if change == "missing_assistant":
+        history["after_automatic_end"]["events"].pop()
+    elif change == "wrong_assistant":
+        history["after_automatic_end"]["events"][-1]["content"]["text"] = "other"
+    else:
+        for name in ("before_reply", "before_exit_unsynced", "after_automatic_end"):
+            history[name]["events"][0]["content"]["text"] = "other"
+    with pytest.raises(AssertionError):
+        channel_darwin.functional_lifecycle(state)
+
+
+@pytest.mark.parametrize("status", [1, 5, 7, -6, -15, None, True, "6"])
+def test_other_or_unknown_worker_status_cannot_pass_functional_end(status):
+    state = functional_state()
+    state["original_timer_exit"]["exit"] = status
+    with pytest.raises(AssertionError):
+        channel_darwin.functional_lifecycle(state)

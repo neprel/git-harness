@@ -51,7 +51,10 @@ def test_channels_existing_tui(request, monkeypatch, tmp_path):
     assert report["result"] == "passed", report
     lifecycle = report["managed_lifecycle"]
     if lifecycle.get("mode") == "darwin_functional_automatic_end":
-        assert lifecycle["original_worker_exit_zero"]
+        assert lifecycle["original_worker_exit_status"] in (0, 6)
+        assert lifecycle["original_worker_exit_zero"] is (
+            lifecycle["original_worker_exit_status"] == 0
+        )
         assert lifecycle["automatic_end_before_manual_sync"]
         assert lifecycle["normal_native_exit_before_fixture_cleanup"]
         assert lifecycle["signal_sender"] == "not observed"

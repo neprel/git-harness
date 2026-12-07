@@ -950,7 +950,9 @@ class Scenario:
                 self.view.pump()
             assert self.view.status == 0, "normal native exit was not observed"
             if mac:
-                self.report["original_timer_exit"] = self.timer_exit.observed(self.report)
+                self.report["original_timer_exit"] = self.timer_exit.observed(
+                    self.report, controlled_end=True
+                )
             self.history(native)
             self.report.update(
                 result="observation-complete", native_exit=0, parent_exit_seen_ns=time.time_ns()

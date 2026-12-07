@@ -362,7 +362,7 @@ finally:
         server.stdout.close()
     (out / "controller.json").write_text(json.dumps(report, indent=2) + "\n")
     (out / "tui.bin").write_bytes(transcript)
-progress("controller-return")
+write_incomplete_report(progress_report, "opencode-family", "controller-return", controller=report)
 print(json.dumps(report, indent=2))
 raise SystemExit(
     0

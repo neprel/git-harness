@@ -1,0 +1,13 @@
+{
+  "baseline": "96405390",
+  "all_guards_passed": true,
+  "source_sha256": {
+    "scripts/run_native.py": "173f65d28dd6b5c6e8abd28f4689f3d90640d7fce0763d260523fa7bc469dcd9",
+    "tests/native/claude/channel_darwin.py": "220cf76054b20e5d5529aa4713d634754d0a39fa653a6d6add923d191e6dc6bd",
+    "tests/native/claude/channel_controller.py": "9467b97c8aa7732bc62790c172ddee6651a0e2f83f8d9bfdac0aba66229f65e4",
+    "tests/native/test_claude.py": "42affa6513abe3469f6007d14ae15d0164e741d8dd8b4a87124f734c725bfcc8",
+    "tests/native/opencode/family_controller.py": "0e65c087d43aaad1d1371ef80cc2a531ffe927ca41e3fca75e1e8f2eb2352457",
+    "tests/unit/test_claude_darwin_native_fixture.py": "a52f055b80d0ae1d50e1bdc2915eb09ed068b04a009f28ccfefa0015aff25612",
+    "tests/unit/test_native_incomplete_report.py": "be26ee6aabf145b0a2c8173c0ed5d871f9d5881404faaff625c0d62107b9c300"
+  }
+}

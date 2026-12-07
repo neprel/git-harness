@@ -31,7 +31,7 @@ from tests.support.native_isolation import (  # noqa: E402
 from tests.support.workspace import Processes, Workspace  # noqa: E402
 
 
-def write_incomplete_report(path, case, phase):
+def write_incomplete_report(path, case, phase, *, controller=None):
     """Last observed stage only; this is never a test result or a cause."""
     phases = {
         "antigravity": {"pytest"},
@@ -68,6 +68,21 @@ def write_incomplete_report(path, case, phase):
     ):
         return
     value = {"result": "incomplete", "case": case, "phase": phase}
+    if case == "opencode-family" and phase == "controller-return" and controller is not None:
+        facts = controller if type(controller) is dict else {}
+        value["controller"] = {
+            "result": facts.get("result") if facts.get("result") in ("passed", "failed") else None,
+            **{
+                key: facts.get(key) if type(facts.get(key)) is bool else None
+                for key in ("forced_tui", "forced_server")
+            },
+            **{
+                key: facts.get(key)
+                if type(facts.get(key)) is int and -255 <= facts[key] <= 255
+                else None
+                for key in ("tui_exit", "server_exit")
+            },
+        }
     with suppress(OSError, ValueError, TypeError):
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)

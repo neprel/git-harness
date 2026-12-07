@@ -45,7 +45,7 @@ class OriginalTimerExit:
             self.queue.close()
             raise
 
-    def observed(self, state=None):
+    def observed(self, state=None, *, controlled_end=False):
         # Await the original worker after normal Native exit, before fixture
         # cleanup. Only its positive exit event is evidence; the CI job watchdog
         # handles a genuinely missing event without an extra fixture deadline.
@@ -58,7 +58,12 @@ class OriginalTimerExit:
         status = os.waitstatus_to_exitcode(event.data)
         if state is not None:
             observe(state, original_timer_exit_status=status)
-        assert status == 0, "original timer did not exit normally with zero status"
+        # Owner-approved controlled End only; full functional proof follows in
+        # history() and functional_lifecycle(). Other callers retain zero-only.
+        assert status == 0 or controlled_end and status == 6, (
+            "original timer did not exit normally with zero status "
+            "or approved controlled End conflict"
+        )
         return {
             "pid": self.pid,
             "created_at": self.birth,
@@ -76,12 +81,14 @@ def functional_lifecycle(state):
     from tests.native.claude.channel_controller import validate_automatic
 
     assert state["result"] == "observation-complete" and state["native_exit"] == 0
-    assert not state["forced_fixture_cleanup"] and not state["forced_worker_cleanup"]
+    assert state["forced_fixture_cleanup"] is False and state["forced_worker_cleanup"] is False
     observed, original = state["original_timer_exit"], state["timer"]
     assert observed["pid"] == original["pid"]
     assert observed["created_at"] == original["created_at"]
-    assert observed["exit"] == 0 and observed["before_fixture_cleanup"] is True
+    assert type(observed["exit"]) is int and observed["exit"] in (0, 6)
+    assert observed["before_fixture_cleanup"] is True
     assert observed["method"] == "known-PID Darwin NOTE_EXITSTATUS"
+    assert state["timer_after_end"]["records"] == []
     validate_automatic(state, state["history"]["after_automatic_end"])
     assert state["history"]["post_exit_sync_exit"] == 0
     for key in ("events", "source"):
@@ -94,7 +101,8 @@ def functional_lifecycle(state):
     assert state["history"]["native_unchanged_by_manual_sync"]
     return {
         "mode": "darwin_functional_automatic_end",
-        "original_worker_exit_zero": True,
+        "original_worker_exit_status": observed["exit"],
+        "original_worker_exit_zero": observed["exit"] == 0,
         "automatic_end_before_manual_sync": True,
         "normal_native_exit_before_fixture_cleanup": True,
         "signal_sender": "not observed",
