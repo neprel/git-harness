@@ -117,3 +117,14 @@ Expanded corrected focused set, including isolation/atomic-command oracles:
 Lint/format of six correction files and existing acceptance selection checker pass.
 [Corrected full portable log](portable-corrected-verification.log):4873 passed,
 18 deselected,14 warnings,exit0 in103.28s. No Linux or native run is claimed. Original full/failed logs remain unchanged.
+
+
+## Independent acceptance
+
+Reviewer/1 accepted corrected source0b131c37/submission1047a32f at7ace28c1
+(checklist783f2d5e), with all six criteria and both findings closed. See
+[round2 review](round2-independent-review.md) and its linked exact-source,
+verification, isolation and AST evidence. Independent focused305Mac/303Linux
+plus51isolation each platform pass; Linux container removed. Collection-only
+4873Mac/4867Linux counts do not imply a full Linux run. No native/inference/CI
+execution; TASK-033 remains0/3 under manager coordination.
