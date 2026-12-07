@@ -40,7 +40,7 @@ guards. Do not invent a historical cause from that diagnostic.
   from the existing private record into existing failure facts. No raw stdout,
   stderr, transcript, environment or new collection framework. Keep repeated
   readiness observations bounded rather than accumulating every poll forever.
-- [ ] Verify meaningful initial/delayed-ready, malformed/error/changed-identity
+- [x] Verify meaningful initial/delayed-ready, malformed/error/changed-identity
   paths with existing isolated helpers and original independent review. No
   owner-local native clients, paid inference, speculative runtime/workflow or
   dependency changes, native matrix replay or new CI before manager selection.
@@ -115,7 +115,7 @@ JSON; normal runner completion replaces it. This observes phases, not root cause
 Verification: corrected focused57 passed; full portable4873 passed,18 deselected,
 14 warnings,exit0; Claude-related regression1317 passed; lint/format11 files pass;
 existing native acceptance selection checker complete. Initial full4867P6F is
-preserved with confirmed fixes; see [executor evidence](../../../../probes/TASK-034/README.md)
+preserved with confirmed fixes; see [executor evidence](../../../probes/TASK-034/README.md)
 and its logs. No coverage percentage is claimed for --no-cov.
 
 No native client, inference, CI dispatch/push, workflow/dependency/runtime or
@@ -132,7 +132,7 @@ underR6; route the approved minimal OpenCode phases to the actually observed fir
 root-family case, replacing initially approved but mistaken cases-only route.
 Manager explicitly clarified that scope after checking the acceptance manifest;
 restore cases-controller/prefix oracles and avoid expanding to a framework.
-See [original round1 review](../../../../probes/TASK-034/round1-independent-review.md).
+See [original round1 review](../../../probes/TASK-034/round1-independent-review.md).
 305 focused tests passed16.60s, but these findings remain. Linux verification was
 prepared only, not run; its never-started private container was removed. No
 reviewer product/native/CI action. Historical outcomes, executor/reviewer identity,
@@ -170,10 +170,29 @@ Verification:103 focused tests passed; full portable4873 passed,18 deselected,
 native acceptance selection checker remains complete. Corrected initial full
 4872P1F exposed isolated route-helper observer lookup; moving observations to
 callers preserved that helper and oracle without test changes. Failed and passing
-logs are retained in [executor evidence](../../../../probes/TASK-034/README.md).
+logs are retained in [executor evidence](../../../probes/TASK-034/README.md).
 
 No native/paid inference/Linux test/CI/push/runtime/workflow/dependency/LICENSE
 change. Same report path, incomplete-only semantics and normal final summary
 remain unchanged. Last observed phase is not historical cause. Original review
 and failed candidate/cancellation stay preserved; TASK-033 stays0/3.
 Returned to original reviewer/1 for independent acceptance; no self-approval.
+
+
+### Round2 independent acceptance — reviewer/1,2026-12-07
+
+Accepted corrected source `0b131c37`, submission `1047a32f`; all six criteria
+verified. R1 semantic interruption completion and R2 observed family-only route
+are closed; cases controller restored byte-for-byte, original oracles retained.
+Independent focused305Mac/303Linux+2Darwin deselected, plus51isolation cases each
+platform pass. Ruff11files/acceptance map pass; collection4873Mac/4867Linux only.
+AST comparisons preserve functional controller/runner logic except approved
+readiness and observations. Exact source copies, original logs, incomplete
+interruption/non-pass/final-overwrite and closed projection verified. Linux
+private container removed/absence verified; no native client/inference/CI action.
+See [original round2 review](../../../probes/TASK-034/round2-independent-review.md)
+and its linked verification/isolation/AST evidence. Prior source/submissions,
+round1 findings, manager scope clarification and failed logs are preserved.
+Historical causes remain unknown and TASK-0330/3; manager owns next coherent CI.
+Owner LICENSE/AGENTS.md/peer edits retained. Task moved atomically without overwrite
+to done/developer with original executor/reviewer/dependency/history preserved.

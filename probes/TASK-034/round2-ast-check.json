@@ -1,0 +1,38 @@
+{
+  "base": "06d8973a",
+  "source": "0b131c37",
+  "result": "PASS",
+  "checks": {
+    "works/tests/native/antigravity/controller.py": {
+      "observer_import": 1,
+      "private_parameter": 1,
+      "observation": 7
+    },
+    "works/tests/native/antigravity/capsule.py": {
+      "private_path": 1,
+      "controller_only_argument": 1
+    },
+    "works/tests/native/opencode/family_controller.py": {
+      "observer_import": 1,
+      "private_path": 1,
+      "observer_function": 1,
+      "observation": 17
+    },
+    "works/tests/native/test_opencode.py": {
+      "private_path": 1,
+      "controller_only_argument": 1
+    },
+    "works/tests/conftest.py": {
+      "private_option": 1
+    },
+    "works/scripts/run_native.py": {
+      "observer_function": 1,
+      "private_path": 1,
+      "observation": 1,
+      "controller_only_argument": 1
+    },
+    "works/tests/native/opencode/cases_controller.py": "byte-identical",
+    "works/tests/native/claude/channel_controller.py": "other methods/Core invoke unchanged; run only approved initial readiness"
+  },
+  "verifier_correction": "First strip attempt also removed pre-existing runner progress assignments; narrowed path filter, no product finding."
+}

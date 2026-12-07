@@ -1,0 +1,39 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "0b131c37",
+  "submission": "1047a32f",
+  "focused_mac": {
+    "passed": 305,
+    "seconds": 15.46,
+    "additional_isolation_passed": 51,
+    "additional_seconds": 2.0
+  },
+  "focused_linux": {
+    "passed": 303,
+    "deselected": 2,
+    "seconds": 7.0,
+    "additional_isolation_passed": 51,
+    "additional_seconds": 0.23
+  },
+  "collection_only": {
+    "mac": 4873,
+    "linux": 4867,
+    "not_full_suite_pass": true
+  },
+  "copied_source_hashes": {
+    "works/scripts/run_native.py": "4b2e0afdde842a5718e1b5d9af2e0cce3033270b1b09459cd87e836439d73545",
+    "works/tests/conftest.py": "92baacefda48cc483b34065fef2139795c0e0d9679533ffeb5a52448e139471c",
+    "works/tests/native/antigravity/capsule.py": "fdf9dcecb3ede4b19963d7fefa06edad212a27c6d4de122bcd40f60a1a577f9f",
+    "works/tests/native/antigravity/controller.py": "5a07e4af02835a3ec9c48566ca3201102deba674fe6b2016bebd38c13b7c6bd4",
+    "works/tests/native/claude/channel_controller.py": "378368e39b737ea721942ec2340b6ef1bc7383fa7deee6052a6731bb5e10562f",
+    "works/tests/native/claude/failure_projection.py": "129f2ce756e5d808f049757347ba1b59cac67a6de2acfc608617d8b3b7f12007",
+    "works/tests/native/opencode/family_controller.py": "86e993b24084ad2cf97e165077ad8011cd0941886be6b045dd02bd0c40711faa",
+    "works/tests/native/test_opencode.py": "35b3980a9242c19b0ce6796476981da7d7c5e6312da612cb0488bf6408363b23",
+    "works/tests/unit/test_claude_channel_readiness.py": "994d1a615b991c1e1ba0919f44369ff7bed76ed16013bd49cf834c0061398c89",
+    "works/tests/unit/test_native_incomplete_report.py": "187db695f43fd295102c22ca8b4b461d660d5d21dadea98cc6382d29f0e424cf",
+    "works/tests/unit/test_opencode_readiness_fixture.py": "743be714896731d8153bea887274b2192caee42024a94b3f279df090fb7f4e6a"
+  },
+  "original_failed_logs_preserved": true,
+  "runtime_workflow_dependencies_unchanged": true,
+  "native_client_invocations": 0
+}
