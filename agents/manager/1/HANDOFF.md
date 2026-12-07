@@ -2396,3 +2396,20 @@ CHANGE010 synchronized/archived unchangedID with approvals/history preserved;
 currentSPEC/FEATURE012/plan updated editorialstatus. Tag remainsimmutablefb58.
 No GitHubRelease requested/created. OwnerAGENTS/LICENSE/untrackedfiles untouched.
 Only finalmetadata closure push remains; product/workflowtree exactreleasefb58.
+
+
+### CURRENT — TASK-029 CLI documentation audit (2026-12-07)
+
+Owner asks code inspection + accurate CLI parameter purpose/results/errors for
+AI agents. NewTASK029 assigneddeveloper1/reviewer1, dependsaccepted016; source
+anddefaults/parser/command/services/adapteroptions reviewed againstcurrentSpecs.
+DocsONLY rootREADME/worksREADME/existingguides+works/docs/cli.md; no runtime,
+interface/specbehavior/deps/workflowchange/release/nativecalls. KeepREADMEshort.
+Allold28release tasks remainDONE/1.0.0published; historicalCOORDINATIONentries
+markedhistorical andcurrentplanaddsTASK029. Both currentnative threads verified
+bycwd/discovery andnotified; originalreviewer willindependentlyreview.
+Concrete docstaleness: rootREADMEprepublicationinstall/nativeMacunadvertised;
+sourceaccurate root/subcommandoptions, quiet/JSON scope, stdin exclusivity,
+GCscope/selectorconflicts/runpreview semantics flaggedtoexecutor.
+OwnerAGENTS/LICENSE/untrackedchanges untouched. Do not publishnewversion as part
+ofdocs-onlyrequest. Continue untildocsaccepted, no fullnativeCIneeded.

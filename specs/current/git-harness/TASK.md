@@ -1,6 +1,6 @@
 # Implementation graph
 
-All 28 tasks are independently accepted. TASK-016 was accepted at 890ce2b8
+All 28 release tasks are independently accepted. TASK-016 was accepted at 890ce2b8
 after publication of `git-harness 1.0.0`: exact-commit CI 47522825603 and
 Release 47524966710 passed, and the public wheel/sdist and clean installation
 were independently verified. The release tag `v1.0.0` points to
@@ -9,6 +9,10 @@ were independently verified. The release tag `v1.0.0` points to
 TASK-028 accepts Linux/macOS parity in its recorded pins and modes. CHANGE-010
 and CHANGE-011 are synchronized and archived. Earlier evidence retains its
 original scope; no universal native pairwise support claim is added.
+
+Post-release TASK-029 is assigned to developer/1 for a code-verified CLI reference
+and documentation corrections requested by the owner on 2026-12-07. It changes
+documentation only and requires independent reviewer/1 acceptance.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 
@@ -30,6 +34,8 @@ graph TD
   A14["TASK-014: Implement Pi adapter"]
   A15["TASK-015: Integrate lifecycle and cross-harness history"]
   A16["TASK-016: Prepare release candidate"]
+  A29["TASK-029: Document implemented CLI"]
+  A16 --> A29
   A17["TASK-017: Implement isolated test foundation"]
   A18["TASK-018: Implement GitHub CI and release workflows"]
   A19["TASK-019: Complete Git Harness rename"]

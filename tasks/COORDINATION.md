@@ -2,6 +2,14 @@
 
 Manager: manager/1. Updated: 2026-11-29.
 
+## Current coordination — 2026-12-07
+
+TASK-029 is assigned to developer/1 for the owner-requested code-verified CLI
+documentation update; reviewer/1 independently reviews it. All 28 release tasks
+are done and 1.0.0 is published. Current task files and current specifications
+are authoritative. Earlier coordination entries below are historical and do not
+reopen completed work or override current platform/publication requirements.
+
 ## Owner conformance audit — 2026-11-29
 
 Independent read-only review found no new public commands, runtime dependencies,
