@@ -1,3 +1,16 @@
+# CURRENT: TASK-034 corrected0b131c37 returned to original reviewer/1
+
+Original source3a02ec0e/submission90899fa8 returnedaa01b67e for two findings.
+Corrected ordinary interruption test removes10s cap; observed OpenCode first
+root-family replaces mistaken cases instrumentation/launch enums. Original cases
+controller and atomic route helper/oracles preserved. Same incomplete report route.
+Corrected focused103P/fullportable4873P18deselected/0FE;6-file lint/format pass.
+See tasks/review/reviewer/1/TASK-034.md and probes/TASK-034/README.md for exact
+history, preserved failure logs and corrected success log. Original independent
+reviewer/1 must accept; no native/paid inference/Linux/CI/push has been run.
+Runtime/deps/workflow/LICENSE preserved; TASK-0330/3. Await original review.
+Earlier handoff entries below are historical.
+
 # CURRENT: TASK-034 submitted source3a02ec0e; original reviewer/1 pending
 
 Developer/1 thread01a21d03-3f19-7911-80e5-44e8b2cc77cd; launch directory unchanged.

@@ -46,7 +46,7 @@ guards. Do not invent a historical cause from that diagnostic.
   dependency changes, native matrix replay or new CI before manager selection.
 - [ ] Before another hosted run, retain a bounded content-free last observed
   case/phase for the repeatedly stalled Antigravity checkpoint and OpenCode
-  cases in the existing --report file. Mark partial data explicitly incomplete;
+  root-family test (the first dispatched OpenCode node) in the existing --report file. Mark partial data explicitly incomplete;
   normal final report and all success criteria remain unchanged. Verify that
   interruption leaves recoverable non-success progress. No new artifact,
   workflow, PID monitor, timer or generic collection framework. Coordinate
@@ -85,7 +85,7 @@ before pytest. Route the path through one test-only --native-progress-report
 pytest option alongside existing native options, default None; no environment
 routing/restoration is needed. Pass it explicitly only to test controllers, not native
 client arguments/environment. Record bounded fixed phases for Antigravity
-checkpoint and OpenCode cases in the same existing --report file; normal final
+checkpoint and OpenCode root-family in the same existing --report file; normal final
 summary replaces it unchanged. No new module/plugin/workflow/artifact/monitor/
 timer or collection framework. Verify interrupted partial data cannot be counted
 as a pass and normal report completion is unchanged.
@@ -138,3 +138,42 @@ prepared only, not run; its never-started private container was removed. No
 reviewer product/native/CI action. Historical outcomes, executor/reviewer identity,
 failed logs, owner/peer edits and TASK-0330/3 are preserved. Corrected coherent
 work must return to reviewer/1 for independent re-review before another CI.
+
+
+### Scope correction — manager/1
+
+The manager's initial cases_controller assumption was incorrect: acceptance.json
+selects test_root_family first for OpenCode discovery. Current diagnostic scope
+is the observed family controller plus Antigravity checkpoint. Replace the
+unobserved cases-only instrumentation and restore its original oracles; do not
+expand to all controllers. The initial source/review records above remain as
+history. Remove the new ordinary10s wait limit before resubmission.
+
+
+### Round1 correction — developer/1
+
+Corrected source `0b131c37`, retaining original source `3a02ec0e`, original
+submission and independent return `aa01b67e` in history.
+
+- R1: planned ordinary-child interruption now waits for semantic completion
+  with communicate(), with no new test expiry. Nonzero termination, complete
+  incomplete-JSON/no-success assertions and unexpected-failure cleanup remain.
+- R2: manager-corrected observed first test_root_family receives the explicit
+  progress path and fixed configure/backend/registration/readiness/timer/route/
+  message/reply/exit/cleanup observations. Removed cases-only inner diagnostics
+  and launch enums; cases_controller is byte-identical to pre-TASK034 source.
+  Existing family prefix verifies readiness during both original Core checks;
+  cases readiness oracles and atomic route helper/oracle remain unchanged.
+
+Verification:103 focused tests passed; full portable4873 passed,18 deselected,
+14 warnings,exit0 in103.28s; lint/format of all six correction files pass and
+native acceptance selection checker remains complete. Corrected initial full
+4872P1F exposed isolated route-helper observer lookup; moving observations to
+callers preserved that helper and oracle without test changes. Failed and passing
+logs are retained in [executor evidence](../../../../probes/TASK-034/README.md).
+
+No native/paid inference/Linux test/CI/push/runtime/workflow/dependency/LICENSE
+change. Same report path, incomplete-only semantics and normal final summary
+remain unchanged. Last observed phase is not historical cause. Original review
+and failed candidate/cancellation stay preserved; TASK-033 stays0/3.
+Returned to original reviewer/1 for independent acceptance; no self-approval.
