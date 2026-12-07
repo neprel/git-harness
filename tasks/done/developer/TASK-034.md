@@ -44,7 +44,7 @@ guards. Do not invent a historical cause from that diagnostic.
   paths with existing isolated helpers and original independent review. No
   owner-local native clients, paid inference, speculative runtime/workflow or
   dependency changes, native matrix replay or new CI before manager selection.
-- [ ] Before another hosted run, retain a bounded content-free last observed
+- [x] Before another hosted run, retain a bounded content-free last observed
   case/phase for the repeatedly stalled Antigravity checkpoint and OpenCode
   root-family test (the first dispatched OpenCode node) in the existing --report file. Mark partial data explicitly incomplete;
   normal final report and all success criteria remain unchanged. Verify that
