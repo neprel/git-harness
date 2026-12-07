@@ -495,11 +495,25 @@ def call(cwd, environment, arguments):
         stderr = result.stderr if result is not None else ""
         lines = stderr.splitlines()
         status_line = lines[-1] if lines else ""
+        # Closed CLI error enum: 0 unknown, 1 lock_timeout, 2 uncertain_worker.
+        # These errors both exit 5; callback diagnostics cannot identify them.
+        command_error = 0
+        if (
+            result is not None
+            and result.returncode == 5
+            and len(stderr) <= 65536
+            and len(lines) == 1
+        ):
+            for index, code in enumerate(("lock_timeout", "uncertain_worker"), 1):
+                prefix = code + ": "
+                if status_line.startswith(prefix) and status_line[len(prefix) :].strip():
+                    command_error = index
         error.observation = {
             "failed_command": arguments[0],
             "command_returncode": result.returncode if result is not None else None,
             "command_elapsed_ms": int((time.monotonic() - started) * 1000),
             "command_timeout": isinstance(error, subprocess.TimeoutExpired),
+            "command_error_code": command_error,
             "command_status": next(
                 (i for i, value in enumerate(statuses, 1) if status_line.startswith(value + ": ")),
                 0,

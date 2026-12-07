@@ -209,6 +209,7 @@ def test_failed_public_command_exports_only_fixed_categories(monkeypatch, tmp_pa
             "command_elapsed_ms": 250,
             "command_timeout": mode == "timeout",
             "command_status": {"uncertain": 4, "unavailable": 1}.get(mode, 0),
+            "command_error_code": 0,
             "command_reason": {"uncertain": 13, "unavailable": 12}.get(mode, 0),
         }
         output = tmp_path / "private"
