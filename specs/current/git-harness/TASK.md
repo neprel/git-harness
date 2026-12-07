@@ -33,6 +33,9 @@ actual error-code observation only. TASK-036 is independently accepted at350e54b
 for existing-report recovery via the artifact directory, verified with ordinary
 Docker payloads. Historical native causes remain unknown. Manager selects the
 next coherent full CI candidate; a new three-pass series starts at0/3.
+CI47830425859 failed Linux report writes with EACCES after all12 payload cases
+passed. TASK-037 is assigned for a demonstrated directory-permission correction
+and ordinary Linux ownership regression; native/root-cause claims stay qualified.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 
@@ -71,6 +74,8 @@ graph TD
   A34 --> A35
   A36["TASK-036: Verify interrupted Linux report recovery"]
   A34 --> A36
+  A37["TASK-037: Correct Linux report write permissions"]
+  A36 --> A37
   A17["TASK-017: Implement isolated test foundation"]
   A18["TASK-018: Implement GitHub CI and release workflows"]
   A19["TASK-019: Complete Git Harness rename"]

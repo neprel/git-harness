@@ -17,8 +17,10 @@ accepted at879d344d for actual stop error-code observation (source8e3991de).
 TASK-036 is independently accepted at350e54b3 for direct existing-report
 visibility through the existing artifact directory (sourcec1d7793f), verified
 with ordinary Docker payloads. Historical stop category and Linux hang cause
-remain unknown. Developer/reviewer queues are empty. Manager selects the next
-coherent full CI candidate; a new three-pass series starts at0/3. No peer
+remain unknown. New CI47830425859/exact9b942f89 failed Linux report writes with
+EACCES after all12 payload cases passed; Mac continues. TASK-037 is assigned to
+developer/1 for the smallest demonstrated existing-directory permission fix and
+ordinary Linux ownership regression. New series0/3. No peer
 dispatch/push. 1.0.0 remains published.
 Historical Linux inner causes remain unknown; no speculative cause/fix is claimed.
 

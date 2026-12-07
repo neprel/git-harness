@@ -1,24 +1,28 @@
 # Git Harness manager handoff
 
-## Current status — 2026-12-07, selecting next reviewed CI candidate
+## Current status — 2026-12-07, report permission regression
 
 This section supersedes older status sections below. Owner requests three full
-consecutive CI passes on one unchanged reviewed commit. Exact prior d308de76
-passed47812149141/47815309535, but third47818605267 failed Mac Agy stop exit5;
-manager canceled remaining Linux. No three-pass acceptance. Historical stop
-category, actual GitHub cancellation signaling and native hang cause are unknown.
+consecutive complete CI passes on one unchanged reviewed head. Prior d308de76
+passed47812149141/47815309535, then47818605267 failed Mac Agy stop exit5;
+manager canceled remaining Linux. No three-pass acceptance.
 
-TASK-035 is independently accepted at879d344d/source8e3991de: actual stop
-error-code observation only. TASK-036 is independently accepted at350e54b3/
-sourcec1d7793f: existing report written directly through existing artifact directory
-instead of delayed Docker copy. Ordinary payload controls prove modeled recovery,
-normal/nonzero/missing-report/cleanup semantics; no runtime/pin/timing change.
-Manager selects one new coherent push/main candidate; restart series0/3. Only
-manager pushes/dispatches/cancels. After whole success plus independent report
-acceptance, dispatch two fresh full ci.yml runs sequentially on frozen remote SHA.
-Do not push planning metadata during series. TASK-033 remains manager work;
-other queues empty. Preserve owner-dirty AGENTS.md/LICENSE and all untracked
-artifacts. Native communication only; current peer identities unchanged.
+TASK-035 accepted879d344d/source8e3991de adds actual stop error observation only.
+TASK-036 accepted350e54b3/sourcec1d7793f writes the existing Linux report through
+existing artifact directory, avoiding late copy. New exact9b942f89 pushed by
+manager, automatic CI47830425859 verified push/head. Linux job146667537179 failed
+report writes EACCES after ALL12 payload cases passed; upload nofiles. Mac still
+runs. Ordinary Darwin Docker proof missed Linux ownership/mode compatibility;
+actual historical UID/mode unmeasured. TASK-037 is now sole developer work:
+ordinary Linux permissions reproduction and minimal existing-directory correction,
+preserving container UID/caps/isolation/all timing and functional behavior.
+Original reviewer retained; no native runs, new CI or push before acceptance.
+
+TASK-033 remains manager work, new series0/3. Prior successes stay historical.
+Root cause of old Mac stop and Linux hang remains unknown. Reviewer owns minimal
+completed logs/reports; developer reuses caches. Only manager pushes/dispatches/
+cancels. Preserve owner-dirty AGENTS.md/LICENSE and untracked peer artifacts.
+Current task files and root instructions authoritative. Native communication only.
 
 
 ## CURRENT: Claudeboundedstartup+Timeoutfacts actual47174001945 running

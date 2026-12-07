@@ -58,6 +58,7 @@ observation; no independent dispatch.
 | First success | [47812149141](https://github.com/neprel/git-harness/actions/runs/47812149141) | push/1 | d308de764928a284c7435d96303e5241ff0cbcbe | All 13 jobs successful; independently confirmed by reviewer/1 |
 | Repeat2 | [47815309535](https://github.com/neprel/git-harness/actions/runs/47815309535) | workflow_dispatch/1 | d308de764928a284c7435d96303e5241ff0cbcbe | All 13 jobs successful; independently confirmed by reviewer/1 |
 | Repeat3 | [47818605267](https://github.com/neprel/git-harness/actions/runs/47818605267) | workflow_dispatch/1 | d308de764928a284c7435d96303e5241ff0cbcbe | Mac Native failed; manager canceled remaining Linux Native; remaining 11 jobs successful |
+| New candidate | [47830425859](https://github.com/neprel/git-harness/actions/runs/47830425859) | push/1 | 9b942f89f7ecb79cf9bf9d2a26a4cd9f1907cda2 | Linux report writes failed EACCES after all12 payload cases passed; Mac running; series 0/3 |
 
 ## Review
 
@@ -126,3 +127,17 @@ the modeled gap and correction; actual historical signaling/hang and stop error
 remain unknown. No runtime, pin or timing changes. Manager now selects one new
 coherent full CI candidate. The prior two passes are historical, not reusable
 for the new head; the new three-consecutive-success series starts at0/3.
+
+Manager pushed exact9b942f89f7ecb79cf9bf9d2a26a4cd9f1907cda2 (exit0);
+works/workflow tree equals independently accepted350e54b3. Automatic CI47830425859
+verified push event/exact head/in_progress. Freeze this remote head during the
+new series; hold subsequent planning metadata locally. No duplicate manual run.
+
+Linux Native job146667537179 failed after5m57s. Reviewer completed log confirms
+all12 payload cases passed, then all six final report writes failed Errno13 at
+the new /reports paths. Upload explicitly found no files. Existing controlled
+Darwin-hosted Docker tests did not establish Linux directory ownership/mode
+compatibility. Exact historical host UID/mode are unmeasured. TASK-037 is assigned
+for ordinary Linux permission reproduction and the smallest existing-directory
+correction, preserving container capabilities/isolation. Mac jobs continue;
+no new run before independent acceptance. This is no native-hang cause claim.
