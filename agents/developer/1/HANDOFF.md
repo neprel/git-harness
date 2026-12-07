@@ -1,3 +1,30 @@
+# CURRENT: TASK-031 submitted for original independent review
+
+Developer/1,2026-12-07 sameverifiedthread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
+Source5028b8a2 onlyDarwinfixturekqueuecontrol(None,1,None), nofixturedeadline;
+allPID/birth/filter/flags/NOTE_EXITSTATUS/status0/beforeforcedcleanup/history
+oracles unchanged. ExistingordinaryPythonchild0/7 delayeduntilrealreadboundary:
+old11red12pass incl2realred; current140PASS11.36/RuffformatdiffPASS/noNative.
+Taskreview/reviewer/1/TASK-031.md originalreviewer01a220e2-cf30-7a21-bd3d-cc2b16bdf087.
+Probeprobes/TASK-031 source/rawlogs/repro/results/hashes. No extraNative/CI/push.
+
+SAMECI47788606508 exactaa41 FINALCANCELLED byMANAGER afterMacNativefailure;
+11jobsSUCCESS, Mac11nativeP1F:Nativeexit0PASSED, originaltimerkqueueimmediatepoll
+empty atchannel_darwin50. Eventualtimerstatus UNKNOWN. Initialadjacent-line
+nonzeroNativeexitclaim WRONG/explicitlywithdrawn; doNOTreuseit. Sixportable
+4836Mac4830Linux/0FES/actualbranch85.6132..85.7039; local90.95/90.96wascombined
+pytestTOTALnotstandalonebranch. Cache/tmp/task030-ci477886-reports.
+
+Linux477886 raw/tmp/task031-ci477886-linux-job.log bytepreservedprobe31;
+Codex1PASS30.88/Claude3PASS72.87 thenOpenCodecontainerisolation09:21:15,noresult
+untilmanagercancel09:45:03 (~23m49), jobcancel09:45:07; artifact16046419874exact2
+reports. Pi/Agy/cycleNOTreached. DifferentfrompriorAgy57min; nosharedcauseproof.
+No speculativeLinuxfix. Managerplansseparatecommonrunnerread-onlyinvestigation
+_after031_:strace-f/communicatebeforeownedcleanup, rootexit+traceddescendant may
+retainwait. Needordinarycontrolledprocess+realstraceproof beforeanypatch/causeclaim.
+No thirdCI/native replay. Maintainoneactiveimplementation; waitoriginal031review.
+TASK030/029acceptedhistorypreserved; LICENSEfac6/ownerAGENTS/unrelatedpeerfiles.
+
 # CURRENT: TASK-030 independently accepted d616b43a
 
 Original reviewer/1 accepted exactsource63f5f5e6/a5/evidence014b059e/submissionab3ca817;

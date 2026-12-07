@@ -26,10 +26,10 @@ FEATURE-011 R6 clarification. TASK-030 acceptance and historical results remain.
 
 ## Acceptance criteria
 
-- [ ] Reproduce the unnecessary instantaneous event-order requirement with the
+- [x] Reproduce the unnecessary instantaneous event-order requirement with the
   existing observer tests/controlled ordinary processes. Do not claim an
   unobserved eventual timer result or a product/native startup failure.
-- [ ] Await the event for the same captured original PID using existing kqueue,
+- [x] Await the event for the same captured original PID using existing kqueue,
   without a new test deadline. Preserve PID/birth subscription, filter/error/
   NOTE_EXIT/NOTE_EXITSTATUS and exit0 assertions before fixture cleanup. Preserve
   actual automatic-history/no-op and normal-exit evidence; no forced success.
@@ -37,13 +37,26 @@ FEATURE-011 R6 clarification. TASK-030 acceptance and historical results remain.
   status. Use meaningful focused checks and original independent review before
   a manager-selected CI push. No host native harness, paid inference, new
   dependency/framework/workflow or runtime behavior change.
-- [ ] Preserve this failed CI and qualify the still-running Linux job separately.
+- [x] Preserve this failed CI and qualify the still-running Linux job separately.
   Do not add speculative Linux changes or repeat the native matrix blindly.
 
 ## Execution
 
 Assigned developer/1; evidence in probes/TASK-031/ only as needed. Existing
 reviewer Macfailedlog and6JSON cache are sufficient; reuse them.
+
+Developer verification2026-12-07, source `5028b8a2`: changed only the existing
+kqueue exit observation to block on its same captured subscription, preserving
+all event/identity/status0/lifecycle assertions. Extended the existing ordinary
+Darwin child0/7 tests to hold the child at stdin until observation begins. Old
+helper:11expected failures/12passes, including both real delayed-exit controls;
+corrected source:140focused tests passed11.36s, Ruff/format/diff clean.
+No new deadline, native client, product/dependency/workflow or user-state change.
+[Findings and reproduction](../../../../probes/TASK-031/README.md) preserve exact
+Macfailure/manager-canceled Linux evidence and source/log hash identities.
+New Linux wait was at OpenCode after Codex/Claude passed; unlike prior Antigravity
+wait, its inner cause is unknown. No speculative Linux change or replay.
+Original independent review pending; no self-approval or CI push.
 
 ## Review
 
