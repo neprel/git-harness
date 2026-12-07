@@ -23,18 +23,31 @@ This is a one-off verification request, not a permanent new workflow/release gat
 
 - [x] First obtain a complete successful CI run, with all13requiredjobs and their
   portable/native checks passing; no missing/failed/skipped/canceled gate.
-- [ ] Execute two further complete fresh runs sequentially using existing CI
+- [x] Execute two further complete fresh runs sequentially using existing CI
   workflow_dispatch, on the same commit and unchanged configuration/pins. Manager
   owns dispatch; confirm remote main before dispatch and actual run SHA after.
-- [ ] Require all three complete successes in sequence. Preserve every failed
+- [x] Require all three complete successes in sequence. Preserve every failed
   attempt; if any run fails, investigate before further repeats. After a fix or
   source change, establish a new same-commit series rather than combining heads
   or cherry-picking earlier successful jobs/runs.
-- [ ] Record run IDs/events/attempts/commit and complete outcomes. Reviewer/1
+- [x] Record run IDs/events/attempts/commit and complete outcomes. Reviewer/1
   independently confirms the series using existing checks/reports. Use minimal
   records; no new workflow, test deadline, collector framework or publication.
 
 ## Execution
+
+Completed three consecutive full successes on exact
+`cae85889c59e2ccaabb12f69ffacdea8e876bf2a`: 47918486902 push/1,
+47922774739 workflow_dispatch/1, 47926376114 workflow_dispatch/1.
+All13 jobs in each run succeeded. Reviewer/1 independently verified every run's
+six portable reports (5022 per Mac job,5010 per Linux job,0FES,>85branch)
+and12 native cases per OS (complete reports/exit0, unchanged pins/node/cycle).
+Runs were fresh, sequential and on unchanged source/configuration; no CI/test
+retry, mixed heads or selected subset. Manager independently confirmed exact
+three-run API list and unchanged remote main. Formal task acceptance remains
+with reviewer/1; executor does not approve this task. No fourth run or push.
+
+### Execution history
 
 Prior failed candidate: CI47800092025, push/main,
 06d8973abfbda1557159a886f051f43cc6a3a3ce: Macnative failed; manager canceled
@@ -60,6 +73,9 @@ observation; no independent dispatch.
 | Repeat3 | [47818605267](https://github.com/neprel/git-harness/actions/runs/47818605267) | workflow_dispatch/1 | d308de764928a284c7435d96303e5241ff0cbcbe | Mac Native failed; manager canceled remaining Linux Native; remaining 11 jobs successful |
 | New candidate | [47830425859](https://github.com/neprel/git-harness/actions/runs/47830425859) | push/1 | 9b942f89f7ecb79cf9bf9d2a26a4cd9f1907cda2 | Linux report writes failed EACCES after all12 payload cases passed; manager canceled Mac; series 0/3 |
 | Current candidate | [47839909697](https://github.com/neprel/git-harness/actions/runs/47839909697) | push/1 | 5814ae29b7ed04447f89b6671187c8734f172d41 | Failed: Mac Native failure, Linux Native cancelled, 11 other jobs successful; series 0/3 |
+| Current series pass1 | [47918486902](https://github.com/neprel/git-harness/actions/runs/47918486902) | push/1 | cae85889c59e2ccaabb12f69ffacdea8e876bf2a | All13 jobs successful; independently verified; series1/3 |
+| Current series repeat2 | [47922774739](https://github.com/neprel/git-harness/actions/runs/47922774739) | workflow_dispatch/1 | cae85889c59e2ccaabb12f69ffacdea8e876bf2a | All13 jobs successful; independently verified; series2/3 |
+| Current series repeat3 | [47926376114](https://github.com/neprel/git-harness/actions/runs/47926376114) | workflow_dispatch/1 | cae85889c59e2ccaabb12f69ffacdea8e876bf2a | All13 jobs successful; independently verified; series3/3 |
 
 ## Review
 
@@ -230,3 +246,41 @@ plus bounded actual OC same-marker facts. Runtime/workflow/waits/audit unchanged
 Manager selects next coherent full candidate at0/3; prior successful runs do not
 transfer across heads. Reviewer must remain active through final result/report
 and notify failures promptly; a background process alone does not wake an agent.
+
+Manager pushed exactcae85889c59e2ccaabb12f69ffacdea8e876bf2a (exit0),
+works/workflow identical to independently accepted10cee78f. Automatic CI47918486902
+verified push/exact head/in_progress. Freeze this remote head; no planning-only
+push mid-series. Reviewer owns sole continuous active watch and minimal report
+fetch until final findings; developer reuses caches without a duplicate watcher.
+
+First whole success47918486902 independently verified by reviewer/1: all13 jobs,
+six portable reports5022Mac/5010Linux each/0FES/>85branch/exacthead and all12
+native cases per OS with complete exit0 reports/pins/node/cycle unchanged.
+Manager independently confirmed final API, remote main still exactcae85889 and
+no active/new competing CI. Series1/3. Intent: one fresh full repeat2 through
+existing ci.yml workflow_dispatch on unchanged remote main; no source/config push.
+
+Manager dispatched repeat2 once, command exit0 returned47922774739. Actual
+workflow_dispatch/attempt1/exact frozenhead verified queued. No source/pin/config
+or workflow change. Reviewer owns sole active watch/fetch; no additional dispatch
+until this whole result and independent acceptance.
+
+Second whole success47922774739 independently verified by reviewer/1: all13
+jobs, all six portable reports5022M/5010L/0FES/>85branch/exacthead and all12
+native cases per OS with complete exit0 reports/pins/node/cycle unchanged.
+Same-run watcher API TCP timeout required reconnect only; no CI/test retry.
+Manager confirmed final API and unchanged remote maincae85889 with no active
+competing CI. Series2/3. Intent: one fresh complete final repeat3 via existing
+ci.yml workflow_dispatch on the same frozen remote head; no source/config push.
+
+Manager dispatched final repeat3 once, command exit0 returned47926376114.
+Actual workflow_dispatch/attempt1/exact frozenhead verified queued. Reviewer
+owns sole active watch/minimal reports through full result; developer reuses
+caches. No further dispatch or source/config/pin push while it runs.
+
+Final repeat3 completed SUCCESS and independently verified by reviewer/1. Watch
+70914 exited0; no active observation commands. Owner's requested series is3/3.
+All failed earlier candidates and their qualified causes/cancellations remain
+above and in probes/TASK-033/. Records are local-only to preserve the tested
+remote SHA and avoid an unnecessary fourth automatic CI run. Submitted to
+original reviewer/1 for task acceptance, not self-approved.

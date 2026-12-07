@@ -51,6 +51,13 @@ at10cee78f/source48f719c5 for that correction and bounded OC same-marker cleanup
 facts, with runtime/waits/audit unchanged. Manager selects next coherent reviewed
 candidate; TASK-033 stays0/3.
 
+Current completion checkpoint: owner-requested three-run series is3/3 on
+exactcae85889c59e2ccaabb12f69ffacdea8e876bf2a. CI47918486902,47922774739 and
+47926376114 each completed all13jobs successfully; full portable/native reports
+independently verified. TASK-033 submitted to original reviewer/1 for formal
+acceptance; no further implementation/CI/publication work is pending here.
+Earlier paragraphs retain the prior failed candidate history.
+
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 
 ```mermaid

@@ -1,31 +1,23 @@
 # Git Harness manager handoff
 
-## Current status — 2026-12-08, next reviewed CI candidate
+## Current status — 2026-12-08, three full passes submitted for acceptance
 
-This section supersedes older status. Owner requires THREE consecutive complete
-full CI successes on ONE unchanged reviewed SHA, initial+two fresh sequential
-ci.yml manualdispatches, independentlyverified. Goal NOT achieved; newseries0/3.
-TASK-033 is only active task/manager1. Other tasks through040 independentlydone.
+Owner request achieved in execution: THREE consecutive full successes on exact
+cae85889c59e2ccaabb12f69ffacdea8e876bf2a:47918486902 push1,47922774739 manual1,
+47926376114 manual1. All13jobs eachSUCCESS; reviewer independently verified all
+portable5022Mac/5010Linux/0FES/>85branch and12native eachOS/finalexit0/pins.
+Remote main remains exactcae, headfilteredAPIlist exactlythese3successes.
 
-TASK040 accepted10cee78f/source48f719c5: owner explicitly approved fixture-only
-Claude timer0/6 conditional all original normal-native/identity/cleanup/history
-proof; default helperothercontextsstrict, actualsignedstatus6zeroFalse. Same-marker
-boundedactual OC cleanupfacts retainedinexistingincompletereport. Runtime/workflow/
-waits/pins/audit unchanged. No oldhangcause/fixclaim. Managerselects next coherent
-push/main candidate; freeze its remoteSHA during newthreepassseries. No pushes
-merelyforplanningmetadata. Onlymanagerpushes/dispatches/cancels.
-
-Previous5814ae29 CI47839909697 FINALFAILURE:MacClaude timeractual+6 afterNative0,
-Linux110minjobwatchdog/OCcontroller-return incomplete, other11jobsSUCCESS.
-Details/allpriorhistoryinTASK033/probes; no priorgreen transfers acrossheads.
-Ownerapprovedtestclarification alreadyrecordedF011R7; no morepermissionneeded.
-
-Monitoringlapse fixedbyexecution: reviewer SOLEstandardghwatch/artifactfetch and
-mustREMAINACTIVE through finalfindings; backgroundprocess doesNOTwakeidleagent.
-Developerreusescache/sourceassistance, no redundantwatchneeded. Notifyfirstfailure
-promptly; managerhandlesdisposition. No paidinference/ownerhostnativecalls.
-Preserveowner-dirtyAGENTS.md/LICENSE/alluntrackedpeerfiles. NativeCodexmessaging;
-peerIDsunchanged. Currenttasks/rootinstructionsauthoritative.
+TASK033 atomically submitted to original reviewer at
+ tasks/review/reviewer/1/TASK-033.md; formalacceptance pending, no selfapproval.
+Manager submission metadata commit localONLY. Reviewer finalreceipt/acceptance
+mustpreserve all history, move done/manager; then managerupdatecurrentplan and
+report final3/3 withlinks. Do NOT launchfourthrun orpushmetadata totriggerCI.
+Other tasks through040done, noactiveimplementation orwatchcommand. Product1.0.0
+alreadyreleased; no newpublication/tag authorized. Owner-approved test-onlyClaude
+0/6 conditional fullproof recordedF011R7; runtime unchanged. Earlier failedseries
+allpreserved and notcounted. Preserveowner-dirtyAGENTS.md/LICENSE/untrackedfiles.
+NativeCodexcommunication, peerIDsunchanged. Currenttaskfiles authoritative.
 
 
 ## CURRENT: Claudeboundedstartup+Timeoutfacts actual47174001945 running

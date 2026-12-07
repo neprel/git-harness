@@ -4,22 +4,15 @@ Manager: manager/1. Updated: 2026-12-08.
 
 ## Current coordination — 2026-12-08
 
-TASK-033 is the only active task, assigned to manager/1 for three consecutive
-complete CI passes on one unchanged reviewed commit. The goal remains unmet.
-All other tasks through TASK-040 are independently accepted.
+TASK-033 is submitted to original reviewer/1 at tasks/review/reviewer/1/TASK-033.md.
+Owner-requested series is3/3 on unchangedcae85889:47918486902/47922774739/
+47926376114 all13jobsSUCCESS, independently verified full reports. Formal task
+acceptance remains pending; no self-approval. All other tasks through040 accepted.
 
-Latest acceptance: TASK-040 at10cee78f/source48f719c5 implements the owner's
-fixture-only Claude0/6 clarification with all original End/cleanup/history proof,
-plus bounded actual OC cleanup facts in the existing incomplete report. Runtime,
-waits, native pins, audit and workflow unchanged. Historical causes stay unknown.
-
-Previous CI47839909697/exact5814ae29 failed Mac timer+6 and hit Linux110min job
-watchdog; all11 other jobs succeeded. TASK-033 retains full run/history/evidence.
-Manager selects a new coherent reviewed candidate, new series0/3. Only manager
-pushes/dispatches/cancels. Reviewer owns continuous active watch and minimal
-report fetch through final findings; developer reuses caches. Do not assume a
-background watcher wakes an idle agent. No peer source/pin/config change or push.
-1.0.0 remains published; this verification does not publish another release.
+No active implementation or CI remains. No fourth run or push is needed; keep
+result metadata local to preserve tested remote main. Previous failed candidates,
+owner-approved fixture clarification and all supporting history remain in tasks
+and probes. Product1.0.0 remains published; no release action is authorized here.
 
 Current task files and specifications are authoritative. Earlier coordination
 entries below are historical and do not reopen completed work or override current
