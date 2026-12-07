@@ -1,0 +1,360 @@
+{
+  "reviewer": "reviewer/1",
+  "task": "TASK-033",
+  "attempted_series_position": 3,
+  "series_goal_met": false,
+  "previous_complete_successes": [
+    47812149141,
+    47815309535
+  ],
+  "consecutive_three_not_achieved": true,
+  "run": {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-07T12:17:52Z",
+    "event": "workflow_dispatch",
+    "head_branch": "main",
+    "head_sha": "d308de764928a284c7435d96303e5241ff0cbcbe",
+    "html_url": "https://github.com/neprel/git-harness/actions/runs/47818605267",
+    "id": 47818605267,
+    "path": ".github/workflows/ci.yml",
+    "run_attempt": 1,
+    "status": "completed",
+    "updated_at": "2026-12-07T12:45:03Z"
+  },
+  "jobs": [
+    {
+      "id": 146627031969,
+      "name": "Native Linux all five and one shared cycle",
+      "conclusion": "cancelled"
+    },
+    {
+      "id": 146627032360,
+      "name": "Native macOS all five and one shared cycle",
+      "conclusion": "failure"
+    },
+    {
+      "id": 146627032464,
+      "name": "Workflow lint",
+      "conclusion": "success"
+    },
+    {
+      "id": 146627032533,
+      "name": "Native versions opencode",
+      "conclusion": "success"
+    },
+    {
+      "id": 146627032541,
+      "name": "Portable ubuntu-latest Python 3.12",
+      "conclusion": "success"
+    },
+    {
+      "id": 146627032590,
+      "name": "Native versions claude",
+      "conclusion": "success"
+    },
+    {
+      "id": 146627032609,
+      "name": "Native versions pi",
+      "conclusion": "success"
+    },
+    {
+      "id": 146627032683,
+      "name": "Portable macos-15-intel Python 3.12",
+      "conclusion": "success"
+    },
+    {
+      "id": 146627032732,
+      "name": "Native versions codex",
+      "conclusion": "success"
+    },
+    {
+      "id": 146627032766,
+      "name": "Portable ubuntu-latest Python 3.13",
+      "conclusion": "success"
+    },
+    {
+      "id": 146627032810,
+      "name": "Portable macos-15-intel Python 3.11",
+      "conclusion": "success"
+    },
+    {
+      "id": 146627032920,
+      "name": "Portable ubuntu-latest Python 3.11",
+      "conclusion": "success"
+    },
+    {
+      "id": 146627032969,
+      "name": "Portable macos-15-intel Python 3.13",
+      "conclusion": "success"
+    }
+  ],
+  "cancellation_operator": "manager/1; explicit native confirmation",
+  "portable": [
+    {
+      "artifact": "portable-macos-15-intel-3.11-1",
+      "tests": 4873,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.61320754716981,
+      "commit": "d308de764928a284c7435d96303e5241ff0cbcbe"
+    },
+    {
+      "artifact": "portable-macos-15-intel-3.12-1",
+      "tests": 4873,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.61320754716981,
+      "commit": "d308de764928a284c7435d96303e5241ff0cbcbe"
+    },
+    {
+      "artifact": "portable-macos-15-intel-3.13-1",
+      "tests": 4873,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.63134978229319,
+      "commit": "d308de764928a284c7435d96303e5241ff0cbcbe"
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.11-1",
+      "tests": 4867,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.68577648766328,
+      "commit": "d308de764928a284c7435d96303e5241ff0cbcbe"
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.12-1",
+      "tests": 4867,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.68577648766328,
+      "commit": "d308de764928a284c7435d96303e5241ff0cbcbe"
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.13-1",
+      "tests": 4867,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.70391872278665,
+      "commit": "d308de764928a284c7435d96303e5241ff0cbcbe"
+    }
+  ],
+  "native": {
+    "linux": [
+      {
+        "report": "native-acceptance-claude.json",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0,
+        "sha256": "72802e0e1b077f257bfbf63a698658e4f47d4850b94ceef92880195789e4a13e"
+      },
+      {
+        "report": "native-acceptance-codex.json",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0,
+        "sha256": "147505be7a49dbe195da853c3a09c970e3b372f5b03d551b2eefe3685709a88f"
+      },
+      {
+        "report": "native-acceptance-opencode.json",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0,
+        "sha256": "50a2beaeac829c2af8fd01a242e064a51a2e1cd2e6ae3a54792e6d5bd93c61c8"
+      },
+      {
+        "report": "native-acceptance-pi.json",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0,
+        "sha256": "f9cd432025b5436d71383ba59aab61c48ffc139be07b82ddea648ef7b39efb37"
+      }
+    ],
+    "darwin": [
+      {
+        "report": "macos-native-acceptance-antigravity.json",
+        "tests": 2,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 1,
+        "sha256": "010cc3727252d3f53dfbcab969cc03d40e6452e55053876f04c21372f89d54fd"
+      },
+      {
+        "report": "macos-native-acceptance-claude.json",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0,
+        "sha256": "9a34f46133c671e2891c971c943ef85d4246049470ac12d591a2f8f88b096b36"
+      },
+      {
+        "report": "macos-native-acceptance-codex.json",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0,
+        "sha256": "a06023cfa250d680e3767baac375ed61a03d6dafee8bac6602fac885b5e07719"
+      },
+      {
+        "report": "macos-native-acceptance-cycle.json",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0,
+        "sha256": "51b5d3ae4ee997f48c7bd5b4e9b68ef0d78abade448f9e664d8922db2bd28b8a"
+      },
+      {
+        "report": "macos-native-acceptance-opencode.json",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0,
+        "sha256": "834b25cee49505f0c6989da150efe7eae5de0a758a2de9178794eee6d253bbe9"
+      },
+      {
+        "report": "macos-native-acceptance-pi.json",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "exit": 0,
+        "sha256": "f1607e6f5553a0c5338b9db0f3fab522bfa847c9de87174691f367fc9611ec47"
+      }
+    ]
+  },
+  "macos_failure": {
+    "case": "antigravity-delivery",
+    "error_type": "AssertionError",
+    "frames": [],
+    "stage": "timer",
+    "error_line": 476,
+    "controller_exit": 1,
+    "audited_exit": null,
+    "error_file": "controller.py",
+    "closing_worker": {},
+    "observation": {
+      "command_returncode": 5,
+      "command_elapsed_ms": 3741,
+      "command_timeout": false,
+      "command_status": 0,
+      "command_reason": 0,
+      "setup_ms": 36639,
+      "active_ms": 57704,
+      "provider_main": 5,
+      "provider_aux": 1,
+      "provider_responses_written": 5,
+      "provider_response_write_errors": 0,
+      "provider_refused_count": 0,
+      "registration_present": true,
+      "probe_observed": true,
+      "native_available": false,
+      "native_unknown": true,
+      "native_idle": false,
+      "native_busy": false,
+      "history_read_error": 0,
+      "history_read_calls": 2,
+      "history_read_result": 2,
+      "history_read_events": 6,
+      "native_exited": false,
+      "provider_watch_response_written": true,
+      "watcher_started": true,
+      "timer_started": true,
+      "timer_log_seen": true,
+      "timer_due_count": 2,
+      "timer_send_count": 1,
+      "timer_accepted_count": 1,
+      "worker_records": 1,
+      "worker_running": 1,
+      "w_diag_lines": 0,
+      "w_cli_errors": 0,
+      "w_cli_code": 0,
+      "watcher_batches": 1,
+      "watcher_send_accepted": 1,
+      "watcher_send_deferred": 0,
+      "watcher_send_uncertain": 0,
+      "watcher_send_unavailable": 0,
+      "watcher_send_unsupported": 0,
+      "trigger_reply_last_rendered": true,
+      "trigger_reply_any_marker": true,
+      "trigger_reply_any_rendered": true,
+      "watch_stop_count": 3,
+      "watch_stop_floor": 2,
+      "completion_fresh_stop": true,
+      "completion_idle_view": true,
+      "completion_trigger_ready": true,
+      "native_step_read_failed": false,
+      "native_stored_steps": 7,
+      "native_planner_steps": 3,
+      "native_incomplete_planners": 0,
+      "native_watch_marker_steps": 0,
+      "native_last_step_type": 14,
+      "native_last_step_status": 3,
+      "callback_count": 9,
+      "callback_failed_count": 1,
+      "callback_stage": 2,
+      "callback_error": 8,
+      "callback_budget_expired": true,
+      "callback_site_line": 553,
+      "callback_site": 0,
+      "callback_caller": 0,
+      "caller_line": 137,
+      "observe_phase": 3,
+      "parent_ms": 1401,
+      "prepare_ms": 1,
+      "lock_ms": 1624,
+      "lock_entered": false,
+      "idle_reply": true,
+      "core_events": 0,
+      "pending_stop": false,
+      "status_errors": 1,
+      "checkpoint_errors": 0,
+      "failed_command": "stop",
+      "provider_main_after_cleanup": 5,
+      "provider_aux_after_cleanup": 1
+    }
+  },
+  "macos_qualification": "Actual stop CLI exit5; no subprocess timeout. Private stderr/error code unretained. Separate callback budget data does not identify CLI cause.",
+  "linux_qualification": "Completed Codex/Claude/OpenCode/Pi (9cases); Antigravity container isolation12:22:07.752 then cancellation12:45:00.043. Artifact contains only4reports, no Antigravity/incomplete phase/cycle. Writer versus cancellation-copy boundary unknown; no natural Linux failure or common-cause inference.",
+  "linux_artifact": {
+    "id": 16060539784,
+    "uploaded_files": 4,
+    "bytes": 2162,
+    "phase_recovered": false
+  },
+  "evidence": {
+    "ci-47818605267-macos-native.log": {
+      "bytes": 39755,
+      "sha256": "46b13378f9d4d837be43c0836b649ac0a0558077f54e403fc5a4afed5fb7f42b"
+    },
+    "ci-47818605267-linux-native.log": {
+      "bytes": 55313,
+      "sha256": "24b5556eae28ebc9fc7ae0edad503bbff8807ff95d2fc5a8fcdfdb6907639b30"
+    },
+    "ci-47818605267-macos-antigravity.json": {
+      "bytes": 3600,
+      "sha256": "010cc3727252d3f53dfbcab969cc03d40e6452e55053876f04c21372f89d54fd"
+    }
+  },
+  "cache": "/tmp/task033-review-ci-47818605267",
+  "watcher": "standard gh watch exited1; no active observer",
+  "actions": "Only existing reports and failed/cancelled job logs fetched once by reviewer; original log/failed report bytes retained. No source edit/native client/dispatch/retry/push/cancel by reviewer. Further runs held for investigation."
+}

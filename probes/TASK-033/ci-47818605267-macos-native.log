@@ -1,0 +1,493 @@
+﻿2026-12-07T12:17:47.7731770Z Current runner version: '2.338.2'
+2026-12-07T12:17:47.7782860Z ##[group]Runner Image Provisioner
+2026-12-07T12:17:47.7785340Z Hosted Compute Agent
+2026-12-07T12:17:47.7786970Z Version: 20260819.586
+2026-12-07T12:17:47.7788590Z Commit: 3cc4a88dfa507ef76119ad1bb3eccc6378bb2b76
+2026-12-07T12:17:47.7790560Z Build Date: 2026-08-18T23:20:18Z
+2026-12-07T12:17:47.7792350Z Worker ID: {02f53fd4-2335-4b7e-9bbb-eeb49ec15cd8}
+2026-12-07T12:17:47.7794260Z Azure Region: westus
+2026-12-07T12:17:47.7796750Z ##[endgroup]
+2026-12-07T12:17:47.7800810Z ##[group]Operating System
+2026-12-07T12:17:47.7802380Z macOS
+2026-12-07T12:17:47.7803460Z 15.7.9
+2026-12-07T12:17:47.7804290Z 24G830
+2026-12-07T12:17:47.7805130Z ##[endgroup]
+2026-12-07T12:17:47.7806020Z ##[group]Runner Image
+2026-12-07T12:17:47.7807330Z Image: macos-15
+2026-12-07T12:17:47.7808850Z Version: 20260824.0482.1
+2026-12-07T12:17:47.7812300Z Included Software: https://github.com/actions/runner-images/blob/macos-15/20260824.0482/images/macos/macos-15-Readme.md
+2026-12-07T12:17:47.7817030Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-15%2F20260824.0482
+2026-12-07T12:17:47.7820490Z ##[endgroup]
+2026-12-07T12:17:47.7823460Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T12:17:47.7828590Z Contents: read
+2026-12-07T12:17:47.7830010Z Metadata: read
+2026-12-07T12:17:47.7831450Z ##[endgroup]
+2026-12-07T12:17:47.7837260Z Secret source: Actions
+2026-12-07T12:17:47.7839560Z Cache mode: write
+2026-12-07T12:17:47.7842090Z Prepare workflow directory
+2026-12-07T12:17:47.8622870Z Prepare all required actions
+2026-12-07T12:17:47.8782770Z Getting action download info
+2026-12-07T12:17:48.3620770Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-07T12:17:48.7907530Z Download action repository 'astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d' (SHA:1db35dd8eee11c5894872e0b383ae6c406cf738d)
+2026-12-07T12:17:49.7042460Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-07T12:17:50.5796210Z Complete job name: Native macOS all five and one shared cycle
+2026-12-07T12:17:50.8943650Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-07T12:17:50.8986150Z with:
+2026-12-07T12:17:50.8994420Z   persist-credentials: false
+2026-12-07T12:17:50.8998400Z   repository: neprel/git-harness
+2026-12-07T12:17:50.9041220Z   token: ***
+2026-12-07T12:17:50.9044060Z   ssh-strict: true
+2026-12-07T12:17:50.9046180Z   ssh-user: git
+2026-12-07T12:17:50.9048340Z   clean: true
+2026-12-07T12:17:50.9050550Z   sparse-checkout-cone-mode: true
+2026-12-07T12:17:50.9053210Z   fetch-depth: 1
+2026-12-07T12:17:50.9055350Z   fetch-tags: false
+2026-12-07T12:17:50.9058310Z   show-progress: true
+2026-12-07T12:17:50.9061460Z   lfs: false
+2026-12-07T12:17:50.9064260Z   submodules: false
+2026-12-07T12:17:50.9067350Z   set-safe-directory: true
+2026-12-07T12:17:50.9070930Z   allow-unsafe-pr-checkout: false
+2026-12-07T12:17:50.9077660Z ##[endgroup]
+2026-12-07T12:17:51.5299650Z Syncing repository: neprel/git-harness
+2026-12-07T12:17:51.5306040Z ##[group]Getting Git version info
+2026-12-07T12:17:51.5309980Z Working directory is '/Users/runner/work/git-harness/git-harness'
+2026-12-07T12:17:51.5316630Z [command]/usr/local/bin/git version
+2026-12-07T12:17:51.5831600Z git version 2.55.0
+2026-12-07T12:17:51.5885300Z ##[endgroup]
+2026-12-07T12:17:51.5908510Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/ec28489a-3c12-47ea-bd75-731f586db83d/.gitconfig'
+2026-12-07T12:17:51.5937350Z Temporarily overriding HOME='/Users/runner/work/_temp/ec28489a-3c12-47ea-bd75-731f586db83d' before making global git config changes
+2026-12-07T12:17:51.5950990Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T12:17:51.5961540Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/git-harness/git-harness
+2026-12-07T12:17:51.6181450Z Deleting the contents of '/Users/runner/work/git-harness/git-harness'
+2026-12-07T12:17:51.6193680Z ##[group]Determining repository object format
+2026-12-07T12:17:51.6201250Z ##[endgroup]
+2026-12-07T12:17:51.6207070Z ##[group]Initializing the repository
+2026-12-07T12:17:51.6213370Z [command]/usr/local/bin/git init /Users/runner/work/git-harness/git-harness
+2026-12-07T12:17:51.7800760Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T12:17:51.7808820Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T12:17:51.7818970Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T12:17:51.7824870Z hint: call:
+2026-12-07T12:17:51.7827630Z hint:
+2026-12-07T12:17:51.7831000Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T12:17:51.7835450Z hint:
+2026-12-07T12:17:51.7839630Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T12:17:51.7846870Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T12:17:51.7852730Z hint:
+2026-12-07T12:17:51.7855550Z hint: 	git branch -m <name>
+2026-12-07T12:17:51.7858930Z hint:
+2026-12-07T12:17:51.7863660Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T12:17:51.7872580Z Initialized empty Git repository in /Users/runner/work/git-harness/git-harness/.git/
+2026-12-07T12:17:51.7885170Z [command]/usr/local/bin/git remote add origin https://github.com/neprel/git-harness
+2026-12-07T12:17:51.8094520Z ##[endgroup]
+2026-12-07T12:17:51.8101380Z ##[group]Disabling automatic garbage collection
+2026-12-07T12:17:51.8106560Z [command]/usr/local/bin/git config --local gc.auto 0
+2026-12-07T12:17:51.8368130Z ##[endgroup]
+2026-12-07T12:17:51.8374350Z ##[group]Setting up auth
+2026-12-07T12:17:51.8391290Z Removing SSH command configuration
+2026-12-07T12:17:51.8399210Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T12:17:51.8559000Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T12:17:52.2004030Z Removing HTTP extra header
+2026-12-07T12:17:52.2015760Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T12:17:52.2153820Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T12:17:52.9658420Z Removing includeIf entries pointing to credentials config files
+2026-12-07T12:17:52.9704820Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T12:17:52.9815420Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T12:17:53.2619780Z [command]/usr/local/bin/git config --file /Users/runner/work/_temp/git-credentials-c7d41004-02cd-4573-9673-719af0e0dfd9.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T12:17:53.2875800Z [command]/usr/local/bin/git config --local includeIf.gitdir:/Users/runner/work/git-harness/git-harness/.git.path /Users/runner/work/_temp/git-credentials-c7d41004-02cd-4573-9673-719af0e0dfd9.config
+2026-12-07T12:17:53.2926240Z [command]/usr/local/bin/git config --local includeIf.gitdir:/Users/runner/work/git-harness/git-harness/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-c7d41004-02cd-4573-9673-719af0e0dfd9.config
+2026-12-07T12:17:53.2968050Z [command]/usr/local/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-c7d41004-02cd-4573-9673-719af0e0dfd9.config
+2026-12-07T12:17:53.3021580Z [command]/usr/local/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-c7d41004-02cd-4573-9673-719af0e0dfd9.config
+2026-12-07T12:17:53.3104690Z ##[endgroup]
+2026-12-07T12:17:53.3113020Z ##[group]Fetching the repository
+2026-12-07T12:17:53.3125150Z [command]/usr/local/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d308de764928a284c7435d96303e5241ff0cbcbe:refs/remotes/origin/main
+2026-12-07T12:17:58.0977610Z From https://github.com/neprel/git-harness
+2026-12-07T12:17:58.0980790Z  * [new ref]         d308de764928a284c7435d96303e5241ff0cbcbe -> origin/main
+2026-12-07T12:17:58.1008190Z [command]/usr/local/bin/git branch --list --remote origin/main
+2026-12-07T12:17:58.1197650Z   origin/main
+2026-12-07T12:17:58.1218050Z [command]/usr/local/bin/git rev-parse refs/remotes/origin/main
+2026-12-07T12:17:58.1378210Z d308de764928a284c7435d96303e5241ff0cbcbe
+2026-12-07T12:17:58.1390740Z ##[endgroup]
+2026-12-07T12:17:58.1393310Z ##[group]Determining the checkout info
+2026-12-07T12:17:58.1396200Z ##[endgroup]
+2026-12-07T12:17:58.1400710Z [command]/usr/local/bin/git sparse-checkout disable
+2026-12-07T12:17:58.1645700Z [command]/usr/local/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T12:17:58.1851210Z ##[group]Checking out the ref
+2026-12-07T12:17:58.1860870Z [command]/usr/local/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-07T12:17:59.3662880Z Updating files:   7% (1359/17484)
+2026-12-07T12:17:59.4475860Z Updating files:   8% (1399/17484)
+2026-12-07T12:17:59.6035630Z Updating files:   9% (1574/17484)
+2026-12-07T12:17:59.8871050Z Updating files:  10% (1749/17484)
+2026-12-07T12:18:00.2641910Z Updating files:  11% (1924/17484)
+2026-12-07T12:18:00.2710750Z Updating files:  12% (2099/17484)
+2026-12-07T12:18:00.4473670Z Updating files:  12% (2108/17484)
+2026-12-07T12:18:00.8012440Z Updating files:  13% (2273/17484)
+2026-12-07T12:18:00.8965130Z Updating files:  14% (2448/17484)
+2026-12-07T12:18:01.0192000Z Updating files:  15% (2623/17484)
+2026-12-07T12:18:01.2521170Z Updating files:  16% (2798/17484)
+2026-12-07T12:18:01.2683310Z Updating files:  17% (2973/17484)
+2026-12-07T12:18:01.3440630Z Updating files:  17% (3005/17484)
+2026-12-07T12:18:01.4395430Z Updating files:  18% (3148/17484)
+2026-12-07T12:18:01.6666340Z Updating files:  19% (3322/17484)
+2026-12-07T12:18:01.7728290Z Updating files:  20% (3497/17484)
+2026-12-07T12:18:01.9560520Z Updating files:  21% (3672/17484)
+2026-12-07T12:18:02.1259760Z Updating files:  22% (3847/17484)
+2026-12-07T12:18:02.2454960Z Updating files:  23% (4022/17484)
+2026-12-07T12:18:02.2701380Z Updating files:  24% (4197/17484)
+2026-12-07T12:18:02.3172410Z Updating files:  24% (4282/17484)
+2026-12-07T12:18:02.4120420Z Updating files:  25% (4371/17484)
+2026-12-07T12:18:02.6665870Z Updating files:  26% (4546/17484)
+2026-12-07T12:18:02.7819130Z Updating files:  27% (4721/17484)
+2026-12-07T12:18:03.0971510Z Updating files:  28% (4896/17484)
+2026-12-07T12:18:03.2421550Z Updating files:  29% (5071/17484)
+2026-12-07T12:18:03.2712260Z Updating files:  30% (5246/17484)
+2026-12-07T12:18:04.1084490Z Updating files:  30% (5274/17484)
+2026-12-07T12:18:04.2240640Z Updating files:  31% (5421/17484)
+2026-12-07T12:18:04.2729390Z Updating files:  32% (5595/17484)
+2026-12-07T12:18:04.3745760Z Updating files:  32% (5641/17484)
+2026-12-07T12:18:04.4642000Z Updating files:  33% (5770/17484)
+2026-12-07T12:18:04.6884680Z Updating files:  34% (5945/17484)
+2026-12-07T12:18:04.8026980Z Updating files:  35% (6120/17484)
+2026-12-07T12:18:04.9276840Z Updating files:  36% (6295/17484)
+2026-12-07T12:18:05.0856810Z Updating files:  37% (6470/17484)
+2026-12-07T12:18:05.3006220Z Updating files:  38% (6644/17484)
+2026-12-07T12:18:05.4010580Z Updating files:  38% (6818/17484)
+2026-12-07T12:18:05.4364440Z Updating files:  39% (6819/17484)
+2026-12-07T12:18:06.0271280Z Updating files:  40% (6994/17484)
+2026-12-07T12:18:06.1999820Z Updating files:  41% (7169/17484)
+2026-12-07T12:18:06.3158080Z Updating files:  42% (7344/17484)
+2026-12-07T12:18:06.3577020Z Updating files:  43% (7519/17484)
+2026-12-07T12:18:06.3846450Z Updating files:  43% (7529/17484)
+2026-12-07T12:18:06.6665160Z Updating files:  44% (7693/17484)
+2026-12-07T12:18:06.8545210Z Updating files:  45% (7868/17484)
+2026-12-07T12:18:07.1388020Z Updating files:  46% (8043/17484)
+2026-12-07T12:18:07.2268900Z Updating files:  47% (8218/17484)
+2026-12-07T12:18:07.3035260Z Updating files:  48% (8393/17484)
+2026-12-07T12:18:07.3436860Z Updating files:  48% (8496/17484)
+2026-12-07T12:18:07.5175730Z Updating files:  49% (8568/17484)
+2026-12-07T12:18:07.6060900Z Updating files:  50% (8742/17484)
+2026-12-07T12:18:07.7525230Z Updating files:  51% (8917/17484)
+2026-12-07T12:18:07.8483660Z Updating files:  52% (9092/17484)
+2026-12-07T12:18:07.9272360Z Updating files:  53% (9267/17484)
+2026-12-07T12:18:08.2100490Z Updating files:  54% (9442/17484)
+2026-12-07T12:18:08.3103720Z Updating files:  55% (9617/17484)
+2026-12-07T12:18:08.5112050Z Updating files:  55% (9671/17484)
+2026-12-07T12:18:08.7792540Z Updating files:  56% (9792/17484)
+2026-12-07T12:18:08.8627970Z Updating files:  57% (9966/17484)
+2026-12-07T12:18:08.9861940Z Updating files:  58% (10141/17484)
+2026-12-07T12:18:09.1244150Z Updating files:  59% (10316/17484)
+2026-12-07T12:18:09.2146240Z Updating files:  60% (10491/17484)
+2026-12-07T12:18:09.2689800Z Updating files:  61% (10666/17484)
+2026-12-07T12:18:09.2990920Z Updating files:  61% (10773/17484)
+2026-12-07T12:18:09.3833750Z Updating files:  62% (10841/17484)
+2026-12-07T12:18:09.4659760Z Updating files:  63% (11015/17484)
+2026-12-07T12:18:09.6563610Z Updating files:  64% (11190/17484)
+2026-12-07T12:18:09.9268240Z Updating files:  65% (11365/17484)
+2026-12-07T12:18:09.9757640Z Updating files:  66% (11540/17484)
+2026-12-07T12:18:10.1075220Z Updating files:  67% (11715/17484)
+2026-12-07T12:18:10.2013010Z Updating files:  68% (11890/17484)
+2026-12-07T12:18:10.2425690Z Updating files:  69% (12064/17484)
+2026-12-07T12:18:10.3428650Z Updating files:  70% (12239/17484)
+2026-12-07T12:18:10.3864770Z Updating files:  70% (12276/17484)
+2026-12-07T12:18:10.5709360Z Updating files:  71% (12414/17484)
+2026-12-07T12:18:11.0444150Z Updating files:  72% (12589/17484)
+2026-12-07T12:18:11.1583930Z Updating files:  73% (12764/17484)
+2026-12-07T12:18:11.2731840Z Updating files:  74% (12939/17484)
+2026-12-07T12:18:11.3674410Z Updating files:  74% (13065/17484)
+2026-12-07T12:18:11.5111400Z Updating files:  75% (13113/17484)
+2026-12-07T12:18:11.9234350Z Updating files:  76% (13288/17484)
+2026-12-07T12:18:12.1250820Z Updating files:  77% (13463/17484)
+2026-12-07T12:18:12.2502300Z Updating files:  78% (13638/17484)
+2026-12-07T12:18:12.2689740Z Updating files:  79% (13813/17484)
+2026-12-07T12:18:12.3745800Z Updating files:  79% (13833/17484)
+2026-12-07T12:18:12.4831280Z Updating files:  80% (13988/17484)
+2026-12-07T12:18:12.6109520Z Updating files:  81% (14163/17484)
+2026-12-07T12:18:12.7355800Z Updating files:  82% (14337/17484)
+2026-12-07T12:18:12.8481770Z Updating files:  83% (14512/17484)
+2026-12-07T12:18:13.0773060Z Updating files:  84% (14687/17484)
+2026-12-07T12:18:13.1964760Z Updating files:  85% (14862/17484)
+2026-12-07T12:18:13.2967710Z Updating files:  86% (15037/17484)
+2026-12-07T12:18:13.3544340Z Updating files:  86% (15130/17484)
+2026-12-07T12:18:13.5757590Z Updating files:  87% (15212/17484)
+2026-12-07T12:18:13.6983060Z Updating files:  88% (15386/17484)
+2026-12-07T12:18:13.7557230Z Updating files:  89% (15561/17484)
+2026-12-07T12:18:13.8539520Z Updating files:  90% (15736/17484)
+2026-12-07T12:18:14.0863530Z Updating files:  91% (15911/17484)
+2026-12-07T12:18:14.1388250Z Updating files:  92% (16086/17484)
+2026-12-07T12:18:14.2294830Z Updating files:  93% (16261/17484)
+2026-12-07T12:18:14.2680830Z Updating files:  94% (16435/17484)
+2026-12-07T12:18:14.3989650Z Updating files:  94% (16509/17484)
+2026-12-07T12:18:14.5486160Z Updating files:  95% (16610/17484)
+2026-12-07T12:18:14.7118640Z Updating files:  96% (16785/17484)
+2026-12-07T12:18:14.7998060Z Updating files:  97% (16960/17484)
+2026-12-07T12:18:15.1449460Z Updating files:  98% (17135/17484)
+2026-12-07T12:18:15.2094410Z Updating files:  99% (17310/17484)
+2026-12-07T12:18:15.2098120Z Updating files: 100% (17484/17484)
+2026-12-07T12:18:15.2154930Z Updating files: 100% (17484/17484), done.
+2026-12-07T12:18:15.2488720Z Switched to a new branch 'main'
+2026-12-07T12:18:15.3492420Z branch 'main' set up to track 'origin/main'.
+2026-12-07T12:18:15.4497150Z ##[endgroup]
+2026-12-07T12:18:15.4569320Z [command]/usr/local/bin/git log -1 --format=%H
+2026-12-07T12:18:15.4592530Z d308de764928a284c7435d96303e5241ff0cbcbe
+2026-12-07T12:18:15.4937670Z ##[group]Removing auth
+2026-12-07T12:18:15.5041470Z Removing SSH command configuration
+2026-12-07T12:18:15.5088330Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T12:18:15.6017290Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T12:18:15.8046140Z Removing HTTP extra header
+2026-12-07T12:18:15.8093640Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T12:18:15.8306430Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T12:18:16.4187610Z Removing includeIf entries pointing to credentials config files
+2026-12-07T12:18:16.4194810Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T12:18:16.4208860Z includeif.gitdir:/Users/runner/work/git-harness/git-harness/.git.path
+2026-12-07T12:18:16.4225300Z includeif.gitdir:/Users/runner/work/git-harness/git-harness/.git/worktrees/*.path
+2026-12-07T12:18:16.4236640Z includeif.gitdir:/github/workspace/.git.path
+2026-12-07T12:18:16.4238820Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-07T12:18:16.4245600Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/git-harness/git-harness/.git.path
+2026-12-07T12:18:16.4250940Z /Users/runner/work/_temp/git-credentials-c7d41004-02cd-4573-9673-719af0e0dfd9.config
+2026-12-07T12:18:16.4265740Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/Users/runner/work/git-harness/git-harness/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-c7d41004\-02cd\-4573\-9673\-719af0e0dfd9\.config
+2026-12-07T12:18:16.4304110Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/git-harness/git-harness/.git/worktrees/*.path
+2026-12-07T12:18:16.4493330Z /Users/runner/work/_temp/git-credentials-c7d41004-02cd-4573-9673-719af0e0dfd9.config
+2026-12-07T12:18:16.4552480Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/Users/runner/work/git-harness/git-harness/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-c7d41004\-02cd\-4573\-9673\-719af0e0dfd9\.config
+2026-12-07T12:18:16.4735510Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-07T12:18:16.4918700Z /github/runner_temp/git-credentials-c7d41004-02cd-4573-9673-719af0e0dfd9.config
+2026-12-07T12:18:16.4938380Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-c7d41004\-02cd\-4573\-9673\-719af0e0dfd9\.config
+2026-12-07T12:18:16.5128070Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-07T12:18:16.5290760Z /github/runner_temp/git-credentials-c7d41004-02cd-4573-9673-719af0e0dfd9.config
+2026-12-07T12:18:16.5310610Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-c7d41004\-02cd\-4573\-9673\-719af0e0dfd9\.config
+2026-12-07T12:18:16.5514400Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T12:18:16.8592480Z Removing credentials config '/Users/runner/work/_temp/git-credentials-c7d41004-02cd-4573-9673-719af0e0dfd9.config'
+2026-12-07T12:18:16.8630100Z ##[endgroup]
+2026-12-07T12:18:16.9304370Z ##[group]Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+2026-12-07T12:18:16.9305770Z with:
+2026-12-07T12:18:16.9306420Z   version: 0.13.0
+2026-12-07T12:18:16.9306980Z   python-version: 3.12
+2026-12-07T12:18:16.9307690Z   working-directory: works
+2026-12-07T12:18:16.9308580Z   enable-cache: true
+2026-12-07T12:18:16.9309410Z   cache-dependency-glob: uv.lock
+2026-12-07T12:18:16.9310480Z   require-checksums: true
+2026-12-07T12:18:16.9311400Z   activate-environment: false
+2026-12-07T12:18:16.9312380Z   no-project: false
+2026-12-07T12:18:16.9322760Z   github-token: ***
+2026-12-07T12:18:16.9323720Z   restore-cache: true
+2026-12-07T12:18:16.9324500Z   save-cache: auto
+2026-12-07T12:18:16.9325220Z   prune-cache: false
+2026-12-07T12:18:16.9326020Z   cache-python: false
+2026-12-07T12:18:16.9326930Z   ignore-nothing-to-cache: false
+2026-12-07T12:18:16.9328110Z   ignore-empty-workdir: false
+2026-12-07T12:18:16.9329100Z   download-from-astral-mirror: true
+2026-12-07T12:18:16.9330560Z   add-problem-matchers: true
+2026-12-07T12:18:16.9331550Z   quiet: false
+2026-12-07T12:18:16.9332300Z   resolution-strategy: highest
+2026-12-07T12:18:16.9333440Z ##[endgroup]
+2026-12-07T12:18:18.4582840Z Fetching manifest data from https://releases.astral.sh/github/versions/main/v1/uv.ndjson ...
+2026-12-07T12:18:18.5585530Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.0/uv-x86_64-apple-darwin.tar.gz" ...
+2026-12-07T12:18:19.7164720Z [command]/usr/bin/tar xz -C /Users/runner/work/_temp/2e16cf5b-5b29-4a9d-a756-0c42d20034d9 -f /Users/runner/work/_temp/4b5d01d8-7140-4b68-90cd-b017ab8962fb
+2026-12-07T12:18:20.7547940Z Added /Users/runner/.local/bin to the path
+2026-12-07T12:18:20.7693720Z Added /Users/runner/hostedtoolcache/uv-5f44dcbde809b632f47c36fadb241cb4d6f9af71d0c8f172b5d2026d3dde742c/0.13.0/x86_64 to the path
+2026-12-07T12:18:20.7759900Z Set UV_PYTHON_INSTALL_DIR to /Users/runner/work/_temp/uv-python-dir
+2026-12-07T12:18:20.8767800Z Added /Users/runner/work/_temp/uv-python-dir to the path
+2026-12-07T12:18:20.9774810Z Set UV_PYTHON to 3.12
+2026-12-07T12:18:21.1256690Z Set UV_CACHE_DIR to /Users/runner/work/_temp/setup-uv-cache
+2026-12-07T12:18:21.1465010Z Successfully installed uv version 0.13.0
+2026-12-07T12:18:21.1549720Z Searching files using cache dependency glob: /Users/runner/work/git-harness/git-harness/works/uv.lock
+2026-12-07T12:18:21.2203350Z /Users/runner/work/git-harness/git-harness/works/uv.lock
+2026-12-07T12:18:21.2285050Z Found 1 files to hash.
+2026-12-07T12:18:21.2369630Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-apple-darwin-macos-15-3.12-a34fc22d1f22f9da3a0b03e5eb499f602c88b0a9e74f8565499a982f4f60fe47
+2026-12-07T12:18:21.3461600Z Cache hit for: setup-uv-2-x86_64-apple-darwin-macos-15-3.12-a34fc22d1f22f9da3a0b03e5eb499f602c88b0a9e74f8565499a982f4f60fe47
+2026-12-07T12:18:22.4744060Z Received 122219 of 12705131 (1.0%), 0.1 MBs/sec
+2026-12-07T12:18:23.3279760Z Received 12705131 of 12705131 (100.0%), 6.5 MBs/sec
+2026-12-07T12:18:23.3559500Z Cache Size: ~12 MB (12705131 B)
+2026-12-07T12:18:23.3740750Z [command]/usr/local/bin/gtar -xf /Users/runner/work/_temp/60d964d0-fbfa-40bc-bc58-d0e5b7ad2780/cache.tzst -P -C /Users/runner/work/git-harness/git-harness --delay-directory-restore --use-compress-program unzstd
+2026-12-07T12:18:26.4543820Z Cache restored successfully
+2026-12-07T12:18:26.4589990Z cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-apple-darwin-macos-15-3.12-a34fc22d1f22f9da3a0b03e5eb499f602c88b0a9e74f8565499a982f4f60fe47
+2026-12-07T12:18:26.6525650Z ##[group]Run brew install tmux
+2026-12-07T12:18:26.6527230Z [36;1mbrew install tmux[0m
+2026-12-07T12:18:26.6528430Z [36;1muv sync --locked --dev[0m
+2026-12-07T12:18:26.6530100Z [36;1muv run --locked python scripts/check_native_acceptance.py[0m
+2026-12-07T12:18:26.6534350Z [36;1muv run --locked python scripts/provision_native.py --destination "$RUNNER_TEMP/git-harness-native" --client all[0m
+2026-12-07T12:18:26.6536670Z [36;1muv build[0m
+2026-12-07T12:18:26.6538130Z [36;1muv pip install --python .venv/bin/python --no-deps --reinstall dist/*.whl[0m
+2026-12-07T12:18:26.6540240Z [36;1mtest "$GITHUB_ACTIONS" = true[0m
+2026-12-07T12:18:26.6541590Z [36;1mtest "$RUNNER_OS" = macOS[0m
+2026-12-07T12:18:26.6543660Z [36;1mprintf '%s\n' '127.0.0.1 api.anthropic.com platform.claude.com' | sudo -n /usr/bin/tee -a /etc/hosts >/dev/null[0m
+2026-12-07T12:18:26.6740770Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-07T12:18:26.6742270Z env:
+2026-12-07T12:18:26.6743940Z   UV_PYTHON_INSTALL_DIR: /Users/runner/work/_temp/uv-python-dir
+2026-12-07T12:18:26.6745430Z   UV_PYTHON: 3.12
+2026-12-07T12:18:26.6746640Z   UV_CACHE_DIR: /Users/runner/work/_temp/setup-uv-cache
+2026-12-07T12:18:26.6747990Z ##[endgroup]
+2026-12-07T12:18:38.4622650Z [32m==>[0m [1mDownloading bottle manifests[0m
+2026-12-07T12:18:38.6233280Z ✔︎ Bottle Manifest tmux (3.7c)
+2026-12-07T12:18:38.6234850Z [34m==>[0m [1mWould install 1 formula:[0m
+2026-12-07T12:18:38.6236120Z tmux
+2026-12-07T12:18:38.7820620Z [34m==>[0m [1mWould install 4 dependencies for tmux:[0m
+2026-12-07T12:18:38.7822090Z libevent
+2026-12-07T12:18:38.7858000Z ncurses
+2026-12-07T12:18:38.7886820Z utf8proc
+2026-12-07T12:18:38.7911460Z jemalloc
+2026-12-07T12:18:39.1788830Z [32m==>[0m [1mFetching downloads for: [32mtmux[39m[0m
+2026-12-07T12:18:39.2797700Z ✔︎ Bottle Manifest libevent (2.1.13)
+2026-12-07T12:18:39.3806100Z ✔︎ Bottle Manifest ncurses (6.6)
+2026-12-07T12:18:39.4810800Z ✔︎ Bottle Manifest utf8proc (2.11.3)
+2026-12-07T12:18:39.5838040Z ✔︎ Bottle tmux (3.7c)
+2026-12-07T12:18:39.6259480Z ✔︎ Bottle Manifest jemalloc (5.3.1)
+2026-12-07T12:18:39.6563440Z ✔︎ Bottle libevent (2.1.13)
+2026-12-07T12:18:39.6688930Z ✔︎ Bottle utf8proc (2.11.3)
+2026-12-07T12:18:39.8232800Z ✔︎ Bottle jemalloc (5.3.1)
+2026-12-07T12:18:43.7785900Z ✔︎ Bottle ncurses (6.6)
+2026-12-07T12:18:43.8280260Z [32m==>[0m [1mInstalling dependencies for tmux:[0m [32mlibevent[39m, [32mncurses[39m, [32mutf8proc[39m and [32mjemalloc[39m[0m
+2026-12-07T12:18:43.8333600Z [32m==>[0m [1mInstalling tmux dependency: [32mlibevent[39m[0m
+2026-12-07T12:18:43.8879040Z [34m==>[0m [1mPouring libevent--2.1.13.sonoma.bottle.tar.gz[0m
+2026-12-07T12:18:46.3446680Z 🍺  /usr/local/Cellar/libevent/2.1.13: 58 files, 2.0MB
+2026-12-07T12:18:46.3954580Z [32m==>[0m [1mInstalling tmux dependency: [32mncurses[39m[0m
+2026-12-07T12:18:46.4018160Z [34m==>[0m [1mPouring ncurses--6.6.sonoma.bottle.tar.gz[0m
+2026-12-07T12:18:49.3760140Z 🍺  /usr/local/Cellar/ncurses/6.6: 4,086 files, 9.9MB
+2026-12-07T12:18:49.4488900Z [32m==>[0m [1mInstalling tmux dependency: [32mutf8proc[39m[0m
+2026-12-07T12:18:49.4588910Z [34m==>[0m [1mPouring utf8proc--2.11.3.sonoma.bottle.1.tar.gz[0m
+2026-12-07T12:18:49.4928930Z 🍺  /usr/local/Cellar/utf8proc/2.11.3: 15 files, 428.9KB
+2026-12-07T12:18:49.4941600Z [32m==>[0m [1mInstalling tmux dependency: [32mjemalloc[39m[0m
+2026-12-07T12:18:49.4986640Z [34m==>[0m [1mPouring jemalloc--5.3.1.sonoma.bottle.tar.gz[0m
+2026-12-07T12:18:49.9840690Z 🍺  /usr/local/Cellar/jemalloc/5.3.1: 17 files, 2.9MB
+2026-12-07T12:18:49.9927840Z [32m==>[0m [1mInstalling [32mtmux[39m[0m
+2026-12-07T12:18:50.0008090Z [34m==>[0m [1mPouring tmux--3.7c.sonoma.bottle.tar.gz[0m
+2026-12-07T12:18:50.4404420Z [34m==>[0m [1mCaveats[0m
+2026-12-07T12:18:50.4891390Z Example configuration has been installed to:
+2026-12-07T12:18:50.5145450Z   /usr/local/opt/tmux/share/tmux
+2026-12-07T12:18:50.5306060Z [34m==>[0m [1mSummary[0m
+2026-12-07T12:18:50.6024960Z 🍺  /usr/local/Cellar/tmux/3.7c: 9 files, 1.4MB
+2026-12-07T12:18:50.6135180Z [32m==>[0m [1mCaveats[0m
+2026-12-07T12:18:50.6384330Z [34m==>[0m [1mtmux[0m
+2026-12-07T12:18:50.6659340Z Example configuration has been installed to:
+2026-12-07T12:18:50.6731260Z   /usr/local/opt/tmux/share/tmux
+2026-12-07T12:18:50.8363750Z Using CPython 3.12.10 interpreter at: /usr/local/bin/python3.12
+2026-12-07T12:18:50.9102000Z Creating virtual environment at: .venv
+2026-12-07T12:18:50.9345090Z Resolved 16 packages in 44ms
+2026-12-07T12:18:50.9581760Z    Building git-harness @ file:///Users/runner/work/git-harness/git-harness/works
+2026-12-07T12:18:52.9353370Z       Built git-harness @ file:///Users/runner/work/git-harness/git-harness/works
+2026-12-07T12:18:52.9467800Z Prepared 1 package in 2.03s
+2026-12-07T12:18:53.0358580Z Installed 15 packages in 90ms
+2026-12-07T12:18:53.0360010Z  + coverage==7.17.5
+2026-12-07T12:18:53.0360740Z  + croniter==7.0.0
+2026-12-07T12:18:53.0366860Z  + git-harness==1.0.0 (from file:///Users/runner/work/git-harness/git-harness/works)
+2026-12-07T12:18:53.0368450Z  + iniconfig==2.3.1
+2026-12-07T12:18:53.0371060Z  + packaging==26.4
+2026-12-07T12:18:53.0373160Z  + pluggy==1.7.0
+2026-12-07T12:18:53.0374600Z  + psutil==7.2.2
+2026-12-07T12:18:53.0376490Z  + pygments==2.21.0
+2026-12-07T12:18:53.0377470Z  + pytest==9.2.0
+2026-12-07T12:18:53.0379450Z  + pytest-cov==7.1.0
+2026-12-07T12:18:53.0382180Z  + python-dateutil==4.0.0
+2026-12-07T12:18:53.0383240Z  + ruff==0.17.6
+2026-12-07T12:18:53.0385460Z  + tzdata==2026.6
+2026-12-07T12:18:53.0387280Z  + unique-namer==1.6.2
+2026-12-07T12:18:53.0389040Z  + watchdog==7.1.1
+2026-12-07T12:18:53.2288420Z {"complete": true, "requirements": []}
+2026-12-07T12:20:43.2707650Z {"manifest": "/Users/runner/work/_temp/git-harness-native/manifest.json", "clients": ["codex", "claude", "opencode", "pi", "antigravity"]}
+2026-12-07T12:20:43.4337390Z Building source distribution...
+2026-12-07T12:20:44.9550250Z Building wheel from source distribution...
+2026-12-07T12:20:46.2542330Z Successfully built dist/git_harness-1.0.0.tar.gz
+2026-12-07T12:20:46.3314130Z Successfully built dist/git_harness-1.0.0-py3-none-any.whl
+2026-12-07T12:20:46.7518460Z Resolved 1 package in 8ms
+2026-12-07T12:20:46.9191620Z Prepared 1 package in 163ms
+2026-12-07T12:20:46.9425240Z Uninstalled 1 package in 3ms
+2026-12-07T12:20:46.9516460Z Installed 1 package in 16ms
+2026-12-07T12:20:47.0036910Z  - git-harness==1.0.0 (from file:///Users/runner/work/git-harness/git-harness/works)
+2026-12-07T12:20:47.0233980Z  + git-harness==1.0.0 (from file:///Users/runner/work/git-harness/git-harness/works/dist/git_harness-1.0.0-py3-none-any.whl)
+2026-12-07T12:20:47.2141090Z ##[group]Run harness_failed=0
+2026-12-07T12:20:47.2143590Z [36;1mharness_failed=0[0m
+2026-12-07T12:20:47.2146450Z [36;1mfor harness_case in codex claude opencode pi antigravity cycle; do[0m
+2026-12-07T12:20:47.2148360Z [36;1m  harness_client=$harness_case[0m
+2026-12-07T12:20:47.2149670Z [36;1m  harness_suite=acceptance[0m
+2026-12-07T12:20:47.2151570Z [36;1m  if [ "$harness_case" = cycle ]; then harness_client=codex; harness_suite=cycle; fi[0m
+2026-12-07T12:20:47.2159270Z [36;1m  if uv run --locked --no-sync python scripts/run_native.py --manifest "$RUNNER_TEMP/git-harness-native/manifest.json" --client "$harness_client" --suite "$harness_suite" --report "reports/macos-native-acceptance-$harness_case.json"; then[0m
+2026-12-07T12:20:47.2164710Z [36;1m    :[0m
+2026-12-07T12:20:47.2166950Z [36;1m  else[0m
+2026-12-07T12:20:47.2168110Z [36;1m    harness_failed=1[0m
+2026-12-07T12:20:47.2169120Z [36;1m  fi[0m
+2026-12-07T12:20:47.2171080Z [36;1mdone[0m
+2026-12-07T12:20:47.2173880Z [36;1mexit "$harness_failed"[0m
+2026-12-07T12:20:47.2351490Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-07T12:20:47.2353500Z env:
+2026-12-07T12:20:47.2355470Z   UV_PYTHON_INSTALL_DIR: /Users/runner/work/_temp/uv-python-dir
+2026-12-07T12:20:47.2358120Z   UV_PYTHON: 3.12
+2026-12-07T12:20:47.2359830Z   UV_CACHE_DIR: /Users/runner/work/_temp/setup-uv-cache
+2026-12-07T12:20:47.2361440Z ##[endgroup]
+2026-12-07T12:23:49.5354050Z {"loopback": "connected", "child_denials": {"ipv4": 1, "ipv6": 1, "dns": 1}}
+2026-12-07T12:23:49.5356000Z .                                                                        [100%]
+2026-12-07T12:23:49.5356960Z 1 passed in 176.50s (0:02:56)
+2026-12-07T12:29:58.7154650Z {"loopback": "connected", "child_denials": {"ipv4": 1, "ipv6": 1, "dns": 1}}
+2026-12-07T12:29:58.7156050Z ...                                                                      [100%]
+2026-12-07T12:29:58.7157210Z 3 passed in 367.47s (0:06:07)
+2026-12-07T12:31:59.9383830Z {"loopback": "connected", "child_denials": {"ipv4": 1, "ipv6": 1, "dns": 1}}
+2026-12-07T12:31:59.9386380Z ....                                                                     [100%]
+2026-12-07T12:31:59.9388880Z 4 passed in 119.66s (0:01:59)
+2026-12-07T12:33:01.9810840Z {"loopback": "connected", "child_denials": {"ipv4": 1, "ipv6": 1, "dns": 1}}
+2026-12-07T12:33:01.9812070Z .                                                                        [100%]
+2026-12-07T12:33:01.9813040Z 1 passed in 60.82s (0:01:00)
+2026-12-07T12:36:01.4830780Z {"loopback": "connected", "child_denials": {"ipv4": 1, "ipv6": 1, "dns": 1}}
+2026-12-07T12:36:01.4834090Z .F                                                                       [100%]
+2026-12-07T12:36:01.4835620Z =================================== FAILURES ===================================
+2026-12-07T12:36:01.4837390Z ________________ test_existing_tui_native_delivery_and_triggers ________________
+2026-12-07T12:36:01.4838630Z 
+2026-12-07T12:36:01.4839660Z request = <FixtureRequest for <Function test_existing_tui_native_delivery_and_triggers>>
+2026-12-07T12:36:01.4842820Z tmp_path = PosixPath('/private/tmp/as-native-s5yy137u/tmpdir/native-tests-ip1q_nri/test_existing_tui_native_deliv0')
+2026-12-07T12:36:01.4844790Z 
+2026-12-07T12:36:01.4845600Z     def test_existing_tui_native_delivery_and_triggers(request, tmp_path):
+2026-12-07T12:36:01.4847890Z         result = exercise(request, tmp_path / "antigravity-delivery", delivery_only=True)
+2026-12-07T12:36:01.4850290Z >       assert result["result"] == "passed"
+2026-12-07T12:36:01.4851530Z E       AssertionError: assert 'failed' == 'passed'
+2026-12-07T12:36:01.4852700Z E         
+2026-12-07T12:36:01.4853530Z E         - passed
+2026-12-07T12:36:01.4854400Z E         + failed
+2026-12-07T12:36:01.4854900Z 
+2026-12-07T12:36:01.4856150Z /Users/runner/work/git-harness/git-harness/works/tests/native/test_antigravity.py:26: AssertionError
+2026-12-07T12:36:01.4858440Z =========================== short test summary info ============================
+2026-12-07T12:36:01.4863280Z FAILED tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers
+2026-12-07T12:36:01.4865330Z 1 failed, 1 passed in 178.29s (0:02:58)
+2026-12-07T12:38:36.7614510Z {"loopback": "connected", "child_denials": {"ipv4": 1, "ipv6": 1, "dns": 1}}
+2026-12-07T12:38:36.7616250Z .                                                                        [100%]
+2026-12-07T12:38:36.7617630Z 1 passed in 153.65s (0:02:33)
+2026-12-07T12:38:36.9363310Z ##[error]Process completed with exit code 1.
+2026-12-07T12:38:37.0347100Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-07T12:38:37.0349520Z with:
+2026-12-07T12:38:37.0350340Z   name: macos-native-acceptance-all-1
+2026-12-07T12:38:37.0351930Z   path: works/reports/macos-native-acceptance-*.json
+2026-12-07T12:38:37.0353380Z   if-no-files-found: error
+2026-12-07T12:38:37.0354510Z   retention-days: 7
+2026-12-07T12:38:37.0355690Z   compression-level: 6
+2026-12-07T12:38:37.0356900Z   overwrite: false
+2026-12-07T12:38:37.0358240Z   include-hidden-files: false
+2026-12-07T12:38:37.0361490Z   archive: true
+2026-12-07T12:38:37.0362290Z env:
+2026-12-07T12:38:37.0363530Z   UV_PYTHON_INSTALL_DIR: /Users/runner/work/_temp/uv-python-dir
+2026-12-07T12:38:37.0364780Z   UV_PYTHON: 3.12
+2026-12-07T12:38:37.0366370Z   UV_CACHE_DIR: /Users/runner/work/_temp/setup-uv-cache
+2026-12-07T12:38:37.0367510Z ##[endgroup]
+2026-12-07T12:38:38.6779930Z With the provided path, there will be 6 files uploaded
+2026-12-07T12:38:38.6789040Z Artifact name is valid!
+2026-12-07T12:38:38.6792570Z Root directory input is valid!
+2026-12-07T12:38:39.0985470Z Uploading artifact: macos-native-acceptance-all-1.zip
+2026-12-07T12:38:39.1043150Z Beginning upload of artifact content to blob storage
+2026-12-07T12:38:39.4519790Z Uploaded bytes 4315
+2026-12-07T12:38:39.5303240Z Finished uploading artifact content to blob storage!
+2026-12-07T12:38:39.5316140Z SHA256 digest of uploaded artifact is 59d5663292f9643770df3140cb4c3b9b47493f5b735497c86928a2e2080f1ef8
+2026-12-07T12:38:39.5319210Z Finalizing artifact upload
+2026-12-07T12:38:40.0535140Z Artifact macos-native-acceptance-all-1 successfully finalized. Artifact ID 16061065859
+2026-12-07T12:38:40.0537310Z Artifact macos-native-acceptance-all-1 has been successfully uploaded! Final size is 4315 bytes. Artifact ID is 16061065859
+2026-12-07T12:38:40.0548960Z Artifact download URL: https://github.com/neprel/git-harness/actions/runs/47818605267/artifacts/16061065859
+2026-12-07T12:38:40.1086000Z Post job cleanup.
+2026-12-07T12:38:40.3207230Z [command]/usr/local/bin/git version
+2026-12-07T12:38:40.3359590Z git version 2.55.0
+2026-12-07T12:38:40.3407290Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/5c18dddc-13ec-49e4-b377-c0537731b888/.gitconfig'
+2026-12-07T12:38:40.3430340Z Temporarily overriding HOME='/Users/runner/work/_temp/5c18dddc-13ec-49e4-b377-c0537731b888' before making global git config changes
+2026-12-07T12:38:40.3432940Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T12:38:40.3441560Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/git-harness/git-harness
+2026-12-07T12:38:40.3572410Z Removing SSH command configuration
+2026-12-07T12:38:40.3581850Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T12:38:40.3713520Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T12:38:40.5941300Z Removing HTTP extra header
+2026-12-07T12:38:40.5951310Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T12:38:40.6085260Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T12:38:40.7897670Z Removing includeIf entries pointing to credentials config files
+2026-12-07T12:38:40.7907680Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T12:38:40.8046390Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T12:38:41.0081380Z Cleaning up orphan processes
