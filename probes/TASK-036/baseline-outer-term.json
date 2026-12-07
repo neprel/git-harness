@@ -1,0 +1,14 @@
+{
+  "mode": "outer-term",
+  "outer_exit": -15,
+  "in_container_stub": true,
+  "host_report_at_upload": false,
+  "container_running_at_upload": true,
+  "later_report": {
+    "result": "incomplete",
+    "case": "ordinary-control",
+    "phase": "ready"
+  },
+  "nested_finish_exit": 1,
+  "owned_container_removed": true
+}

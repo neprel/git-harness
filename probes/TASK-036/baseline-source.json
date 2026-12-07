@@ -1,0 +1,11 @@
+{
+  "workflow_base": "d308de764928a284c7435d96303e5241ff0cbcbe",
+  "workflow_step_sha256": "1d0745175ca512048ce3d666bd9e3e79e4f03bbdf0b1b583459b2dd842108fef",
+  "ordinary_probe_sha256": "64291dbbe12fe5da2ae57315f1d36d0e03486beea1243470c0dc97f517fc76fa",
+  "image": "sha256:e969475ffb5e6d3f569f151df3be446a00e02873f714d9777d6b95260900735f",
+  "host": "Darwin",
+  "bash": "GNU bash, version 3.2.57(1)-release (arm64-apple-darwin24)",
+  "native_executables_invoked": false,
+  "signal_model": "TERM outer shell only, then TERM known owned container after host snapshot",
+  "historical_github_signal_path_verified": false
+}

@@ -1,0 +1,13 @@
+{
+  "mode": "success",
+  "outer_exit": 0,
+  "report": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0
+  },
+  "nested_finish_exit": 0,
+  "owned_container_removed": true
+}
