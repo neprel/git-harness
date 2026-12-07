@@ -25,7 +25,7 @@ git-harness config --harness codex
 git-harness run --harness codex
 ```
 
-Before PyPI publication, install the tested wheel instead. Grant normal client
+Version 1.0.0 is published on PyPI. Grant normal client
 trust. `sync` enables history; exit the source harness before switching.
 `config` installs integrations; `init` registers sessions; `prime` prints examples.
 
@@ -34,7 +34,7 @@ trust. `sync` enables history; exit the source harness before switching.
 | Harness / version | `message` | Registration / status | History / resume |
 |---|---|---|---|
 | Codex 0.165.0 | `thread/queue/add` RPC | Owned `app-server` + `--remote` TUI; `thread/read` | Rollout JSONL; `resume ID` |
-| Claude Code 2.1.295 glibc | MCP `notifications/claude/channel` (opt-in) | Hooks, owned metadata; MCP when enabled | Session JSONL; `--resume ID` |
+| Claude Code 2.1.295 | MCP `notifications/claude/channel` (opt-in) | Hooks, owned metadata; MCP when enabled | Session JSONL; `--resume ID` |
 | OpenCode 2.0.23 | HTTP `POST /api/session/ID/prompt`, `delivery: queue` | Plugin + session/activity API | Session export/import; `--session ID` |
 | Pi 0.80.6 | Extension: `pi.sendUserMessage(text, {deliverAs: "followUp"})` | Extension events + local socket | Session JSONL/branches; `--session FILE` |
 | Antigravity 1.5.20 | Local API `SendUserCascadeMessage` | `statusLine` + completed-turn `Stop` hook | SQLite history; `--conversation ID` |
@@ -45,7 +45,8 @@ admission is not retried. Other harnesses require an adapter.
 
 [History losses](works/docs/history.md) apply, including Antigravity replies absent
 from native storage. [Tested platforms/modes](works/docs/testing.md): portable
-Linux/macOS; native macOS and Windows are not advertised.
+Linux/macOS; configured native Linux ARM64 and macOS Intel at the listed pins.
+Other architectures and Windows integration remain unverified.
 
 ## Agent identity
 
@@ -95,7 +96,7 @@ Product source: [`works/`](works/).
 
 ## Guides
 
-[Setup](works/docs/configuration.md) · [Delivery](works/docs/delivery.md) ·
+[CLI reference](works/docs/cli.md) · [Setup](works/docs/configuration.md) · [Delivery](works/docs/delivery.md) ·
 [Watchers](works/docs/watchers.md) · [Timers](works/docs/timers.md) · [Publishing](works/PUBLISHING.md)
 
 MIT licensed.

@@ -1,5 +1,7 @@
 # Filesystem notifications
 
+See the [CLI reference](cli.md#watcher) for parameters, defaults and error actions.
+
 Start a watcher from the directory that contains the paths to monitor. The
 registered target can be elsewhere:
 

@@ -20,8 +20,9 @@ proves this with a command unknown to the dispatcher.
 `configure_options`. Each operation has a concrete request and result type.
 Results can be `Unsupported(capability, reason)`; delivery also distinguishes
 accepted, unavailable, deferred and uncertain admission. Capabilities declare
-tested versions explicitly. All four native scaffolds declare no verified
-capabilities or version range. Do not treat their existence as support evidence.
+tested versions explicitly. The five built-in adapters have verified configured
+capabilities at the [listed pins/platforms](../README.md#five-harnesses-explicit-boundaries).
+A registry entry alone is not support evidence.
 
 To add a harness, create one package implementing that protocol and add one
 entry in `harnesses/__init__.py:HARNESSES`. Declare optional native flags with

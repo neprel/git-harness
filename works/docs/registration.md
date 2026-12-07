@@ -1,13 +1,16 @@
 # Registration and check
 
-`init --harness codex --session ID` registers an explicitly identified native
-session without launching it. Supply endpoints explicitly for another session;
-caller environment endpoints are never used to enrich that identity. Native
-adapters generally return unsupported discovery/probe in this build. OpenCode's
-configured Linux 2.0.23 TUI plugin registers its owned context and supports probe;
-shell discovery without that owned channel remains unsupported. Automatic
-`init` therefore returns exit 4 until a verified adapter is installed. Explicit
-registration does not claim the session is live.
+`init` registers a verified native session without launching it. Explicit
+`--harness codex --session ID` selects an identity; it does not supply ownership
+proof. Supply endpoints explicitly for another session; caller environment
+endpoints are never used to enrich that identity. Native
+adapters require their verified configured startup modes; a manual shell SID
+does not supply missing native provenance. OpenCode's configured 2.0.23 TUI plugin
+registers its owned context and supports probe; shell discovery without that
+owned channel remains unsupported. See the [CLI reference](cli.md#init) for all
+init options and the [support matrix](../README.md#five-harnesses-explicit-boundaries)
+for accepted Linux ARM64/macOS Intel modes. Registration is an observation, not
+a continuing claim that the session is live.
 
 Target lookup resolves relative to the command launch directory, in order:
 the explicit file, `TARGET/agent.json`, `TARGET/.harness/agent.json`. An invalid
@@ -85,5 +88,5 @@ OS leases without changing file contents. Missing worker directories yield empty
 lists; inaccessible or malformed metadata stays unknown. History inspection
 reports disabled, enabled, import_pending, recovery_required or conflict, with
 revision/event/segment counts for validated stores. It never emits transcript
-content or performs recovery; see [history](history.md). Native adapters currently produce
-unknown availability, even for an explicitly registered session.
+content or performs recovery; see [history](history.md). Native availability
+requires a fresh verified adapter observation; a saved descriptor alone is insufficient.

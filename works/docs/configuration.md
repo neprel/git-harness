@@ -1,5 +1,11 @@
 # Local configuration and usage
 
+See the [CLI reference](cli.md#config) for complete options, outputs and errors.
+Current configured support covers the pinned Linux ARM64 and macOS Intel builds
+in the [support matrix](../README.md#five-harnesses-explicit-boundaries). Earlier
+Linux-specific evidence below retains its original scope; the separate macOS
+acceptance does not extend arbitrary attachment modes or architectures.
+
 `git-harness prime` prints Markdown with all ten commands, default target `.`,
 foreground/background workers and sender/reply examples. It is under 200 words
 and makes no model calls or filesystem changes. Its primary Markdown remains on
@@ -11,8 +17,8 @@ Harness.configure for native integrations under `--config-dir` (default `.`).
 The adapter owns its native file paths, schema, Python-built hook dictionaries
 and package resources. The shared command has no native installation branches.
 OpenCode 2.0.23 has a Linux TUI registration/probe integration, tested on Linux
-ARM64 from an installed wheel. Codex 0.165.0 hook configuration is verified only
-on Linux ARM64 for the explicit embedded TUI. Claude and Pi setup is described
+ARM64 from an installed wheel. Codex 0.165.0 uses the explicit embedded TUI; its
+initial hook configuration evidence was collected on Linux ARM64. Claude and Pi setup is described
 below; see [Antigravity setup](antigravity.md) for its configured native commands.
 Each adapter retains its documented version, platform and native trust limits.
 Portable/fake tests alone do not establish native compatibility.
@@ -26,7 +32,8 @@ is insufficient discovery. Direct native sessions require `git-harness stop`
 for trigger cleanup because SessionEnd does not carry an original Core receipt.
 
 Codex `run`, native queue and history are verified for the pinned 0.165.0 Linux
-ARM64 build. Each run starts an owned native backend and remote TUI, then attempts
+ARM64 and macOS Intel builds. Each run starts an owned native backend and remote
+TUI, then attempts
 final history checkpoint and original-session trigger cleanup on exit. It preserves
 the selected native home, settings and trust. It accepts only the directly provisioned
 native executable on PATH; npm launchers, other builds/platforms and direct managed
@@ -81,8 +88,9 @@ uses bounded native standalone CLI helpers for the exact saved persistent databa
 only after known backends and named replacements are positively absent or ended.
 The ordinary foreground client starts its normal replacement managed service.
 Cold import and interrupted candidate recovery are verified with a synthetic
-source; native cross-harness routes remain separate work. macOS native support
-is not advertised and retains its local verification gate.
+source; it does not itself prove native cross-harness routes. Current release
+evidence separately covers the all-five native cycle and configured macOS Intel
+mode; see the support matrix above.
 On the verified running backend, the exact native session-not-found response
 can attest missing history after health/origin checks. Public sync restores a
 validated canonical copy to a fresh SID, and repeat sync reuses it. Core same-harness
@@ -252,7 +260,9 @@ remain native; no headless session or second Claude is launched by delivery.
 Direct normal-exit lifecycle and fresh graph-v3 channel history were verified
 with fixed local mocks and normal native consent. Existing graph-v2 canonical
 history continues ordinary reads/appends but conflicts on selected channel
-history; no automatic cursor migration or canonical rewrite is performed. This does not establish another platform/build,
+history; no automatic cursor migration or canonical rewrite is performed. The
+Linux evidence alone does not establish other platforms/builds; the
+configured macOS Intel mode has separate acceptance. Neither establishes
 real-account eligibility, clear/resume re-enrollment or arbitrary native settings
 discovery. Unpaired or replaced callbacks never acquire current-owner authority.
 
@@ -266,9 +276,10 @@ launch directory; arbitrary ancestor inheritance is not verified. For a nested
 role directory, use native explicit loading, for example
 `pi -e /absolute/project/.pi/extensions/git-harness.ts`. Core `run` supplies an
 explicit verified extension and the exact selected registration file. Native
-project trust stays manual. No symlink or Windows/macOS socket support is claimed.
+project trust stays manual. Symlink attachment and Windows socket integration
+remain unverified; configured macOS Intel support has separate accepted evidence.
 
-The installed helper verifies the pinned Node22.19.0/Pi0.80.6 Linux aarch64 build,
+The installed helper verifies the pinned Node22.19.0/Pi0.80.6 native build,
 actual native process and selected owner before registration. Ordinary configured
 interactive Pi and Core foreground run are supported; RPC/headless sessions and
 caller-supplied endpoints are not verified attachments. The extension publishes

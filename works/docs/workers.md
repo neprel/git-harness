@@ -5,6 +5,12 @@ harness, agent.json, all native IDs and history. It does not execute saved comma
 or terminate a harness. Runtime endpoints are preserved; this implementation does
 not guess which native sockets are obsolete.
 
+`stop --gc` separately collects verified current-user orphan workers, including
+after a registration is removed or replaced. Omitted target means system-wide;
+`stop --gc --target .` restricts it. Current workers and unverified processes are
+preserved. GC cannot combine with owner/worker/hook selectors. See the
+[CLI reference](cli.md#stop) for all options, summaries and incomplete-result exits.
+
 By default all workers for the target are selected. `--watcher SELECTOR` and
 `--timer SELECTOR` restrict their respective kinds; supplying one leaves the other
 kind untouched. A selector can be a full UUID4 hex ID, an unambiguous ID prefix,

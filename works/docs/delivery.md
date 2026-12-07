@@ -70,14 +70,15 @@ argument arrays, stdin bytes encoded as UTF-8 text, and bounded timeouts.
 Success reports target, transport and admission result without printing message
 content. Failures report a short status/reason on stderr. Exit codes are 0
 accepted, 3 unavailable/deferred, 4 unsupported, and 5 uncertain. Admission is
-not proof of wake, processing, or task completion. Built-in adapters still have
-no verified native discovery/probe/send or safe-terminal support; no native
-wake/queue behavior or compatibility is claimed by these synthetic tests.
+not proof of wake, processing, or task completion. Configured native support is
+verified for the [listed versions and modes](../README.md#five-harnesses-explicit-boundaries)
+on Linux ARM64 and macOS Intel; synthetic common-transport tests alone do not
+establish it. See the [CLI reference](cli.md#message) for syntax and next actions.
 
 
 ## Pi native follow-up
 
-Pi0.80.6 on verified Linux aarch64 submits literal user text to the registered
+Pi0.80.6 on verified Linux ARM64/macOS Intel submits literal user text to the registered
 interactive TUI through its installed extension and `sendUserMessage` follow-up.
 Idle and busy delivery, Unicode/multiline text and leading slash text were
 verified with fixed local responses. The native API discards the asynchronous

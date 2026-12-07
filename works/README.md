@@ -26,6 +26,8 @@ You can pass a downloaded release wheel to `uv tool install` instead of the
 package name. Grant the client's normal project/hook trust when prompted;
 configuration does not bypass it. `git harness` works as an alternative command.
 Run `git-harness prime` for examples or `git-harness COMMAND --help` for options.
+The [CLI reference](https://github.com/neprel/git-harness/blob/main/works/docs/cli.md)
+explains parameters, defaults, results, errors and an agent operation sequence.
 
 ## One project, two agents
 
@@ -73,6 +75,7 @@ persisted Native and portable history. The guides explain the exact boundaries.
 - [Delivery and uncertainty](https://github.com/neprel/git-harness/blob/main/works/docs/delivery.md)
 - [Watchers](https://github.com/neprel/git-harness/blob/main/works/docs/watchers.md) · [Timers](https://github.com/neprel/git-harness/blob/main/works/docs/timers.md)
 - [Compatibility tests](https://github.com/neprel/git-harness/blob/main/works/docs/testing.md) · [Owner publishing guide](https://github.com/neprel/git-harness/blob/main/works/PUBLISHING.md)
+- [Developer interfaces and adding an adapter](https://github.com/neprel/git-harness/blob/main/works/docs/interfaces.md)
 
 MIT licensed. Portable history adaptation retains the upstream
 [session-migrate notice](https://github.com/neprel/git-harness/blob/main/works/THIRD_PARTY_NOTICES.md).

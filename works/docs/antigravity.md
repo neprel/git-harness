@@ -1,9 +1,12 @@
 # Antigravity integration
 
+See the [CLI reference](cli.md) for public command options, results and errors.
+
 The `antigravity` adapter supports configured discovery, probe, launch/resume,
 native delivery, history read/write and selective configuration on Linux ARM64
-Antigravity CLI1.5.20. Other platforms/builds refuse native operations. The modes
-and limitations below bound that support. No extra runtime dependency is used.
+and macOS Intel Antigravity CLI1.5.20. Other platforms/builds refuse native
+operations. The modes and limitations below bound that support. No extra runtime
+dependency is used.
 
 The implementation uses the existing TUI's native local API and a managed native
 status command for current conversation identity. It captures the native

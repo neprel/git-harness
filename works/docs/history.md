@@ -1,5 +1,7 @@
 # Canonical history storage
 
+For command parameters, JSON fields and errors, see [sync and run](cli.md#sync).
+
 `history.py` provides shared storage for adapter orchestration. It does not parse
 native transcripts. `sync` and `run` share its synchronization operations. All
 native compatibility requires adapter-specific verification; synthetic tests
@@ -36,8 +38,9 @@ is separate from the verified stopped-backend path: ordinary Core run resumes th
 same saved SID and context after bounded cold verification, then the native
 foreground command starts its normal replacement service. Cold import candidate
 recovery is verified once with a synthetic source. That individual import proof
-is separate from the cross-harness verification above. macOS native integration
-is not advertised.
+is separate from the cross-harness verification above. Current native support
+also includes the separately accepted configured macOS Intel modes; see the
+[support matrix](../README.md#five-harnesses-explicit-boundaries).
 
 History is opt-in. Explicit `sync` (without `--dry-run`) or
 `HistoryStore.enable()` / `writer(create=True)` creates
@@ -119,8 +122,8 @@ Managed shutdown `sync --hook H` does nothing for disabled targets. Enabled hook
 require the exact current session and locally cached expected owner. Ownership is
 rechecked after the history lease and under short target leases before publication;
 delayed hooks cannot checkpoint over a replacement runtime. Hooks must still
-attempt stop even when synchronization fails; integration installation is a later
-native task.
+attempt stop even when synchronization fails; see the installed native
+[lifecycle integrations](configuration.md).
 
 After a native import reports a verified created session, a durable private intent
 stores its exact ID and projection loss counters, never transcript/auth contents.
@@ -194,7 +197,7 @@ After native extension, that fresh-only observation cannot be reused as offline.
 Actual common pending-import recovery and reuse, a native receiving request with
 ordered prior context, a new turn, unchanged imported prefix and original-owner
 normal finalization are verified with a file-only canonical fixture. That fixture
-is not a running source harness or proof of the twelve migration routes. Native
+is not a running source harness or proof of all twenty ordered native routes. Native
 metadata omissions and projection transformations remain explicit loss counters.
 
 The Claude reader recognizes the observed2.1.295 user/isMeta channel envelope

@@ -68,5 +68,7 @@ mode; detached output uses that same file without duplicate tee writes. See
 [worker records and stop](workers.md) for ownership and bounded shutdown.
 
 Timer verification uses real disposable workers and synthetic adapters on private
-fixtures. Built-in native adapters remain unsupported; this is not a native
-compatibility or Windows integration claim. No model is called by the scheduler.
+fixtures. Native compatibility has separate
+[configured-mode evidence](../README.md#five-harnesses-explicit-boundaries); these
+scheduler tests do not establish it or Windows integration. No model is called
+by the scheduler. See the [CLI reference](cli.md#timer) for parameters/errors.
