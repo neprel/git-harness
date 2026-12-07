@@ -50,3 +50,23 @@ Root LICENSE SHA256 remains fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc2
 Owner AGENTS.md/LICENSE edits, unrelated peer files, original failed evidence and
 accepted task history remain untouched. No source push, CI retry, tag/publication,
 paid inference, new thread or user session/configuration operation by reviewer.
+
+## Subsequent normal CI observation — aa41e549
+
+Automatic push CI47788606508 for exactaa41e54956ef0446c9155f9dcc140e6acbd9cfb2
+finished **cancelled** by manager after a Mac native failure;11 jobs succeeded,
+Mac native failed, Linux native cancelled. Standard gh watch exited1. No reviewer
+retry, native execution, source change or cancellation. Six existing portable
+reports match exacthead:4836 perMac/4830 perLinux,0failures/errors/skips and
+branch coverage85.6132–85.7039%. Mac native reports total11passed/1failed:
+Claude Channels helper channel_darwin.py50 required len(events)==1 following
+an immediate zero-time kqueue read, after native normal exit0. Eventual original
+timer state and later history assertions are unobserved; post-exit metadata
+absence does not establish a startup failure. Initial adjacent-line description
+as native-exit assertion was corrected promptly through native messages.
+
+Only failed Mac job log and existing result artifacts were fetched; no broad
+raw-log collection/export pipeline. Developer owns the completed Linux log fetch.
+Qualified counts/identities in [CI observation](ci-aa41-independent-observation.json).
+TASK-031 addresses the demonstrated observer ordering constraint; this does not
+retract TASK-030's accepted scoped corrections or explain its historical hang.

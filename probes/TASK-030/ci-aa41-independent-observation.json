@@ -1,0 +1,143 @@
+{
+  "reviewer": "reviewer/1",
+  "run": 47788606508,
+  "head": "aa41e54956ef0446c9155f9dcc140e6acbd9cfb2",
+  "event": "push",
+  "final_status": "completed",
+  "final_conclusion": "cancelled",
+  "jobs": {
+    "success": 11,
+    "failure": 1,
+    "cancelled": 1
+  },
+  "macos_native_job": 146524954609,
+  "linux_native_job": 146524955177,
+  "cancellation_owner": "manager/1",
+  "portable_reports": [
+    {
+      "artifact": "portable-macos-15-intel-3.11-1",
+      "tests": 4836,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.61320754716981,
+      "commit": "aa41e54956ef0446c9155f9dcc140e6acbd9cfb2"
+    },
+    {
+      "artifact": "portable-macos-15-intel-3.12-1",
+      "tests": 4836,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.61320754716981,
+      "commit": "aa41e54956ef0446c9155f9dcc140e6acbd9cfb2"
+    },
+    {
+      "artifact": "portable-macos-15-intel-3.13-1",
+      "tests": 4836,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.63134978229319,
+      "commit": "aa41e54956ef0446c9155f9dcc140e6acbd9cfb2"
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.11-1",
+      "tests": 4830,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.68577648766328,
+      "commit": "aa41e54956ef0446c9155f9dcc140e6acbd9cfb2"
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.12-1",
+      "tests": 4830,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.68577648766328,
+      "commit": "aa41e54956ef0446c9155f9dcc140e6acbd9cfb2"
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.13-1",
+      "tests": 4830,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.70391872278665,
+      "commit": "aa41e54956ef0446c9155f9dcc140e6acbd9cfb2"
+    }
+  ],
+  "macos_native_reports": [
+    {
+      "report": "macos-native-acceptance-antigravity.json",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    {
+      "report": "macos-native-acceptance-claude.json",
+      "tests": 3,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1
+    },
+    {
+      "report": "macos-native-acceptance-codex.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    {
+      "report": "macos-native-acceptance-cycle.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    {
+      "report": "macos-native-acceptance-opencode.json",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    {
+      "report": "macos-native-acceptance-pi.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    }
+  ],
+  "failure": {
+    "case": "claude-channels",
+    "file": "channel_darwin.py",
+    "line": 50,
+    "caller_file": "channel_controller.py",
+    "caller_line": 899,
+    "failed_assertion": "len(events) == 1",
+    "operation": "kqueue.control(None, 1, 0)",
+    "boundary": "after native normal exit0, before positive original timer exit observation",
+    "eventual_timer_state": "unknown",
+    "closing_worker": {},
+    "later_history_checks": "unreached"
+  },
+  "linux": "cancelled; raw logs fetched by developer only, inner stage not assessed here",
+  "existing_local_cache": "/tmp/task030-review-ci-47788606508",
+  "failed_job_log": {
+    "path": "/tmp/task030-review-ci-47788606508-macos-native.log",
+    "bytes": 42049,
+    "sha256": "673e0ef44689bf37d78b57794e4e3ff2d7633c270e43aa4e67763ce224bacadb"
+  },
+  "limits": "No retry/native execution/source edits/CI cancellation by reviewer; no historical cause inferred. First gh raw-log output refused escapes; explicit output flag then saved actual log."
+}
