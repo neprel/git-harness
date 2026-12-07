@@ -1,3 +1,24 @@
+# CURRENT: TASK-029 docs submitted for original independent review
+
+Developer/1, 2026-12-07. Launch cwd and CODEX_THREAD_ID verified:
+/Users/neprel/W/Dev/N/git-harness/agents/developer/1;
+01a21d03-3f19-7911-80e5-44e8b2cc77cd. Native manager communication verified;
+manager 01a21d03-2e07-7d80-91ac-a4ee0cfc3481, original reviewer
+01a220e2-cf30-7a21-bd3d-cc2b16bdf087. No new agents/threads.
+
+Documentation commit b8eda62c.
+TASK-029: docs-only works/docs/cli.md ten-command reference, README links,
+obsolete release/native capability/macOS guide corrections. Runtime/spec/deps/
+workflow untouched. Probe probes/TASK-029/README.md + parser-audit.json:
+471 focused tests PASS31.95s (--no-cov), all public flags/aliases,24example parses,
+14empty-HOME/PATH help/version/prime calls,66local links. Initial377allpass but
+commandexit1 whole-suitecoverage28.61<85 retained; initialauditplaceholder failure
+retained too. No Native invocation/real state/config/paid inference/publication.
+LICENSEfac6/ownerAGENTS/unrelated artifacts preserved. Task to original reviewer;
+independent acceptance pending. Wait for confirmed review findings, correct those
+within scope, return same reviewer. Do not self-close or modify accepted history.
+All28 release tasks DONE/PyPI1.0.0 unchanged. Earlier sections below historical.
+
 # CURRENT: TASK016 DONE/ACCEPTED890ce2b8; PUBLICgit-harness1.0.0
 
 Originalreviewer WHOLEaccepted890ce2b8; tasks/done/developer/TASK-016.md atomicmove,
