@@ -1,0 +1,20 @@
+{
+  "reviewer": "reviewer/1",
+  "source": "c83e7c57",
+  "base": "f7e6e6a9bb325c528831a3aa23311eafd29f68e6",
+  "checks": {
+    "controller_only_passes_existing_report": true,
+    "helper_only_adds_optional_observation_after_decode": true,
+    "stdout_only_adds_signed_numeric_field": true,
+    "artifact_only_adds_status_type_range_guard": true,
+    "submitted_five_paths_match_worktree": true,
+    "dependency_accepted_and_license_preserved": true
+  },
+  "sha256": {
+    "works/scripts/run_native.py": "da0d04f515bb20858728a2d147ea3eb10b06710208cb9822721f879223746d11",
+    "works/tests/native/claude/channel_controller.py": "06ee03736d0759aec6f7516748511debb64ae0a8699a0d44bb1716ea8f2c9533",
+    "works/tests/native/claude/channel_darwin.py": "0cae4e8ab849d12ad21db60c8def0ffb58a51be367087fb9273d39726530bcbc",
+    "works/tests/support/native_isolation.py": "bcbdbe7c794a790dae88aa07b270224ea5fbbad738cf3094456056756d761843",
+    "works/tests/unit/test_claude_darwin_native_fixture.py": "cc4948b1a4305e7d24cfe61c778bf2fb409b3ed27032c9fb26ca358d0fa974de"
+  }
+}

@@ -55,8 +55,20 @@ Executor submission: source `c83e7c57`; exact five owned paths verified after
 coordinated checked staging/--only commit, index empty. Actual Darwin helper
 normal0/nonzero7/SIGTERM(-15), existing JSON/stdout roundtrip and refusal/privacy
 controls pass. Focused143 and broader Claude/isolation1280 tests pass; Ruff and
-diff checks pass. Evidence/reproduction: [README](../../../../probes/TASK-038/README.md).
+diff checks pass. Evidence/reproduction: [README](../../../probes/TASK-038/README.md).
 Historical status/cause remain unknown; no behavior fix or native/CI/push.
 Root LICENSE hash preserved. Original reviewer acceptance remains pending.
 
 Assigned reviewer/1 for independent actual-helper and report-path verification.
+
+### Independent acceptance — reviewer/1, 2026-12-07
+
+Accepted exact source `c83e7c57`, submission `173759df`; all four criteria
+verified. Independent143 tests pass, including actual Darwin ordinary0/7/SIGTERM
+helper, existing JSON/stdout transport and unknown/malformed/privacy controls.
+Five-file lint/format and exact source/AST reversal pass. Blocking event wait,
+original identity/event checks, status0 assertion, native/history/cleanup ordering
+and all functional criteria remain unchanged. See
+[independent review](../../../probes/TASK-038/independent-review.md) and raw output.
+No reviewer product edits/native harness/CI/push. Historical status/cause remains
+unknown; earlier failure/cancellation records retained. TASK-033 remains incomplete.
