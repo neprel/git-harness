@@ -29,9 +29,10 @@ Candidate47800092025 failed. TASK-034 is independently accepted at
 observations. Exact d308de76 passed CI47812149141 and CI47815309535 completely;
 third CI47818605267 failed Mac Antigravity stop with exit5. The three-consecutive
 goal remains incomplete. TASK-035 source8e3991de is independently accepted for
-actual error-code observation only. TASK-036 is assigned to developer/1 to verify
-interrupted-report recovery using ordinary Docker payloads, with manager
-coordination before any correction. No behavioral fix or further CI is authorized.
+actual error-code observation only. TASK-036 is independently accepted at350e54b3
+for existing-report recovery via the artifact directory, verified with ordinary
+Docker payloads. Historical native causes remain unknown. Manager selects the
+next coherent full CI candidate; a new three-pass series starts at0/3.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 

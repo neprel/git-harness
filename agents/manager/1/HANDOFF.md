@@ -1,27 +1,25 @@
 # Git Harness manager handoff
 
-## Current status — 2026-12-07, third repetition failed
+## Current status — 2026-12-07, selecting next reviewed CI candidate
 
 This section supersedes older status sections below. Owner requests three full
-consecutive CI passes on one unchanged reviewed commit. Exact remote main
-`d308de764928a284c7435d96303e5241ff0cbcbe` passed 47812149141 and 47815309535;
-third 47818605267 failed Mac Antigravity delivery: public stop returned 5,
-actual error category unretained. Other 11 Mac native cases passed. Manager
-canceled remaining Linux after 26+ minutes; final run/Linux CANCELLED, Mac FAILURE,
-11 other jobs SUCCESS. Three-consecutive goal is unmet; do not dispatch again yet.
-Reviewer owns existing Linux phase/log recovery and Mac evidence in
-`/tmp/task033-review-ci-47818605267/`. Last observed phase cannot prove root cause.
+consecutive CI passes on one unchanged reviewed commit. Exact prior d308de76
+passed47812149141/47815309535, but third47818605267 failed Mac Agy stop exit5;
+manager canceled remaining Linux. No three-pass acceptance. Historical stop
+category, actual GitHub cancellation signaling and native hang cause are unknown.
 
-TASK-035 is independently accepted at879d344d (source8e3991de): actual CLI
-error-code observation only. TASK-036 is now assigned to developer/1 for ordinary
-Docker interruption/report-copy reproduction before proposing a minimal correction.
-Manager coordinates any workflow correction before edits. No behavioral fix, idle wait, retry, timeout increase, runtime/workflow/
-pin changes, native run, inference or CI authorized. Original reviewer reviews.
-TASK-033 stays with manager and incomplete; preserve prior successes/failures.
-Manager owns all dispatch/cancellation/push. Keep current metadata local until
-review/next coherent source selection. Owner AGENTS.md/LICENSE and all untracked
-peer artifacts must remain untouched. Native communication only; current peer
-identities unchanged. Current task files and root instructions are authoritative.
+TASK-035 is independently accepted at879d344d/source8e3991de: actual stop
+error-code observation only. TASK-036 is independently accepted at350e54b3/
+sourcec1d7793f: existing report written directly through existing artifact directory
+instead of delayed Docker copy. Ordinary payload controls prove modeled recovery,
+normal/nonzero/missing-report/cleanup semantics; no runtime/pin/timing change.
+Manager selects one new coherent push/main candidate; restart series0/3. Only
+manager pushes/dispatches/cancels. After whole success plus independent report
+acceptance, dispatch two fresh full ci.yml runs sequentially on frozen remote SHA.
+Do not push planning metadata during series. TASK-033 remains manager work;
+other queues empty. Preserve owner-dirty AGENTS.md/LICENSE and all untracked
+artifacts. Native communication only; current peer identities unchanged.
+
 
 ## CURRENT: Claudeboundedstartup+Timeoutfacts actual47174001945 running
 

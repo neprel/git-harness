@@ -12,13 +12,14 @@ TASK-033 is assigned to manager/1 for three sequential full CI passes on one
 unchanged commit, per the owner. Exact d308de76 passed CI47812149141 and
 CI47815309535 completely; third CI47818605267 failed Mac Antigravity stop with
 exit5. Three consecutive successes are not achieved. Manager canceled remaining
-Linux after26+minutes to recover phase evidence. TASK-035 is assigned to
-developer/1 for the missing actual stop error-code observation only; independently
-accepted source8e3991de preserves behavior. TASK-036 is now the sole developer
-assignment: ordinary-Docker interrupted-report recovery investigation, with
-manager coordination before any demonstrated workflow correction. No behavior
-fix is justified yet. No further CI dispatch before diagnosis and independent
-acceptance. No peer dispatch/push. 1.0.0 remains published.
+Linux after26+minutes; no Agy phase was recovered. TASK-035 is independently
+accepted at879d344d for actual stop error-code observation (source8e3991de).
+TASK-036 is independently accepted at350e54b3 for direct existing-report
+visibility through the existing artifact directory (sourcec1d7793f), verified
+with ordinary Docker payloads. Historical stop category and Linux hang cause
+remain unknown. Developer/reviewer queues are empty. Manager selects the next
+coherent full CI candidate; a new three-pass series starts at0/3. No peer
+dispatch/push. 1.0.0 remains published.
 Historical Linux inner causes remain unknown; no speculative cause/fix is claimed.
 
 Current task files and specifications are authoritative. Earlier coordination

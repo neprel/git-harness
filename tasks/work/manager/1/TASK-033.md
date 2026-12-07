@@ -117,3 +117,12 @@ ordinary interruption proof did not establish report recovery for this actual
 CI cancellation; reviewer is assessing the existing cancellation/copy route
 source-only. Missing artifact does not prove whether the stub was ever written.
 
+
+TASK-035 is independently accepted at879d344d, source8e3991de: actual CLI
+error-code observation only. TASK-036 is independently accepted at350e54b3,
+sourcec1d7793f: write the same Linux report directly through the existing artifact
+directory, avoiding delayed copy on cancellation. Ordinary Docker controls verify
+the modeled gap and correction; actual historical signaling/hang and stop error
+remain unknown. No runtime, pin or timing changes. Manager now selects one new
+coherent full CI candidate. The prior two passes are historical, not reusable
+for the new head; the new three-consecutive-success series starts at0/3.
