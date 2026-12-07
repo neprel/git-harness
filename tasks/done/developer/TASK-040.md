@@ -64,8 +64,20 @@ Final183 focused tests pass, broader1781 pass before seven additional OC control
 each lifecycle proof0/6, typed unknown/replacement/privacy/final overwrite tested.
 Ruff/format/diff and exact AST scope guards pass. No runtime/workflow/pin/audit/
 wait or dependency changes. No native/CI/push. Root LICENSE hash preserved.
-[Evidence/reproduction/limits](../../../../probes/TASK-040/README.md).
+[Evidence/reproduction/limits](../../../probes/TASK-040/README.md).
 Historical causes and TASK-033 acceptance remain unresolved. Original independent
 acceptance pending; executor does not approve this task.
 
 Assigned reviewer/1 for independent owner-scope and functional verification.
+
+### Independent acceptance — reviewer/1, 2026-12-08
+
+Accepted exact source `48f719c5`, submission `3fc6f0e0`; all four criteria
+verified against owner-approved current FEATURE-011 R7. Independent183 focused
+tests, Ruff/format8 and source/AST guards pass. Actual ordinary helper contexts,
+each full functional proof for0/6, defaultstrict and truthfulstatus, OC bounded
+normal/failed/forced/unknown/privacy/final-overwrite verified. Exact9submitted
+paths match; runtime/workflow/audit/waits/history tail unchanged. See
+[independent review](../../../probes/TASK-040/independent-review.md) and raw output.
+No reviewer product/source edit/native/CI/push; historical causes unknown, prior
+evidence preserved, TASK-033 remains incomplete0/3.

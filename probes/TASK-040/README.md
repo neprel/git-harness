@@ -9,7 +9,7 @@ Python3.13.0, uv0.13.0. Independent acceptance pending.
 
 Owner approved “Да, поправить только тест”. Current
 [FEATURE-011 R7](../../specs/current/git-harness/FEATURE-011.md) and
-[TASK-040](../../tasks/review/reviewer/1/TASK-040.md) authorize controlled macOS
+[TASK-040](../../tasks/done/developer/TASK-040.md) authorize controlled macOS
 Claude normal-End timer0/6 only with all existing cleanup/history/identity proof.
 This explicitly supersedes TASK-031/038 zero-only preservation in that fixture
 context. No worker conflict or runtime behavior changes.
