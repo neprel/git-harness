@@ -1,3 +1,15 @@
+# CURRENT: TASK-034 submitted source3a02ec0e; original reviewer/1 pending
+
+Developer/1 thread01a21d03-3f19-7911-80e5-44e8b2cc77cd; launch directory unchanged.
+TASK-034 original-runtime Channels idle readiness + closed actual CLI facts +
+manager-approved same-report INCOMPLETE Linux Agy checkpoint/OpenCode cases phases.
+Full portable4873P18deselected/0FE; corrected focused57P; lint/format clean.
+See probes/TASK-034/README.md and tasks/review/reviewer/1/TASK-034.md.
+No native/paid inference/CI/push/runtime/dependency/workflow edits. LICENSE preserved.
+Historical candidate47800092025 remains Macfailed/Linuxcancelled; TASK-0330/3.
+Manager alone coordinates next reviewed coherent push/CI. Prior records below are
+historical and do not supersede this submission. Await original review corrections.
+
 # CURRENT: TASK033 firstcandidate478000 CANCELLED,0/3; upcomingTASK034notassignedyet
 
 Ownerrequires3consecutiveWHOLEfullSUCCESSruns ONEunchangedcommit; TASK033manager
