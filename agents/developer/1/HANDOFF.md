@@ -1,3 +1,28 @@
+# CURRENT: TASK-031 independently accepted7b88223f; ordinarytracedroot proof ready
+
+Originalreviewer accepted source5028b8a2/submission3f3a735a, all4ACverified;
+tasktasks/done/developer/TASK-031.md. Own140PASS3.06/Ruff+2oldhelperrealred,
+source/evidencebytes/CIsequenceschecked. No Native/retry/push/ownerstatechange.
+No assigneddeveloperworkcurrently; managerplansseparatecommonrunnerdiagnosis.
+
+POST031submission managerauthorizedREADONLYordinaryrealstracecontrol completed:
+/tmp/task032-traced-root-control.py executedUNCHANGED inordinaryLinuxcontainer
+7a09ed6e206f6d165c8c77d7c72ff6ff961a9859d060576dd8eb725ee42ac4ef, cachedimagee969,
+networknone/init/capdropALL+SYS_PTRACE/2CPU2GiB. /tmp/task032-traced-root-control.log:
+rootPythonexpectedexit7 positivelyterminated, knownchildheldaliveatUnixsocket,
+actualstrace-frootstillalive/helperfuturepending; controlledchildrelease makes
+helperreturn7/tracerexit7/bothended. Containerremoved/absenceverified/native0.
+Thisproveslatentroot-completion/descendantwaitcoupling; spoolsalonewouldNOTfix
+becauseTRACERITSELFalive. NOhistoricalCIcause/rootexitinference, no sourcepatch/
+newdeadline/framework/CI/native. Manager+reviewernotified; awaitnarrowTASK032scope.
+Preserveexecutedprototypebyte-for-byte iflateradaptingit; copytorelevantprobeonly
+onceassigned. TASK031scopeDONE; doNOTmixcommonrunnerhypothesisintoitsacceptance.
+
+CurrentCI477886finalCANCELLEDbyMANAGER afterMacNative11P1Fzeroeventpoll; Linux
+Codex1/Claude3P thenOpenCodefirstcaseunknownwait23m49, artifact16046419874exact2.
+DifferentfrompriorAgy57min; actualinnercausesUNKNOWN. RootLICENSEfac6/ownerAGENTS/
+peerfilespreserved. Priorsectionsbelowhistorical.
+
 # CURRENT: TASK-031 submitted for original independent review
 
 Developer/1,2026-12-07 sameverifiedthread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
