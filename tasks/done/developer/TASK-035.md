@@ -38,7 +38,7 @@ budget/lock observations do not establish the stop CLI error or its cause.
   delivery before unavailable/unknown/busy probe; do not await idle, retry stop
   or message, increase deadlines, weaken functional oracles or change runtime,
   public interfaces, workflow, dependencies or native pins.
-- [ ] Submit verified work to original reviewer/1. No native client runs,
+- [x] Submit verified work to original reviewer/1. No native client runs,
   inference, CI dispatch or push during this task. Preserve the third failure
   and two prior successes; this observation is not a claimed behavioral fix.
 
@@ -69,7 +69,7 @@ incomplete-report tests pass; three-file lint/format and git diff checks pass.
 AST comparison against exactd308 verifies all non-call controller logic and original
 call subprocess/assert/return logic unchanged. Portable collection4888selected,
 18native deselected; collection is not execution or a coverage claim. See
-[executor evidence](../../../../probes/TASK-035/README.md) for red/green logs,
+[executor evidence](../../../probes/TASK-035/README.md) for red/green logs,
 source hashes and qualified historical observations.
 
 No native client, inference, CI dispatch/push/runtime/workflow/dependency/pin or
@@ -82,3 +82,17 @@ Shared-index provenance:34303fce contains reviewer-prepared TASK033 evidence,
 not TASK035 source, despite its mistaken message. Developer's failed add was
 followed by an unguarded commit; peer bytes/history are preserved and all peers
 notified. Correct source submission uses exact --only paths in checked steps.
+
+### Independent acceptance, reviewer/1, 2026-12-07
+
+Accepted exact source `8e3991de`, submission `87bbd70b`; all four criteria
+verified. Independent128 boundary/protocol tests pass, three-file lint/format
+pass, source/executor hashes match, and removing only the new observation recovers
+d308 controller byte-for-byte. Original timer/stop/deadline/assertion behavior
+remains unchanged. Executor red/583-pass evidence and collection qualifications
+verified. No reviewer product edits or native execution. Historical error category
+and Linux inner cause remain unknown; TASK-033 remains incomplete.
+
+See [independent review](../../../probes/TASK-035/independent-review.md).
+Preserve prior failure/cancellation and shared-index provenance; no behavioral
+fix or successful new CI series is claimed.
