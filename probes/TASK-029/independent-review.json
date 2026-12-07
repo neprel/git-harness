@@ -1,0 +1,211 @@
+{
+  "reviewer": "reviewer/1",
+  "documentation_commit": "b8eda62c9f02e13d965534b59ce12ad1dab2c71c",
+  "public_flags": {
+    "config": [
+      "-h",
+      "--help",
+      "--verbose",
+      "-v",
+      "--quiet",
+      "-q",
+      "--config-dir",
+      "--harness",
+      "--dry-run"
+    ],
+    "prime": [
+      "-h",
+      "--help",
+      "--verbose",
+      "-v",
+      "--quiet",
+      "-q"
+    ],
+    "init": [
+      "-h",
+      "--help",
+      "--verbose",
+      "-v",
+      "--quiet",
+      "-q",
+      "--target",
+      "--timeout",
+      "--harness",
+      "--session",
+      "--tmux-pane",
+      "--tmux-socket",
+      "--no-tmux",
+      "--claude-socket",
+      "--opencode-url",
+      "--pi-socket"
+    ],
+    "check": [
+      "-h",
+      "--help",
+      "--verbose",
+      "-v",
+      "--quiet",
+      "-q",
+      "--target",
+      "--timeout",
+      "--json"
+    ],
+    "run": [
+      "-h",
+      "--help",
+      "--verbose",
+      "-v",
+      "--quiet",
+      "-q",
+      "--target",
+      "--timeout",
+      "--harness",
+      "--print"
+    ],
+    "stop": [
+      "-h",
+      "--help",
+      "--verbose",
+      "-v",
+      "--quiet",
+      "-q",
+      "--target",
+      "--timeout",
+      "--gc",
+      "--agent-id",
+      "--session",
+      "--watcher",
+      "--timer"
+    ],
+    "sync": [
+      "-h",
+      "--help",
+      "--verbose",
+      "-v",
+      "--quiet",
+      "-q",
+      "--target",
+      "--timeout",
+      "--harness",
+      "--session",
+      "--dry-run",
+      "--json"
+    ],
+    "message": [
+      "-h",
+      "--help",
+      "--verbose",
+      "-v",
+      "--quiet",
+      "-q",
+      "--target",
+      "--timeout",
+      "--from"
+    ],
+    "watcher": [
+      "-h",
+      "--help",
+      "--verbose",
+      "-v",
+      "--quiet",
+      "-q",
+      "--target",
+      "--timeout",
+      "--path",
+      "--ignore",
+      "--events",
+      "--debounce",
+      "--max-wait",
+      "--name",
+      "--background",
+      "-b",
+      "--log-file",
+      "--check-interval",
+      "--unavailable-timeout",
+      "--message"
+    ],
+    "timer": [
+      "-h",
+      "--help",
+      "--verbose",
+      "-v",
+      "--quiet",
+      "-q",
+      "--target",
+      "--timeout",
+      "--cron",
+      "--every",
+      "--timezone",
+      "--name",
+      "--background",
+      "-b",
+      "--log-file",
+      "--check-interval",
+      "--unavailable-timeout",
+      "--message"
+    ]
+  },
+  "parsed_examples": 24,
+  "isolated_calls": [
+    [],
+    [
+      "--help"
+    ],
+    [
+      "--version"
+    ],
+    [
+      "prime"
+    ],
+    [
+      "config",
+      "--help"
+    ],
+    [
+      "prime",
+      "--help"
+    ],
+    [
+      "init",
+      "--help"
+    ],
+    [
+      "check",
+      "--help"
+    ],
+    [
+      "run",
+      "--help"
+    ],
+    [
+      "stop",
+      "--help"
+    ],
+    [
+      "sync",
+      "--help"
+    ],
+    [
+      "message",
+      "--help"
+    ],
+    [
+      "watcher",
+      "--help"
+    ],
+    [
+      "timer",
+      "--help"
+    ]
+  ],
+  "created_files": 0,
+  "native_clients_invoked": 0,
+  "tests": {
+    "passed": 471,
+    "seconds": 25.48,
+    "coverage": "disabled for focused checks"
+  },
+  "reference_sha256": "1bc4a1833aa7582abd2dba8bd16cb939d2f1d7bb1a6a3d728ea03a8d6ec3ade4",
+  "result": "PASS",
+  "local_links_checked": 66
+}

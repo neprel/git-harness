@@ -49,7 +49,7 @@ This task changes documentation only, without a new specification change.
   claims against implementation and relevant isolated existing tests. No native
   client invocation, real agent state/configuration changes, paid inference, full
   native replay, publication or speculative test/documentation framework.
-- [ ] Preserve owner edits, accepted tasks/archives/upstream evidence. Record a
+- [x] Preserve owner edits, accepted tasks/archives/upstream evidence. Record a
   concise source/verification summary and obtain original independent review.
 
 ## Execution
@@ -68,7 +68,7 @@ adapter flags; no material behavior conflict found. All public flags/aliases,
 24 example parses, 14 isolated help/version/prime calls and 66 local links passed.
 Existing focused tests: 471 passed (31.95s, --no-cov). Earlier 377-case subset had
 no test failures but exit 1 on whole-suite coverage threshold; see
-[verification](../../../../probes/TASK-029/README.md) and parser inventory there.
+[verification](../../../probes/TASK-029/README.md) and parser inventory there.
 No native clients or real session/configuration were used. Root LICENSE/owner
 edits preserved. Independent acceptance is pending; this is executor verification,
 not self-approval.
@@ -77,3 +77,19 @@ not self-approval.
 
 Assigned reviewer/1. Independently verify accuracy/completeness against code and
 actual help; report material conflicts rather than inventing requirements.
+
+
+### Independent acceptance — reviewer/1, 2026-12-07
+
+Accepted documentation `b8eda62c` (submission `c92460b6`), all seven acceptance
+criteria verified. Independently inspected the full documentation diff against
+parser/commands/services/defaults/adapter options and current requirements.
+471 focused tests passed; actual parser covers all public spellings/aliases,
+24 examples parse, 14 isolated help/version/prime calls create no files,
+66 local links/anchors pass. No blocking defect or material specification conflict.
+See [original independent review](../../../probes/TASK-029/independent-review.md)
+and [verification metadata](../../../probes/TASK-029/independent-review.json).
+Earlier developer subset coverage failure remains preserved and qualified.
+No product/native/user-state/publication changes; owner LICENSE/AGENTS.md and
+peer artifacts preserved. Moved atomically to done/developer without overwrite;
+original executor, reviewer, dependency and execution history retained.
