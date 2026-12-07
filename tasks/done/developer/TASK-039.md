@@ -64,7 +64,7 @@ five-case control outcomes0/0/6/6/6 with closed categories and semantic ordering
 Original/successor owners, captured stop, actual timer tick and cleanup verified;
 replacement/unknown callback refusal6 retained. Existing shutdown/timer44tests
 pass, probe Ruff/format pass. No product files changed or behavioral fix made.
-[Findings/reproduction/disposition](../../../../probes/TASK-039/README.md)
+[Findings/reproduction/disposition](../../../probes/TASK-039/README.md)
 compare current requirements and accepted zero-exit fixture instructions;
 recommend manager/reviewer reconciliation before changing runtime or oracle.
 OpenCode reuses TASK-032; last marker does not prove passing result or OS exit.
@@ -73,3 +73,16 @@ Historical causes remain unknown; no native/CI/push. LICENSE hash preserved.
 Original independent acceptance remains pending.
 
 Assigned reviewer/1. Assess demonstrated findings against approved requirements.
+
+### Independent evidence acceptance — reviewer/1, 2026-12-07
+
+Accepted investigation probe `e8d05975`, submission `e8284be6`; all four criteria
+verified. Independently replayed five actual ordinary owner/worker cases, output
+byte-equal0/0/6/6/6;44 shutdown/timer tests and Ruff/format pass. Product/workflow
+unchanged. Normative zero-source distinction and conditional fixture-only0/6
+alternative assessed; manager reports owner approved exact test-only scope, with
+implementation/review separate. OC existing-marker bounded result/forced/exits
+proposal is minimal for the missing branch fact; TASK-032 evidence reused. See
+[independent review](../../../probes/TASK-039/independent-review.md) and raw outputs.
+This accepts findings only: no runtime/oracle/source fix or native/CI/push.
+Historical causes remain unknown and TASK-033 stays incomplete0/3.
