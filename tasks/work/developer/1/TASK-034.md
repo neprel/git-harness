@@ -44,7 +44,7 @@ guards. Do not invent a historical cause from that diagnostic.
   paths with existing isolated helpers and original independent review. No
   owner-local native clients, paid inference, speculative runtime/workflow or
   dependency changes, native matrix replay or new CI before manager selection.
-- [x] Before another hosted run, retain a bounded content-free last observed
+- [ ] Before another hosted run, retain a bounded content-free last observed
   case/phase for the repeatedly stalled Antigravity checkpoint and OpenCode
   cases in the existing --report file. Mark partial data explicitly incomplete;
   normal final report and all success criteria remain unchanged. Verify that
@@ -122,3 +122,19 @@ No native client, inference, CI dispatch/push, workflow/dependency/runtime or
 LICENSE change. Failed Mac candidate and distinct Linux cancellation are preserved;
 TASK-033 stays0/3. The remaining unchecked verification item awaits original
 reviewer/1 acceptance; executor does not approve this task.
+
+
+### Round1 independent return — reviewer/1,2026-12-07
+
+Returned source `3a02ec0e`/submission `90899fa8` to original developer/1.
+Confirmed findings: remove new10s ordinary interruption-test communicate deadline
+underR6; route the approved minimal OpenCode phases to the actually observed first
+root-family case, replacing initially approved but mistaken cases-only route.
+Manager explicitly clarified that scope after checking the acceptance manifest;
+restore cases-controller/prefix oracles and avoid expanding to a framework.
+See [original round1 review](../../../../probes/TASK-034/round1-independent-review.md).
+305 focused tests passed16.60s, but these findings remain. Linux verification was
+prepared only, not run; its never-started private container was removed. No
+reviewer product/native/CI action. Historical outcomes, executor/reviewer identity,
+failed logs, owner/peer edits and TASK-0330/3 are preserved. Corrected coherent
+work must return to reviewer/1 for independent re-review before another CI.
