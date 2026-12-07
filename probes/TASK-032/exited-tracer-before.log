@@ -1,0 +1,2 @@
+{"actual_tracer_exited": true, "actual_tracer_status": -9, "helper_pending": true, "native_client_invocations": 0, "tracee_alive_after_tracer_exit": true}
+{"actual_tracer_exited": true, "actual_tracer_status": -9, "audit_file_present": true, "captured_stderr": true, "captured_stdout": true, "helper_pending": true, "historical_ci_cause": "unknown; not inferred", "native_client_invocations": 0, "returned_status": -9, "tracee_alive_after_tracer_exit": true, "tracee_ended": true}

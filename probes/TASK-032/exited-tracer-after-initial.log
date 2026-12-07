@@ -1,0 +1,13 @@
+{"held_child_ended": true, "helper_result_pending": true, "historical_ci_cause": "unknown; not inferred", "native_client_invocations": 0, "remaining_child_alive": true, "returned_root_exit": 7, "root_expected_exit": 7, "root_terminated_before_release": true, "tracer_exited": true, "tracer_still_alive": true}
+{"held_child_ended": true, "helper_result_pending": true, "historical_ci_cause": "unknown; not inferred", "native_client_invocations": 0, "remaining_child_alive": true, "returned_root_exit": 0, "root_expected_exit": 0, "root_terminated_before_release": true, "tracer_exited": true, "tracer_still_alive": true}
+{"actual_tracer_exited": true, "actual_tracer_status": -9, "helper_pending": false, "native_client_invocations": 0, "tracee_alive_after_tracer_exit": true}
+Traceback (most recent call last):
+  File "/tmp/task032-tracer-exit-fixed.py", line 61, in <module>
+    assert facts['tracee_ended']
+           ~~~~~^^^^^^^^^^^^^^^^
+AssertionError
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/local/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/workspace/works/.venv/bin/python', '-I', '-B', '/tmp/task032-tracer-exit-fixed.py']' returned non-zero exit status 1.

@@ -1,0 +1,89 @@
+{
+  "source": {
+    "works/tests/support/native_isolation.py": {
+      "bytes": 14126,
+      "sha256": "a7a6496c34ffa5897b396434dd217e8a2f0ff1b5da7b690b316a10db2da76144"
+    },
+    "works/tests/unit/test_native_isolation.py": {
+      "bytes": 24317,
+      "sha256": "b02be99040143f39aa5ec6f16ac15e8783f581c0111ab17c30e11c8a6d42dbd1"
+    }
+  },
+  "evidence": {
+    "live-tracer-root7.py": {
+      "bytes": 3647,
+      "sha256": "c8a0f51dca9884260e8b6b35c2504336367d3cd229a98279e0911af535185fd5"
+    },
+    "live-tracer-root0.py": {
+      "bytes": 3647,
+      "sha256": "0bd06966710f6fb415c8a45b90b6cc48fc521f3ab291ba67b8c30bc26c0f995a"
+    },
+    "live-tracer-original.log": {
+      "bytes": 310,
+      "sha256": "e5533960bee1b1aab5b7c8909c96ce422ddffc808e3c382f7c0d13e71adbd904"
+    },
+    "rejected-daemon-observation.py": {
+      "bytes": 4127,
+      "sha256": "01b1444e8f0bc4615cd771a1b9f2151b4f85d86f85d9dd0941282e930c4a8939"
+    },
+    "rejected-daemon-observation.log": {
+      "bytes": 431,
+      "sha256": "314aa71524f191cf33342bfb23e3a51ca348c442ab3f9ce237b8a2c8ecb5f827"
+    },
+    "exited-tracer-before.py": {
+      "bytes": 3350,
+      "sha256": "b63afc76b41153ef743dcbe619e192e6ed93cde6d57a5706d5bb83814ff160de"
+    },
+    "exited-tracer-before.log": {
+      "bytes": 481,
+      "sha256": "9f740c70c29a6d9a358c1a388c3a59a3d6bb291853d822bfcf019073b02da4fb"
+    },
+    "exited-tracer-after-initial.py": {
+      "bytes": 3125,
+      "sha256": "cd7ee61970669d8e108b00689bda9cb5b16a49aa9faad82fab7b394ca5ea8ba9"
+    },
+    "exited-tracer-after-initial.log": {
+      "bytes": 1311,
+      "sha256": "f448f16c66f910d43ebaada914c3f63cd54a61396f4bb6f0331020842978dfae"
+    },
+    "exited-tracer-after.py": {
+      "bytes": 3255,
+      "sha256": "45fbc34d2ba8897d1c87b923bf4794e215af0d91d0f2191c1a435f60c5d92740"
+    },
+    "real-audit-controls.py": {
+      "bytes": 2156,
+      "sha256": "0e1f55e9a88b577ddaf66e8d148ebefaa34afa3d16deb814cd35a91ab9c0c6db"
+    },
+    "final-real-controls.log": {
+      "bytes": 1719,
+      "sha256": "a55ddc5120cd48d4325bd048a900121673202a2451c7e7cd6494f4fa5f37510c"
+    },
+    "focused-macos.log": {
+      "bytes": 99,
+      "sha256": "894c7f628d92a7a38eedc30e67d3c6d8caf78de38fe77a3c191825fb894d6f16"
+    }
+  },
+  "baseline": "aa41e54956ef0446c9155f9dcc140e6acbd9cfb2",
+  "strace_argument_ast_unchanged": true,
+  "native_client_invocations": 0,
+  "historical_ci_inner_causes": "unknown",
+  "focused_macos": {
+    "passed": 67,
+    "seconds": 1.76
+  },
+  "focused_linux": {
+    "passed": 66,
+    "deselected": 1,
+    "seconds": 0.43
+  },
+  "collected_macos": {
+    "selected": 4840,
+    "deselected": 18
+  },
+  "collected_linux": {
+    "selected": 4834,
+    "deselected": 24
+  },
+  "image": "sha256:e969475ffb5e6d3f569f151df3be446a00e02873f714d9777d6b95260900735f",
+  "all_owned_containers_removed": true
+}

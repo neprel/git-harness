@@ -231,7 +231,8 @@ def test_mac_confined_python_runner_cleans_owned_child_without_fabricating_trace
 
 
 @pytest.mark.parametrize("address,accepted", [("127.0.0.1", True), ("198.51.100.1", False)])
-def test_audit_enforced_after_client_cleanup(monkeypatch, workspace, address, accepted):
+@pytest.mark.parametrize("exit_code", [0, 7])
+def test_audit_enforced_after_client_cleanup(monkeypatch, workspace, address, accepted, exit_code):
     monkeypatch.setattr(native_isolation, "verify_isolation", lambda: {})
     monkeypatch.setattr(native_isolation, "verify_audit", lambda **_: {})
     monkeypatch.setattr(native_isolation, "sys", SimpleNamespace(platform="linux"))
@@ -243,7 +244,10 @@ def test_audit_enforced_after_client_cleanup(monkeypatch, workspace, address, ac
         "assert options.count('-s')==1 and options[options.index('-s')+1]=='0'\n"
         "assert options.count('-v')==1\n"
         "assert sys.argv[-3:]==['synthetic-client','-s','native-session']\n"
-        "pathlib.Path(sys.argv[sys.argv.index('-o')+1]).write_text(" + repr(line) + ")",
+        "pathlib.Path(sys.argv[sys.argv.index('-o')+1]).write_text(" + repr(line) + ")\n"
+        "print('client output',flush=True)\n"
+        "print('client error',file=sys.stderr,flush=True)\n"
+        f"raise SystemExit({exit_code})",
     )
     arguments = dict(
         environment=workspace.environment,
@@ -252,12 +256,11 @@ def test_audit_enforced_after_client_cleanup(monkeypatch, workspace, address, ac
         strace=str(tracer),
     )
     if accepted:
-        assert (
-            native_isolation.run_audited_client(
-                ["synthetic-client", "-s", "native-session"], **arguments
-            ).returncode
-            == 0
+        result = native_isolation.run_audited_client(
+            ["synthetic-client", "-s", "native-session"], **arguments
         )
+        assert result.returncode == exit_code
+        assert result.stdout == b"client output\n" and result.stderr == b"client error\n"
     else:
         with pytest.raises(IsolationUnavailable, match="non-loopback"):
             native_isolation.run_audited_client(
@@ -316,6 +319,34 @@ def test_missing_audit_file_is_not_a_successful_empty_trace(workspace):
             trace=workspace.work / "missing.trace",
             strace=str(tracer),
         )
+
+
+@pytest.mark.parametrize("failure", ["missing-tracer", "spool"])
+def test_prelaunch_errors_are_not_replaced_by_missing_audit(workspace, monkeypatch, failure):
+    from tests.support import workspace as process_support
+
+    audits = []
+    monkeypatch.setattr(native_isolation, "audit_network", lambda value: audits.append(value))
+    tracer = workspace.work / "missing-tracer"
+    expected = FileNotFoundError
+    if failure == "spool":
+        tracer = workspace.executable("unused-tracer", "pass")
+        expected = PermissionError
+
+        def denied(*args, **kwargs):
+            raise PermissionError("synthetic capture-file failure before spawn")
+
+        monkeypatch.setattr(process_support, "tempfile", SimpleNamespace(TemporaryFile=denied))
+    trace = workspace.work / "not-started.trace"
+    with pytest.raises(expected):
+        native_isolation._run_traced(
+            ["synthetic-only"],
+            environment=workspace.environment,
+            cwd=workspace.work,
+            trace=trace,
+            strace=str(tracer),
+        )
+    assert not trace.exists() and not audits
 
 
 @pytest.mark.parametrize("flags", [0, 1])

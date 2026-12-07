@@ -1,0 +1,1 @@
+{"held_child_ended": true, "helper_result_pending": true, "historical_ci_cause": "unknown; not inferred", "native_client_invocations": 0, "remaining_child_alive": true, "returned_root_exit": 7, "root_expected_exit": 7, "root_terminated_before_release": true, "tracer_exited": true, "tracer_still_alive": true}

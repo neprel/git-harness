@@ -272,31 +272,33 @@ def _run_traced(
         workspace.work = cwd
         workspace.environment = environment
         owned = Processes(workspace)
-        process = owned.spawn(
-            [
-                strace,
-                "-f",
-                "-qq",
-                # Decode every destination in message arrays, but never payload bytes.
-                "-v",
-                "-e",
-                "trace=connect,sendto,sendmsg,sendmmsg",
-                "-s",
-                "0",
-                "-o",
-                str(trace),
-                "--",
-                *argv,
-            ]
-        )
         try:
-            stdout, stderr = process.communicate(timeout=timeout)
+            # Wait for the tracer itself, then clean its owned group before
+            # reading output. A surviving pipe holder cannot hide tracer failure.
+            result = owned.capture(
+                [
+                    strace,
+                    "-f",
+                    "-qq",
+                    # Decode every destination in message arrays, but never payload bytes.
+                    "-v",
+                    "-e",
+                    "trace=connect,sendto,sendmsg,sendmmsg",
+                    "-s",
+                    "0",
+                    "-o",
+                    str(trace),
+                    "--",
+                    *argv,
+                ],
+                timeout=timeout,
+            )
         finally:
-            owned.close()
-            if not trace.exists():
-                raise IsolationUnavailable("native syscall audit was not produced")
-            audit_network(trace.read_text())
-    return subprocess.CompletedProcess(argv, process.returncode, stdout, stderr)
+            if owned.children:
+                if not trace.exists():
+                    raise IsolationUnavailable("native syscall audit was not produced")
+                audit_network(trace.read_text())
+    return subprocess.CompletedProcess(argv, result.returncode, result.stdout, result.stderr)
 
 
 def verify_audit(*, environment: dict[str, str], cwd: Path, strace: str) -> dict:
