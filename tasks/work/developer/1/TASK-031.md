@@ -1,0 +1,50 @@
+---
+id: TASK-031
+title: Wait for the original Darwin worker exit without instantaneous ordering
+role: developer
+review_role: reviewer
+developer: developer/1
+reviewer: reviewer/1
+priority: 1
+specs: ["git-harness/FEATURE-004", "git-harness/FEATURE-008", "git-harness/FEATURE-011"]
+depends_on: ["TASK-030"]
+---
+
+# Wait for the original Darwin worker exit
+
+## Source
+
+CurrentCI47788606508/aa41: all6portable jobs pass; Macnative11PASS/1FAIL.
+Claude Channels reached normal native exit0, then channel_controller899 called
+OriginalTimerExit.observed; channel_darwin.py50 failed len(events)==1 following
+a single kqueue.control(None,1,0). The original timer exit event was not available
+at that immediate poll; its eventual state was not retained. Metadata absence
+in the post-exit snapshot is not a startup failure.
+
+This is another timing-dependent fixture constraint under the owner's existing
+FEATURE-011 R6 clarification. TASK-030 acceptance and historical results remain.
+
+## Acceptance criteria
+
+- [ ] Reproduce the unnecessary instantaneous event-order requirement with the
+  existing observer tests/controlled ordinary processes. Do not claim an
+  unobserved eventual timer result or a product/native startup failure.
+- [ ] Await the event for the same captured original PID using existing kqueue,
+  without a new test deadline. Preserve PID/birth subscription, filter/error/
+  NOTE_EXIT/NOTE_EXITSTATUS and exit0 assertions before fixture cleanup. Preserve
+  actual automatic-history/no-op and normal-exit evidence; no forced success.
+- [ ] Verify delayed-event handling and refusal of wrong PID/filter/flags/nonzero
+  status. Use meaningful focused checks and original independent review before
+  a manager-selected CI push. No host native harness, paid inference, new
+  dependency/framework/workflow or runtime behavior change.
+- [ ] Preserve this failed CI and qualify the still-running Linux job separately.
+  Do not add speculative Linux changes or repeat the native matrix blindly.
+
+## Execution
+
+Assigned developer/1; evidence in probes/TASK-031/ only as needed. Existing
+reviewer Macfailedlog and6JSON cache are sufficient; reuse them.
+
+## Review
+
+Assigned reviewer/1 for independent source/semantic verification.

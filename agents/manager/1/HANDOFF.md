@@ -2458,3 +2458,20 @@ historicalcaughtinnercauseUNKNOWN/notreproduced, no assertionguardcausedpass.
 All30tasksDONE. Manager nextONEreviewedmainpush, normalCI sourceexpected
 4836Mac4830Linux/12Nativeeach. AgentsobserveSAMErun; no blindretry/newframework/
 extra native/localpublish. Tag/PyPI1.0.0 unchanged. Ownerdirt untouched.
+
+
+### CURRENT — TASK031 Darwin zero-wait observation; repeated Linux stage pending
+
+NewCI47788606508 exactaa41: all6portablePASS4836Mac4830Linux/0FES/branch>85;
+Macnative11P1FonlyClaudeChannels. Actualerror_file channel_darwin.py/error_line50
+islen(kqueue.control(None,1,0))!=1 AFTERnormalnativeexit0atcontroller897,
+call899. Earlieradjacentline(nonzeroexit) interpretationwaswrong/withdrawn;
+postexitmetadataabsenceisnotstartupfailure. Actualeventualtimerstatusunknown.
+TASK031 assigneddeveloper/reviewer: minimalexistingkqueueawaitknownoriginalPID,
+preservebirth/filter/flags/status0/noforce/historyoracles, controlledordinary
+process tests/noNative/newdeadline/framework. TASK030acceptancepreserved.
+Linuxsameaggregateactive09:19:29→~09:44,noinnerprogressviaAPI. ManagerCANCEL
+requested477886 alreadyfailedtoobtaincompletedLinuxlog; developerownsfetch
+146524955177 aftercompletion, compareknownfirstAgypriorhang. No guessedLinux
+fix/retry/nativeexecution. Agycustomobserver3s/publicsync3s overrides aresource
+leads only, notprovenhistoricalcause. Ownerdirt intact.
