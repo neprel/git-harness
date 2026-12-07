@@ -1,3 +1,27 @@
+# CURRENT: TASK-030 WORK — Claude fixture corrected; Linux inner cause UNKNOWN
+
+Developer/1,2026-12-07; same verified current/native manager/reviewer threads below.
+TASK-029accepted18b15841; managerclosure1b425136 pushed normally, triggeredCI477756.
+Mac312 solefailure4824P1F invalidchannelreply expectedUNCERTAIN gotUNAVAILABLE;
+sharedregisteredfixture real1s budget missedR6, caughtphysicalbranch not retained.
+Current test-only correction registered uses FakeClock+realblockingHTTP/socket+
+cancellablelogicalTimers; invalidreply asserts1exactdispatch+actualinvaliddecode/
+noNativewrite; new1sexpiry afteractualconnect verifies noHTTPrequest/noNativewrite.
+181focusedPASS5.31/RuffPASS; runtime/default/deps/workflow/limits unchanged.
+
+Linux nativejob146482245058 canceled byMANAGER08:56UTC forlogs, notproductcause.
+Codex1/Claude3/OpenCode4/Pi1PASS; firstAgycheckpoint container isolation07:58:52.890,
+then57m13noresultuntilcancel. Artifact16044042514exact4reports; cycleNOTreached.
+Innerreadiness/process/pipe/strace stage UNKNOWN/no reproducedLinuxdefect, nofix
+or restoredwatchdog authorizedwithoutproof. Nativeifnecessary only existing
+LinuxDocker/mock; currentinventory containsordinarybaseimages/nopriorNativeimage.
+Manageraskedforcurrentartifact/scope, noNativeexecution/noCIretry/sourcepush.
+
+probes/TASK-030/README.md records diagnosis/tests, rawMac/Linuxlogs+4reportZIP
+bytepreserved/original-evidence.json. TASK remains WORK, originalreview pending;
+doNOTselfcomplete/claimhistoricalcause or labelgenericpipehypothesisasproof.
+RootLICENSEfac6/ownerAGENTS/unrelated artifacts preserved. Earliersectionshistorical.
+
 # CURRENT: TASK-029 independently accepted 18b15841
 
 Original reviewer/1 accepted docs b8eda62c/submission c92460b6 on 2026-12-07;

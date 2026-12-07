@@ -441,7 +441,39 @@ def test_native_option_values_and_prompt_boundaries_cannot_invent_selection(argu
 
 
 @pytest.fixture
-def registered(workspace, monkeypatch):
+def registered(workspace, monkeypatch, fake_clock):
+    # These are functional ingress cases, not runner-speed/deadline tests.
+    # Keep real loopback HTTP, but let logical time own the product budget.
+    monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
+    original_socket = socket.socket
+    original_connection = channel.http.client.HTTPConnection
+
+    class Socket(original_socket):
+        def settimeout(self, timeout):
+            super().settimeout(None)
+
+    class Connection(original_connection):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **{**kwargs, "timeout": None})
+
+        def connect(self):
+            super().connect()
+            self.sock = Socket(fileno=self.sock.detach())
+
+    monkeypatch.setattr(
+        channel,
+        "http",
+        SimpleNamespace(
+            client=SimpleNamespace(
+                HTTPConnection=Connection, HTTPException=channel.http.client.HTTPException
+            )
+        ),
+    )
+    monkeypatch.setattr(
+        channel,
+        "threading",
+        SimpleNamespace(Timer=lambda timeout, callback: threading.Timer(None, callback)),
+    )
     process = psutil.Process()
     parent = ProcessIdentity(process.pid, process.create_time())
     child = ProcessIdentity(4321, 456.5)
@@ -462,6 +494,13 @@ def registered(workspace, monkeypatch):
     adapter = Adapter()
     protocol, stream = initialized()
     server = channel_server.Ingress(protocol)
+    accept = server.get_request
+
+    def get_request():
+        connection, address = accept()
+        return Socket(fileno=connection.detach()), address
+
+    monkeypatch.setattr(server, "get_request", get_request)
     server.path = f"/claude-channel/v1/{child.pid}/{child.created_at.hex()}/" + "1" * 32
     server.url = f"http://127.0.0.1:{server.server_port}{server.path}"
     # This fixture publishes real files; it does not test a two-second IO limit.
@@ -510,6 +549,7 @@ def registered(workspace, monkeypatch):
             state=state,
             adapter=adapter,
             parent=parent_process,
+            clock=fake_clock,
         )
     finally:
         stopped.set()
@@ -609,7 +649,21 @@ def test_invalid_channel_selection_or_request_never_reports_admission(
         )
     else:
         if change == "reply":
-            monkeypatch.setattr(r.server, "dispatch", lambda *args: "not-a-protocol-status")
+            received, replies = [], []
+            decode = channel._json
+
+            def malformed_reply(operation, body, timeout):
+                received.append((operation, body))
+                return "not-a-protocol-status"
+
+            def decoded(raw):
+                value = decode(raw)
+                if isinstance(value, dict) and set(value) == {"status"}:
+                    replies.append(value["status"])
+                return value
+
+            monkeypatch.setattr(r.server, "dispatch", malformed_reply)
+            monkeypatch.setattr(channel, "_json", decoded)
         result = channel.send(
             SendRequest(
                 native, "x" * wire.LIMIT if change == "oversize" else "one", 1, native.owner
@@ -618,6 +672,19 @@ def test_invalid_channel_selection_or_request_never_reports_admission(
         assert result.status is (
             DeliveryStatus.UNCERTAIN if change == "reply" else DeliveryStatus.UNAVAILABLE
         )
+        if change == "reply":
+            assert received == [
+                (
+                    "send",
+                    {
+                        "owner": asdict(native.owner),
+                        "session_id": SID,
+                        "target": str(r.binding.target.path),
+                        "message": "one",
+                    },
+                )
+            ]
+            assert replies == ["not-a-protocol-status"]
     assert r.stream.getvalue() == before
 
 
@@ -640,6 +707,27 @@ def test_owned_child_cannot_publish_before_helper_registers(workspace, monkeypat
             captured, "http://127.0.0.1:1234/unused", Adapter(), {"claude": Adapter()}, 1
         )
     assert not captured.target.path.exists()
+
+
+def test_ingress_budget_expiry_after_connect_prevents_request(registered, monkeypatch):
+    r = registered
+    before = r.stream.getvalue()
+    verified, received = [], []
+    verify = channel.verify
+
+    def expire_after_connected_verification(native, timeout):
+        result = verify(native, timeout)
+        verified.append(result)
+        if len(verified) == 2:
+            r.clock.advance(1)
+        return result
+
+    monkeypatch.setattr(channel, "verify", expire_after_connected_verification)
+    monkeypatch.setattr(r.server, "dispatch", lambda *args: received.append(args))
+    result = channel.send(SendRequest(r.native, "one", 1, r.native.owner))
+    assert len(verified) == 2 and r.clock.elapsed == 1
+    assert result.status is DeliveryStatus.UNAVAILABLE
+    assert not received and r.stream.getvalue() == before
 
 
 def test_superseded_receiver_and_different_live_scope_refuse_before_write(registered, monkeypatch):

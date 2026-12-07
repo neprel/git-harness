@@ -1,0 +1,21 @@
+{
+  "run": 47775672633,
+  "head": "1b4251369bbba06684bfe20bfcc85f090c13d7ef",
+  "macos_job": 146482245076,
+  "linux_job": 146482245058,
+  "linux_artifact": 16044042514,
+  "files": {
+    "linux-job.log": {
+      "bytes": 54874,
+      "sha256": "439024dcb9620d0977e7cd6d26560fa7e1558d7833f965ad195fb9c1512119f2"
+    },
+    "macos312-job.log": {
+      "bytes": 80235,
+      "sha256": "7128dc180b7a22aee2cfd18e566a9a78a3396231f6de10419319dc9469515003"
+    },
+    "linux-reports.zip": {
+      "bytes": 2162,
+      "sha256": "4f9dd16a429e98a76c02067775f9563c2b6ea2ca243f83dee968a3139a6350c1"
+    }
+  }
+}

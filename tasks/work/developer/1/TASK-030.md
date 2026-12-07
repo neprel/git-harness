@@ -55,6 +55,16 @@ test/fixture defects under existing requirements. Keep concise findings and
 reproduction steps in probes/TASK-030/; reuse saved original logs. No additional
 report-collection process is required.
 
+Developer status 2026-12-07: exact failed/canceled logs and Linux four-report
+artifact preserved in [findings](../../../../probes/TASK-030/README.md). Last
+observable Linux stage is the first Antigravity checkpoint case; no inner cause
+or concrete wait defect is yet reproduced, so no Linux fixture/runtime change.
+Shared Claude ingress correction uses controlled time and actual HTTP boundaries;
+malformed reply assertions now prove one dispatch and actual invalid-status decode.
+181 focused tests pass (5.31s), Ruff passes. No budget increase, native execution,
+CI retry, workflow/dependency/runtime change or owner state/configuration change.
+Task remains work; original independent source review and Linux disposition pending.
+
 ## Review
 
 Assigned original reviewer/1. Review evidence, preserved assertions, deterministic
