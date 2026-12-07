@@ -17,8 +17,10 @@ no product behavior or release version changed in this documentation update.
 TASK-030 is independently accepted at d616b43a for controlled Claude fixture
 time and failure on known early Antigravity exit. The historical CI47775672633
 inner cause remains unknown; the narrow native reproduction passed. All 30 tasks
-are done. TASK-031 is assigned to correct the subsequent native macOS fixture
-that required an original-worker exit event to be available immediately.
+were done at that point. TASK-031 is independently accepted at 7b88223f for
+waiting on the original Darwin worker exit without instantaneous ordering.
+TASK-032 is assigned to diagnose the still-unexplained Linux controller/capture
+waits using existing functional test requirements.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 
@@ -46,6 +48,9 @@ graph TD
   A29 --> A30
   A31["TASK-031: Await original Darwin worker exit"]
   A30 --> A31
+  A32["TASK-032: Diagnose Linux native waits"]
+  A30 --> A32
+  A31 --> A32
   A17["TASK-017: Implement isolated test foundation"]
   A18["TASK-018: Implement GitHub CI and release workflows"]
   A19["TASK-019: Complete Git Harness rename"]

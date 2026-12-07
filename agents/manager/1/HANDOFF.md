@@ -2475,3 +2475,20 @@ requested477886 alreadyfailedtoobtaincompletedLinuxlog; developerownsfetch
 146524955177 aftercompletion, compareknownfirstAgypriorhang. No guessedLinux
 fix/retry/nativeexecution. Agycustomobserver3s/publicsync3s overrides aresource
 leads only, notprovenhistoricalcause. Ownerdirt intact.
+
+
+### CURRENT — TASK031 done; TASK032 Linux wait/capture investigation
+
+TASK031 source5028b8a2/submit3f3a735a accepted7b88223f (140focused/ordinary
+Darwinoldhelper2red, exactknownPIDeventblocking/no deadline/noNative).
+TASK032 nowassigneddeveloper1/reviewer1 after031done, not concurrentimplementation.
+Linux477886 exactlog/tmp/task031-ci477886-linux-job.log54389B: Codex1/Claude3
+PASS thenOpenCode firstsuite09:21:15→managercancel09:45:03 noresult;
+Pi/Agy/cyclenotreached. Original2reports artifact16046419874 verified.
+Differentfrom477756firstAgyhang; no samecauseclaim. Shared_run_traced
+communicate-beforecleanup/strace-descendants/inheritedstdio are hypotheses;
+existingProcesses.capture alreadyregularfiles/rootwait. Needactualordinary
+I/O/processproof andminimalcorrection, no newframework/timers/guessing/native
+matrix. No nextCI untilcoherentreview/usefulLinuxdiagnosticdisposition.
+OwnerAGENTS/LICENSE/supervisoruntrackedfiles intact; allpastsourceacceptance
+andfailedCI preserved.

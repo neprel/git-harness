@@ -8,8 +8,10 @@ TASK-029 is independently accepted at 18b15841 for the owner-requested
 code-verified CLI documentation update. TASK-030 is independently accepted at
 d616b43a for the demonstrated test-fixture defects. All 30 tasks are done; queues
 were empty after acceptance and 1.0.0 remains published. TASK-031 is now assigned
-for the subsequent Darwin native fixture immediate-exit-event constraint. The
-historical Linux inner cause remains unknown; no speculative fix is authorized.
+for the subsequent Darwin native fixture immediate-exit-event constraint and
+was accepted at 7b88223f. TASK-032 is assigned for evidence-based Linux native
+wait/capture diagnosis. Historical inner causes remain unknown; no speculative
+fix is authorized.
 Current task files and current specifications
 are authoritative. Earlier coordination entries below are historical and do not
 reopen completed work or override current platform/publication requirements.
