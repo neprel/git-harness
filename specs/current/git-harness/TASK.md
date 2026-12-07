@@ -38,8 +38,9 @@ passed; manager canceled remaining Mac. TASK-037 is independently accepted at
 33f2b3da/sourceee52449f for existing-directory permissions and actual ordinary
 Linux ownership controls. Recovered Mac Claude Channels testcase failed before
 cancellation on original timer nonzero exit after normal native exit0; actual
-timer status unretained. TASK-038 is assigned to retain that actual signed status
-through existing failure facts, preserving all assertions. Next candidate held at0/3;
+timer status unretained. TASK-038 independently accepted at3971e50d/sourcec83e7c57
+retains actual signed status through existing failure facts, preserving all
+assertions. Manager selects next reviewed candidate at0/3;
 native/root-cause claims stay qualified.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.

@@ -24,9 +24,10 @@ existing-directory permissions, verified on actual controlled Linux ownership.
 No native runtime/UID/capability/timing change. Recovered Mac evidence also shows
 Claude Channels testcase failed before cancellation: native exit0, original timer
 exit event validated but decoded timer status nonzero/unretained. Next candidate
-is held; TASK-038 is sole developer work for actual signed timer status in the
-existing failure report, preserving all event and zero-exit assertions. No
-behavioral fix is authorized; series0/3, previous heads stay historical. No peer
+is resolved for diagnostic selection: TASK-038 independently accepted at3971e50d/
+sourcec83e7c57 retains actual signed timer status through existing failure facts,
+preserving event and zero-exit assertions. No behavioral fix is claimed. Manager
+selects next reviewed candidate; series0/3, previous heads stay historical. No peer
 dispatch/push. 1.0.0 remains published.
 Historical Linux inner causes remain unknown; no speculative cause/fix is claimed.
 

@@ -1,35 +1,30 @@
 # Git Harness manager handoff
 
-## Current status — 2026-12-07, report permission regression
+## Current status — 2026-12-07, next diagnostic/full-CI candidate
 
-This section supersedes older status sections below. Owner requests three full
-consecutive complete CI passes on one unchanged reviewed head. Prior d308de76
-passed47812149141/47815309535, then47818605267 failed Mac Agy stop exit5;
-manager canceled remaining Linux. No three-pass acceptance.
+This section supersedes older status below. Owner requires three consecutive
+complete full CI passes on one unchanged reviewed SHA, first plus two fresh
+sequential ci.yml dispatches, with independent reviewer confirmation. Not achieved.
+Prior d308de76 had two passes47812149141/47815309535 then failed third47818605267
+Mac Agy stop5; manager canceled Linux. Later9b942f89 CI47830425859 Linux12payloadP
+but reports EACCES; actual Mac Channels testcase timer-nonzero before manager
+canceled Mac. Job cancellation does not erase testcase failure. Inner Agy/cycle
+phase and historical actual timer status/cause unknown. All evidence preserved.
 
-TASK-035 accepted879d344d/source8e3991de adds actual stop error observation only.
-TASK-036 accepted350e54b3/sourcec1d7793f writes the existing Linux report through
-existing artifact directory, avoiding late copy. New exact9b942f89 pushed by
-manager, automatic CI47830425859 verified push/head. Linux job146667537179 failed
-report writes EACCES after ALL12 payload cases passed; upload nofiles. Mac still
-runs. Ordinary Darwin Docker proof missed Linux ownership/mode compatibility;
-actual historical UID/mode unmeasured. Manager canceled Mac after~34min;
-final run CANCELLED, Linux FAILURE, Mac CANCELLED,11othersSUCCESS.
-TASK-037 is independently accepted at33f2b3da/sourceee52449f: existingreports
-chmod0777, actual controlled Linux owner/capability old-red/new-green controls,
-UID/caps/isolation/timing preserved. Manager selects next reviewed candidate;
-next push is HELD: recovered Mac Claude Channels testcase actually failed before
-cancellation. Normal native0 then validated timerexit event/nonzero decodedstatus
-assertion; actual value unretained. TASK-038 is sole developer assignment for actual signed timer exit status
-through existing numeric failure facts, preserving assert0/event/wait/order;
-ordinary Python0/7/signal tests only. No behavioral fix/native/replay yet. Agy/cycle reports absent, innercauseunknown.
-Do not erase actual Claude failure behind canceled job status. No peer push/CI.
+TASK-035 accepted879d344d/source8e3991de: actual Agy CLI error observation only.
+TASK-036 accepted350e54b3/sourcec1d7793f: direct existing-report artifact route.
+TASK-037 accepted33f2b3da/sourceee52449f: reports dir0777, actual Linux owner/caps
+red-green controls; all isolation/UID/timing unchanged. TASK-038 accepted3971e50d/
+sourcec83e7c57: actual decoded signed timer exit in existing numeric failure facts,
+all event/normal-native/assert0/order/cleanup unchanged. No behavioral fix claim.
+Manager selects next coherent push/main diagnostic/full-CI candidate at0/3.
+Do not mix heads or prior successes. Freeze new remote SHA during series; only
+manager pushes/dispatches/cancels. No more push for planning metadata mid-series.
 
-TASK-033 remains manager work, new series0/3. Prior successes stay historical.
-Root cause of old Mac stop and Linux hang remains unknown. Reviewer owns minimal
-completed logs/reports; developer reuses caches. Only manager pushes/dispatches/
-cancels. Preserve owner-dirty AGENTS.md/LICENSE and untracked peer artifacts.
-Current task files and root instructions authoritative. Native communication only.
+TASK-033 is only active work (manager/1); implementation/review queues empty.
+Reviewer owns minimal reports/log downloads, developer reuses cache. Native
+communication only, peer IDs unchanged. Preserve owner-dirty AGENTS.md/LICENSE
+and all untracked user/peer files. Current task files and root instructions rule.
 
 
 ## CURRENT: Claudeboundedstartup+Timeoutfacts actual47174001945 running

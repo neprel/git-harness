@@ -162,3 +162,12 @@ and cycle reports absent; Agy selected after Pi ended13:41:05, no inner result
 before cancellation13:59:56. Next push is held for read-only diagnosis; no native
 replay or behavioral fix authorized. Job CANCELLED does not erase earlier actual
 Claude testcase failure.
+
+TASK-038 independently accepted at3971e50d/sourcec83e7c57: retain actual decoded
+signed timer exit through existing failure facts after event validation and
+before unchanged assert0. Ordinary actual-helper0/7/-15, JSON/stdout and privacy
+controls verified; no behavioral/timing change. Together with accepted TASK-037
+permission correction, manager selects next coherent diagnostic/full-CI candidate
+at0/3. Historical nonzero timer value/cause remain unknown; no stability claim.
+Portable selection now includes accepted diagnostic regressions; earlier listed
+4873/4867 counts describe the prior d308 selection, not this new candidate.
