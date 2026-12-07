@@ -2621,3 +2621,18 @@ onexactSAMEremotecommit (freeze source/config/pins/main afterpush). Anyfailure
 investigatebeforefurtherrepeat; no partial/cross-head cherry-pick. Localmetadata
 recordsONLYduringseries, no incidentalpushcausingcancel/newSHA.
 OwnerAGENTS/LICENSE/supervisor/untrackedfiles intact.
+
+
+### CURRENT ACTIVE CI CANDIDATE — 47812149141 / d308de76
+
+One push of d308de764928a284c7435d96303e5241ff0cbcbe to main succeeded;
+works/.github exactly match independently accepted0b131c37 (TASK034).
+Automatic ci.yml47812149141 push/main/head verified queued. TASK033 series0/3.
+Both agents notified standard same-run watch, expected4873Mac/4867Linux per
+portable job,12Native perOS. No Native replay/newcollector/peerpush/dispatch.
+Freeze remote main/config/pins. After COMPLETE13jobSUCCESS and originalreviewer
+confirmation manager must dispatch TWO further fresh FULLci.yml runs sequentially
+using --refmain, verifying actualhead remains exactd308. Never parallel/cancel
+prior; no partial/cross-head combinations. Failure=>diagnose before repeats.
+Planning/results localONLY while seriesruns; no metadata push changingtestedSHA.
+No release/publish requested. User explicitly authorized this repeatedverification.

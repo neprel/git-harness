@@ -55,7 +55,7 @@ observation; no independent dispatch.
 | Sequence | Run | Event/attempt | Commit | Result |
 |---|---|---|---|---|
 | Candidate1 (not counted) | 47800092025 | push/1 | 06d8973a | Macnative failed; manager cancellation |
-| Candidate2 | — | push/1 planned | reviewed0b131c37 tree | Not started |
+| Candidate2 | [47812149141](https://github.com/neprel/git-harness/actions/runs/47812149141) | push/1 | d308de764928a284c7435d96303e5241ff0cbcbe | Queued, not counted |
 | Repeat2 | — | — | — | Not started |
 | Repeat3 | — | — | — | Not started |
 
@@ -63,3 +63,10 @@ observation; no independent dispatch.
 
 Assigned reviewer/1. No self-approval by executor. Three passes are evidence of
 repeatability under these conditions, not a guarantee against every future flake.
+
+
+Manager selected and pushed exactd308de764928a284c7435d96303e5241ff0cbcbe
+(exit0), product/test/workflow tree identical to accepted0b131c37. Automatic
+CI47812149141 event/head verified; this is the current candidate. Freeze remote
+main at d308de76 during verification. Subsequent full manual dispatches must use
+that unchanged remote head; local metadata commits are not a new CI target.
