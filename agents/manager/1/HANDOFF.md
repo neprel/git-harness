@@ -2570,3 +2570,54 @@ Before nextCI needminimalcurrentcase/phase recoverableoncancel inEXISTINGreport
 (no newpipeline/PIDbroker/timeouts). Coordinating034scopewithexecutorfirst;
 noextraNative/fullCI or guessedLinuxsemanticfix. TASK033series0/3/norepeats,
 remotemain06dfrozen untilcoherentreviewedsourcefix, newsource=>newseries.
+
+
+### TASK034 coordinated Linux report scope approved
+
+CurrentMacimplementation211isolatedP: documentedregistration!=transportreadiness
+contract, originalidentitystrict, boundedlastCLIrecord+closedactualexit/status
+projection; historicalcode/causeunknown. Awaitcoherentreview.
+ExistingLinuxworkflowEXITtrap alreadycopies--report; runnerpreviouslywritesit
+ONLYafterpytestreturns. Developer+reviewerinspectedflow. Approvedminimalplan:
+fixed-schemaINCOMPLETEseed inSAMEreportbeforepytest; privatepathscopedpytest
+envrestored, explicitcontrollerargONLY(notNativeenv/argv); boundedfixedphase
+updatesforobservedAgycheckpoint/OpenCodecases, normalfinalreportfreshunchanged.
+No newartifact/workflow/plugin/module/PIDmonitor/timer/framework/Nativecalls.
+Interruption/nonpassstub/finaloverwrite/errorpreservation testsmandatory.
+No nextCIuntilwhole034independentacceptance; TASK033series0/3.
+
+
+### TASK034 round1 returned — corrected observedOpenCode scope
+
+Source3a02ec0e/submission90899fa8 full4873MacP butoriginalreviewfound2issues:
+newordinaryinterruptiontestcommunicate(timeout10) violatesR6; phase route
+instrumentedcases_controller(secondOCtest), while acceptance.json discovery
+FIRSTdispatchestest_root_family (family_controller), actualstalledscenario.
+Managerinitialcasesassumptionwrong, acknowledged/corrected. Reviewerreturn
+aa01b67e atomicwork/developer/1, preserves305focusedP(notacceptance).
+AuthorizedminimalREPLACEMENT: familyphase route+existingwriter, restore
+unobservedcasescontroller/prefixoracles/removeunusedlaunchenums, NOallmatrix
+instrumentation. Remove10stimeout, awaitpositivechildexit/nativeneverinvoked.
+Correctedsource mustreturnoriginalreviewer. TASK033series0/3/noCInorNative
+active; remote06dfrozenuntilcoherentacceptedsource.
+
+
+### TASK034 accepted; TASK033 new same-commit candidate selected
+
+Wholeacceptance7ace28c1/checklist783f2d5e/source0b131c37/submission1047a32f.
+Originalsnapshotreadinesswait preservesowner/descriptor/SID/probeerrorchecks;
+closedlastCLIactualexit/state/errorenums bounded. Same--report seededINCOMPLETE
+forLinuxAgy/OCbeforepytest, boundedactualfirstAgycheckpoint+OCfamilyphases
+viaexplicitTEST-onlypytest/controllerargs, neverNativeargv/env. Normalcomplete
+report/countsunchanged. Wrongcasesinstrumentationrestoredbyteexact; no10s
+ordinarytestcap; allround1findingsclosed/historypreserved.
+Full4873MacP(0FE), ownreview305Mac/303Linux+2Darwindesel+51isolationeachP,
+11sourcehashes/functionalinvariants/progressinterruptnonpass/finaloverwrite
+verified. Actualcollection4873M4867L; Native12each unchanged. Runtime/version/
+workflow/deps unchanged; noNative/inference/publish. HistoricalcausesUNKNOWN.
+Manager nextONEcoherentreviewedsourcepush; newcandidateCIauto. TASK0330/3;
+afternewWHOLE13gatesSUCCESS+review, dispatch2MOREfreshfullci.yml runs sequential
+onexactSAMEremotecommit (freeze source/config/pins/main afterpush). Anyfailure
+investigatebeforefurtherrepeat; no partial/cross-head cherry-pick. Localmetadata
+recordsONLYduringseries, no incidentalpushcausingcancel/newSHA.
+OwnerAGENTS/LICENSE/supervisor/untrackedfiles intact.
