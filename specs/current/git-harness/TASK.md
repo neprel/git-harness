@@ -12,10 +12,12 @@ original scope; no universal native pairwise support claim is added.
 
 Post-release TASK-029 is independently accepted at 18b15841: the
 [CLI reference](../../../works/docs/cli.md) and related documentation were verified
-against the code, actual parser/help and isolated tests. All 29 tasks are done;
+against the code, actual parser/help and isolated tests;
 no product behavior or release version changed in this documentation update.
-TASK-030 is assigned to developer/1 to diagnose the subsequent CI47775672633
-Claude test failure and stalled Linux native job under existing test requirements.
+TASK-030 is independently accepted at d616b43a for controlled Claude fixture
+time and failure on known early Antigravity exit. The historical CI47775672633
+inner cause remains unknown; the narrow native reproduction passed. All 30 tasks
+are done. The manager selects one normal CI push for the accepted corrections.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 
