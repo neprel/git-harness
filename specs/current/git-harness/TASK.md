@@ -14,6 +14,8 @@ Post-release TASK-029 is independently accepted at 18b15841: the
 [CLI reference](../../../works/docs/cli.md) and related documentation were verified
 against the code, actual parser/help and isolated tests. All 29 tasks are done;
 no product behavior or release version changed in this documentation update.
+TASK-030 is assigned to developer/1 to diagnose the subsequent CI47775672633
+Claude test failure and stalled Linux native job under existing test requirements.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 
@@ -37,6 +39,8 @@ graph TD
   A16["TASK-016: Prepare release candidate"]
   A29["TASK-029: Document implemented CLI"]
   A16 --> A29
+  A30["TASK-030: Diagnose unstable CI checks"]
+  A29 --> A30
   A17["TASK-017: Implement isolated test foundation"]
   A18["TASK-018: Implement GitHub CI and release workflows"]
   A19["TASK-019: Complete Git Harness rename"]

@@ -2429,3 +2429,19 @@ thresholdfailure qualified inprobe; not a fullsuite/nativeclaim.
 Currentplan/COORDINATIONclosed; all29tasksDONE/no actionablequeues. Finaldocs
 closurepush to main remains before ownercompletionreport; no newrelease needed.
 OwnerAGENTS/LICENSE/untrackedfiles remain untouched.
+
+
+### CURRENT — TASK030 CI failure and native stall (2026-12-07)
+
+Owner asks why docsheadCI47775672633 failed/hourhung. TASK029 remainsaccepted;
+no runtime/testchangesinthathead. Mac312soleFAIL Claudechannel malformedreply
+expectedUNCERTAINgotUNAVAILABLE/4824P; registered realHTTP fixture still1s,
+missingcontrols despitepriorR6audit. Actualcaughtbranchnotlogged.
+ManagerCANCELLED alreadyfailedrun08:56UTC toobtainLinuxlogs/savewaiting;
+no product/runner cancellationcauseinference. Linuxfirst4adaptersPASS, firstAgy
+checkpoint_onlytest noresult07:58:52→08:56:06 (~57min), cyclenotreached.
+Developer1 ownsTASK030/exactlogs/minimalprovenfixturefix underexistingR6;
+originalreviewer1 notified. No newtiminglayer/constantinflation/runtimechanges/
+blindCIretry/nativehostcalls/publication. Needsemanticcompletion/cleanupcause
+forAgy, controlledtime/IOboundaryforClaude beforecoherentreview/newCI.
+OwnerAGENTS/LICENSE/untrackedagents/supervisor files untouched.

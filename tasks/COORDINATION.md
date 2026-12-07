@@ -6,7 +6,9 @@ Manager: manager/1. Updated: 2026-12-07.
 
 TASK-029 is independently accepted at 18b15841 for the owner-requested
 code-verified CLI documentation update. All 29 tasks are done; work/review queues
-are empty and 1.0.0 remains published. Current task files and current specifications
+were empty after acceptance and 1.0.0 remains published. TASK-030 is now assigned
+to developer/1 for the owner-reported CI failure/stall; reviewer/1 independently
+reviews corrections against existing requirements. Current task files and current specifications
 are authoritative. Earlier coordination entries below are historical and do not
 reopen completed work or override current platform/publication requirements.
 

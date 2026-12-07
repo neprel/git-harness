@@ -1,0 +1,77 @@
+---
+id: TASK-030
+title: Diagnose and correct unstable CI checks
+role: developer
+review_role: reviewer
+developer: developer/1
+reviewer: reviewer/1
+priority: 1
+specs: ["git-harness/FEATURE-001", "git-harness/FEATURE-003", "git-harness/FEATURE-008", "git-harness/FEATURE-011"]
+depends_on: ["TASK-029"]
+---
+
+# Diagnose and correct unstable CI checks
+
+## Source and scope
+
+Owner asks why CI47775672633 failed and why its last Linux job ran for an hour.
+Exact head1b425136 changes documentation/records only; TASK-029 stays accepted.
+Current FEATURE-011 R6 already requires functional results independent of runner
+speed, controlled time for deadline tests and an overall job hang watchdog.
+
+Observed Mac312job146482245076: test_claude_channel.py invalid reply case
+expected UNCERTAIN, got UNAVAILABLE/no native write;4824PASS/1FAIL. The ordinary
+registered ingress fixture still uses real HTTP with request budget1 and does
+not use the existing wire_io controls. The caught historical branch is unknown.
+Reporting failure is secondary. Linuxjob146482245058 stayed at offlineDocker
+step5 since07:55:37Z; manager canceled the already failed run at08:56UTC to obtain
+completed logs. Attribute cancellation to manager, not product/infrastructure.
+
+## Acceptance criteria
+
+- [ ] Inspect exact completed Mac/Linux job logs and source; identify the last
+  observable Linux case/stage and distinguish evidence from unproven causes.
+  Preserve failed/canceled results; do not substitute earlier green CI.
+- [ ] Correct the demonstrated ordinary Claude ingress fixture timing/staging
+  defect across its shared users, using controlled time/actual I/O boundaries.
+  Prove malformed replies reach the intended branch; preserve actual protocol,
+  request counts, no-write/admission/uncertain/no-retry and ownership assertions.
+- [ ] For Linux, reproduce the concrete wait/cleanup defect before changing it;
+  make the smallest sufficient fixture correction. Report unknowns or any needed
+  product change to manager instead of guessing or silently changing behavior.
+- [ ] Do not inflate limits, restore per-test/case/controller watchdog layers,
+  weaken outcomes, add frameworks/dependencies/workflows, or replay the entire
+  native matrix merely for diagnosis. Preserve specified product deadlines and
+  overall job watchdog. Native reproduction, if necessary, uses existing isolated
+  Linux Docker/local mocks only; no owner-local clients or paid inference.
+- [ ] Verify affected semantics with meaningful isolated checks and independently
+  review the coherent correction before a manager-selected normal CI push. No
+  blind CI retry, publication or release-tag changes.
+
+## Execution
+
+Assigned developer/1. Start with read-only diagnosis; fixes are limited to proven
+test/fixture defects under existing requirements. Keep concise findings and
+reproduction steps in probes/TASK-030/; reuse saved original logs. No additional
+report-collection process is required.
+
+## Review
+
+Assigned original reviewer/1. Review evidence, preserved assertions, deterministic
+I/O staging and minimal scope. Preserve earlier acceptance/history.
+
+
+### Initial diagnosis — manager/1, 2026-12-07
+
+Mac312 original80235B log: /tmp/git-harness-ci-477756-4l6co5lb/macos312-job.log.
+One failure/4824passed/516.97s, coverage90.96%; malformed-reply branch was not
+demonstrated. Actual caught prewrite cause is unretained; real1s request budget
+is an uncontrolled fixture constraint, not proof of the historical cause.
+
+Developer original Linux54874B log: /tmp/task029-ci477756-linux-job.log.
+Codex1/Claude3/OpenCode4/Pi1 passed; Antigravity first checkpoint_only test
+started07:58:52.890Z and produced no result before manager cancellation at
+08:56:06Z (~57min). Cycle not reached. Four completed reports preserved in
+original artifact16044042514. Inner blocking call/process state is not logged.
+The absence of per-case watchdog is intentional under R6; do not restore one
+as a substitute for finding a semantic completion/cleanup defect.
