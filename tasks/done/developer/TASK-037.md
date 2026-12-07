@@ -37,7 +37,7 @@ was not retained; do not invent measured values.
   controlled ownership, plus existing normal0/nonzero/missing-report and
   interrupted incomplete/non-success recovery/cleanup semantics. No native
   clients, paid inference, collector framework or new workflow/dependency.
-- [ ] Submit exact verified source and evidence to original reviewer/1.
+- [x] Submit exact verified source and evidence to original reviewer/1.
   No push or hosted CI dispatch. Preserve TASK-036 acceptance/evidence and the
   failed CI; no stability or historical native-cause claim.
 
@@ -70,8 +70,20 @@ isolation/runtime/deadline/pin/dependency/report/artifact or cleanup change.
 Five source-sensitive Linux controls, initial permission controls and all prior
 normal0/nonzero7/missing-report/outer-TERM route checks pass with owned cleanup.
 180 CI/release/isolation/progress tests pass; Ruff/format/Bash/source checks pass.
-Local actionlint unavailable/not run. See [executor evidence](../../../../probes/TASK-037/README.md)
+Local actionlint unavailable/not run. See [executor evidence](../../../probes/TASK-037/README.md)
 for exact measurements, source hashes, raw controlled results and limitations.
 No native client, inference, hosted CI/push; original TASK036 evidence/acceptance
 and failed CI remain unchanged. LICENSE preserved. This does not reproduce/fix
 historical native hangs or establish stability; original reviewer must accept.
+
+### Independent acceptance — reviewer/1, 2026-12-07
+
+Accepted exact source `ee52449f`, submission `277ca487`; all four criteria
+verified. Five Linux-filesystem controls independently reproduce old denial and
+corrected write/readback under unchanged UID/capabilities, plus four route controls
+and221 focused tests pass. Exact workflow reversal/create-line comparison, Bash
+syntax, Ruff and format pass. All owned containers/volumes removed. See
+[independent review](../../../probes/TASK-037/independent-review.md) and raw results.
+Historical CI identities and native cause stay unknown; TASK-036 original review
+and failed CI remain preserved. No product edit/native/hosted-CI/push by reviewer.
+TASK-033 remains incomplete; no successful new series is claimed.
