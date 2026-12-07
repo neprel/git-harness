@@ -37,6 +37,7 @@ from tests.native.claude.failure_projection import (  # noqa: E402
     frame_facts,
     metadata_facts,
     observe,
+    observe_cli,
     observe_timeout,
 )
 
@@ -443,6 +444,13 @@ class Scenario:
                 return result
 
         result = _with_pty_pump(self.view, invoke)
+        # Consecutive read-only readiness polls need only the last actual result.
+        if (
+            arguments == ("check", "--json")
+            and self.report["cli"]
+            and self.report["cli"][-1]["argv"] == list(arguments)
+        ):
+            self.report["cli"].pop()
         self.report["cli"].append(
             {
                 "argv": list(arguments),
@@ -452,10 +460,57 @@ class Scenario:
                 "time_ns": time.time_ns(),
             }
         )
+        observe_cli(
+            self.report,
+            [sys.executable, "-I", "-B", "-m", "git_harness", *arguments],
+            expected,
+            result.returncode,
+            target=TARGET,
+            result=result,
+        )
         self.save()
         if expected is not None and result.returncode != expected:
             raise AssertionError("actual Core result differs from bounded oracle")
         return result
+
+    def wait_ready(self, native):
+        """Observe readiness of the captured runtime, never reselect a successor."""
+        descriptor = self.report["original_descriptor"]
+
+        def same_runtime():
+            assert read_registration(self.target) == descriptor
+            assert self.selected() == native
+            if self.view.status is not None:
+                raise RuntimeError("TUI ended before readiness")
+
+        def ready():
+            same_runtime()
+            result = self.core("check", "--json", expected=None)
+            same_runtime()
+            check = json.loads(result.stdout)
+            assert not result.stderr
+            assert type(check) is dict
+            assert all(
+                check[key] == value
+                for key, value in {
+                    "target": str(self.target.path),
+                    "agent_id": descriptor["agent_id"],
+                    "harness": native.harness,
+                    "session_id": native.session_id,
+                }.items()
+            )
+            available, status = check["available"], check["status"]
+            assert available is None or type(available) is bool
+            assert type(status) is str
+            if available is None:
+                assert result.returncode == 5 and status == "unknown"
+            elif available is False:
+                assert result.returncode == 3 and status == "offline"
+            else:
+                assert result.returncode == 0 and status in {"idle", "busy", "waiting"}
+            return available is True and status == "idle"
+
+        self.wait(ready)
 
     def selected(self):
         def observe(call=None, rejected=None, group=None, missing=None, selected=None):
@@ -863,8 +918,7 @@ class Scenario:
                 "tmux_endpoint": False,
             }
             self.save()
-            check = json.loads(self.core("check", "--json").stdout)
-            assert check["available"] is True and check["status"] == "idle"
+            self.wait_ready(native)
             self.start_timer()
             self.core("message", TEXT, "--from", str(TARGET), expected=5)
             self.wait(lambda: self.output.joinpath("main-held").exists())

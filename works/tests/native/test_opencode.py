@@ -122,8 +122,19 @@ def _exercise(request, monkeypatch, scenario):
                 )
             )
             environment["OPENCODE_CONFIG"] = str(config)
+            progress = request.config.getoption("--native-progress-report", default=None)
             result = run_audited_client(
-                [sys.executable, "-I", str(SUPPORT / f"{scenario}_controller.py"), str(client)],
+                [
+                    sys.executable,
+                    "-I",
+                    str(SUPPORT / f"{scenario}_controller.py"),
+                    str(client),
+                    *(
+                        ["--progress-report", str(progress)]
+                        if scenario == "cases" and progress
+                        else []
+                    ),
+                ],
                 environment=environment,
                 cwd=workspace.work,
                 trace=out / "native.trace",

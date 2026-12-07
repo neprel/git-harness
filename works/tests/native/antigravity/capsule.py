@@ -81,6 +81,7 @@ def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
     enable_loopback()
     report["isolation"] = verify_isolation()
     with tempfile.TemporaryDirectory(prefix="gh-agy-native-", dir="/tmp") as temporary:
+        progress = request.config.getoption("--native-progress-report", default=None)
         root = Path(temporary) / "native"
         trace = out / "network.trace"
         result = run_audited_client(
@@ -93,6 +94,7 @@ def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
                 str(binary),
                 *(["--checkpoint-only"] if checkpoint_only else []),
                 *(["--delivery-only"] if delivery_only else []),
+                *(["--progress-report", str(progress)] if checkpoint_only and progress else []),
             ],
             environment={"HOME": temporary, "PATH": f"{Path(sys.executable).parent}:/usr/bin:/bin"},
             cwd=Path(temporary),

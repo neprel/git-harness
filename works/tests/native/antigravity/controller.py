@@ -46,6 +46,7 @@ from git_harness.session import (  # noqa: E402
     registered_owner,
 )
 from git_harness.validation import duration  # noqa: E402
+from scripts.run_native import write_incomplete_report  # noqa: E402
 from tests.native.antigravity import protocol as wire  # noqa: E402
 from tests.native.antigravity.hook import read_facts  # noqa: E402
 from tests.native.antigravity.oracle import (  # noqa: E402
@@ -657,7 +658,7 @@ def install_history(root, cwd, environment):
     return result.target_session_id, tuple(prefix)
 
 
-def main(root, binary, *, checkpoint_only=False, delivery_only=False):
+def main(root, binary, *, checkpoint_only=False, delivery_only=False, progress_report=None):
     assert not (checkpoint_only and delivery_only)
     root = root.resolve()
     resource.setrlimit(resource.RLIMIT_FSIZE, (2 * 1024**2,) * 2)
@@ -734,11 +735,13 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
         caller = {**environment, "HOME": str(root / "caller")}
         try:
             report["stage"] = "configure-primary"
+            write_incomplete_report(progress_report, "antigravity-checkpoint", report["stage"])
             configure(root, cwd, environment)
             assert "Git Harness" in call(cwd, caller, ["prime"]).stdout
             actor = Actor(root, binary, environment, cwd)
             active_started = time.monotonic()
             report["stage"] = "seed-primary"
+            write_incomplete_report(progress_report, "antigravity-checkpoint", report["stage"])
             sent, enabled = checkpoint_only, False
             watch = timer = None
             timer_stopped = False
@@ -809,6 +812,9 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                         actor.submission = {}
                         enabled = True
                         report["stage"] = "nested-checkpoint"
+                        write_incomplete_report(
+                            progress_report, "antigravity-checkpoint", report["stage"]
+                        )
                         continue
                     provider.allowed = 2
                     response = call(
@@ -826,6 +832,9 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                     assert "native accepted:" in response.stdout
                     enabled = True
                     report["stage"] = "nested-checkpoint"
+                    write_incomplete_report(
+                        progress_report, "antigravity-checkpoint", report["stage"]
+                    )
                     continue
                 if watch is None:
                     if (
@@ -974,6 +983,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
             call(cwd, caller, ["stop", "--gc", "--target", str(target.path), "--timeout", "3s"])
             if not delivery_only:
                 report["stage"] = "prepare-receiver"
+                write_incomplete_report(progress_report, "antigravity-checkpoint", report["stage"])
                 receive = root / "work/receiver"
                 receive.mkdir()
                 configure(root, receive, environment)
@@ -985,6 +995,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                 provider.allowed = 2 if checkpoint_only else 5
                 actor = Actor(root, binary, environment, receive, sid)
                 report["stage"] = "receiving-checkpoint"
+                write_incomplete_report(progress_report, "antigravity-checkpoint", report["stage"])
                 regular_enabled = False
                 while True:
                     frame = actor.frame()
@@ -1242,6 +1253,7 @@ def main(root, binary, *, checkpoint_only=False, delivery_only=False):
                 "rejected": provider.rejected,
             }
     (root / "evidence/controller.json").write_text(json.dumps(report, indent=2))
+    write_incomplete_report(progress_report, "antigravity-checkpoint", "controller-return")
     return 0 if report["result"] == "passed" else 1
 
 
@@ -1252,5 +1264,10 @@ if __name__ == "__main__":
             Path(sys.argv[2]).resolve(),
             checkpoint_only="--checkpoint-only" in sys.argv[3:],
             delivery_only="--delivery-only" in sys.argv[3:],
+            progress_report=(
+                Path(sys.argv[sys.argv.index("--progress-report") + 1])
+                if "--progress-report" in sys.argv[3:]
+                else None
+            ),
         )
     )

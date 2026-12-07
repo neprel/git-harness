@@ -31,6 +31,63 @@ from tests.support.native_isolation import (  # noqa: E402
 from tests.support.workspace import Processes, Workspace  # noqa: E402
 
 
+def write_incomplete_report(path, case, phase, *, launch=None):
+    """Last observed stage only; this is never a test result or a cause."""
+    phases = {
+        "antigravity": {"pytest"},
+        "opencode": {"pytest"},
+        "antigravity-checkpoint": {
+            "configure-primary",
+            "seed-primary",
+            "nested-checkpoint",
+            "prepare-receiver",
+            "receiving-checkpoint",
+            "controller-return",
+        },
+        "opencode-cases": {
+            "configure",
+            "launch",
+            "registration",
+            "readiness",
+            "message",
+            "message-observation",
+            "exit",
+            "controller-return",
+        },
+    }
+    if path is None:
+        return
+    if (
+        type(case) is not str
+        or case not in phases
+        or type(phase) is not str
+        or phase not in phases[case]
+    ):
+        return
+    if launch is not None and (
+        case != "opencode-cases"
+        or type(launch) is not str
+        or launch
+        not in {
+            "first-explicit",
+            "second-explicit",
+            "default-directory",
+            "custom-directory",
+        }
+    ):
+        return
+    value = {"result": "incomplete", "case": case, "phase": phase}
+    if launch is not None:
+        value["launch"] = launch
+    with suppress(OSError, ValueError, TypeError):
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        # One writer at a time; cancellation can leave the preceding complete JSON.
+        temporary = path.with_name(path.name + ".incomplete.tmp")
+        temporary.write_text(json.dumps(value) + "\n")
+        temporary.replace(path)
+
+
 def emit_claude_failure_facts(facts):
     """Optional duplicate of closed existing facts, never a private report dump."""
     with suppress(Exception):
@@ -270,6 +327,15 @@ def main(argv=None):
             )
 
             junit = Path(tempfile.gettempdir()) / "native-junit.xml"
+            progress_report = (
+                args.report.resolve()
+                if args.report
+                and sys.platform == "linux"
+                and args.client in {"antigravity", "opencode"}
+                and args.suite in {"adapter", "acceptance"}
+                else None
+            )
+            write_incomplete_report(progress_report, args.client, "pytest")
             with tempfile.TemporaryDirectory(prefix="native-tests-") as directory:
                 result = pytest.main(
                     [
@@ -287,6 +353,11 @@ def main(argv=None):
                         str(args.manifest.resolve()),
                         "--native-client",
                         args.client,
+                        *(
+                            ["--native-progress-report", str(progress_report)]
+                            if progress_report
+                            else []
+                        ),
                         *nodes,
                     ]
                 )

@@ -185,6 +185,30 @@ def test_actual_initial_prefix_waits_for_verified_available_busy_without_message
         wait_initial=wait_initial,
         cli=cli,
     )
+    if fixture == "cases":
+        from scripts.run_native import write_incomplete_report
+
+        progress_function = next(
+            n
+            for n in ast.parse(source.read_text()).body
+            if isinstance(n, ast.FunctionDef) and n.name == "progress"
+        )
+        namespace.update(
+            progress_report=tmp_path / "progress.json",
+            write_incomplete_report=write_incomplete_report,
+            label="first-explicit",
+        )
+        exec(
+            compile(ast.Module(body=[progress_function], type_ignores=[]), str(source), "exec"),
+            namespace,
+        )
     exec(compile(prefix, str(source), "exec"), namespace)
     assert len(calls) == 2
     binding.assert_called_once_with(case.target, data)
+    if fixture == "cases":
+        assert json.loads((tmp_path / "progress.json").read_text()) == {
+            "result": "incomplete",
+            "case": "opencode-cases",
+            "phase": "readiness",
+            "launch": "first-explicit",
+        }

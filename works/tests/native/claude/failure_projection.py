@@ -50,6 +50,7 @@ _CLI_ERROR_CODES = {
     "invalid_environment",
     "invalid_registration",
     "lock_timeout",
+    "uncertain_snapshot",
 }
 _MCP_HEADER = "New MCP server found in this project: git-harness"
 _MCP_FOOTER = "Enter to confirm · Esc to cancel"
@@ -267,6 +268,8 @@ def closed_text_facts(observation):
         ("cli_transport", _CLI_TRANSPORTS),
         ("cli_reason", _CLI_REASONS),
         ("cli_error_code", _CLI_ERROR_CODES),
+        ("cli_check_status", {"idle", "busy", "waiting", "offline", "unknown"}),
+        ("cli_check_available", {"true", "false", "unknown"}),
         (
             "channel_capture_status",
             {"missing", "empty", "invalid", "duplicate", "tag-found", "unavailable"},
@@ -520,10 +523,46 @@ def observe_cli(state, arguments, expected, actual, *, target=None, result=None)
     facts = {"cli_" + key: value for key, value in _command_facts(arguments).items()}
     for key, value in (("cli_expected_exit", expected), ("cli_actual_exit", actual)):
         facts[key] = value if type(value) is int and -255 <= value <= 255 else None
+    # Clear prior CLI text facts so the projection describes this actual call.
+    with suppress(Exception):
+        for key in (
+            "cli_status",
+            "cli_transport",
+            "cli_reason",
+            "cli_error_code",
+            "cli_check_status",
+            "cli_check_available",
+        ):
+            state.get("failure_observation", {}).pop(key, None)
     observe(state, **facts)
     if target is not None and result is not None:
         with suppress(Exception):
             observe(state, **_cli_text(result, str(target)))
+        if (
+            arguments[5:6] == ["check"]
+            and type(result.stdout) is str
+            and len(result.stdout) <= 65536
+        ):
+            with suppress(ValueError, TypeError, KeyError):
+                check = json.loads(result.stdout)
+                if type(check) is dict:
+                    status = check.get("status")
+                    available = check["available"]
+                    if type(status) is str and status in {
+                        "idle",
+                        "busy",
+                        "waiting",
+                        "offline",
+                        "unknown",
+                    }:
+                        observe(state, cli_check_status=status)
+                    if available is None or type(available) is bool:
+                        observe(
+                            state,
+                            cli_check_available=(
+                                "unknown" if available is None else str(available).lower()
+                            ),
+                        )
 
 
 def observe_timeout(state, error):
