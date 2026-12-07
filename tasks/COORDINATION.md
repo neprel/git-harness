@@ -29,6 +29,11 @@ sourcec83e7c57 retains actual signed timer status through existing failure facts
 preserving event and zero-exit assertions. No behavioral fix is claimed. Manager
 selects next reviewed candidate; series0/3, previous heads stay historical. No peer
 dispatch/push. 1.0.0 remains published.
+Current CI47839909697/exact5814ae29 finished FAILURE:11jobsSUCCESS,
+Mac Channels timer actual+6 after native0, Linux110min job-watchdog cancellation
+with valid OC controller-return incomplete report. No historical inner-cause
+claim. TASK-039 is sole developer assignment for ordinary-process lifecycle
+diagnosis and source-supported next step; no behavior/native/CI/push authorized.
 Historical Linux inner causes remain unknown; no speculative cause/fix is claimed.
 
 Current task files and specifications are authoritative. Earlier coordination

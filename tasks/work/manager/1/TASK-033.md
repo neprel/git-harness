@@ -59,6 +59,7 @@ observation; no independent dispatch.
 | Repeat2 | [47815309535](https://github.com/neprel/git-harness/actions/runs/47815309535) | workflow_dispatch/1 | d308de764928a284c7435d96303e5241ff0cbcbe | All 13 jobs successful; independently confirmed by reviewer/1 |
 | Repeat3 | [47818605267](https://github.com/neprel/git-harness/actions/runs/47818605267) | workflow_dispatch/1 | d308de764928a284c7435d96303e5241ff0cbcbe | Mac Native failed; manager canceled remaining Linux Native; remaining 11 jobs successful |
 | New candidate | [47830425859](https://github.com/neprel/git-harness/actions/runs/47830425859) | push/1 | 9b942f89f7ecb79cf9bf9d2a26a4cd9f1907cda2 | Linux report writes failed EACCES after all12 payload cases passed; manager canceled Mac; series 0/3 |
+| Current candidate | [47839909697](https://github.com/neprel/git-harness/actions/runs/47839909697) | push/1 | 5814ae29b7ed04447f89b6671187c8734f172d41 | Failed: Mac Native failure, Linux Native cancelled, 11 other jobs successful; series 0/3 |
 
 ## Review
 
@@ -171,3 +172,30 @@ permission correction, manager selects next coherent diagnostic/full-CI candidat
 at0/3. Historical nonzero timer value/cause remain unknown; no stability claim.
 Portable selection now includes accepted diagnostic regressions; earlier listed
 4873/4867 counts describe the prior d308 selection, not this new candidate.
+
+Manager pushed exact5814ae29b7ed04447f89b6671187c8734f172d41 (exit0),
+works/workflow tree equal independently accepted3971e50d. Automatic CI47839909697
+verified push/exact head/in_progress. Freeze remote head and retain further
+planning metadata locally; no additional dispatch before full result.
+
+Owner status request at20:22 UTC exposed missed completion: Mac Native failed
+at14:32:19 UTC; Linux Native cancelled at16:06:47 UTC after starting14:16:31;
+run final FAILURE. Eleven other jobs succeeded. Agent threads were idle with
+stale in-progress messages; background gh watch did not itself wake an agent.
+Manager resumed both existing threads to collect final exact failure/phase facts.
+No new run or source correction before diagnosis. Series remains0/3.
+
+Recovered final evidence: all six portable reports pass (4902 per Mac job,
+4895 per Linux job, zero failures/errors/skips, branch85.6132–85.7039%). Mac
+native12cases:11pass, Claude Channels fails original timer exit==0 with actual
+validated decoded signed status+6, after normal native exit0. No worker error
+category was retained; exit6 alone does not establish its cause.
+
+Linux check annotation explicitly confirms existing110min job watchdog. Reports
+retain Codex1pass, Claude3pass and valid incomplete OpenCode family phase
+controller-return; later Pi/Agy/cycle absent. Permission/report-route fix now
+retains completed and incomplete reports. Source writes that phase after final
+controller report/cleanup and before print/SystemExit; it does not prove process,
+tracer, outer capture or pytest completed, nor a passing result. Exact blocking
+location/cause unknown. Developer traces both issues read-only; no behavioral
+fix, new native run or CI replay authorized yet.

@@ -1,30 +1,37 @@
 # Git Harness manager handoff
 
-## Current status — 2026-12-07, next diagnostic/full-CI candidate
+## Current status — 2026-12-07 20:22 UTC, completed CI failures
 
-This section supersedes older status below. Owner requires three consecutive
-complete full CI passes on one unchanged reviewed SHA, first plus two fresh
-sequential ci.yml dispatches, with independent reviewer confirmation. Not achieved.
-Prior d308de76 had two passes47812149141/47815309535 then failed third47818605267
-Mac Agy stop5; manager canceled Linux. Later9b942f89 CI47830425859 Linux12payloadP
-but reports EACCES; actual Mac Channels testcase timer-nonzero before manager
-canceled Mac. Job cancellation does not erase testcase failure. Inner Agy/cycle
-phase and historical actual timer status/cause unknown. All evidence preserved.
+This section supersedes older status below. Owner requests three consecutive
+complete full CI passes on one unchanged reviewed SHA. NOT ACHIEVED, series0/3.
+Current remote main exact5814ae29b7ed04447f89b6671187c8734f172d41.
+CI47839909697 FINAL FAILURE:11jobsSUCCESS, MacNativeFAILURE, LinuxNativeCANCELLED.
+Mac native12cases=11P1F: Claude Channels normalnative0 then original validated
+worker exit event has actualdecodedstatus+6, assert0 fails. Errorcategory/cause
+unknown. Linux actualcheckannotation110min jobwatchdog, NOTmanagercancel.
+Reports Codex1P/Claude3P/OCvalidincomplete phasecontroller-return; latercasesabsent.
+Phase follows report/cleanup beforeprint/SystemExit, doesnotprove process/tracer/
+capture/pytestfinished orpass. Innerblockinglocationunknown.
 
-TASK-035 accepted879d344d/source8e3991de: actual Agy CLI error observation only.
-TASK-036 accepted350e54b3/sourcec1d7793f: direct existing-report artifact route.
-TASK-037 accepted33f2b3da/sourceee52449f: reports dir0777, actual Linux owner/caps
-red-green controls; all isolation/UID/timing unchanged. TASK-038 accepted3971e50d/
-sourcec83e7c57: actual decoded signed timer exit in existing numeric failure facts,
-all event/normal-native/assert0/order/cleanup unchanged. No behavioral fix claim.
-Manager selects next coherent push/main diagnostic/full-CI candidate at0/3.
-Do not mix heads or prior successes. Freeze new remote SHA during series; only
-manager pushes/dispatches/cancels. No more push for planning metadata mid-series.
+Both existing peer sessions were idle with stale in-progress claims: background
+ghwatch does NOT wake agent. Manager missed completion until ownerstatusrequest;
+resumed both. They must remain active through finalfindings, no futureassumption
+ofbackgroundnotification. Reviewer owns minimalcache/logs, developer reuses:
+/tmp/task033-review-ci-47839909697 and -macos-native.log/-linux-native.log.
+All6portablepass4902M/4895L/0FES/branch85.6132–85.7039%.
 
-TASK-033 is only active work (manager/1); implementation/review queues empty.
-Reviewer owns minimal reports/log downloads, developer reuses cache. Native
-communication only, peer IDs unchanged. Preserve owner-dirty AGENTS.md/LICENSE
-and all untracked user/peer files. Current task files and root instructions rule.
+TASK035–038 accepted:8e3991de Agyerrorobs, c1d7793f directreport, ee52449f
+permission0777, c83e7c57 actualsignedtimerexit. Reportpermissions/recovery nowwork.
+No behavior/timing/nativepin change. Developer is READ-ONLY tracing timerexit6
+and OCphasewait; no fix/native/retry/push/newCI authorized before concreteproposal.
+TASK-039 is sole active developer assignment: actual ordinary owner/worker
+clean-stop/original-exit/replacement ordering and source-supported proposal only.
+OC investigation must reuse TASK-032 healthy tracer controls rather than redundant
+replay; inspect concrete family cleanup/missing observation. No runtime fix,
+native run, new CI/push/workflow/deadline change authorized. Original reviewer.
+TASK-033 remains manager work and incomplete. Preserve all
+historical failures/successes and owner-dirty AGENTS.md/LICENSE/untrackedartifacts.
+Onlymanagerpushes/dispatches/cancels. NativeCodexmessaging, peerIDsunchanged.
 
 
 ## CURRENT: Claudeboundedstartup+Timeoutfacts actual47174001945 running
