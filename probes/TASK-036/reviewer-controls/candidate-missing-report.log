@@ -1,0 +1,1 @@
+{"mode": "missing-report", "outer_exit": 1, "report": null, "nested_finish_exit": 1, "owned_container_removed": true, "initial_host_report": {"result": "incomplete", "case": "ordinary-control", "phase": "ready"}, "workflow_ref": "c1d7793fe2ed3b41233f0832b217d45c528d7183", "workflow_step_sha256": "a3e0e0a53346716aab646b8a167998b555d4dd3c13622296700899afb277c3a4"}

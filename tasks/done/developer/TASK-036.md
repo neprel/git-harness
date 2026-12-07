@@ -24,7 +24,7 @@ prove interrupted filesystem state, not hosted runner cancellation-to-copy order
 Neither the missing artifact nor those logs establish whether the in-container
 stub was written or the historical inner blocking cause.
 
-See [reviewer source assessment](../../../../probes/TASK-033/linux-cancellation-recovery-review.md).
+See [reviewer source assessment](../../../probes/TASK-033/linux-cancellation-recovery-review.md).
 Owner requests stable functional tests and repeatable full CI, without fragile
 test deadlines or unnecessary infrastructure.
 
@@ -43,7 +43,7 @@ test deadlines or unnecessary infrastructure.
   Docker isolation, actual exit/failure propagation and owned cleanup. Verify
   interrupted recovery and normal success/failure with ordinary payloads. No
   new collector framework, monitor, workflow, dependency or timing inflation.
-- [ ] Submit verified scope to original reviewer/1. No product runtime/native
+- [x] Submit verified scope to original reviewer/1. No product runtime/native
   pin/public-interface change, harness launch, paid inference, push or hosted
   CI dispatch. TASK-033 stays incomplete; no root-cause or stability claim.
 
@@ -100,8 +100,20 @@ or test counts at the host snapshot; normal completion replaces it; a missing
 report still fails even with payload exit0.180 existing CI/release/isolation/
 incomplete-report tests pass; probe lint/format, Bash syntax and exact source
 reversal checks pass. Local actionlint unavailable/not run; no hosted CI allowed.
-See [executor evidence](../../../../probes/TASK-036/README.md) and linked JSON/logs.
+See [executor evidence](../../../probes/TASK-036/README.md) and linked JSON/logs.
 
 No product runtime/public API/pin/dependency/timeout change, native client,
 inference, push or CI dispatch. Root LICENSE and owner/peer changes retained.
 This is not a root-cause/stability claim. Original reviewer/1 acceptance pending.
+
+### Independent acceptance — reviewer/1, 2026-12-07
+
+Accepted source `c1d7793f`, submission `f6173ad0`; baseline `f95067b0` preserved.
+All four criteria independently verified:8 ordinary Docker controls across exact
+frozen/candidate sources,221 focused tests, lint/format/Bash syntax and exact
+workflow reversal pass. Incomplete report is visible before delayed cleanup;
+normal0/7 and missing-report failure plus owned cleanup remain correct.
+See [independent review](../../../probes/TASK-036/independent-review.md) and raw
+reviewer control results. No native/CI/product edit by reviewer. Actual GitHub
+signals, historical stub existence and inner hang remain unknown; TASK-033 stays
+incomplete. No runtime/pin/dependency/job-budget or artifact-type change.

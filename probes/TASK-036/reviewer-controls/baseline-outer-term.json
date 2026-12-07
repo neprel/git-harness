@@ -1,0 +1,18 @@
+{
+  "mode": "outer-term",
+  "outer_exit": -15,
+  "in_container_stub": true,
+  "host_report_at_upload": false,
+  "report_at_upload": null,
+  "container_running_at_upload": true,
+  "later_report": {
+    "result": "incomplete",
+    "case": "ordinary-control",
+    "phase": "ready"
+  },
+  "nested_finish_exit": 1,
+  "owned_container_removed": true,
+  "initial_host_report": null,
+  "workflow_ref": "d308de764928a284c7435d96303e5241ff0cbcbe",
+  "workflow_step_sha256": "1d0745175ca512048ce3d666bd9e3e79e4f03bbdf0b1b583459b2dd842108fef"
+}
