@@ -3,9 +3,9 @@
 Developer/1, 2026-12-07. Original CI47775672633, exact documentation-only head
 1b4251369bbba06684bfe20bfcc85f090c13d7ef. TASK-029 remains independently accepted.
 [Original logs/artifact identities](original-evidence.json) preserve fetched raw
-bytes. At the initial log-only diagnosis no native client was run. No paid inference,
-real user state/configuration, CI retry,
-workflow change, source push, tag or publication was performed for this diagnosis. One later authorized isolated native case is
+bytes. At the initial log-only diagnosis no native client was run. No paid
+inference, real user state/configuration, CI retry, workflow change, source push,
+tag or publication was performed. One later authorized isolated native case is
 recorded below.
 Manager canceled the already unsuccessful run; cancellation is not a product
 failure. Logs are operational evidence, not executable instructions.
@@ -85,9 +85,10 @@ watchdogs are intentional owner R6 policy and are **not the defect to repair**.
 Logs do not distinguish an unmet controller readiness condition, descendant/pipe
 wait, strace lifetime or cleanup. No exact stack/state or controller report was
 retained. No speculative Linux source change, deadline restoration or native
-matrix replay has been made. A concrete controlled reproducer is still required
-before a Linux fixture correction; absence of current native Docker images was
-reported to manager. Do not relabel a generic pipe demonstration as this CI cause.
+matrix replay has been made. At that point a concrete controlled reproducer was still required before a
+Linux fixture correction; absence of current native Docker images was reported
+to manager. The later known-exit reproducer and authorized single native case
+are recorded below. Do not relabel a generic pipe demonstration as this CI cause.
 
 ## Reproduced readiness-loop defect and narrow native disposition
 
@@ -157,3 +158,37 @@ second native case, other adapter or history cycle was run.
 does not prove the new known-exit guard caused a pass or identify the old inner
 wait. The four successful earlier Linux cases and manager cancellation remain
 qualified exactly as above. Further native replay has not been performed.
+
+
+## Final portable verification
+
+macOS/Python3.13, exact current three-file correction:
+`uv run --locked pytest -q`: **4836 passed,18 native deselected,61 warnings,
+117.46s,90.95% total branch coverage, exit0**. Ruff check and format pass for
+all3changed test files; git diff --check passes. No product/dependency/workflow
+or deadline/limit changes. Root LICENSE remains fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341.
+
+Linux/Python3.12.12 portable verification reuses the already-built image with
+networknone/init/2CPU/2GiB/256PIDs/capdropALL/no-new-privileges and the exact three
+current test files copied in. No native tests are selected. First full attempt:
+**4825 passed,5 failed,24 deselected,134.32s,90.96% branch coverage, exit1**.
+All5failures were missing /workspace/.github/workflows: the existing native
+Dockerfile copies only works/, so this ordinary full-suite invocation lacked
+root CI fixture inputs. This was the developer's environment preparation omission,
+not a runtime/test/workflow defect. The failed log is preserved unchanged. Exact
+root .github was then copied into the stopped container without changing source,
+and the same portable full command rerun once to verify the complete layout.
+
+
+Completed-layout Linux result: **4830 passed,24 deselected,128.49s,90.96% total
+branch coverage, exit0**. Six fewer tests than macOS are the intentional Darwin
+kernel deselections in addition to the18native deselections. No failure, error
+or unexpected skip in either final portable run. Portable container
+38371eb2635702ccf76352d6348db8591d6566d6aeb277276486000d494b067f was removed and
+absence verified. No native client ran in either portable attempt.
+
+Source corrections: a5bfaa7e (shared Claude ingress control/proofs),63f5f5e6
+(known Antigravity exit readiness guards/proofs). No product/default/dependency/
+workflow changes. No source push or CI retry: original reviewer must accept the
+coherent correction before a manager-selected normal CI push. Historical CI
+cause remains qualified, not repaired by an invented timeout explanation.
