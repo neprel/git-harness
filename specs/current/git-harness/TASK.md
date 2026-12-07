@@ -44,8 +44,10 @@ assertions. Manager selects next reviewed candidate at0/3;
 native/root-cause claims stay qualified.
 CI47839909697 failed Mac Channels original timer exit+6 after native0;
 Linux hit existing110min job watchdog with OC controller-return incomplete.
-TASK-039 investigates ordinary-process lifecycle ordering and reuses existing
-tracer evidence before any correction proposal. TASK-033 stays incomplete0/3.
+TASK-039 independently accepted96405390 for ordinary-process lifecycle ordering
+and reuse of existing tracer evidence. Owner approved fixture-only Claude0/6
+conditional full End/cleanup/history proof. TASK-040 implements that correction
+and bounded OC same-marker cleanup facts; no runtime change. TASK-033 stays0/3.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 
@@ -91,6 +93,8 @@ graph TD
   A39["TASK-039: Diagnose remaining lifecycle failures"]
   A32 --> A39
   A38 --> A39
+  A40["TASK-040: Apply approved native verification correction"]
+  A39 --> A40
   A17["TASK-017: Implement isolated test foundation"]
   A18["TASK-018: Implement GitHub CI and release workflows"]
   A19["TASK-019: Complete Git Harness rename"]

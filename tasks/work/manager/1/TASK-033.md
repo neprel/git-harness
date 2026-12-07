@@ -199,3 +199,27 @@ controller report/cleanup and before print/SystemExit; it does not prove process
 tracer, outer capture or pytest completed, nor a passing result. Exact blocking
 location/cause unknown. Developer traces both issues read-only; no behavioral
 fix, new native run or CI replay authorized yet.
+
+TASK-039 controlled actual worker evidence distinguishes clean stop0 from
+original owner exit observed before stop6, with replacement/unverified controls
+still conflict6. Reviewer finds no product requirement for zero-only timer exit
+after normal native End; it is a stronger fixture ordering assumption. Proposed
+fixture-only correction permits0/6 in this exact scenario only after all original
+PID/event, normal-native0, alive-before/dead-after/no-records/unchanged-descriptor,
+automatic End history/prefix/cursor/manual-noop and no-forced-cleanup proofs.
+Other statuses/signals and unknown/replacement negatives remain rejected; retain
+actual signed status and never label6 as zero. Owner approval is pending via
+explicit question because prior TASK-031/038 scope preserved the zero-only oracle.
+No Claude runtime or fixture change before answer and independent039 acceptance.
+
+Owner explicitly approved “Да, поправить только тест” in response to that exact
+conditional fixture-only0/6 proposal. This narrowly supersedes prior zero-only
+preservation for the controlled native End scenario, not other helper contexts
+or runtime semantics. Next implementation awaits039 independent acceptance and
+manager assignment; no new owner confirmation is needed for the approved scope.
+
+TASK-039 independently accepted96405390 with ordinary actual worker ordering and
+source assessment, no product changes. TASK-040 now assigned/eligible for the
+owner-approved exact fixture correction and manager-approved bounded OC cleanup
+facts at the same existing incomplete marker. Current FEATURE-011 R7 records the
+owner clarification directly. No native run or CI before independent acceptance.

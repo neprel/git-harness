@@ -32,8 +32,11 @@ dispatch/push. 1.0.0 remains published.
 Current CI47839909697/exact5814ae29 finished FAILURE:11jobsSUCCESS,
 Mac Channels timer actual+6 after native0, Linux110min job-watchdog cancellation
 with valid OC controller-return incomplete report. No historical inner-cause
-claim. TASK-039 is sole developer assignment for ordinary-process lifecycle
-diagnosis and source-supported next step; no behavior/native/CI/push authorized.
+claim. TASK-039 independently accepted96405390: ordinary owner/worker ordering
+0/0/6/6/6 and qualified OC source assessment. Owner approved fixture-only Claude
+0/6 conditional full cleanup/history proof; FEATURE-011 R7 clarified. TASK-040
+is sole developer work for that test correction plus bounded actual OC cleanup
+facts in the existing incomplete report. No runtime/native/CI/push authorized.
 Historical Linux inner causes remain unknown; no speculative cause/fix is claimed.
 
 Current task files and specifications are authoritative. Earlier coordination

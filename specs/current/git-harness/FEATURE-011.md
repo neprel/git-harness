@@ -66,6 +66,15 @@ event/loss and hosted release gates; no blanket native replay is required. Test 
 
 Optional local smoke tests may use installed OpenCode and Pi on macOS and an explicitly configured local model. Run them only on request, with no cloud fallback. They are not required for CI or release and must not access the user's real history. No test may spend paid inference tokens.
 
+Owner clarification: in the controlled macOS Claude normal-End test, the original
+timer may exit0 or conflict6. Do not require the End hook to win a race with the
+worker's existing owner-loss check. Acceptance still requires verified original
+PID/birth and exit event, normal native exit0, timer alive before exit then dead
+with no records, unchanged registration, automatic End history/prefix/cursor
+proof and manual no-op sync, with no forced cleanup. Retain the actual signed
+worker status; other statuses/signals fail. This is fixture-only and does not
+change runtime conflict handling or unknown/replacement refusal tests.
+
 Local Linux verification may run in disposable Docker containers. Record the source revision, image identity, CPU architecture, commands and results. Apply the same isolation and audit requirements as other tests. This local evidence does not replace the required hosted CI runs.
 
 ## R8 - GitHub Actions CI

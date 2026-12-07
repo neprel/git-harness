@@ -24,11 +24,14 @@ TASK035–038 accepted:8e3991de Agyerrorobs, c1d7793f directreport, ee52449f
 permission0777, c83e7c57 actualsignedtimerexit. Reportpermissions/recovery nowwork.
 No behavior/timing/nativepin change. Developer is READ-ONLY tracing timerexit6
 and OCphasewait; no fix/native/retry/push/newCI authorized before concreteproposal.
-TASK-039 is sole active developer assignment: actual ordinary owner/worker
-clean-stop/original-exit/replacement ordering and source-supported proposal only.
-OC investigation must reuse TASK-032 healthy tracer controls rather than redundant
-replay; inspect concrete family cleanup/missing observation. No runtime fix,
-native run, new CI/push/workflow/deadline change authorized. Original reviewer.
+TASK-039 independently accepted96405390: ordinaryowner/worker0/0/6/6/6,
+source assessment says zero-only is stronger fixture assumption, not productnorm.
+Owner explicitly approved fixture-only0/6 conditional ALL original End/history/
+cleanup/identity proof; FEATURE011R7 directlyclarified. TASK-040 is NOW sole
+active developer task: exact approved Claude test correction (defaulthelperother
+contextsstrict, truthfulsignedstatus) plus bounded actual OC result/forced/exits
+at SAME existing incomplete marker. No runtime/native/CI/push/deadline/framework
+changes. Original reviewer retained;040 eligible after039done verified.
 TASK-033 remains manager work and incomplete. Preserve all
 historical failures/successes and owner-dirty AGENTS.md/LICENSE/untrackedartifacts.
 Onlymanagerpushes/dispatches/cancels. NativeCodexmessaging, peerIDsunchanged.
