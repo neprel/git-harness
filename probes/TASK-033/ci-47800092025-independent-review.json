@@ -191,6 +191,6 @@
     "failure": 1,
     "cancelled": 1
   },
-  "cancellation_operator": "pending executor confirmation",
+  "cancellation_operator": "manager/1; explicitly confirmed through native message",
   "watcher": "standard gh watch exited1; no observer remains"
 }
