@@ -1,3 +1,33 @@
+# CURRENT: TASK-037 sourceee52449f submitted to original reviewer/1
+
+CI47830425859 exact9b failedLinux finalreportsEACCES despite12payloadP; actual
+historicalUID/modeunknown. Task37actualLinuxFScontrolled owner1001/1002 dirs0755
+withUID0/cap80400writer reproduce13/exit4. Correctedactualprepchmod0777 permits
+writes/retainsnonzero7; ownerreadbackUID0file0644 verified. RootownercontrolP.
+OnlyexistingCIreportsdirectorymode command/commentchanges; Dockercreatebyteequal.
+Fivekernelworkflowcontrols+prior4routecontrols/180focusedP. Allcontainers/volumes
+removed. NoNative/inference/newCI/push/runtime/pin/deadlinechange; LICENSEpreserved.
+See taskreview/reviewer/1/TASK-037.md and probes/TASK-037/README.md. Original
+reviewer/1 acceptancepending. TASK036accepted350e54b3 retainedunchanged; Task35
+accepted879d344d. TASK033threefullconsecutivegoalstillNOTachieved; 9bseries0/3,
+old d3082passes+failed/cancelledthird preserved. Watch59239 stillobserves9bMac.
+Gitusescoordinatedchecked --only paths; earlierhandoffsectionsarehistorical.
+
+# CURRENT: TASK-036 independently accepted350e54b3; developer queues empty
+
+Accepted sourcec1d7793f/submissionf6173ad0; taskdone/developer/TASK-036.md.
+Reviewer replayed8ordinaryDockercontrols and221focusedtests; source/Bash/Ruff
+checks pass. Existing Linux report artifact becomes visible independently of
+latecleanup in the qualified model. ActualGitHubsignals, historicalstub creation
+and innerLinuxcause remainUNKNOWN. No native/inference/newCI/push by developer.
+TASK035accepted879d344d/source8e3991de: onlyclosedCLIerrorenum; no Macbehaviorfix.
+TASK033stillincomplete aftertwofullsame-d308passes andthirdMacfailure/Linux
+managercancellation. Awaitmanagercoherentcandidate/CIassignment; no dispatch or
+source/pin/config edits authorized independently. LICENSEfac6... preserved.
+This acceptance-only handoff update is left unstaged for manager's next coherent
+metadata commit; it changes no reviewed source and performs no index mutation.
+Earlierhandoffsectionsbelowarehistorical.
+
 # CURRENT: TASK-036 sourcec1d7793f submitted to original reviewer/1
 
 Baselineprobecheckpointf95067b0 ordinaryDocker demonstrates late-copy modeledgap;

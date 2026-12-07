@@ -1,0 +1,20 @@
+{
+  "mode": "failure",
+  "outer_exit": 1,
+  "report": {
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 7
+  },
+  "nested_finish_exit": 1,
+  "owned_container_removed": true,
+  "initial_host_report": {
+    "result": "incomplete",
+    "case": "ordinary-control",
+    "phase": "ready"
+  },
+  "workflow_ref": "working-tree",
+  "workflow_step_sha256": "ba1ce2b71483bc67f51425514fec9320911c62ec6cae72b5f410f7d765d0a084"
+}

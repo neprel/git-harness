@@ -1,0 +1,19 @@
+{
+  "base": "9b942f89f7ecb79cf9bf9d2a26a4cd9f1907cda2",
+  "only_existing_reports_directory_permission_command_changed": true,
+  "undoing_permission_line_and_comment_recovers_entire_workflow": true,
+  "docker_create_arguments_byte_identical": true,
+  "bash_syntax_pass": true,
+  "cached_image": "sha256:e969475ffb5e6d3f569f151df3be446a00e02873f714d9777d6b95260900735f",
+  "cached_image_config_user": null,
+  "controlled_writer_uid_measured": 0,
+  "historical_ci_uid_mode_measured": false,
+  "linux_daemon": "linux",
+  "owned_containers_remaining": 0,
+  "owned_volumes_remaining": 0,
+  "workflow_sha256": "8e3b537037514319c459ade77dae6eb5c505ddf4f717fab3b9d548974972df56",
+  "probe_sha256": "94c9a5fd03c86fbad3322ed62b88b38a2c0377035c09a54551c6221525dce24f",
+  "actual_workflow_preparation_replayed": true,
+  "directory_owner_readback_verified": true,
+  "source_commit": "ee52449f"
+}
