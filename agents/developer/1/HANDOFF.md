@@ -1,3 +1,32 @@
+# CURRENT: TASK-032 submitted to original independent review, sourcef25a2bf2
+
+Developer/1 samecurrentthread01a21d03-3f19-7911-80e5-44e8b2cc77cd.
+Tasktasks/review/reviewer/1/TASK-032.md originalreviewer1. Minimal2testfiles:
+_run_traced reusesexistingProcesses.capture regularfiles/rootwait/ownedcleanup;
+strace-f argvASTEXACTaa41, no-D/tracerbroker/PIDcensus/newtimers/framework.
+Auditafteractualspawn retained; prelaunchFileNotFound/spoolPermission notmasked
+(owned.children guard). Exactreturned0/7/-9/stdout/stderr preserved.
+RealordinaryLinux: healthytracer/root0AND7 stillwaitshelddescendant untilrelease;
+DIFFERENTactualtracer-9death leavesPIPEholder; oldhelperpendinguntilmanualrelease,
+correctedreturns-9+bytes/cleanup withoutmanualrelease. No historicalcauseclaim.
+Oneearlyprobe incorrectlyrequiredinstantchilddeathafterreturn andFAILED;
+retainedraw/source, correctedprobeawaitspositivePID/birthended/no deadline.
+
+FinalMac67focusedP1.76/Linux66P1Darwindeselected.43; realordinaryloopback0/7PASS,
+nonloopback0/7refused/existingIPv4IPv6DNSdenialsPASS. Ruffformatdiff/mapPASS.
+ACTUALcollection4840Mac/4834Linux; notfullruntestclaim, Native12selectionunchanged.
+Probeprobes/TASK-032 README/sourcehashidentities/rawprograms/logs. Old-Dread-only
+experimentREJECTED, neverlanded. Alltask032ordinarycontainersremoved/absence
+verified; cachedimagee969/toolskept. NoNative/paidinference/CIretry/push/pub or
+runtime/version/deps/workflow/ownerstatechanges. LICENSEfac6/peerdata preserved.
+
+TASK031accepted7b88223f/5028source(waitsameoriginalDarwinworkerexitNone), pending
+manager-selectednextcoherentCI includes031+032 AFTERoriginalwholeacceptance.
+Historical477756Agywait/477886OCwait innercausesUNKNOWN, alive-controllerwaitsNOT
+claimedfixed. Notifycurrentmanager01a21d03-2e07-7d80-91ac-a4ee0cfc3481 onreview.
+No activeimplementation/extraNativeauthorized. Correctconfirmedreviewfindings
+thenreturnoriginalreviewer01a220e2-cf30-7a21-bd3d-cc2b16bdf087. Earlierhistorical.
+
 # CURRENT: TASK-031 independently accepted7b88223f; ordinarytracedroot proof ready
 
 Originalreviewer accepted source5028b8a2/submission3f3a735a, all4ACverified;
