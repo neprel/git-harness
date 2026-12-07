@@ -2492,3 +2492,44 @@ I/O/processproof andminimalcorrection, no newframework/timers/guessing/native
 matrix. No nextCI untilcoherentreview/usefulLinuxdiagnosticdisposition.
 OwnerAGENTS/LICENSE/supervisoruntrackedfiles intact; allpastsourceacceptance
 andfailedCI preserved.
+
+
+### TASK032 common tracer proof and limit
+
+Developerordinaryrealstrace control(noNative) shows FAILEDcontrollerroot7 exits
+whileknownchildheldalive; tracer/helper remainpendinguntilchildrelease, then7.
+No sourcepatchyet. ThisdoesNOTestablishhistoricalCIrootexit; followingdescendants
+onSUCCESS is intentionalnetworkauditsemantics. Managerclarifiedtask: assess
+failed-root inabilitytoreachownedERRORcleanup/status, preservecompleteaudit/
+normalnativeexit/no forcedsuccess. Do notshortcutsuccessfuldescendants or
+rearchitectsolelyroot!=tracer. Originalreviewerassessmentremainsindependent.
+No activeCI/nativejob; nextCIheldpendingcoherentreview/usefulLinuxdisposition.
+
+
+### TASK032 KISS steering — no new tracer architecture
+
+Developer verified-Dordinaryprocess behavior but proposedfailure-onlykernel
+TracerPid enumeration/signaling/drainprototype. ManagerSTOPPEDbefore anyrepo
+implementation: unneedednewdaemon/processidentityinfrastructure whileCIinner
+causeunknown; priorminimalitydirectiveexcludedit. Revieweragreestracefollowing
+isintentional/root!=tracer alone notdefect. Correcteduserwording accordingly.
+Current allowed direction: independentlyprove already-exitedTRACER+PIPEEOF
+blocking cleanup and reuseexistingProcesses.capture, OR smallestcontentfree
+currentstage/rootstate observation inexistingreports. No newframework/native
+replay/CI untilcoherentreview/usefulLinuxdisposition.
+
+
+### TASK032 accepted; coherent031+032 CI selected
+
+Wholeacceptance51e8a1a0/sourcef25a2bf2/submit9211200e. ExistingProcesses.capture
+reusedforalready-exitedTRACER+PIPEEOFerrorpath, unchangedstrace-f topology/audit;
+no-D/newPIDbroker/census/deadlines. Independent67Mac/66Linux+1DarwindeselP;
+realordinarytracer-9exactbytes/errorcleanupvsoldblocked, healthyroot0/7 full
+naturaldescendantlifetime+positive/negativeauditP. Originalprelauncherrors
+preserved; artifacts/hashes/argvAST verified/noNative/containersremoved.
+TASK031 source5028b8a2 accepted7b88223f includedsamependingpush. Runtime/version/
+workflows/deps unchanged; all32tasksDONE. HistoricalLinuxcausesUNKNOWN,
+alive-controllerwaitsnotclaimedfixed.
+ManagernextONEreviewedcoherentmainpush; expected4840Mac4834Linux/Native12each.
+AgentsobserveSAMEautomaticrun; minimalexistingreports/no rawpipeline/extra
+Native/retry/publish. OwnerAGENTS/LICENSE/supervisoruntrackedfiles untouched.

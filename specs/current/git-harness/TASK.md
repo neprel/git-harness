@@ -16,11 +16,13 @@ against the code, actual parser/help and isolated tests;
 no product behavior or release version changed in this documentation update.
 TASK-030 is independently accepted at d616b43a for controlled Claude fixture
 time and failure on known early Antigravity exit. The historical CI47775672633
-inner cause remains unknown; the narrow native reproduction passed. All 30 tasks
-were done at that point. TASK-031 is independently accepted at 7b88223f for
+inner cause remains unknown; the narrow native reproduction passed.
+TASK-031 is independently accepted at 7b88223f for
 waiting on the original Darwin worker exit without instantaneous ordering.
-TASK-032 is assigned to diagnose the still-unexplained Linux controller/capture
-waits using existing functional test requirements.
+TASK-032 is independently accepted at 51e8a1a0 for an exited-tracer/stdio error
+capture correction using the existing helper. Both historical Linux inner causes
+remain unknown; healthy-controller waits are not claimed fixed. All 32 tasks are
+done. A normal CI push verifies the coherent accepted fixture changes.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 
