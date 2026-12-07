@@ -10,9 +10,10 @@ TASK-028 accepts Linux/macOS parity in its recorded pins and modes. CHANGE-010
 and CHANGE-011 are synchronized and archived. Earlier evidence retains its
 original scope; no universal native pairwise support claim is added.
 
-Post-release TASK-029 is assigned to developer/1 for a code-verified CLI reference
-and documentation corrections requested by the owner on 2026-12-07. It changes
-documentation only and requires independent reviewer/1 acceptance.
+Post-release TASK-029 is independently accepted at 18b15841: the
+[CLI reference](../../../works/docs/cli.md) and related documentation were verified
+against the code, actual parser/help and isolated tests. All 29 tasks are done;
+no product behavior or release version changed in this documentation update.
 
 Task dependency metadata is authoritative. This graph is a derived planning view. Use parallel work only in isolated checkouts.
 

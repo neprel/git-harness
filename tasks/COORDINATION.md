@@ -1,12 +1,12 @@
 # Git Harness coordination
 
-Manager: manager/1. Updated: 2026-11-29.
+Manager: manager/1. Updated: 2026-12-07.
 
 ## Current coordination — 2026-12-07
 
-TASK-029 is assigned to developer/1 for the owner-requested code-verified CLI
-documentation update; reviewer/1 independently reviews it. All 28 release tasks
-are done and 1.0.0 is published. Current task files and current specifications
+TASK-029 is independently accepted at 18b15841 for the owner-requested
+code-verified CLI documentation update. All 29 tasks are done; work/review queues
+are empty and 1.0.0 remains published. Current task files and current specifications
 are authoritative. Earlier coordination entries below are historical and do not
 reopen completed work or override current platform/publication requirements.
 

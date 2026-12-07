@@ -2413,3 +2413,19 @@ sourceaccurate root/subcommandoptions, quiet/JSON scope, stdin exclusivity,
 GCscope/selectorconflicts/runpreview semantics flaggedtoexecutor.
 OwnerAGENTS/LICENSE/untrackedchanges untouched. Do not publishnewversion as part
 ofdocs-onlyrequest. Continue untildocsaccepted, no fullnativeCIneeded.
+
+
+### TASK-029 COMPLETE — code-verified CLI documentation
+
+Owner-requested documentation accepted18b15841, sourceb8eda62c; TASK029 atomically
+in done/developer/all7ACverified. New works/docs/cli.md covers all10commands,
+parameters/defaults/units/pathscope/JSON/errors/exitactions/lifecycle/agentflow.
+BothREADMEslinkit; relatedguides correctobsoletefoundation/nativeMac/install
+claimswithactualpin/mode/losslimits. Runtime/tests/scripts/workflows/deps unchanged.
+Developer471PASS/no-cov, reviewer471PASS25.48s; publicflags/aliases/24examples/
+14isolatedhelp-version-prime/66localrefs independentlychecked. No realnative
+clients/configstate/inference/publication involved. Earlier subsetcoverage
+thresholdfailure qualified inprobe; not a fullsuite/nativeclaim.
+Currentplan/COORDINATIONclosed; all29tasksDONE/no actionablequeues. Finaldocs
+closurepush to main remains before ownercompletionreport; no newrelease needed.
+OwnerAGENTS/LICENSE/untrackedfiles remain untouched.
