@@ -1,0 +1,196 @@
+{
+  "reviewer": "reviewer/1",
+  "task": "TASK-033",
+  "run": {
+    "conclusion": "cancelled",
+    "created_at": "2026-12-07T10:26:02Z",
+    "event": "push",
+    "head_sha": "06d8973abfbda1557159a886f051f43cc6a3a3ce",
+    "html_url": "https://github.com/neprel/git-harness/actions/runs/47800092025",
+    "id": 47800092025,
+    "run_attempt": 1,
+    "status": "completed",
+    "updated_at": "2026-12-07T10:53:12Z"
+  },
+  "series_successes": 0,
+  "candidate_result": "not eligible; macOS native failed",
+  "portable_reports": [
+    {
+      "artifact": "portable-macos-15-intel-3.11-1",
+      "tests": 4840,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.61320754716981,
+      "commit": "06d8973abfbda1557159a886f051f43cc6a3a3ce"
+    },
+    {
+      "artifact": "portable-macos-15-intel-3.12-1",
+      "tests": 4840,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.61320754716981,
+      "commit": "06d8973abfbda1557159a886f051f43cc6a3a3ce"
+    },
+    {
+      "artifact": "portable-macos-15-intel-3.13-1",
+      "tests": 4840,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.63134978229319,
+      "commit": "06d8973abfbda1557159a886f051f43cc6a3a3ce"
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.11-1",
+      "tests": 4834,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.68577648766328,
+      "commit": "06d8973abfbda1557159a886f051f43cc6a3a3ce"
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.12-1",
+      "tests": 4834,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.68577648766328,
+      "commit": "06d8973abfbda1557159a886f051f43cc6a3a3ce"
+    },
+    {
+      "artifact": "portable-ubuntu-latest-3.13-1",
+      "tests": 4834,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.70391872278665,
+      "commit": "06d8973abfbda1557159a886f051f43cc6a3a3ce"
+    }
+  ],
+  "macos_native_reports": [
+    {
+      "report": "macos-native-acceptance-antigravity.json",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    {
+      "report": "macos-native-acceptance-claude.json",
+      "tests": 3,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 1
+    },
+    {
+      "report": "macos-native-acceptance-codex.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    {
+      "report": "macos-native-acceptance-cycle.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    {
+      "report": "macos-native-acceptance-opencode.json",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    },
+    {
+      "report": "macos-native-acceptance-pi.json",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit": 0
+    }
+  ],
+  "failure": {
+    "case": "claude-channels",
+    "error_file": "channel_controller.py",
+    "error_line": 457,
+    "caller_line": 866,
+    "operation": "first Core check --json before timer/message",
+    "actual_cli_exit": "not retained in public report",
+    "cause": "unknown; no inference from metadata snapshot"
+  },
+  "linux": "cancelled; no reviewer raw fetch/inner-stage claim",
+  "cache": "/tmp/task032-review-ci-47800092025",
+  "evidence": {
+    "/tmp/task032-review-ci-47800092025/portable-macos-15-intel-3.11-1/portable.json": {
+      "bytes": 164,
+      "sha256": "9a3029acfd05c8ac075b83938ad1583125fc0b3f56e4c2881697247a597633b3"
+    },
+    "/tmp/task032-review-ci-47800092025/portable-macos-15-intel-3.12-1/portable.json": {
+      "bytes": 164,
+      "sha256": "9a3029acfd05c8ac075b83938ad1583125fc0b3f56e4c2881697247a597633b3"
+    },
+    "/tmp/task032-review-ci-47800092025/portable-macos-15-intel-3.13-1/portable.json": {
+      "bytes": 164,
+      "sha256": "88157e6102d07b510247d00d8f5055a953f66327c37fac526b65c5ad16a58f5a"
+    },
+    "/tmp/task032-review-ci-47800092025/portable-ubuntu-latest-3.11-1/portable.json": {
+      "bytes": 164,
+      "sha256": "7e012084a6ef12cd495f368dce6aa8a3ea7052dbaa5d9186d9f683d14c216937"
+    },
+    "/tmp/task032-review-ci-47800092025/portable-ubuntu-latest-3.12-1/portable.json": {
+      "bytes": 164,
+      "sha256": "7e012084a6ef12cd495f368dce6aa8a3ea7052dbaa5d9186d9f683d14c216937"
+    },
+    "/tmp/task032-review-ci-47800092025/portable-ubuntu-latest-3.13-1/portable.json": {
+      "bytes": 164,
+      "sha256": "a24b42314aa11dad14002da3b4c96199aaa3379ddc92b1bd36d0e041a0dfca64"
+    },
+    "/tmp/task032-review-ci-47800092025/macos-native-acceptance-all-1/macos-native-acceptance-antigravity.json": {
+      "bytes": 924,
+      "sha256": "91f61d5e8952dce39a5e4e6b63559eb064c7d38274f0279f66a5e91c5c1a33e3"
+    },
+    "/tmp/task032-review-ci-47800092025/macos-native-acceptance-all-1/macos-native-acceptance-claude.json": {
+      "bytes": 3851,
+      "sha256": "072dd2a9c121b849c166a9ea97a5d8e551e28b90e1d77005d0fde45c3779e819"
+    },
+    "/tmp/task032-review-ci-47800092025/macos-native-acceptance-all-1/macos-native-acceptance-codex.json": {
+      "bytes": 671,
+      "sha256": "a06023cfa250d680e3767baac375ed61a03d6dafee8bac6602fac885b5e07719"
+    },
+    "/tmp/task032-review-ci-47800092025/macos-native-acceptance-all-1/macos-native-acceptance-cycle.json": {
+      "bytes": 1354,
+      "sha256": "51b5d3ae4ee997f48c7bd5b4e9b68ef0d78abade448f9e664d8922db2bd28b8a"
+    },
+    "/tmp/task032-review-ci-47800092025/macos-native-acceptance-all-1/macos-native-acceptance-opencode.json": {
+      "bytes": 673,
+      "sha256": "834b25cee49505f0c6989da150efe7eae5de0a758a2de9178794eee6d253bbe9"
+    },
+    "/tmp/task032-review-ci-47800092025/macos-native-acceptance-all-1/macos-native-acceptance-pi.json": {
+      "bytes": 667,
+      "sha256": "f1607e6f5553a0c5338b9db0f3fab522bfa847c9de87174691f367fc9611ec47"
+    },
+    "/tmp/task032-review-ci-47800092025-macos-native.log": {
+      "bytes": 41949,
+      "sha256": "65b2fa72651b5fc4d7eb9ee4583d84b25d42f0dedae40dcbe808b759a0be38e4"
+    }
+  },
+  "actions": "Standard same-run gh watch; only existing reports and failed Mac log fetched. No dispatch/push/native client/retry/cancel.",
+  "job_outcomes": {
+    "success": 11,
+    "failure": 1,
+    "cancelled": 1
+  },
+  "cancellation_operator": "pending executor confirmation",
+  "watcher": "standard gh watch exited1; no observer remains"
+}
