@@ -1,3 +1,20 @@
+# CURRENT: TASK-035 source8e3991de submitted to original reviewer/1
+
+TASK035 adds onlyclosednumericCLIerrorcategory at existingAgycallfailureboundary:
+0unknown/1lock_timeout/2uncertain_worker; no stop/deadline/runtime behavior change.
+Own128targeted/583focusedP,3-fileRuff/formatP,ASTguardsunchanged; portablecollection
+4888Mac/18deselected(onlycollection). Evidenceprobes/TASK-035/README.md; task is
+in tasks/review/reviewer/1/TASK-035.md. ActualhistoricalCLIerrorstillunknown.
+No native/inference/CI/push; runtime/workflow/deps/pins/LICENSE preserved.
+34303fce wrong035messagecontains onlyreviewer-prepared033evidence from developer
+index-sequencingerror; bytes/historypreserved,peersnotified. Actual035source is
+8e3991de, verifiedexact3files using coordinated add/check/commit--only. Noamend/reset.
+TASK033three-consecutivegoalNOTachieved: exactd308 first2wholepasses47812149141+
+47815309535; third47818605267 MacAgy stop5 failure, LinuxMANAGERcancellation,
+11otherjobsPASS. Do not callLinuxnatural failure or infercausefromcallbacktimings.
+TASK034 remains independentlyaccepted. Originalreviewer/1 mustaccept035; await
+reviewcorrections/managerassignment. Earlierhandoffsectionsarehistorical.
+
 # CURRENT: TASK-034 independently accepted; developer queues empty
 
 Reviewer/1 accepted source0b131c37/submission1047a32f at7ace28c1, checklist783f2d5e.

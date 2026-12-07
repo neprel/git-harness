@@ -26,15 +26,15 @@ budget/lock observations do not establish the stop CLI error or its cause.
 
 ## Acceptance criteria
 
-- [ ] Project the actual known CLI error category from the already captured
+- [x] Project the actual known CLI error category from the already captured
   stderr at the existing Antigravity call() failure boundary into existing
   closed numeric failure facts. Reuse the existing reporting path; unknown or
   malformed input remains unknown. No raw output, paths, transcripts or new
   collection framework/artifact type.
-- [ ] Verify the actual call boundary distinguishes lock_timeout and
+- [x] Verify the actual call boundary distinguishes lock_timeout and
   uncertain_worker despite identical exit 5, with meaningful unknown/private
   input controls. Preserve original failure, exit code, assertions and privacy.
-- [ ] Preserve intentional stopping immediately after acknowledged timer
+- [x] Preserve intentional stopping immediately after acknowledged timer
   delivery before unavailable/unknown/busy probe; do not await idle, retry stop
   or message, increase deadlines, weaken functional oracles or change runtime,
   public interfaces, workflow, dependencies or native pins.
@@ -53,3 +53,32 @@ the observed Mac failure and does not establish a Linux inner cause.
 ## Review
 
 Assigned reviewer/1. Independently verify narrow scope and existing assertions.
+
+
+### Developer execution
+
+Source `8e3991de`; staged and committed path sets verified as the three owned files. Existing call() failure observer
+adds only bounded command_error_code enum:0unknown/1lock_timeout/2uncertain_worker.
+Requires actual exit5, one bounded stderr line, exact known prefix and nonblank
+message. Malformed/unknown/private/oversized/ambiguous/wrong-exit controls remain
+unknown; original result, assertion, raised exception and CLI arguments remain.
+Existing numeric record_failure path retains the category without raw output.
+
+Verification:128 boundary/protocol controls pass;583 focused Antigravity/isolation/
+incomplete-report tests pass; three-file lint/format and git diff checks pass.
+AST comparison against exactd308 verifies all non-call controller logic and original
+call subprocess/assert/return logic unchanged. Portable collection4888selected,
+18native deselected; collection is not execution or a coverage claim. See
+[executor evidence](../../../../probes/TASK-035/README.md) for red/green logs,
+source hashes and qualified historical observations.
+
+No native client, inference, CI dispatch/push/runtime/workflow/dependency/pin or
+LICENSE change. Intentional pre-probe stop and all functional assertions remain.
+Original exact stop category stays unknown; this is not a behavioral fix. Two
+prior full CI successes and third Mac failure/Linux manager cancellation remain
+separate. Original reviewer/1 must independently accept; no self-approval.
+
+Shared-index provenance:34303fce contains reviewer-prepared TASK033 evidence,
+not TASK035 source, despite its mistaken message. Developer's failed add was
+followed by an unguarded commit; peer bytes/history are preserved and all peers
+notified. Correct source submission uses exact --only paths in checked steps.

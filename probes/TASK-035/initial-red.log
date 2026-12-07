@@ -1,0 +1,351 @@
+FFFFFFFFFFFFFF.                                                          [100%]
+=================================== FAILURES ===================================
+_ test_actual_stop_boundary_distinguishes_equal_exit_five_and_retains_closed_fact[lock_timeout-1] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3843/test_actual_stop_boundary_dist0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1083a4d60>
+code = 'lock_timeout', expected = 1
+
+    @pytest.mark.parametrize("code,expected", [("lock_timeout", 1), ("uncertain_worker", 2)])
+    def test_actual_stop_boundary_distinguishes_equal_exit_five_and_retains_closed_fact(
+        tmp_path, monkeypatch, code, expected
+    ):
+        result = subprocess.CompletedProcess([], 5, "PRIVATE_STDOUT", code + ": PRIVATE_DETAIL\n")
+        run = Mock(return_value=result)
+        monkeypatch.setattr(controller.subprocess, "run", run)
+        clock = iter([10.0, 10.25])
+        monkeypatch.setattr(controller.time, "monotonic", lambda: next(clock))
+        arguments = ["stop", "--timer", "PRIVATE_ID", "--timeout", "3s"]
+        with pytest.raises(AssertionError, match="public command failed: stop") as caught:
+            controller.call(tmp_path, {}, arguments)
+        observation = caught.value.observation
+>       assert observation == {
+            "failed_command": "stop", "command_returncode": 5, "command_elapsed_ms": 250,
+            "command_timeout": False, "command_status": 0, "command_reason": 0,
+            "command_error_code": expected,
+        }
+E       AssertionError: assert {'failed_comm...': False, ...} == {'failed_comm...': False, ...}
+E         
+E         Omitting 6 identical items, use -vv to show
+E         Right contains 1 more item:
+E         {'command_error_code': 1}
+E         Use -v to get more diff
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_cli_error_facts.py:26: AssertionError
+_ test_actual_stop_boundary_distinguishes_equal_exit_five_and_retains_closed_fact[uncertain_worker-2] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3843/test_actual_stop_boundary_dist1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x107906650>
+code = 'uncertain_worker', expected = 2
+
+    @pytest.mark.parametrize("code,expected", [("lock_timeout", 1), ("uncertain_worker", 2)])
+    def test_actual_stop_boundary_distinguishes_equal_exit_five_and_retains_closed_fact(
+        tmp_path, monkeypatch, code, expected
+    ):
+        result = subprocess.CompletedProcess([], 5, "PRIVATE_STDOUT", code + ": PRIVATE_DETAIL\n")
+        run = Mock(return_value=result)
+        monkeypatch.setattr(controller.subprocess, "run", run)
+        clock = iter([10.0, 10.25])
+        monkeypatch.setattr(controller.time, "monotonic", lambda: next(clock))
+        arguments = ["stop", "--timer", "PRIVATE_ID", "--timeout", "3s"]
+        with pytest.raises(AssertionError, match="public command failed: stop") as caught:
+            controller.call(tmp_path, {}, arguments)
+        observation = caught.value.observation
+>       assert observation == {
+            "failed_command": "stop", "command_returncode": 5, "command_elapsed_ms": 250,
+            "command_timeout": False, "command_status": 0, "command_reason": 0,
+            "command_error_code": expected,
+        }
+E       AssertionError: assert {'failed_comm...': False, ...} == {'failed_comm...': False, ...}
+E         
+E         Omitting 6 identical items, use -vv to show
+E         Right contains 1 more item:
+E         {'command_error_code': 2}
+E         Use -v to get more diff
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_cli_error_facts.py:26: AssertionError
+________ test_unknown_or_malformed_errors_remain_unknown_and_private[] _________
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3843/test_unknown_or_malformed_erro0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x108367bf0>
+stderr = ''
+
+    @pytest.mark.parametrize("stderr", [
+        "", "PRIVATE", "PRIVATE_CODE: PRIVATE_DETAIL", "lock_timeout:", "lock_timeout: ",
+        "lock_timeout: \t", "lock_timeout PRIVATE_DETAIL", "PRIVATE lock_timeout: PRIVATE_DETAIL",
+        "lock_timeout: PRIVATE\nuncertain_worker: PRIVATE\n", "lock_timeout: PRIVATE\nPRIVATE",
+        "lock_timeout: " + "PRIVATE" * 11000,
+    ])
+    def test_unknown_or_malformed_errors_remain_unknown_and_private(tmp_path, monkeypatch, stderr):
+        result = subprocess.CompletedProcess([], 5, "uncertain_worker: PRIVATE_STDOUT", stderr)
+        run = Mock(return_value=result)
+        monkeypatch.setattr(controller.subprocess, "run", run)
+        with pytest.raises(AssertionError, match="public command failed: stop") as caught:
+            controller.call(tmp_path, {}, ["stop", "--timer", "PRIVATE_ID"])
+>       assert caught.value.observation["command_error_code"] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'command_error_code'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_cli_error_facts.py:54: KeyError
+_____ test_unknown_or_malformed_errors_remain_unknown_and_private[PRIVATE] _____
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3843/test_unknown_or_malformed_erro1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x108356be0>
+stderr = 'PRIVATE'
+
+    @pytest.mark.parametrize("stderr", [
+        "", "PRIVATE", "PRIVATE_CODE: PRIVATE_DETAIL", "lock_timeout:", "lock_timeout: ",
+        "lock_timeout: \t", "lock_timeout PRIVATE_DETAIL", "PRIVATE lock_timeout: PRIVATE_DETAIL",
+        "lock_timeout: PRIVATE\nuncertain_worker: PRIVATE\n", "lock_timeout: PRIVATE\nPRIVATE",
+        "lock_timeout: " + "PRIVATE" * 11000,
+    ])
+    def test_unknown_or_malformed_errors_remain_unknown_and_private(tmp_path, monkeypatch, stderr):
+        result = subprocess.CompletedProcess([], 5, "uncertain_worker: PRIVATE_STDOUT", stderr)
+        run = Mock(return_value=result)
+        monkeypatch.setattr(controller.subprocess, "run", run)
+        with pytest.raises(AssertionError, match="public command failed: stop") as caught:
+            controller.call(tmp_path, {}, ["stop", "--timer", "PRIVATE_ID"])
+>       assert caught.value.observation["command_error_code"] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'command_error_code'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_cli_error_facts.py:54: KeyError
+_ test_unknown_or_malformed_errors_remain_unknown_and_private[PRIVATE_CODE: PRIVATE_DETAIL] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3843/test_unknown_or_malformed_erro2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x108357350>
+stderr = 'PRIVATE_CODE: PRIVATE_DETAIL'
+
+    @pytest.mark.parametrize("stderr", [
+        "", "PRIVATE", "PRIVATE_CODE: PRIVATE_DETAIL", "lock_timeout:", "lock_timeout: ",
+        "lock_timeout: \t", "lock_timeout PRIVATE_DETAIL", "PRIVATE lock_timeout: PRIVATE_DETAIL",
+        "lock_timeout: PRIVATE\nuncertain_worker: PRIVATE\n", "lock_timeout: PRIVATE\nPRIVATE",
+        "lock_timeout: " + "PRIVATE" * 11000,
+    ])
+    def test_unknown_or_malformed_errors_remain_unknown_and_private(tmp_path, monkeypatch, stderr):
+        result = subprocess.CompletedProcess([], 5, "uncertain_worker: PRIVATE_STDOUT", stderr)
+        run = Mock(return_value=result)
+        monkeypatch.setattr(controller.subprocess, "run", run)
+        with pytest.raises(AssertionError, match="public command failed: stop") as caught:
+            controller.call(tmp_path, {}, ["stop", "--timer", "PRIVATE_ID"])
+>       assert caught.value.observation["command_error_code"] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'command_error_code'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_cli_error_facts.py:54: KeyError
+__ test_unknown_or_malformed_errors_remain_unknown_and_private[lock_timeout:] __
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3843/test_unknown_or_malformed_erro3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1083bd450>
+stderr = 'lock_timeout:'
+
+    @pytest.mark.parametrize("stderr", [
+        "", "PRIVATE", "PRIVATE_CODE: PRIVATE_DETAIL", "lock_timeout:", "lock_timeout: ",
+        "lock_timeout: \t", "lock_timeout PRIVATE_DETAIL", "PRIVATE lock_timeout: PRIVATE_DETAIL",
+        "lock_timeout: PRIVATE\nuncertain_worker: PRIVATE\n", "lock_timeout: PRIVATE\nPRIVATE",
+        "lock_timeout: " + "PRIVATE" * 11000,
+    ])
+    def test_unknown_or_malformed_errors_remain_unknown_and_private(tmp_path, monkeypatch, stderr):
+        result = subprocess.CompletedProcess([], 5, "uncertain_worker: PRIVATE_STDOUT", stderr)
+        run = Mock(return_value=result)
+        monkeypatch.setattr(controller.subprocess, "run", run)
+        with pytest.raises(AssertionError, match="public command failed: stop") as caught:
+            controller.call(tmp_path, {}, ["stop", "--timer", "PRIVATE_ID"])
+>       assert caught.value.observation["command_error_code"] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'command_error_code'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_cli_error_facts.py:54: KeyError
+_ test_unknown_or_malformed_errors_remain_unknown_and_private[lock_timeout: ] __
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3843/test_unknown_or_malformed_erro4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1083bcb50>
+stderr = 'lock_timeout: '
+
+    @pytest.mark.parametrize("stderr", [
+        "", "PRIVATE", "PRIVATE_CODE: PRIVATE_DETAIL", "lock_timeout:", "lock_timeout: ",
+        "lock_timeout: \t", "lock_timeout PRIVATE_DETAIL", "PRIVATE lock_timeout: PRIVATE_DETAIL",
+        "lock_timeout: PRIVATE\nuncertain_worker: PRIVATE\n", "lock_timeout: PRIVATE\nPRIVATE",
+        "lock_timeout: " + "PRIVATE" * 11000,
+    ])
+    def test_unknown_or_malformed_errors_remain_unknown_and_private(tmp_path, monkeypatch, stderr):
+        result = subprocess.CompletedProcess([], 5, "uncertain_worker: PRIVATE_STDOUT", stderr)
+        run = Mock(return_value=result)
+        monkeypatch.setattr(controller.subprocess, "run", run)
+        with pytest.raises(AssertionError, match="public command failed: stop") as caught:
+            controller.call(tmp_path, {}, ["stop", "--timer", "PRIVATE_ID"])
+>       assert caught.value.observation["command_error_code"] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'command_error_code'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_cli_error_facts.py:54: KeyError
+_ test_unknown_or_malformed_errors_remain_unknown_and_private[lock_timeout: \t] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3843/test_unknown_or_malformed_erro5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x108345e50>
+stderr = 'lock_timeout: \t'
+
+    @pytest.mark.parametrize("stderr", [
+        "", "PRIVATE", "PRIVATE_CODE: PRIVATE_DETAIL", "lock_timeout:", "lock_timeout: ",
+        "lock_timeout: \t", "lock_timeout PRIVATE_DETAIL", "PRIVATE lock_timeout: PRIVATE_DETAIL",
+        "lock_timeout: PRIVATE\nuncertain_worker: PRIVATE\n", "lock_timeout: PRIVATE\nPRIVATE",
+        "lock_timeout: " + "PRIVATE" * 11000,
+    ])
+    def test_unknown_or_malformed_errors_remain_unknown_and_private(tmp_path, monkeypatch, stderr):
+        result = subprocess.CompletedProcess([], 5, "uncertain_worker: PRIVATE_STDOUT", stderr)
+        run = Mock(return_value=result)
+        monkeypatch.setattr(controller.subprocess, "run", run)
+        with pytest.raises(AssertionError, match="public command failed: stop") as caught:
+            controller.call(tmp_path, {}, ["stop", "--timer", "PRIVATE_ID"])
+>       assert caught.value.observation["command_error_code"] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'command_error_code'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_cli_error_facts.py:54: KeyError
+_ test_unknown_or_malformed_errors_remain_unknown_and_private[lock_timeout PRIVATE_DETAIL] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3843/test_unknown_or_malformed_erro6')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x107a463f0>
+stderr = 'lock_timeout PRIVATE_DETAIL'
+
+    @pytest.mark.parametrize("stderr", [
+        "", "PRIVATE", "PRIVATE_CODE: PRIVATE_DETAIL", "lock_timeout:", "lock_timeout: ",
+        "lock_timeout: \t", "lock_timeout PRIVATE_DETAIL", "PRIVATE lock_timeout: PRIVATE_DETAIL",
+        "lock_timeout: PRIVATE\nuncertain_worker: PRIVATE\n", "lock_timeout: PRIVATE\nPRIVATE",
+        "lock_timeout: " + "PRIVATE" * 11000,
+    ])
+    def test_unknown_or_malformed_errors_remain_unknown_and_private(tmp_path, monkeypatch, stderr):
+        result = subprocess.CompletedProcess([], 5, "uncertain_worker: PRIVATE_STDOUT", stderr)
+        run = Mock(return_value=result)
+        monkeypatch.setattr(controller.subprocess, "run", run)
+        with pytest.raises(AssertionError, match="public command failed: stop") as caught:
+            controller.call(tmp_path, {}, ["stop", "--timer", "PRIVATE_ID"])
+>       assert caught.value.observation["command_error_code"] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'command_error_code'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_cli_error_facts.py:54: KeyError
+_ test_unknown_or_malformed_errors_remain_unknown_and_private[PRIVATE lock_timeout: PRIVATE_DETAIL] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3843/test_unknown_or_malformed_erro7')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1084126d0>
+stderr = 'PRIVATE lock_timeout: PRIVATE_DETAIL'
+
+    @pytest.mark.parametrize("stderr", [
+        "", "PRIVATE", "PRIVATE_CODE: PRIVATE_DETAIL", "lock_timeout:", "lock_timeout: ",
+        "lock_timeout: \t", "lock_timeout PRIVATE_DETAIL", "PRIVATE lock_timeout: PRIVATE_DETAIL",
+        "lock_timeout: PRIVATE\nuncertain_worker: PRIVATE\n", "lock_timeout: PRIVATE\nPRIVATE",
+        "lock_timeout: " + "PRIVATE" * 11000,
+    ])
+    def test_unknown_or_malformed_errors_remain_unknown_and_private(tmp_path, monkeypatch, stderr):
+        result = subprocess.CompletedProcess([], 5, "uncertain_worker: PRIVATE_STDOUT", stderr)
+        run = Mock(return_value=result)
+        monkeypatch.setattr(controller.subprocess, "run", run)
+        with pytest.raises(AssertionError, match="public command failed: stop") as caught:
+            controller.call(tmp_path, {}, ["stop", "--timer", "PRIVATE_ID"])
+>       assert caught.value.observation["command_error_code"] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'command_error_code'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_cli_error_facts.py:54: KeyError
+_ test_unknown_or_malformed_errors_remain_unknown_and_private[lock_timeout: PRIVATE\nuncertain_worker: PRIVATE\n] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3843/test_unknown_or_malformed_erro8')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10835e970>
+stderr = 'lock_timeout: PRIVATE\nuncertain_worker: PRIVATE\n'
+
+    @pytest.mark.parametrize("stderr", [
+        "", "PRIVATE", "PRIVATE_CODE: PRIVATE_DETAIL", "lock_timeout:", "lock_timeout: ",
+        "lock_timeout: \t", "lock_timeout PRIVATE_DETAIL", "PRIVATE lock_timeout: PRIVATE_DETAIL",
+        "lock_timeout: PRIVATE\nuncertain_worker: PRIVATE\n", "lock_timeout: PRIVATE\nPRIVATE",
+        "lock_timeout: " + "PRIVATE" * 11000,
+    ])
+    def test_unknown_or_malformed_errors_remain_unknown_and_private(tmp_path, monkeypatch, stderr):
+        result = subprocess.CompletedProcess([], 5, "uncertain_worker: PRIVATE_STDOUT", stderr)
+        run = Mock(return_value=result)
+        monkeypatch.setattr(controller.subprocess, "run", run)
+        with pytest.raises(AssertionError, match="public command failed: stop") as caught:
+            controller.call(tmp_path, {}, ["stop", "--timer", "PRIVATE_ID"])
+>       assert caught.value.observation["command_error_code"] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'command_error_code'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_cli_error_facts.py:54: KeyError
+_ test_unknown_or_malformed_errors_remain_unknown_and_private[lock_timeout: PRIVATE\nPRIVATE] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3843/test_unknown_or_malformed_erro9')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10841c460>
+stderr = 'lock_timeout: PRIVATE\nPRIVATE'
+
+    @pytest.mark.parametrize("stderr", [
+        "", "PRIVATE", "PRIVATE_CODE: PRIVATE_DETAIL", "lock_timeout:", "lock_timeout: ",
+        "lock_timeout: \t", "lock_timeout PRIVATE_DETAIL", "PRIVATE lock_timeout: PRIVATE_DETAIL",
+        "lock_timeout: PRIVATE\nuncertain_worker: PRIVATE\n", "lock_timeout: PRIVATE\nPRIVATE",
+        "lock_timeout: " + "PRIVATE" * 11000,
+    ])
+    def test_unknown_or_malformed_errors_remain_unknown_and_private(tmp_path, monkeypatch, stderr):
+        result = subprocess.CompletedProcess([], 5, "uncertain_worker: PRIVATE_STDOUT", stderr)
+        run = Mock(return_value=result)
+        monkeypatch.setattr(controller.subprocess, "run", run)
+        with pytest.raises(AssertionError, match="public command failed: stop") as caught:
+            controller.call(tmp_path, {}, ["stop", "--timer", "PRIVATE_ID"])
+>       assert caught.value.observation["command_error_code"] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'command_error_code'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_cli_error_facts.py:54: KeyError
+____ test_unknown_or_malformed_errors_remain_unknown_and_private[stderr10] _____
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3843/test_unknown_or_malformed_erro10')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10829bd10>
+stderr = 'lock_timeout: PRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVA...RIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATEPRIVATE'
+
+    @pytest.mark.parametrize("stderr", [
+        "", "PRIVATE", "PRIVATE_CODE: PRIVATE_DETAIL", "lock_timeout:", "lock_timeout: ",
+        "lock_timeout: \t", "lock_timeout PRIVATE_DETAIL", "PRIVATE lock_timeout: PRIVATE_DETAIL",
+        "lock_timeout: PRIVATE\nuncertain_worker: PRIVATE\n", "lock_timeout: PRIVATE\nPRIVATE",
+        "lock_timeout: " + "PRIVATE" * 11000,
+    ])
+    def test_unknown_or_malformed_errors_remain_unknown_and_private(tmp_path, monkeypatch, stderr):
+        result = subprocess.CompletedProcess([], 5, "uncertain_worker: PRIVATE_STDOUT", stderr)
+        run = Mock(return_value=result)
+        monkeypatch.setattr(controller.subprocess, "run", run)
+        with pytest.raises(AssertionError, match="public command failed: stop") as caught:
+            controller.call(tmp_path, {}, ["stop", "--timer", "PRIVATE_ID"])
+>       assert caught.value.observation["command_error_code"] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'command_error_code'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_cli_error_facts.py:54: KeyError
+_________ test_known_prefix_with_wrong_exit_is_not_a_verified_category _________
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3843/test_known_prefix_with_wrong_e0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1084084d0>
+
+    def test_known_prefix_with_wrong_exit_is_not_a_verified_category(tmp_path, monkeypatch):
+        monkeypatch.setattr(controller.subprocess, "run", Mock(return_value=
+            subprocess.CompletedProcess([], 1, "PRIVATE", "lock_timeout: PRIVATE")))
+        with pytest.raises(AssertionError) as caught:
+            controller.call(tmp_path, {}, ["stop"])
+        assert caught.value.observation["command_returncode"] == 1
+>       assert caught.value.observation["command_error_code"] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'command_error_code'
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_cli_error_facts.py:66: KeyError
+=========================== short test summary info ============================
+FAILED tests/unit/test_antigravity_cli_error_facts.py::test_actual_stop_boundary_distinguishes_equal_exit_five_and_retains_closed_fact[lock_timeout-1]
+FAILED tests/unit/test_antigravity_cli_error_facts.py::test_actual_stop_boundary_distinguishes_equal_exit_five_and_retains_closed_fact[uncertain_worker-2]
+FAILED tests/unit/test_antigravity_cli_error_facts.py::test_unknown_or_malformed_errors_remain_unknown_and_private[]
+FAILED tests/unit/test_antigravity_cli_error_facts.py::test_unknown_or_malformed_errors_remain_unknown_and_private[PRIVATE]
+FAILED tests/unit/test_antigravity_cli_error_facts.py::test_unknown_or_malformed_errors_remain_unknown_and_private[PRIVATE_CODE: PRIVATE_DETAIL]
+FAILED tests/unit/test_antigravity_cli_error_facts.py::test_unknown_or_malformed_errors_remain_unknown_and_private[lock_timeout:]
+FAILED tests/unit/test_antigravity_cli_error_facts.py::test_unknown_or_malformed_errors_remain_unknown_and_private[lock_timeout: ]
+FAILED tests/unit/test_antigravity_cli_error_facts.py::test_unknown_or_malformed_errors_remain_unknown_and_private[lock_timeout: \t]
+FAILED tests/unit/test_antigravity_cli_error_facts.py::test_unknown_or_malformed_errors_remain_unknown_and_private[lock_timeout PRIVATE_DETAIL]
+FAILED tests/unit/test_antigravity_cli_error_facts.py::test_unknown_or_malformed_errors_remain_unknown_and_private[PRIVATE lock_timeout: PRIVATE_DETAIL]
+FAILED tests/unit/test_antigravity_cli_error_facts.py::test_unknown_or_malformed_errors_remain_unknown_and_private[lock_timeout: PRIVATE\nuncertain_worker: PRIVATE\n]
+FAILED tests/unit/test_antigravity_cli_error_facts.py::test_unknown_or_malformed_errors_remain_unknown_and_private[lock_timeout: PRIVATE\nPRIVATE]
+FAILED tests/unit/test_antigravity_cli_error_facts.py::test_unknown_or_malformed_errors_remain_unknown_and_private[stderr10]
+FAILED tests/unit/test_antigravity_cli_error_facts.py::test_known_prefix_with_wrong_exit_is_not_a_verified_category
+14 failed, 1 passed in 8.33s

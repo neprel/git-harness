@@ -1,0 +1,12 @@
+{
+  "base": "d308de764928a284c7435d96303e5241ff0cbcbe",
+  "non_call_ast_unchanged": true,
+  "original_subprocess_assert_return_unchanged": true,
+  "source_sha256": {
+    "tests/native/antigravity/controller.py": "54ec8d0eb992f4adfeb3ed58baa4a25318a38ceb6fc92ef8d7ca850f2f92c5ac",
+    "tests/unit/test_antigravity_acceptance_protocol.py": "160e89b0ef9da96e50c5eb4cf2eb83c47d5668a879f6963d2bb069b650ccbcb1",
+    "tests/unit/test_antigravity_cli_error_facts.py": "d2170e76bb27fc68120ea9d8643aa60cf67d39d5a77bc09cbb60e43b69d5b988"
+  },
+  "no_native_execution": true,
+  "source_commit": "8e3991de"
+}
