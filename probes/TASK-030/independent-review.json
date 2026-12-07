@@ -1,0 +1,93 @@
+{
+  "reviewer": "reviewer/1",
+  "result": "ACCEPTED",
+  "source": "63f5f5e6",
+  "submission": "ab3ca817",
+  "verification": "014b059e",
+  "independent_focused": {
+    "passed": 294,
+    "seconds": 8.56,
+    "ruff": "PASS"
+  },
+  "independent_old_source_reproduction": {
+    "failed": 4,
+    "passed": 2,
+    "result": "expected red, known terminal exit polled again"
+  },
+  "developer_full_results_hash_verified": {
+    "macos": {
+      "passed": 4836,
+      "deselected": 18,
+      "seconds": 117.46,
+      "coverage_percent": 90.95,
+      "exit": 0
+    },
+    "linux_complete_layout": {
+      "passed": 4830,
+      "deselected": 24,
+      "seconds": 128.49,
+      "coverage_percent": 90.96,
+      "exit": 0
+    },
+    "linux_incomplete_layout_preserved": {
+      "passed": 4825,
+      "failed": 5,
+      "deselected": 24,
+      "seconds": 134.32,
+      "coverage_percent": 90.96,
+      "exit": 1,
+      "cause": "developer omitted root workflows in native Dockerfile context"
+    }
+  },
+  "workflow_inputs_hash_verified": true,
+  "log_exports_equal_originals": true,
+  "native_capsule_equal_original": true,
+  "native_containers_absent_verified": true,
+  "historical_inner_ci_cause": "unknown/not reproduced",
+  "verified_files": {
+    "works/tests/unit/test_claude_channel.py": {
+      "bytes": 35032,
+      "sha256": "4d74f585eb10120f13d48c82da171b366e64353095d909e3238d8ed922c51802"
+    },
+    "works/tests/unit/test_antigravity_acceptance_protocol.py": {
+      "bytes": 49769,
+      "sha256": "500697f352e6b5d345c9875f943b811b0ff3ce3a412eb3777080e9019c2b89f1"
+    },
+    "works/tests/native/antigravity/controller.py": {
+      "bytes": 54010,
+      "sha256": "ea2ed11a7368666a296a1e255879baa4f0bb66069aee9f68a818fc2beea62024"
+    },
+    "portable-macos.log": {
+      "bytes": 45983,
+      "sha256": "fb023863e6500c90ef5a7464558c52bf19e264905dceb5bf920dfef30633b3d2"
+    },
+    "narrow-native.log": {
+      "bytes": 99,
+      "sha256": "a8fef0d7fe7d043a137b6932a83ad83fc1fa533644843f3b7d858521d4f458c8"
+    },
+    "focused-tests.log": {
+      "bytes": 260,
+      "sha256": "d1751d8e2c2199661542e53dbbc6b85d2f2e4d1c86d33ea4bfcce5bd3a2d2310"
+    },
+    "known-exit-red.log": {
+      "bytes": 17012,
+      "sha256": "ca060dc3200e43bf8980c086ee3807129d09c248f5c482ffeb545ba74547d3fa"
+    },
+    "portable-linux-incomplete-layout.log": {
+      "bytes": 31770,
+      "sha256": "81ad69cdbe7cc451a506fb5f3739a3cbd06d1e5b493ab0cef3ac3c02d7b9b865"
+    },
+    "macos312-job.log": {
+      "bytes": 80235,
+      "sha256": "7128dc180b7a22aee2cfd18e566a9a78a3396231f6de10419319dc9469515003"
+    },
+    "portable-linux-complete-layout.log": {
+      "bytes": 24204,
+      "sha256": "8a2e3fb510b8e34b18f359eeeab0ee8ca9c4459d8eaba2def773ca8bc1f7a01e"
+    },
+    "linux-job.log": {
+      "bytes": 54874,
+      "sha256": "439024dcb9620d0977e7cd6d26560fa7e1558d7833f965ad195fb9c1512119f2"
+    }
+  }
+}

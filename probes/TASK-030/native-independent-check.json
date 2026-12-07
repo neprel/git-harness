@@ -1,0 +1,28 @@
+{
+  "reviewer": "reviewer/1",
+  "scope": "saved developer evidence only, no new native execution",
+  "runtime_files_equal": 111,
+  "network_audit": "PASS",
+  "observer_stage_writes": 11,
+  "observer_remaining_ast_equal": true,
+  "controller": "PASS, both normal exits0, 4MAIN/2AUX/zero rejected",
+  "historical_ci_inner_cause": "unknown/not reproduced",
+  "files": {
+    "/tmp/task030-native-evidence/task030-case/test_existing_tui_core_and_com0/antigravity-evidence/report.json": {
+      "bytes": 13828,
+      "sha256": "bb4c87e92acfb50a94f96a7598eeb0f7cda57e8251bbd1769eb8f8a848b13b4c"
+    },
+    "/tmp/task030-native-evidence/task030-case/test_existing_tui_core_and_com0/antigravity-evidence/network.trace": {
+      "bytes": 385287,
+      "sha256": "9ba9a61b70c54c145fa9bab87a1d1e9103b83ab93cdcdcb80df006171db2f53f"
+    },
+    "/tmp/task030-native-evidence/manifest.json": {
+      "bytes": 2516,
+      "sha256": "35d33a60f176200723543d8e551cf6ccd24438565d81c78ee2bbb88f6ac92ba7"
+    },
+    "/tmp/task030-native-evidence/native.xml": {
+      "bytes": 367,
+      "sha256": "5eaebc1541452e8092f4a5369cfddcbbcd9cb542bf23a10029ab85e493ef83d0"
+    }
+  }
+}

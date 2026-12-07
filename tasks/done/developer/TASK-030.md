@@ -44,7 +44,7 @@ completed logs. Attribute cancellation to manager, not product/infrastructure.
   native matrix merely for diagnosis. Preserve specified product deadlines and
   overall job watchdog. Native reproduction, if necessary, uses existing isolated
   Linux Docker/local mocks only; no owner-local clients or paid inference.
-- [ ] Verify affected semantics with meaningful isolated checks and independently
+- [x] Verify affected semantics with meaningful isolated checks and independently
   review the coherent correction before a manager-selected normal CI push. No
   blind CI retry, publication or release-tag changes.
 
@@ -58,7 +58,7 @@ report-collection process is required.
 Developer verification 2026-12-07, source a5bfaa7e/63f5f5e6:
 
 - Preserved exact failed/canceled CI logs and four successful Linux reports in
-  [findings](../../../../probes/TASK-030/README.md); manager owns cancellation.
+  [findings](../../../probes/TASK-030/README.md); manager owns cancellation.
   Historical Antigravity inner wait and Mac caught exception remain unknown.
 - Shared Claude ingress fixture uses controlled logical time with real HTTP I/O;
   malformed response proves one exact dispatch, client decode and no native write.
@@ -100,3 +100,26 @@ started07:58:52.890Z and produced no result before manager cancellation at
 original artifact16044042514. Inner blocking call/process state is not logged.
 The absence of per-case watchdog is intentional under R6; do not restore one
 as a substitute for finding a semantic completion/cleanup defect.
+
+
+### Independent acceptance — reviewer/1,2026-12-07
+
+Accepted source `63f5f5e6`/`a5bfaa7e`, verification `014b059e`, whole submission
+`ab3ca817`; all five criteria verified. Independently inspected original logs,
+source and preserved oracles; reproduced old known-exit second polling (4expected
+red/2baseline passes), then294 focused tests and Ruff passed on coherent source.
+Full developer Mac4836P/90.95% and complete-layout Linux4830P/90.96% logs have
+verified hashes/lengths and byte-equal originals. Earlier Linux5F missing-workflow
+preparation failure remains preserved. Saved one-case native PASS15.30s, both
+normal exits0/4MAIN2AUX/no rejects,111 source/install bytes, pure network audit,
+observer AST binding and container removal independently verified.
+
+Historical Mac caught exception and Linux inner hang cause remain unknown;
+no causal claim from the passing native case or guard correction. No product,
+workflow, dependency, deadline/default or public-interface change. No reviewer
+native execution, CI retry/push or publication. Owner LICENSE/AGENTS.md/peer
+changes and all prior accepted history preserved. See
+[original independent review](../../../probes/TASK-030/independent-review.md)
+and [verification metadata](../../../probes/TASK-030/independent-review.json).
+Moved atomically without overwrite to done/developer, retaining original
+executor/reviewer/dependency/history. Manager selects normal CI only after review.
