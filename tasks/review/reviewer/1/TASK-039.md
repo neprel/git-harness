@@ -30,23 +30,23 @@ in TASK-032; do not repeat that evidence as a newly discovered defect.
 
 ## Acceptance criteria
 
-- [ ] Use actual existing worker/ownership logic with ordinary captured owner
+- [x] Use actual existing worker/ownership logic with ordinary captured owner
   processes and semantic event controls to distinguish clean stop, original
   owner exit before stop, and replacement/unverified owner cases. Retain actual
   exit/category observations and order. No native clients, inference or new
   test/phase time limit. Do not assume every exit6 is expected cleanup.
-- [ ] Compare demonstrated behavior with current stop/lifecycle requirements.
+- [x] Compare demonstrated behavior with current stop/lifecycle requirements.
   Propose the smallest correction only if evidence supports it; distinguish
   normal original-session termination from ownership conflict/uncertainty.
   Do not implement runtime changes, treat conflict6 as success, weaken ownership,
   alter interfaces or retry uncertain operations without manager disposition.
-- [ ] For OpenCode, reuse TASK-032's accepted actual tracer/root/descendant
+- [x] For OpenCode, reuse TASK-032's accepted actual tracer/root/descendant
   controls and inspect the exact family cleanup and current wait path. Identify
   what retained facts establish and what remains unknown. Avoid redundant
   reproduction of already-known healthy-tracer behavior. Propose a minimal
   additional controlled observation only if it resolves a concrete remaining
   question; no PID broker, monitor/framework, audit removal or speculative fix.
-- [ ] Record concise reproducible findings/proposed next step and submit to
+- [x] Record concise reproducible findings/proposed next step and submit to
   original reviewer/1 for independent evidence assessment. Preserve all earlier
   reports and causal limits. No native runs, hosted CI dispatch, push, dependency,
   workflow, deadline or product behavior changes in this investigation.
@@ -58,5 +58,18 @@ probes/TASK-039/. Reuse reviewer cache /tmp/task033-review-ci-47839909697/ and
 existing raw logs; no duplicate fetch. TASK-033 remains incomplete at0/3.
 
 ## Review
+
+Executor findings submitted: probe source/evidence `e8d05975`, actual ordinary
+five-case control outcomes0/0/6/6/6 with closed categories and semantic ordering.
+Original/successor owners, captured stop, actual timer tick and cleanup verified;
+replacement/unknown callback refusal6 retained. Existing shutdown/timer44tests
+pass, probe Ruff/format pass. No product files changed or behavioral fix made.
+[Findings/reproduction/disposition](../../../../probes/TASK-039/README.md)
+compare current requirements and accepted zero-exit fixture instructions;
+recommend manager/reviewer reconciliation before changing runtime or oracle.
+OpenCode reuses TASK-032; last marker does not prove passing result or OS exit.
+Proposed bounded actual-result/forced-flags/exits projection is unimplemented.
+Historical causes remain unknown; no native/CI/push. LICENSE hash preserved.
+Original independent acceptance remains pending.
 
 Assigned reviewer/1. Assess demonstrated findings against approved requirements.
