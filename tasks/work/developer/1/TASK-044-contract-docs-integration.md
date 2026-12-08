@@ -228,3 +228,5 @@ Detailed evidence/limits and immutable provenance:
 Task remains work/incomplete, no hosted/push/publication; root LICENSE unchanged.
 
 A1 exact source checkpoint: `91474956e5d0251140aa53219c52715d885be015` (two product paths).
+
+Manager/1 requests follow-up independent assessment, task still work: source91474956e5d0251140aa53219c52715d885be015 / checkpoint8df695f0d97834d5ebe83d3d6a3be43769afa3cf, correction-A1/RESULTS.md. Verify A1 with unchanged original control and request-field/prefix preservation. Inspect captured Claude exit evidence and actual Agy ordered terminal stream/replay for the smallest demonstrated next correction or precise missing capture boundary. No additional native runs, speculative frameworks, source/oracle/status changes or acceptance of incomplete gates. Preserve historical evidence and distinguish original candidate gates from instrumented diagnosis. Notify manager with concrete findings.
