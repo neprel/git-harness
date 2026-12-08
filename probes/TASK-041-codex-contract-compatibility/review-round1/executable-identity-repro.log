@@ -1,0 +1,43 @@
+
+=================================== FAILURES ===================================
+___________ test_embedded_start_refuses_different_actual_executable ____________
+
+startup = namespace(request=DiscoverRequest(launch_directory=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T...olders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3874/test_embedded_start_refuses_di0/private-home'})
+
+    def test_embedded_start_refuses_different_actual_executable(startup):
+        other = startup.executable.with_name("different-actual-executable")
+        other.write_bytes(b"different regular executable identity")
+        other.chmod(0o700)
+        startup.parent.exe = lambda: str(other)
+        assert startup.parent.cmdline()[0] != str(other)
+>       with pytest.raises(GitHarnessError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE GitHarnessError
+
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/review-task041-c4kmp3b3/works/tests/unit/test_review_task041_identity.py:15: Failed
+____________ test_owned_capture_refuses_different_actual_executable ____________
+
+owned = namespace(request=ProbeRequest(session=NativeSession(harness='codex', session_id='01a22414-fe11-7e33-ab7c-721e5f036555...-neprel/pytest-3874/test_owned_capture_refuses_dif0/work/tmux.sock'], run=<function owned.<locals>.run at 0x105cd4540>)
+
+    def test_owned_capture_refuses_different_actual_executable(owned):
+        original = owned.facts
+        other = original[2].with_name("different-actual-executable")
+        other.write_bytes(b"different regular executable identity")
+        other.chmod(0o700)
+        changed = (*original[:2], other, *original[3:])
+        assert changed[3][0] != str(other)
+        # Same registered PID/birth/UID/cwd and visible pane; only actual exe disagrees.
+        from unittest.mock import patch
+        with patch.object(registration, "_snapshot", return_value=changed):
+>           assert probe.capture_owned(owned.request, owned.transport) is None
+E           AssertionError: assert OwnedSnapshot(owner=RuntimeOwner(agent_id='registered-label', process=ProcessIdentity(pid=46832, created_at=1796712660...dead=False, alternate=False), visible=VisibleInput(session_id='01a22414-fe11-7e33-ab7c-721e5f036555', text='', row=21)) is None
+E            +  where OwnedSnapshot(owner=RuntimeOwner(agent_id='registered-label', process=ProcessIdentity(pid=46832, created_at=1796712660...dead=False, alternate=False), visible=VisibleInput(session_id='01a22414-fe11-7e33-ab7c-721e5f036555', text='', row=21)) = <function capture_owned at 0x105c7c720>(ProbeRequest(session=NativeSession(harness='codex', session_id='01a22414-fe11-7e33-ab7c-721e5f036555', launch_director...11-7e33-ab7c-721e5f036555'), invocation=None, enrollment=None), timeout=2, expected_input=None, registration_path=None), <git_harness.tmux.TmuxTransport object at 0x105c52a50>)
+E            +    where <function capture_owned at 0x105c7c720> = probe.capture_owned
+E            +    and   ProbeRequest(session=NativeSession(harness='codex', session_id='01a22414-fe11-7e33-ab7c-721e5f036555', launch_director...11-7e33-ab7c-721e5f036555'), invocation=None, enrollment=None), timeout=2, expected_input=None, registration_path=None) = namespace(request=ProbeRequest(session=NativeSession(harness='codex', session_id='01a22414-fe11-7e33-ab7c-721e5f036555...-neprel/pytest-3874/test_owned_capture_refuses_dif0/work/tmux.sock'], run=<function owned.<locals>.run at 0x105cd4540>).request
+E            +    and   <git_harness.tmux.TmuxTransport object at 0x105c52a50> = namespace(request=ProbeRequest(session=NativeSession(harness='codex', session_id='01a22414-fe11-7e33-ab7c-721e5f036555...-neprel/pytest-3874/test_owned_capture_refuses_dif0/work/tmux.sock'], run=<function owned.<locals>.run at 0x105cd4540>).transport
+
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/review-task041-c4kmp3b3/works/tests/unit/test_review_task041_identity.py:29: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_review_task041_identity.py::test_embedded_start_refuses_different_actual_executable
+FAILED tests/unit/test_review_task041_identity.py::test_owned_capture_refuses_different_actual_executable
+2 failed in 7.60s

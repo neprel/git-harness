@@ -55,7 +55,7 @@ private installed-wheel reproducer. Final642 focused tests and5032 portable test
 pass;18native explicitly deselected,61warnings, branch90.95%. Ruff/format32 and
 owned-path diff checks pass. Final wheel bytes match current Codex source;
 its isolated configuration/invocation receipt and initial/final portable outputs
-are preserved under [evidence](../../../../probes/TASK-041-codex-contract-compatibility/README.md).
+are preserved under [evidence](../../../probes/TASK-041-codex-contract-compatibility/README.md).
 Existing validated opaque history-context bytes remain unchanged on reads;
 fresh observations/imports retain actual release or unknown. No runtime native
 client, inference, user configuration, workflow/dependency change, publication,
@@ -77,7 +77,7 @@ works files equal the tested candidate. Rebuilt identical-source wheel passes
 private ARM config/invocation checks with0native calls. Ruff/format pass. TASK-043
 draft SHA256 remains unchanged and uncommitted. Original finding and initial
 evidence remain unchanged; this is not re-acceptance. See
-[R1 evidence](../../../../probes/TASK-041-codex-contract-compatibility/correction-round1/README.md).
+[R1 evidence](../../../probes/TASK-041-codex-contract-compatibility/correction-round1/README.md).
 Return to global review inbox for manager routing to original reviewer/1.
 
 Submitted to global review inbox under the adopted task protocol. Manager routes
@@ -118,7 +118,7 @@ Independent374 changed-path tests pass; rebuilt identical wheel passes private
 ARM config/idempotence/user content/installed invocation with zero native calls.
 Existing opaque contexts, fresh actual release metadata and codec/prefix checks
 otherwise reviewed. Latest native compatibility remains TASK-044.
-[Finding, reproducer and evidence](../../../../probes/TASK-041-codex-contract-compatibility/review-round1/review.md).
+[Finding, reproducer and evidence](../../../probes/TASK-041-codex-contract-compatibility/review-round1/review.md).
 Return corrected work to global review inbox for manager routing to reviewer/1.
 No product/config/native/Git staging/commit change by reviewer.
 
@@ -127,3 +127,29 @@ reviewer/1. Verify R1 closure, actual executable/entry identity across canonical
 and actual-process PATH aliases without observer fallback, and retained alternate
 release/build positives. Review exact corrected snapshot; uncommitted TASK-043
 provisioning WIP is excluded and unchanged. Prior source/verdicts remain intact.
+
+### Independent acceptance, reviewer/1, round 2
+
+Accepted exact source `bc11fae946c0ea59877ffda86c4cd617bbb42009` /
+submission `81ddd6fdf97b7bda75dd70bba915d688e289b350` against approved
+CHANGE-012 `6180aaa78cae2ad2b0135ff204ce4529492b7a07`. R1 closed:
+actual executable and native entry now bind by same-file identity; canonical,
+relative and actual-process PATH aliases pass without observer PATH fallback.
+Original two refusal controls copied unchanged now pass. Independent654 tests
+(all652Codex plus original2) pass; all434 tracked product files match the exact
+corrected source. Rebuilt identical corrected wheel passes private ARM dry-run,
+idempotence, user content and installed-invocation verification with zero native
+calls. All four assigned criteria verified; no remaining blocking findings.
+[Acceptance and exact evidence](../../../probes/TASK-041-codex-contract-compatibility/review-round2/review.md).
+Prior review/evidence preserved. Latest native/integration compatibility remains
+TASK-044; this does not declare fleet readiness. Moved to done/developer for
+manager final acceptance, not close. No shared product/configuration/Git staging
+or commit change by reviewer.
+
+### Final closure, manager/1
+
+Closed after original reviewer/1 independently accepted sourcebc11fae9 /
+submission81ddd6fd, all four criteria and R1 correction. TASK-011/TASK-028
+are closed; exact-source and private installed-wheel evidence are recorded above.
+No native compatibility or fleet-readiness claim is added; TASK-044 remains
+required for integrated latest-client verification. Prior findings are preserved.

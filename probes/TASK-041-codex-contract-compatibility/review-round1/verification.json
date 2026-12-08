@@ -1,0 +1,35 @@
+{
+  "source_revision": "9e5e8f44fe08beded3a7e26492328e82d2221d75",
+  "submission_revision": "6e6b37fd2539913800d6212787812ef291f66dc1",
+  "reviewer": "reviewer/1",
+  "approved_change_revision": "6180aaa78cae2ad2b0135ff204ce4529492b7a07",
+  "source_manifest_checks": 19,
+  "independent_changed_path_tests": {
+    "passed": 374,
+    "failed": 0,
+    "seconds": 12.39
+  },
+  "independent_private_wheel": {
+    "platform": "darwin",
+    "architecture": "arm64",
+    "wheel_sha256": "9c15df2588514a6be7c129aca2da146d1f976ccfd51fc26253fc039904f66d16",
+    "installed_origin_inside_private_venv": true,
+    "dry_run_unchanged": true,
+    "idempotent_install": true,
+    "user_content_preserved": true,
+    "installed_invocation_verified": true,
+    "native_client_invocations": 0
+  },
+  "identity_refusal_regressions": {
+    "failed": 2,
+    "expected": "refuse actual executable differing from argv entry",
+    "actual": [
+      "register_start accepts and publishes registration",
+      "capture_owned returns OwnedSnapshot"
+    ]
+  },
+  "native_calls": 0,
+  "verdict": "return for correction",
+  "finding_id": "R1",
+  "frozen_copy": "/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/review-task041-c4kmp3b3"
+}
