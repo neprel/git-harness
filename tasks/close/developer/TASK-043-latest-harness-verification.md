@@ -76,8 +76,8 @@ published digests. Actual latest native compatibility remains TASK-044.
 Final worker submission: source `50e09fda5a7cc7dc4cb91b3ba35134971e4ea412`, exact23paths
 verified against tested worktree bytes; source commit excludes runtime/fixtures,
 old lock/pin JSON, owner overlays and LICENSE. See
-[task evidence](../../../../probes/TASK-043-latest-harness-verification/README.md)
-and [verification](../../../../probes/TASK-043-latest-harness-verification/verification.json).
+[task evidence](../../../probes/TASK-043-latest-harness-verification/README.md)
+and [verification](../../../probes/TASK-043-latest-harness-verification/verification.json).
 Full portable5063P/18native deselected/61warnings, combined90.95%, actual branch
 85.6624% (85%floor). Ruff, actionlint, existing native-selection and CI summary
 checks passed. Changing latest metadata, normal install/download integrity,
@@ -112,3 +112,30 @@ criteria, actual latest resolution/no old-version fallback, normal install/diges
 integrity, actual manifests/capsule expectations and unchanged required CI gates.
 Agy API403 and zero native execution remain explicit limits, not latest native
 acceptance. Review frozen source while TASK-042 runtime work proceeds separately.
+
+### Independent acceptance, reviewer/1
+
+Accepted exact source `50e09fda5a7cc7dc4cb91b3ba35134971e4ea412` /
+submission `34ba6aa742e70abe26289849cdd70a84bb2354a9` against approved
+CHANGE-012 `6180aaa78cae2ad2b0135ff204ce4529492b7a07`. All four assigned
+provisioning criteria verified; no blocking findings. Independent307 tests pass;
+all23 source hashes and six unchanged historical lock/pin files verified.
+Latest official resolution, fresh locks/integrity, no fallback, actual sanitized
+manifests/capsules and existing two-workflow/native-cycle/release gates reviewed.
+Selection check complete; submitted actual branch coverage independently
+recomputed at85.6624%, distinct from combined coverage. Executor5063 portable
+results inspected, not replayed or claimed as reviewer runs.
+Independent metadata-only Antigravity request also returnedHTTP403; no artifact
+download/fallback/native execution. Actual latest installation, native behavior
+and managed-fleet readiness are not accepted here; TASK-044 gates still apply.
+[Acceptance and exact evidence](../../../probes/TASK-043-latest-harness-verification/review-round1/review.md).
+Moved to done/developer for manager final closure. No shared product/configuration,
+Git staging/commit, user-state or TASK-042 WIP change by reviewer.
+
+### Final closure, manager/1
+
+Closed after original independent acceptance of source50e09fda/submission34ba6aa7,
+all four provisioning criteria and closed TASK-018. Required report/selection/
+workflow evidence is preserved. Official metadata403 and no native execution
+remain explicit limitations; TASK-044 must verify actual latest installation and
+contracts. This closure does not declare fleet readiness or native acceptance.

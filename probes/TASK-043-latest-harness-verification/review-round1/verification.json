@@ -1,0 +1,40 @@
+{
+  "reviewer": "reviewer/1",
+  "source_revision": "50e09fda5a7cc7dc4cb91b3ba35134971e4ea412",
+  "submission_revision": "34ba6aa742e70abe26289849cdd70a84bb2354a9",
+  "approved_change_revision": "6180aaa78cae2ad2b0135ff204ce4529492b7a07",
+  "source_file_hashes_verified": 23,
+  "historical_lock_pin_files_verified_unchanged": 6,
+  "independent_tests": {
+    "passed": 307,
+    "failed": 0,
+    "seconds": 6.41
+  },
+  "native_selection": {
+    "complete": true,
+    "requirements": []
+  },
+  "workflow_files": [
+    "ci.yml",
+    "release.yml"
+  ],
+  "reported_portable_branch_recalculation": {
+    "covered_branches": 4720,
+    "num_branches": 5510,
+    "percent": 85.66243194192377
+  },
+  "antigravity_metadata_observation": {
+    "url": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/latest",
+    "status": 403,
+    "error_type": "HTTPError",
+    "artifact_downloaded": false,
+    "fallback": false
+  },
+  "verdict": "accept TASK-043 provisioning implementation scope",
+  "limits": [
+    "No actual latest native installation or client execution",
+    "No latest-native compatibility or fleet readiness claim; TASK-044",
+    "No full portable replay by reviewer; submitted evidence inspected",
+    "No shared product/configuration/Git staging or commit changes"
+  ]
+}

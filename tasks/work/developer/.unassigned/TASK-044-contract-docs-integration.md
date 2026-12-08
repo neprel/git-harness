@@ -56,3 +56,9 @@ release selection after independent review; no independent push or dispatch.
 
 Initial estimate13: integrated latest-client contracts and native mock behavior
 are the uncertainty; documentation should remain short and engineering-focused.
+
+Manager integration note: TASK-043 is closed for its provisioning deliverable,
+not native acceptance. Its technical report records the official Antigravity
+metadata403; resolve actual latest acquisition in this integration context or
+report the concrete blocker. Never substitute the old pinned release or treat
+mocked metadata success as a native pass. TASK-042 remains a required dependency.
