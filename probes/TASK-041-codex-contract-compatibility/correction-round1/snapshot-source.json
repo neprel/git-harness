@@ -1,0 +1,38 @@
+{
+  "base_revision": "4da0b85dba687dbec65947607e74d3dcee80953e",
+  "overlaid_sha256": {
+    "works/src/git_harness/harnesses/codex/registration.py": "ab4c1a777558453436a501ff7aaaaea444eb403febe8e835392c02ce3900d214",
+    "works/src/git_harness/harnesses/codex/probe.py": "f40f2e0f34b44fb05ac16c6fdbece53897b7ebf78eb89e9f047ea005c8cb6b7f",
+    "works/tests/unit/test_codex_registration.py": "89d4ab9d1f09c9b6621518ae8d5292e111eef77e7da542d58ec798e42fe4120b",
+    "works/tests/unit/test_codex_probe.py": "d299f1c6929fd803bbef2ed5d3224a1ee9f758eb2314cc88f314762351222088"
+  },
+  "task043_wip_sha256": "6f68716fe80faef2a89a681a5eda4178313f191743b106919a3da1f60b8a0911",
+  "snapshot_provisioning_sha256": "c245ef4655a43de1985fda899a3e666d77292c05346ac09c7baabb8d19461161",
+  "reviewer_repro_sha256": "93deaf446d54fa409bf0d4a96c4b2c4c670bc521e4bf4a297a6dbcb9b90f0c2a",
+  "task043_wip_excluded": true,
+  "skipped_historical_probe_symlinks": [
+    "probes/TASK-011/native-writer-continuous/writer-proof/symlink-negative",
+    "probes/TASK-011/native-writer-directory-fault/writer-proof/symlink-negative",
+    "probes/TASK-011/native-writer-end-timeout/writer-proof/symlink-negative",
+    "probes/TASK-011/native-writer-proof2/writer-proof/symlink-negative",
+    "probes/TASK-011/native-writer-proof3/writer-proof/symlink-negative",
+    "probes/TASK-011/native-writer-stability2/writer-proof/symlink-negative",
+    "probes/TASK-015/native-claude-menu-observation/task015-evidence/test_claude_startup_menu_obsercurrent",
+    "probes/TASK-015/native-codex-close-observation/task015-evidence/test_codex_completion_observatcurrent",
+    "probes/TASK-015/native-codex-close-verified/task015-evidence/test_codex_completion_observatcurrent",
+    "probes/TASK-015/native-cycle-result-r1/task015-evidence/test_one_core_cycle_loads_contcurrent",
+    "probes/TASK-015/native-cycle-result-r2/task015-evidence/test_one_core_cycle_loads_contcurrent",
+    "probes/TASK-015/native-cycle-result-r3/task015-evidence/test_one_core_cycle_loads_contcurrent",
+    "probes/TASK-015/native-cycle-result-r4/task015-evidence/test_one_core_cycle_loads_contcurrent",
+    "probes/TASK-015/native-cycle-result-r5/task015-evidence/test_one_core_cycle_loads_contcurrent",
+    "probes/TASK-015/native-cycle-result-r6/task015-evidence/test_one_core_cycle_loads_contcurrent",
+    "probes/TASK-015/native-cycle-result-r7/task015-evidence/test_one_core_cycle_loads_contcurrent",
+    "probes/TASK-015/native-cycle-result-r8/task015-evidence/test_one_core_cycle_loads_contcurrent",
+    "probes/TASK-015/native-cycle-result/task015-evidence/test_one_core_cycle_loads_contcurrent",
+    "probes/TASK-015/native-opencode-startup-observation/task015-evidence/test_opencode_startup_observatcurrent",
+    "probes/TASK-015/native-opencode-uninstrumented-startup/task015-evidence/test_opencode_startup_observatcurrent",
+    "probes/TASK-021/native-directory-fault/writer-proof/symlink-negative",
+    "probes/TASK-026/current-suite-registered-four-main-result/test_existing_tui_core_and_comcurrent",
+    "probes/TASK-026/current-suite-status-pipeline-result/test_existing_tui_core_and_comcurrent"
+  ]
+}

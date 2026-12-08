@@ -1,5 +1,9 @@
 # Codex contract compatibility
 
+Current correction source `bc11fae9` addresses independent R1 actual executable/
+entry binding. See [correction evidence](correction-round1/README.md). Initial
+submission and results below are historical; independent re-review is pending.
+
 Executor developer/1. Source `9e5e8f44` contains exactly nine Codex runtime files,
 nine affected test files and the private installed-wheel reproducer. Task TASK-041
 uses owner-approved CHANGE-012 artifacts at `6180aaa7`; dependencies TASK-011 and

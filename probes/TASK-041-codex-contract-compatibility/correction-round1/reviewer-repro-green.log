@@ -1,0 +1,7 @@
+Using CPython 3.13.0
+Creating virtual environment at: .venv
+   Building git-harness @ file:///private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task041-r1-snapshot-ugr2_x2d/works
+      Built git-harness @ file:///private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/task041-r1-snapshot-ugr2_x2d/works
+Installed 15 packages in 41ms
+..                                                                       [100%]
+2 passed in 0.55s
