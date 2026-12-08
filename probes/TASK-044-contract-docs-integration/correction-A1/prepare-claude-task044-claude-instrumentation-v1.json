@@ -1,0 +1,10 @@
+{
+  "/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/claude/supervisor.py": {
+    "before": "20dc7cfe6049ac97d38a6cbc89a6da6b739791482200cceee7ff491ba0c7a4d5",
+    "after": "ae87d2752b8c7b0fc5779db3da585830a8f9a7fe6f2b4b0c553a28ad6c7d3c4a"
+  },
+  "tests/native/claude/controller.py": {
+    "before": "137342fbb3db6e25abd1d74ae542a2d28bd039352659b8c1d90a7b232724ce1e",
+    "after": "20c1404373b251f258f2631ebe77ee7952ad84b583af4c8f48a803062642a292"
+  }
+}

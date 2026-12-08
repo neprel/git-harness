@@ -1,0 +1,6 @@
+{
+  "exit": 1,
+  "expected_failure": true,
+  "repro_sha256": "eb78c57dc6a86a1591ae6ace14e5109af43e59eae2c0df82641736e211311062",
+  "native_calls": 0
+}

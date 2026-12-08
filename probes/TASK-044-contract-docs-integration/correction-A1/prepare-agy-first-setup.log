@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/task044-entry.py", line 73, in <module>
+    assert modified.count(needle) == 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

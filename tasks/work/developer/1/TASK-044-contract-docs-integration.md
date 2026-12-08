@@ -187,3 +187,44 @@ or new authentication service, and no real tokens passed to native test clients.
 Manager/1 activation: dependencies041/042/043 independently accepted and closed. Start documentation cleanup and existing isolated latest integration preparation. Coordinate the exact source and hosted execution plan with manager before push/dispatch; no native owner-host execution, paid inference, publication, session replacement or trigger installation. Report concrete latest-contract drift; no older-client fallback or additional framework.
 
 Manager/1 requests independent in-work candidate/failure assessment by reviewer/1: exact source f093d42b711200fe34f1ebd3d15f17c0765f3c8b and checkpoint f5edd63e0bf0950ae44c2935528a92ac03425417. This is not a complete submission, acceptance or task transition. Check approved CHANGE-012 scope, current docs, actual client metadata/identity separation, narrow fixture changes and unchanged protections. Independently inspect original ordinary-Claude exit and Antigravity current-render evidence, identify concrete defects/next minimal diagnosis and assess HOSTED-PLAN.md. Preserve all failures/limits; no green-seeking reruns, source edits, owner-native execution, push or dispatch. Record assessment under existing task probes and notify manager. Task remains work/developer/1.
+
+### Independent in-work assessment, reviewer/1
+
+Assessed candidate `f093d42b711200fe34f1ebd3d15f17c0765f3c8b` /
+checkpoint `f5edd63e0bf0950ae44c2935528a92ac03425417`; no final acceptance or
+lifecycle transition. All49 candidate hashes and435 product-manifest hashes match.
+A1 (P1): Codex live-path repair rebuilds ReadHistoryRequest without cursor/dry_run.
+Independent ordinary-data regression confirms direct storage rejects a changed
+sealed prefix while the live-path route accepts it after dropping the cursor.
+Preserve request fields/budget and verify affected prefix/delta cases before any
+hosted candidate acceptance. No codec/Core weakening.
+Original Claude exit971 lacks numeric pane/native exit and finalizer phase in
+retained original evidence; later instrumented success does not diagnose it.
+Original Agy watcher transport succeeded but exact current reply prefix is absent;
+timer not started and interrupted exit is not normal cleanup. Passing agy-render
+diagnostic uses R3 image, not R7. Native output versus renderer/DSR ordering remains
+unproved. Assessment proposes only narrow closed-fact exit and bounded raw-output/
+current-render diagnosis, not repeats-to-green or weaker oracles.
+[Full assessment, source scope, hosted-plan disposition and reproducer](../../../../probes/TASK-044-contract-docs-integration/reviewer-assessment/ASSESSMENT.md).
+Task stays work/developer/1. No shared product/source edits, native execution,
+installation, Git staging/commit, push or hosted dispatch by reviewer.
+
+Manager/1 coordination decision: read correction-A1/CAPTURE-PLAN.md and one-line A1 request-preservation diff. Proceed with its exact-source Codex/cycle verification and one scoped original-selection Claude/Agy diagnostic capture plus data-only renderer replay, after recording script/source/wheel hashes. This remains TASK-044 investigation, not native acceptance or requirement change. Existing waits/assertions/budgets/owner controls remain; capture outcomes and missing evidence truthfully, stop after concrete finding or explicit limitation. No new product logging API/framework, owner-native execution, push/hosted dispatch or publication.
+
+Developer/1 A1 verification and scoped diagnosis: preserve original Codex request
+cursor/dry_run when replacing session/path/remaining budget. Unchanged reviewer
+reproducer fails before and passes after;194 focused and5176 portable tests pass,
+18native deselected,61warnings,90.95% coverage. Corrected installed source-matched
+wheel aa71ea035be1bbb0175deebbff1c36642852ea747aa50ba2d04a5b2d9696e239
+passes original Codex1 and shared cycle1. The single coordinated Claude capture
+has ordinary/Channels2P and imported1F at inherited exit-zero assertion; imported
+numeric pane/native/finalizer capture is missing, ordinary clean0 does not
+diagnose R7. Single Agy capture checkpointP/delivery incomplete watcher; verified
+owned interruption only, timer not started. Complete bounded raw stream replay
+matches original failed current frame exactly; DSR-race cause is not proved.
+No repeats or guessed source changes; manager notified, native work stopped.
+Detailed evidence/limits and immutable provenance:
+[correction-A1/RESULTS.md](../../../../probes/TASK-044-contract-docs-integration/correction-A1/RESULTS.md).
+Task remains work/incomplete, no hosted/push/publication; root LICENSE unchanged.
+
+A1 exact source checkpoint: `91474956e5d0251140aa53219c52715d885be015` (two product paths).

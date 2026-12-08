@@ -1,0 +1,21 @@
+{
+  "prefix_offset": 18086,
+  "prefix_sha256": "af4fa2e199e8f1c0f996d9713b0265b9c1d3c9067867f3f6de610567fe43149e",
+  "event_counts_before_last_predicate": {
+    "chunk": 43,
+    "cursor_return": 2,
+    "feed_return": 43,
+    "mode_reply": 3
+  },
+  "event_counts_entire_capture": {
+    "chunk": 46,
+    "cursor_return": 4,
+    "dsr_reply": 1,
+    "feed_return": 46,
+    "mode_reply": 3
+  },
+  "raw_watch_suffix_present": true,
+  "raw_idle_suffix_present": true,
+  "original_predicate_rendered": false,
+  "no_cause_or_completion_authority": true
+}

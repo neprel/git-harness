@@ -1,0 +1,24 @@
+{
+  "source_commit": "91474956e5d0251140aa53219c52715d885be015",
+  "exact_source_paths": [
+    "works/src/git_harness/harnesses/codex/runtime.py",
+    "works/tests/unit/test_codex_owned_runtime.py"
+  ],
+  "verified_product_files": 435,
+  "installed_matches": 111,
+  "source_manifest_sha256": "5289a914910aa4c1635806f0ad707e7a4c0642a0d0f822482b1ee6293b8a15c8",
+  "wheel_sha256": "aa71ea035be1bbb0175deebbff1c36642852ea747aa50ba2d04a5b2d9696e239",
+  "candidate_gates": {
+    "portable": 5176,
+    "focused": 194,
+    "codex": 1,
+    "cycle": 1
+  },
+  "diagnostic_only": {
+    "claude": "2 passed/1 failed, imported exit facts missing",
+    "antigravity": "checkpoint passed; watcher incomplete; interrupted owned cleanup",
+    "replay": "0 native; same current frame; no cause proof"
+  },
+  "task_complete": false,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}

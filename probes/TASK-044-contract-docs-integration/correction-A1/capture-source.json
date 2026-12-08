@@ -1,0 +1,10 @@
+{
+  "base_source_manifest_sha256": "5289a914910aa4c1635806f0ad707e7a4c0642a0d0f822482b1ee6293b8a15c8",
+  "scripts": {
+    "claude_capture_entry.py": "4f283a25368b6c459da113de38ec2ee471370c971d82f6b112c8be7e16f98f40",
+    "agy_capture_entry.py": "66a08d28a19c995388806eff2cf95ee9bf016175fa8d759031570d40d99316c1",
+    "agy_replay.py": "3146da5db785bf51ec13c1bcfa87dfb3adf193c74d885055d1c6da4cb6b94a9b",
+    "run_case.py": "f8398603ec7a82af1442687f0aa172d1387dbe7f7e80656ff00b6921b23528c7"
+  },
+  "scope": "Same coordinated capture; cached helper birth and native-before-finalize exit observation complete required original-operation fields. Candidate gate source/launcher receipts remain unchanged."
+}

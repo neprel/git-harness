@@ -1,0 +1,10 @@
+{
+  "tests/native/claude/channel_controller.py": {
+    "before": "128455d5285e59ad6ff643b729bf96c046b19d100ef4574b55b89aaa13845e07",
+    "after": "8883ab3171db91003124f3452a961eeaeffe8dbe167cb53d7e2f1833b96d60f0"
+  },
+  "tests/native/antigravity/controller.py": {
+    "before": "d0417f9ddd7fcdf917b10b0431d37b6f519f4325a8673fde0ba2ebe6e273b76d",
+    "after": "4780f0f2c9b36cb9c80f3ccf56d84466b37d72e96e897b03b4e88421980f36f1"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "native_pid": 384,
+  "native_birth": 1796727271.38,
+  "verified_executable": true,
+  "verified_cwd": true,
+  "watcher_accepted": true,
+  "timer_started": false,
+  "managed_errors": 0,
+  "diagnostic_termination": true,
+  "signal": 15,
+  "new_operation_timeout": false
+}

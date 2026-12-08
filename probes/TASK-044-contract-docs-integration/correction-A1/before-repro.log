@@ -1,0 +1,29 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_live_path_resolution_preserves_existing_raw_prefix_cursor ________
+
+native = NativeSession(harness='codex', session_id='80cc6aa8-421a-47d9-93fd-b2a12e930ac4', launch_directory=PosixPath('/private...ated_at=1796725634.931844), runtime_id='codex:80cc6aa8-421a-47d9-93fd-b2a12e930ac4'), invocation=None, enrollment=None)
+live = namespace(row=Thread(session_id='80cc6aa8-421a-47d9-93fd-b2a12e930ac4', cwd=PosixPath('/private/var/folders/_c/9qkspkf...alse, client_version=None), calls=['facts', 'connect', 'thread', 'facts', 'close'], fail_after=False, queue_error=None)
+
+    def test_live_path_resolution_preserves_existing_raw_prefix_cursor(native, live):
+        home = read_context.home(native)
+        storage._sidecar_path(home, native.session_id).unlink()
+        assert not (home / "state_5.sqlite").exists()
+        before = storage.read(ReadHistoryRequest(native, 1), {})
+        records = [json.loads(line) for line in native.history_path.read_bytes().splitlines()]
+        records[0]["payload"]["cli_version"] = "changed-observed-release"
+        native.history_path.write_bytes(
+            b"\n".join(json.dumps(row, separators=(",", ":")).encode() for row in records) + b"\n"
+        )
+        # Control: storage must reject mutation of the previously sealed raw prefix.
+        with pytest.raises(HistoryConflict):
+            storage.read(ReadHistoryRequest(native, 1, before.cursor), {})
+        # Locating the same live path through its verified peer must retain that guard.
+>       with pytest.raises(HistoryConflict):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE HistoryConflict
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/task044_a1_31ykm52j/test_reviewer_repro.py:30: Failed
+=========================== short test summary info ============================
+FAILED tests/task044_a1_31ykm52j/test_reviewer_repro.py::test_live_path_resolution_preserves_existing_raw_prefix_cursor
+1 failed in 0.21s
