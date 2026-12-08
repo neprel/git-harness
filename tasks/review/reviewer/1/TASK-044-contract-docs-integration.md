@@ -23,22 +23,22 @@ CHANGE-012 contract application/archive remains manager authority after closure.
 
 ## Acceptance criteria
 
-- [ ] Remove concrete harness release support tables and obsolete pinned-build/CPU
+- [x] Remove concrete harness release support tables and obsolete pinned-build/CPU
   claims from README/current user documentation, including setup, CLI guidance,
   sources/testing references. Explain actual functions/interfaces/limitations.
   Exact observed client versions remain in technical reports/manifests; retain
   Python requirements, internal schema names and historical task/archive/upstream
   evidence without rewriting them as new acceptance.
-- [ ] Verify installed-package config, ownership, check/message, lifecycle,
+- [x] Verify installed-package config, ownership, check/message, lifecycle,
   watcher/timer/stop and portable/native history against the approved existing
   contracts. Use the latest resolved clients in isolated Linux Docker/hosted
   macOS with private state/local mocks; no paid inference or owner configuration.
   Same per-adapter native selection and one shared cycle, no universal pair replay.
-- [ ] Real latest-contract changes produce concrete findings and required adapter
+- [x] Real latest-contract changes produce concrete findings and required adapter
   corrections, not skipped gates, old-version fallback or weakened assertions.
   Coordinate substantial public-interface/scope changes before implementation.
   Verify affected approvals/coverage for the final exact source.
-- [ ] Record exact tested artifacts/results and material limits. Prepare reviewable
+- [x] Record exact tested artifacts/results and material limits. Prepare reviewable
   patch release/install guidance for owner-started supervisor bootstrap; do not
   publish/tag, replace native sessions or install triggers without authorization.
 
@@ -678,3 +678,85 @@ index/push/dispatch. [Final assessment and independent recomputation](../../../.
 Developer metadata inventory refreshed after reviewer-final-current assessment/taskappend: add final reviewer ASSESSMENT.md/checks.json plus manager-requested4exactlink targets. All selectedfiles hashes refreshed, source70b6c1df65713230e84943736ad4b8aa6c4a88f5 unchanged/indexfree. Independent local finalreview readyfor manager hostedcoordination; taskwork/hostedpending, no staging or external/native actions. Exact currentmetadata proposal final-regression/metadata-inventory.json/summary; await separate scopedwindow.
 
 Manager/1 hosted coordination: independent final-current review accepted local readiness at70b6c1df; exact327-path metadata checkpoint3a9de296 preserves product/source bytes. Remote maincae85889 verified ancestor; authorize normal fast-forward push of reviewed candidate plus this task decision to existing main CI trigger, no duplicate dispatch or Release/tag/publication. Existing CI must resolve latest clients afresh on required hosted platforms. Reviewer/1 is sole standard run watcher after exact run assignment, retain reports and notify first actual failure without retry; developer holds source and uses shared evidence. No owner overlay/root LICENSE changes staged. Pending native-field amendment is excluded/unimplemented, not advertised by this CI candidate.
+
+Manager/1 actual hosted execution: normal push succeeded maincae85889→e97752b20db9ff1bb9bed0c0b7f6f0aa3b7125b7; API independently confirmed exact remote SHA. Existing CI push run48086070902 is in_progress: https://github.com/neprel/git-harness/actions/runs/48086070902 . No workflow_dispatch duplicate or Release/tag/publication. Product bytes unchanged from reviewed70b6/source63f000c1. Reviewer/1 sole standard watcher: retain actual job/step/artifact evidence, report first failure promptly, remain active on bounded waits; do not assume a detached watcher will wake an idle turn. Developer holds source; manager owns failure disposition/retries.
+
+
+## Final execution and criterion evidence — developer/1, 2026-12-08
+
+Work for the ORIGINAL owner-approved CHANGE-012 revision6180aaa7 is complete and
+submitted for independent final task review. This supersedes earlier checkpoint/
+incomplete/hosted-pending descriptions as current status, preserving all historical
+results and their limitations. No reviewer acceptance, closure or release decision
+is made by the worker. The pending native-field amendment200f9b8b is separate and
+unimplemented; none of its new policy is claimed by this submission.
+
+Exact product source commit70b6c1df65713230e84943736ad4b8aa6c4a88f5 matches all436
+files in tested manifest63f000c171ce4a584bcccd9ff1119e678b61c81645d42204bb524ff5ebca005d.
+Source/evidence metadata commit3a9de2969e279ba0b99f4ae5c0ea78418b9b085e preserves
+327 reviewed paths. Manager-hosted HEAD e97752b20db9ff1bb9bed0c0b7f6f0aa3b7125b7
+has identical product bytes. Root LICENSE SHA256 remains
+fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341.
+
+Criterion1: concrete native-release/CPU support tables and obsolete build-policy
+claims were removed from current README/setup/configuration/CLI/source/testing
+references; functions/interfaces/limitations remain explicit. Technical reports,
+Python requirements, internal schema identifiers and historical/upstream evidence
+were preserved. [Current source/docs composition](../../../../probes/TASK-044-contract-docs-integration/final-regression/CANDIDATE.md),
+[exact source freeze](../../../../probes/TASK-044-contract-docs-integration/final-regression/FREEZE.md),
+and [independent final current review](../../../../probes/TASK-044-contract-docs-integration/reviewer-final-current/ASSESSMENT.md).
+
+Criterion2: installed config/origin/invocation/user-content preservation evidence,
+portable checks and unchanged existing per-adapter native selections cover the
+approved ownership/check/message/lifecycle/watch/timer/stop/history contracts.
+Final actual local macOSARM portable5219P,18native deselected,61warnings,
+90.95%total/85.668%branch; Ruff/format/requirement map/native collection/CI-summaryP.
+Fresh hosted Linux Python3.11/12/13 each5207P and macOSIntel each5219P,0F/E/skip.
+On BOTH LinuxARM64 and macOSIntel: Codex1P/Claude3P/OpenCode4P/Pi1P/Antigravity2P,
+plus one original shared fullcycle1P per OS, each0F/E/skip/exit0. No paid inference,
+owner state or universal pair replay. [Final local regression](../../../../probes/TASK-044-contract-docs-integration/final-regression/RESULTS.md),
+[hosted independent assessment](../../../../probes/TASK-044-contract-docs-integration/hosted-review-48086070902/ASSESSMENT.md).
+
+Criterion3: observed latest native/storage/context/renderer/exit/project preparation
+changes produced specific reviewed adapter/fixture corrections. No skipped native
+gate, old-client fallback, weakened ownership/prefix/normal-exit assertion or
+unapproved interface expansion is used. All affected final436 source bytes were
+checked independently and in fresh hosted CI. [Accepted scoped local cycle](../../../../probes/TASK-044-contract-docs-integration/reviewer-project-cycle-result/ASSESSMENT.md),
+[final current review](../../../../probes/TASK-044-contract-docs-integration/reviewer-final-current/ASSESSMENT.md),
+and prior exact reviews already linked above preserve correction/provenance history.
+
+Criterion4: exact commits/artifact hashes/versions/counts/provenance and limitations
+are retained. Owner-started supervisor installation/bootstrap guidance is reviewable
+in works/docs/configuration.md; no release/tag/publication, owner install, session
+replacement or trigger provisioning was performed by this developer. Manager alone
+performed authorized normal CI push/coordination. [Hosted original report index](../../../../probes/TASK-044-contract-docs-integration/hosted-review-48086070902/final-evidence.json),
+[final existing hosted plan](../../../../probes/TASK-044-contract-docs-integration/final-regression/HOSTED-PLAN-CURRENT.md).
+
+Hosted run [48086070902](https://github.com/neprel/git-harness/actions/runs/48086070902)
+completed all13jobs SUCCESS at exacte97752b2. Reviewer independently verified22
+original downloaded JSON reports across12artifacts, actual fresh versions/hashes/
+source URLs, both OS/CPU identities and all436 product hashes. Workflow lint,
+version jobs and build/clean-install steps also succeeded. Actual fresh versions
+are observations, not runtime allowlists. Manager accepted required hosted proof
+for original6180aaa7 scope and directed formal submission without replay.
+
+Material limitations remain explicit: the earlier LOCAL cycle task-only exporter
+lost rawJUnit/detailed setup/controller/phase copies; original local count/log/
+assertion evidence was independently accepted with that limit. Fresh hosted
+sanitized reports neither recover those copies nor prove sole causes of historical
+not-found/InvalidProject/native-exit failures. Historical failures/diagnostics and
+upstream/raw local data remain unchanged. No native replay merely for copies.
+Windows/unrelated modes, release/install/fleet readiness and the pending field
+amendment are not claimed. Existing hosted evidence completes the previously
+pending platform obligation, not these unrelated authorities.
+
+## Final formal review request
+
+Developer/1 submits this single TASK-044 record from work/developer/1 to
+review/.unassigned, preserving worker/reviewer identities, points, requirements,
+decisions and all prior reviews. Manager should route to original reviewer/1 for
+final task verdict using existing accepted exact-source/local/hosted evidence;
+no implementation edit or native/portable replay is requested. Manager retains
+CHANGE-012 application/archive, task closure and all release decisions.
+
+Manager/1 final review routing: submitted original CHANGE-0126180aaa7 scope to reviewer/1, source70b6c1df65713230e84943736ad4b8aa6c4a88f5 / tested63f000c1 / hosted48086070902 exacte97752b2. Reuse independent final-current, hosted and scoped cycle/adapter approvals; verify all four task criteria, closed dependencies and preserved evidence/limits. Native-field amendment200f9b8b remains draft/unimplemented/excluded. No new tests/native runs needed absent concrete finding. Accept to done/developer or return actual blocker; manager alone closes.
