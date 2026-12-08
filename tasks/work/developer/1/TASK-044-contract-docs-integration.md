@@ -218,7 +218,8 @@ reproducer fails before and passes after;194 focused and5176 portable tests pass
 wheel aa71ea035be1bbb0175deebbff1c36642852ea747aa50ba2d04a5b2d9696e239
 passes original Codex1 and shared cycle1. The single coordinated Claude capture
 has ordinary/Channels2P and imported1F at inherited exit-zero assertion; imported
-numeric pane/native/finalizer capture is missing, ordinary clean0 does not
+numeric outer pane capture is missing; retained imported native0/helper0/cleantrue
+was initially overlooked and corrected after independent assessment. Ordinary clean0 does not
 diagnose R7. Single Agy capture checkpointP/delivery incomplete watcher; verified
 owned interruption only, timer not started. Complete bounded raw stream replay
 matches original failed current frame exactly; DSR-race cause is not proved.
@@ -230,3 +231,159 @@ Task remains work/incomplete, no hosted/push/publication; root LICENSE unchanged
 A1 exact source checkpoint: `91474956e5d0251140aa53219c52715d885be015` (two product paths).
 
 Manager/1 requests follow-up independent assessment, task still work: source91474956e5d0251140aa53219c52715d885be015 / checkpoint8df695f0d97834d5ebe83d3d6a3be43769afa3cf, correction-A1/RESULTS.md. Verify A1 with unchanged original control and request-field/prefix preservation. Inspect captured Claude exit evidence and actual Agy ordered terminal stream/replay for the smallest demonstrated next correction or precise missing capture boundary. No additional native runs, speculative frameworks, source/oracle/status changes or acceptance of incomplete gates. Preserve historical evidence and distinguish original candidate gates from instrumented diagnosis. Notify manager with concrete findings.
+
+### Independent follow-up in-work assessment, reviewer/1
+
+Source `91474956e5d0251140aa53219c52715d885be015` / checkpoint
+`8df695f0d97834d5ebe83d3d6a3be43769afa3cf`: A1 closed with independent141
+ordinary checks including unchanged original control, cursor/dry_run and prefix.
+Task remains work, no final acceptance. Raw Claude events contain three helpers,
+including629/native640 with distinct source hash and native0/helper0/clean=true;
+RESULTS assertion onlytwo helper invocations is incorrect. Outer Core/pane
+status/signal is still missing; recorded int(status) can swallow an empty-status
+capture before writing. Narrow diagnostic boundary correction identified.
+Agy exact raw stream/chunk hashes verified; no DSR reply precedes watcher predicate.
+Existing renderer data-only control reproduces failed frame exactly with OPOST/
+ONLCR, while disabling only output post-processing yields one exact full watch
+reply row from the same saved prefix. Narrow output-relay fixture correction
+justified, no runtime/oracle/status relaxation. This is not a native pass; timer
+not started and fresh affected native gates still required after correction.
+[Detailed assessment, raw-data controls and exact evidence](../../../../probes/TASK-044-contract-docs-integration/reviewer-assessment-A1/ASSESSMENT.md).
+No native harness, product source edit, task transition, owner state, Git staging/
+commit, push or hosted dispatch by reviewer. Original evidence preserved.
+
+Manager/1 disposition after reviewer-assessment-A1/ASSESSMENT.md: A1 independently closed at91474956 (141tests). Proceed only with demonstrated shared Renderer output-relay fidelity fix at existing termios setup (disable OPOST, preserve echo/ownership/geometry/current-frame oracle), data-only regression and affected-use audit. Correct Claude summary provenance; repair diagnostic-only outer Core/pane status record to always emit numeric/blank/unavailable branches and existing process correlation, validate with ordinary data first. No product Claude/Agy patch, new framework or assertion relaxation is justified. Before fresh affected native operations, provide exact candidate/script hashes, focused results and minimal affected-selection plan for coordination. Task stays work; no hosted/push/release.
+
+Developer/1 scoped preparation complete, unstaged: existing renderer termios OPOST
+disabled; LF/cursor/incremental-prefix and echo/ownership controls preserved.
+Focused323P/shared-user165P/real-tmux ordinary data2P; saved original stream now
+renders exact watcher row under unchanged oracle, not a fresh native pass.
+Diagnostic-only Claude outer Core/pane branch ordinary controls17P; original
+assertions/status/raises unchanged. Candidate prepare435source/111installed
+matches, zero coding-client calls. Exact source manifest97783ba9, scriptsac7c3330,
+Claude entry2881342f; installed wheel remainsaa71ea03. Full hashes/provenance,
+shared-user audit and proposed once-only affected Agy2/Claude3/cycle1 plan:
+[correction-render-exit/PLAN.md](../../../../probes/TASK-044-contract-docs-integration/correction-render-exit/PLAN.md).
+Manager notified before any native operation; awaiting coordination, no index use.
+
+Developer/1 coordinated native outcome on source97783ba9/scriptsac7c3330:
+original uninstrumented Agy2 passes35.15s including watcher/timer/normal exit/history.
+Full Claude diagnostic ends2P/1F74.49s; ordinary resume fails unchanged exit-zero
+assertion (original1086/instrumented1158). All3native/helper/Core correlations
+retained: failing resume native0/helper0/cleantrue/Core SystemExit0 precedes blank
+pane status by280833722ns; outer kernel/tmux wait status/signal remains missing.
+Signal field unavailable after trailing-empty trim, raw query stdout not retained;
+exact image tmux3.3a-3 binary contains pane_dead/status/signal format names.
+No product or signal/race cause inferred. Native work stopped, cycle held/not run,
+all task containers removed; no index use. Detailed records and limits:
+[correction-render-exit/RESULTS.md](../../../../probes/TASK-044-contract-docs-integration/correction-render-exit/RESULTS.md).
+
+Developer/1 exit-readiness correction prepared, no native/index use: ordinary and
+inherited import now preserve trailing query fields/named signal and require
+explicit final normal0; dead/blank remains pending, nonzero/signal/malformed fails.
+Manager clarified there is no existing total case deadline: preserve unbounded
+semantics and actual remaining/error/cancellation guards, no new cutoff. Focused60P
+(38new readiness/query/exit controls), shared184P, task-only capture18P; candidate
+prepare436source/111installed matches0native. Exact source3b905b14, scripts08eb4222,
+entry3846583b/image dcad5a3f/wheel aa71ea03 unchanged. Proposed original Claude3
+then held cycle1, no repeat of unchanged Agy2. Full hashes, scope and budget
+clarification: [correction-exit-readiness/PLAN.md](../../../../probes/TASK-044-contract-docs-integration/correction-exit-readiness/PLAN.md).
+Awaiting manager coordination before fresh native verification; no index use.
+
+Developer/1 coordinated readiness verification stops incomplete in first ordinary
+fresh case: raw trailing fields preserve dead1/statusblank/signalblank, correctly
+pending. Correlated Core35 is subsequently verified zombie/kernel exitword0 with
+parent tmux34 traced by existing audit27; final tmux wait status remains absent.
+Existing filtered audit does not retain wait/ptrace syscall phases. Bounded
+/proc/tracer facts and unchanged64KiB audit tail preserved. Manager confirms
+missing boundary; verified controller30/runner10 SIGINT prevents later cases,
+explicit diagnostic interruption (exit2/no completed cases), not timeout/pass.
+Cycle not run; all owned containers removed, no further native/source/index work.
+Minimal in-work package: [correction-exit-readiness/REVIEW.md](../../../../probes/TASK-044-contract-docs-integration/correction-exit-readiness/REVIEW.md);
+precise evidence/limits: [RESULTS.md](../../../../probes/TASK-044-contract-docs-integration/correction-exit-readiness/RESULTS.md).
+Task remains work/incomplete pending independent audit/reap assessment.
+
+Developer/1 manager-directed tmux package investigation complete, metadata/archive
+only: official signed bookworm-backports tmux3.5a-2~bpo12+1 arm64 deb verified.
+Source lacks fa5f3cef two-line fix, but Debian build does not enable utempter and
+actual ELF has no libutempter dependency/symbol. Minimal separate Docker diff
+selects tmux/bookworm-backports on unchanged base. One additional runtime package
+libjemalloc2 5.3.0-1 (Bookworm,632KiB) required; its closure and other dependencies
+already satisfy current image versions, no inspected libc/base upgrade/build deps.
+No installation/source edit/native/ordinary-control/index action. Exact proposal,
+signatures/hash chain, linkage/source/dependency evidence:
+[tmux-backports-investigation/REPORT.md](../../../../probes/TASK-044-contract-docs-integration/tmux-backports-investigation/REPORT.md).
+Manager disposition required before package/Docker changes; task remains work.
+
+Manager/1 coordination: reviewed correction-render-exit/PLAN.md and exact three-test-path diff. Proceed once serially with its original Agy two-case candidate gate, full Claude three-case diagnostic and original shared-cycle candidate gate. Inputs are source manifest97783ba956b7bf3d03995ce97484d1e73322f4e1869da61018a3d62491fa6720, scripts manifestac7c333045be3ab8d88ccc065c68fef0a55f4b8f2d33ee08645112cf478ae8a4, unchanged product wheelaa71ea03. Original assertions/waits/budgets/confinement remain; diagnostics do not clear historical failures by success. Stop on concrete failure or explicit missing boundary, report before any new source/run. No shared-index use, hosted/push/publication or owner-native clients.
+
+Manager/1 follow-up review request: correction-render-exit/RESULTS.md, source97783ba9/scriptsac7c3330. Independently verify narrow OPOST fixture correction and original Agy2 pass. For Claude, inspect exact raw process correlation and existing tmux pane_dead/status query semantics, including whether pane-dead observation establishes final wait status; use actual implementation/docs or ordinary-data controls as needed. Identify smallest demonstrated fixture/product correction or exact remaining missing fact, without accepting blank as0, changing normal-exit requirement, adding new timing limits/framework, or running native clients. Task remains work, cycle held. Preserve original evidence and notify manager.
+
+### Independent relay/final-status assessment, reviewer/1
+
+Assessed source97783ba9/scriptsac7c3330; all435 source hashes and raw correlation
+hashes verified. Narrow OPOST relay correction retains output-only/echo/geometry
+and exact oracle; executor original Agy2P receipt verified, no old evidence erased.
+Task still work/cycle held. Exact tmux3.3a/Debian3.3a-3 source package demonstrates
+pane_dead checks closed descriptor, while final numeric status or named signal
+requires a separate reaped wait result. Debian patches do not alter those paths.
+The immediate dead->status0 fixture assumption is incorrect. Minimal correction:
+wait for explicit final status/signal under existing budget, then require normal0;
+blank remains pending/unavailable, nonzero/named signal fails immediately. Preserve
+raw query/trailing fields; signal is symbolic, not numeric-only. No new timeout,
+status allowance, runtime change or wait framework. Correlated SystemExit0 is not
+kernel wait proof; historical failing final statuses still unavailable.
+[Full source-backed assessment and provenance](../../../../probes/TASK-044-contract-docs-integration/reviewer-tmux-assessment/ASSESSMENT.md).
+No native coding client run or product/source/oracle edit by reviewer. Host ordinary
+control setup attempts yielded no accepted evidence; all owned resources cleaned.
+No task transition, index/Git commit, push or hosted dispatch.
+
+Manager/1 disposition: reviewer-tmux-assessment/ASSESSMENT.md demonstrates existing fixture confuses pane descriptor closure with final wait-status readiness. Correct only existing exit predicate/query parsing: retain trailing fields, wait under unchanged case budget for explicit final status or named signal, require normal0; nonzero/signal/malformed or exhausted existing budget fails. Blank is pending/unavailable, never success; do not use helper0 as shortcut. Add ordinary-data boundary controls, no new polling framework/sleep/timeout. Apply to both ordinary paths and inherited imported path. Before affected native verification provide exact source/script hashes and focused results; no product runtime changes or claim of historical successful exit.
+
+Manager/1 correction to prior tmux disposition: developer verified Scenario.remaining has no case deadline and exit loops were already unbounded. Prior references to an existing case-budget exhaustion were an incorrect assumption, not authorization for a new cutoff. Preserve existing remaining/error/cancellation guards only; add no deadline/default/timeout. Proceed pure final-status readiness and query parsing correction, preserving normal0/nonzero/named-signal/malformed behavior. Test actual existing error/cancellation behavior, not fabricated deadline exhaustion. No owner clarification is needed to preserve the explicitly requested no-new-timeout behavior.
+
+Reviewer/1 precision to tmux assessment: previous existing-budget/exhaustion wording
+was incorrect. Scenario.remaining only checks unexpected-request and returns its
+argument; run_audited_client defaults timeout=None, and exit loops are unbounded.
+Appended explicit superseding limitation to reviewer-tmux-assessment/ASSESSMENT.md
+and JSON. Per owner/manager scope, pure readiness/query correction preserves real
+errors/cancellation and adds no timeout/default/exhaustion test/framework. Normal0
+still required, blanks remain pending; source-backed readiness finding unchanged.
+Task remains work; no source/native/index/dispatch action by reviewer.
+
+Manager/1 coordination: reviewed correction-exit-readiness/PLAN.md. Proceed once serially with original full Claude3 diagnostic selection and held original cycle1 candidate gate on source manifest3b905b1495fea9bcb0788559469698a422c6974c2ec2f2b7a0cb1c9142d337ff / scripts08eb4222e71ff8741da9d7862b094c6a44b2e877d2a07aaa39ff8bd375c156b7. Product wheelaa71ea03 and prior relay/Agy files unchanged; no repeat Agy. Explicit final0 proof required, blank never success; no deadline or new waits. Stop/report concrete failure or missing boundary, preserve original failures and scoped diagnostic provenance. No index/push/hosted/publication.
+
+Manager/1 independent follow-up request: correction-exit-readiness/REVIEW.md and RESULTS.md, manifests3b905b14/08eb4222. Inspect exact tmux/strace parent-reap evidence and existing audit wrapper for smallest demonstrated cause/correction. Ordinary-program private isolated control with existing tools is allowed if needed; zero native harness clients, no new dependency/monitor/framework or source edits. Preserve no-paid-network isolation and actual normal-exit requirement; do not infer pass from kernel0 alone. Report any redundant/invented audit constraint as a material conflict rather than adding tracing infrastructure. Task stays work; native/cycle remain stopped, no hosted/push.
+
+### Independent audit/reap assessment, reviewer/1
+
+Source3b905b14/scripts08eb4222 remains incomplete/work. Ordinary isolated Python
+control reproduced dead/blank without strace; unchanged existing audit obtained
+explicit normal0. No demonstrated audit-wrapper defect or pipe deadlock. Exact
+image tmux3.3a-3 links libutempter1.2.1-3; primary upstream issue4559 and two-line
+fix fa5f3cef3d match lost SIGCHLD during utempter cleanup. Minimal correction
+target is existing tmux prerequisite containing that fix, coordinated before
+further native verification; no product/status/audit redesign. Historical window
+not directly captured. One ordinary followup returned0 before intervention, so no
+signal was sent; no causal-intervention claim. Preserve deny verification and
+external-attempt audit under FEATURE-011 R7, explicit final0, existing unbounded
+semantics. Zero native clients/dependency/source/index/dispatch actions; owned
+containers removed, LICENSE unchanged. No task transition; native/cycle held.
+[Evidence, exact tool linkage, primary patch and limitations](../../../../probes/TASK-044-contract-docs-integration/reviewer-audit-assessment/ASSESSMENT.md).
+
+### Independent tmux prerequisite proposal review, reviewer/1
+
+Reviewed exact proposed-docker.patch439f287e and backports investigation evidence.
+Independent38-file hash/signature/Release->index->tmux binary+source checks,
+retained source comparison and actual ELF inspection support absence of affected
+utempter path (not presence of later fa5f3cef fix). Narrow samebase apt diff
+verified. Stopped exact pinned-base metadata independently confirms systemd and
+jemalloc closure already present; one new libjemalloc2 runtime package632KiB
+is supported by current metadata, with apt solver/install still unexecuted.
+Suitable concrete proposal for owner dependency decision via manager; no install
+authorization or task acceptance. Existing-audit ordinary child plan is appropriate
+with unchanged deny verification, explicit tmux0 and real cancellation semantics;
+historical causal proof/native gates remain absent. No install/source/native/index
+actions. [Full independent checks and limitations](../../../../probes/TASK-044-contract-docs-integration/reviewer-backports-assessment/ASSESSMENT.md).
+
+Owner approval, 2026-12-08: owner replied «разрешаю» to the independently reviewed Docker-only tmux update and added libjemalloc2 (~632KiB). Apply exact proposed-docker.patch439f287efb68169c37247df994a31539852b2e07f79fbcec4ce656663c1946e3 on unchanged base, no product dependency/base/libc/source-build changes. Record actual apt solver/install/linkage; report any dependency scope difference before proceeding. First verify ordinary private child explicit tmux0 under unchanged audit/confinement and deny checks; then coordinate exact-source original Claude selection and held cycle. No new deadlines/status shortcuts, paid inference, owner-native clients, hosted push/dispatch or publication authorized.
