@@ -315,6 +315,56 @@ signatures/hash chain, linkage/source/dependency evidence:
 [tmux-backports-investigation/REPORT.md](../../../../probes/TASK-044-contract-docs-integration/tmux-backports-investigation/REPORT.md).
 Manager disposition required before package/Docker changes; task remains work.
 
+Developer/1 owner approval4e41671b executed: exact Docker diff439f287e applied,
+actual solver/download hashes/install change only tmux+libjemalloc2,0remove,
+libc unchanged. Actual ELF matches reviewed39de92fa, no libutempter linkage.
+One ordinary private Python child under unchanged run_audited_client/audit/deny
+checks passes explicit final tmux0;436source/111installed match,0coding clients.
+New source04e33dfa/scripts eb07d1ec/image94b263de, wheel aa71ea03 unchanged.
+All acquisition/ordinary resources removed, no index use. Exact evidence and
+proposed once-serial original Claude3+heldcycle1 plan:
+[tmux-backports-install/REPORT.md](../../../../probes/TASK-044-contract-docs-integration/tmux-backports-install/REPORT.md).
+Native verification awaits manager exact-artifact coordination; task stays work.
+
+Developer/1 coordinated source04e33dfa/scriptseb07d1ec native outcome: full original
+Claude3P76.50s, explicit fresh/resume/import final tmux0/signalblank and correlated
+native/helper0/cleantrue retained. One original shared cycle closes phases0..3
+Codex/Claude/OpenCode/Pi with prefix/no-op/foreground0, then stays starting at
+Antigravity phase4. Existing frame says requested conversation not found/init not
+confirmed; registration remains Pi, NativeAgy alive, phase4/5provider requests0.
+Exact SID/home/cwd/DB+sidecar hashes and controlled report retained; no structured
+phase4 native error class/site or raw DB/home-config contents retained. No cause
+guessed. Verified owned diagnostic interruption exports original report, then
+collector resumes; cycle-2/aggregate1F is incomplete cleanup artifact, not timeout
+or pass. No final Codex or repeat; all containers removed, no index use.
+Minimal current in-work package: [tmux-backports-install/REVIEW.md](../../../../probes/TASK-044-contract-docs-integration/tmux-backports-install/REVIEW.md);
+[precise outcomes/limits](../../../../probes/TASK-044-contract-docs-integration/tmux-backports-install/RESULTS.md).
+Await independent startup/import assessment; task stays work/incomplete.
+
+Developer/1 prepared phase4 capture plan/scripts only, product/source/index held.
+Existing SQLite/wire/read_context selection snapshots before Native Popen and
+first requested-SID not-found/init frame, actual origin/pending context and
+selected configuration/receipt facts; selected artifacts export before deletion,
+no raw profile/auth/env/Native log. Original prefix0..3 retained for actual handoff,
+then stop at phase4 init failure or verified registration BEFORE user turn/final
+Codex; diagnostic only, no cycle verdict. Ordinary capture/export/error controls43P;
+0Native prepare436source/111installed matches and private transforms compile.
+Exact source04e33dfa/scripts70d53c9b/entry1e203bd1/reader d137a158, image94b263de.
+Detailed bounded plan and limitations:
+[phase4-capture/PLAN.md](../../../../probes/TASK-044-contract-docs-integration/phase4-capture/PLAN.md).
+No Native observation executed; manager coordination required before the one
+proposed observation, no new framework/dependency/timeout/source fix.
+
+Developer/1 phase4 preflight precision applied only to prepared probe/affected
+existing controls: requested-SID DB backup (or explicit physical-main fallback)
+and selected summary/cache raw bytes retained despite writer/decode discrepancy,
+with labels; no auth/env/settings/whole-profile export. Bounded actual launch
+inputs/match flags persist BEFORE mismatch refusal, no foreign-profile reads.
+Same43 ordinary tests pass; refreshed0Native prepare436source/111installed matches.
+Source04e33dfa/image94b263de unchanged; scripts2f26b3de, reader9e6eb30c, entry1e203bd1.
+Superseded filter plan/prepare preserved; updated [phase4 plan](../../../../probes/TASK-044-contract-docs-integration/phase4-capture/PLAN.md).
+No Native observation/product/source/index action; awaits manager coordination.
+
 Manager/1 coordination: reviewed correction-render-exit/PLAN.md and exact three-test-path diff. Proceed once serially with its original Agy two-case candidate gate, full Claude three-case diagnostic and original shared-cycle candidate gate. Inputs are source manifest97783ba956b7bf3d03995ce97484d1e73322f4e1869da61018a3d62491fa6720, scripts manifestac7c333045be3ab8d88ccc065c68fef0a55f4b8f2d33ee08645112cf478ae8a4, unchanged product wheelaa71ea03. Original assertions/waits/budgets/confinement remain; diagnostics do not clear historical failures by success. Stop on concrete failure or explicit missing boundary, report before any new source/run. No shared-index use, hosted/push/publication or owner-native clients.
 
 Manager/1 follow-up review request: correction-render-exit/RESULTS.md, source97783ba9/scriptsac7c3330. Independently verify narrow OPOST fixture correction and original Agy2 pass. For Claude, inspect exact raw process correlation and existing tmux pane_dead/status query semantics, including whether pane-dead observation establishes final wait status; use actual implementation/docs or ordinary-data controls as needed. Identify smallest demonstrated fixture/product correction or exact remaining missing fact, without accepting blank as0, changing normal-exit requirement, adding new timing limits/framework, or running native clients. Task remains work, cycle held. Preserve original evidence and notify manager.
@@ -387,3 +437,53 @@ historical causal proof/native gates remain absent. No install/source/native/ind
 actions. [Full independent checks and limitations](../../../../probes/TASK-044-contract-docs-integration/reviewer-backports-assessment/ASSESSMENT.md).
 
 Owner approval, 2026-12-08: owner replied «разрешаю» to the independently reviewed Docker-only tmux update and added libjemalloc2 (~632KiB). Apply exact proposed-docker.patch439f287efb68169c37247df994a31539852b2e07f79fbcec4ce656663c1946e3 on unchanged base, no product dependency/base/libc/source-build changes. Record actual apt solver/install/linkage; report any dependency scope difference before proceeding. First verify ordinary private child explicit tmux0 under unchanged audit/confinement and deny checks; then coordinate exact-source original Claude selection and held cycle. No new deadlines/status shortcuts, paid inference, owner-native clients, hosted push/dispatch or publication authorized.
+
+Manager/1 coordination after owner-approved tmux install: read tmux-backports-install/REPORT.md, actual solver/install matches approved two-package scope and ordinary audited child reaches explicit final tmux0 with deny checks intact. Proceed once serial original full Claude3 scoped diagnostic then held original cycle1 gate if no concrete failure/missing boundary. Exact source04e33dfa352ea8a6bbfb1eb9c88cdc3271f99f57330f1981e611435642b8af3e / scriptseb07d1ec8492774dad768fd660b028b8fb4e25833a788e562e9b581a951c122a, image94b263de/wheelaa71ea03. Prior Agy2P unchanged; no repeat. Preserve normal0/error/cancellation/audit/isolation; no new deadlines/status shortcuts. Reviewer independently checks actual install/control evidence. Task stays work, no index/push/hosted/publication.
+
+### Independent installed prerequisite/control review, reviewer/1
+
+Verified source04e33dfa/scripts eb07d1ec/image94b263de receipts:23 evidence hashes,
+436 current source files,3 scripts; only approved Dockerfile changes vs prior,
+111 installed product hashes unchanged. Independent never-started parent/new
+image dpkg copies establish exactly tmux upgrade + libjemalloc2 addition, no
+removal/libc change; actual installed tmux ELF equals reviewed39de92fa. Ordinary
+executor receipt child21 dead1/status0/signalblank and unchanged audit/confinement
+checked; existing audit parser accepts retained trace, child denials101. No
+reviewer ordinary/native run or installation; metadata containers removed. Scoped
+prerequisite evidence accepted, task remains work/incomplete; separate coordinated
+Claude/cycle gates not accepted here. No historical causal/fresh/latest/hosted
+claim. [Independent evidence and limitations](../../../../probes/TASK-044-contract-docs-integration/reviewer-backports-install-assessment/ASSESSMENT.md).
+
+Manager/1 independent startup/import review request: tmux-backports-install/REVIEW.md and RESULTS.md, source04e33dfa/scriptseb07d1ec. Verify new Claude3 result scope; inspect existing Antigravity import publication/startup SID/home/cwd/path contract and retained phase4 frame/artifact metadata for smallest demonstrated correction or precise missing fact. Four completed phases are not full cycle acceptance; original DB/sidecar bytes were not exported and hashes alone prove no native-load reason. Read-only source/ordinary-data existing fixture controls allowed, zero native clients; no new reverse-engineering/dependency/framework or source edits. Preserve canonical data, actual identity, no-op/prefix and init refusal. Native/cycle stay stopped pending concrete review outcome.
+
+### Independent Claude/cycle startup-import assessment, reviewer/1
+
+Source04e33dfa/scriptseb07d1ec:58 evidence hashes/436source verified. Claude3
+executor passes independently correlated to actual fresh/resume/import tmux0,
+original native/helper/Core0 and identities; scoped acceptance only. Cycle0..3
+canonical prefixes/counts2/4/6/8 checked; phase4 remains starting/notfound and
+final Codex absent. Existing import publishes DB+summary row+cache and restores
+saved HOME/cwd/SID; no routing defect/source correction demonstrated. DB/sidecar
+hashes alone do not prove Native admission; exact phase4 summary/cache selection,
+decode/profile/effective config reason is missing after cleanup. Project-only
+statusLine and untagged cached registration error do not diagnose cause. Existing
+49 selection/write/foreground unit assertions pass; pytest exit1 solely global
+coverage21.23%<85% on targeted subset, no fullsuite claim. Zero reviewer native/
+source/index action. Preserve refusal/prefix/context; no uncertain retry. Taskwork/
+cycleincomplete. [Exact missing fact, minimum next action and limitations](../../../../probes/TASK-044-contract-docs-integration/reviewer-startup-import-assessment/ASSESSMENT.md).
+
+Manager/1 next investigation scope after reviewer-startup-import-assessment: existing operation raw selection/load contents are unrecoverable; do not guess a source fix. Prepare smallest existing-cycle phase4 capture plan using existing SQLite/wire/read-context helpers: controlled conversation/summary/cache/receipt association before launch and at first not-found/init failure, actual selected SID/profile/settings/cwd, bounded relevant existing native error facts. Retain controlled import artifacts in cleanup before deletion, excluding auth/environment/unrelated profile contents. Validate capture export/error branches with ordinary fixture data first, no new framework/dependency/reverse engineering. Provide exact script/source hashes and plan before one separately coordinated native observation; no native run yet. No change to history format, registration refusal, prefix checks or exit requirement.
+
+Reviewer/1 phase4 read-only preflight: known writer-equality export suppression
+is already under manager-directed correction. Related material boundary: persist
+bounded actual prelaunch inputs/match flags before admission comparison, so an
+actual HOME/cwd/path mismatch is not lost as generic unavailable; still refuse
+out-of-scope profile reads. No new generic machinery/test expansion requested.
+Await refreshed hashes/ordinary validation; no final script/native approval.
+[Preflight snapshot](../../../../probes/TASK-044-contract-docs-integration/reviewer-phase4-preflight/PREFLIGHT.md).
+
+Manager/1 coordination after phase4 preflight corrections: same43 ordinary controls and zero-Native prepare pass; actual bounded controlled DB/selected summary/cache retained before writer/decode comparisons, actual launch inputs before scope guard, no out-of-scope profile reads. Proceed ONE faithful original prefix0..3 then phase4-only diagnostic observation under existing confinement/audit/mocks, source04e33dfa/image94b263de/wheelaa71ea03; scripts2f26b3ded832992d1038abafcd63338748161e372f4869e62f7e2103c0f031e6 / reader9e6eb30c099c09143e7763033c1cae06b97d74663d738141081524eec9b79a98 / unchanged entry1e203bd1. Stop on existing init-failure frame or verified Agy registration before user turn/phase5, export before cleanup. Always diagnostic/incomplete, not full-cycle acceptance. Preserve actual differences and missing facts; no automatic repeat/new source change until findings. No index/push/hosted/publication.
+
+Owner direction, 2026-12-08: harness formats evolve; unknown or missing native fields should receive best-effort handling and a visible warning rather than rigid whole-contract rejection. Manager is clarifying behavior when a field is indispensable to the particular operation (for example destination SID), then will reconcile approved contract wording before implementation. Do not broadly disable identity/history checks or silently skip conversation data. Existing coordinated phase4 observation continues unchanged because it supplies needed factual diagnosis. No new dependency/configuration/logging framework is requested.
+
+Owner correction, 2026-12-08: replaces prior warning-only skip for impossible operations. Unknown additional/missing nonessential native fields warn and continue; missing indispensable data ends ONLY the requested command with a clear error. Manager drafted CHANGE-012 amendment in FEATURE-003R6/FEATURE-011R7 for independent review and final owner approval; no broad schema bypass or new implementation assignment yet. Existing coordinated phase4 diagnosis remains unchanged.

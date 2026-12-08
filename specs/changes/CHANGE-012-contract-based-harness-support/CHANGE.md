@@ -4,6 +4,8 @@ title: Use actual harness contracts instead of release and CI artifact allowlist
 status: approved
 base_revision: 533d86938ac2e8a2869eb1b3ab9dddb941b108f6
 approved_revision: 6180aaa78cae2ad2b0135ff204ce4529492b7a07
+amendment_status: draft
+amendment_base_revision: 4e41671bb99e157e052435dd4475f8a8009fb2d2
 ---
 
 # Purpose
@@ -136,3 +138,29 @@ Ready for manager implementation assignment within the owner-approved scope;
 this does not accept implementation or declare managed-fleet readiness.
 See [final verification](../../../probes/FEATURE-007-bootstrap-review/CHANGE-012-final-artifact-review.md)
 and [exact hashes](../../../probes/FEATURE-007-bootstrap-review/CHANGE-012-final-artifact-review.json).
+
+## Proposed amendment: tolerant native fields
+
+Owner confirmed the additional behavior on 2026-12-08: evolving native fields
+receive best-effort handling. Unknown extra fields and missing nonessential fields
+produce a visible warning while available behavior continues. The owner then
+replaced the initial impossible-operation suggestion: missing essential data
+ends only the requested command with a clear error, not a warning-only skip.
+
+Confirmed discovery scope: all five existing adapters and their current native
+payload/history consumers; no new provider, transport, dependency, configuration
+option, compatibility framework or logging service. Success examples: an added
+unused native metadata key does not block message/history behavior; missing native
+release metadata warns without blocking; missing recipient SID with no verified
+source errors only the message command and makes no delivery claim. Required
+conversation content and existing internal cursor/prefix/admission protections
+remain. The owner-confirmed boundary is ready for specification planning.
+
+Complete proposed replacements FEATURE-003 R6 and FEATURE-011 R7 above contain
+this amendment. Other seven replacement artifacts are unchanged. Original
+approval and review history at6180aaa7 remain valid for their exact original
+scope; this draft amendment is not yet independently verified or approved for
+implementation. Current specs are not applied or rewritten. Verify these two
+replacement deltas, reconcile material conflicts, then obtain owner approval of
+the concrete amendment before assigning implementation. Existing TASK-044
+Antigravity observation continues under its already approved scope.

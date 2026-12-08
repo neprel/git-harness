@@ -297,10 +297,31 @@ and entry identity, parent/process birth/UID, peer, cwd/home/profile, session,
 owned resource and required API/history/lifecycle validation. Reuse existing
 OS-specific operations; a CPU label alone cannot disable an adapter.
 
-Use the observed interface and data contract. A genuine required-contract failure
-must remain a truthful existing failure, not a silent fallback, skipped test or
-fabricated success. Removing release pins does not authorize new protocol modes,
-unsafe input, ownership relaxation or retry after possible admission.
+Use the native data needed for the requested operation, not equality with a
+complete remembered native schema. An additional unknown field or a missing
+nonessential field MUST NOT fail the operation. Ignore an unused extra field;
+use an existing suitable default or an already verified equivalent value for
+missing optional data when available, otherwise omit that optional observation.
+Do not invent a value. Continue the available behavior and emit a warning through
+existing console/log output identifying the harness, operation and affected field
+without dumping field values, message content or credentials. Diagnostic native
+release metadata is one example of nonessential data.
+
+A field is essential only when the requested operation cannot determine its
+recipient, perform its action or interpret/preserve its required data without it.
+When such data is missing or unusable and no already supported verified source
+supplies it, end only that CLI command with a clear error explaining the missing
+data and affected operation. Do not crash the harness/session, stop unrelated
+workers or report that the requested operation succeeded. This supersedes the
+initial owner suggestion to skip an impossible operation with a warning.
+
+This tolerance concerns evolving native fields. It does not authorize guessed
+recipients, fabricated ownership/admission, unsafe terminal input, silent loss of
+required conversation content, changed sealed prefixes or retry after possible
+message admission. Preserve internal Git Harness format checks and actual
+operation-critical identity/history checks; do not classify all fields of a
+native payload as essential merely because an older schema listed them.
+Removing release pins does not authorize new protocol modes or transports.
 
 Internal protocol/schema/codec format versions, history-prefix integrity,
 source/cursor proofs, deterministic identifiers/socket names and installed Git

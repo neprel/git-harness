@@ -64,6 +64,15 @@ never as twenty native pair passes. Add a targeted native pair only for a concre
 unresolved integration issue. Preserve queue, nested, lifecycle, cleanup, fault,
 event/loss and hosted release gates; no blanket native replay is required. Test clean and nested project layouts. Required native gates must not silently skip. An unavailable interface or unprovisionable harness blocks the corresponding support claim and release until resolved or the owner approves a scope change. A synthetic pass is not proof of native compatibility.
 
+For native-field compatibility under FEATURE-003 R6, use focused existing
+adapter tests to verify that an added unknown field and omitted nonessential
+field keep the requested behavior with a warning, while missing essential data
+ends only the affected command with a clear error and no fabricated success.
+Check preserved required conversation content, source/cursor proofs and message
+recipient/admission behavior. Assert required functional content rather than
+complete equality to an old native payload merely for metadata shape. Reuse
+existing warning/error output; no compatibility registry or new logging service.
+
 Optional local smoke tests may use installed OpenCode and Pi on macOS and an explicitly configured local model. Run them only on request, with no cloud fallback. They are not required for CI or release and must not access the user's real history. No test may spend paid inference tokens.
 
 Owner clarification: in the controlled macOS Claude normal-End test, the original
