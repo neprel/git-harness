@@ -23,6 +23,7 @@ METRICS_PATH = "/api/claude_code/metrics"
 BOOTSTRAP_PATH = "/api/claude_cli/bootstrap"
 PENGUIN_PATH = "/api/claude_code_penguin_mode"
 REGISTRY_PATH = "/mcp-registry/v0/servers"
+REGISTRY_URLS_PATH = "/api/directory/server-urls"
 HEALTH = {(HOST, "/api/hello"): "api_hello", (AUTH_HOST, "/v1/oauth/hello"): "oauth_hello"}
 TARGET = ROOT / "work/selected/channel.json"
 SID = "27000000-0000-4000-8000-000000000001"
@@ -54,6 +55,7 @@ LIMITS = {
     "bootstrap": 2,
     "penguin": 7,
     "registry": 1,
+    "registry_urls": 1,
     "main": 1,
     "title": 1,
 }
@@ -62,6 +64,8 @@ BODY_LIMIT = 1024 * 1024
 
 def classify(body, wire):
     """Only the exact synthetic turn or known title template can receive a reply."""
+    from tests.native.claude.capsule import complete_system_reminder, deferred_tools_reminder
+
     if body.get("model") != wire["model"]:
         raise ValueError("unexpected model")
     messages = body.get("messages")
@@ -86,7 +90,18 @@ def classify(body, wire):
     }:
         return "title"
     if content[-1]["text"] != ENVELOPE or any(
-        not any(block["text"].startswith(prefix) for prefix in wire["main_context_prefixes"])
+        not any(
+            block["text"].startswith(prefix)
+            for prefix in [*wire["main_context_prefixes"], wire["channel_tool_context_prefix"]]
+        )
+        or block["text"].startswith(wire["main_context_prefixes"][2])
+        and not deferred_tools_reminder(block, wire)
+        or block["text"].startswith(wire["channel_tool_context_prefix"])
+        and (
+            not complete_system_reminder(block["text"])
+            or block["text"].count("<tools-used-before-summary>") != 1
+            or block["text"].count("</tools-used-before-summary>") != 1
+        )
         for block in content[:-1]
     ):
         raise ValueError("channel payload or context differs")
@@ -152,6 +167,12 @@ class Normal(Handler):
         if self.headers.get("Host") != HOST:
             return self.reject(404, "unexpected_get_host")
         parsed = urlsplit(self.path)
+        if self.path == REGISTRY_URLS_PATH:
+            try:
+                self.record("registry_urls")
+                return self.json({"urls": []})
+            except ValueError:
+                return self.reject(429, "registry_urls_bound")
         if parsed.path in {BOOTSTRAP_PATH, REGISTRY_PATH}:
             try:
                 if parsed.scheme or parsed.netloc or parsed.fragment:

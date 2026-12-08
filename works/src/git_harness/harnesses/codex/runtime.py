@@ -4,6 +4,7 @@ import os
 import sys
 import uuid
 from contextlib import contextmanager
+from dataclasses import replace
 from pathlib import Path
 
 import psutil
@@ -364,6 +365,39 @@ class OwnedAdapter(Adapter):
     def read_history(self, request):
         if request.session.history_context is None:
             raise HistoryConflict("Codex captured history origin is missing")
+        native = request.session
+        if (
+            native.history_path is None
+            and native.owner is not None
+            and process_alive(native.owner.process) is True
+        ):
+            # A new live thread can publish its rollout before its index row.
+            # Obtain its path from the same verified native peer, never a scan
+            # or another server. Storage still corroborates any existing index
+            # and validates the exact rollout header and captured origin.
+            try:
+                budget = Budget(request.timeout)
+                with connection(native, budget) as client:
+                    row = client.thread(native.session_id, native.launch_directory)
+                    if (
+                        not row.loaded
+                        or not row.direct_input
+                        or row.ephemeral
+                        or row.parent_id is not None
+                        or row.path is None
+                    ):
+                        raise api.APIError("Codex native history root is unavailable")
+                native = replace(native, history_path=row.path)
+                request = ReadHistoryRequest(native, budget.remaining())
+            except (
+                api.APIError,
+                GitHarnessError,
+                OSError,
+                ValueError,
+                RuntimeError,
+                psutil.Error,
+            ) as error:
+                raise HistoryConflict("Codex live history path is unverified") from error
         return storage.read(request, {})
 
     def write_history(self, request):

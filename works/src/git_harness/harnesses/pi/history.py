@@ -50,7 +50,7 @@ _CONTROLS = frozenset(
         "session_info",
     }
 )
-_CONTEXT_ROLES = ("bashExecution", "custom", "branchSummary", "compactionSummary")
+_CONTEXT_ROLES = ("bashExecution", "custom", "branchSummary", "compactionSummary", "system")
 
 
 def session_id(value):
@@ -150,6 +150,44 @@ def _arguments(value):
             pending.extend(item.values())
         elif isinstance(item, list):
             pending.extend(item)
+
+
+def _system_context(message):
+    """Native system instructions/tool declarations are omitted with a loss."""
+    content = message.get("content")
+    if not isinstance(content, str) and (
+        not isinstance(content, list)
+        or any(
+            not isinstance(block, dict)
+            or block.get("type") != "text"
+            or not isinstance(block.get("text"), str)
+            for block in content
+        )
+    ):
+        raise HistoryConflict("Pi system context content is malformed")
+    if "sections" in message and (
+        not isinstance(message["sections"], dict)
+        or any(
+            value is not None and not isinstance(value, str)
+            for value in message["sections"].values()
+        )
+    ):
+        raise HistoryConflict("Pi system context sections are malformed")
+    for name in ("toolsAdded", "toolsRemoved"):
+        if name not in message:
+            continue
+        tools = message[name]
+        if not isinstance(tools, list):
+            raise HistoryConflict("Pi system context tools are malformed")
+        for tool in tools:
+            if not isinstance(tool, dict):
+                raise HistoryConflict("Pi system context tools are malformed")
+            _text(tool.get("name"))
+            if name == "toolsAdded" and (
+                not isinstance(tool.get("description"), str)
+                or not isinstance(tool.get("parameters"), dict)
+            ):
+                raise HistoryConflict("Pi system context tool declaration is malformed")
 
 
 def _content(value, loss):
@@ -344,6 +382,8 @@ def decode(
             if not isinstance(message.get("content"), list):
                 raise HistoryConflict("Pi tool result content must be a block array")
             results[key] = location
+        elif role == "system":
+            _system_context(message)
         elif role != "user" and role not in _CONTEXT_ROLES:
             raise HistoryConflict("Pi message role is unsupported")
     pending.extend(location[0] for location in open_calls.values())

@@ -520,10 +520,66 @@ def test_projection_metadata_must_be_valid_native_text(records, field, value):
         serialize(read(records).events, TARGET, Path(records[0]["cwd"]), **{field: value})
 
 
-def test_other_version_system_role_is_not_silently_portable(records):
+def test_system_role_with_native_images_remains_malformed(records):
     records[1]["message"]["role"] = "system"
     with pytest.raises(HistoryConflict):
         read(records)
+
+
+@pytest.mark.parametrize(
+    "content", ["native instructions", [{"type": "text", "text": "native instructions"}]]
+)
+def test_system_text_is_not_silently_portable(records, content):
+    records[1]["message"].update(role="system", content=content)
+    value = read(records)
+    assert all(event.provenance.record_index != 1 for event in value.events)
+    assert [
+        (loss.reason, loss.count)
+        for loss in value.losses
+        if loss.reason == "pi.native_context_message"
+    ] == [("pi.native_context_message", 1)]
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"role": "unknownNativeRole"},
+        {"content": [{"type": "image", "data": "not-system-text"}]},
+        {"sections": []},
+        {"sections": {"tools": 42}},
+        {"toolsAdded": {}},
+        {"toolsAdded": [{"name": "tool", "description": "description", "parameters": []}]},
+        {"toolsRemoved": [{"name": ""}]},
+    ],
+)
+def test_unknown_or_malformed_system_context_refuses(records, changes):
+    records[1]["message"].update({"role": "system", **changes})
+    with pytest.raises(HistoryConflict):
+        read(records)
+
+
+def test_system_context_loss_keeps_physical_prefix_cursor_and_no_duplicate(records):
+    before = read(records)
+    context = copy.deepcopy(records[1])
+    context.update(id="00000006", parentId="00000005")
+    context["message"] = {
+        "role": "system",
+        "content": "native system instructions",
+        "timestamp": 1,
+        "sections": {"tools": "native declarations", "removed": None},
+        "toolsAdded": [{"name": "test", "description": "fixed", "parameters": {"type": "object"}}],
+        "toolsRemoved": [{"name": "previous"}],
+    }
+    records.append(context)
+    delta = read(records, leaf="00000006", cursor=before.cursor)
+    assert not delta.events and delta.cursor.record_count == len(records)
+    assert any(
+        loss.reason == "pi.native_context_message" and loss.count == 1 for loss in delta.losses
+    )
+    assert not read(records, leaf="00000006", cursor=delta.cursor).events
+    records[-1]["message"]["content"] = "changed native instructions"
+    with pytest.raises(HistoryConflict, match="prefix changed"):
+        read(records, leaf="00000006", cursor=delta.cursor)
 
 
 @pytest.mark.parametrize("name,expected_count", [("rich", 9), ("summary", 7)])

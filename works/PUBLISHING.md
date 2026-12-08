@@ -72,9 +72,9 @@ or silently skipped. Inspect partial-upload failures before choosing a new versi
 do not automatically overwrite/delete distributions or enable skip-existing.
 
 The two workflows are `ci.yml` (portable Linux/macOS Python3.11/3.12/3.13,
-workflow lint, pinned native versions and both-OS functional gates) and
+workflow lint, latest resolved native versions and both-OS functional gates) and
 `release.yml` (completed exact-commit CI result verification, identity, build and guarded publish).
-The portable Linux/macOS jobs, pinned native foundation,
+The portable Linux/macOS jobs, latest-client native foundation,
 actual adapter acceptance and shared integration gates remain required for the
 advertised support. The local TASK-015 strategy is twenty synthetic actual-Core/
 owning-codec directions, accepted per-adapter native proofs and one all-five
@@ -100,7 +100,8 @@ directory; do not delete historical evidence to resolve an ambiguous dist folder
 CI reports aggregate counts/coverage and sanitized diagnostics, never native homes,
 auth stores, raw transcripts or request bodies. Native verification uses private
 profiles and verified OS-appropriate non-loopback denial. Verified support is
-limited to the recorded Linux ARM64/macOS Intel pins and configured modes; see
+bounded by the documented native interfaces, configured modes and actual
+verification reports; see
 the test guide for accepted component/cycle evidence and exact-release gates.
 
 Remaining release actions are separate from implementation completion: verify

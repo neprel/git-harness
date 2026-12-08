@@ -21,7 +21,7 @@ ownership/availability returns uncertain; obsolete/offline owners return
 unavailable. Idle input or an explicitly safe native queue is required. The
 adapter receives expected ownership and must recheck it when admitting input.
 
-On Linux, the OpenCode 2.0.23 integration submits one native queued follow-up to
+The OpenCode integration submits one native queued follow-up to
 the exact captured session ID. Fresh checks of the same immutable current view
 bracket the bounded native API call while Core holds the target lock. It validates
 the real native admission receipt and preserves text/optional sender envelopes.
@@ -78,7 +78,7 @@ establish it. See the [CLI reference](cli.md#message) for syntax and next action
 
 ## Pi native follow-up
 
-Pi0.80.6 on verified Linux ARM64/macOS Intel submits literal user text to the registered
+Pi submits literal user text to the registered
 interactive TUI through its installed extension and `sendUserMessage` follow-up.
 Idle and busy delivery, Unicode/multiline text and leading slash text were
 verified with fixed local responses. The native API discards the asynchronous

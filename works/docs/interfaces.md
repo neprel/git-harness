@@ -21,7 +21,7 @@ proves this with a command unknown to the dispatcher.
 Results can be `Unsupported(capability, reason)`; delivery also distinguishes
 accepted, unavailable, deferred and uncertain admission. Capabilities declare
 tested versions explicitly. The five built-in adapters have verified configured
-capabilities at the [listed pins/platforms](../README.md#five-harnesses-explicit-boundaries).
+capabilities at the [documented modes/interfaces](../README.md#five-harnesses-explicit-boundaries).
 A registry entry alone is not support evidence.
 
 To add a harness, create one package implementing that protocol and add one

@@ -467,7 +467,11 @@ def test_both_native_jobs_keep_required_selection_and_finite_aggregate_budget():
     assert "scripts/provision_native.py" in runs[0] and "--client all" in runs[0]
     assert "uv build" in runs[0] and "--no-deps --reinstall dist/*.whl" in runs[0]
     assert "scripts/check_native_acceptance.py" in runs[0]
-    assert all("env" not in step for step in mac["steps"])
+    prepare = next(
+        step for step in mac["steps"] if "scripts/provision_native.py" in step.get("run", "")
+    )
+    assert prepare["env"] == {"GITHUB_TOKEN": "${{ github.token }}"}
+    assert all("env" not in step for step in mac["steps"] if step is not prepare)
     assert "--inside" not in runs[1]  # Runner applies macOS confinement first.
     assert len(acceptance_nodes("claude")) == 3
     assert 'test "$GITHUB_ACTIONS" = true' in runs[0]
@@ -779,3 +783,23 @@ def test_mac_report_write_failure_keeps_original_runner_error_exit(monkeypatch, 
     assert "native_runner_report_unavailable" in output.err
     assert "timed out after 1134" in output.err
     assert "PRIVATE_PARTIAL" not in output.out + output.err
+
+
+def test_latest_release_auth_is_confined_to_data_only_build_steps():
+    workflow = json.loads((WORKFLOWS / "ci.yml").read_text())
+    for name in ("native-linux", "native-macos"):
+        job = workflow["jobs"][name]
+        assert "GITHUB_TOKEN" not in job.get("env", {})
+        steps = [step for step in job["steps"] if "run" in step]
+        prepare, execute = steps
+        assert prepare["env"] == {"GITHUB_TOKEN": "${{ github.token }}"}
+        assert "env" not in execute and "GITHUB_TOKEN" not in execute["run"]
+        if name == "native-linux":
+            assert "--secret id=github_token,env=GITHUB_TOKEN" in prepare["run"]
+            assert "--build-arg GITHUB_TOKEN" not in prepare["run"]
+    dockerfile = (PRODUCT / "tests/native/Dockerfile.foundation").read_text()
+    assert (
+        "RUN --mount=type=secret,id=github_token .venv/bin/python scripts/provision_native.py"
+        in dockerfile
+    )
+    assert "ENV GITHUB_TOKEN" not in dockerfile and "ARG GITHUB_TOKEN" not in dockerfile

@@ -29,6 +29,19 @@ def configure_owned_hooks(request):
     assert not unused_mcp.exists() and not unused_mcp.is_symlink()
 
 
+def complete_system_reminder(text):
+    return (
+        text.count("<system-reminder>") == 1
+        and text.count("</system-reminder>") == 1
+        and text.rstrip().endswith("</system-reminder>")
+    )
+
+
+def deferred_tools_reminder(block, fixture):
+    text = block.get("text", "")
+    return text.startswith(fixture["main_context_prefixes"][2]) and complete_system_reminder(text)
+
+
 def classify(request, fixture):
     if request.get("model") != fixture["model"]:
         raise ValueError("unrecognized fixture model")
@@ -48,6 +61,7 @@ def classify(request, fixture):
         return "title"
     if (
         len(content) == len(fixture["main_context_prefixes"]) + 1
+        and deferred_tools_reminder(content[2], fixture)
         and all(
             block.get("text", "").startswith(prefix)
             for block, prefix in zip(content[:-1], fixture["main_context_prefixes"], strict=True)

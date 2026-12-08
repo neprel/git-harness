@@ -55,7 +55,7 @@ that subprocess coverage is not merged into the parent coverage report.
 | FEATURE-004 R1/R3 watcher and FEATURE-001 R6 defaults | `unit/test_watcher_batches.py`, `unit/test_watcher_options.py`, `unit/test_watcher_runtime.py`, `unit/test_watcher_command.py`, `integration/test_watcher.py` | Hidden/component globs, both move endpoints, exclusions, default/override timing, ordered bounded batches/rescan, native loss/root recreation, real foreground/background watchdog processes, own-log exclusion/notice and move, other logs, current enrollment, busy/unknown/offline/owner change and no retry after uncertain admission. Synthetic adapter only, no inference. |
 | FEATURE-011 R7 provider | `unit/test_offline_provider.py` | Chat Completions, Responses and Anthropic Messages JSON/SSE, tools/results, terminal events, bounded/strict requests, query matching, errors/timeouts/malformed streams, local-only dummy keys and cleanup. No model inference. |
 | FEATURE-011 R7 confinement | `unit/test_native_isolation.py`, `scripts/run_native.py --isolation-only` | Unit gate/audit tests plus host preflight: child loopback succeeds, IPv4/IPv6/DNS egress is denied; timeouts do not count as proof. Linux namespace/strace and inherited macOS sandbox controls are verified separately by their real-client hosted gates. |
-| FEATURE-011 R7 pinned provisioning | `unit/test_provisioning.py`, `native/test_pinned_version.py`, `scripts/provision_native.py` | Exact Node hashes and npm integrity locks, no install scripts or inherited credentials, fail-closed native version gate. Provisioned client execution is opt-in and not a resume/delivery acceptance pass. |
+| FEATURE-011 R7 latest provisioning | `unit/test_provisioning.py`, `native/test_pinned_version.py`, `scripts/provision_native.py` | Exact Node hashes and npm integrity locks, no install scripts or inherited credentials, fail-closed native version gate. Provisioned client execution is opt-in and not a resume/delivery acceptance pass. |
 
 Do not weaken coverage or skip a required test to hide a missing native client.
 Both wheel and source distribution exclude repository-only `tests/` and
@@ -106,22 +106,25 @@ uv run --locked --offline --no-sync python scripts/run_native.py --inside --mani
 For single-client provisioning and foundation checks, choose `codex`, `claude`,
 `opencode` or `pi`. On Linux ARM64, `provision_native.py --client all` provisions
 all five clients, including Antigravity; its client checks use the acceptance
-suite below, not the four-client foundation suite. Exact pins are Codex
-0.165.0 (0.144.4 fixtures remain historical), Claude 2.1.295 (2.1.209 fixtures remain historical), OpenCode 2.0.23, Pi 0.80.6 and Antigravity1.5.20. Node 22.19.0 downloads
-from nodejs.org with committed SHA-256 values. Per-client npm lockfiles pin
-transitive public-registry integrity. `npm ci --ignore-scripts` installs only
-under a new private destination; provisioning executes no harness. Existing
-destinations are refused, including partial attempts. Native execution verifies
-the lock/binary hashes and versions again under confinement.
+suite below, not the four-client foundation suite. Every provisioning resolves the
+latest official client release without an older-release fallback. Node 22.19.0
+remains a checked prerequisite from nodejs.org; its archive hashes and unrelated
+uv/dependency/action integrity are retained.
 
-Native Linux arm64 provisioning selects the four npm-locked clients, using the same
-Node/client versions and a separately verified official Node archive. Claude uses
-its already locked glibc optional package without postinstall scripts. OpenCode
-selects its already locked glibc ARM executable directly. Pi selects its existing
-Node entry through `.bin/pi`, with Node22.19.0 and dependency locks unchanged.
-Antigravity uses its separately pinned official standalone artifact. Actual client
-execution, including version checks, stays inside private offline Linux Docker.
-Artifact selection does not establish native compatibility or adapter support.
+Each npm client gets a new private package manifest and integrity lock for that
+resolution; npm ci runs without lifecycle scripts or inherited credentials.
+Codex, Claude and OpenCode select the current platform's actual native optional
+package. Pi resolves its installed .bin/pi entry without a fixed distribution
+layout. Antigravity resolves the official latest release's platform archive and
+published digest. The manifest records actual versions, platforms, artifact URLs
+and install-lock/archive/executable digests. Integrity and actual version output
+are checked again under confinement. Existing and partial destinations refuse.
+Acquisition failures or incompatible latest contracts fail; they do not select an
+old build. GitHub release metadata can use the existing CI read token only
+during data-only preparation: Linux supplies an ephemeral BuildKit secret and
+macOS scopes the token to its preparation step. Native execution receives no job
+token; manifests/reports retain only public source URLs and artifact facts. Data-only acquisition does not establish native compatibility.
+
 OpenCode's opt-in adapter tests are in `tests/native/test_opencode.py`, reusing
 the TASK-013 controllers for root/child lifecycle, idle/busy delivery and cleanup,
 nested target/configuration/launch checks, and cold history import/recovery/Core
@@ -199,7 +202,7 @@ prove imported context, same-session append or safe lifecycle cleanup.
 
 Claude's ordinary owned Core case is `tests/native/test_claude.py`, using the
 current package and the finite controller/provider in `tests/native/claude/`.
-The verified scope is Claude2.1.295 and Node22.19.0 on Linux aarch64 glibc in
+The existing Claude verification uses a checked Node prerequisite on Linux ARM64 in
 private unmounted Docker, and on disposable hosted macOS Intel with its native
 artifact and inherited sandbox. The respective egress/ownership controls apply.
 The case checks exact Unicode/multiline safe tmux submission, unsent/busy refusal,
@@ -254,7 +257,7 @@ configuration merge, conflict, idempotence and installed helper checks.
 | FEATURE-006 direct End; FEATURE-008 original owner | `unit/test_claude_channel_end.py`, `unit/test_claude_supervisor.py` | Fake Native OS boundary with real Core sync/disposable workers, captured environment, failed-sync stop, duplicate/delayed callbacks and same-SID newer owner protection. MCP publication can be gone. r8 verifies real automatic unsynced suffix/cursor and original timer stop after MCPdeath, before manualsync, within3s |
 | FEATURE-005 R4/R5; FEATURE-008 history | `unit/test_claude_import_activity.py`, `integration/test_claude_materialization.py`, `native/test_claude.py::test_imported_core_context` | Sealed projection/known writers, common admission/recovery/reuse, actual receiving prior context/new turn/prefix and normal finalization |
 | FEATURE-006 config | `unit/test_claude_configuration.py`, ordinary native case, clean installed-wheel check | Python-generated selective hooks, preserved unrelated entries, installed helper origin; native trust remains manual |
-| FEATURE-011 platform | `unit/test_claude_support.py`, `unit/test_claude_native_gate.py` | Verified Linux aarch64/macOS Intel295 configured scope; unsupported native test environments refuse before lookup |
+| FEATURE-011 platform | `unit/test_claude_support.py`, `unit/test_claude_native_gate.py` | Configured Linux/macOS interfaces; existing CI CPU selection; unsupported native test environments refuse before lookup |
 
 The maintained Channels case is `tests/native/test_claude.py::test_channels_existing_tui`,
 with `tests/native/claude/channel_*.py`. It uses the current Python package and
@@ -270,7 +273,7 @@ The case permits private Linux ARM64 Docker or disposable hosted macOS Intel
 under the respective confinement before client lookup. The
 private container must have canonical `api.anthropic.com` and
 `platform.claude.com` mapped to127.0.0.1 (Docker `--add-host`), capability to bind
-its loopback443 fixture, existing OpenSSL/tmux/strace, and the provisioned pin.
+its loopback443 fixture, existing OpenSSL/tmux/strace, and the resolved manifest.
 No host DNS/hosts/trust is edited. TLS verification uses an ephemeral normal CA;
 normal startup/eligibility/policy responses are fixed locally. Synthetic audit
 control and non-loopback confinement checks precede Native. Native read buffers,
@@ -345,8 +348,8 @@ cross-harness routes or replace the required hosted release gates.
 ## Antigravity adapter acceptance
 
 `tests/native/test_antigravity.py` and `tests/native/antigravity/` use the current
-installed wheel and the pinned Linux ARM64 or macOS Intel Antigravity CLI1.5.20
-direct artifact.
+installed wheel and the latest resolved official Antigravity CLI artifact in the
+existing isolated test environment.
 The data-only provisioner validates the existing official archive and binary;
 it does not use npm or execute a host client. `provision_native.py --client all`
 combines the four existing npm locks and this artifact on each verified OS, with
@@ -393,7 +396,7 @@ other-platform, arbitrary-layout, automatic-compaction identity or cross-route
 claim follows. TASK-015 and TASK-018 remain separate gates.
 
 
-The pinned Antigravity delivery/trigger mode can display completed responses
+The configured Antigravity delivery/trigger mode can display completed responses
 that do not appear in its persisted SQLite history, including after normal
 exit. The gate proves delivery with the exact displayed response, a new verified
 fully-idle Stop and current owner/SID, then checks worker cleanup and normal
@@ -408,7 +411,7 @@ claims lossless export of every displayed turn.
 
 The approved verification strategy has three parts: twenty synthetic actual-Core/
 owning-codec directions; accepted native import/export, prior-context/new-turn
-and suffix proofs for each adapter at its current pin/mode; and one actual-Core
+and suffix proofs for each adapter in its configured mode; and one actual-Core
 five-switch native cycle Codex -> Claude -> OpenCode -> Pi -> Antigravity -> Codex.
 These are not twenty native pair passes. Reuse valid independently accepted
 per-adapter evidence. Add a targeted pair only for a concrete unresolved issue.
@@ -429,8 +432,9 @@ new Native replies, owning readback/canonical suffix, original prefix/event IDs,
 repeat sync no-op, normal exits and original owner cleanup. Startup wrappers and
 known title requests never substitute for a Main turn or history proof.
 
-Exact verified Linux ARM64 and macOS Intel pins are Codex0.165.0, Claude2.1.295,
-OpenCode2.0.23, Pi0.80.6 and Antigravity1.5.20. Provisioning is separate from
+Existing native jobs use Linux ARM64 and macOS Intel with the latest official
+clients. Actual release/artifact observations are stored in technical reports.
+Provisioning is separate from
 execution. Both use controlled HOME/cwd/credentials, fixed loopback responses,
 finite bounds and verified non-loopback denial including children. Linux adds
 network-none Docker, syscall audit and actual container removal; hosted Mac uses
@@ -454,7 +458,7 @@ separately. Publication remains an owner action.
 ### Hosted execution selection
 
 The `CI` workflow has five clearly named job groups: portable, workflow lint,
-pinned native versions, native Linux and native macOS. `Release` verifies the
+latest resolved native versions, native Linux and native macOS. `Release` verifies the
 latest trusted exact-commit CI result in its identity job before build/publication;
 it does not execute the CI jobs again. These are the
 only two workflow files; there are no helper workflows or duplicate Release PR
@@ -497,7 +501,7 @@ commit; TASK-016 remains responsible for that final release verification.
 
 ### Hosted macOS native verification
 
-Mac evidence is for Intel/Darwin24.6.0 and the five versions above, with
+Mac evidence is for Intel/Darwin24.6.0 and its recorded client artifacts, with
 Node22.19.0. It verifies the recorded configured interactive modes: Codex owned
 embedded TUI; Claude explicit Channels opt-in and guarded idle tmux; configured
 OpenCode TUI/service, Pi extension and Antigravity TUI commands. This does not

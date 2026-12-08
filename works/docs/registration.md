@@ -5,11 +5,11 @@
 proof. Supply endpoints explicitly for another session; caller environment
 endpoints are never used to enrich that identity. Native
 adapters require their verified configured startup modes; a manual shell SID
-does not supply missing native provenance. OpenCode's configured 2.0.23 TUI plugin
+does not supply missing native provenance. OpenCode's configured TUI plugin
 registers its owned context and supports probe; shell discovery without that
 owned channel remains unsupported. See the [CLI reference](cli.md#init) for all
-init options and the [support matrix](../README.md#five-harnesses-explicit-boundaries)
-for accepted Linux ARM64/macOS Intel modes. Registration is an observation, not
+init options and the [configured modes](../README.md#five-harnesses-explicit-boundaries)
+for the required configured modes and their actual verification scope. Registration is an observation, not
 a continuing claim that the session is live.
 
 Target lookup resolves relative to the command launch directory, in order:

@@ -33,7 +33,8 @@ def test_extension_is_rendered_selectively_and_repeated_install_is_readonly(conf
     configuration.configure(configuration_request)
     assert (path.read_bytes(), path.stat().st_mtime_ns) == before
     assert any(
-        "Linux ARM 0.80.6" in warning and "uncertain" in warning for warning in result.warnings
+        "installed native package/entry" in warning and "uncertain" in warning
+        for warning in result.warnings
     )
 
 

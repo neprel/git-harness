@@ -49,7 +49,7 @@ def configure(request):
         edit.validate()
     result = ConfigureResult(
         tuple(
-            ConfigurationChange(edit.path, edit.action, "OpenCode 2.0.23 TUI integration")
+            ConfigurationChange(edit.path, edit.action, "OpenCode native TUI integration")
             for edit in edits
         ),
         (

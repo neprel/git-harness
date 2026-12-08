@@ -15,6 +15,7 @@ class VisibleInput:
 _FOOTERS = frozenset(
     {
         "  ⏸ manual mode on · ? for shortcuts · ← for agents",
+        "  ⏸ manual mode on · ? for shortcuts",
         "  ⏸ manual mode on",
         "  Press Ctrl-C again to exit",
     }

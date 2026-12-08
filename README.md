@@ -31,13 +31,13 @@ trust. `sync` enables history; exit the source harness before switching.
 
 ## Supported harnesses
 
-| Harness / version | `message` | Registration / status | History / resume |
+| Harness | `message` | Registration / status | History / resume |
 |---|---|---|---|
-| Codex 0.165.0 | `thread/queue/add` RPC | Owned `app-server` + `--remote` TUI; `thread/read` | Rollout JSONL; `resume ID` |
-| Claude Code 2.1.295 | MCP `notifications/claude/channel` (opt-in) | Hooks, owned metadata; MCP when enabled | Session JSONL; `--resume ID` |
-| OpenCode 2.0.23 | HTTP `POST /api/session/ID/prompt`, `delivery: queue` | Plugin + session/activity API | Session export/import; `--session ID` |
-| Pi 0.80.6 | Extension: `pi.sendUserMessage(text, {deliverAs: "followUp"})` | Extension events + local socket | Session JSONL/branches; `--session FILE` |
-| Antigravity 1.5.20 | Local API `SendUserCascadeMessage` | `statusLine` + completed-turn `Stop` hook | SQLite history; `--conversation ID` |
+| Codex | `thread/queue/add` RPC | Owned `app-server` + `--remote` TUI; `thread/read` | Rollout JSONL; `resume ID` |
+| Claude Code | MCP `notifications/claude/channel` (opt-in) | Hooks, owned metadata; MCP when enabled | Session JSONL; `--resume ID` |
+| OpenCode | HTTP `POST /api/session/ID/prompt`, `delivery: queue` | Plugin + session/activity API | Session export/import; `--session ID` |
+| Pi | Extension: `pi.sendUserMessage(text, {deliverAs: "followUp"})` | Extension events + local socket | Session JSONL/branches; `--session FILE` |
+| Antigravity | Local API `SendUserCascadeMessage` | `statusLine` + completed-turn `Stop` hook | SQLite history; `--conversation ID` |
 
 Watchers/timers use the same delivery. Native first; tmux fallback requires
 definite non-delivery and verified safe input: paste, then Enter. Uncertain
@@ -45,8 +45,10 @@ admission is not retried. Other harnesses require an adapter.
 
 [History losses](works/docs/history.md) apply, including Antigravity replies absent
 from native storage. [Tested platforms/modes](works/docs/testing.md): portable
-Linux/macOS; configured native Linux ARM64 and macOS Intel at the listed pins.
-Other architectures and Windows integration remain unverified.
+Linux/macOS interfaces. Existing isolated native jobs use Linux ARM64 and hosted
+macOS Intel; their CPU selection is not a runtime allowlist. Actual client
+versions and artifacts belong in technical reports. Windows integration remains
+unverified.
 
 ## Agent identity
 

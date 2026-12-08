@@ -9,6 +9,7 @@
   "main_context_prefixes": [
     "<system-reminder>\n# Environment",
     "<system-reminder>\nYou are powered by the model named Haiku 4.5. The exact model ID is claude-haiku-4-5-20251001. Assistant knowledge cutoff is February 2025.",
+    "<system-reminder>\nThe following deferred tools are now available via ToolSearch. Their schemas are",
     "<system-reminder>\nAvailable agent types for the Agent tool:",
     "<system-reminder>\nThe following skills are available for use with the Skill tool:",
     "<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>",

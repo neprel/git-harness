@@ -211,6 +211,26 @@ class View:
             observed_exit = (
                 os.waitstatus_to_exitcode(self.status) if self.status is not None else None
             )
+            if self.status is not None:
+                # Closed failure facts only: never copy terminal contents into
+                # the public report or change the registration assertion.
+                report["stage"] = "registration"
+                report["failure_observation"] = {
+                    "core_exit_before_registration": observed_exit,
+                    "requested_resume": expected_sid is not None,
+                    "helper_handoff_captured": self.proof is not None,
+                    "private_launch_refused": (
+                        b"git-harness: Codex owned launch refused or failed" in self.transcript
+                    ),
+                    "shutdown_uncertain": b"git-harness: Codex shutdown is uncertain"
+                    in self.transcript,
+                    "saved_origin_disagrees": (
+                        b"Codex saved launch origin is missing or disagrees" in self.transcript
+                    ),
+                    "installation_changed": b"installation_changed:" in self.transcript,
+                    "owner_uncertain": b"uncertain_owner:" in self.transcript,
+                    "native_error_visible": b"Error:" in self.transcript,
+                }
             assert self.status is None, (
                 f"Core exited {observed_exit} before registration; see private exception capture"
             )

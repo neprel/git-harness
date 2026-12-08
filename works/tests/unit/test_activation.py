@@ -1653,9 +1653,7 @@ def test_only_native_opencode_wiring_opts_into_enrollment_on_linux():
     from git_harness.harnesses import HARNESSES
 
     assert {name for name, adapter in HARNESSES.items() if service.supported(adapter)} == (
-        {"opencode"}
-        if sys.platform in {"linux", "darwin"}
-        else set()
+        {"opencode"} if sys.platform in {"linux", "darwin"} else set()
     )
 
 

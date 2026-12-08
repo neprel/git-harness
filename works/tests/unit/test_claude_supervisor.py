@@ -1,5 +1,6 @@
 """One native child is simulated; no client, inference or user state is used."""
 
+import json
 import os
 import subprocess
 from types import SimpleNamespace
@@ -10,7 +11,7 @@ import pytest
 from git_harness.errors import GitHarnessError
 from git_harness.harnesses.claude import read_context, supervisor
 from git_harness.harnesses.claude.metadata import MetadataUnknown, Observation
-from git_harness.session import RegistrationReceipt, Target
+from git_harness.session import NativeSession, RegistrationReceipt, Target
 
 pytestmark = pytest.mark.unit
 SID = "10000000-0000-4000-8000-000000000000"
@@ -78,8 +79,11 @@ def owned(workspace, monkeypatch):
         return RegistrationReceipt(descriptor, None)
 
     monkeypatch.setattr(supervisor, "register", register)
+    checkpoint = SimpleNamespace(value=None)
     monkeypatch.setattr(
-        supervisor, "HistoryStore", lambda target, environment: (target, environment)
+        supervisor,
+        "HistoryStore",
+        lambda target, environment: SimpleNamespace(snapshot=lambda: checkpoint.value),
     )
 
     def sync(store, adapters, environment, request):
@@ -103,6 +107,7 @@ def owned(workspace, monkeypatch):
         descriptor=descriptor,
         adapter=adapter,
         adapters={"claude": adapter},
+        checkpoint=checkpoint,
     )
 
 
@@ -138,6 +143,44 @@ def test_one_child_original_receipt_only_at_child_exit(owned, resumed, option):
     assert request.expected_owner.agent_id == stopped["agent_id"] == "original"
     assert request.expected_source.session_id == stopped["session_id"] == SID
     assert owned.descriptor["agent_id"] == "newer"
+
+
+def checkpoint_context(owned):
+    native = NativeSession("claude", SID, owned.target.launch_directory)
+    return read_context.encode(native, supervisor.native_home(owned.env))
+
+
+def set_checkpoint(owned, context):
+    owned.checkpoint.value = SimpleNamespace(
+        sessions={
+            supervisor.SourceIdentity("claude", SID).key: SimpleNamespace(history_context=context)
+        }
+    )
+
+
+def test_resume_keeps_exact_checkpoint_origin_with_new_release_observation(owned):
+    context = checkpoint_context(owned)
+    set_checkpoint(owned, context)
+    assert run(owned, resumed=True) == 0
+    native = next(call[1] for call in owned.calls if call[0] == "register")
+    assert native.history_context == context
+    assert json.loads(context)["client_version"] is None
+    assert native.owner.process.pid == owned.child.pid
+    assert owned.calls[-1][1]["expected_owner"].agent_id == "original"
+
+
+@pytest.mark.parametrize("change", ["session_id", "launch_directory", "home", "malformed"])
+def test_resume_checkpoint_origin_mismatch_never_registers_fresh_context(owned, change):
+    value = json.loads(checkpoint_context(owned))
+    if change == "session_id":
+        value[change] = "20000000-0000-4000-8000-000000000000"
+    elif change in {"launch_directory", "home"}:
+        value[change] += "/other"
+    else:
+        value.pop("version")
+    set_checkpoint(owned, json.dumps(value))
+    assert run(owned, resumed=True) == 1
+    assert [call[0] for call in owned.calls] == ["spawn"]
 
 
 def test_failed_final_sync_still_stops_original_owner(owned, monkeypatch):

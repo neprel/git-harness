@@ -156,7 +156,7 @@
           }
         },
         {
-          "name": "Prepare pinned data-only Docker image",
+          "name": "Prepare verified prerequisites and latest clients",
           "run": "mkdir -p .native-tools\ncp \"$(command -v uv)\" .native-tools/uv\ncp \"$(command -v uvx)\" .native-tools/uvx\nuv --version\ndocker build --no-cache --build-arg \"NATIVE_CLIENT=$NATIVE_CLIENT\" --file tests/native/Dockerfile.foundation --tag \"git-harness-native-foundation:$NATIVE_CLIENT\" ."
         },
         {
@@ -198,8 +198,11 @@
           }
         },
         {
-          "name": "Prepare pinned data-only Docker image",
-          "run": "uv sync --locked --dev\nuv run --locked python scripts/check_native_acceptance.py\nmkdir -p .native-tools\ncp \"$(command -v uv)\" .native-tools/uv\ncp \"$(command -v uvx)\" .native-tools/uvx\nuv --version\ndocker build --no-cache --build-arg NATIVE_CLIENT=all --file tests/native/Dockerfile.foundation --tag git-harness-native-acceptance:all ."
+          "name": "Prepare verified prerequisites and latest clients",
+          "run": "uv sync --locked --dev\nuv run --locked python scripts/check_native_acceptance.py\nmkdir -p .native-tools\ncp \"$(command -v uv)\" .native-tools/uv\ncp \"$(command -v uvx)\" .native-tools/uvx\nuv --version\ndocker build --no-cache --secret id=github_token,env=GITHUB_TOKEN --build-arg NATIVE_CLIENT=all --file tests/native/Dockerfile.foundation --tag git-harness-native-acceptance:all .",
+          "env": {
+            "GITHUB_TOKEN": "${{ github.token }}"
+          }
         },
         {
           "name": "Run each adapter once and the shared cycle once inside offline Docker",
@@ -241,7 +244,10 @@
         },
         {
           "name": "Prepare existing renderer and all five latest clients",
-          "run": "brew install tmux\nuv sync --locked --dev\nuv run --locked python scripts/check_native_acceptance.py\nuv run --locked python scripts/provision_native.py --destination \"$RUNNER_TEMP/git-harness-native\" --client all\nuv build\nuv pip install --python .venv/bin/python --no-deps --reinstall dist/*.whl\ntest \"$GITHUB_ACTIONS\" = true\ntest \"$RUNNER_OS\" = macOS\nprintf '%s\\n' '127.0.0.1 api.anthropic.com platform.claude.com' | sudo -n /usr/bin/tee -a /etc/hosts >/dev/null"
+          "run": "brew install tmux\nuv sync --locked --dev\nuv run --locked python scripts/check_native_acceptance.py\nuv run --locked python scripts/provision_native.py --destination \"$RUNNER_TEMP/git-harness-native\" --client all\nuv build\nuv pip install --python .venv/bin/python --no-deps --reinstall dist/*.whl\ntest \"$GITHUB_ACTIONS\" = true\ntest \"$RUNNER_OS\" = macOS\nprintf '%s\\n' '127.0.0.1 api.anthropic.com platform.claude.com' | sudo -n /usr/bin/tee -a /etc/hosts >/dev/null",
+          "env": {
+            "GITHUB_TOKEN": "${{ github.token }}"
+          }
         },
         {
           "name": "Run each adapter once and the shared cycle once under private macOS confinement",

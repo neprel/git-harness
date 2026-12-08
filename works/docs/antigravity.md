@@ -3,9 +3,9 @@
 See the [CLI reference](cli.md) for public command options, results and errors.
 
 The `antigravity` adapter supports configured discovery, probe, launch/resume,
-native delivery, history read/write and selective configuration on Linux ARM64
-and macOS Intel Antigravity CLI1.5.20. Other platforms/builds refuse native
-operations. The modes and limitations below bound that support. No extra runtime
+native delivery, history read/write and selective configuration through the
+required Linux/macOS interfaces. Compatible releases are not gated by binary
+hashes, sizes or the CPUs chosen for CI. Unknown native contracts refuse. The modes and limitations below bound that support. No extra runtime
 dependency is used.
 
 The implementation uses the existing TUI's native local API and a managed native
@@ -36,7 +36,7 @@ when the TUI exits normally first. Registration alone does not backfill it.
 
 The TUI also runs with only the server token, but the native sender then has no
 client credential and returns definite non-delivery. An owning tmux pane can be
-bound through the existing shared discovery checks. Narrow terminal fallback is independently verified on the pinned layout: it requires the exact current composer, end cursor, normal footer
+bound through the existing shared discovery checks. Narrow terminal fallback is independently verified on the captured supported layout: it requires the exact current composer, end cursor, normal footer
 and stable original Native identity, not only an idle backend report. The current
 matcher recognizes the captured 120x40 blue-prompt Gemini 3.1 Pro (Low) layout
 (default/accept-edits); unknown themes, wrapping or layouts remain unverified.
@@ -49,7 +49,7 @@ a newer Core owner. Unconfirmed admission remains
 uncertain with no resend. Native Stop means an execution loop stopped, not process
 exit. Optional run now uses one foreground child and an in-memory original receipt;
 after actual child exit it attempts final sync, then original-owner stop even when
-sync fails. This foreground exit composition is independently verified on the pinned Linux mode. Exact-ID
+sync fails. This foreground exit composition is independently verified in the configured native mode. Exact-ID
 resume restores the single captured workspace/HOME instead of a later caller's
 profile. Existing workers check their original process binding; explicit sync/stop
 and stop --gc remain available. For direct manual `agy` without running watcher/timer workers, the managed
@@ -83,7 +83,7 @@ prefixes remain preserved. These bounded checks do not establish cross-route
 acceptance. Actual automatic-compaction identity has not
 been observed; compatible-summary continuation is a separate verified behavior.
 
-The pinned default serializer omits assistant images from model context. The
+The native default serializer omits assistant images from model context. The
 history writer retains their original portable data and native inline bytes,
 and reports `antigravity.default_assistant_image_context_omitted` per image.
 Storage readback does not prove model visibility. In the isolated receiving

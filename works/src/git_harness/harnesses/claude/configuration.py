@@ -116,7 +116,7 @@ def configure(request):
         ),
         (
             "git-harness run owns registration and original-receipt finalization.",
-            "Direct native End attempts cleanup only for a pinned parent paired with its "
+            "Direct native End attempts cleanup only for the original parent paired with its "
             "existing original direct registration; unpaired callbacks do nothing.",
             "Hooks require normal native project trust; no trust setting is changed.",
             "Nested launches need native settings discovery or a local settings link.",

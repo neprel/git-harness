@@ -123,6 +123,20 @@ def test_live_read_uses_verified_sdk_leaf_and_fixed_file_origin(scope):
     assert len(calls) == 3 and all(call[1] == "probe" for call in calls)
 
 
+def test_diagnostic_release_refresh_does_not_change_verified_live_history(scope, monkeypatch):
+    session, value, file, _ = scope
+    unchanged = file.read_bytes()
+    releases = iter([None, "observed-current", "observed-refreshed"])
+
+    def exchange(*_args, **_options):
+        return {"status": "current", "native": {**value, "client_version": next(releases)}}
+
+    monkeypatch.setattr(protocol, "exchange", exchange)
+    result = managed.live_read(ReadHistoryRequest(session, 1))
+    assert len(result.events) == 5 and file.read_bytes() == unchanged
+    assert result.session.history_context == session.history_context
+
+
 def test_sdk_leaf_move_without_file_bytes_is_conflict(scope, monkeypatch):
     session, value, file, _ = scope
     unchanged = file.read_bytes()

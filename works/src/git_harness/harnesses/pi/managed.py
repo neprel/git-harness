@@ -89,7 +89,6 @@ def live_read(request):
         raise HistoryConflict("Pi native history has not been verified on disk") from error
     second = current(session, budget)
     stable_fields = (
-        "client_version",
         "pid",
         "session_id",
         "launch_directory",

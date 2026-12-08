@@ -47,7 +47,29 @@ function frozen<T>(value: T): T {
   return value
 }
 const same = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right)
-const canonicalFile = (value: string) => join(realpathSync(dirname(value)), resolve(value).split("/").at(-1)!)
+function canonicalPath(value: string): string {
+  let path = resolve(value)
+  const missing: string[] = []
+  for (;;) {
+    try { return join(realpathSync(path), ...missing) }
+    catch (error) {
+      if (!(error instanceof Error) || !("code" in error) || error.code !== "ENOENT") throw error
+      // Only absent native SDK path components may be deferred. A dangling
+      // symlink or an existing inaccessible/non-directory entry must refuse.
+      try { lstatSync(path) }
+      catch (absent) {
+        if (!(absent instanceof Error) || !("code" in absent) || absent.code !== "ENOENT") throw absent
+        const parent = dirname(path)
+        if (parent === path) throw error
+        missing.unshift(path.slice(parent.length).replace(/^\//, ""))
+        path = parent
+        continue
+      }
+      throw error
+    }
+  }
+}
+const canonicalFile = (value: string) => join(canonicalPath(dirname(value)), resolve(value).split("/").at(-1)!)
 const warn = (reason: string) => console.error("git-harness Pi: " + reason)
 
 function helperDiagnostic(value: unknown): number[] | undefined {
@@ -105,7 +127,7 @@ export default function (pi: ExtensionAPI) {
       return { client_version: clientVersion, client_entry: clientEntry, client_executable: clientExecutable, explicit_extension: explicitExtension,
         mode, pid: process.pid, session_id: scope.sid,
         launch_directory: scope.launch, agent_directory: realpathSync(resolve(getAgentDir())),
-        session_directory: realpathSync(scope.ctx.sessionManager.getSessionDir()),
+        session_directory: canonicalPath(scope.ctx.sessionManager.getSessionDir()),
         session_file: scope.file, leaf_id: leaf, idle: scope.ctx.isIdle(),
         pending: scope.ctx.hasPendingMessages(), closing: scope.closing }
     } catch { return }

@@ -39,7 +39,7 @@ def configure(request):
     result = ConfigureResult(
         (ConfigurationChange(edit.path, edit.action, "Pi installed/Core integration"),),
         (
-            "Pi native support is verified for Linux ARM 0.80.6; sends remain uncertain.",
+            "Pi requires the installed native package/entry and extension; sends remain uncertain.",
             "Native project trust remains manual; no native settings or trust flags are changed.",
             "Nested launches require explicit -e loading or an exact cwd-local extension link.",
         ),

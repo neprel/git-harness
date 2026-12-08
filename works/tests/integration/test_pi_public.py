@@ -33,9 +33,7 @@ def test_public_probe_read_and_uncertain_send_use_existing_view(scope):
     result = adapter.send(SendRequest(session, "literal /hello 世界\nline", 2, session.owner))
     assert result.status is DeliveryStatus.UNCERTAIN
     assert sum(call[1] == "send" for call in calls) == 1
-    assert bool(adapter.capabilities.supported) == (
-        platform.system() in {"Linux", "Darwin"}
-    )
+    assert bool(adapter.capabilities.supported) == (platform.system() in {"Linux", "Darwin"})
 
 
 def test_public_configuration_and_launch_plan_are_concrete(candidate, workspace):

@@ -5,7 +5,7 @@ For command parameters, JSON fields and errors, see [sync and run](cli.md#sync).
 `history.py` provides shared storage for adapter orchestration. It does not parse
 native transcripts. `sync` and `run` share its synchronization operations. All
 native compatibility requires adapter-specific verification; synthetic tests
-establish only the common contract. Linux OpenCode 2.0.23 reads and fresh imports
+establish only the common contract. OpenCode reads and fresh imports
 have bounded installed-wheel evidence. Cross-harness verification combines twenty
 synthetic Core/codec directions, per-adapter native proofs and one all-five native
 Core cycle; it does not claim twenty native pair executions.
@@ -22,14 +22,14 @@ changing portable representation; they are not lossless event round trips.
 A known returned candidate can recover without another write; an unknown import
 outcome stays pending and is not retried. When the known persistent backend and
 its named replacement have positively ended or are absent, actual history commands
-can use the pinned native `session export/import --standalone` CLI. These temporary
+can use the native `session export/import --standalone` CLI. These temporary
 helpers must exit with their command; history operations do not start a persistent
 managed service. The receiving profile and exact database must match the saved
 origin. Unknown processes/configuration and in-memory cold history stay uncertain.
 Strict previews, including `run --print`, refuse required cold initialization
 before invoking the native CLI. Installed public CLI import/recovery and receiving TUI continuation
 are verified with a synthetic source, not a native cross-harness Core migration.
-The pinned exact session-not-found DTO for the requested SID, bracketed by native
+The exact required session-not-found DTO for the requested SID, bracketed by native
 health and origin checks, can attest native absence. Generic404, malformed replies
 and unavailable backends cannot. The activity query remains independent of row
 absence. An owned idle native-session deletion followed by public CLI restore to
@@ -40,7 +40,7 @@ foreground command starts its normal replacement service. Cold import candidate
 recovery is verified once with a synthetic source. That individual import proof
 is separate from the cross-harness verification above. Current native support
 also includes the separately accepted configured macOS Intel modes; see the
-[support matrix](../README.md#five-harnesses-explicit-boundaries).
+[configured modes](../README.md#five-harnesses-explicit-boundaries).
 
 History is opt-in. Explicit `sync` (without `--dry-run`) or
 `HistoryStore.enable()` / `writer(create=True)` creates
@@ -185,7 +185,7 @@ not disabled history. Read-only status reports that conflict. Final spawn refuse
 an unresolved import even when a caller holds a matching physical-state pin;
 resolution must complete through the verified shared import-recovery operation.
 
-Claude2.1.295 on Linux aarch64 reads the captured native project JSONL and writes
+Claude reads the captured native project JSONL and writes
 fresh UUID projections; it does not rewrite an existing live transcript. Import
 readback binds the canonical projection, native byte prefix and captured profile.
 An ownerless candidate is inactive only while its full fresh projection is sealed
@@ -200,7 +200,7 @@ normal finalization are verified with a file-only canonical fixture. That fixtur
 is not a running source harness or proof of all twenty ordered native routes. Native
 metadata omissions and projection transformations remain explicit loss counters.
 
-The Claude reader recognizes the observed2.1.295 user/isMeta channel envelope
+The Claude reader recognizes the required user/isMeta channel envelope
 from the managed git-harness server as literal user text. It keeps the normal
 active graph, sidechain and metadata rules. Fresh cursors use graph-v3.
 Existing graph-v2 history keeps its original selection and v2 lineage for ordinary no-ops and
@@ -218,13 +218,18 @@ their existing exclusion/prefix rules.
 
 ## Pi captured tree history
 
-Pi0.80.6 Linux aarch64 reads its native version3 JSONL tree at the active SDK
+Pi reads its native version3 JSONL tree at the active SDK
 branch. A live view must attest SID, file, profile, launch directory and leaf;
 physical tail order alone cannot identify the active branch. Captured origins
 and import-prefix receipts stay unchanged across registration and reload. An
 ownerless former read may recover its canonical directory from fully validated
 saved context; this grants no live-owner, cleanup, launch or delivery authority.
 All known writers still require independent activity checks.
+
+Native system instructions and tool declarations are runtime context. Pi reports
+their omission as `pi.native_context_message`; they do not become portable
+conversation or configure the receiving harness. Their physical records still
+participate in prefix and cursor validation.
 
 Fresh imports create a new native session, preserve canonical originals and
 report native metadata/content transformations. Validated canonical history can

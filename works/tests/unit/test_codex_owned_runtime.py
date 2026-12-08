@@ -21,6 +21,7 @@ from git_harness.harnesses.base import (
     WriteHistoryRequest,
 )
 from git_harness.harnesses.codex import api, owned, read_context, runtime, storage
+from git_harness.harnesses.codex.api import Client as ProtocolClient
 from git_harness.history import HistoryConflict, ProjectionBoundary
 from git_harness.processes import ProcessIdentity
 from git_harness.session import RuntimeOwner
@@ -312,6 +313,102 @@ def test_captured_history_routing_ignores_later_wrong_home_and_requires_context(
         .available
         is None
     )
+
+
+def test_live_history_path_precedes_native_index(native, live):
+    home = read_context.home(native)
+    assert not (home / "state_5.sqlite").exists()
+    storage._sidecar_path(home, native.session_id).unlink()
+    original = native.history_path.read_bytes()
+    result = runtime.OwnedAdapter().read_history(
+        ReadHistoryRequest(replace(native, history_path=None), 1)
+    )
+    assert result.session.history_path == native.history_path
+    assert native.history_path.read_bytes() == original
+    assert live.calls == ["facts", "connect", "thread", "facts", "close"]
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"loaded": False},
+        {"direct_input": False},
+        {"ephemeral": True},
+        {"parent_id": "another-root"},
+        {"path": None},
+        {"path": Path("/tmp/unrelated-rollout.jsonl")},
+    ],
+)
+def test_live_history_refuses_unverified_root_or_path(native, live, changes):
+    live.row = replace(live.row, **changes)
+    with pytest.raises(HistoryConflict):
+        runtime.OwnedAdapter().read_history(
+            ReadHistoryRequest(replace(native, history_path=None), 1)
+        )
+
+
+@pytest.mark.parametrize("changed", ["owner", "peer"])
+def test_live_history_rechecks_original_owner_and_peer(native, live, changed):
+    if changed == "owner":
+        native = replace(native, owner=replace(native.owner, runtime_id="another-owner"))
+    else:
+        live.fail_after = True
+    with pytest.raises(HistoryConflict, match="live history path is unverified"):
+        runtime.OwnedAdapter().read_history(
+            ReadHistoryRequest(replace(native, history_path=None), 1)
+        )
+
+
+def test_cold_history_does_not_infer_path_or_start_backend(native, live, monkeypatch):
+    home = read_context.home(native)
+    storage._sidecar_path(home, native.session_id).unlink()
+    monkeypatch.setattr(runtime, "process_alive", lambda process: False)
+    with pytest.raises(HistoryConflict, match="no verified path"):
+        runtime.OwnedAdapter().read_history(
+            ReadHistoryRequest(replace(native, history_path=None), 1)
+        )
+    assert live.calls == []
+
+
+@pytest.mark.parametrize("field", ["id", "sessionId", "cwd"])
+def test_live_history_rejects_wrong_native_thread_identity(native, live, monkeypatch, field):
+    row = {
+        "id": native.session_id,
+        "sessionId": native.session_id,
+        "cwd": str(native.launch_directory),
+        "path": str(native.history_path),
+        "status": {"type": "idle"},
+        "canAcceptDirectInput": True,
+        "ephemeral": False,
+        "parentThreadId": None,
+    }
+    row[field] = "/tmp/another-cwd" if field == "cwd" else "another-session"
+    rpc = SimpleNamespace(_request=lambda method, params: {"thread": row})
+    monkeypatch.setattr(
+        api.Client, "thread", lambda client, sid, cwd: ProtocolClient.thread(rpc, sid, cwd)
+    )
+    with pytest.raises(HistoryConflict, match="live history path is unverified"):
+        runtime.OwnedAdapter().read_history(
+            ReadHistoryRequest(replace(native, history_path=None), 1)
+        )
+
+
+def test_live_history_shares_budget_with_storage(native, live, monkeypatch, fake_clock):
+    original = api.Client.thread
+
+    def delayed(client, sid, cwd):
+        fake_clock.advance(0.4)
+        return original(client, sid, cwd)
+
+    monkeypatch.setattr(api.Client, "thread", delayed)
+    original_read = storage.read
+
+    def read(request, environment):
+        assert request.timeout == pytest.approx(0.6)
+        return original_read(request, environment)
+
+    monkeypatch.setattr(storage, "read", read)
+    runtime.OwnedAdapter().read_history(ReadHistoryRequest(replace(native, history_path=None), 1))
 
 
 def test_private_runtime_does_not_replace_public_adapter():

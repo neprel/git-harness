@@ -49,21 +49,24 @@ ownership checks. See the [context guide](https://github.com/neprel/git-harness/
 
 ## Five harnesses, explicit boundaries
 
-| Harness | Verified native version | Mode |
-|---|---|---|
-| Codex | 0.165.0 | Owned embedded TUI |
-| Claude Code | 2.1.295 | Explicit Channels opt-in; verified idle tmux fallback |
-| OpenCode | 2.0.23 | Configured native TUI/service |
-| Pi | 0.80.6 | Configured native extension |
-| Antigravity | 1.5.20 | Configured native TUI commands |
+| Harness | Required configured mode |
+|---|---|
+| Codex | Owned backend and embedded remote TUI |
+| Claude Code | Explicit Channels opt-in; verified idle tmux fallback |
+| OpenCode | Native TUI plugin and captured service/API |
+| Pi | Native extension and captured package entry |
+| Antigravity | Native TUI status/Stop hooks and local API |
 
-Native integration is verified on these **Linux ARM64 and macOS Intel** builds
-and configured modes. The five native components and shared history cycle have
-separate accepted evidence on each OS; this does not verify every terminal,
+Adapters use Linux/macOS process and Unix interfaces. Compatible application
+releases are not selected by version, executable hash or CI CPU allowlists.
+Unknown ownership, changed required interfaces and unsafe input still refuse.
+Verification provisions the latest official clients and records actual versions
+and artifacts in technical reports. Existing native jobs use private Linux ARM64
+Docker and disposable hosted macOS Intel; this does not establish every terminal,
 attachment mode or architecture. Python 3.11+ is required; portable CI covers
 Linux/macOS on 3.11–3.13. Windows integration remains unverified. See the
 [verification scope](https://github.com/neprel/git-harness/blob/main/works/docs/testing.md#hosted-macos-native-verification)
-for exact pins, evidence and release gates.
+for test environments, actual evidence and release gates.
 
 Admission can be uncertain; do not retry blindly. History transfer has explicit
 losses: for example, displayed Antigravity trigger replies can be absent from

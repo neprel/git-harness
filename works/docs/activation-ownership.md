@@ -1,6 +1,6 @@
 # Conditional activation ownership
 
-This common foundation implements approved CHANGE-004. OpenCode's configured 2.0.23
+This common foundation implements approved CHANGE-004. OpenCode's configured
 TUI registration/probe integration enables it; other built-in adapters do not.
 Neutral test adapters verify the Core contract and provide no native provenance,
 platform or capability evidence. See [configuration](configuration.md) for the

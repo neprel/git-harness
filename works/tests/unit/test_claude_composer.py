@@ -64,3 +64,17 @@ def test_nbsp_inside_expected_text_is_not_normalized_to_space():
 
 def test_extra_visible_input_cannot_match_empty_prompt():
     assert observe(RECORDS[1], expected_input=None, cursor_x=2) is None
+
+
+@pytest.mark.parametrize("record", [RECORDS[0], RECORDS[1], RECORDS[3]])
+def test_observed_footer_without_agents_hint_preserves_exact_input(record):
+    # TASK-044 latest native observation: only the optional agents hint is absent.
+    lines = record["text"].splitlines()
+    lines[-1] = "  ⏸ manual mode on · ? for shortcuts"
+    text = "\n".join(lines) + "\n"
+    value = observe(record, text=text)
+    assert value is not None and value.text == (record["expected"] or "")
+    assert observe(record, text=text, expected_input="different") is None
+    assert observe(record, text=text, cursor_x=record["cursor_x"] + 1) is None
+    lines[-1] += " · unknown dialog"
+    assert observe(record, text="\n".join(lines) + "\n") is None

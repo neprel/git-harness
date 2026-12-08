@@ -245,6 +245,51 @@ def test_unknown_model_or_content_is_refused_before_fixed_response(change):
         fixture.classify(body, WIRE)
 
 
+def test_native_controlled_tool_context_keeps_exact_channel_envelope():
+    body = request()
+    body["messages"][0]["content"] = [
+        {"type": "text", "text": WIRE["channel_tool_context_prefix"] + "\n</system-reminder>"},
+        {"type": "text", "text": fixture.ENVELOPE},
+    ]
+    assert fixture.classify(body, WIRE) == "main"
+
+
+@pytest.mark.parametrize("change", ["unknown_tool", "truncated", "nested"])
+def test_native_tool_context_does_not_accept_unknown_or_malformed_reminder(change):
+    text = WIRE["channel_tool_context_prefix"] + "\n</system-reminder>"
+    if change == "unknown_tool":
+        text = text.replace("mcp__git-harness__channel", "mcp__unrelated__channel")
+    elif change == "truncated":
+        text = text.removesuffix("</system-reminder>")
+    else:
+        text += "<system-reminder>extra</system-reminder>"
+    body = request()
+    body["messages"][0]["content"] = [
+        {"type": "text", "text": text},
+        {"type": "text", "text": fixture.ENVELOPE},
+    ]
+    with pytest.raises(ValueError):
+        fixture.classify(body, WIRE)
+
+
+def test_official_registry_url_list_is_empty_and_bounded_offline(tmp_path):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert tls_request(server, ca, "GET", fixture.REGISTRY_URLS_PATH) == (200, {"urls": []})
+        assert tls_request(server, ca, "GET", fixture.REGISTRY_URLS_PATH)[0] == 429
+        assert server.counts["registry_urls"] == 1 and not server.requests
+
+
+@pytest.mark.parametrize(
+    "path", ["/api/directory/server-urls?extra=true", "/api/directory/unknown"]
+)
+def test_registry_urls_does_not_accept_unknown_query_or_route(tmp_path, path):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert tls_request(server, ca, "GET", path)[0] == 404
+        assert server.counts["registry_urls"] == 0 and not server.requests
+
+
 def test_verified_tls_bootstrap_fixed_reply_and_duplicate_refusal(tmp_path):
     ca, cert, key = tls.certificates(tmp_path)
     (tmp_path / "release-main").touch()

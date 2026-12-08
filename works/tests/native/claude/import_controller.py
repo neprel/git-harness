@@ -152,6 +152,7 @@ class ImportedScenario(base.Scenario):
         self.cli("message", PAYLOAD)
         (self.output / "allow-response").touch()
         while FIXED not in self.screen()["text"]:
+            self.remaining(1)
             time.sleep(0.1)
         assert FIXED in self.screen()["text"]
         self.wait_empty()

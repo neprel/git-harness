@@ -158,6 +158,20 @@ def supervise(
                                 native, home, client_version=observed.client_version
                             ),
                         )
+                        if resumed:
+                            snapshot = HistoryStore(
+                                target, Environment.from_environ(environment)
+                            ).snapshot()
+                            entry = (
+                                snapshot.sessions.get(SourceIdentity("claude", sid).key)
+                                if snapshot
+                                else None
+                            )
+                            if entry is not None and entry.history_context is not None:
+                                captured = replace(native, history_context=entry.history_context)
+                                if read_context.home(captured) != home:
+                                    raise OwnedUnknown("Claude checkpoint origin differs")
+                                native = captured
                         endpoints = TmuxTransport().discover_current(
                             native, environment, budget.remaining()
                         )

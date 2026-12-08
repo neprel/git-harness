@@ -124,7 +124,7 @@ def configure(request):
             ),
         ),
         (
-            "Antigravity CLI1.5.20 local configuration is verified on Linux ARM; "
+            "Antigravity local configuration uses native status and completed-turn hooks; "
             "remaining integration capabilities are under verification.",
             "Launch the native TUI with "
             + shlex.join(("agy", "--settings", str(path)))

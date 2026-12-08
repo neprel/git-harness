@@ -518,8 +518,10 @@ def _command_facts(command):
 
 
 def observe_cli(state, arguments, expected, actual, *, target=None, result=None):
-    if sys.platform != "darwin":
-        return
+    def record(**values):
+        with suppress(Exception):
+            state.setdefault("failure_observation", {}).update(values)
+
     facts = {"cli_" + key: value for key, value in _command_facts(arguments).items()}
     for key, value in (("cli_expected_exit", expected), ("cli_actual_exit", actual)):
         facts[key] = value if type(value) is int and -255 <= value <= 255 else None
@@ -534,10 +536,10 @@ def observe_cli(state, arguments, expected, actual, *, target=None, result=None)
             "cli_check_available",
         ):
             state.get("failure_observation", {}).pop(key, None)
-    observe(state, **facts)
+    record(**facts)
     if target is not None and result is not None:
         with suppress(Exception):
-            observe(state, **_cli_text(result, str(target)))
+            record(**_cli_text(result, str(target)))
         if (
             arguments[5:6] == ["check"]
             and type(result.stdout) is str
@@ -555,10 +557,9 @@ def observe_cli(state, arguments, expected, actual, *, target=None, result=None)
                         "offline",
                         "unknown",
                     }:
-                        observe(state, cli_check_status=status)
+                        record(cli_check_status=status)
                     if available is None or type(available) is bool:
-                        observe(
-                            state,
+                        record(
                             cli_check_available=(
                                 "unknown" if available is None else str(available).lower()
                             ),

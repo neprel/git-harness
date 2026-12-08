@@ -88,6 +88,7 @@ def exercise(request, monkeypatch, output, root):
         assert manifest["schema_version"] == 1
         record = manifest["clients"]["claude"]
         verify_client(record)
+        output.joinpath("current-client.json").write_text(json.dumps(record, sort_keys=True))
         client = Path(record["executable"])
         report["client_sha256"] = record["sha256"]
         package = Path(git_harness.__file__).resolve().parent

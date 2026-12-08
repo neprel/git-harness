@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import re
 import shutil
 import sys
@@ -20,13 +21,17 @@ def latest_asset(platform, architecture):
     }.get((platform, architecture))
     if name is None:
         raise ValueError("Antigravity platform artifact is unavailable")
-    request = urllib.request.Request(
-        LATEST_URL,
-        headers={
-            "User-Agent": "git-harness-native-tests",
-            "Accept": "application/vnd.github+json",
-        },
-    )
+    headers = {
+        "User-Agent": "git-harness-native-tests",
+        "Accept": "application/vnd.github+json",
+    }
+    token = os.environ.get("GITHUB_TOKEN")
+    secret = Path("/run/secrets/github_token")
+    if token is None and secret.is_file():
+        token = secret.read_text().strip()
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    request = urllib.request.Request(LATEST_URL, headers=headers)
     with urllib.request.urlopen(request) as response:
         release = json.load(response)
     if (

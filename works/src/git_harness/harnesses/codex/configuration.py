@@ -66,12 +66,12 @@ def configure(request):
     edit = hook_edit(request)
     edit.validate()
     result = ConfigureResult(
-        (ConfigurationChange(edit.path, edit.action, "Codex 0.165.0 hooks"),),
+        (ConfigurationChange(edit.path, edit.action, "Codex native hooks"),),
         (
             "Native hooks require the native hooks feature and normal project trust.",
-            "Hook registration is verified for the pinned Linux ARM explicit embedded TUI only.",
+            "Hooks require the configured owned embedded TUI and its actual process identity.",
             "Direct native sessions require git-harness stop for trigger cleanup.",
-            "Owned run, native queue and history require the pinned native platform build.",
+            "Owned run, native queue and history require their actual native contracts.",
         ),
     )
     if not request.dry_run:

@@ -287,6 +287,7 @@ def test_native_install_resolves_latest_each_time_and_uses_fresh_integrity_lock(
 ):
     from tests.support.provisioning import verify_client
 
+    monkeypatch.setenv("GITHUB_TOKEN", "synthetic-job-token-not-a-credential")
     node = tmp_path / "node"
     for index in range(2):
         destination = tmp_path / f"native{index}"
@@ -519,3 +520,34 @@ def test_pi_provision_records_only_verified_platform_addon(
         else:
             assert agy_calls == []
     assert checked == []
+
+
+@pytest.mark.parametrize("mode", ["job-environment", "build-secret"])
+def test_latest_metadata_uses_job_auth_only_for_official_api(monkeypatch, tmp_path, mode):
+    import urllib.request
+
+    from tests.native.antigravity import provision
+
+    token = "synthetic-job-token-not-a-credential"
+    secret = tmp_path / "build-secret"
+    secret.write_text(token + "\n")
+    original_path = provision.Path
+    monkeypatch.setattr(
+        provision,
+        "Path",
+        lambda value: secret if str(value) == "/run/secrets/github_token" else original_path(value),
+    )
+    if mode == "job-environment":
+        monkeypatch.setenv("GITHUB_TOKEN", token)
+    else:
+        monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+
+    @contextmanager
+    def response(request):
+        assert request.full_url == provision.LATEST_URL
+        assert request.get_header("Authorization") == "Bearer " + token
+        yield io.BytesIO(json.dumps(release_metadata("v99.0.0")).encode())
+
+    monkeypatch.setattr(urllib.request, "urlopen", response)
+    result = provision.latest_asset("linux", "aarch64")
+    assert result[0] == "v99.0.0" and token not in json.dumps(result)

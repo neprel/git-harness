@@ -33,6 +33,8 @@ def controller_report(path, returncode):
 
 
 def classify(request, fixture):
+    from tests.native.claude.capsule import deferred_tools_reminder
+
     if request.get("model") != fixture["model"]:
         raise ValueError("unrecognized fixture model")
     messages = request.get("messages")
@@ -62,6 +64,7 @@ def classify(request, fixture):
     if (
         not isinstance(content, list)
         or len(content) != len(fixture["main_context_prefixes"]) + 1
+        or not deferred_tools_reminder(content[2], fixture)
         or any(not isinstance(block, dict) or block.get("type") != "text" for block in content)
         or not all(
             block.get("text", "").startswith(prefix)
@@ -220,6 +223,7 @@ def exercise(request, monkeypatch, output, root):
         original_reject = Handler.reject
 
         def reject(self, status, code):
+            report.setdefault("first_rejection", {"status": status, "code": code})
             (output / "unexpected-request").touch()
             return original_reject(self, status, code)
 
@@ -242,7 +246,48 @@ def exercise(request, monkeypatch, output, root):
                 with self.server.lock:
                     kind = admit(request, fixture, classes)
                 (output / "classified-requests.json").write_text(json.dumps(classes) + "\n")
-            except (ValueError, TypeError, KeyError, AttributeError):
+            except (ValueError, TypeError, KeyError, AttributeError) as error:
+                reasons = {
+                    "unrecognized fixture model",
+                    "unrecognized imported messages",
+                    "ordered imported context differs",
+                    "unrecognized imported new-turn shape",
+                    "duplicate request class",
+                }
+                messages = request.get("messages")
+                report.setdefault(
+                    "first_rejected_classification",
+                    {
+                        "reason": str(error) if str(error) in reasons else None,
+                        "message_count": len(messages) if isinstance(messages, list) else None,
+                        "prior_user_string_matches": (
+                            isinstance(messages, list)
+                            and len(messages) >= 1
+                            and isinstance(messages[0], dict)
+                            and messages[0].get("content") == PRIOR_USER
+                        ),
+                        "prior_user_blocks_match": (
+                            isinstance(messages, list)
+                            and len(messages) >= 1
+                            and isinstance(messages[0], dict)
+                            and messages[0].get("content") == [{"type": "text", "text": PRIOR_USER}]
+                        ),
+                        "prior_assistant_blocks_match": (
+                            isinstance(messages, list)
+                            and len(messages) >= 2
+                            and isinstance(messages[1], dict)
+                            and messages[1].get("content")
+                            == [{"type": "text", "text": PRIOR_REPLY}]
+                        ),
+                        "roles": [
+                            row.get("role") if row.get("role") in {"user", "assistant"} else None
+                            for row in messages[:8]
+                            if isinstance(row, dict)
+                        ]
+                        if isinstance(messages, list)
+                        else None,
+                    },
+                )
                 return reject(self, 400, "unknown_fixed_request_shape")
             if kind == "main":
                 (output / "main-seen").touch()
@@ -359,6 +404,21 @@ def exercise(request, monkeypatch, output, root):
             report["proxy_thread_stopped"] = not proxy_thread.is_alive()
         from tests.support.native_isolation import record_failure
 
+        rejected = report.get("first_rejected_classification")
+        if rejected is not None:
+            report.setdefault("controller", {}).setdefault("failure_observation", {}).update(
+                mock_rejected_request=True,
+                mock_message_count=rejected["message_count"],
+                mock_model_differs=rejected["reason"] == "unrecognized fixture model",
+                mock_ordered_context_differs=rejected["reason"]
+                == "ordered imported context differs",
+                mock_new_turn_shape_differs=rejected["reason"]
+                == "unrecognized imported new-turn shape",
+                mock_duplicate_class=rejected["reason"] == "duplicate request class",
+                mock_prior_user_string_matches=rejected["prior_user_string_matches"],
+                mock_prior_user_blocks_match=rejected["prior_user_blocks_match"],
+                mock_prior_assistant_blocks_match=rejected["prior_assistant_blocks_match"],
+            )
         report["failure_facts"] = record_failure(output, "claude-imported", report)
         (output / "report.json").write_text(json.dumps(report, indent=2) + "\n")
     return report

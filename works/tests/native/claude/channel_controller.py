@@ -40,6 +40,7 @@ from tests.native.claude.failure_projection import (  # noqa: E402
     observe_cli,
     observe_timeout,
 )
+from tests.support.provisioning import verify_client  # noqa: E402
 
 
 def plain(raw):
@@ -863,11 +864,9 @@ class Scenario:
         assert Path.cwd() == ROOT / "work"
         assert Path(os.environ["HOME"]).is_relative_to(ROOT)
         assert Path(os.environ["CLAUDE_CONFIG_DIR"]).is_relative_to(ROOT)
-        assert hashlib.sha256(Path(self.client).read_bytes()).hexdigest() == (
-            "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c"
-            if mac
-            else "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
-        )
+        client_record = json.loads(self.output.joinpath("current-client.json").read_text())
+        assert Path(client_record["executable"]).resolve() == Path(self.client).resolve()
+        verify_client(client_record)
         if any(
             name in os.environ for name in ("TMUX", "TMUX_PANE", "_GIT_HARNESS_CLAUDE_REGISTRATION")
         ):
