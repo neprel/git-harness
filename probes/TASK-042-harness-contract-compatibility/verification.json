@@ -1,0 +1,93 @@
+{
+  "source_revision": "2055dd671f7a3208a48da54f4e32bdd2a4d6e2dd",
+  "source_file_count": 61,
+  "platform": "darwin",
+  "architecture": "arm64",
+  "python": "3.13.0",
+  "checks": [
+    {
+      "command": "uv run --locked pytest -q --junitxml=../probes/TASK-042-harness-contract-compatibility/portable-junit.xml",
+      "exit": 0,
+      "passed": 5107,
+      "native_deselected": 18,
+      "warnings": 61,
+      "combined_coverage_percent": 90.92534644613322,
+      "branch_coverage_percent": 85.621387283237,
+      "log": "portable-macos.log",
+      "junit": "portable-junit.xml"
+    },
+    {
+      "command": "uv run --locked ruff check .",
+      "exit": 0,
+      "log": "ruff.log"
+    },
+    {
+      "command": "uv run --locked python scripts/report_ci.py --junit ... --coverage ... --output ...",
+      "exit": 0,
+      "result": "portable-summary.json",
+      "branch_floor_percent": 85
+    },
+    {
+      "command": "uv run --locked python scripts/check_native_acceptance.py",
+      "exit": 0,
+      "result": "native-selection.json"
+    },
+    {
+      "command": "uv build --wheel --out-dir /tmp/task042-corrected-wheel",
+      "exit": 0,
+      "log": "wheel-build.log",
+      "package_source_byte_comparison": "wheel-source.json",
+      "package_files": 111
+    },
+    {
+      "command": "uv run --locked python ../probes/TASK-042-harness-contract-compatibility/installed_config.py /tmp/task042-corrected-wheel/git_harness-1.0.0-py3-none-any.whl",
+      "exit": 0,
+      "result": "installed-config.json",
+      "native_client_invocations": 0
+    },
+    {
+      "command": "git diff --check for source and maintained metadata; unmodified raw pytest failure XML/log excluded from whitespace check; exact staged/commit paths and bytes verified",
+      "exit": 0,
+      "result": "source-receipt.json"
+    }
+  ],
+  "preservation": {
+    "runtime_files": 28,
+    "test_files": 33,
+    "no_common_runtime_changes": true,
+    "no_TASK043_product_changes": true,
+    "historical_fixtures_native_locks_pins_unchanged": true,
+    "no_dependency_workflow_changes": true,
+    "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+  },
+  "scope_correction": {
+    "no_antigravity_binary_hash_gate": true,
+    "prior_v1_runtime_context_readable": true,
+    "optional_actual_path_observation_only": true,
+    "compatible_in_place_bytes_positive": true,
+    "superseded_outputs_prefixes": [
+      "first-",
+      "interim-"
+    ],
+    "superseded_receipts_not_final_evidence": true
+  },
+  "limits": [
+    "No native harness downloaded or executed, no paid inference",
+    "Portable/kernel tests and private installed configuration do not prove latest native compatibility",
+    "Actual latest all-five native integration and final current documentation are TASK-044",
+    "No owner configuration/history/session changed; no hosted CI, dispatch, push or publication",
+    "Pi SDK private reply captures actual process.execPath; retained opaque history formats/schema versions/prefixes remain unchanged"
+  ],
+  "raw_evidence_whitespace_exceptions": [
+    {
+      "path": "probes/TASK-042-harness-contract-compatibility/first-portable-junit.xml",
+      "sha256": "29147d0bccda421029b2230c3579851643a79e5d8d19a23fe2edc43935cd54cf",
+      "reason": "Unmodified pytest traceback output contains trailing whitespace; preserve raw evidence bytes"
+    },
+    {
+      "path": "probes/TASK-042-harness-contract-compatibility/first-portable-macos.log",
+      "sha256": "f721e71eed9e95d209d473cdfea9169d348954862555dcdcd5936b86f8fe32f7",
+      "reason": "Unmodified pytest traceback output contains trailing whitespace; preserve raw evidence bytes"
+    }
+  ]
+}

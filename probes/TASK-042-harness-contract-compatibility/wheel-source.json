@@ -1,0 +1,452 @@
+{
+  "wheel_sha256": "ce32d7cfc5062a9098930e3e43bd942fb4fa53d42d6ddcf1f69898e7c68430e4",
+  "matched_package_files": 111,
+  "files": [
+    {
+      "path": "works/src/git_harness/__init__.py",
+      "sha256": "2c86948ea253495210a75e5f0832450115eb5859712751acebf16cc2e286b88a"
+    },
+    {
+      "path": "works/src/git_harness/__main__.py",
+      "sha256": "a84cdccaacb09c2310916d6b3fbc4c79228f30fd232d65ee181b8168c243276a"
+    },
+    {
+      "path": "works/src/git_harness/activation.py",
+      "sha256": "261a605c226c36d9f9e88d1fdb202cbaef33f5e665d5eea090fc6a653be71aab"
+    },
+    {
+      "path": "works/src/git_harness/cli.py",
+      "sha256": "0fc8f8866920d332e52c5c6fa42126ab981be565cc96f9988590c16fb3c389cf"
+    },
+    {
+      "path": "works/src/git_harness/configuration.py",
+      "sha256": "9e0a052b9e3b59ef7970f495a94ca85b098ad17b244ecff2d24276c479fc58b9"
+    },
+    {
+      "path": "works/src/git_harness/defaults.py",
+      "sha256": "3b393070dab5fa9a1cc45b4ac8f5f53fe7d4e7f7fb456e4f28c8aaa73d31c863"
+    },
+    {
+      "path": "works/src/git_harness/delivery.py",
+      "sha256": "fced87395eeb3c29cdb03e335516f3f1d021b4f958c06740bf10e6f5bf0ce8c2"
+    },
+    {
+      "path": "works/src/git_harness/errors.py",
+      "sha256": "903c03976e73d811c81b4111a21c79690f0a30f0e98d7008fa29bd530c2a9a4f"
+    },
+    {
+      "path": "works/src/git_harness/history.py",
+      "sha256": "45958b5c935b5274e4b5a19fd02d9cd5bac9523e2bbaaea0ae84dc5235ebc331"
+    },
+    {
+      "path": "works/src/git_harness/invocation.py",
+      "sha256": "52a1a9a422f7e48fefa4b55a176298aa42712a538fd220acda3fa2210cddeb54"
+    },
+    {
+      "path": "works/src/git_harness/launch.py",
+      "sha256": "bebbc94512bd5ae7bc6cba0d37b68ee5d4e6f649e7e7cf6dbbc799eea2be49f4"
+    },
+    {
+      "path": "works/src/git_harness/options.py",
+      "sha256": "a702fbe7b5dcb3b3b505f7852199b8cbeaae4882e76a032a01bd3a661f9f51e1"
+    },
+    {
+      "path": "works/src/git_harness/processes.py",
+      "sha256": "1735f5f1d1154add4ad003c089ee220572c8b75686b72886b31f838cd497acee"
+    },
+    {
+      "path": "works/src/git_harness/session.py",
+      "sha256": "59ad11b4dd9b2fe9c5c4642c230d885075f3c840c8d63f49c65b79a48209d0de"
+    },
+    {
+      "path": "works/src/git_harness/timers.py",
+      "sha256": "0bd61609f4aca8d77848215f28850fd5bb32661e538f754f8492a42e06622294"
+    },
+    {
+      "path": "works/src/git_harness/tmux.py",
+      "sha256": "086ce98e5e9f1f98ab20cf947b864ad4c5756ae27d6c5c78c54e3e30eca02675"
+    },
+    {
+      "path": "works/src/git_harness/validation.py",
+      "sha256": "8f1a378686927937224af81b510d7729b3e687f1b3277a52839f84380168b2b7"
+    },
+    {
+      "path": "works/src/git_harness/worker_gc.py",
+      "sha256": "5579c2d7b31a5989306ab541875c83bf0c972793d6a1028529e158acc65e89db"
+    },
+    {
+      "path": "works/src/git_harness/commands/__init__.py",
+      "sha256": "e79728e133afb4a642bfd303e48e0caa444cc27e54ba728ae951478e631e6683"
+    },
+    {
+      "path": "works/src/git_harness/commands/base.py",
+      "sha256": "3daad0cc5d6de90f091c3a0524b5dfb44b571fcc35f7ff7e1d7e2267d2434bb8"
+    },
+    {
+      "path": "works/src/git_harness/commands/check.py",
+      "sha256": "596100dac6b39747bf062c5f0f0a428dded813f06fa11cb5a27b91a0f5e29a82"
+    },
+    {
+      "path": "works/src/git_harness/commands/config.py",
+      "sha256": "f6181fb13e7e45de1cb93442c74acfd84b331c57b58bfb3e3e9639609ce9177d"
+    },
+    {
+      "path": "works/src/git_harness/commands/init.py",
+      "sha256": "504460e383bdd80291b980565d63660551fce0c65f77d928f609d5386f98af32"
+    },
+    {
+      "path": "works/src/git_harness/commands/message.py",
+      "sha256": "d3485b6000a681004665fb9b067e4d3d018012abfe1bd6bdf724a29aa3bb4a11"
+    },
+    {
+      "path": "works/src/git_harness/commands/prime.py",
+      "sha256": "a8ea3cd8c6e1ff275477c88b27509dc862c5cc65d1894774c25221919bcdcde7"
+    },
+    {
+      "path": "works/src/git_harness/commands/run.py",
+      "sha256": "c960d3737d6eacb97c98646c8583c991b6daaa1bf5f40bf5a5663c95301e6c08"
+    },
+    {
+      "path": "works/src/git_harness/commands/stop.py",
+      "sha256": "66bcc57e722da5871357291a0afc57627054a9365ce577cc3252ece9aecb7369"
+    },
+    {
+      "path": "works/src/git_harness/commands/sync.py",
+      "sha256": "255596463e11985f8c5c706574366b30429d06175f89cdafa83932ed2af57211"
+    },
+    {
+      "path": "works/src/git_harness/commands/timer.py",
+      "sha256": "062606b2e6ec78300fc7070fcf3caf780374d935dfaddaa2aeca8cd6d544ccf4"
+    },
+    {
+      "path": "works/src/git_harness/commands/watcher.py",
+      "sha256": "dc7bd67c164bb1fbf0a2551a734b1c87e2e73f2ebb200041098a2b06d0733704"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/__init__.py",
+      "sha256": "bf405ed6f7836bfe510af99f4a34dcdf56c22b3082573ba2be6081d54d0b456b"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/base.py",
+      "sha256": "cee25ed4aedc20a2fb697563b339a73c526ef90e7d156a4028a3162bc419a3e6"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/antigravity/__init__.py",
+      "sha256": "f51a3b149aeb9809b937a6247fa3c9b12ba928dae58f1586c98d60ace8fdab86"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/antigravity/adapter.py",
+      "sha256": "e1110c761ef0c19513c3813e43dd0969d71fc70b9966a8f2f721fa84f0bff989"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/antigravity/checkpoint.py",
+      "sha256": "b5c42933c18574ad81e2448ecf3578ce15f93a12bfb11c5c775c76f035d9b159"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/antigravity/configuration.py",
+      "sha256": "fb2aff18cf515e53f33203c3acf1ff16c28468fe67df9e54d9078617ace414e2"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/antigravity/delivery.py",
+      "sha256": "1c8f8bad8429625d318a7ec25d3b4650591eaf0898742288cc443e3d6b27d54d"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/antigravity/foreground.py",
+      "sha256": "3ba20971b3423dfd0903e04338f1ac0638ad9ebbda740e88ff22ee8b22b383bd"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/antigravity/history.py",
+      "sha256": "afd322ed5b33ddfe7d426f85e7bd6fd86b87b04b89a6a6c8e2543e4232c92894"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/antigravity/native.py",
+      "sha256": "ad7f81070b30acd7b1aed59bbca4cd7839f6fb330f0bf1635d3a7d99c966855c"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/antigravity/read_context.py",
+      "sha256": "0f83dbe8748ccb5b48094126ecebd1a3525367fb70f2ededaf43e53c6fe90929"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/antigravity/registration.py",
+      "sha256": "a6e3f5ff7a1c0afd546c8aba81310a4489e8da0e066c8ebbaa9fdd82d9373b4b"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/antigravity/runtime.py",
+      "sha256": "7987a6c584cb68c504735de79a63a1acb00d000e2120e17cc80e14a93bd16303"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/antigravity/selection.py",
+      "sha256": "ad320fb614f6768cc4a5d42d6ff53c9437486bb5c95dc0ecc57e0d3e1e4f2f4c"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/antigravity/storage.py",
+      "sha256": "bbeefc3204f48ef41422c249fcfa60026f4c929f5444e10e849ccd30ecd0e7d6"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/antigravity/terminal.py",
+      "sha256": "48c0e3154cf96c403aaef2c459f9d253fdc19c60349f535108bed0fba7b49ec6"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/antigravity/wire.py",
+      "sha256": "831986a72a91b6abf650e41f83994b47f45277a3656148dc7b61ef1a6ff7fe2c"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/antigravity/write.py",
+      "sha256": "04c313f0d06441daa8c7978c10dfac40a51d0c97f8cd9effea75e34edf6d4cce"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/__init__.py",
+      "sha256": "e9c1a9d1ef8a0486c87c6ac5a2d40be18110b8fc57b59b022c4958fc6d7673aa"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/adapter.py",
+      "sha256": "de8749d9cd406bb797d52fb3d5cedec52ca85fb69d13c14d79c36ad17369e24d"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/channel.py",
+      "sha256": "3da6fdf8a0bcf7b2ac09f1ba934bc4fd480a0635aab4d3f3613b091934da52e0"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/channel_binding.py",
+      "sha256": "b525380a8f2007a51149a9625c41ea7669435141e922b8b21060bb58fb723bec"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/channel_server.py",
+      "sha256": "63f943b236d866a2ac0e9cb5fd8c20622743625792361aff576c405284b9f431"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/channel_wire.py",
+      "sha256": "2324ddc4386dbaac682465fe8eb20445e6d04a26555e21583acdb4c4452d92b5"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/composer.py",
+      "sha256": "b9cb36a1d43bbc13256448f3f39260bfb272d316f35f5afb487c7cedced4da8b"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/configuration.py",
+      "sha256": "c31b24e870dc7cf0b3093596893fc48f24d62415f912ebb43d4fff2de1a54265"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/history.py",
+      "sha256": "0334d41f24133f4bfe97cf7c517e183b3585f1932a4da76a34513f3d9c875051"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/hooks.py",
+      "sha256": "6377acf54904ce8d52a59374d12ba2c3c84335e023c6ff0fd64af8908aff47f8"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/import_activity.py",
+      "sha256": "d76d4666f168665a3c905b6ef14ab1a1438a9b8dcdf8f9b5b0977a92f26cd829"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/launch.py",
+      "sha256": "06b5ce0dafb42f209f748c4d30b3d1bbfe41a130be68e9e380c0856f5a07c437"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/managed.py",
+      "sha256": "02587fd27869f04a0f1628488b97043f7243492652afe8de99a5e44bb9357086"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/metadata.py",
+      "sha256": "e713011011bfe108479fd49eadee4444501137a5982d21494c715938ca8d761c"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/observation.py",
+      "sha256": "bcd13e79cb7d9d1e07d6daf92fb5290e2ae75be1a58f39170e3efa4527912f89"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/read_context.py",
+      "sha256": "5adafbc0d619a6462a63c50e38bd64f218567769e1df80dc6cabe35126d618cf"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/storage.py",
+      "sha256": "d587dc4ab930d6a6a38b7322682b17b0c571a160b6312b1adaf9ce1543acb855"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/supervisor.py",
+      "sha256": "f1f9f292b8e95654018aad447e5680435350264386c7d8fcb809329ca1710022"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/__init__.py",
+      "sha256": "9566d143cd73f4abbfe926698d92af5d4076ab99a6ddaccc22fe457d2c8b70b3"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/adapter.py",
+      "sha256": "e62105d23779e883ddc8d169bf3678cc586f0f8e64bbad4be8aea0077b2d118f"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/api.py",
+      "sha256": "ad06571af64e8b6cca28fd856f96d576617838f577d1c803784d31484ac85d7f"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/configuration.py",
+      "sha256": "d9b484ed268ef7abb64fa317d0cd6398ae7eda8a419a90798c0b6b9d78460e4c"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/handoff.py",
+      "sha256": "40b1a88c0f13f8d1439db7a7a973090e17e5ef76e14fe24eabb5ca4e50a6a23e"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/history.py",
+      "sha256": "87b2f9e609a4508f144441e2d5417ea4ab1ba4cadd166cda1f88084e1d7b041d"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/import_config.py",
+      "sha256": "a48749b5c331cec9184ffd0f52889b51c50126f000e6cc6669a31ddf57c9d698"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/launch.py",
+      "sha256": "8220bae9ee21e7926c941c7b83f8057a2624e567aa56e500e97644ca49b13b40"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/owned.py",
+      "sha256": "248399b8e9be0da0876088d976f4bd42bc8a1f448d5eb392e02dceea8519a769"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/probe.py",
+      "sha256": "f40f2e0f34b44fb05ac16c6fdbece53897b7ebf78eb89e9f047ea005c8cb6b7f"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/read_context.py",
+      "sha256": "8b230a55f09d0590ba8e66ab52fcd66618fd9e0d113e3451d391876e5637d15d"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/registration.py",
+      "sha256": "ab4c1a777558453436a501ff7aaaaea444eb403febe8e835392c02ce3900d214"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/runtime.py",
+      "sha256": "7ce3d1b695d0007e4523c6c7f5e2247a7f9a38a852748975cf1853f1493aa2ff"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/storage.py",
+      "sha256": "3580815cd968e6068bb75783d9a096422df960a69a0a26ee6280969b0d5dd17f"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/codex/terminal.py",
+      "sha256": "437f7e0315097ae647f2fdd4ff0c9595c3e128d3ea25c437832c239f47e5f8b6"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/opencode/__init__.py",
+      "sha256": "d6bc62e0e5e9ae440cadc5b1aa42648e9df00658672a5fd73c0af63f8915f256"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/opencode/adapter.py",
+      "sha256": "b8c33b67f574f1d551ec95bd00355adc2ae9e6d4b1c35db5425f511cf5b72213"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/opencode/api.py",
+      "sha256": "b0d9cb9391620bdf95f63f079aa85651f8ef33e40ba2e6058078fbd74e9768ce"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/opencode/cold.py",
+      "sha256": "e2e1fd7c439d9114ceedb7362a47fbbc6d8025f65154d1351c2f7fce8d870d4b"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/opencode/configuration.py",
+      "sha256": "95de818d3cd85383c8966d14df1998372bd231493832b50a8f497a265ecb822d"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/opencode/history.py",
+      "sha256": "1fa0f72234c1da588747ccbd1a9f02e3570bcf7a9ed20cb5d582e0b1edfe475e"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/opencode/launch.py",
+      "sha256": "4f409825bba6a4a9a2b31469be1c4670ac4d00549ab602a668d7e1c010cd2119"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/opencode/origin.py",
+      "sha256": "a98703fea62fb849107d9f109e486943862cd4931de2a73d4e8eca1c8e185b0d"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/opencode/plugin.ts",
+      "sha256": "e6c8cb69f8028460c568a5c51191af0ba25fb2df809b85e04b72f92c2b3fce5b"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/opencode/profile.py",
+      "sha256": "79846b29eca5c4003c68293f84f96bdce95d21ad1c2853d139280a94f09698db"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/opencode/read.py",
+      "sha256": "e460ccf3a067aa00fdc18495715cafbf27a99c9189fe4886ec76c9f541a2de89"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/opencode/read_context.py",
+      "sha256": "0d8c7a19c9e4ebc6e4f5d7773f2400483751bd4f35a3e6d9d929775d05dccf30"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/opencode/registration.py",
+      "sha256": "1abee47f2e7833cf8219bc1ee6de03f0c1e0b7b4264f03295d144b099aa4a16c"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/opencode/registration.ts",
+      "sha256": "3779b212226ed6259a697a5b0262785eaba8226652ef40825163cfbc40384a5f"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/opencode/send.py",
+      "sha256": "8238602a0a07abb337c8ba68ef12a52aadd1a75f574379f21d90852234737fc4"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/opencode/witness.py",
+      "sha256": "50b6739a9cb136cba9d99589f7d49031ed9522bce109425014ececde6c4b6527"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/opencode/write.py",
+      "sha256": "4f551c03411dd53667cec3e679409db86347c9d9cbbda02e73bfc7a3efec0819"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/pi/__init__.py",
+      "sha256": "4bc00258912ba89d1cfcbfb60f82f0eecbc7a0cf0b8f39fb69d1c32415558241"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/pi/activity.py",
+      "sha256": "db3b707008be6c5fd9b740218b834037e3c9687a1fb9ab8934a8069996399dd5"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/pi/adapter.py",
+      "sha256": "d2b47ecb673cc12380b35467e28b5bfb082cfab8da7a4903a40575fdf415fbe2"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/pi/configuration.py",
+      "sha256": "371d5cadaebd4bdeb0ce485192f1356180ec5993d9c3c7376d0f56290eb9e722"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/pi/extension.ts",
+      "sha256": "0afd718da2ba7800b10e194859d24ba11b6ce3eeee9db75b0498f04249da1d87"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/pi/history.py",
+      "sha256": "64e5e67ba663975e31c1d624e747008bdf44732a549a5e062067d49740c53b2b"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/pi/launch.py",
+      "sha256": "48367dd62f91b88de077452062a78950d0f80cc5fce1649e70236a2289da5c75"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/pi/managed.py",
+      "sha256": "aed9d2afd920094c91970572655ec8a149e8f0b76df4b83514e8f7e6199b0f03"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/pi/native.py",
+      "sha256": "2d8f0b5569fa5125abd9abd4ec07de9659fee2a2dcc5934a272e26c48dcf5e11"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/pi/protocol.py",
+      "sha256": "1991b0bdfdda9319b58413b669e7ca132a9b34f98e2ed0d3673d996aa7c8eadb"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/pi/read_context.py",
+      "sha256": "342fa3174e6061b598c1a564a2097791ade503a07b0ba3efa01f1a19735a4390"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/pi/registration.py",
+      "sha256": "74a7a44afebd15fac3e60aec030e327a2809358b4d4ef97f701a8d62b1b78f95"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/pi/storage.py",
+      "sha256": "7386aba0d1ea36836ce2e9988fecf2720adcd2a400b4ab1a13891113e1eb49b2"
+    }
+  ],
+  "corrected_scope": "No Antigravity binary byte fingerprint gate; prior v1 runtime context remains readable",
+  "source_revision": "2055dd671f7a3208a48da54f4e32bdd2a4d6e2dd"
+}
