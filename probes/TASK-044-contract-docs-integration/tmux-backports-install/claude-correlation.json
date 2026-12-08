@@ -1,0 +1,118 @@
+{
+  "phases": [
+    {
+      "phase": "fresh",
+      "outer_core_pid": 35,
+      "outer_core_birth": 1796734979.85,
+      "helper_pid": 49,
+      "helper_birth": 1796734980.23,
+      "native_pid": 55,
+      "native_birth": 1796734980.54,
+      "native_code": 0,
+      "helper_code": 0,
+      "clean": true,
+      "original_receipt": true,
+      "core_SystemExit_code": 0,
+      "final_tmux_status": 0,
+      "signal": "",
+      "pending_blank_records": 0,
+      "raw_query_stdout_retained": true,
+      "ordering": [
+        {
+          "event": "native_exit_observed",
+          "time_ns": 903133817766547
+        },
+        {
+          "event": "helper_exit",
+          "time_ns": 903133869181371
+        },
+        {
+          "event": "outer_exit",
+          "time_ns": 903133891161969
+        },
+        {
+          "event": "final_tmux_record",
+          "time_ns": 903134132753362
+        }
+      ]
+    },
+    {
+      "phase": "resume",
+      "outer_core_pid": 239,
+      "outer_core_birth": 1796735003.22,
+      "helper_pid": 255,
+      "helper_birth": 1796735003.82,
+      "native_pid": 260,
+      "native_birth": 1796735004.12,
+      "native_code": 0,
+      "helper_code": 0,
+      "clean": true,
+      "original_receipt": true,
+      "core_SystemExit_code": 0,
+      "final_tmux_status": 0,
+      "signal": "",
+      "pending_blank_records": 0,
+      "raw_query_stdout_retained": true,
+      "ordering": [
+        {
+          "event": "native_exit_observed",
+          "time_ns": 903141544826631
+        },
+        {
+          "event": "helper_exit",
+          "time_ns": 903141569256047
+        },
+        {
+          "event": "outer_exit",
+          "time_ns": 903141582988941
+        },
+        {
+          "event": "final_tmux_record",
+          "time_ns": 903141683099246
+        }
+      ]
+    },
+    {
+      "phase": "import",
+      "outer_core_pid": 581,
+      "outer_core_birth": 1796735039.37,
+      "helper_pid": 598,
+      "helper_birth": 1796735040.01,
+      "native_pid": 603,
+      "native_birth": 1796735040.34,
+      "native_code": 0,
+      "helper_code": 0,
+      "clean": true,
+      "original_receipt": true,
+      "core_SystemExit_code": 0,
+      "final_tmux_status": 0,
+      "signal": "",
+      "pending_blank_records": 0,
+      "raw_query_stdout_retained": true,
+      "ordering": [
+        {
+          "event": "native_exit_observed",
+          "time_ns": 903185521117142
+        },
+        {
+          "event": "helper_exit",
+          "time_ns": 903185554287433
+        },
+        {
+          "event": "outer_exit",
+          "time_ns": 903185569718114
+        },
+        {
+          "event": "final_tmux_record",
+          "time_ns": 903185814536524
+        }
+      ]
+    }
+  ],
+  "raw_sha256": {
+    "claude-task044-claude-pane.jsonl": "f6ab3cf0d21aaf0391ea886ade6c64f8401e06a5e133fc8c18b2bf5c9282ed47",
+    "claude-task044-claude-events.jsonl": "47ebd6cf0f38ca36de4053f5d05e34863d11ccbb685cff69e047c15a4af918bc",
+    "claude-task044-claude-core.jsonl": "513a4c660fb1db8f3f032d99f1fba9ed921f5bd8b0396b7d058a17fb8670e48c"
+  },
+  "historical_cause_proof": false
+}

@@ -1,0 +1,23 @@
+{
+  "data_only": true,
+  "native_harness_calls": 0,
+  "raw_prefix_bytes": 18086,
+  "results": [
+    {
+      "mode": "existing",
+      "original_output_flags": {"OPOST": true, "ONLCR": true},
+      "frame_sha256": "97756a37c93d5de3ad62ee3ca32bae367851c2ce5c47fd33cf7951864eb5d6b7",
+      "matches_original_capture": true,
+      "watch_exact_rows": 0,
+      "watch_related_rows": ["H_NATIVE_REPLY"]
+    },
+    {
+      "mode": "output_raw",
+      "original_output_flags": {"OPOST": true, "ONLCR": true},
+      "frame_sha256": "0bcb5b4494f4e657ec273e7c0f2fbeebe179368d6ebbfc278540636cea9284b9",
+      "matches_original_capture": false,
+      "watch_exact_rows": 1,
+      "watch_related_rows": ["  TASK026_WATCH_NATIVE_REPLY"]
+    }
+  ]
+}

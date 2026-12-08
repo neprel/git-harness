@@ -1,0 +1,17 @@
+{
+  "commit_argv": [
+    "docker",
+    "commit",
+    "--change",
+    "ENTRYPOINT []",
+    "--change",
+    "CMD [\"/usr/local/bin/uv\"]",
+    "git-harness-task044-tmux-apt",
+    "git-harness-task044-tmux:local"
+  ],
+  "image_id": "sha256:94b263deeec48cff480ce80f5d5ef92f808fa8490a4f1ab2b1b92d19834a435b",
+  "parent": "git-harness-task044-readiness:local",
+  "acquisition_container_removed": true,
+  "native_coding_clients": 0,
+  "owner_approval_commit": "4e41671bb99e157e052435dd4475f8a8009fb2d2"
+}

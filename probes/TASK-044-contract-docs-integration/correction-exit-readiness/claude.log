@@ -1,0 +1,6 @@
+{"loopback": "connected", "child_denials": {"ipv4": 101, "ipv6": 101, "dns": 101}}
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/usr/local/lib/python3.12/subprocess.py:2011: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+no tests ran in 242.04s (0:04:02)

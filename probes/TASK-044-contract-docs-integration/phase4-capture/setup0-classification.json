@@ -1,0 +1,10 @@
+{
+  "native_coding_client_calls": 0,
+  "original_child_constructor_failed_before_Cycle_run": true,
+  "probe_error_class": "AttributeError",
+  "probe_error_site": "injected scope role.value on existing string roles",
+  "ordinary_actual_constructor_fragment_before_fix": "1 failed/42passed",
+  "after_fix": "43passed",
+  "no_selection_observation_obtained": true,
+  "no_product_change": true
+}

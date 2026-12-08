@@ -1,0 +1,16 @@
+{
+  "container": "3fbcb5d1ed763c0ac92d63486a942e8d3ea97d17d389827df95b1daffd0ca58f",
+  "argv": [
+    "docker",
+    "create",
+    "--name",
+    "git-harness-task044-tmux-apt",
+    "--entrypoint",
+    "/bin/sleep",
+    "git-harness-task044-readiness:local",
+    "infinity"
+  ],
+  "network": "acquisition-only default; no coding client executed",
+  "native_calls": 0,
+  "installation": false
+}

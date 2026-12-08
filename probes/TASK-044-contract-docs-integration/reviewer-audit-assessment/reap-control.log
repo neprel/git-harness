@@ -1,0 +1,21 @@
+{
+  "native_harness_calls": 0,
+  "ordinary_program_only": true,
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "results": {
+    "direct": {
+      "returncode": 0,
+      "stdout": "{\"observations\": [{\"pid\": \"12\", \"dead\": \"0\", \"status\": \"\", \"signal\": \"\"}, {\"pid\": \"12\", \"dead\": \"1\", \"status\": \"0\", \"signal\": \"\"}], \"final_zero\": true, \"scope\": \"ordinary diagnostic, not a product timeout or native gate\", \"initial_server\": {\"pid\": 11, \"stat\": \"11 (tmux: server) S 1 11 11 0 -1 4194624 336 73 0 1 0 0 0 0 20 0 1 0 89881446 5849088 866 18446744073709551615 187650490826752 187650491738612 281473970710240 0 0 0 0 3674116 134433283 1 0 0 17 1 0 0 0 0 0 187650491804304 187650491882280 187650768015360 281473970712202 281473970712464 281473970712464 281473970712554 0\\n\", \"birth_ticks\": \"89881446\", \"status\": \"Name:\\ttmux: server\\nUmask:\\t0022\\nState:\\tS (sleeping)\\nTgid:\\t11\\nNgid:\\t0\\nPid:\\t11\\nPPid:\\t1\\nTracerPid:\\t0\\nUid:\\t0\\t0\\t0\\t0\\nGid:\\t0\\t0\\t0\\t0\\nFDSize:\\t64\\nGroups:\\t0 \\nNStgid:\\t11\\nNSpid:\\t11\\nNSpgid:\\t11\\nNSsid:\\t11\\nKthread:\\t0\\nVmPeak:\\t    5744 kB\\nVmSize:\\t    5712 kB\\nVmLck:\\t       0 kB\\nVmPin:\\t       0 kB\\nVmHWM:\\t    3564 kB\\nVmRSS:\\t    3564 kB\\nRssAnon:\\t     908 kB\\nRssFile:\\t    2656 kB\\nRssShmem:\\t       0 kB\\nVmData:\\t     916 kB\\nVmStk:\\t     132 kB\\nVmExe:\\t     892 kB\\nVmLib:\\t    2716 kB\\nVmPTE:\\t      52 kB\\nVmSwap:\\t       0 kB\\nCoreDumping:\\t0\\nTHP_enabled:\\t1\\nuntag_mask:\\t0xffffffffffffff\\nThreads:\\t1\\nSigQ:\\t0/48186\\nSigPnd:\\t0000000000000000\\nShdPnd:\\t0000000000000000\\nSigBlk:\\t0000000000000000\\nSigIgn:\\t0000000200381004\\nSigCgt:\\t0000000008034a03\\nCapInh:\\t0000000000000000\\nCapPrm:\\t0000000000080000\\nCapEff:\\t0000000000080000\\nCapBnd:\\t0000000000080000\\nCapAmb:\\t0000000000000000\\nNoNewPrivs:\\t1\\nSeccomp:\\t2\\nSeccomp_filters:\\t1\\nSpeculation_Store_Bypass:\\tvulnerable\\nSpeculationIndirectBranch:\\tunknown\\nCpus_allowed:\\tff\\nCpus_allowed_list:\\t0-7\\nMems_allowed:\\t1\\nMems_allowed_list:\\t0\\nvoluntary_ctxt_switches:\\t7\\nnonvoluntary_ctxt_switches:\\t0\\n\", \"cmdline\": \"/usr/bin/tmux -S /tmp/review-audit-files/direct/socket -f /tmp/review-audit-files/direct/tmux.conf new-session -d -P -F #{pane_id} -s ordinary exec /workspace/works/.venv/bin/python -I -B /tmp/review-audit-files/direct/child.py /tmp/review-audit-files/direct/go \"}}\n",
+      "stderr": ""
+    }
+  },
+  "tmux": "tmux 3.3a",
+  "strace": "strace -- version 6.1"
+}

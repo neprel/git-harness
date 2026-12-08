@@ -1,0 +1,19 @@
+{
+  "image": "git-harness-task044-render-exit:local",
+  "started": false,
+  "native_calls": 0,
+  "purpose": "static actual image tmux package and binary literals; manual absent",
+  "package": {
+    "Package": "tmux",
+    "Architecture": "arm64",
+    "Version": "3.3a-3"
+  },
+  "binary_sha256": "39d32aa901e277eea6eb447eeab472c0cc850ef783711ed26ce3ffee4e3f9011",
+  "binary_format_literals": {
+    "pane_pid": true,
+    "pane_dead": true,
+    "pane_dead_status": true,
+    "pane_dead_signal": true
+  },
+  "removed": true
+}

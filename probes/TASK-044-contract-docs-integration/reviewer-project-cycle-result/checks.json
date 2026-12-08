@@ -1,0 +1,34 @@
+{
+  "source_manifest": "63f000c171ce4a584bcccd9ff1119e678b61c81645d42204bb524ff5ebca005d",
+  "source_files_verified": 436,
+  "latest_evidence_files_verified": 31,
+  "scripts_verified": {
+    "prepare.py": "525c1967ea3f041b78a33bcf2b7461b849c2941718c98f1b987d07273ef7c999",
+    "cycle_entry.py": "776f6c793b7ea4da15d255b80c8eb2ead65a683c591fe5231d25bf625bbbdbe6",
+    "run_cycle.py": "518c46bd6c1b4774ea626703b19cb30c2ebdf5a68b7382cb4add87fa11dd2252"
+  },
+  "actual_gate_summary": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0,
+    "suite": "cycle",
+    "platform": "linux",
+    "architecture": "aarch64"
+  },
+  "pytest_log": "1 passed in49.89s",
+  "raw_junit": "unavailable",
+  "detailed_setup_controller_phase_files": "unavailable",
+  "image": "sha256:8c606df10b2c4e135171ea554a43a47be8903b0b050ad1817d6937a199c45543",
+  "preclient_validation": {
+    "matches": {
+      "source": 436,
+      "installed": 111
+    },
+    "compile_import": true,
+    "native_executions": 0
+  },
+  "wrapper_return": "original pytest.main return only",
+  "reviewer_native_clients": 0
+}

@@ -1,0 +1,16 @@
+{
+  "Package": "tmux",
+  "Version": "3.5a-2~bpo12+1",
+  "Installed-Size": "1237",
+  "Maintainer": "Romain Francoise <rfrancoise@debian.org>",
+  "Architecture": "arm64",
+  "Depends": "libc6 (>= 2.34), libevent-core-2.1-7 (>= 2.1.8-stable), libjemalloc2 (>= 2.1.1), libsystemd0 (>= 221), libtinfo6 (>= 6)",
+  "Description": "terminal multiplexer",
+  "Homepage": "https://tmux.github.io/",
+  "Description-md5": "dc6ff920cb9183a42694d0ea54835078",
+  "Section": "admin",
+  "Priority": "optional",
+  "Filename": "pool/main/t/tmux/tmux_3.5a-2~bpo12+1_arm64.deb",
+  "Size": "450768",
+  "SHA256": "bdbb9fc634fadd7b9dde2366826033e09d03381a578e3b47d4fd9a18a327e80c"
+}

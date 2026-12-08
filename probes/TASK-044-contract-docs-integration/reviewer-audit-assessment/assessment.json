@@ -1,0 +1,49 @@
+{
+  "reviewer": "reviewer/1",
+  "task": "TASK-044",
+  "verdict": "in-work; known tmux prerequisite defect candidate; no acceptance",
+  "native_clients": 0,
+  "ordinary_first": {
+    "direct_final_zero": false,
+    "existing_audit_final_zero": true
+  },
+  "ordinary_followup": {
+    "direct_final_zero": true,
+    "signal_sent": false
+  },
+  "causal_limit": "Historical signal-loss window not directly captured",
+  "minimum_target": "existing tmux prerequisite containing upstream fa5f3cef3d651b0eb9abfa77fc37ccade81679b5",
+  "files": {
+    "ASSESSMENT.md": "184ece5a008bb6f39f5fa65033c9b9c5e2b0ba634eed3b075e4c824b65d4b034",
+    "container.json": "5b850a36b2a349996dc9d75b5f7dab820edf94624b5ca0c27d1eb39102d6a477",
+    "control.log": "a581972080f485146e35c36ad75a29d9f33e2f208bae2428806eff8258569f8a",
+    "control.py": "a82aecc27c6fda95776e6c56dedac702003d567187ac3f6f81fa53fd787cfe36",
+    "files/direct/child.py": "8737ee64adb9c048a347b818cf1d8f43e247b3b4bfe0d0b7699461824d06e023",
+    "files/direct/go": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "files/direct/result.json": "490257ade432b68e49465eabcd845eed35f2cb7cc54aa1f01d9ee06bf4f51e91",
+    "files/direct/tmux.conf": "3c8764594d7723374091376c1a4e919fd29a7751b3e0990af992f322b17af1e2",
+    "files/existing_audit/child.py": "8737ee64adb9c048a347b818cf1d8f43e247b3b4bfe0d0b7699461824d06e023",
+    "files/existing_audit/go": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "files/existing_audit/result.json": "91ece0b421f1b4bbf5ea3738f7656b8ec0de96a9f50c590fa70034560d9b688b",
+    "files/existing_audit/tmux.conf": "3c8764594d7723374091376c1a4e919fd29a7751b3e0990af992f322b17af1e2",
+    "files/network.trace": "d1963fe43ae3bbb6d6ae4cb117b79f5d8c659680644e0d22944e2a0e2a5f7d8b",
+    "files/report.json": "a581972080f485146e35c36ad75a29d9f33e2f208bae2428806eff8258569f8a",
+    "image-linkage.json": "c601852a3c1af971e23f9e21c4c4e98b1379e3439cd5e4fef8aca03455318fea",
+    "reap-container.json": "509d9ff26ff30a3248b48b2e69a3d3f8897365a6574962e0fd0f7c689858feb9",
+    "reap-control.log": "8c8d4b1ecb6715d8f9e7b1997340da86fad9757be3b8fa1729962ddfcc4adddb",
+    "reap-files/direct/child.py": "8737ee64adb9c048a347b818cf1d8f43e247b3b4bfe0d0b7699461824d06e023",
+    "reap-files/direct/go": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reap-files/direct/result.json": "c93b1cc6b1c9b23831fc6f5f774940891da8d59e8524f5806f9eb0478bc065c9",
+    "reap-files/direct/tmux.conf": "3c8764594d7723374091376c1a4e919fd29a7751b3e0990af992f322b17af1e2",
+    "reap-files/report.json": "8c8d4b1ecb6715d8f9e7b1997340da86fad9757be3b8fa1729962ddfcc4adddb",
+    "reap_control.py": "fd55b9c947af8f4b829b216416559e07a61bf657d1615c4a9ce0f065a20fe6fb",
+    "upstream/COPYING": "ce64d5f7b49ea6d80fdb6d4cdee6839d1a94274f7493dc797c3b55b65ec8e9ed",
+    "upstream/iface.c": "d119a45fd0da840842aec50046bdea1b6f712e706dd4224a639aadff486ee6bc",
+    "upstream/issue-4559-comments.json": "8b0e43fc174c138e6663ae41fcf903043098f543342685f520125289dbd13afe",
+    "upstream/issue-4559.json": "ae31834dcc5bb8834e5fd7f0426b43b3f88c09a7441d2a5cbc18b6ddf0ce37bf",
+    "upstream/libutempter_1.2.1.orig.tar.gz": "967fef372f391de501843ad87570c6cf5dabd9651f00f1783090fbc12b2a34cb",
+    "upstream/sources.json": "ef406551e288b13e34f5c10b01d7466bd463ed5bdef2947ecf618e74b7158d1f",
+    "upstream/tmux-fix.json": "8a312da7069ccb0b182dd629d88ec801b69848fcaa3349e2a509e7a7a3856f16",
+    "upstream/tmux-fix.patch": "10813c4db2032e2ac5977b2b285dc0a447a15ba807a47befcb2cb86468d9551a"
+  }
+}

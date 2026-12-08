@@ -1,0 +1,16 @@
+{
+  "installations": [
+    "Inst libjemalloc2 (5.3.0-1 Debian:12.15/oldstable [arm64])",
+    "Inst tmux [3.3a-3] (3.5a-2~bpo12+1 Debian Backports:oldstable-backports [arm64])"
+  ],
+  "upgraded_packages": [
+    "tmux"
+  ],
+  "new_packages": [
+    "libjemalloc2"
+  ],
+  "removed_packages": [],
+  "libc_or_base_upgrade": false,
+  "scope_matches_owner_approval": true,
+  "solver_log_sha256": "a8e6bfe588c1306b37df9fce8465735d06febb3d0dd1b47e7a6b76639720c65a"
+}

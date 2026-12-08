@@ -1,0 +1,11 @@
+{
+  "ordinary_python_only": true,
+  "native_calls": 0,
+  "recorded_instrumentation_literal": "correction-A1/claude_capture_entry.py:FACTS",
+  "results": [
+    {"raw_status_kind": "numeric", "raw_numeric_value": 0, "capture_written": true, "captured_pane_exit": 0},
+    {"raw_status_kind": "numeric", "raw_numeric_value": 1, "capture_written": true, "captured_pane_exit": 1},
+    {"raw_status_kind": "empty", "raw_numeric_value": null, "capture_written": false, "captured_pane_exit": null}
+  ],
+  "limit": "Demonstrates a missing capture branch; does not prove that the original failing pane status was empty or signal-derived."
+}

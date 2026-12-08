@@ -1,0 +1,48 @@
+{
+  "tmux_package_version": "3.5a-2~bpo12+1",
+  "arch": "arm64",
+  "deb_sha256": "bdbb9fc634fadd7b9dde2366826033e09d03381a578e3b47d4fd9a18a327e80c",
+  "extracted_elf_sha256": "39de92fa68e576958c7dcc12e29998dcf7792088e1c0245e32da9b9d23729bf9",
+  "needed": [
+    "libsystemd.so.0",
+    "libtinfo.so.6",
+    "libevent_core-2.1.so.7",
+    "libm.so.6",
+    "libresolv.so.2",
+    "libjemalloc.so.2",
+    "libc.so.6",
+    "ld-linux-aarch64.so.1"
+  ],
+  "no_utempter_needed_or_dynamic_symbol": true,
+  "source_has_two_line_upstream_fix": false,
+  "utempter_conditional_requires_explicit_enable": true,
+  "debian_rules_do_not_enable_utempter": true,
+  "debian_patch_paths": [
+    "compat.h",
+    "input.c"
+  ],
+  "added_runtime_package": {
+    "name": "libjemalloc2",
+    "version": "5.3.0-1",
+    "from": "bookworm main",
+    "deb_sha256": "866eba7688ec5cbb98200a05540c4909df6320557371b634b5d394cd32b9f252",
+    "installed_size_KiB": 632,
+    "closure_already_present": [
+      "libc6",
+      "libgcc-s1",
+      "libstdc++6"
+    ]
+  },
+  "other_tmux_dependency_packages_already_present": [
+    "libc6",
+    "libevent-core-2.1-7",
+    "libsystemd0",
+    "libtinfo6"
+  ],
+  "no_base_or_libc_upgrade_required_by_inspected_dependency_closure": true,
+  "proposed_diff_sha256": "439f287efb68169c37247df994a31539852b2e07f79fbcec4ce656663c1946e3",
+  "source_Dockerfile_unchanged_sha256": "91cdf3df434d44b04f3412421c3d98e48b3a884cc7d0459b06a0b7a2483b6152",
+  "installation": false,
+  "native_calls": 0,
+  "ordinary_controls": 0
+}

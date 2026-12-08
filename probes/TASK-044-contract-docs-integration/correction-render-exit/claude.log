@@ -1,0 +1,25 @@
+{"loopback": "connected", "child_denials": {"ipv4": 101, "ipv6": 101, "dns": 101}}
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+___________________________ test_owned_core_ordinary ___________________________
+
+request = <FixtureRequest for <Function test_owned_core_ordinary>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffff976af620>
+tmp_path = PosixPath('/tmp/native-tests-tbssr00i/test_owned_core_ordinary0')
+
+    def test_owned_core_ordinary(request, monkeypatch, tmp_path):
+        with tempfile.TemporaryDirectory(prefix="gh-claude-suite-", dir="/tmp") as directory:
+            report = exercise(
+                request, monkeypatch, tmp_path / "claude-evidence", Path(directory) / "native"
+            )
+>       assert report["result"] == "passed", report
+E       AssertionError: {'scope': 'actual installed public Core; fresh one user turn/title auxiliary, cold resume/clear/finalization', 'audite...foreground_limit': 2, 'current_runtime_origin': '/workspace/works/.venv/lib/python3.12/site-packages/git_harness', ...}
+E       assert 'failed' == 'passed'
+E         
+E         - passed
+E         + failed
+
+/workspace/works/tests/native/test_claude.py:18: AssertionError
+=========================== short test summary info ============================
+FAILED tests/native/test_claude.py::test_owned_core_ordinary - AssertionError...
+1 failed, 2 passed in 74.49s (0:01:14)

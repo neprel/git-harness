@@ -1,0 +1,162 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/neprel/W/Dev/N/git-harness
+plugins: cov-7.1.0
+collected 34 items
+
+../probes/TASK-044-contract-docs-integration/phase4-capture/test_selection_capture.py F [  2%]
+FF.F..........FF.................                                        [100%]
+
+=================================== FAILURES ===================================
+____ test_selected_parts_export_without_auth_commands_or_unrelated_entries _____
+
+context = {'root': '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3951/test_selected_parts_ex...n7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3951/test_selected_parts_export_wit0/work/.sessions/cycle.json', ...}
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3951/test_selected_parts_export_wit0')
+
+    def test_selected_parts_export_without_auth_commands_or_unrelated_entries(context, tmp_path):
+        p = profile(context)
+        with sqlite3.connect(p / "conversation_summaries.db") as db:
+            db.execute(
+                "INSERT INTO conversation_summaries SELECT ?,title,?,step_count,last_modified_time,"
+                "workspace_uris,status,source,project_id,agent_name,parent_conversation_id,nesting_depth,"
+                "battle_id,winning_conversation_id,not_fully_idle,killed,last_user_input_time,"
+                "last_user_input_step_index,app_data_dir,raw_summary,group_id "
+                "FROM conversation_summaries",
+                ("33333333-3333-4333-8333-333333333333", "SECRET_UNRELATED"),
+            )
+        cache = p / "jetbox_summaries_proto.pb"
+        with cache.open("ab") as stream:
+            stream.write(
+                wire.bytes_field(
+                    1,
+                    wire.text_field(1, "33333333-3333-4333-8333-333333333333")
+                    + wire.bytes_field(2, b"SECRET_UNRELATED"),
+                )
+            )
+        result = capture.capture(context, "before-native", tmp_path / "capture")
+>       assert result["available"] and all(v["available"] for v in result["parts"].values())
+E       assert (True and False)
+E        +  where False = all(<generator object test_selected_parts_export_without_auth_commands_or_unrelated_entries.<locals>.<genexpr> at 0x101e76260>)
+
+../probes/TASK-044-contract-docs-integration/phase4-capture/test_selection_capture.py:95: AssertionError
+_ test_missing_part_is_explicit_and_other_parts_are_preserved[conversation-conversations/11111111-1111-4111-8111-111111111111.db] _
+
+context = {'root': '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3951/test_missing_part_is_e...n7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3951/test_missing_part_is_explicit_0/work/.sessions/cycle.json', ...}
+part = 'conversation'
+file = 'conversations/11111111-1111-4111-8111-111111111111.db'
+
+    @pytest.mark.parametrize(
+        "part,file",
+        [
+            ("conversation", "conversations/" + SID + ".db"),
+            ("summary", "conversation_summaries.db"),
+            ("cache", "jetbox_summaries_proto.pb"),
+            ("receipt", ".git-harness-imports/" + SID + ".json"),
+        ],
+    )
+    def test_missing_part_is_explicit_and_other_parts_are_preserved(context, part, file):
+        (profile(context) / file).unlink()
+        facts, artifacts = capture.collect(context)
+        if part in {"cache", "receipt"}:
+            assert facts["parts"][part]["available"] and not facts["parts"][part]["present"]
+        else:
+            assert not facts["parts"][part]["available"]
+>       assert len([v for v in facts["parts"].values() if v["available"]]) >= 4
+E       AssertionError: assert 3 >= 4
+E        +  where 3 = len([{'available': True, 'time_ns': 2820052228240583, 'present': True, 'bytes': 917, ...}, {'available': True, 'time_ns': ...019', 'modelProvider_is_gemini': False, ...}, ...}, {'available': True, 'time_ns': 2820052228741916, 'present': False}])
+
+../probes/TASK-044-contract-docs-integration/phase4-capture/test_selection_capture.py:131: AssertionError
+_ test_missing_part_is_explicit_and_other_parts_are_preserved[summary-conversation_summaries.db] _
+
+context = {'root': '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3951/test_missing_part_is_e...n7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3951/test_missing_part_is_explicit_1/work/.sessions/cycle.json', ...}
+part = 'summary', file = 'conversation_summaries.db'
+
+    @pytest.mark.parametrize(
+        "part,file",
+        [
+            ("conversation", "conversations/" + SID + ".db"),
+            ("summary", "conversation_summaries.db"),
+            ("cache", "jetbox_summaries_proto.pb"),
+            ("receipt", ".git-harness-imports/" + SID + ".json"),
+        ],
+    )
+    def test_missing_part_is_explicit_and_other_parts_are_preserved(context, part, file):
+        (profile(context) / file).unlink()
+        facts, artifacts = capture.collect(context)
+        if part in {"cache", "receipt"}:
+            assert facts["parts"][part]["available"] and not facts["parts"][part]["present"]
+        else:
+            assert not facts["parts"][part]["available"]
+>       assert len([v for v in facts["parts"].values() if v["available"]]) >= 4
+E       AssertionError: assert 3 >= 4
+E        +  where 3 = len([{'available': True, 'time_ns': 2820052241142166, 'present': True, 'bytes': 917, ...}, {'available': True, 'time_ns': ...019', 'modelProvider_is_gemini': False, ...}, ...}, {'available': True, 'time_ns': 2820052241720583, 'present': False}])
+
+../probes/TASK-044-contract-docs-integration/phase4-capture/test_selection_capture.py:131: AssertionError
+_ test_missing_part_is_explicit_and_other_parts_are_preserved[receipt-.git-harness-imports/11111111-1111-4111-8111-111111111111.json] _
+
+context = {'root': '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3951/test_missing_part_is_e...n7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3951/test_missing_part_is_explicit_3/work/.sessions/cycle.json', ...}
+part = 'receipt'
+file = '.git-harness-imports/11111111-1111-4111-8111-111111111111.json'
+
+    @pytest.mark.parametrize(
+        "part,file",
+        [
+            ("conversation", "conversations/" + SID + ".db"),
+            ("summary", "conversation_summaries.db"),
+            ("cache", "jetbox_summaries_proto.pb"),
+            ("receipt", ".git-harness-imports/" + SID + ".json"),
+        ],
+    )
+    def test_missing_part_is_explicit_and_other_parts_are_preserved(context, part, file):
+        (profile(context) / file).unlink()
+        facts, artifacts = capture.collect(context)
+        if part in {"cache", "receipt"}:
+            assert facts["parts"][part]["available"] and not facts["parts"][part]["present"]
+        else:
+            assert not facts["parts"][part]["available"]
+>       assert len([v for v in facts["parts"].values() if v["available"]]) >= 4
+E       AssertionError: assert 3 >= 4
+E        +  where 3 = len([{'available': True, 'time_ns': 2820052264914125, 'present': False}, {'available': True, 'time_ns': 2820052265078708, ...019', 'modelProvider_is_gemini': False, ...}, ...}, {'available': True, 'time_ns': 2820052265161166, 'present': False}])
+
+../probes/TASK-044-contract-docs-integration/phase4-capture/test_selection_capture.py:131: AssertionError
+______________ test_partial_export_failure_never_reports_complete ______________
+
+context = {'root': '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3951/test_partial_export_fa...n7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3951/test_partial_export_failure_ne0/work/.sessions/cycle.json', ...}
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3951/test_partial_export_failure_ne0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x101f482b0>
+
+    def test_partial_export_failure_never_reports_complete(context, tmp_path, monkeypatch):
+        original = Path.write_bytes
+    
+        def fail(path, raw):
+            if path.name == "summary.pb":
+                raise OSError("SECRET_IO_ERROR")
+            return original(path, raw)
+    
+        monkeypatch.setattr(Path, "write_bytes", fail)
+        result = capture.capture(context, "before-native", tmp_path / "capture")
+>       assert not result["available"] and result["error_class"] == "OSError"
+E       assert (not True)
+
+../probes/TASK-044-contract-docs-integration/phase4-capture/test_selection_capture.py:216: AssertionError
+___________________ test_selected_data_bytes_are_not_changed ___________________
+
+context = {'root': '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3951/test_selected_data_byt...n7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3951/test_selected_data_bytes_are_n0/work/.sessions/cycle.json', ...}
+
+    def test_selected_data_bytes_are_not_changed(context):
+        paths = [p for p in profile(context).rglob("*") if p.is_file()]
+        before = {p: p.read_bytes() for p in paths}
+        facts, _ = capture.collect(context)
+>       assert all(v["available"] for v in facts["parts"].values())
+E       assert False
+E        +  where False = all(<generator object test_selected_data_bytes_are_not_changed.<locals>.<genexpr> at 0x101fae190>)
+
+../probes/TASK-044-contract-docs-integration/phase4-capture/test_selection_capture.py:225: AssertionError
+=========================== short test summary info ============================
+FAILED ../probes/TASK-044-contract-docs-integration/phase4-capture/test_selection_capture.py::test_selected_parts_export_without_auth_commands_or_unrelated_entries
+FAILED ../probes/TASK-044-contract-docs-integration/phase4-capture/test_selection_capture.py::test_missing_part_is_explicit_and_other_parts_are_preserved[conversation-conversations/11111111-1111-4111-8111-111111111111.db]
+FAILED ../probes/TASK-044-contract-docs-integration/phase4-capture/test_selection_capture.py::test_missing_part_is_explicit_and_other_parts_are_preserved[summary-conversation_summaries.db]
+FAILED ../probes/TASK-044-contract-docs-integration/phase4-capture/test_selection_capture.py::test_missing_part_is_explicit_and_other_parts_are_preserved[receipt-.git-harness-imports/11111111-1111-4111-8111-111111111111.json]
+FAILED ../probes/TASK-044-contract-docs-integration/phase4-capture/test_selection_capture.py::test_partial_export_failure_never_reports_complete
+FAILED ../probes/TASK-044-contract-docs-integration/phase4-capture/test_selection_capture.py::test_selected_data_bytes_are_not_changed
+========================= 6 failed, 28 passed in 0.64s =========================

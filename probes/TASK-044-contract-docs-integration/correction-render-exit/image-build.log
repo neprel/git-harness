@@ -1,0 +1,40 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 425B done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/git-harness-task044-a1:local
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 86.32kB done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/git-harness-task044-a1:local@sha256:d424ad7ffa1a1c662f47031edc34b47b04d7fc01bafc865b44b56c5e438ee842
+#5 resolve docker.io/library/git-harness-task044-a1:local@sha256:d424ad7ffa1a1c662f47031edc34b47b04d7fc01bafc865b44b56c5e438ee842 0.0s done
+#5 DONE 0.2s
+
+#6 [2/4] COPY works/tests/native/claude/channel_controller.py /workspace/works/tests/native/claude/channel_controller.py
+#6 DONE 0.1s
+
+#7 [3/4] COPY works/tests/native/test_claude_channel_renderer.py /workspace/works/tests/native/test_claude_channel_renderer.py
+#7 DONE 0.1s
+
+#8 [4/4] COPY works/tests/unit/test_claude_channel_native_suite.py /workspace/works/tests/unit/test_claude_channel_native_suite.py
+#8 DONE 0.0s
+
+#9 exporting to image
+#9 exporting layers 0.1s done
+#9 exporting manifest sha256:57003b3b3a71cba5e012df78c4ee2d62fbd77744086056853a1de741c21c70da
+#9 exporting manifest sha256:57003b3b3a71cba5e012df78c4ee2d62fbd77744086056853a1de741c21c70da done
+#9 exporting config sha256:17ad2db2ac62cc6c48ca0b97e90bb79544f114ef13fb41e0a31a998bec6ccc39 done
+#9 exporting attestation manifest sha256:408c193bf26de9236af796389fef4ddf337612104fba04f41be6adf23e7acdd6 done
+#9 exporting manifest list sha256:d00ade06c686605b7a6f21b77a20f19f923a2495ab77f4912bb306ea306bad12 done
+#9 naming to docker.io/library/git-harness-task044-render-exit:local done
+#9 unpacking to docker.io/library/git-harness-task044-render-exit:local 0.0s done
+#9 DONE 0.2s

@@ -1,0 +1,267 @@
+diff --git a/works/tests/native/cycle_controller.py b/works/tests/native/cycle_controller.py
+index 249a2344..4e1b76ad 100644
+--- a/works/tests/native/cycle_controller.py
++++ b/works/tests/native/cycle_controller.py
+@@ -39,6 +39,7 @@ from git_harness.session import (
+ from git_harness.validation import duration
+ from tests.native.antigravity.oracle import consent as gemini_consent
+ from tests.native.antigravity.oracle import input_equals
++from tests.native.antigravity.protocol import SELECTOR as GEMINI_SELECTOR
+ from tests.native.claude.channel_controller import View as ClaudeView
+ from tests.native.claude.controller import _with_pty_pump
+ from tests.native.cycle_observation import empty_input_facts
+@@ -694,7 +695,66 @@ class Cycle:
+         assert not any(self.server.state.aux) and self.server.discoveries == 0
+         self.report["result"] = "observed"
+ 
++    def initialize_antigravity(self):
++        """Ordinary first-use startup/exit, no user turn or canonical history."""
++        assert not self.store.index_path.exists() and not self.target.path.exists()
++        assert not self.server.requests and not self.server.discoveries
++        actions, seen, self.responses = [], {}, set()
++        setup = {
++            "stage": "starting",
++            "consent_actions": actions,
++            "cwd": str(self.cwd),
++            "home": self.env["HOME"],
++            "registration": str(self.cwd / ".sessions/initialize.json"),
++            "model_turns": 0,
++        }
++        self.report["antigravity_initialization"] = setup
++        self.view = View(
++            [
++                str(self.workspace.bin / "agy"),
++                "--model",
++                GEMINI_SELECTOR,
++                "--settings",
++                str(self.cwd / ".agents/git-harness-antigravity-settings.json"),
++            ],
++            {**self.env, "GIT_HARNESS_FILE": "initialize.json"},
++            self.cwd,
++        )
++        identity = ProcessIdentity(self.view.pid, self.view.birth)
++        self.wait("antigravity", actions, seen, lambda frame: input_equals(self.view, frame, ""))
++        process = psutil.Process(identity.pid)
++        assert process.create_time() == identity.created_at
++        assert Path(process.exe()).resolve() == (self.workspace.bin / "agy").resolve()
++        assert process.cwd() == str(self.cwd)
++        setup.update(pid=identity.pid, birth=identity.created_at, stage="idle-before-user-turn")
++        self.close_normally("antigravity", actions, seen)
++        assert process_alive(identity) is False
++        assert not self.server.requests and not self.server.discoveries
++        assert not any(self.server.state.main) and not any(self.server.state.aux)
++        assert not self.store.index_path.exists() and not self.target.path.exists()
++        # Observe Native-created files only; never manufacture project config or
++        # repair missing initialization with synthetic conversation/index bytes.
++        home = Path(self.env["HOME"])
++        files = {}
++        for name, path in (
++            ("project", home / ".gemini/config/projects/default-cli-project.json"),
++            ("summary", home / ".gemini/antigravity-cli/conversation_summaries.db"),
++        ):
++            assert path.is_file() and not path.is_symlink(), "Native initialization missing " + name
++            with path.open("rb") as stream:
++                raw = stream.read(2 * 1024**2 + 1)
++            assert 0 < len(raw) <= 2 * 1024**2
++            files[name] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
++        setup.update(
++            stage="closed",
++            foreground_exit=0,
++            owner_gone=True,
++            files=files,
++            registration_present=(self.cwd / ".sessions/initialize.json").exists(),
++        )
++
+     def run(self):
++        self.initialize_antigravity()
+         first_sid = seed_source(self.target, self.env, timeout=self.positive_timeout())
+         assert not self.server.requests, "source fixture setup made a model request"
+         for phase, name in enumerate(ORDER):
+diff --git a/works/tests/native/cycle_profiles.py b/works/tests/native/cycle_profiles.py
+index dfc2df6a..f5267431 100644
+--- a/works/tests/native/cycle_profiles.py
++++ b/works/tests/native/cycle_profiles.py
+@@ -6,8 +6,6 @@ import sys
+ from pathlib import Path
+ 
+ from git_harness.harnesses import HARNESSES
+-from git_harness.harnesses.antigravity import history as gemini_history
+-from git_harness.harnesses.antigravity import selection
+ from git_harness.harnesses.base import (
+     ConfigureRequest,
+     ConfigureResult,
+@@ -26,7 +24,7 @@ from git_harness.history import (
+ )
+ from git_harness.invocation import installed_invocation
+ from tests.native.claude.capsule import configure_owned_hooks
+-from tests.native.cycle_protocol import CLAUDE, REPLIES, UNRELATED, USERS
++from tests.native.cycle_protocol import CLAUDE, REPLIES, USERS
+ from tests.support.workspace import Workspace
+ 
+ 
+@@ -130,10 +128,10 @@ def prepare(root, manifest, provider_url):
+             }
+         )
+     )
+-    # Accepted initialized-profile precondition, built from fixture data only.
+-    # Its unrelated fixture conversation is never cycle context or owner.
++    # Settings only. Cycle.run initializes Native's own project/profile before
++    # importing history; synthetic selection files do not initialize a project.
+     profile = Path(env["HOME"]) / ".gemini/antigravity-cli"
+-    (profile / "conversations").mkdir(parents=True)
++    profile.mkdir(parents=True)
+     (profile / "settings.json").write_text(
+         json.dumps(
+             {
+@@ -146,20 +144,6 @@ def prepare(root, manifest, provider_url):
+             }
+         )
+     )
+-    sid, trajectory, stamp = (
+-        "15000000-0000-4000-8000-000000000001",
+-        "15000000-0000-4000-8000-000000000002",
+-        "2026-12-01T00:00:00Z",
+-    )
+-    old = PortableEvent(
+-        "old",
+-        Provenance("fixture", "unrelated-profile", 0),
+-        EventKind.MESSAGE,
+-        MessageContent(UNRELATED),
+-        Role.USER,
+-    )
+-    data, _ = gemini_history.serialize_candidate((old,), sid, trajectory, workspace.work, stamp)
+-    selection.publish_fresh(profile, data, sid, trajectory, workspace.work, stamp)
+     for adapter in HARNESSES.values():
+         request = ConfigureRequest(workspace.work, workspace.work, env, installed_invocation())
+         if adapter.name == "claude":
+diff --git a/works/tests/unit/test_cycle_controller.py b/works/tests/unit/test_cycle_controller.py
+index 7b7669d3..85696b63 100644
+--- a/works/tests/unit/test_cycle_controller.py
++++ b/works/tests/unit/test_cycle_controller.py
+@@ -7,11 +7,9 @@ from types import SimpleNamespace
+ import pytest
+ 
+ from git_harness.harnesses import HARNESSES
+-from git_harness.harnesses.antigravity import history
+ from git_harness.harnesses.base import ConfigureResult
+ from tests.native.cycle_controller import Cycle, claude_consent
+ from tests.native.cycle_profiles import prepare
+-from tests.native.cycle_protocol import UNRELATED
+ 
+ 
+ def test_failed_cycle_exports_primary_site_without_private_child_data(tmp_path):
+@@ -155,12 +153,11 @@ def test_profile_fixture_is_private_and_does_not_copy_host_secrets(tmp_path, mon
+         for path in workspace.root.rglob("*")
+         if path.is_file()
+     )
+-    path = (
+-        workspace.root
+-        / "home/.gemini/antigravity-cli/conversations/15000000-0000-4000-8000-000000000001.db"
+-    )
+-    decoded = history.decode(path.read_bytes(), path.stem)
+-    assert [event.content.text for event in decoded.events] == [UNRELATED]
++    profile = workspace.root / "home/.gemini/antigravity-cli"
++    assert (profile / "settings.json").is_file()
++    assert not (profile / "conversations").exists()
++    assert not (profile / "conversation_summaries.db").exists()
++    assert not (workspace.root / "home/.gemini/config/projects").exists()
+ 
+ 
+ def test_claude_consent_requires_the_generated_workspace(tmp_path):
+@@ -171,6 +168,88 @@ def test_claude_consent_requires_the_generated_workspace(tmp_path):
+     assert claude_consent(frame, [], tmp_path) == ("trust-select", b"\x1b[A")
+ 
+ 
++@pytest.mark.parametrize("outcome", ["ready", "missing-project", "model", "history", "cancel"])
++def test_native_project_preparation_requires_inactive_zero_turn_profile(
++    tmp_path, monkeypatch, outcome
++):
++    from unittest.mock import Mock
++
++    from git_harness.session import Target
++    from tests.native import cycle_controller as controller
++
++    tmp_path = tmp_path / "initialization"
++    tmp_path.mkdir()
++    case = object.__new__(Cycle)
++    case.cwd = tmp_path / "work"
++    case.cwd.mkdir()
++    case.env = {"HOME": str(tmp_path / "home"), "GIT_HARNESS_FILE": "cycle.json"}
++    case.target = Target(case.cwd / ".sessions/cycle.json", case.cwd)
++    case.store = SimpleNamespace(index_path=case.cwd / "history.json")
++    case.workspace = SimpleNamespace(bin=tmp_path / "bin")
++    case.workspace.bin.mkdir()
++    binary = case.workspace.bin / "agy"
++    binary.write_bytes(b"ordinary data only; never execute")
++    case.server = SimpleNamespace(
++        requests=[], discoveries=0, state=SimpleNamespace(main=[0] * 6, aux=[0] * 6)
++    )
++    case.report = {}
++    view = SimpleNamespace(pid=101, birth=3.5)
++    launch = Mock(return_value=view)
++    monkeypatch.setattr(controller, "View", launch)
++    monkeypatch.setattr(
++        controller.psutil,
++        "Process",
++        lambda pid: SimpleNamespace(
++            create_time=lambda: 3.5, exe=lambda: str(binary), cwd=lambda: str(case.cwd)
++        ),
++    )
++    monkeypatch.setattr(controller, "process_alive", lambda identity: False)
++    monkeypatch.setattr(controller, "input_equals", lambda v, f, text: v is view and text == "")
++
++    def wait(name, actions, seen, predicate):
++        if outcome == "cancel":
++            raise KeyboardInterrupt
++        assert name == "antigravity" and predicate("ordinary fixture frame")
++
++    def close(name, actions, seen):
++        home = tmp_path / "home/.gemini"
++        for path in (
++            home / "config/projects/default-cli-project.json",
++            home / "antigravity-cli/conversation_summaries.db",
++        ):
++            if outcome == "missing-project" and path.suffix == ".json":
++                continue
++            path.parent.mkdir(parents=True, exist_ok=True)
++            path.write_bytes(b"ordinary fixture receipt")
++        case.view = None
++        if outcome == "model":
++            case.server.requests.append("unexpected request")
++        if outcome == "history":
++            case.store.index_path.write_bytes(b"unexpected history")
++
++    monkeypatch.setattr(case, "wait", wait)
++    monkeypatch.setattr(case, "close_normally", close)
++    if outcome == "cancel":
++        with pytest.raises(KeyboardInterrupt):
++            case.initialize_antigravity()
++        assert case.view is view  # Original outer finally still owns cleanup.
++    elif outcome != "ready":
++        with pytest.raises(AssertionError):
++            case.initialize_antigravity()
++        assert case.report["antigravity_initialization"]["stage"] != "closed"
++    else:
++        case.initialize_antigravity()
++        setup = case.report["antigravity_initialization"]
++        assert setup["stage"] == "closed" and setup["owner_gone"] is True
++        assert set(setup["files"]) == {"project", "summary"}
++        assert not case.store.index_path.exists() and not case.target.path.exists()
++        assert case.server.requests == [] and case.server.state.main == [0] * 6
++    argv, env, cwd = launch.call_args.args
++    assert argv[0] == str(binary) and "--conversation" not in argv
++    assert env["GIT_HARNESS_FILE"] == "initialize.json"
++    assert case.env["GIT_HARNESS_FILE"] == "cycle.json" and cwd == case.cwd
++
++
+ def test_history_cycle_declines_mcp_on_actual_observed_default_only(tmp_path):
+     import json
+     from pathlib import Path
+@@ -275,6 +354,7 @@ def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
+     case.report, case.deadline = {"phases": []}, float("inf")
+     case.server = SimpleNamespace(requests=[], rejections=[])
+     monkeypatch.setattr(controller, "seed_source", lambda *args, **kwargs: "fixture")
++    monkeypatch.setattr(case, "initialize_antigravity", lambda: None)
+     observed = []
+ 
+     class BeforeNative(Exception):

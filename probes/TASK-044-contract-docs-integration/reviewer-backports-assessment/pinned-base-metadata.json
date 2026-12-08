@@ -1,0 +1,52 @@
+{
+  "image": "sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58",
+  "container_started": false,
+  "removal_exit": 0,
+  "packages": {
+    "libc6": {
+      "Version": "2.36-9+deb12u13",
+      "Status": "install ok installed",
+      "Depends": "libgcc-s1"
+    },
+    "libcap2": {
+      "Version": "1:2.66-4+deb12u2+b2",
+      "Status": "install ok installed",
+      "Depends": "libc6 (>= 2.34)"
+    },
+    "libgcc-s1": {
+      "Version": "12.2.0-14+deb12u1",
+      "Status": "install ok installed",
+      "Depends": "gcc-12-base (= 12.2.0-14+deb12u1), libc6 (>= 2.35)"
+    },
+    "libgcrypt20": {
+      "Version": "1.10.1-3",
+      "Status": "install ok installed",
+      "Depends": "libc6 (>= 2.34), libgpg-error0 (>= 1.27)"
+    },
+    "liblz4-1": {
+      "Version": "1.9.4-1",
+      "Status": "install ok installed",
+      "Depends": "libc6 (>= 2.17)"
+    },
+    "liblzma5": {
+      "Version": "5.4.1-1",
+      "Status": "install ok installed",
+      "Depends": "libc6 (>= 2.34)"
+    },
+    "libstdc++6": {
+      "Version": "12.2.0-14+deb12u1",
+      "Status": "install ok installed",
+      "Depends": "gcc-12-base (= 12.2.0-14+deb12u1), libc6 (>= 2.36), libgcc-s1 (>= 4.5)"
+    },
+    "libsystemd0": {
+      "Version": "252.39-1~deb12u1",
+      "Status": "install ok installed",
+      "Depends": "libc6 (>= 2.34), libcap2 (>= 1:2.10), libgcrypt20 (>= 1.10.0), liblz4-1 (>= 0.0~r122), liblzma5 (>= 5.1.1alpha+20120614), libzstd1 (>= 1.5.2)"
+    },
+    "libzstd1": {
+      "Version": "1.5.4+dfsg2-5",
+      "Status": "install ok installed",
+      "Depends": "libc6 (>= 2.34)"
+    }
+  }
+}

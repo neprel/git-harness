@@ -1,0 +1,19 @@
+{
+  "controller_pid": 23,
+  "controller_birth": 1796735089.74,
+  "core_pid": 737,
+  "core_birth": 1796735120.03,
+  "native_pid": 768,
+  "native_birth": 1796735121.94,
+  "native_status": "sleeping",
+  "registration_harness": "pi",
+  "completed_phase_snapshots": [
+    "canonical-0.json",
+    "canonical-1.json",
+    "canonical-2.json",
+    "canonical-3.json"
+  ],
+  "verified_private_root": true,
+  "diagnostic_interruption": true,
+  "no_operation_timeout": true
+}

@@ -1,0 +1,1020 @@
+{
+  "scope": "one five-switch Core cycle; no native pair matrix",
+  "phases": [
+    {
+      "phase": 0,
+      "harness": "codex",
+      "stage": "closed",
+      "before_events": 2,
+      "consent_actions": [],
+      "sid": "57bd6aca-b760-4a02-8abc-d763dd5ea14f",
+      "native_pid": 71,
+      "native_birth": 1796738870.17,
+      "canonical_events": 2,
+      "native_events": 2,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    },
+    {
+      "phase": 1,
+      "harness": "claude",
+      "stage": "closed",
+      "before_events": 2,
+      "consent_actions": [
+        "theme",
+        "key-select",
+        "key",
+        "security",
+        "trust-select",
+        "trust"
+      ],
+      "sid": "e54636e5-bda9-4c61-9b5a-bf5d709ae486",
+      "native_pid": 211,
+      "native_birth": 1796738877.2,
+      "canonical_events": 4,
+      "native_events": 4,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    },
+    {
+      "phase": 2,
+      "harness": "opencode",
+      "stage": "closed",
+      "before_events": 4,
+      "consent_actions": [],
+      "sid": "ses_38979df754c841c097450b6ccc49819b",
+      "native_pid": 434,
+      "native_birth": 1796738886.19,
+      "canonical_events": 6,
+      "native_events": 6,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    },
+    {
+      "phase": 3,
+      "harness": "pi",
+      "stage": "closed",
+      "before_events": 6,
+      "consent_actions": [
+        "trust-select",
+        "trust"
+      ],
+      "sid": "1babd90b-847b-44af-8565-112579d96966",
+      "native_pid": 638,
+      "native_birth": 1796738893.78,
+      "canonical_events": 8,
+      "native_events": 8,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    },
+    {
+      "phase": 4,
+      "harness": "antigravity",
+      "stage": "starting",
+      "before_events": 8,
+      "consent_actions": [
+        "theme",
+        "terms_focus",
+        "terms_right",
+        "terms",
+        "trust"
+      ]
+    }
+  ],
+  "wait_call_line": 744,
+  "last_frame": {
+    "harness": "antigravity",
+    "sha256": "6a765566555bd1bdb3ce49b288d7eb32f097720d0eb188d2c298f50a0d8d9e55",
+    "consent_actions": [
+      "theme",
+      "terms_focus",
+      "terms_right",
+      "terms",
+      "trust"
+    ],
+    "known_labels": [
+      "?forshortcuts"
+    ],
+    "rows": [
+      "warning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.",
+      "warning: Destination projection reports losses; canonical originals remain available.",
+      "",
+      "      \u2584\u2580\u2580\u2584        Antigravity CLI 1.5.26",
+      "     \u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+      "    \u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.1 Pro (Low)",
+      "   \u2584\u2580\u2580    \u2580\u2580\u2584     [fixture project]",
+      "  \u2584\u2580\u2580      \u2580\u2580\u2584",
+      "",
+      "\u26a0 Invalid Project",
+      "  \u23bf  The project associated with this conversation is no longer valid.",
+      "     Use /fork to continue in a new project.",
+      "",
+      "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+      "> TASK015_USER_C0_\u4e16\u754c",
+      "  repeated \u03bb\ud83d\ude42",
+      "",
+      "  TASK015_ASSISTANT_C0_\u4e16\u754c",
+      "",
+      "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+      "> TASK015_USER_C1_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+      "",
+      "  TASK015_ASSISTANT_C1_\u4e16\u754c",
+      "",
+      "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+      "> TASK015_USER_C2_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+      "",
+      "  TASK015_ASSISTANT_C2_\u4e16\u754c",
+      "",
+      "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+      "> TASK015_USER_C3_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+      "",
+      "  TASK015_ASSISTANT_C3_\u4e16\u754c",
+      "",
+      "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+      ">",
+      "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+      "? for shortcuts                                                                                     Gemini 3.1 Pro \u00b7 low",
+      "",
+      ""
+    ]
+  },
+  "last_current_error": "GitHarnessError",
+  "last_current_code": "invalid_registration",
+  "last_probe": {
+    "harness": "antigravity",
+    "available": true,
+    "activity": "idle"
+  },
+  "last_cli": {
+    "command": "sync",
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "close_inputs": [
+    {
+      "harness": "codex",
+      "command": "/quit",
+      "actions": [
+        "typed",
+        "echo observed",
+        "Enter sent"
+      ],
+      "before": [
+        "",
+        "  >_ OpenAI Codex (v0.174.0)",
+        "     /tmp/gh-cycle-uohfscym/native/work/agents/developer/1",
+        "",
+        "  To get started, describe a task or try one of these commands:",
+        "",
+        "  /init - create an AGENTS.md file with instructions for Codex",
+        "  /status - show current session configuration",
+        "  /permissions - choose what Codex is allowed to do",
+        "  /model - choose what model and reasoning effort to use",
+        "  /review - review any changes and find issues",
+        "",
+        "",
+        "\u203a TASK015_USER_C0_\u4e16\u754c",
+        "  repeated \u03bb\ud83d\ude42",
+        "",
+        "",
+        "\u2022 TASK015_ASSISTANT_C0_\u4e16\u754c",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "\u203a Ask Codex to do anything",
+        "",
+        "  fixture-model default \u00b7 /tmp/gh-cycle-uohfscym/native/work/agents/developer/1",
+        "  \u2190 for agents \u00b7 ? for shortcuts                                                              \u26a0 2 warnings \u00b7 f2 to view"
+      ],
+      "typed_view": [
+        "",
+        "  >_ OpenAI Codex (v0.174.0)",
+        "     /tmp/gh-cycle-uohfscym/native/work/agents/developer/1",
+        "",
+        "  To get started, describe a task or try one of these commands:",
+        "",
+        "  /init - create an AGENTS.md file with instructions for Codex",
+        "  /status - show current session configuration",
+        "  /permissions - choose what Codex is allowed to do",
+        "  /model - choose what model and reasoning effort to use",
+        "  /review - review any changes and find issues",
+        "",
+        "",
+        "\u203a TASK015_USER_C0_\u4e16\u754c",
+        "  repeated \u03bb\ud83d\ude42",
+        "",
+        "",
+        "\u2022 TASK015_ASSISTANT_C0_\u4e16\u754c",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "\u203a /quit  exit Codex",
+        "",
+        "\u203a /quit",
+        "",
+        "  fixture-model default \u00b7 /tmp/gh-cycle-uohfscym/native/work/agents/developer/1",
+        ""
+      ]
+    },
+    {
+      "harness": "claude",
+      "command": "/exit",
+      "actions": [
+        "typed",
+        "echo observed",
+        "Enter sent"
+      ],
+      "before": [
+        "",
+        " \u2590\u259b\u2588\u2588\u2588\u259b\u2588   Claude Code v2.1.337",
+        "\u259d\u259c\u2588\u2588\u2588\u2588\u2588\u2588\u2580  Haiku 4.5 \u00b7 API Usage Billing",
+        " \u259d\u259d   \u259d\u259d   /tmp/gh-cycle-uohfscym/native/work/agents/developer/1",
+        "",
+        "",
+        "\u276f TASK015_USER_C0_\u4e16\u754c",
+        "  repeated \u03bb\ud83d\ude42",
+        "",
+        "\u25cf TASK015_ASSISTANT_C0_\u4e16\u754c",
+        "",
+        "\u276f TASK015_USER_C1_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+        "",
+        "\u25cf TASK015_ASSISTANT_C1_\u4e16\u754c",
+        "",
+        "\u273b Cooked for 0s \u00b7 done 2:08 PM",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "\u276f\u00a0",
+        "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "  \u23f8 manual mode on \u00b7 ? for shortcuts \u00b7 \u2190 for agents"
+      ],
+      "typed_view": [
+        "",
+        " \u2590\u259b\u2588\u2588\u2588\u259b\u2588   Claude Code v2.1.337",
+        "\u259d\u259c\u2588\u2588\u2588\u2588\u2588\u2588\u2580  Haiku 4.5 \u00b7 API Usage Billing",
+        " \u259d\u259d   \u259d\u259d   /tmp/gh-cycle-uohfscym/native/work/agents/developer/1",
+        "",
+        "",
+        "\u276f TASK015_USER_C0_\u4e16\u754c",
+        "  repeated \u03bb\ud83d\ude42",
+        "",
+        "\u25cf TASK015_ASSISTANT_C0_\u4e16\u754c",
+        "",
+        "\u276f TASK015_USER_C1_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+        "",
+        "\u25cf TASK015_ASSISTANT_C1_\u4e16\u754c",
+        "",
+        "\u273b Cooked for 0s \u00b7 done 2:08 PM",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "  \u276f /exit                       Exit the CLI",
+        "    /context                    Show what fills the context",
+        "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "\u276f\u00a0/exit",
+        "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "  \u23f8 manual mode on"
+      ]
+    },
+    {
+      "harness": "opencode",
+      "command": "/exit",
+      "actions": [
+        "typed",
+        "echo observed",
+        "Enter sent"
+      ],
+      "before": [
+        " \u2022 Imported session              +",
+        "",
+        "  \u2503",
+        "  \u2503  TASK015_USER_C0_\u4e16\u754c",
+        "  \u2503  repeated \u03bb\ud83d\ude42",
+        "  \u2503",
+        "",
+        "     TASK015_ASSISTANT_C0_\u4e16\u754c",
+        "",
+        "     Build \u00b7 unknown/unknown",
+        "",
+        "  \u2503",
+        "  \u2503  TASK015_USER_C1_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+        "  \u2503",
+        "",
+        "     TASK015_ASSISTANT_C1_\u4e16\u754c",
+        "",
+        "     Build \u00b7 unknown/unknown \u00b7 11.9s",
+        "",
+        "     Switched model to test",
+        "",
+        "  \u2503",
+        "  \u2503  TASK015_USER_C2_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+        "  \u2503",
+        "",
+        "     TASK015_ASSISTANT_C2_\u4e16\u754c",
+        "",
+        "     Build \u00b7 test \u00b7 20.2s",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "  \u2503",
+        "  \u2503",
+        "  \u2503",
+        "  \u2503  Build \u00b7 test fixture",
+        "  \u2579\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580",
+        "  /tmp/gh-cycle-uohfscym/native/work/agents/developer/1                                       13 (0%)  ctrl+p commands",
+        ""
+      ],
+      "typed_view": [
+        " \u2022 Imported session              +",
+        "",
+        "  \u2503",
+        "  \u2503  TASK015_USER_C0_\u4e16\u754c",
+        "  \u2503  repeated \u03bb\ud83d\ude42",
+        "  \u2503",
+        "",
+        "     TASK015_ASSISTANT_C0_\u4e16\u754c",
+        "",
+        "     Build \u00b7 unknown/unknown",
+        "",
+        "  \u2503",
+        "  \u2503  TASK015_USER_C1_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+        "  \u2503",
+        "",
+        "     TASK015_ASSISTANT_C1_\u4e16\u754c",
+        "",
+        "     Build \u00b7 unknown/unknown \u00b7 11.9s",
+        "",
+        "     Switched model to test",
+        "",
+        "  \u2503",
+        "  \u2503  TASK015_USER_C2_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+        "  \u2503",
+        "",
+        "     TASK015_ASSISTANT_C2_\u4e16\u754c",
+        "",
+        "     Build \u00b7 test \u00b7 20.2s",
+        "",
+        "",
+        "  \u2503 /exit         Exit the app                                                                                       \u2503",
+        "  \u2503 /export       Export session transcript                                                                          \u2503",
+        "  \u2503 /btw          One-shot answer from the session's context without adding to the conversation                      \u2503",
+        "  \u2503",
+        "  \u2503  /exit",
+        "  \u2503",
+        "  \u2503  Build \u00b7 test fixture",
+        "  \u2579\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580",
+        "  /tmp/gh-cycle-uohfscym/native/work/agents/developer/1                                       13 (0%)  ctrl+p commands",
+        ""
+      ]
+    },
+    {
+      "harness": "pi",
+      "command": "/quit",
+      "actions": [
+        "typed",
+        "echo observed",
+        "Enter sent"
+      ],
+      "before": [
+        "",
+        "[Extensions]",
+        "  git-harness.ts",
+        "",
+        "",
+        " Warning: fd not found. Offline mode enabled, skipping download.",
+        " Warning: ripgrep not found. Offline mode enabled, skipping download.",
+        "",
+        "",
+        " TASK015_USER_C0_\u4e16\u754c",
+        " repeated \u03bb\ud83d\ude42",
+        "",
+        "",
+        " TASK015_ASSISTANT_C0_\u4e16\u754c",
+        "",
+        "",
+        " TASK015_USER_C1_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+        "",
+        "",
+        " TASK015_ASSISTANT_C1_\u4e16\u754c",
+        "",
+        "",
+        " TASK015_USER_C2_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+        "",
+        "",
+        " TASK015_ASSISTANT_C2_\u4e16\u754c",
+        "",
+        " Warning: Could not restore model unknown/unknown. Using fixture/test",
+        "",
+        "",
+        " TASK015_USER_C3_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+        "",
+        "",
+        " TASK015_ASSISTANT_C3_\u4e16\u754c",
+        "",
+        "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "",
+        "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "/tmp/gh-cycle-uohfscym/native/work/agents/developer/1",
+        "\u219110 \u21933 0.0%/64k (auto)                                                                                    (fixture) test"
+      ],
+      "typed_view": [
+        "[Extensions]",
+        "  git-harness.ts",
+        "",
+        "",
+        " Warning: fd not found. Offline mode enabled, skipping download.",
+        " Warning: ripgrep not found. Offline mode enabled, skipping download.",
+        "",
+        "",
+        " TASK015_USER_C0_\u4e16\u754c",
+        " repeated \u03bb\ud83d\ude42",
+        "",
+        "",
+        " TASK015_ASSISTANT_C0_\u4e16\u754c",
+        "",
+        "",
+        " TASK015_USER_C1_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+        "",
+        "",
+        " TASK015_ASSISTANT_C1_\u4e16\u754c",
+        "",
+        "",
+        " TASK015_USER_C2_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+        "",
+        "",
+        " TASK015_ASSISTANT_C2_\u4e16\u754c",
+        "",
+        " Warning: Could not restore model unknown/unknown. Using fixture/test",
+        "",
+        "",
+        " TASK015_USER_C3_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+        "",
+        "",
+        " TASK015_ASSISTANT_C3_\u4e16\u754c",
+        "",
+        "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "/quit",
+        "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+        "\u2192 quit        Quit pi",
+        "/tmp/gh-cycle-uohfscym/native/work/agents/developer/1",
+        "\u219110 \u21933 0.0%/64k (auto)                                                                                    (fixture) test"
+      ]
+    }
+  ],
+  "claude_receiving_state": {
+    "oracle": "exact-pin native metadata; no public probe/safe-terminal claim",
+    "status": "idle"
+  },
+  "claude_empty_input": {
+    "at_empty_predicate": true,
+    "frame_sha256": "eb05204d01716b2cb0bdd9420cf21df6d9306ace7b81f32af201c9457141b3f5",
+    "frame_nonempty": true,
+    "row_count": 40,
+    "cursor_x": 2,
+    "cursor_y": 37,
+    "rows_40": true,
+    "cursor_inside": true,
+    "cursor_x_two": true,
+    "prompt_empty": true,
+    "prompt_prefix": true,
+    "upper_border": true,
+    "lower_border": true,
+    "exact_match": true
+  },
+  "opencode_startup_view": [
+    "   Imported session              +",
+    "",
+    "  \u2503",
+    "  \u2503  TASK015_USER_C0_\u4e16\u754c",
+    "  \u2503  repeated \u03bb\ud83d\ude42",
+    "  \u2503",
+    "",
+    "     TASK015_ASSISTANT_C0_\u4e16\u754c",
+    "",
+    "     Build \u00b7 unknown/unknown",
+    "",
+    "  \u2503",
+    "  \u2503  TASK015_USER_C1_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+    "  \u2503",
+    "",
+    "     TASK015_ASSISTANT_C1_\u4e16\u754c",
+    "",
+    "     Build \u00b7 unknown/unknown \u00b7 61ms",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "  \u2503",
+    "  \u2503",
+    "  \u2503",
+    "  \u2503  Build \u00b7 test fixture",
+    "  \u2579\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580",
+    "  /tmp/gh-cycle-uohfscym/native/work/agents/developer/1                              shift+tab agents  ctrl+p commands",
+    ""
+  ],
+  "task044_phase4_seen": [],
+  "antigravity_startup_view": [
+    "warning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.",
+    "warning: Destination projection reports losses; canonical originals remain available.",
+    "",
+    "      \u2584\u2580\u2580\u2584        Antigravity CLI 1.5.26",
+    "     \u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+    "    \u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.1 Pro (Low)",
+    "   \u2584\u2580\u2580    \u2580\u2580\u2584     /tmp/gh-cycle-uohfscym/native/work/agents/developer/1",
+    "  \u2584\u2580\u2580      \u2580\u2580\u2584",
+    "",
+    "\u26a0 Invalid Project",
+    "  \u23bf  The project associated with this conversation is no longer valid.",
+    "     Use /fork to continue in a new project.",
+    "",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "> TASK015_USER_C0_\u4e16\u754c",
+    "  repeated \u03bb\ud83d\ude42",
+    "",
+    "  TASK015_ASSISTANT_C0_\u4e16\u754c",
+    "",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "> TASK015_USER_C1_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+    "",
+    "  TASK015_ASSISTANT_C1_\u4e16\u754c",
+    "",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "> TASK015_USER_C2_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+    "",
+    "  TASK015_ASSISTANT_C2_\u4e16\u754c",
+    "",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "> TASK015_USER_C3_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+    "",
+    "  TASK015_ASSISTANT_C3_\u4e16\u754c",
+    "",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    ">",
+    "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+    "? for shortcuts                                                                                     Gemini 3.1 Pro \u00b7 low",
+    "",
+    ""
+  ],
+  "task044_phase4_capture": {
+    "registered": {
+      "available": true,
+      "stage": "registered",
+      "parts": {
+        "conversation": {
+          "available": true,
+          "time_ns": 907035281536457,
+          "bytes": 49152,
+          "sha256": "fd9544010c7adece8290a2ac87aa4ad3bbbab16876e1546eececa69dca8cb0d6",
+          "events": 8,
+          "cursor": {
+            "harness": "antigravity",
+            "session_id": "8809b8ba-a47e-40ac-a5b5-0cbd2f820561",
+            "format_version": "antigravity-1.5.20-sqlite-step-prefix-v6",
+            "record_count": 8,
+            "prefix_sha256": "7608000746dd08d747ce8e12f62d70e8a841d79d2abbbb97f5f26d60e1a5cd40",
+            "byte_offset": null,
+            "last_record_id": null,
+            "branch_head": null
+          },
+          "trajectory_meta": [
+            [
+              "fd8d9c48-6eb9-424f-bcc6-6b9bd665ab1f",
+              "8809b8ba-a47e-40ac-a5b5-0cbd2f820561",
+              4,
+              17
+            ]
+          ],
+          "projection_matches_controlled_prefix": true
+        },
+        "summary": {
+          "time_ns": 907035294719845,
+          "available": false,
+          "error_class": "ValueError",
+          "site": {
+            "file": "task044-selection-capture.py",
+            "line": 80,
+            "function": "summary_facts"
+          }
+        },
+        "cache": {
+          "time_ns": 907035296223694,
+          "available": false,
+          "error_class": "ValueError",
+          "site": {
+            "file": "task044-selection-capture.py",
+            "line": 80,
+            "function": "summary_facts"
+          }
+        },
+        "receipt": {
+          "available": true,
+          "time_ns": 907035296411863,
+          "present": true,
+          "bytes": 689,
+          "sha256": "ea5dd44ea4ba706eb9be702eeb1478e495f141123f4ef00ca17dba8d58ab8207",
+          "origin": {
+            "home": "/tmp/gh-cycle-uohfscym/native/home",
+            "client": "/opt/native/antigravity/antigravity",
+            "target": "/tmp/gh-cycle-uohfscym/native/work/agents/developer/1/.sessions/cycle.json"
+          },
+          "projection": {
+            "canonical_revision": 4,
+            "event_count": 8,
+            "last_event_id": "evt-1bd1e10f436403fe9434604a8be5396312f8c1b057febe76a3863fde8786b37b"
+          },
+          "cursor": {
+            "harness": "antigravity",
+            "session_id": "8809b8ba-a47e-40ac-a5b5-0cbd2f820561",
+            "format_version": "antigravity-1.5.20-sqlite-step-prefix-v6",
+            "record_count": 8,
+            "prefix_sha256": "7608000746dd08d747ce8e12f62d70e8a841d79d2abbbb97f5f26d60e1a5cd40",
+            "byte_offset": null,
+            "last_record_id": null,
+            "branch_head": null
+          }
+        },
+        "configuration": {
+          "available": true,
+          "time_ns": 907035302152756,
+          "native_home": {
+            "present": true,
+            "bytes": 247,
+            "sha256": "1e8a699a0cb10e310965dc97ff113e66e2b94000df957ada38af684fdc1980d3",
+            "modelProvider_is_gemini": true,
+            "status_type_command": true,
+            "status_command_sha256": "3f26cfcd64343b21213182a246747ab57cefc4525be9b14a960f1491b16f3cf0",
+            "Stop_handler_count": 0,
+            "Stop_command_hashes": [],
+            "Stop_managed_shape": []
+          },
+          "selected_settings": {
+            "present": true,
+            "bytes": 1546,
+            "sha256": "f828c14979b6dcff204a7f775ef176086cf690666d2559d23a157eb30a968051",
+            "modelProvider_is_gemini": false,
+            "status_type_command": true,
+            "status_command_sha256": "19fe94a472af53b83702d3eb039b6c95bf54f27c57a7f28dfd7717dd85ae4b15",
+            "Stop_handler_count": 0,
+            "Stop_command_hashes": [],
+            "Stop_managed_shape": []
+          },
+          "local_hooks": {
+            "present": true,
+            "bytes": 1555,
+            "sha256": "ba363b18582c5e47b91efd75d756cbda2ab033866b202252916c54f8b9b75424",
+            "modelProvider_is_gemini": false,
+            "status_type_command": false,
+            "status_command_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Stop_handler_count": 1,
+            "Stop_command_hashes": [
+              "d973359a2f0be0493bb5e17efc0f7f6317ca7314d3a7d360f99aac944df24610"
+            ],
+            "Stop_managed_shape": [
+              true
+            ]
+          }
+        },
+        "existing_errors": {
+          "available": true,
+          "time_ns": 907035304236820,
+          "present": true,
+          "bytes": 15019,
+          "sha256": "5a0a7826f0070953ec8f04dd4b0ba97c54f96eb85514c542e3e686943118984e",
+          "selected_sid_line_count": 6,
+          "selected_not_found": false,
+          "candidate_error_classes": [],
+          "candidate_internal_sites": [],
+          "raw_log_exported": false,
+          "structured_native_load_reason_verified": false
+        }
+      },
+      "artifacts": {
+        "conversation.db": {
+          "bytes": 49152,
+          "sha256": "fd9544010c7adece8290a2ac87aa4ad3bbbab16876e1546eececa69dca8cb0d6"
+        },
+        "summary-row.json": {
+          "bytes": 647,
+          "sha256": "93316224393547d95a95acd4f5d9f68e716c855c0960b29559d88f0912478550"
+        },
+        "summary.pb": {
+          "bytes": 365,
+          "sha256": "d89455cf5f02043096813c99652d0c37445a5b8be7c9f77c173e6e688b74a1ea"
+        },
+        "cache-entry.pb": {
+          "bytes": 406,
+          "sha256": "faf7c093354786280cc0c4efbead693dde9a445ba783650eb50edf4413eb9728"
+        },
+        "receipt.json": {
+          "bytes": 689,
+          "sha256": "ea5dd44ea4ba706eb9be702eeb1478e495f141123f4ef00ca17dba8d58ab8207"
+        }
+      }
+    },
+    "cleanup": {
+      "available": true,
+      "stage": "cleanup",
+      "parts": {
+        "conversation": {
+          "available": true,
+          "time_ns": 907035312537031,
+          "bytes": 49152,
+          "sha256": "fd9544010c7adece8290a2ac87aa4ad3bbbab16876e1546eececa69dca8cb0d6",
+          "events": 8,
+          "cursor": {
+            "harness": "antigravity",
+            "session_id": "8809b8ba-a47e-40ac-a5b5-0cbd2f820561",
+            "format_version": "antigravity-1.5.20-sqlite-step-prefix-v6",
+            "record_count": 8,
+            "prefix_sha256": "7608000746dd08d747ce8e12f62d70e8a841d79d2abbbb97f5f26d60e1a5cd40",
+            "byte_offset": null,
+            "last_record_id": null,
+            "branch_head": null
+          },
+          "trajectory_meta": [
+            [
+              "fd8d9c48-6eb9-424f-bcc6-6b9bd665ab1f",
+              "8809b8ba-a47e-40ac-a5b5-0cbd2f820561",
+              4,
+              17
+            ]
+          ],
+          "projection_matches_controlled_prefix": true
+        },
+        "summary": {
+          "time_ns": 907035324482240,
+          "available": false,
+          "error_class": "ValueError",
+          "site": {
+            "file": "task044-selection-capture.py",
+            "line": 80,
+            "function": "summary_facts"
+          }
+        },
+        "cache": {
+          "time_ns": 907035325188205,
+          "available": false,
+          "error_class": "ValueError",
+          "site": {
+            "file": "task044-selection-capture.py",
+            "line": 80,
+            "function": "summary_facts"
+          }
+        },
+        "receipt": {
+          "available": true,
+          "time_ns": 907035325321957,
+          "present": true,
+          "bytes": 689,
+          "sha256": "ea5dd44ea4ba706eb9be702eeb1478e495f141123f4ef00ca17dba8d58ab8207",
+          "origin": {
+            "home": "/tmp/gh-cycle-uohfscym/native/home",
+            "client": "/opt/native/antigravity/antigravity",
+            "target": "/tmp/gh-cycle-uohfscym/native/work/agents/developer/1/.sessions/cycle.json"
+          },
+          "projection": {
+            "canonical_revision": 4,
+            "event_count": 8,
+            "last_event_id": "evt-1bd1e10f436403fe9434604a8be5396312f8c1b057febe76a3863fde8786b37b"
+          },
+          "cursor": {
+            "harness": "antigravity",
+            "session_id": "8809b8ba-a47e-40ac-a5b5-0cbd2f820561",
+            "format_version": "antigravity-1.5.20-sqlite-step-prefix-v6",
+            "record_count": 8,
+            "prefix_sha256": "7608000746dd08d747ce8e12f62d70e8a841d79d2abbbb97f5f26d60e1a5cd40",
+            "byte_offset": null,
+            "last_record_id": null,
+            "branch_head": null
+          }
+        },
+        "configuration": {
+          "available": true,
+          "time_ns": 907035329786462,
+          "native_home": {
+            "present": true,
+            "bytes": 247,
+            "sha256": "1e8a699a0cb10e310965dc97ff113e66e2b94000df957ada38af684fdc1980d3",
+            "modelProvider_is_gemini": true,
+            "status_type_command": true,
+            "status_command_sha256": "3f26cfcd64343b21213182a246747ab57cefc4525be9b14a960f1491b16f3cf0",
+            "Stop_handler_count": 0,
+            "Stop_command_hashes": [],
+            "Stop_managed_shape": []
+          },
+          "selected_settings": {
+            "present": true,
+            "bytes": 1546,
+            "sha256": "f828c14979b6dcff204a7f775ef176086cf690666d2559d23a157eb30a968051",
+            "modelProvider_is_gemini": false,
+            "status_type_command": true,
+            "status_command_sha256": "19fe94a472af53b83702d3eb039b6c95bf54f27c57a7f28dfd7717dd85ae4b15",
+            "Stop_handler_count": 0,
+            "Stop_command_hashes": [],
+            "Stop_managed_shape": []
+          },
+          "local_hooks": {
+            "present": true,
+            "bytes": 1555,
+            "sha256": "ba363b18582c5e47b91efd75d756cbda2ab033866b202252916c54f8b9b75424",
+            "modelProvider_is_gemini": false,
+            "status_type_command": false,
+            "status_command_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "Stop_handler_count": 1,
+            "Stop_command_hashes": [
+              "d973359a2f0be0493bb5e17efc0f7f6317ca7314d3a7d360f99aac944df24610"
+            ],
+            "Stop_managed_shape": [
+              true
+            ]
+          }
+        },
+        "existing_errors": {
+          "available": true,
+          "time_ns": 907035331361270,
+          "present": true,
+          "bytes": 15019,
+          "sha256": "5a0a7826f0070953ec8f04dd4b0ba97c54f96eb85514c542e3e686943118984e",
+          "selected_sid_line_count": 6,
+          "selected_not_found": false,
+          "candidate_error_classes": [],
+          "candidate_internal_sites": [],
+          "raw_log_exported": false,
+          "structured_native_load_reason_verified": false
+        }
+      },
+      "artifacts": {
+        "conversation.db": {
+          "bytes": 49152,
+          "sha256": "fd9544010c7adece8290a2ac87aa4ad3bbbab16876e1546eececa69dca8cb0d6"
+        },
+        "summary-row.json": {
+          "bytes": 647,
+          "sha256": "93316224393547d95a95acd4f5d9f68e716c855c0960b29559d88f0912478550"
+        },
+        "summary.pb": {
+          "bytes": 365,
+          "sha256": "d89455cf5f02043096813c99652d0c37445a5b8be7c9f77c173e6e688b74a1ea"
+        },
+        "cache-entry.pb": {
+          "bytes": 406,
+          "sha256": "faf7c093354786280cc0c4efbead693dde9a445ba783650eb50edf4413eb9728"
+        },
+        "receipt.json": {
+          "bytes": 689,
+          "sha256": "ea5dd44ea4ba706eb9be702eeb1478e495f141123f4ef00ca17dba8d58ab8207"
+        }
+      }
+    }
+  },
+  "task044_registered_identity": {
+    "available": true,
+    "sid": "8809b8ba-a47e-40ac-a5b5-0cbd2f820561",
+    "home": "/tmp/gh-cycle-uohfscym/native/home",
+    "cwd": "/tmp/gh-cycle-uohfscym/native/work/agents/developer/1",
+    "pid": 774,
+    "birth": 1796738900.84
+  },
+  "task044_observation_stop": "registered-before-user-turn",
+  "result": "failed",
+  "error_type": "ObservationComplete",
+  "error_site": [
+    "registered",
+    570
+  ],
+  "error_file": "task044-selection-capture.py",
+  "error_line": 570,
+  "forced_cleanup": true,
+  "main": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+  ],
+  "aux": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "provider_facts": [
+    {
+      "phase": 1,
+      "harness": "claude",
+      "ordered_controlled_messages": 3
+    },
+    {
+      "phase": 2,
+      "harness": "opencode",
+      "ordered_controlled_messages": 5
+    },
+    {
+      "phase": 3,
+      "harness": "pi",
+      "ordered_controlled_messages": 7
+    }
+  ],
+  "provider_rejections": [],
+  "protocol_refusals": [],
+  "model_discovery": 0,
+  "provider_json_facts": [
+    {
+      "endpoint": "/v1/messages?beta=true",
+      "normalized_body_sha256": "82020b412cb48923295c0457d791699de91fd7a659e53bcf8c12717facfafa7b"
+    },
+    {
+      "endpoint": "/v1/chat/completions",
+      "normalized_body_sha256": "543620aa51cb4bf120c98e48df6e3455f5f79784aa39c82db544c508bce2e8a8"
+    },
+    {
+      "endpoint": "/v1/chat/completions",
+      "normalized_body_sha256": "f2c94c24b0212576f7e4faf9c07dd10abf6cd27dd739aceb130cfdea57bafff0"
+    }
+  ]
+}

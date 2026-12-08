@@ -1,0 +1,10 @@
+{
+  "/workspace/works/.venv/lib/python3.12/site-packages/git_harness/harnesses/antigravity/foreground.py": {
+    "before": "3ba20971b3423dfd0903e04338f1ac0638ad9ebbda740e88ff22ee8b22b383bd",
+    "after": "2afd748df95047fc62a9a399bb323051b55d90bea4729b901e2f0afc3c00c916"
+  },
+  "tests/native/cycle_controller.py": {
+    "before": "d39c078ca4d67ac4ee05e2201deae877c342fda7e7d244577623f1f4465cf011",
+    "after": "d9b8a392d811577234e610fdc0ec80b0edb77b3c51e4f797257314af9c70b83b"
+  }
+}

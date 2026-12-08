@@ -1,0 +1,26 @@
+{
+  "native_harness_calls": 0,
+  "ordinary_program_only": true,
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "results": {
+    "direct": {
+      "returncode": 0,
+      "stdout": "{\"observations\": [{\"pid\": \"12\", \"dead\": \"0\", \"status\": \"\", \"signal\": \"\"}, {\"pid\": \"12\", \"dead\": \"1\", \"status\": \"\", \"signal\": \"\"}], \"final_zero\": false, \"scope\": \"ordinary diagnostic, not a product timeout or native gate\"}\n",
+      "stderr": ""
+    },
+    "existing_audit": {
+      "returncode": 0,
+      "stdout": "{\"observations\": [{\"pid\": \"259\", \"dead\": \"0\", \"status\": \"\", \"signal\": \"\"}, {\"pid\": \"259\", \"dead\": \"1\", \"status\": \"0\", \"signal\": \"\"}], \"final_zero\": true, \"scope\": \"ordinary diagnostic, not a product timeout or native gate\"}\n",
+      "stderr": ""
+    }
+  },
+  "tmux": "tmux 3.3a",
+  "strace": "strace -- version 6.1"
+}

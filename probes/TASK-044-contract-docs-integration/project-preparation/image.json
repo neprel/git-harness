@@ -1,0 +1,12 @@
+{
+  "image": "git-harness-task044-project:local",
+  "id": "sha256:8c606df10b2c4e135171ea554a43a47be8903b0b050ad1817d6937a199c45543",
+  "parent_id": "sha256:94b263deeec48cff480ce80f5d5ef92f808fa8490a4f1ab2b1b92d19834a435b",
+  "native_executions": 0,
+  "dockerfile_sha256": "3414bcfcbece403738bf48ad99a57e4a004107656dda959421312ee7c2234aef",
+  "copied": [
+    "tests/native/cycle_controller.py",
+    "tests/native/cycle_profiles.py",
+    "tests/unit/test_cycle_controller.py"
+  ]
+}

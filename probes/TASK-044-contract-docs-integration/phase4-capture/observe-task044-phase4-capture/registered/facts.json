@@ -1,0 +1,208 @@
+{
+  "context": {
+    "client": "/opt/native/antigravity/antigravity",
+    "cwd": "/tmp/gh-cycle-uohfscym/native/work/agents/developer/1",
+    "expected": [
+      [
+        "user",
+        "TASK015_USER_C0_\u4e16\u754c\nrepeated \u03bb\ud83d\ude42"
+      ],
+      [
+        "assistant",
+        "TASK015_ASSISTANT_C0_\u4e16\u754c"
+      ],
+      [
+        "user",
+        "TASK015_USER_C1_\u4e16\u754c repeated \u03bb\ud83d\ude42"
+      ],
+      [
+        "assistant",
+        "TASK015_ASSISTANT_C1_\u4e16\u754c"
+      ],
+      [
+        "user",
+        "TASK015_USER_C2_\u4e16\u754c repeated \u03bb\ud83d\ude42"
+      ],
+      [
+        "assistant",
+        "TASK015_ASSISTANT_C2_\u4e16\u754c"
+      ],
+      [
+        "user",
+        "TASK015_USER_C3_\u4e16\u754c repeated \u03bb\ud83d\ude42"
+      ],
+      [
+        "assistant",
+        "TASK015_ASSISTANT_C3_\u4e16\u754c"
+      ]
+    ],
+    "home": "/tmp/gh-cycle-uohfscym/native/home",
+    "root": "/tmp/gh-cycle-uohfscym/native",
+    "settings": "/tmp/gh-cycle-uohfscym/native/work/agents/developer/1/.agents/git-harness-antigravity-settings.json",
+    "sid": "8809b8ba-a47e-40ac-a5b5-0cbd2f820561",
+    "target": "/tmp/gh-cycle-uohfscym/native/work/agents/developer/1/.sessions/cycle.json"
+  },
+  "cross_file_atomic": false,
+  "parts": {
+    "cache": {
+      "available": false,
+      "error_class": "ValueError",
+      "site": {
+        "file": "task044-selection-capture.py",
+        "function": "summary_facts",
+        "line": 80
+      },
+      "time_ns": 907035296223694
+    },
+    "configuration": {
+      "available": true,
+      "local_hooks": {
+        "Stop_command_hashes": [
+          "d973359a2f0be0493bb5e17efc0f7f6317ca7314d3a7d360f99aac944df24610"
+        ],
+        "Stop_handler_count": 1,
+        "Stop_managed_shape": [
+          true
+        ],
+        "bytes": 1555,
+        "modelProvider_is_gemini": false,
+        "present": true,
+        "sha256": "ba363b18582c5e47b91efd75d756cbda2ab033866b202252916c54f8b9b75424",
+        "status_command_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status_type_command": false
+      },
+      "native_home": {
+        "Stop_command_hashes": [],
+        "Stop_handler_count": 0,
+        "Stop_managed_shape": [],
+        "bytes": 247,
+        "modelProvider_is_gemini": true,
+        "present": true,
+        "sha256": "1e8a699a0cb10e310965dc97ff113e66e2b94000df957ada38af684fdc1980d3",
+        "status_command_sha256": "3f26cfcd64343b21213182a246747ab57cefc4525be9b14a960f1491b16f3cf0",
+        "status_type_command": true
+      },
+      "selected_settings": {
+        "Stop_command_hashes": [],
+        "Stop_handler_count": 0,
+        "Stop_managed_shape": [],
+        "bytes": 1546,
+        "modelProvider_is_gemini": false,
+        "present": true,
+        "sha256": "f828c14979b6dcff204a7f775ef176086cf690666d2559d23a157eb30a968051",
+        "status_command_sha256": "19fe94a472af53b83702d3eb039b6c95bf54f27c57a7f28dfd7717dd85ae4b15",
+        "status_type_command": true
+      },
+      "time_ns": 907035302152756
+    },
+    "conversation": {
+      "available": true,
+      "bytes": 49152,
+      "cursor": {
+        "branch_head": null,
+        "byte_offset": null,
+        "format_version": "antigravity-1.5.20-sqlite-step-prefix-v6",
+        "harness": "antigravity",
+        "last_record_id": null,
+        "prefix_sha256": "7608000746dd08d747ce8e12f62d70e8a841d79d2abbbb97f5f26d60e1a5cd40",
+        "record_count": 8,
+        "session_id": "8809b8ba-a47e-40ac-a5b5-0cbd2f820561"
+      },
+      "events": 8,
+      "projection_matches_controlled_prefix": true,
+      "sha256": "fd9544010c7adece8290a2ac87aa4ad3bbbab16876e1546eececa69dca8cb0d6",
+      "time_ns": 907035281536457,
+      "trajectory_meta": [
+        [
+          "fd8d9c48-6eb9-424f-bcc6-6b9bd665ab1f",
+          "8809b8ba-a47e-40ac-a5b5-0cbd2f820561",
+          4,
+          17
+        ]
+      ]
+    },
+    "existing_errors": {
+      "available": true,
+      "bytes": 15019,
+      "candidate_error_classes": [],
+      "candidate_internal_sites": [],
+      "present": true,
+      "raw_log_exported": false,
+      "selected_not_found": false,
+      "selected_sid_line_count": 6,
+      "sha256": "5a0a7826f0070953ec8f04dd4b0ba97c54f96eb85514c542e3e686943118984e",
+      "structured_native_load_reason_verified": false,
+      "time_ns": 907035304236820
+    },
+    "receipt": {
+      "available": true,
+      "bytes": 689,
+      "cursor": {
+        "branch_head": null,
+        "byte_offset": null,
+        "format_version": "antigravity-1.5.20-sqlite-step-prefix-v6",
+        "harness": "antigravity",
+        "last_record_id": null,
+        "prefix_sha256": "7608000746dd08d747ce8e12f62d70e8a841d79d2abbbb97f5f26d60e1a5cd40",
+        "record_count": 8,
+        "session_id": "8809b8ba-a47e-40ac-a5b5-0cbd2f820561"
+      },
+      "origin": {
+        "client": "/opt/native/antigravity/antigravity",
+        "home": "/tmp/gh-cycle-uohfscym/native/home",
+        "target": "/tmp/gh-cycle-uohfscym/native/work/agents/developer/1/.sessions/cycle.json"
+      },
+      "present": true,
+      "projection": {
+        "canonical_revision": 4,
+        "event_count": 8,
+        "last_event_id": "evt-1bd1e10f436403fe9434604a8be5396312f8c1b057febe76a3863fde8786b37b"
+      },
+      "sha256": "ea5dd44ea4ba706eb9be702eeb1478e495f141123f4ef00ca17dba8d58ab8207",
+      "time_ns": 907035296411863
+    },
+    "summary": {
+      "available": false,
+      "error_class": "ValueError",
+      "site": {
+        "file": "task044-selection-capture.py",
+        "function": "summary_facts",
+        "line": 80
+      },
+      "time_ns": 907035294719845
+    }
+  },
+  "relations": {
+    "receipt_cursor_matches_conversation": true,
+    "summary_cache_same_wire": null
+  },
+  "snapshot_metadata": {
+    "cache_selected_wire": {
+      "bytes": 365,
+      "matches_existing_writer_wire": false,
+      "sha256": "d89455cf5f02043096813c99652d0c37445a5b8be7c9f77c173e6e688b74a1ea"
+    },
+    "conversation": {
+      "coherent_backup": {
+        "bytes": 49152,
+        "sha256": "fd9544010c7adece8290a2ac87aa4ad3bbbab16876e1546eececa69dca8cb0d6"
+      },
+      "matches_existing_writer_backup": false,
+      "physical_main_file": {
+        "bytes": 49152,
+        "sha256": "da239b20da273787b0a8ab6ebedf9d49af6895f519a42a431c0ad3d0e7985c26"
+      },
+      "pragmas": {
+        "application_id": 0,
+        "page_size": 4096,
+        "schema_version": 1,
+        "user_version": 1
+      }
+    },
+    "summary_wire": {
+      "bytes": 365,
+      "matches_existing_writer_wire": false,
+      "sha256": "d89455cf5f02043096813c99652d0c37445a5b8be7c9f77c173e6e688b74a1ea"
+    }
+  }
+}

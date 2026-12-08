@@ -53,20 +53,25 @@ The imported case fails at modified controller.py:987, the exact inherited
 Scenario.exit assertion `pane_dead_status == "0"` (original line971), after its
 imported-context turn and pre-exit synchronization. The numeric imported pane
 status was not retained: claude-task044-claude-pane.jsonl has only ordinary fresh
-and resume records. The supervisor event stream likewise has only those two
-ordinary invocations; it has no imported receipt/native/finalizer event. Capture
-write exceptions are ignored by design, so absence does not establish whether
-the logging site ran or why its record is missing. The aggregate imported
-audited_exit=1 is a controller exit, not proof of the native/helper numeric exit.
-Its temporary controller/native/finalizer files were not exported before normal
-fixture cleanup/container removal; they cannot now supply those missing facts.
-No additional Claude run is performed.
+and resume records. Correction after independent assessment: the unchanged
+supervisor stream contains a third invocation, helper629/native640, mode=resume,
+with its own receipt/source hash, native0/helper0 and clean=true. This is the
+imported operation; its native/helper/finalizer result is retained. The earlier
+claim that these records were absent was an analysis error. The missing boundary
+is the outer Core/tmux pane status, not the third supervisor result. The pane
+capture converts the raw status with int() before writing, and silently ignores
+capture errors; a conversion failure could suppress the record, but is not
+established by the saved evidence. The aggregate imported audited_exit=1 is a
+controller exit. Temporary outer Core/controller files were not exported before
+normal fixture cleanup/container removal. No additional Claude run is performed.
 
 Static common exit order is native child wait, original-receipt synchronization,
 worker stop in finally, then helper return. Helper preserves a nonzero native
 code; for native0 it returns0 only when clean, otherwise1. Thus a nonzero pane
 alone cannot distinguish native exit, missing startup receipt or failed
-sync/stop. No source guess or status allowance follows from this capture.
+sync/stop. For this imported capture, the retained third helper result establishes
+native0 and clean finalization; the outer status disagreement remains unexplained.
+No source guess or status allowance follows from this capture.
 
 ## Antigravity capture and data replay
 

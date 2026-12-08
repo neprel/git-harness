@@ -1,0 +1,34 @@
+{
+  "historical_native_version": "1.5.20; not current1.5.26 execution proof",
+  "trace_source": "probes/TASK-026/sidecar-config-result/network.trace",
+  "trace_sha256": "8a3479fa6e6289c303dc3f0bf3800bdb40db71f0b3cdfcaf9017703f1ede6c46",
+  "selected_records": [
+    {
+      "line": 1064,
+      "record": "56    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/cache/default_project_id.txt\", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)"
+    },
+    {
+      "line": 1065,
+      "record": "56    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/antigravity-cli/cache/default_project_id.txt\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 29</tmp/task026-context/home/.gemini/antigravity-cli/cache/default_project_id.txt>"
+    },
+    {
+      "line": 1069,
+      "record": "56    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/config/projects/default-cli-project.json.bb5066cc-ef3a-422a-bfb1-aeeb4dee11fc.tmp\", O_WRONLY|O_CREAT|O_TRUNC|O_CLOEXEC, 0644) = 29</tmp/task026-context/home/.gemini/config/projects/default-cli-project.json.bb5066cc-ef3a-422a-bfb1-aeeb4dee11fc.tmp>"
+    },
+    {
+      "line": 1078,
+      "record": "56    openat(AT_FDCWD</tmp/task026-context/work>, \"/tmp/task026-context/home/.gemini/config/projects/default-cli-project.json\", O_RDONLY|O_CLOEXEC) = 29</tmp/task026-context/home/.gemini/config/projects/default-cli-project.json>"
+    }
+  ],
+  "log_source": "probes/TASK-026/sidecar-config-result/terms.json",
+  "log_sha256": "d73e6f61ea2954217477be75e90ee3c140b583a4edd676ce6831a1deed836afa",
+  "selected_project_creation_logs": [
+    "I1130 11:36:12.391889       1 project.go:78] project: created project \"CLI Project\" (id=default-cli-project) at /tmp/task026-context/home/.gemini/config/projects/default-cli-project.json"
+  ],
+  "current_source": {
+    "works/tests/native/cycle_profiles.py": "26ed7eed423ab12444dea71db30617d22ca71e21c37faa4818a61462ad7a913f",
+    "works/src/git_harness/harnesses/antigravity/selection.py": "ad320fb614f6768cc4a5d42d6ff53c9437486bb5c95dc0ecc57e0d3e1e4f2f4c",
+    "works/src/git_harness/harnesses/antigravity/write.py": "04c313f0d06441daa8c7978c10dfac40a51d0c97f8cd9effea75e34edf6d4cce",
+    "works/src/git_harness/harnesses/antigravity/foreground.py": "3ba20971b3423dfd0903e04338f1ac0638ad9ebbda740e88ff22ee8b22b383bd"
+  }
+}

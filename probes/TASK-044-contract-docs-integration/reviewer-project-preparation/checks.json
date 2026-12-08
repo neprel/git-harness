@@ -1,0 +1,16 @@
+{
+  "source_manifest": "63f000c171ce4a584bcccd9ff1119e678b61c81645d42204bb524ff5ebca005d",
+  "patch": "b41d77cf0e3154548d5106abbe6bf0b048b7563f158b7c76ea193d5cd69248a2",
+  "source_files": 436,
+  "changed": [
+    "works/tests/native/cycle_controller.py",
+    "works/tests/native/cycle_profiles.py",
+    "works/tests/unit/test_cycle_controller.py"
+  ],
+  "installed_unchanged": 111,
+  "prepared_evidence_files": 17,
+  "independent_unit_passed": 66,
+  "unit_seconds": 0.47,
+  "prepared_image": "sha256:8c606df10b2c4e135171ea554a43a47be8903b0b050ad1817d6937a199c45543",
+  "reviewer_native_clients": 0
+}

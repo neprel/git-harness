@@ -1,0 +1,8 @@
+{
+  "image": "git-harness-task044-render-exit:local",
+  "started": false,
+  "native_calls": 0,
+  "purpose": "static actual image tmux metadata/format support, no process execution",
+  "removed": true,
+  "unavailable": "tmux manual absent; initial copy stopped before format analysis"
+}

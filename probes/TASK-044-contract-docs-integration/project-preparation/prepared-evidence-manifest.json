@@ -1,0 +1,73 @@
+{
+  "native_executions": 0,
+  "files": {
+    "PLAN.md": {
+      "bytes": 5555,
+      "sha256": "0da0778145afadd765e7dcb713db8bc1b5a9b9c6c99451ef196ef08d7b7cac09"
+    },
+    "checks.json": {
+      "bytes": 1153,
+      "sha256": "d649bef1198bbb98639a19668a95a5170d5689f857f7ce934723b972e70cbd9f"
+    },
+    "evidence-manifest.json": {
+      "bytes": 573,
+      "sha256": "b93472b5ce959ec3550ebf48fa3ba986875fc8e1e1a739de681609b384166833"
+    },
+    "image-build.log": {
+      "bytes": 1942,
+      "sha256": "294563972188a0a84645f5cef1f6010023a14de77da281a6797512b864d0de31"
+    },
+    "image-context/Dockerfile": {
+      "bytes": 302,
+      "sha256": "3414bcfcbece403738bf48ad99a57e4a004107656dda959421312ee7c2234aef"
+    },
+    "image-context/tests/native/cycle_controller.py": {
+      "bytes": 37752,
+      "sha256": "26b6e088831c7901121d80a96bac8cbcd2ddcec2418085534dc01e7523cf11ca"
+    },
+    "image-context/tests/native/cycle_profiles.py": {
+      "bytes": 7490,
+      "sha256": "38f24d8ac93c6623b321ae68d13cf7e1f90254b14c345fdae39e3f097c5ad692"
+    },
+    "image-context/tests/unit/test_cycle_controller.py": {
+      "bytes": 29766,
+      "sha256": "2eb3342966642905c18d7f0433d15d62115df74fa8041c347a5fea0402c32796"
+    },
+    "image.json": {
+      "bytes": 480,
+      "sha256": "cd526203b45bb3b3049fb19a75db2a5d5eddc9fa3068e74e3e012651e2c3d7ff"
+    },
+    "prepare-result.json": {
+      "bytes": 892,
+      "sha256": "9fe0b9beda94b472fdb5d638385203d8cfcda4dae28229de3be9a246b30558dd"
+    },
+    "prepare-validation.json": {
+      "bytes": 95,
+      "sha256": "c3791e3899806ae0d5e6887ff3db4be23664abb1824bad98622b2ac81fc14f62"
+    },
+    "prepare.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "prepare.py": {
+      "bytes": 1080,
+      "sha256": "525c1967ea3f041b78a33bcf2b7461b849c2941718c98f1b987d07273ef7c999"
+    },
+    "setup0-prepare-result.json": {
+      "bytes": 797,
+      "sha256": "abbc8ed523235cff37d776e941b516084a1d1d6206298435548e940e015b1a0c"
+    },
+    "setup0-prepare.log": {
+      "bytes": 281,
+      "sha256": "1d8e458cfe4d8580a608fda5381ef0bc863836519b99d5d00bc63cb7bce0b62a"
+    },
+    "source.json": {
+      "bytes": 65617,
+      "sha256": "63f000c171ce4a584bcccd9ff1119e678b61c81645d42204bb524ff5ebca005d"
+    },
+    "source.patch": {
+      "bytes": 12368,
+      "sha256": "b41d77cf0e3154548d5106abbe6bf0b048b7563f158b7c76ea193d5cd69248a2"
+    }
+  }
+}

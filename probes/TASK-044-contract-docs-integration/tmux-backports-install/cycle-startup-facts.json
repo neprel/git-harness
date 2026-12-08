@@ -1,0 +1,63 @@
+{
+  "requested_sid": "5b2ce101-6946-41d2-aa6f-c5c84af5ed4c",
+  "home": "/tmp/gh-cycle-ur1kqywf/native/home",
+  "cwd": "/tmp/gh-cycle-ur1kqywf/native/work/agents/developer/1",
+  "settings_path": "/tmp/gh-cycle-ur1kqywf/native/work/agents/developer/1/.agents/git-harness-antigravity-settings.json",
+  "conversation_files": [
+    {
+      "relative_path": ".gemini/antigravity-cli/conversations/5b2ce101-6946-41d2-aa6f-c5c84af5ed4c.db",
+      "bytes": 49152,
+      "sha256": "ae75221117fc66408d0372a949e2d034c1c8723949760635a663a3df31d44b22"
+    },
+    {
+      "relative_path": ".gemini/antigravity-cli/.git-harness-imports/5b2ce101-6946-41d2-aa6f-c5c84af5ed4c.json",
+      "bytes": 689,
+      "sha256": "ef8caedef8090aa259ed384cbe636cdc63737105ec914af4b3612ad601a9e472"
+    }
+  ],
+  "existing_log_facts": [
+    {
+      "name": ".gemini/antigravity-cli/cli.log",
+      "bytes": 28305,
+      "sha256": "5732abc3ed3157fccf0454da6dc1b8c759c96079561c4343a8fab1196e59480f",
+      "requested_sid_mentions": 2,
+      "conversation_not_found": true,
+      "init_unconfirmed": false,
+      "registration_unverified": 0,
+      "candidate_error_classes": [],
+      "candidate_internal_sites": []
+    },
+    {
+      "name": ".gemini/antigravity-cli/log/cli-20261208_130522.log",
+      "bytes": 28305,
+      "sha256": "5732abc3ed3157fccf0454da6dc1b8c759c96079561c4343a8fab1196e59480f",
+      "requested_sid_mentions": 2,
+      "conversation_not_found": true,
+      "init_unconfirmed": false,
+      "registration_unverified": 0,
+      "candidate_error_classes": [],
+      "candidate_internal_sites": []
+    },
+    {
+      "name": ".gemini/antigravity-cli/crashes/crash_768_acaedf40-e20d-420c-82e6-7a1677e2e308.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "requested_sid_mentions": 0,
+      "conversation_not_found": false,
+      "init_unconfirmed": false,
+      "registration_unverified": 0,
+      "candidate_error_classes": [],
+      "candidate_internal_sites": []
+    }
+  ],
+  "settings_exists": true,
+  "settings_keys": [
+    "statusLine"
+  ],
+  "hook_names": [],
+  "status_line": {
+    "present": true,
+    "type": "command",
+    "command_sha256": "c519a1cd6e7d54a55233b1b764baac1bcbdf53e9a73e0b4837b70789ccb41149"
+  }
+}

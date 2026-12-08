@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "docker",
+    "create",
+    "--network",
+    "none",
+    "--dns",
+    "127.0.0.1",
+    "--cap-drop",
+    "ALL",
+    "--security-opt",
+    "no-new-privileges",
+    "--workdir",
+    "/workspace/works",
+    "--entrypoint",
+    "/usr/local/bin/uv",
+    "sha256:8c606df10b2c4e135171ea554a43a47be8903b0b050ad1817d6937a199c45543",
+    "run",
+    "--locked",
+    "--offline",
+    "--no-sync",
+    "python",
+    "/tmp/task044-project-prepare.py"
+  ],
+  "container": "c18b096757d8e3ed14a2808896f0b66551e3e2c87a1a755253a9de9bae72d862",
+  "image_id": "sha256:8c606df10b2c4e135171ea554a43a47be8903b0b050ad1817d6937a199c45543",
+  "script_sha256": "f4ccff21d1e18dab745652d612ee86d6035957f0f21f88bfa507de1a30dad2aa",
+  "native_executions": 0,
+  "exit": 1,
+  "copied": false,
+  "removed": true
+}

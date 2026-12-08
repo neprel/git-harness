@@ -1,0 +1,140 @@
+{
+  "correlations": [
+    {
+      "phase": "fresh",
+      "outer_core_pid": 35,
+      "outer_core_birth": 1796728659.39,
+      "helper_pid": 52,
+      "helper_birth": 1796728659.73,
+      "native_pid": 57,
+      "native_birth": 1796728660.05,
+      "native_raw_code": 0,
+      "helper_code": 0,
+      "clean": true,
+      "original_receipt_present": true,
+      "outer_core_exit_kind": "numeric",
+      "outer_core_exit_code": 0,
+      "pane_status": {
+        "kind": "numeric",
+        "value": 0
+      },
+      "pane_signal": {
+        "kind": "unavailable",
+        "value": null
+      },
+      "ordered_events": [
+        {
+          "event": "native_exit_observed",
+          "time_ns": 896812474451697
+        },
+        {
+          "event": "helper_exit",
+          "time_ns": 896812526648861
+        },
+        {
+          "event": "outer_exit",
+          "time_ns": 896812549517258
+        },
+        {
+          "event": "pane_observation",
+          "time_ns": 896812777305525
+        }
+      ],
+      "core_to_pane_delta_ns": 227788267
+    },
+    {
+      "phase": "resume",
+      "outer_core_pid": 245,
+      "outer_core_birth": 1796728681.84,
+      "helper_pid": 264,
+      "helper_birth": 1796728682.44,
+      "native_pid": 269,
+      "native_birth": 1796728682.75,
+      "native_raw_code": 0,
+      "helper_code": 0,
+      "clean": true,
+      "original_receipt_present": true,
+      "outer_core_exit_kind": "numeric",
+      "outer_core_exit_code": 0,
+      "pane_status": {
+        "kind": "blank",
+        "value": null
+      },
+      "pane_signal": {
+        "kind": "unavailable",
+        "value": null
+      },
+      "ordered_events": [
+        {
+          "event": "native_exit_observed",
+          "time_ns": 896819734501750
+        },
+        {
+          "event": "helper_exit",
+          "time_ns": 896819814047266
+        },
+        {
+          "event": "outer_exit",
+          "time_ns": 896819828711212
+        },
+        {
+          "event": "pane_observation",
+          "time_ns": 896820109544934
+        }
+      ],
+      "core_to_pane_delta_ns": 280833722
+    },
+    {
+      "phase": "import",
+      "outer_core_pid": 600,
+      "outer_core_birth": 1796728717.73,
+      "helper_pid": 620,
+      "helper_birth": 1796728718.39,
+      "native_pid": 624,
+      "native_birth": 1796728718.68,
+      "native_raw_code": 0,
+      "helper_code": 0,
+      "clean": true,
+      "original_receipt_present": true,
+      "outer_core_exit_kind": "numeric",
+      "outer_core_exit_code": 0,
+      "pane_status": {
+        "kind": "numeric",
+        "value": 0
+      },
+      "pane_signal": {
+        "kind": "unavailable",
+        "value": null
+      },
+      "ordered_events": [
+        {
+          "event": "native_exit_observed",
+          "time_ns": 896863511527927
+        },
+        {
+          "event": "helper_exit",
+          "time_ns": 896863559134720
+        },
+        {
+          "event": "outer_exit",
+          "time_ns": 896863573832124
+        },
+        {
+          "event": "pane_observation",
+          "time_ns": 896863801318266
+        }
+      ],
+      "core_to_pane_delta_ns": 227486142
+    }
+  ],
+  "raw_stdout_fields_retained": false,
+  "trimmed_trailing_empty_fields": true,
+  "cycle_run": false,
+  "no_os_exit_status_inferred_from_SystemExit": true,
+  "source_manifest_sha256": "97783ba956b7bf3d03995ce97484d1e73322f4e1869da61018a3d62491fa6720",
+  "raw_sha256": {
+    "claude-task044-claude-events.jsonl": "4fb4badfa0fc926abe133613eda31a22c72224b4210119effd5425811f830918",
+    "claude-task044-claude-core.jsonl": "0eadb726685fe40087f1b14cb9dfb2e64622cae30f87172725667bc5e727ad6d",
+    "claude-task044-claude-pane.jsonl": "85ac5b76525f3279f62f7a0da5474b806858d9e0517f27fc607c34eb9ecc1bd4"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "native_harness_calls": 0,
+  "ordinary_program_only": true,
+  "isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  },
+  "results": {
+    "existing_audit": {
+      "returncode": 0,
+      "stdout": "{\"observations\": [{\"pid\": \"21\", \"dead\": \"0\", \"status\": \"\", \"signal\": \"\"}, {\"pid\": \"21\", \"dead\": \"1\", \"status\": \"0\", \"signal\": \"\"}], \"final_zero\": true, \"scope\": \"ordinary diagnostic, not a product timeout or native gate\"}\n",
+      "stderr": ""
+    }
+  },
+  "source_matches": 436,
+  "installed_matches": 111,
+  "same_existing_audit": true,
+  "historical_cause_proof": false,
+  "tmux": "tmux 3.5a",
+  "strace": "strace -- version 6.1"
+}

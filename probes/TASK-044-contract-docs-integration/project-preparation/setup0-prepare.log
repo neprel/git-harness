@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/task044-project-prepare.py", line 21, in <module>
+    from tests.native import cycle_controller, cycle_profiles  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'tests'

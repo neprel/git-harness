@@ -1,0 +1,46 @@
+{
+  "source_manifest_sha256": "63f000c171ce4a584bcccd9ff1119e678b61c81645d42204bb524ff5ebca005d",
+  "source_matches_after_checks": 436,
+  "head_metadata_context": "4065e587bad4f394290eddaa288b943733bb4991",
+  "outside_product_hashes": {
+    "README.md": "e0e2b158c12c6167e3b4acd711c603e740233d161093495842c48b6535016f42",
+    ".github/workflows/ci.yml": "69c0360cf3662e28963e1bc7247f223a414522dbfc730632bd442c4076689ac6"
+  },
+  "portable": {
+    "exit": 0,
+    "passed": 5219,
+    "native_deselected": 18,
+    "warnings": 61,
+    "seconds": 120.73,
+    "total_coverage": 90.95,
+    "command": "uv run --locked --offline pytest --junitxml=<probe>/portable.xml --cov-report=json:<probe>/coverage.json"
+  },
+  "ruff_check": {
+    "exit": 0,
+    "command": "uv run --locked --offline ruff check src tests scripts"
+  },
+  "ruff_format": {
+    "exit": 0,
+    "files": 342,
+    "command": "uv run --locked --offline ruff format --check src tests scripts"
+  },
+  "requirements": {
+    "exit": 0,
+    "command": "uv run --locked --offline python scripts/report_ci.py --requirements",
+    "stdout": "empty is expected; command validates docs/testing.md references"
+  },
+  "native_selection": {
+    "exit": 0,
+    "selected": 18,
+    "deselected": 5219,
+    "native_executions": 0,
+    "command": "uv run --locked --offline pytest --collect-only --no-cov -m native -q"
+  },
+  "ci_summary": {
+    "exit": 0,
+    "command": "uv run --locked --offline python scripts/report_ci.py --junit <probe>/portable.xml --coverage <probe>/coverage.json --output <probe>/portable-summary.json"
+  },
+  "whitespace_exit": 0,
+  "index_paths": [],
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}

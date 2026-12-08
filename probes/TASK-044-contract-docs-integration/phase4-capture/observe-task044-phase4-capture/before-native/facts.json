@@ -1,0 +1,481 @@
+{
+  "context": {
+    "client": "/opt/native/antigravity/antigravity",
+    "cwd": "/tmp/gh-cycle-uohfscym/native/work/agents/developer/1",
+    "expected": [
+      [
+        "user",
+        "TASK015_USER_C0_\u4e16\u754c\nrepeated \u03bb\ud83d\ude42"
+      ],
+      [
+        "assistant",
+        "TASK015_ASSISTANT_C0_\u4e16\u754c"
+      ],
+      [
+        "user",
+        "TASK015_USER_C1_\u4e16\u754c repeated \u03bb\ud83d\ude42"
+      ],
+      [
+        "assistant",
+        "TASK015_ASSISTANT_C1_\u4e16\u754c"
+      ],
+      [
+        "user",
+        "TASK015_USER_C2_\u4e16\u754c repeated \u03bb\ud83d\ude42"
+      ],
+      [
+        "assistant",
+        "TASK015_ASSISTANT_C2_\u4e16\u754c"
+      ],
+      [
+        "user",
+        "TASK015_USER_C3_\u4e16\u754c repeated \u03bb\ud83d\ude42"
+      ],
+      [
+        "assistant",
+        "TASK015_ASSISTANT_C3_\u4e16\u754c"
+      ]
+    ],
+    "home": "/tmp/gh-cycle-uohfscym/native/home",
+    "root": "/tmp/gh-cycle-uohfscym/native",
+    "settings": "/tmp/gh-cycle-uohfscym/native/work/agents/developer/1/.agents/git-harness-antigravity-settings.json",
+    "sid": "8809b8ba-a47e-40ac-a5b5-0cbd2f820561",
+    "target": "/tmp/gh-cycle-uohfscym/native/work/agents/developer/1/.sessions/cycle.json"
+  },
+  "cross_file_atomic": false,
+  "parts": {
+    "cache": {
+      "available": true,
+      "file": {
+        "bytes": 888,
+        "sha256": "f675d9a15b36b6f55e4aa25d32be12bb1cfabc9671dac40a11c171d72d98ce2c"
+      },
+      "present": true,
+      "selected_entries": 1,
+      "time_ns": 907031825011301,
+      "wire": {
+        "bytes": 399,
+        "field_shapes": [
+          [
+            1,
+            2,
+            38
+          ],
+          [
+            2,
+            0,
+            8
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            2,
+            36
+          ],
+          [
+            5,
+            0,
+            1
+          ],
+          [
+            7,
+            2,
+            6
+          ],
+          [
+            9,
+            2,
+            62
+          ],
+          [
+            10,
+            2,
+            6
+          ],
+          [
+            15,
+            2,
+            23
+          ],
+          [
+            16,
+            0,
+            6
+          ],
+          [
+            17,
+            2,
+            194
+          ],
+          [
+            22,
+            0,
+            4
+          ]
+        ],
+        "sha256": "2e03f3d66d7d152cd40620f94883058359b59fe35fa0ebe2d4046f9d43fa739e",
+        "trajectory_id": "fd8d9c48-6eb9-424f-bcc6-6b9bd665ab1f"
+      }
+    },
+    "configuration": {
+      "available": true,
+      "local_hooks": {
+        "Stop_command_hashes": [
+          "d973359a2f0be0493bb5e17efc0f7f6317ca7314d3a7d360f99aac944df24610"
+        ],
+        "Stop_handler_count": 1,
+        "Stop_managed_shape": [
+          true
+        ],
+        "bytes": 1555,
+        "modelProvider_is_gemini": false,
+        "present": true,
+        "sha256": "ba363b18582c5e47b91efd75d756cbda2ab033866b202252916c54f8b9b75424",
+        "status_command_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status_type_command": false
+      },
+      "native_home": {
+        "Stop_command_hashes": [],
+        "Stop_handler_count": 0,
+        "Stop_managed_shape": [],
+        "bytes": 134,
+        "modelProvider_is_gemini": true,
+        "present": true,
+        "sha256": "3a2ee1691bb9e536da83bc8c882e0185d9d266449ee2cbd69a7a363c29b228d6",
+        "status_command_sha256": "3f26cfcd64343b21213182a246747ab57cefc4525be9b14a960f1491b16f3cf0",
+        "status_type_command": true
+      },
+      "selected_settings": {
+        "Stop_command_hashes": [],
+        "Stop_handler_count": 0,
+        "Stop_managed_shape": [],
+        "bytes": 1546,
+        "modelProvider_is_gemini": false,
+        "present": true,
+        "sha256": "f828c14979b6dcff204a7f775ef176086cf690666d2559d23a157eb30a968051",
+        "status_command_sha256": "19fe94a472af53b83702d3eb039b6c95bf54f27c57a7f28dfd7717dd85ae4b15",
+        "status_type_command": true
+      },
+      "time_ns": 907031829842018
+    },
+    "conversation": {
+      "available": true,
+      "bytes": 49152,
+      "cursor": {
+        "branch_head": null,
+        "byte_offset": null,
+        "format_version": "antigravity-1.5.20-sqlite-step-prefix-v6",
+        "harness": "antigravity",
+        "last_record_id": null,
+        "prefix_sha256": "7608000746dd08d747ce8e12f62d70e8a841d79d2abbbb97f5f26d60e1a5cd40",
+        "record_count": 8,
+        "session_id": "8809b8ba-a47e-40ac-a5b5-0cbd2f820561"
+      },
+      "events": 8,
+      "projection_matches_controlled_prefix": true,
+      "sha256": "80be483ce6283f9e9bae6215b4dd451fadc668db3abbe9890faa30f1f9dab7fc",
+      "time_ns": 907031815886539,
+      "trajectory_meta": [
+        [
+          "fd8d9c48-6eb9-424f-bcc6-6b9bd665ab1f",
+          "8809b8ba-a47e-40ac-a5b5-0cbd2f820561",
+          4,
+          17
+        ]
+      ]
+    },
+    "existing_errors": {
+      "available": true,
+      "present": false,
+      "time_ns": 907031831357701
+    },
+    "receipt": {
+      "available": true,
+      "bytes": 689,
+      "cursor": {
+        "branch_head": null,
+        "byte_offset": null,
+        "format_version": "antigravity-1.5.20-sqlite-step-prefix-v6",
+        "harness": "antigravity",
+        "last_record_id": null,
+        "prefix_sha256": "7608000746dd08d747ce8e12f62d70e8a841d79d2abbbb97f5f26d60e1a5cd40",
+        "record_count": 8,
+        "session_id": "8809b8ba-a47e-40ac-a5b5-0cbd2f820561"
+      },
+      "origin": {
+        "client": "/opt/native/antigravity/antigravity",
+        "home": "/tmp/gh-cycle-uohfscym/native/home",
+        "target": "/tmp/gh-cycle-uohfscym/native/work/agents/developer/1/.sessions/cycle.json"
+      },
+      "present": true,
+      "projection": {
+        "canonical_revision": 4,
+        "event_count": 8,
+        "last_event_id": "evt-1bd1e10f436403fe9434604a8be5396312f8c1b057febe76a3863fde8786b37b"
+      },
+      "sha256": "ea5dd44ea4ba706eb9be702eeb1478e495f141123f4ef00ca17dba8d58ab8207",
+      "time_ns": 907031825600515
+    },
+    "summary": {
+      "available": true,
+      "database": {
+        "bytes": 20480,
+        "sha256": "7dc29f6d035e3e0bfd97df27a4b07345b3dbd05661d94d796c81acdf27b8b561"
+      },
+      "row": {
+        "agent_name": "",
+        "app_data_dir": "antigravity-cli",
+        "battle_id": "",
+        "conversation_id": "8809b8ba-a47e-40ac-a5b5-0cbd2f820561",
+        "group_id": "",
+        "killed": 0,
+        "last_modified_time": "2026-12-08 14:08:19.988900+00:00",
+        "last_user_input_step_index": 6,
+        "last_user_input_time": "2026-12-08 14:08:19.988900+00:00",
+        "nesting_depth": 0,
+        "not_fully_idle": 0,
+        "parent_conversation_id": "",
+        "preview": "TASK015_USER_C0_\u4e16\u754c\nrepeated \u03bb\ud83d\ude42",
+        "project_id": "default-cli-project",
+        "source": "",
+        "status": "CASCADE_RUN_STATUS_IDLE",
+        "step_count": 8,
+        "title": "Imported conversation",
+        "winning_conversation_id": "",
+        "workspace_uris": "[\"file:///tmp/gh-cycle-uohfscym/native/work/agents/developer/1\"]"
+      },
+      "selected_rows": 1,
+      "time_ns": 907031822441149,
+      "wire": {
+        "bytes": 399,
+        "field_shapes": [
+          [
+            1,
+            2,
+            38
+          ],
+          [
+            2,
+            0,
+            8
+          ],
+          [
+            3,
+            2,
+            6
+          ],
+          [
+            4,
+            2,
+            36
+          ],
+          [
+            5,
+            0,
+            1
+          ],
+          [
+            7,
+            2,
+            6
+          ],
+          [
+            9,
+            2,
+            62
+          ],
+          [
+            10,
+            2,
+            6
+          ],
+          [
+            15,
+            2,
+            23
+          ],
+          [
+            16,
+            0,
+            6
+          ],
+          [
+            17,
+            2,
+            194
+          ],
+          [
+            22,
+            0,
+            4
+          ]
+        ],
+        "sha256": "2e03f3d66d7d152cd40620f94883058359b59fe35fa0ebe2d4046f9d43fa739e",
+        "trajectory_id": "fd8d9c48-6eb9-424f-bcc6-6b9bd665ab1f"
+      }
+    }
+  },
+  "relations": {
+    "receipt_cursor_matches_conversation": true,
+    "summary_cache_same_wire": true
+  },
+  "snapshot_metadata": {
+    "cache_selected_wire": {
+      "bytes": 399,
+      "field_shapes": [
+        [
+          1,
+          2,
+          38
+        ],
+        [
+          2,
+          0,
+          8
+        ],
+        [
+          3,
+          2,
+          6
+        ],
+        [
+          4,
+          2,
+          36
+        ],
+        [
+          5,
+          0,
+          1
+        ],
+        [
+          7,
+          2,
+          6
+        ],
+        [
+          9,
+          2,
+          62
+        ],
+        [
+          10,
+          2,
+          6
+        ],
+        [
+          15,
+          2,
+          23
+        ],
+        [
+          16,
+          0,
+          6
+        ],
+        [
+          17,
+          2,
+          194
+        ],
+        [
+          22,
+          0,
+          4
+        ]
+      ],
+      "matches_existing_writer_wire": true,
+      "sha256": "2e03f3d66d7d152cd40620f94883058359b59fe35fa0ebe2d4046f9d43fa739e",
+      "trajectory_id": "fd8d9c48-6eb9-424f-bcc6-6b9bd665ab1f"
+    },
+    "conversation": {
+      "coherent_backup": {
+        "bytes": 49152,
+        "sha256": "80be483ce6283f9e9bae6215b4dd451fadc668db3abbe9890faa30f1f9dab7fc"
+      },
+      "matches_existing_writer_backup": true,
+      "physical_main_file": {
+        "bytes": 49152,
+        "sha256": "de588ea02e22429c23061394d7f567efb48c96897edb5e789178de3c035978ff"
+      },
+      "pragmas": {
+        "application_id": 0,
+        "page_size": 4096,
+        "schema_version": 1,
+        "user_version": 1
+      }
+    },
+    "summary_wire": {
+      "bytes": 399,
+      "field_shapes": [
+        [
+          1,
+          2,
+          38
+        ],
+        [
+          2,
+          0,
+          8
+        ],
+        [
+          3,
+          2,
+          6
+        ],
+        [
+          4,
+          2,
+          36
+        ],
+        [
+          5,
+          0,
+          1
+        ],
+        [
+          7,
+          2,
+          6
+        ],
+        [
+          9,
+          2,
+          62
+        ],
+        [
+          10,
+          2,
+          6
+        ],
+        [
+          15,
+          2,
+          23
+        ],
+        [
+          16,
+          0,
+          6
+        ],
+        [
+          17,
+          2,
+          194
+        ],
+        [
+          22,
+          0,
+          4
+        ]
+      ],
+      "matches_existing_writer_wire": true,
+      "sha256": "2e03f3d66d7d152cd40620f94883058359b59fe35fa0ebe2d4046f9d43fa739e",
+      "trajectory_id": "fd8d9c48-6eb9-424f-bcc6-6b9bd665ab1f"
+    }
+  }
+}

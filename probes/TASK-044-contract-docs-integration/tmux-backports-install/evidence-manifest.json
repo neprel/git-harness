@@ -1,0 +1,30 @@
+{
+  "files": {
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/REPORT.md": "db97c6df25be7899b0125ea901d6d12cd482e37b962b09fda0580ff7dbbae2e3",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/acquisition-image.json": "9c5eb1e6a5ea5942eef166e9235fe7eccfeb4abbc7d9c8315c402db79c3aed77",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/active-acquisition.json": "aaf7b8456ce55c9411e39478ef80c0eb1d384beb0b2e10310c775306bc091e8b",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/apt-download-sha256.json": "68863e1c29bcded8050a5d3e6c280b92c86f967c6cc85ae8bf7f90c9e8292e7a",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/apt-download.log": "befbddd7e50385642576982fcc53793fda28e5361ae3dec98a90b40cdb3d6a18",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/apt-install.log": "b510b3f5e0ea64632235eb550e256f3537e684ac49ed75a2ec11725405fe5956",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/apt-solver.log": "a8e6bfe588c1306b37df9fce8465735d06febb3d0dd1b47e7a6b76639720c65a",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/claude_capture_entry.py": "3846583bf6cb3a8483bd853edb5840724610123d821562c33d787cc66222088e",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/installed.json": "a9cee2cc08f54a48fc0fb1426c6e527bb4bcacf932bece5a5fc56fbf69e20c8b",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/ordinary-control.log": "2c47e02a67eb341a7e8f671afaa7bc8a270d3dd12f33071e4ffe672075e3f19b",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/ordinary-files/existing_audit/child.py": "8737ee64adb9c048a347b818cf1d8f43e247b3b4bfe0d0b7699461824d06e023",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/ordinary-files/existing_audit/go": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/ordinary-files/existing_audit/result.json": "fcabb2c03c80996c91289d1c6358d574e162cc5ef93af2353e562bb9dab21849",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/ordinary-files/existing_audit/tmux.conf": "3c8764594d7723374091376c1a4e919fd29a7751b3e0990af992f322b17af1e2",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/ordinary-files/network.trace": "3c6f46e7f84f38f8bb78300fad8fb775b571a0f46140adcaa0f584e58ed80a9e",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/ordinary-files/report.json": "2c47e02a67eb341a7e8f671afaa7bc8a270d3dd12f33071e4ffe672075e3f19b",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/ordinary-result.json": "1325c7bbe0c8f69c9b1af226682259c930123b0487c91fc84c3892ab46580db7",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/ordinary_control.py": "2abc67bd1ef6f442332e7f2d9ceb064739cd70d501bd723439a5783441466f8d",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/run_candidate.py": "bb29cadffcba90756ed388e13da2f2c17d5ab5a3ef27d0b5fea0aacacb2f4868",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/scripts.json": "eb07d1ec8492774dad768fd660b028b8fb4e25833a788e562e9b581a951c122a",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/solver-scope.json": "f7ea93a7f520f576ea80dcf2337f593870b8ff7900f6de06522027110e03a827",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/source.json": "04e33dfa352ea8a6bbfb1eb9c88cdc3271f99f57330f1981e611435642b8af3e",
+    "probes/TASK-044-contract-docs-integration/tmux-backports-install/source.patch": "67ffe3d4c6bedd5eccfcc588c7bcba3469c07206d10641ebe8f5ac4808001ba5"
+  },
+  "native_calls": 0,
+  "owner_approval_commit": "4e41671bb99e157e052435dd4475f8a8009fb2d2",
+  "state": "ordinary audited final0 passed; native coordination pending; task work"
+}

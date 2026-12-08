@@ -1,0 +1,60 @@
+{
+  "binary_sha256": "f313f88961530f5fd133de30a2ae03dd490ef336ca379b00ebbacff88346eb53",
+  "bytes": 300700648,
+  "native_executions": 0,
+  "container_started": false,
+  "container_removed": true,
+  "snippets": {
+    "Invalid Project": [
+      {
+        "offset": 129887251,
+        "nearby": "randinit missed]\n\tmorebuf={pc:: no frame (sp=runtime: frame ts set in timertraceback stuckunexpected kindcli-server.lockoriginal-stdoutoriginal-stderrbackend_createdmanager_createdInvalid Project/remote-control: cannot parse ,M3.2.0,M11.1.0zeroShotCapableCURSOR_TRACE_IDKITTY_WINDOW_IDGHOSTTY_BIN_DIRTERMINATOR_UUIDKONSOLE_VERSIONCONTOUR_PROFILE^python[0-9.]*$^-?[0-9]{1,19}$darkColorSchemeenableTelemetryhideActive"
+      }
+    ],
+    "The project associated with this conversation": [
+      {
+        "offset": 132165765,
+        "nearby": "cords the queue of a given instance of an SDK Log Record processor can hold.(?:^|[\\s;&|(])([A-Za-z_][A-Za-z0-9_]{0,31})=(?:'([^'\\s]{1,64})'|\"([^\"\\s$]{1,64})\"|([^\\s;&|'\"$()]{1,64}))The project associated with this conversation is no longer valid.\nUse /fork to continue in a new project.invalid %s=%q: must be a non-negative integer within uint32: %v; falling back to the default retry budget%s %q is ignored%s: use an https URL on a Google domain"
+      }
+    ],
+    "default_project_id.txt": [
+      {
+        "offset": 130442880,
+        "nearby": "singbad g->status in readywirep: invalid p state received during fork\nstack not a power of 2minpc or maxpc invalidnon-Go function at pc=redirecting stderr: %wConversation Not Founddefault_project_id.txtbyte size %q overflowsjson: unknown field %q/lib/time/zoneinfo.zipTABBY_CONFIG_DIRECTORYGNOME_TERMINAL_SERVICEmodel_config_overridescom.github.wez.weztermconservative_renderingskills on this machineserver URL is required"
+      }
+    ],
+    "default-cli-project": [
+      {
+        "offset": 130221150,
+        "nearby": "ctoryAclsmissing_oauth_scopeaborted_auth_changeAGY_ALLOWED_DOMAINShttps://localhost:*https://127.0.0.1:*.proxy.googlers.comSMB/CIFS filesystemresolve home %s: %vFAILED_PRECONDITIONdefault-cli-projectresponse.request_idresponse.error_codemanager_init_failedcontent is requiredSubmitLoginAuthCodeJETSKI_BROWSER_PORTRevertToCascadeSteprequest is requiredConsidering path %sfailed to parse zipSimulating segfaultviewedByMeT"
+      }
+    ],
+    "project not found": [
+      {
+        "offset": 130532225,
+        "nearby": "resource busyno space left on deviceoperation not supportedCPU time limit exceededprofiling timer expiredUnknown auth method: %sunknown auth method: %sAGY_CDE_ENTERPRISE_AUTHcloud project not foundconversationSearchIndexworkspaceManager is nilexperiment cache is nilstore_read_error_reason%s execution failed: %wlast_conversations.jsonsummary_store_reconcileSearching internal docs</talker_agent_context>backend not i"
+      }
+    ],
+    "ProjectNotFound": []
+  },
+  "project_symbols": [
+    "google3/third_party/jetski/cli/backend/backend.summaryProjectID",
+    "google3/third_party/jetski/cli/entrypoints/entrypoints.resolveProject",
+    "google3/third_party/jetski/cli/entrypoints/entrypoints.resolveProject.func1",
+    "google3/third_party/jetski/cli/entrypoints/entrypoints.resolveProjectForNewSession",
+    "google3/third_party/jetski/cli/entrypoints/entrypoints.resolveProjectPaths",
+    "google3/third_party/jetski/cli/model/model.isValidProjectID",
+    "google3/third_party/jetski/cli/project/project",
+    "google3/third_party/jetski/cli/project/project.CreateProject",
+    "google3/third_party/jetski/cli/project/project.FindByName",
+    "google3/third_party/jetski/cli/project/project.GetLocalResourcePaths",
+    "google3/third_party/jetski/cli/project/project.GetOrCreateDefaultProject",
+    "google3/third_party/jetski/cli/project/project.HasResource",
+    "google3/third_party/jetski/cli/project/project.IsValidProjectID",
+    "google3/third_party/jetski/cli/project/project.ReadProject",
+    "google3/third_party/jetski/cli/project/project.WriteProject",
+    "google3/third_party/jetski/cli/project/project.init",
+    "third_party/jetski/cli/project/project.go",
+    "third_party/jetski/cli/project/proto_io.go"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "candidate_manifest_files_verified": 58,
+  "source_files_verified": 436,
+  "claude_passed": 3,
+  "claude_final_status_phases": [
+    "fresh",
+    "resume",
+    "import"
+  ],
+  "cycle_closed_phases": 4,
+  "cycle_unmet_phase": 4,
+  "cycle_complete": false,
+  "ordinary_existing_unit_assertions_passed": 49,
+  "pytest_exit": 1,
+  "pytest_limitation": "Global coverage threshold85% failed on targeted selection:21.23%; not full-suite validation",
+  "native_clients_run_by_reviewer": 0
+}

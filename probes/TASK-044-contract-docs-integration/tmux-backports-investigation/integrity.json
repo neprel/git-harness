@@ -1,0 +1,9 @@
+{
+  "InRelease_gpgv_exit": 0,
+  "Packages_xz_SHA256_matches_Release": true,
+  "Sources_xz_SHA256_matches_Release": true,
+  "deb_SHA256_matches_Packages": true,
+  "source_archives_dsc_match_Sources_SHA256": true,
+  "native_calls": 0,
+  "installation": false
+}

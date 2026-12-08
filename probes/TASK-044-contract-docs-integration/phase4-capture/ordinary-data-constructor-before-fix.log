@@ -1,0 +1,58 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/neprel/W/Dev/N/git-harness
+plugins: cov-7.1.0
+collected 43 items
+
+../probes/TASK-044-contract-docs-integration/phase4-capture/test_selection_capture.py . [  2%]
+.........................F................                               [100%]
+
+=================================== FAILURES ===================================
+________ test_before_native_records_actual_route_without_mutating_input ________
+
+context = {'root': '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3956/test_before_native_rec...n7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3956/test_before_native_records_act0/work/.sessions/cycle.json', ...}
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3956/test_before_native_records_act0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x101e33070>
+
+    def test_before_native_records_actual_route_without_mutating_input(context, tmp_path, monkeypatch):
+        target, env = setup_observer(context, tmp_path, monkeypatch)
+        result = capture.before_native(
+            target, env, Path(context["client"]), SID, Path(context["settings"])
+        )
+        assert result["available"] and env == {"HOME": context["home"], "TOKEN": "SECRET_ENV"}
+        launch = json.loads((capture.OUTPUT / "launch.json").read_text())
+        assert launch["actual_sid"] == SID and launch["actual_home"] == context["home"]
+        assert not launch["saved_origin"]["available"]  # This ordinary fixture has no Core mapping.
+        assert "SECRET_ENV" not in json.dumps(launch)
+        # Execute the actual injected constructor fragment with existing cycle types.
+        source = Path(__file__).with_name("capture_entry.py").read_text()
+        fragment = next(
+            node.value
+            for node in ast.walk(ast.parse(source))
+            if isinstance(node, ast.Constant)
+            and isinstance(node.value, str)
+            and "_task044_scope = {" in node.value
+        )
+        fragment = textwrap.dedent(fragment).replace(
+            "/tmp/task044-phase4-scope.json", str(capture.SCOPE)
+        )
+        namespace = {
+            "self": SimpleNamespace(env=env, cwd=target.launch_directory, target=target),
+            "root": Path(context["root"]),
+            "manifest": {"clients": {"antigravity": {"executable": context["client"]}}},
+            "pairs": pairs,
+            "Path": Path,
+            "json": json,
+        }
+>       exec(fragment, namespace)
+
+../probes/TASK-044-contract-docs-integration/phase4-capture/test_selection_capture.py:379: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AttributeError: 'str' object has no attribute 'value'
+
+<string>:6: AttributeError
+=========================== short test summary info ============================
+FAILED ../probes/TASK-044-contract-docs-integration/phase4-capture/test_selection_capture.py::test_before_native_records_actual_route_without_mutating_input
+========================= 1 failed, 42 passed in 0.78s =========================

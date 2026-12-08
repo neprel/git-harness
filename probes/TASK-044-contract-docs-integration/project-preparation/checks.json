@@ -1,0 +1,24 @@
+{
+  "native_executions": 0,
+  "ruff_check": "passed, exact3 paths",
+  "ruff_format": "passed, exact3 paths",
+  "pytest": {
+    "command": "uv run --locked --offline python -m pytest --no-cov -q tests/unit/test_cycle_controller.py tests/unit/test_cycle_claude_observation.py tests/unit/test_cycle_pi_probe_pump.py",
+    "exit": 0,
+    "passed": 66,
+    "seconds": 0.56
+  },
+  "initial_ordinary_test_failure": "5 new cases failed before exercise because autouse fixture already created work; fixed to separate initialization subdirectory; 0 Native",
+  "existing_input_oracle_replay": {
+    "source": "phase4-capture/observe-task044-phase4-capture/controller.json:last_frame.rows",
+    "caption_footer_present": true,
+    "empty_prompt_cursor_assumption": [
+      2,
+      35
+    ],
+    "bracketed_paste_enabled_assumption": true,
+    "input_equals": true,
+    "limitation": "ordinary predicate replay; cursor and mode are supplied controls, not independently retained actual state; initial incomplete mock raised AttributeError and was not a False result"
+  },
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}

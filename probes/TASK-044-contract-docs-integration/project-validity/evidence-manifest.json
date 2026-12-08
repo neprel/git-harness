@@ -1,0 +1,21 @@
+{
+  "native_executions": 0,
+  "files": {
+    "REPORT.md": {
+      "bytes": 5826,
+      "sha256": "1655595d889fb353722c36b2227d9786b5e3a6e05f545d06af1ee159f5f02c57"
+    },
+    "project-symbols.txt": {
+      "bytes": 1522,
+      "sha256": "8479d328c3dc2c71488620a4850563d991ff9f412ce3f71195549a626afffdd9"
+    },
+    "provenance.json": {
+      "bytes": 2412,
+      "sha256": "1a340eceaaecf07aeb19455ee89ffb345921e3fd01739ddecaa5341bbbe62a49"
+    },
+    "static-string-facts.json": {
+      "bytes": 4175,
+      "sha256": "b4333ae12f982e38ad98c6bcac7c83da24955234229a98b50da1872efb227c17"
+    }
+  }
+}

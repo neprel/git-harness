@@ -1,0 +1,44 @@
+{
+  "reviewer": "reviewer/1",
+  "assessment_type": "in-work candidate and original failure assessment; no acceptance/transition",
+  "source_revision": "f093d42b711200fe34f1ebd3d15f17c0765f3c8b",
+  "metadata_revision": "f5edd63e0bf0950ae44c2935528a92ac03425417",
+  "candidate_path_hashes_verified": 49,
+  "product_manifest_hashes_verified": 435,
+  "code_finding": {
+    "id": "A1",
+    "priority": "P1",
+    "path": "works/src/git_harness/harnesses/codex/runtime.py",
+    "issue": "live path repair discards request.cursor and dry_run",
+    "independent_ordinary_regression": {
+      "failed": 1,
+      "seconds": 0.91,
+      "control": "storage with original cursor rejects mutated sealed prefix",
+      "candidate_actual": "OwnedAdapter live path resolution accepts same mutated prefix"
+    }
+  },
+  "original_claude": {
+    "tests": 3,
+    "failures": 1,
+    "line": 971,
+    "actual_child_or_pane_exit_retained": false,
+    "root_cause": "not established"
+  },
+  "original_antigravity": {
+    "tests": 2,
+    "failures": 1,
+    "watcher_transport_accepted": 1,
+    "current_complete_reply_marker": false,
+    "timer_started": false,
+    "normal_exit_verified": false,
+    "root_cause": "native output vs renderer/DSR handling not established"
+  },
+  "agy_passing_diagnostic_source": "linux-r3-source.json",
+  "native_runs_by_reviewer": 0,
+  "limits": [
+    "No shared product/source edits",
+    "No native owner-host or isolated native rerun",
+    "No green-seeking replay, push, dispatch, release or installation",
+    "Task remains work/developer/1"
+  ]
+}

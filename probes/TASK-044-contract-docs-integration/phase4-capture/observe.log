@@ -1,0 +1,120 @@
+{"loopback": "connected", "child_denials": {"ipv4": 101, "ipv6": 101, "dns": 101}}
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________ test_one_core_cycle_loads_context_and_appends_at_each_switch _________
+
+request = <FixtureRequest for <Function test_one_core_cycle_loads_context_and_appends_at_each_switch>>
+tmp_path = PosixPath('/tmp/native-tests-m9ctko15/test_one_core_cycle_loads_cont0')
+
+    def test_one_core_cycle_loads_context_and_appends_at_each_switch(request, tmp_path):
+>       exercise(request, tmp_path)
+
+/workspace/works/tests/native/test_cross_harness_cycle.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = <FixtureRequest for <Function test_one_core_cycle_loads_context_and_appends_at_each_switch>>
+tmp_path = PosixPath('/tmp/native-tests-m9ctko15/test_one_core_cycle_loads_cont0')
+observe_startup = False, observe_opencode = False, observe_codex = False
+
+    def exercise(
+        request, tmp_path, *, observe_startup=False, observe_opencode=False, observe_codex=False
+    ):
+        assert sum((observe_startup, observe_opencode, observe_codex)) <= 1
+        mac = sys.platform == "darwin" and platform.machine() == "x86_64"
+        assert (
+            sys.platform == "linux" and platform.machine() == "aarch64" and Path("/.dockerenv").exists()
+        ) or mac, "private Linux ARM Docker or macOS Intel required before any native lookup"
+        manifest_path = request.config.getoption("--native-manifest")
+        assert manifest_path, "explicit combined five-client manifest required"
+        if mac:
+            manifest_path, tmp_path = manifest_path.resolve(), tmp_path.resolve()
+        manifest = json.loads(manifest_path.read_text())
+        assert manifest["schema_version"] == 1 and set(manifest["clients"]) == set(CLIENT_NAMES)
+        source = Path(__file__).resolve().parents[2]
+        for record in manifest["clients"].values():
+            verify_client(record)
+        node = Path(manifest["node"]["directory"]) / "bin/node"
+        assert manifest["node"]["version"] == "22.19.0"
+        assert (
+            digest(node)
+            == manifest["node"]["sha256"]
+            == (
+                "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133"
+                if mac
+                else "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f"
+            )
+        )
+        before = current_runtime()
+        enable_loopback()
+        isolation = verify_isolation()
+        out = tmp_path / "cycle-evidence"
+        out.mkdir()
+        report = {
+            "scope": "Final Codex completion observation only"
+            if observe_codex
+            else "OpenCode startup observation only"
+            if observe_opencode
+            else "Claude startup observation only"
+            if observe_startup
+            else "one five-switch Core cycle",
+            "current_runtime": before,
+            "isolation": isolation,
+            "versions": {name: record["version"] for name, record in manifest["clients"].items()},
+            "result": "incomplete",
+        }
+        if mac:
+            report["network_observation"] = (
+                "inherited Darwin sandbox; actual child external denials verified; no syscall trace"
+            )
+        with tempfile.TemporaryDirectory(prefix="gh-cycle-", dir="/tmp") as directory:
+            private = Path(directory).resolve() if mac else Path(directory)
+            root = private / "native"
+            evidence = private / "controlled"
+            bootstrap = (
+                "import runpy,sys;sys.path.insert(0,sys.argv[1]);"
+                "sys.argv=sys.argv[2:];runpy.run_path(sys.argv[0],run_name='__main__')"
+            )
+            try:
+                result = run_audited_client(
+                    [
+                        sys.executable,
+                        "-I",
+                        "-B",
+                        "-c",
+                        bootstrap,
+                        str(source),
+                        str(source / "tests/native/cycle_controller.py"),
+                        str(root),
+                        str(evidence),
+                        str(manifest_path),
+                        *(
+                            ["--observe-codex-completion"]
+                            if observe_codex
+                            else ["--observe-opencode-startup"]
+                            if observe_opencode
+                            else ["--observe-claude-startup"]
+                            if observe_startup
+                            else []
+                        ),
+                    ],
+                    environment={
+                        "HOME": str(private),
+                        "TMPDIR": str(private),
+                        "PATH": f"{Path(sys.executable).parent}:/usr/bin:/bin",
+                    },
+                    cwd=private,
+                    trace=out / "network.trace",
+                    strace=None if mac else "/usr/bin/strace",
+                )
+                report["controller_exit"] = result.returncode
+                state = json.loads((evidence / "controller.json").read_text())
+                if result.returncode != 0:
+                    record_cycle_failure(out, report, state)
+>               assert result.returncode == 0
+E               assert 1 == 0
+E                +  where 1 = CompletedProcess(args=['/workspace/works/.venv/bin/python', '-I', '-B', '-c', "import runpy,sys;sys.path.insert(0,sys....ed; no gate verdict")\ntask044_selection_capture.ObservationComplete: phase4 registration observed; no gate verdict\n').returncode
+
+/workspace/works/tests/native/test_cross_harness_cycle.py:157: AssertionError
+=========================== short test summary info ============================
+FAILED tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch
+1 failed in 36.92s

@@ -1,0 +1,46 @@
+{
+  "manifest_files": 23,
+  "source_files": 436,
+  "source_changes": [
+    "works/tests/native/Dockerfile.foundation"
+  ],
+  "unchanged_installed_manifest": 111,
+  "scripts_verified": 3,
+  "containers_started": 0,
+  "native_clients": 0,
+  "actual_elf_sha256": "39de92fa68e576958c7dcc12e29998dcf7792088e1c0245e32da9b9d23729bf9",
+  "new": {
+    "libjemalloc2": {
+      "Version": "5.3.0-1",
+      "Architecture": "arm64"
+    }
+  },
+  "changed": {
+    "tmux": {
+      "before": {
+        "Version": "3.3a-3",
+        "Architecture": "arm64"
+      },
+      "after": {
+        "Version": "3.5a-2~bpo12+1",
+        "Architecture": "arm64"
+      }
+    }
+  },
+  "removed": [],
+  "libc_unchanged": true,
+  "ordinary_final": {
+    "pid": "21",
+    "dead": "1",
+    "status": "0",
+    "signal": ""
+  },
+  "ordinary_isolation": {
+    "loopback": "connected",
+    "child_denials": {
+      "ipv4": 101,
+      "ipv6": 101,
+      "dns": 101
+    }
+  }
+}

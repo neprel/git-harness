@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/neprel/W/Dev/N/git-harness/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 323 items
+
+tests/unit/test_claude_channel_native_suite.py ......................... [  7%]
+........................................................................ [ 30%]
+......                                                                   [ 31%]
+tests/unit/test_antigravity_acceptance_protocol.py ..................... [ 38%]
+........................................................................ [ 60%]
+.....................                                                    [ 67%]
+tests/unit/test_pi_native_suite.py ..................................... [ 78%]
+...............................................................          [ 98%]
+tests/unit/test_claude_attach_path.py ......                             [100%]
+
+=============================== warnings summary ===============================
+tests/unit/test_pi_native_suite.py: 13 warnings
+  /Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/pty.py:95: DeprecationWarning: This process (pid=2641) is multi-threaded, use of forkpty() may lead to deadlocks in the child.
+    pid, fd = os.forkpty()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 323 passed, 13 warnings in 14.37s =======================

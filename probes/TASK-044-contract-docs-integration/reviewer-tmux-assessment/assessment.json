@@ -1,0 +1,41 @@
+{
+  "reviewer": "reviewer/1",
+  "assessment_type": "in-work fixture/final-status review, no task acceptance",
+  "source_manifest_sha256": "97783ba956b7bf3d03995ce97484d1e73322f4e1869da61018a3d62491fa6720",
+  "scripts_manifest_sha256": "ac7c333045be3ab8d88ccc065c68fef0a55f4b8f2d33ee08645112cf478ae8a4",
+  "product_files_verified": 435,
+  "renderer_fix": "verified OPOST-only output relay change; original exact oracle retained",
+  "agy_original_local_candidate_selection": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "claude_numeric_zero_pane_required": true,
+  "tmux_package": "3.3a-3",
+  "source_proof": {
+    "pane_dead": "fd == -1",
+    "pane_dead_status": "PANE_STATUSREADY && WIFEXITED",
+    "pane_dead_signal": "PANE_STATUSREADY && WIFSIGNALED; symbolic signal name",
+    "status_ready_set": "server_child_exited after waitpid",
+    "debian_patched_paths": [
+      "cmd-set-buffer.c",
+      "compat.h",
+      "compat/getpeereid.c"
+    ],
+    "archive_sha256s_match_dsc": true,
+    "PGP_verified": false
+  },
+  "conclusion": "fixture observes PTY closure too early to assert final status; await explicit final numeric status or signal under existing case budget, require normal0",
+  "historical_resume_final_wait_result": "not retained; no historical normal-exit proof",
+  "ordinary_tmux_probe": "setup attempts not used as evidence; control format/dead-target issues on host tool, all private resources cleaned; one orphan ordinary child identity-checked and terminated",
+  "native_harness_runs_by_reviewer": 0,
+  "task_state": "work/developer/1, cycle held",
+  "subsequent_scope_precision": {
+    "supersedes": "existing case budget/bounded exit wait/exhaustion recommendation",
+    "actual_remaining": "unexpected-request guard then returns maximum; no deadline",
+    "run_audited_client_default_timeout": null,
+    "owner_constraint": "no new timeout or finite default",
+    "effective_recommendation": "pure final-status readiness/query parsing; preserve real error/cancellation behavior; explicit normal0 only, blank pending; no invented exhaustion test"
+  }
+}

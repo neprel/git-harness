@@ -1,0 +1,715 @@
+{
+  "diagnostic_only": true,
+  "native_gate_verdict": false,
+  "stages": {
+    "before-native": {
+      "table_rows": {
+        "battle_mode_infos": {
+          "rows": 0,
+          "ordered_row_repr_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "executor_metadata": {
+          "rows": 0,
+          "ordered_row_repr_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "gen_metadata": {
+          "rows": 0,
+          "ordered_row_repr_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "parent_references": {
+          "rows": 0,
+          "ordered_row_repr_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "steps": {
+          "rows": 8,
+          "ordered_row_repr_sha256": "d85d88dc12257e8ace8c9ee54f6b06eb4a4d79ac0acb6f957d4bbc3d2a5b3a5c"
+        },
+        "trajectory_meta": {
+          "rows": 1,
+          "ordered_row_repr_sha256": "a00ac3d6daacee7a05dce9c31b7b632aef74ef9f62535d30e29c5e6b89205fa7"
+        },
+        "trajectory_metadata_blob": {
+          "rows": 1,
+          "ordered_row_repr_sha256": "ffd4bd799855289818de7fc2a79be19ddd8aa7dc5c96a6a760187db090778c99"
+        }
+      },
+      "summary_shapes": [
+        [
+          1,
+          2,
+          38
+        ],
+        [
+          2,
+          0,
+          8
+        ],
+        [
+          3,
+          2,
+          6
+        ],
+        [
+          4,
+          2,
+          36
+        ],
+        [
+          5,
+          0,
+          1
+        ],
+        [
+          7,
+          2,
+          6
+        ],
+        [
+          9,
+          2,
+          62
+        ],
+        [
+          10,
+          2,
+          6
+        ],
+        [
+          15,
+          2,
+          23
+        ],
+        [
+          16,
+          0,
+          6
+        ],
+        [
+          17,
+          2,
+          194
+        ],
+        [
+          22,
+          0,
+          4
+        ]
+      ],
+      "summary_field_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        10,
+        15,
+        16,
+        17,
+        22
+      ],
+      "summary_preview_matches_original": true,
+      "raw_summary_sha256": "2e03f3d66d7d152cd40620f94883058359b59fe35fa0ebe2d4046f9d43fa739e",
+      "cache_entry_shapes": [
+        [
+          1,
+          2,
+          36
+        ],
+        [
+          2,
+          2,
+          399
+        ]
+      ],
+      "parts_available": {
+        "cache": true,
+        "configuration": true,
+        "conversation": true,
+        "existing_errors": true,
+        "receipt": true,
+        "summary": true
+      },
+      "snapshot_metadata": {
+        "cache_selected_wire": {
+          "bytes": 399,
+          "field_shapes": [
+            [
+              1,
+              2,
+              38
+            ],
+            [
+              2,
+              0,
+              8
+            ],
+            [
+              3,
+              2,
+              6
+            ],
+            [
+              4,
+              2,
+              36
+            ],
+            [
+              5,
+              0,
+              1
+            ],
+            [
+              7,
+              2,
+              6
+            ],
+            [
+              9,
+              2,
+              62
+            ],
+            [
+              10,
+              2,
+              6
+            ],
+            [
+              15,
+              2,
+              23
+            ],
+            [
+              16,
+              0,
+              6
+            ],
+            [
+              17,
+              2,
+              194
+            ],
+            [
+              22,
+              0,
+              4
+            ]
+          ],
+          "matches_existing_writer_wire": true,
+          "sha256": "2e03f3d66d7d152cd40620f94883058359b59fe35fa0ebe2d4046f9d43fa739e",
+          "trajectory_id": "fd8d9c48-6eb9-424f-bcc6-6b9bd665ab1f"
+        },
+        "conversation": {
+          "coherent_backup": {
+            "bytes": 49152,
+            "sha256": "80be483ce6283f9e9bae6215b4dd451fadc668db3abbe9890faa30f1f9dab7fc"
+          },
+          "matches_existing_writer_backup": true,
+          "physical_main_file": {
+            "bytes": 49152,
+            "sha256": "de588ea02e22429c23061394d7f567efb48c96897edb5e789178de3c035978ff"
+          },
+          "pragmas": {
+            "application_id": 0,
+            "page_size": 4096,
+            "schema_version": 1,
+            "user_version": 1
+          }
+        },
+        "summary_wire": {
+          "bytes": 399,
+          "field_shapes": [
+            [
+              1,
+              2,
+              38
+            ],
+            [
+              2,
+              0,
+              8
+            ],
+            [
+              3,
+              2,
+              6
+            ],
+            [
+              4,
+              2,
+              36
+            ],
+            [
+              5,
+              0,
+              1
+            ],
+            [
+              7,
+              2,
+              6
+            ],
+            [
+              9,
+              2,
+              62
+            ],
+            [
+              10,
+              2,
+              6
+            ],
+            [
+              15,
+              2,
+              23
+            ],
+            [
+              16,
+              0,
+              6
+            ],
+            [
+              17,
+              2,
+              194
+            ],
+            [
+              22,
+              0,
+              4
+            ]
+          ],
+          "matches_existing_writer_wire": true,
+          "sha256": "2e03f3d66d7d152cd40620f94883058359b59fe35fa0ebe2d4046f9d43fa739e",
+          "trajectory_id": "fd8d9c48-6eb9-424f-bcc6-6b9bd665ab1f"
+        }
+      }
+    },
+    "registered": {
+      "table_rows": {
+        "battle_mode_infos": {
+          "rows": 0,
+          "ordered_row_repr_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "executor_metadata": {
+          "rows": 0,
+          "ordered_row_repr_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "gen_metadata": {
+          "rows": 0,
+          "ordered_row_repr_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "parent_references": {
+          "rows": 0,
+          "ordered_row_repr_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "steps": {
+          "rows": 8,
+          "ordered_row_repr_sha256": "d85d88dc12257e8ace8c9ee54f6b06eb4a4d79ac0acb6f957d4bbc3d2a5b3a5c"
+        },
+        "trajectory_meta": {
+          "rows": 1,
+          "ordered_row_repr_sha256": "a00ac3d6daacee7a05dce9c31b7b632aef74ef9f62535d30e29c5e6b89205fa7"
+        },
+        "trajectory_metadata_blob": {
+          "rows": 1,
+          "ordered_row_repr_sha256": "ffd4bd799855289818de7fc2a79be19ddd8aa7dc5c96a6a760187db090778c99"
+        }
+      },
+      "summary_shapes": [
+        [
+          1,
+          2,
+          22
+        ],
+        [
+          2,
+          0,
+          8
+        ],
+        [
+          3,
+          2,
+          6
+        ],
+        [
+          4,
+          2,
+          36
+        ],
+        [
+          5,
+          0,
+          1
+        ],
+        [
+          7,
+          2,
+          6
+        ],
+        [
+          9,
+          2,
+          62
+        ],
+        [
+          10,
+          2,
+          11
+        ],
+        [
+          15,
+          2,
+          0
+        ],
+        [
+          16,
+          0,
+          6
+        ],
+        [
+          17,
+          2,
+          194
+        ],
+        [
+          22,
+          0,
+          4
+        ]
+      ],
+      "summary_field_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        10,
+        15,
+        16,
+        17,
+        22
+      ],
+      "summary_preview_matches_original": false,
+      "raw_summary_sha256": "d89455cf5f02043096813c99652d0c37445a5b8be7c9f77c173e6e688b74a1ea",
+      "cache_entry_shapes": [
+        [
+          1,
+          2,
+          36
+        ],
+        [
+          2,
+          2,
+          365
+        ]
+      ],
+      "parts_available": {
+        "cache": false,
+        "configuration": true,
+        "conversation": true,
+        "existing_errors": true,
+        "receipt": true,
+        "summary": false
+      },
+      "snapshot_metadata": {
+        "cache_selected_wire": {
+          "bytes": 365,
+          "matches_existing_writer_wire": false,
+          "sha256": "d89455cf5f02043096813c99652d0c37445a5b8be7c9f77c173e6e688b74a1ea"
+        },
+        "conversation": {
+          "coherent_backup": {
+            "bytes": 49152,
+            "sha256": "fd9544010c7adece8290a2ac87aa4ad3bbbab16876e1546eececa69dca8cb0d6"
+          },
+          "matches_existing_writer_backup": false,
+          "physical_main_file": {
+            "bytes": 49152,
+            "sha256": "da239b20da273787b0a8ab6ebedf9d49af6895f519a42a431c0ad3d0e7985c26"
+          },
+          "pragmas": {
+            "application_id": 0,
+            "page_size": 4096,
+            "schema_version": 1,
+            "user_version": 1
+          }
+        },
+        "summary_wire": {
+          "bytes": 365,
+          "matches_existing_writer_wire": false,
+          "sha256": "d89455cf5f02043096813c99652d0c37445a5b8be7c9f77c173e6e688b74a1ea"
+        }
+      }
+    },
+    "cleanup": {
+      "table_rows": {
+        "battle_mode_infos": {
+          "rows": 0,
+          "ordered_row_repr_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "executor_metadata": {
+          "rows": 0,
+          "ordered_row_repr_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "gen_metadata": {
+          "rows": 0,
+          "ordered_row_repr_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "parent_references": {
+          "rows": 0,
+          "ordered_row_repr_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "steps": {
+          "rows": 8,
+          "ordered_row_repr_sha256": "d85d88dc12257e8ace8c9ee54f6b06eb4a4d79ac0acb6f957d4bbc3d2a5b3a5c"
+        },
+        "trajectory_meta": {
+          "rows": 1,
+          "ordered_row_repr_sha256": "a00ac3d6daacee7a05dce9c31b7b632aef74ef9f62535d30e29c5e6b89205fa7"
+        },
+        "trajectory_metadata_blob": {
+          "rows": 1,
+          "ordered_row_repr_sha256": "ffd4bd799855289818de7fc2a79be19ddd8aa7dc5c96a6a760187db090778c99"
+        }
+      },
+      "summary_shapes": [
+        [
+          1,
+          2,
+          22
+        ],
+        [
+          2,
+          0,
+          8
+        ],
+        [
+          3,
+          2,
+          6
+        ],
+        [
+          4,
+          2,
+          36
+        ],
+        [
+          5,
+          0,
+          1
+        ],
+        [
+          7,
+          2,
+          6
+        ],
+        [
+          9,
+          2,
+          62
+        ],
+        [
+          10,
+          2,
+          11
+        ],
+        [
+          15,
+          2,
+          0
+        ],
+        [
+          16,
+          0,
+          6
+        ],
+        [
+          17,
+          2,
+          194
+        ],
+        [
+          22,
+          0,
+          4
+        ]
+      ],
+      "summary_field_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        9,
+        10,
+        15,
+        16,
+        17,
+        22
+      ],
+      "summary_preview_matches_original": false,
+      "raw_summary_sha256": "d89455cf5f02043096813c99652d0c37445a5b8be7c9f77c173e6e688b74a1ea",
+      "cache_entry_shapes": [
+        [
+          1,
+          2,
+          36
+        ],
+        [
+          2,
+          2,
+          365
+        ]
+      ],
+      "parts_available": {
+        "cache": false,
+        "configuration": true,
+        "conversation": true,
+        "existing_errors": true,
+        "receipt": true,
+        "summary": false
+      },
+      "snapshot_metadata": {
+        "cache_selected_wire": {
+          "bytes": 365,
+          "matches_existing_writer_wire": false,
+          "sha256": "d89455cf5f02043096813c99652d0c37445a5b8be7c9f77c173e6e688b74a1ea"
+        },
+        "conversation": {
+          "coherent_backup": {
+            "bytes": 49152,
+            "sha256": "fd9544010c7adece8290a2ac87aa4ad3bbbab16876e1546eececa69dca8cb0d6"
+          },
+          "matches_existing_writer_backup": false,
+          "physical_main_file": {
+            "bytes": 49152,
+            "sha256": "da239b20da273787b0a8ab6ebedf9d49af6895f519a42a431c0ad3d0e7985c26"
+          },
+          "pragmas": {
+            "application_id": 0,
+            "page_size": 4096,
+            "schema_version": 1,
+            "user_version": 1
+          }
+        },
+        "summary_wire": {
+          "bytes": 365,
+          "matches_existing_writer_wire": false,
+          "sha256": "d89455cf5f02043096813c99652d0c37445a5b8be7c9f77c173e6e688b74a1ea"
+        }
+      }
+    }
+  },
+  "all_conversation_table_rows_equal": true,
+  "summary_field_numbers_unchanged": true,
+  "registration": {
+    "available": true,
+    "sid": "8809b8ba-a47e-40ac-a5b5-0cbd2f820561",
+    "home": "/tmp/gh-cycle-uohfscym/native/home",
+    "cwd": "/tmp/gh-cycle-uohfscym/native/work/agents/developer/1",
+    "pid": 774,
+    "birth": 1796738900.84
+  },
+  "stop": "registered-before-user-turn",
+  "seen_failure_frames": [],
+  "provider_main": [
+    0,
+    1,
+    1,
+    1,
+    0,
+    0
+  ],
+  "provider_aux": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "provider_rejections": [],
+  "closed_phases": [
+    {
+      "phase": 0,
+      "harness": "codex",
+      "stage": "closed",
+      "before_events": 2,
+      "consent_actions": [],
+      "sid": "57bd6aca-b760-4a02-8abc-d763dd5ea14f",
+      "native_pid": 71,
+      "native_birth": 1796738870.17,
+      "canonical_events": 2,
+      "native_events": 2,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    },
+    {
+      "phase": 1,
+      "harness": "claude",
+      "stage": "closed",
+      "before_events": 2,
+      "consent_actions": [
+        "theme",
+        "key-select",
+        "key",
+        "security",
+        "trust-select",
+        "trust"
+      ],
+      "sid": "e54636e5-bda9-4c61-9b5a-bf5d709ae486",
+      "native_pid": 211,
+      "native_birth": 1796738877.2,
+      "canonical_events": 4,
+      "native_events": 4,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    },
+    {
+      "phase": 2,
+      "harness": "opencode",
+      "stage": "closed",
+      "before_events": 4,
+      "consent_actions": [],
+      "sid": "ses_38979df754c841c097450b6ccc49819b",
+      "native_pid": 434,
+      "native_birth": 1796738886.19,
+      "canonical_events": 6,
+      "native_events": 6,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    },
+    {
+      "phase": 3,
+      "harness": "pi",
+      "stage": "closed",
+      "before_events": 6,
+      "consent_actions": [
+        "trust-select",
+        "trust"
+      ],
+      "sid": "1babd90b-847b-44af-8565-112579d96966",
+      "native_pid": 638,
+      "native_birth": 1796738893.78,
+      "canonical_events": 8,
+      "native_events": 8,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    }
+  ],
+  "last_frame_invalid_project": true
+}

@@ -1,0 +1,62 @@
+{
+  "core_pid": 35,
+  "core_birth": 1796729834.06,
+  "core_status": "zombie",
+  "parent_pid": 34,
+  "parent_birth": 1796729834.06,
+  "parent_name": "tmux: server",
+  "kernel_facts": {
+    "35": {
+      "State": "Z (zombie)",
+      "PPid": "34",
+      "TracerPid": "0",
+      "SigBlk": "0000000000000000",
+      "SigIgn": "0000000201301000",
+      "SigCgt": "0000000000000000"
+    },
+    "34": {
+      "State": "S (sleeping)",
+      "PPid": "1",
+      "TracerPid": "27",
+      "SigBlk": "0000000000000000",
+      "SigIgn": "0000000200381004",
+      "SigCgt": "0000000008034a03"
+    }
+  },
+  "kernel_exit_code_field52": 0,
+  "controller_candidates": [
+    {
+      "pid": 27,
+      "birth": 1796729833.96,
+      "argv": [
+        "/usr/bin/strace",
+        "-f",
+        "-qq",
+        "-v",
+        "-e",
+        "trace=connect,sendto,sendmsg,sendmmsg",
+        "-s",
+        "0",
+        "-o",
+        "/tmp/native-tests-flsmbr7f/test_owned_core_ordinary0/claude-evidence/owned.trace",
+        "--",
+        "/workspace/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "/workspace/works/tests/native/claude/controller.py",
+        "/tmp/native-tests-flsmbr7f/test_owned_core_ordinary0/claude-evidence"
+      ]
+    },
+    {
+      "pid": 30,
+      "birth": 1796729833.96,
+      "argv": [
+        "/workspace/works/.venv/bin/python",
+        "-I",
+        "-B",
+        "/workspace/works/tests/native/claude/controller.py",
+        "/tmp/native-tests-flsmbr7f/test_owned_core_ordinary0/claude-evidence"
+      ]
+    }
+  ]
+}

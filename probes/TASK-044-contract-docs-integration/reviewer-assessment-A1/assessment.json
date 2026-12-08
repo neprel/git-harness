@@ -1,0 +1,63 @@
+{
+  "reviewer": "reviewer/1",
+  "assessment_type": "in-work follow-up only",
+  "source_revision": "91474956e5d0251140aa53219c52715d885be015",
+  "metadata_revision": "8df695f0d97834d5ebe83d3d6a3be43769afa3cf",
+  "A1": "closed for exact source;141 independent ordinary checks pass including original unchanged refusal control and cursor/dry_run/prefix cases",
+  "original_reproducer_sha256": "eb78c57dc6a86a1591ae6ace14e5109af43e59eae2c0df82641736e211311062",
+  "independent_tests": {
+    "passed": 141,
+    "failed": 0,
+    "seconds": 1.71
+  },
+  "product_hashes_verified": 435,
+  "claude_helper_exit_records": [
+    {
+      "helper_pid": 53,
+      "mode": "fresh",
+      "native_pid": 57,
+      "native_birth": 1796727159.9,
+      "native_raw_code": 0,
+      "helper_code": 0,
+      "clean": true,
+      "receipt_present": true,
+      "original_source_hash": "e9c81a2cfaaac8ebd01f1725d3a8b8c53188a2e2eec64b474ac24972afb646bb"
+    },
+    {
+      "helper_pid": 271,
+      "mode": "resume",
+      "native_pid": 275,
+      "native_birth": 1796727182.93,
+      "native_raw_code": 0,
+      "helper_code": 0,
+      "clean": true,
+      "receipt_present": true,
+      "original_source_hash": "e9c81a2cfaaac8ebd01f1725d3a8b8c53188a2e2eec64b474ac24972afb646bb"
+    },
+    {
+      "helper_pid": 629,
+      "mode": "resume",
+      "native_pid": 640,
+      "native_birth": 1796727218.44,
+      "native_raw_code": 0,
+      "helper_code": 0,
+      "clean": true,
+      "receipt_present": true,
+      "original_source_hash": "74dcaf71539c609ba99898d4611ed7032ecb2588dd04ae7568c9c2ce1e120971"
+    }
+  ],
+  "claude_pane_capture": "only2 ordinary records; imported/outer Core pane status remains missing; RESULTS assertion only2 helper invocations is incorrect",
+  "agy_transport_finding": "existing renderer output PTY OPOST/ONLCR changes saved bytes; disable only OPOST control yields exact watch row with same predicate",
+  "raw_stream_bytes_verified": 18472,
+  "last_watch_predicate_offset": 18086,
+  "DSR_replies_before_watch_predicate": 0,
+  "native_harness_runs_by_reviewer": 0,
+  "private_data_only_renderers": 2,
+  "task_state": "work/developer/1 unchanged",
+  "limits": [
+    "No final task/hosted/native acceptance",
+    "Original R7 Claude cause remains unproved",
+    "Current captured stream identifies a fixture transport defect, not a historical native pass",
+    "No source/oracle/exit assertion edits, owner state, Git staging/commit, push or dispatch"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "container_started": false,
+  "native_calls": 0,
+  "packages": {
+    "libgcc-s1": {
+      "Version": "12.2.0-14+deb12u1",
+      "Architecture": "arm64",
+      "Status": "install ok installed",
+      "Depends": "gcc-12-base (= 12.2.0-14+deb12u1), libc6 (>= 2.35)"
+    },
+    "libstdc++6": {
+      "Version": "12.2.0-14+deb12u1",
+      "Architecture": "arm64",
+      "Status": "install ok installed",
+      "Depends": "gcc-12-base (= 12.2.0-14+deb12u1), libc6 (>= 2.36), libgcc-s1 (>= 4.5)"
+    }
+  },
+  "same_status_sha256": "160631dabdb129914ffe76c8dcac47ce58826bbde0517c37ea184c8abd03f0d1",
+  "removed": true
+}

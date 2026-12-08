@@ -1,0 +1,48 @@
+{
+  "native_client_invocations": 0,
+  "data_replay_only": true,
+  "completion_authority": false,
+  "results": [
+    {
+      "view": "view-0",
+      "marker": "watch",
+      "offset": 18086,
+      "complete_stream": true,
+      "diagnostic_overflow": false,
+      "raw_contiguous_marker": false,
+      "original_exact_current_row": false,
+      "replay_exact_current_row": true,
+      "original_frame_sha256": "97756a37c93d5de3ad62ee3ca32bae367851c2ce5c47fd33cf7951864eb5d6b7",
+      "replay_frame_sha256": "0bcb5b4494f4e657ec273e7c0f2fbeebe179368d6ebbfc278540636cea9284b9",
+      "cursor_observations": [
+        {
+          "offset": 6291,
+          "original": [
+            2,
+            8
+          ],
+          "replay": [
+            2,
+            8
+          ],
+          "same": true
+        },
+        {
+          "offset": 6359,
+          "original": [
+            0,
+            8
+          ],
+          "replay": [
+            29,
+            8
+          ],
+          "same": false
+        }
+      ],
+      "current_controlled_rows": [
+        "  TASK026_WATCH_NATIVE_REPLY"
+      ]
+    }
+  ]
+}

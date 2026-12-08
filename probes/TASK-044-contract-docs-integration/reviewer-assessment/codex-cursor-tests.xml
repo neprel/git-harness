@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.776" timestamp="2026-12-08T13:22:04.918247+03:00" hostname="NLaptop15.local"><testcase classname="" name="test_live_path_resolution_preserves_existing_raw_prefix_cursor" time="0.011"><failure message="Failed: DID NOT RAISE HistoryConflict">native = NativeSession(harness='codex', session_id='a5b2c841-5f18-49ad-8143-4e05fda86bd8', launch_directory=PosixPath('/private...ated_at=1796725324.627191), runtime_id='codex:a5b2c841-5f18-49ad-8143-4e05fda86bd8'), invocation=None, enrollment=None)
+live = namespace(row=Thread(session_id='a5b2c841-5f18-49ad-8143-4e05fda86bd8', cwd=PosixPath('/private/var/folders/_c/9qkspkf...alse, client_version=None), calls=['facts', 'connect', 'thread', 'facts', 'close'], fail_after=False, queue_error=None)
+
+    def test_live_path_resolution_preserves_existing_raw_prefix_cursor(native, live):
+        home = read_context.home(native)
+        storage._sidecar_path(home, native.session_id).unlink()
+        assert not (home / "state_5.sqlite").exists()
+        before = storage.read(ReadHistoryRequest(native, 1), {})
+        records = [json.loads(line) for line in native.history_path.read_bytes().splitlines()]
+        records[0]["payload"]["cli_version"] = "changed-observed-release"
+        native.history_path.write_bytes(
+            b"\n".join(json.dumps(row, separators=(",", ":")).encode() for row in records) + b"\n"
+        )
+        # Control: storage must reject mutation of the previously sealed raw prefix.
+        with pytest.raises(HistoryConflict):
+            storage.read(ReadHistoryRequest(native, 1, before.cursor), {})
+        # Locating the same live path through its verified peer must retain that guard.
+&gt;       with pytest.raises(HistoryConflict):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE HistoryConflict
+
+/Users/neprel/W/Dev/N/git-harness/probes/TASK-044-contract-docs-integration/reviewer-assessment/repro_codex_cursor.py:30: Failed</failure></testcase></testsuite></testsuites>

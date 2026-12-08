@@ -1,0 +1,23 @@
+{
+  "tracer_pid": 27,
+  "tracer_birth": 1796729833.96,
+  "tracer_status": {
+    "State": "R (running)",
+    "PPid": "10",
+    "TracerPid": "0"
+  },
+  "wchan": "do_wait",
+  "original_filter": "connect,sendto,sendmsg,sendmmsg",
+  "captured_prefix_bytes": 5092864,
+  "captured_prefix_sha256": "8ac3b1aa2af9f06748ebdea8c368a0464007b34508017d6f90bccd99f545d36e",
+  "tail_bytes": 65536,
+  "tail_sha256": "57add37993a0a0fba637dd5e41f80113a3f953c1691daf59d22825650faadba5",
+  "event_marker_counts": {
+    "SIGCHLD": 3696,
+    "CLD_EXITED": 1848,
+    "PTRACE_EVENT_EXIT": 0,
+    "wait4(": 0,
+    "waitid(": 0
+  },
+  "no_wait_or_ptrace_syscalls_in_original_filter": true
+}

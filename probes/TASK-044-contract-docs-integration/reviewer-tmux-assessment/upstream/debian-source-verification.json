@@ -1,0 +1,34 @@
+{
+  "url": "https://deb.debian.org/debian/pool/main/t/tmux/tmux_3.3a.orig.tar.gz",
+  "sha256": "e4fd347843bd0772c4f48d6dde625b0b109b7a380ff15db21e97c11a4dcdf93f",
+  "bytes": 677448,
+  "both_archives_match_dsc_sha256": true,
+  "PGP_signature_verified": false,
+  "files": [
+    {
+      "path": "debian-orig-format.c",
+      "sha256": "8e8a9e95a8b4720baa5587c9f5f6c3b0237d5587cda871ec3e94c815b2d933ae",
+      "matches_github": true
+    },
+    {
+      "path": "debian-orig-server.c",
+      "sha256": "f685e60e673754119aa080682796fab6df9975e14130a28d8e9fb78f49d4bcd1",
+      "matches_github": true
+    },
+    {
+      "path": "debian-orig-server-fn.c",
+      "sha256": "50033d564a00d157951eadbc2e7c168523e9312280cfdc60c3c7b2b406c7a0bf",
+      "matches_github": true
+    },
+    {
+      "path": "debian-orig-window.c",
+      "sha256": "a83914518073562f0e0f4ff51ef2b8bd52e2a2524c3d2c3335cc8e4653207264",
+      "matches_github": true
+    },
+    {
+      "path": "debian-orig-tmux.1",
+      "sha256": "7b4ae9085cb014acdc5241bfe047229f69f67544380c53d51799f53a642b9217",
+      "matches_github": null
+    }
+  ]
+}

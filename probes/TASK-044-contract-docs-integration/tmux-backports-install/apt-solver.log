@@ -1,0 +1,27 @@
+Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+Get:2 https://deb.debian.org/debian bookworm-backports InRelease [59.4 kB]
+Get:3 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+Get:4 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+Get:5 https://deb.debian.org/debian bookworm-backports/main arm64 Packages [299 kB]
+Get:6 http://deb.debian.org/debian bookworm/main arm64 Packages [8689 kB]
+Get:7 http://deb.debian.org/debian bookworm-updates/main arm64 Packages [6936 B]
+Get:8 http://deb.debian.org/debian-security bookworm-security/main arm64 Packages [388 kB]
+Fetched 9684 kB in 2s (5700 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following package was automatically installed and is no longer required:
+  libutempter0
+Use 'apt autoremove' to remove it.
+The following additional packages will be installed:
+  libjemalloc2
+The following NEW packages will be installed:
+  libjemalloc2
+The following packages will be upgraded:
+  tmux
+1 upgraded, 1 newly installed, 0 to remove and 27 not upgraded.
+Inst libjemalloc2 (5.3.0-1 Debian:12.15/oldstable [arm64])
+Inst tmux [3.3a-3] (3.5a-2~bpo12+1 Debian Backports:oldstable-backports [arm64])
+Conf libjemalloc2 (5.3.0-1 Debian:12.15/oldstable [arm64])
+Conf tmux (3.5a-2~bpo12+1 Debian Backports:oldstable-backports [arm64])

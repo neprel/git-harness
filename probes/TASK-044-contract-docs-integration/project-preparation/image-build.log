@@ -1,0 +1,44 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 341B done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/git-harness-task044-tmux:local
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 75.30kB done
+#4 DONE 0.1s
+
+#5 [1/4] FROM docker.io/library/git-harness-task044-tmux:local@sha256:94b263deeec48cff480ce80f5d5ef92f808fa8490a4f1ab2b1b92d19834a435b
+#5 resolve docker.io/library/git-harness-task044-tmux:local@sha256:94b263deeec48cff480ce80f5d5ef92f808fa8490a4f1ab2b1b92d19834a435b 0.0s done
+#5 DONE 0.1s
+
+#5 [1/4] FROM docker.io/library/git-harness-task044-tmux:local@sha256:94b263deeec48cff480ce80f5d5ef92f808fa8490a4f1ab2b1b92d19834a435b
+#5 extracting sha256:9c3d82a19332545aa7ba179b6a07081081979ae4709eec9220bc1f97427493c2 0.1s done
+#5 DONE 0.2s
+
+#6 [2/4] COPY tests/native/cycle_controller.py /workspace/works/tests/native/cycle_controller.py
+#6 DONE 0.0s
+
+#7 [3/4] COPY tests/native/cycle_profiles.py /workspace/works/tests/native/cycle_profiles.py
+#7 DONE 0.0s
+
+#8 [4/4] COPY tests/unit/test_cycle_controller.py /workspace/works/tests/unit/test_cycle_controller.py
+#8 DONE 0.0s
+
+#9 exporting to image
+#9 exporting layers 0.1s done
+#9 exporting manifest sha256:995358b07420ab4e702c9d383ad18ca5bae1cf4f205bdae869cdca9bec6a7cc8 done
+#9 exporting config sha256:f8482baf43681d7a96e2c696979bb2df409e27865f22d203d757aeca20b11f16 done
+#9 exporting attestation manifest sha256:3d91a1b6e3d9581ab5a0d2cf5d8977feceba164dab24675ac134b6f228f04e0f done
+#9 exporting manifest list sha256:8c606df10b2c4e135171ea554a43a47be8903b0b050ad1817d6937a199c45543 done
+#9 naming to docker.io/library/git-harness-task044-project:local done
+#9 unpacking to docker.io/library/git-harness-task044-project:local 0.0s done
+#9 DONE 0.2s

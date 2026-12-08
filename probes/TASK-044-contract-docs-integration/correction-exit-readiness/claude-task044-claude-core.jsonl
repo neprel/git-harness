@@ -1,0 +1,2 @@
+{"event": "outer_start", "outer_core_birth": 1796729834.06, "outer_core_pid": 35, "time_ns": 897965108627522}
+{"error_class": "SystemExit", "event": "outer_exit", "exit_code": 0, "exit_kind": "numeric", "outer_core_birth": 1796729834.06, "outer_core_pid": 35, "sites": [{"file": "<string>", "function": "<module>", "line": 17}, {"file": "<frozen runpy>", "function": "_run_module_as_main", "line": 198}, {"file": "<frozen runpy>", "function": "_run_code", "line": 88}, {"file": "__main__.py", "function": "<module>", "line": 5}], "time_ns": 897987230328993}

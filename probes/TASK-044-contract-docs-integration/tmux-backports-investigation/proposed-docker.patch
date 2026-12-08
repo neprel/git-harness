@@ -1,0 +1,13 @@
+--- a/works/tests/native/Dockerfile.foundation
++++ b/works/tests/native/Dockerfile.foundation
+@@ -1,6 +1,9 @@
+ # Reuse the reviewed multi-architecture Python/uv base from TASK-011.
+ FROM ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+-RUN apt-get update && apt-get install --no-install-recommends --yes git strace tmux openssl && rm -rf /var/lib/apt/lists/*
++RUN printf '%s\n' 'deb https://deb.debian.org/debian bookworm-backports main' > /etc/apt/sources.list.d/bookworm-backports.list \
++    && apt-get update \
++    && apt-get install --no-install-recommends --yes git strace tmux/bookworm-backports openssl \
++    && rm -rf /var/lib/apt/lists/*
+ WORKDIR /workspace/works
+ # The existing setup-uv action supplies the already pinned 0.13.0 tools for
+ # this runner's architecture. The inherited base tool is not used.

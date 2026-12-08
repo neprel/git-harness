@@ -1,0 +1,26 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following package was automatically installed and is no longer required:
+  libutempter0
+Use 'apt autoremove' to remove it.
+The following additional packages will be installed:
+  libjemalloc2
+The following NEW packages will be installed:
+  libjemalloc2
+The following packages will be upgraded:
+  tmux
+debconf: delaying package configuration, since apt-utils is not installed
+1 upgraded, 1 newly installed, 0 to remove and 27 not upgraded.
+Need to get 0 B/668 kB of archives.
+After this operation, 794 kB of additional disk space will be used.
+Selecting previously unselected package libjemalloc2:arm64.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 9919 files and directories currently installed.)
+Preparing to unpack .../libjemalloc2_5.3.0-1_arm64.deb ...
+Unpacking libjemalloc2:arm64 (5.3.0-1) ...
+Preparing to unpack .../tmux_3.5a-2~bpo12+1_arm64.deb ...
+Unpacking tmux (3.5a-2~bpo12+1) over (3.3a-3) ...
+Setting up libjemalloc2:arm64 (5.3.0-1) ...
+Setting up tmux (3.5a-2~bpo12+1) ...
+Processing triggers for debianutils (5.7-0.5~deb12u1) ...
+Processing triggers for libc-bin (2.36-9+deb12u13) ...

@@ -1,0 +1,40 @@
+{"loopback": "connected", "child_denials": {"ipv4": 101, "ipv6": 101, "dns": 101}}
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________ test_one_core_cycle_loads_context_and_appends_at_each_switch _________
+
+request = <FixtureRequest for <Function test_one_core_cycle_loads_context_and_appends_at_each_switch>>
+tmp_path = PosixPath('/tmp/native-tests-f_qtg0pq/test_one_core_cycle_loads_cont0')
+
+    def test_one_core_cycle_loads_context_and_appends_at_each_switch(request, tmp_path):
+>       exercise(request, tmp_path)
+
+/workspace/works/tests/native/test_cross_harness_cycle.py:204: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/workspace/works/tests/native/test_cross_harness_cycle.py:154: in exercise
+    state = json.loads((evidence / "controller.json").read_text())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/gh-cycle-_ic_s7gk/controlled/controller.json')
+mode = 'r', buffering = -1, encoding = 'locale', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/gh-cycle-_ic_s7gk/controlled/controller.json'
+
+/usr/local/lib/python3.12/pathlib.py:1013: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch
+1 failed in 2.34s

@@ -1,0 +1,177 @@
+{
+  "tests": 1,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "failure_facts": [
+    {
+      "case": "shared-cycle",
+      "error_type": "ObservationComplete",
+      "frames": [],
+      "stage": "starting",
+      "error_line": 570,
+      "controller_exit": 1,
+      "audited_exit": null,
+      "closing_worker": {},
+      "observation": {
+        "cycle_phases": 5,
+        "wait_call_line": 744,
+        "provider_rejections": 0,
+        "forced_cleanup": true,
+        "provider_main": 3,
+        "provider_aux": 0
+      },
+      "cycle_details": {
+        "cached_state": true,
+        "last_frame": {
+          "harness": "antigravity",
+          "sha256": "6a765566555bd1bdb3ce49b288d7eb32f097720d0eb188d2c298f50a0d8d9e55",
+          "rows": [
+            "warning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.",
+            "warning: Destination projection reports losses; canonical originals remain available.",
+            "",
+            "      \u2584\u2580\u2580\u2584        Antigravity CLI 1.5.26",
+            "     \u2580\u2580\u2580\u2580\u2580\u2580       Gemini API key",
+            "    \u2580\u2580\u2580\u2580\u2580\u2580\u2580\u2580      Gemini 3.1 Pro (Low)",
+            "   \u2584\u2580\u2580    \u2580\u2580\u2584     [fixture project]",
+            "  \u2584\u2580\u2580      \u2580\u2580\u2584",
+            "",
+            "\u26a0 Invalid Project",
+            "  \u23bf  The project associated with this conversation is no longer valid.",
+            "     Use /fork to continue in a new project.",
+            "",
+            "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+            "> TASK015_USER_C0_\u4e16\u754c",
+            "  repeated \u03bb\ud83d\ude42",
+            "",
+            "  TASK015_ASSISTANT_C0_\u4e16\u754c",
+            "",
+            "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+            "> TASK015_USER_C1_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+            "",
+            "  TASK015_ASSISTANT_C1_\u4e16\u754c",
+            "",
+            "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+            "> TASK015_USER_C2_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+            "",
+            "  TASK015_ASSISTANT_C2_\u4e16\u754c",
+            "",
+            "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+            "> TASK015_USER_C3_\u4e16\u754c repeated \u03bb\ud83d\ude42",
+            "",
+            "  TASK015_ASSISTANT_C3_\u4e16\u754c",
+            "",
+            "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+            ">",
+            "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+            "? for shortcuts                                                                                     Gemini 3.1 Pro \u00b7 low",
+            "",
+            ""
+          ],
+          "rows_status": "available",
+          "consent_actions": [
+            "theme",
+            "terms_focus",
+            "terms_right",
+            "terms",
+            "trust"
+          ],
+          "known_labels": [
+            "?forshortcuts"
+          ]
+        },
+        "claude_empty_input": {
+          "at_empty_predicate": true,
+          "frame_sha256": "eb05204d01716b2cb0bdd9420cf21df6d9306ace7b81f32af201c9457141b3f5",
+          "frame_nonempty": true,
+          "row_count": 40,
+          "cursor_x": 2,
+          "cursor_y": 37,
+          "rows_40": true,
+          "cursor_inside": true,
+          "cursor_x_two": true,
+          "prompt_empty": true,
+          "prompt_prefix": true,
+          "upper_border": true,
+          "lower_border": true,
+          "exact_match": true
+        },
+        "last_current_error": "GitHarnessError",
+        "last_current_code": "invalid_registration",
+        "last_probe": {
+          "harness": "antigravity",
+          "available": true,
+          "activity": "idle"
+        }
+      }
+    }
+  ],
+  "observations": [],
+  "client": "codex",
+  "suite": "cycle",
+  "exit": 1,
+  "platform": "linux",
+  "architecture": "aarch64",
+  "os_release": "7.2.12-orbstack-00394-gbecdd6130068",
+  "pin": {
+    "version": "0.174.0",
+    "sha256": "33a9518a5c8a23bb9e6706f57dae81db0dd48c2f7defd024edb3e060411806f7",
+    "lock_sha256": "e12f1cb1a6768edc064748832b2fcd55393cae21859a5bec867737e1d3db02c5",
+    "source": "https://registry.npmjs.org/@openai/codex",
+    "package": "@openai/codex",
+    "platform": "linux",
+    "architecture": "aarch64"
+  },
+  "clients": {
+    "codex": {
+      "version": "0.174.0",
+      "sha256": "33a9518a5c8a23bb9e6706f57dae81db0dd48c2f7defd024edb3e060411806f7",
+      "lock_sha256": "e12f1cb1a6768edc064748832b2fcd55393cae21859a5bec867737e1d3db02c5",
+      "source": "https://registry.npmjs.org/@openai/codex",
+      "package": "@openai/codex",
+      "platform": "linux",
+      "architecture": "aarch64"
+    },
+    "claude": {
+      "version": "2.1.337",
+      "sha256": "1159d8c5981163c3c988f8f543f0314ae2decee19d9c97926bad203ce93fb5ca",
+      "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+      "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+      "package": "@anthropic-ai/claude-code",
+      "platform": "linux",
+      "architecture": "aarch64"
+    },
+    "opencode": {
+      "version": "2.4.6",
+      "sha256": "d27224c969353e8733cb246bc15ceba1f80ae9a61e9836bb051f7d9fdf3e379a",
+      "lock_sha256": "05708870aa3068748abacb6a40bcb461b273c162244a241962e3aa5b0a91a192",
+      "source": "https://registry.npmjs.org/@opencode/cli",
+      "package": "@opencode/cli",
+      "platform": "linux",
+      "architecture": "aarch64"
+    },
+    "pi": {
+      "version": "1.8.0",
+      "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+      "lock_sha256": "8bba4db4b8607da086e61712312922d2964a5a9a56812cdb57eb774fd4f71b99",
+      "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+      "package": "@earendil-works/pi-coding-agent",
+      "platform": "linux",
+      "architecture": "aarch64"
+    },
+    "antigravity": {
+      "version": "1.5.26",
+      "sha256": "f313f88961530f5fd133de30a2ae03dd490ef336ca379b00ebbacff88346eb53",
+      "archive_sha256": "75ce6c8443e8041a165dd69df590178463ed04c459d435a03f8b638e1a8561e6",
+      "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.26/agy_cli_linux_arm64.tar.gz",
+      "release_tag": "1.5.26",
+      "platform": "linux",
+      "architecture": "aarch64"
+    }
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+    "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+  }
+}

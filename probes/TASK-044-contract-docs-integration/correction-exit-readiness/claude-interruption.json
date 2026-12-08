@@ -1,0 +1,10 @@
+{
+  "diagnostic_interruption": true,
+  "reason": "verified zombie Core with parent tmux missing final wait status; no operation timeout",
+  "controller_pid": 30,
+  "controller_birth": 1796729833.96,
+  "runner_pid": 10,
+  "runner_birth": 1796729832.97,
+  "signal": 2,
+  "cycle_started": false
+}

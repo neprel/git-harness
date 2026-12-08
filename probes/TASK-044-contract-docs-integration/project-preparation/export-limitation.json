@@ -1,0 +1,13 @@
+{
+  "ordinary_symlink_control": {
+    "glob_roots": 2,
+    "resolved_unique": 1,
+    "original_len_guard_fails": true
+  },
+  "actual_export_error": {
+    "error_class": "AssertionError"
+  },
+  "actual_export_error_site": "unavailable; exporter retained class only",
+  "native_rerun": false,
+  "recovery": "original private temp and container removed; no retained detailed controller available"
+}

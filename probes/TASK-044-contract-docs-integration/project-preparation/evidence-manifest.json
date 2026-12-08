@@ -1,0 +1,21 @@
+{
+  "native_executions": 0,
+  "files": {
+    "PLAN.md": {
+      "bytes": 4676,
+      "sha256": "56e5c1c66bfe7267530484f86b734eb4e88687082261cd04b72540eab97c7c46"
+    },
+    "checks.json": {
+      "bytes": 1153,
+      "sha256": "d649bef1198bbb98639a19668a95a5170d5689f857f7ce934723b972e70cbd9f"
+    },
+    "source.json": {
+      "bytes": 65617,
+      "sha256": "63f000c171ce4a584bcccd9ff1119e678b61c81645d42204bb524ff5ebca005d"
+    },
+    "source.patch": {
+      "bytes": 12368,
+      "sha256": "b41d77cf0e3154548d5106abbe6bf0b048b7563f158b7c76ea193d5cd69248a2"
+    }
+  }
+}

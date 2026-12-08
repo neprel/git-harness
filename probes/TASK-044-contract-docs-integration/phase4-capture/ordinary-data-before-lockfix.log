@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/neprel/W/Dev/N/git-harness
+plugins: cov-7.1.0
+collected 14 items
+
+../probes/TASK-044-contract-docs-integration/phase4-capture/test_selection_capture.py . [  7%]
+............F                                                            [100%]
+
+=================================== FAILURES ===================================
+_____________ test_readonly_snapshot_includes_wal_and_refuses_busy _____________
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3946/test_readonly_snapshot_include0')
+
+    def test_readonly_snapshot_includes_wal_and_refuses_busy(tmp_path):
+        path = tmp_path / "database.db"
+        with sqlite3.connect(path) as db:
+            db.execute("PRAGMA journal_mode=WAL")
+            db.execute("CREATE TABLE controlled(value INTEGER)")
+            db.execute("INSERT INTO controlled VALUES(7)")
+            db.commit()
+            raw = capture.sqlite_snapshot(path)
+            with capture.memory_database(raw) as copied:
+                assert copied.execute("SELECT value FROM controlled").fetchone() == (7,)
+        with sqlite3.connect(path) as locked:
+>           locked.execute("PRAGMA journal_mode=DELETE")
+E           sqlite3.OperationalError: database is locked
+
+../probes/TASK-044-contract-docs-integration/phase4-capture/test_selection_capture.py:184: OperationalError
+=========================== short test summary info ============================
+FAILED ../probes/TASK-044-contract-docs-integration/phase4-capture/test_selection_capture.py::test_readonly_snapshot_includes_wal_and_refuses_busy
+========================= 1 failed, 13 passed in 0.20s =========================

@@ -1,0 +1,1 @@
+{"available": true, "final_sync_warning": false, "original_pid": 57, "outer_core_birth": 1796729834.06, "outer_core_pid": 35, "pane_exit": {"kind": "blank", "value": null}, "pane_signal": {"kind": "blank", "value": null}, "phase": "fresh", "query_stdout": "35\t1\t\t0\t3\t120\t40\t34\t\n", "time_ns": 897987408822203, "worker_stop_warning": false}

@@ -1,0 +1,15 @@
+{
+  "ordinary_controls": [
+    {
+      "raises": false,
+      "preserved_return_or_error": true,
+      "fixed_exports_only": true
+    },
+    {
+      "raises": true,
+      "preserved_return_or_error": true,
+      "fixed_exports_only": true
+    }
+  ],
+  "native_executions": 0
+}

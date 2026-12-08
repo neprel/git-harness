@@ -1,0 +1,23 @@
+{
+  "revision": "70b6c1df65713230e84943736ad4b8aa6c4a88f5",
+  "source_files_verified_against_commit_and_disk": 436,
+  "outside_product_verified": {
+    "README.md": "e0e2b158c12c6167e3b4acd711c603e740233d161093495842c48b6535016f42",
+    ".github/workflows/ci.yml": "69c0360cf3662e28963e1bc7247f223a414522dbfc730632bd442c4076689ac6"
+  },
+  "final_evidence_files_verified": 15,
+  "committed_freeze_paths": 9,
+  "portable": {
+    "tests": 5219,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "total_coverage": 90.94552471426451,
+  "branch_coverage": 85.66810344827586,
+  "installed_manifest_unchanged": 111,
+  "source_manifest": "63f000c171ce4a584bcccd9ff1119e678b61c81645d42204bb524ff5ebca005d",
+  "reviewer_native_calls": 0,
+  "hosted": "pending",
+  "amendment200f9b8b": "draft,excluded"
+}

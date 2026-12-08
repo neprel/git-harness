@@ -1,0 +1,10 @@
+{
+  "diagnostic_cleanup": true,
+  "runner_pid": 10,
+  "runner_birth": 1796735087.54,
+  "controller_pid": 23,
+  "controller_birth": 1796735089.74,
+  "runner_paused_only_to_preserve_existing_cleanup_report": true,
+  "no_native_completion_or_timeout_authority": true,
+  "time_ns": 903529247402914
+}
