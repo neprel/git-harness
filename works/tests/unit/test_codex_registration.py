@@ -417,6 +417,49 @@ def test_changed_release_and_binary_preserve_actual_startup_provenance(startup, 
     assert json.loads(native.history_context)["client_version"] == release
 
 
+def test_different_actual_executable_cannot_use_original_entry_argv(startup):
+    other = startup.executable.with_name("different-actual-executable")
+    other.write_bytes(b"different regular executable")
+    other.chmod(0o700)
+    startup.parent.exe = lambda: str(other)
+    with pytest.raises(GitHarnessError):
+        bridge.register_start(startup.request)
+    assert not list(startup.request.launch_directory.rglob("agent.json"))
+
+
+@pytest.mark.parametrize("mode", ["absolute_alias", "relative_alias", "path_alias"])
+def test_canonical_native_entry_aliases_preserve_registration(startup, mode):
+    alias = startup.request.launch_directory / "native-alias"
+    alias.symlink_to(startup.executable)
+    startup.executable.chmod(0o700)
+    entry = (
+        str(alias)
+        if mode == "absolute_alias"
+        else "./native-alias"
+        if mode == "relative_alias"
+        else "native-alias"
+    )
+    arguments = startup.parent.cmdline()
+    startup.parent.cmdline = lambda: [entry, *arguments[1:]]
+    startup.environment["PATH"] = "."
+    assert (
+        bridge.discover_start(startup.request).session.session_id
+        == startup.request.hook_payload["session_id"]
+    )
+
+
+def test_bare_native_entry_cannot_use_observer_path(startup, monkeypatch):
+    alias = startup.request.launch_directory / "native-alias"
+    alias.symlink_to(startup.executable)
+    startup.executable.chmod(0o700)
+    arguments = startup.parent.cmdline()
+    startup.parent.cmdline = lambda: ["native-alias", *arguments[1:]]
+    startup.environment.pop("PATH", None)
+    monkeypatch.setenv("PATH", str(alias.parent))
+    with pytest.raises(GitHarnessError):
+        bridge.discover_start(startup.request)
+
+
 def test_end_private_entry_reaches_both_guards(monkeypatch, capsys):
     import io
 

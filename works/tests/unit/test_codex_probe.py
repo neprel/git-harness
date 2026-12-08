@@ -239,6 +239,49 @@ def test_native_owner_is_not_inferred_from_footer_or_pane(owned, monkeypatch, ch
     assert not owned.calls
 
 
+def test_different_actual_executable_cannot_use_original_probe_entry(owned, monkeypatch):
+    original = owned.facts
+    other = original[2].with_name("different-actual-executable")
+    other.write_bytes(b"different regular executable")
+    other.chmod(0o700)
+    monkeypatch.setattr(
+        registration, "_snapshot", lambda process: (*original[:2], other, *original[3:])
+    )
+    assert probe.capture_owned(owned.request, owned.transport) is None
+    assert not owned.calls
+
+
+@pytest.mark.parametrize("mode", ["absolute_alias", "relative_alias", "path_alias"])
+def test_canonical_native_entry_aliases_preserve_private_probe(owned, monkeypatch, mode):
+    original = owned.facts
+    alias = original[4] / "native-alias"
+    alias.symlink_to(original[2])
+    original[2].chmod(0o700)
+    entry = (
+        str(alias)
+        if mode == "absolute_alias"
+        else "./native-alias"
+        if mode == "relative_alias"
+        else "native-alias"
+    )
+    environment = {**original[5], "PATH": "."}
+    changed = (*original[:3], (entry, *original[3][1:]), original[4], environment)
+    monkeypatch.setattr(registration, "_snapshot", lambda process: changed)
+    assert probe.capture_owned(owned.request, owned.transport) is not None
+
+
+def test_private_probe_cannot_fill_missing_native_path_from_observer(owned, monkeypatch):
+    original = owned.facts
+    alias = original[4] / "native-alias"
+    alias.symlink_to(original[2])
+    original[2].chmod(0o700)
+    environment = {key: value for key, value in original[5].items() if key != "PATH"}
+    changed = (*original[:3], ("native-alias", *original[3][1:]), original[4], environment)
+    monkeypatch.setattr(registration, "_snapshot", lambda process: changed)
+    monkeypatch.setenv("PATH", str(alias.parent))
+    assert probe.capture_owned(owned.request, owned.transport) is None
+
+
 def test_unknown_snapshot_is_unknown_probe(owned):
     owned.metadata["cursor_flag"] = "0"
     result = probe.probe(owned.request, owned.transport)

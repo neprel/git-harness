@@ -74,6 +74,7 @@ def _native(native, budget):
         identity != owner.process
         or uid != os.getuid()
         or cwd != native.launch_directory.resolve()
+        or not registration.entry_matches(executable, arguments, cwd, environment)
         or not any(
             registration._mode(arguments, native.session_id, source)
             for source in ("startup", "resume")

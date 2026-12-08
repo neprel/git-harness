@@ -6,6 +6,7 @@ not a conversation generation or an immutable receipt for a later SessionEnd.
 
 import os
 import platform
+import shutil
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -101,6 +102,31 @@ def _parent():
     return psutil.Process(os.getppid())
 
 
+def entry_matches(executable, arguments, cwd, environment):
+    """Bind actual kernel executable to argv's native entry, including aliases."""
+    if not arguments or not isinstance(arguments[0], str) or not arguments[0]:
+        return False
+    try:
+        entry = Path(arguments[0])
+        if not entry.is_absolute():
+            if os.path.dirname(arguments[0]):
+                entry = cwd / entry
+            else:
+                path = environment.get("PATH")
+                if not isinstance(path, str):
+                    return False
+                # Resolve relative PATH entries in the actual process cwd, never
+                # through the observer's ambient environment or launch directory.
+                search = os.pathsep.join(str(cwd / folder) for folder in path.split(os.pathsep))
+                selected = shutil.which(arguments[0], path=search)
+                if selected is None:
+                    return False
+                entry = Path(selected)
+        return entry.samefile(executable)
+    except (OSError, ValueError):
+        return False
+
+
 def _mode(arguments, sid, source):
     # Only the new/resume forms actually observed with the embedded TUI. Unknown
     # options/subcommands are not inferred to be interactive from a process name.
@@ -125,7 +151,7 @@ def _mode(arguments, sid, source):
 def _snapshot(parent):
     environment = parent.environ()
     # Retain only routing values, never native auth/config or the full environment.
-    keys = ("HOME", "CODEX_HOME", REGISTRATION, "GIT_HARNESS_DIR", "GIT_HARNESS_FILE")
+    keys = ("HOME", "CODEX_HOME", "PATH", REGISTRATION, "GIT_HARNESS_DIR", "GIT_HARNESS_FILE")
     return (
         ProcessIdentity(parent.pid, parent.create_time()),
         parent.uids().real,
@@ -156,6 +182,7 @@ def _discover(request):
         or not Path(payload["cwd"]).is_absolute()
         or Path(payload["cwd"]).resolve() != cwd
         or not _mode(arguments, sid, payload.get("source"))
+        or not entry_matches(executable, arguments, cwd, environment)
     ):
         raise uncertain()
     with _regular_file(executable):
@@ -191,7 +218,11 @@ def _discover(request):
         raise uncertain()
     if REGISTRATION in environment:
         selected_file(environment[REGISTRATION])
-    if _snapshot(parent) != snapshot or process_alive(identity) is not True:
+    if (
+        _snapshot(parent) != snapshot
+        or process_alive(identity) is not True
+        or not entry_matches(executable, arguments, cwd, environment)
+    ):
         raise uncertain()
     native = NativeSession(
         "codex", sid, cwd, history_path=path, owner=RuntimeOwner("", identity, "codex:" + sid)
