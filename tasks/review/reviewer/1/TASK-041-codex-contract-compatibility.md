@@ -55,7 +55,7 @@ private installed-wheel reproducer. Final642 focused tests and5032 portable test
 pass;18native explicitly deselected,61warnings, branch90.95%. Ruff/format32 and
 owned-path diff checks pass. Final wheel bytes match current Codex source;
 its isolated configuration/invocation receipt and initial/final portable outputs
-are preserved under [evidence](../../../probes/TASK-041-codex-contract-compatibility/README.md).
+are preserved under [evidence](../../../../probes/TASK-041-codex-contract-compatibility/README.md).
 Existing validated opaque history-context bytes remain unchanged on reads;
 fresh observations/imports retain actual release or unknown. No runtime native
 client, inference, user configuration, workflow/dependency change, publication,
@@ -77,7 +77,7 @@ works files equal the tested candidate. Rebuilt identical-source wheel passes
 private ARM config/invocation checks with0native calls. Ruff/format pass. TASK-043
 draft SHA256 remains unchanged and uncommitted. Original finding and initial
 evidence remain unchanged; this is not re-acceptance. See
-[R1 evidence](../../../probes/TASK-041-codex-contract-compatibility/correction-round1/README.md).
+[R1 evidence](../../../../probes/TASK-041-codex-contract-compatibility/correction-round1/README.md).
 Return to global review inbox for manager routing to original reviewer/1.
 
 Submitted to global review inbox under the adopted task protocol. Manager routes
@@ -118,6 +118,12 @@ Independent374 changed-path tests pass; rebuilt identical wheel passes private
 ARM config/idempotence/user content/installed invocation with zero native calls.
 Existing opaque contexts, fresh actual release metadata and codec/prefix checks
 otherwise reviewed. Latest native compatibility remains TASK-044.
-[Finding, reproducer and evidence](../../../probes/TASK-041-codex-contract-compatibility/review-round1/review.md).
+[Finding, reproducer and evidence](../../../../probes/TASK-041-codex-contract-compatibility/review-round1/review.md).
 Return corrected work to global review inbox for manager routing to reviewer/1.
 No product/config/native/Git staging/commit change by reviewer.
+
+Manager/1 routes corrected submission81ddd6fd/sourcebc11fae9 to original
+reviewer/1. Verify R1 closure, actual executable/entry identity across canonical
+and actual-process PATH aliases without observer fallback, and retained alternate
+release/build positives. Review exact corrected snapshot; uncommitted TASK-043
+provisioning WIP is excluded and unchanged. Prior source/verdicts remain intact.
