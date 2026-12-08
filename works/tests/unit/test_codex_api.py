@@ -369,6 +369,36 @@ def test_native_duplicate_id_and_release_observations_can_be_absent(workspace, c
     assert "futureField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
 
 
+def test_extra_native_queue_receipt_field_warns_without_changing_admission(capsys):
+    native = object.__new__(api.Client)
+    native.sequence = 0
+    native.thread = lambda *args: SimpleNamespace(
+        loaded=True, direct_input=True, parent_id=None, ephemeral=False, status="idle"
+    )
+    native._current = lambda: None
+    calls = []
+
+    def request(method, params):
+        calls.append(method)
+        return {
+            "queuedSubmission": {
+                "id": "controlled-receipt",
+                "input": params["input"],
+                "clientUserMessageId": params["clientUserMessageId"],
+                "futureReceiptField": "PRIVATE_NATIVE_VALUE",
+            }
+        }
+
+    native._request = request
+    assert native.queue(SID, Path.cwd(), "controlled input", "controlled-id") == api.QueueReceipt(
+        "controlled-receipt", "controlled-id"
+    )
+    assert calls == ["thread/queue/add"]
+    captured = capsys.readouterr()
+    assert not captured.out and "Codex queue" in captured.err
+    assert "futureReceiptField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
+
+
 def test_peer_identity_mismatch_refuses_before_native_rpc(server, workspace, monkeypatch):
     with server() as (path, backend, state):
         monkeypatch.setattr(

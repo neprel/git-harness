@@ -211,6 +211,7 @@ def _content(value, loss):
         if not isinstance(block, dict):
             raise HistoryConflict("Pi message block is malformed")
         if block.get("type") == "text" and isinstance(block.get("text"), str):
+            _warn_fields(block, {"type", "text", "textSignature"})
             texts.append(block["text"])
             loss("pi.native_block_metadata", len(set(block) - {"type", "text"}))
         elif block.get("type") == "image":
@@ -538,6 +539,7 @@ def decode(
                         raise HistoryConflict("Pi private reasoning block is malformed")
                     loss("pi.private_reasoning")
                 elif block.get("type") == "text" and isinstance(block.get("text"), str):
+                    _warn_fields(block, {"type", "text", "textSignature"})
                     loss("pi.native_block_metadata", len(set(block) - {"type", "text"}))
                     if block["text"]:
                         emit(

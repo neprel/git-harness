@@ -465,6 +465,7 @@ def decode(
                 if not isinstance(block, dict):
                     raise HistoryConflict("OpenCode assistant content is malformed")
                 if block.get("type") in ("text", "reasoning"):
+                    _warn_fields(block, {"type", "text", "state"})
                     if not isinstance(block.get("text"), str):
                         raise HistoryConflict("OpenCode assistant text is malformed")
                     if block["type"] == "reasoning":

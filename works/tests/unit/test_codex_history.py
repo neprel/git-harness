@@ -36,8 +36,9 @@ def pack(records):
     return ("\n".join(json.dumps(record) for record in records) + "\n").encode()
 
 
-def test_native_extra_and_missing_timestamp_warn_without_losing_history(capsys):
-    raw, sid, cwd = load("legacy.jsonl")
+@pytest.mark.parametrize("name", ["legacy.jsonl", "paginated.jsonl"])
+def test_native_extra_and_missing_timestamp_warn_without_losing_history(capsys, name):
+    raw, sid, cwd = load(name)
     before = decode(raw, sid, cwd)
     records = [json.loads(line) for line in raw.splitlines()]
     for record in records:
@@ -45,6 +46,11 @@ def test_native_extra_and_missing_timestamp_warn_without_losing_history(capsys):
         record["futureField"] = "PRIVATE_NATIVE_VALUE"
         if record["type"] != "session_meta":
             record["payload"]["futurePayloadField"] = "PRIVATE_NATIVE_VALUE"
+        payload = record["payload"]
+        for message in (payload, payload.get("item", {})):
+            for block in message.get("content", []):
+                if isinstance(block, dict):
+                    block["futureBlockField"] = "PRIVATE_NATIVE_VALUE"
     changed = pack(records)
     after = decode(changed, sid, cwd)
     assert [e.content for e in after.events] == [e.content for e in before.events]
@@ -56,6 +62,7 @@ def test_native_extra_and_missing_timestamp_warn_without_losing_history(capsys):
     assert not warning.out and "Codex read_history" in warning.err
     assert "futureField" in warning.err and "timestamp" in warning.err
     assert "futurePayloadField" in warning.err
+    assert "futureBlockField" in warning.err
     assert "PRIVATE_NATIVE_VALUE" not in warning.err
 
 

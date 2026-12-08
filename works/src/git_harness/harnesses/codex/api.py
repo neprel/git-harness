@@ -447,6 +447,7 @@ class Client:
             if not isinstance(receipt, dict):
                 print("error: Codex queue requires native field queuedSubmission", file=sys.stderr)
                 raise APIError("Codex queue receipt is absent")
+            _warn_fields(receipt, {"id", "input", "clientUserMessageId"}, operation="queue")
             for field in ("input", "id", "clientUserMessageId"):
                 if field not in receipt:
                     print(

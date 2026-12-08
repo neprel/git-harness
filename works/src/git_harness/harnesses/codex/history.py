@@ -302,6 +302,7 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
                 for block_index, block in enumerate(blocks):
                     if not isinstance(block, dict):
                         raise HistoryConflict("Codex completed message has invalid block")
+                    _warn_fields(block, {"type", "text", "image_url"})
                     if block.get("type") in {"text", "Text"}:
                         message(index, role, block.get("text"), block=block_index)
                     elif block.get("type") == "image" and role == Role.USER:
@@ -324,6 +325,10 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
                 # user/developer/system provider context or deduplicate by text.
                 # An image-only user provider message is a separate native item.
                 blocks = payload.get("content")
+                if isinstance(blocks, list):
+                    for block in blocks:
+                        if isinstance(block, dict):
+                            _warn_fields(block, {"type", "text", "image_url"})
                 if (
                     mode == "legacy"
                     and payload.get("role") == "user"

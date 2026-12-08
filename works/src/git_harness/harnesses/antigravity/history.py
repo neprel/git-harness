@@ -395,6 +395,12 @@ def _project_rows(rows, native_id, trajectory):
         if one(outer, 1, 0) != row[1] or one(outer, 4, 0) != row[2]:
             raise HistoryConflict("Antigravity row and protobuf envelope disagree")
         payload = fields(one(outer, payload_fields[row[1]], 2))
+        if row[1] == 14:
+            _warn_fields(
+                dict.fromkeys(n for n, _, _ in payload),
+                {2, 5, 9},
+                operation="read_history user-step payload",
+            )
         if row[1] == 23:
             if row[2] != 3:
                 losses["antigravity.unsuccessful_compaction"] += 1

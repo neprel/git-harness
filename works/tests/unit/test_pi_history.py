@@ -46,6 +46,9 @@ def test_native_optional_fields_warn_and_preserve_lineage(records, capsys):
         if "message" in record:
             record["message"].pop("timestamp", None)
             record["message"]["futureField"] = "PRIVATE_NATIVE_VALUE"
+            for block in record["message"].get("content", []):
+                if isinstance(block, dict) and block.get("type") == "text":
+                    block["futureBlockField"] = "PRIVATE_NATIVE_VALUE"
     after = read(records)
     assert [e.content for e in after.events] == [e.content for e in before.events]
     assert all(e.timestamp is None for e in after.events)
@@ -57,6 +60,7 @@ def test_native_optional_fields_warn_and_preserve_lineage(records, capsys):
     assert not warning.out and "Pi read_history" in warning.err
     assert "futureField" in warning.err and "timestamp" in warning.err
     assert "futureEntryField" in warning.err
+    assert "futureBlockField" in warning.err
     assert "PRIVATE_NATIVE_VALUE" not in warning.err
 
 

@@ -42,6 +42,9 @@ def test_native_optional_fields_warn_and_keep_required_messages(capsys):
     for record in value["messages"]:
         record["futureField"] = "PRIVATE_NATIVE_VALUE"
         record["time"].pop("created", None)
+        for block in record.get("content", []):
+            if isinstance(block, dict) and block.get("type") == "text":
+                block["futureBlockField"] = "PRIVATE_NATIVE_VALUE"
     after = read(value)
     assert [e.content for e in after.events] == [e.content for e in before.events]
     assert read(value, after.cursor).events == ()
@@ -52,6 +55,7 @@ def test_native_optional_fields_warn_and_keep_required_messages(capsys):
     assert not warning.out and "OpenCode read_history" in warning.err
     assert "futureField" in warning.err and "projectID" in warning.err
     assert "futureBundleField" in warning.err
+    assert "futureBlockField" in warning.err
     assert "created" in warning.err and "PRIVATE_NATIVE_VALUE" not in warning.err
 
 

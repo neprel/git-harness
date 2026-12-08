@@ -3,6 +3,7 @@
 import json
 import sqlite3
 import sys
+from contextlib import closing
 from pathlib import Path
 
 import pytest
@@ -222,6 +223,31 @@ def test_missing_native_step_payload_is_a_read_command_error():
     changed = edited(candidate(), "ALTER TABLE steps DROP COLUMN step_payload")
     with pytest.raises(HistoryConflict, match="requires native field steps.step_payload"):
         history.decode(changed, SID)
+
+
+def test_nested_native_user_payload_addition_warns_without_content_loss(capsys):
+    source = candidate()
+    before = history.decode(source, SID)
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.deserialize(source)
+        payload = db.execute("SELECT step_payload FROM steps WHERE idx=0").fetchone()[0]
+    parts = []
+    for number, kind, value in wire.fields(payload):
+        if (number, kind) == (19, 2):
+            value += wire.text_field(255, "PRIVATE_NATIVE_VALUE")
+        parts.append(
+            wire.integer_field(number, value) if kind == 0 else wire.bytes_field(number, value)
+        )
+    changed = edited(source, "UPDATE steps SET step_payload=? WHERE idx=0", (b"".join(parts),))
+    capsys.readouterr()
+    after = history.decode(changed, SID)
+    assert after.events == before.events
+    assert history.decode(changed, SID, after.cursor).events == ()
+    with pytest.raises(HistoryConflict, match="prefix"):
+        history.decode(changed, SID, before.cursor)
+    captured = capsys.readouterr()
+    assert not captured.out and "Antigravity read_history user-step payload" in captured.err
+    assert "255" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
 
 
 def test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening():
