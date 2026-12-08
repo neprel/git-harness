@@ -1,6 +1,7 @@
 """Private runtime integration: native protocol fakes and actual Python flocks."""
 
 import fcntl
+import json
 import subprocess
 import sys
 from dataclasses import replace
@@ -326,6 +327,56 @@ def test_live_history_path_precedes_native_index(native, live):
     assert result.session.history_path == native.history_path
     assert native.history_path.read_bytes() == original
     assert live.calls == ["facts", "connect", "thread", "facts", "close"]
+
+
+@pytest.mark.parametrize("changed_prefix", [False, True], ids=["delta-repeat", "changed-prefix"])
+def test_live_path_preserves_cursor_dry_run_and_prefix(native, live, monkeypatch, changed_prefix):
+    home = read_context.home(native)
+    storage._sidecar_path(home, native.session_id).unlink()
+    assert not (home / "state_5.sqlite").exists()
+    original_read = storage.read
+    before = original_read(ReadHistoryRequest(native, 1), {})
+    if changed_prefix:
+        records = [json.loads(line) for line in native.history_path.read_bytes().splitlines()]
+        records[0]["payload"]["cli_version"] = "changed-observed-release"
+        native.history_path.write_bytes(
+            b"\n".join(json.dumps(row, separators=(",", ":")).encode() for row in records) + b"\n"
+        )
+        with pytest.raises(HistoryConflict):
+            original_read(ReadHistoryRequest(native, 1, before.cursor), {})
+    else:
+        with native.history_path.open("ab") as stream:
+            stream.write(
+                (
+                    json.dumps(
+                        {
+                            "timestamp": "2026-11-27T01:00:00Z",
+                            "type": "event_msg",
+                            "payload": {"type": "agent_message", "message": "new response"},
+                        }
+                    )
+                    + "\n"
+                ).encode()
+            )
+    expected_cursor = before.cursor
+
+    def checked_read(request, environment):
+        assert request.cursor is expected_cursor and request.dry_run is True
+        assert request.session.history_path == native.history_path
+        return original_read(request, environment)
+
+    monkeypatch.setattr(storage, "read", checked_read)
+    request = ReadHistoryRequest(replace(native, history_path=None), 1, before.cursor, True)
+    if changed_prefix:
+        with pytest.raises(HistoryConflict):
+            runtime.OwnedAdapter().read_history(request)
+    else:
+        raw = native.history_path.read_bytes()
+        delta = runtime.OwnedAdapter().read_history(request)
+        assert [event.content.text for event in delta.events] == ["new response"]
+        expected_cursor = delta.cursor
+        repeated = runtime.OwnedAdapter().read_history(replace(request, cursor=delta.cursor))
+        assert not repeated.events and native.history_path.read_bytes() == raw
 
 
 @pytest.mark.parametrize(

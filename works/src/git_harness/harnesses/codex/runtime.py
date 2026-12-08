@@ -388,7 +388,7 @@ class OwnedAdapter(Adapter):
                     ):
                         raise api.APIError("Codex native history root is unavailable")
                 native = replace(native, history_path=row.path)
-                request = ReadHistoryRequest(native, budget.remaining())
+                request = replace(request, session=native, timeout=budget.remaining())
             except (
                 api.APIError,
                 GitHarnessError,
