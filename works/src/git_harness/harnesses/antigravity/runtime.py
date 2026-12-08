@@ -193,6 +193,10 @@ def _observe(payload, timeout=1.0):
                 if previous and previous["native_id"] == sid
                 else uuid.uuid4().hex
             )
+            # Keep the original v1 authority shape for this unchanged generation.
+            capture_executable = not (
+                previous and previous["generation"] == generation and "executable" not in previous
+            )
             model_id = (
                 payload["model"].get("id") if isinstance(payload.get("model"), dict) else None
             )
@@ -209,6 +213,8 @@ def _observe(payload, timeout=1.0):
                 "state": payload.get("agent_state"),
                 "model_id": model_id if isinstance(model_id, str) else None,
             }
+            if not capture_executable:
+                value.pop("executable")
             if previous and "checkpoint" in previous:
                 # First original Core authority stays immutable across same-process switches.
                 value["checkpoint"] = previous["checkpoint"]
@@ -230,6 +236,8 @@ def _observe(payload, timeout=1.0):
             "process": asdict(identity),
             "executable": str(executable),
         }
+        if not capture_executable:
+            context.pop("executable")
         owner_context = "antigravity-owned-v1:" + json.dumps(
             context, sort_keys=True, separators=(",", ":")
         )

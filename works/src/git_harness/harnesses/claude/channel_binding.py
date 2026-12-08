@@ -1,7 +1,7 @@
 """Actual direct-native parent capture and receipt-preserving endpoint publication."""
 
 import os
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
 import psutil
@@ -69,7 +69,8 @@ class Binding:
     owned: bool
     proc_start: str
     pid_domain: str
-    client_version: str | None = None
+    # Release observations do not identify the captured native parent scope.
+    client_version: str | None = field(default=None, compare=False)
 
 
 def capture(timeout):
@@ -247,7 +248,8 @@ def publish(binding, url, adapter, adapters, timeout):
                 or current.owner.process != owner.process
                 or current.owner.runtime_id != runtime
                 or current.session_id != binding.sid
-                or current.history_context != native.history_context
+                or current.launch_directory != binding.cwd
+                or read_context.home(current) != binding.home
             ):
                 raise supervisor.OwnedUnknown("Claude target belongs to another current owner")
             native = current

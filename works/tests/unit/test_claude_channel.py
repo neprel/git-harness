@@ -938,3 +938,41 @@ def test_child_waits_for_native_publication_then_closes_only_its_ingress(registe
     current = native_session(r.binding.target, read_registration(r.binding.target))
     assert current.owner == r.native.owner and current.history_context == r.native.history_context
     assert current.endpoints["url"] != r.server.url
+
+
+@pytest.mark.parametrize("release", ["new-observed-release", None])
+def test_release_observation_is_not_parent_authority_or_context_rewrite(
+    registered, monkeypatch, release
+):
+    r = registered
+    earlier = replace(r.binding, client_version="earlier-observed-release")
+    changed = replace(earlier, client_version=release)
+    monkeypatch.setattr(binding, "capture", lambda timeout: changed)
+    binding.revalidate(earlier, 2)
+    refreshed = binding.publish(changed, r.server.url, r.adapter, {"claude": r.adapter}, 2)
+    assert refreshed.owner == r.native.owner
+    assert refreshed.history_context == r.native.history_context
+
+
+@pytest.mark.parametrize("change", ["home", "cwd", "malformed"])
+def test_release_refresh_does_not_accept_wrong_or_malformed_captured_origin(
+    registered, monkeypatch, change
+):
+    r = registered
+    original = binding.native_session
+    before = r.binding.target.path.read_bytes()
+    value = json.loads(r.native.history_context)
+    if change == "malformed":
+        value["version"] = True
+    else:
+        value["home" if change == "home" else "launch_directory"] = "/wrong-origin"
+
+    def altered(*args, **kwargs):
+        return replace(original(*args, **kwargs), history_context=json.dumps(value))
+
+    monkeypatch.setattr(binding, "native_session", altered)
+    changed = replace(r.binding, client_version="new-observed-release")
+    monkeypatch.setattr(binding, "capture", lambda timeout: changed)
+    with pytest.raises((GitHarnessError, supervisor.OwnedUnknown)):
+        binding.publish(changed, r.server.url, r.adapter, {"claude": r.adapter}, 2)
+    assert r.binding.target.path.read_bytes() == before

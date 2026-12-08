@@ -1087,3 +1087,34 @@ def test_prior_runtime_context_remains_readable_without_fabricated_entry_data(so
     source.parent.create_time = lambda: 99.0
     with pytest.raises(HistoryConflict):
         runtime.current(old, 1)
+
+
+def test_old_v1_owner_survives_repeated_native_callbacks_and_core_registration(source, monkeypatch):
+    from git_harness import session as core
+
+    monkeypatch.setattr(core, "process_alive", lambda identity: True)
+    observed = runtime.observe(source.payload).session
+    value = runtime.context(observed)
+    value.pop("executable")
+    old = replace(
+        observed,
+        owner=replace(
+            observed.owner,
+            runtime_id="antigravity-owned-v1:"
+            + json.dumps(value, sort_keys=True, separators=(",", ":")),
+        ),
+    )
+    path = Path(value["view"])
+    view = json.loads(path.read_text())
+    view.pop("executable")
+    path.write_text(json.dumps(view))
+    target = core.Target(Path(value["target"]), source.work)
+    first = core.register(target, old, Adapter(), 2)
+    for _ in range(2):
+        source.callback[0] += 1
+        fresh = runtime.observe(source.payload).session
+        assert fresh.owner.runtime_id == old.owner.runtime_id
+        assert "executable" not in json.loads(path.read_text())
+        data = core.register(target, fresh, Adapter(), 2)
+        assert data["agent_id"] == first["agent_id"]
+        assert core.native_session(target, data).owner.runtime_id == old.owner.runtime_id
