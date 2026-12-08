@@ -1,0 +1,28 @@
+{
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "failure_facts": [],
+  "observations": [],
+  "client": "pi",
+  "suite": "acceptance",
+  "exit": 0,
+  "platform": "linux",
+  "architecture": "aarch64",
+  "os_release": "7.2.12-orbstack-00394-gbecdd6130068",
+  "pin": {
+    "version": "1.8.0",
+    "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+    "lock_sha256": "8bba4db4b8607da086e61712312922d2964a5a9a56812cdb57eb774fd4f71b99",
+    "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+    "package": "@earendil-works/pi-coding-agent",
+    "platform": "linux",
+    "architecture": "aarch64"
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+    "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+  }
+}

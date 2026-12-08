@@ -1,0 +1,69 @@
+{"loopback": "connected", "child_denials": {"ipv4": 101, "ipv6": 101, "dns": 101}}
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+___________________________ test_owned_core_ordinary ___________________________
+
+request = <FixtureRequest for <Function test_owned_core_ordinary>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffff8340e9f0>
+tmp_path = PosixPath('/tmp/native-tests-c40kgxw5/test_owned_core_ordinary0')
+
+    def test_owned_core_ordinary(request, monkeypatch, tmp_path):
+        with tempfile.TemporaryDirectory(prefix="gh-claude-suite-", dir="/tmp") as directory:
+            report = exercise(
+                request, monkeypatch, tmp_path / "claude-evidence", Path(directory) / "native"
+            )
+>       assert report["result"] == "passed", report
+E       AssertionError: {'scope': 'actual installed public Core; fresh one user turn/title auxiliary, cold resume/clear/finalization', 'audite...foreground_limit': 2, 'current_runtime_origin': '/workspace/works/.venv/lib/python3.12/site-packages/git_harness', ...}
+E       assert 'failed' == 'passed'
+E         
+E         - passed
+E         + failed
+
+/workspace/works/tests/native/test_claude.py:18: AssertionError
+__________________________ test_channels_existing_tui __________________________
+
+request = <FixtureRequest for <Function test_channels_existing_tui>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffff83413fe0>
+tmp_path = PosixPath('/tmp/native-tests-c40kgxw5/test_channels_existing_tui0')
+
+    def test_channels_existing_tui(request, monkeypatch, tmp_path):
+        from tests.native.claude.channel_capsule import exercise
+    
+        with tempfile.TemporaryDirectory(prefix="gh-claude-channel-", dir="/tmp") as directory:
+            report = exercise(
+                request, monkeypatch, tmp_path / "channels-evidence", Path(directory) / "native"
+            )
+>       assert report["result"] == "passed", report
+E       AssertionError: {'scope': 'ordinary explicit-opt-in Channels; one MAIN and original timer', 'native_foreground_limit': 1, 'workers_limit': 1, 'timers_limit': 1, ...}
+E       assert 'failed' == 'passed'
+E         
+E         - passed
+E         + failed
+
+/workspace/works/tests/native/test_claude.py:51: AssertionError
+__________________________ test_imported_core_context __________________________
+
+request = <FixtureRequest for <Function test_imported_core_context>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffff8340da30>
+tmp_path = PosixPath('/tmp/native-tests-c40kgxw5/test_imported_core_context0')
+
+    def test_imported_core_context(request, monkeypatch, tmp_path):
+        from tests.native.claude.import_capsule import exercise
+    
+        with tempfile.TemporaryDirectory(prefix="gh-claude-import-", dir="/tmp") as directory:
+            report = exercise(
+                request, monkeypatch, tmp_path / "claude-import-evidence", Path(directory) / "native"
+            )
+>       assert report["result"] == "passed", report
+E       AssertionError: {'scope': 'actual installed public Core; imported context and one user turn/optional title, common admission/reuse and...foreground_limit': 1, 'current_runtime_origin': '/workspace/works/.venv/lib/python3.12/site-packages/git_harness', ...}
+E       assert 'failed' == 'passed'
+E         
+E         - passed
+E         + failed
+
+/workspace/works/tests/native/test_claude.py:33: AssertionError
+=========================== short test summary info ============================
+FAILED tests/native/test_claude.py::test_owned_core_ordinary - AssertionError...
+FAILED tests/native/test_claude.py::test_channels_existing_tui - AssertionErr...
+FAILED tests/native/test_claude.py::test_imported_core_context - AssertionErr...
+3 failed in 39.02s

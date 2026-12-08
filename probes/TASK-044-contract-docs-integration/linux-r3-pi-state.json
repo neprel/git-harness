@@ -1,0 +1,10 @@
+{
+  "controller_pid": 24,
+  "birth": 1796721753.94,
+  "evidence_files": [
+    "runtime.json",
+    "installed-core.trace"
+  ],
+  "provider_count": null,
+  "registration_files": []
+}

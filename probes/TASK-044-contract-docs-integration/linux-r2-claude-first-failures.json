@@ -1,0 +1,66 @@
+[
+  {
+    "file": "/tmp/native-tests-9d6j1460/test_owned_core_ordinary0/native-failure.json",
+    "facts": {
+      "case": "claude-ordinary",
+      "error_type": "RuntimeError",
+      "frames": [],
+      "stage": null,
+      "error_line": 567,
+      "controller_exit": null,
+      "audited_exit": 1,
+      "error_file": "controller.py",
+      "closing_worker": {},
+      "observation": {
+        "theme_visible": false,
+        "key_confirmation_visible": false,
+        "security_visible": false,
+        "trust_visible": false,
+        "shortcuts_visible": false,
+        "theme_action_sent": true,
+        "key_action_sent": true,
+        "trust_action_sent": true,
+        "optional_mcp_declined": false,
+        "pane_dead": false,
+        "visible_characters": 422,
+        "screen_rows": 40,
+        "screen_width": 120,
+        "screen_height": 40,
+        "screen_cursor_x": 2,
+        "screen_cursor_y": 37,
+        "composer_upper_border": true,
+        "composer_empty_prompt": true,
+        "composer_lower_border": true,
+        "composer_known_footer": true,
+        "composer_footer_characters": 28,
+        "probe_available": true,
+        "probe_unknown": false,
+        "probe_safe_terminal": true,
+        "probe_foreground": true,
+        "probe_geometry_valid": true,
+        "probe_before_present": true,
+        "probe_endpoint_present": true,
+        "probe_geometry_present": true,
+        "probe_visible_present": true,
+        "probe_frames_equal": true,
+        "probe_geometry_equal": true,
+        "probe_native_observations_equal": true
+      }
+    }
+  },
+  {
+    "file": "/tmp/native-tests-9d6j1460/test_channels_existing_tui0/native-failure.json",
+    "facts": {
+      "case": "claude-channels",
+      "error_type": "FileNotFoundError",
+      "frames": [],
+      "stage": null,
+      "error_line": 1013,
+      "controller_exit": 1,
+      "audited_exit": null,
+      "error_file": "pathlib.py",
+      "closing_worker": {},
+      "observation": {}
+    }
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "image": "git-harness-task044-latest:r1",
+  "image_id": "sha256:df3774a20fb96f66b79906ca5c91e8b7b58de37e5dcacb27509e210dca84312f",
+  "os": "linux",
+  "architecture": "arm64",
+  "created": "2026-12-08T11:45:37.781510997+03:00",
+  "source_manifest": "linux-r1-source.json",
+  "actual_clients": {
+    "codex": "0.174.0",
+    "claude": "2.1.337",
+    "opencode": "2.4.6",
+    "pi": "1.8.0",
+    "antigravity": "1.5.26"
+  },
+  "artifact_integrity_verified": true,
+  "installed_origin_verified": true,
+  "job_token_absent_from_image_environment_and_files": true,
+  "native_client_invocations": 0
+}

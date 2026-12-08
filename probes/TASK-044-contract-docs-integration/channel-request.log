@@ -1,0 +1,29 @@
+/tmp/channel-request-entry.py:18: SyntaxWarning: invalid escape sequence '\s'
+  facts["blocks"].append({"type": block.get("type") if isinstance(block, dict) else None, "prefix_matches": [i for i,prefix in enumerate(self.server.wire["main_context_prefixes"]) if text.startswith(prefix)], "exact_envelope": text == ENVELOPE, "payload_count": text.count(PAYLOAD), "masked_channel_wrapper": masked if text.count(PAYLOAD) == 1 and len(masked) < 2048 and re.fullmatch(r'[\s<>/="A-Za-z0-9:_-]+', masked) else None, "unrecognized_native_heading": text.splitlines()[1][:80] if text.startswith("<system-reminder>") and not any(text.startswith(prefix) for prefix in self.server.wire["main_context_prefixes"]) and len(text.splitlines()) > 1 else None})
+{"loopback": "connected", "child_denials": {"ipv4": 101, "ipv6": 101, "dns": 101}}
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________________________ test_channels_existing_tui __________________________
+
+request = <FixtureRequest for <Function test_channels_existing_tui>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffffa8aeb050>
+tmp_path = PosixPath('/tmp/native-tests-mi1zcalx/test_channels_existing_tui0')
+
+    def test_channels_existing_tui(request, monkeypatch, tmp_path):
+        from tests.native.claude.channel_capsule import exercise
+    
+        with tempfile.TemporaryDirectory(prefix="gh-claude-channel-", dir="/tmp") as directory:
+            report = exercise(
+                request, monkeypatch, tmp_path / "channels-evidence", Path(directory) / "native"
+            )
+>       assert report["result"] == "passed", report
+E       AssertionError: {'scope': 'ordinary explicit-opt-in Channels; one MAIN and original timer', 'native_foreground_limit': 1, 'workers_limit': 1, 'timers_limit': 1, ...}
+E       assert 'failed' == 'passed'
+E         
+E         - passed
+E         + failed
+
+/workspace/works/tests/native/test_claude.py:51: AssertionError
+=========================== short test summary info ============================
+FAILED tests/native/test_claude.py::test_channels_existing_tui - AssertionErr...
+1 failed in 16.96s

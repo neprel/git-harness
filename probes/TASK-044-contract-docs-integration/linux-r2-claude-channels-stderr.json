@@ -1,0 +1,17 @@
+{
+  "frames": [
+    {
+      "file": "channel_controller.py",
+      "line": 1034,
+      "function": "<module>"
+    },
+    {
+      "file": "channel_controller.py",
+      "line": 866,
+      "function": "run"
+    }
+  ],
+  "error_types": [
+    "AssertionError"
+  ]
+}

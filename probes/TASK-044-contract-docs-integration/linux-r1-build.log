@@ -1,0 +1,242 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.foundation
+#1 transferring dockerfile: 1.20kB done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+#2 DONE 0.9s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 143B done
+#3 DONE 0.1s
+
+#4 [stage-0 1/9] FROM ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+#4 resolve ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58 0.0s done
+#4 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 42.46MB 0.2s done
+#5 DONE 0.2s
+
+#6 [stage-0 2/9] RUN apt-get update && apt-get install --no-install-recommends --yes git strace tmux openssl && rm -rf /var/lib/apt/lists/*
+#6 0.265 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#6 0.292 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#6 0.307 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#6 0.325 Get:4 http://deb.debian.org/debian bookworm/main arm64 Packages [8689 kB]
+#6 1.042 Get:5 http://deb.debian.org/debian bookworm-updates/main arm64 Packages [6936 B]
+#6 1.050 Get:6 http://deb.debian.org/debian-security bookworm-security/main arm64 Packages [388 kB]
+#6 1.702 Fetched 9326 kB in 1s (6235 kB/s)
+#6 1.702 Reading package lists...
+#6 1.959 Reading package lists...
+#6 2.200 Building dependency tree...
+#6 2.263 Reading state information...
+#6 2.335 The following additional packages will be installed:
+#6 2.335   git-man libbrotli1 libcurl3-gnutls liberror-perl libevent-core-2.1-7
+#6 2.335   libexpat1 libgdbm-compat4 libldap-2.5-0 libnghttp2-14 libperl5.36 libpsl5
+#6 2.335   librtmp1 libsasl2-2 libsasl2-modules-db libssh2-1 libssl3 libutempter0 perl
+#6 2.335   perl-base perl-modules-5.36
+#6 2.336 Suggested packages:
+#6 2.336   gettext-base git-daemon-run | git-daemon-sysvinit git-doc git-email git-gui
+#6 2.336   gitk gitweb git-cvs git-mediawiki git-svn sensible-utils perl-doc
+#6 2.336   libterm-readline-gnu-perl | libterm-readline-perl-perl make
+#6 2.336   libtap-harness-archive-perl
+#6 2.336 Recommended packages:
+#6 2.336   patch less ssh-client libldap-common publicsuffix libsasl2-modules
+#6 2.396 The following NEW packages will be installed:
+#6 2.396   git git-man libbrotli1 libcurl3-gnutls liberror-perl libevent-core-2.1-7
+#6 2.396   libexpat1 libgdbm-compat4 libldap-2.5-0 libnghttp2-14 libperl5.36 libpsl5
+#6 2.397   librtmp1 libsasl2-2 libsasl2-modules-db libssh2-1 libutempter0 perl
+#6 2.397   perl-modules-5.36 strace tmux
+#6 2.397 The following packages will be upgraded:
+#6 2.397   libssl3 openssl perl-base
+#6 2.427 3 upgraded, 21 newly installed, 0 to remove and 27 not upgraded.
+#6 2.427 Need to get 24.1 MB of archives.
+#6 2.427 After this operation, 107 MB of additional disk space will be used.
+#6 2.427 Get:1 http://deb.debian.org/debian-security bookworm-security/main arm64 perl-base arm64 5.36.0-7+deb12u4 [1478 kB]
+#6 2.530 Get:2 http://deb.debian.org/debian-security bookworm-security/main arm64 perl-modules-5.36 all 5.36.0-7+deb12u4 [2817 kB]
+#6 2.693 Get:3 http://deb.debian.org/debian bookworm/main arm64 libgdbm-compat4 arm64 1.23-3 [48.0 kB]
+#6 2.694 Get:4 http://deb.debian.org/debian-security bookworm-security/main arm64 libperl5.36 arm64 5.36.0-7+deb12u4 [4002 kB]
+#6 3.003 Get:5 http://deb.debian.org/debian-security bookworm-security/main arm64 perl arm64 5.36.0-7+deb12u4 [239 kB]
+#6 3.028 Get:6 http://deb.debian.org/debian-security bookworm-security/main arm64 libbrotli1 arm64 1.0.9-2+deb12u1 [267 kB]
+#6 3.043 Get:7 http://deb.debian.org/debian-security bookworm-security/main arm64 libsasl2-modules-db arm64 2.1.28+dfsg-10+deb12u1 [21.0 kB]
+#6 3.045 Get:8 http://deb.debian.org/debian-security bookworm-security/main arm64 libsasl2-2 arm64 2.1.28+dfsg-10+deb12u1 [58.3 kB]
+#6 3.051 Get:9 http://deb.debian.org/debian bookworm/main arm64 libldap-2.5-0 arm64 2.5.13+dfsg-5 [171 kB]
+#6 3.062 Get:10 http://deb.debian.org/debian bookworm/main arm64 libnghttp2-14 arm64 1.52.0-1+deb12u3 [69.0 kB]
+#6 3.067 Get:11 http://deb.debian.org/debian bookworm/main arm64 libpsl5 arm64 0.21.2-1 [58.6 kB]
+#6 3.071 Get:12 http://deb.debian.org/debian bookworm/main arm64 librtmp1 arm64 2.4+20151223.gitfa8646d.1-2+b2 [59.4 kB]
+#6 3.083 Get:13 http://deb.debian.org/debian-security bookworm-security/main arm64 libssl3 arm64 3.0.22-1~deb12u2 [1829 kB]
+#6 3.224 Get:14 http://deb.debian.org/debian-security bookworm-security/main arm64 libssh2-1 arm64 1.10.0-3+deb12u1 [169 kB]
+#6 3.243 Get:15 http://deb.debian.org/debian bookworm/main arm64 libcurl3-gnutls arm64 7.88.1-10+deb12u15 [362 kB]
+#6 3.263 Get:16 http://deb.debian.org/debian-security bookworm-security/main arm64 libexpat1 arm64 2.5.0-1+deb12u5 [91.7 kB]
+#6 3.268 Get:17 http://deb.debian.org/debian bookworm/main arm64 liberror-perl all 0.17029-2 [29.0 kB]
+#6 3.271 Get:18 http://deb.debian.org/debian bookworm/main arm64 git-man all 1:2.39.5-0+deb12u3 [2053 kB]
+#6 3.398 Get:19 http://deb.debian.org/debian bookworm/main arm64 git arm64 1:2.39.5-0+deb12u3 [7153 kB]
+#6 3.833 Get:20 http://deb.debian.org/debian-security bookworm-security/main arm64 libevent-core-2.1-7 arm64 2.1.12-stable-8+deb12u1 [124 kB]
+#6 3.836 Get:21 http://deb.debian.org/debian bookworm/main arm64 libutempter0 arm64 1.2.1-3 [8964 B]
+#6 3.839 Get:22 http://deb.debian.org/debian-security bookworm-security/main arm64 openssl arm64 3.0.22-1~deb12u2 [1410 kB]
+#6 3.948 Get:23 http://deb.debian.org/debian bookworm/main arm64 strace arm64 6.1-0.1 [1193 kB]
+#6 4.016 Get:24 http://deb.debian.org/debian bookworm/main arm64 tmux arm64 3.3a-3 [419 kB]
+#6 4.154 debconf: delaying package configuration, since apt-utils is not installed
+#6 4.163 Fetched 24.1 MB in 2s (14.8 MB/s)
+#6 4.197 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6689 files and directories currently installed.)
+#6 4.212 Preparing to unpack .../perl-base_5.36.0-7+deb12u4_arm64.deb ...
+#6 4.251 Unpacking perl-base (5.36.0-7+deb12u4) over (5.36.0-7+deb12u3) ...
+#6 4.511 Setting up perl-base (5.36.0-7+deb12u4) ...
+#6 4.535 Selecting previously unselected package perl-modules-5.36.
+#6 4.535 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6690 files and directories currently installed.)
+#6 4.538 Preparing to unpack .../00-perl-modules-5.36_5.36.0-7+deb12u4_all.deb ...
+#6 4.540 Unpacking perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#6 4.741 Selecting previously unselected package libgdbm-compat4:arm64.
+#6 4.742 Preparing to unpack .../01-libgdbm-compat4_1.23-3_arm64.deb ...
+#6 4.746 Unpacking libgdbm-compat4:arm64 (1.23-3) ...
+#6 4.762 Selecting previously unselected package libperl5.36:arm64.
+#6 4.762 Preparing to unpack .../02-libperl5.36_5.36.0-7+deb12u4_arm64.deb ...
+#6 4.764 Unpacking libperl5.36:arm64 (5.36.0-7+deb12u4) ...
+#6 5.007 Selecting previously unselected package perl.
+#6 5.008 Preparing to unpack .../03-perl_5.36.0-7+deb12u4_arm64.deb ...
+#6 5.011 Unpacking perl (5.36.0-7+deb12u4) ...
+#6 5.037 Selecting previously unselected package libbrotli1:arm64.
+#6 5.038 Preparing to unpack .../04-libbrotli1_1.0.9-2+deb12u1_arm64.deb ...
+#6 5.039 Unpacking libbrotli1:arm64 (1.0.9-2+deb12u1) ...
+#6 5.065 Selecting previously unselected package libsasl2-modules-db:arm64.
+#6 5.066 Preparing to unpack .../05-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_arm64.deb ...
+#6 5.067 Unpacking libsasl2-modules-db:arm64 (2.1.28+dfsg-10+deb12u1) ...
+#6 5.080 Selecting previously unselected package libsasl2-2:arm64.
+#6 5.081 Preparing to unpack .../06-libsasl2-2_2.1.28+dfsg-10+deb12u1_arm64.deb ...
+#6 5.082 Unpacking libsasl2-2:arm64 (2.1.28+dfsg-10+deb12u1) ...
+#6 5.098 Selecting previously unselected package libldap-2.5-0:arm64.
+#6 5.098 Preparing to unpack .../07-libldap-2.5-0_2.5.13+dfsg-5_arm64.deb ...
+#6 5.100 Unpacking libldap-2.5-0:arm64 (2.5.13+dfsg-5) ...
+#6 5.122 Selecting previously unselected package libnghttp2-14:arm64.
+#6 5.123 Preparing to unpack .../08-libnghttp2-14_1.52.0-1+deb12u3_arm64.deb ...
+#6 5.126 Unpacking libnghttp2-14:arm64 (1.52.0-1+deb12u3) ...
+#6 5.143 Selecting previously unselected package libpsl5:arm64.
+#6 5.143 Preparing to unpack .../09-libpsl5_0.21.2-1_arm64.deb ...
+#6 5.145 Unpacking libpsl5:arm64 (0.21.2-1) ...
+#6 5.160 Selecting previously unselected package librtmp1:arm64.
+#6 5.161 Preparing to unpack .../10-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_arm64.deb ...
+#6 5.162 Unpacking librtmp1:arm64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#6 5.188 Preparing to unpack .../11-libssl3_3.0.22-1~deb12u2_arm64.deb ...
+#6 5.192 Unpacking libssl3:arm64 (3.0.22-1~deb12u2) over (3.0.18-1~deb12u2) ...
+#6 5.292 Selecting previously unselected package libssh2-1:arm64.
+#6 5.293 Preparing to unpack .../12-libssh2-1_1.10.0-3+deb12u1_arm64.deb ...
+#6 5.294 Unpacking libssh2-1:arm64 (1.10.0-3+deb12u1) ...
+#6 5.315 Selecting previously unselected package libcurl3-gnutls:arm64.
+#6 5.316 Preparing to unpack .../13-libcurl3-gnutls_7.88.1-10+deb12u15_arm64.deb ...
+#6 5.318 Unpacking libcurl3-gnutls:arm64 (7.88.1-10+deb12u15) ...
+#6 5.347 Selecting previously unselected package libexpat1:arm64.
+#6 5.347 Preparing to unpack .../14-libexpat1_2.5.0-1+deb12u5_arm64.deb ...
+#6 5.349 Unpacking libexpat1:arm64 (2.5.0-1+deb12u5) ...
+#6 5.363 Selecting previously unselected package liberror-perl.
+#6 5.364 Preparing to unpack .../15-liberror-perl_0.17029-2_all.deb ...
+#6 5.366 Unpacking liberror-perl (0.17029-2) ...
+#6 5.379 Selecting previously unselected package git-man.
+#6 5.380 Preparing to unpack .../16-git-man_1%3a2.39.5-0+deb12u3_all.deb ...
+#6 5.381 Unpacking git-man (1:2.39.5-0+deb12u3) ...
+#6 5.451 Selecting previously unselected package git.
+#6 5.452 Preparing to unpack .../17-git_1%3a2.39.5-0+deb12u3_arm64.deb ...
+#6 5.456 Unpacking git (1:2.39.5-0+deb12u3) ...
+#6 5.699 Selecting previously unselected package libevent-core-2.1-7:arm64.
+#6 5.701 Preparing to unpack .../18-libevent-core-2.1-7_2.1.12-stable-8+deb12u1_arm64.deb ...
+#6 5.703 Unpacking libevent-core-2.1-7:arm64 (2.1.12-stable-8+deb12u1) ...
+#6 5.724 Selecting previously unselected package libutempter0:arm64.
+#6 5.725 Preparing to unpack .../19-libutempter0_1.2.1-3_arm64.deb ...
+#6 5.727 Unpacking libutempter0:arm64 (1.2.1-3) ...
+#6 5.743 Preparing to unpack .../20-openssl_3.0.22-1~deb12u2_arm64.deb ...
+#6 5.748 Unpacking openssl (3.0.22-1~deb12u2) over (3.0.18-1~deb12u2) ...
+#6 5.829 Selecting previously unselected package strace.
+#6 5.831 Preparing to unpack .../21-strace_6.1-0.1_arm64.deb ...
+#6 5.832 Unpacking strace (6.1-0.1) ...
+#6 5.869 Selecting previously unselected package tmux.
+#6 5.870 Preparing to unpack .../22-tmux_3.3a-3_arm64.deb ...
+#6 5.872 Unpacking tmux (3.3a-3) ...
+#6 5.906 Setting up libexpat1:arm64 (2.5.0-1+deb12u5) ...
+#6 5.911 Setting up libpsl5:arm64 (0.21.2-1) ...
+#6 5.916 Setting up libbrotli1:arm64 (1.0.9-2+deb12u1) ...
+#6 5.921 Setting up libssl3:arm64 (3.0.22-1~deb12u2) ...
+#6 5.925 Setting up libnghttp2-14:arm64 (1.52.0-1+deb12u3) ...
+#6 5.931 Setting up libsasl2-modules-db:arm64 (2.1.28+dfsg-10+deb12u1) ...
+#6 5.936 Setting up perl-modules-5.36 (5.36.0-7+deb12u4) ...
+#6 5.944 Setting up librtmp1:arm64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+#6 5.949 Setting up strace (6.1-0.1) ...
+#6 5.954 Setting up libevent-core-2.1-7:arm64 (2.1.12-stable-8+deb12u1) ...
+#6 5.960 Setting up libgdbm-compat4:arm64 (1.23-3) ...
+#6 5.965 Setting up libsasl2-2:arm64 (2.1.28+dfsg-10+deb12u1) ...
+#6 5.972 Setting up libutempter0:arm64 (1.2.1-3) ...
+#6 5.976 Setting up git-man (1:2.39.5-0+deb12u3) ...
+#6 5.981 Setting up libssh2-1:arm64 (1.10.0-3+deb12u1) ...
+#6 5.985 Setting up openssl (3.0.22-1~deb12u2) ...
+#6 5.999 Setting up tmux (3.3a-3) ...
+#6 6.017 Setting up libperl5.36:arm64 (5.36.0-7+deb12u4) ...
+#6 6.021 Setting up libldap-2.5-0:arm64 (2.5.13+dfsg-5) ...
+#6 6.025 Setting up perl (5.36.0-7+deb12u4) ...
+#6 6.033 Setting up libcurl3-gnutls:arm64 (7.88.1-10+deb12u15) ...
+#6 6.037 Setting up liberror-perl (0.17029-2) ...
+#6 6.040 Setting up git (1:2.39.5-0+deb12u3) ...
+#6 6.047 Processing triggers for libc-bin (2.36-9+deb12u13) ...
+#6 DONE 6.4s
+
+#7 [stage-0 3/9] WORKDIR /workspace/works
+#7 DONE 0.0s
+
+#8 [stage-0 4/9] COPY .native-tools/uv .native-tools/uvx /usr/local/bin/
+#8 DONE 0.1s
+
+#9 [stage-0 5/9] RUN python -c "import subprocess; assert subprocess.check_output(['uv', '--version'], text=True).split()[:2] == ['uv', '0.13.0']"
+#9 DONE 0.2s
+
+#10 [stage-0 6/9] COPY . /workspace/works
+#10 DONE 0.1s
+
+#11 [stage-0 7/9] RUN uv sync --locked --dev --no-install-project
+#11 0.133 Using CPython 3.12.12 interpreter at: /usr/local/bin/python3
+#11 0.133 Creating virtual environment at: .venv
+#11 0.134 Resolved 16 packages in 0.62ms
+#11 0.270 Downloading ruff (9.8MiB)
+#11 0.271 Downloading pygments (1.2MiB)
+#11 0.368  Downloaded pygments
+#11 0.867  Downloaded ruff
+#11 0.867 Prepared 14 packages in 732ms
+#11 0.928 Installed 14 packages in 60ms
+#11 0.928  + coverage==7.17.5
+#11 0.929  + croniter==7.0.0
+#11 0.929  + iniconfig==2.3.1
+#11 0.929  + packaging==26.4
+#11 0.929  + pluggy==1.7.0
+#11 0.929  + psutil==7.2.2
+#11 0.929  + pygments==2.21.0
+#11 0.929  + pytest==9.2.0
+#11 0.929  + pytest-cov==7.1.0
+#11 0.929  + python-dateutil==4.0.0
+#11 0.929  + ruff==0.17.6
+#11 0.929  + tzdata==2026.6
+#11 0.929  + unique-namer==1.6.2
+#11 0.929  + watchdog==7.1.1
+#11 DONE 1.0s
+
+#12 [stage-0 8/9] RUN uv build --wheel --out-dir /tmp/current-wheel && uv pip install --python .venv/bin/python --no-deps /tmp/current-wheel/*.whl
+#12 0.107 Building wheel...
+#12 1.200 Successfully built /tmp/current-wheel/git_harness-1.0.0-py3-none-any.whl
+#12 1.205 Resolved 1 package in 0.48ms
+#12 1.209 Prepared 1 package in 4ms
+#12 1.217 Installed 1 package in 7ms
+#12 1.217  + git-harness==1.0.0 (from file:///tmp/current-wheel/git_harness-1.0.0-py3-none-any.whl)
+#12 DONE 1.3s
+
+#13 [stage-0 9/9] RUN --mount=type=secret,id=github_token .venv/bin/python scripts/provision_native.py --destination /opt/native --client "all"
+#13 55.23 {"manifest": "/opt/native/manifest.json", "clients": ["codex", "claude", "opencode", "pi", "antigravity"]}
+#13 DONE 56.8s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 73.5s done
+#14 exporting manifest sha256:4e31e298529a1188e72d86ca271a6b975eb75ea3b70ef907cbd13fb2be7e902d
+#14 exporting manifest sha256:4e31e298529a1188e72d86ca271a6b975eb75ea3b70ef907cbd13fb2be7e902d 0.0s done
+#14 exporting config sha256:e66e6d9416aa459ff8c4231cd255f1c562c19a9270e15bf47c6cc6719b6be9bd done
+#14 exporting attestation manifest sha256:e0cd407558c3caa63d46e544dde67669f2ed3c62fd1fab5814c089a24248c739 done
+#14 exporting manifest list sha256:df3774a20fb96f66b79906ca5c91e8b7b58de37e5dcacb27509e210dca84312f done
+#14 naming to docker.io/library/git-harness-task044-latest:r1 done
+#14 unpacking to docker.io/library/git-harness-task044-latest:r1
+#14 unpacking to docker.io/library/git-harness-task044-latest:r1 16.8s done
+#14 DONE 90.4s

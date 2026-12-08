@@ -1,0 +1,15 @@
+[
+  {
+    "file": "dist/core/messages.d.ts",
+    "roles": [
+      "bashExecution",
+      "custom",
+      "branchSummary",
+      "compactionSummary"
+    ]
+  },
+  {
+    "file": "dist/core/session-manager.d.ts",
+    "roles": []
+  }
+]

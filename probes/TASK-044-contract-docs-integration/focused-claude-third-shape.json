@@ -1,0 +1,147 @@
+{
+  "message_count": 1,
+  "content_kind": "list",
+  "blocks": [
+    {
+      "type": "text",
+      "keys": [
+        "text",
+        "type"
+      ],
+      "native_context_heading": "# Environment",
+      "text_length": 840,
+      "text_sha256": "60c5fb31ca237d003c465174bc906e8248c666f5dd3ea926c9a3159df4cfd823",
+      "expected_prefix_matches": [
+        0
+      ],
+      "exact_payload": false,
+      "system_reminder": true,
+      "system_reminder_ended": true
+    },
+    {
+      "type": "text",
+      "keys": [
+        "text",
+        "type"
+      ],
+      "native_context_heading": "You are powered by the model named Haiku 4.5. The exact model ID is claude-haiku",
+      "text_length": 176,
+      "text_sha256": "97c808babde1e22c53c5672ec87de5288a2e600f531a25aa094c0cb9a471a65d",
+      "expected_prefix_matches": [
+        1
+      ],
+      "exact_payload": false,
+      "system_reminder": true,
+      "system_reminder_ended": true
+    },
+    {
+      "type": "text",
+      "keys": [
+        "text",
+        "type"
+      ],
+      "native_context_heading": "The following deferred tools are now available via ToolSearch. Their schemas are",
+      "text_length": 470,
+      "text_sha256": "c22b59ef1a17d1eda2156bdd7903097da850067e934ad49ed424109afabc25d8",
+      "expected_prefix_matches": [],
+      "exact_payload": false,
+      "system_reminder": true,
+      "system_reminder_ended": true
+    },
+    {
+      "type": "text",
+      "keys": [
+        "text",
+        "type"
+      ],
+      "native_context_heading": "Available agent types for the Agent tool:",
+      "text_length": 2947,
+      "text_sha256": "1200d899ebae31f3b06953c0c1d54a5d1b93c61f0de3a1b01b92dfa4a3b47c84",
+      "expected_prefix_matches": [
+        2
+      ],
+      "exact_payload": false,
+      "system_reminder": true,
+      "system_reminder_ended": true
+    },
+    {
+      "type": "text",
+      "keys": [
+        "text",
+        "type"
+      ],
+      "native_context_heading": "The following skills are available for use with the Skill tool:",
+      "text_length": 6325,
+      "text_sha256": "cd0d0fa3d48b5fca7fe7882c214815d2c6f1c668cf7422221d8f4b9ece5b2126",
+      "expected_prefix_matches": [
+        3
+      ],
+      "exact_payload": false,
+      "system_reminder": true,
+      "system_reminder_ended": true
+    },
+    {
+      "type": "text",
+      "keys": [
+        "text",
+        "type"
+      ],
+      "native_context_heading": "<total_tokens>15000000 tokens left</total_tokens>",
+      "text_length": 86,
+      "text_sha256": "d1b5389a85a66596a261545470fb784c0be377158bbf7e47a9671ee84dfcc533",
+      "expected_prefix_matches": [
+        4
+      ],
+      "exact_payload": false,
+      "system_reminder": true,
+      "system_reminder_ended": true
+    },
+    {
+      "type": "text",
+      "keys": [
+        "text",
+        "type"
+      ],
+      "native_context_heading": "Today's date is 2026-12-08.",
+      "text_length": 64,
+      "text_sha256": "44a74675676a951ff2c9b666249a5dc507686828a474ad59d015512c8ce88199",
+      "expected_prefix_matches": [
+        5
+      ],
+      "exact_payload": false,
+      "system_reminder": true,
+      "system_reminder_ended": true
+    },
+    {
+      "type": "text",
+      "keys": [
+        "text",
+        "type"
+      ],
+      "native_context_heading": "Attribution for git commits and pull requests you create from here on (this repl",
+      "text_length": 581,
+      "text_sha256": "2f9535d3596882dfa1450421e3901bf64e2342ad952d079467139f465a12f88a",
+      "expected_prefix_matches": [
+        6
+      ],
+      "exact_payload": false,
+      "system_reminder": true,
+      "system_reminder_ended": true
+    },
+    {
+      "type": "text",
+      "keys": [
+        "cache_control",
+        "text",
+        "type"
+      ],
+      "native_context_heading": null,
+      "text_length": 33,
+      "text_sha256": "fa5ff1ada0391289a5c3507cd85e35d150600162643be41d6a86f62384367c45",
+      "expected_prefix_matches": [],
+      "exact_payload": true,
+      "system_reminder": false,
+      "system_reminder_ended": false
+    }
+  ]
+}

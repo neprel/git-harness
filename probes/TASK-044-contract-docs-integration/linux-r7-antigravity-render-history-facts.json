@@ -1,0 +1,7 @@
+{
+  "diagnostic_only": "existing output-only renderer history; never completion or input authority",
+  "timer_marker_in_existing_history": false,
+  "timer_exact_rows": 0,
+  "watch_marker_in_existing_history": false,
+  "rows": 40
+}

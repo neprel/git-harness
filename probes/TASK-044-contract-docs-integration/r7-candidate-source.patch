@@ -1,0 +1,1985 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index a374a520..37184bdb 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -156,7 +156,7 @@
+           }
+         },
+         {
+-          "name": "Prepare pinned data-only Docker image",
++          "name": "Prepare verified prerequisites and latest clients",
+           "run": "mkdir -p .native-tools\ncp \"$(command -v uv)\" .native-tools/uv\ncp \"$(command -v uvx)\" .native-tools/uvx\nuv --version\ndocker build --no-cache --build-arg \"NATIVE_CLIENT=$NATIVE_CLIENT\" --file tests/native/Dockerfile.foundation --tag \"git-harness-native-foundation:$NATIVE_CLIENT\" ."
+         },
+         {
+@@ -198,8 +198,11 @@
+           }
+         },
+         {
+-          "name": "Prepare pinned data-only Docker image",
+-          "run": "uv sync --locked --dev\nuv run --locked python scripts/check_native_acceptance.py\nmkdir -p .native-tools\ncp \"$(command -v uv)\" .native-tools/uv\ncp \"$(command -v uvx)\" .native-tools/uvx\nuv --version\ndocker build --no-cache --build-arg NATIVE_CLIENT=all --file tests/native/Dockerfile.foundation --tag git-harness-native-acceptance:all ."
++          "name": "Prepare verified prerequisites and latest clients",
++          "run": "uv sync --locked --dev\nuv run --locked python scripts/check_native_acceptance.py\nmkdir -p .native-tools\ncp \"$(command -v uv)\" .native-tools/uv\ncp \"$(command -v uvx)\" .native-tools/uvx\nuv --version\ndocker build --no-cache --secret id=github_token,env=GITHUB_TOKEN --build-arg NATIVE_CLIENT=all --file tests/native/Dockerfile.foundation --tag git-harness-native-acceptance:all .",
++          "env": {
++            "GITHUB_TOKEN": "${{ github.token }}"
++          }
+         },
+         {
+           "name": "Run each adapter once and the shared cycle once inside offline Docker",
+@@ -241,7 +244,10 @@
+         },
+         {
+           "name": "Prepare existing renderer and all five latest clients",
+-          "run": "brew install tmux\nuv sync --locked --dev\nuv run --locked python scripts/check_native_acceptance.py\nuv run --locked python scripts/provision_native.py --destination \"$RUNNER_TEMP/git-harness-native\" --client all\nuv build\nuv pip install --python .venv/bin/python --no-deps --reinstall dist/*.whl\ntest \"$GITHUB_ACTIONS\" = true\ntest \"$RUNNER_OS\" = macOS\nprintf '%s\\n' '127.0.0.1 api.anthropic.com platform.claude.com' | sudo -n /usr/bin/tee -a /etc/hosts >/dev/null"
++          "run": "brew install tmux\nuv sync --locked --dev\nuv run --locked python scripts/check_native_acceptance.py\nuv run --locked python scripts/provision_native.py --destination \"$RUNNER_TEMP/git-harness-native\" --client all\nuv build\nuv pip install --python .venv/bin/python --no-deps --reinstall dist/*.whl\ntest \"$GITHUB_ACTIONS\" = true\ntest \"$RUNNER_OS\" = macOS\nprintf '%s\\n' '127.0.0.1 api.anthropic.com platform.claude.com' | sudo -n /usr/bin/tee -a /etc/hosts >/dev/null",
++          "env": {
++            "GITHUB_TOKEN": "${{ github.token }}"
++          }
+         },
+         {
+           "name": "Run each adapter once and the shared cycle once under private macOS confinement",
+diff --git a/README.md b/README.md
+index 810b7bd7..7288d3e9 100644
+--- a/README.md
++++ b/README.md
+@@ -31,13 +31,13 @@ trust. `sync` enables history; exit the source harness before switching.
+ 
+ ## Supported harnesses
+ 
+-| Harness / version | `message` | Registration / status | History / resume |
++| Harness | `message` | Registration / status | History / resume |
+ |---|---|---|---|
+-| Codex 0.165.0 | `thread/queue/add` RPC | Owned `app-server` + `--remote` TUI; `thread/read` | Rollout JSONL; `resume ID` |
+-| Claude Code 2.1.295 | MCP `notifications/claude/channel` (opt-in) | Hooks, owned metadata; MCP when enabled | Session JSONL; `--resume ID` |
+-| OpenCode 2.0.23 | HTTP `POST /api/session/ID/prompt`, `delivery: queue` | Plugin + session/activity API | Session export/import; `--session ID` |
+-| Pi 0.80.6 | Extension: `pi.sendUserMessage(text, {deliverAs: "followUp"})` | Extension events + local socket | Session JSONL/branches; `--session FILE` |
+-| Antigravity 1.5.20 | Local API `SendUserCascadeMessage` | `statusLine` + completed-turn `Stop` hook | SQLite history; `--conversation ID` |
++| Codex | `thread/queue/add` RPC | Owned `app-server` + `--remote` TUI; `thread/read` | Rollout JSONL; `resume ID` |
++| Claude Code | MCP `notifications/claude/channel` (opt-in) | Hooks, owned metadata; MCP when enabled | Session JSONL; `--resume ID` |
++| OpenCode | HTTP `POST /api/session/ID/prompt`, `delivery: queue` | Plugin + session/activity API | Session export/import; `--session ID` |
++| Pi | Extension: `pi.sendUserMessage(text, {deliverAs: "followUp"})` | Extension events + local socket | Session JSONL/branches; `--session FILE` |
++| Antigravity | Local API `SendUserCascadeMessage` | `statusLine` + completed-turn `Stop` hook | SQLite history; `--conversation ID` |
+ 
+ Watchers/timers use the same delivery. Native first; tmux fallback requires
+ definite non-delivery and verified safe input: paste, then Enter. Uncertain
+@@ -45,8 +45,10 @@ admission is not retried. Other harnesses require an adapter.
+ 
+ [History losses](works/docs/history.md) apply, including Antigravity replies absent
+ from native storage. [Tested platforms/modes](works/docs/testing.md): portable
+-Linux/macOS; configured native Linux ARM64 and macOS Intel at the listed pins.
+-Other architectures and Windows integration remain unverified.
++Linux/macOS interfaces. Existing isolated native jobs use Linux ARM64 and hosted
++macOS Intel; their CPU selection is not a runtime allowlist. Actual client
++versions and artifacts belong in technical reports. Windows integration remains
++unverified.
+ 
+ ## Agent identity
+ 
+diff --git a/works/PUBLISHING.md b/works/PUBLISHING.md
+index 3c487f8c..22fe5e88 100644
+--- a/works/PUBLISHING.md
++++ b/works/PUBLISHING.md
+@@ -72,9 +72,9 @@ or silently skipped. Inspect partial-upload failures before choosing a new versi
+ do not automatically overwrite/delete distributions or enable skip-existing.
+ 
+ The two workflows are `ci.yml` (portable Linux/macOS Python3.11/3.12/3.13,
+-workflow lint, pinned native versions and both-OS functional gates) and
++workflow lint, latest resolved native versions and both-OS functional gates) and
+ `release.yml` (completed exact-commit CI result verification, identity, build and guarded publish).
+-The portable Linux/macOS jobs, pinned native foundation,
++The portable Linux/macOS jobs, latest-client native foundation,
+ actual adapter acceptance and shared integration gates remain required for the
+ advertised support. The local TASK-015 strategy is twenty synthetic actual-Core/
+ owning-codec directions, accepted per-adapter native proofs and one all-five
+@@ -100,7 +100,8 @@ directory; do not delete historical evidence to resolve an ambiguous dist folder
+ CI reports aggregate counts/coverage and sanitized diagnostics, never native homes,
+ auth stores, raw transcripts or request bodies. Native verification uses private
+ profiles and verified OS-appropriate non-loopback denial. Verified support is
+-limited to the recorded Linux ARM64/macOS Intel pins and configured modes; see
++bounded by the documented native interfaces, configured modes and actual
++verification reports; see
+ the test guide for accepted component/cycle evidence and exact-release gates.
+ 
+ Remaining release actions are separate from implementation completion: verify
+diff --git a/works/README.md b/works/README.md
+index f4e66cfc..5359b865 100644
+--- a/works/README.md
++++ b/works/README.md
+@@ -49,21 +49,24 @@ ownership checks. See the [context guide](https://github.com/neprel/git-harness/
+ 
+ ## Five harnesses, explicit boundaries
+ 
+-| Harness | Verified native version | Mode |
+-|---|---|---|
+-| Codex | 0.165.0 | Owned embedded TUI |
+-| Claude Code | 2.1.295 | Explicit Channels opt-in; verified idle tmux fallback |
+-| OpenCode | 2.0.23 | Configured native TUI/service |
+-| Pi | 0.80.6 | Configured native extension |
+-| Antigravity | 1.5.20 | Configured native TUI commands |
+-
+-Native integration is verified on these **Linux ARM64 and macOS Intel** builds
+-and configured modes. The five native components and shared history cycle have
+-separate accepted evidence on each OS; this does not verify every terminal,
++| Harness | Required configured mode |
++|---|---|
++| Codex | Owned backend and embedded remote TUI |
++| Claude Code | Explicit Channels opt-in; verified idle tmux fallback |
++| OpenCode | Native TUI plugin and captured service/API |
++| Pi | Native extension and captured package entry |
++| Antigravity | Native TUI status/Stop hooks and local API |
++
++Adapters use Linux/macOS process and Unix interfaces. Compatible application
++releases are not selected by version, executable hash or CI CPU allowlists.
++Unknown ownership, changed required interfaces and unsafe input still refuse.
++Verification provisions the latest official clients and records actual versions
++and artifacts in technical reports. Existing native jobs use private Linux ARM64
++Docker and disposable hosted macOS Intel; this does not establish every terminal,
+ attachment mode or architecture. Python 3.11+ is required; portable CI covers
+ Linux/macOS on 3.11–3.13. Windows integration remains unverified. See the
+ [verification scope](https://github.com/neprel/git-harness/blob/main/works/docs/testing.md#hosted-macos-native-verification)
+-for exact pins, evidence and release gates.
++for test environments, actual evidence and release gates.
+ 
+ Admission can be uncertain; do not retry blindly. History transfer has explicit
+ losses: for example, displayed Antigravity trigger replies can be absent from
+diff --git a/works/docs/activation-ownership.md b/works/docs/activation-ownership.md
+index fa32ea66..a21a5094 100644
+--- a/works/docs/activation-ownership.md
++++ b/works/docs/activation-ownership.md
+@@ -1,6 +1,6 @@
+ # Conditional activation ownership
+ 
+-This common foundation implements approved CHANGE-004. OpenCode's configured 2.0.23
++This common foundation implements approved CHANGE-004. OpenCode's configured
+ TUI registration/probe integration enables it; other built-in adapters do not.
+ Neutral test adapters verify the Core contract and provide no native provenance,
+ platform or capability evidence. See [configuration](configuration.md) for the
+diff --git a/works/docs/antigravity.md b/works/docs/antigravity.md
+index 2a9c3317..5da5f10d 100644
+--- a/works/docs/antigravity.md
++++ b/works/docs/antigravity.md
+@@ -3,9 +3,9 @@
+ See the [CLI reference](cli.md) for public command options, results and errors.
+ 
+ The `antigravity` adapter supports configured discovery, probe, launch/resume,
+-native delivery, history read/write and selective configuration on Linux ARM64
+-and macOS Intel Antigravity CLI1.5.20. Other platforms/builds refuse native
+-operations. The modes and limitations below bound that support. No extra runtime
++native delivery, history read/write and selective configuration through the
++required Linux/macOS interfaces. Compatible releases are not gated by binary
++hashes, sizes or the CPUs chosen for CI. Unknown native contracts refuse. The modes and limitations below bound that support. No extra runtime
+ dependency is used.
+ 
+ The implementation uses the existing TUI's native local API and a managed native
+@@ -36,7 +36,7 @@ when the TUI exits normally first. Registration alone does not backfill it.
+ 
+ The TUI also runs with only the server token, but the native sender then has no
+ client credential and returns definite non-delivery. An owning tmux pane can be
+-bound through the existing shared discovery checks. Narrow terminal fallback is independently verified on the pinned layout: it requires the exact current composer, end cursor, normal footer
++bound through the existing shared discovery checks. Narrow terminal fallback is independently verified on the captured supported layout: it requires the exact current composer, end cursor, normal footer
+ and stable original Native identity, not only an idle backend report. The current
+ matcher recognizes the captured 120x40 blue-prompt Gemini 3.1 Pro (Low) layout
+ (default/accept-edits); unknown themes, wrapping or layouts remain unverified.
+@@ -49,7 +49,7 @@ a newer Core owner. Unconfirmed admission remains
+ uncertain with no resend. Native Stop means an execution loop stopped, not process
+ exit. Optional run now uses one foreground child and an in-memory original receipt;
+ after actual child exit it attempts final sync, then original-owner stop even when
+-sync fails. This foreground exit composition is independently verified on the pinned Linux mode. Exact-ID
++sync fails. This foreground exit composition is independently verified in the configured native mode. Exact-ID
+ resume restores the single captured workspace/HOME instead of a later caller's
+ profile. Existing workers check their original process binding; explicit sync/stop
+ and stop --gc remain available. For direct manual `agy` without running watcher/timer workers, the managed
+@@ -83,7 +83,7 @@ prefixes remain preserved. These bounded checks do not establish cross-route
+ acceptance. Actual automatic-compaction identity has not
+ been observed; compatible-summary continuation is a separate verified behavior.
+ 
+-The pinned default serializer omits assistant images from model context. The
++The native default serializer omits assistant images from model context. The
+ history writer retains their original portable data and native inline bytes,
+ and reports `antigravity.default_assistant_image_context_omitted` per image.
+ Storage readback does not prove model visibility. In the isolated receiving
+diff --git a/works/docs/configuration.md b/works/docs/configuration.md
+index 022ca995..89da8791 100644
+--- a/works/docs/configuration.md
++++ b/works/docs/configuration.md
+@@ -1,10 +1,10 @@
+ # Local configuration and usage
+ 
+ See the [CLI reference](cli.md#config) for complete options, outputs and errors.
+-Current configured support covers the pinned Linux ARM64 and macOS Intel builds
+-in the [support matrix](../README.md#five-harnesses-explicit-boundaries). Earlier
+-Linux-specific evidence below retains its original scope; the separate macOS
+-acceptance does not extend arbitrary attachment modes or architectures.
++Configured modes depend on actual native process, entry, session and transport
++contracts on Linux/macOS. The [mode table](../README.md#five-harnesses-explicit-boundaries)
++is not an application-release or CPU allowlist. Native test environments and
++actual verification evidence are described in [testing](testing.md).
+ 
+ `git-harness prime` prints Markdown with all ten commands, default target `.`,
+ foreground/background workers and sender/reply examples. It is under 200 words
+@@ -16,23 +16,22 @@ stdout with `--quiet`.
+ Harness.configure for native integrations under `--config-dir` (default `.`).
+ The adapter owns its native file paths, schema, Python-built hook dictionaries
+ and package resources. The shared command has no native installation branches.
+-OpenCode 2.0.23 has a Linux TUI registration/probe integration, tested on Linux
+-ARM64 from an installed wheel. Codex 0.165.0 uses the explicit embedded TUI; its
+-initial hook configuration evidence was collected on Linux ARM64. Claude and Pi setup is described
++OpenCode uses its configured native TUI registration/probe integration. Codex
++uses the owned embedded TUI. Claude and Pi setup is described
+ below; see [Antigravity setup](antigravity.md) for its configured native commands.
+-Each adapter retains its documented version, platform and native trust limits.
++Each adapter requires its documented native interfaces, configured mode and normal trust.
+ Portable/fake tests alone do not establish native compatibility.
+ 
+ `config --harness codex` selectively merges Python-generated SessionStart and
+ SessionEnd commands into `.codex/hooks.json`. It preserves unrelated commands,
+ group settings, file modes and native configuration. Enable the native hooks
+ feature and grant normal project trust yourself. Hook registration is verified
+-for the pinned explicit `--no-daemon` TUI; a manual shell's CODEX_THREAD_ID alone
++for the explicit embedded TUI; a manual shell's CODEX_THREAD_ID alone
+ is insufficient discovery. Direct native sessions require `git-harness stop`
+ for trigger cleanup because SessionEnd does not carry an original Core receipt.
+ 
+-Codex `run`, native queue and history are verified for the pinned 0.165.0 Linux
+-ARM64 and macOS Intel builds. Each run starts an owned native backend and remote
++Codex `run`, native queue and history require the actual backend/TUI and history
++contracts. Each run starts an owned native backend and remote
+ TUI, then attempts
+ final history checkpoint and original-session trigger cleanup on exit. It preserves
+ the selected native home, settings and trust. It accepts only the directly provisioned
+@@ -58,12 +57,13 @@ private startup selection grants no ownership authority. The helper pins the ins
+ Default and overridden names, a regular project and two nested role directories
+ were tested with one root plugin and no nested copies. Configure the shared
+ project root; outside that project's discovery, run `git-harness config --harness opencode`
+-in the actual launch directory. OpenCode2.0.23 finds a Git/Hg project boundary;
++in the actual launch directory. OpenCode finds a Git/Hg project boundary;
+ without one, its project-local plugin lookup starts at the launch cwd. A non-Git
+ root launch with local config is verified. Non-Git nested launches do not inherit
+ an arbitrary ancestor's plugin; they need the local setup above. A shared plugin
+ inside the verified project boundary needs no per-directory copy.
+-The client must be 2.0.23 and retain its normal plugin trust requirements.
++The client must provide the required TUI plugin/API contract and retain its normal
++plugin trust requirements.
+ 
+ Public checks verify the captured native view and independent backend activity.
+ Shell `init` cannot reconstruct the plugin's owned enrollment channel from a
+@@ -90,7 +90,7 @@ The ordinary foreground client starts its normal replacement managed service.
+ Cold import and interrupted candidate recovery are verified with a synthetic
+ source; it does not itself prove native cross-harness routes. Current release
+ evidence separately covers the all-five native cycle and configured macOS Intel
+-mode; see the support matrix above.
++mode; see the configured modes above.
+ On the verified running backend, the exact native session-not-found response
+ can attest missing history after health/origin checks. Public sync restores a
+ validated canonical copy to a fresh SID, and repeat sync reuses it. Core same-harness
+@@ -211,7 +211,7 @@ rollback may overwrite newly edited user data. Only explicitly selected local
+ paths are written; do not use tests or config to modify a user's real home/global
+ native settings implicitly.
+ 
+-Claude2.1.295 is verified on Linux aarch64 with the pinned glibc binary. Use
++Claude requires the documented native process and Channels interfaces. Use
+ `git-harness config --harness claude`, then `git-harness run --harness claude`.
+ Configuration selectively merges Python-generated `SessionStart`/`SessionEnd`
+ entries in the selected local `.claude/settings.json`; unrelated hooks/settings
+@@ -222,7 +222,7 @@ is unverified; configure that launch directory or arrange a native settings link
+ The foreground helper owns one requested SID and saves its original registration
+ receipt in memory. Only that helper finalizes at its child's OS exit: guarded sync,
+ then stop of its workers. Direct startup remains delegated to the verified MCP
+-child. Direct End independently checks the pinned Native
++child. Direct End independently checks the captured Native
+ parent PID/birth/UID, selected target, SID, cwd/profile and existing original
+ owner/context before capturing a receipt. It can run after the MCP child has died,
+ uses the parent's captured environment and leaves unpaired/newer owners alone.
+@@ -247,7 +247,7 @@ or entitlement override. An MCP connection without verified native selection is
+ insufficient. Existing `git-harness run` argv stays unchanged; automatic native
+ opt-in is deferred.
+ 
+-For the verified explicit-opt-in Linux ARM64/Claude2.1.295 TUI, Core selects
++For the explicitly opted-in Claude TUI, Core selects
+ Channels first. Exact Unicode/multiline text and `--from` survive native receipt
+ and portable history. A possible write returns `uncertain`/exit5 because the
+ native protocol has no admission receipt. Busy input returns deferred/exit3;
+@@ -267,7 +267,7 @@ real-account eligibility, clear/resume re-enrollment or arbitrary native setting
+ discovery. Unpaired or replaced callbacks never acquire current-owner authority.
+ 
+ 
+-## Pi0.80.6 on Linux ARM
++## Pi native extension
+ 
+ `git-harness config --harness pi` installs the owned project-local
+ `.pi/extensions/git-harness.ts` without replacing unrelated native settings.
+@@ -279,8 +279,8 @@ explicit verified extension and the exact selected registration file. Native
+ project trust stays manual. Symlink attachment and Windows socket integration
+ remain unverified; configured macOS Intel support has separate accepted evidence.
+ 
+-The installed helper verifies the pinned Node22.19.0/Pi0.80.6 native build,
+-actual native process and selected owner before registration. Ordinary configured
++The installed helper binds the actual Node executable, package-declared Pi entry,
++managed extension, native process and selected owner before registration. Ordinary configured
+ interactive Pi and Core foreground run are supported; RPC/headless sessions and
+ caller-supplied endpoints are not verified attachments. The extension publishes
+ a bounded Unix socket with restrictive permissions. Probe and message operate
+@@ -293,3 +293,32 @@ sync is best effort; incomplete cleanup remains visible as a diagnostic. A stale
+ receipt cannot clean a successor. Native sends always remain uncertain; see
+ [delivery](delivery.md). These qualified operations do not establish every
+ cross-harness route or release-matrix acceptance.
++
++## Install an owner-reviewed patch for bootstrap
++
++A candidate wheel is not a published release. Use only the owner-selected,
++independently reviewed artifact and verify its reported SHA256. Set
++`harness_patch_wheel` to that wheel's exact local path, then install it with:
++
++```sh
++uv tool install --reinstall "$harness_patch_wheel"
++git-harness --version
++```
++
++The installed helper binds Git Harness's own version, origin and resources.
++After the intentional upgrade, the owner runs configuration from each actual
++launch directory, first with `--dry-run`, then applies it and grants normal native
++project trust. For the supervisor's Codex directory:
++
++```sh
++git-harness config --harness codex --dry-run
++git-harness config --harness codex
++```
++
++Before starting the managed supervisor, the owner exits an existing TUI in that
++pane normally and preserves its history. The owner starts only the authorized
++supervisor pane with `git-harness run --harness codex`. Do not enable triggers or
++import history as an upgrade shortcut. Verify actual registration and native
++communication before declaring managed-fleet readiness. A successful config or
++portable test is not native session verification. Publication, tags, trust and starting sessions remain owner
++operations, coordinated separately from the repair's isolated tests.
+diff --git a/works/docs/delivery.md b/works/docs/delivery.md
+index ce2d6ea2..bec46621 100644
+--- a/works/docs/delivery.md
++++ b/works/docs/delivery.md
+@@ -21,7 +21,7 @@ ownership/availability returns uncertain; obsolete/offline owners return
+ unavailable. Idle input or an explicitly safe native queue is required. The
+ adapter receives expected ownership and must recheck it when admitting input.
+ 
+-On Linux, the OpenCode 2.0.23 integration submits one native queued follow-up to
++The OpenCode integration submits one native queued follow-up to
+ the exact captured session ID. Fresh checks of the same immutable current view
+ bracket the bounded native API call while Core holds the target lock. It validates
+ the real native admission receipt and preserves text/optional sender envelopes.
+@@ -78,7 +78,7 @@ establish it. See the [CLI reference](cli.md#message) for syntax and next action
+ 
+ ## Pi native follow-up
+ 
+-Pi0.80.6 on verified Linux ARM64/macOS Intel submits literal user text to the registered
++Pi submits literal user text to the registered
+ interactive TUI through its installed extension and `sendUserMessage` follow-up.
+ Idle and busy delivery, Unicode/multiline text and leading slash text were
+ verified with fixed local responses. The native API discards the asynchronous
+diff --git a/works/docs/history.md b/works/docs/history.md
+index dedced8d..3a9cbb1a 100644
+--- a/works/docs/history.md
++++ b/works/docs/history.md
+@@ -5,7 +5,7 @@ For command parameters, JSON fields and errors, see [sync and run](cli.md#sync).
+ `history.py` provides shared storage for adapter orchestration. It does not parse
+ native transcripts. `sync` and `run` share its synchronization operations. All
+ native compatibility requires adapter-specific verification; synthetic tests
+-establish only the common contract. Linux OpenCode 2.0.23 reads and fresh imports
++establish only the common contract. OpenCode reads and fresh imports
+ have bounded installed-wheel evidence. Cross-harness verification combines twenty
+ synthetic Core/codec directions, per-adapter native proofs and one all-five native
+ Core cycle; it does not claim twenty native pair executions.
+@@ -22,14 +22,14 @@ changing portable representation; they are not lossless event round trips.
+ A known returned candidate can recover without another write; an unknown import
+ outcome stays pending and is not retried. When the known persistent backend and
+ its named replacement have positively ended or are absent, actual history commands
+-can use the pinned native `session export/import --standalone` CLI. These temporary
++can use the native `session export/import --standalone` CLI. These temporary
+ helpers must exit with their command; history operations do not start a persistent
+ managed service. The receiving profile and exact database must match the saved
+ origin. Unknown processes/configuration and in-memory cold history stay uncertain.
+ Strict previews, including `run --print`, refuse required cold initialization
+ before invoking the native CLI. Installed public CLI import/recovery and receiving TUI continuation
+ are verified with a synthetic source, not a native cross-harness Core migration.
+-The pinned exact session-not-found DTO for the requested SID, bracketed by native
++The exact required session-not-found DTO for the requested SID, bracketed by native
+ health and origin checks, can attest native absence. Generic404, malformed replies
+ and unavailable backends cannot. The activity query remains independent of row
+ absence. An owned idle native-session deletion followed by public CLI restore to
+@@ -40,7 +40,7 @@ foreground command starts its normal replacement service. Cold import candidate
+ recovery is verified once with a synthetic source. That individual import proof
+ is separate from the cross-harness verification above. Current native support
+ also includes the separately accepted configured macOS Intel modes; see the
+-[support matrix](../README.md#five-harnesses-explicit-boundaries).
++[configured modes](../README.md#five-harnesses-explicit-boundaries).
+ 
+ History is opt-in. Explicit `sync` (without `--dry-run`) or
+ `HistoryStore.enable()` / `writer(create=True)` creates
+@@ -185,7 +185,7 @@ not disabled history. Read-only status reports that conflict. Final spawn refuse
+ an unresolved import even when a caller holds a matching physical-state pin;
+ resolution must complete through the verified shared import-recovery operation.
+ 
+-Claude2.1.295 on Linux aarch64 reads the captured native project JSONL and writes
++Claude reads the captured native project JSONL and writes
+ fresh UUID projections; it does not rewrite an existing live transcript. Import
+ readback binds the canonical projection, native byte prefix and captured profile.
+ An ownerless candidate is inactive only while its full fresh projection is sealed
+@@ -200,7 +200,7 @@ normal finalization are verified with a file-only canonical fixture. That fixtur
+ is not a running source harness or proof of all twenty ordered native routes. Native
+ metadata omissions and projection transformations remain explicit loss counters.
+ 
+-The Claude reader recognizes the observed2.1.295 user/isMeta channel envelope
++The Claude reader recognizes the required user/isMeta channel envelope
+ from the managed git-harness server as literal user text. It keeps the normal
+ active graph, sidechain and metadata rules. Fresh cursors use graph-v3.
+ Existing graph-v2 history keeps its original selection and v2 lineage for ordinary no-ops and
+@@ -218,7 +218,7 @@ their existing exclusion/prefix rules.
+ 
+ ## Pi captured tree history
+ 
+-Pi0.80.6 Linux aarch64 reads its native version3 JSONL tree at the active SDK
++Pi reads its native version3 JSONL tree at the active SDK
+ branch. A live view must attest SID, file, profile, launch directory and leaf;
+ physical tail order alone cannot identify the active branch. Captured origins
+ and import-prefix receipts stay unchanged across registration and reload. An
+@@ -226,6 +226,11 @@ ownerless former read may recover its canonical directory from fully validated
+ saved context; this grants no live-owner, cleanup, launch or delivery authority.
+ All known writers still require independent activity checks.
+ 
++Native system instructions and tool declarations are runtime context. Pi reports
++their omission as `pi.native_context_message`; they do not become portable
++conversation or configure the receiving harness. Their physical records still
++participate in prefix and cursor validation.
++
+ Fresh imports create a new native session, preserve canonical originals and
+ report native metadata/content transformations. Validated canonical history can
+ restore an absent ended source to a fresh Pi SID; repeat sync reuses it. Receiving
+diff --git a/works/docs/interfaces.md b/works/docs/interfaces.md
+index 0913ef0b..d4f7fb43 100644
+--- a/works/docs/interfaces.md
++++ b/works/docs/interfaces.md
+@@ -21,7 +21,7 @@ proves this with a command unknown to the dispatcher.
+ Results can be `Unsupported(capability, reason)`; delivery also distinguishes
+ accepted, unavailable, deferred and uncertain admission. Capabilities declare
+ tested versions explicitly. The five built-in adapters have verified configured
+-capabilities at the [listed pins/platforms](../README.md#five-harnesses-explicit-boundaries).
++capabilities at the [documented modes/interfaces](../README.md#five-harnesses-explicit-boundaries).
+ A registry entry alone is not support evidence.
+ 
+ To add a harness, create one package implementing that protocol and add one
+diff --git a/works/docs/registration.md b/works/docs/registration.md
+index e412b554..1ae1c665 100644
+--- a/works/docs/registration.md
++++ b/works/docs/registration.md
+@@ -5,11 +5,11 @@
+ proof. Supply endpoints explicitly for another session; caller environment
+ endpoints are never used to enrich that identity. Native
+ adapters require their verified configured startup modes; a manual shell SID
+-does not supply missing native provenance. OpenCode's configured 2.0.23 TUI plugin
++does not supply missing native provenance. OpenCode's configured TUI plugin
+ registers its owned context and supports probe; shell discovery without that
+ owned channel remains unsupported. See the [CLI reference](cli.md#init) for all
+-init options and the [support matrix](../README.md#five-harnesses-explicit-boundaries)
+-for accepted Linux ARM64/macOS Intel modes. Registration is an observation, not
++init options and the [configured modes](../README.md#five-harnesses-explicit-boundaries)
++for the required configured modes and their actual verification scope. Registration is an observation, not
+ a continuing claim that the session is live.
+ 
+ Target lookup resolves relative to the command launch directory, in order:
+diff --git a/works/docs/testing.md b/works/docs/testing.md
+index 64703e9a..8e9a2616 100644
+--- a/works/docs/testing.md
++++ b/works/docs/testing.md
+@@ -55,7 +55,7 @@ that subprocess coverage is not merged into the parent coverage report.
+ | FEATURE-004 R1/R3 watcher and FEATURE-001 R6 defaults | `unit/test_watcher_batches.py`, `unit/test_watcher_options.py`, `unit/test_watcher_runtime.py`, `unit/test_watcher_command.py`, `integration/test_watcher.py` | Hidden/component globs, both move endpoints, exclusions, default/override timing, ordered bounded batches/rescan, native loss/root recreation, real foreground/background watchdog processes, own-log exclusion/notice and move, other logs, current enrollment, busy/unknown/offline/owner change and no retry after uncertain admission. Synthetic adapter only, no inference. |
+ | FEATURE-011 R7 provider | `unit/test_offline_provider.py` | Chat Completions, Responses and Anthropic Messages JSON/SSE, tools/results, terminal events, bounded/strict requests, query matching, errors/timeouts/malformed streams, local-only dummy keys and cleanup. No model inference. |
+ | FEATURE-011 R7 confinement | `unit/test_native_isolation.py`, `scripts/run_native.py --isolation-only` | Unit gate/audit tests plus host preflight: child loopback succeeds, IPv4/IPv6/DNS egress is denied; timeouts do not count as proof. Linux namespace/strace and inherited macOS sandbox controls are verified separately by their real-client hosted gates. |
+-| FEATURE-011 R7 pinned provisioning | `unit/test_provisioning.py`, `native/test_pinned_version.py`, `scripts/provision_native.py` | Exact Node hashes and npm integrity locks, no install scripts or inherited credentials, fail-closed native version gate. Provisioned client execution is opt-in and not a resume/delivery acceptance pass. |
++| FEATURE-011 R7 latest provisioning | `unit/test_provisioning.py`, `native/test_pinned_version.py`, `scripts/provision_native.py` | Exact Node hashes and npm integrity locks, no install scripts or inherited credentials, fail-closed native version gate. Provisioned client execution is opt-in and not a resume/delivery acceptance pass. |
+ 
+ Do not weaken coverage or skip a required test to hide a missing native client.
+ Both wheel and source distribution exclude repository-only `tests/` and
+@@ -106,22 +106,25 @@ uv run --locked --offline --no-sync python scripts/run_native.py --inside --mani
+ For single-client provisioning and foundation checks, choose `codex`, `claude`,
+ `opencode` or `pi`. On Linux ARM64, `provision_native.py --client all` provisions
+ all five clients, including Antigravity; its client checks use the acceptance
+-suite below, not the four-client foundation suite. Exact pins are Codex
+-0.165.0 (0.144.4 fixtures remain historical), Claude 2.1.295 (2.1.209 fixtures remain historical), OpenCode 2.0.23, Pi 0.80.6 and Antigravity1.5.20. Node 22.19.0 downloads
+-from nodejs.org with committed SHA-256 values. Per-client npm lockfiles pin
+-transitive public-registry integrity. `npm ci --ignore-scripts` installs only
+-under a new private destination; provisioning executes no harness. Existing
+-destinations are refused, including partial attempts. Native execution verifies
+-the lock/binary hashes and versions again under confinement.
+-
+-Native Linux arm64 provisioning selects the four npm-locked clients, using the same
+-Node/client versions and a separately verified official Node archive. Claude uses
+-its already locked glibc optional package without postinstall scripts. OpenCode
+-selects its already locked glibc ARM executable directly. Pi selects its existing
+-Node entry through `.bin/pi`, with Node22.19.0 and dependency locks unchanged.
+-Antigravity uses its separately pinned official standalone artifact. Actual client
+-execution, including version checks, stays inside private offline Linux Docker.
+-Artifact selection does not establish native compatibility or adapter support.
++suite below, not the four-client foundation suite. Every provisioning resolves the
++latest official client release without an older-release fallback. Node 22.19.0
++remains a checked prerequisite from nodejs.org; its archive hashes and unrelated
++uv/dependency/action integrity are retained.
++
++Each npm client gets a new private package manifest and integrity lock for that
++resolution; npm ci runs without lifecycle scripts or inherited credentials.
++Codex, Claude and OpenCode select the current platform's actual native optional
++package. Pi resolves its installed .bin/pi entry without a fixed distribution
++layout. Antigravity resolves the official latest release's platform archive and
++published digest. The manifest records actual versions, platforms, artifact URLs
++and install-lock/archive/executable digests. Integrity and actual version output
++are checked again under confinement. Existing and partial destinations refuse.
++Acquisition failures or incompatible latest contracts fail; they do not select an
++old build. GitHub release metadata can use the existing CI read token only
++during data-only preparation: Linux supplies an ephemeral BuildKit secret and
++macOS scopes the token to its preparation step. Native execution receives no job
++token; manifests/reports retain only public source URLs and artifact facts. Data-only acquisition does not establish native compatibility.
++
+ OpenCode's opt-in adapter tests are in `tests/native/test_opencode.py`, reusing
+ the TASK-013 controllers for root/child lifecycle, idle/busy delivery and cleanup,
+ nested target/configuration/launch checks, and cold history import/recovery/Core
+@@ -199,7 +202,7 @@ prove imported context, same-session append or safe lifecycle cleanup.
+ 
+ Claude's ordinary owned Core case is `tests/native/test_claude.py`, using the
+ current package and the finite controller/provider in `tests/native/claude/`.
+-The verified scope is Claude2.1.295 and Node22.19.0 on Linux aarch64 glibc in
++The existing Claude verification uses a checked Node prerequisite on Linux ARM64 in
+ private unmounted Docker, and on disposable hosted macOS Intel with its native
+ artifact and inherited sandbox. The respective egress/ownership controls apply.
+ The case checks exact Unicode/multiline safe tmux submission, unsent/busy refusal,
+@@ -254,7 +257,7 @@ configuration merge, conflict, idempotence and installed helper checks.
+ | FEATURE-006 direct End; FEATURE-008 original owner | `unit/test_claude_channel_end.py`, `unit/test_claude_supervisor.py` | Fake Native OS boundary with real Core sync/disposable workers, captured environment, failed-sync stop, duplicate/delayed callbacks and same-SID newer owner protection. MCP publication can be gone. r8 verifies real automatic unsynced suffix/cursor and original timer stop after MCPdeath, before manualsync, within3s |
+ | FEATURE-005 R4/R5; FEATURE-008 history | `unit/test_claude_import_activity.py`, `integration/test_claude_materialization.py`, `native/test_claude.py::test_imported_core_context` | Sealed projection/known writers, common admission/recovery/reuse, actual receiving prior context/new turn/prefix and normal finalization |
+ | FEATURE-006 config | `unit/test_claude_configuration.py`, ordinary native case, clean installed-wheel check | Python-generated selective hooks, preserved unrelated entries, installed helper origin; native trust remains manual |
+-| FEATURE-011 platform | `unit/test_claude_support.py`, `unit/test_claude_native_gate.py` | Verified Linux aarch64/macOS Intel295 configured scope; unsupported native test environments refuse before lookup |
++| FEATURE-011 platform | `unit/test_claude_support.py`, `unit/test_claude_native_gate.py` | Configured Linux/macOS interfaces; existing CI CPU selection; unsupported native test environments refuse before lookup |
+ 
+ The maintained Channels case is `tests/native/test_claude.py::test_channels_existing_tui`,
+ with `tests/native/claude/channel_*.py`. It uses the current Python package and
+@@ -270,7 +273,7 @@ The case permits private Linux ARM64 Docker or disposable hosted macOS Intel
+ under the respective confinement before client lookup. The
+ private container must have canonical `api.anthropic.com` and
+ `platform.claude.com` mapped to127.0.0.1 (Docker `--add-host`), capability to bind
+-its loopback443 fixture, existing OpenSSL/tmux/strace, and the provisioned pin.
++its loopback443 fixture, existing OpenSSL/tmux/strace, and the resolved manifest.
+ No host DNS/hosts/trust is edited. TLS verification uses an ephemeral normal CA;
+ normal startup/eligibility/policy responses are fixed locally. Synthetic audit
+ control and non-loopback confinement checks precede Native. Native read buffers,
+@@ -345,8 +348,8 @@ cross-harness routes or replace the required hosted release gates.
+ ## Antigravity adapter acceptance
+ 
+ `tests/native/test_antigravity.py` and `tests/native/antigravity/` use the current
+-installed wheel and the pinned Linux ARM64 or macOS Intel Antigravity CLI1.5.20
+-direct artifact.
++installed wheel and the latest resolved official Antigravity CLI artifact in the
++existing isolated test environment.
+ The data-only provisioner validates the existing official archive and binary;
+ it does not use npm or execute a host client. `provision_native.py --client all`
+ combines the four existing npm locks and this artifact on each verified OS, with
+@@ -393,7 +396,7 @@ other-platform, arbitrary-layout, automatic-compaction identity or cross-route
+ claim follows. TASK-015 and TASK-018 remain separate gates.
+ 
+ 
+-The pinned Antigravity delivery/trigger mode can display completed responses
++The configured Antigravity delivery/trigger mode can display completed responses
+ that do not appear in its persisted SQLite history, including after normal
+ exit. The gate proves delivery with the exact displayed response, a new verified
+ fully-idle Stop and current owner/SID, then checks worker cleanup and normal
+@@ -408,7 +411,7 @@ claims lossless export of every displayed turn.
+ 
+ The approved verification strategy has three parts: twenty synthetic actual-Core/
+ owning-codec directions; accepted native import/export, prior-context/new-turn
+-and suffix proofs for each adapter at its current pin/mode; and one actual-Core
++and suffix proofs for each adapter in its configured mode; and one actual-Core
+ five-switch native cycle Codex -> Claude -> OpenCode -> Pi -> Antigravity -> Codex.
+ These are not twenty native pair passes. Reuse valid independently accepted
+ per-adapter evidence. Add a targeted pair only for a concrete unresolved issue.
+@@ -429,8 +432,9 @@ new Native replies, owning readback/canonical suffix, original prefix/event IDs,
+ repeat sync no-op, normal exits and original owner cleanup. Startup wrappers and
+ known title requests never substitute for a Main turn or history proof.
+ 
+-Exact verified Linux ARM64 and macOS Intel pins are Codex0.165.0, Claude2.1.295,
+-OpenCode2.0.23, Pi0.80.6 and Antigravity1.5.20. Provisioning is separate from
++Existing native jobs use Linux ARM64 and macOS Intel with the latest official
++clients. Actual release/artifact observations are stored in technical reports.
++Provisioning is separate from
+ execution. Both use controlled HOME/cwd/credentials, fixed loopback responses,
+ finite bounds and verified non-loopback denial including children. Linux adds
+ network-none Docker, syscall audit and actual container removal; hosted Mac uses
+@@ -454,7 +458,7 @@ separately. Publication remains an owner action.
+ ### Hosted execution selection
+ 
+ The `CI` workflow has five clearly named job groups: portable, workflow lint,
+-pinned native versions, native Linux and native macOS. `Release` verifies the
++latest resolved native versions, native Linux and native macOS. `Release` verifies the
+ latest trusted exact-commit CI result in its identity job before build/publication;
+ it does not execute the CI jobs again. These are the
+ only two workflow files; there are no helper workflows or duplicate Release PR
+@@ -497,7 +501,7 @@ commit; TASK-016 remains responsible for that final release verification.
+ 
+ ### Hosted macOS native verification
+ 
+-Mac evidence is for Intel/Darwin24.6.0 and the five versions above, with
++Mac evidence is for Intel/Darwin24.6.0 and its recorded client artifacts, with
+ Node22.19.0. It verifies the recorded configured interactive modes: Codex owned
+ embedded TUI; Claude explicit Channels opt-in and guarded idle tmux; configured
+ OpenCode TUI/service, Pi extension and Antigravity TUI commands. This does not
+diff --git a/works/src/git_harness/harnesses/antigravity/configuration.py b/works/src/git_harness/harnesses/antigravity/configuration.py
+index 37af0a6d..d25f17d1 100644
+--- a/works/src/git_harness/harnesses/antigravity/configuration.py
++++ b/works/src/git_harness/harnesses/antigravity/configuration.py
+@@ -124,7 +124,7 @@ def configure(request):
+             ),
+         ),
+         (
+-            "Antigravity CLI1.5.20 local configuration is verified on Linux ARM; "
++            "Antigravity local configuration uses native status and completed-turn hooks; "
+             "remaining integration capabilities are under verification.",
+             "Launch the native TUI with "
+             + shlex.join(("agy", "--settings", str(path)))
+diff --git a/works/src/git_harness/harnesses/claude/composer.py b/works/src/git_harness/harnesses/claude/composer.py
+index 6330724f..8921f9f3 100644
+--- a/works/src/git_harness/harnesses/claude/composer.py
++++ b/works/src/git_harness/harnesses/claude/composer.py
+@@ -15,6 +15,7 @@ class VisibleInput:
+ _FOOTERS = frozenset(
+     {
+         "  ⏸ manual mode on · ? for shortcuts · ← for agents",
++        "  ⏸ manual mode on · ? for shortcuts",
+         "  ⏸ manual mode on",
+         "  Press Ctrl-C again to exit",
+     }
+diff --git a/works/src/git_harness/harnesses/claude/configuration.py b/works/src/git_harness/harnesses/claude/configuration.py
+index d4d6ade3..74f64730 100644
+--- a/works/src/git_harness/harnesses/claude/configuration.py
++++ b/works/src/git_harness/harnesses/claude/configuration.py
+@@ -116,7 +116,7 @@ def configure(request):
+         ),
+         (
+             "git-harness run owns registration and original-receipt finalization.",
+-            "Direct native End attempts cleanup only for a pinned parent paired with its "
++            "Direct native End attempts cleanup only for the original parent paired with its "
+             "existing original direct registration; unpaired callbacks do nothing.",
+             "Hooks require normal native project trust; no trust setting is changed.",
+             "Nested launches need native settings discovery or a local settings link.",
+diff --git a/works/src/git_harness/harnesses/claude/supervisor.py b/works/src/git_harness/harnesses/claude/supervisor.py
+index 9762f5c7..2c628edc 100644
+--- a/works/src/git_harness/harnesses/claude/supervisor.py
++++ b/works/src/git_harness/harnesses/claude/supervisor.py
+@@ -158,6 +158,20 @@ def supervise(
+                                 native, home, client_version=observed.client_version
+                             ),
+                         )
++                        if resumed:
++                            snapshot = HistoryStore(
++                                target, Environment.from_environ(environment)
++                            ).snapshot()
++                            entry = (
++                                snapshot.sessions.get(SourceIdentity("claude", sid).key)
++                                if snapshot
++                                else None
++                            )
++                            if entry is not None and entry.history_context is not None:
++                                captured = replace(native, history_context=entry.history_context)
++                                if read_context.home(captured) != home:
++                                    raise OwnedUnknown("Claude checkpoint origin differs")
++                                native = captured
+                         endpoints = TmuxTransport().discover_current(
+                             native, environment, budget.remaining()
+                         )
+diff --git a/works/src/git_harness/harnesses/codex/configuration.py b/works/src/git_harness/harnesses/codex/configuration.py
+index 21d0f67e..0464c055 100644
+--- a/works/src/git_harness/harnesses/codex/configuration.py
++++ b/works/src/git_harness/harnesses/codex/configuration.py
+@@ -66,12 +66,12 @@ def configure(request):
+     edit = hook_edit(request)
+     edit.validate()
+     result = ConfigureResult(
+-        (ConfigurationChange(edit.path, edit.action, "Codex 0.165.0 hooks"),),
++        (ConfigurationChange(edit.path, edit.action, "Codex native hooks"),),
+         (
+             "Native hooks require the native hooks feature and normal project trust.",
+-            "Hook registration is verified for the pinned Linux ARM explicit embedded TUI only.",
++            "Hooks require the configured owned embedded TUI and its actual process identity.",
+             "Direct native sessions require git-harness stop for trigger cleanup.",
+-            "Owned run, native queue and history require the pinned native platform build.",
++            "Owned run, native queue and history require their actual native contracts.",
+         ),
+     )
+     if not request.dry_run:
+diff --git a/works/src/git_harness/harnesses/codex/runtime.py b/works/src/git_harness/harnesses/codex/runtime.py
+index 7cf5fbe2..51e7a38e 100644
+--- a/works/src/git_harness/harnesses/codex/runtime.py
++++ b/works/src/git_harness/harnesses/codex/runtime.py
+@@ -4,6 +4,7 @@ import os
+ import sys
+ import uuid
+ from contextlib import contextmanager
++from dataclasses import replace
+ from pathlib import Path
+ 
+ import psutil
+@@ -364,6 +365,39 @@ class OwnedAdapter(Adapter):
+     def read_history(self, request):
+         if request.session.history_context is None:
+             raise HistoryConflict("Codex captured history origin is missing")
++        native = request.session
++        if (
++            native.history_path is None
++            and native.owner is not None
++            and process_alive(native.owner.process) is True
++        ):
++            # A new live thread can publish its rollout before its index row.
++            # Obtain its path from the same verified native peer, never a scan
++            # or another server. Storage still corroborates any existing index
++            # and validates the exact rollout header and captured origin.
++            try:
++                budget = Budget(request.timeout)
++                with connection(native, budget) as client:
++                    row = client.thread(native.session_id, native.launch_directory)
++                    if (
++                        not row.loaded
++                        or not row.direct_input
++                        or row.ephemeral
++                        or row.parent_id is not None
++                        or row.path is None
++                    ):
++                        raise api.APIError("Codex native history root is unavailable")
++                native = replace(native, history_path=row.path)
++                request = ReadHistoryRequest(native, budget.remaining())
++            except (
++                api.APIError,
++                GitHarnessError,
++                OSError,
++                ValueError,
++                RuntimeError,
++                psutil.Error,
++            ) as error:
++                raise HistoryConflict("Codex live history path is unverified") from error
+         return storage.read(request, {})
+ 
+     def write_history(self, request):
+diff --git a/works/src/git_harness/harnesses/opencode/configuration.py b/works/src/git_harness/harnesses/opencode/configuration.py
+index 174d8fe5..9e0cc3b9 100644
+--- a/works/src/git_harness/harnesses/opencode/configuration.py
++++ b/works/src/git_harness/harnesses/opencode/configuration.py
+@@ -49,7 +49,7 @@ def configure(request):
+         edit.validate()
+     result = ConfigureResult(
+         tuple(
+-            ConfigurationChange(edit.path, edit.action, "OpenCode 2.0.23 TUI integration")
++            ConfigurationChange(edit.path, edit.action, "OpenCode native TUI integration")
+             for edit in edits
+         ),
+         (
+diff --git a/works/src/git_harness/harnesses/pi/activity.py b/works/src/git_harness/harnesses/pi/activity.py
+index 2e56ed1e..9f654896 100644
+--- a/works/src/git_harness/harnesses/pi/activity.py
++++ b/works/src/git_harness/harnesses/pi/activity.py
+@@ -24,7 +24,7 @@ def origin(session):
+     return {
+         key: value
+         for key, value in read_context.decode(session).items()
+-        if key not in {"import", "backend"}
++        if key not in {"import", "backend", "client_version"}
+     }
+ 
+ 
+diff --git a/works/src/git_harness/harnesses/pi/configuration.py b/works/src/git_harness/harnesses/pi/configuration.py
+index 1d56d6bf..022f941d 100644
+--- a/works/src/git_harness/harnesses/pi/configuration.py
++++ b/works/src/git_harness/harnesses/pi/configuration.py
+@@ -39,7 +39,7 @@ def configure(request):
+     result = ConfigureResult(
+         (ConfigurationChange(edit.path, edit.action, "Pi installed/Core integration"),),
+         (
+-            "Pi native support is verified for Linux ARM 0.80.6; sends remain uncertain.",
++            "Pi requires the installed native package/entry and extension; sends remain uncertain.",
+             "Native project trust remains manual; no native settings or trust flags are changed.",
+             "Nested launches require explicit -e loading or an exact cwd-local extension link.",
+         ),
+diff --git a/works/src/git_harness/harnesses/pi/extension.ts b/works/src/git_harness/harnesses/pi/extension.ts
+index 8b9d1b6c..fab78742 100644
+--- a/works/src/git_harness/harnesses/pi/extension.ts
++++ b/works/src/git_harness/harnesses/pi/extension.ts
+@@ -47,7 +47,29 @@ function frozen<T>(value: T): T {
+   return value
+ }
+ const same = (left: unknown, right: unknown) => JSON.stringify(left) === JSON.stringify(right)
+-const canonicalFile = (value: string) => join(realpathSync(dirname(value)), resolve(value).split("/").at(-1)!)
++function canonicalPath(value: string): string {
++  let path = resolve(value)
++  const missing: string[] = []
++  for (;;) {
++    try { return join(realpathSync(path), ...missing) }
++    catch (error) {
++      if (!(error instanceof Error) || !("code" in error) || error.code !== "ENOENT") throw error
++      // Only absent native SDK path components may be deferred. A dangling
++      // symlink or an existing inaccessible/non-directory entry must refuse.
++      try { lstatSync(path) }
++      catch (absent) {
++        if (!(absent instanceof Error) || !("code" in absent) || absent.code !== "ENOENT") throw absent
++        const parent = dirname(path)
++        if (parent === path) throw error
++        missing.unshift(path.slice(parent.length).replace(/^\//, ""))
++        path = parent
++        continue
++      }
++      throw error
++    }
++  }
++}
++const canonicalFile = (value: string) => join(canonicalPath(dirname(value)), resolve(value).split("/").at(-1)!)
+ const warn = (reason: string) => console.error("git-harness Pi: " + reason)
+ 
+ function helperDiagnostic(value: unknown): number[] | undefined {
+@@ -105,7 +127,7 @@ export default function (pi: ExtensionAPI) {
+       return { client_version: clientVersion, client_entry: clientEntry, client_executable: clientExecutable, explicit_extension: explicitExtension,
+         mode, pid: process.pid, session_id: scope.sid,
+         launch_directory: scope.launch, agent_directory: realpathSync(resolve(getAgentDir())),
+-        session_directory: realpathSync(scope.ctx.sessionManager.getSessionDir()),
++        session_directory: canonicalPath(scope.ctx.sessionManager.getSessionDir()),
+         session_file: scope.file, leaf_id: leaf, idle: scope.ctx.isIdle(),
+         pending: scope.ctx.hasPendingMessages(), closing: scope.closing }
+     } catch { return }
+diff --git a/works/src/git_harness/harnesses/pi/history.py b/works/src/git_harness/harnesses/pi/history.py
+index 8575847a..e127073d 100644
+--- a/works/src/git_harness/harnesses/pi/history.py
++++ b/works/src/git_harness/harnesses/pi/history.py
+@@ -50,7 +50,7 @@ _CONTROLS = frozenset(
+         "session_info",
+     }
+ )
+-_CONTEXT_ROLES = ("bashExecution", "custom", "branchSummary", "compactionSummary")
++_CONTEXT_ROLES = ("bashExecution", "custom", "branchSummary", "compactionSummary", "system")
+ 
+ 
+ def session_id(value):
+@@ -152,6 +152,44 @@ def _arguments(value):
+             pending.extend(item)
+ 
+ 
++def _system_context(message):
++    """Native system instructions/tool declarations are omitted with a loss."""
++    content = message.get("content")
++    if not isinstance(content, str) and (
++        not isinstance(content, list)
++        or any(
++            not isinstance(block, dict)
++            or block.get("type") != "text"
++            or not isinstance(block.get("text"), str)
++            for block in content
++        )
++    ):
++        raise HistoryConflict("Pi system context content is malformed")
++    if "sections" in message and (
++        not isinstance(message["sections"], dict)
++        or any(
++            value is not None and not isinstance(value, str)
++            for value in message["sections"].values()
++        )
++    ):
++        raise HistoryConflict("Pi system context sections are malformed")
++    for name in ("toolsAdded", "toolsRemoved"):
++        if name not in message:
++            continue
++        tools = message[name]
++        if not isinstance(tools, list):
++            raise HistoryConflict("Pi system context tools are malformed")
++        for tool in tools:
++            if not isinstance(tool, dict):
++                raise HistoryConflict("Pi system context tools are malformed")
++            _text(tool.get("name"))
++            if name == "toolsAdded" and (
++                not isinstance(tool.get("description"), str)
++                or not isinstance(tool.get("parameters"), dict)
++            ):
++                raise HistoryConflict("Pi system context tool declaration is malformed")
++
++
+ def _content(value, loss):
+     if isinstance(value, str):
+         return value, ()
+@@ -344,6 +382,8 @@ def decode(
+             if not isinstance(message.get("content"), list):
+                 raise HistoryConflict("Pi tool result content must be a block array")
+             results[key] = location
++        elif role == "system":
++            _system_context(message)
+         elif role != "user" and role not in _CONTEXT_ROLES:
+             raise HistoryConflict("Pi message role is unsupported")
+     pending.extend(location[0] for location in open_calls.values())
+diff --git a/works/src/git_harness/harnesses/pi/managed.py b/works/src/git_harness/harnesses/pi/managed.py
+index ba964aea..2f4e2c2c 100644
+--- a/works/src/git_harness/harnesses/pi/managed.py
++++ b/works/src/git_harness/harnesses/pi/managed.py
+@@ -89,7 +89,6 @@ def live_read(request):
+         raise HistoryConflict("Pi native history has not been verified on disk") from error
+     second = current(session, budget)
+     stable_fields = (
+-        "client_version",
+         "pid",
+         "session_id",
+         "launch_directory",
+diff --git a/works/tests/integration/test_pi_public.py b/works/tests/integration/test_pi_public.py
+index 8c9d611c..8a8ae8cc 100644
+--- a/works/tests/integration/test_pi_public.py
++++ b/works/tests/integration/test_pi_public.py
+@@ -33,9 +33,7 @@ def test_public_probe_read_and_uncertain_send_use_existing_view(scope):
+     result = adapter.send(SendRequest(session, "literal /hello 世界\nline", 2, session.owner))
+     assert result.status is DeliveryStatus.UNCERTAIN
+     assert sum(call[1] == "send" for call in calls) == 1
+-    assert bool(adapter.capabilities.supported) == (
+-        platform.system() in {"Linux", "Darwin"}
+-    )
++    assert bool(adapter.capabilities.supported) == (platform.system() in {"Linux", "Darwin"})
+ 
+ 
+ def test_public_configuration_and_launch_plan_are_concrete(candidate, workspace):
+diff --git a/works/tests/native/Dockerfile.foundation b/works/tests/native/Dockerfile.foundation
+index 206e4434..8180c6af 100644
+--- a/works/tests/native/Dockerfile.foundation
++++ b/works/tests/native/Dockerfile.foundation
+@@ -12,4 +12,4 @@ RUN uv build --wheel --out-dir /tmp/current-wheel && uv pip install --python .ve
+ ARG NATIVE_CLIENT
+ # Installation verifies Node archives and fresh latest-release npm integrity locks; no native client
+ # runs while the image has network access.
+-RUN .venv/bin/python scripts/provision_native.py --destination /opt/native --client "$NATIVE_CLIENT"
++RUN --mount=type=secret,id=github_token .venv/bin/python scripts/provision_native.py --destination /opt/native --client "$NATIVE_CLIENT"
+diff --git a/works/tests/native/antigravity/provision.py b/works/tests/native/antigravity/provision.py
+index ac407076..ad930e87 100644
+--- a/works/tests/native/antigravity/provision.py
++++ b/works/tests/native/antigravity/provision.py
+@@ -2,6 +2,7 @@
+ 
+ import argparse
+ import json
++import os
+ import re
+ import shutil
+ import sys
+@@ -20,13 +21,17 @@ def latest_asset(platform, architecture):
+     }.get((platform, architecture))
+     if name is None:
+         raise ValueError("Antigravity platform artifact is unavailable")
+-    request = urllib.request.Request(
+-        LATEST_URL,
+-        headers={
+-            "User-Agent": "git-harness-native-tests",
+-            "Accept": "application/vnd.github+json",
+-        },
+-    )
++    headers = {
++        "User-Agent": "git-harness-native-tests",
++        "Accept": "application/vnd.github+json",
++    }
++    token = os.environ.get("GITHUB_TOKEN")
++    secret = Path("/run/secrets/github_token")
++    if token is None and secret.is_file():
++        token = secret.read_text().strip()
++    if token:
++        headers["Authorization"] = "Bearer " + token
++    request = urllib.request.Request(LATEST_URL, headers=headers)
+     with urllib.request.urlopen(request) as response:
+         release = json.load(response)
+     if (
+diff --git a/works/tests/native/claude/capsule.py b/works/tests/native/claude/capsule.py
+index 0cc6729c..e96e3c22 100644
+--- a/works/tests/native/claude/capsule.py
++++ b/works/tests/native/claude/capsule.py
+@@ -29,6 +29,19 @@ def configure_owned_hooks(request):
+     assert not unused_mcp.exists() and not unused_mcp.is_symlink()
+ 
+ 
++def complete_system_reminder(text):
++    return (
++        text.count("<system-reminder>") == 1
++        and text.count("</system-reminder>") == 1
++        and text.rstrip().endswith("</system-reminder>")
++    )
++
++
++def deferred_tools_reminder(block, fixture):
++    text = block.get("text", "")
++    return text.startswith(fixture["main_context_prefixes"][2]) and complete_system_reminder(text)
++
++
+ def classify(request, fixture):
+     if request.get("model") != fixture["model"]:
+         raise ValueError("unrecognized fixture model")
+@@ -48,6 +61,7 @@ def classify(request, fixture):
+         return "title"
+     if (
+         len(content) == len(fixture["main_context_prefixes"]) + 1
++        and deferred_tools_reminder(content[2], fixture)
+         and all(
+             block.get("text", "").startswith(prefix)
+             for block, prefix in zip(content[:-1], fixture["main_context_prefixes"], strict=True)
+diff --git a/works/tests/native/claude/channel_capsule.py b/works/tests/native/claude/channel_capsule.py
+index bb578ffe..394a064a 100644
+--- a/works/tests/native/claude/channel_capsule.py
++++ b/works/tests/native/claude/channel_capsule.py
+@@ -88,6 +88,7 @@ def exercise(request, monkeypatch, output, root):
+         assert manifest["schema_version"] == 1
+         record = manifest["clients"]["claude"]
+         verify_client(record)
++        output.joinpath("current-client.json").write_text(json.dumps(record, sort_keys=True))
+         client = Path(record["executable"])
+         report["client_sha256"] = record["sha256"]
+         package = Path(git_harness.__file__).resolve().parent
+diff --git a/works/tests/native/claude/channel_controller.py b/works/tests/native/claude/channel_controller.py
+index 3118e44a..8adacf10 100644
+--- a/works/tests/native/claude/channel_controller.py
++++ b/works/tests/native/claude/channel_controller.py
+@@ -40,6 +40,7 @@ from tests.native.claude.failure_projection import (  # noqa: E402
+     observe_cli,
+     observe_timeout,
+ )
++from tests.support.provisioning import verify_client  # noqa: E402
+ 
+ 
+ def plain(raw):
+@@ -863,11 +864,9 @@ class Scenario:
+         assert Path.cwd() == ROOT / "work"
+         assert Path(os.environ["HOME"]).is_relative_to(ROOT)
+         assert Path(os.environ["CLAUDE_CONFIG_DIR"]).is_relative_to(ROOT)
+-        assert hashlib.sha256(Path(self.client).read_bytes()).hexdigest() == (
+-            "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c"
+-            if mac
+-            else "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
+-        )
++        client_record = json.loads(self.output.joinpath("current-client.json").read_text())
++        assert Path(client_record["executable"]).resolve() == Path(self.client).resolve()
++        verify_client(client_record)
+         if any(
+             name in os.environ for name in ("TMUX", "TMUX_PANE", "_GIT_HARNESS_CLAUDE_REGISTRATION")
+         ):
+diff --git a/works/tests/native/claude/channel_fixture.py b/works/tests/native/claude/channel_fixture.py
+index 32e9570a..7809fd37 100644
+--- a/works/tests/native/claude/channel_fixture.py
++++ b/works/tests/native/claude/channel_fixture.py
+@@ -23,6 +23,7 @@ METRICS_PATH = "/api/claude_code/metrics"
+ BOOTSTRAP_PATH = "/api/claude_cli/bootstrap"
+ PENGUIN_PATH = "/api/claude_code_penguin_mode"
+ REGISTRY_PATH = "/mcp-registry/v0/servers"
++REGISTRY_URLS_PATH = "/api/directory/server-urls"
+ HEALTH = {(HOST, "/api/hello"): "api_hello", (AUTH_HOST, "/v1/oauth/hello"): "oauth_hello"}
+ TARGET = ROOT / "work/selected/channel.json"
+ SID = "27000000-0000-4000-8000-000000000001"
+@@ -54,6 +55,7 @@ LIMITS = {
+     "bootstrap": 2,
+     "penguin": 7,
+     "registry": 1,
++    "registry_urls": 1,
+     "main": 1,
+     "title": 1,
+ }
+@@ -62,6 +64,8 @@ BODY_LIMIT = 1024 * 1024
+ 
+ def classify(body, wire):
+     """Only the exact synthetic turn or known title template can receive a reply."""
++    from tests.native.claude.capsule import complete_system_reminder, deferred_tools_reminder
++
+     if body.get("model") != wire["model"]:
+         raise ValueError("unexpected model")
+     messages = body.get("messages")
+@@ -86,7 +90,18 @@ def classify(body, wire):
+     }:
+         return "title"
+     if content[-1]["text"] != ENVELOPE or any(
+-        not any(block["text"].startswith(prefix) for prefix in wire["main_context_prefixes"])
++        not any(
++            block["text"].startswith(prefix)
++            for prefix in [*wire["main_context_prefixes"], wire["channel_tool_context_prefix"]]
++        )
++        or block["text"].startswith(wire["main_context_prefixes"][2])
++        and not deferred_tools_reminder(block, wire)
++        or block["text"].startswith(wire["channel_tool_context_prefix"])
++        and (
++            not complete_system_reminder(block["text"])
++            or block["text"].count("<tools-used-before-summary>") != 1
++            or block["text"].count("</tools-used-before-summary>") != 1
++        )
+         for block in content[:-1]
+     ):
+         raise ValueError("channel payload or context differs")
+@@ -152,6 +167,12 @@ class Normal(Handler):
+         if self.headers.get("Host") != HOST:
+             return self.reject(404, "unexpected_get_host")
+         parsed = urlsplit(self.path)
++        if self.path == REGISTRY_URLS_PATH:
++            try:
++                self.record("registry_urls")
++                return self.json({"urls": []})
++            except ValueError:
++                return self.reject(429, "registry_urls_bound")
+         if parsed.path in {BOOTSTRAP_PATH, REGISTRY_PATH}:
+             try:
+                 if parsed.scheme or parsed.netloc or parsed.fragment:
+diff --git a/works/tests/native/claude/failure_projection.py b/works/tests/native/claude/failure_projection.py
+index 3fcbca5b..07c8ae9d 100644
+--- a/works/tests/native/claude/failure_projection.py
++++ b/works/tests/native/claude/failure_projection.py
+@@ -518,8 +518,10 @@ def _command_facts(command):
+ 
+ 
+ def observe_cli(state, arguments, expected, actual, *, target=None, result=None):
+-    if sys.platform != "darwin":
+-        return
++    def record(**values):
++        with suppress(Exception):
++            state.setdefault("failure_observation", {}).update(values)
++
+     facts = {"cli_" + key: value for key, value in _command_facts(arguments).items()}
+     for key, value in (("cli_expected_exit", expected), ("cli_actual_exit", actual)):
+         facts[key] = value if type(value) is int and -255 <= value <= 255 else None
+@@ -534,10 +536,10 @@ def observe_cli(state, arguments, expected, actual, *, target=None, result=None)
+             "cli_check_available",
+         ):
+             state.get("failure_observation", {}).pop(key, None)
+-    observe(state, **facts)
++    record(**facts)
+     if target is not None and result is not None:
+         with suppress(Exception):
+-            observe(state, **_cli_text(result, str(target)))
++            record(**_cli_text(result, str(target)))
+         if (
+             arguments[5:6] == ["check"]
+             and type(result.stdout) is str
+@@ -555,10 +557,9 @@ def observe_cli(state, arguments, expected, actual, *, target=None, result=None)
+                         "offline",
+                         "unknown",
+                     }:
+-                        observe(state, cli_check_status=status)
++                        record(cli_check_status=status)
+                     if available is None or type(available) is bool:
+-                        observe(
+-                            state,
++                        record(
+                             cli_check_available=(
+                                 "unknown" if available is None else str(available).lower()
+                             ),
+diff --git a/works/tests/native/claude/import_capsule.py b/works/tests/native/claude/import_capsule.py
+index cc80c5ae..c4a6afe5 100644
+--- a/works/tests/native/claude/import_capsule.py
++++ b/works/tests/native/claude/import_capsule.py
+@@ -33,6 +33,8 @@ def controller_report(path, returncode):
+ 
+ 
+ def classify(request, fixture):
++    from tests.native.claude.capsule import deferred_tools_reminder
++
+     if request.get("model") != fixture["model"]:
+         raise ValueError("unrecognized fixture model")
+     messages = request.get("messages")
+@@ -62,6 +64,7 @@ def classify(request, fixture):
+     if (
+         not isinstance(content, list)
+         or len(content) != len(fixture["main_context_prefixes"]) + 1
++        or not deferred_tools_reminder(content[2], fixture)
+         or any(not isinstance(block, dict) or block.get("type") != "text" for block in content)
+         or not all(
+             block.get("text", "").startswith(prefix)
+@@ -220,6 +223,7 @@ def exercise(request, monkeypatch, output, root):
+         original_reject = Handler.reject
+ 
+         def reject(self, status, code):
++            report.setdefault("first_rejection", {"status": status, "code": code})
+             (output / "unexpected-request").touch()
+             return original_reject(self, status, code)
+ 
+@@ -242,7 +246,48 @@ def exercise(request, monkeypatch, output, root):
+                 with self.server.lock:
+                     kind = admit(request, fixture, classes)
+                 (output / "classified-requests.json").write_text(json.dumps(classes) + "\n")
+-            except (ValueError, TypeError, KeyError, AttributeError):
++            except (ValueError, TypeError, KeyError, AttributeError) as error:
++                reasons = {
++                    "unrecognized fixture model",
++                    "unrecognized imported messages",
++                    "ordered imported context differs",
++                    "unrecognized imported new-turn shape",
++                    "duplicate request class",
++                }
++                messages = request.get("messages")
++                report.setdefault(
++                    "first_rejected_classification",
++                    {
++                        "reason": str(error) if str(error) in reasons else None,
++                        "message_count": len(messages) if isinstance(messages, list) else None,
++                        "prior_user_string_matches": (
++                            isinstance(messages, list)
++                            and len(messages) >= 1
++                            and isinstance(messages[0], dict)
++                            and messages[0].get("content") == PRIOR_USER
++                        ),
++                        "prior_user_blocks_match": (
++                            isinstance(messages, list)
++                            and len(messages) >= 1
++                            and isinstance(messages[0], dict)
++                            and messages[0].get("content") == [{"type": "text", "text": PRIOR_USER}]
++                        ),
++                        "prior_assistant_blocks_match": (
++                            isinstance(messages, list)
++                            and len(messages) >= 2
++                            and isinstance(messages[1], dict)
++                            and messages[1].get("content")
++                            == [{"type": "text", "text": PRIOR_REPLY}]
++                        ),
++                        "roles": [
++                            row.get("role") if row.get("role") in {"user", "assistant"} else None
++                            for row in messages[:8]
++                            if isinstance(row, dict)
++                        ]
++                        if isinstance(messages, list)
++                        else None,
++                    },
++                )
+                 return reject(self, 400, "unknown_fixed_request_shape")
+             if kind == "main":
+                 (output / "main-seen").touch()
+@@ -359,6 +404,21 @@ def exercise(request, monkeypatch, output, root):
+             report["proxy_thread_stopped"] = not proxy_thread.is_alive()
+         from tests.support.native_isolation import record_failure
+ 
++        rejected = report.get("first_rejected_classification")
++        if rejected is not None:
++            report.setdefault("controller", {}).setdefault("failure_observation", {}).update(
++                mock_rejected_request=True,
++                mock_message_count=rejected["message_count"],
++                mock_model_differs=rejected["reason"] == "unrecognized fixture model",
++                mock_ordered_context_differs=rejected["reason"]
++                == "ordered imported context differs",
++                mock_new_turn_shape_differs=rejected["reason"]
++                == "unrecognized imported new-turn shape",
++                mock_duplicate_class=rejected["reason"] == "duplicate request class",
++                mock_prior_user_string_matches=rejected["prior_user_string_matches"],
++                mock_prior_user_blocks_match=rejected["prior_user_blocks_match"],
++                mock_prior_assistant_blocks_match=rejected["prior_assistant_blocks_match"],
++            )
+         report["failure_facts"] = record_failure(output, "claude-imported", report)
+         (output / "report.json").write_text(json.dumps(report, indent=2) + "\n")
+     return report
+diff --git a/works/tests/native/claude/import_controller.py b/works/tests/native/claude/import_controller.py
+index cd8aa322..1a88f5d2 100644
+--- a/works/tests/native/claude/import_controller.py
++++ b/works/tests/native/claude/import_controller.py
+@@ -152,6 +152,7 @@ class ImportedScenario(base.Scenario):
+         self.cli("message", PAYLOAD)
+         (self.output / "allow-response").touch()
+         while FIXED not in self.screen()["text"]:
++            self.remaining(1)
+             time.sleep(0.1)
+         assert FIXED in self.screen()["text"]
+         self.wait_empty()
+diff --git a/works/tests/native/claude/import_wire.json b/works/tests/native/claude/import_wire.json
+index a4a38d4b..0479725e 100644
+--- a/works/tests/native/claude/import_wire.json
++++ b/works/tests/native/claude/import_wire.json
+@@ -9,6 +9,7 @@
+   "main_context_prefixes": [
+     "<system-reminder>\n# Environment",
+     "<system-reminder>\nYou are powered by the model named Haiku 4.5. The exact model ID is claude-haiku-4-5-20251001. Assistant knowledge cutoff is February 2025.",
++    "<system-reminder>\nThe following deferred tools are now available via ToolSearch. Their schemas are",
+     "<system-reminder>\nAvailable agent types for the Agent tool:",
+     "<system-reminder>\nThe following skills are available for use with the Skill tool:",
+     "<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>",
+diff --git a/works/tests/native/claude/wire.json b/works/tests/native/claude/wire.json
+index a4a38d4b..3060ca54 100644
+--- a/works/tests/native/claude/wire.json
++++ b/works/tests/native/claude/wire.json
+@@ -9,10 +9,12 @@
+   "main_context_prefixes": [
+     "<system-reminder>\n# Environment",
+     "<system-reminder>\nYou are powered by the model named Haiku 4.5. The exact model ID is claude-haiku-4-5-20251001. Assistant knowledge cutoff is February 2025.",
++    "<system-reminder>\nThe following deferred tools are now available via ToolSearch. Their schemas are",
+     "<system-reminder>\nAvailable agent types for the Agent tool:",
+     "<system-reminder>\nThe following skills are available for use with the Skill tool:",
+     "<system-reminder>\n<total_tokens>15000000 tokens left</total_tokens>",
+     "<system-reminder>\nToday's date is ",
+     "<system-reminder>\nAttribution for git commits and pull requests you create from here on (this replaces Claude Code's own earlier attribution guidance, such as a previous copy of this reminder; the user's own instructions about these lines, such as a CLAUDE.md or memory rule, take precedence over this reminder, but do not add attribution lines this reminder leaves out):"
+-  ]
++  ],
++  "channel_tool_context_prefix": "<system-reminder>\n<tools-used-before-summary>mcp__git-harness__channel</tools-used-before-summary>"
+ }
+diff --git a/works/tests/native/codex/controller.py b/works/tests/native/codex/controller.py
+index 1e5d858a..b06ef1ee 100644
+--- a/works/tests/native/codex/controller.py
++++ b/works/tests/native/codex/controller.py
+@@ -211,6 +211,26 @@ class View:
+             observed_exit = (
+                 os.waitstatus_to_exitcode(self.status) if self.status is not None else None
+             )
++            if self.status is not None:
++                # Closed failure facts only: never copy terminal contents into
++                # the public report or change the registration assertion.
++                report["stage"] = "registration"
++                report["failure_observation"] = {
++                    "core_exit_before_registration": observed_exit,
++                    "requested_resume": expected_sid is not None,
++                    "helper_handoff_captured": self.proof is not None,
++                    "private_launch_refused": (
++                        b"git-harness: Codex owned launch refused or failed" in self.transcript
++                    ),
++                    "shutdown_uncertain": b"git-harness: Codex shutdown is uncertain"
++                    in self.transcript,
++                    "saved_origin_disagrees": (
++                        b"Codex saved launch origin is missing or disagrees" in self.transcript
++                    ),
++                    "installation_changed": b"installation_changed:" in self.transcript,
++                    "owner_uncertain": b"uncertain_owner:" in self.transcript,
++                    "native_error_visible": b"Error:" in self.transcript,
++                }
+             assert self.status is None, (
+                 f"Core exited {observed_exit} before registration; see private exception capture"
+             )
+diff --git a/works/tests/unit/test_activation.py b/works/tests/unit/test_activation.py
+index d85e3985..a4131258 100644
+--- a/works/tests/unit/test_activation.py
++++ b/works/tests/unit/test_activation.py
+@@ -1653,9 +1653,7 @@ def test_only_native_opencode_wiring_opts_into_enrollment_on_linux():
+     from git_harness.harnesses import HARNESSES
+ 
+     assert {name for name, adapter in HARNESSES.items() if service.supported(adapter)} == (
+-        {"opencode"}
+-        if sys.platform in {"linux", "darwin"}
+-        else set()
++        {"opencode"} if sys.platform in {"linux", "darwin"} else set()
+     )
+ 
+ 
+diff --git a/works/tests/unit/test_ci_release.py b/works/tests/unit/test_ci_release.py
+index d42cf28e..0c9244ee 100644
+--- a/works/tests/unit/test_ci_release.py
++++ b/works/tests/unit/test_ci_release.py
+@@ -467,7 +467,11 @@ def test_both_native_jobs_keep_required_selection_and_finite_aggregate_budget():
+     assert "scripts/provision_native.py" in runs[0] and "--client all" in runs[0]
+     assert "uv build" in runs[0] and "--no-deps --reinstall dist/*.whl" in runs[0]
+     assert "scripts/check_native_acceptance.py" in runs[0]
+-    assert all("env" not in step for step in mac["steps"])
++    prepare = next(
++        step for step in mac["steps"] if "scripts/provision_native.py" in step.get("run", "")
++    )
++    assert prepare["env"] == {"GITHUB_TOKEN": "${{ github.token }}"}
++    assert all("env" not in step for step in mac["steps"] if step is not prepare)
+     assert "--inside" not in runs[1]  # Runner applies macOS confinement first.
+     assert len(acceptance_nodes("claude")) == 3
+     assert 'test "$GITHUB_ACTIONS" = true' in runs[0]
+@@ -779,3 +783,23 @@ def test_mac_report_write_failure_keeps_original_runner_error_exit(monkeypatch,
+     assert "native_runner_report_unavailable" in output.err
+     assert "timed out after 1134" in output.err
+     assert "PRIVATE_PARTIAL" not in output.out + output.err
++
++
++def test_latest_release_auth_is_confined_to_data_only_build_steps():
++    workflow = json.loads((WORKFLOWS / "ci.yml").read_text())
++    for name in ("native-linux", "native-macos"):
++        job = workflow["jobs"][name]
++        assert "GITHUB_TOKEN" not in job.get("env", {})
++        steps = [step for step in job["steps"] if "run" in step]
++        prepare, execute = steps
++        assert prepare["env"] == {"GITHUB_TOKEN": "${{ github.token }}"}
++        assert "env" not in execute and "GITHUB_TOKEN" not in execute["run"]
++        if name == "native-linux":
++            assert "--secret id=github_token,env=GITHUB_TOKEN" in prepare["run"]
++            assert "--build-arg GITHUB_TOKEN" not in prepare["run"]
++    dockerfile = (PRODUCT / "tests/native/Dockerfile.foundation").read_text()
++    assert (
++        "RUN --mount=type=secret,id=github_token .venv/bin/python scripts/provision_native.py"
++        in dockerfile
++    )
++    assert "ENV GITHUB_TOKEN" not in dockerfile and "ARG GITHUB_TOKEN" not in dockerfile
+diff --git a/works/tests/unit/test_claude_channel_native_suite.py b/works/tests/unit/test_claude_channel_native_suite.py
+index 0b9a9ce9..fcfb4cf5 100644
+--- a/works/tests/unit/test_claude_channel_native_suite.py
++++ b/works/tests/unit/test_claude_channel_native_suite.py
+@@ -245,6 +245,51 @@ def test_unknown_model_or_content_is_refused_before_fixed_response(change):
+         fixture.classify(body, WIRE)
+ 
+ 
++def test_native_controlled_tool_context_keeps_exact_channel_envelope():
++    body = request()
++    body["messages"][0]["content"] = [
++        {"type": "text", "text": WIRE["channel_tool_context_prefix"] + "\n</system-reminder>"},
++        {"type": "text", "text": fixture.ENVELOPE},
++    ]
++    assert fixture.classify(body, WIRE) == "main"
++
++
++@pytest.mark.parametrize("change", ["unknown_tool", "truncated", "nested"])
++def test_native_tool_context_does_not_accept_unknown_or_malformed_reminder(change):
++    text = WIRE["channel_tool_context_prefix"] + "\n</system-reminder>"
++    if change == "unknown_tool":
++        text = text.replace("mcp__git-harness__channel", "mcp__unrelated__channel")
++    elif change == "truncated":
++        text = text.removesuffix("</system-reminder>")
++    else:
++        text += "<system-reminder>extra</system-reminder>"
++    body = request()
++    body["messages"][0]["content"] = [
++        {"type": "text", "text": text},
++        {"type": "text", "text": fixture.ENVELOPE},
++    ]
++    with pytest.raises(ValueError):
++        fixture.classify(body, WIRE)
++
++
++def test_official_registry_url_list_is_empty_and_bounded_offline(tmp_path):
++    ca, cert, key = tls.certificates(tmp_path)
++    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
++        assert tls_request(server, ca, "GET", fixture.REGISTRY_URLS_PATH) == (200, {"urls": []})
++        assert tls_request(server, ca, "GET", fixture.REGISTRY_URLS_PATH)[0] == 429
++        assert server.counts["registry_urls"] == 1 and not server.requests
++
++
++@pytest.mark.parametrize(
++    "path", ["/api/directory/server-urls?extra=true", "/api/directory/unknown"]
++)
++def test_registry_urls_does_not_accept_unknown_query_or_route(tmp_path, path):
++    ca, cert, key = tls.certificates(tmp_path)
++    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
++        assert tls_request(server, ca, "GET", path)[0] == 404
++        assert server.counts["registry_urls"] == 0 and not server.requests
++
++
+ def test_verified_tls_bootstrap_fixed_reply_and_duplicate_refusal(tmp_path):
+     ca, cert, key = tls.certificates(tmp_path)
+     (tmp_path / "release-main").touch()
+diff --git a/works/tests/unit/test_claude_composer.py b/works/tests/unit/test_claude_composer.py
+index 98a27b3a..758b7305 100644
+--- a/works/tests/unit/test_claude_composer.py
++++ b/works/tests/unit/test_claude_composer.py
+@@ -64,3 +64,17 @@ def test_nbsp_inside_expected_text_is_not_normalized_to_space():
+ 
+ def test_extra_visible_input_cannot_match_empty_prompt():
+     assert observe(RECORDS[1], expected_input=None, cursor_x=2) is None
++
++
++@pytest.mark.parametrize("record", [RECORDS[0], RECORDS[1], RECORDS[3]])
++def test_observed_footer_without_agents_hint_preserves_exact_input(record):
++    # TASK-044 latest native observation: only the optional agents hint is absent.
++    lines = record["text"].splitlines()
++    lines[-1] = "  ⏸ manual mode on · ? for shortcuts"
++    text = "\n".join(lines) + "\n"
++    value = observe(record, text=text)
++    assert value is not None and value.text == (record["expected"] or "")
++    assert observe(record, text=text, expected_input="different") is None
++    assert observe(record, text=text, cursor_x=record["cursor_x"] + 1) is None
++    lines[-1] += " · unknown dialog"
++    assert observe(record, text="\n".join(lines) + "\n") is None
+diff --git a/works/tests/unit/test_claude_supervisor.py b/works/tests/unit/test_claude_supervisor.py
+index 9ce54d7d..b06ab972 100644
+--- a/works/tests/unit/test_claude_supervisor.py
++++ b/works/tests/unit/test_claude_supervisor.py
+@@ -1,5 +1,6 @@
+ """One native child is simulated; no client, inference or user state is used."""
+ 
++import json
+ import os
+ import subprocess
+ from types import SimpleNamespace
+@@ -10,7 +11,7 @@ import pytest
+ from git_harness.errors import GitHarnessError
+ from git_harness.harnesses.claude import read_context, supervisor
+ from git_harness.harnesses.claude.metadata import MetadataUnknown, Observation
+-from git_harness.session import RegistrationReceipt, Target
++from git_harness.session import NativeSession, RegistrationReceipt, Target
+ 
+ pytestmark = pytest.mark.unit
+ SID = "10000000-0000-4000-8000-000000000000"
+@@ -78,8 +79,11 @@ def owned(workspace, monkeypatch):
+         return RegistrationReceipt(descriptor, None)
+ 
+     monkeypatch.setattr(supervisor, "register", register)
++    checkpoint = SimpleNamespace(value=None)
+     monkeypatch.setattr(
+-        supervisor, "HistoryStore", lambda target, environment: (target, environment)
++        supervisor,
++        "HistoryStore",
++        lambda target, environment: SimpleNamespace(snapshot=lambda: checkpoint.value),
+     )
+ 
+     def sync(store, adapters, environment, request):
+@@ -103,6 +107,7 @@ def owned(workspace, monkeypatch):
+         descriptor=descriptor,
+         adapter=adapter,
+         adapters={"claude": adapter},
++        checkpoint=checkpoint,
+     )
+ 
+ 
+@@ -140,6 +145,44 @@ def test_one_child_original_receipt_only_at_child_exit(owned, resumed, option):
+     assert owned.descriptor["agent_id"] == "newer"
+ 
+ 
++def checkpoint_context(owned):
++    native = NativeSession("claude", SID, owned.target.launch_directory)
++    return read_context.encode(native, supervisor.native_home(owned.env))
++
++
++def set_checkpoint(owned, context):
++    owned.checkpoint.value = SimpleNamespace(
++        sessions={
++            supervisor.SourceIdentity("claude", SID).key: SimpleNamespace(history_context=context)
++        }
++    )
++
++
++def test_resume_keeps_exact_checkpoint_origin_with_new_release_observation(owned):
++    context = checkpoint_context(owned)
++    set_checkpoint(owned, context)
++    assert run(owned, resumed=True) == 0
++    native = next(call[1] for call in owned.calls if call[0] == "register")
++    assert native.history_context == context
++    assert json.loads(context)["client_version"] is None
++    assert native.owner.process.pid == owned.child.pid
++    assert owned.calls[-1][1]["expected_owner"].agent_id == "original"
++
++
++@pytest.mark.parametrize("change", ["session_id", "launch_directory", "home", "malformed"])
++def test_resume_checkpoint_origin_mismatch_never_registers_fresh_context(owned, change):
++    value = json.loads(checkpoint_context(owned))
++    if change == "session_id":
++        value[change] = "20000000-0000-4000-8000-000000000000"
++    elif change in {"launch_directory", "home"}:
++        value[change] += "/other"
++    else:
++        value.pop("version")
++    set_checkpoint(owned, json.dumps(value))
++    assert run(owned, resumed=True) == 1
++    assert [call[0] for call in owned.calls] == ["spawn"]
++
++
+ def test_failed_final_sync_still_stops_original_owner(owned, monkeypatch):
+     def fail(*args):
+         owned.calls.append(("sync-failed", args[-1]))
+diff --git a/works/tests/unit/test_codex_owned_runtime.py b/works/tests/unit/test_codex_owned_runtime.py
+index 27981ba8..afbaee18 100644
+--- a/works/tests/unit/test_codex_owned_runtime.py
++++ b/works/tests/unit/test_codex_owned_runtime.py
+@@ -21,6 +21,7 @@ from git_harness.harnesses.base import (
+     WriteHistoryRequest,
+ )
+ from git_harness.harnesses.codex import api, owned, read_context, runtime, storage
++from git_harness.harnesses.codex.api import Client as ProtocolClient
+ from git_harness.history import HistoryConflict, ProjectionBoundary
+ from git_harness.processes import ProcessIdentity
+ from git_harness.session import RuntimeOwner
+@@ -314,6 +315,102 @@ def test_captured_history_routing_ignores_later_wrong_home_and_requires_context(
+     )
+ 
+ 
++def test_live_history_path_precedes_native_index(native, live):
++    home = read_context.home(native)
++    assert not (home / "state_5.sqlite").exists()
++    storage._sidecar_path(home, native.session_id).unlink()
++    original = native.history_path.read_bytes()
++    result = runtime.OwnedAdapter().read_history(
++        ReadHistoryRequest(replace(native, history_path=None), 1)
++    )
++    assert result.session.history_path == native.history_path
++    assert native.history_path.read_bytes() == original
++    assert live.calls == ["facts", "connect", "thread", "facts", "close"]
++
++
++@pytest.mark.parametrize(
++    "changes",
++    [
++        {"loaded": False},
++        {"direct_input": False},
++        {"ephemeral": True},
++        {"parent_id": "another-root"},
++        {"path": None},
++        {"path": Path("/tmp/unrelated-rollout.jsonl")},
++    ],
++)
++def test_live_history_refuses_unverified_root_or_path(native, live, changes):
++    live.row = replace(live.row, **changes)
++    with pytest.raises(HistoryConflict):
++        runtime.OwnedAdapter().read_history(
++            ReadHistoryRequest(replace(native, history_path=None), 1)
++        )
++
++
++@pytest.mark.parametrize("changed", ["owner", "peer"])
++def test_live_history_rechecks_original_owner_and_peer(native, live, changed):
++    if changed == "owner":
++        native = replace(native, owner=replace(native.owner, runtime_id="another-owner"))
++    else:
++        live.fail_after = True
++    with pytest.raises(HistoryConflict, match="live history path is unverified"):
++        runtime.OwnedAdapter().read_history(
++            ReadHistoryRequest(replace(native, history_path=None), 1)
++        )
++
++
++def test_cold_history_does_not_infer_path_or_start_backend(native, live, monkeypatch):
++    home = read_context.home(native)
++    storage._sidecar_path(home, native.session_id).unlink()
++    monkeypatch.setattr(runtime, "process_alive", lambda process: False)
++    with pytest.raises(HistoryConflict, match="no verified path"):
++        runtime.OwnedAdapter().read_history(
++            ReadHistoryRequest(replace(native, history_path=None), 1)
++        )
++    assert live.calls == []
++
++
++@pytest.mark.parametrize("field", ["id", "sessionId", "cwd"])
++def test_live_history_rejects_wrong_native_thread_identity(native, live, monkeypatch, field):
++    row = {
++        "id": native.session_id,
++        "sessionId": native.session_id,
++        "cwd": str(native.launch_directory),
++        "path": str(native.history_path),
++        "status": {"type": "idle"},
++        "canAcceptDirectInput": True,
++        "ephemeral": False,
++        "parentThreadId": None,
++    }
++    row[field] = "/tmp/another-cwd" if field == "cwd" else "another-session"
++    rpc = SimpleNamespace(_request=lambda method, params: {"thread": row})
++    monkeypatch.setattr(
++        api.Client, "thread", lambda client, sid, cwd: ProtocolClient.thread(rpc, sid, cwd)
++    )
++    with pytest.raises(HistoryConflict, match="live history path is unverified"):
++        runtime.OwnedAdapter().read_history(
++            ReadHistoryRequest(replace(native, history_path=None), 1)
++        )
++
++
++def test_live_history_shares_budget_with_storage(native, live, monkeypatch, fake_clock):
++    original = api.Client.thread
++
++    def delayed(client, sid, cwd):
++        fake_clock.advance(0.4)
++        return original(client, sid, cwd)
++
++    monkeypatch.setattr(api.Client, "thread", delayed)
++    original_read = storage.read
++
++    def read(request, environment):
++        assert request.timeout == pytest.approx(0.6)
++        return original_read(request, environment)
++
++    monkeypatch.setattr(storage, "read", read)
++    runtime.OwnedAdapter().read_history(ReadHistoryRequest(replace(native, history_path=None), 1))
++
++
+ def test_private_runtime_does_not_replace_public_adapter():
+     from git_harness.harnesses import HARNESSES
+ 
+diff --git a/works/tests/unit/test_pi_configuration.py b/works/tests/unit/test_pi_configuration.py
+index fa2e2550..36f59a1d 100644
+--- a/works/tests/unit/test_pi_configuration.py
++++ b/works/tests/unit/test_pi_configuration.py
+@@ -33,7 +33,8 @@ def test_extension_is_rendered_selectively_and_repeated_install_is_readonly(conf
+     configuration.configure(configuration_request)
+     assert (path.read_bytes(), path.stat().st_mtime_ns) == before
+     assert any(
+-        "Linux ARM 0.80.6" in warning and "uncertain" in warning for warning in result.warnings
++        "installed native package/entry" in warning and "uncertain" in warning
++        for warning in result.warnings
+     )
+ 
+ 
+diff --git a/works/tests/unit/test_pi_history.py b/works/tests/unit/test_pi_history.py
+index 2d05f122..ff74157b 100644
+--- a/works/tests/unit/test_pi_history.py
++++ b/works/tests/unit/test_pi_history.py
+@@ -520,12 +520,68 @@ def test_projection_metadata_must_be_valid_native_text(records, field, value):
+         serialize(read(records).events, TARGET, Path(records[0]["cwd"]), **{field: value})
+ 
+ 
+-def test_other_version_system_role_is_not_silently_portable(records):
++def test_system_role_with_native_images_remains_malformed(records):
+     records[1]["message"]["role"] = "system"
+     with pytest.raises(HistoryConflict):
+         read(records)
+ 
+ 
++@pytest.mark.parametrize(
++    "content", ["native instructions", [{"type": "text", "text": "native instructions"}]]
++)
++def test_system_text_is_not_silently_portable(records, content):
++    records[1]["message"].update(role="system", content=content)
++    value = read(records)
++    assert all(event.provenance.record_index != 1 for event in value.events)
++    assert [
++        (loss.reason, loss.count)
++        for loss in value.losses
++        if loss.reason == "pi.native_context_message"
++    ] == [("pi.native_context_message", 1)]
++
++
++@pytest.mark.parametrize(
++    "changes",
++    [
++        {"role": "unknownNativeRole"},
++        {"content": [{"type": "image", "data": "not-system-text"}]},
++        {"sections": []},
++        {"sections": {"tools": 42}},
++        {"toolsAdded": {}},
++        {"toolsAdded": [{"name": "tool", "description": "description", "parameters": []}]},
++        {"toolsRemoved": [{"name": ""}]},
++    ],
++)
++def test_unknown_or_malformed_system_context_refuses(records, changes):
++    records[1]["message"].update({"role": "system", **changes})
++    with pytest.raises(HistoryConflict):
++        read(records)
++
++
++def test_system_context_loss_keeps_physical_prefix_cursor_and_no_duplicate(records):
++    before = read(records)
++    context = copy.deepcopy(records[1])
++    context.update(id="00000006", parentId="00000005")
++    context["message"] = {
++        "role": "system",
++        "content": "native system instructions",
++        "timestamp": 1,
++        "sections": {"tools": "native declarations", "removed": None},
++        "toolsAdded": [{"name": "test", "description": "fixed", "parameters": {"type": "object"}}],
++        "toolsRemoved": [{"name": "previous"}],
++    }
++    records.append(context)
++    delta = read(records, leaf="00000006", cursor=before.cursor)
++    assert not delta.events and delta.cursor.record_count == len(records)
++    assert any(
++        loss.reason == "pi.native_context_message" and loss.count == 1 for loss in delta.losses
++    )
++    assert not read(records, leaf="00000006", cursor=delta.cursor).events
++    records[-1]["message"]["content"] = "changed native instructions"
++    with pytest.raises(HistoryConflict, match="prefix changed"):
++        read(records, leaf="00000006", cursor=delta.cursor)
++
++
+ @pytest.mark.parametrize("name,expected_count", [("rich", 9), ("summary", 7)])
+ def test_actual_sdk_cold_leaf_and_cli_resume_keep_prefix_and_incremental_events(
+     name, expected_count
+diff --git a/works/tests/unit/test_pi_managed.py b/works/tests/unit/test_pi_managed.py
+index daecb418..bdc7b754 100644
+--- a/works/tests/unit/test_pi_managed.py
++++ b/works/tests/unit/test_pi_managed.py
+@@ -123,6 +123,20 @@ def test_live_read_uses_verified_sdk_leaf_and_fixed_file_origin(scope):
+     assert len(calls) == 3 and all(call[1] == "probe" for call in calls)
+ 
+ 
++def test_diagnostic_release_refresh_does_not_change_verified_live_history(scope, monkeypatch):
++    session, value, file, _ = scope
++    unchanged = file.read_bytes()
++    releases = iter([None, "observed-current", "observed-refreshed"])
++
++    def exchange(*_args, **_options):
++        return {"status": "current", "native": {**value, "client_version": next(releases)}}
++
++    monkeypatch.setattr(protocol, "exchange", exchange)
++    result = managed.live_read(ReadHistoryRequest(session, 1))
++    assert len(result.events) == 5 and file.read_bytes() == unchanged
++    assert result.session.history_context == session.history_context
++
++
+ def test_sdk_leaf_move_without_file_bytes_is_conflict(scope, monkeypatch):
+     session, value, file, _ = scope
+     unchanged = file.read_bytes()
+diff --git a/works/tests/unit/test_pi_registration.py b/works/tests/unit/test_pi_registration.py
+index 28159e2e..01846fd8 100644
+--- a/works/tests/unit/test_pi_registration.py
++++ b/works/tests/unit/test_pi_registration.py
+@@ -7,7 +7,7 @@ import os
+ import socket
+ import sys
+ import tempfile
+-from dataclasses import asdict
++from dataclasses import asdict, replace
+ from pathlib import Path
+ from types import SimpleNamespace
+ 
+@@ -20,7 +20,13 @@ from git_harness.errors import GitHarnessError
+ from git_harness.harnesses.pi import native, protocol, registration
+ from git_harness.harnesses.pi.adapter import Adapter
+ from git_harness.processes import ProcessIdentity
+-from git_harness.session import Target, read_registration, registered_owner
++from git_harness.session import (
++    NativeSession,
++    RuntimeOwner,
++    Target,
++    read_registration,
++    registered_owner,
++)
+ 
+ pytestmark = pytest.mark.unit
+ SID = "10000000-0000-4000-8000-000000000000"
+@@ -127,6 +133,59 @@ def test_same_sid_reload_keeps_core_label_and_captured_origin(runtime, tmp_path)
+     assert not registration.read_context.path(context["session_file"]).exists()
+ 
+ 
++@pytest.mark.parametrize(
++    "change", [None, "session_id", "launch_directory", "agent_directory", "session_file"]
++)
++def test_captured_origin_ignores_release_observation_only(runtime, monkeypatch, change):
++    context, identity, environment = runtime
++    target = Target(Path(environment[native.REGISTRATION]), Path(context["launch_directory"]))
++    session = NativeSession(
++        "pi",
++        context["session_id"],
++        target.launch_directory,
++        owner=RuntimeOwner("fresh-owner", identity, "pi:" + context["session_id"]),
++    )
++    saved = registration.read_context.encode(
++        session,
++        agent_dir=context["agent_directory"],
++        session_file=context["session_file"],
++        session_dir=context["session_directory"],
++        client_version=None,
++    )
++    live_context = json.loads(saved)
++    live_context["client_version"] = "observed-current-release"
++    session = replace(session, history_context=json.dumps(live_context))
++    if change:
++        saved_context = json.loads(saved)
++        saved_context[change] = (
++            "20000000-0000-4000-8000-000000000000"
++            if change == "session_id"
++            else saved_context[change] + "/other"
++        )
++        saved = json.dumps(saved_context)
++    checks = []
++    store = SimpleNamespace(
++        pin=lambda: "pin",
++        _pending=lambda: None,
++        snapshot=lambda: SimpleNamespace(
++            sessions={
++                registration.SourceIdentity("pi", session.session_id).key: SimpleNamespace(
++                    history_context=saved
++                )
++            }
++        ),
++        check_pin=lambda pin: checks.append(pin),
++    )
++    monkeypatch.setattr(registration, "HistoryStore", lambda *args: store)
++    if change:
++        with pytest.raises((ValueError, GitHarnessError)):
++            registration.captured_origin(target, session, Budget(1))
++    else:
++        result = registration.captured_origin(target, session, Budget(1))
++        assert result.history_context == saved and result.owner == session.owner
++        assert result.owner.agent_id == "fresh-owner" and checks == ["pin"]
++
++
+ def test_different_sid_live_replacement_remains_refused(runtime, tmp_path):
+     first = register_scope(runtime, tmp_path, "first")
+     context, identity, environment = runtime
+diff --git a/works/tests/unit/test_provisioning.py b/works/tests/unit/test_provisioning.py
+index d15dcc28..cae7dd6d 100644
+--- a/works/tests/unit/test_provisioning.py
++++ b/works/tests/unit/test_provisioning.py
+@@ -287,6 +287,7 @@ def test_native_install_resolves_latest_each_time_and_uses_fresh_integrity_lock(
+ ):
+     from tests.support.provisioning import verify_client
+ 
++    monkeypatch.setenv("GITHUB_TOKEN", "synthetic-job-token-not-a-credential")
+     node = tmp_path / "node"
+     for index in range(2):
+         destination = tmp_path / f"native{index}"
+@@ -519,3 +520,34 @@ def test_pi_provision_records_only_verified_platform_addon(
+         else:
+             assert agy_calls == []
+     assert checked == []
++
++
++@pytest.mark.parametrize("mode", ["job-environment", "build-secret"])
++def test_latest_metadata_uses_job_auth_only_for_official_api(monkeypatch, tmp_path, mode):
++    import urllib.request
++
++    from tests.native.antigravity import provision
++
++    token = "synthetic-job-token-not-a-credential"
++    secret = tmp_path / "build-secret"
++    secret.write_text(token + "\n")
++    original_path = provision.Path
++    monkeypatch.setattr(
++        provision,
++        "Path",
++        lambda value: secret if str(value) == "/run/secrets/github_token" else original_path(value),
++    )
++    if mode == "job-environment":
++        monkeypatch.setenv("GITHUB_TOKEN", token)
++    else:
++        monkeypatch.delenv("GITHUB_TOKEN", raising=False)
++
++    @contextmanager
++    def response(request):
++        assert request.full_url == provision.LATEST_URL
++        assert request.get_header("Authorization") == "Bearer " + token
++        yield io.BytesIO(json.dumps(release_metadata("v99.0.0")).encode())
++
++    monkeypatch.setattr(urllib.request, "urlopen", response)
++    result = provision.latest_asset("linux", "aarch64")
++    assert result[0] == "v99.0.0" and token not in json.dumps(result)
+diff --git a/works/tests/unit/test_claude_native_context.py b/works/tests/unit/test_claude_native_context.py
+new file mode 100644
+index 00000000..1566a7da
+--- /dev/null
++++ b/works/tests/unit/test_claude_native_context.py
+@@ -0,0 +1,61 @@
++"""Latest ToolSearch reminder in fixed mocks; payload and prior context stay exact."""
++
++import copy
++import json
++from pathlib import Path
++
++import pytest
++
++from tests.native.claude import capsule, import_capsule
++
++
++@pytest.fixture(params=[capsule, import_capsule], ids=["ordinary", "imported"])
++def request_case(request):
++    module = request.param
++    name = "wire.json" if module is capsule else "import_wire.json"
++    wire = json.loads((Path(capsule.__file__).parent / name).read_text())
++    content = [
++        {"type": "text", "text": prefix + "\ncontrolled native context\n</system-reminder>"}
++        for prefix in wire["main_context_prefixes"]
++    ] + [{"type": "text", "text": module.PAYLOAD}]
++    messages = []
++    if module is import_capsule:
++        messages = [
++            {"role": "user", "content": module.PRIOR_USER},
++            {"role": "assistant", "content": [{"type": "text", "text": module.PRIOR_REPLY}]},
++        ]
++    messages.append({"role": "user", "content": content})
++    return module, wire, {"model": wire["model"], "messages": messages}
++
++
++def test_specific_complete_native_reminder_keeps_fixed_main_turn(request_case):
++    module, wire, body = request_case
++    assert module.classify(body, wire) == "main"
++
++
++@pytest.mark.parametrize("change", ["unknown", "truncated", "nested", "wrong_slot", "payload"])
++def test_unknown_or_malformed_reminder_does_not_relax_request(request_case, change):
++    module, wire, original = request_case
++    body = copy.deepcopy(original)
++    content = body["messages"][-1]["content"]
++    if change == "unknown":
++        content[2]["text"] = "<system-reminder>\nUnknown context\n</system-reminder>"
++    elif change == "truncated":
++        content[2]["text"] = content[2]["text"].removesuffix("</system-reminder>")
++    elif change == "nested":
++        content[2]["text"] += "<system-reminder>extra</system-reminder>"
++    elif change == "wrong_slot":
++        content[2], content[3] = content[3], content[2]
++    else:
++        content[-1]["text"] = "another turn"
++    with pytest.raises(ValueError):
++        module.classify(body, wire)
++
++
++def test_imported_prior_context_still_must_match_exactly():
++    wire = json.loads((Path(capsule.__file__).parent / "import_wire.json").read_text())
++    with pytest.raises(ValueError, match="ordered imported context"):
++        import_capsule.classify(
++            {"model": wire["model"], "messages": [{"role": "user", "content": "different"}]},
++            wire,
++        )

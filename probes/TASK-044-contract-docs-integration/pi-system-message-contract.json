@@ -1,0 +1,10 @@
+[
+  {
+    "file": "@earendil-works/pi-ai/dist/types.d.ts",
+    "excerpt": "ndefined>>;\n} : never;\nexport interface DeferredHandle {\n    provider: string;\n    modelId: string;\n    api: string;\n    /** Provider token, such as a response id or batch id plus row id. */\n    id: string;\n    expiresAt?: number;\n    pollAfterMs?: number;\n    /** Provider conversion data required to reconstruct the final assistant message. */\n    data?: JsonValue;\n}\n/**\n * System instructions and tool declarations at one point in the transcript.\n *\n * The leading system message is the system prompt. Later system messages change it:\n * `content` adds instructions from that point on, `sections` replace or remove named\n * prompt sections, and `toolsAdded`/`toolsRemoved` change the tool set. Replaying\n * every system message in order yields the current prompt and tools. Providers that\n * accept system messages mid-conversation send each one in place; other providers\n * rebuild the leading system message from the replayed state.\n */\nexport "
+  },
+  {
+    "file": "@earendil-works/pi-ai/dist/utils/transcript.d.ts",
+    "excerpt": " persistence. */\nexport declare function toToolDeclaration(tool: Tool): Tool;\n/**\n * Whether two tools declare the same interface to the model.\n *\n * Both sides go through {@link toToolDeclaration} first: its JSON round-trip drops the\n * schema metadata keys (TypeBox's non-enumerable kind marks) and `undefined` fields that a structural comparison would see, and\n * builds both objects with the same key order, so comparing the serialized declarations\n * is exact. This avoids a deep-equal dependency in a browser-safe package.\n */\nexport declare function declarationsEqual(left: Tool, right: Tool): boolean;\nexport interface ToolStateChanges {\n    toolsAdded: Tool[];\n    toolsRemoved: ToolReference[];\n}\n/** Compare two complete tool states. A changed definition is a removal followed by an addition. */\nexport declare function getToolStateChanges(previous: readonly Tool[], current: readonly Tool[]): ToolStateChanges;\n/** Every definition refere"
+  }
+]

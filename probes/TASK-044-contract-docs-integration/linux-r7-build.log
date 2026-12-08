@@ -1,0 +1,52 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 267B done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/git-harness-task044-latest:r1
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/git-harness-task044-latest:r1@sha256:df3774a20fb96f66b79906ca5c91e8b7b58de37e5dcacb27509e210dca84312f
+#5 resolve docker.io/library/git-harness-task044-latest:r1@sha256:df3774a20fb96f66b79906ca5c91e8b7b58de37e5dcacb27509e210dca84312f 0.0s done
+#5 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 4.71MB 0.0s done
+#4 DONE 0.1s
+
+#5 [1/4] FROM docker.io/library/git-harness-task044-latest:r1@sha256:df3774a20fb96f66b79906ca5c91e8b7b58de37e5dcacb27509e210dca84312f
+#5 CACHED
+
+#6 [2/4] COPY works/ /workspace/works/
+#6 DONE 0.1s
+
+#7 [3/4] COPY git_harness-1.0.0-py3-none-any.whl /tmp/
+#7 DONE 0.0s
+
+#8 [4/4] RUN uv pip install --python .venv/bin/python --offline --no-deps --reinstall /tmp/git_harness-1.0.0-py3-none-any.whl
+#8 0.074 Resolved 1 package in 1ms
+#8 0.079 Prepared 1 package in 4ms
+#8 0.083 Uninstalled 1 package in 2ms
+#8 0.090 Installed 1 package in 7ms
+#8 0.090  - git-harness==1.0.0 (from file:///tmp/current-wheel/git_harness-1.0.0-py3-none-any.whl)
+#8 0.090  + git-harness==1.0.0 (from file:///tmp/git_harness-1.0.0-py3-none-any.whl)
+#8 DONE 0.1s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.2s done
+#9 exporting manifest sha256:f72a651517cea61ea8141653ce46fd4bafd7d227fc3fd48820cc809ad407500a done
+#9 exporting config sha256:de215b33730ba839bd4e133143f0c01d15294993353978011bdd63258201b461 done
+#9 exporting attestation manifest sha256:8053ce15391d05dd6871a63df83701673f339bada533fcfa1fe147dfed91e2cd done
+#9 exporting manifest list sha256:8f7ac055888af3c210b9c3ceaceb2dea78d1d86bf4c46255a42df3d101b67243 done
+#9 naming to docker.io/library/git-harness-task044-latest:r7 done
+#9 unpacking to docker.io/library/git-harness-task044-latest:r7 0.1s done
+#9 DONE 0.3s

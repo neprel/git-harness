@@ -1,0 +1,27 @@
+{
+  "controller_pid": 372,
+  "birth": 1796724263.59,
+  "root": "/tmp/gh-agy-native-brl4_by0/native",
+  "watcher": {
+    "w_diag_lines": 0,
+    "w_cli_errors": 0,
+    "w_cli_code": 0,
+    "watcher_batches": 1,
+    "watcher_send_accepted": 1,
+    "watcher_send_deferred": 0,
+    "watcher_send_uncertain": 0,
+    "watcher_send_unavailable": 0,
+    "watcher_send_unsupported": 0
+  },
+  "timer": {
+    "timer_log_seen": false,
+    "timer_due_count": null,
+    "timer_send_count": null,
+    "timer_accepted_count": null
+  },
+  "diagnostic_termination": {
+    "pid": 387,
+    "birth": 1796724264.24,
+    "reason": "current required controlled reply has truncated prefix; no completion/normal-exit claim"
+  }
+}

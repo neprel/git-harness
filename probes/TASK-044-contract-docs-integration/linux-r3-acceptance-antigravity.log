@@ -1,0 +1,20 @@
+{"loopback": "connected", "child_denials": {"ipv4": 101, "ipv6": 101, "dns": 101}}
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+________________ test_existing_tui_native_delivery_and_triggers ________________
+
+request = <FixtureRequest for <Function test_existing_tui_native_delivery_and_triggers>>
+tmp_path = PosixPath('/tmp/native-tests-zav8ivpa/test_existing_tui_native_deliv0')
+
+    def test_existing_tui_native_delivery_and_triggers(request, tmp_path):
+        result = exercise(request, tmp_path / "antigravity-delivery", delivery_only=True)
+>       assert result["result"] == "passed"
+E       AssertionError: assert 'failed' == 'passed'
+E         
+E         - passed
+E         + failed
+
+/workspace/works/tests/native/test_antigravity.py:26: AssertionError
+=========================== short test summary info ============================
+FAILED tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers
+1 failed, 1 passed in 916.53s (0:15:16)

@@ -1,0 +1,832 @@
+{
+  "supplied_path": false,
+  "sidecar": false,
+  "home_files": [
+    {
+      "path": ".sandbox_migration",
+      "size": 3
+    },
+    {
+      "path": "app-server-control/app-server-startup.lock",
+      "size": 0
+    },
+    {
+      "path": "config.toml",
+      "size": 543
+    },
+    {
+      "path": "goals_1.sqlite",
+      "size": 4096
+    },
+    {
+      "path": "goals_1.sqlite-shm",
+      "size": 32768
+    },
+    {
+      "path": "goals_1.sqlite-wal",
+      "size": 32992
+    },
+    {
+      "path": "hooks.json",
+      "size": 3505
+    },
+    {
+      "path": "installation_id",
+      "size": 36
+    },
+    {
+      "path": "logs_2.sqlite",
+      "size": 49152
+    },
+    {
+      "path": "logs_2.sqlite-shm",
+      "size": 32768
+    },
+    {
+      "path": "logs_2.sqlite-wal",
+      "size": 49472
+    },
+    {
+      "path": "memories_1.sqlite",
+      "size": 4096
+    },
+    {
+      "path": "memories_1.sqlite-shm",
+      "size": 32768
+    },
+    {
+      "path": "memories_1.sqlite-wal",
+      "size": 45352
+    },
+    {
+      "path": "queue_1.sqlite",
+      "size": 4096
+    },
+    {
+      "path": "queue_1.sqlite-shm",
+      "size": 32768
+    },
+    {
+      "path": "queue_1.sqlite-wal",
+      "size": 90672
+    },
+    {
+      "path": "sessions/2026/12/08/rollout-2026-12-08T08-58-28-01a254e0-308a-7160-9af0-2bb25eafc70e.jsonl",
+      "size": 25115
+    },
+    {
+      "path": "shell_snapshots/01a254e0-308a-7160-9af0-2bb25eafc70e.1796720308369611450.sh",
+      "size": 3112
+    },
+    {
+      "path": "skills/.system/.codex-system-skills.marker",
+      "size": 17
+    },
+    {
+      "path": "skills/.system/create-statusline/SKILL.md",
+      "size": 5971
+    },
+    {
+      "path": "skills/.system/create-statusline/agents/openai.yaml",
+      "size": 43
+    },
+    {
+      "path": "skills/.system/create-statusline/assets/statusline.py",
+      "size": 3329
+    },
+    {
+      "path": "skills/.system/create-statusline/references/statusline.d.ts",
+      "size": 8837
+    },
+    {
+      "path": "skills/.system/imagegen/LICENSE.txt",
+      "size": 10776
+    },
+    {
+      "path": "skills/.system/imagegen/SKILL.md",
+      "size": 19201
+    },
+    {
+      "path": "skills/.system/imagegen/agents/openai.yaml",
+      "size": 275
+    },
+    {
+      "path": "skills/.system/imagegen/assets/imagegen-small.svg",
+      "size": 2889
+    },
+    {
+      "path": "skills/.system/imagegen/assets/imagegen.png",
+      "size": 1711
+    },
+    {
+      "path": "skills/.system/imagegen/references/cli.md",
+      "size": 9655
+    },
+    {
+      "path": "skills/.system/imagegen/references/codex-network.md",
+      "size": 1779
+    },
+    {
+      "path": "skills/.system/imagegen/references/image-api.md",
+      "size": 6072
+    },
+    {
+      "path": "skills/.system/imagegen/references/prompting.md",
+      "size": 8282
+    },
+    {
+      "path": "skills/.system/imagegen/references/sample-prompts.md",
+      "size": 17617
+    },
+    {
+      "path": "skills/.system/imagegen/scripts/image_gen.py",
+      "size": 34667
+    },
+    {
+      "path": "skills/.system/imagegen/scripts/remove_chroma_key.py",
+      "size": 13905
+    },
+    {
+      "path": "skills/.system/openai-docs/LICENSE.txt",
+      "size": 10776
+    },
+    {
+      "path": "skills/.system/openai-docs/SKILL.md",
+      "size": 3064
+    },
+    {
+      "path": "skills/.system/openai-docs/agents/openai.yaml",
+      "size": 361
+    },
+    {
+      "path": "skills/.system/openai-docs/assets/openai-small.svg",
+      "size": 1091
+    },
+    {
+      "path": "skills/.system/openai-docs/assets/openai.png",
+      "size": 1429
+    },
+    {
+      "path": "skills/.system/openai-docs/references/codex-self-knowledge.md",
+      "size": 7417
+    },
+    {
+      "path": "skills/.system/openai-docs/references/latest-model.md",
+      "size": 1578
+    },
+    {
+      "path": "skills/.system/openai-docs/references/mcp-diagnostics.md",
+      "size": 2318
+    },
+    {
+      "path": "skills/.system/openai-docs/references/model-migration.md",
+      "size": 6244
+    },
+    {
+      "path": "skills/.system/openai-docs/references/model-selection.md",
+      "size": 1344
+    },
+    {
+      "path": "skills/.system/openai-docs/references/official-docs.md",
+      "size": 3337
+    },
+    {
+      "path": "skills/.system/openai-docs/references/prompting-guide.md",
+      "size": 10128
+    },
+    {
+      "path": "skills/.system/openai-docs/references/upgrade-guide.md",
+      "size": 1833
+    },
+    {
+      "path": "skills/.system/openai-docs/references/upgrading-to-gpt-6-astra.md",
+      "size": 19676
+    },
+    {
+      "path": "skills/.system/openai-docs/scripts/fetch-codex-manual.mjs",
+      "size": 15668
+    },
+    {
+      "path": "skills/.system/openai-docs/scripts/resolve-latest-model-info",
+      "size": 1038
+    },
+    {
+      "path": "skills/.system/openai-docs/scripts/resolve-latest-model-info.cjs",
+      "size": 3916
+    },
+    {
+      "path": "skills/.system/review-agent/SKILL.md",
+      "size": 2661
+    },
+    {
+      "path": "skills/.system/review-agent/agents/openai.yaml",
+      "size": 252
+    },
+    {
+      "path": "skills/.system/skill-creator/SKILL.md",
+      "size": 15311
+    },
+    {
+      "path": "skills/.system/skill-creator/agents/openai.yaml",
+      "size": 183
+    },
+    {
+      "path": "skills/.system/skill-creator/assets/skill-creator-small.svg",
+      "size": 1319
+    },
+    {
+      "path": "skills/.system/skill-creator/assets/skill-creator.png",
+      "size": 1563
+    },
+    {
+      "path": "skills/.system/skill-creator/license.txt",
+      "size": 11358
+    },
+    {
+      "path": "skills/.system/skill-creator/references/openai_yaml.md",
+      "size": 2356
+    },
+    {
+      "path": "skills/.system/skill-creator/scripts/generate_openai_yaml.py",
+      "size": 6703
+    },
+    {
+      "path": "skills/.system/skill-creator/scripts/init_skill.py",
+      "size": 10314
+    },
+    {
+      "path": "skills/.system/skill-creator/scripts/quick_validate.py",
+      "size": 4265
+    },
+    {
+      "path": "skills/.system/skill-installer/LICENSE.txt",
+      "size": 11358
+    },
+    {
+      "path": "skills/.system/skill-installer/SKILL.md",
+      "size": 3367
+    },
+    {
+      "path": "skills/.system/skill-installer/agents/openai.yaml",
+      "size": 221
+    },
+    {
+      "path": "skills/.system/skill-installer/assets/skill-installer-small.svg",
+      "size": 923
+    },
+    {
+      "path": "skills/.system/skill-installer/assets/skill-installer.png",
+      "size": 1086
+    },
+    {
+      "path": "skills/.system/skill-installer/scripts/github_utils.py",
+      "size": 659
+    },
+    {
+      "path": "skills/.system/skill-installer/scripts/install-skill-from-github.py",
+      "size": 11917
+    },
+    {
+      "path": "skills/.system/skill-installer/scripts/list-skills.py",
+      "size": 2948
+    },
+    {
+      "path": "state_5.sqlite",
+      "size": 4096
+    },
+    {
+      "path": "state_5.sqlite-shm",
+      "size": 32768
+    },
+    {
+      "path": "state_5.sqlite-wal",
+      "size": 317272
+    },
+    {
+      "path": "thread-writer-locks/.coordination.lock",
+      "size": 0
+    },
+    {
+      "path": "thread-writer-locks/01a254e0-308a-7160-9af0-2bb25eafc70e.lock",
+      "size": 0
+    },
+    {
+      "path": "thread_history_1.sqlite",
+      "size": 4096
+    },
+    {
+      "path": "tmp/arg0-linux/codex-arg051kFKS/.lock",
+      "size": 0
+    },
+    {
+      "path": "tmp/arg0-linux/codex-arg0LFflXs/.lock",
+      "size": 0
+    },
+    {
+      "path": "tui-thread-reference-capabilities/01a254e0-308a-7160-9af0-2bb25eafc70e",
+      "size": 0
+    }
+  ],
+  "databases": [
+    {
+      "name": "goals_1.sqlite",
+      "tables": [
+        [
+          "_sqlx_migrations"
+        ],
+        [
+          "thread_goals"
+        ],
+        [
+          "thread_goal_continuation_deferrals"
+        ]
+      ],
+      "threads_columns": []
+    },
+    {
+      "name": "logs_2.sqlite",
+      "tables": [
+        [
+          "_sqlx_migrations"
+        ],
+        [
+          "sqlite_sequence"
+        ],
+        [
+          "logs"
+        ]
+      ],
+      "threads_columns": []
+    },
+    {
+      "name": "memories_1.sqlite",
+      "tables": [
+        [
+          "_sqlx_migrations"
+        ],
+        [
+          "stage1_outputs"
+        ],
+        [
+          "jobs"
+        ],
+        [
+          "consolidation_progress"
+        ]
+      ],
+      "threads_columns": []
+    },
+    {
+      "name": "queue_1.sqlite",
+      "tables": [
+        [
+          "_sqlx_migrations"
+        ],
+        [
+          "queued_items"
+        ],
+        [
+          "queued_thread_revisions"
+        ],
+        [
+          "sqlite_sequence"
+        ]
+      ],
+      "threads_columns": []
+    },
+    {
+      "name": "state_5.sqlite",
+      "tables": [
+        [
+          "_sqlx_migrations"
+        ],
+        [
+          "threads"
+        ],
+        [
+          "sqlite_sequence"
+        ],
+        [
+          "thread_dynamic_tools"
+        ],
+        [
+          "backfill_state"
+        ],
+        [
+          "thread_spawn_edges"
+        ],
+        [
+          "remote_control_enrollments"
+        ],
+        [
+          "external_agent_config_imports"
+        ],
+        [
+          "thread_sections"
+        ],
+        [
+          "rollout_migration_state"
+        ],
+        [
+          "rollout_migration_skipped_rollouts"
+        ],
+        [
+          "projects"
+        ],
+        [
+          "project_roots"
+        ],
+        [
+          "project_idempotency_keys"
+        ],
+        [
+          "thread_attachments"
+        ],
+        [
+          "guardian_review_feedback"
+        ],
+        [
+          "thread_read_receipts"
+        ],
+        [
+          "session_model_ids"
+        ]
+      ],
+      "threads_columns": [
+        [
+          0,
+          "id",
+          "TEXT",
+          0,
+          null,
+          1
+        ],
+        [
+          1,
+          "rollout_path",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          2,
+          "created_at",
+          "INTEGER",
+          1,
+          null,
+          0
+        ],
+        [
+          3,
+          "updated_at",
+          "INTEGER",
+          1,
+          null,
+          0
+        ],
+        [
+          4,
+          "source",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          5,
+          "model_provider",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          6,
+          "cwd",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          7,
+          "title",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          8,
+          "sandbox_policy",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          9,
+          "approval_mode",
+          "TEXT",
+          1,
+          null,
+          0
+        ],
+        [
+          10,
+          "tokens_used",
+          "INTEGER",
+          1,
+          "0",
+          0
+        ],
+        [
+          11,
+          "has_user_event",
+          "INTEGER",
+          1,
+          "0",
+          0
+        ],
+        [
+          12,
+          "archived",
+          "INTEGER",
+          1,
+          "0",
+          0
+        ],
+        [
+          13,
+          "archived_at",
+          "INTEGER",
+          0,
+          null,
+          0
+        ],
+        [
+          14,
+          "git_sha",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          15,
+          "git_branch",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          16,
+          "git_origin_url",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          17,
+          "cli_version",
+          "TEXT",
+          1,
+          "''",
+          0
+        ],
+        [
+          18,
+          "first_user_message",
+          "TEXT",
+          1,
+          "''",
+          0
+        ],
+        [
+          19,
+          "agent_nickname",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          20,
+          "agent_role",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          21,
+          "memory_mode",
+          "TEXT",
+          1,
+          "'enabled'",
+          0
+        ],
+        [
+          22,
+          "model",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          23,
+          "reasoning_effort",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          24,
+          "agent_path",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          25,
+          "created_at_ms",
+          "INTEGER",
+          0,
+          null,
+          0
+        ],
+        [
+          26,
+          "updated_at_ms",
+          "INTEGER",
+          0,
+          null,
+          0
+        ],
+        [
+          27,
+          "thread_source",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          28,
+          "preview",
+          "TEXT",
+          1,
+          "''",
+          0
+        ],
+        [
+          29,
+          "recency_at",
+          "INTEGER",
+          1,
+          "0",
+          0
+        ],
+        [
+          30,
+          "recency_at_ms",
+          "INTEGER",
+          1,
+          "0",
+          0
+        ],
+        [
+          31,
+          "history_mode",
+          "TEXT",
+          1,
+          "'legacy'",
+          0
+        ],
+        [
+          32,
+          "name",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          33,
+          "is_pinned",
+          "INTEGER",
+          1,
+          "0",
+          0
+        ],
+        [
+          34,
+          "thread_section_id",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          35,
+          "section_position",
+          "INTEGER",
+          0,
+          null,
+          0
+        ],
+        [
+          36,
+          "section_entered_at_ms",
+          "INTEGER",
+          0,
+          null,
+          0
+        ],
+        [
+          37,
+          "project_id",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          38,
+          "originator",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          39,
+          "daybreak_enabled",
+          "BOOLEAN",
+          0,
+          null,
+          0
+        ],
+        [
+          40,
+          "creator_user_id",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          41,
+          "creator_account_id",
+          "TEXT",
+          0,
+          null,
+          0
+        ],
+        [
+          42,
+          "attached_thread_parent_id",
+          "TEXT",
+          0,
+          null,
+          0
+        ]
+      ],
+      "exact_session": [
+        [
+          "01a254e0-308a-7160-9af0-2bb25eafc70e",
+          "/tmp/gh-codex-suite-3myxam5k/native/home/.codex/sessions/2026/12/08/rollout-2026-12-08T08-58-28-01a254e0-308a-7160-9af0-2bb25eafc70e.jsonl",
+          "/tmp/gh-codex-suite-3myxam5k/native/work"
+        ]
+      ],
+      "thread_count": 1
+    },
+    {
+      "name": "thread_history_1.sqlite",
+      "tables": [
+        [
+          "_sqlx_migrations"
+        ],
+        [
+          "thread_turns"
+        ],
+        [
+          "thread_items"
+        ],
+        [
+          "thread_history_projection_state"
+        ],
+        [
+          "thread_realtime_items"
+        ]
+      ],
+      "threads_columns": []
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{"loopback": "connected", "child_denials": {"ipv4": 101, "ipv6": 101, "dns": 101}}
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________________ test_owned_core_composition __________________________
+
+request = <FixtureRequest for <Function test_owned_core_composition>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffffb78195b0>
+tmp_path = PosixPath('/tmp/native-tests-pby7nwz_/test_owned_core_composition0')
+
+    def test_owned_core_composition(request, monkeypatch, tmp_path):
+        with tempfile.TemporaryDirectory(prefix="gh-pi-suite-", dir="/tmp") as directory:
+>           report = exercise(
+                request, monkeypatch, tmp_path / "pi-evidence", Path(directory).resolve() / "native"
+            )
+
+/workspace/works/tests/native/test_pi.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = <FixtureRequest for <Function test_owned_core_composition>>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffffb78195b0>
+out = PosixPath('/tmp/native-tests-pby7nwz_/test_owned_core_composition0/pi-evidence')
+workspace_root = PosixPath('/tmp/gh-pi-suite-zlomnr96/native')
+
+    def exercise(request, monkeypatch, out, workspace_root):
+        mac = sys.platform == "darwin" and platform.machine() == "x86_64"
+        assert mac or (
+            sys.platform == "linux"
+            and platform.machine() == "aarch64"
+            and Path("/.dockerenv").is_file()
+        ), "Pi native acceptance requires private Linux ARM Docker or macOS Intel before client lookup"
+        out.mkdir()
+        report = {"scope": "current runtime; two sequential TUIs/3fixedMAIN/zeroAUX/one3600timer"}
+        workspace = provider = None
+        try:
+            enable_loopback()
+            report["isolation"] = verify_isolation()
+            manifest_path = request.config.getoption("--native-manifest")
+            assert request.config.getoption("--native-client") == "pi" and manifest_path
+            manifest = json.loads(manifest_path.read_text())
+            assert manifest["schema_version"] == 1
+            record = manifest["clients"]["pi"]
+            verify_client(record)
+            node = Path(manifest["node"]["directory"]) / "bin/node"
+            entry = Path(record["executable"]).resolve()
+            assert manifest["node"]["version"] == "22.19.0"
+            assert (
+                digest(node)
+                == manifest["node"]["sha256"]
+                == (
+                    "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133"
+                    if mac
+                    else "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f"
+                )
+            )
+            assert record["architecture"] == ("x86_64" if mac else "aarch64")
+            addon = record.get("optional_darwin_addon" if mac else "optional_arm_addon")
+            if addon is not None:
+                assert digest(Path(addon["path"])) == addon["sha256"]
+                assert addon["mach_o_cpu" if mac else "elf_machine"] == (0x01000007 if mac else 183)
+            workspace = Workspace(workspace_root.resolve())
+            env = workspace.environment
+            (workspace.bin / "pi").symlink_to(entry)
+            env.update(
+                PATH=f"{workspace.bin}:{node.parent}:/usr/local/bin:/usr/bin:/bin",
+                PI_OFFLINE="1",
+                PI_SKIP_VERSION_CHECK="1",
+                TERM="xterm-256color",
+                GIT_HARNESS_DIR="selected",
+                GIT_HARNESS_FILE="agent.json",
+            )
+            profile = Path(env["PI_CODING_AGENT_DIR"])
+            settings = profile / "settings.json"
+            settings.write_text(
+                json.dumps(
+                    {
+                        "defaultProvider": "fixture",
+                        "defaultModel": "test",
+                        "unrelatedFixtureSetting": "preserved",
+                    }
+                )
+            )
+            configure = ConfigureRequest(workspace.work, workspace.work, env, installed_invocation())
+            from dataclasses import replace
+    
+            HARNESSES["pi"].configure(replace(configure, dry_run=True))
+            assert not (workspace.work / ".pi").exists()
+            HARNESSES["pi"].configure(configure)
+            extension = workspace.work / ".pi/extensions/git-harness.ts"
+            before = extension.read_bytes(), extension.stat().st_mtime_ns
+            HARNESSES["pi"].configure(configure)
+            assert before == (extension.read_bytes(), extension.stat().st_mtime_ns)
+            assert json.loads(settings.read_text())["unrelatedFixtureSetting"] == "preserved"
+            report["extension_sha256"] = digest(extension)
+            report["invocation"] = installed_invocation()
+    
+            runtime = current_runtime()
+            runtime_file = out / "runtime.json"
+            runtime_file.write_text(json.dumps(runtime["files"], indent=2))
+            env.update(
+                GIT_HARNESS_PI_PACKAGE=runtime["package"],
+                GIT_HARNESS_PI_RUNTIME=str(runtime_file),
+                GIT_HARNESS_PI_EVIDENCE=str(out),
+            )
+            report["current_runtime"] = runtime
+            original_chat = Handler._chat
+    
+            def fixed_chat(handler, request, step, sequence):
+                try:
+                    assert handler.path == "/v1/chat/completions"
+                    verify_main(request, sequence)
+                except (AssertionError, KeyError, TypeError) as error:
+                    handler.reject(400, "unexpected_MAIN_or_AUX")
+                    report["request_oracle_error"] = repr(error)
+                    return
+                # Test provider transport gate only: no native extension instrumentation.
+                (out / "provider-count").write_text(str(sequence))
+                if sequence == 1:
+                    (out / "provider-held").write_text("first fixed MAIN request held")
+                    while not (out / "release-main-1").exists():
+                        time.sleep(0.02)
+                    assert (out / "release-main-1").exists(), "fixed provider release deadline"
+                return original_chat(handler, request, step, sequence)
+    
+            monkeypatch.setattr(Handler, "_chat", fixed_chat)
+            with offline_provider(
+                steps=tuple(Step(text=f"TASK014_INSTALLED_REPLY_{i}") for i in (1, 2, 3)),
+                max_requests=3,
+            ) as provider:
+                model = {
+                    "providers": {
+                        "fixture": {
+                            "baseUrl": provider.url + "/v1",
+                            "api": "openai-completions",
+                            "apiKey": "local-dummy",
+                            "models": [
+                                {
+                                    "id": "test",
+                                    "name": "Synthetic fixed provider",
+                                    "reasoning": False,
+                                    "input": ["text", "image"],
+                                    "contextWindow": 64000,
+                                    "maxTokens": 4096,
+                                    "cost": {"input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0},
+                                }
+                            ],
+                        }
+                    }
+                }
+                (profile / "models.json").write_text(json.dumps(model))
+                try:
+                    result = run_audited_client(
+                        [sys.executable, "-I", str(SUPPORT / "controller.py"), str(node), str(entry)],
+                        environment=env,
+                        cwd=workspace.work,
+                        trace=out / "installed-core.trace",
+                        strace="/usr/bin/strace",
+                    )
+                    (out / "controller.stdout").write_bytes(result.stdout)
+                    (out / "controller.stderr").write_bytes(result.stderr)
+                    controller = json.loads((out / "controller.json").read_text())
+                    report["controller"] = controller
+>                   assert result.returncode == 0
+                           ^^^^^^^^^^^^^^^^^^^^^^
+E                   AssertionError
+
+/workspace/works/tests/native/pi/capsule.py:223: AssertionError
+=========================== short test summary info ============================
+FAILED tests/native/test_pi.py::test_owned_core_composition - AssertionError
+1 failed in 3.75s

@@ -1,0 +1,131 @@
+{
+  "claude-capsule-shape.json": {
+    "message_count": 1,
+    "content_kind": "list",
+    "blocks": [
+      {
+        "type": "text",
+        "keys": [
+          "text",
+          "type"
+        ],
+        "text_length": 840,
+        "expected_prefix_matches": [
+          0
+        ],
+        "exact_payload": false,
+        "system_reminder": true,
+        "system_reminder_ended": true
+      },
+      {
+        "type": "text",
+        "keys": [
+          "text",
+          "type"
+        ],
+        "text_length": 176,
+        "expected_prefix_matches": [
+          1
+        ],
+        "exact_payload": false,
+        "system_reminder": true,
+        "system_reminder_ended": true
+      },
+      {
+        "type": "text",
+        "keys": [
+          "text",
+          "type"
+        ],
+        "text_length": 470,
+        "expected_prefix_matches": [],
+        "exact_payload": false,
+        "system_reminder": true,
+        "system_reminder_ended": true
+      },
+      {
+        "type": "text",
+        "keys": [
+          "text",
+          "type"
+        ],
+        "text_length": 2947,
+        "expected_prefix_matches": [
+          2
+        ],
+        "exact_payload": false,
+        "system_reminder": true,
+        "system_reminder_ended": true
+      },
+      {
+        "type": "text",
+        "keys": [
+          "text",
+          "type"
+        ],
+        "text_length": 6325,
+        "expected_prefix_matches": [
+          3
+        ],
+        "exact_payload": false,
+        "system_reminder": true,
+        "system_reminder_ended": true
+      },
+      {
+        "type": "text",
+        "keys": [
+          "text",
+          "type"
+        ],
+        "text_length": 86,
+        "expected_prefix_matches": [
+          4
+        ],
+        "exact_payload": false,
+        "system_reminder": true,
+        "system_reminder_ended": true
+      },
+      {
+        "type": "text",
+        "keys": [
+          "text",
+          "type"
+        ],
+        "text_length": 64,
+        "expected_prefix_matches": [
+          5
+        ],
+        "exact_payload": false,
+        "system_reminder": true,
+        "system_reminder_ended": true
+      },
+      {
+        "type": "text",
+        "keys": [
+          "text",
+          "type"
+        ],
+        "text_length": 581,
+        "expected_prefix_matches": [
+          6
+        ],
+        "exact_payload": false,
+        "system_reminder": true,
+        "system_reminder_ended": true
+      },
+      {
+        "type": "text",
+        "keys": [
+          "cache_control",
+          "text",
+          "type"
+        ],
+        "text_length": 33,
+        "expected_prefix_matches": [],
+        "exact_payload": true,
+        "system_reminder": false,
+        "system_reminder_ended": false
+      }
+    ]
+  }
+}

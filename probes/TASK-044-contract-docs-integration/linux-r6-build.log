@@ -1,0 +1,47 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 267B done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/git-harness-task044-latest:r1
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 4.71MB 0.0s done
+#4 DONE 0.1s
+
+#5 [1/4] FROM docker.io/library/git-harness-task044-latest:r1@sha256:df3774a20fb96f66b79906ca5c91e8b7b58de37e5dcacb27509e210dca84312f
+#5 resolve docker.io/library/git-harness-task044-latest:r1@sha256:df3774a20fb96f66b79906ca5c91e8b7b58de37e5dcacb27509e210dca84312f 0.0s done
+#5 CACHED
+
+#6 [2/4] COPY works/ /workspace/works/
+#6 DONE 0.1s
+
+#7 [3/4] COPY git_harness-1.0.0-py3-none-any.whl /tmp/
+#7 DONE 0.0s
+
+#8 [4/4] RUN uv pip install --python .venv/bin/python --offline --no-deps --reinstall /tmp/git_harness-1.0.0-py3-none-any.whl
+#8 0.080 Resolved 1 package in 0.78ms
+#8 0.085 Prepared 1 package in 5ms
+#8 0.088 Uninstalled 1 package in 2ms
+#8 0.095 Installed 1 package in 7ms
+#8 0.095  - git-harness==1.0.0 (from file:///tmp/current-wheel/git_harness-1.0.0-py3-none-any.whl)
+#8 0.095  + git-harness==1.0.0 (from file:///tmp/git_harness-1.0.0-py3-none-any.whl)
+#8 DONE 0.1s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 0.2s done
+#9 exporting manifest sha256:3fa7ab4c5936c0a3ba20ef452364cb0a7324f74b204fb4ae57bbb55014c94441
+#9 exporting manifest sha256:3fa7ab4c5936c0a3ba20ef452364cb0a7324f74b204fb4ae57bbb55014c94441 done
+#9 exporting config sha256:566fcaaa2891d6e73ab0925c26e77c6488470cf7eb60e9ff1939b0b968936589 done
+#9 exporting attestation manifest sha256:518a06a5a7b7479eaf46bb5ac0690f75cbbb2683fab621128fd9fd45e5f4b35e done
+#9 exporting manifest list sha256:c7d9e35d7760b66f821cfa7d90972016e560976252fdd991d3694ad34308579e done
+#9 naming to docker.io/library/git-harness-task044-latest:r6 done
+#9 unpacking to docker.io/library/git-harness-task044-latest:r6 0.1s done
+#9 DONE 0.3s

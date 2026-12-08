@@ -1,0 +1,19 @@
+{
+  "watcher": {
+    "w_diag_lines": 0,
+    "w_cli_errors": 0,
+    "w_cli_code": 0,
+    "watcher_batches": 1,
+    "watcher_send_accepted": 1,
+    "watcher_send_deferred": 0,
+    "watcher_send_uncertain": 0,
+    "watcher_send_unavailable": 0,
+    "watcher_send_unsupported": 0
+  },
+  "timer": {
+    "timer_log_seen": true,
+    "timer_due_count": 1,
+    "timer_send_count": 1,
+    "timer_accepted_count": 1
+  }
+}

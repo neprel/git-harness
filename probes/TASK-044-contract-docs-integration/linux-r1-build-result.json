@@ -1,0 +1,7 @@
+{
+  "image": "git-harness-task044-latest:r1",
+  "exit": 0,
+  "source_manifest": "linux-r1-source.json",
+  "log": "linux-r1-build.log",
+  "native_execution": false
+}

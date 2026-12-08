@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/tmp/agy-render-entry.py", line 9, in <module>
+    from tests.support import acceptance
+ModuleNotFoundError: No module named 'tests'

@@ -1,0 +1,8 @@
+Resolved 1 package in 0.88ms
+Prepared 1 package in 5ms
+Uninstalled 1 package in 3ms
+Installed 1 package in 10ms
+ - git-harness==1.0.0 (from file:///tmp/current-wheel/git_harness-1.0.0-py3-none-any.whl)
+ + git-harness==1.0.0 (from file:///tmp/git_harness-1.0.0-py3-none-any.whl)
+{"loopback": "connected", "child_denials": {"ipv4": 101, "ipv6": 101, "dns": 101}}
+FF

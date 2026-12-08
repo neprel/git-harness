@@ -1,0 +1,30 @@
+[
+  {
+    "command": "check",
+    "exit": 0,
+    "facts": {}
+  },
+  {
+    "command": "timer",
+    "exit": 0,
+    "facts": {}
+  },
+  {
+    "command": "message",
+    "exit": 3,
+    "facts": {
+      "cli_status": "deferred",
+      "cli_transport": "none",
+      "cli_reason": "session cannot safely accept input"
+    }
+  },
+  {
+    "command": "message",
+    "exit": 3,
+    "facts": {
+      "cli_status": "deferred",
+      "cli_transport": "none",
+      "cli_reason": "session cannot safely accept input"
+    }
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "reason": "channel payload or context differs",
+  "message_count": 1,
+  "model_matches": true,
+  "blocks": [
+    {
+      "type": "text",
+      "prefix_matches": [
+        6
+      ],
+      "exact_envelope": false,
+      "payload_count": 0,
+      "masked_channel_wrapper": null,
+      "unrecognized_native_heading": null
+    },
+    {
+      "type": "text",
+      "prefix_matches": [
+        7
+      ],
+      "exact_envelope": false,
+      "payload_count": 0,
+      "masked_channel_wrapper": null,
+      "unrecognized_native_heading": null
+    },
+    {
+      "type": "text",
+      "prefix_matches": [],
+      "exact_envelope": false,
+      "payload_count": 0,
+      "masked_channel_wrapper": null,
+      "unrecognized_native_heading": "<tools-used-before-summary>mcp__git-harness__channel</tools-used-before-summary>"
+    },
+    {
+      "type": "text",
+      "prefix_matches": [],
+      "exact_envelope": true,
+      "payload_count": 1,
+      "masked_channel_wrapper": "<channel source=\"git-harness\">\nEXACT_CONTROLLED_JSON_PAYLOAD\n</channel>",
+      "unrecognized_native_heading": null
+    }
+  ]
+}

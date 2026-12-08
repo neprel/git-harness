@@ -1,0 +1,130 @@
+{
+  "tests": 3,
+  "failures": 3,
+  "errors": 0,
+  "skipped": 0,
+  "failure_facts": [
+    {
+      "case": "claude-channels",
+      "error_type": "JSONDecodeError",
+      "frames": [
+        {
+          "file": "channel_controller.py",
+          "line": 920,
+          "function": "run"
+        },
+        {
+          "file": "channel_controller.py",
+          "line": 514,
+          "function": "wait_ready"
+        },
+        {
+          "file": "channel_controller.py",
+          "line": 395,
+          "function": "wait"
+        },
+        {
+          "file": "channel_controller.py",
+          "line": 491,
+          "function": "ready"
+        }
+      ],
+      "stage": "channel_wait",
+      "error_line": 356,
+      "controller_exit": 1,
+      "audited_exit": null,
+      "error_file": "decoder.py",
+      "closing_worker": {},
+      "observation": {
+        "wait_call_line": 514,
+        "selection_error_at_call": null,
+        "selection_reject_predicate": null,
+        "selection_error_group": null,
+        "selection_missing_file_cause": null,
+        "selection_observed": true,
+        "cli_command_kind": 2,
+        "cli_operation": 3,
+        "cli_expected_exit": null,
+        "cli_actual_exit": 1,
+        "mcp_selected_option": null,
+        "onboard_theme_visible": false,
+        "onboard_key_visible": false,
+        "onboard_security_visible": false,
+        "onboard_trust_visible": false,
+        "onboard_mcp_visible": false,
+        "onboard_dev_warning_visible": false,
+        "onboard_shortcuts_visible": true,
+        "controller_theme_step_done": true,
+        "controller_key_step_done": true,
+        "controller_security_step_done": true,
+        "controller_trust_step_done": true,
+        "controller_mcp_step_done": true,
+        "controller_dev_step_done": true,
+        "channel_main_after_controller": 0,
+        "channel_rejects_after_controller": 0
+      }
+    },
+    {
+      "case": "claude-imported",
+      "error_type": "RuntimeError",
+      "frames": [],
+      "stage": null,
+      "error_line": 567,
+      "controller_exit": null,
+      "audited_exit": 1,
+      "error_file": "controller.py",
+      "closing_worker": {},
+      "observation": {
+        "cli_command_kind": 2,
+        "cli_operation": 5,
+        "cli_expected_exit": 0,
+        "cli_actual_exit": 1
+      }
+    },
+    {
+      "case": "claude-ordinary",
+      "error_type": "RuntimeError",
+      "frames": [],
+      "stage": null,
+      "error_line": 895,
+      "controller_exit": null,
+      "audited_exit": 1,
+      "error_file": "controller.py",
+      "closing_worker": {},
+      "observation": {
+        "theme_visible": false,
+        "key_confirmation_visible": false,
+        "security_visible": false,
+        "trust_visible": false,
+        "shortcuts_visible": false,
+        "theme_action_sent": false,
+        "key_action_sent": false,
+        "trust_action_sent": false,
+        "optional_mcp_declined": false,
+        "pane_dead": true,
+        "visible_characters": 613
+      }
+    }
+  ],
+  "observations": [],
+  "client": "claude",
+  "suite": "acceptance",
+  "exit": 1,
+  "platform": "linux",
+  "architecture": "aarch64",
+  "os_release": "7.2.12-orbstack-00394-gbecdd6130068",
+  "pin": {
+    "version": "2.1.337",
+    "sha256": "1159d8c5981163c3c988f8f543f0314ae2decee19d9c97926bad203ce93fb5ca",
+    "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+    "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+    "package": "@anthropic-ai/claude-code",
+    "platform": "linux",
+    "architecture": "aarch64"
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+    "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+  }
+}

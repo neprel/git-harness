@@ -1,0 +1,97 @@
+{
+  "diagnostic_only": true,
+  "sanitized_current_nonempty_rows": [
+    {
+      "row": 1,
+      "ui": "      ▄▀▀▄        Antigravity CLI 1.5.26"
+    },
+    {
+      "row": 2,
+      "ui": "▀▀▀▀▀▀       Gemini API key"
+    },
+    {
+      "row": 3,
+      "ui": "▀▀▀▀▀▀▀▀      Gemini 3.1 Pro (Low)"
+    },
+    {
+      "row": 4,
+      "ui": "   ▄▀▀    ▀▀▄     <PRIVATE_ROOT>/native/work/agents/developer/1"
+    },
+    {
+      "row": 5,
+      "ui": "  ▄▀▀      ▀▀▄"
+    },
+    {
+      "row": 7,
+      "ui": "────────────────────────────────────────────────────────────"
+    },
+    {
+      "row": 8,
+      "ui": "> <CONTROLLED_SEED>"
+    },
+    {
+      "row": 10,
+      "ui": "  <CONTROLLED_REPLY>"
+    },
+    {
+      "row": 12,
+      "ui": "────────────────────────────────────────────────────────────"
+    },
+    {
+      "row": 13,
+      "ui": "> {\"from\": \"<PRIVATE_ROOT>/native/work/agents/developer/1/.sessions/chosen.json\", \"message\":"
+    },
+    {
+      "row": 14,
+      "ui": "  \"TASK026_BUSY_SEND_Привет\\nλ🙂\"}"
+    },
+    {
+      "row": 16,
+      "ui": "  <CONTROLLED_SEND_REPLY>"
+    },
+    {
+      "row": 18,
+      "ui": "────────────────────────────────────────────────────────────"
+    },
+    {
+      "row": 19,
+      "ui": "> <CONTROLLED_IDLE>"
+    },
+    {
+      "row": 21,
+      "ui": "ENT_IDLE_REPLY"
+    },
+    {
+      "row": 23,
+      "ui": "────────────────────────────────────────────────────────────"
+    },
+    {
+      "row": 24,
+      "ui": "> {\"event\":\"fs.changed\",\"changes\":[{\"type\":\"created\",\"path\":\"trigger.watched\"}],\"message\":\"<CONTROLLED_WATCH>\"}"
+    },
+    {
+      "row": 26,
+      "ui": "H_NATIVE_REPLY"
+    },
+    {
+      "row": 28,
+      "ui": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"
+    },
+    {
+      "row": 29,
+      "ui": ">"
+    },
+    {
+      "row": 30,
+      "ui": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"
+    },
+    {
+      "row": 31,
+      "ui": "? for shortcuts                                                                                     Gemini 3.1 Pro · low"
+    },
+    {
+      "row": 32,
+      "ui": "GH_NATIVE_USER_STATUS"
+    }
+  ]
+}

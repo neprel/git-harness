@@ -1,0 +1,14 @@
+[
+  {
+    "pid": 369,
+    "parent": 366,
+    "root": "/tmp/gh-agy-native-y_rbhskv/native",
+    "evidence_files": [
+      "hook-SessionStart-450.json",
+      "hook-Stop-470.json",
+      "hook-Stop-509.json",
+      "hook-Stop-541.json",
+      "hook-Stop-695.json"
+    ]
+  }
+]
