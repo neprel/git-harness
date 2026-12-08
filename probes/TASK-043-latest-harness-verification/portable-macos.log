@@ -1,0 +1,477 @@
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 39%]
+........................................................................ [ 41%]
+........................................................................ [ 42%]
+........................................................................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 95%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+........................................................................ [ 99%]
+.......................                                                  [100%]
+=============================== warnings summary ===============================
+tests/unit/test_antigravity_history.py::test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106efa7a0>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_history.py::test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106efa110>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_history.py::test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106efa020>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_history.py::test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106efa200>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_history.py::test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106ef96c0>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_history.py::test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106efb5b0>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_history.py::test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106efb4c0>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_history.py::test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106ef86d0>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_history.py::test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106efb100>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_history.py::test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106efbb50>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_history.py::test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106ef9030>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_history.py::test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106efb6a0>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_history.py::test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106efb010>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106ef94e0>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106efbe20>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106efa4d0>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106efbf10>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106ef9b70>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106ef8d60>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106ef9120>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106ef9300>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106ef95d0>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106ef98a0>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106efb970>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106efbc40>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106ef9c60>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106efa980>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10677e4d0>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10677f4c0>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106ef9210>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10677f3d0>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10677f6a0>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10677e980>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10677ff10>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10677f970>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10677fe20>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106a4f010>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10677c130>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10677e110>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106a4fe20>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106a4df30>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x106a4f100>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x107c9d3f0>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x107c9d4e0>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x107c9db70>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x107c9da80>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_antigravity_images.py::test_malformed_inline_images_and_data_oneof_conflicts_refuse_checkpoint[J\t\n\x01\xff\x12\x04data]
+  /Users/neprel/W/Dev/N/git-harness/works/src/git_harness/harnesses/antigravity/history.py:105: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x107c9c130>
+    != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+tests/unit/test_pi_native_suite.py: 13 warnings
+tests/unit/test_tmux_darwin_tty.py: 1 warning
+  /Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/pty.py:95: DeprecationWarning: This process (pid=53490) is multi-threaded, use of forkpty() may lead to deadlocks in the child.
+    pid, fd = os.forkpty()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.13.0-final-0 _______________
+
+Name                                                     Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------------------------------------
+src/git_harness/__init__.py                                  1      0      0      0   100%
+src/git_harness/__main__.py                                  2      2      0      0     0%   3-5
+src/git_harness/activation.py                              549     56    224     44    87%   114, 134, 137, 146, 188, 191, 202, 210, 277, 281, 289, 336, 347, 382-383, 432-434, 440, 453-454, 464-465, 522-524, 549, 554, 556-557, 566, 621, 625, 631, 662, 667, 677, 682, 688, 701, 723->722, 727, 745, 748, 768, 790, 793, 798, 800, 802, 804, 812, 840, 850, 883, 913, 919
+src/git_harness/cli.py                                      54      0     12      0   100%
+src/git_harness/commands/__init__.py                        12      0      0      0   100%
+src/git_harness/commands/base.py                             6      0      0      0   100%
+src/git_harness/commands/check.py                           26      0     12      1    97%   40->35
+src/git_harness/commands/config.py                         133      3     70      1    98%   122-123, 209
+src/git_harness/commands/init.py                            61      2     24      1    96%   94-96
+src/git_harness/commands/message.py                         27      0      6      1    97%   51->53
+src/git_harness/commands/prime.py                           11      0      0      0   100%
+src/git_harness/commands/run.py                             31      0      4      0   100%
+src/git_harness/commands/stop.py                            64      5     26      2    90%   80-89, 103->105
+src/git_harness/commands/sync.py                            49      0     14      0   100%
+src/git_harness/commands/timer.py                           45      0      8      1    98%   77->82
+src/git_harness/commands/watcher.py                        409     25    148     12    93%   141->145, 149, 260-278, 397-398, 401->exit, 434->exit, 449->exit, 467, 475->482, 488->exit, 492-497, 500->exit, 503, 577
+src/git_harness/configuration.py                           162      6     62      5    95%   51, 68, 99, 118, 221, 223
+src/git_harness/defaults.py                                 47      0      0      0   100%
+src/git_harness/delivery.py                                 84      5     30      3    93%   84, 101, 107, 117-118
+src/git_harness/errors.py                                   16      1      0      0    94%   25
+src/git_harness/harnesses/__init__.py                        9      0      0      0   100%
+src/git_harness/harnesses/antigravity/__init__.py            0      0      0      0   100%
+src/git_harness/harnesses/antigravity/adapter.py           118     10     44      5    90%   104, 108, 117-118, 125, 135-136, 142, 197-199
+src/git_harness/harnesses/antigravity/checkpoint.py        110      9     52      9    89%   43, 60, 82, 85, 88, 130, 174, 176, 214
+src/git_harness/harnesses/antigravity/configuration.py      97     13     36     11    82%   19, 33->35, 36, 38, 40-41, 49->51, 57-58, 65, 68, 84, 93, 95, 98
+src/git_harness/harnesses/antigravity/delivery.py           23      0     12      0   100%
+src/git_harness/harnesses/antigravity/foreground.py        137     24     42      3    82%   52, 156, 178-179, 197-200, 209-225
+src/git_harness/harnesses/antigravity/history.py           426     17    190     16    95%   79, 101, 147, 288->286, 300, 306-307, 400, 441, 449, 486, 503, 510, 587, 634-635, 728, 748
+src/git_harness/harnesses/antigravity/native.py            319     30    112     21    88%   40-41, 89, 109, 116, 189, 193, 196, 203, 210->213, 252, 259, 280, 356, 379, 389, 458, 461-464, 471, 497, 511, 531, 540-543, 547-548
+src/git_harness/harnesses/antigravity/read_context.py       85      6     20      6    89%   24, 56, 62, 69, 158, 162
+src/git_harness/harnesses/antigravity/registration.py       86     20     20      5    73%   26-43, 59, 65, 70->94, 132, 146
+src/git_harness/harnesses/antigravity/runtime.py           316     15    156     15    93%   60, 80, 107, 129->125, 132, 333->335, 346, 362, 367, 386, 410, 435, 438, 443-445, 459
+src/git_harness/harnesses/antigravity/selection.py         241     22     68     17    87%   44, 47, 51, 53-54, 160->157, 162-163, 186, 196, 206, 243, 268, 274, 290, 295, 332, 344, 369-370, 386, 389, 404
+src/git_harness/harnesses/antigravity/storage.py            63     10     20      6    78%   34, 43-47, 51, 64, 70, 75->77, 82-83
+src/git_harness/harnesses/antigravity/terminal.py           60     10     22      8    78%   24, 36, 42, 46, 49, 66, 79, 85, 108-117
+src/git_harness/harnesses/antigravity/wire.py               68      9     34      8    83%   16, 27, 33->43, 35, 48, 71, 82, 89, 91-92
+src/git_harness/harnesses/antigravity/write.py              63      9     18      9    78%   22, 32, 42, 45, 49, 52, 56, 62, 92
+src/git_harness/harnesses/base.py                          142      0      8      0   100%
+src/git_harness/harnesses/claude/__init__.py                 0      0      0      0   100%
+src/git_harness/harnesses/claude/adapter.py                 31      2      0      0    94%   60-62
+src/git_harness/harnesses/claude/channel.py                124      2     34      0    99%   194-195
+src/git_harness/harnesses/claude/channel_binding.py        149      4     56      5    96%   43->48, 148, 168, 229, 264
+src/git_harness/harnesses/claude/channel_server.py         201      8     58     11    93%   65, 78, 115, 118, 121, 175, 178->193, 197->203, 267, 273->275, 315
+src/git_harness/harnesses/claude/channel_wire.py           121      4     56      5    95%   48, 50, 92, 151->exit, 165->167, 174
+src/git_harness/harnesses/claude/composer.py                23      0     10      0   100%
+src/git_harness/harnesses/claude/configuration.py           63      5     24      5    89%   18, 40, 44, 48, 99
+src/git_harness/harnesses/claude/history.py                420     25    214     21    93%   132-133, 143, 179, 217, 238, 268, 271, 335, 338, 349, 367, 379->370, 382, 384, 388, 494, 504-505, 527, 608-609, 611, 613, 635-636, 660->682
+src/git_harness/harnesses/claude/hooks.py                   32      6      8      2    80%   14, 23->39, 43-47
+src/git_harness/harnesses/claude/import_activity.py        107      8     40      8    89%   41, 46, 48, 57, 62, 83, 116, 125
+src/git_harness/harnesses/claude/launch.py                  76      8     20      5    86%   60, 74, 78, 97, 105, 119-121
+src/git_harness/harnesses/claude/managed.py                159     23     58     15    82%   38, 47, 59, 61, 80, 148, 158-160, 175, 228-231, 253, 264, 295, 299, 306, 311, 317, 327-338
+src/git_harness/harnesses/claude/metadata.py               168     20     52      2    85%   61, 91-107, 201, 319
+src/git_harness/harnesses/claude/observation.py             75      2     20      2    96%   37, 93
+src/git_harness/harnesses/claude/read_context.py            26      0     10      0   100%
+src/git_harness/harnesses/claude/storage.py                226     19     90     16    88%   61, 66, 76, 79, 84-86, 114->118, 129, 133, 146, 205, 214, 229, 240, 248, 264, 326, 349, 365
+src/git_harness/harnesses/claude/supervisor.py             128      6     26      3    94%   125, 128, 202-205
+src/git_harness/harnesses/codex/__init__.py                  0      0      0      0   100%
+src/git_harness/harnesses/codex/adapter.py                  51      0     16      0   100%
+src/git_harness/harnesses/codex/api.py                     271      6    104      5    97%   70-71, 76, 214, 310, 414
+src/git_harness/harnesses/codex/configuration.py            45      0     16      0   100%
+src/git_harness/harnesses/codex/handoff.py                  66      5     30      5    90%   52, 73, 90, 94, 111
+src/git_harness/harnesses/codex/history.py                 257     19    124     16    91%   71, 81-83, 154, 222, 231-232, 235, 241, 249, 257, 279, 299, 308, 312, 318, 350, 413
+src/git_harness/harnesses/codex/import_config.py            57      7     12      4    84%   73-83, 88->90, 93, 96->98, 97
+src/git_harness/harnesses/codex/launch.py                  213     20     50     10    88%   62-68, 107, 140-141, 152, 211, 240, 254, 263, 267, 294-297, 312, 323, 325
+src/git_harness/harnesses/codex/owned.py                    92      2     34      1    98%   69, 75
+src/git_harness/harnesses/codex/probe.py                    85      0     24      0   100%
+src/git_harness/harnesses/codex/read_context.py             26      0     10      0   100%
+src/git_harness/harnesses/codex/registration.py            146      2     54      2    98%   108, 123
+src/git_harness/harnesses/codex/runtime.py                 223     18     88     11    90%   47, 58, 106, 108-109, 112, 117, 127, 234, 241, 254, 275, 277-279, 301, 325, 360-362
+src/git_harness/harnesses/codex/storage.py                 229     18     84     13    89%   57, 62, 76-78, 191, 195, 211, 230, 246, 268, 277, 291, 316, 356, 389-390, 406
+src/git_harness/harnesses/codex/terminal.py                115      0     56      0   100%
+src/git_harness/harnesses/opencode/__init__.py               0      0      0      0   100%
+src/git_harness/harnesses/opencode/adapter.py               47      6      6      0    89%   96-98, 101-103, 106-108
+src/git_harness/harnesses/opencode/api.py                  199      7     54      3    96%   157, 179-180, 220, 268, 351-352
+src/git_harness/harnesses/opencode/cold.py                 104     12     34     10    83%   50->52, 57->61, 68, 70, 103-106, 108, 120, 137, 150, 181, 183
+src/git_harness/harnesses/opencode/configuration.py         26      0     10      0   100%
+src/git_harness/harnesses/opencode/history.py              348     35    176     32    87%   73, 105-106, 112, 114->113, 141, 146, 148-149, 155, 158, 172, 180, 224, 232, 235, 256, 262, 356, 358->360, 372, 375-376, 384, 386->323, 391, 394, 397, 410, 417, 504, 507, 511, 513-514, 554, 587-589
+src/git_harness/harnesses/opencode/launch.py                47      9     22      3    77%   47-50, 60, 67-70
+src/git_harness/harnesses/opencode/origin.py               138     18     60     10    84%   21, 30, 39, 63-66, 125, 150, 173-178, 189, 207, 220
+src/git_harness/harnesses/opencode/profile.py               35      2     16      2    92%   28, 44
+src/git_harness/harnesses/opencode/read.py                  74      5     28      3    92%   42, 82, 86-87, 114
+src/git_harness/harnesses/opencode/read_context.py          60      4     22      4    90%   29, 44, 53, 87
+src/git_harness/harnesses/opencode/registration.py         156     22     44      6    85%   47-58, 90, 119, 126-128, 141, 155-156, 196, 235, 268, 272
+src/git_harness/harnesses/opencode/send.py                  30      0      6      0   100%
+src/git_harness/harnesses/opencode/witness.py              196     25     82     20    83%   49, 65, 78, 95-96, 99-104, 114, 122, 125, 165, 185, 193, 196, 217, 219, 254, 270, 275, 302, 307, 325, 346
+src/git_harness/harnesses/opencode/write.py                 42      1      6      1    96%   39
+src/git_harness/harnesses/pi/__init__.py                     0      0      0      0   100%
+src/git_harness/harnesses/pi/activity.py                    94     10     40      5    87%   51, 64, 68, 101-102, 104-112
+src/git_harness/harnesses/pi/adapter.py                     30      0      0      0   100%
+src/git_harness/harnesses/pi/configuration.py               22      0      4      0   100%
+src/git_harness/harnesses/pi/history.py                    391     26    194     22    92%   59, 127-128, 159, 163, 169, 174-176, 213, 305, 310, 315, 318, 356, 391, 405-406, 419, 440, 509-510, 588, 650-652, 696->618, 698, 708
+src/git_harness/harnesses/pi/launch.py                      72      5     28      5    90%   27, 58, 73, 77, 99
+src/git_harness/harnesses/pi/managed.py                    154     10     50      8    91%   75, 81, 196, 225-228, 240->242, 287, 293, 302, 307-317
+src/git_harness/harnesses/pi/native.py                     156      5     74      5    96%   46, 54, 62, 218, 225
+src/git_harness/harnesses/pi/protocol.py                    90      7     34      6    90%   38-39, 43, 87, 102, 107, 131
+src/git_harness/harnesses/pi/read_context.py                82      5     38      4    92%   32, 34, 45, 57, 148
+src/git_harness/harnesses/pi/registration.py               190     22     72     15    85%   27, 39, 64, 66, 70, 87, 89, 120, 152, 155, 157, 162, 231, 244, 318, 321-327
+src/git_harness/harnesses/pi/storage.py                    110      8     30      5    89%   31, 36-38, 66, 105, 130, 186
+src/git_harness/history.py                                1445     94    602     83    91%   197-198, 278, 291, 301, 310, 329, 472, 528, 555, 558-559, 562, 573, 575-576, 623, 632, 666, 675, 683, 701, 707, 710, 715, 717, 719, 759, 765, 777, 787, 821, 832, 844, 846, 909, 916, 931, 990, 1014, 1017, 1021, 1061-1062, 1069, 1071->1073, 1084, 1086, 1095-1097, 1104, 1112, 1119, 1121, 1127, 1140, 1160, 1164, 1171, 1181->1187, 1184, 1322, 1397, 1447, 1458, 1519, 1602, 1619, 1720, 1728, 1743, 1774-1775, 1783, 1790->exit, 1801, 1805, 1958, 1978, 1990, 2070, 2089, 2098, 2110, 2169, 2178, 2205, 2252, 2260, 2266-2267, 2270, 2279, 2329, 2377, 2383
+src/git_harness/invocation.py                               28      0      4      0   100%
+src/git_harness/launch.py                                  266     21    114     13    91%   64, 109, 152->148, 161, 174, 195, 197, 236, 349, 356, 359-365, 377, 462-465, 496->505, 503-504, 507-510
+src/git_harness/options.py                                  18      0      2      0   100%
+src/git_harness/processes.py                               529     49    204     38    88%   123-125, 144->142, 149, 228-229, 233-234, 351, 353, 370, 395, 401, 413, 421, 428, 432, 437-439, 444, 447-448, 488, 525-527, 550, 554, 559, 565->572, 566->565, 568->565, 573, 577->583, 597, 617->623, 644, 749, 751, 772-773, 776-777, 787-788, 807-808, 812, 814, 818, 847, 886, 910-912, 959->965, 965->968
+src/git_harness/session.py                                 609     23    276     19    95%   137, 206, 257->254, 261, 267, 309, 372, 489, 513->516, 516->519, 542-545, 581-582, 624, 682, 685, 692-694, 761->763, 768, 788, 1021, 1087->1089, 1100-1102
+src/git_harness/timers.py                                  180      4     46      2    97%   163, 177-178, 255
+src/git_harness/tmux.py                                    151      8     46      4    94%   163, 176-177, 186, 225-226, 232, 239
+src/git_harness/validation.py                               62      0     20      0   100%
+src/git_harness/worker_gc.py                               193     33     94     15    82%   37, 52, 67, 86, 87->89, 101, 108, 118, 123->94, 125-128, 135-136, 138, 143-146, 151-152, 169, 191-194, 210-211, 218-221, 243-244, 251-252, 264-265
+----------------------------------------------------------------------------------------------------
+TOTAL                                                    14531   1024   5510    720    91%
+Required test coverage of 85% reached. Total coverage: 90.95%
+5063 passed, 18 deselected, 61 warnings in 117.75s (0:01:57)

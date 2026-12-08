@@ -1,0 +1,181 @@
+{
+  "observed_at": "2026-12-08T07:24:56.882088+00:00",
+  "scope": "public official metadata only; no client artifact downloaded or executed",
+  "npm": {
+    "claude": {
+      "url": "https://registry.npmjs.org/@anthropic-ai%2fclaude-code/latest",
+      "name": "@anthropic-ai/claude-code",
+      "version": "2.1.337",
+      "bin": {
+        "claude": "bin/claude.exe"
+      },
+      "engines": {
+        "node": ">=22.0.0"
+      },
+      "dist": {
+        "shasum": "477a8d131198a23b3a48afb2dd0a2d976dd9e044",
+        "tarball": "https://registry.npmjs.org/@anthropic-ai/claude-code/-/claude-code-2.1.337.tgz",
+        "fileCount": 7,
+        "integrity": "sha512-JuH7xI6IzMtpOGblBFQMN9kAWw9WHT5HV8qkg2ITNAjV/57NdLyGASQAfm01lNDl5tnRcP1DHnB+m+sVmQ4GCw==",
+        "signatures": [
+          {
+            "sig": "MEUCIDPdXbiD8R9cUNPABDXyIH59yEwgOer+0e2P1vVkVrYyAiEA4mSajxIkSeh6McWETd/sqn/cw5Gwrn02fgRU+QCFO/A=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          },
+          {
+            "sig": "MEUCIQCE0xSYN15/afHMx6GdxNkUFEuj5CgdfKksWiDWDJiakwIgSxQ0OLu8FqU8t+lhpMzLuwdGxwvgqkeKAnoXiPJoFIA=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "unpackedSize": 210948
+      },
+      "optionalDependencies": {
+        "@anthropic-ai/claude-code-linux-x64": "2.1.337",
+        "@anthropic-ai/claude-code-win32-x64": "2.1.337",
+        "@anthropic-ai/claude-code-darwin-x64": "2.1.337",
+        "@anthropic-ai/claude-code-linux-arm64": "2.1.337",
+        "@anthropic-ai/claude-code-win32-arm64": "2.1.337",
+        "@anthropic-ai/claude-code-darwin-arm64": "2.1.337",
+        "@anthropic-ai/claude-code-linux-x64-musl": "2.1.337",
+        "@anthropic-ai/claude-code-linux-arm64-musl": "2.1.337"
+      }
+    },
+    "codex": {
+      "url": "https://registry.npmjs.org/@openai%2fcodex/latest",
+      "name": "@openai/codex",
+      "version": "0.174.0",
+      "bin": {
+        "codex": "bin/codex.js"
+      },
+      "engines": {
+        "node": ">=16"
+      },
+      "dist": {
+        "shasum": "3062d3048a5e9e2077782fca8cf9ca7721e17317",
+        "tarball": "https://registry.npmjs.org/@openai/codex/-/codex-0.174.0.tgz",
+        "fileCount": 3,
+        "integrity": "sha512-lPOTUPn9688OtXstkfYbllzTrvOjdQQO5n6Z9k6+H6R4G8Yn6ZIJULBlDoDCEmZkQkRhJB0eohT2i7PjjYjxTQ==",
+        "signatures": [
+          {
+            "sig": "MEYCIQCE4PmCPKY2OHJyD75HwY9Hb7ySpN7fmdLEKiV+nlhwVgIhANaccta3cktA1yO5LlndLpgvkcuT4v2QSrvaulhZUkGr",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          },
+          {
+            "sig": "MEQCIHo5Nv6EhttxjUVDukx98VDPkogNb8Gtjgv9zgTk+QgxAiApoXoLumVczoPItQKiUysc+0eJyBZyvtbhOm+PmBzpeQ==",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "attestations": {
+          "url": "https://registry.npmjs.org/-/npm/v1/attestations/@openai%2fcodex@0.174.0",
+          "provenance": {
+            "predicateType": "https://slsa.dev/provenance/v1"
+          }
+        },
+        "unpackedSize": 13559
+      },
+      "optionalDependencies": {
+        "@openai/codex-linux-x64": "npm:@openai/codex@0.174.0-linux-x64",
+        "@openai/codex-win32-x64": "npm:@openai/codex@0.174.0-win32-x64",
+        "@openai/codex-darwin-x64": "npm:@openai/codex@0.174.0-darwin-x64",
+        "@openai/codex-linux-arm64": "npm:@openai/codex@0.174.0-linux-arm64",
+        "@openai/codex-win32-arm64": "npm:@openai/codex@0.174.0-win32-arm64",
+        "@openai/codex-darwin-arm64": "npm:@openai/codex@0.174.0-darwin-arm64"
+      }
+    },
+    "opencode": {
+      "url": "https://registry.npmjs.org/@opencode%2fcli/latest",
+      "name": "@opencode/cli",
+      "version": "2.4.6",
+      "bin": {
+        "opencode": "bin/opencode.exe",
+        "opencode2": "bin/opencode.exe"
+      },
+      "engines": null,
+      "dist": {
+        "shasum": "29e7457b914e389bcef47baf7d1e438a6d8ce0fa",
+        "tarball": "https://registry.npmjs.org/@opencode/cli/-/cli-2.4.6.tgz",
+        "fileCount": 3,
+        "integrity": "sha512-f6iY0kqnuu2DeMJY07+yCM2iLZB4HxBAHeZvNkFzAghOXJkzvZFsotMTXFYqL7jAYlsWF+Rwdec/egTV9aYuXA==",
+        "signatures": [
+          {
+            "sig": "MEYCIQCeZAi8As0hJbTPP5oitySAMesL4bTM2zstB6xy7nEu4QIhAOdFYJZnW80a39m2ZPoIVJhqVMP0EwFI4Tv9zuYdylso",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          },
+          {
+            "sig": "MEUCIClZY2Ue66CS9bnGCAmNLF9IkeCVBGNYCprKOJn2/aRFAiEA9c1IhFrcRYxyVCbcZxump6r1ogcy+gIGrbaTGO0Kio0=",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "attestations": {
+          "url": "https://registry.npmjs.org/-/npm/v1/attestations/@opencode%2fcli@2.4.6",
+          "provenance": {
+            "predicateType": "https://slsa.dev/provenance/v1"
+          }
+        },
+        "unpackedSize": 8175
+      },
+      "optionalDependencies": {
+        "@opencode/cli-linux-x64": "2.4.6",
+        "@opencode/cli-darwin-x64": "2.4.6",
+        "@opencode/cli-linux-arm64": "2.4.6",
+        "@opencode/cli-windows-x64": "2.4.6",
+        "@opencode/cli-darwin-arm64": "2.4.6",
+        "@opencode/cli-windows-arm64": "2.4.6",
+        "@opencode/cli-linux-x64-musl": "2.4.6",
+        "@opencode/cli-linux-arm64-musl": "2.4.6",
+        "@opencode/cli-linux-x64-baseline": "2.4.6",
+        "@opencode/cli-darwin-x64-baseline": "2.4.6",
+        "@opencode/cli-windows-x64-baseline": "2.4.6",
+        "@opencode/cli-linux-x64-baseline-musl": "2.4.6"
+      }
+    },
+    "pi": {
+      "url": "https://registry.npmjs.org/@earendil-works%2fpi-coding-agent/latest",
+      "name": "@earendil-works/pi-coding-agent",
+      "version": "1.8.0",
+      "bin": {
+        "pi": "dist/bundle/cli.js"
+      },
+      "engines": {
+        "node": ">=22.19.0"
+      },
+      "dist": {
+        "shasum": "510c76f32e26bfffe91f18b82f3dd3c036504b63",
+        "tarball": "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-1.8.0.tgz",
+        "fileCount": 1345,
+        "integrity": "sha512-0ZsEDc+/Gl/ag6TNpPGecIWfC0DGsaVJonAT/8erGfBbSBwd8y/MQHZ+27uKT6SdWRsNjORQgcOz+dBILLep5g==",
+        "signatures": [
+          {
+            "sig": "MEYCIQCUI28ORNvWHW67/fkTRFvc6urLDBDmLudIq4QsFOCCCgIhAL2td6OuAVVm7voD8EBVklmeCp1evn0enORKptmQffWY",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          },
+          {
+            "sig": "MEQCIElPmAa6t0RCI+hZtKwX/E8LGZ7mfZQSNGk/2eIKX/X7AiBtHEmg4Rs4Zm/4YaSTQcF48FHNLsWMfZhuYWdB1zuoGA==",
+            "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+          }
+        ],
+        "attestations": {
+          "url": "https://registry.npmjs.org/-/npm/v1/attestations/@earendil-works%2fpi-coding-agent@1.8.0",
+          "provenance": {
+            "predicateType": "https://slsa.dev/provenance/v1"
+          }
+        },
+        "unpackedSize": 25142540
+      },
+      "optionalDependencies": null
+    }
+  },
+  "antigravity": {
+    "url": "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/latest",
+    "result": "HTTP403 rate limit exceeded on evidence capture; propagated, no archive download or fallback",
+    "earlier_read_only_observation": {
+      "tag": "1.5.26",
+      "required_assets": [
+        "agy_cli_linux_arm64.tar.gz",
+        "agy_cli_mac_x64.tar.gz"
+      ],
+      "digests_present": true,
+      "raw_capture_available": false
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "source_revision": "50e09fda5a7cc7dc4cb91b3ba35134971e4ea412",
+  "source_base": "cd8ce89ff295f9eeb0b2bead7d2f9b863393bbad",
+  "exact_source_file_count": 23,
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "b78881026ff58b332ace3464ab3bb5706483d3aea49889453cdffbadf0ead72f"
+    },
+    {
+      "path": "works/scripts/provision_native.py",
+      "sha256": "4c1c5559243f8135542ceb86e0b7926407a1a689e4786a5c0ecc62d0c8548b74"
+    },
+    {
+      "path": "works/scripts/run_native.py",
+      "sha256": "abec88229ccad65045162d3755535bd11e7035d9b8af515d47aa6b35dd7d12f9"
+    },
+    {
+      "path": "works/tests/native/Dockerfile.foundation",
+      "sha256": "3bf543a5b33aec1e34552f0db34b96538efee6befa308e57c40c1447b21e4800"
+    },
+    {
+      "path": "works/tests/native/antigravity/README.md",
+      "sha256": "260316876bef3746d9e65a7063a28b92a5fc2f714d8024d48ddd0b59d4f048f6"
+    },
+    {
+      "path": "works/tests/native/antigravity/capsule.py",
+      "sha256": "3a197116300ad52336e6315b77acf399f47d2da1b74ae5d187c8b48616cdb9ec"
+    },
+    {
+      "path": "works/tests/native/antigravity/controller.py",
+      "sha256": "d0417f9ddd7fcdf917b10b0431d37b6f519f4325a8673fde0ba2ebe6e273b76d"
+    },
+    {
+      "path": "works/tests/native/antigravity/provision.py",
+      "sha256": "a5d824127b3b20d5db45d3d4030f64e05d942a1c8a9e27a85a9c9377cf474107"
+    },
+    {
+      "path": "works/tests/native/claude/capsule.py",
+      "sha256": "da70e02dfd399fa0766f7fe5d3ea37c9e0e69c7bdc36012effe9e321adedf0ed"
+    },
+    {
+      "path": "works/tests/native/claude/channel_capsule.py",
+      "sha256": "dfa22467d77a7e61f7f278cfc96e0f2d389442b99c51e8f31633221774045630"
+    },
+    {
+      "path": "works/tests/native/claude/import_capsule.py",
+      "sha256": "a1a8b3c7cf22218a759bbfdd0f43a1932d545d6d2845d897bf06a00aaf96d551"
+    },
+    {
+      "path": "works/tests/native/codex/capsule.py",
+      "sha256": "2c060ae493d446d3d3302f928a00f56eaaf9be8f4c13e6202f088ed023b30c09"
+    },
+    {
+      "path": "works/tests/native/opencode/cases_controller.py",
+      "sha256": "cbe6b18f4ef3a30a8a2899796a3d0e05a0256f149406342e2b09ae259d1e5911"
+    },
+    {
+      "path": "works/tests/native/pi/capsule.py",
+      "sha256": "490a9ae06d20f71f10b3be9b57bfcefb51077cce36829cce8c612ab9b5a35aec"
+    },
+    {
+      "path": "works/tests/native/test_cross_harness_cycle.py",
+      "sha256": "d096f5c02407843c1d9b0efeb4c88b61bee7a8c966aef3a13f0558e07b2557ad"
+    },
+    {
+      "path": "works/tests/native/test_opencode.py",
+      "sha256": "a0b96389ea885468d58899a4b461c89c3d228cba76166a1e7d6613b464f265b9"
+    },
+    {
+      "path": "works/tests/native/test_pi.py",
+      "sha256": "a249a52db07cba23771a0a7330402d154fe3cbaf6e685f828861ed04a0a9e98b"
+    },
+    {
+      "path": "works/tests/native/test_pinned_version.py",
+      "sha256": "8722c470aabbf6fa135ff74306519827170b490a05a0f70819cc3475ecba3366"
+    },
+    {
+      "path": "works/tests/support/provisioning.py",
+      "sha256": "8ef7d0f82f7ef8370ab00ed1dfb5f635ab1970efc7d7eba0a02ed5327f744a3f"
+    },
+    {
+      "path": "works/tests/unit/test_antigravity_acceptance_protocol.py",
+      "sha256": "800361f3829967dce70f696fca12aa99c84b83484d9a3eda82efd9681794f5bf"
+    },
+    {
+      "path": "works/tests/unit/test_ci_release.py",
+      "sha256": "2c51404e596e325c1be5aa54d53471fb602749fa79aee533f34a588d96497f4e"
+    },
+    {
+      "path": "works/tests/unit/test_cycle_macos.py",
+      "sha256": "298cf796fd06d2cd9e2f00919e8a507e278b64e060ae47a2dc2dbe5bbbb306b8"
+    },
+    {
+      "path": "works/tests/unit/test_provisioning.py",
+      "sha256": "b8f77c4c2eaad421b2a09c8a383a76ba1e87b4fdf7e1a4f62db7f792f0416143"
+    }
+  ],
+  "index_empty_after_commit": true
+}

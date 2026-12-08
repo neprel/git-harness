@@ -1,0 +1,52 @@
+{
+  "source_revision": "50e09fda5a7cc7dc4cb91b3ba35134971e4ea412",
+  "platform": "darwin",
+  "architecture": "arm64",
+  "python": "3.13.0",
+  "checks": [
+    {
+      "command": "uv run --locked pytest -q --junitxml=../probes/TASK-043-latest-harness-verification/portable-junit.xml",
+      "exit": 0,
+      "passed": 5063,
+      "native_deselected": 18,
+      "warnings": 61,
+      "combined_coverage_percent": 90.94855546130432,
+      "branch_coverage_percent": 85.66243194192377,
+      "log": "portable-macos.log",
+      "junit": "portable-junit.xml"
+    },
+    {
+      "command": "uv run --locked ruff check .",
+      "exit": 0,
+      "log": "ruff.log"
+    },
+    {
+      "command": "uv run --locked python scripts/lint_workflows.py",
+      "exit": 0,
+      "log": "workflow-lint.log"
+    },
+    {
+      "command": "uv run --locked python scripts/check_native_acceptance.py",
+      "exit": 0,
+      "result": "native-selection.json"
+    },
+    {
+      "command": "uv run --locked python scripts/report_ci.py --junit ... --coverage ... --output ...",
+      "exit": 0,
+      "result": "portable-summary.json",
+      "branch_floor_percent": 85
+    },
+    {
+      "command": "git diff --check; exact staged/commit tree verification",
+      "exit": 0,
+      "result": "source-receipt.json"
+    }
+  ],
+  "limits": [
+    "No native harness downloaded or executed; portable tests use synthetic fixtures and ordinary OS processes only",
+    "No hosted CI, Docker native run, dispatch, publication or paid inference",
+    "No claim that latest native contracts or managed fleet are verified; TASK-044 remains responsible",
+    "GitHub official Antigravity latest API returned HTTP403 during evidence recapture; failure propagated, no retry/fallback/download",
+    "Official npm metadata read is acquisition-source evidence, not installed compatibility evidence"
+  ]
+}

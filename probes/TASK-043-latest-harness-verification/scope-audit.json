@@ -1,0 +1,45 @@
+{
+  "historical_install_evidence": [
+    {
+      "path": "works/tests/native/antigravity/pin-macos-x64.json",
+      "sha256": "15737a3a442b6aa3a39710bc2ab908ce5f705bffca13260e0c854e461e10620f",
+      "unchanged_from_HEAD": true
+    },
+    {
+      "path": "works/tests/native/antigravity/pin.json",
+      "sha256": "124f4f2f0dd13472d8624dbff61747030235e3ba4ff9f7df8063b7ff2372d5ce",
+      "unchanged_from_HEAD": true
+    },
+    {
+      "path": "works/tests/native/locks/claude.json",
+      "sha256": "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b",
+      "unchanged_from_HEAD": true
+    },
+    {
+      "path": "works/tests/native/locks/codex.json",
+      "sha256": "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2",
+      "unchanged_from_HEAD": true
+    },
+    {
+      "path": "works/tests/native/locks/opencode.json",
+      "sha256": "f89f1483b9104cb7eeb9164fff046592c72927f7a662b75ce8848d50db4c1117",
+      "unchanged_from_HEAD": true
+    },
+    {
+      "path": "works/tests/native/locks/pi.json",
+      "sha256": "abd97ba795f2589962f851fe2ae8071870b264fd51390c98e4f03113162aa0db",
+      "unchanged_from_HEAD": true
+    }
+  ],
+  "runtime_dependencies_fixtures_unchanged": true,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "workflow_files": [
+    "ci.yml",
+    "release.yml"
+  ],
+  "limitations": [
+    "No native client downloaded or executed",
+    "No hosted CI or publication",
+    "Live GitHub latest API evidence capture returned HTTP403; no fallback"
+  ]
+}
