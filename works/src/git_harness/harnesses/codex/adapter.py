@@ -1,6 +1,5 @@
-"""Exact pinned Codex platform operations; other builds fail closed."""
+"""Codex operations through required Linux/macOS contracts."""
 
-import platform
 import sys
 
 from ...delivery import DeliveryResult
@@ -30,11 +29,11 @@ IDENTITY_ENVIRONMENT = ("_GIT_HARNESS_CODEX_REGISTRATION", "CODEX_THREAD_ID")
 
 
 def supported_platform():
-    return (sys.platform, platform.machine()) in {("linux", "aarch64"), ("darwin", "x86_64")}
+    return sys.platform in {"linux", "darwin"}
 
 
 def unavailable(capability):
-    return Unsupported(capability, "Codex integration requires the pinned native platform build")
+    return Unsupported(capability, "Codex integration requires Linux or macOS interfaces")
 
 
 class Adapter:

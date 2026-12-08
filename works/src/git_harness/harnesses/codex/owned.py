@@ -17,22 +17,16 @@ from . import api, read_context, registration, storage
 
 
 def executable(path, budget):
-    """Verify bytes without executing version/help or loading native user state."""
+    """Resolve a regular executable without running it or loading user state."""
     if not registration._supported_platform():
         raise api.APIError("Codex owned-server platform is unverified")
     path = Path(path).resolve(strict=True)
     if not os.access(path, os.X_OK):
         raise api.APIError("Codex owned-server executable is unavailable")
-    digest = hashlib.sha256()
-    with storage._regular_file(path) as stream:
-        while True:
-            budget.remaining()
-            chunk = stream.read(1024 * 1024)
-            if not chunk:
-                break
-            digest.update(chunk)
-    if digest.hexdigest() != registration.native_sha256():
-        raise api.APIError("Codex owned-server executable is unverified")
+    budget.remaining()
+    with storage._regular_file(path):
+        pass
+    budget.remaining()
     return path
 
 
@@ -170,4 +164,4 @@ def native(row, endpoint, identity, home):
         history_path=row.path,
         owner=RuntimeOwner("", identity, "codex:" + row.session_id),
     )
-    return replace(result, history_context=read_context.encode(result, home))
+    return replace(result, history_context=read_context.encode(result, home, row.client_version))

@@ -1,7 +1,6 @@
 """Core-facing candidate wiring with private fixtures and no native execution."""
 
 import json
-import platform
 import subprocess
 import sys
 from dataclasses import replace
@@ -53,11 +52,7 @@ def candidate(monkeypatch):
 
 
 def test_support_is_limited_to_pinned_platform_builds():
-    expected = (
-        set(Capability)
-        if (sys.platform, platform.machine()) in {("linux", "aarch64"), ("darwin", "x86_64")}
-        else set()
-    )
+    expected = set(Capability) if sys.platform in {"linux", "darwin"} else set()
     assert adapter.Adapter.capabilities.supported == expected
     assert adapter.Adapter.capabilities.tested_versions == ((adapter.VERSION,) if expected else ())
     assert not adapter.Adapter.capabilities.activation_ownership

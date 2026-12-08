@@ -105,4 +105,4 @@ def codex_import_provider(monkeypatch):
     """Portable history fixtures never execute a native configuration backend."""
     from git_harness.harnesses.codex import import_config
 
-    monkeypatch.setattr(import_config, "provider", lambda *args: "portable-test-provider")
+    monkeypatch.setattr(import_config, "provider", lambda *args: ("portable-test-provider", None))

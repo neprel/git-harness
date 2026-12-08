@@ -85,23 +85,20 @@ def test_lookup_reaps_own_child_and_removes_private_directory(
                 raise api.APIError("captured config failure")
             return "native-layer-selected-provider"
 
-        yield SimpleNamespace(configured_provider=query)
+        yield SimpleNamespace(configured_provider=query, client_version="observed-release")
 
     monkeypatch.setattr(import_config.launch, "_wait_ready", wait)
     deadline = fake_clock.monotonic() + 1.5
     try:
         if mode == "thread_success":
             with ThreadPoolExecutor(max_workers=1) as executor:
-                assert (
-                    executor.submit(
-                        import_config.provider, workspace.work, workspace.environment, deadline
-                    ).result()
-                    == "native-layer-selected-provider"
-                )
+                assert executor.submit(
+                    import_config.provider, workspace.work, workspace.environment, deadline
+                ).result() == ("native-layer-selected-provider", "observed-release")
         elif mode == "success":
-            assert (
-                import_config.provider(workspace.work, workspace.environment, deadline)
-                == "native-layer-selected-provider"
+            assert import_config.provider(workspace.work, workspace.environment, deadline) == (
+                "native-layer-selected-provider",
+                "observed-release",
             )
         else:
             with pytest.raises(HistoryConflict):

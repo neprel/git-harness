@@ -281,10 +281,27 @@ def test_verified_read_uses_only_metadata_methods_and_closes(server, workspace, 
 
 
 @pytest.mark.parametrize(
+    "mode,daemon_release", [("wrong_version", "0.1.0"), ("missing_agent", None)]
+)
+@pytest.mark.parametrize("thread_release", ["future-release", "old", None, {}])
+def test_release_provenance_does_not_veto_verified_contracts(
+    server, workspace, mode, daemon_release, thread_release
+):
+    with server(mode, cliVersion=thread_release) as (path, backend, state):
+        with client(path, backend, workspace) as native:
+            assert native.client_version == daemon_release
+            row = native.thread(SID, workspace.work)
+            assert row.client_version == (
+                thread_release if isinstance(thread_release, str) else None
+            )
+            assert row.loaded and row.direct_input
+        assert all(call["method"] != "thread/queue/add" for call in state.calls)
+
+
+@pytest.mark.parametrize(
     "mode",
     [
         "bad_handshake",
-        "wrong_version",
         "wrong_home",
         "wrong_id",
         "boolean_id",
@@ -308,7 +325,6 @@ def test_unverified_native_responses_refuse(server, workspace, mode):
     [
         {"id": "wrong"},
         {"sessionId": "wrong"},
-        {"cliVersion": "old"},
         {"cwd": "/tmp/elsewhere"},
         {"status": None},
         {"status": {"type": "active", "activeFlags": [3]}},
@@ -598,7 +614,6 @@ def test_native_effective_provider_refuses_unverified_shape(server, workspace, c
         "handshake_oversized",
         "handshake_nonascii",
         "missing_home",
-        "missing_agent",
         "reserved_frame",
         "continuation_first",
         "fragmented_control",

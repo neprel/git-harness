@@ -36,6 +36,13 @@ from ...history import (
 )
 
 VERSION = "0.165.0"
+# Internal codec identifiers remain stable across native application updates.
+FORMATS = {mode: f"codex-{VERSION}-{mode}-v1" for mode in ("legacy", "paginated")}
+
+
+def release(value):
+    """Observed application provenance only, never compatibility authority."""
+    return value if isinstance(value, str) and value and "\0" not in value else None
 
 
 def _pairs(pairs):
@@ -128,7 +135,6 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
         first.get("type") != "session_meta"
         or meta.get("id", meta.get("session_id")) != native_id
         or meta.get("session_id", native_id) != native_id
-        or meta.get("cli_version") != VERSION
         or mode not in {"legacy", "paginated"}
         or meta.get("history_base") is not None
         or meta.get("subagent_history_start_ordinal") is not None
@@ -146,7 +152,7 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
             raise HistoryConflict("Codex paginated ordinals are not contiguous from zero")
         if mode == "legacy" and "ordinal" in record:
             raise HistoryConflict("Codex legacy rollout mixes ordinal formats")
-    format_version = f"codex-{VERSION}-{mode}-v1"
+    format_version = FORMATS[mode]
     start = 0
     if cursor is not None:
         start = cursor.record_count
@@ -335,6 +341,7 @@ def serialize(
     timestamp: str,
     *,
     model_provider: str = "openai",
+    client_version: str | None = None,
 ) -> tuple[bytes, tuple[LossCounter, ...]]:
     """Create a fresh legacy projection; publication is the adapter's job."""
     session_id(native_id)
@@ -351,7 +358,7 @@ def serialize(
                 "timestamp": timestamp,
                 "cwd": str(cwd),
                 "originator": "git-harness",
-                "cli_version": VERSION,
+                "cli_version": release(client_version),
                 "source": "cli",
                 "model_provider": model_provider,
                 "history_mode": "legacy",

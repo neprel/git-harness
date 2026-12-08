@@ -50,6 +50,7 @@ def provider(cwd, environment, deadline):
         with launch._wait_ready(child, identity, endpoint, home, budget) as client:
             endpoint_identity = owned.endpoint_identity(endpoint)
             selected = client.configured_provider(cwd)
+            observed_version = client.client_version
             owned.server(identity, endpoint, cwd, home, budget)
     except (api.APIError, GitHarnessError, OSError, ValueError, psutil.Error) as error:
         raise HistoryConflict("Codex destination configuration could not be verified") from error
@@ -95,4 +96,4 @@ def provider(cwd, environment, deadline):
         elif directory is not None:
             directory.rmdir()
     storage._budget(deadline)
-    return selected
+    return selected, observed_version

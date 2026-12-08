@@ -170,11 +170,10 @@ def test_standalone_server_facts_are_rechecked_after_executable_verification(
         )
 
 
-def test_hash_verification_reads_bytes_without_executing_native(workspace, monkeypatch):
+def test_regular_executable_is_not_rejected_for_unlisted_bytes_or_executed(workspace, monkeypatch):
     fake = workspace.executable("codex", "raise AssertionError('never execute')")
     monkeypatch.setattr(registration, "_supported_platform", lambda: True)
-    with pytest.raises(api.APIError, match="executable is unverified"):
-        owned.executable(fake, Budget(1))
+    assert owned.executable(fake, Budget(1)) == fake.resolve()
 
 
 class Child:

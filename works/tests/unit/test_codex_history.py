@@ -128,6 +128,21 @@ def test_equal_messages_and_images_roundtrip_without_text_identity(tmp_path):
     assert serialize(events, native_id, tmp_path, WHEN)[0] == raw
 
 
+@pytest.mark.parametrize("fixture", ["legacy.jsonl", "paginated.jsonl"])
+def test_updated_native_release_keeps_codec_and_append_prefix_rules(fixture):
+    raw, native_id, cwd = load(fixture)
+    before = decode(raw, native_id, cwd)
+    records = [json.loads(line) for line in raw.splitlines()]
+    records[0]["payload"]["cli_version"] = "future-release"
+    changed = pack(records)
+    after = decode(changed, native_id, cwd)
+    assert after.events == before.events
+    assert after.cursor.format_version == before.cursor.format_version
+    assert decode(changed, native_id, cwd, after.cursor).events == ()
+    with pytest.raises(HistoryConflict):
+        decode(changed, native_id, cwd, before.cursor)
+
+
 def test_completed_tools_and_explicit_losses_roundtrip(tmp_path):
     call = event(
         ToolCallContent("call", "read", {"path": "世界", "nested": [True, None]}),

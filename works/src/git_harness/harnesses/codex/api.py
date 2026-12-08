@@ -23,7 +23,7 @@ from pathlib import Path
 from ... import __version__
 from ...processes import ProcessIdentity
 from ...session import process_alive
-from .history import VERSION, _json, session_id
+from .history import _json, release, session_id
 
 LIMIT = 1024 * 1024
 
@@ -87,6 +87,7 @@ class Thread:
     loaded: bool
     parent_id: str | None
     ephemeral: bool
+    client_version: str | None = None
 
 
 class Client:
@@ -116,12 +117,13 @@ class Client:
                 },
             )
             agent = result.get("userAgent")
-            if not isinstance(agent, str) or "/" not in agent:
-                raise APIError("Codex RPC version is unverified")
-            version = agent.split("/", 1)[1].split()
+            version = (
+                agent.split("/", 1)[1].split() if isinstance(agent, str) and "/" in agent else []
+            )
+            self.client_version = release(version[0]) if version else None
             native_home = _path(result.get("codexHome"))
-            if not version or version[0] != VERSION or native_home != self.home:
-                raise APIError("Codex RPC version or native home differs")
+            if native_home != self.home:
+                raise APIError("Codex RPC native home differs")
             self._send({"method": "initialized"})
             self._current()
         except BaseException:
@@ -314,7 +316,6 @@ class Client:
         if (
             row.get("id") != identifier
             or row.get("sessionId") != identifier
-            or row.get("cliVersion") != VERSION
             or native_cwd != cwd.resolve()
             or not isinstance(status, dict)
             or not isinstance(status.get("type"), str)
@@ -340,6 +341,7 @@ class Client:
             identifier in identities,
             parent,
             row["ephemeral"],
+            release(row.get("cliVersion")),
         )
 
     def _loaded(self):

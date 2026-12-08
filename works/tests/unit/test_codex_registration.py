@@ -4,7 +4,6 @@ No native executable is launched. The synthetic parent uses this test process's
 real PID/birth so Core liveness and descriptor ownership checks run unchanged.
 """
 
-import hashlib
 import json
 import os
 from dataclasses import replace
@@ -31,8 +30,6 @@ def startup(tmp_path, monkeypatch):
     home = (tmp_path / "private-home").resolve()
     executable = tmp_path / "synthetic-native"
     executable.write_bytes(b"not executable; synthetic test identity only")
-    checksum = hashlib.sha256(executable.read_bytes()).hexdigest()
-    monkeypatch.setattr(bridge, "native_sha256", lambda: checksum)
     monkeypatch.setattr(bridge, "_supported_platform", lambda: True)
     sid = str(uuid4())
     rollout = home / "sessions/2026/11/29" / f"rollout-2026-11-29T00-00-00-{sid}.jsonl"
@@ -177,7 +174,6 @@ def test_explicit_resume_uses_saved_sid_and_fresh_parent_identity(startup):
 @pytest.mark.parametrize(
     "field,value",
     [
-        ("cli_version", "0.144.4"),
         ("source", "vscode"),
         ("id", str(uuid4())),
         ("session_id", str(uuid4())),
@@ -204,10 +200,12 @@ def test_malformed_or_incomplete_metadata_is_bounded_and_refused(startup, raw):
         bridge.discover_start(startup.request)
 
 
-@pytest.mark.parametrize("change", ["hash", "uid", "birth", "mode", "platform", "cwd", "profile"])
+@pytest.mark.parametrize(
+    "change", ["executable", "uid", "birth", "mode", "platform", "cwd", "profile"]
+)
 def test_unverified_parent_facts_refuse(startup, monkeypatch, change):
-    if change == "hash":
-        startup.executable.write_bytes(b"changed binary")
+    if change == "executable":
+        startup.executable.unlink()
     elif change == "uid":
         startup.parent.uids = lambda: SimpleNamespace(real=os.getuid() + 1)
     elif change == "birth":
@@ -389,28 +387,34 @@ def test_default_parent_lookup_and_platform_are_read_only(monkeypatch):
     monkeypatch.setattr(bridge.platform, "machine", lambda: "aarch64")
     assert bridge._supported_platform()
     monkeypatch.setattr(bridge.platform, "machine", lambda: "x86_64")
-    assert not bridge._supported_platform()
+    assert bridge._supported_platform()
 
 
 @pytest.mark.parametrize(
-    "system,machine,supported,checksum",
+    "system,machine,supported",
     [
-        ("Linux", "aarch64", True, bridge.NATIVE_SHA256),
-        ("Darwin", "x86_64", True, bridge.MAC_NATIVE_SHA256),
-        ("Darwin", "arm64", False, bridge.NATIVE_SHA256),
-        ("Linux", "x86_64", False, bridge.NATIVE_SHA256),
-        ("Windows", "AMD64", False, bridge.NATIVE_SHA256),
+        ("Linux", "aarch64", True),
+        ("Linux", "x86_64", True),
+        ("Darwin", "x86_64", True),
+        ("Darwin", "arm64", True),
+        ("Windows", "AMD64", False),
     ],
 )
-def test_exact_platform_selects_its_pin_without_native_execution(
-    monkeypatch, system, machine, supported, checksum
-):
+def test_os_interfaces_not_cpu_choose_support(monkeypatch, system, machine, supported):
     monkeypatch.setattr(
         bridge, "platform", SimpleNamespace(system=lambda: system, machine=lambda: machine)
     )
     assert bridge._supported_platform() is supported
-    assert bridge.native_sha256() == checksum
-    assert bridge.NATIVE_SHA256 != bridge.MAC_NATIVE_SHA256
+
+
+@pytest.mark.parametrize("release", ["future-release", "old-release", None])
+def test_changed_release_and_binary_preserve_actual_startup_provenance(startup, release):
+    startup.meta["cli_version"] = release
+    startup.rollout.write_text(json.dumps({"type": "session_meta", "payload": startup.meta}) + "\n")
+    startup.executable.write_bytes(b"a different native build; never executed")
+    native = bridge.discover_start(startup.request).session
+    assert native.session_id == startup.request.hook_payload["session_id"]
+    assert json.loads(native.history_context)["client_version"] == release
 
 
 def test_end_private_entry_reaches_both_guards(monkeypatch, capsys):

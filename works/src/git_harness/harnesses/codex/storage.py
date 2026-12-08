@@ -28,7 +28,7 @@ from ...history import HistoryConflict, ProjectionBoundary
 from ...session import NativeSession
 from ..base import MissingHistory, ReadHistoryResult, WriteHistoryResult
 from . import read_context
-from .history import VERSION, _json, decode, serialize, session_id
+from .history import _json, decode, serialize, session_id
 
 
 def native_home(environment) -> Path:
@@ -204,14 +204,13 @@ def _index(home, native_id, cwd, deadline):
         ) as connection:
             connection.execute("PRAGMA query_only=ON")
             row = connection.execute(
-                "SELECT id,rollout_path,cwd,cli_version FROM threads WHERE id=?", (native_id,)
+                "SELECT id,rollout_path,cwd FROM threads WHERE id=?", (native_id,)
             ).fetchone()
         _budget(deadline)
         if row is None:
             return None
         if (
             row[0] != native_id
-            or row[3] != VERSION
             or not isinstance(row[1], str)
             or not Path(row[1]).is_absolute()
             or not isinstance(row[2], str)
@@ -253,7 +252,11 @@ def read(request, environment):
     )
     evidence = _sidecar(home, native.session_id)
     path = _locate(native, home, evidence, deadline)
-    resolved = replace(native, history_path=path, history_context=read_context.encode(native, home))
+    resolved = replace(
+        native,
+        history_path=path,
+        history_context=native.history_context or read_context.encode(native, home),
+    )
     try:
         with _regular_file(path) as stream:
             before = os.fstat(stream.fileno())
@@ -288,6 +291,15 @@ def read(request, environment):
         raise HistoryConflict("Codex rollout was replaced while reading")
     raw = b"".join(parts)
     snapshot = decode(raw, native.session_id, native.launch_directory, request.cursor)
+    observed_version = _json(raw.splitlines()[0])["payload"].get("cli_version")
+    resolved = replace(
+        native,
+        history_path=path,
+        # Existing Core receipts bind the opaque origin byte-for-byte. Keep its
+        # original observation; capture provenance only when creating context.
+        history_context=native.history_context
+        or read_context.encode(native, home, observed_version),
+    )
     projection = None
     if evidence is not None and path.resolve() == (home / evidence["relative_path"]).resolve():
         prefix = raw[: evidence["byte_offset"]]
@@ -348,13 +360,16 @@ def materialize(request):
     # backend; preview/read/probe/send never enter this path.
     from .import_config import provider
 
-    selected_provider = provider(request.launch_directory, request.environment, deadline)
+    selected_provider, observed_version = provider(
+        request.launch_directory, request.environment, deadline
+    )
     raw, losses = serialize(
         request.events,
         native_id,
         request.launch_directory,
         when.isoformat().replace("+00:00", "Z"),
         model_provider=selected_provider,
+        client_version=observed_version,
     )
     evidence = {
         "version": 1,

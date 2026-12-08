@@ -131,7 +131,7 @@ def test_exact_readonly_native_index_lookup_and_proved_missing_file(tmp_path):
 
 @pytest.mark.parametrize(
     "case",
-    ["different_path", "different_cwd", "different_version", "unknown_uuid", "malformed_index"],
+    ["different_path", "different_cwd", "unknown_uuid", "malformed_index"],
 )
 def test_unknown_or_contradictory_index_is_not_guessed(tmp_path, case):
     source = request(tmp_path)
@@ -414,7 +414,7 @@ def test_captured_history_home_survives_environment_change_without_supplied_path
     [
         ("version", True),
         ("version", 2),
-        ("client_version", "0.144.4"),
+        ("client_version", {}),
         ("harness", "other"),
         ("session_id", str(uuid4())),
         ("launch_directory", "/other"),
@@ -520,15 +520,44 @@ def test_materialized_header_uses_native_destination_provider(tmp_path, monkeypa
     def selected(cwd, environment, deadline):
         calls.append((cwd, environment))
         assert deadline > storage.time.monotonic()
-        return "destination-native-provider"
+        return "destination-native-provider", "new-observed-release"
 
     monkeypatch.setattr(import_config, "provider", selected)
     result = storage.materialize(source)
     header = json.loads(result.session.history_path.read_bytes().splitlines()[0])
     assert header["payload"]["model_provider"] == "destination-native-provider"
+    assert header["payload"]["cli_version"] == "new-observed-release"
     assert calls == [(source.launch_directory, source.environment)]
     verified = storage.read(ReadHistoryRequest(result.session, 10), source.environment)
     assert verified.projection == source.projection and verified.events
+    assert json.loads(verified.session.history_context)["client_version"] == "new-observed-release"
+
+
+def test_index_and_opaque_context_release_change_do_not_reject_same_native_origin(tmp_path):
+    source = request(tmp_path)
+    native = storage.materialize(source).session
+    home = storage.native_home(source.environment)
+    index_row(home, native, version="future-release")
+    context = json.loads(native.history_context)
+    context["client_version"] = "previous-observed-release"
+    native = replace(native, history_context=json.dumps(context))
+    result = storage.read(ReadHistoryRequest(native, 10), source.environment)
+    assert result.events and result.projection == source.projection
+    assert result.session.history_context == native.history_context
+
+
+def test_fresh_read_context_captures_rollout_release_without_a_pin(tmp_path):
+    source = request(tmp_path)
+    native = storage.materialize(source).session
+    records = [json.loads(line) for line in native.history_path.read_text().splitlines()]
+    records[0]["payload"]["cli_version"] = "future-observed-release"
+    # This is an ordinary source, not a sealed generated import: remove its
+    # import sidecar before constructing a fresh unbound read request.
+    storage._sidecar_path(storage.native_home(source.environment), native.session_id).unlink()
+    native.history_path.write_text("\n".join(json.dumps(row) for row in records) + "\n")
+    native = replace(native, history_context=None)
+    result = storage.read(ReadHistoryRequest(native, 10), source.environment)
+    assert json.loads(result.session.history_context)["client_version"] == "future-observed-release"
 
 
 def test_config_lookup_failure_publishes_no_import(tmp_path, monkeypatch):

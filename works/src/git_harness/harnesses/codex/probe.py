@@ -5,7 +5,6 @@ presentation parser. They do not expose native hidden composer or modal state.
 The public Adapter remains unsupported; private probe never enables Enter.
 """
 
-import hashlib
 import os
 import re
 import subprocess
@@ -85,16 +84,8 @@ def _native(native, budget):
         )
     ):
         return None
-    digest = hashlib.sha256()
-    with _regular_file(executable) as stream:
-        while True:
-            budget.remaining()
-            chunk = stream.read(1024 * 1024)
-            if not chunk:
-                break
-            digest.update(chunk)
-    if digest.hexdigest() != registration.native_sha256():
-        return None
+    with _regular_file(executable):
+        budget.remaining()
     return facts, process.terminal()
 
 

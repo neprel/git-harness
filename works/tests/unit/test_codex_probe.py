@@ -1,6 +1,5 @@
 """Owned snapshot composition, mocked tmux only; no user/native terminal access."""
 
-import hashlib
 import json
 import os
 import subprocess
@@ -29,8 +28,6 @@ def owned(workspace, monkeypatch):
     identity = ProcessIdentity(process.pid, process.create_time())
     executable = workspace.work / "synthetic-native"
     executable.write_bytes(b"synthetic identity, never executed")
-    checksum = hashlib.sha256(executable.read_bytes()).hexdigest()
-    monkeypatch.setattr(registration, "native_sha256", lambda: checksum)
     monkeypatch.setattr(registration, "_supported_platform", lambda: True)
     facts = (
         identity,
@@ -213,7 +210,7 @@ def test_visible_atomic_input_or_dialog_shaped_surface_refuses(owned, surface):
 
 
 @pytest.mark.parametrize(
-    "change", ["owner", "runtime", "birth", "hash", "uid", "cwd", "mode", "platform"]
+    "change", ["owner", "runtime", "birth", "executable", "uid", "cwd", "mode", "platform"]
 )
 def test_native_owner_is_not_inferred_from_footer_or_pane(owned, monkeypatch, change):
     native = owned.request.session
@@ -225,8 +222,8 @@ def test_native_owner_is_not_inferred_from_footer_or_pane(owned, monkeypatch, ch
         native = replace(
             native, owner=replace(native.owner, process=replace(native.owner.process, created_at=1))
         )
-    elif change == "hash":
-        owned.facts[2].write_bytes(b"changed executable")
+    elif change == "executable":
+        owned.facts[2].unlink()
     elif change == "platform":
         monkeypatch.setattr(registration, "_supported_platform", lambda: False)
     else:

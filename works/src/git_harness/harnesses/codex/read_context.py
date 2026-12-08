@@ -1,10 +1,10 @@
-"""Opaque native history location, bound to one SID/cwd/version, not runtime authority."""
+"""Opaque native history location, bound to one SID/cwd, not runtime authority."""
 
 import json
 from pathlib import Path
 
 from ...history import HistoryConflict
-from .history import VERSION, _json, session_id
+from .history import _json, release, session_id
 
 
 def _path(value):
@@ -16,13 +16,13 @@ def _path(value):
     return path
 
 
-def encode(native, home):
+def encode(native, home, client_version=None):
     if native.harness != "codex":
         raise HistoryConflict("Codex history origin identifies another harness")
     record = {
         "version": 1,
         "harness": "codex",
-        "client_version": VERSION,
+        "client_version": release(client_version),
         "session_id": session_id(native.session_id),
         "launch_directory": str(_path(str(native.launch_directory.resolve()))),
         "home": str(_path(str(home))),
@@ -44,7 +44,7 @@ def home(native):
             or record["version"] != 1
             or record["harness"] != native.harness
             or native.harness != "codex"
-            or record["client_version"] != VERSION
+            or (record["client_version"] is not None and release(record["client_version"]) is None)
             or session_id(record["session_id"]) != native.session_id
             or _path(record["launch_directory"]) != native.launch_directory.resolve()
         ):

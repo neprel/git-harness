@@ -4,7 +4,6 @@ No public discovery/mode capability is advertised. A legacy process/SID owner is
 not a conversation generation or an immutable receipt for a later SessionEnd.
 """
 
-import hashlib
 import os
 import platform
 import sys
@@ -21,14 +20,10 @@ from ...validation import duration
 from ..base import DiscoverRequest, DiscoverResult
 from . import read_context
 from .adapter import Adapter
-from .history import VERSION, _json, session_id
+from .history import _json, session_id
 from .storage import _regular_file, _rollout_path, native_home
 
 REGISTRATION = "_GIT_HARNESS_CODEX_REGISTRATION"
-# Exact native executable observed in the separately reviewed embedded new/resume
-# probes. Other builds/platforms require their own native integration evidence.
-NATIVE_SHA256 = "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
-MAC_NATIVE_SHA256 = "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2"
 LIMIT = 1024 * 1024
 # Pinned cli/src/main.rs Subcommand names/aliases. A bare token here is parsed
 # as a native subcommand, not a TUI prompt, even after the global flags.
@@ -99,15 +94,7 @@ def launch_environment(request):
 
 
 def _supported_platform():
-    return (platform.system(), platform.machine()) in {("Linux", "aarch64"), ("Darwin", "x86_64")}
-
-
-def native_sha256():
-    return (
-        MAC_NATIVE_SHA256
-        if (platform.system(), platform.machine()) == ("Darwin", "x86_64")
-        else NATIVE_SHA256
-    )
+    return platform.system() in {"Linux", "Darwin"}
 
 
 def _parent():
@@ -171,9 +158,8 @@ def _discover(request):
         or not _mode(arguments, sid, payload.get("source"))
     ):
         raise uncertain()
-    with _regular_file(executable) as stream:
-        if hashlib.file_digest(stream, "sha256").hexdigest() != native_sha256():
-            raise uncertain()
+    with _regular_file(executable):
+        pass
     for key in (REGISTRATION, "HOME", "CODEX_HOME", "GIT_HARNESS_DIR", "GIT_HARNESS_FILE"):
         if environment.get(key) != request.environment.get(key):
             raise uncertain()
@@ -194,7 +180,6 @@ def _discover(request):
         or not isinstance(meta, dict)
         or meta.get("id", meta.get("session_id")) != sid
         or meta.get("session_id", sid) != sid
-        or meta.get("cli_version") != VERSION
         or meta.get("source") != "cli"
         or meta.get("thread_source", "user") != "user"
         or not isinstance(meta.get("cwd"), str)
@@ -212,7 +197,7 @@ def _discover(request):
         "codex", sid, cwd, history_path=path, owner=RuntimeOwner("", identity, "codex:" + sid)
     )
     return DiscoverResult(
-        replace(native, history_context=read_context.encode(native, home)),
+        replace(native, history_context=read_context.encode(native, home, meta.get("cli_version"))),
         ("verified embedded TUI parent", "native rollout root", "fixed process/SID owner"),
     )
 
