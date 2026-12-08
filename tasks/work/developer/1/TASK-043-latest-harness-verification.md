@@ -41,7 +41,7 @@ Runtime adapters are TASK-041/042; final integration is TASK-044.
 
 ## Execution
 
-Await assignment after final CHANGE-012 verification. Evidence:
+Manager/1 assigned after CHANGE-012 verification and TASK-041 submission. Evidence:
 probes/TASK-043-latest-harness-verification/. No native owner-host execution,
 paid inference, new dependency, hosted dispatch, push or publication in this task.
 
@@ -53,3 +53,7 @@ paid inference, new dependency, hosted dispatch, push or publication in this tas
 
 Initial estimate8: existing installer/report routes are reused; latest official
 Antigravity acquisition is the main source uncertainty to investigate explicitly.
+
+Manager decision: latest provisioning is independent of the Codex runtime review.
+Proceed with this priority-1 task while reviewer assesses TASK-041 exact source;
+no full native CI or unrelated adapter implementation is authorized here.

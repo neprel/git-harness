@@ -55,7 +55,7 @@ private installed-wheel reproducer. Final642 focused tests and5032 portable test
 pass;18native explicitly deselected,61warnings, branch90.95%. Ruff/format32 and
 owned-path diff checks pass. Final wheel bytes match current Codex source;
 its isolated configuration/invocation receipt and initial/final portable outputs
-are preserved under [evidence](../../../probes/TASK-041-codex-contract-compatibility/README.md).
+are preserved under [evidence](../../../../probes/TASK-041-codex-contract-compatibility/README.md).
 Existing validated opaque history-context bytes remain unchanged on reads;
 fresh observations/imports retain actual release or unknown. No runtime native
 client, inference, user configuration, workflow/dependency change, publication,
@@ -73,6 +73,12 @@ to original reviewer/1. Verify exact source, all four criteria and recorded limi
 no live native or user configuration claim is made.
 
 ## Review
+
+Manager/1 routed to original reviewer/1 after submission6e6b37fd. Review exact
+source9e5e8f44 against approved CHANGE-012 revision6180aaa7 and base533d8693;
+verify all four criteria, actual changed-release/build positives, retained
+identity/contract/codec protections and private installed-wheel ARM config.
+Portable results do not prove latest native compatibility; that remains TASK-044.
 
 ## Decisions
 
