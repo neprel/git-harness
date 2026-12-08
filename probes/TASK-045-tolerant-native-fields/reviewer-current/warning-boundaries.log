@@ -1,0 +1,39 @@
+FF..                                                                     [100%]
+=================================== FAILURES ===================================
+________ test_codex_queue_extra_warns_without_blocking_exact_admission _________
+
+capsys = <_pytest.capture.CaptureFixture object at 0x103914590>
+
+    def test_codex_queue_extra_warns_without_blocking_exact_admission(capsys):
+        client, calls = queue_client(extra=True)
+        receipt = client.queue('01900000-0000-7000-8000-000000000001', Path.cwd(), 'fixed input', 'fixed-id')
+        assert receipt == api.QueueReceipt('controlled-receipt', 'fixed-id')
+        assert calls == ['thread/queue/add']
+        out = capsys.readouterr()
+        assert out.out == '' and 'PRIVATE_NATIVE_VALUE' not in out.err
+>       assert 'futureReceiptField' in out.err and 'Codex' in out.err and 'queue' in out.err
+E       AssertionError: assert ('futureReceiptField' in '')
+E        +  where '' = CaptureResult(out='', err='').err
+
+../probes/TASK-045-tolerant-native-fields/reviewer-current/test_warning_boundaries.py:57: AssertionError
+________ test_agy_nested_extra_warns_without_changing_required_content _________
+
+capsys = <_pytest.capture.CaptureFixture object at 0x103954190>
+
+    def test_agy_nested_extra_warns_without_changing_required_content(capsys):
+        raw, changed = nested_extra()
+        before = history.decode(raw, SID)
+        capsys.readouterr()
+        after = history.decode(changed, SID)
+        assert after.events == before.events
+        out = capsys.readouterr()
+        assert out.out == '' and 'PRIVATE_NATIVE_VALUE' not in out.err
+>       assert '255' in out.err and 'Antigravity' in out.err and 'read_history' in out.err
+E       AssertionError: assert ('255' in 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n')
+E        +  where 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').err
+
+../probes/TASK-045-tolerant-native-fields/reviewer-current/test_warning_boundaries.py:68: AssertionError
+=========================== short test summary info ============================
+FAILED ../probes/TASK-045-tolerant-native-fields/reviewer-current/test_warning_boundaries.py::test_codex_queue_extra_warns_without_blocking_exact_admission
+FAILED ../probes/TASK-045-tolerant-native-fields/reviewer-current/test_warning_boundaries.py::test_agy_nested_extra_warns_without_changing_required_content
+2 failed, 2 passed in 0.11s

@@ -1,0 +1,384 @@
+FFFFFFFFFFFFF                                                            [100%]
+=================================== FAILURES ===================================
+_ test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata[8-"\rfile contents] _
+
+step_type = 8, payload = b'"\rfile contents'
+capsys = <_pytest.capture.CaptureFixture object at 0x1041b6270>
+
+    @pytest.mark.parametrize(
+        "step_type, payload",
+        [
+            (8, wire.text_field(4, "file contents")),
+            (21, wire.bytes_field(21, wire.text_field(1, "command output"))),
+            (112, wire.text_field(3, "shell output")),
+            (38, wire.bytes_field(2, call("A")) + wire.text_field(3, "mcp output")),
+        ],
+    )
+    def test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata(step_type, payload, capsys):
+        source = fixture([planner(call("A")), (step_type, 3, payload, call("A"))])
+        value = history.decode(source, SID)
+        assert value.events[-1].kind == EventKind.TOOL_RESULT
+        assert value.events[-1].content.call_id == "A" and value.events[-1].content.text
+        capsys.readouterr()
+        changed = fixture([planner(call("A")), (step_type, 3, payload + wire.text_field(255, "PRIVATE_NATIVE_VALUE"), call("A"))])
+        after = history.decode(changed, SID)
+        assert after.events == value.events and history.decode(changed, SID, after.cursor).events == ()
+        with pytest.raises(HistoryConflict, match="prefix"):
+            history.decode(changed, SID, value.cursor)
+        captured = capsys.readouterr()
+>       assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
+E       AssertionError: assert (not '' and '255' in 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n')
+E        +  where '' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').out
+E        +  and   'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').err
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_tools.py:172: AssertionError
+_ test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata[21-\xaa\x01\x10\n\x0ecommand output] _
+
+step_type = 21, payload = b'\xaa\x01\x10\n\x0ecommand output'
+capsys = <_pytest.capture.CaptureFixture object at 0x1057ded50>
+
+    @pytest.mark.parametrize(
+        "step_type, payload",
+        [
+            (8, wire.text_field(4, "file contents")),
+            (21, wire.bytes_field(21, wire.text_field(1, "command output"))),
+            (112, wire.text_field(3, "shell output")),
+            (38, wire.bytes_field(2, call("A")) + wire.text_field(3, "mcp output")),
+        ],
+    )
+    def test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata(step_type, payload, capsys):
+        source = fixture([planner(call("A")), (step_type, 3, payload, call("A"))])
+        value = history.decode(source, SID)
+        assert value.events[-1].kind == EventKind.TOOL_RESULT
+        assert value.events[-1].content.call_id == "A" and value.events[-1].content.text
+        capsys.readouterr()
+        changed = fixture([planner(call("A")), (step_type, 3, payload + wire.text_field(255, "PRIVATE_NATIVE_VALUE"), call("A"))])
+        after = history.decode(changed, SID)
+        assert after.events == value.events and history.decode(changed, SID, after.cursor).events == ()
+        with pytest.raises(HistoryConflict, match="prefix"):
+            history.decode(changed, SID, value.cursor)
+        captured = capsys.readouterr()
+>       assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
+E       AssertionError: assert (not '' and '255' in 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n')
+E        +  where '' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').out
+E        +  and   'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').err
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_tools.py:172: AssertionError
+_ test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata[112-\x1a\x0cshell output] _
+
+step_type = 112, payload = b'\x1a\x0cshell output'
+capsys = <_pytest.capture.CaptureFixture object at 0x1057df110>
+
+    @pytest.mark.parametrize(
+        "step_type, payload",
+        [
+            (8, wire.text_field(4, "file contents")),
+            (21, wire.bytes_field(21, wire.text_field(1, "command output"))),
+            (112, wire.text_field(3, "shell output")),
+            (38, wire.bytes_field(2, call("A")) + wire.text_field(3, "mcp output")),
+        ],
+    )
+    def test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata(step_type, payload, capsys):
+        source = fixture([planner(call("A")), (step_type, 3, payload, call("A"))])
+        value = history.decode(source, SID)
+        assert value.events[-1].kind == EventKind.TOOL_RESULT
+        assert value.events[-1].content.call_id == "A" and value.events[-1].content.text
+        capsys.readouterr()
+        changed = fixture([planner(call("A")), (step_type, 3, payload + wire.text_field(255, "PRIVATE_NATIVE_VALUE"), call("A"))])
+        after = history.decode(changed, SID)
+        assert after.events == value.events and history.decode(changed, SID, after.cursor).events == ()
+        with pytest.raises(HistoryConflict, match="prefix"):
+            history.decode(changed, SID, value.cursor)
+        captured = capsys.readouterr()
+>       assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
+E       AssertionError: assert (not '' and '255' in 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n')
+E        +  where '' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').out
+E        +  and   'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').err
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_tools.py:172: AssertionError
+_ test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata[38-\x126\n\x01A\x12\x04read\x1a+{"path": "\xce\xbb/\xe4\xb8\x96\xe7\x95\x8c", "options": [true, 3]}\x1a\nmcp output] _
+
+step_type = 38
+payload = b'\x126\n\x01A\x12\x04read\x1a+{"path": "\xce\xbb/\xe4\xb8\x96\xe7\x95\x8c", "options": [true, 3]}\x1a\nmcp output'
+capsys = <_pytest.capture.CaptureFixture object at 0x105813230>
+
+    @pytest.mark.parametrize(
+        "step_type, payload",
+        [
+            (8, wire.text_field(4, "file contents")),
+            (21, wire.bytes_field(21, wire.text_field(1, "command output"))),
+            (112, wire.text_field(3, "shell output")),
+            (38, wire.bytes_field(2, call("A")) + wire.text_field(3, "mcp output")),
+        ],
+    )
+    def test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata(step_type, payload, capsys):
+        source = fixture([planner(call("A")), (step_type, 3, payload, call("A"))])
+        value = history.decode(source, SID)
+        assert value.events[-1].kind == EventKind.TOOL_RESULT
+        assert value.events[-1].content.call_id == "A" and value.events[-1].content.text
+        capsys.readouterr()
+        changed = fixture([planner(call("A")), (step_type, 3, payload + wire.text_field(255, "PRIVATE_NATIVE_VALUE"), call("A"))])
+        after = history.decode(changed, SID)
+        assert after.events == value.events and history.decode(changed, SID, after.cursor).events == ()
+        with pytest.raises(HistoryConflict, match="prefix"):
+            history.decode(changed, SID, value.cursor)
+        captured = capsys.readouterr()
+>       assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
+E       AssertionError: assert (not '' and '255' in 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n')
+E        +  where '' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').out
+E        +  and   'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').err
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_tools.py:172: AssertionError
+_ test_existing_tool_structural_metadata_warns_without_traversing_arguments[call] _
+
+position = 'call'
+capsys = <_pytest.capture.CaptureFixture object at 0x105813bb0>
+
+    @pytest.mark.parametrize("position", ["call", "payload", "result", "run_result"])
+    def test_existing_tool_structural_metadata_warns_without_traversing_arguments(position, capsys):
+        linked = call("A", {"futureArgumentField": "PRIVATE_ARGUMENT_VALUE"})
+        row = (21, 3, wire.bytes_field(21, wire.text_field(1, "result")), linked) if position == "run_result" else generic(linked)
+        before = history.decode(fixture([planner(linked), row]), SID)
+        if position == "call":
+            rows = [planner(linked + wire.text_field(255, "PRIVATE_NATIVE_VALUE")), row]
+        elif position == "payload":
+            rows = [planner(linked), (row[0], row[1], row[2] + wire.text_field(255, "PRIVATE_NATIVE_VALUE"), row[3])]
+        else:
+            kind, number = (21, 21) if position == "run_result" else (132, 2)
+            rows = [planner(linked), (kind, 3, wire.bytes_field(number, wire.text_field(1, "result") + wire.text_field(255, "PRIVATE_NATIVE_VALUE")), linked)]
+        capsys.readouterr()
+        changed = fixture(rows)
+        after = history.decode(changed, SID)
+        assert after.events == before.events
+        assert history.decode(changed, SID, after.cursor).events == ()
+        captured = capsys.readouterr()
+>       assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
+E       AssertionError: assert (not '' and '255' in 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n')
+E        +  where '' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').out
+E        +  and   'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').err
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_tools.py:194: AssertionError
+_ test_existing_tool_structural_metadata_warns_without_traversing_arguments[payload] _
+
+position = 'payload'
+capsys = <_pytest.capture.CaptureFixture object at 0x105851490>
+
+    @pytest.mark.parametrize("position", ["call", "payload", "result", "run_result"])
+    def test_existing_tool_structural_metadata_warns_without_traversing_arguments(position, capsys):
+        linked = call("A", {"futureArgumentField": "PRIVATE_ARGUMENT_VALUE"})
+        row = (21, 3, wire.bytes_field(21, wire.text_field(1, "result")), linked) if position == "run_result" else generic(linked)
+        before = history.decode(fixture([planner(linked), row]), SID)
+        if position == "call":
+            rows = [planner(linked + wire.text_field(255, "PRIVATE_NATIVE_VALUE")), row]
+        elif position == "payload":
+            rows = [planner(linked), (row[0], row[1], row[2] + wire.text_field(255, "PRIVATE_NATIVE_VALUE"), row[3])]
+        else:
+            kind, number = (21, 21) if position == "run_result" else (132, 2)
+            rows = [planner(linked), (kind, 3, wire.bytes_field(number, wire.text_field(1, "result") + wire.text_field(255, "PRIVATE_NATIVE_VALUE")), linked)]
+        capsys.readouterr()
+        changed = fixture(rows)
+        after = history.decode(changed, SID)
+        assert after.events == before.events
+        assert history.decode(changed, SID, after.cursor).events == ()
+        captured = capsys.readouterr()
+>       assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
+E       AssertionError: assert (not '' and '255' in 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n')
+E        +  where '' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').out
+E        +  and   'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').err
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_tools.py:194: AssertionError
+_ test_existing_tool_structural_metadata_warns_without_traversing_arguments[result] _
+
+position = 'result'
+capsys = <_pytest.capture.CaptureFixture object at 0x10580bbd0>
+
+    @pytest.mark.parametrize("position", ["call", "payload", "result", "run_result"])
+    def test_existing_tool_structural_metadata_warns_without_traversing_arguments(position, capsys):
+        linked = call("A", {"futureArgumentField": "PRIVATE_ARGUMENT_VALUE"})
+        row = (21, 3, wire.bytes_field(21, wire.text_field(1, "result")), linked) if position == "run_result" else generic(linked)
+        before = history.decode(fixture([planner(linked), row]), SID)
+        if position == "call":
+            rows = [planner(linked + wire.text_field(255, "PRIVATE_NATIVE_VALUE")), row]
+        elif position == "payload":
+            rows = [planner(linked), (row[0], row[1], row[2] + wire.text_field(255, "PRIVATE_NATIVE_VALUE"), row[3])]
+        else:
+            kind, number = (21, 21) if position == "run_result" else (132, 2)
+            rows = [planner(linked), (kind, 3, wire.bytes_field(number, wire.text_field(1, "result") + wire.text_field(255, "PRIVATE_NATIVE_VALUE")), linked)]
+        capsys.readouterr()
+        changed = fixture(rows)
+        after = history.decode(changed, SID)
+        assert after.events == before.events
+        assert history.decode(changed, SID, after.cursor).events == ()
+        captured = capsys.readouterr()
+>       assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
+E       AssertionError: assert (not '' and '255' in 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n')
+E        +  where '' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').out
+E        +  and   'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').err
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_tools.py:194: AssertionError
+_ test_existing_tool_structural_metadata_warns_without_traversing_arguments[run_result] _
+
+position = 'run_result'
+capsys = <_pytest.capture.CaptureFixture object at 0x105a60490>
+
+    @pytest.mark.parametrize("position", ["call", "payload", "result", "run_result"])
+    def test_existing_tool_structural_metadata_warns_without_traversing_arguments(position, capsys):
+        linked = call("A", {"futureArgumentField": "PRIVATE_ARGUMENT_VALUE"})
+        row = (21, 3, wire.bytes_field(21, wire.text_field(1, "result")), linked) if position == "run_result" else generic(linked)
+        before = history.decode(fixture([planner(linked), row]), SID)
+        if position == "call":
+            rows = [planner(linked + wire.text_field(255, "PRIVATE_NATIVE_VALUE")), row]
+        elif position == "payload":
+            rows = [planner(linked), (row[0], row[1], row[2] + wire.text_field(255, "PRIVATE_NATIVE_VALUE"), row[3])]
+        else:
+            kind, number = (21, 21) if position == "run_result" else (132, 2)
+            rows = [planner(linked), (kind, 3, wire.bytes_field(number, wire.text_field(1, "result") + wire.text_field(255, "PRIVATE_NATIVE_VALUE")), linked)]
+        capsys.readouterr()
+        changed = fixture(rows)
+        after = history.decode(changed, SID)
+        assert after.events == before.events
+        assert history.decode(changed, SID, after.cursor).events == ()
+        captured = capsys.readouterr()
+>       assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
+E       AssertionError: assert (not '' and '255' in 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n')
+E        +  where '' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').out
+E        +  and   'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').err
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_tools.py:194: AssertionError
+_ test_native_summary_projects_in_order_without_flattening_other_checkpoint_context _
+
+capsys = <_pytest.capture.CaptureFixture object at 0x105ad0150>
+
+    def test_native_summary_projects_in_order_without_flattening_other_checkpoint_context(capsys):
+        payload = checkpoint()[2] + wire.text_field(4, "OTHER INTENT")
+        payload += wire.text_field(8, "PRIVATE MEMORY") + wire.bytes_field(14, b"PRIVATE SNAPSHOT")
+        payload += wire.text_field(255, "PRIVATE_NATIVE_VALUE")
+        result = history.decode(fixture([(23, 3, payload, None)]), SID)
+        assert result.events[-1].kind is EventKind.COMPACTION
+        assert result.events[-1].content == CompactionContent("summary λ 世界")
+        assert result.events[-1].role is None
+        assert result.events[-1].provenance.record_index == 1
+        assert result.cursor.record_count == 2
+        assert {v.reason: v.count for v in result.losses}["antigravity.omitted_compaction_fields"] == 4
+        assert "PRIVATE" not in repr(result) and "OTHER INTENT" not in repr(result)
+        assert history.decode(fixture([(23, 3, payload, None)]), SID, result.cursor).events == ()
+        captured = capsys.readouterr()
+>       assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
+E       AssertionError: assert (not '' and '255' in 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n')
+E        +  where '' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').out
+E        +  and   'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').err
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_compaction.py:42: AssertionError
+_ test_existing_external_input_structural_metadata_warns_without_changing_text[system] _
+
+position = 'system'
+capsys = <_pytest.capture.CaptureFixture object at 0x1057eb550>
+
+    @pytest.mark.parametrize("position", ["system", "agent"])
+    def test_existing_external_input_structural_metadata_warns_without_changing_text(position, capsys):
+        agent = wire.text_field(4, "controlled external input")
+        source = external_input(wire.bytes_field(4, agent))
+        before = history.decode(source, SID)
+        extra = wire.text_field(255, "PRIVATE_NATIVE_VALUE")
+        system = wire.bytes_field(4, agent + extra) if position == "agent" else wire.bytes_field(4, agent) + extra
+        capsys.readouterr()
+        changed = external_input(system)
+        after = history.decode(changed, SID)
+        assert after.events == before.events and history.decode(changed, SID, after.cursor).events == ()
+        with pytest.raises(HistoryConflict, match="prefix"):
+            history.decode(changed, SID, before.cursor)
+        captured = capsys.readouterr()
+>       assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
+E       AssertionError: assert (not '' and '255' in 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history assistant-step payloa...tory: additional native field 5\nwarning: Antigravity read_history assistant-step payload: additional native field 6\n')
+E        +  where '' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...ory: additional native field 5\nwarning: Antigravity read_history assistant-step payload: additional native field 6\n').out
+E        +  and   'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history assistant-step payloa...tory: additional native field 5\nwarning: Antigravity read_history assistant-step payload: additional native field 6\n' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...ory: additional native field 5\nwarning: Antigravity read_history assistant-step payload: additional native field 6\n').err
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_history.py:301: AssertionError
+_ test_existing_external_input_structural_metadata_warns_without_changing_text[agent] _
+
+position = 'agent'
+capsys = <_pytest.capture.CaptureFixture object at 0x1057ff200>
+
+    @pytest.mark.parametrize("position", ["system", "agent"])
+    def test_existing_external_input_structural_metadata_warns_without_changing_text(position, capsys):
+        agent = wire.text_field(4, "controlled external input")
+        source = external_input(wire.bytes_field(4, agent))
+        before = history.decode(source, SID)
+        extra = wire.text_field(255, "PRIVATE_NATIVE_VALUE")
+        system = wire.bytes_field(4, agent + extra) if position == "agent" else wire.bytes_field(4, agent) + extra
+        capsys.readouterr()
+        changed = external_input(system)
+        after = history.decode(changed, SID)
+        assert after.events == before.events and history.decode(changed, SID, after.cursor).events == ()
+        with pytest.raises(HistoryConflict, match="prefix"):
+            history.decode(changed, SID, before.cursor)
+        captured = capsys.readouterr()
+>       assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
+E       AssertionError: assert (not '' and '255' in 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history assistant-step payloa...tory: additional native field 5\nwarning: Antigravity read_history assistant-step payload: additional native field 6\n')
+E        +  where '' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...ory: additional native field 5\nwarning: Antigravity read_history assistant-step payload: additional native field 6\n').out
+E        +  and   'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history assistant-step payloa...tory: additional native field 5\nwarning: Antigravity read_history assistant-step payload: additional native field 6\n' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...ory: additional native field 5\nwarning: Antigravity read_history assistant-step payload: additional native field 6\n').err
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_history.py:301: AssertionError
+__ test_existing_image_structural_metadata_warns_without_value_output[False] ___
+
+legacy_format = False
+capsys = <_pytest.capture.CaptureFixture object at 0x1057fdc70>
+
+    @pytest.mark.parametrize("legacy_format", [False, True])
+    def test_existing_image_structural_metadata_warns_without_value_output(legacy_format, capsys):
+        payload = legacy() if legacy_format else media()
+        field = 5 if legacy_format else 9
+        source = fixture([(14, 3, wire.bytes_field(field, payload), None)])
+        before = history.decode(source, SID)
+        capsys.readouterr()
+        changed = fixture([(14, 3, wire.bytes_field(field, payload + wire.text_field(255, "PRIVATE_NATIVE_VALUE")), None)])
+        after = history.decode(changed, SID)
+        assert after.events == before.events and history.decode(changed, SID, after.cursor).events == ()
+        with pytest.raises(HistoryConflict, match="prefix"):
+            history.decode(changed, SID, before.cursor)
+        captured = capsys.readouterr()
+>       assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
+E       AssertionError: assert (not '' and '255' in 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n')
+E        +  where '' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').out
+E        +  and   'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').err
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_images.py:47: AssertionError
+___ test_existing_image_structural_metadata_warns_without_value_output[True] ___
+
+legacy_format = True
+capsys = <_pytest.capture.CaptureFixture object at 0x105857a10>
+
+    @pytest.mark.parametrize("legacy_format", [False, True])
+    def test_existing_image_structural_metadata_warns_without_value_output(legacy_format, capsys):
+        payload = legacy() if legacy_format else media()
+        field = 5 if legacy_format else 9
+        source = fixture([(14, 3, wire.bytes_field(field, payload), None)])
+        before = history.decode(source, SID)
+        capsys.readouterr()
+        changed = fixture([(14, 3, wire.bytes_field(field, payload + wire.text_field(255, "PRIVATE_NATIVE_VALUE")), None)])
+        after = history.decode(changed, SID)
+        assert after.events == before.events and history.decode(changed, SID, after.cursor).events == ()
+        with pytest.raises(HistoryConflict, match="prefix"):
+            history.decode(changed, SID, before.cursor)
+        captured = capsys.readouterr()
+>       assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
+E       AssertionError: assert (not '' and '255' in 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n')
+E        +  where '' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').out
+E        +  and   'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').err
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_images.py:47: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_antigravity_tools.py::test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata[8-"\rfile contents]
+FAILED tests/unit/test_antigravity_tools.py::test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata[21-\xaa\x01\x10\n\x0ecommand output]
+FAILED tests/unit/test_antigravity_tools.py::test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata[112-\x1a\x0cshell output]
+FAILED tests/unit/test_antigravity_tools.py::test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata[38-\x126\n\x01A\x12\x04read\x1a+{"path": "\xce\xbb/\xe4\xb8\x96\xe7\x95\x8c", "options": [true, 3]}\x1a\nmcp output]
+FAILED tests/unit/test_antigravity_tools.py::test_existing_tool_structural_metadata_warns_without_traversing_arguments[call]
+FAILED tests/unit/test_antigravity_tools.py::test_existing_tool_structural_metadata_warns_without_traversing_arguments[payload]
+FAILED tests/unit/test_antigravity_tools.py::test_existing_tool_structural_metadata_warns_without_traversing_arguments[result]
+FAILED tests/unit/test_antigravity_tools.py::test_existing_tool_structural_metadata_warns_without_traversing_arguments[run_result]
+FAILED tests/unit/test_antigravity_compaction.py::test_native_summary_projects_in_order_without_flattening_other_checkpoint_context
+FAILED tests/unit/test_antigravity_history.py::test_existing_external_input_structural_metadata_warns_without_changing_text[system]
+FAILED tests/unit/test_antigravity_history.py::test_existing_external_input_structural_metadata_warns_without_changing_text[agent]
+FAILED tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+FAILED tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[True]
+13 failed in 8.68s

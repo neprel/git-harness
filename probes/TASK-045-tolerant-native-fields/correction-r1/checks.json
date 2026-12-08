@@ -1,0 +1,50 @@
+{
+  "source_manifest_sha256": "2e00a0a0e1bd47fcea6df7d763c2c59ed8038f13965ef6965aaff00da3ec738f",
+  "source_files_matched": 436,
+  "source_patch_sha256": "9260ede8045eb831cd4807e077e6feb6c1d9b7681812fbaa0c03fb3676856825",
+  "freeze_paths_sha256": "4608a904473b8a9f54856d24390878f1ba62d53b4563efa5f59b120d23c45fcd",
+  "paths": 10,
+  "reviewer_script_sha256": "878cbb0c5835f190d8c3c816caa8f1ac72364bc777005d41fc657a3fd707cffe",
+  "unchanged_reviewer_suite": {
+    "passed": 7,
+    "seconds": 0.12,
+    "warnings": 1,
+    "warning_reason": "standalone probe root did not load works pytest unit marker config"
+  },
+  "affected_existing_suite": {
+    "passed": 399,
+    "seconds": 1.36
+  },
+  "portable": {
+    "exit": 0,
+    "passed": 5243,
+    "native_deselected": 18,
+    "warnings": 72,
+    "seconds": 119.09,
+    "total_coverage": 90.98
+  },
+  "ci_summary": {
+    "exit": 0,
+    "tests": 5243,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.7747970349453,
+    "commit": "local"
+  },
+  "ruff_check": 0,
+  "ruff_format": {
+    "exit": 0,
+    "files": 342
+  },
+  "requirements": 0,
+  "native_collection": {
+    "exit": 0,
+    "selected": 18,
+    "deselected": 5243,
+    "native_executions": 0
+  },
+  "index": [],
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "paid_native_owner_clients_or_external_actions": false
+}

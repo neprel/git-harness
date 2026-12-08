@@ -1,0 +1,7 @@
+{
+  "works/src/git_harness/harnesses/antigravity/history.py": "48afb33d6ae73eff0b0bc4922c5402ae3c8b7f0940feca8cbaa4ca0ad728d4a5",
+  "works/tests/unit/test_antigravity_compaction.py": "e846b90dd21ea3ed2083d8d04748e5db325da21e202bf3f3d2be3cd3769e3017",
+  "works/tests/unit/test_antigravity_history.py": "51094b355ab8392f3f423d5e9af62bf1b0148f2172e10e9d32efc93d2f266c68",
+  "works/tests/unit/test_antigravity_images.py": "79caf44a0be9b19f9f4199560444603daed5ce53eec346e12eb39830d18830ba",
+  "works/tests/unit/test_antigravity_tools.py": "52ca769ed1b04217f62fd2ff419296e7758ad32c97504616072aa75acb40a2c0"
+}

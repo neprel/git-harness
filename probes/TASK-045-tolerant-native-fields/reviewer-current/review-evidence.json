@@ -1,0 +1,17 @@
+{
+  "finding": "R1",
+  "priority": "P2",
+  "revision": "781d736336ad60bb11bde7aa4489960c2afd32b1",
+  "verdict": "not ready for fresh CI; incomplete required drift warnings",
+  "files": {
+    "warning-boundaries.log": "a8b884f61f683ebfb96d62f60a1e83c2948106794f9660c027e3fa971d46b6b0",
+    "warning-repros.json": "d66920ed72d6d40b066f15074b0f87b5cbd7e5b05f5cfccb2b4a10b4dd7dc6c4",
+    "test_warning_boundaries.py": "878cbb0c5835f190d8c3c816caa8f1ac72364bc777005d41fc657a3fd707cffe",
+    "warning-boundaries-all.log": "37b32f6f34b6da2cb872e7f0d8f727baa6102315dfd1743a91c003573d635d33",
+    "ASSESSMENT.md": "60e6cc931621271c67d684b16d80d1cb289e7976f8dbeff13bf191eb403a4414",
+    "warning-boundaries-all.xml": "c125a27e7be3aff9ed0fcb17ef0508fa5de0b7e80a384dcb5d93e741bd0351bb",
+    "verification.json": "52a5034cef2c7834b7d3fed1e2a7bfd7c3ad17cefbd4bbef2c7c6e6c81de972e",
+    "structural-repros.json": "276d2f97742bda1986f5bf81020a5f90dadbb8e4345553e1e9380377a3e9afe7",
+    "warning-boundaries.xml": "d340e2c96b694dd9c9698886274f2e557af79c73809247f45354cd5cc5381369"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "works/src/git_harness/harnesses/antigravity/history.py": "519aecd44dddb463c50a88624e84883d446d94cb223fb0e191d0031284aad9c3",
+  "works/src/git_harness/harnesses/codex/api.py": "23b6d778b4f88c5a8df49745970acae0dbc336153b51a9fc5890abb589e0395c",
+  "works/src/git_harness/harnesses/codex/history.py": "bb419d6840f1c656d49e56d25d5cde59eb226eedd941c7ad3d88cc6abdacb0cc",
+  "works/src/git_harness/harnesses/opencode/history.py": "e817fb6717f8ae0635bd6f85c8b48a4df00e04c6c2e84a8b5c495d2b8ef5dd37",
+  "works/src/git_harness/harnesses/pi/history.py": "8eaa028a5c15b51b6b4e6885efc0732fad34bcfb9c19f8ca60f1831b5b583ad9",
+  "works/tests/unit/test_antigravity_history.py": "cb8eeb2e78b6ff7669a6b003b41545fb3c5b3f744c66c86a29a72e4edb009b1d",
+  "works/tests/unit/test_codex_api.py": "6b6bdba551865e03dc864440ca56326178a41610dcd73f40198ad06b705ad8a6",
+  "works/tests/unit/test_codex_history.py": "fe8955835c22698ea464a76f9523c44c2fc93368e700d97e684163deb0f5d2f1",
+  "works/tests/unit/test_opencode_history.py": "8074f6e3d50454190fd6c7b7aadb7bc9a3b3a78ca5981896dcbc439fe8a35086",
+  "works/tests/unit/test_pi_history.py": "3217e08936bee05ab76d1b96111b448f681053cc2cd4319b609aeedb10fedb09"
+}

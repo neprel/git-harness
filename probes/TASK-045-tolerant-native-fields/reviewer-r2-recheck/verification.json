@@ -1,0 +1,16 @@
+{
+  "revision": "ec58394233ba370a2b9cd6bae8bc89636c533f3f",
+  "source_manifest": "94ab39ff00dd857a22c394d6c2908dab5e94b477d3a21a62e184d54a0c4de2a5",
+  "source_files": 436,
+  "evidence_hashes": 20,
+  "portable_passed": 5254,
+  "coverage": 90.98685175228506,
+  "branch_coverage": 85.77981651376147,
+  "reviewer_native_calls": 0,
+  "R1_R2_controls": 8,
+  "verdict": "R1/R2 closed; ready for manager fresh CI coordination",
+  "independent_original_controls": 8,
+  "independent_adjacent_controls": 17,
+  "adjacent_deselected": 97,
+  "original_control_hash": "878cbb0c5835f190d8c3c816caa8f1ac72364bc777005d41fc657a3fd707cffe"
+}

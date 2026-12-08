@@ -1,0 +1,22 @@
+{
+  "source_commit": "781d736336ad60bb11bde7aa4489960c2afd32b1",
+  "source_manifest": "9982b29fa2f0837e2d12226ad43f934506e2c375745ca2c36c069963a6a18189",
+  "source_files_verified": 436,
+  "evidence_manifest_mismatches": [
+    "RESULTS.md",
+    "REVIEW.md"
+  ],
+  "portable_counts": [
+    5240,
+    0,
+    0,
+    0
+  ],
+  "total_coverage": 90.9794319294809,
+  "branch_coverage": 85.79003181336161,
+  "review_controls": {
+    "failed_warning_cases": 5,
+    "passed_preservation_cases": 2
+  },
+  "native_clients": 0
+}

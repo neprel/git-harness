@@ -1,0 +1,49 @@
+{
+  "source_manifest_sha256": "94ab39ff00dd857a22c394d6c2908dab5e94b477d3a21a62e184d54a0c4de2a5",
+  "source_files_matched": 436,
+  "source_patch_sha256": "82d53a78436fd1d7f8946ee5d62d1f3477b476cbd76bbc8592ab656a2d7c017e",
+  "freeze_paths_sha256": "e5031775bc0b039494bf5cb650508e6d2f9fa43104568dc1ab4407b46e1521fb",
+  "paths": 5,
+  "unchanged_reviewer_controls": {
+    "passed": 8
+  },
+  "adjacent_warning_controls": {
+    "before_failed": 13,
+    "after_passed": 13
+  },
+  "affected_suite": {
+    "passed": 556,
+    "seconds": 15.62
+  },
+  "portable": {
+    "exit": 0,
+    "passed": 5254,
+    "native_deselected": 18,
+    "warnings": 77,
+    "seconds": 118.86,
+    "total_coverage": 90.99
+  },
+  "ci_summary": {
+    "tests": 5254,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.77981651376147,
+    "commit": "local"
+  },
+  "ruff_check": 0,
+  "ruff_format": {
+    "exit": 0,
+    "files": 342
+  },
+  "requirements": 0,
+  "native_collection": {
+    "exit": 0,
+    "selected": 18,
+    "deselected": 5254,
+    "native_executions": 0
+  },
+  "index": [],
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "paid_native_owner_clients_or_external_actions": false
+}

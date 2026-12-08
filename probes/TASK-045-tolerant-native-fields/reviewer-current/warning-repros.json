@@ -1,0 +1,12 @@
+{
+  "codex_queue_extra": {
+    "accepted": "controlled-receipt",
+    "stderr": "",
+    "field_warned": false
+  },
+  "agy_nested_step_extra": {
+    "events_equal": true,
+    "stderr": "warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n",
+    "field_warned": false
+  }
+}

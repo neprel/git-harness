@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="7" time="0.136" timestamp="2026-12-09T02:25:29.575708+03:00" hostname="NLaptop15.local"><testcase classname="probes.TASK-045-tolerant-native-fields.reviewer-current.test_warning_boundaries" name="test_codex_queue_extra_warns_without_blocking_exact_admission" time="0.000"><failure message="AssertionError: assert ('futureReceiptField' in '')&#10; +  where '' = CaptureResult(out='', err='').err">capsys = &lt;_pytest.capture.CaptureFixture object at 0x1060c06e0&gt;
+
+    def test_codex_queue_extra_warns_without_blocking_exact_admission(capsys):
+        client, calls = queue_client(extra=True)
+        receipt = client.queue('01900000-0000-7000-8000-000000000001', Path.cwd(), 'fixed input', 'fixed-id')
+        assert receipt == api.QueueReceipt('controlled-receipt', 'fixed-id')
+        assert calls == ['thread/queue/add']
+        out = capsys.readouterr()
+        assert out.out == '' and 'PRIVATE_NATIVE_VALUE' not in out.err
+&gt;       assert 'futureReceiptField' in out.err and 'Codex' in out.err and 'queue' in out.err
+E       AssertionError: assert ('futureReceiptField' in '')
+E        +  where '' = CaptureResult(out='', err='').err
+
+../probes/TASK-045-tolerant-native-fields/reviewer-current/test_warning_boundaries.py:57: AssertionError</failure></testcase><testcase classname="probes.TASK-045-tolerant-native-fields.reviewer-current.test_warning_boundaries" name="test_agy_nested_extra_warns_without_changing_required_content" time="0.003"><failure message="AssertionError: assert ('255' in 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n')&#10; +  where 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').err">capsys = &lt;_pytest.capture.CaptureFixture object at 0x1073102d0&gt;
+
+    def test_agy_nested_extra_warns_without_changing_required_content(capsys):
+        raw, changed = nested_extra()
+        before = history.decode(raw, SID)
+        capsys.readouterr()
+        after = history.decode(changed, SID)
+        assert after.events == before.events
+        out = capsys.readouterr()
+        assert out.out == '' and 'PRIVATE_NATIVE_VALUE' not in out.err
+&gt;       assert '255' in out.err and 'Antigravity' in out.err and 'read_history' in out.err
+E       AssertionError: assert ('255' in 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n')
+E        +  where 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').err
+
+../probes/TASK-045-tolerant-native-fields/reviewer-current/test_warning_boundaries.py:68: AssertionError</failure></testcase><testcase classname="probes.TASK-045-tolerant-native-fields.reviewer-current.test_warning_boundaries" name="test_missing_queue_identity_stays_uncertain_without_retry" time="0.000" /><testcase classname="probes.TASK-045-tolerant-native-fields.reviewer-current.test_warning_boundaries" name="test_nested_addition_cannot_mutate_a_sealed_prefix" time="0.003" /><testcase classname="probes.TASK-045-tolerant-native-fields.reviewer-current.test_warning_boundaries" name="test_native_text_block_addition_is_visible[codex]" time="0.007"><failure message="assert ('futureBlockField' in &quot;warning: Codex read_history: additional native field 'metadata'\nwarning: Codex read_history: additional native field...ry: additional native field 'time_to_first_token_ms'\nwarning: Codex read_history: additional native field 'turn_id'\n&quot;)&#10;[+1 more line; full report in element text]">name = 'codex', capsys = &lt;_pytest.capture.CaptureFixture object at 0x107311310&gt;
+
+    @pytest.mark.parametrize('name', ['codex', 'pi', 'opencode'])
+    def test_native_text_block_addition_is_visible(name, capsys):
+        from tests.unit import test_codex_history as c, test_pi_history as p, test_opencode_history as o
+        import json
+        if name == 'codex':
+            data, sid, cwd = c.load('legacy.jsonl')
+            rows = [json.loads(x) for x in data.splitlines()]
+            read = lambda: c.decode(c.pack(rows), sid, cwd)
+            blocks = [b for v in rows for b in v.get('payload', {}).get('content', [])
+                      if isinstance(b, dict) and b.get('type') in ('input_text','output_text','text')]
+        elif name == 'pi':
+            rows = [json.loads(x) for x in (p.FIXTURES/'pi-0.80.6.jsonl').read_bytes().splitlines()]
+            read = lambda: p.read(rows)
+            blocks = [b for v in rows for b in v.get('message', {}).get('content', [])
+                      if isinstance(b, dict) and b.get('type') == 'text']
+        else:
+            rows = json.loads(o.FIXTURE.read_text())
+            read = lambda: o.read(rows)
+            blocks = [b for v in rows['messages'] for b in v.get('content', [])
+                      if isinstance(b, dict) and b.get('type') == 'text']
+        before = read()
+        assert blocks
+        capsys.readouterr()
+        blocks[0]['futureBlockField'] = 'PRIVATE_NATIVE_VALUE'
+        after = read()
+        assert [v.content for v in after.events] == [v.content for v in before.events]
+        out = capsys.readouterr()
+        assert not out.out and 'PRIVATE_NATIVE_VALUE' not in out.err
+&gt;       assert 'futureBlockField' in out.err and name.lower() in out.err.lower()
+E       assert ('futureBlockField' in "warning: Codex read_history: additional native field 'metadata'\nwarning: Codex read_history: additional native field...ry: additional native field 'time_to_first_token_ms'\nwarning: Codex read_history: additional native field 'turn_id'\n")
+E        +  where "warning: Codex read_history: additional native field 'metadata'\nwarning: Codex read_history: additional native field...ry: additional native field 'time_to_first_token_ms'\nwarning: Codex read_history: additional native field 'turn_id'\n" = CaptureResult(out='', err="warning: Codex read_history: additional native field 'metadata'\nwarning: Codex read_histor...y: additional native field 'time_to_first_token_ms'\nwarning: Codex read_history: additional native field 'turn_id'\n").err
+
+../probes/TASK-045-tolerant-native-fields/reviewer-current/test_warning_boundaries.py:113: AssertionError</failure></testcase><testcase classname="probes.TASK-045-tolerant-native-fields.reviewer-current.test_warning_boundaries" name="test_native_text_block_addition_is_visible[pi]" time="0.005"><failure message="AssertionError: assert ('futureBlockField' in '')&#10; +  where '' = CaptureResult(out='', err='').err">name = 'pi', capsys = &lt;_pytest.capture.CaptureFixture object at 0x10606b820&gt;
+
+    @pytest.mark.parametrize('name', ['codex', 'pi', 'opencode'])
+    def test_native_text_block_addition_is_visible(name, capsys):
+        from tests.unit import test_codex_history as c, test_pi_history as p, test_opencode_history as o
+        import json
+        if name == 'codex':
+            data, sid, cwd = c.load('legacy.jsonl')
+            rows = [json.loads(x) for x in data.splitlines()]
+            read = lambda: c.decode(c.pack(rows), sid, cwd)
+            blocks = [b for v in rows for b in v.get('payload', {}).get('content', [])
+                      if isinstance(b, dict) and b.get('type') in ('input_text','output_text','text')]
+        elif name == 'pi':
+            rows = [json.loads(x) for x in (p.FIXTURES/'pi-0.80.6.jsonl').read_bytes().splitlines()]
+            read = lambda: p.read(rows)
+            blocks = [b for v in rows for b in v.get('message', {}).get('content', [])
+                      if isinstance(b, dict) and b.get('type') == 'text']
+        else:
+            rows = json.loads(o.FIXTURE.read_text())
+            read = lambda: o.read(rows)
+            blocks = [b for v in rows['messages'] for b in v.get('content', [])
+                      if isinstance(b, dict) and b.get('type') == 'text']
+        before = read()
+        assert blocks
+        capsys.readouterr()
+        blocks[0]['futureBlockField'] = 'PRIVATE_NATIVE_VALUE'
+        after = read()
+        assert [v.content for v in after.events] == [v.content for v in before.events]
+        out = capsys.readouterr()
+        assert not out.out and 'PRIVATE_NATIVE_VALUE' not in out.err
+&gt;       assert 'futureBlockField' in out.err and name.lower() in out.err.lower()
+E       AssertionError: assert ('futureBlockField' in '')
+E        +  where '' = CaptureResult(out='', err='').err
+
+../probes/TASK-045-tolerant-native-fields/reviewer-current/test_warning_boundaries.py:113: AssertionError</failure></testcase><testcase classname="probes.TASK-045-tolerant-native-fields.reviewer-current.test_warning_boundaries" name="test_native_text_block_addition_is_visible[opencode]" time="0.001"><failure message="assert ('futureBlockField' in &quot;warning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native fi...Code read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\n&quot;)&#10;[+1 more line; full report in element text]">name = 'opencode'
+capsys = &lt;_pytest.capture.CaptureFixture object at 0x10606ba80&gt;
+
+    @pytest.mark.parametrize('name', ['codex', 'pi', 'opencode'])
+    def test_native_text_block_addition_is_visible(name, capsys):
+        from tests.unit import test_codex_history as c, test_pi_history as p, test_opencode_history as o
+        import json
+        if name == 'codex':
+            data, sid, cwd = c.load('legacy.jsonl')
+            rows = [json.loads(x) for x in data.splitlines()]
+            read = lambda: c.decode(c.pack(rows), sid, cwd)
+            blocks = [b for v in rows for b in v.get('payload', {}).get('content', [])
+                      if isinstance(b, dict) and b.get('type') in ('input_text','output_text','text')]
+        elif name == 'pi':
+            rows = [json.loads(x) for x in (p.FIXTURES/'pi-0.80.6.jsonl').read_bytes().splitlines()]
+            read = lambda: p.read(rows)
+            blocks = [b for v in rows for b in v.get('message', {}).get('content', [])
+                      if isinstance(b, dict) and b.get('type') == 'text']
+        else:
+            rows = json.loads(o.FIXTURE.read_text())
+            read = lambda: o.read(rows)
+            blocks = [b for v in rows['messages'] for b in v.get('content', [])
+                      if isinstance(b, dict) and b.get('type') == 'text']
+        before = read()
+        assert blocks
+        capsys.readouterr()
+        blocks[0]['futureBlockField'] = 'PRIVATE_NATIVE_VALUE'
+        after = read()
+        assert [v.content for v in after.events] == [v.content for v in before.events]
+        out = capsys.readouterr()
+        assert not out.out and 'PRIVATE_NATIVE_VALUE' not in out.err
+&gt;       assert 'futureBlockField' in out.err and name.lower() in out.err.lower()
+E       assert ('futureBlockField' in "warning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native fi...Code read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\n")
+E        +  where "warning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native fi...Code read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\n" = CaptureResult(out='', err="warning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_his...ode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\n").err
+
+../probes/TASK-045-tolerant-native-fields/reviewer-current/test_warning_boundaries.py:113: AssertionError</failure></testcase></testsuite></testsuites>

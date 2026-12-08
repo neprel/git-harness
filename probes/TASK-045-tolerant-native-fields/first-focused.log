@@ -1,0 +1,35 @@
+........................................................................ [ 14%]
+........................................................................ [ 29%]
+........................................................................ [ 44%]
+........................................................................ [ 59%]
+........................................................................ [ 73%]
+........................................................................ [ 88%]
+.........................F..............................                 [100%]
+=================================== FAILURES ===================================
+_ test_unverified_storage_identity_schema_or_envelope_is_conflict[ALTER TABLE steps ADD COLUMN unverified TEXT-args5] _
+
+sql = 'ALTER TABLE steps ADD COLUMN unverified TEXT', args = ()
+
+    @pytest.mark.parametrize(
+        "sql,args",
+        [
+            ("UPDATE steps SET step_type=15 WHERE idx=0", ()),
+            ("UPDATE steps SET idx=3 WHERE idx=1", ()),
+            ("UPDATE steps SET has_subtrajectory=1 WHERE idx=0", ()),
+            ("UPDATE steps SET step_format=1 WHERE idx=0", ()),
+            ("UPDATE steps SET metadata=? WHERE idx=0", ("not-a-blob",)),
+            ("ALTER TABLE steps ADD COLUMN unverified TEXT", ()),
+            ("UPDATE trajectory_meta SET cascade_id=?", (TRAJECTORY,)),
+        ],
+    )
+    def test_unverified_storage_identity_schema_or_envelope_is_conflict(sql, args):
+>       with pytest.raises(HistoryConflict):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE HistoryConflict
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_history.py:181: Failed
+----------------------------- Captured stderr call -----------------------------
+warning: Antigravity read_history: additional native field steps.'unverified'
+=========================== short test summary info ============================
+FAILED tests/unit/test_antigravity_history.py::test_unverified_storage_identity_schema_or_envelope_is_conflict[ALTER TABLE steps ADD COLUMN unverified TEXT-args5]
+1 failed, 487 passed in 2.31s

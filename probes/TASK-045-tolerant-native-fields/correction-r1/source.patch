@@ -1,0 +1,249 @@
+diff --git a/works/src/git_harness/harnesses/antigravity/history.py b/works/src/git_harness/harnesses/antigravity/history.py
+index 4086db6c..dd552d33 100644
+--- a/works/src/git_harness/harnesses/antigravity/history.py
++++ b/works/src/git_harness/harnesses/antigravity/history.py
+@@ -395,6 +395,12 @@ def _project_rows(rows, native_id, trajectory):
+         if one(outer, 1, 0) != row[1] or one(outer, 4, 0) != row[2]:
+             raise HistoryConflict("Antigravity row and protobuf envelope disagree")
+         payload = fields(one(outer, payload_fields[row[1]], 2))
++        if row[1] == 14:
++            _warn_fields(
++                dict.fromkeys(n for n, _, _ in payload),
++                {2, 5, 9},
++                operation="read_history user-step payload",
++            )
+         if row[1] == 23:
+             if row[2] != 3:
+                 losses["antigravity.unsuccessful_compaction"] += 1
+diff --git a/works/src/git_harness/harnesses/codex/api.py b/works/src/git_harness/harnesses/codex/api.py
+index a8a7af5f..5441f81a 100644
+--- a/works/src/git_harness/harnesses/codex/api.py
++++ b/works/src/git_harness/harnesses/codex/api.py
+@@ -447,6 +447,7 @@ class Client:
+             if not isinstance(receipt, dict):
+                 print("error: Codex queue requires native field queuedSubmission", file=sys.stderr)
+                 raise APIError("Codex queue receipt is absent")
++            _warn_fields(receipt, {"id", "input", "clientUserMessageId"}, operation="queue")
+             for field in ("input", "id", "clientUserMessageId"):
+                 if field not in receipt:
+                     print(
+diff --git a/works/src/git_harness/harnesses/codex/history.py b/works/src/git_harness/harnesses/codex/history.py
+index 1d3954fc..39d87131 100644
+--- a/works/src/git_harness/harnesses/codex/history.py
++++ b/works/src/git_harness/harnesses/codex/history.py
+@@ -302,6 +302,7 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None =
+                 for block_index, block in enumerate(blocks):
+                     if not isinstance(block, dict):
+                         raise HistoryConflict("Codex completed message has invalid block")
++                    _warn_fields(block, {"type", "text", "image_url"})
+                     if block.get("type") in {"text", "Text"}:
+                         message(index, role, block.get("text"), block=block_index)
+                     elif block.get("type") == "image" and role == Role.USER:
+@@ -324,6 +325,10 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None =
+                 # user/developer/system provider context or deduplicate by text.
+                 # An image-only user provider message is a separate native item.
+                 blocks = payload.get("content")
++                if isinstance(blocks, list):
++                    for block in blocks:
++                        if isinstance(block, dict):
++                            _warn_fields(block, {"type", "text", "image_url"})
+                 if (
+                     mode == "legacy"
+                     and payload.get("role") == "user"
+diff --git a/works/src/git_harness/harnesses/opencode/history.py b/works/src/git_harness/harnesses/opencode/history.py
+index d870eefa..bf7fada6 100644
+--- a/works/src/git_harness/harnesses/opencode/history.py
++++ b/works/src/git_harness/harnesses/opencode/history.py
+@@ -465,6 +465,7 @@ def decode(
+                 if not isinstance(block, dict):
+                     raise HistoryConflict("OpenCode assistant content is malformed")
+                 if block.get("type") in ("text", "reasoning"):
++                    _warn_fields(block, {"type", "text", "state"})
+                     if not isinstance(block.get("text"), str):
+                         raise HistoryConflict("OpenCode assistant text is malformed")
+                     if block["type"] == "reasoning":
+diff --git a/works/src/git_harness/harnesses/pi/history.py b/works/src/git_harness/harnesses/pi/history.py
+index c6f27408..8eedfe0a 100644
+--- a/works/src/git_harness/harnesses/pi/history.py
++++ b/works/src/git_harness/harnesses/pi/history.py
+@@ -211,6 +211,7 @@ def _content(value, loss):
+         if not isinstance(block, dict):
+             raise HistoryConflict("Pi message block is malformed")
+         if block.get("type") == "text" and isinstance(block.get("text"), str):
++            _warn_fields(block, {"type", "text", "textSignature"})
+             texts.append(block["text"])
+             loss("pi.native_block_metadata", len(set(block) - {"type", "text"}))
+         elif block.get("type") == "image":
+@@ -538,6 +539,7 @@ def decode(
+                         raise HistoryConflict("Pi private reasoning block is malformed")
+                     loss("pi.private_reasoning")
+                 elif block.get("type") == "text" and isinstance(block.get("text"), str):
++                    _warn_fields(block, {"type", "text", "textSignature"})
+                     loss("pi.native_block_metadata", len(set(block) - {"type", "text"}))
+                     if block["text"]:
+                         emit(
+diff --git a/works/tests/unit/test_antigravity_history.py b/works/tests/unit/test_antigravity_history.py
+index 6c14a9ea..803ec5bc 100644
+--- a/works/tests/unit/test_antigravity_history.py
++++ b/works/tests/unit/test_antigravity_history.py
+@@ -3,6 +3,7 @@
+ import json
+ import sqlite3
+ import sys
++from contextlib import closing
+ from pathlib import Path
+ 
+ import pytest
+@@ -224,6 +225,31 @@ def test_missing_native_step_payload_is_a_read_command_error():
+         history.decode(changed, SID)
+ 
+ 
++def test_nested_native_user_payload_addition_warns_without_content_loss(capsys):
++    source = candidate()
++    before = history.decode(source, SID)
++    with closing(sqlite3.connect(":memory:")) as db:
++        db.deserialize(source)
++        payload = db.execute("SELECT step_payload FROM steps WHERE idx=0").fetchone()[0]
++    parts = []
++    for number, kind, value in wire.fields(payload):
++        if (number, kind) == (19, 2):
++            value += wire.text_field(255, "PRIVATE_NATIVE_VALUE")
++        parts.append(
++            wire.integer_field(number, value) if kind == 0 else wire.bytes_field(number, value)
++        )
++    changed = edited(source, "UPDATE steps SET step_payload=? WHERE idx=0", (b"".join(parts),))
++    capsys.readouterr()
++    after = history.decode(changed, SID)
++    assert after.events == before.events
++    assert history.decode(changed, SID, after.cursor).events == ()
++    with pytest.raises(HistoryConflict, match="prefix"):
++        history.decode(changed, SID, before.cursor)
++    captured = capsys.readouterr()
++    assert not captured.out and "Antigravity read_history user-step payload" in captured.err
++    assert "255" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
++
++
+ def test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening():
+     raw = edited(
+         candidate(),
+diff --git a/works/tests/unit/test_codex_api.py b/works/tests/unit/test_codex_api.py
+index 4c88a41f..59333c33 100644
+--- a/works/tests/unit/test_codex_api.py
++++ b/works/tests/unit/test_codex_api.py
+@@ -369,6 +369,36 @@ def test_native_duplicate_id_and_release_observations_can_be_absent(workspace, c
+     assert "futureField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
+ 
+ 
++def test_extra_native_queue_receipt_field_warns_without_changing_admission(capsys):
++    native = object.__new__(api.Client)
++    native.sequence = 0
++    native.thread = lambda *args: SimpleNamespace(
++        loaded=True, direct_input=True, parent_id=None, ephemeral=False, status="idle"
++    )
++    native._current = lambda: None
++    calls = []
++
++    def request(method, params):
++        calls.append(method)
++        return {
++            "queuedSubmission": {
++                "id": "controlled-receipt",
++                "input": params["input"],
++                "clientUserMessageId": params["clientUserMessageId"],
++                "futureReceiptField": "PRIVATE_NATIVE_VALUE",
++            }
++        }
++
++    native._request = request
++    assert native.queue(SID, Path.cwd(), "controlled input", "controlled-id") == api.QueueReceipt(
++        "controlled-receipt", "controlled-id"
++    )
++    assert calls == ["thread/queue/add"]
++    captured = capsys.readouterr()
++    assert not captured.out and "Codex queue" in captured.err
++    assert "futureReceiptField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
++
++
+ def test_peer_identity_mismatch_refuses_before_native_rpc(server, workspace, monkeypatch):
+     with server() as (path, backend, state):
+         monkeypatch.setattr(
+diff --git a/works/tests/unit/test_codex_history.py b/works/tests/unit/test_codex_history.py
+index 53615850..7c2f84aa 100644
+--- a/works/tests/unit/test_codex_history.py
++++ b/works/tests/unit/test_codex_history.py
+@@ -36,8 +36,9 @@ def pack(records):
+     return ("\n".join(json.dumps(record) for record in records) + "\n").encode()
+ 
+ 
+-def test_native_extra_and_missing_timestamp_warn_without_losing_history(capsys):
+-    raw, sid, cwd = load("legacy.jsonl")
++@pytest.mark.parametrize("name", ["legacy.jsonl", "paginated.jsonl"])
++def test_native_extra_and_missing_timestamp_warn_without_losing_history(capsys, name):
++    raw, sid, cwd = load(name)
+     before = decode(raw, sid, cwd)
+     records = [json.loads(line) for line in raw.splitlines()]
+     for record in records:
+@@ -45,6 +46,11 @@ def test_native_extra_and_missing_timestamp_warn_without_losing_history(capsys):
+         record["futureField"] = "PRIVATE_NATIVE_VALUE"
+         if record["type"] != "session_meta":
+             record["payload"]["futurePayloadField"] = "PRIVATE_NATIVE_VALUE"
++        payload = record["payload"]
++        for message in (payload, payload.get("item", {})):
++            for block in message.get("content", []):
++                if isinstance(block, dict):
++                    block["futureBlockField"] = "PRIVATE_NATIVE_VALUE"
+     changed = pack(records)
+     after = decode(changed, sid, cwd)
+     assert [e.content for e in after.events] == [e.content for e in before.events]
+@@ -56,6 +62,7 @@ def test_native_extra_and_missing_timestamp_warn_without_losing_history(capsys):
+     assert not warning.out and "Codex read_history" in warning.err
+     assert "futureField" in warning.err and "timestamp" in warning.err
+     assert "futurePayloadField" in warning.err
++    assert "futureBlockField" in warning.err
+     assert "PRIVATE_NATIVE_VALUE" not in warning.err
+ 
+ 
+diff --git a/works/tests/unit/test_opencode_history.py b/works/tests/unit/test_opencode_history.py
+index fb343a47..35e0dfc7 100644
+--- a/works/tests/unit/test_opencode_history.py
++++ b/works/tests/unit/test_opencode_history.py
+@@ -42,6 +42,9 @@ def test_native_optional_fields_warn_and_keep_required_messages(capsys):
+     for record in value["messages"]:
+         record["futureField"] = "PRIVATE_NATIVE_VALUE"
+         record["time"].pop("created", None)
++        for block in record.get("content", []):
++            if isinstance(block, dict) and block.get("type") == "text":
++                block["futureBlockField"] = "PRIVATE_NATIVE_VALUE"
+     after = read(value)
+     assert [e.content for e in after.events] == [e.content for e in before.events]
+     assert read(value, after.cursor).events == ()
+@@ -52,6 +55,7 @@ def test_native_optional_fields_warn_and_keep_required_messages(capsys):
+     assert not warning.out and "OpenCode read_history" in warning.err
+     assert "futureField" in warning.err and "projectID" in warning.err
+     assert "futureBundleField" in warning.err
++    assert "futureBlockField" in warning.err
+     assert "created" in warning.err and "PRIVATE_NATIVE_VALUE" not in warning.err
+ 
+ 
+diff --git a/works/tests/unit/test_pi_history.py b/works/tests/unit/test_pi_history.py
+index 3d4b06eb..d098fa0e 100644
+--- a/works/tests/unit/test_pi_history.py
++++ b/works/tests/unit/test_pi_history.py
+@@ -46,6 +46,9 @@ def test_native_optional_fields_warn_and_preserve_lineage(records, capsys):
+         if "message" in record:
+             record["message"].pop("timestamp", None)
+             record["message"]["futureField"] = "PRIVATE_NATIVE_VALUE"
++            for block in record["message"].get("content", []):
++                if isinstance(block, dict) and block.get("type") == "text":
++                    block["futureBlockField"] = "PRIVATE_NATIVE_VALUE"
+     after = read(records)
+     assert [e.content for e in after.events] == [e.content for e in before.events]
+     assert all(e.timestamp is None for e in after.events)
+@@ -57,6 +60,7 @@ def test_native_optional_fields_warn_and_preserve_lineage(records, capsys):
+     assert not warning.out and "Pi read_history" in warning.err
+     assert "futureField" in warning.err and "timestamp" in warning.err
+     assert "futureEntryField" in warning.err
++    assert "futureBlockField" in warning.err
+     assert "PRIVATE_NATIVE_VALUE" not in warning.err
+ 
+ 

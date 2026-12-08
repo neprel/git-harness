@@ -1,0 +1,417 @@
+diff --git a/works/src/git_harness/harnesses/antigravity/history.py b/works/src/git_harness/harnesses/antigravity/history.py
+index dd552d33..8c1121c7 100644
+--- a/works/src/git_harness/harnesses/antigravity/history.py
++++ b/works/src/git_harness/harnesses/antigravity/history.py
+@@ -186,12 +186,20 @@ def _external_text(payload, losses):
+     SEND established101/114 and receiving USER semantics, not retained body bytes.
+     """
+     agent = one(payload, 4, 2, required=False)
++    _warn_fields(
++        dict.fromkeys(n for n, _, _ in payload), {4}, operation="read_history system-step payload"
++    )
+     losses["antigravity.omitted_system_message_fields"] += sum(
+         number != 4 for number, _, _ in payload
+     )
+     if agent is None:
+         return None
+     message = fields(agent)
++    _warn_fields(
++        dict.fromkeys(n for n, _, _ in message),
++        {3, 4, 9, 11},
++        operation="read_history agent message",
++    )
+     text = one(message, 4, 2, required=False)
+     embedded_step = one(message, 9, 2, required=False)
+     if text is not None and embedded_step is not None:
+@@ -219,6 +227,9 @@ def _text(items, number, *, required=True):
+ 
+ def _tool_call(raw):
+     value = fields(raw)
++    _warn_fields(
++        dict.fromkeys(n for n, _, _ in value), {1, 2, 3, 4, 5}, operation="read_history tool call"
++    )
+     identity, name = _text(value, 1), _text(value, 2)
+ 
+     def pairs(items):
+@@ -276,6 +287,11 @@ def _media_images(payload, formats, losses):
+             raise HistoryConflict("Antigravity image field encoding is invalid")
+         media = fields(raw)
+         legacy = formats[number]
++        _warn_fields(
++            dict.fromkeys(n for n, _, _ in media),
++            {1, 2} if legacy else {1, 2, 3, 5},
++            operation="read_history image metadata",
++        )
+         try:
+             mime = _text(media, 2 if legacy else 1, required=False)
+             data = _text(media, 1, required=False) if legacy else one(media, 2, 2, required=False)
+@@ -325,25 +341,53 @@ def _image_fields(number, images):
+ 
+ def _tool_output(step_type, payload, losses):
+     if step_type == 132:
++        _warn_fields(
++            dict.fromkeys(n for n, _, _ in payload),
++            {1, 2},
++            operation="read_history generic-tool payload",
++        )
+         result = fields(one(payload, 2, 2))
++        _warn_fields(
++            dict.fromkeys(n for n, _, _ in result),
++            {1, 4},
++            operation="read_history generic-tool result",
++        )
+         losses["antigravity.omitted_tool_fields"] += sum(n not in (1, 4) for n, _, _ in result)
+         losses["antigravity.omitted_tool_fields"] += sum(n not in (1, 2) for n, _, _ in payload)
+         return _text(result, 1, required=False) or ""
+     if step_type == 38:
++        _warn_fields(
++            dict.fromkeys(n for n, _, _ in payload),
++            {2, 3, 5, 6},
++            operation="read_history MCP result",
++        )
+         losses["antigravity.omitted_tool_fields"] += sum(
+             n not in (2, 3, 5, 6) for n, _, _ in payload
+         )
+         return _text(payload, 3, required=False) or ""
+     if step_type == 8:
++        _warn_fields(
++            dict.fromkeys(n for n, _, _ in payload), {4, 9}, operation="read_history file result"
++        )
+         content = _text(payload, 4, required=False)
+         selected = 4 if content is not None else 9
+         losses["antigravity.omitted_tool_fields"] += sum(n != selected for n, _, _ in payload)
+         return content if content is not None else (_text(payload, 9, required=False) or "")
+     if step_type == 21:
++        _warn_fields(
++            dict.fromkeys(n for n, _, _ in payload),
++            {4, 5, 21, 26},
++            operation="read_history command result",
++        )
+         for number in (21, 26):
+             raw = one(payload, number, 2, required=False)
+             if raw is not None:
+                 output = fields(raw)
++                _warn_fields(
++                    dict.fromkeys(n for n, _, _ in output),
++                    {1, 2},
++                    operation="read_history command output",
++                )
+                 full = _text(output, 1, required=False)
+                 if full is None:
+                     full = _text(output, 2, required=False)
+@@ -357,6 +401,11 @@ def _tool_output(step_type, payload, losses):
+         numbers = (4, 5)
+     else:  # source-verified shell_exec output and error_message
+         numbers = (3, 4)
++        _warn_fields(
++            dict.fromkeys(n for n, _, _ in payload),
++            set(numbers),
++            operation="read_history shell result",
++        )
+     values = [_text(payload, n, required=False) for n in numbers]
+     losses["antigravity.omitted_tool_fields"] += sum(n not in numbers for n, _, _ in payload)
+     if all(v is not None for v in values):
+@@ -391,7 +440,7 @@ def _project_rows(rows, native_id, trajectory):
+             losses["antigravity.unsupported_step"] += 1
+             continue
+         outer = fields(row[9])
+-        _warn_fields(dict.fromkeys(n for n, _, _ in outer), {1, 4, payload_fields[row[1]]})
++        _warn_fields(dict.fromkeys(n for n, _, _ in outer), {1, 4, 5, payload_fields[row[1]]})
+         if one(outer, 1, 0) != row[1] or one(outer, 4, 0) != row[2]:
+             raise HistoryConflict("Antigravity row and protobuf envelope disagree")
+         payload = fields(one(outer, payload_fields[row[1]], 2))
+@@ -401,7 +450,18 @@ def _project_rows(rows, native_id, trajectory):
+                 {2, 5, 9},
+                 operation="read_history user-step payload",
+             )
++        elif row[1] == 15:
++            _warn_fields(
++                dict.fromkeys(n for n, _, _ in payload),
++                {1, 7, 20},
++                operation="read_history assistant-step payload",
++            )
+         if row[1] == 23:
++            _warn_fields(
++                dict.fromkeys(n for n, _, _ in payload),
++                {5},
++                operation="read_history compaction payload",
++            )
+             if row[2] != 3:
+                 losses["antigravity.unsuccessful_compaction"] += 1
+                 continue
+@@ -482,8 +542,20 @@ def _project_rows(rows, native_id, trajectory):
+                     )
+             continue
+         metadata = one(outer, 5, 2, required=False)
+-        native_call = one(fields(metadata), 4, 2, required=False) if metadata is not None else None
+-        column_call = one(fields(row[4]), 4, 2, required=False) if row[4] is not None else None
++        metadata_fields = fields(metadata) if metadata is not None else ()
++        column_fields = fields(row[4]) if row[4] is not None else ()
++        _warn_fields(
++            dict.fromkeys(n for n, _, _ in metadata_fields),
++            {4},
++            operation="read_history tool metadata",
++        )
++        _warn_fields(
++            dict.fromkeys(n for n, _, _ in column_fields),
++            {4},
++            operation="read_history tool metadata column",
++        )
++        native_call = one(metadata_fields, 4, 2, required=False)
++        column_call = one(column_fields, 4, 2, required=False)
+         if (
+             native_call is not None
+             and column_call is not None
+diff --git a/works/tests/unit/test_antigravity_compaction.py b/works/tests/unit/test_antigravity_compaction.py
+index bde774d6..d9355631 100644
+--- a/works/tests/unit/test_antigravity_compaction.py
++++ b/works/tests/unit/test_antigravity_compaction.py
+@@ -25,18 +25,22 @@ def checkpoint(summary="summary λ 世界"):
+     return 23, 3, wire.text_field(5, summary), None
+ 
+ 
+-def test_native_summary_projects_in_order_without_flattening_other_checkpoint_context():
++def test_native_summary_projects_in_order_without_flattening_other_checkpoint_context(capsys):
+     payload = checkpoint()[2] + wire.text_field(4, "OTHER INTENT")
+     payload += wire.text_field(8, "PRIVATE MEMORY") + wire.bytes_field(14, b"PRIVATE SNAPSHOT")
++    payload += wire.text_field(255, "PRIVATE_NATIVE_VALUE")
+     result = history.decode(fixture([(23, 3, payload, None)]), SID)
+     assert result.events[-1].kind is EventKind.COMPACTION
+     assert result.events[-1].content == CompactionContent("summary λ 世界")
+     assert result.events[-1].role is None
+     assert result.events[-1].provenance.record_index == 1
+     assert result.cursor.record_count == 2
+-    assert {v.reason: v.count for v in result.losses}["antigravity.omitted_compaction_fields"] == 3
++    assert {v.reason: v.count for v in result.losses}["antigravity.omitted_compaction_fields"] == 4
+     assert "PRIVATE" not in repr(result) and "OTHER INTENT" not in repr(result)
+     assert history.decode(fixture([(23, 3, payload, None)]), SID, result.cursor).events == ()
++    captured = capsys.readouterr()
++    assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
++    assert "PRIVATE_NATIVE_VALUE" not in captured.err
+ 
+ 
+ def test_summary_is_not_checkpointed_past_an_unresolved_linked_tool():
+diff --git a/works/tests/unit/test_antigravity_history.py b/works/tests/unit/test_antigravity_history.py
+index 803ec5bc..b28af6e1 100644
+--- a/works/tests/unit/test_antigravity_history.py
++++ b/works/tests/unit/test_antigravity_history.py
+@@ -225,20 +225,25 @@ def test_missing_native_step_payload_is_a_read_command_error():
+         history.decode(changed, SID)
+ 
+ 
+-def test_nested_native_user_payload_addition_warns_without_content_loss(capsys):
++@pytest.mark.parametrize("index,number,role", [(0, 19, "user"), (1, 20, "assistant")])
++def test_nested_native_message_payload_addition_warns_without_content_loss(
++    capsys, index, number, role
++):
+     source = candidate()
+     before = history.decode(source, SID)
+     with closing(sqlite3.connect(":memory:")) as db:
+         db.deserialize(source)
+-        payload = db.execute("SELECT step_payload FROM steps WHERE idx=0").fetchone()[0]
++        payload = db.execute("SELECT step_payload FROM steps WHERE idx=?", (index,)).fetchone()[0]
+     parts = []
+-    for number, kind, value in wire.fields(payload):
+-        if (number, kind) == (19, 2):
++    for field, kind, value in wire.fields(payload):
++        if (field, kind) == (number, 2):
+             value += wire.text_field(255, "PRIVATE_NATIVE_VALUE")
+         parts.append(
+-            wire.integer_field(number, value) if kind == 0 else wire.bytes_field(number, value)
++            wire.integer_field(field, value) if kind == 0 else wire.bytes_field(field, value)
+         )
+-    changed = edited(source, "UPDATE steps SET step_payload=? WHERE idx=0", (b"".join(parts),))
++    changed = edited(
++        source, "UPDATE steps SET step_payload=? WHERE idx=?", (b"".join(parts), index)
++    )
+     capsys.readouterr()
+     after = history.decode(changed, SID)
+     assert after.events == before.events
+@@ -246,7 +251,7 @@ def test_nested_native_user_payload_addition_warns_without_content_loss(capsys):
+     with pytest.raises(HistoryConflict, match="prefix"):
+         history.decode(changed, SID, before.cursor)
+     captured = capsys.readouterr()
+-    assert not captured.out and "Antigravity read_history user-step payload" in captured.err
++    assert not captured.out and f"Antigravity read_history {role}-step payload" in captured.err
+     assert "255" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
+ 
+ 
+@@ -283,6 +288,28 @@ def external_input(system, index=0, raw=None):
+     )
+ 
+ 
++@pytest.mark.parametrize("position", ["system", "agent"])
++def test_existing_external_input_structural_metadata_warns_without_changing_text(position, capsys):
++    agent = wire.text_field(4, "controlled external input")
++    source = external_input(wire.bytes_field(4, agent))
++    before = history.decode(source, SID)
++    extra = wire.text_field(255, "PRIVATE_NATIVE_VALUE")
++    system = (
++        wire.bytes_field(4, agent + extra)
++        if position == "agent"
++        else wire.bytes_field(4, agent) + extra
++    )
++    capsys.readouterr()
++    changed = external_input(system)
++    after = history.decode(changed, SID)
++    assert after.events == before.events and history.decode(changed, SID, after.cursor).events == ()
++    with pytest.raises(HistoryConflict, match="prefix"):
++        history.decode(changed, SID, before.cursor)
++    captured = capsys.readouterr()
++    assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
++    assert "PRIVATE_NATIVE_VALUE" not in captured.err
++
++
+ def test_external_input_text_preserves_unicode_envelope_and_native_provenance():
+     text = '{"from":"sender/1","message":"Привет\\nλ🙂"}'
+     agent = wire.text_field(4, text) + wire.text_field(3, "native-sender")
+diff --git a/works/tests/unit/test_antigravity_images.py b/works/tests/unit/test_antigravity_images.py
+index 15e1d2ca..60cb122f 100644
+--- a/works/tests/unit/test_antigravity_images.py
++++ b/works/tests/unit/test_antigravity_images.py
+@@ -31,6 +31,32 @@ def image(data=b"image bytes", mime="image/png"):
+     return Image(mime, base64.b64encode(data).decode())
+ 
+ 
++@pytest.mark.parametrize("legacy_format", [False, True])
++def test_existing_image_structural_metadata_warns_without_value_output(legacy_format, capsys):
++    payload = legacy() if legacy_format else media()
++    field = 5 if legacy_format else 9
++    source = fixture([(14, 3, wire.bytes_field(field, payload), None)])
++    before = history.decode(source, SID)
++    capsys.readouterr()
++    changed = fixture(
++        [
++            (
++                14,
++                3,
++                wire.bytes_field(field, payload + wire.text_field(255, "PRIVATE_NATIVE_VALUE")),
++                None,
++            )
++        ]
++    )
++    after = history.decode(changed, SID)
++    assert after.events == before.events and history.decode(changed, SID, after.cursor).events == ()
++    with pytest.raises(HistoryConflict, match="prefix"):
++        history.decode(changed, SID, before.cursor)
++    captured = capsys.readouterr()
++    assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
++    assert "PRIVATE_NATIVE_VALUE" not in captured.err
++
++
+ def test_user_and_assistant_image_only_rows_preserve_bytes_mime_order_and_prefix():
+     first = (
+         14,
+diff --git a/works/tests/unit/test_antigravity_tools.py b/works/tests/unit/test_antigravity_tools.py
+index 15deb757..fbe03f47 100644
+--- a/works/tests/unit/test_antigravity_tools.py
++++ b/works/tests/unit/test_antigravity_tools.py
+@@ -157,10 +157,106 @@ def test_standalone_native_result_reconstructs_linked_pair_from_full_metadata_id
+         (38, wire.bytes_field(2, call("A")) + wire.text_field(3, "mcp output")),
+     ],
+ )
+-def test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata(step_type, payload):
+-    value = history.decode(fixture([planner(call("A")), (step_type, 3, payload, call("A"))]), SID)
++def test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata(step_type, payload, capsys):
++    source = fixture([planner(call("A")), (step_type, 3, payload, call("A"))])
++    value = history.decode(source, SID)
+     assert value.events[-1].kind == EventKind.TOOL_RESULT
+     assert value.events[-1].content.call_id == "A" and value.events[-1].content.text
++    capsys.readouterr()
++    changed = fixture(
++        [
++            planner(call("A")),
++            (step_type, 3, payload + wire.text_field(255, "PRIVATE_NATIVE_VALUE"), call("A")),
++        ]
++    )
++    after = history.decode(changed, SID)
++    assert after.events == value.events and history.decode(changed, SID, after.cursor).events == ()
++    with pytest.raises(HistoryConflict, match="prefix"):
++        history.decode(changed, SID, value.cursor)
++    captured = capsys.readouterr()
++    assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
++    assert "PRIVATE_NATIVE_VALUE" not in captured.err
++
++
++@pytest.mark.parametrize("position", ["call", "payload", "result", "run_result"])
++def test_existing_tool_structural_metadata_warns_without_traversing_arguments(position, capsys):
++    linked = call("A", {"futureArgumentField": "PRIVATE_ARGUMENT_VALUE"})
++    row = (
++        (21, 3, wire.bytes_field(21, wire.text_field(1, "result")), linked)
++        if position == "run_result"
++        else generic(linked)
++    )
++    before = history.decode(fixture([planner(linked), row]), SID)
++    if position == "call":
++        rows = [planner(linked + wire.text_field(255, "PRIVATE_NATIVE_VALUE")), row]
++    elif position == "payload":
++        rows = [
++            planner(linked),
++            (row[0], row[1], row[2] + wire.text_field(255, "PRIVATE_NATIVE_VALUE"), row[3]),
++        ]
++    else:
++        kind, number = (21, 21) if position == "run_result" else (132, 2)
++        rows = [
++            planner(linked),
++            (
++                kind,
++                3,
++                wire.bytes_field(
++                    number,
++                    wire.text_field(1, "result") + wire.text_field(255, "PRIVATE_NATIVE_VALUE"),
++                ),
++                linked,
++            ),
++        ]
++    capsys.readouterr()
++    changed = fixture(rows)
++    after = history.decode(changed, SID)
++    assert after.events == before.events
++    assert history.decode(changed, SID, after.cursor).events == ()
++    captured = capsys.readouterr()
++    assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
++    assert "PRIVATE_NATIVE_VALUE" not in captured.err and "futureArgumentField" not in captured.err
++    assert "PRIVATE_ARGUMENT_VALUE" not in captured.err
++
++
++@pytest.mark.parametrize("column", [False, True])
++def test_existing_tool_metadata_envelope_warns_without_changing_call_identity(column, capsys):
++    source = fixture([planner(call("A")), generic(call("A"))])
++    before = history.decode(source, SID)
++    with closing(sqlite3.connect(":memory:")) as db:
++        db.deserialize(source)
++        if column:
++            metadata = db.execute("SELECT metadata FROM steps WHERE idx=2").fetchone()[0]
++            db.execute(
++                "UPDATE steps SET metadata=? WHERE idx=2",
++                (metadata + wire.text_field(255, "PRIVATE_NATIVE_VALUE"),),
++            )
++        else:
++            raw = db.execute("SELECT step_payload FROM steps WHERE idx=2").fetchone()[0]
++            parts = []
++            for number, kind, value in wire.fields(raw):
++                if (number, kind) == (5, 2):
++                    value += wire.text_field(255, "PRIVATE_NATIVE_VALUE")
++                parts.append(
++                    wire.integer_field(number, value)
++                    if kind == 0
++                    else wire.bytes_field(number, value)
++                )
++            db.execute("UPDATE steps SET step_payload=? WHERE idx=2", (b"".join(parts),))
++        db.commit()
++        changed = db.serialize()
++    capsys.readouterr()
++    after = history.decode(changed, SID)
++    assert after.events == before.events and history.decode(changed, SID, after.cursor).events == ()
++    with pytest.raises(HistoryConflict, match="prefix"):
++        history.decode(changed, SID, before.cursor)
++    captured = capsys.readouterr()
++    assert (
++        not captured.out
++        and "255" in captured.err
++        and "Antigravity read_history tool metadata" in captured.err
++    )
++    assert "PRIVATE_NATIVE_VALUE" not in captured.err
+ 
+ 
+ def test_truncated_command_output_is_explicit_loss_and_empty_default_is_not_truncation():

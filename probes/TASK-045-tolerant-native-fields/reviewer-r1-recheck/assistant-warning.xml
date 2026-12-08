@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.083" timestamp="2026-12-09T02:35:53.082074+03:00" hostname="NLaptop15.local"><testcase classname="probes.TASK-045-tolerant-native-fields.reviewer-r1-recheck.test_assistant_payload_warning" name="test_existing_assistant_payload_addition_warns_and_preserves_content" time="0.004"><failure message="AssertionError: assert ('255' in 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n')&#10;[+1 more line; full report in element text]">capsys = &lt;_pytest.capture.CaptureFixture object at 0x103c482f0&gt;
+
+    def test_existing_assistant_payload_addition_warns_and_preserves_content(capsys):
+        raw = candidate()
+        before = history.decode(raw, SID)
+        with closing(sqlite3.connect(':memory:')) as db:
+            db.deserialize(raw)
+            index, payload = db.execute('SELECT idx,step_payload FROM steps WHERE step_type=15').fetchone()
+        parts = []
+        for number, kind, value in wire.fields(payload):
+            if (number, kind) == (20, 2):
+                value += wire.text_field(255, 'PRIVATE_NATIVE_VALUE')
+            parts.append(wire.integer_field(number, value) if kind == 0 else wire.bytes_field(number, value))
+        changed = edited(raw, 'UPDATE steps SET step_payload=? WHERE idx=?', (b''.join(parts), index))
+        capsys.readouterr()
+        after = history.decode(changed, SID)
+        assert after.events == before.events
+        assert history.decode(changed, SID, after.cursor).events == ()
+        captured = capsys.readouterr()
+        assert captured.out == '' and 'PRIVATE_NATIVE_VALUE' not in captured.err
+&gt;       assert '255' in captured.err and 'Antigravity' in captured.err and 'read_history' in captured.err
+E       AssertionError: assert ('255' in 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n')
+E        +  where 'warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native fi...g: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n' = CaptureResult(out='', err='warning: Antigravity read_history: additional native field 5\nwarning: Antigravity read_his...: Antigravity read_history: additional native field 5\nwarning: Antigravity read_history: additional native field 5\n').err
+
+../probes/TASK-045-tolerant-native-fields/reviewer-r1-recheck/test_assistant_payload_warning.py:30: AssertionError</failure></testcase></testsuite></testsuites>

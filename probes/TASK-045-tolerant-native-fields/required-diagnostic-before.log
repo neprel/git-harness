@@ -1,0 +1,22 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____ test_native_extra_envelope_fields_warn_but_missing_data_is_an_error ______
+
+capsys = <_pytest.capture.CaptureFixture object at 0x103026270>
+
+    def test_native_extra_envelope_fields_warn_but_missing_data_is_an_error(capsys):
+        data = {"id": SID}
+        assert api._data({"data": data, "futureField": "PRIVATE_NATIVE_VALUE"}) is data
+        with pytest.raises(APIError, match="requires native field data"):
+            api._data({"futureField": "PRIVATE_NATIVE_VALUE"})
+        captured = capsys.readouterr()
+        assert not captured.out and "OpenCode API response" in captured.err
+        assert "futureField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
+>       assert "requires native field data" in captured.err
+E       assert 'requires native field data' in "warning: OpenCode API response: additional native field 'futureField'\n"
+E        +  where "warning: OpenCode API response: additional native field 'futureField'\n" = CaptureResult(out='', err="warning: OpenCode API response: additional native field 'futureField'\n").err
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_opencode_api.py:35: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_opencode_api.py::test_native_extra_envelope_fields_warn_but_missing_data_is_an_error
+1 failed in 0.12s

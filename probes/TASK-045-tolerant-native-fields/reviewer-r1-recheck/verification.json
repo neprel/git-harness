@@ -1,0 +1,13 @@
+{
+  "revision": "fe5bf49f81f176404a0885df748ebbdfe34d64a9",
+  "source_manifest": "2e00a0a0e1bd47fcea6df7d763c2c59ed8038f13965ef6965aaff00da3ec738f",
+  "source_files": 436,
+  "portable_passed": 5243,
+  "total_coverage": 90.97803219335584,
+  "branch_coverage": 85.7747970349453,
+  "original_repro_hash_unchanged": true,
+  "R1": "closed: unchanged7 independent controls pass",
+  "R2": "P2: assistant typed payload extra field silently omitted from warning",
+  "R2_control": "one ordinary failing warning assertion, useful content/noop and value privacy pass",
+  "native_clients": 0
+}

@@ -1,0 +1,9 @@
+{
+  "source": "eb4de447abd0339d01827f73ad3ee4a264bb3f04dcf6ea0821a466a5e5d5ece6",
+  "portable_passed": 5240,
+  "native_deselected": 18,
+  "warnings": 69,
+  "seconds": 123.31,
+  "total_coverage": 90.97,
+  "status": "superseded by concrete nested warning gap:5 ordinaryfailures before/5pass after; no native"
+}

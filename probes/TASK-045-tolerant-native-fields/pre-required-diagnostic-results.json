@@ -1,0 +1,9 @@
+{
+  "source": "0629df28ada58fa667e9cf4ffc1e597dd195425ecaf4ac866d862ba3c7d33e66",
+  "portable_passed": 5240,
+  "native_deselected": 18,
+  "warnings": 71,
+  "seconds": 124.22,
+  "total_coverage": 90.98,
+  "status": "superseded by concrete OpenCode missing required data stderr diagnostic gap:1F before/1P after; admission behavior unchanged"
+}

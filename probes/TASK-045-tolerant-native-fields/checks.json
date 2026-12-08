@@ -1,0 +1,53 @@
+{
+  "source_manifest_sha256": "9982b29fa2f0837e2d12226ad43f934506e2c375745ca2c36c069963a6a18189",
+  "source_files_matched_after_checks": 436,
+  "source_patch_sha256": "6fd06ffd3281a4e01cb0db14691f1bfd3d00ab3fc88191069cfc55db94f9b7ba",
+  "portable": {
+    "exit": 0,
+    "passed": 5240,
+    "native_deselected": 18,
+    "warnings": 71,
+    "seconds": 125.54,
+    "total_coverage": 90.98,
+    "platform": "macOS-15.7.5-arm64-arm-64bit-Mach-O",
+    "python": "3.13.0"
+  },
+  "ruff_check": 0,
+  "ruff_format": {
+    "exit": 0,
+    "files": 342
+  },
+  "requirements": 0,
+  "native_collection": {
+    "exit": 0,
+    "selected": 18,
+    "deselected": 5240,
+    "native_executions": 0
+  },
+  "ci_summary": {
+    "exit": 0,
+    "tests": 5240,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.79003181336161,
+    "commit": "local"
+  },
+  "focused": {
+    "passed": 1186,
+    "seconds": 14.42,
+    "scope": "prior to concrete nested and required-diagnostic gaps; final portable includes corrected cases"
+  },
+  "nested_correction": {
+    "before_failed": 5,
+    "after_passed": 5
+  },
+  "required_diagnostic_correction": {
+    "before_failed": 1,
+    "after_passed": 1
+  },
+  "index": [],
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "freeze_paths_sha256": "a02ca07da90a9ebcfd90fccb7eccaf2b8b56cc4c747fac1b08a58390553035fe",
+  "native_paid_owner_client_or_publication": false
+}

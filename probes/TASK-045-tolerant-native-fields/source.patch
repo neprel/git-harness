@@ -1,0 +1,1430 @@
+diff --git a/works/docs/configuration.md b/works/docs/configuration.md
+index 89da8791..ac9d0e21 100644
+--- a/works/docs/configuration.md
++++ b/works/docs/configuration.md
+@@ -6,6 +6,15 @@ contracts on Linux/macOS. The [mode table](../README.md#five-harnesses-explicit-
+ is not an application-release or CPU allowlist. Native test environments and
+ actual verification evidence are described in [testing](testing.md).
+ 
++Native formats may add fields or omit optional observations. Git Harness keeps
++usable results and writes warnings to stderr identifying the harness, operation
++and field, without printing its value. JSON output remains on stdout. Missing
++timestamps or diagnostic release information do not invent replacement values.
++If required recipient, owner or conversation data cannot be verified, only the
++requested command fails with an error. The native session and unrelated workers
++remain running. Existing history-prefix, delivery and callback-authority checks
++still apply; an uncertain admission never permits an automatic retry.
++
+ `git-harness prime` prints Markdown with all ten commands, default target `.`,
+ foreground/background workers and sender/reply examples. It is under 200 words
+ and makes no model calls or filesystem changes. Its primary Markdown remains on
+diff --git a/works/src/git_harness/harnesses/antigravity/history.py b/works/src/git_harness/harnesses/antigravity/history.py
+index 662c34a0..4086db6c 100644
+--- a/works/src/git_harness/harnesses/antigravity/history.py
++++ b/works/src/git_harness/harnesses/antigravity/history.py
+@@ -13,6 +13,7 @@ import binascii
+ import hashlib
+ import json
+ import sqlite3
++import sys
+ from collections import Counter
+ from contextlib import closing
+ from dataclasses import dataclass
+@@ -89,22 +90,78 @@ def _create(db):
+     db.execute("CREATE INDEX idx_steps_step_type ON steps(step_type)")
+ 
+ 
++def _warn_fields(value, known, optional=(), *, operation="read_history"):
++    for field in sorted(set(value) - set(known)):
++        print(
++            f"warning: Antigravity {operation}: additional native field {field!a:.80}",
++            file=sys.stderr,
++        )
++    for field in optional:
++        if field not in value:
++            print(
++                f"warning: Antigravity {operation}: missing optional native field {field}",
++                file=sys.stderr,
++            )
++
++
+ def _schema(db):
++    """Select known columns by name; optional metadata is not schema authority."""
+     with closing(sqlite3.connect(":memory:")) as expected:
+         _create(expected)
+         objects = db.execute(
+             "SELECT type,name FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'"
+         ).fetchall()
+-        if {name for kind, name in objects if kind == "table"} != set(SCHEMA) or any(
+-            kind not in ("table", "index") for kind, _ in objects
+-        ):
+-            raise HistoryConflict("Antigravity database schema is unsupported")
++        tables = {name for kind, name in objects if kind == "table"}
++        required = {
++            "trajectory_meta": {"trajectory_id", "cascade_id"},
++            "steps": {
++                "idx",
++                "step_type",
++                "status",
++                "has_subtrajectory",
++                "step_payload",
++                "step_format",
++            },
++        }
++        for name in sorted(tables - set(SCHEMA)):
++            print(
++                f"warning: Antigravity read_history: additional native table {name!a:.80}",
++                file=sys.stderr,
++            )
++        projection = {}
+         for table in SCHEMA:
+-            if (
+-                db.execute(f'PRAGMA table_info("{table}")').fetchall()
+-                != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
+-            ):
+-                raise HistoryConflict("Antigravity native column declarations changed")
++            if table not in tables:
++                if table in required:
++                    raise HistoryConflict(f"Antigravity read_history requires native table {table}")
++                print(
++                    f"warning: Antigravity read_history: missing optional native table {table}",
++                    file=sys.stderr,
++                )
++                continue
++            columns = {row[1] for row in db.execute(f'PRAGMA table_info("{table}")')}
++            known = [row[1] for row in expected.execute(f'PRAGMA table_info("{table}")')]
++            missing = required.get(table, set()) - columns
++            if missing:
++                raise HistoryConflict(
++                    f"Antigravity read_history requires native field {table}.{sorted(missing)[0]}"
++                )
++            for name in sorted(columns - set(known)):
++                print(
++                    "warning: Antigravity read_history: additional native field "
++                    f"{table}.{name!a:.80}",
++                    file=sys.stderr,
++                )
++            for name in sorted(set(known) - columns):
++                print(
++                    "warning: Antigravity read_history: missing optional native field "
++                    f"{table}.{name}",
++                    file=sys.stderr,
++                )
++            # Fixed known names only, never interpolate an untrusted SQL identifier.
++            projection[table] = ",".join(
++                f'"{name}"' if name in columns else "NULL" for name in known
++            )
++        return projection
+ 
+ 
+ def _prefix(native_id, trajectory_id, rows):
+@@ -334,6 +391,7 @@ def _project_rows(rows, native_id, trajectory):
+             losses["antigravity.unsupported_step"] += 1
+             continue
+         outer = fields(row[9])
++        _warn_fields(dict.fromkeys(n for n, _, _ in outer), {1, 4, payload_fields[row[1]]})
+         if one(outer, 1, 0) != row[1] or one(outer, 4, 0) != row[2]:
+             raise HistoryConflict("Antigravity row and protobuf envelope disagree")
+         payload = fields(one(outer, payload_fields[row[1]], 2))
+@@ -501,17 +559,21 @@ def decode(data: bytes, native_id: str, cursor: NativeCursor | None = None) -> S
+             db.execute("PRAGMA query_only=ON")
+             if db.execute("PRAGMA integrity_check(1)").fetchone() != ("ok",):
+                 raise HistoryConflict("Antigravity database integrity failed")
+-            _schema(db)
+-            identities = db.execute("SELECT * FROM trajectory_meta").fetchall()
++            projection = _schema(db)
++            identities = db.execute(
++                "SELECT " + projection["trajectory_meta"] + " FROM trajectory_meta"
++            ).fetchall()
+             if len(identities) != 1 or identities[0][1] != native_id:
+                 raise HistoryConflict("Antigravity database identity is ambiguous or changed")
+             trajectory_id = session_id(identities[0][0])
+             if db.execute("SELECT count(*) FROM steps").fetchone()[0] > MAX_STEPS:
+                 raise HistoryConflict("Antigravity database has too many steps")
+-            rows = db.execute("SELECT * FROM steps ORDER BY idx").fetchall()
++            rows = db.execute(
++                "SELECT " + projection["steps"] + " FROM steps ORDER BY idx"
++            ).fetchall()
+             auxiliary_records = sum(
+                 db.execute(f'SELECT count(*) FROM "{table}"').fetchone()[0]
+-                for table in SCHEMA
++                for table in projection
+                 if table not in ("steps", "trajectory_meta")
+             )
+     except sqlite3.Error as error:
+diff --git a/works/src/git_harness/harnesses/antigravity/runtime.py b/works/src/git_harness/harnesses/antigravity/runtime.py
+index f455bd2e..8be46c5b 100644
+--- a/works/src/git_harness/harnesses/antigravity/runtime.py
++++ b/works/src/git_harness/harnesses/antigravity/runtime.py
+@@ -33,7 +33,7 @@ from ...session import (
+ )
+ from ..base import Activity, DiscoverResult, ProbeResult
+ from . import native, read_context
+-from .history import session_id
++from .history import _warn_fields, session_id
+ 
+ REGISTRATION = "_GIT_HARNESS_ANTIGRAVITY_REGISTRATION"
+ MARKER = "# git-harness:managed-antigravity:v1\n"
+@@ -161,6 +161,22 @@ def _observe(payload, timeout=1.0):
+     try:
+         if not isinstance(payload, dict):
+             raise HistoryConflict("Antigravity status payload is unverified")
++        _warn_fields(
++            payload,
++            {
++                "cwd",
++                "conversation_id",
++                "session_id",
++                "agent_state",
++                "model",
++                "version",
++                "cost",
++                "context_window",
++                "workspace",
++            },
++            ("version", "model", "agent_state"),
++            operation="status observation",
++        )
+         phase = 1
+         phase_started = time.monotonic()
+         process, cwd, home, environment = parent(payload)
+diff --git a/works/src/git_harness/harnesses/claude/history.py b/works/src/git_harness/harnesses/claude/history.py
+index bb35b2c5..269e65a8 100644
+--- a/works/src/git_harness/harnesses/claude/history.py
++++ b/works/src/git_harness/harnesses/claude/history.py
+@@ -13,6 +13,7 @@ import hashlib
+ import json
+ import math
+ import re
++import sys
+ import uuid
+ from collections import Counter
+ from dataclasses import dataclass
+@@ -75,6 +76,19 @@ def release(value):
+     return value if isinstance(value, str) and value and "\0" not in value else None
+ 
+ 
++def _warn_fields(value, known, optional=(), *, operation="read_history"):
++    for field in sorted(set(value) - set(known)):
++        print(
++            f"warning: Claude {operation}: additional native field {field!a:.80}", file=sys.stderr
++        )
++    for field in optional:
++        if field not in value:
++            print(
++                f"warning: Claude {operation}: missing optional native field {field}",
++                file=sys.stderr,
++            )
++
++
+ def _channel_user(record):
+     """Observed 2.1.295 channel input, not a general promotion of Native metadata.
+ 
+@@ -204,7 +218,9 @@ def _all(raw, native_id, cwd, *, legacy=False):
+         if conversation and (
+             record.get("sessionId") != native_id or not _same_cwd(record.get("cwd"), cwd)
+         ):
+-            raise HistoryConflict("Claude history launch identity is unsupported")
++            raise HistoryConflict(
++                "Claude read_history requires matching native fields sessionId and cwd"
++            )
+         if "uuid" in record:
+             key = session_id(record["uuid"])
+             if key in by_uuid:
+@@ -309,7 +325,39 @@ def _all(raw, native_id, cwd, *, legacy=False):
+         if not _conversation(record, legacy):
+             loss(index, "claude.native_metadata")
+             continue
++        _warn_fields(
++            record,
++            {
++                "type",
++                "uuid",
++                "parentUuid",
++                "sessionId",
++                "cwd",
++                "timestamp",
++                "message",
++                "version",
++                "isMeta",
++                "isSidechain",
++                "isCompactSummary",
++                "isVisibleInTranscriptOnly",
++                "userType",
++                "requestId",
++                "slug",
++                "gitBranch",
++                "permissionMode",
++                "toolUseResult",
++                "sourceToolAssistantUUID",
++                "isApiErrorMessage",
++                "isSnapshot",
++                "agentId",
++            },
++            ("timestamp",),
++        )
+         message = record["message"]
++        _warn_fields(
++            message,
++            {"role", "content", "model", "id", "type", "stop_reason", "stop_sequence", "usage"},
++        )
+         if record.get("type") == "assistant" and message.get("model") == "<synthetic>":
+             loss(index, "claude.synthetic_message")
+             continue
+@@ -337,6 +385,23 @@ def _all(raw, native_id, cwd, *, legacy=False):
+         for block_index, block in enumerate(blocks):
+             if not isinstance(block, dict):
+                 raise HistoryConflict("Claude message block is malformed")
++            _warn_fields(
++                block,
++                {
++                    "type",
++                    "text",
++                    "source",
++                    "id",
++                    "name",
++                    "input",
++                    "tool_use_id",
++                    "content",
++                    "is_error",
++                    "thinking",
++                    "signature",
++                    "data",
++                },
++            )
+             kind = block.get("type")
+             if kind == "text":
+                 emit(index, block_index, EventKind.MESSAGE, MessageContent(block.get("text")), role)
+diff --git a/works/src/git_harness/harnesses/claude/hooks.py b/works/src/git_harness/harnesses/claude/hooks.py
+index 167fcb1c..53815673 100644
+--- a/works/src/git_harness/harnesses/claude/hooks.py
++++ b/works/src/git_harness/harnesses/claude/hooks.py
+@@ -5,7 +5,7 @@ import sys
+ from ...activation import Budget
+ from ...errors import GitHarnessError
+ from . import channel, channel_binding, supervisor
+-from .history import _json, session_id
++from .history import _json, _warn_fields, session_id
+ from .read_context import _path
+ 
+ 
+@@ -18,6 +18,21 @@ def handle(raw):
+         "SessionEnd",
+     }:
+         raise ValueError("Claude hook event is unverified")
++    _warn_fields(
++        payload,
++        {
++            "hook_event_name",
++            "session_id",
++            "cwd",
++            "transcript_path",
++            "permission_mode",
++            "model",
++            "agent_type",
++            "source",
++            "reason",
++        },
++        operation="lifecycle hook",
++    )
+     sid = session_id(payload.get("session_id"))
+     cwd = _path(payload.get("cwd"))
+     if payload["hook_event_name"] == "SessionEnd":
+diff --git a/works/src/git_harness/harnesses/codex/api.py b/works/src/git_harness/harnesses/codex/api.py
+index 03ebba82..a8a7af5f 100644
+--- a/works/src/git_harness/harnesses/codex/api.py
++++ b/works/src/git_harness/harnesses/codex/api.py
+@@ -23,7 +23,7 @@ from pathlib import Path
+ from ... import __version__
+ from ...processes import ProcessIdentity
+ from ...session import process_alive
+-from .history import _json, release, session_id
++from .history import _json, _warn_fields, release, session_id
+ 
+ LIMIT = 1024 * 1024
+ 
+@@ -117,6 +117,12 @@ class Client:
+                 },
+             )
+             agent = result.get("userAgent")
++            _warn_fields(
++                result,
++                {"userAgent", "codexHome", "platformFamily", "platformOs"},
++                ("userAgent",),
++                operation="initialize",
++            )
+             version = (
+                 agent.split("/", 1)[1].split() if isinstance(agent, str) and "/" in agent else []
+             )
+@@ -308,6 +314,34 @@ class Client:
+         row = result.get("thread")
+         if not isinstance(row, dict):
+             raise APIError("Codex RPC thread metadata is absent")
++        _warn_fields(
++            row,
++            {
++                "id",
++                "sessionId",
++                "cwd",
++                "path",
++                "status",
++                "canAcceptDirectInput",
++                "ephemeral",
++                "parentThreadId",
++                "cliVersion",
++                "preview",
++                "modelProvider",
++                "createdAt",
++                "updatedAt",
++                "turns",
++                "source",
++                "gitInfo",
++                "name",
++            },
++            ("sessionId", "path", "cliVersion"),
++            operation="thread/read",
++        )
++        for field in ("id", "cwd", "status", "canAcceptDirectInput", "ephemeral", "parentThreadId"):
++            if field not in row:
++                print(f"error: Codex thread/read requires native field {field}", file=sys.stderr)
++                raise APIError(f"Codex thread/read requires native field {field}")
+         status = row.get("status")
+         flags = status.get("activeFlags", []) if isinstance(status, dict) else None
+         path, parent = row.get("path"), row.get("parentThreadId")
+@@ -315,7 +349,7 @@ class Client:
+         native_path = _path(path) if path is not None else None
+         if (
+             row.get("id") != identifier
+-            or row.get("sessionId") != identifier
++            or row.get("sessionId", identifier) != identifier
+             or native_cwd != cwd.resolve()
+             or not isinstance(status, dict)
+             or not isinstance(status.get("type"), str)
+@@ -411,7 +445,15 @@ class Client:
+             result = self._request("thread/queue/add", params)
+             receipt = result.get("queuedSubmission")
+             if not isinstance(receipt, dict):
++                print("error: Codex queue requires native field queuedSubmission", file=sys.stderr)
+                 raise APIError("Codex queue receipt is absent")
++            for field in ("input", "id", "clientUserMessageId"):
++                if field not in receipt:
++                    print(
++                        f"error: Codex queue requires native field queuedSubmission.{field}",
++                        file=sys.stderr,
++                    )
++                    raise APIError("Codex queue receipt is incomplete")
+             inputs = receipt.get("input")
+             if inputs != params["input"]:
+                 raise APIError("Codex queue receipt input differs")
+diff --git a/works/src/git_harness/harnesses/codex/history.py b/works/src/git_harness/harnesses/codex/history.py
+index 4517c961..1d3954fc 100644
+--- a/works/src/git_harness/harnesses/codex/history.py
++++ b/works/src/git_harness/harnesses/codex/history.py
+@@ -11,6 +11,7 @@ from __future__ import annotations
+ 
+ import hashlib
+ import json
++import sys
+ from collections import Counter
+ from dataclasses import dataclass
+ from datetime import datetime
+@@ -45,6 +46,17 @@ def release(value):
+     return value if isinstance(value, str) and value and "\0" not in value else None
+ 
+ 
++def _warn_fields(value, known, optional=(), *, operation="read_history"):
++    for field in sorted(set(value) - set(known)):
++        print(f"warning: Codex {operation}: additional native field {field!a:.80}", file=sys.stderr)
++    for field in optional:
++        if field not in value:
++            print(
++                f"warning: Codex {operation}: missing optional native field {field}",
++                file=sys.stderr,
++            )
++
++
+ def _pairs(pairs):
+     result = {}
+     for key, value in pairs:
+@@ -130,6 +142,33 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None =
+         raise HistoryConflict("Codex rollout contains an invalid envelope")
+     first = records[0]
+     meta = first["payload"]
++    _warn_fields(
++        meta,
++        {
++            "id",
++            "session_id",
++            "cwd",
++            "timestamp",
++            "history_mode",
++            "history_base",
++            "subagent_history_start_ordinal",
++            "originator",
++            "cli_version",
++            "source",
++            "model_provider",
++            "git",
++            "instructions",
++            "base_instructions",
++            "agent_path",
++            "session_source",
++            "forked_from_id",
++        },
++        ("cli_version", "history_mode"),
++    )
++    if "id" not in meta and "session_id" not in meta:
++        raise HistoryConflict("Codex read_history requires native field session_meta.id/session_id")
++    if "cwd" not in meta:
++        raise HistoryConflict("Codex read_history requires native field session_meta.cwd")
+     mode = meta.get("history_mode", "legacy")
+     if (
+         first.get("type") != "session_meta"
+@@ -144,6 +183,7 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None =
+     ):
+         raise HistoryConflict("Codex rollout root, version or launch identity is unsupported")
+     for index, record in enumerate(records):
++        _warn_fields(record, {"type", "payload", "timestamp", "ordinal"}, ("timestamp",))
+         if index and record.get("type") == "session_meta":
+             raise HistoryConflict("Codex rollout contains another session root")
+         if mode == "paginated" and (
+@@ -190,7 +230,7 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None =
+             kind,
+             content,
+             role,
+-            _timestamp(records[index].get("timestamp")),
++            _timestamp(records[index]["timestamp"]) if "timestamp" in records[index] else None,
+         )
+         try:
+             encode_event(event)
+@@ -205,6 +245,29 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None =
+ 
+     for index, record in enumerate(records):
+         kind, payload = record.get("type"), record["payload"]
++        if kind != "session_meta":
++            _warn_fields(
++                payload,
++                {
++                    "type",
++                    "message",
++                    "images",
++                    "local_images",
++                    "content",
++                    "role",
++                    "call_id",
++                    "name",
++                    "arguments",
++                    "input",
++                    "output",
++                    "item",
++                    "thread_id",
++                    "replacement_history",
++                    "phase",
++                    "end_turn",
++                    "encrypted_content",
++                },
++            )
+         item_type = payload.get("type")
+         if kind == "session_meta":
+             continue
+diff --git a/works/src/git_harness/harnesses/opencode/api.py b/works/src/git_harness/harnesses/opencode/api.py
+index a37e8ac8..9385a911 100644
+--- a/works/src/git_harness/harnesses/opencode/api.py
++++ b/works/src/git_harness/harnesses/opencode/api.py
+@@ -12,6 +12,7 @@ import http.client
+ import ipaddress
+ import math
+ import socket
++import sys
+ import threading
+ import time
+ from contextlib import suppress
+@@ -21,7 +22,7 @@ from urllib.parse import urlsplit
+ 
+ from ...delivery import DeliveryResult, DeliveryStatus
+ from ...history import HistoryConflict
+-from .history import _clock, _dump, _load, _same_cwd, decode, native_id
++from .history import _clock, _dump, _load, _same_cwd, _warn_fields, decode, native_id
+ 
+ _MAX_RESPONSE = 32 * 1024 * 1024
+ 
+@@ -99,8 +100,10 @@ def _remaining(deadline):
+ 
+ 
+ def _data(value):
+-    if not isinstance(value, dict) or set(value) != {"data"}:
+-        raise APIError("OpenCode API envelope is malformed")
++    if not isinstance(value, dict) or "data" not in value:
++        print("error: OpenCode API response requires native field data", file=sys.stderr)
++        raise APIError("OpenCode API operation requires native field data")
++    _warn_fields(value, {"data"}, operation="API response")
+     return value["data"]
+ 
+ 
+@@ -212,6 +215,7 @@ class Client:
+             or value["pid"] != self.expected_pid
+         ):
+             raise APIError("OpenCode API peer PID changed")
++        _warn_fields(value, {"pid", "version"}, ("version",), operation="info")
+         release = value.get("version")
+         return release if isinstance(release, str) and release and "\0" not in release else None
+ 
+@@ -278,6 +282,13 @@ class Client:
+                     {"text": text, "delivery": "queue"},
+                 )
+             )
++            if isinstance(value, dict):
++                for field in ("id", "sessionID", "type", "delivery", "payload"):
++                    if field not in value:
++                        print(
++                            f"error: OpenCode queue requires native field {field}", file=sys.stderr
++                        )
++                        raise APIError("OpenCode queued admission receipt is incomplete")
+             if (
+                 not isinstance(value, dict)
+                 or value.get("sessionID") != session_id
+@@ -285,11 +296,21 @@ class Client:
+                 or value.get("delivery") != "queue"
+                 or not isinstance(value.get("payload"), dict)
+                 or value["payload"].get("text") != text
+-                or not isinstance(value.get("time"), dict)
+             ):
+                 raise APIError("OpenCode queued admission is unverified")
++            _warn_fields(
++                value,
++                {"id", "sessionID", "type", "delivery", "payload", "time"},
++                ("time",),
++                operation="queue",
++            )
+             native_id(value.get("id"), "msg")
+-            _clock(value["time"].get("created"))
++            if "time" in value:
++                if not isinstance(value["time"], dict):
++                    raise APIError("OpenCode queue native field time is malformed")
++                _warn_fields(value["time"], {"created"}, ("created",), operation="queue")
++                if "created" in value["time"]:
++                    _clock(value["time"]["created"])
+             self._info(deadline)
+         except (APIError, HistoryConflict):
+             return DeliveryResult(
+diff --git a/works/src/git_harness/harnesses/opencode/history.py b/works/src/git_harness/harnesses/opencode/history.py
+index d03fded5..d870eefa 100644
+--- a/works/src/git_harness/harnesses/opencode/history.py
++++ b/works/src/git_harness/harnesses/opencode/history.py
+@@ -13,6 +13,7 @@ import hashlib
+ import json
+ import math
+ import re
++import sys
+ import uuid
+ from collections import Counter
+ from dataclasses import dataclass
+@@ -93,6 +94,19 @@ def native_id(value, prefix="ses"):
+     return value
+ 
+ 
++def _warn_fields(value, known, optional=(), *, operation="read_history"):
++    for field in sorted(set(value) - set(known)):
++        print(
++            f"warning: OpenCode {operation}: additional native field {field!a:.80}", file=sys.stderr
++        )
++    for field in optional:
++        if field not in value:
++            print(
++                f"warning: OpenCode {operation}: missing optional native field {field}",
++                file=sys.stderr,
++            )
++
++
+ def _clock(value):
+     if type(value) is not int or value < 0:
+         raise HistoryConflict("OpenCode time must be a nonnegative integer")
+@@ -108,8 +122,16 @@ def _clock(value):
+ 
+ def _times(record):
+     value = record.get("time")
+-    if not isinstance(value, dict) or "created" not in value:
++    if value is None and "time" not in record:
++        print("warning: OpenCode read_history: missing optional native field time", file=sys.stderr)
++        return {}
++    if not isinstance(value, dict):
+         raise HistoryConflict("OpenCode record has invalid time")
++    _warn_fields(
++        value,
++        {"created", "completed", "streamed", "ran", "updated", "idle", "viewed", "archived"},
++        ("created",),
++    )
+     for key, item in value.items():
+         if key in {
+             "created",
+@@ -219,6 +241,8 @@ def decode(
+         raise HistoryConflict("OpenCode launch directory is unsupported")
+     try:
+         bundle = _load(raw)
++        if isinstance(bundle, dict):
++            _warn_fields(bundle, {"info", "messages"})
+         info, records = bundle["info"], bundle["messages"]
+         if not isinstance(info, dict) or not isinstance(records, list):
+             raise ValueError
+@@ -228,10 +252,33 @@ def decode(
+             or not _same_cwd(info["location"].get("directory"), cwd)
+         ):
+             raise ValueError
+-        if not isinstance(info.get("projectID"), str) or not info["projectID"]:
++        _warn_fields(
++            info,
++            {
++                "id",
++                "projectID",
++                "location",
++                "time",
++                "parentID",
++                "fork",
++                "revert",
++                "title",
++                "version",
++                "slug",
++            },
++            ("projectID",),
++        )
++        if "projectID" in info and (
++            not isinstance(info["projectID"], str) or not info["projectID"]
++        ):
+             raise ValueError
+-        _times({"time": {"created": info["time"]["created"], "updated": info["time"]["updated"]}})
+-        if info["time"]["updated"] < info["time"]["created"]:
++        times = _times(info)
++        if "updated" not in times:
++            print(
++                "warning: OpenCode read_history: missing optional native field time.updated",
++                file=sys.stderr,
++            )
++        if "updated" in times and "created" in times and times["updated"] < times["created"]:
+             raise ValueError
+         if any(info.get(k) is not None for k in ("parentID", "fork", "revert")):
+             raise HistoryConflict("OpenCode branch or subagent history is not verified")
+@@ -270,7 +317,10 @@ def decode(
+         OSError,
+         RuntimeError,
+     ) as error:
+-        raise HistoryConflict("OpenCode transfer identity or envelope is malformed") from error
++        raise HistoryConflict(
++            "OpenCode read_history requires valid native info.id/location.directory "
++            "and messages envelopes"
++        ) from error
+     stable = next((i for i, record in enumerate(records) if _pending(record)), len(records))
+     records = records[:stable]
+     lines = tuple((_dump(record) + "\n").encode() for record in records)
+@@ -310,8 +360,15 @@ def decode(
+             kind,
+             content,
+             role,
+-            _clock(record["time"]["created"] if milliseconds is record_clock else milliseconds)
+-            if milliseconds is not None
++            _clock(value)
++            if (
++                value := (
++                    record.get("time", {}).get("created")
++                    if milliseconds is record_clock
++                    else milliseconds
++                )
++            )
++            is not None
+             else None,
+         )
+         try:
+@@ -322,6 +379,21 @@ def decode(
+ 
+     for index in range(start, len(records)):
+         record = records[index]
++        _warn_fields(
++            record,
++            {
++                "id",
++                "type",
++                "time",
++                "text",
++                "files",
++                "content",
++                "summary",
++                "recent",
++                "status",
++                "outcome",
++            },
++        )
+ 
+         def loss(reason, count=1):
+             counts[reason] += count
+@@ -341,7 +413,7 @@ def decode(
+             if not isinstance(record.get("text"), str) or not isinstance(
+                 record.get("files", []), list
+             ):
+-                raise HistoryConflict("OpenCode user message is malformed")
++                raise HistoryConflict("OpenCode read_history requires valid native user.text/files")
+             images = []
+             for attachment in record.get("files", []):
+                 if (
+@@ -446,7 +518,7 @@ def decode(
+                         EventKind.TOOL_CALL,
+                         ToolCallContent(call_id, block["name"], state["input"]),
+                         Role.ASSISTANT,
+-                        block["time"]["created"],
++                        block.get("time", {}).get("created"),
+                     )
+                     emit(
+                         index,
+@@ -455,7 +527,7 @@ def decode(
+                         EventKind.TOOL_RESULT,
+                         ToolResultContent(call_id, text, images, state["status"] == "error"),
+                         Role.TOOL,
+-                        block["time"].get("completed"),
++                        block.get("time", {}).get("completed"),
+                     )
+                     loss(
+                         "opencode.private_provider_state",
+diff --git a/works/src/git_harness/harnesses/pi/history.py b/works/src/git_harness/harnesses/pi/history.py
+index e127073d..c6f27408 100644
+--- a/works/src/git_harness/harnesses/pi/history.py
++++ b/works/src/git_harness/harnesses/pi/history.py
+@@ -13,6 +13,7 @@ import hashlib
+ import json
+ import math
+ import re
++import sys
+ import uuid
+ from collections import Counter
+ from dataclasses import dataclass
+@@ -62,6 +63,16 @@ def session_id(value):
+     return value
+ 
+ 
++def _warn_fields(value, known, optional=()):
++    for field in sorted(set(value) - set(known)):
++        print(f"warning: Pi read_history: additional native field {field!a:.80}", file=sys.stderr)
++    for field in optional:
++        if field not in value:
++            print(
++                f"warning: Pi read_history: missing optional native field {field}", file=sys.stderr
++            )
++
++
+ def _entry_id(value):
+     if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{8}", value):
+         raise HistoryConflict("Pi native entry ID is invalid")
+@@ -253,6 +264,10 @@ def decode(
+         lines = lines if raw.endswith(b"\n") else lines[:-1]
+         records = [_load(line) for line in lines]
+         header = records[0]
++        if isinstance(header, dict):
++            for field in ("type", "version", "id", "cwd"):
++                if field not in header:
++                    raise HistoryConflict(f"Pi read_history requires native field session.{field}")
+         if (
+             not isinstance(header, dict)
+             or header.get("type") != "session"
+@@ -265,7 +280,11 @@ def decode(
+             or Path(header["cwd"]).resolve() != cwd.resolve()
+         ):
+             raise ValueError
+-        _time(header.get("timestamp"))
++        _warn_fields(
++            header, {"type", "version", "id", "cwd", "timestamp", "parentSession"}, ("timestamp",)
++        )
++        if header.get("timestamp") is not None:
++            _time(header["timestamp"])
+         if header.get("parentSession") is not None:
+             raise HistoryConflict("Pi cross-session parent history is not verified")
+         indexed, positions = {}, {}
+@@ -275,13 +294,44 @@ def decode(
+                 "compaction",
+             }:
+                 raise ValueError
++            _warn_fields(
++                entry,
++                {
++                    "type",
++                    "id",
++                    "parentId",
++                    "timestamp",
++                    "message",
++                    "summary",
++                    "tokensBefore",
++                    "firstKeptEntryId",
++                    "details",
++                    "fromExtension",
++                    "data",
++                    "customType",
++                    "display",
++                    "provider",
++                    "modelId",
++                    "thinkingLevel",
++                    "label",
++                    "name",
++                    "text",
++                    "info",
++                },
++            )
+             key = _entry_id(entry.get("id"))
+             if key in indexed or "parentId" not in entry:
+                 raise ValueError
+             parent = entry["parentId"]
+             if parent is not None and (not isinstance(parent, str) or parent not in indexed):
+                 raise ValueError
+-            _time(entry.get("timestamp"))
++            if "timestamp" not in entry:
++                print(
++                    "warning: Pi read_history: missing optional native field timestamp",
++                    file=sys.stderr,
++                )
++            elif entry["timestamp"] is not None:
++                _time(entry["timestamp"])
+             indexed[key], positions[key] = entry, position
+         if leaf_id is not None and leaf_id not in indexed:
+             raise ValueError
+@@ -341,8 +391,12 @@ def decode(
+         message = entry.get("message")
+         if not isinstance(message, dict):
+             raise HistoryConflict("Pi message is malformed")
++        for field in ("role", "content"):
++            if field not in message:
++                raise HistoryConflict(f"Pi read_history requires native field message.{field}")
+         role = message.get("role")
+-        _milliseconds(message.get("timestamp"))
++        if "timestamp" in message:
++            _milliseconds(message["timestamp"])
+         if role == "assistant":
+             if not isinstance(message.get("content"), list):
+                 raise HistoryConflict("Pi assistant content is malformed")
+@@ -435,7 +489,7 @@ def decode(
+                 EventKind.COMPACTION,
+                 CompactionContent(entry["summary"]),
+                 None,
+-                entry["timestamp"],
++                entry.get("timestamp"),
+             )
+             loss("pi.compaction_boundary_metadata")
+             continue
+@@ -444,7 +498,25 @@ def decode(
+         if role in _CONTEXT_ROLES:
+             loss("pi.native_context_message")
+             continue
+-        stamp = _milliseconds(message["timestamp"])
++        _warn_fields(
++            message,
++            {
++                "role",
++                "content",
++                "timestamp",
++                "toolCallId",
++                "toolName",
++                "isError",
++                "stopReason",
++                "model",
++                "provider",
++                "api",
++                "usage",
++                "errorMessage",
++            },
++            ("timestamp",),
++        )
++        stamp = _milliseconds(message["timestamp"]) if "timestamp" in message else None
+         loss(
+             "pi.native_metadata",
+             len(
+diff --git a/works/src/git_harness/harnesses/pi/native.py b/works/src/git_harness/harnesses/pi/native.py
+index 19eedf5e..dc66ce05 100644
+--- a/works/src/git_harness/harnesses/pi/native.py
++++ b/works/src/git_harness/harnesses/pi/native.py
+@@ -61,6 +61,10 @@ def package(entry):
+     if not declared.is_relative_to(root) or declared != entry or not entry.is_file():
+         raise ValueError("Pi native entry differs from the installed package")
+     version = metadata.get("version")
++    if "version" not in metadata:
++        print(
++            "warning: Pi discover: missing optional native field package.version", file=sys.stderr
++        )
+     return version if isinstance(version, str) and version and "\0" not in version else None
+ 
+ 
+diff --git a/works/tests/integration/test_sync_command.py b/works/tests/integration/test_sync_command.py
+index 25ecb1d5..75086f2f 100644
+--- a/works/tests/integration/test_sync_command.py
++++ b/works/tests/integration/test_sync_command.py
+@@ -64,6 +64,84 @@ def files(root):
+     }
+ 
+ 
++@pytest.mark.parametrize("harness", ["codex", "claude", "opencode", "pi", "antigravity"])
++def test_native_required_data_error_ends_only_sync_command(
++    context, workspace, monkeypatch, capsys, harness
++):
++    from pathlib import Path
++    from unittest.mock import Mock
++
++    from git_harness.harnesses.antigravity import history as agy
++    from git_harness.harnesses.claude import history as claude
++    from git_harness.harnesses.codex import history as codex
++    from git_harness.harnesses.opencode import history as opencode
++    from git_harness.harnesses.pi import history as pi
++    from tests.unit.test_antigravity_history import SID as AGY_SID
++    from tests.unit.test_antigravity_history import candidate, edited
++
++    fixture = Path(__file__).parents[1] / "fixtures"
++    if harness == "codex":
++        rows = [
++            json.loads(line)
++            for line in (fixture / "codex-0.165.0/legacy.jsonl").read_bytes().splitlines()
++        ]
++        sid, cwd = rows[0]["payload"]["id"], Path(rows[0]["payload"]["cwd"])
++        rows[0]["payload"].pop("id", None)
++        rows[0]["payload"].pop("session_id", None)
++
++        def broken():
++            return codex.decode(b"".join(json.dumps(r).encode() + b"\n" for r in rows), sid, cwd)
++    elif harness == "claude":
++        rows = [
++            json.loads(line)
++            for line in (fixture / "v1/claude-2.1.209.jsonl").read_bytes().splitlines()
++        ]
++        sid, cwd = rows[0]["sessionId"], Path(rows[0]["cwd"])
++        del rows[0]["cwd"]
++
++        def broken():
++            return claude.decode(b"".join(json.dumps(r).encode() + b"\n" for r in rows), sid, cwd)
++    elif harness == "opencode":
++        value = json.loads((fixture / "v1/opencode-2.0.23.json").read_bytes())
++        sid, cwd = value["info"].pop("id"), Path(value["info"]["location"]["directory"])
++
++        def broken():
++            return opencode.decode(json.dumps(value).encode(), sid, cwd, native_version=None)
++    elif harness == "pi":
++        rows = [
++            json.loads(line) for line in (fixture / "v1/pi-0.80.6.jsonl").read_bytes().splitlines()
++        ]
++        sid, cwd = rows[0].pop("id"), Path(rows[0]["cwd"])
++
++        def broken():
++            return pi.decode(
++                b"".join(json.dumps(r).encode() + b"\n" for r in rows),
++                sid,
++                cwd,
++                native_version=None,
++                leaf_id="00000005",
++            )
++    else:
++        data = edited(candidate(), "ALTER TABLE steps DROP COLUMN step_payload")
++
++        def broken():
++            return agy.decode(data, AGY_SID)
++
++    target, source, _ = context
++    registration = target.path.read_bytes()
++    native_files = files(workspace.root / "native")
++    stop = Mock(side_effect=AssertionError("unrelated workers must not be stopped"))
++    monkeypatch.setattr("git_harness.processes.stop_workers", stop)
++    monkeypatch.setattr(source, "read_history", lambda request: broken())
++    assert main(["sync", "--target", str(target.path), "--json"]) == 6
++    captured = capsys.readouterr()
++    assert captured.out == "" and harness.lower() in captured.err.lower()
++    assert target.path.read_bytes() == registration
++    assert files(workspace.root / "native") == native_files
++    stop.assert_not_called()
++    assert psutil.Process().is_running()
++
++
+ def test_json_reports_metadata_without_contents_and_warns_before_transfer(context, capsys):
+     target, _, b = context
+     assert main(["sync", "--target", str(target.path), "--harness", "beta", "--json"]) == 0
+diff --git a/works/tests/unit/test_antigravity_history.py b/works/tests/unit/test_antigravity_history.py
+index 2294a426..6c14a9ea 100644
+--- a/works/tests/unit/test_antigravity_history.py
++++ b/works/tests/unit/test_antigravity_history.py
+@@ -173,7 +173,6 @@ def test_sqlite_failure_keeps_result_name_and_original_cause():
+         ("UPDATE steps SET has_subtrajectory=1 WHERE idx=0", ()),
+         ("UPDATE steps SET step_format=1 WHERE idx=0", ()),
+         ("UPDATE steps SET metadata=? WHERE idx=0", ("not-a-blob",)),
+-        ("ALTER TABLE steps ADD COLUMN unverified TEXT", ()),
+         ("UPDATE trajectory_meta SET cascade_id=?", (TRAJECTORY,)),
+     ],
+ )
+@@ -182,6 +181,49 @@ def test_unverified_storage_identity_schema_or_envelope_is_conflict(sql, args):
+         history.decode(edited(candidate(), sql, args), SID)
+ 
+ 
++def test_native_schema_metadata_is_optional_but_content_and_prefix_are_not(capsys):
++    source = candidate()
++    before = history.decode(source, SID)
++    extra = edited(source, "ALTER TABLE steps ADD COLUMN futureField TEXT")
++    extra = edited(extra, "UPDATE steps SET futureField='PRIVATE_NATIVE_VALUE'")
++    extra = edited(extra, "ALTER TABLE steps DROP COLUMN render_info")
++    extra = edited(extra, "DROP TABLE gen_metadata")
++    assert history.decode(extra, SID).cursor == before.cursor
++    assert history.decode(extra, SID, before.cursor).events == ()
++    with sqlite3.connect(":memory:") as db:
++        db.deserialize(extra)
++        old = db.execute("SELECT step_payload FROM steps WHERE idx=0").fetchone()[0]
++    extra = edited(
++        extra,
++        "UPDATE steps SET step_payload=? WHERE idx=0",
++        (old + wire.text_field(255, "PRIVATE_NATIVE_VALUE"),),
++    )
++    after = history.decode(extra, SID)
++    assert after.events == before.events
++    assert history.decode(extra, SID, after.cursor).events == ()
++    with pytest.raises(HistoryConflict, match="prefix"):
++        history.decode(extra, SID, before.cursor)
++    changed = edited(extra, "UPDATE steps SET metadata=? WHERE idx=0", (b"different",))
++    with pytest.raises(HistoryConflict, match="prefix"):
++        history.decode(changed, SID, after.cursor)
++    populated = edited(source, "UPDATE steps SET render_info=? WHERE idx=0", (b"observed",))
++    sealed = history.decode(populated, SID).cursor
++    removed = edited(populated, "ALTER TABLE steps DROP COLUMN render_info")
++    with pytest.raises(HistoryConflict, match="prefix"):
++        history.decode(removed, SID, sealed)
++    warning = capsys.readouterr()
++    assert not warning.out and "Antigravity read_history" in warning.err
++    assert "futureField" in warning.err and "render_info" in warning.err
++    assert "gen_metadata" in warning.err and "PRIVATE_NATIVE_VALUE" not in warning.err
++    assert "255" in warning.err
++
++
++def test_missing_native_step_payload_is_a_read_command_error():
++    changed = edited(candidate(), "ALTER TABLE steps DROP COLUMN step_payload")
++    with pytest.raises(HistoryConflict, match="requires native field steps.step_payload"):
++        history.decode(changed, SID)
++
++
+ def test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening():
+     raw = edited(
+         candidate(),
+diff --git a/works/tests/unit/test_antigravity_terminal.py b/works/tests/unit/test_antigravity_terminal.py
+index 885a8c1e..3783e019 100644
+--- a/works/tests/unit/test_antigravity_terminal.py
++++ b/works/tests/unit/test_antigravity_terminal.py
+@@ -30,6 +30,21 @@ def test_actual_input_and_draft_are_compared_exactly():
+     assert not terminal.matches(*frame("draft"), (120, 40, 24, 13, 1, 0), DRAFT + "x")
+ 
+ 
++def test_optional_native_status_metadata_warns_but_cannot_supply_missing_send_model(source, capsys):
++    payload = {**source.payload, "futureField": "PRIVATE_NATIVE_VALUE"}
++    payload.pop("version", None)
++    payload.pop("model", None)
++    observed = runtime.observe(payload).session
++    assert observed.session_id == source.payload["conversation_id"]
++    assert "PRIVATE_NATIVE_VALUE" not in observed.history_context
++    with pytest.raises(HistoryConflict, match="selected model"):
++        runtime.selected_model(observed, 1)
++    captured = capsys.readouterr()
++    assert not captured.out and "Antigravity status observation" in captured.err
++    assert "futureField" in captured.err and "version" in captured.err and "model" in captured.err
++    assert "PRIVATE_NATIVE_VALUE" not in captured.err
++
++
+ @pytest.mark.parametrize(
+     "geometry",
+     [(120, 40, 3, 13, 1, 0), (120, 40, 2, 13, 0, 0), (120, 40, 2, 13, 1, 1), (80, 24, 2, 13, 1, 0)],
+diff --git a/works/tests/unit/test_claude_configuration.py b/works/tests/unit/test_claude_configuration.py
+index d9637eab..ff3e9b31 100644
+--- a/works/tests/unit/test_claude_configuration.py
++++ b/works/tests/unit/test_claude_configuration.py
+@@ -139,6 +139,22 @@ def test_unverified_hook_input_refuses_without_authority(payload):
+         hooks.handle(json.dumps(payload).encode())
+ 
+ 
++def test_native_hook_additional_fields_warn_without_acquiring_callback_authority(workspace, capsys):
++    payload = {
++        "hook_event_name": "SessionStart",
++        "session_id": SID,
++        "cwd": str(workspace.work),
++        "futureField": "PRIVATE_NATIVE_VALUE",
++    }
++    assert hooks.handle(json.dumps(payload).encode()) is None
++    del payload["cwd"]
++    with pytest.raises((ValueError, GitHarnessError)):
++        hooks.handle(json.dumps(payload).encode())
++    captured = capsys.readouterr()
++    assert not captured.out and "Claude lifecycle hook" in captured.err
++    assert "futureField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
++
++
+ def test_channel_configuration_preserves_users_and_upgrades_owned_install(workspace):
+     req = request(workspace)
+     path = workspace.work / ".mcp.json"
+diff --git a/works/tests/unit/test_claude_history.py b/works/tests/unit/test_claude_history.py
+index 3d0ffcf0..2f628b27 100644
+--- a/works/tests/unit/test_claude_history.py
++++ b/works/tests/unit/test_claude_history.py
+@@ -23,6 +23,37 @@ def raw(items):
+     return b"".join((json.dumps(item, ensure_ascii=False) + "\n").encode() for item in items)
+ 
+ 
++def test_native_optional_fields_warn_and_keep_the_selected_graph(capsys):
++    items = records()
++    before = decode(raw(items), SID, CWD)
++    for item in items:
++        item.pop("timestamp", None)
++        item["futureField"] = "PRIVATE_NATIVE_VALUE"
++        message = item.get("message", {})
++        if isinstance(message.get("content"), list):
++            for block in message["content"]:
++                block["futureBlockField"] = "PRIVATE_NATIVE_VALUE"
++    data = raw(items)
++    after = decode(data, SID, CWD)
++    assert [e.content for e in after.events] == [e.content for e in before.events]
++    assert all(e.timestamp is None for e in after.events)
++    assert decode(data, SID, CWD, after.cursor).events == ()
++    with pytest.raises(HistoryConflict, match="prefix"):
++        decode(ROOT.read_bytes(), SID, CWD, after.cursor)
++    warning = capsys.readouterr()
++    assert not warning.out and "Claude read_history" in warning.err
++    assert "futureField" in warning.err and "timestamp" in warning.err
++    assert "futureBlockField" in warning.err
++    assert "PRIVATE_NATIVE_VALUE" not in warning.err
++
++
++def test_missing_native_session_is_a_read_command_error():
++    items = records()
++    del items[0]["sessionId"]
++    with pytest.raises(HistoryConflict, match="sessionId and cwd"):
++        decode(raw(items), SID, CWD)
++
++
+ def append_turn(items, parent=None):
+     user, assistant = copy.deepcopy(items[:2])
+     user["uuid"] = "20000000-0000-4000-8000-000000000001"
+diff --git a/works/tests/unit/test_codex_api.py b/works/tests/unit/test_codex_api.py
+index 738c5ea6..4c88a41f 100644
+--- a/works/tests/unit/test_codex_api.py
++++ b/works/tests/unit/test_codex_api.py
+@@ -341,6 +341,34 @@ def test_exact_thread_fields_are_checked_before_loaded_lookup(server, workspace,
+         assert "thread/loaded/list" not in [item["method"] for item in state.calls]
+ 
+ 
++def test_native_duplicate_id_and_release_observations_can_be_absent(workspace, capsys):
++    native = object.__new__(api.Client)
++    row = {
++        "id": SID,
++        "cwd": str(workspace.work),
++        "status": {"type": "idle"},
++        "canAcceptDirectInput": True,
++        "ephemeral": False,
++        "parentThreadId": None,
++        "futureField": "PRIVATE_NATIVE_VALUE",
++    }
++    native._request = lambda method, params: {"thread": row}
++    native._loaded = lambda: ((SID,), None)
++    native._current = lambda: None
++    result = native.thread(SID, workspace.work)
++    assert result.session_id == SID and result.client_version is None and result.path is None
++    row["sessionId"] = "01900000-0000-7000-8000-000000000002"
++    with pytest.raises(api.APIError, match="unverified"):
++        native.thread(SID, workspace.work)
++    del row["cwd"]
++    with pytest.raises(api.APIError, match="requires native field cwd"):
++        native.thread(SID, workspace.work)
++    captured = capsys.readouterr()
++    assert not captured.out and "Codex thread/read" in captured.err
++    assert "sessionId" in captured.err and "cliVersion" in captured.err
++    assert "futureField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
++
++
+ def test_peer_identity_mismatch_refuses_before_native_rpc(server, workspace, monkeypatch):
+     with server() as (path, backend, state):
+         monkeypatch.setattr(
+diff --git a/works/tests/unit/test_codex_history.py b/works/tests/unit/test_codex_history.py
+index 1e27475a..53615850 100644
+--- a/works/tests/unit/test_codex_history.py
++++ b/works/tests/unit/test_codex_history.py
+@@ -36,6 +36,38 @@ def pack(records):
+     return ("\n".join(json.dumps(record) for record in records) + "\n").encode()
+ 
+ 
++def test_native_extra_and_missing_timestamp_warn_without_losing_history(capsys):
++    raw, sid, cwd = load("legacy.jsonl")
++    before = decode(raw, sid, cwd)
++    records = [json.loads(line) for line in raw.splitlines()]
++    for record in records:
++        record.pop("timestamp", None)
++        record["futureField"] = "PRIVATE_NATIVE_VALUE"
++        if record["type"] != "session_meta":
++            record["payload"]["futurePayloadField"] = "PRIVATE_NATIVE_VALUE"
++    changed = pack(records)
++    after = decode(changed, sid, cwd)
++    assert [e.content for e in after.events] == [e.content for e in before.events]
++    assert all(e.timestamp is None for e in after.events)
++    assert decode(changed, sid, cwd, after.cursor).events == ()
++    with pytest.raises(HistoryConflict, match="prefix"):
++        decode(raw, sid, cwd, after.cursor)
++    warning = capsys.readouterr()
++    assert not warning.out and "Codex read_history" in warning.err
++    assert "futureField" in warning.err and "timestamp" in warning.err
++    assert "futurePayloadField" in warning.err
++    assert "PRIVATE_NATIVE_VALUE" not in warning.err
++
++
++def test_missing_native_recipient_id_is_a_read_command_error():
++    raw, sid, cwd = load("legacy.jsonl")
++    records = [json.loads(line) for line in raw.splitlines()]
++    records[0]["payload"].pop("id", None)
++    records[0]["payload"].pop("session_id", None)
++    with pytest.raises(HistoryConflict, match="requires native field session_meta.id/session_id"):
++        decode(pack(records), sid, cwd)
++
++
+ def event(content, kind=EventKind.MESSAGE, role=Role.USER, index=0, timestamp=WHEN):
+     return PortableEvent(
+         str(index), Provenance("fake", "source", index), kind, content, role, timestamp
+diff --git a/works/tests/unit/test_opencode_api.py b/works/tests/unit/test_opencode_api.py
+index 46208b87..2e8523cc 100644
+--- a/works/tests/unit/test_opencode_api.py
++++ b/works/tests/unit/test_opencode_api.py
+@@ -24,6 +24,17 @@ from git_harness.history import HistoryConflict
+ from tests.support.clock import FakeClock
+ 
+ 
++def test_native_extra_envelope_fields_warn_but_missing_data_is_an_error(capsys):
++    data = {"id": SID}
++    assert api._data({"data": data, "futureField": "PRIVATE_NATIVE_VALUE"}) is data
++    with pytest.raises(APIError, match="requires native field data"):
++        api._data({"futureField": "PRIVATE_NATIVE_VALUE"})
++    captured = capsys.readouterr()
++    assert not captured.out and "OpenCode API response" in captured.err
++    assert "futureField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
++    assert "requires native field data" in captured.err
++
++
+ def history_request():
+     from git_harness.activation import (
+         ActivationKey,
+@@ -420,6 +431,27 @@ def test_matching_acknowledgement_is_admitted_once_with_queue_body():
+         assert state["info_count"] == 2
+ 
+ 
++def test_queue_receipt_timestamp_is_optional_but_admission_identity_is_not(capsys):
++    with server() as (state, client):
++        path = "/api/session/" + SID + "/prompt"
++        receipt = {
++            "id": "msg_11111111111141118111111111111111",
++            "sessionID": SID,
++            "type": "user",
++            "delivery": "queue",
++            "payload": {"text": "hello"},
++            "futureField": "PRIVATE_NATIVE_VALUE",
++        }
++        state["overrides"]["POST", path] = (200, {"data": receipt})
++        assert client.queue(SID, CWD, "hello", 1).status == DeliveryStatus.ACCEPTED
++        del receipt["sessionID"]
++        assert client.queue(SID, CWD, "hello", 1).status == DeliveryStatus.UNCERTAIN
++        assert sum(row[0] == "POST" for row in state["requests"]) == 2
++    captured = capsys.readouterr()
++    assert not captured.out and "OpenCode queue" in captured.err and "time" in captured.err
++    assert "futureField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
++
++
+ @pytest.mark.parametrize(
+     "reply", [b'{"data":{}}', b'{"data":null}', b'{"data":{},"data":{}}', b"{", b"\xff"]
+ )
+diff --git a/works/tests/unit/test_opencode_history.py b/works/tests/unit/test_opencode_history.py
+index f07c4257..fb343a47 100644
+--- a/works/tests/unit/test_opencode_history.py
++++ b/works/tests/unit/test_opencode_history.py
+@@ -33,6 +33,35 @@ def read(value, cursor=None):
+     return decode(raw(value), SID, CWD, native_version=VERSION, cursor=cursor)
+ 
+ 
++def test_native_optional_fields_warn_and_keep_required_messages(capsys):
++    value = json.loads(FIXTURE.read_text())
++    before = read(value)
++    value["futureBundleField"] = "PRIVATE_NATIVE_VALUE"
++    value["info"].pop("projectID")
++    value["info"]["time"].pop("updated")
++    for record in value["messages"]:
++        record["futureField"] = "PRIVATE_NATIVE_VALUE"
++        record["time"].pop("created", None)
++    after = read(value)
++    assert [e.content for e in after.events] == [e.content for e in before.events]
++    assert read(value, after.cursor).events == ()
++    value["messages"][0]["futureField"] = "CHANGED"
++    with pytest.raises(HistoryConflict, match="prefix"):
++        read(value, after.cursor)
++    warning = capsys.readouterr()
++    assert not warning.out and "OpenCode read_history" in warning.err
++    assert "futureField" in warning.err and "projectID" in warning.err
++    assert "futureBundleField" in warning.err
++    assert "created" in warning.err and "PRIVATE_NATIVE_VALUE" not in warning.err
++
++
++def test_missing_native_location_is_a_read_command_error():
++    value = json.loads(FIXTURE.read_text())
++    del value["info"]["location"]
++    with pytest.raises(HistoryConflict, match="info.id/location.directory"):
++        read(value)
++
++
+ @pytest.fixture
+ def data():
+     return json.loads(FIXTURE.read_bytes())
+diff --git a/works/tests/unit/test_pi_history.py b/works/tests/unit/test_pi_history.py
+index ff74157b..3d4b06eb 100644
+--- a/works/tests/unit/test_pi_history.py
++++ b/works/tests/unit/test_pi_history.py
+@@ -36,6 +36,36 @@ def read(records, leaf="00000005", cursor=None):
+     )
+ 
+ 
++def test_native_optional_fields_warn_and_preserve_lineage(records, capsys):
++    before = read(records)
++    records[0]["futureField"] = "PRIVATE_NATIVE_VALUE"
++    for record in records:
++        record.pop("timestamp", None)
++        if record["type"] != "session":
++            record["futureEntryField"] = "PRIVATE_NATIVE_VALUE"
++        if "message" in record:
++            record["message"].pop("timestamp", None)
++            record["message"]["futureField"] = "PRIVATE_NATIVE_VALUE"
++    after = read(records)
++    assert [e.content for e in after.events] == [e.content for e in before.events]
++    assert all(e.timestamp is None for e in after.events)
++    assert read(records, cursor=after.cursor).events == ()
++    records[0]["futureField"] = "CHANGED"
++    with pytest.raises(HistoryConflict, match="prefix"):
++        read(records, cursor=after.cursor)
++    warning = capsys.readouterr()
++    assert not warning.out and "Pi read_history" in warning.err
++    assert "futureField" in warning.err and "timestamp" in warning.err
++    assert "futureEntryField" in warning.err
++    assert "PRIVATE_NATIVE_VALUE" not in warning.err
++
++
++def test_missing_native_content_is_a_read_command_error(records):
++    del records[1]["message"]["content"]
++    with pytest.raises(HistoryConflict):
++        read(records)
++
++
+ def test_fixture_preserves_text_images_completed_links_and_source_order(records):
+     value = read(records)
+     assert [e.kind for e in value.events] == [
+diff --git a/works/tests/unit/test_pi_native.py b/works/tests/unit/test_pi_native.py
+index 70dd2efd..6869a5de 100644
+--- a/works/tests/unit/test_pi_native.py
++++ b/works/tests/unit/test_pi_native.py
+@@ -109,6 +109,18 @@ def test_changed_sdk_context_is_refused(parent, change):
+         native.verify(context, str(extension))
+ 
+ 
++def test_missing_package_release_warns_without_rejecting_actual_entry(parent, capsys):
++    context, extension, _, _, entry = parent
++    metadata = entry.parent.parent / "package.json"
++    value = json.loads(metadata.read_text())
++    del value["version"]
++    metadata.write_text(json.dumps(value))
++    assert native.package(entry) is None
++    assert native.verify(context, str(extension))[0].pid == context["pid"]
++    captured = capsys.readouterr()
++    assert not captured.out and "Pi discover" in captured.err and "package.version" in captured.err
++
++
+ @pytest.mark.parametrize("change", ["extension", "package"])
+ def test_wrong_package_or_installed_resource_is_refused(parent, change):
+     _, extension, _, _, entry = parent
