@@ -341,6 +341,34 @@ def test_exact_thread_fields_are_checked_before_loaded_lookup(server, workspace,
         assert "thread/loaded/list" not in [item["method"] for item in state.calls]
 
 
+def test_native_duplicate_id_and_release_observations_can_be_absent(workspace, capsys):
+    native = object.__new__(api.Client)
+    row = {
+        "id": SID,
+        "cwd": str(workspace.work),
+        "status": {"type": "idle"},
+        "canAcceptDirectInput": True,
+        "ephemeral": False,
+        "parentThreadId": None,
+        "futureField": "PRIVATE_NATIVE_VALUE",
+    }
+    native._request = lambda method, params: {"thread": row}
+    native._loaded = lambda: ((SID,), None)
+    native._current = lambda: None
+    result = native.thread(SID, workspace.work)
+    assert result.session_id == SID and result.client_version is None and result.path is None
+    row["sessionId"] = "01900000-0000-7000-8000-000000000002"
+    with pytest.raises(api.APIError, match="unverified"):
+        native.thread(SID, workspace.work)
+    del row["cwd"]
+    with pytest.raises(api.APIError, match="requires native field cwd"):
+        native.thread(SID, workspace.work)
+    captured = capsys.readouterr()
+    assert not captured.out and "Codex thread/read" in captured.err
+    assert "sessionId" in captured.err and "cliVersion" in captured.err
+    assert "futureField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
+
+
 def test_peer_identity_mismatch_refuses_before_native_rpc(server, workspace, monkeypatch):
     with server() as (path, backend, state):
         monkeypatch.setattr(

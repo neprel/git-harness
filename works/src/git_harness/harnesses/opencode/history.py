@@ -13,6 +13,7 @@ import hashlib
 import json
 import math
 import re
+import sys
 import uuid
 from collections import Counter
 from dataclasses import dataclass
@@ -93,6 +94,19 @@ def native_id(value, prefix="ses"):
     return value
 
 
+def _warn_fields(value, known, optional=(), *, operation="read_history"):
+    for field in sorted(set(value) - set(known)):
+        print(
+            f"warning: OpenCode {operation}: additional native field {field!a:.80}", file=sys.stderr
+        )
+    for field in optional:
+        if field not in value:
+            print(
+                f"warning: OpenCode {operation}: missing optional native field {field}",
+                file=sys.stderr,
+            )
+
+
 def _clock(value):
     if type(value) is not int or value < 0:
         raise HistoryConflict("OpenCode time must be a nonnegative integer")
@@ -108,8 +122,16 @@ def _clock(value):
 
 def _times(record):
     value = record.get("time")
-    if not isinstance(value, dict) or "created" not in value:
+    if value is None and "time" not in record:
+        print("warning: OpenCode read_history: missing optional native field time", file=sys.stderr)
+        return {}
+    if not isinstance(value, dict):
         raise HistoryConflict("OpenCode record has invalid time")
+    _warn_fields(
+        value,
+        {"created", "completed", "streamed", "ran", "updated", "idle", "viewed", "archived"},
+        ("created",),
+    )
     for key, item in value.items():
         if key in {
             "created",
@@ -219,6 +241,8 @@ def decode(
         raise HistoryConflict("OpenCode launch directory is unsupported")
     try:
         bundle = _load(raw)
+        if isinstance(bundle, dict):
+            _warn_fields(bundle, {"info", "messages"})
         info, records = bundle["info"], bundle["messages"]
         if not isinstance(info, dict) or not isinstance(records, list):
             raise ValueError
@@ -228,10 +252,33 @@ def decode(
             or not _same_cwd(info["location"].get("directory"), cwd)
         ):
             raise ValueError
-        if not isinstance(info.get("projectID"), str) or not info["projectID"]:
+        _warn_fields(
+            info,
+            {
+                "id",
+                "projectID",
+                "location",
+                "time",
+                "parentID",
+                "fork",
+                "revert",
+                "title",
+                "version",
+                "slug",
+            },
+            ("projectID",),
+        )
+        if "projectID" in info and (
+            not isinstance(info["projectID"], str) or not info["projectID"]
+        ):
             raise ValueError
-        _times({"time": {"created": info["time"]["created"], "updated": info["time"]["updated"]}})
-        if info["time"]["updated"] < info["time"]["created"]:
+        times = _times(info)
+        if "updated" not in times:
+            print(
+                "warning: OpenCode read_history: missing optional native field time.updated",
+                file=sys.stderr,
+            )
+        if "updated" in times and "created" in times and times["updated"] < times["created"]:
             raise ValueError
         if any(info.get(k) is not None for k in ("parentID", "fork", "revert")):
             raise HistoryConflict("OpenCode branch or subagent history is not verified")
@@ -270,7 +317,10 @@ def decode(
         OSError,
         RuntimeError,
     ) as error:
-        raise HistoryConflict("OpenCode transfer identity or envelope is malformed") from error
+        raise HistoryConflict(
+            "OpenCode read_history requires valid native info.id/location.directory "
+            "and messages envelopes"
+        ) from error
     stable = next((i for i, record in enumerate(records) if _pending(record)), len(records))
     records = records[:stable]
     lines = tuple((_dump(record) + "\n").encode() for record in records)
@@ -310,8 +360,15 @@ def decode(
             kind,
             content,
             role,
-            _clock(record["time"]["created"] if milliseconds is record_clock else milliseconds)
-            if milliseconds is not None
+            _clock(value)
+            if (
+                value := (
+                    record.get("time", {}).get("created")
+                    if milliseconds is record_clock
+                    else milliseconds
+                )
+            )
+            is not None
             else None,
         )
         try:
@@ -322,6 +379,21 @@ def decode(
 
     for index in range(start, len(records)):
         record = records[index]
+        _warn_fields(
+            record,
+            {
+                "id",
+                "type",
+                "time",
+                "text",
+                "files",
+                "content",
+                "summary",
+                "recent",
+                "status",
+                "outcome",
+            },
+        )
 
         def loss(reason, count=1):
             counts[reason] += count
@@ -341,7 +413,7 @@ def decode(
             if not isinstance(record.get("text"), str) or not isinstance(
                 record.get("files", []), list
             ):
-                raise HistoryConflict("OpenCode user message is malformed")
+                raise HistoryConflict("OpenCode read_history requires valid native user.text/files")
             images = []
             for attachment in record.get("files", []):
                 if (
@@ -446,7 +518,7 @@ def decode(
                         EventKind.TOOL_CALL,
                         ToolCallContent(call_id, block["name"], state["input"]),
                         Role.ASSISTANT,
-                        block["time"]["created"],
+                        block.get("time", {}).get("created"),
                     )
                     emit(
                         index,
@@ -455,7 +527,7 @@ def decode(
                         EventKind.TOOL_RESULT,
                         ToolResultContent(call_id, text, images, state["status"] == "error"),
                         Role.TOOL,
-                        block["time"].get("completed"),
+                        block.get("time", {}).get("completed"),
                     )
                     loss(
                         "opencode.private_provider_state",

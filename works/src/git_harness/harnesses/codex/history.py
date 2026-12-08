@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sys
 from collections import Counter
 from dataclasses import dataclass
 from datetime import datetime
@@ -43,6 +44,17 @@ FORMATS = {mode: f"codex-{VERSION}-{mode}-v1" for mode in ("legacy", "paginated"
 def release(value):
     """Observed application provenance only, never compatibility authority."""
     return value if isinstance(value, str) and value and "\0" not in value else None
+
+
+def _warn_fields(value, known, optional=(), *, operation="read_history"):
+    for field in sorted(set(value) - set(known)):
+        print(f"warning: Codex {operation}: additional native field {field!a:.80}", file=sys.stderr)
+    for field in optional:
+        if field not in value:
+            print(
+                f"warning: Codex {operation}: missing optional native field {field}",
+                file=sys.stderr,
+            )
 
 
 def _pairs(pairs):
@@ -130,6 +142,33 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
         raise HistoryConflict("Codex rollout contains an invalid envelope")
     first = records[0]
     meta = first["payload"]
+    _warn_fields(
+        meta,
+        {
+            "id",
+            "session_id",
+            "cwd",
+            "timestamp",
+            "history_mode",
+            "history_base",
+            "subagent_history_start_ordinal",
+            "originator",
+            "cli_version",
+            "source",
+            "model_provider",
+            "git",
+            "instructions",
+            "base_instructions",
+            "agent_path",
+            "session_source",
+            "forked_from_id",
+        },
+        ("cli_version", "history_mode"),
+    )
+    if "id" not in meta and "session_id" not in meta:
+        raise HistoryConflict("Codex read_history requires native field session_meta.id/session_id")
+    if "cwd" not in meta:
+        raise HistoryConflict("Codex read_history requires native field session_meta.cwd")
     mode = meta.get("history_mode", "legacy")
     if (
         first.get("type") != "session_meta"
@@ -144,6 +183,7 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
     ):
         raise HistoryConflict("Codex rollout root, version or launch identity is unsupported")
     for index, record in enumerate(records):
+        _warn_fields(record, {"type", "payload", "timestamp", "ordinal"}, ("timestamp",))
         if index and record.get("type") == "session_meta":
             raise HistoryConflict("Codex rollout contains another session root")
         if mode == "paginated" and (
@@ -190,7 +230,7 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
             kind,
             content,
             role,
-            _timestamp(records[index].get("timestamp")),
+            _timestamp(records[index]["timestamp"]) if "timestamp" in records[index] else None,
         )
         try:
             encode_event(event)
@@ -205,6 +245,29 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
 
     for index, record in enumerate(records):
         kind, payload = record.get("type"), record["payload"]
+        if kind != "session_meta":
+            _warn_fields(
+                payload,
+                {
+                    "type",
+                    "message",
+                    "images",
+                    "local_images",
+                    "content",
+                    "role",
+                    "call_id",
+                    "name",
+                    "arguments",
+                    "input",
+                    "output",
+                    "item",
+                    "thread_id",
+                    "replacement_history",
+                    "phase",
+                    "end_turn",
+                    "encrypted_content",
+                },
+            )
         item_type = payload.get("type")
         if kind == "session_meta":
             continue

@@ -36,6 +36,36 @@ def read(records, leaf="00000005", cursor=None):
     )
 
 
+def test_native_optional_fields_warn_and_preserve_lineage(records, capsys):
+    before = read(records)
+    records[0]["futureField"] = "PRIVATE_NATIVE_VALUE"
+    for record in records:
+        record.pop("timestamp", None)
+        if record["type"] != "session":
+            record["futureEntryField"] = "PRIVATE_NATIVE_VALUE"
+        if "message" in record:
+            record["message"].pop("timestamp", None)
+            record["message"]["futureField"] = "PRIVATE_NATIVE_VALUE"
+    after = read(records)
+    assert [e.content for e in after.events] == [e.content for e in before.events]
+    assert all(e.timestamp is None for e in after.events)
+    assert read(records, cursor=after.cursor).events == ()
+    records[0]["futureField"] = "CHANGED"
+    with pytest.raises(HistoryConflict, match="prefix"):
+        read(records, cursor=after.cursor)
+    warning = capsys.readouterr()
+    assert not warning.out and "Pi read_history" in warning.err
+    assert "futureField" in warning.err and "timestamp" in warning.err
+    assert "futureEntryField" in warning.err
+    assert "PRIVATE_NATIVE_VALUE" not in warning.err
+
+
+def test_missing_native_content_is_a_read_command_error(records):
+    del records[1]["message"]["content"]
+    with pytest.raises(HistoryConflict):
+        read(records)
+
+
 def test_fixture_preserves_text_images_completed_links_and_source_order(records):
     value = read(records)
     assert [e.kind for e in value.events] == [

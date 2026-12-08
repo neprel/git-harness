@@ -13,6 +13,7 @@ import hashlib
 import json
 import math
 import re
+import sys
 import uuid
 from collections import Counter
 from dataclasses import dataclass
@@ -73,6 +74,19 @@ def _dump(value):
 
 def release(value):
     return value if isinstance(value, str) and value and "\0" not in value else None
+
+
+def _warn_fields(value, known, optional=(), *, operation="read_history"):
+    for field in sorted(set(value) - set(known)):
+        print(
+            f"warning: Claude {operation}: additional native field {field!a:.80}", file=sys.stderr
+        )
+    for field in optional:
+        if field not in value:
+            print(
+                f"warning: Claude {operation}: missing optional native field {field}",
+                file=sys.stderr,
+            )
 
 
 def _channel_user(record):
@@ -204,7 +218,9 @@ def _all(raw, native_id, cwd, *, legacy=False):
         if conversation and (
             record.get("sessionId") != native_id or not _same_cwd(record.get("cwd"), cwd)
         ):
-            raise HistoryConflict("Claude history launch identity is unsupported")
+            raise HistoryConflict(
+                "Claude read_history requires matching native fields sessionId and cwd"
+            )
         if "uuid" in record:
             key = session_id(record["uuid"])
             if key in by_uuid:
@@ -309,7 +325,39 @@ def _all(raw, native_id, cwd, *, legacy=False):
         if not _conversation(record, legacy):
             loss(index, "claude.native_metadata")
             continue
+        _warn_fields(
+            record,
+            {
+                "type",
+                "uuid",
+                "parentUuid",
+                "sessionId",
+                "cwd",
+                "timestamp",
+                "message",
+                "version",
+                "isMeta",
+                "isSidechain",
+                "isCompactSummary",
+                "isVisibleInTranscriptOnly",
+                "userType",
+                "requestId",
+                "slug",
+                "gitBranch",
+                "permissionMode",
+                "toolUseResult",
+                "sourceToolAssistantUUID",
+                "isApiErrorMessage",
+                "isSnapshot",
+                "agentId",
+            },
+            ("timestamp",),
+        )
         message = record["message"]
+        _warn_fields(
+            message,
+            {"role", "content", "model", "id", "type", "stop_reason", "stop_sequence", "usage"},
+        )
         if record.get("type") == "assistant" and message.get("model") == "<synthetic>":
             loss(index, "claude.synthetic_message")
             continue
@@ -337,6 +385,23 @@ def _all(raw, native_id, cwd, *, legacy=False):
         for block_index, block in enumerate(blocks):
             if not isinstance(block, dict):
                 raise HistoryConflict("Claude message block is malformed")
+            _warn_fields(
+                block,
+                {
+                    "type",
+                    "text",
+                    "source",
+                    "id",
+                    "name",
+                    "input",
+                    "tool_use_id",
+                    "content",
+                    "is_error",
+                    "thinking",
+                    "signature",
+                    "data",
+                },
+            )
             kind = block.get("type")
             if kind == "text":
                 emit(index, block_index, EventKind.MESSAGE, MessageContent(block.get("text")), role)

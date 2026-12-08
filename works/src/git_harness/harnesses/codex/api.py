@@ -23,7 +23,7 @@ from pathlib import Path
 from ... import __version__
 from ...processes import ProcessIdentity
 from ...session import process_alive
-from .history import _json, release, session_id
+from .history import _json, _warn_fields, release, session_id
 
 LIMIT = 1024 * 1024
 
@@ -117,6 +117,12 @@ class Client:
                 },
             )
             agent = result.get("userAgent")
+            _warn_fields(
+                result,
+                {"userAgent", "codexHome", "platformFamily", "platformOs"},
+                ("userAgent",),
+                operation="initialize",
+            )
             version = (
                 agent.split("/", 1)[1].split() if isinstance(agent, str) and "/" in agent else []
             )
@@ -308,6 +314,34 @@ class Client:
         row = result.get("thread")
         if not isinstance(row, dict):
             raise APIError("Codex RPC thread metadata is absent")
+        _warn_fields(
+            row,
+            {
+                "id",
+                "sessionId",
+                "cwd",
+                "path",
+                "status",
+                "canAcceptDirectInput",
+                "ephemeral",
+                "parentThreadId",
+                "cliVersion",
+                "preview",
+                "modelProvider",
+                "createdAt",
+                "updatedAt",
+                "turns",
+                "source",
+                "gitInfo",
+                "name",
+            },
+            ("sessionId", "path", "cliVersion"),
+            operation="thread/read",
+        )
+        for field in ("id", "cwd", "status", "canAcceptDirectInput", "ephemeral", "parentThreadId"):
+            if field not in row:
+                print(f"error: Codex thread/read requires native field {field}", file=sys.stderr)
+                raise APIError(f"Codex thread/read requires native field {field}")
         status = row.get("status")
         flags = status.get("activeFlags", []) if isinstance(status, dict) else None
         path, parent = row.get("path"), row.get("parentThreadId")
@@ -315,7 +349,7 @@ class Client:
         native_path = _path(path) if path is not None else None
         if (
             row.get("id") != identifier
-            or row.get("sessionId") != identifier
+            or row.get("sessionId", identifier) != identifier
             or native_cwd != cwd.resolve()
             or not isinstance(status, dict)
             or not isinstance(status.get("type"), str)
@@ -411,7 +445,15 @@ class Client:
             result = self._request("thread/queue/add", params)
             receipt = result.get("queuedSubmission")
             if not isinstance(receipt, dict):
+                print("error: Codex queue requires native field queuedSubmission", file=sys.stderr)
                 raise APIError("Codex queue receipt is absent")
+            for field in ("input", "id", "clientUserMessageId"):
+                if field not in receipt:
+                    print(
+                        f"error: Codex queue requires native field queuedSubmission.{field}",
+                        file=sys.stderr,
+                    )
+                    raise APIError("Codex queue receipt is incomplete")
             inputs = receipt.get("input")
             if inputs != params["input"]:
                 raise APIError("Codex queue receipt input differs")

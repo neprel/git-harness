@@ -6,6 +6,15 @@ contracts on Linux/macOS. The [mode table](../README.md#five-harnesses-explicit-
 is not an application-release or CPU allowlist. Native test environments and
 actual verification evidence are described in [testing](testing.md).
 
+Native formats may add fields or omit optional observations. Git Harness keeps
+usable results and writes warnings to stderr identifying the harness, operation
+and field, without printing its value. JSON output remains on stdout. Missing
+timestamps or diagnostic release information do not invent replacement values.
+If required recipient, owner or conversation data cannot be verified, only the
+requested command fails with an error. The native session and unrelated workers
+remain running. Existing history-prefix, delivery and callback-authority checks
+still apply; an uncertain admission never permits an automatic retry.
+
 `git-harness prime` prints Markdown with all ten commands, default target `.`,
 foreground/background workers and sender/reply examples. It is under 200 words
 and makes no model calls or filesystem changes. Its primary Markdown remains on

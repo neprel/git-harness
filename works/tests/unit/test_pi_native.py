@@ -109,6 +109,18 @@ def test_changed_sdk_context_is_refused(parent, change):
         native.verify(context, str(extension))
 
 
+def test_missing_package_release_warns_without_rejecting_actual_entry(parent, capsys):
+    context, extension, _, _, entry = parent
+    metadata = entry.parent.parent / "package.json"
+    value = json.loads(metadata.read_text())
+    del value["version"]
+    metadata.write_text(json.dumps(value))
+    assert native.package(entry) is None
+    assert native.verify(context, str(extension))[0].pid == context["pid"]
+    captured = capsys.readouterr()
+    assert not captured.out and "Pi discover" in captured.err and "package.version" in captured.err
+
+
 @pytest.mark.parametrize("change", ["extension", "package"])
 def test_wrong_package_or_installed_resource_is_refused(parent, change):
     _, extension, _, _, entry = parent

@@ -24,6 +24,17 @@ from git_harness.history import HistoryConflict
 from tests.support.clock import FakeClock
 
 
+def test_native_extra_envelope_fields_warn_but_missing_data_is_an_error(capsys):
+    data = {"id": SID}
+    assert api._data({"data": data, "futureField": "PRIVATE_NATIVE_VALUE"}) is data
+    with pytest.raises(APIError, match="requires native field data"):
+        api._data({"futureField": "PRIVATE_NATIVE_VALUE"})
+    captured = capsys.readouterr()
+    assert not captured.out and "OpenCode API response" in captured.err
+    assert "futureField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
+    assert "requires native field data" in captured.err
+
+
 def history_request():
     from git_harness.activation import (
         ActivationKey,
@@ -418,6 +429,27 @@ def test_matching_acknowledgement_is_admitted_once_with_queue_body():
         posts = [row for row in state["requests"] if row[0] == "POST"]
         assert len(posts) == 1 and posts[0][2] == {"text": "hello", "delivery": "queue"}
         assert state["info_count"] == 2
+
+
+def test_queue_receipt_timestamp_is_optional_but_admission_identity_is_not(capsys):
+    with server() as (state, client):
+        path = "/api/session/" + SID + "/prompt"
+        receipt = {
+            "id": "msg_11111111111141118111111111111111",
+            "sessionID": SID,
+            "type": "user",
+            "delivery": "queue",
+            "payload": {"text": "hello"},
+            "futureField": "PRIVATE_NATIVE_VALUE",
+        }
+        state["overrides"]["POST", path] = (200, {"data": receipt})
+        assert client.queue(SID, CWD, "hello", 1).status == DeliveryStatus.ACCEPTED
+        del receipt["sessionID"]
+        assert client.queue(SID, CWD, "hello", 1).status == DeliveryStatus.UNCERTAIN
+        assert sum(row[0] == "POST" for row in state["requests"]) == 2
+    captured = capsys.readouterr()
+    assert not captured.out and "OpenCode queue" in captured.err and "time" in captured.err
+    assert "futureField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
 
 
 @pytest.mark.parametrize(

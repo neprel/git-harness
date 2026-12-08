@@ -12,6 +12,7 @@ import http.client
 import ipaddress
 import math
 import socket
+import sys
 import threading
 import time
 from contextlib import suppress
@@ -21,7 +22,7 @@ from urllib.parse import urlsplit
 
 from ...delivery import DeliveryResult, DeliveryStatus
 from ...history import HistoryConflict
-from .history import _clock, _dump, _load, _same_cwd, decode, native_id
+from .history import _clock, _dump, _load, _same_cwd, _warn_fields, decode, native_id
 
 _MAX_RESPONSE = 32 * 1024 * 1024
 
@@ -99,8 +100,10 @@ def _remaining(deadline):
 
 
 def _data(value):
-    if not isinstance(value, dict) or set(value) != {"data"}:
-        raise APIError("OpenCode API envelope is malformed")
+    if not isinstance(value, dict) or "data" not in value:
+        print("error: OpenCode API response requires native field data", file=sys.stderr)
+        raise APIError("OpenCode API operation requires native field data")
+    _warn_fields(value, {"data"}, operation="API response")
     return value["data"]
 
 
@@ -212,6 +215,7 @@ class Client:
             or value["pid"] != self.expected_pid
         ):
             raise APIError("OpenCode API peer PID changed")
+        _warn_fields(value, {"pid", "version"}, ("version",), operation="info")
         release = value.get("version")
         return release if isinstance(release, str) and release and "\0" not in release else None
 
@@ -278,6 +282,13 @@ class Client:
                     {"text": text, "delivery": "queue"},
                 )
             )
+            if isinstance(value, dict):
+                for field in ("id", "sessionID", "type", "delivery", "payload"):
+                    if field not in value:
+                        print(
+                            f"error: OpenCode queue requires native field {field}", file=sys.stderr
+                        )
+                        raise APIError("OpenCode queued admission receipt is incomplete")
             if (
                 not isinstance(value, dict)
                 or value.get("sessionID") != session_id
@@ -285,11 +296,21 @@ class Client:
                 or value.get("delivery") != "queue"
                 or not isinstance(value.get("payload"), dict)
                 or value["payload"].get("text") != text
-                or not isinstance(value.get("time"), dict)
             ):
                 raise APIError("OpenCode queued admission is unverified")
+            _warn_fields(
+                value,
+                {"id", "sessionID", "type", "delivery", "payload", "time"},
+                ("time",),
+                operation="queue",
+            )
             native_id(value.get("id"), "msg")
-            _clock(value["time"].get("created"))
+            if "time" in value:
+                if not isinstance(value["time"], dict):
+                    raise APIError("OpenCode queue native field time is malformed")
+                _warn_fields(value["time"], {"created"}, ("created",), operation="queue")
+                if "created" in value["time"]:
+                    _clock(value["time"]["created"])
             self._info(deadline)
         except (APIError, HistoryConflict):
             return DeliveryResult(

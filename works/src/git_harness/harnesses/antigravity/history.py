@@ -13,6 +13,7 @@ import binascii
 import hashlib
 import json
 import sqlite3
+import sys
 from collections import Counter
 from contextlib import closing
 from dataclasses import dataclass
@@ -89,22 +90,78 @@ def _create(db):
     db.execute("CREATE INDEX idx_steps_step_type ON steps(step_type)")
 
 
+def _warn_fields(value, known, optional=(), *, operation="read_history"):
+    for field in sorted(set(value) - set(known)):
+        print(
+            f"warning: Antigravity {operation}: additional native field {field!a:.80}",
+            file=sys.stderr,
+        )
+    for field in optional:
+        if field not in value:
+            print(
+                f"warning: Antigravity {operation}: missing optional native field {field}",
+                file=sys.stderr,
+            )
+
+
 def _schema(db):
+    """Select known columns by name; optional metadata is not schema authority."""
     with closing(sqlite3.connect(":memory:")) as expected:
         _create(expected)
         objects = db.execute(
             "SELECT type,name FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'"
         ).fetchall()
-        if {name for kind, name in objects if kind == "table"} != set(SCHEMA) or any(
-            kind not in ("table", "index") for kind, _ in objects
-        ):
-            raise HistoryConflict("Antigravity database schema is unsupported")
+        tables = {name for kind, name in objects if kind == "table"}
+        required = {
+            "trajectory_meta": {"trajectory_id", "cascade_id"},
+            "steps": {
+                "idx",
+                "step_type",
+                "status",
+                "has_subtrajectory",
+                "step_payload",
+                "step_format",
+            },
+        }
+        for name in sorted(tables - set(SCHEMA)):
+            print(
+                f"warning: Antigravity read_history: additional native table {name!a:.80}",
+                file=sys.stderr,
+            )
+        projection = {}
         for table in SCHEMA:
-            if (
-                db.execute(f'PRAGMA table_info("{table}")').fetchall()
-                != expected.execute(f'PRAGMA table_info("{table}")').fetchall()
-            ):
-                raise HistoryConflict("Antigravity native column declarations changed")
+            if table not in tables:
+                if table in required:
+                    raise HistoryConflict(f"Antigravity read_history requires native table {table}")
+                print(
+                    f"warning: Antigravity read_history: missing optional native table {table}",
+                    file=sys.stderr,
+                )
+                continue
+            columns = {row[1] for row in db.execute(f'PRAGMA table_info("{table}")')}
+            known = [row[1] for row in expected.execute(f'PRAGMA table_info("{table}")')]
+            missing = required.get(table, set()) - columns
+            if missing:
+                raise HistoryConflict(
+                    f"Antigravity read_history requires native field {table}.{sorted(missing)[0]}"
+                )
+            for name in sorted(columns - set(known)):
+                print(
+                    "warning: Antigravity read_history: additional native field "
+                    f"{table}.{name!a:.80}",
+                    file=sys.stderr,
+                )
+            for name in sorted(set(known) - columns):
+                print(
+                    "warning: Antigravity read_history: missing optional native field "
+                    f"{table}.{name}",
+                    file=sys.stderr,
+                )
+            # Fixed known names only, never interpolate an untrusted SQL identifier.
+            projection[table] = ",".join(
+                f'"{name}"' if name in columns else "NULL" for name in known
+            )
+        return projection
 
 
 def _prefix(native_id, trajectory_id, rows):
@@ -334,6 +391,7 @@ def _project_rows(rows, native_id, trajectory):
             losses["antigravity.unsupported_step"] += 1
             continue
         outer = fields(row[9])
+        _warn_fields(dict.fromkeys(n for n, _, _ in outer), {1, 4, payload_fields[row[1]]})
         if one(outer, 1, 0) != row[1] or one(outer, 4, 0) != row[2]:
             raise HistoryConflict("Antigravity row and protobuf envelope disagree")
         payload = fields(one(outer, payload_fields[row[1]], 2))
@@ -501,17 +559,21 @@ def decode(data: bytes, native_id: str, cursor: NativeCursor | None = None) -> S
             db.execute("PRAGMA query_only=ON")
             if db.execute("PRAGMA integrity_check(1)").fetchone() != ("ok",):
                 raise HistoryConflict("Antigravity database integrity failed")
-            _schema(db)
-            identities = db.execute("SELECT * FROM trajectory_meta").fetchall()
+            projection = _schema(db)
+            identities = db.execute(
+                "SELECT " + projection["trajectory_meta"] + " FROM trajectory_meta"
+            ).fetchall()
             if len(identities) != 1 or identities[0][1] != native_id:
                 raise HistoryConflict("Antigravity database identity is ambiguous or changed")
             trajectory_id = session_id(identities[0][0])
             if db.execute("SELECT count(*) FROM steps").fetchone()[0] > MAX_STEPS:
                 raise HistoryConflict("Antigravity database has too many steps")
-            rows = db.execute("SELECT * FROM steps ORDER BY idx").fetchall()
+            rows = db.execute(
+                "SELECT " + projection["steps"] + " FROM steps ORDER BY idx"
+            ).fetchall()
             auxiliary_records = sum(
                 db.execute(f'SELECT count(*) FROM "{table}"').fetchone()[0]
-                for table in SCHEMA
+                for table in projection
                 if table not in ("steps", "trajectory_meta")
             )
     except sqlite3.Error as error:

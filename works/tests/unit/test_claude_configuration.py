@@ -139,6 +139,22 @@ def test_unverified_hook_input_refuses_without_authority(payload):
         hooks.handle(json.dumps(payload).encode())
 
 
+def test_native_hook_additional_fields_warn_without_acquiring_callback_authority(workspace, capsys):
+    payload = {
+        "hook_event_name": "SessionStart",
+        "session_id": SID,
+        "cwd": str(workspace.work),
+        "futureField": "PRIVATE_NATIVE_VALUE",
+    }
+    assert hooks.handle(json.dumps(payload).encode()) is None
+    del payload["cwd"]
+    with pytest.raises((ValueError, GitHarnessError)):
+        hooks.handle(json.dumps(payload).encode())
+    captured = capsys.readouterr()
+    assert not captured.out and "Claude lifecycle hook" in captured.err
+    assert "futureField" in captured.err and "PRIVATE_NATIVE_VALUE" not in captured.err
+
+
 def test_channel_configuration_preserves_users_and_upgrades_owned_install(workspace):
     req = request(workspace)
     path = workspace.work / ".mcp.json"

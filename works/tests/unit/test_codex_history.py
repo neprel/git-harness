@@ -36,6 +36,38 @@ def pack(records):
     return ("\n".join(json.dumps(record) for record in records) + "\n").encode()
 
 
+def test_native_extra_and_missing_timestamp_warn_without_losing_history(capsys):
+    raw, sid, cwd = load("legacy.jsonl")
+    before = decode(raw, sid, cwd)
+    records = [json.loads(line) for line in raw.splitlines()]
+    for record in records:
+        record.pop("timestamp", None)
+        record["futureField"] = "PRIVATE_NATIVE_VALUE"
+        if record["type"] != "session_meta":
+            record["payload"]["futurePayloadField"] = "PRIVATE_NATIVE_VALUE"
+    changed = pack(records)
+    after = decode(changed, sid, cwd)
+    assert [e.content for e in after.events] == [e.content for e in before.events]
+    assert all(e.timestamp is None for e in after.events)
+    assert decode(changed, sid, cwd, after.cursor).events == ()
+    with pytest.raises(HistoryConflict, match="prefix"):
+        decode(raw, sid, cwd, after.cursor)
+    warning = capsys.readouterr()
+    assert not warning.out and "Codex read_history" in warning.err
+    assert "futureField" in warning.err and "timestamp" in warning.err
+    assert "futurePayloadField" in warning.err
+    assert "PRIVATE_NATIVE_VALUE" not in warning.err
+
+
+def test_missing_native_recipient_id_is_a_read_command_error():
+    raw, sid, cwd = load("legacy.jsonl")
+    records = [json.loads(line) for line in raw.splitlines()]
+    records[0]["payload"].pop("id", None)
+    records[0]["payload"].pop("session_id", None)
+    with pytest.raises(HistoryConflict, match="requires native field session_meta.id/session_id"):
+        decode(pack(records), sid, cwd)
+
+
 def event(content, kind=EventKind.MESSAGE, role=Role.USER, index=0, timestamp=WHEN):
     return PortableEvent(
         str(index), Provenance("fake", "source", index), kind, content, role, timestamp

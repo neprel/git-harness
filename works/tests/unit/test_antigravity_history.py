@@ -173,13 +173,55 @@ def test_sqlite_failure_keeps_result_name_and_original_cause():
         ("UPDATE steps SET has_subtrajectory=1 WHERE idx=0", ()),
         ("UPDATE steps SET step_format=1 WHERE idx=0", ()),
         ("UPDATE steps SET metadata=? WHERE idx=0", ("not-a-blob",)),
-        ("ALTER TABLE steps ADD COLUMN unverified TEXT", ()),
         ("UPDATE trajectory_meta SET cascade_id=?", (TRAJECTORY,)),
     ],
 )
 def test_unverified_storage_identity_schema_or_envelope_is_conflict(sql, args):
     with pytest.raises(HistoryConflict):
         history.decode(edited(candidate(), sql, args), SID)
+
+
+def test_native_schema_metadata_is_optional_but_content_and_prefix_are_not(capsys):
+    source = candidate()
+    before = history.decode(source, SID)
+    extra = edited(source, "ALTER TABLE steps ADD COLUMN futureField TEXT")
+    extra = edited(extra, "UPDATE steps SET futureField='PRIVATE_NATIVE_VALUE'")
+    extra = edited(extra, "ALTER TABLE steps DROP COLUMN render_info")
+    extra = edited(extra, "DROP TABLE gen_metadata")
+    assert history.decode(extra, SID).cursor == before.cursor
+    assert history.decode(extra, SID, before.cursor).events == ()
+    with sqlite3.connect(":memory:") as db:
+        db.deserialize(extra)
+        old = db.execute("SELECT step_payload FROM steps WHERE idx=0").fetchone()[0]
+    extra = edited(
+        extra,
+        "UPDATE steps SET step_payload=? WHERE idx=0",
+        (old + wire.text_field(255, "PRIVATE_NATIVE_VALUE"),),
+    )
+    after = history.decode(extra, SID)
+    assert after.events == before.events
+    assert history.decode(extra, SID, after.cursor).events == ()
+    with pytest.raises(HistoryConflict, match="prefix"):
+        history.decode(extra, SID, before.cursor)
+    changed = edited(extra, "UPDATE steps SET metadata=? WHERE idx=0", (b"different",))
+    with pytest.raises(HistoryConflict, match="prefix"):
+        history.decode(changed, SID, after.cursor)
+    populated = edited(source, "UPDATE steps SET render_info=? WHERE idx=0", (b"observed",))
+    sealed = history.decode(populated, SID).cursor
+    removed = edited(populated, "ALTER TABLE steps DROP COLUMN render_info")
+    with pytest.raises(HistoryConflict, match="prefix"):
+        history.decode(removed, SID, sealed)
+    warning = capsys.readouterr()
+    assert not warning.out and "Antigravity read_history" in warning.err
+    assert "futureField" in warning.err and "render_info" in warning.err
+    assert "gen_metadata" in warning.err and "PRIVATE_NATIVE_VALUE" not in warning.err
+    assert "255" in warning.err
+
+
+def test_missing_native_step_payload_is_a_read_command_error():
+    changed = edited(candidate(), "ALTER TABLE steps DROP COLUMN step_payload")
+    with pytest.raises(HistoryConflict, match="requires native field steps.step_payload"):
+        history.decode(changed, SID)
 
 
 def test_unknown_completed_step_is_omitted_with_loss_and_no_private_flattening():

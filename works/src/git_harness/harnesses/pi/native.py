@@ -61,6 +61,10 @@ def package(entry):
     if not declared.is_relative_to(root) or declared != entry or not entry.is_file():
         raise ValueError("Pi native entry differs from the installed package")
     version = metadata.get("version")
+    if "version" not in metadata:
+        print(
+            "warning: Pi discover: missing optional native field package.version", file=sys.stderr
+        )
     return version if isinstance(version, str) and version and "\0" not in version else None
 
 

@@ -33,7 +33,7 @@ from ...session import (
 )
 from ..base import Activity, DiscoverResult, ProbeResult
 from . import native, read_context
-from .history import session_id
+from .history import _warn_fields, session_id
 
 REGISTRATION = "_GIT_HARNESS_ANTIGRAVITY_REGISTRATION"
 MARKER = "# git-harness:managed-antigravity:v1\n"
@@ -161,6 +161,22 @@ def _observe(payload, timeout=1.0):
     try:
         if not isinstance(payload, dict):
             raise HistoryConflict("Antigravity status payload is unverified")
+        _warn_fields(
+            payload,
+            {
+                "cwd",
+                "conversation_id",
+                "session_id",
+                "agent_state",
+                "model",
+                "version",
+                "cost",
+                "context_window",
+                "workspace",
+            },
+            ("version", "model", "agent_state"),
+            operation="status observation",
+        )
         phase = 1
         phase_started = time.monotonic()
         process, cwd, home, environment = parent(payload)

@@ -33,6 +33,35 @@ def read(value, cursor=None):
     return decode(raw(value), SID, CWD, native_version=VERSION, cursor=cursor)
 
 
+def test_native_optional_fields_warn_and_keep_required_messages(capsys):
+    value = json.loads(FIXTURE.read_text())
+    before = read(value)
+    value["futureBundleField"] = "PRIVATE_NATIVE_VALUE"
+    value["info"].pop("projectID")
+    value["info"]["time"].pop("updated")
+    for record in value["messages"]:
+        record["futureField"] = "PRIVATE_NATIVE_VALUE"
+        record["time"].pop("created", None)
+    after = read(value)
+    assert [e.content for e in after.events] == [e.content for e in before.events]
+    assert read(value, after.cursor).events == ()
+    value["messages"][0]["futureField"] = "CHANGED"
+    with pytest.raises(HistoryConflict, match="prefix"):
+        read(value, after.cursor)
+    warning = capsys.readouterr()
+    assert not warning.out and "OpenCode read_history" in warning.err
+    assert "futureField" in warning.err and "projectID" in warning.err
+    assert "futureBundleField" in warning.err
+    assert "created" in warning.err and "PRIVATE_NATIVE_VALUE" not in warning.err
+
+
+def test_missing_native_location_is_a_read_command_error():
+    value = json.loads(FIXTURE.read_text())
+    del value["info"]["location"]
+    with pytest.raises(HistoryConflict, match="info.id/location.directory"):
+        read(value)
+
+
 @pytest.fixture
 def data():
     return json.loads(FIXTURE.read_bytes())

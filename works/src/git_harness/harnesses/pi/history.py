@@ -13,6 +13,7 @@ import hashlib
 import json
 import math
 import re
+import sys
 import uuid
 from collections import Counter
 from dataclasses import dataclass
@@ -60,6 +61,16 @@ def session_id(value):
     except (ValueError, AttributeError) as error:
         raise HistoryConflict("Pi native session ID must be a canonical UUID") from error
     return value
+
+
+def _warn_fields(value, known, optional=()):
+    for field in sorted(set(value) - set(known)):
+        print(f"warning: Pi read_history: additional native field {field!a:.80}", file=sys.stderr)
+    for field in optional:
+        if field not in value:
+            print(
+                f"warning: Pi read_history: missing optional native field {field}", file=sys.stderr
+            )
 
 
 def _entry_id(value):
@@ -253,6 +264,10 @@ def decode(
         lines = lines if raw.endswith(b"\n") else lines[:-1]
         records = [_load(line) for line in lines]
         header = records[0]
+        if isinstance(header, dict):
+            for field in ("type", "version", "id", "cwd"):
+                if field not in header:
+                    raise HistoryConflict(f"Pi read_history requires native field session.{field}")
         if (
             not isinstance(header, dict)
             or header.get("type") != "session"
@@ -265,7 +280,11 @@ def decode(
             or Path(header["cwd"]).resolve() != cwd.resolve()
         ):
             raise ValueError
-        _time(header.get("timestamp"))
+        _warn_fields(
+            header, {"type", "version", "id", "cwd", "timestamp", "parentSession"}, ("timestamp",)
+        )
+        if header.get("timestamp") is not None:
+            _time(header["timestamp"])
         if header.get("parentSession") is not None:
             raise HistoryConflict("Pi cross-session parent history is not verified")
         indexed, positions = {}, {}
@@ -275,13 +294,44 @@ def decode(
                 "compaction",
             }:
                 raise ValueError
+            _warn_fields(
+                entry,
+                {
+                    "type",
+                    "id",
+                    "parentId",
+                    "timestamp",
+                    "message",
+                    "summary",
+                    "tokensBefore",
+                    "firstKeptEntryId",
+                    "details",
+                    "fromExtension",
+                    "data",
+                    "customType",
+                    "display",
+                    "provider",
+                    "modelId",
+                    "thinkingLevel",
+                    "label",
+                    "name",
+                    "text",
+                    "info",
+                },
+            )
             key = _entry_id(entry.get("id"))
             if key in indexed or "parentId" not in entry:
                 raise ValueError
             parent = entry["parentId"]
             if parent is not None and (not isinstance(parent, str) or parent not in indexed):
                 raise ValueError
-            _time(entry.get("timestamp"))
+            if "timestamp" not in entry:
+                print(
+                    "warning: Pi read_history: missing optional native field timestamp",
+                    file=sys.stderr,
+                )
+            elif entry["timestamp"] is not None:
+                _time(entry["timestamp"])
             indexed[key], positions[key] = entry, position
         if leaf_id is not None and leaf_id not in indexed:
             raise ValueError
@@ -341,8 +391,12 @@ def decode(
         message = entry.get("message")
         if not isinstance(message, dict):
             raise HistoryConflict("Pi message is malformed")
+        for field in ("role", "content"):
+            if field not in message:
+                raise HistoryConflict(f"Pi read_history requires native field message.{field}")
         role = message.get("role")
-        _milliseconds(message.get("timestamp"))
+        if "timestamp" in message:
+            _milliseconds(message["timestamp"])
         if role == "assistant":
             if not isinstance(message.get("content"), list):
                 raise HistoryConflict("Pi assistant content is malformed")
@@ -435,7 +489,7 @@ def decode(
                 EventKind.COMPACTION,
                 CompactionContent(entry["summary"]),
                 None,
-                entry["timestamp"],
+                entry.get("timestamp"),
             )
             loss("pi.compaction_boundary_metadata")
             continue
@@ -444,7 +498,25 @@ def decode(
         if role in _CONTEXT_ROLES:
             loss("pi.native_context_message")
             continue
-        stamp = _milliseconds(message["timestamp"])
+        _warn_fields(
+            message,
+            {
+                "role",
+                "content",
+                "timestamp",
+                "toolCallId",
+                "toolName",
+                "isError",
+                "stopReason",
+                "model",
+                "provider",
+                "api",
+                "usage",
+                "errorMessage",
+            },
+            ("timestamp",),
+        )
+        stamp = _milliseconds(message["timestamp"]) if "timestamp" in message else None
         loss(
             "pi.native_metadata",
             len(

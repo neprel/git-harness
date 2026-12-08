@@ -23,6 +23,37 @@ def raw(items):
     return b"".join((json.dumps(item, ensure_ascii=False) + "\n").encode() for item in items)
 
 
+def test_native_optional_fields_warn_and_keep_the_selected_graph(capsys):
+    items = records()
+    before = decode(raw(items), SID, CWD)
+    for item in items:
+        item.pop("timestamp", None)
+        item["futureField"] = "PRIVATE_NATIVE_VALUE"
+        message = item.get("message", {})
+        if isinstance(message.get("content"), list):
+            for block in message["content"]:
+                block["futureBlockField"] = "PRIVATE_NATIVE_VALUE"
+    data = raw(items)
+    after = decode(data, SID, CWD)
+    assert [e.content for e in after.events] == [e.content for e in before.events]
+    assert all(e.timestamp is None for e in after.events)
+    assert decode(data, SID, CWD, after.cursor).events == ()
+    with pytest.raises(HistoryConflict, match="prefix"):
+        decode(ROOT.read_bytes(), SID, CWD, after.cursor)
+    warning = capsys.readouterr()
+    assert not warning.out and "Claude read_history" in warning.err
+    assert "futureField" in warning.err and "timestamp" in warning.err
+    assert "futureBlockField" in warning.err
+    assert "PRIVATE_NATIVE_VALUE" not in warning.err
+
+
+def test_missing_native_session_is_a_read_command_error():
+    items = records()
+    del items[0]["sessionId"]
+    with pytest.raises(HistoryConflict, match="sessionId and cwd"):
+        decode(raw(items), SID, CWD)
+
+
 def append_turn(items, parent=None):
     user, assistant = copy.deepcopy(items[:2])
     user["uuid"] = "20000000-0000-4000-8000-000000000001"

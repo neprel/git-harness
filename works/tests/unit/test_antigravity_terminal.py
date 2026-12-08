@@ -30,6 +30,21 @@ def test_actual_input_and_draft_are_compared_exactly():
     assert not terminal.matches(*frame("draft"), (120, 40, 24, 13, 1, 0), DRAFT + "x")
 
 
+def test_optional_native_status_metadata_warns_but_cannot_supply_missing_send_model(source, capsys):
+    payload = {**source.payload, "futureField": "PRIVATE_NATIVE_VALUE"}
+    payload.pop("version", None)
+    payload.pop("model", None)
+    observed = runtime.observe(payload).session
+    assert observed.session_id == source.payload["conversation_id"]
+    assert "PRIVATE_NATIVE_VALUE" not in observed.history_context
+    with pytest.raises(HistoryConflict, match="selected model"):
+        runtime.selected_model(observed, 1)
+    captured = capsys.readouterr()
+    assert not captured.out and "Antigravity status observation" in captured.err
+    assert "futureField" in captured.err and "version" in captured.err and "model" in captured.err
+    assert "PRIVATE_NATIVE_VALUE" not in captured.err
+
+
 @pytest.mark.parametrize(
     "geometry",
     [(120, 40, 3, 13, 1, 0), (120, 40, 2, 13, 0, 0), (120, 40, 2, 13, 1, 1), (80, 24, 2, 13, 1, 0)],

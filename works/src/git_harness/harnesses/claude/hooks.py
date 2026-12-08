@@ -5,7 +5,7 @@ import sys
 from ...activation import Budget
 from ...errors import GitHarnessError
 from . import channel, channel_binding, supervisor
-from .history import _json, session_id
+from .history import _json, _warn_fields, session_id
 from .read_context import _path
 
 
@@ -18,6 +18,21 @@ def handle(raw):
         "SessionEnd",
     }:
         raise ValueError("Claude hook event is unverified")
+    _warn_fields(
+        payload,
+        {
+            "hook_event_name",
+            "session_id",
+            "cwd",
+            "transcript_path",
+            "permission_mode",
+            "model",
+            "agent_type",
+            "source",
+            "reason",
+        },
+        operation="lifecycle hook",
+    )
     sid = session_id(payload.get("session_id"))
     cwd = _path(payload.get("cwd"))
     if payload["hook_event_name"] == "SessionEnd":

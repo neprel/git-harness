@@ -64,6 +64,84 @@ def files(root):
     }
 
 
+@pytest.mark.parametrize("harness", ["codex", "claude", "opencode", "pi", "antigravity"])
+def test_native_required_data_error_ends_only_sync_command(
+    context, workspace, monkeypatch, capsys, harness
+):
+    from pathlib import Path
+    from unittest.mock import Mock
+
+    from git_harness.harnesses.antigravity import history as agy
+    from git_harness.harnesses.claude import history as claude
+    from git_harness.harnesses.codex import history as codex
+    from git_harness.harnesses.opencode import history as opencode
+    from git_harness.harnesses.pi import history as pi
+    from tests.unit.test_antigravity_history import SID as AGY_SID
+    from tests.unit.test_antigravity_history import candidate, edited
+
+    fixture = Path(__file__).parents[1] / "fixtures"
+    if harness == "codex":
+        rows = [
+            json.loads(line)
+            for line in (fixture / "codex-0.165.0/legacy.jsonl").read_bytes().splitlines()
+        ]
+        sid, cwd = rows[0]["payload"]["id"], Path(rows[0]["payload"]["cwd"])
+        rows[0]["payload"].pop("id", None)
+        rows[0]["payload"].pop("session_id", None)
+
+        def broken():
+            return codex.decode(b"".join(json.dumps(r).encode() + b"\n" for r in rows), sid, cwd)
+    elif harness == "claude":
+        rows = [
+            json.loads(line)
+            for line in (fixture / "v1/claude-2.1.209.jsonl").read_bytes().splitlines()
+        ]
+        sid, cwd = rows[0]["sessionId"], Path(rows[0]["cwd"])
+        del rows[0]["cwd"]
+
+        def broken():
+            return claude.decode(b"".join(json.dumps(r).encode() + b"\n" for r in rows), sid, cwd)
+    elif harness == "opencode":
+        value = json.loads((fixture / "v1/opencode-2.0.23.json").read_bytes())
+        sid, cwd = value["info"].pop("id"), Path(value["info"]["location"]["directory"])
+
+        def broken():
+            return opencode.decode(json.dumps(value).encode(), sid, cwd, native_version=None)
+    elif harness == "pi":
+        rows = [
+            json.loads(line) for line in (fixture / "v1/pi-0.80.6.jsonl").read_bytes().splitlines()
+        ]
+        sid, cwd = rows[0].pop("id"), Path(rows[0]["cwd"])
+
+        def broken():
+            return pi.decode(
+                b"".join(json.dumps(r).encode() + b"\n" for r in rows),
+                sid,
+                cwd,
+                native_version=None,
+                leaf_id="00000005",
+            )
+    else:
+        data = edited(candidate(), "ALTER TABLE steps DROP COLUMN step_payload")
+
+        def broken():
+            return agy.decode(data, AGY_SID)
+
+    target, source, _ = context
+    registration = target.path.read_bytes()
+    native_files = files(workspace.root / "native")
+    stop = Mock(side_effect=AssertionError("unrelated workers must not be stopped"))
+    monkeypatch.setattr("git_harness.processes.stop_workers", stop)
+    monkeypatch.setattr(source, "read_history", lambda request: broken())
+    assert main(["sync", "--target", str(target.path), "--json"]) == 6
+    captured = capsys.readouterr()
+    assert captured.out == "" and harness.lower() in captured.err.lower()
+    assert target.path.read_bytes() == registration
+    assert files(workspace.root / "native") == native_files
+    stop.assert_not_called()
+    assert psutil.Process().is_running()
+
+
 def test_json_reports_metadata_without_contents_and_warns_before_transfer(context, capsys):
     target, _, b = context
     assert main(["sync", "--target", str(target.path), "--harness", "beta", "--json"]) == 0
