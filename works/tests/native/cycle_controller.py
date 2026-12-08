@@ -39,6 +39,7 @@ from git_harness.session import (
 from git_harness.validation import duration
 from tests.native.antigravity.oracle import consent as gemini_consent
 from tests.native.antigravity.oracle import input_equals
+from tests.native.antigravity.protocol import SELECTOR as GEMINI_SELECTOR
 from tests.native.claude.channel_controller import View as ClaudeView
 from tests.native.claude.controller import _with_pty_pump
 from tests.native.cycle_observation import empty_input_facts
@@ -694,7 +695,66 @@ class Cycle:
         assert not any(self.server.state.aux) and self.server.discoveries == 0
         self.report["result"] = "observed"
 
+    def initialize_antigravity(self):
+        """Ordinary first-use startup/exit, no user turn or canonical history."""
+        assert not self.store.index_path.exists() and not self.target.path.exists()
+        assert not self.server.requests and not self.server.discoveries
+        actions, seen, self.responses = [], {}, set()
+        setup = {
+            "stage": "starting",
+            "consent_actions": actions,
+            "cwd": str(self.cwd),
+            "home": self.env["HOME"],
+            "registration": str(self.cwd / ".sessions/initialize.json"),
+            "model_turns": 0,
+        }
+        self.report["antigravity_initialization"] = setup
+        self.view = View(
+            [
+                str(self.workspace.bin / "agy"),
+                "--model",
+                GEMINI_SELECTOR,
+                "--settings",
+                str(self.cwd / ".agents/git-harness-antigravity-settings.json"),
+            ],
+            {**self.env, "GIT_HARNESS_FILE": "initialize.json"},
+            self.cwd,
+        )
+        identity = ProcessIdentity(self.view.pid, self.view.birth)
+        self.wait("antigravity", actions, seen, lambda frame: input_equals(self.view, frame, ""))
+        process = psutil.Process(identity.pid)
+        assert process.create_time() == identity.created_at
+        assert Path(process.exe()).resolve() == (self.workspace.bin / "agy").resolve()
+        assert process.cwd() == str(self.cwd)
+        setup.update(pid=identity.pid, birth=identity.created_at, stage="idle-before-user-turn")
+        self.close_normally("antigravity", actions, seen)
+        assert process_alive(identity) is False
+        assert not self.server.requests and not self.server.discoveries
+        assert not any(self.server.state.main) and not any(self.server.state.aux)
+        assert not self.store.index_path.exists() and not self.target.path.exists()
+        # Observe Native-created files only; never manufacture project config or
+        # repair missing initialization with synthetic conversation/index bytes.
+        home = Path(self.env["HOME"])
+        files = {}
+        for name, path in (
+            ("project", home / ".gemini/config/projects/default-cli-project.json"),
+            ("summary", home / ".gemini/antigravity-cli/conversation_summaries.db"),
+        ):
+            assert path.is_file() and not path.is_symlink(), "Native initialization missing " + name
+            with path.open("rb") as stream:
+                raw = stream.read(2 * 1024**2 + 1)
+            assert 0 < len(raw) <= 2 * 1024**2
+            files[name] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+        setup.update(
+            stage="closed",
+            foreground_exit=0,
+            owner_gone=True,
+            files=files,
+            registration_present=(self.cwd / ".sessions/initialize.json").exists(),
+        )
+
     def run(self):
+        self.initialize_antigravity()
         first_sid = seed_source(self.target, self.env, timeout=self.positive_timeout())
         assert not self.server.requests, "source fixture setup made a model request"
         for phase, name in enumerate(ORDER):

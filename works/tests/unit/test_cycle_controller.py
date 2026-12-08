@@ -7,11 +7,9 @@ from types import SimpleNamespace
 import pytest
 
 from git_harness.harnesses import HARNESSES
-from git_harness.harnesses.antigravity import history
 from git_harness.harnesses.base import ConfigureResult
 from tests.native.cycle_controller import Cycle, claude_consent
 from tests.native.cycle_profiles import prepare
-from tests.native.cycle_protocol import UNRELATED
 
 
 def test_failed_cycle_exports_primary_site_without_private_child_data(tmp_path):
@@ -155,12 +153,11 @@ def test_profile_fixture_is_private_and_does_not_copy_host_secrets(tmp_path, mon
         for path in workspace.root.rglob("*")
         if path.is_file()
     )
-    path = (
-        workspace.root
-        / "home/.gemini/antigravity-cli/conversations/15000000-0000-4000-8000-000000000001.db"
-    )
-    decoded = history.decode(path.read_bytes(), path.stem)
-    assert [event.content.text for event in decoded.events] == [UNRELATED]
+    profile = workspace.root / "home/.gemini/antigravity-cli"
+    assert (profile / "settings.json").is_file()
+    assert not (profile / "conversations").exists()
+    assert not (profile / "conversation_summaries.db").exists()
+    assert not (workspace.root / "home/.gemini/config/projects").exists()
 
 
 def test_claude_consent_requires_the_generated_workspace(tmp_path):
@@ -169,6 +166,88 @@ def test_claude_consent_requires_the_generated_workspace(tmp_path):
         claude_consent(frame, [], tmp_path)
     frame = f"Accessing workspace:\n{tmp_path}\n❯ 2. No\n1. Yes, I trust this folder"
     assert claude_consent(frame, [], tmp_path) == ("trust-select", b"\x1b[A")
+
+
+@pytest.mark.parametrize("outcome", ["ready", "missing-project", "model", "history", "cancel"])
+def test_native_project_preparation_requires_inactive_zero_turn_profile(
+    tmp_path, monkeypatch, outcome
+):
+    from unittest.mock import Mock
+
+    from git_harness.session import Target
+    from tests.native import cycle_controller as controller
+
+    tmp_path = tmp_path / "initialization"
+    tmp_path.mkdir()
+    case = object.__new__(Cycle)
+    case.cwd = tmp_path / "work"
+    case.cwd.mkdir()
+    case.env = {"HOME": str(tmp_path / "home"), "GIT_HARNESS_FILE": "cycle.json"}
+    case.target = Target(case.cwd / ".sessions/cycle.json", case.cwd)
+    case.store = SimpleNamespace(index_path=case.cwd / "history.json")
+    case.workspace = SimpleNamespace(bin=tmp_path / "bin")
+    case.workspace.bin.mkdir()
+    binary = case.workspace.bin / "agy"
+    binary.write_bytes(b"ordinary data only; never execute")
+    case.server = SimpleNamespace(
+        requests=[], discoveries=0, state=SimpleNamespace(main=[0] * 6, aux=[0] * 6)
+    )
+    case.report = {}
+    view = SimpleNamespace(pid=101, birth=3.5)
+    launch = Mock(return_value=view)
+    monkeypatch.setattr(controller, "View", launch)
+    monkeypatch.setattr(
+        controller.psutil,
+        "Process",
+        lambda pid: SimpleNamespace(
+            create_time=lambda: 3.5, exe=lambda: str(binary), cwd=lambda: str(case.cwd)
+        ),
+    )
+    monkeypatch.setattr(controller, "process_alive", lambda identity: False)
+    monkeypatch.setattr(controller, "input_equals", lambda v, f, text: v is view and text == "")
+
+    def wait(name, actions, seen, predicate):
+        if outcome == "cancel":
+            raise KeyboardInterrupt
+        assert name == "antigravity" and predicate("ordinary fixture frame")
+
+    def close(name, actions, seen):
+        home = tmp_path / "home/.gemini"
+        for path in (
+            home / "config/projects/default-cli-project.json",
+            home / "antigravity-cli/conversation_summaries.db",
+        ):
+            if outcome == "missing-project" and path.suffix == ".json":
+                continue
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"ordinary fixture receipt")
+        case.view = None
+        if outcome == "model":
+            case.server.requests.append("unexpected request")
+        if outcome == "history":
+            case.store.index_path.write_bytes(b"unexpected history")
+
+    monkeypatch.setattr(case, "wait", wait)
+    monkeypatch.setattr(case, "close_normally", close)
+    if outcome == "cancel":
+        with pytest.raises(KeyboardInterrupt):
+            case.initialize_antigravity()
+        assert case.view is view  # Original outer finally still owns cleanup.
+    elif outcome != "ready":
+        with pytest.raises(AssertionError):
+            case.initialize_antigravity()
+        assert case.report["antigravity_initialization"]["stage"] != "closed"
+    else:
+        case.initialize_antigravity()
+        setup = case.report["antigravity_initialization"]
+        assert setup["stage"] == "closed" and setup["owner_gone"] is True
+        assert set(setup["files"]) == {"project", "summary"}
+        assert not case.store.index_path.exists() and not case.target.path.exists()
+        assert case.server.requests == [] and case.server.state.main == [0] * 6
+    argv, env, cwd = launch.call_args.args
+    assert argv[0] == str(binary) and "--conversation" not in argv
+    assert env["GIT_HARNESS_FILE"] == "initialize.json"
+    assert case.env["GIT_HARNESS_FILE"] == "cycle.json" and cwd == case.cwd
 
 
 def test_history_cycle_declines_mcp_on_actual_observed_default_only(tmp_path):
@@ -275,6 +354,7 @@ def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
     case.report, case.deadline = {"phases": []}, float("inf")
     case.server = SimpleNamespace(requests=[], rejections=[])
     monkeypatch.setattr(controller, "seed_source", lambda *args, **kwargs: "fixture")
+    monkeypatch.setattr(case, "initialize_antigravity", lambda: None)
     observed = []
 
     class BeforeNative(Exception):

@@ -6,8 +6,6 @@ import sys
 from pathlib import Path
 
 from git_harness.harnesses import HARNESSES
-from git_harness.harnesses.antigravity import history as gemini_history
-from git_harness.harnesses.antigravity import selection
 from git_harness.harnesses.base import (
     ConfigureRequest,
     ConfigureResult,
@@ -26,7 +24,7 @@ from git_harness.history import (
 )
 from git_harness.invocation import installed_invocation
 from tests.native.claude.capsule import configure_owned_hooks
-from tests.native.cycle_protocol import CLAUDE, REPLIES, UNRELATED, USERS
+from tests.native.cycle_protocol import CLAUDE, REPLIES, USERS
 from tests.support.workspace import Workspace
 
 
@@ -130,10 +128,10 @@ def prepare(root, manifest, provider_url):
             }
         )
     )
-    # Accepted initialized-profile precondition, built from fixture data only.
-    # Its unrelated fixture conversation is never cycle context or owner.
+    # Settings only. Cycle.run initializes Native's own project/profile before
+    # importing history; synthetic selection files do not initialize a project.
     profile = Path(env["HOME"]) / ".gemini/antigravity-cli"
-    (profile / "conversations").mkdir(parents=True)
+    profile.mkdir(parents=True)
     (profile / "settings.json").write_text(
         json.dumps(
             {
@@ -146,20 +144,6 @@ def prepare(root, manifest, provider_url):
             }
         )
     )
-    sid, trajectory, stamp = (
-        "15000000-0000-4000-8000-000000000001",
-        "15000000-0000-4000-8000-000000000002",
-        "2026-12-01T00:00:00Z",
-    )
-    old = PortableEvent(
-        "old",
-        Provenance("fixture", "unrelated-profile", 0),
-        EventKind.MESSAGE,
-        MessageContent(UNRELATED),
-        Role.USER,
-    )
-    data, _ = gemini_history.serialize_candidate((old,), sid, trajectory, workspace.work, stamp)
-    selection.publish_fresh(profile, data, sid, trajectory, workspace.work, stamp)
     for adapter in HARNESSES.values():
         request = ConfigureRequest(workspace.work, workspace.work, env, installed_invocation())
         if adapter.name == "claude":

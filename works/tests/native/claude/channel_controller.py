@@ -299,6 +299,8 @@ class Renderer:
         descriptor = os.open(tty, os.O_RDWR | os.O_NOCTTY)
         try:
             attributes = termios.tcgetattr(descriptor)
+            # Native's PTY already processed output; relay its bytes unchanged.
+            attributes[1] &= ~termios.OPOST
             attributes[3] &= ~(termios.ECHO | termios.ECHONL)
             termios.tcsetattr(descriptor, termios.TCSANOW, attributes)
         finally:

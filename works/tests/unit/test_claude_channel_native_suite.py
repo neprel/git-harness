@@ -760,7 +760,15 @@ def test_unknown_or_untransitioned_dialog_never_gets_a_key_retry(tmp_path, monke
 
 def test_output_renderer_query_replies_cannot_echo_into_current_frame(monkeypatch):
     calls = []
-    attributes = [0, 0, 0, controller.termios.ECHO | controller.termios.ECHONL | 1, 0, 0, []]
+    attributes = [
+        0,
+        controller.termios.OPOST | controller.termios.ONLCR,
+        0,
+        controller.termios.ECHO | controller.termios.ECHONL | 1,
+        0,
+        0,
+        [],
+    ]
     original_open, original_close = os.open, os.close
 
     def tmux(self, *args, **kwargs):
@@ -789,7 +797,9 @@ def test_output_renderer_query_replies_cannot_echo_into_current_frame(monkeypatc
     def set_attributes(fd, when, value):
         assert fd == 9001 and when == controller.termios.TCSANOW
         assert value[3] == 1
-        assert value[:3] == attributes[:3] and value[4:] == attributes[4:]
+        assert value[1] == attributes[1] & ~controller.termios.OPOST
+        assert value[0] == attributes[0] and value[2] == attributes[2]
+        assert value[4:] == attributes[4:]
         calls.append(("echo-disabled", fd))
 
     monkeypatch.setattr(controller.Renderer, "tmux", tmux)

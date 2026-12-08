@@ -7,6 +7,7 @@ import io
 import json
 import math
 import os
+import re
 import shlex
 import shutil
 import stat
@@ -282,6 +283,23 @@ def same_process(pid, birth):
         return None
 
 
+def normal_exit_ready(fields):
+    """PTY closure can precede waitpid; only an explicit normal zero is success."""
+    assert isinstance(fields, list) and len(fields) == 9, "missing pane exit fields"
+    assert all(isinstance(value, str) for value in fields), "malformed pane exit fields"
+    assert fields[1] in {"0", "1"}, "malformed pane dead flag"
+    status, signal = fields[2], fields[8]
+    if signal:
+        assert re.fullmatch(r"(?:SIG)?[A-Z][A-Z0-9]{0,15}", signal), "malformed pane signal"
+        raise AssertionError("native/helper/Core terminated by signal " + signal)
+    if not status:
+        return False
+    assert status.isascii() and status.isdigit() and len(status) <= 3, "malformed pane status"
+    assert int(status) <= 255 and fields[1] == "1", "malformed final pane status"
+    assert status == "0", "native/helper/Core did not exit cleanly"
+    return True
+
+
 class Scenario:
     case = "ordinary"
 
@@ -413,21 +431,21 @@ class Scenario:
     def screen(self):
         if self.client is not None:
             self.client.pump()
-        fields = (
-            self.tmux(
-                "display-message",
-                "-p",
-                "-t",
-                "%0",
-                "#{pane_pid}\t#{pane_dead}\t#{pane_dead_status}\t#{cursor_x}\t#{cursor_y}\t#{pane_width}\t#{pane_height}\t#{pid}",
-            )
-            .strip()
-            .split("\t")
+        query = self.tmux(
+            "display-message",
+            "-p",
+            "-t",
+            "%0",
+            "#{pane_pid}\t#{pane_dead}\t#{pane_dead_status}\t#{cursor_x}\t#{cursor_y}\t#{pane_width}\t#{pane_height}\t#{pid}\t#{pane_dead_signal}",
         )
+        assert len(query) <= 512, "malformed pane query"
+        fields = query.rstrip("\n").split("\t")
+        assert len(fields) == 9, "missing pane query fields"
         row = {
             "phase": self.phase,
             "elapsed": time.monotonic() - self.started,
             "fields": fields,
+            "query_stdout": query,
             "text": self.tmux("capture-pane", "-p", "-t", "%0"),
         }
         self.pane = int(fields[0])
@@ -965,10 +983,10 @@ class Scenario:
     def exit(self):
         self.native_command("/exit")
         while True:
+            self.remaining(1)
             time.sleep(0.15)
             row = self.screen()
-            if row["fields"][1] == "1":
-                assert row["fields"][2] == "0", "native/helper/Core did not exit cleanly"
+            if normal_exit_ready(row["fields"]):
                 self.state.setdefault("normal_core_exit", {})[self.phase] = 0
                 break
         self.close_attached_client()
@@ -1081,9 +1099,9 @@ class Scenario:
         self.wait_screen(lambda row: "❯\u00a0/exit" in row["text"])
         self.keys("submit-native-exit-after-clear", "Enter")
         while True:
+            self.remaining(1)
             row = self.screen()
-            if row["fields"][1] == "1":
-                assert row["fields"][2] == "0"
+            if normal_exit_ready(row["fields"]):
                 self.state.setdefault("normal_core_exit", {})["resume"] = 0
                 break
             time.sleep(0.15)

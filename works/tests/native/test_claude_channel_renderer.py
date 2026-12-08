@@ -48,6 +48,16 @@ def test_output_renderer_query_replies_cannot_echo_into_current_frame(tmp_path):
         renderer.feed(b"\x1b[2J\x1b[H" + split)
         time.sleep(0.1)
         assert controller.FIXED in renderer.capture()
+        # LF from Native's PTY retains its column. A second ONLCR stage would
+        # reset it and lose the prefix used by later incremental updates.
+        renderer.feed(b"\x1b[2J\x1b[HKEEP\nTAIL")
+        time.sleep(0.1)
+        assert renderer.capture().splitlines()[:2] == ["KEEP", "    TAIL"]
+        assert renderer.cursor() == (8, 1)
+        renderer.feed(b"\x1b[1A\r\x1b[4C_PREFIX")
+        time.sleep(0.1)
+        assert renderer.capture().splitlines()[:2] == ["KEEP_PREFIX", "    TAIL"]
+        assert renderer.cursor() == (11, 0)
     finally:
         renderer.close()
 
