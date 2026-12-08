@@ -109,8 +109,8 @@ Final portable5107P/18native deselected/61warnings; combined90.93%, actual branc
 85.6214% against85%floor. Ruff/native-selection/CI summary pass. Corrected wheel
 all4installed config on Darwin ARM passes dry-run/idempotence/user preservation/
 own invocation with zero native client invocations. Final Agy/Core focused555P.
-See [final evidence](../../../probes/TASK-042-harness-contract-compatibility/README.md)
-and [verification](../../../probes/TASK-042-harness-contract-compatibility/verification.json).
+See [final evidence](../../../../probes/TASK-042-harness-contract-compatibility/README.md)
+and [verification](../../../../probes/TASK-042-harness-contract-compatibility/verification.json).
 No Agy byte-hash veto, full-file binary hashing or mandatory new v1 context key;
 valid old v1 receipt/view remains readable without mutation, and compatible
 in-place bytes complete the callback. Wrong owner/entry/birth and stale callbacks
@@ -149,7 +149,7 @@ authority across repeated same-native callback/real Core registration. R2 keeps
 release observational while validating actual origin and retaining the exact
 existing opaque context. Wrong/malformed origin and original ownership negatives
 remain. No migration, guessed authority, new pin/framework, native/CI/push.
-[Corrected evidence](../../../probes/TASK-042-harness-contract-compatibility/correction-round1/README.md).
+[Corrected evidence](../../../../probes/TASK-042-harness-contract-compatibility/correction-round1/README.md).
 Original review and all prior evidence preserved unchanged; latest native remains044.
 
 ## Review request
@@ -192,8 +192,10 @@ Independent2915 affected adapter/integration tests pass; three extra compatibili
 controls fail. All61source hashes/Git bytes and111wheel-proof source entries match.
 The removed Antigravity SHA veto is absent; prior read-only assessment is preserved
 with qualification in the review report. Superseded interim outputs not accepted.
-[Findings, reproducer and exact evidence](../../../probes/TASK-042-harness-contract-compatibility/review-round1/review.md).
+[Findings, reproducer and exact evidence](../../../../probes/TASK-042-harness-contract-compatibility/review-round1/review.md).
 Correct within existing approved contracts; no new framework, migration, binary
 pin or broader security scope. Return corrected work to global review inbox for
 manager routing to reviewer/1. Latest native acceptance remains TASK-044.
 No shared product/configuration/native/Git staging or commit change by reviewer.
+
+Manager/1 routes corrected source f29c136ee31273016f0be6361f0eae16721a7c85 / submission01cdf0ec to original reviewer/1 for round2. Recheck R1/R2 with original independent controls and retained owner/origin negatives; prior four-adapter review scope remains. TASK-044 remains blocked until independent acceptance and manager closure.
