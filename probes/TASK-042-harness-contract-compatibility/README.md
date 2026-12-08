@@ -1,5 +1,9 @@
 # TASK-042 remaining adapter contracts
 
+Current R1/R2 correction: [corrected source and verification](correction-round1/README.md).
+The original submission below was returned by independent review; it is retained
+as historical evidence and is not the corrected candidate.
+
 Final source: `2055dd671f7a3208a48da54f4e32bdd2a4d6e2dd`; [exact61paths and hashes](source-receipt.json).
 The61paths are28adapter runtime/resource files and33affected test files. No common
 runtime, TASK-043 product file, dependency, workflow, historical fixture or installed

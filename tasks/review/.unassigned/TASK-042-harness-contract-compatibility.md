@@ -109,8 +109,8 @@ Final portable5107P/18native deselected/61warnings; combined90.93%, actual branc
 85.6214% against85%floor. Ruff/native-selection/CI summary pass. Corrected wheel
 all4installed config on Darwin ARM passes dry-run/idempotence/user preservation/
 own invocation with zero native client invocations. Final Agy/Core focused555P.
-See [final evidence](../../../../probes/TASK-042-harness-contract-compatibility/README.md)
-and [verification](../../../../probes/TASK-042-harness-contract-compatibility/verification.json).
+See [final evidence](../../../probes/TASK-042-harness-contract-compatibility/README.md)
+and [verification](../../../probes/TASK-042-harness-contract-compatibility/verification.json).
 No Agy byte-hash veto, full-file binary hashing or mandatory new v1 context key;
 valid old v1 receipt/view remains readable without mutation, and compatible
 in-place bytes complete the callback. Wrong owner/entry/birth and stale callbacks
@@ -120,16 +120,46 @@ No common runtime,043product files, dependencies/workflows/historical fixtures o
 owner LICENSE change. No native/hosted/latest compatibility claim;044 remains.
 Superseded first-/interim- evidence is identified explicitly and not acceptance.
 
+R1/R2 correction in progress after independent round1 return. Preserve all prior
+source/evidence and reviewer files unchanged. R1 retains the legacy optional-path
+shape in the same verified Antigravity generation, so actual same-native callback
+keeps original serialized owner authority; no descriptor adoption or Core change.
+R2 excludes Claude's release observation from Binding equality and validates the
+existing live context's actual origin before retaining its exact bytes. New
+repeated-registration, release-only refresh and wrong-origin controls are being
+verified; no corrected submission or acceptance claimed yet. No native/CI/push.
+
+Correction checkpoint: original reviewer repro_receipts.py is unchanged and all
+three controls pass (run with the existing tests.conftest plugin through python
+-m pytest; initial external-fixture setup errors are recorded separately).
+Affected worker tests179P, including two repeated legacy callbacks through real
+Core registration, release-only refresh and wrong/malformed origin refusal with
+unchanged descriptor bytes. Only two runtime files/two test files changed;
+Core/source formats/pins/owner authority remain unchanged. Corrected full suite
+and rebuilt private installed configuration are running. No corrected acceptance
+or latest native claim; reviewer evidence remains untouched.
+
+Corrected worker submission R1/R2: source `f29c136ee31273016f0be6361f0eae16721a7c85`, exact4files
+(two runtime/two tests), no common Core changes. Original reviewer reproducer
+unchanged3P. Final portable5113P/18native deselected/61warnings, combined90.93%,
+actual branch85.6318% (85%floor); Ruff/CI-summary passed. Rebuilt private wheel
+all111runtime/resource bytes match corrected source; all4 installed config checks
+pass on Darwin ARM with zero native client calls. R1 preserves old v1 serialized
+authority across repeated same-native callback/real Core registration. R2 keeps
+release observational while validating actual origin and retaining the exact
+existing opaque context. Wrong/malformed origin and original ownership negatives
+remain. No migration, guessed authority, new pin/framework, native/CI/push.
+[Corrected evidence](../../../probes/TASK-042-harness-contract-compatibility/correction-round1/README.md).
+Original review and all prior evidence preserved unchanged; latest native remains044.
+
 ## Review request
 
-Review final source `2055dd671f7a3208a48da54f4e32bdd2a4d6e2dd` against approved CHANGE-012,
-its recorded base and the manager clarification on replacement byte pins. Verify
-all4criteria, especially actual Pi package/entry/extension binding, Antigravity
-ancestor/owner/old-v1 compatibility, no app release/build/CPU gates, unchanged
-internal schema/prefix/cursor/uncertainty and exact installed source evidence.
-TASK-044 owns latest native use; no native owner-host execution, CI dispatch,
-push or publication is authorized for this review.
-
+Re-review R1/R2 against corrected source `f29c136ee31273016f0be6361f0eae16721a7c85` and the original
+round1 findings/unchanged reproducer. Verify repeat legacy Antigravity registration,
+Claude release-only revalidation/refresh, exact old receipt retention and retained
+actual identity/origin/malformed/stale-owner negatives. Source correction is only
+the four files in correction-round1/source-receipt.json; prior all-adapter scope
+and native-integration limits remain. No owner-host native/CI/push/publication.
 
 ## Review
 
@@ -145,3 +175,25 @@ actual executable/entry/ancestor/peer/session/context/history protections.
 Specifically verify no replacement Agy per-session binary SHA veto and valid old
 v1 proof/view readability without guessed authority or migration. Inspect final,
 not explicitly superseded interim evidence. Native latest remains TASK-044.
+
+### Independent review, reviewer/1, round 1
+
+Returned exact source `2055dd671f7a3208a48da54f4e32bdd2a4d6e2dd` /
+submission `09ad8223cd99b16890271e0f37d7ad047e6fdf2f` for two P2 findings.
+R1: valid old Antigravity v1 owner/view is readable, but the next unchanged native
+callback serializes the optional executable path into a different runtime ID;
+real Core then refuses repeated registration as another live owner. Preserve
+original authority without schema migration, guessed path data or Core weakening.
+R2: Claude Binding equality includes diagnostic client_version; revalidate and
+live channel refresh reject release-only observation changes, with refresh also
+comparing a freshly encoded context against the immutable old receipt. Preserve
+actual identity/origin and the existing context while keeping release diagnostic.
+Independent2915 affected adapter/integration tests pass; three extra compatibility
+controls fail. All61source hashes/Git bytes and111wheel-proof source entries match.
+The removed Antigravity SHA veto is absent; prior read-only assessment is preserved
+with qualification in the review report. Superseded interim outputs not accepted.
+[Findings, reproducer and exact evidence](../../../probes/TASK-042-harness-contract-compatibility/review-round1/review.md).
+Correct within existing approved contracts; no new framework, migration, binary
+pin or broader security scope. Return corrected work to global review inbox for
+manager routing to reviewer/1. Latest native acceptance remains TASK-044.
+No shared product/configuration/native/Git staging or commit change by reviewer.

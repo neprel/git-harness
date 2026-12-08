@@ -1,0 +1,70 @@
+{
+  "source_revision": "f29c136ee31273016f0be6361f0eae16721a7c85",
+  "scope": "TASK-042 reviewer R1/R2 correction only",
+  "source_file_count": 4,
+  "platform": "darwin",
+  "architecture": "arm64",
+  "checks": [
+    {
+      "command": "uv run --locked python -m pytest -c pyproject.toml --noconftest -p tests.conftest ../probes/TASK-042-harness-contract-compatibility/review-round1/repro_receipts.py -q --no-cov",
+      "exit": 0,
+      "passed": 3,
+      "reproducer_sha256": "f79877b1bd55f1bddcf9c59e1e49c15e9ba668c9b7658d5e28de87485ba17e70",
+      "log": "reviewer-repro-green.log"
+    },
+    {
+      "command": "uv run --locked pytest -q --junitxml=../probes/TASK-042-harness-contract-compatibility/correction-round1/portable-junit.xml",
+      "exit": 0,
+      "passed": 5113,
+      "native_deselected": 18,
+      "warnings": 61,
+      "combined_coverage_percent": 90.92940125111707,
+      "branch_coverage_percent": 85.63176895306859,
+      "log": "portable-macos.log",
+      "junit": "portable-junit.xml"
+    },
+    {
+      "command": "uv run --locked ruff check .",
+      "exit": 0,
+      "log": "ruff.log"
+    },
+    {
+      "command": "uv run --locked python scripts/report_ci.py --junit ... --coverage ... --output ...",
+      "exit": 0,
+      "branch_floor_percent": 85,
+      "result": "portable-summary.json"
+    },
+    {
+      "command": "uv build --wheel --out-dir /tmp/task042-r1-wheel; private installed_config.py probe",
+      "exit": 0,
+      "result": "installed-config.json",
+      "all_four_adapters": true,
+      "native_client_invocations": 0,
+      "package_source_matches": 111
+    },
+    {
+      "command": "git exact staged/commit set and source/wheel byte comparison",
+      "exit": 0,
+      "result": "source-receipt.json"
+    }
+  ],
+  "preservation": {
+    "common_Core_unchanged": true,
+    "reviewer_original_evidence_unmodified": true,
+    "no_receipt_migration": true,
+    "no_new_pin_or_framework": true,
+    "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+  },
+  "limits": [
+    "No native harness downloaded/executed or paid inference",
+    "No owner configuration/history or live session changed",
+    "No hosted CI, dispatch, push or publication",
+    "Latest native acceptance and managed-fleet readiness remain TASK-044",
+    "Initial external reproducer attempts lacked shared fixtures or project config; setup logs retained, final configured run is authoritative"
+  ],
+  "raw_whitespace_exception": {
+    "path": "probes/TASK-042-harness-contract-compatibility/correction-round1/reviewer-repro-plugin-setup.log",
+    "sha256": "5c062a074f456ecb014b1fb4429360c60bef19e1bf1ea770c85ce63b489d88dc",
+    "reason": "Unmodified pytest plugin-import diagnostic has blank line at EOF; excluded only from metadata whitespace check"
+  }
+}

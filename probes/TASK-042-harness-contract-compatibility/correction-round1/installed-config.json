@@ -1,0 +1,34 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "wheel_sha256": "f58cc5ebd7f61cdda874e2d578508298bb27a726a461f02e5f24589cf7e92e04",
+  "installed_origin_inside_private_venv": true,
+  "installed_invocation_verified": true,
+  "native_client_invocations": 0,
+  "adapters": {
+    "claude": {
+      "dry_run_unchanged": true,
+      "idempotent_install": true,
+      "user_content_preserved": true,
+      "managed_file_count": 4
+    },
+    "opencode": {
+      "dry_run_unchanged": true,
+      "idempotent_install": true,
+      "user_content_preserved": true,
+      "managed_file_count": 5
+    },
+    "pi": {
+      "dry_run_unchanged": true,
+      "idempotent_install": true,
+      "user_content_preserved": true,
+      "managed_file_count": 4
+    },
+    "antigravity": {
+      "dry_run_unchanged": true,
+      "idempotent_install": true,
+      "user_content_preserved": true,
+      "managed_file_count": 4
+    }
+  }
+}

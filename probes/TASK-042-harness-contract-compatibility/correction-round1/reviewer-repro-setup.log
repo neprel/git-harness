@@ -1,0 +1,28 @@
+..EE                                                                     [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_claude_release_observation_alone_is_not_parent_authority _
+file /Users/neprel/W/Dev/N/git-harness/probes/TASK-042-harness-contract-compatibility/review-round1/repro_receipts.py, line 32
+  def test_claude_release_observation_alone_is_not_parent_authority(registered, monkeypatch):
+file /Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel.py, line 443
+  @pytest.fixture
+  def registered(workspace, monkeypatch, fake_clock):
+E       fixture 'workspace' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cov, doctest_namespace, monkeypatch, no_cover, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, registered, source, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel.py:443
+_ ERROR at setup of test_claude_channel_refresh_retains_opaque_origin_across_release_observation _
+file /Users/neprel/W/Dev/N/git-harness/probes/TASK-042-harness-contract-compatibility/review-round1/repro_receipts.py, line 39
+  def test_claude_channel_refresh_retains_opaque_origin_across_release_observation(registered, monkeypatch):
+file /Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel.py, line 443
+  @pytest.fixture
+  def registered(workspace, monkeypatch, fake_clock):
+E       fixture 'workspace' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cov, doctest_namespace, monkeypatch, no_cover, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, registered, source, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel.py:443
+=========================== short test summary info ============================
+ERROR ::test_claude_release_observation_alone_is_not_parent_authority
+ERROR ::test_claude_channel_refresh_retains_opaque_origin_across_release_observation
+2 passed, 2 errors in 0.23s

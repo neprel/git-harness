@@ -1,0 +1,25 @@
+{
+  "source_revision": "f29c136ee31273016f0be6361f0eae16721a7c85",
+  "corrects_source": "2055dd671f7a3208a48da54f4e32bdd2a4d6e2dd",
+  "base_revision": "4547f8f65c59dbe2ce1f60f8d733ad6a89634536",
+  "files": [
+    {
+      "path": "works/src/git_harness/harnesses/antigravity/runtime.py",
+      "sha256": "cdbb4bebf1d3aa7dc38851b32685a1dabccbeae8f5c196209dd7a3e08cc2689d"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/channel_binding.py",
+      "sha256": "ce4ff5be9430948436f92c1b737e7b66f2778f9ae9d01c916a2023e6c1566a46"
+    },
+    {
+      "path": "works/tests/unit/test_antigravity_integration.py",
+      "sha256": "ce1d79df4a63faed09b1e3287affdcce7ce46d60d414cce9a93e88ab169545ed"
+    },
+    {
+      "path": "works/tests/unit/test_claude_channel.py",
+      "sha256": "c810760e04ee6e39a486d62ac65b194d07dde85aafa76cc584215944576a302f"
+    }
+  ],
+  "source_file_count": 4,
+  "index_empty": true
+}
