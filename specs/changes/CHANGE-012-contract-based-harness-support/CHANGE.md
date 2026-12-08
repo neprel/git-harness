@@ -4,7 +4,8 @@ title: Use actual harness contracts instead of release and CI artifact allowlist
 status: approved
 base_revision: 533d86938ac2e8a2869eb1b3ab9dddb941b108f6
 approved_revision: 6180aaa78cae2ad2b0135ff204ce4529492b7a07
-amendment_status: draft
+amendment_status: approved
+amendment_approved_revision: 200f9b8b10ca34cb05fca487a56d088f13472127
 amendment_base_revision: 4e41671bb99e157e052435dd4475f8a8009fb2d2
 ---
 
@@ -174,3 +175,16 @@ Reviewer/1 verified exact draft200f9b8b10ca34cb05fca487a56d088f13472127 with no 
 Tasks041/042/043/044 are independently accepted and manager-closed for original approved6180aaa7 scope. Exact product70b6c1df/tested63f000c1 passed hosted CI48086070902 at e97752b2: all13jobs, all five adapters and one shared cycle per required OS. [Formal acceptance](../../../probes/TASK-044-contract-docs-integration/reviewer-final-task/ASSESSMENT.md) and [hosted evidence](../../../probes/TASK-044-contract-docs-integration/hosted-review-48086070902/ASSESSMENT.md) preserve actual counts, provenance and limits. No package publication or fleet bootstrap occurred.
 
 The native-field amendment at200f9b8b remains draft awaiting final owner approval and a subsequent implementation assignment. Do not treat original task closure or green CI as implementation/approval of that amendment. Final current-spec application/archive must not apply its unapproved replacement delta; this change remains open pending that owner decision.
+
+## Owner amendment approval, 2026-12-09
+
+Owner replied «подтверждаю» to the independently verified native-field amendment
+at200f9b8b10ca34cb05fca487a56d088f13472127. Its exact FEATURE-003 R6 and
+FEATURE-011 R7 replacement bytes remain unchanged from that review. This
+supersedes earlier pending-approval statements without rewriting their history.
+Unknown additional/missing nonessential native fields warn and continue; missing
+indispensable data ends only the invoked command with a clear error, not a
+warning-only skip. TASK-045 implements and independently verifies this approved
+amendment. Original TASK-041..044 approvals/closure and hosted CI remain their
+original exact-scope evidence, not acceptance of the new implementation.
+No new dependency/framework/transport or package publication is authorized.
