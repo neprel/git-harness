@@ -1,0 +1,20 @@
+{
+  "change": "CHANGE-012",
+  "reviewer": "reviewer/1",
+  "thread_id": "01a220e2-cf30-7a21-bd3d-cc2b16bdf087",
+  "base_revision": "ceb237196d422593a2846a3b5e9a043ef63eb1c1",
+  "scope": "independent draft artifact verification, before implementation",
+  "verdict": "verified; no blocking artifact findings",
+  "sha256_before_review_append": {
+    "specs/changes/CHANGE-012-contract-based-harness-support/CHANGE.md": "b797429ffdf7b84cf8a22baee6774d368334a520113b34bb94b343f601a904a9",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-003.md": "cf2954603867ab90740b96ba83fc35d5ba60a0d527c0dc153e0eada444328243",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-006.md": "501aae3ba34227896b57aad647268f63f186ec3992e126687d74a5050f896637",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-007.md": "fbad8438c89f03d63e022b964f927c63e541bafcde4224956dddcb0ed70fac07",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-008.md": "ee8d051fd344005329f364a16c89f748a3327ac6f14201ed38faf17be0f2835d",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-009.md": "18a9a7a63f7e72ccd0f14a6c8980445a1b0cae42e6b9237c4b318e59eb778503",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-010.md": "cfebd4ad5900bd44d4fd63a09c3e1037f052ab7b36a72bbc456eb1c02d382157",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-011.md": "30648f2d9e57d080ebc3acfb28833a8018bd3db08702636eeb74fba458d6925b",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-012.md": "8a891c95582fca43a1c42df835bc74fe5bf90d6c19a30b1e8c024fc587b0a269",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/SPEC.md": "95971f99922e23c8156c6915fcfbaa529ad12c287d010442324c6e999dc11e42"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "version": "1.0.0",
+  "platform": "darwin",
+  "machine": "arm64",
+  "package": "/Users/neprel/.local/share/uv/tools/git-harness/lib/python3.13/site-packages/git_harness",
+  "capabilities": {
+    "codex": [],
+    "claude": [],
+    "opencode": [],
+    "pi": [],
+    "antigravity": []
+  },
+  "compared_release_source": {
+    "harnesses/codex/adapter.py": {
+      "same_bytes": true,
+      "sha256": "0b3bb569e0f8b6fe40af8fe5d212ad2e0215ac6cc566a03275b22d37cee933b2"
+    },
+    "harnesses/codex/api.py": {
+      "same_bytes": true,
+      "sha256": "69a1f8a0a349d2268a6505f6692083c1c4d6070d1b9b772bd6a76607f123f993"
+    },
+    "harnesses/codex/runtime.py": {
+      "same_bytes": true,
+      "sha256": "7ce3d1b695d0007e4523c6c7f5e2247a7f9a38a852748975cf1853f1493aa2ff"
+    },
+    "harnesses/codex/registration.py": {
+      "same_bytes": true,
+      "sha256": "1513327d490c7a203725c67ecf43d6e15d5dc2bb6119db1a8a005c8bbb79ea2c"
+    },
+    "harnesses/codex/owned.py": {
+      "same_bytes": true,
+      "sha256": "0cb089f85c268b4dced5725ec8829ab2121ce645e3704bf8321d76abe4659293"
+    },
+    "harnesses/codex/probe.py": {
+      "same_bytes": true,
+      "sha256": "8b2a49cad3993b84b89c4486aa73e1089eb8699fdb4af97b1d8e8ded0eb3176e"
+    },
+    "tmux.py": {
+      "same_bytes": true,
+      "sha256": "086ce98e5e9f1f98ab20cf947b864ad4c5756ae27d6c5c78c54e3e30eca02675"
+    }
+  }
+}

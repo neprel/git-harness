@@ -1,0 +1,25 @@
+{
+  "change": "CHANGE-012",
+  "reviewer": "reviewer/1",
+  "thread_id": "01a220e2-cf30-7a21-bd3d-cc2b16bdf087",
+  "base_revision": "533d86938ac2e8a2869eb1b3ab9dddb941b108f6",
+  "verdict": "verified; both wording recommendations resolved; ready for manager implementation assignment within approved scope",
+  "prior_review": "CHANGE-012-artifact-review.json",
+  "replacement_changes": [
+    "FEATURE-003 fixed build allowlist wording",
+    "FEATURE-006 own installed version/origin/resource binding"
+  ],
+  "base_reconciliation": "Only affected-base SPEC navigation target changed from tasks/done to tasks/close; other eight affected base files identical.",
+  "sha256_before_review_append": {
+    "specs/changes/CHANGE-012-contract-based-harness-support/CHANGE.md": "4ae72d213431a5bc6583fffbdbf537e9b5b125529ebb8fc373d9c2b2a9e771b6",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-003.md": "c91eb224524f355e44fee49928ea10d81b17ae34e69cf42c4adb03a239fc0e44",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-006.md": "90b2575820221780dbad93e8356163bc6c2908952530e64cac61a889790a38df",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-007.md": "fbad8438c89f03d63e022b964f927c63e541bafcde4224956dddcb0ed70fac07",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-008.md": "ee8d051fd344005329f364a16c89f748a3327ac6f14201ed38faf17be0f2835d",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-009.md": "18a9a7a63f7e72ccd0f14a6c8980445a1b0cae42e6b9237c4b318e59eb778503",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-010.md": "cfebd4ad5900bd44d4fd63a09c3e1037f052ab7b36a72bbc456eb1c02d382157",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-011.md": "30648f2d9e57d080ebc3acfb28833a8018bd3db08702636eeb74fba458d6925b",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-012.md": "8a891c95582fca43a1c42df835bc74fe5bf90d6c19a30b1e8c024fc587b0a269",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/SPEC.md": "95971f99922e23c8156c6915fcfbaa529ad12c287d010442324c6e999dc11e42"
+  }
+}

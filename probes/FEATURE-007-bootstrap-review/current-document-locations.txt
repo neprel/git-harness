@@ -1,0 +1,68 @@
+README.md:36:| Codex 0.165.0 | `thread/queue/add` RPC | Owned `app-server` + `--remote` TUI; `thread/read` | Rollout JSONL; `resume ID` |
+README.md:37:| Claude Code 2.1.295 | MCP `notifications/claude/channel` (opt-in) | Hooks, owned metadata; MCP when enabled | Session JSONL; `--resume ID` |
+README.md:38:| OpenCode 2.0.23 | HTTP `POST /api/session/ID/prompt`, `delivery: queue` | Plugin + session/activity API | Session export/import; `--session ID` |
+README.md:39:| Pi 0.80.6 | Extension: `pi.sendUserMessage(text, {deliverAs: "followUp"})` | Extension events + local socket | Session JSONL/branches; `--session FILE` |
+README.md:40:| Antigravity 1.5.20 | Local API `SendUserCascadeMessage` | `statusLine` + completed-turn `Stop` hook | SQLite history; `--conversation ID` |
+works/README.md:54:| Codex | 0.165.0 | Owned embedded TUI |
+works/README.md:55:| Claude Code | 2.1.295 | Explicit Channels opt-in; verified idle tmux fallback |
+works/README.md:56:| OpenCode | 2.0.23 | Configured native TUI/service |
+works/README.md:57:| Pi | 0.80.6 | Configured native extension |
+works/README.md:58:| Antigravity | 1.5.20 | Configured native TUI commands |
+works/docs/cli.md:105:Stdout lists actions/paths unless quiet; stderr reports the pinned installed
+works/docs/activation-ownership.md:3:This common foundation implements approved CHANGE-004. OpenCode's configured 2.0.23
+works/docs/history.md:8:establish only the common contract. Linux OpenCode 2.0.23 reads and fresh imports
+works/docs/history.md:25:can use the pinned native `session export/import --standalone` CLI. These temporary
+works/docs/history.md:32:The pinned exact session-not-found DTO for the requested SID, bracketed by native
+works/docs/history.md:188:Claude2.1.295 on Linux aarch64 reads the captured native project JSONL and writes
+works/docs/history.md:203:The Claude reader recognizes the observed2.1.295 user/isMeta channel envelope
+works/docs/history.md:221:Pi0.80.6 Linux aarch64 reads its native version3 JSONL tree at the active SDK
+works/docs/antigravity.md:7:and macOS Intel Antigravity CLI1.5.20. Other platforms/builds refuse native
+works/docs/antigravity.md:39:bound through the existing shared discovery checks. Narrow terminal fallback is independently verified on the pinned layout: it requires the exact current composer, end cursor, normal footer
+works/docs/antigravity.md:52:sync fails. This foreground exit composition is independently verified on the pinned Linux mode. Exact-ID
+works/docs/antigravity.md:86:The pinned default serializer omits assistant images from model context. The
+works/docs/testing.md:58:| FEATURE-011 R7 pinned provisioning | `unit/test_provisioning.py`, `native/test_pinned_version.py`, `scripts/provision_native.py` | Exact Node hashes and npm integrity locks, no install scripts or inherited credentials, fail-closed native version gate. Provisioned client execution is opt-in and not a resume/delivery acceptance pass. |
+works/docs/testing.md:110:0.165.0 (0.144.4 fixtures remain historical), Claude 2.1.295 (2.1.209 fixtures remain historical), OpenCode 2.0.23, Pi 0.80.6 and Antigravity1.5.20. Node 22.19.0 downloads
+works/docs/testing.md:122:Antigravity uses its separately pinned official standalone artifact. Actual client
+works/docs/testing.md:202:The verified scope is Claude2.1.295 and Node22.19.0 on Linux aarch64 glibc in
+works/docs/testing.md:348:installed wheel and the pinned Linux ARM64 or macOS Intel Antigravity CLI1.5.20
+works/docs/testing.md:396:The pinned Antigravity delivery/trigger mode can display completed responses
+works/docs/testing.md:432:Exact verified Linux ARM64 and macOS Intel pins are Codex0.165.0, Claude2.1.295,
+works/docs/testing.md:433:OpenCode2.0.23, Pi0.80.6 and Antigravity1.5.20. Provisioning is separate from
+works/docs/testing.md:457:pinned native versions, native Linux and native macOS. `Release` verifies the
+works/docs/configuration.md:4:Current configured support covers the pinned Linux ARM64 and macOS Intel builds
+works/docs/configuration.md:19:OpenCode 2.0.23 has a Linux TUI registration/probe integration, tested on Linux
+works/docs/configuration.md:20:ARM64 from an installed wheel. Codex 0.165.0 uses the explicit embedded TUI; its
+works/docs/configuration.md:30:for the pinned explicit `--no-daemon` TUI; a manual shell's CODEX_THREAD_ID alone
+works/docs/configuration.md:34:Codex `run`, native queue and history are verified for the pinned 0.165.0 Linux
+works/docs/configuration.md:61:in the actual launch directory. OpenCode2.0.23 finds a Git/Hg project boundary;
+works/docs/configuration.md:66:The client must be 2.0.23 and retain its normal plugin trust requirements.
+works/docs/configuration.md:214:Claude2.1.295 is verified on Linux aarch64 with the pinned glibc binary. Use
+works/docs/configuration.md:225:child. Direct End independently checks the pinned Native
+works/docs/configuration.md:250:For the verified explicit-opt-in Linux ARM64/Claude2.1.295 TUI, Core selects
+works/docs/configuration.md:270:## Pi0.80.6 on Linux ARM
+works/docs/configuration.md:282:The installed helper verifies the pinned Node22.19.0/Pi0.80.6 native build,
+works/docs/delivery.md:24:On Linux, the OpenCode 2.0.23 integration submits one native queued follow-up to
+works/docs/delivery.md:81:Pi0.80.6 on verified Linux ARM64/macOS Intel submits literal user text to the registered
+works/docs/interfaces.md:141:validates the pinned state without enable/recovery. Launch nests the target lock
+works/docs/registration.md:8:does not supply missing native provenance. OpenCode's configured 2.0.23 TUI plugin
+specs/current/git-harness/FEATURE-009.md:5:Use project-local TUI plugin, proposed .opencode/plugins/git-harness/tui.ts; verify required cli.json/plugin loading syntax for pinned version. Observe active session route and dispose/cleanup lifecycle; session.created/deleted are not equivalent to resume/exit. Obtain session ID directly from plugin; manual init can use OPENCODE_SESSION_ID only if verified. Resume with native --session option. Use documented session API with queued follow-up delivery; do not start a service during probe/send. Support verified server endpoint via opencode.url. Version-gate API paths and request bodies (older prompt_async versus newer API). Use official export/import, not direct writes to shared database. Test session switch, resume, TUI exit, server remaining alive, nested plugin discovery and external delivery. If TUI cleanup cannot be verified, document limitation and rely on explicit stop/reconcile.
+specs/current/git-harness/FEATURE-008.md:65:Verified TASK-012 scope: Claude Code 2.1.295 on Linux aarch64, isolated Docker
+specs/current/git-harness/FEATURE-008.md:74:9878de3/wheel9807c1da). It verifies Claude2.1.295 on Linux ARM in an ordinary
+specs/current/git-harness/FEATURE-008.md:81:servers/hooks/settings. Verify actual native parent PID/birth/UID, pinned client,
+specs/current/git-harness/SOURCES.md:26:- https://github.com/xhluca/session-migrate/blob/main/docs/development.md — synthetic fixtures, offline provider and pinned native acceptance.
+specs/current/git-harness/SOURCES.md:43:- Verified pin: Antigravity CLI 1.5.20, Linux ARM64. Native artifact SHA256
+specs/current/git-harness/FEATURE-007.md:55:Verified TASK-011 scope: Codex 0.165.0 on Linux aarch64, isolated Docker and
+specs/current/git-harness/FEATURE-006.md:5:Write a short managed block to AGENTS.md in current directory. --config-dir selects directory for harness integrations (default current directory). --harness repeatable selects one or more, default all. --dry-run shows files and changes without writes. Merge valid existing settings and preserve unrelated hooks/plugins. Refuse invalid files; do not overwrite user-owned content. Repeated config is idempotent. Use a pinned executable/version and cached or installed invocation for time-limited hooks; report missing executable or trust. Do not auto-trust hooks, install global config, or change permissions. Add Git ignore rules for temporary session artifacts without ignoring persistent history; honor configured directory names. Preserve symlinks. Document how to install links or explicit config at nested launch directories where harness does not inherit ancestor config.
+specs/current/git-harness/FEATURE-012.md:27:the pinned version. Do not use `--continue` to select an explicitly requested
+specs/current/git-harness/FEATURE-012.md:160:TASK-026 is independently accepted for Linux ARM64 / Antigravity CLI 1.5.20.
+specs/current/git-harness/FEATURE-011.md:53:Run actual pinned harness executables against a deterministic loopback HTTP provider. Support the OpenAI Chat Completions and Responses protocols and Anthropic Messages protocol only as needed by the tested clients. Implement required streaming, tool-call, tool-result and terminal events. Return fixed responses. Record requests and verify the imported conversation reaches the receiving client, a new turn completes and native history can be read again. Use no model inference, real or simulated credentials for external services, or external provider requests. Dummy credentials are local test values only. Reject unexpected endpoints and requests. Add tests for provider errors, timeouts and malformed events.
+specs/current/git-harness/FEATURE-011.md:87:pinned native-version checks and Linux/macOS functional checks. `release.yml`
+specs/current/git-harness/FEATURE-010.md:13:for Pi0.80.6 on Linux ARM. TASK-028 independently extends the configured native
+specs/current/git-harness/TASK.md:164:common foundation. TASK-013 is independently accepted for Linux OpenCode2.0.23;
+specs/current/git-harness/TASK.md:166:TASK-011 is independently accepted for pinned Linux ARM Codex0.165.0;
+specs/current/git-harness/TASK.md:168:for pinned Linux ARM Claude2.1.295. TASK-014 is independently accepted434aad5 for Linux ARM Pi0.80.6.
+specs/current/git-harness/TASK.md:170:Claude Channels TUI on Linux ARM2.1.295. Accepted TASK-012 covers the owned tmux
+specs/current/git-harness/TASK.md:171:fallback. TASK-026 is independently accepted b358a54b for pinned Linux ARM64
+specs/current/git-harness/TASK.md:172:Antigravity 1.5.20. TASK-015 is accepted in done/developer;
+specs/current/git-harness/SPEC.md:15:Codex 0.165.0, Claude Code 2.1.295, OpenCode 2.0.23, Pi 0.80.6 and Antigravity CLI
+specs/current/git-harness/SPEC.md:16:1.5.20. Use the existing interfaces and delivery/history/ownership semantics on

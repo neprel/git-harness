@@ -1,0 +1,178 @@
+works/src/git_harness/harnesses/codex/history.py:38:VERSION = "0.165.0"
+works/src/git_harness/harnesses/codex/history.py:131:        or meta.get("cli_version") != VERSION
+works/src/git_harness/harnesses/codex/history.py:149:    format_version = f"codex-{VERSION}-{mode}-v1"
+works/src/git_harness/harnesses/codex/history.py:159:            or cursor.format_version != format_version
+works/src/git_harness/harnesses/codex/history.py:354:                "cli_version": VERSION,
+works/src/git_harness/harnesses/pi/history.py:40:VERSION = "0.80.6"
+works/src/git_harness/harnesses/pi/history.py:207:    if native_version != VERSION or not cwd.is_absolute():
+works/src/git_harness/harnesses/pi/history.py:222:            or header["version"] != 3
+works/src/git_harness/harnesses/pi/history.py:273:            or cursor.format_version != FORMAT
+works/src/git_harness/harnesses/antigravity/history.py:42:VERSION = "1.5.20"
+works/src/git_harness/harnesses/antigravity/history.py:539:            or cursor.format_version != FORMAT
+works/src/git_harness/harnesses/opencode/history.py:40:VERSION = "2.0.23"
+works/src/git_harness/harnesses/opencode/history.py:218:    if native_version != VERSION or not cwd.is_absolute():
+works/src/git_harness/harnesses/opencode/history.py:282:            or cursor.format_version != FORMAT
+works/src/git_harness/harnesses/claude/history.py:40:VERSION = "2.1.209"
+works/src/git_harness/harnesses/claude/history.py:41:READ_VERSIONS = frozenset({"2.1.209", "2.1.295"})
+works/src/git_harness/harnesses/claude/history.py:82:        record.get("version") != "2.1.295"
+works/src/git_harness/harnesses/claude/history.py:203:            or record.get("version") not in READ_VERSIONS
+works/src/git_harness/harnesses/claude/history.py:428:    legacy = cursor is not None and cursor.format_version == _PREVIOUS_FORMAT
+works/src/git_harness/harnesses/claude/history.py:447:        if cursor.format_version == _PREVIOUS_FORMAT:
+works/src/git_harness/harnesses/claude/history.py:551:            "version": VERSION,
+works/src/git_harness/harnesses/codex/storage.py:31:from .history import VERSION, _json, decode, serialize, session_id
+works/src/git_harness/harnesses/codex/storage.py:155:            or value["version"] != 1
+works/src/git_harness/harnesses/codex/storage.py:214:            or row[3] != VERSION
+works/src/git_harness/harnesses/claude/channel_binding.py:77:    if not supervisor.supported_platform():
+works/src/git_harness/harnesses/claude/channel_binding.py:147:    if not supervisor.supported_platform():
+works/src/git_harness/harnesses/opencode/registration.ts:29:  if (context.app.version !== "2.0.23" || !context.location ||
+works/src/git_harness/harnesses/opencode/registration.ts:39:    info.version === "2.0.23" && info.pid > 0 && info.urls.length ? frozen(info) : undefined,
+works/src/git_harness/harnesses/opencode/registration.ts:156:        const format = value.version === 1 || (value.version === 2 && origin?.version === 1 &&
+works/src/git_harness/harnesses/pi/managed.py:37:    if not native.supported_platform() or session.owner is None:
+works/src/git_harness/harnesses/pi/managed.py:146:            if not native.supported_platform():
+works/src/git_harness/harnesses/pi/managed.py:195:            if not native.supported_platform():
+works/src/git_harness/harnesses/pi/managed.py:247:        if not native.supported_platform():
+works/src/git_harness/harnesses/pi/managed.py:270:                or not native.supported_platform()
+works/src/git_harness/harnesses/opencode/origin.py:16:from .history import VERSION
+works/src/git_harness/harnesses/opencode/origin.py:46:        or set(value) != {"version", "mode", "service_file", "database"}
+works/src/git_harness/harnesses/opencode/origin.py:48:        or value["version"] != 1
+works/src/git_harness/harnesses/opencode/origin.py:97:        or info.get("version") != VERSION
+works/src/git_harness/harnesses/opencode/origin.py:158:        or info.get("version") != VERSION
+works/src/git_harness/harnesses/antigravity/runtime.py:36:from .history import VERSION, session_id
+works/src/git_harness/harnesses/antigravity/runtime.py:158:        if not isinstance(payload, dict) or payload.get("version") != VERSION:
+works/src/git_harness/harnesses/antigravity/runtime.py:279:    if value["version"] != 1 or value["native_id"] != session_id(session.session_id):
+works/src/git_harness/harnesses/claude/import_activity.py:89:            record.get("version") != metadata.VERSION
+works/src/git_harness/harnesses/codex/probe.py:61:        not registration._supported_platform()
+works/src/git_harness/harnesses/opencode/cold.py:38:from .history import VERSION, HistoryConflict, decode, native_id
+works/src/git_harness/harnesses/opencode/cold.py:69:    if row[2] != VERSION:
+works/src/git_harness/harnesses/opencode/cold.py:149:        if version.decode().strip().removeprefix("opencode v") != VERSION:
+works/src/git_harness/harnesses/opencode/cold.py:176:                decode(raw, session_id, cwd, native_version=VERSION, cursor=imported_cursor)
+works/src/git_harness/harnesses/opencode/cold.py:177:            snapshot = decode(raw, session_id, cwd, native_version=VERSION, cursor=cursor)
+works/src/git_harness/harnesses/opencode/cold.py:179:                expected = decode(payload, session_id, cwd, native_version=VERSION)
+works/src/git_harness/harnesses/pi/storage.py:54:        native_version=history.VERSION,
+works/src/git_harness/harnesses/pi/storage.py:76:        native_version=history.VERSION,
+works/src/git_harness/harnesses/pi/storage.py:116:        native_version=history.VERSION,
+works/src/git_harness/harnesses/pi/storage.py:125:            native_version=history.VERSION,
+works/src/git_harness/harnesses/antigravity/native.py:38:MAC_INTEL = sys.platform == "darwin" and platform.machine() == "x86_64"
+works/src/git_harness/harnesses/antigravity/native.py:43:    sys.platform.startswith("linux") and platform.machine() in {"aarch64", "arm64"}
+works/src/git_harness/harnesses/claude/channel_wire.py:11:VERSION = "2025-11-25"
+works/src/git_harness/harnesses/claude/channel_wire.py:111:                            "protocolVersion": VERSION,
+works/src/git_harness/harnesses/antigravity/adapter.py:16:from .history import VERSION, session_id
+works/src/git_harness/harnesses/antigravity/adapter.py:23:        tested_versions=(VERSION,) if native.SUPPORTED else (),
+works/src/git_harness/harnesses/pi/launch.py:68:            or header["version"] != 3
+works/src/git_harness/harnesses/pi/launch.py:82:            native_version=history.VERSION,
+works/src/git_harness/harnesses/pi/launch.py:98:    if not native.supported_platform():
+works/src/git_harness/harnesses/codex/api.py:26:from .history import VERSION, _json, session_id
+works/src/git_harness/harnesses/codex/api.py:123:            if not version or version[0] != VERSION or native_home != self.home:
+works/src/git_harness/harnesses/codex/api.py:317:            or row.get("cliVersion") != VERSION
+works/src/git_harness/harnesses/opencode/api.py:24:from .history import VERSION, _clock, _dump, _load, _same_cwd, decode, native_id
+works/src/git_harness/harnesses/opencode/api.py:211:            or value.get("version") != VERSION
+works/src/git_harness/harnesses/opencode/api.py:260:            decode(payload, session_id, cwd, native_version=VERSION, cursor=imported_cursor)
+works/src/git_harness/harnesses/opencode/api.py:261:        snapshot = decode(payload, session_id, cwd, native_version=VERSION, cursor=cursor)
+works/src/git_harness/harnesses/opencode/api.py:311:            initial = decode(payload, session_id, cwd, native_version=VERSION)
+works/src/git_harness/harnesses/opencode/api.py:343:            result = decode(_dump(readback).encode(), session_id, cwd, native_version=VERSION)
+works/src/git_harness/harnesses/claude/managed.py:77:        or value["version"] != 1
+works/src/git_harness/harnesses/claude/managed.py:115:        or arguments[5] != __version__
+works/src/git_harness/harnesses/claude/managed.py:147:    if not supervisor.supported_platform():
+works/src/git_harness/harnesses/claude/managed.py:285:            if not supervisor.supported_platform() or request.endpoints:
+works/src/git_harness/harnesses/pi/native.py:18:from .history import VERSION, session_id
+works/src/git_harness/harnesses/pi/native.py:20:NODE_SHA256 = "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f"
+works/src/git_harness/harnesses/pi/native.py:21:MAC_NODE_SHA256 = "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133"
+works/src/git_harness/harnesses/pi/native.py:60:        or metadata.get("version") != VERSION
+works/src/git_harness/harnesses/pi/native.py:162:def supported_platform():
+works/src/git_harness/harnesses/pi/native.py:163:    return (platform.system(), platform.machine()) in {("Linux", "aarch64"), ("Darwin", "x86_64")}
+works/src/git_harness/harnesses/pi/native.py:168:        MAC_NODE_SHA256
+works/src/git_harness/harnesses/pi/native.py:169:        if (platform.system(), platform.machine()) == ("Darwin", "x86_64")
+works/src/git_harness/harnesses/pi/native.py:170:        else NODE_SHA256
+works/src/git_harness/harnesses/pi/native.py:197:    if value["client_version"] != VERSION or type(value["pid"]) is not int or value["pid"] <= 0:
+works/src/git_harness/harnesses/pi/native.py:224:    if not supported_platform():
+works/src/git_harness/harnesses/antigravity/checkpoint.py:140:        captured["version"] != 1
+works/src/git_harness/harnesses/claude/storage.py:166:            or value["version"] != 1
+works/src/git_harness/harnesses/opencode/witness.py:41:from .history import VERSION
+works/src/git_harness/harnesses/opencode/witness.py:58:            | ({"origin"} if value["version"] == 2 else set())
+works/src/git_harness/harnesses/opencode/witness.py:66:    if value["version"] == 2:
+works/src/git_harness/harnesses/opencode/witness.py:130:            or info.get("version") != VERSION
+works/src/git_harness/harnesses/opencode/witness.py:305:                or (value["version"] == 2 and context.origin != value["origin"])
+works/src/git_harness/harnesses/opencode/witness.py:309:            if alive is False and value["version"] == 1:
+works/src/git_harness/harnesses/opencode/witness.py:322:                    or value["version"] != 2
+works/src/git_harness/harnesses/opencode/witness.py:341:            if value["version"] == 2:
+works/src/git_harness/harnesses/codex/runtime.py:57:    if not owned.registration._supported_platform():
+works/src/git_harness/harnesses/claude/launch.py:73:    if not supervisor.supported_platform():
+works/src/git_harness/harnesses/antigravity/read_context.py:18:from .history import FORMAT, VERSION, session_id
+works/src/git_harness/harnesses/antigravity/read_context.py:36:            "client_version": VERSION,
+works/src/git_harness/harnesses/antigravity/read_context.py:52:            != {"version", "harness", "client_version", "session_id", "launch_directory", "home"}
+works/src/git_harness/harnesses/antigravity/read_context.py:54:            or value["version"] != 1
+works/src/git_harness/harnesses/antigravity/read_context.py:60:            or value["client_version"] != VERSION
+works/src/git_harness/harnesses/antigravity/read_context.py:156:            or value["version"] != 1
+works/src/git_harness/harnesses/antigravity/read_context.py:164:        if (cursor.harness, cursor.session_id, cursor.format_version) != (
+works/src/git_harness/harnesses/opencode/plugin.ts:15:      context.app.version !== "2.0.23"
+works/src/git_harness/harnesses/pi/extension.ts:2:import { type ExtensionAPI, type ExtensionContext, getAgentDir, VERSION } from "@earendil-works/pi-coding-agent"
+works/src/git_harness/harnesses/pi/extension.ts:90:        (process.platform === "darwin" && process.arch === "x64")) || VERSION !== "0.80.6")
+works/src/git_harness/harnesses/pi/extension.ts:103:      return { client_version: VERSION, client_entry: clientEntry, explicit_extension: explicitExtension,
+works/src/git_harness/harnesses/pi/extension.ts:163:              request.version !== 1 || !["probe", "send"].includes(request.operation) ||
+works/src/git_harness/harnesses/opencode/adapter.py:30:def supported_platform() -> bool:
+works/src/git_harness/harnesses/opencode/adapter.py:31:    return sys.platform == "linux" or (sys.platform == "darwin" and platform.machine() == "x86_64")
+works/src/git_harness/harnesses/opencode/adapter.py:47:        if supported_platform()
+works/src/git_harness/harnesses/opencode/adapter.py:49:        ("2.0.23",) if supported_platform() else (),
+works/src/git_harness/harnesses/opencode/adapter.py:51:        activation_ownership=supported_platform(),
+works/src/git_harness/harnesses/opencode/adapter.py:63:        if supported_platform():
+works/src/git_harness/harnesses/opencode/adapter.py:77:        if supported_platform():
+works/src/git_harness/harnesses/opencode/adapter.py:84:        if supported_platform():
+works/src/git_harness/harnesses/opencode/read_context.py:36:    if type(record["version"]) is not int or record["version"] != 1:
+works/src/git_harness/harnesses/codex/adapter.py:27:from .history import VERSION
+works/src/git_harness/harnesses/codex/adapter.py:32:def supported_platform():
+works/src/git_harness/harnesses/codex/adapter.py:33:    return (sys.platform, platform.machine()) in {("linux", "aarch64"), ("darwin", "x86_64")}
+works/src/git_harness/harnesses/codex/adapter.py:43:        frozenset(Capability) if supported_platform() else frozenset(),
+works/src/git_harness/harnesses/codex/adapter.py:44:        tested_versions=(VERSION,) if supported_platform() else (),
+works/src/git_harness/harnesses/codex/adapter.py:49:        if not supported_platform():
+works/src/git_harness/harnesses/codex/adapter.py:64:        if not supported_platform():
+works/src/git_harness/harnesses/codex/adapter.py:71:        if not supported_platform():
+works/src/git_harness/harnesses/codex/adapter.py:78:        if not supported_platform():
+works/src/git_harness/harnesses/codex/adapter.py:87:        if not supported_platform():
+works/src/git_harness/harnesses/codex/adapter.py:94:        if not supported_platform():
+works/src/git_harness/harnesses/codex/adapter.py:101:        if not supported_platform():
+works/src/git_harness/harnesses/pi/adapter.py:25:from .history import VERSION
+works/src/git_harness/harnesses/pi/adapter.py:31:        frozenset(Capability) if native.supported_platform() else frozenset(),
+works/src/git_harness/harnesses/pi/adapter.py:32:        tested_versions=(VERSION,) if native.supported_platform() else (),
+works/src/git_harness/harnesses/opencode/registration.py:38:from .adapter import Adapter, supported_platform
+works/src/git_harness/harnesses/opencode/registration.py:174:        or not supported_platform()
+works/src/git_harness/harnesses/claude/metadata.py:30:VERSION = "2.1.295"
+works/src/git_harness/harnesses/claude/metadata.py:51:def executable_hashes():
+works/src/git_harness/harnesses/claude/metadata.py:102:    if checksum not in executable_hashes():
+works/src/git_harness/harnesses/claude/metadata.py:126:        if checksum not in executable_hashes() or not cwd.is_absolute() or not cwd.is_dir():
+works/src/git_harness/harnesses/claude/metadata.py:247:            or (sys.platform == "darwin" and platform.machine() == "x86_64")
+works/src/git_harness/harnesses/claude/metadata.py:277:                    or record.get("version") != VERSION
+works/src/git_harness/harnesses/pi/read_context.py:12:from .history import VERSION, _load, session_id
+works/src/git_harness/harnesses/pi/read_context.py:49:        "client_version": VERSION,
+works/src/git_harness/harnesses/pi/read_context.py:100:            or value["version"] != 1
+works/src/git_harness/harnesses/pi/read_context.py:103:            or value["client_version"] != VERSION
+works/src/git_harness/harnesses/claude/channel.py:88:    if native.harness != "claude" or owner is None or not supervisor.supported_platform():
+works/src/git_harness/harnesses/claude/supervisor.py:41:def supported_platform():
+works/src/git_harness/harnesses/claude/supervisor.py:42:    return (sys.platform, platform.machine()) in {("linux", "aarch64"), ("darwin", "x86_64")}
+works/src/git_harness/harnesses/claude/supervisor.py:46:    if not supported_platform():
+works/src/git_harness/harnesses/claude/supervisor.py:56:    if digest.hexdigest() not in metadata.executable_hashes():
+works/src/git_harness/harnesses/claude/adapter.py:25:from .metadata import VERSION
+works/src/git_harness/harnesses/claude/adapter.py:26:from .supervisor import supported_platform
+works/src/git_harness/harnesses/claude/adapter.py:43:        if supported_platform()
+works/src/git_harness/harnesses/claude/adapter.py:45:        tested_versions=(VERSION,) if supported_platform() else (),
+works/src/git_harness/harnesses/codex/owned.py:21:    if not registration._supported_platform():
+works/src/git_harness/harnesses/claude/read_context.py:8:from .metadata import VERSION
+works/src/git_harness/harnesses/claude/read_context.py:27:            "client_version": VERSION,
+works/src/git_harness/harnesses/claude/read_context.py:46:            != {"version", "harness", "client_version", "session_id", "launch_directory", "home"}
+works/src/git_harness/harnesses/claude/read_context.py:48:            or value["version"] != 1
+works/src/git_harness/harnesses/claude/read_context.py:51:            or value["client_version"] != VERSION
+works/src/git_harness/harnesses/pi/registration.py:143:        or value["version"] != 1
+works/src/git_harness/harnesses/codex/read_context.py:7:from .history import VERSION, _json, session_id
+works/src/git_harness/harnesses/codex/read_context.py:25:        "client_version": VERSION,
+works/src/git_harness/harnesses/codex/read_context.py:42:            != {"version", "harness", "client_version", "session_id", "launch_directory", "home"}
+works/src/git_harness/harnesses/codex/read_context.py:44:            or record["version"] != 1
+works/src/git_harness/harnesses/codex/read_context.py:47:            or record["client_version"] != VERSION
+works/src/git_harness/harnesses/codex/registration.py:24:from .history import VERSION, _json, session_id
+works/src/git_harness/harnesses/codex/registration.py:30:NATIVE_SHA256 = "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
+works/src/git_harness/harnesses/codex/registration.py:31:MAC_NATIVE_SHA256 = "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2"
+works/src/git_harness/harnesses/codex/registration.py:101:def _supported_platform():
+works/src/git_harness/harnesses/codex/registration.py:102:    return (platform.system(), platform.machine()) in {("Linux", "aarch64"), ("Darwin", "x86_64")}
+works/src/git_harness/harnesses/codex/registration.py:107:        MAC_NATIVE_SHA256
+works/src/git_harness/harnesses/codex/registration.py:108:        if (platform.system(), platform.machine()) == ("Darwin", "x86_64")
+works/src/git_harness/harnesses/codex/registration.py:109:        else NATIVE_SHA256
+works/src/git_harness/harnesses/codex/registration.py:153:    if not _supported_platform():
+works/src/git_harness/harnesses/codex/registration.py:197:        or meta.get("cli_version") != VERSION

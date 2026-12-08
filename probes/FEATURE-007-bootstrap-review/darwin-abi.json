@@ -1,0 +1,66 @@
+{
+  "host": "Darwin",
+  "machine": "arm64",
+  "os_release": "24.6.0",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+  "sdk_version": "26.2",
+  "header_sha256": "e427fa96b348537b21552b9de71e01039410bcad2cedee5584c5e5fddafd70fc",
+  "ctypes_from_actual_source": {
+    "Descriptor": {
+      "size": 8,
+      "alignment": 4,
+      "offsets": {}
+    },
+    "FileInfo": {
+      "size": 24,
+      "alignment": 8,
+      "offsets": {}
+    },
+    "VStat": {
+      "size": 136,
+      "alignment": 8,
+      "offsets": {
+        "ino": 8,
+        "size": 88,
+        "spare": 120
+      }
+    },
+    "VInfo": {
+      "size": 152,
+      "alignment": 8,
+      "offsets": {}
+    },
+    "FDInfo": {
+      "size": 176,
+      "alignment": 8,
+      "offsets": {
+        "vnode": 24
+      }
+    },
+    "BSDInfo": {
+      "size": 136,
+      "alignment": 8,
+      "offsets": {
+        "pgid": 100,
+        "device": 108,
+        "foreground": 112,
+        "birth_seconds": 120,
+        "birth_microseconds": 128
+      }
+    }
+  },
+  "c_sdk_compile_checks": [
+    {
+      "architecture": "arm64",
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "architecture": "x86_64",
+      "exit": 0,
+      "stderr": ""
+    }
+  ],
+  "c_assertions": "#include <stddef.h>\n#include <sys/proc_info.h>\n_Static_assert(sizeof(struct proc_fdinfo)==8,\"Descriptor size\");\n_Static_assert(sizeof(struct proc_fileinfo)==24,\"FileInfo size\");\n_Static_assert(sizeof(struct vinfo_stat)==136,\"VStat size\");\n_Static_assert(offsetof(struct vinfo_stat,vst_ino)==8,\"VStat.ino\");\n_Static_assert(offsetof(struct vinfo_stat,vst_size)==88,\"VStat.size\");\n_Static_assert(offsetof(struct vinfo_stat,vst_qspare)==120,\"VStat.spare\");\n_Static_assert(sizeof(struct vnode_info)==152,\"VInfo size\");\n_Static_assert(sizeof(struct vnode_fdinfo)==176,\"FDInfo size\");\n_Static_assert(offsetof(struct vnode_fdinfo,pvi)==24,\"FDInfo.vnode\");\n_Static_assert(sizeof(struct proc_bsdinfo)==136,\"BSDInfo size\");\n_Static_assert(offsetof(struct proc_bsdinfo,pbi_pgid)==100,\"BSDInfo.pgid\");\n_Static_assert(offsetof(struct proc_bsdinfo,e_tdev)==108,\"BSDInfo.device\");\n_Static_assert(offsetof(struct proc_bsdinfo,e_tpgid)==112,\"BSDInfo.foreground\");\n_Static_assert(offsetof(struct proc_bsdinfo,pbi_start_tvsec)==120,\"BSDInfo.birth_seconds\");\n_Static_assert(offsetof(struct proc_bsdinfo,pbi_start_tvusec)==128,\"BSDInfo.birth_microseconds\");\n",
+  "scope": "layout/prototypes plus ordinary kernel controls; no native harness executed"
+}
