@@ -25,18 +25,22 @@ def checkpoint(summary="summary λ 世界"):
     return 23, 3, wire.text_field(5, summary), None
 
 
-def test_native_summary_projects_in_order_without_flattening_other_checkpoint_context():
+def test_native_summary_projects_in_order_without_flattening_other_checkpoint_context(capsys):
     payload = checkpoint()[2] + wire.text_field(4, "OTHER INTENT")
     payload += wire.text_field(8, "PRIVATE MEMORY") + wire.bytes_field(14, b"PRIVATE SNAPSHOT")
+    payload += wire.text_field(255, "PRIVATE_NATIVE_VALUE")
     result = history.decode(fixture([(23, 3, payload, None)]), SID)
     assert result.events[-1].kind is EventKind.COMPACTION
     assert result.events[-1].content == CompactionContent("summary λ 世界")
     assert result.events[-1].role is None
     assert result.events[-1].provenance.record_index == 1
     assert result.cursor.record_count == 2
-    assert {v.reason: v.count for v in result.losses}["antigravity.omitted_compaction_fields"] == 3
+    assert {v.reason: v.count for v in result.losses}["antigravity.omitted_compaction_fields"] == 4
     assert "PRIVATE" not in repr(result) and "OTHER INTENT" not in repr(result)
     assert history.decode(fixture([(23, 3, payload, None)]), SID, result.cursor).events == ()
+    captured = capsys.readouterr()
+    assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
+    assert "PRIVATE_NATIVE_VALUE" not in captured.err
 
 
 def test_summary_is_not_checkpointed_past_an_unresolved_linked_tool():

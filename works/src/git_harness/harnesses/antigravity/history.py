@@ -186,12 +186,20 @@ def _external_text(payload, losses):
     SEND established101/114 and receiving USER semantics, not retained body bytes.
     """
     agent = one(payload, 4, 2, required=False)
+    _warn_fields(
+        dict.fromkeys(n for n, _, _ in payload), {4}, operation="read_history system-step payload"
+    )
     losses["antigravity.omitted_system_message_fields"] += sum(
         number != 4 for number, _, _ in payload
     )
     if agent is None:
         return None
     message = fields(agent)
+    _warn_fields(
+        dict.fromkeys(n for n, _, _ in message),
+        {3, 4, 9, 11},
+        operation="read_history agent message",
+    )
     text = one(message, 4, 2, required=False)
     embedded_step = one(message, 9, 2, required=False)
     if text is not None and embedded_step is not None:
@@ -219,6 +227,9 @@ def _text(items, number, *, required=True):
 
 def _tool_call(raw):
     value = fields(raw)
+    _warn_fields(
+        dict.fromkeys(n for n, _, _ in value), {1, 2, 3, 4, 5}, operation="read_history tool call"
+    )
     identity, name = _text(value, 1), _text(value, 2)
 
     def pairs(items):
@@ -276,6 +287,11 @@ def _media_images(payload, formats, losses):
             raise HistoryConflict("Antigravity image field encoding is invalid")
         media = fields(raw)
         legacy = formats[number]
+        _warn_fields(
+            dict.fromkeys(n for n, _, _ in media),
+            {1, 2} if legacy else {1, 2, 3, 5},
+            operation="read_history image metadata",
+        )
         try:
             mime = _text(media, 2 if legacy else 1, required=False)
             data = _text(media, 1, required=False) if legacy else one(media, 2, 2, required=False)
@@ -325,25 +341,53 @@ def _image_fields(number, images):
 
 def _tool_output(step_type, payload, losses):
     if step_type == 132:
+        _warn_fields(
+            dict.fromkeys(n for n, _, _ in payload),
+            {1, 2},
+            operation="read_history generic-tool payload",
+        )
         result = fields(one(payload, 2, 2))
+        _warn_fields(
+            dict.fromkeys(n for n, _, _ in result),
+            {1, 4},
+            operation="read_history generic-tool result",
+        )
         losses["antigravity.omitted_tool_fields"] += sum(n not in (1, 4) for n, _, _ in result)
         losses["antigravity.omitted_tool_fields"] += sum(n not in (1, 2) for n, _, _ in payload)
         return _text(result, 1, required=False) or ""
     if step_type == 38:
+        _warn_fields(
+            dict.fromkeys(n for n, _, _ in payload),
+            {2, 3, 5, 6},
+            operation="read_history MCP result",
+        )
         losses["antigravity.omitted_tool_fields"] += sum(
             n not in (2, 3, 5, 6) for n, _, _ in payload
         )
         return _text(payload, 3, required=False) or ""
     if step_type == 8:
+        _warn_fields(
+            dict.fromkeys(n for n, _, _ in payload), {4, 9}, operation="read_history file result"
+        )
         content = _text(payload, 4, required=False)
         selected = 4 if content is not None else 9
         losses["antigravity.omitted_tool_fields"] += sum(n != selected for n, _, _ in payload)
         return content if content is not None else (_text(payload, 9, required=False) or "")
     if step_type == 21:
+        _warn_fields(
+            dict.fromkeys(n for n, _, _ in payload),
+            {4, 5, 21, 26},
+            operation="read_history command result",
+        )
         for number in (21, 26):
             raw = one(payload, number, 2, required=False)
             if raw is not None:
                 output = fields(raw)
+                _warn_fields(
+                    dict.fromkeys(n for n, _, _ in output),
+                    {1, 2},
+                    operation="read_history command output",
+                )
                 full = _text(output, 1, required=False)
                 if full is None:
                     full = _text(output, 2, required=False)
@@ -357,6 +401,11 @@ def _tool_output(step_type, payload, losses):
         numbers = (4, 5)
     else:  # source-verified shell_exec output and error_message
         numbers = (3, 4)
+        _warn_fields(
+            dict.fromkeys(n for n, _, _ in payload),
+            set(numbers),
+            operation="read_history shell result",
+        )
     values = [_text(payload, n, required=False) for n in numbers]
     losses["antigravity.omitted_tool_fields"] += sum(n not in numbers for n, _, _ in payload)
     if all(v is not None for v in values):
@@ -391,7 +440,7 @@ def _project_rows(rows, native_id, trajectory):
             losses["antigravity.unsupported_step"] += 1
             continue
         outer = fields(row[9])
-        _warn_fields(dict.fromkeys(n for n, _, _ in outer), {1, 4, payload_fields[row[1]]})
+        _warn_fields(dict.fromkeys(n for n, _, _ in outer), {1, 4, 5, payload_fields[row[1]]})
         if one(outer, 1, 0) != row[1] or one(outer, 4, 0) != row[2]:
             raise HistoryConflict("Antigravity row and protobuf envelope disagree")
         payload = fields(one(outer, payload_fields[row[1]], 2))
@@ -401,7 +450,18 @@ def _project_rows(rows, native_id, trajectory):
                 {2, 5, 9},
                 operation="read_history user-step payload",
             )
+        elif row[1] == 15:
+            _warn_fields(
+                dict.fromkeys(n for n, _, _ in payload),
+                {1, 7, 20},
+                operation="read_history assistant-step payload",
+            )
         if row[1] == 23:
+            _warn_fields(
+                dict.fromkeys(n for n, _, _ in payload),
+                {5},
+                operation="read_history compaction payload",
+            )
             if row[2] != 3:
                 losses["antigravity.unsuccessful_compaction"] += 1
                 continue
@@ -482,8 +542,20 @@ def _project_rows(rows, native_id, trajectory):
                     )
             continue
         metadata = one(outer, 5, 2, required=False)
-        native_call = one(fields(metadata), 4, 2, required=False) if metadata is not None else None
-        column_call = one(fields(row[4]), 4, 2, required=False) if row[4] is not None else None
+        metadata_fields = fields(metadata) if metadata is not None else ()
+        column_fields = fields(row[4]) if row[4] is not None else ()
+        _warn_fields(
+            dict.fromkeys(n for n, _, _ in metadata_fields),
+            {4},
+            operation="read_history tool metadata",
+        )
+        _warn_fields(
+            dict.fromkeys(n for n, _, _ in column_fields),
+            {4},
+            operation="read_history tool metadata column",
+        )
+        native_call = one(metadata_fields, 4, 2, required=False)
+        column_call = one(column_fields, 4, 2, required=False)
         if (
             native_call is not None
             and column_call is not None

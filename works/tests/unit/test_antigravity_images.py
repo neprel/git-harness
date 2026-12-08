@@ -31,6 +31,32 @@ def image(data=b"image bytes", mime="image/png"):
     return Image(mime, base64.b64encode(data).decode())
 
 
+@pytest.mark.parametrize("legacy_format", [False, True])
+def test_existing_image_structural_metadata_warns_without_value_output(legacy_format, capsys):
+    payload = legacy() if legacy_format else media()
+    field = 5 if legacy_format else 9
+    source = fixture([(14, 3, wire.bytes_field(field, payload), None)])
+    before = history.decode(source, SID)
+    capsys.readouterr()
+    changed = fixture(
+        [
+            (
+                14,
+                3,
+                wire.bytes_field(field, payload + wire.text_field(255, "PRIVATE_NATIVE_VALUE")),
+                None,
+            )
+        ]
+    )
+    after = history.decode(changed, SID)
+    assert after.events == before.events and history.decode(changed, SID, after.cursor).events == ()
+    with pytest.raises(HistoryConflict, match="prefix"):
+        history.decode(changed, SID, before.cursor)
+    captured = capsys.readouterr()
+    assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
+    assert "PRIVATE_NATIVE_VALUE" not in captured.err
+
+
 def test_user_and_assistant_image_only_rows_preserve_bytes_mime_order_and_prefix():
     first = (
         14,

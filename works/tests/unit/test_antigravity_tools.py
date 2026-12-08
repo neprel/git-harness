@@ -157,10 +157,106 @@ def test_standalone_native_result_reconstructs_linked_pair_from_full_metadata_id
         (38, wire.bytes_field(2, call("A")) + wire.text_field(3, "mcp output")),
     ],
 )
-def test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata(step_type, payload):
-    value = history.decode(fixture([planner(call("A")), (step_type, 3, payload, call("A"))]), SID)
+def test_current_pin_builtin_and_mcp_results_use_explicit_call_metadata(step_type, payload, capsys):
+    source = fixture([planner(call("A")), (step_type, 3, payload, call("A"))])
+    value = history.decode(source, SID)
     assert value.events[-1].kind == EventKind.TOOL_RESULT
     assert value.events[-1].content.call_id == "A" and value.events[-1].content.text
+    capsys.readouterr()
+    changed = fixture(
+        [
+            planner(call("A")),
+            (step_type, 3, payload + wire.text_field(255, "PRIVATE_NATIVE_VALUE"), call("A")),
+        ]
+    )
+    after = history.decode(changed, SID)
+    assert after.events == value.events and history.decode(changed, SID, after.cursor).events == ()
+    with pytest.raises(HistoryConflict, match="prefix"):
+        history.decode(changed, SID, value.cursor)
+    captured = capsys.readouterr()
+    assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
+    assert "PRIVATE_NATIVE_VALUE" not in captured.err
+
+
+@pytest.mark.parametrize("position", ["call", "payload", "result", "run_result"])
+def test_existing_tool_structural_metadata_warns_without_traversing_arguments(position, capsys):
+    linked = call("A", {"futureArgumentField": "PRIVATE_ARGUMENT_VALUE"})
+    row = (
+        (21, 3, wire.bytes_field(21, wire.text_field(1, "result")), linked)
+        if position == "run_result"
+        else generic(linked)
+    )
+    before = history.decode(fixture([planner(linked), row]), SID)
+    if position == "call":
+        rows = [planner(linked + wire.text_field(255, "PRIVATE_NATIVE_VALUE")), row]
+    elif position == "payload":
+        rows = [
+            planner(linked),
+            (row[0], row[1], row[2] + wire.text_field(255, "PRIVATE_NATIVE_VALUE"), row[3]),
+        ]
+    else:
+        kind, number = (21, 21) if position == "run_result" else (132, 2)
+        rows = [
+            planner(linked),
+            (
+                kind,
+                3,
+                wire.bytes_field(
+                    number,
+                    wire.text_field(1, "result") + wire.text_field(255, "PRIVATE_NATIVE_VALUE"),
+                ),
+                linked,
+            ),
+        ]
+    capsys.readouterr()
+    changed = fixture(rows)
+    after = history.decode(changed, SID)
+    assert after.events == before.events
+    assert history.decode(changed, SID, after.cursor).events == ()
+    captured = capsys.readouterr()
+    assert not captured.out and "255" in captured.err and "Antigravity read_history" in captured.err
+    assert "PRIVATE_NATIVE_VALUE" not in captured.err and "futureArgumentField" not in captured.err
+    assert "PRIVATE_ARGUMENT_VALUE" not in captured.err
+
+
+@pytest.mark.parametrize("column", [False, True])
+def test_existing_tool_metadata_envelope_warns_without_changing_call_identity(column, capsys):
+    source = fixture([planner(call("A")), generic(call("A"))])
+    before = history.decode(source, SID)
+    with closing(sqlite3.connect(":memory:")) as db:
+        db.deserialize(source)
+        if column:
+            metadata = db.execute("SELECT metadata FROM steps WHERE idx=2").fetchone()[0]
+            db.execute(
+                "UPDATE steps SET metadata=? WHERE idx=2",
+                (metadata + wire.text_field(255, "PRIVATE_NATIVE_VALUE"),),
+            )
+        else:
+            raw = db.execute("SELECT step_payload FROM steps WHERE idx=2").fetchone()[0]
+            parts = []
+            for number, kind, value in wire.fields(raw):
+                if (number, kind) == (5, 2):
+                    value += wire.text_field(255, "PRIVATE_NATIVE_VALUE")
+                parts.append(
+                    wire.integer_field(number, value)
+                    if kind == 0
+                    else wire.bytes_field(number, value)
+                )
+            db.execute("UPDATE steps SET step_payload=? WHERE idx=2", (b"".join(parts),))
+        db.commit()
+        changed = db.serialize()
+    capsys.readouterr()
+    after = history.decode(changed, SID)
+    assert after.events == before.events and history.decode(changed, SID, after.cursor).events == ()
+    with pytest.raises(HistoryConflict, match="prefix"):
+        history.decode(changed, SID, before.cursor)
+    captured = capsys.readouterr()
+    assert (
+        not captured.out
+        and "255" in captured.err
+        and "Antigravity read_history tool metadata" in captured.err
+    )
+    assert "PRIVATE_NATIVE_VALUE" not in captured.err
 
 
 def test_truncated_command_output_is_explicit_loss_and_empty_default_is_not_truncation():
