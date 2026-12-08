@@ -40,7 +40,10 @@ delivery/lifecycle/history contracts. No new provider, transport or framework.
 
 ## Execution
 
-Await assignment after final CHANGE-012 verification. Evidence:
+Claimed developer/1 after TASK-043 submission and verified closed dependencies
+TASK-012/013/014/026/027/028. CHANGE-012 approved revision6180aaa7 remains the
+requirement source. Start with actual entry/ancestor identity and adapter contract
+audit; no native owner-host execution. Evidence:
 probes/TASK-042-harness-contract-compatibility/. Keep owner configuration and
 historical evidence unchanged. No native owner-host tests, push or publication.
 

@@ -76,8 +76,8 @@ published digests. Actual latest native compatibility remains TASK-044.
 Final worker submission: source `50e09fda5a7cc7dc4cb91b3ba35134971e4ea412`, exact23paths
 verified against tested worktree bytes; source commit excludes runtime/fixtures,
 old lock/pin JSON, owner overlays and LICENSE. See
-[task evidence](../../../probes/TASK-043-latest-harness-verification/README.md)
-and [verification](../../../probes/TASK-043-latest-harness-verification/verification.json).
+[task evidence](../../../../probes/TASK-043-latest-harness-verification/README.md)
+and [verification](../../../../probes/TASK-043-latest-harness-verification/verification.json).
 Full portable5063P/18native deselected/61warnings, combined90.95%, actual branch
 85.6624% (85%floor). Ruff, actionlint, existing native-selection and CI summary
 checks passed. Changing latest metadata, normal install/download integrity,
@@ -106,3 +106,9 @@ Antigravity acquisition is the main source uncertainty to investigate explicitly
 Manager decision: latest provisioning is independent of the Codex runtime review.
 Proceed with this priority-1 task while reviewer assesses TASK-041 exact source;
 no full native CI or unrelated adapter implementation is authorized here.
+
+Manager/1 routes submission34ba6aa7/source50e09fda to reviewer/1. Verify all four
+criteria, actual latest resolution/no old-version fallback, normal install/digest
+integrity, actual manifests/capsule expectations and unchanged required CI gates.
+Agy API403 and zero native execution remain explicit limits, not latest native
+acceptance. Review frozen source while TASK-042 runtime work proceeds separately.
