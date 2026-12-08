@@ -1,0 +1,22 @@
+{
+  "reviewer": "reviewer/1",
+  "worker": "developer/1",
+  "verdict": "accept",
+  "time_utc": "2026-12-08T15:25:46.765210+00:00",
+  "source_commit": "70b6c1df65713230e84943736ad4b8aa6c4a88f5",
+  "hosted_head": "e97752b20db9ff1bb9bed0c0b7f6f0aa3b7125b7",
+  "hosted_run": 48086070902,
+  "approved_change_revision": "6180aaa78cae2ad2b0135ff204ce4529492b7a07",
+  "excluded_draft": "200f9b8b",
+  "closed_dependencies": [
+    "tasks/close/developer/TASK-041-codex-contract-compatibility.md",
+    "tasks/close/developer/TASK-042-harness-contract-compatibility.md",
+    "tasks/close/developer/TASK-043-latest-harness-verification.md"
+  ],
+  "from": "tasks/review/reviewer/1/TASK-044-contract-docs-integration.md",
+  "to": "tasks/done/developer/TASK-044-contract-docs-integration.md",
+  "task_sha256": "a80ad62100363087ccbb6e7c3eb67b42a2bc9054b4c8c799452a7c82529f1f61",
+  "verified_relative_links": 40,
+  "manager_closed": false,
+  "git_index_used": false
+}

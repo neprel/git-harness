@@ -1,0 +1,42 @@
+[
+  {
+    "name": "portable-macos-15-intel-3.11-1",
+    "exit": 0
+  },
+  {
+    "name": "portable-ubuntu-latest-3.13-1",
+    "exit": 0
+  },
+  {
+    "name": "native-pi-1",
+    "exit": 0
+  },
+  {
+    "name": "portable-macos-15-intel-3.13-1",
+    "exit": 0
+  },
+  {
+    "name": "native-claude-1",
+    "exit": 0
+  },
+  {
+    "name": "portable-macos-15-intel-3.12-1",
+    "exit": 0
+  },
+  {
+    "name": "native-opencode-1",
+    "exit": 0
+  },
+  {
+    "name": "native-codex-1",
+    "exit": 0
+  },
+  {
+    "name": "portable-ubuntu-latest-3.11-1",
+    "exit": 0
+  },
+  {
+    "name": "portable-ubuntu-latest-3.12-1",
+    "exit": 0
+  }
+]

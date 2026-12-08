@@ -1,0 +1,433 @@
+{
+  "as_of_utc": "2026-12-08T15:11:41.255109+00:00",
+  "run": 48086070902,
+  "head": "e97752b20db9ff1bb9bed0c0b7f6f0aa3b7125b7",
+  "overall_status": "pending Native macOS job; standard watcher active",
+  "artifacts": [
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-antigravity.json",
+      "sha256": "fbc178d1f56a35caa5c43010a70d5d2d24a144fcb1d22cc069673ae91f530438",
+      "bytes": 1146,
+      "summary": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "client": "antigravity",
+        "suite": "acceptance",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "aarch64",
+        "pin": {
+          "version": "1.5.26",
+          "sha256": "f313f88961530f5fd133de30a2ae03dd490ef336ca379b00ebbacff88346eb53",
+          "archive_sha256": "75ce6c8443e8041a165dd69df590178463ed04c459d435a03f8b638e1a8561e6",
+          "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.26/agy_cli_linux_arm64.tar.gz",
+          "release_tag": "1.5.26",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+          "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-claude.json",
+      "sha256": "2b43e80c1ef8a9bbb62309029c0c4efba5ed4915d584c4377a675b5637e89889",
+      "bytes": 852,
+      "summary": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "client": "claude",
+        "suite": "acceptance",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "aarch64",
+        "pin": {
+          "version": "2.1.337",
+          "sha256": "1159d8c5981163c3c988f8f543f0314ae2decee19d9c97926bad203ce93fb5ca",
+          "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+          "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+          "package": "@anthropic-ai/claude-code",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+          "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-codex.json",
+      "sha256": "cc0c87f23747918dd5a9e743d1cb41dfb446fa8010a568e1d65762ffd1be8095",
+      "bytes": 827,
+      "summary": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "client": "codex",
+        "suite": "acceptance",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "aarch64",
+        "pin": {
+          "version": "0.174.0",
+          "sha256": "33a9518a5c8a23bb9e6706f57dae81db0dd48c2f7defd024edb3e060411806f7",
+          "lock_sha256": "e12f1cb1a6768edc064748832b2fcd55393cae21859a5bec867737e1d3db02c5",
+          "source": "https://registry.npmjs.org/@openai/codex",
+          "package": "@openai/codex",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+          "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-cycle.json",
+      "sha256": "87c264652b357c169d5431596227e4d459707d02b2b4d6057e58d513361b0575",
+      "bytes": 2848,
+      "summary": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "client": "codex",
+        "suite": "cycle",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "aarch64",
+        "pin": {
+          "version": "0.174.0",
+          "sha256": "33a9518a5c8a23bb9e6706f57dae81db0dd48c2f7defd024edb3e060411806f7",
+          "lock_sha256": "e12f1cb1a6768edc064748832b2fcd55393cae21859a5bec867737e1d3db02c5",
+          "source": "https://registry.npmjs.org/@openai/codex",
+          "package": "@openai/codex",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "clients": {
+          "codex": {
+            "version": "0.174.0",
+            "sha256": "33a9518a5c8a23bb9e6706f57dae81db0dd48c2f7defd024edb3e060411806f7",
+            "lock_sha256": "e12f1cb1a6768edc064748832b2fcd55393cae21859a5bec867737e1d3db02c5",
+            "source": "https://registry.npmjs.org/@openai/codex",
+            "package": "@openai/codex",
+            "platform": "linux",
+            "architecture": "aarch64"
+          },
+          "claude": {
+            "version": "2.1.337",
+            "sha256": "1159d8c5981163c3c988f8f543f0314ae2decee19d9c97926bad203ce93fb5ca",
+            "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+            "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+            "package": "@anthropic-ai/claude-code",
+            "platform": "linux",
+            "architecture": "aarch64"
+          },
+          "opencode": {
+            "version": "2.4.6",
+            "sha256": "d27224c969353e8733cb246bc15ceba1f80ae9a61e9836bb051f7d9fdf3e379a",
+            "lock_sha256": "05708870aa3068748abacb6a40bcb461b273c162244a241962e3aa5b0a91a192",
+            "source": "https://registry.npmjs.org/@opencode/cli",
+            "package": "@opencode/cli",
+            "platform": "linux",
+            "architecture": "aarch64"
+          },
+          "pi": {
+            "version": "1.8.0",
+            "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+            "lock_sha256": "8bba4db4b8607da086e61712312922d2964a5a9a56812cdb57eb774fd4f71b99",
+            "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+            "package": "@earendil-works/pi-coding-agent",
+            "platform": "linux",
+            "architecture": "aarch64"
+          },
+          "antigravity": {
+            "version": "1.5.26",
+            "sha256": "f313f88961530f5fd133de30a2ae03dd490ef336ca379b00ebbacff88346eb53",
+            "archive_sha256": "75ce6c8443e8041a165dd69df590178463ed04c459d435a03f8b638e1a8561e6",
+            "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.26/agy_cli_linux_arm64.tar.gz",
+            "release_tag": "1.5.26",
+            "platform": "linux",
+            "architecture": "aarch64"
+          }
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+          "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-opencode.json",
+      "sha256": "8f01c98f81cc0401b9d193bb7618779b723994606482ddf5676c05111cca5afa",
+      "bytes": 828,
+      "summary": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "client": "opencode",
+        "suite": "acceptance",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "aarch64",
+        "pin": {
+          "version": "2.4.6",
+          "sha256": "d27224c969353e8733cb246bc15ceba1f80ae9a61e9836bb051f7d9fdf3e379a",
+          "lock_sha256": "05708870aa3068748abacb6a40bcb461b273c162244a241962e3aa5b0a91a192",
+          "source": "https://registry.npmjs.org/@opencode/cli",
+          "package": "@opencode/cli",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+          "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-pi.json",
+      "sha256": "643e3d4d0085eaee8c77b2f6febd08e3860b3f97eff4dbb39f27bee6e7b90f75",
+      "bytes": 858,
+      "summary": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "client": "pi",
+        "suite": "acceptance",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "aarch64",
+        "pin": {
+          "version": "1.8.0",
+          "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+          "lock_sha256": "8bba4db4b8607da086e61712312922d2964a5a9a56812cdb57eb774fd4f71b99",
+          "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+          "package": "@earendil-works/pi-coding-agent",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+          "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-claude-1/native-foundation.json",
+      "sha256": "70c71c78c9025f07bccb2105187b215893d9153f810feab6fc2647382285265e",
+      "bytes": 850,
+      "summary": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "client": "claude",
+        "suite": "foundation",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "x86_64",
+        "pin": {
+          "version": "2.1.337",
+          "sha256": "e102f5752019657477a0f39f9c8eed2bab7bf99e6adbbe4be10f939a8990e282",
+          "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+          "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+          "package": "@anthropic-ai/claude-code",
+          "platform": "linux",
+          "architecture": "x86_64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+          "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-codex-1/native-foundation.json",
+      "sha256": "23d743a8d6291f37b7cc61caf9795bade06b8a123055990c52cbc0d252945416",
+      "bytes": 825,
+      "summary": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "client": "codex",
+        "suite": "foundation",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "x86_64",
+        "pin": {
+          "version": "0.174.0",
+          "sha256": "3ad531ae35b6619a9a6545d8d337aefb6efe9a63c7595da813a2c1e837944c1f",
+          "lock_sha256": "e12f1cb1a6768edc064748832b2fcd55393cae21859a5bec867737e1d3db02c5",
+          "source": "https://registry.npmjs.org/@openai/codex",
+          "package": "@openai/codex",
+          "platform": "linux",
+          "architecture": "x86_64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+          "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-opencode-1/native-foundation.json",
+      "sha256": "155b35768ca5df477cf35c9c0dbe1481136427531750e5109ec3243920911e38",
+      "bytes": 826,
+      "summary": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "client": "opencode",
+        "suite": "foundation",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "x86_64",
+        "pin": {
+          "version": "2.4.6",
+          "sha256": "0ca5e1a52f4854d8c75b60bd10de1bcde087defbde90f1344e6d65dd0c242971",
+          "lock_sha256": "05708870aa3068748abacb6a40bcb461b273c162244a241962e3aa5b0a91a192",
+          "source": "https://registry.npmjs.org/@opencode/cli",
+          "package": "@opencode/cli",
+          "platform": "linux",
+          "architecture": "x86_64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+          "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-pi-1/native-foundation.json",
+      "sha256": "b37b2584fd434b55608349c07c9be0f97dc87dd95f480559448a23759f63b53e",
+      "bytes": 856,
+      "summary": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "client": "pi",
+        "suite": "foundation",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "x86_64",
+        "pin": {
+          "version": "1.8.0",
+          "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+          "lock_sha256": "8bba4db4b8607da086e61712312922d2964a5a9a56812cdb57eb774fd4f71b99",
+          "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+          "package": "@earendil-works/pi-coding-agent",
+          "platform": "linux",
+          "architecture": "x86_64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+          "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+        }
+      }
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.11-1/portable.json",
+      "sha256": "424c41bd3da8e9efa04dfe18ac8e6aa8295080764699a8f76cb1b742153eb128",
+      "bytes": 164,
+      "summary": {
+        "tests": 5219,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "branch_coverage": 85.65014367816092,
+        "commit": "e97752b20db9ff1bb9bed0c0b7f6f0aa3b7125b7"
+      }
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.12-1/portable.json",
+      "sha256": "424c41bd3da8e9efa04dfe18ac8e6aa8295080764699a8f76cb1b742153eb128",
+      "bytes": 164,
+      "summary": {
+        "tests": 5219,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "branch_coverage": 85.65014367816092,
+        "commit": "e97752b20db9ff1bb9bed0c0b7f6f0aa3b7125b7"
+      }
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.13-1/portable.json",
+      "sha256": "f8d02b69f58583c4601aa4a6989688843cc424c87ac0d41e3c8b2dff3694c7d9",
+      "bytes": 163,
+      "summary": {
+        "tests": 5219,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "branch_coverage": 85.6860632183908,
+        "commit": "e97752b20db9ff1bb9bed0c0b7f6f0aa3b7125b7"
+      }
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.11-1/portable.json",
+      "sha256": "387023806d2ddc04a2543ad9d62a3e90240268c28896907f20009e8d9b569ad7",
+      "bytes": 163,
+      "summary": {
+        "tests": 5207,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "branch_coverage": 85.6860632183908,
+        "commit": "e97752b20db9ff1bb9bed0c0b7f6f0aa3b7125b7"
+      }
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.12-1/portable.json",
+      "sha256": "387023806d2ddc04a2543ad9d62a3e90240268c28896907f20009e8d9b569ad7",
+      "bytes": 163,
+      "summary": {
+        "tests": 5207,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "branch_coverage": 85.6860632183908,
+        "commit": "e97752b20db9ff1bb9bed0c0b7f6f0aa3b7125b7"
+      }
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.13-1/portable.json",
+      "sha256": "adf0cbdc073708ab89b23b5f86c8c2ae6971d4cbd0483ff80448523dfbf57ec5",
+      "bytes": 164,
+      "summary": {
+        "tests": 5207,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "branch_coverage": 85.70402298850574,
+        "commit": "e97752b20db9ff1bb9bed0c0b7f6f0aa3b7125b7"
+      }
+    }
+  ]
+}

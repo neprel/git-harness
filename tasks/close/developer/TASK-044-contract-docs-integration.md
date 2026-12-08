@@ -130,9 +130,9 @@ Checkpoint only, not a completed submission. Source commit:
 route independent candidate/failure assessment before hosted execution.
 
 Current source/artifacts/results/limits:
-[RESULTS.md](../../../../probes/TASK-044-contract-docs-integration/RESULTS.md).
+[RESULTS.md](../../../probes/TASK-044-contract-docs-integration/RESULTS.md).
 Proposed existing hosted execution:
-[HOSTED-PLAN.md](../../../../probes/TASK-044-contract-docs-integration/HOSTED-PLAN.md).
+[HOSTED-PLAN.md](../../../probes/TASK-044-contract-docs-integration/HOSTED-PLAN.md).
 R7 wheel SHA256 `be236afb09ce2f91551db072716758ab7544f43cc257335392b7229d19e6da48`;
 111 installed source files match the recorded435-file product snapshot.
 
@@ -205,7 +205,7 @@ timer not started and interrupted exit is not normal cleanup. Passing agy-render
 diagnostic uses R3 image, not R7. Native output versus renderer/DSR ordering remains
 unproved. Assessment proposes only narrow closed-fact exit and bounded raw-output/
 current-render diagnosis, not repeats-to-green or weaker oracles.
-[Full assessment, source scope, hosted-plan disposition and reproducer](../../../../probes/TASK-044-contract-docs-integration/reviewer-assessment/ASSESSMENT.md).
+[Full assessment, source scope, hosted-plan disposition and reproducer](../../../probes/TASK-044-contract-docs-integration/reviewer-assessment/ASSESSMENT.md).
 Task stays work/developer/1. No shared product/source edits, native execution,
 installation, Git staging/commit, push or hosted dispatch by reviewer.
 
@@ -225,7 +225,7 @@ owned interruption only, timer not started. Complete bounded raw stream replay
 matches original failed current frame exactly; DSR-race cause is not proved.
 No repeats or guessed source changes; manager notified, native work stopped.
 Detailed evidence/limits and immutable provenance:
-[correction-A1/RESULTS.md](../../../../probes/TASK-044-contract-docs-integration/correction-A1/RESULTS.md).
+[correction-A1/RESULTS.md](../../../probes/TASK-044-contract-docs-integration/correction-A1/RESULTS.md).
 Task remains work/incomplete, no hosted/push/publication; root LICENSE unchanged.
 
 A1 exact source checkpoint: `91474956e5d0251140aa53219c52715d885be015` (two product paths).
@@ -248,7 +248,7 @@ ONLCR, while disabling only output post-processing yields one exact full watch
 reply row from the same saved prefix. Narrow output-relay fixture correction
 justified, no runtime/oracle/status relaxation. This is not a native pass; timer
 not started and fresh affected native gates still required after correction.
-[Detailed assessment, raw-data controls and exact evidence](../../../../probes/TASK-044-contract-docs-integration/reviewer-assessment-A1/ASSESSMENT.md).
+[Detailed assessment, raw-data controls and exact evidence](../../../probes/TASK-044-contract-docs-integration/reviewer-assessment-A1/ASSESSMENT.md).
 No native harness, product source edit, task transition, owner state, Git staging/
 commit, push or hosted dispatch by reviewer. Original evidence preserved.
 
@@ -263,7 +263,7 @@ assertions/status/raises unchanged. Candidate prepare435source/111installed
 matches, zero coding-client calls. Exact source manifest97783ba9, scriptsac7c3330,
 Claude entry2881342f; installed wheel remainsaa71ea03. Full hashes/provenance,
 shared-user audit and proposed once-only affected Agy2/Claude3/cycle1 plan:
-[correction-render-exit/PLAN.md](../../../../probes/TASK-044-contract-docs-integration/correction-render-exit/PLAN.md).
+[correction-render-exit/PLAN.md](../../../probes/TASK-044-contract-docs-integration/correction-render-exit/PLAN.md).
 Manager notified before any native operation; awaiting coordination, no index use.
 
 Developer/1 coordinated native outcome on source97783ba9/scriptsac7c3330:
@@ -276,7 +276,7 @@ Signal field unavailable after trailing-empty trim, raw query stdout not retaine
 exact image tmux3.3a-3 binary contains pane_dead/status/signal format names.
 No product or signal/race cause inferred. Native work stopped, cycle held/not run,
 all task containers removed; no index use. Detailed records and limits:
-[correction-render-exit/RESULTS.md](../../../../probes/TASK-044-contract-docs-integration/correction-render-exit/RESULTS.md).
+[correction-render-exit/RESULTS.md](../../../probes/TASK-044-contract-docs-integration/correction-render-exit/RESULTS.md).
 
 Developer/1 exit-readiness correction prepared, no native/index use: ordinary and
 inherited import now preserve trailing query fields/named signal and require
@@ -287,7 +287,7 @@ semantics and actual remaining/error/cancellation guards, no new cutoff. Focused
 prepare436source/111installed matches0native. Exact source3b905b14, scripts08eb4222,
 entry3846583b/image dcad5a3f/wheel aa71ea03 unchanged. Proposed original Claude3
 then held cycle1, no repeat of unchanged Agy2. Full hashes, scope and budget
-clarification: [correction-exit-readiness/PLAN.md](../../../../probes/TASK-044-contract-docs-integration/correction-exit-readiness/PLAN.md).
+clarification: [correction-exit-readiness/PLAN.md](../../../probes/TASK-044-contract-docs-integration/correction-exit-readiness/PLAN.md).
 Awaiting manager coordination before fresh native verification; no index use.
 
 Developer/1 coordinated readiness verification stops incomplete in first ordinary
@@ -299,8 +299,8 @@ Existing filtered audit does not retain wait/ptrace syscall phases. Bounded
 missing boundary; verified controller30/runner10 SIGINT prevents later cases,
 explicit diagnostic interruption (exit2/no completed cases), not timeout/pass.
 Cycle not run; all owned containers removed, no further native/source/index work.
-Minimal in-work package: [correction-exit-readiness/REVIEW.md](../../../../probes/TASK-044-contract-docs-integration/correction-exit-readiness/REVIEW.md);
-precise evidence/limits: [RESULTS.md](../../../../probes/TASK-044-contract-docs-integration/correction-exit-readiness/RESULTS.md).
+Minimal in-work package: [correction-exit-readiness/REVIEW.md](../../../probes/TASK-044-contract-docs-integration/correction-exit-readiness/REVIEW.md);
+precise evidence/limits: [RESULTS.md](../../../probes/TASK-044-contract-docs-integration/correction-exit-readiness/RESULTS.md).
 Task remains work/incomplete pending independent audit/reap assessment.
 
 Developer/1 manager-directed tmux package investigation complete, metadata/archive
@@ -312,7 +312,7 @@ libjemalloc2 5.3.0-1 (Bookworm,632KiB) required; its closure and other dependenc
 already satisfy current image versions, no inspected libc/base upgrade/build deps.
 No installation/source edit/native/ordinary-control/index action. Exact proposal,
 signatures/hash chain, linkage/source/dependency evidence:
-[tmux-backports-investigation/REPORT.md](../../../../probes/TASK-044-contract-docs-integration/tmux-backports-investigation/REPORT.md).
+[tmux-backports-investigation/REPORT.md](../../../probes/TASK-044-contract-docs-integration/tmux-backports-investigation/REPORT.md).
 Manager disposition required before package/Docker changes; task remains work.
 
 Developer/1 owner approval4e41671b executed: exact Docker diff439f287e applied,
@@ -323,7 +323,7 @@ checks passes explicit final tmux0;436source/111installed match,0coding clients.
 New source04e33dfa/scripts eb07d1ec/image94b263de, wheel aa71ea03 unchanged.
 All acquisition/ordinary resources removed, no index use. Exact evidence and
 proposed once-serial original Claude3+heldcycle1 plan:
-[tmux-backports-install/REPORT.md](../../../../probes/TASK-044-contract-docs-integration/tmux-backports-install/REPORT.md).
+[tmux-backports-install/REPORT.md](../../../probes/TASK-044-contract-docs-integration/tmux-backports-install/REPORT.md).
 Native verification awaits manager exact-artifact coordination; task stays work.
 
 Developer/1 coordinated source04e33dfa/scriptseb07d1ec native outcome: full original
@@ -337,8 +337,8 @@ phase4 native error class/site or raw DB/home-config contents retained. No cause
 guessed. Verified owned diagnostic interruption exports original report, then
 collector resumes; cycle-2/aggregate1F is incomplete cleanup artifact, not timeout
 or pass. No final Codex or repeat; all containers removed, no index use.
-Minimal current in-work package: [tmux-backports-install/REVIEW.md](../../../../probes/TASK-044-contract-docs-integration/tmux-backports-install/REVIEW.md);
-[precise outcomes/limits](../../../../probes/TASK-044-contract-docs-integration/tmux-backports-install/RESULTS.md).
+Minimal current in-work package: [tmux-backports-install/REVIEW.md](../../../probes/TASK-044-contract-docs-integration/tmux-backports-install/REVIEW.md);
+[precise outcomes/limits](../../../probes/TASK-044-contract-docs-integration/tmux-backports-install/RESULTS.md).
 Await independent startup/import assessment; task stays work/incomplete.
 
 Developer/1 prepared phase4 capture plan/scripts only, product/source/index held.
@@ -351,7 +351,7 @@ Codex; diagnostic only, no cycle verdict. Ordinary capture/export/error controls
 0Native prepare436source/111installed matches and private transforms compile.
 Exact source04e33dfa/scripts70d53c9b/entry1e203bd1/reader d137a158, image94b263de.
 Detailed bounded plan and limitations:
-[phase4-capture/PLAN.md](../../../../probes/TASK-044-contract-docs-integration/phase4-capture/PLAN.md).
+[phase4-capture/PLAN.md](../../../probes/TASK-044-contract-docs-integration/phase4-capture/PLAN.md).
 No Native observation executed; manager coordination required before the one
 proposed observation, no new framework/dependency/timeout/source fix.
 
@@ -362,7 +362,7 @@ with labels; no auth/env/settings/whole-profile export. Bounded actual launch
 inputs/match flags persist BEFORE mismatch refusal, no foreign-profile reads.
 Same43 ordinary tests pass; refreshed0Native prepare436source/111installed matches.
 Source04e33dfa/image94b263de unchanged; scripts2f26b3de, reader9e6eb30c, entry1e203bd1.
-Superseded filter plan/prepare preserved; updated [phase4 plan](../../../../probes/TASK-044-contract-docs-integration/phase4-capture/PLAN.md).
+Superseded filter plan/prepare preserved; updated [phase4 plan](../../../probes/TASK-044-contract-docs-integration/phase4-capture/PLAN.md).
 No Native observation/product/source/index action; awaits manager coordination.
 
 Manager/1 coordination: reviewed correction-render-exit/PLAN.md and exact three-test-path diff. Proceed once serially with its original Agy two-case candidate gate, full Claude three-case diagnostic and original shared-cycle candidate gate. Inputs are source manifest97783ba956b7bf3d03995ce97484d1e73322f4e1869da61018a3d62491fa6720, scripts manifestac7c333045be3ab8d88ccc065c68fef0a55f4b8f2d33ee08645112cf478ae8a4, unchanged product wheelaa71ea03. Original assertions/waits/budgets/confinement remain; diagnostics do not clear historical failures by success. Stop on concrete failure or explicit missing boundary, report before any new source/run. No shared-index use, hosted/push/publication or owner-native clients.
@@ -383,7 +383,7 @@ blank remains pending/unavailable, nonzero/named signal fails immediately. Prese
 raw query/trailing fields; signal is symbolic, not numeric-only. No new timeout,
 status allowance, runtime change or wait framework. Correlated SystemExit0 is not
 kernel wait proof; historical failing final statuses still unavailable.
-[Full source-backed assessment and provenance](../../../../probes/TASK-044-contract-docs-integration/reviewer-tmux-assessment/ASSESSMENT.md).
+[Full source-backed assessment and provenance](../../../probes/TASK-044-contract-docs-integration/reviewer-tmux-assessment/ASSESSMENT.md).
 No native coding client run or product/source/oracle edit by reviewer. Host ordinary
 control setup attempts yielded no accepted evidence; all owned resources cleaned.
 No task transition, index/Git commit, push or hosted dispatch.
@@ -419,7 +419,7 @@ signal was sent; no causal-intervention claim. Preserve deny verification and
 external-attempt audit under FEATURE-011 R7, explicit final0, existing unbounded
 semantics. Zero native clients/dependency/source/index/dispatch actions; owned
 containers removed, LICENSE unchanged. No task transition; native/cycle held.
-[Evidence, exact tool linkage, primary patch and limitations](../../../../probes/TASK-044-contract-docs-integration/reviewer-audit-assessment/ASSESSMENT.md).
+[Evidence, exact tool linkage, primary patch and limitations](../../../probes/TASK-044-contract-docs-integration/reviewer-audit-assessment/ASSESSMENT.md).
 
 ### Independent tmux prerequisite proposal review, reviewer/1
 
@@ -434,7 +434,7 @@ Suitable concrete proposal for owner dependency decision via manager; no install
 authorization or task acceptance. Existing-audit ordinary child plan is appropriate
 with unchanged deny verification, explicit tmux0 and real cancellation semantics;
 historical causal proof/native gates remain absent. No install/source/native/index
-actions. [Full independent checks and limitations](../../../../probes/TASK-044-contract-docs-integration/reviewer-backports-assessment/ASSESSMENT.md).
+actions. [Full independent checks and limitations](../../../probes/TASK-044-contract-docs-integration/reviewer-backports-assessment/ASSESSMENT.md).
 
 Owner approval, 2026-12-08: owner replied «разрешаю» to the independently reviewed Docker-only tmux update and added libjemalloc2 (~632KiB). Apply exact proposed-docker.patch439f287efb68169c37247df994a31539852b2e07f79fbcec4ce656663c1946e3 on unchanged base, no product dependency/base/libc/source-build changes. Record actual apt solver/install/linkage; report any dependency scope difference before proceeding. First verify ordinary private child explicit tmux0 under unchanged audit/confinement and deny checks; then coordinate exact-source original Claude selection and held cycle. No new deadlines/status shortcuts, paid inference, owner-native clients, hosted push/dispatch or publication authorized.
 
@@ -452,7 +452,7 @@ checked; existing audit parser accepts retained trace, child denials101. No
 reviewer ordinary/native run or installation; metadata containers removed. Scoped
 prerequisite evidence accepted, task remains work/incomplete; separate coordinated
 Claude/cycle gates not accepted here. No historical causal/fresh/latest/hosted
-claim. [Independent evidence and limitations](../../../../probes/TASK-044-contract-docs-integration/reviewer-backports-install-assessment/ASSESSMENT.md).
+claim. [Independent evidence and limitations](../../../probes/TASK-044-contract-docs-integration/reviewer-backports-install-assessment/ASSESSMENT.md).
 
 Manager/1 independent startup/import review request: tmux-backports-install/REVIEW.md and RESULTS.md, source04e33dfa/scriptseb07d1ec. Verify new Claude3 result scope; inspect existing Antigravity import publication/startup SID/home/cwd/path contract and retained phase4 frame/artifact metadata for smallest demonstrated correction or precise missing fact. Four completed phases are not full cycle acceptance; original DB/sidecar bytes were not exported and hashes alone prove no native-load reason. Read-only source/ordinary-data existing fixture controls allowed, zero native clients; no new reverse-engineering/dependency/framework or source edits. Preserve canonical data, actual identity, no-op/prefix and init refusal. Native/cycle stay stopped pending concrete review outcome.
 
@@ -470,7 +470,7 @@ statusLine and untagged cached registration error do not diagnose cause. Existin
 49 selection/write/foreground unit assertions pass; pytest exit1 solely global
 coverage21.23%<85% on targeted subset, no fullsuite claim. Zero reviewer native/
 source/index action. Preserve refusal/prefix/context; no uncertain retry. Taskwork/
-cycleincomplete. [Exact missing fact, minimum next action and limitations](../../../../probes/TASK-044-contract-docs-integration/reviewer-startup-import-assessment/ASSESSMENT.md).
+cycleincomplete. [Exact missing fact, minimum next action and limitations](../../../probes/TASK-044-contract-docs-integration/reviewer-startup-import-assessment/ASSESSMENT.md).
 
 Manager/1 next investigation scope after reviewer-startup-import-assessment: existing operation raw selection/load contents are unrecoverable; do not guess a source fix. Prepare smallest existing-cycle phase4 capture plan using existing SQLite/wire/read-context helpers: controlled conversation/summary/cache/receipt association before launch and at first not-found/init failure, actual selected SID/profile/settings/cwd, bounded relevant existing native error facts. Retain controlled import artifacts in cleanup before deletion, excluding auth/environment/unrelated profile contents. Validate capture export/error branches with ordinary fixture data first, no new framework/dependency/reverse engineering. Provide exact script/source hashes and plan before one separately coordinated native observation; no native run yet. No change to history format, registration refusal, prefix checks or exit requirement.
 
@@ -480,7 +480,7 @@ bounded actual prelaunch inputs/match flags before admission comparison, so an
 actual HOME/cwd/path mismatch is not lost as generic unavailable; still refuse
 out-of-scope profile reads. No new generic machinery/test expansion requested.
 Await refreshed hashes/ordinary validation; no final script/native approval.
-[Preflight snapshot](../../../../probes/TASK-044-contract-docs-integration/reviewer-phase4-preflight/PREFLIGHT.md).
+[Preflight snapshot](../../../probes/TASK-044-contract-docs-integration/reviewer-phase4-preflight/PREFLIGHT.md).
 
 Manager/1 coordination after phase4 preflight corrections: same43 ordinary controls and zero-Native prepare pass; actual bounded controlled DB/selected summary/cache retained before writer/decode comparisons, actual launch inputs before scope guard, no out-of-scope profile reads. Proceed ONE faithful original prefix0..3 then phase4-only diagnostic observation under existing confinement/audit/mocks, source04e33dfa/image94b263de/wheelaa71ea03; scripts2f26b3ded832992d1038abafcd63338748161e372f4869e62f7e2103c0f031e6 / reader9e6eb30c099c09143e7763033c1cae06b97d74663d738141081524eec9b79a98 / unchanged entry1e203bd1. Stop on existing init-failure frame or verified Agy registration before user turn/phase5, export before cleanup. Always diagnostic/incomplete, not full-cycle acceptance. Preserve actual differences and missing facts; no automatic repeat/new source change until findings. No index/push/hosted/publication.
 
@@ -499,7 +499,7 @@ requested command; recipient/history/prefix/admission/internal formats preserved
 Original approved6180aaa7 exactscope retained, draft not applied/current. No new
 framework/dependency/transport or reviewer product/spec/native/index actions.
 Taskwork; existing phase4 observation unaffected. [Verdict, CHANGE link and exact
-hashes](../../../../probes/TASK-044-contract-docs-integration/reviewer-native-field-amendment/ASSESSMENT.md).
+hashes](../../../probes/TASK-044-contract-docs-integration/reviewer-native-field-amendment/ASSESSMENT.md).
 
 
 ### Developer phase4 diagnostic capture outcome, 2026-12-08
@@ -520,7 +520,7 @@ Prior not-found cause unproved; no product correction inferred. Source04e33dfa /
 image94b263de / wheelaa71ea03 unchanged; scriptseefb77e6 (corrected entrye54a35e2).
 All planned exports succeeded and container removed. No source/index/native repeat
 or amendment implementation. Taskwork/incomplete. Evidence:
-[phase4 RESULTS](../../../../probes/TASK-044-contract-docs-integration/phase4-capture/RESULTS.md),
+[phase4 RESULTS](../../../probes/TASK-044-contract-docs-integration/phase4-capture/RESULTS.md),
 selection-analysis.json and observation-evidence-manifest.json in that directory.
 
 Manager/1 phase4 result review request: phase4-capture/RESULTS.md, selection-analysis.json and retained selected artifacts, source04e33dfa/scriptseefb77e6. Independently verify eight-event DB/receipt continuity and actual selected routing/registration; inspect concrete Invalid Project warning against existing project/workspace publication/configuration contract. Distinguish native summary metadata normalization and probe exact-preview comparison from required conversation data. No source correction or previous notfound cause is yet proved. Use retained data and existing source/helpers only, zero native clients; no fork/new backend/config mutation/reverse engineering. Propose smallest demonstrated correction or exact missing fact, preserve required continuation/exit/full-cycle gates. Native-field amendment remains draft pending final owner approval.
@@ -538,7 +538,7 @@ project association is established. No phase4turn/phase5; deliberate observation
 stop is notgatepass. No product fix/fork/configmutation/retry justified; minimum
 missingfact is actual Native project validity for selected SID/profile/cwd.
 Amendmentpending; no reviewer native/source/index. Taskwork. [Assessment and
-independent offline checks](../../../../probes/TASK-044-contract-docs-integration/reviewer-phase4-observation/ASSESSMENT.md).
+independent offline checks](../../../probes/TASK-044-contract-docs-integration/reviewer-phase4-observation/ASSESSMENT.md).
 
 Manager/1 investigation assignment after reviewer-phase4-observation: eight-event/all-table continuity and actual routing independently confirmed. Investigate exact Native Invalid Project condition using existing retained controlled data, existing adapter/native reference and official documented/project-selection code or strings already available; identify which project association Native expects and how ordinary existing import/run supplies it. Current literal default-cli-project is unproved, not authority to invent another ID. No new native observation, generic instrumentation, assembly/disassembly storage, backend, fork or config mutation. Report concrete condition/provenance and minimal adapter/fixture correction or material scope conflict; do not simply repeat missing-fact capture without a specific hypothesis. Existing FEATURE-012 R4 requires continuation/new turn, so registration alone cannot close the cycle.
 
@@ -558,7 +558,7 @@ branch not claimed. Smallest proposed fixture correction: use existing actual
 Native-initialized inactive private profile before import; preserve Native-created
 project, no guessed config/ID/fork/backend. Requires manager source/native scope;
 not implemented. Metadata-preview probe error remains separate. No source/index
-change; taskwork/incomplete. [Report/provenance/limits](../../../../probes/TASK-044-contract-docs-integration/project-validity/REPORT.md).
+change; taskwork/incomplete. [Report/provenance/limits](../../../probes/TASK-044-contract-docs-integration/project-validity/REPORT.md).
 
 Manager/1 disposition after project-validity/REPORT.md/source inspection: cycle_profiles.prepare synthesizes an initialized profile but omits native project initialization. Prepare minimal fixture correction reusing existing ordinary Native startup/profile preparation before import, preserving actual Native-created default project. No hand-written project JSON/ID, new backend/fork/public product operation, model turn or dependency. Test setup only; keep source/profile/ownership/provider-count effects explicit and isolated. Before any native execution provide exact correction/affected ordinary checks, artifact hashes and smallest native-init plus original-cycle plan. Missing postlaunch project state means this is a demonstrated preparation gap/candidate explanation, not proved sole cause or a historical pass.
 
@@ -583,7 +583,7 @@ patchb41d77cf0e3154548d5106abbe6bf0b048b7563f158b7c76ea193d5cd69248a2;
 Parentimage94b263de not yet updated. Existingoracle retainedframe ordinaryreplay
 passes with controlledcursor/mode; earlier incomplete mock was incorrectly called
 captionblocker and immediately corrected to manager. No oracle/productpolicy fix.
-[Exact plan/checks/diff](../../../../probes/TASK-044-contract-docs-integration/project-preparation/PLAN.md).
+[Exact plan/checks/diff](../../../probes/TASK-044-contract-docs-integration/project-preparation/PLAN.md).
 Await exact-image/preflight/native scope; no index/native run, taskwork/incomplete.
 
 Manager/1 candidate review/preparation scope: project-preparation/PLAN.md/source.patch, source63f000c171ce4a584bcccd9ff1119e678b61c81645d42204bb524ff5ebca005d / patchb41d77cf0e3154548d5106abbe6bf0b048b7563f158b7c76ea193d5cd69248a2. Three test paths only, original input oracle unchanged. Developer may prepare derivative image/compile+source436/installed111 preflight with zero native clients; record exact image ID. Reviewer independently checks concrete preparation/cancellation/namespace/zero-turn/current ownership and unchanged cycle requirements. No native execution until review and exact image receipt; task remains work, no index/push/hosted/publication.
@@ -600,7 +600,7 @@ canonical effects, exactprocess/normalexit/ownedcancel guards preserved; origina
 oracle/provider/fullcycle guards unchanged. Independent66ordinaryP0.47s, tests.xml.
 Executor image preflight436/111+compile3/import/0Native/cleanup receipts verified.
 Native-created prerequisites/actual continuation unproved; no historicalsolecause
-claim. Amendmentseparatepending;0reviewer native/source/index. [Review/evidence](../../../../probes/TASK-044-contract-docs-integration/reviewer-project-preparation/ASSESSMENT.md).
+claim. Amendmentseparatepending;0reviewer native/source/index. [Review/evidence](../../../probes/TASK-044-contract-docs-integration/reviewer-project-preparation/ASSESSMENT.md).
 
 Manager/1 native coordination after reviewer-project-preparation verification: proceed ONE original full shared-cycle gate on prepared image8c606df10b2c4e135171ea554a43a47be8903b0b050ad1817d6937a199c45543, source63f000c171ce4a584bcccd9ff1119e678b61c81645d42204bb524ff5ebca005d / patchb41d77cf. Include reviewed zero-turn native project startup/normal exit, then all six original phases under unchanged audit/deny/mock quotas and prefix/no-op/owner/normal-exit requirements. Stop/report first concrete failure or missing setup prerequisite, no fabricated project/index/model turn/retry. No optional-field policy implementation, index/push/hosted/publication. Exact success would be local controlled candidate evidence, not retrospective proof or fresh hosted/latest resolution.
 
@@ -636,7 +636,7 @@ RawJUnit/setup/controller/perphase runtimecopies unavailable due exportererror;
 no fabricatedreceipts or actualtraceback/solehistoricalcause claim. Sufficient
 localgate evidence with limitation; no Native replay merely for reportcopies.
 Finalchecks/hosted/amendment remain separate; taskwork,0reviewer source/native/index.
-[Assessment and exact verification](../../../../probes/TASK-044-contract-docs-integration/reviewer-project-cycle-result/ASSESSMENT.md).
+[Assessment and exact verification](../../../probes/TASK-044-contract-docs-integration/reviewer-project-cycle-result/ASSESSMENT.md).
 
 Manager/1 accepts reviewer-project-cycle-result scoped verdict: original local full-cycle functional pass sufficiently evidenced on image8c606df1/source63f000c1, no replay solely for missing diagnostic copies. Raw JUnit/detailed phase/setup facts remain unavailable; do not manufacture or extend claims beyond passing original assertions. Final exact-source checks/hosted verification and owner-pending native-field amendment remain separate; task stays work, no closure or publication.
 
@@ -673,7 +673,7 @@ approvedCHANGE0126180aaa7 scope covered locally; draft200f9b8b excluded/unimplem
 NO BLOCKING LOCAL FINDING: ready for manager exactrevision HOSTED COORDINATION,
 not taskacceptance/closure/freshhosted/release/fleetreadiness. Taskwork; required
 CI/LinuxARM64/macOSIntel freshlatest checks pending. No reviewer source/native/
-index/push/dispatch. [Final assessment and independent recomputation](../../../../probes/TASK-044-contract-docs-integration/reviewer-final-current/ASSESSMENT.md).
+index/push/dispatch. [Final assessment and independent recomputation](../../../probes/TASK-044-contract-docs-integration/reviewer-final-current/ASSESSMENT.md).
 
 Developer metadata inventory refreshed after reviewer-final-current assessment/taskappend: add final reviewer ASSESSMENT.md/checks.json plus manager-requested4exactlink targets. All selectedfiles hashes refreshed, source70b6c1df65713230e84943736ad4b8aa6c4a88f5 unchanged/indexfree. Independent local finalreview readyfor manager hostedcoordination; taskwork/hostedpending, no staging or external/native actions. Exact currentmetadata proposal final-regression/metadata-inventory.json/summary; await separate scopedwindow.
 
@@ -702,9 +702,9 @@ Criterion1: concrete native-release/CPU support tables and obsolete build-policy
 claims were removed from current README/setup/configuration/CLI/source/testing
 references; functions/interfaces/limitations remain explicit. Technical reports,
 Python requirements, internal schema identifiers and historical/upstream evidence
-were preserved. [Current source/docs composition](../../../../probes/TASK-044-contract-docs-integration/final-regression/CANDIDATE.md),
-[exact source freeze](../../../../probes/TASK-044-contract-docs-integration/final-regression/FREEZE.md),
-and [independent final current review](../../../../probes/TASK-044-contract-docs-integration/reviewer-final-current/ASSESSMENT.md).
+were preserved. [Current source/docs composition](../../../probes/TASK-044-contract-docs-integration/final-regression/CANDIDATE.md),
+[exact source freeze](../../../probes/TASK-044-contract-docs-integration/final-regression/FREEZE.md),
+and [independent final current review](../../../probes/TASK-044-contract-docs-integration/reviewer-final-current/ASSESSMENT.md).
 
 Criterion2: installed config/origin/invocation/user-content preservation evidence,
 portable checks and unchanged existing per-adapter native selections cover the
@@ -714,23 +714,23 @@ Final actual local macOSARM portable5219P,18native deselected,61warnings,
 Fresh hosted Linux Python3.11/12/13 each5207P and macOSIntel each5219P,0F/E/skip.
 On BOTH LinuxARM64 and macOSIntel: Codex1P/Claude3P/OpenCode4P/Pi1P/Antigravity2P,
 plus one original shared fullcycle1P per OS, each0F/E/skip/exit0. No paid inference,
-owner state or universal pair replay. [Final local regression](../../../../probes/TASK-044-contract-docs-integration/final-regression/RESULTS.md),
-[hosted independent assessment](../../../../probes/TASK-044-contract-docs-integration/hosted-review-48086070902/ASSESSMENT.md).
+owner state or universal pair replay. [Final local regression](../../../probes/TASK-044-contract-docs-integration/final-regression/RESULTS.md),
+[hosted independent assessment](../../../probes/TASK-044-contract-docs-integration/hosted-review-48086070902/ASSESSMENT.md).
 
 Criterion3: observed latest native/storage/context/renderer/exit/project preparation
 changes produced specific reviewed adapter/fixture corrections. No skipped native
 gate, old-client fallback, weakened ownership/prefix/normal-exit assertion or
 unapproved interface expansion is used. All affected final436 source bytes were
-checked independently and in fresh hosted CI. [Accepted scoped local cycle](../../../../probes/TASK-044-contract-docs-integration/reviewer-project-cycle-result/ASSESSMENT.md),
-[final current review](../../../../probes/TASK-044-contract-docs-integration/reviewer-final-current/ASSESSMENT.md),
+checked independently and in fresh hosted CI. [Accepted scoped local cycle](../../../probes/TASK-044-contract-docs-integration/reviewer-project-cycle-result/ASSESSMENT.md),
+[final current review](../../../probes/TASK-044-contract-docs-integration/reviewer-final-current/ASSESSMENT.md),
 and prior exact reviews already linked above preserve correction/provenance history.
 
 Criterion4: exact commits/artifact hashes/versions/counts/provenance and limitations
 are retained. Owner-started supervisor installation/bootstrap guidance is reviewable
 in works/docs/configuration.md; no release/tag/publication, owner install, session
 replacement or trigger provisioning was performed by this developer. Manager alone
-performed authorized normal CI push/coordination. [Hosted original report index](../../../../probes/TASK-044-contract-docs-integration/hosted-review-48086070902/final-evidence.json),
-[final existing hosted plan](../../../../probes/TASK-044-contract-docs-integration/final-regression/HOSTED-PLAN-CURRENT.md).
+performed authorized normal CI push/coordination. [Hosted original report index](../../../probes/TASK-044-contract-docs-integration/hosted-review-48086070902/final-evidence.json),
+[final existing hosted plan](../../../probes/TASK-044-contract-docs-integration/final-regression/HOSTED-PLAN-CURRENT.md).
 
 Hosted run [48086070902](https://github.com/neprel/git-harness/actions/runs/48086070902)
 completed all13jobs SUCCESS at exacte97752b2. Reviewer independently verified22
@@ -760,3 +760,21 @@ no implementation edit or native/portable replay is requested. Manager retains
 CHANGE-012 application/archive, task closure and all release decisions.
 
 Manager/1 final review routing: submitted original CHANGE-0126180aaa7 scope to reviewer/1, source70b6c1df65713230e84943736ad4b8aa6c4a88f5 / tested63f000c1 / hosted48086070902 exacte97752b2. Reuse independent final-current, hosted and scoped cycle/adapter approvals; verify all four task criteria, closed dependencies and preserved evidence/limits. Native-field amendment200f9b8b remains draft/unimplemented/excluded. No new tests/native runs needed absent concrete finding. Accept to done/developer or return actual blocker; manager alone closes.
+
+## Final formal acceptance — reviewer/1, 2026-12-08T15:25:46.765210+00:00
+
+Verdict: ACCEPT for ORIGINAL approved CHANGE-0126180aaa7 scope. Exactsource
+70b6c1df65713230e84943736ad4b8aa6c4a88f5 /tested436-file63f000c1 /hostedrun
+48086070902 exacte97752b20db9ff1bb9bed0c0b7f6f0aa3b7125b7 verified. Allfour
+criteria satisfied using accepted independent final-current/hosted/scopedreviews;
+TASK041/042/043 are closed dependencies. Freshhosted13jobsSUCCESS,22original
+reports/12artifacts; allfive adapterselections +one fullcycle on each requiredOS
+and6portablejobs0F/E/skip. Exactsource/provenance and preserved priorfindings/
+localexportloss explicitly reviewed; no historicalsolecause reconstruction.
+Draft200f9b8b fieldamendment excluded/unimplemented. Points/identities/history
+retained. No reruns/product/index/push/dispatch/nativeownerhost actions.
+Accept review/reviewer/1 -> done/developer; MANAGER CLOSURE remains separate.
+Navigation links adjusted only for one-level shallower done/developer path.
+[Final criterion verdict and evidence](../../../probes/TASK-044-contract-docs-integration/reviewer-final-task/ASSESSMENT.md).
+
+Manager/1 final closure: all four original6180aaa7 criteria independently accepted; exactsource70b6/source63f000c1 and hosted48086070902/e97752b2 all13jobs verified. Closed041/042/043 dependencies, approvals and material historical/export limitations preserved. TASK-044 closes only its original approved scope; draft200f9b8b native-field policy remains pending owner approval and implementation, with no release/fleet/bootstrap authorization. No reruns needed.

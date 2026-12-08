@@ -1,0 +1,28 @@
+{
+  "tests": 4,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "failure_facts": [],
+  "observations": [],
+  "client": "opencode",
+  "suite": "acceptance",
+  "exit": 0,
+  "platform": "linux",
+  "architecture": "aarch64",
+  "os_release": "7.0.0-1020-azure",
+  "pin": {
+    "version": "2.4.6",
+    "sha256": "d27224c969353e8733cb246bc15ceba1f80ae9a61e9836bb051f7d9fdf3e379a",
+    "lock_sha256": "05708870aa3068748abacb6a40bcb461b273c162244a241962e3aa5b0a91a192",
+    "source": "https://registry.npmjs.org/@opencode/cli",
+    "package": "@opencode/cli",
+    "platform": "linux",
+    "architecture": "aarch64"
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+    "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+  }
+}

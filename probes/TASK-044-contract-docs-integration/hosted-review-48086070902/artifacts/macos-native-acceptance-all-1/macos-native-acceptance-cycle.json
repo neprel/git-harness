@@ -1,0 +1,75 @@
+{
+  "tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "failure_facts": [],
+  "observations": [],
+  "client": "codex",
+  "suite": "cycle",
+  "exit": 0,
+  "platform": "darwin",
+  "architecture": "x86_64",
+  "os_release": "24.6.0",
+  "pin": {
+    "version": "0.174.0",
+    "sha256": "eb2f2f803a94c7e2299f79c4fbd08c465bba0c09c6ab9e084f88e43cb4e054a8",
+    "lock_sha256": "e12f1cb1a6768edc064748832b2fcd55393cae21859a5bec867737e1d3db02c5",
+    "source": "https://registry.npmjs.org/@openai/codex",
+    "package": "@openai/codex",
+    "platform": "darwin",
+    "architecture": "x86_64"
+  },
+  "clients": {
+    "codex": {
+      "version": "0.174.0",
+      "sha256": "eb2f2f803a94c7e2299f79c4fbd08c465bba0c09c6ab9e084f88e43cb4e054a8",
+      "lock_sha256": "e12f1cb1a6768edc064748832b2fcd55393cae21859a5bec867737e1d3db02c5",
+      "source": "https://registry.npmjs.org/@openai/codex",
+      "package": "@openai/codex",
+      "platform": "darwin",
+      "architecture": "x86_64"
+    },
+    "claude": {
+      "version": "2.1.337",
+      "sha256": "c42fbaf51be2563b983cc7ec7926688fa1dc994857c1c550220b0099fcdf4d8f",
+      "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+      "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+      "package": "@anthropic-ai/claude-code",
+      "platform": "darwin",
+      "architecture": "x86_64"
+    },
+    "opencode": {
+      "version": "2.4.6",
+      "sha256": "997009516d1e4c6c8b3a3900ad8b4d912e6f46e80a258c6a34a64db7d43ab619",
+      "lock_sha256": "05708870aa3068748abacb6a40bcb461b273c162244a241962e3aa5b0a91a192",
+      "source": "https://registry.npmjs.org/@opencode/cli",
+      "package": "@opencode/cli",
+      "platform": "darwin",
+      "architecture": "x86_64"
+    },
+    "pi": {
+      "version": "1.8.0",
+      "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+      "lock_sha256": "8bba4db4b8607da086e61712312922d2964a5a9a56812cdb57eb774fd4f71b99",
+      "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+      "package": "@earendil-works/pi-coding-agent",
+      "platform": "darwin",
+      "architecture": "x86_64"
+    },
+    "antigravity": {
+      "version": "1.5.26",
+      "sha256": "a206eb1064cd65249a4f080221947b01bbaa87185e5a340e01cb07de099340a2",
+      "archive_sha256": "c2477381a984705059c66f60e5b89699a2519633242053d4e8f7431add9280c2",
+      "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.26/agy_cli_mac_x64.tar.gz",
+      "release_tag": "1.5.26",
+      "platform": "darwin",
+      "architecture": "x86_64"
+    }
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+    "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+  }
+}
