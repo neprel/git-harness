@@ -1,6 +1,5 @@
 """Pinned-parent checks against synthetic files/processes; never run Node or Pi."""
 
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -34,23 +33,12 @@ def parent(request, workspace, monkeypatch):
             {
                 "name": "@earendil-works/pi-coding-agent",
                 "version": "0.80.6",
+                "bin": {"pi": "dist/cli.js"},
             }
         )
     )
-    records = [
-        (str(p.relative_to(root)), hashlib.sha256(p.read_bytes()).hexdigest())
-        for p in sorted(dist.rglob("*.js"), key=lambda p: str(p.relative_to(root)))
-    ]
-    digest = hashlib.sha256(json.dumps(records, separators=(",", ":")).encode()).hexdigest()
-    monkeypatch.setattr(native, "MODULES_SHA256", digest)
     executable = workspace.root / "synthetic-node"
     executable.write_bytes(b"synthetic Node, not executed")
-    monkeypatch.setattr(
-        native,
-        "NODE_SHA256" if request.param[0] == "Linux" else "MAC_NODE_SHA256",
-        hashlib.sha256(executable.read_bytes()).hexdigest(),
-    )
-    monkeypatch.setattr(native, "ENTRY_SHA256", hashlib.sha256(entry.read_bytes()).hexdigest())
     extension = workspace.work / ".pi/extensions/git-harness.ts"
     extension.parent.mkdir(parents=True)
     extension.write_bytes(configuration.render(installed_invocation()))
@@ -58,6 +46,7 @@ def parent(request, workspace, monkeypatch):
     context = {
         "client_version": "0.80.6",
         "client_entry": str(entry),
+        "client_executable": str(executable),
         "explicit_extension": True,
         "mode": "tui",
         "pid": 123456,
@@ -103,7 +92,7 @@ def test_verified_synthetic_parent_returns_exact_birth_and_environment(parent, w
 def test_changed_sdk_context_is_refused(parent, change):
     context, extension, _, _, _ = parent
     if change == "version":
-        context["client_version"] = "0.80.7"
+        context["client_version"] = []
     elif change == "pid":
         context["pid"] += 1
     elif change == "cwd":
@@ -120,22 +109,32 @@ def test_changed_sdk_context_is_refused(parent, change):
         native.verify(context, str(extension))
 
 
-@pytest.mark.parametrize(
-    "change", ["entry", "module", "extension", "node", "package", "extra-module"]
-)
-def test_modified_native_or_installed_resource_is_refused(parent, change):
-    context, extension, arguments, _, entry = parent
-    path = {
-        "entry": entry,
-        "module": entry.parent / "fake-000.js",
-        "extension": extension,
-        "node": Path(arguments[0]),
-        "package": entry.parent.parent / "package.json",
-        "extra-module": entry.parent / "extra.js",
-    }[change]
+@pytest.mark.parametrize("change", ["extension", "package"])
+def test_wrong_package_or_installed_resource_is_refused(parent, change):
+    _, extension, _, _, entry = parent
+    path = extension if change == "extension" else entry.parent.parent / "package.json"
     path.write_bytes(b"changed")
     with pytest.raises(ValueError):
-        native.verify(context, str(extension))
+        native.verify(parent[0], str(extension))
+
+
+@pytest.mark.parametrize("change", ["entry", "module", "node", "extra-module", "version"])
+def test_compatible_package_build_changes_are_not_allowlisted(parent, change):
+    context, extension, arguments, _, entry = parent
+    if change == "version":
+        metadata = entry.parent.parent / "package.json"
+        value = json.loads(metadata.read_text())
+        value["version"] = context["client_version"] = "99.2.0"
+        metadata.write_text(json.dumps(value))
+    else:
+        path = {
+            "entry": entry,
+            "module": entry.parent / "fake-000.js",
+            "node": Path(arguments[0]),
+            "extra-module": entry.parent / "extra.js",
+        }[change]
+        path.write_bytes(b"changed compatible build")
+    assert native.verify(context, str(extension))[0].pid == context["pid"]
 
 
 @pytest.mark.parametrize("arguments", [["--print"], ["--mode", "rpc"], ["--no-session"], ["-p"]])
@@ -230,7 +229,9 @@ def test_titled_parent_does_not_replace_kernel_build_resource_and_origin_checks(
     elif change == "uid":
         fake.uids = lambda: SimpleNamespace(real=os.getuid() + 1)
     elif change == "node":
-        executable.write_bytes(b"different Node")
+        other = executable.with_name("other-node")
+        other.write_bytes(b"different Node")
+        fake.exe = lambda: str(other)
     elif change == "entry":
         context["client_entry"] = str(extension)
     elif change == "resource":
@@ -306,8 +307,8 @@ def test_configured_root_keeps_unrelated_explicit_extensions(parent):
     [
         ("Linux", "aarch64", True),
         ("Darwin", "x86_64", True),
-        ("Linux", "x86_64", False),
-        ("Darwin", "arm64", False),
+        ("Linux", "x86_64", True),
+        ("Darwin", "arm64", True),
         ("Windows", "AMD64", False),
     ],
 )
@@ -317,14 +318,35 @@ def test_exact_native_platform_selection(monkeypatch, system, machine, expected)
     assert native.supported_platform() is expected
 
 
-def test_other_os_node_pin_cannot_replace_selected_native_node_pin(parent, monkeypatch):
-    context, extension, _, _, _ = parent
-    selected = "MAC_NODE_SHA256" if native.platform.system() == "Darwin" else "NODE_SHA256"
-    other = "NODE_SHA256" if selected == "MAC_NODE_SHA256" else "MAC_NODE_SHA256"
-    monkeypatch.setattr(native, other, "0" * 64)
-    assert native.verify(context, str(extension))[0].pid == context["pid"]
-    monkeypatch.setattr(native, selected, "0" * 64)
-    with pytest.raises(ValueError, match="Node build differs"):
+@pytest.mark.parametrize("titled", [False, True])
+def test_actual_executable_must_match_native_owned_sdk_observation(parent, titled):
+    context, extension, argv, fake, entry = parent
+    other = entry.with_name("unrelated-node")
+    other.write_bytes(b"other regular executable")
+    if titled:
+        argv[:] = ["pi"]
+    fake.exe = lambda: str(other)
+    with pytest.raises(ValueError, match="actual executable"):
+        native.verify(context, str(extension))
+
+
+@pytest.mark.parametrize("layout", ["dist/cli.js", "dist/bundle/cli.js", "other/entry.js"])
+def test_package_declared_actual_entry_supports_changed_distribution(parent, layout):
+    context, extension, argv, _, entry = parent
+    root = entry.parent.parent
+    current = root / layout
+    current.parent.mkdir(parents=True, exist_ok=True)
+    current.write_bytes(b"compatible new entry")
+    metadata = json.loads((root / "package.json").read_text())
+    metadata["bin"]["pi"] = layout
+    metadata["version"] = context["client_version"] = "99.0.0"
+    (root / "package.json").write_text(json.dumps(metadata))
+    context["client_entry"] = argv[1] = str(current)
+    native.verify(context, str(extension))
+    metadata["bin"]["pi"] = "foreign.js"
+    (root / "foreign.js").write_bytes(b"other entry")
+    (root / "package.json").write_text(json.dumps(metadata))
+    with pytest.raises(ValueError, match="entry differs"):
         native.verify(context, str(extension))
 
 

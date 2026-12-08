@@ -321,15 +321,15 @@ def test_leaf_is_required_and_unknown_or_malformed_selection_refuses(records, le
         decode(raw(records), records[0]["id"], Path(records[0]["cwd"]), **kwargs)
 
 
-def test_legacy_version_or_relative_cwd_never_decodes(records):
-    with pytest.raises(HistoryConflict):
-        decode(
-            raw(records),
-            records[0]["id"],
-            Path(records[0]["cwd"]),
-            native_version="1.6.1",
-            leaf_id="00000005",
-        )
+@pytest.mark.parametrize("release", ["1.6.1", "99.0.0", None])
+def test_release_does_not_replace_schema_or_absolute_cwd_checks(records, release):
+    assert decode(
+        raw(records),
+        records[0]["id"],
+        Path(records[0]["cwd"]),
+        native_version=release,
+        leaf_id="00000005",
+    ).events
     with pytest.raises(HistoryConflict):
         decode(
             raw(records),

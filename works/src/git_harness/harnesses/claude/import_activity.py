@@ -86,8 +86,7 @@ def _writers(snapshot, native, budget):
             continue
         missing_start = sys.platform == "darwin" and "procStart" not in record
         if (
-            record.get("version") != metadata.VERSION
-            or record.get("cwd") != str(native.launch_directory)
+            record.get("cwd") != str(native.launch_directory)
             or record.get("pidDomain") != metadata.pid_domain()
             or (not missing_start and not metadata.valid_proc_start(record.get("procStart")))
         ):

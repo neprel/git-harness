@@ -62,6 +62,7 @@ def runtime(workspace, monkeypatch, fake_clock):
     context = {
         "client_version": "0.80.6",
         "client_entry": "/synthetic/cli.js",
+        "client_executable": "/synthetic/node",
         "explicit_extension": False,
         "mode": "tui",
         "pid": process.pid,

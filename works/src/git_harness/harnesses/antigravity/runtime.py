@@ -33,7 +33,7 @@ from ...session import (
 )
 from ..base import Activity, DiscoverResult, ProbeResult
 from . import native, read_context
-from .history import VERSION, session_id
+from .history import session_id
 
 REGISTRATION = "_GIT_HARNESS_ANTIGRAVITY_REGISTRATION"
 MARKER = "# git-harness:managed-antigravity:v1\n"
@@ -80,12 +80,11 @@ def native_parent():
         raise HistoryConflict("Antigravity native platform is unverified")
     process = _process(os.getppid())
     for _ in range(8):
-        executable = Path(process.exe()).resolve(strict=True)
-        if executable.stat().st_size == native.BINARY_SIZE:
-            with executable.open("rb") as stream:
-                matches = hashlib.file_digest(stream, "sha256").hexdigest() == native.PIN
-            if matches:
-                break
+        try:
+            native.executable(process)
+            break
+        except (OSError, ValueError, psutil.Error):
+            pass
         process = process.parent()
         if process is None:
             raise HistoryConflict("Antigravity native callback parent is missing")
@@ -115,10 +114,11 @@ class _CallbackOrigin:
     cwd: Path
     home: Path
     target: Path
+    executable: Path
 
 
 def _parent_from_origin(origin):
-    """Recheck this invocation's live origin; current() still hashes before sync."""
+    """Recheck this invocation's live native origin before current owner validation."""
     if not isinstance(origin, _CallbackOrigin):
         raise HistoryConflict("Antigravity callback origin is unverified")
     ancestor = _process(os.getppid())
@@ -131,11 +131,15 @@ def _parent_from_origin(origin):
     else:
         raise HistoryConflict("Antigravity callback ancestor is unverified")
     process = _process(origin.process.pid)
+    try:
+        executable = native.executable(process)
+    except (OSError, ValueError, psutil.Error) as error:
+        raise HistoryConflict("Antigravity callback executable is unverified") from error
     if (
         ProcessIdentity(process.pid, process.create_time()) != origin.process
         or process.uids().real != os.geteuid()
         or Path(process.cwd()).resolve(strict=True) != origin.cwd
-        or Path(process.exe()).resolve(strict=True).stat().st_size != native.BINARY_SIZE
+        or executable != origin.executable
     ):
         raise HistoryConflict("Antigravity callback native origin changed")
     environment = process.environ()
@@ -155,8 +159,8 @@ def _observe(payload, timeout=1.0):
     phases = {"parent_ms": None, "prepare_ms": None, "lock_ms": None, "lock_entered": False}
     phase, phase_started = 0, None
     try:
-        if not isinstance(payload, dict) or payload.get("version") != VERSION:
-            raise HistoryConflict("Antigravity status payload version is unverified")
+        if not isinstance(payload, dict):
+            raise HistoryConflict("Antigravity status payload is unverified")
         phase = 1
         phase_started = time.monotonic()
         process, cwd, home, environment = parent(payload)
@@ -169,6 +173,7 @@ def _observe(payload, timeout=1.0):
         if payload.get("session_id", sid) != sid:
             raise HistoryConflict("Antigravity status identity aliases disagree")
         identity = ProcessIdentity(process.pid, process.create_time())
+        executable = native.executable(process)
         callback = _process(os.getpid())
         stamp = (callback.create_time(), callback.pid)
         target = selected(cwd, environment)
@@ -195,6 +200,7 @@ def _observe(payload, timeout=1.0):
                 "version": 1,
                 "native_id": sid,
                 "process": asdict(identity),
+                "executable": str(executable),
                 "cwd": str(cwd),
                 "home": str(home),
                 "target": str(target.path),
@@ -222,6 +228,7 @@ def _observe(payload, timeout=1.0):
             "view": str(path),
             "generation": generation,
             "process": asdict(identity),
+            "executable": str(executable),
         }
         owner_context = "antigravity-owned-v1:" + json.dumps(
             context, sort_keys=True, separators=(",", ":")
@@ -232,8 +239,17 @@ def _observe(payload, timeout=1.0):
             cwd,
             history_path=home / ".gemini/antigravity-cli/conversations" / (sid + ".db"),
             owner=RuntimeOwner("", identity, owner_context),
-            history_context=read_context.encode(NativeSession("antigravity", sid, cwd), home),
+            history_context=read_context.encode(
+                NativeSession("antigravity", sid, cwd),
+                home,
+                client_version=payload.get("version")
+                if isinstance(payload.get("version"), str)
+                and payload["version"]
+                and "\0" not in payload["version"]
+                else None,
+            ),
         )
+        session = read_context.captured(session, target, environment, budget)
         if environment.get("TMUX_PANE"):
             from ...tmux import TmuxTransport
 
@@ -246,7 +262,9 @@ def _observe(payload, timeout=1.0):
             DiscoverResult(
                 session, ("native statusLine ID", "pinned original parent", "captured profile")
             ),
-            _CallbackOrigin(identity, ProcessIdentity(stamp[1], stamp[0]), cwd, home, target.path),
+            _CallbackOrigin(
+                identity, ProcessIdentity(stamp[1], stamp[0]), cwd, home, target.path, executable
+            ),
         )
     except Exception as error:
         # Only fixed timings of work already performed; never replace the error.
@@ -266,7 +284,7 @@ def context(session):
     if len(session.owner.runtime_id.encode()) > 65536:
         raise HistoryConflict("Antigravity captured original owner exceeds limit")
     value = json.loads(session.owner.runtime_id[len(prefix) :])
-    if not isinstance(value, dict) or set(value) != {
+    if not isinstance(value, dict) or set(value) - {"executable"} != {
         "version",
         "native_id",
         "home",
@@ -278,8 +296,8 @@ def context(session):
         raise HistoryConflict("Antigravity captured origin is missing")
     if value["version"] != 1 or value["native_id"] != session_id(session.session_id):
         raise HistoryConflict("Antigravity captured identity differs")
-    for key in ("home", "target", "view"):
-        if not isinstance(value[key], str) or not Path(value[key]).is_absolute():
+    for key in ("home", "target", "view", "executable"):
+        if key in value and (not isinstance(value[key], str) or not Path(value[key]).is_absolute()):
             raise HistoryConflict("Antigravity captured path is invalid")
     process = value["process"]
     try:
@@ -365,15 +383,26 @@ def current(session, timeout):
     process = _process(session.owner.process.pid)
     if not native._same(process, session):
         raise HistoryConflict("Antigravity current native owner is unverified")
-    with Path(process.exe()).open("rb") as stream:
-        if hashlib.file_digest(stream, "sha256").hexdigest() != native.PIN:
-            raise HistoryConflict("Antigravity current executable changed")
+    try:
+        executable = native.executable(process)
+    except (OSError, ValueError, psutil.Error) as error:
+        raise HistoryConflict("Antigravity current executable is unverified") from error
+    if "executable" in value and executable != Path(value["executable"]):
+        raise HistoryConflict("Antigravity current executable path changed")
     view = _json(Path(value["view"]))
     if any(
         view.get(key) != value[key]
-        for key in ("native_id", "process", "home", "target", "generation")
+        for key in (
+            "native_id",
+            "process",
+            "home",
+            "target",
+            "generation",
+        )
     ) or view.get("cwd") != str(session.launch_directory):
         raise HistoryConflict("Antigravity current conversation changed or became unknown")
+    if "executable" in value and view.get("executable") != value["executable"]:
+        raise HistoryConflict("Antigravity captured executable view changed")
     status = effective_status(process, session.launch_directory, Path(value["home"]))
     if (
         not isinstance(status, dict)

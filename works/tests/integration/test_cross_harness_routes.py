@@ -4,6 +4,7 @@ import json
 import os
 import sys
 from dataclasses import asdict, replace
+from pathlib import Path
 from types import SimpleNamespace
 from uuid import uuid4
 
@@ -273,6 +274,7 @@ def register_ended_model(target, native, adapters, processes):
     identity = ProcessIdentity(child.pid, psutil.Process(child.pid).create_time())
     runtime_id = "synthetic-ended-" + native.harness
     if native.harness == "antigravity":
+        executable = Path(psutil.Process(child.pid).exe()).resolve()
         runtime_id = "antigravity-owned-v1:" + json.dumps(
             {
                 "version": 1,
@@ -282,6 +284,7 @@ def register_ended_model(target, native, adapters, processes):
                 "view": str(antigravity_runtime._view_path(target, identity)),
                 "generation": uuid4().hex,
                 "process": asdict(identity),
+                "executable": str(executable),
             }
         )
     register(

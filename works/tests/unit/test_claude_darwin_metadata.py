@@ -27,6 +27,9 @@ def candidate(monkeypatch, tmp_path, fake_clock):
         identity=ProcessIdentity(42, 1796295600.5),
         checksum=checksum,
         binary=binary,
+        executable=binary,
+        arguments=[str(binary)],
+        environment={},
         cwd=tmp_path,
         live=[],
         calls=[],
@@ -38,8 +41,11 @@ def candidate(monkeypatch, tmp_path, fake_clock):
         state.calls.append(pid)
         return SimpleNamespace(
             create_time=lambda: state.identity.created_at,
-            exe=lambda: str(binary),
+            exe=lambda: str(state.executable),
             cwd=lambda: str(tmp_path),
+            cmdline=lambda: state.arguments,
+            environ=lambda: state.environment,
+            uids=lambda: SimpleNamespace(real=os.geteuid()),
         )
 
     monkeypatch.setattr(metadata, "sys", SimpleNamespace(platform="darwin"))
@@ -50,7 +56,6 @@ def candidate(monkeypatch, tmp_path, fake_clock):
         return identity == state.identity
 
     monkeypatch.setattr(metadata, "process_alive", alive)
-    monkeypatch.setattr(metadata, "executable_hashes", lambda: {checksum})
     return state
 
 
@@ -119,14 +124,12 @@ def test_changed_exact_process_birth_refuses(candidate, monkeypatch):
         observed(candidate)
 
 
-def test_unknown_binary_and_expired_deadline_refuse_before_formatting(candidate, monkeypatch):
-    monkeypatch.setattr(metadata, "executable_hashes", lambda: set())
-    with pytest.raises(metadata.MetadataUnknown):
-        observed(candidate)
+def test_changed_binary_is_observed_but_expired_deadline_still_refuses(candidate):
+    candidate.binary.write_bytes(b"new compatible executable bytes")
+    result = observed(candidate)
+    assert result[2] == hashlib.sha256(candidate.binary.read_bytes()).hexdigest()
     with pytest.raises(metadata.MetadataUnknown):
         metadata._process(42, candidate.clock.monotonic())
-    assert candidate.calls == [42]
-    assert candidate.live == [candidate.identity]
 
 
 @pytest.mark.parametrize(
@@ -160,7 +163,6 @@ def test_published_mac_record_requires_native_domain_and_token(tmp_path, monkeyp
         record[field] = value
     (folder / "42.json").write_text(json.dumps(record))
     monkeypatch.setattr(metadata, "sys", SimpleNamespace(platform="darwin"))
-    monkeypatch.setattr(metadata, "platform", SimpleNamespace(machine=lambda: "x86_64"))
     monkeypatch.setattr(
         metadata, "_process", lambda pid, deadline: (START, "darwin", "pin", tmp_path)
     )
@@ -179,19 +181,14 @@ def test_published_mac_record_requires_native_domain_and_token(tmp_path, monkeyp
     [
         ("linux", "aarch64", True),
         ("darwin", "x86_64", True),
-        ("darwin", "arm64", False),
-        ("linux", "x86_64", False),
+        ("darwin", "arm64", True),
+        ("linux", "x86_64", True),
     ],
 )
 def test_platform_and_native_pin_selection(monkeypatch, platform, machine, supported):
     monkeypatch.setattr(supervisor, "sys", SimpleNamespace(platform=platform))
-    monkeypatch.setattr(supervisor, "platform", SimpleNamespace(machine=lambda: machine))
     monkeypatch.setattr(metadata, "sys", SimpleNamespace(platform=platform))
     assert supervisor.supported_platform() is supported
-    assert metadata.executable_hashes() == (
-        metadata._MAC_EXECUTABLE_HASHES if platform == "darwin" else metadata._EXECUTABLE_HASHES
-    )
-    assert metadata._MAC_EXECUTABLE_HASHES.isdisjoint(metadata._EXECUTABLE_HASHES)
 
 
 @pytest.mark.darwin_kernel
@@ -199,9 +196,6 @@ def test_real_ordinary_python_identity_uses_native_ps_string(monkeypatch, fake_c
     monkeypatch.setattr(metadata, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
     path = Path(psutil.Process().exe())
     checksum = hashlib.sha256(path.read_bytes()).hexdigest()
-    with pytest.raises(metadata.MetadataUnknown):
-        metadata._darwin_process(os.getpid(), fake_clock.monotonic() + 5)
-    monkeypatch.setattr(metadata, "executable_hashes", lambda: {checksum})
     result = metadata._darwin_process(os.getpid(), fake_clock.monotonic() + 5)
     oracle = subprocess.run(
         ["/bin/ps", "-o", "lstart=", "-p", str(os.getpid())],
@@ -213,3 +207,43 @@ def test_real_ordinary_python_identity_uses_native_ps_string(monkeypatch, fake_c
     assert not oracle.stderr and metadata.valid_proc_start(result[0])
     assert result[1:4] == ("darwin", checksum, Path.cwd())
     assert result[4] == psutil.Process(os.getpid()).create_time()
+
+
+@pytest.mark.parametrize("route", ["absolute", "relative", "alias", "process-path"])
+def test_actual_entry_aliases_bind_to_same_executable(candidate, route):
+    if route == "relative":
+        candidate.arguments[:] = ["./" + candidate.binary.name]
+    elif route == "alias":
+        alias = candidate.binary.with_name("claude-alias")
+        alias.symlink_to(candidate.binary)
+        candidate.arguments[:] = [str(alias)]
+    elif route == "process-path":
+        candidate.binary.chmod(0o700)
+        candidate.arguments[:] = [candidate.binary.name]
+        candidate.environment["PATH"] = str(candidate.binary.parent)
+    assert observed(candidate)[2] == candidate.checksum
+
+
+@pytest.mark.parametrize("change", ["wrong-executable", "missing-process-path", "wrong-uid"])
+def test_actual_entry_cannot_be_replaced_by_unrelated_regular_file_or_observer_path(
+    candidate, monkeypatch, change
+):
+    if change == "wrong-executable":
+        other = candidate.binary.with_name("another-existing-executable")
+        other.write_bytes(b"unrelated executable")
+        candidate.executable = other
+    elif change == "missing-process-path":
+        candidate.binary.chmod(0o700)
+        candidate.arguments[:] = [candidate.binary.name]
+        monkeypatch.setenv("PATH", str(candidate.binary.parent))
+    else:
+        original = metadata.psutil.Process
+
+        def process(pid):
+            value = original(pid)
+            value.uids = lambda: SimpleNamespace(real=os.geteuid() + 1)
+            return value
+
+        monkeypatch.setattr(metadata.psutil, "Process", process)
+    with pytest.raises(metadata.MetadataUnknown):
+        observed(candidate)

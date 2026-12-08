@@ -149,7 +149,14 @@ def on_stop(payload, timeout, *, expected_pending=None, origin=None):
         raise HistoryConflict("Antigravity callback origin belongs to another invocation")
     if origin is None:
         origin = runtime._CallbackOrigin(
-            identity, ProcessIdentity(stamp[1], stamp[0]), cwd, home, target.path
+            identity,
+            ProcessIdentity(stamp[1], stamp[0]),
+            cwd,
+            home,
+            target.path,
+            Path(view["executable"])
+            if "executable" in view
+            else runtime.native.executable(process),
         )
     if tuple(captured["callback"]) >= stamp:
         return _skip("older_callback")

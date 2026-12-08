@@ -1,9 +1,7 @@
 """Initialized-index writer and real Core recovery; no Native executable run."""
 
-import hashlib
 import json
 import os
-import platform
 import sqlite3
 import sys
 from contextlib import closing
@@ -77,7 +75,6 @@ def destination(tmp_path, monkeypatch):
     client = bin_dir / "agy"
     client.write_bytes(b"synthetic data only; never execute")
     client.chmod(0o700)
-    monkeypatch.setattr(native, "PIN", hashlib.sha256(client.read_bytes()).hexdigest())
     monkeypatch.setattr(native, "SUPPORTED", True)
     monkeypatch.setattr(runtime.psutil, "process_iter", lambda *args: iter(()))
     env = {
@@ -115,8 +112,7 @@ def test_writer_origin_projection_old_history_and_offline_probe(destination, mon
     state = Adapter().probe(ProbeRequest(result.session, 2, registration_path=origin.target.path))
     assert state.available is False
     assert (Capability.WRITE_HISTORY in Adapter().capabilities.supported) is (
-        (sys.platform.startswith("linux") and platform.machine() in {"aarch64", "arm64"})
-        or (sys.platform == "darwin" and platform.machine() == "x86_64")
+        sys.platform in {"linux", "darwin"}
     )
     assert len(list((profile / "conversations").glob("*.db"))) == 2
 
@@ -303,6 +299,8 @@ def test_native_enrollment_keeps_import_read_context_and_core_sync_mapping(
         pid=123456,
         create_time=lambda: 5.0,
         exe=lambda: str(client),
+        cmdline=lambda: [str(client)],
+        environ=lambda: request.environment,
         cwd=lambda: str(request.launch_directory),
         uids=lambda: SimpleNamespace(real=os.geteuid()),
     )

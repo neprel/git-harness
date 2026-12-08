@@ -1,7 +1,6 @@
 """Private candidate codec: isolated SQLite, observed schema, no Native process."""
 
 import json
-import platform
 import sqlite3
 import sys
 from pathlib import Path
@@ -352,8 +351,7 @@ def test_candidate_bytes_are_not_an_installer_or_an_advertised_native_capability
     from git_harness.harnesses.base import Capability
 
     assert (Capability.WRITE_HISTORY in HARNESSES["antigravity"].capabilities.supported) is (
-        (sys.platform.startswith("linux") and platform.machine() in {"aarch64", "arm64"})
-        or (sys.platform == "darwin" and platform.machine() == "x86_64")
+        sys.platform in {"linux", "darwin"}
     )
     with pytest.raises(HistoryConflict):
         history.serialize_candidate((event(0, "user"),), SID, SID, CWD, TIME)

@@ -196,6 +196,7 @@ def sdk_value(session, reference):
     return {
         "client_version": "0.80.6",
         "client_entry": "/synthetic/cli.js",
+        "client_executable": "/synthetic/node",
         "explicit_extension": False,
         "mode": "tui",
         "pid": reference.owner.process.pid,

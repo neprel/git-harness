@@ -33,7 +33,7 @@ def test_captured_home_does_not_follow_caller_home(tmp_path, monkeypatch):
         {"version": True},
         {"version": 2},
         {"harness": "other"},
-        {"client_version": "2.1.209"},
+        {"client_version": {}},
         {"session_id": "20000000-0000-4000-8000-000000000000"},
         {"launch_directory": "/other"},
         {"home": "relative"},
@@ -84,3 +84,11 @@ def test_relative_cwd_is_not_completed_from_caller(tmp_path):
         read_context.encode(relative, home)
     with pytest.raises(HistoryConflict):
         read_context.home(relative)
+
+
+@pytest.mark.parametrize("release", ["2.1.209", "99.0.0", None])
+def test_capture_records_actual_or_unknown_release_without_origin_veto(tmp_path, release):
+    native, selected = original(tmp_path)
+    context = read_context.encode(native, selected, client_version=release)
+    assert json.loads(context)["client_version"] == release
+    assert read_context.home(replace(native, history_context=context)) == selected

@@ -1,5 +1,6 @@
 // git-harness:managed-pi:v1
-import { type ExtensionAPI, type ExtensionContext, getAgentDir, VERSION } from "@earendil-works/pi-coding-agent"
+import { type ExtensionAPI, type ExtensionContext, getAgentDir } from "@earendil-works/pi-coding-agent"
+import * as sdk from "@earendil-works/pi-coding-agent"
 import { createServer, type Server, type Socket } from "node:net"
 import { spawn } from "node:child_process"
 import { chmodSync, lstatSync, mkdtempSync, realpathSync, rmdirSync } from "node:fs"
@@ -15,6 +16,8 @@ const failureCodes = new Set(["native_context", "native_mode", "native_parent", 
   "native_route", "native_resource", "native_changed", "native_build", "native_operation", "helper_failed"])
 const extension = realpathSync(fileURLToPath(import.meta.url))
 const clientEntry = realpathSync(process.argv[1])
+const clientExecutable = realpathSync(process.execPath)
+const clientVersion = typeof (sdk as any).VERSION === "string" ? (sdk as any).VERSION : null
 // Retain only this resource selection, never full argv or possible API keys.
 const explicitExtension = process.argv.some((arg, index) => {
   if (arg !== "-e" && arg !== "--extension") return false
@@ -24,8 +27,8 @@ const explicitExtension = process.argv.some((arg, index) => {
 
 type Owner = { agent_id: string; process: { pid: number; created_at: number }; runtime_id: string }
 type Native = {
-  client_entry: string; explicit_extension: boolean; mode: "tui";
-  client_version: string; pid: number; session_id: string; launch_directory: string;
+  client_entry: string; client_executable: string; explicit_extension: boolean; mode: "tui";
+  client_version: string | null; pid: number; session_id: string; launch_directory: string;
   agent_directory: string; session_directory: string; session_file: string;
   leaf_id: string | null; idle: boolean; pending: boolean; closing: boolean
 }
@@ -86,9 +89,8 @@ function invoke(mode: "prepare" | "register" | "finalize", value: any, cwd: stri
 }
 
 export default function (pi: ExtensionAPI) {
-  if (!((process.platform === "linux" && process.arch === "arm64") ||
-        (process.platform === "darwin" && process.arch === "x64")) || VERSION !== "0.80.6")
-    throw Error("git-harness Pi requires the pinned Linux ARM or macOS Intel 0.80.6 build")
+  if (!(process.platform === "linux" || process.platform === "darwin"))
+    throw Error("git-harness Pi requires Linux or macOS interfaces")
   let current: Scope | undefined
   const snapshot = (scope: Scope): Native | undefined => {
     try {
@@ -100,7 +102,7 @@ export default function (pi: ExtensionAPI) {
       const mode = scope.ctx.mode
       if (mode !== "tui") return
       if (leaf !== null && (typeof leaf !== "string" || !/^[0-9a-f]{8}$/.test(leaf))) return
-      return { client_version: VERSION, client_entry: clientEntry, explicit_extension: explicitExtension,
+      return { client_version: clientVersion, client_entry: clientEntry, client_executable: clientExecutable, explicit_extension: explicitExtension,
         mode, pid: process.pid, session_id: scope.sid,
         launch_directory: scope.launch, agent_directory: realpathSync(resolve(getAgentDir())),
         session_directory: realpathSync(scope.ctx.sessionManager.getSessionDir()),

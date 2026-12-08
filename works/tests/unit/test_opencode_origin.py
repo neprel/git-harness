@@ -202,7 +202,7 @@ def test_enrolled_memory_read_and_activity_require_saved_exact_instance(
 
 
 @pytest.mark.parametrize(
-    "change", ["database", "mode", "version", "pid", "url", "missing", "ambiguous"]
+    "change", ["database", "mode", "password", "pid", "url", "missing", "ambiguous"]
 )
 def test_changed_origin_or_unverified_native_connection_is_not_redirected(managed, change):
     backend, environment, state, data, opened, arguments, info = managed
@@ -213,8 +213,8 @@ def test_changed_origin_or_unverified_native_connection_is_not_redirected(manage
         opened[:] = [other]
     elif change == "mode":
         arguments[:] = ["opencode", "serve", "--stdio"]
-    elif change in {"version", "pid", "url"}:
-        info[change] = {"version": "unknown", "pid": 1, "url": "not-an-endpoint"}[change]
+    elif change in {"password", "pid", "url"}:
+        info[change] = {"password": "", "pid": 1, "url": "not-an-endpoint"}[change]
         atomic_json(state / "service.json", info)
     elif change == "missing":
         (state / "service.json").unlink()
@@ -396,3 +396,14 @@ def test_provided_unknown_read_context_never_redirects_to_default_profile(
     with pytest.raises(GitHarnessError):
         read.read(ReadHistoryRequest(native, 1))
     assert not calls
+
+
+@pytest.mark.parametrize("release", ["99.0.0", None])
+def test_future_release_service_keeps_actual_backend_origin(managed, release):
+    backend, _, state, _, _, _, info = managed
+    expected = origin.capture(backend, info["url"])
+    info["version"] = release
+    atomic_json(state / "service.json", info)
+    assert origin.capture(backend, info["url"]) == expected
+    client, observed = origin.connect(expected)
+    assert observed == backend and client.endpoint.url == info["url"]

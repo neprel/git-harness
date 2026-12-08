@@ -441,10 +441,11 @@ def test_completed_turn_mandatory_parent_over_one_second_uses_bounded_shared_bud
     assert store.index_path.read_bytes() == before
 
 
-@pytest.mark.parametrize("mode", ["status", "direct"])
-@pytest.mark.parametrize("hash_cost", [0.8, 1.6])
-def test_same_invocation_checkpoint_reuses_parent_but_rehashes_current(
-    paired, monkeypatch, mode, hash_cost
+@pytest.mark.parametrize(
+    "mode,check_cost", [("status", 0.8), ("status", 3.2), ("direct", 0.8), ("direct", 3.2)]
+)
+def test_same_invocation_reuses_parent_and_keeps_current_check_budget(
+    paired, monkeypatch, mode, check_cost
 ):
     from types import SimpleNamespace
 
@@ -461,8 +462,8 @@ def test_same_invocation_checkpoint_reuses_parent_but_rehashes_current(
         stamp = source.callback[0]
         publish(source)
         source.callback[0] = stamp
-    parent, digest = runtime.native_parent, runtime.hashlib.file_digest
-    counts = {"parent": 0, "sha": 0}
+    parent, current = runtime.native_parent, runtime.current
+    counts = {"parent": 0, "current": 0}
     clock = [100.0]
     monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=lambda: clock[0]))
 
@@ -470,13 +471,14 @@ def test_same_invocation_checkpoint_reuses_parent_but_rehashes_current(
         counts["parent"] += 1
         return parent()
 
-    def checked_digest(*args):
-        counts["sha"] += 1
-        clock[0] += hash_cost
-        return digest(*args)
+    def checked_current(*args):
+        counts["current"] += 1
+        result = current(*args)
+        clock[0] += check_cost
+        return result
 
     monkeypatch.setattr(runtime, "native_parent", checked_parent)
-    monkeypatch.setattr(runtime.hashlib, "file_digest", checked_digest)
+    monkeypatch.setattr(runtime, "current", checked_current)
     deadline = activation.Budget(3)
     if mode == "status":
         observed, origin = runtime._observe(source.payload, deadline.remaining())
@@ -488,7 +490,7 @@ def test_same_invocation_checkpoint_reuses_parent_but_rehashes_current(
         def complete():
             return checkpoint.on_stop(payload, deadline.remaining())
 
-    if hash_cost > 1:
+    if check_cost > 3:
         from git_harness.errors import GitHarnessError
 
         with pytest.raises(GitHarnessError, match="total time budget"):
@@ -498,11 +500,11 @@ def test_same_invocation_checkpoint_reuses_parent_but_rehashes_current(
     else:
         result = complete()
         assert result.added_count == 2
-        assert deadline.remaining() == pytest.approx(1.4)
+        assert deadline.remaining() == pytest.approx(3 - check_cost)
         assert len(store.snapshot().events) == 2
         assert "pending_stop" not in json.loads(Path(runtime.context(saved)["view"]).read_text())
-    assert counts == {"parent": 1, "sha": 2}
-    assert clock[0] == pytest.approx(100 + 2 * hash_cost)
+    assert counts == {"parent": 1, "current": 1}
+    assert clock[0] == pytest.approx(100 + check_cost)
 
 
 @pytest.mark.parametrize(
@@ -517,8 +519,8 @@ def test_same_invocation_checkpoint_reuses_parent_but_rehashes_current(
         "home",
         "target",
         "ancestry",
-        "size",
-        "sha",
+        "executable",
+        "entry",
         "foreign",
     ],
 )
@@ -575,12 +577,13 @@ def test_reused_callback_origin_refuses_changed_binding_before_checkpoint(
                 else original(pid)
             ),
         )
-    elif change == "size":
-        source.executable.write_bytes(b"changed")
-    elif change == "sha":
-        monkeypatch.setattr(
-            runtime.hashlib, "file_digest", lambda *a: SimpleNamespace(hexdigest=lambda: "0" * 64)
-        )
+    elif change in {"executable", "entry"}:
+        other = source.executable.with_name("unrelated-existing-file")
+        other.write_bytes(b"unrelated regular executable")
+        if change == "executable":
+            monkeypatch.setattr(source.parent, "exe", lambda: str(other))
+        else:
+            monkeypatch.setattr(source.parent, "cmdline", lambda: [str(other)])
     elif change == "foreign":
         origin = object()
     monkeypatch.setattr(
@@ -656,3 +659,16 @@ def test_real_status_entry_keeps_verified_origin_through_registration_and_checkp
     assert "checkpoint synchronized: added=2" in output.err
     assert len(store.snapshot().events) == 2
     assert "pending_stop" not in json.loads(Path(runtime.context(saved)["view"]).read_text())
+
+
+def test_same_callback_allows_compatible_in_place_build_change(paired):
+    source, _, _, payload, store = paired
+    native_turns(source, 2)
+    store.enable()
+    publish(source, "working")
+    assert checkpoint.on_stop(payload, 1) is None
+    source.callback[0] += 1
+    observed, origin = runtime._observe(source.payload, 1)
+    source.executable.write_bytes(b"compatible replacement bytes and a different size")
+    result = checkpoint.after_status(observed.session, 1, origin=origin)
+    assert result.added_count == 2 and len(store.snapshot().events) == 2

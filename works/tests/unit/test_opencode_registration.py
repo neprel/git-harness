@@ -53,7 +53,6 @@ def bridge(request, workspace, processes, monkeypatch):
     from git_harness.harnesses.opencode import adapter
 
     monkeypatch.setattr(adapter, "sys", SimpleNamespace(platform=request.param))
-    monkeypatch.setattr(adapter.platform, "machine", lambda: "x86_64")
     monkeypatch.setattr(service, "capture", lambda backend, url: None)
     context = {
         "target": str(workspace.work / "agent.json"),

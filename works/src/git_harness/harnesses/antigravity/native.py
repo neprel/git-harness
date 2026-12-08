@@ -5,16 +5,16 @@ Credentials come from that live configured process and never enter a descriptor.
 """
 
 import contextlib
-import hashlib
 import http.client
 import ipaddress
 import json
 import os
-import platform
 import re
 import selectors
+import shutil
 import signal
 import socket
+import stat
 import subprocess
 import sys
 import threading
@@ -33,15 +33,7 @@ from ...session import NativeSession, RuntimeOwner
 from .history import session_id
 from .wire import bytes_field, fields, integer_field, one, text_field
 
-PIN = "30fad8ef4f3c725f52933c111aaea17c601b9a775873369a6c08ed472cd36b64"
-BINARY_SIZE = 263738080
-MAC_INTEL = sys.platform == "darwin" and platform.machine() == "x86_64"
-if MAC_INTEL:
-    PIN = "3fb6ce2be2e39af040edb59e80ad8e975e2d9a6eba7892f99741f5543bfdc86d"
-    BINARY_SIZE = 239817072
-SUPPORTED = (
-    sys.platform.startswith("linux") and platform.machine() in {"aarch64", "arm64"}
-) or MAC_INTEL
+SUPPORTED = sys.platform in {"linux", "darwin"}
 LIMIT = 65536
 _process = psutil.Process
 _SERVICE = "/exa.language_server_pb.LanguageServerService/"
@@ -351,6 +343,49 @@ class Result:
         return self.started and self.complete and self.returncode == 0 and self.error is None
 
 
+def selected_executable(path):
+    selected = Path(path).resolve(strict=True)
+    if (
+        not stat.S_ISREG(selected.stat().st_mode)
+        or selected.stat().st_size <= 0
+        or not os.access(selected, os.X_OK)
+    ):
+        raise ValueError("Antigravity selected executable is unavailable")
+    return selected
+
+
+def executable(process):
+    """Actual native CLI entry in its process context, never the first ancestor."""
+    actual = Path(process.exe()).resolve(strict=True)
+    if not stat.S_ISREG(actual.stat().st_mode) or actual.stat().st_size <= 0:
+        raise ValueError("Antigravity executable is not regular data")
+    arguments = process.cmdline()
+    if not arguments or not isinstance(arguments[0], str) or not arguments[0]:
+        raise ValueError("Antigravity native command is unavailable")
+    cwd = Path(process.cwd()).resolve(strict=True)
+    environment = process.environ()
+    search = environment.get("PATH")
+    if isinstance(search, str):
+        search = os.pathsep.join(str((cwd / part).resolve()) for part in search.split(os.pathsep))
+    entry = Path(arguments[0])
+    if not entry.is_absolute():
+        if "/" in arguments[0]:
+            entry = cwd / entry
+        else:
+            found = shutil.which(arguments[0], path=search) if search is not None else None
+            if found is None:
+                raise ValueError("Antigravity actual entry is unavailable")
+            entry = Path(found)
+    if not actual.samefile(entry):
+        raise ValueError("Antigravity actual executable differs from its entry")
+    # Official standalone entry, or the actual process's installed agy alias.
+    # Shell/helper ancestors do not qualify merely because they are regular files.
+    alias = shutil.which("agy", path=search) if search is not None else None
+    if entry.name not in {"agy", "antigravity"} and not (alias and actual.samefile(alias)):
+        raise ValueError("Antigravity native CLI entry is unverified")
+    return actual
+
+
 def _same(process, native, executable=None):
     if native.owner is None or process.pid != native.owner.process.pid:
         return False
@@ -513,10 +548,7 @@ def invoke(
         process = _process(native.owner.process.pid)
         if not _same(process, native):
             raise ValueError
-        executable = Path(process.exe()).resolve(strict=True)
-        with executable.open("rb") as stream:
-            if hashlib.file_digest(stream, "sha256").hexdigest() != PIN:
-                raise ValueError
+        client = executable(process)
         environment = process.environ()
         home = Path(environment["HOME"])
         if not home.is_absolute() or not environment.get("ANTIGRAVITY_CSRF_TOKEN"):
@@ -524,7 +556,7 @@ def invoke(
         home = home.resolve(strict=True)
         environment["ANTIGRAVITY_LS_ADDRESS"] = _address(process, native, home)
         if (
-            not _same(process, native, executable)
+            not _same(process, native, client)
             or process.environ().get("ANTIGRAVITY_CSRF_TOKEN")
             != environment["ANTIGRAVITY_CSRF_TOKEN"]
         ):
@@ -532,7 +564,7 @@ def invoke(
         budget.remaining()
     except (OSError, psutil.Error, ValueError, KeyError, GitHarnessError):
         return Result(False, False, error="native owner or configuration unverified")
-    argv = [str(executable), "agentapi", command, native.session_id]
+    argv = [str(client), "agentapi", command, native.session_id]
     if command == "send-message":
         argv.append(message)
     try:
@@ -542,7 +574,7 @@ def invoke(
     except subprocess.TimeoutExpired:
         return Result(True, False, error="native client cleanup unconfirmed")
     try:
-        if not _same(process, native, executable):
+        if not _same(process, native, client):
             return Result(True, False, result.returncode, error="native owner changed")
     except (OSError, psutil.Error):
         return Result(True, False, result.returncode, error="native owner unavailable")

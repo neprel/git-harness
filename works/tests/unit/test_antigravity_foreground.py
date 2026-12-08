@@ -1,6 +1,5 @@
 """Foreground child/receipt simulations only; no Native executable or inference."""
 
-import hashlib
 import subprocess
 from dataclasses import replace
 from types import SimpleNamespace
@@ -21,8 +20,8 @@ OTHER = "22222222-2222-4222-8222-222222222222"
 def owned(tmp_path, monkeypatch):
     client = tmp_path / "agy"
     client.write_bytes(b"inert fake client, never executed")
+    client.chmod(0o700)
     monkeypatch.setattr(foreground.native, "SUPPORTED", True)
-    monkeypatch.setattr(foreground.native, "PIN", hashlib.sha256(client.read_bytes()).hexdigest())
     target = Target(tmp_path / "selected.json", tmp_path)
     identity = ProcessIdentity(42, 100.0)
     owner = RuntimeOwner("original", identity, "fixture-runtime")
@@ -207,14 +206,14 @@ def test_final_stop_failure_is_reported_after_sync(owned, monkeypatch):
     assert owned.calls[-1][0] == "sync"
 
 
-def test_unknown_build_or_changed_target_refuses_before_spawning(owned):
+def test_nonexecutable_candidate_or_changed_target_refuses_before_spawning(owned):
     from git_harness.history import HistoryConflict
 
-    owned.client.write_bytes(b"changed executable")
-    with pytest.raises(HistoryConflict, match="executable"):
+    owned.client.chmod(0o600)
+    with pytest.raises(ValueError, match="executable"):
         execute(owned)
     assert not owned.calls
-    owned.client.write_bytes(b"inert fake client, never executed")
+    owned.client.chmod(0o700)
     owned.environment[foreground.runtime.REGISTRATION] = "/unrelated/target.json"
     with pytest.raises(HistoryConflict, match="target"):
         execute(owned)

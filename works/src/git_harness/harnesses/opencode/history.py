@@ -210,13 +210,13 @@ def decode(
     session_id: str,
     cwd: Path,
     *,
-    native_version: str,
+    native_version: str | None,
     cursor: NativeCursor | None = None,
 ) -> Snapshot:
-    """Decode exact public transfer data; caller must verify native peer version."""
+    """Decode the required public transfer schema; release metadata is observational."""
     native_id(session_id)
-    if native_version != VERSION or not cwd.is_absolute():
-        raise HistoryConflict("OpenCode native version or launch directory is unsupported")
+    if not cwd.is_absolute():
+        raise HistoryConflict("OpenCode launch directory is unsupported")
     try:
         bundle = _load(raw)
         info, records = bundle["info"], bundle["messages"]

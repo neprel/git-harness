@@ -198,13 +198,13 @@ def decode(
     native_session_id: str,
     cwd: Path,
     *,
-    native_version: str,
+    native_version: str | None,
     leaf_id: str | None,
     cursor: NativeCursor | None = None,
 ) -> Snapshot:
     """Use a verified live leaf or qualified cold-resume/import leaf, never file tail."""
     session_id(native_session_id)
-    if native_version != VERSION or not cwd.is_absolute():
+    if not cwd.is_absolute():
         raise HistoryConflict("Pi native version or launch directory is unsupported")
     if leaf_id is not None:
         _entry_id(leaf_id)

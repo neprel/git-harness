@@ -9,7 +9,7 @@ from pathlib import Path
 from ...history import HistoryConflict, _boundary
 from ...processes import ProcessIdentity
 from ...session import valid_boot_proof
-from .history import VERSION, _load, session_id
+from .history import _load, session_id
 
 
 def path(value):
@@ -40,13 +40,13 @@ def agent_directory(environment, launch_directory=None):
     return selected.resolve()
 
 
-def encode(native, *, agent_dir, session_file, session_dir):
+def encode(native, *, agent_dir, session_file, session_dir, client_version=None):
     if native.harness != "pi":
         raise HistoryConflict("Pi origin identifies another harness")
     value = {
         "version": 1,
         "harness": "pi",
-        "client_version": VERSION,
+        "client_version": client_version,
         "session_id": session_id(native.session_id),
         "launch_directory": str(path(str(native.launch_directory))),
         "agent_directory": str(path(str(agent_dir))),
@@ -100,7 +100,14 @@ def decode(native):
             or value["version"] != 1
             or value["harness"] != "pi"
             or native.harness != "pi"
-            or value["client_version"] != VERSION
+            or (
+                value["client_version"] is not None
+                and (
+                    not isinstance(value["client_version"], str)
+                    or not value["client_version"]
+                    or "\0" in value["client_version"]
+                )
+            )
             or session_id(value["session_id"]) != native.session_id
             or path(value["launch_directory"]) != native.launch_directory
         ):

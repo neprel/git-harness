@@ -69,6 +69,7 @@ class Binding:
     owned: bool
     proc_start: str
     pid_domain: str
+    client_version: str | None = None
 
 
 def capture(timeout):
@@ -114,6 +115,7 @@ def capture(timeout):
         handoff is not None,
         observed.proc_start,
         observed.pid_domain,
+        observed.client_version,
     )
 
 
@@ -183,7 +185,7 @@ def ending(sid, cwd, timeout):
         native.session_id != sid
         or native.launch_directory != cwd
         or native.enrollment is not None
-        or native.history_context != read_context.encode(native, home)
+        or read_context.home(native) != home
     ):
         return None
     if (
@@ -231,7 +233,12 @@ def publish(binding, url, adapter, adapters, timeout):
         runtime = _runtime(target, binding.cwd, binding.home, binding.sid, binding.parent)
         owner = RuntimeOwner("", binding.parent, runtime)
         native = NativeSession("claude", binding.sid, binding.cwd, owner=owner)
-        native = replace(native, history_context=read_context.encode(native, binding.home))
+        native = replace(
+            native,
+            history_context=read_context.encode(
+                native, binding.home, client_version=binding.client_version
+            ),
+        )
         if alive is True:
             current = native_session(target, data)
             if (

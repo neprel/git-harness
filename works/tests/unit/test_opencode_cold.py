@@ -116,7 +116,6 @@ else:raise SystemExit(7)
         workspace.work, environment, (event,), ProjectionBoundary(1, 1, "old"), 3
     )
     monkeypatch.setattr(adapter, "sys", SimpleNamespace(platform=tested_platform))
-    monkeypatch.setattr(adapter.platform, "machine", lambda: "x86_64")
     return selected, request, control, log
 
 
@@ -221,7 +220,7 @@ def test_named_discovery_does_not_turn_unverified_state_into_inactivity(native, 
         "password": "synthetic",
     }
     if mode == "malformed":
-        info["version"] = "wrong"
+        info["password"] = ""
     atomic_json(path, info)
     if mode == "dead":
 
@@ -538,3 +537,14 @@ def test_explicit_disable_channel_does_not_silently_use_saved_channel_database(n
     with pytest.raises(APIError):
         profile.selected(environment, selected)
     assert not log.exists()
+
+
+@pytest.mark.parametrize("release", ["opencode v99.0.0", ""])
+def test_cold_contract_and_exact_prefix_do_not_depend_on_release(native, release):
+    _, request, control, log = native
+    control.write_text(json.dumps({"version": release}))
+    written = adapter.Adapter().write_history(request)
+    assert written.verified
+    loaded = read.read(ReadHistoryRequest(written.session, 3))
+    assert loaded.events[0].content == request.events[0].content
+    assert sum(row[:2] == ["session", "import"] for row in calls(log)) == 1

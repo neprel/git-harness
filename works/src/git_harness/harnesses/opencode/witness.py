@@ -38,7 +38,6 @@ from ...session import _object, local_boot, process_alive
 from ..base import Activity, ProbeResult
 from .adapter import Adapter
 from .api import APIError, Client, Endpoint
-from .history import VERSION
 
 MAX_FRAME = 65536
 
@@ -127,7 +126,6 @@ def native_client(enrolled):
         if (
             type(info.get("pid")) is not int
             or info["pid"] != backend.pid
-            or info.get("version") != VERSION
             or info.get("url") != value["url"]
             or not isinstance(info.get("password"), str)
             or not info["password"]

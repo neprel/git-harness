@@ -83,7 +83,6 @@ def test_channel_without_sender_preserves_exact_literal_payload(tmp_path, body):
 @pytest.mark.parametrize(
     "change",
     [
-        {"version": "2.1.209"},
         {"isCompactSummary": True},
         {"isVisibleInTranscriptOnly": True},
         {"message": {"role": "user", "content": "ordinary runtime metadata"}},

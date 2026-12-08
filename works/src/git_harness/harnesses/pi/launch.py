@@ -79,7 +79,7 @@ def route(request):
             raw,
             sid,
             origin["launch_directory"],
-            native_version=history.VERSION,
+            native_version=origin["client_version"],
             leaf_id=cursor.branch_head,
             cursor=cursor,
         )

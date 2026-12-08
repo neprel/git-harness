@@ -102,6 +102,7 @@ def registration(context, endpoint, target, identity, budget, adapters):
             agent_dir=context["agent_directory"],
             session_file=context["session_file"],
             session_dir=context["session_directory"],
+            client_version=context["client_version"],
         ),
     )
     session = replace(

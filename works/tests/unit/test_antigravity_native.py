@@ -1,6 +1,5 @@
 """Private native client ownership/credential/uncertainty checks; no Native."""
 
-import hashlib
 import json
 import os
 import selectors
@@ -52,6 +51,7 @@ def current(tmp_path, monkeypatch, fake_clock):
         pid=100,
         create_time=lambda: 5,
         exe=lambda: str(executable),
+        cmdline=lambda: [str(executable)],
         cwd=lambda: str(workspace),
         uids=lambda: SimpleNamespace(real=os.geteuid()),
         environ=lambda: dict(env),
@@ -63,7 +63,6 @@ def current(tmp_path, monkeypatch, fake_clock):
         ],
     )
     monkeypatch.setattr(native, "SUPPORTED", True)
-    monkeypatch.setattr(native, "PIN", hashlib.sha256(executable.read_bytes()).hexdigest())
     monkeypatch.setattr(native, "_process", lambda pid: process)
     owner = RuntimeOwner("agent", ProcessIdentity(100, 5), "runtime")
     session = NativeSession("antigravity", SID, workspace, owner=owner)
@@ -108,7 +107,9 @@ def test_unverified_current_context_never_starts_native(current, monkeypatch, ch
     if change == "port":
         process.net_connections = lambda **kw: []
     if change == "executable":
-        executable.write_bytes(b"changed")
+        other = executable.with_name("unrelated-executable")
+        other.write_bytes(b"unrelated regular executable")
+        process.exe = lambda: str(other)
     if change == "sid":
         session = replace(session, session_id="invalid")
     monkeypatch.setattr(native, "_run", lambda *a: pytest.fail("Native must not start"))

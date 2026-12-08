@@ -109,7 +109,6 @@ def test_unfinished_tool_holds_cursor_before_call_then_exports_complete_pair():
     "mutation",
     [
         lambda items: items[0].__setitem__("sessionId", "20000000-0000-4000-8000-000000000000"),
-        lambda items: items[0].__setitem__("version", "2.1.210"),
         lambda items: items[0].__setitem__("cwd", "/another"),
         lambda items: items[0].__setitem__("cwd", "relative"),
         lambda items: items[0].__setitem__("uuid", "not-a-uuid"),
@@ -259,7 +258,7 @@ def test_writer_preserves_portable_semantics_and_source_graph_without_raw_contex
     assert all(event.provenance.session_id == destination for event in replay)
     assert all(event_record(event) for event in replay)
     lines = [json.loads(line) for line in encoded.splitlines()]
-    assert all(record["cwd"] == "/new-work" and record["version"] == "2.1.209" for record in lines)
+    assert all(record["cwd"] == "/new-work" and record["version"] is None for record in lines)
     assert all("permissionMode" not in record and "promptSource" not in record for record in lines)
     assert b"Synthetic compaction boundary." not in encoded
 
@@ -439,8 +438,7 @@ def test_observed_295_graph_accepts_legacy_prefix_and_fresh_mixed_version_append
 def test_unverified_intermediate_version_and_old_codec_cursor_refuse():
     items = records()
     items[0]["version"] = "2.1.294"
-    with pytest.raises(HistoryConflict):
-        decode(raw(items), SID, CWD)
+    assert decode(raw(items), SID, CWD).events
     initial = ROOT.read_bytes()
     cursor = replace(decode(initial, SID, CWD).cursor, format_version="claude-2.1.209-graph-v1")
     with pytest.raises(HistoryConflict):
@@ -464,3 +462,20 @@ def test_actual_295_fixture_preserves_only_two_messages_across_metadata_ancestry
     assert not decode(
         fixture.read_bytes(), "60000000-0000-4000-8000-000000000000", CWD, snapshot.cursor
     ).events
+
+
+@pytest.mark.parametrize("release", ["2.1.210", "99.0.0", None])
+def test_changed_release_keeps_graph_schema_and_sealed_prefix(release):
+    from git_harness.harnesses.claude.history import serialize
+
+    items = records()
+    for item in items:
+        if "version" in item:
+            item["version"] = release
+    result = decode(raw(items), SID, CWD)
+    assert result.events
+    encoded, _ = serialize(result.events, SID, CWD, client_version=release)
+    assert all(row["version"] == release for row in map(json.loads, encoded.splitlines()))
+    items[0]["message"]["content"] = "changed prefix"
+    with pytest.raises(HistoryConflict, match="prefix"):
+        decode(raw(items), SID, CWD, result.cursor)

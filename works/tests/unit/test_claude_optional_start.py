@@ -48,7 +48,6 @@ def publication(tmp_path, monkeypatch):
     state.write = write
     write()
     monkeypatch.setattr(metadata, "sys", SimpleNamespace(platform="darwin"))
-    monkeypatch.setattr(metadata, "platform", SimpleNamespace(machine=lambda: "x86_64"))
     monkeypatch.setattr(metadata, "_process", process)
     return state
 
@@ -169,7 +168,6 @@ def test_snapshot_or_process_change_stays_unknown(publication, monkeypatch, chan
     "field,value",
     [
         ("pid", 43),
-        ("version", "wrong"),
         ("kind", "sdk"),
         ("entrypoint", "sdk"),
         ("sessionId", "20000000-0000-4000-8000-000000000000"),

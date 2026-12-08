@@ -1,6 +1,5 @@
 """Test-only fake harness, exercised through the public typed interfaces."""
 
-import platform
 import sys
 from argparse import ArgumentParser, Namespace
 from dataclasses import replace
@@ -116,9 +115,7 @@ def test_new_command_and_harness_need_only_explicit_registry_entries(monkeypatch
 def test_native_capabilities_match_the_verified_platform(name, tmp_path):
     adapter = HARNESSES[name]
     assert isinstance(adapter, Harness)
-    mac_intel = sys.platform == "darwin" and platform.machine() == "x86_64"
-    opencode_supported = sys.platform == "linux" or mac_intel
-    pi_supported = (sys.platform == "linux" and platform.machine() == "aarch64") or mac_intel
+    opencode_supported = pi_supported = sys.platform in {"linux", "darwin"}
     if name == "opencode" and opencode_supported:
         from git_harness.harnesses.base import Capability
 

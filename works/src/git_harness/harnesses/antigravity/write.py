@@ -1,6 +1,5 @@
 """Fresh verified import into an initialized inactive Native profile; Core owns intent."""
 
-import hashlib
 import os
 import shutil
 from dataclasses import asdict, replace
@@ -43,10 +42,7 @@ def write(request):
         executable = Path(executable)
         if not executable.is_absolute():
             raise ValueError
-        executable = executable.resolve(strict=True)
-        with executable.open("rb") as stream:
-            if hashlib.file_digest(stream, "sha256").hexdigest() != native.PIN:
-                raise ValueError
+        executable = native.selected_executable(executable)
         home = Path(request.environment["HOME"])
         if not home.is_absolute() or home.resolve() != home:
             raise ValueError

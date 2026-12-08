@@ -1,6 +1,5 @@
 """OpenCode adapter; unsupported operations remain explicit."""
 
-import platform
 import sys
 
 from ...delivery import DeliveryResult
@@ -28,7 +27,7 @@ from .launch import REGISTRATION
 
 
 def supported_platform() -> bool:
-    return sys.platform == "linux" or (sys.platform == "darwin" and platform.machine() == "x86_64")
+    return sys.platform in {"linux", "darwin"}
 
 
 class Adapter:

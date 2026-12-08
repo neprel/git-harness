@@ -67,7 +67,6 @@ def writer(request, workspace, monkeypatch, fake_clock):
     checks = []
     monkeypatch.setattr(origin, "recheck", lambda *args: checks.append(args))
     monkeypatch.setattr(adapter, "sys", SimpleNamespace(platform=tested_platform))
-    monkeypatch.setattr(adapter.platform, "machine", lambda: "x86_64")
     return request, selected, backend, client, attempts, seen, checks
 
 

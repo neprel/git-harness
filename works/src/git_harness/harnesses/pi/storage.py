@@ -51,7 +51,7 @@ def prefix(session, raw):
         data,
         session.session_id,
         session.launch_directory,
-        native_version=history.VERSION,
+        native_version=origin["client_version"],
         leaf_id=receipt["leaf_id"],
     )
 
@@ -73,7 +73,7 @@ def read_import(request):
         raw,
         session.session_id,
         session.launch_directory,
-        native_version=history.VERSION,
+        native_version=origin["client_version"],
         leaf_id=receipt["leaf_id"],
         cursor=request.cursor,
     )
@@ -113,7 +113,7 @@ def read_checkpoint(request):
         raw,
         session.session_id,
         session.launch_directory,
-        native_version=history.VERSION,
+        native_version=origin["client_version"],
         leaf_id=cursor.branch_head,
         cursor=cursor,
     )
@@ -122,7 +122,7 @@ def read_checkpoint(request):
             raw,
             session.session_id,
             session.launch_directory,
-            native_version=history.VERSION,
+            native_version=origin["client_version"],
             leaf_id=cursor.branch_head,
             cursor=imported.cursor,
         )

@@ -1,7 +1,6 @@
 """One-child foreground run; finalize only its captured original Core owner."""
 
 import contextlib
-import hashlib
 import os
 import subprocess
 import sys
@@ -154,10 +153,7 @@ def finalize(receipt, adapters, environment):
 def supervise(target, environment, client, sid, settings, adapters):
     if not native.SUPPORTED:
         raise HistoryConflict("Antigravity foreground platform is unverified")
-    client = Path(client).resolve(strict=True)
-    with client.open("rb") as stream:
-        if hashlib.file_digest(stream, "sha256").hexdigest() != native.PIN:
-            raise HistoryConflict("Antigravity foreground executable is unverified")
+    client = native.selected_executable(client)
     environment = dict(environment)
     if environment.get(runtime.REGISTRATION) != str(target.path):
         raise HistoryConflict("Antigravity foreground selected target changed")

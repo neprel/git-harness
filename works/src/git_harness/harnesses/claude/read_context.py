@@ -5,7 +5,6 @@ from pathlib import Path
 
 from ...history import HistoryConflict
 from .history import _json, session_id
-from .metadata import VERSION
 
 
 def _path(value):
@@ -17,14 +16,14 @@ def _path(value):
     return path
 
 
-def encode(native, home):
+def encode(native, home, *, client_version=None):
     if native.harness != "claude":
         raise HistoryConflict("Claude history origin identifies another harness")
     return json.dumps(
         {
             "version": 1,
             "harness": "claude",
-            "client_version": VERSION,
+            "client_version": client_version,
             "session_id": session_id(native.session_id),
             "launch_directory": str(_path(str(native.launch_directory))),
             "home": str(_path(str(home))),
@@ -48,7 +47,14 @@ def home(native):
             or value["version"] != 1
             or value["harness"] != native.harness
             or native.harness != "claude"
-            or value["client_version"] != VERSION
+            or (
+                value["client_version"] is not None
+                and (
+                    not isinstance(value["client_version"], str)
+                    or not value["client_version"]
+                    or "\0" in value["client_version"]
+                )
+            )
             or session_id(value["session_id"]) != native.session_id
             or _path(value["launch_directory"]) != _path(str(native.launch_directory))
         ):

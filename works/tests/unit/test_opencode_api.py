@@ -82,7 +82,6 @@ def test_bound_history_read_uses_real_export_prefix_and_propagates_conflict(
         monkeypatch.setattr(operation, "native_client", lambda enrolled: (client, "backend-proof"))
         monkeypatch.setattr(operation, "process_alive", lambda backend: backend == "backend-proof")
         monkeypatch.setattr(adapter, "sys", SimpleNamespace(platform=tested_platform))
-        monkeypatch.setattr(adapter.platform, "machine", lambda: "x86_64")
         first = adapter.Adapter().read_history(request)
         assert first.session == request.session and first.events and first.losses
         again = operation.read(replace(request, cursor=first.cursor))
@@ -402,7 +401,7 @@ def test_export_uses_official_endpoint_and_stable_cursor():
         assert all(row[0] == "GET" for row in state["requests"])
 
 
-@pytest.mark.parametrize("field,value", [("version", "2.0.24"), ("pid", 5152), ("pid", True)])
+@pytest.mark.parametrize("field,value", [("pid", 5152), ("pid", True), ("pid", "5151")])
 def test_peer_mismatch_prevents_queue_and_import(field, value):
     with server() as (state, client):
         info = {"version": VERSION, "pid": 5151, field: value}
@@ -685,3 +684,12 @@ def test_connection_refusal_is_unknown_and_never_launches_a_service(monkeypatch)
     with pytest.raises(APIError):
         client.busy(SID, CWD, 0.2)
     assert client.queue(SID, CWD, "hello", 0.2).status == DeliveryStatus.UNCERTAIN
+
+
+@pytest.mark.parametrize("release", ["2.0.24", "99.0.0", None])
+def test_future_or_unknown_release_keeps_required_api_and_single_admission(release):
+    with server() as (state, client):
+        state["overrides"]["GET", "/api/info"] = (200, {"version": release, "pid": 5151})
+        assert client.export(SID, CWD, 1).events
+        assert client.queue(SID, CWD, "hello", 1).status == DeliveryStatus.ACCEPTED
+        assert len([row for row in state["requests"] if row[0] == "POST"]) == 1

@@ -1,6 +1,5 @@
 """Pinned Linux ARM64 Antigravity integration; see documented mode limits."""
 
-import hashlib
 import secrets
 import shutil
 from dataclasses import replace
@@ -136,12 +135,11 @@ class Adapter:
             return Unsupported(Capability.LAUNCH, "Antigravity saved native origin is unverified")
         executable = shutil.which("agy", path=environment.get("PATH"))
         if not executable:
-            return Unsupported(Capability.LAUNCH, "pinned Antigravity executable is missing")
-        with Path(executable).open("rb") as stream:
-            if hashlib.file_digest(stream, "sha256").hexdigest() != native.PIN:
-                return Unsupported(
-                    Capability.LAUNCH, "Antigravity executable version is unverified"
-                )
+            return Unsupported(Capability.LAUNCH, "Antigravity executable is missing")
+        try:
+            executable = str(native.selected_executable(executable))
+        except (OSError, ValueError):
+            return Unsupported(Capability.LAUNCH, "Antigravity selected executable is unverified")
         server, client = (
             environment.get("ANTIGRAVITY_SERVER_CSRF_TOKEN"),
             environment.get("ANTIGRAVITY_CSRF_TOKEN"),

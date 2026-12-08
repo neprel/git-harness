@@ -38,7 +38,7 @@ def test_captured_file_is_available_before_native_persistence(captured, monkeypa
 @pytest.mark.parametrize(
     "field,value",
     [
-        ("client_version", "other"),
+        ("client_version", {}),
         ("version", True),
         ("session_id", "other"),
         ("harness", "other"),
@@ -90,7 +90,7 @@ def test_bound_history_locator_is_never_reconstructed(captured, workspace, bindi
         ("version", True),
         ("session_id", "20000000-0000-4000-8000-000000000000"),
         ("harness", "other"),
-        ("client_version", "other"),
+        ("client_version", {}),
         ("launch_directory", "relative"),
         ("agent_directory", "relative"),
         ("session_directory", "/other"),
@@ -134,3 +134,12 @@ def test_native_profile_selection_never_replaces_invalid_override(workspace):
     )
     relative = {**workspace.environment, "PI_CODING_AGENT_DIR": "profile"}
     assert read_context.agent_directory(relative, workspace.work) == workspace.work / "profile"
+
+
+@pytest.mark.parametrize("version", ["99.0.0", None])
+def test_release_is_observation_and_captured_receipt_is_preserved(captured, version):
+    value = json.loads(captured.history_context)
+    value["client_version"] = version
+    selected = replace(captured, history_context=json.dumps(value))
+    assert read_context.decode(selected)["client_version"] == version
+    assert read_context.read_locator(selected).history_context == selected.history_context

@@ -482,7 +482,7 @@ def test_managed_connection_uses_only_bound_backend_profile(
         )
         monkeypatch.setenv("XDG_STATE_HOME", str(workspace.root / "unrelated-caller"))
         monkeypatch.setenv("OPENCODE_PASSWORD", "unrelated-caller")
-        if change:
+        if change and change != "version":
             with pytest.raises((ValueError, OSError, service.APIError)):
                 service.native_client(enrolled)
         else:

@@ -1,6 +1,5 @@
 """One native child is simulated; no client, inference or user state is used."""
 
-import hashlib
 import os
 import subprocess
 from types import SimpleNamespace
@@ -23,8 +22,7 @@ def owned(workspace, monkeypatch):
     client.write_bytes(b"fixture executable bytes; never executed")
     monkeypatch.setattr(supervisor, "supported_platform", lambda: True)
     monkeypatch.setattr(supervisor, "local_boot", lambda: "linux::fixture-boot")
-    allowed = {hashlib.sha256(client.read_bytes()).hexdigest()}
-    monkeypatch.setattr(supervisor.metadata, "executable_hashes", lambda: allowed)
+    client.chmod(0o700)
     helper = SimpleNamespace(pid=41, create_time=lambda: 100)
     process = SimpleNamespace(
         pid=42,
@@ -207,8 +205,8 @@ def test_wrong_child_parent_cannot_register(owned):
     assert [call[0] for call in owned.calls] == ["spawn"]
 
 
-def test_unknown_native_build_and_platform_refuse_before_spawn(owned, monkeypatch):
-    monkeypatch.setattr(supervisor.metadata, "executable_hashes", lambda: set())
+def test_unavailable_executable_and_platform_refuse_before_spawn(owned, monkeypatch):
+    owned.client.chmod(0o600)
     with pytest.raises(supervisor.OwnedUnknown):
         run(owned)
     assert owned.calls == []

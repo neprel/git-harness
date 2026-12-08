@@ -44,9 +44,9 @@ def source(monkeypatch, tmp_path):
     work, home = tmp_path / "work", tmp_path / "home"
     work.mkdir(exist_ok=True)
     home.mkdir(exist_ok=True)
-    executable = tmp_path / "native"
-    with executable.open("wb") as stream:
-        stream.truncate(native.BINARY_SIZE)
+    executable = tmp_path / "antigravity"
+    executable.write_bytes(b"synthetic native executable; never run")
+    executable.chmod(0o700)
     callback_birth, alive = [10.0], [True]
     parent = SimpleNamespace(
         pid=os.getpid() + 100000,  # Keep the stand-in ancestor distinct from this test process.
@@ -70,9 +70,6 @@ def source(monkeypatch, tmp_path):
     monkeypatch.setattr(native, "_process", process)
     monkeypatch.setattr(native, "SUPPORTED", True)
     monkeypatch.setattr(runtime, "process_alive", lambda p: alive[0])
-    monkeypatch.setattr(
-        runtime.hashlib, "file_digest", lambda *a: SimpleNamespace(hexdigest=lambda: native.PIN)
-    )
     config = home / ".gemini/antigravity-cli/settings.json"
     config.parent.mkdir(parents=True)
     config.write_text(
@@ -657,7 +654,7 @@ def test_unsupported_platform_never_reaches_a_native_operation(monkeypatch, meth
     assert isinstance(getattr(Adapter(), method)(None), Unsupported)
 
 
-@pytest.mark.parametrize("selection", ["current", "other_workspace", "other_id", "wrong_version"])
+@pytest.mark.parametrize("selection", ["current", "other_workspace", "other_id"])
 def test_callback_discovery_must_match_the_requested_workspace_and_identity(source, selection):
     request = DiscoverRequest(source.work, {}, session_id=SID, hook_payload=source.payload)
     if selection == "other_workspace":
@@ -851,45 +848,60 @@ def test_profile_inactivity_distinguishes_other_writers_from_unknown_ones(
         "too_deep",
         "foreign_uid",
         "relative_home",
-        "wrong_size",
-        "wrong_hash",
+        "wrong_entry",
+        "unrelated",
     ],
 )
-@pytest.mark.parametrize("artifact_size", [263738080, 239817072])
-def test_native_callback_ancestry_requires_a_pinned_same_user_captured_origin(
+@pytest.mark.parametrize("artifact_size", [17, 257])
+def test_callback_ancestry_requires_actual_native_entry_and_captured_origin(
     source, monkeypatch, parent_state, artifact_size
 ):
-    monkeypatch.setattr(native, "BINARY_SIZE", artifact_size)
-    with source.executable.open("wb") as stream:
-        stream.truncate(artifact_size)
+    source.executable.write_bytes(b"x" * artifact_size)
     helper = source.work / "helper"
     helper.write_text("data-only helper identity")
-    if parent_state in {"intermediary", "missing", "too_deep"}:
-        chain = source.parent if parent_state != "missing" else None
+    if parent_state in {"intermediary", "missing", "too_deep", "unrelated"}:
+        chain = (
+            source.parent if parent_state == "intermediary" or parent_state == "too_deep" else None
+        )
         for _ in range(8 if parent_state == "too_deep" else 1):
-            chain = SimpleNamespace(exe=lambda: str(helper), parent=lambda parent=chain: parent)
+            chain = SimpleNamespace(
+                exe=lambda: str(helper),
+                cmdline=lambda: [str(helper)],
+                cwd=lambda: str(source.work),
+                environ=lambda: {"HOME": str(source.home)},
+                parent=lambda parent=chain: parent,
+            )
         monkeypatch.setattr(runtime, "_process", lambda *a: chain)
     elif parent_state == "foreign_uid":
         source.parent.uids = lambda: SimpleNamespace(real=os.geteuid() + 1)
-    elif parent_state in {"wrong_size", "wrong_hash"}:
+    elif parent_state == "wrong_entry":
+        source.parent.exe = lambda: str(helper)
         source.parent.parent = lambda: None
-        if parent_state == "wrong_size":
-            with source.executable.open("wb") as stream:
-                stream.truncate(artifact_size - 1)
-        else:
-            monkeypatch.setattr(
-                runtime.hashlib,
-                "file_digest",
-                lambda *a: SimpleNamespace(hexdigest=lambda: "0" * 64),
-            )
     else:
         source.parent.environ = lambda: {"HOME": "relative"}
     if parent_state == "intermediary":
-        process, cwd, home, environment = runtime.native_parent()
+        process, cwd, home, _ = runtime.native_parent()
         assert process is source.parent and cwd == source.work and home == source.home
     else:
         with pytest.raises(HistoryConflict):
             runtime.native_parent()
+
+
+@pytest.mark.parametrize("release", ["99.0.0", None])
+def test_changed_release_and_build_keep_actual_contract_and_original_path(source, release):
+    source.payload["version"] = release
+    source.executable.write_bytes(b"different compatible native build bytes")
+    session = runtime.observe(source.payload).session
+    assert json.loads(session.history_context)["client_version"] == release
+    assert runtime.current(session, 1).available
+    source.executable.write_bytes(b"changed after owner capture")
+    assert runtime.current(session, 1).available
+    other = source.executable.with_name("agy")
+    other.write_bytes(b"other compatible executable path")
+    source.parent.exe = lambda: str(other)
+    source.parent.cmdline = lambda: [str(other)]
+    with pytest.raises(HistoryConflict, match="executable path changed"):
+        runtime.current(session, 1)
 
 
 @pytest.mark.parametrize("selected", ["canonical", "relative", "noncanonical"])
@@ -1030,3 +1042,48 @@ def test_status_expiry_after_parent_work_still_refuses_and_delegates(source, mon
     fact = json.loads(capsys.readouterr().err.split("is unverified: ", 1)[1])
     assert fact["stage"] == "register" and fact["budget_expired"] is True
     assert fact["error"] == "GitHarnessError"
+
+
+@pytest.mark.parametrize("route", ["absolute-alias", "relative-alias", "process-path"])
+def test_native_callback_entry_uses_actual_process_alias_and_path(source, route):
+    alias = source.work / "agy"
+    alias.symlink_to(source.executable)
+    environment = source.parent.environ()
+    source.parent.environ = lambda: environment
+    if route == "absolute-alias":
+        source.parent.cmdline = lambda: [str(alias)]
+    elif route == "relative-alias":
+        source.parent.cmdline = lambda: ["./agy"]
+    else:
+        environment["PATH"] = str(source.work)
+        source.parent.cmdline = lambda: ["agy"]
+    assert runtime.native_parent()[0] is source.parent
+
+
+def test_native_callback_cannot_use_observer_path_for_bare_entry(source, monkeypatch):
+    alias = source.work / "agy"
+    alias.symlink_to(source.executable)
+    monkeypatch.setenv("PATH", str(source.work))
+    source.parent.cmdline = lambda: ["agy"]
+    source.parent.parent = lambda: None
+    with pytest.raises(HistoryConflict):
+        runtime.native_parent()
+
+
+def test_prior_runtime_context_remains_readable_without_fabricated_entry_data(source):
+    session = runtime.observe(source.payload).session
+    prefix = "antigravity-owned-v1:"
+    value = runtime.context(session)
+    value.pop("executable")
+    old = replace(session, owner=replace(session.owner, runtime_id=prefix + json.dumps(value)))
+    before = old.owner.runtime_id
+    view_path = Path(value["view"])
+    view = json.loads(view_path.read_text())
+    view.pop("executable")
+    view_path.write_text(json.dumps(view))
+    assert runtime.context(old) == value
+    assert runtime.current(old, 1).available
+    assert old.owner.runtime_id == before
+    source.parent.create_time = lambda: 99.0
+    with pytest.raises(HistoryConflict):
+        runtime.current(old, 1)

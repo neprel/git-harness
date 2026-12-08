@@ -26,9 +26,9 @@ type Options = {
 
 export function registration(context: Plugin.Context, options: Options) {
   const launch = realpathSync(options.launchDirectory)
-  if (context.app.version !== "2.0.23" || !context.location ||
+  if (!context.location ||
       realpathSync(context.location.directory) !== launch)
-    throw Error("unverified OpenCode version or launch context")
+    throw Error("unverified OpenCode launch context")
   const target = options.target
   const environment = { ...(options.environment ?? process.env) }
   const setup = randomUUID()
@@ -36,7 +36,7 @@ export function registration(context: Plugin.Context, options: Options) {
   chmodSync(directory, 0o700)
   const endpoint = directory + "/view.sock"
   const backendInfo = context.client.server.info().then((info) =>
-    info.version === "2.0.23" && info.pid > 0 && info.urls.length ? frozen(info) : undefined,
+    info.pid > 0 && info.urls.length ? frozen(info) : undefined,
     () => undefined)
   let responderIdentity: string | undefined
   const known = new Map<string, Activation>()

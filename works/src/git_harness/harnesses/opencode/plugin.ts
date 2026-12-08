@@ -11,10 +11,9 @@ export default Plugin.define({
   id: "git-harness",
   setup(context) {
     if (
-      !(process.platform === "linux" || (process.platform === "darwin" && process.arch === "x64")) ||
-      context.app.version !== "2.0.23"
+      !(process.platform === "linux" || process.platform === "darwin")
     )
-      throw Error("git-harness requires the Linux or macOS Intel OpenCode 2.0.23 integration")
+      throw Error("git-harness requires Linux or macOS OpenCode interfaces")
     const environment = { ...process.env }
     let disposed = false
     let started = false

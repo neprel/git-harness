@@ -35,7 +35,7 @@ from pathlib import Path
 
 from . import origin
 from .api import APIError
-from .history import VERSION, HistoryConflict, decode, native_id
+from .history import HistoryConflict, decode, native_id
 
 LIMIT = 32 * 1024 * 1024
 
@@ -52,7 +52,7 @@ def metadata(selected, session_id, cwd, *, immutable=False, budget=None):
             db.execute("PRAGMA query_only = ON")
             db.execute("BEGIN")
             row = db.execute(
-                "SELECT id,directory,version FROM session_v2 WHERE id=?", (native_id(session_id),)
+                "SELECT id,directory FROM session_v2 WHERE id=?", (native_id(session_id),)
             ).fetchone()
             if budget is not None:
                 budget.remaining()
@@ -66,8 +66,6 @@ def metadata(selected, session_id, cwd, *, immutable=False, budget=None):
         or Path(row[1]).resolve() != cwd.resolve()
     ):
         raise APIError("native stored session identity or location is unverified")
-    if row[2] != VERSION:
-        raise APIError("native stored session version is unverified")
 
 
 def _call(cli, arguments, environment, cwd, path, budget):
@@ -146,8 +144,7 @@ def transfer(
         directory = Path(name)
         directory.chmod(0o700)
         version = _call(cli, ["--version"], values, cwd, directory / "version", budget)
-        if version.decode().strip().removeprefix("opencode v") != VERSION:
-            raise APIError("native CLI version differs from the pin")
+        observed = version.decode().strip().removeprefix("opencode v") or None
         try:
             if payload is not None:
                 bundle = directory / "import.json"
@@ -173,10 +170,10 @@ def transfer(
             )
             metadata(selected, session_id, cwd, budget=budget)
             if imported_cursor is not None:
-                decode(raw, session_id, cwd, native_version=VERSION, cursor=imported_cursor)
-            snapshot = decode(raw, session_id, cwd, native_version=VERSION, cursor=cursor)
+                decode(raw, session_id, cwd, native_version=observed, cursor=imported_cursor)
+            snapshot = decode(raw, session_id, cwd, native_version=observed, cursor=cursor)
             if payload is not None:
-                expected = decode(payload, session_id, cwd, native_version=VERSION)
+                expected = decode(payload, session_id, cwd, native_version=observed)
                 if snapshot.cursor != expected.cursor:
                     raise APIError("native CLI import readback prefix changed", ambiguous=True)
             if not origin.offline(selected):

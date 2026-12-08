@@ -186,7 +186,6 @@ def test_qualified_tool_ids_stay_stable_when_later_native_id_is_reused(data):
         "foreign-id",
         "cwd",
         "relative",
-        "version",
         "legacy",
         "fork",
         "revert",
@@ -206,8 +205,6 @@ def test_invalid_identity_or_envelope_refuses(data, change):
         data["info"]["location"]["directory"] = "/foreign"
     elif change == "relative":
         cwd = Path("relative")
-    elif change == "version":
-        version = "2.2.7"
     elif change == "legacy":
         data = json.loads((FIXTURE.with_name("opencode-1.17.20.json")).read_bytes())
     elif change == "fork":
@@ -451,3 +448,13 @@ def test_preserved_physical_tool_id_still_reports_native_qualification():
     assert after[1].content.text == events[1].content.text
     assert after[0].content.call_id == after[1].content.call_id != "physical-id"
     assert {loss.reason: loss.count for loss in losses} == {"opencode.qualified_tool_identity": 2}
+
+
+@pytest.mark.parametrize("release", ["2.2.7", "99.0.0", None])
+def test_release_observation_does_not_replace_transfer_schema_or_prefix_checks(data, release):
+    expected = read(data)
+    actual = decode(raw(data), SID, CWD, native_version=release)
+    assert actual == expected
+    data["messages"][0]["text"] = "changed prefix"
+    with pytest.raises(HistoryConflict, match="prefix"):
+        decode(raw(data), SID, CWD, native_version=release, cursor=expected.cursor)

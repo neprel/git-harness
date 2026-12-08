@@ -55,6 +55,7 @@ def scope(workspace, monkeypatch, fake_clock):
     value = {
         "client_version": "0.80.6",
         "client_entry": "/synthetic/cli.js",
+        "client_executable": "/synthetic/node",
         "explicit_extension": False,
         "mode": "tui",
         "pid": process.pid,
@@ -109,7 +110,7 @@ def test_uncertain_runtime_is_never_reported_offline_or_safe_to_queue(scope, cha
     elif change == "leaf":
         value["leaf_id"] = "unknown"
     else:
-        value["client_version"] = "other"
+        value["client_version"] = []
     result = managed.ManagedAdapter().probe(ProbeRequest(session, 1))
     assert result.available is None and result.safe_queue is False
 

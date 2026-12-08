@@ -13,7 +13,6 @@ from ...activation import _private_read
 from ...processes import ProcessIdentity
 from ...session import process_alive
 from .api import APIError, Client, Endpoint
-from .history import VERSION
 
 
 def canonical(value):
@@ -94,7 +93,6 @@ def inspect(backend, url=None):
     if (
         type(info.get("pid")) is not int
         or info["pid"] != backend.pid
-        or info.get("version") != VERSION
         or (url is not None and info.get("url") != url)
         or not isinstance(info.get("password"), str)
         or not info["password"]
@@ -155,7 +153,6 @@ def offline(value):
     if (
         type(info.get("pid")) is not int
         or info["pid"] <= 0
-        or info.get("version") != VERSION
         or not isinstance(info.get("password"), str)
         or not info["password"]
     ):

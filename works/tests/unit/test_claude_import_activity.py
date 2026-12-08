@@ -197,7 +197,7 @@ def test_empty_registry_is_positive_known_absence_without_creating_records(impor
 
 
 @pytest.mark.parametrize(
-    "changes", [{"version": "unverified"}, {"procStart": "unknown"}, {"cwd": "/other"}, {"pid": 1}]
+    "changes", [{"pidDomain": "wrong"}, {"procStart": "unknown"}, {"cwd": "/other"}, {"pid": 1}]
 )
 def test_malformed_matching_native_identity_is_unknown(imported, monkeypatch, changes):
     domain(monkeypatch)

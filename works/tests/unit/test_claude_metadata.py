@@ -74,7 +74,6 @@ def test_idle_and_busy_observations_are_read_only(published):
     [
         ("pid", True),
         ("pid", 43),
-        ("version", "2.1.209"),
         ("kind", "background"),
         ("entrypoint", "sdk"),
         ("sessionId", "20000000-0000-4000-8000-000000000000"),
@@ -178,10 +177,7 @@ def test_linux_process_snapshot_refuses_foreign_executable(monkeypatch, fake_clo
     if not sys.platform.startswith("linux"):
         return
 
-    with pytest.raises(metadata.MetadataUnknown):
-        metadata._process(os.getpid(), fake_clock.monotonic() + 5)
     checksum = hashlib.sha256(Path("/proc/self/exe").read_bytes()).hexdigest()
-    monkeypatch.setattr(metadata, "_EXECUTABLE_HASHES", {checksum})
     value = metadata._process(os.getpid(), fake_clock.monotonic() + 5)
     assert value[0] == Path("/proc/self/stat").read_text().rsplit(")", 1)[1].split()[19]
     assert value[2:] == (checksum, Path.cwd())
@@ -203,3 +199,11 @@ def test_replaced_session_directory_cannot_replay_old_metadata(published, monkey
 
     monkeypatch.setattr(metadata, "_process", replace_directory)
     unknown(published)
+
+
+@pytest.mark.parametrize("release", ["2.1.209", "99.0.0", None])
+def test_published_release_is_actual_observation_not_build_allowlist(published, release):
+    _, _, path, record = published
+    record["version"] = release
+    path.write_text(json.dumps(record))
+    assert observe(published).client_version == release

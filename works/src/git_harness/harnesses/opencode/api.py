@@ -1,7 +1,7 @@
 """Private pinned public-API protocol; no CLI, daemon discovery or owner authority.
 
-The caller must establish endpoint/OS/runtime provenance separately. The version
-and PID assertions below are protocol consistency checks, not authentication of
+The caller must establish endpoint/OS/runtime provenance separately. The PID
+assertions below are protocol consistency checks, not authentication of
 an HTTP peer or a logical-session writer. No method starts or retries a service.
 """
 
@@ -21,7 +21,7 @@ from urllib.parse import urlsplit
 
 from ...delivery import DeliveryResult, DeliveryStatus
 from ...history import HistoryConflict
-from .history import VERSION, _clock, _dump, _load, _same_cwd, decode, native_id
+from .history import _clock, _dump, _load, _same_cwd, decode, native_id
 
 _MAX_RESPONSE = 32 * 1024 * 1024
 
@@ -208,11 +208,12 @@ class Client:
         value = self._request("/api/info", deadline)
         if (
             not isinstance(value, dict)
-            or value.get("version") != VERSION
             or type(value.get("pid")) is not int
             or value["pid"] != self.expected_pid
         ):
-            raise APIError("OpenCode API peer version or PID changed")
+            raise APIError("OpenCode API peer PID changed")
+        release = value.get("version")
+        return release if isinstance(release, str) and release and "\0" not in release else None
 
     def _session(self, session_id, cwd, deadline):
         native_id(session_id)
@@ -246,7 +247,7 @@ class Client:
 
     def export(self, session_id, cwd: Path, timeout: float, *, cursor=None, imported_cursor=None):
         deadline = _deadline(timeout)
-        self._info(deadline)
+        version = self._info(deadline)
         native_id(session_id)
         try:
             value = _data(
@@ -257,8 +258,8 @@ class Client:
             raise
         payload = _dump(value).encode()
         if imported_cursor is not None:
-            decode(payload, session_id, cwd, native_version=VERSION, cursor=imported_cursor)
-        snapshot = decode(payload, session_id, cwd, native_version=VERSION, cursor=cursor)
+            decode(payload, session_id, cwd, native_version=version, cursor=imported_cursor)
+        snapshot = decode(payload, session_id, cwd, native_version=version, cursor=cursor)
         self._info(deadline)
         return snapshot
 
@@ -308,7 +309,7 @@ class Client:
         try:
             value = _load(payload)
             session_id = native_id(value["info"]["id"])
-            initial = decode(payload, session_id, cwd, native_version=VERSION)
+            initial = decode(payload, session_id, cwd, native_version=None)
             if initial.cursor.record_count != len(value["messages"]) or not initial.events:
                 raise APIError("OpenCode import requires supported settled replay content")
         except (
@@ -320,7 +321,7 @@ class Client:
             RecursionError,
         ) as error:
             raise APIError("OpenCode import payload is malformed") from error
-        self._info(deadline)
+        version = self._info(deadline)
         attempted = False
         try:
             attempted = True
@@ -340,7 +341,7 @@ class Client:
             readback = _data(
                 self._request("/api/experimental/session/" + session_id + "/export", deadline)
             )
-            result = decode(_dump(readback).encode(), session_id, cwd, native_version=VERSION)
+            result = decode(_dump(readback).encode(), session_id, cwd, native_version=version)
             if result.cursor != initial.cursor:
                 raise APIError("OpenCode import readback prefix changed")
             self._info(deadline)

@@ -1,9 +1,9 @@
-"""Read-only, exact-pin session metadata observations.
+"""Read-only native session metadata and actual executable observations.
 
 This private reader never starts Claude, reads credential keys or contacts its
 messaging socket. An observation is not an activation generation, hook cleanup
 permission, terminal prompt proof or a guarantee that a missing session is dead.
-Only the pinned platform binaries are recognized; native acceptance is separate.
+Executable identity and required native fields are verified; acceptance is separate.
 """
 
 from __future__ import annotations
@@ -12,8 +12,8 @@ import datetime
 import hashlib
 import math
 import os
-import platform
 import re
+import shutil
 import stat
 import sys
 import time
@@ -25,13 +25,9 @@ import psutil
 from ...errors import GitHarnessError
 from ...processes import ProcessIdentity
 from ...session import process_alive
-from .history import _json, session_id
+from .history import _json, release, session_id
 
 VERSION = "2.1.295"
-_EXECUTABLE_HASHES = frozenset({"cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"})
-_MAC_EXECUTABLE_HASHES = frozenset(
-    {"a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c"}
-)
 _LIMIT = 65536
 
 
@@ -48,8 +44,28 @@ def _budget(deadline):
         raise _unknown()
 
 
-def executable_hashes():
-    return _MAC_EXECUTABLE_HASHES if sys.platform == "darwin" else _EXECUTABLE_HASHES
+def _entry(process, executable, cwd):
+    """Bind actual OS executable to that process's entry and PATH, without build pins."""
+    arguments = process.cmdline()
+    if not arguments or not isinstance(arguments[0], str) or not arguments[0]:
+        raise _unknown()
+    selected = Path(arguments[0])
+    if not selected.is_absolute():
+        if "/" in arguments[0]:
+            selected = cwd / selected
+        else:
+            search = process.environ().get("PATH")
+            if not isinstance(search, str):
+                raise _unknown()
+            search = os.pathsep.join(
+                str((cwd / part).resolve()) for part in search.split(os.pathsep)
+            )
+            found = shutil.which(arguments[0], path=search)
+            if found is None:
+                raise _unknown()
+            selected = Path(found)
+    if process.uids().real != os.geteuid() or not executable.samefile(selected):
+        raise _unknown()
 
 
 def pid_domain():
@@ -81,6 +97,7 @@ class Observation:
     cwd: Path
     session_id: str
     status: str
+    client_version: str | None = None
 
 
 def _process(pid, deadline):
@@ -99,11 +116,13 @@ def _process(pid, deadline):
             _budget(deadline)
             digest.update(chunk)
     checksum = digest.hexdigest()
-    if checksum not in executable_hashes():
-        raise _unknown()
     cwd = Path(os.readlink(path / "cwd"))
     if not cwd.is_absolute() or not cwd.is_dir():
         raise _unknown()
+    try:
+        _entry(psutil.Process(pid), path / "exe", cwd)
+    except psutil.Error as error:
+        raise _unknown() from error
     return fields[19], "linux::" + namespace, checksum, cwd
 
 
@@ -123,9 +142,10 @@ def _darwin_process(pid, deadline):
                 _budget(deadline)
                 digest.update(chunk)
         checksum = digest.hexdigest()
-        if checksum not in executable_hashes() or not cwd.is_absolute() or not cwd.is_dir():
+        if not cwd.is_absolute() or not cwd.is_dir():
             raise _unknown()
         _budget(deadline)
+        _entry(process, executable, cwd)
         # Native ps lstart is C/UTC strftime %c of kernel birth tv_sec.
         # Keep the already captured full-precision identity for both live checks.
         value = datetime.datetime.fromtimestamp(int(identity.created_at), datetime.UTC)
@@ -242,10 +262,7 @@ def observe(home: Path, pid: int, native_id: str, cwd: Path, timeout: float = 5)
     or infer safe terminal delivery from status=idle.
     """
     if (
-        not (
-            sys.platform.startswith("linux")
-            or (sys.platform == "darwin" and platform.machine() == "x86_64")
-        )
+        not (sys.platform.startswith("linux") or sys.platform == "darwin")
         or type(pid) is not int
         or pid <= 0
         or type(timeout) not in {int, float}
@@ -274,7 +291,6 @@ def observe(home: Path, pid: int, native_id: str, cwd: Path, timeout: float = 5)
                     not isinstance(record, dict)
                     or type(record.get("pid")) is not int
                     or record["pid"] != pid
-                    or record.get("version") != VERSION
                     or record.get("kind") != "interactive"
                     or record.get("entrypoint") != "cli"
                     or record.get("sessionId") != native_id
@@ -308,7 +324,14 @@ def observe(home: Path, pid: int, native_id: str, cwd: Path, timeout: float = 5)
                 ):
                     raise _unknown()
                 _budget(deadline)
-                return Observation(pid, *process[:3], process[3], native_id, record["status"])
+                return Observation(
+                    pid,
+                    *process[:3],
+                    process[3],
+                    native_id,
+                    record["status"],
+                    release(record.get("version")),
+                )
             finally:
                 os.close(sessions_fd)
         finally:

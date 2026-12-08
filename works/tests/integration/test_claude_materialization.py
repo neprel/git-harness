@@ -46,7 +46,7 @@ def incoming(workspace, monkeypatch):
     return target, Path(workspace.environment["CLAUDE_CONFIG_DIR"])
 
 
-def test_public_sync_unverified_build_aborts_import_without_native_write(incoming, capsys):
+def test_public_sync_nonexecutable_candidate_aborts_import_without_native_write(incoming, capsys):
     target, home = incoming
     assert main(["sync", "--target", str(target.path), "--harness", "claude"]) == 4
     output = capsys.readouterr()

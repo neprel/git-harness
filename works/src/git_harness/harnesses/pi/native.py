@@ -1,7 +1,6 @@
 """Pinned native parent and installed extension checks for the owned Pi pipe."""
 
 import ctypes
-import hashlib
 import json
 import os
 import platform
@@ -15,14 +14,7 @@ from ...invocation import installed_invocation
 from ...processes import ProcessIdentity
 from ...session import process_alive
 from . import configuration, read_context
-from .history import VERSION, session_id
-
-NODE_SHA256 = "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f"
-MAC_NODE_SHA256 = "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133"
-ENTRY_SHA256 = "af302f231437eaf6f37691bce4b34234fcb626bcb5eb3910d4fc3f6519bf78ca"
-# Aggregate of the 165 exact npm root dist/*.js records retained in the accepted
-# TASK-014 native-initial.py EXPECTED_MODULES, sorted by package-relative path.
-MODULES_SHA256 = "db6de2432c870d28a9c06d19a9fda92c5b06fd93230c1d6468f3d3367b311052"
+from .history import session_id
 
 
 def raw_file(path, limit):
@@ -50,25 +42,26 @@ def raw_file(path, limit):
 
 
 def package(entry):
-    if entry.name != "cli.js" or entry.parent.name != "dist":
-        raise ValueError("Pi native entry is unverified")
-    root = entry.parent.parent
-    metadata = json.loads(raw_file(root / "package.json", 65536))
-    if (
-        not isinstance(metadata, dict)
-        or metadata.get("name") != "@earendil-works/pi-coding-agent"
-        or metadata.get("version") != VERSION
-    ):
+    """Bind the actual entry to its enclosing installed package's declared bin."""
+    entry = entry.resolve(strict=True)
+    for root in entry.parents:
+        metadata_path = root / "package.json"
+        if metadata_path.exists():
+            metadata = json.loads(raw_file(metadata_path, 65536))
+            break
+    else:
+        raise ValueError("Pi native package is missing")
+    if not isinstance(metadata, dict) or metadata.get("name") != "@earendil-works/pi-coding-agent":
         raise ValueError("Pi native package differs")
-    records = [
-        (str(path.relative_to(root)), hashlib.sha256(raw_file(path, 4 * 1024 * 1024)).hexdigest())
-        for path in sorted(
-            (root / "dist").rglob("*.js"), key=lambda path: str(path.relative_to(root))
-        )
-    ]
-    digest = hashlib.sha256(json.dumps(records, separators=(",", ":")).encode()).hexdigest()
-    if len(records) != 165 or digest != MODULES_SHA256:
-        raise ValueError("Pi native modules differ from the verified build")
+    bins = metadata.get("bin")
+    selected = bins.get("pi") if isinstance(bins, dict) else None
+    if not isinstance(selected, str) or not selected or Path(selected).is_absolute():
+        raise ValueError("Pi native package entry is unverified")
+    declared = (root / selected).resolve(strict=True)
+    if not declared.is_relative_to(root) or declared != entry or not entry.is_file():
+        raise ValueError("Pi native entry differs from the installed package")
+    version = metadata.get("version")
+    return version if isinstance(version, str) and version and "\0" not in version else None
 
 
 def _procargs_environment(raw):
@@ -160,26 +153,26 @@ REGISTRATION = "_GIT_HARNESS_PI_REGISTRATION"
 
 
 def supported_platform():
-    return (platform.system(), platform.machine()) in {("Linux", "aarch64"), ("Darwin", "x86_64")}
+    return platform.system() in {"Linux", "Darwin"}
 
 
 def client_files(executable, entry):
-    node_sha256 = (
-        MAC_NODE_SHA256
-        if (platform.system(), platform.machine()) == ("Darwin", "x86_64")
-        else NODE_SHA256
-    )
-    if hashlib.sha256(raw_file(executable, 200 * 1024 * 1024)).hexdigest() != node_sha256:
-        raise ValueError("Pi native Node build differs")
-    if hashlib.sha256(raw_file(entry, 4 * 1024 * 1024)).hexdigest() != ENTRY_SHA256:
-        raise ValueError("Pi native CLI build differs")
-    package(entry)
+    for path in (executable, entry):
+        fd = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+        try:
+            node = os.fstat(fd)
+            if not stat.S_ISREG(node.st_mode) or node.st_size <= 0:
+                raise ValueError("Pi native executable/entry is not regular data")
+        finally:
+            os.close(fd)
+    return package(entry)
 
 
 def validate_context(value):
     if not isinstance(value, dict) or set(value) != {
         "client_version",
         "client_entry",
+        "client_executable",
         "explicit_extension",
         "mode",
         "pid",
@@ -194,9 +187,17 @@ def validate_context(value):
         "closing",
     }:
         raise ValueError("Pi native context fields differ")
-    if value["client_version"] != VERSION or type(value["pid"]) is not int or value["pid"] <= 0:
+    if (
+        value["client_version"] is not None
+        and (
+            not isinstance(value["client_version"], str)
+            or not value["client_version"]
+            or "\0" in value["client_version"]
+        )
+    ) or (type(value["pid"]) is not int or value["pid"] <= 0):
         raise ValueError("Pi native version/process differs")
     read_context.path(value["client_entry"])
+    read_context.path(value["client_executable"])
     if value["mode"] != "tui":
         raise ValueError("Pi native interactive mode differs")
     if type(value["explicit_extension"]) is not bool:
@@ -222,7 +223,7 @@ def validate_context(value):
 def verify(value, extension):
     validate_context(value)
     if not supported_platform():
-        raise ValueError("Pi native parent requires Linux ARM or macOS Intel")
+        raise ValueError("Pi native parent requires Linux or macOS interfaces")
     parent = psutil.Process(os.getppid())
     captured = snapshot(parent)
     identity, uid, executable, arguments, cwd, environment = captured
@@ -239,10 +240,12 @@ def verify(value, extension):
     entry = read_context.path(value["client_entry"])
     # The pinned CLI sets process.title before main(), replacing OS argv on
     # Linux. SDK facts come from the installed native-owned pipe; the kernel
-    # parent, Node/CLI bytes, cwd/profile and installed resource remain checks.
+    # parent, actual executable/entry, cwd/profile and installed resource remain checks.
     titled = tuple(argument for argument in arguments if argument) == ("pi",)
     if not titled and (len(arguments) < 2 or Path(arguments[1]).resolve() != entry):
         raise ValueError("Pi native parent command differs")
+    if not read_context.path(value["client_executable"]).samefile(executable):
+        raise ValueError("Pi native actual executable differs")
     client_files(executable, entry)
     # Pi discovers project extensions in its actual cwd. An ancestor's resource
     # requires explicit loading; a cwd-local link resolves to the same resource.

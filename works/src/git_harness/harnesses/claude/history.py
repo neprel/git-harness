@@ -71,6 +71,10 @@ def _dump(value):
     return json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
 
 
+def release(value):
+    return value if isinstance(value, str) and value and "\0" not in value else None
+
+
 def _channel_user(record):
     """Observed 2.1.295 channel input, not a general promotion of Native metadata.
 
@@ -79,8 +83,7 @@ def _channel_user(record):
     """
     message = record.get("message")
     if (
-        record.get("version") != "2.1.295"
-        or record.get("type") != "user"
+        record.get("type") != "user"
         or record.get("isMeta") is not True
         or any(
             record.get(flag) is True
@@ -199,11 +202,9 @@ def _all(raw, native_id, cwd, *, legacy=False):
             record.get("type") == "system" and record.get("subtype") == "compact_boundary"
         )
         if conversation and (
-            record.get("sessionId") != native_id
-            or record.get("version") not in READ_VERSIONS
-            or not _same_cwd(record.get("cwd"), cwd)
+            record.get("sessionId") != native_id or not _same_cwd(record.get("cwd"), cwd)
         ):
-            raise HistoryConflict("Claude history version or launch identity is unsupported")
+            raise HistoryConflict("Claude history launch identity is unsupported")
         if "uuid" in record:
             key = session_id(record["uuid"])
             if key in by_uuid:
@@ -487,7 +488,9 @@ def decode(raw: bytes, native_id: str, cwd: Path, cursor: NativeCursor | None = 
     )
 
 
-def serialize(events, native_id: str, cwd: Path, *, timestamp=None, model="unknown"):
+def serialize(
+    events, native_id: str, cwd: Path, *, timestamp=None, model="unknown", client_version=None
+):
     """Generate a fresh native graph; never mutate a native file or configuration."""
     session_id(native_id)
     if not cwd.is_absolute() or not isinstance(model, str) or not model.strip() or "\0" in model:
@@ -548,7 +551,7 @@ def serialize(events, native_id: str, cwd: Path, *, timestamp=None, model="unkno
             "userType": "external",
             "cwd": str(cwd.resolve()),
             "sessionId": native_id,
-            "version": VERSION,
+            "version": release(client_version),
             "gitBranch": "",
             "uuid": str(uuid.uuid4()),
             "timestamp": stamp,

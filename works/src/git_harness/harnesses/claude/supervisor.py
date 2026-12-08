@@ -1,9 +1,7 @@
 """One-child foreground lifecycle with original in-memory receipt authority."""
 
-import hashlib
 import json
 import os
-import platform
 import subprocess
 import sys
 import time
@@ -39,22 +37,18 @@ class Receipt:
 
 
 def supported_platform():
-    return (sys.platform, platform.machine()) in {("linux", "aarch64"), ("darwin", "x86_64")}
+    return sys.platform in {"linux", "darwin"}
 
 
 def verify_client(path, timeout):
     if not supported_platform():
-        raise OwnedUnknown("Claude foreground candidate requires a pinned native platform")
+        raise OwnedUnknown("Claude foreground candidate requires Linux or macOS interfaces")
     budget = Budget(timeout)
     resolved = Path(path).resolve(strict=True)
-    digest = hashlib.sha256()
     with _regular_file(resolved) as stream:
-        while chunk := stream.read(1024 * 1024):
-            budget.remaining()
-            digest.update(chunk)
-    budget.remaining()
-    if digest.hexdigest() not in metadata.executable_hashes():
-        raise OwnedUnknown("Claude executable is not the verified native build")
+        if os.fstat(stream.fileno()).st_size <= 0 or not os.access(resolved, os.X_OK):
+            raise OwnedUnknown("Claude selected executable is unavailable")
+        budget.remaining()
     return resolved
 
 
@@ -152,11 +146,18 @@ def supervise(
             try:
                 if receipt is None and not failed and time.monotonic() < budget.deadline:
                     try:
-                        metadata.observe(home, identity.pid, sid, cwd, budget.remaining())
+                        observed = metadata.observe(
+                            home, identity.pid, sid, cwd, budget.remaining()
+                        )
                         if process.ppid() != helper.pid or process.uids().real != os.geteuid():
                             raise OwnedUnknown("Claude child association is unverified")
                         native = NativeSession("claude", sid, cwd, owner=owner)
-                        native = replace(native, history_context=read_context.encode(native, home))
+                        native = replace(
+                            native,
+                            history_context=read_context.encode(
+                                native, home, client_version=observed.client_version
+                            ),
+                        )
                         endpoints = TmuxTransport().discover_current(
                             native, environment, budget.remaining()
                         )
