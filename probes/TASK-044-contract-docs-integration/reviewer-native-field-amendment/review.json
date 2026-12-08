@@ -1,0 +1,25 @@
+{
+  "revision": "200f9b8b10ca34cb05fca487a56d088f13472127",
+  "amendment_base": "4e41671bb99e157e052435dd4475f8a8009fb2d2",
+  "verdict": "verified; ready for owner final amendment approval; not implementation approval",
+  "changed_artifacts": [
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-003.md",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-011.md",
+    "specs/changes/CHANGE-012-contract-based-harness-support/CHANGE.md"
+  ],
+  "unchanged_replacement_artifacts": 7,
+  "sha256": {
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-003.md": "3cf8759072a98ea8a5bdae2fb4dbf1d1d1d3c6deb37649b19ecffe4c68865374",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-006.md": "90b2575820221780dbad93e8356163bc6c2908952530e64cac61a889790a38df",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-007.md": "fbad8438c89f03d63e022b964f927c63e541bafcde4224956dddcb0ed70fac07",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-008.md": "ee8d051fd344005329f364a16c89f748a3327ac6f14201ed38faf17be0f2835d",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-009.md": "18a9a7a63f7e72ccd0f14a6c8980445a1b0cae42e6b9237c4b318e59eb778503",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-010.md": "cfebd4ad5900bd44d4fd63a09c3e1037f052ab7b36a72bbc456eb1c02d382157",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-011.md": "28b7a7af85c7e276c4131d75967da10e878845d87bce294156cead32b5533f03",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-012.md": "8a891c95582fca43a1c42df835bc74fe5bf90d6c19a30b1e8c024fc587b0a269",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/SPEC.md": "95971f99922e23c8156c6915fcfbaa529ad12c287d010442324c6e999dc11e42",
+    "specs/changes/CHANGE-012-contract-based-harness-support/CHANGE.md": "5ce0caf322d50dd957bb23dd29e1b6e9dc5ebaa4ad9abb215efa647cf50179f7"
+  },
+  "native_runs": 0,
+  "product_spec_edits": false
+}
