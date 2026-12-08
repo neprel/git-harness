@@ -80,7 +80,7 @@ unverified registration/owner/live/binding to owner_changed/CONFLICT6; it record
 original liveness separately. SIGTERM handling raises SystemExit0. Timer tick
 checks ownership before schedule/delivery; no1h notification is due here.
 
-Conversely, accepted [TASK-031](../../tasks/done/developer/TASK-031.md) explicitly
+Conversely, accepted [TASK-031](../../tasks/close/developer/TASK-031.md) explicitly
 requires preserving the fixture's exit0 assertion, and TASK-038 retains it.
 This investigation does not override those acceptance instructions. The source
 and reproduced behavior fit the existing worker-owner-loss rule; a mandatory

@@ -1,6 +1,6 @@
 # Implementation graph
 
-All 40 tasks are independently accepted. [TASK-033](../../../tasks/done/manager/TASK-033.md)
+All 40 tasks are independently accepted. [TASK-033](../../../tasks/close/manager/TASK-033.md)
 was independently accepted at `f6ae358a` and records the owner's completed
 three-run verification: CI 47918486902,
 47922774739 and 47926376114 each passed all 13 jobs sequentially on unchanged

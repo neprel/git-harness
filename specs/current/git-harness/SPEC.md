@@ -17,7 +17,7 @@ Codex 0.165.0, Claude Code 2.1.295, OpenCode 2.0.23, Pi 0.80.6 and Antigravity C
 both platforms, with OS-appropriate observations. Other architectures, versions
 and unconfigured attachment modes require their own evidence. Historical Linux
 acceptance records retain their original scope. See
-[TASK-028](../../../tasks/done/developer/TASK-028.md) and the support table in
+[TASK-028](../../../tasks/close/developer/TASK-028.md) and the support table in
 [works/README.md](../../../works/README.md).
 
 ## Interactive workflow

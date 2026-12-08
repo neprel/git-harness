@@ -5,7 +5,7 @@ criteria PASS; dependencies015/018/028 are in done. Source/tag:
 fb58d681d99ea7d0ae147cf4567ad5671873393c /v1.0.0. Owner-authorized standardTrusted
 Publishing, including firstversion1.0.0, follows current FEATURE-011R9/63ade4a1;
 historical manualfirst instructions are superseded and preserved as history.
-[Accepted task](../../tasks/done/developer/TASK-016.md).
+[Accepted task](../../tasks/close/developer/TASK-016.md).
 [Closed original receipts, hashes and criterion-by-criterion acceptance](release-fb58-final-independent-review.json).
 
 [ExactCI47522825603](https://github.com/neprel/git-harness/actions/runs/47522825603)
