@@ -1,0 +1,74 @@
+{
+  "reviewer": "reviewer/1",
+  "source_revision": "f29c136ee31273016f0be6361f0eae16721a7c85",
+  "submission_revision": "01cdf0ec0dcfd11adcabd2680f24fea518889a32",
+  "approved_change_revision": "6180aaa78cae2ad2b0135ff204ce4529492b7a07",
+  "independent_tests": {
+    "passed": 929,
+    "failed": 0,
+    "seconds": 23.26,
+    "original_unchanged_reproducer_controls": 3
+  },
+  "original_reproducer_sha256": "f79877b1bd55f1bddcf9c59e1e49c15e9ba668c9b7658d5e28de87485ba17e70",
+  "four_correction_paths": [
+    {
+      "path": "works/src/git_harness/harnesses/antigravity/runtime.py",
+      "sha256": "cdbb4bebf1d3aa7dc38851b32685a1dabccbeae8f5c196209dd7a3e08cc2689d"
+    },
+    {
+      "path": "works/src/git_harness/harnesses/claude/channel_binding.py",
+      "sha256": "ce4ff5be9430948436f92c1b737e7b66f2778f9ae9d01c916a2023e6c1566a46"
+    },
+    {
+      "path": "works/tests/unit/test_antigravity_integration.py",
+      "sha256": "ce1d79df4a63faed09b1e3287affdcce7ce46d60d414cce9a93e88ab169545ed"
+    },
+    {
+      "path": "works/tests/unit/test_claude_channel.py",
+      "sha256": "c810760e04ee6e39a486d62ac65b194d07dde85aafa76cc584215944576a302f"
+    }
+  ],
+  "rebuilt_wheel_source_byte_matches": 111,
+  "installed_config": {
+    "platform": "darwin",
+    "architecture": "arm64",
+    "wheel_sha256": "f58cc5ebd7f61cdda874e2d578508298bb27a726a461f02e5f24589cf7e92e04",
+    "installed_origin_inside_private_venv": true,
+    "installed_invocation_verified": true,
+    "native_client_invocations": 0,
+    "adapters": {
+      "claude": {
+        "dry_run_unchanged": true,
+        "idempotent_install": true,
+        "user_content_preserved": true,
+        "managed_file_count": 4
+      },
+      "opencode": {
+        "dry_run_unchanged": true,
+        "idempotent_install": true,
+        "user_content_preserved": true,
+        "managed_file_count": 5
+      },
+      "pi": {
+        "dry_run_unchanged": true,
+        "idempotent_install": true,
+        "user_content_preserved": true,
+        "managed_file_count": 4
+      },
+      "antigravity": {
+        "dry_run_unchanged": true,
+        "idempotent_install": true,
+        "user_content_preserved": true,
+        "managed_file_count": 4
+      }
+    }
+  },
+  "prior_review_scope": "2915 affected checks/source inspection; only4source/test paths changed for correction",
+  "verdict": "accept TASK-042; R1/R2 closed",
+  "limits": [
+    "No native client/inference or hosted CI",
+    "No latest-native/fleet claim; TASK-044",
+    "No full portable replay by reviewer; worker5113 inspected",
+    "No shared product/configuration/Git staging/commit changes"
+  ]
+}

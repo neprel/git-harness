@@ -1,0 +1,28 @@
+{
+  "reviewer": "reviewer/1",
+  "source_revision": "2055dd671f7a3208a48da54f4e32bdd2a4d6e2dd",
+  "submission_revision": "09ad8223cd99b16890271e0f37d7ad047e6fdf2f",
+  "approved_change_revision": "6180aaa78cae2ad2b0135ff204ce4529492b7a07",
+  "source_hashes_and_git_bytes_verified": 61,
+  "independent_focused_tests": {
+    "passed": 2915,
+    "failed": 0,
+    "seconds": 50.06
+  },
+  "independent_receipt_regressions": {
+    "failed": 3,
+    "seconds": 1.18,
+    "findings": [
+      "R1 Antigravity old v1 same-owner callback conflict",
+      "R2 Claude release observation used as authority"
+    ]
+  },
+  "submitted_portable_branch_percent_recomputed": 85.621387283237,
+  "verdict": "return for R1/R2 correction",
+  "no_native_calls": true,
+  "limits": [
+    "No native latest/fleet acceptance",
+    "No full portable or installed config replay while concrete receipt checks fail",
+    "No shared product/configuration/Git staging/commit changes"
+  ]
+}

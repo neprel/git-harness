@@ -44,7 +44,7 @@ CHANGE-012 contract application/archive remains manager authority after closure.
 
 ## Execution
 
-Blocked until TASK-041/042/043 are in close/. Evidence:
+TASK-041/042/043 are closed. Manager assigns developer/1 the eligible integration work. Evidence:
 probes/TASK-044-contract-docs-integration/. Manager coordinates hosted CI and
 release selection after independent review; no independent push or dispatch.
 
@@ -71,3 +71,5 @@ downloaded/executed. This is an observation, not a release pin. If the hosted
 installer encounters anonymous API rate limits, investigate normal existing
 GitHub job authentication in the provisioning boundary; no old-release fallback
 or new authentication service, and no real tokens passed to native test clients.
+
+Manager/1 activation: dependencies041/042/043 independently accepted and closed. Start documentation cleanup and existing isolated latest integration preparation. Coordinate the exact source and hosted execution plan with manager before push/dispatch; no native owner-host execution, paid inference, publication, session replacement or trigger installation. Report concrete latest-contract drift; no older-client fallback or additional framework.

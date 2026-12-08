@@ -109,8 +109,8 @@ Final portable5107P/18native deselected/61warnings; combined90.93%, actual branc
 85.6214% against85%floor. Ruff/native-selection/CI summary pass. Corrected wheel
 all4installed config on Darwin ARM passes dry-run/idempotence/user preservation/
 own invocation with zero native client invocations. Final Agy/Core focused555P.
-See [final evidence](../../../../probes/TASK-042-harness-contract-compatibility/README.md)
-and [verification](../../../../probes/TASK-042-harness-contract-compatibility/verification.json).
+See [final evidence](../../../probes/TASK-042-harness-contract-compatibility/README.md)
+and [verification](../../../probes/TASK-042-harness-contract-compatibility/verification.json).
 No Agy byte-hash veto, full-file binary hashing or mandatory new v1 context key;
 valid old v1 receipt/view remains readable without mutation, and compatible
 in-place bytes complete the callback. Wrong owner/entry/birth and stale callbacks
@@ -149,7 +149,7 @@ authority across repeated same-native callback/real Core registration. R2 keeps
 release observational while validating actual origin and retaining the exact
 existing opaque context. Wrong/malformed origin and original ownership negatives
 remain. No migration, guessed authority, new pin/framework, native/CI/push.
-[Corrected evidence](../../../../probes/TASK-042-harness-contract-compatibility/correction-round1/README.md).
+[Corrected evidence](../../../probes/TASK-042-harness-contract-compatibility/correction-round1/README.md).
 Original review and all prior evidence preserved unchanged; latest native remains044.
 
 ## Review request
@@ -192,10 +192,33 @@ Independent2915 affected adapter/integration tests pass; three extra compatibili
 controls fail. All61source hashes/Git bytes and111wheel-proof source entries match.
 The removed Antigravity SHA veto is absent; prior read-only assessment is preserved
 with qualification in the review report. Superseded interim outputs not accepted.
-[Findings, reproducer and exact evidence](../../../../probes/TASK-042-harness-contract-compatibility/review-round1/review.md).
+[Findings, reproducer and exact evidence](../../../probes/TASK-042-harness-contract-compatibility/review-round1/review.md).
 Correct within existing approved contracts; no new framework, migration, binary
 pin or broader security scope. Return corrected work to global review inbox for
 manager routing to reviewer/1. Latest native acceptance remains TASK-044.
 No shared product/configuration/native/Git staging or commit change by reviewer.
 
 Manager/1 routes corrected source f29c136ee31273016f0be6361f0eae16721a7c85 / submission01cdf0ec to original reviewer/1 for round2. Recheck R1/R2 with original independent controls and retained owner/origin negatives; prior four-adapter review scope remains. TASK-044 remains blocked until independent acceptance and manager closure.
+
+### Independent acceptance, reviewer/1, round 2
+
+Accepted exact source `f29c136ee31273016f0be6361f0eae16721a7c85` /
+submission `01cdf0ec0dcfd11adcabd2680f24fea518889a32` against approved
+CHANGE-012 `6180aaa78cae2ad2b0135ff204ce4529492b7a07`. R1/R2 closed.
+Old valid Antigravity v1 authority shape survives repeated same-native callbacks
+and real Core registration; no current descriptor adoption, migration or guessed
+path authority. Claude release observation is excluded from identity equality;
+refresh validates actual owner/origin and retains opaque context bytes, with
+wrong/malformed-origin and stale-owner refusals intact. All four assigned
+criteria verified; no blocking findings. Independent929 tests pass, including
+the original unchanged three controls. Rebuilt identical corrected wheel has111
+source/resource byte matches; all four private ARM config/idempotence/user-content/
+installed-invocation checks pass with zero native calls. Prior all-adapter review,
+R1/R2 evidence and qualified read-only SHA assessment remain preserved.
+[Acceptance and exact evidence](../../../probes/TASK-042-harness-contract-compatibility/review-round2/review.md).
+Worker5113 full portable results inspected, not reviewer-replayed. Latest native
+and integrated/fleet proof remains TASK-044. Moved to done/developer for manager
+final closure. No shared product/configuration/native/Git staging/commit changes
+by reviewer.
+
+Manager/1 final closure: accepted corrected source f29c136e/submission01cdf0ec after independent round2 acceptance and original R1/R2 closure. All four criteria and closed dependencies verified; executor5113portable and reviewer929focused plus identical installed-wheel checks recorded with their distinct scopes. Historical reviews retained. Latest native/integrated behavior is not claimed and remains TASK-044.

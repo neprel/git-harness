@@ -1,0 +1,169 @@
+
+=================================== FAILURES ===================================
+_______ test_old_antigravity_v1_owner_survives_next_same_native_callback _______
+
+source = namespace(work=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3901/test_o...folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3901/test_old_antigravity_v1_owner_0/antigravity'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1052fd940>
+
+    def test_old_antigravity_v1_owner_survives_next_same_native_callback(source, monkeypatch):
+        monkeypatch.setattr(core, "process_alive", lambda identity: True)
+        observed = runtime.observe(source.payload).session
+        value = runtime.context(observed)
+        value.pop("executable")
+        old = replace(observed, owner=replace(observed.owner,
+            runtime_id="antigravity-owned-v1:" + json.dumps(value,sort_keys=True,separators=(",",":"))))
+        view_path = Path(value["view"])
+        view = json.loads(view_path.read_text());view.pop("executable");view_path.write_text(json.dumps(view))
+        target = core.Target(Path(value["target"]), source.work)
+        before = core.register(target, old, Adapter(), 2)
+        assert runtime.current(old, 1).available
+        source.callback[0] += 1
+        fresh = runtime.observe(source.payload).session
+>       after = core.register(target, fresh, Adapter(), 2)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/review-task042-878tdrbm/works/tests/unit/test_review_task042_receipts.py:27: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/review-task042-878tdrbm/works/src/git_harness/session.py:755: in register
+    data, previous = _prepare_registration(target, session, adapter, timeout, adapters=adapters)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+target = Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3901/test_old_...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3901/test_old_antigravity_v1_owner_0/work'))
+session = NativeSession(harness='antigravity', session_id='11111111-1111-4111-8111-111111111111', launch_directory=PosixPath('/p...ntigravity-49758f7e0f07af91f086dab54e5686c2e9b89139214f11e17bf2c9e134bd166a.json"}'), invocation=None, enrollment=None)
+adapter = <git_harness.harnesses.antigravity.adapter.Adapter object at 0x1052c5d10>
+timeout = 2, adapters = None, revoked_replacement = False, agent_id = None
+
+    def _prepare_registration(
+        target, session, adapter, timeout, *, adapters=None, revoked_replacement=False, agent_id=None
+    ):
+        from .harnesses.base import ProbeRequest, ProbeResult, Unsupported
+    
+        # A hook can wait behind another mutation. Verify after lock acquisition,
+        # rather than admitting evidence that became stale while waiting.
+        if session.owner is not None and (
+            not session.owner.runtime_id or process_alive(session.owner.process) is not True
+        ):
+            raise GitHarnessError(
+                "uncertain_owner", "new runtime process cannot be verified", ExitCode.UNCERTAIN
+            )
+        previous = read_registration(target) if target.path.exists() else None
+        same = False
+        if previous:
+            old_owner, alive = registered_owner(target, previous)
+            same = (
+                alive is True
+                and old_owner is not None
+                and session.owner is not None
+                and old_owner.process == session.owner.process
+                and old_owner.runtime_id == session.owner.runtime_id
+                and previous["harness"] == session.harness
+                and previous[session.harness]["session_id"] == session.session_id
+            )
+            if not same:
+                if alive is True and not revoked_replacement:
+>                   raise GitHarnessError(
+                        "live_owner", "target belongs to another live runtime", ExitCode.CONFLICT
+                    )
+E                   git_harness.errors.GitHarnessError: target belongs to another live runtime
+
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/review-task042-878tdrbm/works/src/git_harness/session.py:844: GitHarnessError
+________ test_claude_release_observation_alone_is_not_parent_authority _________
+
+registered = namespace(binding=Binding(parent=ProcessIdentity(pid=67559, created_at=1796717529.162518), child=ProcessIdentity(pid=4...e=<function registered.<locals>.<lambda> at 0x105365120>), clock=<tests.support.clock.FakeClock object at 0x1052b7770>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103a86650>
+
+    def test_claude_release_observation_alone_is_not_parent_authority(registered, monkeypatch):
+        r=registered
+        changed=replace(r.binding,client_version="new-observed-release")
+        monkeypatch.setattr(binding,"capture",lambda timeout:changed)
+>       binding.revalidate(r.binding,2)
+
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/review-task042-878tdrbm/works/tests/unit/test_review_task042_receipts.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+binding = Binding(parent=ProcessIdentity(pid=67559, created_at=1796717529.162518), child=ProcessIdentity(pid=4321, created_at=45.../test_claude_release_observatio0/work')), owned=False, proc_start='123', pid_domain='linux::fake', client_version=None)
+timeout = 2
+
+    def revalidate(binding, timeout):
+        if capture(timeout) != binding:
+>           raise supervisor.OwnedUnknown("Claude MCP captured parent scope changed")
+E           git_harness.harnesses.claude.supervisor.OwnedUnknown: Claude MCP captured parent scope changed
+
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/review-task042-878tdrbm/works/src/git_harness/harnesses/claude/channel_binding.py:124: OwnedUnknown
+_ test_claude_channel_refresh_retains_opaque_origin_across_release_observation _
+
+registered = namespace(binding=Binding(parent=ProcessIdentity(pid=67559, created_at=1796717529.162518), child=ProcessIdentity(pid=4...e=<function registered.<locals>.<lambda> at 0x105365bc0>), clock=<tests.support.clock.FakeClock object at 0x1052c7610>)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1053028d0>
+
+    def test_claude_channel_refresh_retains_opaque_origin_across_release_observation(registered, monkeypatch):
+        r=registered
+        changed=replace(r.binding,client_version="new-observed-release")
+        monkeypatch.setattr(binding,"capture",lambda timeout:changed)
+>       refreshed=binding.publish(changed,r.server.url,r.adapter,{"claude":r.adapter},2)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/review-task042-878tdrbm/works/tests/unit/test_review_task042_receipts.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+binding = Binding(parent=ProcessIdentity(pid=67559, created_at=1796717529.162518), child=ProcessIdentity(pid=4321, created_at=45...el_refresh_re0/work')), owned=False, proc_start='123', pid_domain='linux::fake', client_version='new-observed-release')
+url = 'http://127.0.0.1:56004/claude-channel/v1/4321/0x1.c880000000000p+8/11111111111111111111111111111111'
+adapter = <git_harness.harnesses.claude.adapter.Adapter object at 0x1052c7110>
+adapters = {'claude': <git_harness.harnesses.claude.adapter.Adapter object at 0x1052c7110>}
+timeout = 2
+
+    def publish(binding, url, adapter, adapters, timeout):
+        """Existing owned launch registers first; preserve that exact helper receipt."""
+        budget = Budget(timeout)
+        revalidate(binding, budget.remaining())
+        target = binding.target
+        if target.path.exists():
+            data = read_registration(target)
+            owner, alive = registered_owner(target, data)
+        else:
+            data, owner, alive = None, None, False
+        if binding.owned:
+            from .managed import _owned, scope
+    
+            if data is None or data["harness"] != "claude" or owner is None or alive is not True:
+                raise supervisor.OwnedUnknown("Claude foreground helper has not registered")
+            native = native_session(target, data, owner)
+            value = scope(native)
+            _owned(native, value)
+            if (
+                owner.process != binding.parent
+                or native.session_id != binding.sid
+                or value["target"] != target.path
+                or value["home"] != binding.home
+                or native.launch_directory != binding.cwd
+            ):
+                raise supervisor.OwnedUnknown("Claude helper receipt differs from MCP parent")
+        else:
+            runtime = _runtime(target, binding.cwd, binding.home, binding.sid, binding.parent)
+            owner = RuntimeOwner("", binding.parent, runtime)
+            native = NativeSession("claude", binding.sid, binding.cwd, owner=owner)
+            native = replace(
+                native,
+                history_context=read_context.encode(
+                    native, binding.home, client_version=binding.client_version
+                ),
+            )
+            if alive is True:
+                current = native_session(target, data)
+                if (
+                    data["harness"] != "claude"
+                    or current.owner is None
+                    or current.owner.process != owner.process
+                    or current.owner.runtime_id != runtime
+                    or current.session_id != binding.sid
+                    or current.history_context != native.history_context
+                ):
+>                   raise supervisor.OwnedUnknown("Claude target belongs to another current owner")
+E                   git_harness.harnesses.claude.supervisor.OwnedUnknown: Claude target belongs to another current owner
+
+/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/review-task042-878tdrbm/works/src/git_harness/harnesses/claude/channel_binding.py:252: OwnedUnknown
+=========================== short test summary info ============================
+FAILED tests/unit/test_review_task042_receipts.py::test_old_antigravity_v1_owner_survives_next_same_native_callback
+FAILED tests/unit/test_review_task042_receipts.py::test_claude_release_observation_alone_is_not_parent_authority
+FAILED tests/unit/test_review_task042_receipts.py::test_claude_channel_refresh_retains_opaque_origin_across_release_observation
+3 failed in 1.18s
