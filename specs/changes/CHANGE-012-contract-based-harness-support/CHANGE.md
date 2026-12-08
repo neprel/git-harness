@@ -168,3 +168,9 @@ Antigravity observation continues under its already approved scope.
 ### Amendment independent verification
 
 Reviewer/1 verified exact draft200f9b8b10ca34cb05fca487a56d088f13472127 with no material findings. Only the two stated replacement deltas changed; the other seven remain byte-identical. Ready for final owner amendment approval; no new implementation authority or current-spec application is claimed. See [assessment](../../../probes/TASK-044-contract-docs-integration/reviewer-native-field-amendment/ASSESSMENT.md) and [hashes](../../../probes/TASK-044-contract-docs-integration/reviewer-native-field-amendment/review.json).
+
+## Original-scope implementation outcome
+
+Tasks041/042/043/044 are independently accepted and manager-closed for original approved6180aaa7 scope. Exact product70b6c1df/tested63f000c1 passed hosted CI48086070902 at e97752b2: all13jobs, all five adapters and one shared cycle per required OS. [Formal acceptance](../../../probes/TASK-044-contract-docs-integration/reviewer-final-task/ASSESSMENT.md) and [hosted evidence](../../../probes/TASK-044-contract-docs-integration/hosted-review-48086070902/ASSESSMENT.md) preserve actual counts, provenance and limits. No package publication or fleet bootstrap occurred.
+
+The native-field amendment at200f9b8b remains draft awaiting final owner approval and a subsequent implementation assignment. Do not treat original task closure or green CI as implementation/approval of that amendment. Final current-spec application/archive must not apply its unapproved replacement delta; this change remains open pending that owner decision.
