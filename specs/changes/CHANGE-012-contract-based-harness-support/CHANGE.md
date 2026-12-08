@@ -1,8 +1,9 @@
 ---
 id: CHANGE-012
 title: Use actual harness contracts instead of release and CI artifact allowlists
-status: draft
+status: approved
 base_revision: 533d86938ac2e8a2869eb1b3ab9dddb941b108f6
+approved_revision: 6180aaa78cae2ad2b0135ff204ce4529492b7a07
 ---
 
 # Purpose
@@ -83,8 +84,9 @@ all archived/upstream evidence. No publication without owner authorization.
   clarified: "мы чиним git harness поэтому сейчас работаем без него". Existing
   manager/developer/reviewer sessions may perform this repair without Git Harness;
   normal managed-fleet startup and triggers remain outside this exception.
-- Independent artifact verification is pending before implementation. Material
-  deviations beyond these decisions require owner disposition.
+- Independent artifact verification is complete for the nine replacement files
+  at the approved revision. The owner-authorized scope is approved for
+  implementation; material deviations require owner disposition.
 - New task transitions remain gated by manager adoption in rules/MIGRATION.md.
 
 ## Bootstrap adoption state

@@ -1,12 +1,24 @@
 # Implementation graph
 
+## Current approved work
+
+CHANGE-012 implements the owner-approved removal of native application release,
+binary build and CI CPU allowlists; verification always uses latest harnesses
+and current user documentation has no concrete harness release tables.
+Implementation is decomposed into TASK-041 (Codex), TASK-042 (remaining adapters),
+TASK-043 (latest provisioning) and TASK-044 (documentation/integration).
+Task metadata and lifecycle paths define assignments and dependencies.
+The owner permits work without Git Harness for this bootstrap repair.
+
+## Completed baseline
+
 All 40 tasks are independently accepted. [TASK-033](../../../tasks/close/manager/TASK-033.md)
 was independently accepted at `f6ae358a` and records the owner's completed
 three-run verification: CI 47918486902,
 47922774739 and 47926376114 each passed all 13 jobs sequentially on unchanged
 `cae85889c59e2ccaabb12f69ffacdea8e876bf2a`. Full portable and native reports
 were independently verified; earlier failed candidates remain in task/probe
-history. No active implementation or additional CI is pending.
+history. That completed the earlier one-off verification; CHANGE-012 is subsequent work.
 
 `git-harness 1.0.0` was published after TASK-016 acceptance 890ce2b8, CI 47522825603
 and Release 47524966710. Tag v1.0.0 points to

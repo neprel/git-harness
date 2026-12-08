@@ -44,7 +44,7 @@ requirements. Other adapters and shared latest provisioning are separate tasks.
 
 ## Execution
 
-Await manager assignment after final CHANGE-012 artifact verification. Evidence:
+Manager assigned developer/1 after final CHANGE-012 artifact verification. Evidence:
 probes/TASK-041-codex-contract-compatibility/. No native owner-host testing,
 dependency addition, publication, push or extra fleet/session provisioning.
 
@@ -56,3 +56,8 @@ dependency addition, publication, push or extra fleet/session provisioning.
 
 Initial estimate8: one adapter across configuration, live identity and sealed
 history paths; existing interfaces/tests are reused. No CPU port is planned.
+
+Manager/1 authorizes this bootstrap repair under owner-approved CHANGE-012,
+approved artifact revision 6180aaa78cae2ad2b0135ff204ce4529492b7a07. Owner explicitly permits
+work without Git Harness while repairing it; normal fleet readiness is not
+claimed. Only this task is personally assigned now; other work remains queued.
