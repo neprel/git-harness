@@ -1,8 +1,8 @@
-"""Provision pinned native tests in a new private directory, without user tools.
+"""Provision latest native tests in a new private directory, without user tools.
 
 Run from works/: uv run --locked python scripts/provision_native.py --destination
 /tmp/NEW_DIRECTORY --client codex. Node bootstraps from a checked official archive;
-npm ci verifies the committed per-client integrity lock. No client is executed.
+npm ci verifies a fresh integrity lock for the resolved latest release. No client is executed.
 Use --node-only to validate prerequisites on macOS without claiming client support.
 """
 
@@ -76,7 +76,6 @@ def main():
             node,
             destination / client,
             client,
-            ROOT / "tests/native/locks",
             architecture=platform.machine(),
             platform=sys.platform,
         )
@@ -90,24 +89,21 @@ def main():
                 assert int.from_bytes(header[4:8], "little") == 0x01000007
                 record["mach_o_cpu"] = 0x01000007
             else:
-                from git_harness.harnesses.pi.native import client_files
-
                 entry = Path(record["executable"])
-                client_files(node / "bin/node", entry)
                 addon = entry.parents[1] / (
                     "node_modules/@mariozechner/clipboard-darwin-x64/clipboard.darwin-x64.node"
                 )
-                digest = sha256(addon)
-                assert digest == "57a7dad2e361cf1f5537c5e0f4b7d40d6ca793a8aa133d14f1330bd7c5670d70"
-                with addon.open("rb") as stream:
-                    header = stream.read(16)
-                assert header[:4] == b"\xcf\xfa\xed\xfe"
-                assert int.from_bytes(header[4:8], "little") == 0x01000007
-                record["optional_darwin_addon"] = {
-                    "path": str(addon),
-                    "sha256": digest,
-                    "mach_o_cpu": 0x01000007,
-                }
+                if addon.exists():
+                    digest = sha256(addon)
+                    with addon.open("rb") as stream:
+                        header = stream.read(16)
+                    assert header[:4] == b"\xcf\xfa\xed\xfe"
+                    assert int.from_bytes(header[4:8], "little") == 0x01000007
+                    record["optional_darwin_addon"] = {
+                        "path": str(addon),
+                        "sha256": digest,
+                        "mach_o_cpu": 0x01000007,
+                    }
         elif args.client == "all":
             record["architecture"] = "aarch64"
             if client == "claude":
@@ -117,25 +113,22 @@ def main():
                 assert int.from_bytes(header[18:20], "little") == 183
                 record["elf_machine"] = 183
             elif client == "pi":
-                from git_harness.harnesses.pi.native import client_files
-
                 entry = Path(record["executable"])
-                client_files(node / "bin/node", entry)
                 addon = entry.parents[1] / (
                     "node_modules/@mariozechner/clipboard-linux-arm64-gnu/"
                     "clipboard.linux-arm64-gnu.node"
                 )
-                digest = sha256(addon)
-                assert digest == "38ce36bb76a741d23d3bcedafd4f84965ed9b7e12aef30f80cfb2b07035df0cf"
-                with addon.open("rb") as stream:
-                    header = stream.read(64)
-                assert header[:6] == b"\x7fELF\x02\x01"
-                assert int.from_bytes(header[18:20], "little") == 183
-                record["optional_arm_addon"] = {
-                    "path": str(addon),
-                    "sha256": digest,
-                    "elf_machine": 183,
-                }
+                if addon.exists():
+                    digest = sha256(addon)
+                    with addon.open("rb") as stream:
+                        header = stream.read(64)
+                    assert header[:6] == b"\x7fELF\x02\x01"
+                    assert int.from_bytes(header[18:20], "little") == 183
+                    record["optional_arm_addon"] = {
+                        "path": str(addon),
+                        "sha256": digest,
+                        "elf_machine": 183,
+                    }
     if args.client == "all":
         from tests.native.antigravity.provision import provision
 

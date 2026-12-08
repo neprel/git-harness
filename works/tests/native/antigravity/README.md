@@ -1,19 +1,19 @@
-# Pinned Antigravity acceptance
+# Latest Antigravity acceptance
 
 This opt-in test uses the **current installed wheel**, two sequential ordinary
-Antigravity CLI 1.5.20 TUIs, four fixed local model replies and at most two exact
-known title requests. It refuses a different platform, artifact or request.
+latest Antigravity CLI TUIs, four fixed local model replies and at most two exact
+known title requests. It refuses an unverified platform, changed artifact or unexpected request.
 It requires private Linux ARM64 Docker with network `none`, loopback enabled,
 `strace`, `tmux` as a display-only renderer and the existing test dependencies.
 The Native processes have no TMUX environment and their own PID/birth/cwd binding.
 No paid provider or host profile is used.
 
-Supply the already downloaded official Linux ARM64 artifact matching `pin.json`.
-Provisioning validates bytes without executing or downloading the client:
+Resolve the latest official release and download its platform archive. Provisioning
+checks the published archive digest and extracts the executable without running it:
 
 ```sh
 uv run --locked python tests/native/antigravity/provision.py \
-  --binary /private/antigravity --output /private/manifest.json
+  --destination /private/new-antigravity --output /private/manifest.json
 uv run --locked --no-sync pytest -o addopts= -m native \
   tests/native/test_antigravity.py --native-manifest /private/manifest.json
 ```
@@ -21,7 +21,7 @@ uv run --locked --no-sync pytest -o addopts= -m native \
 Install the current wheel in the test environment first. The controller verifies
 that product imports resolve from site-packages. The repository's `src` directory
 must not replace the installed product. Default portable collection excludes this
-test. The client pin is a direct artifact, separate from the npm client provisioner.
+test. The resolved client is a direct artifact, separate from the npm client provisioner.
 
 The retained full composition (`full_case.py`, six fixed Main) tests actual busy native `message --from .` admission,
 queued context, disabled-history preservation, explicit history enable, an idle
@@ -83,9 +83,9 @@ Deadline behavior is tested with controlled time or explicit I/O boundaries.
 Public CLI defaults, hook/status budgets, negative timeout tests, timer8s interval,
 provider quotas and every functional assertion remain unchanged. The3s test-only
 callback observer no longer hashes the same executable on every event: capsule
-verifies the full pinned artifact before launch, Actor binds the actual owned
+verifies the resolved artifact before launch, Actor binds the actual owned
 PID/birth/cwd/path, and each callback still verifies live identity, path/cwd,
-ancestry, Native SID and completion flags. Product full SHA checks stay intact.
+ancestry, Native SID and completion flags. Product process and ownership checks stay intact.
 Native HOME/config/state is private and no artifact-verification cache is added.
 
 The first-response barrier waits for the explicit release event;

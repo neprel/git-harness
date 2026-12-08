@@ -186,7 +186,8 @@ def launch_case(label, cwd, argument, selected, names):
     assert (
         connection["pid"] == reference["backend"]["pid"]
         and connection["url"] == reference["url"]
-        and connection["version"] == "2.0.23"
+        and isinstance(connection["version"], str)
+        and connection["version"]
     )
     assert connection["password"] != env["OPENCODE_PASSWORD"]
     record["backend_pid"] = connection["pid"]

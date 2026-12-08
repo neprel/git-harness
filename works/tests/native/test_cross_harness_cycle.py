@@ -1,4 +1,4 @@
-"""Opt-in one-cycle acceptance against five pinned clients and the installed wheel."""
+"""Opt-in one-cycle acceptance against five latest clients and the installed wheel."""
 
 import hashlib
 import json
@@ -17,15 +17,10 @@ from tests.support.native_isolation import (
     run_audited_client,
     verify_isolation,
 )
+from tests.support.provisioning import verify_client
 
 pytestmark = pytest.mark.native
-VERSIONS = {
-    "codex": "0.165.0",
-    "claude": "2.1.295",
-    "opencode": "2.0.23",
-    "pi": "0.80.6",
-    "antigravity": "1.5.20",
-}
+CLIENT_NAMES = ("codex", "claude", "opencode", "pi", "antigravity")
 
 
 def digest(path):
@@ -78,32 +73,10 @@ def exercise(
     if mac:
         manifest_path, tmp_path = manifest_path.resolve(), tmp_path.resolve()
     manifest = json.loads(manifest_path.read_text())
-    assert manifest["schema_version"] == 1 and set(manifest["clients"]) == set(VERSIONS)
+    assert manifest["schema_version"] == 1 and set(manifest["clients"]) == set(CLIENT_NAMES)
     source = Path(__file__).resolve().parents[2]
-    for name, version in VERSIONS.items():
-        record = manifest["clients"][name]
-        assert (
-            record["version"] == version and digest(Path(record["executable"])) == record["sha256"]
-        )
-        if name != "antigravity":
-            assert digest(source / f"tests/native/locks/{name}.json") == record["lock_sha256"]
-        else:
-            pin_path = (
-                source / "tests/native/antigravity" / ("pin-macos-x64.json" if mac else "pin.json")
-            )
-            pin = json.loads(pin_path.read_text())
-            assert all(record[key] == value for key, value in pin.items())
-            assert digest(pin_path) == record["pin_sha256"]
-    assert manifest["clients"]["codex"]["sha256"] == (
-        "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2"
-        if mac
-        else "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
-    )
-    assert manifest["clients"]["claude"]["sha256"] == (
-        "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c"
-        if mac
-        else "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
-    )
+    for record in manifest["clients"].values():
+        verify_client(record)
     node = Path(manifest["node"]["directory"]) / "bin/node"
     assert manifest["node"]["version"] == "22.19.0"
     assert (
@@ -130,7 +103,7 @@ def exercise(
         else "one five-switch Core cycle",
         "current_runtime": before,
         "isolation": isolation,
-        "versions": VERSIONS,
+        "versions": {name: record["version"] for name, record in manifest["clients"].items()},
         "result": "incomplete",
     }
     if mac:

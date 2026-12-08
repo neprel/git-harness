@@ -22,6 +22,7 @@ from tests.support.native_isolation import (
     verify_isolation,
 )
 from tests.support.offline_provider import Handler, Step, offline_provider
+from tests.support.provisioning import verify_client
 from tests.support.workspace import Workspace
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -76,17 +77,7 @@ def exercise(request, monkeypatch, out, workspace_root):
         assert manifest["schema_version"] == 1
         pin = manifest["clients"]["codex"]
         client = pin["executable"]
-        assert pin["version"] == "0.165.0" and pin["sha256"] == (
-            "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2"
-            if mac
-            else "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
-        )
-        assert hashlib.sha256(Path(client).read_bytes()).hexdigest() == pin["sha256"]
-        assert (
-            pin["lock_sha256"]
-            == hashlib.sha256((ROOT / "tests/native/locks/codex.json").read_bytes()).hexdigest()
-            == "ee7293355674d1fb886f0603fe4da05fb7b3ddb33dc7b265d083ed8f06f067f2"
-        )
+        verify_client(pin)
         report["client"] = {k: pin[k] for k in ["version", "sha256", "lock_sha256"]}
         node = manifest["node"]
         assert node["version"] == "22.19.0"

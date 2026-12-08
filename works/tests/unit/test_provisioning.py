@@ -20,22 +20,53 @@ from tests.support.provisioning import (
 pytestmark = pytest.mark.unit
 
 
-@pytest.mark.parametrize("change", ["name", "link", "extra", "size", "binary"])
+def release_metadata(version, platform="linux"):
+    name = "agy_cli_linux_arm64.tar.gz" if platform == "linux" else "agy_cli_mac_x64.tar.gz"
+    return {
+        "tag_name": version,
+        "draft": False,
+        "prerelease": False,
+        "assets": [
+            {
+                "name": name,
+                "digest": "sha256:" + "a" * 64,
+                "browser_download_url": "https://github.com/google-antigravity/antigravity-cli/releases/download/"
+                + version
+                + "/"
+                + name,
+            }
+        ],
+    }
+
+
+def mock_release(monkeypatch, metadata):
+    import urllib.request
+
+    from tests.native.antigravity import provision
+
+    @contextmanager
+    def response(request):
+        assert request.full_url == provision.LATEST_URL
+        yield io.BytesIO(json.dumps(metadata).encode())
+
+    monkeypatch.setattr(urllib.request, "urlopen", response)
+
+
+@pytest.mark.parametrize("change", ["name", "link", "extra", "empty"])
 @pytest.mark.parametrize("platform, architecture", [("linux", "aarch64"), ("darwin", "x86_64")])
-def test_antigravity_archive_cannot_substitute_members_or_unverified_binary(
+def test_antigravity_archive_cannot_substitute_members(
     tmp_path, monkeypatch, change, platform, architecture
 ):
     from tests.native.antigravity import provision
     from tests.support import provisioning
 
+    mock_release(monkeypatch, release_metadata("v9.0.0", platform))
+
     def download_archive(url, path, digest):
-        assert url == (provision.MAC_ARCHIVE_URL if platform == "darwin" else provision.ARCHIVE_URL)
-        assert digest == (
-            provision.MAC_ARCHIVE_SHA256 if platform == "darwin" else provision.ARCHIVE_SHA256
-        )
+        assert "/v9.0.0/" in url and digest == "a" * 64
         with tarfile.open(path, "w:gz") as archive:
             member = tarfile.TarInfo("../escape" if change == "name" else "antigravity")
-            member.size = 3
+            member.size = 0 if change == "empty" else 3
             if change == "link":
                 member.type = tarfile.SYMTYPE
                 member.linkname = "/unrelated"
@@ -45,46 +76,75 @@ def test_antigravity_archive_cannot_substitute_members_or_unverified_binary(
                 archive.addfile(tarfile.TarInfo("unrelated"))
 
     monkeypatch.setattr(provisioning, "download", download_archive)
-    monkeypatch.setattr(
-        provision,
-        "MAC_BINARY_SIZE" if platform == "darwin" else "BINARY_SIZE",
-        4 if change == "size" else 3,
-    )
-    with pytest.raises(AssertionError if change == "binary" else ValueError):
+    with pytest.raises(ValueError):
         provision.provision(tmp_path / "private", platform=platform, architecture=architecture)
     assert not (tmp_path / "escape").exists()
 
 
 @pytest.mark.parametrize("platform, architecture", [("linux", "aarch64"), ("darwin", "x86_64")])
-def test_antigravity_verified_member_is_data_only_and_destination_is_exclusive(
+def test_antigravity_resolves_each_latest_release_and_records_actual_artifacts(
     tmp_path, monkeypatch, platform, architecture
 ):
     from tests.native.antigravity import provision
     from tests.support import provisioning
 
-    def download_archive(url, path, digest):
-        with tarfile.open(path, "w:gz") as archive:
+    for index, body in enumerate((b"data", b"changed binary bytes and size")):
+        version = f"v9.{index}.0"
+        archive = tmp_path / f"release{index}.tgz"
+        with tarfile.open(archive, "w:gz") as output:
             member = tarfile.TarInfo("antigravity")
-            member.size = 4
-            archive.addfile(member, io.BytesIO(b"data"))
+            member.size = len(body)
+            output.addfile(member, io.BytesIO(body))
+        metadata = release_metadata(version, platform)
+        metadata["assets"][0]["digest"] = "sha256:" + sha256(archive)
+        mock_release(monkeypatch, metadata)
+        # Only download response is mocked; real checksum and extraction are tested.
+        real_open = provision.urllib.request.urlopen
 
-    def verified(binary, **options):
-        assert binary.read_bytes() == b"data"
-        assert options == (
-            {"platform": platform, "architecture": architecture} if platform == "darwin" else {}
+        @contextmanager
+        def response(request, metadata=metadata, archive=archive, real_open=real_open):
+            if isinstance(request, str):
+                assert request == metadata["assets"][0]["browser_download_url"]
+                yield io.BytesIO(archive.read_bytes())
+            else:
+                with real_open(request) as result:
+                    yield result
+
+        monkeypatch.setattr(provision.urllib.request, "urlopen", response)
+        target = tmp_path / f"private{index}"
+        record = provision.provision(target, platform=platform, architecture=architecture)
+        assert record["version"] == version[1:]
+        assert Path(record["executable"]).read_bytes() == body
+        assert record["archive_sha256"] == sha256(archive)
+        assert record["source"] == metadata["assets"][0]["browser_download_url"]
+        provisioning.verify_client(record)
+        assert (target / "antigravity").stat().st_mode & 0o777 == 0o700
+        with pytest.raises(FileExistsError):
+            provision.provision(target, platform=platform, architecture=architecture)
+
+
+@pytest.mark.parametrize(
+    "change", ["draft", "prerelease", "tag", "missing", "duplicate", "digest", "url"]
+)
+def test_antigravity_latest_failure_never_falls_back(monkeypatch, change):
+    from tests.native.antigravity import provision
+
+    metadata = release_metadata("v9.0.0")
+    if change in {"draft", "prerelease"}:
+        metadata[change] = True
+    elif change == "tag":
+        metadata["tag_name"] = None
+    elif change == "missing":
+        metadata["assets"] = []
+    elif change == "duplicate":
+        metadata["assets"] *= 2
+    else:
+        metadata["assets"][0]["digest" if change == "digest" else "browser_download_url"] = (
+            "untrusted"
         )
-        return {"clients": {"antigravity": {"synthetic_verified": True}}}
-
-    monkeypatch.setattr(provisioning, "download", download_archive)
-    monkeypatch.setattr(provision, "MAC_BINARY_SIZE" if platform == "darwin" else "BINARY_SIZE", 4)
-    monkeypatch.setattr(provision, "manifest", verified)
-    target = tmp_path / "private"
-    assert provision.provision(target, platform=platform, architecture=architecture) == {
-        "synthetic_verified": True
-    }
-    assert (target / "antigravity").stat().st_mode & 0o777 == 0o700
-    with pytest.raises(FileExistsError):
-        provision.provision(target, platform=platform, architecture=architecture)
+    mock_release(monkeypatch, metadata)
+    with pytest.raises(ValueError):
+        provision.latest_asset("linux", "aarch64")
 
 
 def test_claude_uses_verified_linux_package_without_windows_postinstall_stub(tmp_path):
@@ -94,9 +154,10 @@ def test_claude_uses_verified_linux_package_without_windows_postinstall_stub(tmp
 
 
 @pytest.mark.parametrize("client", CLIENTS)
-def test_integrity_locks_pin_exact_client_and_every_download(client):
+def test_historical_integrity_locks_preserve_exact_client_and_every_download(client):
     lock = json.loads((Path(__file__).parents[1] / "native/locks" / f"{client}.json").read_text())
-    package, version = CLIENTS[client]
+    package, _ = CLIENTS[client]
+    version = lock["packages"][f"node_modules/{package}"]["version"]
     assert lock["lockfileVersion"] == 3
     assert lock["packages"][""]["dependencies"] == {package: version}
     assert lock["packages"][f"node_modules/{package}"]["version"] == version
@@ -140,38 +201,159 @@ def test_archives_cannot_escape_destination(tmp_path, name, link):
         extract_node(archive, tmp_path / "output")
 
 
-@pytest.mark.parametrize("platform", ["linux", "darwin"])
-def test_native_install_uses_lock_ci_without_hooks_or_user_environment(
-    tmp_path, monkeypatch, platform
+def mock_npm(
+    monkeypatch,
+    node,
+    destination,
+    client,
+    version,
+    *,
+    platform="linux",
+    architecture="x86_64",
+    defect=None,
 ):
     import subprocess
+    from types import SimpleNamespace
+
+    calls = []
+    package = CLIENTS[client][0]
+
+    def run(argv, **kwargs):
+        assert argv[:2] == npm_command(node, [])
+        assert set(kwargs["env"]) == {"HOME", "PATH"}
+        assert kwargs["env"]["HOME"] == str(destination / "home")
+        assert kwargs["cwd"] == destination and kwargs["check"]
+        command = argv[2]
+        calls.append(command)
+        if command == "view":
+            assert package + "@latest" in argv and "--prefer-online" in argv
+            if defect == "offline":
+                raise subprocess.CalledProcessError(1, argv)
+            return SimpleNamespace(stdout=json.dumps(None if defect == "resolution" else version))
+        assert "--ignore-scripts" in argv and "--no-audit" in argv and "--no-fund" in argv
+        if command == "install":
+            assert "--package-lock-only" in argv
+            assert json.loads((destination / "package.json").read_text())["dependencies"] == {
+                package: version
+            }
+            record = {
+                "version": "wrong" if defect == "lock_version" else version,
+                "integrity": "sha512-synthetic",
+                "resolved": "https://registry.npmjs.org/example.tgz",
+            }
+            if defect == "integrity":
+                del record["integrity"]
+            if defect == "registry":
+                record["resolved"] = "https://other.invalid/package.tgz"
+            (destination / "package-lock.json").write_text(
+                json.dumps(
+                    {
+                        "packages": {
+                            "": {"dependencies": {package: version}},
+                            "node_modules/" + package: record,
+                        }
+                    }
+                )
+            )
+        elif command == "ci":
+            executable = client_executable(destination, client, platform, architecture=architecture)
+            executable.parent.mkdir(parents=True, exist_ok=True)
+            if defect != "missing":
+                if defect == "escape":
+                    outside = destination.parent / "outside"
+                    outside.write_bytes(b"outside")
+                    executable.symlink_to(outside)
+                else:
+                    executable.write_bytes(b"synthetic client " + version.encode())
+            installed = destination / "node_modules" / package / "package.json"
+            installed.parent.mkdir(parents=True, exist_ok=True)
+            installed.write_text(
+                json.dumps(
+                    {"name": package, "version": "wrong" if defect == "installed" else version}
+                )
+            )
+        else:
+            pytest.fail("unexpected npm command")
+        return SimpleNamespace(stdout="")
+
+    monkeypatch.setattr(subprocess, "run", run)
+    return calls
+
+
+@pytest.mark.parametrize("client", CLIENTS)
+@pytest.mark.parametrize("platform,architecture", [("linux", "aarch64"), ("darwin", "x86_64")])
+def test_native_install_resolves_latest_each_time_and_uses_fresh_integrity_lock(
+    tmp_path, monkeypatch, client, platform, architecture
+):
+    from tests.support.provisioning import verify_client
 
     node = tmp_path / "node"
-    destination = tmp_path / "native-codex"
-
-    def fake_run(argv, **kwargs):
-        assert argv[:2] == npm_command(node, [])
-        assert "ci" in argv and "--ignore-scripts" in argv
-        assert set(kwargs["env"]) == {"HOME", "PATH"}
-        binary = client_executable(destination, "codex", platform)
-        binary.parent.mkdir(parents=True)
-        binary.write_text("synthetic pinned binary")
-
-    monkeypatch.setattr(subprocess, "run", fake_run)
-    pin = install_client(
-        node, destination, "codex", Path(__file__).parents[1] / "native/locks", platform=platform
-    )
-    assert pin["version"] == "0.165.0" and pin["sha256"]
-    with pytest.raises(FileExistsError):
-        install_client(
+    for index in range(2):
+        destination = tmp_path / f"native{index}"
+        version = f"9.{index}.0"
+        calls = mock_npm(
+            monkeypatch,
             node,
             destination,
-            "codex",
-            Path(__file__).parents[1] / "native/locks",
+            client,
+            version,
             platform=platform,
+            architecture=architecture,
         )
-    with pytest.raises(ValueError, match="Linux"):
-        client_executable(destination, "codex", "unsupported")
+        record = install_client(
+            node, destination, client, platform=platform, architecture=architecture
+        )
+        assert calls == ["view", "install", "ci"]
+        assert record["version"] == version
+        assert record["lock_sha256"] == sha256(destination / "package-lock.json")
+        verify_client(record)
+        with pytest.raises(FileExistsError):
+            install_client(node, destination, client, platform=platform, architecture=architecture)
+
+
+@pytest.mark.parametrize(
+    "defect",
+    [
+        "offline",
+        "resolution",
+        "lock_version",
+        "integrity",
+        "registry",
+        "installed",
+        "missing",
+        "escape",
+    ],
+)
+def test_latest_install_failure_has_no_fallback(tmp_path, monkeypatch, defect):
+    import subprocess
+
+    node, destination = tmp_path / "node", tmp_path / "native"
+    calls = mock_npm(monkeypatch, node, destination, "codex", "9.0.0", defect=defect)
+    with pytest.raises(subprocess.CalledProcessError if defect == "offline" else ValueError):
+        install_client(node, destination, "codex")
+    assert calls.count("view") == 1
+    assert ("ci" in calls) == (defect in {"installed", "missing", "escape"})
+
+
+@pytest.mark.parametrize("artifact", ["executable", "lock_file", "archive_file"])
+def test_manifest_integrity_refuses_changed_installed_artifact(tmp_path, artifact):
+    from tests.support.provisioning import verify_client
+
+    executable, provenance = tmp_path / "client", tmp_path / "provenance"
+    executable.write_bytes(b"client")
+    provenance.write_bytes(b"integrity")
+    key = "archive_file" if artifact == "archive_file" else "lock_file"
+    record = {
+        "version": "9.0.0",
+        "executable": str(executable),
+        "sha256": sha256(executable),
+        key: str(provenance),
+        "archive_sha256" if key == "archive_file" else "lock_sha256": sha256(provenance),
+    }
+    verify_client(record)
+    Path(record[artifact]).write_bytes(b"changed")
+    with pytest.raises(ValueError, match="changed"):
+        verify_client(record)
 
 
 @pytest.mark.parametrize(
@@ -213,54 +395,13 @@ def test_arm64_keeps_exact_locked_candidates_and_refuses_unknown_clients(tmp_pat
         "linux-arm64.tar.xz",
         "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc",
     )
-    assert CLIENTS["codex"][1] == "0.165.0"
-    assert CLIENTS["claude"][1] == "2.1.295"
-
-
-@pytest.mark.parametrize(
-    ("client", "version", "suffix"),
-    [
-        ("claude", "2.1.295", "/claude-code-linux-arm64/claude"),
-        ("opencode", "2.0.23", "/cli-linux-arm64/bin/opencode"),
-        ("pi", "0.80.6", "/pi-coding-agent/dist/cli.js"),
-    ],
-)
-def test_arm64_installs_unchanged_lock_without_scripts(
-    tmp_path, monkeypatch, client, version, suffix
-):
-    import subprocess
-
-    node = tmp_path / "node"
-    destination = tmp_path / ("native-" + client)
-    locks = Path(__file__).parents[1] / "native/locks"
-
-    def fake_run(argv, **kwargs):
-        assert argv[:2] == npm_command(node, [])
-        assert "ci" in argv and "--ignore-scripts" in argv
-        assert set(kwargs["env"]) == {"HOME", "PATH"}
-        assert (destination / "package-lock.json").read_bytes() == (
-            locks / (client + ".json")
-        ).read_bytes()
-        executable = client_executable(destination, client, "linux", architecture="aarch64")
-        executable.parent.mkdir(parents=True)
-        if client == "pi":
-            entry = destination / "node_modules/@earendil-works/pi-coding-agent/dist/cli.js"
-            entry.parent.mkdir(parents=True)
-            entry.write_bytes(b"synthetic locked arm64 client")
-            executable.symlink_to("../@earendil-works/pi-coding-agent/dist/cli.js")
-        else:
-            executable.write_bytes(b"synthetic locked arm64 client")
-
-    monkeypatch.setattr(subprocess, "run", fake_run)
-    pin = install_client(node, destination, client, locks, architecture="aarch64")
-    assert pin["version"] == version
-    assert pin["lock_sha256"] == sha256(locks / (client + ".json"))
-    assert pin["executable"].endswith(suffix)
+    assert CLIENTS["codex"][1] == "latest"
+    assert CLIENTS["claude"][1] == "latest"
 
 
 @pytest.mark.parametrize(
     "os_name,architecture,client,change",
-    [("darwin", "x86_64", "pi", change) for change in ("valid", "hash", "magic", "cpu")]
+    [("darwin", "x86_64", "pi", change) for change in ("valid", "hash", "missing", "magic", "cpu")]
     + [("darwin", "x86_64", "all", "valid"), ("linux", "aarch64", "all", "valid")],
 )
 def test_pi_provision_records_only_verified_platform_addon(
@@ -287,7 +428,7 @@ def test_pi_provision_records_only_verified_platform_addon(
         (node / "bin/node").write_bytes(b"synthetic node, never executed")
         return node
 
-    def install(node, target, name, locks, **options):
+    def install(node, target, name, **options):
         installs.append((name, options))
         if name != "pi":
             entry = target / "bin" / name
@@ -317,8 +458,9 @@ def test_pi_provision_records_only_verified_platform_addon(
             else:
                 header[:6] = b"\x7fELF\x02\x01"
                 header[18:20] = (183).to_bytes(2, "little")
-            addon.write_bytes(header)
-        return {"version": provision.CLIENTS[name][1], "executable": str(entry)}
+            if change != "missing":
+                addon.write_bytes(header)
+        return {"version": "9.0.0", "executable": str(entry)}
 
     def digest(path):
         if path.name.startswith("clipboard."):
@@ -342,7 +484,7 @@ def test_pi_provision_records_only_verified_platform_addon(
     monkeypatch.setattr(
         sys, "argv", ["provision_native", "--destination", str(destination), "--client", client]
     )
-    if change != "valid":
+    if change in {"magic", "cpu"}:
         with pytest.raises(AssertionError):
             provision.main()
         assert not (destination / "manifest.json").exists()
@@ -352,7 +494,13 @@ def test_pi_provision_records_only_verified_platform_addon(
         pin = manifest["clients"]["pi"]
         assert pin["architecture"] == architecture
         key = "optional_darwin_addon" if os_name == "darwin" else "optional_arm_addon"
-        assert pin[key]["sha256"] == (mac_hash if os_name == "darwin" else arm_hash)
+        if change == "missing":
+            assert key not in pin
+            assert checked == []
+            return
+        assert pin[key]["sha256"] == (
+            "0" * 64 if change == "hash" else mac_hash if os_name == "darwin" else arm_hash
+        )
         assert pin[key]["mach_o_cpu" if os_name == "darwin" else "elf_machine"] == (
             0x01000007 if os_name == "darwin" else 183
         )
@@ -370,4 +518,4 @@ def test_pi_provision_records_only_verified_platform_addon(
             ]
         else:
             assert agy_calls == []
-    assert len(checked) == 1
+    assert checked == []

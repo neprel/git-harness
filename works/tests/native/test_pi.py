@@ -1,4 +1,4 @@
-"""Opt-in Pi0.80.6 Linux ARM/macOS Intel current-runtime acceptance; fixed local responses only."""
+"""Opt-in latest Pi Linux ARM/macOS Intel current-runtime acceptance; fixed local responses only."""
 
 import tempfile
 from pathlib import Path

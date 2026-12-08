@@ -14,7 +14,6 @@ from pathlib import Path
 import git_harness
 from git_harness.harnesses import HARNESSES
 from git_harness.harnesses.base import ConfigureRequest
-from git_harness.harnesses.pi import native
 from git_harness.invocation import installed_invocation
 from tests.support.native_isolation import (
     enable_loopback,
@@ -23,6 +22,7 @@ from tests.support.native_isolation import (
     verify_isolation,
 )
 from tests.support.offline_provider import Handler, Step, offline_provider
+from tests.support.provisioning import verify_client
 from tests.support.workspace import Workspace
 
 SUPPORT = Path(__file__).resolve().parent
@@ -100,19 +100,24 @@ def exercise(request, monkeypatch, out, workspace_root):
         manifest = json.loads(manifest_path.read_text())
         assert manifest["schema_version"] == 1
         record = manifest["clients"]["pi"]
-        assert digest(ROOT / "tests/native/locks/pi.json") == record["lock_sha256"]
+        verify_client(record)
         node = Path(manifest["node"]["directory"]) / "bin/node"
         entry = Path(record["executable"]).resolve()
         assert manifest["node"]["version"] == "22.19.0"
-        assert record["version"] == "0.80.6"
+        assert (
+            digest(node)
+            == manifest["node"]["sha256"]
+            == (
+                "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133"
+                if mac
+                else "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f"
+            )
+        )
         assert record["architecture"] == ("x86_64" if mac else "aarch64")
-        native.client_files(node, entry)
-        addon = record["optional_darwin_addon" if mac else "optional_arm_addon"]
-        assert digest(Path(addon["path"])) == addon["sha256"]
-        if mac:
-            assert addon["mach_o_cpu"] == 0x01000007
-        else:
-            assert addon["elf_machine"] == 183
+        addon = record.get("optional_darwin_addon" if mac else "optional_arm_addon")
+        if addon is not None:
+            assert digest(Path(addon["path"])) == addon["sha256"]
+            assert addon["mach_o_cpu" if mac else "elf_machine"] == (0x01000007 if mac else 183)
         workspace = Workspace(workspace_root.resolve())
         env = workspace.environment
         (workspace.bin / "pi").symlink_to(entry)
@@ -232,7 +237,7 @@ def exercise(request, monkeypatch, out, workspace_root):
                     assert ports and set(ports) == {str(provider.server_port)}
                 # Darwin uses inherited verified child confinement; all three
                 # actual provider requests and ordered content above stay required.
-                native.client_files(node, entry)
+                verify_client(record)
                 report.update(
                     result="passed",
                     provider_port=provider.server_port,

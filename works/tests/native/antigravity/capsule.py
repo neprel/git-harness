@@ -9,13 +9,13 @@ import tempfile
 from pathlib import Path
 
 import git_harness
-from tests.native.antigravity.provision import pin_path
 from tests.support.native_isolation import (
     enable_loopback,
     record_failure,
     run_audited_client,
     verify_isolation,
 )
+from tests.support.provisioning import verify_client
 
 
 def digest(path):
@@ -72,12 +72,9 @@ def exercise(request, out, *, checkpoint_only=False, delivery_only=False):
     assert manifest, "provide an explicit Antigravity artifact manifest"
     value = json.loads(manifest.read_text())
     record = value["clients"]["antigravity"]
-    path = pin_path(sys.platform, platform.machine())
-    pin = json.loads(path.read_text())
-    assert value["schema_version"] == 1 and all(record[k] == v for k, v in pin.items())
-    assert record["pin_sha256"] == digest(path)
+    assert value["schema_version"] == 1
+    verify_client(record)
     binary = Path(record["executable"]).resolve(strict=True)
-    assert digest(binary) == pin["sha256"]
     enable_loopback()
     report["isolation"] = verify_isolation()
     with tempfile.TemporaryDirectory(prefix="gh-agy-native-", dir="/tmp") as temporary:

@@ -917,7 +917,6 @@ def test_actor_constructor_does_not_shadow_reply_method(tmp_path, monkeypatch, o
     from tests.native.antigravity import controller
 
     monkeypatch.setattr(controller.sys, "platform", os_name)
-    monkeypatch.setattr(controller.platform, "machine", lambda: machine)
     # Native0: only this test's existing Python process and a display placeholder.
     view = SimpleNamespace(pid=os.getpid(), birth=psutil.Process().create_time(), pump=lambda: None)
     monkeypatch.setattr(controller, "View", lambda *a: view)
@@ -925,9 +924,8 @@ def test_actor_constructor_does_not_shadow_reply_method(tmp_path, monkeypatch, o
     assert callable(actor.replied)
     assert isinstance(actor.terminal_replies, set)
     owner = json.loads((tmp_path / "owner.json").read_text())
-    assert (
-        owner["sha256"] == json.loads(controller.pin_path(os_name, machine).read_text())["sha256"]
-    )
+    with Path(psutil.Process().exe()).open("rb") as stream:
+        assert owner["sha256"] == controller.hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def checkpoint_body(turn):
@@ -1281,22 +1279,31 @@ def test_actual_primary_iteration_stops_acknowledged_timer_before_unavailable_pr
     assert namespace["timer_stopped"] is (already_stopped or accepted)
 
 
-@pytest.mark.parametrize("bad", ["manifest", "binary"])
-def test_native_capsule_still_requires_exact_pin_before_any_client_or_confinement(
+@pytest.mark.parametrize("bad", ["manifest", "binary", "archive"])
+def test_native_capsule_requires_recorded_integrity_before_client_or_confinement(
     tmp_path, monkeypatch, bad
 ):
     from types import SimpleNamespace
 
     from tests.native.antigravity import capsule
-    from tests.native.antigravity.provision import pin_path
 
-    pin_file = pin_path("darwin", "x86_64")
-    pin = json.loads(pin_file.read_text())
     executable = tmp_path / "unexecuted.data"
-    executable.write_bytes(b"not the pinned native executable")
-    record = {**pin, "pin_sha256": capsule.digest(pin_file), "executable": str(executable)}
+    executable.write_bytes(b"synthetic latest native executable")
+    archive = tmp_path / "latest.tgz"
+    archive.write_bytes(b"synthetic verified download")
+    record = {
+        "version": "9.0.0",
+        "executable": str(executable),
+        "sha256": capsule.digest(executable),
+        "archive_file": str(archive),
+        "archive_sha256": capsule.digest(archive),
+    }
     if bad == "manifest":
         record["sha256"] = "0" * 64
+    elif bad == "binary":
+        executable.write_bytes(b"changed executable")
+    else:
+        archive.write_bytes(b"changed archive")
     manifest = tmp_path / "manifest.json"
     manifest.write_text(json.dumps({"schema_version": 1, "clients": {"antigravity": record}}))
     monkeypatch.setattr(capsule, "sys", SimpleNamespace(platform="darwin"))
@@ -1311,5 +1318,5 @@ def test_native_capsule_still_requires_exact_pin_before_any_client_or_confinemen
         lambda *a, **k: pytest.fail("invalid pin cannot launch a client"),
     )
     request = SimpleNamespace(config=SimpleNamespace(getoption=lambda name: manifest))
-    with pytest.raises(AssertionError):
+    with pytest.raises(ValueError):
         capsule.exercise(request, tmp_path / "out", delivery_only=True)

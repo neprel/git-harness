@@ -27,7 +27,7 @@ def test_capsule_refuses_unsupported_before_manifest_lookup(
 
 
 @pytest.mark.parametrize("mac", [True, False])
-def test_capsule_verifies_os_pins_then_uses_same_confined_child_and_canonical_paths(
+def test_capsule_verifies_installation_then_uses_confined_child_and_canonical_paths(
     monkeypatch, tmp_path, mac
 ):
     monkeypatch.setattr(capsule.sys, "platform", "darwin" if mac else "linux")
@@ -41,34 +41,22 @@ def test_capsule_verifies_os_pins_then_uses_same_confined_child_and_canonical_pa
         if mac
         else "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f"
     )
-    codex_sha = (
-        "f8096ee535ca7af9c57e315e5680f58457ff49dcc5fc619e5ba5eca24293ffe2"
-        if mac
-        else "b32ece31af06440da980b733fb8fefdd1f193439595fda84096f1caaceec543f"
-    )
-    claude_sha = (
-        "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c"
-        if mac
-        else "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
-    )
-    root = Path(capsule.__file__).resolve().parents[2]
-    pin_file = root / "tests/native/antigravity" / ("pin-macos-x64.json" if mac else "pin.json")
-    pin = json.loads(pin_file.read_text())
+    from tests.support.provisioning import sha256
+
     clients, hashes = {}, {}
-    for name, version in capsule.VERSIONS.items():
+    for index, name in enumerate(capsule.CLIENT_NAMES):
         path = tmp_path / f"never-execute-{name}"
-        path.write_text("data only")
-        sha = codex_sha if name == "codex" else claude_sha if name == "claude" else "controlled"
-        record = {"version": version, "executable": str(path), "sha256": sha}
-        if name == "antigravity":
-            record.update(pin)
-            record["pin_sha256"] = "controlled-pin"
-            hashes[pin_file] = "controlled-pin"
-        else:
-            record["lock_sha256"] = "controlled-lock"
-            hashes[root / f"tests/native/locks/{name}.json"] = "controlled-lock"
-        hashes[path] = record["sha256"]
-        clients[name] = record
+        path.write_text("data only " + name)
+        provenance = tmp_path / f"integrity-{name}"
+        provenance.write_text("verified artifact " + name)
+        key = "archive" if name == "antigravity" else "lock"
+        clients[name] = {
+            "version": f"9.{index}.0",
+            "executable": str(path),
+            "sha256": sha256(path),
+            key + "_file": str(provenance),
+            key + "_sha256": sha256(provenance),
+        }
     node = tmp_path / "node"
     hashes[node / "bin/node"] = node_sha
     manifest = tmp_path / "manifest.json"
@@ -116,6 +104,7 @@ def test_capsule_verifies_os_pins_then_uses_same_confined_child_and_canonical_pa
         capsule.exercise(request, alias)
     assert len(calls) == 1
     report = json.loads((target / "cycle-evidence/report.json").read_text())
+    assert report["versions"] == {name: record["version"] for name, record in clients.items()}
     assert report["runtime_unchanged"]
     assert ("network_observation" in report) is mac
     assert report["result"] == "incomplete" and report["audit_bytes"] == 0

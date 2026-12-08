@@ -1,7 +1,7 @@
 """Explicit repository-only native entry point; no implicit clients or inference.
 
 Run from works/: uv run --locked python scripts/run_native.py --isolation-only
-For pinned version gates: --manifest PATH --client NAME (provision first).
+For resolved latest version gates: --manifest PATH --client NAME (provision first).
 Linux uses private namespaces and strace; macOS uses inherited sandbox confinement.
 Unavailable confinement means failure before any client starts.
 """
@@ -29,6 +29,18 @@ from tests.support.native_isolation import (  # noqa: E402
     verify_isolation,
 )
 from tests.support.workspace import Processes, Workspace  # noqa: E402
+
+CLIENT_REPORT_FIELDS = (
+    "version",
+    "sha256",
+    "lock_sha256",
+    "archive_sha256",
+    "source",
+    "package",
+    "release_tag",
+    "platform",
+    "architecture",
+)
 
 
 def write_incomplete_report(path, case, phase, *, controller=None):
@@ -404,14 +416,12 @@ def main(argv=None):
                     )
                     manifest = json.loads(args.manifest.read_text())
                     pin = manifest["clients"][args.client]
-                    report["pin"] = {
-                        key: pin[key]
-                        for key in ("version", "sha256", "lock_sha256", "pin_sha256")
-                        if key in pin
-                    }
+                    report["pin"] = {key: pin[key] for key in CLIENT_REPORT_FIELDS if key in pin}
                     if args.suite == "cycle":
                         report["clients"] = {
-                            name: {key: record[key] for key in ("version", "sha256")}
+                            name: {
+                                key: record[key] for key in CLIENT_REPORT_FIELDS if key in record
+                            }
                             for name, record in manifest["clients"].items()
                         }
                     report["node"] = {

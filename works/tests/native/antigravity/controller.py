@@ -1,8 +1,8 @@
 """Two actual ordinary TUIs; current package, fixed local provider and Core only."""
 
+import hashlib
 import json
 import os
-import platform
 import resource
 import secrets
 import shlex
@@ -59,7 +59,6 @@ from tests.native.antigravity.oracle import (  # noqa: E402
     stored_step_facts,
     verify_trigger_history,
 )
-from tests.native.antigravity.provision import pin_path  # noqa: E402
 from tests.native.claude.channel_controller import View  # noqa: E402
 from tests.support.history_harness import HistoryHarness  # noqa: E402
 
@@ -216,6 +215,8 @@ class Actor:
             ):
                 break
             self.view.pump()
+        with binary.open("rb") as stream:
+            observed_hash = hashlib.file_digest(stream, "sha256").hexdigest()
         (root / "owner.json").write_text(
             json.dumps(
                 {
@@ -223,9 +224,7 @@ class Actor:
                     "birth": self.view.birth,
                     "cwd": str(cwd),
                     "executable": str(binary),
-                    "sha256": json.loads(pin_path(sys.platform, platform.machine()).read_text())[
-                        "sha256"
-                    ],
+                    "sha256": observed_hash,
                 }
             )
         )

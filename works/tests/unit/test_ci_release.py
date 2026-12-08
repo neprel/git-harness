@@ -436,7 +436,7 @@ def test_native_foundation_never_executes_clients_outside_offline_docker():
     runs = [step["run"] for step in steps if "run" in step]
     assert len(runs) == 2
     build, execute = runs
-    assert "docker build" in build and "NATIVE_CLIENT=$NATIVE_CLIENT" in build
+    assert "docker build --no-cache" in build and "NATIVE_CLIENT=$NATIVE_CLIENT" in build
     assert "scripts/run_native.py" not in build
     assert "docker create --network none" in execute
     assert "--cap-drop ALL --cap-add SYS_PTRACE" in execute
@@ -481,6 +481,10 @@ def test_both_native_jobs_keep_required_selection_and_finite_aggregate_budget():
     assert artifact["if-no-files-found"] == "error"
     assert mac["timeout-minutes"] == 110
     assert workflow["jobs"]["native-linux"]["timeout-minutes"] == 110
+    linux_build = [
+        step["run"] for step in workflow["jobs"]["native-linux"]["steps"] if "run" in step
+    ][0]
+    assert "docker build --no-cache" in linux_build
 
 
 @pytest.mark.parametrize("failed_client", [None, "claude"])
@@ -674,7 +678,15 @@ def test_native_failure_facts_are_exported_before_owned_pytest_directory_is_remo
         json.dumps(
             {
                 "node": {"version": "fixture", "sha256": "0" * 64, "archive_sha256": "0" * 64},
-                "clients": {"codex": {"version": "fixture", "sha256": "0" * 64}},
+                "clients": {
+                    "codex": {
+                        "version": "9.4.0",
+                        "sha256": "0" * 64,
+                        "lock_sha256": "1" * 64,
+                        "source": "https://registry.npmjs.org/@openai/codex",
+                        "lock_file": "/private/do-not-report",
+                    }
+                },
             }
         )
     )
@@ -715,6 +727,13 @@ def test_native_failure_facts_are_exported_before_owned_pytest_directory_is_remo
         == 1
     )
     report = json.loads(output.read_text())
+    assert report["pin"] == {
+        "version": "9.4.0",
+        "sha256": "0" * 64,
+        "lock_sha256": "1" * 64,
+        "source": "https://registry.npmjs.org/@openai/codex",
+    }
+    assert "/private/do-not-report" not in output.read_text()
     assert report["tests"] == report["failures"] == report["exit"] == 1
     assert len(report["failure_facts"]) == 1  # The pytest current alias is not another case.
     assert report["failure_facts"][0]["error_line"] == 386

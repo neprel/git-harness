@@ -1,46 +1,63 @@
-"""Make a test manifest from an already downloaded official pin; never execute it."""
+"""Resolve the official latest release and extract one verified executable as data."""
 
 import argparse
-import hashlib
 import json
+import re
 import shutil
+import sys
 import tarfile
+import urllib.request
 from pathlib import Path
 
-ARCHIVE_URL = (
-    "https://storage.googleapis.com/antigravity-public/antigravity-cli/"
-    "1.5.20-6722198040346624/linux-arm/cli_linux_arm64.tar.gz"
-)
-ARCHIVE_SHA256 = "561694715657ff8d3e790fd723de0a5e8be624e95f8b839f171cbafdf334ab9b"
-BINARY_SIZE = 263738080
-MAC_ARCHIVE_URL = (
-    "https://github.com/google-antigravity/antigravity-cli/releases/download/"
-    "1.5.20/agy_cli_mac_x64.tar.gz"
-)
-MAC_ARCHIVE_SHA256 = "57f24d7068cf49f023759a3f930cd9aabc40e973b754d300d2a7191bbec1e13a"
-MAC_BINARY_SIZE = 239817072
+LATEST_URL = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/latest"
+RELEASES_URL = "https://github.com/google-antigravity/antigravity-cli/releases/download/"
 
 
-def pin_path(platform="linux", architecture="aarch64"):
-    if (platform, architecture) == ("linux", "aarch64"):
-        return Path(__file__).with_name("pin.json")
-    if (platform, architecture) == ("darwin", "x86_64"):
-        return Path(__file__).with_name("pin-macos-x64.json")
-    raise ValueError("Antigravity pinned OS/CPU is unavailable")
+def latest_asset(platform, architecture):
+    name = {
+        ("linux", "aarch64"): "agy_cli_linux_arm64.tar.gz",
+        ("darwin", "x86_64"): "agy_cli_mac_x64.tar.gz",
+    }.get((platform, architecture))
+    if name is None:
+        raise ValueError("Antigravity platform artifact is unavailable")
+    request = urllib.request.Request(
+        LATEST_URL,
+        headers={
+            "User-Agent": "git-harness-native-tests",
+            "Accept": "application/vnd.github+json",
+        },
+    )
+    with urllib.request.urlopen(request) as response:
+        release = json.load(response)
+    if (
+        not isinstance(release.get("tag_name"), str)
+        or not release["tag_name"]
+        or release.get("draft") is not False
+        or release.get("prerelease") is not False
+    ):
+        raise ValueError("official latest Antigravity release is unavailable")
+    matches = [asset for asset in release["assets"] if asset.get("name") == name]
+    if len(matches) != 1:
+        raise ValueError("latest Antigravity platform artifact is unavailable")
+    asset = matches[0]
+    digest, url = asset.get("digest"), asset.get("browser_download_url")
+    if (
+        not isinstance(digest, str)
+        or re.fullmatch(r"sha256:[0-9a-f]{64}", digest) is None
+        or not isinstance(url, str)
+        or url != RELEASES_URL + release["tag_name"] + "/" + name
+    ):
+        raise ValueError("latest Antigravity artifact integrity is unavailable")
+    return release["tag_name"], url, digest.removeprefix("sha256:")
 
 
 def provision(destination, *, platform="linux", architecture="aarch64"):
-    """Reuse the verified official OS archive; extract data without an installer."""
-    from tests.support.provisioning import download
+    from tests.support.provisioning import download, sha256
 
-    pin_path(platform, architecture)
-    mac = platform == "darwin"
-    url = MAC_ARCHIVE_URL if mac else ARCHIVE_URL
-    digest = MAC_ARCHIVE_SHA256 if mac else ARCHIVE_SHA256
-    size = MAC_BINARY_SIZE if mac else BINARY_SIZE
+    tag, url, checksum = latest_asset(platform, architecture)
     destination.mkdir(mode=0o700)
-    archive = destination / ("cli_mac_x64.tar.gz" if mac else "cli_linux_arm64.tar.gz")
-    download(url, archive, digest)
+    archive = destination / "latest.tar.gz"
+    download(url, archive, checksum)
     binary = destination / "antigravity"
     with tarfile.open(archive) as source:
         members = source.getmembers()
@@ -48,41 +65,36 @@ def provision(destination, *, platform="linux", architecture="aarch64"):
             len(members) != 1
             or members[0].name != "antigravity"
             or not members[0].isfile()
-            or members[0].size != size
+            or members[0].size <= 0
         ):
-            raise ValueError("Antigravity archive differs from the verified artifact")
+            raise ValueError("Antigravity archive must contain one executable regular file")
         with source.extractfile(members[0]) as data, binary.open("xb") as output:
             shutil.copyfileobj(data, output)
-    verified = (
-        manifest(binary, platform=platform, architecture=architecture) if mac else manifest(binary)
-    )
-    record = verified["clients"]["antigravity"]
+        if binary.stat().st_size != members[0].size:
+            raise ValueError("Antigravity archive member is incomplete")
     binary.chmod(0o700)
-    return record
-
-
-def manifest(binary, *, platform="linux", architecture="aarch64"):
-    path = pin_path(platform, architecture)
-    pin = json.loads(path.read_text())
-    binary = binary.resolve(strict=True)
-    with binary.open("rb") as stream:
-        assert hashlib.file_digest(stream, "sha256").hexdigest() == pin["sha256"]
     return {
-        "schema_version": 1,
-        "clients": {
-            "antigravity": {
-                **pin,
-                "executable": str(binary),
-                "pin_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-            }
-        },
+        "version": tag.removeprefix("v"),
+        "release_tag": tag,
+        "source": url,
+        "executable": str(binary.resolve()),
+        "sha256": sha256(binary),
+        "archive_file": str(archive.resolve()),
+        "archive_sha256": checksum,
+        "platform": platform,
+        "architecture": architecture,
     }
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
     parser = argparse.ArgumentParser()
-    parser.add_argument("--binary", type=Path, required=True)
+    parser.add_argument("--destination", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     with args.output.open("x") as stream:
-        json.dump(manifest(args.binary), stream, indent=2)
+        json.dump(
+            {"schema_version": 1, "clients": {"antigravity": provision(args.destination)}},
+            stream,
+            indent=2,
+        )

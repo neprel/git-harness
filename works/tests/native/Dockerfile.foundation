@@ -10,6 +10,6 @@ COPY . /workspace/works
 RUN uv sync --locked --dev --no-install-project
 RUN uv build --wheel --out-dir /tmp/current-wheel && uv pip install --python .venv/bin/python --no-deps /tmp/current-wheel/*.whl
 ARG NATIVE_CLIENT
-# Installation verifies the existing Node/archive/npm locks; no native client
+# Installation verifies Node archives and fresh latest-release npm integrity locks; no native client
 # runs while the image has network access.
 RUN .venv/bin/python scripts/provision_native.py --destination /opt/native --client "$NATIVE_CLIENT"

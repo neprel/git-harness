@@ -16,8 +16,7 @@ from tests.native.claude import channel_fixture
 from tests.native.claude.channel_tls import certificates, verify_mock
 from tests.native.claude.channel_trace import lifecycle_ordering
 from tests.native.claude.failure_projection import observe_timeout
-
-PIN = "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
+from tests.support.provisioning import verify_client
 
 
 def _redirect_mcp(request, output):
@@ -88,16 +87,9 @@ def exercise(request, monkeypatch, output, root):
         manifest = json.loads(manifest_path.read_text())
         assert manifest["schema_version"] == 1
         record = manifest["clients"]["claude"]
-        assert record["version"] == "2.1.295"
-        product = Path(__file__).resolve().parents[3]
-        assert (
-            record["lock_sha256"]
-            == hashlib.sha256((product / "tests/native/locks/claude.json").read_bytes()).hexdigest()
-        )
+        verify_client(record)
         client = Path(record["executable"])
-        pin = "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c" if mac else PIN
-        assert hashlib.sha256(client.read_bytes()).hexdigest() == pin
-        report["client_sha256"] = pin
+        report["client_sha256"] = record["sha256"]
         package = Path(git_harness.__file__).resolve().parent
         runtime = {
             str(path.relative_to(package)): hashlib.sha256(path.read_bytes()).hexdigest()

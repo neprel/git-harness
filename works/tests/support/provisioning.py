@@ -1,8 +1,8 @@
-"""Pinned native prerequisites and artifacts; installation is explicitly opt-in.
+"""Latest native clients and verified prerequisites; installation is opt-in.
 
 Client pins/path choices follow session-migrate install-native-test-clis.sh at
 fefb719088dc0157b16f071065daa30434a0b980 (MIT, see LICENSE.session-migrate).
-Changes: pinned Node archive hashes, per-client integrity locks, no lifecycle
+Changes: pinned Node archive hashes, resolved client integrity locks, no lifecycle
 scripts, private install roots and content-free manifests. Never executes a
 native client during installation.
 """
@@ -34,10 +34,10 @@ NODE_ARCHIVES = {
     ),
 }
 CLIENTS = {
-    "codex": ("@openai/codex", "0.165.0"),
-    "claude": ("@anthropic-ai/claude-code", "2.1.295"),
-    "opencode": ("@opencode/cli", "2.0.23"),
-    "pi": ("@earendil-works/pi-coding-agent", "0.80.6"),
+    "codex": ("@openai/codex", "latest"),
+    "claude": ("@anthropic-ai/claude-code", "latest"),
+    "opencode": ("@opencode/cli", "latest"),
+    "pi": ("@earendil-works/pi-coding-agent", "latest"),
 }
 
 
@@ -47,6 +47,26 @@ def sha256(path: Path) -> str:
         while chunk := stream.read(1024**2):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def verify_client(record):
+    """Verify a resolved installation, never compare it to a historical build."""
+    if (
+        not isinstance(record.get("version"), str)
+        or not record["version"]
+        or record["version"] == "latest"
+    ):
+        raise ValueError("resolved native version is missing")
+    if sha256(Path(record["executable"])) != record["sha256"]:
+        raise ValueError("resolved native executable changed")
+    if "lock_file" in record:
+        if sha256(Path(record["lock_file"])) != record["lock_sha256"]:
+            raise ValueError("resolved native lock changed")
+    elif "archive_file" in record:
+        if sha256(Path(record["archive_file"])) != record["archive_sha256"]:
+            raise ValueError("resolved native archive changed")
+    else:
+        raise ValueError("resolved native installation integrity is missing")
 
 
 def download(url: str, path: Path, expected: str) -> None:
@@ -126,24 +146,40 @@ def install_client(
     node: Path,
     destination: Path,
     client: str,
-    locks: Path,
     *,
     architecture: str = "x86_64",
     platform: str = "linux",
 ) -> dict:
-    package, version = CLIENTS[client]
+    package, tag = CLIENTS[client]
     client_executable(destination, client, platform, architecture=architecture)
     destination.mkdir(mode=0o700)
-    lock = locks / f"{client}.json"
-    value = json.loads(lock.read_text())
-    if value["packages"][""]["dependencies"] != {package: version}:
-        raise ValueError("native dependency lock does not match the approved pin")
-    for key, record in value["packages"].items():
-        if key and (
-            not record.get("integrity")
-            or not record.get("resolved", "").startswith("https://registry.npmjs.org/")
-        ):
-            raise ValueError("native dependency lock lacks public-registry integrity")
+    home = destination / "home"
+    home.mkdir()
+    environment = {"HOME": str(home), "PATH": str(node / "bin") + ":/usr/bin:/bin"}
+    version = json.loads(
+        subprocess.run(
+            npm_command(
+                node,
+                [
+                    "view",
+                    package + "@" + tag,
+                    "version",
+                    "--json",
+                    "--prefer-online",
+                    "--registry=https://registry.npmjs.org/",
+                    "--cache",
+                    str(destination / "cache"),
+                ],
+            ),
+            cwd=destination,
+            env=environment,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout
+    )
+    if not isinstance(version, str) or not version or version == "latest":
+        raise ValueError("latest native release resolution is invalid")
     (destination / "package.json").write_text(
         json.dumps(
             {
@@ -154,10 +190,38 @@ def install_client(
             }
         )
     )
-    (destination / "package-lock.json").write_bytes(lock.read_bytes())
-    home = destination / "home"
-    home.mkdir()
-    environment = {"HOME": str(home), "PATH": str(node / "bin") + ":/usr/bin:/bin"}
+    subprocess.run(
+        npm_command(
+            node,
+            [
+                "install",
+                "--package-lock-only",
+                "--ignore-scripts",
+                "--no-audit",
+                "--no-fund",
+                "--registry=https://registry.npmjs.org/",
+                "--cache",
+                str(destination / "cache"),
+            ],
+        ),
+        cwd=destination,
+        env=environment,
+        check=True,
+        capture_output=True,
+    )
+    lock = destination / "package-lock.json"
+    value = json.loads(lock.read_text())
+    if (
+        value["packages"][""]["dependencies"] != {package: version}
+        or value["packages"]["node_modules/" + package]["version"] != version
+    ):
+        raise ValueError("resolved native dependency lock differs from latest resolution")
+    for key, record in value["packages"].items():
+        if key and (
+            not record.get("integrity")
+            or not record.get("resolved", "").startswith("https://registry.npmjs.org/")
+        ):
+            raise ValueError("resolved native dependency lock lacks public-registry integrity")
     subprocess.run(
         npm_command(
             node,
@@ -179,10 +243,18 @@ def install_client(
         destination, client, platform, architecture=architecture
     ).resolve()
     if not executable.is_relative_to(destination.resolve()) or not executable.is_file():
-        raise ValueError("pinned native executable is unavailable")
+        raise ValueError("resolved native executable is unavailable")
+    installed = json.loads((destination / "node_modules" / package / "package.json").read_text())
+    if installed.get("name") != package or installed.get("version") != version:
+        raise ValueError("installed native package differs from resolved latest release")
     return {
         "version": version,
+        "package": package,
+        "platform": platform,
+        "architecture": architecture,
+        "source": "https://registry.npmjs.org/" + package,
         "executable": str(executable),
         "sha256": sha256(executable),
         "lock_sha256": sha256(lock),
+        "lock_file": str(lock),
     }

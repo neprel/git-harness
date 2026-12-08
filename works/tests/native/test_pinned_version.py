@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from tests.support.native_isolation import run_audited_client, verify_isolation
-from tests.support.provisioning import CLIENTS, NODE_VERSION, sha256
+from tests.support.provisioning import NODE_VERSION, sha256, verify_client
 
 pytestmark = pytest.mark.native
 
@@ -21,10 +21,9 @@ def test_provisioned_version_is_integrity_checked_and_confined(request, workspac
     manifest = json.loads(manifest_path.read_text())
     assert manifest["schema_version"] == 1
     pin = manifest["clients"][client]
-    assert pin["version"] == CLIENTS[client][1]
+    verify_client(pin)
     executable = Path(pin["executable"])
     assert sha256(executable) == pin["sha256"]
-    assert sha256(Path(__file__).parent / "locks" / f"{client}.json") == pin["lock_sha256"]
     node = Path(manifest["node"]["directory"])
     assert manifest["node"]["version"] == NODE_VERSION
     assert sha256(node / "bin/node") == manifest["node"]["sha256"]

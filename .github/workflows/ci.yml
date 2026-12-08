@@ -157,10 +157,10 @@
         },
         {
           "name": "Prepare pinned data-only Docker image",
-          "run": "mkdir -p .native-tools\ncp \"$(command -v uv)\" .native-tools/uv\ncp \"$(command -v uvx)\" .native-tools/uvx\nuv --version\ndocker build --build-arg \"NATIVE_CLIENT=$NATIVE_CLIENT\" --file tests/native/Dockerfile.foundation --tag \"git-harness-native-foundation:$NATIVE_CLIENT\" ."
+          "run": "mkdir -p .native-tools\ncp \"$(command -v uv)\" .native-tools/uv\ncp \"$(command -v uvx)\" .native-tools/uvx\nuv --version\ndocker build --no-cache --build-arg \"NATIVE_CLIENT=$NATIVE_CLIENT\" --file tests/native/Dockerfile.foundation --tag \"git-harness-native-foundation:$NATIVE_CLIENT\" ."
         },
         {
-          "name": "Verify pinned versions only inside audited offline Docker",
+          "name": "Verify resolved latest versions only inside audited offline Docker",
           "run": "harness_container=$(docker create --network none --dns 127.0.0.1 --init --cpus 2 --memory 2g --pids-limit 256 --cap-drop ALL --cap-add SYS_PTRACE --security-opt no-new-privileges --workdir /workspace/works --entrypoint /usr/local/bin/uv \"git-harness-native-foundation:$NATIVE_CLIENT\" run --locked --offline --no-sync python scripts/run_native.py --inside --manifest /opt/native/manifest.json --client \"$NATIVE_CLIENT\" --suite foundation --report /tmp/native-foundation.json)\nfinish() {\n  harness_result=$?\n  trap - EXIT\n  harness_native_exit=$(docker inspect --format '{{.State.ExitCode}}' \"$harness_container\") || harness_result=1\n  if [ \"$harness_native_exit\" != 0 ]; then harness_result=1; fi\n  mkdir -p reports || harness_result=1\n  docker cp \"$harness_container:/tmp/native-foundation.json\" reports/native-foundation.json || harness_result=1\n  docker rm --force \"$harness_container\" >/dev/null || harness_result=1\n  if docker inspect \"$harness_container\" >/dev/null 2>&1; then harness_result=1; fi\n  exit \"$harness_result\"\n}\ntrap finish EXIT\ndocker start --attach \"$harness_container\""
         },
         {
@@ -199,7 +199,7 @@
         },
         {
           "name": "Prepare pinned data-only Docker image",
-          "run": "uv sync --locked --dev\nuv run --locked python scripts/check_native_acceptance.py\nmkdir -p .native-tools\ncp \"$(command -v uv)\" .native-tools/uv\ncp \"$(command -v uvx)\" .native-tools/uvx\nuv --version\ndocker build --build-arg NATIVE_CLIENT=all --file tests/native/Dockerfile.foundation --tag git-harness-native-acceptance:all ."
+          "run": "uv sync --locked --dev\nuv run --locked python scripts/check_native_acceptance.py\nmkdir -p .native-tools\ncp \"$(command -v uv)\" .native-tools/uv\ncp \"$(command -v uvx)\" .native-tools/uvx\nuv --version\ndocker build --no-cache --build-arg NATIVE_CLIENT=all --file tests/native/Dockerfile.foundation --tag git-harness-native-acceptance:all ."
         },
         {
           "name": "Run each adapter once and the shared cycle once inside offline Docker",
@@ -240,7 +240,7 @@
           }
         },
         {
-          "name": "Prepare existing renderer and all five pinned clients",
+          "name": "Prepare existing renderer and all five latest clients",
           "run": "brew install tmux\nuv sync --locked --dev\nuv run --locked python scripts/check_native_acceptance.py\nuv run --locked python scripts/provision_native.py --destination \"$RUNNER_TEMP/git-harness-native\" --client all\nuv build\nuv pip install --python .venv/bin/python --no-deps --reinstall dist/*.whl\ntest \"$GITHUB_ACTIONS\" = true\ntest \"$RUNNER_OS\" = macOS\nprintf '%s\\n' '127.0.0.1 api.anthropic.com platform.claude.com' | sudo -n /usr/bin/tee -a /etc/hosts >/dev/null"
         },
         {

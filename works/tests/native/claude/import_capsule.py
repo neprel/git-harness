@@ -11,6 +11,8 @@ import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from tests.support.provisioning import verify_client
+
 PAYLOAD = "TASK012_IMPORTED_NEW_世界\nexact new line"
 FIXED = "TASK012_IMPORTED_FIXED_REPLY"
 PRIOR_USER = "TASK012_IMPORTED_CONTEXT_世界"
@@ -135,18 +137,7 @@ def exercise(request, monkeypatch, output, root):
         assert manifest["schema_version"] == 1
         record = manifest["clients"]["claude"]
         client = Path(record["executable"])
-        assert record["version"] == "2.1.295"
-        product = Path(__file__).resolve().parents[3]
-        assert (
-            record["lock_sha256"]
-            == hashlib.sha256((product / "tests/native/locks/claude.json").read_bytes()).hexdigest()
-            == "3d995fd1f7a4982a89b49d9c2c82fa077677b283b4f0ef5837beb8c0a157446b"
-        )
-        assert hashlib.sha256(client.read_bytes()).hexdigest() == (
-            "a6066492288585a1ef5e482cb28ad22714ab12cd48e367c0cee988b00cff724c"
-            if mac
-            else "cfb9dc1332fb6f92a683f835823e91b3179a803398ca7852cd2381a3cb1dea3b"
-        )
+        verify_client(record)
         assert manifest["node"]["version"] == "22.19.0"
         assert (
             hashlib.sha256(

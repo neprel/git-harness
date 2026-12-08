@@ -1,4 +1,4 @@
-"""Opt-in OpenCode 2.0.23 adapter checks promoted from TASK-013 native oracles.
+"""Opt-in latest OpenCode adapter checks promoted from TASK-013 native oracles.
 
 Controllers preserve the reviewed assertions; paths now belong to each test.
 Only the existing fixed loopback provider is used. No frozen prior source or pass
@@ -18,7 +18,7 @@ import pytest
 import git_harness
 from tests.support.native_isolation import record_failure, run_audited_client, verify_isolation
 from tests.support.offline_provider import Handler, Step, offline_provider
-from tests.support.provisioning import CLIENTS, NODE_VERSION, sha256
+from tests.support.provisioning import NODE_VERSION, sha256, verify_client
 from tests.support.workspace import Workspace
 
 pytestmark = pytest.mark.native
@@ -36,9 +36,7 @@ def _exercise(request, monkeypatch, scenario):
     assert manifest["schema_version"] == 1
     pin = manifest["clients"]["opencode"]
     client = Path(pin["executable"])
-    assert pin["version"] == CLIENTS["opencode"][1] == "2.0.23"
-    assert sha256(client) == pin["sha256"]
-    assert sha256(Path(__file__).parent / "locks/opencode.json") == pin["lock_sha256"]
+    verify_client(pin)
     node = Path(manifest["node"]["directory"])
     assert manifest["node"]["version"] == NODE_VERSION
     assert sha256(node / "bin/node") == manifest["node"]["sha256"]
