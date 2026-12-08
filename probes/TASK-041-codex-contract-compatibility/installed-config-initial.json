@@ -1,0 +1,11 @@
+{
+  "platform": "darwin",
+  "architecture": "arm64",
+  "wheel_sha256": "20a57cf3edb4efc1337a1e3ac740a530e6c5a017aa7a66abc487d8b39f62aa7d",
+  "installed_origin_inside_private_venv": true,
+  "dry_run_unchanged": true,
+  "idempotent_install": true,
+  "user_content_preserved": true,
+  "installed_invocation_verified": true,
+  "native_client_invocations": 0
+}

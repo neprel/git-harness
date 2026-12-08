@@ -1,0 +1,46 @@
+{
+  "source_revision": "9e5e8f44fe08beded3a7e26492328e82d2221d75",
+  "change_artifact_revision": "6180aaa78cae2ad2b0135ff204ce4529492b7a07",
+  "focused_codex_tests": 642,
+  "portable_tests": 5032,
+  "native_deselected": 18,
+  "branch_coverage_percent": 90.95,
+  "installed_wheel": {
+    "platform": "darwin",
+    "architecture": "arm64",
+    "wheel_sha256": "9c15df2588514a6be7c129aca2da146d1f976ccfd51fc26253fc039904f66d16",
+    "installed_origin_inside_private_venv": true,
+    "dry_run_unchanged": true,
+    "idempotent_install": true,
+    "user_content_preserved": true,
+    "installed_invocation_verified": true,
+    "native_client_invocations": 0
+  },
+  "source_sha256": {
+    "probes/TASK-041-codex-contract-compatibility/installed_config.py": "e78f2495aa4dc37f03b3c15318ceac62f2d83470b5dbeb6822b1ae33fb03f2c3",
+    "works/src/git_harness/harnesses/codex/adapter.py": "e62105d23779e883ddc8d169bf3678cc586f0f8e64bbad4be8aea0077b2d118f",
+    "works/src/git_harness/harnesses/codex/api.py": "ad06571af64e8b6cca28fd856f96d576617838f577d1c803784d31484ac85d7f",
+    "works/src/git_harness/harnesses/codex/history.py": "87b2f9e609a4508f144441e2d5417ea4ab1ba4cadd166cda1f88084e1d7b041d",
+    "works/src/git_harness/harnesses/codex/import_config.py": "a48749b5c331cec9184ffd0f52889b51c50126f000e6cc6669a31ddf57c9d698",
+    "works/src/git_harness/harnesses/codex/owned.py": "248399b8e9be0da0876088d976f4bd42bc8a1f448d5eb392e02dceea8519a769",
+    "works/src/git_harness/harnesses/codex/probe.py": "ae936f2bee46fec172f17d67e7bbee08cf129ebf3c830cb26810bd219a50a580",
+    "works/src/git_harness/harnesses/codex/read_context.py": "8b230a55f09d0590ba8e66ab52fcd66618fd9e0d113e3451d391876e5637d15d",
+    "works/src/git_harness/harnesses/codex/registration.py": "97701a238cdcbbadf903fbe3cdff3e06e1e25c46ccd031c8d3332a871bc7db48",
+    "works/src/git_harness/harnesses/codex/storage.py": "3580815cd968e6068bb75783d9a096422df960a69a0a26ee6280969b0d5dd17f",
+    "works/tests/conftest.py": "057e08626eb9d41e2c2eb1bdc8ca91582f0766289c7658a5ba2e7763e15507a6",
+    "works/tests/unit/test_codex_adapter.py": "abd358fade35c55d4a31066982e2d7f95507c89009a293bf861d7f1f570ead60",
+    "works/tests/unit/test_codex_api.py": "fd20c164dbf12191398677a360ba3631a0a3c51590b9fa83736c427bcac0b8a4",
+    "works/tests/unit/test_codex_history.py": "e13be34d7d5ac2546baa0abf09a667ca78cf2970377f87fcbdb9fcc612798676",
+    "works/tests/unit/test_codex_import_config.py": "173cd406d7b5a13cc7c4fac78844330c04644a7c5ea47258ec5092fc37ac4d3b",
+    "works/tests/unit/test_codex_owned_launch.py": "7b6b7ff4312381ab69a74af76fe6060bf7140bee4b61eaf82645e791cba6328c",
+    "works/tests/unit/test_codex_probe.py": "110c9b8d36dc3ca0604d480ea2df671f9b42459036e27e609c5902a6a5697d76",
+    "works/tests/unit/test_codex_registration.py": "ae0226520a53d110e589b834d00929c97b4155ea98708dc40b6b05f812a8e612",
+    "works/tests/unit/test_codex_storage.py": "25ccd15720293f354302746f3f31485831dee65a757b523309e4b56ec54c6bbe"
+  },
+  "limits": [
+    "No native client or inference executed",
+    "No user config or installed global package changed",
+    "No native latest compatibility/fleet readiness claimed; TASK-044 follows",
+    "No publication, push or dependency declaration change"
+  ]
+}
