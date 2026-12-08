@@ -62,3 +62,12 @@ not native acceptance. Its technical report records the official Antigravity
 metadata403; resolve actual latest acquisition in this integration context or
 report the concrete blocker. Never substitute the old pinned release or treat
 mocked metadata success as a native pass. TASK-042 remains a required dependency.
+
+Manager metadata-only follow-up: the same official Antigravity latest endpoint
+succeeds using existing authenticated gh; the original public response is in
+probes/TASK-044-contract-docs-integration/antigravity-latest-release.json. Required
+Linux/macOS artifacts publish SHA256 digests. No archive or native client was
+downloaded/executed. This is an observation, not a release pin. If the hosted
+installer encounters anonymous API rate limits, investigate normal existing
+GitHub job authentication in the provisioning boundary; no old-release fallback
+or new authentication service, and no real tokens passed to native test clients.

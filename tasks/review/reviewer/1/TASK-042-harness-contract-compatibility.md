@@ -109,8 +109,8 @@ Final portable5107P/18native deselected/61warnings; combined90.93%, actual branc
 85.6214% against85%floor. Ruff/native-selection/CI summary pass. Corrected wheel
 all4installed config on Darwin ARM passes dry-run/idempotence/user preservation/
 own invocation with zero native client invocations. Final Agy/Core focused555P.
-See [final evidence](../../../probes/TASK-042-harness-contract-compatibility/README.md)
-and [verification](../../../probes/TASK-042-harness-contract-compatibility/verification.json).
+See [final evidence](../../../../probes/TASK-042-harness-contract-compatibility/README.md)
+and [verification](../../../../probes/TASK-042-harness-contract-compatibility/verification.json).
 No Agy byte-hash veto, full-file binary hashing or mandatory new v1 context key;
 valid old v1 receipt/view remains readable without mutation, and compatible
 in-place bytes complete the callback. Wrong owner/entry/birth and stale callbacks
@@ -138,3 +138,10 @@ push or publication is authorized for this review.
 Initial estimate13: coordinated removal across existing four adapter contracts;
 ancestry and package-entry identity are the main uncertainty. Report material
 effort/scope deviation rather than adding speculative abstraction or requirements.
+
+Manager/1 routes source2055dd67/submission09ad8223 to original reviewer/1.
+Verify all four adapter criteria, changed release/build positives and retained
+actual executable/entry/ancestor/peer/session/context/history protections.
+Specifically verify no replacement Agy per-session binary SHA veto and valid old
+v1 proof/view readability without guessed authority or migration. Inspect final,
+not explicitly superseded interim evidence. Native latest remains TASK-044.

@@ -75,6 +75,12 @@ all archived/upstream evidence. No publication without owner authorization.
 
 ## Decisions
 
+- Implementation clarification, manager/1: replacing an old global native build
+  hash with a newly mandatory per-session binary-byte fingerprint is not an
+  approved requirement. Preserve executable/entry and original process/session
+  invariants without that replacement byte-stability veto. Existing readable
+  receipts must not become invalid merely because an unrequested observation
+  field was added; do not fabricate missing owner authority or add migration.
 - Owner explicitly ordered release-pin/native-hash removal for all five harnesses;
   no further approval is needed for that same scope.
 - Owner explicitly requires latest releases in testing and no concrete harness
