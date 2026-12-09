@@ -482,7 +482,8 @@ retained while remaining cases run, and the job fails overall. Missing required
 prerequisites/skips fail. Private Native state/raw transcripts are not uploaded;
 optional bounded diagnostics contain only controlled synthetic fixture views.
 
-Both Native jobs retain their overall110-minute CI hang watchdog. Functional
+CI jobs use the standard GitHub Actions job execution limit without shorter
+project-specific caps. Functional
 fixtures await required readiness, input echo, completion and normal lifecycle
 states without additional per-step, CLI-wrapper or aggregate expiry layers.
 Polling intervals only yield between observations. Product CLI/runtime deadlines

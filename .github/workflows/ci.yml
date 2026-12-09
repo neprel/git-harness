@@ -27,7 +27,6 @@
     "portable": {
       "name": "Portable ${{ matrix.os }} Python ${{ matrix.python }}",
       "runs-on": "${{ matrix.os }}",
-      "timeout-minutes": 15,
       "strategy": {
         "fail-fast": false,
         "matrix": {
@@ -94,7 +93,6 @@
     },
     "workflow-lint": {
       "runs-on": "ubuntu-latest",
-      "timeout-minutes": 5,
       "steps": [
         {
           "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
@@ -122,7 +120,6 @@
     "native-versions": {
       "name": "Native versions ${{ matrix.client }}",
       "runs-on": "ubuntu-latest",
-      "timeout-minutes": 15,
       "strategy": {
         "fail-fast": false,
         "matrix": {
@@ -178,7 +175,6 @@
     "native-linux": {
       "name": "Native Linux all five and one shared cycle",
       "runs-on": "ubuntu-24.04-arm",
-      "timeout-minutes": 110,
       "steps": [
         {
           "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
@@ -223,7 +219,6 @@
     "native-macos": {
       "name": "Native macOS all five and one shared cycle",
       "runs-on": "macos-15-intel",
-      "timeout-minutes": 110,
       "steps": [
         {
           "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",

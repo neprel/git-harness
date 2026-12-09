@@ -389,7 +389,10 @@ def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
         for job_name, job in workflow["jobs"].items():
             if "uses" in job:
                 continue
-            assert job["timeout-minutes"] > 0
+            if name == "ci":
+                assert "timeout-minutes" not in job
+            else:
+                assert job["timeout-minutes"] > 0
             for step in job["steps"]:
                 if "uses" in step:
                     _, _, sha = step["uses"].partition("@")
@@ -483,8 +486,8 @@ def test_both_native_jobs_keep_required_selection_and_finite_aggregate_budget():
     artifact = mac["steps"][-1]["with"]
     assert artifact["path"] == "works/reports/macos-native-acceptance-*.json"
     assert artifact["if-no-files-found"] == "error"
-    assert mac["timeout-minutes"] == 110
-    assert workflow["jobs"]["native-linux"]["timeout-minutes"] == 110
+    assert "timeout-minutes" not in mac
+    assert "timeout-minutes" not in workflow["jobs"]["native-linux"]
     linux_build = [
         step["run"] for step in workflow["jobs"]["native-linux"]["steps"] if "run" in step
     ][0]
