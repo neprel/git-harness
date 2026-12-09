@@ -776,3 +776,107 @@ fullsuite/CI/watch; taskwork.
 [Exact verdict/evidence](../../../../probes/TASK-045-tolerant-native-fields/reviewer-timer-start-failure/ASSESSMENT.md).
 
 Manager/1 next timer-diagnostic hosted CI coordination authorized: exactdef9ae54/testedea5c7ff3/final5387P+163worker+142reviewer has no blocker; only four fixture/projection/test paths, product112unchanged8f765. Current old timer5 cause/admission unproved; capture readable parent/child slug and fixed reason before cleanup, no product/budget/default/retry/identity change. Manager takes metadata-only index window for verified68names/21060582/3044415bytes plus this record; preserve original rawlog/patch formatting, authoredMarkdown check only, commit must succeed before normalmainpush. All prior runs terminal/noactivewatch; authorize one normalexistingCI push with latest clients/all13gates/bothcyclelogs, no duplicate dispatch/Release/tag/publication/ownerNative. Reviewer solewatch after actualhead assignment. Taskwork until actualcause/resolution, stablegates and formal finalreview.
+
+Manager/1 actual readable-timer-diagnostic CI48301517367 in_progress: normal main push5b9579af→e0a392c5b980bcb210d58e525f7b88afb2e9485d succeeded after exact68 metadata commit; https://github.com/neprel/git-harness/actions/runs/48301517367 , exact push head confirmed. Source439revieweddef9ae54/mapea5c7ff3, product112unchanged8f765. Reviewer sole standard watcher; inspect actual parent/child slug+reason if timer5 repeats, no numeric-only explanation or admission inference, original13gates/bothdiagnosticlogs. No source/metadata push/new timeout/retry/Release whileactive. Taskwork, historical cause remainsunproved until actualdata.
+
+Manager/1 owner status check found CI48301517367 completedSUCCESS via actual GitHub API, not current old watcher checkpoint. Reviewer activated to finish original22artifact/exacthead/timer-case/bothlogs assessment and close prior watch session, no new watcher/CI yet. Corrected diagnostic candidate first current success is not a reproduced historical timer fix or stability proof; subsequent same-code repeat remains owner-requested after qualified first verdict. No source/push/worker retry or release action.
+
+
+## Independent hosted review — CI 48301517367 / reviewer/1
+
+PASS this exact run: final GitHub API completedSUCCESS/all13jobs, head
+e0a392c5b980bcb210d58e525f7b88afb2e9485d; sole standard watch56604 CLOSEDexit0.
+All12bundles/22originalJSON verified0F/E/skip/nativeexit0, all439Git+disk match
+revieweddef9ae54/mapea5c7ff3, LICENSE preserved. BothOSall5+cycleP; MacClaude3P
+including Channels/originaltimer success assertion. No timer failure observation:
+historicalexit5reason/admission stillUNPROVED, no causefix inferred. BOTHactual
+cyclelogs decoded/hashed/inspected captured24276B/source+textSHA20ea/redactedfalse,
+336lines44distinct expected5adapter/privacy/projectionwarnings/noerrors/escapes.
+PortableLinux5375each/Mac5387each/branch85.7596052–85.812478%; actualclients
+0.175.0/2.1.337/2.5.0/1.8.0/1.5.27, comparablepin/Node records unchanged765green.
+FIRSTcurrentcandidate success only; stable repeats/formalfinalreview pending,
+taskwork. Earlier failures/cancellation retain scopes. No reviewerproduct/index/
+Native/retry/CI/dispatch/cancel action; no activewatch.
+[Full verdict and original evidence](../../../../probes/TASK-045-tolerant-native-fields/hosted-review-48301517367/ASSESSMENT.md).
+
+Manager/1 same-code current stability repeat authorized: reviewer verified48301517367 firstcurrente0a392c5 success13/13/22JSON, MacClaudeChannels3P/timer and both actualcycle diagnosticlogs. Owner requested2–3successes; run ONE existing CI workflow_dispatch on SAMEremoteheade0a392c5b980bcb210d58e525f7b88afb2e9485d/source439def9/ea5c7ff3, previouswatch closed. No source/metadata push or client pin/newworkflow/timeout/guard change. Latest provisioning remains existing policy; record any actualversionchange. Historicaltimer5reason/admission remainsunproved, no failure reason can be reconstructed from passingrun. Taskwork until second result/formal independentacceptance; no Release/publication.
+
+Manager/1 actual current same-code stability repeat48315687286 queued: existing workflow_dispatch exactheade0a392c5b980bcb210d58e525f7b88afb2e9485d verified, https://github.com/neprel/git-harness/actions/runs/48315687286 . Secondsamecandidate after firstgreen48301517367, not an older765pass counted as repeat. Reviewer sole standard watcher, developer source/native/index/push hold. No duplicate dispatch or newtest/source/timeout/guard/Release. Taskwork until actualrepeat result/formal finalreview.
+
+Manager/1 current same-code stability repeat48315687286 first actual failure: reviewer GitHub API verified MacportablePython3.13 job148344355795 completedFAILURE, portable tests/sanitizedreport failed (not cancellation). Actual testcase/cause pending originalartifact/joblogs; other jobs continue, sole watcher remains active. No failedcase inference from aggregatecounts, no cancellation/new timeout/automaticretry/source change. Developer holds source/native/index/push; reviewer extracts actual portablefailure evidence as available without a duplicate monitor or remote workaround. Stability second success remains unconfirmed.
+
+Manager/1 actual portable-test fragility identified at test_opencode_missing.py: positive semantic local-HTTP test invokes ProbeRequest(native,1), an explicit one-second real-time budget. This survived earlier cleanup and is not a functional requirement for preserving activity after row absence. Within existing owner authorization to remove brittle timing assumptions, developer may correct this exact positive test after confirming real Budget/API chain: reuse existing standard/default operation budget (already imported DEFAULTS/duration), not another invented short test deadline, while retaining the real HTTP/absence/busy behavior and existing separately deterministic clock-driven expiration negatives. No product timeout/guard weakening, arbitrary retries/sleeps, implementation-mirroring stub or native run. If another concrete cause appears, report it separately; historical CI causality is not proved solely by locating1s. Record source-backed ordinary expiry control and focused corrected cases before sourcefreeze/review. Current repeat workflow continues sole watch; no newCI/push until exact reviewed correction and terminal disposition.
+
+Developer/1 AUTHORIZED exactONEtest budgetfragility fix FINAL: test_opencode_missing positiveimportcontext realHTTP probe now duration(DEFAULTS.timeout) alreadyimported/nearbyused, nothardcoded1. Same404/actualbusyFalseTrue/identityassert andnegativeexpiry/refusal controls; no product/default/Native/CI/guard/sleep/retry change. ConcreteAPI FakeClock vsouterWitness REALBudget mismatch confirmed; actualWitness+HTTP6nosleepfakeouter controls1/1.01→UNKNOWN,15/1.01→actualFalseTrue,15/15.01→UNKNOWN. OriginalCIinnercause/elapsedNOTexported, historicalcauseUNPROVED. Focusedentirefile35P0.89s; final5387P18Nativedeselected77warnings136.74s,total90.99%/branch85.77722946774762%,summary0F/E/skip;ruff345/map/collect18/whitespaceP.439sourcebc214adc359f5d8b9a1f120728267435aeed40d3ed17143232ab09c601e77161,1inventory02378dde953e2f4b817570572664b02f2f9c053915a685a8553fa6efd9b9596f,patch40fcb45520c17047f4ccce4823da226685dec0d928f775b036b72ab595a5dda0. Allother438/product112/Nativefixtures unchangeddef9/LICENSE/indexempty. Evidence opencode-probe-budget-implementation/RESULTS/REVIEW/checks/source/raw5387 +assessmentcontrol. RequestONEtestsourcewindow then independentreview; currentworkflowsolewatchunchanged/noNative/CI/push/staging/lifecycle. Taskwork.
+
+Manager/1 ONE-test SOURCE-only index window granted: works/tests/unit/test_opencode_missing.py only, inventory02378dde/tested439bc214adc/patch40fcb455/final5387P+35focused and six ordinary controlled outer-budget examples. Verified439disk/indexempty; all other438/product112 unchangeddef9. Preserve one-second failure/history and exact independent controls; no historical-cause assertion. Stage only this test, verify staged/result hash+names, source-onlycommit/439Git-disk match/releasewindow. No task/probe/product/spec/workflow/owner staging or Native/push/CI. Independent exact review while current483156 run finishes; no cancellation.
+
+
+## Independent same-candidate hosted repeat — CI 48315687286 / reviewer/1
+
+NOT READY acceptance: actualfinalAPI FAILURE/12jobsP1F/notcancel, exactsame
+heade0a392c5/source439def9/ea5c verifiedGit+disk/LICENSE. Watch97395 CLOSEDexit1,
+noactivewatch. Original12bundles/22JSONaggregate1F0Eskip/allNativeexit0. Concrete
+MacportablePython3.13 failure job148344355795: test_opencode_missing.py::
+test_import_context_probe_preserves_actual_activity_after_row_absence[False],
+line203 expectedavailableFalse actualNone/Activity.UNKNOWN/reason nativebackend
+orbindingisunverified. Officialrawjoblog5386P1F18deselected77warnings; original
+JSON5387tests1F/branch85.7772295. Underlyingexception/causeUNPROVED, no inferred
+deadline or relaxedguard. Sanitizedreportstepalsofailedasexpected. Linuxportable
+5375eachP/Mac3.11+3.12each5387P. BothOSall5+cycleP, MacClaude3P inclChannels/
+originaltimeroracle; nottimerfailure/historicaltimerreason/admissionstillunknown.
+BOTHactualcyclelogs24276B/SHA20ea/redactedfalse/336lines44distinct independently
+inspected expectedwarnings/noerrors/escapes; actualclients/pin/Nodeunchangedfirst
+483015. FirstcurrentrunPASS +thisrepeatFAIL is NOTrepeatedfullgatesuccess; taskwork.
+No reviewersource/index/Native/CIretry/cancel. Manager/developerdispositionpending.
+[Concrete failure, verdict and original evidence](../../../../probes/TASK-045-tolerant-native-fields/hosted-review-48315687286/ASSESSMENT.md).
+
+Manager/1 exact one-test review assignment:3cd4c49da9fddeb6cf674dabdb7ad5d116b8b8b7/tested439bc214adc/inventory02378dde, final5387P+35focused, six deterministic actual-Witness/localHTTP outer-clock controls. Verify only positive semantic ProbeRequest budget uses existingDEFAULTS.duration, all assertions/realHTTP and separate fakeclock expiry negatives preserved; product/Nativefixtures unchangeddef9. Reviewer current repeat483156 final confirms only this portable case failed; all native on BOTHOS includingChannels/timer/cycle/log passed again. No historical expiry cause claim from missing old exception. Focused exact-file/controls review only, no fullsuite/native. Developer additionally read-only checks analogous realHTTP+realouterBudget positive WitnessAdapter probes in test_opencode_cold/origin/witness for same leftover1s fragility (found exact calls139/264,187/198/363,167); distinguish legitimate fakeclock/negative budget checks, no broad replacement/implementation until concrete finding. Current old repeat terminal, no push until reviewed scoped correction and disposition.
+
+Developer/1 managerrequestedREADONLY narrowanalog audit: ONE exactsameclass leftover is test_opencode_origin.py187 positive saved=same/operation=probe inside test_enrolled_memory_read_and_activity_require_saved_exact_instance: importedserver() providesREALHTTPClient+API-onlyFakeClock, origin/read_context clients patchedtoactualclient, Witness REALBudget1 spansbusyHTTP/recheck andfinalbudget.remaining beforeFalse (keyviewdeadpath). Same structuralone-secondfragility; no historicalCIcauseclaim. Origin198 savedbirth/pid negatives rejectinstance BEFOREHTTP andexpectNone→leave. Origin363 activityClient.busy isDOUBLE/norealHTTP (realFS/modelledprocess outsidecategory)→nobroadchange. Cold139 positivecoldmissingservice +cold264 ended/revoked false/currentunknown cases usefileabsence/processviewbranch, NOTrealHTTP→separate/non-equivalent, nochange. Witness167 native_witness explicitlypatchesactivation.timeFakeClock and sockettimeoutsNone;1 islogicalclock, notrealwallfragility→leave. No source/test/Native/CI/push/index change fromaudit; requestmanagerdisposition ONLYoriginpositive ifdesired, no blanketreplacement.
+
+
+## Independent exact positive-test budget review — reviewer/1
+
+NO BLOCKING LOCAL FINDING/READY nextmanagerCI, notclosure/historicalcaughtcausefix.
+Exact3cd4c49d/tested439bc214adc/exact1testpath verifiedGit+disk/LICENSE. Independent
+AST proves ONLYpositiveProbeRequest secondarg1→duration(DEFAULTS.timeout), same
+available is busy assertion/FalseTrue/actualHTTP/absence/activity, allother438/
+product112/Nativefixture/workflow/default/guard bytes unchangeddef9. Independent
+35P0.96s entirefile inclnegativebackend/origin/deadline/refusal; sixactualWitness+
+HTTP existingFakeClockcontrols bothbusy:1/elapsed1.01→UNKNOWN,standard15/1.01→
+exactFalseTrue,standard15/15.01→UNKNOWN; allactual4HTTPrequests/busy/APIclock0
+verified/no sleeps/Native. Original5387+35XML0F/E/skip parsed, branch85.7772295
+verified/reused. No relaxedassertion/retry/newdefault/productchange. Historical
+483156 caught exception remainsUNPROVED, separatetimer5cause/admission unchanged.
+Correctedcandidate hosted/stablegates pending; taskwork. No reviewersource/index/
+Native/fullsuite/CIaction.
+[Independent source and six-control evidence](../../../../probes/TASK-045-tolerant-native-fields/reviewer-opencode-probe-budget/ASSESSMENT.md).
+
+Manager/1 narrow analogous correction authorized after developer read-only finding: ONLY positive saved=same/operation=probe branch at test_opencode_origin.py187 shares the real localHTTP/fake inner API clock/real outer Witness Budget1 mechanism. Use existing standard/default budget for this positive semantic branch; leave changedPID/birth negative paths198 and nonHTTP/fakeclock cases unchanged. No blanket replacement, new test infrastructure or product/Nativefixture/timeouts/default changes. Focused original missing+origin files, reuse existing deterministic expiry evidence where same mechanism, final applicable ordinary regression on revised source and exactfreeze/review before push. Preserve first one-test candidate evidence and original CI failure; structural fragility correction is not a claim of the unexported historical exception.
+
+
+Developer/1 final authorized adjacent origin-only correction verified:82focusedP10.04s; full5387P/18Native deselected/77warnings130.19s,0F/E/skip,branch85.77722946774762%. Ruff345/map/Nativecollection18 passed;439sourceb9f8e499 exactdisk, ONEpathinventoryd955f158,patche4645807; LICENSE preserved,indexempty. Onlypositive saved=same probe standardbudget+2imports; changedinstance negatives andother438/product112/Nativefixtures unchanged3cd/def9. No historicalcaughtcauseclaim. Exact newsource window/review pending; noNative/push/CI. [Final original evidence](../../../../probes/TASK-045-tolerant-native-fields/opencode-origin-budget-implementation/RESULTS.md).
+
+Manager/1 origin-only SOURCE index window GRANTED: works/tests/unit/test_opencode_origin.py only, inventoryd955f158/tested439b9f8e499/patche4645807, final5387P/82focused and AST only positive budget argument+two standard imports. Verified439disk/indexempty; allother438/product112/Native unchanged3cd/def9. Stage only this test, verify staged/result names+hashes, source-onlycommit/all439Git+disk/releasewindow. No task/probe/product/spec/workflow/owner staging or Native/push/CI. Prior3cd exactreview accepted; original origin negative/fakeclock/nonHTTP branches untouched. No additional research/check repeat absent concrete concern; route tiny delta review promptly.
+
+Manager/1 final origin delta review assignment: exact67f75403b257ec3da9a85539bb704c593d0d3540/tested439b9f8e499/oneoriginpathd955f158, final5387P+82focused. Prior3cd one-test review already accepted. Review only extra origin positive saved=same/probe argument+two standard imports versus3cd; realHTTP/defaultbudget consistent with acceptedmissing correction, changedPID/birth negatives and fakeclock/nonHTTPbranches unchanged. AST/source allother438 unchanged; product112/Nativefixtures untoucheddef9. Reuse previous six deterministic clock controls and fullworker, focusedexistingorigin file only absent concern, no broad rerun/new research/Native. Record nextCI readiness or concrete finding promptly. Final evidence metadata may be consolidated after next result; do not block approved CI solely on a redundant raw-log inventory freeze. Preserve all raw evidence locally and review records/history.
+
+
+## Independent origin positive-budget delta review — reviewer/1
+
+NO BLOCKING LOCAL FINDING/READY nextmanagerCI, notclosure/historicalcausefix.
+Exact67f75403/tested439b9f8e499/exact1originpath Git+diskverified/LICENSE. Independent
+wholemoduleAST exactly2normalimports+ONEpositive saved=same/operationprobe
+arg1→duration(DEFAULTS.timeout); sameFalseassertion/HTTP/context/exactidentity.
+NegativePID/birthrequest1/None/noHTTP and allotherAST/fakeclock/nonHTTPunchanged.
+Other438/product112/Nativefixture/workflow/default/guard unchanged3cd/def9.
+Independentorigin47P0.42s includesall6samebirthPID/readprobe andexistingrefusals;
+workeroriginal5387+82XML0F/E/skip/branch85.7772295 independentlyverified/reused.
+Prior3cdmissingreview/sixactualWitnessHTTPclockcontrols reused, expiryretained.
+No newtests/retry/sleep/blanketreplacement/productchange. Historical483156caught
+exception/timer5cause/admissionremainUNPROVED; correctedcandidatehosted/stable
+qualificationpending/taskwork. No reviewerproduct/index/Native/fullsuite/CI.
+[Exact delta verdict and evidence](../../../../probes/TASK-045-tolerant-native-fields/reviewer-opencode-origin-budget/ASSESSMENT.md).
+
+Manager/1 next corrected-test hostedCI authorized: both3cd4c49d and67f75403 independent reviews have no blockers, final439b9f8e499/5387P+82worker/35+47independent and sixactualHTTPclockcontrols. These change only two positive semantic test budgets from hardcoded1s to existingstandardduration; product112/Native/workflow/default/negativeexpiry/guards unchangeddef9. Previoussamee0repeat483156failed only Mac3.13test203; allNativebothOS/cycle/logs passed again. Historicalcaught exceptioncause stillunproved; demonstrated timingfragility corrected. Manager commits this coordination and the two concise independentassessment records, leaving all raworiginal evidence intactlocally for consolidatedfinalreview; no redundantmetadatafreeze blocksCI. On successful exactmetadata commit normal fastforwardmainpush including both sourcecommits, existinglatest13gates/bothlogs, no duplicate dispatch/Release/tag/publication. Reviewer solewatch afteractualrun; taskwork until correctedhosted/stability and formalreview.
