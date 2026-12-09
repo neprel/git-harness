@@ -458,7 +458,7 @@ def channel_failure_facts(path):
         value = _channel_tag(tags[0].decode().removesuffix("\n"))
         if value is None:
             return facts
-        facts.update({"channel_failure_" + key: value[key] for key in schema})
+        facts.update({"channel_failure_" + key: value.get(key) for key in schema})
         facts["channel_capture_status"] = "tag-found"
         return facts
     except FileNotFoundError:

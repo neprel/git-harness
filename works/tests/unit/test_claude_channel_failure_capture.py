@@ -144,6 +144,7 @@ def test_exact_single_private_snapshot_and_existing_public_projection(monkeypatc
         "channel_capture_status": "tag-found",
         "channel_helper_lines": [tag().decode().rstrip("\n")],
     }
+
     report = {"result": "failed", "controller": {"failure_observation": value}}
     public = record_failure(tmp_path / "case", "claude-channels", report)
     row = fact()
@@ -152,6 +153,21 @@ def test_exact_single_private_snapshot_and_existing_public_projection(monkeypatc
     projected = json.loads(emit(monkeypatch, [row]))["native_failure_facts"][0]["observation"]
     assert all(projected[key] == number for key, number in value.items())
     assert "PRIVATE" not in json.dumps(public) and str(tmp_path) not in json.dumps(projected)
+
+
+@pytest.mark.parametrize("frames", [None, [[10, 191], [1, 120]]])
+def test_valid_legacy_tag_keeps_new_optional_previous_site_unknown(tmp_path, frames):
+    legacy = {key: value for key, value in VALUE.items() if key not in {"last_file", "last_line"}}
+    if frames is not None:
+        legacy["frames"] = frames
+    path = tmp_path / "mcp-helper.stderr"
+    path.write_bytes(tag(legacy))
+    facts = failure_projection.channel_failure_facts(path)
+    assert facts["channel_capture_status"] == "tag-found"
+    assert facts["channel_failure_phase"] == 4 and facts["channel_failure_site"] == 8
+    assert facts["channel_failure_last_file"] is None
+    assert facts["channel_failure_last_line"] is None
+    assert json.loads(facts["channel_helper_lines"][0].removeprefix(PREFIX.decode())) == legacy
 
 
 @pytest.mark.parametrize(

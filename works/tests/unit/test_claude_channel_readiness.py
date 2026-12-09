@@ -38,6 +38,176 @@ def fixture(tmp_path, monkeypatch):
     return case, native, result
 
 
+@pytest.mark.parametrize("phase,site", [(1, 1), (2, 4), (3, 5), (4, 8), (5, 9), (6, 10)])
+def test_existing_wait_observes_complete_final_helper_tag_without_another_probe_or_input(
+    tmp_path, monkeypatch, phase, site
+):
+    from tests.unit.test_claude_channel_failure_capture import VALUE, tag
+
+    monkeypatch.setattr(module.sys, "platform", "darwin")
+    case, native, _ = fixture(tmp_path, monkeypatch)
+    case.report["failure_observation"] = {"channel_http_settings_absent": 2}
+    (tmp_path / "mcp-helper.stderr").write_bytes(tag({**VALUE, "phase": phase, "site": site}))
+    case.core = Mock(side_effect=AssertionError("no additional command"))
+    with pytest.raises(RuntimeError, match="MCP helper reported a final failure"):
+        case.wait_ready(native)
+    facts = case.report["failure_observation"]
+    assert facts["channel_capture_status"] == "tag-found"
+    assert facts["channel_failure_phase"] == phase and facts["channel_failure_site"] == site
+    assert facts["channel_http_settings_absent"] == 2
+    case.core.assert_not_called()
+    case.view.pump.assert_not_called()
+    assert case.report["actions"] == []
+
+
+@pytest.mark.parametrize(
+    "kind",
+    [
+        "missing",
+        "empty",
+        "partial",
+        "duplicate",
+        "malformed",
+        "unknown",
+        "wrong-site",
+        "warning",
+        "symlink",
+        "directory",
+        "fifo",
+        "oversize",
+    ],
+)
+def test_unknown_capture_does_not_replace_legitimate_unknown_busy_idle(tmp_path, monkeypatch, kind):
+    import os
+
+    from tests.unit.test_claude_channel_failure_capture import VALUE, tag
+
+    monkeypatch.setattr(module.sys, "platform", "darwin")
+    path = tmp_path / "mcp-helper.stderr"
+    if kind == "empty":
+        path.write_bytes(b"")
+    elif kind == "partial":
+        path.write_bytes(tag()[:-1])
+    elif kind == "duplicate":
+        path.write_bytes(tag() + tag())
+    elif kind == "malformed":
+        path.write_text("git-harness: Claude channel failure {bad}\n")
+    elif kind == "unknown":
+        path.write_bytes(tag({**VALUE, "phase": None, "type": None}))
+    elif kind == "wrong-site":
+        path.write_bytes(tag({**VALUE, "phase": 4, "site": 9}))
+    elif kind == "warning":
+        path.write_text("git-harness: Claude channel parent/publication is unverified\n")
+    elif kind == "symlink":
+        source = tmp_path / "other"
+        source.write_bytes(tag())
+        path.symlink_to(source)
+    elif kind == "directory":
+        path.mkdir()
+    elif kind == "fifo":
+        os.mkfifo(path)
+    elif kind == "oversize":
+        path.write_bytes(b"x" * (1024 * 1024 + 1))
+    case, native, result = fixture(tmp_path, monkeypatch)
+    case.core = Mock(side_effect=[result(None, "unknown", 5), result(True, "busy"), result()])
+    case.wait_ready(native)
+    assert case.core.call_count == case.view.pump.call_count == 3
+    assert "channel_capture_status" not in case.report.get("failure_observation", {})
+
+
+def test_existing_mock_marker_has_precedence_over_helper_read(tmp_path, monkeypatch):
+    monkeypatch.setattr(module.sys, "platform", "darwin")
+    read = Mock(side_effect=AssertionError("must not read after mock rejection"))
+    monkeypatch.setattr(module, "channel_failure_facts", read)
+    case, native, _ = fixture(tmp_path, monkeypatch)
+    (tmp_path / "unexpected-request").touch()
+    with pytest.raises(RuntimeError, match="fixed fixture rejected unexpected request"):
+        case.wait_ready(native)
+    read.assert_not_called()
+    case.view.pump.assert_not_called()
+
+
+@pytest.mark.parametrize("error", [OSError("unreadable"), RecursionError("malformed")])
+def test_unavailable_capture_read_does_not_mask_readiness_or_change_operation_maximum(
+    tmp_path, monkeypatch, error
+):
+    monkeypatch.setattr(module.sys, "platform", "darwin")
+    read = Mock(side_effect=error)
+    monkeypatch.setattr(module, "channel_failure_facts", read)
+    case, native, result = fixture(tmp_path, monkeypatch)
+    assert case.remaining(7) == 7
+    case.core = Mock(return_value=result())
+    case.wait_ready(native)
+    assert read.call_count == 2 and case.core.call_count == case.view.pump.call_count == 1
+
+
+def test_no_linux_capture_or_new_reader_outside_mac_fixture(tmp_path, monkeypatch):
+    monkeypatch.setattr(module.sys, "platform", "linux")
+    read = Mock(side_effect=AssertionError("no Mac capture on Linux"))
+    monkeypatch.setattr(module, "channel_failure_facts", read)
+    case, _, _ = fixture(tmp_path, monkeypatch)
+    assert case.remaining(3) == 3
+    read.assert_not_called()
+
+
+def test_actual_onboarding_terminal_event_runs_original_failure_save_and_cleanup(
+    tmp_path, monkeypatch
+):
+    import git_harness
+    from tests.unit.test_claude_channel_failure_capture import tag
+
+    root = tmp_path / "native"
+    work, output, package = (
+        root / "work",
+        tmp_path / "output",
+        tmp_path / "site-packages/git_harness",
+    )
+    for path in (work, output, package, root / "home", root / "profile"):
+        path.mkdir(parents=True)
+    monkeypatch.chdir(work)
+    monkeypatch.setattr(module, "ROOT", root)
+    monkeypatch.setattr(module, "TARGET", work / "selected/channel.json")
+    monkeypatch.setattr(module.sys, "platform", "darwin")
+    monkeypatch.setattr(module.platform, "machine", lambda: "x86_64")
+    monkeypatch.setattr(git_harness, "__file__", str(package / "__init__.py"))
+    monkeypatch.setattr(module, "verify_client", Mock())
+    monkeypatch.setattr(module, "metadata_facts", lambda *args: {})
+    monkeypatch.setenv("HOME", str(root / "home"))
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(root / "profile"))
+    for name in ("TMUX", "TMUX_PANE", "_GIT_HARNESS_CLAUDE_REGISTRATION"):
+        monkeypatch.delenv(name, raising=False)
+    client = tmp_path / "unused-client"
+    (output / "current-runtime.json").write_text("{}")
+    (output / "current-client.json").write_text(json.dumps({"executable": str(client)}))
+    (output / "mcp-helper.stderr").write_bytes(tag())
+    view = SimpleNamespace(
+        status=None,
+        pid=42,
+        birth=1,
+        output=b"",
+        pump=Mock(),
+        screen=lambda: "",
+        close=Mock(return_value=True),
+    )
+    monkeypatch.setattr(module, "View", Mock(return_value=view))
+    case = module.Scenario(output, str(client))
+    observer_close = Mock()
+    case.timer_exit = SimpleNamespace(close=observer_close)
+    with pytest.raises(RuntimeError, match="MCP helper reported a final failure"):
+        case.run()
+    recorded = json.loads((output / "controller.json").read_text())
+    assert recorded["result"] == "failed"
+    assert recorded["error_type"] == "RuntimeError"
+    assert recorded["failure_observation"]["channel_capture_status"] == "tag-found"
+    assert recorded["failure_observation"]["channel_failure_phase"] == 4
+    assert (output / "release-main").exists() and recorded["forced_fixture_cleanup"] is True
+    assert (output / "terminal.bin").read_bytes() == b""
+    observer_close.assert_called_once()
+    view.close.assert_called_once()
+    view.pump.assert_not_called()
+    assert recorded["actions"] == []
+
+
 def test_actual_channel_probe_can_be_initially_unknown_then_idle(monkeypatch):
     native = SimpleNamespace(endpoints={"url": "controlled"})
     monkeypatch.setattr(channel, "verify", lambda *args: (None, None, None))

@@ -34,6 +34,7 @@ from git_harness.session import Target, native_session, read_registration, regis
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from tests.native.claude.channel_fixture import BUSY, FIXED, ROOT, SID, TARGET, TEXT  # noqa: E402
 from tests.native.claude.failure_projection import (  # noqa: E402
+    channel_failure_facts,
     frame_facts,
     metadata_facts,
     observe,
@@ -415,6 +416,26 @@ class Scenario:
     def remaining(self, maximum=15):
         if self.output.joinpath("unexpected-request").exists():
             raise RuntimeError("fixed fixture rejected unexpected request")
+        failure = None
+        if sys.platform == "darwin":
+            # Observe the existing private capture at this tick, not elapsed time.
+            with suppress(Exception):
+                facts = channel_failure_facts(self.output / "mcp-helper.stderr")
+                phase = facts.get("channel_failure_phase")
+                site = facts.get("channel_failure_site")
+                kind = facts.get("channel_failure_type")
+                final_sites = {1: (1, 2), 2: (3, 4), 3: (5, 6), 4: (7, 8), 5: (9,), 6: (10,)}
+                if (
+                    facts.get("channel_capture_status") == "tag-found"
+                    and phase in final_sites
+                    and site in final_sites[phase]
+                    and type(kind) is int
+                    and 1 <= kind <= 8
+                ):
+                    failure = facts
+        if failure is not None:
+            self.report.setdefault("failure_observation", {}).update(failure)
+            raise RuntimeError("Claude MCP helper reported a final failure")
         return maximum
 
     def wait(self, predicate):
