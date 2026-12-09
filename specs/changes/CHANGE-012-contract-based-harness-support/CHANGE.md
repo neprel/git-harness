@@ -6,6 +6,8 @@ base_revision: 533d86938ac2e8a2869eb1b3ab9dddb941b108f6
 approved_revision: 6180aaa78cae2ad2b0135ff204ce4529492b7a07
 amendment_status: approved
 amendment_approved_revision: 200f9b8b10ca34cb05fca487a56d088f13472127
+interactive_diagnostics_status: draft
+interactive_diagnostics_base_revision: 4a83f3409950ae08c52ee48fcc448c32ca9d59ac
 amendment_base_revision: 4e41671bb99e157e052435dd4475f8a8009fb2d2
 ---
 
@@ -188,3 +190,43 @@ warning-only skip. TASK-045 implements and independently verifies this approved
 amendment. Original TASK-041..044 approvals/closure and hosted CI remain their
 original exact-scope evidence, not acceptance of the new implementation.
 No new dependency/framework/transport or package publication is authorized.
+
+## Proposed amendment: interactive diagnostic file, 2026-12-09
+
+Owner confirmed the discovery scope: Git Harness warnings during the open native
+TUI go to an accessible diagnostic file; ordinary CLI commands retain stderr.
+Goal: preserve diagnostics without painting over native input. The local original
+cycle twice recorded a Codex warning at the Claude empty-input guard. The corrected
+DSR responder did not resolve this separate boundary. Actual last-run PTY bytes
+contain no cursor query and include a warning after the Claude header; the exact
+emitter and historical/hosted cause remain unproved. The source has a legitimate
+separately executed Claude supervisor warning path that outer-only capture cannot
+cover. See [boundary assessment](../../../probes/TASK-045-tolerant-native-fields/reviewer-core-stderr-boundary/EXEC-HELPER-QUALIFICATION.md)
+and [read-only design](../../../probes/TASK-045-tolerant-native-fields/DIAGNOSTIC-FILE-DESIGN.md).
+
+Confirmed discovery authorizes planning, not this draft's implementation. Complete
+replacement deltas are limited to FEATURE-003 R6 and FEATURE-011 R7; the other seven
+artifacts and earlier approval revisions remain unchanged. Current contracts and
+archived changes are untouched. No new artifact/change ID, dependency, transport,
+public option, environment variable, logger service or lifecycle process is added.
+
+The proposed file is the resolved target's existing runtime directory plus
+`diagnostics.log`, append-only with existing private-file permissions. Document
+its deterministic path; no extra command or runtime announcement is required.
+Core and the owned Claude helper establish their own Python stderr contexts,
+without changing guarded helper argv or native fd2. Other CLI commands retain
+stderr; native output and canonical history stay unchanged.
+
+The concrete failure policy is part of this proposal for owner approval: opening
+fails the command with status1 before starting Native; a later write/flush failure
+is reported after original native lifetime/cleanup, preserving any nonzero status
+or using1, without throwing from warnings into decoding/admission, fallback TUI
+output, forced native termination, retries or memory-log infrastructure. This is
+a command diagnostic failure, not a native client failure or timeout.
+
+Verification uses ordinary file/PTY controls and existing native selections/cycle,
+with captured diagnostics retained/reviewed and all original functional assertions.
+TASK-045 remains work; its partial outer-only fixture patch is not this product
+implementation and cannot establish complete coverage. Independently verify these
+exact deltas, obtain final owner approval, then update its implementation scope.
+Earlier source/R1/R2/DSR approvals retain their original scopes.

@@ -307,6 +307,33 @@ existing console/log output identifying the harness, operation and affected fiel
 without dumping field values, message content or credentials. Diagnostic native
 release metadata is one example of nonessential data.
 
+For an interactive `run` (including resume), Git Harness MUST append its Python
+warnings and diagnostic stderr to `target.runtime_directory / "diagnostics.log"`
+while preparing and owning the native TUI. Compute the directory from the already
+resolved registration target, including configured directory/file names and an
+explicit registration-file path. Document this path. Keep the file readable
+during and after the run; append without truncating earlier diagnostics. Use the
+existing private runtime-directory/file permissions. No new CLI option,
+environment variable, logging service, rotation or retention mechanism is added.
+
+Apply this Python diagnostic boundary in Core and the separately executed Claude
+owned-launch helper. Preserve guarded entry/arguments and all ownership checks.
+Do not redirect OS fd2 or native stdin/stdout/stderr, change terminal behavior,
+filter diagnostics or weaken input/readiness assertions. `run --print` and other
+ordinary CLI commands keep their existing stderr behavior. The file does not
+become canonical conversation history.
+
+Open the diagnostic file before preparation and before the helper starts its
+native child. If it cannot be opened, report a clear command-scoped error naming
+the path through existing stderr handling, return failure1 and do not start that
+native child. A write/flush failure during the native lifetime MUST NOT escape
+from a warning into decoding/probe/admission logic, inject fallback text into the
+active TUI, or stop the native session. Remember the I/O failure without buffering
+or retry infrastructure; after the original native lifetime and cleanup end,
+report the diagnostic-file failure through the existing command-error route.
+Preserve an existing nonzero command status; otherwise return failure1 rather
+than success. Preserve history/cleanup errors and original ownership semantics.
+
 A field is essential only when the requested operation cannot determine its
 recipient, perform its action or interpret/preserve its required data without it.
 When such data is missing or unusable and no already supported verified source

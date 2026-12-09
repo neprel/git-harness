@@ -73,6 +73,21 @@ recipient/admission behavior. Assert required functional content rather than
 complete equality to an old native payload merely for metadata shape. Reuse
 existing warning/error output; no compatibility registry or new logging service.
 
+For interactive diagnostic capture under FEATURE-003 R6, verify the same file
+from Core and its owned Claude helper with default/custom registration directory
+and filename settings and an explicit file target. Verify append preservation,
+readability and documented location; ordinary CLI stderr remains unchanged.
+Use ordinary subprocess/PTY controls to prove Python diagnostics reach the file
+while native/direct-child fd2 remains the original terminal and guarded invocation
+checks remain intact. Verify opening failure prevents native spawn and mid-run
+write/flush failure preserves native lifetime/cleanup, reports only after native
+exit and prevents a false successful command status. Reuse the existing native
+adapter selections and single shared cycle with their original inputs, predicates,
+context/prefix/no-op/exit/ownership/quota/audit assertions. Retain and independently
+inspect captured diagnostic files; a clean TUI screen alone is not success proof.
+Do not claim this captured-cycle evidence proves unwrapped mixed-stream display
+behavior or the cause of earlier hosted runs.
+
 Optional local smoke tests may use installed OpenCode and Pi on macOS and an explicitly configured local model. Run them only on request, with no cloud fallback. They are not required for CI or release and must not access the user's real history. No test may spend paid inference tokens.
 
 Owner clarification: in the controlled macOS Claude normal-End test, the original
