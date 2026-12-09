@@ -174,7 +174,11 @@ def test_enabled_switch_uses_shared_sync_and_verified_returned_id(context, capsy
     assert data["harness"] == "beta" and data["alpha"]["session_id"] == "A"
     assert data["beta"]["session_id"] == imported
     assert a.data("A")["records"][0]["content"]["text"] == "synthetic portable context"
-    assert "prior contents to its provider" in capsys.readouterr().err
+    assert (
+        "prior contents to its provider"
+        in (target.runtime_directory / "diagnostics.log").read_text()
+    )
+    assert "prior contents to its provider" not in capsys.readouterr().err
 
 
 def test_print_migration_and_failed_migration_do_not_launch_fresh(context, workspace, capsys):
@@ -257,7 +261,10 @@ def test_missing_integration_warns_once_without_bounding_child_lifetime(context,
     target, a, _ = context
     a.settings.update(init=False, duration=0.25, exit=19)
     assert invoke(target, "--harness", "alpha", "--timeout", "10ms") == 19
-    assert capsys.readouterr().err.count("native integration did not confirm init") == 1
+    assert (target.runtime_directory / "diagnostics.log").read_text().count(
+        "native integration did not confirm init"
+    ) == 1
+    assert "native integration did not confirm init" not in capsys.readouterr().err
     assert not target.path.exists()
     assert not (target.runtime_directory / "launch.json").exists()
 

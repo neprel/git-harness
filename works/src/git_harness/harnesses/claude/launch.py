@@ -6,7 +6,8 @@ import sys
 import uuid
 
 from ...defaults import Environment
-from ...errors import GitHarnessError
+from ...diagnostics import DiagnosticFileError, run_with_diagnostics
+from ...errors import ExitCode, GitHarnessError
 from ...history import HistoryConflict, HistoryStore, SourceIdentity
 from ...invocation import GUARD, installed_invocation
 from ...session import NativeSession, Target, retained_native_sessions
@@ -106,16 +107,23 @@ def main(argv=None):
         from .. import HARNESSES
 
         adapters = HARNESSES
-        return supervisor.supervise(
-            Target(target, cwd),
-            cwd,
-            os.environ,
-            client,
-            sid,
-            args[4] == "resume",
-            adapters["claude"],
-            adapters,
+        selected = Target(target, cwd)
+        return run_with_diagnostics(
+            selected,
+            lambda: supervisor.supervise(
+                selected,
+                cwd,
+                os.environ,
+                client,
+                sid,
+                args[4] == "resume",
+                adapters["claude"],
+                adapters,
+            ),
         )
+    except DiagnosticFileError as error:
+        print(f"{error.code}: {error}", file=sys.stderr)
+        return ExitCode.FAILURE
     except (OSError, ValueError, supervisor.OwnedUnknown, GitHarnessError):
         print("git-harness: Claude owned launch is unverified", file=sys.stderr)
         return 1

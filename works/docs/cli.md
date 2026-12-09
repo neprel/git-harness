@@ -235,6 +235,21 @@ the correct context before switching. Saved-context failure never silently start
 fresh. Actual launch uses argument arrays and preserves user configuration/trust.
 Owned integrations attempt enabled-history final sync and original-worker cleanup.
 
+Interactive runs append Git Harness Python warnings and diagnostics to
+`<registration-parent>/.<registration-filename>.runtime/diagnostics.log`.
+The path uses the resolved target, including `GIT_HARNESS_DIR`,
+`GIT_HARNESS_FILE` and explicit registration-file paths. For the default layout,
+read `.harness/.agent.json.runtime/diagnostics.log`; for `.sessions/cycle.json`,
+read `.sessions/.cycle.json.runtime/diagnostics.log`. Core and the owned Claude
+helper use the same private file. Native terminal I/O stays unchanged.
+`run --print` and other ordinary CLI commands still warn on stderr.
+
+If the file cannot open, run returns 1 before starting Native. Write or flush
+failure after opening does not interrupt preparation, Native or original cleanup.
+It is reported on stderr at command completion, preserving any nonzero status
+or returning 1 instead of success. The file remains readable during and after
+the run and appends without rotation or truncation; it is not conversation history.
+
 Print mode shows `cwd:` and shell-quoted argv for a concrete plan; a pending
 migration instead lists materialization/launch steps without inventing a native
 ID. It can refuse a cold read that would initialize native state. Real run may

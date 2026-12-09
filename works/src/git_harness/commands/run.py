@@ -6,6 +6,7 @@ import sys
 from argparse import ArgumentParser, Namespace
 
 from ..defaults import DEFAULTS
+from ..diagnostics import run_with_diagnostics
 from ..errors import ExitCode
 from ..harnesses import HARNESSES, harness_names
 from ..history import HistoryStore
@@ -64,6 +65,9 @@ class RunCommand:
                 print(f"cwd: {prepared.plan.cwd}")
                 print(shlex.join(prepared.plan.argv))
             return ExitCode.SUCCESS
-        return interactive(
-            target, store, HARNESSES, environment, args.harness, args.timeout, warning=warning
+        return run_with_diagnostics(
+            target,
+            lambda: interactive(
+                target, store, HARNESSES, environment, args.harness, args.timeout, warning=warning
+            ),
         )

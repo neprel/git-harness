@@ -519,9 +519,7 @@ def atomic_json(path: Path, data: dict) -> None:
         Path(name).unlink(missing_ok=True)
 
 
-@contextmanager
-def mutation_lock(target: Target, timeout: float) -> Iterator[None]:
-    """OS lock releases on process death; no stale PID can remove a live lock."""
+def _runtime_directory(target: Target) -> Path:
     folder = target.runtime_directory
     folder.mkdir(parents=True, exist_ok=True, mode=0o700)
     ignore = folder / ".gitignore"
@@ -532,6 +530,13 @@ def mutation_lock(target: Target, timeout: float) -> Iterator[None]:
     else:
         with os.fdopen(descriptor, "w") as stream:
             stream.write("*\n")
+    return folder
+
+
+@contextmanager
+def mutation_lock(target: Target, timeout: float) -> Iterator[None]:
+    """OS lock releases on process death; no stale PID can remove a live lock."""
+    folder = _runtime_directory(target)
     descriptor = os.open(folder / "mutation.lock", os.O_RDWR | os.O_CREAT, 0o600)
     deadline = time.monotonic() + timeout
     locked = False

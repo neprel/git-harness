@@ -1,0 +1,161 @@
+"""Interactive diagnostic I/O never changes the owned operation's lifetime."""
+
+import sys
+
+import pytest
+
+from git_harness import diagnostics
+from git_harness.defaults import Environment
+from git_harness.errors import ExitCode, GitHarnessError
+from git_harness.session import Target, resolve_target
+
+pytestmark = pytest.mark.unit
+
+
+@pytest.mark.parametrize(
+    "directory,filename,explicit",
+    [
+        (".harness", "agent.json", False),
+        ("custom", "worker.json", False),
+        ("custom", "worker.json", True),
+    ],
+)
+def test_target_derived_file_is_private_readable_and_append_only(
+    tmp_path, capsys, directory, filename, explicit
+):
+    env = Environment.from_environ({"GIT_HARNESS_DIR": directory, "GIT_HARNESS_FILE": filename})
+    value = str(tmp_path)
+    if explicit:
+        (tmp_path / "selected").mkdir()
+        value = str(tmp_path / "selected" / "chosen.json")
+    target = resolve_target(value, tmp_path, env, create=True)
+    path = target.runtime_directory / "diagnostics.log"
+
+    def operation():
+        print("warning: first 世界", file=sys.stderr)
+        assert "warning: first 世界" in path.read_text()
+        return 0
+
+    assert diagnostics.run_with_diagnostics(target, operation) == 0
+    assert (
+        diagnostics.run_with_diagnostics(
+            target, lambda: print("warning: second", file=sys.stderr) or 0
+        )
+        == 0
+    )
+    assert path.read_text() == "warning: first 世界\nwarning: second\n"
+    assert path.stat().st_mode & 0o777 == 0o600
+    assert target.runtime_directory.stat().st_mode & 0o777 == 0o700
+    assert (target.runtime_directory / ".gitignore").read_text() == "*\n"
+    assert not capsys.readouterr().err
+    print("ordinary stderr", file=sys.stderr)
+    assert capsys.readouterr().err == "ordinary stderr\n"
+
+
+def test_open_failure_names_path_and_prevents_operation(tmp_path):
+    target = Target(tmp_path / "agent.json", tmp_path)
+    path = target.runtime_directory / "diagnostics.log"
+    path.mkdir(parents=True)
+    with pytest.raises(diagnostics.DiagnosticFileError, match=str(path)) as error:
+        diagnostics.run_with_diagnostics(target, lambda: pytest.fail("must not start"))
+    assert error.value.exit_code == 1
+
+
+class FailingFile:
+    def __init__(self, file, stage, failure):
+        self.file, self.stage, self.failure = file, stage, failure
+
+    def __getattr__(self, name):
+        return getattr(self.file, name)
+
+    def write(self, text):
+        if self.stage[0] == self.failure:
+            raise OSError("synthetic diagnostic write failure")
+        return self.file.write(text)
+
+    def flush(self):
+        if self.failure == "final-flush":
+            raise OSError("synthetic diagnostic flush failure")
+        self.file.flush()
+
+    def close(self):
+        self.file.close()
+        if self.failure == "close":
+            raise OSError("synthetic final close/flush failure")
+
+
+@pytest.mark.parametrize("failure", ["prepare", "native", "cleanup", "final-flush", "close"])
+@pytest.mark.parametrize("status", [0, 7])
+def test_all_post_open_failures_defer_without_changing_operation_or_cleanup(
+    tmp_path, monkeypatch, capsys, failure, status
+):
+    target = Target(tmp_path / "agent.json", tmp_path)
+    stage, events = ["prepare"], []
+    original_stream = diagnostics._Stream
+    monkeypatch.setattr(
+        diagnostics, "_Stream", lambda file: original_stream(FailingFile(file, stage, failure))
+    )
+
+    def operation():
+        try:
+            events.append("prepare")
+            print("prepare warning", file=sys.stderr)
+            events.append("spawn")
+            stage[0] = "native"
+            print("native lifetime warning", file=sys.stderr)
+            assert capsys.readouterr().err == ""
+            events.append("native-exit")
+            return status
+        finally:
+            stage[0] = "cleanup"
+            print("cleanup warning", file=sys.stderr)
+            events.append("cleanup")
+
+    assert diagnostics.run_with_diagnostics(target, operation) == (status or 1)
+    assert events == ["prepare", "spawn", "native-exit", "cleanup"]
+    error = capsys.readouterr().err
+    assert "diagnostic file write or flush failed" in error
+    assert str(target.runtime_directory / "diagnostics.log") in error
+
+
+def test_diagnostic_loss_does_not_replace_other_pre_spawn_failure(tmp_path, monkeypatch, capsys):
+    target = Target(tmp_path / "agent.json", tmp_path)
+    original_stream = diagnostics._Stream
+    monkeypatch.setattr(
+        diagnostics,
+        "_Stream",
+        lambda file: original_stream(FailingFile(file, ["prepare"], "prepare")),
+    )
+    original = GitHarnessError("original_conflict", "original failure", ExitCode.CONFLICT)
+    events = []
+
+    def operation():
+        try:
+            print("warning", file=sys.stderr)
+            raise original
+        finally:
+            events.append("original-cleanup")
+
+    with pytest.raises(GitHarnessError) as error:
+        diagnostics.run_with_diagnostics(target, operation)
+    assert error.value is original and error.value.exit_code == ExitCode.CONFLICT
+    assert events == ["original-cleanup"]
+    assert "diagnostic file write or flush failed" in capsys.readouterr().err
+
+
+def test_short_diagnostic_write_is_deferred_failure_not_success(tmp_path, monkeypatch, capsys):
+    target = Target(tmp_path / "agent.json", tmp_path)
+    original_stream = diagnostics._Stream
+
+    class ShortFile(FailingFile):
+        def write(self, text):
+            return 0
+
+    monkeypatch.setattr(
+        diagnostics, "_Stream", lambda file: original_stream(ShortFile(file, [], "unused"))
+    )
+    assert (
+        diagnostics.run_with_diagnostics(target, lambda: print("warning", file=sys.stderr) or 0)
+        == 1
+    )
+    assert "diagnostic file write or flush failed" in capsys.readouterr().err
