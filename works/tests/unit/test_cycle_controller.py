@@ -12,6 +12,179 @@ from tests.native.cycle_controller import Cycle, claude_consent
 from tests.native.cycle_profiles import prepare
 
 
+@pytest.mark.parametrize("result", ["passed", "failed"])
+@pytest.mark.parametrize("content", [b"", b"warning: Codex read_history: extra field\n"])
+def test_cycle_exports_actual_single_target_log_without_private_siblings(tmp_path, result, content):
+    import hashlib
+    import json
+
+    from git_harness.session import Target
+    from tests.native.cycle_controller import export_diagnostics
+
+    target = Target(tmp_path / "custom/registration.json", tmp_path)
+    target.runtime_directory.mkdir(parents=True)
+    (target.runtime_directory / "diagnostics.log").write_bytes(content)
+    (target.runtime_directory / "private.json").write_text("PRIVATE_HISTORY")
+    case = SimpleNamespace(target=target, env={}, report={"result": result})
+    export_diagnostics(case, tmp_path)
+    value = json.loads((tmp_path / "diagnostics.json").read_text())
+    assert value == {
+        "status": "captured" if result == "passed" else "incomplete",
+        "bytes": len(content),
+        "sha256": hashlib.sha256(content).hexdigest(),
+        "text": content.decode(),
+        "text_bytes": len(content),
+        "text_sha256": hashlib.sha256(content).hexdigest(),
+        "redacted": False,
+    }
+    assert "PRIVATE_HISTORY" not in json.dumps(value)
+
+
+@pytest.mark.parametrize(
+    "kind,status",
+    [
+        ("absent", "missing"),
+        ("directory", "unavailable"),
+        ("symlink", "unavailable"),
+        ("fifo", "unavailable"),
+        ("invalid-utf8", "unavailable"),
+        ("overbound", "overbound"),
+    ],
+)
+def test_cycle_diagnostic_unavailable_boundaries_do_not_raise(tmp_path, kind, status):
+    import json
+
+    from git_harness.session import Target
+    from tests.native.cycle_controller import DIAGNOSTIC_LIMIT, export_diagnostics
+
+    target = Target(tmp_path / "agent.json", tmp_path)
+    target.runtime_directory.mkdir()
+    path = target.runtime_directory / "diagnostics.log"
+    if kind == "directory":
+        path.mkdir()
+    elif kind == "symlink":
+        private = tmp_path / "private"
+        private.write_text("PRIVATE_CREDENTIAL")
+        path.symlink_to(private)
+    elif kind == "fifo":
+        os.mkfifo(path)
+    elif kind == "invalid-utf8":
+        path.write_bytes(b"\xff")
+    elif kind == "overbound":
+        path.write_bytes(b"x" * (DIAGNOSTIC_LIMIT + 1))
+    export_diagnostics(SimpleNamespace(target=target, env={}, report={}), tmp_path)
+    assert json.loads((tmp_path / "diagnostics.json").read_text()) == {"status": status}
+
+
+def test_cycle_diagnostics_fixture_secret_redaction_is_explicit_and_hashes_are_distinct(tmp_path):
+    import hashlib
+    import json
+
+    from git_harness.session import Target
+    from tests.native.cycle_controller import export_diagnostics
+
+    target = Target(tmp_path / "agent.json", tmp_path)
+    target.runtime_directory.mkdir()
+    raw = b"warning: controlled fixture SECRET\n"
+    (target.runtime_directory / "diagnostics.log").write_bytes(raw)
+    export_diagnostics(
+        SimpleNamespace(
+            target=target,
+            env={"FIXTURE_API_KEY": "SECRET", "EMPTY_TOKEN": ""},
+            report={"result": "passed", "forced_cleanup": True},
+        ),
+        tmp_path,
+    )
+    value = json.loads((tmp_path / "diagnostics.json").read_text())
+    assert value["status"] == "incomplete" and value["redacted"] is True
+    assert value["bytes"] == len(raw) and value["sha256"] == hashlib.sha256(raw).hexdigest()
+    assert value["text"] == "warning: controlled fixture [fixture credential]\n"
+    assert value["text_bytes"] == len(value["text"].encode())
+    assert value["text_sha256"] == hashlib.sha256(value["text"].encode()).hexdigest()
+    assert "SECRET" not in json.dumps(value)
+
+
+def test_cycle_diagnostic_export_write_failure_does_not_replace_original_error(
+    tmp_path, monkeypatch
+):
+    from pathlib import Path
+
+    from tests.native.cycle_controller import export_diagnostics
+
+    def fail_write(*args, **kwargs):
+        raise OSError("controlled export failure")
+
+    monkeypatch.setattr(Path, "write_text", fail_write)
+    with pytest.raises(RuntimeError, match="original failure"):
+        try:
+            raise RuntimeError("original failure")
+        finally:
+            export_diagnostics(None, tmp_path)
+
+
+@pytest.mark.parametrize("outcome", ["passed", "run-failure", "cleanup-failure", "init-failure"])
+def test_actual_cycle_main_finally_exports_log_and_preserves_original_outcome(
+    tmp_path, monkeypatch, outcome
+):
+    import json
+    from contextlib import nullcontext
+
+    from git_harness.session import Target
+    from tests.native import cycle_controller as controller
+
+    target = Target(tmp_path / "agent.json", tmp_path)
+    target.runtime_directory.mkdir()
+    (target.runtime_directory / "diagnostics.log").write_text("warning: fixture\n")
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text("{}")
+    out = tmp_path / "controlled"
+    case = SimpleNamespace(target=target, env={}, report={}, view=None)
+
+    def run():
+        case.report["result"] = "passed"
+        if outcome == "run-failure":
+            raise RuntimeError("original-run")
+
+    def close():
+        raise RuntimeError("original-cleanup")
+
+    def construct(*args):
+        if outcome == "init-failure":
+            raise RuntimeError("original-init")
+        if outcome == "cleanup-failure":
+            case.view = SimpleNamespace(close=close)
+        return case
+
+    case.run = run
+    server = SimpleNamespace(
+        state=SimpleNamespace(main=[], aux=[], facts=[]),
+        rejections=[],
+        refusal_facts=[],
+        discoveries=0,
+        requests=[],
+    )
+    monkeypatch.setattr(controller.sys, "platform", "darwin")
+    monkeypatch.setattr(controller.platform, "machine", lambda: "x86_64")
+    monkeypatch.setattr(controller.git_harness, "__file__", "/fixture/site-packages/git_harness.py")
+    monkeypatch.setattr(
+        controller.sys, "argv", ["controller", str(tmp_path), str(out), str(manifest)]
+    )
+    monkeypatch.setattr(controller, "Cycle", construct)
+    monkeypatch.setattr(controller, "provider", lambda: nullcontext(server))
+    if outcome == "passed":
+        controller.main()
+    else:
+        with pytest.raises(RuntimeError, match="original-" + outcome.split("-")[0]):
+            controller.main()
+    value = json.loads((out / "diagnostics.json").read_text())
+    if outcome == "init-failure":
+        assert value == {"status": "unavailable"}
+    else:
+        assert value["text"] == "warning: fixture\n"
+    if outcome in {"run-failure", "cleanup-failure"}:
+        assert value["status"] == "incomplete"
+
+
 def test_failed_cycle_exports_primary_site_without_private_child_data(tmp_path):
     import json
 

@@ -627,6 +627,190 @@ def test_report_cli_enforces_actual_branch_floor_at_boundary(
     assert report["tests"] == 1 and report["failures"] == report["errors"] == report["skipped"] == 0
 
 
+@pytest.mark.parametrize("exit_code", [0, 1])
+@pytest.mark.parametrize("log_kind", ["text", "empty", "missing", "unavailable", "overbound"])
+def test_cycle_log_survives_existing_wrapper_copy_and_runner_temp_cleanup(
+    monkeypatch, tmp_path, exit_code, log_kind
+):
+    import shutil
+    from types import SimpleNamespace
+
+    from git_harness.session import Target
+    from scripts import run_native
+    from tests.native.cycle_controller import export_diagnostics
+
+    monkeypatch.chdir(PRODUCT)
+    monkeypatch.setattr(run_native, "enable_loopback", lambda: None)
+    monkeypatch.setattr(run_native, "verify_isolation", lambda: {})
+    monkeypatch.setattr(run_native.sys, "platform", "linux")
+    roots = []
+
+    def pytest_main(arguments):
+        root = Path(arguments[arguments.index("--basetemp") + 1])
+        roots.append(root)
+        # The existing wrapper copies controlled evidence before its private runtime ends.
+        private = root / "private-runtime"
+        target = Target(private / "custom/agent.json", private)
+        target.runtime_directory.mkdir(parents=True)
+        path = target.runtime_directory / "diagnostics.log"
+        if log_kind in {"text", "empty"}:
+            path.write_text("warning: Codex field Ω\n" if log_kind == "text" else "")
+        elif log_kind == "unavailable":
+            path.mkdir()
+        elif log_kind == "overbound":
+            path.write_bytes(b"x" * (2 * 1024 * 1024 + 1))
+        controlled = private / "controlled"
+        controlled.mkdir()
+        export_diagnostics(
+            SimpleNamespace(
+                target=target, env={}, report={"result": "failed" if exit_code else "passed"}
+            ),
+            controlled,
+        )
+        (controlled / "private-controller.json").write_text('{"secret":"PRIVATE_BODY"}')
+        evidence = root / "case/cycle-evidence/observations"
+        shutil.copytree(controlled, evidence)
+        shutil.rmtree(private)
+        (root / "casecurrent").symlink_to(root / "case", target_is_directory=True)
+        junit = Path(arguments[arguments.index("--junitxml") + 1])
+        junit.write_text(
+            "<testsuites><testsuite><testcase>"
+            + ('<failure message="PRIVATE" />' if exit_code else "")
+            + "</testcase></testsuite></testsuites>"
+        )
+        return exit_code
+
+    monkeypatch.setitem(run_native.sys.modules, "pytest", SimpleNamespace(main=pytest_main))
+    manifest = tmp_path / "manifest.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "clients": {"codex": {"version": "controlled", "private": "PRIVATE_CLIENT"}},
+                "node": {"version": "controlled", "sha256": "0" * 64, "archive_sha256": "0" * 64},
+            }
+        )
+    )
+    output = tmp_path / "report.json"
+    assert (
+        run_native.main(
+            [
+                "--inside",
+                "--client",
+                "codex",
+                "--suite",
+                "cycle",
+                "--manifest",
+                str(manifest),
+                "--report",
+                str(output),
+            ]
+        )
+        == exit_code
+    )
+    value = json.loads(output.read_text())
+    assert value["exit"] == value["failures"] == exit_code
+    assert value["failure_facts"] == value["observations"] == []
+    diagnostic = value["diagnostics"]
+    if log_kind in {"empty", "text"}:
+        assert diagnostic["status"] == ("incomplete" if exit_code else "captured")
+        assert diagnostic["text"] == ("warning: Codex field Ω\n" if log_kind == "text" else "")
+    else:
+        assert diagnostic == {"status": log_kind}
+    assert "PRIVATE" not in output.read_text()
+    assert not roots[0].exists()
+
+
+@pytest.mark.parametrize("kind", ["missing", "duplicate", "malformed", "extra", "hash", "oversize"])
+def test_cycle_diagnostic_report_rejects_unavailable_or_private_payload(tmp_path, kind):
+    from scripts.run_native import cycle_diagnostics
+
+    out = tmp_path / "case/cycle-evidence/observations"
+    out.mkdir(parents=True)
+    path = out / "diagnostics.json"
+    if kind == "missing":
+        assert cycle_diagnostics(tmp_path) == {"status": "missing"}
+        return
+    if kind == "duplicate":
+        second = tmp_path / "other/cycle-evidence/observations"
+        second.mkdir(parents=True)
+        (second / path.name).write_text('{"status":"missing"}')
+    if kind == "malformed":
+        path.write_text("PRIVATE_NOT_JSON")
+    elif kind == "extra":
+        path.write_text('{"status":"missing","private":"PRIVATE_BODY"}')
+    elif kind == "oversize":
+        path.write_bytes(b" " * (6 * 2 * 1024 * 1024 + 1025))
+    elif kind == "hash":
+        path.write_text(
+            json.dumps(
+                {
+                    "status": "captured",
+                    "text": "PRIVATE_BODY",
+                    "bytes": 12,
+                    "sha256": "0" * 64,
+                    "text_sha256": "0" * 64,
+                    "text_bytes": 12,
+                    "redacted": False,
+                }
+            )
+        )
+    else:
+        path.write_text('{"status":"missing"}')
+    assert cycle_diagnostics(tmp_path) == {
+        "status": "overbound" if kind == "oversize" else "unavailable"
+    }
+
+
+@pytest.mark.parametrize("redacted", [False, True])
+def test_cycle_log_exact_bound_or_fixture_redaction_remains_reviewable(tmp_path, redacted):
+    from types import SimpleNamespace
+
+    from git_harness.session import Target
+    from scripts.run_native import cycle_diagnostics
+    from tests.native.cycle_controller import DIAGNOSTIC_LIMIT, export_diagnostics
+
+    out = tmp_path / "case/cycle-evidence/observations"
+    out.mkdir(parents=True)
+    target = Target(tmp_path / "agent.json", tmp_path)
+    target.runtime_directory.mkdir()
+    text = "warning: FIXTURE_SECRET\n" if redacted else "\n" * DIAGNOSTIC_LIMIT
+    (target.runtime_directory / "diagnostics.log").write_text(text)
+    export_diagnostics(
+        SimpleNamespace(
+            target=target, env={"KEY_TOKEN": "FIXTURE_SECRET"}, report={"result": "passed"}
+        ),
+        out,
+    )
+    value = cycle_diagnostics(tmp_path)
+    assert value["status"] == "captured" and value["redacted"] is redacted
+    assert value["text"] == ("warning: [fixture credential]\n" if redacted else text)
+    assert "FIXTURE_SECRET" not in json.dumps(value)
+
+
+@pytest.mark.parametrize("kind", ["directory", "symlink", "fifo", "non-dict", "nested"])
+def test_cycle_export_unreadable_payload_never_blocks_or_changes_result(tmp_path, kind):
+    import os
+
+    from scripts.run_native import cycle_diagnostics
+
+    out = tmp_path / "case/cycle-evidence/observations"
+    out.mkdir(parents=True)
+    path = out / "diagnostics.json"
+    if kind == "directory":
+        path.mkdir()
+    elif kind == "fifo":
+        os.mkfifo(path)
+    elif kind == "symlink":
+        private = tmp_path / "private"
+        private.write_text('{"status":"captured","text":"PRIVATE"}')
+        path.symlink_to(private)
+    elif kind == "nested":
+        path.write_text("[" * 2000 + "]" * 2000)
+    else:
+        path.write_text("[]")
+    assert cycle_diagnostics(tmp_path) == {"status": "unavailable"}
+
+
 @pytest.mark.parametrize("failure_bytes", [None, 16384, 16385])
 def test_native_failure_facts_are_exported_before_owned_pytest_directory_is_removed(
     monkeypatch, tmp_path, failure_bytes

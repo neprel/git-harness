@@ -7,10 +7,12 @@ Unavailable confinement means failure before any client starts.
 """
 
 import argparse
+import hashlib
 import json
 import os
 import platform
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -41,6 +43,59 @@ CLIENT_REPORT_FIELDS = (
     "platform",
     "architecture",
 )
+
+
+def cycle_diagnostics(directory):
+    """Project one bounded controlled log, separately from closed failure facts."""
+    limit = 2 * 1024 * 1024
+    try:
+        paths = {
+            path.parent.resolve() / path.name
+            for path in Path(directory).glob("*/cycle-evidence/observations/diagnostics.json")
+        }
+        if not paths:
+            return {"status": "missing"}
+        if len(paths) != 1:
+            return {"status": "unavailable"}
+        flags = os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW
+        with os.fdopen(os.open(paths.pop(), flags), "rb") as stream:
+            if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+                return {"status": "unavailable"}
+            raw = stream.read(6 * limit + 1024 + 1)
+        if len(raw) > 6 * limit + 1024:
+            return {"status": "overbound"}
+        value = json.loads(raw)
+        if type(value) is not dict:
+            return {"status": "unavailable"}
+        status = value.get("status")
+        if status in {"missing", "unavailable", "overbound"} and set(value) == {"status"}:
+            return value
+        if (
+            status not in {"captured", "incomplete"}
+            or set(value)
+            != {"status", "bytes", "sha256", "text", "text_bytes", "text_sha256", "redacted"}
+            or type(value["text"]) is not str
+            or type(value["bytes"]) is not int
+            or not 0 <= value["bytes"] <= limit
+            or type(value["text_bytes"]) is not int
+            or type(value["redacted"]) is not bool
+            or type(value["sha256"]) is not str
+            or len(value["sha256"]) != 64
+            or any(c not in "0123456789abcdef" for c in value["sha256"])
+        ):
+            return {"status": "unavailable"}
+        text = value["text"].encode("utf-8")
+        if (
+            len(text) > limit
+            or len(text) != value["text_bytes"]
+            or hashlib.sha256(text).hexdigest() != value["text_sha256"]
+            or not value["redacted"]
+            and (value["bytes"] != len(text) or value["sha256"] != value["text_sha256"])
+        ):
+            return {"status": "unavailable"}
+        return value
+    except (OSError, ValueError, UnicodeError, TypeError, RecursionError):
+        return {"status": "unavailable"}
 
 
 def write_incomplete_report(path, case, phase, *, controller=None):
@@ -304,7 +359,9 @@ def main(argv=None):
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--client", choices=("codex", "claude", "opencode", "pi", "antigravity"))
     parser.add_argument("--inside", action="store_true", help=argparse.SUPPRESS)
-    parser.add_argument("--report", type=Path, help="write content-free native test counts")
+    parser.add_argument(
+        "--report", type=Path, help="write native counts and bounded fixture evidence"
+    )
     args = parser.parse_args(argv)
     if Path.cwd() != ROOT:
         parser.error("run product commands from works/")
@@ -418,6 +475,7 @@ def main(argv=None):
                     pin = manifest["clients"][args.client]
                     report["pin"] = {key: pin[key] for key in CLIENT_REPORT_FIELDS if key in pin}
                     if args.suite == "cycle":
+                        report["diagnostics"] = cycle_diagnostics(directory)
                         report["clients"] = {
                             name: {
                                 key: record[key] for key in CLIENT_REPORT_FIELDS if key in record

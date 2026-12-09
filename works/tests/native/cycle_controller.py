@@ -6,6 +6,7 @@ import os
 import platform
 import re
 import signal
+import stat
 import subprocess
 import sys
 import time
@@ -46,6 +47,52 @@ from tests.native.cycle_observation import empty_input_facts
 from tests.native.cycle_profiles import prepare, seed_source
 from tests.native.cycle_protocol import ORDER, REPLIES, USERS
 from tests.native.cycle_provider import provider
+
+DIAGNOSTIC_LIMIT = 2 * 1024 * 1024
+
+
+def export_diagnostics(case, out, *, cleanup_complete=True):
+    """Retain only the controlled target's Python log; never change cycle outcome."""
+    value = {"status": "unavailable"}
+    try:
+        if case is not None:
+            path = case.target.runtime_directory / "diagnostics.log"
+            flags = os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW
+            with os.fdopen(os.open(path, flags), "rb") as stream:
+                if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+                    raise OSError("diagnostic file is not regular")
+                raw = stream.read(DIAGNOSTIC_LIMIT + 1)
+            if len(raw) > DIAGNOSTIC_LIMIT:
+                value = {"status": "overbound"}
+            else:
+                text = raw.decode("utf-8")
+                # Same fixed fixture-credential boundary as controlled_view, no log filtering.
+                for key, secret in case.env.items():
+                    if key.endswith(("_API_KEY", "_TOKEN")) and secret:
+                        text = text.replace(secret, "[fixture credential]")
+                encoded = text.encode("utf-8")
+                if len(encoded) > DIAGNOSTIC_LIMIT:
+                    value = {"status": "overbound"}
+                else:
+                    value = {
+                        "status": "captured"
+                        if case.report.get("result") == "passed"
+                        and not case.report.get("forced_cleanup")
+                        and cleanup_complete
+                        else "incomplete",
+                        "bytes": len(raw),
+                        "sha256": hashlib.sha256(raw).hexdigest(),
+                        "text": text,
+                        "text_bytes": len(encoded),
+                        "text_sha256": hashlib.sha256(encoded).hexdigest(),
+                        "redacted": raw != encoded,
+                    }
+    except FileNotFoundError:
+        value = {"status": "missing"}
+    except (OSError, UnicodeError):
+        pass
+    with suppress(OSError):
+        (out / "diagnostics.json").write_text(json.dumps(value) + "\n", encoding="utf-8")
 
 
 def controlled_view(frame, environment):
@@ -901,27 +948,32 @@ def main():
             )
             raise
         finally:
-            if case is not None:
-                if case.view is not None:
-                    case.report["forced_cleanup"] = case.view.close()
-                case.report.update(
-                    main=server.state.main,
-                    aux=server.state.aux,
-                    provider_facts=server.state.facts,
-                    provider_rejections=server.rejections,
-                    protocol_refusals=server.refusal_facts,
-                    model_discovery=server.discoveries,
-                )
-                case.report["provider_json_facts"] = [
-                    {
-                        "endpoint": path,
-                        "normalized_body_sha256": hashlib.sha256(
-                            json.dumps(body, sort_keys=True, ensure_ascii=False).encode()
-                        ).hexdigest(),
-                    }
-                    for path, body in server.requests
-                ]
-                (out / "controller.json").write_text(json.dumps(case.report, indent=2))
+            cleanup_complete = False
+            try:
+                if case is not None:
+                    if case.view is not None:
+                        case.report["forced_cleanup"] = case.view.close()
+                    case.report.update(
+                        main=server.state.main,
+                        aux=server.state.aux,
+                        provider_facts=server.state.facts,
+                        provider_rejections=server.rejections,
+                        protocol_refusals=server.refusal_facts,
+                        model_discovery=server.discoveries,
+                    )
+                    case.report["provider_json_facts"] = [
+                        {
+                            "endpoint": path,
+                            "normalized_body_sha256": hashlib.sha256(
+                                json.dumps(body, sort_keys=True, ensure_ascii=False).encode()
+                            ).hexdigest(),
+                        }
+                        for path, body in server.requests
+                    ]
+                    (out / "controller.json").write_text(json.dumps(case.report, indent=2))
+                    cleanup_complete = True
+            finally:
+                export_diagnostics(case, out, cleanup_complete=cleanup_complete)
 
 
 if __name__ == "__main__":
