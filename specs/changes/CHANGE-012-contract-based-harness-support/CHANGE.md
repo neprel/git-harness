@@ -6,7 +6,8 @@ base_revision: 533d86938ac2e8a2869eb1b3ab9dddb941b108f6
 approved_revision: 6180aaa78cae2ad2b0135ff204ce4529492b7a07
 amendment_status: approved
 amendment_approved_revision: 200f9b8b10ca34cb05fca487a56d088f13472127
-interactive_diagnostics_status: draft
+interactive_diagnostics_status: approved
+interactive_diagnostics_approved_revision: 98ce29f4263da1772719ba4b2557a4658ccede91
 interactive_diagnostics_base_revision: 4a83f3409950ae08c52ee48fcc448c32ca9d59ac
 amendment_base_revision: 4e41671bb99e157e052435dd4475f8a8009fb2d2
 ---
@@ -243,3 +244,20 @@ it preserves the existing launch sequence and reports diagnostic loss at command
 completion, after any started native lifetime and original cleanup. Opening
 failure still prevents spawn. This is proposed concrete behavior, not a new
 implementation authorization. Prior review findings and approval history remain.
+
+## Owner interactive-diagnostics approval, 2026-12-09
+
+Owner replied «подтверждаю» to the independently verified concrete specification
+at98ce29f4263da1772719ba4b2557a4658ccede91. Reviewer SPEC-R1 is closed; no blocking
+specification findings remain. This approval supersedes earlier draft/pending
+statements without rewriting their history. Exact FEATURE-003 R6 / FEATURE-011 R7
+replacement bytes remain unchanged from the verified revision.
+
+TASK-045 is authorized to implement the resolved-target diagnostics.log for
+interactive Core and the owned Claude helper, ordinary CLI stderr preservation,
+native descriptor/guard preservation, append/access behavior and the specified
+open-failure/deferred-write-failure outcomes. Preserve all original native
+functional/history/ownership assertions. No additional approval is required for
+this same scope. No dependency, option, new logging service or publication is
+authorized. Exact implementation still requires independent review and existing
+hosted gates before task closure or current-spec application/archive.
