@@ -79,9 +79,11 @@ and filename settings and an explicit file target. Verify append preservation,
 readability and documented location; ordinary CLI stderr remains unchanged.
 Use ordinary subprocess/PTY controls to prove Python diagnostics reach the file
 while native/direct-child fd2 remains the original terminal and guarded invocation
-checks remain intact. Verify opening failure prevents native spawn and mid-run
-write/flush failure preserves native lifetime/cleanup, reports only after native
-exit and prevents a false successful command status. Reuse the existing native
+checks remain intact. Verify opening failure prevents native spawn. After a
+successful open, verify write/flush failures during preparation before spawn,
+the native lifetime and final flush use the same deferred policy: preserve the
+existing launch/lifetime/cleanup, report at command completion after any native
+exit, and prevent a false successful command status. Reuse the existing native
 adapter selections and single shared cycle with their original inputs, predicates,
 context/prefix/no-op/exit/ownership/quota/audit assertions. Retain and independently
 inspect captured diagnostic files; a clean TUI screen alone is not success proof.

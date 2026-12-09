@@ -326,11 +326,15 @@ become canonical conversation history.
 Open the diagnostic file before preparation and before the helper starts its
 native child. If it cannot be opened, report a clear command-scoped error naming
 the path through existing stderr handling, return failure1 and do not start that
-native child. A write/flush failure during the native lifetime MUST NOT escape
-from a warning into decoding/probe/admission logic, inject fallback text into the
-active TUI, or stop the native session. Remember the I/O failure without buffering
-or retry infrastructure; after the original native lifetime and cleanup end,
-report the diagnostic-file failure through the existing command-error route.
+native child. After a successful open, the same deferred policy applies to every
+write/flush failure, including preparation before spawn, the native lifetime and
+final flush. Such a failure MUST NOT escape from a warning into decoding/probe/
+admission logic, prevent the existing launch sequence, inject fallback text into
+the active TUI, or stop the native session. Remember the I/O failure without
+buffering or retry infrastructure; when the command completes, after any started
+native lifetime and original cleanup end, report the diagnostic-file failure
+through the existing command-error route. If another failure prevents native
+startup, retain that failure and report the diagnostic loss at command completion.
 Preserve an existing nonzero command status; otherwise return failure1 rather
 than success. Preserve history/cleanup errors and original ownership semantics.
 

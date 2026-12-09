@@ -218,9 +218,12 @@ without changing guarded helper argv or native fd2. Other CLI commands retain
 stderr; native output and canonical history stay unchanged.
 
 The concrete failure policy is part of this proposal for owner approval: opening
-fails the command with status1 before starting Native; a later write/flush failure
-is reported after original native lifetime/cleanup, preserving any nonzero status
-or using1, without throwing from warnings into decoding/admission, fallback TUI
+fails the command with status1 before starting Native; after a successful open,
+any write/flush failure (including preparation before spawn and final flush)
+follows one deferred policy. It does not prevent the existing launch sequence;
+it is reported at command completion after any started native lifetime/cleanup,
+preserving any nonzero status or using1, without throwing from warnings into
+decoding/admission, fallback TUI
 output, forced native termination, retries or memory-log infrastructure. This is
 a command diagnostic failure, not a native client failure or timeout.
 
@@ -230,3 +233,13 @@ TASK-045 remains work; its partial outer-only fixture patch is not this product
 implementation and cannot establish complete coverage. Independently verify these
 exact deltas, obtain final owner approval, then update its implementation scope.
 Earlier source/R1/R2/DSR approvals retain their original scopes.
+
+### Interactive diagnostics independent review correction
+
+Reviewer SPEC-R1 found that the initial wording covered mid-run I/O failures but
+left preparation-before-spawn and final flush ambiguous. The revised proposal
+uses one deferred policy for every write/flush failure after a successful open;
+it preserves the existing launch sequence and reports diagnostic loss at command
+completion, after any started native lifetime and original cleanup. Opening
+failure still prevents spawn. This is proposed concrete behavior, not a new
+implementation authorization. Prior review findings and approval history remain.
