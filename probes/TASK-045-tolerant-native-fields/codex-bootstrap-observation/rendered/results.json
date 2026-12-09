@@ -1,0 +1,34 @@
+[
+  {
+    "source": "../probes/TASK-045-tolerant-native-fields/codex-bootstrap-observation/reports/task045-codex-observation/warning-002.bin",
+    "bytes": 5873,
+    "sha256": "056c9e77d53e7d8db662423617541ca4ed8d560e1b95eec5788a00891f2bdc19",
+    "stable_capture": true,
+    "cursor": [
+      52,
+      39
+    ],
+    "rows": 40,
+    "warning_visible": true,
+    "trust_dialog_visible": false,
+    "prompt_glyph_visible": true,
+    "quit_visible": false,
+    "scope": "actual captured prefix, cat-only existing Renderer; no native input/readiness claim from glyph/cursor alone"
+  },
+  {
+    "source": "../probes/TASK-045-tolerant-native-fields/codex-bootstrap-observation/reports/task045-codex-observation/phase-normal_close-imported-c.bin",
+    "bytes": 116941,
+    "sha256": "d15e446a3a179779a250e26c04063faf4afbb41eee7baa934d30679dcfb03151",
+    "stable_capture": true,
+    "cursor": [
+      2,
+      36
+    ],
+    "rows": 40,
+    "warning_visible": true,
+    "trust_dialog_visible": false,
+    "prompt_glyph_visible": true,
+    "quit_visible": false,
+    "scope": "actual captured prefix, cat-only existing Renderer; no native input/readiness claim from glyph/cursor alone"
+  }
+]

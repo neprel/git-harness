@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="67" time="9.777" timestamp="2026-12-09T08:54:44.578359+03:00" hostname="NLaptop15.local"><testcase classname="tests.unit.test_diagnostics" name="test_target_derived_file_is_private_readable_and_append_only[.harness-agent.json-False]" time="0.003" /><testcase classname="tests.unit.test_diagnostics" name="test_target_derived_file_is_private_readable_and_append_only[custom-worker.json-False]" time="0.002" /><testcase classname="tests.unit.test_diagnostics" name="test_target_derived_file_is_private_readable_and_append_only[custom-worker.json-True]" time="0.002" /><testcase classname="tests.unit.test_diagnostics" name="test_open_failure_names_path_and_prevents_operation" time="0.001" /><testcase classname="tests.unit.test_diagnostics" name="test_all_post_open_failures_defer_without_changing_operation_or_cleanup[0-prepare]" time="0.001" /><testcase classname="tests.unit.test_diagnostics" name="test_all_post_open_failures_defer_without_changing_operation_or_cleanup[0-native]" time="0.001" /><testcase classname="tests.unit.test_diagnostics" name="test_all_post_open_failures_defer_without_changing_operation_or_cleanup[0-cleanup]" time="0.001" /><testcase classname="tests.unit.test_diagnostics" name="test_all_post_open_failures_defer_without_changing_operation_or_cleanup[0-final-flush]" time="0.001" /><testcase classname="tests.unit.test_diagnostics" name="test_all_post_open_failures_defer_without_changing_operation_or_cleanup[0-close]" time="0.002"><failure message="AssertionError: assert 0 == ((0 or 1))&#10; +  where 0 = &lt;function run_with_diagnostics at 0x103c96700&gt;(Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_all_...private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_all_post_open_failures_de4')), &lt;function test_all_post_open_failures_defer_without_changing_operation_or_cleanup.&lt;locals&gt;.operation at 0x1053a9c60&gt;)&#10;[+1 more line; full report in element text]">tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_all_post_open_failures_de4')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x1053bc9b0&gt;
+capsys = &lt;_pytest.capture.CaptureFixture object at 0x1053656a0&gt;
+failure = 'close', status = 0
+
+    @pytest.mark.parametrize("failure", ["prepare", "native", "cleanup", "final-flush", "close"])
+    @pytest.mark.parametrize("status", [0, 7])
+    def test_all_post_open_failures_defer_without_changing_operation_or_cleanup(
+        tmp_path, monkeypatch, capsys, failure, status
+    ):
+        target = Target(tmp_path / "agent.json", tmp_path)
+        stage, events = ["prepare"], []
+        original_stream = diagnostics._Stream
+        monkeypatch.setattr(
+            diagnostics, "_Stream", lambda file: original_stream(FailingFile(file, stage, failure))
+        )
+    
+        def operation():
+            try:
+                events.append("prepare")
+                print("prepare warning", file=sys.stderr)
+                events.append("spawn")
+                stage[0] = "native"
+                print("native lifetime warning", file=sys.stderr)
+                assert capsys.readouterr().err == ""
+                events.append("native-exit")
+                return status
+            finally:
+                stage[0] = "cleanup"
+                print("cleanup warning", file=sys.stderr)
+                events.append("cleanup")
+    
+&gt;       assert diagnostics.run_with_diagnostics(target, operation) == (status or 1)
+E       AssertionError: assert 0 == ((0 or 1))
+E        +  where 0 = &lt;function run_with_diagnostics at 0x103c96700&gt;(Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_all_...private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_all_post_open_failures_de4')), &lt;function test_all_post_open_failures_defer_without_changing_operation_or_cleanup.&lt;locals&gt;.operation at 0x1053a9c60&gt;)
+E        +    where &lt;function run_with_diagnostics at 0x103c96700&gt; = diagnostics.run_with_diagnostics
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_diagnostics.py:114: AssertionError</failure></testcase><testcase classname="tests.unit.test_diagnostics" name="test_all_post_open_failures_defer_without_changing_operation_or_cleanup[7-prepare]" time="0.001" /><testcase classname="tests.unit.test_diagnostics" name="test_all_post_open_failures_defer_without_changing_operation_or_cleanup[7-native]" time="0.001" /><testcase classname="tests.unit.test_diagnostics" name="test_all_post_open_failures_defer_without_changing_operation_or_cleanup[7-cleanup]" time="0.001" /><testcase classname="tests.unit.test_diagnostics" name="test_all_post_open_failures_defer_without_changing_operation_or_cleanup[7-final-flush]" time="0.002" /><testcase classname="tests.unit.test_diagnostics" name="test_all_post_open_failures_defer_without_changing_operation_or_cleanup[7-close]" time="0.002"><failure message="AssertionError: assert 'diagnostic file write or flush failed' in ''">tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_all_post_open_failures_de9')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x1052c6510&gt;
+capsys = &lt;_pytest.capture.CaptureFixture object at 0x105357bd0&gt;
+failure = 'close', status = 7
+
+    @pytest.mark.parametrize("failure", ["prepare", "native", "cleanup", "final-flush", "close"])
+    @pytest.mark.parametrize("status", [0, 7])
+    def test_all_post_open_failures_defer_without_changing_operation_or_cleanup(
+        tmp_path, monkeypatch, capsys, failure, status
+    ):
+        target = Target(tmp_path / "agent.json", tmp_path)
+        stage, events = ["prepare"], []
+        original_stream = diagnostics._Stream
+        monkeypatch.setattr(
+            diagnostics, "_Stream", lambda file: original_stream(FailingFile(file, stage, failure))
+        )
+    
+        def operation():
+            try:
+                events.append("prepare")
+                print("prepare warning", file=sys.stderr)
+                events.append("spawn")
+                stage[0] = "native"
+                print("native lifetime warning", file=sys.stderr)
+                assert capsys.readouterr().err == ""
+                events.append("native-exit")
+                return status
+            finally:
+                stage[0] = "cleanup"
+                print("cleanup warning", file=sys.stderr)
+                events.append("cleanup")
+    
+        assert diagnostics.run_with_diagnostics(target, operation) == (status or 1)
+        assert events == ["prepare", "spawn", "native-exit", "cleanup"]
+        error = capsys.readouterr().err
+&gt;       assert "diagnostic file write or flush failed" in error
+E       AssertionError: assert 'diagnostic file write or flush failed' in ''
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_diagnostics.py:117: AssertionError</failure></testcase><testcase classname="tests.unit.test_diagnostics" name="test_diagnostic_loss_does_not_replace_other_pre_spawn_failure" time="0.001" /><testcase classname="tests.integration.test_interactive_diagnostics" name="test_core_and_exec_helper_share_file_but_direct_and_child_fd2_keep_original_pty" time="0.829"><failure message="AssertionError: &#10;assert 1 == 0&#10; +  where 1 = CompletedProcess(args=['/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python', '-I', '-c', '\nimport os,subprocess...nch.main([target,cwd,sys.executable,sid,&quot;new&quot;]))\n', '10000000-0000-4000-8000-000000000001'], returncode=1, stdout=b'').returncode">tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_core_and_exec_helper_shar0')
+
+    def test_core_and_exec_helper_share_file_but_direct_and_child_fd2_keep_original_pty(tmp_path):
+        helper = r"""
+    import os,subprocess,sys
+    from git_harness.harnesses.claude import launch
+    target,cwd,sid=sys.argv[1:]
+    os.environ[launch.REGISTRATION]=target
+    def supervise(*args,**kwargs):
+        print("HELPER_PY_WARNING",file=sys.stderr)
+        assert os.isatty(2)
+        os.write(2,b"HELPER_DIRECT_FD2\n")
+        subprocess.run([sys.executable,"-I","-c","import os;assert os.isatty(2);os.write(2,b'CHILD_FD2\\n')"],check=True)
+        return 0
+    launch.supervisor.supervise=supervise
+    raise SystemExit(launch.main([target,cwd,sys.executable,sid,"new"]))
+    """
+        core = r"""
+    import os,subprocess,sys
+    from git_harness.cli import main
+    from git_harness.commands import run
+    project,helper,sid=sys.argv[1:]
+    before=os.fstat(2)
+    def interactive(target,*args,**kwargs):
+        print("CORE_PY_WARNING",file=sys.stderr)
+        now=os.fstat(2)
+        assert (now.st_dev,now.st_ino)==(before.st_dev,before.st_ino) and os.isatty(2)
+        os.write(2,b"CORE_DIRECT_FD2\n")
+        return subprocess.run([sys.executable,"-I","-c",helper,str(target.path),str(target.launch_directory),sid]).returncode
+    run.interactive=interactive
+    raise SystemExit(main(["run","--target",project,"--harness","claude"]))
+    """
+        master, slave = pty.openpty()
+        try:
+            result = subprocess.run(
+                [sys.executable, "-I", "-c", core, str(tmp_path), helper, SID],
+                env={
+                    "PATH": os.environ["PATH"],
+                    "GIT_HARNESS_DIR": "selected",
+                    "GIT_HARNESS_FILE": "worker.json",
+                },
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=slave,
+            )
+            os.close(slave)
+            slave = None
+            os.set_blocking(master, False)
+            terminal = bytearray()
+            while True:
+                try:
+                    chunk = os.read(master, 65536)
+                except OSError as error:
+                    if error.errno not in {errno.EIO, errno.EAGAIN}:
+                        raise
+                    break
+                if not chunk:
+                    break
+                terminal.extend(chunk)
+&gt;           assert result.returncode == 0, terminal.decode(errors="replace")
+E           AssertionError: 
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python', '-I', '-c', '\nimport os,subprocess...nch.main([target,cwd,sys.executable,sid,"new"]))\n', '10000000-0000-4000-8000-000000000001'], returncode=1, stdout=b'').returncode
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_interactive_diagnostics.py:78: AssertionError</failure></testcase><testcase classname="tests.integration.test_interactive_diagnostics" name="test_print_only_keeps_warning_on_stderr_and_creates_no_diagnostic_file" time="0.009" /><testcase classname="tests.integration.test_interactive_diagnostics" name="test_core_open_failure_returns_one_before_native" time="0.006" /><testcase classname="tests.integration.test_interactive_diagnostics" name="test_validated_claude_helper_open_failure_returns_one_before_native" time="0.003"><failure message="AssertionError: assert '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_validated_claude_helper_o0/.chosen.json.runtime/diagnostics.log' in 'git-harness: Claude owned launch is unverified\n'&#10;[+4 more lines; full report in element text]">tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_validated_claude_helper_o0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x1053e9010&gt;
+capsys = &lt;_pytest.capture.CaptureFixture object at 0x1052c6b10&gt;
+
+    def test_validated_claude_helper_open_failure_returns_one_before_native(
+        tmp_path, monkeypatch, capsys
+    ):
+        target = Target(tmp_path / "chosen.json", tmp_path)
+        path = target.runtime_directory / "diagnostics.log"
+        path.mkdir(parents=True)
+        monkeypatch.setenv(launch.REGISTRATION, str(target.path))
+        monkeypatch.setattr(launch.supervisor, "supervise", lambda *args: pytest.fail("Native spawn"))
+        assert launch.main([str(target.path), str(tmp_path), sys.executable, SID, "new"]) == 1
+&gt;       assert str(path) in capsys.readouterr().err
+E       AssertionError: assert '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_validated_claude_helper_o0/.chosen.json.runtime/diagnostics.log' in 'git-harness: Claude owned launch is unverified\n'
+E        +  where '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_validated_claude_helper_o0/.chosen.json.runtime/diagnostics.log' = str(PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_validated_claude_helper_o0/.chosen.json.runtime/diagnostics.log'))
+E        +  and   'git-harness: Claude owned launch is unverified\n' = CaptureResult(out='', err='git-harness: Claude owned launch is unverified\n').err
+E        +    where CaptureResult(out='', err='git-harness: Claude owned launch is unverified\n') = readouterr()
+E        +      where readouterr = &lt;_pytest.capture.CaptureFixture object at 0x1052c6b10&gt;.readouterr
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_interactive_diagnostics.py:130: AssertionError</failure></testcase><testcase classname="tests.integration.test_run_command" name="test_new_target_requires_explicit_harness_and_launches_in_target_cwd" time="0.128" /><testcase classname="tests.integration.test_run_command" name="test_saved_session_resumes_with_clean_identity_and_preserved_user_config" time="0.245" /><testcase classname="tests.integration.test_run_command" name="test_print_preserves_new_and_saved_target" time="0.132" /><testcase classname="tests.integration.test_run_command" name="test_enabled_switch_uses_shared_sync_and_verified_returned_id" time="0.288" /><testcase classname="tests.integration.test_run_command" name="test_print_migration_and_failed_migration_do_not_launch_fresh" time="0.157" /><testcase classname="tests.integration.test_run_command" name="test_without_continuity_harnesses_resume_independently" time="0.391" /><testcase classname="tests.integration.test_run_command" name="test_missing_enabled_history_restores_context_but_empty_missing_refuses_launch" time="0.274" /><testcase classname="tests.integration.test_run_command" name="test_empty_missing_saved_context_never_becomes_a_new_session" time="0.135" /><testcase classname="tests.integration.test_run_command" name="test_launch_lease_blocks_concurrent_attempt_and_allows_child_init" time="0.431" /><testcase classname="tests.integration.test_run_command" name="test_native_exit_keeps_replacement_launch_intent_and_status" time="0.545" /><testcase classname="tests.integration.test_run_command" name="test_missing_integration_warns_once_without_bounding_child_lifetime" time="0.392" /><testcase classname="tests.integration.test_run_command" name="test_native_signal_exit_status_is_returned" time="0.127" /><testcase classname="tests.integration.test_run_command" name="test_restored_descriptor_launch_uses_live_handoff_and_old_adapter_recheck" time="0.120" /><testcase classname="tests.integration.test_run_command" name="test_absent_descriptor_still_guards_canonical_source_before_native_write[active-6-False]" time="0.140" /><testcase classname="tests.integration.test_run_command" name="test_absent_descriptor_still_guards_canonical_source_before_native_write[active-6-True]" time="0.145" /><testcase classname="tests.integration.test_run_command" name="test_absent_descriptor_still_guards_canonical_source_before_native_write[unknown-5-False]" time="0.147" /><testcase classname="tests.integration.test_run_command" name="test_absent_descriptor_still_guards_canonical_source_before_native_write[unknown-5-True]" time="0.150" /><testcase classname="tests.integration.test_run_command" name="test_absent_descriptor_still_guards_canonical_source_before_native_write[unsupported-5-False]" time="0.146" /><testcase classname="tests.integration.test_run_command" name="test_absent_descriptor_still_guards_canonical_source_before_native_write[unsupported-5-True]" time="0.149" /><testcase classname="tests.integration.test_run_command" name="test_absent_descriptor_still_guards_canonical_source_before_native_write[error-5-False]" time="0.144" /><testcase classname="tests.integration.test_run_command" name="test_absent_descriptor_still_guards_canonical_source_before_native_write[error-5-True]" time="0.144" /><testcase classname="tests.integration.test_run_command" name="test_absent_descriptor_inactive_source_can_restore_and_launch" time="0.323" /><testcase classname="tests.integration.test_run_command" name="test_source_reactivated_during_final_native_read_is_rechecked_before_materialization" time="0.138" /><testcase classname="tests.integration.test_run_command" name="test_absent_descriptor_also_checks_saved_destination_from_canonical_map" time="0.148" /><testcase classname="tests.integration.test_run_command" name="test_source_change_during_activity_proof_invalidates_launch_snapshot" time="0.154" /><testcase classname="tests.integration.test_run_command" name="test_canonical_extension_during_launch_planning_refuses_stale_context" time="0.170" /><testcase classname="tests.integration.test_run_command" name="test_history_change_between_prepare_and_spawn_refuses_and_preserves_it[extension]" time="0.162" /><testcase classname="tests.integration.test_run_command" name="test_history_change_between_prepare_and_spawn_refuses_and_preserves_it[mapping]" time="0.167" /><testcase classname="tests.integration.test_run_command" name="test_history_change_between_prepare_and_spawn_refuses_and_preserves_it[pending-import]" time="0.159" /><testcase classname="tests.integration.test_run_command" name="test_history_change_between_prepare_and_spawn_refuses_and_preserves_it[segment]" time="0.155" /><testcase classname="tests.integration.test_run_command" name="test_history_change_between_prepare_and_spawn_refuses_and_preserves_it[missing-native]" time="0.166" /><testcase classname="tests.integration.test_run_command" name="test_disabled_history_enabled_after_plan_refuses_spawn[planning]" time="0.133" /><testcase classname="tests.integration.test_run_command" name="test_disabled_history_enabled_after_plan_refuses_spawn[after-prepare]" time="0.143" /><testcase classname="tests.integration.test_run_command" name="test_print_detects_changed_history_after_existing_destination_plan" time="0.178" /><testcase classname="tests.integration.test_run_command" name="test_spawn_serializes_history_writers_then_releases_before_waiting" time="0.654" /><testcase classname="tests.integration.test_run_command" name="test_native_extension_after_prepare_is_verified_without_reimport" time="0.174" /><testcase classname="tests.integration.test_run_command" name="test_older_recorded_writer_blocks_switch_to_third_harness[True-6]" time="0.153" /><testcase classname="tests.integration.test_run_command" name="test_older_recorded_writer_blocks_switch_to_third_harness[None-5]" time="0.159" /><testcase classname="tests.integration.test_run_command" name="test_orphaned_import_is_not_disabled_history_and_never_plans_launch" time="0.141" /><testcase classname="tests.integration.test_run_command" name="test_matching_pending_pin_cannot_authorize_final_spawn" time="0.144" /><testcase classname="tests.integration.test_run_command" name="test_history_writer_timeout_is_not_reported_as_duplicate_launch" time="0.149" /><testcase classname="tests.integration.test_run_command" name="test_actual_final_verification_allows_cold_read_but_public_print_does_not" time="0.290" /><testcase classname="tests.unit.test_claude_launch" name="test_new_plan_fixes_selected_file_and_owns_one_requested_sid" time="0.023" /><testcase classname="tests.unit.test_claude_launch" name="test_resume_routes_exact_captured_home_and_cwd" time="0.007" /><testcase classname="tests.unit.test_claude_launch" name="test_missing_or_conflicting_origin_never_uses_caller_home" time="0.001" /><testcase classname="tests.unit.test_claude_launch" name="test_installed_guarded_helper_refuses_bad_mode_without_native_spawn" time="0.099" /><testcase classname="tests.unit.test_claude_launch" name="test_helper_main_preserves_exact_scope_and_candidate_registry" time="0.002" /><testcase classname="tests.unit.test_claude_launch" name="test_custom_project_layout_and_target_directory_refuse" time="0.002" /></testsuite></testsuites>

@@ -1,0 +1,14 @@
+{
+  "requested": "one read-only official live job UI inspection if existing accessible session",
+  "tool": "browser-act 1.4.2",
+  "observed_environment": {
+    "browsers": "none",
+    "active_sessions": "none",
+    "api_key": "not configured"
+  },
+  "result": "no existing configured UI session available; per-adapter live progress unavailable through this tool",
+  "new_browser_or_login": false,
+  "custom_endpoints": false,
+  "owner_prompt": false,
+  "standard_watch": "continues active unchanged"
+}

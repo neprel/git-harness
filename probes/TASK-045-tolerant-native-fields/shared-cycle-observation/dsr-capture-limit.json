@@ -1,0 +1,16 @@
+{
+  "source": "works/tests/native/claude/channel_controller.py",
+  "source_sha256": "8e68811dd7f1711af7acaf15ff8ab28f88f59e438717253103f842c96e792205",
+  "pump_lines": [
+    210,
+    230
+  ],
+  "pump_source": "def pump(self):\n        if select.select([self.master], [], [], 0.02)[0]:\n            try:\n                raw = os.read(self.master, 65536)\n            except OSError as error:\n                if error.errno != errno.EIO:\n                    raise\n                raw = b\"\"\n            self.output.extend(raw)\n            if len(self.output) > 2 * 1024 * 1024:\n                raise ValueError(\"finite terminal output bound exceeded\")\n            self.renderer.feed(raw)\n            count = self.output.count(b\"\\x1b[6n\")\n            while self.answered_dsr < count:\n                x, y = self.renderer.cursor()\n                os.write(self.master, f\"\\x1b[{y + 1};{x + 1}R\".encode())\n                self.answered_dsr += 1\n        if self.status is None:\n            waited, status = os.waitpid(self.pid, os.WNOHANG)\n            if waited:\n                self.status = os.waitstatus_to_exitcode(status)",
+  "observed_phase1_dsr_count": null,
+  "count_status": "UNAVAILABLE: original pre-render View.output not exported; rendered frame is not a PTY byte stream",
+  "saved_exports_literal_and_escaped_dsr_hits": 0,
+  "zero_hits_is_not_zero_original_queries": true,
+  "conditional_control_executed": false,
+  "native_retries": 0,
+  "product_or_log_sink_patch": false
+}

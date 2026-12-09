@@ -1,0 +1,62 @@
+[
+  {
+    "line": 443,
+    "function": "enter",
+    "harness_expr": "name",
+    "predicate": "self.claude_empty_input"
+  },
+  {
+    "line": 445,
+    "function": "enter",
+    "harness_expr": "name",
+    "predicate": "lambda frame: input_equals(self.view, frame, '')"
+  },
+  {
+    "line": 464,
+    "function": "enter",
+    "harness_expr": "name",
+    "predicate": "lambda frame: value in frame"
+  },
+  {
+    "line": 539,
+    "function": "observe_codex_completion",
+    "harness_expr": "'codex'",
+    "predicate": "lambda frame: self.current('codex') if frame else None"
+  },
+  {
+    "line": 549,
+    "function": "observe_codex_completion",
+    "harness_expr": "'codex'",
+    "predicate": "lambda frame: self.completed(native, 5)"
+  },
+  {
+    "line": 617,
+    "function": "observe_opencode_startup",
+    "harness_expr": "'opencode'",
+    "predicate": "lambda frame: any(('error' in value for value in rows())) or self.current('opencode') if frame else None"
+  },
+  {
+    "line": 677,
+    "function": "observe_claude_startup",
+    "harness_expr": "'claude'",
+    "predicate": "lambda frame: frame if 'mcp-select' in actions and frame and mcp_region(frame) and (time.monotonic() - seen['mcp_written'] >= 0.5) else None"
+  },
+  {
+    "line": 724,
+    "function": "initialize_antigravity",
+    "harness_expr": "'antigravity'",
+    "predicate": "lambda frame: input_equals(self.view, frame, '')"
+  },
+  {
+    "line": 788,
+    "function": "run",
+    "harness_expr": "name",
+    "predicate": "lambda frame, name=name: self.current(name)"
+  },
+  {
+    "line": 811,
+    "function": "run",
+    "harness_expr": "name",
+    "predicate": "lambda frame, native=native, phase=phase: self.completed(native, phase)"
+  }
+]

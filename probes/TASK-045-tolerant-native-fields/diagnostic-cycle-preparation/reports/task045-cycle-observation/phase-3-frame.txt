@@ -1,0 +1,40 @@
+[Extensions]
+  git-harness.ts
+
+
+ Warning: fd not found. Offline mode enabled, skipping download.
+ Warning: ripgrep not found. Offline mode enabled, skipping download.
+
+
+ TASK015_USER_C0_世界
+ repeated λ🙂
+
+
+ TASK015_ASSISTANT_C0_世界
+
+
+ TASK015_USER_C1_世界 repeated λ🙂
+
+
+ TASK015_ASSISTANT_C1_世界
+
+
+ TASK015_USER_C2_世界 repeated λ🙂
+
+
+ TASK015_ASSISTANT_C2_世界
+
+ Warning: Could not restore model unknown/unknown. Using fixture/test
+
+
+ TASK015_USER_C3_世界 repeated λ🙂
+
+
+ TASK015_ASSISTANT_C3_世界
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+/quit
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+→ quit        Quit pi
+/tmp/gh-cycle-hiz5y5l1/native/work/agents/developer/1
+↑10 ↓3 0.0%/64k (auto)                                                                                    (fixture) test

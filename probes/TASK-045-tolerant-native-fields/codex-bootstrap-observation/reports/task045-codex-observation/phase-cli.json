@@ -1,0 +1,13 @@
+{
+  "event": "checkpoint",
+  "phase": "cli",
+  "view": "imported-c",
+  "bytes": 114984,
+  "sha256": "55d34d13c8757579341d5f1956810dad6a9c50d07a3a29582b849f40e8567fc9",
+  "status": null,
+  "warning_lines": [],
+  "result_kind": "NoneType",
+  "result_bool": null,
+  "error_class": null,
+  "original_state": {}
+}

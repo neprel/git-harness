@@ -1,0 +1,40 @@
+ • Imported session              +
+
+  ┃
+  ┃  TASK015_USER_C0_世界
+  ┃  repeated λ🙂
+  ┃
+
+     TASK015_ASSISTANT_C0_世界
+
+     Build · unknown/unknown
+
+  ┃
+  ┃  TASK015_USER_C1_世界 repeated λ🙂
+  ┃
+
+     TASK015_ASSISTANT_C1_世界
+
+     Build · unknown/unknown · 12.1s
+
+     Switched model to test
+
+  ┃
+  ┃  TASK015_USER_C2_世界 repeated λ🙂
+  ┃
+
+     TASK015_ASSISTANT_C2_世界
+
+     Build · test · 20.4s
+
+
+  ┃ /exit         Exit the app                                                                                       ┃
+  ┃ /export       Export session transcript                                                                          ┃
+  ┃ /btw          One-shot answer from the session's context without adding to the conversation                      ┃
+  ┃
+  ┃  /exit
+  ┃
+  ┃  Build · test fixture
+  ╹▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+  /tmp/gh-cycle-hiz5y5l1/native/work/agents/developer/1                                       13 (0%)  ctrl+p commands
+

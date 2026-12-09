@@ -1,0 +1,40 @@
+
+ ▐▛███▛█   Claude Code v2.1.337
+▝▜██████▀  Haiku 4.5 · API Usage Billing
+ ▝▝   ▝▝   /tmp/gh-cycle-hiz5y5l1/native/work/agents/developer/1
+
+
+❯ TASK015_USER_C0_世界
+  repeated λ🙂
+
+● TASK015_ASSISTANT_C0_世界
+
+❯ TASK015_USER_C1_世界 repeated λ🙂
+
+● TASK015_ASSISTANT_C1_世界
+
+✻ Churned for 0s · done 6:24 AM
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  ❯ /exit                       Exit the CLI
+    /context                    Show what fills the context
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ /exit
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏸ manual mode on

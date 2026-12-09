@@ -1,0 +1,22 @@
+{
+  "predicate.json": {
+    "sha256": "f512e17af1a5dd790a6734de08623395f60cbd1dcfa1bcde4e270dc47b9135cb",
+    "bytes": 4104
+  },
+  "frame.txt": {
+    "sha256": "241ad11e51184cd1dea7bc03d7e177149e4fa0940f30726092d763d6e649c1d3",
+    "bytes": 1124
+  },
+  "finding.json": {
+    "sha256": "a1dae7c1910c963cb2e07f2e1c4bd3cbbda777e817f3edb998fcf714d8cbc2df",
+    "bytes": 1013
+  },
+  "SOURCE-ORDER.md": {
+    "sha256": "5bfb04440475b5835ce524cd57f0e0b3bbebab793b9268b05bfd09f1120267c3",
+    "bytes": 2586
+  },
+  "same-capture-safe-frame.txt": {
+    "sha256": "af7563b609f0d6023830b4440bedf9e7e8236825f5b7196d93880b21c8553258",
+    "bytes": 1088
+  }
+}

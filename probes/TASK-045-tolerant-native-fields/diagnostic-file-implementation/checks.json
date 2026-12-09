@@ -1,0 +1,55 @@
+{
+  "approved_diagnostics_revision": "98ce29f4263da1772719ba4b2557a4658ccede91",
+  "source_manifest_sha256": "54cf875178dffe2fe58a2cfbdf8033708c3d316fefdfffe8c95268e5bf80e471",
+  "source_patch_sha256": "6bab7d0dfda1e74ac74442ebae589c15d58fa025e8ea3d49f1d1bf4fc1e8f182",
+  "freeze_paths_sha256": "85c0554f8e1553b5c65f6b4bffd3050f444db10fe6ae066f8cccf67ee535bff0",
+  "source_files_verified": 439,
+  "changed_paths": 11,
+  "own_package_resources": 112,
+  "portable": {
+    "exit": 0,
+    "passed": 5286,
+    "native_deselected": 18,
+    "warnings": 77,
+    "seconds": 119.09,
+    "total_coverage": 90.99
+  },
+  "ci_summary": {
+    "tests": 5286,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.77722946774762,
+    "commit": "local"
+  },
+  "focused_diagnostic_run_helper": {
+    "passed": 67,
+    "seconds": 9.11,
+    "scope": "before extra short-write control and own-package resource expectation correction; final full exact-source run covers all"
+  },
+  "short_write": {
+    "passed": 1,
+    "seconds": 0.19
+  },
+  "own_package_resource_suite": {
+    "passed": 100,
+    "seconds": 1.79
+  },
+  "ruff_check": 0,
+  "ruff_format": {
+    "exit": 0,
+    "files": 345
+  },
+  "requirements": 0,
+  "native_selection": {
+    "selected": 18,
+    "deselected": 5286,
+    "executed": 0
+  },
+  "whitespace": 0,
+  "index": [],
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "native_owner_client_paid_inference_ci_publication_actions": false,
+  "retired_outer_only_fixture_patch": "Preserved exact prior own patch and restored only two hash-verified paths; no double capture",
+  "historical_native_buffer_paint_or_hosted_cause": "UNPROVED; earlier diagnostics retain scope"
+}

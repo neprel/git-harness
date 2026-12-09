@@ -1,0 +1,11 @@
+{
+  "git-harness": {
+    "Stop": [
+      {
+        "type": "command",
+        "command": "exec /workspace/works/.venv/bin/python -I -B -c '# git-harness:managed-antigravity:v1\n# git-harness:managed-command:v1\nimport hashlib,json,sys\nfrom pathlib import Path\nfrom importlib import metadata,util\ntry:\n    version,origin,expected=sys.argv[1:4]\n    spec=util.find_spec(\"git_harness\")\n    if metadata.version(\"git-harness\") != version or spec is None or spec.origin is None:\n        raise ValueError()\n    actual=Path(spec.origin).resolve()\n    if str(actual) != origin:\n        raise ValueError()\n    files=sorted(p for p in actual.parent.rglob(\"*\") if p.is_file() and p.suffix in {\".py\",\".ts\"})\n    records=[(str(p.relative_to(actual.parent)),hashlib.sha256(p.read_bytes()).hexdigest())\n             for p in files]\n    digest=hashlib.sha256(json.dumps(records,separators=(\",\",\":\")).encode()).hexdigest()\n    if digest != expected:\n        raise ValueError()\nexcept (ValueError,TypeError,OSError,ImportError,AttributeError):\n    print(\"installation_changed: configured git-harness is missing or changed; \"\n          \"reinstall the pinned version and rerun config\",file=sys.stderr)\n    raise SystemExit(4)\nfrom git_harness.harnesses.antigravity.registration import main\nraise SystemExit(main(sys.argv[4:]))\n' 1.0.0 /workspace/works/.venv/lib/python3.12/site-packages/git_harness/__init__.py 96d100feb382cf96c7de9198420dd48303ca38bf633226dca539464e82e53be4 --completed-turn",
+        "timeout": 3
+      }
+    ]
+  }
+}

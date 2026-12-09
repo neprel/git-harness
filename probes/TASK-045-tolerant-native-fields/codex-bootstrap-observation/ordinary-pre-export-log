@@ -1,0 +1,8 @@
+.....                                                                    [100%]
+=============================== warnings summary ===============================
+../probes/TASK-045-tolerant-native-fields/codex-bootstrap-observation/test_observer.py:12
+  /Users/neprel/W/Dev/N/git-harness/probes/TASK-045-tolerant-native-fields/codex-bootstrap-observation/test_observer.py:12: PytestUnknownMarkWarning: Unknown pytest.mark.unit - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
+    pytestmark = pytest.mark.unit
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+5 passed, 1 warning in 8.53s

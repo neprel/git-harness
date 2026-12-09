@@ -1,0 +1,18 @@
+{
+  "status": "PARTIAL outer-Core fixture capture only; implementation STOPPED pending manager boundary disposition",
+  "paths": {
+    "works/tests/native/cycle_controller.py": "9e5a745f0d84129927cd35c1b1c9cd68d11e61e54d2201d4081ce7f7000a7746",
+    "works/tests/unit/test_cycle_controller.py": "6f9f4fb4c1eaa44fb108ad05cae6b9bac4b7fe2c740106081e8ba395e971fb9c"
+  },
+  "focused": {
+    "passed": 53,
+    "seconds": 0.94
+  },
+  "ruff_check": 0,
+  "ruff_format": 0,
+  "native_runs_after_partial_patch": 0,
+  "full_regression_after_partial_patch": false,
+  "staged": [],
+  "source_parent": "4a83f3409950ae08c52ee48fcc448c32ca9d59ac",
+  "unresolved": "Existing outer Python sys.stderr capture cannot reach exec guarded Claude supervisor; no existing complete both-stream sink identified within authorized boundary."
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "artifact": "portable-macos-15-intel-3.11-1",
+    "tests": 5254,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.7621736062103,
+    "commit": "3d07a0b30aaa5596bb639ce4098bec5d00a00168"
+  },
+  {
+    "artifact": "portable-macos-15-intel-3.12-1",
+    "tests": 5254,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.7621736062103,
+    "commit": "3d07a0b30aaa5596bb639ce4098bec5d00a00168"
+  },
+  {
+    "artifact": "portable-macos-15-intel-3.13-1",
+    "tests": 5254,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.77981651376147,
+    "commit": "3d07a0b30aaa5596bb639ce4098bec5d00a00168"
+  },
+  {
+    "artifact": "portable-ubuntu-latest-3.11-1",
+    "tests": 5242,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.79745942131264,
+    "commit": "3d07a0b30aaa5596bb639ce4098bec5d00a00168"
+  },
+  {
+    "artifact": "portable-ubuntu-latest-3.12-1",
+    "tests": 5242,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.79745942131264,
+    "commit": "3d07a0b30aaa5596bb639ce4098bec5d00a00168"
+  },
+  {
+    "artifact": "portable-ubuntu-latest-3.13-1",
+    "tests": 5242,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.8151023288638,
+    "commit": "3d07a0b30aaa5596bb639ce4098bec5d00a00168"
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "files": [
+    {
+      "root": "controlled",
+      "path": "canonical-0.json",
+      "mode": 420,
+      "size": 725,
+      "result": "copied",
+      "copied_size": 725,
+      "sha256": "eeae1ab90ccc86fb6be46d0d24a5469168c5788c9e79c3351af17365e58f53b3"
+    },
+    {
+      "root": "controlled",
+      "path": "controller.json",
+      "mode": 420,
+      "size": 13752,
+      "result": "copied",
+      "copied_size": 13752,
+      "sha256": "e409594e331b95b91beffe85e380265ae5bde5c51c6d8845fb078eaf306d98e8"
+    },
+    {
+      "root": "controlled",
+      "path": "native-0.json",
+      "mode": 420,
+      "size": 725,
+      "result": "copied",
+      "copied_size": 725,
+      "sha256": "eeae1ab90ccc86fb6be46d0d24a5469168c5788c9e79c3351af17365e58f53b3"
+    },
+    {
+      "root": "runner",
+      "path": "network.trace",
+      "mode": 420,
+      "size": 20901997,
+      "result": "size_limit_not_read"
+    }
+  ],
+  "copied_bytes": 15202,
+  "complete_regular_files": false,
+  "atomic_snapshot": false
+}

@@ -1,0 +1,173 @@
+{
+  "native_attempts": 1,
+  "native": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "failure_facts": [],
+    "observations": [],
+    "client": "codex",
+    "suite": "acceptance",
+    "exit": 0,
+    "platform": "linux",
+    "architecture": "aarch64",
+    "os_release": "7.2.12-orbstack-00394-gbecdd6130068",
+    "pin": {
+      "version": "0.174.0",
+      "sha256": "33a9518a5c8a23bb9e6706f57dae81db0dd48c2f7defd024edb3e060411806f7",
+      "lock_sha256": "e12f1cb1a6768edc064748832b2fcd55393cae21859a5bec867737e1d3db02c5",
+      "source": "https://registry.npmjs.org/@openai/codex",
+      "package": "@openai/codex",
+      "platform": "linux",
+      "architecture": "aarch64"
+    },
+    "node": {
+      "version": "22.19.0",
+      "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+      "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+    }
+  },
+  "native_seconds": 16.05,
+  "ordinary_controls": {
+    "passed": 6,
+    "seconds": 0.07,
+    "warnings": 1,
+    "initial_double_insertion_control_failed": 1,
+    "initial_other_controls_passed": 4
+  },
+  "event_count": 97,
+  "original_close_results": [
+    {
+      "bytes": 36056,
+      "error_class": null,
+      "event": "finish",
+      "original_state": {
+        "exit": 0,
+        "expected_close_exit": 0,
+        "quit_echo_observed": true,
+        "quit_enter_sent": true
+      },
+      "phase": "normal_close",
+      "result_bool": null,
+      "result_kind": "NoneType",
+      "sha256": "4dc0265cc6dc987eeb6dba83b29bd4958e1cdfac3c94387411262176984636b1",
+      "status": 0,
+      "view": "new-a",
+      "warning_lines": []
+    },
+    {
+      "bytes": 7710,
+      "error_class": null,
+      "event": "finish",
+      "original_state": {
+        "exit": 5,
+        "expected_close_exit": 5,
+        "quit_echo_observed": true,
+        "quit_enter_sent": true
+      },
+      "phase": "normal_close",
+      "result_bool": null,
+      "result_kind": "NoneType",
+      "sha256": "773e259521d0ac06662ceb5dad473820ac5badab8c83f17bb52a9c7513acebdd",
+      "status": 1280,
+      "view": "new-b-failed-sync",
+      "warning_lines": []
+    },
+    {
+      "bytes": 121951,
+      "error_class": null,
+      "event": "finish",
+      "original_state": {
+        "exit": 0,
+        "expected_close_exit": 0,
+        "quit_echo_observed": true,
+        "quit_enter_sent": true
+      },
+      "phase": "normal_close",
+      "result_bool": null,
+      "result_kind": "NoneType",
+      "sha256": "0094e162d2d4ecd52bd29ab59ddc9e0af4cc3ec00e29ba277cdbb61e6499bf75",
+      "status": 0,
+      "view": "resume-a",
+      "warning_lines": []
+    },
+    {
+      "bytes": 142634,
+      "error_class": null,
+      "event": "finish",
+      "original_state": {
+        "exit": 0,
+        "expected_close_exit": 0,
+        "quit_echo_observed": true,
+        "quit_enter_sent": true
+      },
+      "phase": "normal_close",
+      "result_bool": null,
+      "result_kind": "NoneType",
+      "sha256": "527bb32e7c6a399a3a68ea88eb2fda0089f9bab6b3edbd121b9abc42f192ee50",
+      "status": 0,
+      "view": "imported-c",
+      "warning_lines": []
+    }
+  ],
+  "complete_bootstrap_warning_lines": [
+    "warning: Codex thread/read: additional native field 'agentNickname'",
+    "warning: Codex thread/read: additional native field 'agentRole'",
+    "warning: Codex thread/read: additional native field 'attachedToThreadId'",
+    "warning: Codex thread/read: additional native field 'daybreakEnabled'",
+    "warning: Codex thread/read: additional native field 'daybreakProgramPropagationEnrolled'",
+    "warning: Codex thread/read: additional native field 'environments'",
+    "warning: Codex thread/read: additional native field 'extra'",
+    "warning: Codex thread/read: additional native field 'forkedFromId'",
+    "warning: Codex thread/read: additional native field 'historyMode'",
+    "warning: Codex thread/read: additional native field 'model'",
+    "warning: Codex thread/read: additional native field 'originator'",
+    "warning: Codex thread/read: additional native field 'projectId'",
+    "warning: Codex thread/read: additional native field 'reasoningEffort'",
+    "warning: Codex thread/read: additional native field 'recencyAt'",
+    "warning: Codex thread/read: additional native field 'section'",
+    "warning: Codex thread/read: additional native field 'sectionEnteredAt'",
+    "warning: Codex thread/read: additional native field 'threadSource'"
+  ],
+  "rendered": [
+    {
+      "source": "../probes/TASK-045-tolerant-native-fields/codex-bootstrap-observation/reports/task045-codex-observation/warning-002.bin",
+      "bytes": 5873,
+      "sha256": "056c9e77d53e7d8db662423617541ca4ed8d560e1b95eec5788a00891f2bdc19",
+      "stable_capture": true,
+      "cursor": [
+        52,
+        39
+      ],
+      "rows": 40,
+      "warning_visible": true,
+      "trust_dialog_visible": false,
+      "prompt_glyph_visible": true,
+      "quit_visible": false,
+      "scope": "actual captured prefix, cat-only existing Renderer; no native input/readiness claim from glyph/cursor alone"
+    },
+    {
+      "source": "../probes/TASK-045-tolerant-native-fields/codex-bootstrap-observation/reports/task045-codex-observation/phase-normal_close-imported-c.bin",
+      "bytes": 116941,
+      "sha256": "d15e446a3a179779a250e26c04063faf4afbb41eee7baa934d30679dcfb03151",
+      "stable_capture": true,
+      "cursor": [
+        2,
+        36
+      ],
+      "rows": 40,
+      "warning_visible": true,
+      "trust_dialog_visible": false,
+      "prompt_glyph_visible": true,
+      "quit_visible": false,
+      "scope": "actual captured prefix, cat-only existing Renderer; no native input/readiness claim from glyph/cursor alone"
+    }
+  ],
+  "container_removed": true,
+  "host_product_files_unchanged": 436,
+  "index": [],
+  "root_license_preserved": true,
+  "current_ci_arm64_client_identity": "UNPROVED",
+  "not_a_hosted_gate_or_cause_proof": true
+}

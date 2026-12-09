@@ -1,0 +1,111 @@
+{
+  "source_files_verified_after_observer": 435,
+  "installed_product_files_verified": 111,
+  "original_source_files_verified_in_build_before_observer": 436,
+  "task_only_observed_fixture": "works/tests/native/cycle_controller.py",
+  "observed_fixture_sha256": "119667709015b077cdc511b7f3053f08da0e84447984b3cd5b571d8b790f57d0",
+  "observer_sha256": "d212049709baf1948660a66de14ded1b45f7dc5fe3c0300338b531d2a568a84d",
+  "selected_manifest": {
+    "schema_version": 1,
+    "platform": "linux",
+    "architecture": "aarch64",
+    "node": {
+      "version": "22.19.0",
+      "directory": "/opt/task045-native/node-v22.19.0-linux-arm64",
+      "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+      "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+    },
+    "clients": {
+      "codex": {
+        "version": "0.174.0",
+        "package": "@openai/codex",
+        "platform": "linux",
+        "architecture": "aarch64",
+        "source": "https://registry.npmjs.org/@openai/codex",
+        "executable": "/opt/task045-native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+        "sha256": "33a9518a5c8a23bb9e6706f57dae81db0dd48c2f7defd024edb3e060411806f7",
+        "lock_sha256": "e12f1cb1a6768edc064748832b2fcd55393cae21859a5bec867737e1d3db02c5",
+        "lock_file": "/opt/task045-native/codex/package-lock.json"
+      },
+      "claude": {
+        "version": "2.1.337",
+        "package": "@anthropic-ai/claude-code",
+        "platform": "linux",
+        "architecture": "aarch64",
+        "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+        "executable": "/opt/task045-native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude",
+        "sha256": "1159d8c5981163c3c988f8f543f0314ae2decee19d9c97926bad203ce93fb5ca",
+        "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+        "lock_file": "/opt/task045-native/claude/package-lock.json",
+        "elf_machine": 183
+      },
+      "opencode": {
+        "version": "2.4.6",
+        "package": "@opencode/cli",
+        "platform": "linux",
+        "architecture": "aarch64",
+        "source": "https://registry.npmjs.org/@opencode/cli",
+        "executable": "/opt/task045-native/opencode/node_modules/@opencode/cli-linux-arm64/bin/opencode",
+        "sha256": "d27224c969353e8733cb246bc15ceba1f80ae9a61e9836bb051f7d9fdf3e379a",
+        "lock_sha256": "05708870aa3068748abacb6a40bcb461b273c162244a241962e3aa5b0a91a192",
+        "lock_file": "/opt/task045-native/opencode/package-lock.json"
+      },
+      "pi": {
+        "version": "1.8.0",
+        "package": "@earendil-works/pi-coding-agent",
+        "platform": "linux",
+        "architecture": "aarch64",
+        "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+        "executable": "/opt/task045-native/pi/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js",
+        "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+        "lock_sha256": "8bba4db4b8607da086e61712312922d2964a5a9a56812cdb57eb774fd4f71b99",
+        "lock_file": "/opt/task045-native/pi/package-lock.json"
+      },
+      "antigravity": {
+        "version": "1.5.27",
+        "release_tag": "1.5.27",
+        "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.27/agy_cli_linux_arm64.tar.gz",
+        "executable": "/opt/task045-native/antigravity/antigravity",
+        "sha256": "8cfc8f3138f7f93a8d7803d450379f27db9319c144102ad75635ef5f41f7d049",
+        "archive_file": "/opt/task045-native/antigravity/latest.tar.gz",
+        "archive_sha256": "bd48b7c4d813475221540ed0dc6e1b7bdc5403f7a7542dab0a7f420bd44ae54d",
+        "platform": "linux",
+        "architecture": "aarch64"
+      }
+    }
+  },
+  "latest_check": {
+    "metadata_versions": {
+      "codex": "0.174.0",
+      "claude": "2.1.337",
+      "opencode": "2.4.6",
+      "pi": "1.8.0",
+      "antigravity": "1.5.27"
+    },
+    "antigravity_archive_sha256": "bd48b7c4d813475221540ed0dc6e1b7bdc5403f7a7542dab0a7f420bd44ae54d",
+    "changed": false,
+    "selected_manifest": "/opt/task045-native/manifest.json",
+    "coding_clients_executed": 0
+  },
+  "native_executions": 0,
+  "image_id": "sha256:acedfed7880f767eacd2a37c295ed952151299517c4d0d37fbf011efb918f8bc",
+  "source_commit": "4a83f3409950ae08c52ee48fcc448c32ca9d59ac",
+  "tested_source_manifest_sha256": "2fcabe99bc19abff682d3f5d0c37d49ec872afd1bedf76c706698d1306f0a817",
+  "ordinary": {
+    "passed": 13,
+    "seconds": 0.37,
+    "warnings": 1
+  },
+  "test_observer_sha256": "58e7c3086d77938b33d6d2e6599dbd916db4627b016e29d77408438d07bc04ac",
+  "raw_export": "bytes(view.output) only at original close-exited/before-cleanup, existing2MiB bound, external /reports; no auth/profile/root export",
+  "native_environment_keys": [
+    "PATH",
+    "LANG",
+    "GPG_KEY",
+    "PYTHON_VERSION",
+    "PYTHON_SHA256",
+    "UV_TOOL_BIN_DIR"
+  ],
+  "current_hosted_client_identity": "UNPROVED: cancelled CI Agy1.5.26, current selectedlocal1.5.27; remaining first4 versions agree but actualOSdigests not assumed",
+  "native_execution_hold": "Await manager coordination; no Native launch authorized by this receipt"
+}

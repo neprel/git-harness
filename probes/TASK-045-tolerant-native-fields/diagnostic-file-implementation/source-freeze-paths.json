@@ -1,0 +1,13 @@
+{
+  "works/docs/cli.md": "0db5e8ce3cbf1401898a58f32367d56770a6cb97fe63dd2c1598619d9b1810ef",
+  "works/docs/testing.md": "eb2bc936f062431f1d956a8b8110b144a60495dcb5b3b30e1ff2e2b75dc37e65",
+  "works/src/git_harness/commands/run.py": "62e9539271907cfc654699d92af0491f89d7e2d0b5194a2e2ed4b64cece163e1",
+  "works/src/git_harness/diagnostics.py": "ce737d25634b8548b95679585ad7b6edd4ada6f18f59c98defda33aefbc2948a",
+  "works/src/git_harness/harnesses/claude/launch.py": "18ace7f1ce3bc144f8335bee9334b788670edfd72b16c94213a3d50958327415",
+  "works/src/git_harness/session.py": "5e11122b2d360e790c57412bb79e389545cec6dd3012017ac579c7406eb179ee",
+  "works/tests/integration/test_interactive_diagnostics.py": "b42010eb6b8bc7c098e918ceb6fd92f4a68d7e98f060db67b8eba3197722df87",
+  "works/tests/integration/test_run_command.py": "70ae32c59a290f82eb22fc653ed081e9246a0b30a68c65cecc52270226c19035",
+  "works/tests/native/pi/capsule.py": "7c2c79c622316e5441755804d59c4da7374060085e7896f987c8895e7f054597",
+  "works/tests/unit/test_diagnostics.py": "33012b8f91396daf58d4dc47f66fbc25c2466e9c98569bf3652365cbc49a0555",
+  "works/tests/unit/test_pi_native_suite.py": "53fae859df711ba99d8e75b53ef9fa39bfb8d9c2ab02b38ccd3c7a9b786d4ad0"
+}

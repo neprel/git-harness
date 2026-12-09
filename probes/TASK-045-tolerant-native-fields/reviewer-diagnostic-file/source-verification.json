@@ -1,0 +1,18 @@
+{
+  "commit": "8dc2021e1e53c7e2ea028a9c4c19f6a66485dc44",
+  "git_disk_verified": 439,
+  "exact_changed_paths": [
+    "works/docs/cli.md",
+    "works/docs/testing.md",
+    "works/src/git_harness/commands/run.py",
+    "works/src/git_harness/diagnostics.py",
+    "works/src/git_harness/harnesses/claude/launch.py",
+    "works/src/git_harness/session.py",
+    "works/tests/integration/test_interactive_diagnostics.py",
+    "works/tests/integration/test_run_command.py",
+    "works/tests/native/pi/capsule.py",
+    "works/tests/unit/test_diagnostics.py",
+    "works/tests/unit/test_pi_native_suite.py"
+  ],
+  "license_preserved": true
+}

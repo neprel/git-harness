@@ -1,0 +1,25 @@
+{
+  "scope": "ONE private existing Renderer data control, ZERO Native",
+  "input_sha256": "98dc7d90cde269cd1b933f754008d4cbd5534427c6b6214c61f0abdb7f90d9a4",
+  "input_hex": "1b5b324a1b5b4841421b5b366e1b5b31303b3230485a",
+  "original_queries": 1,
+  "extra_queries_or_tty_writes": 0,
+  "read_status": "available",
+  "existing_tmux_reply_hex": "1b5b313b3352",
+  "expected_query_reply_hex": "1b5b313b3352",
+  "report_matches_position_at_query": true,
+  "external_cursor_zero_based": [
+    20,
+    9
+  ],
+  "expected_post_chunk_cursor_zero_based": [
+    20,
+    9
+  ],
+  "echo_echonl_opost_protections_kept": true,
+  "private_tty_noncanonical_nonblocking": true,
+  "sleep_deadline_poll_loop_or_new_emulator": false,
+  "native_invocations": 0,
+  "historical_phase1_dsr_or_hosted_cause": "UNPROVED",
+  "frame_sha256": "418c008c3c27362b95c21f8cc716fd1f47751d74e55c5c86c05889b4bdcdf27c"
+}

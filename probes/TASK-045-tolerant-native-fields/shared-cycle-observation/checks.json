@@ -1,0 +1,146 @@
+{
+  "result": "INCOMPLETE authorized diagnostic cleanup",
+  "native_attempts": 1,
+  "native_retry": false,
+  "ordinary": {
+    "passed": 10,
+    "seconds": 0.14,
+    "warnings": 1
+  },
+  "local_finding": {
+    "phase": "1/claude",
+    "stage": "registered",
+    "original_wait_call_line": 443,
+    "original_predicate": "self.claude_empty_input",
+    "predicate_result": false,
+    "cached_frame_sha256": "241ad11e51184cd1dea7bc03d7e177149e4fa0940f30726092d763d6e649c1d3",
+    "predicate_frame_sha256": "241ad11e51184cd1dea7bc03d7e177149e4fa0940f30726092d763d6e649c1d3",
+    "same_capture_hashes": true,
+    "facts": {
+      "at_empty_predicate": true,
+      "cursor_inside": true,
+      "cursor_x": 2,
+      "cursor_x_two": true,
+      "cursor_y": 37,
+      "exact_match": false,
+      "frame_nonempty": true,
+      "frame_sha256": "241ad11e51184cd1dea7bc03d7e177149e4fa0940f30726092d763d6e649c1d3",
+      "lower_border": true,
+      "prompt_empty": false,
+      "prompt_prefix": true,
+      "row_count": 40,
+      "rows_40": true,
+      "upper_border": true
+    },
+    "prompt_row": "\u276f\u00a0warning: Codex read_history: additional native field 'thread_settings'",
+    "local_result_only": true,
+    "hosted_cause_unproved": true,
+    "running_not_cancelled": true
+  },
+  "cleanup": {
+    "diagnostic": "INCOMPLETE; owner-authorized signal at proven original empty-input wait; not native acceptance failure",
+    "parent_pid": 10,
+    "parent_birth": 1796779255.19,
+    "controller_pid": 23,
+    "controller_birth": 1796779256.64,
+    "controller_signal": "SIGINT after precleanup export",
+    "model_main": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "model_aux": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "phases": [
+      {
+        "phase": 0,
+        "harness": "codex",
+        "stage": "closed",
+        "before_events": 2,
+        "consent_actions": [],
+        "sid": "66883fab-3f2f-413f-95ec-cbfd156f8d9a",
+        "native_pid": 153,
+        "native_birth": 1796779261.68,
+        "canonical_events": 2,
+        "native_events": 2,
+        "prefix_preserved": true,
+        "repeat_noop": true,
+        "foreground_exit": 0,
+        "known_original_owner_gone": true
+      },
+      {
+        "phase": 1,
+        "harness": "claude",
+        "stage": "registered",
+        "before_events": 2,
+        "consent_actions": [
+          "theme",
+          "key-select",
+          "key",
+          "security",
+          "trust-select",
+          "trust"
+        ],
+        "sid": "7aaa5a81-7df4-410a-9f4b-4914cd868ab7",
+        "native_pid": 287,
+        "native_birth": 1796779268.64
+      }
+    ],
+    "forced_cleanup": true,
+    "exports_before_temporary_delete": true,
+    "input_redraw_retry": false
+  },
+  "container_removed": true,
+  "runner_exit": 1,
+  "runner_failed_tests": 1,
+  "runner_seconds": 367.91,
+  "raw_frame_sha256": "241ad11e51184cd1dea7bc03d7e177149e4fa0940f30726092d763d6e649c1d3",
+  "product_files_unchanged": 436,
+  "installed_files_verified_prelaunch": 111,
+  "index": [],
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "current_hosted_cause_and_client_identity": "UNPROVED",
+  "audit_trace_omitted_existing_size_bound": true,
+  "proposal_status": "HELD; no source patch",
+  "later_pure_data_dsr_source_control": {
+    "executions": 1,
+    "failed_correctness_assertion": 1,
+    "seconds": 0.18,
+    "native": 0,
+    "expected_at_query": [
+      1,
+      3
+    ],
+    "actual_and_post_chunk": [
+      10,
+      21
+    ],
+    "result_sha256": "e9a0560fe23b24a674e68b9ab76dd847130d66843b94032a18c4ecf3954e1512",
+    "scope": "Existing fixture transport source bug ONLY; historical Native/hosted cause unproved; no correction implemented"
+  },
+  "later_existing_renderer_report_control": {
+    "executions": 1,
+    "passed": 1,
+    "seconds": 0.14,
+    "native": 0,
+    "existing_report_at_query": [
+      1,
+      3
+    ],
+    "external_post_chunk_cursor_one_based": [
+      10,
+      21
+    ],
+    "result_sha256": "464920644b1d10fdb2bdcba6f197270986999ff4e5e8d7d0920bb4881cb69f91",
+    "scope": "Existing private tmux-generated report usable; proposed fixture-only relay unimplemented; historicalcauseUNPROVED"
+  }
+}

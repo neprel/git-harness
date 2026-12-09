@@ -1,0 +1,13 @@
+{
+  "event": "checkpoint",
+  "phase": "uncertain_send",
+  "view": "new-a",
+  "bytes": 9209,
+  "sha256": "69e67bf87ff70912f3781403e26ac498f2276a06f74270d118b7d0a0ffa91f7b",
+  "status": null,
+  "warning_lines": [],
+  "result_kind": "NoneType",
+  "result_bool": null,
+  "error_class": null,
+  "original_state": {}
+}

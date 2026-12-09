@@ -1,0 +1,38 @@
+{
+  "PLAN.md": {
+    "bytes": 3776,
+    "sha256": "ec926a745f7c8c4e379dbd3e9f74e84ec0954b42766b37d8ef1ea08db8b59baf"
+  },
+  "image-build.log": {
+    "bytes": 3448,
+    "sha256": "d0487cdc4d6980d982cc3ef65728c579f319686b8ee9a05d1d1dbda2571ab4e5"
+  },
+  "observer.py": {
+    "bytes": 9270,
+    "sha256": "f0f1c113c5ab601f1cf130f53667c1b660737c3fed855bc424887ac033052841"
+  },
+  "ordinary.log": {
+    "bytes": 706,
+    "sha256": "378d5e3f96e9d1f2311838234bd137e08576af4a4f62df7936f5b046c7f807b1"
+  },
+  "ordinary.xml": {
+    "bytes": 3272,
+    "sha256": "0274bd15e4e5e0daf79a22287e313cd820aee478156f33e059c639e52e0bfb5a"
+  },
+  "pre-export-unavailable-ordinary.log": {
+    "bytes": 706,
+    "sha256": "e741abb886ec9045ea583979206df1fa068d050a4d01e1e9c0773e9a08eec4ba"
+  },
+  "pre-export-unavailable-ordinary.xml": {
+    "bytes": 3082,
+    "sha256": "4e095f72c28b7ed9596ffafb051c21438c29e8eef1a5d356e65ec0c282aaed2d"
+  },
+  "prelaunch-verification.json": {
+    "bytes": 5390,
+    "sha256": "982ea4bfe98feb810e6d7f433e6a41aebaa081ec26dcf591f3c53d82282e8950"
+  },
+  "test_observer.py": {
+    "bytes": 11239,
+    "sha256": "d5e1be0e489f2d9ce874642a6e2a46309072f4899cf10790cc9c6b3308b9c87e"
+  }
+}

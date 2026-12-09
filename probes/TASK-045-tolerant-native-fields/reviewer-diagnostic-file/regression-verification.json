@@ -1,0 +1,25 @@
+{
+  "worker_portable_passed": 5286,
+  "worker_zero_fail_error_skip": true,
+  "independent_focused_passed": 232,
+  "independent_real_io_passed": 4,
+  "coverage_totals": {
+    "covered_lines": 13813,
+    "num_statements": 14856,
+    "percent_covered": 90.98879688261081,
+    "percent_covered_display": "91",
+    "missing_lines": 1043,
+    "excluded_lines": 47,
+    "percent_statements_covered": 92.979267635972,
+    "percent_statements_covered_display": "93",
+    "num_branches": 5674,
+    "num_partial_branches": 739,
+    "covered_branches": 4867,
+    "missing_branches": 807,
+    "percent_branches_covered": 85.77722946774762,
+    "percent_branches_covered_display": "86"
+  },
+  "retired_outer_fixture_restored": true,
+  "source_rechecked": 439,
+  "native_invocations": 0
+}

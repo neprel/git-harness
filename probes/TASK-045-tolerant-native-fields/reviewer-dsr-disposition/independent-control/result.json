@@ -1,0 +1,43 @@
+{
+  "scope": "ONE synthetic ordinary source-correctness control, ZERO Native",
+  "historical_phase1_query_count": "UNAVAILABLE; this is NOT that stream",
+  "historical_or_hosted_cause": "UNPROVED",
+  "source": "/Users/neprel/W/Dev/N/git-harness/works/tests/native/claude/channel_controller.py",
+  "source_sha256": "8e68811dd7f1711af7acaf15ff8ab28f88f59e438717253103f842c96e792205",
+  "chunk_hex": "1b5b324a1b5b4841421b5b366e1b5b31303b3230485a",
+  "chunk_sha256": "98dc7d90cde269cd1b933f754008d4cbd5534427c6b6214c61f0abdb7f90d9a4",
+  "queries_in_synthetic_chunk": 1,
+  "expected_position_at_query_one_based": [
+    1,
+    3
+  ],
+  "expected_reply_hex": "1b5b313b3352",
+  "post_chunk_position_one_based": [
+    10,
+    21
+  ],
+  "post_chunk_reply_hex": "1b5b31303b323152",
+  "actual_reply_hex": "1b5b31303b323152",
+  "reply_correct_at_query": false,
+  "reply_equals_post_chunk_cursor": true,
+  "original_pump_calls": [
+    {
+      "method": "feed",
+      "raw_sha256": "98dc7d90cde269cd1b933f754008d4cbd5534427c6b6214c61f0abdb7f90d9a4"
+    },
+    {
+      "method": "cursor",
+      "position_zero_based": [
+        20,
+        9
+      ]
+    }
+  ],
+  "final_renderer_cursor_zero_based": [
+    20,
+    9
+  ],
+  "native_invocations": 0,
+  "extra_wait_deadline_or_delay": false,
+  "frame_sha256": "418c008c3c27362b95c21f8cc716fd1f47751d74e55c5c86c05889b4bdcdf27c"
+}

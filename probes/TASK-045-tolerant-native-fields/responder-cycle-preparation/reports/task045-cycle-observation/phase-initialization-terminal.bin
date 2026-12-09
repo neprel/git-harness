@@ -1,0 +1,88 @@
+]11;?[>c[>q[c[?2026$p[?2027$p]7501;?]11;?[>4m[?1049h[?25l[?5W[?2004h[>4;2m[>5u[?u[H[2J
+[6G▄▀▀▄
+[5G▀▀▀▀▀▀
+[4G▀▀▀▀▀▀▀▀
+  ▄▀▀    ▀▀▄
+ ▄▀▀      ▀▀▄
+
+ Welcome to the Antigravity CLI. You are currently not signed in.
+
+ No authentication methods available.
+
+ Press ctrl+c or ctrl+d twice to exit.
+TASK015_PRIVATE_STATUS[H
+ [P
+[P
+[P
+[P
+▄[P
+
+Welcome to Antigravity CLI![K
+
+[1mChoose your color scheme:[m        ╭─────────────────────────────────────────────────────────────╮[11;34H│ [1m> you: [madd a greeting function[30X[11;96H│
+  > terminal[21X[12;34H│[61X[12;96H│
+    light[24X[13;34H│ [1m  Here's the change:[m[40X[13;96H│
+[5Gsolarized light[14X[14;34H│[61X[14;96H│
+[5Gcolorblind-friendly light    │   3     [1mimport[m "fmt"[40X[15;96H│
+[5Gdark[25X[16;34H│   4 [56X[16;96H│
+[5Gsolarized dark[15X[17;34H│   5  -  [1mfunc[m main() {[38X[17;95H │
+[5Gcolorblind-friendly dark     │   5  +  [1mfunc[m greet(name string) {[26X[18;95H │
+[5Gtokyo night[18X[19;34H│   6  +      fmt.Printf("Hello, %s!\n", name)[15X[19;95H │[20;34H│   7     }[51X[20;96H│[21;34H│[61X[21;96H│[22;34H│   ▾ Thought Process[41X[22;96H│[23;34H│     I need to add a greeting function. I'll use fmt.Printf. │[24;34H│   ⚙ tool: write_file main.go[32X[24;96H│[25;34H│   ◉ task: Implementing greeting[29X[25;96H│[26;34H│   ✗ error: compilation failed[31X[26;96H│[27;34H│   ⚠ warning: deprecation warning[28X[27;96H│[28;34H│   → link: [4mfile:///path/to/main.go[m[27X[28;96H│[29;34H│ [1m  ★ accent: [mhighlighted text[32X[29;96H│[30;34H│   · dim: press Enter to continue[28X[30;96H│[31;34H╰─────────────────────────────────────────────────────────────╯
+
+[5G[1m[Next][m
+
+  [1m↑/↓[m Navigate · [1menter[m Confirm[36;101H[2mGemini 3.1 Pro · low[m
+TASK015_PRIVATE_STATUS]11;?[4A[J[8d[1mTerms of Service & Data Use[m
+
+AI coding agents are known to have certain security risks, including autonomous code execution, data exfiltration,
+prompt injection and supply chain risks. Ensure that you monitor and verify all actions taken by the agent.
+[K
+------------------------------------------------------------------------------------------------------------------------
+[K
+  > [x] Yes, I agree to help improve Antigravity CLI by allowing[K
+[5G  Google to collect and use my Interactions data,[K
+[5G  subject to the Google Antigravity CLI Terms of Service[K
+[5G  and Google Privacy Policy. I understand I can[K
+[5G  choose to opt out later whenever I want via my[K
+[7Gsettings.[K
+[K
+[7GLinks:[K
+[7G- Terms of Service: https://antigravity.google/terms[K
+[7G- Privacy Policy: https://policies.google.com/privacy[K
+[K
+[5G[1m[Previous][m      [1m[Done][m[K
+[K
+[K
+  [1m↑/↓[m Navigate · [1menter[m Toggle[K[30;100H[1K[C[2mGemini 3.1 Pro · low[m
+TASK015_PRIVATE_STATUS[K[15;3H  [26;3H> [7m Previous [m[29;24HConfirm[26;3H  [1m[Previous][m    > [7m Done [m[5B[J[8d[17M[H[1mAccessing workspace:[m
+[K
+[1m/tmp/gh-cycle-_iy3fke1/native/work/agents/developer/1[m
+[K
+Do you trust the contents of this project?
+[K
+Antigravity CLI requires permission to read, edit, and execute files here.
+
+> Yes, I trust this folder
+  No, exit[>4m[<1u[?1049l[>4;2m[>5u[?u[0 q[J
+[6C▄▀▀▄        [1mAntigravity CLI 1.5.27[m
+[35D▀▀▀▀▀▀       Gemini API key
+[28D▀▀▀▀▀▀▀▀      Gemini 3.1 Pro (Low)
+   ▄▀▀    ▀▀▄     /tmp/gh-cycle-_iy3fke1/native/work/agents/developer/1
+  ▄▀▀      ▀▀▄
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+>
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+? for shortcuts[85X[85C[2mGemini 3.1 Pro · low[m[2A[2C[?25h[?25l/exit
+
+> /exit  [2mExit the CLI[m[K
+
+  [1m↑/↓[m Navigate · [1menter[m Select · [1mtab[m Complete
+esc to cancel[87X[87C[2mGemini 3.1 Pro · low[m[5A[7C[?25h[?25l[?2004l
+
+
+[J[3A[2C[K
+
+esc to cancel[87X[87C[2mGemini 3.1 Pro · low[m[2A[2C[?25h[6n[>4m[<1u
+
+[J[0 q

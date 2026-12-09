@@ -1,0 +1,34 @@
+{
+  "verified_evidence_files": 5,
+  "raw_predicate_frame_sha256": "241ad11e51184cd1dea7bc03d7e177149e4fa0940f30726092d763d6e649c1d3",
+  "safe_display_frame_sha256": "af7563b609f0d6023830b4440bedf9e7e8236825f5b7196d93880b21c8553258",
+  "same_capture_cursor": [
+    2,
+    37
+  ],
+  "original_predicate": false,
+  "actual_details": {
+    "at_empty_predicate": true,
+    "frame_sha256": "241ad11e51184cd1dea7bc03d7e177149e4fa0940f30726092d763d6e649c1d3",
+    "frame_nonempty": true,
+    "row_count": 40,
+    "cursor_x": 2,
+    "cursor_y": 37,
+    "rows_40": true,
+    "cursor_inside": true,
+    "cursor_x_two": true,
+    "prompt_empty": false,
+    "prompt_prefix": true,
+    "upper_border": true,
+    "lower_border": true,
+    "exact_match": false
+  },
+  "counterfactual_remove_rendered_warning_only": true,
+  "counterfactual_not_fix_or_buffer_proof": true,
+  "source_hashes_verified": {
+    "works/tests/native/cycle_controller.py": "26b6e088831c7901121d80a96bac8cbcd2ddcec2418085534dc01e7523cf11ca",
+    "works/src/git_harness/harnesses/codex/history.py": "bb419d6840f1c656d49e56d25d5cde59eb226eedd941c7ad3d88cc6abdacb0cc",
+    "works/src/git_harness/launch.py": "bebbc94512bd5ae7bc6cba0d37b68ee5d4e6f649e7e7cf6dbbc799eea2be49f4"
+  },
+  "native_calls": 0
+}

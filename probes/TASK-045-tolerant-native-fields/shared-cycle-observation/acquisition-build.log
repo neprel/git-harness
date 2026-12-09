@@ -1,0 +1,36 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 215B done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/git-harness-task045-codex-source:local
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [stage-0 1/2] FROM docker.io/library/git-harness-task045-codex-source:local@sha256:601d2674ec92ff0f410d22d38cc4d6b866ec8a99a7c60e20021833e5b67d12ed
+#4 resolve docker.io/library/git-harness-task045-codex-source:local@sha256:601d2674ec92ff0f410d22d38cc4d6b866ec8a99a7c60e20021833e5b67d12ed 0.0s done
+#4 CACHED
+
+#5 [stage-0 2/2] RUN --mount=type=secret,id=github_token .venv/bin/python scripts/provision_native.py --destination /opt/task045-native --client all
+#5 49.11 {"manifest": "/opt/task045-native/manifest.json", "clients": ["codex", "claude", "opencode", "pi", "antigravity"]}
+#5 DONE 50.4s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 72.0s done
+#6 exporting manifest sha256:c2d61f5ea21ae259771cc63637fb4d145b8710b0f6fd26d70e5ab321e2e19461 0.0s done
+#6 exporting config sha256:4b2132fdf7ea2f19c35c33a44c8681aee05c1619441e6e4f7cea289918327d2d done
+#6 exporting attestation manifest sha256:b32445fd7030ba82ad0b25456fb0582ae30cc8d64cdc0c46da9512aad93882ce 0.0s done
+#6 exporting manifest list sha256:2b893b2a4f401ab269beb6105667f5de29f9770277fc14f7ab88c7f743f3dc76
+#6 exporting manifest list sha256:2b893b2a4f401ab269beb6105667f5de29f9770277fc14f7ab88c7f743f3dc76 0.0s done
+#6 naming to docker.io/library/git-harness-task045-cycle-latest:local done
+#6 unpacking to docker.io/library/git-harness-task045-cycle-latest:local
+#6 unpacking to docker.io/library/git-harness-task045-cycle-latest:local 14.1s done
+#6 DONE 86.3s

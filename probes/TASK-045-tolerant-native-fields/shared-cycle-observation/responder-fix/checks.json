@@ -1,0 +1,58 @@
+{
+  "source_manifest_sha256": "2fcabe99bc19abff682d3f5d0c37d49ec872afd1bedf76c706698d1306f0a817",
+  "source_patch_sha256": "84a2577f54773f1d21f6db11b25345d8a7d97a18e34d0e965e23b5fee7d66450",
+  "freeze_paths_sha256": "abcfcdcba392c65705b324cca7589f3175a37b52791b55dca00a2307cae96634",
+  "source_files_verified": 436,
+  "product_source_files_unchanged": 111,
+  "changed_paths": 2,
+  "portable": {
+    "exit": 0,
+    "passed": 5266,
+    "native_deselected": 18,
+    "warnings": 77,
+    "seconds": 125.01,
+    "total_coverage": 90.99
+  },
+  "ci_summary": {
+    "tests": 5266,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.77981651376147,
+    "commit": "local"
+  },
+  "focused_existing": {
+    "passed": 151,
+    "seconds": 8.29,
+    "scope": "before final count-scan placement simplification; final exact-byte full suite also covers these controls"
+  },
+  "actual_corrected_pump_renderer": {
+    "passed": 1,
+    "seconds": 0.14,
+    "native": 0,
+    "query_reply": [
+      1,
+      3
+    ],
+    "post_chunk_cursor_zero_based": [
+      20,
+      9
+    ],
+    "existing_pump_ticks": 2,
+    "result_sha256": "f608afd2d7360955792863b7ba0798b81d0734cf833a9df24d5727fcf3d7ad89"
+  },
+  "ruff_check": 0,
+  "ruff_format": 0,
+  "requirements": 0,
+  "native_selection": {
+    "selected": 18,
+    "deselected": 5266,
+    "executed": 0
+  },
+  "whitespace_check": 0,
+  "index": [],
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "hosted_cause_and_historical_query_interleaving": "UNPROVED",
+  "native_runs_after_correction": 0,
+  "source_commit": "pending exact2path shared-index window; independent review before newNative/CI"
+}

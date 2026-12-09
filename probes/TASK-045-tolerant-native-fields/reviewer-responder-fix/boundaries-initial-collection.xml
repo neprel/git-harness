@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="0.053" timestamp="2026-12-09T04:53:56.272166+03:00" hostname="NLaptop15.local"><testcase classname="" name="probes.TASK-045-tolerant-native-fields.reviewer-responder-fix.test_boundaries" time="0.000"><error message="collection failure">ImportError while importing test module '/Users/neprel/W/Dev/N/git-harness/probes/TASK-045-tolerant-native-fields/reviewer-responder-fix/test_boundaries.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../probes/TASK-045-tolerant-native-fields/reviewer-responder-fix/test_boundaries.py:7: in &lt;module&gt;
+    from tests.native.claude.channel_controller import Renderer, View
+E   ModuleNotFoundError: No module named 'tests'</error></testcase></testsuite></testsuites>

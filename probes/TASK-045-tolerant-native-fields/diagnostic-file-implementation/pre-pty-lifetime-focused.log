@@ -1,0 +1,79 @@
+...............F...................................................      [100%]
+=================================== FAILURES ===================================
+_ test_core_and_exec_helper_share_file_but_direct_and_child_fd2_keep_original_pty _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3997/test_core_and_exec_helper_shar0')
+
+    def test_core_and_exec_helper_share_file_but_direct_and_child_fd2_keep_original_pty(tmp_path):
+        helper = r"""
+    import os,subprocess,sys
+    from pathlib import Path
+    from git_harness.harnesses.claude import launch
+    target,cwd,sid=sys.argv[1:]
+    os.environ[launch.REGISTRATION]=target
+    def supervise(*args,**kwargs):
+        print("HELPER_PY_WARNING",file=sys.stderr)
+        assert os.isatty(2)
+        os.write(2,b"HELPER_DIRECT_FD2\n")
+        subprocess.run([sys.executable,"-I","-c","import os;assert os.isatty(2);os.write(2,b'CHILD_FD2\\n')"],check=True)
+        return 0
+    launch.supervisor.supervise=supervise
+    raise SystemExit(launch.main([target,cwd,str(Path(sys.executable).resolve()),sid,"new"]))
+    """
+        core = r"""
+    import os,subprocess,sys
+    from git_harness.cli import main
+    from git_harness.commands import run
+    project,helper,sid=sys.argv[1:]
+    before=os.fstat(2)
+    def interactive(target,*args,**kwargs):
+        print("CORE_PY_WARNING",file=sys.stderr)
+        now=os.fstat(2)
+        assert (now.st_dev,now.st_ino)==(before.st_dev,before.st_ino) and os.isatty(2)
+        os.write(2,b"CORE_DIRECT_FD2\n")
+        return subprocess.run([sys.executable,"-I","-c",helper,str(target.path),str(target.launch_directory),sid]).returncode
+    run.interactive=interactive
+    raise SystemExit(main(["run","--target",project,"--harness","claude"]))
+    """
+        master, slave = pty.openpty()
+        try:
+            result = subprocess.run(
+                [sys.executable, "-I", "-c", core, str(tmp_path), helper, SID],
+                env={
+                    "PATH": os.environ["PATH"],
+                    "GIT_HARNESS_DIR": "selected",
+                    "GIT_HARNESS_FILE": "worker.json",
+                },
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=slave,
+            )
+            os.close(slave)
+            slave = None
+            os.set_blocking(master, False)
+            terminal = bytearray()
+            while True:
+                try:
+                    chunk = os.read(master, 65536)
+                except OSError as error:
+                    if error.errno not in {errno.EIO, errno.EAGAIN}:
+                        raise
+                    break
+                if not chunk:
+                    break
+                terminal.extend(chunk)
+            assert result.returncode == 0, terminal.decode(errors="replace")
+            assert result.stdout == b""
+            path = tmp_path / "selected/.worker.json.runtime/diagnostics.log"
+            assert path.read_text() == "CORE_PY_WARNING\nHELPER_PY_WARNING\n"
+>           assert (
+                b"CORE_DIRECT_FD2" in terminal
+                and b"HELPER_DIRECT_FD2" in terminal
+                and b"CHILD_FD2" in terminal
+            )
+E           AssertionError: assert (b'CORE_DIRECT_FD2' in bytearray(b''))
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_interactive_diagnostics.py:84: AssertionError
+=========================== short test summary info ============================
+FAILED tests/integration/test_interactive_diagnostics.py::test_core_and_exec_helper_share_file_but_direct_and_child_fd2_keep_original_pty
+1 failed, 66 passed in 9.76s

@@ -1,0 +1,15 @@
+{
+  "commit": "8dc2021e1e53c7e2ea028a9c4c19f6a66485dc44",
+  "independent_passed": 236,
+  "verdict": "NO BLOCKING LOCAL FINDING; ready for manager ONE original-cycle coordination",
+  "files": {
+    "probes/TASK-045-tolerant-native-fields/reviewer-diagnostic-file/source-verification.json": "098442e69751e58daa0f2eca6097c6631ae65777ba5db429c442382683999189",
+    "probes/TASK-045-tolerant-native-fields/reviewer-diagnostic-file/real-io.xml": "968914a9a579a81efd1161749029551f06e4b4cabb182dc2155b003d8fc8271c",
+    "probes/TASK-045-tolerant-native-fields/reviewer-diagnostic-file/focused.xml": "c13d61a54cf46f088a513dc448a29fdfade36acf2c86fac93b0d74fa88fdca9a",
+    "probes/TASK-045-tolerant-native-fields/reviewer-diagnostic-file/test_real_io_loss.py": "091b3abaa0bcc2dd9ca2c2a8ce0953014ec406a6ba61b23ef0e3c2d6b952cad2",
+    "probes/TASK-045-tolerant-native-fields/reviewer-diagnostic-file/regression-verification.json": "43ab64ab0fb7c26d045bed1e2ef1fc243532eb589b5a275a2f1d1ba5787ba24a",
+    "probes/TASK-045-tolerant-native-fields/reviewer-diagnostic-file/ASSESSMENT.md": "5857605c66713c2199b71e5f38085b0d47eddeb31cc7a8d8cecfcde9ba9e0f9f",
+    "probes/TASK-045-tolerant-native-fields/reviewer-diagnostic-file/real-io.log": "a120868bd3fc09d509fffc59557d83c4a1b7c4ac7ff8bd6cf4e1a6bd1c89bd3b",
+    "probes/TASK-045-tolerant-native-fields/reviewer-diagnostic-file/focused.log": "20c6ca520e84b686b01939557eff8b98ea76d41500099cd9ba919c3df7b6f0d9"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "phase": "1/claude",
+  "stage": "registered",
+  "original_wait_call_line": 443,
+  "original_predicate": "self.claude_empty_input",
+  "predicate_result": false,
+  "cached_frame_sha256": "241ad11e51184cd1dea7bc03d7e177149e4fa0940f30726092d763d6e649c1d3",
+  "predicate_frame_sha256": "241ad11e51184cd1dea7bc03d7e177149e4fa0940f30726092d763d6e649c1d3",
+  "same_capture_hashes": true,
+  "facts": {
+    "at_empty_predicate": true,
+    "cursor_inside": true,
+    "cursor_x": 2,
+    "cursor_x_two": true,
+    "cursor_y": 37,
+    "exact_match": false,
+    "frame_nonempty": true,
+    "frame_sha256": "241ad11e51184cd1dea7bc03d7e177149e4fa0940f30726092d763d6e649c1d3",
+    "lower_border": true,
+    "prompt_empty": false,
+    "prompt_prefix": true,
+    "row_count": 40,
+    "rows_40": true,
+    "upper_border": true
+  },
+  "prompt_row": "\u276f\u00a0warning: Codex read_history: additional native field 'thread_settings'",
+  "local_result_only": true,
+  "hosted_cause_unproved": true,
+  "running_not_cancelled": true
+}

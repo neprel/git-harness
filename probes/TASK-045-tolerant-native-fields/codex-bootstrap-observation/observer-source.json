@@ -1,0 +1,8 @@
+{
+  "source_image": "sha256:601d2674ec92ff0f410d22d38cc4d6b866ec8a99a7c60e20021833e5b67d12ed",
+  "original_controller_sha256": "5e2b51a6fcae9a1b77be62f83f68123b96eb81e7834f5a4c523cce8b0e660f1d",
+  "observed_controller_sha256": "f111ad7b0bcc55acad3ff97dfdf6b35f3688cdaff718a3930d7e5df394f20c4a",
+  "observer_sha256": "338ff71f81c6808eea62300ba15ccaac058eb5ffeca8fa06675f401c7e9ce80b",
+  "insertion": "one task-only install call before existing top-level try/setup; exact remainder AST unchanged",
+  "product_patch": false
+}

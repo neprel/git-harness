@@ -1,0 +1,7 @@
+[
+  {
+    "path": "reports/owned-cleanup/before-controller-cleanup/native/home/.claude/sessions/287.860ac9be1de50975574dba2002dffb4a9579b9e44206786f02879987e5e78d89.key",
+    "sha256": "9a2b9d809cf0ced6295d03d888e5fbb602c6a7dc4bb962f239bf262dc607d841",
+    "reason": "Newly exported ephemeral native IPC session-key copy omitted; no key value retained or printed. Upstream export manifest remains unchanged."
+  }
+]

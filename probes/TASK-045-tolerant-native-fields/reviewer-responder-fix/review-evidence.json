@@ -1,0 +1,19 @@
+{
+  "commit": "4a83f3409950ae08c52ee48fcc448c32ca9d59ac",
+  "verdict": "NO BLOCKING FINDING; ready for manager original-cycle coordination, not final acceptance",
+  "independent_tests_passed": 210,
+  "native_invocations": 0,
+  "files": {
+    "probes/TASK-045-tolerant-native-fields/reviewer-responder-fix/source-verification.json": "c808953e289341002162242478a5e39dca32e272d767280585f163b0c525c009",
+    "probes/TASK-045-tolerant-native-fields/reviewer-responder-fix/focused.xml": "3f420ab2e910e3d6071126360d931364a9e6ecc7bd71e409b67f87f9ad34bd50",
+    "probes/TASK-045-tolerant-native-fields/reviewer-responder-fix/boundaries-initial-collection.log": "3ef161176896453a5a78e929471015ad168ee51d3b80f95ff81b69dc5b799e0a",
+    "probes/TASK-045-tolerant-native-fields/reviewer-responder-fix/actual-pump-result.json": "f608afd2d7360955792863b7ba0798b81d0734cf833a9df24d5727fcf3d7ad89",
+    "probes/TASK-045-tolerant-native-fields/reviewer-responder-fix/boundaries.log": "e45be053ce2b0b4919c09cf65ab4c43793d6c53be59d06c06af9c1360414e1f6",
+    "probes/TASK-045-tolerant-native-fields/reviewer-responder-fix/ASSESSMENT.md": "d425775717294929b0df16cacf71c6a8928ac4ad286053116dc7713656680679",
+    "probes/TASK-045-tolerant-native-fields/reviewer-responder-fix/boundaries.xml": "692eee273305ef4d39eddc3faf8e29beac9369a1a720b6ca4b1a80356955838f",
+    "probes/TASK-045-tolerant-native-fields/reviewer-responder-fix/test_boundaries.py": "d990d50a26c9e5f2db46a14334d3e8c72201727951b44d7f5c453b1d1db85b8f",
+    "probes/TASK-045-tolerant-native-fields/reviewer-responder-fix/focused.log": "82524f333620e6a2bf35b1b0f13a8e74e04c0996cf4834eca8ee6bb5e98a6707",
+    "probes/TASK-045-tolerant-native-fields/reviewer-responder-fix/boundaries-initial-collection.xml": "1e2bee19a9cc0dd3f56418007a6646f8090d0583f99b6ba1a824b231e461507d",
+    "probes/TASK-045-tolerant-native-fields/reviewer-responder-fix/test_actual_wire.py": "2944ae759f9c63c34a3bb6b67311edcaf7a7f144fed60b15834a5ace0608c906"
+  }
+}

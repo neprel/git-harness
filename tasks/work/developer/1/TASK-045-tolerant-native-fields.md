@@ -29,6 +29,35 @@ logging service, dependency, configuration option, public protocol/transport,
 history migration or release/bootstrap action. Keep adapter-specific decisions
 inside their adapters; reuse existing warning/error plumbing.
 
+## Approved interactive-diagnostics extension
+
+Owner approved exact CHANGE-012 revision98ce29f4263da1772719ba4b2557a4658ccede91
+on2026-12-09 after independent specification verification and SPEC-R1 closure.
+Implement FEATURE-003 R6 / FEATURE-011 R7 diagnostic-file clauses in this task.
+Preserve original estimate13 and earlier implementation/review history.
+
+- [ ] Interactive Core opens the resolved target runtime-directory diagnostics.log
+  before preparation; the owned Claude helper opens the same path before native
+  spawn. Append privately and keep diagnostics accessible, including custom
+  directory/filename and explicit registration-file targets. Document the path.
+- [ ] Redirect only Git Harness Python diagnostic stderr. Keep native fd2, input,
+  stdout/stderr, guarded helper argv/identity, callbacks and ownership unchanged.
+  Ordinary CLI including run --print keeps existing stderr. No new public option,
+  environment variable, dependency, logger service, rotation/retention mechanism
+  or diagnostic filtering. The file is separate from canonical history.
+- [ ] Opening failure returns1 before native spawn. Every write/flush failure
+  after successful open, including preparation and final flush, records failure
+  without interrupting existing launch/native lifetime or warning consumers;
+  report at command completion after any native lifetime and original cleanup.
+  Preserve an existing nonzero status; otherwise return1. No active-TUI fallback,
+  retries, memory-log infrastructure, fabricated success or ownership weakening.
+- [ ] Add focused ordinary file/subprocess/PTY regressions for both boundaries,
+  path discovery and I/O policy. Preserve/review diagnostic files in existing
+  native adapter/cycle evidence. All original cycle predicates, inputs, context,
+  prefix/no-op, exit/ownership/quota/audit checks remain. Remove or reconcile only
+  developer-owned partial outer-capture fixture patch after preserving its exact
+  existing evidence; do not stack misleading/double capture around product logging.
+
 ## Acceptance criteria
 
 - [ ] For each of the five adapters, inspect actual native input consumers and
@@ -232,3 +261,242 @@ LinuxARM64/macOSIntel allfive+onecycle each pending.0reviewer source/index/nativ
 push/dispatch. [Verdict and exact evidence](../../../../probes/TASK-045-tolerant-native-fields/reviewer-r2-recheck/ASSESSMENT.md).
 
 Manager/1 hosted coordination: independent exact-source local review closed R1/R2 and found no blocker at ec583942/tested94ab39ff. Exact113-path metadata c67dd008 preserves all436 product bytes; previous remote maine97752b2 is ancestor. Authorize one normal fast-forward push of this reviewed candidate and this decision to main existing CI trigger, no duplicate dispatch. Existing workflow resolves latest clients afresh and runs required Linux/macOS portable/adapter/cycle gates with unchanged isolation/mocks/audit. Reviewer/1 sole standard watcher after exact run assignment; developer holds source. No tag/release/publication/install/fleet action. Task stays work pending hosted evidence and final formal review.
+
+Manager/1 actual fresh hosted run: normal push succeeded e97752b2→3d07a0b30aaa5596bb639ce4098bec5d00a00168. Existing CI push run48191838550 is in_progress, https://github.com/neprel/git-harness/actions/runs/48191838550 . Product bytes remain reviewedec583942/tested94ab39ff. Reviewer/1 sole standard active watcher, bounded tool waits, report first actual failure promptly, retain original artifact/latest provenance. Developer holds source; manager owns any failure disposition. No duplicate dispatch, tag/release/publication or owner-native action.
+
+Manager/1 concurrent read-only investigation while CI48191838550 remains active: sole watcher checkpoint00:45UTC confirms both combined native execution steps42-44min, acquisition completed, no actual failed step. Developer inspect new warning emission paths against existing foreground TUI/control/probe/callback and fixture capture boundaries for a concrete blocking mechanism or ordinary-data reproduction, especially diagnostics sharing an active terminal. Use existing source/fixtures only; no guessed failure from duration, source edits, new native run, tracing/logging framework, timeout or CI cancellation. Report exact source-backed finding or explicit lack of evidence; reviewer remains sole CI watcher.
+
+Manager/1 targeted Codex investigation coordination while hosted native jobs remain active: read CODEX-BOOTSTRAP-OBSERVATION-PLAN.md; no current causal TUI failure proved and arbitrary warning injection would invent ordering. Prepare minimal task-only observer at existing pump/phase/before-cleanup boundaries and exact private Docker candidate, reusing current sourceec583942/94ab39ff and installed111 correspondence. A hosted ephemeral Docker image is not assumed locally available: derive existing local isolated image only if actual Codex binary/platform/digest matches current CI version artifact already downloaded by sole watcher. No new client choice/acquisition, competing reader, acceptance predicate, deadline or framework. Validate actual observer insertion/return/error/export with ordinary data, publish exact image/script/source receipts, then proceed ONE original Codex-only existing acceptance observation if all match; no repeated permission round for reversible setup fixes before any client. Native outputs remain original; new observations are diagnostic, not substitutes for hosted verdict. No source patch, CI cancellation or other-client replay without concrete evidence.
+
+Manager/1 diagnostic provenance precision: available current CI version artifact is x86_64; combined LinuxARM64 acquisition manifest is not yet exported. Requiring that unavailable hosted binary digest before any qualified local observation was an unnecessarily restrictive manager condition, not a product requirement. Proceed with ONE local LinuxARM64 existing Codex-only diagnostic if observed release matches current CI version and retained local official binary/integrity is verified; record exact architecture/digest and inability to prove identity to the in-progress hosted artifact. Keep sourceec583942/94ab39ff and installed111 exact. No new client acquisition/version choice or inference, no replacement of hosted gates or claim that a local pass resolves CI. All original audit/isolation/inputs/assertions and zero-client observer preparation remain. Reviewer need not fetch unavailable ARM64 artifact or duplicate watch.
+
+Manager/1 diagnostic disposition: one qualified local ARM64 Codex case passed1/16.05s with actual post-startup warnings, original functional/normal-close/audit assertions intact. No warning-caused blocker established; local artifact is not proven identical to hosted ARM64, and this pass cannot clear pending CI. No further local native replay/source change. Sole watcher may inspect the existing official GitHub live job UI once for actual last adapter/test progress if already accessible with existing tools/session, keeping standard watch active; no sign-in/manual takeover/config changes, custom log endpoints, new monitor/dependency or cancellation by duration. If inaccessible report limitation and retain normal watch.
+
+Manager/1 supplemental official live-UI observation (existing authenticated Chrome via native accessibility, no login/config change): Linux job147921427889 lines37-54 show original adapter results1P13.53s,3P84.21s,4P43.93s,1P9.40s,2P30.88s; next cycle isolation line56 present with no completion. macOS job147921427700 lines20-33 show1P66.30s,3P371.95s,4P105.01s,1P49.05s,2P117.23s; no subsequent cycle result/isolation line visible. Thus all five adapter selections visibly pass on BOTH OS; Linux pending shared-cycle execution, Mac boundary after final adapter remains to locate. This is actual UI log evidence, not an artifact download or complete job result. BrowserAct was unavailable; native Chrome access required no new session/login/permissions. No cancellation or product edit. Local Codex-only diagnostic adds no cause proof.
+
+Manager/1 shared-cycle observation coordination: read shared-cycle-observation/PLAN.md. Official latest Antigravity metadata queried via existing gh API now reports1.5.27; local retained1.5.26 is known older and is not selected for this next test. Use existing approved data-only latest-client provisioning flow to refresh official artifacts (resolve all five; reuse no older fallback), unchanged Node/uv/base/dependency scope; no client executes during acquisition, no real credentials in native environment. Record actual versions/integrity and differences from in-progress CI, which remain unproved until its artifacts export. Prepare minimal task-only original-cycle observer at existing six wait/close/CLI/precleanup boundaries, ordinary-validate actual insertion/single predicate/cancellation/export without new waits/queries/input/acceptance conditions. After exact436/installed111 and observer/image receipts pass, send hashes then perform ONE original shared-cycle diagnostic under unchanged mocks/audit/confinement, not per-adapter selections; no repeat permission round for zero-client setup corrections. Local result cannot replace hosted gate or prove historical cause. No source patch, diagnostic suppression, CI cancellation by duration, new dependency/framework, fork/project fabrication or model quota change.
+
+Manager/1 concrete local observation disposition: shared-cycle diagnostic passed Agy setup and Codex phase0, then registered Claude phase1 and waits at original empty-input site443. Actual same-capture frame hash241ad11e... equals predicate facts hash; row37 contains Codex read_history thread_settings warning after prompt, cursor2/37, geometry/borders/prefix true but prompt-empty/exact-match false. No phase1 user turn sent. This demonstrates local rendered warning interference with the original predicate, not actual composer buffer corruption or hosted-cause proof. Preserve phase/report/raw/frame/status/counters/source-order evidence, then only verified owned diagnostic cleanup; no extra input/retry/phase replay. Independent reviewer assesses exact facts and source. No source patch, warning suppression, UI-oracle relaxation or redraw workaround before concrete emission-path disposition.
+
+
+Developer/1 one original local shared-cycle diagnostic INCOMPLETE, no retry. Fresh official all5 acquisition Agy1.5.27, first4versions0.174.0/2.1.337/2.4.6/1.8.0; installed111/source436 match ec583942/94ab39ff. Actual phase1Claude empty predicate443 FALSE: exact rawframe241ad11e contains Codex thread_settings warning in prompt; other samecapture cursor/border/prefix facts true. Agyinit/Codexphase0 completed, no phase1fixedinput; Main/Aux allzero. Independent replay linked reviewer-claude-readiness. Manager-authorized verified owned cleanup/export beforetempdelete; containerremoved, original runner1F367.91s due explicitinterrupt, not acceptance outcome. Exports incomplete: original8MB/file bound omitted20.9MBnetworktrace; IPCkeycopy omitted/hashrecord only, manifests unchanged. Exact receipts/qualifications/proposal in probes/TASK-045-tolerant-native-fields/shared-cycle-observation/RESULTS.md and checks.json. Hostedcause/actualcomposerbuffer UNPROVED. Hold source/tests/index/native pending independent boundary disposition; no oracleloosening, diagnostic suppression or newlogframework. Task remainswork.
+
+
+Manager separately authorized ONE pure-data DSR source-correctness control without unavailable historicalquery prerequisite. Actual existing ClaudeView.pump+Renderer1F0.18s: one synthetic readchunk queryat(1,3), laterCUP+Z→(10,21), actualreply(10,21) after feedingentirechunk. ZeroNative; not historicalrace/hostedcause proof. Script/rawresult/independentdisposition request: probes/TASK-045-tolerant-native-fields/shared-cycle-observation/dsr-source-control/ASSESSMENT-REQUEST.md. Historicalphase1 rawPTYquerycount stillUNAVAILABLE; exactrenderedframe/counters/cleanup limits unchanged. Existing fixturetransport sourcebug evidence sent manager+reviewer; no source/logsink/oraclepatch pending independent disposition.
+
+Manager/1 CI disposition after reviewer-dsr-disposition independent reproduction: actual current View.pump/Renderer deterministically answers original6n at post-chunk position (1;3 expected vs10;21 actual). This is a confirmed fixture protocol defect, separate from unproved historical/hosted causality; local original cycle also recorded warning-text blocking its exact empty-input predicate. Cancel current CI48191838550 to correct/review the known-bad fixture rather than continue this candidate; no elapsed-time cutoff or failed-native-test claim. Retain11successful jobs, actual UI five-adapter subtest results and any final original artifacts; cancellation is manager action, not a synthetic pass/failure. No source patch authorized merely by this cancellation; minimal existing responder correction awaits data-only consumption proof/review.
+
+Manager/1 fixture correction scope selected after independent wrong-DSR reproduction and zero-Native natural-reply proof: existing renderer already generates correct original6n response at query position (1;3) while external final cursor is10;21. Implement minimal existing Renderer/View responder correction consuming only those already-generated private renderer cursor reports, preserving order/count/fragments and draining pending reports even when no new Native bytes arrive. Keep echo/OPOST protections, Native PTY/input/oracles/geometry and existing non-DSR mode/capability response behavior; never forward unrelated renderer responses. No added query/ACK protocol/emulator/framework/sleep/deadline, product diagnostics suppression or source warning-policy change. Add focused ordinary same-chunk/query-fragment/delayed/multiple/unrelated-report controls and reuse existing fixture checks; exact source review before any native repeat/new CI. Existing Core.stderr capture remains separate and is not the DSR fix.
+
+
+Developer/1 manager-authorized DSR fixture correction checkpoint: exactly2 testpaths, no product111 change. Source436manifest2fcabe99bc19abff682d3f5d0c37d49ec872afd1bedf76c706698d1306f0a817, patch84a2577f54773f1d21f6db11b25345d8a7d97a18e34d0e965e23b5fee7d66450, inventoryabcfcdcba392c65705b324cca7589f3175a37b52791b55dca00a2307cae96634. ExistingRenderer actual query-time reports only, pendingdrain each existingpump, fixedgeometry/fragments/order/count/unrelatedmode/cleanup guards; no Nativeinput/query/timeout/emulator/Corestderrcapture/productwarning change. Focused151P and actualcorrectedpump+Renderer1ordinaryP; finalportable/regression running on exact frozenbytes, Ruff/format/reqmap/nativecollect18P. Evidence shared-cycle-observation/responder-fix/REVIEW.md/source/patch/rawlogs. ZeroNative/newCI/indexempty; review then managerindexwindow before sourcecommit/native. Historicalcause remainsunproved.
+
+
+DSR fixture correction FINAL local verification: exactsource2fcabe99/patch84a2577f/inventoryabcfcdcb unchanged after5266P/18native deselected/77warnings/125.01s,total90.99%,branch85.77981651376147%,CI-summary0F/E/skip/exit0. Ruff/format/reqmap/nativecollect18/whitespaceP; all436diskhashes matched, product111unchanged,indexempty/rootLICENSEpreserved. Actualcorrectedpump+Renderer1P0.14s and affected151P retained with exactscope. Results/review/checks/rawcoverageJUnit under shared-cycle-observation/responder-fix. Request exact2path shared-index window inventoryabcfcdcba392c65705b324cca7589f3175a37b52791b55dca00a2307cae96634 beforecommit; independentreview before anynewNative/CI, no workerpush/dispatch. Taskwork; historicalcause and actualphase1DSR UNPROVED, oldnative diagnosticincomplete.
+
+
+Developer/1 responder SOURCE-only commit4a83f3409950ae08c52ee48fcc448c32ca9d59ac, parent3d07a0b3. Exact2authorized testpaths/inventoryabcfcdcb verified staged/result, all436Git+disk match tested2fcabe99, product111unchanged/rootLICENSEpreserved/indexempty/windowreleased. Receipt shared-cycle-observation/responder-fix/source-commit.json +FREEZE.md. Holdsource/tests/Native/newCI pending independent exactreview; metadata refresh afterverdict; taskwork/no globalmove. No extra test/native/push/dispatch.
+
+Manager/1 responder-fix exact-source review assignment: source4a83f3409950ae08c52ee48fcc448c32ca9d59ac / tested436map2fcabe99, product111 unchanged from approved/reviewedec583942. Inspect shared-cycle-observation/responder-fix RESULTS/REVIEW/FREEZE/source-commit/checks/raw5266XML and exact two-file diff. Verify actual query-time renderer response only, order/count/fragments, pending drain without new Native output, geometry/unrelated-report/mode behavior and descriptor cleanup; no new query/emulator/deadline/warning suppression or input-oracle relaxation. Recheck same-byte source-correctness control with legitimate asynchronous pending behavior and focused existing controls, reuse product R1/R2 approvals. No native or broad full-suite rerun absent concern. Record concrete verdict before manager original-cycle/native/CI coordination; task remains work, no source/index/push/dispatch.
+
+
+## Independent fixture responder exact-source review — reviewer/1
+
+SOURCE4a83f3409950ae08c52ee48fcc448c32ca9d59ac/tested436map2fcabe99 verified
+Git+disk, exactly2 authorized testpaths; product111 unchangedec583942, LICENSE
+preserved. NO BLOCKING FINDING: ready for manager original shared-cycle verification
+coordination, not native acceptance/closure. Independent201focusedP includes actual
+pump+Renderer original singlechunk/query, reply1;3 vs finalcursor20,9 after2existing
+pumps; additional9P all report splits/notready/order/mode/shortwrite. Original
+5266P/0F/E/skip XML and85.77981651376147%branch recomputed. Pending replies drain
+without newNative bytes; original count/order/fragments, geometry and FDcleanup
+preserved. No newquery/ACK/emulator/timeouts/oracleweakening/warningsuppression or
+Corestderr capture. R1/R2 remain closed; historical/hostedcause UNPROVED, cancelled
+CI separate; no reviewer source/index/Native/push/CI actions. Task remainswork.
+[Exact verdict/evidence](../../../../probes/TASK-045-tolerant-native-fields/reviewer-responder-fix/ASSESSMENT.md).
+
+Manager/1 zero-Native preparation while responder source is independently reviewed: update existing latest-client isolated image with exact4a83f340/two fixture files, validate436-source2fcabe99 and unchangedinstalled111. Reuse original shared-cycle observer/inputs/assertions, no new general collector. Repair only missing raw evidence export: at existing phase-close/precleanup boundary explicitly copy bytes(view.output), not rendered frame, before view becomesNone; ordinary control must prove exported bytes equal the actual attribute and survive cleanup. Existing2MiB stream bound/controlled data scope stays, no auth/environment/profile export. Record actual latest acquisition/provenance and source/observer/image receipts; if a tool release changed, use existing data-only latest flow, never old fallback. No Native execution until exact responder review and manager coordination. One original cycle is the next target, no adapter matrix.
+
+Manager/1 original-cycle coordination: independently reviewed responder source4a83f340/tested2fcabe99 has no blocking finding. Read responder-cycle-preparation PLAN/prelaunch-verification: imageacedfed7880f767eacd2a37c295ed952151299517c4d0d37fbf011efb918f8bc, observerd212049709baf1948660a66de14ded1b45f7dc5fe3c0300338b531d2a568a84d, observed controller119667709015b077cdc511b7f3053f08da0e84447984b3cd5b571d8b790f57d0;436-source-before-observer/installed111 and latest metadata verified. Ordinary13P proves exact bounded PTY-buffer copy before close/cleanup, distinct from rendered frame. Authorize ONE original shared-cycle Docker observation with the prepared existing runner and unchanged six-phase inputs, mocks, audit, isolation and assertions. No new timeout, warning suppression, Corestderr capture, acquisition or adapter matrix. Preserve raw/report/phase facts before original cleanup; report actual result or concrete blocked phase. Local diagnostic cannot replace hosted Linux/macOS gates or establish historical cause. No product/source/index/push/CI/publication action; metadata after result.
+
+Manager/1 fixed-cycle diagnostic disposition: original Agy initialization and Codex phase0 completed; actual Claude phase1 registered but original empty-input predicate443 false with same-capture warning text at prompt, other cursor/geometry/prefix facts true (finding frame5ccaebac). Reviewed DSR correction does not resolve this separate observed boundary. Authorize only verified owned diagnostic interruption/cleanup, preserving new bounded actual PTY buffer before original cleanup, report/counters/source receipts and exact predicate facts. No input/redraw/retry, no timeout outcome or successful acceptance claim. Request independent reviewer comparison of existing launch stderr capture versus this exact warning-emission/foreground boundary; no product warning suppression or oracle change. Source edit/new native/CI remain held pending concrete minimal disposition.
+
+
+Manager-coordinated ONE corrected original localcycle launched imageacedfed78/source4a83/2fcabe99/observerd2120497, latestmetadataunchanged(all5 Agy1.5.27), no Corestderr workaround. Actualphase1Claude registered still waits at originalemptyguard443 FALSE, samecapture5ccaebac withcursor2/37/borders/prefix/40rows true but promptrow includes Codex thread_settings warning. InitialAgy andCodexphase0 completed; correctedDSRalone doesnotremove thislocalrefusal. Boundedfinding responder-cycle-preparation/finding-claude-empty-input; exactrenderedframe NOT rawPTY. Nativecase stillrunning, rawPTY scheduledatclose/precleanup via13ordinaryPobserver; no input/redraw/deadline/retry/cleanup. Manager informed; source/index/push/CI held, hostedcause/actualbuffer UNPROVED.
+
+
+## Existing Core stderr boundary disposition — reviewer/1
+
+At4a83f340, independently replayed new sameframe5ccaebac: originalClaude
+emptyguard FALSE with cursor2/37 and warningtext, otherfacts true. Minimal reuse
+of EXISTING _core_launch_capture for six CoreCycle.run launches is valid fixture
+channel separation; no required cycle assertion must change. OriginalPython
+diagnostics must remain retained/reviewable, errors not ignored; native/directfd2
+remains originalTTY, independently verified with ordinarydata, existinghelper13P.
+Exactpatch still requires review. No requirement to mix Corewarnings/nativecomposer;
+TASK045 permits console/log. Keep all original input/oracles/phase/prefix/noop/
+exit/owner/mock/audit checks. Passing capturedcycle would not prove unwrappedTTY
+warning presentation or historical/hostedcause; no suppression/DSRcausal claim.
+[Boundary assessment and evidence](../../../../probes/TASK-045-tolerant-native-fields/reviewer-core-stderr-boundary/ASSESSMENT.md).
+Zero reviewer source/index/Native/fullsuite/CI; taskwork.
+
+Manager/1 minimal fixture boundary correction authorized after reviewer-core-stderr-boundary/ASSESSMENT.md: reuse existing _core_launch_capture once per unique phase Core run in Cycle.run, preserving retained reviewable Python diagnostic files and original Native fd2/PTY. Do not wrap direct native initialization. Keep all existing input/predicate/phase/prefix/no-op/exit/owner/quota/audit assertions; no filtering/errors ignored, logger/framework/new dependency, product edits or timeout. Add focused ordinary integration controls for exact launch/helper/file retention and unchanged terminal descriptors using existing testing patterns; reuse reviewed helper controls. Record that captured-cycle coverage does not establish unwrapped shared-TTY presentation or historical/hosted cause. Exact patch and tests require independent review before new native/CI. Preserve previous interrupted diagnostics and actual raw bytes/export limitations.
+
+
+Reviewer/1 corrected-cycle raw8552/SHA1ba8c71c independently verified: THISrun
+literal/private/C1 6n all0. Codexwarning offsets0/72/250/322/394/466/538/8449;
+ALLwarnings additionally144. Lastwarning follows Claudeheader7085 in byteorder;
+emitter/buffer/paint/hostedcause UNPROVED. Existingcapture remains eligible but
+unproved sufficient; no allwarningsprelaunch/captureallchildren claim. Incomplete
+interrupted diagnostic/zero Main/Aux retains scope. Evidence:
+reviewer-core-stderr-boundary/raw-order-verification.json and assessment followup.
+
+
+Reviewer/1 material EXEC-helper qualification at4a83f340: source route verified
+Claude.supervisor NativePopen131 -> register179 -> session._prepare_registration
+oldadapter.probe874 -> Codex.runtime coldstorage.read324 -> decode/_warn_fields.
+Conditional legitimate route, dynamic emitter UNPROVED. Outer Core Pythonstderr
+capture cannot cross exec; valid partial separation, not complete latewarningfix.
+No existing tested boundary identified reaching helper while retaining Nativefd2
+and actualCore guardedlaunch unchanged. Keep owner/handoff probe, diagnostics and
+originaloracles. Authorizedouterpatch remains reviewable in limitedscope; native
+held for manager disposition. Any wider routing/native-stderr coverage change
+requires explicit scope determination, not implicit approval here. No reviewer
+source/index/Native/fullsuite/ownerrequest. See reviewer-core-stderr-boundary/
+EXEC-HELPER-QUALIFICATION.md. R1/R2/DSR reviews retain scope; taskwork.
+
+
+Corrected original localcycle remains diagnosticINCOMPLETE after authorizedownedcleanup/containerremoval; rawview.output8552/SHA1ba8c71c capturedprecleanup, THISrun DSRliteral/private/C1 counts0, Main/Aux zero; source4a83 didnotremove phase1emptyguard443 warningrowrefusal. Nine totalwarningprefixes vs eightCodex (labelclarified, rawunchanged); lateCodex8449 afterClaudeheader7085. No auth/profileexport; original8MB bound omittednetworktrace. Manager-authorized partialoutercapture exact2testfiles nowunstaged, focused53P0.94s/RuffP, no full/Nativeafterpatch. Manager haltedfurtherimplementation because exec'dguardedClaudehelper source coldprobe canemitCodexwarning; outerPythoncapture cannotreachit. Existing singlecompletebothstream sink NOT identified withinconstraints; no helper/productintercept/env/wrapper/logger/filter/oraclechange. State/partialdiff/rawqualifications responder-cycle-preparation/RESULTS.md and outer-capture-partial-state.json; Native/source/indexhold pending boundarydisposition. Taskwork, no acceptance claim.
+
+Manager/1 owner-confirmed diagnostic discovery (2026-12-09): while a native TUI is open, Git Harness warnings go to a separate accessible diagnostic file instead of painting over the TUI; ordinary CLI commands retain stderr warnings. Goal: preserve useful warnings and interactive input display, including the separately execd Claude supervisor. Scope excludes native stderr redirection, new service/dependency/options, warning filtering or weaker acceptance predicates. This confirmation authorizes specification planning, not unreviewed product implementation. Manager owns extension of existing CHANGE-012; existing approvals/review evidence remain intact. Request developer read-only minimal design recommendation for file location using resolved target/environment settings, both Core/helper boundaries and file-open/error behavior, preserving actual guarded invocation/owner receipts. Product/source/native/CI hold pending exact specification verification and owner approval. Updated root/role AGENTS instructions effective; active developer/reviewer must reread and confirm, repair-channel exception remains recorded in CHANGE-012.
+
+Manager/1 exact interactive diagnostic-file proposal revision 567fb4ac6fd8e93854b81b80662742e82aecc67e: only existing CHANGE-012 metadata and replacement FEATURE-003 R6/FEATURE-011 R7 changed; other seven replacements byte-identical200f9b8b, current specs and prior approvals untouched. Reviewer assigned independent spec verification of Core/helper boundary, resolved-target path, ordinary stderr and Nativefd2 preservation, append/private-file/access semantics and prelaunch/deferred I/O failure1 policy; no framework/options or weakened assertions. Owner confirmed discovery, final concrete spec approval remains pending. No implementation/native/CI authorization; index empty after exact three-path spec-only commit.
+
+
+## Independent interactive-diagnostics spec review — reviewer/1
+
+Revision567fb4ac6fd8e93854b81b80662742e82aecc67e vs4a83f340: exact3specpaths
+verified; other7 replacement artifacts byte-identical200f9b8b, product/current
+contracts untouched. RETURN FOR ONE CLARIFICATION before final ownerapproval;
+no implementation authorized.
+
+SPEC-R1: FEATURE003R6 opens/captures before preparation, but nonthrow/deferred
+write/flush failure policy is explicitly limited to 'during the native lifetime'.
+A successful open followed by a failed write/flush from prepare/probe warnings
+before Native spawn is therefore not assigned a normative outcome. CHANGE.md
+uses broader 'a later write/flush failure' without that restriction. This is a
+real boundary: launch.interactive calls prepare/synchronize before childPopen.
+Align replacement requirement and FEATURE011 verification with the intended
+policy for the entire successfully-opened diagnostic context, explicitly covering
+pre-spawn preparation and final flush/close as applicable. Define whether a
+pre-spawn write failure prevents launch or uses the proposed deferred policy;
+reviewer does not select that product behavior. No retry/buffer/framework needed
+or requested. Existing cleanup/history/nonzero precedence must remain.
+
+Other reviewed aspects have no blocking finding: Target.runtime_directory is
+deterministic from resolved registration path, shared by Core/validatedClaude
+helper without argv/env change; append/private/readable documented file is within
+confirmed diagnostic scope. Two explicit in-process boundaries address exec
+separation while nativefd2/terminal and ordinaryCLI stderr remain unchanged.
+Deferred I/O failure can be remembered as bounded state and surfaced after
+original lifetime/cleanup without entering codec/admission or forcing Native;
+plain redirect_stderr(file) alone is insufficient, as design already records.
+Original owner/handoff/history/oracles/CI gates retained; prior R1/R2/DSR reviews
+keep scope, historical/hostedcause remains unproved. Inspection only; zero
+reviewer source/index/Native/CI actions and no ownerapprovalrequest.
+
+Manager/1 SPEC-R1 correction proposed at 98ce29f4263da1772719ba4b2557a4658ccede91: one deferred policy for every write/flush failure after successful diagnostic-file open, including preparation before spawn and final flush. Such failures preserve existing launch/lifetime and are reported at command completion after any started Native and original cleanup; opening failure still prevents spawn. Preserve existing nonzero status else1. Exact same three spec paths only; no implementation/native authorization. Original rejecting reviewer assigned targeted recheck before final owner approval.
+
+
+## Independent SPEC-R1 targeted re-review — reviewer/1
+
+Exactrevision98ce29f4263da1772719ba4b2557a4658ccede91 vs567fb4ac: same3specpaths
+only, working bytes equal committed revision. SPEC-R1 CLOSED; NO REMAINING
+BLOCKING SPEC FINDING. Ready for manager final concrete ownerapproval; this
+review is not owner approval or implementation authorization.
+
+CHANGE/F003R6/F011R7 now consistently define ONE deferred policy for every
+write/flush failure aftersuccessfulopen, explicitly preparation-beforePopen,
+native lifetime and finalflush. Diagnostic I/O failures preserve existing launch/
+lifetime/cleanup, do not escape into decode/probe/admission or fallbackTTY;
+reported at commandcompletion afteranystartedNative/originalcleanup. Other
+pre-spawn failures retain outcome; existingnonzero preserved, else1. Opening
+failure remains distinct, error1/noNativechild. Verification covers the same
+boundaries. This closes the actual scope ambiguity without adding mechanisms,
+retry/buffering/framework/options or changing guardedargv/nativefd2/ordinaryCLI.
+Earlier positive spec review and other7==200f check reused; prior R1/R2/DSR
+source approvals retain originalscope. Historical/hostedcause remainsUNPROVED.
+No new tests, product/source/index/Native/CI, ownerrequest or tasktransition.
+
+Manager/1 implementation authorization: owner approved concrete98ce29f4 after
+independent reviewer SPEC-R1 closure. Task extension above is effective; earlier
+source/native hold is lifted ONLY for this approved implementation and ordinary
+verification. Existing field-tolerance product/R1/R2 and DSR review scopes remain,
+but changed paths need fresh independent review. Developer preserves exact prior
+partial fixture patch evidence and reconciles own two-path unstaged changes;
+no unrelated reset/staging. Use uv in works, focused meaningful controls, then one
+final applicable portable/check run. Request scoped shared-index window before
+source commit; submit exact source/test/evidence inventory for independent review
+before any native replay/new CI. No owner-host client, paid inference, publication,
+fleet launch, version selection, extra dependency or new framework authorized.
+
+Manager/1 actual final portable result on first diagnostic freeze2950b7ce:5285P/1F, failure in existing Pi native capsule assertion len(files)==111 after adding diagnostics.py. Developer must verify exact installed-package resource cause and correct only stale own-package fixture/test expectations while retaining complete resource/origin/integrity checks. Preserve original failed raw evidence/freeze, update scoped inventory after correction, run affected regression and final applicable portable checks once on revised bytes. This is an authorized implementation regression correction, not a harness release/hash gate or scope expansion. No native/CI until independent exact-source review.
+
+
+Developer/1 approved98ce29f4 implementation FINAL local checkpoint: product Core+validatedexecClaude helper same targetruntime/diagnostics.log Pythoncontexts; Nativefd2/guardargv/owner unchanged, ordinaryCLIstderr, open1/noNative, ALLpostopenwriteflush failures deferred afteroriginallifetime/cleanup, nonzero preservedelse1. Prior ownpartial2fixturepaths preserved/restored, no doublecapture. Final439source54cf875178dffe2fe58a2cfbdf8033708c3d316fefdfffe8c95268e5bf80e471, patch6bab7d0dfda1e74ac74442ebae589c15d58fa025e8ea3d49f1d1bf4fc1e8f182, exact11inventory85c0554f8e1553b5c65f6b4bffd3050f444db10fe6ae066f8cccf67ee535bff0. Final5286P/18native deselected/77warnings119.09s,total90.99%,branch85.77722946774762%,summary0F/E/skip/exit0. Ruff345/map/collect/whitespaceP, all439hashes/indexempty/LICENSEpreserved. Focused67P+shortwrite1P+resource100P; priorfull1F5285P was stale ownpackage111 assertion after diagnostics.py adds112; exactcount/completehash/origin guard retained112. All failedrawsnapshots preserved. Evidence diagnostic-file-implementation/RESULTS/REVIEW/checks/source/inventory. Request exact11path sharedindexwindow beforecommit; independent exactreview before Native/newCI. No ownerclient/paidinference/push/publication/taskmove. Taskwork; historicalcause unproved.
+
+Manager/1 diagnostic implementation SOURCE-only shared-index window granted: exact11 paths in diagnostic-file-implementation/source-freeze-paths.json SHA85c0554f8e1553b5c65f6b4bffd3050f444db10fe6ae066f8cccf67ee535bff0, tested439 source54cf8751, patch6bab7d0d, final5286P. Manager verified all439 disk hashes and rootLICENSE/indexempty. Stage ONLY listed11 paths, verify staged names+hashes, commit source-only, verify result matches tested439 and release window. No task/probe/spec/owner overlay staging; preserve failed resource-count snapshot and all prior evidence. Source holds after commit for exact independent review before any native or CI.
+
+
+Developer/1 SOURCE-only diagnostic implementation commit8dc2021e1e53c7e2ea028a9c4c19f6a66485dc44, parent756d3943eb94a535a543dfe8f76ef5ec2e25d6ef. Exact11authorized paths/inventory85c0554f verified staged/result; all439Git+disk matchtested54cf8751,112ownpkgresources/rootLICENSEpreserved/indexempty/windowreleased. Fullreceipt diagnostic-file-implementation/source-commit.json/FREEZE.md; no extra tests/Native/newCI/push/publication. Taskwork; holdsource/native pending independentexactreview, metadata later afterdisposition.
+
+Manager/1 exact diagnostic implementation in-work review assignment: source8dc2021e1e53c7e2ea028a9c4c19f6a66485dc44, tested439 manifest54cf8751, exact11path inventory85c0554f, approved98ce29f4. Reviewer checks diagnostic-file-implementation RESULTS/REVIEW/FREEZE/source-commit and raw5286XML/coverage plus exact diff: Core and validated exec-helper placements/same target path, ordinary CLI stderr, Native descriptors/guard identity, append/access/private-file behavior and open/deferred write-flush-close outcomes across preparation/lifetime/cleanup, no mutation of original admission/history/probe semantics. Check runtime-directory setup extraction preserves locks; exact own-resource112 correction preserves complete identity/hash validation. Reuse unaffected R1/R2/DSR scopes and full worker tests; focused independent ordinary controls only absent concrete concern. No native/full-suite/CI/index/product edits. Record readiness for manager ONE original-cycle verification or precise finding. Task remains work until hosted gates/formal final review.
+
+Manager/1 concurrent zero-Native preparation authorized while exact source8dc2021e is independently reviewed: update existing isolated latest-client image with tested439 map54cf8751 and installed112 current product resources; reuse original single-cycle observer/inputs/assertions and bounded actual PTY export. Verify latest metadata via existing data-only flow (refresh changed official artifacts, no older fallback), exact source/image/observer/package receipts. Preserve prior diagnostic runs unchanged. Ensure new product diagnostics.log is retained/exported with its original path/hash under existing controlled-data bounds and is explicitly reviewable; no profile/auth/environment export or generic collector. No native execution, source/test edits, new framework/timeout or CI before reviewer verdict and manager coordination.
+
+
+## Independent approved diagnostic implementation review — reviewer/1
+
+SOURCE8dc2021e1e53c7e2ea028a9c4c19f6a66485dc44/tested439map54cf8751 exactGit+disk
+verified,11paths/LICENSEpreserved; approved98ce29f4. NO BLOCKING LOCAL FINDING:
+ready for manager ONEoriginalsharedcycle coordination, not native/hostedacceptance
+or closure. Independent232focusedP +4realclosedFDlossP: Core/helper samepath,
+validatedhelper/beforeprepare/spawn, ordinaryCLI/nativefd2/guardidentity, append/
+readability, openfailure and deferred preparation/lifetime/finalflush/close errors,
+status9/conflict6/originalKeyboardInterrupt/cleanup preserved. Sessiondirectory
+extraction retains locksemantics; ownpackage111to112 preserves allhash/origin
+checks. Rawworker5286XML0F/E/skip/85.77722946774762branch independently parsed;
+retiredouterfixture verified restored. Reuse unaffectedR1R2/DSR approvals and
+workerfullsuite. No newNative/fullsuite/product/index/CI; taskwork. Historical
+emitter/buffer/paint/hostedcause UNPROVED; next diagnostics must be retained/reviewed.
+[Exact verdict/evidence](../../../../probes/TASK-045-tolerant-native-fields/reviewer-diagnostic-file/ASSESSMENT.md).
+
+Manager/1 independent source8dc2021e review accepted locally: reviewer-diagnostic-file/ASSESSMENT.md no blocker, all439 Git/disk/exact11 verified, independent232P+4actual-FD-loss controls, original5286XML/coverage checked. Authorize ONE original shared-cycle observation after current zero-Native preparation produces and verifies exact image/observer/source439/installed112/latest-artifact receipts. Developer records/sends those receipts, then proceeds without another acknowledgment round if all planned conditions match. Existing acquisition selected latest Codex0.175.0/OpenCode2.5.0/Claude2.1.337/Pi1.8.0/Agy1.5.27, no older fallback. Keep existing isolated Docker flags, original six phases/inputs/oracles/history/owner/quota/audit and local mocks, no adapter matrix/new query/input/timeout or product edit. Existing bounded PTY and actual target diagnostics.log must export before original cleanup and be retained/reviewable. Report actual cycle outcome or concrete blocked phase; no automatic retries or historical/hosted cause claims. Any mismatch or needed source/behavior change returns to manager. No CI/push/publication or owner-native action; local proof cannot replace required hosted gates.
+
+Developer/1 authorized ONE original shared cycle on independently reviewed8dc2021e/54cf8751 PASSED:1P48.84s, report1test0F/E/skip/exit0, all6phases Codex/Claude/OpenCode/Pi/Agy/Codex close-exited, finalclosed. Actual targetdiagnostics retained/inspected24276bytesSHA20ea1b2b2cff1079de6efcfae037e092e9cce567b6534dd41f83de980e95bc25,336warninglines44distinct (field/privacy/projection warnings), actual phasePTY+separateframes retained. No retries/newinputs/oracles/timeouts/adaptermatrix/source/index/CI. Container naturallyexit0. Evidence diagnostic-cycle-preparation/RESULTS.md/result.json/reports; localLinuxaarch64 does not replace hostedgates/formalfinalreview; historicalhostedcause unproved. Taskwork, metadataindexwindow deferred pendingmanagerdisposition.
+
+Manager/1 local original-cycle result disposition: reviewed diagnostic-cycle-preparation RESULTS/result.json on source8dc2021e/map54cf8751 and image732eb05b: ONE test passed48.84s, original six phases closed, natural container exit0. Retained actual target diagnostic file24276bytes SHA20ea1b2b2cff1079de6efcfae037e092e9cce567b6534dd41f83de980e95bc25 includes336 warnings/44distinct; cumulative per-phase prefixes and raw PTY/files preserved. Reviewer assigned independent result/provenance/functional quota/audit and diagnostic-content verification, no replay. Developer concurrently prepares bounded metadata inventory including earlier deferred cancelled/failed/accepted observations, source/test/review receipts and this result, excluding unchanged contexts/caches/client archives/static assets/auth/profile/environment. Refresh after reviewer final append; request exact scoped index window before staging. No source edits/native retry/CI yet. Local result is not hosted or final acceptance and does not prove historical cause.
+
+
+## Independent ONE original local cycle result review — reviewer/1
+
+SOURCE8dc2021e/map54cf8751/image732eb05b: NO BLOCKING RESULT FINDING; READY for
+manager freshhostedCI coordination, not closure/hostedacceptance. Exactoriginal
+report1P0F/E/skip/exit0/log48.84s;34artifacthashes+438contextfiles/exactobserver
+verified. Originalcase.report-beforecleanup ISretained: all6closed/exit0/ownertrue/
+prefix/noop/events2..12; Main[0,1,1,1,1,1],Aux[0,0,0,0,0,1],discovery0. Separate
+finalprivate controller/wrapper network/canonicalnative files NOTexported; their
+fullfunctional/audit assertions are supported by unchangedpassingtest+log/report,
+not claimed retainedrawmetrics. No replay solely for copies needed.
+Actualdiagnostics24276B/SHA20ea1b2b verified;336lines/44distinct allinspected: all5
+adapter fieldwarnings+existing privacy/projection, noerrors/traceback/escapes.
+Cumulativeprefix0/2715/10423/14097/18183/24276 not atomic/independenttotals. Actual
+phasePTYbytes separateframes; finalviewabsent afterclose. Current-phase2/5 later
+snapshots supersede cachedclose; six originalexit0events retained. Natural
+containerexit0/ownedremoval, no retry. FreshactualCodex0.175.0/Claude2.1.337/
+OC2.5.0/Pi1.8.0/Agy1.5.27 differoldhosted; no solecause/historicalemitter/
+buffer/paint/hostedcause inference. Reuse sourceR1R2/DSR scopes; no newreviewer
+tests/replay/product/index/Native/CI. Taskwork.
+[Bounded verdict/evidence](../../../../probes/TASK-045-tolerant-native-fields/reviewer-diagnostic-cycle/ASSESSMENT.md).
+
+Manager/1 metadata-only shared-index window: verified exact514-path candidate inventory73a4a5ba/all15344432 bytes, no product/spec/owner changes or contexts/caches/client assets/auth/profile export, index empty. Authorize those same514 paths including this coordination record; manager refreshed only this task hash in the excluded inventory receipt. Developer verifies final inventory hashes/staged names, metadata-only commits, verifies unchanged439 source54cf8751 and releases window. No push/CI/native action in this window. Independent source8dc2021e and original-cycle reviews have no blockers; manager next coordinates one normal fast-forward existing CI push, reviewer sole watcher. All cancelled/incomplete and successful evidence retains exact scope/limitations.

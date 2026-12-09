@@ -1,0 +1,13 @@
+{
+  "event": "checkpoint",
+  "phase": "normal_close",
+  "view": "imported-c",
+  "bytes": 116941,
+  "sha256": "d15e446a3a179779a250e26c04063faf4afbb41eee7baa934d30679dcfb03151",
+  "status": null,
+  "warning_lines": [],
+  "result_kind": "NoneType",
+  "result_bool": null,
+  "error_class": null,
+  "original_state": {}
+}

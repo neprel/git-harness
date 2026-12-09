@@ -1,0 +1,16 @@
+{
+  "commit": "4a83f3409950ae08c52ee48fcc448c32ca9d59ac",
+  "parent": "3d07a0b30aaa5596bb639ce4098bec5d00a00168",
+  "paths": {
+    "works/tests/native/claude/channel_controller.py": "968adbeaa00e60d67ae0b37b36a1e9b23799e3bf05332928b7346958426fbebf",
+    "works/tests/unit/test_claude_channel_native_suite.py": "e6f67930e31e55d0558aeedb02c63fb19d802510a515831e16f10d74a4401e22"
+  },
+  "inventory_sha256": "abcfcdcba392c65705b324cca7589f3175a37b52791b55dca00a2307cae96634",
+  "source_manifest_sha256": "2fcabe99bc19abff682d3f5d0c37d49ec872afd1bedf76c706698d1306f0a817",
+  "git_and_disk_files_verified": 436,
+  "product_source_files_unchanged": 111,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index": [],
+  "shared_index_window": "released after exact source commit verification",
+  "native_or_new_ci_or_push": false
+}

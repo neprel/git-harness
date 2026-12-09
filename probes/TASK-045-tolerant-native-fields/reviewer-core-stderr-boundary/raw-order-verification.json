@@ -1,0 +1,40 @@
+{
+  "scope": "Only current corrected local run exported view.output before cleanup, not historical stream",
+  "raw_sha256": "1ba8c71c06d1f1babc71694f86c8b75bd58726dd96cf23b8bec8188fb324a10e",
+  "bytes": 8552,
+  "all_warning_offsets": [
+    0,
+    72,
+    144,
+    250,
+    322,
+    394,
+    466,
+    538,
+    8449
+  ],
+  "codex_warning_offsets": [
+    0,
+    72,
+    250,
+    322,
+    394,
+    466,
+    538,
+    8449
+  ],
+  "worker_warning_offsets_label": "Actually Codex warnings; generic warning at144 omitted",
+  "first_escape": 610,
+  "first_claude_header": 7085,
+  "query_counts": {
+    "literal": 0,
+    "private": 0,
+    "c1": 0
+  },
+  "last_warning_after_header": true,
+  "emitting_process": "UNPROVED",
+  "actual_native_composer_buffer": "UNPROVED",
+  "historical_hosted_cause": "UNPROVED",
+  "supports_all_warnings_prelaunch": false,
+  "supports_capture_all_descendants": false
+}

@@ -1,0 +1,20 @@
+tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns
+tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers
+tests/native/test_claude.py::test_owned_core_ordinary
+tests/native/test_claude.py::test_imported_core_context
+tests/native/test_claude.py::test_channels_existing_tui
+tests/native/test_claude_channel_renderer.py::test_output_renderer_query_replies_cannot_echo_into_current_frame
+tests/native/test_claude_channel_renderer.py::test_current_plain_pty_is_separate_from_cat_only_renderer
+tests/native/test_codex.py::test_owned_core_composition
+tests/native/test_cross_harness_cycle.py::test_one_core_cycle_loads_context_and_appends_at_each_switch
+tests/native/test_cross_harness_cycle.py::test_claude_startup_menu_observation
+tests/native/test_cross_harness_cycle.py::test_opencode_startup_observation
+tests/native/test_cross_harness_cycle.py::test_codex_completion_observation
+tests/native/test_opencode.py::test_root_family
+tests/native/test_opencode.py::test_launch_configuration_and_nested_targets
+tests/native/test_opencode.py::test_send_queue_and_retirement
+tests/native/test_opencode.py::test_cold_history_and_core_resume
+tests/native/test_pi.py::test_owned_core_composition
+tests/native/test_pinned_version.py::test_provisioned_version_is_integrity_checked_and_confined
+
+18/5304 tests collected (5286 deselected) in 0.66s

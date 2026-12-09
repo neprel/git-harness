@@ -1,0 +1,41 @@
+[
+  {
+    "job": 147921427889,
+    "gh_log_exit": 0,
+    "sanitized_selected_lines": [
+      "Native Linux all five and one shared cycle\tRun each adapter once and the shared cycle once inside offline Docker\t2026-12-09T00:00:28.1115012Z {\"loopback\": \"connected\", \"child_denials\": {\"ipv4\": 101, \"ipv6\": 101, \"dns\": 101}}",
+      "Native Linux all five and one shared cycle\tRun each adapter once and the shared cycle once inside offline Docker\t2026-12-09T00:00:41.9543618Z 1 passed in 13.53s",
+      "Native Linux all five and one shared cycle\tRun each adapter once and the shared cycle once inside offline Docker\t2026-12-09T00:00:42.4094714Z {\"loopback\": \"connected\", \"child_denials\": {\"ipv4\": 101, \"ipv6\": 101, \"dns\": 101}}",
+      "Native Linux all five and one shared cycle\tRun each adapter once and the shared cycle once inside offline Docker\t2026-12-09T00:02:06.9318044Z 3 passed in 84.21s (0:01:24)",
+      "Native Linux all five and one shared cycle\tRun each adapter once and the shared cycle once inside offline Docker\t2026-12-09T00:02:07.3679418Z {\"loopback\": \"connected\", \"child_denials\": {\"ipv4\": 101, \"ipv6\": 101, \"dns\": 101}}",
+      "Native Linux all five and one shared cycle\tRun each adapter once and the shared cycle once inside offline Docker\t2026-12-09T00:02:51.6080376Z 4 passed in 43.93s",
+      "Native Linux all five and one shared cycle\tRun each adapter once and the shared cycle once inside offline Docker\t2026-12-09T00:02:52.0274195Z {\"loopback\": \"connected\", \"child_denials\": {\"ipv4\": 101, \"ipv6\": 101, \"dns\": 101}}",
+      "Native Linux all five and one shared cycle\tRun each adapter once and the shared cycle once inside offline Docker\t2026-12-09T00:03:01.7352729Z 1 passed in 9.40s",
+      "Native Linux all five and one shared cycle\tRun each adapter once and the shared cycle once inside offline Docker\t2026-12-09T00:03:02.1786523Z {\"loopback\": \"connected\", \"child_denials\": {\"ipv4\": 101, \"ipv6\": 101, \"dns\": 101}}",
+      "Native Linux all five and one shared cycle\tRun each adapter once and the shared cycle once inside offline Docker\t2026-12-09T00:03:33.3685220Z 2 passed in 30.88s",
+      "Native Linux all five and one shared cycle\tRun each adapter once and the shared cycle once inside offline Docker\t2026-12-09T00:03:33.7855332Z {\"loopback\": \"connected\", \"child_denials\": {\"ipv4\": 101, \"ipv6\": 101, \"dns\": 101}}",
+      "Native Linux all five and one shared cycle\tRun each adapter once and the shared cycle once inside offline Docker\t2026-12-09T01:39:54.5594003Z ##[error]The operation was canceled."
+    ],
+    "limit": "actual execution step results/cancellation only; not full raw log",
+    "stderr": ""
+  },
+  {
+    "job": 147921427700,
+    "gh_log_exit": 0,
+    "sanitized_selected_lines": [
+      "Native macOS all five and one shared cycle\tRun each adapter once and the shared cycle once under private macOS confinement\t2026-12-09T00:03:31.5266000Z {\"loopback\": \"connected\", \"child_denials\": {\"ipv4\": 1, \"ipv6\": 1, \"dns\": 1}}",
+      "Native macOS all five and one shared cycle\tRun each adapter once and the shared cycle once under private macOS confinement\t2026-12-09T00:03:31.5312410Z 1 passed in 66.30s (0:01:06)",
+      "Native macOS all five and one shared cycle\tRun each adapter once and the shared cycle once under private macOS confinement\t2026-12-09T00:09:44.7483610Z {\"loopback\": \"connected\", \"child_denials\": {\"ipv4\": 1, \"ipv6\": 1, \"dns\": 1}}",
+      "Native macOS all five and one shared cycle\tRun each adapter once and the shared cycle once under private macOS confinement\t2026-12-09T00:09:44.7485390Z 3 passed in 371.95s (0:06:11)",
+      "Native macOS all five and one shared cycle\tRun each adapter once and the shared cycle once under private macOS confinement\t2026-12-09T00:11:30.6690880Z {\"loopback\": \"connected\", \"child_denials\": {\"ipv4\": 1, \"ipv6\": 1, \"dns\": 1}}",
+      "Native macOS all five and one shared cycle\tRun each adapter once and the shared cycle once under private macOS confinement\t2026-12-09T00:11:30.6695040Z 4 passed in 105.01s (0:01:45)",
+      "Native macOS all five and one shared cycle\tRun each adapter once and the shared cycle once under private macOS confinement\t2026-12-09T00:12:20.6638550Z {\"loopback\": \"connected\", \"child_denials\": {\"ipv4\": 1, \"ipv6\": 1, \"dns\": 1}}",
+      "Native macOS all five and one shared cycle\tRun each adapter once and the shared cycle once under private macOS confinement\t2026-12-09T00:12:20.6683260Z 1 passed in 49.05s",
+      "Native macOS all five and one shared cycle\tRun each adapter once and the shared cycle once under private macOS confinement\t2026-12-09T00:14:18.9290330Z {\"loopback\": \"connected\", \"child_denials\": {\"ipv4\": 1, \"ipv6\": 1, \"dns\": 1}}",
+      "Native macOS all five and one shared cycle\tRun each adapter once and the shared cycle once under private macOS confinement\t2026-12-09T00:14:18.9293060Z 2 passed in 117.23s (0:01:57)",
+      "Native macOS all five and one shared cycle\tRun each adapter once and the shared cycle once under private macOS confinement\t2026-12-09T01:39:54.5960370Z ##[error]The operation was canceled."
+    ],
+    "limit": "actual execution step results/cancellation only; not full raw log",
+    "stderr": ""
+  }
+]

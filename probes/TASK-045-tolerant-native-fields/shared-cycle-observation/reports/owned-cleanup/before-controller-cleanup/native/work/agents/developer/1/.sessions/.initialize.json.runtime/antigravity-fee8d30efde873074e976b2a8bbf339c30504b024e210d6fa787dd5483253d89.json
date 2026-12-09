@@ -1,0 +1,19 @@
+{
+  "callback": [
+    1796779259.82,
+    101
+  ],
+  "cwd": "/tmp/gh-cycle-8b56w8dp/native/work/agents/developer/1",
+  "executable": "/opt/task045-native/antigravity/antigravity",
+  "generation": "7bca223bb7cf44ccba43672357aeca58",
+  "home": "/tmp/gh-cycle-8b56w8dp/native/home",
+  "model_id": "Gemini 3.1 Pro (Low)",
+  "native_id": "",
+  "process": {
+    "created_at": 1796779256.9,
+    "pid": 31
+  },
+  "state": "idle",
+  "target": "/tmp/gh-cycle-8b56w8dp/native/work/agents/developer/1/.sessions/initialize.json",
+  "version": 1
+}

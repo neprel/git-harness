@@ -1,0 +1,11 @@
+{
+  "original_script_sha256": "f2ab139a9cf822f42e52fee7c4470c72b89fc083289fb8834d42e8062492668a",
+  "product_source_hash": "8e68811dd7f1711af7acaf15ff8ab28f88f59e438717253103f842c96e792205",
+  "outcome": "failed",
+  "assertion": "Original pump must answer the position AT the query",
+  "actual_reply_hex": "1b5b31303b323152",
+  "expected_reply_hex": "1b5b313b3352",
+  "same_original_input_reply_frame": true,
+  "native_invocations": 0,
+  "modified_only_probe_output_path": true
+}

@@ -1,0 +1,15 @@
+{
+  "metadata_commit": "c67dd00898ba4783e39997ac980fc7761f49930d",
+  "parent": "ec58394233ba370a2b9cd6bae8bc89636c533f3f",
+  "source_commit": "ec58394233ba370a2b9cd6bae8bc89636c533f3f",
+  "inventory_sha256": "0452f5d4545a2512ae309e0f6a23b6e7649b922997833d5d28779a699001d24d",
+  "paths_verified": 113,
+  "bytes": 5330891,
+  "product_git_and_disk_files_verified": 436,
+  "product_manifest_sha256": "94ab39ff00dd857a22c394d6c2908dab5e94b477d3a21a62e184d54a0c4de2a5",
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index": [],
+  "window": "released after exact metadata commit verification",
+  "whitespace": "Non-patch staged files pass; raw source.patch artifacts preserve original unified-diff context spaces unchanged. Full diff check reports only these raw patch context spaces.",
+  "source_tests_native_push_ci_actions": false
+}

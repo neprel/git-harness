@@ -1,0 +1,74 @@
+{
+  "recorded_utc": "2026-12-09T01:11:24.375655+00:00",
+  "source": "manager/1 native message from thread01a21d03-2e07-7d80-91ac-a4ee0cfc3481; manager reports actual official live UI read through existing Chrome",
+  "reviewer_direct_ui_observation": false,
+  "downloaded_report_proof": false,
+  "run": 48191838550,
+  "head": "3d07a0b30aaa5596bb639ce4098bec5d00a00168",
+  "linux": {
+    "job": 147921427889,
+    "visible_lines": "37-54",
+    "adapter_results": [
+      {
+        "client": "codex",
+        "passed": 1,
+        "seconds": 13.53
+      },
+      {
+        "client": "claude",
+        "passed": 3,
+        "seconds": 84.21
+      },
+      {
+        "client": "opencode",
+        "passed": 4,
+        "seconds": 43.93
+      },
+      {
+        "client": "pi",
+        "passed": 1,
+        "seconds": 9.4
+      },
+      {
+        "client": "antigravity",
+        "passed": 2,
+        "seconds": 30.88
+      }
+    ],
+    "cycle": "next cycle isolation line56 visible; no completion visible"
+  },
+  "macos": {
+    "job": 147921427700,
+    "visible_lines": "20-33",
+    "adapter_results": [
+      {
+        "client": "codex",
+        "passed": 1,
+        "seconds": 66.3
+      },
+      {
+        "client": "claude",
+        "passed": 3,
+        "seconds": 371.95
+      },
+      {
+        "client": "opencode",
+        "passed": 4,
+        "seconds": 105.01
+      },
+      {
+        "client": "pi",
+        "passed": 1,
+        "seconds": 49.05
+      },
+      {
+        "client": "antigravity",
+        "passed": 2,
+        "seconds": 117.23
+      }
+    ],
+    "boundary": "last visible successful Antigravity result; no next cycle/isolation line visible in this reported view; exact transition reason not established"
+  },
+  "scope": "five adapter selections visibly passed per manager UI; shared cycle/transition unresolved, not full gate success",
+  "followup": "continue same sole standard watcher; no further UI/cancel/rerun requested"
+}

@@ -1,0 +1,40 @@
+› TASK011_CORE_IDLE
+
+
+• TASK011_CORE_IDLE_REPLY
+
+
+› TASK011_CORE_BUSY
+
+
+• TASK011_CORE_BUSY_REPLY
+
+
+› TASK011_CORE_QUEUED
+
+                                                                     warning: Codex thread/read: additional native field
+• TASK011_CORE_QUEUED_REPLY
+
+                                                                                    warning: Codex thread/read: addition
+› TASK011_CORE_UNCERTAIN
+
+'
+• TASK011_CORE_UNCERTAIN_REPLY
+
+extra'
+› TASK011_CORE_RESUME
+
+eld 'historyMode'
+• TASK011_CORE_RESUME_REPLY
+
+e field 'originator'
+› TASK011_CORE_IMPORTED
+
+l native field 'reasoningEffort'
+• Working (0s • esc to interrupt)arning: Codex thread/read: additional native field 'recencyAt'
+                                                                                               warning: Codex thread/rea
+d: additional native field 'section'
+› Ask Codex to do anything          warning: Codex thread/read: additional native field 'sectionEnteredAt'
+
+ tfixture-modelddefaultl·n/tmp/gh-codex-suite-xlwdn8gc/native/work · TASK011_CORE_IMPORTED
+  ←     agen s · ? for shortcuts                                                              ⚠ 3 warnings · f2 to view

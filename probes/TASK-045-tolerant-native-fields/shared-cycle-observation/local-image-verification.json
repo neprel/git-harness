@@ -1,0 +1,138 @@
+{
+  "source": 436,
+  "installed": 111,
+  "manifest": {
+    "schema_version": 1,
+    "platform": "linux",
+    "architecture": "aarch64",
+    "node": {
+      "version": "22.19.0",
+      "directory": "/opt/native/node-v22.19.0-linux-arm64",
+      "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+      "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+    },
+    "clients": {
+      "codex": {
+        "version": "0.174.0",
+        "package": "@openai/codex",
+        "platform": "linux",
+        "architecture": "aarch64",
+        "source": "https://registry.npmjs.org/@openai/codex",
+        "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+        "sha256": "33a9518a5c8a23bb9e6706f57dae81db0dd48c2f7defd024edb3e060411806f7",
+        "lock_sha256": "e12f1cb1a6768edc064748832b2fcd55393cae21859a5bec867737e1d3db02c5",
+        "lock_file": "/opt/native/codex/package-lock.json"
+      },
+      "claude": {
+        "version": "2.1.337",
+        "package": "@anthropic-ai/claude-code",
+        "platform": "linux",
+        "architecture": "aarch64",
+        "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+        "executable": "/opt/native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude",
+        "sha256": "1159d8c5981163c3c988f8f543f0314ae2decee19d9c97926bad203ce93fb5ca",
+        "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+        "lock_file": "/opt/native/claude/package-lock.json",
+        "elf_machine": 183
+      },
+      "opencode": {
+        "version": "2.4.6",
+        "package": "@opencode/cli",
+        "platform": "linux",
+        "architecture": "aarch64",
+        "source": "https://registry.npmjs.org/@opencode/cli",
+        "executable": "/opt/native/opencode/node_modules/@opencode/cli-linux-arm64/bin/opencode",
+        "sha256": "d27224c969353e8733cb246bc15ceba1f80ae9a61e9836bb051f7d9fdf3e379a",
+        "lock_sha256": "05708870aa3068748abacb6a40bcb461b273c162244a241962e3aa5b0a91a192",
+        "lock_file": "/opt/native/opencode/package-lock.json"
+      },
+      "pi": {
+        "version": "1.8.0",
+        "package": "@earendil-works/pi-coding-agent",
+        "platform": "linux",
+        "architecture": "aarch64",
+        "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+        "executable": "/opt/native/pi/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js",
+        "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+        "lock_sha256": "8bba4db4b8607da086e61712312922d2964a5a9a56812cdb57eb774fd4f71b99",
+        "lock_file": "/opt/native/pi/package-lock.json"
+      },
+      "antigravity": {
+        "version": "1.5.26",
+        "release_tag": "1.5.26",
+        "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.26/agy_cli_linux_arm64.tar.gz",
+        "executable": "/opt/native/antigravity/antigravity",
+        "sha256": "f313f88961530f5fd133de30a2ae03dd490ef336ca379b00ebbacff88346eb53",
+        "archive_file": "/opt/native/antigravity/latest.tar.gz",
+        "archive_sha256": "75ce6c8443e8041a165dd69df590178463ed04c459d435a03f8b638e1a8561e6",
+        "platform": "linux",
+        "architecture": "aarch64"
+      }
+    }
+  },
+  "zero_native": true,
+  "current_ci_comparison": {
+    "codex": {
+      "current_ci_foundation": {
+        "version": "0.174.0",
+        "sha256": "3ad531ae35b6619a9a6545d8d337aefb6efe9a63c7595da813a2c1e837944c1f",
+        "lock_sha256": "e12f1cb1a6768edc064748832b2fcd55393cae21859a5bec867737e1d3db02c5",
+        "source": "https://registry.npmjs.org/@openai/codex",
+        "package": "@openai/codex",
+        "platform": "linux",
+        "architecture": "x86_64"
+      },
+      "same_version": true,
+      "same_executable_identity": false,
+      "limit": "Foundation pin is Linux x86_64; actual hosted combined ARM64/Intel pin is unproved by this artifact"
+    },
+    "claude": {
+      "current_ci_foundation": {
+        "version": "2.1.337",
+        "sha256": "e102f5752019657477a0f39f9c8eed2bab7bf99e6adbbe4be10f939a8990e282",
+        "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+        "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+        "package": "@anthropic-ai/claude-code",
+        "platform": "linux",
+        "architecture": "x86_64"
+      },
+      "same_version": true,
+      "same_executable_identity": false,
+      "limit": "Foundation pin is Linux x86_64; actual hosted combined ARM64/Intel pin is unproved by this artifact"
+    },
+    "opencode": {
+      "current_ci_foundation": {
+        "version": "2.4.6",
+        "sha256": "0ca5e1a52f4854d8c75b60bd10de1bcde087defbde90f1344e6d65dd0c242971",
+        "lock_sha256": "05708870aa3068748abacb6a40bcb461b273c162244a241962e3aa5b0a91a192",
+        "source": "https://registry.npmjs.org/@opencode/cli",
+        "package": "@opencode/cli",
+        "platform": "linux",
+        "architecture": "x86_64"
+      },
+      "same_version": true,
+      "same_executable_identity": false,
+      "limit": "Foundation pin is Linux x86_64; actual hosted combined ARM64/Intel pin is unproved by this artifact"
+    },
+    "pi": {
+      "current_ci_foundation": {
+        "version": "1.8.0",
+        "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+        "lock_sha256": "8bba4db4b8607da086e61712312922d2964a5a9a56812cdb57eb774fd4f71b99",
+        "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+        "package": "@earendil-works/pi-coding-agent",
+        "platform": "linux",
+        "architecture": "x86_64"
+      },
+      "same_version": true,
+      "same_executable_identity": false,
+      "limit": "Foundation pin is Linux x86_64; actual hosted combined ARM64/Intel pin is unproved by this artifact"
+    },
+    "antigravity": {
+      "current_ci_foundation": "not available locally",
+      "same_version": "UNPROVED",
+      "same_executable_identity": "UNPROVED"
+    }
+  },
+  "source_image_id": "sha256:601d2674ec92ff0f410d22d38cc4d6b866ec8a99a7c60e20021833e5b67d12ed"
+}

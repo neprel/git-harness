@@ -1,0 +1,52 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 865B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/git-harness-task044-project:local
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 4.51MB 0.1s done
+#4 DONE 0.1s
+
+#5 [1/5] FROM docker.io/library/git-harness-task044-project:local@sha256:8c606df10b2c4e135171ea554a43a47be8903b0b050ad1817d6937a199c45543
+#5 resolve docker.io/library/git-harness-task044-project:local@sha256:8c606df10b2c4e135171ea554a43a47be8903b0b050ad1817d6937a199c45543 0.0s done
+#5 DONE 0.2s
+
+#6 [2/5] COPY works /workspace/works
+#6 DONE 0.2s
+
+#7 [3/5] COPY source.json /opt/task045-source.json
+#7 DONE 0.0s
+
+#8 [4/5] RUN uv build --offline --wheel --out-dir /tmp/task045-wheel && uv pip install --python .venv/bin/python --no-deps --force-reinstall /tmp/task045-wheel/*.whl
+#8 0.140 Building wheel...
+#8 0.441 Successfully built /tmp/task045-wheel/git_harness-1.0.0-py3-none-any.whl
+#8 0.472 Resolved 1 package in 0.65ms
+#8 0.478 Prepared 1 package in 5ms
+#8 0.483 Uninstalled 1 package in 5ms
+#8 0.493 Installed 1 package in 9ms
+#8 0.493  - git-harness==1.0.0 (from file:///tmp/git_harness-1.0.0-py3-none-any.whl)
+#8 0.493  + git-harness==1.0.0 (from file:///tmp/task045-wheel/git_harness-1.0.0-py3-none-any.whl)
+#8 DONE 0.5s
+
+#9 [5/5] RUN .venv/bin/python -I -c 'import pathlib,json,hashlib,git_harness; s=json.load(open("/opt/task045-source.json")); h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest(); assert len(s)==436; assert all(h(pathlib.Path("/workspace")/k)==v for k,v in s.items()); base=pathlib.Path(git_harness.__file__).parent; pairs=[(k,v) for k,v in s.items() if k.startswith("works/src/git_harness/")]; assert len(pairs)==111; assert all(h(base/pathlib.Path(k).relative_to("works/src/git_harness"))==v for k,v in pairs); print("verified436 source+111 installed; zero Native")'
+#9 0.086 verified436 source+111 installed; zero Native
+#9 DONE 0.1s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 0.2s done
+#10 exporting manifest sha256:b257f66d2a596ade49a1817325713bef62f1da78915d39fb52ea2b3720359d36 done
+#10 exporting config sha256:ddc406340ccaaa336d816a3a2c1475e53fb45f59d6da3887ee79c4c3a87a1cb9 done
+#10 exporting attestation manifest sha256:e8d5d8a08f4d0d140d0ca124034e11b31ba73d9ab24ac6002517dbd8dfa8d131 done
+#10 exporting manifest list sha256:601d2674ec92ff0f410d22d38cc4d6b866ec8a99a7c60e20021833e5b67d12ed done
+#10 naming to docker.io/library/git-harness-task045-codex-source:local done
+#10 unpacking to docker.io/library/git-harness-task045-codex-source:local 0.1s done
+#10 DONE 0.3s

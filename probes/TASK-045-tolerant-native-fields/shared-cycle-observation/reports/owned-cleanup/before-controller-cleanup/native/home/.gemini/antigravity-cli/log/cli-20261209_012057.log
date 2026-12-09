@@ -1,0 +1,133 @@
+I1209 01:20:57.363666       1 resolver.go:85] Model ID gemini-3.1-pro-low not in local config, defaulting to CCPA
+I1209 01:20:57.363684       1 resolver.go:111] Model resolved via default
+I1209 01:20:57.363834       9 server.go:3103] Starting language server process with pid 31
+I1209 01:20:57.364092       9 workflow_python.go:21] run_workflow Python: interpreter "", embedded true
+I1209 01:20:57.364790       9 server.go:3178] Language server version: 1.5.27
+I1209 01:20:57.364833       9 server.go:1463] Language server will attempt to listen on host localhost
+I1209 01:20:57.381753       9 server.go:1478] Language server listening on random port at 44417 for HTTPS (gRPC)
+I1209 01:20:57.382468       9 server.go:1486] Language server listening on random port at 34539 for HTTP
+I1209 01:20:57.410781       9 server.go:3615] Generated and saved persistent installation UUID: e04d83fd-ad9a-4810-a30f-41613c83885a
+I1209 01:20:57.413087       9 auth_store.go:180] Using file-based secret storage at /tmp/gh-cycle-8b56w8dp/native/xdg_config_home/antigravity/plugin-secrets.json
+I1209 01:20:57.413148       9 auth_store.go:180] Using file-based secret storage at /tmp/gh-cycle-8b56w8dp/native/xdg_config_home/antigravity/plugin-secrets.json
+W1209 01:20:57.415485       9 defaults.go:715] failed to get cs path: cs path /usr/bin/cs invalid
+I1209 01:20:57.415569       9 manager.go:172] Creating trajectory store manager with proto store and SQLite store
+I1209 01:20:57.416838      67 migrate.go:49] Migration marker /tmp/gh-cycle-8b56w8dp/native/home/.gemini/config/.migrated does not exist. Attempting migration from AppDataDir /tmp/gh-cycle-8b56w8dp/native/home/.gemini/antigravity-cli.
+I1209 01:20:57.417848      67 migrate.go:157] Migration complete, marked with /tmp/gh-cycle-8b56w8dp/native/home/.gemini/config/.migrated
+I1209 01:20:57.449833      80 manager.go:98] Migration [MIGRATION_ID_SANITY_CHECK_PROJECT_URIS] is enabled
+I1209 01:20:57.450471      80 manager.go:113] Migration [MIGRATION_ID_SANITY_CHECK_PROJECT_URIS] starting
+I1209 01:20:57.451555      80 project_uris_migration.go:44] Starting ProjectUrisMigration
+I1209 01:20:57.451774      80 manager.go:133] Migration [MIGRATION_ID_SANITY_CHECK_PROJECT_URIS] completed successfully in 218.876µs
+I1209 01:20:57.452786      80 manager.go:98] Migration [MIGRATION_ID_PLUGIN_ENABLEMENT] is enabled
+I1209 01:20:57.453418      80 manager.go:113] Migration [MIGRATION_ID_PLUGIN_ENABLEMENT] starting
+I1209 01:20:57.456609      80 plugin_enablement_migration.go:64] Seeded plugin enablement for 1 plugin(s) into config.json
+I1209 01:20:57.456658      80 manager.go:133] Migration [MIGRATION_ID_PLUGIN_ENABLEMENT] completed successfully in 2.246674ms
+I1209 01:20:57.457667      80 manager.go:98] Migration [MIGRATION_ID_BUILTIN_SIDECARS_TO_PLUGINS] is enabled
+I1209 01:20:57.458589      80 manager.go:113] Migration [MIGRATION_ID_BUILTIN_SIDECARS_TO_PLUGINS] starting
+I1209 01:20:57.460475      80 manager.go:133] Migration [MIGRATION_ID_BUILTIN_SIDECARS_TO_PLUGINS] completed successfully in 918.919µs
+I1209 01:20:57.461713      80 manager.go:95] Migration [MIGRATION_ID_LIN_BUILTIN_TO_MARKETPLACE] is disabled, skipping entirely
+I1209 01:20:57.461773      80 manager.go:95] Migration [MIGRATION_ID_ADOPT_BWG_INSTALLS] is disabled, skipping entirely
+I1209 01:20:57.464704      80 manager.go:95] Migration [MIGRATION_ID_GDRIVE_BUILTIN_PLUGIN] is disabled, skipping entirely
+I1209 01:20:57.464753      80 manager.go:98] Migration [MIGRATION_ID_RESET_MAGIC_WORKSPACE_VCS] is enabled
+I1209 01:20:57.465902      80 manager.go:113] Migration [MIGRATION_ID_RESET_MAGIC_WORKSPACE_VCS] starting
+I1209 01:20:57.467632      80 manager.go:133] Migration [MIGRATION_ID_RESET_MAGIC_WORKSPACE_VCS] completed successfully in 612.085µs
+I1209 01:20:57.468776      80 manager.go:95] Migration [MIGRATION_ID_SPLIT_SCIENCE_PLUGIN] is disabled, skipping entirely
+I1209 01:20:57.468817      80 manager.go:95] Migration [MIGRATION_ID_PERMISSION_GRANTS_V2] is disabled, skipping entirely
+I1209 01:20:57.468866      80 manager.go:95] Migration [MIGRATION_ID_PERMISSION_GRANTS_V2_GE_CLEANUP] is disabled, skipping entirely
+I1209 01:20:57.464343       9 server.go:4797] initialized server successfully in 100.381523ms
+I1209 01:20:57.464639     131 server.go:5861] Auth succeeded, refreshing features and managers
+I1209 01:20:57.469274     131 server.go:5915] [RemoteControl] Subscription callback triggered.
+I1209 01:20:57.470408     131 server.go:5918] [RemoteControl] RemoteControlEnabled value: false
+I1209 01:20:57.470460     131 server.go:7856] [RemoteControl] Session toggle is off, staying disconnected
+I1209 01:20:57.470512     131 server.go:7141] [RemoteControl] Resolved proxyServerURL: ""
+I1209 01:20:57.470655     131 profiler.go:261] Continuous pprof profiling is disabled.
+I1209 01:20:57.470718     171 manager.go:98] Migration [MIGRATION_ID_SANITY_CHECK_PROJECT_URIS] is enabled
+I1209 01:20:57.471874     171 manager.go:107] Migration [MIGRATION_ID_SANITY_CHECK_PROJECT_URIS] already has status MIGRATION_STATUS_COMPLETED, skipping
+I1209 01:20:57.471925     171 manager.go:98] Migration [MIGRATION_ID_PLUGIN_ENABLEMENT] is enabled
+I1209 01:20:57.472663       1 auto_updater.go:285] Auto-update disabled via environment variable AGY_CLI_DISABLE_AUTO_UPDATE
+I1209 01:20:57.472819       1 common.go:196] Launching CLI mode
+E1209 01:20:57.472885       1 launchsteps.go:122] Failed to resolve GeminiDir ".gemini": .gemini must be an absolute path: path is not absolute, falling back to default
+I1209 01:20:57.472954       1 common.go:217] CLI app data directory: /tmp/gh-cycle-8b56w8dp/native/home/.gemini/antigravity-cli
+I1209 01:20:57.473013       1 server.go:332] Creating CLI server backend: product=antigravity workspaceDirs=[/tmp/gh-cycle-8b56w8dp/native/work/agents/developer/1] appDataDir=/tmp/gh-cycle-8b56w8dp/native/home/.gemini/antigravity-cli languageServer=true codeAssist=true
+I1209 01:20:57.473182     171 manager.go:107] Migration [MIGRATION_ID_PLUGIN_ENABLEMENT] already has status MIGRATION_STATUS_COMPLETED, skipping
+I1209 01:20:57.473228     171 manager.go:98] Migration [MIGRATION_ID_BUILTIN_SIDECARS_TO_PLUGINS] is enabled
+I1209 01:20:57.474375     171 manager.go:107] Migration [MIGRATION_ID_BUILTIN_SIDECARS_TO_PLUGINS] already has status MIGRATION_STATUS_COMPLETED, skipping
+I1209 01:20:57.474406     171 manager.go:95] Migration [MIGRATION_ID_LIN_BUILTIN_TO_MARKETPLACE] is disabled, skipping entirely
+I1209 01:20:57.474454     171 manager.go:95] Migration [MIGRATION_ID_ADOPT_BWG_INSTALLS] is disabled, skipping entirely
+I1209 01:20:57.474553     171 manager.go:95] Migration [MIGRATION_ID_GDRIVE_BUILTIN_PLUGIN] is disabled, skipping entirely
+I1209 01:20:57.474609     171 manager.go:98] Migration [MIGRATION_ID_RESET_MAGIC_WORKSPACE_VCS] is enabled
+I1209 01:20:57.475756     171 manager.go:107] Migration [MIGRATION_ID_RESET_MAGIC_WORKSPACE_VCS] already has status MIGRATION_STATUS_COMPLETED, skipping
+I1209 01:20:57.475808     171 manager.go:95] Migration [MIGRATION_ID_SPLIT_SCIENCE_PLUGIN] is disabled, skipping entirely
+I1209 01:20:57.475847     171 manager.go:95] Migration [MIGRATION_ID_PERMISSION_GRANTS_V2] is disabled, skipping entirely
+I1209 01:20:57.475906     171 manager.go:95] Migration [MIGRATION_ID_PERMISSION_GRANTS_V2_GE_CLEANUP] is disabled, skipping entirely
+I1209 01:20:57.476331     166 server.go:5915] [RemoteControl] Subscription callback triggered.
+I1209 01:20:57.476705     167 reconcile_summaries.go:127] [Summaries] reconcile checked 0 conversations, restored 0, cached 0, skipped 0, dropped 0, pruned 0, cancelled false in 0ms (resident: 0 -> 0)
+I1209 01:20:57.477581     166 server.go:5918] [RemoteControl] RemoteControlEnabled value: false
+I1209 01:20:57.477643     166 server.go:7856] [RemoteControl] Session toggle is off, staying disconnected
+I1209 01:20:57.477695     166 server.go:7141] [RemoteControl] Resolved proxyServerURL: ""
+I1209 01:20:57.477752     166 server.go:5915] [RemoteControl] Subscription callback triggered.
+I1209 01:20:57.478895     166 server.go:5918] [RemoteControl] RemoteControlEnabled value: false
+I1209 01:20:57.478961     166 server.go:7856] [RemoteControl] Session toggle is off, staying disconnected
+I1209 01:20:57.479012     166 server.go:7141] [RemoteControl] Resolved proxyServerURL: ""
+I1209 01:20:57.482588       1 project.go:78] project: created project "CLI Project" (id=default-cli-project) at /tmp/gh-cycle-8b56w8dp/native/home/.gemini/config/projects/default-cli-project.json
+I1209 01:20:57.482633       1 server.go:2532] Backend project ID updated dynamically to: default-cli-project
+I1209 01:20:57.482695       1 manager.go:701] Initializing CLI store manager for workspace /tmp/gh-cycle-8b56w8dp/native/work/agents/developer/1
+I1209 01:20:57.483560     188 store_client.go:687] summary store: starting background reconciliation (trigger=empty_on_open)
+E1209 01:20:57.483942     188 server.go:3568] Failed to read conversations directory /tmp/gh-cycle-8b56w8dp/native/home/.gemini/antigravity/conversations: open /tmp/gh-cycle-8b56w8dp/native/home/.gemini/antigravity/conversations: no such file or directory
+I1209 01:20:57.484004     188 server.go:3454] ListConversations returning 0 summaries
+I1209 01:20:57.484054     188 store_client.go:716] summary store: reconcile func returned 0 records, skipping
+I1209 01:20:57.485982       1 cli_setting_manager.go:99] CLI settings initialized: permissions=<nil>, toolPermission=request-review
+E1209 01:20:57.488850     190 server.go:3568] Failed to read conversations directory /tmp/gh-cycle-8b56w8dp/native/home/.gemini/antigravity/conversations: open /tmp/gh-cycle-8b56w8dp/native/home/.gemini/antigravity/conversations: no such file or directory
+I1209 01:20:57.488908     190 server.go:3454] ListConversations returning 0 summaries
+I1209 01:20:57.490840       1 hooks_manager.go:53] loaded 0 named hooks from 0 hooks.json file(s)
+I1209 01:20:57.490902       1 manager.go:889] CLI store manager initialized successfully
+I1209 01:20:57.490964       1 common.go:357] CLI store manager created successfully
+I1209 01:20:57.491008       1 cli_setting_manager.go:243] ApplyProjectPermissionGrants: no grants for project "CLI Project", cleared project permissions
+I1209 01:20:57.491061       1 model_resolver.go:107] Resolving model gemini-3.1-pro-low
+E1209 01:20:57.491730       1 common.go:397] failed to apply model override: failed to resolve model: model gemini-3.1-pro-low is not recognized as a known model or custom model in settings
+I1209 01:20:58.497074       1 termprobe.go:158] terminal identity probe: no DA1 sentinel (read /dev/tty: i/o timeout) da2="" xtversion="" bg="" elapsed=1.001150686s
+I1209 01:20:58.499242       1 terminal_info_manager.go:471] Terminal detection: TERM="xterm-256color" termName="xterm-256color" altScreen=true ssh=false osc8=true osc52=true appleTerminalSSH=false
+I1209 01:20:58.499347       1 common.go:596] Starting CLI program
+CLI ready for user input
+I1209 01:20:58.508624     290 auth.go:180] ChainedAuth: authenticated via gemini_api_key (effective: gemini_api_key)
+I1209 01:20:58.508691     290 server_oauth.go:251] applyAuthResult: email=, authMethod=gemini_api_key, quotaProject=
+I1209 01:20:58.508738     290 server_oauth.go:258] OAuth: authenticated successfully as 
+I1209 01:20:58.509981     278 gemini_extensions.go:29] Detecting Gemini extensions in /tmp/gh-cycle-8b56w8dp/native/home/.gemini/extensions
+I1209 01:20:58.510117     278 gemini_extensions.go:50] No extensions found
+I1209 01:20:58.512376       1 analytics.go:256] CLI startup completed (took 1.149927653s, phases [main_entered=0ms ls_start=1ms ls_ready=110ms launch_cli=110ms backend_created=118ms project_resolved=120ms manager_created=128ms program_run=1136ms tui_init_start=1144ms tui_init_done=1145ms])
+I1209 01:20:58.512869     286 manager.go:1878] Reloading system slash commands and skills
+I1209 01:20:58.512928     286 manager.go:1831] Reloading system slash commands
+I1209 01:20:58.523685     290 model_resolver.go:107] Resolving model gemini-3.1-pro-low
+I1209 01:20:58.523752     290 model_config_manager.go:379] Propagating selected model override to backend: label="Gemini 3.1 Pro (Low)"
+I1209 01:20:58.529805     213 experiment_manager.go:73] Starting experiment refresh after login
+I1209 01:20:58.535854     213 server.go:7856] [RemoteControl] Session toggle is off, staying disconnected
+I1209 01:20:58.535876     213 server.go:7141] [RemoteControl] Resolved proxyServerURL: ""
+I1209 01:20:58.535896     213 experiment_manager.go:77] Experiments refreshed after login
+I1209 01:20:58.536167     267 model_config_manager.go:379] Propagating selected model override to backend: label="Gemini 3.1 Pro (Low)"
+W1209 01:20:58.538234     271 catalog.go:169] Marketplace "https://www.gstatic.com/antigravity/plugins/marketplace.json" is unavailable, omitting it: failed to fetch marketplace "https://www.gstatic.com/antigravity/plugins/marketplace.json": Get "https://www.gstatic.com/antigravity/plugins/marketplace.json": dial tcp: lookup www.gstatic.com on 127.0.0.1:53: read udp 127.0.0.1:41914->127.0.0.1:53: read: connection refused
+W1209 01:20:58.538307     271 catalog.go:169] Marketplace "https://www.gstatic.com/antigravity/plugins-partners/marketplace.json" is unavailable, omitting it: failed to fetch marketplace "https://www.gstatic.com/antigravity/plugins-partners/marketplace.json": Get "https://www.gstatic.com/antigravity/plugins-partners/marketplace.json": dial tcp: lookup www.gstatic.com on 127.0.0.1:53: read udp 127.0.0.1:41914->127.0.0.1:53: read: connection refused
+I1209 01:20:58.541022     213 experiment_manager.go:73] Starting experiment refresh after login
+I1209 01:20:58.542184     213 server.go:7856] [RemoteControl] Session toggle is off, staying disconnected
+I1209 01:20:58.542219     213 server.go:7141] [RemoteControl] Resolved proxyServerURL: ""
+I1209 01:20:58.542254     213 experiment_manager.go:77] Experiments refreshed after login
+I1209 01:20:58.542344     365 manager.go:1831] Reloading system slash commands
+I1209 01:20:58.552987     357 manager.go:1831] Reloading system slash commands
+I1209 01:20:58.558870     434 manager.go:1313] Full redraw completed (RerenderAll) for conversation  (epoch 0, items 1) in 0s
+W1209 01:20:58.561794     376 catalog.go:169] Marketplace "https://www.gstatic.com/antigravity/plugins/marketplace.json" is unavailable, omitting it: failed to fetch marketplace "https://www.gstatic.com/antigravity/plugins/marketplace.json": Get "https://www.gstatic.com/antigravity/plugins/marketplace.json": dial tcp: lookup www.gstatic.com on 127.0.0.1:53: read udp 127.0.0.1:54094->127.0.0.1:53: read: connection refused
+W1209 01:20:58.561844     376 catalog.go:169] Marketplace "https://www.gstatic.com/antigravity/plugins-partners/marketplace.json" is unavailable, omitting it: failed to fetch marketplace "https://www.gstatic.com/antigravity/plugins-partners/marketplace.json": Get "https://www.gstatic.com/antigravity/plugins-partners/marketplace.json": dial tcp: lookup www.gstatic.com on 127.0.0.1:53: read udp 127.0.0.1:54094->127.0.0.1:53: read: connection refused
+I1209 01:20:58.562121     256 auth_store.go:180] Using file-based secret storage at /tmp/gh-cycle-8b56w8dp/native/xdg_config_home/antigravity/plugin-secrets.json
+I1209 01:20:58.574765     357 manager.go:1843] Slash commands unchanged, skipping update
+I1209 01:20:58.574972     365 manager.go:1843] Slash commands unchanged, skipping update
+I1209 01:20:59.870206     517 manager.go:1878] Reloading system slash commands and skills
+I1209 01:20:59.870245     517 manager.go:1831] Reloading system slash commands
+I1209 01:20:59.874715     480 hooks_manager.go:53] loaded 1 named hooks from 1 hooks.json file(s)
+I1209 01:20:59.879781     517 manager.go:1843] Slash commands unchanged, skipping update
+I1209 01:21:00.604173       1 common.go:605] CLI program exited, shutting down
+I1209 01:21:00.605612       1 manager.go:1124] CLI store manager shutting down
+I1209 01:21:00.606325     681 server.go:5382] Language server shutting down
+I1209 01:21:00.606382     681 server.go:5442] Waiting for migrations to complete to prevent partial migration state...
+E1209 01:21:00.616284      15 file_watcher.go:194] skipping empty or temp file: 
+E1209 01:21:00.616313      15 file_watcher.go:194] skipping empty or temp file: 
+E1209 01:21:00.616328      15 file_watcher.go:194] skipping empty or temp file: 
+E1209 01:21:00.616375      15 file_watcher.go:194] skipping empty or temp file: 
+E1209 01:21:00.616428      15 file_watcher.go:194] skipping empty or temp file: 
+E1209 01:21:00.619933     681 server.go:5604] Failed to shutdown telemetry client: Post "https://play.googleapis.com/log": dial tcp: lookup play.googleapis.com on 127.0.0.1:53: read udp 127.0.0.1:59388->127.0.0.1:53: read: connection refused

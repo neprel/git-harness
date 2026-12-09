@@ -1,0 +1,36 @@
+{
+  "source_commit": "4a83f3409950ae08c52ee48fcc448c32ca9d59ac",
+  "frame_sha256": "5ccaebacbbab8441fd3e746fd65f34430615e73b394bb6365eb0202ec03e61e8",
+  "predicate_replay": false,
+  "same_frame_facts": {
+    "claude_empty_input": {
+      "at_empty_predicate": true,
+      "frame_sha256": "5ccaebacbbab8441fd3e746fd65f34430615e73b394bb6365eb0202ec03e61e8",
+      "frame_nonempty": true,
+      "row_count": 40,
+      "cursor_x": 2,
+      "cursor_y": 37,
+      "rows_40": true,
+      "cursor_inside": true,
+      "cursor_x_two": true,
+      "prompt_empty": false,
+      "prompt_prefix": true,
+      "upper_border": true,
+      "lower_border": true,
+      "exact_match": false
+    }
+  },
+  "boundary_control": "Exact existing _CORE_STDERR_ENTRY; runpy operation replaced by ordinary synthetic Python diagnostic/direct-fd2/child-fd2, no Core run or Native",
+  "diagnostic_preserved": "warning: ordinary Core diagnostic\n",
+  "direct_and_child_fd2_bytes": "DIRECT_FD2CHILD_FD2",
+  "same_original_tty_in_parent_and_child": true,
+  "native_invocations": 0,
+  "existing_helper_controls": "13 passed in 9.37s; actual installed Core help/argument error/stdout/exit/file ownership and existing composer guards",
+  "source_hashes": {
+    "works/tests/native/claude/controller.py": "cb43ce394d7cbfdf2653470db6f3b03ae8a63fcd3da2d659632f21d46f9bc1d6",
+    "works/tests/native/cycle_controller.py": "26b6e088831c7901121d80a96bac8cbcd2ddcec2418085534dc01e7523cf11ca",
+    "works/tests/unit/test_claude_core_stderr_capture.py": "f430d91e1ebcd6ac91e1698fd1c3eadcd2984bfdb5ce8a089b8c3aad96d9414b",
+    "works/src/git_harness/launch.py": "bebbc94512bd5ae7bc6cba0d37b68ee5d4e6f649e7e7cf6dbbc799eea2be49f4",
+    "works/src/git_harness/harnesses/claude/supervisor.py": "20dc7cfe6049ac97d38a6cbc89a6da6b739791482200cceee7ff491ba0c7a4d5"
+  }
+}

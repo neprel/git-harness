@@ -1,0 +1,96 @@
+{
+  "6d378b2a7f1f1a8d82dd6015f4a2d540e3c5dd06a9c39888cf777ccfe6bedace": {
+    "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+    "native_contexts": {
+      "claude": {
+        "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+        "descriptor": {
+          "agent_id": "slight-takin-52ip",
+          "claude": {
+            "session_id": "7aaa5a81-7df4-410a-9f4b-4914cd868ab7"
+          },
+          "codex": {
+            "session_id": "66883fab-3f2f-413f-95ec-cbfd156f8d9a"
+          },
+          "harness": "claude"
+        },
+        "history_context": "{\"client_version\":null,\"harness\":\"claude\",\"home\":\"/tmp/gh-cycle-8b56w8dp/native/home/.claude\",\"launch_directory\":\"/tmp/gh-cycle-8b56w8dp/native/work/agents/developer/1\",\"session_id\":\"7aaa5a81-7df4-410a-9f4b-4914cd868ab7\",\"version\":1}",
+        "launch_directory": "/tmp/gh-cycle-8b56w8dp/native/work/agents/developer/1",
+        "owner": {
+          "agent_id": "slight-takin-52ip",
+          "process": {
+            "created_at": 1796779268.64,
+            "pid": 287
+          },
+          "runtime_id": "claude-owned-v1:{\"boot\":\"os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090\",\"child\":{\"created_at\":1796779268.64,\"pid\":287},\"helper\":{\"created_at\":1796779268.35,\"pid\":281},\"home\":\"/tmp/gh-cycle-8b56w8dp/native/home/.claude\",\"launch_directory\":\"/tmp/gh-cycle-8b56w8dp/native/work/agents/developer/1\",\"session_id\":\"7aaa5a81-7df4-410a-9f4b-4914cd868ab7\",\"target\":\"/tmp/gh-cycle-8b56w8dp/native/work/agents/developer/1/.sessions/cycle.json\",\"version\":1}"
+        },
+        "target": "/tmp/gh-cycle-8b56w8dp/native/work/agents/developer/1/.sessions/cycle.json"
+      },
+      "codex": {
+        "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+        "descriptor": {
+          "agent_id": "tight-cougar-1tk5",
+          "codex": {
+            "session_id": "66883fab-3f2f-413f-95ec-cbfd156f8d9a",
+            "socket": "/tmp/gh-codex-qkj7y0i8/control.sock"
+          },
+          "harness": "codex"
+        },
+        "history_context": "{\"client_version\":\"0.174.0\",\"harness\":\"codex\",\"home\":\"/tmp/gh-cycle-8b56w8dp/native/home/.codex\",\"launch_directory\":\"/tmp/gh-cycle-8b56w8dp/native/work/agents/developer/1\",\"session_id\":\"66883fab-3f2f-413f-95ec-cbfd156f8d9a\",\"version\":1}",
+        "launch_directory": "/tmp/gh-cycle-8b56w8dp/native/work/agents/developer/1",
+        "owner": {
+          "agent_id": "tight-cougar-1tk5",
+          "process": {
+            "created_at": 1796779261.68,
+            "pid": 153
+          },
+          "runtime_id": "codex:66883fab-3f2f-413f-95ec-cbfd156f8d9a"
+        },
+        "target": "/tmp/gh-cycle-8b56w8dp/native/work/agents/developer/1/.sessions/cycle.json"
+      }
+    },
+    "owner": {
+      "agent_id": "slight-takin-52ip",
+      "process": {
+        "created_at": 1796779268.64,
+        "pid": 287
+      },
+      "runtime_id": "claude-owned-v1:{\"boot\":\"os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090\",\"child\":{\"created_at\":1796779268.64,\"pid\":287},\"helper\":{\"created_at\":1796779268.35,\"pid\":281},\"home\":\"/tmp/gh-cycle-8b56w8dp/native/home/.claude\",\"launch_directory\":\"/tmp/gh-cycle-8b56w8dp/native/work/agents/developer/1\",\"session_id\":\"7aaa5a81-7df4-410a-9f4b-4914cd868ab7\",\"target\":\"/tmp/gh-cycle-8b56w8dp/native/work/agents/developer/1/.sessions/cycle.json\",\"version\":1}"
+    }
+  },
+  "f2fa2cd65e010b56dcbca99c1e58a7d5cdb7a24e1e0daa797039d4fd373f26bd": {
+    "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+    "native_contexts": {
+      "codex": {
+        "boot": "os-boot-v1:e9867f86bfb765d4d7ad315c8912e345d222058e1f993effe9d514e36b012090",
+        "descriptor": {
+          "agent_id": "tight-cougar-1tk5",
+          "codex": {
+            "session_id": "66883fab-3f2f-413f-95ec-cbfd156f8d9a",
+            "socket": "/tmp/gh-codex-qkj7y0i8/control.sock"
+          },
+          "harness": "codex"
+        },
+        "history_context": "{\"client_version\":\"0.174.0\",\"harness\":\"codex\",\"home\":\"/tmp/gh-cycle-8b56w8dp/native/home/.codex\",\"launch_directory\":\"/tmp/gh-cycle-8b56w8dp/native/work/agents/developer/1\",\"session_id\":\"66883fab-3f2f-413f-95ec-cbfd156f8d9a\",\"version\":1}",
+        "launch_directory": "/tmp/gh-cycle-8b56w8dp/native/work/agents/developer/1",
+        "owner": {
+          "agent_id": "tight-cougar-1tk5",
+          "process": {
+            "created_at": 1796779261.68,
+            "pid": 153
+          },
+          "runtime_id": "codex:66883fab-3f2f-413f-95ec-cbfd156f8d9a"
+        },
+        "target": "/tmp/gh-cycle-8b56w8dp/native/work/agents/developer/1/.sessions/cycle.json"
+      }
+    },
+    "owner": {
+      "agent_id": "tight-cougar-1tk5",
+      "process": {
+        "created_at": 1796779261.68,
+        "pid": 153
+      },
+      "runtime_id": "codex:66883fab-3f2f-413f-95ec-cbfd156f8d9a"
+    }
+  }
+}

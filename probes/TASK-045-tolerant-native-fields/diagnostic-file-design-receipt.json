@@ -1,0 +1,15 @@
+{
+  "status": "read-only proposal, specification planning only",
+  "path": "probes/TASK-045-tolerant-native-fields/DIAGNOSTIC-FILE-DESIGN.md",
+  "sha256": "d0a66e9918b8dd7330d44457879e632d9617279cdac2efe129856e3918051176",
+  "identity": "developer/1",
+  "launch_directory": "/Users/neprel/W/Dev/N/git-harness/agents/developer/1",
+  "thread": "01a21d03-3f19-7911-80e5-44e8b2cc77cd",
+  "instructions": "latest root/fleet/role/instance AGENTS read after owner replacement",
+  "source_paths_currently_dirty": [
+    "works/tests/native/cycle_controller.py",
+    "works/tests/unit/test_cycle_controller.py"
+  ],
+  "index": [],
+  "new_source_test_native_ci_actions": false
+}

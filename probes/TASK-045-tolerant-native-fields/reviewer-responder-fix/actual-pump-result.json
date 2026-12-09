@@ -1,0 +1,16 @@
+{
+  "scope": "actual corrected pump+Renderer, zero Native",
+  "actual_input_chunk_hex": "1b5b324a1b5b4841421b5b366e1b5b31303b3230485a",
+  "reply_hex": "1b5b313b3352",
+  "answered_dsr": 1,
+  "post_chunk_cursor_zero_based": [
+    20,
+    9
+  ],
+  "existing_pump_ticks": 2,
+  "native_output_chunks": 1,
+  "original_queries": 1,
+  "extra_queries": 0,
+  "source_sha256": "968adbeaa00e60d67ae0b37b36a1e9b23799e3bf05332928b7346958426fbebf",
+  "historical_or_hosted_cause": "UNPROVED"
+}

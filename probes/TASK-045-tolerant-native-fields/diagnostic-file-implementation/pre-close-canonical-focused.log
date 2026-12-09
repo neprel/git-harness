@@ -1,0 +1,179 @@
+........F....F.F..F................................................      [100%]
+=================================== FAILURES ===================================
+_ test_all_post_open_failures_defer_without_changing_operation_or_cleanup[0-close] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_all_post_open_failures_de4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1053bc9b0>
+capsys = <_pytest.capture.CaptureFixture object at 0x1053656a0>
+failure = 'close', status = 0
+
+    @pytest.mark.parametrize("failure", ["prepare", "native", "cleanup", "final-flush", "close"])
+    @pytest.mark.parametrize("status", [0, 7])
+    def test_all_post_open_failures_defer_without_changing_operation_or_cleanup(
+        tmp_path, monkeypatch, capsys, failure, status
+    ):
+        target = Target(tmp_path / "agent.json", tmp_path)
+        stage, events = ["prepare"], []
+        original_stream = diagnostics._Stream
+        monkeypatch.setattr(
+            diagnostics, "_Stream", lambda file: original_stream(FailingFile(file, stage, failure))
+        )
+    
+        def operation():
+            try:
+                events.append("prepare")
+                print("prepare warning", file=sys.stderr)
+                events.append("spawn")
+                stage[0] = "native"
+                print("native lifetime warning", file=sys.stderr)
+                assert capsys.readouterr().err == ""
+                events.append("native-exit")
+                return status
+            finally:
+                stage[0] = "cleanup"
+                print("cleanup warning", file=sys.stderr)
+                events.append("cleanup")
+    
+>       assert diagnostics.run_with_diagnostics(target, operation) == (status or 1)
+E       AssertionError: assert 0 == ((0 or 1))
+E        +  where 0 = <function run_with_diagnostics at 0x103c96700>(Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_all_...private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_all_post_open_failures_de4')), <function test_all_post_open_failures_defer_without_changing_operation_or_cleanup.<locals>.operation at 0x1053a9c60>)
+E        +    where <function run_with_diagnostics at 0x103c96700> = diagnostics.run_with_diagnostics
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_diagnostics.py:114: AssertionError
+_ test_all_post_open_failures_defer_without_changing_operation_or_cleanup[7-close] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_all_post_open_failures_de9')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1052c6510>
+capsys = <_pytest.capture.CaptureFixture object at 0x105357bd0>
+failure = 'close', status = 7
+
+    @pytest.mark.parametrize("failure", ["prepare", "native", "cleanup", "final-flush", "close"])
+    @pytest.mark.parametrize("status", [0, 7])
+    def test_all_post_open_failures_defer_without_changing_operation_or_cleanup(
+        tmp_path, monkeypatch, capsys, failure, status
+    ):
+        target = Target(tmp_path / "agent.json", tmp_path)
+        stage, events = ["prepare"], []
+        original_stream = diagnostics._Stream
+        monkeypatch.setattr(
+            diagnostics, "_Stream", lambda file: original_stream(FailingFile(file, stage, failure))
+        )
+    
+        def operation():
+            try:
+                events.append("prepare")
+                print("prepare warning", file=sys.stderr)
+                events.append("spawn")
+                stage[0] = "native"
+                print("native lifetime warning", file=sys.stderr)
+                assert capsys.readouterr().err == ""
+                events.append("native-exit")
+                return status
+            finally:
+                stage[0] = "cleanup"
+                print("cleanup warning", file=sys.stderr)
+                events.append("cleanup")
+    
+        assert diagnostics.run_with_diagnostics(target, operation) == (status or 1)
+        assert events == ["prepare", "spawn", "native-exit", "cleanup"]
+        error = capsys.readouterr().err
+>       assert "diagnostic file write or flush failed" in error
+E       AssertionError: assert 'diagnostic file write or flush failed' in ''
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_diagnostics.py:117: AssertionError
+_ test_core_and_exec_helper_share_file_but_direct_and_child_fd2_keep_original_pty _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_core_and_exec_helper_shar0')
+
+    def test_core_and_exec_helper_share_file_but_direct_and_child_fd2_keep_original_pty(tmp_path):
+        helper = r"""
+    import os,subprocess,sys
+    from git_harness.harnesses.claude import launch
+    target,cwd,sid=sys.argv[1:]
+    os.environ[launch.REGISTRATION]=target
+    def supervise(*args,**kwargs):
+        print("HELPER_PY_WARNING",file=sys.stderr)
+        assert os.isatty(2)
+        os.write(2,b"HELPER_DIRECT_FD2\n")
+        subprocess.run([sys.executable,"-I","-c","import os;assert os.isatty(2);os.write(2,b'CHILD_FD2\\n')"],check=True)
+        return 0
+    launch.supervisor.supervise=supervise
+    raise SystemExit(launch.main([target,cwd,sys.executable,sid,"new"]))
+    """
+        core = r"""
+    import os,subprocess,sys
+    from git_harness.cli import main
+    from git_harness.commands import run
+    project,helper,sid=sys.argv[1:]
+    before=os.fstat(2)
+    def interactive(target,*args,**kwargs):
+        print("CORE_PY_WARNING",file=sys.stderr)
+        now=os.fstat(2)
+        assert (now.st_dev,now.st_ino)==(before.st_dev,before.st_ino) and os.isatty(2)
+        os.write(2,b"CORE_DIRECT_FD2\n")
+        return subprocess.run([sys.executable,"-I","-c",helper,str(target.path),str(target.launch_directory),sid]).returncode
+    run.interactive=interactive
+    raise SystemExit(main(["run","--target",project,"--harness","claude"]))
+    """
+        master, slave = pty.openpty()
+        try:
+            result = subprocess.run(
+                [sys.executable, "-I", "-c", core, str(tmp_path), helper, SID],
+                env={
+                    "PATH": os.environ["PATH"],
+                    "GIT_HARNESS_DIR": "selected",
+                    "GIT_HARNESS_FILE": "worker.json",
+                },
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=slave,
+            )
+            os.close(slave)
+            slave = None
+            os.set_blocking(master, False)
+            terminal = bytearray()
+            while True:
+                try:
+                    chunk = os.read(master, 65536)
+                except OSError as error:
+                    if error.errno not in {errno.EIO, errno.EAGAIN}:
+                        raise
+                    break
+                if not chunk:
+                    break
+                terminal.extend(chunk)
+>           assert result.returncode == 0, terminal.decode(errors="replace")
+E           AssertionError: 
+E           assert 1 == 0
+E            +  where 1 = CompletedProcess(args=['/Users/neprel/W/Dev/N/git-harness/works/.venv/bin/python', '-I', '-c', '\nimport os,subprocess...nch.main([target,cwd,sys.executable,sid,"new"]))\n', '10000000-0000-4000-8000-000000000001'], returncode=1, stdout=b'').returncode
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_interactive_diagnostics.py:78: AssertionError
+_____ test_validated_claude_helper_open_failure_returns_one_before_native ______
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_validated_claude_helper_o0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1053e9010>
+capsys = <_pytest.capture.CaptureFixture object at 0x1052c6b10>
+
+    def test_validated_claude_helper_open_failure_returns_one_before_native(
+        tmp_path, monkeypatch, capsys
+    ):
+        target = Target(tmp_path / "chosen.json", tmp_path)
+        path = target.runtime_directory / "diagnostics.log"
+        path.mkdir(parents=True)
+        monkeypatch.setenv(launch.REGISTRATION, str(target.path))
+        monkeypatch.setattr(launch.supervisor, "supervise", lambda *args: pytest.fail("Native spawn"))
+        assert launch.main([str(target.path), str(tmp_path), sys.executable, SID, "new"]) == 1
+>       assert str(path) in capsys.readouterr().err
+E       AssertionError: assert '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_validated_claude_helper_o0/.chosen.json.runtime/diagnostics.log' in 'git-harness: Claude owned launch is unverified\n'
+E        +  where '/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_validated_claude_helper_o0/.chosen.json.runtime/diagnostics.log' = str(PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3996/test_validated_claude_helper_o0/.chosen.json.runtime/diagnostics.log'))
+E        +  and   'git-harness: Claude owned launch is unverified\n' = CaptureResult(out='', err='git-harness: Claude owned launch is unverified\n').err
+E        +    where CaptureResult(out='', err='git-harness: Claude owned launch is unverified\n') = readouterr()
+E        +      where readouterr = <_pytest.capture.CaptureFixture object at 0x1052c6b10>.readouterr
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_interactive_diagnostics.py:130: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_diagnostics.py::test_all_post_open_failures_defer_without_changing_operation_or_cleanup[0-close]
+FAILED tests/unit/test_diagnostics.py::test_all_post_open_failures_defer_without_changing_operation_or_cleanup[7-close]
+FAILED tests/integration/test_interactive_diagnostics.py::test_core_and_exec_helper_share_file_but_direct_and_child_fd2_keep_original_pty
+FAILED tests/integration/test_interactive_diagnostics.py::test_validated_claude_helper_open_failure_returns_one_before_native
+4 failed, 63 passed in 9.81s

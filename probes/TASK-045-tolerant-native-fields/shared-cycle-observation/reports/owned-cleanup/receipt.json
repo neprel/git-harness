@@ -1,0 +1,62 @@
+{
+  "diagnostic": "INCOMPLETE; owner-authorized signal at proven original empty-input wait; not native acceptance failure",
+  "parent_pid": 10,
+  "parent_birth": 1796779255.19,
+  "controller_pid": 23,
+  "controller_birth": 1796779256.64,
+  "controller_signal": "SIGINT after precleanup export",
+  "model_main": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "model_aux": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "phases": [
+    {
+      "phase": 0,
+      "harness": "codex",
+      "stage": "closed",
+      "before_events": 2,
+      "consent_actions": [],
+      "sid": "66883fab-3f2f-413f-95ec-cbfd156f8d9a",
+      "native_pid": 153,
+      "native_birth": 1796779261.68,
+      "canonical_events": 2,
+      "native_events": 2,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    },
+    {
+      "phase": 1,
+      "harness": "claude",
+      "stage": "registered",
+      "before_events": 2,
+      "consent_actions": [
+        "theme",
+        "key-select",
+        "key",
+        "security",
+        "trust-select",
+        "trust"
+      ],
+      "sid": "7aaa5a81-7df4-410a-9f4b-4914cd868ab7",
+      "native_pid": 287,
+      "native_birth": 1796779268.64
+    }
+  ],
+  "forced_cleanup": true,
+  "exports_before_temporary_delete": true,
+  "input_redraw_retry": false
+}

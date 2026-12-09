@@ -1,0 +1,1 @@
+{"model": "fixture/test", "warming": false, "disabled_providers": ["opencode"], "providers": {"fixture": {"package": "@opencode/ai/providers/openai-compatible", "settings": {"apiKey": "local-dummy", "baseURL": "http://127.0.0.1:34917/v1"}, "models": {"test": {"limit": {"context": 64000, "output": 4096}}}}}}

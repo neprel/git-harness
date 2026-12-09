@@ -1,0 +1,30 @@
+{
+  "previous_facts_sha256": "4cb1afe439d384919ccfacd2fa0a1e4e3f42aaddc4d94613622bf106eaab8cd7",
+  "corrected_facts_sha256": "b06c2b1e09e791b1ba10494acb230d4b7e38f50eb75e6d199cfa571fb271df9d",
+  "raw_unchanged_sha256": "1ba8c71c06d1f1babc71694f86c8b75bd58726dd96cf23b8bec8188fb324a10e",
+  "codex_offsets": [
+    0,
+    72,
+    250,
+    322,
+    394,
+    466,
+    538,
+    8449
+  ],
+  "all_warning_offsets": [
+    0,
+    72,
+    144,
+    250,
+    322,
+    394,
+    466,
+    538,
+    8449
+  ],
+  "counts": {
+    "codex": 8,
+    "all": 9
+  }
+}

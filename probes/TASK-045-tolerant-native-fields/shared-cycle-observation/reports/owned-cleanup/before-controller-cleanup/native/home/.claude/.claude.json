@@ -1,0 +1,88 @@
+{
+  "numStartups": 1,
+  "customApiKeyResponses": {
+    "approved": [
+      "local-dummy"
+    ],
+    "rejected": []
+  },
+  "firstStartTime": "2026-12-09T01:21:09.110Z",
+  "firstStartVersion": "2.1.337",
+  "machineID": "fe1f54908a2c9a5be28c25324e101890418e62717b16c5e1dcdecd734137c0d8",
+  "opusProMigrationComplete": true,
+  "seenNotifications": {},
+  "hasResetAutoModeOptInForDefaultOffer": true,
+  "migrationVersion": 15,
+  "hasCompletedOnboarding": true,
+  "lastOnboardingVersion": "2.1.337",
+  "projects": {
+    "/tmp/gh-cycle-8b56w8dp/native/work/agents/developer/1": {
+      "allowedTools": [],
+      "mcpContextUris": [],
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "hasTrustDialogAccepted": true,
+      "hasClaudeMdExternalIncludesApproved": false,
+      "hasClaudeMdExternalIncludesWarningShown": false,
+      "lastGracefulShutdown": false,
+      "lastVersionBase": "2.1.337"
+    }
+  },
+  "userID": "0737fe14d3dfaef7c052b2c1704284a7152b1fe9ebd0088f79f01d7c7b386bfd",
+  "pluginUsage": {
+    "cc-plugin-agents-md@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1796779270822,
+      "lastUsedNumStartups": 1
+    },
+    "cc-plugin-privacy@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1796779270822,
+      "lastUsedNumStartups": 1
+    },
+    "cc-plugin-plugin-authoring@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1796779270822,
+      "lastUsedNumStartups": 1
+    },
+    "cc-plugin-tips@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1796779270822,
+      "lastUsedNumStartups": 1
+    },
+    "cc-plugin-diff@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1796779270822,
+      "lastUsedNumStartups": 1
+    },
+    "cc-plugin-promos@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1796779270822,
+      "lastUsedNumStartups": 1
+    },
+    "cc-plugin-title-mark@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1796779270822,
+      "lastUsedNumStartups": 1
+    },
+    "cc-plugin-terminal-progress@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1796779270822,
+      "lastUsedNumStartups": 1
+    },
+    "cc-plugin-example-prompts@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1796779270822,
+      "lastUsedNumStartups": 1
+    },
+    "cc-plugin-verbs@builtin": {
+      "usageCount": 0,
+      "lastUsedAt": 1796779270822,
+      "lastUsedNumStartups": 1
+    }
+  },
+  "officialMarketplaceAutoInstallAttempted": true,
+  "officialMarketplaceAutoInstalled": false,
+  "officialMarketplaceAutoInstallFailReason": "policy_blocked"
+}

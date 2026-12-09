@@ -1,0 +1,57 @@
+{
+  "scope": "one authorized local Codex-only diagnostic; not hosted acceptance or CI cause proof",
+  "native_attempts": 1,
+  "container_id": "66e29efe4df20d2134eff544f73f4a54827e3af9067db29c395dfd67b9e8d504",
+  "container_removed": true,
+  "image_id": "sha256:728dcf52007526d54b16502725dae540a304d8cf3d631c80f22000bcb149f95f",
+  "observer_sha256": "a51541a7f59ebc59972962bb6f73f124fa62281ef3236d6a84e0a049c6341026",
+  "observed_fixture_sha256": "bd073a6fcf4789726b2057f4398912ef116d99d84f1800bdc50bb959a1029322",
+  "reviewed_source_commit": "ec58394233ba370a2b9cd6bae8bc89636c533f3f",
+  "reviewed_source_manifest": "94ab39ff00dd857a22c394d6c2908dab5e94b477d3a21a62e184d54a0c4de2a5",
+  "verified_installed_files": 111,
+  "local_client_pin": {
+    "version": "0.174.0",
+    "package": "@openai/codex",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "source": "https://registry.npmjs.org/@openai/codex",
+    "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+    "sha256": "33a9518a5c8a23bb9e6706f57dae81db0dd48c2f7defd024edb3e060411806f7",
+    "lock_sha256": "e12f1cb1a6768edc064748832b2fcd55393cae21859a5bec867737e1d3db02c5",
+    "lock_file": "/opt/native/codex/package-lock.json"
+  },
+  "current_ci_arm64_client_identity": "UNPROVED; only current-CI Linux x86_64 foundation downloaded; manager authorized retained official ARM64 digest and same0.174.0 release for local diagnostic",
+  "raw_view_streams": {
+    "imported-c-latest.bin": {
+      "bytes": 142634,
+      "sha256": "527bb32e7c6a399a3a68ea88eb2fda0089f9bab6b3edbd121b9abc42f192ee50",
+      "origin": "Original fixture-owned PTY master consumed only by its unchanged pump; observer copied accumulated transcript after pump/method/checkpoint. No arbitrary byte injection."
+    },
+    "new-a-latest.bin": {
+      "bytes": 36056,
+      "sha256": "4dc0265cc6dc987eeb6dba83b29bd4958e1cdfac3c94387411262176984636b1",
+      "origin": "Original fixture-owned PTY master consumed only by its unchanged pump; observer copied accumulated transcript after pump/method/checkpoint. No arbitrary byte injection."
+    },
+    "new-b-failed-sync-latest.bin": {
+      "bytes": 7710,
+      "sha256": "773e259521d0ac06662ceb5dad473820ac5badab8c83f17bb52a9c7513acebdd",
+      "origin": "Original fixture-owned PTY master consumed only by its unchanged pump; observer copied accumulated transcript after pump/method/checkpoint. No arbitrary byte injection."
+    },
+    "resume-a-latest.bin": {
+      "bytes": 121951,
+      "sha256": "0094e162d2d4ecd52bd29ab59ddc9e0af4cc3ec00e29ba277cdbb61e6499bf75",
+      "origin": "Original fixture-owned PTY master consumed only by its unchanged pump; observer copied accumulated transcript after pump/method/checkpoint. No arbitrary byte injection."
+    }
+  },
+  "observer_events": 97,
+  "observed_close_exits": [
+    0,
+    5,
+    0,
+    0
+  ],
+  "original_capsule_raw_audit_report": "No longer available: existing runner deleted its ordinary temporary directory. Original acceptance assertions passed; no retrospective raw-byte claim.",
+  "before_cleanup_capture": "Persisted phase-before_cleanup_export.json with active=None after normal closes; individual view streams and original close observations persisted before temporary cleanup.",
+  "renderer": "Existing tests/native/claude/channel_controller.py Renderer; offline actual raw prefix replay, cat-only pane, no native client or arbitrary injection. Bootstrap5873byte prefix sha056c9e77d53e7d8db662423617541ca4ed8d560e1b95eec5788a00891f2bdc19; original fixture still determines functional readiness.",
+  "observer_label_limit": "Some warning_lines labels were truncated actual pump chunks; full raw bytes/newline-complete analysis in checks.json authoritative. No native rerun."
+}

@@ -1,0 +1,11 @@
+{
+  "modelProvider": "gemini",
+  "statusLine": {
+    "type": "command",
+    "command": "printf TASK015_PRIVATE_STATUS",
+    "stack_with_default": true
+  },
+  "trustedWorkspaces": [
+    "/tmp/gh-cycle-8b56w8dp/native/work/agents/developer/1"
+  ]
+}

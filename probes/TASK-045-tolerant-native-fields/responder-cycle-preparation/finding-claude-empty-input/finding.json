@@ -1,0 +1,32 @@
+{
+  "reviewed_source": "4a83f340/2fcabe99",
+  "phase": 1,
+  "harness": "claude",
+  "stage": "registered",
+  "original_wait_line": 443,
+  "predicate_result": false,
+  "same_capture_frame_sha256": "5ccaebacbbab8441fd3e746fd65f34430615e73b394bb6365eb0202ec03e61e8",
+  "facts": {
+    "at_empty_predicate": true,
+    "cursor_inside": true,
+    "cursor_x": 2,
+    "cursor_x_two": true,
+    "cursor_y": 37,
+    "exact_match": false,
+    "frame_nonempty": true,
+    "frame_sha256": "5ccaebacbbab8441fd3e746fd65f34430615e73b394bb6365eb0202ec03e61e8",
+    "lower_border": true,
+    "prompt_empty": false,
+    "prompt_prefix": true,
+    "row_count": 40,
+    "rows_40": true,
+    "upper_border": true
+  },
+  "prompt_row": "\u276f\u00a0warning: Codex read_history: additional native field 'thread_settings'",
+  "completed_phase0": true,
+  "native_attempts_for_fixed_cycle": 1,
+  "raw_pty_capture": "Scheduled in observer before owned phase-close/precleanup; current rendered frame is NOT raw PTY",
+  "conclusion": "Corrected query-time responder alone did not eliminate this local original empty-prompt refusal",
+  "historical_or_hosted_cause": "UNPROVED",
+  "state": "running; no input/redraw/cancel/cleanup/retry"
+}

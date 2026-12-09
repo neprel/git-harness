@@ -1,0 +1,18 @@
+{
+  "container": "task045-diagnostic-product-cycle",
+  "prior_state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-09T06:24:18.769046274Z",
+    "FinishedAt": "2026-12-09T06:25:08.402225196Z"
+  },
+  "cleanup": "Removed exited container with docker rm; no signal/forced cleanup/retry.",
+  "removal_exit": 0
+}

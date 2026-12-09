@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="67" time="9.670" timestamp="2026-12-09T08:56:51.900053+03:00" hostname="NLaptop15.local"><testcase classname="tests.unit.test_diagnostics" name="test_target_derived_file_is_private_readable_and_append_only[.harness-agent.json-False]" time="0.003" /><testcase classname="tests.unit.test_diagnostics" name="test_target_derived_file_is_private_readable_and_append_only[custom-worker.json-False]" time="0.002" /><testcase classname="tests.unit.test_diagnostics" name="test_target_derived_file_is_private_readable_and_append_only[custom-worker.json-True]" time="0.002" /><testcase classname="tests.unit.test_diagnostics" name="test_open_failure_names_path_and_prevents_operation" time="0.002" /><testcase classname="tests.unit.test_diagnostics" name="test_all_post_open_failures_defer_without_changing_operation_or_cleanup[0-prepare]" time="0.001" /><testcase classname="tests.unit.test_diagnostics" name="test_all_post_open_failures_defer_without_changing_operation_or_cleanup[0-native]" time="0.001" /><testcase classname="tests.unit.test_diagnostics" name="test_all_post_open_failures_defer_without_changing_operation_or_cleanup[0-cleanup]" time="0.002" /><testcase classname="tests.unit.test_diagnostics" name="test_all_post_open_failures_defer_without_changing_operation_or_cleanup[0-final-flush]" time="0.001" /><testcase classname="tests.unit.test_diagnostics" name="test_all_post_open_failures_defer_without_changing_operation_or_cleanup[0-close]" time="0.001" /><testcase classname="tests.unit.test_diagnostics" name="test_all_post_open_failures_defer_without_changing_operation_or_cleanup[7-prepare]" time="0.001" /><testcase classname="tests.unit.test_diagnostics" name="test_all_post_open_failures_defer_without_changing_operation_or_cleanup[7-native]" time="0.001" /><testcase classname="tests.unit.test_diagnostics" name="test_all_post_open_failures_defer_without_changing_operation_or_cleanup[7-cleanup]" time="0.001" /><testcase classname="tests.unit.test_diagnostics" name="test_all_post_open_failures_defer_without_changing_operation_or_cleanup[7-final-flush]" time="0.002" /><testcase classname="tests.unit.test_diagnostics" name="test_all_post_open_failures_defer_without_changing_operation_or_cleanup[7-close]" time="0.002" /><testcase classname="tests.unit.test_diagnostics" name="test_diagnostic_loss_does_not_replace_other_pre_spawn_failure" time="0.001" /><testcase classname="tests.integration.test_interactive_diagnostics" name="test_core_and_exec_helper_share_file_but_direct_and_child_fd2_keep_original_pty" time="0.800"><failure message="AssertionError: assert (b'CORE_DIRECT_FD2' in bytearray(b''))">tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-3997/test_core_and_exec_helper_shar0')
+
+    def test_core_and_exec_helper_share_file_but_direct_and_child_fd2_keep_original_pty(tmp_path):
+        helper = r"""
+    import os,subprocess,sys
+    from pathlib import Path
+    from git_harness.harnesses.claude import launch
+    target,cwd,sid=sys.argv[1:]
+    os.environ[launch.REGISTRATION]=target
+    def supervise(*args,**kwargs):
+        print("HELPER_PY_WARNING",file=sys.stderr)
+        assert os.isatty(2)
+        os.write(2,b"HELPER_DIRECT_FD2\n")
+        subprocess.run([sys.executable,"-I","-c","import os;assert os.isatty(2);os.write(2,b'CHILD_FD2\\n')"],check=True)
+        return 0
+    launch.supervisor.supervise=supervise
+    raise SystemExit(launch.main([target,cwd,str(Path(sys.executable).resolve()),sid,"new"]))
+    """
+        core = r"""
+    import os,subprocess,sys
+    from git_harness.cli import main
+    from git_harness.commands import run
+    project,helper,sid=sys.argv[1:]
+    before=os.fstat(2)
+    def interactive(target,*args,**kwargs):
+        print("CORE_PY_WARNING",file=sys.stderr)
+        now=os.fstat(2)
+        assert (now.st_dev,now.st_ino)==(before.st_dev,before.st_ino) and os.isatty(2)
+        os.write(2,b"CORE_DIRECT_FD2\n")
+        return subprocess.run([sys.executable,"-I","-c",helper,str(target.path),str(target.launch_directory),sid]).returncode
+    run.interactive=interactive
+    raise SystemExit(main(["run","--target",project,"--harness","claude"]))
+    """
+        master, slave = pty.openpty()
+        try:
+            result = subprocess.run(
+                [sys.executable, "-I", "-c", core, str(tmp_path), helper, SID],
+                env={
+                    "PATH": os.environ["PATH"],
+                    "GIT_HARNESS_DIR": "selected",
+                    "GIT_HARNESS_FILE": "worker.json",
+                },
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=slave,
+            )
+            os.close(slave)
+            slave = None
+            os.set_blocking(master, False)
+            terminal = bytearray()
+            while True:
+                try:
+                    chunk = os.read(master, 65536)
+                except OSError as error:
+                    if error.errno not in {errno.EIO, errno.EAGAIN}:
+                        raise
+                    break
+                if not chunk:
+                    break
+                terminal.extend(chunk)
+            assert result.returncode == 0, terminal.decode(errors="replace")
+            assert result.stdout == b""
+            path = tmp_path / "selected/.worker.json.runtime/diagnostics.log"
+            assert path.read_text() == "CORE_PY_WARNING\nHELPER_PY_WARNING\n"
+&gt;           assert (
+                b"CORE_DIRECT_FD2" in terminal
+                and b"HELPER_DIRECT_FD2" in terminal
+                and b"CHILD_FD2" in terminal
+            )
+E           AssertionError: assert (b'CORE_DIRECT_FD2' in bytearray(b''))
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/integration/test_interactive_diagnostics.py:84: AssertionError</failure></testcase><testcase classname="tests.integration.test_interactive_diagnostics" name="test_print_only_keeps_warning_on_stderr_and_creates_no_diagnostic_file" time="0.005" /><testcase classname="tests.integration.test_interactive_diagnostics" name="test_core_open_failure_returns_one_before_native" time="0.004" /><testcase classname="tests.integration.test_interactive_diagnostics" name="test_validated_claude_helper_open_failure_returns_one_before_native" time="0.002" /><testcase classname="tests.integration.test_run_command" name="test_new_target_requires_explicit_harness_and_launches_in_target_cwd" time="0.125" /><testcase classname="tests.integration.test_run_command" name="test_saved_session_resumes_with_clean_identity_and_preserved_user_config" time="0.245" /><testcase classname="tests.integration.test_run_command" name="test_print_preserves_new_and_saved_target" time="0.130" /><testcase classname="tests.integration.test_run_command" name="test_enabled_switch_uses_shared_sync_and_verified_returned_id" time="0.303" /><testcase classname="tests.integration.test_run_command" name="test_print_migration_and_failed_migration_do_not_launch_fresh" time="0.155" /><testcase classname="tests.integration.test_run_command" name="test_without_continuity_harnesses_resume_independently" time="0.390" /><testcase classname="tests.integration.test_run_command" name="test_missing_enabled_history_restores_context_but_empty_missing_refuses_launch" time="0.273" /><testcase classname="tests.integration.test_run_command" name="test_empty_missing_saved_context_never_becomes_a_new_session" time="0.133" /><testcase classname="tests.integration.test_run_command" name="test_launch_lease_blocks_concurrent_attempt_and_allows_child_init" time="0.439" /><testcase classname="tests.integration.test_run_command" name="test_native_exit_keeps_replacement_launch_intent_and_status" time="0.550" /><testcase classname="tests.integration.test_run_command" name="test_missing_integration_warns_once_without_bounding_child_lifetime" time="0.393" /><testcase classname="tests.integration.test_run_command" name="test_native_signal_exit_status_is_returned" time="0.127" /><testcase classname="tests.integration.test_run_command" name="test_restored_descriptor_launch_uses_live_handoff_and_old_adapter_recheck" time="0.120" /><testcase classname="tests.integration.test_run_command" name="test_absent_descriptor_still_guards_canonical_source_before_native_write[active-6-False]" time="0.140" /><testcase classname="tests.integration.test_run_command" name="test_absent_descriptor_still_guards_canonical_source_before_native_write[active-6-True]" time="0.146" /><testcase classname="tests.integration.test_run_command" name="test_absent_descriptor_still_guards_canonical_source_before_native_write[unknown-5-False]" time="0.145" /><testcase classname="tests.integration.test_run_command" name="test_absent_descriptor_still_guards_canonical_source_before_native_write[unknown-5-True]" time="0.146" /><testcase classname="tests.integration.test_run_command" name="test_absent_descriptor_still_guards_canonical_source_before_native_write[unsupported-5-False]" time="0.148" /><testcase classname="tests.integration.test_run_command" name="test_absent_descriptor_still_guards_canonical_source_before_native_write[unsupported-5-True]" time="0.147" /><testcase classname="tests.integration.test_run_command" name="test_absent_descriptor_still_guards_canonical_source_before_native_write[error-5-False]" time="0.144" /><testcase classname="tests.integration.test_run_command" name="test_absent_descriptor_still_guards_canonical_source_before_native_write[error-5-True]" time="0.148" /><testcase classname="tests.integration.test_run_command" name="test_absent_descriptor_inactive_source_can_restore_and_launch" time="0.286" /><testcase classname="tests.integration.test_run_command" name="test_source_reactivated_during_final_native_read_is_rechecked_before_materialization" time="0.142" /><testcase classname="tests.integration.test_run_command" name="test_absent_descriptor_also_checks_saved_destination_from_canonical_map" time="0.152" /><testcase classname="tests.integration.test_run_command" name="test_source_change_during_activity_proof_invalidates_launch_snapshot" time="0.149" /><testcase classname="tests.integration.test_run_command" name="test_canonical_extension_during_launch_planning_refuses_stale_context" time="0.164" /><testcase classname="tests.integration.test_run_command" name="test_history_change_between_prepare_and_spawn_refuses_and_preserves_it[extension]" time="0.167" /><testcase classname="tests.integration.test_run_command" name="test_history_change_between_prepare_and_spawn_refuses_and_preserves_it[mapping]" time="0.168" /><testcase classname="tests.integration.test_run_command" name="test_history_change_between_prepare_and_spawn_refuses_and_preserves_it[pending-import]" time="0.162" /><testcase classname="tests.integration.test_run_command" name="test_history_change_between_prepare_and_spawn_refuses_and_preserves_it[segment]" time="0.159" /><testcase classname="tests.integration.test_run_command" name="test_history_change_between_prepare_and_spawn_refuses_and_preserves_it[missing-native]" time="0.168" /><testcase classname="tests.integration.test_run_command" name="test_disabled_history_enabled_after_plan_refuses_spawn[planning]" time="0.138" /><testcase classname="tests.integration.test_run_command" name="test_disabled_history_enabled_after_plan_refuses_spawn[after-prepare]" time="0.141" /><testcase classname="tests.integration.test_run_command" name="test_print_detects_changed_history_after_existing_destination_plan" time="0.176" /><testcase classname="tests.integration.test_run_command" name="test_spawn_serializes_history_writers_then_releases_before_waiting" time="0.645" /><testcase classname="tests.integration.test_run_command" name="test_native_extension_after_prepare_is_verified_without_reimport" time="0.159" /><testcase classname="tests.integration.test_run_command" name="test_older_recorded_writer_blocks_switch_to_third_harness[True-6]" time="0.156" /><testcase classname="tests.integration.test_run_command" name="test_older_recorded_writer_blocks_switch_to_third_harness[None-5]" time="0.157" /><testcase classname="tests.integration.test_run_command" name="test_orphaned_import_is_not_disabled_history_and_never_plans_launch" time="0.144" /><testcase classname="tests.integration.test_run_command" name="test_matching_pending_pin_cannot_authorize_final_spawn" time="0.147" /><testcase classname="tests.integration.test_run_command" name="test_history_writer_timeout_is_not_reported_as_duplicate_launch" time="0.153" /><testcase classname="tests.integration.test_run_command" name="test_actual_final_verification_allows_cold_read_but_public_print_does_not" time="0.288" /><testcase classname="tests.unit.test_claude_launch" name="test_new_plan_fixes_selected_file_and_owns_one_requested_sid" time="0.008" /><testcase classname="tests.unit.test_claude_launch" name="test_resume_routes_exact_captured_home_and_cwd" time="0.006" /><testcase classname="tests.unit.test_claude_launch" name="test_missing_or_conflicting_origin_never_uses_caller_home" time="0.001" /><testcase classname="tests.unit.test_claude_launch" name="test_installed_guarded_helper_refuses_bad_mode_without_native_spawn" time="0.098" /><testcase classname="tests.unit.test_claude_launch" name="test_helper_main_preserves_exact_scope_and_candidate_registry" time="0.002" /><testcase classname="tests.unit.test_claude_launch" name="test_custom_project_layout_and_target_directory_refuse" time="0.002" /></testsuite></testsuites>

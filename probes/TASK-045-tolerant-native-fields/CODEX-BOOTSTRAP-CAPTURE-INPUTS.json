@@ -1,0 +1,14 @@
+[
+  {
+    "path": "probes/TASK-011/startup-capture-native/startup-capture-terminal.bin",
+    "bytes": 6157,
+    "sha256": "fda7e7bc925860b4620ceefb151fd0214c6037080f43760a3f0ea3947a7c3b06",
+    "task045_warning_count": 0
+  },
+  {
+    "path": "probes/TASK-011/owned-core-full-native/new-a-terminal.bin",
+    "bytes": 4719,
+    "sha256": "9459783c64c89cc19a3e0de5e210405efb9fa5a99d228cf20e70820294ecc2cc",
+    "task045_warning_count": 0
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "unchanged_script_sha256": "c75dd432d3e3f5f81a6e17386803f53cae22312bf22163c7edc01d94055b2c2c",
+  "passed": true,
+  "same_input_reply_frame_as_original": true,
+  "native_invocations": 0,
+  "actual_query_reply_hex": "1b5b313b3352",
+  "post_chunk_cursor": [
+    20,
+    9
+  ],
+  "actual_control_includes_capture_and_cursor_before_nonblocking_read": true,
+  "immediate_feed_only_readiness_not_proven": true
+}

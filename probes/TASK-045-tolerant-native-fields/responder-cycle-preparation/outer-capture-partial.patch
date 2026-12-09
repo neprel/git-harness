@@ -1,0 +1,105 @@
+diff --git a/works/tests/native/cycle_controller.py b/works/tests/native/cycle_controller.py
+index 4e1b76ad..e0928049 100644
+--- a/works/tests/native/cycle_controller.py
++++ b/works/tests/native/cycle_controller.py
+@@ -41,7 +41,7 @@ from tests.native.antigravity.oracle import consent as gemini_consent
+ from tests.native.antigravity.oracle import input_equals
+ from tests.native.antigravity.protocol import SELECTOR as GEMINI_SELECTOR
+ from tests.native.claude.channel_controller import View as ClaudeView
+-from tests.native.claude.controller import _with_pty_pump
++from tests.native.claude.controller import _core_launch_capture, _with_pty_pump
+ from tests.native.cycle_observation import empty_input_facts
+ from tests.native.cycle_profiles import prepare, seed_source
+ from tests.native.cycle_protocol import ORDER, REPLIES, USERS
+@@ -770,18 +770,21 @@ class Cycle:
+             actions, seen, self.responses = [], {}, set()
+             row["consent_actions"] = actions
+             self.view = View(
+-                [
+-                    sys.executable,
+-                    "-I",
+-                    "-B",
+-                    "-m",
+-                    "git_harness",
+-                    "run",
+-                    "--target",
+-                    str(self.cwd),
+-                    "--harness",
+-                    name,
+-                ],
++                _core_launch_capture(
++                    [
++                        sys.executable,
++                        "-I",
++                        "-B",
++                        "-m",
++                        "git_harness",
++                        "run",
++                        "--target",
++                        str(self.cwd),
++                        "--harness",
++                        name,
++                    ],
++                    self.out / f"phase-{phase}-{name}-core.stderr",
++                ),
+                 self.env,
+                 self.cwd,
+             )
+diff --git a/works/tests/unit/test_cycle_controller.py b/works/tests/unit/test_cycle_controller.py
+index 85696b63..d69cbff6 100644
+--- a/works/tests/unit/test_cycle_controller.py
++++ b/works/tests/unit/test_cycle_controller.py
+@@ -345,6 +345,8 @@ def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
+     (cwd / ".sessions").mkdir()
+     case = object.__new__(Cycle)
+     case.cwd, case.env = cwd, {"GIT_HARNESS_DIR": ".sessions", "GIT_HARNESS_FILE": "cycle.json"}
++    case.out = tmp_path / "evidence"
++    case.out.mkdir()
+     case.target = Target(cwd / ".sessions/cycle.json", cwd)
+     events = tuple(
+         SimpleNamespace(kind=EventKind.MESSAGE, role=Role(role), content=MessageContent(text))
+@@ -392,6 +394,12 @@ def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
+         case.run()
+     assert current == [controller.ORDER[0]] * 2 and len(pumped) == 2
+     argv, environment, actual_cwd = observed[0]
++    from tests.native.claude.controller import _CORE_STDERR_ENTRY
++
++    assert argv[:4] == [controller.sys.executable, "-I", "-B", "-c"]
++    assert argv[4] == _CORE_STDERR_ENTRY
++    assert argv[5] == str(case.out / "phase-0-codex-core.stderr")
++    assert (case.out / "phase-0-codex-core.stderr").stat().st_mode & 0o777 == 0o600
+     option = argv[argv.index("--target") + 1]
+     env = Environment.from_environ(environment)
+     assert actual_cwd == cwd
+@@ -399,6 +407,31 @@ def test_public_run_keeps_nested_launch_cwd_separate_from_registration_parent(
+     assert resolve_target(str(case.target.path), cwd, env, create=True).launch_directory != cwd
+ 
+ 
++def test_original_six_cycle_core_launches_retain_distinct_capture_files(tmp_path):
++    import ast
++    import inspect
++    import textwrap
++
++    from tests.native import cycle_controller as controller
++
++    tree = ast.parse(textwrap.dedent(inspect.getsource(Cycle.run)))
++    call = next(
++        node
++        for node in ast.walk(tree)
++        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "View"
++    )
++    expression = compile(ast.Expression(body=call.args[0]), "<actual cycle launch>", "eval")
++    case = SimpleNamespace(out=tmp_path, cwd=tmp_path / "launch")
++    paths = []
++    for phase, name in enumerate(controller.ORDER):
++        argv = eval(expression, {**vars(controller), "self": case, "phase": phase, "name": name})
++        paths.append(argv[5])
++        assert argv[6:] == ["run", "--target", str(case.cwd), "--harness", name]
++        assert os.stat(argv[5]).st_mode & 0o777 == 0o600
++    assert len(paths) == len(set(paths)) == 6
++    assert paths[0] != paths[-1]  # The two Codex phases must not overwrite each other.
++
++
+ def test_cycle_view_writes_only_fixed_inputs_to_the_real_pipe():
+     from tests.native.cycle_controller import View
+     from tests.native.cycle_protocol import USERS

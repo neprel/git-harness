@@ -1,0 +1,974 @@
+{
+  "DSR-CAPTURE-LIMIT.md": {
+    "bytes": 1489,
+    "sha256": "155e6bd49ce7d365c93b71b1afef84bbcba78c21887c4b29c33bfec6009e17ea"
+  },
+  "PLAN.md": {
+    "bytes": 8534,
+    "sha256": "2743507a5250e398e121468070f2bdc9f7eeee70872a6e89b68680932c5b587e"
+  },
+  "RESULTS.md": {
+    "bytes": 4947,
+    "sha256": "4a103c46b867ab827078469295cde4fd44409fb2a79dd4dc73cc639364160845"
+  },
+  "acquisition-build.log": {
+    "bytes": 1836,
+    "sha256": "0c864eaac39caee05c24ee6785855e36ff6f0fe53d7bfe861d54854878dab6cd"
+  },
+  "checks.json": {
+    "bytes": 4245,
+    "sha256": "dddbf23301473d359c1d5f7585efc68f18583d2292da923c8bf98a50065de206"
+  },
+  "claude-import-content-check.json": {
+    "bytes": 336,
+    "sha256": "9b9f2b2247aade4f8ccbc1206d00b0d482b71aff2f5570823e4ac3f34f8b0ee7"
+  },
+  "container-final-state.json": {
+    "bytes": 268,
+    "sha256": "58609eda35e1bafa3220dfab8f19747c916a204c164f360b2cd194f3f92c93cd"
+  },
+  "dsr-capture-limit.json": {
+    "bytes": 1509,
+    "sha256": "a73527562459a24821cab546c09043aca9e512d939a080a216950b32d6aa6bac"
+  },
+  "dsr-source-control/ASSESSMENT-REQUEST.md": {
+    "bytes": 2034,
+    "sha256": "f20e728aa42dfe5b5d9d6a8bce4619def5212766091d5088ab944b4da2b0052a"
+  },
+  "dsr-source-control/CORRECTION-RECOMMENDATION.md": {
+    "bytes": 1733,
+    "sha256": "b26c63c3a5be070f1f554fb522eb97360226d9b49a9a955afeb42c4a3abfc297"
+  },
+  "dsr-source-control/frame.txt": {
+    "bytes": 62,
+    "sha256": "418c008c3c27362b95c21f8cc716fd1f47751d74e55c5c86c05889b4bdcdf27c"
+  },
+  "dsr-source-control/input.bin": {
+    "bytes": 22,
+    "sha256": "98dc7d90cde269cd1b933f754008d4cbd5534427c6b6214c61f0abdb7f90d9a4"
+  },
+  "dsr-source-control/reply.bin": {
+    "bytes": 8,
+    "sha256": "fbfafe92a02fba2714f327305a7af0a91265b226f65beb4020bfcd2248059574"
+  },
+  "dsr-source-control/result.json": {
+    "bytes": 1359,
+    "sha256": "e9a0560fe23b24a674e68b9ab76dd847130d66843b94032a18c4ecf3954e1512"
+  },
+  "dsr-source-control-collection-error.log": {
+    "bytes": 1204,
+    "sha256": "e4d7461f0031b72269cda14961e3c9f70f837583e9b10c2e09024f879daa094e"
+  },
+  "dsr-source-control-collection-error.xml": {
+    "bytes": 1173,
+    "sha256": "5e7555d45ada07d513a3b529516686c180400bb801e49a8dfd9f1cc11f29546d"
+  },
+  "dsr-source-control.log": {
+    "bytes": 5431,
+    "sha256": "8248026fa12308445c2925bb11eb7b8e695d6c22a3ed51e262d40bdb2b2039ba"
+  },
+  "dsr-source-control.xml": {
+    "bytes": 4976,
+    "sha256": "ea33421ee4c684bed46a987a59c5e88e3a5c5afd1c51502e18ef49e0afbf70e6"
+  },
+  "ephemeral-key-omissions.json": {
+    "bytes": 415,
+    "sha256": "b7727bcad23b9e1eca59ad31bd993d3b3ffaff262321d096153123ee897e277f"
+  },
+  "finding-claude-empty-input/SOURCE-ORDER.md": {
+    "bytes": 2586,
+    "sha256": "5bfb04440475b5835ce524cd57f0e0b3bbebab793b9268b05bfd09f1120267c3"
+  },
+  "finding-claude-empty-input/current-raw-predicate-frame.txt": {
+    "bytes": 1124,
+    "sha256": "241ad11e51184cd1dea7bc03d7e177149e4fa0940f30726092d763d6e649c1d3"
+  },
+  "finding-claude-empty-input/finding.json": {
+    "bytes": 1013,
+    "sha256": "a1dae7c1910c963cb2e07f2e1c4bd3cbbda777e817f3edb998fcf714d8cbc2df"
+  },
+  "finding-claude-empty-input/frame.txt": {
+    "bytes": 1124,
+    "sha256": "241ad11e51184cd1dea7bc03d7e177149e4fa0940f30726092d763d6e649c1d3"
+  },
+  "finding-claude-empty-input/predicate.json": {
+    "bytes": 4104,
+    "sha256": "f512e17af1a5dd790a6734de08623395f60cbd1dcfa1bcde4e270dc47b9135cb"
+  },
+  "finding-claude-empty-input/same-capture-safe-frame.txt": {
+    "bytes": 1088,
+    "sha256": "af7563b609f0d6023830b4440bedf9e7e8236825f5b7196d93880b21c8553258"
+  },
+  "latest-native-manifest.json": {
+    "bytes": 3267,
+    "sha256": "5fb4083d4da90c3ff858930c15df04a4e1de77f195e7f3f21e48b8c68a74994c"
+  },
+  "launch.json": {
+    "bytes": 1511,
+    "sha256": "31ac0573d3962908161f12caff93ec516ab0ae76f088261d2ec76340cdd4e48f"
+  },
+  "local-image-verification.json": {
+    "bytes": 6210,
+    "sha256": "0144341c9cda2a47145bea2277224f00ae8d8f734815e8c94bb8c9b536d5f257"
+  },
+  "native.log": {
+    "bytes": 6054,
+    "sha256": "3be5b758a05fafffe34bbf5529f76f27ce59b5817188c31832a3b2b2a45513b5"
+  },
+  "observer-image-build.log": {
+    "bytes": 1542,
+    "sha256": "a53ef013e61015f7e5942f5b358e7395cb9c2ee9ec667a8c71f10863dea7d084"
+  },
+  "observer-source.json": {
+    "bytes": 651,
+    "sha256": "066b061b82ff3c86437f5e43df050c4ac99723c06a7da9fc5c1b7ab1fd927daa"
+  },
+  "observer.py": {
+    "bytes": 6820,
+    "sha256": "52422249f9a6e3a83432fc5a1139545d02fff169790c4d8b8fb75dcf3154737c"
+  },
+  "ordinary-pre-finally-log": {
+    "bytes": 697,
+    "sha256": "18b816eeccb6e589174a6262b34d273cd110f472c83d57ecdfd1587adf32a36f"
+  },
+  "ordinary-pre-finally-xml": {
+    "bytes": 1917,
+    "sha256": "7b2d2e3403c020d1870d2686b878f3091b8212b3d06ab9db2bb135a1540e7299"
+  },
+  "ordinary.log": {
+    "bytes": 698,
+    "sha256": "af54a61d9d757b386bda8dceb419ed9029997e2b1b503f677b56dd878f88e510"
+  },
+  "ordinary.xml": {
+    "bytes": 2100,
+    "sha256": "6b4bafc21844b14713d9ccf8d91b20fd432b56d639358e2cd3a99492efa2f2a7"
+  },
+  "owned-cleanup-discovery.json": {
+    "bytes": 2371,
+    "sha256": "6fd344797c7624f9950f30478918853f2a9206e8bd84c34220256e03d90c298c"
+  },
+  "owned-cleanup.log": {
+    "bytes": 1058,
+    "sha256": "9112cf1893d9eabd879e0cb657d708e6a3b16a7e1ca60b0a52e50240ec5fd412"
+  },
+  "owned_cleanup.py": {
+    "bytes": 2195,
+    "sha256": "5b7d36e1736ee003d69b9469f60a1e703eb0aa37b4d96d477f97f729b6123b93"
+  },
+  "prelaunch-verification.json": {
+    "bytes": 4606,
+    "sha256": "b49ae65ea3271e919b6050354a8600830bbc8e950c9f2d9dc7493ace184ab15c"
+  },
+  "renderer-dsr-reply/PROPOSED-SCOPE.md": {
+    "bytes": 2243,
+    "sha256": "3e4eab444348066e2a81ac467f2b771e37370e4f40275d76c6bbcaf100789e0c"
+  },
+  "renderer-dsr-reply/existing-reply.bin": {
+    "bytes": 6,
+    "sha256": "3d5a752826e751a5eeb8db9db97f4c754ec83804efd6e2af64ff39f4e1861f55"
+  },
+  "renderer-dsr-reply/frame.txt": {
+    "bytes": 62,
+    "sha256": "418c008c3c27362b95c21f8cc716fd1f47751d74e55c5c86c05889b4bdcdf27c"
+  },
+  "renderer-dsr-reply/input.bin": {
+    "bytes": 22,
+    "sha256": "98dc7d90cde269cd1b933f754008d4cbd5534427c6b6214c61f0abdb7f90d9a4"
+  },
+  "renderer-dsr-reply/result.json": {
+    "bytes": 880,
+    "sha256": "464920644b1d10fdb2bdcba6f197270986999ff4e5e8d7d0920bb4881cb69f91"
+  },
+  "renderer-dsr-reply.log": {
+    "bytes": 717,
+    "sha256": "6c6fbc8a67d3ea4106512e5f30c2b8a6bf48b1ec4f0fd139c045afad00226016"
+  },
+  "renderer-dsr-reply.xml": {
+    "bytes": 455,
+    "sha256": "7a416538b2f6693cbe78ac0efa4c3e8febb122fde0122741588c457b80c3c1f0"
+  },
+  "reports/native-cycle.json": {
+    "bytes": 7130,
+    "sha256": "451230c539d62c788448246785532a4c9f66314cfb4a66b79353cdc1af3adad4"
+  },
+  "reports/owned-cleanup/after-controller-cleanup/controlled/canonical-0.json": {
+    "bytes": 725,
+    "sha256": "eeae1ab90ccc86fb6be46d0d24a5469168c5788c9e79c3351af17365e58f53b3"
+  },
+  "reports/owned-cleanup/after-controller-cleanup/controlled/controller.json": {
+    "bytes": 13752,
+    "sha256": "e409594e331b95b91beffe85e380265ae5bde5c51c6d8845fb078eaf306d98e8"
+  },
+  "reports/owned-cleanup/after-controller-cleanup/controlled/native-0.json": {
+    "bytes": 725,
+    "sha256": "eeae1ab90ccc86fb6be46d0d24a5469168c5788c9e79c3351af17365e58f53b3"
+  },
+  "reports/owned-cleanup/after-controller-cleanup/manifest.json": {
+    "bytes": 1001,
+    "sha256": "17d8e8006cd2aea115c42b170a13b93d7d21f281fbd70ba84425afe87f86b01b"
+  },
+  "reports/owned-cleanup/after-export.json": {
+    "bytes": 1001,
+    "sha256": "17d8e8006cd2aea115c42b170a13b93d7d21f281fbd70ba84425afe87f86b01b"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/controlled/canonical-0.json": {
+    "bytes": 725,
+    "sha256": "eeae1ab90ccc86fb6be46d0d24a5469168c5788c9e79c3351af17365e58f53b3"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/controlled/native-0.json": {
+    "bytes": 725,
+    "sha256": "eeae1ab90ccc86fb6be46d0d24a5469168c5788c9e79c3351af17365e58f53b3"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/manifest.json": {
+    "bytes": 51648,
+    "sha256": "a51abfc6129f6d69c4bfe1fb5bab157c1b389aac5a9edbfb193cbcc5a7a9ac4f"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.claude/.claude.json": {
+    "bytes": 2547,
+    "sha256": "47c7585d7ee8cb7223716fdf99de2722e619fe88301515c6984e7fafa4386e54"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.claude/.git-harness-imports/7aaa5a81-7df4-410a-9f4b-4914cd868ab7.json": {
+    "bytes": 468,
+    "sha256": "5620df166bd4c8609dbad5b7ec0cc77240bc2e039c66cbdb812e9fdf3e749b09"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.claude/backups/.claude.json.backup.1796779269183": {
+    "bytes": 84,
+    "sha256": "5925ba37203800b058af768440f36f031f2994319449fa00c3b2e656f03dc19f"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.claude/projects/-tmp-gh-cycle-8b56w8dp-native-work-agents-developer-1/7aaa5a81-7df4-410a-9f4b-4914cd868ab7.jsonl": {
+    "bytes": 1345,
+    "sha256": "67dabbde80f17bce98759101b49332261cab6fd8f3f13cacee158670b97f5068"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.claude/sessions/287.json": {
+    "bytes": 619,
+    "sha256": "d04f33774ea20b157f1e142286714fcd953225e7b8520a17184bb5514db9d88f"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.claude/settings.json": {
+    "bytes": 107,
+    "sha256": "86a9f360d822f05703da9d8a5bebcece90a665724e1970862fb1eab0c0f9fdea"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/.git-harness-imports/66883fab-3f2f-413f-95ec-cbfd156f8d9a.json": {
+    "bytes": 394,
+    "sha256": "789e19ce53b0e31b012a02fde41515fb715ab60ca2f7cc5d7e5eee3e6d727f60"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/.sandbox_migration": {
+    "bytes": 3,
+    "sha256": "2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/app-server-control/app-server-startup.lock": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/config.toml": {
+    "bytes": 547,
+    "sha256": "5d79985c5885f89a5b62cb452687be1eedd6d838199b60b99fd8dccad747e844"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/goals_1.sqlite": {
+    "bytes": 4096,
+    "sha256": "bac4ecbff8bd700dc9cd215d1e924fc32010c18f5effb8f67ace16eea0fbe540"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/goals_1.sqlite-shm": {
+    "bytes": 32768,
+    "sha256": "bacae1f1a2a8b35fd35d10b6215d0ba80b706a21569734d3243c6c411f125092"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/goals_1.sqlite-wal": {
+    "bytes": 32992,
+    "sha256": "db333799489c9f10d60baa39bbf368825a75cabda8fb326d18479655fd3d0f28"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/installation_id": {
+    "bytes": 36,
+    "sha256": "9bf553f920b810600f20eb95ba5c2d84edaee4f9ab700e8ff75cdcf7701063f1"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/logs_2.sqlite": {
+    "bytes": 49152,
+    "sha256": "3ce6f8edbf33308b7c3dde9c8a82f27dd8aa131d42bd5f0aa4ed1610fce8823a"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/memories_1.sqlite": {
+    "bytes": 4096,
+    "sha256": "bac4ecbff8bd700dc9cd215d1e924fc32010c18f5effb8f67ace16eea0fbe540"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/memories_1.sqlite-shm": {
+    "bytes": 32768,
+    "sha256": "0dda3e7b2d3309c89acdc49e1ccc64c04a1b0f61ab0ec7a802ae6b11306e59de"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/memories_1.sqlite-wal": {
+    "bytes": 45352,
+    "sha256": "96ea2757cde75b8067a809d9f6c6bd0a3a229fbcc26075e0093a91aeacbe3c83"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/queue_1.sqlite": {
+    "bytes": 4096,
+    "sha256": "bac4ecbff8bd700dc9cd215d1e924fc32010c18f5effb8f67ace16eea0fbe540"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/queue_1.sqlite-shm": {
+    "bytes": 32768,
+    "sha256": "c541f464644e2708aad313dafdb21b65026df96277b9b6513ad50415040fe4d1"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/queue_1.sqlite-wal": {
+    "bytes": 41232,
+    "sha256": "425021711c237e7af872ae3c954b933fcde78fb112aca2ce108fae4cd167a9d7"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/sessions/2026/12/09/rollout-2026-12-09T01-21-00-66883fab-3f2f-413f-95ec-cbfd156f8d9a.jsonl": {
+    "bytes": 1942,
+    "sha256": "154febe8c3f5d4d98e7b6554b0a65e380b59600b1af42f7990932d3977298e65"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/.codex-system-skills.marker": {
+    "bytes": 17,
+    "sha256": "e9b445352f072ec5067b35792eabd1bcf38bd0c82c007d211ffa41e63630b4a1"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/create-statusline/SKILL.md": {
+    "bytes": 5971,
+    "sha256": "f7f8e7e4146c37151e13f86ef128f0a51ea6fb69bbf31dab1a7955b2637d9d43"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/create-statusline/agents/openai.yaml": {
+    "bytes": 43,
+    "sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/create-statusline/assets/statusline.py": {
+    "bytes": 3329,
+    "sha256": "3061f8818b600429d757a788c20cac839082cc4f4688564b80875c757208497b"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/create-statusline/references/statusline.d.ts": {
+    "bytes": 8837,
+    "sha256": "9b0ab1898ab87625c8f698d1b26bb53866af41ecbe874e53b298ad20cb890188"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/imagegen/LICENSE.txt": {
+    "bytes": 10776,
+    "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/imagegen/SKILL.md": {
+    "bytes": 19201,
+    "sha256": "681ddb4ad6d06a2acc78a3535b583f8d0c1ea800ecda3d56370d3310fd2cd4ba"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/imagegen/agents/openai.yaml": {
+    "bytes": 275,
+    "sha256": "9ca574af14580dc7a2a3dc37a1796d17f93cb8850be66501f0799ef8603e9dc0"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/imagegen/assets/imagegen-small.svg": {
+    "bytes": 2889,
+    "sha256": "cff5f34f57ff60b3ee92eaedd17b15e96dd4b9e776df3e78936c9e00d42be294"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/imagegen/assets/imagegen.png": {
+    "bytes": 1711,
+    "sha256": "95952f644064eb9e890f98d8db07216347186526e4c41ad66d3420629eb86e20"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/imagegen/references/cli.md": {
+    "bytes": 9655,
+    "sha256": "ecfc2e09261a0feb3482517a5fa0ff410cb7d1958e3cbd2ac6b61586f5b81405"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/imagegen/references/codex-network.md": {
+    "bytes": 1779,
+    "sha256": "c88298ca4481f6116a16fa7987434fc977f8b311c1bbc0c3d862ffd0c5981148"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/imagegen/references/image-api.md": {
+    "bytes": 6072,
+    "sha256": "dc975d7af8a4888967251a0276014b4a71ea30455294944b762256373ce3e569"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/imagegen/references/prompting.md": {
+    "bytes": 8282,
+    "sha256": "b210b051c775860267080941eba968212bf0ac7fce581d75c5dcc217d8293f8b"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/imagegen/references/sample-prompts.md": {
+    "bytes": 17617,
+    "sha256": "70474177d151855b175c6133de2aae1d90b7f146b0dab50ec830972c47d72183"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/imagegen/scripts/image_gen.py": {
+    "bytes": 34667,
+    "sha256": "b4345cf835e5b593b97df6bb2b70bda493b8a97eee4cabbc99b2fa57dba9b448"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/imagegen/scripts/remove_chroma_key.py": {
+    "bytes": 13905,
+    "sha256": "a5893c4bd04b21abced33731ea89d2ac428e81d92a0368eb18ffbe4fda5253e2"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/openai-docs/LICENSE.txt": {
+    "bytes": 10776,
+    "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/openai-docs/SKILL.md": {
+    "bytes": 3064,
+    "sha256": "7dcd7d5ea2817d4069562a506b4381bb8b1b45f7d6ebe0e316bcaf36a341e2ac"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/openai-docs/agents/openai.yaml": {
+    "bytes": 361,
+    "sha256": "50c24c61ca46129bd3f555c37a0e4da6ad179eea2debf9176a5deba23d8a9869"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/openai-docs/assets/openai-small.svg": {
+    "bytes": 1091,
+    "sha256": "45be1f0757eb18889eefb1e7db79668ef46a275dc4e0e78e8df5ebd7f6cdeadc"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/openai-docs/assets/openai.png": {
+    "bytes": 1429,
+    "sha256": "156cc84d7332bfe95b310350bd470b690d22aa33d65340cc6c2e06022946194c"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/openai-docs/references/codex-self-knowledge.md": {
+    "bytes": 7417,
+    "sha256": "8c8fb00e6e5cb1977924f5164684a6095427fa828bbc765225f17d9aeb79a912"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/openai-docs/references/latest-model.md": {
+    "bytes": 1578,
+    "sha256": "428937a72a78f230f679836f8e893c78acc1e7a8942d75b9bbbaea23409eba13"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/openai-docs/references/mcp-diagnostics.md": {
+    "bytes": 2318,
+    "sha256": "49bbd2f73df7bbd7f86c80425dea4da2d301c22046080399a36bfc0ca49509e9"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/openai-docs/references/model-migration.md": {
+    "bytes": 6244,
+    "sha256": "55d44c50193c4d99d8418b580fd05a738db89f8d53165675fc23ae357347d32c"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/openai-docs/references/model-selection.md": {
+    "bytes": 1344,
+    "sha256": "ba2d164abbca30435a460a0bc3a7d82398dce2bdf092705c98ba55b3f3af38a8"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/openai-docs/references/official-docs.md": {
+    "bytes": 3337,
+    "sha256": "7962f2dce55089b93bde4115bb89fd42f20993c1597a2b13edd4956f463875b9"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/openai-docs/references/prompting-guide.md": {
+    "bytes": 10128,
+    "sha256": "5c791edd5bfc9363cb4251ac3ccd3b1dbac3bb2a6654f78606a9d2357c97c172"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/openai-docs/references/upgrade-guide.md": {
+    "bytes": 1833,
+    "sha256": "3849b20a1a85c319febf6452a7540a7a2c651ac281853b025f87ff15d610fd08"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/openai-docs/references/upgrading-to-gpt-6-astra.md": {
+    "bytes": 19676,
+    "sha256": "cacacdfe0b516f7420af51df10dfa0829bf67c4a670544d58992f6ce4ac22583"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/openai-docs/scripts/fetch-codex-manual.mjs": {
+    "bytes": 15668,
+    "sha256": "1ea0ca869e3fdf06e83a9972fc4c602b0505a96b22e4b0d9629656f5b545e5ff"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/openai-docs/scripts/resolve-latest-model-info": {
+    "bytes": 1038,
+    "sha256": "7354dbb030ca0736dd633a7ca1b930cf640abd40370725dea3a458cb51d49523"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/openai-docs/scripts/resolve-latest-model-info.cjs": {
+    "bytes": 3916,
+    "sha256": "589b89515ab63fff87efde0b9c76eb72e674582aebc3afbc29ceae09abddafe3"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/review-agent/SKILL.md": {
+    "bytes": 2661,
+    "sha256": "07079efd0dc76f05fade424e5dfb048dce1de2df7626e1a4f56292a4f3f92228"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/review-agent/agents/openai.yaml": {
+    "bytes": 252,
+    "sha256": "4d867a46d15e36ac880176484aae160f59855340c6059b2ea6ab9fbc9af084de"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/skill-creator/SKILL.md": {
+    "bytes": 15311,
+    "sha256": "6656e54755638e8efcf275a472b9672eaa8a9a1b9e59dc210e275b03b59e1e66"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/skill-creator/agents/openai.yaml": {
+    "bytes": 183,
+    "sha256": "d07d21b93fcf3d4dc8d9a3399c05fc226a49a333a96d3e1c68b451b8dd9eade6"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/skill-creator/assets/skill-creator-small.svg": {
+    "bytes": 1319,
+    "sha256": "6591bf8ea9bb9435890dbdea299e0d2bd05f3aa893a335d26e4c535e93c8e7fb"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/skill-creator/assets/skill-creator.png": {
+    "bytes": 1563,
+    "sha256": "a4024b0306ddb05847e1012879d37aaf1e658205199da596f5145ed7a88d9162"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/skill-creator/license.txt": {
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/skill-creator/references/openai_yaml.md": {
+    "bytes": 2356,
+    "sha256": "ffac39318e408108141d40f820968e59f70434a891694f9bf1d25be8237b150c"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/skill-creator/scripts/generate_openai_yaml.py": {
+    "bytes": 6703,
+    "sha256": "dfc6109dfbf788caa6414d773608ef579e40bcbc77b34ecd390b25856a25a56b"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/skill-creator/scripts/init_skill.py": {
+    "bytes": 10314,
+    "sha256": "bf0656a5f9d8d8cdecf0245eaf27e1df8e0e9b6d40ccdda814eb8e3d5f6992c8"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/skill-creator/scripts/quick_validate.py": {
+    "bytes": 4265,
+    "sha256": "c00bc75b31db6df63970d320a226bcc5467e71130d9e170826c33337a36e31e7"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/skill-installer/LICENSE.txt": {
+    "bytes": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/skill-installer/SKILL.md": {
+    "bytes": 3367,
+    "sha256": "d68b77e5bbb34dedab89d134da52855f140fc4b4299b80104f534e3b9e98f8ee"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/skill-installer/agents/openai.yaml": {
+    "bytes": 221,
+    "sha256": "5ce223d8b1070b82c42298538f1b8d376f788eb9e7a42a987e8c094070d73f0e"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/skill-installer/assets/skill-installer-small.svg": {
+    "bytes": 923,
+    "sha256": "3928703ff00dc1a681e7a22401843b7edcbd4b2051651ce4c43b75f7e140504e"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/skill-installer/assets/skill-installer.png": {
+    "bytes": 1086,
+    "sha256": "d0a230b1a79b71b858b7c215a0fbb0768d6459c14ea4ef80c61592629bf0e605"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/skill-installer/scripts/github_utils.py": {
+    "bytes": 659,
+    "sha256": "61c1bbe2ae217433b4b6f9f09f21aca4df52c12598068343ade719f706e4859b"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py": {
+    "bytes": 11917,
+    "sha256": "38f311b75664bb063808f982c600271ebc4b560830f491705190f88a94e3e781"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/skills/.system/skill-installer/scripts/list-skills.py": {
+    "bytes": 2948,
+    "sha256": "9d6dfb2abf3afeee7f027a89fb1626b918a973da18f4eb6c25681286301beb41"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/slash_command_usage.json": {
+    "bytes": 8,
+    "sha256": "744f3a466d8f8ec11ba15fd717e9ce576413824666796b232c1f599e5cae0755"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/slash_command_usage.lock": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/state_5.sqlite": {
+    "bytes": 4096,
+    "sha256": "bac4ecbff8bd700dc9cd215d1e924fc32010c18f5effb8f67ace16eea0fbe540"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/state_5.sqlite-shm": {
+    "bytes": 32768,
+    "sha256": "d54a1346d1572e1333aadbe878354bdec463e8a8c61d19e33b12d5c86b87cb65"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/state_5.sqlite-wal": {
+    "bytes": 469712,
+    "sha256": "fec4bcdaddb69966a612cc0bcc6599dc038a9cd7c30dced05e6d2d87e3505579"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.codex/thread-writer-locks/.coordination.lock": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/.checksum": {
+    "bytes": 145,
+    "sha256": "90f41dc379e87397792e1722eff6598f77d29eab48989f25829f34620e185d10"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/.manifest": {
+    "bytes": 1876,
+    "sha256": "5cf0273f15f9bed57c5b50e707cf9e995ada56f5ffb15cacb4c7369e2c68b388"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/contrib/keep.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/contrib/skills/document_deliverables/SKILL.md": {
+    "bytes": 575,
+    "sha256": "60b64caf64cb65410d8ab7fa9a4f7db942dde2cc6f96443f8fa558864c43be3e"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/keep.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/plugins/swarm/README.md": {
+    "bytes": 15,
+    "sha256": "c68343f0d00d128571ef601acd6e9b0704847e10fb5962512868874c5eddcb7d"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/plugins/swarm/assets/logo.svg": {
+    "bytes": 9427,
+    "sha256": "424d3cd0c6765a1d4cf2a7ebcd62bceb7e9ca1cbfa8429696618e708f73cf11a"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/plugins/swarm/plugin.json": {
+    "bytes": 131,
+    "sha256": "376e9002b623b8040310496fd65942a256ffdfd41dbac902146d7485c21510d7"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/README.md": {
+    "bytes": 25714,
+    "sha256": "4aa9ebf2f2463fde9812b8ee67aad9851a0e27f2b028e5a3a00babe9fd3db2d5"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/app.js": {
+    "bytes": 162255,
+    "sha256": "3f05fc9e8419d3e979c589cfdddbf6c80783852c40f9feb8cb334ec5ecb5037d"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/board_cache.mjs": {
+    "bytes": 35598,
+    "sha256": "d37f15926bc5801af333913f88def587f68e574bd969df3c809fef139d757615"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/channels.mjs": {
+    "bytes": 10421,
+    "sha256": "30d0a8f646ef69fa3e07a16197e95dae9f90bd4002fc2be09ef3f78ab16bfc02"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/gif.js": {
+    "bytes": 17527,
+    "sha256": "ee8000859d39fffd31d97a2b34c309855140b3358cf0860fcee1f9a2f722e26f"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/hive.css": {
+    "bytes": 44522,
+    "sha256": "9c02e9d3e09a55ff26e964abd95a0307012b8c1f44b4e636a8437c5a238fb7ad"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/hive.js": {
+    "bytes": 112971,
+    "sha256": "d690482e37b3074166fc5b7981878d36891d2c717eb2272d97c81c1689b4cb8f"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/index.html": {
+    "bytes": 17578,
+    "sha256": "1b91d4a62ce50203c4a2199fbf4c1dfe131e663cc69a9d8b2f81bdf2d5a9399e"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/main.mjs": {
+    "bytes": 77022,
+    "sha256": "b1e7f71c0bca6643f14c6c984dc4fd665a852a00b6c1f2d3bd2cc9d20d60b926"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/narrator_bootstrap.js": {
+    "bytes": 6593,
+    "sha256": "1a31f8c2f623a0f05eccccc588d9fabb0a6bc088ca77caf3806ce1854c41c4a7"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/package.json": {
+    "bytes": 117,
+    "sha256": "3fd619df42459ea6537017d4d0a67a8d1e5ebc889c2bcc82fd151dc893559d34"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/sidecar.json": {
+    "bytes": 686,
+    "sha256": "025741e4fcff65af30ef0be5fd823a77387d636827e9582e7ff715242a8c2ca4"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/styles.css": {
+    "bytes": 42694,
+    "sha256": "d9c85ed05b1237409618c540ea5c6b3f1ebceb654b121a572acc73c5d7c82637"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/SKILL.md": {
+    "bytes": 5598,
+    "sha256": "1d1811ded3584ec955e925ea8b1347a3434ba6b153e182d3a159aae15fe728ad"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/hooks.md": {
+    "bytes": 18751,
+    "sha256": "4f1570f37b3dd0ce3058ac0bf66ed3f32d247be174be489fe99d0fa639086ad8"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/json_configs.md": {
+    "bytes": 4904,
+    "sha256": "c15221be619c411058179fb1da85195894e33502dd074eba64e6a609572488b6"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/mcp_servers.md": {
+    "bytes": 3378,
+    "sha256": "7e34d5924e3574a60b75e8972d121de6923a3e7b9248c3c95434f26823fe18cf"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/plugins.md": {
+    "bytes": 4714,
+    "sha256": "6dc3064ac51957d0c3ade9aa9fb62f546f0ae64334a7653fab993598b69903a4"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/rules.md": {
+    "bytes": 1849,
+    "sha256": "3e34f2c4f7f3675c2cc84b874ff783442a079bf421c06b612bcee1c6d1608132"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/skills.md": {
+    "bytes": 2650,
+    "sha256": "c4eba3bc9a8775928704d1b7feede20871b25f8d427c6cd6757b7edd54b3ae60"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/SKILL.md": {
+    "bytes": 3742,
+    "sha256": "dcbd51a203cfaed8c8d057df5c998d6c95382c2f08974e3bfe50174dc719f292"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/app.md": {
+    "bytes": 3733,
+    "sha256": "acf9439be64a95e68dab98b284c060838875d30d9d8ab9d7b925f9523670e81c"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/cli.md": {
+    "bytes": 1756,
+    "sha256": "459434043f736c39c3d8be3ffe5d2a8da695e754373ecc69672044ffc14c29f0"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/ide.md": {
+    "bytes": 3399,
+    "sha256": "e3da87b168f25f229a14a4547d7833e8e49191f1a85346f463c01f886a64693d"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/sdk.md": {
+    "bytes": 3130,
+    "sha256": "a20587f3cedf7b8c6f7501f71fc7985d76c64007f7581690f68c0ffdc4357560"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/automation/SKILL.md": {
+    "bytes": 13225,
+    "sha256": "371fd9b4171ceb0baad3f9e50ad4d7e5c68d8571334484728bcd784738ef1c99"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/conversations/SKILL.md": {
+    "bytes": 7559,
+    "sha256": "a2c580b26b4d2aa35d33bf1d42da7d33d804c20f5ace2496e8c6fbfd31828178"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/generative_ui/SKILL.md": {
+    "bytes": 7999,
+    "sha256": "850e8f6cfff62c36d4f5bfa34a2c6b463fca123dcea6f1910224692a2c2ab837"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/mcp-app-development/SKILL.md": {
+    "bytes": 13584,
+    "sha256": "bcc11c13d0c27ec58b5c51c5f9e4b9afdce284d8d5a1937f667f8e34052fb8c3"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/migrate-agent-settings/SKILL.md": {
+    "bytes": 10476,
+    "sha256": "179abf9a34f9885d45a02da91388933080cd69a5b960428a037c940936e2bf41"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/migrate-workflows/SKILL.md": {
+    "bytes": 6039,
+    "sha256": "ee8b18d875bba52c024c609f8cbdaf5bbf60396e0f826944c38ce191590cb787"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/native_swarm/SKILL.md": {
+    "bytes": 20850,
+    "sha256": "9193e18e748c351bfee97cabe95bd563f08dcde802670e37eb0b29c73d980032"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/native_swarm/logo.svg": {
+    "bytes": 9427,
+    "sha256": "424d3cd0c6765a1d4cf2a7ebcd62bceb7e9ca1cbfa8429696618e708f73cf11a"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/native_swarm_coordination/SKILL.md": {
+    "bytes": 24288,
+    "sha256": "8a71169b54d82d209f8408f3a1be580085f16b4fe0a892185ec3fb0e5a6ef14c"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/native_swarm_coordination/logo.svg": {
+    "bytes": 9427,
+    "sha256": "424d3cd0c6765a1d4cf2a7ebcd62bceb7e9ca1cbfa8429696618e708f73cf11a"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/native_swarm_sizing/SKILL.md": {
+    "bytes": 21405,
+    "sha256": "ee665e3eeb4ae9609061e43c920fee0c9f5f7f3ea040e072f9227af9a918befa"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/native_swarm_sizing/logo.svg": {
+    "bytes": 9427,
+    "sha256": "424d3cd0c6765a1d4cf2a7ebcd62bceb7e9ca1cbfa8429696618e708f73cf11a"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/permissioned-github/SKILL.md": {
+    "bytes": 8293,
+    "sha256": "5779716732c7a75681aa980c76355ae8b675f881e742b74f93e4be14b4abfc9d"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/plugin/SKILL.md": {
+    "bytes": 17208,
+    "sha256": "61d4b73a11a2c14a88d909454f8fa435b6606b875d28b270b9267f7923866dfe"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/run-workflow/SKILL.md": {
+    "bytes": 10481,
+    "sha256": "716c10c8e748157cba231a5879fabeb47ed257b286ffd1533244021d019f917f"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/swarm_monitor/SKILL.md": {
+    "bytes": 5897,
+    "sha256": "462cd202225cb08e7ee8f3891940de91c44a61021869ed388f46767dda2cdf87"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/swarm_narrator/SKILL.md": {
+    "bytes": 11674,
+    "sha256": "beb1c6b476ca499a2f12eba18c5e15572dea9bbe84b425d0456eddc50498c8a6"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/swarm_pane/SKILL.md": {
+    "bytes": 2066,
+    "sha256": "64d9281a62c2568a54dffb5b446a93e580250611faeeb8fb0482f461e504e361"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/builtin/skills/ui-plugin-navigation/SKILL.md": {
+    "bytes": 3753,
+    "sha256": "b7ca882ae6c76c3f99566a54e4466dd50efcbbae901863f3f18767b63dccdfcf"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/cache/default_project_id.txt": {
+    "bytes": 19,
+    "sha256": "31f9f362eeb86456e8dd4a3892f825bbcb090a5e19683e05d5b5847c13e1ee91"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/cache/onboarding.json": {
+    "bytes": 111,
+    "sha256": "1aa3e7b17067c259f56b1c7feb17094172729c977d4a7fcbea030f9247c0bbe4"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/conversation_summaries.db": {
+    "bytes": 53248,
+    "sha256": "63782c20c3f55417441d1d614536851d4a08b1bbbb959b0c97b46d09dd4848f9"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/history.jsonl": {
+    "bytes": 137,
+    "sha256": "d5211d9464c4b0ffe8b1d97b71fdc7aa3074d561886ed81790c14ca1fb4bc4a4"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/implicit/7233f8f3-c57d-4532-99f1-3a5cdb71c4d0.pb": {
+    "bytes": 293,
+    "sha256": "48237f7489ec8b18298b1712e734fa97682c4dfa6a64c02bfb3d888e07d34c15"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/installation_id": {
+    "bytes": 36,
+    "sha256": "bc336473b50a91d9505d194c55d846fa777b156a6a1cf6758662a8bcb05e312b"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/jetski_state.pbtxt": {
+    "bytes": 583,
+    "sha256": "c16b1d99cc8d60ad80f3f3411cbf0876a076262345cf2735fa22534f80c37345"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/log/cli-20261209_012057.log": {
+    "bytes": 16837,
+    "sha256": "43406e092908e6c393bf0a1564d441ab4c173a7fe885b00c7da20dd95d8a436f"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/antigravity-cli/settings.json": {
+    "bytes": 247,
+    "sha256": "45ba48edc007a511d9efeb5fe90aa9964cff1c0b79766233835568f492af4a39"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/config/.migrated": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/config/config.json": {
+    "bytes": 65,
+    "sha256": "7d2ed9f26a1d21f4d6c4f2b085cabd550d50127ca0596ef94b8a0ee24d98ca75"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/config/mcp_config.json": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.gemini/config/projects/default-cli-project.json": {
+    "bytes": 87,
+    "sha256": "d3128db8397d3b0e751fa26d3b6290e107a87c24e4280d0f56044382b123cf38"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.pi/agent/models.json": {
+    "bytes": 341,
+    "sha256": "4121cf2cd0f3d170d2c9c9ccf928f46c9a49b48c76a936389b5756193f283029"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/home/.pi/agent/settings.json": {
+    "bytes": 54,
+    "sha256": "c9ae6c181bc328faf2d798462283e8324763dfd802a4097710f39f601cd935c7"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/.agents/git-harness-antigravity-settings.json": {
+    "bytes": 1546,
+    "sha256": "e1e3b8c2e5c832bb63b502bec046d21d57810492f18ca9eff7b68e3beeab166f"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/.agents/hooks.json": {
+    "bytes": 1555,
+    "sha256": "224669c0181a38e5adf4cf0d37b9c1a795efb3272043b5ee5c53392f75d69855"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/.claude/settings.json": {
+    "bytes": 3141,
+    "sha256": "dddef5d58db69815adb0c2f50c28c1827d9b25deef9e761d6456d2158bfd7c6d"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/.codex/hooks.json": {
+    "bytes": 3151,
+    "sha256": "cb1152c7c6b4ffbec14ba0183282a8a2c3b527464217f3403dccf33240199955"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/.opencode/plugins/git-harness/registration.ts": {
+    "bytes": 14134,
+    "sha256": "26057406c93f4e668d6816f1dbb0695cb35b276f89f4efcc521a47e8c8bfcd7b"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/.opencode/plugins/git-harness/tui.ts": {
+    "bytes": 5617,
+    "sha256": "ea0502a64342123cea6c85d414f94020a33bebb99f64548e18809a3eecd2bc11"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/.pi/extensions/git-harness.ts": {
+    "bytes": 14383,
+    "sha256": "111b45e16c4b812b87c19e50237a873858cfa998194b14d83e15ab2594b13a71"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/.sessions/.cycle.json.runtime/.gitignore": {
+    "bytes": 2,
+    "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/.sessions/.cycle.json.runtime/.launch-lease.json.runtime/.gitignore": {
+    "bytes": 2,
+    "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/.sessions/.cycle.json.runtime/.launch-lease.json.runtime/mutation.lock": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/.sessions/.cycle.json.runtime/mutation.lock": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/.sessions/.cycle.json.runtime/owners.json": {
+    "bytes": 5084,
+    "sha256": "5983489134b1aed567ea0422f9e4d96daef9a7b2f3e8d2f108dc9018c5a00d31"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/.sessions/.initialize.json.runtime/.gitignore": {
+    "bytes": 2,
+    "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/.sessions/.initialize.json.runtime/antigravity-fee8d30efde873074e976b2a8bbf339c30504b024e210d6fa787dd5483253d89.json": {
+    "bytes": 533,
+    "sha256": "159200d3a578ad09174d9462ffd65651b65dffb157bdc7dbb56e916e594adda1"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/.sessions/.initialize.json.runtime/mutation.lock": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/.sessions/cycle.json": {
+    "bytes": 212,
+    "sha256": "6d378b2a7f1f1a8d82dd6015f4a2d540e3c5dd06a9c39888cf777ccfe6bedace"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/.sessions/history/.index.json.runtime/.gitignore": {
+    "bytes": 2,
+    "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/.sessions/history/.index.json.runtime/mutation.lock": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/.sessions/history/2026-12-09.001.jsonl": {
+    "bytes": 681,
+    "sha256": "3d06320530b806253fddc17d76e228af6daa3b853e0eb477fa2ecdf432a2bbf4"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/.sessions/history/index.json": {
+    "bytes": 3104,
+    "sha256": "e387c2ac7fdfc2b060138c3b8aa875ff4eace3d5cffef863b224102afa6bb7f3"
+  },
+  "reports/owned-cleanup/before-controller-cleanup/native/work/agents/developer/1/opencode.json": {
+    "bytes": 308,
+    "sha256": "1493b37193e8326ba4810ec150c2354d03a33dcc09cc4b765dab9370563c3eed"
+  },
+  "reports/owned-cleanup/before-export.json": {
+    "bytes": 51648,
+    "sha256": "a51abfc6129f6d69c4bfe1fb5bab157c1b389aac5a9edbfb193cbcc5a7a9ac4f"
+  },
+  "reports/owned-cleanup/receipt.json": {
+    "bytes": 1352,
+    "sha256": "c7f228475ad10cba017caf9a19b1f62998391c035567f936ace2960489fb6cf9"
+  },
+  "reports/task045-cycle-observation/before-cleanup.json": {
+    "bytes": 3350,
+    "sha256": "6fd87f3fb3edace0cf10d27c16bf1be18e33ec769d2179f4bc165d9b772f09ac"
+  },
+  "reports/task045-cycle-observation/current-frame.txt": {
+    "bytes": 1124,
+    "sha256": "241ad11e51184cd1dea7bc03d7e177149e4fa0940f30726092d763d6e649c1d3"
+  },
+  "reports/task045-cycle-observation/current.json": {
+    "bytes": 3350,
+    "sha256": "6fd87f3fb3edace0cf10d27c16bf1be18e33ec769d2179f4bc165d9b772f09ac"
+  },
+  "reports/task045-cycle-observation/events.jsonl": {
+    "bytes": 131270,
+    "sha256": "d3f800915f0ecad2197228c9b569aa704e3ee59773fde6e740c3a4d5990f506b"
+  },
+  "reports/task045-cycle-observation/original-cycle-report-before-cleanup.json": {
+    "bytes": 13479,
+    "sha256": "d26985bc694ecd62e6351fb9eb59cbc5b75c5567d6cb2ccf83f06426918a3f56"
+  },
+  "reports/task045-cycle-observation/phase-0-current.json": {
+    "bytes": 881,
+    "sha256": "d59b92a75eee38ca524af266a7eb0c459f70c1cc3243f3ca9d9992bb693a1dbc"
+  },
+  "reports/task045-cycle-observation/phase-0-frame.txt": {
+    "bytes": 2033,
+    "sha256": "ba6905772b29ab0c8cd6884b9203e39dcb0135488645e34597d2c9b177e2fe73"
+  },
+  "reports/task045-cycle-observation/phase-1-current.json": {
+    "bytes": 3350,
+    "sha256": "6fd87f3fb3edace0cf10d27c16bf1be18e33ec769d2179f4bc165d9b772f09ac"
+  },
+  "reports/task045-cycle-observation/phase-1-frame.txt": {
+    "bytes": 1124,
+    "sha256": "241ad11e51184cd1dea7bc03d7e177149e4fa0940f30726092d763d6e649c1d3"
+  },
+  "reports/task045-cycle-observation/phase-initialization-current.json": {
+    "bytes": 2893,
+    "sha256": "694361f4bb6446db6d4464640f4e1fd2b430dab0a620ec3cb78e8a2f5024a270"
+  },
+  "reports/task045-cycle-observation/phase-initialization-frame.txt": {
+    "bytes": 1214,
+    "sha256": "3ac1ad966e339f2dffbb8a917b4cad7ab9ae806271c4c2fae4c486388f9e7ad9"
+  },
+  "test_dsr_source_control.py": {
+    "bytes": 4181,
+    "sha256": "f2ab139a9cf822f42e52fee7c4470c72b89fc083289fb8834d42e8062492668a"
+  },
+  "test_observer.py": {
+    "bytes": 6502,
+    "sha256": "3df23ae57ad2a4c3ef4d008d1c300a36e92f8c24cb9c5f7e5bffacddca85f8a6"
+  },
+  "test_renderer_dsr_reply.py": {
+    "bytes": 3871,
+    "sha256": "c75dd432d3e3f5f81a6e17386803f53cae22312bf22163c7edc01d94055b2c2c"
+  },
+  "wait-sites.json": {
+    "bytes": 1703,
+    "sha256": "16b14c66db581d392d648d815e70a460eb05c7499e96595d1e7069b68a1e6192"
+  },
+  "zero-client-checks.json": {
+    "bytes": 1668,
+    "sha256": "510a75478114e21794ce97418cf81948e8908b6af9962c5c8e61e229fadf4ec1"
+  }
+}

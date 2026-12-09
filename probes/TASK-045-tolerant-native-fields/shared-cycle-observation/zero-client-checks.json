@@ -1,0 +1,53 @@
+{
+  "source_commit": "ec58394233ba370a2b9cd6bae8bc89636c533f3f",
+  "tested_source_manifest": "94ab39ff00dd857a22c394d6c2908dab5e94b477d3a21a62e184d54a0c4de2a5",
+  "host_product_files_verified": 436,
+  "controller_sha256": "26b6e088831c7901121d80a96bac8cbcd2ddcec2418085534dc01e7523cf11ca",
+  "controller_ast_compile": "pass",
+  "unique_existing_wait_frame_predicate_and_cleanup_sites": "pass",
+  "all_wait_sites": 10,
+  "original_cycle_wait_sites": [
+    {
+      "line": 443,
+      "function": "enter",
+      "harness_expr": "name",
+      "predicate": "self.claude_empty_input"
+    },
+    {
+      "line": 445,
+      "function": "enter",
+      "harness_expr": "name",
+      "predicate": "lambda frame: input_equals(self.view, frame, '')"
+    },
+    {
+      "line": 464,
+      "function": "enter",
+      "harness_expr": "name",
+      "predicate": "lambda frame: value in frame"
+    },
+    {
+      "line": 724,
+      "function": "initialize_antigravity",
+      "harness_expr": "'antigravity'",
+      "predicate": "lambda frame: input_equals(self.view, frame, '')"
+    },
+    {
+      "line": 788,
+      "function": "run",
+      "harness_expr": "name",
+      "predicate": "lambda frame, name=name: self.current(name)"
+    },
+    {
+      "line": 811,
+      "function": "run",
+      "harness_expr": "name",
+      "predicate": "lambda frame, native=native, phase=phase: self.completed(native, phase)"
+    }
+  ],
+  "excluded_standalone_observation_wait_sites": 4,
+  "wait_sites_sha256": "16b14c66db581d392d648d815e70a460eb05c7499e96595d1e7069b68a1e6192",
+  "ordinary_data_source_checks_only": true,
+  "native_executions": 0,
+  "observer_not_implemented": true,
+  "index": []
+}

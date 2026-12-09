@@ -1,0 +1,66 @@
+{
+  "diagnostic": "INCOMPLETE owner-authorized interrupt at concrete original empty-input guard, not acceptance outcome",
+  "parent_pid": 10,
+  "parent_birth": 1796781762.34,
+  "controller_pid": 23,
+  "controller_birth": 1796781763.65,
+  "model_main": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "model_aux": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "phases": [
+    {
+      "phase": 0,
+      "harness": "codex",
+      "stage": "closed",
+      "before_events": 2,
+      "consent_actions": [],
+      "sid": "eccc4ba0-a56d-426a-bfcf-65dbbb4c9777",
+      "native_pid": 155,
+      "native_birth": 1796781768.62,
+      "canonical_events": 2,
+      "native_events": 2,
+      "prefix_preserved": true,
+      "repeat_noop": true,
+      "foreground_exit": 0,
+      "known_original_owner_gone": true
+    },
+    {
+      "phase": 1,
+      "harness": "claude",
+      "stage": "registered",
+      "before_events": 2,
+      "consent_actions": [
+        "theme",
+        "key-select",
+        "key",
+        "security",
+        "trust-select",
+        "trust"
+      ],
+      "sid": "3e9dd109-afa7-4f66-84e8-cd2b4aad12d5",
+      "native_pid": 283,
+      "native_birth": 1796781775.62
+    }
+  ],
+  "forced_cleanup": true,
+  "raw_pty_bytes": 8552,
+  "raw_pty_sha256": "1ba8c71c06d1f1babc71694f86c8b75bd58726dd96cf23b8bec8188fb324a10e",
+  "raw_pty_literal_6n_queries": 0,
+  "raw_pty_provenance": "bytes(case.view.output) in original main finally BEFORE case.view.close; no additional PTY reader or renderedframe substitution",
+  "auth_profile_roots_exported": false,
+  "exports_before_temporary_delete": true,
+  "input_redraw_retry": false
+}

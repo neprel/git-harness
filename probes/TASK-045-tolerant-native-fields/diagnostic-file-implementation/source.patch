@@ -1,0 +1,585 @@
+diff --git a/works/docs/cli.md b/works/docs/cli.md
+index 88432e74..9c6777fc 100644
+--- a/works/docs/cli.md
++++ b/works/docs/cli.md
+@@ -235,6 +235,21 @@ the correct context before switching. Saved-context failure never silently start
+ fresh. Actual launch uses argument arrays and preserves user configuration/trust.
+ Owned integrations attempt enabled-history final sync and original-worker cleanup.
+ 
++Interactive runs append Git Harness Python warnings and diagnostics to
++`<registration-parent>/.<registration-filename>.runtime/diagnostics.log`.
++The path uses the resolved target, including `GIT_HARNESS_DIR`,
++`GIT_HARNESS_FILE` and explicit registration-file paths. For the default layout,
++read `.harness/.agent.json.runtime/diagnostics.log`; for `.sessions/cycle.json`,
++read `.sessions/.cycle.json.runtime/diagnostics.log`. Core and the owned Claude
++helper use the same private file. Native terminal I/O stays unchanged.
++`run --print` and other ordinary CLI commands still warn on stderr.
++
++If the file cannot open, run returns 1 before starting Native. Write or flush
++failure after opening does not interrupt preparation, Native or original cleanup.
++It is reported on stderr at command completion, preserving any nonzero status
++or returning 1 instead of success. The file remains readable during and after
++the run and appends without rotation or truncation; it is not conversation history.
++
+ Print mode shows `cwd:` and shell-quoted argv for a concrete plan; a pending
+ migration instead lists materialization/launch steps without inventing a native
+ ID. It can refuse a cold read that would initialize native state. Real run may
+diff --git a/works/docs/testing.md b/works/docs/testing.md
+index 8e9a2616..a9688c6c 100644
+--- a/works/docs/testing.md
++++ b/works/docs/testing.md
+@@ -44,6 +44,7 @@ that subprocess coverage is not merged into the parent coverage report.
+ | FEATURE-001 R3 errors | `unit/test_cli.py::test_common_error_mapping`, `unit/test_values.py::test_delivery_results_preserve_uncertain_and_deferred_outcomes` | Exit codes and stderr mapping; real transport policy follows TASK-004. |
+ | FEATURE-001 R6 defaults | `unit/test_cli.py`, `unit/test_values.py` | Every current parser default, explicit overrides, required/conflicting options, durations, cron/zone validation, help, environment snapshots/empty/invalid values and fixed policy values. Automatic discovery remains absent until verified. |
+ | FEATURE-003 R1 adapter extension | `integration/test_interfaces.py` | Complete typed fake harness flow, native unsupported results and parser options from an adapter. No concrete native imports in core. |
++| FEATURE-003 R6; FEATURE-011 R7 interactive diagnostics | `unit/test_diagnostics.py`, `integration/test_interactive_diagnostics.py`, `integration/test_run_command.py`, `unit/test_claude_launch.py` | Resolved default/custom/explicit target file, append/private/readable diagnostics, Core plus exec-helper Python boundaries with original direct/child PTY fd2, ordinary CLI stderr, open-before-spawn failure and deferred preparation/lifetime/final-flush errors preserving status/cleanup/guarded invocation. No native client or inference. |
+ | FEATURE-005 R1–R4/R7 storage | `unit/test_history_codec.py`, `unit/test_history_store.py`, `unit/test_history_rotation.py`, `integration/test_history_recovery.py`; `integration/test_interfaces.py` | Strict versioned codecs, repeated identities, complete source-qualified tools/images/compaction, private-content allowlists, disabled/read-only status, exact native cursors/import projections and loss accounting; default/override/invalid size, UTC/numeric/oversized/rollback rotation; journal/data/index/import interruption, unknown tails and malformed indexes, shared cross-process lease. Owning native formats, twenty synthetic routes and the composed native cycle are traced below. |
+ | FEATURE-005 R4/R5/R7 sync | `integration/test_synchronization.py`, `integration/test_sync_command.py`, `unit/test_history_preview.py`, `unit/test_import_candidate.py` | Shared checkpoint/materialization, repeated-text and prefix identity, source/target loss accounting, missing histories, divergence, corrupt/failed readback, known/unknown import recovery, hook ownership and memory-only dry-run. |
+ | FEATURE-002 R4 launch | `integration/test_run_command.py`, `integration/test_launch_handoff.py`, `unit/test_launch.py`, `unit/test_identity_environment.py` | Real owned Python foreground children, new/same/cross-harness resume through synthetic adapters, read-only print, separate duplicate lease, init registration without deadlock, fresh restored-owner handoff probe, stale/PID-reuse rejection, inherited cwd/config and stripped identity, native exit/signal status and missing-init warning without child lifetime bound. No real harness or inference. |
+diff --git a/works/src/git_harness/commands/run.py b/works/src/git_harness/commands/run.py
+index a9307982..ae831eb6 100644
+--- a/works/src/git_harness/commands/run.py
++++ b/works/src/git_harness/commands/run.py
+@@ -6,6 +6,7 @@ import sys
+ from argparse import ArgumentParser, Namespace
+ 
+ from ..defaults import DEFAULTS
++from ..diagnostics import run_with_diagnostics
+ from ..errors import ExitCode
+ from ..harnesses import HARNESSES, harness_names
+ from ..history import HistoryStore
+@@ -64,6 +65,9 @@ class RunCommand:
+                 print(f"cwd: {prepared.plan.cwd}")
+                 print(shlex.join(prepared.plan.argv))
+             return ExitCode.SUCCESS
+-        return interactive(
+-            target, store, HARNESSES, environment, args.harness, args.timeout, warning=warning
++        return run_with_diagnostics(
++            target,
++            lambda: interactive(
++                target, store, HARNESSES, environment, args.harness, args.timeout, warning=warning
++            ),
+         )
+diff --git a/works/src/git_harness/harnesses/claude/launch.py b/works/src/git_harness/harnesses/claude/launch.py
+index a605ae78..f8a49487 100644
+--- a/works/src/git_harness/harnesses/claude/launch.py
++++ b/works/src/git_harness/harnesses/claude/launch.py
+@@ -6,7 +6,8 @@ import sys
+ import uuid
+ 
+ from ...defaults import Environment
+-from ...errors import GitHarnessError
++from ...diagnostics import DiagnosticFileError, run_with_diagnostics
++from ...errors import ExitCode, GitHarnessError
+ from ...history import HistoryConflict, HistoryStore, SourceIdentity
+ from ...invocation import GUARD, installed_invocation
+ from ...session import NativeSession, Target, retained_native_sessions
+@@ -106,16 +107,23 @@ def main(argv=None):
+         from .. import HARNESSES
+ 
+         adapters = HARNESSES
+-        return supervisor.supervise(
+-            Target(target, cwd),
+-            cwd,
+-            os.environ,
+-            client,
+-            sid,
+-            args[4] == "resume",
+-            adapters["claude"],
+-            adapters,
++        selected = Target(target, cwd)
++        return run_with_diagnostics(
++            selected,
++            lambda: supervisor.supervise(
++                selected,
++                cwd,
++                os.environ,
++                client,
++                sid,
++                args[4] == "resume",
++                adapters["claude"],
++                adapters,
++            ),
+         )
++    except DiagnosticFileError as error:
++        print(f"{error.code}: {error}", file=sys.stderr)
++        return ExitCode.FAILURE
+     except (OSError, ValueError, supervisor.OwnedUnknown, GitHarnessError):
+         print("git-harness: Claude owned launch is unverified", file=sys.stderr)
+         return 1
+diff --git a/works/src/git_harness/session.py b/works/src/git_harness/session.py
+index f3199121..0bcb4b28 100644
+--- a/works/src/git_harness/session.py
++++ b/works/src/git_harness/session.py
+@@ -519,9 +519,7 @@ def atomic_json(path: Path, data: dict) -> None:
+         Path(name).unlink(missing_ok=True)
+ 
+ 
+-@contextmanager
+-def mutation_lock(target: Target, timeout: float) -> Iterator[None]:
+-    """OS lock releases on process death; no stale PID can remove a live lock."""
++def _runtime_directory(target: Target) -> Path:
+     folder = target.runtime_directory
+     folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+     ignore = folder / ".gitignore"
+@@ -532,6 +530,13 @@ def mutation_lock(target: Target, timeout: float) -> Iterator[None]:
+     else:
+         with os.fdopen(descriptor, "w") as stream:
+             stream.write("*\n")
++    return folder
++
++
++@contextmanager
++def mutation_lock(target: Target, timeout: float) -> Iterator[None]:
++    """OS lock releases on process death; no stale PID can remove a live lock."""
++    folder = _runtime_directory(target)
+     descriptor = os.open(folder / "mutation.lock", os.O_RDWR | os.O_CREAT, 0o600)
+     deadline = time.monotonic() + timeout
+     locked = False
+diff --git a/works/tests/integration/test_run_command.py b/works/tests/integration/test_run_command.py
+index be258faa..00f53263 100644
+--- a/works/tests/integration/test_run_command.py
++++ b/works/tests/integration/test_run_command.py
+@@ -174,7 +174,11 @@ def test_enabled_switch_uses_shared_sync_and_verified_returned_id(context, capsy
+     assert data["harness"] == "beta" and data["alpha"]["session_id"] == "A"
+     assert data["beta"]["session_id"] == imported
+     assert a.data("A")["records"][0]["content"]["text"] == "synthetic portable context"
+-    assert "prior contents to its provider" in capsys.readouterr().err
++    assert (
++        "prior contents to its provider"
++        in (target.runtime_directory / "diagnostics.log").read_text()
++    )
++    assert "prior contents to its provider" not in capsys.readouterr().err
+ 
+ 
+ def test_print_migration_and_failed_migration_do_not_launch_fresh(context, workspace, capsys):
+@@ -257,7 +261,10 @@ def test_missing_integration_warns_once_without_bounding_child_lifetime(context,
+     target, a, _ = context
+     a.settings.update(init=False, duration=0.25, exit=19)
+     assert invoke(target, "--harness", "alpha", "--timeout", "10ms") == 19
+-    assert capsys.readouterr().err.count("native integration did not confirm init") == 1
++    assert (target.runtime_directory / "diagnostics.log").read_text().count(
++        "native integration did not confirm init"
++    ) == 1
++    assert "native integration did not confirm init" not in capsys.readouterr().err
+     assert not target.path.exists()
+     assert not (target.runtime_directory / "launch.json").exists()
+ 
+diff --git a/works/tests/native/pi/capsule.py b/works/tests/native/pi/capsule.py
+index 817cc35d..33e12314 100644
+--- a/works/tests/native/pi/capsule.py
++++ b/works/tests/native/pi/capsule.py
+@@ -78,7 +78,7 @@ def current_runtime():
+         for p in sorted(package.parent.rglob("*"))
+         if p.suffix in {".py", ".ts"}
+     }
+-    assert len(files) == 111
++    assert len(files) == 112
+     return {"package": str(package), "files": files}
+ 
+ 
+diff --git a/works/tests/unit/test_pi_native_suite.py b/works/tests/unit/test_pi_native_suite.py
+index f7281eb3..d98708cb 100644
+--- a/works/tests/unit/test_pi_native_suite.py
++++ b/works/tests/unit/test_pi_native_suite.py
+@@ -446,13 +446,13 @@ os._exit(7)
+     assert view.record["exit"] == 7
+ 
+ 
+-def test_current_runtime_is_the_current_package_and_all111_resources():
++def test_current_runtime_is_the_current_package_and_all112_resources():
+     import git_harness
+     from tests.native.pi import capsule
+ 
+     value = capsule.current_runtime()
+     package = Path(git_harness.__file__).resolve()
+-    assert value["package"] == str(package) and len(value["files"]) == 111
++    assert value["package"] == str(package) and len(value["files"]) == 112
+     assert all(
+         hashlib.sha256((package.parent / name).read_bytes()).hexdigest() == digest
+         for name, digest in value["files"].items()
+diff --git a/works/src/git_harness/diagnostics.py b/works/src/git_harness/diagnostics.py
+new file mode 100644
+index 00000000..95458d23
+--- /dev/null
++++ b/works/src/git_harness/diagnostics.py
+@@ -0,0 +1,73 @@
++"""Target-local Python diagnostics while an owned Native TUI uses the terminal."""
++
++import os
++import stat
++import sys
++from contextlib import redirect_stderr
++
++from .errors import ExitCode, GitHarnessError
++from .session import _runtime_directory
++
++
++class DiagnosticFileError(GitHarnessError):
++    def __init__(self, path):
++        super().__init__("operation_failed", f"cannot open diagnostic file: {path}")
++
++
++class _Stream:
++    def __init__(self, file):
++        self.file, self.failed = file, False
++
++    def __getattr__(self, name):
++        return getattr(self.file, name)
++
++    def write(self, text):
++        try:
++            if self.file.write(text) != len(text):
++                self.failed = True
++        except (OSError, UnicodeError, ValueError):
++            self.failed = True
++        return len(text)
++
++    def flush(self):
++        try:
++            self.file.flush()
++        except (OSError, UnicodeError, ValueError):
++            self.failed = True
++
++    def close(self):
++        try:
++            self.file.close()
++        except (OSError, UnicodeError, ValueError):
++            self.failed = True
++
++
++def run_with_diagnostics(target, operation):
++    """Keep diagnostic I/O failures outside the original operation and cleanup."""
++    path = target.runtime_directory / "diagnostics.log"
++    try:
++        _runtime_directory(target)
++        flags = os.O_WRONLY | os.O_CREAT | os.O_APPEND
++        flags |= getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
++        descriptor = os.open(path, flags, 0o600)
++        try:
++            if not stat.S_ISREG(os.fstat(descriptor).st_mode):
++                raise OSError("diagnostic destination is not a regular file")
++            file = os.fdopen(descriptor, "a", encoding="utf-8", buffering=1)
++        except BaseException:
++            os.close(descriptor)
++            raise
++    except (OSError, ValueError) as error:
++        raise DiagnosticFileError(path) from error
++    stream = _Stream(file)
++    try:
++        with redirect_stderr(stream):
++            result = operation()
++    finally:
++        stream.flush()
++        stream.close()
++        if stream.failed:
++            print(
++                f"operation_failed: diagnostic file write or flush failed: {path}", file=sys.stderr
++            )
++    return result if result or not stream.failed else ExitCode.FAILURE
+diff --git a/works/tests/unit/test_diagnostics.py b/works/tests/unit/test_diagnostics.py
+new file mode 100644
+index 00000000..d08746d7
+--- /dev/null
++++ b/works/tests/unit/test_diagnostics.py
+@@ -0,0 +1,161 @@
++"""Interactive diagnostic I/O never changes the owned operation's lifetime."""
++
++import sys
++
++import pytest
++
++from git_harness import diagnostics
++from git_harness.defaults import Environment
++from git_harness.errors import ExitCode, GitHarnessError
++from git_harness.session import Target, resolve_target
++
++pytestmark = pytest.mark.unit
++
++
++@pytest.mark.parametrize(
++    "directory,filename,explicit",
++    [
++        (".harness", "agent.json", False),
++        ("custom", "worker.json", False),
++        ("custom", "worker.json", True),
++    ],
++)
++def test_target_derived_file_is_private_readable_and_append_only(
++    tmp_path, capsys, directory, filename, explicit
++):
++    env = Environment.from_environ({"GIT_HARNESS_DIR": directory, "GIT_HARNESS_FILE": filename})
++    value = str(tmp_path)
++    if explicit:
++        (tmp_path / "selected").mkdir()
++        value = str(tmp_path / "selected" / "chosen.json")
++    target = resolve_target(value, tmp_path, env, create=True)
++    path = target.runtime_directory / "diagnostics.log"
++
++    def operation():
++        print("warning: first 世界", file=sys.stderr)
++        assert "warning: first 世界" in path.read_text()
++        return 0
++
++    assert diagnostics.run_with_diagnostics(target, operation) == 0
++    assert (
++        diagnostics.run_with_diagnostics(
++            target, lambda: print("warning: second", file=sys.stderr) or 0
++        )
++        == 0
++    )
++    assert path.read_text() == "warning: first 世界\nwarning: second\n"
++    assert path.stat().st_mode & 0o777 == 0o600
++    assert target.runtime_directory.stat().st_mode & 0o777 == 0o700
++    assert (target.runtime_directory / ".gitignore").read_text() == "*\n"
++    assert not capsys.readouterr().err
++    print("ordinary stderr", file=sys.stderr)
++    assert capsys.readouterr().err == "ordinary stderr\n"
++
++
++def test_open_failure_names_path_and_prevents_operation(tmp_path):
++    target = Target(tmp_path / "agent.json", tmp_path)
++    path = target.runtime_directory / "diagnostics.log"
++    path.mkdir(parents=True)
++    with pytest.raises(diagnostics.DiagnosticFileError, match=str(path)) as error:
++        diagnostics.run_with_diagnostics(target, lambda: pytest.fail("must not start"))
++    assert error.value.exit_code == 1
++
++
++class FailingFile:
++    def __init__(self, file, stage, failure):
++        self.file, self.stage, self.failure = file, stage, failure
++
++    def __getattr__(self, name):
++        return getattr(self.file, name)
++
++    def write(self, text):
++        if self.stage[0] == self.failure:
++            raise OSError("synthetic diagnostic write failure")
++        return self.file.write(text)
++
++    def flush(self):
++        if self.failure == "final-flush":
++            raise OSError("synthetic diagnostic flush failure")
++        self.file.flush()
++
++    def close(self):
++        self.file.close()
++        if self.failure == "close":
++            raise OSError("synthetic final close/flush failure")
++
++
++@pytest.mark.parametrize("failure", ["prepare", "native", "cleanup", "final-flush", "close"])
++@pytest.mark.parametrize("status", [0, 7])
++def test_all_post_open_failures_defer_without_changing_operation_or_cleanup(
++    tmp_path, monkeypatch, capsys, failure, status
++):
++    target = Target(tmp_path / "agent.json", tmp_path)
++    stage, events = ["prepare"], []
++    original_stream = diagnostics._Stream
++    monkeypatch.setattr(
++        diagnostics, "_Stream", lambda file: original_stream(FailingFile(file, stage, failure))
++    )
++
++    def operation():
++        try:
++            events.append("prepare")
++            print("prepare warning", file=sys.stderr)
++            events.append("spawn")
++            stage[0] = "native"
++            print("native lifetime warning", file=sys.stderr)
++            assert capsys.readouterr().err == ""
++            events.append("native-exit")
++            return status
++        finally:
++            stage[0] = "cleanup"
++            print("cleanup warning", file=sys.stderr)
++            events.append("cleanup")
++
++    assert diagnostics.run_with_diagnostics(target, operation) == (status or 1)
++    assert events == ["prepare", "spawn", "native-exit", "cleanup"]
++    error = capsys.readouterr().err
++    assert "diagnostic file write or flush failed" in error
++    assert str(target.runtime_directory / "diagnostics.log") in error
++
++
++def test_diagnostic_loss_does_not_replace_other_pre_spawn_failure(tmp_path, monkeypatch, capsys):
++    target = Target(tmp_path / "agent.json", tmp_path)
++    original_stream = diagnostics._Stream
++    monkeypatch.setattr(
++        diagnostics,
++        "_Stream",
++        lambda file: original_stream(FailingFile(file, ["prepare"], "prepare")),
++    )
++    original = GitHarnessError("original_conflict", "original failure", ExitCode.CONFLICT)
++    events = []
++
++    def operation():
++        try:
++            print("warning", file=sys.stderr)
++            raise original
++        finally:
++            events.append("original-cleanup")
++
++    with pytest.raises(GitHarnessError) as error:
++        diagnostics.run_with_diagnostics(target, operation)
++    assert error.value is original and error.value.exit_code == ExitCode.CONFLICT
++    assert events == ["original-cleanup"]
++    assert "diagnostic file write or flush failed" in capsys.readouterr().err
++
++
++def test_short_diagnostic_write_is_deferred_failure_not_success(tmp_path, monkeypatch, capsys):
++    target = Target(tmp_path / "agent.json", tmp_path)
++    original_stream = diagnostics._Stream
++
++    class ShortFile(FailingFile):
++        def write(self, text):
++            return 0
++
++    monkeypatch.setattr(
++        diagnostics, "_Stream", lambda file: original_stream(ShortFile(file, [], "unused"))
++    )
++    assert (
++        diagnostics.run_with_diagnostics(target, lambda: print("warning", file=sys.stderr) or 0)
++        == 1
++    )
++    assert "diagnostic file write or flush failed" in capsys.readouterr().err
+diff --git a/works/tests/integration/test_interactive_diagnostics.py b/works/tests/integration/test_interactive_diagnostics.py
+new file mode 100644
+index 00000000..9685d556
+--- /dev/null
++++ b/works/tests/integration/test_interactive_diagnostics.py
+@@ -0,0 +1,133 @@
++"""Real ordinary Python exec/PTY boundaries; never execute a native client."""
++
++import errno
++import os
++import pty
++import subprocess
++import sys
++from pathlib import Path
++from types import SimpleNamespace
++
++import pytest
++
++from git_harness.cli import main
++from git_harness.commands import run
++from git_harness.harnesses.claude import launch
++from git_harness.session import Target
++
++pytestmark = pytest.mark.integration
++SID = "10000000-0000-4000-8000-000000000001"
++
++
++def test_core_and_exec_helper_share_file_but_direct_and_child_fd2_keep_original_pty(tmp_path):
++    helper = r"""
++import os,subprocess,sys
++from pathlib import Path
++from git_harness.harnesses.claude import launch
++target,cwd,sid=sys.argv[1:]
++os.environ[launch.REGISTRATION]=target
++def supervise(*args,**kwargs):
++    print("HELPER_PY_WARNING",file=sys.stderr)
++    assert os.isatty(2)
++    os.write(2,b"HELPER_DIRECT_FD2\n")
++    child="import os;assert os.isatty(2);os.write(2,b'CHILD_FD2\\n')"
++    subprocess.run([sys.executable,"-I","-c",child],check=True)
++    return 0
++launch.supervisor.supervise=supervise
++raise SystemExit(launch.main([target,cwd,str(Path(sys.executable).resolve()),sid,"new"]))
++"""
++    core = r"""
++import os,subprocess,sys
++from git_harness.cli import main
++from git_harness.commands import run
++project,helper,sid=sys.argv[1:]
++before=os.fstat(2)
++def interactive(target,*args,**kwargs):
++    print("CORE_PY_WARNING",file=sys.stderr)
++    now=os.fstat(2)
++    assert (now.st_dev,now.st_ino)==(before.st_dev,before.st_ino) and os.isatty(2)
++    os.write(2,b"CORE_DIRECT_FD2\n")
++    command=[sys.executable,"-I","-c",helper,str(target.path),str(target.launch_directory),sid]
++    return subprocess.run(command).returncode
++run.interactive=interactive
++raise SystemExit(main(["run","--target",project,"--harness","claude"]))
++"""
++    master, slave = pty.openpty()
++    try:
++        result = subprocess.run(
++            [sys.executable, "-I", "-c", core, str(tmp_path), helper, SID],
++            env={
++                "PATH": os.environ["PATH"],
++                "GIT_HARNESS_DIR": "selected",
++                "GIT_HARNESS_FILE": "worker.json",
++            },
++            stdin=subprocess.DEVNULL,
++            stdout=subprocess.PIPE,
++            stderr=slave,
++        )
++        os.set_blocking(master, False)
++        terminal = bytearray()
++        while True:
++            try:
++                chunk = os.read(master, 65536)
++            except OSError as error:
++                if error.errno not in {errno.EIO, errno.EAGAIN}:
++                    raise
++                break
++            if not chunk:
++                break
++            terminal.extend(chunk)
++        assert result.returncode == 0, terminal.decode(errors="replace")
++        assert result.stdout == b""
++        path = tmp_path / "selected/.worker.json.runtime/diagnostics.log"
++        assert path.read_text() == "CORE_PY_WARNING\nHELPER_PY_WARNING\n"
++        assert (
++            b"CORE_DIRECT_FD2" in terminal
++            and b"HELPER_DIRECT_FD2" in terminal
++            and b"CHILD_FD2" in terminal
++        )
++        assert b"PY_WARNING" not in terminal
++    finally:
++        if slave is not None:
++            os.close(slave)
++        os.close(master)
++
++
++def test_print_only_keeps_warning_on_stderr_and_creates_no_diagnostic_file(
++    tmp_path, monkeypatch, capsys
++):
++    def prepare(*args, **kwargs):
++        kwargs["warning"]("ordinary preview")
++        return None, SimpleNamespace(
++            migration=False, plan=SimpleNamespace(cwd=tmp_path, argv=("native",))
++        )
++
++    monkeypatch.setattr(run, "prepare", prepare)
++    monkeypatch.setattr(run, "run_with_diagnostics", lambda *args: pytest.fail("preview capture"))
++    assert main(["run", "--target", str(tmp_path), "--harness", "claude", "--print"]) == 0
++    assert "warning: ordinary preview" in capsys.readouterr().err
++    assert not list(tmp_path.rglob("diagnostics.log"))
++
++
++def test_core_open_failure_returns_one_before_native(tmp_path, monkeypatch, capsys):
++    monkeypatch.setenv("GIT_HARNESS_DIR", ".harness")
++    monkeypatch.setenv("GIT_HARNESS_FILE", "agent.json")
++    target = Target(tmp_path / ".harness/agent.json", tmp_path)
++    path = target.runtime_directory / "diagnostics.log"
++    path.mkdir(parents=True)
++    monkeypatch.setattr(run, "interactive", lambda *args, **kwargs: pytest.fail("Native spawn"))
++    assert main(["run", "--target", str(tmp_path), "--harness", "claude"]) == 1
++    assert str(path) in capsys.readouterr().err
++
++
++def test_validated_claude_helper_open_failure_returns_one_before_native(
++    tmp_path, monkeypatch, capsys
++):
++    target = Target(tmp_path / "chosen.json", tmp_path)
++    path = target.runtime_directory / "diagnostics.log"
++    path.mkdir(parents=True)
++    monkeypatch.setenv(launch.REGISTRATION, str(target.path))
++    monkeypatch.setattr(launch.supervisor, "supervise", lambda *args: pytest.fail("Native spawn"))
++    arguments = [str(target.path), str(tmp_path), str(Path(sys.executable).resolve()), SID, "new"]
++    assert launch.main(arguments) == 1
++    assert str(path) in capsys.readouterr().err

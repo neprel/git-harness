@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "gh",
+    "run",
+    "watch",
+    "48191838550",
+    "--repo",
+    "neprel/git-harness",
+    "--interval",
+    "15",
+    "--exit-status"
+  ],
+  "exit": 1,
+  "elapsed_seconds": 5992.318744659424,
+  "run": 48191838550,
+  "head": "3d07a0b30aaa5596bb639ce4098bec5d00a00168"
+}

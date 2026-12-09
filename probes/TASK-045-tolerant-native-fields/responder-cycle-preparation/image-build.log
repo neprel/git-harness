@@ -1,0 +1,68 @@
+#0 building with "orbstack" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 718B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/git-harness-task045-cycle-latest:local
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [stage-0  1/10] FROM docker.io/library/git-harness-task045-cycle-latest:local@sha256:2b893b2a4f401ab269beb6105667f5de29f9770277fc14f7ab88c7f743f3dc76
+#4 resolve docker.io/library/git-harness-task045-cycle-latest:local@sha256:2b893b2a4f401ab269beb6105667f5de29f9770277fc14f7ab88c7f743f3dc76 0.0s done
+#4 CACHED
+
+#5 [internal] load build context
+#5 transferring context: 4.56MB 0.0s done
+#5 DONE 0.1s
+
+#6 [stage-0  2/10] COPY works /workspace/works
+#6 DONE 0.1s
+
+#7 [stage-0  3/10] COPY source.json /opt/task045-fixed-source.json
+#7 DONE 0.0s
+
+#8 [stage-0  4/10] COPY verify_source.py /opt/task045-verify-source.py
+#8 DONE 0.0s
+
+#9 [stage-0  5/10] COPY latest_metadata.py /workspace/works/task045_latest_metadata.py
+#9 DONE 0.0s
+
+#10 [stage-0  6/10] RUN uv build --offline --wheel --out-dir /tmp/task045-fixed-wheel && uv pip install --python .venv/bin/python --no-deps --force-reinstall /tmp/task045-fixed-wheel/*.whl
+#10 0.194 Building wheel...
+#10 0.462 Successfully built /tmp/task045-fixed-wheel/git_harness-1.0.0-py3-none-any.whl
+#10 0.493 Resolved 1 package in 0.55ms
+#10 0.498 Prepared 1 package in 4ms
+#10 0.502 Uninstalled 1 package in 4ms
+#10 0.510 Installed 1 package in 7ms
+#10 0.510  - git-harness==1.0.0 (from file:///tmp/task045-wheel/git_harness-1.0.0-py3-none-any.whl)
+#10 0.510  + git-harness==1.0.0 (from file:///tmp/task045-fixed-wheel/git_harness-1.0.0-py3-none-any.whl)
+#10 DONE 0.5s
+
+#11 [stage-0  7/10] RUN .venv/bin/python -I /opt/task045-verify-source.py
+#11 0.115 verified exact source436/installed111 before observer, zero Native
+#11 DONE 0.1s
+
+#12 [stage-0  8/10] RUN --mount=type=secret,id=github_token .venv/bin/python task045_latest_metadata.py
+#12 4.255 {"metadata_versions": {"codex": "0.174.0", "claude": "2.1.337", "opencode": "2.4.6", "pi": "1.8.0", "antigravity": "1.5.27"}, "changed": false, "coding_clients_executed": 0}
+#12 DONE 4.3s
+
+#13 [stage-0  9/10] COPY observer.py /opt/task045-cycle-observer.py
+#13 DONE 0.0s
+
+#14 [stage-0 10/10] COPY observed-cycle-controller.py /workspace/works/tests/native/cycle_controller.py
+#14 DONE 0.0s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.3s done
+#15 exporting manifest sha256:ca6f896219b0e717bd703046821b165f4594baff9d2099631a9a4fcf39052bd4 done
+#15 exporting config sha256:b77c883bc3a3dbcb6177bc256874f3959c459cc686f41a80b208afbfa97808a4 done
+#15 exporting attestation manifest sha256:8522d818919d45b229dd15470de80c1878b131af46e1fbf939d9d787c880079d done
+#15 exporting manifest list sha256:acedfed7880f767eacd2a37c295ed952151299517c4d0d37fbf011efb918f8bc done
+#15 naming to docker.io/library/git-harness-task045-fixed-cycle-observe:local done
+#15 unpacking to docker.io/library/git-harness-task045-fixed-cycle-observe:local 0.1s done
+#15 DONE 0.5s

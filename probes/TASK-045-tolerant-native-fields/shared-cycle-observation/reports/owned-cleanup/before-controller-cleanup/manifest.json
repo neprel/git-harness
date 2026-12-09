@@ -1,0 +1,1617 @@
+{
+  "files": [
+    {
+      "root": "native",
+      "path": "bin/agy",
+      "mode": 511,
+      "size": 43,
+      "result": "link_not_followed",
+      "target": "/opt/task045-native/antigravity/antigravity"
+    },
+    {
+      "root": "native",
+      "path": "bin/claude",
+      "mode": 511,
+      "size": 84,
+      "result": "link_not_followed",
+      "target": "/opt/task045-native/claude/node_modules/@anthropic-ai/claude-code-linux-arm64/claude"
+    },
+    {
+      "root": "native",
+      "path": "bin/codex",
+      "mode": 511,
+      "size": 108,
+      "result": "link_not_followed",
+      "target": "/opt/task045-native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex"
+    },
+    {
+      "root": "native",
+      "path": "bin/opencode",
+      "mode": 511,
+      "size": 80,
+      "result": "link_not_followed",
+      "target": "/opt/task045-native/opencode/node_modules/@opencode/cli-linux-arm64/bin/opencode"
+    },
+    {
+      "root": "native",
+      "path": "bin/pi",
+      "mode": 511,
+      "size": 86,
+      "result": "link_not_followed",
+      "target": "/opt/task045-native/pi/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js"
+    },
+    {
+      "root": "native",
+      "path": "home/.claude/.claude.json",
+      "mode": 384,
+      "size": 2547,
+      "result": "copied",
+      "copied_size": 2547,
+      "sha256": "47c7585d7ee8cb7223716fdf99de2722e619fe88301515c6984e7fafa4386e54"
+    },
+    {
+      "root": "native",
+      "path": "home/.claude/settings.json",
+      "mode": 420,
+      "size": 107,
+      "result": "copied",
+      "copied_size": 107,
+      "sha256": "86a9f360d822f05703da9d8a5bebcece90a665724e1970862fb1eab0c0f9fdea"
+    },
+    {
+      "root": "native",
+      "path": "home/.claude/.git-harness-imports/7aaa5a81-7df4-410a-9f4b-4914cd868ab7.json",
+      "mode": 384,
+      "size": 468,
+      "result": "copied",
+      "copied_size": 468,
+      "sha256": "5620df166bd4c8609dbad5b7ec0cc77240bc2e039c66cbdb812e9fdf3e749b09"
+    },
+    {
+      "root": "native",
+      "path": "home/.claude/backups/.claude.json.backup.1796779269183",
+      "mode": 384,
+      "size": 84,
+      "result": "copied",
+      "copied_size": 84,
+      "sha256": "5925ba37203800b058af768440f36f031f2994319449fa00c3b2e656f03dc19f"
+    },
+    {
+      "root": "native",
+      "path": "home/.claude/projects/-tmp-gh-cycle-8b56w8dp-native-work-agents-developer-1/7aaa5a81-7df4-410a-9f4b-4914cd868ab7.jsonl",
+      "mode": 384,
+      "size": 1345,
+      "result": "copied",
+      "copied_size": 1345,
+      "sha256": "67dabbde80f17bce98759101b49332261cab6fd8f3f13cacee158670b97f5068"
+    },
+    {
+      "root": "native",
+      "path": "home/.claude/sessions/287.860ac9be1de50975574dba2002dffb4a9579b9e44206786f02879987e5e78d89.key",
+      "mode": 384,
+      "size": 109,
+      "result": "copied",
+      "copied_size": 109,
+      "sha256": "9a2b9d809cf0ced6295d03d888e5fbb602c6a7dc4bb962f239bf262dc607d841"
+    },
+    {
+      "root": "native",
+      "path": "home/.claude/sessions/287.json",
+      "mode": 420,
+      "size": 619,
+      "result": "copied",
+      "copied_size": 619,
+      "sha256": "d04f33774ea20b157f1e142286714fcd953225e7b8520a17184bb5514db9d88f"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/.sandbox_migration",
+      "mode": 384,
+      "size": 3,
+      "result": "copied",
+      "copied_size": 3,
+      "sha256": "2d27fbdf4e8ca207afbfa388ca9172fbcc6c70e534af2476b3b704f87debadcf"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/config.toml",
+      "mode": 384,
+      "size": 547,
+      "result": "copied",
+      "copied_size": 547,
+      "sha256": "5d79985c5885f89a5b62cb452687be1eedd6d838199b60b99fd8dccad747e844"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/goals_1.sqlite",
+      "mode": 420,
+      "size": 4096,
+      "result": "copied",
+      "copied_size": 4096,
+      "sha256": "bac4ecbff8bd700dc9cd215d1e924fc32010c18f5effb8f67ace16eea0fbe540"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/goals_1.sqlite-shm",
+      "mode": 420,
+      "size": 32768,
+      "result": "copied",
+      "copied_size": 32768,
+      "sha256": "bacae1f1a2a8b35fd35d10b6215d0ba80b706a21569734d3243c6c411f125092"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/goals_1.sqlite-wal",
+      "mode": 420,
+      "size": 32992,
+      "result": "copied",
+      "copied_size": 32992,
+      "sha256": "db333799489c9f10d60baa39bbf368825a75cabda8fb326d18479655fd3d0f28"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/installation_id",
+      "mode": 420,
+      "size": 36,
+      "result": "copied",
+      "copied_size": 36,
+      "sha256": "9bf553f920b810600f20eb95ba5c2d84edaee4f9ab700e8ff75cdcf7701063f1"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/logs_2.sqlite",
+      "mode": 420,
+      "size": 49152,
+      "result": "copied",
+      "copied_size": 49152,
+      "sha256": "3ce6f8edbf33308b7c3dde9c8a82f27dd8aa131d42bd5f0aa4ed1610fce8823a"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/memories_1.sqlite",
+      "mode": 420,
+      "size": 4096,
+      "result": "copied",
+      "copied_size": 4096,
+      "sha256": "bac4ecbff8bd700dc9cd215d1e924fc32010c18f5effb8f67ace16eea0fbe540"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/memories_1.sqlite-shm",
+      "mode": 420,
+      "size": 32768,
+      "result": "copied",
+      "copied_size": 32768,
+      "sha256": "0dda3e7b2d3309c89acdc49e1ccc64c04a1b0f61ab0ec7a802ae6b11306e59de"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/memories_1.sqlite-wal",
+      "mode": 420,
+      "size": 45352,
+      "result": "copied",
+      "copied_size": 45352,
+      "sha256": "96ea2757cde75b8067a809d9f6c6bd0a3a229fbcc26075e0093a91aeacbe3c83"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/queue_1.sqlite",
+      "mode": 420,
+      "size": 4096,
+      "result": "copied",
+      "copied_size": 4096,
+      "sha256": "bac4ecbff8bd700dc9cd215d1e924fc32010c18f5effb8f67ace16eea0fbe540"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/queue_1.sqlite-shm",
+      "mode": 420,
+      "size": 32768,
+      "result": "copied",
+      "copied_size": 32768,
+      "sha256": "c541f464644e2708aad313dafdb21b65026df96277b9b6513ad50415040fe4d1"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/queue_1.sqlite-wal",
+      "mode": 420,
+      "size": 41232,
+      "result": "copied",
+      "copied_size": 41232,
+      "sha256": "425021711c237e7af872ae3c954b933fcde78fb112aca2ce108fae4cd167a9d7"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/slash_command_usage.json",
+      "mode": 384,
+      "size": 8,
+      "result": "copied",
+      "copied_size": 8,
+      "sha256": "744f3a466d8f8ec11ba15fd717e9ce576413824666796b232c1f599e5cae0755"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/slash_command_usage.lock",
+      "mode": 420,
+      "size": 0,
+      "result": "copied",
+      "copied_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/state_5.sqlite",
+      "mode": 420,
+      "size": 4096,
+      "result": "copied",
+      "copied_size": 4096,
+      "sha256": "bac4ecbff8bd700dc9cd215d1e924fc32010c18f5effb8f67ace16eea0fbe540"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/state_5.sqlite-shm",
+      "mode": 420,
+      "size": 32768,
+      "result": "copied",
+      "copied_size": 32768,
+      "sha256": "d54a1346d1572e1333aadbe878354bdec463e8a8c61d19e33b12d5c86b87cb65"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/state_5.sqlite-wal",
+      "mode": 420,
+      "size": 469712,
+      "result": "copied",
+      "copied_size": 469712,
+      "sha256": "fec4bcdaddb69966a612cc0bcc6599dc038a9cd7c30dced05e6d2d87e3505579"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/.git-harness-imports/66883fab-3f2f-413f-95ec-cbfd156f8d9a.json",
+      "mode": 384,
+      "size": 394,
+      "result": "copied",
+      "copied_size": 394,
+      "sha256": "789e19ce53b0e31b012a02fde41515fb715ab60ca2f7cc5d7e5eee3e6d727f60"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/app-server-control/app-server-startup.lock",
+      "mode": 420,
+      "size": 0,
+      "result": "copied",
+      "copied_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/sessions/2026/12/09/rollout-2026-12-09T01-21-00-66883fab-3f2f-413f-95ec-cbfd156f8d9a.jsonl",
+      "mode": 384,
+      "size": 1942,
+      "result": "copied",
+      "copied_size": 1942,
+      "sha256": "154febe8c3f5d4d98e7b6554b0a65e380b59600b1af42f7990932d3977298e65"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/.codex-system-skills.marker",
+      "mode": 420,
+      "size": 17,
+      "result": "copied",
+      "copied_size": 17,
+      "sha256": "e9b445352f072ec5067b35792eabd1bcf38bd0c82c007d211ffa41e63630b4a1"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/create-statusline/SKILL.md",
+      "mode": 420,
+      "size": 5971,
+      "result": "copied",
+      "copied_size": 5971,
+      "sha256": "f7f8e7e4146c37151e13f86ef128f0a51ea6fb69bbf31dab1a7955b2637d9d43"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/create-statusline/agents/openai.yaml",
+      "mode": 420,
+      "size": 43,
+      "result": "copied",
+      "copied_size": 43,
+      "sha256": "a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/create-statusline/assets/statusline.py",
+      "mode": 420,
+      "size": 3329,
+      "result": "copied",
+      "copied_size": 3329,
+      "sha256": "3061f8818b600429d757a788c20cac839082cc4f4688564b80875c757208497b"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/create-statusline/references/statusline.d.ts",
+      "mode": 420,
+      "size": 8837,
+      "result": "copied",
+      "copied_size": 8837,
+      "sha256": "9b0ab1898ab87625c8f698d1b26bb53866af41ecbe874e53b298ad20cb890188"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/imagegen/LICENSE.txt",
+      "mode": 420,
+      "size": 10776,
+      "result": "copied",
+      "copied_size": 10776,
+      "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/imagegen/SKILL.md",
+      "mode": 420,
+      "size": 19201,
+      "result": "copied",
+      "copied_size": 19201,
+      "sha256": "681ddb4ad6d06a2acc78a3535b583f8d0c1ea800ecda3d56370d3310fd2cd4ba"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/imagegen/agents/openai.yaml",
+      "mode": 420,
+      "size": 275,
+      "result": "copied",
+      "copied_size": 275,
+      "sha256": "9ca574af14580dc7a2a3dc37a1796d17f93cb8850be66501f0799ef8603e9dc0"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/imagegen/assets/imagegen-small.svg",
+      "mode": 420,
+      "size": 2889,
+      "result": "copied",
+      "copied_size": 2889,
+      "sha256": "cff5f34f57ff60b3ee92eaedd17b15e96dd4b9e776df3e78936c9e00d42be294"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/imagegen/assets/imagegen.png",
+      "mode": 420,
+      "size": 1711,
+      "result": "copied",
+      "copied_size": 1711,
+      "sha256": "95952f644064eb9e890f98d8db07216347186526e4c41ad66d3420629eb86e20"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/imagegen/references/cli.md",
+      "mode": 420,
+      "size": 9655,
+      "result": "copied",
+      "copied_size": 9655,
+      "sha256": "ecfc2e09261a0feb3482517a5fa0ff410cb7d1958e3cbd2ac6b61586f5b81405"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/imagegen/references/codex-network.md",
+      "mode": 420,
+      "size": 1779,
+      "result": "copied",
+      "copied_size": 1779,
+      "sha256": "c88298ca4481f6116a16fa7987434fc977f8b311c1bbc0c3d862ffd0c5981148"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/imagegen/references/image-api.md",
+      "mode": 420,
+      "size": 6072,
+      "result": "copied",
+      "copied_size": 6072,
+      "sha256": "dc975d7af8a4888967251a0276014b4a71ea30455294944b762256373ce3e569"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/imagegen/references/prompting.md",
+      "mode": 420,
+      "size": 8282,
+      "result": "copied",
+      "copied_size": 8282,
+      "sha256": "b210b051c775860267080941eba968212bf0ac7fce581d75c5dcc217d8293f8b"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/imagegen/references/sample-prompts.md",
+      "mode": 420,
+      "size": 17617,
+      "result": "copied",
+      "copied_size": 17617,
+      "sha256": "70474177d151855b175c6133de2aae1d90b7f146b0dab50ec830972c47d72183"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/imagegen/scripts/image_gen.py",
+      "mode": 420,
+      "size": 34667,
+      "result": "copied",
+      "copied_size": 34667,
+      "sha256": "b4345cf835e5b593b97df6bb2b70bda493b8a97eee4cabbc99b2fa57dba9b448"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/imagegen/scripts/remove_chroma_key.py",
+      "mode": 420,
+      "size": 13905,
+      "result": "copied",
+      "copied_size": 13905,
+      "sha256": "a5893c4bd04b21abced33731ea89d2ac428e81d92a0368eb18ffbe4fda5253e2"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/openai-docs/LICENSE.txt",
+      "mode": 420,
+      "size": 10776,
+      "result": "copied",
+      "copied_size": 10776,
+      "sha256": "4dd13869245e356246a5b770723247bbb80a8f07a181d1d3d873a1734297cdb9"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/openai-docs/SKILL.md",
+      "mode": 420,
+      "size": 3064,
+      "result": "copied",
+      "copied_size": 3064,
+      "sha256": "7dcd7d5ea2817d4069562a506b4381bb8b1b45f7d6ebe0e316bcaf36a341e2ac"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/openai-docs/agents/openai.yaml",
+      "mode": 420,
+      "size": 361,
+      "result": "copied",
+      "copied_size": 361,
+      "sha256": "50c24c61ca46129bd3f555c37a0e4da6ad179eea2debf9176a5deba23d8a9869"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/openai-docs/assets/openai-small.svg",
+      "mode": 420,
+      "size": 1091,
+      "result": "copied",
+      "copied_size": 1091,
+      "sha256": "45be1f0757eb18889eefb1e7db79668ef46a275dc4e0e78e8df5ebd7f6cdeadc"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/openai-docs/assets/openai.png",
+      "mode": 420,
+      "size": 1429,
+      "result": "copied",
+      "copied_size": 1429,
+      "sha256": "156cc84d7332bfe95b310350bd470b690d22aa33d65340cc6c2e06022946194c"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/openai-docs/references/codex-self-knowledge.md",
+      "mode": 420,
+      "size": 7417,
+      "result": "copied",
+      "copied_size": 7417,
+      "sha256": "8c8fb00e6e5cb1977924f5164684a6095427fa828bbc765225f17d9aeb79a912"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/openai-docs/references/latest-model.md",
+      "mode": 420,
+      "size": 1578,
+      "result": "copied",
+      "copied_size": 1578,
+      "sha256": "428937a72a78f230f679836f8e893c78acc1e7a8942d75b9bbbaea23409eba13"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/openai-docs/references/mcp-diagnostics.md",
+      "mode": 420,
+      "size": 2318,
+      "result": "copied",
+      "copied_size": 2318,
+      "sha256": "49bbd2f73df7bbd7f86c80425dea4da2d301c22046080399a36bfc0ca49509e9"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/openai-docs/references/model-migration.md",
+      "mode": 420,
+      "size": 6244,
+      "result": "copied",
+      "copied_size": 6244,
+      "sha256": "55d44c50193c4d99d8418b580fd05a738db89f8d53165675fc23ae357347d32c"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/openai-docs/references/model-selection.md",
+      "mode": 420,
+      "size": 1344,
+      "result": "copied",
+      "copied_size": 1344,
+      "sha256": "ba2d164abbca30435a460a0bc3a7d82398dce2bdf092705c98ba55b3f3af38a8"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/openai-docs/references/official-docs.md",
+      "mode": 420,
+      "size": 3337,
+      "result": "copied",
+      "copied_size": 3337,
+      "sha256": "7962f2dce55089b93bde4115bb89fd42f20993c1597a2b13edd4956f463875b9"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/openai-docs/references/prompting-guide.md",
+      "mode": 420,
+      "size": 10128,
+      "result": "copied",
+      "copied_size": 10128,
+      "sha256": "5c791edd5bfc9363cb4251ac3ccd3b1dbac3bb2a6654f78606a9d2357c97c172"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/openai-docs/references/upgrade-guide.md",
+      "mode": 420,
+      "size": 1833,
+      "result": "copied",
+      "copied_size": 1833,
+      "sha256": "3849b20a1a85c319febf6452a7540a7a2c651ac281853b025f87ff15d610fd08"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/openai-docs/references/upgrading-to-gpt-6-astra.md",
+      "mode": 420,
+      "size": 19676,
+      "result": "copied",
+      "copied_size": 19676,
+      "sha256": "cacacdfe0b516f7420af51df10dfa0829bf67c4a670544d58992f6ce4ac22583"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/openai-docs/scripts/fetch-codex-manual.mjs",
+      "mode": 420,
+      "size": 15668,
+      "result": "copied",
+      "copied_size": 15668,
+      "sha256": "1ea0ca869e3fdf06e83a9972fc4c602b0505a96b22e4b0d9629656f5b545e5ff"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/openai-docs/scripts/resolve-latest-model-info",
+      "mode": 420,
+      "size": 1038,
+      "result": "copied",
+      "copied_size": 1038,
+      "sha256": "7354dbb030ca0736dd633a7ca1b930cf640abd40370725dea3a458cb51d49523"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/openai-docs/scripts/resolve-latest-model-info.cjs",
+      "mode": 420,
+      "size": 3916,
+      "result": "copied",
+      "copied_size": 3916,
+      "sha256": "589b89515ab63fff87efde0b9c76eb72e674582aebc3afbc29ceae09abddafe3"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/review-agent/SKILL.md",
+      "mode": 420,
+      "size": 2661,
+      "result": "copied",
+      "copied_size": 2661,
+      "sha256": "07079efd0dc76f05fade424e5dfb048dce1de2df7626e1a4f56292a4f3f92228"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/review-agent/agents/openai.yaml",
+      "mode": 420,
+      "size": 252,
+      "result": "copied",
+      "copied_size": 252,
+      "sha256": "4d867a46d15e36ac880176484aae160f59855340c6059b2ea6ab9fbc9af084de"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/skill-creator/SKILL.md",
+      "mode": 420,
+      "size": 15311,
+      "result": "copied",
+      "copied_size": 15311,
+      "sha256": "6656e54755638e8efcf275a472b9672eaa8a9a1b9e59dc210e275b03b59e1e66"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/skill-creator/license.txt",
+      "mode": 420,
+      "size": 11358,
+      "result": "copied",
+      "copied_size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/skill-creator/agents/openai.yaml",
+      "mode": 420,
+      "size": 183,
+      "result": "copied",
+      "copied_size": 183,
+      "sha256": "d07d21b93fcf3d4dc8d9a3399c05fc226a49a333a96d3e1c68b451b8dd9eade6"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/skill-creator/assets/skill-creator-small.svg",
+      "mode": 420,
+      "size": 1319,
+      "result": "copied",
+      "copied_size": 1319,
+      "sha256": "6591bf8ea9bb9435890dbdea299e0d2bd05f3aa893a335d26e4c535e93c8e7fb"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/skill-creator/assets/skill-creator.png",
+      "mode": 420,
+      "size": 1563,
+      "result": "copied",
+      "copied_size": 1563,
+      "sha256": "a4024b0306ddb05847e1012879d37aaf1e658205199da596f5145ed7a88d9162"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/skill-creator/references/openai_yaml.md",
+      "mode": 420,
+      "size": 2356,
+      "result": "copied",
+      "copied_size": 2356,
+      "sha256": "ffac39318e408108141d40f820968e59f70434a891694f9bf1d25be8237b150c"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/skill-creator/scripts/generate_openai_yaml.py",
+      "mode": 420,
+      "size": 6703,
+      "result": "copied",
+      "copied_size": 6703,
+      "sha256": "dfc6109dfbf788caa6414d773608ef579e40bcbc77b34ecd390b25856a25a56b"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/skill-creator/scripts/init_skill.py",
+      "mode": 420,
+      "size": 10314,
+      "result": "copied",
+      "copied_size": 10314,
+      "sha256": "bf0656a5f9d8d8cdecf0245eaf27e1df8e0e9b6d40ccdda814eb8e3d5f6992c8"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/skill-creator/scripts/quick_validate.py",
+      "mode": 420,
+      "size": 4265,
+      "result": "copied",
+      "copied_size": 4265,
+      "sha256": "c00bc75b31db6df63970d320a226bcc5467e71130d9e170826c33337a36e31e7"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/skill-installer/LICENSE.txt",
+      "mode": 420,
+      "size": 11358,
+      "result": "copied",
+      "copied_size": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/skill-installer/SKILL.md",
+      "mode": 420,
+      "size": 3367,
+      "result": "copied",
+      "copied_size": 3367,
+      "sha256": "d68b77e5bbb34dedab89d134da52855f140fc4b4299b80104f534e3b9e98f8ee"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/skill-installer/agents/openai.yaml",
+      "mode": 420,
+      "size": 221,
+      "result": "copied",
+      "copied_size": 221,
+      "sha256": "5ce223d8b1070b82c42298538f1b8d376f788eb9e7a42a987e8c094070d73f0e"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/skill-installer/assets/skill-installer-small.svg",
+      "mode": 420,
+      "size": 923,
+      "result": "copied",
+      "copied_size": 923,
+      "sha256": "3928703ff00dc1a681e7a22401843b7edcbd4b2051651ce4c43b75f7e140504e"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/skill-installer/assets/skill-installer.png",
+      "mode": 420,
+      "size": 1086,
+      "result": "copied",
+      "copied_size": 1086,
+      "sha256": "d0a230b1a79b71b858b7c215a0fbb0768d6459c14ea4ef80c61592629bf0e605"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/skill-installer/scripts/github_utils.py",
+      "mode": 420,
+      "size": 659,
+      "result": "copied",
+      "copied_size": 659,
+      "sha256": "61c1bbe2ae217433b4b6f9f09f21aca4df52c12598068343ade719f706e4859b"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py",
+      "mode": 420,
+      "size": 11917,
+      "result": "copied",
+      "copied_size": 11917,
+      "sha256": "38f311b75664bb063808f982c600271ebc4b560830f491705190f88a94e3e781"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/skills/.system/skill-installer/scripts/list-skills.py",
+      "mode": 420,
+      "size": 2948,
+      "result": "copied",
+      "copied_size": 2948,
+      "sha256": "9d6dfb2abf3afeee7f027a89fb1626b918a973da18f4eb6c25681286301beb41"
+    },
+    {
+      "root": "native",
+      "path": "home/.codex/thread-writer-locks/.coordination.lock",
+      "mode": 420,
+      "size": 0,
+      "result": "copied",
+      "copied_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/cli.log",
+      "mode": 511,
+      "size": 27,
+      "result": "link_not_followed",
+      "target": "log/cli-20261209_012057.log"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/conversation_summaries.db",
+      "mode": 420,
+      "size": 53248,
+      "result": "copied",
+      "copied_size": 53248,
+      "sha256": "63782c20c3f55417441d1d614536851d4a08b1bbbb959b0c97b46d09dd4848f9"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/history.jsonl",
+      "mode": 384,
+      "size": 137,
+      "result": "copied",
+      "copied_size": 137,
+      "sha256": "d5211d9464c4b0ffe8b1d97b71fdc7aa3074d561886ed81790c14ca1fb4bc4a4"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/installation_id",
+      "mode": 420,
+      "size": 36,
+      "result": "copied",
+      "copied_size": 36,
+      "sha256": "bc336473b50a91d9505d194c55d846fa777b156a6a1cf6758662a8bcb05e312b"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/jetski_state.pbtxt",
+      "mode": 384,
+      "size": 583,
+      "result": "copied",
+      "copied_size": 583,
+      "sha256": "c16b1d99cc8d60ad80f3f3411cbf0876a076262345cf2735fa22534f80c37345"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/settings.json",
+      "mode": 384,
+      "size": 247,
+      "result": "copied",
+      "copied_size": 247,
+      "sha256": "45ba48edc007a511d9efeb5fe90aa9964cff1c0b79766233835568f492af4a39"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/.checksum",
+      "mode": 420,
+      "size": 145,
+      "result": "copied",
+      "copied_size": 145,
+      "sha256": "90f41dc379e87397792e1722eff6598f77d29eab48989f25829f34620e185d10"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/.manifest",
+      "mode": 420,
+      "size": 1876,
+      "result": "copied",
+      "copied_size": 1876,
+      "sha256": "5cf0273f15f9bed57c5b50e707cf9e995ada56f5ffb15cacb4c7369e2c68b388"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/keep.txt",
+      "mode": 420,
+      "size": 0,
+      "result": "copied",
+      "copied_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/contrib/keep.txt",
+      "mode": 420,
+      "size": 0,
+      "result": "copied",
+      "copied_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/contrib/skills/document_deliverables/SKILL.md",
+      "mode": 420,
+      "size": 575,
+      "result": "copied",
+      "copied_size": 575,
+      "sha256": "60b64caf64cb65410d8ab7fa9a4f7db942dde2cc6f96443f8fa558864c43be3e"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/README.md",
+      "mode": 420,
+      "size": 15,
+      "result": "copied",
+      "copied_size": 15,
+      "sha256": "c68343f0d00d128571ef601acd6e9b0704847e10fb5962512868874c5eddcb7d"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/plugin.json",
+      "mode": 420,
+      "size": 131,
+      "result": "copied",
+      "copied_size": 131,
+      "sha256": "376e9002b623b8040310496fd65942a256ffdfd41dbac902146d7485c21510d7"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/assets/logo.svg",
+      "mode": 420,
+      "size": 9427,
+      "result": "copied",
+      "copied_size": 9427,
+      "sha256": "424d3cd0c6765a1d4cf2a7ebcd62bceb7e9ca1cbfa8429696618e708f73cf11a"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/README.md",
+      "mode": 420,
+      "size": 25714,
+      "result": "copied",
+      "copied_size": 25714,
+      "sha256": "4aa9ebf2f2463fde9812b8ee67aad9851a0e27f2b028e5a3a00babe9fd3db2d5"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/app.js",
+      "mode": 420,
+      "size": 162255,
+      "result": "copied",
+      "copied_size": 162255,
+      "sha256": "3f05fc9e8419d3e979c589cfdddbf6c80783852c40f9feb8cb334ec5ecb5037d"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/board_cache.mjs",
+      "mode": 420,
+      "size": 35598,
+      "result": "copied",
+      "copied_size": 35598,
+      "sha256": "d37f15926bc5801af333913f88def587f68e574bd969df3c809fef139d757615"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/channels.mjs",
+      "mode": 420,
+      "size": 10421,
+      "result": "copied",
+      "copied_size": 10421,
+      "sha256": "30d0a8f646ef69fa3e07a16197e95dae9f90bd4002fc2be09ef3f78ab16bfc02"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/gif.js",
+      "mode": 420,
+      "size": 17527,
+      "result": "copied",
+      "copied_size": 17527,
+      "sha256": "ee8000859d39fffd31d97a2b34c309855140b3358cf0860fcee1f9a2f722e26f"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/hive.css",
+      "mode": 420,
+      "size": 44522,
+      "result": "copied",
+      "copied_size": 44522,
+      "sha256": "9c02e9d3e09a55ff26e964abd95a0307012b8c1f44b4e636a8437c5a238fb7ad"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/hive.js",
+      "mode": 420,
+      "size": 112971,
+      "result": "copied",
+      "copied_size": 112971,
+      "sha256": "d690482e37b3074166fc5b7981878d36891d2c717eb2272d97c81c1689b4cb8f"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/index.html",
+      "mode": 420,
+      "size": 17578,
+      "result": "copied",
+      "copied_size": 17578,
+      "sha256": "1b91d4a62ce50203c4a2199fbf4c1dfe131e663cc69a9d8b2f81bdf2d5a9399e"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/main.mjs",
+      "mode": 420,
+      "size": 77022,
+      "result": "copied",
+      "copied_size": 77022,
+      "sha256": "b1e7f71c0bca6643f14c6c984dc4fd665a852a00b6c1f2d3bd2cc9d20d60b926"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/narrator_bootstrap.js",
+      "mode": 420,
+      "size": 6593,
+      "result": "copied",
+      "copied_size": 6593,
+      "sha256": "1a31f8c2f623a0f05eccccc588d9fabb0a6bc088ca77caf3806ce1854c41c4a7"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/package.json",
+      "mode": 420,
+      "size": 117,
+      "result": "copied",
+      "copied_size": 117,
+      "sha256": "3fd619df42459ea6537017d4d0a67a8d1e5ebc889c2bcc82fd151dc893559d34"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/sidecar.json",
+      "mode": 420,
+      "size": 686,
+      "result": "copied",
+      "copied_size": 686,
+      "sha256": "025741e4fcff65af30ef0be5fd823a77387d636827e9582e7ff715242a8c2ca4"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/plugins/swarm/sidecars/swarm_board/styles.css",
+      "mode": 420,
+      "size": 42694,
+      "result": "copied",
+      "copied_size": 42694,
+      "sha256": "d9c85ed05b1237409618c540ea5c6b3f1ebceb654b121a572acc73c5d7c82637"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/agy-customizations/SKILL.md",
+      "mode": 420,
+      "size": 5598,
+      "result": "copied",
+      "copied_size": 5598,
+      "sha256": "1d1811ded3584ec955e925ea8b1347a3434ba6b153e182d3a159aae15fe728ad"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/hooks.md",
+      "mode": 420,
+      "size": 18751,
+      "result": "copied",
+      "copied_size": 18751,
+      "sha256": "4f1570f37b3dd0ce3058ac0bf66ed3f32d247be174be489fe99d0fa639086ad8"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/json_configs.md",
+      "mode": 420,
+      "size": 4904,
+      "result": "copied",
+      "copied_size": 4904,
+      "sha256": "c15221be619c411058179fb1da85195894e33502dd074eba64e6a609572488b6"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/mcp_servers.md",
+      "mode": 420,
+      "size": 3378,
+      "result": "copied",
+      "copied_size": 3378,
+      "sha256": "7e34d5924e3574a60b75e8972d121de6923a3e7b9248c3c95434f26823fe18cf"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/plugins.md",
+      "mode": 420,
+      "size": 4714,
+      "result": "copied",
+      "copied_size": 4714,
+      "sha256": "6dc3064ac51957d0c3ade9aa9fb62f546f0ae64334a7653fab993598b69903a4"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/rules.md",
+      "mode": 420,
+      "size": 1849,
+      "result": "copied",
+      "copied_size": 1849,
+      "sha256": "3e34f2c4f7f3675c2cc84b874ff783442a079bf421c06b612bcee1c6d1608132"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/agy-customizations/docs/skills.md",
+      "mode": 420,
+      "size": 2650,
+      "result": "copied",
+      "copied_size": 2650,
+      "sha256": "c4eba3bc9a8775928704d1b7feede20871b25f8d427c6cd6757b7edd54b3ae60"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/SKILL.md",
+      "mode": 420,
+      "size": 3742,
+      "result": "copied",
+      "copied_size": 3742,
+      "sha256": "dcbd51a203cfaed8c8d057df5c998d6c95382c2f08974e3bfe50174dc719f292"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/app.md",
+      "mode": 420,
+      "size": 3733,
+      "result": "copied",
+      "copied_size": 3733,
+      "sha256": "acf9439be64a95e68dab98b284c060838875d30d9d8ab9d7b925f9523670e81c"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/cli.md",
+      "mode": 420,
+      "size": 1756,
+      "result": "copied",
+      "copied_size": 1756,
+      "sha256": "459434043f736c39c3d8be3ffe5d2a8da695e754373ecc69672044ffc14c29f0"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/ide.md",
+      "mode": 420,
+      "size": 3399,
+      "result": "copied",
+      "copied_size": 3399,
+      "sha256": "e3da87b168f25f229a14a4547d7833e8e49191f1a85346f463c01f886a64693d"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/antigravity_guide/references/sdk.md",
+      "mode": 420,
+      "size": 3130,
+      "result": "copied",
+      "copied_size": 3130,
+      "sha256": "a20587f3cedf7b8c6f7501f71fc7985d76c64007f7581690f68c0ffdc4357560"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/automation/SKILL.md",
+      "mode": 420,
+      "size": 13225,
+      "result": "copied",
+      "copied_size": 13225,
+      "sha256": "371fd9b4171ceb0baad3f9e50ad4d7e5c68d8571334484728bcd784738ef1c99"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/conversations/SKILL.md",
+      "mode": 420,
+      "size": 7559,
+      "result": "copied",
+      "copied_size": 7559,
+      "sha256": "a2c580b26b4d2aa35d33bf1d42da7d33d804c20f5ace2496e8c6fbfd31828178"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/generative_ui/SKILL.md",
+      "mode": 420,
+      "size": 7999,
+      "result": "copied",
+      "copied_size": 7999,
+      "sha256": "850e8f6cfff62c36d4f5bfa34a2c6b463fca123dcea6f1910224692a2c2ab837"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/mcp-app-development/SKILL.md",
+      "mode": 420,
+      "size": 13584,
+      "result": "copied",
+      "copied_size": 13584,
+      "sha256": "bcc11c13d0c27ec58b5c51c5f9e4b9afdce284d8d5a1937f667f8e34052fb8c3"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/migrate-agent-settings/SKILL.md",
+      "mode": 420,
+      "size": 10476,
+      "result": "copied",
+      "copied_size": 10476,
+      "sha256": "179abf9a34f9885d45a02da91388933080cd69a5b960428a037c940936e2bf41"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/migrate-workflows/SKILL.md",
+      "mode": 420,
+      "size": 6039,
+      "result": "copied",
+      "copied_size": 6039,
+      "sha256": "ee8b18d875bba52c024c609f8cbdaf5bbf60396e0f826944c38ce191590cb787"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/native_swarm/SKILL.md",
+      "mode": 420,
+      "size": 20850,
+      "result": "copied",
+      "copied_size": 20850,
+      "sha256": "9193e18e748c351bfee97cabe95bd563f08dcde802670e37eb0b29c73d980032"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/native_swarm/logo.svg",
+      "mode": 420,
+      "size": 9427,
+      "result": "copied",
+      "copied_size": 9427,
+      "sha256": "424d3cd0c6765a1d4cf2a7ebcd62bceb7e9ca1cbfa8429696618e708f73cf11a"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/native_swarm_coordination/SKILL.md",
+      "mode": 420,
+      "size": 24288,
+      "result": "copied",
+      "copied_size": 24288,
+      "sha256": "8a71169b54d82d209f8408f3a1be580085f16b4fe0a892185ec3fb0e5a6ef14c"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/native_swarm_coordination/logo.svg",
+      "mode": 420,
+      "size": 9427,
+      "result": "copied",
+      "copied_size": 9427,
+      "sha256": "424d3cd0c6765a1d4cf2a7ebcd62bceb7e9ca1cbfa8429696618e708f73cf11a"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/native_swarm_sizing/SKILL.md",
+      "mode": 420,
+      "size": 21405,
+      "result": "copied",
+      "copied_size": 21405,
+      "sha256": "ee665e3eeb4ae9609061e43c920fee0c9f5f7f3ea040e072f9227af9a918befa"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/native_swarm_sizing/logo.svg",
+      "mode": 420,
+      "size": 9427,
+      "result": "copied",
+      "copied_size": 9427,
+      "sha256": "424d3cd0c6765a1d4cf2a7ebcd62bceb7e9ca1cbfa8429696618e708f73cf11a"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/permissioned-github/SKILL.md",
+      "mode": 420,
+      "size": 8293,
+      "result": "copied",
+      "copied_size": 8293,
+      "sha256": "5779716732c7a75681aa980c76355ae8b675f881e742b74f93e4be14b4abfc9d"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/plugin/SKILL.md",
+      "mode": 420,
+      "size": 17208,
+      "result": "copied",
+      "copied_size": 17208,
+      "sha256": "61d4b73a11a2c14a88d909454f8fa435b6606b875d28b270b9267f7923866dfe"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/run-workflow/SKILL.md",
+      "mode": 420,
+      "size": 10481,
+      "result": "copied",
+      "copied_size": 10481,
+      "sha256": "716c10c8e748157cba231a5879fabeb47ed257b286ffd1533244021d019f917f"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/swarm_monitor/SKILL.md",
+      "mode": 420,
+      "size": 5897,
+      "result": "copied",
+      "copied_size": 5897,
+      "sha256": "462cd202225cb08e7ee8f3891940de91c44a61021869ed388f46767dda2cdf87"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/swarm_narrator/SKILL.md",
+      "mode": 420,
+      "size": 11674,
+      "result": "copied",
+      "copied_size": 11674,
+      "sha256": "beb1c6b476ca499a2f12eba18c5e15572dea9bbe84b425d0456eddc50498c8a6"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/swarm_pane/SKILL.md",
+      "mode": 420,
+      "size": 2066,
+      "result": "copied",
+      "copied_size": 2066,
+      "sha256": "64d9281a62c2568a54dffb5b446a93e580250611faeeb8fb0482f461e504e361"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/builtin/skills/ui-plugin-navigation/SKILL.md",
+      "mode": 420,
+      "size": 3753,
+      "result": "copied",
+      "copied_size": 3753,
+      "sha256": "b7ca882ae6c76c3f99566a54e4466dd50efcbbae901863f3f18767b63dccdfcf"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/cache/default_project_id.txt",
+      "mode": 420,
+      "size": 19,
+      "result": "copied",
+      "copied_size": 19,
+      "sha256": "31f9f362eeb86456e8dd4a3892f825bbcb090a5e19683e05d5b5847c13e1ee91"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/cache/onboarding.json",
+      "mode": 384,
+      "size": 111,
+      "result": "copied",
+      "copied_size": 111,
+      "sha256": "1aa3e7b17067c259f56b1c7feb17094172729c977d4a7fcbea030f9247c0bbe4"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/implicit/7233f8f3-c57d-4532-99f1-3a5cdb71c4d0.pb",
+      "mode": 420,
+      "size": 293,
+      "result": "copied",
+      "copied_size": 293,
+      "sha256": "48237f7489ec8b18298b1712e734fa97682c4dfa6a64c02bfb3d888e07d34c15"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/antigravity-cli/log/cli-20261209_012057.log",
+      "mode": 420,
+      "size": 16837,
+      "result": "copied",
+      "copied_size": 16837,
+      "sha256": "43406e092908e6c393bf0a1564d441ab4c173a7fe885b00c7da20dd95d8a436f"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/config/.migrated",
+      "mode": 420,
+      "size": 0,
+      "result": "copied",
+      "copied_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/config/config.json",
+      "mode": 384,
+      "size": 65,
+      "result": "copied",
+      "copied_size": 65,
+      "sha256": "7d2ed9f26a1d21f4d6c4f2b085cabd550d50127ca0596ef94b8a0ee24d98ca75"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/config/mcp_config.json",
+      "mode": 420,
+      "size": 0,
+      "result": "copied",
+      "copied_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "native",
+      "path": "home/.gemini/config/projects/default-cli-project.json",
+      "mode": 420,
+      "size": 87,
+      "result": "copied",
+      "copied_size": 87,
+      "sha256": "d3128db8397d3b0e751fa26d3b6290e107a87c24e4280d0f56044382b123cf38"
+    },
+    {
+      "root": "native",
+      "path": "home/.pi/agent/models.json",
+      "mode": 420,
+      "size": 341,
+      "result": "copied",
+      "copied_size": 341,
+      "sha256": "4121cf2cd0f3d170d2c9c9ccf928f46c9a49b48c76a936389b5756193f283029"
+    },
+    {
+      "root": "native",
+      "path": "home/.pi/agent/settings.json",
+      "mode": 420,
+      "size": 54,
+      "result": "copied",
+      "copied_size": 54,
+      "sha256": "c9ae6c181bc328faf2d798462283e8324763dfd802a4097710f39f601cd935c7"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/opencode.json",
+      "mode": 420,
+      "size": 308,
+      "result": "copied",
+      "copied_size": 308,
+      "sha256": "1493b37193e8326ba4810ec150c2354d03a33dcc09cc4b765dab9370563c3eed"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/.agents/git-harness-antigravity-settings.json",
+      "mode": 384,
+      "size": 1546,
+      "result": "copied",
+      "copied_size": 1546,
+      "sha256": "e1e3b8c2e5c832bb63b502bec046d21d57810492f18ca9eff7b68e3beeab166f"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/.agents/hooks.json",
+      "mode": 384,
+      "size": 1555,
+      "result": "copied",
+      "copied_size": 1555,
+      "sha256": "224669c0181a38e5adf4cf0d37b9c1a795efb3272043b5ee5c53392f75d69855"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/.claude/settings.json",
+      "mode": 384,
+      "size": 3141,
+      "result": "copied",
+      "copied_size": 3141,
+      "sha256": "dddef5d58db69815adb0c2f50c28c1827d9b25deef9e761d6456d2158bfd7c6d"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/.codex/hooks.json",
+      "mode": 384,
+      "size": 3151,
+      "result": "copied",
+      "copied_size": 3151,
+      "sha256": "cb1152c7c6b4ffbec14ba0183282a8a2c3b527464217f3403dccf33240199955"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/.opencode/plugins/git-harness/registration.ts",
+      "mode": 384,
+      "size": 14134,
+      "result": "copied",
+      "copied_size": 14134,
+      "sha256": "26057406c93f4e668d6816f1dbb0695cb35b276f89f4efcc521a47e8c8bfcd7b"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/.opencode/plugins/git-harness/tui.ts",
+      "mode": 384,
+      "size": 5617,
+      "result": "copied",
+      "copied_size": 5617,
+      "sha256": "ea0502a64342123cea6c85d414f94020a33bebb99f64548e18809a3eecd2bc11"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/.pi/extensions/git-harness.ts",
+      "mode": 384,
+      "size": 14383,
+      "result": "copied",
+      "copied_size": 14383,
+      "sha256": "111b45e16c4b812b87c19e50237a873858cfa998194b14d83e15ab2594b13a71"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/.sessions/cycle.json",
+      "mode": 384,
+      "size": 212,
+      "result": "copied",
+      "copied_size": 212,
+      "sha256": "6d378b2a7f1f1a8d82dd6015f4a2d540e3c5dd06a9c39888cf777ccfe6bedace"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/.sessions/.cycle.json.runtime/.gitignore",
+      "mode": 384,
+      "size": 2,
+      "result": "copied",
+      "copied_size": 2,
+      "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/.sessions/.cycle.json.runtime/mutation.lock",
+      "mode": 384,
+      "size": 0,
+      "result": "copied",
+      "copied_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/.sessions/.cycle.json.runtime/owners.json",
+      "mode": 384,
+      "size": 5084,
+      "result": "copied",
+      "copied_size": 5084,
+      "sha256": "5983489134b1aed567ea0422f9e4d96daef9a7b2f3e8d2f108dc9018c5a00d31"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/.sessions/.cycle.json.runtime/.launch-lease.json.runtime/.gitignore",
+      "mode": 384,
+      "size": 2,
+      "result": "copied",
+      "copied_size": 2,
+      "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/.sessions/.cycle.json.runtime/.launch-lease.json.runtime/mutation.lock",
+      "mode": 384,
+      "size": 0,
+      "result": "copied",
+      "copied_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/.sessions/.initialize.json.runtime/.gitignore",
+      "mode": 384,
+      "size": 2,
+      "result": "copied",
+      "copied_size": 2,
+      "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/.sessions/.initialize.json.runtime/antigravity-fee8d30efde873074e976b2a8bbf339c30504b024e210d6fa787dd5483253d89.json",
+      "mode": 384,
+      "size": 533,
+      "result": "copied",
+      "copied_size": 533,
+      "sha256": "159200d3a578ad09174d9462ffd65651b65dffb157bdc7dbb56e916e594adda1"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/.sessions/.initialize.json.runtime/mutation.lock",
+      "mode": 384,
+      "size": 0,
+      "result": "copied",
+      "copied_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/.sessions/history/2026-12-09.001.jsonl",
+      "mode": 384,
+      "size": 681,
+      "result": "copied",
+      "copied_size": 681,
+      "sha256": "3d06320530b806253fddc17d76e228af6daa3b853e0eb477fa2ecdf432a2bbf4"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/.sessions/history/index.json",
+      "mode": 384,
+      "size": 3104,
+      "result": "copied",
+      "copied_size": 3104,
+      "sha256": "e387c2ac7fdfc2b060138c3b8aa875ff4eace3d5cffef863b224102afa6bb7f3"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/.sessions/history/.index.json.runtime/.gitignore",
+      "mode": 384,
+      "size": 2,
+      "result": "copied",
+      "copied_size": 2,
+      "sha256": "cdbcae15105d6b781e620813c79c7e868740d4e9cc53ce6f5fcbbc12387adf4b"
+    },
+    {
+      "root": "native",
+      "path": "work/agents/developer/1/.sessions/history/.index.json.runtime/mutation.lock",
+      "mode": 384,
+      "size": 0,
+      "result": "copied",
+      "copied_size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "root": "native",
+      "path": "xdg_runtime_dir/cc-socks/287.sock",
+      "mode": 384,
+      "size": 0,
+      "result": "nonregular_not_read"
+    },
+    {
+      "root": "controlled",
+      "path": "canonical-0.json",
+      "mode": 420,
+      "size": 725,
+      "result": "copied",
+      "copied_size": 725,
+      "sha256": "eeae1ab90ccc86fb6be46d0d24a5469168c5788c9e79c3351af17365e58f53b3"
+    },
+    {
+      "root": "controlled",
+      "path": "native-0.json",
+      "mode": 420,
+      "size": 725,
+      "result": "copied",
+      "copied_size": 725,
+      "sha256": "eeae1ab90ccc86fb6be46d0d24a5469168c5788c9e79c3351af17365e58f53b3"
+    },
+    {
+      "root": "runner",
+      "path": "network.trace",
+      "mode": 420,
+      "size": 20897862,
+      "result": "size_limit_not_read"
+    }
+  ],
+  "copied_bytes": 2082627,
+  "complete_regular_files": false,
+  "atomic_snapshot": false
+}

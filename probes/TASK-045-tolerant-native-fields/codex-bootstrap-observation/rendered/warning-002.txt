@@ -1,0 +1,40 @@
+                                              ⠘⣿⣿⣷ ⠈⠛⢿⣿⣿⣿⠿⠋⠉ ⣠⣴⣿⣿⣿  ⣿⣿⣿⣿⣿⠟⠁
+                                               ⠻⣿⣿⣿⣤⣀ ⠈⠉ ⢀⣤⣶⣿⣿⣿⠿⠟⠁ ⣰⣿⣿⡟⠋⠁
+                                                ⠈⠿⣿⣿⣿⣿⣶⣾⣿⣿⣿⣿⠟⠋⠁  ⣠⣼⣿⣿⡟
+                                                   ⠙⠛⠛⠛⠻⠛⢿⣿⣿⣿⣿⣷⣾⣿⣿⣿⡿⠏
+                                                          ⠈⠙⠛⠿⠿⠿⠿⠛⠉
+
+
+
+
+
+
+
+
+› warning: Codex thread/read: additional native field 'agentNickname'
+                                                                     warning: Codex thread/read: additional native field
+ 'agentRole'del default · /tmp/gh-codex-suite-xlwdn8gc/native/work
+  ← for agenwarning: Codex thread/read: additional native field 'attachedToThreadId'           ⚠ 1 warning · f2 to view
+                                                                                    warning: Codex thread/read: addition
+al native field 'daybreakEnabled'
+                                 warning: Codex thread/read: additional native field 'daybreakProgramPropagationEnrolled
+'
+ warning: Codex thread/read: additional native field 'environments'
+                                                                   warning: Codex thread/read: additional native field '
+extra'
+      warning: Codex thread/read: additional native field 'forkedFromId'
+                                                                        warning: Codex thread/read: additional native fi
+eld 'historyMode'
+                 warning: Codex thread/read: additional native field 'model'
+                                                                            warning: Codex thread/read: additional nativ
+e field 'originator'
+                    warning: Codex thread/read: additional native field 'projectId'
+                                                                                   warning: Codex thread/read: additiona
+l native field 'reasoningEffort'
+                                warning: Codex thread/read: additional native field 'recencyAt'
+                                                                                               warning: Codex thread/rea
+d: additional native field 'section'
+                                    warning: Codex thread/read: additional native field 'sectionEnteredAt'
+                                                                                                          warning: Codex
+ thread/read: additional native field 'threadSource'
+

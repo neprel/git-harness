@@ -1,0 +1,28 @@
+{
+  "local_image": "git-harness-task044-project:local",
+  "local_image_id": "sha256:8c606df10b2c4e135171ea554a43a47be8903b0b050ad1817d6937a199c45543",
+  "local_image_architecture": "arm64",
+  "local_codex": {
+    "version": "0.174.0",
+    "package": "@openai/codex",
+    "platform": "linux",
+    "architecture": "aarch64",
+    "source": "https://registry.npmjs.org/@openai/codex",
+    "executable": "/opt/native/codex/node_modules/@openai/codex-linux-arm64/vendor/aarch64-unknown-linux-musl/bin/codex",
+    "sha256": "33a9518a5c8a23bb9e6706f57dae81db0dd48c2f7defd024edb3e060411806f7",
+    "lock_sha256": "e12f1cb1a6768edc064748832b2fcd55393cae21859a5bec867737e1d3db02c5",
+    "lock_file": "/opt/native/codex/package-lock.json"
+  },
+  "current_ci_artifact": "probes/TASK-045-tolerant-native-fields/hosted-review-48191838550/artifacts/native-codex-1/native-foundation.json",
+  "current_ci_codex": {
+    "version": "0.174.0",
+    "sha256": "3ad531ae35b6619a9a6545d8d337aefb6efe9a63c7595da813a2c1e837944c1f",
+    "lock_sha256": "e12f1cb1a6768edc064748832b2fcd55393cae21859a5bec867737e1d3db02c5",
+    "source": "https://registry.npmjs.org/@openai/codex",
+    "package": "@openai/codex",
+    "platform": "linux",
+    "architecture": "x86_64"
+  },
+  "condition_met": false,
+  "reason": "Only downloaded current-CI Codex foundation pin is Linux x86_64; available local image is Linux aarch64. Version and lock match, platform architecture and executable digest do not. Cannot infer equality from version/lock or TASK044 evidence. No acquisition or Native execution authorized under this mismatch."
+}

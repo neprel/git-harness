@@ -1,0 +1,50 @@
+{
+  "attribute": "case.view.output",
+  "captured_at": "original main finally before original case.view.close",
+  "bytes": 8552,
+  "sha256": "1ba8c71c06d1f1babc71694f86c8b75bd58726dd96cf23b8bec8188fb324a10e",
+  "literal_6n_query_count": 0,
+  "private_6n_query_count": 0,
+  "c1_6n_query_count": 0,
+  "warning_offsets": [
+    0,
+    72,
+    250,
+    322,
+    394,
+    466,
+    538,
+    8449
+  ],
+  "all_codex_warning_offsets": [
+    0,
+    72,
+    250,
+    322,
+    394,
+    466,
+    538,
+    8449
+  ],
+  "first_claude_code_offset": 7085,
+  "first_escape_offset": 610,
+  "buffer_begins_with_codex_warning": true,
+  "model_main": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "model_aux": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "raw_is_rendered_frame": false,
+  "does_not_prove_original_historical_run_query_count_or_native_input_buffer": true
+}

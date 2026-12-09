@@ -1,0 +1,55 @@
+{
+  "utc_now": "2026-12-09T00:45:00.083632+00:00",
+  "run": 48191838550,
+  "head": "3d07a0b30aaa5596bb639ce4098bec5d00a00168",
+  "pending_native": [
+    {
+      "job": "Native macOS all five and one shared cycle",
+      "job_id": 147921427700,
+      "job_status": "in_progress",
+      "job_startedAt": "2026-12-08T23:59:27Z",
+      "job_elapsed_seconds": 2733.1,
+      "current_steps": [
+        {
+          "name": "Run each adapter once and the shared cycle once under private macOS confinement",
+          "number": 5,
+          "startedAt": "2026-12-09T00:02:20Z",
+          "elapsed_seconds": 2560.1
+        }
+      ],
+      "acquisition_steps": [
+        {
+          "name": "Prepare existing renderer and all five latest clients",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-09T00:00:04Z",
+          "completedAt": "2026-12-09T00:02:20Z"
+        }
+      ]
+    },
+    {
+      "job": "Native Linux all five and one shared cycle",
+      "job_id": 147921427889,
+      "job_status": "in_progress",
+      "job_startedAt": "2026-12-08T23:59:27Z",
+      "job_elapsed_seconds": 2733.1,
+      "current_steps": [
+        {
+          "name": "Run each adapter once and the shared cycle once inside offline Docker",
+          "number": 5,
+          "startedAt": "2026-12-09T00:00:27Z",
+          "elapsed_seconds": 2673.1
+        }
+      ],
+      "acquisition_steps": [
+        {
+          "name": "Prepare verified prerequisites and latest clients",
+          "status": "completed",
+          "conclusion": "success",
+          "startedAt": "2026-12-08T23:59:32Z",
+          "completedAt": "2026-12-09T00:00:27Z"
+        }
+      ]
+    }
+  ]
+}

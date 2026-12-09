@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="0.056" timestamp="2026-12-09T03:56:56.844452+03:00" hostname="NLaptop15.local"><testcase classname="probes.TASK-045-tolerant-native-fields.codex-bootstrap-observation.test_observer" name="test_exact_actual_controller_insertion_changes_only_one_call" time="0.020"><failure message="Failed: DID NOT RAISE ValueError">def test_exact_actual_controller_insertion_changes_only_one_call():
+        raw = SOURCE.read_text()
+        modified = MODULE["instrument"](raw)
+        compile(modified, str(SOURCE), "exec")
+        assert modified.replace(MODULE["PREFIX"], "", 1) == raw
+        before, after = ast.parse(raw), ast.parse(modified)
+        added = [n for n in after.body if isinstance(n, ast.Expr) and "task045-observer" in ast.unparse(n)]
+        assert len(added) == 1
+        after.body.remove(added[0])
+        assert ast.dump(after) == ast.dump(before)
+        # Execute the ACTUAL inserted statement, with a harmless ordinary namespace.
+        calls = []
+        fake = SimpleNamespace(run_path=lambda path: {"install": lambda value: calls.append((path, value))})
+        ns = {"runpy": fake}
+        exec(MODULE["PREFIX"], ns)
+        assert calls == [("/opt/task045-observer.py", ns)]
+&gt;       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+../probes/TASK-045-tolerant-native-fields/codex-bootstrap-observation/test_observer.py:60: Failed</failure></testcase><testcase classname="probes.TASK-045-tolerant-native-fields.codex-bootstrap-observation.test_observer" name="test_actual_wrapper_preserves_return_and_original_input" time="0.003" /><testcase classname="probes.TASK-045-tolerant-native-fields.codex-bootstrap-observation.test_observer" name="test_actual_wrapper_reraises_same_error_after_current_capture" time="0.001" /><testcase classname="probes.TASK-045-tolerant-native-fields.codex-bootstrap-observation.test_observer" name="test_before_cleanup_export_survives_later_cleanup_and_event_bound" time="0.002" /><testcase classname="probes.TASK-045-tolerant-native-fields.codex-bootstrap-observation.test_observer" name="test_diagnostic_write_failure_cannot_change_return_or_original_error" time="0.000" /></testsuite></testsuites>
