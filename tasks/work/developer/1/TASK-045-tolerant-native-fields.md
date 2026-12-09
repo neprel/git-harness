@@ -965,3 +965,62 @@ No reviewersource/index/Native/fullsuite/CI.
 [Exact verdict and independent transport evidence](../../../../probes/TASK-045-tolerant-native-fields/reviewer-pane-query-diagnostic/ASSESSMENT.md).
 
 Manager/1 next pane-query diagnostic hostedCI authorized: exact83cb56e4/source43932874a0d/final5398P+241worker+133reviewer has no blockers. Existing controlled query/caller survives saved row before conversion/track and actual failure JSON/stdout after private cleanup; oldactualbadquery/caller stillunproved. No product112/readiness/exception/PIDadoption/guard/budget/workflow changes or historicalrootcauseclaim. Previous same5d firstsuccess+repeat2nativefixturePIDparse failures notstablefullseries. Manager commits concise task coordination+independentreview record only, preservesallpendingraworiginals locally for consolidatedfinalreview. On successful metadata commit authorize one normalfastforwardmainpush to existinglatest13gates/bothlogs; no duplicate dispatch/nativeowner/Release/tag/publication. Reviewer solewatch afteractualrun, taskwork until actualcause/stablegates/formalreview.
+
+Manager/1 actual pane-query diagnostic CI48340364959 queued: normalmainpush5d41947f→17387488d04aeeae3b64d3532c8a8ed4b82d2177 succeeded after conciseapproval metadata; exactpushheadconfirmed https://github.com/neprel/git-harness/actions/runs/48340364959 . Source439reviewed83cb56e4/map32874a0d, product112unchanged67/def9. Reviewer sole standard watcher; if tmux parse recurs inspect actualsafequeryfields/raw/caller+currenterror before any metadata-cause claim. Preserve original13gates/bothactualcyclelogs/latestprovenance, preciseAPIstatus and actual stack. No source/push/duplicate dispatch/Release/ownerNative whileactive. Taskwork and stability pending, no historicalrootcause assertion.
+
+
+## Independent pane-diagnostic hosted review — CI 48340364959 / reviewer/1
+
+PASS thisexactrun: actualfinalAPIcompletedSUCCESS/all13jobs/exact17387488,
+solewatch94280CLOSEDexit0/noactivewatch.439Git+disk83cb/map32874a0d/LICENSEverified.
+All12bundles22originalJSON0F/Eskip/nativeexit0; bothOSall5+cycleP/MacClaude3P
+ordinary/imported/Channels+originaltimeroracle. No panePIDfailure inthisrun;
+newfailure-onlyquery/caller nothostedfailureexercised/localtransportreviewreused.
+Historical483254 badquery/caller/processstate/metadatarelationshipUNPROVED,
+timer5cause/admission/cancelledinnerunknownsretain scopes. PortableLinux5386each/
+Mac5398each/branch85.7596052–85.812478%. BOTHactualcyclelogs captured24276B/
+source+textSHA20ea/redactedfalse/336lines44distinct independentlyinspected:
+expectedfiveadapter/privacy/projectionwarnings/noerrors/traceback/escapes.
+Actualclients0.175.0/2.1.337/2.5.0/1.8.0/1.5.27; ALLexportedpins/client/Nodehashes
+unchanged483221. FIRSTcompletehostedsuccesscurrent83cbcandidate only; stable
+fullseries/formalreviewpending, taskwork. No reviewersource/index/Native/CIretry.
+[Exact verdict and complete original evidence](../../../../probes/TASK-045-tolerant-native-fields/hosted-review-48340364959/ASSESSMENT.md).
+
+Manager/1 exactcurrent83cb stability repeat authorized after reviewer48340364959 PASS13/13/22JSON, bothOSall5/cycle/actualdiagnostics and Macordinary/imported/Channels3P. ONEexistingCI workflow_dispatch SAMEremotehead17387488d04aeeae3b64d3532c8a8ed4b82d2177/source43983cb32874a0d, priorwatch closed. No source/metadata push/newtest/timeout/guard/clientpin/workflow change. HistoricalfailedPIDquery/caller stillunproved; passingrun cannot reconstructfailure. Owner requested2–3successes, current firstsuccess notstablepair. Reviewer solewatch afteractualrun, taskwork untilrepeat+formalacceptance; no Release/publication.
+
+Manager/1 actualcurrent83cb same-code repeat48344634119 queued: workflow_dispatch exacthead17387488d04aeeae3b64d3532c8a8ed4b82d2177 verified https://github.com/neprel/git-harness/actions/runs/48344634119 . Secondsamecandidate afterfirstgreen48340364959; reviewer sole standardwatch, developer source/native/index/push hold. No duplicate dispatch/metadata push/newtimeout/newtest/Release. Taskwork untilactualrepeat and formalacceptance; prioroldfailures remainexactscoped/historypreserved.
+
+Manager/1 repeat48344634119 firstactualMacNative failure APIverified/notcancel: ClaudeChannels3tests1F2P, AssertionError run993→core539 expected0actual5, commandkind2/operation3, Main1/reject0, cachedwaitline992/stagechannel_wait and emptyhelpercapture are observations not cause. Ordinary/imported passed/no panePIDparse failure; otherMac4/cycle and allportable pass; LinuxNative stillactive/solewatch43737. Exactcommand and readable slug/reason pending original report/source/log classification. Do not substitute old timer5/metadata-cause or infer failureonly fromnumericexit. Reviewer extracts actualtext fields and final qualification; developer holds source/native/index/push/retry pending precise facts. Stablefullpair unconfirmed.
+
+Manager/1 busy/idle observation fragility confirmed by source: after main-held marker, run993 executes ONE core(check --json) with implicit expected0 before testingbusy; after reply it similarly calls core expected0 inside an idle predicate. Existing wait_ready already validates exact originaldescriptor/native identity, permits documented unknown5/offline3 while observing and accepts only availableTrue/idle0. Main-held signals provider receipt, not an atomic guarantee of concurrent native probe publication; exact historical unknown guard is unproved. Authorize minimal reuse of EXISTING wait_ready/wait loop for explicit busy target after main-held and idle afterreply (defaultstartupidle unchanged), preserving exact targetstatus+availableTrue, owner/descriptor/foreground/terminal-helper/mock-marker guards and all Main/admission/input/history/exit assertions. No new loop/thread/deadline/sleep/retry of messages/timers, product guard/budget/default/workflow changes. Focused ordinary unknown→busy and unknown→idle transition controls, no input before target, original badidentity/terminalerror cases; compare original singlecheck falsefailure deterministically. Limit existing controller/readiness-test scope; finalchecks/exactreview before futureCI. This corrects a demonstrated snapshot-assumption defect without claiming the historical underlyingunknown cause is fixed.
+
+
+Developer/1 authorized2pathChannelsreadiness reuse finalized: wait_ready expected_status defaultidle unchangedstartup; aftermain-held requireavailableTrue/busy, afterreply requireavailableTrue/idle. Sameexistingloop/pump/helper/mock/exactoriginalidentity beforeafter; no newloop/deadline/sleep/input/timerretry/product/default/guard/workflow. Existingstrictinvalididentity/error checks preserved bothtargets.209focusedP10.95s; final5420P/18Native deselected/77warnings131.09s,0F/E/skip,total90.99%,branch85.77722946774762%. Ruff345/map/collect18/whitespaceP.439manifest777e2a1e/exact2inventoryfd64963e/patch5ad04861 verifieddisk; other437/product112/LICENSE/indexpreserved. Exactwindow/review pending; noNative/CI/push. Historicalunknown guardcause unproved/stabilityunconfirmed. [Final evidence](../../../../probes/TASK-045-tolerant-native-fields/channel-state-readiness-implementation/RESULTS.md).
+
+Manager/1 channel-state SOURCE-only index window granted: exact2 controller/readiness-test paths inventoryfd64963e/tested439777e2a1e/patch5ad04861, final5420P/209focused. Verified439disk/indexempty, product112/other437 unchanged83cb. Only existing wait_ready exacttarget reuse forbusy/idle with startupdefaultidle; no newloop/deadline/input/retry/guard change. Stage only those2 paths, verify staged/result names+hashes, source-onlycommit/439Git-diskmatch/releasewindow. No task/probe/product/spec/workflow/owner staging or Native/push/CI. Independent exactreview follows; historicalunknown guardcause remainsunproved.
+
+Manager/1 exact channel-state review assignment:a6915e06c749ab485ae28f69ef3bb36d2ef4b4fa/tested439777e2a1e/exact2fd64963e, final5420P+209focused. Review channel-state-readiness-implementation REVIEW/RESULTS/receipt/diff: same existing wait_ready parameterized exacttargetbusy/idle, startupidle unchanged; original same-registration/native/foreground validation, unknown5/offline3/knownavailable0 response consistency, mockmarker/finalhelpertag and exactavailableTrue target preserved. BeforeBUSYmessage no extra input/timer/message retries, heldprovider/Main/history/exit criteria unchanged. Unknown/opposite/waiting not accepted as target; postreplyidle same helper, no new loop/deadline/sleep/product/budget/workflow change. Focused ordinary transition+oldinstantfalsefailure/identity/terminalerror controls, reuse fullworker/unaffectedreviews; no broad fullsuite/Native. Current old483446 workflow may remain active solely Linux, reviewer continues solewatch; record actualterminal status before newpush, not inferred time cause. Metadata consolidated later, no freeze delay.
+
+
+## Independent Channels exact-state wait review — reviewer/1
+
+NO BLOCKING LOCAL FINDING/READY nextmanagerCI aftercurrentrundisposition, notclosure/
+historicalunknownguardproof. Exacta6915e06/tested439777e2a1e/exact2paths Git+disk/
+LICENSEverified; other437/product112/workflow/defaults/budgets/panediag unchanged.
+IndependentAST wait_ready guardsbodyidentical aftertargetparameter/defaultidle/
+membershipassert/comparison. Samewait/remaining/mock/finalhelper/pump; exactoriginal
+descriptor+selectedruntime+livingTUI before/aftercheck, strictJSONidentity/mapping/
+stderr/errors. Unknown5/offline3/opposite/waiting neveraccepttarget. Replacesonly
+2instantchecksites withactualMAINheld→busy andrenderedreply→idle; startupidle/
+message5/BUSY3/timer/history/owner/terminal assertions unchanged. No newloop/
+deadline/sleep/input/retry/productguardchange. Independent76P0.37s transitions+
+oldfalsefailure/identity/errorguards; original5420XML0F/Eskip/branch85.7772295
+verified; worker209focusedtoolreceipt reused/noinventedXML. Actual483446 reason/
+unknowncauseUNPROVED; snapshotassumptioncorrectionnotcauseproof. Beforeverdict
+API483446 stillin_progress/LinuxNativeSTEP5active/MacNativeFAIL/allother11P,
+SOLEwatch43737 retained. No newCI/cancel/Native/source/index/fullsuite; taskwork.
+[Exact verdict and current-run evidence](../../../../probes/TASK-045-tolerant-native-fields/reviewer-channel-state-readiness/ASSESSMENT.md).
+
+Manager/1 old CI48344634119 cancellation disposition after exacta691/777e2a1e independentreview accepted: actualMacChannels failed its invalid instantcheck expected0 whiledocumentedunknown5, reviewer currentAPI stillLinuxstep5active/other11P. Cancel remaining oldcandidate to move to reviewed reuse-of-existing state waiter; basis is confirmed false-negative fixture assumption and accepted correction, NOT elapsed time or an inferred Linux failure. Preserve actualcompletedMacfailure/otherpasses and mark remaining cancellation explicitly, no successfulLinuxclaim. Reviewer soleoldwatch collects terminalAPI/artifacts. Manager nextnormalpush only after oldterminalconfirmation; no product/guard/time-budget change or historicalunknowncauseclaim.
+
+Manager/1 next channel-state hostedCI coordination authorized after independenta6915e06/source439777e2a1e accepted, final5420P/209worker/76reviewer. Reuse existing exactstatus waiter forbusy+idle, all ownership/foreground/mock/helper/error/history/input criteria preserved; no new loop/deadline/sleep/retry/productchange. Source439 verifiedGit/disk. Manager commits concise task+reviewassessment metadata only; all pendingraworiginals remainintactlocally for consolidatedreview. Normalfastforwardmainpush to existinglatest13gates allowed ONLYafter actualold483446 terminal confirmation following managerknownbadfixture cancellation. No duplicate dispatch/Release/tag/publication/ownerNative. Reviewer solewatch afteractualnewrun, taskwork until actualcorrection/stability/formalacceptance; no historicalunderlyingunknowncause assertion.
