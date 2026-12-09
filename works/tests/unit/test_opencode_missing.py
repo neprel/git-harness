@@ -200,7 +200,12 @@ def test_import_context_probe_preserves_actual_activity_after_row_absence(monkey
         )
         monkeypatch.setattr(origin, "connect", lambda *args, **kw: (client, "actual-backend"))
         monkeypatch.setattr(origin, "recheck", lambda *args: None)
-        assert witness.WitnessAdapter().probe(ProbeRequest(native, 1)).available is busy
+        assert (
+            witness.WitnessAdapter()
+            .probe(ProbeRequest(native, duration(DEFAULTS.timeout)))
+            .available
+            is busy
+        )
 
 
 def test_absent_error_is_size_bounded(monkeypatch):
