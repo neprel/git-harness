@@ -1,0 +1,9 @@
+{
+  "jobs_success": 12,
+  "pending_job": "Native macOS all five and one shared cycle",
+  "pending_job_id": 148100949720,
+  "pending_step": 5,
+  "artifact_jsons_downloaded": 16,
+  "first_actual_failed_step": null,
+  "watcher_session": 21717
+}

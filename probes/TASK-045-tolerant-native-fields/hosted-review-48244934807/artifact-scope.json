@@ -1,0 +1,10 @@
+{
+  "workflow": ".github/workflows/ci.yml at head d144fd866cc65f852a05062ca73000e92110a8b0",
+  "upload_paths": [
+    "works/reports/*.json",
+    "works/reports/macos-native-acceptance-*.json"
+  ],
+  "actual_product_diagnostic_files": "Not included as standalone paths by current workflow; availability via report content not yet observed",
+  "watcher": "gh run watch session21717, active",
+  "source_files_verified": 439
+}

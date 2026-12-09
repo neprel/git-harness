@@ -1,0 +1,74 @@
+[
+  {
+    "path": "artifacts/portable-macos-15-intel-3.11-1/portable.json",
+    "sha256": "ac7f89ff128b6d73545f77c2dda0bdcdcd435fb44d75968dd3a6f9288d5f982a",
+    "report": {
+      "tests": 5286,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.75960521677828,
+      "commit": "d144fd866cc65f852a05062ca73000e92110a8b0"
+    }
+  },
+  {
+    "path": "artifacts/portable-macos-15-intel-3.12-1/portable.json",
+    "sha256": "ac7f89ff128b6d73545f77c2dda0bdcdcd435fb44d75968dd3a6f9288d5f982a",
+    "report": {
+      "tests": 5286,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.75960521677828,
+      "commit": "d144fd866cc65f852a05062ca73000e92110a8b0"
+    }
+  },
+  {
+    "path": "artifacts/portable-macos-15-intel-3.13-1/portable.json",
+    "sha256": "c8bd165ac0b1b9a532998c57c3b4fb90228ef1341605954ee17f4445fd544e05",
+    "report": {
+      "tests": 5286,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.77722946774762,
+      "commit": "d144fd866cc65f852a05062ca73000e92110a8b0"
+    }
+  },
+  {
+    "path": "artifacts/portable-ubuntu-latest-3.11-1/portable.json",
+    "sha256": "a568eb3582f77a9d86c44d4b005acc0a2ca23715fc566b2812030e0ece6d414c",
+    "report": {
+      "tests": 5274,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.79485371871695,
+      "commit": "d144fd866cc65f852a05062ca73000e92110a8b0"
+    }
+  },
+  {
+    "path": "artifacts/portable-ubuntu-latest-3.12-1/portable.json",
+    "sha256": "a568eb3582f77a9d86c44d4b005acc0a2ca23715fc566b2812030e0ece6d414c",
+    "report": {
+      "tests": 5274,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.79485371871695,
+      "commit": "d144fd866cc65f852a05062ca73000e92110a8b0"
+    }
+  },
+  {
+    "path": "artifacts/portable-ubuntu-latest-3.13-1/portable.json",
+    "sha256": "ced7b3845ea07b8a1807d178645f43117a594291470e35054517ce2b123193f3",
+    "report": {
+      "tests": 5274,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.81247796968628,
+      "commit": "d144fd866cc65f852a05062ca73000e92110a8b0"
+    }
+  }
+]
