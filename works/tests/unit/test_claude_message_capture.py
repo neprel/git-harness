@@ -3,11 +3,14 @@
 import os
 import subprocess
 import sys
+from dataclasses import replace
 from types import SimpleNamespace
 from unittest.mock import Mock
 
 import pytest
 
+from git_harness.processes import ProcessIdentity
+from git_harness.session import NativeSession, RuntimeOwner
 from tests.native.claude import controller, import_controller
 
 
@@ -146,3 +149,157 @@ def test_native_command_waits_for_input_echo_and_never_enters_after_terminal_end
     assert writes == [("type-native-command", "-l", "/exit")] + (
         [] if ends else [("submit-native-command", "Enter")]
     )
+
+
+@pytest.fixture
+def positive_message(tmp_path, monkeypatch):
+    owner = RuntimeOwner("original-agent", ProcessIdentity(101, 1), "original-runtime")
+    native = NativeSession(
+        "claude",
+        "original-sid",
+        tmp_path,
+        {"tmux_socket": "/controlled/socket", "tmux_pane_id": "%0"},
+        owner=owner,
+    )
+    identity = {"descriptor": {"agent_id": owner.agent_id}, "native": native, "alive": True}
+    case = controller.Scenario.__new__(controller.Scenario)
+    case.target, case.state = SimpleNamespace(path=tmp_path / "target"), {"cli": []}
+    case.remaining = Mock(return_value=1)
+    case.screen = Mock(return_value={"fields": ["1", "0"], "text": "controlled"})
+    case.view = Mock(
+        return_value=(native, SimpleNamespace(available=True, status="idle", safe_terminal=True))
+    )
+    monkeypatch.setattr(controller, "read_registration", lambda _: identity["descriptor"].copy())
+    monkeypatch.setattr(
+        controller, "registered_owner", lambda *_: (identity["native"].owner, identity["alive"])
+    )
+    monkeypatch.setattr(controller, "native_session", lambda *_: identity["native"])
+    monkeypatch.setattr(controller.time, "sleep", lambda _: None)
+    calls, replies = [], []
+
+    def cli(*args):
+        calls.append(args)
+        code, transport, reason, change = replies.pop(0)
+        result = subprocess.CompletedProcess(
+            [],
+            code,
+            "tmux accepted" if code == 0 else "",
+            "" if code == 0 else f"deferred: {case.target.path} via {transport}: {reason}\n",
+        )
+        case.state["cli"].append(
+            dict(argv=args, exit=code, stdout=result.stdout, stderr=result.stderr)
+        )
+        if change:
+            change()
+        if code:
+            raise RuntimeError("actual common CLI result differs")
+        return result
+
+    case.cli = cli
+    return SimpleNamespace(
+        case=case, native=native, identity=identity, calls=calls, replies=replies
+    )
+
+
+def test_positive_definite_pre_paste_refusal_waits_then_accepts_once(positive_message):
+    fixture = positive_message
+    fixture.replies.extend(
+        [(3, "tmux", "pane or input state changed", None), (0, None, None, None)]
+    )
+    result = fixture.case.message_when_ready(fixture.native, "PAYLOAD")
+    assert result.returncode == 0 and fixture.calls == [("message", "PAYLOAD")] * 2
+    assert fixture.case.view.call_count == fixture.case.screen.call_count == 2
+    assert not fixture.replies
+
+
+def test_positive_does_not_send_until_fresh_exact_idle(positive_message):
+    fixture = positive_message
+    fixture.replies.append((0, None, None, None))
+    states = [(None, "unknown", False), (True, "busy", False), (True, "idle", True)]
+
+    def view():
+        assert fixture.calls == []
+        available, status, safe = states.pop(0)
+        return fixture.native, SimpleNamespace(
+            available=available, status=status, safe_terminal=safe
+        )
+
+    fixture.case.view.side_effect = view
+    assert fixture.case.message_when_ready(fixture.native, "PAYLOAD").returncode == 0
+    assert fixture.calls == [("message", "PAYLOAD")] and not states
+
+
+@pytest.mark.parametrize(
+    "code,transport,reason",
+    [
+        (5, "tmux", "pane or input state changed"),
+        (3, "native", "pane or input state changed"),
+        (3, "tmux", "text pasted; submission unverified"),
+        (3, "tmux", "pane or input state changed\nEXTRA"),
+        (1, "tmux", "pane or input state changed"),
+    ],
+)
+def test_other_outcome_never_retries_positive_message(positive_message, code, transport, reason):
+    fixture = positive_message
+    fixture.replies.append((code, transport, reason, None))
+    with pytest.raises(RuntimeError):
+        fixture.case.message_when_ready(fixture.native, "PAYLOAD")
+    assert fixture.calls == [("message", "PAYLOAD")]
+
+
+@pytest.mark.parametrize("field", ["descriptor", "owner", "sid", "pid", "enrollment", "endpoint"])
+@pytest.mark.parametrize("accepted", [False, True])
+def test_runtime_change_after_attempt_never_adopts_or_retries(positive_message, field, accepted):
+    fixture = positive_message
+
+    def change():
+        if field == "descriptor":
+            fixture.identity["descriptor"]["changed"] = True
+        elif field == "owner":
+            fixture.identity["native"] = replace(
+                fixture.native, owner=replace(fixture.native.owner, runtime_id="changed")
+            )
+        elif field == "sid":
+            fixture.identity["native"] = replace(fixture.native, session_id="changed")
+        elif field == "pid":
+            fixture.identity["native"] = replace(
+                fixture.native, owner=replace(fixture.native.owner, process=ProcessIdentity(102, 2))
+            )
+        elif field == "enrollment":
+            fixture.identity["native"] = replace(fixture.native, enrollment=object())
+        else:
+            fixture.identity["native"] = replace(fixture.native, endpoints={"tmux_pane_id": "%1"})
+
+    fixture.replies.append((0 if accepted else 3, "tmux", "pane or input state changed", change))
+    with pytest.raises(AssertionError):
+        fixture.case.message_when_ready(fixture.native, "PAYLOAD")
+    assert fixture.calls == [("message", "PAYLOAD")]
+
+
+def test_stale_deferral_record_does_not_authorize_retry(positive_message):
+    fixture = positive_message
+    fixture.case.state["cli"].append(
+        dict(
+            argv=("message", "PAYLOAD"),
+            exit=3,
+            stdout="",
+            stderr=f"deferred: {fixture.case.target.path} via tmux: pane or input state changed\n",
+        )
+    )
+    fixture.case.cli = Mock(side_effect=RuntimeError("no newly captured CLI result"))
+    with pytest.raises(RuntimeError):
+        fixture.case.message_when_ready(fixture.native, "PAYLOAD")
+    assert fixture.case.cli.call_count == 1
+
+
+def test_native_end_or_changed_owner_before_positive_attempt_sends_nothing(positive_message):
+    fixture = positive_message
+    fixture.case.screen.return_value["fields"][1] = "1"
+    with pytest.raises(RuntimeError, match="ended"):
+        fixture.case.message_when_ready(fixture.native, "PAYLOAD")
+    assert fixture.calls == []
+    fixture.case.screen.return_value["fields"][1] = "0"
+    fixture.identity["alive"] = False
+    with pytest.raises(AssertionError):
+        fixture.case.message_when_ready(fixture.native, "PAYLOAD")
+    assert fixture.calls == []

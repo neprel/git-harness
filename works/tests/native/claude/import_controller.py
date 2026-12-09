@@ -149,7 +149,7 @@ class ImportedScenario(base.Scenario):
         }
         assert activity.available is not False
         self.state["import_owner_label"] = owned.owner.agent_id
-        self.cli("message", PAYLOAD)
+        self.message_when_ready(owned, PAYLOAD)
         (self.output / "allow-response").touch()
         while FIXED not in self.screen()["text"]:
             self.remaining(1)

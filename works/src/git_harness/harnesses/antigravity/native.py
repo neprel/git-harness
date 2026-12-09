@@ -446,18 +446,22 @@ def _redact(text, environment):
 
 
 def _run(argv, environment, cwd, budget):
-    budget.remaining()
-    process = subprocess.Popen(
-        argv,
-        env=environment,
-        cwd=cwd,
-        stdin=subprocess.DEVNULL,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        start_new_session=True,
-    )
+    try:
+        budget.remaining()
+        process = subprocess.Popen(
+            argv,
+            env=environment,
+            cwd=cwd,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            start_new_session=True,
+        )
+    except (OSError, ValueError, GitHarnessError):
+        return Result(False, False, error="native client could not start")
     buffers = {"stdout": bytearray(), "stderr": bytearray()}
     complete = False
+    cleanup_failed = False
     try:
         with selectors.DefaultSelector() as selector:
             selector.register(process.stdout, selectors.EVENT_READ, "stdout")
@@ -477,14 +481,26 @@ def _run(argv, environment, cwd, budget):
             process.wait(timeout=budget.remaining())
             complete = True
     except (TimeoutError, subprocess.TimeoutExpired, GitHarnessError, ValueError, OSError):
-        pass
+        complete = False
     finally:
         # Descendants can keep the pipes open after the group leader exits.
-        with contextlib.suppress(ProcessLookupError):
+        try:
             os.killpg(process.pid, signal.SIGKILL)
-        process.wait(timeout=0.5)
-        process.stdout.close()
-        process.stderr.close()
+        except ProcessLookupError:
+            pass
+        except (OSError, ValueError, GitHarnessError):
+            cleanup_failed = True
+        try:
+            process.wait(timeout=0.5)
+        except (OSError, ValueError, GitHarnessError, subprocess.TimeoutExpired):
+            cleanup_failed = True
+        for stream in (process.stdout, process.stderr):
+            try:
+                stream.close()
+            except (OSError, ValueError, GitHarnessError):
+                cleanup_failed = True
+    if cleanup_failed:
+        return Result(True, False, process.returncode, error="native client cleanup unconfirmed")
     if not complete:
         return Result(True, False, process.returncode, error="native reply incomplete")
     try:
@@ -570,7 +586,7 @@ def invoke(
     try:
         result = _run(argv, environment, native.launch_directory, budget)
     except (OSError, ValueError, GitHarnessError):
-        return Result(False, False, error="native client could not start")
+        return Result(True, False, error="native reply incomplete")
     except subprocess.TimeoutExpired:
         return Result(True, False, error="native client cleanup unconfirmed")
     try:

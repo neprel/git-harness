@@ -985,6 +985,49 @@ class Scenario:
                 return row
             time.sleep(0.05)
 
+    def message_when_ready(self, native, text):
+        descriptor = read_registration(self.target)
+        assert native.owner is not None and descriptor["agent_id"] == native.owner.agent_id
+        accepted = None
+
+        def same_runtime():
+            current = read_registration(self.target)
+            owner, alive = registered_owner(self.target, current)
+            assert current == descriptor and owner == native.owner and alive is True
+            assert native_session(self.target, current, owner) == native
+
+        def attempt(_row):
+            nonlocal accepted
+            self.remaining(1)
+            same_runtime()
+            current, state = self.view()
+            assert current == native
+            same_runtime()
+            if not (state.available is True and state.status == "idle" and state.safe_terminal):
+                return False
+            count = len(self.state["cli"])
+            try:
+                result = self.cli("message", text)
+            except RuntimeError:
+                same_runtime()
+                if len(self.state["cli"]) == count + 1 and self.state["cli"][-1] == {
+                    "argv": ("message", text),
+                    "exit": 3,
+                    "stdout": "",
+                    "stderr": (
+                        f"deferred: {self.target.path} via tmux: pane or input state changed\n"
+                    ),
+                }:
+                    return False
+                raise
+            assert result.returncode == 0
+            same_runtime()
+            accepted = result
+            return True
+
+        self.wait_screen(attempt)
+        return accepted
+
     def native_command(self, text):
         self.wait_empty()
         self.keys("type-native-command", "-l", text)
@@ -1042,7 +1085,7 @@ class Scenario:
         assert UNSENT in self.screen()["text"]
         self.keys("clear-observed-unsent-marker", "C-c")
         self.wait_empty()
-        result = self.cli("message", PAYLOAD)
+        result = self.message_when_ready(first, PAYLOAD)
         assert "tmux" in result.stdout
         while not (self.output / "main-seen").exists():
             self.remaining(1)

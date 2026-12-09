@@ -883,3 +883,126 @@ def test_label_resolution_never_chooses_ambiguous_disabled_or_alias_model(varian
         raw += catalog_entry("Selected Label", 888)
     with pytest.raises((ValueError, GitHarnessError)):
         native._catalog_config(raw, "Selected Label")
+
+
+@pytest.mark.parametrize(
+    "fault", ["setup", "read", "selector-close", "kill", "wait", "wait-timeout", "stdout", "stderr"]
+)
+def test_postspawn_failure_keeps_uncertainty_and_attempts_all_cleanup(current, monkeypatch, fault):
+    import contextlib
+
+    from git_harness.delivery import DeliveryStatus
+    from git_harness.harnesses.antigravity import delivery
+
+    session, _, _, _, _ = current
+    original_popen, original_read, original_kill = subprocess.Popen, os.read, os.killpg
+    children, closes, waits, kills = [], [], [], []
+
+    class Pipe:
+        def __init__(self, stream, name):
+            self.stream, self.name = stream, name
+
+        def __getattr__(self, name):
+            return getattr(self.stream, name)
+
+        def close(self):
+            closes.append(self.name)
+            self.stream.close()
+            if fault == self.name:
+                raise ValueError("PRIVATE pipe close failure")
+
+    def popen(argv, **kwargs):
+        child = original_popen(
+            [sys.executable, "-I", "-B", "-c", "print('{\"response\":{}}')"], **kwargs
+        )
+        children.append(child)
+        original_wait = child.wait
+
+        def wait(timeout=None):
+            status = original_wait(timeout=timeout)
+            waits.append(timeout)
+            if fault == "wait" and timeout == 0.5:
+                raise OSError("PRIVATE failure after real owned reap")
+            if fault == "wait-timeout" and timeout == 0.5:
+                raise subprocess.TimeoutExpired(["controlled"], 0.5)
+            return status
+
+        child.wait = wait
+        child.stdout, child.stderr = Pipe(child.stdout, "stdout"), Pipe(child.stderr, "stderr")
+        return child
+
+    def kill(pid, sig):
+        assert pid == children[0].pid
+        kills.append(pid)
+        with contextlib.suppress(ProcessLookupError):
+            original_kill(pid, sig)
+        if fault == "kill":
+            raise OSError("PRIVATE failure after owned group signal")
+
+    def read(fd, size):
+        if fault == "read" and children and fd == children[0].stdout.fileno():
+            raise OSError("PRIVATE pipe read failure")
+        return original_read(fd, size)
+
+    def selector():
+        raise OSError("PRIVATE selector setup failure")
+
+    monkeypatch.setattr(
+        native, "subprocess", SimpleNamespace(**dict(vars(subprocess), Popen=popen))
+    )
+    monkeypatch.setattr(native, "os", SimpleNamespace(**dict(vars(os), read=read, killpg=kill)))
+    if fault == "setup":
+        monkeypatch.setattr(
+            native, "selectors", SimpleNamespace(**dict(vars(selectors), DefaultSelector=selector))
+        )
+    if fault == "selector-close":
+        original_selector = native.selectors.DefaultSelector
+
+        class ClosingSelector(original_selector):
+            def close(self):
+                super().close()
+                raise OSError("PRIVATE selector close failure")
+
+        monkeypatch.setattr(
+            native,
+            "selectors",
+            SimpleNamespace(**dict(vars(selectors), DefaultSelector=ClosingSelector)),
+        )
+    result = native.invoke(session, "get-conversation-metadata", 15)
+    assert len(children) == 1 and children[0].poll() is not None
+    assert result.started and not result.complete and not result.ok
+    assert result.error == (
+        "native reply incomplete"
+        if fault in {"setup", "read", "selector-close"}
+        else "native client cleanup unconfirmed"
+    )
+    assert len(kills) == 1 and waits.count(0.5) == 1 and closes == ["stdout", "stderr"]
+    assert children[0].stdout.closed and children[0].stderr.closed
+    assert "PRIVATE" not in result.error
+    monkeypatch.setattr(native, "invoke", lambda *args, **kwargs: result)
+    translated = delivery.send(
+        SimpleNamespace(
+            session=session, message="CONTROLLED", expected_owner=session.owner, timeout=15
+        )
+    )
+    assert translated.status == DeliveryStatus.UNCERTAIN
+    assert len(children) == 1  # No retry/fallback invocation.
+
+
+@pytest.mark.parametrize("kind", [OSError, ValueError, GitHarnessError])
+def test_genuine_popen_failure_remains_not_started(current, monkeypatch, kind):
+    session, _, _, _, _ = current
+    attempts = []
+
+    def popen(*args, **kwargs):
+        attempts.append(True)
+        if kind is GitHarnessError:
+            raise kind("controlled", "PRIVATE spawn failure")
+        raise kind("PRIVATE spawn failure")
+
+    monkeypatch.setattr(
+        native, "subprocess", SimpleNamespace(**dict(vars(subprocess), Popen=popen))
+    )
+    result = native.invoke(session, "get-conversation-metadata", 15)
+    assert result.started is False and result.complete is False and not result.ok
+    assert result.error == "native client could not start" and attempts == [True]
