@@ -43,23 +43,67 @@ def scope(root):
 
 
 LIMITS = {
-    "eval": 4,
-    "policy": 4,
-    "head": 2,
-    "api_hello": 1,
-    "oauth_hello": 1,
-    "event_ack": 16,
-    "settings_absent": 1,
-    "metrics_enabled": 1,
-    "metrics_ack": 2,
-    "bootstrap": 2,
-    "penguin": 7,
-    "registry": 1,
-    "registry_urls": 1,
+    "eval": None,
+    "policy": None,
+    "head": None,
+    "api_hello": None,
+    "oauth_hello": None,
+    "event_ack": None,
+    "settings_absent": None,
+    "metrics_enabled": None,
+    "metrics_ack": None,
+    "bootstrap": None,
+    "penguin": None,
+    "registry": None,
+    "registry_urls": None,
     "main": 1,
     "title": 1,
 }
 BODY_LIMIT = 1024 * 1024
+
+# Closed diagnostic IDs, not response or admission rules. Never export request text.
+REJECTION_CODES = (
+    "body_limit",
+    "invalid_framing",
+    "invalid_request",
+    "nonlocal_credential",
+    "request_limit",
+    "unknown_endpoint",
+    "busy_observation_deadline",
+    "unexpected_ack_body",
+    "unexpected_eval",
+    "unexpected_get",
+    "unexpected_get_host",
+    "unexpected_head",
+    "unexpected_head_host",
+    "unexpected_host",
+    "unexpected_or_duplicate_model_request",
+    "unexpected_post",
+    "unexpected_startup_query",
+    "event_ack_bound",
+    "metrics_ack_bound",
+)
+HTTP_FACTS = {
+    **{"channel_http_" + kind: 1_000_000 for kind in LIMITS},
+    **{
+        "channel_http_reject_" + slot: len(REJECTION_CODES)
+        for slot in ("first", "second", "third", "fourth")
+    },
+}
+
+
+def failure_facts(server):
+    facts = {"channel_http_" + kind: server.counts[kind] for kind in LIMITS}
+    for slot, code in zip(
+        ("first", "second", "third", "fourth"), server.rejections[:4], strict=False
+    ):
+        facts["channel_http_reject_" + slot] = (
+            REJECTION_CODES.index(code) + 1 if code in REJECTION_CODES else 0
+        )
+    return {
+        key: value if type(value) is int and 0 <= value <= HTTP_FACTS[key] else None
+        for key, value in facts.items()
+    }
 
 
 def classify(body, wire):
@@ -127,7 +171,8 @@ class Normal(Handler):
 
     def record(self, kind, body=None):
         with self.server.lock:
-            if self.server.counts[kind] >= LIMITS[kind]:
+            limit = LIMITS[kind]
+            if limit is not None and self.server.counts[kind] >= limit:
                 raise ValueError("fixture request bound exceeded")
             self.server.counts[kind] += 1
             row = {

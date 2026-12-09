@@ -22,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from tests.native.claude.channel_fixture import HTTP_FACTS  # noqa: E402
 from tests.native.claude.failure_projection import closed_text_facts  # noqa: E402
 from tests.support.native_isolation import (  # noqa: E402
     FAILURE_REPORT_LIMIT,
@@ -237,6 +238,8 @@ def emit_claude_failure_facts(facts):
                     ("channel_failure_site", 10),
                     ("channel_failure_last_callback", 2),
                     ("channel_failure_last_type", 8),
+                    ("channel_failure_last_file", 12),
+                    ("channel_failure_last_line", 1_000_000),
                     ("channel_failure_code", 4),
                     ("channel_failure_file", 12),
                     ("channel_failure_line", 1_000_000),
@@ -257,6 +260,7 @@ def emit_claude_failure_facts(facts):
                     ("composer_lower_length", 120),
                     ("native_metadata_error_group", 2),
                     ("native_metadata_status", 2),
+                    *HTTP_FACTS.items(),
                 ):
                     number = observation.get(key)
                     if key in observation and (
@@ -271,7 +275,8 @@ def emit_claude_failure_facts(facts):
                                 "original_timer_exit_status",
                             }
                             else 0
-                            if key
+                            if key in HTTP_FACTS
+                            or key
                             in {
                                 "composer_prompt_length",
                                 "composer_lower_length",

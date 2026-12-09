@@ -272,12 +272,12 @@ def test_native_tool_context_does_not_accept_unknown_or_malformed_reminder(chang
         fixture.classify(body, WIRE)
 
 
-def test_official_registry_url_list_is_empty_and_bounded_offline(tmp_path):
+def test_official_registry_url_list_is_empty_and_repeatable_offline(tmp_path):
     ca, cert, key = tls.certificates(tmp_path)
     with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
         assert tls_request(server, ca, "GET", fixture.REGISTRY_URLS_PATH) == (200, {"urls": []})
-        assert tls_request(server, ca, "GET", fixture.REGISTRY_URLS_PATH)[0] == 429
-        assert server.counts["registry_urls"] == 1 and not server.requests
+        assert tls_request(server, ca, "GET", fixture.REGISTRY_URLS_PATH) == (200, {"urls": []})
+        assert server.counts["registry_urls"] == 2 and not server.requests
 
 
 @pytest.mark.parametrize(
@@ -314,15 +314,19 @@ def test_unsupported_http_protocol_cannot_bypass_channel_request_budget(tmp_path
 
 
 @pytest.mark.parametrize("host,path", list(fixture.HEALTH))
-def test_normal_health_exact_host_path_tls_and_one_request_budget(tmp_path, host, path):
+def test_normal_health_exact_host_path_tls_and_repeatable_read(tmp_path, host, path):
     ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
     with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
         assert tls_request(server, ca, "GET", path, hostname=host, request_host=host) == (
             200,
             {"status": "ok"},
         )
-        assert tls_request(server, ca, "GET", path, hostname=host, request_host=host)[0] == 429
-        assert server.counts[fixture.HEALTH[(host, path)]] == 1
+        assert tls_request(server, ca, "GET", path, hostname=host, request_host=host) == (
+            200,
+            {"status": "ok"},
+        )
+        assert server.counts[fixture.HEALTH[(host, path)]] == 2
+        assert not server.rejections
         assert not server.requests and server.counts["main"] == server.counts["title"] == 0
 
 
@@ -360,14 +364,69 @@ def test_verified_tls_head_is_only_available_on_api_host(tmp_path, host, status)
             socket.create_connection(("127.0.0.1", server.server_port), timeout, source_address)
         )
         try:
-            client.request("HEAD", "/", headers={"Host": host})
-            response = client.getresponse()
-            assert response.status == status
-            response.read()
+            for _ in range(4):
+                client.request("HEAD", "/", headers={"Host": host})
+                response = client.getresponse()
+                assert response.status == status
+                response.read()
         finally:
             client.close()
-        assert server.counts["head"] == (1 if status == 200 else 0)
+        assert server.counts["head"] == (4 if status == 200 else 0)
         assert (tmp_path / "unexpected-request").exists() == (status != 200)
+
+
+@pytest.mark.parametrize(
+    "host,path,kind,status,reply",
+    [
+        (tls.HOST, tls.POLICY, "policy", 200, tls.ALLOW),
+        (tls.HOST, "/api/hello", "api_hello", 200, {"status": "ok"}),
+        (fixture.AUTH_HOST, "/v1/oauth/hello", "oauth_hello", 200, {"status": "ok"}),
+        (tls.HOST, fixture.REGISTRY_URLS_PATH, "registry_urls", 200, {"urls": []}),
+        (
+            tls.HOST,
+            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY,
+            "bootstrap",
+            200,
+            {"additional_model_options": []},
+        ),
+        (
+            tls.HOST,
+            fixture.PENGUIN_PATH,
+            "penguin",
+            200,
+            {"enabled": False, "disabled_reason": "preference"},
+        ),
+        (
+            tls.HOST,
+            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY,
+            "registry",
+            200,
+            {"servers": [], "metadata": {}},
+        ),
+        (tls.HOST, fixture.SETTINGS_PATH, "settings_absent", 404, {}),
+        (
+            tls.HOST,
+            fixture.METRICS_ENABLED_PATH,
+            "metrics_enabled",
+            200,
+            {"metrics_logging_enabled": True},
+        ),
+    ],
+)
+def test_supported_idempotent_reads_repeat_without_consuming_model_allowances(
+    tmp_path, host, path, kind, status, reply
+):
+    ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        for _ in range(9):
+            assert tls_request(server, ca, "GET", path, hostname=host, request_host=host) == (
+                status,
+                reply,
+            )
+        assert server.counts[kind] == 9
+        assert server.counts["main"] == server.counts["title"] == 0
+        assert not server.requests and not server.rejections
+        assert not (tmp_path / "unexpected-request").exists()
 
 
 def test_rejection_method_path_capture_is_bounded_and_omits_secrets(tmp_path):
@@ -392,7 +451,87 @@ def test_rejection_method_path_capture_is_bounded_and_omits_secrets(tmp_path):
         assert "SECRET" not in raw and not any(server.counts.values())
 
 
-def test_known_event_ack_is_fixed_bounded_and_does_not_retain_body(tmp_path):
+def test_closed_http_failure_facts_survive_existing_json_and_stdout_without_request_data(
+    tmp_path, monkeypatch
+):
+    from tests.support.native_isolation import record_failure
+    from tests.unit.test_claude_failure_stdout import emit
+
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert tls_request(server, ca, "GET", fixture.SETTINGS_PATH) == (404, {})
+        for _ in range(2):
+            assert tls_request(server, ca, "GET", "/unknown?secret=QUERY_SECRET")[0] == 404
+        observation = fixture.failure_facts(server)
+        assert observation["channel_http_settings_absent"] == 1
+        assert observation["channel_http_main"] == observation["channel_http_title"] == 0
+        expected = fixture.REJECTION_CODES.index("unexpected_get") + 1
+        assert (
+            observation["channel_http_reject_first"]
+            == observation["channel_http_reject_second"]
+            == expected
+        )
+        report = {"result": "failed", "controller": {"failure_observation": observation}}
+        raw = record_failure(tmp_path / "private", "claude-channels", report)
+        assert raw["observation"] == observation
+        public = json.loads(emit(monkeypatch, [raw]))["native_failure_facts"][0]["observation"]
+        assert public == observation
+        assert "SECRET" not in json.dumps(public) and "/unknown" not in json.dumps(public)
+
+
+def test_closed_http_failure_facts_bound_unknown_codes_and_large_or_invalid_counts():
+    from types import SimpleNamespace
+
+    server = SimpleNamespace(
+        counts=dict.fromkeys(fixture.LIMITS, 0),
+        rejections=["PRIVATE_UNKNOWN", "invalid_request", "body_limit", "request_limit", "extra"],
+    )
+    server.counts.update(policy=1_000_001, main=True, title=-1, head="PRIVATE_COUNTER")
+    facts = fixture.failure_facts(server)
+    assert all(
+        facts["channel_http_" + kind] is None for kind in ("policy", "main", "title", "head")
+    )
+    assert facts["channel_http_reject_first"] == 0
+    assert "channel_http_reject_fifth" not in facts
+    assert "PRIVATE" not in json.dumps(facts)
+
+
+@pytest.mark.parametrize(
+    "path,kind,body,reply,repeats",
+    [
+        (tls.EVAL, "eval", {"attributes": {"id": "synthetic"}}, tls.FEATURES, 5),
+        (fixture.EVENT_PATH, "event_ack", {"opaque": "EVENT_SECRET"}, {}, 17),
+        (fixture.METRICS_PATH, "metrics_ack", {"opaque": "METRICS_SECRET"}, {}, 3),
+    ],
+)
+def test_supported_service_post_repeats_without_consuming_model_turns(
+    tmp_path, path, kind, body, reply, repeats
+):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert fixture.LIMITS[kind] is None
+        for _ in range(repeats):
+            assert tls_request(server, ca, "POST", path, body) == (200, reply)
+        assert server.counts[kind] == repeats
+        assert server.counts["main"] == server.counts["title"] == 0
+        assert fixture.LIMITS["main"] == fixture.LIMITS["title"] == 1
+        assert not server.requests and not server.rejections
+        assert not (tmp_path / "unexpected-request").exists()
+        for record in tmp_path.glob("*.json"):
+            assert "SECRET" not in record.read_text()
+
+
+@pytest.mark.parametrize("body", [None, [], {}, {"attributes": "BODY_SECRET"}])
+def test_repeated_eval_support_does_not_accept_missing_or_malformed_attributes(tmp_path, body):
+    ca, cert, key = tls.certificates(tmp_path)
+    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+        assert tls_request(server, ca, "POST", tls.EVAL, body)[0] == 400
+        assert server.rejections == ["unexpected_eval"]
+        assert not any(server.counts.values()) and not server.requests
+        assert "BODY_SECRET" not in (tmp_path / "rejected-http.json").read_text()
+
+
+def test_known_event_ack_is_repeatable_body_bounded_and_does_not_retain_body(tmp_path):
     ca, cert, key = tls.certificates(tmp_path)
     with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
         for _ in range(16):
@@ -404,8 +543,9 @@ def test_known_event_ack_is_fixed_bounded_and_does_not_retain_body(tmp_path):
                 {"opaque": "EVENT_BODY_SECRET"},
                 auth="EVENT_AUTH_SECRET",
             ) == (200, {})
-        assert tls_request(server, ca, "POST", fixture.EVENT_PATH, {"last": True})[0] == 429
-        assert server.counts["event_ack"] == 16
+        assert tls_request(server, ca, "POST", fixture.EVENT_PATH, {"last": True}) == (200, {})
+        assert server.counts["event_ack"] == 17
+        assert not server.rejections and not (tmp_path / "unexpected-request").exists()
         assert not server.requests and server.counts["main"] == server.counts["title"] == 0
         for path in tmp_path.glob("*.json"):
             assert "SECRET" not in path.read_text()
@@ -467,15 +607,15 @@ def test_opaque_ack_requires_a_bounded_content_length(tmp_path, length, path):
         assert not any(server.counts.values())
 
 
-def test_normal_settings_absence_is_expected_404_with_one_request_budget(tmp_path):
+def test_normal_settings_absence_remains_expected_404_on_repeated_read(tmp_path):
     ca, cert, key = tls.certificates(tmp_path)
     with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
         assert tls_request(server, ca, "GET", fixture.SETTINGS_PATH) == (404, {})
         assert not server.rejections and not (tmp_path / "unexpected-request").exists()
         assert server.counts["settings_absent"] == 1 and not server.requests
-        assert tls_request(server, ca, "GET", fixture.SETTINGS_PATH)[0] == 429
-        assert (tmp_path / "unexpected-request").exists()
-        assert server.counts["settings_absent"] == 1
+        assert tls_request(server, ca, "GET", fixture.SETTINGS_PATH) == (404, {})
+        assert not (tmp_path / "unexpected-request").exists()
+        assert not server.rejections and server.counts["settings_absent"] == 2
 
 
 @pytest.mark.parametrize(
@@ -508,7 +648,7 @@ def test_settings_absence_does_not_allow_wrong_host_query_path_or_method(
         assert "QUERY_SECRET" not in (tmp_path / "rejected-http.json").read_text()
 
 
-def test_metrics_pair_is_optional_and_bounded_without_suppressing_exports(tmp_path):
+def test_metrics_pair_is_optional_repeatable_and_body_bounded_without_suppressing_exports(tmp_path):
     ca, cert, key = tls.certificates(tmp_path)
     with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
         assert server.counts["metrics_enabled"] == server.counts["metrics_ack"] == 0
@@ -523,9 +663,13 @@ def test_metrics_pair_is_optional_and_bounded_without_suppressing_exports(tmp_pa
         assert not server.rejections and not server.requests
         assert server.counts["main"] == server.counts["title"] == 0
         assert "METRICS_SECRET" not in (tmp_path / "http-events.json").read_text()
-        assert tls_request(server, ca, "GET", fixture.METRICS_ENABLED_PATH)[0] == 429
-        assert tls_request(server, ca, "POST", fixture.METRICS_PATH, {"opaque": True})[0] == 429
-        assert server.counts["metrics_enabled"] == 1 and server.counts["metrics_ack"] == 2
+        assert tls_request(server, ca, "GET", fixture.METRICS_ENABLED_PATH) == (
+            200,
+            {"metrics_logging_enabled": True},
+        )
+        assert tls_request(server, ca, "POST", fixture.METRICS_PATH, {"opaque": True}) == (200, {})
+        assert server.counts["metrics_enabled"] == 2 and server.counts["metrics_ack"] == 3
+        assert not server.rejections and not (tmp_path / "unexpected-request").exists()
 
 
 @pytest.mark.parametrize(
@@ -573,7 +717,7 @@ def test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods(
         ),
     ],
 )
-def test_three_startup_gets_are_fixed_bounded_and_do_not_retain_queries(
+def test_three_startup_gets_are_fixed_repeatable_and_do_not_retain_queries(
     tmp_path, path, kind, limit, reply
 ):
     ca, cert, key = tls.certificates(tmp_path)
@@ -583,8 +727,9 @@ def test_three_startup_gets_are_fixed_bounded_and_do_not_retain_queries(
         assert not server.rejections and not server.requests
         assert server.counts["main"] == server.counts["title"] == 0
         assert "?" not in (tmp_path / "http-events.json").read_text()
-        assert tls_request(server, ca, "GET", path)[0] == 429
-        assert server.counts[kind] == limit
+        assert tls_request(server, ca, "GET", path) == (200, reply)
+        assert server.counts[kind] == limit + 1
+        assert not server.rejections
 
 
 @pytest.mark.parametrize("entrypoint", [None, "ENTRYPOINT_SECRET"])

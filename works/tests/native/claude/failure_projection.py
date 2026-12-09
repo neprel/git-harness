@@ -66,6 +66,8 @@ _CHANNEL_SCHEMA = {
     "site": 10,
     "last_callback": 2,
     "last_type": 8,
+    "last_file": 12,
+    "last_line": 1_000_000,
     "code": 4,
     "file": 12,
     "line": 1_000_000,
@@ -139,6 +141,8 @@ def _channel_tag(line):
         if type(value) is not dict or set(value) not in (
             set(_CHANNEL_SCHEMA),
             set(_CHANNEL_SCHEMA) | {"frames"},
+            set(_CHANNEL_SCHEMA) - {"last_file", "last_line"},
+            (set(_CHANNEL_SCHEMA) - {"last_file", "last_line"}) | {"frames"},
         ):
             return None
         if any(

@@ -277,6 +277,11 @@ def _failure_details(error):
 
 def _failure(error, phase, site, last_callback=None, last_error=None):
     """One closed private stderr tag, never MCP output or session authority."""
+    previous = (
+        _failure_details(last_error)
+        if isinstance(last_error, channel.metadata.MetadataUnknown)
+        else {}
+    )
     print(
         "git-harness: Claude channel failure "
         + _dump(
@@ -286,6 +291,8 @@ def _failure(error, phase, site, last_callback=None, last_error=None):
                 site=site,
                 last_callback=last_callback,
                 last_type=_failure_type(last_error),
+                last_file=previous.get("file"),
+                last_line=previous.get("line"),
                 **_failure_details(error),
             )
         ),

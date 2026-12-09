@@ -263,6 +263,9 @@ def exercise(request, monkeypatch, output, root):
             finally:
                 report["http_counts"] = server.counts
                 report["rejections"] = server.rejections
+                report.setdefault("controller", {}).setdefault("failure_observation", {}).update(
+                    channel_fixture.failure_facts(server)
+                )
         report["result"] = "passed"
     except Exception as error:
         with suppress(Exception):

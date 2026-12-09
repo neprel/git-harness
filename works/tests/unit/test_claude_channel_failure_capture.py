@@ -23,7 +23,18 @@ from tests.support.native_isolation import record_failure
 from tests.unit.test_claude_failure_stdout import emit, fact
 
 PREFIX = b"git-harness: Claude channel failure "
-VALUE = dict(phase=4, type=3, site=8, last_callback=2, last_type=2, code=None, file=None, line=None)
+VALUE = dict(
+    phase=4,
+    type=3,
+    site=8,
+    last_callback=2,
+    last_type=2,
+    last_file=None,
+    last_line=None,
+    code=None,
+    file=None,
+    line=None,
+)
 
 
 def tag(value=VALUE):
@@ -62,6 +73,8 @@ def test_runtime_tag_is_closed_and_never_formats_error_or_queries(monkeypatch, c
         site=7,
         last_callback=2,
         last_type=2,
+        last_file=None,
+        last_line=None,
         code=None,
         file=None,
         line=None,

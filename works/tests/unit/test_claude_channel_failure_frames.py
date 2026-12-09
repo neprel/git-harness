@@ -14,6 +14,40 @@ from tests.native.claude import failure_projection as projection
 from tests.unit.test_claude_failure_text import public
 
 
+def test_previous_metadata_guard_site_survives_final_budget_error_without_new_queries(
+    monkeypatch, capsys, tmp_path
+):
+    from git_harness.harnesses.claude import metadata
+    from tests.support.native_isolation import record_failure
+    from tests.unit.test_claude_failure_stdout import emit
+
+    deny = Mock(side_effect=AssertionError("new query"))
+    monkeypatch.setattr(metadata, "_process", deny)
+    try:
+        metadata.observe(tmp_path, -1, "PRIVATE_SID", tmp_path)
+    except metadata.MetadataUnknown as error:
+        previous = error
+    channel_server._failure(activation.uncertain("PRIVATE_FINAL"), 4, 8, 2, previous)
+    line = capsys.readouterr().err
+    tag = projection._channel_tag(line.strip())
+    assert tag["type"] == 3 and tag["last_type"] == 1
+    assert tag["last_file"] == 12 and tag["last_line"] > 0
+    assert tag["file"] is None and tag["line"] is None
+    assert "PRIVATE" not in line and str(tmp_path) not in line
+    path = tmp_path / "helper.stderr"
+    path.write_text(line)
+    observation = projection.channel_failure_facts(path)
+    value = record_failure(
+        tmp_path / "private",
+        "claude-channels",
+        {"result": "failed", "controller": {"failure_observation": observation}},
+    )
+    projected = json.loads(emit(monkeypatch, [value]))["native_failure_facts"][0]["observation"]
+    assert projected["channel_failure_last_file"] == 12
+    assert projected["channel_failure_last_line"] == tag["last_line"]
+    deny.assert_not_called()
+
+
 @pytest.mark.parametrize("inner", [False, True])
 def test_actual_serve_and_capture_budget_expiry_keep_distinct_owned_call_chain(
     monkeypatch, capsys, tmp_path, inner
