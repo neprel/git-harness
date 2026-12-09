@@ -1,0 +1,19 @@
+{
+  "commit": "8f9647b8457fa64c2926903ce6e36af28cee44d2",
+  "parent": "80013b6d8df2e44ae99db50cd04a5570a4d787cd",
+  "paths": [
+    "works/tests/native/claude/channel_controller.py",
+    "works/tests/native/claude/failure_projection.py",
+    "works/tests/unit/test_claude_channel_failure_capture.py",
+    "works/tests/unit/test_claude_channel_readiness.py"
+  ],
+  "source_manifest_sha256": "398a279cad25294af4464ef0b3923a38defd65e792312cc231a5342e735e0d37",
+  "source_freeze_paths_sha256": "8e5dd4c5635c3bae6e10457c3a1d5d5c0b381138858518767346fec56d45fac0",
+  "source_files_verified_git_and_disk": 439,
+  "product112": "Unchanged from7659064f; no product/workflow/jobcap changes",
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index": [],
+  "index_window": "Released after exact4 source-only commit verification",
+  "native_ci_push": "None; independent exact review required before further coordination",
+  "historical_cancelled_native_case_cause": "UNPROVED"
+}

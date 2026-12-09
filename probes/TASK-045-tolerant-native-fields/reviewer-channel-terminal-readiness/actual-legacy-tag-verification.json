@@ -1,0 +1,22 @@
+{
+  "original_report": "probes/TASK-045-tolerant-native-fields/hosted-review-48248178066/artifacts/macos-native-acceptance-all-1/macos-native-acceptance-claude.json",
+  "original_tag_sha256": "1d7c0896150a50efeed528850990ded72d9ca6cc3af2cda9ba290dd0554378af",
+  "facts": {
+    "channel_failure_phase": 4,
+    "channel_failure_type": 3,
+    "channel_failure_site": 8,
+    "channel_failure_last_callback": 2,
+    "channel_failure_last_type": 1,
+    "channel_failure_last_file": null,
+    "channel_failure_last_line": null,
+    "channel_failure_code": 1,
+    "channel_failure_file": 1,
+    "channel_failure_line": 120,
+    "channel_capture_status": "tag-found",
+    "channel_helper_lines": [
+      "git-harness: Claude channel failure {\"phase\":4,\"type\":3,\"site\":8,\"last_callback\":2,\"last_type\":1,\"code\":1,\"file\":1,\"line\":120,\"frames\":[[10,191],[1,120]]}"
+    ]
+  },
+  "actual_original_tag_readable_without_invented_previous_site": true,
+  "native_executions": 0
+}

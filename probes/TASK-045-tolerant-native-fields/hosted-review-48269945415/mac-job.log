@@ -1,0 +1,466 @@
+Native macOS all five and one shared cycle	Set up job	﻿2026-12-09T09:21:52.3583230Z Current runner version: '2.338.2'
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3651450Z ##[group]Runner Image Provisioner
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3654860Z Hosted Compute Agent
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3656670Z Version: 20260819.586
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3658220Z Commit: 3cc4a88dfa507ef76119ad1bb3eccc6378bb2b76
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3660110Z Build Date: 2026-08-18T23:20:18Z
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3661730Z Worker ID: {e218f907-fe92-494f-b330-577a5c21a0c9}
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3663470Z Azure Region: westus
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3665480Z ##[endgroup]
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3669380Z ##[group]Operating System
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3670900Z macOS
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3672310Z 15.7.9
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3673590Z 24G830
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3674860Z ##[endgroup]
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3676230Z ##[group]Runner Image
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3677670Z Image: macos-15
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3678870Z Version: 20260824.0482.1
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3684350Z Included Software: https://github.com/actions/runner-images/blob/macos-15/20260824.0482/images/macos/macos-15-Readme.md
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3690450Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-15%2F20260824.0482
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3693870Z ##[endgroup]
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3698440Z ##[group]GITHUB_TOKEN Permissions
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3705200Z Contents: read
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3706560Z Metadata: read
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3707920Z ##[endgroup]
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3714540Z Secret source: Actions
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3716850Z Cache mode: write
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.3719220Z Prepare workflow directory
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.4724090Z Prepare all required actions
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.4893200Z Getting action download info
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:52.8294520Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:53.1540760Z Download action repository 'astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d' (SHA:1db35dd8eee11c5894872e0b383ae6c406cf738d)
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:54.2460960Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Native macOS all five and one shared cycle	Set up job	2026-12-09T09:21:55.5451640Z Complete job name: Native macOS all five and one shared cycle
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-09T09:21:55.7816310Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:55.7821550Z with:
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:55.7823940Z   persist-credentials: false
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:55.7826930Z   repository: neprel/git-harness
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:55.7853650Z   token: ***
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:55.7856090Z   ssh-strict: true
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:55.7858710Z   ssh-user: git
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:55.7927210Z   clean: true
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:55.7930710Z   sparse-checkout-cone-mode: true
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:55.7935050Z   fetch-depth: 1
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:55.7938620Z   fetch-tags: false
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:55.7942200Z   show-progress: true
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:55.7945880Z   lfs: false
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:55.7949400Z   submodules: false
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:55.7952780Z   set-safe-directory: true
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:55.7956810Z   allow-unsafe-pr-checkout: false
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:55.7963360Z ##[endgroup]
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.4149730Z Syncing repository: neprel/git-harness
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.4161770Z ##[group]Getting Git version info
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.4169240Z Working directory is '/Users/runner/work/git-harness/git-harness'
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.4178730Z [command]/usr/local/bin/git version
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.4421630Z git version 2.55.0
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.4481410Z ##[endgroup]
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.4515150Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/0171a98e-8e68-4ace-b030-f9a6cabaa492/.gitconfig'
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.4531710Z Temporarily overriding HOME='/Users/runner/work/_temp/0171a98e-8e68-4ace-b030-f9a6cabaa492' before making global git config changes
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.4544180Z Adding repository directory to the temporary git global config as a safe directory
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.4557730Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/git-harness/git-harness
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.4809660Z Deleting the contents of '/Users/runner/work/git-harness/git-harness'
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.4829440Z ##[group]Determining repository object format
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.4842360Z ##[endgroup]
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.4878180Z ##[group]Initializing the repository
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.4887810Z [command]/usr/local/bin/git init /Users/runner/work/git-harness/git-harness
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.5869720Z hint: Using 'master' as the name for the initial branch. This default branch name
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.5890270Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.5904290Z hint: to use in all of your new repositories, which will suppress this warning,
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.5911870Z hint: call:
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.5919580Z hint:
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.5925340Z hint: 	git config --global init.defaultBranch <name>
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.5934330Z hint:
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.5939960Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.5949020Z hint: 'development'. The just-created branch can be renamed via this command:
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.5960460Z hint:
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.5965780Z hint: 	git branch -m <name>
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.5971120Z hint:
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.5981200Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.5992730Z Initialized empty Git repository in /Users/runner/work/git-harness/git-harness/.git/
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.6012200Z [command]/usr/local/bin/git remote add origin https://github.com/neprel/git-harness
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.6183700Z ##[endgroup]
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.6190550Z ##[group]Disabling automatic garbage collection
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.6196900Z [command]/usr/local/bin/git config --local gc.auto 0
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.6355880Z ##[endgroup]
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.6360220Z ##[group]Setting up auth
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.6364340Z Removing SSH command configuration
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.6369890Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:56.6566810Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:57.1833560Z Removing HTTP extra header
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:57.1862990Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:57.2002090Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:57.4511200Z Removing includeIf entries pointing to credentials config files
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:57.4541880Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:57.4927620Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:57.8165680Z [command]/usr/local/bin/git config --file /Users/runner/work/_temp/git-credentials-d45fbf4c-f99e-4dd1-a506-53a78ea8f0a5.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:57.8409190Z [command]/usr/local/bin/git config --local includeIf.gitdir:/Users/runner/work/git-harness/git-harness/.git.path /Users/runner/work/_temp/git-credentials-d45fbf4c-f99e-4dd1-a506-53a78ea8f0a5.config
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:57.9181660Z [command]/usr/local/bin/git config --local includeIf.gitdir:/Users/runner/work/git-harness/git-harness/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-d45fbf4c-f99e-4dd1-a506-53a78ea8f0a5.config
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:57.9425310Z [command]/usr/local/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-d45fbf4c-f99e-4dd1-a506-53a78ea8f0a5.config
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:57.9622770Z [command]/usr/local/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-d45fbf4c-f99e-4dd1-a506-53a78ea8f0a5.config
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:58.1212730Z ##[endgroup]
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:58.1270170Z ##[group]Fetching the repository
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:21:58.1311990Z [command]/usr/local/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +7659064fd5fc0fa3fd67279630388cecc9ad2650:refs/remotes/origin/main
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:05.5956970Z From https://github.com/neprel/git-harness
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:05.5960450Z  * [new ref]         7659064fd5fc0fa3fd67279630388cecc9ad2650 -> origin/main
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:05.5982370Z [command]/usr/local/bin/git branch --list --remote origin/main
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:05.6219410Z   origin/main
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:05.6244760Z [command]/usr/local/bin/git rev-parse refs/remotes/origin/main
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:05.6399820Z 7659064fd5fc0fa3fd67279630388cecc9ad2650
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:05.6408730Z ##[endgroup]
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:05.6410350Z ##[group]Determining the checkout info
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:05.6413520Z ##[endgroup]
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:05.6424420Z [command]/usr/local/bin/git sparse-checkout disable
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:05.6712990Z [command]/usr/local/bin/git config --local --unset-all extensions.worktreeConfig
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:05.6933310Z ##[group]Checking out the ref
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:05.6935290Z [command]/usr/local/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:07.0786800Z Updating files:   5% (1025/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:07.2094360Z Updating files:   6% (1150/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:07.5128340Z Updating files:   7% (1341/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:07.6915600Z Updating files:   8% (1533/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:07.7680640Z Updating files:   9% (1724/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:07.9815480Z Updating files:   9% (1756/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:08.2132560Z Updating files:  10% (1916/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:08.4169320Z Updating files:  11% (2107/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:08.7697940Z Updating files:  12% (2299/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:08.8141500Z Updating files:  13% (2491/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:08.9595020Z Updating files:  13% (2525/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:09.1282340Z Updating files:  14% (2682/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:09.4277480Z Updating files:  15% (2874/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:09.5724690Z Updating files:  16% (3065/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:09.7490180Z Updating files:  17% (3257/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:09.7930880Z Updating files:  18% (3448/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:09.9063880Z Updating files:  18% (3477/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:10.0638040Z Updating files:  19% (3640/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:10.1926710Z Updating files:  20% (3831/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:10.3300740Z Updating files:  21% (4023/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:10.6318170Z Updating files:  22% (4214/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:10.7475750Z Updating files:  23% (4406/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:10.7747610Z Updating files:  24% (4597/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:10.8796980Z Updating files:  24% (4632/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:11.0872750Z Updating files:  25% (4789/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:11.2860680Z Updating files:  26% (4981/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:11.4201420Z Updating files:  27% (5172/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:11.5944250Z Updating files:  28% (5364/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:11.7745590Z Updating files:  29% (5555/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:11.7971190Z Updating files:  29% (5686/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:11.9179390Z Updating files:  30% (5747/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:12.0223160Z Updating files:  31% (5938/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:12.1725970Z Updating files:  32% (6130/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:12.2859920Z Updating files:  33% (6321/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:12.4604640Z Updating files:  34% (6513/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:12.6387880Z Updating files:  35% (6704/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:12.7703950Z Updating files:  36% (6896/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:12.7786150Z Updating files:  36% (7070/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:12.9085290Z Updating files:  37% (7087/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:13.0273330Z Updating files:  38% (7279/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:13.2731860Z Updating files:  39% (7471/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:13.3935180Z Updating files:  40% (7662/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:13.4957590Z Updating files:  41% (7854/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:13.6403910Z Updating files:  42% (8045/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:13.7574770Z Updating files:  43% (8237/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:13.7923790Z Updating files:  44% (8428/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:13.9056470Z Updating files:  44% (8450/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:14.0543790Z Updating files:  45% (8620/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:14.2169450Z Updating files:  46% (8811/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:14.4347470Z Updating files:  47% (9003/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:14.5298310Z Updating files:  48% (9194/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:14.6226490Z Updating files:  49% (9386/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:14.7722340Z Updating files:  50% (9577/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:14.8624920Z Updating files:  50% (9607/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:14.9817390Z Updating files:  51% (9769/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:15.0890620Z Updating files:  52% (9961/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:15.2478830Z Updating files:  53% (10152/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:15.4326710Z Updating files:  54% (10344/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:15.5368190Z Updating files:  55% (10535/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:15.7712180Z Updating files:  56% (10727/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:15.7948810Z Updating files:  56% (10867/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:15.9313090Z Updating files:  57% (10918/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:16.1244650Z Updating files:  58% (11110/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:16.1952300Z Updating files:  59% (11301/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:16.3284650Z Updating files:  60% (11493/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:16.5616230Z Updating files:  61% (11684/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:16.6562950Z Updating files:  62% (11876/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:16.7640920Z Updating files:  63% (12068/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:16.7758980Z Updating files:  64% (12259/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:16.9484620Z Updating files:  64% (12270/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:17.1474720Z Updating files:  65% (12451/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:17.8042350Z Updating files:  66% (12642/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:18.3794970Z Updating files:  66% (12706/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:18.5810790Z Updating files:  67% (12834/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:18.7818310Z Updating files:  68% (13025/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:18.8922570Z Updating files:  68% (13135/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:19.0010080Z Updating files:  69% (13217/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:19.1649740Z Updating files:  70% (13408/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:19.3261230Z Updating files:  71% (13600/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:19.7055640Z Updating files:  72% (13791/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:19.7846770Z Updating files:  73% (13983/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:19.8217980Z Updating files:  73% (14106/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:19.9600690Z Updating files:  74% (14174/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:20.0866640Z Updating files:  75% (14366/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:20.2192550Z Updating files:  76% (14558/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:20.3480860Z Updating files:  77% (14749/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:20.4752870Z Updating files:  78% (14941/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:20.6002610Z Updating files:  79% (15132/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:20.7051290Z Updating files:  80% (15324/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:20.7734200Z Updating files:  81% (15515/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:20.9487470Z Updating files:  81% (15663/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:21.0381140Z Updating files:  82% (15707/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:21.1326500Z Updating files:  83% (15898/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:21.2210790Z Updating files:  84% (16090/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:21.3133110Z Updating files:  85% (16281/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:21.4018840Z Updating files:  86% (16473/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:21.4957200Z Updating files:  87% (16664/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:21.5965230Z Updating files:  88% (16856/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:21.7135890Z Updating files:  89% (17048/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:21.7752970Z Updating files:  90% (17239/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:21.8452500Z Updating files:  90% (17301/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:21.9593870Z Updating files:  91% (17431/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:22.1625940Z Updating files:  92% (17622/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:22.2556520Z Updating files:  93% (17814/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:22.4044620Z Updating files:  94% (18005/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:22.5408540Z Updating files:  95% (18197/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:22.6386490Z Updating files:  96% (18388/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:22.7639890Z Updating files:  97% (18580/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:22.7749880Z Updating files:  98% (18771/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:22.8539990Z Updating files:  98% (18796/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:22.9472130Z Updating files:  99% (18963/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:22.9474010Z Updating files: 100% (19154/19154)
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:22.9474960Z Updating files: 100% (19154/19154), done.
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.0183530Z Switched to a new branch 'main'
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.0201750Z branch 'main' set up to track 'origin/main'.
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.0307200Z ##[endgroup]
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.0549060Z [command]/usr/local/bin/git log -1 --format=%H
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.0769780Z 7659064fd5fc0fa3fd67279630388cecc9ad2650
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.0793700Z ##[group]Removing auth
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.0794610Z Removing SSH command configuration
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.0805530Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.1034440Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.3438740Z Removing HTTP extra header
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.3449050Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.3659820Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.6031730Z Removing includeIf entries pointing to credentials config files
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.6041410Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.6202820Z includeif.gitdir:/Users/runner/work/git-harness/git-harness/.git.path
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.6205030Z includeif.gitdir:/Users/runner/work/git-harness/git-harness/.git/worktrees/*.path
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.6206710Z includeif.gitdir:/github/workspace/.git.path
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.6207990Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.6224970Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/git-harness/git-harness/.git.path
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.6364710Z /Users/runner/work/_temp/git-credentials-d45fbf4c-f99e-4dd1-a506-53a78ea8f0a5.config
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.6392610Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/Users/runner/work/git-harness/git-harness/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-d45fbf4c\-f99e\-4dd1\-a506\-53a78ea8f0a5\.config
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.6568610Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/git-harness/git-harness/.git/worktrees/*.path
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.6719860Z /Users/runner/work/_temp/git-credentials-d45fbf4c-f99e-4dd1-a506-53a78ea8f0a5.config
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.6739750Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/Users/runner/work/git-harness/git-harness/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-d45fbf4c\-f99e\-4dd1\-a506\-53a78ea8f0a5\.config
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.6900270Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.7080590Z /github/runner_temp/git-credentials-d45fbf4c-f99e-4dd1-a506-53a78ea8f0a5.config
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.7100770Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-d45fbf4c\-f99e\-4dd1\-a506\-53a78ea8f0a5\.config
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.7291170Z [command]/usr/local/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.7460200Z /github/runner_temp/git-credentials-d45fbf4c-f99e-4dd1-a506-53a78ea8f0a5.config
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.7480450Z [command]/usr/local/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-d45fbf4c\-f99e\-4dd1\-a506\-53a78ea8f0a5\.config
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:23.7680610Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:24.0014210Z Removing credentials config '/Users/runner/work/_temp/git-credentials-d45fbf4c-f99e-4dd1-a506-53a78ea8f0a5.config'
+Native macOS all five and one shared cycle	Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T09:22:24.0031240Z ##[endgroup]
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	﻿2026-12-09T09:22:24.0696110Z ##[group]Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0697100Z with:
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0697600Z   version: 0.13.0
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0698080Z   python-version: 3.12
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0698600Z   working-directory: works
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0699140Z   enable-cache: true
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0699670Z   cache-dependency-glob: uv.lock
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0700270Z   require-checksums: true
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0700820Z   activate-environment: false
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0701400Z   no-project: false
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0707900Z   github-token: ***
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0708640Z   restore-cache: true
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0709140Z   save-cache: auto
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0709600Z   prune-cache: false
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0710090Z   cache-python: false
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0710620Z   ignore-nothing-to-cache: false
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0711290Z   ignore-empty-workdir: false
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0711910Z   download-from-astral-mirror: true
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0712550Z   add-problem-matchers: true
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0713190Z   quiet: false
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0713660Z   resolution-strategy: highest
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.0714230Z ##[endgroup]
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.4681220Z Fetching manifest data from https://releases.astral.sh/github/versions/main/v1/uv.ndjson ...
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:24.5942730Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.0/uv-x86_64-apple-darwin.tar.gz" ...
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:25.1834100Z [command]/usr/bin/tar xz -C /Users/runner/work/_temp/8b589d25-76de-48f2-a456-4f50a8916dd7 -f /Users/runner/work/_temp/3dfa61c5-ead5-459e-8b61-ac3dfdba1a50
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:25.6392280Z Added /Users/runner/.local/bin to the path
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:25.6429830Z Added /Users/runner/hostedtoolcache/uv-5f44dcbde809b632f47c36fadb241cb4d6f9af71d0c8f172b5d2026d3dde742c/0.13.0/x86_64 to the path
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:25.6437720Z Set UV_PYTHON_INSTALL_DIR to /Users/runner/work/_temp/uv-python-dir
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:25.6440220Z Added /Users/runner/work/_temp/uv-python-dir to the path
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:25.6445860Z Set UV_PYTHON to 3.12
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:25.6491050Z Set UV_CACHE_DIR to /Users/runner/work/_temp/setup-uv-cache
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:25.6492060Z Successfully installed uv version 0.13.0
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:25.6493370Z Searching files using cache dependency glob: /Users/runner/work/git-harness/git-harness/works/uv.lock
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:25.6822120Z /Users/runner/work/git-harness/git-harness/works/uv.lock
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:25.6850810Z Found 1 files to hash.
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:25.6864630Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-apple-darwin-macos-15-3.12-a34fc22d1f22f9da3a0b03e5eb499f602c88b0a9e74f8565499a982f4f60fe47
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:25.7783790Z Cache hit for: setup-uv-2-x86_64-apple-darwin-macos-15-3.12-a34fc22d1f22f9da3a0b03e5eb499f602c88b0a9e74f8565499a982f4f60fe47
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:26.1309270Z Received 12705131 of 12705131 (100.0%), 45.2 MBs/sec
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:26.1352920Z Cache Size: ~12 MB (12705131 B)
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:26.1656810Z [command]/usr/local/bin/gtar -xf /Users/runner/work/_temp/1c8a9858-c052-478e-afbb-5c8dd1b50021/cache.tzst -P -C /Users/runner/work/git-harness/git-harness --delay-directory-restore --use-compress-program unzstd
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:27.5005450Z Cache restored successfully
+Native macOS all five and one shared cycle	Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d	2026-12-09T09:22:27.5025140Z cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-apple-darwin-macos-15-3.12-a34fc22d1f22f9da3a0b03e5eb499f602c88b0a9e74f8565499a982f4f60fe47
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	﻿2026-12-09T09:22:27.6783280Z ##[group]Run brew install tmux
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:27.6784480Z ^[[36;1mbrew install tmux^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:27.6785480Z ^[[36;1muv sync --locked --dev^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:27.6787650Z ^[[36;1muv run --locked python scripts/check_native_acceptance.py^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:27.6789850Z ^[[36;1muv run --locked python scripts/provision_native.py --destination "$RUNNER_TEMP/git-harness-native" --client all^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:27.6791380Z ^[[36;1muv build^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:27.6792270Z ^[[36;1muv pip install --python .venv/bin/python --no-deps --reinstall dist/*.whl^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:27.6793420Z ^[[36;1mtest "$GITHUB_ACTIONS" = true^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:27.6794150Z ^[[36;1mtest "$RUNNER_OS" = macOS^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:27.6795520Z ^[[36;1mprintf '%s\n' '127.0.0.1 api.anthropic.com platform.claude.com' | sudo -n /usr/bin/tee -a /etc/hosts >/dev/null^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:27.6891680Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:27.6892590Z env:
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:27.6893300Z   UV_PYTHON_INSTALL_DIR: /Users/runner/work/_temp/uv-python-dir
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:27.6894340Z   UV_PYTHON: 3.12
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:27.6895020Z   UV_CACHE_DIR: /Users/runner/work/_temp/setup-uv-cache
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:27.6901560Z   GITHUB_TOKEN: ***
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:27.6902120Z ##[endgroup]
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:35.7753380Z ^[[32m==>^[[0m ^[[1mDownloading bottle manifests^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:35.8463730Z ✔︎ Bottle Manifest tmux (3.7c)
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:35.8465230Z ^[[34m==>^[[0m ^[[1mWould install 1 formula:^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:35.8469900Z tmux
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:36.0274280Z ^[[34m==>^[[0m ^[[1mWould install 4 dependencies for tmux:^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:36.0277950Z libevent
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:36.0279690Z ncurses
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:36.0281900Z utf8proc
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:36.0285000Z jemalloc
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:36.1717810Z ^[[32m==>^[[0m ^[[1mFetching downloads for: ^[[32mtmux^[[39m^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:36.5651590Z ✔︎ Bottle tmux (3.7c)
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:36.6247370Z ✔︎ Bottle Manifest libevent (2.1.13)
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:36.6774120Z ✔︎ Bottle Manifest utf8proc (2.11.3)
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:36.7063770Z ✔︎ Bottle Manifest ncurses (6.6)
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:36.7150400Z ✔︎ Bottle utf8proc (2.11.3)
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:36.7171290Z ✔︎ Bottle libevent (2.1.13)
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:36.9932300Z ✔︎ Bottle Manifest jemalloc (5.3.1)
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:37.5477480Z ✔︎ Bottle jemalloc (5.3.1)
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:38.6486340Z ✔︎ Bottle ncurses (6.6)
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:38.6887790Z ^[[32m==>^[[0m ^[[1mInstalling dependencies for tmux:^[[0m ^[[32mlibevent^[[39m, ^[[32mncurses^[[39m, ^[[32mutf8proc^[[39m and ^[[32mjemalloc^[[39m^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:38.6895820Z ^[[32m==>^[[0m ^[[1mInstalling tmux dependency: ^[[32mlibevent^[[39m^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:38.7356940Z ^[[34m==>^[[0m ^[[1mPouring libevent--2.1.13.sonoma.bottle.tar.gz^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:39.3641500Z 🍺  /usr/local/Cellar/libevent/2.1.13: 58 files, 2.0MB
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:39.3651440Z ^[[32m==>^[[0m ^[[1mInstalling tmux dependency: ^[[32mncurses^[[39m^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:39.3743930Z ^[[34m==>^[[0m ^[[1mPouring ncurses--6.6.sonoma.bottle.tar.gz^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:42.7893650Z 🍺  /usr/local/Cellar/ncurses/6.6: 4,086 files, 9.9MB
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:42.7906760Z ^[[32m==>^[[0m ^[[1mInstalling tmux dependency: ^[[32mutf8proc^[[39m^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:42.8015980Z ^[[34m==>^[[0m ^[[1mPouring utf8proc--2.11.3.sonoma.bottle.1.tar.gz^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:42.9102730Z 🍺  /usr/local/Cellar/utf8proc/2.11.3: 15 files, 428.9KB
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:42.9112710Z ^[[32m==>^[[0m ^[[1mInstalling tmux dependency: ^[[32mjemalloc^[[39m^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:42.9196700Z ^[[34m==>^[[0m ^[[1mPouring jemalloc--5.3.1.sonoma.bottle.tar.gz^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:43.0934410Z 🍺  /usr/local/Cellar/jemalloc/5.3.1: 17 files, 2.9MB
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:43.0948520Z ^[[32m==>^[[0m ^[[1mInstalling ^[[32mtmux^[[39m^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:43.0958700Z ^[[34m==>^[[0m ^[[1mPouring tmux--3.7c.sonoma.bottle.tar.gz^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:43.2718530Z ^[[34m==>^[[0m ^[[1mCaveats^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:43.2719830Z Example configuration has been installed to:
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:43.2722050Z   /usr/local/opt/tmux/share/tmux
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:43.2724370Z ^[[34m==>^[[0m ^[[1mSummary^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:43.2766490Z 🍺  /usr/local/Cellar/tmux/3.7c: 9 files, 1.4MB
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:43.2782030Z ^[[32m==>^[[0m ^[[1mCaveats^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:43.2785470Z ^[[34m==>^[[0m ^[[1mtmux^[[0m
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:43.2786550Z Example configuration has been installed to:
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:43.2789170Z   /usr/local/opt/tmux/share/tmux
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:43.4296510Z Using CPython 3.12.10 interpreter at: /usr/local/bin/python3.12
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:43.4301040Z Creating virtual environment at: .venv
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:43.4676030Z Resolved 16 packages in 22ms
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:43.4830590Z    Building git-harness @ file:///Users/runner/work/git-harness/git-harness/works
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:45.2328460Z       Built git-harness @ file:///Users/runner/work/git-harness/git-harness/works
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:45.2417790Z Prepared 1 package in 1.76s
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:45.4692120Z Installed 15 packages in 227ms
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:45.4697640Z  + coverage==7.17.5
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:45.4699580Z  + croniter==7.0.0
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:45.4701010Z  + git-harness==1.0.0 (from file:///Users/runner/work/git-harness/git-harness/works)
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:45.4702690Z  + iniconfig==2.3.1
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:45.4705480Z  + packaging==26.4
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:45.4707340Z  + pluggy==1.7.0
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:45.4708240Z  + psutil==7.2.2
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:45.4710800Z  + pygments==2.21.0
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:45.4711700Z  + pytest==9.2.0
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:45.4714000Z  + pytest-cov==7.1.0
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:45.4714910Z  + python-dateutil==4.0.0
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:45.4717450Z  + ruff==0.17.6
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:45.4719800Z  + tzdata==2026.6
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:45.4720710Z  + unique-namer==1.6.2
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:45.4723120Z  + watchdog==7.1.1
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:22:45.6961790Z {"complete": true, "requirements": []}
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:24:49.8841440Z {"manifest": "/Users/runner/work/_temp/git-harness-native/manifest.json", "clients": ["codex", "claude", "opencode", "pi", "antigravity"]}
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:24:50.0273610Z Building source distribution...
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:24:51.6385770Z Building wheel from source distribution...
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:24:52.8947020Z Successfully built dist/git_harness-1.0.0.tar.gz
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:24:52.8960310Z Successfully built dist/git_harness-1.0.0-py3-none-any.whl
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:24:53.1965740Z Resolved 1 package in 9ms
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:24:53.5986340Z Prepared 1 package in 421ms
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:24:53.6151340Z Uninstalled 1 package in 4ms
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:24:53.6251050Z Installed 1 package in 13ms
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:24:53.6341760Z  - git-harness==1.0.0 (from file:///Users/runner/work/git-harness/git-harness/works)
+Native macOS all five and one shared cycle	Prepare existing renderer and all five latest clients	2026-12-09T09:24:53.7042500Z  + git-harness==1.0.0 (from file:///Users/runner/work/git-harness/git-harness/works/dist/git_harness-1.0.0-py3-none-any.whl)
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	﻿2026-12-09T09:24:54.4000150Z ##[group]Run harness_failed=0
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:24:54.4002210Z ^[[36;1mharness_failed=0^[[0m
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:24:54.4005160Z ^[[36;1mfor harness_case in codex claude opencode pi antigravity cycle; do^[[0m
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:24:54.4008210Z ^[[36;1m  harness_client=$harness_case^[[0m
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:24:54.4010500Z ^[[36;1m  harness_suite=acceptance^[[0m
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:24:54.4013680Z ^[[36;1m  if [ "$harness_case" = cycle ]; then harness_client=codex; harness_suite=cycle; fi^[[0m
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:24:54.4033440Z ^[[36;1m  if uv run --locked --no-sync python scripts/run_native.py --manifest "$RUNNER_TEMP/git-harness-native/manifest.json" --client "$harness_client" --suite "$harness_suite" --report "reports/macos-native-acceptance-$harness_case.json"; then^[[0m
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:24:54.4037150Z ^[[36;1m    :^[[0m
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:24:54.4037760Z ^[[36;1m  else^[[0m
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:24:54.4038410Z ^[[36;1m    harness_failed=1^[[0m
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:24:54.4039210Z ^[[36;1m  fi^[[0m
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:24:54.4040180Z ^[[36;1mdone^[[0m
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:24:54.4041320Z ^[[36;1mexit "$harness_failed"^[[0m
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:24:54.4376560Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:24:54.4381340Z env:
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:24:54.4382200Z   UV_PYTHON_INSTALL_DIR: /Users/runner/work/_temp/uv-python-dir
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:24:54.4384300Z   UV_PYTHON: 3.12
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:24:54.4385570Z   UV_CACHE_DIR: /Users/runner/work/_temp/setup-uv-cache
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:24:54.4386740Z ##[endgroup]
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:26:32.2584550Z {"loopback": "connected", "child_denials": {"ipv4": 1, "ipv6": 1, "dns": 1}}
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:26:32.2648080Z .                                                                        [100%]
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T09:26:32.2702060Z 1 passed in 93.49s (0:01:33)
+Native macOS all five and one shared cycle	Run each adapter once and the shared cycle once under private macOS confinement	2026-12-09T11:12:03.9969310Z ##[error]The operation was canceled.
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	﻿2026-12-09T11:12:04.0621140Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:04.0622300Z with:
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:04.0622790Z   name: macos-native-acceptance-all-1
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:04.0623570Z   path: works/reports/macos-native-acceptance-*.json
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:04.0624360Z   if-no-files-found: error
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:04.0624910Z   retention-days: 7
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:04.0625410Z   compression-level: 6
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:04.0625920Z   overwrite: false
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:04.0626430Z   include-hidden-files: false
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:04.0627010Z   archive: true
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:04.0627460Z env:
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:04.0628060Z   UV_PYTHON_INSTALL_DIR: /Users/runner/work/_temp/uv-python-dir
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:04.0628890Z   UV_PYTHON: 3.12
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:04.0635040Z   UV_CACHE_DIR: /Users/runner/work/_temp/setup-uv-cache
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:04.0635790Z ##[endgroup]
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:05.2516450Z With the provided path, there will be 1 file uploaded
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:05.2522540Z Artifact name is valid!
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:05.2525520Z Root directory input is valid!
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:05.4945400Z Uploading artifact: macos-native-acceptance-all-1.zip
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:05.5018560Z Beginning upload of artifact content to blob storage
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:05.6024870Z Uploaded bytes 615
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:05.6206010Z Finished uploading artifact content to blob storage!
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:05.6207820Z SHA256 digest of uploaded artifact is 847839da5646425d9b2b03c65bbbc366bf1ec04eabf3c8f53295d1c309565081
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:05.6209180Z Finalizing artifact upload
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:06.0215610Z Artifact macos-native-acceptance-all-1 successfully finalized. Artifact ID 16274708059
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:06.0217850Z Artifact macos-native-acceptance-all-1 has been successfully uploaded! Final size is 615 bytes. Artifact ID is 16274708059
+Native macOS all five and one shared cycle	Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9	2026-12-09T11:12:06.0227090Z Artifact download URL: https://github.com/neprel/git-harness/actions/runs/48269945415/artifacts/16274708059
+Native macOS all five and one shared cycle	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	﻿2026-12-09T11:12:06.0727130Z Post job cleanup.
+Native macOS all five and one shared cycle	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T11:12:06.3018590Z [command]/usr/local/bin/git version
+Native macOS all five and one shared cycle	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T11:12:06.3227350Z git version 2.55.0
+Native macOS all five and one shared cycle	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T11:12:06.3277280Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/b6b6dfeb-8d15-40e5-8479-3cca5c598bdf/.gitconfig'
+Native macOS all five and one shared cycle	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T11:12:06.3300970Z Temporarily overriding HOME='/Users/runner/work/_temp/b6b6dfeb-8d15-40e5-8479-3cca5c598bdf' before making global git config changes
+Native macOS all five and one shared cycle	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T11:12:06.3304180Z Adding repository directory to the temporary git global config as a safe directory
+Native macOS all five and one shared cycle	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T11:12:06.3315540Z [command]/usr/local/bin/git config --global --add safe.directory /Users/runner/work/git-harness/git-harness
+Native macOS all five and one shared cycle	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T11:12:06.3515090Z Removing SSH command configuration
+Native macOS all five and one shared cycle	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T11:12:06.3530350Z [command]/usr/local/bin/git config --local --name-only --get-regexp core\.sshCommand
+Native macOS all five and one shared cycle	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T11:12:06.3711680Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Native macOS all five and one shared cycle	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T11:12:06.6741430Z Removing HTTP extra header
+Native macOS all five and one shared cycle	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T11:12:06.6744350Z [command]/usr/local/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Native macOS all five and one shared cycle	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T11:12:06.6826040Z [command]/usr/local/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Native macOS all five and one shared cycle	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T11:12:06.8572690Z Removing includeIf entries pointing to credentials config files
+Native macOS all five and one shared cycle	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T11:12:06.8575380Z [command]/usr/local/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Native macOS all five and one shared cycle	Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1	2026-12-09T11:12:06.8666750Z [command]/usr/local/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Native macOS all five and one shared cycle	Complete job	﻿2026-12-09T11:12:07.0584820Z Cleaning up orphan processes
+Native macOS all five and one shared cycle	Complete job	2026-12-09T11:12:07.6507630Z Terminate orphan process: pid (5515) (Python)
+Native macOS all five and one shared cycle	Complete job	2026-12-09T11:12:07.6752840Z Terminate orphan process: pid (5514) (uv)

@@ -621,3 +621,94 @@ actualhistoricalHTTP/publicationcause stillUNPROVED. Taskwork.
 Manager/1 next hosted correction coordination: independent7659064f/map6aebaaf7 review has no blocker, final5344P/272worker+233reviewer controls. All supported repeat service operations count without arbitrary frequency veto; actual fixed model outcomes/unknown-malformed-external refusals retained. Historical Mac root cause remains unproved; bounded new failure fields will identify any remaining refusal. Current48248178066 is terminal failed, watcher closed. Manager verified exact87path metadata1b515523/6056654 bytes and takes this metadata-only index window, adding only this task coordination record to the verified names before commit; all439 source unchanged. Authorize one normal fast-forward main push after metadata commit, existing CI only, latest clients and both OS all five adapters/cycle/actualdiagnostics. No duplicate dispatch/localnative/tag/Release/publication/newtimeout/guard change. Reviewer sole standard watcher after actualrun assignment, taskwork until fresh results/formal review.
 
 Manager/1 coordination correction: source7659064f was normally pushed before the metadata commit completed because a generic whitespace check flagged unchanged-format original logs/patch evidence. This was an ordering mistake; source is still exactly independently reviewed/tested6aebaaf7. Preserve original raw bytes, check authored Markdown only, commit the same87 metadata paths locally, and do NOT push metadata during the new source-triggered CI to avoid cancellation. No source rewrite/retry or history rewrite. Next actual run must be bound to head7659064fd5fc0fa3fd67279630388cecc9ad2650.
+
+Manager/1 actual fresh CI48266550718 in_progress, push-event exacthead7659064fd5fc0fa3fd67279630388cecc9ad2650, https://github.com/neprel/git-harness/actions/runs/48266550718 . Tested439map6aebaaf7 matches actual remote source; local metadata80013b6d preserves87 evidence paths and remains unpushed to avoid active-run cancellation. Indexempty/windowreleased. Reviewer sole standard watcher assigned, actual closed mock refusal/preceding guard diagnostics available if Channels fails, no historical-root-cause assumption. Latest existing13 gates and both OS actual log contents required; no duplicate dispatch, retry, tag/Release/publication. Developer source/native/index/push hold.
+
+Manager/1 corrected hosted CI48266550718 terminal notification: standard watcher finishedexit0, all13jobs success including NativeMac148173330274. Reviewer verifies final original Mac6JSON and captured diagnostics before qualified verdict. Owner earlier explicitly requested2–3 successful repetitions rather than assuming one pass proves stability; manager will coordinate one additional existing CI workflow_dispatch on the SAME remote main7659064f after final first-run evidence, no source/client pin/newworkflow change. Prior80013b6d metadata remains local/unpushed, remote actual source unchanged6aebaaf7. No publication/closure before repeat outcome/formal independent review; task remains work.
+
+
+## Independent final exact765 hosted48266550718 assessment — reviewer/1
+
+PASS THISRUN/NO BLOCKING GATE FINDING: exactHEAD7659064f/all439==reviewed6aebaaf7.
+ALL13jobsSUCCESS/12bundles22originalJSON verified0F/E/skip/nativeexit0. BOTHOS
+Codex1/Claude3/OC4/Pi1/Agy2+originalcycle1P; MacClaudeChannels all3P, nofailed
+resultreplaced. PortableLinux5332each/Mac5344each/branch85.7596052–85.812478;
+allversion/lint/map/buildgatesP. ActualclientsbothOS0.175.0/2.1.337/2.5.0/1.8.0/
+1.5.27, originalplatformdigests/locks retained. BOTH actualcyclepayloadscaptured
+24276B/source+textSHA20ea1b2b/false redaction;336lines44distinct independently
+read/inspected,all5fieldwarnings+privacy/projection,noerrors/traceback/escapes.
+WatchFINISHEDexit0/noactivewatch. Original22reports/provenance/hashes +verdict
+probes/TASK-045-tolerant-native-fields/hosted-review-48266550718/ASSESSMENT.md.
+This is FIRSTsuccessfulhostedrun exact765, nottaskclosure; earlier8dc/29e runs
+differentfixture scopes. Managerrecordedowner2–3successfulrepetitions, nextsame
+sourceexistingCI coordinatedseparately; stabilityevidence/formalreview pending.
+HistoricalrejectedHTTP/publicationcause UNPROVED; no particularNative repeat
+sequence or newfailureguardsite claimed frompass. Prioractual482481F preserved.
+No reviewersource/index/Native/dispatch/push/retry/newmonitor/timeout. Taskwork.
+
+Manager/1 owner-requested stability repeat authorized: independently verified first exact7659064f CI48266550718 PASS13/13/22JSON, MacClaudeChannels3P and both OS actual cycle diagnostics inspected. Start ONE standard existing CI workflow_dispatch on remote main7659064fd5fc0fa3fd67279630388cecc9ad2650, unchanged439source6aebaaf7, after previous watcher terminal. Latest-client provisioning remains current/no pins; record any artifact changes honestly. No source or metadata push, new workflow, local Native, retry-by-error suppression, timeout/guard change or Release. Task remainswork pending this second same-code run and formal independent final review. Reviewer sole standard watcher after actualrun assignment.
+
+Manager/1 actual same-code stability repeat48269945415 queued: existing CI workflow_dispatch, exacthead7659064fd5fc0fa3fd67279630388cecc9ad2650 verified, https://github.com/neprel/git-harness/actions/runs/48269945415 . This is the second run of this exact source after green48266550718, not a rerun claimed from older source. Reviewer sole standard watcher; preserve latest-client provenance, all original gates and actual both OS diagnostics. No source/metadata push or duplicate dispatch while active; localmetadata80013b6d remains unpushed. Developer may prepare bounded final evidence draft, no completed submission until repeat outcome.
+
+Manager/1 same-source stability repeat48269945415 actual failure notification: NativeMac148184940462 combined step5 concluded failure; other12jobs pass; sole standardwatch finishedexit1. It is NOT a second success and task/release readiness remains unverified. Reviewer extracts final original Mac JSON/official failed-step log including newly retained rejection IDs/counts and preceding metadata guard site. Actual case/cause remains unproved until that extraction; no duration-based inference, new timeout, automatic retry/dispatch, source change or owner-native action. Accepted firstgreen765 and repeatedLinux/cycle/log proofs retain exact scopes. Developer holds source/native/index/push; final metadata remains draft pending actual repeat verdict.
+
+Manager/1 correction to repeat status: reviewer final GitHub API reports48269945415 run/Macjob/step5 CANCELLED, not a demonstrated failing test. Earlier gh-watch X/exit1 was prematurely described as failure; preserve that history with this correction. Other12jobs passed; Mac export contains only Codex1P, no Claude/remainingadapter/cycle reports or new rejection facts. Official failed-only log empty as expected for cancellation. Reviewer obtains official full job log/annotations for actual cancellation boundary and reason/actor if stated, without guessing. Neither second success nor Claude failure may be claimed. No manager/reviewer/developer cancellation action authorized or issued; do not retry automatically.
+
+Manager/1 actual cancellation mechanism confirmed: GitHub check-run148184940462 annotation explicitly reports job exceeded maximum execution time1h50m0s and operation canceled. It is existing workflow job-budget cancellation, not an exported test failure or proven product timeout cause. Official log retains Codex1P then no further case result; planned next selection Claude but actual internal case/guard unproved, no MacClaude JSON/new closed diagnostic facts. Do not merely increase/remove a job cap to hide a nonterminal wait. Developer read-only investigation assigned: inspect existing workflow/job bound and Claude fixture readiness/owned MCP publication terminal-state reporting; determine whether a known final publication/helper error can end the original wait with retained closed rejection/guard facts rather than waiting for job cancellation. Reuse existing stderr/tag/lifecycle boundaries, no new deadline/polling/collector/input/oracle relaxation or product guard change. Preserve exact cancellation annotations/original17 reports and all successful scoped evidence. No source/native/CI retry authorized until concrete disposition.
+
+
+## Independent final same765 repeat48269945415 assessment — reviewer/1
+
+STABILITY UNCONFIRMED/NOT READY CLOSURE. Finalrun/job/step5 API=CANCELLED,
+not exportedtestcaseFAIL. InitialghwatchX/exit1 was prematurelycalledfailure;
+explicitlycorrected native/user/taskrecord, originalwatch/API retained. GitHub
+checkannotations EXPLICITLYstate jobexceeded maximum1h50m0s; exact765 workflow
+Macjobtimeout110min verified. ExistingOUTERjobcap isdocumentedcancelmechanism,
+not durationinference/newtimeout/manualactorclaim. UnderlyingNativecauseUNPROVED.
+
+ExactHEAD765/all439==6aeb/workflow_dispatch samecode;12jobsP/1cancelled,12bundles
+17originalJSON allEXPORTED0F/E/skip/nativeexit0. MacONLYCodex1P; officiallog
+Codexpass09:26:32 then cancellation11:12:03UTC. PlannednextselectionClaude; no
+actualcase/error/guard/reject facts orClaude/OC/Pi/Agy/cycleJSON exported. No
+fabricatedChannelsF/newclosedfields/zeros or priorMaclogsubstitution. Linuxall5
++cycleP/actualcaptured24276B/SHA20ea/redactedfalse/336lines44distinct inspected
+noerrors. PortableLinux5332each/Mac5344each/branch85.7596052–85.812478,0F/E/skip;
+othergatesP. ComparableLinuxall5/Foundation+MacCodexpins/Node matchfirst765
+success; otherMacnativeclientreports unavailable, no completeidentityclaim.
+Owner2–3successfulsamecoderepetitions NOTmet: first482665success remains, this
+repeatincompletecancelled. No newwatch/source/index/Native/retry/cancel/CI action;
+awaitmanagerdisposition, taskwork.
+[Corrected bounded verdict, official annotation and originals](../../../../probes/TASK-045-tolerant-native-fields/hosted-review-48269945415/ASSESSMENT.md).
+
+Developer/1 READONLY terminal-readiness assessment: sourceMacjobcap .github/workflows/ci.yml226=110minutes matchesactualGitHub1h50annotation; repeat48269945415 CANCELLED, no establishedClaudeF/case/guardcause. ExistingScenario.remaining onlymockmarker;wait_ready allowsunknown5 and checksNativeTUI, neverhelperfinaltag. channel_server finalcatch setswire.failed/stopped andmainexit1; transientMetadataUnknownretries emitnotag. Ordinaryexistingreadinessfixturewithactualcurrent_failure closedtag(tag-found phase4/type3,lastfile12line275) stillmade3check/pumpticks untilcontrolledtestexception; no Native/historycauserepro. Existingboundedcapture0600/installedverifiedMCPstderr andclosedreader canprovide stateevent atEXISTINGremainingguard, no newloop/deadline/input/collector. Proposed4pathscontroller/failure_projection+readiness/failurecaptureunittests; NOTimplemented/authorizedyet. Additionalconcretelegacybug: actualold48248178066tag acceptedbyschema butchannel_failure_facts raisesKeyErrorlast_file; proposeoptionalnewkey.get extractionwithoutschemarelaxation. Evidence channel-terminal-readiness-assessment/ASSESSMENT/ordinary-verification/legacy-tag-verification/source-hashes. Source/workflow/indexunchanged,no Native/CI/push/watch. Requestmanagerconcretescope disposition; no jobcap/owner/metadata/budget/guardrelaxation.
+
+Manager/1 terminal-helper fixture correction authorized per channel-terminal-readiness-assessment: exact four existing controller/failure-projection/readiness-test/failure-capture-test paths. At existing remaining observation guard AFTER mock marker, use existing bounded no-follow private Mac MCP stderr closed-tag snapshot; only a complete validated known final helper-failure tag ends the original wait, persists existing closed failure_observation and raises fixed fixture error. No transient/missing/partial/duplicate/malformed/unknown capture may manufacture terminal failure or ready state; preserve ordinary unknown→busy→idle, descriptor/owner/input and cleanup semantics. This adds no loop/thread/deadline/clock condition/new input/product guard or jobcap change. Narrowly .get optional new last_file/last_line for already accepted legacy tag, keep closed schema/type validation. Focused ordinary actual-final-tag and legacy/negative/precedence/cleanup controls, applicable final checks, exact source/index window/review before any native/CI. The ordinary demonstrated nonterminal-wait defect is independent of unproved cancelled Mac case; do not claim historical cause resolved.
+
+Developer/1 AUTHORIZED terminal-helper state fix FINAL: exact4fixture/parser/unittests, remaining AFTERoriginalmockmarker MacONLY existingboundedcapture one snapshot atoriginalguard; completevalidknownfinalphase/site/type→retainclosedfacts/fixedfixtureerror; no newloop/deadline/input/query/collector/productguard/jobcap. Missing/partial/duplicate/malformed/unknown remainsunknown; normalidentity/unknown→busy→idle retained. Legacyget optionalpreviousfieldsnull withoutschemarelaxation. Final5369P18Nativedeselected77warnings136.70s,total90.99%/branch85.77722946774762%,summary0F/E/skip;focused119P1.36s,ruff345/map/collect18/whitespaceP.439source398a279cad25294af4464ef0b3923a38defd65e792312cc231a5342e735e0d37,inventory8e5dd4c5635c3bae6e10457c3a1d5d5c0b381138858518767346fec56d45fac0,patch73361f5ba9f950ce373169df45c2f3649e13dd2243baa58c279c01f6e455440e. All439diskverified/product112bytesunchanged765/LICENSEpreserved/indexempty. Evidence channel-terminal-readiness-implementation/RESULTS/REVIEW/checks/source/raw5369. Request4pathsourcewindow then independentreview. No Native/CI/push/watch/staging. Historicalrepeat48269945415CANCELLED110min, no actualClaudeF/innercase/guardcause established; statefix nothistoricalcauserepro. Prior765passscopesretained; correctedcandidateNative/stability notyetqualified. Taskwork.
+
+Manager/1 terminal-helper SOURCE-only shared-index window granted: exact4 fixture/parser/test paths inventory8e5dd4c5, tested439source398a279c/patch73361f5b/final5369P+119focused. Verified439disk/indexempty/LICENSE. Stage only listed4 paths, verify staged/result names+hashes, source-only commit, confirm439 Git/disk and releasewindow. Product112 unchanged765; no jobcap/deadline/product guard modification. No task/probe/spec/workflow/owner staging, Native/push/CI. Exact independent review follows; cancelled-run actual inner case/cause remains unproved.
+
+Manager/1 terminal-readiness exact-source review assignment:8f9647b8457fa64c2926903ce6e36af28cee44d2/tested439398a279c/exact4inventory8e5dd4c5, final5369P/119focused. Inspect channel-terminal-readiness-implementation REVIEW/RESULTS/FREEZE/receipt and exact diff: remaining guard after original mock marker, one existing bounded fresh private Mac capture, only known final helper-failure tag aborts wait with preserved closed facts/original error+cleanup. Missing/partial/duplicate/malformed/unknown/non-Mac must retain existing behavior and no false readiness/failure; preserve onboarding and unknown/busy/idle/replacement-owner protections. Legacy accepted tags omit new optional last_file/last_line without KeyError, no schema weakening. Product112/jobcap/deadline unchanged765. Focused independent ordinary controls and reuse unchanged earlier reviews/fullworker, no broad full suite/Native. Record next CI readiness or concrete finding, never historical cancellation-cause claim. Developer may draft bounded cumulative pending metadata (first765green, cancelled repeat, assessment/currentfix), final refresh after review, no staging/source/push/CI yet.
+
+
+## Independent terminal-helper exact fixture review — reviewer/1
+
+SOURCE8f9647b8457fa64c2926903ce6e36af28cee44d2/tested439map398a279c allGit+disk
+verified/exact4existingfixtureparserunitpaths/product112unchanged765/LICENSE.
+NO BLOCKING LOCAL FINDING; READY nextmanagerCI, notclosure/historicalcausefix.
+Independent119P1.19s; actualold482481tag readable/tagfound/phase4site8type3,
+absentoptionalprevioussiteNULL/noKeyError/noinventedidentity. Existingexact
+legacy/newtagvalidation unchanged; extraction.get only. Macremaining checks
+mockmarkerFIRST then existingboundedfreshprivatecapture; knowncompletefinal
+phase/site/type -> existingclosedfacts/fixedfixtureerror, no subsequent action.
+Missing/partial/duplicate/malformed/unknown/nonMac/readerror behavior retained,
+normalunknownbusyidle/owner/descriptor/input/cleanup unchanged, earlierHTTP
+counts preserved. Currenthelperfinalcatch state/source verified; transient
+metadata retries emitnofinaltag. Rawworker5369XML0F/E/skip/85.7772295branch
+verified/reused; no fullrerun. Allproductguards/budgets/workflow/jobcap unchanged.
+DoesNOTdetectallhangs; cancelled482699 exportednoClaude/tag/guard, cannotprove
+predicatewouldfirethen/rootcause. NewfixtureNative/stabilityevidencepending.
+No reviewerproduct/index/Native/fullsuite/CI/watch; taskwork.
+[Exact verdict/evidence](../../../../probes/TASK-045-tolerant-native-fields/reviewer-channel-terminal-readiness/ASSESSMENT.md).
+
+Manager/1 next hosted terminal-fixture CI authorized: exact8f9647b8/tested398a279c/final5369P+119worker+119independent has no review blocker; product112 unchanged765, four fixture/parser/test paths only. First765run succeeded, same-code repeat was CANCELLED by explicit110minute jobcap, not a proven test failure; cancelled actualcase/innercause unproved. New fixture ends only on a captured validated final helper refusal, no new deadline/guard change. Manager takes metadata-only index window for verified101paths/c7f3115d/4806520 bytes plus this task record; preserve raw log/patch whitespace, check authored Markdown only, exact names and source439 before commit. On successful commit, authorize one normal fast-forward main push to existing CI; stop if commit fails, no premature push/duplicate dispatch. Reviewer sole watcher after actualrun assignment; latest clients, original13gates/bothactuallogs and precise failure facts. No Release/tag/publication/ownerNative. Task remainswork, no stable2success claim.

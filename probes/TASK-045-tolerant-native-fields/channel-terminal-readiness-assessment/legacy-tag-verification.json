@@ -1,0 +1,5 @@
+{
+  "status": "existing legacy tag parser raises",
+  "error": "KeyError",
+  "missing_key": "last_file"
+}

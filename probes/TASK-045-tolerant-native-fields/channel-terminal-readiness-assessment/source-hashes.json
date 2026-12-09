@@ -1,0 +1,8 @@
+{
+  ".github/workflows/ci.yml": "69c0360cf3662e28963e1bc7247f223a414522dbfc730632bd442c4076689ac6",
+  "works/tests/native/claude/channel_controller.py": "968adbeaa00e60d67ae0b37b36a1e9b23799e3bf05332928b7346958426fbebf",
+  "works/tests/native/claude/channel_capsule.py": "3d94a936d0113395dd807b5e290261e827e88283e9a129c4cb0468e70d5c9375",
+  "works/tests/native/claude/failure_projection.py": "6a3bcb616fb7a93ddbaaa78090aa7ff16f25cce060dbcc8841e9f6ae31cb04d1",
+  "works/src/git_harness/harnesses/claude/channel_server.py": "9ff7e08b5ef0e45a958ba1516cfdad029a8761d1d27a7fc83d7a57ecdda0f81f",
+  "works/src/git_harness/harnesses/claude/channel_wire.py": "2324ddc4386dbaac682465fe8eb20445e6d04a26555e21583acdb4c4452d92b5"
+}

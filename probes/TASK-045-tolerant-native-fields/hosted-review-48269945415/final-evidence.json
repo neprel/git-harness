@@ -1,0 +1,2016 @@
+{
+  "run": {
+    "conclusion": "cancelled",
+    "databaseId": 48269945415,
+    "event": "workflow_dispatch",
+    "headSha": "7659064fd5fc0fa3fd67279630388cecc9ad2650",
+    "jobs": [
+      {
+        "completedAt": "2026-12-09T11:12:29Z",
+        "conclusion": "cancelled",
+        "databaseId": 148184940462,
+        "name": "Native macOS all five and one shared cycle",
+        "startedAt": "2026-12-09T09:21:54Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-09T09:21:55Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-09T09:21:52Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:24Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "startedAt": "2026-12-09T09:21:55Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:27Z",
+            "conclusion": "success",
+            "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 3,
+            "startedAt": "2026-12-09T09:22:24Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:24:54Z",
+            "conclusion": "success",
+            "name": "Prepare existing renderer and all five latest clients",
+            "number": 4,
+            "startedAt": "2026-12-09T09:22:27Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T11:12:04Z",
+            "conclusion": "cancelled",
+            "name": "Run each adapter once and the shared cycle once under private macOS confinement",
+            "number": 5,
+            "startedAt": "2026-12-09T09:24:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T11:12:06Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+            "number": 6,
+            "startedAt": "2026-12-09T11:12:04Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T11:12:06Z",
+            "conclusion": "skipped",
+            "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 11,
+            "startedAt": "2026-12-09T11:12:06Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T11:12:07Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 12,
+            "startedAt": "2026-12-09T11:12:06Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T11:12:08Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "startedAt": "2026-12-09T11:12:07Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/neprel/git-harness/actions/runs/48269945415/job/148184940462"
+      },
+      {
+        "completedAt": "2026-12-09T09:22:04Z",
+        "conclusion": "success",
+        "databaseId": 148184940621,
+        "name": "Workflow lint",
+        "startedAt": "2026-12-09T09:21:52Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-09T09:21:54Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-09T09:21:53Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:21:58Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "startedAt": "2026-12-09T09:21:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:00Z",
+            "conclusion": "success",
+            "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 3,
+            "startedAt": "2026-12-09T09:21:58Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:02Z",
+            "conclusion": "success",
+            "name": "Run uv sync --locked --dev",
+            "number": 4,
+            "startedAt": "2026-12-09T09:22:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:02Z",
+            "conclusion": "success",
+            "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 7,
+            "startedAt": "2026-12-09T09:22:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:02Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 8,
+            "startedAt": "2026-12-09T09:22:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:02Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 9,
+            "startedAt": "2026-12-09T09:22:02Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/neprel/git-harness/actions/runs/48269945415/job/148184940621"
+      },
+      {
+        "completedAt": "2026-12-09T09:22:56Z",
+        "conclusion": "success",
+        "databaseId": 148184940738,
+        "name": "Native versions pi",
+        "startedAt": "2026-12-09T09:21:53Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-09T09:21:54Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-09T09:21:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:21:58Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "startedAt": "2026-12-09T09:21:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:00Z",
+            "conclusion": "success",
+            "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 3,
+            "startedAt": "2026-12-09T09:21:58Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:48Z",
+            "conclusion": "success",
+            "name": "Prepare verified prerequisites and latest clients",
+            "number": 4,
+            "startedAt": "2026-12-09T09:22:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:54Z",
+            "conclusion": "success",
+            "name": "Verify resolved latest versions only inside audited offline Docker",
+            "number": 5,
+            "startedAt": "2026-12-09T09:22:48Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:55Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+            "number": 6,
+            "startedAt": "2026-12-09T09:22:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:55Z",
+            "conclusion": "success",
+            "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 11,
+            "startedAt": "2026-12-09T09:22:55Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:55Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 12,
+            "startedAt": "2026-12-09T09:22:55Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:55Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "startedAt": "2026-12-09T09:22:55Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/neprel/git-harness/actions/runs/48269945415/job/148184940738"
+      },
+      {
+        "completedAt": "2026-12-09T09:28:02Z",
+        "conclusion": "success",
+        "databaseId": 148184940760,
+        "name": "Native Linux all five and one shared cycle",
+        "startedAt": "2026-12-09T09:21:55Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-09T09:21:56Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-09T09:21:55Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:00Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "startedAt": "2026-12-09T09:21:56Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:01Z",
+            "conclusion": "success",
+            "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 3,
+            "startedAt": "2026-12-09T09:22:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:23:05Z",
+            "conclusion": "success",
+            "name": "Prepare verified prerequisites and latest clients",
+            "number": 4,
+            "startedAt": "2026-12-09T09:22:01Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:27:59Z",
+            "conclusion": "success",
+            "name": "Run each adapter once and the shared cycle once inside offline Docker",
+            "number": 5,
+            "startedAt": "2026-12-09T09:23:05Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:28:00Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+            "number": 6,
+            "startedAt": "2026-12-09T09:27:59Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:28:00Z",
+            "conclusion": "success",
+            "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 11,
+            "startedAt": "2026-12-09T09:28:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:28:01Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 12,
+            "startedAt": "2026-12-09T09:28:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:28:01Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "startedAt": "2026-12-09T09:28:01Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/neprel/git-harness/actions/runs/48269945415/job/148184940760"
+      },
+      {
+        "completedAt": "2026-12-09T09:23:13Z",
+        "conclusion": "success",
+        "databaseId": 148184940805,
+        "name": "Native versions codex",
+        "startedAt": "2026-12-09T09:21:52Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-09T09:21:54Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-09T09:21:53Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:21:59Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "startedAt": "2026-12-09T09:21:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:00Z",
+            "conclusion": "success",
+            "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 3,
+            "startedAt": "2026-12-09T09:21:59Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:23:05Z",
+            "conclusion": "success",
+            "name": "Prepare verified prerequisites and latest clients",
+            "number": 4,
+            "startedAt": "2026-12-09T09:22:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:23:10Z",
+            "conclusion": "success",
+            "name": "Verify resolved latest versions only inside audited offline Docker",
+            "number": 5,
+            "startedAt": "2026-12-09T09:23:05Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:23:11Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+            "number": 6,
+            "startedAt": "2026-12-09T09:23:10Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:23:11Z",
+            "conclusion": "success",
+            "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 11,
+            "startedAt": "2026-12-09T09:23:11Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:23:12Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 12,
+            "startedAt": "2026-12-09T09:23:11Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:23:12Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "startedAt": "2026-12-09T09:23:12Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/neprel/git-harness/actions/runs/48269945415/job/148184940805"
+      },
+      {
+        "completedAt": "2026-12-09T09:23:40Z",
+        "conclusion": "success",
+        "databaseId": 148184940806,
+        "name": "Native versions opencode",
+        "startedAt": "2026-12-09T09:21:52Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-09T09:21:56Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-09T09:21:53Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:03Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "startedAt": "2026-12-09T09:21:56Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:04Z",
+            "conclusion": "success",
+            "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 3,
+            "startedAt": "2026-12-09T09:22:03Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:23:30Z",
+            "conclusion": "success",
+            "name": "Prepare verified prerequisites and latest clients",
+            "number": 4,
+            "startedAt": "2026-12-09T09:22:04Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:23:38Z",
+            "conclusion": "success",
+            "name": "Verify resolved latest versions only inside audited offline Docker",
+            "number": 5,
+            "startedAt": "2026-12-09T09:23:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:23:39Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+            "number": 6,
+            "startedAt": "2026-12-09T09:23:38Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:23:39Z",
+            "conclusion": "success",
+            "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 11,
+            "startedAt": "2026-12-09T09:23:39Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:23:39Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 12,
+            "startedAt": "2026-12-09T09:23:39Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:23:39Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "startedAt": "2026-12-09T09:23:39Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/neprel/git-harness/actions/runs/48269945415/job/148184940806"
+      },
+      {
+        "completedAt": "2026-12-09T09:23:44Z",
+        "conclusion": "success",
+        "databaseId": 148184940827,
+        "name": "Native versions claude",
+        "startedAt": "2026-12-09T09:21:52Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-09T09:21:55Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-09T09:21:53Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:21:59Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "startedAt": "2026-12-09T09:21:55Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:02Z",
+            "conclusion": "success",
+            "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 3,
+            "startedAt": "2026-12-09T09:21:59Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:23:29Z",
+            "conclusion": "success",
+            "name": "Prepare verified prerequisites and latest clients",
+            "number": 4,
+            "startedAt": "2026-12-09T09:22:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:23:39Z",
+            "conclusion": "success",
+            "name": "Verify resolved latest versions only inside audited offline Docker",
+            "number": 5,
+            "startedAt": "2026-12-09T09:23:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:23:41Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+            "number": 6,
+            "startedAt": "2026-12-09T09:23:39Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:23:41Z",
+            "conclusion": "success",
+            "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 11,
+            "startedAt": "2026-12-09T09:23:41Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:23:41Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 12,
+            "startedAt": "2026-12-09T09:23:41Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:23:41Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "startedAt": "2026-12-09T09:23:41Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/neprel/git-harness/actions/runs/48269945415/job/148184940827"
+      },
+      {
+        "completedAt": "2026-12-09T09:31:51Z",
+        "conclusion": "success",
+        "databaseId": 148184940851,
+        "name": "Portable macos-15-intel Python 3.11",
+        "startedAt": "2026-12-09T09:21:54Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-09T09:21:56Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-09T09:21:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:14Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "startedAt": "2026-12-09T09:21:56Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:22Z",
+            "conclusion": "success",
+            "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 3,
+            "startedAt": "2026-12-09T09:22:14Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:23Z",
+            "conclusion": "success",
+            "name": "Run uv sync --locked --dev",
+            "number": 4,
+            "startedAt": "2026-12-09T09:22:22Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:24Z",
+            "conclusion": "success",
+            "name": "Lint and requirement map",
+            "number": 5,
+            "startedAt": "2026-12-09T09:22:23Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:30:08Z",
+            "conclusion": "success",
+            "name": "Portable tests and branch coverage",
+            "number": 6,
+            "startedAt": "2026-12-09T09:22:24Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:30:08Z",
+            "conclusion": "success",
+            "name": "Sanitized test report",
+            "number": 7,
+            "startedAt": "2026-12-09T09:30:08Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:31:41Z",
+            "conclusion": "success",
+            "name": "Build and clean-install both distributions",
+            "number": 8,
+            "startedAt": "2026-12-09T09:30:08Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:31:44Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+            "number": 9,
+            "startedAt": "2026-12-09T09:31:41Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:31:46Z",
+            "conclusion": "success",
+            "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 17,
+            "startedAt": "2026-12-09T09:31:44Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:31:47Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 18,
+            "startedAt": "2026-12-09T09:31:46Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:31:48Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 19,
+            "startedAt": "2026-12-09T09:31:47Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/neprel/git-harness/actions/runs/48269945415/job/148184940851"
+      },
+      {
+        "completedAt": "2026-12-09T09:30:20Z",
+        "conclusion": "success",
+        "databaseId": 148184940929,
+        "name": "Portable macos-15-intel Python 3.12",
+        "startedAt": "2026-12-09T09:21:53Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-09T09:21:55Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-09T09:21:53Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:13Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "startedAt": "2026-12-09T09:21:56Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:16Z",
+            "conclusion": "success",
+            "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 3,
+            "startedAt": "2026-12-09T09:22:13Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:17Z",
+            "conclusion": "success",
+            "name": "Run uv sync --locked --dev",
+            "number": 4,
+            "startedAt": "2026-12-09T09:22:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:18Z",
+            "conclusion": "success",
+            "name": "Lint and requirement map",
+            "number": 5,
+            "startedAt": "2026-12-09T09:22:17Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:28:58Z",
+            "conclusion": "success",
+            "name": "Portable tests and branch coverage",
+            "number": 6,
+            "startedAt": "2026-12-09T09:22:18Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:28:58Z",
+            "conclusion": "success",
+            "name": "Sanitized test report",
+            "number": 7,
+            "startedAt": "2026-12-09T09:28:58Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:30:15Z",
+            "conclusion": "success",
+            "name": "Build and clean-install both distributions",
+            "number": 8,
+            "startedAt": "2026-12-09T09:28:58Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:30:16Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+            "number": 9,
+            "startedAt": "2026-12-09T09:30:15Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:30:16Z",
+            "conclusion": "success",
+            "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 17,
+            "startedAt": "2026-12-09T09:30:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:30:17Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 18,
+            "startedAt": "2026-12-09T09:30:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:30:18Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 19,
+            "startedAt": "2026-12-09T09:30:17Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/neprel/git-harness/actions/runs/48269945415/job/148184940929"
+      },
+      {
+        "completedAt": "2026-12-09T09:32:41Z",
+        "conclusion": "success",
+        "databaseId": 148184940936,
+        "name": "Portable macos-15-intel Python 3.13",
+        "startedAt": "2026-12-09T09:21:55Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-09T09:22:00Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-09T09:21:56Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:25Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "startedAt": "2026-12-09T09:22:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:33Z",
+            "conclusion": "success",
+            "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 3,
+            "startedAt": "2026-12-09T09:22:25Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:36Z",
+            "conclusion": "success",
+            "name": "Run uv sync --locked --dev",
+            "number": 4,
+            "startedAt": "2026-12-09T09:22:33Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:37Z",
+            "conclusion": "success",
+            "name": "Lint and requirement map",
+            "number": 5,
+            "startedAt": "2026-12-09T09:22:36Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:30:53Z",
+            "conclusion": "success",
+            "name": "Portable tests and branch coverage",
+            "number": 6,
+            "startedAt": "2026-12-09T09:22:37Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:30:53Z",
+            "conclusion": "success",
+            "name": "Sanitized test report",
+            "number": 7,
+            "startedAt": "2026-12-09T09:30:53Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:32:34Z",
+            "conclusion": "success",
+            "name": "Build and clean-install both distributions",
+            "number": 8,
+            "startedAt": "2026-12-09T09:30:53Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:32:36Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+            "number": 9,
+            "startedAt": "2026-12-09T09:32:34Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:32:36Z",
+            "conclusion": "success",
+            "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 17,
+            "startedAt": "2026-12-09T09:32:36Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:32:37Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 18,
+            "startedAt": "2026-12-09T09:32:36Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:32:38Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 19,
+            "startedAt": "2026-12-09T09:32:37Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/neprel/git-harness/actions/runs/48269945415/job/148184940936"
+      },
+      {
+        "completedAt": "2026-12-09T09:24:52Z",
+        "conclusion": "success",
+        "databaseId": 148184941066,
+        "name": "Portable ubuntu-latest Python 3.11",
+        "startedAt": "2026-12-09T09:21:52Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-09T09:21:54Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-09T09:21:53Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:21:58Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "startedAt": "2026-12-09T09:21:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:00Z",
+            "conclusion": "success",
+            "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 3,
+            "startedAt": "2026-12-09T09:21:58Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:02Z",
+            "conclusion": "success",
+            "name": "Run uv sync --locked --dev",
+            "number": 4,
+            "startedAt": "2026-12-09T09:22:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:02Z",
+            "conclusion": "success",
+            "name": "Lint and requirement map",
+            "number": 5,
+            "startedAt": "2026-12-09T09:22:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:24:28Z",
+            "conclusion": "success",
+            "name": "Portable tests and branch coverage",
+            "number": 6,
+            "startedAt": "2026-12-09T09:22:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:24:28Z",
+            "conclusion": "success",
+            "name": "Sanitized test report",
+            "number": 7,
+            "startedAt": "2026-12-09T09:24:28Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:24:48Z",
+            "conclusion": "success",
+            "name": "Build and clean-install both distributions",
+            "number": 8,
+            "startedAt": "2026-12-09T09:24:28Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:24:49Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+            "number": 9,
+            "startedAt": "2026-12-09T09:24:48Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:24:50Z",
+            "conclusion": "success",
+            "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 17,
+            "startedAt": "2026-12-09T09:24:49Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:24:50Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 18,
+            "startedAt": "2026-12-09T09:24:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:24:50Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 19,
+            "startedAt": "2026-12-09T09:24:50Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/neprel/git-harness/actions/runs/48269945415/job/148184941066"
+      },
+      {
+        "completedAt": "2026-12-09T09:24:54Z",
+        "conclusion": "success",
+        "databaseId": 148184941112,
+        "name": "Portable ubuntu-latest Python 3.13",
+        "startedAt": "2026-12-09T09:21:53Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-09T09:21:55Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-09T09:21:53Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:00Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "startedAt": "2026-12-09T09:21:55Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:02Z",
+            "conclusion": "success",
+            "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 3,
+            "startedAt": "2026-12-09T09:22:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:04Z",
+            "conclusion": "success",
+            "name": "Run uv sync --locked --dev",
+            "number": 4,
+            "startedAt": "2026-12-09T09:22:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:04Z",
+            "conclusion": "success",
+            "name": "Lint and requirement map",
+            "number": 5,
+            "startedAt": "2026-12-09T09:22:04Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:24:27Z",
+            "conclusion": "success",
+            "name": "Portable tests and branch coverage",
+            "number": 6,
+            "startedAt": "2026-12-09T09:22:04Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:24:28Z",
+            "conclusion": "success",
+            "name": "Sanitized test report",
+            "number": 7,
+            "startedAt": "2026-12-09T09:24:27Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:24:49Z",
+            "conclusion": "success",
+            "name": "Build and clean-install both distributions",
+            "number": 8,
+            "startedAt": "2026-12-09T09:24:28Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:24:50Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+            "number": 9,
+            "startedAt": "2026-12-09T09:24:49Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:24:51Z",
+            "conclusion": "success",
+            "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 17,
+            "startedAt": "2026-12-09T09:24:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:24:51Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 18,
+            "startedAt": "2026-12-09T09:24:51Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:24:51Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 19,
+            "startedAt": "2026-12-09T09:24:51Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/neprel/git-harness/actions/runs/48269945415/job/148184941112"
+      },
+      {
+        "completedAt": "2026-12-09T09:25:24Z",
+        "conclusion": "success",
+        "databaseId": 148184941421,
+        "name": "Portable ubuntu-latest Python 3.12",
+        "startedAt": "2026-12-09T09:21:53Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-09T09:21:54Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-09T09:21:53Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:21:59Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "startedAt": "2026-12-09T09:21:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:01Z",
+            "conclusion": "success",
+            "name": "Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 3,
+            "startedAt": "2026-12-09T09:21:59Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:02Z",
+            "conclusion": "success",
+            "name": "Run uv sync --locked --dev",
+            "number": 4,
+            "startedAt": "2026-12-09T09:22:01Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:22:02Z",
+            "conclusion": "success",
+            "name": "Lint and requirement map",
+            "number": 5,
+            "startedAt": "2026-12-09T09:22:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:24:54Z",
+            "conclusion": "success",
+            "name": "Portable tests and branch coverage",
+            "number": 6,
+            "startedAt": "2026-12-09T09:22:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:24:54Z",
+            "conclusion": "success",
+            "name": "Sanitized test report",
+            "number": 7,
+            "startedAt": "2026-12-09T09:24:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:25:20Z",
+            "conclusion": "success",
+            "name": "Build and clean-install both distributions",
+            "number": 8,
+            "startedAt": "2026-12-09T09:24:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:25:21Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+            "number": 9,
+            "startedAt": "2026-12-09T09:25:20Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:25:21Z",
+            "conclusion": "success",
+            "name": "Post Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d",
+            "number": 17,
+            "startedAt": "2026-12-09T09:25:21Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:25:21Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 18,
+            "startedAt": "2026-12-09T09:25:21Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-09T09:25:22Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 19,
+            "startedAt": "2026-12-09T09:25:21Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/neprel/git-harness/actions/runs/48269945415/job/148184941421"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/neprel/git-harness/actions/runs/48269945415"
+  },
+  "artifacts": {
+    "total_count": 12,
+    "artifacts": [
+      {
+        "id": 16274708059,
+        "node_id": "MDg6QXJ0aWZhY3QxNjI3NDcwODA1OQ==",
+        "name": "macos-native-acceptance-all-1",
+        "size_in_bytes": 615,
+        "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16274708059",
+        "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16274708059/zip",
+        "expired": false,
+        "digest": "sha256:847839da5646425d9b2b03c65bbbc366bf1ec04eabf3c8f53295d1c309565081",
+        "created_at": "2026-12-09T11:12:09Z",
+        "updated_at": "2026-12-09T11:12:09Z",
+        "expires_at": "2026-12-16T11:12:05Z",
+        "workflow_run": {
+          "id": 48269945415,
+          "repository_id": 1472945224,
+          "head_repository_id": 1472945224,
+          "head_branch": "main",
+          "head_sha": "7659064fd5fc0fa3fd67279630388cecc9ad2650"
+        }
+      },
+      {
+        "id": 16268405330,
+        "node_id": "MDg6QXJ0aWZhY3QxNjI2ODQwNTMzMA==",
+        "name": "portable-macos-15-intel-3.13-1",
+        "size_in_bytes": 265,
+        "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16268405330",
+        "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16268405330/zip",
+        "expired": false,
+        "digest": "sha256:613d8de410d43f5505a445d70706bae303b72418cd603cf2be41da6181f80c99",
+        "created_at": "2026-12-09T09:32:36Z",
+        "updated_at": "2026-12-09T09:32:36Z",
+        "expires_at": "2026-12-16T09:32:35Z",
+        "workflow_run": {
+          "id": 48269945415,
+          "repository_id": 1472945224,
+          "head_repository_id": 1472945224,
+          "head_branch": "main",
+          "head_sha": "7659064fd5fc0fa3fd67279630388cecc9ad2650"
+        }
+      },
+      {
+        "id": 16267931190,
+        "node_id": "MDg6QXJ0aWZhY3QxNjI2NzkzMTE5MA==",
+        "name": "native-opencode-1",
+        "size_in_bytes": 599,
+        "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16267931190",
+        "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16267931190/zip",
+        "expired": false,
+        "digest": "sha256:82f9f5132130a29888292ff46fc8f446459cb99c33aad93c397b1482ea14a1cd",
+        "created_at": "2026-12-09T09:23:38Z",
+        "updated_at": "2026-12-09T09:23:38Z",
+        "expires_at": "2026-12-16T09:23:38Z",
+        "workflow_run": {
+          "id": 48269945415,
+          "repository_id": 1472945224,
+          "head_repository_id": 1472945224,
+          "head_branch": "main",
+          "head_sha": "7659064fd5fc0fa3fd67279630388cecc9ad2650"
+        }
+      },
+      {
+        "id": 16267910364,
+        "node_id": "MDg6QXJ0aWZhY3QxNjI2NzkxMDM2NA==",
+        "name": "portable-ubuntu-latest-3.11-1",
+        "size_in_bytes": 266,
+        "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16267910364",
+        "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16267910364/zip",
+        "expired": false,
+        "digest": "sha256:db9c7ed36286f2c5e11890e62744323085730c4a8833b0d98ab43ce17d450aa7",
+        "created_at": "2026-12-09T09:24:49Z",
+        "updated_at": "2026-12-09T09:24:49Z",
+        "expires_at": "2026-12-16T09:24:49Z",
+        "workflow_run": {
+          "id": 48269945415,
+          "repository_id": 1472945224,
+          "head_repository_id": 1472945224,
+          "head_branch": "main",
+          "head_sha": "7659064fd5fc0fa3fd67279630388cecc9ad2650"
+        }
+      },
+      {
+        "id": 16267818549,
+        "node_id": "MDg6QXJ0aWZhY3QxNjI2NzgxODU0OQ==",
+        "name": "portable-macos-15-intel-3.11-1",
+        "size_in_bytes": 266,
+        "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16267818549",
+        "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16267818549/zip",
+        "expired": false,
+        "digest": "sha256:666f99d1aea58dd8aa381ced001247f212b9ddfe287ba7066a6c2ba04bc23667",
+        "created_at": "2026-12-09T09:31:45Z",
+        "updated_at": "2026-12-09T09:31:45Z",
+        "expires_at": "2026-12-16T09:31:43Z",
+        "workflow_run": {
+          "id": 48269945415,
+          "repository_id": 1472945224,
+          "head_repository_id": 1472945224,
+          "head_branch": "main",
+          "head_sha": "7659064fd5fc0fa3fd67279630388cecc9ad2650"
+        }
+      },
+      {
+        "id": 16267735778,
+        "node_id": "MDg6QXJ0aWZhY3QxNjI2NzczNTc3OA==",
+        "name": "portable-ubuntu-latest-3.12-1",
+        "size_in_bytes": 266,
+        "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16267735778",
+        "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16267735778/zip",
+        "expired": false,
+        "digest": "sha256:b80913265877f04237bc5a70923b2b471d2c03b8a27046ccc72a4815193c2a29",
+        "created_at": "2026-12-09T09:25:21Z",
+        "updated_at": "2026-12-09T09:25:21Z",
+        "expires_at": "2026-12-16T09:25:20Z",
+        "workflow_run": {
+          "id": 48269945415,
+          "repository_id": 1472945224,
+          "head_repository_id": 1472945224,
+          "head_branch": "main",
+          "head_sha": "7659064fd5fc0fa3fd67279630388cecc9ad2650"
+        }
+      },
+      {
+        "id": 16267726595,
+        "node_id": "MDg6QXJ0aWZhY3QxNjI2NzcyNjU5NQ==",
+        "name": "portable-macos-15-intel-3.12-1",
+        "size_in_bytes": 266,
+        "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16267726595",
+        "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16267726595/zip",
+        "expired": false,
+        "digest": "sha256:7dacdacf17d5b2e1a2a07b0e0ea8beca25623dfcf9618a80a4836bccad19c23a",
+        "created_at": "2026-12-09T09:30:16Z",
+        "updated_at": "2026-12-09T09:30:16Z",
+        "expires_at": "2026-12-16T09:30:15Z",
+        "workflow_run": {
+          "id": 48269945415,
+          "repository_id": 1472945224,
+          "head_repository_id": 1472945224,
+          "head_branch": "main",
+          "head_sha": "7659064fd5fc0fa3fd67279630388cecc9ad2650"
+        }
+      },
+      {
+        "id": 16267666600,
+        "node_id": "MDg6QXJ0aWZhY3QxNjI2NzY2NjYwMA==",
+        "name": "native-pi-1",
+        "size_in_bytes": 616,
+        "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16267666600",
+        "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16267666600/zip",
+        "expired": false,
+        "digest": "sha256:c604b1f04fec58059ec3214e398c2cdc99a4535131687dcc213687d7eed75ac4",
+        "created_at": "2026-12-09T09:22:54Z",
+        "updated_at": "2026-12-09T09:22:54Z",
+        "expires_at": "2026-12-16T09:22:54Z",
+        "workflow_run": {
+          "id": 48269945415,
+          "repository_id": 1472945224,
+          "head_repository_id": 1472945224,
+          "head_branch": "main",
+          "head_sha": "7659064fd5fc0fa3fd67279630388cecc9ad2650"
+        }
+      },
+      {
+        "id": 16267565949,
+        "node_id": "MDg6QXJ0aWZhY3QxNjI2NzU2NTk0OQ==",
+        "name": "native-codex-1",
+        "size_in_bytes": 599,
+        "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16267565949",
+        "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16267565949/zip",
+        "expired": false,
+        "digest": "sha256:bbe0c25243250d51cd94a89ca319edcaec6ad70b72cd7c6e3df8ddf667832f75",
+        "created_at": "2026-12-09T09:23:11Z",
+        "updated_at": "2026-12-09T09:23:11Z",
+        "expires_at": "2026-12-16T09:23:10Z",
+        "workflow_run": {
+          "id": 48269945415,
+          "repository_id": 1472945224,
+          "head_repository_id": 1472945224,
+          "head_branch": "main",
+          "head_sha": "7659064fd5fc0fa3fd67279630388cecc9ad2650"
+        }
+      },
+      {
+        "id": 16267186317,
+        "node_id": "MDg6QXJ0aWZhY3QxNjI2NzE4NjMxNw==",
+        "name": "native-claude-1",
+        "size_in_bytes": 612,
+        "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16267186317",
+        "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16267186317/zip",
+        "expired": false,
+        "digest": "sha256:bb94c81e11992e6f805770b8c5f2e9d7b0b56335fff83b50b6b1f7f5461d0a01",
+        "created_at": "2026-12-09T09:23:41Z",
+        "updated_at": "2026-12-09T09:23:41Z",
+        "expires_at": "2026-12-16T09:23:40Z",
+        "workflow_run": {
+          "id": 48269945415,
+          "repository_id": 1472945224,
+          "head_repository_id": 1472945224,
+          "head_branch": "main",
+          "head_sha": "7659064fd5fc0fa3fd67279630388cecc9ad2650"
+        }
+      },
+      {
+        "id": 16266443384,
+        "node_id": "MDg6QXJ0aWZhY3QxNjI2NjQ0MzM4NA==",
+        "name": "native-acceptance-all-1",
+        "size_in_bytes": 5176,
+        "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16266443384",
+        "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16266443384/zip",
+        "expired": false,
+        "digest": "sha256:02acadb2e1a667a9a7ed11deb88dc58fadc9c0aa596da82aa407352bf90b6941",
+        "created_at": "2026-12-09T09:28:00Z",
+        "updated_at": "2026-12-09T09:28:00Z",
+        "expires_at": "2026-12-16T09:27:59Z",
+        "workflow_run": {
+          "id": 48269945415,
+          "repository_id": 1472945224,
+          "head_repository_id": 1472945224,
+          "head_branch": "main",
+          "head_sha": "7659064fd5fc0fa3fd67279630388cecc9ad2650"
+        }
+      },
+      {
+        "id": 16266272597,
+        "node_id": "MDg6QXJ0aWZhY3QxNjI2NjI3MjU5Nw==",
+        "name": "portable-ubuntu-latest-3.13-1",
+        "size_in_bytes": 266,
+        "url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16266272597",
+        "archive_download_url": "https://api.github.com/repos/neprel/git-harness/actions/artifacts/16266272597/zip",
+        "expired": false,
+        "digest": "sha256:ca87dc0c8cd634b8bd78e8ad04f4b3df55995f6d7aa4672f4051761648767cd2",
+        "created_at": "2026-12-09T09:24:50Z",
+        "updated_at": "2026-12-09T09:24:50Z",
+        "expires_at": "2026-12-16T09:24:49Z",
+        "workflow_run": {
+          "id": 48269945415,
+          "repository_id": 1472945224,
+          "head_repository_id": 1472945224,
+          "head_branch": "main",
+          "head_sha": "7659064fd5fc0fa3fd67279630388cecc9ad2650"
+        }
+      }
+    ]
+  },
+  "original_json_reports": [
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-codex.json",
+      "bytes": 817,
+      "sha256": "58f17fbd77259dbb666bc0209b1af9e88d5f76dfe601c41b3ce4bac192d23438",
+      "report": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "codex",
+        "suite": "acceptance",
+        "exit": 0,
+        "platform": "darwin",
+        "architecture": "x86_64",
+        "os_release": "24.6.0",
+        "pin": {
+          "version": "0.175.0",
+          "sha256": "0202833d13666f3e40948691576b02e98776e34173fff1bb48fcc104c5aa06b7",
+          "lock_sha256": "0e3eff5a9c3dea9ca6ed20f82d430640820bb61e21db63253c26c4617b74add9",
+          "source": "https://registry.npmjs.org/@openai/codex",
+          "package": "@openai/codex",
+          "platform": "darwin",
+          "architecture": "x86_64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+          "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-antigravity.json",
+      "bytes": 1146,
+      "sha256": "5283a35a8370292fb978086464fbe850cc2cfa8f0943d67dd9912f129975e596",
+      "report": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [
+          {
+            "primary_native_canonical_events": 7,
+            "final_history_after_normal_exit": true,
+            "persisted_native_core_equal": true,
+            "persisted_native_loss_counts_equal": true,
+            "displayed_trigger_events_not_persisted": 3
+          }
+        ],
+        "client": "antigravity",
+        "suite": "acceptance",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "aarch64",
+        "os_release": "7.0.0-1020-azure",
+        "pin": {
+          "version": "1.5.27",
+          "sha256": "8cfc8f3138f7f93a8d7803d450379f27db9319c144102ad75635ef5f41f7d049",
+          "archive_sha256": "bd48b7c4d813475221540ed0dc6e1b7bdc5403f7a7542dab0a7f420bd44ae54d",
+          "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.27/agy_cli_linux_arm64.tar.gz",
+          "release_tag": "1.5.27",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+          "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-claude.json",
+      "bytes": 852,
+      "sha256": "2b43e80c1ef8a9bbb62309029c0c4efba5ed4915d584c4377a675b5637e89889",
+      "report": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "claude",
+        "suite": "acceptance",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "aarch64",
+        "os_release": "7.0.0-1020-azure",
+        "pin": {
+          "version": "2.1.337",
+          "sha256": "1159d8c5981163c3c988f8f543f0314ae2decee19d9c97926bad203ce93fb5ca",
+          "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+          "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+          "package": "@anthropic-ai/claude-code",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+          "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-codex.json",
+      "bytes": 827,
+      "sha256": "1f25b82679569e0cef1480dd8ad90ba7db39e93d0d2ef90ebbd86e1181ac68de",
+      "report": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "codex",
+        "suite": "acceptance",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "aarch64",
+        "os_release": "7.0.0-1020-azure",
+        "pin": {
+          "version": "0.175.0",
+          "sha256": "923388e6efdfe5aad451cbbbbbdb6942e4cb56d760f440a7c412ace24e77a752",
+          "lock_sha256": "0e3eff5a9c3dea9ca6ed20f82d430640820bb61e21db63253c26c4617b74add9",
+          "source": "https://registry.npmjs.org/@openai/codex",
+          "package": "@openai/codex",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+          "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-cycle.json",
+      "bytes": 27762,
+      "sha256": "5d2116d44977dba2e09a1d47a821cf04a225fbe4d6fa28d0322658c801776c60",
+      "report": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "codex",
+        "suite": "cycle",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "aarch64",
+        "os_release": "7.0.0-1020-azure",
+        "pin": {
+          "version": "0.175.0",
+          "sha256": "923388e6efdfe5aad451cbbbbbdb6942e4cb56d760f440a7c412ace24e77a752",
+          "lock_sha256": "0e3eff5a9c3dea9ca6ed20f82d430640820bb61e21db63253c26c4617b74add9",
+          "source": "https://registry.npmjs.org/@openai/codex",
+          "package": "@openai/codex",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "diagnostics": {
+          "status": "captured",
+          "bytes": 24276,
+          "sha256": "20ea1b2b2cff1079de6efcfae037e092e9cce567b6534dd41f83de980e95bc25",
+          "text": "warning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'origin'\nwarning: Claude read_history: additional native field 'promptId'\nwarning: Claude read_history: additional native field 'promptSource'\nwarning: Claude read_history: additional native field 'turnOrigin'\nwarning: Claude read_history: additional native field 'turnPromptId'\nwarning: Claude read_history: additional native field 'apiBlockIndex'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'madeBy'\nwarning: Claude read_history: additional native field 'perTurnEffort'\nwarning: Claude read_history: additional native field 'promptCacheRequested'\nwarning: Claude read_history: additional native field 'requestRef'\nwarning: Claude read_history: additional native field 'requestedModel'\nwarning: Claude read_history: additional native field 'session_id'\nwarning: Claude read_history: additional native field 'stop_details'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'origin'\nwarning: Claude read_history: additional native field 'promptId'\nwarning: Claude read_history: additional native field 'promptSource'\nwarning: Claude read_history: additional native field 'turnOrigin'\nwarning: Claude read_history: additional native field 'turnPromptId'\nwarning: Claude read_history: additional native field 'apiBlockIndex'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'madeBy'\nwarning: Claude read_history: additional native field 'perTurnEffort'\nwarning: Claude read_history: additional native field 'promptCacheRequested'\nwarning: Claude read_history: additional native field 'requestRef'\nwarning: Claude read_history: additional native field 'requestedModel'\nwarning: Claude read_history: additional native field 'session_id'\nwarning: Claude read_history: additional native field 'stop_details'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'origin'\nwarning: Claude read_history: additional native field 'promptId'\nwarning: Claude read_history: additional native field 'promptSource'\nwarning: Claude read_history: additional native field 'turnOrigin'\nwarning: Claude read_history: additional native field 'turnPromptId'\nwarning: Claude read_history: additional native field 'apiBlockIndex'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'madeBy'\nwarning: Claude read_history: additional native field 'perTurnEffort'\nwarning: Claude read_history: additional native field 'promptCacheRequested'\nwarning: Claude read_history: additional native field 'requestRef'\nwarning: Claude read_history: additional native field 'requestedModel'\nwarning: Claude read_history: additional native field 'session_id'\nwarning: Claude read_history: additional native field 'stop_details'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'origin'\nwarning: Claude read_history: additional native field 'promptId'\nwarning: Claude read_history: additional native field 'promptSource'\nwarning: Claude read_history: additional native field 'turnOrigin'\nwarning: Claude read_history: additional native field 'turnPromptId'\nwarning: Claude read_history: additional native field 'apiBlockIndex'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'madeBy'\nwarning: Claude read_history: additional native field 'perTurnEffort'\nwarning: Claude read_history: additional native field 'promptCacheRequested'\nwarning: Claude read_history: additional native field 'requestRef'\nwarning: Claude read_history: additional native field 'requestedModel'\nwarning: Claude read_history: additional native field 'session_id'\nwarning: Claude read_history: additional native field 'stop_details'\nwarning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: Destination projection reports losses; canonical originals remain available.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'origin'\nwarning: Claude read_history: additional native field 'promptId'\nwarning: Claude read_history: additional native field 'promptSource'\nwarning: Claude read_history: additional native field 'turnOrigin'\nwarning: Claude read_history: additional native field 'turnPromptId'\nwarning: Claude read_history: additional native field 'apiBlockIndex'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'madeBy'\nwarning: Claude read_history: additional native field 'perTurnEffort'\nwarning: Claude read_history: additional native field 'promptCacheRequested'\nwarning: Claude read_history: additional native field 'requestRef'\nwarning: Claude read_history: additional native field 'requestedModel'\nwarning: Claude read_history: additional native field 'session_id'\nwarning: Claude read_history: additional native field 'stop_details'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'origin'\nwarning: Claude read_history: additional native field 'promptId'\nwarning: Claude read_history: additional native field 'promptSource'\nwarning: Claude read_history: additional native field 'turnOrigin'\nwarning: Claude read_history: additional native field 'turnPromptId'\nwarning: Claude read_history: additional native field 'apiBlockIndex'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'madeBy'\nwarning: Claude read_history: additional native field 'perTurnEffort'\nwarning: Claude read_history: additional native field 'promptCacheRequested'\nwarning: Claude read_history: additional native field 'requestRef'\nwarning: Claude read_history: additional native field 'requestedModel'\nwarning: Claude read_history: additional native field 'session_id'\nwarning: Claude read_history: additional native field 'stop_details'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'outcome'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'busy'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'agents'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'rawFinish'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'outcome'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'busy'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Destination projection reports losses; canonical originals remain available.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'outcome'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'busy'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'agents'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'rawFinish'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'outcome'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'busy'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Pi read_history: additional native field 'durationMs'\nwarning: Pi read_history: additional native field 'rawStopReason'\nwarning: Pi read_history: additional native field 'responseId'\nwarning: Pi read_history: additional native field 'thinkingLevel'\nwarning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Destination projection reports losses; canonical originals remain available.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Pi read_history: additional native field 'durationMs'\nwarning: Pi read_history: additional native field 'rawStopReason'\nwarning: Pi read_history: additional native field 'responseId'\nwarning: Pi read_history: additional native field 'thinkingLevel'\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history user-step payload: additional native field 3\nwarning: Antigravity read_history user-step payload: additional native field 4\nwarning: Antigravity read_history user-step payload: additional native field 12\nwarning: Antigravity read_history user-step payload: additional native field 18\nwarning: Antigravity read_history system-step payload: additional native field 1\nwarning: Antigravity read_history system-step payload: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 1\nwarning: Antigravity read_history agent message: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 5\nwarning: Antigravity read_history agent message: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 8\nwarning: Antigravity read_history assistant-step payload: additional native field 12\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history user-step payload: additional native field 3\nwarning: Antigravity read_history user-step payload: additional native field 4\nwarning: Antigravity read_history user-step payload: additional native field 12\nwarning: Antigravity read_history user-step payload: additional native field 18\nwarning: Antigravity read_history system-step payload: additional native field 1\nwarning: Antigravity read_history system-step payload: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 1\nwarning: Antigravity read_history agent message: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 5\nwarning: Antigravity read_history agent message: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 8\nwarning: Antigravity read_history assistant-step payload: additional native field 12\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Destination projection reports losses; canonical originals remain available.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history user-step payload: additional native field 3\nwarning: Antigravity read_history user-step payload: additional native field 4\nwarning: Antigravity read_history user-step payload: additional native field 12\nwarning: Antigravity read_history user-step payload: additional native field 18\nwarning: Antigravity read_history system-step payload: additional native field 1\nwarning: Antigravity read_history system-step payload: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 1\nwarning: Antigravity read_history agent message: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 5\nwarning: Antigravity read_history agent message: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 8\nwarning: Antigravity read_history assistant-step payload: additional native field 12\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history user-step payload: additional native field 3\nwarning: Antigravity read_history user-step payload: additional native field 4\nwarning: Antigravity read_history user-step payload: additional native field 12\nwarning: Antigravity read_history user-step payload: additional native field 18\nwarning: Antigravity read_history system-step payload: additional native field 1\nwarning: Antigravity read_history system-step payload: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 1\nwarning: Antigravity read_history agent message: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 5\nwarning: Antigravity read_history agent message: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 8\nwarning: Antigravity read_history assistant-step payload: additional native field 12\nwarning: Codex read_history: additional native field 'thread_settings'\n",
+          "text_bytes": 24276,
+          "text_sha256": "20ea1b2b2cff1079de6efcfae037e092e9cce567b6534dd41f83de980e95bc25",
+          "redacted": false
+        },
+        "clients": {
+          "codex": {
+            "version": "0.175.0",
+            "sha256": "923388e6efdfe5aad451cbbbbbdb6942e4cb56d760f440a7c412ace24e77a752",
+            "lock_sha256": "0e3eff5a9c3dea9ca6ed20f82d430640820bb61e21db63253c26c4617b74add9",
+            "source": "https://registry.npmjs.org/@openai/codex",
+            "package": "@openai/codex",
+            "platform": "linux",
+            "architecture": "aarch64"
+          },
+          "claude": {
+            "version": "2.1.337",
+            "sha256": "1159d8c5981163c3c988f8f543f0314ae2decee19d9c97926bad203ce93fb5ca",
+            "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+            "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+            "package": "@anthropic-ai/claude-code",
+            "platform": "linux",
+            "architecture": "aarch64"
+          },
+          "opencode": {
+            "version": "2.5.0",
+            "sha256": "c65e832a3dae010cf928be5b3111cfbae1491b24f745f881b393fe317eefe80c",
+            "lock_sha256": "c4f312f861bcaf4d59f7e2da3dbcae1dd2c50395cc3e4c6462c74dd60f24a73d",
+            "source": "https://registry.npmjs.org/@opencode/cli",
+            "package": "@opencode/cli",
+            "platform": "linux",
+            "architecture": "aarch64"
+          },
+          "pi": {
+            "version": "1.8.0",
+            "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+            "lock_sha256": "8bba4db4b8607da086e61712312922d2964a5a9a56812cdb57eb774fd4f71b99",
+            "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+            "package": "@earendil-works/pi-coding-agent",
+            "platform": "linux",
+            "architecture": "aarch64"
+          },
+          "antigravity": {
+            "version": "1.5.27",
+            "sha256": "8cfc8f3138f7f93a8d7803d450379f27db9319c144102ad75635ef5f41f7d049",
+            "archive_sha256": "bd48b7c4d813475221540ed0dc6e1b7bdc5403f7a7542dab0a7f420bd44ae54d",
+            "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.27/agy_cli_linux_arm64.tar.gz",
+            "release_tag": "1.5.27",
+            "platform": "linux",
+            "architecture": "aarch64"
+          }
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+          "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-opencode.json",
+      "bytes": 828,
+      "sha256": "74fa3a5e0cdb79ba148ea2f11f1290ceeb94391d48878dcc8c3c158a59843c94",
+      "report": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "opencode",
+        "suite": "acceptance",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "aarch64",
+        "os_release": "7.0.0-1020-azure",
+        "pin": {
+          "version": "2.5.0",
+          "sha256": "c65e832a3dae010cf928be5b3111cfbae1491b24f745f881b393fe317eefe80c",
+          "lock_sha256": "c4f312f861bcaf4d59f7e2da3dbcae1dd2c50395cc3e4c6462c74dd60f24a73d",
+          "source": "https://registry.npmjs.org/@opencode/cli",
+          "package": "@opencode/cli",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+          "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-pi.json",
+      "bytes": 858,
+      "sha256": "643e3d4d0085eaee8c77b2f6febd08e3860b3f97eff4dbb39f27bee6e7b90f75",
+      "report": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "pi",
+        "suite": "acceptance",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "aarch64",
+        "os_release": "7.0.0-1020-azure",
+        "pin": {
+          "version": "1.8.0",
+          "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+          "lock_sha256": "8bba4db4b8607da086e61712312922d2964a5a9a56812cdb57eb774fd4f71b99",
+          "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+          "package": "@earendil-works/pi-coding-agent",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+          "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-claude-1/native-foundation.json",
+      "bytes": 850,
+      "sha256": "70c71c78c9025f07bccb2105187b215893d9153f810feab6fc2647382285265e",
+      "report": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "claude",
+        "suite": "foundation",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "x86_64",
+        "os_release": "7.0.0-1020-azure",
+        "pin": {
+          "version": "2.1.337",
+          "sha256": "e102f5752019657477a0f39f9c8eed2bab7bf99e6adbbe4be10f939a8990e282",
+          "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+          "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+          "package": "@anthropic-ai/claude-code",
+          "platform": "linux",
+          "architecture": "x86_64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+          "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-codex-1/native-foundation.json",
+      "bytes": 825,
+      "sha256": "bdaf86cc7e26f600fbbdce899448faf1af2b3bd0eb75bdf8c0e0f4751b9bd7ac",
+      "report": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "codex",
+        "suite": "foundation",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "x86_64",
+        "os_release": "7.0.0-1020-azure",
+        "pin": {
+          "version": "0.175.0",
+          "sha256": "fa832e9d70ff4dd36ae29ac1fa3bfa58f37d4a54e5c0ebfa7b05829bdadf28b0",
+          "lock_sha256": "0e3eff5a9c3dea9ca6ed20f82d430640820bb61e21db63253c26c4617b74add9",
+          "source": "https://registry.npmjs.org/@openai/codex",
+          "package": "@openai/codex",
+          "platform": "linux",
+          "architecture": "x86_64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+          "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-opencode-1/native-foundation.json",
+      "bytes": 824,
+      "sha256": "969d160fee383f28d293041988d6b4e67bfdc95f1e26bf66cdc26ed78e66966e",
+      "report": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "opencode",
+        "suite": "foundation",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "x86_64",
+        "os_release": "7.0.0-1018-aws",
+        "pin": {
+          "version": "2.5.0",
+          "sha256": "ad7ec72fd40aa52e8d0e08061b1084f2eb3416a4eeb505078ec402c6f47e6bb5",
+          "lock_sha256": "c4f312f861bcaf4d59f7e2da3dbcae1dd2c50395cc3e4c6462c74dd60f24a73d",
+          "source": "https://registry.npmjs.org/@opencode/cli",
+          "package": "@opencode/cli",
+          "platform": "linux",
+          "architecture": "x86_64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+          "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-pi-1/native-foundation.json",
+      "bytes": 856,
+      "sha256": "b37b2584fd434b55608349c07c9be0f97dc87dd95f480559448a23759f63b53e",
+      "report": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "pi",
+        "suite": "foundation",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "x86_64",
+        "os_release": "7.0.0-1020-azure",
+        "pin": {
+          "version": "1.8.0",
+          "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+          "lock_sha256": "8bba4db4b8607da086e61712312922d2964a5a9a56812cdb57eb774fd4f71b99",
+          "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+          "package": "@earendil-works/pi-coding-agent",
+          "platform": "linux",
+          "architecture": "x86_64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+          "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+        }
+      }
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.11-1/portable.json",
+      "bytes": 164,
+      "sha256": "2399876768940f2d08647411facbdd272d71617114f5b8801b3a2f429374dfcc",
+      "report": {
+        "tests": 5344,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "branch_coverage": 85.75960521677828,
+        "commit": "7659064fd5fc0fa3fd67279630388cecc9ad2650"
+      }
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.12-1/portable.json",
+      "bytes": 164,
+      "sha256": "2399876768940f2d08647411facbdd272d71617114f5b8801b3a2f429374dfcc",
+      "report": {
+        "tests": 5344,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "branch_coverage": 85.75960521677828,
+        "commit": "7659064fd5fc0fa3fd67279630388cecc9ad2650"
+      }
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.13-1/portable.json",
+      "bytes": 164,
+      "sha256": "41a07d50b120f27f854e93f10434ab5a3d9245049ffe5c24d7e482e302a4d921",
+      "report": {
+        "tests": 5344,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "branch_coverage": 85.77722946774762,
+        "commit": "7659064fd5fc0fa3fd67279630388cecc9ad2650"
+      }
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.11-1/portable.json",
+      "bytes": 164,
+      "sha256": "e4b381c9e178cb2b8d109aa8e5dfed7df883dc36b9aad16c07e92e8e6539150e",
+      "report": {
+        "tests": 5332,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "branch_coverage": 85.79485371871695,
+        "commit": "7659064fd5fc0fa3fd67279630388cecc9ad2650"
+      }
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.12-1/portable.json",
+      "bytes": 164,
+      "sha256": "e4b381c9e178cb2b8d109aa8e5dfed7df883dc36b9aad16c07e92e8e6539150e",
+      "report": {
+        "tests": 5332,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "branch_coverage": 85.79485371871695,
+        "commit": "7659064fd5fc0fa3fd67279630388cecc9ad2650"
+      }
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.13-1/portable.json",
+      "bytes": 164,
+      "sha256": "8450cfcabfa0d8c03439919ee427aad3f6963953ff4beeb5690f74e589482ac4",
+      "report": {
+        "tests": 5332,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "branch_coverage": 85.81247796968628,
+        "commit": "7659064fd5fc0fa3fd67279630388cecc9ad2650"
+      }
+    }
+  ],
+  "jobs_success": 12,
+  "jobs_cancelled": 1,
+  "reports_verified": 17,
+  "exported_report_failures_errors_skips": 0,
+  "missing_mac_reports": [
+    "claude",
+    "opencode",
+    "pi",
+    "antigravity",
+    "cycle"
+  ],
+  "mac_cycle_diagnostics": "NOT EXPORTED, no substitute",
+  "pin_or_node_changes_in_comparable_exported_reports": [],
+  "first_success_same_source_run": 48266550718,
+  "second_success_confirmed": false,
+  "official_mac_job_log_sha256": "941f76573457d05ea98a20f47de7ea381c9ba4c693585970822fc54f58cf1b91",
+  "job_cancellation_annotations": [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/neprel/git-harness/blob/7659064fd5fc0fa3fd67279630388cecc9ad2650/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "The job has exceeded the maximum execution time of 1h50m0s",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/neprel/git-harness/blob/7659064fd5fc0fa3fd67279630388cecc9ad2650/.github",
+      "start_line": 23,
+      "start_column": null,
+      "end_line": 23,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "The operation was canceled.",
+      "raw_details": ""
+    }
+  ],
+  "source_mac_job_timeout_minutes": 110,
+  "underlying_native_case_or_guard": "UNPROVED; no Claude report/newclosedfields",
+  "official_cancellation_scope": "outer GitHub job budget expiry, not exported functional testcase failure"
+}

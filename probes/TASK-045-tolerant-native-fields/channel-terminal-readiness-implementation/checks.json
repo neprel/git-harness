@@ -1,0 +1,52 @@
+{
+  "source_manifest_sha256": "398a279cad25294af4464ef0b3923a38defd65e792312cc231a5342e735e0d37",
+  "source_freeze_paths_sha256": "8e5dd4c5635c3bae6e10457c3a1d5d5c0b381138858518767346fec56d45fac0",
+  "patch_sha256": "73361f5ba9f950ce373169df45c2f3649e13dd2243baa58c279c01f6e455440e",
+  "source_files": 439,
+  "changed_paths": [
+    "works/tests/native/claude/channel_controller.py",
+    "works/tests/native/claude/failure_projection.py",
+    "works/tests/unit/test_claude_channel_failure_capture.py",
+    "works/tests/unit/test_claude_channel_readiness.py"
+  ],
+  "product_resources": 112,
+  "product_source_unchanged_from_765": true,
+  "focused": {
+    "passed": 119,
+    "seconds": 1.36,
+    "scope": "Before final assertions that pre-existing HTTP count survives; final full covers exact frozen bytes."
+  },
+  "portable": {
+    "passed": 5369,
+    "native_deselected": 18,
+    "warnings": 77,
+    "seconds": 136.7,
+    "total_coverage": 90.99,
+    "exit": 0
+  },
+  "ci_summary": {
+    "tests": 5369,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.77722946774762,
+    "commit": "local"
+  },
+  "ruff_check": 0,
+  "ruff_format": {
+    "files": 345,
+    "exit": 0
+  },
+  "requirements": 0,
+  "native_collection": {
+    "selected": 18,
+    "deselected": 5369,
+    "seconds": 0.67,
+    "executed": 0
+  },
+  "whitespace": 0,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index": [],
+  "native_ci_push_watch_actions": false,
+  "historical_cancellation": "48269945415 cancelled by110min jobcap; innerNativecase/guardcause UNPROVED, not an actual Claude testcase failure."
+}

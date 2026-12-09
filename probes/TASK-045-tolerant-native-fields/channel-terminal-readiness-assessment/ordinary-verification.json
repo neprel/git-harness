@@ -1,0 +1,13 @@
+{
+  "kind": "ordinary controlled source behavior; NOT historical cancelled Native reproduction",
+  "existing_parser_status": "tag-found",
+  "terminal_tag_phase": 4,
+  "terminal_tag_type": 3,
+  "preceding_metadata_file": 12,
+  "preceding_metadata_line": 275,
+  "readiness_core_calls_despite_tag": 3,
+  "existing_view_pump_calls": 3,
+  "stopped_by": "Explicit ordinary control after third check, no new product deadline",
+  "native_processes": 0,
+  "source_changes": 0
+}

@@ -1,0 +1,40 @@
+{
+  "source_head": "7659064fd5fc0fa3fd67279630388cecc9ad2650",
+  "source_mac_job_timeout_minutes": 110,
+  "annotations": [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/neprel/git-harness/blob/7659064fd5fc0fa3fd67279630388cecc9ad2650/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "The job has exceeded the maximum execution time of 1h50m0s",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/neprel/git-harness/blob/7659064fd5fc0fa3fd67279630388cecc9ad2650/.github",
+      "start_line": 23,
+      "start_column": null,
+      "end_line": 23,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "The operation was canceled.",
+      "raw_details": ""
+    }
+  ],
+  "official_log_boundary": {
+    "codex_pass_at": "2026-12-09T09:26:32.2702060Z",
+    "cancellation_at": "2026-12-09T11:12:03.9969310Z",
+    "next_planned_loop_selection": "claude",
+    "actual_failing_case": "NOT ESTABLISHED",
+    "new_closed_reject_or_guard_fields": "NOT EXPORTED"
+  },
+  "manual_cancel_actor": "NOT STATED, no attribution",
+  "reviewer_cancel_retry_native_source_actions": 0,
+  "mac_job_log_sha256": "941f76573457d05ea98a20f47de7ea381c9ba4c693585970822fc54f58cf1b91"
+}

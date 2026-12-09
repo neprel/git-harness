@@ -1,0 +1,12 @@
+{
+  "commit": "8f9647b8457fa64c2926903ce6e36af28cee44d2",
+  "git_disk_verified": 439,
+  "changed_paths": [
+    "works/tests/native/claude/channel_controller.py",
+    "works/tests/native/claude/failure_projection.py",
+    "works/tests/unit/test_claude_channel_failure_capture.py",
+    "works/tests/unit/test_claude_channel_readiness.py"
+  ],
+  "product_resources_identical765": 112,
+  "license_preserved": true
+}

@@ -1,0 +1,66 @@
+{
+  "probes/TASK-045-tolerant-native-fields/channel-terminal-readiness-implementation/RESULTS.md": {
+    "bytes": 3440,
+    "sha256": "754463dd8c846e5b4769e2b36ec4b6e10872b3cbce5c5afb298490431d7e5610"
+  },
+  "probes/TASK-045-tolerant-native-fields/channel-terminal-readiness-implementation/REVIEW.md": {
+    "bytes": 4719,
+    "sha256": "f71a28409e36151802a56b0a48bc62d49d252a44d40d48a634a2012801226c68"
+  },
+  "probes/TASK-045-tolerant-native-fields/channel-terminal-readiness-implementation/checks.json": {
+    "bytes": 1651,
+    "sha256": "5bc6ade30be71310dcd43c3622818fd1062705b706e1ff7a4931e3d45789955f"
+  },
+  "probes/TASK-045-tolerant-native-fields/channel-terminal-readiness-implementation/coverage.json": {
+    "bytes": 1208947,
+    "sha256": "5347b6bef462cda67c2d7dd84d42e227b1192357fd0993786a2956d5eba1fb09"
+  },
+  "probes/TASK-045-tolerant-native-fields/channel-terminal-readiness-implementation/focused.log": {
+    "bytes": 180,
+    "sha256": "d703c14bb003d8f91aa5883cbcbcf109d84085599aa4a8287dc7158ba91c54af"
+  },
+  "probes/TASK-045-tolerant-native-fields/channel-terminal-readiness-implementation/focused.xml": {
+    "bytes": 19095,
+    "sha256": "3d403c574ff0614d5503d72a9ab031ce014c979d58e5607ae26b88f7c95b30eb"
+  },
+  "probes/TASK-045-tolerant-native-fields/channel-terminal-readiness-implementation/native-selection.log": {
+    "bytes": 1382,
+    "sha256": "9f422a3377979797d0abd63d7e51cf5cd31fc18c89363ffac0e5f8a829dbb353"
+  },
+  "probes/TASK-045-tolerant-native-fields/channel-terminal-readiness-implementation/portable-summary.json": {
+    "bytes": 129,
+    "sha256": "e94db34f3ee9c6efd555a44ba23aec0d4739092cf682b34a5d7b6db08d3c7927"
+  },
+  "probes/TASK-045-tolerant-native-fields/channel-terminal-readiness-implementation/portable.log": {
+    "bytes": 68793,
+    "sha256": "226b9e3d031383c502f844e6ed20066c43b79f9aff142b8371271aa0a3ef26c4"
+  },
+  "probes/TASK-045-tolerant-native-fields/channel-terminal-readiness-implementation/portable.xml": {
+    "bytes": 804548,
+    "sha256": "443a440c98a97a47f0ffd42b835aecee7b06c6541075cc0a5b35ff720c9cd6f4"
+  },
+  "probes/TASK-045-tolerant-native-fields/channel-terminal-readiness-implementation/requirements.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "probes/TASK-045-tolerant-native-fields/channel-terminal-readiness-implementation/ruff-check.log": {
+    "bytes": 19,
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "probes/TASK-045-tolerant-native-fields/channel-terminal-readiness-implementation/ruff-format.log": {
+    "bytes": 28,
+    "sha256": "b40f1e967eb74e3fa70c9cb281e42a928c81b1afa41d2231388b968e892afa10"
+  },
+  "probes/TASK-045-tolerant-native-fields/channel-terminal-readiness-implementation/source-freeze-paths.json": {
+    "bytes": 225,
+    "sha256": "8e5dd4c5635c3bae6e10457c3a1d5d5c0b381138858518767346fec56d45fac0"
+  },
+  "probes/TASK-045-tolerant-native-fields/channel-terminal-readiness-implementation/source.json": {
+    "bytes": 52638,
+    "sha256": "398a279cad25294af4464ef0b3923a38defd65e792312cc231a5342e735e0d37"
+  },
+  "probes/TASK-045-tolerant-native-fields/channel-terminal-readiness-implementation/source.patch": {
+    "bytes": 12274,
+    "sha256": "73361f5ba9f950ce373169df45c2f3649e13dd2243baa58c279c01f6e455440e"
+  }
+}

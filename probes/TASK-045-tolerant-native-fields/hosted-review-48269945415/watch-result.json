@@ -1,0 +1,15 @@
+{
+  "command": "gh run watch48269945415 --exit-status",
+  "exit": 1,
+  "finished": true,
+  "active_watch": false,
+  "actual_run_conclusion": "cancelled",
+  "actual_mac_job": 148184940462,
+  "actual_mac_step": 5,
+  "actual_mac_step_conclusion": "cancelled",
+  "early_interpretation_correction": "X/watch exit1 was prematurely called failure; final API confirms cancellation, no failing case exported",
+  "reviewer_cancel_action": false,
+  "cancel_actor_cause": "No manual actor attributed; mechanism stated by GitHub annotation",
+  "cancel_mechanism": "Existing GitHub job110minute maximum exceeded, explicitly stated in check-run annotation",
+  "underlying_native_cause": "UNPROVED"
+}

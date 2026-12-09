@@ -1,0 +1,9 @@
+{
+  "worker_original_portable_passed": 5369,
+  "independent_focused_passed": 119,
+  "all_zero_failure_error_skip": true,
+  "branch_coverage": 85.77722946774762,
+  "product_guards_metadata_budgets_and_workflow_unchanged765": true,
+  "source439_rechecked": true,
+  "new_native_or_full_suite_runs": 0
+}
