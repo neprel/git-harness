@@ -866,7 +866,7 @@ def start_background(
             )
             try:
                 deadline = time.monotonic() + timeout
-                while time.monotonic() < deadline:
+                while True:
                     report = _load(ready)
                     if report.get("status") == "ready":
                         matching = [
@@ -889,6 +889,8 @@ def start_background(
                         if report.get("duplicate"):
                             process.wait(timeout=1)
                         return report
+                    if time.monotonic() >= deadline:
+                        break
                     status = process.poll()
                     if status is not None:
                         raise GitHarnessError(

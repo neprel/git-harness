@@ -3,6 +3,7 @@
 import sys
 import uuid
 from dataclasses import replace
+from types import SimpleNamespace
 
 import psutil
 import pytest
@@ -13,6 +14,7 @@ from git_harness.session import (
     NativeSession,
     RuntimeOwner,
     Target,
+    atomic_json,
     read_registration,
     register,
     registered_owner,
@@ -265,3 +267,170 @@ def test_explicit_foreground_log_retains_one_error_after_cleanup(
     assert text.startswith("synthetic_unavailable:" if typed else "operation_failed:")
     assert service.read_workers(worker_spec.target, "timers") == []
     assert capsys.readouterr().out == ""
+
+
+@pytest.fixture
+def background_parent(worker_spec, fake_clock, monkeypatch):
+    record = service.WorkerRecord(
+        uuid.uuid4().hex,
+        "timers",
+        42,
+        1,
+        worker_spec.owner.agent_id,
+        str(worker_spec.target.launch_directory),
+        ("git-harness", "timer"),
+    )
+    state = dict(
+        publication="timely",
+        defect=None,
+        duplicate=False,
+        exit=None,
+        terminated=False,
+        polls=0,
+        sleeps=[],
+        waits=[],
+        reads=[],
+        path=None,
+    )
+    original_load = service._load
+
+    def load(path):
+        if path == state["path"]:
+            value = original_load(path)
+            if not state["reads"]:
+                fake_clock.advance(14.99)
+            state["reads"].append((fake_clock.monotonic(), value["status"]))
+            return value
+        return {
+            "fingerprint": "f" * 64
+            if state["defect"] == "fingerprint"
+            else service._fingerprint(worker_spec)
+        }
+
+    def rows(*args):
+        value = {"id": record.identifier, **record.public(), "status": "running"}
+        if state["defect"] == "lease":
+            value["status"] = "unknown"
+        if state["defect"] == "agent":
+            value["agent_id"] = "different-owner"
+        if state["defect"] == "pid" or state["duplicate"]:
+            value["pid"] = 43
+        return [value]
+
+    def sleep(seconds):
+        state["sleeps"].append(seconds)
+        assert len(state["sleeps"]) == 1, "expired parent must not sleep again"
+        if state["publication"] != "missing":
+            at = 14.995 if state["publication"] == "timely" else 15.01
+            fake_clock.advance(at - fake_clock.monotonic())
+            public = service._record(rows()[0], worker_spec.kind).public()
+            if state["defect"] == "record":
+                public["name"] = "different-record"
+            report = dict(
+                status="ready", record=public, id=record.identifier, duplicate=state["duplicate"]
+            )
+            if state["defect"] == "id":
+                report["id"] = uuid.uuid4().hex
+            atomic_json(state["path"], report)
+            state["published_at"] = fake_clock.monotonic()
+        fake_clock.advance(max(0, 15.001 - fake_clock.monotonic()))
+        state["woke_at"] = fake_clock.monotonic()
+
+    class Child:
+        pid = 42
+
+        def poll(self):
+            state["polls"] += 1
+            return state["exit"]
+
+        def terminate(self):
+            state["terminated"] = True
+            state["exit"] = -15
+
+        def wait(self, timeout=None):
+            state["waits"].append(timeout)
+            return state["exit"] or 0
+
+        def kill(self):
+            pytest.fail("controlled child should settle after terminate")
+
+    def popen(arguments, **kwargs):
+        from pathlib import Path
+
+        state["path"] = Path(arguments[-1])
+        return Child()
+
+    current = service.worker_is_current
+    monkeypatch.setattr(
+        service, "time", SimpleNamespace(monotonic=fake_clock.monotonic, sleep=sleep)
+    )
+    monkeypatch.setattr(service.subprocess, "Popen", popen)
+    monkeypatch.setattr(service, "_load", load)
+    monkeypatch.setattr(service, "read_workers", rows)
+    monkeypatch.setattr(
+        service, "worker_is_current", lambda spec: state["defect"] != "owner" and current(spec)
+    )
+    return state
+
+
+@pytest.mark.parametrize("publication", ["timely", "late"])
+def test_final_read_accepts_valid_ready_without_another_wait(
+    worker_spec, background_parent, publication
+):
+    state = background_parent
+    state["publication"] = publication
+    report = service.start_background(worker_spec, ("-c", "unused"), 15)
+    assert report["status"] == "ready" and not state["terminated"]
+    assert len(state["reads"]) == 2 and state["reads"][0] == (14.99, "starting")
+    assert state["reads"][1][1] == "ready" and state["woke_at"] >= 15
+    assert (state["published_at"] < 15) is (publication == "timely")
+    assert len(state["sleeps"]) == state["polls"] == 1 and state["waits"] == []
+    assert not state["path"].parent.exists()
+
+
+def test_expired_unready_keeps_five_cleanup_without_another_poll_or_wait(
+    worker_spec, background_parent
+):
+    state = background_parent
+    state["publication"] = "missing"
+    with pytest.raises(GitHarnessError) as error:
+        service.start_background(worker_spec, ("-c", "unused"), 15)
+    assert error.value.code == "worker_start_timeout" and error.value.exit_code == 5
+    assert state["reads"] == [(14.99, "starting"), (15.001, "starting")]
+    # One pre-deadline poll; the second belongs only to existing error cleanup.
+    assert state["polls"] == 2 and state["terminated"]
+    assert len(state["sleeps"]) == 1 and state["waits"] == [1]
+    assert not state["path"].parent.exists()
+
+
+@pytest.mark.parametrize(
+    "defect", ["lease", "owner", "agent", "record", "pid", "fingerprint", "id"]
+)
+def test_final_read_still_rejects_unverified_ready(worker_spec, background_parent, defect):
+    state = background_parent
+    state["defect"] = defect
+    with pytest.raises(GitHarnessError) as error:
+        service.start_background(worker_spec, ("-c", "unused"), 15)
+    assert error.value.code == "worker_start_failed"
+    assert state["terminated"] and len(state["sleeps"]) == 1 and state["waits"] == [1]
+    assert not state["path"].parent.exists()
+
+
+def test_final_read_preserves_verified_duplicate_and_waits_for_child(
+    worker_spec, background_parent
+):
+    state = background_parent
+    state["duplicate"] = True
+    report = service.start_background(worker_spec, ("-c", "unused"), 15)
+    assert report["duplicate"] and report["record"]["pid"] != 42
+    assert not state["terminated"] and state["waits"] == [1] and state["polls"] == 1
+
+
+def test_child_failure_before_expiry_keeps_exit_and_does_not_wait(worker_spec, background_parent):
+    state = background_parent
+    state["exit"] = 5
+    with pytest.raises(GitHarnessError) as error:
+        service.start_background(worker_spec, ("-c", "unused"), 15)
+    assert error.value.code == "worker_start_failed" and error.value.exit_code == 5
+    assert state["sleeps"] == state["waits"] == [] and not state["terminated"]
+    assert not state["path"].parent.exists()
