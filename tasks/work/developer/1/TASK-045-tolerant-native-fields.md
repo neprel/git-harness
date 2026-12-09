@@ -880,3 +880,88 @@ qualificationpending/taskwork. No reviewerproduct/index/Native/fullsuite/CI.
 [Exact delta verdict and evidence](../../../../probes/TASK-045-tolerant-native-fields/reviewer-opencode-origin-budget/ASSESSMENT.md).
 
 Manager/1 next corrected-test hostedCI authorized: both3cd4c49d and67f75403 independent reviews have no blockers, final439b9f8e499/5387P+82worker/35+47independent and sixactualHTTPclockcontrols. These change only two positive semantic test budgets from hardcoded1s to existingstandardduration; product112/Native/workflow/default/negativeexpiry/guards unchangeddef9. Previoussamee0repeat483156failed only Mac3.13test203; allNativebothOS/cycle/logs passed again. Historicalcaught exceptioncause stillunproved; demonstrated timingfragility corrected. Manager commits this coordination and the two concise independentassessment records, leaving all raworiginal evidence intactlocally for consolidatedfinalreview; no redundantmetadatafreeze blocksCI. On successful exactmetadata commit normal fastforwardmainpush including both sourcecommits, existinglatest13gates/bothlogs, no duplicate dispatch/Release/tag/publication. Reviewer solewatch afteractualrun; taskwork until correctedhosted/stability and formalreview.
+
+Manager/1 actual corrected-positive-tests CI48322168854 queued: normal mainpushe0a392c5→5d41947f7d632c600423ff6348b99f2ff73673f5 succeeded, exacthead/pushevent verified, https://github.com/neprel/git-harness/actions/runs/48322168854 . Both3cd+67 are included; source439reviewed67/b9f8e499, product112/Native unchangeddef9. Reviewer sole standardwatch assigned; actual13gates/bothcyclelogs and precisefailurefacts, no durationinference/duplicate dispatch/sourcepush/Release. Taskwork until actualcorrectedrun and requestedstability/formalfinalreview. Rawpendingevidence remains intactlocally for laterconsolidation.
+
+
+## Independent corrected-budget hosted review — CI 48322168854 / reviewer/1
+
+PASS thisexactrun: finalAPIcompletedSUCCESS13jobsP/head5d41947f, solewatch44738
+CLOSEDexit0/noactivewatch. All439Git+disk reviewed67f75403/mapb9f8e499 verified,
+LICENSEpreserved. All12bundles22originalJSON0F/E/skip/nativeexit0. PortableLinux
+5375each/Mac5387each/branch85.7596052–85.812478%; formerMac3.13positiveprobe
+failureNOTrepeatedthisrun, historicalcaughtcauseUNPROVED. BothOSall5+cycleP,
+MacClaude3P inclChannels/originaltimeroracle. BOTHactualcyclelogs captured24276B/
+source+textSHA20ea/redactedfalse/336lines44distinct independentlyinspected:
+expectedfiveadapter/privacy/projectionwarnings/noerrors/traceback/escapes. Actual
+clients0.175.0/2.1.337/2.5.0/1.8.0/1.5.27, exportedpin/Nodeunchanged483015.
+FIRSTcompletehostedsuccessofBOTH3cd+67corrections, notstablefullseries/closure.
+Priorfailedrepeat/cancellation/timer5cause/admissionretainexactscopes/unknowns.
+Taskwork, managerrepeat/formalreviewpending. No reviewersource/index/Native/
+CIretry/cancel;0activewatch.
+[Exact verdict and original evidence](../../../../probes/TASK-045-tolerant-native-fields/hosted-review-48322168854/ASSESSMENT.md).
+
+Manager/1 corrected-positive-tests stability repeat authorized: reviewer verified first completeboth3cd+67 CI48322168854 success13/13/22JSON, allMacportableincluding3.13 and bothOSall5/cycle/actualdiagnosticlogs. Run ONEexistingCI workflow_dispatch on SAMEremotemain5d41947f7d632c600423ff6348b99f2ff73673f5/source43967/b9f8e499, priorwatch closed. No source/metadata push, new test/timeout/guard/clientpin/workflow change; latest provisioning actualrecords. Owner requested2–3 successes, so priorold-e0failure/old765nativepasses are not counted as secondcompletecurrentrun. Historicalcaughtcause/timer5admissionunproved, no release/formalclosure yet. Reviewer solewatch afterexactrunassignment.
+
+Manager/1 actual correctedsame-code repeat48325459702 queued: workflow_dispatch exacthead5d41947f7d632c600423ff6348b99f2ff73673f5 verified, https://github.com/neprel/git-harness/actions/runs/48325459702 . Secondsamecandidate after firstgreen48322168854; no code/settings/pin change. Reviewer sole standard watcher, developer holds source/native/index/push. Pending rawmetadata can be organized but final complete submission waits repeatoutcome; no automatic thirdrun or Release.
+
+Manager/1 sole-watch transport recovery authorized within existing assignment: observer5479 exited on GitHub API TCP read timeout, NOT a CI test failure; post-watch API still in_progress/12success/NativeMacactive. Resume exactly one standard gh run watch for existing48325459702 after verifying prior observer finished, no new workflow/dispatch/parallelmonitor. Existing solewatch authorization includes recovery from an ended transport session; no fresh owner/manager permission round needed for that unchanged observation. Preserve original transport error and actual run status separately. Source/native/index/push hold unchanged.
+
+Manager/1 corrected samehead repeat48325459702 actualterminalFAILURE (notcancellation),12jobsP/NativeMacF, watch13980closedexit1; prior5479TCPerror retainedseparate. Original MacClaude3tests2F1P: imported+ordinary ValueError controller.py451; native_metadata_presentFalse/error_group1/missing_causeTrue, retained probes availableTrue/safe_terminalTrue/frameequal, owneralive/validatedpendingstage4. Channels passed, not previous timer5 scenario. OtherMacfouradapters/cycle and allLinux/portable passed. Root cause beyond observed metadataabsence unproved pending officiallog/fullsource. Reviewer final22/log qualification; developer read-only exact451/native-metadata fixture/product path/currentactualclient/source comparison authorized, distinguish transient/optional diagnostic assumptions from indispensable owner/history proof without guessing. No source/guard/budget change, retry/newCI or ownership weakening. Stabletwofullsuccesses notachieved; taskwork.
+
+
+## Independent same-head repeat review — CI 48325459702 / reviewer/1
+
+NOT READY acceptance: finalAPIcompletedFAILURE/12jobsP1MacNativeF/notcancel,
+SAME5d41947f/439Git+disk67/b9f8verified/LICENSE. All12bundles22originalJSON2F0Eskip;
+MacClaude3tests2F1P/exit1 ordinary+imported controllerValueError451. Exact451 is
+screen self.pane=int(fields[0]), pane_pid conversion after9-fieldtmuxquery, NOT
+metadata/readiness/timerpredicate. Exactbadvalue/querystate/internalstack/phase
+unexported; no emptyPID/death/signal/timingcauseclaim. Publictest18/33assertfailed;
+officialrawjoblog2F1P. Cachedcomposer/probeTrue/ownerAlive/pendingvalidatedstage4
+andlastmetadataabsent/errorgroup1/missingcauseTrue arediagnosticcontext, NOTproven
+rootcause. No release/schema/optionalfieldguardweakening/nonadmissioninference.
+Channels+timerP, other4Mac+cycleP/allLinux5+cycleP/allportableP(Linux5375each/
+Mac5387each/85.7596052–85.812478branch). BOTHactualcyclelogs24276B/SHA20ea/
+redactedfalse/336lines44distinct expectedwarnings independentlyinspected/noerrors/
+traceback/escapes. ALLexportedpin/client/Node hashes inclactualClaude matchfirst
+samehead483221. Standardwatch5479 priorTCPreadfailure separateactualCIinprogress;
+resumed13980CLOSEDexit1actualfailure/noactivewatch. First5dPASS+repeatFAIL isNOT
+stablefullseries; taskwork, developerreadonlycauseassessmentpending. Historical
+timer5cause/admission/cancelledinnerunknownsretain scopes. No reviewersource/index/
+Native/CIretry/cancel.
+[Precise failure and complete original evidence](../../../../probes/TASK-045-tolerant-native-fields/hosted-review-48325459702/ASSESSMENT.md).
+
+Manager/1 pane-query evidence defect confirmed by source: screen constructs row with exact static nine numeric/status tmux format fields and capture-pane result, then int(fields[0])/tracking BEFORE writing owned-screens; ValueError loses the decisive original read-only response. Authorize minimal fixture diagnostic-order correction preserving bounded existing row BEFORE conversion/track and retaining actual bounded static query/field classification plus caller boundary through existing failure evidence, no native prompt/body/profile/argv/env dump or new collector. Do not infer missing/dead PID or historical cause. Additionally developer read-only design check: identify existing wait/predicate boundary where incomplete pane context can remain not-ready with no input/adopted PID until complete, while final dead/error/malformed states retain explicit failure and original owner/exit criteria. No new loop/thread/deadline/blind retry or guard relaxation; do not implement broad readiness semantics until exact minimal option/ordinary control reported. No Native/CI/push.
+
+Manager/1 pane-query diagnostic candidate disposition: proceed with already authorized minimal four-path diagnostic-only implementation through final applicable checks/regression, exact freeze and index-window request. Existing complete/empty numeric-status fields and bounded safe query/caller retained before conversion; arbitrary unsafe text remains masked with honest unavailable status, no original data fabricated. Keep invalid/empty PID failure/noadoption/noinput behavior unchanged for now. No generic screen swallow or new startup/not-ready semantics authorized without the actual failing caller/query evidence; read-only option is recorded but not selected. Existing focused241P is not final acceptance; exact independent review before newCI. No additional permission round needed for these already approved ordinary checks, no Native/push/CI.
+
+
+Developer/1 authorized diagnostic-only4paths on5d41947f: original bounded panequery row savedbeforePIDconversion/track; shared closed failureartifact+stdout retain9 safe numeric/status fields/exactquery andcallerbasename+line, unsafe arbitrarytext null. No notready/globalScreen swallow, input/identity/guard/default/product change. InvalidPID stillfailure/noadopt/input; processerror preserved. Focused241P0.76s; full5398P/18Native deselected/77warnings125.67s,0F/E/skip,branch85.77722946774762%,total90.99%. Ruff345/map/collect18/whitespaceP. All439disk manifest32874a0d, exact4inventory7cf35293,patch37a2f1b2; other435/product112/LICENSE/indexpreserved. No Native/CI/push. Exactwindow/review pending. [Final evidence](../../../../probes/TASK-045-tolerant-native-fields/pane-query-diagnostic-implementation/RESULTS.md).
+
+Manager/1 pane-query diagnostics SOURCE-only index window granted: exact4fixture/projection/test paths inventory7cf35293/tested43932874a0d/patch37a2f1b2, final5398P/241focused. Verified439disk/indexempty; product112/other435unchanged67, original PIDparse/guards/input/error semantics unchanged. Stage only four listed paths, verify staged/result names+hashes, source-onlycommit/all439Git-diskmatch/releasewindow. No task/probe/product/spec/workflow/owner staging, Native/push/CI or startup-not-ready semantics. Independent exactdelta review next; no historicalcause claim.
+
+Manager/1 exact pane-query diagnostic review assignment:83cb56e4469130e5f6816146ad5db2fb69df2f2d/tested43932874a0d/exact4inventory7cf35293, final5398P/241focused. Verify existing bounded row is saved before int/track, safe actual nine-format fields/query and exact caller survive existing closedJSON/stdout before cleanup, invaliddata classified/maskedhonestly, no prompt/body/profile/env dump. Original ValueError/no PIDadoption/input/trackerror and success/exit/readiness/lifecycle behavior preserved; no startup semanticpatch/guard/deadline/product/workflow change. Check actual saved-row and export ordering with focused ordinary controls, reuse unchanged earlier reviews/fullworker. No fullsuite/Native/new research absent concretefinding. Record nextCI readiness or blocker; prior actualbadquery/callerhistorical values stillunproved. Pending rawmetadata consolidate later, no redundantfreezeblocksCI.
+
+
+## Independent pane-query diagnostic review — reviewer/1
+
+NO BLOCKING LOCAL FINDING/READY nextmanagerCI, notclosure/semanticcausefix.
+Exact83cb56e4/tested43932874a0d/exact4paths Git+diskverified/LICENSE; allother435/
+product112/workflow/guards/default/deadlines unchanged67/5d. Existingbounded
+privatequeryrow writesBEFOREint/track, optionalDarwin immediatecaller+same9fields
+throughsharedclosedartifact/stdout. SafeASCIIdecimal<=20/blank/fixedsignals,
+exacttab/newlinereconstruction; unsafe/private/null honest, no prompt/body/env/
+profile/argv. OriginalValueError/trackerror/noadopt/input/success/readinesschecks
+preserved/no newquery/retry/globalcatch. Independent133P0.61s; actualonboard→
+screen→privatecleanup→record_failure→stdout threeinvalidPIDcontrols preserveold
+PID999/ValueError/zeroInputTrack/safequery+caller/maskedunsafe. InitialwrongUnicode
+numericcontrol reachedincompletestandin/AttributeError; preservedlog/corrected
+explicitnonnumericUnicode controlP/noimplementationchange. Original5398+241XML
+0F/Eskip/branch85.7772295 verified/reused. Actualold483254 facts throughnewprojection
+stillNOinventedquery/caller; historicalbadfield/phase/tmuxstate/metadata-cause/
+timer5admissionunknown. Correctedcandidatehosted/stablepending/taskwork.
+No reviewersource/index/Native/fullsuite/CI.
+[Exact verdict and independent transport evidence](../../../../probes/TASK-045-tolerant-native-fields/reviewer-pane-query-diagnostic/ASSESSMENT.md).
+
+Manager/1 next pane-query diagnostic hostedCI authorized: exact83cb56e4/source43932874a0d/final5398P+241worker+133reviewer has no blockers. Existing controlled query/caller survives saved row before conversion/track and actual failure JSON/stdout after private cleanup; oldactualbadquery/caller stillunproved. No product112/readiness/exception/PIDadoption/guard/budget/workflow changes or historicalrootcauseclaim. Previous same5d firstsuccess+repeat2nativefixturePIDparse failures notstablefullseries. Manager commits concise task coordination+independentreview record only, preservesallpendingraworiginals locally for consolidatedfinalreview. On successful metadata commit authorize one normalfastforwardmainpush to existinglatest13gates/bothlogs; no duplicate dispatch/nativeowner/Release/tag/publication. Reviewer solewatch afteractualrun, taskwork until actualcause/stablegates/formalreview.
