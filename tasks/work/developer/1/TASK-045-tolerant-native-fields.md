@@ -6,7 +6,7 @@ points: 13
 worker: developer/1
 reviewer: reviewer/1
 change: CHANGE-012
-specs: ["git-harness/FEATURE-003#R6", "git-harness/FEATURE-011#R7"]
+specs: ["git-harness/FEATURE-003#R6", "git-harness/FEATURE-004#R3", "git-harness/FEATURE-011#R7", "git-harness/FEATURE-011#R8"]
 depends_on: ["TASK-044"]
 ---
 
@@ -1024,3 +1024,167 @@ SOLEwatch43737 retained. No newCI/cancel/Native/source/index/fullsuite; taskwork
 Manager/1 old CI48344634119 cancellation disposition after exacta691/777e2a1e independentreview accepted: actualMacChannels failed its invalid instantcheck expected0 whiledocumentedunknown5, reviewer currentAPI stillLinuxstep5active/other11P. Cancel remaining oldcandidate to move to reviewed reuse-of-existing state waiter; basis is confirmed false-negative fixture assumption and accepted correction, NOT elapsed time or an inferred Linux failure. Preserve actualcompletedMacfailure/otherpasses and mark remaining cancellation explicitly, no successfulLinuxclaim. Reviewer soleoldwatch collects terminalAPI/artifacts. Manager nextnormalpush only after oldterminalconfirmation; no product/guard/time-budget change or historicalunknowncauseclaim.
 
 Manager/1 next channel-state hostedCI coordination authorized after independenta6915e06/source439777e2a1e accepted, final5420P/209worker/76reviewer. Reuse existing exactstatus waiter forbusy+idle, all ownership/foreground/mock/helper/error/history/input criteria preserved; no new loop/deadline/sleep/retry/productchange. Source439 verifiedGit/disk. Manager commits concise task+reviewassessment metadata only; all pendingraworiginals remainintactlocally for consolidatedreview. Normalfastforwardmainpush to existinglatest13gates allowed ONLYafter actualold483446 terminal confirmation following managerknownbadfixture cancellation. No duplicate dispatch/Release/tag/publication/ownerNative. Reviewer solewatch afteractualnewrun, taskwork until actualcorrection/stability/formalacceptance; no historicalunderlyingunknowncause assertion.
+
+Manager/1 actualnewstate-waiter CI48351849688 in_progress: old483446 APIconfirmedcompleted/cancelled before normalmainpush17387488→3b28ddec70ffecbfddab167627349d09c519ca91, exactnewpushheadverified https://github.com/neprel/git-harness/actions/runs/48351849688 . Source439revieweda6915e06/map777e2a1e/product112unchanged83cb. Reviewer closesoldsolewatch then owns exactlyonenewstandardwatch; retain actualoldjob conclusions without inventingLinuxoutcome. Original13gates/bothlogs and exactbusyidle statuses required; no UNKNOWNacceptedassuccess or message/timer retry. No source/metadata push/duplicate dispatch/Release whileactive, taskwork untilactualresults/stability/formalreview.
+
+
+## Independent cancelled repeat review — CI 48344634119 / reviewer/1
+
+NOT READY acceptance: actualfinalAPIcompletedCANCELLED aftermanagerrequest for
+reviewedfixturecorrection, NOTelapsedcause. MacNativeFAIL/LinuxNativeCANCELLED/
+other11SUCCESS/same17387488.439Git+initialdisk83cb/32874a0d/LICENSEverified,
+subsequenta691reviewseparate. Watch43737CLOSEDexit1/noactivewatch.12bundles19JSON
+=18summaryreports1F0Eskip+1incompleteOpenCodecontroller-return(tui/server0 not
+fullsuiteproof). LinuxCodex1P/Claude3P only; noLinuxPi/Agy/cycle/log, noLinuxpass/
+failureinference. ActualMacChannels run993→core539 check--json expected0actual5
+AFTERstartupwait/timer/messageexpected5/Mainheldcomplete; Main1/reject0/helperempty.
+Notoldtimer5/panePID. Readablestatusunknown/availableunknown; ALLslug/reason/child
+fieldsABSENT. ProductnormalcheckJSON hasNOreason/code, exactunknownguardnotrecoverable;
+no inventedcause/metadataflag/schema/admissionclaim. Ordinary/importedP/other4Mac+
+cycleP/all6portableP(Linux5386/Mac5398each). ActualMAConlylog24276B/SHA20ea/
+redactedfalse/336lines44expectedwarnings independentlyinspected/noerrors; Linux
+logabsent/oldbytesnotsubstitute. ComparableexportedpinsNode unchangedfirst483403;
+unexportedLinuxcasesnotreproven. FirstcurrentPASS+repeatFAIL/cancelNOTstablefullseries.
+Taskwork, a691structuralwaitcorrectionreviewseparate/historicalcauseUNPROVED.
+No reviewersource/index/Native/CIretry/cancel.
+[Qualified verdict and original available evidence](../../../../probes/TASK-045-tolerant-native-fields/hosted-review-48344634119/ASSESSMENT.md).
+
+
+## Independent state-wait hosted review — CI 48351849688 / reviewer/1
+
+PASS thisexactrun: actualfinalAPIcompletedSUCCESS/all13jobs/exact3b28ddec,
+solewatch70459CLOSEDexit0/noactivewatch.439Git+disk a691777e2a1e/LICENSEverified.
+All12bundles22originalJSON0F/Eskip/nativeexit0; bothOSall5+cycleP/MacClaude3P
+ordinary/imported/Channels/originaltimer+MAIN/history withreviewedbusyidlewait.
+No intermediateunknowncheckreason oroldunknownguardcause inferredfrompass;
+panequery/caller/timer5admissionunknownsunchanged. PortableLinux5408each/
+Mac5420each/branch85.7596052–85.812478%. BOTHactualcyclelogs24276B/source+textSHA20ea/
+redactedfalse/336lines44distinct expectedfiveadapter/privacy/projectionwarnings
+independentlyinspected/noerrors/traceback/escapes. Actualclients0.175.0/2.1.337/
+2.5.0/1.8.0/1.5.27; ALLexportedpins/Node unchanged483403. Old483446cancel/MacF/
+Linuxpartial retainscope; newLinuxPnotretroactiveproof. FIRSTcompletehostedPcurrent
+a691only, stablefullseries/formalreviewpending/taskwork. No reviewersource/index/
+Native/CIretry/cancel.
+[Exact verdict and complete original evidence](../../../../probes/TASK-045-tolerant-native-fields/hosted-review-48351849688/ASSESSMENT.md).
+
+Manager/1 currenta691 stability repeat authorized: reviewer48351849688 verified13SUCCESS/22JSON bothOSall5/cycle/actualdiagnostics, MacClaudeChannelsbusyidle+timer/Main/history and allportableP. ONEexistingCI workflow_dispatch SAMEremote3b28ddec70ffecbfddab167627349d09c519ca91/source439a691777e2a1e afterold70459watchclosed. No source/metadata push/newtest/timeout/guard/default/clientpin/workflow change. Ownerrequested2–3complete successes; currentfirstcompleteP notstablepair; olderpartialcancel/unknowncausesretainexactscope. Reviewer solewatch afteractualrun, no Release/publication/formalclosure untilactualrepeat/finalreview.
+
+Manager/1 actuala691 same-code repeat48356036219 queued: workflow_dispatch exacthead3b28ddec70ffecbfddab167627349d09c519ca91 verified https://github.com/neprel/git-harness/actions/runs/48356036219 . Secondsamecandidate afterfirstgreen48351849688, no changes. Reviewer sole standardwatch; developer source/native/index/push/tests/lifecycle hold. Pending evidence may be organizedDRAFT, no stablepair/complete submission untilactualrepeat. No duplicate dispatch/newtimeout/guard/Release.
+
+Manager/1 currentrepeat48356036219 first non-success is Macportable3.13 job148489435210 CANCELLED (not failingtest): tests/coverage and sanitizedreport steps SUCCESS, build+cleaninstall step8 cancelled, artifactupload succeeded. Reviewer obtains officialcheck annotations/log for statedreason; no duration/actor inference. Other jobs continue under sole10676watch; Linuxall5/cycle/actualdiagnosticlog pass, MacNativeactive. No retry/source/workflow/timeout/guard change until exact cancellation mechanism; taskstabilitynotconfirmed, source/native/index/push hold.
+
+Manager/1 custom CI job-cap correction authorized by owner prior explicit instruction: varying runner capacity must not cause artificial timeout failures. Official483560Mac3.13 annotation proves workflow15minute cap cancelled build after5420successful tests; no functional testfailure. Remove explicit custom job timeout-minutes from existing CI workflow only (current5/15/110), use documentedGitHubdefault360 platformlimit, add no replacement customvalue/testdeadline. Update only existing unit assertions that mandatepositive explicitcaps/110 and currentdocs that would become inaccurate; do not add implementation-mirroring tests/newworkflow/permissions/matrix/native isolation/productbudget/Release changes. Manager clarified proposedF011R8/CHANGE directly under sameexplicitowner direction; reviewer verifies narrow spec/config coherence, no newproductscope or approval round. Run focused existing workflow tests/lint/requirement checks and sourcefreeze, no redundantfullportablelocal rerun for metadata-only policy; actualnextCI providesfullfunctional gates. Current483560 watcher continues untilterminal; no push/cancel/newCI beforeacceptedreview+currentdisposition.
+
+
+Developer/1 owner/managerapproved R8 CIcap correction finalized3paths: removedonlyfivecustomCI timeout-minutes keys5/15/15/110/110; existingtest_ci_release cap assertions+inaccurateNative110min doc corrected. ParsedCI otherwiseidentical; Release/product112/Nativefixtures unchangeda691.146focusedP2.48s/actionlint/Ruff345/map/whitespaceP.439works+CI exactfreeze; LICENSE/indexpreserved. FullordinaryNOTrepeated perexplicitmanagerCIconfigscope; nextCIqualifiescandidate. Exactwindow/reviewpending/noNative/CI/push/cancel. [Original evidence](../../../../probes/TASK-045-tolerant-native-fields/ci-job-limit-implementation/RESULTS.md).
+
+Manager/1 CIjobcap SOURCE-only index window GRANTED: exact3 CIworkflow/testingdoc/validationtest paths inventorybd39a43e/tested440sourcea3ba496d/patch4262c28b,146focused+actionlint/Ruff/map. Verified439works+CI hashes/indexempty, product112/Native/Release unchanged. Remove only fiveexplicit CI job caps, platformdefault360 applies; tests cease mandating customcaps, no newtestmatrix/permissions/dependency/functionalbudget. Stage only those3 paths, verify staged/result names+hashes/source440, source-onlycommit/releasewindow. Manager uncommitted F011R8/CHANGE minorclarification is intentional, do NOT stage/modify it; manager commits it separately and routes joint exactreview before push. No Native/push/CI/cancel; currentrepeatsolewatch continues.
+
+Manager/1 joint exactCIcap review assignment: implementationb82f0e48/tested440a3ba496d/3pathsbd39a43e plus managerminor-clarification a4dadda4ccd8bd770907e0a8d2d7ee41d97e94e7 (only F011R8 onejoblimit sentence+CHANGE ownerdirection/history). Review parsedCI delta is only removal of five custom5/15/110minute jobcaps, existingvalidation permits omittedplatformdefault without weakening functional jobs/matrix/permissions/Release; usertestingdoc consistent. OfficialGitHubdefault360 applies automatically, no replacementcustomdeadline. Current48356015minute cancellation proves actualfalsecancellation after5420P; underlyingslowcause notinvented. Ownerexplicitprior removeartificialrunner-limits authorizes minorclarification, no newproductrequirement/approvalround. Verify146focused/actionlint/Ruff/map and Release/product/Nativeunchanged; focusedexistingchecks only/no fullsuite or Native. Record nextCI readiness after currentterminaldisposition; no publication/sourcepush until accepted.
+
+
+## Independent joint CI limit clarification review — reviewer/1
+
+NO BLOCKING LOCAL FINDING forimplb82f0e48+specclarificationa4dadda4, READYnextmanager
+CIaftercurrentterminal, nothostedacceptance.440Git+disk(manifesta3ba496d) verified
+atbothrevisions/exact3impl+2specpaths/LICENSE. IndependentparsedCI afterremoving
+ONLY5oldtimeoutkeys15/5/15/110/110 isENTIRELYidentical; no replacementcustomcap/
+workflow/dependency. Triggers/permissions/concurrency/matrix13gates/actionpins/
+commands/isolation/buildinstall/report unchanged. Releasebytes/caps/product112/
+allNativefixtures/productbudgets/timeoutbehavior unchangeda691. Existingassertions
+nowCIkeyabsence/Releasefinitepositive, nootherguardremoved; testingdocconsistent.
+OwnerexplicitminorCHANGE/F011R8 coverssamepriorremoveartificialcapsdirection,
+standardGitHubfinitejoblimit independentlyverifiedofficialdefault360/nohardcoded
+replacement; no reviewerownerapprovalornewdiscoveryrequiredforsamescope. No
+materialambiguity/newdiagramobligation. Independent146P10.68s/original146XML0F/Eskip;
+workerpinnedactionlint/Ruff/map reused/nofullsuiteclaim. Actualold483560official15m
+annotationestablishescancellationmechanism, notslowcause; tests5420P/29buildchecksP
+≠cancelledjobgreen. BeforeverdictAPIstillin_progress/NativeMacactive/Mac3.13cancelled/
+other11P/SOLEwatch10676 retained. No newCI/cancel/Native/source/index/fullsuite.
+Taskwork/hostedqualificationandformalreviewpending.
+[Joint exact-revision verdict and evidence](../../../../probes/TASK-045-tolerant-native-fields/reviewer-ci-job-limit/ASSESSMENT.md).
+
+
+## Independent same-head repeat review — CI 48356036219 / reviewer/1
+
+NOT READY acceptance: actualfinalAPIcompletedCANCELLEDoverall/11jobsP/MacNativeF/
+Macportable3.13CANCELLED; same3b28ddec/439Git+initialdisk a691777e/LICENSEverified.
+Watch10676CLOSEDexit1/noactivewatch. MacClaudeChannels3tests1F2P, run991→start_timer832→
+core539 timerexpected0actual5 AFTERstartupwait_ready. ACTUALREADABLE parentSLUG
+worker_start_timeout; REASON worker did not initialize within timeout, product
+processes901/902 parentreadydeadlinebranch. ChildlogEMPTY/childcode+reasonNULL,
+closingworkerempty NOTnonadmission/childcauseproof. Main0/reject0/helperempty;
+cachedwait580/legacyflagsnotcause. DistinctpriorbusyCHECK5/panePID/oldunclassified5.
+SEPARATEofficialMac3.13annotation maximumexecution15m0s/unchangedworkflowcap15;
+tests5420P/705.11s andrawbuild29checks/resultpassed BEFOREcancel doNOTmakejob/step8
+CANCELLED green. UnderlyingslowcauseUNPROVED. Reviewedb82/a4dremovesCIcapsONLY,
+notproductworkerbudget/currentrun/Nativefailurefix.12bundles22originalJSON1F0Eskip,
+allLinux5+cycleP/Macordinaryimported+other4+cycleP/all6portableTESTreportsP
+(Linux5408/Mac5420each/85.7596052–85.812478%). BOTHactualcyclelogs24276B/SHA20ea/
+redactedfalse/336lines44expectedwarnings independentlyinspected/noerrors/escapes.
+ALLactualclient/pin/Nodehashes samefirst483518. FirstsameheadPASS+repeatF/cancel
+NOTrepeatedfullsuccess; historicalunknownsretain scopes, taskwork/dispositionpending.
+No reviewersource/index/Native/CIcancel/retry.
+[Readable parent error, separate cancellation and original full evidence](../../../../probes/TASK-045-tolerant-native-fields/hosted-review-48356036219/ASSESSMENT.md).
+
+
+Developer/1 authorizedREADONLY parentworker timeout assessment COMPLETE9P0.31s. No parent-held mutationlock; childlock spans initialize(firstavailabilityprobe)→postowner/enrollment→proof/record→ready. FastUNKNOWN publishesready. Controlledinitialprobe14.99+recordpublication.02 yieldsready15.01 then parent skipsreread/worker_start_timeout/terminate; concreteboundaryracepossible, NOTprovedactual483560cause. Emptylogalsofastsuccess/prebootstrapstall, cannotprovechildstage/nonadmission. Actualchildstage/timings/finalbootstrapunexported; CPUloadcauseunproved. Explicitfixture15s matchesDEFAULTS15s butproductbudgetunchanged.440works+CI/index/LICENSEverifiedunchanged/no source/Native/CI/push. Smallestnextaction boundedexistingstageevidencedisposition beforebehavior/budgetchange. [Read-only source/controls/limitations](../../../../probes/TASK-045-tolerant-native-fields/worker-ready-timeout-assessment/ASSESSMENT.md).
+
+Manager/1 worker-ready boundary evidence precision: current ordinary example publishes at15.01 after requested15, so it alone does not establish loss of a timely acknowledgment under a strictdeadline interpretation. Before any product behavior change, extend existing finiteFakeClock control with ready publication strictlyBEFOREdeadline during last parent sleep/read gap, then parent observation resumes atdeadline/after. Record actualpublication vsparentlast-read/clock independently, no wall sleeps/newframework/Native. Reviewer independently assesses FEATURE-004 R3 boundedworker initialization and timeout contract for condition-before-deadline finalobservation vsstrictcutoff; no newready timestamp/protocol/grace/budget/identity change authorized. Publicdefault15 unchanged; actual483560childstage stillunproved.
+
+
+Developer/1 precisionfollowup ONEcontrol1P0.30s: lastparentreadstarting14.99→actualready14.995(strictlybefore15,ALLoriginalparentowner/PID/record/fingerprint predicatesverified)→parentwake15.001; whilecondition skipsfinalread/worker_start_timeout despiteTIMELYready. Original9P evidence retained, no combinedrunclaim. Thisprovescontrolledlosttimelyack mechanism, NOTactual483560cause/CPUload/nonadmission. No source/protocoltimestamp/grace/budget/Native/CIchange. [Exact receipt and qualification](../../../../probes/TASK-045-tolerant-native-fields/worker-ready-timeout-assessment/ASSESSMENT.md).
+
+
+## Independent read-only worker-ready boundary disposition — reviewer/1
+
+NO CONTRACT BLOCKER forminimalFINALnonwaitingreadyobservation, eligiblebugfix
+underF004R3/F001R1 boundedchecks+verifiedinitialization, NOTimplementationacceptance/
+historical483560causeproof. Independentcopiedpeerstrictcontrol7P0.33s: lastread
+starting14.99/actualready14.995<15/originalallguardsvalidate/parentwake15.001 then
+currentcodetimeout+terminatewithoutfinalread. All440source+LICENSEunchanged.
+R3/R1 hasNOstrictpublicationtimestampcutoff; R4created_at=PIDbirth, notreadytime.
+Currentproof/record/bootstrap noauthoritativereadytimestamp, currentreadvalidation
+canalreadyfinishafterdeadline. Keeporiginaldeadline+alllease/owner/enrollment/
+record/fingerprint/childPID/duplicateguards+cleanup. Ifunreadystillstartingafter
+budget, same5/noextrasleep/poll; no grace/reset/newprotocol/timestamp/retry/input.
+LIMIT: finalreadcanalsoacceptvalidreadypublishedAFTERdeadline (15.01control),
+cannotclaimONLYpredeadlineacceptance. A strictcutoffwouldbeanadditionalunresolved
+requirementnotachievablebyreorderunderexistingnoprotocolscope. Requiredfocused
+implementationcontrols timelyready/lateparent, explicitlate-readybehavior,
+unreadyexpiredtimeoutnoextrasleep, allidentity/proof/exit/cleanupnegatives.
+No productedit/Native/CI/dependency/newownerapprovalrequest.
+[Read-only contract disposition and independent timely control](../../../../probes/TASK-045-tolerant-native-fields/reviewer-worker-ready-boundary/DISPOSITION.md).
+
+Manager/1 product worker final-ready bugfix authorized under existing FEATURE-004 R3 and owner live-error repair scope, after reviewer-worker-ready-boundary/DISPOSITION no contract blocker and strict14.995<15 timely-ready control. Make minimal start_background loop change: bounded final NONWAITING ready read/ALLoriginal successful runninglease/owner/agent/record/childPID/fingerprint/duplicate validation before timeout decision; ifnotready and budgetexpired preserve worker_start_timeout5+originalcleanup BEFOREnewpoll/wait. No extra sleep/grace/deadline reset/timeout value/new ready timestamp/protocol/state field/retry or earlierpublication/identity weakening. Finalobservation mayaccept alreadyvalidlate-ready15.01 too; do notclaimstrictpublicationtimestamp cutoff or actual483560rootcause. Addfocusedexisting worker parent tests timely-gap/late-valid/unreadyexpired/invalidowner-proof-PID/childexit/duplicate and cleanup, fakeclock notwalltime; applicablefullordinarychecks/exactfreeze/review before newNative/CI. CIjobcapfixb82/a4 alreadyaccepted andbundled later; no redundantresearch/infrastructure.
+
+
+Developer/1 authorizedPRODUCTfinalreadyread2paths finalized: same readyvalidation BEFOREdeadlineexpiry, expiredunready same5/cleanup beforeextra bodypoll/wait; no grace/reset/budget/protocol/timestamp/retry. EntiremoduleAST guards/cleanupunchanged. Timely+lateVALIDready acceptedexplicitlimitation; NOTstricttimestampcutoff/nothistorical483560cause.67focusedP3.16s; final5432P/18Native deselected/77warnings124.77s,0F/E/skip,total91.00%,branch85.79485371871695%;Ruff345/map/collect18/whitespaceP.440manifest9b377511/exact2inventory06d37b24/patch197134d7; allfrozendisk/other438/CI/Release/Native/defaults/LICENSE/indexpreserved. Exactwindow/reviewpending/noNative/CI/push. [Final evidence](../../../../probes/TASK-045-tolerant-native-fields/worker-final-ready-read-implementation/RESULTS.md).
+
+Manager/1 workerfinalread PRODUCTsource-only index window granted: exact2 processes.py/test_workers.py inventory06d37b24/tested4409b377511/patch197134d7, final5432P/67focused and AST unchanged validation+cleanup. Verified440disk/indexempty, CIcapfix/Release/Native/defaults unchanged. Stage only those2 paths, verify staged/result names+hashes, source-onlycommit/all440Git-disk/releasewindow. No task/probe/spec/workflow/owner staging, Native/push/CI. Finalreadnonwaiting preservesexpiredunready5/noextrasleep; validlateackmaypass, no strictpubtimestamp/historicalrootcause claim. Exactindependentreview next.
+
+Manager/1 exactworkerfinalread review assignment:232fee4fc9b486a0432a2e65ef7c7b1b74a8c484/tested4409b377511/exact206d37b24, final5432P/67focused/ASTproof. Review worker-final-ready-read-implementation REVIEW/RESULTS/receipt and exact process diff againsta4d: finalnonwaitingready read beforeexpireddecision, originalreadylease/owner/enrollment/agent/publicrecord/childPID/fingerprint/duplicate checks+cleanup byte-equivalent. Unreadyexpiredsame5 beforepoll/wait, no extra sleep/grace/reset/value/protocol/timestamp/newphase. Explicitlatevalidreadyacceptance permitted by priorreadonlydisposition; notstrictpubcutoff/nothistorical483560causeclaim. Focused independent timely-gap/latevalid/unreadyexpired/identityproofPIDnegative/duplicate/childexit/cleanup controls; reuse fullworker and earlier CIcap/source reviews. No broadfullsuite/Native/newresearch absentfinding. Existing b82/a4 customCIcap removal accepted andincluded; currentold483560 terminal/cancel+actualtimerF scopes retained. NextfullCI afteracceptance, no redundantrawmetadatafreezeblock.
+
+
+## Independent final ready-read product review — reviewer/1
+
+NO BLOCKING LOCAL FINDING/READY managerhostedCI, notclosure/historicalcauseproof.
+Exact232fee4f/4409b377511/exact2paths Git+disk/LICENSEverified. Wholeproductmodule
+AST identicalafterONLYwhileconditionTrue+expirydecision afterunchangedreadyblock/
+beforeoriginalpollsleep; ALLreadyguards/cleanup unchanged. Other438/111otherproduct/
+Nativefixtures/defaults/acceptedb82+a4dCIcaps/Release unchanged. Finalvalidready
+read atlatewake; unreadyexpiredsame5 BEFOREnewbodypollsleep, existingcleanup/
+duplicatewait1preserved. No grace/reset/value/newphase/protocol/timestamp/input/
+timerretry. Validlate15.01readyCANpass explicitlyacceptedbounded-observationpolicy,
+notstrictpubcutoff. Independent67P3.05s fullfocusedguards/duplicate/childexit/
+cleanup/timelylate controls; initialwrongintegrationfilename abortednotests/log
+preserved/corrected. Additionalselectedactualworker/proof/recordcontrol1P0.20s:
+startingread14.99/ready14.995<15/allguardsbeforewake15.001→finalreadyreadSUCCESS/
+noterminate/noextra initializationwait.6historicalcounterfactualcontrols deselected,
+notclaimedaspasses. Original5432XML0F/Eskip/branch85.7948537 verified/reused; no
+reviewerfullsuite/Native/source/index/CI. Historical483560childstage/admission/
+publicationtime/CPUcause stillUNPROVED, oldreviews retain scopes. Taskwork/
+hostedstabilitypending.
+[Exact source/AST verdict and independent actual-worker control](../../../../probes/TASK-045-tolerant-native-fields/reviewer-worker-final-ready-read/ASSESSMENT.md).
+
+Manager/1 nextcombined worker+CIcap hostedCI authorized: exact232fee4f/tested4409b377511/final5432P+67worker+67reviewer+actualtimelyworker1P accepted no blocker; originalreadyvalidation/cleanup/budget values unchanged, one finalnonwaiting observation accepted. CIcapb82/a4 jointreview146P accepted, all fivecustom jobcapsremoved/defaultGitHublimit360, productcommandtimeouts unchanged. Actualold483560parenttimeout identified butchildcause/admissionunproved; do notclaimhistoricalfix. Alloldruns terminal/noactivewatch. Manager commits concise task+worker/CIcap assessment records only, pendingraworiginals intactlocal for consolidatedfinalreview. On successfulmetadata commit one normalfastforwardmainpush to existingall13gates/bothlogs/latestclients, no duplicate dispatch/Release/tag/publication/ownerNative. Reviewer solewatch afteractualrun, taskwork until actualcorrectedresults/requestedstability/formalacceptance.
