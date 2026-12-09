@@ -1,0 +1,60 @@
+{
+  "source_manifest_sha256": "ea5c7ff3da89521a2fc880b87fadcfaeb127a85ce4ba872d0fdedbef0814a6c9",
+  "source_freeze_paths_sha256": "169ff1537c9958f9b8f0ef43685cb9dc6cfe2a260c9503d68b519f7bc3f319da",
+  "patch_sha256": "8758394403925d828326611eb59758c87ca67aa59fcdb6568824b71b4c461ff5",
+  "source_files": 439,
+  "changed_paths": [
+    "works/tests/native/claude/channel_controller.py",
+    "works/tests/native/claude/failure_projection.py",
+    "works/tests/unit/test_claude_channel_readiness.py",
+    "works/tests/unit/test_claude_failure_text.py"
+  ],
+  "product_resources": 112,
+  "product_bytes_unchanged_from_8f765": true,
+  "focused_initial": {
+    "passed": 153,
+    "failed": 10,
+    "seconds": 0.9,
+    "scope": "New tests expected omission instead of existing unknown/null preservation; corrected assertions, no pipeline loosening."
+  },
+  "focused": {
+    "passed": 163,
+    "seconds": 9.78,
+    "scope": "Before lint-only equivalent child script literal reflow; final full covers exact freeze."
+  },
+  "portable": {
+    "passed": 5387,
+    "native_deselected": 18,
+    "warnings": 77,
+    "seconds": 124.39,
+    "total_coverage": 90.99,
+    "exit": 0
+  },
+  "ci_summary": {
+    "tests": 5387,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.77722946774762,
+    "commit": "local"
+  },
+  "ruff_check": 0,
+  "ruff_format": {
+    "files": 345,
+    "exit": 0
+  },
+  "requirements": 0,
+  "native_collection": {
+    "selected": 18,
+    "deselected": 5387,
+    "seconds": 0.64,
+    "executed": 0
+  },
+  "whitespace": 0,
+  "fixed_new_reasons_verified_in_product_source": 19,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index": [],
+  "native_ci_push_watch_actions": false,
+  "ordinary_subprocess": "One ordinary isolated Python child stand-in tests existing parent log transport/child exit5; not Native or a registered timer worker.",
+  "historical_timer_reason_and_worker_admission": "UNPROVED; diagnostic preservation only, no retry/default15s/guard change."
+}

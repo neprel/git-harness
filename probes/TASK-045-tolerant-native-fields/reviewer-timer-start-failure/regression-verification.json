@@ -1,0 +1,10 @@
+{
+  "worker_original_portable": 5387,
+  "independent_focused_passed": 142,
+  "zero_failure_error_skip": true,
+  "branch_coverage": 85.77722946774762,
+  "added_reason_set_equals_verified19literal_provenance": true,
+  "product_process_timer_activation_workflow_runner_unchanged8f": true,
+  "historical_actual_exit5_still_has_no_inferred_code_or_reason": true,
+  "new_native_or_full_suite_runs": 0
+}

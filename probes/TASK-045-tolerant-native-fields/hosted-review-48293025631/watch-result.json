@@ -1,0 +1,14 @@
+{
+  "command": "gh run watch48293025631 --exit-status",
+  "exit": 1,
+  "finished": true,
+  "active_watch": false,
+  "actual_run_conclusion": "failure",
+  "actual_failed_job": 148265142023,
+  "actual_failed_step": 5,
+  "actual_case": "claude-channels",
+  "actual_command": "timer --every1h --check-interval1h --background --name TASK027-never-fires",
+  "expected_exit": 0,
+  "actual_exit": 5,
+  "not_cancelled_or_outer_job_timeout": true
+}

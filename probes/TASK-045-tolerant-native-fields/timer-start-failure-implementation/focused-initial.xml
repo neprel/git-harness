@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="10" skipped="0" tests="163" time="0.754" timestamp="2026-12-09T15:12:34.899049+03:00" hostname="NLaptop15.local"><testcase classname="tests.unit.test_claude_channel_readiness" name="test_timer_uses_fresh_private_existing_log_option_and_keeps_original_schedule" time="0.003" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_timer_log_never_reuses_or_follows_existing_file[file]" time="0.002" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_timer_log_never_reuses_or_follows_existing_file[symlink]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_timer_log_never_reuses_or_follows_existing_file[directory]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_actual_timer_core_mismatch_saves_child_facts_before_private_cleanup" time="0.003" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_existing_wait_observes_complete_final_helper_tag_without_another_probe_or_input[1-1]" time="0.002" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_existing_wait_observes_complete_final_helper_tag_without_another_probe_or_input[2-4]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_existing_wait_observes_complete_final_helper_tag_without_another_probe_or_input[3-5]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_existing_wait_observes_complete_final_helper_tag_without_another_probe_or_input[4-8]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_existing_wait_observes_complete_final_helper_tag_without_another_probe_or_input[5-9]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_existing_wait_observes_complete_final_helper_tag_without_another_probe_or_input[6-10]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_unknown_capture_does_not_replace_legitimate_unknown_busy_idle[missing]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_unknown_capture_does_not_replace_legitimate_unknown_busy_idle[empty]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_unknown_capture_does_not_replace_legitimate_unknown_busy_idle[partial]" time="0.002" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_unknown_capture_does_not_replace_legitimate_unknown_busy_idle[duplicate]" time="0.002" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_unknown_capture_does_not_replace_legitimate_unknown_busy_idle[malformed]" time="0.002" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_unknown_capture_does_not_replace_legitimate_unknown_busy_idle[unknown]" time="0.002" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_unknown_capture_does_not_replace_legitimate_unknown_busy_idle[wrong-site]" time="0.002" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_unknown_capture_does_not_replace_legitimate_unknown_busy_idle[warning]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_unknown_capture_does_not_replace_legitimate_unknown_busy_idle[symlink]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_unknown_capture_does_not_replace_legitimate_unknown_busy_idle[directory]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_unknown_capture_does_not_replace_legitimate_unknown_busy_idle[fifo]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_unknown_capture_does_not_replace_legitimate_unknown_busy_idle[oversize]" time="0.002" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_existing_mock_marker_has_precedence_over_helper_read" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_unavailable_capture_read_does_not_mask_readiness_or_change_operation_maximum[error0]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_unavailable_capture_read_does_not_mask_readiness_or_change_operation_maximum[error1]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_no_linux_capture_or_new_reader_outside_mac_fixture" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_actual_onboarding_terminal_event_runs_original_failure_save_and_cleanup" time="0.003" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_actual_channel_probe_can_be_initially_unknown_then_idle" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_old_first_check_oracle_rejects_legitimate_unknown" time="0.003" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_registered_unknown_then_busy_then_idle" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_invalid_check_combinations_fail_immediately[False-offline-0]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_invalid_check_combinations_fail_immediately[True-idle-5]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_invalid_check_combinations_fail_immediately[None-unknown-3]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_invalid_check_combinations_fail_immediately[True-unknown-0]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_invalid_check_combinations_fail_immediately[1-idle-0]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_invalid_check_combinations_fail_immediately[True-idle-1]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_changed_public_identity_fails[target]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_changed_public_identity_fails[agent_id]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_changed_public_identity_fails[harness]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_changed_public_identity_fails[session_id]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_malformed_check_fails[not json]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_malformed_check_fails[[]]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_malformed_check_fails[null]" time="0.002" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_malformed_check_fails[{}]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_replacement_owner_never_adopted[before]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_replacement_owner_never_adopted[during]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_native_exit_during_check_cannot_pass_ready" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_stderr_error_with_idle_json_is_not_retried" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_changed_descriptor_is_not_retried" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_core_last_actual_check_and_error_survive_both_closed_reports" time="0.004" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_bad_check_enums_never_project[PRIVATE-PRIVATE]" time="0.002" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_bad_check_enums_never_project[1-status1]" time="0.001" /><testcase classname="tests.unit.test_claude_channel_readiness" name="test_bad_check_enums_never_project[available2-status2]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_text" name="test_actual_parent_start_failure_branches_preserve_typed_five_and_closed_reason[timeout-worker_start_timeout]" time="0.003" /><testcase classname="tests.unit.test_claude_failure_text" name="test_actual_parent_start_failure_branches_preserve_typed_five_and_closed_reason[child5-worker_start_failed]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_real_ordinary_child_error_log_survives_parent_failure_and_private_log_removal" time="0.030" /><testcase classname="tests.unit.test_claude_failure_text" name="test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[missing-missing]" time="0.002"><failure message="AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'missing'})">tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4021/test_timer_child_log_unknown_i0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x103b1e200&gt;
+kind = 'missing', status = 'missing'
+
+    @pytest.mark.parametrize(
+        "kind,status",
+        [
+            ("missing", "missing"),
+            ("empty", "empty"),
+            ("unknown", "unknown"),
+            ("duplicate", "unknown"),
+            ("bad-utf8", "unavailable"),
+            ("symlink", "unavailable"),
+            ("directory", "invalid"),
+            ("fifo", "invalid"),
+            ("oversize", "oversize"),
+        ],
+    )
+    def test_timer_child_log_unknown_is_never_nonadmission_or_raw_text(
+        tmp_path, monkeypatch, kind, status
+    ):
+        path = tmp_path / "timer-worker.log"
+        error = b"worker_busy: equivalent worker is initializing\n"
+        if kind == "empty":
+            path.write_bytes(b"")
+        elif kind == "unknown":
+            path.write_text("timers: PRIVATE_ID name PID123 started\nPRIVATE_BODY\n")
+        elif kind == "duplicate":
+            path.write_bytes(error + error)
+        elif kind == "bad-utf8":
+            path.write_bytes(b"\xffPRIVATE")
+        elif kind == "symlink":
+            other = tmp_path / "private"
+            other.write_bytes(error)
+            path.symlink_to(other)
+        elif kind == "directory":
+            path.mkdir()
+        elif kind == "fifo":
+            os.mkfifo(path)
+        elif kind == "oversize":
+            path.write_bytes(b"x" * 65537)
+        facts = projection.timer_failure_facts(path)
+        assert facts == {
+            "timer_child_log_status": status,
+            "timer_child_error_code": None,
+            "timer_child_reason": None,
+        }
+        for value in public(monkeypatch, tmp_path, facts):
+            assert value["timer_child_log_status"] == status
+&gt;           assert "timer_child_error_code" not in value and "timer_child_reason" not in value
+E           AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'missing'})
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_failure_text.py:185: AssertionError</failure></testcase><testcase classname="tests.unit.test_claude_failure_text" name="test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[empty-empty]" time="0.002"><failure message="AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'empty'})">tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4021/test_timer_child_log_unknown_i1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x103b1e510&gt;
+kind = 'empty', status = 'empty'
+
+    @pytest.mark.parametrize(
+        "kind,status",
+        [
+            ("missing", "missing"),
+            ("empty", "empty"),
+            ("unknown", "unknown"),
+            ("duplicate", "unknown"),
+            ("bad-utf8", "unavailable"),
+            ("symlink", "unavailable"),
+            ("directory", "invalid"),
+            ("fifo", "invalid"),
+            ("oversize", "oversize"),
+        ],
+    )
+    def test_timer_child_log_unknown_is_never_nonadmission_or_raw_text(
+        tmp_path, monkeypatch, kind, status
+    ):
+        path = tmp_path / "timer-worker.log"
+        error = b"worker_busy: equivalent worker is initializing\n"
+        if kind == "empty":
+            path.write_bytes(b"")
+        elif kind == "unknown":
+            path.write_text("timers: PRIVATE_ID name PID123 started\nPRIVATE_BODY\n")
+        elif kind == "duplicate":
+            path.write_bytes(error + error)
+        elif kind == "bad-utf8":
+            path.write_bytes(b"\xffPRIVATE")
+        elif kind == "symlink":
+            other = tmp_path / "private"
+            other.write_bytes(error)
+            path.symlink_to(other)
+        elif kind == "directory":
+            path.mkdir()
+        elif kind == "fifo":
+            os.mkfifo(path)
+        elif kind == "oversize":
+            path.write_bytes(b"x" * 65537)
+        facts = projection.timer_failure_facts(path)
+        assert facts == {
+            "timer_child_log_status": status,
+            "timer_child_error_code": None,
+            "timer_child_reason": None,
+        }
+        for value in public(monkeypatch, tmp_path, facts):
+            assert value["timer_child_log_status"] == status
+&gt;           assert "timer_child_error_code" not in value and "timer_child_reason" not in value
+E           AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'empty'})
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_failure_text.py:185: AssertionError</failure></testcase><testcase classname="tests.unit.test_claude_failure_text" name="test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[unknown-unknown]" time="0.002"><failure message="AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'unknown'})">tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4021/test_timer_child_log_unknown_i2')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x103b96740&gt;
+kind = 'unknown', status = 'unknown'
+
+    @pytest.mark.parametrize(
+        "kind,status",
+        [
+            ("missing", "missing"),
+            ("empty", "empty"),
+            ("unknown", "unknown"),
+            ("duplicate", "unknown"),
+            ("bad-utf8", "unavailable"),
+            ("symlink", "unavailable"),
+            ("directory", "invalid"),
+            ("fifo", "invalid"),
+            ("oversize", "oversize"),
+        ],
+    )
+    def test_timer_child_log_unknown_is_never_nonadmission_or_raw_text(
+        tmp_path, monkeypatch, kind, status
+    ):
+        path = tmp_path / "timer-worker.log"
+        error = b"worker_busy: equivalent worker is initializing\n"
+        if kind == "empty":
+            path.write_bytes(b"")
+        elif kind == "unknown":
+            path.write_text("timers: PRIVATE_ID name PID123 started\nPRIVATE_BODY\n")
+        elif kind == "duplicate":
+            path.write_bytes(error + error)
+        elif kind == "bad-utf8":
+            path.write_bytes(b"\xffPRIVATE")
+        elif kind == "symlink":
+            other = tmp_path / "private"
+            other.write_bytes(error)
+            path.symlink_to(other)
+        elif kind == "directory":
+            path.mkdir()
+        elif kind == "fifo":
+            os.mkfifo(path)
+        elif kind == "oversize":
+            path.write_bytes(b"x" * 65537)
+        facts = projection.timer_failure_facts(path)
+        assert facts == {
+            "timer_child_log_status": status,
+            "timer_child_error_code": None,
+            "timer_child_reason": None,
+        }
+        for value in public(monkeypatch, tmp_path, facts):
+            assert value["timer_child_log_status"] == status
+&gt;           assert "timer_child_error_code" not in value and "timer_child_reason" not in value
+E           AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'unknown'})
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_failure_text.py:185: AssertionError</failure></testcase><testcase classname="tests.unit.test_claude_failure_text" name="test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[duplicate-unknown]" time="0.002"><failure message="AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'unknown'})">tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4021/test_timer_child_log_unknown_i3')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x103b94de0&gt;
+kind = 'duplicate', status = 'unknown'
+
+    @pytest.mark.parametrize(
+        "kind,status",
+        [
+            ("missing", "missing"),
+            ("empty", "empty"),
+            ("unknown", "unknown"),
+            ("duplicate", "unknown"),
+            ("bad-utf8", "unavailable"),
+            ("symlink", "unavailable"),
+            ("directory", "invalid"),
+            ("fifo", "invalid"),
+            ("oversize", "oversize"),
+        ],
+    )
+    def test_timer_child_log_unknown_is_never_nonadmission_or_raw_text(
+        tmp_path, monkeypatch, kind, status
+    ):
+        path = tmp_path / "timer-worker.log"
+        error = b"worker_busy: equivalent worker is initializing\n"
+        if kind == "empty":
+            path.write_bytes(b"")
+        elif kind == "unknown":
+            path.write_text("timers: PRIVATE_ID name PID123 started\nPRIVATE_BODY\n")
+        elif kind == "duplicate":
+            path.write_bytes(error + error)
+        elif kind == "bad-utf8":
+            path.write_bytes(b"\xffPRIVATE")
+        elif kind == "symlink":
+            other = tmp_path / "private"
+            other.write_bytes(error)
+            path.symlink_to(other)
+        elif kind == "directory":
+            path.mkdir()
+        elif kind == "fifo":
+            os.mkfifo(path)
+        elif kind == "oversize":
+            path.write_bytes(b"x" * 65537)
+        facts = projection.timer_failure_facts(path)
+        assert facts == {
+            "timer_child_log_status": status,
+            "timer_child_error_code": None,
+            "timer_child_reason": None,
+        }
+        for value in public(monkeypatch, tmp_path, facts):
+            assert value["timer_child_log_status"] == status
+&gt;           assert "timer_child_error_code" not in value and "timer_child_reason" not in value
+E           AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'unknown'})
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_failure_text.py:185: AssertionError</failure></testcase><testcase classname="tests.unit.test_claude_failure_text" name="test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[bad-utf8-unavailable]" time="0.002"><failure message="AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'unavailable'})">tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4021/test_timer_child_log_unknown_i4')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x103b7e4a0&gt;
+kind = 'bad-utf8', status = 'unavailable'
+
+    @pytest.mark.parametrize(
+        "kind,status",
+        [
+            ("missing", "missing"),
+            ("empty", "empty"),
+            ("unknown", "unknown"),
+            ("duplicate", "unknown"),
+            ("bad-utf8", "unavailable"),
+            ("symlink", "unavailable"),
+            ("directory", "invalid"),
+            ("fifo", "invalid"),
+            ("oversize", "oversize"),
+        ],
+    )
+    def test_timer_child_log_unknown_is_never_nonadmission_or_raw_text(
+        tmp_path, monkeypatch, kind, status
+    ):
+        path = tmp_path / "timer-worker.log"
+        error = b"worker_busy: equivalent worker is initializing\n"
+        if kind == "empty":
+            path.write_bytes(b"")
+        elif kind == "unknown":
+            path.write_text("timers: PRIVATE_ID name PID123 started\nPRIVATE_BODY\n")
+        elif kind == "duplicate":
+            path.write_bytes(error + error)
+        elif kind == "bad-utf8":
+            path.write_bytes(b"\xffPRIVATE")
+        elif kind == "symlink":
+            other = tmp_path / "private"
+            other.write_bytes(error)
+            path.symlink_to(other)
+        elif kind == "directory":
+            path.mkdir()
+        elif kind == "fifo":
+            os.mkfifo(path)
+        elif kind == "oversize":
+            path.write_bytes(b"x" * 65537)
+        facts = projection.timer_failure_facts(path)
+        assert facts == {
+            "timer_child_log_status": status,
+            "timer_child_error_code": None,
+            "timer_child_reason": None,
+        }
+        for value in public(monkeypatch, tmp_path, facts):
+            assert value["timer_child_log_status"] == status
+&gt;           assert "timer_child_error_code" not in value and "timer_child_reason" not in value
+E           AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'unavailable'})
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_failure_text.py:185: AssertionError</failure></testcase><testcase classname="tests.unit.test_claude_failure_text" name="test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[symlink-unavailable]" time="0.002"><failure message="AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'unavailable'})">tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4021/test_timer_child_log_unknown_i5')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x103b7f3f0&gt;
+kind = 'symlink', status = 'unavailable'
+
+    @pytest.mark.parametrize(
+        "kind,status",
+        [
+            ("missing", "missing"),
+            ("empty", "empty"),
+            ("unknown", "unknown"),
+            ("duplicate", "unknown"),
+            ("bad-utf8", "unavailable"),
+            ("symlink", "unavailable"),
+            ("directory", "invalid"),
+            ("fifo", "invalid"),
+            ("oversize", "oversize"),
+        ],
+    )
+    def test_timer_child_log_unknown_is_never_nonadmission_or_raw_text(
+        tmp_path, monkeypatch, kind, status
+    ):
+        path = tmp_path / "timer-worker.log"
+        error = b"worker_busy: equivalent worker is initializing\n"
+        if kind == "empty":
+            path.write_bytes(b"")
+        elif kind == "unknown":
+            path.write_text("timers: PRIVATE_ID name PID123 started\nPRIVATE_BODY\n")
+        elif kind == "duplicate":
+            path.write_bytes(error + error)
+        elif kind == "bad-utf8":
+            path.write_bytes(b"\xffPRIVATE")
+        elif kind == "symlink":
+            other = tmp_path / "private"
+            other.write_bytes(error)
+            path.symlink_to(other)
+        elif kind == "directory":
+            path.mkdir()
+        elif kind == "fifo":
+            os.mkfifo(path)
+        elif kind == "oversize":
+            path.write_bytes(b"x" * 65537)
+        facts = projection.timer_failure_facts(path)
+        assert facts == {
+            "timer_child_log_status": status,
+            "timer_child_error_code": None,
+            "timer_child_reason": None,
+        }
+        for value in public(monkeypatch, tmp_path, facts):
+            assert value["timer_child_log_status"] == status
+&gt;           assert "timer_child_error_code" not in value and "timer_child_reason" not in value
+E           AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'unavailable'})
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_failure_text.py:185: AssertionError</failure></testcase><testcase classname="tests.unit.test_claude_failure_text" name="test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[directory-invalid]" time="0.002"><failure message="AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'invalid'})">tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4021/test_timer_child_log_unknown_i6')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x103b7f7e0&gt;
+kind = 'directory', status = 'invalid'
+
+    @pytest.mark.parametrize(
+        "kind,status",
+        [
+            ("missing", "missing"),
+            ("empty", "empty"),
+            ("unknown", "unknown"),
+            ("duplicate", "unknown"),
+            ("bad-utf8", "unavailable"),
+            ("symlink", "unavailable"),
+            ("directory", "invalid"),
+            ("fifo", "invalid"),
+            ("oversize", "oversize"),
+        ],
+    )
+    def test_timer_child_log_unknown_is_never_nonadmission_or_raw_text(
+        tmp_path, monkeypatch, kind, status
+    ):
+        path = tmp_path / "timer-worker.log"
+        error = b"worker_busy: equivalent worker is initializing\n"
+        if kind == "empty":
+            path.write_bytes(b"")
+        elif kind == "unknown":
+            path.write_text("timers: PRIVATE_ID name PID123 started\nPRIVATE_BODY\n")
+        elif kind == "duplicate":
+            path.write_bytes(error + error)
+        elif kind == "bad-utf8":
+            path.write_bytes(b"\xffPRIVATE")
+        elif kind == "symlink":
+            other = tmp_path / "private"
+            other.write_bytes(error)
+            path.symlink_to(other)
+        elif kind == "directory":
+            path.mkdir()
+        elif kind == "fifo":
+            os.mkfifo(path)
+        elif kind == "oversize":
+            path.write_bytes(b"x" * 65537)
+        facts = projection.timer_failure_facts(path)
+        assert facts == {
+            "timer_child_log_status": status,
+            "timer_child_error_code": None,
+            "timer_child_reason": None,
+        }
+        for value in public(monkeypatch, tmp_path, facts):
+            assert value["timer_child_log_status"] == status
+&gt;           assert "timer_child_error_code" not in value and "timer_child_reason" not in value
+E           AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'invalid'})
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_failure_text.py:185: AssertionError</failure></testcase><testcase classname="tests.unit.test_claude_failure_text" name="test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[fifo-invalid]" time="0.002"><failure message="AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'invalid'})">tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4021/test_timer_child_log_unknown_i7')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x103b7fd20&gt;
+kind = 'fifo', status = 'invalid'
+
+    @pytest.mark.parametrize(
+        "kind,status",
+        [
+            ("missing", "missing"),
+            ("empty", "empty"),
+            ("unknown", "unknown"),
+            ("duplicate", "unknown"),
+            ("bad-utf8", "unavailable"),
+            ("symlink", "unavailable"),
+            ("directory", "invalid"),
+            ("fifo", "invalid"),
+            ("oversize", "oversize"),
+        ],
+    )
+    def test_timer_child_log_unknown_is_never_nonadmission_or_raw_text(
+        tmp_path, monkeypatch, kind, status
+    ):
+        path = tmp_path / "timer-worker.log"
+        error = b"worker_busy: equivalent worker is initializing\n"
+        if kind == "empty":
+            path.write_bytes(b"")
+        elif kind == "unknown":
+            path.write_text("timers: PRIVATE_ID name PID123 started\nPRIVATE_BODY\n")
+        elif kind == "duplicate":
+            path.write_bytes(error + error)
+        elif kind == "bad-utf8":
+            path.write_bytes(b"\xffPRIVATE")
+        elif kind == "symlink":
+            other = tmp_path / "private"
+            other.write_bytes(error)
+            path.symlink_to(other)
+        elif kind == "directory":
+            path.mkdir()
+        elif kind == "fifo":
+            os.mkfifo(path)
+        elif kind == "oversize":
+            path.write_bytes(b"x" * 65537)
+        facts = projection.timer_failure_facts(path)
+        assert facts == {
+            "timer_child_log_status": status,
+            "timer_child_error_code": None,
+            "timer_child_reason": None,
+        }
+        for value in public(monkeypatch, tmp_path, facts):
+            assert value["timer_child_log_status"] == status
+&gt;           assert "timer_child_error_code" not in value and "timer_child_reason" not in value
+E           AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'invalid'})
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_failure_text.py:185: AssertionError</failure></testcase><testcase classname="tests.unit.test_claude_failure_text" name="test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[oversize-oversize]" time="0.002"><failure message="AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'oversize'})">tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4021/test_timer_child_log_unknown_i8')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x103b7f8c0&gt;
+kind = 'oversize', status = 'oversize'
+
+    @pytest.mark.parametrize(
+        "kind,status",
+        [
+            ("missing", "missing"),
+            ("empty", "empty"),
+            ("unknown", "unknown"),
+            ("duplicate", "unknown"),
+            ("bad-utf8", "unavailable"),
+            ("symlink", "unavailable"),
+            ("directory", "invalid"),
+            ("fifo", "invalid"),
+            ("oversize", "oversize"),
+        ],
+    )
+    def test_timer_child_log_unknown_is_never_nonadmission_or_raw_text(
+        tmp_path, monkeypatch, kind, status
+    ):
+        path = tmp_path / "timer-worker.log"
+        error = b"worker_busy: equivalent worker is initializing\n"
+        if kind == "empty":
+            path.write_bytes(b"")
+        elif kind == "unknown":
+            path.write_text("timers: PRIVATE_ID name PID123 started\nPRIVATE_BODY\n")
+        elif kind == "duplicate":
+            path.write_bytes(error + error)
+        elif kind == "bad-utf8":
+            path.write_bytes(b"\xffPRIVATE")
+        elif kind == "symlink":
+            other = tmp_path / "private"
+            other.write_bytes(error)
+            path.symlink_to(other)
+        elif kind == "directory":
+            path.mkdir()
+        elif kind == "fifo":
+            os.mkfifo(path)
+        elif kind == "oversize":
+            path.write_bytes(b"x" * 65537)
+        facts = projection.timer_failure_facts(path)
+        assert facts == {
+            "timer_child_log_status": status,
+            "timer_child_error_code": None,
+            "timer_child_reason": None,
+        }
+        for value in public(monkeypatch, tmp_path, facts):
+            assert value["timer_child_log_status"] == status
+&gt;           assert "timer_child_error_code" not in value and "timer_child_reason" not in value
+E           AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'oversize'})
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_failure_text.py:185: AssertionError</failure></testcase><testcase classname="tests.unit.test_claude_failure_text" name="test_timer_child_exact_bound_and_unknown_reason_preserve_only_fixed_code" time="0.002"><failure message="AssertionError: assert 'timer_child_reason' not in {'timer_child_reason': None, 'timer_child_log_status': 'error-found', 'timer_child_error_code': 'uncertain_owner'}">tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4021/test_timer_child_exact_bound_a0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x103b7f9a0&gt;
+
+    def test_timer_child_exact_bound_and_unknown_reason_preserve_only_fixed_code(tmp_path, monkeypatch):
+        path = tmp_path / "timer-worker.log"
+        error = b"worker_busy: equivalent worker is initializing\n"
+        path.write_bytes(b"x" * (65536 - len(error) - 1) + b"\n" + error)
+        assert (
+            projection.timer_failure_facts(path)["timer_child_reason"]
+            == "equivalent worker is initializing"
+        )
+        path.write_text("uncertain_owner: PRIVATE_PATH_TOKEN\n")
+        facts = projection.timer_failure_facts(path)
+        assert (
+            facts["timer_child_error_code"] == "uncertain_owner" and facts["timer_child_reason"] is None
+        )
+        for value in public(monkeypatch, tmp_path, facts):
+            assert value["timer_child_error_code"] == "uncertain_owner"
+&gt;           assert "timer_child_reason" not in value
+E           AssertionError: assert 'timer_child_reason' not in {'timer_child_reason': None, 'timer_child_log_status': 'error-found', 'timer_child_error_code': 'uncertain_owner'}
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_failure_text.py:203: AssertionError</failure></testcase><testcase classname="tests.unit.test_claude_failure_text" name="test_actual_cli_mismatch_retains_exact_existing_reason_but_not_target_payload_or_other_output[uncertain-none-session availability is unknown-5-Scenario]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_actual_cli_mismatch_retains_exact_existing_reason_but_not_target_payload_or_other_output[uncertain-none-session availability is unknown-5-ImportedScenario]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_actual_cli_mismatch_retains_exact_existing_reason_but_not_target_payload_or_other_output[uncertain-tmux-text pasted; submission unverified-5-Scenario]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_actual_cli_mismatch_retains_exact_existing_reason_but_not_target_payload_or_other_output[uncertain-tmux-text pasted; submission unverified-5-ImportedScenario]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_actual_cli_mismatch_retains_exact_existing_reason_but_not_target_payload_or_other_output[uncertain-tmux-text may be pasted; ownership verification failed-5-Scenario]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_actual_cli_mismatch_retains_exact_existing_reason_but_not_target_payload_or_other_output[uncertain-tmux-text may be pasted; ownership verification failed-5-ImportedScenario]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_actual_cli_mismatch_retains_exact_existing_reason_but_not_target_payload_or_other_output[deferred-tmux-safe foreground pane is unverified-3-Scenario]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_actual_cli_mismatch_retains_exact_existing_reason_but_not_target_payload_or_other_output[deferred-tmux-safe foreground pane is unverified-3-ImportedScenario]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_actual_cli_mismatch_retains_exact_existing_reason_but_not_target_payload_or_other_output[accepted-tmux-terminal input submitted; processing unverified-0-Scenario]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_actual_cli_mismatch_retains_exact_existing_reason_but_not_target_payload_or_other_output[accepted-tmux-terminal input submitted; processing unverified-0-ImportedScenario]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_already_printed_fixed_error_code_and_reason_without_dynamic_error_text[uncertain_owner: activation operation exceeded its total time budget\n-expected0]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_text" name="test_already_printed_fixed_error_code_and_reason_without_dynamic_error_text[uncertain_owner: PRIVATE_PATH\n-expected1]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_text" name="test_already_printed_fixed_error_code_and_reason_without_dynamic_error_text[PRIVATE_CODE: PRIVATE_PATH\n-expected2]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_text" name="test_unverifiable_cli_text_does_not_export_a_guessed_result[unknown_reason]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_text" name="test_unverifiable_cli_text_does_not_export_a_guessed_result[foreign_target]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_text" name="test_unverifiable_cli_text_does_not_export_a_guessed_result[duplicate]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_text" name="test_unverifiable_cli_text_does_not_export_a_guessed_result[unknown_transport]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_text" name="test_same_failing_consent_region_keeps_actual_nbsp_prefix_without_accepting_it" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_region_is_bounded_and_foreign_or_unsafe_lines_are_not_copied" time="0.001" /><testcase classname="tests.unit.test_claude_failure_text" name="test_known_file_status_and_actual_safe_warning_tag_lines_survive_end_to_end[-empty-lines0]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_known_file_status_and_actual_safe_warning_tag_lines_survive_end_to_end[PRIVATE unknown\n-invalid-lines1]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_known_file_status_and_actual_safe_warning_tag_lines_survive_end_to_end[git-harness: Claude channel parent/publication is unverified\n-invalid-lines2]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_known_file_status_and_actual_safe_warning_tag_lines_survive_end_to_end[raw3-tag-found-lines3]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_known_file_status_and_actual_safe_warning_tag_lines_survive_end_to_end[raw4-duplicate-lines4]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_known_file_status_and_actual_safe_warning_tag_lines_survive_end_to_end[raw5-duplicate-lines5]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_known_file_status_and_actual_safe_warning_tag_lines_survive_end_to_end[git-harness: Claude channel failure {&quot;PRIVATE&quot;:&quot;PRIVATE&quot;}\n-invalid-lines6]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_known_file_permission_error_is_unavailable_not_missing" time="0.001" /><testcase classname="tests.unit.test_claude_failure_text" name="test_both_artifact_and_stdout_reject_untrusted_text_not_just_the_producer[observation0]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_text" name="test_both_artifact_and_stdout_reject_untrusted_text_not_just_the_producer[observation1]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_text" name="test_both_artifact_and_stdout_reject_untrusted_text_not_just_the_producer[observation2]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_both_artifact_and_stdout_reject_untrusted_text_not_just_the_producer[observation3]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_both_artifact_and_stdout_reject_untrusted_text_not_just_the_producer[observation4]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_both_artifact_and_stdout_reject_untrusted_text_not_just_the_producer[observation5]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_both_artifact_and_stdout_reject_untrusted_text_not_just_the_producer[observation6]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_text" name="test_both_artifact_and_stdout_reject_untrusted_text_not_just_the_producer[observation7]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_text" name="test_both_artifact_and_stdout_reject_untrusted_text_not_just_the_producer[observation8]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_text" name="test_both_artifact_and_stdout_reject_untrusted_text_not_just_the_producer[observation9]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_both_artifact_and_stdout_reject_untrusted_text_not_just_the_producer[observation10]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_text" name="test_optional_text_projection_failure_keeps_cli_outcome_and_numeric_facts" time="0.001" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_projection_preserves_only_closed_existing_values_and_deduplicates" time="0.001" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_unavailable_or_over_case_limit_produces_no_diagnostic[None]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_unavailable_or_over_case_limit_produces_no_diagnostic[value1]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_unavailable_or_over_case_limit_produces_no_diagnostic[PRIVATE]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_unavailable_or_over_case_limit_produces_no_diagnostic[value3]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_unavailable_or_over_case_limit_produces_no_diagnostic[value4]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_unavailable_or_over_case_limit_produces_no_diagnostic[value5]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_unavailable_or_over_case_limit_produces_no_diagnostic[value6]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_conflicting_duplicate_or_over_aggregate_bound_is_unavailable" time="0.002" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_invalid_closed_selection_value_remains_unknown[selection_error_at_call-0]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_invalid_closed_selection_value_remains_unknown[selection_error_at_call-5]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_invalid_closed_selection_value_remains_unknown[selection_error_at_call-True]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_invalid_closed_selection_value_remains_unknown[selection_reject_predicate-8]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_invalid_closed_selection_value_remains_unknown[selection_error_group-PRIVATE]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_invalid_closed_selection_value_remains_unknown[wait_call_line-1000001]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_invalid_closed_selection_value_remains_unknown[selection_missing_file_cause-1]" time="0.002" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_invalid_closed_selection_value_remains_unknown[selection_observed-PRIVATE]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_nulls_are_unknown_and_source_fields_cannot_export_private_paths" time="0.001" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_optional_output_fault_is_contained[encoding]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_optional_output_fault_is_contained[write]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_optional_output_fault_is_contained[partial]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_optional_output_fault_is_contained[descriptor]" time="0.001" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_real_broken_pipe_does_not_change_original_process_failure_exit" time="0.100" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_actual_runner_emits_only_the_selected_failure_branch[darwin-claude-acceptance-1-True]" time="0.005" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_actual_runner_emits_only_the_selected_failure_branch[darwin-claude-adapter-1-True]" time="0.003" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_actual_runner_emits_only_the_selected_failure_branch[linux-claude-acceptance-1-False]" time="0.003" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_actual_runner_emits_only_the_selected_failure_branch[darwin-codex-acceptance-1-False]" time="0.003" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_actual_runner_emits_only_the_selected_failure_branch[darwin-claude-foundation-1-False]" time="0.003" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_actual_runner_emits_only_the_selected_failure_branch[darwin-claude-cycle-1-False]" time="0.003" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_actual_runner_emits_only_the_selected_failure_branch[darwin-claude-acceptance-0-False]" time="0.003" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_actual_runner_broken_stdout_keeps_original_report_exit_and_cleanup" time="0.003" /><testcase classname="tests.unit.test_claude_failure_stdout" name="test_original_pytest_exception_identity_cause_and_cleanup_remain" time="0.002" /><testcase classname="tests.unit.test_timer_command" name="test_foreground_defaults_and_explicit_worker_options" time="0.010" /><testcase classname="tests.unit.test_timer_command" name="test_background_child_keeps_literal_message_and_original_launch_cwd" time="0.003" /><testcase classname="tests.unit.test_timer_command" name="test_bootstrap_is_forwarded_and_detached_log_is_not_teed_twice" time="0.005" /><testcase classname="tests.unit.test_timer_command" name="test_unknown_owner_refuses_before_shared_worker_launch" time="0.003" /><testcase classname="tests.unit.test_workers" name="test_foreground_lease_private_record_and_ctrl_c_cleanup" time="0.007" /><testcase classname="tests.unit.test_workers" name="test_failed_initialization_has_no_success_record" time="0.007" /><testcase classname="tests.unit.test_workers" name="test_equivalent_foreground_returns_existing_without_initializing" time="0.007" /><testcase classname="tests.unit.test_workers" name="test_invalid_worker_owner_and_kind_rejected" time="0.004" /><testcase classname="tests.unit.test_workers" name="test_selectors_exact_names_and_uuid_prefixes[None-expected0]" time="0.001" /><testcase classname="tests.unit.test_workers" name="test_selectors_exact_names_and_uuid_prefixes[dup-expected1]" time="0.001" /><testcase classname="tests.unit.test_workers" name="test_selectors_exact_names_and_uuid_prefixes[abc1-expected2]" time="0.001" /><testcase classname="tests.unit.test_workers" name="test_selectors_exact_names_and_uuid_prefixes[def-expected3]" time="0.001" /><testcase classname="tests.unit.test_workers" name="test_selectors_exact_names_and_uuid_prefixes[missing-expected4]" time="0.001" /><testcase classname="tests.unit.test_workers" name="test_selector_collision_and_ambiguous_prefix_rejected" time="0.001" /><testcase classname="tests.unit.test_workers" name="test_malformed_and_unknown_metadata_preserved" time="0.004" /><testcase classname="tests.unit.test_workers" name="test_other_machine_boot_never_counts_as_current_worker" time="0.007" /><testcase classname="tests.unit.test_workers" name="test_reaped_test_group_permission_error_does_not_hide_live_failure" time="0.003" /><testcase classname="tests.unit.test_workers" name="test_closing_worker_leaves_stale_metadata_if_stop_holds_target_lock" time="0.006" /><testcase classname="tests.unit.test_workers" name="test_owner_death_during_initialization_is_not_published" time="0.005" /><testcase classname="tests.unit.test_workers" name="test_unreadable_directory_reports_unknown_and_no_signal" time="0.004" /><testcase classname="tests.unit.test_workers" name="test_exclusive_publication_failure_preserves_existing_record" time="0.006" /><testcase classname="tests.unit.test_workers" name="test_public_command_omits_only_private_bootstrap" time="0.001" /><testcase classname="tests.unit.test_workers" name="test_unknown_record_cannot_be_silently_skipped_by_name_selector" time="0.001" /><testcase classname="tests.unit.test_workers" name="test_explicit_foreground_log_retains_one_error_after_cleanup[True]" time="0.005" /><testcase classname="tests.unit.test_workers" name="test_explicit_foreground_log_retains_one_error_after_cleanup[False]" time="0.005" /></testsuite></testsuites>

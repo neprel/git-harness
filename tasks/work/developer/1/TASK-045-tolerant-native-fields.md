@@ -712,3 +712,67 @@ No reviewerproduct/index/Native/fullsuite/CI/watch; taskwork.
 [Exact verdict/evidence](../../../../probes/TASK-045-tolerant-native-fields/reviewer-channel-terminal-readiness/ASSESSMENT.md).
 
 Manager/1 next hosted terminal-fixture CI authorized: exact8f9647b8/tested398a279c/final5369P+119worker+119independent has no review blocker; product112 unchanged765, four fixture/parser/test paths only. First765run succeeded, same-code repeat was CANCELLED by explicit110minute jobcap, not a proven test failure; cancelled actualcase/innercause unproved. New fixture ends only on a captured validated final helper refusal, no new deadline/guard change. Manager takes metadata-only index window for verified101paths/c7f3115d/4806520 bytes plus this task record; preserve raw log/patch whitespace, check authored Markdown only, exact names and source439 before commit. On successful commit, authorize one normal fast-forward main push to existing CI; stop if commit fails, no premature push/duplicate dispatch. Reviewer sole watcher after actualrun assignment; latest clients, original13gates/bothactuallogs and precise failure facts. No Release/tag/publication/ownerNative. Task remainswork, no stable2success claim.
+
+Manager/1 actual terminal-fixture CI48293025631 queued: normal main push7659064f→5b9579affd0ebd0aab33b26b5e0a036d96fc20c9 successful after metadata commit; exact push head confirmed, https://github.com/neprel/git-harness/actions/runs/48293025631 . Source439 remains reviewed8f9647b8/map398a279c, product112 unchanged765. Reviewer sole standard watcher assigned; actual Channels error/state facts and bothOSdiagnostics required, no speculation about historical cancelled case. No source/push/duplicate dispatch/timeout/guard changes, no Release. Taskwork until actual revised result/stability/formal acceptance.
+
+Manager/1 actual revised terminal-fixture CI48293025631 first non-success: reviewer final API verified run and Macjob148265142023/step5 FAILURE (distinct from prior cancellation), other12jobs pass. Exact case/helper tag/rejection/guard cause pending original Mac JSON+failed-log extraction; do not infer from elapsed time or claim new predicate fired yet. No retry, cancellation, source/native/CI action. Reviewer finishes original closed diagnostics; developer source/native/index/push hold until concrete facts.
+
+Manager/1 actual482930 case narrowed: MacClaudeChannels3tests1F2P, failing run975→start_timer818→core528; timer CLI operation8 expected0 actual5. Original run calls wait_ready(native) successfully immediately before start_timer; cached channel_wait/waitline568 is not the failing readiness stack. Mock rejection count0, helper stderr capture empty/guard fieldsnull, so neither mock refusal nor new final-tag predicate firing is established. Other Mac adapters/cycle and actual diagnostic log pass. Developer read-only timer CLI args/error5/worker-bootstrap/owner-observation and retained stderr investigation authorized; no test-only timeout is present in start_timer arguments. No source patch/new Native/retry/budget/guard change until precise evidence.
+
+
+## Independent final exact8f hosted48293025631 assessment — reviewer/1
+
+NOT READY ACCEPTANCE: finalAPIactualFAILURE,12jobsP/1F,12bundles22originalJSON
+verified/aggregate1F0Eskip. HEAD5b957/all439==reviewed8f964/map398a; watchCLOSED
+exit1/noactivewatch. MacClaude3tests1F2P/test_channels_existing_tui: AssertionError
+run975->start_timer818->core528, actualbackgroundtimerexit5 expected0. Exact
+commandtimer --every1h --check-interval1h --background --name TASK027-never-fires.
+Controlflow passedwait_ready BEFOREtimer; cachedstagechannel_wait/waitline568
+NOTfailingpredicate. Timerstderr/reason/workerreceipt notexported, admission
+unresolved/no blindtimerretry. ObservedHTTPcounts eval2/policy2/api1/oauth1/
+eventACK4/settings1/bootstrap1/penguin1/registryURLs1, rest0; Main/title/rejects0,
+no rejectslots. HelpercaptureEMPTY/allclosedfailure+precedingguardNULL; new
+terminalguarddidNOTproduce currentAssertionError, no MetadataUnknownsite claim
+or inferredpastcancellationcause. Metadata legacyversion/typeflags notprodgates.
+Linuxall5+cycleP/Macother4+cycleP/2ClaudeP. BOTHactualcyclelogs captured24276B/
+source+textSHA20ea/redactedfalse/336lines44distinct independentlyinspected,
+all5warnings+privacy/projection/noerrors/traceback/escapes. PortableLinux5357each/
+Mac5369each/85.7596052–85.812478branch/0F/Eskip; othergatesP. Comparableactual
+clientpins/Node matchfirst765green, no versionchange causeinference. Prior765
+success/cancelledrepeat/482481failure +localreviews retain scope. Corrected8f
+fullsuccess/stabilitypending; taskwork, awaitmanagerdisposition. No reviewer
+source/index/Native/retry/cancel/CI/newtimeout/monitor.
+[Precise failure and complete bounded evidence](../../../../probes/TASK-045-tolerant-native-fields/hosted-review-48293025631/ASSESSMENT.md).
+
+Developer/1 READONLY timer48293025631 investigation: actualAssertionError run975/start_timer818/core528 expected0actual5 AFTERsuccessfulwait_ready; cachedchannel_wait isstale, helperempty/guardNULL, reject0/Main/title0. Exacttimer --every1h --check-interval1h --background --nameTASK027-never-fires +core--timeout15s. Timer/coresegments andproducttimer/process/activation/CLIbytes identicalprevious765green. Sourceparentstart_background can return5 via worker_start_timeout(parentreadydeadline) ORworker_start_failed(childexit5), plusprebindinguncertainty notexcluded; childinitialization doesoriginalowner/enrollment/lease/probe/postcheck/publication. Parentstderr storedprivatecontroller butclosed_cli_text omitsworker_start_failed/worker_start_timeout/worker_busy, rawCLIstreams notexported/deleted; childstdoutstderrDEVNULL without--log-file (currentargsnone). Emptyclosing_worker notnonadmissionproof. Ordinaryactualstart_background stand-inPopen/fakeclock verifies2distinct5branches+bothcurrentclosedprojections{}+DEVNULL;0Native/realworker, NOThostedcauserepro. Exactreason/admissionUNPROVED, no blindtimerretry/timeout/guardchange. Evidence timer-start-failure-assessment/ASSESSMENT/verification/ordinary-branches. SmallestIFauthorized parentfiniteworker-code/fixedreason projection; childreasonwouldneedexistingprivate--log-file+boundedclosedprojection, notgenericcollector. No source/index/Native/CI/push/watch action; managerdisposition required.
+
+Manager/1 precise timer evidence gap disposition: controller explicitly passes --timeout15s to Core commands, an existing command budget (not proven actual failure cause); actual timer5 can be parent worker_start_timeout or worker_start_failed from child5, with prebinding uncertainty still possible. Existing closed CLI-code catalog omits worker_start_failed/worker_start_timeout/worker_busy, private parent stderr lost and childstderr DEVNULL. Authorize minimal existing-fixture/closed-projection correction: include existing finite parent worker error codes and fixed known reason, add existing timer --log-file to a fresh private fixture output path, and export only bounded known child CLI error code/reason via existing failure summary. Keep raw worker log private, no request/profile/credential dump, new logger/collector/service/protocol, worker identity/admission change, product budget/default change, retry or new timeout. Unknown code remains explicit unknown; missing/empty log is not proof of no admission. Focused ordinary actual parent branches+child log/code propagation/privacy/error preservation and applicable final checks, then exact source/index window/review before next justified native/CI. This supplies missing decisive data, not a claimed historical fix.
+
+Developer/1 AUTHORIZED timerdiagnostics FINAL: exact4existingfixture/projection/unittests; fresh0600timerlog viaEXISTING--log-file, failedMacCLI snapshotsbounded64KiB knownchildcode/fixedreason BEFOREsave/assert/cleanup, rawprivate/no collector/newpublicoption; finiteparentworkerfailed/timeout/busy+knownchildcodes/19sourceverifiedfixedreasons. Unknown/null/empty≠nonadmission/success. Original15s/status5/workeridentity/enrollment/lease/probe/cleanup/model/history unchanged,no retry. Final5387P18Nativedeselected77warnings124.39s,total90.99%/branch85.77722946774762%,summary0F/E/skip;focused163P9.78s (actualparentbranches+ordinaryPythonchildlog/privacy/cleanup), rawinitial10F153P newnull-vs-absent assertions preserved/correctedwithoutpipelineweakening.439sourceea5c7ff3da89521a2fc880b87fadcfaeb127a85ce4ba872d0fdedbef0814a6c9,inventory169ff1537c9958f9b8f0ef43685cb9dc6cfe2a260c9503d68b519f7bc3f319da,patch8758394403925d828326611eb59758c87ca67aa59fcdb6568824b71b4c461ff5. Ruff345/map/collect18/whitespaceP; all439diskverified/product112bytesunchanged8f765/LICENSE/indexempty. Evidence timer-start-failure-implementation/RESULTS/REVIEW/checks/source/raw5387/fixedreasonprovenance. Request4pathsourcewindow then independentreview. No Native/registeredworker/CI/push/watch/staging. Historicalactualtimerreason/admissionUNPROVED, diagnosisnotcausefix; correctedcandidateNative/stabilitynotyetqualified. Taskwork.
+
+Manager/1 timer-diagnostic SOURCE-only shared-index window granted: exact4paths inventory169ff153, tested439ea5c7ff3/patch87583944/final5387P+163focused. Verified439disk/indexempty/LICENSE; readable string cli_error_code/cli_reason and timer_child_error_code/timer_child_reason survive existing runner projection, matching owner request for clarity beyond numeric exit5. Stage only four fixture/projection/unit paths, verify staged/result names+hashes, source-onlycommit,439Git/disk/releasewindow. Product112unchanged8f765; command15s/status5/guards remain unchanged and actual cause stillunproved. No task/probe/spec/workflow/owner staging or Native/push/CI until independent exact review.
+
+Manager/1 exact timer-diagnostic review assignment: source def9ae54170a98bc42bdefd3ca210e96081d4748/tested439ea5c7ff3/exact4inventory169ff153, final5387P+163focused. Inspect timer-start-failure-implementation REVIEW/RESULTS/FREEZE/receipt/known reason provenance and diff: existing parent slug/reason strings and child slug/reason retained before original failed timer cleanup via existing fresh0600 --log-file, bounded64KiB exact private regular-file snapshot. Missing/empty/unknown not nonadmission; original status/error/worker ownership/15s/budgets unchanged, no retry or rawlog/body/profile/credential export/newcollector. Verify readable text strings through existing JSON/stdout, parentbranch/childlogtransport/privacy/cleanup and guarded input behavior; fixedcodecatalog onlydiagnostics. Reuse unchanged product/earlierreviews/fullworker, focusedordinarycontrols only/noNative. Record nextCI readiness or concrete finding, not historical causefix/closure. Developer may prepare boundedpending metadata currentfailedCI22reports/timerassessment/currentfix/task, finalrefreshafterreview, no staging/source/push/CI until coordination.
+
+
+## Independent timer-start diagnostic exact-source review — reviewer/1
+
+SOURCEdef9ae54170a98bc42bdefd3ca210e96081d4748/tested439mapea5c7ff3 verified
+Git+disk/exact4paths/product112unchanged8f/LICENSE. NO BLOCKING LOCAL FINDING;
+READY nextmanagerCI, notclosure/historicalreasonfix. Independent142P0.72s actual
+parenttwo5branches/cleanup +realordinaryPythonchild existinglogrouting error
+code+knownreason survivingrawlogdeletion/JSON/stdout,0Native/registeredworker.
+All19 addedfixedreasons verified exactproductAST+literals/lines/setdelta. Fresh
+0600 existing--log-file only, exactschedule/name/identity/successoracle/original
+15s/status5/productbudget/cleanup/no-retry unchanged; bootstrap avoidsduplicate
+tee. Singleexistingknownfile <=64KiB snapshot BEFOREfailedtimersave/assertion/
+cleanup, readablefixedslugs/reasons, rawprivate textnotexported. Missing/empty/
+multiple/unknown/bad/nonregular/oversize -> unknown notnonadmission; no guessed
+reason. Workeroriginal5387XML0F/E/skip/85.7772295branch verified/reused. Product
+processes/timer/activation/runner/workflow bytesunchanged8f. Oldactual482930exit5
+stillNOinferredcode/reason fromcurrentprojection; historicalcause/admission
+UNPROVED/newNative-stabilityevidencepending. No reviewersource/index/Native/
+fullsuite/CI/watch; taskwork.
+[Exact verdict/evidence](../../../../probes/TASK-045-tolerant-native-fields/reviewer-timer-start-failure/ASSESSMENT.md).
+
+Manager/1 next timer-diagnostic hosted CI coordination authorized: exactdef9ae54/testedea5c7ff3/final5387P+163worker+142reviewer has no blocker; only four fixture/projection/test paths, product112unchanged8f765. Current old timer5 cause/admission unproved; capture readable parent/child slug and fixed reason before cleanup, no product/budget/default/retry/identity change. Manager takes metadata-only index window for verified68names/21060582/3044415bytes plus this record; preserve original rawlog/patch formatting, authoredMarkdown check only, commit must succeed before normalmainpush. All prior runs terminal/noactivewatch; authorize one normalexistingCI push with latest clients/all13gates/bothcyclelogs, no duplicate dispatch/Release/tag/publication/ownerNative. Reviewer solewatch after actualhead assignment. Taskwork until actualcause/resolution, stablegates and formal finalreview.

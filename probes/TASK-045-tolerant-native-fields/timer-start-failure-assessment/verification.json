@@ -1,0 +1,67 @@
+{
+  "original_report": {
+    "path": "probes/TASK-045-tolerant-native-fields/hosted-review-48293025631/artifacts/macos-native-acceptance-all-1/macos-native-acceptance-claude.json",
+    "bytes": 4902,
+    "sha256": "61580df6f6465179a0b7fbeea4704973efded0c050594442256e976f68699fe0"
+  },
+  "source": {
+    "works/src/git_harness/commands/timer.py": {
+      "sha256": "062606b2e6ec78300fc7070fcf3caf780374d935dfaddaa2aeca8cd6d544ccf4",
+      "product_equal_previous_green765": true
+    },
+    "works/src/git_harness/processes.py": {
+      "sha256": "1735f5f1d1154add4ad003c089ee220572c8b75686b72886b31f838cd497acee",
+      "product_equal_previous_green765": true
+    },
+    "works/src/git_harness/timers.py": {
+      "sha256": "0bd61609f4aca8d77848215f28850fd5bb32661e538f754f8492a42e06622294",
+      "product_equal_previous_green765": true
+    },
+    "works/src/git_harness/activation.py": {
+      "sha256": "261a605c226c36d9f9e88d1fdb202cbaef33f5e665d5eea090fc6a653be71aab",
+      "product_equal_previous_green765": true
+    },
+    "works/src/git_harness/cli.py": {
+      "sha256": "0fc8f8866920d332e52c5c6fa42126ab981be565cc96f9988590c16fb3c389cf",
+      "product_equal_previous_green765": true
+    },
+    "works/tests/native/claude/channel_controller.py": {
+      "sha256": "dcf3931ca98e9a8277323cb4d4ecf2f8a7685c18abb7cf588e2d2cd4ac5fd5ef"
+    },
+    "works/tests/native/claude/failure_projection.py": {
+      "sha256": "7be8ca269a3815055fb81e6d1a0902d8b56714107f6fe87e59186b31d920cb33"
+    }
+  },
+  "timer_and_core_source_segments_unchanged765": true,
+  "actual_failure": {
+    "case": "claude-channels",
+    "exception": "AssertionError",
+    "call_chain": "run975 ->start_timer818 ->core528",
+    "timer_expected_exit": 0,
+    "timer_actual_exit": 5,
+    "http_rejections": 0,
+    "helper_capture": "empty",
+    "old_wait_stage": "Cached, not actual failing frame"
+  },
+  "timer_public_flags": [
+    "timer",
+    "--every",
+    "1h",
+    "--check-interval",
+    "1h",
+    "--background",
+    "--name",
+    "TASK027-never-fires"
+  ],
+  "core_added_flags": [
+    "--target",
+    "<original controlled TARGET>",
+    "--timeout",
+    "15s"
+  ],
+  "parent_stderr": "Captured in original core TemporaryFile and private controller.json; not exported by current closed projection; no retained original text found",
+  "child_stderr": "start_background Popen uses DEVNULL absent explicit log_file; fixture does not supply --log-file",
+  "root_cause": "UNPROVED; parent deadline vs child exit5 and precise bootstrap/owner reason not distinguishable",
+  "source_changes": [],
+  "index": []
+}

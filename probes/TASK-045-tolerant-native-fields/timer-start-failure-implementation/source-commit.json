@@ -1,0 +1,20 @@
+{
+  "commit": "def9ae54170a98bc42bdefd3ca210e96081d4748",
+  "parent": "5b9579affd0ebd0aab33b26b5e0a036d96fc20c9",
+  "paths": [
+    "works/tests/native/claude/channel_controller.py",
+    "works/tests/native/claude/failure_projection.py",
+    "works/tests/unit/test_claude_channel_readiness.py",
+    "works/tests/unit/test_claude_failure_text.py"
+  ],
+  "source_manifest_sha256": "ea5c7ff3da89521a2fc880b87fadcfaeb127a85ce4ba872d0fdedbef0814a6c9",
+  "source_freeze_paths_sha256": "169ff1537c9958f9b8f0ef43685cb9dc6cfe2a260c9503d68b519f7bc3f319da",
+  "source_files_verified_git_and_disk": 439,
+  "product112": "Unchanged8f/765; no runtime/guard/budget/workflow changes",
+  "readable_diagnostics": "cli_error_code/cli_reason and timer_child_error_code/timer_child_reason retain fixed strings through existing JSON/stdout projection; no numeric substitution",
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index": [],
+  "index_window": "Released after exact4source-only commit verification",
+  "native_ci_push": "None; independent exact review required",
+  "historical_timer_reason_and_worker_admission": "UNPROVED"
+}

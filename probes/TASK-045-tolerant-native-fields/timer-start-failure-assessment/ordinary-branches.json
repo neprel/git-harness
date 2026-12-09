@@ -1,0 +1,25 @@
+{
+  "kind": "ordinary stand-in Popen and fakeclock, no Native or actual worker; NOT hostedcause reproduction",
+  "branches": [
+    {
+      "branch": "parent-timeout",
+      "actual_parent_code": "worker_start_timeout",
+      "exit": 5,
+      "child_terminated_by_original_cleanup": true,
+      "current_closed_cli_projection": {},
+      "stdout_devnull": true,
+      "stderr_devnull": true
+    },
+    {
+      "branch": "child-exit5",
+      "actual_parent_code": "worker_start_failed",
+      "exit": 5,
+      "child_terminated_by_original_cleanup": false,
+      "current_closed_cli_projection": {},
+      "stdout_devnull": true,
+      "stderr_devnull": true
+    }
+  ],
+  "native_processes": 0,
+  "source_changes": 0
+}

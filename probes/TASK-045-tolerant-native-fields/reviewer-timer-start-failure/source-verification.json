@@ -1,0 +1,153 @@
+{
+  "commit": "def9ae54170a98bc42bdefd3ca210e96081d4748",
+  "git_disk_verified": 439,
+  "changed_paths": [
+    "works/tests/native/claude/channel_controller.py",
+    "works/tests/native/claude/failure_projection.py",
+    "works/tests/unit/test_claude_channel_readiness.py",
+    "works/tests/unit/test_claude_failure_text.py"
+  ],
+  "product_resources_identical8f": 112,
+  "license_preserved": true,
+  "fixed_reason_exact_product_literals_verified": 19,
+  "reason_sources": {
+    "equivalent worker is initializing": [
+      {
+        "form": "exact reason",
+        "line": 574,
+        "path": "works/src/git_harness/processes.py"
+      }
+    ],
+    "exact activation is not verified current": [
+      {
+        "form": "exact reason",
+        "line": 477,
+        "path": "works/src/git_harness/activation.py"
+      }
+    ],
+    "operating system operation failed": [
+      {
+        "form": "fixed operation_failed CLI line",
+        "line": 976,
+        "path": "works/src/git_harness/processes.py"
+      },
+      {
+        "form": "fixed operation_failed CLI line",
+        "line": 102,
+        "path": "works/src/git_harness/cli.py"
+      }
+    ],
+    "ownership changed during worker initialization": [
+      {
+        "form": "exact reason",
+        "line": 588,
+        "path": "works/src/git_harness/processes.py"
+      }
+    ],
+    "published worker could not be verified": [
+      {
+        "form": "exact reason",
+        "line": 887,
+        "path": "works/src/git_harness/processes.py"
+      }
+    ],
+    "required activation binding is missing": [
+      {
+        "form": "exact reason",
+        "line": 472,
+        "path": "works/src/git_harness/activation.py"
+      }
+    ],
+    "timer runtime ownership is unverified": [
+      {
+        "form": "exact reason",
+        "line": 60,
+        "path": "works/src/git_harness/commands/timer.py"
+      }
+    ],
+    "trigger availability probe is unsupported": [
+      {
+        "form": "exact reason",
+        "line": 257,
+        "path": "works/src/git_harness/processes.py"
+      }
+    ],
+    "trigger harness is unsupported": [
+      {
+        "form": "exact reason",
+        "line": 238,
+        "path": "works/src/git_harness/processes.py"
+      }
+    ],
+    "trigger owner is unverified": [
+      {
+        "form": "exact reason",
+        "line": 234,
+        "path": "works/src/git_harness/processes.py"
+      }
+    ],
+    "trigger registration became unverified": [
+      {
+        "form": "exact reason",
+        "line": 230,
+        "path": "works/src/git_harness/processes.py"
+      }
+    ],
+    "trigger registration was removed or its owner changed": [
+      {
+        "form": "exact reason",
+        "line": 198,
+        "path": "works/src/git_harness/processes.py"
+      }
+    ],
+    "trigger session remained confirmed unavailable": [
+      {
+        "form": "exact reason",
+        "line": 213,
+        "path": "works/src/git_harness/processes.py"
+      }
+    ],
+    "worker bootstrap no longer matches its runtime": [
+      {
+        "form": "exact reason",
+        "line": 528,
+        "path": "works/src/git_harness/processes.py"
+      }
+    ],
+    "worker did not initialize within timeout": [
+      {
+        "form": "exact reason",
+        "line": 902,
+        "path": "works/src/git_harness/processes.py"
+      }
+    ],
+    "worker enrollment changed during initialization": [
+      {
+        "form": "exact reason",
+        "line": 599,
+        "path": "works/src/git_harness/processes.py"
+      }
+    ],
+    "worker exited before initialization": [
+      {
+        "form": "exact reason",
+        "line": 896,
+        "path": "works/src/git_harness/processes.py"
+      }
+    ],
+    "worker lacks exact captured enrollment": [
+      {
+        "form": "exact reason",
+        "line": 551,
+        "path": "works/src/git_harness/processes.py"
+      }
+    ],
+    "worker runtime ownership is unverified": [
+      {
+        "form": "exact reason",
+        "line": 542,
+        "path": "works/src/git_harness/processes.py"
+      }
+    ]
+  }
+}

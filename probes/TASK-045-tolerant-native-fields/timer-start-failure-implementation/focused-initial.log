@@ -1,0 +1,535 @@
+.........................................................FFFFFFFFFF..... [ 44%]
+........................................................................ [ 88%]
+...................                                                      [100%]
+=================================== FAILURES ===================================
+_ test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[missing-missing] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4021/test_timer_child_log_unknown_i0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103b1e200>
+kind = 'missing', status = 'missing'
+
+    @pytest.mark.parametrize(
+        "kind,status",
+        [
+            ("missing", "missing"),
+            ("empty", "empty"),
+            ("unknown", "unknown"),
+            ("duplicate", "unknown"),
+            ("bad-utf8", "unavailable"),
+            ("symlink", "unavailable"),
+            ("directory", "invalid"),
+            ("fifo", "invalid"),
+            ("oversize", "oversize"),
+        ],
+    )
+    def test_timer_child_log_unknown_is_never_nonadmission_or_raw_text(
+        tmp_path, monkeypatch, kind, status
+    ):
+        path = tmp_path / "timer-worker.log"
+        error = b"worker_busy: equivalent worker is initializing\n"
+        if kind == "empty":
+            path.write_bytes(b"")
+        elif kind == "unknown":
+            path.write_text("timers: PRIVATE_ID name PID123 started\nPRIVATE_BODY\n")
+        elif kind == "duplicate":
+            path.write_bytes(error + error)
+        elif kind == "bad-utf8":
+            path.write_bytes(b"\xffPRIVATE")
+        elif kind == "symlink":
+            other = tmp_path / "private"
+            other.write_bytes(error)
+            path.symlink_to(other)
+        elif kind == "directory":
+            path.mkdir()
+        elif kind == "fifo":
+            os.mkfifo(path)
+        elif kind == "oversize":
+            path.write_bytes(b"x" * 65537)
+        facts = projection.timer_failure_facts(path)
+        assert facts == {
+            "timer_child_log_status": status,
+            "timer_child_error_code": None,
+            "timer_child_reason": None,
+        }
+        for value in public(monkeypatch, tmp_path, facts):
+            assert value["timer_child_log_status"] == status
+>           assert "timer_child_error_code" not in value and "timer_child_reason" not in value
+E           AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'missing'})
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_failure_text.py:185: AssertionError
+_ test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[empty-empty] __
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4021/test_timer_child_log_unknown_i1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103b1e510>
+kind = 'empty', status = 'empty'
+
+    @pytest.mark.parametrize(
+        "kind,status",
+        [
+            ("missing", "missing"),
+            ("empty", "empty"),
+            ("unknown", "unknown"),
+            ("duplicate", "unknown"),
+            ("bad-utf8", "unavailable"),
+            ("symlink", "unavailable"),
+            ("directory", "invalid"),
+            ("fifo", "invalid"),
+            ("oversize", "oversize"),
+        ],
+    )
+    def test_timer_child_log_unknown_is_never_nonadmission_or_raw_text(
+        tmp_path, monkeypatch, kind, status
+    ):
+        path = tmp_path / "timer-worker.log"
+        error = b"worker_busy: equivalent worker is initializing\n"
+        if kind == "empty":
+            path.write_bytes(b"")
+        elif kind == "unknown":
+            path.write_text("timers: PRIVATE_ID name PID123 started\nPRIVATE_BODY\n")
+        elif kind == "duplicate":
+            path.write_bytes(error + error)
+        elif kind == "bad-utf8":
+            path.write_bytes(b"\xffPRIVATE")
+        elif kind == "symlink":
+            other = tmp_path / "private"
+            other.write_bytes(error)
+            path.symlink_to(other)
+        elif kind == "directory":
+            path.mkdir()
+        elif kind == "fifo":
+            os.mkfifo(path)
+        elif kind == "oversize":
+            path.write_bytes(b"x" * 65537)
+        facts = projection.timer_failure_facts(path)
+        assert facts == {
+            "timer_child_log_status": status,
+            "timer_child_error_code": None,
+            "timer_child_reason": None,
+        }
+        for value in public(monkeypatch, tmp_path, facts):
+            assert value["timer_child_log_status"] == status
+>           assert "timer_child_error_code" not in value and "timer_child_reason" not in value
+E           AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'empty'})
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_failure_text.py:185: AssertionError
+_ test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[unknown-unknown] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4021/test_timer_child_log_unknown_i2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103b96740>
+kind = 'unknown', status = 'unknown'
+
+    @pytest.mark.parametrize(
+        "kind,status",
+        [
+            ("missing", "missing"),
+            ("empty", "empty"),
+            ("unknown", "unknown"),
+            ("duplicate", "unknown"),
+            ("bad-utf8", "unavailable"),
+            ("symlink", "unavailable"),
+            ("directory", "invalid"),
+            ("fifo", "invalid"),
+            ("oversize", "oversize"),
+        ],
+    )
+    def test_timer_child_log_unknown_is_never_nonadmission_or_raw_text(
+        tmp_path, monkeypatch, kind, status
+    ):
+        path = tmp_path / "timer-worker.log"
+        error = b"worker_busy: equivalent worker is initializing\n"
+        if kind == "empty":
+            path.write_bytes(b"")
+        elif kind == "unknown":
+            path.write_text("timers: PRIVATE_ID name PID123 started\nPRIVATE_BODY\n")
+        elif kind == "duplicate":
+            path.write_bytes(error + error)
+        elif kind == "bad-utf8":
+            path.write_bytes(b"\xffPRIVATE")
+        elif kind == "symlink":
+            other = tmp_path / "private"
+            other.write_bytes(error)
+            path.symlink_to(other)
+        elif kind == "directory":
+            path.mkdir()
+        elif kind == "fifo":
+            os.mkfifo(path)
+        elif kind == "oversize":
+            path.write_bytes(b"x" * 65537)
+        facts = projection.timer_failure_facts(path)
+        assert facts == {
+            "timer_child_log_status": status,
+            "timer_child_error_code": None,
+            "timer_child_reason": None,
+        }
+        for value in public(monkeypatch, tmp_path, facts):
+            assert value["timer_child_log_status"] == status
+>           assert "timer_child_error_code" not in value and "timer_child_reason" not in value
+E           AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'unknown'})
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_failure_text.py:185: AssertionError
+_ test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[duplicate-unknown] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4021/test_timer_child_log_unknown_i3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103b94de0>
+kind = 'duplicate', status = 'unknown'
+
+    @pytest.mark.parametrize(
+        "kind,status",
+        [
+            ("missing", "missing"),
+            ("empty", "empty"),
+            ("unknown", "unknown"),
+            ("duplicate", "unknown"),
+            ("bad-utf8", "unavailable"),
+            ("symlink", "unavailable"),
+            ("directory", "invalid"),
+            ("fifo", "invalid"),
+            ("oversize", "oversize"),
+        ],
+    )
+    def test_timer_child_log_unknown_is_never_nonadmission_or_raw_text(
+        tmp_path, monkeypatch, kind, status
+    ):
+        path = tmp_path / "timer-worker.log"
+        error = b"worker_busy: equivalent worker is initializing\n"
+        if kind == "empty":
+            path.write_bytes(b"")
+        elif kind == "unknown":
+            path.write_text("timers: PRIVATE_ID name PID123 started\nPRIVATE_BODY\n")
+        elif kind == "duplicate":
+            path.write_bytes(error + error)
+        elif kind == "bad-utf8":
+            path.write_bytes(b"\xffPRIVATE")
+        elif kind == "symlink":
+            other = tmp_path / "private"
+            other.write_bytes(error)
+            path.symlink_to(other)
+        elif kind == "directory":
+            path.mkdir()
+        elif kind == "fifo":
+            os.mkfifo(path)
+        elif kind == "oversize":
+            path.write_bytes(b"x" * 65537)
+        facts = projection.timer_failure_facts(path)
+        assert facts == {
+            "timer_child_log_status": status,
+            "timer_child_error_code": None,
+            "timer_child_reason": None,
+        }
+        for value in public(monkeypatch, tmp_path, facts):
+            assert value["timer_child_log_status"] == status
+>           assert "timer_child_error_code" not in value and "timer_child_reason" not in value
+E           AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'unknown'})
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_failure_text.py:185: AssertionError
+_ test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[bad-utf8-unavailable] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4021/test_timer_child_log_unknown_i4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103b7e4a0>
+kind = 'bad-utf8', status = 'unavailable'
+
+    @pytest.mark.parametrize(
+        "kind,status",
+        [
+            ("missing", "missing"),
+            ("empty", "empty"),
+            ("unknown", "unknown"),
+            ("duplicate", "unknown"),
+            ("bad-utf8", "unavailable"),
+            ("symlink", "unavailable"),
+            ("directory", "invalid"),
+            ("fifo", "invalid"),
+            ("oversize", "oversize"),
+        ],
+    )
+    def test_timer_child_log_unknown_is_never_nonadmission_or_raw_text(
+        tmp_path, monkeypatch, kind, status
+    ):
+        path = tmp_path / "timer-worker.log"
+        error = b"worker_busy: equivalent worker is initializing\n"
+        if kind == "empty":
+            path.write_bytes(b"")
+        elif kind == "unknown":
+            path.write_text("timers: PRIVATE_ID name PID123 started\nPRIVATE_BODY\n")
+        elif kind == "duplicate":
+            path.write_bytes(error + error)
+        elif kind == "bad-utf8":
+            path.write_bytes(b"\xffPRIVATE")
+        elif kind == "symlink":
+            other = tmp_path / "private"
+            other.write_bytes(error)
+            path.symlink_to(other)
+        elif kind == "directory":
+            path.mkdir()
+        elif kind == "fifo":
+            os.mkfifo(path)
+        elif kind == "oversize":
+            path.write_bytes(b"x" * 65537)
+        facts = projection.timer_failure_facts(path)
+        assert facts == {
+            "timer_child_log_status": status,
+            "timer_child_error_code": None,
+            "timer_child_reason": None,
+        }
+        for value in public(monkeypatch, tmp_path, facts):
+            assert value["timer_child_log_status"] == status
+>           assert "timer_child_error_code" not in value and "timer_child_reason" not in value
+E           AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'unavailable'})
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_failure_text.py:185: AssertionError
+_ test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[symlink-unavailable] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4021/test_timer_child_log_unknown_i5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103b7f3f0>
+kind = 'symlink', status = 'unavailable'
+
+    @pytest.mark.parametrize(
+        "kind,status",
+        [
+            ("missing", "missing"),
+            ("empty", "empty"),
+            ("unknown", "unknown"),
+            ("duplicate", "unknown"),
+            ("bad-utf8", "unavailable"),
+            ("symlink", "unavailable"),
+            ("directory", "invalid"),
+            ("fifo", "invalid"),
+            ("oversize", "oversize"),
+        ],
+    )
+    def test_timer_child_log_unknown_is_never_nonadmission_or_raw_text(
+        tmp_path, monkeypatch, kind, status
+    ):
+        path = tmp_path / "timer-worker.log"
+        error = b"worker_busy: equivalent worker is initializing\n"
+        if kind == "empty":
+            path.write_bytes(b"")
+        elif kind == "unknown":
+            path.write_text("timers: PRIVATE_ID name PID123 started\nPRIVATE_BODY\n")
+        elif kind == "duplicate":
+            path.write_bytes(error + error)
+        elif kind == "bad-utf8":
+            path.write_bytes(b"\xffPRIVATE")
+        elif kind == "symlink":
+            other = tmp_path / "private"
+            other.write_bytes(error)
+            path.symlink_to(other)
+        elif kind == "directory":
+            path.mkdir()
+        elif kind == "fifo":
+            os.mkfifo(path)
+        elif kind == "oversize":
+            path.write_bytes(b"x" * 65537)
+        facts = projection.timer_failure_facts(path)
+        assert facts == {
+            "timer_child_log_status": status,
+            "timer_child_error_code": None,
+            "timer_child_reason": None,
+        }
+        for value in public(monkeypatch, tmp_path, facts):
+            assert value["timer_child_log_status"] == status
+>           assert "timer_child_error_code" not in value and "timer_child_reason" not in value
+E           AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'unavailable'})
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_failure_text.py:185: AssertionError
+_ test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[directory-invalid] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4021/test_timer_child_log_unknown_i6')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103b7f7e0>
+kind = 'directory', status = 'invalid'
+
+    @pytest.mark.parametrize(
+        "kind,status",
+        [
+            ("missing", "missing"),
+            ("empty", "empty"),
+            ("unknown", "unknown"),
+            ("duplicate", "unknown"),
+            ("bad-utf8", "unavailable"),
+            ("symlink", "unavailable"),
+            ("directory", "invalid"),
+            ("fifo", "invalid"),
+            ("oversize", "oversize"),
+        ],
+    )
+    def test_timer_child_log_unknown_is_never_nonadmission_or_raw_text(
+        tmp_path, monkeypatch, kind, status
+    ):
+        path = tmp_path / "timer-worker.log"
+        error = b"worker_busy: equivalent worker is initializing\n"
+        if kind == "empty":
+            path.write_bytes(b"")
+        elif kind == "unknown":
+            path.write_text("timers: PRIVATE_ID name PID123 started\nPRIVATE_BODY\n")
+        elif kind == "duplicate":
+            path.write_bytes(error + error)
+        elif kind == "bad-utf8":
+            path.write_bytes(b"\xffPRIVATE")
+        elif kind == "symlink":
+            other = tmp_path / "private"
+            other.write_bytes(error)
+            path.symlink_to(other)
+        elif kind == "directory":
+            path.mkdir()
+        elif kind == "fifo":
+            os.mkfifo(path)
+        elif kind == "oversize":
+            path.write_bytes(b"x" * 65537)
+        facts = projection.timer_failure_facts(path)
+        assert facts == {
+            "timer_child_log_status": status,
+            "timer_child_error_code": None,
+            "timer_child_reason": None,
+        }
+        for value in public(monkeypatch, tmp_path, facts):
+            assert value["timer_child_log_status"] == status
+>           assert "timer_child_error_code" not in value and "timer_child_reason" not in value
+E           AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'invalid'})
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_failure_text.py:185: AssertionError
+_ test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[fifo-invalid] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4021/test_timer_child_log_unknown_i7')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103b7fd20>
+kind = 'fifo', status = 'invalid'
+
+    @pytest.mark.parametrize(
+        "kind,status",
+        [
+            ("missing", "missing"),
+            ("empty", "empty"),
+            ("unknown", "unknown"),
+            ("duplicate", "unknown"),
+            ("bad-utf8", "unavailable"),
+            ("symlink", "unavailable"),
+            ("directory", "invalid"),
+            ("fifo", "invalid"),
+            ("oversize", "oversize"),
+        ],
+    )
+    def test_timer_child_log_unknown_is_never_nonadmission_or_raw_text(
+        tmp_path, monkeypatch, kind, status
+    ):
+        path = tmp_path / "timer-worker.log"
+        error = b"worker_busy: equivalent worker is initializing\n"
+        if kind == "empty":
+            path.write_bytes(b"")
+        elif kind == "unknown":
+            path.write_text("timers: PRIVATE_ID name PID123 started\nPRIVATE_BODY\n")
+        elif kind == "duplicate":
+            path.write_bytes(error + error)
+        elif kind == "bad-utf8":
+            path.write_bytes(b"\xffPRIVATE")
+        elif kind == "symlink":
+            other = tmp_path / "private"
+            other.write_bytes(error)
+            path.symlink_to(other)
+        elif kind == "directory":
+            path.mkdir()
+        elif kind == "fifo":
+            os.mkfifo(path)
+        elif kind == "oversize":
+            path.write_bytes(b"x" * 65537)
+        facts = projection.timer_failure_facts(path)
+        assert facts == {
+            "timer_child_log_status": status,
+            "timer_child_error_code": None,
+            "timer_child_reason": None,
+        }
+        for value in public(monkeypatch, tmp_path, facts):
+            assert value["timer_child_log_status"] == status
+>           assert "timer_child_error_code" not in value and "timer_child_reason" not in value
+E           AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'invalid'})
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_failure_text.py:185: AssertionError
+_ test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[oversize-oversize] _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4021/test_timer_child_log_unknown_i8')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103b7f8c0>
+kind = 'oversize', status = 'oversize'
+
+    @pytest.mark.parametrize(
+        "kind,status",
+        [
+            ("missing", "missing"),
+            ("empty", "empty"),
+            ("unknown", "unknown"),
+            ("duplicate", "unknown"),
+            ("bad-utf8", "unavailable"),
+            ("symlink", "unavailable"),
+            ("directory", "invalid"),
+            ("fifo", "invalid"),
+            ("oversize", "oversize"),
+        ],
+    )
+    def test_timer_child_log_unknown_is_never_nonadmission_or_raw_text(
+        tmp_path, monkeypatch, kind, status
+    ):
+        path = tmp_path / "timer-worker.log"
+        error = b"worker_busy: equivalent worker is initializing\n"
+        if kind == "empty":
+            path.write_bytes(b"")
+        elif kind == "unknown":
+            path.write_text("timers: PRIVATE_ID name PID123 started\nPRIVATE_BODY\n")
+        elif kind == "duplicate":
+            path.write_bytes(error + error)
+        elif kind == "bad-utf8":
+            path.write_bytes(b"\xffPRIVATE")
+        elif kind == "symlink":
+            other = tmp_path / "private"
+            other.write_bytes(error)
+            path.symlink_to(other)
+        elif kind == "directory":
+            path.mkdir()
+        elif kind == "fifo":
+            os.mkfifo(path)
+        elif kind == "oversize":
+            path.write_bytes(b"x" * 65537)
+        facts = projection.timer_failure_facts(path)
+        assert facts == {
+            "timer_child_log_status": status,
+            "timer_child_error_code": None,
+            "timer_child_reason": None,
+        }
+        for value in public(monkeypatch, tmp_path, facts):
+            assert value["timer_child_log_status"] == status
+>           assert "timer_child_error_code" not in value and "timer_child_reason" not in value
+E           AssertionError: assert ('timer_child_error_code' not in {'timer_child_error_code': None, 'timer_child_reason': None, 'timer_child_log_status': 'oversize'})
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_failure_text.py:185: AssertionError
+___ test_timer_child_exact_bound_and_unknown_reason_preserve_only_fixed_code ___
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4021/test_timer_child_exact_bound_a0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x103b7f9a0>
+
+    def test_timer_child_exact_bound_and_unknown_reason_preserve_only_fixed_code(tmp_path, monkeypatch):
+        path = tmp_path / "timer-worker.log"
+        error = b"worker_busy: equivalent worker is initializing\n"
+        path.write_bytes(b"x" * (65536 - len(error) - 1) + b"\n" + error)
+        assert (
+            projection.timer_failure_facts(path)["timer_child_reason"]
+            == "equivalent worker is initializing"
+        )
+        path.write_text("uncertain_owner: PRIVATE_PATH_TOKEN\n")
+        facts = projection.timer_failure_facts(path)
+        assert (
+            facts["timer_child_error_code"] == "uncertain_owner" and facts["timer_child_reason"] is None
+        )
+        for value in public(monkeypatch, tmp_path, facts):
+            assert value["timer_child_error_code"] == "uncertain_owner"
+>           assert "timer_child_reason" not in value
+E           AssertionError: assert 'timer_child_reason' not in {'timer_child_reason': None, 'timer_child_log_status': 'error-found', 'timer_child_error_code': 'uncertain_owner'}
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_failure_text.py:203: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_claude_failure_text.py::test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[missing-missing]
+FAILED tests/unit/test_claude_failure_text.py::test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[empty-empty]
+FAILED tests/unit/test_claude_failure_text.py::test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[unknown-unknown]
+FAILED tests/unit/test_claude_failure_text.py::test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[duplicate-unknown]
+FAILED tests/unit/test_claude_failure_text.py::test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[bad-utf8-unavailable]
+FAILED tests/unit/test_claude_failure_text.py::test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[symlink-unavailable]
+FAILED tests/unit/test_claude_failure_text.py::test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[directory-invalid]
+FAILED tests/unit/test_claude_failure_text.py::test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[fifo-invalid]
+FAILED tests/unit/test_claude_failure_text.py::test_timer_child_log_unknown_is_never_nonadmission_or_raw_text[oversize-oversize]
+FAILED tests/unit/test_claude_failure_text.py::test_timer_child_exact_bound_and_unknown_reason_preserve_only_fixed_code
+10 failed, 153 passed in 0.90s

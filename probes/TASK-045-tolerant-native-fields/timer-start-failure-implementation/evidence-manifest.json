@@ -1,0 +1,78 @@
+{
+  "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/RESULTS.md": {
+    "bytes": 3690,
+    "sha256": "2a796f4ca88d501ddc1e6a0a8477486158d4ccdf7553fe9580760bff3e41a5f0"
+  },
+  "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/REVIEW.md": {
+    "bytes": 5298,
+    "sha256": "a62082e4985edb500342c4062017ca9d492556c1f3486512adc68523fa899b20"
+  },
+  "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/checks.json": {
+    "bytes": 2046,
+    "sha256": "e7811f69c6be09210af331f6d28e46d1d769b57af3e697abc4ade0c13e051ed7"
+  },
+  "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/coverage.json": {
+    "bytes": 1208947,
+    "sha256": "c983ca8c839c040c4f088e8654fba7bc9283eba26f88c49191c8cdb88d3c1f7a"
+  },
+  "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/fixed-reason-sources.json": {
+    "bytes": 3273,
+    "sha256": "89276d19f2134ec55feb3f95699f43c90c865d0d2979d6394b6774a6816529c8"
+  },
+  "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/focused-initial.log": {
+    "bytes": 24389,
+    "sha256": "d71abafcc724bdc9b5e5756d18cfd334c534a0d1ec0fe3bc6e35897c6f281372"
+  },
+  "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/focused-initial.xml": {
+    "bytes": 50008,
+    "sha256": "b43e605a7deba5b421acfb3d1646c907955e024d1ab5fb41e9e99ac8c1e7d5c2"
+  },
+  "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/focused.log": {
+    "bytes": 260,
+    "sha256": "8f85b499b76340816c691185600cd6334a20c1056294caa1ec51bed1a081fbef"
+  },
+  "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/focused.xml": {
+    "bytes": 26150,
+    "sha256": "bb100e30d5f62242acd7bf4fb4cbb9f3a9457acb19f69c8d66dbf912f12c07b5"
+  },
+  "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/native-selection.log": {
+    "bytes": 1382,
+    "sha256": "9737f764e5f4e4680d0b2f12baef1f899351052ca4990b973ec571d5e6ce5240"
+  },
+  "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/portable-summary.json": {
+    "bytes": 129,
+    "sha256": "dda47de11540af7d7ac824e181791a89897ce8e68d06f9b6fdf119b1047d2ca8"
+  },
+  "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/portable.log": {
+    "bytes": 68779,
+    "sha256": "17bb3d0f45f4bb53d356f4122d274cb44d4a6bc601bb65adb9578746b9f899c4"
+  },
+  "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/portable.xml": {
+    "bytes": 807451,
+    "sha256": "16b9649a8128923c9771595a6cb1631352f1dd60a825df9fb9f4eae9cecab165"
+  },
+  "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/requirements.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/ruff-check.log": {
+    "bytes": 19,
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/ruff-format.log": {
+    "bytes": 28,
+    "sha256": "b40f1e967eb74e3fa70c9cb281e42a928c81b1afa41d2231388b968e892afa10"
+  },
+  "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/source-freeze-paths.json": {
+    "bytes": 214,
+    "sha256": "169ff1537c9958f9b8f0ef43685cb9dc6cfe2a260c9503d68b519f7bc3f319da"
+  },
+  "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/source.json": {
+    "bytes": 52627,
+    "sha256": "ea5c7ff3da89521a2fc880b87fadcfaeb127a85ce4ba872d0fdedbef0814a6c9"
+  },
+  "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/source.patch": {
+    "bytes": 17394,
+    "sha256": "8758394403925d828326611eb59758c87ca67aa59fcdb6568824b71b4c461ff5"
+  }
+}
