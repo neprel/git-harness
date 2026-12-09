@@ -1,0 +1,62 @@
+{
+  "probes/TASK-045-tolerant-native-fields/hosted-diagnostics-export-implementation/RESULTS.md": {
+    "bytes": 2779,
+    "sha256": "b3e173a14388e387891481e20f6c670756b08488277041b479dedc6253743de7"
+  },
+  "probes/TASK-045-tolerant-native-fields/hosted-diagnostics-export-implementation/REVIEW.md": {
+    "bytes": 3683,
+    "sha256": "220983a4e95bea7e64f7a8252c2a2445f281ca0fbddec2d8ae7ab3e1153cf0ab"
+  },
+  "probes/TASK-045-tolerant-native-fields/hosted-diagnostics-export-implementation/checks.json": {
+    "bytes": 1547,
+    "sha256": "e3b5607f6c5567168b24a29eafacd9b319738c81c135873da24cb87f08f61551"
+  },
+  "probes/TASK-045-tolerant-native-fields/hosted-diagnostics-export-implementation/coverage.json": {
+    "bytes": 1208932,
+    "sha256": "f2748ce3504e4be96f0ec5817ec4f20f6a6494426929d800e9c9fbc50b3ff3e6"
+  },
+  "probes/TASK-045-tolerant-native-fields/hosted-diagnostics-export-implementation/focused-final.log": {
+    "bytes": 896,
+    "sha256": "c9107237cb60247e3a3d9c32c07e5b7d18509b5884d7206c5bac69dd276e675a"
+  },
+  "probes/TASK-045-tolerant-native-fields/hosted-diagnostics-export-implementation/focused-final.xml": {
+    "bytes": 30809,
+    "sha256": "784886a11823192f7c632564aaedae18bf1eae3d868d2ee0cab8229d5a7a7ba3"
+  },
+  "probes/TASK-045-tolerant-native-fields/hosted-diagnostics-export-implementation/focused.log": {
+    "bytes": 890,
+    "sha256": "b29b6269d4a435e11d3ac79a280a0fbaecb3e437b64d0b33812e56046a16f250"
+  },
+  "probes/TASK-045-tolerant-native-fields/hosted-diagnostics-export-implementation/focused.xml": {
+    "bytes": 29629,
+    "sha256": "fc63911b6a889ffd08bbf0c15ee0983b80878704484295a02a4c05ac970f952d"
+  },
+  "probes/TASK-045-tolerant-native-fields/hosted-diagnostics-export-implementation/native-selection.log": {
+    "bytes": 1382,
+    "sha256": "c662f3cdb2c320404f6be5214e0beabf11c6484bb656a2dd661954f45e3cf08e"
+  },
+  "probes/TASK-045-tolerant-native-fields/hosted-diagnostics-export-implementation/portable-summary.json": {
+    "bytes": 129,
+    "sha256": "60b6f8f6a1e447b8514b68b14a5bffe168011df7edd359d2c568857c9f4b5d89"
+  },
+  "probes/TASK-045-tolerant-native-fields/hosted-diagnostics-export-implementation/portable.log": {
+    "bytes": 68711,
+    "sha256": "d866852b39cdcf40c6bcf0dd4aee6f8f08b59b4e994539a8b7ed2441dfef4279"
+  },
+  "probes/TASK-045-tolerant-native-fields/hosted-diagnostics-export-implementation/portable.xml": {
+    "bytes": 796495,
+    "sha256": "d62a0008d44a7231975c3cc12823673d927dbba47a685c99f25c8dc80ede1e45"
+  },
+  "probes/TASK-045-tolerant-native-fields/hosted-diagnostics-export-implementation/source-freeze-paths.json": {
+    "bytes": 168,
+    "sha256": "fbb3eb60eb6541b4963b8166c7e25daf6152d39ca0d11b58eb93fbe1f65be01a"
+  },
+  "probes/TASK-045-tolerant-native-fields/hosted-diagnostics-export-implementation/source.json": {
+    "bytes": 52574,
+    "sha256": "80437650af1bc6d17f7fe1771f48579b9037edee2ff11d6510f6188e7ec1eb96"
+  },
+  "probes/TASK-045-tolerant-native-fields/hosted-diagnostics-export-implementation/source.patch": {
+    "bytes": 24503,
+    "sha256": "4d4f256a73aaca38d1e93d211b0dcae25591b1598f20196a92063713e03261b9"
+  }
+}

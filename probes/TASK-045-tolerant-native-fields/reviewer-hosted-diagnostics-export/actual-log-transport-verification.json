@@ -1,0 +1,10 @@
+{
+  "scope": "Ordinary transport of unchanged previously retained actual controlled diagnostic bytes; ZERO new Native",
+  "actual_log_reference": "probes/TASK-045-tolerant-native-fields/diagnostic-cycle-preparation/reports/task045-cycle-observation/before-cleanup-diagnostics.log",
+  "bytes": 24276,
+  "sha256": "20ea1b2b2cff1079de6efcfae037e092e9cce567b6534dd41f83de980e95bc25",
+  "after_private_and_pytest_temp_removal_text_identical": true,
+  "status": "captured",
+  "redacted": false,
+  "extra_input_query_or_native": false
+}

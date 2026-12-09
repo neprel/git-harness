@@ -1,0 +1,17 @@
+{
+  "commit": "29e586c887915e34f75e378949fbd6f48e2ebb60",
+  "parent": "d144fd866cc65f852a05062ca73000e92110a8b0",
+  "paths": [
+    "works/scripts/run_native.py",
+    "works/tests/native/cycle_controller.py",
+    "works/tests/unit/test_ci_release.py",
+    "works/tests/unit/test_cycle_controller.py"
+  ],
+  "source_manifest_sha256": "80437650af1bc6d17f7fe1771f48579b9037edee2ff11d6510f6188e7ec1eb96",
+  "source_freeze_paths_sha256": "fbb3eb60eb6541b4963b8166c7e25daf6152d39ca0d11b58eb93fbe1f65be01a",
+  "source_files_verified_git_and_disk": 439,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index": [],
+  "index_window": "Released after exact source-only commit verification",
+  "native_ci_push": "None; independent exact review next"
+}

@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/neprel/W/Dev/N/git-harness/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 198 items
+
+tests/unit/test_cycle_controller.py .................................... [ 18%]
+................                                                         [ 26%]
+tests/unit/test_ci_release.py .......................................... [ 47%]
+........................................................................ [ 83%]
+................................                                         [100%]
+
+- generated xml file: /Users/neprel/W/Dev/N/git-harness/probes/TASK-045-tolerant-native-fields/hosted-diagnostics-export-implementation/focused-final.xml -
+============================= 198 passed in 2.25s ==============================

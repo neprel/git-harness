@@ -1,0 +1,7 @@
+{
+  "worker_original_tests": 5325,
+  "worker_zero_failure_error_skip": true,
+  "independent_focused_passed": 198,
+  "branch_coverage": 85.77722946774762,
+  "new_native_invocations": 0
+}

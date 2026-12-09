@@ -1,0 +1,12 @@
+{
+  "commit": "29e586c887915e34f75e378949fbd6f48e2ebb60",
+  "git_disk_verified": 439,
+  "changed_paths": [
+    "works/scripts/run_native.py",
+    "works/tests/native/cycle_controller.py",
+    "works/tests/unit/test_ci_release.py",
+    "works/tests/unit/test_cycle_controller.py"
+  ],
+  "product112_unchanged": true,
+  "license_preserved": true
+}

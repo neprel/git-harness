@@ -1,0 +1,6 @@
+[
+  "works/scripts/run_native.py",
+  "works/tests/native/cycle_controller.py",
+  "works/tests/unit/test_ci_release.py",
+  "works/tests/unit/test_cycle_controller.py"
+]

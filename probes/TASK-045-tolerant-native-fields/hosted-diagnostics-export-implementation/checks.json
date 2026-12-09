@@ -1,0 +1,49 @@
+{
+  "source_manifest_sha256": "80437650af1bc6d17f7fe1771f48579b9037edee2ff11d6510f6188e7ec1eb96",
+  "source_files": 439,
+  "changed_paths": [
+    "works/scripts/run_native.py",
+    "works/tests/native/cycle_controller.py",
+    "works/tests/unit/test_ci_release.py",
+    "works/tests/unit/test_cycle_controller.py"
+  ],
+  "source_freeze_paths_sha256": "fbb3eb60eb6541b4963b8166c7e25daf6152d39ca0d11b58eb93fbe1f65be01a",
+  "patch_sha256": "4d4f256a73aaca38d1e93d211b0dcae25591b1598f20196a92063713e03261b9",
+  "focused_initial": {
+    "passed": 190,
+    "seconds": 2.04
+  },
+  "focused_final": {
+    "passed": 198,
+    "seconds": 2.25
+  },
+  "ruff_check": "pass src tests scripts",
+  "ruff_format": "345 files already formatted",
+  "requirements": "pass",
+  "native_selection": {
+    "selected": 18,
+    "deselected": 5325,
+    "seconds": 0.68,
+    "executed": 0
+  },
+  "whitespace": "pass",
+  "full_portable": {
+    "exit": 0,
+    "passed": 5325,
+    "native_deselected": 18,
+    "warnings": 77,
+    "seconds": 122.36,
+    "total_coverage": 90.99
+  },
+  "scope": "Four authorized existing fixture/runner/test paths only. No product runtime/workflow/sourcepush/Native/CI/index changes.",
+  "original_hosted_ci": "48244934807 continues on earlier source under reviewer sole watcher; not queried",
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "ci_summary": {
+    "tests": 5325,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.77722946774762,
+    "commit": "local"
+  }
+}

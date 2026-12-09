@@ -1,0 +1,7 @@
+{
+  ".github/workflows/ci.yml": "69c0360cf3662e28963e1bc7247f223a414522dbfc730632bd442c4076689ac6",
+  "works/scripts/run_native.py": "abec88229ccad65045162d3755535bd11e7035d9b8af515d47aa6b35dd7d12f9",
+  "works/tests/native/cycle_controller.py": "26b6e088831c7901121d80a96bac8cbcd2ddcec2418085534dc01e7523cf11ca",
+  "works/tests/native/test_cross_harness_cycle.py": "d096f5c02407843c1d9b0efeb4c88b61bee7a8c966aef3a13f0558e07b2557ad",
+  "works/tests/support/native_isolation.py": "bcbdbe7c794a790dae88aa07b270224ea5fbbad738cf3094456056756d761843"
+}
