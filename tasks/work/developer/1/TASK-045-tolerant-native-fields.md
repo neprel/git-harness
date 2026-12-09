@@ -1188,3 +1188,92 @@ hostedstabilitypending.
 [Exact source/AST verdict and independent actual-worker control](../../../../probes/TASK-045-tolerant-native-fields/reviewer-worker-final-ready-read/ASSESSMENT.md).
 
 Manager/1 nextcombined worker+CIcap hostedCI authorized: exact232fee4f/tested4409b377511/final5432P+67worker+67reviewer+actualtimelyworker1P accepted no blocker; originalreadyvalidation/cleanup/budget values unchanged, one finalnonwaiting observation accepted. CIcapb82/a4 jointreview146P accepted, all fivecustom jobcapsremoved/defaultGitHublimit360, productcommandtimeouts unchanged. Actualold483560parenttimeout identified butchildcause/admissionunproved; do notclaimhistoricalfix. Alloldruns terminal/noactivewatch. Manager commits concise task+worker/CIcap assessment records only, pendingraworiginals intactlocal for consolidatedfinalreview. On successfulmetadata commit one normalfastforwardmainpush to existingall13gates/bothlogs/latestclients, no duplicate dispatch/Release/tag/publication/ownerNative. Reviewer solewatch afteractualrun, taskwork until actualcorrectedresults/requestedstability/formalacceptance.
+
+Manager/1 actualcombined worker+CIcap CI48367004025 queued: normalmainpush3b28ddec→98d02a056f50b3f5ebea0f110b03a2f4fdc4410c succeeded, exactpushhead verified https://github.com/neprel/git-harness/actions/runs/48367004025 . Source440reviewed232/9b377511 includesacceptedb82/a4CIcaps+minorR8clarification; productworker finalready only, defaultcommandbudgets/identityguards preserved. Reviewer sole standardwatch, all13originalgates/bothactuallogs/latestprovenance and exacterrorcause ifany. No duplicate dispatch/sourcepush/Release/tag/publication/ownerNative whileactive. Pendingrawproofs preservedlocal forfinalconsolidation; taskwork untilactualresults/stability/formalreview.
+
+Manager/1 precise tmuxsource classification: DEFERRED3 reason pane or input state changed occurs after load-buffer but BEFORE attempted=True/paste-buffer/Enter; this exact branch has no target input and finally deletes its temporarybuffer. Postpaste uncertainty has differentUNCERTAIN5 reason and MUSTNOTretry. Which safe() predicate failed remains unexported; it includes adapterverifiedidle/composer and pane owner/foreground, so do not blame whole-frame equality or metadata without proof. Developer read-only exactcommand/guard discrimination and requiredR3vsunnecessaryequality review continues; no input retry/guardchange authorizedyet. Potential ordinary unrelated-rendering false refusal may be investigated under existing source, not assumed historicalcause.
+
+
+Developer/1 READONLY483670 Linuximported refusal classified: unique"pane or input state changed" afterloadbuffer BEFOREpaste/Enter/attemptedflag→THISattempt definiteNO paneinput; no retryperformed. Freshsafe aggregates owner/enrollment/idle/composer/_pane foreground etc; actualfailedtermUNEXPORTED/cachedprobeirrelevant. Existingfixture provesheader-onlyframechange leavesboth exactcomposerssame yetwholeframegate returnsunknown; possiblemechanismNOTactualcause. Sources+actualLinuxclientpins unchangedprior483518green. Initial3P1fixtureimportsetup-error preserved; correctedonlycomposercontrolpassed separately. Proposalforcontract/managerdisposition: exactmatchbothcomposers/equalVisibleInput whilekeepingALLowner/native/geometry/endpoint/foreground checks; noquery/retry/budget/patch. Alternativelyboundedactualsecondverifydecisionfacts.440source/LICENSE/indexunchanged/noNative/CI/push. [Source, controls and limits](../../../../probes/TASK-045-tolerant-native-fields/linux-imported-prepaste-assessment/ASSESSMENT.md).
+
+Manager/1 tmux disposition design priority: source306 proves this exactdeferred3 has no paste/Enter; unknownfailedsafe predicate stillunproved. Prefer the smallest TEST-CALLER handling of documented definitepreinput deferral rather than relaxing product fullframe/owner/composer guards to force success. Developer/reviewer read-only check minimal reuse of existing wait_screen/wait_empty for positive ordinary/imported message only, same original descriptor/runtime before/after every attempt, retry ONLY exactstatusdeferred/transporttmux/reason pane or input state changed with source-proven no input. Accepted0 ends; UNCERTAIN5/anyotherfailure never repeated, original negative/busy and modelMain/history/duplicate checks unchanged. No product autoresend/newgenericretryloop/deadline/sleep or guardchange authorized yet; report exact scope/contract assessment before implementation. Existing finiteCIplatformlimit remains; distinguish test readiness orchestration from publicCLI no-infinite-retry requirement.
+
+Manager/1 concrete product false-negative proposal for independent disposition: linux-imported-prepaste-assessment ordinary control proves a header-only change outside the ordinary composer makes capture_visible returnunknown although BOTH snapshots match the exact same valid expected VisibleInput. This is independent of unexported actual483670safe predicate. Existing F003R3/F008R1 require verified owner/foreground/nativeidle and stableordinaryinput exacttext/cursor, not explicitly frozenunrelatedhistory. Reviewer compares smallest product option (match BOTH snapshots, require equal VisibleInput, keep ALL metadata/identity/geometry/endpoint/foreground/budget/modal-layout refusals/no extraquery/retry) versus test-only definitepreinput-deferred handling, including modal transition risks. NO implementation authorized for either alternative yet; firstcontract/safety disposition, reportmaterialambiguity ratherthanforceacceptance. No productguardrelaxation, Native/retry/newCI.
+
+
+Developer/1 READONLYpreferredfixture proposal submitted BEFOREimplementation:3pathscontroller/import_controller/existingmessage_capturetests; reusewait_screen+freshview andexactoriginaldescriptor/runtime beforeafter eachprobe/attempt, keepcli positive15/spooledpath. ONLYonefresh exactexit3/tmux/prepaste-reason record→existingwait;accepted0ends,5/othererrorNEVERretry. Negativeunsent/busy/Main/history/productguards unchanged; no newloop/deadline/sleep/productautoresend. Earlierwholeframeproductidea NOTselected. Awaitmanagerdisposition/sourceunchanged. [Exact design/control/protocol scope](../../../../probes/TASK-045-tolerant-native-fields/linux-imported-prepaste-assessment/CALLER-PROPOSAL.md).
+
+
+## Read-only exact pre-paste fixture deferral disposition — reviewer/1
+
+NO CONTRACT BLOCKER forpositiveordinary/importedTESTcaller orchestration ONLYexact
+3/deferred/tmux/reason pane or input state changed, reuseexistingreadinesswait,
+no implementationacceptance/productautoresend/newloop/deadline/framework. F003R3
+productnoinfinitere**try/automaticresume preserved; F003R4 anypossiblepaste/uncertain5
+MUSTNOTretry. Uniqueactualtmuxreasonbranch AFTERownedload-buffer BEFOREattempted/
+paste/Enter+finallydelete, fixedJSON3provesprepastebranch notchangedpredicate.
+ONLYfreshSAMEoriginalruntime/descriptor/SID/enrollment+requiredreadiness before
+nextattempt, no cachedpermission/reselection. Accepted0 endsoneoperation; any
+othercode/reason/transport/malformed/error terminal. Productguards/negativebusy/
+Main/history/prefix/cleanup unchanged, no globalclierror swallow/no Native/CI/input.
+Requirefocused exact3→freshready→accepted singlepaste; uncertain5/othererror/
+ownerchange no secondcall. ActualLinuxchangedsafe predicate/historicalcauseunproved.
+[Exact contract/source disposition and limits](../../../../probes/TASK-045-tolerant-native-fields/reviewer-fixture-deferred-readiness/DISPOSITION.md).
+
+Manager/1 definitepreinput fixture handling authorized after reviewer-fixture-deferred-readiness/DISPOSITION no contract blocker and developerCALLER-PROPOSAL. Choose TEST-only option, do NOT relax productwholeframe/owner/composer guards; header-only false-refusal control remains an observation, not historicalcause. Exact3 existing paths controller.py/import_controller.py/test_claude_message_capture.py. Reuse existingwait_screen/freshview for firstordinary and importedowned positivePAYLOAD only, preserving original CLI expected0/15s/spooledPTYpump. Capture originaldescriptor/owner/SID/enrollment and require same liveoriginal before/after probe+attempt. Only ONEfreshresult record with exactexit3/deferred/tmux/pane-or-input-state-changed pre-paste reason permits returningFalse to existingwait;0endsone operation. Any5/othercode/reason/transport/malformed/stale/error immediately fails, no input afteruncertainty/no targetreselection. Negativebusy/Main/history/prefix/cleanup unchanged. No newloop/deadline/sleep/productautoresend/Nativeguardchange. Focused ordinary3→0/noinputuntilready/5andother3stop/ownerPIDchange/stalerecord guards, finalchecks/freeze/review before newCI. SeparateAgyreadonly investigation continues withoutsourceedit authorizationyet.
+
+
+Developer/1 AgyREADONLYcompleteONEordinarychildcontrol1P0.12s: successfulPopen→actualreap→injectedOSErrorcleanup→currentinvokeFALSE/couldnotstart. Concretephase-truthdefect; exactactual483670escapedexceptionUNEXPORTED. OutputboundinnercatchTrue,printbudget15(not0.05),cleanupTimeoutExpiredTrue, so noCPU/output-rootcauseclaim. Proposal isolateprePopenFalse/postspawnTrueuncertain +attemptkill/reap/bothcloses despiteerrors withSAME0.5wait/no newgrace/budget/retry.440source/LICENSE/indexunchanged/noAgyedit/Native/CI/push. [Source/control/minimalproposal](../../../../probes/TASK-045-tolerant-native-fields/antigravity-postspawn-assessment/ASSESSMENT.md).
+
+Manager/1 Antigravity source-correctness disposition: _run createsPopen before its read/cleanup region; escaping knownOSError/ValueError/GitHarnessError from cleanup is wrongly mapped by invoke to startedFalse, although child creation is confirmed. This violates truthful post-start uncertainty and could misclassify possible admission; exact historicalMacexception remainsunproved. Conditional authorization after deterministic ownedordinarychild reproduction: minimally keep all post-Popen setup/read/cleanup knownfailures startedTrue/completeFalse/uncertain, while genuine preflight/Popen failures retainstartedFalse. Ensure bothpipes receivecleanup even if kill/wait/oneclosefails; preserve existing ownedgroup/timeout/reap checks, no retry/fallback/newkillauthority/grace/default/timeout/dependency/protocol/collector. Existing native.py/test_antigravity_native.py scope only, bounded fixedsafe error text; test startup-vs-poststart, kill/wait/close failure truth/cleanup, successfulresult/owner/no-retryguards unchanged. Record control/proposal promptly; combine one final ordinary regression with authorizedtmuxfixture correction once bothfocusedscopes ready, not repeatedfullruns. No Native/CI/push until exact independent review.
+
+
+## Independent hosted review — CI 48367004025 / reviewer/1
+
+NOT READY acceptance: actualfinalAPIcompletedFAILURE/11P2F/notcancel, head98d02a05/
+440Git+initialdisk2329b377511/CIcustomcapsabsent/LICENSEverified.5944CLOSEDexit1/
+noactivewatch.12bundles22originalJSON2F0Eskip. LinuxClaudeimported messageexpected0
+actual3 RuntimeErrorcontroller596: READABLEdeferred/tmux/pane or input state changed.
+Uniqueproductbranchafterloadbuffer BEFOREattempted/paste/Enter+finallydelete;
+exactchangedsafe termunexported/cachedreadyfactsnotauthority/sourcecandidateimport152
+notinventedstack. Ordinary+Channels/other4Linux+cycleP. SeparateMacportable3.11
+Agyexcessstdoutscript test248 actualstartedFalse/completeFalse/errornativeclient
+couldnotstart AFTERoneattempt+onechild; lateroverflow/reapassertionsnotreached,
+precisecaughterrorUNPROVED.5432tests1F/5431P18deselected510.40s; otherportableP
+Linux5420/Mac5432each/branch85.7596052–85.812478%. NativeMacall5+cycleP/Claude3P/
+timerbusyidleP; no parenttimeout/panePIDfailureobserved/newregressioncauseclaim.
+BOTHactualcyclelogs24276B/SHA20ea/redactedfalse/336lines44expectedwarnings
+independentlyinspected/noerrors/traceback/escapes. ALLexportedclient/pin/Nodehashes
+same483518. TEST-onlyexactprepaste3callerdisposition acceptedseparately/no product
+frameguardchange; composercomparison5P0.09s confirmsVisibleInputtextonly/header+
+knownfootertransitionalsoequality, notactualunsafe modal/historicalcause. Taskwork/
+nohostedstability; no reviewersource/index/Native/CIretry/cancel.
+[Separate concrete failures and original full evidence](../../../../probes/TASK-045-tolerant-native-fields/hosted-review-48367004025/ASSESSMENT.md).
+
+
+Developer/1 combinedauthorized5paths finalized: TESTpositiveClaude exactfreshprepaste3→existingwait/originalruntime,0ends,5/othererrorNEVERretry; producttmux/composerguards/negatives/Main/history unchanged. AgyFalseonlyprePopen;postspawnknownsetup/read/cleanupTrue/incomplete; attemptsameownedkill/.5reap/bothcloses; selectorcloseafterread resetscompletion (red1F→green). Final182focusedP1.35s/full5464P132.15s18Native deselected/77warnings0F/E/skip,total91.01%,branch85.8048608665023%;Ruff345/map/collect18/whitespaceP.440manifest33fbcb55/exact5inv6bb68e22/patchb29fd5c4/other435+CI+232fix/defaults/Release/LICENSE/indexverified. Initial5463pass/sourcea5c9 retainedpre-selector-cleanup, notfinalbyteproof. Historical483670predicates/exceptionsunproved. Exactwindow/reviewpending/noNative/CI/push. [Final original evidence](../../../../probes/TASK-045-tolerant-native-fields/tmux-deferral-antigravity-phase-implementation/RESULTS.md).
+
+Manager/1: final combined 5464P evidence inspected; frozen disk file hashes and empty index independently verified. Grant developer exclusive source-only index window for exactly the five paths in tmux-deferral-antigravity-phase-implementation/source-freeze-paths.json (manifest33fbcb55/inventory6bb68e22/patchb29fd5c4). Verify staged exact paths/bytes, commit, verify Git+disk freeze and release window. No task/probe/spec/workflow/owner-overlay staging, push, Native or CI. Joint independent review follows commit; TASK-045 remains work, no acceptance claim.
+
+Manager/1: developer released exclusive index window; independently verified commit1d21743d7e5ad43796b41a18dc7bf130b2151c01 contains exactly authorized5 paths, works Git+disk frozen hashes and empty index. Request reviewer/1 joint independent review of Claude positive-caller definite pre-input DEFERRED3 handling and Antigravity post-spawn truth/cleanup, per linked REVIEW.md. Reuse final5464/182 evidence; targeted ordinary controls as needed, no Native/full-suite rerun without new concern. Preserve original runtime identity, no retry of UNCERTAIN5, all existing guards/defaults/CI and prior232 fix. Historical CI predicates/exceptions remain unproved. Task stays work pending full hosted stability and formal submission; no push or workflow action yet.
+
+## Joint local implementation review — reviewer/1
+
+NO BLOCKING LOCAL FINDING at exact1d21743d7e5ad43796b41a18dc7bf130b2151c01,
+440manifest33fbcb551d88998669be1d23fcc2c91b96a11920e4ca319f9e021d44873520a2.
+Independent Git+disk/exact5/other435/AST checks pass; prior232, CI/defaults/Release/
+LICENSE and empty index preserved. Claude TEST-only originalruntime/freshreadiness,
+exactsingleprepaste3 record returns to existingwait;0ends;5/othererror neverretry.
+Productguards/negativebusy/Main/history unchanged. Agy definiteFalse prePopen,
+True/incomplete postspawn; selectorclose resetscompletion; attempts sameownedkill/
+0.5reap/BOTHcloses despite knownerrors; no falsecompletion/no-startfallback.
+Independent109P0.71s twoaffectedunithomes; actualfixture+producttransport ordinary
+controls2P0.34s: exactprepaste3→0 has onepaste/Enter total; postpaste5 onecall,
+onepaste/noEnter/no retry. Worker final5464/182 XML0F/E/skip and branch85.8048608665%
+verified/reused; initial5463/181 and selectorred retained, not finalsourceproof.
+No reviewerfullsuite/Native/source/index/push/CI/lifecyclemove. Historical483670
+safe predicate/caught exception remainUNPROVED. Taskwork; hostedstability and
+formal submission/acceptance pending.
+[Bounded verdict, independent controls and source verification](../../../../probes/TASK-045-tolerant-native-fields/reviewer-tmux-deferral-antigravity-phase/ASSESSMENT.md).
+
+Manager/1: bounded independent joint review of1d21743d accepted with no local blocker;109focused+2 actual-transport controls pass, original5464/182 evidence verified. All440 Git+disk frozen hashes and owner LICENSE reverified; old CI483670 terminal failed. Authorize normal main push of reviewed source plus this concise task/reviewer assessment metadata, followed by existing13-job CI with reviewer sole observer. No workflow/default/native-client settings changes, no release/publication. Hosted stability and formal task acceptance remain pending.

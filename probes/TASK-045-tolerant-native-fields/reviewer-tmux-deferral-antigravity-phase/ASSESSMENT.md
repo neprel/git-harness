@@ -1,0 +1,23 @@
+# TASK-045 joint local review — reviewer/1
+
+Verdict: NO BLOCKING LOCAL FINDING in the two authorized corrections at exact revision `1d21743d7e5ad43796b41a18dc7bf130b2151c01`. This is a bounded implementation review, not final task acceptance or evidence of hosted stability. TASK-045 stays in work.
+
+The independent [source verification](source-verification.json), produced by [verify-source.py](verify-source.py), checked all 440 frozen Git and disk hashes against manifest `33fbcb551d88998669be1d23fcc2c91b96a11920e4ca319f9e021d44873520a2`, the exact five changed paths and unchanged other 435 files. Index is empty; LICENSE, Release, CI, command defaults and prior 232 worker correction remain unchanged. Independent AST comparisons confirm only the new Claude helper and two positive call replacements, unchanged other Antigravity functions/classes/imports, unchanged Popen arguments and main selector I/O body, and unchanged existing unit definitions/assertions. The remaining phase and cleanup changes were inspected directly.
+
+## Claude positive test callers
+
+The helper reuses the existing bounded wait_screen and fresh view, preserving the original descriptor, live owner and reconstructed native runtime before/after each probe and call. Only one fresh exact same-message record with exit 3, empty stdout and exact deferred/tmux/pre-paste reason returns to the existing readiness wait. Accepted 0 terminates the operation. Uncertain 5, other errors, stale records and changed identities fail without a second send. Product observation/composer/tmux/delivery guards, negative busy/unsent checks, Main/history and timer checks remain unchanged. This meets the prior [contract disposition](../reviewer-fixture-deferred-readiness/DISPOSITION.md); no product automatic retry facility was added.
+
+The independent [actual fixture/product transport control](actual-transport-control.py) passed **2 tests in 0.34s** using isolated command stand-ins and the actual product TmuxTransport, not a live pane. [Pre-paste results](prepaste.json): first exact deferred attempt loads/deletes its own buffer with no paste/Enter; the next fresh attempt accepts, with exactly one paste and one Enter across both calls. [Post-paste results](postpaste.json): uncertainty after one paste results in one CLI invocation and no Enter or retry. The control has synthetic runtime/observation facts and does not prove the actual historical failed safe predicate.
+
+## Antigravity post-spawn truth and cleanup
+
+Known failures before Popen returns remain started=False. Known setup/read failures after a returned child remain started=True, complete=False. Resetting completion on selector-close failure prevents a successful read from leaving false completion. Cleanup individually attempts the same owned group kill, the same 0.5-second reap, and both pipe closes despite known failures. Unconfirmed cleanup yields a fixed safe error and never success or no-start fallback; delivery remains uncertain. No new kill authority, grace, retry, default, dependency or protocol was added. Escaped known _run failures are conservatively incomplete/started=True; genuine preflight and Popen failures retain definite no-start.
+
+The independent two affected unit homes passed **109 tests in 0.71s**, including isolated ordinary-child setup/read/selector-close/kill/wait/timeout/pipe-close controls and genuine startup failures, plus Claude identity/error guards. [Focused XML](focused.xml) and [log](focused.log) are original reviewer evidence. These cover controlled failure mechanisms; the exact exception in historical CI 48367004025 remains unexported and unproved.
+
+## Reused final regression evidence and limits
+
+Parsed original worker final XML: **5464 passed**, zero failures/errors/skips, and **182 focused passed**, zero failures/errors/skips. Recomputed branch coverage **85.8048608665023%**, total coverage **91.00861188147715%**. Full-suite log records 18 Native cases deselected, 77 warnings and 132.15 seconds. The reviewer did not rerun the full suite or Native tests. Earlier 5463/181 results and selector-close red control stay preserved in the worker's pre-selector-cleanup directory; they are not final-source proof. The reviewer transport control emitted one unknown-unit-marker warning when collected outside the normal test tree; all its assertions passed.
+
+Historical hosted failures, original R1/R2 scopes and prior reviews remain intact. Neither controlled correction proves the actual historical Linux safe predicate or Mac caught exception. No source/index edit, push, workflow dispatch/cancellation, Native execution or lifecycle move was performed by reviewer. Hosted stability and formal final submission remain pending with manager.
