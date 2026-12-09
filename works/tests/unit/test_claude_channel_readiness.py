@@ -38,6 +38,88 @@ def fixture(tmp_path, monkeypatch):
     return case, native, result
 
 
+def test_timer_uses_fresh_private_existing_log_option_and_keeps_original_schedule(
+    tmp_path, monkeypatch
+):
+    case, _, _ = fixture(tmp_path, monkeypatch)
+    monkeypatch.setattr(module, "read_workers", lambda *args: [])
+
+    class StopBeforeCLI(Exception):
+        pass
+
+    case.core = Mock(side_effect=StopBeforeCLI)
+    with pytest.raises(StopBeforeCLI):
+        case.start_timer()
+    path = tmp_path / "timer-worker.log"
+    assert path.is_file() and path.read_bytes() == b"" and path.stat().st_mode & 0o777 == 0o600
+    assert case.core.call_args.args == (
+        "timer",
+        "--every",
+        "1h",
+        "--check-interval",
+        "1h",
+        "--background",
+        "--name",
+        "TASK027-never-fires",
+        "--log-file",
+        str(path),
+    )
+
+
+@pytest.mark.parametrize("kind", ["file", "symlink", "directory"])
+def test_timer_log_never_reuses_or_follows_existing_file(tmp_path, monkeypatch, kind):
+    case, _, _ = fixture(tmp_path, monkeypatch)
+    monkeypatch.setattr(module, "read_workers", lambda *args: [])
+    path = tmp_path / "timer-worker.log"
+    if kind == "file":
+        path.write_text("PRIVATE_PRIOR_LOG")
+    elif kind == "symlink":
+        private = tmp_path / "private"
+        private.write_text("PRIVATE_PRIOR_LOG")
+        path.symlink_to(private)
+    else:
+        path.mkdir()
+    case.core = Mock(side_effect=AssertionError("no timer retry"))
+    with pytest.raises(FileExistsError):
+        case.start_timer()
+    case.core.assert_not_called()
+    if kind != "directory":
+        assert path.read_text() == "PRIVATE_PRIOR_LOG"
+
+
+def test_actual_timer_core_mismatch_saves_child_facts_before_private_cleanup(tmp_path, monkeypatch):
+    from tests.native.claude import controller
+
+    monkeypatch.setattr(module.sys, "platform", "darwin")
+    monkeypatch.setattr(controller, "_with_pty_pump", lambda view, invoke: invoke())
+    path = tmp_path / "timer-worker.log"
+    path.write_text("worker_busy: equivalent worker is initializing\nPRIVATE_WORKER_BODY\n")
+    case, _, _ = fixture(tmp_path, monkeypatch)
+    seen = []
+
+    def run(argv, **kwargs):
+        seen.append(argv)
+        os_error = b"worker_start_failed: worker exited before initialization\n"
+        module.os.write(kwargs["stderr"].fileno(), os_error)
+        return subprocess.CompletedProcess(argv, 5)
+
+    monkeypatch.setattr(module.subprocess, "run", run)
+    with pytest.raises(AssertionError, match="actual Core result differs"):
+        case.core("timer", "--background")
+    path.unlink()
+    saved = json.loads((tmp_path / "controller.json").read_text())
+    facts = saved["failure_observation"]
+    assert facts["cli_expected_exit"] == 0 and facts["cli_actual_exit"] == 5
+    assert facts["cli_error_code"] == "worker_start_failed"
+    assert facts["timer_child_log_status"] == "error-found"
+    assert facts["timer_child_error_code"] == "worker_busy"
+    assert facts["timer_child_reason"] == "equivalent worker is initializing"
+    assert seen[0][-2:] == ["--timeout", "15s"]
+    for public in both(monkeypatch, tmp_path, saved):
+        assert public["timer_child_error_code"] == "worker_busy"
+        assert public["cli_actual_exit"] == 5
+
+
 @pytest.mark.parametrize("phase,site", [(1, 1), (2, 4), (3, 5), (4, 8), (5, 9), (6, 10)])
 def test_existing_wait_observes_complete_final_helper_tag_without_another_probe_or_input(
     tmp_path, monkeypatch, phase, site

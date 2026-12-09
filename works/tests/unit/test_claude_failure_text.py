@@ -30,6 +30,181 @@ def public(monkeypatch, tmp_path, observation):
     return saved["observation"], value
 
 
+@pytest.mark.parametrize(
+    "branch,code", [("timeout", "worker_start_timeout"), ("child5", "worker_start_failed")]
+)
+def test_actual_parent_start_failure_branches_preserve_typed_five_and_closed_reason(
+    tmp_path, monkeypatch, branch, code
+):
+    from git_harness import processes
+    from git_harness.errors import GitHarnessError
+
+    clock = [0.0]
+
+    class Child:
+        pid = 42
+        status = 5 if branch == "child5" else None
+        terminated = False
+
+        def poll(self):
+            return self.status
+
+        def terminate(self):
+            self.terminated, self.status = True, -15
+
+        def wait(self, timeout=None):
+            return self.status
+
+    child = Child()
+
+    def popen(*args, **kwargs):
+        assert kwargs["stdout"] == kwargs["stderr"] == subprocess.DEVNULL
+        return child
+
+    with monkeypatch.context() as patch:
+        patch.setattr(processes, "_fingerprint", lambda spec: "controlled")
+        patch.setattr(processes.subprocess, "Popen", popen)
+        patch.setattr(processes.time, "monotonic", lambda: clock[0])
+        patch.setattr(processes.time, "sleep", lambda value: clock.__setitem__(0, clock[0] + value))
+        with pytest.raises(GitHarnessError) as failure:
+            processes.start_background(
+                SimpleNamespace(target=SimpleNamespace(launch_directory=tmp_path)),
+                ("-c", "pass"),
+                0.01,
+            )
+    assert failure.value.code == code and failure.value.exit_code == 5
+    assert child.terminated is (branch == "timeout")
+    monkeypatch.setattr(projection.sys, "platform", "darwin")
+    state = {}
+    projection.observe_cli(
+        state,
+        [sys.executable, "-I", "-B", "-m", "git_harness", "timer"],
+        0,
+        5,
+        target="PRIVATE_TARGET",
+        result=subprocess.CompletedProcess([], 5, "", f"{code}: {failure.value}\n"),
+    )
+    for value in public(monkeypatch, tmp_path, state["failure_observation"]):
+        assert value["cli_error_code"] == code and value["cli_reason"] == str(failure.value)
+        assert value["cli_expected_exit"] == 0 and value["cli_actual_exit"] == 5
+
+
+def test_real_ordinary_child_error_log_survives_parent_failure_and_private_log_removal(
+    tmp_path, monkeypatch
+):
+    from git_harness import processes
+    from git_harness.errors import GitHarnessError
+
+    log = tmp_path / "timer-worker.log"
+    log.touch(mode=0o600, exist_ok=False)
+    script = (
+        "import sys;sys.stderr.write('uncertain_owner: "
+        "exact activation is not verified current\\n');"
+        "print('PRIVATE_CHILD_BODY_PATH_PID');raise SystemExit(5)"
+    )
+    with monkeypatch.context() as patch:
+        patch.setattr(processes, "_fingerprint", lambda spec: "controlled")
+        with pytest.raises(GitHarnessError) as failure:
+            processes.start_background(
+                SimpleNamespace(target=SimpleNamespace(launch_directory=tmp_path)),
+                ("-I", "-B", "-c", script),
+                15,
+                log_file=log,
+            )
+    assert failure.value.code == "worker_start_failed" and failure.value.exit_code == 5
+    assert "PRIVATE_CHILD_BODY_PATH_PID" in log.read_text()
+    assert log.stat().st_mode & 0o777 == 0o600
+    child = projection.timer_failure_facts(log)
+    assert child == {
+        "timer_child_log_status": "error-found",
+        "timer_child_error_code": "uncertain_owner",
+        "timer_child_reason": "exact activation is not verified current",
+    }
+    log.unlink()
+    monkeypatch.setattr(projection.sys, "platform", "darwin")
+    state = {}
+    projection.observe_cli(
+        state,
+        [sys.executable, "-I", "-B", "-m", "git_harness", "timer"],
+        0,
+        5,
+        target="PRIVATE_TARGET",
+        result=subprocess.CompletedProcess([], 5, "", f"{failure.value.code}: {failure.value}\n"),
+    )
+    state["failure_observation"].update(child)
+    for value in public(monkeypatch, tmp_path, state["failure_observation"]):
+        assert value["cli_error_code"] == "worker_start_failed"
+        assert value["timer_child_error_code"] == "uncertain_owner"
+        assert value["timer_child_reason"] == "exact activation is not verified current"
+
+
+@pytest.mark.parametrize(
+    "kind,status",
+    [
+        ("missing", "missing"),
+        ("empty", "empty"),
+        ("unknown", "unknown"),
+        ("duplicate", "unknown"),
+        ("bad-utf8", "unavailable"),
+        ("symlink", "unavailable"),
+        ("directory", "invalid"),
+        ("fifo", "invalid"),
+        ("oversize", "oversize"),
+    ],
+)
+def test_timer_child_log_unknown_is_never_nonadmission_or_raw_text(
+    tmp_path, monkeypatch, kind, status
+):
+    path = tmp_path / "timer-worker.log"
+    error = b"worker_busy: equivalent worker is initializing\n"
+    if kind == "empty":
+        path.write_bytes(b"")
+    elif kind == "unknown":
+        path.write_text("timers: PRIVATE_ID name PID123 started\nPRIVATE_BODY\n")
+    elif kind == "duplicate":
+        path.write_bytes(error + error)
+    elif kind == "bad-utf8":
+        path.write_bytes(b"\xffPRIVATE")
+    elif kind == "symlink":
+        other = tmp_path / "private"
+        other.write_bytes(error)
+        path.symlink_to(other)
+    elif kind == "directory":
+        path.mkdir()
+    elif kind == "fifo":
+        os.mkfifo(path)
+    elif kind == "oversize":
+        path.write_bytes(b"x" * 65537)
+    facts = projection.timer_failure_facts(path)
+    assert facts == {
+        "timer_child_log_status": status,
+        "timer_child_error_code": None,
+        "timer_child_reason": None,
+    }
+    for value in public(monkeypatch, tmp_path, facts):
+        assert value["timer_child_log_status"] == status
+        assert value.get("timer_child_error_code") is None
+        assert value.get("timer_child_reason") is None
+
+
+def test_timer_child_exact_bound_and_unknown_reason_preserve_only_fixed_code(tmp_path, monkeypatch):
+    path = tmp_path / "timer-worker.log"
+    error = b"worker_busy: equivalent worker is initializing\n"
+    path.write_bytes(b"x" * (65536 - len(error) - 1) + b"\n" + error)
+    assert (
+        projection.timer_failure_facts(path)["timer_child_reason"]
+        == "equivalent worker is initializing"
+    )
+    path.write_text("uncertain_owner: PRIVATE_PATH_TOKEN\n")
+    facts = projection.timer_failure_facts(path)
+    assert (
+        facts["timer_child_error_code"] == "uncertain_owner" and facts["timer_child_reason"] is None
+    )
+    for value in public(monkeypatch, tmp_path, facts):
+        assert value["timer_child_error_code"] == "uncertain_owner"
+        assert value.get("timer_child_reason") is None
+
+
 @pytest.mark.parametrize("kind", [controller.Scenario, import_controller.ImportedScenario])
 @pytest.mark.parametrize(
     "status,transport,reason,actual",

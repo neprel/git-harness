@@ -40,6 +40,7 @@ from tests.native.claude.failure_projection import (  # noqa: E402
     observe,
     observe_cli,
     observe_timeout,
+    timer_failure_facts,
 )
 from tests.support.provisioning import verify_client  # noqa: E402
 
@@ -523,6 +524,16 @@ class Scenario:
             target=TARGET,
             result=result,
         )
+        if (
+            sys.platform == "darwin"
+            and arguments[:1] == ("timer",)
+            and expected is not None
+            and result.returncode != expected
+        ):
+            with suppress(Exception):
+                self.report.setdefault("failure_observation", {}).update(
+                    timer_failure_facts(self.output / "timer-worker.log")
+                )
         self.save()
         if expected is not None and result.returncode != expected:
             raise AssertionError("actual Core result differs from bounded oracle")
@@ -815,6 +826,8 @@ class Scenario:
     def start_timer(self):
         assert not read_workers(self.target, "timers")
         assert not read_workers(self.target, "watchers")
+        log = self.output / "timer-worker.log"
+        log.touch(mode=0o600, exist_ok=False)
         self.core(
             "timer",
             "--every",
@@ -824,6 +837,8 @@ class Scenario:
             "--background",
             "--name",
             "TASK027-never-fires",
+            "--log-file",
+            str(log),
         )
         records = read_workers(self.target, "timers")
         assert len(records) == 1 and records[0]["status"] == "running"

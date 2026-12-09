@@ -41,6 +41,25 @@ _CLI_REASONS = {
     "Claude home cannot be identified",
     "Claude home must contain an absolute path",
     "relative Claude home is not supported",
+    "worker did not initialize within timeout",
+    "worker exited before initialization",
+    "published worker could not be verified",
+    "equivalent worker is initializing",
+    "timer runtime ownership is unverified",
+    "worker bootstrap no longer matches its runtime",
+    "worker runtime ownership is unverified",
+    "worker lacks exact captured enrollment",
+    "ownership changed during worker initialization",
+    "worker enrollment changed during initialization",
+    "trigger registration was removed or its owner changed",
+    "trigger registration became unverified",
+    "trigger owner is unverified",
+    "required activation binding is missing",
+    "exact activation is not verified current",
+    "operating system operation failed",
+    "trigger session remained confirmed unavailable",
+    "trigger harness is unsupported",
+    "trigger availability probe is unsupported",
 }
 _CLI_STATUSES = {"accepted", "unavailable", "unsupported", "deferred", "uncertain"}
 _CLI_TRANSPORTS = {"native", "tmux", "none"}
@@ -51,6 +70,23 @@ _CLI_ERROR_CODES = {
     "invalid_registration",
     "lock_timeout",
     "uncertain_snapshot",
+    "worker_start_failed",
+    "worker_start_timeout",
+    "worker_busy",
+    "owner_changed",
+    "invalid_worker",
+    "session_unavailable",
+    "unsupported",
+    "operation_failed",
+}
+_TIMER_LOG_STATUSES = {
+    "missing",
+    "empty",
+    "unknown",
+    "invalid",
+    "oversize",
+    "unavailable",
+    "error-found",
 }
 _MCP_HEADER = "New MCP server found in this project: git-harness"
 _MCP_FOOTER = "Enter to confirm · Esc to cancel"
@@ -274,6 +310,9 @@ def closed_text_facts(observation):
         ("cli_error_code", _CLI_ERROR_CODES),
         ("cli_check_status", {"idle", "busy", "waiting", "offline", "unknown"}),
         ("cli_check_available", {"true", "false", "unknown"}),
+        ("timer_child_log_status", _TIMER_LOG_STATUSES),
+        ("timer_child_error_code", _CLI_ERROR_CODES),
+        ("timer_child_reason", _CLI_REASONS),
         (
             "channel_capture_status",
             {"missing", "empty", "invalid", "duplicate", "tag-found", "unavailable"},
@@ -422,6 +461,44 @@ def observe(state, **values):
         return
     with suppress(Exception):
         state.setdefault("failure_observation", {}).update(values)
+
+
+def timer_failure_facts(path):
+    """One known private timer log; retain only existing fixed CLI errors."""
+    facts = dict(
+        timer_child_log_status="unavailable", timer_child_error_code=None, timer_child_reason=None
+    )
+    try:
+        descriptor = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_NOFOLLOW)
+        try:
+            info = os.fstat(descriptor)
+            if not stat.S_ISREG(info.st_mode):
+                facts["timer_child_log_status"] = "invalid"
+                return facts
+            if info.st_size > 65536:
+                facts["timer_child_log_status"] = "oversize"
+                return facts
+            raw = os.pread(descriptor, info.st_size, 0)
+            if len(raw) != info.st_size:
+                facts["timer_child_log_status"] = "invalid"
+                return facts
+        finally:
+            os.close(descriptor)
+        if not raw:
+            facts["timer_child_log_status"] = "empty"
+            return facts
+        values = _cli_text(subprocess.CompletedProcess([], 1, "", raw.decode("utf-8")), "")
+        code = values.get("cli_error_code")
+        facts["timer_child_log_status"] = "error-found" if code is not None else "unknown"
+        if code is not None:
+            facts["timer_child_error_code"] = code
+            facts["timer_child_reason"] = values.get("cli_reason")
+        return facts
+    except FileNotFoundError:
+        facts["timer_child_log_status"] = "missing"
+        return facts
+    except (OSError, ValueError, TypeError):
+        return facts
 
 
 def channel_failure_facts(path):
