@@ -539,8 +539,9 @@ class Scenario:
             raise AssertionError("actual Core result differs from bounded oracle")
         return result
 
-    def wait_ready(self, native):
-        """Observe readiness of the captured runtime, never reselect a successor."""
+    def wait_ready(self, native, *, expected_status="idle"):
+        """Observe the required state of the captured runtime, never a successor."""
+        assert expected_status in {"idle", "busy"}
         descriptor = self.report["original_descriptor"]
 
         def same_runtime():
@@ -574,7 +575,7 @@ class Scenario:
                 assert result.returncode == 3 and status == "offline"
             else:
                 assert result.returncode == 0 and status in {"idle", "busy", "waiting"}
-            return available is True and status == "idle"
+            return available is True and status == expected_status
 
         self.wait(ready)
 
@@ -990,8 +991,7 @@ class Scenario:
             self.start_timer()
             self.core("message", TEXT, "--from", str(TARGET), expected=5)
             self.wait(lambda: self.output.joinpath("main-held").exists())
-            check = json.loads(self.core("check", "--json").stdout)
-            assert check["available"] is True and check["status"] == "busy"
+            self.wait_ready(native, expected_status="busy")
             self.core("message", BUSY, expected=3)
             self.report["history"]["baseline_native"] = self.transcript("held-user")
             baseline_sync = self.core("sync", "--json", expected=None)
@@ -999,9 +999,7 @@ class Scenario:
             self.canonical("before_reply")
             self.output.joinpath("release-main").touch()
             self.wait(self.reply_rendered)
-            self.wait(
-                lambda: json.loads(self.core("check", "--json").stdout).get("status") == "idle"
-            )
+            self.wait_ready(native)
             self.report["history"]["reply_native"] = self.transcript("reply-unsynced")
             self.canonical("before_exit_unsynced")
             timer = self.report["timer"]
