@@ -764,10 +764,10 @@ def test_output_renderer_query_replies_cannot_echo_into_current_frame(monkeypatc
         0,
         controller.termios.OPOST | controller.termios.ONLCR,
         0,
-        controller.termios.ECHO | controller.termios.ECHONL | 1,
+        controller.termios.ECHO | controller.termios.ECHONL | controller.termios.ICANON | 1,
         0,
         0,
-        [],
+        [1] * controller.termios.NCCS,
     ]
     original_open, original_close = os.open, os.close
 
@@ -792,14 +792,17 @@ def test_output_renderer_query_replies_cannot_echo_into_current_frame(monkeypatc
 
     def get_attributes(fd):
         assert fd == 9001
-        return attributes.copy()
+        return [*attributes[:6], attributes[6].copy()]
 
     def set_attributes(fd, when, value):
         assert fd == 9001 and when == controller.termios.TCSANOW
         assert value[3] == 1
         assert value[1] == attributes[1] & ~controller.termios.OPOST
         assert value[0] == attributes[0] and value[2] == attributes[2]
-        assert value[4:] == attributes[4:]
+        assert value[4:6] == attributes[4:6]
+        expected = attributes[6].copy()
+        expected[controller.termios.VMIN] = expected[controller.termios.VTIME] = 0
+        assert value[6] == expected
         calls.append(("echo-disabled", fd))
 
     monkeypatch.setattr(controller.Renderer, "tmux", tmux)
@@ -810,22 +813,25 @@ def test_output_renderer_query_replies_cannot_echo_into_current_frame(monkeypatc
     renderer = controller.Renderer({"PATH": "/no-tools"})
     try:
         assert renderer.writer == 9002
+        assert renderer.reader == 9001
+        assert ("open-tty", os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK) in calls
         assert calls.index(("echo-disabled", 9001)) < calls.index(
             ("open-fifo", os.O_WRONLY | os.O_NONBLOCK)
         )
-        assert ("close", 9001) in calls
+        assert ("close", 9001) not in calls
         assert calls[0][1][-1].startswith("exec /bin/cat ")
     finally:
         renderer.close()
     assert ("close", 9002) in calls
-    assert calls[-2][1] == ("kill-server",)
+    assert ("close", 9001) in calls
+    assert calls[-3][1] == ("kill-server",)
 
 
 def test_current_plain_pty_is_separate_from_cat_only_renderer(monkeypatch, tmp_path):
     calls = []
     renderer = SimpleNamespace(
         feed=lambda raw: calls.append(("display-only", raw)),
-        cursor=lambda: (4, 6),
+        cursor_reports=lambda: (b"\x1b[7;5R",),
     )
 
     def create_renderer(environment):
@@ -844,7 +850,12 @@ def test_current_plain_pty_is_separate_from_cat_only_renderer(monkeypatch, tmp_p
     monkeypatch.setattr(controller.fcntl, "ioctl", lambda *args: None)
     monkeypatch.setattr(controller.select, "select", lambda *args: ([55], [], []))
     monkeypatch.setattr(os, "read", lambda fd, size: b"native output\x1b[6n")
-    monkeypatch.setattr(os, "write", lambda fd, raw: calls.append(("native-input", fd, raw)))
+
+    def write(fd, raw):
+        calls.append(("native-input", fd, raw))
+        return len(raw)
+
+    monkeypatch.setattr(os, "write", write)
     monkeypatch.setattr(os, "waitpid", lambda *args: (0, 0))
     view = controller.View(["/never-executed"], {"PATH": "/no-tools"}, tmp_path)
     assert calls[:2] == [("renderer", {"PATH": "/no-tools"}), ("native-pty",)]
@@ -858,6 +869,162 @@ def test_current_plain_pty_is_separate_from_cat_only_renderer(monkeypatch, tmp_p
     with pytest.raises(ValueError, match="unexpected fixture terminal input"):
         view.write(b"unapproved payload")
     assert calls == before
+
+
+def renderer_with_reads(monkeypatch, chunks):
+    renderer = controller.Renderer.__new__(controller.Renderer)
+    renderer.reader, renderer.report_pending = 9001, b""
+    chunks = iter(chunks)
+
+    def read(fd, maximum):
+        assert fd == 9001 and maximum == 65536
+        value = next(chunks)
+        if isinstance(value, Exception):
+            raise value
+        return value
+
+    monkeypatch.setattr(os, "read", read)
+    return renderer
+
+
+def test_renderer_preserves_multiple_query_time_reports_and_ignores_other_replies(monkeypatch):
+    renderer = renderer_with_reads(
+        monkeypatch,
+        [b"\x1b[?2026;1$y\x1b[?1;2c\x1b[?4;5R\x1b[1;3R\x1b[10;21R"],
+    )
+    assert renderer.cursor_reports() == (b"\x1b[1;3R", b"\x1b[10;21R")
+    assert renderer.report_pending == b""
+
+
+def test_renderer_retains_fragmented_report_across_not_ready_reads(monkeypatch):
+    renderer = renderer_with_reads(
+        monkeypatch, [BlockingIOError(), b"\x1b", b"[1;", BlockingIOError(), b"3", b"R"]
+    )
+    for _ in range(5):
+        assert renderer.cursor_reports() == ()
+        assert len(renderer.report_pending) <= 9
+    assert renderer.cursor_reports() == (b"\x1b[1;3R",)
+    assert renderer.report_pending == b""
+
+
+@pytest.mark.parametrize("reply", [b"\x1b[0;1R", b"\x1b[41;1R", b"\x1b[1;121R", b"\x1b[999;2R"])
+def test_renderer_rejects_report_outside_existing_fixed_geometry(monkeypatch, reply):
+    renderer = renderer_with_reads(monkeypatch, [reply])
+    with pytest.raises(ValueError, match="outside fixed geometry"):
+        renderer.cursor_reports()
+
+
+def test_pump_drains_delayed_query_report_without_new_native_output(monkeypatch):
+    view = controller.View.__new__(controller.View)
+    view.master, view.output, view.answered_dsr, view.status = 55, bytearray(b"AB\x1b[6n"), 0, 0
+    view.renderer = SimpleNamespace(cursor_reports=lambda: (b"\x1b[1;3R",))
+    monkeypatch.setattr(controller.select, "select", lambda *args: ([], [], []))
+    writes = []
+
+    def write(fd, raw):
+        writes.append((fd, raw))
+        return len(raw)
+
+    monkeypatch.setattr(os, "write", write)
+    view.pump()
+    assert writes == [(55, b"\x1b[1;3R")] and view.answered_dsr == 1
+
+
+def test_pump_uses_query_time_report_after_later_movement_in_same_native_chunk(monkeypatch):
+    chunk = b"\x1b[2J\x1b[HAB\x1b[6n\x1b[10;20HZ"
+    view = controller.View.__new__(controller.View)
+    view.master, view.output, view.answered_dsr, view.status = 55, bytearray(), 0, 0
+    displayed, writes = [], []
+    view.renderer = SimpleNamespace(
+        feed=displayed.append,
+        cursor_reports=lambda: (b"\x1b[1;3R",),
+        cursor=lambda: pytest.fail("post-chunk cursor must not be queried"),
+    )
+    monkeypatch.setattr(controller.select, "select", lambda *args: ([55], [], []))
+    monkeypatch.setattr(os, "read", lambda fd, maximum: chunk)
+
+    def write(fd, raw):
+        writes.append((fd, raw))
+        return len(raw)
+
+    monkeypatch.setattr(os, "write", write)
+    view.pump()
+    assert displayed == [chunk] and writes == [(55, b"\x1b[1;3R")]
+    assert view.answered_dsr == 1
+
+
+def test_pump_never_forwards_more_reports_than_original_queries(monkeypatch):
+    view = controller.View.__new__(controller.View)
+    view.master, view.output, view.answered_dsr, view.status = 55, bytearray(), 0, 0
+    view.renderer = SimpleNamespace(cursor_reports=lambda: (b"\x1b[1;3R",))
+    monkeypatch.setattr(controller.select, "select", lambda *args: ([], [], []))
+    monkeypatch.setattr(os, "write", lambda *args: pytest.fail("unsolicited Native input"))
+    with pytest.raises(ValueError, match="no original query"):
+        view.pump()
+    assert view.answered_dsr == 0
+
+
+def test_pump_handles_original_query_split_across_native_chunks(monkeypatch):
+    view = controller.View.__new__(controller.View)
+    view.master, view.output, view.answered_dsr, view.status = 55, bytearray(), 0, 0
+    chunks = iter([b"AB\x1b[", b"6n"])
+    reports = iter([(), (b"\x1b[1;3R",)])
+    displayed, writes = [], []
+    view.renderer = SimpleNamespace(feed=displayed.append, cursor_reports=lambda: next(reports))
+    monkeypatch.setattr(controller.select, "select", lambda *args: ([55], [], []))
+    monkeypatch.setattr(os, "read", lambda *args: next(chunks))
+
+    def write(fd, raw):
+        writes.append(raw)
+        return len(raw)
+
+    monkeypatch.setattr(os, "write", write)
+    view.pump()
+    assert writes == [] and view.answered_dsr == 0
+    view.pump()
+    assert displayed == [b"AB\x1b[", b"6n"]
+    assert writes == [b"\x1b[1;3R"] and view.answered_dsr == 1
+
+
+def test_pump_relays_multiple_original_query_reports_once_in_order(monkeypatch):
+    view = controller.View.__new__(controller.View)
+    view.master, view.output, view.answered_dsr, view.status = (
+        55,
+        bytearray(b"AB\x1b[6n\x1b[10;20HZ\x1b[6n"),
+        0,
+        0,
+    )
+    reports = iter([(b"\x1b[1;3R", b"\x1b[10;21R"), ()])
+    view.renderer = SimpleNamespace(cursor_reports=lambda: next(reports))
+    monkeypatch.setattr(controller.select, "select", lambda *args: ([], [], []))
+    writes = []
+
+    def write(fd, raw):
+        writes.append(raw)
+        return len(raw)
+
+    monkeypatch.setattr(os, "write", write)
+    view.pump()
+    view.pump()
+    assert writes == [b"\x1b[1;3R", b"\x1b[10;21R"] and view.answered_dsr == 2
+
+
+def test_renderer_closes_private_input_even_if_writer_close_fails(monkeypatch):
+    renderer = controller.Renderer.__new__(controller.Renderer)
+    calls = []
+    renderer.reader, renderer.writer = 9001, 9002
+    renderer.tmux = lambda *args: calls.append(args)
+    renderer.temporary = SimpleNamespace(cleanup=lambda: calls.append("cleanup"))
+
+    def close(fd):
+        calls.append(fd)
+        if fd == 9002:
+            raise OSError("writer closed")
+
+    monkeypatch.setattr(os, "close", close)
+    with pytest.raises(OSError, match="writer closed"):
+        renderer.close()
+    assert calls == [("kill-server",), 9002, 9001, "cleanup"]
 
 
 def automatic_fixture():

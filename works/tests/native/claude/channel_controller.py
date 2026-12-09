@@ -219,11 +219,14 @@ class View:
             if len(self.output) > 2 * 1024 * 1024:
                 raise ValueError("finite terminal output bound exceeded")
             self.renderer.feed(raw)
-            count = self.output.count(b"\x1b[6n")
-            while self.answered_dsr < count:
-                x, y = self.renderer.cursor()
-                os.write(self.master, f"\x1b[{y + 1};{x + 1}R".encode())
-                self.answered_dsr += 1
+        # tmux recorded each position when it consumed the original query. Its
+        # FIFO may finish later than this read, so drain on every existing pump.
+        for reply in self.renderer.cursor_reports():
+            if self.answered_dsr >= self.output.count(b"\x1b[6n"):
+                raise ValueError("renderer cursor report has no original query")
+            if os.write(self.master, reply) != len(reply):
+                raise ValueError("renderer cursor reply write is incomplete")
+            self.answered_dsr += 1
         if self.status is None:
             waited, status = os.waitpid(self.pid, os.WNOHANG)
             if waited:
@@ -296,23 +299,27 @@ class Renderer:
         # This is the output-only cat pane, created before Native's own PTY.
         # Device-query replies otherwise echo into the rendered current frame.
         tty = self.tmux("display-message", "-p", "-t", "render", "#{pane_tty}").strip()
-        descriptor = os.open(tty, os.O_RDWR | os.O_NOCTTY)
+        descriptor = os.open(tty, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
         try:
             attributes = termios.tcgetattr(descriptor)
             # Native's PTY already processed output; relay its bytes unchanged.
             attributes[1] &= ~termios.OPOST
-            attributes[3] &= ~(termios.ECHO | termios.ECHONL)
+            attributes[3] &= ~(termios.ECHO | termios.ECHONL | termios.ICANON)
+            attributes[6][termios.VMIN] = 0
+            attributes[6][termios.VTIME] = 0
             termios.tcsetattr(descriptor, termios.TCSANOW, attributes)
-        finally:
+            while True:
+                try:
+                    self.writer = os.open(self.fifo, os.O_WRONLY | os.O_NONBLOCK)
+                    break
+                except OSError as error:
+                    if error.errno != errno.ENXIO:
+                        raise
+                    time.sleep(0.02)
+        except BaseException:
             os.close(descriptor)
-        while True:
-            try:
-                self.writer = os.open(self.fifo, os.O_WRONLY | os.O_NONBLOCK)
-                break
-            except OSError as error:
-                if error.errno != errno.ENXIO:
-                    raise
-                time.sleep(0.02)
+            raise
+        self.reader, self.report_pending = descriptor, b""
 
     def tmux(self, *arguments, create=False):
         # A renderer child can retain inherited descriptors after the client
@@ -352,12 +359,36 @@ class Renderer:
             raise ValueError("renderer cursor outside fixed geometry")
         return x, y
 
+    def cursor_reports(self):
+        """Read only tmux's cursor replies from this otherwise unused PTY input."""
+        try:
+            raw = os.read(self.reader, 65536)
+        except BlockingIOError:
+            return ()
+        data = self.report_pending + raw
+        replies = []
+        for match in re.finditer(rb"\x1b\[([0-9]{1,3});([0-9]{1,3})R", data):
+            row, column = map(int, match.groups())
+            if not (1 <= row <= 40 and 1 <= column <= 120):
+                raise ValueError("renderer cursor report outside fixed geometry")
+            replies.append(match.group())
+        # Retain only an unfinished cursor report, never unrelated mode/device
+        # reports. The fixed geometry needs at most three digits per coordinate.
+        tail = re.search(rb"(?:\x1b\[[0-9]{0,3}(?:;[0-9]{0,3})?|\x1b)$", data)
+        self.report_pending = tail.group() if tail else b""
+        return tuple(replies)
+
     def close(self):
         try:
             self.tmux("kill-server")
         finally:
-            os.close(self.writer)
-            self.temporary.cleanup()
+            try:
+                os.close(self.writer)
+            finally:
+                try:
+                    os.close(self.reader)
+                finally:
+                    self.temporary.cleanup()
 
 
 class Scenario:
