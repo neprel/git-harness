@@ -1,0 +1,42 @@
+.............................................F.......................... [ 27%]
+........................................................................ [ 54%]
+........................................................................ [ 81%]
+.................................................                        [100%]
+=================================== FAILURES ===================================
+_ test_closed_http_failure_facts_survive_existing_json_and_stdout_without_request_data _
+
+tmp_path = PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4012/test_closed_http_failure_facts0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1025a8ad0>
+
+    def test_closed_http_failure_facts_survive_existing_json_and_stdout_without_request_data(
+        tmp_path, monkeypatch
+    ):
+        from tests.support.native_isolation import record_failure
+        from tests.unit.test_claude_failure_stdout import emit
+    
+        ca, cert, key = tls.certificates(tmp_path)
+        with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+            assert tls_request(server, ca, "GET", fixture.SETTINGS_PATH) == (404, {})
+            for _ in range(2):
+                assert tls_request(server, ca, "GET", "/unknown?secret=QUERY_SECRET")[0] == 404
+            observation = fixture.failure_facts(server)
+            assert observation["channel_http_settings_absent"] == 1
+            assert observation["channel_http_main"] == observation["channel_http_title"] == 0
+            expected = fixture.REJECTION_CODES.index("unexpected_get") + 1
+            assert (
+                observation["channel_http_reject_1"] == observation["channel_http_reject_2"] == expected
+            )
+            report = {"result": "failed", "controller": {"failure_observation": observation}}
+            raw = record_failure(tmp_path / "private", "claude-channels", report)
+>           assert raw["observation"] == observation
+E           AssertionError: assert {'channel_htt...ello': 0, ...} == {'channel_htt...ello': 0, ...}
+E             
+E             Omitting 15 identical items, use -vv to show
+E             Right contains 2 more items:
+E             {'channel_http_reject_1': 10, 'channel_http_reject_2': 10}
+E             Use -v to get more diff
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_channel_native_suite.py:473: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_claude_channel_native_suite.py::test_closed_http_failure_facts_survive_existing_json_and_stdout_without_request_data
+1 failed, 264 passed in 19.53s

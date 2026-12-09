@@ -1,0 +1,13 @@
+# Authorized idempotent reads and closed failure evidence — final local checkpoint
+
+Result: final full ordinary5337P/18Native deselected/77warnings120.88s; totalcoverage90.99%, branch85.77722946774762%, sanitized CI-summary5337tests0failures/errors/skips. Focused revised265P11.39s; fullfinal covers exact source after lint-only explicit zip(strict=False). Ruff/check/format345, requirements, Nativecollection18(noexecution), whitespace passed. All439disk hashes remain tested.
+
+Exact eight existing paths in source-freeze-paths.json. Known GET/HEAD repeat reads now retain fixed response/validation and counts without artificial frequency refusal. Includes expected settings404; no new endpoint/host/query/method or response. Original Main/title1, EVAL4, eventACK16/metricsACK2, malformed/unknown/foreign refusals and actual ownership/history/quota assertions remain. Existing endpoint tests verify repeated reads, correctabsence and unchanged invalid refusals; syntheticmodel requests are not increased.
+
+Existing failure export gains ONLY first4closedrejectIDs and finite per-kindcounts (no paths/queries/bodies/headers/rawcodes), and precedingMetadataUnknown knownfileID/line via the existing channel_server diagnostic catch. Only productsourcechange is two diagnostic scalars using existing exception traceback; no new metadata/process/file/time query and no guards/budgets/retries changed. Existing stderrtag/closed publicprojection extended, exact legacytags accepted. Fixed codecatalog is in channel_fixture.REJECTION_CODES;0 means unknown. Count bound is observational export bound, not operational request cap.
+
+Initial focused1F264P19.53s preserved: new digit-slot key names were correctly dropped by existing [a-z_] projection. Corrected new names to first/second/third/fourth; did not loosen projection. Revised265P; allfullfinal5337P. Initial lint/import/format issues corrected before final freeze. Raw logs/XML retained.
+
+439sourcec3ea7dcc466da54e9688ce51b2d5354361341ba543d246b3940665fbe077ce46, exact8pathinventorycfddf8158954b0527089b0fe97af36c5e7d60d36eeca0b02f8506190860c1ccd, patchc412685649463af5ae64483badd8a1de70c589875b10a80ddcfe9c6bcdb3b310. Productresources112count retained; rootLICENSE unchanged,indexempty. No newNative/CI/watch/push/publication/fleet/workflow/dependency/option/matrix.
+
+This corrects authorized concrete fixture fragility and diagnostic gaps; it does NOT prove the historical48248178066 failure used that endpoint or that this resolves its unknown metadata publication guard. Both hostedcycle/logretention pass scopes remain. Taskwork; request exact8path source-only indexwindow, then independent exact-source review before further native/hosted coordination. See REVIEW/checks/source/rawportable artifacts.

@@ -1,0 +1,62 @@
+{
+  "source_manifest_sha256": "c3ea7dcc466da54e9688ce51b2d5354361341ba543d246b3940665fbe077ce46",
+  "source_freeze_paths_sha256": "cfddf8158954b0527089b0fe97af36c5e7d60d36eeca0b02f8506190860c1ccd",
+  "patch_sha256": "c412685649463af5ae64483badd8a1de70c589875b10a80ddcfe9c6bcdb3b310",
+  "source_files_git_and_disk_pending_commit": 439,
+  "changed_paths": [
+    "works/scripts/run_native.py",
+    "works/src/git_harness/harnesses/claude/channel_server.py",
+    "works/tests/native/claude/channel_capsule.py",
+    "works/tests/native/claude/channel_fixture.py",
+    "works/tests/native/claude/failure_projection.py",
+    "works/tests/unit/test_claude_channel_failure_capture.py",
+    "works/tests/unit/test_claude_channel_failure_frames.py",
+    "works/tests/unit/test_claude_channel_native_suite.py"
+  ],
+  "product_resources": 112,
+  "focused_initial": {
+    "passed": 264,
+    "failed": 1,
+    "seconds": 19.53,
+    "finding": "New numeric-slot names rejected by existing closed projection; changed only new key names to words, not parser regex."
+  },
+  "focused_final": {
+    "passed": 265,
+    "seconds": 11.39,
+    "scope": "Before explicit lint-only zip(strict=False) annotation; full final covers exact freeze."
+  },
+  "portable": {
+    "passed": 5337,
+    "failed": 0,
+    "native_deselected": 18,
+    "warnings": 77,
+    "seconds": 120.88,
+    "total_coverage": 90.99,
+    "exit": 0
+  },
+  "ci_summary": {
+    "tests": 5337,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.77722946774762,
+    "commit": "local"
+  },
+  "ruff_check": 0,
+  "ruff_format": {
+    "files": 345,
+    "exit": 0
+  },
+  "requirements": 0,
+  "native_collection": {
+    "selected": 18,
+    "deselected": 5337,
+    "seconds": 0.58,
+    "executed": 0
+  },
+  "whitespace": 0,
+  "index": [],
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "native_ci_push_watch_actions": false,
+  "historical_cause": "UNPROVED; fixture fragility and closed-diagnostic gap corrected within manager authorization."
+}

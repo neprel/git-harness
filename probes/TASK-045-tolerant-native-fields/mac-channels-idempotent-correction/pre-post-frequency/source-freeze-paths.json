@@ -1,0 +1,10 @@
+[
+  "works/scripts/run_native.py",
+  "works/src/git_harness/harnesses/claude/channel_server.py",
+  "works/tests/native/claude/channel_capsule.py",
+  "works/tests/native/claude/channel_fixture.py",
+  "works/tests/native/claude/failure_projection.py",
+  "works/tests/unit/test_claude_channel_failure_capture.py",
+  "works/tests/unit/test_claude_channel_failure_frames.py",
+  "works/tests/unit/test_claude_channel_native_suite.py"
+]

@@ -1,0 +1,10 @@
+{
+  "command": "gh run watch48248178066 --exit-status",
+  "exit": 1,
+  "finished": true,
+  "active_watch": false,
+  "actual_failed_job": 148111771343,
+  "actual_failed_step": 5,
+  "actual_failing_case": "tests/native/test_claude.py::test_channels_existing_tui",
+  "not_runner_timeout_or_cancellation": true
+}

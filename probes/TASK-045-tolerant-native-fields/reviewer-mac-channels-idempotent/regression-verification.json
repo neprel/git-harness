@@ -1,0 +1,11 @@
+{
+  "worker_original_portable": 5344,
+  "independent_focused": 233,
+  "all_zero_failure_error_skip": true,
+  "branch_coverage": 85.77722946774762,
+  "cycle_export_function_ast_unchanged": true,
+  "original_cycle_controller_channel_controller_activation_binding_metadata_bytes_unchanged": true,
+  "source_files_rechecked": 439,
+  "reviewer_native_full_suite_runs": 0,
+  "initial_selection_error": "two nonexistent filenames in initial invocation; no tests executed; preserved initial-file-selection.log/XML then corrected to discovered existing paths"
+}

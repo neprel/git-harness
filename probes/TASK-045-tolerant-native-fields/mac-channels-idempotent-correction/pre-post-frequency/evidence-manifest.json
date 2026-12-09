@@ -1,0 +1,74 @@
+{
+  "probes/TASK-045-tolerant-native-fields/mac-channels-idempotent-correction/RESULTS.md": {
+    "bytes": 2759,
+    "sha256": "45ec09338919d196f503b9ff7bd5bd9fb12239e5dd6d04c0a6f3fb5fedf7334c"
+  },
+  "probes/TASK-045-tolerant-native-fields/mac-channels-idempotent-correction/REVIEW.md": {
+    "bytes": 4904,
+    "sha256": "356095a539380ef25a6c5906ffd0ba685155c0dfd0cc240b6a4678b13eba0527"
+  },
+  "probes/TASK-045-tolerant-native-fields/mac-channels-idempotent-correction/checks.json": {
+    "bytes": 2052,
+    "sha256": "0c477860732c9628b86e2b4320d76f4799afcf93a14652e9b0807c0af3a689a7"
+  },
+  "probes/TASK-045-tolerant-native-fields/mac-channels-idempotent-correction/coverage.json": {
+    "bytes": 1208947,
+    "sha256": "b47513f8077c69ccc8d31aeef2b07980f808a1d52a50eeab848d7a8fb3610456"
+  },
+  "probes/TASK-045-tolerant-native-fields/mac-channels-idempotent-correction/focused-final.log": {
+    "bytes": 341,
+    "sha256": "a4469ec1cdeaa23d138ec02f18fb261d5cd07739e199a204a09a4d8a6896ac73"
+  },
+  "probes/TASK-045-tolerant-native-fields/mac-channels-idempotent-correction/focused-final.xml": {
+    "bytes": 46158,
+    "sha256": "5fac5b5fbffb2279016f6fbc1c0a6c77bfaf5776dc706c49c096c9dc1211a556"
+  },
+  "probes/TASK-045-tolerant-native-fields/mac-channels-idempotent-correction/focused-initial.log": {
+    "bytes": 2658,
+    "sha256": "843cfccd5973ddda1be03f99bdb13662f9136dfe0c9dd78ce5c00aba648f1487"
+  },
+  "probes/TASK-045-tolerant-native-fields/mac-channels-idempotent-correction/focused-initial.xml": {
+    "bytes": 48395,
+    "sha256": "024aa71d9d00cb424378043dfdfc78695affdddbd43c7b64af90c253ebae908a"
+  },
+  "probes/TASK-045-tolerant-native-fields/mac-channels-idempotent-correction/native-selection.log": {
+    "bytes": 1382,
+    "sha256": "5fcd771e1894f16ecd0c8de08bbce221f75f33671d0885f8b1eb13e4361ab679"
+  },
+  "probes/TASK-045-tolerant-native-fields/mac-channels-idempotent-correction/portable-summary.json": {
+    "bytes": 129,
+    "sha256": "be1b79f00fcf61ef345d03ee99a871a6bc9d6f26bbd9725da74ef19de7b323a1"
+  },
+  "probes/TASK-045-tolerant-native-fields/mac-channels-idempotent-correction/portable.log": {
+    "bytes": 68699,
+    "sha256": "485e3b76b7c3aeabe299320fd0be453d207fb71bd291c567952404e927f4eed6"
+  },
+  "probes/TASK-045-tolerant-native-fields/mac-channels-idempotent-correction/portable.xml": {
+    "bytes": 799114,
+    "sha256": "ddccca274a3824527fc8be6cf81eeab2f12774699903131a383b4750b4959a45"
+  },
+  "probes/TASK-045-tolerant-native-fields/mac-channels-idempotent-correction/requirements.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "probes/TASK-045-tolerant-native-fields/mac-channels-idempotent-correction/ruff-check.log": {
+    "bytes": 19,
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "probes/TASK-045-tolerant-native-fields/mac-channels-idempotent-correction/ruff-format.log": {
+    "bytes": 28,
+    "sha256": "b40f1e967eb74e3fa70c9cb281e42a928c81b1afa41d2231388b968e892afa10"
+  },
+  "probes/TASK-045-tolerant-native-fields/mac-channels-idempotent-correction/source-freeze-paths.json": {
+    "bytes": 430,
+    "sha256": "cfddf8158954b0527089b0fe97af36c5e7d60d36eeca0b02f8506190860c1ccd"
+  },
+  "probes/TASK-045-tolerant-native-fields/mac-channels-idempotent-correction/source.json": {
+    "bytes": 52851,
+    "sha256": "c3ea7dcc466da54e9688ce51b2d5354361341ba543d246b3940665fbe077ce46"
+  },
+  "probes/TASK-045-tolerant-native-fields/mac-channels-idempotent-correction/source.patch": {
+    "bytes": 21478,
+    "sha256": "c412685649463af5ae64483badd8a1de70c589875b10a80ddcfe9c6bcdb3b310"
+  }
+}

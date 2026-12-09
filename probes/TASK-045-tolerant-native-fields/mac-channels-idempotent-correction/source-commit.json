@@ -1,0 +1,22 @@
+{
+  "commit": "7659064fd5fc0fa3fd67279630388cecc9ad2650",
+  "parent": "5237c493ef2f96a5d9fdd3f6c5aecf631d4a3de3",
+  "paths": [
+    "works/scripts/run_native.py",
+    "works/src/git_harness/harnesses/claude/channel_server.py",
+    "works/tests/native/claude/channel_capsule.py",
+    "works/tests/native/claude/channel_fixture.py",
+    "works/tests/native/claude/failure_projection.py",
+    "works/tests/unit/test_claude_channel_failure_capture.py",
+    "works/tests/unit/test_claude_channel_failure_frames.py",
+    "works/tests/unit/test_claude_channel_native_suite.py"
+  ],
+  "source_manifest_sha256": "6aebaaf787255ddbcecb43dffd88eebf25ec215d4d33e8290ae774d0b52733fe",
+  "source_freeze_paths_sha256": "cfddf8158954b0527089b0fe97af36c5e7d60d36eeca0b02f8506190860c1ccd",
+  "source_files_verified_git_and_disk": 439,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index": [],
+  "index_window": "Released after verified exact8path source-only commit",
+  "native_ci_push": "None; hold source/Native/push/CI pending independent exact review",
+  "historical_cause": "UNPROVED"
+}

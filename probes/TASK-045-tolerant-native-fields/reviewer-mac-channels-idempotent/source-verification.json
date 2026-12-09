@@ -1,0 +1,16 @@
+{
+  "commit": "7659064fd5fc0fa3fd67279630388cecc9ad2650",
+  "git_disk_files": 439,
+  "changed_paths": [
+    "works/scripts/run_native.py",
+    "works/src/git_harness/harnesses/claude/channel_server.py",
+    "works/tests/native/claude/channel_capsule.py",
+    "works/tests/native/claude/channel_fixture.py",
+    "works/tests/native/claude/failure_projection.py",
+    "works/tests/unit/test_claude_channel_failure_capture.py",
+    "works/tests/unit/test_claude_channel_failure_frames.py",
+    "works/tests/unit/test_claude_channel_native_suite.py"
+  ],
+  "product_change": "channel_server failure diagnostics scalars only; productresources112",
+  "license_preserved": true
+}

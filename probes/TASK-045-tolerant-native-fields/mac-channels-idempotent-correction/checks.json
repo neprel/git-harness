@@ -1,0 +1,56 @@
+{
+  "source_manifest_sha256": "6aebaaf787255ddbcecb43dffd88eebf25ec215d4d33e8290ae774d0b52733fe",
+  "source_freeze_paths_sha256": "cfddf8158954b0527089b0fe97af36c5e7d60d36eeca0b02f8506190860c1ccd",
+  "patch_sha256": "39f21358345b74e5d9fa8bbafe36802310d83f6da54c82382698433d1f173646",
+  "source_files": 439,
+  "changed_paths": [
+    "works/scripts/run_native.py",
+    "works/src/git_harness/harnesses/claude/channel_server.py",
+    "works/tests/native/claude/channel_capsule.py",
+    "works/tests/native/claude/channel_fixture.py",
+    "works/tests/native/claude/failure_projection.py",
+    "works/tests/unit/test_claude_channel_failure_capture.py",
+    "works/tests/unit/test_claude_channel_failure_frames.py",
+    "works/tests/unit/test_claude_channel_native_suite.py"
+  ],
+  "product_resource_count": 112,
+  "focused": {
+    "passed": 272,
+    "seconds": 12.52
+  },
+  "portable": {
+    "passed": 5344,
+    "native_deselected": 18,
+    "warnings": 77,
+    "seconds": 122.96,
+    "total_coverage": 90.99,
+    "exit": 0
+  },
+  "ci_summary": {
+    "tests": 5344,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.77722946774762,
+    "commit": "local"
+  },
+  "ruff_check": 0,
+  "ruff_format": {
+    "files": 345,
+    "exit": 0
+  },
+  "requirements": 0,
+  "native_collection": {
+    "selected": 18,
+    "deselected": 5344,
+    "seconds": 0.65,
+    "executed": 0
+  },
+  "whitespace": 0,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index": [],
+  "previous_candidate": "pre-post-frequency/ retains unchanged c3/5337/265 and initial1F264 raw artifacts; superseded after remaining3 service cap clarification.",
+  "scope": "Only model main/title frequency limits1 retained; service frequencycaps None. Existing body/method/host/response validation, model2 overall and all runtime guards/budgets retained.",
+  "native_ci_push_watch_actions": false,
+  "historical_cause": "UNPROVED"
+}

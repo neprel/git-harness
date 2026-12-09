@@ -1,0 +1,82 @@
+{
+  "reports": {
+    "probes/TASK-045-tolerant-native-fields/hosted-review-48244934807/artifacts/macos-native-acceptance-all-1/macos-native-acceptance-claude.json": {
+      "bytes": 842,
+      "sha256": "e59994221527f0e12904d3981be6e93169c95d74fbe91ec67ab205a06b4f4185"
+    },
+    "probes/TASK-045-tolerant-native-fields/hosted-review-48248178066/artifacts/macos-native-acceptance-all-1/macos-native-acceptance-claude.json": {
+      "bytes": 4718,
+      "sha256": "27dedce31af55c28b0dbac98e8195b8aea5bdfb8e7e533496419c3f96d3b4f5e"
+    }
+  },
+  "same_claude_pin": true,
+  "same_node_pin": true,
+  "old_counts": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 0
+  },
+  "new_counts": {
+    "tests": 3,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "exit": 1
+  },
+  "source": {
+    "works/tests/native/claude/channel_controller.py": {
+      "sha256": "968adbeaa00e60d67ae0b37b36a1e9b23799e3bf05332928b7346958426fbebf",
+      "previous_green_current_failed_disk_equal": true
+    },
+    "works/tests/native/claude/channel_capsule.py": {
+      "sha256": "5ce792eaa7cdf921923746cef8b2ce977ffc1c3def66f9644b54ab86e3aee168",
+      "previous_green_current_failed_disk_equal": true
+    },
+    "works/tests/native/claude/channel_fixture.py": {
+      "sha256": "f9e0938017df507b109c9c530e199e24485b01dfe84bcce4da96f5fbbb866241",
+      "previous_green_current_failed_disk_equal": true
+    },
+    "works/tests/native/claude/failure_projection.py": {
+      "sha256": "0e22dec325cfc3403cb338d7631f746e50a317c793b5660b03435e3fdfc37c1c",
+      "previous_green_current_failed_disk_equal": true
+    },
+    "works/tests/support/offline_provider.py": {
+      "sha256": "feec3bd2d16ac79c23b2076e1585d1b6c5d9cc5cb0a3b0e55b344bf7022062a4",
+      "previous_green_current_failed_disk_equal": true
+    },
+    "works/tests/support/native_isolation.py": {
+      "sha256": "bcbdbe7c794a790dae88aa07b270224ea5fbbad738cf3094456056756d761843",
+      "previous_green_current_failed_disk_equal": true
+    },
+    "works/src/git_harness/harnesses/claude/metadata.py": {
+      "sha256": "e713011011bfe108479fd49eadee4444501137a5982d21494c715938ca8d761c",
+      "previous_green_current_failed_disk_equal": true
+    },
+    "works/src/git_harness/harnesses/claude/channel_binding.py": {
+      "sha256": "ce4ff5be9430948436f92c1b737e7b66f2778f9ae9d01c916a2023e6c1566a46",
+      "previous_green_current_failed_disk_equal": true
+    },
+    "works/src/git_harness/harnesses/claude/channel_server.py": {
+      "sha256": "63f943b236d866a2ac0e9cb5fd8c20622743625792361aff576c405284b9f431",
+      "previous_green_current_failed_disk_equal": true
+    },
+    "works/src/git_harness/harnesses/claude/channel.py": {
+      "sha256": "3da6fdf8a0bcf7b2ac09f1ba934bc4fd480a0635aab4d3f3613b091934da52e0",
+      "previous_green_current_failed_disk_equal": true
+    },
+    "works/src/git_harness/activation.py": {
+      "sha256": "261a605c226c36d9f9e88d1fdb202cbaef33f5e665d5eea090fc6a653be71aab",
+      "previous_green_current_failed_disk_equal": true
+    }
+  },
+  "ordinary_controls": {
+    "passed": 6,
+    "seconds": 0.82,
+    "native_executions": 0,
+    "scope": "Existing tests reproduce marker for distinct mock rejection classes, confirm bounded secret-free existing local rejection evidence, approved Darwin absent-token validity and release metadata without version allowlist. Not reproduction of the hosted root cause."
+  },
+  "product_workflow_diff": [],
+  "index": []
+}

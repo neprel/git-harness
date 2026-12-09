@@ -1,0 +1,498 @@
+diff --git a/works/scripts/run_native.py b/works/scripts/run_native.py
+index 23a193f3..42e8a17d 100644
+--- a/works/scripts/run_native.py
++++ b/works/scripts/run_native.py
+@@ -22,6 +22,7 @@ from pathlib import Path
+ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT))
+ 
++from tests.native.claude.channel_fixture import HTTP_FACTS  # noqa: E402
+ from tests.native.claude.failure_projection import closed_text_facts  # noqa: E402
+ from tests.support.native_isolation import (  # noqa: E402
+     FAILURE_REPORT_LIMIT,
+@@ -237,6 +238,8 @@ def emit_claude_failure_facts(facts):
+                     ("channel_failure_site", 10),
+                     ("channel_failure_last_callback", 2),
+                     ("channel_failure_last_type", 8),
++                    ("channel_failure_last_file", 12),
++                    ("channel_failure_last_line", 1_000_000),
+                     ("channel_failure_code", 4),
+                     ("channel_failure_file", 12),
+                     ("channel_failure_line", 1_000_000),
+@@ -257,6 +260,7 @@ def emit_claude_failure_facts(facts):
+                     ("composer_lower_length", 120),
+                     ("native_metadata_error_group", 2),
+                     ("native_metadata_status", 2),
++                    *HTTP_FACTS.items(),
+                 ):
+                     number = observation.get(key)
+                     if key in observation and (
+@@ -271,7 +275,8 @@ def emit_claude_failure_facts(facts):
+                                 "original_timer_exit_status",
+                             }
+                             else 0
+-                            if key
++                            if key in HTTP_FACTS
++                            or key
+                             in {
+                                 "composer_prompt_length",
+                                 "composer_lower_length",
+diff --git a/works/src/git_harness/harnesses/claude/channel_server.py b/works/src/git_harness/harnesses/claude/channel_server.py
+index 55ff4bed..7772dcec 100644
+--- a/works/src/git_harness/harnesses/claude/channel_server.py
++++ b/works/src/git_harness/harnesses/claude/channel_server.py
+@@ -277,6 +277,11 @@ def _failure_details(error):
+ 
+ def _failure(error, phase, site, last_callback=None, last_error=None):
+     """One closed private stderr tag, never MCP output or session authority."""
++    previous = (
++        _failure_details(last_error)
++        if isinstance(last_error, channel.metadata.MetadataUnknown)
++        else {}
++    )
+     print(
+         "git-harness: Claude channel failure "
+         + _dump(
+@@ -286,6 +291,8 @@ def _failure(error, phase, site, last_callback=None, last_error=None):
+                 site=site,
+                 last_callback=last_callback,
+                 last_type=_failure_type(last_error),
++                last_file=previous.get("file"),
++                last_line=previous.get("line"),
+                 **_failure_details(error),
+             )
+         ),
+diff --git a/works/tests/native/claude/channel_capsule.py b/works/tests/native/claude/channel_capsule.py
+index 394a064a..068a7dce 100644
+--- a/works/tests/native/claude/channel_capsule.py
++++ b/works/tests/native/claude/channel_capsule.py
+@@ -263,6 +263,9 @@ def exercise(request, monkeypatch, output, root):
+             finally:
+                 report["http_counts"] = server.counts
+                 report["rejections"] = server.rejections
++                report.setdefault("controller", {}).setdefault("failure_observation", {}).update(
++                    channel_fixture.failure_facts(server)
++                )
+         report["result"] = "passed"
+     except Exception as error:
+         with suppress(Exception):
+diff --git a/works/tests/native/claude/channel_fixture.py b/works/tests/native/claude/channel_fixture.py
+index 7809fd37..730a7b57 100644
+--- a/works/tests/native/claude/channel_fixture.py
++++ b/works/tests/native/claude/channel_fixture.py
+@@ -44,23 +44,67 @@ def scope(root):
+ 
+ LIMITS = {
+     "eval": 4,
+-    "policy": 4,
+-    "head": 2,
+-    "api_hello": 1,
+-    "oauth_hello": 1,
++    "policy": None,
++    "head": None,
++    "api_hello": None,
++    "oauth_hello": None,
+     "event_ack": 16,
+-    "settings_absent": 1,
+-    "metrics_enabled": 1,
++    "settings_absent": None,
++    "metrics_enabled": None,
+     "metrics_ack": 2,
+-    "bootstrap": 2,
+-    "penguin": 7,
+-    "registry": 1,
+-    "registry_urls": 1,
++    "bootstrap": None,
++    "penguin": None,
++    "registry": None,
++    "registry_urls": None,
+     "main": 1,
+     "title": 1,
+ }
+ BODY_LIMIT = 1024 * 1024
+ 
++# Closed diagnostic IDs, not response or admission rules. Never export request text.
++REJECTION_CODES = (
++    "body_limit",
++    "invalid_framing",
++    "invalid_request",
++    "nonlocal_credential",
++    "request_limit",
++    "unknown_endpoint",
++    "busy_observation_deadline",
++    "unexpected_ack_body",
++    "unexpected_eval",
++    "unexpected_get",
++    "unexpected_get_host",
++    "unexpected_head",
++    "unexpected_head_host",
++    "unexpected_host",
++    "unexpected_or_duplicate_model_request",
++    "unexpected_post",
++    "unexpected_startup_query",
++    "event_ack_bound",
++    "metrics_ack_bound",
++)
++HTTP_FACTS = {
++    **{"channel_http_" + kind: 1_000_000 for kind in LIMITS},
++    **{
++        "channel_http_reject_" + slot: len(REJECTION_CODES)
++        for slot in ("first", "second", "third", "fourth")
++    },
++}
++
++
++def failure_facts(server):
++    facts = {"channel_http_" + kind: server.counts[kind] for kind in LIMITS}
++    for slot, code in zip(
++        ("first", "second", "third", "fourth"), server.rejections[:4], strict=False
++    ):
++        facts["channel_http_reject_" + slot] = (
++            REJECTION_CODES.index(code) + 1 if code in REJECTION_CODES else 0
++        )
++    return {
++        key: value if type(value) is int and 0 <= value <= HTTP_FACTS[key] else None
++        for key, value in facts.items()
++    }
++
+ 
+ def classify(body, wire):
+     """Only the exact synthetic turn or known title template can receive a reply."""
+@@ -127,7 +171,8 @@ class Normal(Handler):
+ 
+     def record(self, kind, body=None):
+         with self.server.lock:
+-            if self.server.counts[kind] >= LIMITS[kind]:
++            limit = LIMITS[kind]
++            if limit is not None and self.server.counts[kind] >= limit:
+                 raise ValueError("fixture request bound exceeded")
+             self.server.counts[kind] += 1
+             row = {
+diff --git a/works/tests/native/claude/failure_projection.py b/works/tests/native/claude/failure_projection.py
+index 07c8ae9d..9932f14a 100644
+--- a/works/tests/native/claude/failure_projection.py
++++ b/works/tests/native/claude/failure_projection.py
+@@ -66,6 +66,8 @@ _CHANNEL_SCHEMA = {
+     "site": 10,
+     "last_callback": 2,
+     "last_type": 8,
++    "last_file": 12,
++    "last_line": 1_000_000,
+     "code": 4,
+     "file": 12,
+     "line": 1_000_000,
+@@ -139,6 +141,8 @@ def _channel_tag(line):
+         if type(value) is not dict or set(value) not in (
+             set(_CHANNEL_SCHEMA),
+             set(_CHANNEL_SCHEMA) | {"frames"},
++            set(_CHANNEL_SCHEMA) - {"last_file", "last_line"},
++            (set(_CHANNEL_SCHEMA) - {"last_file", "last_line"}) | {"frames"},
+         ):
+             return None
+         if any(
+diff --git a/works/tests/unit/test_claude_channel_failure_capture.py b/works/tests/unit/test_claude_channel_failure_capture.py
+index 0cf3adc1..60af5358 100644
+--- a/works/tests/unit/test_claude_channel_failure_capture.py
++++ b/works/tests/unit/test_claude_channel_failure_capture.py
+@@ -23,7 +23,18 @@ from tests.support.native_isolation import record_failure
+ from tests.unit.test_claude_failure_stdout import emit, fact
+ 
+ PREFIX = b"git-harness: Claude channel failure "
+-VALUE = dict(phase=4, type=3, site=8, last_callback=2, last_type=2, code=None, file=None, line=None)
++VALUE = dict(
++    phase=4,
++    type=3,
++    site=8,
++    last_callback=2,
++    last_type=2,
++    last_file=None,
++    last_line=None,
++    code=None,
++    file=None,
++    line=None,
++)
+ 
+ 
+ def tag(value=VALUE):
+@@ -62,6 +73,8 @@ def test_runtime_tag_is_closed_and_never_formats_error_or_queries(monkeypatch, c
+         site=7,
+         last_callback=2,
+         last_type=2,
++        last_file=None,
++        last_line=None,
+         code=None,
+         file=None,
+         line=None,
+diff --git a/works/tests/unit/test_claude_channel_failure_frames.py b/works/tests/unit/test_claude_channel_failure_frames.py
+index 609053bf..96d20f20 100644
+--- a/works/tests/unit/test_claude_channel_failure_frames.py
++++ b/works/tests/unit/test_claude_channel_failure_frames.py
+@@ -14,6 +14,40 @@ from tests.native.claude import failure_projection as projection
+ from tests.unit.test_claude_failure_text import public
+ 
+ 
++def test_previous_metadata_guard_site_survives_final_budget_error_without_new_queries(
++    monkeypatch, capsys, tmp_path
++):
++    from git_harness.harnesses.claude import metadata
++    from tests.support.native_isolation import record_failure
++    from tests.unit.test_claude_failure_stdout import emit
++
++    deny = Mock(side_effect=AssertionError("new query"))
++    monkeypatch.setattr(metadata, "_process", deny)
++    try:
++        metadata.observe(tmp_path, -1, "PRIVATE_SID", tmp_path)
++    except metadata.MetadataUnknown as error:
++        previous = error
++    channel_server._failure(activation.uncertain("PRIVATE_FINAL"), 4, 8, 2, previous)
++    line = capsys.readouterr().err
++    tag = projection._channel_tag(line.strip())
++    assert tag["type"] == 3 and tag["last_type"] == 1
++    assert tag["last_file"] == 12 and tag["last_line"] > 0
++    assert tag["file"] is None and tag["line"] is None
++    assert "PRIVATE" not in line and str(tmp_path) not in line
++    path = tmp_path / "helper.stderr"
++    path.write_text(line)
++    observation = projection.channel_failure_facts(path)
++    value = record_failure(
++        tmp_path / "private",
++        "claude-channels",
++        {"result": "failed", "controller": {"failure_observation": observation}},
++    )
++    projected = json.loads(emit(monkeypatch, [value]))["native_failure_facts"][0]["observation"]
++    assert projected["channel_failure_last_file"] == 12
++    assert projected["channel_failure_last_line"] == tag["last_line"]
++    deny.assert_not_called()
++
++
+ @pytest.mark.parametrize("inner", [False, True])
+ def test_actual_serve_and_capture_budget_expiry_keep_distinct_owned_call_chain(
+     monkeypatch, capsys, tmp_path, inner
+diff --git a/works/tests/unit/test_claude_channel_native_suite.py b/works/tests/unit/test_claude_channel_native_suite.py
+index 522ee561..8d7f8e76 100644
+--- a/works/tests/unit/test_claude_channel_native_suite.py
++++ b/works/tests/unit/test_claude_channel_native_suite.py
+@@ -272,12 +272,12 @@ def test_native_tool_context_does_not_accept_unknown_or_malformed_reminder(chang
+         fixture.classify(body, WIRE)
+ 
+ 
+-def test_official_registry_url_list_is_empty_and_bounded_offline(tmp_path):
++def test_official_registry_url_list_is_empty_and_repeatable_offline(tmp_path):
+     ca, cert, key = tls.certificates(tmp_path)
+     with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+         assert tls_request(server, ca, "GET", fixture.REGISTRY_URLS_PATH) == (200, {"urls": []})
+-        assert tls_request(server, ca, "GET", fixture.REGISTRY_URLS_PATH)[0] == 429
+-        assert server.counts["registry_urls"] == 1 and not server.requests
++        assert tls_request(server, ca, "GET", fixture.REGISTRY_URLS_PATH) == (200, {"urls": []})
++        assert server.counts["registry_urls"] == 2 and not server.requests
+ 
+ 
+ @pytest.mark.parametrize(
+@@ -314,15 +314,19 @@ def test_unsupported_http_protocol_cannot_bypass_channel_request_budget(tmp_path
+ 
+ 
+ @pytest.mark.parametrize("host,path", list(fixture.HEALTH))
+-def test_normal_health_exact_host_path_tls_and_one_request_budget(tmp_path, host, path):
++def test_normal_health_exact_host_path_tls_and_repeatable_read(tmp_path, host, path):
+     ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
+     with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+         assert tls_request(server, ca, "GET", path, hostname=host, request_host=host) == (
+             200,
+             {"status": "ok"},
+         )
+-        assert tls_request(server, ca, "GET", path, hostname=host, request_host=host)[0] == 429
+-        assert server.counts[fixture.HEALTH[(host, path)]] == 1
++        assert tls_request(server, ca, "GET", path, hostname=host, request_host=host) == (
++            200,
++            {"status": "ok"},
++        )
++        assert server.counts[fixture.HEALTH[(host, path)]] == 2
++        assert not server.rejections
+         assert not server.requests and server.counts["main"] == server.counts["title"] == 0
+ 
+ 
+@@ -360,16 +364,71 @@ def test_verified_tls_head_is_only_available_on_api_host(tmp_path, host, status)
+             socket.create_connection(("127.0.0.1", server.server_port), timeout, source_address)
+         )
+         try:
+-            client.request("HEAD", "/", headers={"Host": host})
+-            response = client.getresponse()
+-            assert response.status == status
+-            response.read()
++            for _ in range(4):
++                client.request("HEAD", "/", headers={"Host": host})
++                response = client.getresponse()
++                assert response.status == status
++                response.read()
+         finally:
+             client.close()
+-        assert server.counts["head"] == (1 if status == 200 else 0)
++        assert server.counts["head"] == (4 if status == 200 else 0)
+         assert (tmp_path / "unexpected-request").exists() == (status != 200)
+ 
+ 
++@pytest.mark.parametrize(
++    "host,path,kind,status,reply",
++    [
++        (tls.HOST, tls.POLICY, "policy", 200, tls.ALLOW),
++        (tls.HOST, "/api/hello", "api_hello", 200, {"status": "ok"}),
++        (fixture.AUTH_HOST, "/v1/oauth/hello", "oauth_hello", 200, {"status": "ok"}),
++        (tls.HOST, fixture.REGISTRY_URLS_PATH, "registry_urls", 200, {"urls": []}),
++        (
++            tls.HOST,
++            fixture.BOOTSTRAP_PATH + "?" + BOOTSTRAP_QUERY,
++            "bootstrap",
++            200,
++            {"additional_model_options": []},
++        ),
++        (
++            tls.HOST,
++            fixture.PENGUIN_PATH,
++            "penguin",
++            200,
++            {"enabled": False, "disabled_reason": "preference"},
++        ),
++        (
++            tls.HOST,
++            fixture.REGISTRY_PATH + "?" + REGISTRY_QUERY,
++            "registry",
++            200,
++            {"servers": [], "metadata": {}},
++        ),
++        (tls.HOST, fixture.SETTINGS_PATH, "settings_absent", 404, {}),
++        (
++            tls.HOST,
++            fixture.METRICS_ENABLED_PATH,
++            "metrics_enabled",
++            200,
++            {"metrics_logging_enabled": True},
++        ),
++    ],
++)
++def test_supported_idempotent_reads_repeat_without_consuming_model_allowances(
++    tmp_path, host, path, kind, status, reply
++):
++    ca, cert, key = tls.certificates(tmp_path, hostnames=(tls.HOST, fixture.AUTH_HOST))
++    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
++        for _ in range(9):
++            assert tls_request(server, ca, "GET", path, hostname=host, request_host=host) == (
++                status,
++                reply,
++            )
++        assert server.counts[kind] == 9
++        assert server.counts["main"] == server.counts["title"] == 0
++        assert not server.requests and not server.rejections
++        assert not (tmp_path / "unexpected-request").exists()
++
++
+ def test_rejection_method_path_capture_is_bounded_and_omits_secrets(tmp_path):
+     ca, cert, key = tls.certificates(tmp_path)
+     with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+@@ -392,6 +451,51 @@ def test_rejection_method_path_capture_is_bounded_and_omits_secrets(tmp_path):
+         assert "SECRET" not in raw and not any(server.counts.values())
+ 
+ 
++def test_closed_http_failure_facts_survive_existing_json_and_stdout_without_request_data(
++    tmp_path, monkeypatch
++):
++    from tests.support.native_isolation import record_failure
++    from tests.unit.test_claude_failure_stdout import emit
++
++    ca, cert, key = tls.certificates(tmp_path)
++    with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
++        assert tls_request(server, ca, "GET", fixture.SETTINGS_PATH) == (404, {})
++        for _ in range(2):
++            assert tls_request(server, ca, "GET", "/unknown?secret=QUERY_SECRET")[0] == 404
++        observation = fixture.failure_facts(server)
++        assert observation["channel_http_settings_absent"] == 1
++        assert observation["channel_http_main"] == observation["channel_http_title"] == 0
++        expected = fixture.REJECTION_CODES.index("unexpected_get") + 1
++        assert (
++            observation["channel_http_reject_first"]
++            == observation["channel_http_reject_second"]
++            == expected
++        )
++        report = {"result": "failed", "controller": {"failure_observation": observation}}
++        raw = record_failure(tmp_path / "private", "claude-channels", report)
++        assert raw["observation"] == observation
++        public = json.loads(emit(monkeypatch, [raw]))["native_failure_facts"][0]["observation"]
++        assert public == observation
++        assert "SECRET" not in json.dumps(public) and "/unknown" not in json.dumps(public)
++
++
++def test_closed_http_failure_facts_bound_unknown_codes_and_large_or_invalid_counts():
++    from types import SimpleNamespace
++
++    server = SimpleNamespace(
++        counts=dict.fromkeys(fixture.LIMITS, 0),
++        rejections=["PRIVATE_UNKNOWN", "invalid_request", "body_limit", "request_limit", "extra"],
++    )
++    server.counts.update(policy=1_000_001, main=True, title=-1, head="PRIVATE_COUNTER")
++    facts = fixture.failure_facts(server)
++    assert all(
++        facts["channel_http_" + kind] is None for kind in ("policy", "main", "title", "head")
++    )
++    assert facts["channel_http_reject_first"] == 0
++    assert "channel_http_reject_fifth" not in facts
++    assert "PRIVATE" not in json.dumps(facts)
++
++
+ def test_known_event_ack_is_fixed_bounded_and_does_not_retain_body(tmp_path):
+     ca, cert, key = tls.certificates(tmp_path)
+     with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+@@ -467,15 +571,15 @@ def test_opaque_ack_requires_a_bounded_content_length(tmp_path, length, path):
+         assert not any(server.counts.values())
+ 
+ 
+-def test_normal_settings_absence_is_expected_404_with_one_request_budget(tmp_path):
++def test_normal_settings_absence_remains_expected_404_on_repeated_read(tmp_path):
+     ca, cert, key = tls.certificates(tmp_path)
+     with fixture.fixture(tmp_path, WIRE, cert, key, port=0) as server:
+         assert tls_request(server, ca, "GET", fixture.SETTINGS_PATH) == (404, {})
+         assert not server.rejections and not (tmp_path / "unexpected-request").exists()
+         assert server.counts["settings_absent"] == 1 and not server.requests
+-        assert tls_request(server, ca, "GET", fixture.SETTINGS_PATH)[0] == 429
+-        assert (tmp_path / "unexpected-request").exists()
+-        assert server.counts["settings_absent"] == 1
++        assert tls_request(server, ca, "GET", fixture.SETTINGS_PATH) == (404, {})
++        assert not (tmp_path / "unexpected-request").exists()
++        assert not server.rejections and server.counts["settings_absent"] == 2
+ 
+ 
+ @pytest.mark.parametrize(
+@@ -523,9 +627,12 @@ def test_metrics_pair_is_optional_and_bounded_without_suppressing_exports(tmp_pa
+         assert not server.rejections and not server.requests
+         assert server.counts["main"] == server.counts["title"] == 0
+         assert "METRICS_SECRET" not in (tmp_path / "http-events.json").read_text()
+-        assert tls_request(server, ca, "GET", fixture.METRICS_ENABLED_PATH)[0] == 429
++        assert tls_request(server, ca, "GET", fixture.METRICS_ENABLED_PATH) == (
++            200,
++            {"metrics_logging_enabled": True},
++        )
+         assert tls_request(server, ca, "POST", fixture.METRICS_PATH, {"opaque": True})[0] == 429
+-        assert server.counts["metrics_enabled"] == 1 and server.counts["metrics_ack"] == 2
++        assert server.counts["metrics_enabled"] == 2 and server.counts["metrics_ack"] == 2
+ 
+ 
+ @pytest.mark.parametrize(
+@@ -573,7 +680,7 @@ def test_metrics_pair_does_not_allow_other_hosts_routes_queries_or_methods(
+         ),
+     ],
+ )
+-def test_three_startup_gets_are_fixed_bounded_and_do_not_retain_queries(
++def test_three_startup_gets_are_fixed_repeatable_and_do_not_retain_queries(
+     tmp_path, path, kind, limit, reply
+ ):
+     ca, cert, key = tls.certificates(tmp_path)
+@@ -583,8 +690,9 @@ def test_three_startup_gets_are_fixed_bounded_and_do_not_retain_queries(
+         assert not server.rejections and not server.requests
+         assert server.counts["main"] == server.counts["title"] == 0
+         assert "?" not in (tmp_path / "http-events.json").read_text()
+-        assert tls_request(server, ca, "GET", path)[0] == 429
+-        assert server.counts[kind] == limit
++        assert tls_request(server, ca, "GET", path) == (200, reply)
++        assert server.counts[kind] == limit + 1
++        assert not server.rejections
+ 
+ 
+ @pytest.mark.parametrize("entrypoint", [None, "ENTRYPOINT_SECRET"])
