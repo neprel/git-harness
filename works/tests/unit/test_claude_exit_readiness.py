@@ -148,3 +148,53 @@ def test_actual_query_keeps_trailing_blank_status_signal_and_raw_stdout(tmp_path
     assert not controller.normal_exit_ready(row["fields"])
     saved = json.loads((tmp_path / "owned-screens.jsonl").read_text())
     assert saved["query_stdout"] == raw and saved["fields"][-1] == ""
+
+
+@pytest.mark.parametrize("pane_pid", ["", "not-a-pid"])
+def test_failed_pid_conversion_retains_query_without_adopting_identity(
+    tmp_path, monkeypatch, pane_pid
+):
+    values = fields(dead="0")
+    values[0] = pane_pid
+    raw = "\t".join(values) + "\n"
+    tracked = []
+    case = SimpleNamespace(
+        client=None,
+        phase="fresh",
+        started=0,
+        state={},
+        output=tmp_path,
+        pane=999,
+        tmux=lambda *args: raw if args[0] == "display-message" else "",
+        track=tracked.append,
+        capture_metadata=lambda _: pytest.fail("invalid context reached metadata capture"),
+    )
+    monkeypatch.setattr(controller.sys, "platform", "darwin")
+    with pytest.raises(ValueError):
+        controller.Scenario.screen(case)
+    saved = json.loads((tmp_path / "owned-screens.jsonl").read_text())
+    assert saved["fields"] == values and saved["query_stdout"] == raw
+    assert case.pane == 999 and tracked == []
+    observation = case.state["failure_observation"]["pane_query"]
+    assert observation["fields"] == values and observation["query_stdout"] == raw
+    assert observation["caller_line"] > 0
+
+
+def test_process_tracking_failure_keeps_the_original_query(tmp_path):
+    raw = "\t".join(fields(dead="0")) + "\n"
+
+    def track(_):
+        raise RuntimeError("controlled process identity failure")
+
+    case = SimpleNamespace(
+        client=None,
+        phase="resume",
+        started=0,
+        state={},
+        output=tmp_path,
+        tmux=lambda *args: raw if args[0] == "display-message" else "",
+        track=track,
+    )
+    with pytest.raises(RuntimeError, match="controlled process identity failure"):
+        controller.Scenario.screen(case)
+    assert json.loads((tmp_path / "owned-screens.jsonl").read_text())["query_stdout"] == raw

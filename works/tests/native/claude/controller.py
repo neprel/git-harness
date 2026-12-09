@@ -448,6 +448,19 @@ class Scenario:
             "query_stdout": query,
             "text": self.tmux("capture-pane", "-p", "-t", "%0"),
         }
+        with suppress(Exception):
+            caller = sys._getframe(1)
+            observe(
+                self.state,
+                pane_query={
+                    "fields": fields,
+                    "query_stdout": query,
+                    "caller_file": Path(caller.f_code.co_filename).name,
+                    "caller_line": caller.f_lineno,
+                },
+            )
+        with (self.output / "owned-screens.jsonl").open("a") as stream:
+            stream.write(json.dumps(row) + "\n")
         self.pane = int(fields[0])
         for pid in (int(fields[0]), int(fields[7])):
             try:
@@ -460,8 +473,6 @@ class Scenario:
                         self.track(child.pid)
             except psutil.NoSuchProcess:
                 pass
-        with (self.output / "owned-screens.jsonl").open("a") as stream:
-            stream.write(json.dumps(row) + "\n")
         if sys.platform == "darwin":
             with suppress(Exception):
                 self._failure_frame = frame_facts(row["text"])

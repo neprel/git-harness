@@ -321,6 +321,58 @@ def closed_text_facts(observation):
         value = observation.get(key)
         if type(value) is str and value in allowed:
             values[key] = value
+    pane = observation.get("pane_query")
+    if type(pane) is dict and type(pane.get("fields")) is list and len(pane["fields"]) == 9:
+        signals = {
+            "",
+            "HUP",
+            "INT",
+            "QUIT",
+            "ILL",
+            "ABRT",
+            "FPE",
+            "KILL",
+            "SEGV",
+            "PIPE",
+            "ALRM",
+            "TERM",
+            "BUS",
+            "TRAP",
+            "STOP",
+            "TSTP",
+            "CONT",
+            "CHLD",
+            "USR1",
+            "USR2",
+        }
+        fields = [
+            field
+            if type(field) is str
+            and (
+                field == ""
+                or index < 8
+                and len(field) <= 20
+                and field.isascii()
+                and field.isdecimal()
+                or index == 8
+                and field.removeprefix("SIG") in signals
+            )
+            else None
+            for index, field in enumerate(pane["fields"])
+        ]
+        query = pane.get("query_stdout")
+        raw = "\t".join(fields) if all(type(field) is str for field in fields) else None
+        values["pane_query"] = {
+            "fields": fields,
+            "query_stdout": query if raw is not None and query in (raw, raw + "\n") else None,
+            "caller_file": pane.get("caller_file")
+            if type(pane.get("caller_file")) is str
+            and pane["caller_file"] in {"controller.py", "import_controller.py"}
+            else None,
+            "caller_line": pane.get("caller_line")
+            if type(pane.get("caller_line")) is int and 1 <= pane["caller_line"] <= 1_000_000
+            else None,
+        }
     region = observation.get("mcp_consent_region")
     if (
         type(region) is list

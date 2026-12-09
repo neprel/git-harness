@@ -412,3 +412,49 @@ def test_optional_text_projection_failure_keeps_cli_outcome_and_numeric_facts(
         result=SimpleNamespace(stdout="", stderr=""),
     )
     assert state["failure_observation"]["cli_actual_exit"] == 5
+
+
+@pytest.mark.parametrize("first", ["", "123", "PRIVATE_PID"])
+def test_pane_query_survives_closed_artifact_and_stdout_without_private_text(
+    monkeypatch, tmp_path, first
+):
+    fields = [first, "0", "", "2", "37", "120", "40", "456", ""]
+    observation = {
+        "pane_query": {
+            "fields": fields,
+            "query_stdout": "\t".join(fields) + "\n",
+            "caller_file": "controller.py",
+            "caller_line": 846,
+            "argv": "PRIVATE_ARGV",
+            "text": "PRIVATE_PROMPT",
+        }
+    }
+    for value in public(monkeypatch, tmp_path, observation):
+        pane = value["pane_query"]
+        assert pane["fields"] == [None if item.startswith("PRIVATE") else item for item in fields]
+        assert pane["query_stdout"] == (
+            None if first.startswith("PRIVATE") else "\t".join(fields) + "\n"
+        )
+        assert pane["caller_file"] == "controller.py" and pane["caller_line"] == 846
+        assert set(pane) == {"fields", "query_stdout", "caller_file", "caller_line"}
+
+
+@pytest.mark.parametrize("value", [None, {}, {"fields": []}, {"fields": [""] * 10}])
+def test_incomplete_pane_query_is_not_exported(monkeypatch, tmp_path, value):
+    for row in public(monkeypatch, tmp_path, {"pane_query": value}):
+        assert "pane_query" not in row or row["pane_query"] is None
+
+
+def test_pane_query_rejects_unbounded_numbers_signal_and_private_caller(monkeypatch, tmp_path):
+    observation = {
+        "pane_query": {
+            "fields": ["9" * 21, "0", "", "2", "37", "120", "40", "456", "PRIVATE_SIGNAL"],
+            "query_stdout": "PRIVATE_BODY",
+            "caller_file": "/PRIVATE/profile.py",
+            "caller_line": True,
+        }
+    }
+    for row in public(monkeypatch, tmp_path, observation):
+        pane = row["pane_query"]
+        assert pane["fields"][0] is pane["fields"][8] is None
+        assert pane["query_stdout"] is pane["caller_file"] is pane["caller_line"] is None
