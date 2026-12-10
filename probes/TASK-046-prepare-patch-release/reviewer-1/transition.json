@@ -1,0 +1,13 @@
+{
+  "verdict": "ACCEPT",
+  "reviewer": "reviewer/1",
+  "source": "tasks/review/reviewer/1/TASK-046-prepare-patch-release.md",
+  "destination": "tasks/done/developer/TASK-046-prepare-patch-release.md",
+  "atomic_method": "Darwin renamex_np with RENAME_EXCL",
+  "same_filesystem_no_overwrite": true,
+  "task_sha256_before_after": "1416f875ea0379cb8b7fc001169be868eea20445d5513cae5546d34ff2c4a521",
+  "single_task_identity_assignments_points3_preserved": true,
+  "verified_links": 6,
+  "index_empty_license_preserved": true,
+  "release_gates_publication_not_performed": true
+}

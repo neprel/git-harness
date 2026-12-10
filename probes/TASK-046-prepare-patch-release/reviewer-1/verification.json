@@ -1,0 +1,52 @@
+{
+  "revision": "13642be475ce859df1eddf9b1b2a23869a3a97e3",
+  "tested_manifest_sha256": "0fce9cc00f1bf9a83007a2d39b3f850637edb177587b05b24f1ef3842bb0c67f",
+  "source_json_file_sha256": "6d98a7a55508e7f5378a001de8cb9f6bd017faebd4eb5b0021a62c29243b0eef",
+  "manifest_encoding": "SHA256 of UTF8 JSON files mapping, sort_keys=True, separators=(comma,colon), no trailing newline",
+  "all440_git_and_disk_match": true,
+  "exact_four_paths": [
+    "works/PUBLISHING.md",
+    "works/pyproject.toml",
+    "works/src/git_harness/__init__.py",
+    "works/uv.lock"
+  ],
+  "other436_unchanged_from_accepted045": true,
+  "three_version_only_file_deltas_verified": true,
+  "all_dependency_bytes_unchanged": true,
+  "runtime_import_version_observed": "1.0.1",
+  "metadata_lock_versions": "1.0.1",
+  "release_workflow_and_owner_license_unchanged": true,
+  "index_empty": true,
+  "original335_junit_passes_verified": true,
+  "original29_distribution_checks_reused": true,
+  "artifacts": [
+    {
+      "path": "works/dist/git_harness-1.0.1-py3-none-any.whl",
+      "bytes": 324798,
+      "sha256": "059158f9f48f7db821379dfd42e7f515eecb95fad343c2a4df19b23130fa0231",
+      "metadata_version": "1.0.1",
+      "all112_package_sources_match_freeze": true
+    },
+    {
+      "path": "works/dist/git_harness-1.0.1.tar.gz",
+      "bytes": 335208,
+      "sha256": "925200c9edc8cb91ba3f190b7c9351216266ec2a45079cdc6c8dfbc30123ae4f",
+      "metadata_version": "1.0.1",
+      "all112_package_sources_match_freeze": true
+    }
+  ],
+  "four_historical_dist_files_preserved": true,
+  "single_task_path": "tasks/review/reviewer/1/TASK-046-prepare-patch-release.md",
+  "closed_dependency": "TASK-045",
+  "destination": "tasks/done/developer/TASK-046-prepare-patch-release.md",
+  "task_links_resolve_at_destination": [
+    "../../../probes/TASK-046-prepare-patch-release/RESULTS.md",
+    "../../../probes/TASK-046-prepare-patch-release/checks.json",
+    "../../../probes/TASK-046-prepare-patch-release/source.json",
+    "../../../probes/TASK-046-prepare-patch-release/source.patch",
+    "../../../probes/TASK-046-prepare-patch-release/source-commit.json"
+  ],
+  "pypi_published_1_0_0_primary_page": "https://pypi.org/project/git-harness/1.0.0/",
+  "public_page_observations": "Published Dec5,2026; maintainer neprel; Trusted Publishing provenance links canonical GitHub repo. JSON endpoint inaccessible/robots; public HTML verified.",
+  "limitations": "Preparation only; exact release-head CI and manager manual build-only remain pending, no publication/account/fleet action"
+}

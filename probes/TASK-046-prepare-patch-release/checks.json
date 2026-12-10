@@ -1,0 +1,41 @@
+{
+  "lock_check": {
+    "command": "uv lock --check",
+    "exit": 0,
+    "resolved_packages": 16
+  },
+  "build": {
+    "command": "uv build",
+    "exit": 0,
+    "log": "build.log"
+  },
+  "focused": {
+    "command": "uv run --locked pytest --no-cov tests/unit/test_cli.py tests/unit/test_ci_release.py tests/unit/test_release_ci_result.py -q --junitxml=../probes/TASK-046-prepare-patch-release/focused.xml",
+    "exit": 0,
+    "passed": 335,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 2.71,
+    "log": "focused.log"
+  },
+  "distribution": {
+    "command": "uv run --locked python scripts/verify_distribution.py",
+    "exit": 0,
+    "checks": 29,
+    "result": "passed",
+    "log": "distribution.log"
+  },
+  "ruff_check": {
+    "exit": 0,
+    "log": "ruff-check.log"
+  },
+  "ruff_format": {
+    "exit": 0,
+    "log": "ruff-format.log"
+  },
+  "whitespace": {
+    "exit": 0
+  },
+  "metadata_utility_initial_error": "System python3 lacked stdlib tomllib before any freeze output write; utility rerun successfully with uv run --locked python. No package/test failure and no dependency added."
+}

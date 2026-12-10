@@ -1,0 +1,58 @@
+{
+  "probes/TASK-046-prepare-patch-release/RESULTS.md": {
+    "bytes": 2745,
+    "sha256": "9327089cf109f9e345f49a6b9fd3b4241f8e51d61ed25f59efdf0035df0687be"
+  },
+  "probes/TASK-046-prepare-patch-release/baseline.json": {
+    "bytes": 463,
+    "sha256": "1a46fe78c7641c37b0f01c22f1e6e52555eabca84cf19391dc6065204ac3b739"
+  },
+  "probes/TASK-046-prepare-patch-release/build.log": {
+    "bytes": 183,
+    "sha256": "7360b81d1ce052a0d9360f7a93510780b495d7732c8c2041c05fb12a1bcc0b9e"
+  },
+  "probes/TASK-046-prepare-patch-release/checks.json": {
+    "bytes": 1115,
+    "sha256": "9ceeacb52cc760efccd8c9b0fcea4a5e1079b21c3a44442329cbd990a776fd99"
+  },
+  "probes/TASK-046-prepare-patch-release/commit.log": {
+    "bytes": 104,
+    "sha256": "52642152c4bebaae648c9ee6b8458380b796ed72f7d98e37e604ecf4d3003a19"
+  },
+  "probes/TASK-046-prepare-patch-release/distribution.log": {
+    "bytes": 116,
+    "sha256": "df9b3889fcb553703a2a49d62f695e81a3b455ffc13634fce24a2366c2d57050"
+  },
+  "probes/TASK-046-prepare-patch-release/focused.log": {
+    "bytes": 622,
+    "sha256": "c514005e4c835a8d3ffa828ec59385203b910f3eac3d724cf2f95d848ccc2820"
+  },
+  "probes/TASK-046-prepare-patch-release/focused.xml": {
+    "bytes": 46991,
+    "sha256": "6fe560bbd92d2ab3cfd09bbecd51ba9ea4999d225bf58462cab6a92fd52a0243"
+  },
+  "probes/TASK-046-prepare-patch-release/preserved-prior-distributions.json": {
+    "bytes": 1027,
+    "sha256": "4430dd887cef0e79228cdbe82f0c5a44e90b1b81cc45b946069fe48bccba44ac"
+  },
+  "probes/TASK-046-prepare-patch-release/ruff-check.log": {
+    "bytes": 19,
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "probes/TASK-046-prepare-patch-release/ruff-format.log": {
+    "bytes": 25,
+    "sha256": "fd2299c9f1c6dc869070883e281051bfe93aacf66c1a3b0069f45b4aa410ca50"
+  },
+  "probes/TASK-046-prepare-patch-release/source-commit.json": {
+    "bytes": 727,
+    "sha256": "67a7149511e72720487e18d415e8aaaba20118c82c3c553ee0614233b05a26f2"
+  },
+  "probes/TASK-046-prepare-patch-release/source.json": {
+    "bytes": 53552,
+    "sha256": "6d98a7a55508e7f5378a001de8cb9f6bd017faebd4eb5b0021a62c29243b0eef"
+  },
+  "probes/TASK-046-prepare-patch-release/source.patch": {
+    "bytes": 5574,
+    "sha256": "8872b80ecb6fbe8716dcf58e7c696db79a7917d8735072eb04a81e76fdc2d3c7"
+  }
+}

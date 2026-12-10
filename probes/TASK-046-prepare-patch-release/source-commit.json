@@ -1,0 +1,15 @@
+{
+  "commit": "13642be475ce859df1eddf9b1b2a23869a3a97e3",
+  "parent": "1eae403bc8f5d1a1a2c8437080bf73787762782e",
+  "changed_paths": [
+    "works/PUBLISHING.md",
+    "works/pyproject.toml",
+    "works/src/git_harness/__init__.py",
+    "works/uv.lock"
+  ],
+  "manifest_sha256": "0fce9cc00f1bf9a83007a2d39b3f850637edb177587b05b24f1ef3842bb0c67f",
+  "verified_git_and_disk_files": 440,
+  "index_empty": true,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "scope": "Exact manager-authorized four-path source window only. Source baseline in source.json retained as historical tested working-tree base; actual parent is metadata-only TASK045 finalization. No push/tag/publication."
+}

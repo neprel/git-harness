@@ -1,0 +1,9 @@
+{
+  "head": "11c54ddcad7d333a8e7fdf5306a779f81c0c1388",
+  "files": {
+    "works/pyproject.toml": "5354180fdaf1705224c11ef0c30ba33544aa79f79901777f9426d66c547585b8",
+    "works/uv.lock": "0f4865b5fa03d3572d2c634ea86fab1772b88c8659ea37a8925a991d418e4170",
+    "works/src/git_harness/__init__.py": "2c86948ea253495210a75e5f0832450115eb5859712751acebf16cc2e286b88a",
+    "works/PUBLISHING.md": "69e9032efeaf068899017afe2e8933ff97e31019738f30e65dd400765515939d"
+  }
+}
