@@ -147,7 +147,7 @@
             "version": "0.13.0",
             "python-version": "3.12",
             "working-directory": "works",
-            "enable-cache": true,
+            "enable-cache": false,
             "cache-dependency-glob": "uv.lock",
             "require-checksums": true
           }
