@@ -428,7 +428,7 @@ class Scenario:
         if row.get("incomplete") or row.get("capture_error"):
             raise RuntimeError("bounded selected metadata capture is incomplete")
 
-    def screen(self):
+    def screen(self, *, after_exit=False):
         if self.client is not None:
             self.client.pump()
         query = self.tmux(
@@ -461,11 +461,18 @@ class Scenario:
             )
         with (self.output / "owned-screens.jsonl").open("a") as stream:
             stream.write(json.dumps(row) + "\n")
-        self.pane = int(fields[0])
-        for pid in (int(fields[0]), int(fields[7])):
+        ended_without_pid = after_exit and fields[0] == "" and fields[1] == "1"
+        if ended_without_pid:
+            server = int(fields[7])
+            assert server in self.known, "post-exit tmux server is unverified"
+            pids = (server,)
+        else:
+            self.pane = int(fields[0])
+            pids = (self.pane, int(fields[7]))
+        for pid in pids:
             try:
                 self.track(pid)
-                if pid == int(fields[0]):
+                if not ended_without_pid and pid == self.pane:
                     children = psutil.Process(pid).children(recursive=True)
                     if len(children) > 128:
                         raise RuntimeError("owned fixture child bound exceeded")
@@ -1048,7 +1055,7 @@ class Scenario:
         while True:
             self.remaining(1)
             time.sleep(0.15)
-            row = self.screen()
+            row = self.screen(after_exit=True)
             if normal_exit_ready(row["fields"]):
                 self.state.setdefault("normal_core_exit", {})[self.phase] = 0
                 break
@@ -1163,7 +1170,7 @@ class Scenario:
         self.keys("submit-native-exit-after-clear", "Enter")
         while True:
             self.remaining(1)
-            row = self.screen()
+            row = self.screen(after_exit=True)
             if normal_exit_ready(row["fields"]):
                 self.state.setdefault("normal_core_exit", {})["resume"] = 0
                 break
