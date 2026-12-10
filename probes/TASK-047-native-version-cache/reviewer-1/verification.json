@@ -1,0 +1,32 @@
+{
+  "revision": "92353ba1094a04758debef1a07a9600762638437",
+  "base": "18b3eab35a925294e7d4589b9fba89df189a723c",
+  "manifest_sha256": "ca8346cb64ae6291f77c7e8b6274a40567548005dd45ec14b7791386214563b1",
+  "all440_git_and_disk_match": true,
+  "all439_product_files_unchanged": true,
+  "exact_one_path_one_boolean_line": true,
+  "entire_workflow_json_identical_after_restoring_only_target_cache_boolean": true,
+  "all_gates_matrix_permissions_pins_uv_other_job_caches_unchanged": true,
+  "no_test_or_runtime_source_change": true,
+  "original187_junit_passes_verified": true,
+  "pinned_actionlint_original_result_reused": {
+    "command": "uv run --locked python scripts/lint_workflows.py",
+    "exit": 0,
+    "scope": "Both existing workflows; existing checksum-pinned actionlint bootstrap unchanged."
+  },
+  "four_original_failed_job_log_hashes_verified": 4,
+  "closed_dependency": "TASK-046",
+  "destination": "tasks/done/developer/TASK-047-native-version-cache.md",
+  "task_links_resolve_at_destination": [
+    "../../../probes/TASK-047-native-version-cache/RESULTS.md",
+    "../../../probes/TASK-047-native-version-cache/checks.json",
+    "../../../probes/TASK-047-native-version-cache/source.json",
+    "../../../probes/TASK-047-native-version-cache/source.patch",
+    "../../../probes/TASK-047-native-version-cache/original-failure-evidence.json",
+    "../../../probes/TASK-047-native-version-cache/source-commit.json"
+  ],
+  "index_empty_license_release_preserved": true,
+  "active_old_ci_observer": "87512/run48500335093/head18b3eab3; not qualification for corrected head",
+  "contract_disposition": "probes/TASK-046-prepare-patch-release/hosted-review-48500335093/CACHE-CONTRACT-DISPOSITION.md",
+  "limitations": "Exact corrected-head hosted CI remains required; no new tests/Native/CI/push/publication by reviewer"
+}

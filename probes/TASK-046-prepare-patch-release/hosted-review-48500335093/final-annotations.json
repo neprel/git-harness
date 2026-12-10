@@ -1,0 +1,119 @@
+[
+  {
+    "job_id": 148992801656,
+    "name": "Native versions codex",
+    "annotations": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/neprel/git-harness/blob/18b3eab35a925294e7d4589b9fba89df189a723c/.github",
+        "start_line": 4,
+        "start_column": null,
+        "end_line": 4,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "Cache path /home/runner/work/_temp/setup-uv-cache does not exist on disk. This likely indicates that there are no dependencies to cache. Consider disabling the cache input if it is not needed.",
+        "raw_details": ""
+      }
+    ]
+  },
+  {
+    "job_id": 148992802043,
+    "name": "Native macOS all five and one shared cycle",
+    "annotations": []
+  },
+  {
+    "job_id": 148992802052,
+    "name": "Portable ubuntu-latest Python 3.12",
+    "annotations": []
+  },
+  {
+    "job_id": 148992802114,
+    "name": "Portable ubuntu-latest Python 3.13",
+    "annotations": []
+  },
+  {
+    "job_id": 148992802131,
+    "name": "Native versions opencode",
+    "annotations": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/neprel/git-harness/blob/18b3eab35a925294e7d4589b9fba89df189a723c/.github",
+        "start_line": 4,
+        "start_column": null,
+        "end_line": 4,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "Cache path /home/runner/work/_temp/setup-uv-cache does not exist on disk. This likely indicates that there are no dependencies to cache. Consider disabling the cache input if it is not needed.",
+        "raw_details": ""
+      }
+    ]
+  },
+  {
+    "job_id": 148992802135,
+    "name": "Portable ubuntu-latest Python 3.11",
+    "annotations": []
+  },
+  {
+    "job_id": 148992802145,
+    "name": "Native versions pi",
+    "annotations": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/neprel/git-harness/blob/18b3eab35a925294e7d4589b9fba89df189a723c/.github",
+        "start_line": 4,
+        "start_column": null,
+        "end_line": 4,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "Cache path /home/runner/work/_temp/setup-uv-cache does not exist on disk. This likely indicates that there are no dependencies to cache. Consider disabling the cache input if it is not needed.",
+        "raw_details": ""
+      }
+    ]
+  },
+  {
+    "job_id": 148992802172,
+    "name": "Native versions claude",
+    "annotations": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/neprel/git-harness/blob/18b3eab35a925294e7d4589b9fba89df189a723c/.github",
+        "start_line": 4,
+        "start_column": null,
+        "end_line": 4,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "Cache path /home/runner/work/_temp/setup-uv-cache does not exist on disk. This likely indicates that there are no dependencies to cache. Consider disabling the cache input if it is not needed.",
+        "raw_details": ""
+      }
+    ]
+  },
+  {
+    "job_id": 148992802214,
+    "name": "Native Linux all five and one shared cycle",
+    "annotations": []
+  },
+  {
+    "job_id": 148992802222,
+    "name": "Portable macos-15-intel Python 3.11",
+    "annotations": []
+  },
+  {
+    "job_id": 148992802238,
+    "name": "Portable macos-15-intel Python 3.12",
+    "annotations": []
+  },
+  {
+    "job_id": 148992802268,
+    "name": "Portable macos-15-intel Python 3.13",
+    "annotations": []
+  },
+  {
+    "job_id": 148992802284,
+    "name": "Workflow lint",
+    "annotations": []
+  }
+]

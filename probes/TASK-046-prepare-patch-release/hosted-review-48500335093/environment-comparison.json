@@ -1,0 +1,100 @@
+{
+  "compared_to": "TASK045run48486085585attempt3",
+  "client_pin_differences": [
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-antigravity.json",
+      "pin": {
+        "version": "1.5.28",
+        "sha256": "e33aad2c7e6f1894f8cbddd3966990f06aa8a4882ac1ffa4d42908de62f8de95",
+        "archive_sha256": "ef2d68f91b503eef46546019098a23e657caf8156b714ae30d49d30b055a9271",
+        "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.28/agy_cli_mac_x64.tar.gz",
+        "release_tag": "1.5.28",
+        "platform": "darwin",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+        "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+      },
+      "same_previous045_attempt3": false,
+      "differences": {
+        "pin": {
+          "prior": {
+            "version": "1.5.27",
+            "sha256": "844042752dcfc835af7e16cb83d4ee192c4c0ddd60bc98573e0e0f8eba3b2ed2",
+            "archive_sha256": "b6f9534b1cf31b9c9bb9c342c6171fecbf319c789ef21ae8518325cfaf29e3f9",
+            "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.27/agy_cli_mac_x64.tar.gz",
+            "release_tag": "1.5.27",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          },
+          "current": {
+            "version": "1.5.28",
+            "sha256": "e33aad2c7e6f1894f8cbddd3966990f06aa8a4882ac1ffa4d42908de62f8de95",
+            "archive_sha256": "ef2d68f91b503eef46546019098a23e657caf8156b714ae30d49d30b055a9271",
+            "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.28/agy_cli_mac_x64.tar.gz",
+            "release_tag": "1.5.28",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          }
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-antigravity.json",
+      "pin": {
+        "version": "1.5.28",
+        "sha256": "3939d744421f1dc2a201064330fc7b861d1647ea0ba6b76a8cb5641171b70932",
+        "archive_sha256": "5080e164544c0fd2f94bb2734e8a510d93793f0d7f0a58e62e5b9542540d7479",
+        "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.28/agy_cli_linux_arm64.tar.gz",
+        "release_tag": "1.5.28",
+        "platform": "linux",
+        "architecture": "aarch64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+        "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+      },
+      "same_previous045_attempt3": false,
+      "differences": {
+        "pin": {
+          "prior": {
+            "version": "1.5.27",
+            "sha256": "8cfc8f3138f7f93a8d7803d450379f27db9319c144102ad75635ef5f41f7d049",
+            "archive_sha256": "bd48b7c4d813475221540ed0dc6e1b7bdc5403f7a7542dab0a7f420bd44ae54d",
+            "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.27/agy_cli_linux_arm64.tar.gz",
+            "release_tag": "1.5.27",
+            "platform": "linux",
+            "architecture": "aarch64"
+          },
+          "current": {
+            "version": "1.5.28",
+            "sha256": "3939d744421f1dc2a201064330fc7b861d1647ea0ba6b76a8cb5641171b70932",
+            "archive_sha256": "5080e164544c0fd2f94bb2734e8a510d93793f0d7f0a58e62e5b9542540d7479",
+            "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.28/agy_cli_linux_arm64.tar.gz",
+            "release_tag": "1.5.28",
+            "platform": "linux",
+            "architecture": "aarch64"
+          }
+        }
+      }
+    }
+  ],
+  "all_other_pin_and_all_node_records_unchanged": true,
+  "mac_homebrew_installed_tmux": "3.7c",
+  "mac_log": "probes/TASK-046-prepare-patch-release/hosted-review-48500335093/official-logs/7_Native macOS all five and one shared cycle.txt",
+  "mac_log_sha256": "0bc2cf23141e792d8bd1ac834ca84cae68366b71fe269615406a4c2ab7a7d93e",
+  "installation_evidence": [
+    {
+      "line": 316,
+      "text": "2026-12-10T07:59:38.4572110Z \u2714\ufe0e Bottle Manifest tmux (3.7c)"
+    },
+    {
+      "line": 353,
+      "text": "2026-12-10T07:59:44.6006120Z \ud83c\udf7a  /usr/local/Cellar/tmux/3.7c: 9 files, 1.4MB"
+    }
+  ],
+  "limits": "No historical tmux3.8 causality/positive-branch telemetry claim"
+}

@@ -1,0 +1,8 @@
+{
+  "commit": "18b3eab35a925294e7d4589b9fba89df189a723c",
+  "path": ".github/workflows/ci.yml",
+  "before_sha256": "d7f2b4d4b1fca6c7cbc811b8303fd6abe66681aea7d18cfe26631c0429aa4f2e",
+  "after_sha256": "360e17258217010c179685735067b842e10de7725d58f543a4509ec97f89e979",
+  "exact_delta": "jobs.native-versions.steps[1].with.enable-cache true -> false",
+  "all_other_json_values_unchanged": true
+}

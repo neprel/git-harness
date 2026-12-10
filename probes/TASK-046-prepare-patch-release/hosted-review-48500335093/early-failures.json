@@ -1,0 +1,58 @@
+[
+  {
+    "job": "Native versions codex",
+    "path": "probes/TASK-046-prepare-patch-release/hosted-review-48500335093/early-official-logs/148992801656.txt",
+    "error_lines": [
+      "2026-12-10T07:59:03.9102140Z #6 2.323   git-man libbrotli1 libcurl3-gnutls liberror-perl libevent-core-2.1-7",
+      "2026-12-10T07:59:04.0173999Z #6 2.426   git git-man libbrotli1 libcurl3-gnutls liberror-perl libevent-core-2.1-7",
+      "2026-12-10T07:59:04.1614655Z #6 2.582 Get:18 http://deb.debian.org/debian bookworm/main amd64 liberror-perl all 0.17029-2 [29.0 kB]",
+      "2026-12-10T07:59:06.9047619Z #6 5.397 Selecting previously unselected package liberror-perl.",
+      "2026-12-10T07:59:06.9048388Z #6 5.399 Preparing to unpack .../15-liberror-perl_0.17029-2_all.deb ...",
+      "2026-12-10T07:59:06.9049052Z #6 5.400 Unpacking liberror-perl (0.17029-2) ...",
+      "2026-12-10T07:59:07.8644075Z #6 6.207 Setting up liberror-perl (0.17029-2) ...",
+      "2026-12-10T08:00:05.7270848Z ##[error]Cache path /home/runner/work/_temp/setup-uv-cache does not exist on disk. This likely indicates that there are no dependencies to cache. Consider disabling the cache input if it is not needed."
+    ]
+  },
+  {
+    "job": "Native versions opencode",
+    "path": "probes/TASK-046-prepare-patch-release/hosted-review-48500335093/early-official-logs/148992802131.txt",
+    "error_lines": [
+      "2026-12-10T07:59:03.4292749Z #6 1.780   git-man libbrotli1 libcurl3-gnutls liberror-perl libevent-core-2.1-7",
+      "2026-12-10T07:59:03.4297426Z #6 1.853   git git-man libbrotli1 libcurl3-gnutls liberror-perl libevent-core-2.1-7",
+      "2026-12-10T07:59:03.6706930Z #6 2.053 Get:18 http://deb.debian.org/debian bookworm/main amd64 liberror-perl all 0.17029-2 [29.0 kB]",
+      "2026-12-10T07:59:10.7723696Z #6 9.272 Selecting previously unselected package liberror-perl.",
+      "2026-12-10T07:59:10.9261428Z #6 9.273 Preparing to unpack .../15-liberror-perl_0.17029-2_all.deb ...",
+      "2026-12-10T07:59:10.9261815Z #6 9.274 Unpacking liberror-perl (0.17029-2) ...",
+      "2026-12-10T07:59:11.7027187Z #6 10.16 Setting up liberror-perl (0.17029-2) ...",
+      "2026-12-10T08:00:33.8217795Z ##[error]Cache path /home/runner/work/_temp/setup-uv-cache does not exist on disk. This likely indicates that there are no dependencies to cache. Consider disabling the cache input if it is not needed."
+    ]
+  },
+  {
+    "job": "Native versions pi",
+    "path": "probes/TASK-046-prepare-patch-release/hosted-review-48500335093/early-official-logs/148992802145.txt",
+    "error_lines": [
+      "2026-12-10T07:59:03.4314138Z #6 2.210   git-man libbrotli1 libcurl3-gnutls liberror-perl libevent-core-2.1-7",
+      "2026-12-10T07:59:03.5640492Z #6 2.322   git git-man libbrotli1 libcurl3-gnutls liberror-perl libevent-core-2.1-7",
+      "2026-12-10T07:59:03.7088310Z #6 2.507 Get:18 http://deb.debian.org/debian bookworm/main amd64 liberror-perl all 0.17029-2 [29.0 kB]",
+      "2026-12-10T07:59:06.5804142Z #6 5.451 Selecting previously unselected package liberror-perl.",
+      "2026-12-10T07:59:06.5804815Z #6 5.452 Preparing to unpack .../15-liberror-perl_0.17029-2_all.deb ...",
+      "2026-12-10T07:59:06.5805422Z #6 5.453 Unpacking liberror-perl (0.17029-2) ...",
+      "2026-12-10T07:59:07.5246258Z #6 6.241 Setting up liberror-perl (0.17029-2) ...",
+      "2026-12-10T07:59:51.5575566Z ##[error]Cache path /home/runner/work/_temp/setup-uv-cache does not exist on disk. This likely indicates that there are no dependencies to cache. Consider disabling the cache input if it is not needed."
+    ]
+  },
+  {
+    "job": "Native versions claude",
+    "path": "probes/TASK-046-prepare-patch-release/hosted-review-48500335093/early-official-logs/148992802172.txt",
+    "error_lines": [
+      "2026-12-10T07:59:03.5638887Z #6 1.807   git-man libbrotli1 libcurl3-gnutls liberror-perl libevent-core-2.1-7",
+      "2026-12-10T07:59:03.5643206Z #6 1.885   git git-man libbrotli1 libcurl3-gnutls liberror-perl libevent-core-2.1-7",
+      "2026-12-10T07:59:03.6783975Z #6 2.031 Get:18 http://deb.debian.org/debian bookworm/main amd64 liberror-perl all 0.17029-2 [29.0 kB]",
+      "2026-12-10T07:59:05.9842121Z #6 4.362 Selecting previously unselected package liberror-perl.",
+      "2026-12-10T07:59:06.0884621Z #6 4.364 Preparing to unpack .../15-liberror-perl_0.17029-2_all.deb ...",
+      "2026-12-10T07:59:06.0885049Z #6 4.381 Unpacking liberror-perl (0.17029-2) ...",
+      "2026-12-10T07:59:06.8434395Z #6 5.045 Setting up liberror-perl (0.17029-2) ...",
+      "2026-12-10T08:00:23.3345968Z ##[error]Cache path /home/runner/work/_temp/setup-uv-cache does not exist on disk. This likely indicates that there are no dependencies to cache. Consider disabling the cache input if it is not needed."
+    ]
+  }
+]

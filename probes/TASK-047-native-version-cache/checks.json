@@ -1,0 +1,24 @@
+{
+  "focused": {
+    "command": "uv run --locked pytest --no-cov tests/unit/test_ci_release.py tests/unit/test_release_ci_result.py -q --junitxml=../probes/TASK-047-native-version-cache/focused.xml",
+    "exit": 0,
+    "passed": 187,
+    "seconds": 11.1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "actionlint": {
+    "command": "uv run --locked python scripts/lint_workflows.py",
+    "exit": 0,
+    "scope": "Both existing workflows; existing checksum-pinned actionlint bootstrap unchanged."
+  },
+  "whitespace": {
+    "exit": 0
+  },
+  "semantic_delta": {
+    "one_boolean_only": true,
+    "other_jobs_matrix_permissions_defaults_functional_assertions_unchanged": true
+  },
+  "full_suite_native_ci": "Not run; manager/reviewer retain sole observation of active original run."
+}

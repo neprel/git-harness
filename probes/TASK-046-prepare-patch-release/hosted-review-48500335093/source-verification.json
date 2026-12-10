@@ -1,0 +1,10 @@
+{
+  "head": "18b3eab35a925294e7d4589b9fba89df189a723c",
+  "source": "13642be475ce859df1eddf9b1b2a23869a3a97e3",
+  "manifest_sha256": "0fce9cc00f1bf9a83007a2d39b3f850637edb177587b05b24f1ef3842bb0c67f",
+  "all440_git_and_disk_match": true,
+  "index_empty": true,
+  "license_preserved": true,
+  "task046_manager_closed": true,
+  "no_version_only_three_repeat_requested": true
+}

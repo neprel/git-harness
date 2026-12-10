@@ -1,0 +1,14 @@
+{
+  "run_id": 48500335093,
+  "attempt": 1,
+  "head": "18b3eab35a925294e7d4589b9fba89df189a723c",
+  "source": "13642be475ce859df1eddf9b1b2a23869a3a97e3",
+  "session_id": 87512,
+  "command": "gh run watch 48500335093 --exit-status",
+  "state": "closed",
+  "log": "watch.log",
+  "sole_observer": true,
+  "scope": "one exact release-head CI; no additional three-run repeat requested",
+  "exit_code": 1,
+  "final_api": "completed/failure9P4F"
+}

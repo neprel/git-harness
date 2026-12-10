@@ -1,0 +1,13 @@
+{
+  "verdict": "ACCEPT",
+  "reviewer": "reviewer/1",
+  "source": "tasks/review/reviewer/1/TASK-047-native-version-cache.md",
+  "destination": "tasks/done/developer/TASK-047-native-version-cache.md",
+  "method": "Darwin renamex_np RENAME_EXCL",
+  "same_filesystem_no_overwrite": true,
+  "task_sha256_before_after": "450331d0588808e13ee2c9d43c960475868ae191f2315d43ba96e556040f5e30",
+  "identity_assignments_point1_preserved": true,
+  "links_verified": 9,
+  "index_empty_license_preserved": true,
+  "corrected_head_ci_and_manager_closure_pending": true
+}

@@ -1,0 +1,1 @@
+Initial completed-job log retrieval was rejected locally by gh terminal-escape protection before any log file was written. This is a reader failure, not a CI/test failure. Re-read raw logs using gh documented --allow-escape-sequences only into retained files; escape snippets when displaying.

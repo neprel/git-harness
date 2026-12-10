@@ -1,0 +1,18 @@
+{
+  "head": "18b3eab35a925294e7d4589b9fba89df189a723c",
+  "source": "13642be475ce859df1eddf9b1b2a23869a3a97e3",
+  "manifest": "0fce9cc00f1bf9a83007a2d39b3f850637edb177587b05b24f1ef3842bb0c67f",
+  "all440_git_job_match": true,
+  "all440_disk_match_old_run": false,
+  "authorized_TASK047_disk_delta": {
+    ".github/workflows/ci.yml": {
+      "old_run_sha256": "d7f2b4d4b1fca6c7cbc811b8303fd6abe66681aea7d18cfe26631c0429aa4f2e",
+      "current_disk_sha256": "360e17258217010c179685735067b842e10de7725d58f543a4509ec97f89e979",
+      "authority": "manager Task047 native-versions enable-cache true-to-false only; accepted046 unchanged"
+    }
+  },
+  "index_empty": true,
+  "index_paths_observed_read_only": [],
+  "license_release_preserved": true,
+  "old045_evidence_unchanged": true
+}

@@ -1,0 +1,13 @@
+{
+  "commit": "92353ba1094a04758debef1a07a9600762638437",
+  "parent": "18b3eab35a925294e7d4589b9fba89df189a723c",
+  "changed_paths": [
+    ".github/workflows/ci.yml"
+  ],
+  "manifest_sha256": "ca8346cb64ae6291f77c7e8b6274a40567548005dd45ec14b7791386214563b1",
+  "git_and_disk_verified_files": 440,
+  "product_files_unchanged": 439,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index_empty": true,
+  "scope": "Exact manager one-workflow source window only; no metadata/owner/product staged, no push/CI/cancel/tag/publication."
+}

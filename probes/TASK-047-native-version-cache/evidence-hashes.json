@@ -1,0 +1,46 @@
+{
+  "probes/TASK-047-native-version-cache/RESULTS.md": {
+    "bytes": 3027,
+    "sha256": "45a62672f8007609dab8f495f8493a381674597e0dc4f59f4d8ab52da7923c30"
+  },
+  "probes/TASK-047-native-version-cache/actionlint.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "probes/TASK-047-native-version-cache/baseline.json": {
+    "bytes": 395,
+    "sha256": "b5259a48d6f06dfbda2d9d2a82003e2b5a256382957aaad6d3aff8b609813e8e"
+  },
+  "probes/TASK-047-native-version-cache/checks.json": {
+    "bytes": 796,
+    "sha256": "2f4c0ba8586c1cff0493c2b7566482a7c9b66798eef457634af8a13a3265a50b"
+  },
+  "probes/TASK-047-native-version-cache/commit.log": {
+    "bytes": 111,
+    "sha256": "14aee6d31e68ecffb417f08b8e3a0e12429c93754d0a409bfbb3c3551cac6b32"
+  },
+  "probes/TASK-047-native-version-cache/focused.log": {
+    "bytes": 261,
+    "sha256": "c2ef25992327076c421d7ed7b6496e32b0a6cae8e5c06d75f788668a83229d56"
+  },
+  "probes/TASK-047-native-version-cache/focused.xml": {
+    "bytes": 29011,
+    "sha256": "7ce4437d0911d924c202ca8d7b83fc0b564d7dfa025a6522c9304d37a7e07f84"
+  },
+  "probes/TASK-047-native-version-cache/original-failure-evidence.json": {
+    "bytes": 859,
+    "sha256": "a05f8ddc02c4763e165e52b0c29ccf259f0196adcdaa6c6c9349fa6d7236bf71"
+  },
+  "probes/TASK-047-native-version-cache/source-commit.json": {
+    "bytes": 579,
+    "sha256": "a06f42f12c5e1b14c861e48c835af900decd33f9aab68d9749bf7b1f2e95af1e"
+  },
+  "probes/TASK-047-native-version-cache/source.json": {
+    "bytes": 52839,
+    "sha256": "0e01a2613aa97e55e43c66f1b49cf6ef8b18faf46970dedac46ea63a71c13b62"
+  },
+  "probes/TASK-047-native-version-cache/source.patch": {
+    "bytes": 467,
+    "sha256": "28b08850aa1310750c6fd1f06d4d402d11cc3ceb254a27a02c23c3aad8e8580c"
+  }
+}

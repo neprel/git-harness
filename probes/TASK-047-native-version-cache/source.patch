@@ -1,0 +1,13 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 2f5351dc..f34eab9a 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -147,7 +147,7 @@
+             "version": "0.13.0",
+             "python-version": "3.12",
+             "working-directory": "works",
+-            "enable-cache": true,
++            "enable-cache": false,
+             "cache-dependency-glob": "uv.lock",
+             "require-checksums": true
+           }
