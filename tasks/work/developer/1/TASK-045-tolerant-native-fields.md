@@ -1332,3 +1332,93 @@ formal submission/acceptance pending.
 [Exact bounded verdict and evidence](../../../../probes/TASK-045-tolerant-native-fields/reviewer-first-safe-deferral/ASSESSMENT.md).
 
 Manager/1: final bounded reviewer verdict no blocking local finding accepted at13bad044; independent76P plus verified original5473/92 evidence. All440 Git+disk hashes independently rechecked; index empty. Authorize normal main push with concise task/ASSESSMENT metadata only; existing13-job CI and reviewer sole standard observer. Old483770 remains terminal11P2F, not counted as success; Mac setup infrastructure independent. No workflow/product/default edits or release/publication. Stable hosted series/formal task acceptance pending.
+
+Reviewer/1 bound sole standard observer to CI48470024655 exacthead8bb2ec05210575b833af8f452c697d4c81fadb47, initialAPIin_progress. All440Git+disk match reviewed13bad044/manifest279f0b68; LICENSE preserved. Original483770 failure retained. Evidence hosted-review-48470024655; no dispatch/rerun/cancel/Native/source/index action. Finalresult/stability pending.
+
+Manager/1 status check: official API CI48470024655 exacthead8bb2ec05 terminal success13/13, including both native cohorts/shared cycles and all6 portable cohorts. Existing watcher completed exit0 per reviewer thread. Request reviewer finish retained report/diagnostic/source verification and bounded assessment; this is first green on current candidate, not stability acceptance. After verified evidence manager will execute owner-requested same-candidate repeat. No product edits or release/publication.
+
+## Independent hosted review — CI48470024655 / reviewer/1
+
+FIRSTcompleteSUCCESS exact13bad044candidate, NOTstablefullseries/finalacceptance.
+FinalAPIcompletedSUCCESS13/13/annotationsall13empty/head8bb2ec05/440279f0b68,
+initial+finalGit/disk/LICENSE/indexverified; solewatch17243CLOSEDexit0/noactivewatch.
+12originalZIPs22originalJSON0F/E/skip/allNativeexit0. BothOSall5adapters+cycleP,
+Claudeordinary/imported/Channels3Peach/timerbusyidleP. All6portableP Linux5461each/
+Mac5473each inclpreviouslymissingMac312 nowactuallyrunP; branch85.7872490–85.8400845%.
+BOTHactualcyclelogs24276B/SHA20ea/redactedFalse/336lines44expectedwarningtypes
+individuallydecoded/hashchecked/inspected/noerror/traceback/escapes. ActualOpenCode
+now2.5.1(newexecutable/lockhashes) andPi1.9.0(newlock/sameexportedexecutablehash)
+versus483770; Codex0.175/Claude2.1.337/Agy1.5.27/Node22.19/otherpinsunchanged.
+Initialoverstrictreviewerpin-equalityassertstopped, preservednote/correctedcomparison;
+NOTCIfailure. Oldfailed/partialscopes/historicalpredicate/exceptionunknown preserved,
+noisolatedcausalityclaim. No reviewerNative/source/index/push/CIrepeat/lifecyclemove.
+Taskwork; managerdecidesrequestedrepeat, hostedstability/formalacceptancepending.
+[First successful candidate evidence and exact provenance differences](../../../../probes/TASK-045-tolerant-native-fields/hosted-review-48470024655/ASSESSMENT.md).
+
+Manager/1: reviewer independently verified first full green48470024655 attempt1,13/13,22 reports and both actual diagnostics; provenance changes OpenCode/Pi preserved, no cause-isolation claim. Execute owner-authorized full same-commit stability repeat using existing CI rerun, not failed-jobs-only. Preserve attempt1 artifacts/raw evidence before attempt2; reviewer sole observer and separate attempt directory, actual latest-client provenance must be compared. No source/workflow/default changes or push. No stable-series/final acceptance/publication claim yet.
+
+Reviewer/1 bound sole standard observer CI48470024655 ATTEMPT2 exact8bb2ec05/source13bad044/440279f0b68 Git+diskverified. Separate hosted-review-48470024655-attempt2 evidence; attempt1 originals unchanged. Manager-initiated fullrepeat, reviewer no dispatch/rerun/cancel/Native/source/index action. Repeat result/stability pending.
+
+Manager/1: reviewer attempt2 terminal CI48470024655 failure12P1F/2 ClaudeMac ordinary+imported test failures, all6 portable/LinuxNative/otherMac cases and bothcycles pass. Exact reported exception int(fields[0]) controller464, caller1051 after native_command(/exit); captured tmux pane PID empty, dead1/deadstatus0. Assign developer read-only diagnosis/minimal TEST-only proposal for post-exit observation, preserving active-pane PID/ownership/delivery controls and normal-exit/cleanup/history checks. Do not infer owner state from cached facts, weaken runtime safety, add grace/retry/deadlines, or edit product/workflow. Reviewer finish complete bounded evidence/contract disposition. No new CI/rerun or implementation/index window until concrete diagnosis. Attempt1 remains first green, stable series unmet; all client provenance same between attempts.
+
+## Independent full repeat review — CI48470024655 attempt2 / reviewer/1
+
+NOTREADY/stablefullseriesNOTestablished: finalattempt2APIcompletedFAILURE12P1F/
+notcancel exact8bb2ec05/source13bad044/440279f0b68. Solewatch24338CLOSEDexit1/
+noactivewatch.12originalattempt2ZIPs22JSONaggregate2F0Eskip. MacClaudeordinary+
+imported actualValueErrorcontroller464=int(fields[0]); retainedREALquerycaller
+1051 exitloopAFTERnative_command('/exit'), panePIDempty/dead1/status0/nosignal,
+120x40/serverPIDdecimal. Parsebeforeunchangednormal_exit_ready1052; twoactualrow
+ordinarycontrols provecurrentparsefailswithoutadoption and existingexitgateTrue,
+missingstatuspending/nonzero+signal+malformeddead/livezeroFAIL. Initialprobeimport
+patherror occurredbeforecases/preserved/correctedPYTHONPATH, notCIfailure.
+Cachedpane_deadFalse/ownerAlive/metadataMissing notcause; fullframesempty, actual
+querycallerretained. Distinctfrom483770message3guard/oldunexported451. ChannelsP/
+other4Mac+cycleP/allLinux5+cycleP/Claude3P. All6portableP Linux5461/Mac5473each,
+branch85.7872490–85.8400845%. MacpreparationPASSED; longbrewsourcebuild inclcmake24min,
+thenactual2testF, notinfrastructurefailure/cancel. All16clientpin+Node records SAME
+attempt1 BUT officialHomebrewinstalledtmux3.7c→3.8; installationdeltaNOTcontrolled
+causality/executingbinaryhashproof. Bothactualcyclelogs24276B/SHA20ea/unredacted/
+336lines44expectedwarnings individuallydecoded/hashchecked/inspected/noerrors/
+traceback/escapes. Final440Git+disk/LICENSE/Release/indexverified; attempt1all209
+recordedhashesUNCHANGED. Narrowexplicitpostexit emptyPID+dead1 observation NOcontract
+blocker ifactivePID/owner/inputguards unchanged, prioridentityretained, existing
+zero/nosignal gate/cleanup/history/prefix/no-op retained; designonly/implementation
+NOTauthorizedbyreviewer. No rerun/dispatch/cancel/Native/source/index/push/lifecycle.
+Taskwork; manager/developerreadonlyproposal/exactreview/hostedstability pending.
+[Complete separate-attempt evidence and post-exit disposition](../../../../probes/TASK-045-tolerant-native-fields/hosted-review-48470024655-attempt2/ASSESSMENT.md).
+
+
+Developer/1 READONLYattempt2postexit mechanism: BOTHretainedPIDempty/dead1/status0/nosignal rows passnormal_exit_ready but currentscreenintPID failsfirst; oneordinarycontrol reproduces2rows/noPIDadoption/rawretention. MinimalTESTproposal controller+existingexit_readiness tests: explicitafter_exit keyword ONLY2existingpost/exit loops, exactblankPID+dead1 skipsabsentpanePID adoption/children, actualserverPID/rawmetadata retained, defaultactivePIDstrict; unchangednormalexitpending/nonzero/signal/timer/history guards. No cachedownerproof/newloop/grace/inputretry/product/workflow/toolpin. tmuxHomebrew3.7c→3.8 installationprovenancecorrelationonly/notruntimecausality.440source/LICENSE/indexunchanged/noimplementation/Native/CI/push. [Exact source/control/proposal](../../../../probes/TASK-045-tolerant-native-fields/post-exit-pane-assessment/ASSESSMENT.md).
+
+Manager/1: approve developer minimal TEST-only proposal in post-exit-pane-assessment/ASSESSMENT.md, independently compatible per attempt2/POSTEXIT-DISPOSITION. Exactly controller.py and existing test_claude_exit_readiness.py: explicit after_exit defaultFalse only at two existing post-/exit loops, blankPID+dead1 can be observed without coercing/adopting a missingPID or descendant query; preserve last verified PID/birth solely for cleanup and actual server tracking/raw evidence. Active empty/nonnumeric PID and unknown dead flags still fail; normal zero-status/no-signal/pending gates and all timer/history/prefix/cleanup checks unchanged. No product/workflow/pin/newwait/grace/retry/input authority. Targeted controls using both retained rows and negative cases, appropriate regression then exact freeze/window request. No Native/CI/push/index window yet. Homebrew installed tmux delta is correlation only.
+
+
+Developer/1 explicitpostexitTEST2path final: only2post-/exit loopsafter_exitTrue; defaultactiveunchanged; exactblankPID+dead1 observationskipabsentPID/children WITHOUTcachePIDsubstitution/adoption; numericserveralreadyknown+freshoriginalbirthtrack/no newserverauthority. normal_exit_ready/pending/nonzero/signal/remaining/clientclose/timer/history/prefix unchanged.167focusedP0.74s+full5489P126.02s18Native deselected/77warnings0F/E/skip,total91.01%,branch85.8048608665023%;Ruff345/map/collect18/whitespaceP.440manifest13e23829/exact2inv75faaa0f/patcha841da77/all440disk/other438+112product/CI/Release/defaults/LICENSE/indexverified. Initial2F165Pstrongguard fixture-setup error retained/correctedonlysetup. ActualblankPIDparse obstruction proved; underlyingtmuxversioncausalityunproved/stableseriespending. Exactwindow/reviewnext/noNative/CI/push. [Final evidence](../../../../probes/TASK-045-tolerant-native-fields/post-exit-pane-implementation/RESULTS.md).
+
+Manager/1: post-exit final5489P/167focused evidence inspected; all440 frozen disk hashes, empty index and owner LICENSE independently verified. Grant developer exclusive SOURCE-only index window exactly works/tests/native/claude/controller.py and works/tests/unit/test_claude_exit_readiness.py, manifest13e23829/inv75faaa0f/patcha841da77. Verify exact staged2 paths/bytes, commit, verify Git+disk freeze and releasewindow. No metadata/product/workflow/spec/owner staging/push/Native/CI. Final independent bounded review follows commit; taskwork, stability unmet.
+
+Manager/1: postexit SOURCEwindow released; exact2 commitdd664337deb5e2c4b989b70a84382e50edd8a72d/all440 Git+disk freeze13e23829 independently verified/indexempty. Request final bounded independent reviewer assessment of explicitpostexit-only blankPIDdead1 handling, preserving knownserver freshbirth tracking and priorpane cleanup-only, allactive/error/normalzero/signal/timer/history guards. Reuse5489full/167focused evidence; targeted controls as needed, no full/Native rerun absent concern. No CI/push until reviewer verdict; taskwork/stable series pending.
+
+## Final bounded post-exit observation review — reviewer/1
+
+NO BLOCKING LOCAL FINDING exactdd664337deb5e2c4b989b70a84382e50edd8a72d,
+440manifest13e23829782c63f486f85615be20aeabb19ceb5688866f2119cb60af1c1d6fe3.
+IndependentGit+disk440/exact2inv75faaa0f/patcha841da77/AST verified; other438/
+all112product/CI/Release/defaults/priorfixes/LICENSE/index preserved. Onlyexplicit
+2post-/exit loops permitblankPID+dead1; priorpane/birthcleanup-only retained,
+noadoption/descendants frommissingPID; freshnumericserveralreadyknown thenoriginal
+trackreadsactualbirth/rejectsreuse. Defaultactive/live/unknown/nonemptyinvalidstrict.
+normal_exit_ready/input/ownership/message/timer/history/prefix/no-op/close/cleanup
+bodies unchanged; deadalone/missingstatusnot success, nonzero/signal/malformed
+terminal, no newwait/retry/killauthority. Existingunitassertionsretained. Independent
+103P0.48s inclbothrealqueries→originalexitgate/raw+identitypreserved/servertracking/
+unknownserver+birthfailure/abnormalexit andadjacentmessageuncertaintycontrols.
+Workerfinal5489full+167focused XML0F/E/skip/branch85.8048608665 verified/reused;
+earlier166 and2F165 mockserver-setup mismatch preserved/notfinalproof, guardretained.
+No reviewerfullrerun/Native/source/index/CI/push/lifecycle. EmptyPIDcauseunproved,
+tmuxinstalled3.7c→3.8 correlationonly; laterNativecleanup/history proofs required.
+Taskwork; newcandidatehostedstability/formal submission/acceptance pending.
+[Exact bounded verdict and independent evidence](../../../../probes/TASK-045-tolerant-native-fields/reviewer-post-exit-pane/ASSESSMENT.md).
+
+Manager/1: final bounded postexit review accepted with no local blocker exactdd664337; independent103P plus verified5489/167 original evidence. All440Git+disk freeze reverified/indexempty. Authorize normal main push with concise task/ASSESSMENT metadata only; reviewer sole existing CI observer. Prior attempt1green/attempt2failure retained, no stable-series claim. No product/workflow/default changes or release/publication. Current candidate requires full hosted verification and repeats before formal acceptance.
