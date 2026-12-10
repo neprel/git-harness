@@ -1,20 +1,18 @@
 # Owner publishing guide
 
 The owner approved PyPI distribution/executable `git-harness`, Python package
-`git_harness` and repository `neprel/git-harness`. All configured stable releases,
-including initial version 1.0.0, use Trusted Publishing through `release.yml`.
-The owner has added a Pending Trusted Publisher and authorized this standard
-publication path. The manager coordinates the reviewed release commit and tag;
+`git_harness` and repository `neprel/git-harness`. All configured stable releases
+use Trusted Publishing through `release.yml`. Version 1.0.0 is already published;
+this patch prepares version 1.0.1 through the same release path.
+The manager coordinates the reviewed release commit and tag;
 implementation work alone does not authorize tags or account changes.
 
 ## Prepare the release
 
-Complete TASK-018 and TASK-016 checks before publication. Verify the intended
-public repository, release commit, approved support claims, package name and
-`works/pyproject.toml` version1.0.0. The recorded PyPI404 from2026-11-27 did not
-reserve the name; verify current name availability/ownership before publication.
-A Pending Trusted Publisher also does not reserve the project name.
-Do not rename the distribution automatically if the name is unavailable.
+Verify the intended public repository, reviewed release commit, approved support
+claims, existing project ownership and `works/pyproject.toml` version 1.0.1.
+Do not reuse the published 1.0.0 version. Preserve the existing publisher and
+release settings; account changes require owner authorization.
 
 Run CI and the manual build-only `release.yml` workflow. Manual dispatch cannot publish, even with tag-like refs, and does not require
 a PyPI publisher or `pypi` environment setup. PRs use CI; Release has only manual
@@ -23,7 +21,7 @@ CI run (push or manual) for the exact release commit, including its current atte
 and all thirteen required successful jobs. Missing, pending, failed or skipped gates
 block the release; an older green run cannot bypass a newer failure. Release records
 the CI run identity and does not run those test jobs again. Manual dispatch stays
-build-only for every version, including 1.0.0. Its exact tested wheel and sdist
+build-only for every version, including 1.0.1. Its exact tested wheel and sdist
 are available as artifact `distributions-COMMIT`; this is a dry run, not publication.
 A version-tag run builds, tests and publishes its own exact artifact pair. Do not
 rebuild or substitute files in the publish job. Verify the resulting project/version
@@ -44,10 +42,9 @@ reviewers: configured releases proceed automatically after checks/build,
 without another manual deployment approval. The verifier checks these existing
 settings; it does not create or modify them. Do not store a PyPI API token.
 
-For the first release, the owner configures a Pending Trusted Publisher under
-their PyPI account's Publishing page. After its first successful use, PyPI creates
-the project and converts it to a normal publisher without further configuration.
-For an existing project, the same values appear under Manage > Publishing:
+For the existing project, verify the publisher under Manage > Publishing.
+A Pending Trusted Publisher is only needed when creating a new project; successful
+first publication converts it to a normal publisher. The configured values are:
 
 | Field | Value |
 | --- | --- |
@@ -59,12 +56,12 @@ For an existing project, the same values appear under Manage > Publishing:
 
 Verify actual repository/workflow values before setup. Do not push an automatic
 publication tag until setup and release gates are complete. Account/environment
-setup remains an owner action. The pending configuration is owner-reported;
-verify that its values and the GitHub environment match before publication.
+setup remains an owner action. Verify that the existing publisher values and
+the GitHub environment match before publication.
 
 ## Version-tag release behavior
 
-An owner-controlled stable `vX.Y.Z` tag, including `v1.0.0`, triggers publication
+An owner-controlled stable `vX.Y.Z` tag, such as `v1.0.1`, triggers publication
 only after successful checks and build. Prerelease publication is not configured.
 Tag/package version must match; checkout must match the event SHA and belong to
 the protected default branch. Existing PyPI versions are refused, never replaced
