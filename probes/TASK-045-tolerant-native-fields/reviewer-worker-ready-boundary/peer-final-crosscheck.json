@@ -1,0 +1,39 @@
+{
+  "worker_corrected_final_control_XML": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "receipt": {
+    "stage": "timely-ready-during-last-sleep",
+    "outcome": "worker_start_timeout",
+    "logical_seconds": 15.001000000000001,
+    "events": [
+      "parent-spawn-lock-free",
+      "initialize-under-child-lock",
+      "initial-availability-probe",
+      "initialize-complete",
+      "proof-or-record-publication",
+      "proof-or-record-publication",
+      "ready-publication",
+      "child-entered-event-loop",
+      "parent-terminate"
+    ],
+    "last_parent_read_status": "starting",
+    "empty_child_log": true,
+    "controlled_not_historical_cause": true,
+    "last_parent_read_at": 14.99,
+    "sleep_started_at": 14.99,
+    "published_at": 14.995000000000001,
+    "ready_passes_original_parent_validation": true,
+    "parent_woke_at": 15.001000000000001
+  },
+  "original_initial_collection_error_not_counted": true,
+  "independent_own_control": "7P0.33s includes same strictly-timely case; separate copied snapshot/results, peer evidence untouched",
+  "hashes": {
+    "timely-ready-result.json": "143cbee0935f76080a13e18d4ebd615ddf7c510edbbb0cd5ca038e0eedcf6b91",
+    "timely-ready-final.xml": "cbd83b2a27cb6991c60bfc7a16e077ffd524d3ca398db3dd8d4f5229e7694317",
+    "timely-ready-final.log": "5cfdb693143dd829f4697a105492798cccaa2a64184caabd96cefb7a920eb70c"
+  }
+}

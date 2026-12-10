@@ -1,0 +1,924 @@
+{
+  "head": "5d41947f7d632c600423ff6348b99f2ff73673f5",
+  "API_conclusion": "failure",
+  "jobs_success": 12,
+  "jobs_failed": 1,
+  "artifact_bundles": 12,
+  "reports_verified": 22,
+  "aggregate_failures": 2,
+  "aggregate_errors": 0,
+  "aggregate_skips": 0,
+  "both_cycle_diagnostics_verified": true,
+  "pin_or_node_changes_vs_first_same_head": [],
+  "reports": [
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-antigravity.json",
+      "bytes": 1132,
+      "sha256": "4516da66ebae8f23e789b9f0d8030f20df64f10d10fff9bdc32cd5b78cf2030b",
+      "report": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [
+          {
+            "primary_native_canonical_events": 7,
+            "final_history_after_normal_exit": true,
+            "persisted_native_core_equal": true,
+            "persisted_native_loss_counts_equal": true,
+            "displayed_trigger_events_not_persisted": 3
+          }
+        ],
+        "client": "antigravity",
+        "suite": "acceptance",
+        "exit": 0,
+        "platform": "darwin",
+        "architecture": "x86_64",
+        "os_release": "24.6.0",
+        "pin": {
+          "version": "1.5.27",
+          "sha256": "844042752dcfc835af7e16cb83d4ee192c4c0ddd60bc98573e0e0f8eba3b2ed2",
+          "archive_sha256": "b6f9534b1cf31b9c9bb9c342c6171fecbf319c789ef21ae8518325cfaf29e3f9",
+          "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.27/agy_cli_mac_x64.tar.gz",
+          "release_tag": "1.5.27",
+          "platform": "darwin",
+          "architecture": "x86_64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+          "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+        }
+      }
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-claude.json",
+      "bytes": 7166,
+      "sha256": "91994e8dc7b9b5345de1a6c214c2d92bf8413dd28c412a2fd58c5feb54b02cde",
+      "report": {
+        "tests": 3,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [
+          {
+            "case": "claude-imported",
+            "error_type": "ValueError",
+            "frames": [],
+            "stage": null,
+            "error_line": 451,
+            "controller_exit": null,
+            "audited_exit": 1,
+            "error_file": "controller.py",
+            "closing_worker": {},
+            "observation": {
+              "theme_visible": false,
+              "key_confirmation_visible": false,
+              "security_visible": false,
+              "trust_visible": false,
+              "shortcuts_visible": false,
+              "theme_action_sent": true,
+              "key_action_sent": true,
+              "trust_action_sent": true,
+              "optional_mcp_declined": false,
+              "pane_dead": false,
+              "visible_characters": 40,
+              "screen_rows": 40,
+              "screen_width": 120,
+              "screen_height": 40,
+              "screen_cursor_x": 2,
+              "screen_cursor_y": 37,
+              "composer_upper_border": true,
+              "composer_empty_prompt": true,
+              "composer_lower_border": true,
+              "composer_known_footer": true,
+              "composer_footer_characters": 36,
+              "owned_startup_pending": false,
+              "owned_registration_error_group": null,
+              "owned_registration_missing_cause": null,
+              "owned_owner_present": true,
+              "owned_owner_alive": true,
+              "owned_pending_stage": 4,
+              "owned_pending_validated": true,
+              "owned_pending_error_group": null,
+              "owned_pending_missing_cause": false,
+              "probe_available": true,
+              "probe_unknown": false,
+              "probe_safe_terminal": true,
+              "probe_foreground": true,
+              "probe_geometry_valid": true,
+              "probe_before_present": true,
+              "probe_endpoint_present": true,
+              "probe_geometry_present": true,
+              "probe_visible_present": true,
+              "probe_frames_equal": true,
+              "probe_geometry_equal": true,
+              "probe_native_observations_equal": true,
+              "frame_theme_visible": false,
+              "frame_key_visible": false,
+              "frame_security_visible": false,
+              "frame_trust_visible": false,
+              "frame_mcp_visible": false,
+              "frame_dev_visible": false,
+              "frame_owned_warning": false,
+              "frame_channel_warning": false,
+              "frame_transport_warning": false,
+              "composer_prompt_form": 4,
+              "composer_lower_form": 2,
+              "composer_prompt_length": 0,
+              "composer_lower_length": 0,
+              "native_metadata_present": false,
+              "native_metadata_regular": null,
+              "native_metadata_size_ok": null,
+              "native_metadata_object": null,
+              "native_metadata_types_ok": null,
+              "native_metadata_error_group": 1,
+              "native_metadata_missing_cause": true,
+              "native_metadata_pid_match": null,
+              "native_metadata_sid_match": null,
+              "native_metadata_cwd_match": null,
+              "native_metadata_version_match": null,
+              "native_metadata_kind_match": null,
+              "native_metadata_entrypoint_match": null,
+              "native_metadata_status": null,
+              "native_metadata_domain_match": null,
+              "native_metadata_start_grammar": null,
+              "native_metadata_pid_known": true,
+              "native_metadata_sid_known": true,
+              "native_metadata_read": true
+            }
+          },
+          {
+            "case": "claude-ordinary",
+            "error_type": "ValueError",
+            "frames": [],
+            "stage": null,
+            "error_line": 451,
+            "controller_exit": null,
+            "audited_exit": 1,
+            "error_file": "controller.py",
+            "closing_worker": {},
+            "observation": {
+              "theme_visible": false,
+              "key_confirmation_visible": false,
+              "security_visible": false,
+              "trust_visible": false,
+              "shortcuts_visible": false,
+              "theme_action_sent": true,
+              "key_action_sent": true,
+              "trust_action_sent": true,
+              "optional_mcp_declined": false,
+              "pane_dead": false,
+              "visible_characters": 40,
+              "screen_rows": 40,
+              "screen_width": 120,
+              "screen_height": 40,
+              "screen_cursor_x": 2,
+              "screen_cursor_y": 37,
+              "composer_upper_border": true,
+              "composer_empty_prompt": true,
+              "composer_lower_border": true,
+              "composer_known_footer": true,
+              "composer_footer_characters": 36,
+              "owned_startup_pending": false,
+              "owned_registration_error_group": null,
+              "owned_registration_missing_cause": null,
+              "owned_owner_present": true,
+              "owned_owner_alive": true,
+              "owned_pending_stage": 4,
+              "owned_pending_validated": true,
+              "owned_pending_error_group": null,
+              "owned_pending_missing_cause": false,
+              "probe_available": true,
+              "probe_unknown": false,
+              "probe_safe_terminal": true,
+              "probe_foreground": true,
+              "probe_geometry_valid": true,
+              "probe_before_present": true,
+              "probe_endpoint_present": true,
+              "probe_geometry_present": true,
+              "probe_visible_present": true,
+              "probe_frames_equal": true,
+              "probe_geometry_equal": true,
+              "probe_native_observations_equal": true,
+              "frame_theme_visible": false,
+              "frame_key_visible": false,
+              "frame_security_visible": false,
+              "frame_trust_visible": false,
+              "frame_mcp_visible": false,
+              "frame_dev_visible": false,
+              "frame_owned_warning": false,
+              "frame_channel_warning": false,
+              "frame_transport_warning": false,
+              "composer_prompt_form": 4,
+              "composer_lower_form": 2,
+              "composer_prompt_length": 0,
+              "composer_lower_length": 0,
+              "native_metadata_present": false,
+              "native_metadata_regular": null,
+              "native_metadata_size_ok": null,
+              "native_metadata_object": null,
+              "native_metadata_types_ok": null,
+              "native_metadata_error_group": 1,
+              "native_metadata_missing_cause": true,
+              "native_metadata_pid_match": null,
+              "native_metadata_sid_match": null,
+              "native_metadata_cwd_match": null,
+              "native_metadata_version_match": null,
+              "native_metadata_kind_match": null,
+              "native_metadata_entrypoint_match": null,
+              "native_metadata_status": null,
+              "native_metadata_domain_match": null,
+              "native_metadata_start_grammar": null,
+              "native_metadata_pid_known": true,
+              "native_metadata_sid_known": true,
+              "native_metadata_read": true
+            }
+          }
+        ],
+        "observations": [],
+        "client": "claude",
+        "suite": "acceptance",
+        "exit": 1,
+        "platform": "darwin",
+        "architecture": "x86_64",
+        "os_release": "24.6.0",
+        "pin": {
+          "version": "2.1.337",
+          "sha256": "c42fbaf51be2563b983cc7ec7926688fa1dc994857c1c550220b0099fcdf4d8f",
+          "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+          "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+          "package": "@anthropic-ai/claude-code",
+          "platform": "darwin",
+          "architecture": "x86_64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+          "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+        }
+      }
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-codex.json",
+      "bytes": 817,
+      "sha256": "58f17fbd77259dbb666bc0209b1af9e88d5f76dfe601c41b3ce4bac192d23438",
+      "report": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "codex",
+        "suite": "acceptance",
+        "exit": 0,
+        "platform": "darwin",
+        "architecture": "x86_64",
+        "os_release": "24.6.0",
+        "pin": {
+          "version": "0.175.0",
+          "sha256": "0202833d13666f3e40948691576b02e98776e34173fff1bb48fcc104c5aa06b7",
+          "lock_sha256": "0e3eff5a9c3dea9ca6ed20f82d430640820bb61e21db63253c26c4617b74add9",
+          "source": "https://registry.npmjs.org/@openai/codex",
+          "package": "@openai/codex",
+          "platform": "darwin",
+          "architecture": "x86_64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+          "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+        }
+      }
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-cycle.json",
+      "bytes": 27748,
+      "sha256": "88041f4f42f1c6b4d84ce710ced33edb4468b2f103ee067a7b594484b4dc9306",
+      "report": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "codex",
+        "suite": "cycle",
+        "exit": 0,
+        "platform": "darwin",
+        "architecture": "x86_64",
+        "os_release": "24.6.0",
+        "pin": {
+          "version": "0.175.0",
+          "sha256": "0202833d13666f3e40948691576b02e98776e34173fff1bb48fcc104c5aa06b7",
+          "lock_sha256": "0e3eff5a9c3dea9ca6ed20f82d430640820bb61e21db63253c26c4617b74add9",
+          "source": "https://registry.npmjs.org/@openai/codex",
+          "package": "@openai/codex",
+          "platform": "darwin",
+          "architecture": "x86_64"
+        },
+        "diagnostics": {
+          "status": "captured",
+          "bytes": 24276,
+          "sha256": "20ea1b2b2cff1079de6efcfae037e092e9cce567b6534dd41f83de980e95bc25",
+          "text": "warning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'origin'\nwarning: Claude read_history: additional native field 'promptId'\nwarning: Claude read_history: additional native field 'promptSource'\nwarning: Claude read_history: additional native field 'turnOrigin'\nwarning: Claude read_history: additional native field 'turnPromptId'\nwarning: Claude read_history: additional native field 'apiBlockIndex'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'madeBy'\nwarning: Claude read_history: additional native field 'perTurnEffort'\nwarning: Claude read_history: additional native field 'promptCacheRequested'\nwarning: Claude read_history: additional native field 'requestRef'\nwarning: Claude read_history: additional native field 'requestedModel'\nwarning: Claude read_history: additional native field 'session_id'\nwarning: Claude read_history: additional native field 'stop_details'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'origin'\nwarning: Claude read_history: additional native field 'promptId'\nwarning: Claude read_history: additional native field 'promptSource'\nwarning: Claude read_history: additional native field 'turnOrigin'\nwarning: Claude read_history: additional native field 'turnPromptId'\nwarning: Claude read_history: additional native field 'apiBlockIndex'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'madeBy'\nwarning: Claude read_history: additional native field 'perTurnEffort'\nwarning: Claude read_history: additional native field 'promptCacheRequested'\nwarning: Claude read_history: additional native field 'requestRef'\nwarning: Claude read_history: additional native field 'requestedModel'\nwarning: Claude read_history: additional native field 'session_id'\nwarning: Claude read_history: additional native field 'stop_details'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'origin'\nwarning: Claude read_history: additional native field 'promptId'\nwarning: Claude read_history: additional native field 'promptSource'\nwarning: Claude read_history: additional native field 'turnOrigin'\nwarning: Claude read_history: additional native field 'turnPromptId'\nwarning: Claude read_history: additional native field 'apiBlockIndex'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'madeBy'\nwarning: Claude read_history: additional native field 'perTurnEffort'\nwarning: Claude read_history: additional native field 'promptCacheRequested'\nwarning: Claude read_history: additional native field 'requestRef'\nwarning: Claude read_history: additional native field 'requestedModel'\nwarning: Claude read_history: additional native field 'session_id'\nwarning: Claude read_history: additional native field 'stop_details'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'origin'\nwarning: Claude read_history: additional native field 'promptId'\nwarning: Claude read_history: additional native field 'promptSource'\nwarning: Claude read_history: additional native field 'turnOrigin'\nwarning: Claude read_history: additional native field 'turnPromptId'\nwarning: Claude read_history: additional native field 'apiBlockIndex'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'madeBy'\nwarning: Claude read_history: additional native field 'perTurnEffort'\nwarning: Claude read_history: additional native field 'promptCacheRequested'\nwarning: Claude read_history: additional native field 'requestRef'\nwarning: Claude read_history: additional native field 'requestedModel'\nwarning: Claude read_history: additional native field 'session_id'\nwarning: Claude read_history: additional native field 'stop_details'\nwarning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: Destination projection reports losses; canonical originals remain available.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'origin'\nwarning: Claude read_history: additional native field 'promptId'\nwarning: Claude read_history: additional native field 'promptSource'\nwarning: Claude read_history: additional native field 'turnOrigin'\nwarning: Claude read_history: additional native field 'turnPromptId'\nwarning: Claude read_history: additional native field 'apiBlockIndex'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'madeBy'\nwarning: Claude read_history: additional native field 'perTurnEffort'\nwarning: Claude read_history: additional native field 'promptCacheRequested'\nwarning: Claude read_history: additional native field 'requestRef'\nwarning: Claude read_history: additional native field 'requestedModel'\nwarning: Claude read_history: additional native field 'session_id'\nwarning: Claude read_history: additional native field 'stop_details'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'origin'\nwarning: Claude read_history: additional native field 'promptId'\nwarning: Claude read_history: additional native field 'promptSource'\nwarning: Claude read_history: additional native field 'turnOrigin'\nwarning: Claude read_history: additional native field 'turnPromptId'\nwarning: Claude read_history: additional native field 'apiBlockIndex'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'madeBy'\nwarning: Claude read_history: additional native field 'perTurnEffort'\nwarning: Claude read_history: additional native field 'promptCacheRequested'\nwarning: Claude read_history: additional native field 'requestRef'\nwarning: Claude read_history: additional native field 'requestedModel'\nwarning: Claude read_history: additional native field 'session_id'\nwarning: Claude read_history: additional native field 'stop_details'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'outcome'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'busy'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'agents'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'rawFinish'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'outcome'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'busy'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Destination projection reports losses; canonical originals remain available.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'outcome'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'busy'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'agents'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'rawFinish'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'outcome'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'busy'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Pi read_history: additional native field 'durationMs'\nwarning: Pi read_history: additional native field 'rawStopReason'\nwarning: Pi read_history: additional native field 'responseId'\nwarning: Pi read_history: additional native field 'thinkingLevel'\nwarning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Destination projection reports losses; canonical originals remain available.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Pi read_history: additional native field 'durationMs'\nwarning: Pi read_history: additional native field 'rawStopReason'\nwarning: Pi read_history: additional native field 'responseId'\nwarning: Pi read_history: additional native field 'thinkingLevel'\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history user-step payload: additional native field 3\nwarning: Antigravity read_history user-step payload: additional native field 4\nwarning: Antigravity read_history user-step payload: additional native field 12\nwarning: Antigravity read_history user-step payload: additional native field 18\nwarning: Antigravity read_history system-step payload: additional native field 1\nwarning: Antigravity read_history system-step payload: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 1\nwarning: Antigravity read_history agent message: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 5\nwarning: Antigravity read_history agent message: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 8\nwarning: Antigravity read_history assistant-step payload: additional native field 12\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history user-step payload: additional native field 3\nwarning: Antigravity read_history user-step payload: additional native field 4\nwarning: Antigravity read_history user-step payload: additional native field 12\nwarning: Antigravity read_history user-step payload: additional native field 18\nwarning: Antigravity read_history system-step payload: additional native field 1\nwarning: Antigravity read_history system-step payload: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 1\nwarning: Antigravity read_history agent message: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 5\nwarning: Antigravity read_history agent message: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 8\nwarning: Antigravity read_history assistant-step payload: additional native field 12\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Destination projection reports losses; canonical originals remain available.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history user-step payload: additional native field 3\nwarning: Antigravity read_history user-step payload: additional native field 4\nwarning: Antigravity read_history user-step payload: additional native field 12\nwarning: Antigravity read_history user-step payload: additional native field 18\nwarning: Antigravity read_history system-step payload: additional native field 1\nwarning: Antigravity read_history system-step payload: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 1\nwarning: Antigravity read_history agent message: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 5\nwarning: Antigravity read_history agent message: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 8\nwarning: Antigravity read_history assistant-step payload: additional native field 12\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history user-step payload: additional native field 3\nwarning: Antigravity read_history user-step payload: additional native field 4\nwarning: Antigravity read_history user-step payload: additional native field 12\nwarning: Antigravity read_history user-step payload: additional native field 18\nwarning: Antigravity read_history system-step payload: additional native field 1\nwarning: Antigravity read_history system-step payload: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 1\nwarning: Antigravity read_history agent message: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 5\nwarning: Antigravity read_history agent message: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 8\nwarning: Antigravity read_history assistant-step payload: additional native field 12\nwarning: Codex read_history: additional native field 'thread_settings'\n",
+          "text_bytes": 24276,
+          "text_sha256": "20ea1b2b2cff1079de6efcfae037e092e9cce567b6534dd41f83de980e95bc25",
+          "redacted": false
+        },
+        "clients": {
+          "codex": {
+            "version": "0.175.0",
+            "sha256": "0202833d13666f3e40948691576b02e98776e34173fff1bb48fcc104c5aa06b7",
+            "lock_sha256": "0e3eff5a9c3dea9ca6ed20f82d430640820bb61e21db63253c26c4617b74add9",
+            "source": "https://registry.npmjs.org/@openai/codex",
+            "package": "@openai/codex",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          },
+          "claude": {
+            "version": "2.1.337",
+            "sha256": "c42fbaf51be2563b983cc7ec7926688fa1dc994857c1c550220b0099fcdf4d8f",
+            "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+            "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+            "package": "@anthropic-ai/claude-code",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          },
+          "opencode": {
+            "version": "2.5.0",
+            "sha256": "ba031fe0379a768cda5e9c14c664313e31295935c9433727a547d03649b8163a",
+            "lock_sha256": "c4f312f861bcaf4d59f7e2da3dbcae1dd2c50395cc3e4c6462c74dd60f24a73d",
+            "source": "https://registry.npmjs.org/@opencode/cli",
+            "package": "@opencode/cli",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          },
+          "pi": {
+            "version": "1.8.0",
+            "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+            "lock_sha256": "8bba4db4b8607da086e61712312922d2964a5a9a56812cdb57eb774fd4f71b99",
+            "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+            "package": "@earendil-works/pi-coding-agent",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          },
+          "antigravity": {
+            "version": "1.5.27",
+            "sha256": "844042752dcfc835af7e16cb83d4ee192c4c0ddd60bc98573e0e0f8eba3b2ed2",
+            "archive_sha256": "b6f9534b1cf31b9c9bb9c342c6171fecbf319c789ef21ae8518325cfaf29e3f9",
+            "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.27/agy_cli_mac_x64.tar.gz",
+            "release_tag": "1.5.27",
+            "platform": "darwin",
+            "architecture": "x86_64"
+          }
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+          "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+        }
+      }
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-opencode.json",
+      "bytes": 818,
+      "sha256": "01c6692dd12f699d240fafb0dae3d4c888c2386d2f37dcd7652cd658a80a50c5",
+      "report": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "opencode",
+        "suite": "acceptance",
+        "exit": 0,
+        "platform": "darwin",
+        "architecture": "x86_64",
+        "os_release": "24.6.0",
+        "pin": {
+          "version": "2.5.0",
+          "sha256": "ba031fe0379a768cda5e9c14c664313e31295935c9433727a547d03649b8163a",
+          "lock_sha256": "c4f312f861bcaf4d59f7e2da3dbcae1dd2c50395cc3e4c6462c74dd60f24a73d",
+          "source": "https://registry.npmjs.org/@opencode/cli",
+          "package": "@opencode/cli",
+          "platform": "darwin",
+          "architecture": "x86_64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+          "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+        }
+      }
+    },
+    {
+      "path": "artifacts/macos-native-acceptance-all-1/macos-native-acceptance-pi.json",
+      "bytes": 848,
+      "sha256": "5a3bfcb5a95dd52f7d96d43f569f966695a7c4002136dce7f5c296eff9b20ca7",
+      "report": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "pi",
+        "suite": "acceptance",
+        "exit": 0,
+        "platform": "darwin",
+        "architecture": "x86_64",
+        "os_release": "24.6.0",
+        "pin": {
+          "version": "1.8.0",
+          "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+          "lock_sha256": "8bba4db4b8607da086e61712312922d2964a5a9a56812cdb57eb774fd4f71b99",
+          "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+          "package": "@earendil-works/pi-coding-agent",
+          "platform": "darwin",
+          "architecture": "x86_64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+          "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-antigravity.json",
+      "bytes": 1146,
+      "sha256": "5283a35a8370292fb978086464fbe850cc2cfa8f0943d67dd9912f129975e596",
+      "report": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [
+          {
+            "primary_native_canonical_events": 7,
+            "final_history_after_normal_exit": true,
+            "persisted_native_core_equal": true,
+            "persisted_native_loss_counts_equal": true,
+            "displayed_trigger_events_not_persisted": 3
+          }
+        ],
+        "client": "antigravity",
+        "suite": "acceptance",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "aarch64",
+        "os_release": "7.0.0-1020-azure",
+        "pin": {
+          "version": "1.5.27",
+          "sha256": "8cfc8f3138f7f93a8d7803d450379f27db9319c144102ad75635ef5f41f7d049",
+          "archive_sha256": "bd48b7c4d813475221540ed0dc6e1b7bdc5403f7a7542dab0a7f420bd44ae54d",
+          "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.27/agy_cli_linux_arm64.tar.gz",
+          "release_tag": "1.5.27",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+          "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-claude.json",
+      "bytes": 852,
+      "sha256": "2b43e80c1ef8a9bbb62309029c0c4efba5ed4915d584c4377a675b5637e89889",
+      "report": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "claude",
+        "suite": "acceptance",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "aarch64",
+        "os_release": "7.0.0-1020-azure",
+        "pin": {
+          "version": "2.1.337",
+          "sha256": "1159d8c5981163c3c988f8f543f0314ae2decee19d9c97926bad203ce93fb5ca",
+          "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+          "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+          "package": "@anthropic-ai/claude-code",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+          "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-codex.json",
+      "bytes": 827,
+      "sha256": "1f25b82679569e0cef1480dd8ad90ba7db39e93d0d2ef90ebbd86e1181ac68de",
+      "report": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "codex",
+        "suite": "acceptance",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "aarch64",
+        "os_release": "7.0.0-1020-azure",
+        "pin": {
+          "version": "0.175.0",
+          "sha256": "923388e6efdfe5aad451cbbbbbdb6942e4cb56d760f440a7c412ace24e77a752",
+          "lock_sha256": "0e3eff5a9c3dea9ca6ed20f82d430640820bb61e21db63253c26c4617b74add9",
+          "source": "https://registry.npmjs.org/@openai/codex",
+          "package": "@openai/codex",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+          "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-cycle.json",
+      "bytes": 27762,
+      "sha256": "5d2116d44977dba2e09a1d47a821cf04a225fbe4d6fa28d0322658c801776c60",
+      "report": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "codex",
+        "suite": "cycle",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "aarch64",
+        "os_release": "7.0.0-1020-azure",
+        "pin": {
+          "version": "0.175.0",
+          "sha256": "923388e6efdfe5aad451cbbbbbdb6942e4cb56d760f440a7c412ace24e77a752",
+          "lock_sha256": "0e3eff5a9c3dea9ca6ed20f82d430640820bb61e21db63253c26c4617b74add9",
+          "source": "https://registry.npmjs.org/@openai/codex",
+          "package": "@openai/codex",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "diagnostics": {
+          "status": "captured",
+          "bytes": 24276,
+          "sha256": "20ea1b2b2cff1079de6efcfae037e092e9cce567b6534dd41f83de980e95bc25",
+          "text": "warning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'origin'\nwarning: Claude read_history: additional native field 'promptId'\nwarning: Claude read_history: additional native field 'promptSource'\nwarning: Claude read_history: additional native field 'turnOrigin'\nwarning: Claude read_history: additional native field 'turnPromptId'\nwarning: Claude read_history: additional native field 'apiBlockIndex'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'madeBy'\nwarning: Claude read_history: additional native field 'perTurnEffort'\nwarning: Claude read_history: additional native field 'promptCacheRequested'\nwarning: Claude read_history: additional native field 'requestRef'\nwarning: Claude read_history: additional native field 'requestedModel'\nwarning: Claude read_history: additional native field 'session_id'\nwarning: Claude read_history: additional native field 'stop_details'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'origin'\nwarning: Claude read_history: additional native field 'promptId'\nwarning: Claude read_history: additional native field 'promptSource'\nwarning: Claude read_history: additional native field 'turnOrigin'\nwarning: Claude read_history: additional native field 'turnPromptId'\nwarning: Claude read_history: additional native field 'apiBlockIndex'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'madeBy'\nwarning: Claude read_history: additional native field 'perTurnEffort'\nwarning: Claude read_history: additional native field 'promptCacheRequested'\nwarning: Claude read_history: additional native field 'requestRef'\nwarning: Claude read_history: additional native field 'requestedModel'\nwarning: Claude read_history: additional native field 'session_id'\nwarning: Claude read_history: additional native field 'stop_details'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'origin'\nwarning: Claude read_history: additional native field 'promptId'\nwarning: Claude read_history: additional native field 'promptSource'\nwarning: Claude read_history: additional native field 'turnOrigin'\nwarning: Claude read_history: additional native field 'turnPromptId'\nwarning: Claude read_history: additional native field 'apiBlockIndex'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'madeBy'\nwarning: Claude read_history: additional native field 'perTurnEffort'\nwarning: Claude read_history: additional native field 'promptCacheRequested'\nwarning: Claude read_history: additional native field 'requestRef'\nwarning: Claude read_history: additional native field 'requestedModel'\nwarning: Claude read_history: additional native field 'session_id'\nwarning: Claude read_history: additional native field 'stop_details'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'origin'\nwarning: Claude read_history: additional native field 'promptId'\nwarning: Claude read_history: additional native field 'promptSource'\nwarning: Claude read_history: additional native field 'turnOrigin'\nwarning: Claude read_history: additional native field 'turnPromptId'\nwarning: Claude read_history: additional native field 'apiBlockIndex'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'madeBy'\nwarning: Claude read_history: additional native field 'perTurnEffort'\nwarning: Claude read_history: additional native field 'promptCacheRequested'\nwarning: Claude read_history: additional native field 'requestRef'\nwarning: Claude read_history: additional native field 'requestedModel'\nwarning: Claude read_history: additional native field 'session_id'\nwarning: Claude read_history: additional native field 'stop_details'\nwarning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: Destination projection reports losses; canonical originals remain available.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'origin'\nwarning: Claude read_history: additional native field 'promptId'\nwarning: Claude read_history: additional native field 'promptSource'\nwarning: Claude read_history: additional native field 'turnOrigin'\nwarning: Claude read_history: additional native field 'turnPromptId'\nwarning: Claude read_history: additional native field 'apiBlockIndex'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'madeBy'\nwarning: Claude read_history: additional native field 'perTurnEffort'\nwarning: Claude read_history: additional native field 'promptCacheRequested'\nwarning: Claude read_history: additional native field 'requestRef'\nwarning: Claude read_history: additional native field 'requestedModel'\nwarning: Claude read_history: additional native field 'session_id'\nwarning: Claude read_history: additional native field 'stop_details'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'origin'\nwarning: Claude read_history: additional native field 'promptId'\nwarning: Claude read_history: additional native field 'promptSource'\nwarning: Claude read_history: additional native field 'turnOrigin'\nwarning: Claude read_history: additional native field 'turnPromptId'\nwarning: Claude read_history: additional native field 'apiBlockIndex'\nwarning: Claude read_history: additional native field 'entrypoint'\nwarning: Claude read_history: additional native field 'madeBy'\nwarning: Claude read_history: additional native field 'perTurnEffort'\nwarning: Claude read_history: additional native field 'promptCacheRequested'\nwarning: Claude read_history: additional native field 'requestRef'\nwarning: Claude read_history: additional native field 'requestedModel'\nwarning: Claude read_history: additional native field 'session_id'\nwarning: Claude read_history: additional native field 'stop_details'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'outcome'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'busy'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'agents'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'rawFinish'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'outcome'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'busy'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Destination projection reports losses; canonical originals remain available.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'outcome'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'busy'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'agents'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'finish'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'rawFinish'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'agent'\nwarning: OpenCode read_history: additional native field 'cost'\nwarning: OpenCode read_history: additional native field 'model'\nwarning: OpenCode read_history: additional native field 'outcome'\nwarning: OpenCode read_history: additional native field 'tokens'\nwarning: OpenCode read_history: additional native field 'busy'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: OpenCode read_history: additional native field 'firstToken'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Pi read_history: additional native field 'durationMs'\nwarning: Pi read_history: additional native field 'rawStopReason'\nwarning: Pi read_history: additional native field 'responseId'\nwarning: Pi read_history: additional native field 'thinkingLevel'\nwarning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Destination projection reports losses; canonical originals remain available.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Pi read_history: additional native field 'durationMs'\nwarning: Pi read_history: additional native field 'rawStopReason'\nwarning: Pi read_history: additional native field 'responseId'\nwarning: Pi read_history: additional native field 'thinkingLevel'\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history user-step payload: additional native field 3\nwarning: Antigravity read_history user-step payload: additional native field 4\nwarning: Antigravity read_history user-step payload: additional native field 12\nwarning: Antigravity read_history user-step payload: additional native field 18\nwarning: Antigravity read_history system-step payload: additional native field 1\nwarning: Antigravity read_history system-step payload: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 1\nwarning: Antigravity read_history agent message: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 5\nwarning: Antigravity read_history agent message: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 8\nwarning: Antigravity read_history assistant-step payload: additional native field 12\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history user-step payload: additional native field 3\nwarning: Antigravity read_history user-step payload: additional native field 4\nwarning: Antigravity read_history user-step payload: additional native field 12\nwarning: Antigravity read_history user-step payload: additional native field 18\nwarning: Antigravity read_history system-step payload: additional native field 1\nwarning: Antigravity read_history system-step payload: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 1\nwarning: Antigravity read_history agent message: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 5\nwarning: Antigravity read_history agent message: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 8\nwarning: Antigravity read_history assistant-step payload: additional native field 12\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Resuming transferred history can send prior contents to its provider. Review privacy and costs.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Destination projection reports losses; canonical originals remain available.\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Codex read_history: additional native field 'thread_settings'\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history user-step payload: additional native field 3\nwarning: Antigravity read_history user-step payload: additional native field 4\nwarning: Antigravity read_history user-step payload: additional native field 12\nwarning: Antigravity read_history user-step payload: additional native field 18\nwarning: Antigravity read_history system-step payload: additional native field 1\nwarning: Antigravity read_history system-step payload: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 1\nwarning: Antigravity read_history agent message: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 5\nwarning: Antigravity read_history agent message: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 8\nwarning: Antigravity read_history assistant-step payload: additional native field 12\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history user-step payload: additional native field 3\nwarning: Antigravity read_history user-step payload: additional native field 4\nwarning: Antigravity read_history user-step payload: additional native field 12\nwarning: Antigravity read_history user-step payload: additional native field 18\nwarning: Antigravity read_history system-step payload: additional native field 1\nwarning: Antigravity read_history system-step payload: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 1\nwarning: Antigravity read_history agent message: additional native field 2\nwarning: Antigravity read_history agent message: additional native field 5\nwarning: Antigravity read_history agent message: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 6\nwarning: Antigravity read_history assistant-step payload: additional native field 8\nwarning: Antigravity read_history assistant-step payload: additional native field 12\nwarning: Codex read_history: additional native field 'thread_settings'\n",
+          "text_bytes": 24276,
+          "text_sha256": "20ea1b2b2cff1079de6efcfae037e092e9cce567b6534dd41f83de980e95bc25",
+          "redacted": false
+        },
+        "clients": {
+          "codex": {
+            "version": "0.175.0",
+            "sha256": "923388e6efdfe5aad451cbbbbbdb6942e4cb56d760f440a7c412ace24e77a752",
+            "lock_sha256": "0e3eff5a9c3dea9ca6ed20f82d430640820bb61e21db63253c26c4617b74add9",
+            "source": "https://registry.npmjs.org/@openai/codex",
+            "package": "@openai/codex",
+            "platform": "linux",
+            "architecture": "aarch64"
+          },
+          "claude": {
+            "version": "2.1.337",
+            "sha256": "1159d8c5981163c3c988f8f543f0314ae2decee19d9c97926bad203ce93fb5ca",
+            "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+            "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+            "package": "@anthropic-ai/claude-code",
+            "platform": "linux",
+            "architecture": "aarch64"
+          },
+          "opencode": {
+            "version": "2.5.0",
+            "sha256": "c65e832a3dae010cf928be5b3111cfbae1491b24f745f881b393fe317eefe80c",
+            "lock_sha256": "c4f312f861bcaf4d59f7e2da3dbcae1dd2c50395cc3e4c6462c74dd60f24a73d",
+            "source": "https://registry.npmjs.org/@opencode/cli",
+            "package": "@opencode/cli",
+            "platform": "linux",
+            "architecture": "aarch64"
+          },
+          "pi": {
+            "version": "1.8.0",
+            "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+            "lock_sha256": "8bba4db4b8607da086e61712312922d2964a5a9a56812cdb57eb774fd4f71b99",
+            "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+            "package": "@earendil-works/pi-coding-agent",
+            "platform": "linux",
+            "architecture": "aarch64"
+          },
+          "antigravity": {
+            "version": "1.5.27",
+            "sha256": "8cfc8f3138f7f93a8d7803d450379f27db9319c144102ad75635ef5f41f7d049",
+            "archive_sha256": "bd48b7c4d813475221540ed0dc6e1b7bdc5403f7a7542dab0a7f420bd44ae54d",
+            "source": "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.27/agy_cli_linux_arm64.tar.gz",
+            "release_tag": "1.5.27",
+            "platform": "linux",
+            "architecture": "aarch64"
+          }
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+          "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-opencode.json",
+      "bytes": 828,
+      "sha256": "74fa3a5e0cdb79ba148ea2f11f1290ceeb94391d48878dcc8c3c158a59843c94",
+      "report": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "opencode",
+        "suite": "acceptance",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "aarch64",
+        "os_release": "7.0.0-1020-azure",
+        "pin": {
+          "version": "2.5.0",
+          "sha256": "c65e832a3dae010cf928be5b3111cfbae1491b24f745f881b393fe317eefe80c",
+          "lock_sha256": "c4f312f861bcaf4d59f7e2da3dbcae1dd2c50395cc3e4c6462c74dd60f24a73d",
+          "source": "https://registry.npmjs.org/@opencode/cli",
+          "package": "@opencode/cli",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+          "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-pi.json",
+      "bytes": 858,
+      "sha256": "643e3d4d0085eaee8c77b2f6febd08e3860b3f97eff4dbb39f27bee6e7b90f75",
+      "report": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "pi",
+        "suite": "acceptance",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "aarch64",
+        "os_release": "7.0.0-1020-azure",
+        "pin": {
+          "version": "1.8.0",
+          "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+          "lock_sha256": "8bba4db4b8607da086e61712312922d2964a5a9a56812cdb57eb774fd4f71b99",
+          "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+          "package": "@earendil-works/pi-coding-agent",
+          "platform": "linux",
+          "architecture": "aarch64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+          "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-claude-1/native-foundation.json",
+      "bytes": 850,
+      "sha256": "70c71c78c9025f07bccb2105187b215893d9153f810feab6fc2647382285265e",
+      "report": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "claude",
+        "suite": "foundation",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "x86_64",
+        "os_release": "7.0.0-1020-azure",
+        "pin": {
+          "version": "2.1.337",
+          "sha256": "e102f5752019657477a0f39f9c8eed2bab7bf99e6adbbe4be10f939a8990e282",
+          "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+          "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+          "package": "@anthropic-ai/claude-code",
+          "platform": "linux",
+          "architecture": "x86_64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+          "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-codex-1/native-foundation.json",
+      "bytes": 825,
+      "sha256": "bdaf86cc7e26f600fbbdce899448faf1af2b3bd0eb75bdf8c0e0f4751b9bd7ac",
+      "report": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "codex",
+        "suite": "foundation",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "x86_64",
+        "os_release": "7.0.0-1020-azure",
+        "pin": {
+          "version": "0.175.0",
+          "sha256": "fa832e9d70ff4dd36ae29ac1fa3bfa58f37d4a54e5c0ebfa7b05829bdadf28b0",
+          "lock_sha256": "0e3eff5a9c3dea9ca6ed20f82d430640820bb61e21db63253c26c4617b74add9",
+          "source": "https://registry.npmjs.org/@openai/codex",
+          "package": "@openai/codex",
+          "platform": "linux",
+          "architecture": "x86_64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+          "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-opencode-1/native-foundation.json",
+      "bytes": 826,
+      "sha256": "eab0c7e4f881241750bf242d9a1c745682bff716a6f2305fefce6fd600e08476",
+      "report": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "opencode",
+        "suite": "foundation",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "x86_64",
+        "os_release": "7.0.0-1020-azure",
+        "pin": {
+          "version": "2.5.0",
+          "sha256": "ad7ec72fd40aa52e8d0e08061b1084f2eb3416a4eeb505078ec402c6f47e6bb5",
+          "lock_sha256": "c4f312f861bcaf4d59f7e2da3dbcae1dd2c50395cc3e4c6462c74dd60f24a73d",
+          "source": "https://registry.npmjs.org/@opencode/cli",
+          "package": "@opencode/cli",
+          "platform": "linux",
+          "architecture": "x86_64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+          "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+        }
+      }
+    },
+    {
+      "path": "artifacts/native-pi-1/native-foundation.json",
+      "bytes": 856,
+      "sha256": "b37b2584fd434b55608349c07c9be0f97dc87dd95f480559448a23759f63b53e",
+      "report": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "failure_facts": [],
+        "observations": [],
+        "client": "pi",
+        "suite": "foundation",
+        "exit": 0,
+        "platform": "linux",
+        "architecture": "x86_64",
+        "os_release": "7.0.0-1020-azure",
+        "pin": {
+          "version": "1.8.0",
+          "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+          "lock_sha256": "8bba4db4b8607da086e61712312922d2964a5a9a56812cdb57eb774fd4f71b99",
+          "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+          "package": "@earendil-works/pi-coding-agent",
+          "platform": "linux",
+          "architecture": "x86_64"
+        },
+        "node": {
+          "version": "22.19.0",
+          "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+          "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+        }
+      }
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.11-1/portable.json",
+      "bytes": 164,
+      "sha256": "8514cb780e49ea2a0ff59f4dc7a8458d6afa989628546dff8ef897fd19dd6c56",
+      "report": {
+        "tests": 5387,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "branch_coverage": 85.75960521677828,
+        "commit": "5d41947f7d632c600423ff6348b99f2ff73673f5"
+      }
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.12-1/portable.json",
+      "bytes": 164,
+      "sha256": "8514cb780e49ea2a0ff59f4dc7a8458d6afa989628546dff8ef897fd19dd6c56",
+      "report": {
+        "tests": 5387,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "branch_coverage": 85.75960521677828,
+        "commit": "5d41947f7d632c600423ff6348b99f2ff73673f5"
+      }
+    },
+    {
+      "path": "artifacts/portable-macos-15-intel-3.13-1/portable.json",
+      "bytes": 164,
+      "sha256": "54e9d267a03cf1d3f3d2f2130f0c895b273023553e8fad3982bc3c2493995451",
+      "report": {
+        "tests": 5387,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "branch_coverage": 85.77722946774762,
+        "commit": "5d41947f7d632c600423ff6348b99f2ff73673f5"
+      }
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.11-1/portable.json",
+      "bytes": 164,
+      "sha256": "bb1062cb6554f0b78494dcdb819eb6c8325fd4a6468e74bd5c8ccf3da4e8febb",
+      "report": {
+        "tests": 5375,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "branch_coverage": 85.79485371871695,
+        "commit": "5d41947f7d632c600423ff6348b99f2ff73673f5"
+      }
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.12-1/portable.json",
+      "bytes": 164,
+      "sha256": "bb1062cb6554f0b78494dcdb819eb6c8325fd4a6468e74bd5c8ccf3da4e8febb",
+      "report": {
+        "tests": 5375,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "branch_coverage": 85.79485371871695,
+        "commit": "5d41947f7d632c600423ff6348b99f2ff73673f5"
+      }
+    },
+    {
+      "path": "artifacts/portable-ubuntu-latest-3.13-1/portable.json",
+      "bytes": 164,
+      "sha256": "cc0193fea9fc98e61ab29747213041f0b5ba54bd6ce727dc2e61d2879e0dbb02",
+      "report": {
+        "tests": 5375,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "branch_coverage": 85.81247796968628,
+        "commit": "5d41947f7d632c600423ff6348b99f2ff73673f5"
+      }
+    }
+  ]
+}

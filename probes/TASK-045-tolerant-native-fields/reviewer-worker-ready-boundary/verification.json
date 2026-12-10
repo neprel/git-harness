@@ -1,0 +1,45 @@
+{
+  "head": "a4dadda4ccd8bd770907e0a8d2d7ee41d97e94e7",
+  "all440_frozen_source_disk_unchanged": true,
+  "LICENSE": "preserved",
+  "controls": {
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "strictly_timely_control": {
+    "stage": "timely-ready-during-last-sleep",
+    "outcome": "worker_start_timeout",
+    "logical_seconds": 15.001000000000001,
+    "events": [
+      "parent-spawn-lock-free",
+      "initialize-under-child-lock",
+      "initial-availability-probe",
+      "initialize-complete",
+      "proof-or-record-publication",
+      "proof-or-record-publication",
+      "ready-publication",
+      "child-entered-event-loop",
+      "parent-terminate"
+    ],
+    "last_parent_read_status": "starting",
+    "empty_child_log": true,
+    "controlled_not_historical_cause": true,
+    "last_parent_read_at": 14.99,
+    "sleep_started_at": 14.99,
+    "published_at": 14.995000000000001,
+    "ready_passes_original_parent_validation": true,
+    "parent_woke_at": 15.001000000000001
+  },
+  "source_sha256": {
+    "specs/current/git-harness/FEATURE-004.md": "0f59221ab526829a347554fcb5e1522d3b96209a4694fe175d6c5f3c55f00038",
+    "specs/current/git-harness/FEATURE-001.md": "7d5f01726fa69fa91ba19c42d1fc2a940c140825e4bf1cfb595da5251811392f",
+    "works/src/git_harness/processes.py": "1735f5f1d1154add4ad003c089ee220572c8b75686b72886b31f838cd497acee",
+    "works/src/git_harness/commands/timer.py": "062606b2e6ec78300fc7070fcf3caf780374d935dfaddaa2aeca8cd6d544ccf4",
+    "works/src/git_harness/timers.py": "0bd61609f4aca8d77848215f28850fd5bb32661e538f754f8492a42e06622294",
+    "works/src/git_harness/defaults.py": "3b393070dab5fa9a1cc45b4ac8f5f53fe7d4e7f7fb456e4f28c8aaa73d31c863"
+  },
+  "snapshot_sha256": "ad5563dfa724433fd3ed029d99f3705dc6ed54bc25578da5d8717a91044ab2db",
+  "scope": "read-only, no product patch/Native/CI"
+}

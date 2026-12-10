@@ -50,12 +50,12 @@ Portable fakes do not authorize access to actual local clients or user state.
 
 Use the MIT-licensed session-migrate test provider and synthetic fixture techniques as source references. Inspect tests/offline_provider.py and native test scripts at the reviewed revision. Reuse only required code and retain notices. Keep the provider under `works/tests/support/`. Do not include it in the runtime package.
 
-Run actual pinned harness executables against a deterministic loopback HTTP provider. Support the OpenAI Chat Completions and Responses protocols and Anthropic Messages protocol only as needed by the tested clients. Implement required streaming, tool-call, tool-result and terminal events. Return fixed responses. Record requests and verify the imported conversation reaches the receiving client, a new turn completes and native history can be read again. Use no model inference, real or simulated credentials for external services, or external provider requests. Dummy credentials are local test values only. Reject unexpected endpoints and requests. Add tests for provider errors, timeouts and malformed events.
+Run the latest published harness executables against a deterministic loopback HTTP provider. Support the OpenAI Chat Completions and Responses protocols and Anthropic Messages protocol only as needed by the tested clients. Implement required streaming, tool-call, tool-result and terminal events. Return fixed responses. Record requests and verify the imported conversation reaches the receiving client, a new turn completes and native history can be read again. Use no model inference, real or simulated credentials for external services, or external provider requests. Dummy credentials are local test values only. Reject unexpected endpoints and requests. Add tests for provider errors, timeouts and malformed events.
 
-Provision exact harness versions and any native prerequisites on clean GitHub runners. Use verified download sources and hashes where available. Do not depend on preinstalled user harnesses. Use an isolated tmux server or PTY where necessary. Deny non-loopback network access for the native test execution, including child processes. Verify the deny rule. Separate dependency installation from offline execution. If a platform cannot enforce isolation, do not run the native harness there; report this limitation. Do not pass real credentials, OAuth state or provider secrets to tests. Fail if a test attempts an external provider connection. Terminate all child processes after each test.
+Resolve and provision the latest published release of each harness and required native prerequisites on clean GitHub runners. Record the actual resolved releases/artifacts in technical reports and manifests. Use official sources and normal package/download integrity; do not compare a new release to an old CI binary hash. Never fall back to an older release merely to obtain a passing result. Do not depend on preinstalled user harnesses. Use an isolated tmux server or PTY where necessary. Deny non-loopback network access for the native test execution, including child processes. Verify the deny rule. Separate dependency installation from offline execution. If a platform cannot enforce isolation, do not run the native harness there; report this limitation. Do not pass real credentials, OAuth state or provider secrets to tests. Fail if a test attempts an external provider connection. Terminate all child processes after each test.
 
 For each of Codex, Claude, OpenCode, Pi and Antigravity, verify discovery, config installation, hook/plugin startup and shutdown, registration, native delivery, idle wake, busy queue, check, run/resume and safe cleanup. Verify each adapter's native export/import, prior-context loading, completed
-mocked turn and exported suffix; reuse accepted current-pin/mode evidence where
+mocked turn and exported suffix; reuse applicable accepted contract/mode evidence where
 applicable. Execute the one five-switch native Core cycle in FEATURE-005 R6,
 checking those actual receiving/suffix semantics at every switch. Twenty synthetic
 Core/owning-codec combinations plus these per-adapter and cycle native proofs
@@ -63,6 +63,32 @@ replace universal pairwise native runs. Report them under their actual names,
 never as twenty native pair passes. Add a targeted native pair only for a concrete
 unresolved integration issue. Preserve queue, nested, lifecycle, cleanup, fault,
 event/loss and hosted release gates; no blanket native replay is required. Test clean and nested project layouts. Required native gates must not silently skip. An unavailable interface or unprovisionable harness blocks the corresponding support claim and release until resolved or the owner approves a scope change. A synthetic pass is not proof of native compatibility.
+
+For native-field compatibility under FEATURE-003 R6, use focused existing
+adapter tests to verify that an added unknown field and omitted nonessential
+field keep the requested behavior with a warning, while missing essential data
+ends only the affected command with a clear error and no fabricated success.
+Check preserved required conversation content, source/cursor proofs and message
+recipient/admission behavior. Assert required functional content rather than
+complete equality to an old native payload merely for metadata shape. Reuse
+existing warning/error output; no compatibility registry or new logging service.
+
+For interactive diagnostic capture under FEATURE-003 R6, verify the same file
+from Core and its owned Claude helper with default/custom registration directory
+and filename settings and an explicit file target. Verify append preservation,
+readability and documented location; ordinary CLI stderr remains unchanged.
+Use ordinary subprocess/PTY controls to prove Python diagnostics reach the file
+while native/direct-child fd2 remains the original terminal and guarded invocation
+checks remain intact. Verify opening failure prevents native spawn. After a
+successful open, verify write/flush failures during preparation before spawn,
+the native lifetime and final flush use the same deferred policy: preserve the
+existing launch/lifetime/cleanup, report at command completion after any native
+exit, and prevent a false successful command status. Reuse the existing native
+adapter selections and single shared cycle with their original inputs, predicates,
+context/prefix/no-op/exit/ownership/quota/audit assertions. Retain and independently
+inspect captured diagnostic files; a clean TUI screen alone is not success proof.
+Do not claim this captured-cycle evidence proves unwrapped mixed-stream display
+behavior or the cause of earlier hosted runs.
 
 Optional local smoke tests may use installed OpenCode and Pi on macOS and an explicitly configured local model. Run them only on request, with no cloud fallback. They are not required for CI or release and must not access the user's real history. No test may spend paid inference tokens.
 
@@ -81,10 +107,10 @@ Local Linux verification may run in disposable Docker containers. Record the sou
 
 Use free standard GitHub-hosted runners for the public repository. Add `.github/workflows/ci.yml` at the repository root. Run product steps from `works/`; resolve cache, report, script and distribution paths from that directory. Run on pull_request, push to the default branch and workflow_dispatch. Use ubuntu-latest and macos-15-intel for the default portable suite. Test Python 3.11, 3.12 and 3.13 on each. Test any additional Python version advertised as supported before release. Windows is not a release requirement.
 
-Use the official setup-uv action. Pin all external actions to reviewed full commit SHAs and pin uv and native client versions. Use uv sync --locked --dev and uv run --locked pytest. Run lint, requirement coverage, architecture tests and package build/install checks. Run the same five native adapter scenarios and one shared history cycle on provisioned Linux and macOS runners, using platform-specific setup and observations with the same functional criteria. Upload concise test reports and sanitized diagnostics. Do not upload real histories, credentials, or agent session state. Use contents: read, no id-token permission and no publishing secrets. Do not use pull_request_target to execute untrusted code. Set finite job timeouts. Do not require a self-hosted runner.
+Use the official setup-uv action. Pin external actions to reviewed full commit SHAs and pin uv; native harness clients always use their latest published releases. Use uv sync --locked --dev and uv run --locked pytest. Run lint, requirement coverage, architecture tests and package build/install checks. Run the same five native adapter scenarios and one shared history cycle on provisioned Linux and macOS runners, using platform-specific setup and observations with the same functional criteria. Upload concise test reports and sanitized diagnostics. Do not upload real histories, credentials, or agent session state. Use contents: read, no id-token permission and no publishing secrets. Do not use pull_request_target to execute untrusted code. Use the standard GitHub Actions job execution limit; do not impose shorter workflow job caps that turn slower functional verification into cancellation. Do not require a self-hosted runner.
 
 Keep only two workflow files: `ci.yml` (CI) contains portable tests, workflow lint,
-pinned native-version checks and Linux/macOS functional checks. `release.yml`
+actual native-version reporting/checks and Linux/macOS functional checks. `release.yml`
 (Release) verifies the completed CI result for its exact commit, then performs
 release identity, build and publication steps. Use the latest trusted CI run for
 that SHA on the default branch (push or manual CI): it and every required job must succeed.
@@ -93,6 +119,12 @@ an older green run to bypass a newer failure. Record the verified CI run identit
 Release does not execute the same CI jobs again. Release runs on version tags and
 manual build-only dispatch, not pull requests; CI already covers pull requests.
 Do not duplicate the test jobs or retain separate helper/diagnostic workflows.
+
+README and current user documentation describe features, native transports,
+setup and actual limitations without concrete harness release numbers or pinned
+build support tables. Keep exact release/architecture/artifact data in technical
+reports. Preserve original archived changes, task records, fixtures and upstream
+or probe evidence; their historical releases are not current support policy.
 
 ## R9 - GitHub release and Trusted Publishing
 

@@ -1,8 +1,8 @@
 # Antigravity CLI integration
 
 Current requirements synchronized from owner-approved CHANGE-010 after
-independent TASK-026 acceptance (2026-12-01). Native support is limited to the
-verified version/platform/modes below. Related integration and release gates
+independent TASK-026 acceptance (2026-12-01). Current support follows the required native interfaces and configured modes
+below, without an application-release or CI artifact allowlist. Related integration and release gates
 are independently accepted through TASK-015, TASK-028 and TASK-016; CHANGE-010
 is archived after the 1.0.0 publication.
 
@@ -24,7 +24,7 @@ Capture native origin independently of a later caller's home/cwd. A recent-sessi
 cache, transcript existence or pane existence alone is not current-owner proof.
 
 The documented exact-ID resume form is `agy --conversation ID`; validate it on
-the pinned version. Do not use `--continue` to select an explicitly requested
+the latest published release. Do not use `--continue` to select an explicitly requested
 saved ID, because it selects the most recent workspace conversation. Test fresh
 startup, exact-ID resume, fork, clear, rewind/compaction and actual process exit;
 record which native events change identity or only change the current turn.
@@ -45,7 +45,7 @@ Native hook fields include conversationId, workspacePaths and transcriptPath.
 Validate their association with the real session and selected workspace rather
 than assuming a single workspace. SessionStart and Stop are documented, but Stop
 means the execution loop stops; it is NOT established as a process/session-exit
-event. Verify resume/switch/exit timing on the exact pin before assigning cleanup
+event. Verify resume/switch/exit timing against the actual native events before assigning cleanup
 authority. [Official hooks](https://antigravity.google/docs/hooks).
 
 Register without a model prompt or inference manufactured for discovery.
@@ -124,7 +124,9 @@ and session-schema data. Do not add Antigravity branches to common services,
 copy another adapter's native logic there, or add runtime dependencies without
 separate approval. No JSON hook/settings template is shipped.
 
-Pin the official CLI version/artifact and record native profile/format evidence.
+Use the latest published official CLI and record actual release/profile/format
+evidence in technical reports, retaining normal download integrity. Do not gate
+runtime support on a preselected binary hash/size or CI architecture.
 Start native verification in isolated Linux Docker with generated private state
 and fixed local mock endpoints. Preserve existing user instances/settings and
 normal native consent. No real subscriptions, inference credits or credentials
@@ -144,7 +146,7 @@ Acceptance must demonstrate:
 - Portable and native history export/import, same-candidate recovery/reuse,
   receiving prior context/new completed turn and exact prefix preservation.
 - Current-runtime reusable acceptance tests and normal portable/build/package
-  checks with exact supported version/platform/mode documented. Unsupported
+  checks with actual tested release/platform/mode recorded in technical reports. Unsupported
   interfaces are explicit limitations, not substitutes for the requested parity.
 
 TASK-026 owns this adapter's direct acceptance. TASK-015 owns all twenty synthetic
@@ -157,9 +159,9 @@ documentation or a synthetic pass.
 
 ## R6 - Verified support boundary
 
-TASK-026 is independently accepted for Linux ARM64 / Antigravity CLI 1.5.20.
-TASK-028 independently extends the same configured native support to macOS Intel
-at this pin; the following history and ownership limitations remain applicable.
+TASK-026 and TASK-028 retain historical native evidence for Linux and macOS.
+Current acceptance uses the latest published release; the following history and
+ownership limitations remain applicable independently of release numbering.
 Use selective local session settings via the verified `--settings PATH` form
 and the actual launch directory's managed Stop hook; preserve HOME settings
 and unrelated status commands/hooks. Configure each actual nested launch cwd.

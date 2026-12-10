@@ -1,0 +1,192 @@
+{
+  "TASK-044": {
+    "path": "tasks/close/developer/TASK-044-contract-docs-integration.md",
+    "depends_on": [
+      "TASK-041",
+      "TASK-042",
+      "TASK-043"
+    ]
+  },
+  "TASK-041": {
+    "path": "tasks/close/developer/TASK-041-codex-contract-compatibility.md",
+    "depends_on": [
+      "TASK-011",
+      "TASK-028"
+    ]
+  },
+  "TASK-011": {
+    "path": "tasks/close/developer/TASK-011.md",
+    "depends_on": [
+      "TASK-001",
+      "TASK-004",
+      "TASK-009",
+      "TASK-010"
+    ]
+  },
+  "TASK-001": {
+    "path": "tasks/close/developer/TASK-001.md",
+    "depends_on": []
+  },
+  "TASK-004": {
+    "path": "tasks/close/developer/TASK-004.md",
+    "depends_on": [
+      "TASK-003"
+    ]
+  },
+  "TASK-003": {
+    "path": "tasks/close/developer/TASK-003.md",
+    "depends_on": [
+      "TASK-002",
+      "TASK-017"
+    ]
+  },
+  "TASK-002": {
+    "path": "tasks/close/developer/TASK-002.md",
+    "depends_on": [
+      "TASK-001"
+    ]
+  },
+  "TASK-017": {
+    "path": "tasks/close/developer/TASK-017.md",
+    "depends_on": [
+      "TASK-002"
+    ]
+  },
+  "TASK-009": {
+    "path": "tasks/close/developer/TASK-009.md",
+    "depends_on": [
+      "TASK-004",
+      "TASK-008"
+    ]
+  },
+  "TASK-008": {
+    "path": "tasks/close/developer/TASK-008.md",
+    "depends_on": [
+      "TASK-002",
+      "TASK-003"
+    ]
+  },
+  "TASK-010": {
+    "path": "tasks/close/developer/TASK-010.md",
+    "depends_on": [
+      "TASK-003",
+      "TASK-005"
+    ]
+  },
+  "TASK-005": {
+    "path": "tasks/close/developer/TASK-005.md",
+    "depends_on": [
+      "TASK-003"
+    ]
+  },
+  "TASK-028": {
+    "path": "tasks/close/developer/TASK-028.md",
+    "depends_on": [
+      "TASK-017",
+      "TASK-018"
+    ]
+  },
+  "TASK-018": {
+    "path": "tasks/close/developer/TASK-018.md",
+    "depends_on": [
+      "TASK-017"
+    ]
+  },
+  "TASK-042": {
+    "path": "tasks/close/developer/TASK-042-harness-contract-compatibility.md",
+    "depends_on": [
+      "TASK-012",
+      "TASK-013",
+      "TASK-014",
+      "TASK-026",
+      "TASK-027",
+      "TASK-028"
+    ]
+  },
+  "TASK-012": {
+    "path": "tasks/close/developer/TASK-012.md",
+    "depends_on": [
+      "TASK-001",
+      "TASK-004",
+      "TASK-009",
+      "TASK-010"
+    ]
+  },
+  "TASK-013": {
+    "path": "tasks/close/developer/TASK-013.md",
+    "depends_on": [
+      "TASK-001",
+      "TASK-004",
+      "TASK-009",
+      "TASK-010",
+      "TASK-023"
+    ]
+  },
+  "TASK-023": {
+    "path": "tasks/close/developer/TASK-023.md",
+    "depends_on": [
+      "TASK-003",
+      "TASK-004",
+      "TASK-005",
+      "TASK-009",
+      "TASK-022"
+    ]
+  },
+  "TASK-022": {
+    "path": "tasks/close/manager/TASK-022.md",
+    "depends_on": [
+      "TASK-003",
+      "TASK-009",
+      "TASK-021"
+    ]
+  },
+  "TASK-021": {
+    "path": "tasks/close/manager/TASK-021.md",
+    "depends_on": [
+      "TASK-003",
+      "TASK-005",
+      "TASK-009"
+    ]
+  },
+  "TASK-014": {
+    "path": "tasks/close/developer/TASK-014.md",
+    "depends_on": [
+      "TASK-001",
+      "TASK-004",
+      "TASK-009",
+      "TASK-010"
+    ]
+  },
+  "TASK-026": {
+    "path": "tasks/close/developer/TASK-026.md",
+    "depends_on": [
+      "TASK-001",
+      "TASK-004",
+      "TASK-009",
+      "TASK-010",
+      "TASK-017"
+    ]
+  },
+  "TASK-027": {
+    "path": "tasks/close/developer/TASK-027.md",
+    "depends_on": [
+      "TASK-004",
+      "TASK-010",
+      "TASK-012",
+      "TASK-017",
+      "TASK-025"
+    ]
+  },
+  "TASK-025": {
+    "path": "tasks/close/developer/TASK-025.md",
+    "depends_on": [
+      "TASK-012"
+    ]
+  },
+  "TASK-043": {
+    "path": "tasks/close/developer/TASK-043-latest-harness-verification.md",
+    "depends_on": [
+      "TASK-018"
+    ]
+  }
+}

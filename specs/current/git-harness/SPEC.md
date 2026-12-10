@@ -8,17 +8,20 @@ Use one local CLI to register, start, resume, contact and monitor coding-agent s
 
 Support Codex, Claude Code, OpenCode, Pi and Antigravity CLI interactive local sessions. Prefer native message delivery. Use tmux only when delivery is safe. Support Linux and macOS first. Keep Windows-compatible core code; do not claim Windows integration support until tests pass. Support regular projects and nested agent role/instance directories. One active registered session per target directory.
 
-## Verified platforms
+## Compatibility
 
-TASK-028 independently accepts the five configured adapters and one shared history
-cycle on Linux ARM64 and macOS Intel in their recorded scopes. macOS pins are
-Codex 0.165.0, Claude Code 2.1.295, OpenCode 2.0.23, Pi 0.80.6 and Antigravity CLI
-1.5.20. Use the existing interfaces and delivery/history/ownership semantics on
-both platforms, with OS-appropriate observations. Other architectures, versions
-and unconfigured attachment modes require their own evidence. Historical Linux
-acceptance records retain their original scope. See
-[TASK-028](../../../tasks/close/developer/TASK-028.md) and the support table in
-[works/README.md](../../../works/README.md).
+Support the required native contracts on Linux and macOS. Do not disable an
+adapter solely because CPU architecture or installed harness release differs
+from a previous CI run, or because native executable bytes have a different
+hash. Use the actual OS APIs, process/session identity and native interface
+contracts. Missing or incompatible required interfaces return the existing
+unsupported, unknown or uncertain outcome as applicable; never fabricate
+availability or retry possible admission.
+
+CI verifies the latest published releases of all five harnesses. Exact observed
+versions, architecture and artifacts belong in technical reports, not README or
+current user documentation. Historical acceptance evidence retains its original
+scope. FEATURE-003 R6 and FEATURE-011 R7-R8 define this policy.
 
 ## Interactive workflow
 
@@ -113,7 +116,7 @@ The package MUST NOT make LLM calls. The receiving harness can use inference to 
 
 ## Status
 
-Released as `git-harness 1.0.0` on 2026-12-05 after independent TASK-016 acceptance. Adapter support retains the verified versions, platforms and configured modes above. See SOURCES.md for reference material and TASK.md for task dependencies and release evidence.
+Released as `git-harness 1.0.0` on 2026-12-05 after independent TASK-016 acceptance. Adapter support follows the required contracts, OS capabilities and configured modes above. See SOURCES.md for reference material and TASK.md for task dependencies and release evidence.
 
 ## Defaults
 

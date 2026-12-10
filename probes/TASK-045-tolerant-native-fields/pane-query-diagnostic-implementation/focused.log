@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/neprel/W/Dev/N/git-harness/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 241 items
+
+tests/unit/test_claude_exit_readiness.py ............................... [ 12%]
+..........                                                               [ 17%]
+tests/unit/test_claude_failure_text.py ................................. [ 30%]
+...........................                                              [ 41%]
+tests/unit/test_claude_failure_stdout.py ............................... [ 54%]
+.                                                                        [ 55%]
+tests/unit/test_claude_targeted_failure.py ............................. [ 67%]
+...................                                                      [ 75%]
+tests/unit/test_claude_failure_evidence.py ...............               [ 81%]
+tests/unit/test_claude_failure_details.py .............................. [ 93%]
+...............                                                          [100%]
+
+- generated xml file: /Users/neprel/W/Dev/N/git-harness/probes/TASK-045-tolerant-native-fields/pane-query-diagnostic-implementation/focused.xml -
+============================= 241 passed in 0.76s ==============================

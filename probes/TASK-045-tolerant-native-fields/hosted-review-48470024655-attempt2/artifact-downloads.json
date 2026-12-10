@@ -1,0 +1,108 @@
+[
+  {
+    "id": 16370913445,
+    "name": "macos-native-acceptance-all-2",
+    "sha256": "1eb968725f4a64e40fbfa31b4ed1a493cf7a8e453350e936f4e244a480a2488d",
+    "files": [
+      "macos-native-acceptance-antigravity.json",
+      "macos-native-acceptance-codex.json",
+      "macos-native-acceptance-claude.json",
+      "macos-native-acceptance-cycle.json",
+      "macos-native-acceptance-opencode.json",
+      "macos-native-acceptance-pi.json"
+    ]
+  },
+  {
+    "id": 16369420157,
+    "name": "native-codex-2",
+    "sha256": "187eda0941896feed9316d6e544c63232e22cf218827c27fe5f9b3d08faf679f",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16369405583,
+    "name": "portable-macos-15-intel-3.13-2",
+    "sha256": "167a573f4c6892fa52acfb85537aca02a58e836b7ac1bbbef756f4c337410a28",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16368605877,
+    "name": "native-pi-2",
+    "sha256": "bf012097c4fb5e5f5de41503be1fbcbb725ca18696ba330b231f533abe86cea3",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16368555697,
+    "name": "native-opencode-2",
+    "sha256": "f3c204f7e9833d718f318167f941976fd0143e836958f43508361b9d17905f08",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16368486017,
+    "name": "portable-ubuntu-latest-3.12-2",
+    "sha256": "dd0776c86e294a5f093571273b40f5f71a078186286647e28ad848bf8eea5138",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16368297404,
+    "name": "portable-ubuntu-latest-3.11-2",
+    "sha256": "cffa2f15b5229795671e42baffe3959080eeeb2df4ac33734443e3833b463191",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16367767661,
+    "name": "native-claude-2",
+    "sha256": "330cc3de4dc54a916984a0f733a3c2da35bd3407fbe281461c8df640139c34e6",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16367609119,
+    "name": "portable-macos-15-intel-3.12-2",
+    "sha256": "8a3d2a48964e3bb337876dae79ee61097d23be1663e846e700b50ceadb582283",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16367608273,
+    "name": "native-acceptance-all-2",
+    "sha256": "0dbe95599bde50a943946d58ad0127532875c6536702e29afaa9267a2ea95e06",
+    "files": [
+      "native-acceptance-antigravity.json",
+      "native-acceptance-claude.json",
+      "native-acceptance-codex.json",
+      "native-acceptance-cycle.json",
+      "native-acceptance-opencode.json",
+      "native-acceptance-pi.json"
+    ]
+  },
+  {
+    "id": 16367433254,
+    "name": "portable-ubuntu-latest-3.13-2",
+    "sha256": "ac05dcb63f94dd738736163c479228556bfba983e80bdf532fa0c0567721caf6",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16367294273,
+    "name": "portable-macos-15-intel-3.11-2",
+    "sha256": "8c77d4bbe8c396f0c4862f7f5b33a2b100f9aa96ea89d11a12b9f70b37da5b70",
+    "files": [
+      "portable.json"
+    ]
+  }
+]

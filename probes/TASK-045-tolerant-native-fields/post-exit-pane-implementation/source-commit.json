@@ -1,0 +1,13 @@
+{
+  "commit": "dd664337deb5e2c4b989b70a84382e50edd8a72d",
+  "paths": [
+    "works/tests/native/claude/controller.py",
+    "works/tests/unit/test_claude_exit_readiness.py"
+  ],
+  "all_440_commit_and_disk_match_tested_manifest": true,
+  "manifest_sha256": "13e23829782c63f486f85615be20aeabb19ceb5688866f2119cb60af1c1d6fe3",
+  "release_unchanged": true,
+  "index_empty": true,
+  "license_preserved": true,
+  "window": "RELEASED"
+}

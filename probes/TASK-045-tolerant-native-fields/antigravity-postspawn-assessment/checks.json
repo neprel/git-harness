@@ -1,0 +1,10 @@
+{
+  "passed": 1,
+  "seconds": 0.12,
+  "ordinary_children": 1,
+  "actual_reaped_before_injected_error": true,
+  "historical_exception": "UNPROVED",
+  "all440_source_unchanged_at_assessment": true,
+  "index_empty": true,
+  "license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}

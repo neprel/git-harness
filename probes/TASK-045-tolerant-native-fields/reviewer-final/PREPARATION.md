@@ -1,0 +1,17 @@
+# TASK-045 formal review preparation — reviewer/1
+
+Preparation only. Manager has confirmed the requested three full same-candidate CI passes and is routing worker finalization/global submission. No final task verdict or lifecycle operation before that route.
+
+Review target: tested head11c54ddcad7d333a8e7fdf5306a779f81c0c1388, source dd664337deb5e2c4b989b70a84382e50edd8a72d, 440-file manifest13e23829782c63f486f85615be20aeabb19ceb5688866f2119cb60af1c1d6fe3. Final review will verify submitted provenance/links and integrate existing independent evidence, with no additional full tests/Native/CI/source/index work.
+
+| Scope / authority | Independent evidence to reuse | Limit retained |
+|---|---|---|
+| Original6180aaa7 and approved native-field amendment200f9b8b; F003R6/F011R7, task criteria1–4 | reviewer-current initial scope/essentialness review; reviewer-r1-recheck and reviewer-r2-recheck final closure; original SCOPE.md and decoder/CLI controls | Old5240/5243/5254 snapshots are historical; R1/R2 closure does not make earlier Native runs final-source proof. No arbitrary tool-argument recursion or silent required-content loss. |
+| Interactive diagnostics approved98ce29f4 after SPEC-R1 closure; F003R6/F011R7 | reviewer-diagnostic-file/ASSESSMENT.md exact8dc product boundary,232 independent tests+4 real closed-FD controls; reviewer-hosted-diagnostics-export exact29e export/198 controls | Earlier Core-only capture proposal is a read-only, superseded candidate, not the implemented product scope. Capture is Python stderr only; ordinary/native fd2 and guards unchanged. No unwrapped mixed-stream or historical emitter-causality claim. |
+| Explicit owner-authorized minor CI job-limit clarification a4dadda4; F011R8 | reviewer-ci-job-limit exact b82+a4 parsed delta and146 independent tests | Exactly five custom CI job caps removed; Release/product deadlines unchanged. Old cancelled jobs are not passes. No new approval round for the same recorded direction. |
+| Manager-authorized concrete worker phase/cleanup/readiness and fixture corrections | Existing bounded reviewer assessments for DSR, idempotent mock, readiness, terminal helper, diagnostics, probe budgets, final worker-ready read, tmux/Agy phase, first-safe, post-exit | Each accepted delta retains original identity/input/history/cleanup oracles; diagnostic candidates and controlled mechanisms do not prove historical root causes. Exact source chain/inventory remains subject to formal submission verification. |
+| Hosted exact final-source/native provenance and requested repetition | hosted-review-48486085585, -attempt2, -attempt3 original APIs/artifacts/logs; attempt3/three-run-series.json | Three full runs =39 job executions,36 bundles/66 report instances, not additional distinct functional coverage. Actual cycle bytes were individually checked. All three installed tmux3.7c; older failed3.8 remains correlation, with no positive branch telemetry. |
+
+Known findings: R1 and R2 closed in original independent controls; subsequent bounded corrections have no open local blocker. New exact-source final full5489/167 and reviewer103 evidence is already verified. Final role verdict still requires the formal worker submission and manager route, plus verification that its cumulative evidence/approval accounting and dependency/lifecycle metadata agree.
+
+TASK-045 remains work during preparation. No source/index/Native/new test/CI/push/lifecycle action by this preparation.

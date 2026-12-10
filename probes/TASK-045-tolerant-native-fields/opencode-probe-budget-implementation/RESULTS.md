@@ -1,0 +1,13 @@
+# Authorized OpenCode positive-test standard budget — final local result
+
+Final actual ordinary5387P/18Native deselected/77warnings136.74s; totalcoverage90.99%, branch85.77722946774762%, summary5387tests0failures/errors/skips. Entire affectedfile35P0.89s, original realHTTP/absence/activity/deadline/refusal cases retained. Ruff/check/format345, requirements, Nativecollection18(noexecution), whitespace pass. All439frozen disk hashes verified; rootLICENSE preserved,indexempty.
+
+ONE existing test file only. Positive import-context probe request now uses duration(DEFAULTS.timeout), already imported/used nearby, instead of hardcoded1. Ruff wraps the same available is busy assertion. No test removed, outcome relaxed or implementation mirror. Same actual local HTTP, exact typed404 row absence and independent active-drain query forFalse/True. Product/default/timeout/guard/API/ownership/readiness, Nativefixtures/CI/workflow/dependency unchanged; no retry/sleep/newpipeline.
+
+Concrete source fragility: server() uses existing FakeClock for api.time/socket/Timer waits but WitnessAdapter activation.Budget retains real clock, so request1 applies a wall-clock1second bound across ordinaryHTTP scheduling. Its final budget.remaining can legitimately return UNKNOWN after correct actualbusy query. Deterministic actualWitness+HTTP control6cases (no sleeps) advances independent existing FakeClock only at recheck: request1/advance1.01 yieldsUNKNOWN; standard15/sameadvance gives actualFalse/True; standard15/advance15.01 stillUNKNOWN. This verifies guard preservation, not a measured historical delay or exact caught CI cause.
+
+Original CI48315687286 MacPython3.13 actual1F/5387 atpositiveFalse line203 retains evidence; its exact innercaughtAPI/guard/budget error was not exported and remainsUNPROVED. This fixes authorized positive-test fragility, not a claimed productdefect/timerfailure/historicalNativecause. Other currentCIjobs remain reviewer-coordinated; no status inferred by this local run.
+
+439sourcebc214adc359f5d8b9a1f120728267435aeed40d3ed17143232ab09c601e77161. Exact1inventory02378dde953e2f4b817570572664b02f2f9c053915a685a8553fa6efd9b9596f. Patch40fcb45520c17047f4ccce4823da226685dec0d928f775b036b72ab595a5dda0. Allother438source/product112/Nativefixture bytes unchangeddef9. Evidence REVIEW/checks/source/raw5387 +opencode-probe-budget-assessment/actualexpirycontrol. No focused/full test failures on correction.
+
+Request exactONEtest source-only indexwindow and independent review before nextCI/push. No Native/actualworker/CI/watch/retry/push/staging/publication/fleet/lifecycle action. Prior successful/failed/cancelled scopes remain, historicaltimerreason/admission/cancelledinnercase unproved. Current unitfix not yet hostedqualified.

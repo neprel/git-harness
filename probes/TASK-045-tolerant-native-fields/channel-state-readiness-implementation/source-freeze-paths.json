@@ -1,0 +1,4 @@
+[
+  "works/tests/native/claude/channel_controller.py",
+  "works/tests/unit/test_claude_channel_readiness.py"
+]

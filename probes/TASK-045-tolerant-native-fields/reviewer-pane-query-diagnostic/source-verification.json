@@ -1,0 +1,44 @@
+{
+  "commit": "83cb56e4469130e5f6816146ad5db2fb69df2f2d",
+  "manifest": "32874a0dc1dc07626f92751e6b7307537943718a03b98a0aeeb6f00282f95f77",
+  "files_git_disk_verified": 439,
+  "exact_paths": [
+    "works/tests/native/claude/controller.py",
+    "works/tests/native/claude/failure_projection.py",
+    "works/tests/unit/test_claude_exit_readiness.py",
+    "works/tests/unit/test_claude_failure_text.py"
+  ],
+  "other435_unchanged": true,
+  "product112_unchanged": true,
+  "LICENSE": "preserved",
+  "XML": [
+    {
+      "path": "probes/TASK-045-tolerant-native-fields/pane-query-diagnostic-implementation/portable.xml",
+      "totals": {
+        "tests": 5398,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "probes/TASK-045-tolerant-native-fields/pane-query-diagnostic-implementation/focused.xml",
+      "totals": {
+        "tests": 241,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "probes/TASK-045-tolerant-native-fields/reviewer-pane-query-diagnostic/focused.xml",
+      "totals": {
+        "tests": 133,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "branch": 85.77722946774762
+}

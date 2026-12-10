@@ -1,0 +1,18 @@
+[
+  {
+    "case": "claude-imported",
+    "normal_exit_predicate": true,
+    "current_screen": "ValueError before any PID tracking",
+    "cached_pane_not_adopted_as_query_pid": true,
+    "raw_query_preserved": true,
+    "native_runs": 0
+  },
+  {
+    "case": "claude-ordinary",
+    "normal_exit_predicate": true,
+    "current_screen": "ValueError before any PID tracking",
+    "cached_pane_not_adopted_as_query_pid": true,
+    "raw_query_preserved": true,
+    "native_runs": 0
+  }
+]

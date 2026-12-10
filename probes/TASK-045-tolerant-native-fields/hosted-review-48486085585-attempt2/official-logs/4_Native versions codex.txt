@@ -1,0 +1,635 @@
+﻿2026-12-10T06:35:14.1457051Z Current runner version: '2.338.2'
+2026-12-10T06:35:14.1478244Z ##[group]Runner Image Provisioner
+2026-12-10T06:35:14.1478999Z Hosted Compute Agent
+2026-12-10T06:35:14.1479581Z Version: 20261111.635
+2026-12-10T06:35:14.1480116Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T06:35:14.1480776Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T06:35:14.1481382Z Worker ID: {c0e0d4fc-b04d-4186-9663-2380e006773e}
+2026-12-10T06:35:14.1481970Z Region: westus2
+2026-12-10T06:35:14.1482496Z Cloud: Azure
+2026-12-10T06:35:14.1482951Z ##[endgroup]
+2026-12-10T06:35:14.1484328Z ##[group]Operating System
+2026-12-10T06:35:14.1484950Z Ubuntu
+2026-12-10T06:35:14.1485393Z 26.04.1
+2026-12-10T06:35:14.1485852Z LTS
+2026-12-10T06:35:14.1486294Z ##[endgroup]
+2026-12-10T06:35:14.1486776Z ##[group]Runner Image
+2026-12-10T06:35:14.1487663Z Image: ubuntu-26.04
+2026-12-10T06:35:14.1488131Z Version: 20261129.15.1
+2026-12-10T06:35:14.1489235Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-10T06:35:14.1490440Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-10T06:35:14.1491307Z ##[endgroup]
+2026-12-10T06:35:14.1492200Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T06:35:14.1493799Z Contents: read
+2026-12-10T06:35:14.1494286Z Metadata: read
+2026-12-10T06:35:14.1494804Z ##[endgroup]
+2026-12-10T06:35:14.1497051Z Secret source: Actions
+2026-12-10T06:35:14.1497952Z Cache mode: write
+2026-12-10T06:35:14.1498697Z Prepare workflow directory
+2026-12-10T06:35:14.1967592Z Prepare all required actions
+2026-12-10T06:35:14.2027264Z Getting action download info
+2026-12-10T06:35:14.6438456Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-10T06:35:14.7199674Z Download action repository 'astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d' (SHA:1db35dd8eee11c5894872e0b383ae6c406cf738d)
+2026-12-10T06:35:15.0756610Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-10T06:35:15.2611805Z Complete job name: Native versions codex
+2026-12-10T06:35:15.3301740Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-10T06:35:15.3302668Z with:
+2026-12-10T06:35:15.3303069Z   persist-credentials: false
+2026-12-10T06:35:15.3303536Z   repository: neprel/git-harness
+2026-12-10T06:35:15.3307013Z   token: ***
+2026-12-10T06:35:15.3307407Z   ssh-strict: true
+2026-12-10T06:35:15.3307793Z   ssh-user: git
+2026-12-10T06:35:15.3308166Z   clean: true
+2026-12-10T06:35:15.3308565Z   sparse-checkout-cone-mode: true
+2026-12-10T06:35:15.3309022Z   fetch-depth: 1
+2026-12-10T06:35:15.3309404Z   fetch-tags: false
+2026-12-10T06:35:15.3309802Z   show-progress: true
+2026-12-10T06:35:15.3310192Z   lfs: false
+2026-12-10T06:35:15.3310561Z   submodules: false
+2026-12-10T06:35:15.3310954Z   set-safe-directory: true
+2026-12-10T06:35:15.3311394Z   allow-unsafe-pr-checkout: false
+2026-12-10T06:35:15.3312041Z env:
+2026-12-10T06:35:15.3312397Z   NATIVE_CLIENT: codex
+2026-12-10T06:35:15.3312790Z ##[endgroup]
+2026-12-10T06:35:15.5423399Z Syncing repository: neprel/git-harness
+2026-12-10T06:35:15.5425051Z ##[group]Getting Git version info
+2026-12-10T06:35:15.5425711Z Working directory is '/home/runner/work/git-harness/git-harness'
+2026-12-10T06:35:15.5426638Z [command]/usr/bin/git version
+2026-12-10T06:35:15.5443143Z git version 2.56.1
+2026-12-10T06:35:15.5460593Z ##[endgroup]
+2026-12-10T06:35:15.5471129Z Temporarily overriding HOME='/home/runner/work/_temp/5d91460d-aa83-44a5-a16d-06ab8aebec46' before making global git config changes
+2026-12-10T06:35:15.5473493Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T06:35:15.5475297Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/git-harness/git-harness
+2026-12-10T06:35:15.5534860Z Deleting the contents of '/home/runner/work/git-harness/git-harness'
+2026-12-10T06:35:15.5537350Z ##[group]Determining repository object format
+2026-12-10T06:35:15.5538650Z ##[endgroup]
+2026-12-10T06:35:15.5539628Z ##[group]Initializing the repository
+2026-12-10T06:35:15.5542479Z [command]/usr/bin/git init /home/runner/work/git-harness/git-harness
+2026-12-10T06:35:15.5627794Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T06:35:15.5629751Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T06:35:15.5631298Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T06:35:15.5632363Z hint: call:
+2026-12-10T06:35:15.5633135Z hint:
+2026-12-10T06:35:15.5633888Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T06:35:15.5634513Z hint:
+2026-12-10T06:35:15.5635187Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T06:35:15.5636533Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T06:35:15.5637824Z hint:
+2026-12-10T06:35:15.5638419Z hint: 	git branch -m <name>
+2026-12-10T06:35:15.5639098Z hint:
+2026-12-10T06:35:15.5640025Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T06:35:15.5641527Z Initialized empty Git repository in /home/runner/work/git-harness/git-harness/.git/
+2026-12-10T06:35:15.5647957Z [command]/usr/bin/git remote add origin https://github.com/neprel/git-harness
+2026-12-10T06:35:15.5702188Z ##[endgroup]
+2026-12-10T06:35:15.5704389Z ##[group]Disabling automatic garbage collection
+2026-12-10T06:35:15.5705812Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T06:35:15.5740884Z ##[endgroup]
+2026-12-10T06:35:15.5742664Z ##[group]Setting up auth
+2026-12-10T06:35:15.5743801Z Removing SSH command configuration
+2026-12-10T06:35:15.5745991Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T06:35:15.5781047Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T06:35:15.6230935Z Removing HTTP extra header
+2026-12-10T06:35:15.6236232Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T06:35:15.6265238Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T06:35:15.6502635Z Removing includeIf entries pointing to credentials config files
+2026-12-10T06:35:15.6506978Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T06:35:15.6543537Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T06:35:15.6783668Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-bfeefc77-0d25-4fcc-b049-ce9e3ef7f3eb.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T06:35:15.6818937Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/git-harness/git-harness/.git.path /home/runner/work/_temp/git-credentials-bfeefc77-0d25-4fcc-b049-ce9e3ef7f3eb.config
+2026-12-10T06:35:15.6846494Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/git-harness/git-harness/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-bfeefc77-0d25-4fcc-b049-ce9e3ef7f3eb.config
+2026-12-10T06:35:15.7111580Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-bfeefc77-0d25-4fcc-b049-ce9e3ef7f3eb.config
+2026-12-10T06:35:15.7143957Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-bfeefc77-0d25-4fcc-b049-ce9e3ef7f3eb.config
+2026-12-10T06:35:15.7177360Z ##[endgroup]
+2026-12-10T06:35:15.7178037Z ##[group]Fetching the repository
+2026-12-10T06:35:15.7179585Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +11c54ddcad7d333a8e7fdf5306a779f81c0c1388:refs/remotes/origin/main
+2026-12-10T06:35:18.6856322Z From https://github.com/neprel/git-harness
+2026-12-10T06:35:18.6857599Z  * [new ref]         11c54ddcad7d333a8e7fdf5306a779f81c0c1388 -> origin/main
+2026-12-10T06:35:18.6863920Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-10T06:35:18.6890040Z   origin/main
+2026-12-10T06:35:18.6896771Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-10T06:35:18.6919361Z 11c54ddcad7d333a8e7fdf5306a779f81c0c1388
+2026-12-10T06:35:18.6923331Z ##[endgroup]
+2026-12-10T06:35:18.6923995Z ##[group]Determining the checkout info
+2026-12-10T06:35:18.6924725Z ##[endgroup]
+2026-12-10T06:35:18.6928210Z [command]/usr/bin/git sparse-checkout disable
+2026-12-10T06:35:18.6974227Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T06:35:18.7002232Z ##[group]Checking out the ref
+2026-12-10T06:35:18.7005521Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-10T06:35:19.7990353Z Updating files:  65% (12706/19413)
+2026-12-10T06:35:19.8121016Z Updating files:  66% (12813/19413)
+2026-12-10T06:35:19.8223961Z Updating files:  67% (13007/19413)
+2026-12-10T06:35:19.8323625Z Updating files:  68% (13201/19413)
+2026-12-10T06:35:19.8454682Z Updating files:  69% (13395/19413)
+2026-12-10T06:35:19.8568509Z Updating files:  70% (13590/19413)
+2026-12-10T06:35:19.8738318Z Updating files:  71% (13784/19413)
+2026-12-10T06:35:19.8859478Z Updating files:  72% (13978/19413)
+2026-12-10T06:35:19.9023330Z Updating files:  73% (14172/19413)
+2026-12-10T06:35:19.9150659Z Updating files:  74% (14366/19413)
+2026-12-10T06:35:19.9255194Z Updating files:  75% (14560/19413)
+2026-12-10T06:35:19.9371314Z Updating files:  76% (14754/19413)
+2026-12-10T06:35:19.9639479Z Updating files:  77% (14949/19413)
+2026-12-10T06:35:19.9713153Z Updating files:  78% (15143/19413)
+2026-12-10T06:35:19.9827429Z Updating files:  79% (15337/19413)
+2026-12-10T06:35:19.9906125Z Updating files:  80% (15531/19413)
+2026-12-10T06:35:19.9989324Z Updating files:  81% (15725/19413)
+2026-12-10T06:35:20.0078449Z Updating files:  82% (15919/19413)
+2026-12-10T06:35:20.0137465Z Updating files:  83% (16113/19413)
+2026-12-10T06:35:20.0199885Z Updating files:  84% (16307/19413)
+2026-12-10T06:35:20.0267379Z Updating files:  85% (16502/19413)
+2026-12-10T06:35:20.0330199Z Updating files:  86% (16696/19413)
+2026-12-10T06:35:20.0420605Z Updating files:  87% (16890/19413)
+2026-12-10T06:35:20.0557273Z Updating files:  88% (17084/19413)
+2026-12-10T06:35:20.0633963Z Updating files:  89% (17278/19413)
+2026-12-10T06:35:20.0730269Z Updating files:  90% (17472/19413)
+2026-12-10T06:35:20.0823260Z Updating files:  91% (17666/19413)
+2026-12-10T06:35:20.0922117Z Updating files:  92% (17860/19413)
+2026-12-10T06:35:20.1091184Z Updating files:  93% (18055/19413)
+2026-12-10T06:35:20.1219035Z Updating files:  94% (18249/19413)
+2026-12-10T06:35:20.1316601Z Updating files:  95% (18443/19413)
+2026-12-10T06:35:20.1406241Z Updating files:  96% (18637/19413)
+2026-12-10T06:35:20.1591121Z Updating files:  97% (18831/19413)
+2026-12-10T06:35:20.1693002Z Updating files:  98% (19025/19413)
+2026-12-10T06:35:20.1817389Z Updating files:  99% (19219/19413)
+2026-12-10T06:35:20.1817754Z Updating files: 100% (19413/19413)
+2026-12-10T06:35:20.1818082Z Updating files: 100% (19413/19413), done.
+2026-12-10T06:35:20.1980572Z Switched to a new branch 'main'
+2026-12-10T06:35:20.1984431Z branch 'main' set up to track 'origin/main'.
+2026-12-10T06:35:20.2073713Z ##[endgroup]
+2026-12-10T06:35:20.2167577Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T06:35:20.2193841Z 11c54ddcad7d333a8e7fdf5306a779f81c0c1388
+2026-12-10T06:35:20.2208948Z ##[group]Removing auth
+2026-12-10T06:35:20.2209282Z Removing SSH command configuration
+2026-12-10T06:35:20.2209801Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T06:35:20.2243495Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T06:35:20.2514638Z Removing HTTP extra header
+2026-12-10T06:35:20.2518326Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T06:35:20.2591522Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T06:35:20.2813711Z Removing includeIf entries pointing to credentials config files
+2026-12-10T06:35:20.2816494Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T06:35:20.2839776Z includeif.gitdir:/home/runner/work/git-harness/git-harness/.git.path
+2026-12-10T06:35:20.2840458Z includeif.gitdir:/home/runner/work/git-harness/git-harness/.git/worktrees/*.path
+2026-12-10T06:35:20.2840905Z includeif.gitdir:/github/workspace/.git.path
+2026-12-10T06:35:20.2841223Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-10T06:35:20.2847332Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/git-harness/git-harness/.git.path
+2026-12-10T06:35:20.2868676Z /home/runner/work/_temp/git-credentials-bfeefc77-0d25-4fcc-b049-ce9e3ef7f3eb.config
+2026-12-10T06:35:20.2882839Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/git-harness/git-harness/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-bfeefc77\-0d25\-4fcc\-b049\-ce9e3ef7f3eb\.config
+2026-12-10T06:35:20.2913879Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/git-harness/git-harness/.git/worktrees/*.path
+2026-12-10T06:35:20.2933951Z /home/runner/work/_temp/git-credentials-bfeefc77-0d25-4fcc-b049-ce9e3ef7f3eb.config
+2026-12-10T06:35:20.2942246Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/git-harness/git-harness/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-bfeefc77\-0d25\-4fcc\-b049\-ce9e3ef7f3eb\.config
+2026-12-10T06:35:20.2974864Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-10T06:35:20.2996274Z /github/runner_temp/git-credentials-bfeefc77-0d25-4fcc-b049-ce9e3ef7f3eb.config
+2026-12-10T06:35:20.3002805Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-bfeefc77\-0d25\-4fcc\-b049\-ce9e3ef7f3eb\.config
+2026-12-10T06:35:20.3031393Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-10T06:35:20.3051042Z /github/runner_temp/git-credentials-bfeefc77-0d25-4fcc-b049-ce9e3ef7f3eb.config
+2026-12-10T06:35:20.3060150Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-bfeefc77\-0d25\-4fcc\-b049\-ce9e3ef7f3eb\.config
+2026-12-10T06:35:20.3091288Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T06:35:20.3349888Z Removing credentials config '/home/runner/work/_temp/git-credentials-bfeefc77-0d25-4fcc-b049-ce9e3ef7f3eb.config'
+2026-12-10T06:35:20.3360041Z ##[endgroup]
+2026-12-10T06:35:20.3610955Z ##[group]Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+2026-12-10T06:35:20.3611269Z with:
+2026-12-10T06:35:20.3611440Z   version: 0.13.0
+2026-12-10T06:35:20.3611629Z   python-version: 3.12
+2026-12-10T06:35:20.3611829Z   working-directory: works
+2026-12-10T06:35:20.3612028Z   enable-cache: true
+2026-12-10T06:35:20.3612215Z   cache-dependency-glob: uv.lock
+2026-12-10T06:35:20.3612427Z   require-checksums: true
+2026-12-10T06:35:20.3612631Z   activate-environment: false
+2026-12-10T06:35:20.3612832Z   no-project: false
+2026-12-10T06:35:20.3614894Z   github-token: ***
+2026-12-10T06:35:20.3615251Z   restore-cache: true
+2026-12-10T06:35:20.3615436Z   save-cache: auto
+2026-12-10T06:35:20.3615613Z   prune-cache: false
+2026-12-10T06:35:20.3615794Z   cache-python: false
+2026-12-10T06:35:20.3615991Z   ignore-nothing-to-cache: false
+2026-12-10T06:35:20.3616217Z   ignore-empty-workdir: false
+2026-12-10T06:35:20.3616441Z   download-from-astral-mirror: true
+2026-12-10T06:35:20.3616708Z   add-problem-matchers: true
+2026-12-10T06:35:20.3617024Z   quiet: false
+2026-12-10T06:35:20.3617212Z   resolution-strategy: highest
+2026-12-10T06:35:20.3617412Z env:
+2026-12-10T06:35:20.3617576Z   NATIVE_CLIENT: codex
+2026-12-10T06:35:20.3617759Z ##[endgroup]
+2026-12-10T06:35:20.5039810Z Fetching manifest data from https://releases.astral.sh/github/versions/main/v1/uv.ndjson ...
+2026-12-10T06:35:20.5767190Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.0/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-12-10T06:35:20.7345521Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/7a06ba5c-2ff2-47ce-aed6-7e48a7679985 -f /home/runner/work/_temp/0bdfe1e6-cd02-4d44-8925-f504529f1dd8
+2026-12-10T06:35:21.0542315Z Added /home/runner/.local/bin to the path
+2026-12-10T06:35:21.0552246Z Added /opt/hostedtoolcache/uv-1468ebd5a5541121837c5a2817b9972ba6090fa6caa3d142620850a47fb75154/0.13.0/x86_64 to the path
+2026-12-10T06:35:21.0553029Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-12-10T06:35:21.0553579Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-12-10T06:35:21.0554182Z Set UV_PYTHON to 3.12
+2026-12-10T06:35:21.0571145Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+2026-12-10T06:35:21.0571806Z Successfully installed uv version 0.13.0
+2026-12-10T06:35:21.0572521Z Searching files using cache dependency glob: /home/runner/work/git-harness/git-harness/works/uv.lock
+2026-12-10T06:35:21.0606750Z /home/runner/work/git-harness/git-harness/works/uv.lock
+2026-12-10T06:35:21.0619615Z Found 1 files to hash.
+2026-12-10T06:35:21.0735088Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.12-a34fc22d1f22f9da3a0b03e5eb499f602c88b0a9e74f8565499a982f4f60fe47
+2026-12-10T06:35:21.3186719Z Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.12-a34fc22d1f22f9da3a0b03e5eb499f602c88b0a9e74f8565499a982f4f60fe47
+2026-12-10T06:35:22.6390860Z Received 4594944 of 12983552 (35.4%), 4.4 MBs/sec
+2026-12-10T06:35:22.7338991Z Received 12983552 of 12983552 (100.0%), 11.3 MBs/sec
+2026-12-10T06:35:22.7339464Z Cache Size: ~12 MB (12983552 B)
+2026-12-10T06:35:22.7438035Z [command]/usr/bin/tar -xf /home/runner/work/_temp/508cc171-bfd2-425e-b21c-e81f3aa00eb5/cache.tzst -P -C /home/runner/work/git-harness/git-harness --use-compress-program unzstd
+2026-12-10T06:35:22.8266467Z Cache restored successfully
+2026-12-10T06:35:22.8275423Z cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.12-a34fc22d1f22f9da3a0b03e5eb499f602c88b0a9e74f8565499a982f4f60fe47
+2026-12-10T06:35:22.9403980Z ##[group]Run mkdir -p .native-tools
+2026-12-10T06:35:22.9404332Z [36;1mmkdir -p .native-tools[0m
+2026-12-10T06:35:22.9404605Z [36;1mcp "$(command -v uv)" .native-tools/uv[0m
+2026-12-10T06:35:22.9404908Z [36;1mcp "$(command -v uvx)" .native-tools/uvx[0m
+2026-12-10T06:35:22.9405164Z [36;1muv --version[0m
+2026-12-10T06:35:22.9405725Z [36;1mdocker build --no-cache --build-arg "NATIVE_CLIENT=$NATIVE_CLIENT" --file tests/native/Dockerfile.foundation --tag "git-harness-native-foundation:$NATIVE_CLIENT" .[0m
+2026-12-10T06:35:22.9441793Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T06:35:22.9442095Z env:
+2026-12-10T06:35:22.9442281Z   NATIVE_CLIENT: codex
+2026-12-10T06:35:22.9442550Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-10T06:35:22.9442827Z   UV_PYTHON: 3.12
+2026-12-10T06:35:22.9443041Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-10T06:35:22.9443304Z ##[endgroup]
+2026-12-10T06:35:22.9706799Z uv 0.13.0 (x86_64-unknown-linux-gnu)
+2026-12-10T06:35:23.5510900Z #0 building with "default" instance using docker driver
+2026-12-10T06:35:23.5511163Z 
+2026-12-10T06:35:23.5511333Z #1 [internal] load build definition from Dockerfile.foundation
+2026-12-10T06:35:23.5511650Z #1 transferring dockerfile: 1.36kB done
+2026-12-10T06:35:23.5511883Z #1 DONE 0.0s
+2026-12-10T06:35:23.5511988Z 
+2026-12-10T06:35:23.5512312Z #2 [internal] load metadata for ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+2026-12-10T06:35:24.6306036Z #2 DONE 1.2s
+2026-12-10T06:35:24.7935021Z 
+2026-12-10T06:35:24.7936817Z #3 [internal] load .dockerignore
+2026-12-10T06:35:24.7937781Z #3 transferring context: 143B done
+2026-12-10T06:35:24.7938368Z #3 DONE 0.0s
+2026-12-10T06:35:24.7938560Z 
+2026-12-10T06:35:24.7939055Z #4 [stage-0 1/9] FROM ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+2026-12-10T06:35:24.7940118Z #4 resolve ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58 done
+2026-12-10T06:35:25.0248004Z #4 ...
+2026-12-10T06:35:25.0248233Z 
+2026-12-10T06:35:25.0248388Z #5 [internal] load build context
+2026-12-10T06:35:25.0248710Z #5 transferring context: 44.62MB 0.2s done
+2026-12-10T06:35:25.0248958Z #5 DONE 0.2s
+2026-12-10T06:35:25.0249063Z 
+2026-12-10T06:35:25.0249360Z #4 [stage-0 1/9] FROM ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+2026-12-10T06:35:25.0249962Z #4 sha256:15155ecba1d2995bdddf42e6eb67ef7a36eca6af3cbcb123114a6bb8da48ed03 250B / 250B 0.2s done
+2026-12-10T06:35:25.0250491Z #4 sha256:590f2846d3a720f68a8969f0bb555efc138279e08d91153308821e94a83fab3e 22.79MB / 22.79MB 0.3s
+2026-12-10T06:35:25.0251017Z #4 sha256:f59651dbc0ea4d34347e36637f7143de9a2a05badade5b0bee87893c38ad739f 3.52MB / 3.52MB 0.1s done
+2026-12-10T06:35:25.0251537Z #4 sha256:322e9e97e47bc6b483f6658a018d5b1fbcac626debcc96684ef4311d2393b5c8 4.19MB / 13.67MB 0.2s
+2026-12-10T06:35:25.1802363Z #4 sha256:590f2846d3a720f68a8969f0bb555efc138279e08d91153308821e94a83fab3e 22.79MB / 22.79MB 0.4s done
+2026-12-10T06:35:25.1802976Z #4 sha256:322e9e97e47bc6b483f6658a018d5b1fbcac626debcc96684ef4311d2393b5c8 13.67MB / 13.67MB 0.4s done
+2026-12-10T06:35:25.1803525Z #4 sha256:4831516dd0cb86845f5f902cb9b9d25b5c853152c337eb57e4737a9b7e2a2eb9 28.23MB / 28.23MB 0.3s
+2026-12-10T06:35:25.4120315Z #4 sha256:4831516dd0cb86845f5f902cb9b9d25b5c853152c337eb57e4737a9b7e2a2eb9 28.23MB / 28.23MB 0.4s done
+2026-12-10T06:35:25.4121224Z #4 extracting sha256:4831516dd0cb86845f5f902cb9b9d25b5c853152c337eb57e4737a9b7e2a2eb9
+2026-12-10T06:35:25.8378679Z #4 extracting sha256:4831516dd0cb86845f5f902cb9b9d25b5c853152c337eb57e4737a9b7e2a2eb9 0.6s done
+2026-12-10T06:35:25.8379181Z #4 DONE 1.2s
+2026-12-10T06:35:26.0634733Z 
+2026-12-10T06:35:26.0635717Z #4 [stage-0 1/9] FROM ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+2026-12-10T06:35:26.0636730Z #4 extracting sha256:f59651dbc0ea4d34347e36637f7143de9a2a05badade5b0bee87893c38ad739f 0.1s done
+2026-12-10T06:35:26.0637606Z #4 extracting sha256:322e9e97e47bc6b483f6658a018d5b1fbcac626debcc96684ef4311d2393b5c8
+2026-12-10T06:35:26.1972965Z #4 extracting sha256:322e9e97e47bc6b483f6658a018d5b1fbcac626debcc96684ef4311d2393b5c8 0.3s done
+2026-12-10T06:35:26.1974045Z #4 DONE 1.5s
+2026-12-10T06:35:26.3543722Z 
+2026-12-10T06:35:26.3544658Z #4 [stage-0 1/9] FROM ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+2026-12-10T06:35:26.3545630Z #4 extracting sha256:15155ecba1d2995bdddf42e6eb67ef7a36eca6af3cbcb123114a6bb8da48ed03 done
+2026-12-10T06:35:26.3546346Z #4 extracting sha256:590f2846d3a720f68a8969f0bb555efc138279e08d91153308821e94a83fab3e
+2026-12-10T06:35:26.4141744Z #4 extracting sha256:590f2846d3a720f68a8969f0bb555efc138279e08d91153308821e94a83fab3e 0.2s done
+2026-12-10T06:35:26.4142403Z #4 DONE 1.7s
+2026-12-10T06:35:26.5654896Z 
+2026-12-10T06:35:26.5656749Z #6 [stage-0 2/9] RUN printf '%s\n' 'deb https://deb.debian.org/debian bookworm-backports main' > /etc/apt/sources.list.d/bookworm-backports.list     && apt-get update     && apt-get install --no-install-recommends --yes git strace tmux/bookworm-backports openssl     && rm -rf /var/lib/apt/lists/*
+2026-12-10T06:35:26.5901541Z #6 0.175 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+2026-12-10T06:35:26.7159668Z #6 0.193 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+2026-12-10T06:35:26.7160911Z #6 0.198 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+2026-12-10T06:35:26.7162004Z #6 0.213 Get:4 https://deb.debian.org/debian bookworm-backports InRelease [59.4 kB]
+2026-12-10T06:35:26.7162764Z #6 0.247 Get:5 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+2026-12-10T06:35:26.7163483Z #6 0.301 Get:6 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+2026-12-10T06:35:26.8244754Z #6 0.333 Get:7 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [391 kB]
+2026-12-10T06:35:26.8245402Z #6 0.410 Get:8 https://deb.debian.org/debian bookworm-backports/main amd64 Packages [300 kB]
+2026-12-10T06:35:27.4170354Z #6 1.002 Fetched 9789 kB in 1s (11.5 MB/s)
+2026-12-10T06:35:27.8154860Z #6 1.002 Reading package lists...
+2026-12-10T06:35:28.2547046Z #6 1.421 Reading package lists...
+2026-12-10T06:35:28.3882788Z #6 1.851 Building dependency tree...
+2026-12-10T06:35:28.5745726Z #6 1.973 Reading state information...
+2026-12-10T06:35:28.5746143Z #6 2.072 The following additional packages will be installed:
+2026-12-10T06:35:28.5746559Z #6 2.072   git-man libbrotli1 libcurl3-gnutls liberror-perl libevent-core-2.1-7
+2026-12-10T06:35:28.5747190Z #6 2.072   libexpat1 libgdbm-compat4 libjemalloc2 libldap-2.5-0 libnghttp2-14
+2026-12-10T06:35:28.5747851Z #6 2.072   libperl5.36 libpsl5 librtmp1 libsasl2-2 libsasl2-modules-db libssh2-1
+2026-12-10T06:35:28.5748460Z #6 2.073   libssl3 libunwind8 perl perl-base perl-modules-5.36
+2026-12-10T06:35:28.5748970Z #6 2.073 Suggested packages:
+2026-12-10T06:35:28.5749482Z #6 2.073   gettext-base git-daemon-run | git-daemon-sysvinit git-doc git-email git-gui
+2026-12-10T06:35:28.5750065Z #6 2.073   gitk gitweb git-cvs git-mediawiki git-svn sensible-utils perl-doc
+2026-12-10T06:35:28.5750625Z #6 2.073   libterm-readline-gnu-perl | libterm-readline-perl-perl make
+2026-12-10T06:35:28.5751114Z #6 2.073   libtap-harness-archive-perl
+2026-12-10T06:35:28.5751501Z #6 2.073 Recommended packages:
+2026-12-10T06:35:28.5751987Z #6 2.073   patch less ssh-client libldap-common publicsuffix libsasl2-modules
+2026-12-10T06:35:28.5752501Z #6 2.160 The following NEW packages will be installed:
+2026-12-10T06:35:28.6931614Z #6 2.160   git git-man libbrotli1 libcurl3-gnutls liberror-perl libevent-core-2.1-7
+2026-12-10T06:35:28.6933210Z #6 2.160   libexpat1 libgdbm-compat4 libjemalloc2 libldap-2.5-0 libnghttp2-14
+2026-12-10T06:35:28.6934398Z #6 2.160   libperl5.36 libpsl5 librtmp1 libsasl2-2 libsasl2-modules-db libssh2-1
+2026-12-10T06:35:28.6937531Z #6 2.161   libunwind8 perl perl-modules-5.36 strace tmux
+2026-12-10T06:35:28.6938049Z #6 2.161 The following packages will be upgraded:
+2026-12-10T06:35:28.6938482Z #6 2.161   libssl3 openssl perl-base
+2026-12-10T06:35:28.6938963Z #6 2.246 3 upgraded, 22 newly installed, 0 to remove and 35 not upgraded.
+2026-12-10T06:35:28.6939452Z #6 2.246 Need to get 25.4 MB of archives.
+2026-12-10T06:35:28.6939944Z #6 2.246 After this operation, 106 MB of additional disk space will be used.
+2026-12-10T06:35:28.6940812Z #6 2.246 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 perl-base amd64 5.36.0-7+deb12u4 [1610 kB]
+2026-12-10T06:35:28.6941956Z #6 2.278 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 perl-modules-5.36 all 5.36.0-7+deb12u4 [2817 kB]
+2026-12-10T06:35:28.7955090Z #6 2.303 Get:3 https://deb.debian.org/debian bookworm-backports/main amd64 tmux amd64 3.5a-2~bpo12+1 [487 kB]
+2026-12-10T06:35:28.7955766Z #6 2.306 Get:4 http://deb.debian.org/debian bookworm/main amd64 libgdbm-compat4 amd64 1.23-3 [48.2 kB]
+2026-12-10T06:35:28.7956639Z #6 2.307 Get:5 http://deb.debian.org/debian-security bookworm-security/main amd64 libperl5.36 amd64 5.36.0-7+deb12u4 [4208 kB]
+2026-12-10T06:35:28.7957545Z #6 2.350 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 perl amd64 5.36.0-7+deb12u4 [239 kB]
+2026-12-10T06:35:28.7958154Z #6 2.381 Get:7 http://deb.debian.org/debian-security bookworm-security/main amd64 libbrotli1 amd64 1.0.9-2+deb12u1 [275 kB]
+2026-12-10T06:35:28.9297585Z #6 2.386 Get:8 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg-10+deb12u1 [20.5 kB]
+2026-12-10T06:35:28.9298395Z #6 2.386 Get:9 http://deb.debian.org/debian-security bookworm-security/main amd64 libsasl2-2 amd64 2.1.28+dfsg-10+deb12u1 [59.9 kB]
+2026-12-10T06:35:28.9299024Z #6 2.387 Get:10 http://deb.debian.org/debian bookworm/main amd64 libldap-2.5-0 amd64 2.5.13+dfsg-5 [183 kB]
+2026-12-10T06:35:28.9299613Z #6 2.414 Get:11 http://deb.debian.org/debian bookworm/main amd64 libnghttp2-14 amd64 1.52.0-1+deb12u3 [72.4 kB]
+2026-12-10T06:35:28.9300169Z #6 2.416 Get:12 http://deb.debian.org/debian bookworm/main amd64 libpsl5 amd64 0.21.2-1 [58.7 kB]
+2026-12-10T06:35:28.9300692Z #6 2.428 Get:13 http://deb.debian.org/debian bookworm/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b2 [60.8 kB]
+2026-12-10T06:35:28.9301281Z #6 2.432 Get:14 http://deb.debian.org/debian-security bookworm-security/main amd64 libssl3 amd64 3.0.22-1~deb12u2 [2040 kB]
+2026-12-10T06:35:28.9301893Z #6 2.434 Get:15 http://deb.debian.org/debian-security bookworm-security/main amd64 libssh2-1 amd64 1.10.0-3+deb12u1 [176 kB]
+2026-12-10T06:35:28.9302476Z #6 2.454 Get:16 http://deb.debian.org/debian bookworm/main amd64 libcurl3-gnutls amd64 7.88.1-10+deb12u15 [386 kB]
+2026-12-10T06:35:28.9303047Z #6 2.456 Get:17 http://deb.debian.org/debian-security bookworm-security/main amd64 libexpat1 amd64 2.5.0-1+deb12u5 [108 kB]
+2026-12-10T06:35:28.9303606Z #6 2.464 Get:18 http://deb.debian.org/debian bookworm/main amd64 liberror-perl all 0.17029-2 [29.0 kB]
+2026-12-10T06:35:28.9304123Z #6 2.466 Get:19 http://deb.debian.org/debian bookworm/main amd64 git-man all 1:2.39.5-0+deb12u3 [2053 kB]
+2026-12-10T06:35:28.9304641Z #6 2.472 Get:20 http://deb.debian.org/debian bookworm/main amd64 git amd64 1:2.39.5-0+deb12u3 [7264 kB]
+2026-12-10T06:35:28.9305389Z #6 2.515 Get:21 http://deb.debian.org/debian-security bookworm-security/main amd64 libevent-core-2.1-7 amd64 2.1.12-stable-8+deb12u1 [131 kB]
+2026-12-10T06:35:29.1190550Z #6 2.538 Get:22 http://deb.debian.org/debian bookworm/main amd64 libjemalloc2 amd64 5.3.0-1 [275 kB]
+2026-12-10T06:35:29.1191152Z #6 2.546 Get:23 http://deb.debian.org/debian bookworm/main amd64 libunwind8 amd64 1.6.2-3 [51.2 kB]
+2026-12-10T06:35:29.1191743Z #6 2.550 Get:24 http://deb.debian.org/debian-security bookworm-security/main amd64 openssl amd64 3.0.22-1~deb12u2 [1442 kB]
+2026-12-10T06:35:29.1192585Z #6 2.554 Get:25 http://deb.debian.org/debian bookworm/main amd64 strace amd64 6.1-0.1 [1314 kB]
+2026-12-10T06:35:29.1298350Z #6 2.715 debconf: delaying package configuration, since apt-utils is not installed
+2026-12-10T06:35:29.3228073Z #6 2.758 Fetched 25.4 MB in 0s (64.8 MB/s)
+2026-12-10T06:35:29.4951262Z #6 2.907 (Reading database ... 
+2026-12-10T06:35:29.4951577Z (Reading database ... 5%
+2026-12-10T06:35:29.4951804Z (Reading database ... 10%
+2026-12-10T06:35:29.4952015Z (Reading database ... 15%
+2026-12-10T06:35:29.4952298Z (Reading database ... 20%
+2026-12-10T06:35:29.4952576Z (Reading database ... 25%
+2026-12-10T06:35:29.4952872Z (Reading database ... 30%
+2026-12-10T06:35:29.4953176Z (Reading database ... 35%
+2026-12-10T06:35:29.4953448Z (Reading database ... 40%
+2026-12-10T06:35:29.4953714Z (Reading database ... 45%
+2026-12-10T06:35:29.4954013Z (Reading database ... 50%
+2026-12-10T06:35:29.4954300Z (Reading database ... 55%
+2026-12-10T06:35:29.4954581Z (Reading database ... 60%
+2026-12-10T06:35:29.4954801Z (Reading database ... 65%
+2026-12-10T06:35:29.4955380Z (Reading database ... 70%
+2026-12-10T06:35:29.4955600Z (Reading database ... 75%
+2026-12-10T06:35:29.4955792Z (Reading database ... 80%
+2026-12-10T06:35:29.4955978Z (Reading database ... 85%
+2026-12-10T06:35:29.4956174Z (Reading database ... 90%
+2026-12-10T06:35:29.4956364Z (Reading database ... 95%
+2026-12-10T06:35:29.4956554Z (Reading database ... 100%
+2026-12-10T06:35:29.4957043Z (Reading database ... 6695 files and directories currently installed.)
+2026-12-10T06:35:29.4957505Z #6 2.914 Preparing to unpack .../perl-base_5.36.0-7+deb12u4_amd64.deb ...
+2026-12-10T06:35:29.4957897Z #6 2.929 Unpacking perl-base (5.36.0-7+deb12u4) over (5.36.0-7+deb12u3) ...
+2026-12-10T06:35:32.5471308Z #6 6.132 Setting up perl-base (5.36.0-7+deb12u4) ...
+2026-12-10T06:35:32.7230754Z #6 6.152 Selecting previously unselected package perl-modules-5.36.
+2026-12-10T06:35:32.7231172Z #6 6.152 (Reading database ... 
+2026-12-10T06:35:32.7231403Z (Reading database ... 5%
+2026-12-10T06:35:32.7231624Z (Reading database ... 10%
+2026-12-10T06:35:32.7231877Z (Reading database ... 15%
+2026-12-10T06:35:32.7232065Z (Reading database ... 20%
+2026-12-10T06:35:32.7232255Z (Reading database ... 25%
+2026-12-10T06:35:32.7232456Z (Reading database ... 30%
+2026-12-10T06:35:32.7232652Z (Reading database ... 35%
+2026-12-10T06:35:32.7232856Z (Reading database ... 40%
+2026-12-10T06:35:32.7233048Z (Reading database ... 45%
+2026-12-10T06:35:32.7233242Z (Reading database ... 50%
+2026-12-10T06:35:32.7233442Z (Reading database ... 55%
+2026-12-10T06:35:32.7233637Z (Reading database ... 60%
+2026-12-10T06:35:32.7233825Z (Reading database ... 65%
+2026-12-10T06:35:32.7234017Z (Reading database ... 70%
+2026-12-10T06:35:32.7234207Z (Reading database ... 75%
+2026-12-10T06:35:32.7234393Z (Reading database ... 80%
+2026-12-10T06:35:32.7234582Z (Reading database ... 85%
+2026-12-10T06:35:32.7234776Z (Reading database ... 90%
+2026-12-10T06:35:32.7234965Z (Reading database ... 95%
+2026-12-10T06:35:32.7235159Z (Reading database ... 100%
+2026-12-10T06:35:32.7235451Z (Reading database ... 6696 files and directories currently installed.)
+2026-12-10T06:35:32.7235863Z #6 6.157 Preparing to unpack .../00-perl-modules-5.36_5.36.0-7+deb12u4_all.deb ...
+2026-12-10T06:35:32.7236242Z #6 6.158 Unpacking perl-modules-5.36 (5.36.0-7+deb12u4) ...
+2026-12-10T06:35:33.1427190Z #6 6.728 Selecting previously unselected package libgdbm-compat4:amd64.
+2026-12-10T06:35:33.3138938Z #6 6.730 Preparing to unpack .../01-libgdbm-compat4_1.23-3_amd64.deb ...
+2026-12-10T06:35:33.3139360Z #6 6.731 Unpacking libgdbm-compat4:amd64 (1.23-3) ...
+2026-12-10T06:35:33.3139739Z #6 6.746 Selecting previously unselected package libperl5.36:amd64.
+2026-12-10T06:35:33.3140156Z #6 6.748 Preparing to unpack .../02-libperl5.36_5.36.0-7+deb12u4_amd64.deb ...
+2026-12-10T06:35:33.3140517Z #6 6.749 Unpacking libperl5.36:amd64 (5.36.0-7+deb12u4) ...
+2026-12-10T06:35:33.4413287Z #6 7.026 Selecting previously unselected package perl.
+2026-12-10T06:35:33.5986529Z #6 7.029 Preparing to unpack .../03-perl_5.36.0-7+deb12u4_amd64.deb ...
+2026-12-10T06:35:33.5987677Z #6 7.033 Unpacking perl (5.36.0-7+deb12u4) ...
+2026-12-10T06:35:33.7245203Z #6 7.310 Selecting previously unselected package libbrotli1:amd64.
+2026-12-10T06:35:33.8308670Z #6 7.312 Preparing to unpack .../04-libbrotli1_1.0.9-2+deb12u1_amd64.deb ...
+2026-12-10T06:35:33.8309235Z #6 7.313 Unpacking libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+2026-12-10T06:35:33.8309608Z #6 7.348 Selecting previously unselected package libsasl2-modules-db:amd64.
+2026-12-10T06:35:33.8310084Z #6 7.350 Preparing to unpack .../05-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+2026-12-10T06:35:33.8310520Z #6 7.351 Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+2026-12-10T06:35:33.8310890Z #6 7.364 Selecting previously unselected package libsasl2-2:amd64.
+2026-12-10T06:35:33.8311283Z #6 7.366 Preparing to unpack .../06-libsasl2-2_2.1.28+dfsg-10+deb12u1_amd64.deb ...
+2026-12-10T06:35:33.8311679Z #6 7.367 Unpacking libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+2026-12-10T06:35:33.8312356Z #6 7.416 Selecting previously unselected package libldap-2.5-0:amd64.
+2026-12-10T06:35:33.9509412Z #6 7.418 Preparing to unpack .../07-libldap-2.5-0_2.5.13+dfsg-5_amd64.deb ...
+2026-12-10T06:35:33.9509913Z #6 7.419 Unpacking libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+2026-12-10T06:35:33.9510291Z #6 7.444 Selecting previously unselected package libnghttp2-14:amd64.
+2026-12-10T06:35:33.9510913Z #6 7.447 Preparing to unpack .../08-libnghttp2-14_1.52.0-1+deb12u3_amd64.deb ...
+2026-12-10T06:35:33.9511497Z #6 7.447 Unpacking libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+2026-12-10T06:35:33.9512082Z #6 7.463 Selecting previously unselected package libpsl5:amd64.
+2026-12-10T06:35:33.9512610Z #6 7.465 Preparing to unpack .../09-libpsl5_0.21.2-1_amd64.deb ...
+2026-12-10T06:35:33.9513077Z #6 7.466 Unpacking libpsl5:amd64 (0.21.2-1) ...
+2026-12-10T06:35:33.9513596Z #6 7.480 Selecting previously unselected package librtmp1:amd64.
+2026-12-10T06:35:33.9514220Z #6 7.483 Preparing to unpack .../10-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_amd64.deb ...
+2026-12-10T06:35:33.9514805Z #6 7.483 Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+2026-12-10T06:35:33.9515327Z #6 7.536 Preparing to unpack .../11-libssl3_3.0.22-1~deb12u2_amd64.deb ...
+2026-12-10T06:35:34.1127035Z #6 7.547 Unpacking libssl3:amd64 (3.0.22-1~deb12u2) over (3.0.18-1~deb12u2) ...
+2026-12-10T06:35:34.1288870Z #6 7.714 Selecting previously unselected package libssh2-1:amd64.
+2026-12-10T06:35:34.2348742Z #6 7.716 Preparing to unpack .../12-libssh2-1_1.10.0-3+deb12u1_amd64.deb ...
+2026-12-10T06:35:34.2349258Z #6 7.717 Unpacking libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+2026-12-10T06:35:34.2349616Z #6 7.737 Selecting previously unselected package libcurl3-gnutls:amd64.
+2026-12-10T06:35:34.2350033Z #6 7.739 Preparing to unpack .../13-libcurl3-gnutls_7.88.1-10+deb12u15_amd64.deb ...
+2026-12-10T06:35:34.2350412Z #6 7.758 Unpacking libcurl3-gnutls:amd64 (7.88.1-10+deb12u15) ...
+2026-12-10T06:35:34.2350781Z #6 7.820 Selecting previously unselected package libexpat1:amd64.
+2026-12-10T06:35:34.3443558Z #6 7.822 Preparing to unpack .../14-libexpat1_2.5.0-1+deb12u5_amd64.deb ...
+2026-12-10T06:35:34.3444187Z #6 7.823 Unpacking libexpat1:amd64 (2.5.0-1+deb12u5) ...
+2026-12-10T06:35:34.3444689Z #6 7.839 Selecting previously unselected package liberror-perl.
+2026-12-10T06:35:34.3445241Z #6 7.841 Preparing to unpack .../15-liberror-perl_0.17029-2_all.deb ...
+2026-12-10T06:35:34.3445732Z #6 7.842 Unpacking liberror-perl (0.17029-2) ...
+2026-12-10T06:35:34.3446169Z #6 7.855 Selecting previously unselected package git-man.
+2026-12-10T06:35:34.3446692Z #6 7.857 Preparing to unpack .../16-git-man_1%3a2.39.5-0+deb12u3_all.deb ...
+2026-12-10T06:35:34.3447348Z #6 7.858 Unpacking git-man (1:2.39.5-0+deb12u3) ...
+2026-12-10T06:35:34.3447774Z #6 7.929 Selecting previously unselected package git.
+2026-12-10T06:35:34.5016380Z #6 7.932 Preparing to unpack .../17-git_1%3a2.39.5-0+deb12u3_amd64.deb ...
+2026-12-10T06:35:34.5017090Z #6 7.936 Unpacking git (1:2.39.5-0+deb12u3) ...
+2026-12-10T06:35:34.7052308Z #6 8.290 Selecting previously unselected package libevent-core-2.1-7:amd64.
+2026-12-10T06:35:34.8255098Z #6 8.293 Preparing to unpack .../18-libevent-core-2.1-7_2.1.12-stable-8+deb12u1_amd64.deb ...
+2026-12-10T06:35:34.8255946Z #6 8.294 Unpacking libevent-core-2.1-7:amd64 (2.1.12-stable-8+deb12u1) ...
+2026-12-10T06:35:34.8256724Z #6 8.364 Selecting previously unselected package libjemalloc2:amd64.
+2026-12-10T06:35:34.8257434Z #6 8.367 Preparing to unpack .../19-libjemalloc2_5.3.0-1_amd64.deb ...
+2026-12-10T06:35:34.8257930Z #6 8.368 Unpacking libjemalloc2:amd64 (5.3.0-1) ...
+2026-12-10T06:35:34.8258415Z #6 8.411 Selecting previously unselected package libunwind8:amd64.
+2026-12-10T06:35:34.9391807Z #6 8.413 Preparing to unpack .../20-libunwind8_1.6.2-3_amd64.deb ...
+2026-12-10T06:35:34.9392316Z #6 8.415 Unpacking libunwind8:amd64 (1.6.2-3) ...
+2026-12-10T06:35:34.9392744Z #6 8.524 Preparing to unpack .../21-openssl_3.0.22-1~deb12u2_amd64.deb ...
+2026-12-10T06:35:35.1067366Z #6 8.541 Unpacking openssl (3.0.22-1~deb12u2) over (3.0.18-1~deb12u2) ...
+2026-12-10T06:35:35.1135666Z #6 8.699 Selecting previously unselected package strace.
+2026-12-10T06:35:35.3532724Z #6 8.700 Preparing to unpack .../22-strace_6.1-0.1_amd64.deb ...
+2026-12-10T06:35:35.3533375Z #6 8.717 Unpacking strace (6.1-0.1) ...
+2026-12-10T06:35:35.3533895Z #6 8.783 Selecting previously unselected package tmux.
+2026-12-10T06:35:35.3534380Z #6 8.785 Preparing to unpack .../23-tmux_3.5a-2~bpo12+1_amd64.deb ...
+2026-12-10T06:35:35.3534713Z #6 8.788 Unpacking tmux (3.5a-2~bpo12+1) ...
+2026-12-10T06:35:35.4482150Z #6 9.033 Setting up libexpat1:amd64 (2.5.0-1+deb12u5) ...
+2026-12-10T06:35:35.6728158Z #6 9.035 Setting up libpsl5:amd64 (0.21.2-1) ...
+2026-12-10T06:35:35.6728539Z #6 9.037 Setting up libbrotli1:amd64 (1.0.9-2+deb12u1) ...
+2026-12-10T06:35:35.6728860Z #6 9.041 Setting up libssl3:amd64 (3.0.22-1~deb12u2) ...
+2026-12-10T06:35:35.6729176Z #6 9.043 Setting up libnghttp2-14:amd64 (1.52.0-1+deb12u3) ...
+2026-12-10T06:35:35.6729549Z #6 9.045 Setting up libjemalloc2:amd64 (5.3.0-1) ...
+2026-12-10T06:35:35.6729830Z #6 9.048 Setting up libunwind8:amd64 (1.6.2-3) ...
+2026-12-10T06:35:35.6730158Z #6 9.050 Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg-10+deb12u1) ...
+2026-12-10T06:35:35.6730514Z #6 9.053 Setting up perl-modules-5.36 (5.36.0-7+deb12u4) ...
+2026-12-10T06:35:35.6730858Z #6 9.055 Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+2026-12-10T06:35:35.6731153Z #6 9.057 Setting up strace (6.1-0.1) ...
+2026-12-10T06:35:35.6731458Z #6 9.059 Setting up libevent-core-2.1-7:amd64 (2.1.12-stable-8+deb12u1) ...
+2026-12-10T06:35:35.6731803Z #6 9.061 Setting up libgdbm-compat4:amd64 (1.23-3) ...
+2026-12-10T06:35:35.6732123Z #6 9.062 Setting up libsasl2-2:amd64 (2.1.28+dfsg-10+deb12u1) ...
+2026-12-10T06:35:35.6732421Z #6 9.064 Setting up git-man (1:2.39.5-0+deb12u3) ...
+2026-12-10T06:35:35.6732704Z #6 9.066 Setting up libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+2026-12-10T06:35:35.6732997Z #6 9.068 Setting up openssl (3.0.22-1~deb12u2) ...
+2026-12-10T06:35:35.6733282Z #6 9.072 Setting up tmux (3.5a-2~bpo12+1) ...
+2026-12-10T06:35:35.6733574Z #6 9.075 Setting up libperl5.36:amd64 (5.36.0-7+deb12u4) ...
+2026-12-10T06:35:35.6733880Z #6 9.077 Setting up libldap-2.5-0:amd64 (2.5.13+dfsg-5) ...
+2026-12-10T06:35:35.6734156Z #6 9.079 Setting up perl (5.36.0-7+deb12u4) ...
+2026-12-10T06:35:35.6734460Z #6 9.087 Setting up libcurl3-gnutls:amd64 (7.88.1-10+deb12u15) ...
+2026-12-10T06:35:35.6734760Z #6 9.088 Setting up liberror-perl (0.17029-2) ...
+2026-12-10T06:35:35.6735021Z #6 9.090 Setting up git (1:2.39.5-0+deb12u3) ...
+2026-12-10T06:35:35.6735318Z #6 9.098 Processing triggers for libc-bin (2.36-9+deb12u13) ...
+2026-12-10T06:35:35.6735644Z #6 9.107 Processing triggers for debianutils (5.7-0.5~deb12u1) ...
+2026-12-10T06:35:37.0873946Z #6 DONE 10.7s
+2026-12-10T06:35:37.2676806Z 
+2026-12-10T06:35:37.2677436Z #7 [stage-0 3/9] WORKDIR /workspace/works
+2026-12-10T06:35:37.2677739Z #7 DONE 0.0s
+2026-12-10T06:35:37.2677848Z 
+2026-12-10T06:35:37.2678637Z #8 [stage-0 4/9] COPY .native-tools/uv .native-tools/uvx /usr/local/bin/
+2026-12-10T06:35:37.3530006Z #8 DONE 0.2s
+2026-12-10T06:35:37.5042776Z 
+2026-12-10T06:35:37.5043803Z #9 [stage-0 5/9] RUN python -c "import subprocess; assert subprocess.check_output(['uv', '--version'], text=True).split()[:2] == ['uv', '0.13.0']"
+2026-12-10T06:35:37.6604860Z #9 DONE 0.3s
+2026-12-10T06:35:37.8113713Z 
+2026-12-10T06:35:37.8114180Z #10 [stage-0 6/9] COPY . /workspace/works
+2026-12-10T06:35:37.9711224Z #10 DONE 0.3s
+2026-12-10T06:35:38.1224383Z 
+2026-12-10T06:35:38.1225092Z #11 [stage-0 7/9] RUN uv sync --locked --dev --no-install-project
+2026-12-10T06:35:38.1623370Z #11 0.191 Using CPython 3.12.12 interpreter at: /usr/local/bin/python3
+2026-12-10T06:35:38.1623851Z #11 0.191 Creating virtual environment at: .venv
+2026-12-10T06:35:38.3600920Z #11 0.193 Resolved 16 packages in 0.84ms
+2026-12-10T06:35:38.3601327Z #11 0.267 Downloading pygments (1.2MiB)
+2026-12-10T06:35:38.3601597Z #11 0.267 Downloading ruff (10.2MiB)
+2026-12-10T06:35:38.3602127Z #11 0.388  Downloaded pygments
+2026-12-10T06:35:38.4614824Z #11 0.490  Downloaded ruff
+2026-12-10T06:35:38.6304430Z #11 0.490 Prepared 14 packages in 296ms
+2026-12-10T06:35:38.6304838Z #11 0.508 Installed 14 packages in 17ms
+2026-12-10T06:35:38.6305151Z #11 0.508  + coverage==7.17.5
+2026-12-10T06:35:38.6305462Z #11 0.508  + croniter==7.0.0
+2026-12-10T06:35:38.6305766Z #11 0.508  + iniconfig==2.3.1
+2026-12-10T06:35:38.6306083Z #11 0.508  + packaging==26.4
+2026-12-10T06:35:38.6306351Z #11 0.508  + pluggy==1.7.0
+2026-12-10T06:35:38.6306632Z #11 0.508  + psutil==7.2.2
+2026-12-10T06:35:38.6307074Z #11 0.508  + pygments==2.21.0
+2026-12-10T06:35:38.6307372Z #11 0.508  + pytest==9.2.0
+2026-12-10T06:35:38.6307644Z #11 0.508  + pytest-cov==7.1.0
+2026-12-10T06:35:38.6307965Z #11 0.508  + python-dateutil==4.0.0
+2026-12-10T06:35:38.6308287Z #11 0.508  + ruff==0.17.6
+2026-12-10T06:35:38.6308563Z #11 0.508  + tzdata==2026.6
+2026-12-10T06:35:38.6308857Z #11 0.508  + unique-namer==1.6.2
+2026-12-10T06:35:38.6309199Z #11 0.508  + watchdog==7.1.1
+2026-12-10T06:35:38.7191227Z #11 DONE 0.7s
+2026-12-10T06:35:38.8537502Z 
+2026-12-10T06:35:38.8538479Z #12 [stage-0 8/9] RUN uv build --wheel --out-dir /tmp/current-wheel && uv pip install --python .venv/bin/python --no-deps /tmp/current-wheel/*.whl
+2026-12-10T06:35:38.8539023Z #12 0.134 Building wheel...
+2026-12-10T06:35:39.5049457Z #12 0.785 Successfully built /tmp/current-wheel/git_harness-1.0.0-py3-none-any.whl
+2026-12-10T06:35:39.7426358Z #12 0.796 Resolved 1 package in 0.89ms
+2026-12-10T06:35:39.7426774Z #12 0.804 Prepared 1 package in 8ms
+2026-12-10T06:35:39.7427266Z #12 0.808 Installed 1 package in 4ms
+2026-12-10T06:35:39.7427850Z #12 0.808  + git-harness==1.0.0 (from file:///tmp/current-wheel/git_harness-1.0.0-py3-none-any.whl)
+2026-12-10T06:35:39.7428413Z #12 DONE 0.9s
+2026-12-10T06:35:39.7428579Z 
+2026-12-10T06:35:39.7429154Z #13 [stage-0 9/9] RUN --mount=type=secret,id=github_token .venv/bin/python scripts/provision_native.py --destination /opt/native --client "codex"
+2026-12-10T06:35:50.6809037Z #13 11.09 {"manifest": "/opt/native/manifest.json", "clients": ["codex"]}
+2026-12-10T06:35:54.2661520Z #13 DONE 14.7s
+2026-12-10T06:35:54.4186195Z 
+2026-12-10T06:35:54.4187413Z #14 exporting to image
+2026-12-10T06:35:54.4187772Z #14 exporting layers
+2026-12-10T06:36:20.3371661Z #14 exporting layers 26.1s done
+2026-12-10T06:36:20.5071279Z #14 exporting manifest sha256:81ca1eb646dfb82130a71231745aa8098db27091f3668f8dead4b586d81d92d4 done
+2026-12-10T06:36:20.5072307Z #14 exporting config sha256:eaa180fcb44adc331a6543138225ca956d394aff00a91eea12aeed0ebf794ba5 done
+2026-12-10T06:36:20.5073404Z #14 exporting attestation manifest sha256:35ec5e481a0dfde3692a4495df27d0d1718a3668923e11ef4b55ec6bd6b5e0cb done
+2026-12-10T06:36:20.5074457Z #14 exporting manifest list sha256:38da6dc931ce061a61dc437d21c94e34afb4e8b2529edbe1a33674bcb3bd98f6 done
+2026-12-10T06:36:20.5075147Z #14 naming to docker.io/library/git-harness-native-foundation:codex done
+2026-12-10T06:36:20.5076048Z #14 unpacking to docker.io/library/git-harness-native-foundation:codex
+2026-12-10T06:36:25.4365402Z #14 unpacking to docker.io/library/git-harness-native-foundation:codex 5.1s done
+2026-12-10T06:36:25.6078923Z #14 DONE 31.2s
+2026-12-10T06:36:25.9012284Z ##[group]Run harness_container=$(docker create --network none --dns 127.0.0.1 --init --cpus 2 --memory 2g --pids-limit 256 --cap-drop ALL --cap-add SYS_PTRACE --security-opt no-new-privileges --workdir /workspace/works --entrypoint /usr/local/bin/uv "git-harness-native-foundation:$NATIVE_CLIENT" run --locked --offline --no-sync python scripts/run_native.py --inside --manifest /opt/native/manifest.json --client "$NATIVE_CLIENT" --suite foundation --report /tmp/native-foundation.json)
+2026-12-10T06:36:25.9014834Z [36;1mharness_container=$(docker create --network none --dns 127.0.0.1 --init --cpus 2 --memory 2g --pids-limit 256 --cap-drop ALL --cap-add SYS_PTRACE --security-opt no-new-privileges --workdir /workspace/works --entrypoint /usr/local/bin/uv "git-harness-native-foundation:$NATIVE_CLIENT" run --locked --offline --no-sync python scripts/run_native.py --inside --manifest /opt/native/manifest.json --client "$NATIVE_CLIENT" --suite foundation --report /tmp/native-foundation.json)[0m
+2026-12-10T06:36:25.9016300Z [36;1mfinish() {[0m
+2026-12-10T06:36:25.9016503Z [36;1m  harness_result=$?[0m
+2026-12-10T06:36:25.9016725Z [36;1m  trap - EXIT[0m
+2026-12-10T06:36:25.9017357Z [36;1m  harness_native_exit=$(docker inspect --format '{{.State.ExitCode}}' "$harness_container") || harness_result=1[0m
+2026-12-10T06:36:25.9017835Z [36;1m  if [ "$harness_native_exit" != 0 ]; then harness_result=1; fi[0m
+2026-12-10T06:36:25.9018159Z [36;1m  mkdir -p reports || harness_result=1[0m
+2026-12-10T06:36:25.9018611Z [36;1m  docker cp "$harness_container:/tmp/native-foundation.json" reports/native-foundation.json || harness_result=1[0m
+2026-12-10T06:36:25.9019122Z [36;1m  docker rm --force "$harness_container" >/dev/null || harness_result=1[0m
+2026-12-10T06:36:25.9019555Z [36;1m  if docker inspect "$harness_container" >/dev/null 2>&1; then harness_result=1; fi[0m
+2026-12-10T06:36:25.9019918Z [36;1m  exit "$harness_result"[0m
+2026-12-10T06:36:25.9020138Z [36;1m}[0m
+2026-12-10T06:36:25.9020324Z [36;1mtrap finish EXIT[0m
+2026-12-10T06:36:25.9020566Z [36;1mdocker start --attach "$harness_container"[0m
+2026-12-10T06:36:25.9050053Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T06:36:25.9050344Z env:
+2026-12-10T06:36:25.9050522Z   NATIVE_CLIENT: codex
+2026-12-10T06:36:25.9050799Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-10T06:36:25.9051081Z   UV_PYTHON: 3.12
+2026-12-10T06:36:25.9051303Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-10T06:36:25.9051560Z ##[endgroup]
+2026-12-10T06:36:32.9026595Z {"loopback": "connected", "child_denials": {"ipv4": 101, "ipv6": 101, "dns": 101}}
+2026-12-10T06:36:34.0738602Z .                                                                        [100%]
+2026-12-10T06:36:34.0739021Z 1 passed in 0.76s
+2026-12-10T06:36:34.3186238Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-10T06:36:34.3186580Z with:
+2026-12-10T06:36:34.3186766Z   name: native-codex-2
+2026-12-10T06:36:34.3187225Z   path: works/reports/*.json
+2026-12-10T06:36:34.3187443Z   if-no-files-found: warn
+2026-12-10T06:36:34.3187643Z   retention-days: 7
+2026-12-10T06:36:34.3187827Z   compression-level: 6
+2026-12-10T06:36:34.3188018Z   overwrite: false
+2026-12-10T06:36:34.3188211Z   include-hidden-files: false
+2026-12-10T06:36:34.3188416Z   archive: true
+2026-12-10T06:36:34.3188589Z env:
+2026-12-10T06:36:34.3188762Z   NATIVE_CLIENT: codex
+2026-12-10T06:36:34.3189017Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-10T06:36:34.3189301Z   UV_PYTHON: 3.12
+2026-12-10T06:36:34.3189521Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-10T06:36:34.3189781Z ##[endgroup]
+2026-12-10T06:36:34.4411656Z With the provided path, there will be 1 file uploaded
+2026-12-10T06:36:34.4421720Z Artifact name is valid!
+2026-12-10T06:36:34.4425741Z Root directory input is valid!
+2026-12-10T06:36:34.8597188Z Uploading artifact: native-codex-2.zip
+2026-12-10T06:36:34.8627623Z Beginning upload of artifact content to blob storage
+2026-12-10T06:36:35.1539111Z Uploaded bytes 599
+2026-12-10T06:36:35.2297323Z Finished uploading artifact content to blob storage!
+2026-12-10T06:36:35.2298240Z SHA256 digest of uploaded artifact is f6b54f6439798ba7297bdc5851553e133cc1eedb24c460e7e393ba24fa3bb008
+2026-12-10T06:36:35.2299026Z Finalizing artifact upload
+2026-12-10T06:36:35.7662204Z Artifact native-codex-2 successfully finalized. Artifact ID 16372914490
+2026-12-10T06:36:35.7663137Z Artifact native-codex-2 has been successfully uploaded! Final size is 599 bytes. Artifact ID is 16372914490
+2026-12-10T06:36:35.7666102Z Artifact download URL: https://github.com/neprel/git-harness/actions/runs/48486085585/artifacts/16372914490
+2026-12-10T06:36:35.7837413Z Post job cleanup.
+2026-12-10T06:36:35.8816220Z UV_CACHE_DIR is already set to /home/runner/work/_temp/setup-uv-cache
+2026-12-10T06:36:35.8824527Z UV_PYTHON_INSTALL_DIR is already set to /home/runner/work/_temp/uv-python-dir
+2026-12-10T06:36:35.8825653Z Cache hit occurred on key setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.12-a34fc22d1f22f9da3a0b03e5eb499f602c88b0a9e74f8565499a982f4f60fe47, not saving cache.
+2026-12-10T06:36:35.9951351Z Post job cleanup.
+2026-12-10T06:36:36.0663508Z [command]/usr/bin/git version
+2026-12-10T06:36:36.0703643Z git version 2.56.1
+2026-12-10T06:36:36.0735503Z Temporarily overriding HOME='/home/runner/work/_temp/af45ecc2-3676-4014-8387-950776aa14af' before making global git config changes
+2026-12-10T06:36:36.0736279Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T06:36:36.0740537Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/git-harness/git-harness
+2026-12-10T06:36:36.0802882Z Removing SSH command configuration
+2026-12-10T06:36:36.0810112Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T06:36:36.0870964Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T06:36:36.1259852Z Removing HTTP extra header
+2026-12-10T06:36:36.1266459Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T06:36:36.1311914Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T06:36:36.1669712Z Removing includeIf entries pointing to credentials config files
+2026-12-10T06:36:36.1675517Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T06:36:36.1707418Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T06:36:36.2167982Z Cleaning up orphan processes

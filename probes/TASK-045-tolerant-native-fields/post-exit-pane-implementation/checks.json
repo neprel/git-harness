@@ -1,0 +1,28 @@
+{
+  "portable": {
+    "tests": 5489,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.8048608665023,
+    "commit": "local"
+  },
+  "portable_seconds": 126.02,
+  "total_coverage_percent": 91.01,
+  "focused_passed": 167,
+  "focused_seconds": 0.74,
+  "source_files": 440,
+  "all_frozen_disk_hashes_match": true,
+  "other438_files_and_all112_product_unchanged": true,
+  "manifest_sha256": "13e23829782c63f486f85615be20aeabb19ceb5688866f2119cb60af1c1d6fe3",
+  "inventory_sha256": "75faaa0f1bc4f62cd10e2280e37695bcdea9a39ae5087f75769d34eb9bb92076",
+  "patch_sha256": "a841da778994f7463b0a3310efd788d46ab6ceabce110c74b13d133c6caefe2c",
+  "ast_scope": "entire controller identical after reverting screen keyword/PIDselection and2postexitcalls; all old unit assertions retained",
+  "ruff": "passed345formatted",
+  "requirements": "passed",
+  "native_collection_only": 18,
+  "whitespace": "passed",
+  "release_unchanged": true,
+  "index_empty": true,
+  "license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}

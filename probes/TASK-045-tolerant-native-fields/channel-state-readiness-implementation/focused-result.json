@@ -1,0 +1,8 @@
+{
+  "command": "uv run --locked pytest tests/unit/test_claude_channel_readiness.py tests/unit/test_claude_channel_native_suite.py --no-cov -q",
+  "passed": 209,
+  "seconds": 10.95,
+  "exit_code": 0,
+  "raw_result_origin": "exec session64987 tool output; no separate JUnit requested",
+  "initial_guarded_edit": "root-prefixed path under works failed before any write; corrected relative paths before implementation"
+}

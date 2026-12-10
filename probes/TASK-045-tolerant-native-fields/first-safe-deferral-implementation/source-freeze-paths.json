@@ -1,0 +1,4 @@
+[
+  "works/tests/native/claude/controller.py",
+  "works/tests/unit/test_claude_message_capture.py"
+]

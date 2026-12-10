@@ -1,0 +1,21 @@
+{
+  "job": 148528574361,
+  "API_conclusion": "failure",
+  "case": "tests/unit/test_antigravity_native.py::test_timeout_or_excess_output_is_uncertain_and_child_is_reaped[print('x'*70000)]",
+  "location": "test_antigravity_native.py:248",
+  "tests": 5432,
+  "failures": 1,
+  "passed": 5431,
+  "errors": 0,
+  "skipped": 0,
+  "native_deselected": 18,
+  "precise_cause": "not yet established",
+  "official_log_sha256": "fc6bbeb6616bc5870dc63b6e8aa54b6f4d4b5e6eb0c5b2ec5146bedfe4bdbca5",
+  "actual_result": {
+    "started": false,
+    "complete": false,
+    "error": "native client could not start"
+  },
+  "preceding_assertion": "len(children)==len(attempts)==1 passed; owned standin was created; exact internal exception unknown",
+  "later_assertions": "excess-byte count and reaped assertions were not reached"
+}

@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/neprel/W/Dev/N/git-harness/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 167 items
+
+tests/unit/test_claude_exit_readiness.py ............................... [ 18%]
+..........................                                               [ 34%]
+tests/unit/test_claude_message_capture.py .............................. [ 52%]
+................                                                         [ 61%]
+tests/unit/test_claude_native_gate.py ................                   [ 71%]
+tests/unit/test_claude_targeted_failure.py ............................. [ 88%]
+...................                                                      [100%]
+
+- generated xml file: /Users/neprel/W/Dev/N/git-harness/probes/TASK-045-tolerant-native-fields/post-exit-pane-implementation/focused.xml -
+============================= 167 passed in 0.74s ==============================

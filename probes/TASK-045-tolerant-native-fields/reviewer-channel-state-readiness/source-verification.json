@@ -1,0 +1,39 @@
+{
+  "commit": "a6915e06c749ab485ae28f69ef3bb36d2ef4b4fa",
+  "manifest": "777e2a1e46531e696591f97b8882b248fc0a62f534c389729cee1b20dfea68a3",
+  "files_git_disk_verified": 439,
+  "exact_paths": [
+    "works/tests/native/claude/channel_controller.py",
+    "works/tests/unit/test_claude_channel_readiness.py"
+  ],
+  "other437_unchanged": true,
+  "product112_unchanged": true,
+  "changed_fixture_methods_only": [
+    "wait_ready",
+    "run"
+  ],
+  "waiter_guards_AST_unchanged_after_parameter_normalization": true,
+  "LICENSE": "preserved",
+  "XML": [
+    {
+      "path": "probes/TASK-045-tolerant-native-fields/channel-state-readiness-implementation/portable.xml",
+      "totals": {
+        "tests": 5420,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "probes/TASK-045-tolerant-native-fields/reviewer-channel-state-readiness/focused.xml",
+      "totals": {
+        "tests": 76,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "branch": 85.77722946774762,
+  "worker_focused": "209P tool-result provenance; no worker focused XML claimed"
+}

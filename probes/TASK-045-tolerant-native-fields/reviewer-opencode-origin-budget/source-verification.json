@@ -1,0 +1,41 @@
+{
+  "commit": "67f75403b257ec3da9a85539bb704c593d0d3540",
+  "manifest": "b9f8e499c6fab977ed1b51b626cbf75fae59244bed7c6275efc2afe4cc696665",
+  "files_git_disk_verified": 439,
+  "exact_paths": [
+    "works/tests/unit/test_opencode_origin.py"
+  ],
+  "other438_unchanged": true,
+  "AST_only_changes": "two normal imports and one positive ProbeRequest argument1 -> existing standard timeout; negative branch unchanged",
+  "LICENSE": "preserved",
+  "XML": [
+    {
+      "path": "probes/TASK-045-tolerant-native-fields/opencode-origin-budget-implementation/portable.xml",
+      "totals": {
+        "tests": 5387,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "probes/TASK-045-tolerant-native-fields/opencode-origin-budget-implementation/focused.xml",
+      "totals": {
+        "tests": 82,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "probes/TASK-045-tolerant-native-fields/reviewer-opencode-origin-budget/focused.xml",
+      "totals": {
+        "tests": 47,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "branch": 85.77722946774762
+}

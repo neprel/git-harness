@@ -1,0 +1,1 @@
+Initial final-review verifier stopped at inventory type assertion: it assumed every historical source-freeze-paths.json was a list. Inspect the original schemas and read their explicit path field instead; no test/source failure or lifecycle action occurred. Original inventory files remain unchanged.

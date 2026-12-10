@@ -1,0 +1,13 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/neprel/W/Dev/N/git-harness/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 9 items
+
+. ......                                                                 [ 66%]
+tests/unit/test_claude_failure_text.py ..                                [ 88%]
+tests/unit/test_timers.py .                                              [100%]
+
+- generated xml file: /Users/neprel/W/Dev/N/git-harness/probes/TASK-045-tolerant-native-fields/worker-ready-timeout-assessment/controls.xml -
+============================== 9 passed in 0.31s ===============================

@@ -1,0 +1,196 @@
+diff --git a/works/tests/native/claude/channel_controller.py b/works/tests/native/claude/channel_controller.py
+index 73650668..e6fd761a 100644
+--- a/works/tests/native/claude/channel_controller.py
++++ b/works/tests/native/claude/channel_controller.py
+@@ -539,8 +539,9 @@ class Scenario:
+             raise AssertionError("actual Core result differs from bounded oracle")
+         return result
+ 
+-    def wait_ready(self, native):
+-        """Observe readiness of the captured runtime, never reselect a successor."""
++    def wait_ready(self, native, *, expected_status="idle"):
++        """Observe the required state of the captured runtime, never a successor."""
++        assert expected_status in {"idle", "busy"}
+         descriptor = self.report["original_descriptor"]
+ 
+         def same_runtime():
+@@ -574,7 +575,7 @@ class Scenario:
+                 assert result.returncode == 3 and status == "offline"
+             else:
+                 assert result.returncode == 0 and status in {"idle", "busy", "waiting"}
+-            return available is True and status == "idle"
++            return available is True and status == expected_status
+ 
+         self.wait(ready)
+ 
+@@ -990,8 +991,7 @@ class Scenario:
+             self.start_timer()
+             self.core("message", TEXT, "--from", str(TARGET), expected=5)
+             self.wait(lambda: self.output.joinpath("main-held").exists())
+-            check = json.loads(self.core("check", "--json").stdout)
+-            assert check["available"] is True and check["status"] == "busy"
++            self.wait_ready(native, expected_status="busy")
+             self.core("message", BUSY, expected=3)
+             self.report["history"]["baseline_native"] = self.transcript("held-user")
+             baseline_sync = self.core("sync", "--json", expected=None)
+@@ -999,9 +999,7 @@ class Scenario:
+             self.canonical("before_reply")
+             self.output.joinpath("release-main").touch()
+             self.wait(self.reply_rendered)
+-            self.wait(
+-                lambda: json.loads(self.core("check", "--json").stdout).get("status") == "idle"
+-            )
++            self.wait_ready(native)
+             self.report["history"]["reply_native"] = self.transcript("reply-unsynced")
+             self.canonical("before_exit_unsynced")
+             timer = self.report["timer"]
+diff --git a/works/tests/unit/test_claude_channel_readiness.py b/works/tests/unit/test_claude_channel_readiness.py
+index c11a478c..7e54bc56 100644
+--- a/works/tests/unit/test_claude_channel_readiness.py
++++ b/works/tests/unit/test_claude_channel_readiness.py
+@@ -302,9 +302,10 @@ def test_actual_channel_probe_can_be_initially_unknown_then_idle(monkeypatch):
+     assert exchange.call_count == 2
+ 
+ 
+-def test_old_first_check_oracle_rejects_legitimate_unknown(tmp_path, monkeypatch):
++@pytest.mark.parametrize("expected_status", ["idle", "busy"])
++def test_old_first_check_oracle_rejects_legitimate_unknown(tmp_path, monkeypatch, expected_status):
+     case, native, result = fixture(tmp_path, monkeypatch)
+-    values = [result(None, "unknown", 5), result()]
++    values = [result(None, "unknown", 5), result(True, expected_status)]
+ 
+     def run(*args, **kwargs):
+         value = values.pop(0)
+@@ -319,7 +320,7 @@ def test_old_first_check_oracle_rejects_legitimate_unknown(tmp_path, monkeypatch
+     # observation. This is a controlled case, not the historical hosted cause.
+     with pytest.raises(AssertionError, match="actual Core result"):
+         case.core("check", "--json")
+-    case.wait_ready(native)
++    case.wait_ready(native, expected_status=expected_status)
+     assert not values
+ 
+ 
+@@ -346,46 +347,51 @@ def test_registered_unknown_then_busy_then_idle(tmp_path, monkeypatch):
+         (True, "idle", 1),
+     ],
+ )
++@pytest.mark.parametrize("expected_status", ["idle", "busy"])
+ def test_invalid_check_combinations_fail_immediately(
+-    tmp_path, monkeypatch, available, status, code
++    tmp_path, monkeypatch, available, status, code, expected_status
+ ):
+     case, native, result = fixture(tmp_path, monkeypatch)
+     case.core = Mock(return_value=result(available, status, code))
+     with pytest.raises((AssertionError, ValueError)):
+-        case.wait_ready(native)
++        case.wait_ready(native, expected_status=expected_status)
+     assert case.core.call_count == 1
+ 
+ 
+ @pytest.mark.parametrize("field", ["target", "agent_id", "harness", "session_id"])
+-def test_changed_public_identity_fails(tmp_path, monkeypatch, field):
++@pytest.mark.parametrize("expected_status", ["idle", "busy"])
++def test_changed_public_identity_fails(tmp_path, monkeypatch, field, expected_status):
+     case, native, result = fixture(tmp_path, monkeypatch)
+     case.core = Mock(return_value=result(**{field: "changed"}))
+     with pytest.raises(AssertionError):
+-        case.wait_ready(native)
++        case.wait_ready(native, expected_status=expected_status)
+     assert case.core.call_count == 1
+ 
+ 
+ @pytest.mark.parametrize("output", ["not json", "[]", "null", "{}"])
+-def test_malformed_check_fails(tmp_path, monkeypatch, output):
++@pytest.mark.parametrize("expected_status", ["idle", "busy"])
++def test_malformed_check_fails(tmp_path, monkeypatch, output, expected_status):
+     case, native, _ = fixture(tmp_path, monkeypatch)
+     case.core = Mock(return_value=subprocess.CompletedProcess([], 5, output, ""))
+     with pytest.raises((AssertionError, ValueError, KeyError)):
+-        case.wait_ready(native)
++        case.wait_ready(native, expected_status=expected_status)
+     assert case.core.call_count == 1
+ 
+ 
+ @pytest.mark.parametrize("when", ["before", "during"])
+-def test_replacement_owner_never_adopted(tmp_path, monkeypatch, when):
++@pytest.mark.parametrize("expected_status", ["idle", "busy"])
++def test_replacement_owner_never_adopted(tmp_path, monkeypatch, when, expected_status):
+     case, native, result = fixture(tmp_path, monkeypatch)
+     changed = SimpleNamespace(harness="claude", session_id=module.SID, owner="replacement")
+     case.selected.side_effect = [changed] if when == "before" else [native, changed]
+     case.core = Mock(return_value=result())
+     with pytest.raises(AssertionError):
+-        case.wait_ready(native)
++        case.wait_ready(native, expected_status=expected_status)
+     assert case.core.call_count == (0 if when == "before" else 1)
+ 
+ 
+-def test_native_exit_during_check_cannot_pass_ready(tmp_path, monkeypatch):
++@pytest.mark.parametrize("expected_status", ["idle", "busy"])
++def test_native_exit_during_check_cannot_pass_ready(tmp_path, monkeypatch, expected_status):
+     case, native, result = fixture(tmp_path, monkeypatch)
+ 
+     def check(*args, **kwargs):
+@@ -394,25 +400,27 @@ def test_native_exit_during_check_cannot_pass_ready(tmp_path, monkeypatch):
+ 
+     case.core = Mock(side_effect=check)
+     with pytest.raises(RuntimeError, match="TUI ended"):
+-        case.wait_ready(native)
++        case.wait_ready(native, expected_status=expected_status)
+ 
+ 
+-def test_stderr_error_with_idle_json_is_not_retried(tmp_path, monkeypatch):
++@pytest.mark.parametrize("expected_status", ["idle", "busy"])
++def test_stderr_error_with_idle_json_is_not_retried(tmp_path, monkeypatch, expected_status):
+     case, native, result = fixture(tmp_path, monkeypatch)
+     value = result()
+     value.stderr = "uncertain_snapshot: controlled error"
+     case.core = Mock(return_value=value)
+     with pytest.raises(AssertionError):
+-        case.wait_ready(native)
++        case.wait_ready(native, expected_status=expected_status)
+     assert case.core.call_count == 1
+ 
+ 
+-def test_changed_descriptor_is_not_retried(tmp_path, monkeypatch):
++@pytest.mark.parametrize("expected_status", ["idle", "busy"])
++def test_changed_descriptor_is_not_retried(tmp_path, monkeypatch, expected_status):
+     case, native, result = fixture(tmp_path, monkeypatch)
+     monkeypatch.setattr(module, "read_registration", lambda target: {"agent_id": "replacement"})
+     case.core = Mock(return_value=result())
+     with pytest.raises(AssertionError):
+-        case.wait_ready(native)
++        case.wait_ready(native, expected_status=expected_status)
+     case.core.assert_not_called()
+ 
+ 
+@@ -475,3 +483,29 @@ def test_bad_check_enums_never_project(tmp_path, monkeypatch, available, status)
+         assert (
+             observed.get("cli_check_status") is None and observed.get("cli_check_available") is None
+         )
++
++
++@pytest.mark.parametrize("expected_status,other", [("busy", "idle"), ("idle", "busy")])
++def test_existing_wait_requires_exact_available_target_before_next_action(
++    tmp_path, monkeypatch, expected_status, other
++):
++    case, native, result = fixture(tmp_path, monkeypatch)
++    case.core = Mock(
++        side_effect=[
++            result(None, "unknown", 5),
++            result(False, "offline", 3),
++            result(True, other),
++            result(True, "waiting"),
++            result(True, expected_status),
++        ]
++    )
++    actions = []
++    case.wait_ready(native, expected_status=expected_status)
++    actions.append("next original action")
++    assert actions == ["next original action"] and case.core.call_count == 5
++    assert all(
++        call.args == ("check", "--json") and call.kwargs == {"expected": None}
++        for call in case.core.call_args_list
++    )
++    assert case.view.pump.call_count == 5
++    assert case.selected.call_count == 10

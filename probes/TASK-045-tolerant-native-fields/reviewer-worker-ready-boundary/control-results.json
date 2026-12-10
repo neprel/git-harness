@@ -1,0 +1,121 @@
+[
+  {
+    "stage": "fast-idle",
+    "outcome": "ready",
+    "logical_seconds": 0.01,
+    "events": [
+      "parent-spawn-lock-free",
+      "initialize-under-child-lock",
+      "initial-availability-probe",
+      "initialize-complete",
+      "proof-or-record-publication",
+      "proof-or-record-publication",
+      "ready-publication",
+      "child-entered-event-loop"
+    ],
+    "last_parent_read_status": "ready",
+    "empty_child_log": true,
+    "controlled_not_historical_cause": true,
+    "last_parent_read_at": 0.01,
+    "published_at": 0.0
+  },
+  {
+    "stage": "fast-unknown",
+    "outcome": "ready",
+    "logical_seconds": 0.01,
+    "events": [
+      "parent-spawn-lock-free",
+      "initialize-under-child-lock",
+      "initial-availability-probe",
+      "initialize-complete",
+      "proof-or-record-publication",
+      "proof-or-record-publication",
+      "ready-publication",
+      "child-entered-event-loop"
+    ],
+    "last_parent_read_status": "ready",
+    "empty_child_log": true,
+    "controlled_not_historical_cause": true,
+    "last_parent_read_at": 0.01,
+    "published_at": 0.0
+  },
+  {
+    "stage": "slow-initial-probe",
+    "outcome": "worker_start_timeout",
+    "logical_seconds": 15.01,
+    "events": [
+      "parent-spawn-lock-free",
+      "initialize-under-child-lock",
+      "initial-availability-probe",
+      "initialize-complete",
+      "proof-or-record-publication",
+      "proof-or-record-publication",
+      "ready-publication",
+      "child-entered-event-loop",
+      "parent-terminate"
+    ],
+    "last_parent_read_status": "starting",
+    "empty_child_log": true,
+    "controlled_not_historical_cause": true,
+    "last_parent_read_at": 0.0,
+    "published_at": 15.01
+  },
+  {
+    "stage": "probe-plus-publication",
+    "outcome": "worker_start_timeout",
+    "logical_seconds": 15.01,
+    "events": [
+      "parent-spawn-lock-free",
+      "initialize-under-child-lock",
+      "initial-availability-probe",
+      "initialize-complete",
+      "proof-or-record-publication",
+      "proof-or-record-publication",
+      "ready-publication",
+      "child-entered-event-loop",
+      "parent-terminate"
+    ],
+    "last_parent_read_status": "starting",
+    "empty_child_log": true,
+    "controlled_not_historical_cause": true,
+    "last_parent_read_at": 0.0,
+    "published_at": 15.01
+  },
+  {
+    "stage": "before-child-bootstrap",
+    "outcome": "worker_start_timeout",
+    "logical_seconds": 15.01,
+    "events": [
+      "parent-spawn-lock-free",
+      "parent-terminate"
+    ],
+    "last_parent_read_status": "starting",
+    "empty_child_log": true,
+    "controlled_not_historical_cause": true,
+    "last_parent_read_at": 0.0
+  },
+  {
+    "stage": "timely-ready-during-last-sleep",
+    "outcome": "worker_start_timeout",
+    "logical_seconds": 15.001000000000001,
+    "events": [
+      "parent-spawn-lock-free",
+      "initialize-under-child-lock",
+      "initial-availability-probe",
+      "initialize-complete",
+      "proof-or-record-publication",
+      "proof-or-record-publication",
+      "ready-publication",
+      "child-entered-event-loop",
+      "parent-terminate"
+    ],
+    "last_parent_read_status": "starting",
+    "empty_child_log": true,
+    "controlled_not_historical_cause": true,
+    "last_parent_read_at": 14.99,
+    "sleep_started_at": 14.99,
+    "published_at": 14.995000000000001,
+    "ready_passes_original_parent_validation": true,
+    "parent_woke_at": 15.001000000000001
+  }
+]

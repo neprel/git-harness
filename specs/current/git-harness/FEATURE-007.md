@@ -12,7 +12,7 @@ mode or common startup operation. Interactive terminal I/O has no total session
 deadline; startup and teardown remain bounded.
 
 Register without an initialization prompt or inference. Verify the owned native
-executable/process birth/peer/version/home and exactly one ready direct-input
+executable/process birth/peer/home and exactly one ready direct-input
 root with expected cwd and requested SID. A fresh-process resume gets a new Core
 owner label. This does not promise an atomic barrier against immediate user
 input. Optional codex.socket is routing data, not authority. Probe and send must
@@ -52,10 +52,11 @@ or hardcode a test provider. Account for compaction and replaced rollouts.
 
 Record exact tested harness version, OS, supported features, commands and reproducible evidence. Use sanitized fixtures and isolated native sessions. Test register, check, message, run, stop and history import/export. Fail closed when identity, liveness or delivery safety cannot be established. Document unsupported features; do not advertise unverified behavior.
 
-Verified TASK-011 scope: Codex 0.165.0 on Linux aarch64, isolated Docker and
-local mock providers. Other platforms/builds, managed-session delivery and safe
-terminal fallback remain unverified or unsupported as documented. Hosted CI and
-all cross-harness routes are separate acceptance work.
+Historical TASK-011 and TASK-028 reports record tested native builds and OSes.
+Keep their evidence unchanged. Current acceptance uses the latest published
+Codex release and the required native contracts under FEATURE-003 R6 and
+FEATURE-011 R7-R8. Do not use historical build hashes or CPU labels as runtime
+capability gates. Unsupported attachment/terminal modes remain explicit limits.
 
 ## R3 - Package boundary
 

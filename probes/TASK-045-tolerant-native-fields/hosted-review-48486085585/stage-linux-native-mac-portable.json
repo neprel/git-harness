@@ -1,0 +1,19 @@
+{
+  "source": "sole standardwatch latest refresh",
+  "job_lines": [
+    "\u2713 Native Linux all five and one shared cycle in 6m19s (ID 148945192055)",
+    "\u2713 Portable ubuntu-latest Python 3.13 in 2m21s (ID 148945192262)",
+    "\u2713 Native versions claude in 1m36s (ID 148945192285)",
+    "\u2713 Native versions pi in 1m14s (ID 148945192352)",
+    "\u2713 Workflow lint in 13s (ID 148945192361)",
+    "* Native macOS all five and one shared cycle (ID 148945192495)",
+    "\u2713 Portable macos-15-intel Python 3.11 in 7m11s (ID 148945192520)",
+    "\u2713 Native versions opencode in 1m50s (ID 148945192536)",
+    "\u2713 Portable macos-15-intel Python 3.13 in 7m15s (ID 148945192585)",
+    "\u2713 Portable ubuntu-latest Python 3.12 in 3m50s (ID 148945192588)",
+    "\u2713 Portable ubuntu-latest Python 3.11 in 2m50s (ID 148945192591)",
+    "\u2713 Native versions codex in 1m24s (ID 148945192592)",
+    "* Portable macos-15-intel Python 3.12 (ID 148945192594)"
+  ],
+  "note": "Linux Native and Mac3.11/3.13 now complete; Mac3.12 build and MacNative remain pending"
+}

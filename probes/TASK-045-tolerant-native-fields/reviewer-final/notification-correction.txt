@@ -1,0 +1,1 @@
+The final native notification mistyped the task link count as72. transition.json is authoritative:70 task-local links were actually resolved after the atomic move. Verdict/source/path/criterion results are unchanged.

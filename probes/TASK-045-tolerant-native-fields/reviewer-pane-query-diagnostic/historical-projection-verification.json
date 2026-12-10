@@ -1,0 +1,10 @@
+[
+  {
+    "case": "claude-imported",
+    "new_query_or_caller_inferred": false
+  },
+  {
+    "case": "claude-ordinary",
+    "new_query_or_caller_inferred": false
+  }
+]

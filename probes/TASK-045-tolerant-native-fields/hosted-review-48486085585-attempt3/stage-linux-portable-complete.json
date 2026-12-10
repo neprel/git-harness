@@ -1,0 +1,19 @@
+{
+  "source": "sole standardwatch latestrefresh",
+  "job_lines": [
+    "* Native Linux all five and one shared cycle (ID 148963216725)",
+    "* Native macOS all five and one shared cycle (ID 148963216894)",
+    "* Portable macos-15-intel Python 3.11 (ID 148963216978)",
+    "\u2713 Native versions claude in 1m43s (ID 148963217005)",
+    "\u2713 Workflow lint in 12s (ID 148963217011)",
+    "\u2713 Native versions pi in 1m5s (ID 148963217018)",
+    "* Portable macos-15-intel Python 3.12 (ID 148963217075)",
+    "* Portable macos-15-intel Python 3.13 (ID 148963217082)",
+    "\u2713 Portable ubuntu-latest Python 3.12 in 3m25s (ID 148963217114)",
+    "\u2713 Portable ubuntu-latest Python 3.11 in 3m38s (ID 148963217132)",
+    "\u2713 Native versions codex in 1m23s (ID 148963217146)",
+    "\u2713 Native versions opencode in 2m6s (ID 148963217264)",
+    "\u2713 Portable ubuntu-latest Python 3.13 in 2m19s (ID 148963217727)"
+  ],
+  "note": "8/13complete; first7attempt3bundles retained; bothNative suites and Mac3portable pending"
+}

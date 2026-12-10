@@ -1,0 +1,82 @@
+{
+  "partial_only": true,
+  "awaiting": "Native macOS completion and six reports",
+  "retained_reports": [
+    "artifacts/native-acceptance-all-2/native-acceptance-antigravity.json",
+    "artifacts/native-acceptance-all-2/native-acceptance-claude.json",
+    "artifacts/native-acceptance-all-2/native-acceptance-codex.json",
+    "artifacts/native-acceptance-all-2/native-acceptance-cycle.json",
+    "artifacts/native-acceptance-all-2/native-acceptance-opencode.json",
+    "artifacts/native-acceptance-all-2/native-acceptance-pi.json",
+    "artifacts/native-claude-2/native-foundation.json",
+    "artifacts/native-codex-2/native-foundation.json",
+    "artifacts/native-opencode-2/native-foundation.json",
+    "artifacts/native-pi-2/native-foundation.json",
+    "artifacts/portable-macos-15-intel-3.11-2/portable.json",
+    "artifacts/portable-macos-15-intel-3.12-2/portable.json",
+    "artifacts/portable-macos-15-intel-3.13-2/portable.json",
+    "artifacts/portable-ubuntu-latest-3.11-2/portable.json",
+    "artifacts/portable-ubuntu-latest-3.12-2/portable.json",
+    "artifacts/portable-ubuntu-latest-3.13-2/portable.json"
+  ],
+  "all_retained_reports_0failures_errors_skips": true,
+  "provenance": [
+    {
+      "path": "artifacts/native-acceptance-all-2/native-acceptance-antigravity.json",
+      "version": "1.5.27",
+      "same_attempt1": true
+    },
+    {
+      "path": "artifacts/native-acceptance-all-2/native-acceptance-claude.json",
+      "version": "2.1.337",
+      "same_attempt1": true
+    },
+    {
+      "path": "artifacts/native-acceptance-all-2/native-acceptance-codex.json",
+      "version": "0.175.0",
+      "same_attempt1": true
+    },
+    {
+      "path": "artifacts/native-acceptance-all-2/native-acceptance-cycle.json",
+      "version": "0.175.0",
+      "same_attempt1": true
+    },
+    {
+      "path": "artifacts/native-acceptance-all-2/native-acceptance-opencode.json",
+      "version": "2.5.1",
+      "same_attempt1": true
+    },
+    {
+      "path": "artifacts/native-acceptance-all-2/native-acceptance-pi.json",
+      "version": "1.9.0",
+      "same_attempt1": true
+    },
+    {
+      "path": "artifacts/native-claude-2/native-foundation.json",
+      "version": "2.1.337",
+      "same_attempt1": true
+    },
+    {
+      "path": "artifacts/native-codex-2/native-foundation.json",
+      "version": "0.175.0",
+      "same_attempt1": true
+    },
+    {
+      "path": "artifacts/native-opencode-2/native-foundation.json",
+      "version": "2.5.1",
+      "same_attempt1": true
+    },
+    {
+      "path": "artifacts/native-pi-2/native-foundation.json",
+      "version": "1.9.0",
+      "same_attempt1": true
+    }
+  ],
+  "linux_cycle": {
+    "bytes": 24276,
+    "sha256": "20ea1b2b2cff1079de6efcfae037e092e9cce567b6534dd41f83de980e95bc25",
+    "lines": 336,
+    "distinct": 44,
+    "unexpected": []
+  }
+}

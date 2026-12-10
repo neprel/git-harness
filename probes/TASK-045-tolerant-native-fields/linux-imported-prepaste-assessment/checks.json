@@ -1,0 +1,20 @@
+{
+  "source440_unchanged": true,
+  "index_empty": true,
+  "license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "initial_control_run": {
+    "passed": 3,
+    "fixture_setup_error": 1,
+    "seconds": 9.13,
+    "qualification": "fake_clock fixture import missing; no composer control executed"
+  },
+  "corrected_composer_control": {
+    "passed": 1,
+    "warnings": 2,
+    "seconds": 0.21,
+    "scope": "only prior setup-error case rerun; original3P1setup-error retained"
+  },
+  "actual_changed_predicate": "UNEXPORTED",
+  "this_attempt_input_stage": "before paste and Enter; definite no pane input from this attempt",
+  "actual_historical_render_cause": "UNPROVED"
+}

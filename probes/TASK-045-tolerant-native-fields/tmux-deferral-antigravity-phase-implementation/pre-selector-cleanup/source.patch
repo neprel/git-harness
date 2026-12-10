@@ -1,0 +1,445 @@
+diff --git a/works/src/git_harness/harnesses/antigravity/native.py b/works/src/git_harness/harnesses/antigravity/native.py
+index 20c1e6ab..e0c66030 100644
+--- a/works/src/git_harness/harnesses/antigravity/native.py
++++ b/works/src/git_harness/harnesses/antigravity/native.py
+@@ -446,18 +446,22 @@ def _redact(text, environment):
+ 
+ 
+ def _run(argv, environment, cwd, budget):
+-    budget.remaining()
+-    process = subprocess.Popen(
+-        argv,
+-        env=environment,
+-        cwd=cwd,
+-        stdin=subprocess.DEVNULL,
+-        stdout=subprocess.PIPE,
+-        stderr=subprocess.PIPE,
+-        start_new_session=True,
+-    )
++    try:
++        budget.remaining()
++        process = subprocess.Popen(
++            argv,
++            env=environment,
++            cwd=cwd,
++            stdin=subprocess.DEVNULL,
++            stdout=subprocess.PIPE,
++            stderr=subprocess.PIPE,
++            start_new_session=True,
++        )
++    except (OSError, ValueError, GitHarnessError):
++        return Result(False, False, error="native client could not start")
+     buffers = {"stdout": bytearray(), "stderr": bytearray()}
+     complete = False
++    cleanup_failed = False
+     try:
+         with selectors.DefaultSelector() as selector:
+             selector.register(process.stdout, selectors.EVENT_READ, "stdout")
+@@ -480,11 +484,23 @@ def _run(argv, environment, cwd, budget):
+         pass
+     finally:
+         # Descendants can keep the pipes open after the group leader exits.
+-        with contextlib.suppress(ProcessLookupError):
++        try:
+             os.killpg(process.pid, signal.SIGKILL)
+-        process.wait(timeout=0.5)
+-        process.stdout.close()
+-        process.stderr.close()
++        except ProcessLookupError:
++            pass
++        except (OSError, ValueError, GitHarnessError):
++            cleanup_failed = True
++        try:
++            process.wait(timeout=0.5)
++        except (OSError, ValueError, GitHarnessError, subprocess.TimeoutExpired):
++            cleanup_failed = True
++        for stream in (process.stdout, process.stderr):
++            try:
++                stream.close()
++            except (OSError, ValueError, GitHarnessError):
++                cleanup_failed = True
++    if cleanup_failed:
++        return Result(True, False, process.returncode, error="native client cleanup unconfirmed")
+     if not complete:
+         return Result(True, False, process.returncode, error="native reply incomplete")
+     try:
+@@ -570,7 +586,7 @@ def invoke(
+     try:
+         result = _run(argv, environment, native.launch_directory, budget)
+     except (OSError, ValueError, GitHarnessError):
+-        return Result(False, False, error="native client could not start")
++        return Result(True, False, error="native reply incomplete")
+     except subprocess.TimeoutExpired:
+         return Result(True, False, error="native client cleanup unconfirmed")
+     try:
+diff --git a/works/tests/native/claude/controller.py b/works/tests/native/claude/controller.py
+index 1a26a0a3..f8e87c6e 100644
+--- a/works/tests/native/claude/controller.py
++++ b/works/tests/native/claude/controller.py
+@@ -985,6 +985,49 @@ class Scenario:
+                 return row
+             time.sleep(0.05)
+ 
++    def message_when_ready(self, native, text):
++        descriptor = read_registration(self.target)
++        assert native.owner is not None and descriptor["agent_id"] == native.owner.agent_id
++        accepted = None
++
++        def same_runtime():
++            current = read_registration(self.target)
++            owner, alive = registered_owner(self.target, current)
++            assert current == descriptor and owner == native.owner and alive is True
++            assert native_session(self.target, current, owner) == native
++
++        def attempt(_row):
++            nonlocal accepted
++            self.remaining(1)
++            same_runtime()
++            current, state = self.view()
++            assert current == native
++            same_runtime()
++            if not (state.available is True and state.status == "idle" and state.safe_terminal):
++                return False
++            count = len(self.state["cli"])
++            try:
++                result = self.cli("message", text)
++            except RuntimeError:
++                same_runtime()
++                if len(self.state["cli"]) == count + 1 and self.state["cli"][-1] == {
++                    "argv": ("message", text),
++                    "exit": 3,
++                    "stdout": "",
++                    "stderr": (
++                        f"deferred: {self.target.path} via tmux: pane or input state changed\n"
++                    ),
++                }:
++                    return False
++                raise
++            assert result.returncode == 0
++            same_runtime()
++            accepted = result
++            return True
++
++        self.wait_screen(attempt)
++        return accepted
++
+     def native_command(self, text):
+         self.wait_empty()
+         self.keys("type-native-command", "-l", text)
+@@ -1042,7 +1085,7 @@ class Scenario:
+         assert UNSENT in self.screen()["text"]
+         self.keys("clear-observed-unsent-marker", "C-c")
+         self.wait_empty()
+-        result = self.cli("message", PAYLOAD)
++        result = self.message_when_ready(first, PAYLOAD)
+         assert "tmux" in result.stdout
+         while not (self.output / "main-seen").exists():
+             self.remaining(1)
+diff --git a/works/tests/native/claude/import_controller.py b/works/tests/native/claude/import_controller.py
+index 1a88f5d2..467bf0ab 100644
+--- a/works/tests/native/claude/import_controller.py
++++ b/works/tests/native/claude/import_controller.py
+@@ -149,7 +149,7 @@ class ImportedScenario(base.Scenario):
+         }
+         assert activity.available is not False
+         self.state["import_owner_label"] = owned.owner.agent_id
+-        self.cli("message", PAYLOAD)
++        self.message_when_ready(owned, PAYLOAD)
+         (self.output / "allow-response").touch()
+         while FIXED not in self.screen()["text"]:
+             self.remaining(1)
+diff --git a/works/tests/unit/test_antigravity_native.py b/works/tests/unit/test_antigravity_native.py
+index 227dc4b3..45d9cd4a 100644
+--- a/works/tests/unit/test_antigravity_native.py
++++ b/works/tests/unit/test_antigravity_native.py
+@@ -883,3 +883,113 @@ def test_label_resolution_never_chooses_ambiguous_disabled_or_alias_model(varian
+         raw += catalog_entry("Selected Label", 888)
+     with pytest.raises((ValueError, GitHarnessError)):
+         native._catalog_config(raw, "Selected Label")
++
++
++@pytest.mark.parametrize(
++    "fault", ["setup", "read", "kill", "wait", "wait-timeout", "stdout", "stderr"]
++)
++def test_postspawn_failure_keeps_uncertainty_and_attempts_all_cleanup(current, monkeypatch, fault):
++    import contextlib
++
++    from git_harness.delivery import DeliveryStatus
++    from git_harness.harnesses.antigravity import delivery
++
++    session, _, _, _, _ = current
++    original_popen, original_read, original_kill = subprocess.Popen, os.read, os.killpg
++    children, closes, waits, kills = [], [], [], []
++
++    class Pipe:
++        def __init__(self, stream, name):
++            self.stream, self.name = stream, name
++
++        def __getattr__(self, name):
++            return getattr(self.stream, name)
++
++        def close(self):
++            closes.append(self.name)
++            self.stream.close()
++            if fault == self.name:
++                raise ValueError("PRIVATE pipe close failure")
++
++    def popen(argv, **kwargs):
++        child = original_popen(
++            [sys.executable, "-I", "-B", "-c", "print('{\"response\":{}}')"], **kwargs
++        )
++        children.append(child)
++        original_wait = child.wait
++
++        def wait(timeout=None):
++            status = original_wait(timeout=timeout)
++            waits.append(timeout)
++            if fault == "wait" and timeout == 0.5:
++                raise OSError("PRIVATE failure after real owned reap")
++            if fault == "wait-timeout" and timeout == 0.5:
++                raise subprocess.TimeoutExpired(["controlled"], 0.5)
++            return status
++
++        child.wait = wait
++        child.stdout, child.stderr = Pipe(child.stdout, "stdout"), Pipe(child.stderr, "stderr")
++        return child
++
++    def kill(pid, sig):
++        assert pid == children[0].pid
++        kills.append(pid)
++        with contextlib.suppress(ProcessLookupError):
++            original_kill(pid, sig)
++        if fault == "kill":
++            raise OSError("PRIVATE failure after owned group signal")
++
++    def read(fd, size):
++        if fault == "read" and children and fd == children[0].stdout.fileno():
++            raise OSError("PRIVATE pipe read failure")
++        return original_read(fd, size)
++
++    def selector():
++        raise OSError("PRIVATE selector setup failure")
++
++    monkeypatch.setattr(
++        native, "subprocess", SimpleNamespace(**dict(vars(subprocess), Popen=popen))
++    )
++    monkeypatch.setattr(native, "os", SimpleNamespace(**dict(vars(os), read=read, killpg=kill)))
++    if fault == "setup":
++        monkeypatch.setattr(
++            native, "selectors", SimpleNamespace(**dict(vars(selectors), DefaultSelector=selector))
++        )
++    result = native.invoke(session, "get-conversation-metadata", 15)
++    assert len(children) == 1 and children[0].poll() is not None
++    assert result.started and not result.complete and not result.ok
++    assert result.error == (
++        "native reply incomplete"
++        if fault in {"setup", "read"}
++        else "native client cleanup unconfirmed"
++    )
++    assert len(kills) == 1 and waits.count(0.5) == 1 and closes == ["stdout", "stderr"]
++    assert children[0].stdout.closed and children[0].stderr.closed
++    assert "PRIVATE" not in result.error
++    monkeypatch.setattr(native, "invoke", lambda *args, **kwargs: result)
++    translated = delivery.send(
++        SimpleNamespace(
++            session=session, message="CONTROLLED", expected_owner=session.owner, timeout=15
++        )
++    )
++    assert translated.status == DeliveryStatus.UNCERTAIN
++    assert len(children) == 1  # No retry/fallback invocation.
++
++
++@pytest.mark.parametrize("kind", [OSError, ValueError, GitHarnessError])
++def test_genuine_popen_failure_remains_not_started(current, monkeypatch, kind):
++    session, _, _, _, _ = current
++    attempts = []
++
++    def popen(*args, **kwargs):
++        attempts.append(True)
++        if kind is GitHarnessError:
++            raise kind("controlled", "PRIVATE spawn failure")
++        raise kind("PRIVATE spawn failure")
++
++    monkeypatch.setattr(
++        native, "subprocess", SimpleNamespace(**dict(vars(subprocess), Popen=popen))
++    )
++    result = native.invoke(session, "get-conversation-metadata", 15)
++    assert result.started is False and result.complete is False and not result.ok
++    assert result.error == "native client could not start" and attempts == [True]
+diff --git a/works/tests/unit/test_claude_message_capture.py b/works/tests/unit/test_claude_message_capture.py
+index 0561c282..091d7d90 100644
+--- a/works/tests/unit/test_claude_message_capture.py
++++ b/works/tests/unit/test_claude_message_capture.py
+@@ -3,11 +3,14 @@
+ import os
+ import subprocess
+ import sys
++from dataclasses import replace
+ from types import SimpleNamespace
+ from unittest.mock import Mock
+ 
+ import pytest
+ 
++from git_harness.processes import ProcessIdentity
++from git_harness.session import NativeSession, RuntimeOwner
+ from tests.native.claude import controller, import_controller
+ 
+ 
+@@ -146,3 +149,157 @@ def test_native_command_waits_for_input_echo_and_never_enters_after_terminal_end
+     assert writes == [("type-native-command", "-l", "/exit")] + (
+         [] if ends else [("submit-native-command", "Enter")]
+     )
++
++
++@pytest.fixture
++def positive_message(tmp_path, monkeypatch):
++    owner = RuntimeOwner("original-agent", ProcessIdentity(101, 1), "original-runtime")
++    native = NativeSession(
++        "claude",
++        "original-sid",
++        tmp_path,
++        {"tmux_socket": "/controlled/socket", "tmux_pane_id": "%0"},
++        owner=owner,
++    )
++    identity = {"descriptor": {"agent_id": owner.agent_id}, "native": native, "alive": True}
++    case = controller.Scenario.__new__(controller.Scenario)
++    case.target, case.state = SimpleNamespace(path=tmp_path / "target"), {"cli": []}
++    case.remaining = Mock(return_value=1)
++    case.screen = Mock(return_value={"fields": ["1", "0"], "text": "controlled"})
++    case.view = Mock(
++        return_value=(native, SimpleNamespace(available=True, status="idle", safe_terminal=True))
++    )
++    monkeypatch.setattr(controller, "read_registration", lambda _: identity["descriptor"].copy())
++    monkeypatch.setattr(
++        controller, "registered_owner", lambda *_: (identity["native"].owner, identity["alive"])
++    )
++    monkeypatch.setattr(controller, "native_session", lambda *_: identity["native"])
++    monkeypatch.setattr(controller.time, "sleep", lambda _: None)
++    calls, replies = [], []
++
++    def cli(*args):
++        calls.append(args)
++        code, transport, reason, change = replies.pop(0)
++        result = subprocess.CompletedProcess(
++            [],
++            code,
++            "tmux accepted" if code == 0 else "",
++            "" if code == 0 else f"deferred: {case.target.path} via {transport}: {reason}\n",
++        )
++        case.state["cli"].append(
++            dict(argv=args, exit=code, stdout=result.stdout, stderr=result.stderr)
++        )
++        if change:
++            change()
++        if code:
++            raise RuntimeError("actual common CLI result differs")
++        return result
++
++    case.cli = cli
++    return SimpleNamespace(
++        case=case, native=native, identity=identity, calls=calls, replies=replies
++    )
++
++
++def test_positive_definite_pre_paste_refusal_waits_then_accepts_once(positive_message):
++    fixture = positive_message
++    fixture.replies.extend(
++        [(3, "tmux", "pane or input state changed", None), (0, None, None, None)]
++    )
++    result = fixture.case.message_when_ready(fixture.native, "PAYLOAD")
++    assert result.returncode == 0 and fixture.calls == [("message", "PAYLOAD")] * 2
++    assert fixture.case.view.call_count == fixture.case.screen.call_count == 2
++    assert not fixture.replies
++
++
++def test_positive_does_not_send_until_fresh_exact_idle(positive_message):
++    fixture = positive_message
++    fixture.replies.append((0, None, None, None))
++    states = [(None, "unknown", False), (True, "busy", False), (True, "idle", True)]
++
++    def view():
++        assert fixture.calls == []
++        available, status, safe = states.pop(0)
++        return fixture.native, SimpleNamespace(
++            available=available, status=status, safe_terminal=safe
++        )
++
++    fixture.case.view.side_effect = view
++    assert fixture.case.message_when_ready(fixture.native, "PAYLOAD").returncode == 0
++    assert fixture.calls == [("message", "PAYLOAD")] and not states
++
++
++@pytest.mark.parametrize(
++    "code,transport,reason",
++    [
++        (5, "tmux", "pane or input state changed"),
++        (3, "native", "pane or input state changed"),
++        (3, "tmux", "text pasted; submission unverified"),
++        (3, "tmux", "pane or input state changed\nEXTRA"),
++        (1, "tmux", "pane or input state changed"),
++    ],
++)
++def test_other_outcome_never_retries_positive_message(positive_message, code, transport, reason):
++    fixture = positive_message
++    fixture.replies.append((code, transport, reason, None))
++    with pytest.raises(RuntimeError):
++        fixture.case.message_when_ready(fixture.native, "PAYLOAD")
++    assert fixture.calls == [("message", "PAYLOAD")]
++
++
++@pytest.mark.parametrize("field", ["descriptor", "owner", "sid", "pid", "enrollment", "endpoint"])
++@pytest.mark.parametrize("accepted", [False, True])
++def test_runtime_change_after_attempt_never_adopts_or_retries(positive_message, field, accepted):
++    fixture = positive_message
++
++    def change():
++        if field == "descriptor":
++            fixture.identity["descriptor"]["changed"] = True
++        elif field == "owner":
++            fixture.identity["native"] = replace(
++                fixture.native, owner=replace(fixture.native.owner, runtime_id="changed")
++            )
++        elif field == "sid":
++            fixture.identity["native"] = replace(fixture.native, session_id="changed")
++        elif field == "pid":
++            fixture.identity["native"] = replace(
++                fixture.native, owner=replace(fixture.native.owner, process=ProcessIdentity(102, 2))
++            )
++        elif field == "enrollment":
++            fixture.identity["native"] = replace(fixture.native, enrollment=object())
++        else:
++            fixture.identity["native"] = replace(fixture.native, endpoints={"tmux_pane_id": "%1"})
++
++    fixture.replies.append((0 if accepted else 3, "tmux", "pane or input state changed", change))
++    with pytest.raises(AssertionError):
++        fixture.case.message_when_ready(fixture.native, "PAYLOAD")
++    assert fixture.calls == [("message", "PAYLOAD")]
++
++
++def test_stale_deferral_record_does_not_authorize_retry(positive_message):
++    fixture = positive_message
++    fixture.case.state["cli"].append(
++        dict(
++            argv=("message", "PAYLOAD"),
++            exit=3,
++            stdout="",
++            stderr=f"deferred: {fixture.case.target.path} via tmux: pane or input state changed\n",
++        )
++    )
++    fixture.case.cli = Mock(side_effect=RuntimeError("no newly captured CLI result"))
++    with pytest.raises(RuntimeError):
++        fixture.case.message_when_ready(fixture.native, "PAYLOAD")
++    assert fixture.case.cli.call_count == 1
++
++
++def test_native_end_or_changed_owner_before_positive_attempt_sends_nothing(positive_message):
++    fixture = positive_message
++    fixture.case.screen.return_value["fields"][1] = "1"
++    with pytest.raises(RuntimeError, match="ended"):
++        fixture.case.message_when_ready(fixture.native, "PAYLOAD")
++    assert fixture.calls == []
++    fixture.case.screen.return_value["fields"][1] = "0"
++    fixture.identity["alive"] = False
++    with pytest.raises(AssertionError):
++        fixture.case.message_when_ready(fixture.native, "PAYLOAD")
++    assert fixture.calls == []

@@ -1,0 +1,202 @@
+[
+  {
+    "path": "artifacts/native-claude-1/native-foundation.json",
+    "sha256": "70c71c78c9025f07bccb2105187b215893d9153f810feab6fc2647382285265e",
+    "report": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failure_facts": [],
+      "observations": [],
+      "client": "claude",
+      "suite": "foundation",
+      "exit": 0,
+      "platform": "linux",
+      "architecture": "x86_64",
+      "os_release": "7.0.0-1020-azure",
+      "pin": {
+        "version": "2.1.337",
+        "sha256": "e102f5752019657477a0f39f9c8eed2bab7bf99e6adbbe4be10f939a8990e282",
+        "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+        "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+        "package": "@anthropic-ai/claude-code",
+        "platform": "linux",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+        "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+      }
+    }
+  },
+  {
+    "path": "artifacts/native-codex-1/native-foundation.json",
+    "sha256": "bdaf86cc7e26f600fbbdce899448faf1af2b3bd0eb75bdf8c0e0f4751b9bd7ac",
+    "report": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failure_facts": [],
+      "observations": [],
+      "client": "codex",
+      "suite": "foundation",
+      "exit": 0,
+      "platform": "linux",
+      "architecture": "x86_64",
+      "os_release": "7.0.0-1020-azure",
+      "pin": {
+        "version": "0.175.0",
+        "sha256": "fa832e9d70ff4dd36ae29ac1fa3bfa58f37d4a54e5c0ebfa7b05829bdadf28b0",
+        "lock_sha256": "0e3eff5a9c3dea9ca6ed20f82d430640820bb61e21db63253c26c4617b74add9",
+        "source": "https://registry.npmjs.org/@openai/codex",
+        "package": "@openai/codex",
+        "platform": "linux",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+        "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+      }
+    }
+  },
+  {
+    "path": "artifacts/native-opencode-1/native-foundation.json",
+    "sha256": "eab0c7e4f881241750bf242d9a1c745682bff716a6f2305fefce6fd600e08476",
+    "report": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failure_facts": [],
+      "observations": [],
+      "client": "opencode",
+      "suite": "foundation",
+      "exit": 0,
+      "platform": "linux",
+      "architecture": "x86_64",
+      "os_release": "7.0.0-1020-azure",
+      "pin": {
+        "version": "2.5.0",
+        "sha256": "ad7ec72fd40aa52e8d0e08061b1084f2eb3416a4eeb505078ec402c6f47e6bb5",
+        "lock_sha256": "c4f312f861bcaf4d59f7e2da3dbcae1dd2c50395cc3e4c6462c74dd60f24a73d",
+        "source": "https://registry.npmjs.org/@opencode/cli",
+        "package": "@opencode/cli",
+        "platform": "linux",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+        "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+      }
+    }
+  },
+  {
+    "path": "artifacts/native-pi-1/native-foundation.json",
+    "sha256": "b37b2584fd434b55608349c07c9be0f97dc87dd95f480559448a23759f63b53e",
+    "report": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failure_facts": [],
+      "observations": [],
+      "client": "pi",
+      "suite": "foundation",
+      "exit": 0,
+      "platform": "linux",
+      "architecture": "x86_64",
+      "os_release": "7.0.0-1020-azure",
+      "pin": {
+        "version": "1.8.0",
+        "sha256": "e79626f2dd6f94aa45d30f3fa63cd84319a6eefcd150b353cfaf274366926774",
+        "lock_sha256": "8bba4db4b8607da086e61712312922d2964a5a9a56812cdb57eb774fd4f71b99",
+        "source": "https://registry.npmjs.org/@earendil-works/pi-coding-agent",
+        "package": "@earendil-works/pi-coding-agent",
+        "platform": "linux",
+        "architecture": "x86_64"
+      },
+      "node": {
+        "version": "22.19.0",
+        "sha256": "596b5144ff242737f1c1be6a5f0ccb3907dbba2482344143cb1a6898633402a9",
+        "archive_sha256": "c0649af18e6a24f6fe5535a3e86b341dd49a8e71117c8b68bde973ef834f16f2"
+      }
+    }
+  },
+  {
+    "path": "artifacts/portable-macos-15-intel-3.11-1/portable.json",
+    "sha256": "0a26a76a591204a53162b5a28016d92a9d03deb2f97a751a6094272af2e1f32f",
+    "report": {
+      "tests": 5398,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.75960521677828,
+      "commit": "17387488d04aeeae3b64d3532c8a8ed4b82d2177"
+    }
+  },
+  {
+    "path": "artifacts/portable-macos-15-intel-3.12-1/portable.json",
+    "sha256": "0a26a76a591204a53162b5a28016d92a9d03deb2f97a751a6094272af2e1f32f",
+    "report": {
+      "tests": 5398,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.75960521677828,
+      "commit": "17387488d04aeeae3b64d3532c8a8ed4b82d2177"
+    }
+  },
+  {
+    "path": "artifacts/portable-macos-15-intel-3.13-1/portable.json",
+    "sha256": "9667c30e59a4a4821588d05b59586d9f983e5705cbd76322349c1376198c0957",
+    "report": {
+      "tests": 5398,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.77722946774762,
+      "commit": "17387488d04aeeae3b64d3532c8a8ed4b82d2177"
+    }
+  },
+  {
+    "path": "artifacts/portable-ubuntu-latest-3.11-1/portable.json",
+    "sha256": "1ab6d5176e57a009b47eb57dc02075ecb2c818a907bb197adb93b5c0320fa703",
+    "report": {
+      "tests": 5386,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.79485371871695,
+      "commit": "17387488d04aeeae3b64d3532c8a8ed4b82d2177"
+    }
+  },
+  {
+    "path": "artifacts/portable-ubuntu-latest-3.12-1/portable.json",
+    "sha256": "1ab6d5176e57a009b47eb57dc02075ecb2c818a907bb197adb93b5c0320fa703",
+    "report": {
+      "tests": 5386,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.79485371871695,
+      "commit": "17387488d04aeeae3b64d3532c8a8ed4b82d2177"
+    }
+  },
+  {
+    "path": "artifacts/portable-ubuntu-latest-3.13-1/portable.json",
+    "sha256": "af21111816b47c18e2a51bb37c224c3202f2cf6176b6b5c7cd1f72639838a102",
+    "report": {
+      "tests": 5386,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "branch_coverage": 85.81247796968628,
+      "commit": "17387488d04aeeae3b64d3532c8a8ed4b82d2177"
+    }
+  }
+]

@@ -3,7 +3,7 @@
 Reviewer reviewer/1. Exact submitted revision
 200f9b8b10ca34cb05fca487a56d088f13472127; amendment base
 4e41671bb99e157e052435dd4475f8a8009fb2d2.
-[Reviewed change](../../../specs/changes/CHANGE-012-contract-based-harness-support/CHANGE.md).
+[Reviewed change](../../../specs/archive/CHANGE-012-contract-based-harness-support/CHANGE.md).
 This review concerns only the draft amendment, not implementation/final integrated
 coverage or pending TASK-044 native acceptance.
 

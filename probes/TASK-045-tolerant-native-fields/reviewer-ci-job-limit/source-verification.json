@@ -1,0 +1,49 @@
+{
+  "implementation": "b82f0e48a2da19b6c93d5bb0e41db7cb5d5673f9",
+  "clarification_revision": "a4dadda4ccd8bd770907e0a8d2d7ee41d97e94e7",
+  "manifest": "a3ba496d0c054b94c9f2c57b08aeb255788e87098382765528a5520679b70fb2",
+  "440_git_and_disk_verified": true,
+  "exact_impl_paths": [
+    ".github/workflows/ci.yml",
+    "works/docs/testing.md",
+    "works/tests/unit/test_ci_release.py"
+  ],
+  "exact_clarification_paths": [
+    "specs/changes/CHANGE-012-contract-based-harness-support/CHANGE.md",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-011.md"
+  ],
+  "clarification_sha256": {
+    "specs/changes/CHANGE-012-contract-based-harness-support/CHANGE.md": "6cdf4e40e5697546bb5c1c7e992fcfd506d265d1bd1b6d57184af112220526a1",
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-011.md": "a637c43b8068d4802f702dfc723ad4aea43b208eb5c879f6f12d8d87f465f905"
+  },
+  "parsed_CI_only_delta": {
+    "portable": 15,
+    "workflow-lint": 5,
+    "native-versions": 15,
+    "native-linux": 110,
+    "native-macos": 110
+  },
+  "release_unchanged": true,
+  "product112_native_budgets_unchanged": true,
+  "LICENSE": "preserved",
+  "XML": [
+    {
+      "path": "probes/TASK-045-tolerant-native-fields/ci-job-limit-implementation/focused.xml",
+      "totals": {
+        "tests": 146,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "probes/TASK-045-tolerant-native-fields/reviewer-ci-job-limit/focused.xml",
+      "totals": {
+        "tests": 146,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ]
+}

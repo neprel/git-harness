@@ -1,0 +1,14 @@
+{
+  "commit": "83cb56e4469130e5f6816146ad5db2fb69df2f2d",
+  "paths": [
+    "works/tests/native/claude/controller.py",
+    "works/tests/native/claude/failure_projection.py",
+    "works/tests/unit/test_claude_exit_readiness.py",
+    "works/tests/unit/test_claude_failure_text.py"
+  ],
+  "all_439_commit_and_disk_match_tested_manifest": true,
+  "manifest_sha256": "32874a0dc1dc07626f92751e6b7307537943718a03b98a0aeeb6f00282f95f77",
+  "index_empty": true,
+  "license_preserved": true,
+  "window": "RELEASED"
+}

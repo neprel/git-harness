@@ -1,0 +1,25 @@
+{
+  "portable": {
+    "tests": 5420,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.77722946774762,
+    "commit": "local"
+  },
+  "portable_seconds": 131.09,
+  "focused_passed": 209,
+  "focused_seconds": 10.95,
+  "source_files": 439,
+  "all_439_disk_match": true,
+  "other_437_and_product_112_unchanged": true,
+  "manifest_sha256": "777e2a1e46531e696591f97b8882b248fc0a62f534c389729cee1b20dfea68a3",
+  "inventory_sha256": "fd64963eb4bc598fe94a4b4fa5cd5d3e13548fdbb3bb776c131850e04dd32679",
+  "patch_sha256": "5ad0486138b663e5f8a78f39eeda84e7a8edcce583687031b7a146afe4c98dca",
+  "ruff": "all passed;345formatted",
+  "requirements": "passed",
+  "native_collection_only": 18,
+  "whitespace": "passed",
+  "index_empty": true,
+  "license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}

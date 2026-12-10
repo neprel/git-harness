@@ -1,0 +1,57 @@
+{
+  "source_manifest_sha256": "bc214adc359f5d8b9a1f120728267435aeed40d3ed17143232ab09c601e77161",
+  "source_freeze_paths_sha256": "02378dde953e2f4b817570572664b02f2f9c053915a685a8553fa6efd9b9596f",
+  "patch_sha256": "40fcb45520c17047f4ccce4823da226685dec0d928f775b036b72ab595a5dda0",
+  "source_files": 439,
+  "changed_paths": [
+    "works/tests/unit/test_opencode_missing.py"
+  ],
+  "all_other_438_sources_unchanged_def9": true,
+  "product112_and_native_fixtures_unchanged": true,
+  "focused": {
+    "passed": 35,
+    "seconds": 0.89,
+    "scope": "Entire existing test_opencode_missing.py including positive busy states and original expiry/refusal controls."
+  },
+  "ordinary_expiry_control": {
+    "cases": 6,
+    "real_http": true,
+    "fake_outer_elapsed": true,
+    "sleep": false,
+    "native": 0,
+    "historical_cause_reproduction": false
+  },
+  "portable": {
+    "passed": 5387,
+    "native_deselected": 18,
+    "warnings": 77,
+    "seconds": 136.74,
+    "total_coverage": 90.99,
+    "exit": 0
+  },
+  "ci_summary": {
+    "tests": 5387,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.77722946774762,
+    "commit": "local"
+  },
+  "ruff_check": 0,
+  "ruff_format": {
+    "files": 345,
+    "exit": 0
+  },
+  "requirements": 0,
+  "native_collection": {
+    "selected": 18,
+    "deselected": 5387,
+    "seconds": 0.64,
+    "executed": 0
+  },
+  "whitespace": 0,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index": [],
+  "native_ci_push_watch_actions": false,
+  "historical_cause": "Exact original innercaught CI error/elapsed time UNPROVED; concrete positive mixed-clock deadline fragility fixed within manager authorization."
+}

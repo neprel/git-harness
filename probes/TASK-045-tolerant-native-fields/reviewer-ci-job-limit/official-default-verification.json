@@ -1,0 +1,8 @@
+{
+  "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idtimeout-minutes",
+  "verified": "GitHub workflow syntax jobs.<job_id>.timeout-minutes",
+  "short_quote": "Default: 360",
+  "minutes": 360,
+  "meaning": "omitting job timeout-minutes uses platform default, not an unbounded run; runner execution limits may still apply",
+  "review_basis": "explicit owner-authorized minor clarification recorded exact a4dadda4; no new custom deadline/replacement cap"
+}

@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/neprel/W/Dev/N/git-harness/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 92 items
+
+tests/unit/test_claude_message_capture.py .............................. [ 32%]
+................                                                         [ 50%]
+tests/unit/test_tmux.py ..............................                   [ 82%]
+tests/unit/test_claude_native_gate.py ................                   [100%]
+
+- generated xml file: /Users/neprel/W/Dev/N/git-harness/probes/TASK-045-tolerant-native-fields/first-safe-deferral-implementation/focused.xml -
+============================== 92 passed in 1.74s ==============================

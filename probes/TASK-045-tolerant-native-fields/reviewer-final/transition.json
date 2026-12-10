@@ -1,0 +1,18 @@
+{
+  "reviewer": "reviewer/1",
+  "verdict": "ACCEPT",
+  "source": "tasks/review/reviewer/1/TASK-045-tolerant-native-fields.md",
+  "destination": "tasks/done/developer/TASK-045-tolerant-native-fields.md",
+  "method": "Darwin renamex_np with header-verified RENAME_EXCL",
+  "rename_excl": 4,
+  "same_filesystem": true,
+  "no_overwrite": true,
+  "task_sha256_before_and_after": "10e6d47ff046a54d96c2a980fb9ce7bec1c6ed7ce8c59af35e10cdf419500053",
+  "single_task_path_verified": true,
+  "metadata_assignments_and_points13_preserved": true,
+  "verified_task_local_links": 70,
+  "source_absent_destination_present": true,
+  "index_empty": true,
+  "license_preserved": true,
+  "manager_close_spec_lifecycle_publication_not_performed": true
+}

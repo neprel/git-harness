@@ -1,0 +1,14 @@
+{
+  "head": "4700d435bb044f43154a9491f62af01d0b7854f3",
+  "source440_unchanged_at_readonly_assessment": true,
+  "license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index_empty": true,
+  "control_passed": 1,
+  "control_seconds": 9.19,
+  "control_warnings": 1,
+  "official_combined_failedjobs_log_sha256": "caf3eaf7ca96a4391daded21055456205cec7c3ff17f70164f873b903d42d1ec",
+  "linux_actual_reason": "safe foreground pane is unverified",
+  "linux_stage": "FIRSTsafe BEFORE all tmux buffer/pane commands",
+  "underlying_safe_predicate": "UNPROVED",
+  "mac312": "setup infrastructure manifest timeouts; units not run"
+}

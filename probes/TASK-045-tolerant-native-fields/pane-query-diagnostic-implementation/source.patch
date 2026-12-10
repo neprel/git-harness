@@ -1,0 +1,208 @@
+diff --git a/works/tests/native/claude/controller.py b/works/tests/native/claude/controller.py
+index 416e224e..1a26a0a3 100644
+--- a/works/tests/native/claude/controller.py
++++ b/works/tests/native/claude/controller.py
+@@ -448,6 +448,19 @@ class Scenario:
+             "query_stdout": query,
+             "text": self.tmux("capture-pane", "-p", "-t", "%0"),
+         }
++        with suppress(Exception):
++            caller = sys._getframe(1)
++            observe(
++                self.state,
++                pane_query={
++                    "fields": fields,
++                    "query_stdout": query,
++                    "caller_file": Path(caller.f_code.co_filename).name,
++                    "caller_line": caller.f_lineno,
++                },
++            )
++        with (self.output / "owned-screens.jsonl").open("a") as stream:
++            stream.write(json.dumps(row) + "\n")
+         self.pane = int(fields[0])
+         for pid in (int(fields[0]), int(fields[7])):
+             try:
+@@ -460,8 +473,6 @@ class Scenario:
+                         self.track(child.pid)
+             except psutil.NoSuchProcess:
+                 pass
+-        with (self.output / "owned-screens.jsonl").open("a") as stream:
+-            stream.write(json.dumps(row) + "\n")
+         if sys.platform == "darwin":
+             with suppress(Exception):
+                 self._failure_frame = frame_facts(row["text"])
+diff --git a/works/tests/native/claude/failure_projection.py b/works/tests/native/claude/failure_projection.py
+index 2c5ab279..0cf8210a 100644
+--- a/works/tests/native/claude/failure_projection.py
++++ b/works/tests/native/claude/failure_projection.py
+@@ -321,6 +321,58 @@ def closed_text_facts(observation):
+         value = observation.get(key)
+         if type(value) is str and value in allowed:
+             values[key] = value
++    pane = observation.get("pane_query")
++    if type(pane) is dict and type(pane.get("fields")) is list and len(pane["fields"]) == 9:
++        signals = {
++            "",
++            "HUP",
++            "INT",
++            "QUIT",
++            "ILL",
++            "ABRT",
++            "FPE",
++            "KILL",
++            "SEGV",
++            "PIPE",
++            "ALRM",
++            "TERM",
++            "BUS",
++            "TRAP",
++            "STOP",
++            "TSTP",
++            "CONT",
++            "CHLD",
++            "USR1",
++            "USR2",
++        }
++        fields = [
++            field
++            if type(field) is str
++            and (
++                field == ""
++                or index < 8
++                and len(field) <= 20
++                and field.isascii()
++                and field.isdecimal()
++                or index == 8
++                and field.removeprefix("SIG") in signals
++            )
++            else None
++            for index, field in enumerate(pane["fields"])
++        ]
++        query = pane.get("query_stdout")
++        raw = "\t".join(fields) if all(type(field) is str for field in fields) else None
++        values["pane_query"] = {
++            "fields": fields,
++            "query_stdout": query if raw is not None and query in (raw, raw + "\n") else None,
++            "caller_file": pane.get("caller_file")
++            if type(pane.get("caller_file")) is str
++            and pane["caller_file"] in {"controller.py", "import_controller.py"}
++            else None,
++            "caller_line": pane.get("caller_line")
++            if type(pane.get("caller_line")) is int and 1 <= pane["caller_line"] <= 1_000_000
++            else None,
++        }
+     region = observation.get("mcp_consent_region")
+     if (
+         type(region) is list
+diff --git a/works/tests/unit/test_claude_exit_readiness.py b/works/tests/unit/test_claude_exit_readiness.py
+index 9440898f..d0233b22 100644
+--- a/works/tests/unit/test_claude_exit_readiness.py
++++ b/works/tests/unit/test_claude_exit_readiness.py
+@@ -148,3 +148,53 @@ def test_actual_query_keeps_trailing_blank_status_signal_and_raw_stdout(tmp_path
+     assert not controller.normal_exit_ready(row["fields"])
+     saved = json.loads((tmp_path / "owned-screens.jsonl").read_text())
+     assert saved["query_stdout"] == raw and saved["fields"][-1] == ""
++
++
++@pytest.mark.parametrize("pane_pid", ["", "not-a-pid"])
++def test_failed_pid_conversion_retains_query_without_adopting_identity(
++    tmp_path, monkeypatch, pane_pid
++):
++    values = fields(dead="0")
++    values[0] = pane_pid
++    raw = "\t".join(values) + "\n"
++    tracked = []
++    case = SimpleNamespace(
++        client=None,
++        phase="fresh",
++        started=0,
++        state={},
++        output=tmp_path,
++        pane=999,
++        tmux=lambda *args: raw if args[0] == "display-message" else "",
++        track=tracked.append,
++        capture_metadata=lambda _: pytest.fail("invalid context reached metadata capture"),
++    )
++    monkeypatch.setattr(controller.sys, "platform", "darwin")
++    with pytest.raises(ValueError):
++        controller.Scenario.screen(case)
++    saved = json.loads((tmp_path / "owned-screens.jsonl").read_text())
++    assert saved["fields"] == values and saved["query_stdout"] == raw
++    assert case.pane == 999 and tracked == []
++    observation = case.state["failure_observation"]["pane_query"]
++    assert observation["fields"] == values and observation["query_stdout"] == raw
++    assert observation["caller_line"] > 0
++
++
++def test_process_tracking_failure_keeps_the_original_query(tmp_path):
++    raw = "\t".join(fields(dead="0")) + "\n"
++
++    def track(_):
++        raise RuntimeError("controlled process identity failure")
++
++    case = SimpleNamespace(
++        client=None,
++        phase="resume",
++        started=0,
++        state={},
++        output=tmp_path,
++        tmux=lambda *args: raw if args[0] == "display-message" else "",
++        track=track,
++    )
++    with pytest.raises(RuntimeError, match="controlled process identity failure"):
++        controller.Scenario.screen(case)
++    assert json.loads((tmp_path / "owned-screens.jsonl").read_text())["query_stdout"] == raw
+diff --git a/works/tests/unit/test_claude_failure_text.py b/works/tests/unit/test_claude_failure_text.py
+index e27f89fa..37f85faa 100644
+--- a/works/tests/unit/test_claude_failure_text.py
++++ b/works/tests/unit/test_claude_failure_text.py
+@@ -412,3 +412,49 @@ def test_optional_text_projection_failure_keeps_cli_outcome_and_numeric_facts(
+         result=SimpleNamespace(stdout="", stderr=""),
+     )
+     assert state["failure_observation"]["cli_actual_exit"] == 5
++
++
++@pytest.mark.parametrize("first", ["", "123", "PRIVATE_PID"])
++def test_pane_query_survives_closed_artifact_and_stdout_without_private_text(
++    monkeypatch, tmp_path, first
++):
++    fields = [first, "0", "", "2", "37", "120", "40", "456", ""]
++    observation = {
++        "pane_query": {
++            "fields": fields,
++            "query_stdout": "\t".join(fields) + "\n",
++            "caller_file": "controller.py",
++            "caller_line": 846,
++            "argv": "PRIVATE_ARGV",
++            "text": "PRIVATE_PROMPT",
++        }
++    }
++    for value in public(monkeypatch, tmp_path, observation):
++        pane = value["pane_query"]
++        assert pane["fields"] == [None if item.startswith("PRIVATE") else item for item in fields]
++        assert pane["query_stdout"] == (
++            None if first.startswith("PRIVATE") else "\t".join(fields) + "\n"
++        )
++        assert pane["caller_file"] == "controller.py" and pane["caller_line"] == 846
++        assert set(pane) == {"fields", "query_stdout", "caller_file", "caller_line"}
++
++
++@pytest.mark.parametrize("value", [None, {}, {"fields": []}, {"fields": [""] * 10}])
++def test_incomplete_pane_query_is_not_exported(monkeypatch, tmp_path, value):
++    for row in public(monkeypatch, tmp_path, {"pane_query": value}):
++        assert "pane_query" not in row or row["pane_query"] is None
++
++
++def test_pane_query_rejects_unbounded_numbers_signal_and_private_caller(monkeypatch, tmp_path):
++    observation = {
++        "pane_query": {
++            "fields": ["9" * 21, "0", "", "2", "37", "120", "40", "456", "PRIVATE_SIGNAL"],
++            "query_stdout": "PRIVATE_BODY",
++            "caller_file": "/PRIVATE/profile.py",
++            "caller_line": True,
++        }
++    }
++    for row in public(monkeypatch, tmp_path, observation):
++        pane = row["pane_query"]
++        assert pane["fields"][0] is pane["fields"][8] is None
++        assert pane["query_stdout"] is pane["caller_file"] is pane["caller_line"] is None

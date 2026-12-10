@@ -1,0 +1,43 @@
+{
+  "commit": "232fee4fc9b486a0432a2e65ef7c7b1b74a8c484",
+  "manifest": "9b37751170c777cd0aa3d68b6fe21476e0c4652d0dd45083d0e1d505af2029cd",
+  "440_git_disk_verified": true,
+  "exact_paths": [
+    "works/src/git_harness/processes.py",
+    "works/tests/unit/test_workers.py"
+  ],
+  "entire_product_AST_same_after_only_loop_condition_and_expiry_position_normalization": true,
+  "ready_validation_cleanup_AST_unchanged": true,
+  "other438_and_CI_caps_correction_Release_unchanged": true,
+  "LICENSE": "preserved",
+  "XML": [
+    {
+      "path": "probes/TASK-045-tolerant-native-fields/worker-final-ready-read-implementation/portable.xml",
+      "totals": {
+        "tests": 5432,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "probes/TASK-045-tolerant-native-fields/reviewer-worker-final-ready-read/focused.xml",
+      "totals": {
+        "tests": 67,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "probes/TASK-045-tolerant-native-fields/reviewer-worker-final-ready-read/actual-worker-control.xml",
+      "totals": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "branch": 85.79485371871695
+}

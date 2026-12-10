@@ -1,0 +1,104 @@
+[
+  {
+    "job_id": 148912944378,
+    "name": "Native macOS all five and one shared cycle",
+    "annotations": [
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/neprel/git-harness/blob/8bb2ec05210575b833af8f452c697d4c81fadb47/.github",
+        "start_line": 84,
+        "start_column": null,
+        "end_line": 84,
+        "end_column": null,
+        "annotation_level": "failure",
+        "title": "",
+        "message": "Process completed with exit code 1.",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/neprel/git-harness/blob/8bb2ec05210575b833af8f452c697d4c81fadb47/.github",
+        "start_line": 96,
+        "start_column": null,
+        "end_line": 96,
+        "end_column": null,
+        "annotation_level": "warning",
+        "title": "",
+        "message": "These files were overwritten during the `brew link` step:",
+        "raw_details": ""
+      },
+      {
+        "path": ".github",
+        "blob_href": "https://github.com/neprel/git-harness/blob/8bb2ec05210575b833af8f452c697d4c81fadb47/.github",
+        "start_line": 18,
+        "start_column": null,
+        "end_line": 18,
+        "end_column": null,
+        "annotation_level": "warning",
+        "title": "",
+        "message": "You are using macOS on Intel x86_64.\nWe do not provide support for this platform (as-of September 2026, announced August 2025).\n\nApple have dropped Intel x86_64 support in macOS Golden Gate (27).\nGitHub Actions are dropping macOS Intel x86_64 runners in 2027.\nHomebrew is a non-profit project run entirely by volunteers, not employees.\nIf the biggest companies in the world cannot support macOS Intel x86_64\nany longer, sadly neither can we.\n\nHomebrew no longer builds bottles for this configuration.\nConsider MacPorts, which provides binary packages for this macOS version:\n  https://www.macports.org",
+        "raw_details": ""
+      }
+    ]
+  },
+  {
+    "job_id": 148912944654,
+    "name": "Native versions pi",
+    "annotations": []
+  },
+  {
+    "job_id": 148912944714,
+    "name": "Native versions claude",
+    "annotations": []
+  },
+  {
+    "job_id": 148912944805,
+    "name": "Native Linux all five and one shared cycle",
+    "annotations": []
+  },
+  {
+    "job_id": 148912944817,
+    "name": "Portable ubuntu-latest Python 3.12",
+    "annotations": []
+  },
+  {
+    "job_id": 148912944821,
+    "name": "Native versions codex",
+    "annotations": []
+  },
+  {
+    "job_id": 148912944830,
+    "name": "Portable macos-15-intel Python 3.11",
+    "annotations": []
+  },
+  {
+    "job_id": 148912944834,
+    "name": "Workflow lint",
+    "annotations": []
+  },
+  {
+    "job_id": 148912944872,
+    "name": "Portable ubuntu-latest Python 3.11",
+    "annotations": []
+  },
+  {
+    "job_id": 148912944882,
+    "name": "Portable macos-15-intel Python 3.13",
+    "annotations": []
+  },
+  {
+    "job_id": 148912944934,
+    "name": "Portable ubuntu-latest Python 3.13",
+    "annotations": []
+  },
+  {
+    "job_id": 148912944992,
+    "name": "Portable macos-15-intel Python 3.12",
+    "annotations": []
+  },
+  {
+    "job_id": 148912946230,
+    "name": "Native versions opencode",
+    "annotations": []
+  }
+]

@@ -1,0 +1,169 @@
+{
+  "cases": [
+    {
+      "busy": false,
+      "budget": 1,
+      "elapsed_at_recheck": 1.01,
+      "actual_http_busy": false,
+      "available": null,
+      "status": "unknown",
+      "api_clock": 0.0,
+      "requests": [
+        [
+          "GET",
+          "/api/info"
+        ],
+        [
+          "GET",
+          "/api/session/ses_65cdf1d15b774576a3630b9f57ce35c3"
+        ],
+        [
+          "GET",
+          "/api/session/active"
+        ],
+        [
+          "GET",
+          "/api/info"
+        ]
+      ]
+    },
+    {
+      "busy": false,
+      "budget": 15.0,
+      "elapsed_at_recheck": 1.01,
+      "actual_http_busy": false,
+      "available": false,
+      "status": "offline",
+      "api_clock": 0.0,
+      "requests": [
+        [
+          "GET",
+          "/api/info"
+        ],
+        [
+          "GET",
+          "/api/session/ses_65cdf1d15b774576a3630b9f57ce35c3"
+        ],
+        [
+          "GET",
+          "/api/session/active"
+        ],
+        [
+          "GET",
+          "/api/info"
+        ]
+      ]
+    },
+    {
+      "busy": false,
+      "budget": 15.0,
+      "elapsed_at_recheck": 15.01,
+      "actual_http_busy": false,
+      "available": null,
+      "status": "unknown",
+      "api_clock": 0.0,
+      "requests": [
+        [
+          "GET",
+          "/api/info"
+        ],
+        [
+          "GET",
+          "/api/session/ses_65cdf1d15b774576a3630b9f57ce35c3"
+        ],
+        [
+          "GET",
+          "/api/session/active"
+        ],
+        [
+          "GET",
+          "/api/info"
+        ]
+      ]
+    },
+    {
+      "busy": true,
+      "budget": 1,
+      "elapsed_at_recheck": 1.01,
+      "actual_http_busy": true,
+      "available": null,
+      "status": "unknown",
+      "api_clock": 0.0,
+      "requests": [
+        [
+          "GET",
+          "/api/info"
+        ],
+        [
+          "GET",
+          "/api/session/ses_65cdf1d15b774576a3630b9f57ce35c3"
+        ],
+        [
+          "GET",
+          "/api/session/active"
+        ],
+        [
+          "GET",
+          "/api/info"
+        ]
+      ]
+    },
+    {
+      "busy": true,
+      "budget": 15.0,
+      "elapsed_at_recheck": 1.01,
+      "actual_http_busy": true,
+      "available": true,
+      "status": "busy",
+      "api_clock": 0.0,
+      "requests": [
+        [
+          "GET",
+          "/api/info"
+        ],
+        [
+          "GET",
+          "/api/session/ses_65cdf1d15b774576a3630b9f57ce35c3"
+        ],
+        [
+          "GET",
+          "/api/session/active"
+        ],
+        [
+          "GET",
+          "/api/info"
+        ]
+      ]
+    },
+    {
+      "busy": true,
+      "budget": 15.0,
+      "elapsed_at_recheck": 15.01,
+      "actual_http_busy": true,
+      "available": null,
+      "status": "unknown",
+      "api_clock": 0.0,
+      "requests": [
+        [
+          "GET",
+          "/api/info"
+        ],
+        [
+          "GET",
+          "/api/session/ses_65cdf1d15b774576a3630b9f57ce35c3"
+        ],
+        [
+          "GET",
+          "/api/session/active"
+        ],
+        [
+          "GET",
+          "/api/info"
+        ]
+      ]
+    }
+  ],
+  "native": 0,
+  "real_sleeps": 0,
+  "historical_cause": "UNPROVED"
+}

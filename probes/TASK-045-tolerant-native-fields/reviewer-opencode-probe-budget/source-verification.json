@@ -1,0 +1,40 @@
+{
+  "commit": "3cd4c49da9fddeb6cf674dabdb7ad5d116b8b8b7",
+  "manifest": "bc214adc359f5d8b9a1f120728267435aeed40d3ed17143232ab09c601e77161",
+  "files_git_disk_verified": 439,
+  "exact_paths": [
+    "works/tests/unit/test_opencode_missing.py"
+  ],
+  "other438_unchanged": true,
+  "AST_only_change": "positive ProbeRequest argument1 -> duration(DEFAULTS.timeout)",
+  "LICENSE": "preserved",
+  "XML": [
+    {
+      "path": "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-implementation/portable.xml",
+      "totals": {
+        "tests": 5387,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-implementation/focused.xml",
+      "totals": {
+        "tests": 35,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "path": "probes/TASK-045-tolerant-native-fields/reviewer-opencode-probe-budget/focused.xml",
+      "totals": {
+        "tests": 35,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ]
+}

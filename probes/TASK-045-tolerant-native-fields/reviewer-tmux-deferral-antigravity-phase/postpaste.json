@@ -1,0 +1,22 @@
+{
+  "postpaste_uncertain": true,
+  "cli_invocations": 1,
+  "results": [
+    "uncertain"
+  ],
+  "operations": [
+    "display-message",
+    "list-commands",
+    "load-buffer",
+    "display-message",
+    "paste-buffer",
+    "delete-buffer"
+  ],
+  "expected_input_checks": [
+    null,
+    null,
+    "PAYLOAD"
+  ],
+  "native": 0,
+  "actual_fixture_helper_and_product_transport": true
+}

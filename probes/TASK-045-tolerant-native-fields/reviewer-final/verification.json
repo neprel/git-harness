@@ -1,0 +1,908 @@
+{
+  "review_source": "dd664337deb5e2c4b989b70a84382e50edd8a72d",
+  "tested_head": "11c54ddcad7d333a8e7fdf5306a779f81c0c1388",
+  "manifest_sha256": "13e23829782c63f486f85615be20aeabb19ceb5688866f2119cb60af1c1d6fe3",
+  "git_and_disk_and_tested_head_verified_files": 440,
+  "license_release_preserved": true,
+  "index_empty": true,
+  "dependency": "tasks/close/developer/TASK-044-contract-docs-integration.md",
+  "single_task_path": "tasks/review/reviewer/1/TASK-045-tolerant-native-fields.md",
+  "authorized_done_destination": "tasks/done/developer/TASK-045-tolerant-native-fields.md",
+  "cumulative_source_baseline": "70b6c1df65713230e84943736ad4b8aa6c4a88f5",
+  "cumulative_changed_source_count": 61,
+  "cumulative_changed_source_paths": [
+    ".github/workflows/ci.yml",
+    "works/docs/cli.md",
+    "works/docs/configuration.md",
+    "works/docs/testing.md",
+    "works/scripts/run_native.py",
+    "works/src/git_harness/commands/run.py",
+    "works/src/git_harness/diagnostics.py",
+    "works/src/git_harness/harnesses/antigravity/history.py",
+    "works/src/git_harness/harnesses/antigravity/native.py",
+    "works/src/git_harness/harnesses/antigravity/runtime.py",
+    "works/src/git_harness/harnesses/claude/channel_server.py",
+    "works/src/git_harness/harnesses/claude/history.py",
+    "works/src/git_harness/harnesses/claude/hooks.py",
+    "works/src/git_harness/harnesses/claude/launch.py",
+    "works/src/git_harness/harnesses/codex/api.py",
+    "works/src/git_harness/harnesses/codex/history.py",
+    "works/src/git_harness/harnesses/opencode/api.py",
+    "works/src/git_harness/harnesses/opencode/history.py",
+    "works/src/git_harness/harnesses/pi/history.py",
+    "works/src/git_harness/harnesses/pi/native.py",
+    "works/src/git_harness/processes.py",
+    "works/src/git_harness/session.py",
+    "works/tests/integration/test_interactive_diagnostics.py",
+    "works/tests/integration/test_run_command.py",
+    "works/tests/integration/test_sync_command.py",
+    "works/tests/native/claude/channel_capsule.py",
+    "works/tests/native/claude/channel_controller.py",
+    "works/tests/native/claude/channel_fixture.py",
+    "works/tests/native/claude/controller.py",
+    "works/tests/native/claude/failure_projection.py",
+    "works/tests/native/claude/import_controller.py",
+    "works/tests/native/cycle_controller.py",
+    "works/tests/native/pi/capsule.py",
+    "works/tests/unit/test_antigravity_compaction.py",
+    "works/tests/unit/test_antigravity_history.py",
+    "works/tests/unit/test_antigravity_images.py",
+    "works/tests/unit/test_antigravity_native.py",
+    "works/tests/unit/test_antigravity_terminal.py",
+    "works/tests/unit/test_antigravity_tools.py",
+    "works/tests/unit/test_ci_release.py",
+    "works/tests/unit/test_claude_channel_failure_capture.py",
+    "works/tests/unit/test_claude_channel_failure_frames.py",
+    "works/tests/unit/test_claude_channel_native_suite.py",
+    "works/tests/unit/test_claude_channel_readiness.py",
+    "works/tests/unit/test_claude_configuration.py",
+    "works/tests/unit/test_claude_exit_readiness.py",
+    "works/tests/unit/test_claude_failure_text.py",
+    "works/tests/unit/test_claude_history.py",
+    "works/tests/unit/test_claude_message_capture.py",
+    "works/tests/unit/test_codex_api.py",
+    "works/tests/unit/test_codex_history.py",
+    "works/tests/unit/test_cycle_controller.py",
+    "works/tests/unit/test_diagnostics.py",
+    "works/tests/unit/test_opencode_api.py",
+    "works/tests/unit/test_opencode_history.py",
+    "works/tests/unit/test_opencode_missing.py",
+    "works/tests/unit/test_opencode_origin.py",
+    "works/tests/unit/test_pi_history.py",
+    "works/tests/unit/test_pi_native.py",
+    "works/tests/unit/test_pi_native_suite.py",
+    "works/tests/unit/test_workers.py"
+  ],
+  "all_changed_paths_covered_by_reviewed_scope_inventories": true,
+  "scope_inventories": {
+    "probes/TASK-045-tolerant-native-fields/source-freeze-paths.json": {
+      "schema": "path_to_hash",
+      "sha256": "a02ca07da90a9ebcfd90fccb7eccaf2b8b56cc4c747fac1b08a58390553035fe",
+      "paths": [
+        "works/docs/configuration.md",
+        "works/src/git_harness/harnesses/antigravity/history.py",
+        "works/src/git_harness/harnesses/antigravity/runtime.py",
+        "works/src/git_harness/harnesses/claude/history.py",
+        "works/src/git_harness/harnesses/claude/hooks.py",
+        "works/src/git_harness/harnesses/codex/api.py",
+        "works/src/git_harness/harnesses/codex/history.py",
+        "works/src/git_harness/harnesses/opencode/api.py",
+        "works/src/git_harness/harnesses/opencode/history.py",
+        "works/src/git_harness/harnesses/pi/history.py",
+        "works/src/git_harness/harnesses/pi/native.py",
+        "works/tests/integration/test_sync_command.py",
+        "works/tests/unit/test_antigravity_history.py",
+        "works/tests/unit/test_antigravity_terminal.py",
+        "works/tests/unit/test_claude_configuration.py",
+        "works/tests/unit/test_claude_history.py",
+        "works/tests/unit/test_codex_api.py",
+        "works/tests/unit/test_codex_history.py",
+        "works/tests/unit/test_opencode_api.py",
+        "works/tests/unit/test_opencode_history.py",
+        "works/tests/unit/test_pi_history.py",
+        "works/tests/unit/test_pi_native.py"
+      ]
+    },
+    "probes/TASK-045-tolerant-native-fields/correction-r1/source-freeze-paths.json": {
+      "schema": "path_to_hash",
+      "sha256": "4608a904473b8a9f54856d24390878f1ba62d53b4563efa5f59b120d23c45fcd",
+      "paths": [
+        "works/src/git_harness/harnesses/antigravity/history.py",
+        "works/src/git_harness/harnesses/codex/api.py",
+        "works/src/git_harness/harnesses/codex/history.py",
+        "works/src/git_harness/harnesses/opencode/history.py",
+        "works/src/git_harness/harnesses/pi/history.py",
+        "works/tests/unit/test_antigravity_history.py",
+        "works/tests/unit/test_codex_api.py",
+        "works/tests/unit/test_codex_history.py",
+        "works/tests/unit/test_opencode_history.py",
+        "works/tests/unit/test_pi_history.py"
+      ]
+    },
+    "probes/TASK-045-tolerant-native-fields/correction-r2/source-freeze-paths.json": {
+      "schema": "path_to_hash",
+      "sha256": "e5031775bc0b039494bf5cb650508e6d2f9fa43104568dc1ab4407b46e1521fb",
+      "paths": [
+        "works/src/git_harness/harnesses/antigravity/history.py",
+        "works/tests/unit/test_antigravity_compaction.py",
+        "works/tests/unit/test_antigravity_history.py",
+        "works/tests/unit/test_antigravity_images.py",
+        "works/tests/unit/test_antigravity_tools.py"
+      ]
+    },
+    "probes/TASK-045-tolerant-native-fields/shared-cycle-observation/responder-fix/source-freeze-paths.json": {
+      "schema": "path_to_hash",
+      "sha256": "abcfcdcba392c65705b324cca7589f3175a37b52791b55dca00a2307cae96634",
+      "paths": [
+        "works/tests/native/claude/channel_controller.py",
+        "works/tests/unit/test_claude_channel_native_suite.py"
+      ]
+    },
+    "probes/TASK-045-tolerant-native-fields/diagnostic-file-implementation/source-freeze-paths.json": {
+      "schema": "path_to_hash",
+      "sha256": "85c0554f8e1553b5c65f6b4bffd3050f444db10fe6ae066f8cccf67ee535bff0",
+      "paths": [
+        "works/docs/cli.md",
+        "works/docs/testing.md",
+        "works/src/git_harness/commands/run.py",
+        "works/src/git_harness/diagnostics.py",
+        "works/src/git_harness/harnesses/claude/launch.py",
+        "works/src/git_harness/session.py",
+        "works/tests/integration/test_interactive_diagnostics.py",
+        "works/tests/integration/test_run_command.py",
+        "works/tests/native/pi/capsule.py",
+        "works/tests/unit/test_diagnostics.py",
+        "works/tests/unit/test_pi_native_suite.py"
+      ]
+    },
+    "probes/TASK-045-tolerant-native-fields/hosted-diagnostics-export-implementation/source-freeze-paths.json": {
+      "schema": "paths",
+      "sha256": "fbb3eb60eb6541b4963b8166c7e25daf6152d39ca0d11b58eb93fbe1f65be01a",
+      "paths": [
+        "works/scripts/run_native.py",
+        "works/tests/native/cycle_controller.py",
+        "works/tests/unit/test_ci_release.py",
+        "works/tests/unit/test_cycle_controller.py"
+      ]
+    },
+    "probes/TASK-045-tolerant-native-fields/mac-channels-idempotent-correction/source-freeze-paths.json": {
+      "schema": "paths",
+      "sha256": "cfddf8158954b0527089b0fe97af36c5e7d60d36eeca0b02f8506190860c1ccd",
+      "paths": [
+        "works/scripts/run_native.py",
+        "works/src/git_harness/harnesses/claude/channel_server.py",
+        "works/tests/native/claude/channel_capsule.py",
+        "works/tests/native/claude/channel_fixture.py",
+        "works/tests/native/claude/failure_projection.py",
+        "works/tests/unit/test_claude_channel_failure_capture.py",
+        "works/tests/unit/test_claude_channel_failure_frames.py",
+        "works/tests/unit/test_claude_channel_native_suite.py"
+      ]
+    },
+    "probes/TASK-045-tolerant-native-fields/channel-terminal-readiness-implementation/source-freeze-paths.json": {
+      "schema": "paths",
+      "sha256": "8e5dd4c5635c3bae6e10457c3a1d5d5c0b381138858518767346fec56d45fac0",
+      "paths": [
+        "works/tests/native/claude/channel_controller.py",
+        "works/tests/native/claude/failure_projection.py",
+        "works/tests/unit/test_claude_channel_failure_capture.py",
+        "works/tests/unit/test_claude_channel_readiness.py"
+      ]
+    },
+    "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/source-freeze-paths.json": {
+      "schema": "paths",
+      "sha256": "169ff1537c9958f9b8f0ef43685cb9dc6cfe2a260c9503d68b519f7bc3f319da",
+      "paths": [
+        "works/tests/native/claude/channel_controller.py",
+        "works/tests/native/claude/failure_projection.py",
+        "works/tests/unit/test_claude_channel_readiness.py",
+        "works/tests/unit/test_claude_failure_text.py"
+      ]
+    },
+    "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-implementation/source-freeze-paths.json": {
+      "schema": "paths",
+      "sha256": "02378dde953e2f4b817570572664b02f2f9c053915a685a8553fa6efd9b9596f",
+      "paths": [
+        "works/tests/unit/test_opencode_missing.py"
+      ]
+    },
+    "probes/TASK-045-tolerant-native-fields/opencode-origin-budget-implementation/source-freeze-paths.json": {
+      "schema": "paths",
+      "sha256": "d955f1587d7875a73a140745ac9c0fded273e5cb2a0426b73877b4b6c0b9c7aa",
+      "paths": [
+        "works/tests/unit/test_opencode_origin.py"
+      ]
+    },
+    "probes/TASK-045-tolerant-native-fields/pane-query-diagnostic-implementation/source-freeze-paths.json": {
+      "schema": "paths",
+      "sha256": "7cf35293deaed78e348168257fce774a07e754d7a8a123b805c6c4607d92e4c8",
+      "paths": [
+        "works/tests/native/claude/controller.py",
+        "works/tests/native/claude/failure_projection.py",
+        "works/tests/unit/test_claude_exit_readiness.py",
+        "works/tests/unit/test_claude_failure_text.py"
+      ]
+    },
+    "probes/TASK-045-tolerant-native-fields/channel-state-readiness-implementation/source-freeze-paths.json": {
+      "schema": "paths",
+      "sha256": "fd64963eb4bc598fe94a4b4fa5cd5d3e13548fdbb3bb776c131850e04dd32679",
+      "paths": [
+        "works/tests/native/claude/channel_controller.py",
+        "works/tests/unit/test_claude_channel_readiness.py"
+      ]
+    },
+    "probes/TASK-045-tolerant-native-fields/ci-job-limit-implementation/source-freeze-paths.json": {
+      "schema": "paths",
+      "sha256": "bd39a43ef0eb372e6a235740b5cd13efd80739ba724ca9b9272e386ee1d6ba8f",
+      "paths": [
+        ".github/workflows/ci.yml",
+        "works/docs/testing.md",
+        "works/tests/unit/test_ci_release.py"
+      ]
+    },
+    "probes/TASK-045-tolerant-native-fields/worker-final-ready-read-implementation/source-freeze-paths.json": {
+      "schema": "paths",
+      "sha256": "06d37b245291bc0c8c0e7ebc587021b19cbb99655309716f90793a499c797de2",
+      "paths": [
+        "works/src/git_harness/processes.py",
+        "works/tests/unit/test_workers.py"
+      ]
+    },
+    "probes/TASK-045-tolerant-native-fields/tmux-deferral-antigravity-phase-implementation/source-freeze-paths.json": {
+      "schema": "paths",
+      "sha256": "6bb68e22201bead0a7b4158c07495e328cc2f2b4569389ec85d40662878cd9b3",
+      "paths": [
+        "works/src/git_harness/harnesses/antigravity/native.py",
+        "works/tests/native/claude/controller.py",
+        "works/tests/native/claude/import_controller.py",
+        "works/tests/unit/test_antigravity_native.py",
+        "works/tests/unit/test_claude_message_capture.py"
+      ]
+    },
+    "probes/TASK-045-tolerant-native-fields/first-safe-deferral-implementation/source-freeze-paths.json": {
+      "schema": "paths",
+      "sha256": "ef88ccc9b289a5a61fb61e5e84764c8f986dd65f1404f9d6d02a528b1d30e572",
+      "paths": [
+        "works/tests/native/claude/controller.py",
+        "works/tests/unit/test_claude_message_capture.py"
+      ]
+    },
+    "probes/TASK-045-tolerant-native-fields/post-exit-pane-implementation/source-freeze-paths.json": {
+      "schema": "paths",
+      "sha256": "75faaa0f1bc4f62cd10e2280e37695bcdea9a39ae5087f75769d34eb9bb92076",
+      "paths": [
+        "works/tests/native/claude/controller.py",
+        "works/tests/unit/test_claude_exit_readiness.py"
+      ]
+    }
+  },
+  "links": {
+    "probes/TASK-045-tolerant-native-fields/FINAL-EVIDENCE-DRAFT.md": [
+      {
+        "target": "reviewer-r2-recheck/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-r2-recheck/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "reviewer-responder-fix/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-responder-fix/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "diagnostic-file-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/diagnostic-file-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "reviewer-diagnostic-file/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-diagnostic-file/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "diagnostic-cycle-preparation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/diagnostic-cycle-preparation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "hosted-diagnostics-export-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-diagnostics-export-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "reviewer-mac-channels-idempotent/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-mac-channels-idempotent/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "reviewer-channel-terminal-readiness/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-channel-terminal-readiness/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "timer-start-failure-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/timer-start-failure-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "hosted-review-48301517367/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48301517367/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "hosted-review-48315687286/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48315687286/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "opencode-probe-budget-assessment/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-assessment/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "opencode-probe-budget-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "reviewer-opencode-probe-budget/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-opencode-probe-budget/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "opencode-origin-budget-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/opencode-origin-budget-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "reviewer-opencode-origin-budget/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-opencode-origin-budget/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "hosted-review-48322168854/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48322168854/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "hosted-review-48325459702/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48325459702/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "mac-claude-pane-query-assessment/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/mac-claude-pane-query-assessment/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "pane-query-diagnostic-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/pane-query-diagnostic-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "reviewer-pane-query-diagnostic/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-pane-query-diagnostic/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "hosted-review-48340364959/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48340364959/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "hosted-review-48344634119/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48344634119/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "channel-state-readiness-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/channel-state-readiness-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "reviewer-channel-state-readiness/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-channel-state-readiness/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "hosted-review-48351849688/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48351849688/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "hosted-review-48356036219/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48356036219/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "ci-job-limit-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/ci-job-limit-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "reviewer-ci-job-limit/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-ci-job-limit/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "worker-ready-timeout-assessment/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/worker-ready-timeout-assessment/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "reviewer-worker-ready-boundary/DISPOSITION.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-worker-ready-boundary/DISPOSITION.md",
+        "exists": true
+      },
+      {
+        "target": "worker-final-ready-read-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/worker-final-ready-read-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "reviewer-worker-final-ready-read/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-worker-final-ready-read/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "hosted-review-48367004025/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48367004025/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "linux-imported-prepaste-assessment/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/linux-imported-prepaste-assessment/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "linux-imported-prepaste-assessment/CALLER-PROPOSAL.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/linux-imported-prepaste-assessment/CALLER-PROPOSAL.md",
+        "exists": true
+      },
+      {
+        "target": "antigravity-postspawn-assessment/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/antigravity-postspawn-assessment/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "tmux-deferral-antigravity-phase-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/tmux-deferral-antigravity-phase-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "reviewer-tmux-deferral-antigravity-phase/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-tmux-deferral-antigravity-phase/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "hosted-review-48377027615/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48377027615/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "ci-483770-preinput-followup/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/ci-483770-preinput-followup/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "first-safe-deferral-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/first-safe-deferral-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "reviewer-first-safe-deferral/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-first-safe-deferral/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "hosted-review-48470024655/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48470024655/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "hosted-review-48470024655-attempt2/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48470024655-attempt2/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "post-exit-pane-assessment/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/post-exit-pane-assessment/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "hosted-review-48470024655-attempt2/POSTEXIT-DISPOSITION.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48470024655-attempt2/POSTEXIT-DISPOSITION.md",
+        "exists": true
+      },
+      {
+        "target": "post-exit-pane-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/post-exit-pane-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "reviewer-post-exit-pane/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-post-exit-pane/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "hosted-review-48486085585/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48486085585/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "hosted-review-48486085585-attempt2/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48486085585-attempt2/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "hosted-review-48486085585-attempt3/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48486085585-attempt3/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "hosted-review-48486085585-attempt3/three-run-series.json",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48486085585-attempt3/three-run-series.json",
+        "exists": true
+      }
+    ],
+    "probes/TASK-045-tolerant-native-fields/reviewer-final/PREPARATION.md": [],
+    "task_at_destination": [
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/post-exit-pane-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/post-exit-pane-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-review-48486085585-attempt3/three-run-series.json",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48486085585-attempt3/three-run-series.json",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-review-48486085585-attempt3/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48486085585-attempt3/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-r2-recheck/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-r2-recheck/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/FINAL-EVIDENCE-DRAFT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/FINAL-EVIDENCE-DRAFT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/diagnostic-file-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/diagnostic-file-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-diagnostic-file/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-diagnostic-file/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-diagnostics-export-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-diagnostics-export-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/diagnostic-cycle-preparation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/diagnostic-cycle-preparation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-044-contract-docs-integration/final-regression/PENDING-FIELD-SCOPE.md",
+        "resolved": "probes/TASK-044-contract-docs-integration/final-regression/PENDING-FIELD-SCOPE.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/SCOPE.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/SCOPE.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/REVIEW.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/REVIEW.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-current/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-current/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/correction-r1/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/correction-r1/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/correction-r1/REVIEW.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/correction-r1/REVIEW.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-r1-recheck/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-r1-recheck/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-r2-recheck/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-r2-recheck/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-responder-fix/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-responder-fix/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-core-stderr-boundary/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-core-stderr-boundary/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-diagnostic-file/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-diagnostic-file/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-diagnostic-cycle/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-diagnostic-cycle/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-hosted-diagnostics-export/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-hosted-diagnostics-export/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-review-48248178066/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48248178066/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-mac-channels-idempotent/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-mac-channels-idempotent/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-review-48269945415/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48269945415/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-channel-terminal-readiness/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-channel-terminal-readiness/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-review-48293025631/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48293025631/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-timer-start-failure/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-timer-start-failure/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-review-48301517367/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48301517367/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-review-48315687286/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48315687286/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-opencode-probe-budget/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-opencode-probe-budget/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/opencode-origin-budget-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/opencode-origin-budget-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-opencode-origin-budget/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-opencode-origin-budget/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-review-48322168854/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48322168854/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-review-48325459702/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48325459702/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/pane-query-diagnostic-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/pane-query-diagnostic-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-pane-query-diagnostic/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-pane-query-diagnostic/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-review-48340364959/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48340364959/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/channel-state-readiness-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/channel-state-readiness-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-channel-state-readiness/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-channel-state-readiness/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-review-48344634119/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48344634119/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-review-48351849688/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48351849688/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/ci-job-limit-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/ci-job-limit-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-ci-job-limit/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-ci-job-limit/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-review-48356036219/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48356036219/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/worker-ready-timeout-assessment/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/worker-ready-timeout-assessment/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/worker-ready-timeout-assessment/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/worker-ready-timeout-assessment/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-worker-ready-boundary/DISPOSITION.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-worker-ready-boundary/DISPOSITION.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/worker-final-ready-read-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/worker-final-ready-read-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-worker-final-ready-read/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-worker-final-ready-read/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/linux-imported-prepaste-assessment/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/linux-imported-prepaste-assessment/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/linux-imported-prepaste-assessment/CALLER-PROPOSAL.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/linux-imported-prepaste-assessment/CALLER-PROPOSAL.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-fixture-deferred-readiness/DISPOSITION.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-fixture-deferred-readiness/DISPOSITION.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/antigravity-postspawn-assessment/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/antigravity-postspawn-assessment/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-review-48367004025/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48367004025/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/tmux-deferral-antigravity-phase-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/tmux-deferral-antigravity-phase-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-tmux-deferral-antigravity-phase/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-tmux-deferral-antigravity-phase/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-review-48377027615/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48377027615/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/first-safe-deferral-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/first-safe-deferral-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-first-safe-deferral/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-first-safe-deferral/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-review-48470024655/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48470024655/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-review-48470024655-attempt2/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48470024655-attempt2/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/post-exit-pane-assessment/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/post-exit-pane-assessment/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/post-exit-pane-implementation/RESULTS.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/post-exit-pane-implementation/RESULTS.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/reviewer-post-exit-pane/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/reviewer-post-exit-pane/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-review-48486085585/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48486085585/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-review-48486085585-attempt2/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48486085585-attempt2/ASSESSMENT.md",
+        "exists": true
+      },
+      {
+        "target": "../../../probes/TASK-045-tolerant-native-fields/hosted-review-48486085585-attempt3/ASSESSMENT.md",
+        "resolved": "probes/TASK-045-tolerant-native-fields/hosted-review-48486085585-attempt3/ASSESSMENT.md",
+        "exists": true
+      }
+    ]
+  },
+  "all_links_at_destination_and_final_handoff_resolve": true,
+  "approval_composite_hashes": {
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-003.md": {
+      "revision": "98ce29f4263da1772719ba4b2557a4658ccede91",
+      "sha256": "625a77a28a53f2d4361e47076752db6ff22aed21e7d283eab2fa12039847ed43"
+    },
+    "specs/changes/CHANGE-012-contract-based-harness-support/git-harness/FEATURE-011.md": {
+      "revision": "a4dadda4ccd8bd770907e0a8d2d7ee41d97e94e7",
+      "sha256": "a637c43b8068d4802f702dfc723ad4aea43b208eb5c879f6f12d8d87f465f905"
+    }
+  },
+  "link_note": "Task links resolve at done/developer without rewriting history; temporary review/reviewer/1 depth differs."
+}

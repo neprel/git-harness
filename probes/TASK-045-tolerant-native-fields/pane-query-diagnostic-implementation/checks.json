@@ -1,0 +1,31 @@
+{
+  "focused_passed": 241,
+  "focused_seconds": 0.76,
+  "ruff": "passed;4filesformatted",
+  "paths": [
+    "works/tests/native/claude/controller.py",
+    "works/tests/native/claude/failure_projection.py",
+    "works/tests/unit/test_claude_exit_readiness.py",
+    "works/tests/unit/test_claude_failure_text.py"
+  ],
+  "manifest_sha256": "32874a0dc1dc07626f92751e6b7307537943718a03b98a0aeeb6f00282f95f77",
+  "inventory_sha256": "7cf35293deaed78e348168257fce774a07e754d7a8a123b805c6c4607d92e4c8",
+  "patch_sha256": "37a2f1b2008dfd3793f0243ffc6d22ba10e2b3eb59f88fc5f87a6db2188dc7c0",
+  "product_code_unchanged": true,
+  "index_empty": true,
+  "license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "portable": {
+    "tests": 5398,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.77722946774762,
+    "commit": "local"
+  },
+  "portable_elapsed_seconds": 125.67,
+  "all_439_source_disk_hashes_match": true,
+  "whitespace_check": "passed",
+  "native_collection_only": 18,
+  "ruff_all_files": 345,
+  "requirements": "passed"
+}

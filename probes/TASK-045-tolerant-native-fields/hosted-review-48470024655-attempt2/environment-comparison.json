@@ -1,0 +1,35 @@
+{
+  "client_pin_and_node_all16_comparable_records_unchanged": true,
+  "homebrew_tmux_installation_changed": [
+    {
+      "attempt": 1,
+      "log": "probes/TASK-045-tolerant-native-fields/hosted-review-48470024655/official-logs/5_Native macOS all five and one shared cycle.txt",
+      "sha256": "c2bd99b9980082aa36d21903f470dd0d07ed2d6f672d1f0b858f4912a6b73052",
+      "homebrew_installed_tmux_version": "3.7c",
+      "evidence": [
+        {
+          "line": 321,
+          "text": "2026-12-10T04:12:43.2203210Z \u2714\ufe0e Bottle Manifest tmux (3.7c)"
+        },
+        {
+          "line": 358,
+          "text": "2026-12-10T04:12:51.5276520Z \ud83c\udf7a  /usr/local/Cellar/tmux/3.7c: 9 files, 1.4MB"
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "log": "probes/TASK-045-tolerant-native-fields/hosted-review-48470024655-attempt2/official-logs/12_Native macOS all five and one shared cycle.txt",
+      "sha256": "2f37a6af94a3f05d9e688a4c46ba8d4723b91101241dec9d5a74ed771b8992b0",
+      "homebrew_installed_tmux_version": "3.8",
+      "evidence": [
+        {
+          "line": 421,
+          "text": "2026-12-10T05:37:38.2208110Z \ud83c\udf7a  /usr/local/Cellar/tmux/3.8: 9 files, 1.6MB, built in 50 seconds"
+        }
+      ]
+    }
+  ],
+  "causality": "NOT proved; no direct installed-version controlled comparison performed",
+  "failure_classification": "actual2Claude fixture ValueErrors after exit; preparation successful; warnings not established as failure causes"
+}

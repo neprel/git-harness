@@ -1,0 +1,85 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 37184bdb..2f5351dc 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -27,7 +27,6 @@
+     "portable": {
+       "name": "Portable ${{ matrix.os }} Python ${{ matrix.python }}",
+       "runs-on": "${{ matrix.os }}",
+-      "timeout-minutes": 15,
+       "strategy": {
+         "fail-fast": false,
+         "matrix": {
+@@ -94,7 +93,6 @@
+     },
+     "workflow-lint": {
+       "runs-on": "ubuntu-latest",
+-      "timeout-minutes": 5,
+       "steps": [
+         {
+           "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+@@ -122,7 +120,6 @@
+     "native-versions": {
+       "name": "Native versions ${{ matrix.client }}",
+       "runs-on": "ubuntu-latest",
+-      "timeout-minutes": 15,
+       "strategy": {
+         "fail-fast": false,
+         "matrix": {
+@@ -178,7 +175,6 @@
+     "native-linux": {
+       "name": "Native Linux all five and one shared cycle",
+       "runs-on": "ubuntu-24.04-arm",
+-      "timeout-minutes": 110,
+       "steps": [
+         {
+           "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+@@ -223,7 +219,6 @@
+     "native-macos": {
+       "name": "Native macOS all five and one shared cycle",
+       "runs-on": "macos-15-intel",
+-      "timeout-minutes": 110,
+       "steps": [
+         {
+           "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+diff --git a/works/docs/testing.md b/works/docs/testing.md
+index a9688c6c..5d815cc7 100644
+--- a/works/docs/testing.md
++++ b/works/docs/testing.md
+@@ -482,7 +482,8 @@ retained while remaining cases run, and the job fails overall. Missing required
+ prerequisites/skips fail. Private Native state/raw transcripts are not uploaded;
+ optional bounded diagnostics contain only controlled synthetic fixture views.
+ 
+-Both Native jobs retain their overall110-minute CI hang watchdog. Functional
++CI jobs use the standard GitHub Actions job execution limit without shorter
++project-specific caps. Functional
+ fixtures await required readiness, input echo, completion and normal lifecycle
+ states without additional per-step, CLI-wrapper or aggregate expiry layers.
+ Polling intervals only yield between observations. Product CLI/runtime deadlines
+diff --git a/works/tests/unit/test_ci_release.py b/works/tests/unit/test_ci_release.py
+index 464e85ad..51b104dd 100644
+--- a/works/tests/unit/test_ci_release.py
++++ b/works/tests/unit/test_ci_release.py
+@@ -389,7 +389,10 @@ def test_workflow_permissions_matrix_and_artifact_handoff_are_enforced():
+         for job_name, job in workflow["jobs"].items():
+             if "uses" in job:
+                 continue
+-            assert job["timeout-minutes"] > 0
++            if name == "ci":
++                assert "timeout-minutes" not in job
++            else:
++                assert job["timeout-minutes"] > 0
+             for step in job["steps"]:
+                 if "uses" in step:
+                     _, _, sha = step["uses"].partition("@")
+@@ -483,8 +486,8 @@ def test_both_native_jobs_keep_required_selection_and_finite_aggregate_budget():
+     artifact = mac["steps"][-1]["with"]
+     assert artifact["path"] == "works/reports/macos-native-acceptance-*.json"
+     assert artifact["if-no-files-found"] == "error"
+-    assert mac["timeout-minutes"] == 110
+-    assert workflow["jobs"]["native-linux"]["timeout-minutes"] == 110
++    assert "timeout-minutes" not in mac
++    assert "timeout-minutes" not in workflow["jobs"]["native-linux"]
+     linux_build = [
+         step["run"] for step in workflow["jobs"]["native-linux"]["steps"] if "run" in step
+     ][0]

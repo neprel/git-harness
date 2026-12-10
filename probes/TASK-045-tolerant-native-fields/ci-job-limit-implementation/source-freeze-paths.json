@@ -1,0 +1,5 @@
+[
+  ".github/workflows/ci.yml",
+  "works/docs/testing.md",
+  "works/tests/unit/test_ci_release.py"
+]

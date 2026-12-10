@@ -1,0 +1,153 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/neprel/W/Dev/N/git-harness/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 167 items
+
+tests/unit/test_claude_exit_readiness.py ............................... [ 18%]
+............FF............                                               [ 34%]
+tests/unit/test_claude_message_capture.py .............................. [ 52%]
+................                                                         [ 61%]
+tests/unit/test_claude_native_gate.py ................                   [ 71%]
+tests/unit/test_claude_targeted_failure.py ............................. [ 88%]
+...................                                                      [100%]
+
+=================================== FAILURES ===================================
+____ test_both_actual_dead_zero_rows_reach_original_exit_gate[import-35939] ____
+
+post_exit_case = (namespace(client=None, phase='import', started=0, state={'failure_observation': {'pane_query': {'fields': ['', '1', '...5939', '']], tracked=[], metadata=[], commands=['/exit'], sleeps=[0.15], guards=[1], closed=[]), {999: 1.25, 456: 2.5})
+phase = 'import', server = '35939'
+
+    @pytest.mark.parametrize("phase,server", [("import", "35939"), ("fresh", "27546")])
+    def test_both_actual_dead_zero_rows_reach_original_exit_gate(post_exit_case, phase, server):
+        case, seen, known = post_exit_case
+        case.phase = phase
+        actual = ["", "1", "0", "0", "39", "120", "40", server, ""]
+        seen.rows.append(actual)
+>       controller.Scenario.exit(case)
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_exit_readiness.py:263: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/tests/native/claude/controller.py:1058: in exit
+    row = self.screen(after_exit=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_exit_readiness.py:247: in <lambda>
+    case.screen = lambda *, after_exit=False: controller.Scenario.screen(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = namespace(client=None, phase='import', started=0, state={'failure_observation': {'pane_query': {'fields': ['', '1', '0...on post_exit_case.<locals>.<lambda> at 0x107bea520>, screen=<function post_exit_case.<locals>.<lambda> at 0x107bea5c0>)
+after_exit = True
+
+    def screen(self, *, after_exit=False):
+        if self.client is not None:
+            self.client.pump()
+        query = self.tmux(
+            "display-message",
+            "-p",
+            "-t",
+            "%0",
+            "#{pane_pid}\t#{pane_dead}\t#{pane_dead_status}\t#{cursor_x}\t#{cursor_y}\t#{pane_width}\t#{pane_height}\t#{pid}\t#{pane_dead_signal}",
+        )
+        assert len(query) <= 512, "malformed pane query"
+        fields = query.rstrip("\n").split("\t")
+        assert len(fields) == 9, "missing pane query fields"
+        row = {
+            "phase": self.phase,
+            "elapsed": time.monotonic() - self.started,
+            "fields": fields,
+            "query_stdout": query,
+            "text": self.tmux("capture-pane", "-p", "-t", "%0"),
+        }
+        with suppress(Exception):
+            caller = sys._getframe(1)
+            observe(
+                self.state,
+                pane_query={
+                    "fields": fields,
+                    "query_stdout": query,
+                    "caller_file": Path(caller.f_code.co_filename).name,
+                    "caller_line": caller.f_lineno,
+                },
+            )
+        with (self.output / "owned-screens.jsonl").open("a") as stream:
+            stream.write(json.dumps(row) + "\n")
+        ended_without_pid = after_exit and fields[0] == "" and fields[1] == "1"
+        if ended_without_pid:
+            server = int(fields[7])
+>           assert server in self.known, "post-exit tmux server is unverified"
+                   ^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: post-exit tmux server is unverified
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/native/claude/controller.py:467: AssertionError
+____ test_both_actual_dead_zero_rows_reach_original_exit_gate[fresh-27546] _____
+
+post_exit_case = (namespace(client=None, phase='fresh', started=0, state={'failure_observation': {'pane_query': {'fields': ['', '1', '0...7546', '']], tracked=[], metadata=[], commands=['/exit'], sleeps=[0.15], guards=[1], closed=[]), {999: 1.25, 456: 2.5})
+phase = 'fresh', server = '27546'
+
+    @pytest.mark.parametrize("phase,server", [("import", "35939"), ("fresh", "27546")])
+    def test_both_actual_dead_zero_rows_reach_original_exit_gate(post_exit_case, phase, server):
+        case, seen, known = post_exit_case
+        case.phase = phase
+        actual = ["", "1", "0", "0", "39", "120", "40", server, ""]
+        seen.rows.append(actual)
+>       controller.Scenario.exit(case)
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_exit_readiness.py:263: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/tests/native/claude/controller.py:1058: in exit
+    row = self.screen(after_exit=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_exit_readiness.py:247: in <lambda>
+    case.screen = lambda *, after_exit=False: controller.Scenario.screen(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = namespace(client=None, phase='fresh', started=0, state={'failure_observation': {'pane_query': {'fields': ['', '1', '0'...on post_exit_case.<locals>.<lambda> at 0x107c0c680>, screen=<function post_exit_case.<locals>.<lambda> at 0x107c0c5e0>)
+after_exit = True
+
+    def screen(self, *, after_exit=False):
+        if self.client is not None:
+            self.client.pump()
+        query = self.tmux(
+            "display-message",
+            "-p",
+            "-t",
+            "%0",
+            "#{pane_pid}\t#{pane_dead}\t#{pane_dead_status}\t#{cursor_x}\t#{cursor_y}\t#{pane_width}\t#{pane_height}\t#{pid}\t#{pane_dead_signal}",
+        )
+        assert len(query) <= 512, "malformed pane query"
+        fields = query.rstrip("\n").split("\t")
+        assert len(fields) == 9, "missing pane query fields"
+        row = {
+            "phase": self.phase,
+            "elapsed": time.monotonic() - self.started,
+            "fields": fields,
+            "query_stdout": query,
+            "text": self.tmux("capture-pane", "-p", "-t", "%0"),
+        }
+        with suppress(Exception):
+            caller = sys._getframe(1)
+            observe(
+                self.state,
+                pane_query={
+                    "fields": fields,
+                    "query_stdout": query,
+                    "caller_file": Path(caller.f_code.co_filename).name,
+                    "caller_line": caller.f_lineno,
+                },
+            )
+        with (self.output / "owned-screens.jsonl").open("a") as stream:
+            stream.write(json.dumps(row) + "\n")
+        ended_without_pid = after_exit and fields[0] == "" and fields[1] == "1"
+        if ended_without_pid:
+            server = int(fields[7])
+>           assert server in self.known, "post-exit tmux server is unverified"
+                   ^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: post-exit tmux server is unverified
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/native/claude/controller.py:467: AssertionError
+- generated xml file: /Users/neprel/W/Dev/N/git-harness/probes/TASK-045-tolerant-native-fields/post-exit-pane-implementation/focused.xml -
+=========================== short test summary info ============================
+FAILED tests/unit/test_claude_exit_readiness.py::test_both_actual_dead_zero_rows_reach_original_exit_gate[import-35939]
+FAILED tests/unit/test_claude_exit_readiness.py::test_both_actual_dead_zero_rows_reach_original_exit_gate[fresh-27546]
+======================== 2 failed, 165 passed in 0.83s =========================

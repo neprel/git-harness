@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/neprel/W/Dev/N/git-harness/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 4 items
+
+. .E                                                                     [ 50%]
+tests/unit/test_tmux.py ..                                               [100%]
+
+==================================== ERRORS ====================================
+_ ERROR at setup of test_noncomposer_render_difference_is_stricter_than_exact_composer _
+file /Users/neprel/W/Dev/N/git-harness/probes/TASK-045-tolerant-native-fields/linux-imported-prepaste-assessment/control.py, line 27
+  def test_noncomposer_render_difference_is_stricter_than_exact_composer(view):
+file /Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_observation.py, line 24
+  @pytest.fixture
+  def view(workspace, monkeypatch, fake_clock):
+E       fixture 'fake_clock' not found
+>       available fixtures: cache, capfd, capfdbinary, caplog, capsys, capsysbinary, capteesys, cov, doctest_namespace, isolated_environment, monkeypatch, no_cover, pytestconfig, record_property, record_testsuite_property, record_xml_attribute, recwarn, subtests, tmp_path, tmp_path_factory, tmpdir, tmpdir_factory, transport, view, workspace
+>       use 'pytest --fixtures [testpath]' for help on them.
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_claude_observation.py:24
+- generated xml file: /Users/neprel/W/Dev/N/git-harness/probes/TASK-045-tolerant-native-fields/linux-imported-prepaste-assessment/controls.xml -
+=========================== short test summary info ============================
+ERROR ::test_noncomposer_render_difference_is_stricter_than_exact_composer
+========================== 3 passed, 1 error in 9.13s ==========================

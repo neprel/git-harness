@@ -1,0 +1,28 @@
+{
+  "portable": {
+    "tests": 5464,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.8048608665023,
+    "commit": "local"
+  },
+  "portable_seconds": 132.15,
+  "total_coverage_percent": 91.01,
+  "focused_passed": 182,
+  "focused_seconds": 1.35,
+  "source_files": 440,
+  "all_frozen_disk_hashes_match": true,
+  "other435_source_files_and_ci_unchanged": true,
+  "manifest_sha256": "33fbcb551d88998669be1d23fcc2c91b96a11920e4ca319f9e021d44873520a2",
+  "inventory_sha256": "6bb68e22201bead0a7b4158c07495e328cc2f2b4569389ec85d40662878cd9b3",
+  "patch_sha256": "b29fd5c47f002274ca9f02c18d1955f3fd106697246b7a8654a17cfdc4e1435b",
+  "ast_scope": "existing unit defs/assertions, Claude negatives, product tmux/composer guards unchanged; Agy Popenargs/mainIO body unchanged; knownerror completion reset/phase+cleanup only",
+  "ruff": "passed345formatted",
+  "requirements": "passed",
+  "native_collection_only": 18,
+  "whitespace": "passed",
+  "release_unchanged": true,
+  "index_empty": true,
+  "license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}

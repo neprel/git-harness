@@ -1,0 +1,18 @@
+{
+  "job": 148489435210,
+  "API_conclusion": "cancelled",
+  "official_annotation": "The job has exceeded the maximum execution time of 15m0s",
+  "source_workflow_timeout_minutes": 15,
+  "portable_tests": "5420 passed,18 Native deselected,77warnings/705.11s",
+  "build_step_API": "cancelled",
+  "build_log_before_cancellation": {
+    "artifacts": [
+      "git_harness-1.0.0-py3-none-any.whl",
+      "git_harness-1.0.0.tar.gz"
+    ],
+    "checks": 29,
+    "result": "passed"
+  },
+  "qualification": "29-check pass line does not change cancelled job/step outcome; no full green repeat",
+  "underlying_slow_execution_cause": "UNPROVED"
+}

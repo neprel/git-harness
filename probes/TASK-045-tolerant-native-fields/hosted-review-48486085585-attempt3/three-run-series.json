@@ -1,0 +1,47 @@
+[
+  {
+    "attempt": 1,
+    "head": "11c54ddcad7d333a8e7fdf5306a779f81c0c1388",
+    "source": "dd664337deb5e2c4b989b70a84382e50edd8a72d",
+    "manifest": "13e23829782c63f486f85615be20aeabb19ceb5688866f2119cb60af1c1d6fe3",
+    "status": "completed/success",
+    "jobs": 13,
+    "bundles": 12,
+    "reports": 22,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "source_final_api_sha256": "e3bf73c9f77f4aa73981590b7a45d168e361b6115832c09a0f54f56b22737fdf",
+    "source_evidence_sha256": "177289538b5de800e14022941cfb9c4d15665aa9cc57ecca46b1cc790817af46"
+  },
+  {
+    "attempt": 2,
+    "head": "11c54ddcad7d333a8e7fdf5306a779f81c0c1388",
+    "source": "dd664337deb5e2c4b989b70a84382e50edd8a72d",
+    "manifest": "13e23829782c63f486f85615be20aeabb19ceb5688866f2119cb60af1c1d6fe3",
+    "status": "completed/success",
+    "jobs": 13,
+    "bundles": 12,
+    "reports": 22,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "source_final_api_sha256": "f5312b30ca59ff01507394ad92df52bb64a9c4283d4bef784da7d9fe3894dff3",
+    "source_evidence_sha256": "0e7b2577812830b8f521b65ba2817aaaa325b5bc47fd46a86ff0ffd87fcf8959"
+  },
+  {
+    "attempt": 3,
+    "head": "11c54ddcad7d333a8e7fdf5306a779f81c0c1388",
+    "source": "dd664337deb5e2c4b989b70a84382e50edd8a72d",
+    "manifest": "13e23829782c63f486f85615be20aeabb19ceb5688866f2119cb60af1c1d6fe3",
+    "status": "completed/success",
+    "jobs": 13,
+    "bundles": 12,
+    "reports": 22,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "source_final_api_sha256": "f419bad9bfd664fd277e532c9fa1d7e28e543e5a3205cde984438c1e24fce21e",
+    "source_evidence_sha256": "92de888e6e725e313447273a106369bfc0ffc34a750dcffef34b0b9dbf5c8dfe"
+  }
+]

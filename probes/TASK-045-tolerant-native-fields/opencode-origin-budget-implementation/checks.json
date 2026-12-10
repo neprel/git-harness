@@ -1,0 +1,23 @@
+{
+  "portable": {
+    "tests": 5387,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.77722946774762,
+    "commit": "local"
+  },
+  "portable_elapsed_seconds": 130.19,
+  "focused_passed": 82,
+  "focused_elapsed_seconds": 10.04,
+  "native_collection_only": 18,
+  "ruff": "passed;345 files formatted",
+  "requirements": "passed",
+  "source_manifest_sha256": "b9f8e499c6fab977ed1b51b626cbf75fae59244bed7c6275efc2afe4cc696665",
+  "inventory_sha256": "d955f1587d7875a73a140745ac9c0fded273e5cb2a0426b73877b4b6c0b9c7aa",
+  "patch_sha256": "e4645807b9b17ef5b195deb571a81278cf4243fdfb40b4a989dd4eee159e2606",
+  "source_files": 439,
+  "all_source_disk_hashes_match": true,
+  "index_empty": true,
+  "license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}

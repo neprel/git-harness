@@ -1,0 +1,14 @@
+{
+  "commit": "b82f0e48a2da19b6c93d5bb0e41db7cb5d5673f9",
+  "paths": [
+    ".github/workflows/ci.yml",
+    "works/docs/testing.md",
+    "works/tests/unit/test_ci_release.py"
+  ],
+  "all_439_works_plus_ci_commit_and_disk_match_tested_manifest": true,
+  "manifest_sha256": "a3ba496d0c054b94c9f2c57b08aeb255788e87098382765528a5520679b70fb2",
+  "release_unchanged": true,
+  "index_empty": true,
+  "license_preserved": true,
+  "window": "RELEASED"
+}

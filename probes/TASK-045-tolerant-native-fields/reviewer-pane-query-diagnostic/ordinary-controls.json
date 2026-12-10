@@ -1,0 +1,82 @@
+{
+  "cases": [
+    {
+      "invalid_pid_control": 0,
+      "original_ValueError": true,
+      "old_identity": 999,
+      "track_calls": 0,
+      "input_calls": 0,
+      "private_row_saved_before_error": true,
+      "private_directory_deleted_before_projection": true,
+      "closed_pane_query": {
+        "fields": [
+          "",
+          "0",
+          "",
+          "2",
+          "37",
+          "120",
+          "40",
+          "456",
+          ""
+        ],
+        "query_stdout": "\t0\t\t2\t37\t120\t40\t456\t\n",
+        "caller_file": "controller.py",
+        "caller_line": 871
+      }
+    },
+    {
+      "invalid_pid_control": 1,
+      "original_ValueError": true,
+      "old_identity": 999,
+      "track_calls": 0,
+      "input_calls": 0,
+      "private_row_saved_before_error": true,
+      "private_directory_deleted_before_projection": true,
+      "closed_pane_query": {
+        "fields": [
+          null,
+          "0",
+          "",
+          "2",
+          "37",
+          "120",
+          "40",
+          "456",
+          ""
+        ],
+        "query_stdout": null,
+        "caller_file": "controller.py",
+        "caller_line": 871
+      }
+    },
+    {
+      "invalid_pid_control": 2,
+      "original_ValueError": true,
+      "old_identity": 999,
+      "track_calls": 0,
+      "input_calls": 0,
+      "private_row_saved_before_error": true,
+      "private_directory_deleted_before_projection": true,
+      "closed_pane_query": {
+        "fields": [
+          null,
+          "0",
+          "",
+          "2",
+          "37",
+          "120",
+          "40",
+          "456",
+          ""
+        ],
+        "query_stdout": null,
+        "caller_file": "controller.py",
+        "caller_line": 871
+      }
+    }
+  ],
+  "actual_calls": "Scenario.onboard -> Scenario.screen -> record_failure -> run_native.emit_claude_failure_facts",
+  "native": 0,
+  "historical_bad_field_and_caller": "UNPROVED"
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "case": "claude-imported",
+    "original_fields": [
+      "",
+      "1",
+      "0",
+      "0",
+      "39",
+      "120",
+      "40",
+      "35939",
+      ""
+    ],
+    "original_query_preserved": true,
+    "current_screen_raises_ValueError_before_identity_adoption": true,
+    "prior_pane_and_tracking_unchanged": true,
+    "unchanged_normal_exit_ready_accepts_recorded_dead1_status0_no_signal": true,
+    "missing_status_pending": true,
+    "negative_outcomes_rejected": [
+      "nonzero",
+      "signal",
+      "invalid_dead",
+      "live_with_status"
+    ],
+    "native_invocations": 0
+  },
+  {
+    "case": "claude-ordinary",
+    "original_fields": [
+      "",
+      "1",
+      "0",
+      "0",
+      "39",
+      "120",
+      "40",
+      "27546",
+      ""
+    ],
+    "original_query_preserved": true,
+    "current_screen_raises_ValueError_before_identity_adoption": true,
+    "prior_pane_and_tracking_unchanged": true,
+    "unchanged_normal_exit_ready_accepts_recorded_dead1_status0_no_signal": true,
+    "missing_status_pending": true,
+    "negative_outcomes_rejected": [
+      "nonzero",
+      "signal",
+      "invalid_dead",
+      "live_with_status"
+    ],
+    "native_invocations": 0
+  }
+]

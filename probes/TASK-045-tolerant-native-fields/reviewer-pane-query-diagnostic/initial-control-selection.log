@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<stdin>", line 17, in <module>
+  File "/Users/neprel/W/Dev/N/git-harness/works/tests/native/claude/controller.py", line 871, in onboard
+    row = self.screen()
+  File "/Users/neprel/W/Dev/N/git-harness/works/tests/native/claude/controller.py", line 479, in screen
+    self.capture_metadata(time.monotonic() + 0.5)
+    ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'types.SimpleNamespace' object has no attribute 'capture_metadata'

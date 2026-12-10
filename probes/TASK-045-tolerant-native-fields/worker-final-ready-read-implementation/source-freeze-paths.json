@@ -1,0 +1,4 @@
+[
+  "works/src/git_harness/processes.py",
+  "works/tests/unit/test_workers.py"
+]

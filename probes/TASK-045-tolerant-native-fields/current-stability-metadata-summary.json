@@ -1,0 +1,238 @@
+{
+  "amendment": "Manager-requested bounded delta only: add reviewer-fixture-deferred-readiness/DISPOSITION.md and refresh reviewer-final/ASSESSMENT.md + evidence-hashes.json. All other 1058 entry values unchanged. Original source verification is the prior inventory snapshot; TASK-046 independently authorizes four version/documentation changes after that snapshot. No packet rebuild.",
+  "bytes": 31558743,
+  "excluded": {
+    "duplicate-official-log-archive": {
+      "bytes": 2403823,
+      "paths": 6
+    },
+    "duplicate-official-step-logs": {
+      "bytes": 4510672,
+      "paths": 742
+    },
+    "outside-linked-evidence": {
+      "bytes": 17060473,
+      "paths": 1034
+    },
+    "private-acquisition-cache-context": {
+      "bytes": 167497,
+      "paths": 11
+    },
+    "private-acquisition-context-outside-packet": {
+      "bytes": 4598274,
+      "paths": 446
+    },
+    "repetitive-watch-progress": {
+      "bytes": 14785078,
+      "paths": 15
+    }
+  },
+  "exclusion_policy": "Exclude acquisition/image contexts, cache/client/private profile/auth inputs, owner overlays, product/workflow/spec edits, unrelated pending records, prior inventory drafts, inventory+summary self-reference. Repetitive watch progress and duplicate official archive/step logs stay unchanged locally; final watch receipts/observer and final APIs remain included. Original artifact ZIPs contain only sanitized JSON reports; extracted reports retained too. Original combined official job logs retained where present. Earlier raw evidence already committed is not re-inventoried. Manager-owned applied specs/archive metadata need a separate exact window.",
+  "groups": {
+    "antigravity-postspawn-assessment": {
+      "bytes": 7643,
+      "paths": 6
+    },
+    "channel-state-readiness-implementation": {
+      "bytes": 2160219,
+      "paths": 16
+    },
+    "ci-483770-preinput-followup": {
+      "bytes": 5594,
+      "paths": 5
+    },
+    "ci-job-limit-implementation": {
+      "bytes": 84437,
+      "paths": 13
+    },
+    "first-safe-deferral-implementation": {
+      "bytes": 2183121,
+      "paths": 18
+    },
+    "hosted-review-48301517367": {
+      "bytes": 224551,
+      "paths": 32
+    },
+    "hosted-review-48315687286": {
+      "bytes": 443816,
+      "paths": 41
+    },
+    "hosted-review-48322168854": {
+      "bytes": 303694,
+      "paths": 35
+    },
+    "hosted-review-48325459702": {
+      "bytes": 1014423,
+      "paths": 45
+    },
+    "hosted-review-48340364959": {
+      "bytes": 306281,
+      "paths": 36
+    },
+    "hosted-review-48344634119": {
+      "bytes": 373912,
+      "paths": 39
+    },
+    "hosted-review-48351849688": {
+      "bytes": 307294,
+      "paths": 36
+    },
+    "hosted-review-48356036219": {
+      "bytes": 498237,
+      "paths": 44
+    },
+    "hosted-review-48367004025": {
+      "bytes": 394120,
+      "paths": 41
+    },
+    "hosted-review-48377027615": {
+      "bytes": 1086090,
+      "paths": 60
+    },
+    "hosted-review-48470024655": {
+      "bytes": 1161542,
+      "paths": 62
+    },
+    "hosted-review-48470024655-attempt2": {
+      "bytes": 1265136,
+      "paths": 79
+    },
+    "hosted-review-48486085585": {
+      "bytes": 1215629,
+      "paths": 72
+    },
+    "hosted-review-48486085585-attempt2": {
+      "bytes": 1218148,
+      "paths": 71
+    },
+    "hosted-review-48486085585-attempt3": {
+      "bytes": 1224241,
+      "paths": 72
+    },
+    "linux-imported-prepaste-assessment": {
+      "bytes": 20493,
+      "paths": 9
+    },
+    "mac-claude-pane-query-assessment": {
+      "bytes": 4263,
+      "paths": 2
+    },
+    "opencode-origin-budget-implementation": {
+      "bytes": 2172000,
+      "paths": 20
+    },
+    "opencode-probe-budget-assessment": {
+      "bytes": 7021,
+      "paths": 3
+    },
+    "opencode-probe-budget-implementation": {
+      "bytes": 2157978,
+      "paths": 19
+    },
+    "pane-query-diagnostic-implementation": {
+      "bytes": 2198887,
+      "paths": 17
+    },
+    "post-exit-pane-assessment": {
+      "bytes": 7771,
+      "paths": 6
+    },
+    "post-exit-pane-implementation": {
+      "bytes": 2275241,
+      "paths": 22
+    },
+    "probes/TASK-045-tolerant-native-fields/CURRENT.md": {
+      "bytes": 9610,
+      "paths": 1
+    },
+    "probes/TASK-045-tolerant-native-fields/FINAL-EVIDENCE-DRAFT.md": {
+      "bytes": 13280,
+      "paths": 1
+    },
+    "reviewer-channel-state-readiness": {
+      "bytes": 41578,
+      "paths": 5
+    },
+    "reviewer-ci-job-limit": {
+      "bytes": 54110,
+      "paths": 6
+    },
+    "reviewer-final": {
+      "bytes": 98321,
+      "paths": 10
+    },
+    "reviewer-first-safe-deferral": {
+      "bytes": 19233,
+      "paths": 6
+    },
+    "reviewer-fixture-deferred-readiness": {
+      "bytes": 4176,
+      "paths": 1
+    },
+    "reviewer-opencode-origin-budget": {
+      "bytes": 9109,
+      "paths": 4
+    },
+    "reviewer-opencode-probe-budget": {
+      "bytes": 10375,
+      "paths": 6
+    },
+    "reviewer-pane-query-diagnostic": {
+      "bytes": 28136,
+      "paths": 8
+    },
+    "reviewer-post-exit-pane": {
+      "bytes": 27043,
+      "paths": 6
+    },
+    "reviewer-tmux-deferral-antigravity-phase": {
+      "bytes": 30214,
+      "paths": 9
+    },
+    "reviewer-worker-final-ready-read": {
+      "bytes": 23228,
+      "paths": 10
+    },
+    "reviewer-worker-ready-boundary": {
+      "bytes": 23415,
+      "paths": 9
+    },
+    "tasks/close/developer/TASK-045-tolerant-native-fields.md": {
+      "bytes": 234160,
+      "paths": 1
+    },
+    "tmux-deferral-antigravity-phase-implementation": {
+      "bytes": 4422179,
+      "paths": 29
+    },
+    "worker-final-ready-read-implementation": {
+      "bytes": 2161846,
+      "paths": 17
+    },
+    "worker-ready-timeout-assessment": {
+      "bytes": 26948,
+      "paths": 11
+    }
+  },
+  "included": "Pending original review/implementation/assessment/hosted evidence in the groups explicitly linked by FINAL-EVIDENCE-DRAFT plus reviewer-final including independent postapplication verification; CURRENT, FINAL handoff and final closed task snapshots. Only untracked/modified probe records; already committed unchanged evidence remains in Git. Raw XML/coverage/log/patch/JSON formats retained; prefinal/red cases remain distinguishable.",
+  "inventory_sha256": "a68e48dcf617c55ba3711bb7f6e191b6e89121bd5cf0756e0e96d48a4432d9d4",
+  "limitations": "TASK-045 manager-closed and independent postapplication no-blocker verdict recorded. Three final full attempts are stability evidence, not new coverage. No inferred historical caught exception/timer admission/guard cause, no tmux3.8 causality, no positive branch telemetry, no atomic live-log completeness. Snapshot must be revalidated before any exact manager index window. No new tests/Native/client process/CI/watch/staging/commit/push/release/install/publication authorization; excluded originals preserved unchanged.",
+  "original_artifact_zip_archives": 71,
+  "original_zip_json_members": 131,
+  "paths": 1061,
+  "privacy": {
+    "credential_pattern_scan_matches": 0,
+    "scope": "Selected plaintext plus JSON members of retained original artifact ZIPs; private acquisition/context inputs excluded by path policy. Checked private-key headers and recognizable GitHub/OpenAI token patterns; not a comprehensive secret detector or public disclosure approval. Standard hosted logs may retain public runner/checkout/client provenance and masked placeholders."
+  },
+  "snapshot_utc": "2026-12-10T07:45:05.066827+00:00",
+  "source_commit": "dd664337deb5e2c4b989b70a84382e50edd8a72d",
+  "source_manifest_sha256": "13e23829782c63f486f85615be20aeabb19ceb5688866f2119cb60af1c1d6fe3",
+  "state": "bounded-uncommitted-evidence-inventory-for-manager-review-no-staging-authority",
+  "tested_head": "11c54ddcad7d333a8e7fdf5306a779f81c0c1388",
+  "verification": {
+    "index_empty": true,
+    "only_two_inventory_metadata_files_written": true,
+    "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+    "source_files_unchanged": 440
+  }
+}

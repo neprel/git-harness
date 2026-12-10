@@ -1,0 +1,32 @@
+{
+  "cli_status": {
+    "present": false,
+    "value": null
+  },
+  "cli_reason": {
+    "present": false,
+    "value": null
+  },
+  "cli_error_code": {
+    "present": false,
+    "value": null
+  },
+  "timer_child_log_status": {
+    "present": false,
+    "value": null
+  },
+  "timer_child_error_code": {
+    "present": false,
+    "value": null
+  },
+  "timer_child_reason": {
+    "present": false,
+    "value": null
+  },
+  "exact_command": "check --json --target fixture --timeout 15s",
+  "actual_status": "unknown",
+  "actual_available": "unknown",
+  "actual_exit": 5,
+  "reason_limit": "no readable error slug or reason exported in this actual public JSON; do not invent",
+  "source_limit": "CheckCommand.execute JSON prints check_registration report; session.py1031+ builds available/status/transports/workers/history but no reason/error slug. ProbeResult.reason and caught internal errors are not returned by that report. Raw JSON alone would not identify unknown guard."
+}

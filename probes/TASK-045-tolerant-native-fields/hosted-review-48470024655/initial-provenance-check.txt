@@ -1,0 +1,1 @@
+Initial harvest assertion required pins identical to 483770 and stopped on first differing record. This was an overstrict reviewer comparison, not a CI/test failure. Inspect actual current pins; do not assume equality.

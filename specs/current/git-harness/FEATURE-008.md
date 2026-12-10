@@ -5,7 +5,7 @@
 Use one Claude-owned foreground helper for Git Harness run. Launch exactly one
 verified native child with the selected canonical registration file, actual cwd
 and native home/configuration; use the native requested UUID or
-`claude --resume ID`. Verify native PID/birth, SID, cwd/profile/version and Core
+`claude --resume ID`. Verify native PID/birth, SID, cwd/profile and Core
 launch provenance before registration. Keep the original registration receipt in
 memory and use only that owner/source for final sync and worker stop at child
 exit; stop is attempted even when sync fails. Do not reconstruct authority from
@@ -62,23 +62,15 @@ ordered prior context, a new turn, exact prefix preservation and finalization.
 
 Record exact tested harness version, OS, supported features, commands and reproducible evidence. Use sanitized fixtures and isolated native sessions. Test register, check, message, run, stop and history import/export. Fail closed when identity, liveness or delivery safety cannot be established. Document unsupported features; do not advertise unverified behavior.
 
-Verified TASK-012 scope: Claude Code 2.1.295 on Linux aarch64, isolated Docker
-and local mock providers. Ordinary owned lifecycle, safe tmux delivery and
-imported-context continuation are verified. The tested input recognizer uses
-its ordinary 120x40 layout; unsupported layouts stay unknown rather than gaining
-a public input requirement. Direct native admission/queueing, other platforms,
-native nested integration, all cross-harness routes and hosted release gates
-are not accepted by this task.
-
-TASK-027 is independently accepted75fd6ad (submission6c6d918, final source
-9878de3/wheel9807c1da). It verifies Claude2.1.295 on Linux ARM in an ordinary
-configured TUI with explicit native development-channel opt-in and normal native
-consent/policy. TASK-012 remains the accepted owned tmux fallback/history scope.
-Neither task claims arbitrary unconfigured window attachment or other platforms.
+TASK-012, TASK-027 and TASK-028 retain historical lifecycle, Channels,
+fallback and history evidence. Their reports record the actual tested releases;
+these are not runtime allowlists. Verify the latest published Claude release
+against the existing interfaces, consent and configured-mode requirements.
+Unsupported layouts remain unknown rather than gaining a public input rule.
 
 Channels use a Claude-spawned Python MCP stdio resource declared by an owned
 project .mcp.json entry. Selectively merge configuration and preserve unrelated
-servers/hooks/settings. Verify actual native parent PID/birth/UID, pinned client,
+servers/hooks/settings. Verify actual native parent PID/birth/UID, actual executable,
 SID/cwd/profile and selected target; environment or supplied JSON alone does not
 provide ownership. The same child has a bounded local ingress; there is no generic
 daemon, common interface extension or new runtime dependency. Public native opt-in

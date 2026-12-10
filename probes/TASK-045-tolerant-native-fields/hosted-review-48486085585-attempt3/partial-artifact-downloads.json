@@ -1,0 +1,58 @@
+[
+  {
+    "id": 16375685465,
+    "name": "native-codex-3",
+    "sha256": "2ed70ff00f85bb354c8f74879b3a38efa093976951673706ee692bfe8d63d45d",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16375546012,
+    "name": "portable-ubuntu-latest-3.11-3",
+    "sha256": "09dd9699d47401fc93693a52b46818026ef66688aed9301b831afc8c25e5bb80",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16375321662,
+    "name": "portable-ubuntu-latest-3.13-3",
+    "sha256": "9d82b696ae780ec45e51f6f6cd62eda91a9a5520639ab36ede42c8cee0d664a3",
+    "files": [
+      "portable.json"
+    ]
+  },
+  {
+    "id": 16374323403,
+    "name": "native-pi-3",
+    "sha256": "332437337ce26ec25a64b05fc40504d95124d3d71b5e35928014311ca961ba07",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16374263728,
+    "name": "native-claude-3",
+    "sha256": "46510d687e042dabeb1e0702ea3fcf22036c780827e0c08cae09634e9c679c47",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16374039536,
+    "name": "native-opencode-3",
+    "sha256": "0e2a31b540d9cb9769214bfbb58738374876847c4e2dbb6f58a767745bd66ed3",
+    "files": [
+      "native-foundation.json"
+    ]
+  },
+  {
+    "id": 16373719035,
+    "name": "portable-ubuntu-latest-3.12-3",
+    "sha256": "54894d21e03724ca6ed70f117e19a1c538810fb2d7d5721d18da5236190d710a",
+    "files": [
+      "portable.json"
+    ]
+  }
+]

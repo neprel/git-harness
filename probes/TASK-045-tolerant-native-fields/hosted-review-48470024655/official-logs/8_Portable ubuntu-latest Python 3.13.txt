@@ -1,0 +1,1100 @@
+﻿2026-12-10T04:11:09.6844935Z Current runner version: '2.338.2'
+2026-12-10T04:11:09.6871123Z ##[group]Runner Image Provisioner
+2026-12-10T04:11:09.6872021Z Hosted Compute Agent
+2026-12-10T04:11:09.6872581Z Version: 20261111.635
+2026-12-10T04:11:09.6873285Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T04:11:09.6874019Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T04:11:09.6874783Z Worker ID: {dc8b8960-da1a-4fc4-85c0-a1f3da3e7eee}
+2026-12-10T04:11:09.6875752Z Region: northcentralus
+2026-12-10T04:11:09.6876370Z Cloud: Azure
+2026-12-10T04:11:09.6877377Z ##[endgroup]
+2026-12-10T04:11:09.6878902Z ##[group]Operating System
+2026-12-10T04:11:09.6879592Z Ubuntu
+2026-12-10T04:11:09.6880163Z 26.04.1
+2026-12-10T04:11:09.6880664Z LTS
+2026-12-10T04:11:09.6881221Z ##[endgroup]
+2026-12-10T04:11:09.6881766Z ##[group]Runner Image
+2026-12-10T04:11:09.6882417Z Image: ubuntu-26.04
+2026-12-10T04:11:09.6883034Z Version: 20261129.15.1
+2026-12-10T04:11:09.6884324Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-10T04:11:09.6886399Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-10T04:11:09.6887471Z ##[endgroup]
+2026-12-10T04:11:09.6888590Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T04:11:09.6891081Z Contents: read
+2026-12-10T04:11:09.6891802Z Metadata: read
+2026-12-10T04:11:09.6892363Z ##[endgroup]
+2026-12-10T04:11:09.6894640Z Secret source: Actions
+2026-12-10T04:11:09.6895884Z Cache mode: write
+2026-12-10T04:11:09.6896919Z Prepare workflow directory
+2026-12-10T04:11:09.7305502Z Prepare all required actions
+2026-12-10T04:11:09.7374593Z Getting action download info
+2026-12-10T04:11:10.0788882Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-10T04:11:10.1995351Z Download action repository 'astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d' (SHA:1db35dd8eee11c5894872e0b383ae6c406cf738d)
+2026-12-10T04:11:10.5868629Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-10T04:11:10.7515325Z Complete job name: Portable ubuntu-latest Python 3.13
+2026-12-10T04:11:10.8538655Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-10T04:11:10.8539877Z with:
+2026-12-10T04:11:10.8540361Z   persist-credentials: false
+2026-12-10T04:11:10.8540941Z   repository: neprel/git-harness
+2026-12-10T04:11:10.8545150Z   token: ***
+2026-12-10T04:11:10.8546331Z   ssh-strict: true
+2026-12-10T04:11:10.8547196Z   ssh-user: git
+2026-12-10T04:11:10.8547821Z   clean: true
+2026-12-10T04:11:10.8548326Z   sparse-checkout-cone-mode: true
+2026-12-10T04:11:10.8548907Z   fetch-depth: 1
+2026-12-10T04:11:10.8549397Z   fetch-tags: false
+2026-12-10T04:11:10.8549899Z   show-progress: true
+2026-12-10T04:11:10.8550400Z   lfs: false
+2026-12-10T04:11:10.8550856Z   submodules: false
+2026-12-10T04:11:10.8551344Z   set-safe-directory: true
+2026-12-10T04:11:10.8551924Z   allow-unsafe-pr-checkout: false
+2026-12-10T04:11:10.8552864Z ##[endgroup]
+2026-12-10T04:11:11.1911627Z Syncing repository: neprel/git-harness
+2026-12-10T04:11:11.1915249Z ##[group]Getting Git version info
+2026-12-10T04:11:11.1917093Z Working directory is '/home/runner/work/git-harness/git-harness'
+2026-12-10T04:11:11.1919035Z [command]/usr/bin/git version
+2026-12-10T04:11:11.1924301Z git version 2.56.1
+2026-12-10T04:11:11.1948239Z ##[endgroup]
+2026-12-10T04:11:11.1958951Z Temporarily overriding HOME='/home/runner/work/_temp/0e7724e5-de6e-449d-8040-c1706d976763' before making global git config changes
+2026-12-10T04:11:11.1962064Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T04:11:11.1965447Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/git-harness/git-harness
+2026-12-10T04:11:11.2038919Z Deleting the contents of '/home/runner/work/git-harness/git-harness'
+2026-12-10T04:11:11.2041926Z ##[group]Determining repository object format
+2026-12-10T04:11:11.2045078Z ##[endgroup]
+2026-12-10T04:11:11.2048139Z ##[group]Initializing the repository
+2026-12-10T04:11:11.2050641Z [command]/usr/bin/git init /home/runner/work/git-harness/git-harness
+2026-12-10T04:11:11.2171238Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T04:11:11.2174064Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T04:11:11.2176959Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T04:11:11.2179126Z hint: call:
+2026-12-10T04:11:11.2181113Z hint:
+2026-12-10T04:11:11.2183285Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T04:11:11.2186336Z hint:
+2026-12-10T04:11:11.2189128Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T04:11:11.2193530Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T04:11:11.2197266Z hint:
+2026-12-10T04:11:11.2199538Z hint: 	git branch -m <name>
+2026-12-10T04:11:11.2201815Z hint:
+2026-12-10T04:11:11.2204623Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T04:11:11.2209156Z Initialized empty Git repository in /home/runner/work/git-harness/git-harness/.git/
+2026-12-10T04:11:11.2215442Z [command]/usr/bin/git remote add origin https://github.com/neprel/git-harness
+2026-12-10T04:11:11.2290676Z ##[endgroup]
+2026-12-10T04:11:11.2294098Z ##[group]Disabling automatic garbage collection
+2026-12-10T04:11:11.2297761Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T04:11:11.2341697Z ##[endgroup]
+2026-12-10T04:11:11.2344882Z ##[group]Setting up auth
+2026-12-10T04:11:11.2348963Z Removing SSH command configuration
+2026-12-10T04:11:11.2352473Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T04:11:11.2395279Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T04:11:11.2922330Z Removing HTTP extra header
+2026-12-10T04:11:11.2928057Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T04:11:11.2963203Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T04:11:11.3234494Z Removing includeIf entries pointing to credentials config files
+2026-12-10T04:11:11.3239465Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T04:11:11.3277104Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T04:11:11.3562752Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-83e98074-504f-48e8-93aa-78a04e1318fa.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T04:11:11.3603393Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/git-harness/git-harness/.git.path /home/runner/work/_temp/git-credentials-83e98074-504f-48e8-93aa-78a04e1318fa.config
+2026-12-10T04:11:11.3636053Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/git-harness/git-harness/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-83e98074-504f-48e8-93aa-78a04e1318fa.config
+2026-12-10T04:11:11.3677789Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-83e98074-504f-48e8-93aa-78a04e1318fa.config
+2026-12-10T04:11:11.3710832Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-83e98074-504f-48e8-93aa-78a04e1318fa.config
+2026-12-10T04:11:11.3741285Z ##[endgroup]
+2026-12-10T04:11:11.3743050Z ##[group]Fetching the repository
+2026-12-10T04:11:11.3748402Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8bb2ec05210575b833af8f452c697d4c81fadb47:refs/remotes/origin/main
+2026-12-10T04:11:14.2530951Z From https://github.com/neprel/git-harness
+2026-12-10T04:11:14.2540749Z  * [new ref]         8bb2ec05210575b833af8f452c697d4c81fadb47 -> origin/main
+2026-12-10T04:11:14.2543808Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-10T04:11:14.2571360Z   origin/main
+2026-12-10T04:11:14.2579796Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-10T04:11:14.2603773Z 8bb2ec05210575b833af8f452c697d4c81fadb47
+2026-12-10T04:11:14.2608608Z ##[endgroup]
+2026-12-10T04:11:14.2609474Z ##[group]Determining the checkout info
+2026-12-10T04:11:14.2610344Z ##[endgroup]
+2026-12-10T04:11:14.2613630Z [command]/usr/bin/git sparse-checkout disable
+2026-12-10T04:11:14.2672174Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T04:11:14.2707526Z ##[group]Checking out the ref
+2026-12-10T04:11:14.2708129Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-10T04:11:15.3027654Z Updating files:  54% (10493/19412)
+2026-12-10T04:11:15.3138971Z Updating files:  55% (10677/19412)
+2026-12-10T04:11:15.3232118Z Updating files:  56% (10871/19412)
+2026-12-10T04:11:15.3318142Z Updating files:  57% (11065/19412)
+2026-12-10T04:11:15.3404444Z Updating files:  58% (11259/19412)
+2026-12-10T04:11:15.3486513Z Updating files:  59% (11454/19412)
+2026-12-10T04:11:15.3565296Z Updating files:  60% (11648/19412)
+2026-12-10T04:11:15.3662306Z Updating files:  61% (11842/19412)
+2026-12-10T04:11:15.3742917Z Updating files:  62% (12036/19412)
+2026-12-10T04:11:15.3908559Z Updating files:  63% (12230/19412)
+2026-12-10T04:11:15.4105899Z Updating files:  64% (12424/19412)
+2026-12-10T04:11:15.4594485Z Updating files:  65% (12618/19412)
+2026-12-10T04:11:15.4761223Z Updating files:  66% (12812/19412)
+2026-12-10T04:11:15.4897009Z Updating files:  67% (13007/19412)
+2026-12-10T04:11:15.5033136Z Updating files:  68% (13201/19412)
+2026-12-10T04:11:15.5200968Z Updating files:  69% (13395/19412)
+2026-12-10T04:11:15.5376184Z Updating files:  70% (13589/19412)
+2026-12-10T04:11:15.5543830Z Updating files:  71% (13783/19412)
+2026-12-10T04:11:15.5677151Z Updating files:  72% (13977/19412)
+2026-12-10T04:11:15.5859618Z Updating files:  73% (14171/19412)
+2026-12-10T04:11:15.6023835Z Updating files:  74% (14365/19412)
+2026-12-10T04:11:15.6160714Z Updating files:  75% (14559/19412)
+2026-12-10T04:11:15.6314668Z Updating files:  76% (14754/19412)
+2026-12-10T04:11:15.6643454Z Updating files:  77% (14948/19412)
+2026-12-10T04:11:15.6813807Z Updating files:  78% (15142/19412)
+2026-12-10T04:11:15.6892977Z Updating files:  79% (15336/19412)
+2026-12-10T04:11:15.6994452Z Updating files:  80% (15530/19412)
+2026-12-10T04:11:15.7104381Z Updating files:  81% (15724/19412)
+2026-12-10T04:11:15.7207679Z Updating files:  82% (15918/19412)
+2026-12-10T04:11:15.7302356Z Updating files:  83% (16112/19412)
+2026-12-10T04:11:15.7389342Z Updating files:  84% (16307/19412)
+2026-12-10T04:11:15.7482458Z Updating files:  85% (16501/19412)
+2026-12-10T04:11:15.7567756Z Updating files:  86% (16695/19412)
+2026-12-10T04:11:15.7689126Z Updating files:  87% (16889/19412)
+2026-12-10T04:11:15.7867778Z Updating files:  88% (17083/19412)
+2026-12-10T04:11:15.7974629Z Updating files:  89% (17277/19412)
+2026-12-10T04:11:15.8101278Z Updating files:  90% (17471/19412)
+2026-12-10T04:11:15.8225989Z Updating files:  91% (17665/19412)
+2026-12-10T04:11:15.8355999Z Updating files:  92% (17860/19412)
+2026-12-10T04:11:15.8541025Z Updating files:  93% (18054/19412)
+2026-12-10T04:11:15.8698531Z Updating files:  94% (18248/19412)
+2026-12-10T04:11:15.8827193Z Updating files:  95% (18442/19412)
+2026-12-10T04:11:15.8989850Z Updating files:  96% (18636/19412)
+2026-12-10T04:11:15.9224187Z Updating files:  97% (18830/19412)
+2026-12-10T04:11:15.9360648Z Updating files:  98% (19024/19412)
+2026-12-10T04:11:15.9517446Z Updating files:  99% (19218/19412)
+2026-12-10T04:11:15.9517894Z Updating files: 100% (19412/19412)
+2026-12-10T04:11:15.9518544Z Updating files: 100% (19412/19412), done.
+2026-12-10T04:11:15.9721341Z Switched to a new branch 'main'
+2026-12-10T04:11:15.9728281Z branch 'main' set up to track 'origin/main'.
+2026-12-10T04:11:15.9823866Z ##[endgroup]
+2026-12-10T04:11:15.9882400Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T04:11:15.9912922Z 8bb2ec05210575b833af8f452c697d4c81fadb47
+2026-12-10T04:11:15.9922038Z ##[group]Removing auth
+2026-12-10T04:11:15.9922552Z Removing SSH command configuration
+2026-12-10T04:11:15.9927310Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T04:11:15.9964683Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T04:11:16.0272792Z Removing HTTP extra header
+2026-12-10T04:11:16.0284420Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T04:11:16.0312157Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T04:11:16.0607160Z Removing includeIf entries pointing to credentials config files
+2026-12-10T04:11:16.0612079Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T04:11:16.0638630Z includeif.gitdir:/home/runner/work/git-harness/git-harness/.git.path
+2026-12-10T04:11:16.0639586Z includeif.gitdir:/home/runner/work/git-harness/git-harness/.git/worktrees/*.path
+2026-12-10T04:11:16.0640382Z includeif.gitdir:/github/workspace/.git.path
+2026-12-10T04:11:16.0641012Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-10T04:11:16.0648986Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/git-harness/git-harness/.git.path
+2026-12-10T04:11:16.0672760Z /home/runner/work/_temp/git-credentials-83e98074-504f-48e8-93aa-78a04e1318fa.config
+2026-12-10T04:11:16.0683353Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/git-harness/git-harness/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-83e98074\-504f\-48e8\-93aa\-78a04e1318fa\.config
+2026-12-10T04:11:16.0718250Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/git-harness/git-harness/.git/worktrees/*.path
+2026-12-10T04:11:16.0749115Z /home/runner/work/_temp/git-credentials-83e98074-504f-48e8-93aa-78a04e1318fa.config
+2026-12-10T04:11:16.0757418Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/git-harness/git-harness/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-83e98074\-504f\-48e8\-93aa\-78a04e1318fa\.config
+2026-12-10T04:11:16.0796350Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-10T04:11:16.0823543Z /github/runner_temp/git-credentials-83e98074-504f-48e8-93aa-78a04e1318fa.config
+2026-12-10T04:11:16.0832135Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-83e98074\-504f\-48e8\-93aa\-78a04e1318fa\.config
+2026-12-10T04:11:16.0870381Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-10T04:11:16.0896661Z /github/runner_temp/git-credentials-83e98074-504f-48e8-93aa-78a04e1318fa.config
+2026-12-10T04:11:16.0905313Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-83e98074\-504f\-48e8\-93aa\-78a04e1318fa\.config
+2026-12-10T04:11:16.0939916Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T04:11:16.1234582Z Removing credentials config '/home/runner/work/_temp/git-credentials-83e98074-504f-48e8-93aa-78a04e1318fa.config'
+2026-12-10T04:11:16.1244801Z ##[endgroup]
+2026-12-10T04:11:16.1527035Z ##[group]Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+2026-12-10T04:11:16.1527460Z with:
+2026-12-10T04:11:16.1527662Z   version: 0.13.0
+2026-12-10T04:11:16.1527883Z   python-version: 3.13
+2026-12-10T04:11:16.1528127Z   working-directory: works
+2026-12-10T04:11:16.1528367Z   enable-cache: true
+2026-12-10T04:11:16.1528605Z   cache-dependency-glob: uv.lock
+2026-12-10T04:11:16.1528874Z   require-checksums: true
+2026-12-10T04:11:16.1529128Z   activate-environment: false
+2026-12-10T04:11:16.1529389Z   no-project: false
+2026-12-10T04:11:16.1531641Z   github-token: ***
+2026-12-10T04:11:16.1531868Z   restore-cache: true
+2026-12-10T04:11:16.1532091Z   save-cache: auto
+2026-12-10T04:11:16.1532308Z   prune-cache: false
+2026-12-10T04:11:16.1532533Z   cache-python: false
+2026-12-10T04:11:16.1532769Z   ignore-nothing-to-cache: false
+2026-12-10T04:11:16.1533046Z   ignore-empty-workdir: false
+2026-12-10T04:11:16.1533313Z   download-from-astral-mirror: true
+2026-12-10T04:11:16.1533649Z   add-problem-matchers: true
+2026-12-10T04:11:16.1533891Z   quiet: false
+2026-12-10T04:11:16.1534112Z   resolution-strategy: highest
+2026-12-10T04:11:16.1534358Z ##[endgroup]
+2026-12-10T04:11:16.3408295Z Fetching manifest data from https://releases.astral.sh/github/versions/main/v1/uv.ndjson ...
+2026-12-10T04:11:16.4305970Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.0/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-12-10T04:11:16.6078130Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/e5c4b14c-fc09-4dde-b837-e5aa83808afc -f /home/runner/work/_temp/e35d93bd-fd61-4aea-9125-ae3c63ba8726
+2026-12-10T04:11:16.8486107Z Added /home/runner/.local/bin to the path
+2026-12-10T04:11:16.8491244Z Added /opt/hostedtoolcache/uv-1468ebd5a5541121837c5a2817b9972ba6090fa6caa3d142620850a47fb75154/0.13.0/x86_64 to the path
+2026-12-10T04:11:16.8492605Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-12-10T04:11:16.8493727Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-12-10T04:11:16.8494408Z Set UV_PYTHON to 3.13
+2026-12-10T04:11:16.8523465Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+2026-12-10T04:11:16.8524137Z Successfully installed uv version 0.13.0
+2026-12-10T04:11:16.8525027Z Searching files using cache dependency glob: /home/runner/work/git-harness/git-harness/works/uv.lock
+2026-12-10T04:11:16.8564023Z /home/runner/work/git-harness/git-harness/works/uv.lock
+2026-12-10T04:11:16.8582050Z Found 1 files to hash.
+2026-12-10T04:11:16.8661018Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.13-a34fc22d1f22f9da3a0b03e5eb499f602c88b0a9e74f8565499a982f4f60fe47
+2026-12-10T04:11:16.9567301Z Cache hit for: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.13-a34fc22d1f22f9da3a0b03e5eb499f602c88b0a9e74f8565499a982f4f60fe47
+2026-12-10T04:11:17.5291829Z Received 15195648 of 15195648 (100.0%), 33.6 MBs/sec
+2026-12-10T04:11:17.5292447Z Cache Size: ~14 MB (15195648 B)
+2026-12-10T04:11:17.5404326Z [command]/usr/bin/tar -xf /home/runner/work/_temp/cc5209f2-78ea-4023-b0d2-1d75fafb8f59/cache.tzst -P -C /home/runner/work/git-harness/git-harness --use-compress-program unzstd
+2026-12-10T04:11:17.7100447Z Cache restored successfully
+2026-12-10T04:11:17.7115964Z cache restored from GitHub Actions cache with key: setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.13-a34fc22d1f22f9da3a0b03e5eb499f602c88b0a9e74f8565499a982f4f60fe47
+2026-12-10T04:11:17.8260647Z ##[group]Run uv sync --locked --dev
+2026-12-10T04:11:17.8261052Z [36;1muv sync --locked --dev[0m
+2026-12-10T04:11:17.8301790Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T04:11:17.8302175Z env:
+2026-12-10T04:11:17.8302469Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-10T04:11:17.8302837Z   UV_PYTHON: 3.13
+2026-12-10T04:11:17.8303107Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-10T04:11:17.8303448Z ##[endgroup]
+2026-12-10T04:11:17.9534628Z Downloading cpython-3.13.16-linux-x86_64-gnu (download) (33.5MiB)
+2026-12-10T04:11:18.7293535Z  Downloaded cpython-3.13.16-linux-x86_64-gnu (download)
+2026-12-10T04:11:18.8724918Z Using CPython 3.13.16
+2026-12-10T04:11:18.8725787Z Creating virtual environment at: .venv
+2026-12-10T04:11:18.8746338Z Resolved 16 packages in 0.64ms
+2026-12-10T04:11:18.8762005Z    Building git-harness @ file:///home/runner/work/git-harness/git-harness/works
+2026-12-10T04:11:19.4181146Z       Built git-harness @ file:///home/runner/work/git-harness/git-harness/works
+2026-12-10T04:11:19.4197405Z Prepared 1 package in 543ms
+2026-12-10T04:11:19.4346622Z Installed 15 packages in 14ms
+2026-12-10T04:11:19.4347263Z  + coverage==7.17.5
+2026-12-10T04:11:19.4347746Z  + croniter==7.0.0
+2026-12-10T04:11:19.4348516Z  + git-harness==1.0.0 (from file:///home/runner/work/git-harness/git-harness/works)
+2026-12-10T04:11:19.4349395Z  + iniconfig==2.3.1
+2026-12-10T04:11:19.4349865Z  + packaging==26.4
+2026-12-10T04:11:19.4350359Z  + pluggy==1.7.0
+2026-12-10T04:11:19.4350808Z  + psutil==7.2.2
+2026-12-10T04:11:19.4351259Z  + pygments==2.21.0
+2026-12-10T04:11:19.4351722Z  + pytest==9.2.0
+2026-12-10T04:11:19.4352170Z  + pytest-cov==7.1.0
+2026-12-10T04:11:19.4352871Z  + python-dateutil==4.0.0
+2026-12-10T04:11:19.4353335Z  + ruff==0.17.6
+2026-12-10T04:11:19.4353710Z  + tzdata==2026.6
+2026-12-10T04:11:19.4354269Z  + unique-namer==1.6.2
+2026-12-10T04:11:19.4354675Z  + watchdog==7.1.1
+2026-12-10T04:11:19.4490505Z ##[group]Run uv run --locked ruff check src tests scripts
+2026-12-10T04:11:19.4491016Z [36;1muv run --locked ruff check src tests scripts[0m
+2026-12-10T04:11:19.4491443Z [36;1muv run --locked ruff format --check src tests scripts[0m
+2026-12-10T04:11:19.4491900Z [36;1muv run --locked python scripts/report_ci.py --requirements[0m
+2026-12-10T04:11:19.4524631Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T04:11:19.4524992Z env:
+2026-12-10T04:11:19.4525292Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-10T04:11:19.4525889Z   UV_PYTHON: 3.13
+2026-12-10T04:11:19.4526178Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-10T04:11:19.4526503Z ##[endgroup]
+2026-12-10T04:11:19.5886962Z All checks passed!
+2026-12-10T04:11:19.6844887Z 345 files already formatted
+2026-12-10T04:11:19.7641322Z ##[group]Run uv run --locked pytest --junitxml="$RUNNER_TEMP/portable.xml" --cov-report="json:$RUNNER_TEMP/coverage.json"
+2026-12-10T04:11:19.7642249Z [36;1muv run --locked pytest --junitxml="$RUNNER_TEMP/portable.xml" --cov-report="json:$RUNNER_TEMP/coverage.json"[0m
+2026-12-10T04:11:19.7676170Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T04:11:19.7676537Z env:
+2026-12-10T04:11:19.7676830Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-10T04:11:19.7677194Z   UV_PYTHON: 3.13
+2026-12-10T04:11:19.7677465Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-10T04:11:19.7677790Z ##[endgroup]
+2026-12-10T04:11:30.1940130Z ============================= test session starts ==============================
+2026-12-10T04:11:30.1941092Z platform linux -- Python 3.13.16, pytest-9.2.0, pluggy-1.7.0
+2026-12-10T04:11:30.1941966Z rootdir: /home/runner/work/git-harness/git-harness/works
+2026-12-10T04:11:30.1942748Z configfile: pyproject.toml
+2026-12-10T04:11:30.1943249Z testpaths: tests
+2026-12-10T04:11:30.1943670Z plugins: cov-7.1.0
+2026-12-10T04:11:30.1944261Z collected 5491 items / 30 deselected / 5461 selected
+2026-12-10T04:11:30.1944788Z 
+2026-12-10T04:11:30.4199276Z tests/integration/test_claude_finalization.py .....                      [  0%]
+2026-12-10T04:11:30.6604323Z tests/integration/test_claude_materialization.py ....                    [  0%]
+2026-12-10T04:11:33.6594540Z tests/integration/test_config_command.py ............................... [  0%]
+2026-12-10T04:11:39.1472597Z ....................                                                     [  1%]
+2026-12-10T04:11:45.1615920Z tests/integration/test_cross_harness_routes.py ......................    [  1%]
+2026-12-10T04:11:45.9622172Z tests/integration/test_entrypoints.py ...                                [  1%]
+2026-12-10T04:11:46.4930607Z tests/integration/test_history_recovery.py ................              [  1%]
+2026-12-10T04:11:46.8311435Z tests/integration/test_interactive_diagnostics.py ....                   [  1%]
+2026-12-10T04:11:47.2260424Z tests/integration/test_interfaces.py .......                             [  2%]
+2026-12-10T04:11:48.8050609Z tests/integration/test_launch_handoff.py ............................... [  2%]
+2026-12-10T04:11:49.1865755Z ...                                                                      [  2%]
+2026-12-10T04:11:49.4022190Z tests/integration/test_message.py ........................               [  3%]
+2026-12-10T04:11:49.8383574Z tests/integration/test_opencode_materialization.py ....                  [  3%]
+2026-12-10T04:11:50.9400557Z tests/integration/test_pi_cold_checkpoint.py ..........                  [  3%]
+2026-12-10T04:11:51.8978360Z tests/integration/test_pi_import_selection.py ............               [  3%]
+2026-12-10T04:11:51.9608061Z tests/integration/test_pi_public.py ....                                 [  3%]
+2026-12-10T04:11:52.0082282Z tests/integration/test_prime.py .                                        [  3%]
+2026-12-10T04:11:52.0818730Z tests/integration/test_probe_selection.py ....                           [  3%]
+2026-12-10T04:11:52.2790272Z tests/integration/test_registration.py ..............                    [  4%]
+2026-12-10T04:11:59.8593663Z tests/integration/test_run_command.py .................................. [  4%]
+2026-12-10T04:12:01.9110677Z ........                                                                 [  4%]
+2026-12-10T04:12:02.2367427Z tests/integration/test_sync_command.py ............                      [  4%]
+2026-12-10T04:12:03.6548691Z tests/integration/test_synchronization.py .............................. [  5%]
+2026-12-10T04:12:03.8984858Z .........                                                                [  5%]
+2026-12-10T04:12:06.4988398Z tests/integration/test_timer.py .......                                  [  5%]
+2026-12-10T04:12:13.8345277Z tests/integration/test_watcher.py ...................                    [  6%]
+2026-12-10T04:12:17.2841424Z tests/integration/test_worker_lifecycle.py ................              [  6%]
+2026-12-10T04:12:17.5240268Z tests/integration/test_worker_shutdown.py .......                        [  6%]
+2026-12-10T04:12:20.8193928Z tests/unit/test_activation.py .......................................... [  7%]
+2026-12-10T04:12:22.8756239Z ........................................................................ [  8%]
+2026-12-10T04:12:23.6618910Z ........................                                                 [  9%]
+2026-12-10T04:12:24.1492699Z tests/unit/test_activation_io.py .....                                   [  9%]
+2026-12-10T04:12:25.2748878Z tests/unit/test_antigravity_acceptance_protocol.py ..................... [  9%]
+2026-12-10T04:12:28.4100974Z ........................................................................ [ 10%]
+2026-12-10T04:12:28.6823594Z .....................                                                    [ 11%]
+2026-12-10T04:12:29.5750644Z tests/unit/test_antigravity_checkpoint.py .............................. [ 11%]
+2026-12-10T04:12:30.3324104Z .........................                                                [ 12%]
+2026-12-10T04:12:30.3836872Z tests/unit/test_antigravity_cli_error_facts.py ...............           [ 12%]
+2026-12-10T04:12:30.4416678Z tests/unit/test_antigravity_compaction.py .........                      [ 12%]
+2026-12-10T04:12:30.4933233Z tests/unit/test_antigravity_delivery.py ................                 [ 13%]
+2026-12-10T04:12:30.5378314Z tests/unit/test_antigravity_foreground.py ............                   [ 13%]
+2026-12-10T04:12:30.7710091Z tests/unit/test_antigravity_history.py ................................. [ 13%]
+2026-12-10T04:12:30.8824096Z .................                                                        [ 14%]
+2026-12-10T04:12:31.0034846Z tests/unit/test_antigravity_images.py ...................                [ 14%]
+2026-12-10T04:12:31.3938326Z tests/unit/test_antigravity_integration.py ............................. [ 15%]
+2026-12-10T04:12:31.8589425Z ........................................................................ [ 16%]
+2026-12-10T04:12:31.9124905Z .......                                                                  [ 16%]
+2026-12-10T04:12:32.1905117Z tests/unit/test_antigravity_native.py .................................. [ 17%]
+2026-12-10T04:12:32.5279062Z ......................................                                   [ 17%]
+2026-12-10T04:12:32.5808194Z tests/unit/test_antigravity_registration.py ...                          [ 17%]
+2026-12-10T04:12:32.7257173Z tests/unit/test_antigravity_selection.py .............                   [ 18%]
+2026-12-10T04:12:32.7982705Z tests/unit/test_antigravity_terminal.py .............                    [ 18%]
+2026-12-10T04:12:33.1073363Z tests/unit/test_antigravity_tools.py ................................... [ 19%]
+2026-12-10T04:12:33.1154158Z .                                                                        [ 19%]
+2026-12-10T04:12:34.3882714Z tests/unit/test_antigravity_write.py ........................            [ 19%]
+2026-12-10T04:12:34.6094004Z tests/unit/test_boot_identity.py .........                               [ 19%]
+2026-12-10T04:12:35.0122360Z tests/unit/test_channel_core_wait.py .....                               [ 19%]
+2026-12-10T04:12:35.2234670Z tests/unit/test_ci_release.py .......................................... [ 20%]
+2026-12-10T04:12:35.8595153Z ........................................................................ [ 21%]
+2026-12-10T04:12:36.0781473Z ................................                                         [ 22%]
+2026-12-10T04:12:36.0992684Z tests/unit/test_claude_attach_path.py ......                             [ 22%]
+2026-12-10T04:12:36.1662177Z tests/unit/test_claude_busy_fixture.py ..................                [ 22%]
+2026-12-10T04:12:36.3023292Z tests/unit/test_claude_channel.py ...................................... [ 23%]
+2026-12-10T04:12:38.5283063Z .................................                                        [ 24%]
+2026-12-10T04:12:39.6210604Z tests/unit/test_claude_channel_end.py .....................              [ 24%]
+2026-12-10T04:12:39.6975923Z tests/unit/test_claude_channel_failure_capture.py ...................... [ 24%]
+2026-12-10T04:12:40.0823122Z ..................                                                       [ 25%]
+2026-12-10T04:12:40.1237485Z tests/unit/test_claude_channel_failure_frames.py ...........             [ 25%]
+2026-12-10T04:12:40.5122951Z tests/unit/test_claude_channel_history.py ....................           [ 25%]
+2026-12-10T04:12:40.6006855Z tests/unit/test_claude_channel_native_proof.py ......................... [ 26%]
+2026-12-10T04:12:41.0551272Z ...........................................                              [ 27%]
+2026-12-10T04:12:41.7412694Z tests/unit/test_claude_channel_native_suite.py ......................... [ 27%]
+2026-12-10T04:12:53.9746390Z ........................................................................ [ 28%]
+2026-12-10T04:12:54.3577935Z ....................................                                     [ 29%]
+2026-12-10T04:12:54.4680129Z tests/unit/test_claude_channel_readiness.py ............................ [ 30%]
+2026-12-10T04:12:54.6480346Z ................................................                         [ 30%]
+2026-12-10T04:12:55.0322450Z tests/unit/test_claude_channel_startup_budget.py ...................     [ 31%]
+2026-12-10T04:12:55.1345014Z tests/unit/test_claude_composer.py ................................      [ 31%]
+2026-12-10T04:12:55.8325284Z tests/unit/test_claude_configuration.py ..................               [ 32%]
+2026-12-10T04:12:56.4854195Z tests/unit/test_claude_core_stderr_capture.py .............              [ 32%]
+2026-12-10T04:12:56.5924755Z tests/unit/test_claude_darwin_metadata.py .............................. [ 32%]
+2026-12-10T04:12:56.5935927Z                                                                          [ 32%]
+2026-12-10T04:12:56.6812546Z tests/unit/test_claude_darwin_native_fixture.py ........................ [ 33%]
+2026-12-10T04:12:56.9323850Z ........................................................................ [ 34%]
+2026-12-10T04:12:57.0251540Z ...........................                                              [ 35%]
+2026-12-10T04:12:57.1293890Z tests/unit/test_claude_exit_readiness.py ............................... [ 35%]
+2026-12-10T04:12:57.1633790Z ..........                                                               [ 35%]
+2026-12-10T04:12:57.2689406Z tests/unit/test_claude_failure_details.py .............................. [ 36%]
+2026-12-10T04:12:57.3217674Z ...............                                                          [ 36%]
+2026-12-10T04:12:57.4786800Z tests/unit/test_claude_failure_evidence.py ...............               [ 37%]
+2026-12-10T04:12:57.7449180Z tests/unit/test_claude_failure_stdout.py ............................... [ 37%]
+2026-12-10T04:12:57.7500415Z .                                                                        [ 37%]
+2026-12-10T04:12:57.9369490Z tests/unit/test_claude_failure_text.py ................................. [ 38%]
+2026-12-10T04:12:58.0354997Z ...........................                                              [ 38%]
+2026-12-10T04:12:58.1151993Z tests/unit/test_claude_full_failure_content.py .......................   [ 39%]
+2026-12-10T04:12:58.3294390Z tests/unit/test_claude_history.py ...................................... [ 39%]
+2026-12-10T04:12:58.5576419Z ...............................                                          [ 40%]
+2026-12-10T04:12:58.9008884Z tests/unit/test_claude_import_activity.py .............................. [ 40%]
+2026-12-10T04:12:58.9643799Z ......                                                                   [ 41%]
+2026-12-10T04:12:58.9695466Z tests/unit/test_claude_ingress_binding.py .                              [ 41%]
+2026-12-10T04:12:59.1764335Z tests/unit/test_claude_launch.py ......                                  [ 41%]
+2026-12-10T04:12:59.4334960Z tests/unit/test_claude_managed.py ................                       [ 41%]
+2026-12-10T04:12:59.5727398Z tests/unit/test_claude_message_capture.py .............................. [ 42%]
+2026-12-10T04:12:59.6328480Z ................                                                         [ 42%]
+2026-12-10T04:12:59.6725689Z tests/unit/test_claude_message_pump.py .......                           [ 42%]
+2026-12-10T04:12:59.8779664Z tests/unit/test_claude_metadata.py ..................................... [ 43%]
+2026-12-10T04:12:59.8871590Z ..                                                                       [ 43%]
+2026-12-10T04:12:59.9330020Z tests/unit/test_claude_native_context.py .............                   [ 43%]
+2026-12-10T04:13:00.4360182Z tests/unit/test_claude_native_gate.py ................                   [ 43%]
+2026-12-10T04:13:00.5577592Z tests/unit/test_claude_observation.py .................................  [ 44%]
+2026-12-10T04:13:00.6761471Z tests/unit/test_claude_optional_start.py ............................... [ 44%]
+2026-12-10T04:13:00.7485072Z .....................                                                    [ 45%]
+2026-12-10T04:13:00.8146701Z tests/unit/test_claude_partial_menu.py ...................               [ 45%]
+2026-12-10T04:13:00.8888109Z tests/unit/test_claude_read_context.py .....................             [ 45%]
+2026-12-10T04:13:00.9884719Z tests/unit/test_claude_resume_history.py ..........................      [ 46%]
+2026-12-10T04:13:01.0768609Z tests/unit/test_claude_selection_evidence.py ........................... [ 46%]
+2026-12-10T04:13:01.0972708Z ......                                                                   [ 47%]
+2026-12-10T04:13:01.3893780Z tests/unit/test_claude_storage.py .....................................  [ 47%]
+2026-12-10T04:13:01.4816296Z tests/unit/test_claude_supervisor.py ......................              [ 48%]
+2026-12-10T04:13:01.4887794Z tests/unit/test_claude_support.py ..                                     [ 48%]
+2026-12-10T04:13:01.5933143Z tests/unit/test_claude_targeted_failure.py ............................. [ 48%]
+2026-12-10T04:13:01.6589663Z ...................                                                      [ 49%]
+2026-12-10T04:13:01.7551327Z tests/unit/test_claude_timeout_projection.py ........................... [ 49%]
+2026-12-10T04:13:01.8782472Z ..................................                                       [ 50%]
+2026-12-10T04:13:02.3298270Z tests/unit/test_cli.py ................................................. [ 51%]
+2026-12-10T04:13:02.8744177Z ........................................................................ [ 52%]
+2026-12-10T04:13:03.0764178Z ...........................                                              [ 52%]
+2026-12-10T04:13:03.6288286Z tests/unit/test_codex_adapter.py ........                                [ 53%]
+2026-12-10T04:13:03.8760246Z tests/unit/test_codex_api.py ........................................... [ 53%]
+2026-12-10T04:13:04.3870638Z ...................................................                      [ 54%]
+2026-12-10T04:13:04.7635753Z tests/unit/test_codex_configuration.py ..........                        [ 54%]
+2026-12-10T04:13:04.8279109Z tests/unit/test_codex_darwin_writer.py .................                 [ 55%]
+2026-12-10T04:13:06.4878131Z tests/unit/test_codex_handoff.py ....................................... [ 55%]
+2026-12-10T04:13:06.6525893Z ....                                                                     [ 56%]
+2026-12-10T04:13:06.8674169Z tests/unit/test_codex_history.py ....................................... [ 56%]
+2026-12-10T04:13:06.8796738Z ..                                                                       [ 56%]
+2026-12-10T04:13:08.2243281Z tests/unit/test_codex_import_config.py ......                            [ 56%]
+2026-12-10T04:13:08.4706201Z tests/unit/test_codex_native_gate.py ..............                      [ 57%]
+2026-12-10T04:13:08.7985426Z tests/unit/test_codex_owned_launch.py .................................. [ 57%]
+2026-12-10T04:13:09.0042455Z .............................                                            [ 58%]
+2026-12-10T04:13:09.3396120Z tests/unit/test_codex_owned_runtime.py ................................. [ 58%]
+2026-12-10T04:13:09.4415780Z ............                                                             [ 59%]
+2026-12-10T04:13:09.6361252Z tests/unit/test_codex_probe.py ......................................... [ 59%]
+2026-12-10T04:13:09.6544387Z ...                                                                      [ 59%]
+2026-12-10T04:13:09.9895021Z tests/unit/test_codex_progress.py ...................................... [ 60%]
+2026-12-10T04:13:10.1061331Z ....................                                                     [ 61%]
+2026-12-10T04:13:10.2986097Z tests/unit/test_codex_registration.py .................................. [ 61%]
+2026-12-10T04:13:10.5172415Z ..........................................                               [ 62%]
+2026-12-10T04:13:11.0238757Z tests/unit/test_codex_storage.py ....................................... [ 63%]
+2026-12-10T04:13:11.2262873Z ..................                                                       [ 63%]
+2026-12-10T04:13:11.3787663Z tests/unit/test_codex_terminal.py ...................................... [ 64%]
+2026-12-10T04:13:11.6399879Z ..........................................................               [ 65%]
+2026-12-10T04:13:11.7992306Z tests/unit/test_configuration.py ................................        [ 65%]
+2026-12-10T04:13:11.8741591Z tests/unit/test_cycle_claude_observation.py ...................          [ 66%]
+2026-12-10T04:13:12.2005994Z tests/unit/test_cycle_controller.py .................................... [ 66%]
+2026-12-10T04:13:12.3158322Z ................                                                         [ 67%]
+2026-12-10T04:13:12.3694870Z tests/unit/test_cycle_macos.py ..............                            [ 67%]
+2026-12-10T04:13:12.4551089Z tests/unit/test_cycle_pi_probe_pump.py ...........                       [ 67%]
+2026-12-10T04:13:12.6606333Z tests/unit/test_cycle_protocol.py ...................................... [ 68%]
+2026-12-10T04:13:12.6796991Z .....                                                                    [ 68%]
+2026-12-10T04:13:12.7436133Z tests/unit/test_diagnostics.py ................                          [ 68%]
+2026-12-10T04:13:12.7577362Z tests/unit/test_fixture_corpus.py ...                                    [ 68%]
+2026-12-10T04:13:18.8237609Z tests/unit/test_foundation.py ...........                                [ 68%]
+2026-12-10T04:13:18.9276884Z tests/unit/test_history_codec.py ..............................          [ 69%]
+2026-12-10T04:13:19.0962857Z tests/unit/test_history_preview.py ......                                [ 69%]
+2026-12-10T04:13:21.4139434Z tests/unit/test_history_rotation.py ..........                           [ 69%]
+2026-12-10T04:13:22.1800419Z tests/unit/test_history_store.py ....................................... [ 70%]
+2026-12-10T04:13:22.6576899Z .........................                                                [ 70%]
+2026-12-10T04:13:22.6881614Z tests/unit/test_identity_environment.py .........                        [ 71%]
+2026-12-10T04:13:22.8026982Z tests/unit/test_import_candidate.py ....                                 [ 71%]
+2026-12-10T04:13:23.6933466Z tests/unit/test_invocation.py ...........                                [ 71%]
+2026-12-10T04:13:23.9430998Z tests/unit/test_launch.py ..............................                 [ 71%]
+2026-12-10T04:13:24.3880785Z tests/unit/test_native_contexts.py ..........................            [ 72%]
+2026-12-10T04:13:24.8017438Z tests/unit/test_native_incomplete_report.py ............................ [ 72%]
+2026-12-10T04:13:24.8203469Z .....                                                                    [ 72%]
+2026-12-10T04:13:25.1139996Z tests/unit/test_native_isolation.py .................................... [ 73%]
+2026-12-10T04:13:25.1938991Z ...............                                                          [ 73%]
+2026-12-10T04:13:25.7127574Z tests/unit/test_offline_provider.py ...............................      [ 74%]
+2026-12-10T04:13:25.8582579Z tests/unit/test_offline_provider_cleanup.py .............                [ 74%]
+2026-12-10T04:13:26.2321887Z tests/unit/test_opencode_api.py ........................................ [ 75%]
+2026-12-10T04:13:27.0078562Z ...............................................                          [ 76%]
+2026-12-10T04:13:28.3064642Z tests/unit/test_opencode_cold.py ....................................... [ 77%]
+2026-12-10T04:13:31.2076707Z ...................                                                      [ 77%]
+2026-12-10T04:13:31.5678568Z tests/unit/test_opencode_configuration.py ....                           [ 77%]
+2026-12-10T04:13:31.7505092Z tests/unit/test_opencode_history.py .................................... [ 78%]
+2026-12-10T04:13:31.9158698Z ................................                                         [ 78%]
+2026-12-10T04:13:33.0896521Z tests/unit/test_opencode_launch.py .........                             [ 78%]
+2026-12-10T04:13:33.6600371Z tests/unit/test_opencode_missing.py ...................................  [ 79%]
+2026-12-10T04:13:33.9420831Z tests/unit/test_opencode_origin.py ..................................... [ 80%]
+2026-12-10T04:13:34.0162221Z ..........                                                               [ 80%]
+2026-12-10T04:13:34.1886208Z tests/unit/test_opencode_readiness_fixture.py ...................        [ 80%]
+2026-12-10T04:13:34.6483009Z tests/unit/test_opencode_registration.py ..................              [ 81%]
+2026-12-10T04:13:36.5451396Z tests/unit/test_opencode_witness.py .................................... [ 81%]
+2026-12-10T04:13:36.7638611Z ....                                                                     [ 81%]
+2026-12-10T04:13:36.8347508Z tests/unit/test_opencode_write.py ................                       [ 82%]
+2026-12-10T04:13:36.8951354Z tests/unit/test_pi_configuration.py ...                                  [ 82%]
+2026-12-10T04:13:37.1010883Z tests/unit/test_pi_history.py .......................................... [ 82%]
+2026-12-10T04:13:37.3684443Z .......................................................                  [ 83%]
+2026-12-10T04:13:37.5694054Z tests/unit/test_pi_launch.py .......                                     [ 84%]
+2026-12-10T04:13:37.7672747Z tests/unit/test_pi_managed.py ...........................                [ 84%]
+2026-12-10T04:13:39.0734662Z tests/unit/test_pi_native.py ........................................... [ 85%]
+2026-12-10T04:13:40.9228129Z ........................................................................ [ 86%]
+2026-12-10T04:13:41.3554652Z ..............................                                           [ 87%]
+2026-12-10T04:13:42.4707897Z tests/unit/test_pi_native_suite.py ..................................... [ 87%]
+2026-12-10T04:13:43.3629710Z ...............................................................          [ 88%]
+2026-12-10T04:13:43.4612760Z tests/unit/test_pi_protocol.py ......................                    [ 89%]
+2026-12-10T04:13:43.6005382Z tests/unit/test_pi_read_context.py ..................................    [ 90%]
+2026-12-10T04:13:43.7979866Z tests/unit/test_pi_registration.py ..................................... [ 90%]
+2026-12-10T04:13:43.8521753Z ...............                                                          [ 90%]
+2026-12-10T04:13:43.9336973Z tests/unit/test_pi_storage.py ............                               [ 91%]
+2026-12-10T04:13:43.9444672Z tests/unit/test_pi_support.py ...                                        [ 91%]
+2026-12-10T04:13:44.0918108Z tests/unit/test_process_file_capture.py ...............                  [ 91%]
+2026-12-10T04:13:44.2763173Z tests/unit/test_provisioning.py ........................................ [ 92%]
+2026-12-10T04:13:44.3609783Z ...................                                                      [ 92%]
+2026-12-10T04:13:44.4861709Z tests/unit/test_release_ci_result.py ................................... [ 93%]
+2026-12-10T04:13:44.5108927Z ......                                                                   [ 93%]
+2026-12-10T04:13:44.8227409Z tests/unit/test_session.py .........................................     [ 94%]
+2026-12-10T04:13:44.8738829Z tests/unit/test_timer_command.py ....                                    [ 94%]
+2026-12-10T04:13:45.0692544Z tests/unit/test_timers.py ..............................                 [ 94%]
+2026-12-10T04:13:45.1946726Z tests/unit/test_tmux.py ..............................                   [ 95%]
+2026-12-10T04:13:45.2403368Z tests/unit/test_tmux_darwin_tty.py .............                         [ 95%]
+2026-12-10T04:13:45.3682834Z tests/unit/test_tmux_foreground.py ..................................... [ 96%]
+2026-12-10T04:13:45.3727833Z .                                                                        [ 96%]
+2026-12-10T04:13:45.7183262Z tests/unit/test_values.py .............................................. [ 97%]
+2026-12-10T04:13:45.7910426Z .....................                                                    [ 97%]
+2026-12-10T04:13:45.8643509Z tests/unit/test_watcher_batches.py ...................                   [ 97%]
+2026-12-10T04:13:45.9271115Z tests/unit/test_watcher_command.py .....                                 [ 97%]
+2026-12-10T04:13:46.0030687Z tests/unit/test_watcher_options.py ..........                            [ 98%]
+2026-12-10T04:13:46.1298751Z tests/unit/test_watcher_runtime.py ..........................            [ 98%]
+2026-12-10T04:13:48.5650371Z tests/unit/test_worker_gc.py .................................           [ 99%]
+2026-12-10T04:13:48.7126374Z tests/unit/test_worker_session.py ..............                         [ 99%]
+2026-12-10T04:13:53.0204914Z tests/unit/test_workers.py .................................             [100%]
+2026-12-10T04:13:53.0205919Z 
+2026-12-10T04:13:53.0206299Z =============================== warnings summary ===============================
+2026-12-10T04:13:53.0207604Z tests/integration/test_sync_command.py::test_json_reports_metadata_without_contents_and_warns_before_transfer
+2026-12-10T04:13:53.0209883Z   /home/runner/work/_temp/uv-python-dir/cpython-3.13.16-linux-x86_64-gnu/lib/python3.13/shutil.py:1425: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f220dfc40>
+2026-12-10T04:13:53.0211907Z     def get_terminal_size(fallback=(80, 24)):
+2026-12-10T04:13:53.0212862Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0214461Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0215258Z 
+2026-12-10T04:13:53.0216324Z tests/unit/test_antigravity_history.py::test_unverified_storage_identity_schema_or_envelope_is_conflict[UPDATE steps SET metadata=? WHERE idx=0-args4]
+2026-12-10T04:13:53.0218537Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:142: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f223e6e30>
+2026-12-10T04:13:53.0219656Z     known = [row[1] for row in expected.execute(f'PRAGMA table_info("{table}")')]
+2026-12-10T04:13:53.0220254Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0220962Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0221456Z 
+2026-12-10T04:13:53.0222058Z tests/unit/test_antigravity_history.py::test_unverified_storage_identity_schema_or_envelope_is_conflict[UPDATE steps SET metadata=? WHERE idx=0-args4]
+2026-12-10T04:13:53.0223544Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:142: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f223e62f0>
+2026-12-10T04:13:53.0224540Z     known = [row[1] for row in expected.execute(f'PRAGMA table_info("{table}")')]
+2026-12-10T04:13:53.0225298Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0226338Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0226771Z 
+2026-12-10T04:13:53.0227247Z tests/unit/test_antigravity_history.py::test_unverified_storage_identity_schema_or_envelope_is_conflict[UPDATE steps SET metadata=? WHERE idx=0-args4]
+2026-12-10T04:13:53.0228423Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:142: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f223e58a0>
+2026-12-10T04:13:53.0229345Z     known = [row[1] for row in expected.execute(f'PRAGMA table_info("{table}")')]
+2026-12-10T04:13:53.0229846Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0230438Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0230838Z 
+2026-12-10T04:13:53.0231322Z tests/unit/test_antigravity_history.py::test_unverified_storage_identity_schema_or_envelope_is_conflict[UPDATE steps SET metadata=? WHERE idx=0-args4]
+2026-12-10T04:13:53.0232477Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:142: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f223e6200>
+2026-12-10T04:13:53.0233375Z     known = [row[1] for row in expected.execute(f'PRAGMA table_info("{table}")')]
+2026-12-10T04:13:53.0233867Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0234443Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0235051Z 
+2026-12-10T04:13:53.0235688Z tests/unit/test_antigravity_history.py::test_unverified_storage_identity_schema_or_envelope_is_conflict[UPDATE steps SET metadata=? WHERE idx=0-args4]
+2026-12-10T04:13:53.0236978Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:142: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f223e73d0>
+2026-12-10T04:13:53.0237879Z     known = [row[1] for row in expected.execute(f'PRAGMA table_info("{table}")')]
+2026-12-10T04:13:53.0238362Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0238946Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0239347Z 
+2026-12-10T04:13:53.0239814Z tests/unit/test_antigravity_history.py::test_unverified_storage_identity_schema_or_envelope_is_conflict[UPDATE steps SET metadata=? WHERE idx=0-args4]
+2026-12-10T04:13:53.0240975Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:142: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20deaf20>
+2026-12-10T04:13:53.0241883Z     known = [row[1] for row in expected.execute(f'PRAGMA table_info("{table}")')]
+2026-12-10T04:13:53.0242372Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0242948Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0243354Z 
+2026-12-10T04:13:53.0243822Z tests/unit/test_antigravity_history.py::test_unverified_storage_identity_schema_or_envelope_is_conflict[UPDATE steps SET metadata=? WHERE idx=0-args4]
+2026-12-10T04:13:53.0245024Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:142: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20deb2e0>
+2026-12-10T04:13:53.0246151Z     known = [row[1] for row in expected.execute(f'PRAGMA table_info("{table}")')]
+2026-12-10T04:13:53.0246644Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0247228Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0247625Z 
+2026-12-10T04:13:53.0248237Z tests/unit/test_antigravity_history.py::test_unverified_storage_identity_schema_or_envelope_is_conflict[UPDATE steps SET metadata=? WHERE idx=0-args4]
+2026-12-10T04:13:53.0249393Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:142: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20deb010>
+2026-12-10T04:13:53.0250288Z     known = [row[1] for row in expected.execute(f'PRAGMA table_info("{table}")')]
+2026-12-10T04:13:53.0250772Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0251341Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0251749Z 
+2026-12-10T04:13:53.0252218Z tests/unit/test_antigravity_history.py::test_unverified_storage_identity_schema_or_envelope_is_conflict[UPDATE steps SET metadata=? WHERE idx=0-args4]
+2026-12-10T04:13:53.0253370Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:142: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20de89a0>
+2026-12-10T04:13:53.0254262Z     known = [row[1] for row in expected.execute(f'PRAGMA table_info("{table}")')]
+2026-12-10T04:13:53.0254743Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0255311Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0255827Z 
+2026-12-10T04:13:53.0256295Z tests/unit/test_antigravity_history.py::test_unverified_storage_identity_schema_or_envelope_is_conflict[UPDATE steps SET metadata=? WHERE idx=0-args4]
+2026-12-10T04:13:53.0257439Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:142: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20deb5b0>
+2026-12-10T04:13:53.0258462Z     known = [row[1] for row in expected.execute(f'PRAGMA table_info("{table}")')]
+2026-12-10T04:13:53.0258942Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0259510Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0259910Z 
+2026-12-10T04:13:53.0260251Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0261272Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f220de4d0>
+2026-12-10T04:13:53.0262119Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0262555Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0263142Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0263547Z 
+2026-12-10T04:13:53.0263887Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0264916Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f220ddc60>
+2026-12-10T04:13:53.0265870Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0266385Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0267012Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0267422Z 
+2026-12-10T04:13:53.0267766Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0268807Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f226a7e20>
+2026-12-10T04:13:53.0269786Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0270229Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0270804Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0271209Z 
+2026-12-10T04:13:53.0271543Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0272573Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f223e7100>
+2026-12-10T04:13:53.0273414Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0273844Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0274417Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0274825Z 
+2026-12-10T04:13:53.0275169Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0276472Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f223e6890>
+2026-12-10T04:13:53.0277328Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0277841Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0278420Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0278829Z 
+2026-12-10T04:13:53.0279323Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0280399Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f220ded40>
+2026-12-10T04:13:53.0281237Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0281665Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0282247Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0282654Z 
+2026-12-10T04:13:53.0282994Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0284027Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f223e6020>
+2026-12-10T04:13:53.0284877Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0285299Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0286015Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0286434Z 
+2026-12-10T04:13:53.0286774Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0287824Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f223e6c50>
+2026-12-10T04:13:53.0288671Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0289101Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0289684Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0290093Z 
+2026-12-10T04:13:53.0290432Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0291584Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f223e6b60>
+2026-12-10T04:13:53.0292434Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0292855Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0293426Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0293843Z 
+2026-12-10T04:13:53.0294174Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0295201Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f223e6a70>
+2026-12-10T04:13:53.0296151Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0296581Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0297166Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0297565Z 
+2026-12-10T04:13:53.0297905Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0298934Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f223e5f30>
+2026-12-10T04:13:53.0299780Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0300202Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0300985Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0301391Z 
+2026-12-10T04:13:53.0301726Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0302758Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f223e7790>
+2026-12-10T04:13:53.0303609Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0304031Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0304607Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0305007Z 
+2026-12-10T04:13:53.0305344Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0306484Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f223e4040>
+2026-12-10T04:13:53.0307341Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0307763Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0308337Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0308740Z 
+2026-12-10T04:13:53.0309072Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0310103Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f223e5210>
+2026-12-10T04:13:53.0310937Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0311367Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0311949Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0312353Z 
+2026-12-10T04:13:53.0312809Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0313845Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f223e76a0>
+2026-12-10T04:13:53.0314688Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0315105Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0315912Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0316334Z 
+2026-12-10T04:13:53.0316669Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0317708Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f223e7010>
+2026-12-10T04:13:53.0318544Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0318963Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0319541Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0319939Z 
+2026-12-10T04:13:53.0320274Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0321298Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20deb6a0>
+2026-12-10T04:13:53.0322304Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0322733Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0323317Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0323731Z 
+2026-12-10T04:13:53.0324064Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0325099Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20deba60>
+2026-12-10T04:13:53.0326075Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0326496Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0327073Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0327476Z 
+2026-12-10T04:13:53.0327898Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0328931Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20deb970>
+2026-12-10T04:13:53.0329775Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0330200Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0330774Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0331177Z 
+2026-12-10T04:13:53.0331506Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0332541Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20debb50>
+2026-12-10T04:13:53.0333380Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0333821Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0334542Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0334958Z 
+2026-12-10T04:13:53.0335306Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0336477Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20deb880>
+2026-12-10T04:13:53.0337341Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0337778Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0338367Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0338775Z 
+2026-12-10T04:13:53.0339118Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0340161Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20deb4c0>
+2026-12-10T04:13:53.0341012Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0341442Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0342034Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0342445Z 
+2026-12-10T04:13:53.0342786Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0343816Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20deb100>
+2026-12-10T04:13:53.0344792Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0345224Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0345905Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0346310Z 
+2026-12-10T04:13:53.0346649Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0347678Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20deb1f0>
+2026-12-10T04:13:53.0348519Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0348957Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0349548Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0349947Z 
+2026-12-10T04:13:53.0350287Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0351341Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20deb3d0>
+2026-12-10T04:13:53.0352186Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0352611Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0353186Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0353590Z 
+2026-12-10T04:13:53.0353926Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0354957Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20dea980>
+2026-12-10T04:13:53.0356036Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0356468Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0357050Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0357451Z 
+2026-12-10T04:13:53.0357787Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0358813Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20dea890>
+2026-12-10T04:13:53.0359657Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0360087Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0360664Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0361078Z 
+2026-12-10T04:13:53.0361414Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0362459Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20deac50>
+2026-12-10T04:13:53.0363336Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0363769Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0364416Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0364956Z 
+2026-12-10T04:13:53.0365307Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0366452Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20deae30>
+2026-12-10T04:13:53.0367308Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0367735Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0368321Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0368718Z 
+2026-12-10T04:13:53.0369057Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0370085Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20deab60>
+2026-12-10T04:13:53.0370936Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0371362Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0371941Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0372344Z 
+2026-12-10T04:13:53.0372678Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0373703Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20deaa70>
+2026-12-10T04:13:53.0374542Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0374962Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0375638Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0376046Z 
+2026-12-10T04:13:53.0376379Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0377518Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f223e7880>
+2026-12-10T04:13:53.0378366Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0378787Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0379360Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0379803Z 
+2026-12-10T04:13:53.0380149Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0381186Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20dea5c0>
+2026-12-10T04:13:53.0382042Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0382485Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0383082Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0383483Z 
+2026-12-10T04:13:53.0383823Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0384859Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20dea200>
+2026-12-10T04:13:53.0385806Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0386238Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0386947Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0387356Z 
+2026-12-10T04:13:53.0387701Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0388732Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20dead40>
+2026-12-10T04:13:53.0389577Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0390014Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0390589Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0390989Z 
+2026-12-10T04:13:53.0407874Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0409239Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20dea3e0>
+2026-12-10T04:13:53.0410131Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0410577Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0411181Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0411597Z 
+2026-12-10T04:13:53.0411957Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0413001Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20dea4d0>
+2026-12-10T04:13:53.0413849Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0414284Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0414868Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0415263Z 
+2026-12-10T04:13:53.0416022Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0417101Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20dea7a0>
+2026-12-10T04:13:53.0417960Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0418386Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0418961Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0419359Z 
+2026-12-10T04:13:53.0419703Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0420739Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20de8310>
+2026-12-10T04:13:53.0421573Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0421993Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0422563Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0422957Z 
+2026-12-10T04:13:53.0423290Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0424300Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20de8220>
+2026-12-10T04:13:53.0425284Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0425838Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0426436Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0426847Z 
+2026-12-10T04:13:53.0427189Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0428221Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20dea6b0>
+2026-12-10T04:13:53.0429085Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0429508Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0430098Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0430502Z 
+2026-12-10T04:13:53.0430839Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0431872Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20de9990>
+2026-12-10T04:13:53.0432719Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0433147Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0433721Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0434140Z 
+2026-12-10T04:13:53.0434489Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0435651Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20de9e40>
+2026-12-10T04:13:53.0436510Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0436938Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0437652Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0438065Z 
+2026-12-10T04:13:53.0438410Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0439438Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20de9b70>
+2026-12-10T04:13:53.0440285Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0440711Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0441286Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0441690Z 
+2026-12-10T04:13:53.0442027Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0443051Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20de8a90>
+2026-12-10T04:13:53.0443882Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0444304Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0444877Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0445271Z 
+2026-12-10T04:13:53.0445712Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0446857Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20de8130>
+2026-12-10T04:13:53.0447698Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0448119Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0448682Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0449082Z 
+2026-12-10T04:13:53.0449416Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0450430Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20de9a80>
+2026-12-10T04:13:53.0451258Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0451680Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0452251Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0452642Z 
+2026-12-10T04:13:53.0452979Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0453994Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20de87c0>
+2026-12-10T04:13:53.0454829Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0455252Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0455934Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0456343Z 
+2026-12-10T04:13:53.0456683Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0457714Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20dea2f0>
+2026-12-10T04:13:53.0458675Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0459114Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0459696Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0460094Z 
+2026-12-10T04:13:53.0460449Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0461475Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20de85e0>
+2026-12-10T04:13:53.0462325Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0462750Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0463318Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0463725Z 
+2026-12-10T04:13:53.0464069Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0465091Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20de8c70>
+2026-12-10T04:13:53.0466030Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0466455Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0467037Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0467566Z 
+2026-12-10T04:13:53.0467907Z tests/unit/test_antigravity_images.py::test_existing_image_structural_metadata_warns_without_value_output[False]
+2026-12-10T04:13:53.0468930Z   /home/runner/work/git-harness/git-harness/works/src/git_harness/harnesses/antigravity/history.py:162: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x768f20de9d50>
+2026-12-10T04:13:53.0469770Z     f'"{name}"' if name in columns else "NULL" for name in known
+2026-12-10T04:13:53.0470192Z   Enable tracemalloc to get traceback where the object was allocated.
+2026-12-10T04:13:53.0470760Z   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+2026-12-10T04:13:53.0471163Z 
+2026-12-10T04:13:53.0471384Z -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2026-12-10T04:13:53.0471920Z ----------- generated xml file: /home/runner/work/_temp/portable.xml -----------
+2026-12-10T04:13:53.0472376Z ================================ tests coverage ================================
+2026-12-10T04:13:53.0472832Z _______________ coverage: platform linux, python 3.13.16-final-0 _______________
+2026-12-10T04:13:53.0473132Z 
+2026-12-10T04:13:53.0473325Z Name                                                     Stmts   Miss Branch BrPart  Cover   Missing
+2026-12-10T04:13:53.0473827Z ----------------------------------------------------------------------------------------------------
+2026-12-10T04:13:53.0474348Z src/git_harness/__init__.py                                  1      0      0      0   100%
+2026-12-10T04:13:53.0474852Z src/git_harness/__main__.py                                  2      2      0      0     0%   3-5
+2026-12-10T04:13:53.0476123Z src/git_harness/activation.py                              549     57    224     43    87%   114, 135-137, 146, 188, 191, 202, 210, 277, 281, 289, 336, 347, 382-383, 432-434, 440, 453-454, 464-465, 522-524, 549, 554, 556-557, 566, 621, 625, 631, 662, 667, 677, 682, 688, 701, 723->722, 727, 745, 748, 768, 790, 793, 798, 800, 802, 804, 812, 840, 850, 883, 913, 919
+2026-12-10T04:13:53.0477260Z src/git_harness/cli.py                                      54      0     12      0   100%
+2026-12-10T04:13:53.0477769Z src/git_harness/commands/__init__.py                        12      0      0      0   100%
+2026-12-10T04:13:53.0478448Z src/git_harness/commands/base.py                             6      0      0      0   100%
+2026-12-10T04:13:53.0478993Z src/git_harness/commands/check.py                           26      0     12      1    97%   40->35
+2026-12-10T04:13:53.0479608Z src/git_harness/commands/config.py                         133      3     70      1    98%   122-123, 209
+2026-12-10T04:13:53.0480177Z src/git_harness/commands/init.py                            61      2     24      1    96%   94-96
+2026-12-10T04:13:53.0480727Z src/git_harness/commands/message.py                         27      0      6      1    97%   51->53
+2026-12-10T04:13:53.0481267Z src/git_harness/commands/prime.py                           11      0      0      0   100%
+2026-12-10T04:13:53.0481787Z src/git_harness/commands/run.py                             32      0      4      0   100%
+2026-12-10T04:13:53.0482326Z src/git_harness/commands/stop.py                            64      5     26      2    90%   80-89, 103->105
+2026-12-10T04:13:53.0482866Z src/git_harness/commands/sync.py                            49      0     14      0   100%
+2026-12-10T04:13:53.0483391Z src/git_harness/commands/timer.py                           45      0      8      1    98%   77->82
+2026-12-10T04:13:53.0484242Z src/git_harness/commands/watcher.py                        409     25    148     12    93%   141->145, 149, 260-278, 397-398, 401->exit, 434->exit, 449->exit, 467, 475->482, 488->exit, 492-497, 500->exit, 503, 577
+2026-12-10T04:13:53.0485110Z src/git_harness/configuration.py                           162      6     62      5    95%   51, 68, 99, 118, 221, 223
+2026-12-10T04:13:53.0485765Z src/git_harness/defaults.py                                 47      0      0      0   100%
+2026-12-10T04:13:53.0486430Z src/git_harness/delivery.py                                 84      5     30      3    93%   84, 101, 107, 117-118
+2026-12-10T04:13:53.0486994Z src/git_harness/diagnostics.py                              56      5      6      1    90%   22, 55, 57-59
+2026-12-10T04:13:53.0487530Z src/git_harness/errors.py                                   16      1      0      0    94%   25
+2026-12-10T04:13:53.0488047Z src/git_harness/harnesses/__init__.py                        9      0      0      0   100%
+2026-12-10T04:13:53.0488592Z src/git_harness/harnesses/antigravity/__init__.py            0      0      0      0   100%
+2026-12-10T04:13:53.0489249Z src/git_harness/harnesses/antigravity/adapter.py           118      9     42      3    91%   103, 107, 116-117, 124, 134-135, 141-142
+2026-12-10T04:13:53.0489992Z src/git_harness/harnesses/antigravity/checkpoint.py        110      9     52      9    89%   43, 60, 82, 85, 88, 130, 181, 183, 221
+2026-12-10T04:13:53.0490806Z src/git_harness/harnesses/antigravity/configuration.py      97     13     36     11    82%   19, 33->35, 36, 38, 40-41, 49->51, 57-58, 65, 68, 84, 93, 95, 98
+2026-12-10T04:13:53.0491554Z src/git_harness/harnesses/antigravity/delivery.py           23      0     12      0   100%
+2026-12-10T04:13:53.0492239Z src/git_harness/harnesses/antigravity/foreground.py        133     24     40      3    81%   51, 155, 174-175, 193-196, 205-221
+2026-12-10T04:13:53.0493126Z src/git_harness/harnesses/antigravity/history.py           471     18    208     17    95%   80, 127, 135, 212, 384->382, 401, 412-413, 524, 577, 585, 622, 639, 648, 727, 774-775, 868, 888
+2026-12-10T04:13:53.0494212Z src/git_harness/harnesses/antigravity/native.py            357     30    130     22    89%   81, 101, 108, 181, 185, 188, 195, 202->205, 244, 251, 272, 361, 364, 391, 414, 424, 509, 512-515, 522, 548, 562, 579, 588-591, 595-596
+2026-12-10T04:13:53.0495176Z src/git_harness/harnesses/antigravity/read_context.py      108      9     30      9    87%   26, 58, 71, 78, 110, 112, 117, 202, 206
+2026-12-10T04:13:53.0496047Z src/git_harness/harnesses/antigravity/registration.py       86     20     20      5    73%   26-43, 59, 65, 70->94, 132, 146
+2026-12-10T04:13:53.0497065Z src/git_harness/harnesses/antigravity/runtime.py           333     18    158     17    92%   60, 80, 106, 129->125, 132, 163, 296->300, 375->377, 388, 404, 412-413, 429, 439, 463, 488, 491, 496-498, 512
+2026-12-10T04:13:53.0498141Z src/git_harness/harnesses/antigravity/selection.py         241     22     68     17    87%   44, 47, 51, 53-54, 160->157, 162-163, 186, 196, 206, 243, 268, 274, 290, 295, 332, 344, 369-370, 386, 389, 404
+2026-12-10T04:13:53.0499041Z src/git_harness/harnesses/antigravity/storage.py            63     10     20      6    78%   34, 43-47, 51, 64, 70, 75->77, 82-83
+2026-12-10T04:13:53.0499768Z src/git_harness/harnesses/antigravity/terminal.py           60     10     22      8    78%   24, 36, 42, 46, 49, 66, 79, 85, 108-117
+2026-12-10T04:13:53.0500493Z src/git_harness/harnesses/antigravity/wire.py               68      9     34      8    83%   16, 27, 33->43, 35, 48, 71, 82, 89, 91-92
+2026-12-10T04:13:53.0501207Z src/git_harness/harnesses/antigravity/write.py              59      8     16      8    79%   21, 31, 41, 44, 48, 52, 58, 88
+2026-12-10T04:13:53.0501824Z src/git_harness/harnesses/base.py                          142      0      8      0   100%
+2026-12-10T04:13:53.0502370Z src/git_harness/harnesses/claude/__init__.py                 0      0      0      0   100%
+2026-12-10T04:13:53.0502959Z src/git_harness/harnesses/claude/adapter.py                 31      2      0      0    94%   60-62
+2026-12-10T04:13:53.0503577Z src/git_harness/harnesses/claude/channel.py                124      2     34      0    99%   194-195
+2026-12-10T04:13:53.0504236Z src/git_harness/harnesses/claude/channel_binding.py        150      4     56      5    96%   43->48, 151, 171, 232, 273
+2026-12-10T04:13:53.0505015Z src/git_harness/harnesses/claude/channel_server.py         202      8     58     11    93%   65, 78, 115, 118, 121, 175, 178->193, 197->203, 267, 273->275, 322
+2026-12-10T04:13:53.0506052Z src/git_harness/harnesses/claude/channel_wire.py           121      4     56      5    95%   48, 50, 92, 151->exit, 165->167, 174
+2026-12-10T04:13:53.0506707Z src/git_harness/harnesses/claude/composer.py                23      0     10      0   100%
+2026-12-10T04:13:53.0507340Z src/git_harness/harnesses/claude/configuration.py           63      5     24      5    89%   18, 40, 44, 48, 99
+2026-12-10T04:13:53.0508276Z src/git_harness/harnesses/claude/history.py                432     25    220     21    93%   149-150, 160, 196, 234, 255, 285, 288, 384, 387, 415, 433, 445->436, 448, 450, 454, 562, 572-573, 595, 676-677, 679, 681, 703-704, 728->750
+2026-12-10T04:13:53.0509167Z src/git_harness/harnesses/claude/hooks.py                   33      6      8      1    83%   14, 58-62
+2026-12-10T04:13:53.0509829Z src/git_harness/harnesses/claude/import_activity.py        107      8     40      8    89%   41, 46, 48, 57, 62, 83, 115, 124
+2026-12-10T04:13:53.0510532Z src/git_harness/harnesses/claude/launch.py                  81      8     20      5    87%   61, 75, 79, 98, 106, 127-129
+2026-12-10T04:13:53.0511320Z src/git_harness/harnesses/claude/managed.py                159     22     58     16    82%   38, 47, 59, 61, 80, 148, 158-160, 175, 228-231, 253, 264, 286, 295, 299, 306, 311, 317
+2026-12-10T04:13:53.0512149Z src/git_harness/harnesses/claude/metadata.py               186     11     62      8    92%   51, 65, 77, 109, 112, 121, 124-125, 146, 221, 342
+2026-12-10T04:13:53.0512841Z src/git_harness/harnesses/claude/observation.py             75      2     20      2    96%   37, 93
+2026-12-10T04:13:53.0513451Z src/git_harness/harnesses/claude/read_context.py            25      0     10      0   100%
+2026-12-10T04:13:53.0514204Z src/git_harness/harnesses/claude/storage.py                226     19     90     16    88%   61, 66, 76, 79, 84-86, 114->118, 129, 133, 146, 205, 214, 229, 240, 248, 264, 326, 349, 365
+2026-12-10T04:13:53.0514994Z src/git_harness/harnesses/claude/supervisor.py             130      6     30      3    94%   119, 122, 217-220
+2026-12-10T04:13:53.0515719Z src/git_harness/harnesses/codex/__init__.py                  0      0      0      0   100%
+2026-12-10T04:13:53.0516404Z src/git_harness/harnesses/codex/adapter.py                  51      0     16      0   100%
+2026-12-10T04:13:53.0517026Z src/git_harness/harnesses/codex/api.py                     283     13    112      4    95%   61-73, 220, 316, 448-449
+2026-12-10T04:13:53.0517658Z src/git_harness/harnesses/codex/configuration.py            45      0     16      0   100%
+2026-12-10T04:13:53.0518280Z src/git_harness/harnesses/codex/handoff.py                  66      5     30      5    90%   52, 73, 90, 94, 111
+2026-12-10T04:13:53.0519125Z src/git_harness/harnesses/codex/history.py                 277     20    142     19    91%   83, 93-95, 171, 194, 285, 294-295, 298, 304, 313, 321, 328->332, 330->329, 347, 367, 376, 380, 386, 418, 481
+2026-12-10T04:13:53.0520002Z src/git_harness/harnesses/codex/import_config.py            57      7     12      4    84%   73-83, 88->90, 93, 96->98, 97
+2026-12-10T04:13:53.0520756Z src/git_harness/harnesses/codex/launch.py                  213     18     50      8    89%   62-68, 107, 140-141, 152, 211, 240, 254, 263, 267, 294-297, 312
+2026-12-10T04:13:53.0521458Z src/git_harness/harnesses/codex/owned.py                    92      2     34      1    98%   69, 75
+2026-12-10T04:13:53.0522037Z src/git_harness/harnesses/codex/probe.py                    85      0     24      0   100%
+2026-12-10T04:13:53.0522610Z src/git_harness/harnesses/codex/read_context.py             26      0     10      0   100%
+2026-12-10T04:13:53.0523216Z src/git_harness/harnesses/codex/registration.py            146      2     54      2    98%   108, 123
+2026-12-10T04:13:53.0523987Z src/git_harness/harnesses/codex/runtime.py                 236     17     92     11    91%   48, 59, 107, 109-110, 113, 118, 235, 242, 255, 276, 278-280, 302, 326, 361-363
+2026-12-10T04:13:53.0524976Z src/git_harness/harnesses/codex/storage.py                 229     18     84     13    89%   57, 62, 76-78, 191, 195, 211, 230, 246, 268, 277, 291, 316, 356, 389-390, 406
+2026-12-10T04:13:53.0525797Z src/git_harness/harnesses/codex/terminal.py                115      0     56      0   100%
+2026-12-10T04:13:53.0526371Z src/git_harness/harnesses/opencode/__init__.py               0      0      0      0   100%
+2026-12-10T04:13:53.0527006Z src/git_harness/harnesses/opencode/adapter.py               46      8      6      2    81%   80, 87, 95-97, 100-102, 105-107
+2026-12-10T04:13:53.0527716Z src/git_harness/harnesses/opencode/api.py                  216      8     66      5    95%   160, 182-183, 225, 273, 310, 312->314, 373-374
+2026-12-10T04:13:53.0528455Z src/git_harness/harnesses/opencode/cold.py                 101     10     30      8    85%   50->52, 57->61, 68, 101-104, 106, 118, 135, 178, 180
+2026-12-10T04:13:53.0529127Z src/git_harness/harnesses/opencode/configuration.py         26      0     10      0   100%
+2026-12-10T04:13:53.0530197Z src/git_harness/harnesses/opencode/history.py              366     37    188     33    87%   74, 119-120, 126-127, 129, 136->135, 163, 168, 170-171, 177, 180, 194, 202, 248, 274, 282, 303, 309, 428, 430->432, 444, 447-448, 456, 458->380, 463, 466, 470, 483, 490, 577, 580, 584, 586-587, 627, 660-662
+2026-12-10T04:13:53.0531266Z src/git_harness/harnesses/opencode/launch.py                47      9     22      3    77%   47-50, 60, 67-70
+2026-12-10T04:13:53.0531966Z src/git_harness/harnesses/opencode/origin.py               137     18     60     10    84%   20, 29, 38, 62-65, 123, 148, 170-175, 186, 204, 217
+2026-12-10T04:13:53.0532661Z src/git_harness/harnesses/opencode/profile.py               35      2     16      2    92%   28, 44
+2026-12-10T04:13:53.0533295Z src/git_harness/harnesses/opencode/read.py                  74      5     28      3    92%   42, 82, 86-87, 114
+2026-12-10T04:13:53.0533939Z src/git_harness/harnesses/opencode/read_context.py          60      4     22      4    90%   29, 44, 53, 87
+2026-12-10T04:13:53.0534695Z src/git_harness/harnesses/opencode/registration.py         156     22     44      6    85%   47-58, 90, 119, 126-128, 141, 155-156, 196, 235, 268, 272
+2026-12-10T04:13:53.0535502Z src/git_harness/harnesses/opencode/send.py                  30      0      6      0   100%
+2026-12-10T04:13:53.0536438Z src/git_harness/harnesses/opencode/witness.py              195     29     82     20    82%   48, 64, 77, 85-97, 99, 113, 121, 124, 163, 183, 191, 194, 215, 217, 252, 268, 273, 300, 305, 323, 344
+2026-12-10T04:13:53.0537234Z src/git_harness/harnesses/opencode/write.py                 42      1      6      1    96%   39
+2026-12-10T04:13:53.0537802Z src/git_harness/harnesses/pi/__init__.py                     0      0      0      0   100%
+2026-12-10T04:13:53.0538401Z src/git_harness/harnesses/pi/activity.py                    94     10     40      5    87%   51, 64, 68, 101-102, 104-112
+2026-12-10T04:13:53.0539001Z src/git_harness/harnesses/pi/adapter.py                     30      0      0      0   100%
+2026-12-10T04:13:53.0539579Z src/git_harness/harnesses/pi/configuration.py               22      0      4      0   100%
+2026-12-10T04:13:53.0540503Z src/git_harness/harnesses/pi/history.py                    435     28    236     27    92%   60, 138-139, 186, 192, 195, 201, 208, 212, 219, 224-226, 263, 268->272, 334->336, 394, 403, 408, 411, 451, 486, 532, 554, 623-624, 702, 764-766, 810->732, 812, 822
+2026-12-10T04:13:53.0541439Z src/git_harness/harnesses/pi/launch.py                      72      5     28      5    90%   27, 58, 73, 77, 99
+2026-12-10T04:13:53.0542106Z src/git_harness/harnesses/pi/managed.py                    154      8     50      8    92%   75, 81, 146, 195, 224-227, 239->241, 292, 301
+2026-12-10T04:13:53.0542787Z src/git_harness/harnesses/pi/native.py                     166      6     82      6    95%   38, 55, 59, 169, 223, 230
+2026-12-10T04:13:53.0543429Z src/git_harness/harnesses/pi/protocol.py                    90     14     34      6    82%   29-41, 43, 87, 102, 107, 131
+2026-12-10T04:13:53.0544204Z src/git_harness/harnesses/pi/read_context.py                82      5     38      4    92%   32, 34, 45, 57, 155
+2026-12-10T04:13:53.0544940Z src/git_harness/harnesses/pi/registration.py               190     21     72     14    86%   27, 39, 64, 66, 87, 89, 121, 153, 156, 158, 163, 232, 245, 319, 322-328
+2026-12-10T04:13:53.0545781Z src/git_harness/harnesses/pi/storage.py                    110      8     30      5    89%   31, 36-38, 66, 105, 130, 186
+2026-12-10T04:13:53.0547634Z src/git_harness/history.py                                1445     94    602     83    91%   197-198, 278, 291, 301, 310, 329, 472, 528, 555, 558-559, 562, 573, 575-576, 623, 632, 666, 675, 683, 701, 707, 710, 715, 717, 719, 759, 765, 777, 787, 821, 832, 844, 846, 909, 916, 931, 990, 1014, 1017, 1021, 1061-1062, 1069, 1071->1073, 1084, 1086, 1095-1097, 1104, 1112, 1119, 1121, 1127, 1140, 1160, 1164, 1171, 1181->1187, 1184, 1322, 1397, 1447, 1458, 1519, 1602, 1619, 1720, 1728, 1743, 1774-1775, 1783, 1790->exit, 1801, 1805, 1958, 1978, 1990, 2070, 2089, 2098, 2110, 2169, 2178, 2205, 2252, 2260, 2266-2267, 2270, 2279, 2329, 2377, 2383
+2026-12-10T04:13:53.0549411Z src/git_harness/invocation.py                               28      0      4      0   100%
+2026-12-10T04:13:53.0550132Z src/git_harness/launch.py                                  266     21    114     13    91%   64, 109, 152->148, 161, 174, 195, 197, 236, 349, 356, 359-365, 377, 462-465, 496->505, 503-504, 507-510
+2026-12-10T04:13:53.0550830Z src/git_harness/options.py                                  18      0      2      0   100%
+2026-12-10T04:13:53.0552015Z src/git_harness/processes.py                               531     48    204     37    88%   123-125, 144->142, 149, 228-229, 233-234, 351, 353, 370, 395, 401, 413, 421, 428, 432, 437-439, 444, 447-448, 488, 525-527, 550, 554, 559, 565->572, 566->565, 568->565, 573, 577->583, 597, 617->623, 644, 749, 751, 772-773, 776-777, 787-788, 807-808, 812, 814, 818, 847, 912-914, 961->967, 967->970
+2026-12-10T04:13:53.0553669Z src/git_harness/session.py                                 612     25    276     20    95%   137, 206, 257->254, 261, 267, 309, 372, 390-397, 489, 513->516, 516->519, 547-550, 586-587, 629, 687, 690, 697-699, 766->768, 773, 793, 1026, 1092->1094, 1105-1107
+2026-12-10T04:13:53.0554567Z src/git_harness/timers.py                                  180      4     46      2    97%   163, 177-178, 255
+2026-12-10T04:13:53.0555152Z src/git_harness/tmux.py                                    151      8     46      4    94%   163, 176-177, 186, 225-226, 232, 239
+2026-12-10T04:13:53.0555830Z src/git_harness/validation.py                               62      0     20      0   100%
+2026-12-10T04:13:53.0556658Z src/git_harness/worker_gc.py                               193     33     94     15    82%   37, 52, 67, 86, 87->89, 101, 108, 118, 123->94, 125-128, 135-136, 138, 143-146, 151-152, 169, 191-194, 210-211, 218-221, 243-244, 251-252, 264-265
+2026-12-10T04:13:53.0557497Z ----------------------------------------------------------------------------------------------------
+2026-12-10T04:13:53.0557970Z TOTAL                                                    14875   1045   5678    738    91%
+2026-12-10T04:13:53.0558428Z Coverage JSON written to file /home/runner/work/_temp/coverage.json
+2026-12-10T04:13:53.2092265Z Required test coverage of 85% reached. Total coverage: 91.00%
+2026-12-10T04:13:53.2093207Z ========= 5461 passed, 30 deselected, 63 warnings in 152.53s (0:02:32) =========
+2026-12-10T04:13:53.5434372Z ##[group]Run uv run --locked python scripts/report_ci.py --junit "$RUNNER_TEMP/portable.xml" --coverage "$RUNNER_TEMP/coverage.json" --output reports/portable.json
+2026-12-10T04:13:53.5435861Z [36;1muv run --locked python scripts/report_ci.py --junit "$RUNNER_TEMP/portable.xml" --coverage "$RUNNER_TEMP/coverage.json" --output reports/portable.json[0m
+2026-12-10T04:13:53.5468678Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T04:13:53.5469220Z env:
+2026-12-10T04:13:53.5469515Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-10T04:13:53.5469875Z   UV_PYTHON: 3.13
+2026-12-10T04:13:53.5470159Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-10T04:13:53.5470476Z ##[endgroup]
+2026-12-10T04:13:53.6267152Z ##[group]Run uv build
+2026-12-10T04:13:53.6267460Z [36;1muv build[0m
+2026-12-10T04:13:53.6267774Z [36;1muv run --locked python scripts/verify_distribution.py[0m
+2026-12-10T04:13:53.6300282Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T04:13:53.6300639Z env:
+2026-12-10T04:13:53.6300933Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-10T04:13:53.6301290Z   UV_PYTHON: 3.13
+2026-12-10T04:13:53.6301554Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-10T04:13:53.6301863Z ##[endgroup]
+2026-12-10T04:13:53.6421906Z Building source distribution...
+2026-12-10T04:13:54.0779609Z Building wheel from source distribution...
+2026-12-10T04:13:54.3863068Z Successfully built dist/git_harness-1.0.0.tar.gz
+2026-12-10T04:13:54.3864376Z Successfully built dist/git_harness-1.0.0-py3-none-any.whl
+2026-12-10T04:14:18.2515087Z {"artifacts": ["git_harness-1.0.0-py3-none-any.whl", "git_harness-1.0.0.tar.gz"], "checks": 29, "result": "passed"}
+2026-12-10T04:14:18.2730259Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-10T04:14:18.2730719Z with:
+2026-12-10T04:14:18.2730959Z   name: portable-ubuntu-latest-3.13-1
+2026-12-10T04:14:18.2731275Z   path: works/reports/*.json
+2026-12-10T04:14:18.2731541Z   if-no-files-found: warn
+2026-12-10T04:14:18.2731784Z   retention-days: 7
+2026-12-10T04:14:18.2732017Z   compression-level: 6
+2026-12-10T04:14:18.2732243Z   overwrite: false
+2026-12-10T04:14:18.2732469Z   include-hidden-files: false
+2026-12-10T04:14:18.2732716Z   archive: true
+2026-12-10T04:14:18.2732922Z env:
+2026-12-10T04:14:18.2733200Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-10T04:14:18.2733568Z   UV_PYTHON: 3.13
+2026-12-10T04:14:18.2733831Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-10T04:14:18.2734146Z ##[endgroup]
+2026-12-10T04:14:18.4215126Z With the provided path, there will be 1 file uploaded
+2026-12-10T04:14:18.4216608Z Artifact name is valid!
+2026-12-10T04:14:18.4218434Z Root directory input is valid!
+2026-12-10T04:14:18.6641547Z Uploading artifact: portable-ubuntu-latest-3.13-1.zip
+2026-12-10T04:14:18.6682637Z Beginning upload of artifact content to blob storage
+2026-12-10T04:14:18.7990940Z Uploaded bytes 266
+2026-12-10T04:14:18.8284762Z Finished uploading artifact content to blob storage!
+2026-12-10T04:14:18.8286340Z SHA256 digest of uploaded artifact is 677ff862f44cc9371309c9b40c4c3ad40a711314972bbf17a3f8bd31ea537d91
+2026-12-10T04:14:18.8287735Z Finalizing artifact upload
+2026-12-10T04:14:19.2007375Z Artifact portable-ubuntu-latest-3.13-1 successfully finalized. Artifact ID 16365860594
+2026-12-10T04:14:19.2008623Z Artifact portable-ubuntu-latest-3.13-1 has been successfully uploaded! Final size is 266 bytes. Artifact ID is 16365860594
+2026-12-10T04:14:19.2011444Z Artifact download URL: https://github.com/neprel/git-harness/actions/runs/48470024655/artifacts/16365860594
+2026-12-10T04:14:19.2230297Z Post job cleanup.
+2026-12-10T04:14:19.3447458Z UV_CACHE_DIR is already set to /home/runner/work/_temp/setup-uv-cache
+2026-12-10T04:14:19.3450287Z UV_PYTHON_INSTALL_DIR is already set to /home/runner/work/_temp/uv-python-dir
+2026-12-10T04:14:19.3453108Z Cache hit occurred on key setup-uv-2-x86_64-unknown-linux-gnu-ubuntu-26.04-3.13-a34fc22d1f22f9da3a0b03e5eb499f602c88b0a9e74f8565499a982f4f60fe47, not saving cache.
+2026-12-10T04:14:19.4670714Z Post job cleanup.
+2026-12-10T04:14:19.5585039Z [command]/usr/bin/git version
+2026-12-10T04:14:19.5633088Z git version 2.56.1
+2026-12-10T04:14:19.5670459Z Temporarily overriding HOME='/home/runner/work/_temp/08cdf6b8-8913-46e1-831c-027dd79ba759' before making global git config changes
+2026-12-10T04:14:19.5671975Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T04:14:19.5676328Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/git-harness/git-harness
+2026-12-10T04:14:19.5709483Z Removing SSH command configuration
+2026-12-10T04:14:19.5715410Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T04:14:19.5752172Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T04:14:19.6114471Z Removing HTTP extra header
+2026-12-10T04:14:19.6120187Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T04:14:19.6172026Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T04:14:19.6533257Z Removing includeIf entries pointing to credentials config files
+2026-12-10T04:14:19.6541993Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T04:14:19.6569190Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T04:14:19.7021452Z Cleaning up orphan processes

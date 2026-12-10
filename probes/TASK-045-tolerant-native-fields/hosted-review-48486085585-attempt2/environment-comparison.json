@@ -1,0 +1,40 @@
+{
+  "all16_client_pin_and_node_records_same_attempt1": true,
+  "homebrew_tmux_installation": [
+    {
+      "run": 48486085585,
+      "attempt": 1,
+      "log": "probes/TASK-045-tolerant-native-fields/hosted-review-48486085585/official-logs/0_Native macOS all five and one shared cycle.txt",
+      "sha256": "fa91eec372087507856ebd467492daacbb6abc2554f8cece419e680d2e10b23b",
+      "homebrew_installed_tmux_version": "3.7c",
+      "evidence": [
+        {
+          "line": 313,
+          "text": "2026-12-10T06:17:28.3753770Z \u2714\ufe0e Bottle Manifest tmux (3.7c)"
+        },
+        {
+          "line": 350,
+          "text": "2026-12-10T06:17:33.4051440Z \ud83c\udf7a  /usr/local/Cellar/tmux/3.7c: 9 files, 1.4MB"
+        }
+      ]
+    },
+    {
+      "run": 48486085585,
+      "attempt": 2,
+      "log": "probes/TASK-045-tolerant-native-fields/hosted-review-48486085585-attempt2/official-logs/6_Native macOS all five and one shared cycle.txt",
+      "sha256": "c5a31cdf66438ae577dde34e318b988af3cda75d645b8515af592c0219bd56be",
+      "homebrew_installed_tmux_version": "3.7c",
+      "evidence": [
+        {
+          "line": 319,
+          "text": "2026-12-10T06:35:57.7984510Z \u2714\ufe0e Bottle Manifest tmux (3.7c)"
+        },
+        {
+          "line": 356,
+          "text": "2026-12-10T06:36:04.4240500Z \ud83c\udf7a  /usr/local/Cellar/tmux/3.7c: 9 files, 1.4MB"
+        }
+      ]
+    }
+  ],
+  "limits": "both current successes installed3.7c; historical failed484700attempt2 installed3.8; no controlled causal claim or exported success-branch telemetry"
+}

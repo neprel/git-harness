@@ -1,0 +1,28 @@
+{
+  "portable": {
+    "tests": 5432,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.79485371871695,
+    "commit": "local"
+  },
+  "portable_seconds": 124.77,
+  "total_coverage_percent": 91.0,
+  "focused_passed": 67,
+  "focused_seconds": 3.16,
+  "source_files": 440,
+  "all_frozen_disk_hashes_match": true,
+  "other_438_files_unchanged": true,
+  "manifest_sha256": "9b37751170c777cd0aa3d68b6fe21476e0c4652d0dd45083d0e1d505af2029cd",
+  "inventory_sha256": "06d37b245291bc0c8c0e7ebc587021b19cbb99655309716f90793a499c797de2",
+  "patch_sha256": "197134d7f0b2befcd3b713e54f72c9b96c3f3e76c690c4dc230226e3a8850bb6",
+  "ast_scope": "entire product module identical after reverting only loop condition and expiry placement; ready and cleanup unchanged",
+  "ruff": "passed345formatted",
+  "requirements": "passed",
+  "native_collection_only": 18,
+  "whitespace": "passed",
+  "release_unchanged": true,
+  "index_empty": true,
+  "license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}

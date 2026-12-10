@@ -1,0 +1,67 @@
+[
+  {
+    "job_id": 148963216725,
+    "name": "Native Linux all five and one shared cycle",
+    "annotations": []
+  },
+  {
+    "job_id": 148963216894,
+    "name": "Native macOS all five and one shared cycle",
+    "annotations": []
+  },
+  {
+    "job_id": 148963216978,
+    "name": "Portable macos-15-intel Python 3.11",
+    "annotations": []
+  },
+  {
+    "job_id": 148963217005,
+    "name": "Native versions claude",
+    "annotations": []
+  },
+  {
+    "job_id": 148963217011,
+    "name": "Workflow lint",
+    "annotations": []
+  },
+  {
+    "job_id": 148963217018,
+    "name": "Native versions pi",
+    "annotations": []
+  },
+  {
+    "job_id": 148963217075,
+    "name": "Portable macos-15-intel Python 3.12",
+    "annotations": []
+  },
+  {
+    "job_id": 148963217082,
+    "name": "Portable macos-15-intel Python 3.13",
+    "annotations": []
+  },
+  {
+    "job_id": 148963217114,
+    "name": "Portable ubuntu-latest Python 3.12",
+    "annotations": []
+  },
+  {
+    "job_id": 148963217132,
+    "name": "Portable ubuntu-latest Python 3.11",
+    "annotations": []
+  },
+  {
+    "job_id": 148963217146,
+    "name": "Native versions codex",
+    "annotations": []
+  },
+  {
+    "job_id": 148963217264,
+    "name": "Native versions opencode",
+    "annotations": []
+  },
+  {
+    "job_id": 148963217727,
+    "name": "Portable ubuntu-latest Python 3.13",
+    "annotations": []
+  }
+]

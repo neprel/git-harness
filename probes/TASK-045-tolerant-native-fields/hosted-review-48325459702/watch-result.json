@@ -1,0 +1,8 @@
+{
+  "session": 5479,
+  "closed": true,
+  "exit": 1,
+  "cause": "GitHub API read TCP operation timed out; not testcase outcome",
+  "post_watch_API_status": "in_progress",
+  "post_watch_API_conclusion": ""
+}

@@ -1,0 +1,54 @@
+{
+  "all16_client_pin_and_node_records_same_attempt2_and_attempt1": true,
+  "homebrew_tmux_installation": [
+    {
+      "attempt": 1,
+      "log": "probes/TASK-045-tolerant-native-fields/hosted-review-48486085585/official-logs/0_Native macOS all five and one shared cycle.txt",
+      "sha256": "fa91eec372087507856ebd467492daacbb6abc2554f8cece419e680d2e10b23b",
+      "homebrew_installed_tmux_version": "3.7c",
+      "evidence": [
+        {
+          "line": 313,
+          "text": "2026-12-10T06:17:28.3753770Z \u2714\ufe0e Bottle Manifest tmux (3.7c)"
+        },
+        {
+          "line": 350,
+          "text": "2026-12-10T06:17:33.4051440Z \ud83c\udf7a  /usr/local/Cellar/tmux/3.7c: 9 files, 1.4MB"
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "log": "probes/TASK-045-tolerant-native-fields/hosted-review-48486085585-attempt2/official-logs/6_Native macOS all five and one shared cycle.txt",
+      "sha256": "c5a31cdf66438ae577dde34e318b988af3cda75d645b8515af592c0219bd56be",
+      "homebrew_installed_tmux_version": "3.7c",
+      "evidence": [
+        {
+          "line": 319,
+          "text": "2026-12-10T06:35:57.7984510Z \u2714\ufe0e Bottle Manifest tmux (3.7c)"
+        },
+        {
+          "line": 356,
+          "text": "2026-12-10T06:36:04.4240500Z \ud83c\udf7a  /usr/local/Cellar/tmux/3.7c: 9 files, 1.4MB"
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "log": "probes/TASK-045-tolerant-native-fields/hosted-review-48486085585-attempt3/official-logs/11_Native macOS all five and one shared cycle.txt",
+      "sha256": "180cd2cfb6980392f04dcaca5f18bf93ad7d08a29f0222121e3273ee3351d0a6",
+      "homebrew_installed_tmux_version": "3.7c",
+      "evidence": [
+        {
+          "line": 338,
+          "text": "2026-12-10T06:58:12.4997960Z \u2714\ufe0e Bottle Manifest tmux (3.7c)"
+        },
+        {
+          "line": 376,
+          "text": "2026-12-10T06:58:18.4579020Z \ud83c\udf7a  /usr/local/Cellar/tmux/3.7c: 9 files, 1.4MB"
+        }
+      ]
+    }
+  ],
+  "limits": "all three successes installed3.7c; older484700attempt2 installed3.8; no controlled causality or success-branch telemetry"
+}

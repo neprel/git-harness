@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0
+rootdir: /Users/neprel/W/Dev/N/git-harness/works
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 181 items
+
+tests/unit/test_antigravity_native.py .................................. [ 18%]
+.....................................                                    [ 39%]
+tests/unit/test_antigravity_delivery.py ................                 [ 48%]
+tests/unit/test_claude_message_capture.py .............................. [ 64%]
+.......                                                                  [ 68%]
+tests/unit/test_claude_native_gate.py ................                   [ 77%]
+tests/unit/test_claude_exit_readiness.py ............................... [ 94%]
+..........                                                               [100%]
+
+- generated xml file: /Users/neprel/W/Dev/N/git-harness/probes/TASK-045-tolerant-native-fields/tmux-deferral-antigravity-phase-implementation/focused.xml -
+============================= 181 passed in 1.13s ==============================

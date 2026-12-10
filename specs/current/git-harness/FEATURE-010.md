@@ -9,11 +9,12 @@ Use project-local .pi/extensions/git-harness.ts. Verify extension discovery at a
 Record exact tested harness version, OS, supported features, commands and reproducible evidence. Use sanitized fixtures and isolated native sessions. Test register, check, message, run, stop and history import/export. Fail closed when identity, liveness or delivery safety cannot be established. Document unsupported features; do not advertise unverified behavior.
 ### Accepted implementation scope
 
-TASK-014 is independently accepted434aad5, submissionc5b61e8/productabb68c5,
-for Pi0.80.6 on Linux ARM. TASK-028 independently extends the configured native
-capabilities to macOS Intel at the same pin. The configured ordinary TUI and Core
-run operate on the actual native conversation. Other platforms and safe tmux
-submission remain unverified.
+TASK-014 and TASK-028 retain historical configured native evidence. Current
+acceptance verifies the latest published Pi release on the required OSes; the
+historically tested package release, Node/entry hashes and module counts are not
+runtime allowlists. Preserve actual package/entry routing, extension/session
+identity and the existing admission/lifecycle/history contracts. Unsupported safe
+tmux submission remains an explicit limitation.
 
 Native sendUserMessage is asynchronous/void. Successful local invocation returns
 UNCERTAIN (exit5), never a fabricated acceptance receipt, and forbids automatic

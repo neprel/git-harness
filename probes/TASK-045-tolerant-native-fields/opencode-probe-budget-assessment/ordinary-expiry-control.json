@@ -1,0 +1,170 @@
+{
+  "scope": "Actual WitnessAdapter and local HTTP fixture, fake outer clock advances without sleeping; NOT hosted root-cause reproduction",
+  "standard_default": 15.0,
+  "cases": [
+    {
+      "busy": false,
+      "outer_budget": 1,
+      "controlled_elapsed_after_recheck": 1.01,
+      "actual_http_busy": false,
+      "result_available": null,
+      "result_status": "unknown",
+      "requests": [
+        [
+          "GET",
+          "/api/info"
+        ],
+        [
+          "GET",
+          "/api/session/ses_65cdf1d15b774576a3630b9f57ce35c3"
+        ],
+        [
+          "GET",
+          "/api/session/active"
+        ],
+        [
+          "GET",
+          "/api/info"
+        ]
+      ],
+      "api_fixture_clock": 0.0
+    },
+    {
+      "busy": false,
+      "outer_budget": 15.0,
+      "controlled_elapsed_after_recheck": 1.01,
+      "actual_http_busy": false,
+      "result_available": false,
+      "result_status": "offline",
+      "requests": [
+        [
+          "GET",
+          "/api/info"
+        ],
+        [
+          "GET",
+          "/api/session/ses_65cdf1d15b774576a3630b9f57ce35c3"
+        ],
+        [
+          "GET",
+          "/api/session/active"
+        ],
+        [
+          "GET",
+          "/api/info"
+        ]
+      ],
+      "api_fixture_clock": 0.0
+    },
+    {
+      "busy": false,
+      "outer_budget": 15.0,
+      "controlled_elapsed_after_recheck": 15.01,
+      "actual_http_busy": false,
+      "result_available": null,
+      "result_status": "unknown",
+      "requests": [
+        [
+          "GET",
+          "/api/info"
+        ],
+        [
+          "GET",
+          "/api/session/ses_65cdf1d15b774576a3630b9f57ce35c3"
+        ],
+        [
+          "GET",
+          "/api/session/active"
+        ],
+        [
+          "GET",
+          "/api/info"
+        ]
+      ],
+      "api_fixture_clock": 0.0
+    },
+    {
+      "busy": true,
+      "outer_budget": 1,
+      "controlled_elapsed_after_recheck": 1.01,
+      "actual_http_busy": true,
+      "result_available": null,
+      "result_status": "unknown",
+      "requests": [
+        [
+          "GET",
+          "/api/info"
+        ],
+        [
+          "GET",
+          "/api/session/ses_65cdf1d15b774576a3630b9f57ce35c3"
+        ],
+        [
+          "GET",
+          "/api/session/active"
+        ],
+        [
+          "GET",
+          "/api/info"
+        ]
+      ],
+      "api_fixture_clock": 0.0
+    },
+    {
+      "busy": true,
+      "outer_budget": 15.0,
+      "controlled_elapsed_after_recheck": 1.01,
+      "actual_http_busy": true,
+      "result_available": true,
+      "result_status": "busy",
+      "requests": [
+        [
+          "GET",
+          "/api/info"
+        ],
+        [
+          "GET",
+          "/api/session/ses_65cdf1d15b774576a3630b9f57ce35c3"
+        ],
+        [
+          "GET",
+          "/api/session/active"
+        ],
+        [
+          "GET",
+          "/api/info"
+        ]
+      ],
+      "api_fixture_clock": 0.0
+    },
+    {
+      "busy": true,
+      "outer_budget": 15.0,
+      "controlled_elapsed_after_recheck": 15.01,
+      "actual_http_busy": true,
+      "result_available": null,
+      "result_status": "unknown",
+      "requests": [
+        [
+          "GET",
+          "/api/info"
+        ],
+        [
+          "GET",
+          "/api/session/ses_65cdf1d15b774576a3630b9f57ce35c3"
+        ],
+        [
+          "GET",
+          "/api/session/active"
+        ],
+        [
+          "GET",
+          "/api/info"
+        ]
+      ],
+      "api_fixture_clock": 0.0
+    }
+  ],
+  "native_processes": 0,
+  "source_changes": 0
+}

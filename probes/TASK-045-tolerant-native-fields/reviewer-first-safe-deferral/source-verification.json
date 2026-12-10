@@ -1,0 +1,40 @@
+{
+  "revision": "13bad04435eb6bf258d7b283f71f8ca8c279d044",
+  "manifest_sha256": "279f0b685f2aecf608673a2c3de9d57e3dddc2afb949a90dd85e7bd9f92aaef5",
+  "exact_paths": [
+    "works/tests/native/claude/controller.py",
+    "works/tests/unit/test_claude_message_capture.py"
+  ],
+  "git_and_disk_verified_files": 440,
+  "unchanged_other_files": 438,
+  "unchanged_product_src_files": 112,
+  "controller_entire_ast_identical_except_one_runtimeerror_classification_if": true,
+  "existing_other_unit_function_bodies_unchanged": true,
+  "license_release_ci_defaults_prior232_and1d_unchanged": true,
+  "index_empty": true,
+  "xml": {
+    "worker_full": {
+      "passed": 5473,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "52d82d5efa65251e1845cce6e219c7f365c61fca364a8106dde6adddfd1fe4dc"
+    },
+    "worker_focused": {
+      "passed": 92,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "4306e0152b2abbcfb7ee888980790cb9253a31b18500d710b8938538e5bd4464"
+    },
+    "reviewer_focused": {
+      "passed": 76,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "a7ef91cc4fe33bba8351e104abae09b2dbcf68c62ab671c57f6ff8178c968240"
+    }
+  },
+  "branch_coverage": 85.8048608665023,
+  "total_coverage": 91.00861188147715
+}

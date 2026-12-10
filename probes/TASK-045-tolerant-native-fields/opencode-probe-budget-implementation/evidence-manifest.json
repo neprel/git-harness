@@ -1,0 +1,66 @@
+{
+  "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-implementation/RESULTS.md": {
+    "bytes": 2759,
+    "sha256": "f4ec507a556827673faa2da004db8eac756039574d73fff02557e47387a69d2f"
+  },
+  "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-implementation/REVIEW.md": {
+    "bytes": 3315,
+    "sha256": "a078a401a43b7c3f00bf8230fcc4f0969c9b1bd2c4003f7380251b65450a3510"
+  },
+  "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-implementation/checks.json": {
+    "bytes": 1715,
+    "sha256": "0d195a4c39e0308db9459f73f8c526a554f1812314dac368e5d9376a1ca0babc"
+  },
+  "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-implementation/coverage.json": {
+    "bytes": 1208947,
+    "sha256": "a6c23fa5e40a439a77a25539c12555a0d473353d65e55a7276fbd043063d2434"
+  },
+  "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-implementation/focused.log": {
+    "bytes": 99,
+    "sha256": "21b48a41f1adcac7d0d2dc9790b19a4274fd6fc881928c5b8261f0882b07b41a"
+  },
+  "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-implementation/focused.xml": {
+    "bytes": 5356,
+    "sha256": "aeb8f4fec4de7aa126d8acb4247c3dd2d6652cfbf54f8c37f0421e0efef1434e"
+  },
+  "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-implementation/native-selection.log": {
+    "bytes": 1382,
+    "sha256": "9737f764e5f4e4680d0b2f12baef1f899351052ca4990b973ec571d5e6ce5240"
+  },
+  "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-implementation/portable-summary.json": {
+    "bytes": 129,
+    "sha256": "dda47de11540af7d7ac824e181791a89897ce8e68d06f9b6fdf119b1047d2ca8"
+  },
+  "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-implementation/portable.log": {
+    "bytes": 68783,
+    "sha256": "b565ef71fd65c8f2e2d7a5734479b92d43d31da476c26de03d8136ccdfd4042e"
+  },
+  "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-implementation/portable.xml": {
+    "bytes": 807451,
+    "sha256": "3ca4f3273e417f033d90a2907800e85270367e6c9181c7f87419dcfd15e27f9e"
+  },
+  "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-implementation/requirements.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-implementation/ruff-check.log": {
+    "bytes": 19,
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-implementation/ruff-format.log": {
+    "bytes": 28,
+    "sha256": "b40f1e967eb74e3fa70c9cb281e42a928c81b1afa41d2231388b968e892afa10"
+  },
+  "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-implementation/source-freeze-paths.json": {
+    "bytes": 50,
+    "sha256": "02378dde953e2f4b817570572664b02f2f9c053915a685a8553fa6efd9b9596f"
+  },
+  "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-implementation/source.json": {
+    "bytes": 52457,
+    "sha256": "bc214adc359f5d8b9a1f120728267435aeed40d3ed17143232ab09c601e77161"
+  },
+  "probes/TASK-045-tolerant-native-fields/opencode-probe-budget-implementation/source.patch": {
+    "bytes": 833,
+    "sha256": "40fcb45520c17047f4ccce4823da226685dec0d928f775b036b72ab595a5dda0"
+  }
+}

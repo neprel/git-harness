@@ -1,0 +1,12 @@
+{
+  "owned_ordinary_children": 1,
+  "successful_popen": true,
+  "actual_os_reap_before_injected_error": true,
+  "existing_cleanup_wait_seconds": 0.5,
+  "returned_started": false,
+  "returned_complete": false,
+  "returned_error": "native client could not start",
+  "required_phase_truth": "startedTrue/postspawn uncertainty",
+  "actual_CI_exception": "UNPROVED",
+  "native_harness_runs": 0
+}

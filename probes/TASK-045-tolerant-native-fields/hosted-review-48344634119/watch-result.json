@@ -1,0 +1,11 @@
+{
+  "session": 43737,
+  "closed": true,
+  "exit": 1,
+  "API_conclusion": "cancelled",
+  "jobs_success": 11,
+  "MacNative": "failure",
+  "LinuxNative": "cancelled",
+  "cancellation": "manager reported request after accepted fixture correction, not elapsed-time inference",
+  "no_active_watch": true
+}

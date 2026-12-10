@@ -1,0 +1,28 @@
+{
+  "portable": {
+    "tests": 5473,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "branch_coverage": 85.8048608665023,
+    "commit": "local"
+  },
+  "portable_seconds": 123.17,
+  "total_coverage_percent": 91.01,
+  "focused_passed": 92,
+  "focused_seconds": 1.74,
+  "source_files": 440,
+  "all_frozen_disk_hashes_match": true,
+  "other438_files_and_all112_product_unchanged": true,
+  "manifest_sha256": "279f0b685f2aecf608673a2c3de9d57e3dddc2afb949a90dd85e7bd9f92aaef5",
+  "inventory_sha256": "ef88ccc9b289a5a61fb61e5e84764c8f986dd65f1404f9d6d02a528b1d30e572",
+  "patch_sha256": "1f8ef14a0a7c46b22d05ad67dc009fda01758447e350918c3519da576d26a769",
+  "ast_scope": "entire controller identical after restoring only retry-classification If; original identity/freshprobe/CLI/0/wait/negatives unchanged",
+  "ruff": "passed345formatted",
+  "requirements": "passed",
+  "native_collection_only": 18,
+  "whitespace": "passed",
+  "release_unchanged": true,
+  "index_empty": true,
+  "license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}

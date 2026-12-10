@@ -1,0 +1,16 @@
+{
+  "commit": "3cd4c49da9fddeb6cf674dabdb7ad5d116b8b8b7",
+  "parent": "e0a392c5b980bcb210d58e525f7b88afb2e9485d",
+  "paths": [
+    "works/tests/unit/test_opencode_missing.py"
+  ],
+  "source_manifest_sha256": "bc214adc359f5d8b9a1f120728267435aeed40d3ed17143232ab09c601e77161",
+  "source_freeze_paths_sha256": "02378dde953e2f4b817570572664b02f2f9c053915a685a8553fa6efd9b9596f",
+  "source_files_verified_git_and_disk": 439,
+  "unchanged": "Allother438/product112/Nativefixture source unchangeddef9; onlypositiveunitrequest default budget instead of1",
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index": [],
+  "index_window": "Released after exactONEtest source-only commit verification",
+  "native_ci_push": "None; current483156workflow continues under reviewer solewatch, independent review before nextcoordination",
+  "historical_cause": "UNPROVED"
+}

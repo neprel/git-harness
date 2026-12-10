@@ -1,0 +1,30 @@
+{
+  "runs": [
+    "48322168854",
+    "48325459702"
+  ],
+  "current_head": "5d41947f7d632c600423ff6348b99f2ff73673f5",
+  "controller_sha256": "cb43ce394d7cbfdf2653470db6f3b03ae8a63fcd3da2d659632f21d46f9bc1d6",
+  "controller_unchanged_from_def9": true,
+  "same_comparable_client_fields": {
+    "pin": true,
+    "node": true,
+    "platform": true,
+    "architecture": true,
+    "os_release": true
+  },
+  "claude_pin": {
+    "version": "2.1.337",
+    "sha256": "c42fbaf51be2563b983cc7ec7926688fa1dc994857c1c550220b0099fcdf4d8f",
+    "lock_sha256": "208bd28d29106749b42bc18ad0702966bd9088d052a248425b0255e9221ea2f2",
+    "source": "https://registry.npmjs.org/@anthropic-ai/claude-code",
+    "package": "@anthropic-ai/claude-code",
+    "platform": "darwin",
+    "architecture": "x86_64"
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133",
+    "archive_sha256": "3cfed4795cd97277559763c5f56e711852d2cc2420bda1cea30c8aa9ac77ce0c"
+  }
+}

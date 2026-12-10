@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.143" timestamp="2026-12-09T21:24:30.269621+03:00" hostname="NLaptop15.local"><testcase classname="tests.unit.test_antigravity_native" name="test_postspawn_failure_keeps_uncertainty_and_attempts_all_cleanup[selector-close]" time="0.019"><failure message="assert (True and not True)&#10; +  where True = Result(started=True, complete=True, returncode=0, response={}, error=None).started&#10; +  and   True = Result(started=True, complete=True, returncode=0, response={}, error=None).complete">current = (NativeSession(harness='antigravity', session_id='11111111-2222-4333-8444-555555555555', launch_directory=PosixPath('/...ate/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4057/test_postspawn_failure_keeps_u0/agy'))
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x104d90640&gt;
+fault = 'selector-close'
+
+    @pytest.mark.parametrize(
+        "fault", ["setup", "read", "selector-close", "kill", "wait", "wait-timeout", "stdout", "stderr"]
+    )
+    def test_postspawn_failure_keeps_uncertainty_and_attempts_all_cleanup(current, monkeypatch, fault):
+        import contextlib
+    
+        from git_harness.delivery import DeliveryStatus
+        from git_harness.harnesses.antigravity import delivery
+    
+        session, _, _, _, _ = current
+        original_popen, original_read, original_kill = subprocess.Popen, os.read, os.killpg
+        children, closes, waits, kills = [], [], [], []
+    
+        class Pipe:
+            def __init__(self, stream, name):
+                self.stream, self.name = stream, name
+    
+            def __getattr__(self, name):
+                return getattr(self.stream, name)
+    
+            def close(self):
+                closes.append(self.name)
+                self.stream.close()
+                if fault == self.name:
+                    raise ValueError("PRIVATE pipe close failure")
+    
+        def popen(argv, **kwargs):
+            child = original_popen(
+                [sys.executable, "-I", "-B", "-c", "print('{\"response\":{}}')"], **kwargs
+            )
+            children.append(child)
+            original_wait = child.wait
+    
+            def wait(timeout=None):
+                status = original_wait(timeout=timeout)
+                waits.append(timeout)
+                if fault == "wait" and timeout == 0.5:
+                    raise OSError("PRIVATE failure after real owned reap")
+                if fault == "wait-timeout" and timeout == 0.5:
+                    raise subprocess.TimeoutExpired(["controlled"], 0.5)
+                return status
+    
+            child.wait = wait
+            child.stdout, child.stderr = Pipe(child.stdout, "stdout"), Pipe(child.stderr, "stderr")
+            return child
+    
+        def kill(pid, sig):
+            assert pid == children[0].pid
+            kills.append(pid)
+            with contextlib.suppress(ProcessLookupError):
+                original_kill(pid, sig)
+            if fault == "kill":
+                raise OSError("PRIVATE failure after owned group signal")
+    
+        def read(fd, size):
+            if fault == "read" and children and fd == children[0].stdout.fileno():
+                raise OSError("PRIVATE pipe read failure")
+            return original_read(fd, size)
+    
+        def selector():
+            raise OSError("PRIVATE selector setup failure")
+    
+        monkeypatch.setattr(
+            native, "subprocess", SimpleNamespace(**dict(vars(subprocess), Popen=popen))
+        )
+        monkeypatch.setattr(native, "os", SimpleNamespace(**dict(vars(os), read=read, killpg=kill)))
+        if fault == "setup":
+            monkeypatch.setattr(
+                native, "selectors", SimpleNamespace(**dict(vars(selectors), DefaultSelector=selector))
+            )
+        if fault == "selector-close":
+            original_selector = native.selectors.DefaultSelector
+    
+            class ClosingSelector(original_selector):
+                def close(self):
+                    super().close()
+                    raise OSError("PRIVATE selector close failure")
+    
+            monkeypatch.setattr(native, "selectors", SimpleNamespace(
+                **dict(vars(selectors), DefaultSelector=ClosingSelector)))
+        result = native.invoke(session, "get-conversation-metadata", 15)
+        assert len(children) == 1 and children[0].poll() is not None
+&gt;       assert result.started and not result.complete and not result.ok
+E       assert (True and not True)
+E        +  where True = Result(started=True, complete=True, returncode=0, response={}, error=None).started
+E        +  and   True = Result(started=True, complete=True, returncode=0, response={}, error=None).complete
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_antigravity_native.py:970: AssertionError</failure></testcase></testsuite></testsuites>

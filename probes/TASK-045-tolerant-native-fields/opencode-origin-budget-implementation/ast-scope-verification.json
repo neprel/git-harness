@@ -1,0 +1,7 @@
+{
+  "base": "3cd4c49d",
+  "file": "works/tests/unit/test_opencode_origin.py",
+  "exact_AST_delta": "Only positive saved=same/operation=probe ProbeRequest arg2=duration(DEFAULTS.timeout) plus2standardimports; module otherwise identical.",
+  "negative_else_and_all_other_tests": "UNCHANGED",
+  "product_or_native_changes": false
+}

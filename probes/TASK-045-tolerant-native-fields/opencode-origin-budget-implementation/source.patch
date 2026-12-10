@@ -1,0 +1,28 @@
+diff --git a/works/tests/unit/test_opencode_origin.py b/works/tests/unit/test_opencode_origin.py
+index 3d451a49..ccbe5b78 100644
+--- a/works/tests/unit/test_opencode_origin.py
++++ b/works/tests/unit/test_opencode_origin.py
+@@ -11,10 +11,12 @@ from types import SimpleNamespace
+ import psutil
+ import pytest
+ 
++from git_harness.defaults import DEFAULTS
+ from git_harness.harnesses.opencode import origin
+ from git_harness.harnesses.opencode.api import APIError
+ from git_harness.processes import ProcessIdentity
+ from git_harness.session import atomic_json
++from git_harness.validation import duration
+ 
+ 
+ @pytest.fixture
+@@ -184,7 +186,9 @@ def test_enrolled_memory_read_and_activity_require_saved_exact_instance(
+                 assert result.events and result.session.history_context == context
+             else:
+                 assert (
+-                    witness.WitnessAdapter().probe(ProbeRequest(request.session, 1)).available
++                    witness.WitnessAdapter()
++                    .probe(ProbeRequest(request.session, duration(DEFAULTS.timeout)))
++                    .available
+                     is False
+                 )
+             assert api_state["requests"]

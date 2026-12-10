@@ -1,0 +1,31 @@
+{
+  "postpaste_uncertain": false,
+  "cli_invocations": 2,
+  "results": [
+    "deferred",
+    "accepted"
+  ],
+  "operations": [
+    "display-message",
+    "list-commands",
+    "load-buffer",
+    "delete-buffer",
+    "display-message",
+    "list-commands",
+    "load-buffer",
+    "display-message",
+    "paste-buffer",
+    "display-message",
+    "send-keys",
+    "delete-buffer"
+  ],
+  "expected_input_checks": [
+    null,
+    null,
+    null,
+    null,
+    "PAYLOAD"
+  ],
+  "native": 0,
+  "actual_fixture_helper_and_product_transport": true
+}

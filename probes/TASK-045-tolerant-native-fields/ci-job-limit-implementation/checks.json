@@ -1,0 +1,26 @@
+{
+  "focused_passed": 146,
+  "focused_seconds": 2.48,
+  "actionlint": "checksum-pinned existing bootstrap passed",
+  "ruff": "passed345formatted",
+  "requirements": "passed",
+  "ci_json_semantic_delta_only_removed_timeout_minutes": {
+    "portable": 15,
+    "workflow-lint": 5,
+    "native-versions": 15,
+    "native-linux": 110,
+    "native-macos": 110
+  },
+  "release_unchanged": true,
+  "works_files": 439,
+  "ci_workflow_files": 1,
+  "all_frozen_disk_hashes_verified": true,
+  "product112_and_native_fixtures_unchanged_a691": true,
+  "full_local_not_repeated": "Manager-authorized CI config/assertions/docs-only scope; last full5420P belongs unchanged product/native sourcea691; nextCI must qualify complete candidate",
+  "manifest_sha256": "a3ba496d0c054b94c9f2c57b08aeb255788e87098382765528a5520679b70fb2",
+  "inventory_sha256": "bd39a43ef0eb372e6a235740b5cd13efd80739ba724ca9b9272e386ee1d6ba8f",
+  "patch_sha256": "4262c28bb9abdbe4892444e48f671eb08cb54593b9d178e12d0d9bf8977aa2a3",
+  "whitespace": "passed",
+  "index_empty": true,
+  "license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341"
+}

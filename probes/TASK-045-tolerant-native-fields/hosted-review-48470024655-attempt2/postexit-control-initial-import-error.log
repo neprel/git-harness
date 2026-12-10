@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/neprel/W/Dev/N/git-harness/works/../probes/TASK-045-tolerant-native-fields/hosted-review-48470024655-attempt2/postexit-control.py", line 8, in <module>
+    from tests.native.claude import controller
+ModuleNotFoundError: No module named 'tests'

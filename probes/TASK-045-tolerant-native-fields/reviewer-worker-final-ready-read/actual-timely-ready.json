@@ -1,0 +1,29 @@
+{
+  "outcome": "ready",
+  "events": [
+    "parent-spawn-lock-free",
+    "initialize-under-child-lock",
+    "initial-availability-probe",
+    "initialize-complete",
+    "proof-or-record-publication",
+    "proof-or-record-publication",
+    "ready-publication",
+    "child-entered-event-loop"
+  ],
+  "last_parent_read_status": "ready",
+  "last_parent_read_at": 15.001000000000001,
+  "parent_reads": [
+    [
+      14.99,
+      "starting"
+    ],
+    [
+      15.001000000000001,
+      "ready"
+    ]
+  ],
+  "sleep_started_at": 14.99,
+  "published_at": 14.995000000000001,
+  "ready_passes_original_parent_validation": true,
+  "parent_woke_at": 15.001000000000001
+}

@@ -1,0 +1,51 @@
+{
+  "revision": "1d21743d7e5ad43796b41a18dc7bf130b2151c01",
+  "manifest_sha256": "33fbcb551d88998669be1d23fcc2c91b96a11920e4ca319f9e021d44873520a2",
+  "verified_git_and_disk_files": 440,
+  "exact_changed_paths": [
+    "works/src/git_harness/harnesses/antigravity/native.py",
+    "works/tests/native/claude/controller.py",
+    "works/tests/native/claude/import_controller.py",
+    "works/tests/unit/test_antigravity_native.py",
+    "works/tests/unit/test_claude_message_capture.py"
+  ],
+  "other435_unchanged": true,
+  "empty_index": true,
+  "license_release_ci_prior232_unchanged": true,
+  "ast_claude_only_helper_and_two_positive_calls": true,
+  "ast_agy_other_functions_classes_imports_unchanged": true,
+  "ast_agy_popen_arguments_and_main_selector_body_unchanged": true,
+  "ast_existing_unit_definitions_unchanged": true,
+  "xml": {
+    "worker_full": {
+      "passed": 5464,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "ec76ec219b27f2e6b5d5927b1211f1b07678280c1bd0e75793e08e3d15ac8b85"
+    },
+    "worker_focused": {
+      "passed": 182,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "b998fec113b28e8f02bb72246b367d33d06a5502a0f447aedad4ee2be6f524c0"
+    },
+    "reviewer_focused": {
+      "passed": 109,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "47c8ff2ee9c38a041d992c1d794ee2f6d75e77c9eeffba14085460ec5f7b4c50"
+    },
+    "reviewer_transport": {
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "b6b2b783f1f99fc865f88af2ce42e9b1e81855e5f4e54f88e2bc6a54f04b06e6"
+    }
+  },
+  "branch_coverage": 85.8048608665023,
+  "total_coverage": 91.00861188147715
+}

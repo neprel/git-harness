@@ -1,0 +1,11 @@
+{
+  "run_id": 48377027615,
+  "head": "4700d435bb044f43154a9491f62af01d0b7854f3",
+  "session_id": 82400,
+  "command": "gh run watch 48377027615 --exit-status",
+  "log": "watch.log",
+  "state": "closed",
+  "sole_observer": true,
+  "exit_code": 1,
+  "final_api": "completed/failure"
+}

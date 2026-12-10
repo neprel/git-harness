@@ -1,0 +1,12 @@
+{
+  "head": "8bb2ec05210575b833af8f452c697d4c81fadb47",
+  "all440_source_unchanged": true,
+  "index_empty": true,
+  "license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "actual_rows": 2,
+  "normal_exit_predicate_for_both": "True",
+  "current_screen_for_both": "ValueError before pane/server tracking",
+  "cached_pid_adopted_as_missing_pid": false,
+  "actual_tmux_binary_causality": "UNPROVED",
+  "implementation": "NOT AUTHORIZED/NOT DONE"
+}

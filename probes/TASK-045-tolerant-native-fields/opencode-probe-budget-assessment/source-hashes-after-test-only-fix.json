@@ -1,0 +1,7 @@
+{
+  "works/tests/unit/test_opencode_missing.py": "015e0be1f5aada28a91265f34f51583f69d25d0c3866a056b309dfa40d664f6e",
+  "works/tests/unit/test_opencode_api.py": "c35b6531b46a25c6d7aa557933b0bbf23da441e2a42278128e7623561d7b5824",
+  "works/src/git_harness/harnesses/opencode/witness.py": "50b6739a9cb136cba9d99589f7d49031ed9522bce109425014ececde6c4b6527",
+  "works/src/git_harness/harnesses/opencode/api.py": "75ff5e6e8a20d5b070cc52ee51b88022b45ceb3769ad0c039981c66be3b6d8c8",
+  "works/src/git_harness/activation.py": "261a605c226c36d9f9e88d1fdb202cbaef33f5e665d5eea090fc6a653be71aab"
+}

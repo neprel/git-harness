@@ -1,0 +1,16 @@
+{
+  "job": 148344355795,
+  "conclusion": "failure",
+  "case": "tests/unit/test_opencode_missing.py::test_import_context_probe_preserves_actual_activity_after_row_absence[False]",
+  "assertion": "assert None is False",
+  "actual": "ProbeResult(available=None, status=Activity.UNKNOWN, reason=native backend or binding is unverified, safe_queue=False, safe_terminal=False)",
+  "location": "works/tests/unit/test_opencode_missing.py:203",
+  "tests": 5387,
+  "failures": 1,
+  "passed": 5386,
+  "errors": 0,
+  "skipped": 0,
+  "deselected": 18,
+  "cause": "not established; source investigation pending",
+  "log_sha256": "707b6fbef233debf91bf031fa1b8a7c3b72b2ba89ea55257b1c3ca5031dd4044"
+}

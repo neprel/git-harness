@@ -1,0 +1,24 @@
+{
+  "head": "a4dadda4ccd8bd770907e0a8d2d7ee41d97e94e7",
+  "ci_job_limit_440_manifest_sha256": "a3ba496d0c054b94c9f2c57b08aeb255788e87098382765528a5520679b70fb2",
+  "all_440_disk_unchanged": true,
+  "index_empty": true,
+  "license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "controls_passed": 9,
+  "controls_seconds": 0.31,
+  "native_runs": 0,
+  "source_changes": 0,
+  "actual_child_stage": "UNPROVED",
+  "cpu_load_root_cause": "UNPROVED",
+  "strictly_timely_followup": {
+    "passed": 1,
+    "deselected": 6,
+    "warnings": 1,
+    "seconds": 0.3,
+    "last_read": 14.99,
+    "publication": 14.995000000000001,
+    "wake": 15.001000000000001,
+    "original_parent_ready_predicates_pass": true,
+    "actual_CI_cause": "UNPROVED"
+  }
+}

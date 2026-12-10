@@ -1,0 +1,9 @@
+# Approved CI job-limit correction
+
+Owner instruction clarified and persisted by manager in CHANGE-012/FEATURE-011R8: existing CI must use the platform standard job execution limit without shorter project caps. Actual483560 MacPy3.13 cancellation was officially attributed to the unchanged15minute job cap after5420 tests passed; underlying runner slowdown remains unproved. Original cancellation evidence preserved by reviewer; current Native run remains separately observed, not cancelled by developer.
+
+Exactly3paths: remove five timeout-minutes keys (15/5/15/110/110) from existing ci.yml; update existing test_ci_release assertions that required caps; replace inaccurate110minute Native watchdog sentence in testing.md. JSON structural comparison proves CI is otherwise identical: permissions, triggers, concurrency, matrices, actions/pins, commands, product flags, build/install/report gates unchanged. Release workflow bytes and caps unchanged. No replacement timeout, workflow, dependency, publication action or new test function. Product112/all Native fixtures unchangeda691.
+
+Focused original test_ci_release146P2.48s/0F/E/skip, raw log/XML retained. Existing checksum-pinned actionlint bootstrap, Ruff/check/format345, requirements and whitespace pass. All439 works files plus CI workflow frozen in source.json; Release unchanged hash recorded separately. Source/file inventory/patch/checks contain exact hashes. RootLICENSE preserved and indexempty. Per manager instruction no redundant full local5420 rerun for CI config/test-assertion/doc-only delta; prior5420 evidence applies to prior exacta691 source, not a newly claimed full run here. Next hosted CI must qualify final candidate after independent review.
+
+No Native execution, CI dispatch/retry/cancel/watch, source push, release/tag/publication or lifecycle action. Stable full series/formal task submission remains pending; no inference of old unknown-guard/timer5/panePID root cause.

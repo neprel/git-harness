@@ -28,7 +28,7 @@ changing or unresolved evidence stays unknown; owned selection must agree. Exist
 constructors remain compatible; equality/asdict include this optional field.
 WriteHistoryRequest is unchanged. This is the accepted CHANGE-009 interface delta.
 
-Declare supported capabilities and tested version ranges. Implement each interface member or return the defined unsupported result. Do not guess missing capabilities. Keep native paths, environment variable discovery, API requests, hook payload parsing, native history formats and lifecycle resources inside the harness package. Keep common storage and synchronization direction in history.py, not in individual harnesses. Keep common delivery policy in delivery.py. Keep tmux in tmux.py as a shared fallback, not a harness. Do not use argparse or CLI exit codes in harness implementations. Use safe command arrays, bounded timeouts and strict input validation.
+Declare supported capabilities; tested-version observations are informative evidence, not an application-version allowlist. Implement each interface member or return the defined unsupported result. Do not guess missing capabilities. Keep native paths, environment variable discovery, API requests, hook payload parsing, native history formats and lifecycle resources inside the harness package. Keep common storage and synchronization direction in history.py, not in individual harnesses. Keep common delivery policy in delivery.py. Keep tmux in tmux.py as a shared fallback, not a harness. Do not use argparse or CLI exit codes in harness implementations. Use safe command arrays, bounded timeouts and strict input validation.
 
 NativeSession may carry optional opaque history_context. The owning adapter
 validates its native origin and captured read context; common code preserves it
@@ -74,7 +74,7 @@ Discover pane ID from TMUX_PANE and socket from the actual tmux server. Verify l
 
 ## R4 - Output
 
-Human output states target, selected transport and delivery result without logging full message content by default. A native queue acceptance is not evidence that the agent woke or processed it. Document version-specific wake/queue behavior. Report unsupported or uncertain paths explicitly.
+Human output states target, selected transport and delivery result without logging full message content by default. A native queue acceptance is not evidence that the agent woke or processed it. Document actual wake/queue behavior and interface limitations. Report unsupported or uncertain paths explicitly.
 
 ## R5 - Optional exact activation ownership
 
@@ -286,3 +286,77 @@ legacy process/SID behavior. Pi's verified same-SID reload preserves its existin
 owner; it does not establish different-SID activation replacement. Reload/state
 migration and distinct-process activation supersession gain no support from this
 optional contract alone. Positive view revocation never proves writer inactivity.
+
+## R6 - Contract-based harness compatibility
+
+For all five harnesses, do not require an exact application release, a release
+allowlist, a CPU tuple from CI, a preselected native build size/hash allowlist, or hashes/counts of a
+harness distribution's modules. Application release observations are diagnostic
+metadata, not admission or compatibility authority. Preserve actual executable
+and entry identity, parent/process birth/UID, peer, cwd/home/profile, session,
+owned resource and required API/history/lifecycle validation. Reuse existing
+OS-specific operations; a CPU label alone cannot disable an adapter.
+
+Use the native data needed for the requested operation, not equality with a
+complete remembered native schema. An additional unknown field or a missing
+nonessential field MUST NOT fail the operation. Ignore an unused extra field;
+use an existing suitable default or an already verified equivalent value for
+missing optional data when available, otherwise omit that optional observation.
+Do not invent a value. Continue the available behavior and emit a warning through
+existing console/log output identifying the harness, operation and affected field
+without dumping field values, message content or credentials. Diagnostic native
+release metadata is one example of nonessential data.
+
+For an interactive `run` (including resume), Git Harness MUST append its Python
+warnings and diagnostic stderr to `target.runtime_directory / "diagnostics.log"`
+while preparing and owning the native TUI. Compute the directory from the already
+resolved registration target, including configured directory/file names and an
+explicit registration-file path. Document this path. Keep the file readable
+during and after the run; append without truncating earlier diagnostics. Use the
+existing private runtime-directory/file permissions. No new CLI option,
+environment variable, logging service, rotation or retention mechanism is added.
+
+Apply this Python diagnostic boundary in Core and the separately executed Claude
+owned-launch helper. Preserve guarded entry/arguments and all ownership checks.
+Do not redirect OS fd2 or native stdin/stdout/stderr, change terminal behavior,
+filter diagnostics or weaken input/readiness assertions. `run --print` and other
+ordinary CLI commands keep their existing stderr behavior. The file does not
+become canonical conversation history.
+
+Open the diagnostic file before preparation and before the helper starts its
+native child. If it cannot be opened, report a clear command-scoped error naming
+the path through existing stderr handling, return failure1 and do not start that
+native child. After a successful open, the same deferred policy applies to every
+write/flush failure, including preparation before spawn, the native lifetime and
+final flush. Such a failure MUST NOT escape from a warning into decoding/probe/
+admission logic, prevent the existing launch sequence, inject fallback text into
+the active TUI, or stop the native session. Remember the I/O failure without
+buffering or retry infrastructure; when the command completes, after any started
+native lifetime and original cleanup end, report the diagnostic-file failure
+through the existing command-error route. If another failure prevents native
+startup, retain that failure and report the diagnostic loss at command completion.
+Preserve an existing nonzero command status; otherwise return failure1 rather
+than success. Preserve history/cleanup errors and original ownership semantics.
+
+A field is essential only when the requested operation cannot determine its
+recipient, perform its action or interpret/preserve its required data without it.
+When such data is missing or unusable and no already supported verified source
+supplies it, end only that CLI command with a clear error explaining the missing
+data and affected operation. Do not crash the harness/session, stop unrelated
+workers or report that the requested operation succeeded. This supersedes the
+initial owner suggestion to skip an impossible operation with a warning.
+
+This tolerance concerns evolving native fields. It does not authorize guessed
+recipients, fabricated ownership/admission, unsafe terminal input, silent loss of
+required conversation content, changed sealed prefixes or retry after possible
+message admission. Preserve internal Git Harness format checks and actual
+operation-critical identity/history checks; do not classify all fields of a
+native payload as essential merely because an older schema listed them.
+Removing release pins does not authorize new protocol modes or transports.
+
+Internal protocol/schema/codec format versions, history-prefix integrity,
+source/cursor proofs, deterministic identifiers/socket names and installed Git
+Harness resource checks remain in force. Do not reinterpret these as application
+release pins. Preserve existing readable internal formats; do not add a history
+migration for this correction. Record native release provenance when available
+without inventing an old release value.

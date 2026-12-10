@@ -1,0 +1,1 @@
+Initial filename-only dependency check did not match legacy TASK-011.md. Corrected metadata-ID discovery resolves it in close/developer; all traversed dependencies are unique, closed and acyclic. No source/requirement finding or task transition occurred during that initial check.

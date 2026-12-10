@@ -1,0 +1,5 @@
+{
+  "entire_product_module_AST_unchanged_except": "existing while condition becomes True; same expiry decision inserted after unchanged ready-success block, before original poll/sleep",
+  "ready_validation_and_exception_cleanup_AST": "UNCHANGED",
+  "no_budget_default_protocol_timestamp_grace_retry_change": true
+}
