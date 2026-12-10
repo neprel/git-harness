@@ -1010,15 +1010,24 @@ class Scenario:
                 result = self.cli("message", text)
             except RuntimeError:
                 same_runtime()
-                if len(self.state["cli"]) == count + 1 and self.state["cli"][-1] == {
-                    "argv": ("message", text),
-                    "exit": 3,
-                    "stdout": "",
-                    "stderr": (
-                        f"deferred: {self.target.path} via tmux: pane or input state changed\n"
-                    ),
-                }:
-                    return False
+                if len(self.state["cli"]) == count + 1:
+                    event = self.state["cli"][-1]
+                    if (
+                        type(event) is dict
+                        and set(event) == {"argv", "exit", "stdout", "stderr"}
+                        and event["argv"] == ("message", text)
+                        and event["exit"] == 3
+                        and event["stdout"] == ""
+                        and event["stderr"]
+                        in (
+                            f"deferred: {self.target.path} via tmux: pane or input state changed\n",
+                            (
+                                f"deferred: {self.target.path} via tmux: "
+                                "safe foreground pane is unverified\n"
+                            ),
+                        )
+                    ):
+                        return False
                 raise
             assert result.returncode == 0
             same_runtime()

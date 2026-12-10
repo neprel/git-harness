@@ -9,9 +9,13 @@ from unittest.mock import Mock
 
 import pytest
 
+from git_harness.delivery import DeliveryStatus
+from git_harness.harnesses.base import Activity, ProbeResult
 from git_harness.processes import ProcessIdentity
 from git_harness.session import NativeSession, RuntimeOwner
 from tests.native.claude import controller, import_controller
+from tests.unit.test_tmux import state
+from tests.unit.test_tmux import transport as transport
 
 
 @pytest.mark.parametrize("kind", [controller.Scenario, import_controller.ImportedScenario])
@@ -201,11 +205,12 @@ def positive_message(tmp_path, monkeypatch):
     )
 
 
-def test_positive_definite_pre_paste_refusal_waits_then_accepts_once(positive_message):
+@pytest.mark.parametrize(
+    "reason", ["pane or input state changed", "safe foreground pane is unverified"]
+)
+def test_positive_definite_pre_paste_refusal_waits_then_accepts_once(positive_message, reason):
     fixture = positive_message
-    fixture.replies.extend(
-        [(3, "tmux", "pane or input state changed", None), (0, None, None, None)]
-    )
+    fixture.replies.extend([(3, "tmux", reason, None), (0, None, None, None)])
     result = fixture.case.message_when_ready(fixture.native, "PAYLOAD")
     assert result.returncode == 0 and fixture.calls == [("message", "PAYLOAD")] * 2
     assert fixture.case.view.call_count == fixture.case.screen.call_count == 2
@@ -237,6 +242,10 @@ def test_positive_does_not_send_until_fresh_exact_idle(positive_message):
         (3, "tmux", "text pasted; submission unverified"),
         (3, "tmux", "pane or input state changed\nEXTRA"),
         (1, "tmux", "pane or input state changed"),
+        (5, "tmux", "safe foreground pane is unverified"),
+        (3, "native", "safe foreground pane is unverified"),
+        (3, "tmux", "safe foreground pane is unverified\nEXTRA"),
+        (3, "tmux", "unrecognized refusal"),
     ],
 )
 def test_other_outcome_never_retries_positive_message(positive_message, code, transport, reason):
@@ -303,3 +312,91 @@ def test_native_end_or_changed_owner_before_positive_attempt_sends_nothing(posit
     with pytest.raises(AssertionError):
         fixture.case.message_when_ready(fixture.native, "PAYLOAD")
     assert fixture.calls == []
+
+
+@pytest.mark.parametrize("refusal", ["initial", "before_paste", "after_paste"])
+def test_actual_transport_preinput_wait_never_retries_uncertain(
+    positive_message, transport, monkeypatch, refusal
+):
+    fixture = positive_message
+    tmux, commands = transport
+    original = tmux._run
+    pane, socket = fixture.native.endpoints["tmux_pane_id"], fixture.native.endpoints["tmux_socket"]
+
+    def run(sock, args, timeout, data=None, environment=None):
+        raw = original(sock, args, timeout, data, environment)
+        if args[0] == "display-message":
+            return f"{pane}\t101\t0\t0\t0\t/dev/tty-test\t{socket}\n"
+        return raw
+
+    monkeypatch.setattr(tmux, "_run", run)
+    calls, expected_inputs = [], []
+
+    def cli(*args):
+        calls.append(args)
+        if len(calls) > 1:
+            sequence = [state(), state(), state()]
+        elif refusal == "initial":
+            sequence = [None]
+        elif refusal == "before_paste":
+            sequence = [state(), ProbeResult(None, Activity.UNKNOWN, "controlled preinput")]
+        else:
+            sequence = [state(), state(), ProbeResult(None, Activity.UNKNOWN, "controlled pasted")]
+        checks = iter(sequence)
+
+        def verify(expected=None):
+            expected_inputs.append(expected)
+            return next(checks)
+
+        delivered = tmux.send(fixture.native, args[1], 15, verify)
+        code = {
+            DeliveryStatus.ACCEPTED: 0,
+            DeliveryStatus.DEFERRED: 3,
+            DeliveryStatus.UNCERTAIN: 5,
+        }[delivered.status]
+        result = subprocess.CompletedProcess(
+            [],
+            code,
+            "tmux accepted" if code == 0 else "",
+            ""
+            if code == 0
+            else f"{delivered.status}: {fixture.case.target.path} via tmux: {delivered.reason}\n",
+        )
+        fixture.case.state["cli"].append(
+            dict(argv=args, exit=code, stdout=result.stdout, stderr=result.stderr)
+        )
+        if code:
+            raise RuntimeError("actual common CLI result differs")
+        return result
+
+    fixture.case.cli = cli
+    if refusal == "after_paste":
+        with pytest.raises(RuntimeError):
+            fixture.case.message_when_ready(fixture.native, "PAYLOAD")
+    else:
+        assert fixture.case.message_when_ready(fixture.native, "PAYLOAD").returncode == 0
+    operations = [args[0] for _, args, _ in commands]
+    assert len(calls) == (1 if refusal == "after_paste" else 2)
+    assert operations.count("paste-buffer") == 1
+    assert operations.count("send-keys") == (0 if refusal == "after_paste" else 1)
+    assert (
+        operations.count("load-buffer")
+        == operations.count("delete-buffer")
+        == (2 if refusal == "before_paste" else 1)
+    )
+    assert expected_inputs[-1] == "PAYLOAD"
+    assert fixture.case.view.call_count == len(calls)
+
+
+def test_first_safe_refusal_after_owner_change_never_retries(positive_message):
+    fixture = positive_message
+
+    def change():
+        fixture.identity["native"] = replace(
+            fixture.native, owner=replace(fixture.native.owner, runtime_id="changed")
+        )
+
+    fixture.replies.append((3, "tmux", "safe foreground pane is unverified", change))
+    with pytest.raises(AssertionError):
+        fixture.case.message_when_ready(fixture.native, "PAYLOAD")
+    assert fixture.calls == [("message", "PAYLOAD")]
