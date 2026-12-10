@@ -1277,3 +1277,58 @@ formal submission/acceptance pending.
 [Bounded verdict, independent controls and source verification](../../../../probes/TASK-045-tolerant-native-fields/reviewer-tmux-deferral-antigravity-phase/ASSESSMENT.md).
 
 Manager/1: bounded independent joint review of1d21743d accepted with no local blocker;109focused+2 actual-transport controls pass, original5464/182 evidence verified. All440 Git+disk frozen hashes and owner LICENSE reverified; old CI483670 terminal failed. Authorize normal main push of reviewed source plus this concise task/reviewer assessment metadata, followed by existing13-job CI with reviewer sole observer. No workflow/default/native-client settings changes, no release/publication. Hosted stability and formal task acceptance remain pending.
+
+Reviewer/1 bound sole standard observer to CI48377027615, exacthead4700d435bb044f43154a9491f62af01d0b7854f3, initialAPIin_progress. All440Git+disk match jointlyreviewed1d21743d/manifest33fbcb55; LICENSE preserved. Evidence hosted-review-48377027615. No dispatch/rerun/Native/source/index action. Finalresult and hostedstability pending.
+
+## Independent hosted review — CI48377027615 / reviewer/1
+
+NOT READY acceptance: finalAPIcompletedFAILURE/11P2F/notcancel, exacthead4700d435/
+reviewed1d21743d/440manifest33fbcb55. Solewatch82400CLOSEDexit1/noactivewatch.
+LinuxClaudeimported actualmessage expected0actual3 RuntimeErrorcontroller596:
+READABLEdeferred/tmux/safe foreground pane is unverified, UNIQUEfirstsafe BEFORE
+syntax/loadbuffer/paste/Enter; definiteNOinputthisattempt. Differentprior483670
+secondsafereason; currentfixturecorrectlyfailsunlistedreason. Actualfailedsafe
+termUNEXPORTED/cachedprobeTrue/frameequalnotauthority. Outerpublictest33/frameempty,
+import152sourcecandidate notexportedstack. OtherLinuxClaude/4adapters/cycleP;
+Macall5/cycle/Claude3P/timerbusyidleP. SeparateMacPy3.12setup-uvmanifesttimedout
+bothAstralmirror/GitHub;sync/testsSKIPPED;secondaryreportuvnotfound127/noartifact,
+NOTobservedunitfailure.11originalbundles21JSONaggregate1F0Eskip/missingMac312
+reportNOTpass. Other5portableP Linux5452each/Mac5464each,branch85.7872490–85.8400845%.
+BOTHactualcyclelogs24276B/SHA20ea/redactedFalse/336lines44expectedwarnings
+decoded/hashchecked/inspected/noerrors/traceback/escapes; ALLcomparableclient/pin/
+Nodeprovenance same483670. NarrowTEST-onlyexactfirstsafe3extension has no contract
+blocker with existingidentity/freshrecord/wait/0ends/5otherterminal preserved;
+implementationreviewpending, productguardsunchanged. No rerun/cancel/Native/source/
+index/push/lifecyclemove. Historicalpredicates/exceptionsunproved/taskwork.
+[Actual separate failures, complete originals and bounded disposition](../../../../probes/TASK-045-tolerant-native-fields/hosted-review-48377027615/ASSESSMENT.md).
+
+Manager/1 status check: CI48377027615 terminal failure,11 jobs passed/2 failed. NativeLinux imported Claude failed public test assertion; exact nested cause pending reviewer retained artifacts. PortableMacPython3.12 failed setup-uv and dependent sanitized report, not a completed test-suite failure; no inferred code cause. NativeMac and other five portable jobs passed. Reviewer instructed to resume terminal evidence harvest from existing observer, no rerun. Developer assigned read-only diagnosis from official logs/artifacts, no changes until concrete scoped finding. Hosted stability remains unmet.
+
+Manager/1: developer retained nested Linux483770 finding: imported message exact deferred3/tmux/safe foreground pane is unverified, first safe gate before syntax/load-buffer/paste/Enter; actual predicate remains unexported. Authorize minimal TEST-only extension of existing positive-caller known definite-pre-input reason allowlist to this exact reason plus prior pane/input change; preserve fresh original runtime/one fresh exact record/0 ends/5 and other reasons terminal, existing wait/budgets and product guards. Add focused first-safe no-input to eventual one accepted send control, retain uncertain no-retry controls. No product/workflow/default changes, Native/push/rerun/index window yet. Reviewer independently verify source gate and bounded correction. Mac setup-uv timeout is separate infrastructure; no inferred workflow patch authorized.
+
+
+Developer/1 firstsafeTESTextension2paths final: exactfresh3/tmux/"safe foreground pane is unverified" addedtoalreadyapprovedsecond-safe reason; both sourceprovenpreinput. Freshoriginaldescriptor/runtime/readiness/ONEexactrecord/0ends/5otherterminal/existingwait unchanged; no productguard/value/loop/sleep/negativeMain/history change.92focusedP1.74s includingactualtransportfirst3→0 onepasteEnter/postpaste5noretry/ownerchange; final5473P123.17s18Native deselected/77warnings0F/E/skip,total91.01%,branch85.8048608665023%; Ruff345/map/collect18/whitespaceP.440manifest279f0b68/exact2invef88ccc9/patch1f8ef14a/all440disk/other438+112product/CI/Release/defaults/LICENSE/indexverified. Mac312setup-uvtimeouts remainseparateinfra/testsNOTRUN; old48377011P2F retained/notstableclaim. Exactwindow/reviewpending/noNative/CI/push. [Final evidence](../../../../probes/TASK-045-tolerant-native-fields/first-safe-deferral-implementation/RESULTS.md).
+
+Manager/1: first-safe final5473P/92focused evidence inspected, all440 disk hashes independently verified, empty shared index and owner LICENSE preserved. Grant developer exclusive source-only index window exactly works/tests/native/claude/controller.py and works/tests/unit/test_claude_message_capture.py, freeze279f0b68/invef88ccc9/patch1f8ef14a. Verify staged exact2 bytes, commit, verify Git+disk freeze, release window. No metadata/spec/product/workflow/owner staging/push/Native/CI. Final independent review follows commit; task remains work.
+
+Manager/1: exact2 source window released, commit13bad04435eb6bf258d7b283f71f8ca8c279d044 and all440 Git+disk frozen hashes independently verified; index empty. Request reviewer final bounded review of exact first-safe test extension, freeze279f0b68/invef88ccc9/patch1f8ef14a, reusing5473/92 evidence and targeted controls as needed. No product/CI/default changes, no Native/full rerun absent concern; original runtime/5 no-retry guards mandatory. After acceptance manager will normal-push existing CI, not publish. TASK-045 stays work awaiting hosted stability/formal submission.
+
+## Final bounded first-safe extension review — reviewer/1
+
+NO BLOCKING LOCAL FINDING exact13bad04435eb6bf258d7b283f71f8ca8c279d044,
+440manifest279f0b685f2aecf608673a2c3de9d57e3dddc2afb949a90dd85e7bd9f92aaef5.
+Independent440Git+disk/exact2inventoryef88ccc9/patch1f8ef14a/AST verified; other438/
+all112product/CI/Release/defaults/232+1d/LICENSE/index preserved. Entirecontroller
+AST same after restoring ONE RuntimeErrorclassificationIf: exacttwo knownpreinput
+reasonstrings, ONEfreshfourkeydict/sameargv/3/emptyout/exacttargettmuxstderr.
+Originalruntime/freshview/wait/0ends unchanged;5/othererror/malformed/stale/owner
+change terminal. Independent76P1.13s message_capture+tmux inclactualtransport
+firstsafe3->0/secondsafe3->0 eachonepaste+Enter, postpaste5onecall/noEnter/noretry,
+firstsafeownerchange/wrongtransport/multiline/unknownreason terminal. Workerfinal
+5473full+92focused XML0F/E/skip/branch85.8048608665 verified/reused, nofullrerun.
+Historicalsafe termUNEXPORTED; Mac312setupinfra/missingcohort remains separate.
+No reviewerNative/source/index/push/CI/lifecyclemove. Taskwork; hostedstability/
+formal submission/acceptance pending.
+[Exact bounded verdict and evidence](../../../../probes/TASK-045-tolerant-native-fields/reviewer-first-safe-deferral/ASSESSMENT.md).
+
+Manager/1: final bounded reviewer verdict no blocking local finding accepted at13bad044; independent76P plus verified original5473/92 evidence. All440 Git+disk hashes independently rechecked; index empty. Authorize normal main push with concise task/ASSESSMENT metadata only; existing13-job CI and reviewer sole standard observer. Old483770 remains terminal11P2F, not counted as success; Mac setup infrastructure independent. No workflow/product/default edits or release/publication. Stable hosted series/formal task acceptance pending.
