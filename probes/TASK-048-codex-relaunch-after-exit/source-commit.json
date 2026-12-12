@@ -1,0 +1,24 @@
+{
+  "commit": "08ecc2e26191d6fd6796ef5bd8c893603021941f",
+  "parent": "e07c001b90036ef0188b34a3c12766fe67f6b094",
+  "changed_paths": [
+    "works/PUBLISHING.md",
+    "works/pyproject.toml",
+    "works/src/git_harness/__init__.py",
+    "works/src/git_harness/harnesses/base.py",
+    "works/src/git_harness/harnesses/codex/launch.py",
+    "works/src/git_harness/harnesses/codex/runtime.py",
+    "works/src/git_harness/harnesses/codex/storage.py",
+    "works/src/git_harness/launch.py",
+    "works/tests/native/codex/controller.py",
+    "works/tests/unit/test_codex_owned_launch.py",
+    "works/tests/unit/test_launch.py",
+    "works/uv.lock"
+  ],
+  "manifest_sha256": "51e8c7602d234da60b8551acffefb256b7c1d5c5ac752913bc8f666a4244d67f",
+  "functional_manifest_sha256": "eb6412e09242fd3955c1e8545aa302ddb43748d8086b00ac342241072d8debff",
+  "verified_git_and_disk_files": 440,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index_empty": true,
+  "scope": "Exact manager twelve-source-path window. No specs/tasks/probes/owner/workflows staged. No push/Native/CI/tag/publication/install/state edit."
+}

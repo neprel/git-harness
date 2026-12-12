@@ -1,0 +1,23 @@
+{
+  "functional_manifest": "eb6412e09242fd3955c1e8545aa302ddb43748d8086b00ac342241072d8debff",
+  "version": "1.0.2",
+  "changed_paths": [
+    "works/pyproject.toml",
+    "works/uv.lock",
+    "works/src/git_harness/__init__.py",
+    "works/PUBLISHING.md"
+  ],
+  "before": {
+    "works/pyproject.toml": "7af6b333e90ac78c73ef49289f2970bc6cfea0f6411308d483cf8c646e7340a3",
+    "works/uv.lock": "dbaadf179f3c79d83b5f34276a822eab6ac05894ab2ff26c9349af015b1ecb72",
+    "works/src/git_harness/__init__.py": "4b59ff945492d7e839178ba1d0e9f8eb94455270ea0923b09bcd89c2420f3d8b",
+    "works/PUBLISHING.md": "04ecd9067ca767d41f946d606d7d05fcaf303986e2d08bea7c51c41c90c029a5"
+  },
+  "after": {
+    "works/pyproject.toml": "585e46c973dda37080d9e1b346011aea5a18ef53b87f8713248d4c5c2ae80691",
+    "works/uv.lock": "2eb534645f2a4d744c4dfae4a7b388d3c21b119c58112d9725abcd51ae84340b",
+    "works/src/git_harness/__init__.py": "523b069bc1041120f27d9367f8ebb082b2e0f6c16b8cdb5aeb3e68a6ce06c6ac",
+    "works/PUBLISHING.md": "a7dc08a3b769c3aeb5f6b0a51ac01c81306d3f308a8387301a0d8880bbdc38d5"
+  },
+  "scope": "Only version/documentation preparation after preserved functional full-suite snapshot. No full-suite repetition, dependency/workflow/extra behavior change."
+}

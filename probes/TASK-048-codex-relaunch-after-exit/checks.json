@@ -1,0 +1,93 @@
+{
+  "functional_source_manifest": "eb6412e09242fd3955c1e8545aa302ddb43748d8086b00ac342241072d8debff",
+  "full_ordinary": {
+    "command": "uv run --locked pytest -q --junitxml=../probes/TASK-048-codex-relaunch-after-exit/portable.xml --cov-report=json:../probes/TASK-048-codex-relaunch-after-exit/coverage.json",
+    "exit": 0,
+    "passed": 5509,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "native_deselected": 18,
+    "warnings": 79,
+    "seconds": 126.81,
+    "total_coverage_percent": 90.98253591988777,
+    "branch_percent": 85.74423480083857,
+    "log": "portable.log"
+  },
+  "focused": {
+    "exit": 0,
+    "passed": 292,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 5.12,
+    "log": "focused-final.log",
+    "xml": "focused-final.xml",
+    "scope": "Original292 run precedes final owner-binding guard; preserved full5509 includes all those tests. Final1.0.2 boundary run below verifies the exact final candidate."
+  },
+  "ruff_check": {
+    "exit": 0,
+    "log": "ruff-check.log"
+  },
+  "ruff_format": {
+    "exit": 0,
+    "files": 345,
+    "log": "ruff-format.log"
+  },
+  "requirements": {
+    "exit": 0,
+    "log": "requirements.log"
+  },
+  "native_collection": {
+    "exit": 0,
+    "selected": 18,
+    "log": "native-selection.log"
+  },
+  "initial_focused_errors": "Original focused-initial.log/xml retained: 1 failed + 1 teardown error,151passed. Test setup used incoming FakeHarness probe rather than actual RegistrationAdapter and overbroad os.scandir monkeypatch affected temp cleanup. Corrected test setup; final292/full5509 pass. No product error suppressed.",
+  "final_boundary": {
+    "exit": 0,
+    "passed": 292,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 4.84,
+    "log": "final-boundary.log",
+    "xml": "final-boundary.xml"
+  },
+  "release_focused": {
+    "exit": 0,
+    "passed": 335,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 2.64,
+    "log": "release-focused.log",
+    "xml": "release-focused.xml"
+  },
+  "lock_check": {
+    "exit": 0,
+    "packages": 16,
+    "log": "lock-check.log"
+  },
+  "build": {
+    "exit": 0,
+    "log": "build.log"
+  },
+  "distribution": {
+    "exit": 0,
+    "checks": 29,
+    "result": "passed",
+    "log": "distribution.log"
+  },
+  "final_ruff_check": {
+    "exit": 0,
+    "log": "final-ruff-check.log"
+  },
+  "final_ruff_format": {
+    "exit": 0,
+    "files": 345,
+    "log": "final-ruff-format.log"
+  },
+  "final_manifest": "51e8c7602d234da60b8551acffefb256b7c1d5c5ac752913bc8f666a4244d67f",
+  "packaged_source_files_in_each_archive": 112
+}

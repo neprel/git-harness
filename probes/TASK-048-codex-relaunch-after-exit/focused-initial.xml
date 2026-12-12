@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="1" skipped="0" tests="152" time="1.158" timestamp="2026-12-12T21:00:04.941441+03:00" hostname="NLaptop15.local"><testcase classname="tests.unit.test_codex_owned_launch" name="test_bootstrap_refuses_ambiguous_or_unsuitable_native_root[ids0-changes0-None]" time="0.003" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_bootstrap_refuses_ambiguous_or_unsuitable_native_root[ids1-changes1-None]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_bootstrap_refuses_ambiguous_or_unsuitable_native_root[ids2-changes2-01900000-0000-7000-8000-000000000002]" time="0.001" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_bootstrap_refuses_ambiguous_or_unsuitable_native_root[ids3-changes3-None]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_bootstrap_refuses_ambiguous_or_unsuitable_native_root[ids4-changes4-None]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_bootstrap_refuses_ambiguous_or_unsuitable_native_root[ids5-changes5-None]" time="0.001" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_bootstrap_refuses_ambiguous_or_unsuitable_native_root[ids6-changes6-None]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_bootstrap_refuses_ambiguous_or_unsuitable_native_root[ids7-changes7-None]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_bootstrap_refuses_ambiguous_or_unsuitable_native_root[ids8-changes8-None]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_bootstrap_refuses_ambiguous_or_unsuitable_native_root[ids9-changes9-None]" time="0.001" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_bootstrap_refuses_ambiguous_or_unsuitable_native_root[ids10-changes10-None]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_bootstrap_refuses_ambiguous_or_unsuitable_native_root[ids11-changes11-None]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_bootstrap_refuses_ambiguous_or_unsuitable_native_root[ids12-changes12-None]" time="0.001" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_bootstrap_refuses_ambiguous_or_unsuitable_native_root[ids13-changes13-None]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_idle_root_does_not_require_history_file_prompt_or_turn" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_standalone_server_process_context_is_exact[identity]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_standalone_server_process_context_is_exact[uid]" time="0.001" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_standalone_server_process_context_is_exact[arguments]" time="0.001" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_standalone_server_process_context_is_exact[cwd]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_standalone_server_process_context_is_exact[home]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_standalone_server_process_context_is_exact[selected]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_standalone_server_facts_are_rechecked_after_executable_verification" time="0.001" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_regular_executable_is_not_rejected_for_unlisted_bytes_or_executed" time="0.001" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_supervisor_exact_two_children_idle_receipt_and_drain_before_sync" time="0.003" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_partial_startup_has_bounded_child_cleanup_and_no_invented_receipt[ready]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_partial_startup_has_bounded_child_cleanup_and_no_invented_receipt[tui_spawn]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_partial_startup_has_bounded_child_cleanup_and_no_invented_receipt[root]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_partial_startup_has_bounded_child_cleanup_and_no_invented_receipt[register]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_forced_native_shutdown_is_uncertain_even_when_final_sync_succeeds" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_receipted_stop_runs_after_sync_failure_without_current_owner_lookup" time="0.001" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_changed_owner_finalizer_refuses_and_preserves_new_descriptor" time="0.007" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_endpoint_cleanup_does_not_remove_a_replacement_or_unrelated_files" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_real_python_child_forced_cleanup_is_bounded" time="0.183" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_cleanup_masks_interrupts_only_during_bounded_finally" time="0.004" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_resume_plan_uses_captured_home_cwd_and_canonical_file" time="0.045" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_resume_without_captured_origin_refuses_ambient_home" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_empty_exit_fresh_plan_core_handoff_preserves_canonical_target_and_old_proof" time="0.020"><failure message="git_harness.errors.GitHarnessError: target has a reachable native session">ended_empty = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4078/test_emp...folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4078/test_empty_exit_fresh_plan_cor0/home/.codex'))
+workspace = &lt;tests.support.workspace.Workspace object at 0x105055a20&gt;
+processes = &lt;tests.support.workspace.Processes object at 0x105112fd0&gt;
+
+    def test_empty_exit_fresh_plan_core_handoff_preserves_canonical_target_and_old_proof(
+        ended_empty, workspace, processes
+    ):
+        target, native, home = ended_empty
+        before = {f: f.read_bytes() for f in target.runtime_directory.rglob("*") if f.is_file()}
+        descriptor = target.path.read_bytes()
+        warnings = []
+        adapter = runtime.OwnedAdapter()
+        data, prepared = core_launch.prepare(
+            target,
+            HistoryStore(target),
+            {"codex": adapter},
+            workspace.environment,
+            None,
+            2,
+            preview=True,
+            warning=warnings.append,
+        )
+        assert prepared.session_id is None and prepared.plan.fresh_session is True
+        assert prepared.plan.argv[-3:] == (str(target.path), str(native.launch_directory), "")
+        assert warnings == ["codex has no saved native history; starting a new empty session"]
+        assert target.path.read_bytes() == descriptor
+        assert all(f.read_bytes() == raw for f, raw in before.items())
+        assert not HistoryStore(target).index_path.exists() and not list(home.iterdir())
+    
+        child = processes.spawn(
+            [sys.executable, "-I", "-c", "import threading;threading.Event().wait()"]
+        )
+        process = psutil.Process(child.pid)
+        child_identity = ProcessIdentity(child.pid, process.create_time())
+        core_launch.publish_intent(
+            target,
+            {
+                "version": 1,
+                "boot": session.local_boot(),
+                "previous": session._digest(data),
+                "harness": "codex",
+                "session_id": prepared.session_id,
+                "parent": asdict(identity()),
+                "child": asdict(child_identity),
+            },
+        )
+        candidate = replace(
+            native, session_id=OTHER, owner=RuntimeOwner("", child_identity, "codex:" + OTHER)
+        )
+        candidate = replace(candidate, history_context=read_context.encode(candidate, home))
+        incoming = FakeHarness()
+        incoming.name = "codex"
+&gt;       result = register(target, candidate, incoming, 2, adapters={"codex": adapter})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_codex_owned_launch.py:568: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:760: in register
+    data, previous = _prepare_registration(target, session, adapter, timeout, adapters=adapters)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+target = Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4078/test_empt...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4078/test_empty_exit_fresh_plan_cor0/work'))
+session = NativeSession(harness='codex', session_id='01900000-0000-7000-8000-000000000002', launch_directory=PosixPath('/private...eated_at=1797098405.44504), runtime_id='codex:01900000-0000-7000-8000-000000000002'), invocation=None, enrollment=None)
+adapter = &lt;tests.support.fake_harness.FakeHarness object at 0x1050b2d70&gt;
+timeout = 2
+adapters = {'codex': &lt;git_harness.harnesses.codex.runtime.OwnedAdapter object at 0x103ac2510&gt;}
+revoked_replacement = False, agent_id = None
+
+    def _prepare_registration(
+        target, session, adapter, timeout, *, adapters=None, revoked_replacement=False, agent_id=None
+    ):
+        from .harnesses.base import ProbeRequest, ProbeResult, Unsupported
+    
+        # A hook can wait behind another mutation. Verify after lock acquisition,
+        # rather than admitting evidence that became stale while waiting.
+        if session.owner is not None and (
+            not session.owner.runtime_id or process_alive(session.owner.process) is not True
+        ):
+            raise GitHarnessError(
+                "uncertain_owner", "new runtime process cannot be verified", ExitCode.UNCERTAIN
+            )
+        previous = read_registration(target) if target.path.exists() else None
+        same = False
+        if previous:
+            old_owner, alive = registered_owner(target, previous)
+            same = (
+                alive is True
+                and old_owner is not None
+                and session.owner is not None
+                and old_owner.process == session.owner.process
+                and old_owner.runtime_id == session.owner.runtime_id
+                and previous["harness"] == session.harness
+                and previous[session.harness]["session_id"] == session.session_id
+            )
+            if not same:
+                if alive is True and not revoked_replacement:
+                    raise GitHarnessError(
+                        "live_owner", "target belongs to another live runtime", ExitCode.CONFLICT
+                    )
+                handoff = False
+                intent = target.runtime_directory / "launch.json"
+                if intent.exists() or intent.is_symlink():
+                    handoff = _launch_handoff(target, previous, session)
+                    if not handoff:
+                        raise GitHarnessError(
+                            "uncertain_owner", "launch handoff is unverified", ExitCode.UNCERTAIN
+                        )
+                if alive is None or handoff:
+                    # A dead local process does not exclude a native server.
+                    # Every valid run handoff needs a fresh native probe too.
+                    # A restored cross-harness descriptor requires an exact live
+                    # run handoff, then fresh old-session proof via its own adapter.
+                    old_adapter = adapter
+                    if previous["harness"] != adapter.name:
+                        old_adapter = (adapters or {}).get(previous["harness"])
+                        if (
+                            old_adapter is None
+                            or old_adapter.name != previous["harness"]
+                            or not handoff
+                        ):
+                            raise GitHarnessError(
+                                "uncertain_owner",
+                                "previous runtime is unverified",
+                                ExitCode.UNCERTAIN,
+                            )
+                    try:
+                        probe = old_adapter.probe(
+                            ProbeRequest(
+                                native_session(target, previous), timeout, registration_path=target.path
+                            )
+                        )
+                    except (OSError, ValueError, TypeError, subprocess.SubprocessError) as exc:
+                        raise GitHarnessError(
+                            "uncertain_owner",
+                            "previous native runtime probe failed",
+                            ExitCode.UNCERTAIN,
+                        ) from exc
+                    if (
+                        isinstance(probe, Unsupported)
+                        or not isinstance(probe, ProbeResult)
+                        or probe.available is None
+                    ):
+                        raise GitHarnessError(
+                            "uncertain_owner", "previous runtime is unverified", ExitCode.UNCERTAIN
+                        )
+                    if probe.available is not False:
+&gt;                       raise GitHarnessError(
+                            "live_owner", "target has a reachable native session", ExitCode.CONFLICT
+                        )
+E                       git_harness.errors.GitHarnessError: target has a reachable native session
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:899: GitHarnessError</failure></testcase><testcase classname="tests.unit.test_codex_owned_launch" name="test_empty_launch_never_replaces_known_ambiguous_or_unreadable_history[orphan]" time="0.014" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_empty_launch_never_replaces_known_ambiguous_or_unreadable_history[archived]" time="0.012" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_empty_launch_never_replaces_known_ambiguous_or_unreadable_history[index]" time="0.013" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_empty_launch_never_replaces_known_ambiguous_or_unreadable_history[corrupt-index]" time="0.006" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_empty_launch_never_replaces_known_ambiguous_or_unreadable_history[permission]" time="0.006"><error message="failed on teardown with &quot;PermissionError: [Errno None] None: '/tmp/gh-uds-sjwnddgp'&quot;">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x104ecb000&gt;
+fake_clock = &lt;tests.support.clock.FakeClock object at 0x104f06ab0&gt;
+
+    @pytest.fixture(autouse=True)
+    def protected_directory(monkeypatch, fake_clock):
+        monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
+        # Simulate the native protected root without accessing the host Codex root.
+&gt;       with tempfile.TemporaryDirectory(prefix="gh-uds-", dir="/tmp") as directory:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_codex_owned_launch.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/tempfile.py:946: in __exit__
+    self.cleanup()
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/tempfile.py:950: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/tempfile.py:930: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/shutil.py:763: in rmtree
+    _rmtree_safe_fd(stack, onexc)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/shutil.py:707: in _rmtree_safe_fd
+    onexc(func, path, err)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/tempfile.py:920: in onexc
+    cls._rmtree(path, ignore_errors=ignore_errors,
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/tempfile.py:930: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/shutil.py:763: in rmtree
+    _rmtree_safe_fd(stack, onexc)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/shutil.py:707: in _rmtree_safe_fd
+    onexc(func, path, err)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/shutil.py:682: in _rmtree_safe_fd
+    with os.scandir(topfd) as scandir_it:
+         ^^^^^^^^^^^^^^^^^
+tests/unit/test_codex_owned_launch.py:600: in &lt;lambda&gt;
+    storage.os, "scandir", lambda *a: (_ for _ in ()).throw(PermissionError())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = &lt;tuple_iterator object at 0x10503c4f0&gt;
+
+&gt;       storage.os, "scandir", lambda *a: (_ for _ in ()).throw(PermissionError())
+    )
+E   PermissionError: [Errno None] None: '/tmp/gh-uds-sjwnddgp'
+
+tests/unit/test_codex_owned_launch.py:600: PermissionError</error></testcase><testcase classname="tests.unit.test_codex_owned_launch" name="test_empty_launch_never_replaces_known_ambiguous_or_unreadable_history[symlink]" time="0.006" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_fresh_plan_is_refused_before_spawn_when_source_appears" time="0.013" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_empty_source_never_overrides_live_or_unknown_writer[True]" time="0.005" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_empty_source_never_overrides_live_or_unknown_writer[None]" time="0.005" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_absent_history_still_obeys_actual_native_locks[coordinator]" time="0.020" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_absent_history_still_obeys_actual_native_locks[writer]" time="0.020" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_bootstrap_wait_has_one_total_budget_without_starting_thread" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_bootstrap_waits_for_verified_not_loaded_root_to_be_ready[idle]" time="0.024" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_bootstrap_waits_for_verified_not_loaded_root_to_be_ready[active]" time="0.024" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_not_loaded_root_does_not_extend_startup_budget_or_register" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_bootstrap_child_exit_is_not_idle_registration" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_startup_connection_retries_only_not_yet_listening" time="0.025" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_backend_and_finalizer_cleanup_still_run_if_tui_cleanup_raises" time="0.003" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_installed_helper_signal_and_failure_status_restores_handler[KeyboardInterrupt-130]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_installed_helper_signal_and_failure_status_restores_handler[_Termination-143]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_installed_helper_signal_and_failure_status_restores_handler[OSError-5]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_installed_helper_rejects_bad_selection_without_spawning[arguments0]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_installed_helper_rejects_bad_selection_without_spawning[arguments1]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_installed_helper_rejects_bad_selection_without_spawning[arguments2]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_installed_helper_rejects_bad_selection_without_spawning[arguments3]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_new_plan_preserves_environment_and_selects_no_native_mode_until_helper" time="0.009" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_server_unknown_process_refuses_before_reading_its_environment" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_executable_platform_and_permission_refusal_never_executes" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_pinned_native_rendezvous_alias_supports_identity_and_process_guard" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_changed_native_alias_or_physical_inode_is_preserved_during_cleanup[alias]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_changed_native_alias_or_physical_inode_is_preserved_during_cleanup[physical]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_only_pinned_native_rendezvous_shape_is_accepted[plain]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_only_pinned_native_rendezvous_shape_is_accepted[arbitrary-target]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_only_pinned_native_rendezvous_shape_is_accepted[wrong-mode]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_only_pinned_native_rendezvous_shape_is_accepted[regular-target]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_native_guard_removal_during_normal_exit_is_not_cleanup_failure[alias]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_native_guard_removal_during_normal_exit_is_not_cleanup_failure[physical]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_launch" name="test_native_guard_removal_during_normal_exit_is_not_cleanup_failure[both]" time="0.002" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_live_probe_uses_owned_native_root_without_terminal[idle-flags0-idle]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_live_probe_uses_owned_native_root_without_terminal[active-flags1-busy]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_live_probe_uses_owned_native_root_without_terminal[active-flags2-waiting]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_unsuitable_live_root_is_unknown_and_cannot_claim_cold_inactivity[changes0]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_unsuitable_live_root_is_unknown_and_cannot_claim_cold_inactivity[changes1]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_unsuitable_live_root_is_unknown_and_cannot_claim_cold_inactivity[changes2]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_unsuitable_live_root_is_unknown_and_cannot_claim_cold_inactivity[changes3]" time="0.003" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_unsuitable_live_root_is_unknown_and_cannot_claim_cold_inactivity[changes4]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_send_expected_owner_mismatch_performs_no_io" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_send_one_native_queue_admission_has_fresh_message_id_and_no_terminal" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_send_failure_never_produces_fallback_eligible_outcome_or_retry[error0]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_send_failure_never_produces_fallback_eligible_outcome_or_retry[error1]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_send_failure_never_produces_fallback_eligible_outcome_or_retry[error2]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_changed_process_after_receipt_is_uncertain_not_a_second_submission" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_incomplete_owned_context_cannot_connect[owner]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_incomplete_owned_context_cannot_connect[context]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_incomplete_owned_context_cannot_connect[socket]" time="0.003" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_incomplete_owned_context_cannot_connect[runtime]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_cold_import_without_lock_namespace_is_inactive_snapshot_without_creating_locks" time="0.005" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_writer_namespace_probe_does_not_change_files_or_keep_flocks" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_other_python_process_holding_selected_sid_blocks_cold_launch" time="0.020" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_busy_native_coordinator_is_unknown_with_bounded_no_wait" time="0.019" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_dead_owned_process_is_not_inactivity_when_native_writer_is_held" time="0.019" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_unknown_owned_process_does_not_fall_through_to_cold_probe" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_invalid_lock_namespace_is_unknown_not_repaired[writer-symlink]" time="0.005" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_invalid_lock_namespace_is_unknown_not_repaired[coordinator-symlink]" time="0.005" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_invalid_lock_namespace_is_unknown_not_repaired[incomplete]" time="0.005" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_captured_history_routing_ignores_later_wrong_home_and_requires_context" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_live_history_path_precedes_native_index" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_live_path_preserves_cursor_dry_run_and_prefix[delta-repeat]" time="0.005" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_live_path_preserves_cursor_dry_run_and_prefix[changed-prefix]" time="0.005" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_live_history_refuses_unverified_root_or_path[changes0]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_live_history_refuses_unverified_root_or_path[changes1]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_live_history_refuses_unverified_root_or_path[changes2]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_live_history_refuses_unverified_root_or_path[changes3]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_live_history_refuses_unverified_root_or_path[changes4]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_live_history_refuses_unverified_root_or_path[changes5]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_live_history_rechecks_original_owner_and_peer[owner]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_live_history_rechecks_original_owner_and_peer[peer]" time="0.003" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_cold_history_does_not_infer_path_or_start_backend" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_live_history_rejects_wrong_native_thread_identity[id]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_live_history_rejects_wrong_native_thread_identity[sessionId]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_live_history_rejects_wrong_native_thread_identity[cwd]" time="0.004" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_live_history_shares_budget_with_storage" time="0.005" /><testcase classname="tests.unit.test_codex_owned_runtime" name="test_private_runtime_does_not_replace_public_adapter" time="0.001" /><testcase classname="tests.unit.test_launch" name="test_new_launch_lease_creates_private_target_runtime_without_chmod" time="0.002" /><testcase classname="tests.unit.test_launch" name="test_shared_planning_passes_selected_file_separately_from_cwd" time="0.003" /><testcase classname="tests.unit.test_launch" name="test_native_duplicate_and_uncertainty_refuse_plan[state0-6]" time="0.003" /><testcase classname="tests.unit.test_launch" name="test_native_duplicate_and_uncertainty_refuse_plan[state1-5]" time="0.003" /><testcase classname="tests.unit.test_launch" name="test_native_duplicate_and_uncertainty_refuse_plan[state2-5]" time="0.002" /><testcase classname="tests.unit.test_launch" name="test_native_duplicate_and_uncertainty_refuse_plan[state3-5]" time="0.002" /><testcase classname="tests.unit.test_launch" name="test_native_duplicate_and_uncertainty_refuse_plan[state4-5]" time="0.002" /><testcase classname="tests.unit.test_launch" name="test_native_duplicate_and_uncertainty_refuse_plan[state5-5]" time="0.002" /><testcase classname="tests.unit.test_launch" name="test_confirmed_local_owner_blocks_even_when_native_probe_claims_offline" time="0.003" /><testcase classname="tests.unit.test_launch" name="test_invalid_native_plan_is_rejected_without_launch[empty]" time="0.003" /><testcase classname="tests.unit.test_launch" name="test_invalid_native_plan_is_rejected_without_launch[argv-list]" time="0.004" /><testcase classname="tests.unit.test_launch" name="test_invalid_native_plan_is_rejected_without_launch[nul]" time="0.004" /><testcase classname="tests.unit.test_launch" name="test_invalid_native_plan_is_rejected_without_launch[cwd]" time="0.003" /><testcase classname="tests.unit.test_launch" name="test_invalid_native_plan_is_rejected_without_launch[env]" time="0.004" /><testcase classname="tests.unit.test_launch" name="test_invalid_native_plan_is_rejected_without_launch[other]" time="0.003" /><testcase classname="tests.unit.test_launch" name="test_invalid_native_plan_is_rejected_without_launch[fresh-field]" time="0.003" /><testcase classname="tests.unit.test_launch" name="test_adapter_cannot_replace_enabled_history_with_a_fresh_launch" time="0.008" /><testcase classname="tests.unit.test_launch" name="test_failed_or_unsupported_native_plan_does_not_expose_details[result0-4]" time="0.003" /><testcase classname="tests.unit.test_launch" name="test_failed_or_unsupported_native_plan_does_not_expose_details[result1-5]" time="0.004" /><testcase classname="tests.unit.test_launch" name="test_failed_or_unsupported_native_plan_does_not_expose_details[result2-5]" time="0.004" /><testcase classname="tests.unit.test_launch" name="test_registry_and_registration_changes_are_rejected" time="0.005" /><testcase classname="tests.unit.test_launch" name="test_unknown_launch_intent_never_retries_spawn[change0-5]" time="0.003" /><testcase classname="tests.unit.test_launch" name="test_unknown_launch_intent_never_retries_spawn[change1-5]" time="0.002" /><testcase classname="tests.unit.test_launch" name="test_unknown_launch_intent_never_retries_spawn[change2-5]" time="0.002" /><testcase classname="tests.unit.test_launch" name="test_unknown_launch_intent_never_retries_spawn[change3-5]" time="0.003" /><testcase classname="tests.unit.test_launch" name="test_unknown_launch_intent_never_retries_spawn[change4-5]" time="0.003" /><testcase classname="tests.unit.test_launch" name="test_unknown_launch_intent_never_retries_spawn[change5-5]" time="0.003" /><testcase classname="tests.unit.test_launch" name="test_unknown_launch_intent_never_retries_spawn[change6-5]" time="0.003" /><testcase classname="tests.unit.test_launch" name="test_unknown_launch_intent_never_retries_spawn[change7-5]" time="0.003" /><testcase classname="tests.unit.test_launch" name="test_live_unknown_dead_and_other_boot_launch_proofs" time="0.003" /><testcase classname="tests.unit.test_launch" name="test_spawn_failure_is_definite_and_clears_intent" time="0.008" /><testcase classname="tests.unit.test_launch" name="test_activity_guard_shares_budget_across_recorded_native_checks" time="0.003" /></testsuite></testsuites>

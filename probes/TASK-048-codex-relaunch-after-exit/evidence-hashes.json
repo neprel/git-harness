@@ -1,0 +1,158 @@
+{
+  "probes/TASK-048-codex-relaunch-after-exit/ASSESSMENT.md": {
+    "bytes": 6539,
+    "sha256": "41b8e6ec7bc5c5ad6bc7078c6361ad3bfab6bc8f13154e45d4da7ace0c258908"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/FUNCTIONAL-RESULTS.md": {
+    "bytes": 4301,
+    "sha256": "73dc4de8bec4513b1c01bef9029d2571c7a99c190b04985134d28d0927e1c6ad"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/RESULTS.md": {
+    "bytes": 4688,
+    "sha256": "4ab96818ed2c074ff7efe9376abe5d5b9222e6e672e8af4b632c5c3c601811f9"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/artifacts.json": {
+    "bytes": 467,
+    "sha256": "632a9a003cf48440ecad5d76a49cd78b8762e6e432bc4e0e5ecb4eed3e78aa89"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/build.log": {
+    "bytes": 183,
+    "sha256": "b121c02d0a62b01a8aa52f4c19ced226cdc3f81390086e1b73a0513bf303570e"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/checks.json": {
+    "bytes": 2589,
+    "sha256": "bddbb847b12df63c19cdb907044b845823332ee004cf2b6cf73f3da915386fdc"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/commit.log": {
+    "bytes": 133,
+    "sha256": "59a30b68381c3f6708eb30d5bcf272cb5a08f242134e524120a3e7424906b46c"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/coverage.json": {
+    "bytes": 1213739,
+    "sha256": "527044f6f097fab880c2d538ad7a379aca3b63dce413c4b2d45f98f9474cf161"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/distribution.log": {
+    "bytes": 116,
+    "sha256": "52acbe5267bbf9f10555005313b3704d14d3f1631b058e8aec25a0a8b607fc1c"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/facts.json": {
+    "bytes": 2299,
+    "sha256": "a5408c7f5438e150e2d4cfe6a8b0c60a51e00523e4eec180fc83b212f1c11979"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/final-boundary.log": {
+    "bytes": 420,
+    "sha256": "8f5ed9689b45581da476dcecb1aa3e7863e2e3704196867e5c969dbe6c9810a1"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/final-boundary.xml": {
+    "bytes": 42778,
+    "sha256": "18faf1169029a1dfcb884b0e81bfeda9601a64e94e1de66b7b4fcd385f19839d"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/final-ruff-check.log": {
+    "bytes": 19,
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/final-ruff-format.log": {
+    "bytes": 28,
+    "sha256": "b40f1e967eb74e3fa70c9cb281e42a928c81b1afa41d2231388b968e892afa10"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/focused-expanded.log": {
+    "bytes": 420,
+    "sha256": "49f3f4a216aad5a66cd56f488a639c4577ae08509843f4febdf54f63d599c8e0"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/focused-expanded.xml": {
+    "bytes": 42510,
+    "sha256": "c829646187a51ebe12a50bfa1d180f727d469e1d2650df49cf81ec3009c562df"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/focused-final.log": {
+    "bytes": 420,
+    "sha256": "f757228d020e656cdfcdab87d97634dfad23eebe172fb6e98f4e1fdfd213b519"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/focused-final.xml": {
+    "bytes": 42778,
+    "sha256": "89c262d73cb3da56d25e4e6e41e44a820f868b8746c8ca0ddda5f0b554a87da4"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/focused-initial.log": {
+    "bytes": 12078,
+    "sha256": "618928f35f03a86ccbc6c57c85cf6de0abd4bd08374c86e06f13e7e6acae198d"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/focused-initial.xml": {
+    "bytes": 33582,
+    "sha256": "1a8c50977e33d54963b63f1515b875755fa23403560e22c0da7b793ad1626b3d"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/focused.log": {
+    "bytes": 260,
+    "sha256": "84c1bbd6ac0aafe38c7c67fccf21471a3805ac0a10f428b3c70f70c6be4a3bfb"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/focused.xml": {
+    "bytes": 22177,
+    "sha256": "cab9854b41b7732163513ac86d5329b1b4260662758ced63f76ac6cdc9b458c1"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/functional-source.json": {
+    "bytes": 53288,
+    "sha256": "5f0a183b50bea16dc4e7d96ebfc92b731bb58658244951a9295a9f4ae05ed5f2"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/functional-source.patch": {
+    "bytes": 29268,
+    "sha256": "1b5fdf1d6dd02287a460f059d301e852b59a7da96760c0282e848948218001b7"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/lock-check.log": {
+    "bytes": 28,
+    "sha256": "9501e447d29a11e94927e7399b95bc15ffd44cda26ca2dee8cede492fdb36ad7"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/native-selection.log": {
+    "bytes": 1382,
+    "sha256": "994f99a8b0cf77c9d5cc60482748abbee93571121ce60b2a76aee7e2c33983f4"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/portable.log": {
+    "bytes": 57848,
+    "sha256": "3fa173517f821297a3077aa505b4fd9b08bb996bb34a3f850866b6d252b28a21"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/portable.xml": {
+    "bytes": 825659,
+    "sha256": "be95dbd5a3be9fd9b31d5ed9febf17ab2dd5c9400063b082f19440a632982730"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/preserved-prior-distributions.json": {
+    "bytes": 515,
+    "sha256": "b0a97d28353bb0a4807ff717957d0327103dd0dbbbff3dba229b9da564bf127d"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/release-focused.log": {
+    "bytes": 622,
+    "sha256": "750931f67e88475489cd669d2101eca1c2694ee9c8836640aa517a7dd847cbb0"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/release-focused.xml": {
+    "bytes": 46991,
+    "sha256": "20d977384f670deeb95c7430f0c1025cb9808ecb8877896dbd98180d7cb95012"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/release-preparation.json": {
+    "bytes": 1243,
+    "sha256": "1eca83e304432e3881986ca06ecbf4d73a10ba10734da7c42ea01ec8d867397c"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/requirements.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/ruff-check.log": {
+    "bytes": 19,
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/ruff-format.log": {
+    "bytes": 28,
+    "sha256": "b40f1e967eb74e3fa70c9cb281e42a928c81b1afa41d2231388b968e892afa10"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/ruff-initial.log": {
+    "bytes": 38,
+    "sha256": "aac3a0503d8b95052cc85fb9f1717dc82b74aa55853a5aa9749b41e30275d472"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/source-commit.json": {
+    "bytes": 1144,
+    "sha256": "c08eed3b8b24dcb86c8bc2c26e7213a5b85e846b64c32a6606cae8a369ab48ad"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/source.json": {
+    "bytes": 53692,
+    "sha256": "c125da0981c564a1a365a95a012bf12111571cb7f9a94b7067efa3ccb4455614"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/source.patch": {
+    "bytes": 32898,
+    "sha256": "0e91075471277fafffd73396796c915e4f1877d058f8182af19e66c1bc193615"
+  }
+}

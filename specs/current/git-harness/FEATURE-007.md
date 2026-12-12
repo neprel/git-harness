@@ -21,6 +21,19 @@ its actual admission receipt; test idle wake, busy queue and uncertainty. Do not
 retry or fall back after possible admission, or infer safe terminal input from
 presentation alone.
 
+For ordinary Codex run with common history disabled, if the previous captured
+owner and native writer are verified inactive and absence of saved native history
+is positively established, start a new empty native session at the same canonical
+registration file and issue a visible warning explaining the new session. Do not
+attempt to resume an ID that has no saved conversation. Existing saved native
+history must still resume normally. This exception does not apply to enabled
+common history, explicit requested-session/history operations, or an unreadable,
+corrupt, ambiguous or missing previously known history source. Live or unknown
+owners/writers and failed observations remain blockers. Preserve prior receipts
+and history; absence alone does not prove inactivity or that no earlier turn ever
+occurred. Do not add an inference turn, alternate registration filename, native
+release pin or generic recovery service for this case.
+
 Capture the original Target, SID, Core label and RuntimeOwner receipt once at
 registration. On foreground termination or launch failure, guarded final sync
 uses that receipt, followed by guarded worker stop even if sync fails. Never

@@ -1,0 +1,211 @@
+....................................F.....E............................. [ 46%]
+........................................................................ [ 94%]
+.........                                                                [100%]
+==================================== ERRORS ====================================
+_ ERROR at teardown of test_empty_launch_never_replaces_known_ambiguous_or_unreadable_history[permission] _
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x104ecb000>
+fake_clock = <tests.support.clock.FakeClock object at 0x104f06ab0>
+
+    @pytest.fixture(autouse=True)
+    def protected_directory(monkeypatch, fake_clock):
+        monkeypatch.setattr(activation, "time", SimpleNamespace(monotonic=fake_clock.monotonic))
+        # Simulate the native protected root without accessing the host Codex root.
+>       with tempfile.TemporaryDirectory(prefix="gh-uds-", dir="/tmp") as directory:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/unit/test_codex_owned_launch.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/tempfile.py:946: in __exit__
+    self.cleanup()
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/tempfile.py:950: in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/tempfile.py:930: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/shutil.py:763: in rmtree
+    _rmtree_safe_fd(stack, onexc)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/shutil.py:707: in _rmtree_safe_fd
+    onexc(func, path, err)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/tempfile.py:920: in onexc
+    cls._rmtree(path, ignore_errors=ignore_errors,
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/tempfile.py:930: in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/shutil.py:763: in rmtree
+    _rmtree_safe_fd(stack, onexc)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/shutil.py:707: in _rmtree_safe_fd
+    onexc(func, path, err)
+/Users/neprel/.local/share/uv/python/cpython-3.13-macos-aarch64-none/lib/python3.13/shutil.py:682: in _rmtree_safe_fd
+    with os.scandir(topfd) as scandir_it:
+         ^^^^^^^^^^^^^^^^^
+tests/unit/test_codex_owned_launch.py:600: in <lambda>
+    storage.os, "scandir", lambda *a: (_ for _ in ()).throw(PermissionError())
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <tuple_iterator object at 0x10503c4f0>
+
+>       storage.os, "scandir", lambda *a: (_ for _ in ()).throw(PermissionError())
+    )
+E   PermissionError: [Errno None] None: '/tmp/gh-uds-sjwnddgp'
+
+tests/unit/test_codex_owned_launch.py:600: PermissionError
+=================================== FAILURES ===================================
+_ test_empty_exit_fresh_plan_core_handoff_preserves_canonical_target_and_old_proof _
+
+ended_empty = (Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4078/test_emp...folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4078/test_empty_exit_fresh_plan_cor0/home/.codex'))
+workspace = <tests.support.workspace.Workspace object at 0x105055a20>
+processes = <tests.support.workspace.Processes object at 0x105112fd0>
+
+    def test_empty_exit_fresh_plan_core_handoff_preserves_canonical_target_and_old_proof(
+        ended_empty, workspace, processes
+    ):
+        target, native, home = ended_empty
+        before = {f: f.read_bytes() for f in target.runtime_directory.rglob("*") if f.is_file()}
+        descriptor = target.path.read_bytes()
+        warnings = []
+        adapter = runtime.OwnedAdapter()
+        data, prepared = core_launch.prepare(
+            target,
+            HistoryStore(target),
+            {"codex": adapter},
+            workspace.environment,
+            None,
+            2,
+            preview=True,
+            warning=warnings.append,
+        )
+        assert prepared.session_id is None and prepared.plan.fresh_session is True
+        assert prepared.plan.argv[-3:] == (str(target.path), str(native.launch_directory), "")
+        assert warnings == ["codex has no saved native history; starting a new empty session"]
+        assert target.path.read_bytes() == descriptor
+        assert all(f.read_bytes() == raw for f, raw in before.items())
+        assert not HistoryStore(target).index_path.exists() and not list(home.iterdir())
+    
+        child = processes.spawn(
+            [sys.executable, "-I", "-c", "import threading;threading.Event().wait()"]
+        )
+        process = psutil.Process(child.pid)
+        child_identity = ProcessIdentity(child.pid, process.create_time())
+        core_launch.publish_intent(
+            target,
+            {
+                "version": 1,
+                "boot": session.local_boot(),
+                "previous": session._digest(data),
+                "harness": "codex",
+                "session_id": prepared.session_id,
+                "parent": asdict(identity()),
+                "child": asdict(child_identity),
+            },
+        )
+        candidate = replace(
+            native, session_id=OTHER, owner=RuntimeOwner("", child_identity, "codex:" + OTHER)
+        )
+        candidate = replace(candidate, history_context=read_context.encode(candidate, home))
+        incoming = FakeHarness()
+        incoming.name = "codex"
+>       result = register(target, candidate, incoming, 2, adapters={"codex": adapter})
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/Users/neprel/W/Dev/N/git-harness/works/tests/unit/test_codex_owned_launch.py:568: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:760: in register
+    data, previous = _prepare_registration(target, session, adapter, timeout, adapters=adapters)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+target = Target(path=PosixPath('/private/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4078/test_empt...te/var/folders/_c/9qkspkfn7pl3m133nn9666g40000gn/T/pytest-of-neprel/pytest-4078/test_empty_exit_fresh_plan_cor0/work'))
+session = NativeSession(harness='codex', session_id='01900000-0000-7000-8000-000000000002', launch_directory=PosixPath('/private...eated_at=1797098405.44504), runtime_id='codex:01900000-0000-7000-8000-000000000002'), invocation=None, enrollment=None)
+adapter = <tests.support.fake_harness.FakeHarness object at 0x1050b2d70>
+timeout = 2
+adapters = {'codex': <git_harness.harnesses.codex.runtime.OwnedAdapter object at 0x103ac2510>}
+revoked_replacement = False, agent_id = None
+
+    def _prepare_registration(
+        target, session, adapter, timeout, *, adapters=None, revoked_replacement=False, agent_id=None
+    ):
+        from .harnesses.base import ProbeRequest, ProbeResult, Unsupported
+    
+        # A hook can wait behind another mutation. Verify after lock acquisition,
+        # rather than admitting evidence that became stale while waiting.
+        if session.owner is not None and (
+            not session.owner.runtime_id or process_alive(session.owner.process) is not True
+        ):
+            raise GitHarnessError(
+                "uncertain_owner", "new runtime process cannot be verified", ExitCode.UNCERTAIN
+            )
+        previous = read_registration(target) if target.path.exists() else None
+        same = False
+        if previous:
+            old_owner, alive = registered_owner(target, previous)
+            same = (
+                alive is True
+                and old_owner is not None
+                and session.owner is not None
+                and old_owner.process == session.owner.process
+                and old_owner.runtime_id == session.owner.runtime_id
+                and previous["harness"] == session.harness
+                and previous[session.harness]["session_id"] == session.session_id
+            )
+            if not same:
+                if alive is True and not revoked_replacement:
+                    raise GitHarnessError(
+                        "live_owner", "target belongs to another live runtime", ExitCode.CONFLICT
+                    )
+                handoff = False
+                intent = target.runtime_directory / "launch.json"
+                if intent.exists() or intent.is_symlink():
+                    handoff = _launch_handoff(target, previous, session)
+                    if not handoff:
+                        raise GitHarnessError(
+                            "uncertain_owner", "launch handoff is unverified", ExitCode.UNCERTAIN
+                        )
+                if alive is None or handoff:
+                    # A dead local process does not exclude a native server.
+                    # Every valid run handoff needs a fresh native probe too.
+                    # A restored cross-harness descriptor requires an exact live
+                    # run handoff, then fresh old-session proof via its own adapter.
+                    old_adapter = adapter
+                    if previous["harness"] != adapter.name:
+                        old_adapter = (adapters or {}).get(previous["harness"])
+                        if (
+                            old_adapter is None
+                            or old_adapter.name != previous["harness"]
+                            or not handoff
+                        ):
+                            raise GitHarnessError(
+                                "uncertain_owner",
+                                "previous runtime is unverified",
+                                ExitCode.UNCERTAIN,
+                            )
+                    try:
+                        probe = old_adapter.probe(
+                            ProbeRequest(
+                                native_session(target, previous), timeout, registration_path=target.path
+                            )
+                        )
+                    except (OSError, ValueError, TypeError, subprocess.SubprocessError) as exc:
+                        raise GitHarnessError(
+                            "uncertain_owner",
+                            "previous native runtime probe failed",
+                            ExitCode.UNCERTAIN,
+                        ) from exc
+                    if (
+                        isinstance(probe, Unsupported)
+                        or not isinstance(probe, ProbeResult)
+                        or probe.available is None
+                    ):
+                        raise GitHarnessError(
+                            "uncertain_owner", "previous runtime is unverified", ExitCode.UNCERTAIN
+                        )
+                    if probe.available is not False:
+>                       raise GitHarnessError(
+                            "live_owner", "target has a reachable native session", ExitCode.CONFLICT
+                        )
+E                       git_harness.errors.GitHarnessError: target has a reachable native session
+
+/Users/neprel/W/Dev/N/git-harness/works/src/git_harness/session.py:899: GitHarnessError
+=========================== short test summary info ============================
+ERROR tests/unit/test_codex_owned_launch.py::test_empty_launch_never_replaces_known_ambiguous_or_unreadable_history[permission]
+FAILED tests/unit/test_codex_owned_launch.py::test_empty_exit_fresh_plan_core_handoff_preserves_canonical_target_and_old_proof
+1 failed, 151 passed, 1 error in 1.17s

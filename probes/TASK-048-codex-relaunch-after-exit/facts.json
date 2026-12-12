@@ -1,0 +1,40 @@
+{
+  "report_created_utc": "2026-12-12T15:22:11.673944+00:00",
+  "phase": "read-only diagnosis; no implementation or native invocation",
+  "target": "agents/supervisor/1/.harness/agent.json",
+  "sid": "01a26ad0-70cb-7cb2-acff-9ea904c9ccff",
+  "source_head": "e07c001b90036ef0188b34a3c12766fe67f6b094",
+  "captured_origin_valid": true,
+  "captured_cwd_matches_target": true,
+  "captured_owner_present": true,
+  "captured_owner_alive": false,
+  "captured_socket_exists": false,
+  "history_path_present": false,
+  "captured_client_version": "0.165.0",
+  "client_version_use": "Informative captured observation, not an allowlist or new native invocation",
+  "native_index_file": "state_5.sqlite",
+  "exact_session_index_row_present": false,
+  "validated_import_sidecar_present": false,
+  "exact_sid_rollout_filename_matches": {
+    "sessions": 0,
+    "archived_sessions": 0
+  },
+  "actual_failure": {
+    "function": "storage._locate",
+    "exception": "HistoryConflict",
+    "message": "Codex history has no verified path or exact-session index entry",
+    "propagation": "storage.read -> OwnedAdapter.probe catches GitHarnessError -> ProbeResult(None, UNKNOWN) -> launch.inactive uncertain_owner"
+  },
+  "writer_metadata": {
+    "coordinator_regular_file": true,
+    "coordinator_symlink": false,
+    "coordinator_bytes": 0,
+    "sid_lock_exists": false,
+    "sid_lock_symlink": false
+  },
+  "separate_existing_writer_active_result": false,
+  "writer_observation_scope": "Read-only existing-file opens/nonblocking flock and inode checks; point observation only, not lease or resume proof. No lock created/removed/written.",
+  "owner_confirmation": "Manager relayed owner confirmation: first session opened and exited without any message. This is owner evidence, not inferred from absent storage.",
+  "privacy": "Only bounded registration/origin/index/filename/lock/process facts observed. No transcript body or auth/provider configuration read/exported; no native CLI even help/version, RPC connect, session restart, inference, owner state mutation or installed update.",
+  "downstream": "History-disabled launch.prepare retains saved SID; codex.run passes remote resume SID and requires requested identity. Native same-SID recovery remains unverified and cannot be inferred from writer inactivity."
+}

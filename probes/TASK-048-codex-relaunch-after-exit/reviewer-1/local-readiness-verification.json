@@ -1,0 +1,71 @@
+{
+  "source_commit": "08ecc2e26191d6fd6796ef5bd8c893603021941f",
+  "manifest": "51e8c7602d234da60b8551acffefb256b7c1d5c5ac752913bc8f666a4244d67f",
+  "all440_git_disk_match": true,
+  "changed_paths": [
+    "works/PUBLISHING.md",
+    "works/pyproject.toml",
+    "works/src/git_harness/__init__.py",
+    "works/src/git_harness/harnesses/base.py",
+    "works/src/git_harness/harnesses/codex/launch.py",
+    "works/src/git_harness/harnesses/codex/runtime.py",
+    "works/src/git_harness/harnesses/codex/storage.py",
+    "works/src/git_harness/launch.py",
+    "works/tests/native/codex/controller.py",
+    "works/tests/unit/test_codex_owned_launch.py",
+    "works/tests/unit/test_launch.py",
+    "works/uv.lock"
+  ],
+  "functional_manifest": "eb6412e09242fd3955c1e8545aa302ddb43748d8086b00ac342241072d8debff",
+  "release_only_delta_from_functional": [
+    "works/PUBLISHING.md",
+    "works/pyproject.toml",
+    "works/src/git_harness/__init__.py",
+    "works/uv.lock"
+  ],
+  "xml_originals": {
+    "portable.xml": {
+      "tests": 5509,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "final-boundary.xml": {
+      "tests": 292,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "release-focused.xml": {
+      "tests": 335,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "artifacts": [
+    {
+      "path": "works/dist/git_harness-1.0.2-py3-none-any.whl",
+      "bytes": 325657,
+      "sha256": "8a543a4cc5708e1380b626d5c30ebfef48f1ebfc10a7e6b9ad2e3fb5c304a868",
+      "source_files": 112,
+      "version": "1.0.2"
+    },
+    {
+      "path": "works/dist/git_harness-1.0.2.tar.gz",
+      "bytes": 336106,
+      "sha256": "fe9ff9df429e82abf89ffb4bc71efe9c59766e12983187bb9d0b00ef4d0d4191",
+      "source_files": 112,
+      "version": "1.0.2"
+    }
+  ],
+  "evidence_inventory_mismatches": [],
+  "license_index_prior_dist_preserved": true,
+  "verdict": "LOCAL_READINESS_PASS_PENDING_HOSTED_NATIVE",
+  "native_status": "New Native B scenario authored/not executed; both OS hosted CI mandatory; task remains WORK",
+  "resolved_fixture_observation": {
+    "disposition": "NO_CHANGE_NEEDED",
+    "reason": "controller cold_b comes from session.native_session reconstruction; constructor omits history_path and retained context schema excludes it; persisted source is resolved later through exact index",
+    "evidence": "works/src/git_harness/session.py:183, native_session return + _native_contexts schema; NativeSession.history_path default None"
+  }
+}
