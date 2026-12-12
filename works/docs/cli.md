@@ -230,9 +230,13 @@ git-harness run --harness codex
 
 Starts/resumes interactively in the resolved native cwd with inherited terminal
 I/O. Timeout bounds operations, not the interactive lifetime. Without history,
-each harness resumes its own saved SID. With history enabled, final sync prepares
-the correct context before switching. Saved-context failure never silently starts
-fresh. Actual launch uses argument arrays and preserves user configuration/trust.
+each harness resumes its own saved SID. Codex starts a new empty SID at the same
+configured registration only when native history is positively absent and the
+captured owner and writer are verified inactive. Its warning uses the diagnostic
+file below. Saved history resumes normally; a missing previously known source,
+unreadable/corrupt source or unknown activity blocks this exception. With history
+enabled, final sync prepares the context before switching. Actual launch uses
+argument arrays and preserves user configuration/trust.
 Owned integrations attempt enabled-history final sync and original-worker cleanup.
 
 Interactive runs append Git Harness Python warnings and diagnostics to

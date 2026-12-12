@@ -134,6 +134,10 @@ only. An unknown outcome requires explicit exact-session/projection evidence;
 deleting intent files or repeating the writer can duplicate native histories.
 
 `run` resumes the selected saved harness independently when history is disabled.
+Codex can start a new empty SID at the same configured registration after positive
+native-history absence and verified captured-owner/writer inactivity, with a
+[diagnostic warning](cli.md#run). Saved history resumes normally; missing previously
+known, unreadable/corrupt sources and unknown activity still block that exception.
 A new target requires `--harness H`. With history enabled, it calls the same final
 sync and uses the returned native ID; failure never becomes a fresh-session fallback.
 `run --print` performs read-only sync/launch planning. A migration plan lists steps
