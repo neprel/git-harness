@@ -131,7 +131,9 @@ def test_confirmed_local_owner_blocks_even_when_native_probe_claims_offline(cont
     assert error.value.exit_code == 6
 
 
-@pytest.mark.parametrize("mode", ["empty", "argv-list", "nul", "cwd", "env", "other"])
+@pytest.mark.parametrize(
+    "mode", ["empty", "argv-list", "nul", "cwd", "env", "other", "fresh-field"]
+)
 def test_invalid_native_plan_is_rejected_without_launch(context, mode):
     target, adapters = context
     plans = {
@@ -141,11 +143,23 @@ def test_invalid_native_plan_is_rejected_without_launch(context, mode):
         "cwd": LaunchPlan(("native",), target.launch_directory.parent, {}),
         "env": LaunchPlan(("native",), target.launch_directory, {"key": "\0"}),
         "other": object(),
+        "fresh-field": LaunchPlan(("native",), target.launch_directory, {}, fresh_session=1),
     }
     adapters["alpha"].launch = lambda _: plans[mode]
     with pytest.raises(GitHarnessError) as error:
         prepare(context)
     assert error.value.exit_code == 6
+
+
+def test_adapter_cannot_replace_enabled_history_with_a_fresh_launch(context):
+    target, adapters = context
+    with HistoryStore(target).writer(create=True):
+        pass
+    adapters["alpha"].launch = lambda _: LaunchPlan(
+        ("native",), target.launch_directory, {}, fresh_session=True
+    )
+    with pytest.raises(GitHarnessError, match="fresh launch cannot replace shared history"):
+        prepare(context)
 
 
 @pytest.mark.parametrize(

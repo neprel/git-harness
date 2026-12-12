@@ -321,10 +321,18 @@ class OwnedAdapter(Adapter):
                     return ProbeResult(True, state, "verified owned native root", safe_queue=True)
             # A dead captured process/socket alone never proves writer inactivity.
             # Validate the exact captured native source, then inspect its lock.
-            result = storage.read(ReadHistoryRequest(native, budget.remaining()), {})
-            if isinstance(result, MissingHistory):
-                raise api.APIError("Codex native source version is unavailable")
-            active = writer_active(result.session, budget)
+            if (
+                native.owner is not None
+                and not alive
+                and storage.absent_source(native, budget.remaining())
+            ):
+                source = native
+            else:
+                result = storage.read(ReadHistoryRequest(native, budget.remaining()), {})
+                if isinstance(result, MissingHistory):
+                    raise api.APIError("Codex native source version is unavailable")
+                source = result.session
+            active = writer_active(source, budget)
             return ProbeResult(
                 active,
                 Activity.BUSY if active else Activity.OFFLINE,

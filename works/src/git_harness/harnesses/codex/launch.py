@@ -27,7 +27,10 @@ from ...session import (
     NativeSession,
     RuntimeOwner,
     Target,
+    native_session,
+    read_registration,
     register,
+    registered_owner,
     retained_native_sessions,
 )
 from ...validation import duration
@@ -77,8 +80,38 @@ def _route(request):
     return cwd, {**environment, "CODEX_HOME": str(home)}
 
 
+def _fresh_session(request):
+    target = Target(request.registration_path, request.launch_directory)
+    if request.session_id is None or not target.path.exists():
+        return False
+    if HistoryStore(target).snapshot() is not None:
+        return False
+    data = read_registration(target)
+    if data["harness"] != "codex" or data["codex"]["session_id"] != request.session_id:
+        return False
+    owner, alive = registered_owner(target, data)
+    if owner is None or alive is not False:
+        return False
+    native = native_session(target, data, owner)
+    if (
+        native.enrollment is not None
+        or native.history_context is None
+        or owner.runtime_id != "codex:" + session_id(native.session_id)
+    ):
+        return False
+    budget = Budget(duration(DEFAULTS.timeout))
+    if not storage.absent_source(native, budget.remaining()):
+        return False
+    from .runtime import writer_active
+
+    if writer_active(native, budget) is not False:
+        raise api.APIError("Codex previous native writer is not inactive")
+    return True
+
+
 def plan(request):
     cwd, environment = _route(request)
+    fresh = _fresh_session(request)
     invocation = installed_invocation()
     script = GUARD.replace(
         DISPATCH,
@@ -90,10 +123,10 @@ def plan(request):
         *invocation[5:],
         str(registration.selected_file(str(request.registration_path))),
         str(cwd),
-        request.session_id or "",
+        "" if fresh else request.session_id or "",
     )
     # Core owns the outer cwd; the captured native cwd is an explicit helper arg.
-    return LaunchPlan(argv, request.launch_directory, environment)
+    return LaunchPlan(argv, request.launch_directory, environment, fresh_session=fresh)
 
 
 def _identity(child):
@@ -206,6 +239,17 @@ def _cleanup_signals():
 def run(target, cwd, environment, requested, adapters):
     """Startup bounded; native interactive lifetime unbounded; cleanup bounded."""
     budget = Budget(duration(DEFAULTS.timeout))
+    fresh_request = None
+    if requested is None and target.path.exists():
+        from ..base import LaunchRequest
+
+        data = read_registration(target)
+        if data["harness"] == "codex":
+            fresh_request = LaunchRequest(
+                cwd, target.path, environment, data["codex"]["session_id"]
+            )
+            if not _fresh_session(fresh_request):
+                raise api.APIError("Codex empty-session launch conditions changed")
     candidate = shutil.which("codex", path=environment.get("PATH", ""))
     if candidate is None:
         raise api.APIError("Codex native executable is unavailable")
@@ -238,6 +282,8 @@ def run(target, cwd, environment, requested, adapters):
             owned.server(identity, endpoint, cwd, home, budget, selected=target.path)
             if _endpoint_identity(endpoint) != endpoint_identity:
                 raise api.APIError("Codex owned endpoint changed during bootstrap")
+            if fresh_request is not None and not _fresh_session(fresh_request):
+                raise api.APIError("Codex empty-session source changed during startup")
             native = owned.native(row, endpoint, identity, home)
             from .handoff import RegistrationAdapter
 

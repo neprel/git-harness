@@ -261,6 +261,7 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
         raise failure("unsupported", "native launch is unsupported", ExitCode.UNSUPPORTED)
     if (
         not isinstance(plan, LaunchPlan)
+        or type(plan.fresh_session) is not bool
         or not isinstance(plan.argv, tuple)
         or not plan.argv
         or any(not isinstance(v, str) or "\0" in v for v in plan.argv)
@@ -271,6 +272,15 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
         raise failure(
             "invalid_launch", "adapter returned an invalid launch plan", ExitCode.CONFLICT
         )
+    if plan.fresh_session:
+        if (
+            result.history_status != "disabled"
+            or migration
+            or saved is None
+            or data["harness"] != selected
+        ):
+            raise failure("invalid_launch", "fresh launch cannot replace shared history")
+        session_id = None
     try:
         # Validate without removing intentional identity freshly supplied by the adapter.
         clean_environment({}, plan.environment)
@@ -281,6 +291,8 @@ def prepare(target, store, adapters, environment, harness, timeout, *, preview, 
     if registration(target) != data:
         raise failure("owner_changed", "target changed during launch planning", ExitCode.CONFLICT)
     store.check_pin(result.history_pin)
+    if plan.fresh_session:
+        warning(f"{selected} has no saved native history; starting a new empty session")
     return data, PreparedLaunch(selected, session_id, plan, migration, revision, result.history_pin)
 
 

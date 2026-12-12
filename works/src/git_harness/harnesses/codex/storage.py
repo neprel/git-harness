@@ -222,6 +222,44 @@ def _index(home, native_id, cwd, deadline):
         raise HistoryConflict("Codex native index could not be read") from error
 
 
+def absent_source(native, timeout):
+    """Positive absence only; never interpret a failed read or known missing path as empty."""
+    deadline = _deadline(timeout)
+    home = read_context.home(native)
+    if not stat.S_ISDIR(home.stat().st_mode):
+        raise HistoryConflict("Codex captured home is not a directory")
+    if (
+        native.history_path is not None
+        or _sidecar(home, native.session_id) is not None
+        or _index(home, native.session_id, native.launch_directory, deadline) is not None
+    ):
+        return False
+
+    def walk(directory):
+        _budget(deadline)
+        try:
+            info = directory.lstat()
+        except FileNotFoundError:
+            return False
+        if not stat.S_ISDIR(info.st_mode):
+            raise HistoryConflict("Codex history namespace is not a directory")
+        with os.scandir(directory) as entries:
+            for entry in entries:
+                _budget(deadline)
+                if native.session_id in entry.name:
+                    return True
+                if entry.is_symlink():
+                    raise HistoryConflict("Codex history absence is ambiguous")
+                if entry.is_dir(follow_symlinks=False) and walk(Path(entry.path)):
+                    return True
+        return False
+
+    if any(walk(home / name) for name in ("sessions", "archived_sessions")):
+        return False
+    _budget(deadline)
+    return True
+
+
 def _locate(native, home, evidence, deadline):
     indexed = _index(home, native.session_id, native.launch_directory, deadline)
     supplied = native.history_path

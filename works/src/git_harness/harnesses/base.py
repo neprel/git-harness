@@ -95,6 +95,8 @@ class LaunchPlan:
     argv: tuple[str, ...]
     cwd: Path
     environment: Mapping[str, str]
+    # Adapter attestation; Core permits replacement only without shared history.
+    fresh_session: bool = False
 
 
 @dataclass(frozen=True)

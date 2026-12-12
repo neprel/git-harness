@@ -7,18 +7,28 @@ import subprocess
 import sys
 import tempfile
 import time
-from dataclasses import replace
+from dataclasses import asdict, replace
 from pathlib import Path
 from types import SimpleNamespace
 
 import psutil
 import pytest
 
+import git_harness.launch as core_launch
+import git_harness.session as session
 from git_harness import activation
 from git_harness.activation import Budget
 from git_harness.errors import GitHarnessError
-from git_harness.harnesses.base import LaunchRequest
-from git_harness.harnesses.codex import api, launch, owned, read_context, registration
+from git_harness.harnesses.base import LaunchRequest, ProbeRequest
+from git_harness.harnesses.codex import (
+    api,
+    launch,
+    owned,
+    read_context,
+    registration,
+    runtime,
+    storage,
+)
 from git_harness.history import HistoryStore
 from git_harness.processes import ProcessIdentity
 from git_harness.session import NativeSession, RuntimeOwner, Target, register
@@ -479,6 +489,313 @@ def test_resume_without_captured_origin_refuses_ambient_home(workspace):
     )
     with pytest.raises(api.APIError, match="origin"):
         launch.plan(request)
+
+
+@pytest.fixture
+def ended_empty(workspace, processes):
+    child = processes.spawn(
+        [sys.executable, "-I", "-c", "import threading;threading.Event().wait()"]
+    )
+    process = psutil.Process(child.pid)
+    target = Target(workspace.work / "agent.json", workspace.work)
+    home = Path(workspace.environment["CODEX_HOME"])
+    home.mkdir(parents=True, exist_ok=True)
+    native = NativeSession(
+        "codex",
+        SID,
+        workspace.work,
+        owner=RuntimeOwner("", ProcessIdentity(child.pid, process.create_time()), "codex:" + SID),
+    )
+    native = replace(native, history_context=read_context.encode(native, home))
+    adapter = FakeHarness()
+    adapter.name = "codex"
+    register(target, native, adapter, 1)
+    child.terminate()
+    child.wait()
+    data = session.read_registration(target)
+    native = session.native_session(target, data, session.registered_owner(target, data)[0])
+    return target, native, home
+
+
+def test_empty_exit_fresh_plan_core_handoff_preserves_canonical_target_and_old_proof(
+    ended_empty, workspace, processes
+):
+    target, native, home = ended_empty
+    before = {f: f.read_bytes() for f in target.runtime_directory.rglob("*") if f.is_file()}
+    descriptor = target.path.read_bytes()
+    warnings = []
+    adapter = runtime.OwnedAdapter()
+    data, prepared = core_launch.prepare(
+        target,
+        HistoryStore(target),
+        {"codex": adapter},
+        workspace.environment,
+        None,
+        2,
+        preview=True,
+        warning=warnings.append,
+    )
+    assert prepared.session_id is None and prepared.plan.fresh_session is True
+    assert prepared.plan.argv[-3:] == (str(target.path), str(native.launch_directory), "")
+    assert warnings == ["codex has no saved native history; starting a new empty session"]
+    assert target.path.read_bytes() == descriptor
+    assert all(f.read_bytes() == raw for f, raw in before.items())
+    assert not HistoryStore(target).index_path.exists() and not list(home.iterdir())
+
+    child = processes.spawn(
+        [sys.executable, "-I", "-c", "import threading;threading.Event().wait()"]
+    )
+    process = psutil.Process(child.pid)
+    child_identity = ProcessIdentity(child.pid, process.create_time())
+    core_launch.publish_intent(
+        target,
+        {
+            "version": 1,
+            "boot": session.local_boot(),
+            "previous": session._digest(data),
+            "harness": "codex",
+            "session_id": prepared.session_id,
+            "parent": asdict(identity()),
+            "child": asdict(child_identity),
+        },
+    )
+    candidate = replace(
+        native, session_id=OTHER, owner=RuntimeOwner("", child_identity, "codex:" + OTHER)
+    )
+    candidate = replace(candidate, history_context=read_context.encode(candidate, home))
+    from git_harness.harnesses.codex.handoff import RegistrationAdapter
+
+    incoming = RegistrationAdapter(target, candidate, Budget(2))
+    result = register(target, candidate, incoming, 2, adapters={"codex": adapter})
+    assert result["codex"]["session_id"] == OTHER and result["agent_id"] != data["agent_id"]
+    assert core_launch.initialized(target, data, prepared, child_identity)
+    assert session._digest(data) in session._proofs(target)
+    assert session._proofs(target)[session._digest(data)]["owner"]["runtime_id"] == "codex:" + SID
+    assert not core_launch.intent_path(target).exists()
+
+
+@pytest.mark.parametrize(
+    "kind", ["orphan", "archived", "index", "corrupt-index", "permission", "symlink"]
+)
+def test_empty_launch_never_replaces_known_ambiguous_or_unreadable_history(
+    ended_empty, workspace, monkeypatch, kind
+):
+    import sqlite3
+
+    target, native, home = ended_empty
+    if kind in {"orphan", "archived"}:
+        folder = home / ("sessions" if kind == "orphan" else "archived_sessions")
+        folder.mkdir()
+        (folder / ("rollout-2026-12-12T00-00-00-" + SID + ".jsonl")).write_text("{}\n")
+    elif kind == "index":
+        with sqlite3.connect(home / "state_5.sqlite") as db:
+            db.execute("CREATE TABLE threads(id TEXT,rollout_path TEXT,cwd TEXT)")
+            db.execute(
+                "INSERT INTO threads VALUES(?,?,?)",
+                (SID, str(home / "missing.jsonl"), str(workspace.work)),
+            )
+    elif kind == "corrupt-index":
+        (home / "state_5.sqlite").write_bytes(b"not a database")
+    elif kind == "permission":
+        original = storage.os.scandir
+
+        def denied(path):
+            if path == home / "sessions":
+                raise PermissionError
+            return original(path)
+
+        monkeypatch.setattr(storage.os, "scandir", denied)
+        (home / "sessions").mkdir()
+    else:
+        (home / "sessions").symlink_to(workspace.work, target_is_directory=True)
+    request = LaunchRequest(workspace.work, target.path, workspace.environment, SID)
+    if kind in {"corrupt-index", "permission", "symlink"}:
+        with pytest.raises((GitHarnessError, OSError)):
+            launch.plan(request)
+    else:
+        assert launch.plan(request).fresh_session is False
+    assert runtime.OwnedAdapter().probe(ProbeRequest(native, 2)).available is None
+
+
+def test_fresh_plan_is_refused_before_spawn_when_source_appears(
+    ended_empty, workspace, monkeypatch
+):
+    target, _, home = ended_empty
+    request = LaunchRequest(workspace.work, target.path, workspace.environment, SID)
+    assert launch.plan(request).fresh_session
+    folder = home / "sessions"
+    folder.mkdir()
+    (folder / ("rollout-2026-12-12T00-00-00-" + SID + ".jsonl")).write_text("{}\n")
+    monkeypatch.setattr(launch.subprocess, "Popen", lambda *a, **k: pytest.fail("must not spawn"))
+    with pytest.raises(api.APIError, match="conditions changed"):
+        launch.run(
+            target, workspace.work, workspace.environment, None, {"codex": runtime.OwnedAdapter()}
+        )
+
+
+def test_fresh_helper_uses_new_root_without_resume(ended_empty, supervisor, workspace, monkeypatch):
+    target, _, _ = ended_empty
+    original = launch._bootstrap
+    monkeypatch.setattr(launch, "_bootstrap", lambda *a: replace(original(*a), session_id=OTHER))
+    assert (
+        launch.run(
+            target, workspace.work, workspace.environment, None, {"codex": runtime.OwnedAdapter()}
+        )
+        == 0
+    )
+    assert "resume" not in supervisor.argv[1][0]
+    assert supervisor.receipts[0].session_id == OTHER
+    assert supervisor.receipts[0].target == target
+
+
+def test_source_appearing_during_bootstrap_refuses_registration_and_cleans_owned_children(
+    ended_empty, supervisor, workspace, monkeypatch
+):
+    target, _, home = ended_empty
+    original = launch._bootstrap
+
+    def appeared(*args):
+        row = original(*args)
+        folder = home / "sessions"
+        folder.mkdir()
+        (folder / ("rollout-2026-12-12T00-00-00-" + SID + ".jsonl")).write_text("{}\n")
+        return row
+
+    monkeypatch.setattr(launch, "_bootstrap", appeared)
+    before = target.path.read_bytes()
+    with pytest.raises(api.APIError, match="source changed"):
+        launch.run(
+            target, workspace.work, workspace.environment, None, {"codex": runtime.OwnedAdapter()}
+        )
+    assert not supervisor.receipts and "register" not in supervisor.events
+    assert target.path.read_bytes() == before
+    assert all(child.poll() is not None for child in supervisor.children)
+
+
+def test_empty_exception_excludes_enabled_history_and_explicit_other_sid(ended_empty, workspace):
+    target, native, _ = ended_empty
+    with pytest.raises(api.APIError, match="origin"):
+        launch.plan(LaunchRequest(workspace.work, target.path, workspace.environment, OTHER))
+    with HistoryStore(target).writer(create=True):
+        pass
+    plan = launch.plan(LaunchRequest(workspace.work, target.path, workspace.environment, SID))
+    assert not plan.fresh_session and plan.argv[-1] == native.session_id
+
+
+def test_known_missing_path_is_not_absent_unpersisted_source(ended_empty):
+    _, native, home = ended_empty
+    path = home / "sessions" / ("rollout-2026-12-12T00-00-00-" + SID + ".jsonl")
+    known = replace(native, history_path=path)
+    assert storage.absent_source(known, 2) is False
+    assert runtime.OwnedAdapter().probe(ProbeRequest(known, 2)).available is None
+
+
+def test_persisted_conversation_keeps_exact_sid_and_bytes(ended_empty, workspace):
+    import sqlite3
+
+    from git_harness.harnesses.codex.history import serialize
+
+    target, native, home = ended_empty
+    folder = home / "sessions"
+    folder.mkdir()
+    path = folder / ("rollout-2026-12-12T00-00-00-" + SID + ".jsonl")
+    raw, _ = serialize((), SID, workspace.work, "2026-12-12T00:00:00Z")
+    path.write_bytes(raw)
+    with sqlite3.connect(home / "state_5.sqlite") as db:
+        db.execute("CREATE TABLE threads(id TEXT,rollout_path TEXT,cwd TEXT)")
+        db.execute("INSERT INTO threads VALUES(?,?,?)", (SID, str(path), str(workspace.work)))
+    warnings = []
+    _, prepared = core_launch.prepare(
+        target,
+        HistoryStore(target),
+        {"codex": runtime.OwnedAdapter()},
+        workspace.environment,
+        None,
+        2,
+        preview=True,
+        warning=warnings.append,
+    )
+    assert prepared.session_id == native.session_id and not prepared.plan.fresh_session
+    assert prepared.plan.argv[-1] == SID and not warnings and path.read_bytes() == raw
+
+
+def test_empty_launch_warning_uses_existing_diagnostic_file(ended_empty, workspace, capsys):
+    from git_harness.diagnostics import run_with_diagnostics
+
+    target, _, _ = ended_empty
+
+    def operation():
+        core_launch.prepare(
+            target,
+            HistoryStore(target),
+            {"codex": runtime.OwnedAdapter()},
+            workspace.environment,
+            None,
+            2,
+            preview=True,
+            warning=lambda text: print("warning: " + text, file=sys.stderr),
+        )
+        return 0
+
+    assert run_with_diagnostics(target, operation) == 0
+    output = capsys.readouterr()
+    assert not output.out and not output.err
+    assert (
+        "starting a new empty session" in (target.runtime_directory / "diagnostics.log").read_text()
+    )
+
+
+@pytest.mark.parametrize("available", [True, None])
+def test_empty_source_never_overrides_live_or_unknown_writer(
+    ended_empty, workspace, monkeypatch, available
+):
+    target, _, _ = ended_empty
+    monkeypatch.setattr(runtime, "writer_active", lambda *a, **k: available)
+    with pytest.raises(GitHarnessError):
+        core_launch.prepare(
+            target,
+            HistoryStore(target),
+            {"codex": runtime.OwnedAdapter()},
+            workspace.environment,
+            None,
+            2,
+            preview=True,
+            warning=lambda _: None,
+        )
+
+
+@pytest.mark.parametrize("held", ["coordinator", "writer"])
+def test_absent_history_still_obeys_actual_native_locks(ended_empty, processes, held):
+    _, native, home = ended_empty
+    directory = home / "thread-writer-locks"
+    directory.mkdir()
+    coordinator = directory / ".coordination.lock"
+    writer = directory / (SID + ".lock")
+    coordinator.touch()
+    writer.touch()
+    selected = coordinator if held == "coordinator" else writer
+    holder = processes.spawn(
+        [
+            sys.executable,
+            "-I",
+            "-c",
+            "import fcntl,sys,threading; f=open(sys.argv[1],'rb'); "
+            "fcntl.flock(f,fcntl.LOCK_EX);print('ready',flush=True);threading.Event().wait()",
+            str(selected),
+        ]
+    )
+    assert holder.stdout.readline().strip() == b"ready"
+    before = [
+        (f.stat().st_ino, f.stat().st_size, f.stat().st_mtime_ns) for f in (coordinator, writer)
+    ]
+    result = runtime.OwnedAdapter().probe(ProbeRequest(native, 2))
+    assert result.available is (None if held == "coordinator" else True)
+    holder.terminate()
+    holder.wait()
+    assert runtime.OwnedAdapter().probe(ProbeRequest(native, 2)).available is False
+    assert before == [
+        (f.stat().st_ino, f.stat().st_size, f.stat().st_mtime_ns) for f in (coordinator, writer)
+    ]
 
 
 def test_bootstrap_wait_has_one_total_budget_without_starting_thread(workspace, fake_clock):

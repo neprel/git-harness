@@ -34,7 +34,15 @@ from git_harness.harnesses.base import (
     SendRequest,
     WriteHistoryRequest,
 )
-from git_harness.harnesses.codex import api, import_config, launch, owned, read_context, runtime
+from git_harness.harnesses.codex import (
+    api,
+    import_config,
+    launch,
+    owned,
+    read_context,
+    runtime,
+    storage,
+)
 from git_harness.history import (
     EventKind,
     HistoryConflict,
@@ -718,6 +726,28 @@ try:
     checkpoint(OUT, "controller", "view_new_b")
     b = View(target_b, "new-b-failed-sync")
     assert b.native.session_id != a.native.session_id
+    first_b = b.native
+    first_b_owner = b.owner
+    zero_turn_requests = http_count()
+    b.finish()
+    cold_first_b = native_session(target_b, read_registration(target_b))
+    absent_b = storage.absent_source(cold_first_b, remaining())
+    if not absent_b:
+        assert not read_with_caller(cold_first_b, wrong).events
+    b = View(target_b, "reopen-zero-turn-b", expected_sid=None if absent_b else first_b.session_id)
+    assert (b.native.session_id != first_b.session_id) is absent_b
+    assert b.owner.agent_id != first_b_owner.agent_id and b.owner.process != first_b_owner.process
+    warning = "codex has no saved native history; starting a new empty session"
+    assert (warning in (target_b.runtime_directory / "diagnostics.log").read_text()) is absent_b
+    assert b.target.path == target_b.path and http_count() == zero_turn_requests
+    report["zero_turn_same_target_reopen"] = {
+        "source_absent": absent_b,
+        "fresh_sid": b.native.session_id != first_b.session_id,
+        "new_owner": True,
+        "same_registration": True,
+        "no_inference": True,
+        "warning_recorded": absent_b,
+    }
     b.timer_start()
     store_b = HistoryStore(target_b)
     assert store_b.index_path != HistoryStore(target_a).index_path
@@ -733,13 +763,17 @@ try:
     assert read_context.home(cold_b) == HOME and cold_b.launch_directory == failed_cwd
     assert cold_b.history_context == b.native.history_context
     assert cold_b.history_path is None
-    try:
-        read_with_caller(cold_b, wrong, timeout=5)
-    except HistoryConflict as error:
-        assert str(error) == "Codex history has no verified path or exact-session index entry"
-        report["zero_turn_B_cold_history_absent_context_retained"] = True
+    if storage.absent_source(cold_b, remaining()):
+        try:
+            read_with_caller(cold_b, wrong, timeout=5)
+        except HistoryConflict as error:
+            assert str(error) == "Codex history has no verified path or exact-session index entry"
+            report["zero_turn_B_cold_history_absent_context_retained"] = True
+        else:
+            raise AssertionError("zero-turn B unexpectedly has persisted native history")
     else:
-        raise AssertionError("zero-turn B unexpectedly has persisted native history")
+        assert not read_with_caller(cold_b, wrong, timeout=5).events
+        report["zero_turn_B_persisted_native_history_retained"] = True
 
     checkpoint(OUT, "controller", "view_resume_a")
     resumed = View(target_a, "resume-a", expected_sid=a.native.session_id, environment=wrong)
@@ -816,7 +850,7 @@ try:
     assert a.path.read_bytes() == full_A_after_resume
     assert read_registration(target_a) == resumed.data
     report["A_C_same_native_cwd_intentionally_shared_canonical_distinct_descriptors"] = True
-    assert len(report["views"]) == 4 and request_count() == 6
+    assert len(report["views"]) == 5 and request_count() == 6
     assert all(process_alive(ProcessIdentity(**row)) is False for row in report["known_native"])
     report["result"] = "passed"
 except Exception as error:
