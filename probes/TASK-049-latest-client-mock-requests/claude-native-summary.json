@@ -1,0 +1,21 @@
+{
+  "result": "passed",
+  "audited_exit": 0,
+  "provider_requests": 2,
+  "provider_rejections": [],
+  "classified_requests": [
+    "title",
+    "main"
+  ],
+  "controller": {
+    "result": "passed",
+    "normal_core_exit": {
+      "fresh": 0,
+      "resume": 0
+    },
+    "fresh_timer_stopped_by_normal_finalizer": true,
+    "known_remaining": [],
+    "forced_cleanup": false
+  },
+  "clear_sid_differs": true
+}

@@ -1,0 +1,36 @@
+{
+  "scope": "Existing applicable fixture checks plus compile/collection and content-free projection verification; no new permanent test, full suite or Native run",
+  "focused": {
+    "exit": 0,
+    "passed": 72,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 0.48,
+    "log": "capsule-consumer-final.log",
+    "xml": "capsule-consumer-final.xml"
+  },
+  "ruff": {
+    "exit": 0,
+    "log": "capsule-consumer-ruff.log"
+  },
+  "format": {
+    "exit": 0,
+    "log": "capsule-consumer-format.log"
+  },
+  "collection": {
+    "exit": 0,
+    "native_selected": 18,
+    "log": "capsule-consumer-collection.log"
+  },
+  "compile": {
+    "exit": 0,
+    "method": "compile exact capsule bytes; no pycache output"
+  },
+  "whitespace": {
+    "exit": 0
+  },
+  "observation_projection": "capsule-consumer-observation-checks.json",
+  "artifacts_sha256_unchanged": true,
+  "manifest": "dc4d6c5c3c4424d59c0192e171324f3995cd7db2075259b420a527b925a1b2a7"
+}

@@ -1,0 +1,13 @@
+{
+  "commit": "e63878bc1f2918fe7173c3f566eae373fcf00e5e",
+  "parent": "b02b6a7adb00ea3650edad03bc2b4e7f8d972202",
+  "changed_paths": [
+    "works/tests/native/codex/capsule.py"
+  ],
+  "manifest_sha256": "dc4d6c5c3c4424d59c0192e171324f3995cd7db2075259b420a527b925a1b2a7",
+  "verified_git_and_disk_files": 440,
+  "capsule_sha256": "39a5cd46e7cd48887c1f744570d4aea9ccae258d06b14a9d59360c5ac7b1f1ee",
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index_empty": true,
+  "scope": "Exact manager one-capsule source window; no metadata/owner/product/workflow staging, push, Native, CI, cancellation or publication."
+}

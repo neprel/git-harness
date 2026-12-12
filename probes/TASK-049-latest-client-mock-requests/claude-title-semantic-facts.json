@@ -1,0 +1,28 @@
+[
+  {
+    "operation": "title_candidate",
+    "known_tools_prefix": true,
+    "one_session_envelope": true,
+    "exact_payload_match": false,
+    "newline_flattened_payload_match": true,
+    "complete_old_template_match": true,
+    "prefix_separator_newlines": 1,
+    "payload_form": "newline_flattened",
+    "synthetic_template_only": "<tools-used-before-summary>unreadable-tools-used-before-summary</tools-used-before-summary>\n<session>{fixed_fixture_payload}</session>\n\nWrite the title in the predominant language of the session \u2014 a stray word or code token in another language doesn't change it, and neither does the English of these instructions.",
+    "redaction_note": "synthetic_template_only replaces the entire session section, hiding its edge newlines; actual complete_old_template_match compares the full old wire template including its original session-edge newlines.",
+    "session_edge_newlines_retained": true
+  },
+  {
+    "operation": "title_candidate",
+    "known_tools_prefix": true,
+    "one_session_envelope": true,
+    "exact_payload_match": false,
+    "newline_flattened_payload_match": true,
+    "complete_old_template_match": true,
+    "prefix_separator_newlines": 1,
+    "payload_form": "newline_flattened",
+    "synthetic_template_only": "<tools-used-before-summary>unreadable-tools-used-before-summary</tools-used-before-summary>\n<session>{fixed_fixture_payload}</session>\n\nWrite the title in the predominant language of the session \u2014 a stray word or code token in another language doesn't change it, and neither does the English of these instructions.",
+    "redaction_note": "synthetic_template_only replaces the entire session section, hiding its edge newlines; actual complete_old_template_match compares the full old wire template including its original session-edge newlines.",
+    "session_edge_newlines_retained": true
+  }
+]

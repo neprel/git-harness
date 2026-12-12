@@ -1,0 +1,7 @@
+{
+  "control": "unknown_schema_numeric_zero",
+  "rejected": true,
+  "verdict": "PASS",
+  "source_commit": "38064e60085e2591973be25a72e6bf1a14b91094",
+  "no_native": true
+}

@@ -1,0 +1,21 @@
+{
+  "verdict": "CORRECTION_LOCAL_READINESS_PASS_PENDING_HOSTED_NATIVE",
+  "finding": "R1 capsule consumer count/exit mismatch resolved by exact expected5/[0,0,5,0,0] and diagnostic count5, all other oracles retained",
+  "commit": "e63878bc1f2918fe7173c3f566eae373fcf00e5e",
+  "parent": "b02b6a7adb00ea3650edad03bc2b4e7f8d972202",
+  "manifest": "dc4d6c5c3c4424d59c0192e171324f3995cd7db2075259b420a527b925a1b2a7",
+  "all440_git_disk_match": true,
+  "one_changed_path": [
+    "works/tests/native/codex/capsule.py"
+  ],
+  "other439_source_hashes_unchanged": true,
+  "original_xml": {
+    "tests": 72,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "observation": "Success-only exact6strictbools via existing native-observation.json collector; no private fields; developer AST privacy controls reused",
+  "artifacts_license_index_preserved": true,
+  "limitations": "No full-suite repeat, local Native or hosted corrected-source qualification; WORK remains, formal acceptance deferred"
+}

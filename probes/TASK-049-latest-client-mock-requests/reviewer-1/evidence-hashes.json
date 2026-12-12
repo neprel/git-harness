@@ -1,0 +1,26 @@
+{
+  "AGY-DISPOSITION.md": {
+    "bytes": 3824,
+    "sha256": "867142e146ae2ec98a99fe9a01fb07038d1de2e5564d12f92a9e08dea40ac252"
+  },
+  "CLAUDE-DISPOSITION.md": {
+    "bytes": 4566,
+    "sha256": "bb9b8e73567e87216d3d5db337b485ad235b81d06a24a1c8d0f67324a697beae"
+  },
+  "LOCAL-READINESS.md": {
+    "bytes": 5939,
+    "sha256": "1026adc5f6731c40779f9e4dea28d48e4aee289d9cdbb7366c78927cfd9472c2"
+  },
+  "agy-input-receipt.json": {
+    "bytes": 647,
+    "sha256": "b6d66dd418eb3bf21ac82b2daeddcd920f259536d69560fa494e6f5802d7ccc3"
+  },
+  "combined-local-verification.json": {
+    "bytes": 2622,
+    "sha256": "846c3cebbae6f9951ceb08c3e1d939f4f45e94d3652ff6f8357a4e7352d7c2c0"
+  },
+  "schema-zero-control.json": {
+    "bytes": 172,
+    "sha256": "8cc6051a7d56db2d3dc90e259a9ea1fb3c699eea6382806fa8090608c9770d02"
+  }
+}

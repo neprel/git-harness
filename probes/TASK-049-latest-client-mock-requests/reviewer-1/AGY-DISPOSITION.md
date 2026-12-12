@@ -1,0 +1,19 @@
+# TASK-049 Antigravity exact refusal — preliminary independent disposition
+
+Developer's two isolated existing Linux Docker Native cases both captured POST /v1beta/models/gemini-3.1-flash-lite:streamGenerateContent with the fixed refusal reason. Reviewer read the exact three-field rows, network-none container invocation and latest manifest. Antigravity1.5.30 observation is provenance, not a runtime gate or independent proof its release caused this behavior. No reviewer Native execution or source change.
+
+Existing fixture AUX is /v1beta/models/gemini-3.1-flash-lite-preview:streamGenerateContent. The observed path differs only in the model token suffix. Unknown-route rejection occurs before the auxiliary fixed-body/integrity/quota check; old CI route4/guard6 facts are consistent, but old unexported path remains historically unknown. Do not retroactively represent local reproduction as the original omitted bytes.
+
+A minimal fixture proposal is to accommodate exactly the previously accepted AUX path and the newly observed AUX path through the same fixed auxiliary behavior. Preserve exact847-byte and AUX_SHA request validation, aux limit2, authority/framing, all main request/context/admission/HTTP checks, unknown-route rejection and non-loopback isolation. No wildcard model route, arbitrary ACK, dependency, product/native protocol, release pin or inference is warranted. This is a proposal requiring manager implementation authorization, not reviewer approval of source that does not yet exist.
+
+Current three-field capture proves the route mismatch but not that the actual body satisfies existing AUX_SHA. Preserve the guard: either manager may authorize observing already-computed request_bytes/hash-match booleans without reading/exporting body, or an authorized exact-route-only candidate can run under unchanged integrity checks and refuse if they differ. A mismatch requires further actual facts, not dropping the hash. Existing real HTTP wrong-length/wrong-hash negatives and applicable fixed known-request controls should demonstrate both aliases remain bounded. Actual isolated Native success and final exact-source hosted gates remain required; no synthetic check substitutes.
+
+Claude is independently assigned to developer and has a different fixed-classifier rejection; its diagnosis is not inferred from this Antigravity route.
+
+## Actual integrity proof received
+
+Independent reviewer read antigravity-integrity-facts.jsonl: the actual non-preview POST has aux_length_match true and aux_hash_match true, using already computed values without body export. This closes the fixed-AUX-body proof gap for the actual isolated request. Original two route-only rows remain unchanged. No retroactive assertion that the old hosted report exported these facts.
+
+Manager prefers the existing Gemini model-component URI template over a reactive daily-model alias list. Preliminary disposition: this is compatible with the existing fixed auxiliary operation when the model component is nonempty and syntactically bounded, streamGenerateContent/exact alt=sse query is retained, main selected-model routing retains precedence and847/AUX_SHA/aux2/authority/framing are unchanged. Other methods, unknown operations, malformed URI/query, wrong bodies and exhausted quota still refuse. Existing urllib.parse.urlsplit and HTTP negative tests can be reused; no registry/dependency/product behavior or generic ACK is required. Final source/prototype review remains pending; no source/test/Native action by reviewer.
+
+Claude's current fixed_first_turn_request facts have all expected-main prefix/count/final marker predicates false. They do not establish harmless extra metadata; developer is independently inspecting only approved already-retained synthetic request data before proposing a bounded handling change.

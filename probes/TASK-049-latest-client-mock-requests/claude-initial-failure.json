@@ -1,0 +1,1 @@
+{"case":"claude-ordinary","error_type":"KeyError","frames":[],"stage":null,"error_line":152,"controller_exit":null,"audited_exit":null,"error_file":"capsule.py","closing_worker":{},"observation":{}}

@@ -1,0 +1,42 @@
+{
+  "probes/TASK-049-latest-client-mock-requests/SCHEMA-TYPE-CORRECTION.md": {
+    "bytes": 1635,
+    "sha256": "2df61d82d2535d1e11ced1f09941f8ac5507a28d05312eba53f7af51f2a70f1b"
+  },
+  "probes/TASK-049-latest-client-mock-requests/schema-type-checks.json": {
+    "bytes": 576,
+    "sha256": "eed2341054c3e9158c4016e031abb32583ebf4995401ff32c5f859d6ff5e6543"
+  },
+  "probes/TASK-049-latest-client-mock-requests/schema-type-commit.log": {
+    "bytes": 117,
+    "sha256": "a1aeea992c6e6f65be9d4dc1c420dd6652e94ee75e4ad46fac31b428b1297131"
+  },
+  "probes/TASK-049-latest-client-mock-requests/schema-type-focused.log": {
+    "bytes": 99,
+    "sha256": "290ae19a3637aeb3952fbef4152827042ca990b62c417403d63972930b52498d"
+  },
+  "probes/TASK-049-latest-client-mock-requests/schema-type-focused.xml": {
+    "bytes": 6087,
+    "sha256": "16508ef2f2e8920cd832a84d042ceb2eca8b7534fbe6a88217466ec52e7fb32f"
+  },
+  "probes/TASK-049-latest-client-mock-requests/schema-type-format.log": {
+    "bytes": 26,
+    "sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938"
+  },
+  "probes/TASK-049-latest-client-mock-requests/schema-type-ruff.log": {
+    "bytes": 19,
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "probes/TASK-049-latest-client-mock-requests/schema-type-source-commit.json": {
+    "bytes": 618,
+    "sha256": "e3f5d3e352d580d54685329f588a7587fb5d827e35c352d792d54a5876c82f76"
+  },
+  "probes/TASK-049-latest-client-mock-requests/schema-type-source.json": {
+    "bytes": 52998,
+    "sha256": "3c63dc69b3a541a845025bad94d149d76c2f97d80babcc0d38032a7f7f837f0f"
+  },
+  "probes/TASK-049-latest-client-mock-requests/schema-type.patch": {
+    "bytes": 2115,
+    "sha256": "7bebbd3c1e936f8cfcff5e2d18736223fce6e35a5639cb2f7e0bdb9a6fc71d87"
+  }
+}

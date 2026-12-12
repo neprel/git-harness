@@ -1,0 +1,106 @@
+{
+  "probes/TASK-049-latest-client-mock-requests/ACTUAL-FACTS.json": {
+    "bytes": 1811,
+    "sha256": "aba5cc0041ec5b5362f947589bf49334fbb926bebb5342ea3855ab5d13f31fb2"
+  },
+  "probes/TASK-049-latest-client-mock-requests/PROPOSAL.md": {
+    "bytes": 2053,
+    "sha256": "89cf2c35da2fc6793fa4061b6a0d7de83211a27c3c0c2f4fdbd7ab7c57c6ca64"
+  },
+  "probes/TASK-049-latest-client-mock-requests/RESULTS.md": {
+    "bytes": 2984,
+    "sha256": "21b1183e00127c703ff9df8f8c630d985aea9dfa954ce5327a202f5d98e4957d"
+  },
+  "probes/TASK-049-latest-client-mock-requests/antigravity-actual-refusals.jsonl": {
+    "bytes": 288,
+    "sha256": "52e849018b23045196f06fce7732913a060f31f5f694f30def621e9846242097"
+  },
+  "probes/TASK-049-latest-client-mock-requests/antigravity-integrity-facts.jsonl": {
+    "bytes": 194,
+    "sha256": "346d0bdb484f04ee930f0cff5e782ac2377ac8f2fffed13baf48c113358d3263"
+  },
+  "probes/TASK-049-latest-client-mock-requests/antigravity-native-summary.json": {
+    "bytes": 1407,
+    "sha256": "bdc1aea50f82974ba4a305370664a8a2ca4bd3bc0fd632ee0584c494c74ddaf6"
+  },
+  "probes/TASK-049-latest-client-mock-requests/checks.json": {
+    "bytes": 1247,
+    "sha256": "962375cc723771808c1d2010970093f718da3a62888fc5ae656bfc3dc2fa025d"
+  },
+  "probes/TASK-049-latest-client-mock-requests/claude-actual-refusals.jsonl": {
+    "bytes": 238,
+    "sha256": "e2e664b9a2e425abd7be8234c704d0c88781f0c6fca4d2e7bb1015f09633c347"
+  },
+  "probes/TASK-049-latest-client-mock-requests/claude-initial-failure.json": {
+    "bytes": 199,
+    "sha256": "d688961f4f0366193b1457467250b35752ca09d73a33c6a9597f3b4ad04bd845"
+  },
+  "probes/TASK-049-latest-client-mock-requests/claude-native-summary.json": {
+    "bytes": 410,
+    "sha256": "b3ccad17ddae42b81a1e4f6c683623ac83d8751530053e7158d593ce054230e1"
+  },
+  "probes/TASK-049-latest-client-mock-requests/claude-title-format-facts.json": {
+    "bytes": 905,
+    "sha256": "672c975344fcf51335ae13cb41e76ae57f424843ee4d4213fe15c62c73604534"
+  },
+  "probes/TASK-049-latest-client-mock-requests/claude-title-semantic-facts.json": {
+    "bytes": 1877,
+    "sha256": "9c2df070fffa260fd0a138828154fd50c6c1c066fef83c99681565632fa94e71"
+  },
+  "probes/TASK-049-latest-client-mock-requests/docker-context.json": {
+    "bytes": 1265,
+    "sha256": "c3996ed3fb560761868467093f2a90a51bec93aa45239ca9107f639b35e6ca59"
+  },
+  "probes/TASK-049-latest-client-mock-requests/evidence-exclusions.json": {
+    "bytes": 862,
+    "sha256": "03f1c2db2f8bed8374249ec40fec549d526b1ecf5e7acdc5040bce79bb277171"
+  },
+  "probes/TASK-049-latest-client-mock-requests/focused-final.log": {
+    "bytes": 261,
+    "sha256": "f40aa463548ca09117990fb7abdc41556ace0491165e4a6f4fe6ca35ba6f6605"
+  },
+  "probes/TASK-049-latest-client-mock-requests/focused-final.xml": {
+    "bytes": 26835,
+    "sha256": "b70c15f03016950359bf2282e6e3504ed739ac6c7e7cd18d0442ce108f3f8729"
+  },
+  "probes/TASK-049-latest-client-mock-requests/native-command-receipts.json": {
+    "bytes": 3303,
+    "sha256": "02331daa5f56a59edecc7b526584ddbacc9bd99a2274d08861106b1319781f02"
+  },
+  "probes/TASK-049-latest-client-mock-requests/native-selection.log": {
+    "bytes": 1382,
+    "sha256": "a786cf5180dfa3cde96ab97917bf91d3b08c3b37904c5b7f29c8cdf4ef1d2297"
+  },
+  "probes/TASK-049-latest-client-mock-requests/reproduction-process-results.json": {
+    "bytes": 1189,
+    "sha256": "879f0c0315cdf59ee8c3e6f0ac9df9f16313b948157a9c5c9a042d26bf552ef2"
+  },
+  "probes/TASK-049-latest-client-mock-requests/requirements.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "probes/TASK-049-latest-client-mock-requests/ruff-check.log": {
+    "bytes": 19,
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "probes/TASK-049-latest-client-mock-requests/ruff-format.log": {
+    "bytes": 26,
+    "sha256": "177f260a5645724013185e4b140c7045cc39e56c0c97b120f5cb23599f85f0de"
+  },
+  "probes/TASK-049-latest-client-mock-requests/source-commit.json": {
+    "bytes": 728,
+    "sha256": "8b340e1e49d92cdc47b9ed57a22126ea6126dae4d5e17eae81a9c3c18bd23740"
+  },
+  "probes/TASK-049-latest-client-mock-requests/source-commit.log": {
+    "bytes": 126,
+    "sha256": "307606e83dafec6610a7155799df6fe3c87707388a0968c21ceb124c4035c310"
+  },
+  "probes/TASK-049-latest-client-mock-requests/source.json": {
+    "bytes": 53854,
+    "sha256": "8168be9824fe12695804b70ce1ea7a3296f8007ec532665f3bb19999fefea021"
+  },
+  "probes/TASK-049-latest-client-mock-requests/source.patch": {
+    "bytes": 13623,
+    "sha256": "f224675cd7abdbbdc7d6ba30ab619acf60deaa08ab6934026e96abe41a38903b"
+  }
+}

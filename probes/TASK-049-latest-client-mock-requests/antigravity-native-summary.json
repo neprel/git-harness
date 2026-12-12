@@ -1,0 +1,32 @@
+{
+  "client": "antigravity",
+  "version": "1.5.30",
+  "sha256": "6c4c301c7aaf7387d9dfd79fdee3a6807b7a65834e99b9652be7162e063c29df",
+  "image_id": "sha256:9856721c7f47807f1941086d66528d9eff2355a6071d7c7e262aa78cf0ea55b1",
+  "source_base": "e63878bc1f2918fe7173c3f566eae373fcf00e5e",
+  "fixture_protocol_sha256": "4c9e70458b7d9a644f19db35cbe42e575832e6fedd508070a4dfa7acf0660895",
+  "current_protocol_same_as_native_pass": true,
+  "test_nodes": [
+    "tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns",
+    "tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers"
+  ],
+  "tests": 2,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 40.1,
+  "container_exit": 0,
+  "network": "none",
+  "syscall_audit_and_existing_isolation_assertions": true,
+  "verified_existing_fixture_assertions": {
+    "main_checkpoint": 4,
+    "main_delivery": 5,
+    "auxiliary_maximum": 2,
+    "original_AUX_SHA": "410ed28cd2579c45e888c43fd9def54c96ea7e28bb48ce3ececd6b219a826417",
+    "original_auxiliary_bytes": 847,
+    "history_prefix_and_checkpoint": true,
+    "original_owner_and_cleanup": true,
+    "delivery_trigger_and_noop": true
+  },
+  "scope": "Actual existing Linux ARM Docker cases; closed summary derived from real pytest success and unchanged assertion sources, no raw controller/transcript/body/auth exported. No hosted Mac/CI qualification claimed."
+}

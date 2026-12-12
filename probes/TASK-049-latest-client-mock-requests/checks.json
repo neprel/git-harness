@@ -1,0 +1,44 @@
+{
+  "source_manifest": "0193ad16713d90e7d8ae08081c7e5e81579fe7cadde9bbeb515bde2d1bd5df50",
+  "focused": {
+    "exit": 0,
+    "passed": 162,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 10.15,
+    "log": "focused-final.log",
+    "xml": "focused-final.xml"
+  },
+  "ruff_check": {
+    "exit": 0,
+    "log": "ruff-check.log"
+  },
+  "ruff_format": {
+    "exit": 0,
+    "files": 4,
+    "log": "ruff-format.log"
+  },
+  "requirements": {
+    "exit": 0,
+    "log": "requirements.log"
+  },
+  "native_collection": {
+    "exit": 0,
+    "selected": 18,
+    "log": "native-selection.log"
+  },
+  "native_local": {
+    "claude_ordinary": {
+      "passed": 1,
+      "seconds": 29.1,
+      "summary": "claude-native-summary.json"
+    },
+    "antigravity_checkpoint_delivery": {
+      "passed": 2,
+      "seconds": 40.1,
+      "summary": "antigravity-native-summary.json"
+    }
+  },
+  "scope": "No full ordinary-suite repetition or package rebuild for fixture-only edits. TASK048 package artifacts remain unchanged. Native Agy pass predates only unrelated Claude title-response branch; its affected protocol/provider/package bytes match final source. Final Claude pass matches final affected files. Hosted exact-head gates still required."
+}

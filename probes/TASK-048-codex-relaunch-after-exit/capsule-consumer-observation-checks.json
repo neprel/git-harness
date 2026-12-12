@@ -1,0 +1,23 @@
+{
+  "method": "Execute exact existing capsule success projection AST in isolated temporary directories; no Native or full capsule execution",
+  "controls": [
+    {
+      "control": "absent-fresh",
+      "bytes": 137,
+      "only_six_booleans": true
+    },
+    {
+      "control": "persisted-resume",
+      "bytes": 140,
+      "only_six_booleans": true
+    },
+    {
+      "control": "failed-no-export",
+      "no_export": true
+    },
+    {
+      "control": "invalid-reject",
+      "rejected_before_export": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "scope": "Two docs only after TASK049 commit; no runtime/fixture/version/dependency/workflow changes or functional full-suite rerun.",
+  "build": {
+    "exit": 0,
+    "log": "docs-build.log"
+  },
+  "distribution": {
+    "exit": 0,
+    "checks": 29,
+    "log": "docs-distribution.log"
+  },
+  "wheel_unchanged": true,
+  "sdist_updated_docs_verified": true,
+  "packaged_sources_identical": 112,
+  "whitespace": {
+    "exit": 0
+  },
+  "source_manifest": "33d9bee3e46d33b9137b8641549121d7a3d11f10530dba8ed4589ef30b92ce08",
+  "artifact_receipt": "docs-artifacts.json",
+  "index_empty": true
+}

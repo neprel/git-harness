@@ -1,0 +1,24 @@
+{
+  "semantic_operation": "known title replay",
+  "late_request": "claude-late-semantic-facts.json",
+  "title_request_format": {
+    "type": "json_schema",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "main_request_format": null,
+  "fixture_title_response": "Owned fixture",
+  "response_contract_mismatch": "Title requests exact JSON object with required string title, but fixture sends non-JSON plain text.",
+  "proposal": "Known verified title plus exact observed schema receives JSON text with fixed title; old formatless title remains plain; unknown schema refused; no quota/Main/admission change.",
+  "scope": "Closed format/schema and synthetic fixed reply only; no native system instruction fragment/request body/auth."
+}

@@ -1,0 +1,58 @@
+{
+  "probes/TASK-048-codex-relaunch-after-exit/CAPSULE-CONSUMER-CORRECTION.md": {
+    "bytes": 4025,
+    "sha256": "53af2ba58f5a64b24d6df2f27197ce2e665b93e23ee2be430049292c7112720b"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/capsule-consumer-checks.json": {
+    "bytes": 958,
+    "sha256": "d61653391afc5f18cee4ebe8c31325cb88c28616f53545db3070c1c6a95709a4"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/capsule-consumer-collection.log": {
+    "bytes": 1382,
+    "sha256": "5c48e10f7b4e5ee4ac9becc5f8b96dbf900f527e7fa64ff020b068c2db172b0b"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/capsule-consumer-commit.log": {
+    "bytes": 128,
+    "sha256": "8b5e20a757d98ee7b605086f6d29c99eb871a0b162cd51d76d3fc57734977852"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/capsule-consumer-final.log": {
+    "bytes": 99,
+    "sha256": "cd57757fecacc6f896a72f6ed88eefc42645ee6f77f23d4e111593039a8f6161"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/capsule-consumer-final.xml": {
+    "bytes": 10552,
+    "sha256": "551ac929270dcbe3951b0d2987399ee252cd4f454af5231629ec14032e70463a"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/capsule-consumer-focused.log": {
+    "bytes": 99,
+    "sha256": "9522babb8bc9f2e4b56424162323e7afbcc3491ee2cfa1360a5f2520f7e42052"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/capsule-consumer-focused.xml": {
+    "bytes": 10552,
+    "sha256": "e8f1a4410cb8d46ec0125203b19da258625352d50b7ab2f1e65ef2ca7a8a5955"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/capsule-consumer-format.log": {
+    "bytes": 25,
+    "sha256": "fd2299c9f1c6dc869070883e281051bfe93aacf66c1a3b0069f45b4aa410ca50"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/capsule-consumer-observation-checks.json": {
+    "bytes": 522,
+    "sha256": "1233b2ba7a677d535ea649fb6faaaf0eb3ad6fa9eca0fd39edadf55f039179b1"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/capsule-consumer-ruff.log": {
+    "bytes": 19,
+    "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/capsule-consumer-source-commit.json": {
+    "bytes": 660,
+    "sha256": "0ca2aa6ba9b1e322f6e58c4c51bd36fc2063d9171d39e15c0729f904ea69d0bc"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/capsule-consumer-source.json": {
+    "bytes": 53855,
+    "sha256": "c31438407102f0f0f7e3cf91976234ebe94264a3f3cb4499f64e99a04ecf5eb1"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/capsule-consumer.patch": {
+    "bytes": 2495,
+    "sha256": "41b3447a4df3b452d8734b5041d6a44778b494e1ee01868f037a62fb0bf9c916"
+  }
+}

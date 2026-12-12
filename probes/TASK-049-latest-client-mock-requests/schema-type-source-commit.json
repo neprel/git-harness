@@ -1,0 +1,13 @@
+{
+  "commit": "38064e60085e2591973be25a72e6bf1a14b91094",
+  "parent": "095a7f56a6bca0b148ebb558827c3893eb9837db",
+  "changed_paths": [
+    "works/tests/native/claude/capsule.py",
+    "works/tests/unit/test_claude_native_context.py"
+  ],
+  "manifest_sha256": "d165cf98606af7d6b67a23ac1c0415718804c06c3cd0d1600f7590dde5fb4c50",
+  "verified_git_and_disk_files": 440,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index_empty": true,
+  "scope": "Exact two Claude fixture/unit R1 source window only; no metadata/spec/owner/product/workflow staging, CI/push/publication."
+}

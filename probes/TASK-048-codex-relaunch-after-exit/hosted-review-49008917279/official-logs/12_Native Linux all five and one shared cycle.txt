@@ -1,0 +1,1079 @@
+﻿2026-12-12T18:16:50.4928793Z Current runner version: '2.338.2'
+2026-12-12T18:16:50.4960498Z ##[group]Runner Image Provisioner
+2026-12-12T18:16:50.4961487Z Hosted Compute Agent
+2026-12-12T18:16:50.4962228Z Version: 20261207.648
+2026-12-12T18:16:50.4962913Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-12T18:16:50.4963792Z Build Date: 2026-12-07T12:11:09Z
+2026-12-12T18:16:50.4964707Z Worker ID: {7671795b-06b7-46a2-a271-1e2e8a2c265f}
+2026-12-12T18:16:50.4965498Z Region: centralus
+2026-12-12T18:16:50.4966133Z Cloud: Azure
+2026-12-12T18:16:50.4967034Z ##[endgroup]
+2026-12-12T18:16:50.4969717Z ##[group]Operating System
+2026-12-12T18:16:50.4971232Z Ubuntu
+2026-12-12T18:16:50.4971791Z 24.04.5
+2026-12-12T18:16:50.4972308Z LTS
+2026-12-12T18:16:50.4972921Z ##[endgroup]
+2026-12-12T18:16:50.4973509Z ##[group]Runner Image
+2026-12-12T18:16:50.4974274Z Image: ubuntu-24.04-arm
+2026-12-12T18:16:50.4974974Z Version: 20261207.207.1
+2026-12-12T18:16:50.4976747Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24-arm64/20261207.207/images/ubuntu/Ubuntu2404-Arm64-Readme.md
+2026-12-12T18:16:50.4978480Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24-arm64%2F20261207.207
+2026-12-12T18:16:50.4979580Z ##[endgroup]
+2026-12-12T18:16:50.4980732Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T18:16:50.4984414Z Contents: read
+2026-12-12T18:16:50.4985111Z Metadata: read
+2026-12-12T18:16:50.4985671Z ##[endgroup]
+2026-12-12T18:16:50.4989117Z Secret source: Actions
+2026-12-12T18:16:50.4990363Z Cache mode: write
+2026-12-12T18:16:50.4991705Z Prepare workflow directory
+2026-12-12T18:16:50.5503295Z Prepare all required actions
+2026-12-12T18:16:50.5579903Z Getting action download info
+2026-12-12T18:16:50.8983526Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-12T18:16:51.0801031Z Download action repository 'astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d' (SHA:1db35dd8eee11c5894872e0b383ae6c406cf738d)
+2026-12-12T18:16:51.5725623Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-12T18:16:51.8000499Z Complete job name: Native Linux all five and one shared cycle
+2026-12-12T18:16:51.9208099Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-12T18:16:51.9210079Z with:
+2026-12-12T18:16:51.9210769Z   persist-credentials: false
+2026-12-12T18:16:51.9211562Z   repository: neprel/git-harness
+2026-12-12T18:16:51.9216184Z   token: ***
+2026-12-12T18:16:51.9217436Z   ssh-strict: true
+2026-12-12T18:16:51.9218259Z   ssh-user: git
+2026-12-12T18:16:51.9218883Z   clean: true
+2026-12-12T18:16:51.9219544Z   sparse-checkout-cone-mode: true
+2026-12-12T18:16:51.9220347Z   fetch-depth: 1
+2026-12-12T18:16:51.9221021Z   fetch-tags: false
+2026-12-12T18:16:51.9221742Z   show-progress: true
+2026-12-12T18:16:51.9222422Z   lfs: false
+2026-12-12T18:16:51.9223053Z   submodules: false
+2026-12-12T18:16:51.9223823Z   set-safe-directory: true
+2026-12-12T18:16:51.9224707Z   allow-unsafe-pr-checkout: false
+2026-12-12T18:16:51.9226533Z ##[endgroup]
+2026-12-12T18:16:52.0307155Z Syncing repository: neprel/git-harness
+2026-12-12T18:16:52.0310255Z ##[group]Getting Git version info
+2026-12-12T18:16:52.0311613Z Working directory is '/home/runner/work/git-harness/git-harness'
+2026-12-12T18:16:52.0313150Z [command]/usr/bin/git version
+2026-12-12T18:16:52.0392041Z git version 2.56.1
+2026-12-12T18:16:52.0415719Z ##[endgroup]
+2026-12-12T18:16:52.0426615Z Temporarily overriding HOME='/home/runner/work/_temp/fa01071a-614c-4fe1-8cf2-345e84ec8d5d' before making global git config changes
+2026-12-12T18:16:52.0428410Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T18:16:52.0431839Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/git-harness/git-harness
+2026-12-12T18:16:52.0480698Z Deleting the contents of '/home/runner/work/git-harness/git-harness'
+2026-12-12T18:16:52.0486119Z ##[group]Determining repository object format
+2026-12-12T18:16:52.0488828Z ##[endgroup]
+2026-12-12T18:16:52.0489951Z ##[group]Initializing the repository
+2026-12-12T18:16:52.0493343Z [command]/usr/bin/git init /home/runner/work/git-harness/git-harness
+2026-12-12T18:16:52.0661264Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T18:16:52.0663371Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T18:16:52.0665298Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T18:16:52.0666762Z hint: call:
+2026-12-12T18:16:52.0668393Z hint:
+2026-12-12T18:16:52.0669685Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T18:16:52.0670798Z hint:
+2026-12-12T18:16:52.0672058Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T18:16:52.0673533Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T18:16:52.0674936Z hint:
+2026-12-12T18:16:52.0675999Z hint: 	git branch -m <name>
+2026-12-12T18:16:52.0677272Z hint:
+2026-12-12T18:16:52.0678519Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T18:16:52.0680520Z Initialized empty Git repository in /home/runner/work/git-harness/git-harness/.git/
+2026-12-12T18:16:52.0684120Z [command]/usr/bin/git remote add origin https://github.com/neprel/git-harness
+2026-12-12T18:16:52.0745341Z ##[endgroup]
+2026-12-12T18:16:52.0746966Z ##[group]Disabling automatic garbage collection
+2026-12-12T18:16:52.0749689Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T18:16:52.0796525Z ##[endgroup]
+2026-12-12T18:16:52.0798673Z ##[group]Setting up auth
+2026-12-12T18:16:52.0799629Z Removing SSH command configuration
+2026-12-12T18:16:52.0805384Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T18:16:52.0857378Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T18:16:52.1303224Z Removing HTTP extra header
+2026-12-12T18:16:52.1309144Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T18:16:52.1352587Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T18:16:52.1624164Z Removing includeIf entries pointing to credentials config files
+2026-12-12T18:16:52.1629637Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T18:16:52.1676858Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T18:16:52.1979713Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-8e7504c3-8b5b-4ce2-a65d-ee875842016c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T18:16:52.2038117Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/git-harness/git-harness/.git.path /home/runner/work/_temp/git-credentials-8e7504c3-8b5b-4ce2-a65d-ee875842016c.config
+2026-12-12T18:16:52.2088284Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/git-harness/git-harness/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-8e7504c3-8b5b-4ce2-a65d-ee875842016c.config
+2026-12-12T18:16:52.2151195Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-8e7504c3-8b5b-4ce2-a65d-ee875842016c.config
+2026-12-12T18:16:52.2207445Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-8e7504c3-8b5b-4ce2-a65d-ee875842016c.config
+2026-12-12T18:16:52.2260499Z ##[endgroup]
+2026-12-12T18:16:52.2261829Z ##[group]Fetching the repository
+2026-12-12T18:16:52.2266942Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b02b6a7adb00ea3650edad03bc2b4e7f8d972202:refs/remotes/origin/main
+2026-12-12T18:16:54.2496876Z From https://github.com/neprel/git-harness
+2026-12-12T18:16:54.2499469Z  * [new ref]         b02b6a7adb00ea3650edad03bc2b4e7f8d972202 -> origin/main
+2026-12-12T18:16:54.2504265Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-12T18:16:54.2532616Z   origin/main
+2026-12-12T18:16:54.2540445Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-12T18:16:54.2567998Z b02b6a7adb00ea3650edad03bc2b4e7f8d972202
+2026-12-12T18:16:54.2571705Z ##[endgroup]
+2026-12-12T18:16:54.2572847Z ##[group]Determining the checkout info
+2026-12-12T18:16:54.2573848Z ##[endgroup]
+2026-12-12T18:16:54.2575811Z [command]/usr/bin/git sparse-checkout disable
+2026-12-12T18:16:54.2635057Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T18:16:54.2672475Z ##[group]Checking out the ref
+2026-12-12T18:16:54.2675704Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-12T18:16:55.2918904Z Updating files:  84% (17336/20630)
+2026-12-12T18:16:55.2981137Z Updating files:  85% (17536/20630)
+2026-12-12T18:16:55.3061201Z Updating files:  86% (17742/20630)
+2026-12-12T18:16:55.3186614Z Updating files:  87% (17949/20630)
+2026-12-12T18:16:55.3326249Z Updating files:  88% (18155/20630)
+2026-12-12T18:16:55.3406250Z Updating files:  89% (18361/20630)
+2026-12-12T18:16:55.3477996Z Updating files:  90% (18567/20630)
+2026-12-12T18:16:55.3581710Z Updating files:  91% (18774/20630)
+2026-12-12T18:16:55.3676847Z Updating files:  92% (18980/20630)
+2026-12-12T18:16:55.3796706Z Updating files:  93% (19186/20630)
+2026-12-12T18:16:55.3870171Z Updating files:  94% (19393/20630)
+2026-12-12T18:16:55.3935610Z Updating files:  95% (19599/20630)
+2026-12-12T18:16:55.4051541Z Updating files:  96% (19805/20630)
+2026-12-12T18:16:55.4216182Z Updating files:  97% (20012/20630)
+2026-12-12T18:16:55.4299626Z Updating files:  98% (20218/20630)
+2026-12-12T18:16:55.4404863Z Updating files:  99% (20424/20630)
+2026-12-12T18:16:55.4405662Z Updating files: 100% (20630/20630)
+2026-12-12T18:16:55.4407846Z Updating files: 100% (20630/20630), done.
+2026-12-12T18:16:55.4622643Z Switched to a new branch 'main'
+2026-12-12T18:16:55.4625046Z branch 'main' set up to track 'origin/main'.
+2026-12-12T18:16:55.4708795Z ##[endgroup]
+2026-12-12T18:16:55.4759328Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T18:16:55.4790420Z b02b6a7adb00ea3650edad03bc2b4e7f8d972202
+2026-12-12T18:16:55.4799460Z ##[group]Removing auth
+2026-12-12T18:16:55.4800090Z Removing SSH command configuration
+2026-12-12T18:16:55.4803989Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T18:16:55.4840378Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T18:16:55.5107433Z Removing HTTP extra header
+2026-12-12T18:16:55.5110953Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T18:16:55.5147360Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T18:16:55.5417715Z Removing includeIf entries pointing to credentials config files
+2026-12-12T18:16:55.5429553Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T18:16:55.5459084Z includeif.gitdir:/home/runner/work/git-harness/git-harness/.git.path
+2026-12-12T18:16:55.5459998Z includeif.gitdir:/home/runner/work/git-harness/git-harness/.git/worktrees/*.path
+2026-12-12T18:16:55.5461001Z includeif.gitdir:/github/workspace/.git.path
+2026-12-12T18:16:55.5461565Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-12T18:16:55.5470161Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/git-harness/git-harness/.git.path
+2026-12-12T18:16:55.5497479Z /home/runner/work/_temp/git-credentials-8e7504c3-8b5b-4ce2-a65d-ee875842016c.config
+2026-12-12T18:16:55.5508181Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/git-harness/git-harness/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-8e7504c3\-8b5b\-4ce2\-a65d\-ee875842016c\.config
+2026-12-12T18:16:55.5552837Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/git-harness/git-harness/.git/worktrees/*.path
+2026-12-12T18:16:55.5581960Z /home/runner/work/_temp/git-credentials-8e7504c3-8b5b-4ce2-a65d-ee875842016c.config
+2026-12-12T18:16:55.5592190Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/git-harness/git-harness/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-8e7504c3\-8b5b\-4ce2\-a65d\-ee875842016c\.config
+2026-12-12T18:16:55.5637301Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-12T18:16:55.5670974Z /github/runner_temp/git-credentials-8e7504c3-8b5b-4ce2-a65d-ee875842016c.config
+2026-12-12T18:16:55.5679187Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-8e7504c3\-8b5b\-4ce2\-a65d\-ee875842016c\.config
+2026-12-12T18:16:55.5759592Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-12T18:16:55.5787815Z /github/runner_temp/git-credentials-8e7504c3-8b5b-4ce2-a65d-ee875842016c.config
+2026-12-12T18:16:55.5794389Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-8e7504c3\-8b5b\-4ce2\-a65d\-ee875842016c\.config
+2026-12-12T18:16:55.5851185Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T18:16:55.6106821Z Removing credentials config '/home/runner/work/_temp/git-credentials-8e7504c3-8b5b-4ce2-a65d-ee875842016c.config'
+2026-12-12T18:16:55.6119558Z ##[endgroup]
+2026-12-12T18:16:55.6440492Z ##[group]Run astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+2026-12-12T18:16:55.6441035Z with:
+2026-12-12T18:16:55.6441443Z   version: 0.13.0
+2026-12-12T18:16:55.6441711Z   python-version: 3.12
+2026-12-12T18:16:55.6441982Z   working-directory: works
+2026-12-12T18:16:55.6442313Z   enable-cache: true
+2026-12-12T18:16:55.6442583Z   cache-dependency-glob: uv.lock
+2026-12-12T18:16:55.6442870Z   require-checksums: true
+2026-12-12T18:16:55.6443248Z   activate-environment: false
+2026-12-12T18:16:55.6443535Z   no-project: false
+2026-12-12T18:16:55.6446170Z   github-token: ***
+2026-12-12T18:16:55.6446975Z   restore-cache: true
+2026-12-12T18:16:55.6447316Z   save-cache: auto
+2026-12-12T18:16:55.6447736Z   prune-cache: false
+2026-12-12T18:16:55.6448010Z   cache-python: false
+2026-12-12T18:16:55.6448400Z   ignore-nothing-to-cache: false
+2026-12-12T18:16:55.6448727Z   ignore-empty-workdir: false
+2026-12-12T18:16:55.6449081Z   download-from-astral-mirror: true
+2026-12-12T18:16:55.6449526Z   add-problem-matchers: true
+2026-12-12T18:16:55.6449829Z   quiet: false
+2026-12-12T18:16:55.6450131Z   resolution-strategy: highest
+2026-12-12T18:16:55.6450424Z ##[endgroup]
+2026-12-12T18:16:55.8081686Z Fetching manifest data from https://releases.astral.sh/github/versions/main/v1/uv.ndjson ...
+2026-12-12T18:16:55.8981374Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.0/uv-aarch64-unknown-linux-gnu.tar.gz" ...
+2026-12-12T18:16:56.0893917Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/f4314996-ac8a-4de4-bd4d-fea9b1db9bb0 -f /home/runner/work/_temp/d77c9a74-73c7-4041-9b7a-19c46b56db83
+2026-12-12T18:16:56.3661082Z Added /home/runner/.local/bin to the path
+2026-12-12T18:16:56.3665699Z Added /opt/hostedtoolcache/uv-3ccfb6af6e242433eb552f7d9676abd5412c6595c497e990d9c8cb7b5bd4d2c3/0.13.0/aarch64 to the path
+2026-12-12T18:16:56.3667523Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-12-12T18:16:56.3668118Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-12-12T18:16:56.3668573Z Set UV_PYTHON to 3.12
+2026-12-12T18:16:56.3693473Z Set UV_CACHE_DIR to /home/runner/work/_temp/setup-uv-cache
+2026-12-12T18:16:56.3694170Z Successfully installed uv version 0.13.0
+2026-12-12T18:16:56.3694906Z Searching files using cache dependency glob: /home/runner/work/git-harness/git-harness/works/uv.lock
+2026-12-12T18:16:56.3720159Z /home/runner/work/git-harness/git-harness/works/uv.lock
+2026-12-12T18:16:56.3736446Z Found 1 files to hash.
+2026-12-12T18:16:56.3800734Z Trying to restore cache from GitHub Actions cache with key: setup-uv-2-aarch64-unknown-linux-gnu-ubuntu-24.04-3.12-07adacc30be6e598bf25334e8313b2550257b2fa8cf203c78ff38b6b430d92f5
+2026-12-12T18:16:56.5036455Z No GitHub Actions cache found for key: setup-uv-2-aarch64-unknown-linux-gnu-ubuntu-24.04-3.12-07adacc30be6e598bf25334e8313b2550257b2fa8cf203c78ff38b6b430d92f5
+2026-12-12T18:16:56.6200114Z ##[group]Run uv sync --locked --dev
+2026-12-12T18:16:56.6200791Z [36;1muv sync --locked --dev[0m
+2026-12-12T18:16:56.6201272Z [36;1muv run --locked python scripts/check_native_acceptance.py[0m
+2026-12-12T18:16:56.6201700Z [36;1mmkdir -p .native-tools[0m
+2026-12-12T18:16:56.6202089Z [36;1mcp "$(command -v uv)" .native-tools/uv[0m
+2026-12-12T18:16:56.6202445Z [36;1mcp "$(command -v uvx)" .native-tools/uvx[0m
+2026-12-12T18:16:56.6202811Z [36;1muv --version[0m
+2026-12-12T18:16:56.6203639Z [36;1mdocker build --no-cache --secret id=github_token,env=GITHUB_TOKEN --build-arg NATIVE_CLIENT=all --file tests/native/Dockerfile.foundation --tag git-harness-native-acceptance:all .[0m
+2026-12-12T18:16:56.6282360Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T18:16:56.6282826Z env:
+2026-12-12T18:16:56.6283355Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-12T18:16:56.6283795Z   UV_PYTHON: 3.12
+2026-12-12T18:16:56.6284231Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-12T18:16:56.6287366Z   GITHUB_TOKEN: ***
+2026-12-12T18:16:56.6287713Z ##[endgroup]
+2026-12-12T18:16:56.6847288Z Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+2026-12-12T18:16:56.6847773Z Creating virtual environment at: .venv
+2026-12-12T18:16:56.6863901Z Resolved 16 packages in 0.73ms
+2026-12-12T18:16:56.6911252Z    Building git-harness @ file:///home/runner/work/git-harness/git-harness/works
+2026-12-12T18:16:56.7840188Z Downloading pygments (1.2MiB)
+2026-12-12T18:16:56.7841988Z Downloading ruff (9.8MiB)
+2026-12-12T18:16:57.0968092Z  Downloaded pygments
+2026-12-12T18:16:57.1568008Z  Downloaded ruff
+2026-12-12T18:16:57.4088375Z       Built git-harness @ file:///home/runner/work/git-harness/git-harness/works
+2026-12-12T18:16:57.4099155Z Prepared 15 packages in 722ms
+2026-12-12T18:16:57.4275256Z Installed 15 packages in 17ms
+2026-12-12T18:16:57.4276000Z  + coverage==7.17.5
+2026-12-12T18:16:57.4276508Z  + croniter==7.0.0
+2026-12-12T18:16:57.4276989Z  + git-harness==1.0.2 (from file:///home/runner/work/git-harness/git-harness/works)
+2026-12-12T18:16:57.4277461Z  + iniconfig==2.3.1
+2026-12-12T18:16:57.4278043Z  + packaging==26.4
+2026-12-12T18:16:57.4278387Z  + pluggy==1.7.0
+2026-12-12T18:16:57.4278640Z  + psutil==7.2.2
+2026-12-12T18:16:57.4278877Z  + pygments==2.21.0
+2026-12-12T18:16:57.4279220Z  + pytest==9.2.0
+2026-12-12T18:16:57.4279535Z  + pytest-cov==7.1.0
+2026-12-12T18:16:57.4279855Z  + python-dateutil==4.0.0
+2026-12-12T18:16:57.4280171Z  + ruff==0.17.6
+2026-12-12T18:16:57.4280392Z  + tzdata==2026.6
+2026-12-12T18:16:57.4280673Z  + unique-namer==1.6.2
+2026-12-12T18:16:57.4280950Z  + watchdog==7.1.1
+2026-12-12T18:16:57.4721930Z {"complete": true, "requirements": []}
+2026-12-12T18:16:57.4944144Z uv 0.13.0 (aarch64-unknown-linux-gnu)
+2026-12-12T18:16:58.0548478Z #0 building with "default" instance using docker driver
+2026-12-12T18:16:58.0548829Z 
+2026-12-12T18:16:58.0549611Z #1 [internal] load build definition from Dockerfile.foundation
+2026-12-12T18:16:58.0550309Z #1 transferring dockerfile: 1.36kB done
+2026-12-12T18:16:58.0550683Z #1 DONE 0.0s
+2026-12-12T18:16:58.0550826Z 
+2026-12-12T18:16:58.0551201Z #2 [internal] load metadata for ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+2026-12-12T18:16:58.7433630Z #2 DONE 0.8s
+2026-12-12T18:16:58.8685392Z 
+2026-12-12T18:16:58.8687590Z #3 [internal] load .dockerignore
+2026-12-12T18:16:58.8688579Z #3 transferring context: 143B done
+2026-12-12T18:16:58.8689557Z #3 DONE 0.0s
+2026-12-12T18:16:58.8689776Z 
+2026-12-12T18:16:58.8690177Z #4 [stage-0 1/9] FROM ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+2026-12-12T18:16:58.8690971Z #4 resolve ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58 done
+2026-12-12T18:16:58.8691991Z #4 sha256:1d9465254344bba93c2b09681312ee7d85d5c1eee4980f8f190097eec6b381a4 0B / 13.60MB 0.1s
+2026-12-12T18:16:58.8693969Z #4 sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58 2.22kB / 2.22kB done
+2026-12-12T18:16:58.8694802Z #4 sha256:a2e8b64aed3382a20c03fc6f1e03fe95fb312425e071ad27d7936a0f02c3e497 1.25kB / 1.25kB done
+2026-12-12T18:16:58.8695480Z #4 sha256:f1ec535b79003d491fd9d60a223904a31e0032cca185cf1e0c8694bef863c7b1 6.94kB / 6.94kB done
+2026-12-12T18:16:58.8696179Z #4 sha256:d3d5d8ab26d25b9040a3c2160d7ddfe3911ae81035d5b1b0904f3ebda32476b6 0B / 28.11MB 0.1s
+2026-12-12T18:16:58.8697168Z #4 sha256:2303e2d3c9c7978038a2fbf564a0881004b132a31adb2508945ab40d727fdb16 0B / 3.35MB 0.1s
+2026-12-12T18:16:58.9685947Z #4 ...
+2026-12-12T18:16:58.9686173Z 
+2026-12-12T18:16:58.9686842Z #5 [internal] load build context
+2026-12-12T18:16:58.9687256Z #5 transferring context: 38.59MB 0.1s done
+2026-12-12T18:16:58.9687573Z #5 DONE 0.1s
+2026-12-12T18:16:58.9687790Z 
+2026-12-12T18:16:58.9688152Z #4 [stage-0 1/9] FROM ghcr.io/astral-sh/uv@sha256:e5b65587bce7de595f299855d7385fe7fca39b8a74baa261ba1b7147afa78e58
+2026-12-12T18:16:58.9689010Z #4 sha256:d3d5d8ab26d25b9040a3c2160d7ddfe3911ae81035d5b1b0904f3ebda32476b6 20.97MB / 28.11MB 0.2s
+2026-12-12T18:16:59.1450934Z #4 sha256:1d9465254344bba93c2b09681312ee7d85d5c1eee4980f8f190097eec6b381a4 1.05MB / 13.60MB 0.3s
+2026-12-12T18:16:59.1451732Z #4 sha256:d3d5d8ab26d25b9040a3c2160d7ddfe3911ae81035d5b1b0904f3ebda32476b6 28.11MB / 28.11MB 0.3s
+2026-12-12T18:16:59.1452701Z #4 sha256:2303e2d3c9c7978038a2fbf564a0881004b132a31adb2508945ab40d727fdb16 1.05MB / 3.35MB 0.3s
+2026-12-12T18:16:59.1453412Z #4 extracting sha256:d3d5d8ab26d25b9040a3c2160d7ddfe3911ae81035d5b1b0904f3ebda32476b6
+2026-12-12T18:16:59.2454854Z #4 sha256:1d9465254344bba93c2b09681312ee7d85d5c1eee4980f8f190097eec6b381a4 11.53MB / 13.60MB 0.4s
+2026-12-12T18:16:59.2455688Z #4 sha256:d3d5d8ab26d25b9040a3c2160d7ddfe3911ae81035d5b1b0904f3ebda32476b6 28.11MB / 28.11MB 0.3s done
+2026-12-12T18:16:59.2456707Z #4 sha256:2303e2d3c9c7978038a2fbf564a0881004b132a31adb2508945ab40d727fdb16 3.35MB / 3.35MB 0.3s done
+2026-12-12T18:16:59.2457566Z #4 sha256:8e7b605afee8090e449b0ddb35aa30e10c3808261c18b1f2dac69c0402907757 0B / 251B 0.4s
+2026-12-12T18:16:59.2458211Z #4 sha256:b430d5868e3f8ca7da0f85cbe0f75394261e91102ef254d6bdfdf284f65b65b0 0B / 21.47MB 0.4s
+2026-12-12T18:16:59.3572042Z #4 sha256:1d9465254344bba93c2b09681312ee7d85d5c1eee4980f8f190097eec6b381a4 13.60MB / 13.60MB 0.5s done
+2026-12-12T18:16:59.3572885Z #4 sha256:8e7b605afee8090e449b0ddb35aa30e10c3808261c18b1f2dac69c0402907757 251B / 251B 0.5s done
+2026-12-12T18:16:59.3573887Z #4 sha256:b430d5868e3f8ca7da0f85cbe0f75394261e91102ef254d6bdfdf284f65b65b0 5.24MB / 21.47MB 0.5s
+2026-12-12T18:16:59.4606702Z #4 sha256:b430d5868e3f8ca7da0f85cbe0f75394261e91102ef254d6bdfdf284f65b65b0 20.97MB / 21.47MB 0.6s
+2026-12-12T18:16:59.5679897Z #4 sha256:b430d5868e3f8ca7da0f85cbe0f75394261e91102ef254d6bdfdf284f65b65b0 21.47MB / 21.47MB 0.7s done
+2026-12-12T18:17:00.1165641Z #4 extracting sha256:d3d5d8ab26d25b9040a3c2160d7ddfe3911ae81035d5b1b0904f3ebda32476b6 0.9s done
+2026-12-12T18:17:00.1169384Z #4 extracting sha256:2303e2d3c9c7978038a2fbf564a0881004b132a31adb2508945ab40d727fdb16
+2026-12-12T18:17:00.3654810Z #4 extracting sha256:2303e2d3c9c7978038a2fbf564a0881004b132a31adb2508945ab40d727fdb16 0.1s done
+2026-12-12T18:17:06.5713129Z #4 extracting sha256:1d9465254344bba93c2b09681312ee7d85d5c1eee4980f8f190097eec6b381a4
+2026-12-12T18:17:07.2332167Z #4 extracting sha256:1d9465254344bba93c2b09681312ee7d85d5c1eee4980f8f190097eec6b381a4 0.5s done
+2026-12-12T18:17:07.3241343Z #4 extracting sha256:8e7b605afee8090e449b0ddb35aa30e10c3808261c18b1f2dac69c0402907757
+2026-12-12T18:17:07.4419480Z #4 extracting sha256:8e7b605afee8090e449b0ddb35aa30e10c3808261c18b1f2dac69c0402907757 done
+2026-12-12T18:17:07.4427673Z #4 extracting sha256:b430d5868e3f8ca7da0f85cbe0f75394261e91102ef254d6bdfdf284f65b65b0 0.1s
+2026-12-12T18:17:07.6338243Z #4 extracting sha256:b430d5868e3f8ca7da0f85cbe0f75394261e91102ef254d6bdfdf284f65b65b0 0.1s done
+2026-12-12T18:17:07.6980302Z #4 DONE 8.9s
+2026-12-12T18:17:07.8494418Z 
+2026-12-12T18:17:07.8497194Z #6 [stage-0 2/9] RUN printf '%s\n' 'deb https://deb.debian.org/debian bookworm-backports main' > /etc/apt/sources.list.d/bookworm-backports.list     && apt-get update     && apt-get install --no-install-recommends --yes git strace tmux/bookworm-backports openssl     && rm -rf /var/lib/apt/lists/*
+2026-12-12T18:17:07.8891961Z #6 0.190 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+2026-12-12T18:17:07.9911123Z #6 0.234 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+2026-12-12T18:17:07.9912003Z #6 0.249 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+2026-12-12T18:17:07.9912639Z #6 0.277 Get:4 https://deb.debian.org/debian bookworm-backports InRelease [59.4 kB]
+2026-12-12T18:17:07.9913212Z #6 0.292 Get:5 http://deb.debian.org/debian bookworm/main arm64 Packages [8689 kB]
+2026-12-12T18:17:08.1115785Z #6 0.412 Get:6 http://deb.debian.org/debian bookworm-updates/main arm64 Packages [6936 B]
+2026-12-12T18:17:08.3299104Z #6 0.414 Get:7 http://deb.debian.org/debian-security bookworm-security/main arm64 Packages [390 kB]
+2026-12-12T18:17:08.3300036Z #6 0.481 Get:8 https://deb.debian.org/debian bookworm-backports/main arm64 Packages [299 kB]
+2026-12-12T18:17:08.7673504Z #6 1.068 Fetched 9685 kB in 1s (10.4 MB/s)
+2026-12-12T18:17:09.2498556Z #6 1.068 Reading package lists...
+2026-12-12T18:17:09.7504337Z #6 1.571 Reading package lists...
+2026-12-12T18:17:09.9374406Z #6 2.064 Building dependency tree...
+2026-12-12T18:17:10.0878896Z #6 2.239 Reading state information...
+2026-12-12T18:17:10.1664031Z #6 2.467 The following additional packages will be installed:
+2026-12-12T18:17:10.1665087Z #6 2.467   git-man libbrotli1 libcurl3-gnutls liberror-perl libevent-core-2.1-7
+2026-12-12T18:17:10.3333896Z #6 2.468   libexpat1 libgdbm-compat4 libjemalloc2 libldap-2.5-0 libnghttp2-14
+2026-12-12T18:17:10.3334521Z #6 2.468   libperl5.36 libpsl5 librtmp1 libsasl2-2 libsasl2-modules-db libssh2-1
+2026-12-12T18:17:10.3335313Z #6 2.468   libssl3 perl perl-base perl-modules-5.36
+2026-12-12T18:17:10.3335731Z #6 2.469 Suggested packages:
+2026-12-12T18:17:10.3336280Z #6 2.469   gettext-base git-daemon-run | git-daemon-sysvinit git-doc git-email git-gui
+2026-12-12T18:17:10.3337025Z #6 2.469   gitk gitweb git-cvs git-mediawiki git-svn sensible-utils perl-doc
+2026-12-12T18:17:10.3337522Z #6 2.469   libterm-readline-gnu-perl | libterm-readline-perl-perl make
+2026-12-12T18:17:10.3338001Z #6 2.469   libtap-harness-archive-perl
+2026-12-12T18:17:10.3338304Z #6 2.469 Recommended packages:
+2026-12-12T18:17:10.3338976Z #6 2.469   patch less ssh-client libldap-common publicsuffix libsasl2-modules
+2026-12-12T18:17:10.3339510Z #6 2.557 The following NEW packages will be installed:
+2026-12-12T18:17:10.3340016Z #6 2.557   git git-man libbrotli1 libcurl3-gnutls liberror-perl libevent-core-2.1-7
+2026-12-12T18:17:10.3340601Z #6 2.557   libexpat1 libgdbm-compat4 libjemalloc2 libldap-2.5-0 libnghttp2-14
+2026-12-12T18:17:10.3341137Z #6 2.557   libperl5.36 libpsl5 librtmp1 libsasl2-2 libsasl2-modules-db libssh2-1 perl
+2026-12-12T18:17:10.3342168Z #6 2.557   perl-modules-5.36 strace tmux
+2026-12-12T18:17:10.3342538Z #6 2.558 The following packages will be upgraded:
+2026-12-12T18:17:10.3342929Z #6 2.559   libssl3 openssl perl-base
+2026-12-12T18:17:10.3343308Z #6 2.634 3 upgraded, 21 newly installed, 0 to remove and 35 not upgraded.
+2026-12-12T18:17:10.3343801Z #6 2.634 Need to get 24.4 MB of archives.
+2026-12-12T18:17:10.3344210Z #6 2.634 After this operation, 108 MB of additional disk space will be used.
+2026-12-12T18:17:10.3344899Z #6 2.634 Get:1 http://deb.debian.org/debian-security bookworm-security/main arm64 perl-base arm64 5.36.0-7+deb12u4 [1478 kB]
+2026-12-12T18:17:10.4394495Z #6 2.690 Get:2 https://deb.debian.org/debian bookworm-backports/main arm64 tmux arm64 3.5a-2~bpo12+1 [451 kB]
+2026-12-12T18:17:10.4395411Z #6 2.721 Get:3 http://deb.debian.org/debian-security bookworm-security/main arm64 perl-modules-5.36 all 5.36.0-7+deb12u4 [2817 kB]
+2026-12-12T18:17:10.4397033Z #6 2.740 Get:4 http://deb.debian.org/debian bookworm/main arm64 libgdbm-compat4 arm64 1.23-3 [48.0 kB]
+2026-12-12T18:17:10.6688865Z #6 2.743 Get:5 http://deb.debian.org/debian-security bookworm-security/main arm64 libperl5.36 arm64 5.36.0-7+deb12u4 [4002 kB]
+2026-12-12T18:17:10.6690475Z #6 2.754 Get:6 http://deb.debian.org/debian-security bookworm-security/main arm64 perl arm64 5.36.0-7+deb12u4 [239 kB]
+2026-12-12T18:17:10.6691825Z #6 2.755 Get:7 http://deb.debian.org/debian-security bookworm-security/main arm64 libbrotli1 arm64 1.0.9-2+deb12u1 [267 kB]
+2026-12-12T18:17:10.6692927Z #6 2.768 Get:8 http://deb.debian.org/debian-security bookworm-security/main arm64 libsasl2-modules-db arm64 2.1.28+dfsg-10+deb12u1 [21.0 kB]
+2026-12-12T18:17:10.6693897Z #6 2.768 Get:9 http://deb.debian.org/debian-security bookworm-security/main arm64 libsasl2-2 arm64 2.1.28+dfsg-10+deb12u1 [58.3 kB]
+2026-12-12T18:17:10.6694671Z #6 2.769 Get:10 http://deb.debian.org/debian bookworm/main arm64 libldap-2.5-0 arm64 2.5.13+dfsg-5 [171 kB]
+2026-12-12T18:17:10.6695551Z #6 2.770 Get:11 http://deb.debian.org/debian bookworm/main arm64 libnghttp2-14 arm64 1.52.0-1+deb12u3 [69.0 kB]
+2026-12-12T18:17:10.6696216Z #6 2.771 Get:12 http://deb.debian.org/debian bookworm/main arm64 libpsl5 arm64 0.21.2-1 [58.6 kB]
+2026-12-12T18:17:10.6697329Z #6 2.771 Get:13 http://deb.debian.org/debian bookworm/main arm64 librtmp1 arm64 2.4+20151223.gitfa8646d.1-2+b2 [59.4 kB]
+2026-12-12T18:17:10.6698151Z #6 2.772 Get:14 http://deb.debian.org/debian-security bookworm-security/main arm64 libssl3 arm64 3.0.22-1~deb12u2 [1829 kB]
+2026-12-12T18:17:10.6698983Z #6 2.774 Get:15 http://deb.debian.org/debian-security bookworm-security/main arm64 libssh2-1 arm64 1.10.0-3+deb12u1 [169 kB]
+2026-12-12T18:17:10.6699844Z #6 2.785 Get:16 http://deb.debian.org/debian bookworm/main arm64 libcurl3-gnutls arm64 7.88.1-10+deb12u15 [362 kB]
+2026-12-12T18:17:10.6700619Z #6 2.786 Get:17 http://deb.debian.org/debian-security bookworm-security/main arm64 libexpat1 arm64 2.5.0-1+deb12u5 [91.7 kB]
+2026-12-12T18:17:10.6701409Z #6 2.798 Get:18 http://deb.debian.org/debian bookworm/main arm64 liberror-perl all 0.17029-2 [29.0 kB]
+2026-12-12T18:17:10.6702084Z #6 2.798 Get:19 http://deb.debian.org/debian bookworm/main arm64 git-man all 1:2.39.5-0+deb12u3 [2053 kB]
+2026-12-12T18:17:10.6702746Z #6 2.819 Get:20 http://deb.debian.org/debian bookworm/main arm64 git arm64 1:2.39.5-0+deb12u3 [7153 kB]
+2026-12-12T18:17:10.9930733Z #6 3.294 Get:21 http://deb.debian.org/debian-security bookworm-security/main arm64 libevent-core-2.1-7 arm64 2.1.12-stable-8+deb12u1 [124 kB]
+2026-12-12T18:17:11.1106120Z #6 3.295 Get:22 http://deb.debian.org/debian bookworm/main arm64 libjemalloc2 arm64 5.3.0-1 [217 kB]
+2026-12-12T18:17:11.1107234Z #6 3.295 Get:23 http://deb.debian.org/debian-security bookworm-security/main arm64 openssl arm64 3.0.22-1~deb12u2 [1410 kB]
+2026-12-12T18:17:11.1108301Z #6 3.297 Get:24 http://deb.debian.org/debian bookworm/main arm64 strace arm64 6.1-0.1 [1193 kB]
+2026-12-12T18:17:11.1108921Z #6 3.412 debconf: delaying package configuration, since apt-utils is not installed
+2026-12-12T18:17:11.3269379Z #6 3.444 Fetched 24.4 MB in 1s (33.1 MB/s)
+2026-12-12T18:17:11.3269832Z #6 3.459 (Reading database ... 
+2026-12-12T18:17:11.3270413Z (Reading database ... 5%
+2026-12-12T18:17:11.3270751Z (Reading database ... 10%
+2026-12-12T18:17:11.3271018Z (Reading database ... 15%
+2026-12-12T18:17:11.3271354Z (Reading database ... 20%
+2026-12-12T18:17:11.3271660Z (Reading database ... 25%
+2026-12-12T18:17:11.3272609Z (Reading database ... 30%
+2026-12-12T18:17:11.3272894Z (Reading database ... 35%
+2026-12-12T18:17:11.3273161Z (Reading database ... 40%
+2026-12-12T18:17:11.3273496Z (Reading database ... 45%
+2026-12-12T18:17:11.3273767Z (Reading database ... 50%
+2026-12-12T18:17:11.3274068Z (Reading database ... 55%
+2026-12-12T18:17:11.3274388Z (Reading database ... 60%
+2026-12-12T18:17:11.3274661Z (Reading database ... 65%
+2026-12-12T18:17:11.3274993Z (Reading database ... 70%
+2026-12-12T18:17:11.3275276Z (Reading database ... 75%
+2026-12-12T18:17:11.3275600Z (Reading database ... 80%
+2026-12-12T18:17:11.3276290Z (Reading database ... 85%
+2026-12-12T18:17:11.3276994Z (Reading database ... 90%
+2026-12-12T18:17:11.3277344Z (Reading database ... 95%
+2026-12-12T18:17:11.3277620Z (Reading database ... 100%
+2026-12-12T18:17:11.3278021Z (Reading database ... 6689 files and directories currently installed.)
+2026-12-12T18:17:11.3278604Z #6 3.464 Preparing to unpack .../perl-base_5.36.0-7+deb12u4_arm64.deb ...
+2026-12-12T18:17:11.3279124Z #6 3.477 Unpacking perl-base (5.36.0-7+deb12u4) over (5.36.0-7+deb12u3) ...
+2026-12-12T18:17:12.0288747Z #6 4.330 Setting up perl-base (5.36.0-7+deb12u4) ...
+2026-12-12T18:17:12.2088882Z #6 4.354 Selecting previously unselected package perl-modules-5.36.
+2026-12-12T18:17:12.2089435Z #6 4.354 (Reading database ... 
+2026-12-12T18:17:12.2089736Z (Reading database ... 5%
+2026-12-12T18:17:12.2090205Z (Reading database ... 10%
+2026-12-12T18:17:12.2090478Z (Reading database ... 15%
+2026-12-12T18:17:12.2090874Z (Reading database ... 20%
+2026-12-12T18:17:12.2091149Z (Reading database ... 25%
+2026-12-12T18:17:12.2091429Z (Reading database ... 30%
+2026-12-12T18:17:12.2091753Z (Reading database ... 35%
+2026-12-12T18:17:12.2092026Z (Reading database ... 40%
+2026-12-12T18:17:12.2092358Z (Reading database ... 45%
+2026-12-12T18:17:12.2092637Z (Reading database ... 50%
+2026-12-12T18:17:12.2092908Z (Reading database ... 55%
+2026-12-12T18:17:12.2093239Z (Reading database ... 60%
+2026-12-12T18:17:12.2093514Z (Reading database ... 65%
+2026-12-12T18:17:12.2093838Z (Reading database ... 70%
+2026-12-12T18:17:12.2094118Z (Reading database ... 75%
+2026-12-12T18:17:12.2094392Z (Reading database ... 80%
+2026-12-12T18:17:12.2094693Z (Reading database ... 85%
+2026-12-12T18:17:12.2094962Z (Reading database ... 90%
+2026-12-12T18:17:12.2095258Z (Reading database ... 95%
+2026-12-12T18:17:12.2095570Z (Reading database ... 100%
+2026-12-12T18:17:12.2095965Z (Reading database ... 6690 files and directories currently installed.)
+2026-12-12T18:17:12.2096936Z #6 4.358 Preparing to unpack .../00-perl-modules-5.36_5.36.0-7+deb12u4_all.deb ...
+2026-12-12T18:17:12.2097432Z #6 4.360 Unpacking perl-modules-5.36 (5.36.0-7+deb12u4) ...
+2026-12-12T18:17:12.2604182Z #6 4.561 Selecting previously unselected package libgdbm-compat4:arm64.
+2026-12-12T18:17:12.4366254Z #6 4.563 Preparing to unpack .../01-libgdbm-compat4_1.23-3_arm64.deb ...
+2026-12-12T18:17:12.4367284Z #6 4.565 Unpacking libgdbm-compat4:arm64 (1.23-3) ...
+2026-12-12T18:17:12.4367739Z #6 4.585 Selecting previously unselected package libperl5.36:arm64.
+2026-12-12T18:17:12.4368238Z #6 4.586 Preparing to unpack .../02-libperl5.36_5.36.0-7+deb12u4_arm64.deb ...
+2026-12-12T18:17:12.4368836Z #6 4.587 Unpacking libperl5.36:arm64 (5.36.0-7+deb12u4) ...
+2026-12-12T18:17:12.5110906Z #6 4.812 Selecting previously unselected package perl.
+2026-12-12T18:17:12.6166769Z #6 4.813 Preparing to unpack .../03-perl_5.36.0-7+deb12u4_arm64.deb ...
+2026-12-12T18:17:12.6167889Z #6 4.819 Unpacking perl (5.36.0-7+deb12u4) ...
+2026-12-12T18:17:12.6169294Z #6 4.846 Selecting previously unselected package libbrotli1:arm64.
+2026-12-12T18:17:12.6169861Z #6 4.847 Preparing to unpack .../04-libbrotli1_1.0.9-2+deb12u1_arm64.deb ...
+2026-12-12T18:17:12.6170490Z #6 4.848 Unpacking libbrotli1:arm64 (1.0.9-2+deb12u1) ...
+2026-12-12T18:17:12.6170960Z #6 4.876 Selecting previously unselected package libsasl2-modules-db:arm64.
+2026-12-12T18:17:12.6171537Z #6 4.877 Preparing to unpack .../05-libsasl2-modules-db_2.1.28+dfsg-10+deb12u1_arm64.deb ...
+2026-12-12T18:17:12.6172137Z #6 4.878 Unpacking libsasl2-modules-db:arm64 (2.1.28+dfsg-10+deb12u1) ...
+2026-12-12T18:17:12.6172951Z #6 4.896 Selecting previously unselected package libsasl2-2:arm64.
+2026-12-12T18:17:12.6173927Z #6 4.897 Preparing to unpack .../06-libsasl2-2_2.1.28+dfsg-10+deb12u1_arm64.deb ...
+2026-12-12T18:17:12.6175132Z #6 4.898 Unpacking libsasl2-2:arm64 (2.1.28+dfsg-10+deb12u1) ...
+2026-12-12T18:17:12.6175676Z #6 4.918 Selecting previously unselected package libldap-2.5-0:arm64.
+2026-12-12T18:17:12.8424027Z #6 4.919 Preparing to unpack .../07-libldap-2.5-0_2.5.13+dfsg-5_arm64.deb ...
+2026-12-12T18:17:12.8424901Z #6 4.920 Unpacking libldap-2.5-0:arm64 (2.5.13+dfsg-5) ...
+2026-12-12T18:17:12.8425421Z #6 4.945 Selecting previously unselected package libnghttp2-14:arm64.
+2026-12-12T18:17:12.8425943Z #6 4.946 Preparing to unpack .../08-libnghttp2-14_1.52.0-1+deb12u3_arm64.deb ...
+2026-12-12T18:17:12.8426838Z #6 4.947 Unpacking libnghttp2-14:arm64 (1.52.0-1+deb12u3) ...
+2026-12-12T18:17:12.8427300Z #6 4.967 Selecting previously unselected package libpsl5:arm64.
+2026-12-12T18:17:12.8427795Z #6 4.968 Preparing to unpack .../09-libpsl5_0.21.2-1_arm64.deb ...
+2026-12-12T18:17:12.8428206Z #6 4.969 Unpacking libpsl5:arm64 (0.21.2-1) ...
+2026-12-12T18:17:12.8428605Z #6 4.989 Selecting previously unselected package librtmp1:arm64.
+2026-12-12T18:17:12.8429189Z #6 4.991 Preparing to unpack .../10-librtmp1_2.4+20151223.gitfa8646d.1-2+b2_arm64.deb ...
+2026-12-12T18:17:12.8429706Z #6 4.992 Unpacking librtmp1:arm64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+2026-12-12T18:17:12.8430213Z #6 5.014 Preparing to unpack .../11-libssl3_3.0.22-1~deb12u2_arm64.deb ...
+2026-12-12T18:17:12.8431296Z #6 5.017 Unpacking libssl3:arm64 (3.0.22-1~deb12u2) over (3.0.18-1~deb12u2) ...
+2026-12-12T18:17:12.8432094Z #6 5.143 Selecting previously unselected package libssh2-1:arm64.
+2026-12-12T18:17:12.9465175Z #6 5.145 Preparing to unpack .../12-libssh2-1_1.10.0-3+deb12u1_arm64.deb ...
+2026-12-12T18:17:12.9465767Z #6 5.146 Unpacking libssh2-1:arm64 (1.10.0-3+deb12u1) ...
+2026-12-12T18:17:12.9466564Z #6 5.170 Selecting previously unselected package libcurl3-gnutls:arm64.
+2026-12-12T18:17:12.9467193Z #6 5.172 Preparing to unpack .../13-libcurl3-gnutls_7.88.1-10+deb12u15_arm64.deb ...
+2026-12-12T18:17:12.9467695Z #6 5.173 Unpacking libcurl3-gnutls:arm64 (7.88.1-10+deb12u15) ...
+2026-12-12T18:17:12.9468179Z #6 5.204 Selecting previously unselected package libexpat1:arm64.
+2026-12-12T18:17:12.9468669Z #6 5.205 Preparing to unpack .../14-libexpat1_2.5.0-1+deb12u5_arm64.deb ...
+2026-12-12T18:17:12.9469213Z #6 5.206 Unpacking libexpat1:arm64 (2.5.0-1+deb12u5) ...
+2026-12-12T18:17:12.9469680Z #6 5.228 Selecting previously unselected package liberror-perl.
+2026-12-12T18:17:12.9470142Z #6 5.229 Preparing to unpack .../15-liberror-perl_0.17029-2_all.deb ...
+2026-12-12T18:17:12.9470617Z #6 5.230 Unpacking liberror-perl (0.17029-2) ...
+2026-12-12T18:17:12.9471010Z #6 5.248 Selecting previously unselected package git-man.
+2026-12-12T18:17:13.1689311Z #6 5.249 Preparing to unpack .../16-git-man_1%3a2.39.5-0+deb12u3_all.deb ...
+2026-12-12T18:17:13.1689866Z #6 5.250 Unpacking git-man (1:2.39.5-0+deb12u3) ...
+2026-12-12T18:17:13.1690611Z #6 5.312 Selecting previously unselected package git.
+2026-12-12T18:17:13.1691071Z #6 5.313 Preparing to unpack .../17-git_1%3a2.39.5-0+deb12u3_arm64.deb ...
+2026-12-12T18:17:13.1691494Z #6 5.319 Unpacking git (1:2.39.5-0+deb12u3) ...
+2026-12-12T18:17:13.2510114Z #6 5.552 Selecting previously unselected package libevent-core-2.1-7:arm64.
+2026-12-12T18:17:13.3841732Z #6 5.553 Preparing to unpack .../18-libevent-core-2.1-7_2.1.12-stable-8+deb12u1_arm64.deb ...
+2026-12-12T18:17:13.3843077Z #6 5.555 Unpacking libevent-core-2.1-7:arm64 (2.1.12-stable-8+deb12u1) ...
+2026-12-12T18:17:13.3844403Z #6 5.577 Selecting previously unselected package libjemalloc2:arm64.
+2026-12-12T18:17:13.3845171Z #6 5.578 Preparing to unpack .../19-libjemalloc2_5.3.0-1_arm64.deb ...
+2026-12-12T18:17:13.3845623Z #6 5.579 Unpacking libjemalloc2:arm64 (5.3.0-1) ...
+2026-12-12T18:17:13.3846090Z #6 5.607 Preparing to unpack .../20-openssl_3.0.22-1~deb12u2_arm64.deb ...
+2026-12-12T18:17:13.3846862Z #6 5.611 Unpacking openssl (3.0.22-1~deb12u2) over (3.0.18-1~deb12u2) ...
+2026-12-12T18:17:13.3847313Z #6 5.685 Selecting previously unselected package strace.
+2026-12-12T18:17:13.4874099Z #6 5.687 Preparing to unpack .../21-strace_6.1-0.1_arm64.deb ...
+2026-12-12T18:17:13.4875258Z #6 5.688 Unpacking strace (6.1-0.1) ...
+2026-12-12T18:17:13.4875712Z #6 5.726 Selecting previously unselected package tmux.
+2026-12-12T18:17:13.4878241Z #6 5.727 Preparing to unpack .../22-tmux_3.5a-2~bpo12+1_arm64.deb ...
+2026-12-12T18:17:13.4878932Z #6 5.729 Unpacking tmux (3.5a-2~bpo12+1) ...
+2026-12-12T18:17:13.4879476Z #6 5.789 Setting up libexpat1:arm64 (2.5.0-1+deb12u5) ...
+2026-12-12T18:17:13.5933975Z #6 5.793 Setting up libpsl5:arm64 (0.21.2-1) ...
+2026-12-12T18:17:13.5935389Z #6 5.796 Setting up libbrotli1:arm64 (1.0.9-2+deb12u1) ...
+2026-12-12T18:17:13.5935871Z #6 5.799 Setting up libssl3:arm64 (3.0.22-1~deb12u2) ...
+2026-12-12T18:17:13.5936746Z #6 5.803 Setting up libnghttp2-14:arm64 (1.52.0-1+deb12u3) ...
+2026-12-12T18:17:13.5937176Z #6 5.807 Setting up libjemalloc2:arm64 (5.3.0-1) ...
+2026-12-12T18:17:13.5937628Z #6 5.810 Setting up libsasl2-modules-db:arm64 (2.1.28+dfsg-10+deb12u1) ...
+2026-12-12T18:17:13.5938239Z #6 5.816 Setting up perl-modules-5.36 (5.36.0-7+deb12u4) ...
+2026-12-12T18:17:13.5938666Z #6 5.821 Setting up librtmp1:arm64 (2.4+20151223.gitfa8646d.1-2+b2) ...
+2026-12-12T18:17:13.5939158Z #6 5.825 Setting up strace (6.1-0.1) ...
+2026-12-12T18:17:13.5939595Z #6 5.829 Setting up libevent-core-2.1-7:arm64 (2.1.12-stable-8+deb12u1) ...
+2026-12-12T18:17:13.5940054Z #6 5.833 Setting up libgdbm-compat4:arm64 (1.23-3) ...
+2026-12-12T18:17:13.5940558Z #6 5.837 Setting up libsasl2-2:arm64 (2.1.28+dfsg-10+deb12u1) ...
+2026-12-12T18:17:13.5940962Z #6 5.842 Setting up git-man (1:2.39.5-0+deb12u3) ...
+2026-12-12T18:17:13.5941409Z #6 5.845 Setting up libssh2-1:arm64 (1.10.0-3+deb12u1) ...
+2026-12-12T18:17:13.5941782Z #6 5.849 Setting up openssl (3.0.22-1~deb12u2) ...
+2026-12-12T18:17:13.5942114Z #6 5.856 Setting up tmux (3.5a-2~bpo12+1) ...
+2026-12-12T18:17:13.5942588Z #6 5.861 Setting up libperl5.36:arm64 (5.36.0-7+deb12u4) ...
+2026-12-12T18:17:13.5942990Z #6 5.865 Setting up libldap-2.5-0:arm64 (2.5.13+dfsg-5) ...
+2026-12-12T18:17:13.5943410Z #6 5.868 Setting up perl (5.36.0-7+deb12u4) ...
+2026-12-12T18:17:13.5943821Z #6 5.879 Setting up libcurl3-gnutls:arm64 (7.88.1-10+deb12u15) ...
+2026-12-12T18:17:13.5944235Z #6 5.882 Setting up liberror-perl (0.17029-2) ...
+2026-12-12T18:17:13.5944698Z #6 5.885 Setting up git (1:2.39.5-0+deb12u3) ...
+2026-12-12T18:17:13.5945087Z #6 5.895 Processing triggers for libc-bin (2.36-9+deb12u13) ...
+2026-12-12T18:17:13.7544033Z #6 5.905 Processing triggers for debianutils (5.7-0.5~deb12u1) ...
+2026-12-12T18:17:14.1148686Z #6 DONE 6.4s
+2026-12-12T18:17:14.2799200Z 
+2026-12-12T18:17:14.2799913Z #7 [stage-0 3/9] WORKDIR /workspace/works
+2026-12-12T18:17:14.2800346Z #7 DONE 0.0s
+2026-12-12T18:17:14.2800477Z 
+2026-12-12T18:17:14.2800989Z #8 [stage-0 4/9] COPY .native-tools/uv .native-tools/uvx /usr/local/bin/
+2026-12-12T18:17:14.2816111Z #8 DONE 0.2s
+2026-12-12T18:17:14.4330591Z 
+2026-12-12T18:17:14.4331716Z #9 [stage-0 5/9] RUN python -c "import subprocess; assert subprocess.check_output(['uv', '--version'], text=True).split()[:2] == ['uv', '0.13.0']"
+2026-12-12T18:17:14.5018555Z #9 DONE 0.2s
+2026-12-12T18:17:14.6534108Z 
+2026-12-12T18:17:14.6535146Z #10 [stage-0 6/9] COPY . /workspace/works
+2026-12-12T18:17:14.7242046Z #10 DONE 0.2s
+2026-12-12T18:17:14.8758241Z 
+2026-12-12T18:17:14.8759121Z #11 [stage-0 7/9] RUN uv sync --locked --dev --no-install-project
+2026-12-12T18:17:14.9029400Z #11 0.178 Using CPython 3.12.12 interpreter at: /usr/local/bin/python3
+2026-12-12T18:17:14.9030365Z #11 0.178 Creating virtual environment at: .venv
+2026-12-12T18:17:15.1462770Z #11 0.180 Resolved 16 packages in 0.82ms
+2026-12-12T18:17:15.1463650Z #11 0.270 Downloading pygments (1.2MiB)
+2026-12-12T18:17:15.1464069Z #11 0.270 Downloading ruff (9.8MiB)
+2026-12-12T18:17:15.2301429Z #11 0.505  Downloaded pygments
+2026-12-12T18:17:15.4000064Z #11 0.675  Downloaded ruff
+2026-12-12T18:17:15.5624107Z #11 0.675 Prepared 14 packages in 494ms
+2026-12-12T18:17:15.5624632Z #11 0.686 Installed 14 packages in 10ms
+2026-12-12T18:17:15.5624947Z #11 0.686  + coverage==7.17.5
+2026-12-12T18:17:15.5625308Z #11 0.686  + croniter==7.0.0
+2026-12-12T18:17:15.5625603Z #11 0.686  + iniconfig==2.3.1
+2026-12-12T18:17:15.5626013Z #11 0.686  + packaging==26.4
+2026-12-12T18:17:15.5627194Z #11 0.686  + pluggy==1.7.0
+2026-12-12T18:17:15.5627540Z #11 0.686  + psutil==7.2.2
+2026-12-12T18:17:15.5627905Z #11 0.686  + pygments==2.21.0
+2026-12-12T18:17:15.5628194Z #11 0.686  + pytest==9.2.0
+2026-12-12T18:17:15.5628597Z #11 0.686  + pytest-cov==7.1.0
+2026-12-12T18:17:15.5628912Z #11 0.687  + python-dateutil==4.0.0
+2026-12-12T18:17:15.5629214Z #11 0.687  + ruff==0.17.6
+2026-12-12T18:17:15.5629535Z #11 0.687  + tzdata==2026.6
+2026-12-12T18:17:15.5629847Z #11 0.687  + unique-namer==1.6.2
+2026-12-12T18:17:15.5630127Z #11 0.687  + watchdog==7.1.1
+2026-12-12T18:17:15.5950112Z #11 DONE 0.9s
+2026-12-12T18:17:15.7011970Z 
+2026-12-12T18:17:15.7013870Z #12 [stage-0 8/9] RUN uv build --wheel --out-dir /tmp/current-wheel && uv pip install --python .venv/bin/python --no-deps /tmp/current-wheel/*.whl
+2026-12-12T18:17:15.8520437Z #12 0.105 Building wheel...
+2026-12-12T18:17:16.4785287Z #12 0.882 Successfully built /tmp/current-wheel/git_harness-1.0.2-py3-none-any.whl
+2026-12-12T18:17:16.7040464Z #12 0.893 Resolved 1 package in 1ms
+2026-12-12T18:17:16.7040998Z #12 0.898 Prepared 1 package in 5ms
+2026-12-12T18:17:16.7041473Z #12 0.903 Installed 1 package in 3ms
+2026-12-12T18:17:16.7042178Z #12 0.903  + git-harness==1.0.2 (from file:///tmp/current-wheel/git_harness-1.0.2-py3-none-any.whl)
+2026-12-12T18:17:16.7042664Z #12 DONE 1.0s
+2026-12-12T18:17:16.7042786Z 
+2026-12-12T18:17:16.7043297Z #13 [stage-0 9/9] RUN --mount=type=secret,id=github_token .venv/bin/python scripts/provision_native.py --destination /opt/native --client "all"
+2026-12-12T18:17:51.3959228Z #13 34.84 {"manifest": "/opt/native/manifest.json", "clients": ["codex", "claude", "opencode", "pi", "antigravity"]}
+2026-12-12T18:17:56.0916916Z #13 DONE 39.5s
+2026-12-12T18:17:56.2441738Z 
+2026-12-12T18:17:56.2442506Z #14 exporting to image
+2026-12-12T18:17:56.2443179Z #14 exporting layers
+2026-12-12T18:18:04.3532913Z #14 exporting layers 8.3s done
+2026-12-12T18:18:04.3872807Z #14 writing image sha256:af2fb03358c409bf03f0458ab10e7e9612f7b06239758b324da78f80e2e735f3 done
+2026-12-12T18:18:04.3873607Z #14 naming to docker.io/library/git-harness-native-acceptance:all done
+2026-12-12T18:18:04.3874023Z #14 DONE 8.3s
+2026-12-12T18:18:04.3987245Z ##[group]Run harness_failed=0
+2026-12-12T18:18:04.3987946Z [36;1mharness_failed=0[0m
+2026-12-12T18:18:04.3988410Z [36;1mfor harness_case in codex claude opencode pi antigravity cycle; do[0m
+2026-12-12T18:18:04.3988887Z [36;1m  harness_client=$harness_case[0m
+2026-12-12T18:18:04.3989378Z [36;1m  harness_suite=acceptance[0m
+2026-12-12T18:18:04.3989823Z [36;1m  if [ "$harness_case" = cycle ]; then harness_client=codex; harness_suite=cycle; fi[0m
+2026-12-12T18:18:04.3990398Z [36;1m  export harness_case harness_client harness_suite[0m
+2026-12-12T18:18:04.3990804Z [36;1m  if bash -e <<'NATIVE_CASE'[0m
+2026-12-12T18:18:04.3991133Z [36;1mmkdir -p reports[0m
+2026-12-12T18:18:04.3991557Z [36;1m# Permit the capability-restricted writer to create these public CI reports.[0m
+2026-12-12T18:18:04.3992369Z [36;1mchmod 0777 reports[0m
+2026-12-12T18:18:04.3994793Z [36;1mharness_container=$(docker create --network none --dns 127.0.0.1 --init --cpus 2 --memory 2g --pids-limit 256 --cap-drop ALL --cap-add SYS_PTRACE --cap-add NET_BIND_SERVICE --add-host api.anthropic.com:127.0.0.1 --add-host platform.claude.com:127.0.0.1 --security-opt no-new-privileges --mount "type=bind,source=$PWD/reports,target=/reports" --workdir /workspace/works --entrypoint /usr/local/bin/uv git-harness-native-acceptance:all run --locked --offline --no-sync python scripts/run_native.py --inside --manifest /opt/native/manifest.json --client "$harness_client" --suite "$harness_suite" --report "/reports/native-acceptance-$harness_case.json")[0m
+2026-12-12T18:18:04.3997500Z [36;1mfinish() {[0m
+2026-12-12T18:18:04.3997860Z [36;1m  harness_result=$?[0m
+2026-12-12T18:18:04.3998148Z [36;1m  trap - EXIT[0m
+2026-12-12T18:18:04.3998676Z [36;1m  harness_native_exit=$(docker inspect --format '{{.State.ExitCode}}' "$harness_container") || harness_result=1[0m
+2026-12-12T18:18:04.3999390Z [36;1m  if [ "$harness_native_exit" != 0 ]; then harness_result=1; fi[0m
+2026-12-12T18:18:04.3999797Z [36;1m  mkdir -p reports || harness_result=1[0m
+2026-12-12T18:18:04.4000311Z [36;1m  test -f "reports/native-acceptance-$harness_case.json" || harness_result=1[0m
+2026-12-12T18:18:04.4000867Z [36;1m  docker rm --force "$harness_container" >/dev/null || harness_result=1[0m
+2026-12-12T18:18:04.4001456Z [36;1m  if docker inspect "$harness_container" >/dev/null 2>&1; then harness_result=1; fi[0m
+2026-12-12T18:18:04.4001966Z [36;1m  exit "$harness_result"[0m
+2026-12-12T18:18:04.4002252Z [36;1m}[0m
+2026-12-12T18:18:04.4002833Z [36;1mtrap finish EXIT[0m
+2026-12-12T18:18:04.4003149Z [36;1mdocker start --attach "$harness_container"[0m
+2026-12-12T18:18:04.4003510Z [36;1mNATIVE_CASE[0m
+2026-12-12T18:18:04.4003831Z [36;1m  then :; else harness_failed=1; fi[0m
+2026-12-12T18:18:04.4004136Z [36;1mdone[0m
+2026-12-12T18:18:04.4004429Z [36;1mexit "$harness_failed"[0m
+2026-12-12T18:18:04.4035584Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T18:18:04.4036000Z env:
+2026-12-12T18:18:04.4036741Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-12T18:18:04.4037243Z   UV_PYTHON: 3.12
+2026-12-12T18:18:04.4037587Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-12T18:18:04.4037960Z ##[endgroup]
+2026-12-12T18:18:04.4573164Z WARNING: Localhost DNS (127.0.0.1) may fail in containers.
+2026-12-12T18:18:05.0060942Z {"loopback": "connected", "child_denials": {"ipv4": 101, "ipv6": 101, "dns": 101}}
+2026-12-12T18:18:36.1314605Z F                                                                        [100%]
+2026-12-12T18:18:36.1316814Z =================================== FAILURES ===================================
+2026-12-12T18:18:36.1317747Z _________________________ test_owned_core_composition __________________________
+2026-12-12T18:18:36.1318064Z 
+2026-12-12T18:18:36.1318284Z request = <FixtureRequest for <Function test_owned_core_composition>>
+2026-12-12T18:18:36.1318753Z monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffaf874452e0>
+2026-12-12T18:18:36.1319675Z tmp_path = PosixPath('/tmp/native-tests-k9frwk4p/test_owned_core_composition0')
+2026-12-12T18:18:36.1319994Z 
+2026-12-12T18:18:36.1320171Z     def test_owned_core_composition(request, monkeypatch, tmp_path):
+2026-12-12T18:18:36.1320670Z         with tempfile.TemporaryDirectory(prefix="gh-codex-suite-", dir="/tmp") as directory:
+2026-12-12T18:18:36.1321085Z >           report = exercise(
+2026-12-12T18:18:36.1321439Z                 request, monkeypatch, tmp_path / "codex-evidence", Path(directory) / "native"
+2026-12-12T18:18:36.1321818Z             )
+2026-12-12T18:18:36.1321923Z 
+2026-12-12T18:18:36.1322048Z /workspace/works/tests/native/test_codex.py:19: 
+2026-12-12T18:18:36.1322376Z _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+2026-12-12T18:18:36.1322601Z 
+2026-12-12T18:18:36.1323018Z request = <FixtureRequest for <Function test_owned_core_composition>>
+2026-12-12T18:18:36.1323471Z monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffaf874452e0>
+2026-12-12T18:18:36.1323993Z out = PosixPath('/tmp/native-tests-k9frwk4p/test_owned_core_composition0/codex-evidence')
+2026-12-12T18:18:36.1324489Z workspace_root = PosixPath('/tmp/gh-codex-suite-s8qw_lzu/native')
+2026-12-12T18:18:36.1324742Z 
+2026-12-12T18:18:36.1324881Z     def exercise(request, monkeypatch, out, workspace_root):
+2026-12-12T18:18:36.1325263Z         mac = sys.platform == "darwin" and platform.machine() == "x86_64"
+2026-12-12T18:18:36.1325593Z         assert mac or (
+2026-12-12T18:18:36.1325799Z             sys.platform == "linux"
+2026-12-12T18:18:36.1326053Z             and platform.machine() == "aarch64"
+2026-12-12T18:18:36.1326522Z             and Path("/.dockerenv").is_file()
+2026-12-12T18:18:36.1326780Z         ), (
+2026-12-12T18:18:36.1327082Z             "Codex native acceptance requires private Linux ARM Docker or macOS Intel "
+2026-12-12T18:18:36.1327468Z             "before client lookup"
+2026-12-12T18:18:36.1327809Z         )
+2026-12-12T18:18:36.1327975Z         out = Path(out)
+2026-12-12T18:18:36.1328181Z         out.mkdir()
+2026-12-12T18:18:36.1328365Z         report = {
+2026-12-12T18:18:36.1328608Z             "package": str(Path(git_harness.__file__).resolve()),
+2026-12-12T18:18:36.1328915Z             "runtime_environment": (
+2026-12-12T18:18:36.1329295Z                 "current Python package; installed-wheel provenance is a separate package gate"
+2026-12-12T18:18:36.1329679Z             ),
+2026-12-12T18:18:36.1329873Z             "audited_root_invocations": 0,
+2026-12-12T18:18:36.1330130Z             "native_views_limit": 4,
+2026-12-12T18:18:36.1330375Z             "main_requests_limit": 6,
+2026-12-12T18:18:36.1330619Z             "auxiliary_title_limit": 6,
+2026-12-12T18:18:36.1330873Z             "HTTP_requests_limit": 12,
+2026-12-12T18:18:36.1331262Z             "private_exception_capture": "not installed; controller/PTY diagnostics retained",
+2026-12-12T18:18:36.1331656Z         }
+2026-12-12T18:18:36.1331822Z         proxy = None
+2026-12-12T18:18:36.1332018Z         proxy_thread = None
+2026-12-12T18:18:36.1332244Z         proxy_requests = []
+2026-12-12T18:18:36.1332462Z         workspace = None
+2026-12-12T18:18:36.1332667Z         provider = None
+2026-12-12T18:18:36.1332941Z         exporter = runpy.run_path(str(SUPPORT / "exporter.py"))
+2026-12-12T18:18:36.1333308Z         protocol = runpy.run_path(str(SUPPORT / "protocol.py"))
+2026-12-12T18:18:36.1333660Z         state = {"main": [], "title": [], "unknown": []}
+2026-12-12T18:18:36.1333960Z         state_lock = threading.Lock()
+2026-12-12T18:18:36.1334201Z         http_attempts = []
+2026-12-12T18:18:36.1334402Z         try:
+2026-12-12T18:18:36.1334597Z             checkpoint(out, "capsule", "setup")
+2026-12-12T18:18:36.1334866Z             enable_loopback()
+2026-12-12T18:18:36.1335115Z             report["isolation"] = verify_isolation()
+2026-12-12T18:18:36.1335460Z             foundation = ROOT / "tests/support/native_isolation.py"
+2026-12-12T18:18:36.1335911Z             report["foundation_sha256"] = hashlib.sha256(foundation.read_bytes()).hexdigest()
+2026-12-12T18:18:36.1337038Z             manifest_path = request.config.getoption("--native-manifest")
+2026-12-12T18:18:36.1337567Z             assert request.config.getoption("--native-client") == "codex" and manifest_path, (
+2026-12-12T18:18:36.1338001Z                 "explicit Codex manifest/client required"
+2026-12-12T18:18:36.1338267Z             )
+2026-12-12T18:18:36.1338490Z             manifest = json.loads(manifest_path.read_text())
+2026-12-12T18:18:36.1338802Z             assert manifest["schema_version"] == 1
+2026-12-12T18:18:36.1339087Z             pin = manifest["clients"]["codex"]
+2026-12-12T18:18:36.1339433Z             client = pin["executable"]
+2026-12-12T18:18:36.1339819Z             verify_client(pin)
+2026-12-12T18:18:36.1340186Z             report["client"] = {k: pin[k] for k in ["version", "sha256", "lock_sha256"]}
+2026-12-12T18:18:36.1340803Z             node = manifest["node"]
+2026-12-12T18:18:36.1341053Z             assert node["version"] == "22.19.0"
+2026-12-12T18:18:36.1341305Z             assert (
+2026-12-12T18:18:36.1341628Z                 hashlib.sha256((Path(node["directory"]) / "bin/node").read_bytes()).hexdigest()
+2026-12-12T18:18:36.1342008Z                 == node["sha256"]
+2026-12-12T18:18:36.1342224Z                 == (
+2026-12-12T18:18:36.1342532Z                     "8dfcb31593f4a20818bdf4484e025fe3a55602cf68a3028fad9bffc07acf5133"
+2026-12-12T18:18:36.1342892Z                     if mac
+2026-12-12T18:18:36.1343224Z                     else "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f"
+2026-12-12T18:18:36.1343591Z                 )
+2026-12-12T18:18:36.1343761Z             )
+2026-12-12T18:18:36.1343961Z             workspace = Workspace(workspace_root)
+2026-12-12T18:18:36.1344240Z             env = workspace.environment
+2026-12-12T18:18:36.1347107Z             (workspace.bin / "codex").symlink_to(client)
+2026-12-12T18:18:36.1347394Z             env.update(
+2026-12-12T18:18:36.1347617Z                 PATH=str(workspace.bin)
+2026-12-12T18:18:36.1347869Z                 + ":"
+2026-12-12T18:18:36.1348087Z                 + str(Path(sys.executable).parent)
+2026-12-12T18:18:36.1348346Z                 + ":"
+2026-12-12T18:18:36.1348543Z                 + node["directory"]
+2026-12-12T18:18:36.1348798Z                 + "/bin:/usr/local/bin:/usr/bin:/bin",
+2026-12-12T18:18:36.1349082Z                 FIXTURE_API_KEY="local-dummy",
+2026-12-12T18:18:36.1349344Z                 TERM="xterm-256color",
+2026-12-12T18:18:36.1349607Z                 GIT_HARNESS_DIR="unused-configured",
+2026-12-12T18:18:36.1349904Z                 GIT_HARNESS_FILE="unused-agent.json",
+2026-12-12T18:18:36.1350249Z                 GIT_HARNESS_NATIVE_MANIFEST=str(manifest_path.resolve()),
+2026-12-12T18:18:36.1350683Z                 GIT_HARNESS_NATIVE_PACKAGE=str(Path(git_harness.__file__).resolve()),
+2026-12-12T18:18:36.1351099Z                 GIT_HARNESS_NATIVE_EVIDENCE=str(out.resolve()),
+2026-12-12T18:18:36.1351424Z                 GIT_HARNESS_NATIVE_SUPPORT=str(SUPPORT),
+2026-12-12T18:18:36.1351693Z             )
+2026-12-12T18:18:36.1351883Z             report["audit_control"] = (
+2026-12-12T18:18:36.1352216Z                 {"network_observation": "inherited macOS confinement verified"}
+2026-12-12T18:18:36.1352546Z                 if mac
+2026-12-12T18:18:36.1352888Z                 else verify_audit(environment=env, cwd=workspace.work, strace="/usr/bin/strace")
+2026-12-12T18:18:36.1353279Z             )
+2026-12-12T18:18:36.1353448Z     
+2026-12-12T18:18:36.1353656Z             class RejectProxy(BaseHTTPRequestHandler):
+2026-12-12T18:18:36.1353953Z                 def log_message(self, *args):
+2026-12-12T18:18:36.1354202Z                     pass
+2026-12-12T18:18:36.1354393Z     
+2026-12-12T18:18:36.1354565Z                 def do_CONNECT(self):
+2026-12-12T18:18:36.1354816Z                     proxy_requests.append(
+2026-12-12T18:18:36.1355163Z                         {"destination": self.path, "action": "rejected_without_tunnel"}
+2026-12-12T18:18:36.1355504Z                     )
+2026-12-12T18:18:36.1356087Z                     self.send_error(503, "offline fixture: no upstream route")
+2026-12-12T18:18:36.1356588Z     
+2026-12-12T18:18:36.1356829Z             proxy = ThreadingHTTPServer(("127.0.0.1", 0), RejectProxy)
+2026-12-12T18:18:36.1357222Z             proxy_thread = threading.Thread(target=proxy.serve_forever)
+2026-12-12T18:18:36.1357551Z             proxy_thread.start()
+2026-12-12T18:18:36.1357771Z             env.update(
+2026-12-12T18:18:36.1358100Z                 HTTPS_PROXY=f"http://127.0.0.1:{proxy.server_port}",
+2026-12-12T18:18:36.1358467Z                 HTTP_PROXY=f"http://127.0.0.1:{proxy.server_port}",
+2026-12-12T18:18:36.1358818Z                 NO_PROXY="127.0.0.1,localhost,::1",
+2026-12-12T18:18:36.1359071Z             )
+2026-12-12T18:18:36.1359275Z             original_parse = Handler.parse_request
+2026-12-12T18:18:36.1359756Z     
+2026-12-12T18:18:36.1359930Z             def parse_request(self):
+2026-12-12T18:18:36.1360173Z                 ok = original_parse(self)
+2026-12-12T18:18:36.1360417Z                 if ok:
+2026-12-12T18:18:36.1360612Z                     with state_lock:
+2026-12-12T18:18:36.1360951Z                         http_attempts.append({"method": self.command, "path": self.path})
+2026-12-12T18:18:36.1361353Z                         pending = out / "provider-http.pending"
+2026-12-12T18:18:36.1361736Z                         pending.write_text(json.dumps(http_attempts, indent=2) + "\n")
+2026-12-12T18:18:36.1362133Z                         pending.replace(out / "provider-http.json")
+2026-12-12T18:18:36.1362425Z                 return ok
+2026-12-12T18:18:36.1362617Z     
+2026-12-12T18:18:36.1362870Z             monkeypatch.setattr(Handler, "parse_request", parse_request)
+2026-12-12T18:18:36.1363260Z             (out / "provider-http.json").write_text("[]\n")
+2026-12-12T18:18:36.1363587Z             original_responses = Handler._responses
+2026-12-12T18:18:36.1363846Z     
+2026-12-12T18:18:36.1364049Z             def response(self, request, step, sequence):
+2026-12-12T18:18:36.1364358Z                 destination = out / "provider-live"
+2026-12-12T18:18:36.1364648Z                 destination.mkdir(exist_ok=True)
+2026-12-12T18:18:36.1364991Z                 raw = json.dumps(request, ensure_ascii=False, indent=2) + "\n"
+2026-12-12T18:18:36.1365378Z                 (destination / f"{sequence:02d}.json").write_text(raw)
+2026-12-12T18:18:36.1365674Z                 try:
+2026-12-12T18:18:36.1365969Z                     active_root = json.loads((out / "selected-root.json").read_text())
+2026-12-12T18:18:36.1366673Z                     recognized = protocol["recognize"](request, active_root)
+2026-12-12T18:18:36.1367011Z                     with state_lock:
+2026-12-12T18:18:36.1367258Z                         kind = recognized["kind"]
+2026-12-12T18:18:36.1367522Z                         if kind == "main":
+2026-12-12T18:18:36.1367811Z                             assert len(state["main"]) < 6 and not any(
+2026-12-12T18:18:36.1368207Z                                 item["marker"] == recognized["marker"] for item in state["main"]
+2026-12-12T18:18:36.1368601Z                             ), "duplicate or excess main request"
+2026-12-12T18:18:36.1368881Z                         else:
+2026-12-12T18:18:36.1369195Z                             assert len(state["title"]) < 6, "excess auxiliary title request"
+2026-12-12T18:18:36.1369554Z                         recognized.update(
+2026-12-12T18:18:36.1369815Z                             sequence=sequence,
+2026-12-12T18:18:36.1370088Z                             http_path=self.path,
+2026-12-12T18:18:36.1370409Z                             raw_sha256=hashlib.sha256(raw.encode()).hexdigest(),
+2026-12-12T18:18:36.1370718Z                         )
+2026-12-12T18:18:36.1370944Z                         state[kind].append(recognized)
+2026-12-12T18:18:36.1371262Z                         temporary = out / "provider-state.pending"
+2026-12-12T18:18:36.1371599Z                         temporary.write_text(json.dumps(state))
+2026-12-12T18:18:36.1372248Z                         temporary.replace(out / "provider-state.json")
+2026-12-12T18:18:36.1372659Z                     if kind == "main" and recognized["marker"] == "TASK011_CORE_BUSY":
+2026-12-12T18:18:36.1373073Z                         busy_pending = out / "busy-provider-entered.pending"
+2026-12-12T18:18:36.1373449Z                         busy_pending.write_text(json.dumps(recognized))
+2026-12-12T18:18:36.1373834Z                         busy_pending.replace(out / "busy-provider-entered.json")
+2026-12-12T18:18:36.1374228Z                         while not (out / "release-busy-provider").exists():
+2026-12-12T18:18:36.1374547Z                             time.sleep(0.02)
+2026-12-12T18:18:36.1374851Z                         assert (out / "release-busy-provider").exists(), (
+2026-12-12T18:18:36.1375460Z                             "fixture semantic busy hold exceeded finite allowance"
+2026-12-12T18:18:36.1375785Z                         )
+2026-12-12T18:18:36.1376004Z                     return original_responses(
+2026-12-12T18:18:36.1376529Z                         self, request, replace(step, text=recognized["reply"]), sequence
+2026-12-12T18:18:36.1376882Z                     )
+2026-12-12T18:18:36.1377089Z                 except Exception as error:
+2026-12-12T18:18:36.1377336Z                     with state_lock:
+2026-12-12T18:18:36.1377583Z                         state["unknown"].append(
+2026-12-12T18:18:36.1377833Z                             {
+2026-12-12T18:18:36.1378067Z                                 "sequence": sequence,
+2026-12-12T18:18:36.1378347Z                                 "http_path": self.path,
+2026-12-12T18:18:36.1378628Z                                 "error": repr(error),
+2026-12-12T18:18:36.1378921Z                                 "raw_file": f"{sequence:02d}.json",
+2026-12-12T18:18:36.1379208Z                             }
+2026-12-12T18:18:36.1379414Z                         )
+2026-12-12T18:18:36.1379667Z                         temporary = out / "provider-state.pending"
+2026-12-12T18:18:36.1380006Z                         temporary.write_text(json.dumps(state))
+2026-12-12T18:18:36.1380350Z                         temporary.replace(out / "provider-state.json")
+2026-12-12T18:18:36.1380857Z                     self.reject(422, "unrecognized_or_excess_fixture_request")
+2026-12-12T18:18:36.1381175Z     
+2026-12-12T18:18:36.1381406Z             monkeypatch.setattr(Handler, "_responses", response)
+2026-12-12T18:18:36.1381747Z             checkpoint(out, "capsule", "provider_start")
+2026-12-12T18:18:36.1382136Z             with offline_provider(steps=(Step(),) * 12, max_requests=12) as provider:
+2026-12-12T18:18:36.1382489Z                 try:
+2026-12-12T18:18:36.1382773Z                     checkpoint(out, "capsule", "configuration")
+2026-12-12T18:18:36.1383114Z                     config = Path(env["CODEX_HOME"]) / "config.toml"
+2026-12-12T18:18:36.1383427Z                     config.write_text(
+2026-12-12T18:18:36.1383738Z                         'model = "fixture-model"\nmodel_provider = "fixture"\n'
+2026-12-12T18:18:36.1384094Z                         "check_for_update_on_startup = false\n"
+2026-12-12T18:18:36.1384464Z                         "[analytics]\nenabled = false\n[feedback]\nenabled = false\n"
+2026-12-12T18:18:36.1384871Z                         '[otel]\nexporter = "none"\ntrace_exporter = "none"\n'
+2026-12-12T18:18:36.1385208Z                         'metrics_exporter = "none"\n'
+2026-12-12T18:18:36.1385580Z                         "[features]\nhooks = true\nremote_models = false\nplugins = false\n"
+2026-12-12T18:18:36.1386008Z                         "remote_plugin = false\nrecommended_plugins = false\n"
+2026-12-12T18:18:36.1386562Z                         '[model_providers.fixture]\nname = "TASK011 loopback"\n'
+2026-12-12T18:18:36.1386993Z                         + f'base_url = "{provider.url}/v1"\nenv_key = "FIXTURE_API_KEY"\n'
+2026-12-12T18:18:36.1387411Z                         'wire_api = "responses"\nrequires_openai_auth = false\n'
+2026-12-12T18:18:36.1387724Z                     )
+2026-12-12T18:18:36.1388207Z                     hooks = {
+2026-12-12T18:18:36.1388462Z                         "fixture_user_setting": 42,
+2026-12-12T18:18:36.1388723Z                         "hooks": {
+2026-12-12T18:18:36.1388944Z                             event: [
+2026-12-12T18:18:36.1389281Z                                 {"hooks": [{"type": "command", "command": "/bin/true", "timeout": 3}]}
+2026-12-12T18:18:36.1389634Z                             ]
+2026-12-12T18:18:36.1389893Z                             for event in ["SessionStart", "SessionEnd"]
+2026-12-12T18:18:36.1390185Z                         },
+2026-12-12T18:18:36.1390386Z                     }
+2026-12-12T18:18:36.1390631Z                     hook_path = Path(env["CODEX_HOME"]) / "hooks.json"
+2026-12-12T18:18:36.1390969Z                     hook_path.write_text(json.dumps(hooks))
+2026-12-12T18:18:36.1391542Z                     before = config.read_bytes()
+2026-12-12T18:18:36.1391804Z                     config_args = [
+2026-12-12T18:18:36.1392041Z                         sys.executable,
+2026-12-12T18:18:36.1392274Z                         "-I",
+2026-12-12T18:18:36.1392482Z                         "-m",
+2026-12-12T18:18:36.1392694Z                         "git_harness",
+2026-12-12T18:18:36.1392929Z                         "config",
+2026-12-12T18:18:36.1393626Z                         "--harness",
+2026-12-12T18:18:36.1393855Z                         "codex",
+2026-12-12T18:18:36.1394082Z                         "--config-dir",
+2026-12-12T18:18:36.1394319Z                         env["HOME"],
+2026-12-12T18:18:36.1394538Z                     ]
+2026-12-12T18:18:36.1394742Z                     setup = subprocess.run(
+2026-12-12T18:18:36.1394991Z                         config_args,
+2026-12-12T18:18:36.1395216Z                         env=env,
+2026-12-12T18:18:36.1395450Z                         cwd=workspace.work,
+2026-12-12T18:18:36.1395707Z                         capture_output=True,
+2026-12-12T18:18:36.1395954Z                         text=True,
+2026-12-12T18:18:36.1396173Z                     )
+2026-12-12T18:18:36.1396550Z                     report["public_configuration"] = {
+2026-12-12T18:18:36.1396835Z                         "argv": config_args,
+2026-12-12T18:18:36.1397097Z                         "exit": setup.returncode,
+2026-12-12T18:18:36.1397373Z                         "stdout": setup.stdout,
+2026-12-12T18:18:36.1397643Z                         "stderr": setup.stderr,
+2026-12-12T18:18:36.1397892Z                     }
+2026-12-12T18:18:36.1398173Z                     assert setup.returncode == 0 and config.read_bytes() == before
+2026-12-12T18:18:36.1398551Z                     merged = json.loads(hook_path.read_text())
+2026-12-12T18:18:36.1398875Z                     assert merged["fixture_user_setting"] == 42
+2026-12-12T18:18:36.1399217Z                     for event in ["SessionStart", "SessionEnd"]:
+2026-12-12T18:18:36.1399583Z                         assert merged["hooks"][event][0] == hooks["hooks"][event][0]
+2026-12-12T18:18:36.1399952Z                         assert len(merged["hooks"][event]) == 2
+2026-12-12T18:18:36.1400323Z                     report["whole_configuration_preserved_by_Core_config"] = True
+2026-12-12T18:18:36.1400795Z                     (out / "executed-hooks.json").write_text(json.dumps(merged, indent=2) + "\n")
+2026-12-12T18:18:36.1401179Z                     try:
+2026-12-12T18:18:36.1401415Z                         report["audited_root_invocations"] += 1
+2026-12-12T18:18:36.1401748Z                         checkpoint(out, "capsule", "controller_wait")
+2026-12-12T18:18:36.1402076Z                         result = run_audited_client(
+2026-12-12T18:18:36.1402445Z                             [sys.executable, "-I", str(SUPPORT / "controller.py"), client],
+2026-12-12T18:18:36.1402806Z                             environment=env,
+2026-12-12T18:18:36.1403080Z                             cwd=workspace.work,
+2026-12-12T18:18:36.1403368Z                             trace=out / "owned-core.trace",
+2026-12-12T18:18:36.1404006Z                             strace=None if mac else "/usr/bin/strace",
+2026-12-12T18:18:36.1404324Z                         )
+2026-12-12T18:18:36.1404595Z                         (out / "owned-core.stdout").write_bytes(result.stdout)
+2026-12-12T18:18:36.1404979Z                         (out / "owned-core.stderr").write_bytes(result.stderr)
+2026-12-12T18:18:36.1405296Z                     finally:
+2026-12-12T18:18:36.1405545Z                         (out / "release-busy-provider").touch()
+2026-12-12T18:18:36.1405895Z                         report["provider_requests"] = len(provider.requests)
+2026-12-12T18:18:36.1406279Z                         report["provider_rejections"] = provider.rejections
+2026-12-12T18:18:36.1406910Z                         provider.assert_clean()
+2026-12-12T18:18:36.1407201Z                     checkpoint(out, "capsule", "oracles")
+2026-12-12T18:18:36.1408021Z                     report["controller"] = json.loads((out / "controller.json").read_text())
+2026-12-12T18:18:36.1408542Z                     assert result.returncode == 0 and report["controller"]["result"] == "passed"
+2026-12-12T18:18:36.1408928Z                     assert (
+2026-12-12T18:18:36.1409176Z                         len(report["controller"]["views"]) == 4
+2026-12-12T18:18:36.1409507Z                         and not report["controller"]["forced_cleanup"]
+2026-12-12T18:18:36.1409873Z                         and not report["controller"]["remaining_known_native"]
+2026-12-12T18:18:36.1410180Z                     )
+2026-12-12T18:18:36.1410492Z                     assert [row["exit"] for row in report["controller"]["views"]] == [0, 5, 0, 0]
+2026-12-12T18:18:36.1410995Z                     assert len(state["main"]) == 6 and len(state["title"]) <= 6 and not state["unknown"]
+2026-12-12T18:18:36.1411531Z                     assert report["provider_requests"] == len(state["main"]) + len(state["title"]) <= 12
+2026-12-12T18:18:36.1411967Z                     assert len(http_attempts) <= 12
+2026-12-12T18:18:36.1412268Z                     report["recognized_requests"] = state
+2026-12-12T18:18:36.1412532Z     
+2026-12-12T18:18:36.1412721Z                     def has_text(body, role, text):
+2026-12-12T18:18:36.1412982Z                         return any(
+2026-12-12T18:18:36.1413231Z                             item.get("role") == role
+2026-12-12T18:18:36.1413491Z                             and any(
+2026-12-12T18:18:36.1413743Z                                 block.get("text") == text
+2026-12-12T18:18:36.1414047Z                                 for block in item.get("content", [])
+2026-12-12T18:18:36.1414365Z                                 if isinstance(block, dict)
+2026-12-12T18:18:36.1414635Z                             )
+2026-12-12T18:18:36.1414871Z                             for item in body["input"]
+2026-12-12T18:18:36.1415164Z                             if isinstance(item, dict)
+2026-12-12T18:18:36.1415425Z                         )
+2026-12-12T18:18:36.1415616Z     
+2026-12-12T18:18:36.1415874Z                     for marker in ["TASK011_CORE_RESUME", "TASK011_CORE_IMPORTED"]:
+2026-12-12T18:18:36.1416531Z                         entry = next(item for item in state["main"] if item["marker"] == marker)
+2026-12-12T18:18:36.1416940Z                         body = json.loads(
+2026-12-12T18:18:36.1417304Z                             (out / "provider-live" / f"{entry['sequence']:02d}.json").read_text()
+2026-12-12T18:18:36.1417667Z                         )
+2026-12-12T18:18:36.1417876Z                         for previous in [
+2026-12-12T18:18:36.1418131Z                             "TASK011_CORE_IDLE",
+2026-12-12T18:18:36.1418394Z                             "TASK011_CORE_BUSY",
+2026-12-12T18:18:36.1418660Z                             "TASK011_CORE_QUEUED",
+2026-12-12T18:18:36.1418934Z                             "TASK011_CORE_UNCERTAIN",
+2026-12-12T18:18:36.1419199Z                         ]:
+2026-12-12T18:18:36.1419473Z                             assert has_text(body, "user", previous) and has_text(
+2026-12-12T18:18:36.1420130Z                                 body, "assistant", protocol["REPLIES"][previous]
+2026-12-12T18:18:36.1420729Z                             ), ("missing prior main context", marker, previous)
+2026-12-12T18:18:36.1421072Z                         if marker == "TASK011_CORE_IMPORTED":
+2026-12-12T18:18:36.1421449Z                             assert has_text(body, "user", "TASK011_CORE_RESUME") and has_text(
+2026-12-12T18:18:36.1673773Z                                 body, "assistant", protocol["REPLIES"]["TASK011_CORE_RESUME"]
+2026-12-12T18:18:36.1674220Z                             )
+2026-12-12T18:18:36.1674438Z                     if not mac:
+2026-12-12T18:18:36.1674737Z                         assert "127.0.0.1" in (out / "owned-core.trace").read_text()
+2026-12-12T18:18:36.1675065Z                 finally:
+2026-12-12T18:18:36.1675759Z                     checkpoint(out, "capsule", "provider_teardown")
+2026-12-12T18:18:36.1676061Z             assert all(
+2026-12-12T18:18:36.1676693Z                 item["destination"] == "raw.githubusercontent.com:443" for item in proxy_requests
+2026-12-12T18:18:36.1677088Z             )
+2026-12-12T18:18:36.1677278Z             report["result"] = "passed"
+2026-12-12T18:18:36.1677529Z         except Exception as error:
+2026-12-12T18:18:36.1677767Z             import traceback
+2026-12-12T18:18:36.1677973Z     
+2026-12-12T18:18:36.1678292Z             report.update(result="failed", error=repr(error), traceback=traceback.format_exc())
+2026-12-12T18:18:36.1678682Z         finally:
+2026-12-12T18:18:36.1678896Z             (out / "release-busy-provider").touch()
+2026-12-12T18:18:36.1679192Z             report["recognized_requests"] = state
+2026-12-12T18:18:36.1679518Z             report["native_provider_HTTP_attempts"] = http_attempts
+2026-12-12T18:18:36.1679862Z             checkpoint(out, "capsule", "final_exports")
+2026-12-12T18:18:36.1680140Z             try:
+2026-12-12T18:18:36.1680333Z                 if provider is not None:
+2026-12-12T18:18:36.1680705Z                     report["provider_final_export"] = exporter["export_provider_requests"](
+2026-12-12T18:18:36.1681128Z                         provider.requests, out / "provider-final"
+2026-12-12T18:18:36.1681413Z                     )
+2026-12-12T18:18:36.1681619Z                 if workspace is not None:
+2026-12-12T18:18:36.1681945Z                     report["final_state_export"] = exporter["export_roots"](
+2026-12-12T18:18:36.1682413Z                         {"core": workspace.work, "native": Path(workspace.environment["CODEX_HOME"])},
+2026-12-12T18:18:36.1682827Z                         out / "capsule-final",
+2026-12-12T18:18:36.1683074Z                     )
+2026-12-12T18:18:36.1683352Z                     assert report["final_state_export"]["complete_regular_files"]
+2026-12-12T18:18:36.1683701Z             except Exception as error:
+2026-12-12T18:18:36.1683992Z                 report["final_export_error"] = repr(error)
+2026-12-12T18:18:36.1684278Z                 report["result"] = "failed"
+2026-12-12T18:18:36.1684576Z             checkpoint(out, "capsule", "proxy_teardown")
+2026-12-12T18:18:36.1684856Z             if proxy:
+2026-12-12T18:18:36.1685059Z                 proxy.shutdown()
+2026-12-12T18:18:36.1685294Z                 proxy.server_close()
+2026-12-12T18:18:36.1685544Z                 proxy_thread.join()
+2026-12-12T18:18:36.1685813Z             report["proxy_requests"] = proxy_requests
+2026-12-12T18:18:36.1686182Z             (out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
+2026-12-12T18:18:36.1686778Z         facts = record_failure(out, "codex", report)
+2026-12-12T18:18:36.1687111Z >       assert report["result"] == "passed", json.dumps(facts)
+2026-12-12T18:18:36.1687421Z                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-12T18:18:36.1689872Z E       AssertionError: {"case": "codex", "error_type": "AssertionError", "frames": [{"file": "capsule.py", "line": 287, "function": "exercise"}], "stage": null, "error_line": null, "controller_exit": null, "audited_exit": null, "closing_worker": {"pid": 386, "alive": true, "birth_matches": true, "status": "running"}, "observation": {"core_exit": 0, "helper_pid": 307, "native_owner_pid": 309, "worker_label_matches_view": true, "owner_stop_warning": false, "final_sync_warning": false, "shutdown_uncertain_warning": false, "worker_record_present": false, "worker_record_running": false, "worker_proof_present": false, "worker_ended_after_root_exit": true, "post_failure_wait_milliseconds": 66}}
+2026-12-12T18:18:36.1692124Z 
+2026-12-12T18:18:36.1692303Z /workspace/works/tests/native/codex/capsule.py:366: AssertionError
+2026-12-12T18:18:36.1692699Z =========================== short test summary info ============================
+2026-12-12T18:18:36.1693633Z FAILED tests/native/test_codex.py::test_owned_core_composition - AssertionErr...
+2026-12-12T18:18:36.1694024Z 1 failed in 30.70s
+2026-12-12T18:18:36.4391362Z WARNING: Localhost DNS (127.0.0.1) may fail in containers.
+2026-12-12T18:18:36.9314926Z {"loopback": "connected", "child_denials": {"ipv4": 101, "ipv6": 101, "dns": 101}}
+2026-12-12T18:19:49.3582817Z F..                                                                      [100%]
+2026-12-12T18:19:49.3583226Z =================================== FAILURES ===================================
+2026-12-12T18:19:49.3583621Z ___________________________ test_owned_core_ordinary ___________________________
+2026-12-12T18:19:49.3583886Z 
+2026-12-12T18:19:49.3584052Z request = <FixtureRequest for <Function test_owned_core_ordinary>>
+2026-12-12T18:19:49.3584499Z monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xff37a1015430>
+2026-12-12T18:19:49.3584973Z tmp_path = PosixPath('/tmp/native-tests-bi_l9acg/test_owned_core_ordinary0')
+2026-12-12T18:19:49.3585261Z 
+2026-12-12T18:19:49.3585422Z     def test_owned_core_ordinary(request, monkeypatch, tmp_path):
+2026-12-12T18:19:49.3585912Z         with tempfile.TemporaryDirectory(prefix="gh-claude-suite-", dir="/tmp") as directory:
+2026-12-12T18:19:49.3586583Z             report = exercise(
+2026-12-12T18:19:49.3586965Z                 request, monkeypatch, tmp_path / "claude-evidence", Path(directory) / "native"
+2026-12-12T18:19:49.3587346Z             )
+2026-12-12T18:19:49.3587558Z >       assert report["result"] == "passed", report
+2026-12-12T18:19:49.3588527Z E       AssertionError: {'scope': 'actual installed public Core; fresh one user turn/title auxiliary, cold resume/clear/finalization', 'audite...foreground_limit': 2, 'current_runtime_origin': '/workspace/works/.venv/lib/python3.12/site-packages/git_harness', ...}
+2026-12-12T18:19:49.3589502Z E       assert 'failed' == 'passed'
+2026-12-12T18:19:49.3589728Z E         
+2026-12-12T18:19:49.3589899Z E         - passed
+2026-12-12T18:19:49.3590080Z E         + failed
+2026-12-12T18:19:49.3590192Z 
+2026-12-12T18:19:49.3590352Z /workspace/works/tests/native/test_claude.py:18: AssertionError
+2026-12-12T18:19:49.3590750Z =========================== short test summary info ============================
+2026-12-12T18:19:49.3591234Z FAILED tests/native/test_claude.py::test_owned_core_ordinary - AssertionError...
+2026-12-12T18:19:49.3591641Z 1 failed, 2 passed in 71.98s (0:01:11)
+2026-12-12T18:19:49.6172023Z WARNING: Localhost DNS (127.0.0.1) may fail in containers.
+2026-12-12T18:19:50.1025392Z {"loopback": "connected", "child_denials": {"ipv4": 101, "ipv6": 101, "dns": 101}}
+2026-12-12T18:20:55.2574738Z ....                                                                     [100%]
+2026-12-12T18:20:55.2575110Z 4 passed in 64.72s (0:01:04)
+2026-12-12T18:20:55.5393540Z WARNING: Localhost DNS (127.0.0.1) may fail in containers.
+2026-12-12T18:20:56.0472904Z {"loopback": "connected", "child_denials": {"ipv4": 101, "ipv6": 101, "dns": 101}}
+2026-12-12T18:21:10.0999328Z .                                                                        [100%]
+2026-12-12T18:21:10.0999688Z 1 passed in 13.61s
+2026-12-12T18:21:10.3813578Z WARNING: Localhost DNS (127.0.0.1) may fail in containers.
+2026-12-12T18:21:10.8776406Z {"loopback": "connected", "child_denials": {"ipv4": 101, "ipv6": 101, "dns": 101}}
+2026-12-12T18:21:20.2366824Z FF                                                                       [100%]
+2026-12-12T18:21:20.2367326Z =================================== FAILURES ===================================
+2026-12-12T18:21:20.2367736Z __________________ test_existing_tui_core_and_completed_turns __________________
+2026-12-12T18:21:20.2368018Z 
+2026-12-12T18:21:20.2368240Z request = <FixtureRequest for <Function test_existing_tui_core_and_completed_turns>>
+2026-12-12T18:21:20.2368769Z tmp_path = PosixPath('/tmp/native-tests-shwu0apf/test_existing_tui_core_and_com0')
+2026-12-12T18:21:20.2369076Z 
+2026-12-12T18:21:20.2369249Z     def test_existing_tui_core_and_completed_turns(request, tmp_path):
+2026-12-12T18:21:20.2369736Z         result = exercise(request, tmp_path / "antigravity-evidence", checkpoint_only=True)
+2026-12-12T18:21:20.2370441Z >       assert result["result"] == "passed"
+2026-12-12T18:21:20.2370736Z E       AssertionError: assert 'failed' == 'passed'
+2026-12-12T18:21:20.2371006Z E         
+2026-12-12T18:21:20.2371186Z E         - passed
+2026-12-12T18:21:20.2371373Z E         + failed
+2026-12-12T18:21:20.2371483Z 
+2026-12-12T18:21:20.2371666Z /workspace/works/tests/native/test_antigravity.py:12: AssertionError
+2026-12-12T18:21:20.2372111Z ________________ test_existing_tui_native_delivery_and_triggers ________________
+2026-12-12T18:21:20.2372387Z 
+2026-12-12T18:21:20.2372619Z request = <FixtureRequest for <Function test_existing_tui_native_delivery_and_triggers>>
+2026-12-12T18:21:20.2373150Z tmp_path = PosixPath('/tmp/native-tests-shwu0apf/test_existing_tui_native_deliv0')
+2026-12-12T18:21:20.2373457Z 
+2026-12-12T18:21:20.2373633Z     def test_existing_tui_native_delivery_and_triggers(request, tmp_path):
+2026-12-12T18:21:20.2374110Z         result = exercise(request, tmp_path / "antigravity-delivery", delivery_only=True)
+2026-12-12T18:21:20.2374672Z >       assert result["result"] == "passed"
+2026-12-12T18:21:20.2375375Z E       AssertionError: assert 'failed' == 'passed'
+2026-12-12T18:21:20.2375642Z E         
+2026-12-12T18:21:20.2375819Z E         - passed
+2026-12-12T18:21:20.2376000Z E         + failed
+2026-12-12T18:21:20.2376108Z 
+2026-12-12T18:21:20.2376292Z /workspace/works/tests/native/test_antigravity.py:26: AssertionError
+2026-12-12T18:21:20.2376811Z =========================== short test summary info ============================
+2026-12-12T18:21:20.2377332Z FAILED tests/native/test_antigravity.py::test_existing_tui_core_and_completed_turns
+2026-12-12T18:21:20.2377873Z FAILED tests/native/test_antigravity.py::test_existing_tui_native_delivery_and_triggers
+2026-12-12T18:21:20.2378267Z 2 failed in 8.92s
+2026-12-12T18:21:20.5009326Z WARNING: Localhost DNS (127.0.0.1) may fail in containers.
+2026-12-12T18:21:20.9862297Z {"loopback": "connected", "child_denials": {"ipv4": 101, "ipv6": 101, "dns": 101}}
+2026-12-12T18:22:13.4760060Z .                                                                        [100%]
+2026-12-12T18:22:13.4760432Z 1 passed in 52.06s
+2026-12-12T18:22:13.6903419Z ##[error]Process completed with exit code 1.
+2026-12-12T18:22:13.7016950Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-12T18:22:13.7017422Z with:
+2026-12-12T18:22:13.7017615Z   name: native-acceptance-all-1
+2026-12-12T18:22:13.7017855Z   path: works/reports/*.json
+2026-12-12T18:22:13.7018077Z   if-no-files-found: warn
+2026-12-12T18:22:13.7018289Z   retention-days: 7
+2026-12-12T18:22:13.7018485Z   compression-level: 6
+2026-12-12T18:22:13.7018684Z   overwrite: false
+2026-12-12T18:22:13.7018882Z   include-hidden-files: false
+2026-12-12T18:22:13.7019105Z   archive: true
+2026-12-12T18:22:13.7019287Z env:
+2026-12-12T18:22:13.7019530Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-12T18:22:13.7019843Z   UV_PYTHON: 3.12
+2026-12-12T18:22:13.7020073Z   UV_CACHE_DIR: /home/runner/work/_temp/setup-uv-cache
+2026-12-12T18:22:13.7020365Z ##[endgroup]
+2026-12-12T18:22:13.8348906Z With the provided path, there will be 6 files uploaded
+2026-12-12T18:22:13.8349406Z Artifact name is valid!
+2026-12-12T18:22:13.8349699Z Root directory input is valid!
+2026-12-12T18:22:14.1142940Z Uploading artifact: native-acceptance-all-1.zip
+2026-12-12T18:22:14.1176518Z Beginning upload of artifact content to blob storage
+2026-12-12T18:22:14.3097039Z Uploaded bytes 6070
+2026-12-12T18:22:14.3509700Z Finished uploading artifact content to blob storage!
+2026-12-12T18:22:14.3510291Z SHA256 digest of uploaded artifact is 8d14b2e4ec2fcf5c0052ba336f82f897c2873a8f371d66d108be81e6c00992db
+2026-12-12T18:22:14.3510780Z Finalizing artifact upload
+2026-12-12T18:22:14.7806929Z Artifact native-acceptance-all-1 successfully finalized. Artifact ID 16631277574
+2026-12-12T18:22:14.7807640Z Artifact native-acceptance-all-1 has been successfully uploaded! Final size is 6070 bytes. Artifact ID is 16631277574
+2026-12-12T18:22:14.7811518Z Artifact download URL: https://github.com/neprel/git-harness/actions/runs/49008917279/artifacts/16631277574
+2026-12-12T18:22:14.8017570Z Post job cleanup.
+2026-12-12T18:22:14.8797330Z [command]/usr/bin/git version
+2026-12-12T18:22:14.8857164Z git version 2.56.1
+2026-12-12T18:22:14.8872967Z Temporarily overriding HOME='/home/runner/work/_temp/cff512de-87d6-453d-be7b-1d84fc21e630' before making global git config changes
+2026-12-12T18:22:14.8888206Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T18:22:14.8917555Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/git-harness/git-harness
+2026-12-12T18:22:14.8942687Z Removing SSH command configuration
+2026-12-12T18:22:14.8946664Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T18:22:14.8964263Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T18:22:14.9218470Z Removing HTTP extra header
+2026-12-12T18:22:14.9229286Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T18:22:14.9271434Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T18:22:14.9536827Z Removing includeIf entries pointing to credentials config files
+2026-12-12T18:22:14.9549251Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T18:22:14.9594404Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T18:22:15.0032877Z Cleaning up orphan processes

@@ -1,0 +1,47 @@
+diff --git a/works/tests/native/codex/capsule.py b/works/tests/native/codex/capsule.py
+index 49a6eabf..218d06b5 100644
+--- a/works/tests/native/codex/capsule.py
++++ b/works/tests/native/codex/capsule.py
+@@ -47,7 +47,7 @@ def exercise(request, monkeypatch, out, workspace_root):
+             "current Python package; installed-wheel provenance is a separate package gate"
+         ),
+         "audited_root_invocations": 0,
+-        "native_views_limit": 4,
++        "native_views_limit": 5,
+         "main_requests_limit": 6,
+         "auxiliary_title_limit": 6,
+         "HTTP_requests_limit": 12,
+@@ -284,11 +284,11 @@ def exercise(request, monkeypatch, out, workspace_root):
+                 report["controller"] = json.loads((out / "controller.json").read_text())
+                 assert result.returncode == 0 and report["controller"]["result"] == "passed"
+                 assert (
+-                    len(report["controller"]["views"]) == 4
++                    len(report["controller"]["views"]) == 5
+                     and not report["controller"]["forced_cleanup"]
+                     and not report["controller"]["remaining_known_native"]
+                 )
+-                assert [row["exit"] for row in report["controller"]["views"]] == [0, 5, 0, 0]
++                assert [row["exit"] for row in report["controller"]["views"]] == [0, 0, 5, 0, 0]
+                 assert len(state["main"]) == 6 and len(state["title"]) <= 6 and not state["unknown"]
+                 assert report["provider_requests"] == len(state["main"]) + len(state["title"]) <= 12
+                 assert len(http_attempts) <= 12
+@@ -364,4 +364,19 @@ def exercise(request, monkeypatch, out, workspace_root):
+         (out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
+     facts = record_failure(out, "codex", report)
+     assert report["result"] == "passed", json.dumps(facts)
++    if report.get("result") == "passed":
++        reopen = report["controller"]["zero_turn_same_target_reopen"]
++        observation = {
++            key: reopen[key]
++            for key in (
++                "source_absent",
++                "fresh_sid",
++                "new_owner",
++                "same_registration",
++                "no_inference",
++                "warning_recorded",
++            )
++        }
++        assert all(type(value) is bool for value in observation.values())
++        (out.parent / "native-observation.json").write_text(json.dumps(observation) + "\n")
+     return report

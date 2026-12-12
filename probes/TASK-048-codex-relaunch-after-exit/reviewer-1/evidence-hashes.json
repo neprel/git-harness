@@ -8,15 +8,19 @@
     "sha256": "8609189bf94e7975946a9b268a97dba33d916c935ae7f169600364cb8c042e8a"
   },
   "LOCAL-READINESS.md": {
-    "bytes": 4402,
-    "sha256": "80379ad12edd15e0002228b4a9e7c20ca59b15f6b9a6475cd27b8429abf62382"
+    "bytes": 7686,
+    "sha256": "c878c19f7b0f4f2968fc99d71925980b492d908ef2fe0d5dc2775d5f1bd5bfc4"
+  },
+  "capsule-correction-verification.json": {
+    "bytes": 995,
+    "sha256": "90db7eada03eca28aa03c5754e95b98df56d850ae5040f6bee3ba49152da69d7"
   },
   "clarification-verification.json": {
     "bytes": 1084,
     "sha256": "e69e35150363c1f488640c79d80d109010e103361c5046e1ee24008325b31b77"
   },
   "local-readiness-verification.json": {
-    "bytes": 2507,
-    "sha256": "25df6fcd89e50756720d71774da6617aadb2d6e1670d53b80dc6acba242d751c"
+    "bytes": 3047,
+    "sha256": "ea2e2a2f894efe791ad536b6649c5544f47931b21f39c330f48d23b234aebf37"
   }
 }

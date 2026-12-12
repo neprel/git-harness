@@ -1,0 +1,42 @@
+{
+  "probes/TASK-048-codex-relaunch-after-exit/DOCS-RESULTS.md": {
+    "bytes": 1947,
+    "sha256": "10da3c5cd33c45f19c5dc7562f7e5f9a12c6bdaa45ae355e7b8d9ee6c7f5c5ff"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/docs-artifacts.json": {
+    "bytes": 610,
+    "sha256": "ead2c4d08910240ffde11068e7b4ddf3d9fbf0914c1cad5ae190bc2c8421d31b"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/docs-build.log": {
+    "bytes": 183,
+    "sha256": "b121c02d0a62b01a8aa52f4c19ced226cdc3f81390086e1b73a0513bf303570e"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/docs-checks.json": {
+    "bytes": 591,
+    "sha256": "9e74da6f18912ab6f1ae278fdc9e7996a6e0b29a47a53b4b34367de5032664fd"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/docs-commit.log": {
+    "bytes": 114,
+    "sha256": "fb25f9e8672a38718ff338e75119f63991f15cd0f5fb824ec2d31cd97a182aac"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/docs-distribution.log": {
+    "bytes": 116,
+    "sha256": "52acbe5267bbf9f10555005313b3704d14d3f1631b058e8aec25a0a8b607fc1c"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/docs-preserved-artifacts.json": {
+    "bytes": 521,
+    "sha256": "aa49c8cad11026102f167620c20a6b62c3b2b1fb13d93848063935631ae4f9b1"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/docs-source-commit.json": {
+    "bytes": 564,
+    "sha256": "059a4d375b7e63817990dda27d06771a19d2465918fe4c133ef83fead73e9067"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/docs-source.json": {
+    "bytes": 52867,
+    "sha256": "e829233c0c83e0b5a6fece630abcae517abd36d536b9a9f87b68fbff5df3418f"
+  },
+  "probes/TASK-048-codex-relaunch-after-exit/docs-source.patch": {
+    "bytes": 2293,
+    "sha256": "666ebb9fec5f158649dfae07130c03256729abed60a10f29463c15c3795c13c6"
+  }
+}

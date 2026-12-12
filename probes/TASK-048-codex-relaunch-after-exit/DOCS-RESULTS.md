@@ -1,0 +1,9 @@
+# TASK-048 two-document release consistency
+
+After TASK049 source commit9620380298ac6aa00bbeef3381d54b4bc5e7ad32, only works/docs/cli.md and works/docs/history.md changed. Both describe the approved history-disabled Codex exception: positive native-source absence and verified inactive captured owner/writer allow a fresh empty SID at the same registration with a diagnostic warning. Saved sources resume and previously known missing/error/unknown cases remain protected. The history guide links to the existing run diagnostic path; no new policy or duplicated instructions.
+
+Exact440-file snapshot `33d9bee3e46d33b9137b8641549121d7a3d11f10530dba8ed4589ef30b92ce08` on base `9620380298ac6aa00bbeef3381d54b4bc5e7ad32`; source/patch retained. Runtime, fixtures, package version1.0.2, dependencies, CI/Release and LICENSE are unchanged. TASK049 actualNative3P and functional/unit source evidence retain their exact scopes; no functional suite was repeated for these two docs.
+
+uvbuild passed; existing verify_distribution passed29checks. All112 packaged runtime sources in both archives match disk; both updated docs match the sdist. Wheel stays325657B/SHA8a543a4cc5708e1380b626d5c30ebfef48f1ebfc10a7e6b9ad2e3fb5c304a868. Updated sdist336300B/SHAef94dbbff37c9ac664496d2a9fbe27d5336dffb717a12bf4180ddca7b3e2711e. Previous1.0.2pair preserved byte-for-byte under works/dist/task048-pre-docs-artifacts; see docs-preserved-artifacts.json.
+
+Index empty; exact two-doc source commit `095a7f56a6bca0b148ebb558827c3893eb9837db` on parent `9620380298ac6aa00bbeef3381d54b4bc5e7ad32` verified all440Git/disk hashes after commit. Window released empty; independent combined local readiness awaits manager coordination. See docs-source-commit.json. Only the two authorized docs were staged/committed; no push/CI/tag/publication, owner state/restart/installation or local Native action. Final exact-head hosted Native/CI and release build gates remain outstanding.

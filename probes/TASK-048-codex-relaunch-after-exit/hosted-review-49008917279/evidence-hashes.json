@@ -1,0 +1,234 @@
+{
+  "ASSESSMENT.md": {
+    "bytes": 4107,
+    "sha256": "b112a2c33831d00a7bb3c7d54cf416118e9a4c06b4b94a10aaa95c617ebfd4ec"
+  },
+  "artifact-downloads.json": {
+    "bytes": 2005,
+    "sha256": "79fbd49f44dc22c38f326e935acd56459924476a3805224e24d511f0e9b7e1f4"
+  },
+  "artifacts/native-acceptance-all-1/native-acceptance-antigravity.json": {
+    "bytes": 3997,
+    "sha256": "de91e06d7dd2cc4a88b4e74a61a82f8e0d6174a4563c47b7373623b6913a04fb"
+  },
+  "artifacts/native-acceptance-all-1/native-acceptance-claude.json": {
+    "bytes": 1154,
+    "sha256": "6c46a477d72ed9c4789273e3f03e66a7b1589426aaf12f68b2efa821d8fdcc06"
+  },
+  "artifacts/native-acceptance-all-1/native-acceptance-codex.json": {
+    "bytes": 1768,
+    "sha256": "c739dd2d1bbb25bdbff9461d28f0b9564fdc62bfcf17e5641ca7112b62d5bd2f"
+  },
+  "artifacts/native-acceptance-all-1/native-acceptance-cycle.json": {
+    "bytes": 27763,
+    "sha256": "711e790492ad8139272e2da488a80b75c9bf645adea510b1939211bf7578ef4c"
+  },
+  "artifacts/native-acceptance-all-1/native-acceptance-opencode.json": {
+    "bytes": 828,
+    "sha256": "43696cd95f35718b3c2a82244ff6e6ff8fce347cd2d2a242b002246e69b6da7f"
+  },
+  "artifacts/native-acceptance-all-1/native-acceptance-pi.json": {
+    "bytes": 859,
+    "sha256": "a4807a1e3add1861aa94278fd017a0900a9bccccc6749abb348bf189cbca92d6"
+  },
+  "artifacts/native-claude-1/native-foundation.json": {
+    "bytes": 850,
+    "sha256": "8a0331304d054fe801713398fa8dccfe47a7ca500d2238328a3d2d7529768e8a"
+  },
+  "artifacts/native-codex-1/native-foundation.json": {
+    "bytes": 825,
+    "sha256": "9e6f79e446bf2772d9fb58db04bd492db636d5a931e629f10d3e598f15d80275"
+  },
+  "artifacts/native-opencode-1/native-foundation.json": {
+    "bytes": 824,
+    "sha256": "fd4bf3c5bbc58f39df00cda0d527e4fd247a7ffe29ec3e8e0e5f8183a3cb15bf"
+  },
+  "artifacts/native-pi-1/native-foundation.json": {
+    "bytes": 857,
+    "sha256": "948fc87d0d5eed1dc9d1d0327d92a90c7621f9622f3cdb078d38c07c686f14a4"
+  },
+  "artifacts/portable-macos-15-intel-3.11-1/portable.json": {
+    "bytes": 163,
+    "sha256": "fa979c4809bfa0554e9ef3c8cebdc71413d0cb665160730aac6812701e955e37"
+  },
+  "artifacts/portable-ubuntu-latest-3.11-1/portable.json": {
+    "bytes": 164,
+    "sha256": "c8d6b81d1157e3fdc74a6bfeb16bb81a3f4c7b72b5d94fd8d0d695b63511e175"
+  },
+  "artifacts/portable-ubuntu-latest-3.12-1/portable.json": {
+    "bytes": 164,
+    "sha256": "c8d6b81d1157e3fdc74a6bfeb16bb81a3f4c7b72b5d94fd8d0d695b63511e175"
+  },
+  "artifacts/portable-ubuntu-latest-3.13-1/portable.json": {
+    "bytes": 164,
+    "sha256": "8735d0c917abf000ddce4526c313b8b7fd044b5a6e393e065d43e17ba7ce072c"
+  },
+  "environment-comparison.json": {
+    "bytes": 8653,
+    "sha256": "5b46966af6ee43d971d1847ad74e4d780aaa8fdda3a911aa1565f2dba4d67d15"
+  },
+  "failure-disposition.json": {
+    "bytes": 6348,
+    "sha256": "ac38809c81e203c4cacd65a272a786e3320e3f36977d970ac4183f51977918b8"
+  },
+  "final-annotations.json": {
+    "bytes": 8305,
+    "sha256": "302d9208883a5e99c035f0444a54ea1e25a2a8cd472c6a7123857355b4da828f"
+  },
+  "final-artifacts-all.json": {
+    "bytes": 7667,
+    "sha256": "b80826827b4c227d04cfe8f86f9c4e662b847181774155a781c42319b8ee5e55"
+  },
+  "final-artifacts.json": {
+    "bytes": 7647,
+    "sha256": "702297ce7fcc0b7c13e8b626f34746ea7fded8b7465b8af2a5b734f745518a39"
+  },
+  "final-evidence.json": {
+    "bytes": 22522,
+    "sha256": "87a4619171546fef9dd1e834fa74bcacec3fefea1392ad73f81303d465547449"
+  },
+  "final-jobs.json": {
+    "bytes": 51338,
+    "sha256": "a8ee0baa49ec172ad5b007208b319241372ddee4f69fe792c36d2528b802603c"
+  },
+  "final-run.json": {
+    "bytes": 13274,
+    "sha256": "bcffc81f8b028289298a064f23c6a124a3843769330b5670e3f2cd193329ce4a"
+  },
+  "final-source-verification.json": {
+    "bytes": 788,
+    "sha256": "b70b5f1b1bfd2886e06408d09a2db6bd20d42ae08a58d2b78b34eb6417d287e8"
+  },
+  "harvest.py": {
+    "bytes": 6793,
+    "sha256": "a2fb2862c31207bb662e6380b6e3a8c8fbe41c8966769c2977216e8b1a72fff9"
+  },
+  "initial-run.json": {
+    "bytes": 11918,
+    "sha256": "d558ca498644cd7aaefa244ccace9ebe7782e5e74183fe3e4efa18f2480290aa"
+  },
+  "linux-cycle-diagnostics.log": {
+    "bytes": 24276,
+    "sha256": "20ea1b2b2cff1079de6efcfae037e092e9cce567b6534dd41f83de980e95bc25"
+  },
+  "linux-cycle-distinct-lines.json": {
+    "bytes": 3382,
+    "sha256": "2ca8f75311e4c08e42411f03792dfeda9e81fe173100c01d43864083befabd7a"
+  },
+  "manager-before-cancel.json": {
+    "bytes": 40247,
+    "sha256": "ad106f405c50f0c7e36d1fb8ae83acb65bcea376806c997a1fb5aa2dfcd9d720"
+  },
+  "observer.json": {
+    "bytes": 505,
+    "sha256": "15252a3fabf735e113d42b19e97b78e1e3eeddb0ecf7480dbb3c1dab967d0429"
+  },
+  "official-logs/0_Native versions claude.txt": {
+    "bytes": 54669,
+    "sha256": "2cf7510fb02d08225e8b09216dfccdc7b2d1f23dc970507249263550b6e3fa62"
+  },
+  "official-logs/10_Native versions pi.txt": {
+    "bytes": 53770,
+    "sha256": "1c98d4f88db708b3016c17e7b2452e996fa39fb463fd7d7b059891c90cf8d599"
+  },
+  "official-logs/11_Native versions codex.txt": {
+    "bytes": 53231,
+    "sha256": "fed66dceecf10daaf69befe4974418a1a554f7ea839fa34ec254c4ebd59a4259"
+  },
+  "official-logs/12_Native Linux all five and one shared cycle.txt": {
+    "bytes": 92061,
+    "sha256": "7065954c726ed0a5a6c0efd210fccba4fc72646d07f2fafa03af5bc6bd7870aa"
+  },
+  "official-logs/1_Portable ubuntu-latest Python 3.13.txt": {
+    "bytes": 119091,
+    "sha256": "5a13706b29eb2e71cb50fb0156642f9104050e09c92718256ae6fce030534fbb"
+  },
+  "official-logs/2_Native versions opencode.txt": {
+    "bytes": 51876,
+    "sha256": "1ffb7b0b76797f231d326336f0eec1e92b32cc56f8b1bf545c204806f4326d7b"
+  },
+  "official-logs/3_Portable macos-15-intel Python 3.11.txt": {
+    "bytes": 77502,
+    "sha256": "7a6217effa14cd6681134e07f098e6da7a817d716c323a065371eadabb6fe9e7"
+  },
+  "official-logs/4_Portable macos-15-intel Python 3.12.txt": {
+    "bytes": 54547,
+    "sha256": "37c45848234457f896392da6dfad8066806fa219a0dc15f1f8bb98111c67cf2e"
+  },
+  "official-logs/5_Portable ubuntu-latest Python 3.11.txt": {
+    "bytes": 73729,
+    "sha256": "01e7fa4e946615b3e80c11841813e64b9513281c647bd2383da6ed5cb0d5305d"
+  },
+  "official-logs/6_Native macOS all five and one shared cycle.txt": {
+    "bytes": 34177,
+    "sha256": "c2bcd289b6f18d89833258524b3ca044e0b90e3ec02d319372194ef4f5998310"
+  },
+  "official-logs/7_Workflow lint.txt": {
+    "bytes": 24388,
+    "sha256": "6a3cdf8b24c33fb288ad863f4f571fdf92e4a1a1885c58d696ce05681027f24d"
+  },
+  "official-logs/8_Portable macos-15-intel Python 3.13.txt": {
+    "bytes": 57613,
+    "sha256": "7ddbbb2e63690d64bd3c80f2364287923915bcb4526dc303c1cd652112ce7476"
+  },
+  "official-logs/9_Portable ubuntu-latest Python 3.12.txt": {
+    "bytes": 74740,
+    "sha256": "551345b77178ce1a5cb2db15ab68095f22f9cea48b2838118c3d05f7c94f75d3"
+  },
+  "original-artifacts/native-acceptance-all-1.zip": {
+    "bytes": 6070,
+    "sha256": "8d14b2e4ec2fcf5c0052ba336f82f897c2873a8f371d66d108be81e6c00992db"
+  },
+  "original-artifacts/native-claude-1.zip": {
+    "bytes": 612,
+    "sha256": "079f7cf2cd487680d321a15028b4229c6e5bf4274023fa6040be241949be22d5"
+  },
+  "original-artifacts/native-codex-1.zip": {
+    "bytes": 602,
+    "sha256": "438b22f9c67c92ee0f2b53e61829c5205747a3f449d9d6f0ee2b7259397680e4"
+  },
+  "original-artifacts/native-opencode-1.zip": {
+    "bytes": 601,
+    "sha256": "40d11f885e6533139f42f2ad084ed10a50a2abdb14ea239c0d4139f462aa344f"
+  },
+  "original-artifacts/native-pi-1.zip": {
+    "bytes": 616,
+    "sha256": "76ed321f03367885e18a3a1df3f86f9de45890616bc6fe55199de3f44baca785"
+  },
+  "original-artifacts/portable-macos-15-intel-3.11-1.zip": {
+    "bytes": 264,
+    "sha256": "47271b923a6295c77e34acc9afe5faee4dc1b215c275848d80cd690b07a49e8b"
+  },
+  "original-artifacts/portable-ubuntu-latest-3.11-1.zip": {
+    "bytes": 266,
+    "sha256": "ef761923af678f39d611ef456714d16a01d095b33896e31d24742f2c15dfe14b"
+  },
+  "original-artifacts/portable-ubuntu-latest-3.12-1.zip": {
+    "bytes": 266,
+    "sha256": "80c6e448577018edb3976685ff879ae265022f8e313074ad88160df797d846d5"
+  },
+  "original-artifacts/portable-ubuntu-latest-3.13-1.zip": {
+    "bytes": 266,
+    "sha256": "74e4fabf6708dd92c03662ed5acff8d65c2f7ca87a049f12d244167fd0b289eb"
+  },
+  "partial-artifact-downloads.json": {
+    "bytes": 3,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "pre-supersession-jobs.json": {
+    "bytes": 35003,
+    "sha256": "9ec3d7a1cb0641f75f2f3f5cfad50ca859fc06489356a0bf61ae7295c8d386ac"
+  },
+  "pre-supersession-run.json": {
+    "bytes": 11918,
+    "sha256": "8149aaf846cc86be0f321caa37e62fd8981582642586bcceadd3322ad6a1d5f9"
+  },
+  "prior-evidence-preservation.json": {
+    "bytes": 715,
+    "sha256": "3326517f418d1c6d019cdfc74dd2a7dd07489a366a2b6024b5373b29a032f987"
+  },
+  "source-verification.json": {
+    "bytes": 269,
+    "sha256": "ec3f39ed66d75611ad6c6a02610ff51dbe63ab013f34e78c27b3cea46ada8728"
+  }
+}

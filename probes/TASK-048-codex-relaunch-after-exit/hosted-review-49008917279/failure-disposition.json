@@ -1,0 +1,181 @@
+{
+  "run_id": 49008917279,
+  "actual_final": "completed/cancelled8P1F4cancel",
+  "actual_linux_failures": {
+    "codex": {
+      "tests": 1,
+      "failures": 1,
+      "failure_facts": [
+        {
+          "case": "codex",
+          "error_type": "AssertionError",
+          "frames": [
+            {
+              "file": "capsule.py",
+              "line": 287,
+              "function": "exercise"
+            }
+          ],
+          "stage": null,
+          "error_line": null,
+          "controller_exit": null,
+          "audited_exit": null,
+          "closing_worker": {
+            "pid": 386,
+            "alive": true,
+            "birth_matches": true,
+            "status": "running"
+          },
+          "observation": {
+            "core_exit": 0,
+            "helper_pid": 307,
+            "native_owner_pid": 309,
+            "worker_label_matches_view": true,
+            "owner_stop_warning": false,
+            "final_sync_warning": false,
+            "shutdown_uncertain_warning": false,
+            "worker_record_present": false,
+            "worker_record_running": false,
+            "worker_proof_present": false,
+            "worker_ended_after_root_exit": true,
+            "post_failure_wait_milliseconds": 66
+          }
+        }
+      ]
+    },
+    "claude": {
+      "tests": 3,
+      "failures": 1,
+      "failure_facts": [
+        {
+          "case": "claude-ordinary",
+          "error_type": "AssertionError",
+          "frames": [],
+          "stage": null,
+          "error_line": 92,
+          "controller_exit": null,
+          "audited_exit": 1,
+          "error_file": "offline_provider.py",
+          "closing_worker": {},
+          "observation": {}
+        }
+      ]
+    },
+    "antigravity": {
+      "tests": 2,
+      "failures": 2,
+      "failure_facts": [
+        {
+          "case": "antigravity-checkpoint",
+          "error_type": "AssertionError",
+          "frames": [],
+          "stage": "seed-primary",
+          "error_line": 765,
+          "controller_exit": 1,
+          "audited_exit": null,
+          "error_file": "controller.py",
+          "closing_worker": {},
+          "observation": {
+            "setup_ms": 1485,
+            "active_ms": 1183,
+            "provider_main": 0,
+            "provider_aux": 0,
+            "provider_responses_written": 0,
+            "provider_response_write_errors": 0,
+            "provider_refused_count": 1,
+            "refusal_route": 4,
+            "refusal_guard": 6,
+            "refusal_bytes": 847,
+            "refusal_main": 0,
+            "refusal_aux": 0,
+            "refusal_allowed": 0,
+            "refusal_limit": 4,
+            "registration_present": false,
+            "probe_observed": false,
+            "native_available": false,
+            "native_unknown": true,
+            "native_idle": false,
+            "native_busy": false,
+            "history_read_error": 0,
+            "history_read_calls": 0,
+            "history_read_result": 0,
+            "native_exited": false,
+            "callback_count": 0,
+            "callback_failed_count": 0,
+            "callback_stage": 0,
+            "callback_error": 0,
+            "callback_site": 0,
+            "idle_reply": false,
+            "core_events": 0,
+            "status_errors": 0,
+            "checkpoint_errors": 0,
+            "provider_main_after_cleanup": 1,
+            "provider_aux_after_cleanup": 0
+          }
+        },
+        {
+          "case": "antigravity-delivery",
+          "error_type": "AssertionError",
+          "frames": [],
+          "stage": "seed-primary",
+          "error_line": 765,
+          "controller_exit": 1,
+          "audited_exit": null,
+          "error_file": "controller.py",
+          "closing_worker": {},
+          "observation": {
+            "setup_ms": 1446,
+            "active_ms": 1384,
+            "provider_main": 0,
+            "provider_aux": 0,
+            "provider_responses_written": 0,
+            "provider_response_write_errors": 0,
+            "provider_refused_count": 1,
+            "refusal_route": 4,
+            "refusal_guard": 6,
+            "refusal_bytes": 847,
+            "refusal_main": 0,
+            "refusal_aux": 0,
+            "refusal_allowed": 0,
+            "refusal_limit": 5,
+            "registration_present": false,
+            "probe_observed": false,
+            "native_available": false,
+            "native_unknown": true,
+            "native_idle": false,
+            "native_busy": false,
+            "history_read_error": 0,
+            "history_read_calls": 0,
+            "history_read_result": 0,
+            "native_exited": false,
+            "provider_watch_response_written": false,
+            "watcher_started": false,
+            "timer_started": false,
+            "timer_log_seen": false,
+            "worker_records": 0,
+            "worker_running": 0,
+            "native_step_read_failed": true,
+            "callback_count": 1,
+            "callback_failed_count": 0,
+            "callback_stage": 2,
+            "callback_error": 0,
+            "callback_site": 0,
+            "idle_reply": false,
+            "core_events": 0,
+            "status_errors": 0,
+            "checkpoint_errors": 0,
+            "provider_main_after_cleanup": 1,
+            "provider_aux_after_cleanup": 0
+          }
+        }
+      ]
+    }
+  },
+  "mapped_causes": {
+    "codex": "Original log exact capsule.py287 four-view assertion. Known R1 corrected separately in e63878bc; old run unchanged.",
+    "claude": "offline_provider.py92 assert_clean: unexpected provider request(s). Exact request/rejection detail not exported; no timeout or product-regression attribution.",
+    "antigravity": "Both stage seed-primary/controller.py765 refuse flag; route4/guard6 maps unrecognized route. Exact request path/hash not exported;847B alone is not route identity."
+  },
+  "codex_controller_scope": "Capsule reached line287 after asserting controller return0/resultpassed; exact controller includes zero-turn branch assertions. Actual absence/fresh vs persisted/resume branch not exported in old sanitized report. Whole Codex test fails, not a passing required gate.",
+  "release_gate": "BLOCKED. Corrected source needs all13 current required CI jobs, complete Native bothOS and all reports. Other failures need separate diagnosis, not assumed fixed by capsule."
+}

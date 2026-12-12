@@ -1,0 +1,21 @@
+{
+  "source_commit": "e63878bc1f2918fe7173c3f566eae373fcf00e5e",
+  "image_id": "sha256:9856721c7f47807f1941086d66528d9eff2355a6071d7c7e262aa78cf0ea55b1",
+  "platform": "linux/arm64",
+  "tooling": "Existing Dockerfile.foundation, uv0.13.0, locked dependencies, Node22.19.0, latest official integrity-verified clients. No Native executed during network-enabled provisioning.",
+  "diagnostic_copy": "Temporary tracked-source archive with bounded reject observers; original source/observers/private-native-data retained locally, no private context path/body/auth in this metadata.",
+  "changed_private_copy_files": [
+    {
+      "path": "tests/support/offline_provider.py",
+      "before": "feec3bd2d16ac79c23b2076e1585d1b6c5d9cc5cb0a3b0e55b344bf7022062a4",
+      "after": "394c08c55041aebaab245d6cf29aceb453e728b6239132fc286ed0564a631e2b"
+    },
+    {
+      "path": "tests/native/antigravity/protocol.py",
+      "before": "73e7bbc2f01f352ae7bba097885c6c138e035963e955dbffac4ae45865e361b1",
+      "after": "14bf0a37627432817bb9b9cd09dd5fa8429c82ce3ceb93a99bf6ed6d11b5f2d9"
+    }
+  ],
+  "validation": "Exact PROJECT fixtures and original offline_provider restored for successful final Native cases. See native-command-receipts.json.",
+  "project_runtime_edits": false
+}

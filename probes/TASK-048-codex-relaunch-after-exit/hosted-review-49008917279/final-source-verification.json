@@ -1,0 +1,18 @@
+{
+  "head": "b02b6a7adb00ea3650edad03bc2b4e7f8d972202",
+  "source": "08ecc2e26191d6fd6796ef5bd8c893603021941f",
+  "manifest": "51e8c7602d234da60b8551acffefb256b7c1d5c5ac752913bc8f666a4244d67f",
+  "all440_git_job_match": true,
+  "all440_disk_match": false,
+  "authorized_TEST_R1_disk_delta": {
+    "works/tests/native/codex/capsule.py": {
+      "old_job_sha256": "2c060ae493d446d3d3302f928a00f56eaaf9be8f4c13e6202f088ed023b30c09",
+      "current_sha256": "39a5cd46e7cd48887c1f744570d4aea9ccae258d06b14a9d59360c5ac7b1f1ee",
+      "authority": "Manager-authorized R1 one-capsule TEST correction exact e63878bc; original job source unchanged"
+    }
+  },
+  "index_empty": true,
+  "index_paths_observed_read_only": [],
+  "license_release_preserved": true,
+  "old045_evidence_unchanged": true
+}

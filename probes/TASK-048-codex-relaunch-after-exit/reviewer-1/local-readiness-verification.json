@@ -61,11 +61,20 @@
   ],
   "evidence_inventory_mismatches": [],
   "license_index_prior_dist_preserved": true,
-  "verdict": "LOCAL_READINESS_PASS_PENDING_HOSTED_NATIVE",
+  "verdict": "LOCAL_READINESS_RETURNED_NATIVE_CAPSULE_CONSUMER",
   "native_status": "New Native B scenario authored/not executed; both OS hosted CI mandatory; task remains WORK",
   "resolved_fixture_observation": {
     "disposition": "NO_CHANGE_NEEDED",
     "reason": "controller cold_b comes from session.native_session reconstruction; constructor omits history_path and retained context schema excludes it; persisted source is resolved later through exact index",
     "evidence": "works/src/git_harness/session.py:183, native_session return + _native_contexts schema; NativeSession.history_path default None"
+  },
+  "prior_verdict": "LOCAL_READINESS_PASS_PENDING_HOSTED_NATIVE",
+  "finding": {
+    "id": "R1",
+    "path": "works/tests/native/codex/capsule.py",
+    "line": 287,
+    "description": "Consumer asserts4 views and exits[0,5,0,0], whereas changed controller asserts5 with additional normal Bclose; must retain exact expected5/exits[0,0,5,0,0] and existing cleanup/request oracles",
+    "status": "Confirmed by exact-source inspection; hosted execution pending",
+    "scope": "TEST-only integration defect; no product failure claim"
   }
 }

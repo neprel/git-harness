@@ -1,0 +1,15 @@
+{
+  "commit": "9620380298ac6aa00bbeef3381d54b4bc5e7ad32",
+  "parent": "e63878bc1f2918fe7173c3f566eae373fcf00e5e",
+  "changed_paths": [
+    "works/tests/native/antigravity/protocol.py",
+    "works/tests/native/claude/capsule.py",
+    "works/tests/unit/test_antigravity_acceptance_protocol.py",
+    "works/tests/unit/test_claude_native_context.py"
+  ],
+  "verified_git_and_disk_files": 440,
+  "manifest_sha256": "0193ad16713d90e7d8ae08081c7e5e81579fe7cadde9bbeb515bde2d1bd5df50",
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index_empty": true,
+  "scope": "Exact four fixture/unit source window only. No metadata/owner/runtime/version/workflow staged. No push/CI/publication."
+}

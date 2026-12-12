@@ -1,0 +1,44 @@
+[
+  {
+    "name": "gh-task049-claude",
+    "Status": "exited",
+    "ExitCode": 1,
+    "StartedAt": "2026-12-12T18:34:51.718573257Z",
+    "FinishedAt": "2026-12-12T18:34:53.703854011Z"
+  },
+  {
+    "name": "gh-task049-claude-ordinary",
+    "Status": "exited",
+    "ExitCode": 1,
+    "StartedAt": "2026-12-12T18:42:39.256351855Z",
+    "FinishedAt": "2026-12-12T18:43:01.239749679Z"
+  },
+  {
+    "name": "gh-task049-antigravity-existing",
+    "Status": "exited",
+    "ExitCode": 1,
+    "StartedAt": "2026-12-12T18:42:39.254116334Z",
+    "FinishedAt": "2026-12-12T18:42:49.518697233Z"
+  },
+  {
+    "name": "gh-task049-claude-classifier",
+    "Status": "exited",
+    "ExitCode": 1,
+    "StartedAt": "2026-12-12T18:44:33.187686246Z",
+    "FinishedAt": "2026-12-12T18:44:52.706552774Z"
+  },
+  {
+    "name": "gh-task049-claude-final-predicate",
+    "Status": "exited",
+    "ExitCode": 1,
+    "StartedAt": "2026-12-12T18:48:27.22686942Z",
+    "FinishedAt": "2026-12-12T18:48:46.844171864Z"
+  },
+  {
+    "name": "gh-task049-antigravity-integrity",
+    "Status": "exited",
+    "ExitCode": 1,
+    "StartedAt": "2026-12-12T18:48:27.228452239Z",
+    "FinishedAt": "2026-12-12T18:48:31.833041693Z"
+  }
+]

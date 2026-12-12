@@ -1,0 +1,14 @@
+{
+  "run_id": 49008917279,
+  "attempt": 1,
+  "head": "b02b6a7adb00ea3650edad03bc2b4e7f8d972202",
+  "source": "08ecc2e26191d6fd6796ef5bd8c893603021941f",
+  "session_id": 24802,
+  "command": "gh run watch 49008917279 --exit-status",
+  "state": "closed",
+  "sole_observer": true,
+  "log": "watch.log",
+  "exit_code": 1,
+  "final_api": "completed/cancelled;8success1failure4cancelled",
+  "cancellation_scope": "Manager cancellation of superseded known-wrong Native capsule consumer; not duration inference"
+}

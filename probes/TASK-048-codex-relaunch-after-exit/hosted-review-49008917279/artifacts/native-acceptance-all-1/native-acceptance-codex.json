@@ -1,0 +1,64 @@
+{
+  "tests": 1,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "failure_facts": [
+    {
+      "case": "codex",
+      "error_type": "AssertionError",
+      "frames": [
+        {
+          "file": "capsule.py",
+          "line": 287,
+          "function": "exercise"
+        }
+      ],
+      "stage": null,
+      "error_line": null,
+      "controller_exit": null,
+      "audited_exit": null,
+      "closing_worker": {
+        "pid": 386,
+        "alive": true,
+        "birth_matches": true,
+        "status": "running"
+      },
+      "observation": {
+        "core_exit": 0,
+        "helper_pid": 307,
+        "native_owner_pid": 309,
+        "worker_label_matches_view": true,
+        "owner_stop_warning": false,
+        "final_sync_warning": false,
+        "shutdown_uncertain_warning": false,
+        "worker_record_present": false,
+        "worker_record_running": false,
+        "worker_proof_present": false,
+        "worker_ended_after_root_exit": true,
+        "post_failure_wait_milliseconds": 66
+      }
+    }
+  ],
+  "observations": [],
+  "client": "codex",
+  "suite": "acceptance",
+  "exit": 1,
+  "platform": "linux",
+  "architecture": "aarch64",
+  "os_release": "7.0.0-1020-azure",
+  "pin": {
+    "version": "0.177.3",
+    "sha256": "84ca8a7c07da3efff57c517d4e7936b73c6297d6be744c2281acebcd48de82f8",
+    "lock_sha256": "66aed60ac12ab0638181083476b6770fdbab71d1936c3d234fdb7b7df6168f3d",
+    "source": "https://registry.npmjs.org/@openai/codex",
+    "package": "@openai/codex",
+    "platform": "linux",
+    "architecture": "aarch64"
+  },
+  "node": {
+    "version": "22.19.0",
+    "sha256": "79e8b4bcffeb26e6062a162c80125ea725ad1500f72c97f134a453ec557be32f",
+    "archive_sha256": "0b2d9f564b6594222a62c82e1df2efe119dd4a4aff29644f4dd325bf360b6bcc"
+  }
+}

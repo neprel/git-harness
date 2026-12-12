@@ -1,0 +1,30 @@
+{
+  "old_ci": 49008917279,
+  "historical_limit": "Original old exact inner request/path was unexported; preserved old reports are unchanged. These are local same-pin actual observations, not retroactive raw evidence.",
+  "source_base": "e63878bc1f2918fe7173c3f566eae373fcf00e5e",
+  "diagnostic_client_pins": {
+    "claude": "2.1.346",
+    "antigravity": "1.5.30"
+  },
+  "claude": {
+    "method": "POST",
+    "path": "/v1/messages",
+    "first_refusal": "unknown_fixed_request_shape",
+    "classified_operation": "known title",
+    "semantic_delta": "Exact known tools-used summary prefix+one newline, title-only fixed payload newline\u2192space; original session-edge newlines/suffix retained.",
+    "later_refusal": "request_limit on known title replay after gate release",
+    "response_mismatch": "Exact required title JSONschema requested, plain text returned; resolved by fixed JSON reply under unchanged oneTitle/oneMain/total2.",
+    "final_observed": "one Title/one Main,provider_requests2,rejections[],normalfresh/resume0,noforcedcleanup"
+  },
+  "antigravity": {
+    "method": "POST",
+    "path": "/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent",
+    "reason": "route, context or response budget refused",
+    "aux_length847_match": true,
+    "original_aux_hash_match": true,
+    "correction": "Same known auxiliary operation with valid model-name component; no alias/version registry or hash/quota loosening.",
+    "final_observed": "Both existing cases pass."
+  },
+  "privacy": "Only fixed codes, necessary public routes, booleans, minimal synthetic title template/schema evidence. Raw requests/auth/native homes/transcripts/private source copies remain local and excluded.",
+  "source_edits": "Four fixture/unit paths only; no product/dependency/workflow/version/owner state changes."
+}

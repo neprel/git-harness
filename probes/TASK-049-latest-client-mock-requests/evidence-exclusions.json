@@ -1,0 +1,16 @@
+{
+  "scope": "Exact bounded final safe whitelist only; do not stage whole probe tree.",
+  "excluded_local_files": 36,
+  "excluded_local_bytes": 91208,
+  "excluded_groups": [
+    "Duplicate acquisition/build logs",
+    "Private Docker/container overlays/context paths and intermediate diagnostics",
+    "Earlier fixture setup/candidate failure logs retained locally; final summaries qualify failures",
+    "Larger native prompt/response intermediate projection; no raw request data or Native homes/auth/transcripts in packet",
+    "All private gitarchive/source context/native state/request bodies remain outside selected inventory or in stopped Docker containers, never stage"
+  ],
+  "preserved_locally": true,
+  "original_context_and_proposal_history_preserved_locally": true,
+  "old_CI_originals_unchanged": true,
+  "inventory_self_reference_excluded": true
+}

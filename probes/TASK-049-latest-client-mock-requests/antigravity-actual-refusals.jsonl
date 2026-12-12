@@ -1,0 +1,2 @@
+{"method": "POST", "path": "/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent", "reason": "route, context or response budget refused"}
+{"method": "POST", "path": "/v1beta/models/gemini-3.1-flash-lite:streamGenerateContent", "reason": "route, context or response budget refused"}

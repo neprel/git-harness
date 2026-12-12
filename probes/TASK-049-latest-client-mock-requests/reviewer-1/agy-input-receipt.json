@@ -1,0 +1,17 @@
+{
+  "file": "probes/TASK-049-latest-client-mock-requests/antigravity-actual-refusals.jsonl",
+  "sha256": "52e849018b23045196f06fce7732913a060f31f5f694f30def621e9846242097",
+  "rows": 2,
+  "only_fields": [
+    "method",
+    "path",
+    "reason"
+  ],
+  "verdict": "EXACT_ROUTE_AND_EXISTING_AUX_INTEGRITY_CONFIRMED; BOUNDED_SAME_PROTOCOL_TEMPLATE_DISPOSITION_PASS_PENDING_EXACT_SOURCE",
+  "integrity_receipt": {
+    "file": "probes/TASK-049-latest-client-mock-requests/antigravity-integrity-facts.jsonl",
+    "sha256": "346d0bdb484f04ee930f0cff5e782ac2377ac8f2fffed13baf48c113358d3263",
+    "aux_length_match": true,
+    "aux_hash_match": true
+  }
+}

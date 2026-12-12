@@ -1,0 +1,57 @@
+{
+  "fixture_commit": "9620380298ac6aa00bbeef3381d54b4bc5e7ad32",
+  "fixture_manifest": "0193ad16713d90e7d8ae08081c7e5e81579fe7cadde9bbeb515bde2d1bd5df50",
+  "fixture_git440_match": true,
+  "combined_docs_commit": "095a7f56a6bca0b148ebb558827c3893eb9837db",
+  "combined_manifest": "33d9bee3e46d33b9137b8641549121d7a3d11f10530dba8ed4589ef30b92ce08",
+  "combined_git440_match": true,
+  "only_docs_delta_from_fixture": [
+    "works/docs/cli.md",
+    "works/docs/history.md"
+  ],
+  "original_focused_xml": {
+    "tests": 162,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "safe_evidence_inventory_files": 26,
+  "inventory_mismatches": [],
+  "docs_artifacts": {
+    "source_manifest": "33d9bee3e46d33b9137b8641549121d7a3d11f10530dba8ed4589ef30b92ce08",
+    "version": "1.0.2",
+    "wheel_unchanged": true,
+    "packaged_runtime_sources_verified": 112,
+    "both_updated_docs_match_sdist": true,
+    "artifacts": {
+      "works/dist/git_harness-1.0.2-py3-none-any.whl": {
+        "bytes": 325657,
+        "sha256": "8a543a4cc5708e1380b626d5c30ebfef48f1ebfc10a7e6b9ad2e3fb5c304a868"
+      },
+      "works/dist/git_harness-1.0.2.tar.gz": {
+        "bytes": 336300,
+        "sha256": "ef94dbbff37c9ac664496d2a9fbe27d5336dffb717a12bf4180ddca7b3e2711e"
+      }
+    },
+    "historical_pair_preserved": true
+  },
+  "docs_semantics": "Matches owner-approved ordinary history-disabled Codex source-absence/inactive owner+writer exception, diagnostic warning/samefile/persisted/error guards; historyenabled nofresh unchanged",
+  "verdict": "COMBINED_LOCAL_READINESS_PASS_PENDING_HOSTED_CI",
+  "finding": "additionalProperties numeric0 accepted by Python dict equality; one isolated helper control reproduced, manager/developer notified. No Native/full repeat.",
+  "prior_pending_finding": "R1 Python numeric0==False schema type edge",
+  "final_combined_commit": "38064e60085e2591973be25a72e6bf1a14b91094",
+  "final_manifest": "d165cf98606af7d6b67a23ac1c0415718804c06c3cd0d1600f7590dde5fb4c50",
+  "all440_final_git_disk_match": true,
+  "r1_exact_delta": [
+    "works/tests/native/claude/capsule.py",
+    "works/tests/unit/test_claude_native_context.py"
+  ],
+  "r1_original_xml": {
+    "tests": 39,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "reviewer_control": "schema-zero-control.json: rejectedTrue/PASS",
+  "limitation": "Original162 focused and3 Linux Native proofs keep exact pre-negative-guard source scope; currentvalid schema reply bytes unchanged. New39 invalidguard controls + independentzero pass. Hosted finalsource all13jobs/bothOS still required; tasksWORK, no formalacceptance/publication."
+}

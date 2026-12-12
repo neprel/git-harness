@@ -1,0 +1,24 @@
+{
+  "focused": {
+    "exit": 0,
+    "tests": 39,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log": "schema-type-focused.log",
+    "xml": "schema-type-focused.xml"
+  },
+  "ruff": {
+    "exit": 0,
+    "log": "schema-type-ruff.log"
+  },
+  "format": {
+    "exit": 0,
+    "log": "schema-type-format.log"
+  },
+  "whitespace": {
+    "exit": 0
+  },
+  "source_manifest": "d165cf98606af7d6b67a23ac1c0415718804c06c3cd0d1600f7590dde5fb4c50",
+  "no_full_native_build_repeat": "Explicit manager/reviewer bounds; invalidschema guard only, knownvalid reply bytes unchanged."
+}

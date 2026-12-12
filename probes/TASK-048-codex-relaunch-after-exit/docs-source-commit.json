@@ -1,0 +1,13 @@
+{
+  "commit": "095a7f56a6bca0b148ebb558827c3893eb9837db",
+  "parent": "9620380298ac6aa00bbeef3381d54b4bc5e7ad32",
+  "changed_paths": [
+    "works/docs/cli.md",
+    "works/docs/history.md"
+  ],
+  "manifest_sha256": "33d9bee3e46d33b9137b8641549121d7a3d11f10530dba8ed4589ef30b92ce08",
+  "verified_git_and_disk_files": 440,
+  "root_license_sha256": "fac6b5d178e96b060a743cfcaa8ae0bbd653f33ad40294c82bc256d32c72d341",
+  "index_empty": true,
+  "scope": "Exact two docs source window only. No runtime/fixtures/spec/task/probe/owner staging or CI/push/tag/publication."
+}

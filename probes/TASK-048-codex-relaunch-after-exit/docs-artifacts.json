@@ -1,0 +1,18 @@
+{
+  "source_manifest": "33d9bee3e46d33b9137b8641549121d7a3d11f10530dba8ed4589ef30b92ce08",
+  "version": "1.0.2",
+  "wheel_unchanged": true,
+  "packaged_runtime_sources_verified": 112,
+  "both_updated_docs_match_sdist": true,
+  "artifacts": {
+    "works/dist/git_harness-1.0.2-py3-none-any.whl": {
+      "bytes": 325657,
+      "sha256": "8a543a4cc5708e1380b626d5c30ebfef48f1ebfc10a7e6b9ad2e3fb5c304a868"
+    },
+    "works/dist/git_harness-1.0.2.tar.gz": {
+      "bytes": 336300,
+      "sha256": "ef94dbbff37c9ac664496d2a9fbe27d5336dffb717a12bf4180ddca7b3e2711e"
+    }
+  },
+  "historical_pair_preserved": true
+}

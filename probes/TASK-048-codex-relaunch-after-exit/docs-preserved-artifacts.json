@@ -1,0 +1,14 @@
+[
+  {
+    "original": "works/dist/git_harness-1.0.2-py3-none-any.whl",
+    "preserved": "works/dist/task048-pre-docs-artifacts/git_harness-1.0.2-py3-none-any.whl",
+    "bytes": 325657,
+    "sha256": "8a543a4cc5708e1380b626d5c30ebfef48f1ebfc10a7e6b9ad2e3fb5c304a868"
+  },
+  {
+    "original": "works/dist/git_harness-1.0.2.tar.gz",
+    "preserved": "works/dist/task048-pre-docs-artifacts/git_harness-1.0.2.tar.gz",
+    "bytes": 336106,
+    "sha256": "fe9ff9df429e82abf89ffb4bc71efe9c59766e12983187bb9d0b00ef4d0d4191"
+  }
+]
