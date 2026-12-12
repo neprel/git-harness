@@ -33,7 +33,11 @@ def title_reply(request):
     output = request.get("output_config")
     if output is None or isinstance(output, dict) and output.get("format") is None:
         return "Owned fixture"
-    if isinstance(output, dict) and output.get("format") == TITLE_JSON_FORMAT:
+    if (
+        isinstance(output, dict)
+        and output.get("format") == TITLE_JSON_FORMAT
+        and output["format"]["schema"]["additionalProperties"] is False
+    ):
         return json.dumps({"title": "Owned fixture"})
     raise ValueError("unrecognized fixed title response format")
 

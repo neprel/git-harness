@@ -152,7 +152,10 @@ def test_title_reply_honors_only_its_known_requested_format(current, structured)
         assert reply == "Owned fixture"
 
 
-@pytest.mark.parametrize("change", ["type", "property", "required", "additional", "malformed"])
+@pytest.mark.parametrize(
+    "change",
+    ["type", "property", "required", "additional", "numeric-zero", "float-zero", "malformed"],
+)
 def test_unknown_title_output_schema_is_not_admitted(change):
     wire, body = ordinary_title(True)
     output = {"format": copy.deepcopy(capsule.TITLE_JSON_FORMAT)}
@@ -164,6 +167,10 @@ def test_unknown_title_output_schema_is_not_admitted(change):
         output["format"]["schema"]["required"] = []
     elif change == "additional":
         output["format"]["schema"]["additionalProperties"] = True
+    elif change == "numeric-zero":
+        output["format"]["schema"]["additionalProperties"] = 0
+    elif change == "float-zero":
+        output["format"]["schema"]["additionalProperties"] = 0.0
     else:
         output = "unknown-config"
     body["output_config"] = output
