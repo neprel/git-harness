@@ -59,3 +59,122 @@ def test_imported_prior_context_still_must_match_exactly():
             {"model": wire["model"], "messages": [{"role": "user", "content": "different"}]},
             wire,
         )
+
+
+def ordinary_title(current):
+    wire = json.loads((Path(capsule.__file__).parent / "wire.json").read_text())
+    payload = capsule.PAYLOAD.replace("\n", " ") if current else capsule.PAYLOAD
+    text = wire["title_template"].format(payload=payload)
+    if current:
+        text = (
+            "<tools-used-before-summary>unreadable-tools-used-before-summary</tools-used-before-summary>"
+            "\n" + text
+        )
+    return wire, {
+        "model": wire["model"],
+        "messages": [{"role": "user", "content": [{"type": "text", "text": text}]}],
+    }
+
+
+@pytest.mark.parametrize("current", [False, True], ids=["original", "observed-title"])
+def test_known_title_recipes_preserve_single_admission(current):
+    wire, body = ordinary_title(current)
+    before = copy.deepcopy(body)
+    classes = []
+    assert capsule.admit(body, wire, classes) == "title"
+    assert body == before and classes == ["title"]
+    with pytest.raises(ValueError, match="duplicate request class"):
+        capsule.admit(body, wire, classes)
+    assert classes == ["title"]
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "payload",
+        "prefix",
+        "truncated",
+        "separator",
+        "suffix",
+        "wrapper",
+        "model",
+        "extra-user",
+        "extra-block",
+    ],
+)
+def test_title_compatibility_does_not_accept_other_requests(change):
+    wire, body = ordinary_title(True)
+    block = body["messages"][0]["content"][0]
+    if change == "payload":
+        block["text"] = block["text"].replace(capsule.PAYLOAD.replace("\n", " "), "another request")
+    elif change == "prefix":
+        block["text"] = block["text"].replace(
+            "unreadable-tools-used-before-summary", "unknown-tools"
+        )
+    elif change == "truncated":
+        block["text"] = block["text"].replace("</tools-used-before-summary>", "")
+    elif change == "separator":
+        block["text"] = block["text"].replace(
+            "</tools-used-before-summary>\n", "</tools-used-before-summary>\n\n"
+        )
+    elif change == "suffix":
+        block["text"] += " another instruction"
+    elif change == "wrapper":
+        block["text"] = block["text"].replace("<session>\n", "<session>")
+    elif change == "model":
+        body["model"] = "unknown-model"
+    elif change == "extra-user":
+        body["messages"].append(copy.deepcopy(body["messages"][0]))
+    else:
+        body["messages"][0]["content"].append(copy.deepcopy(block))
+    with pytest.raises(ValueError):
+        capsule.classify(body, wire)
+
+
+def test_title_payload_flattening_does_not_apply_to_main(request_case):
+    module, wire, body = request_case
+    body["messages"][-1]["content"][-1]["text"] = module.PAYLOAD.replace("\n", " ")
+    with pytest.raises(ValueError):
+        module.classify(body, wire)
+
+
+@pytest.mark.parametrize("current", [False, True])
+@pytest.mark.parametrize("structured", [False, True])
+def test_title_reply_honors_only_its_known_requested_format(current, structured):
+    wire, body = ordinary_title(current)
+    if structured:
+        body["output_config"] = {"format": copy.deepcopy(capsule.TITLE_JSON_FORMAT)}
+    assert capsule.classify(body, wire) == "title"
+    reply = capsule.title_reply(body)
+    if structured:
+        assert json.loads(reply) == {"title": "Owned fixture"}
+    else:
+        assert reply == "Owned fixture"
+
+
+@pytest.mark.parametrize("change", ["type", "property", "required", "additional", "malformed"])
+def test_unknown_title_output_schema_is_not_admitted(change):
+    wire, body = ordinary_title(True)
+    output = {"format": copy.deepcopy(capsule.TITLE_JSON_FORMAT)}
+    if change == "type":
+        output["format"]["type"] = "unknown-format"
+    elif change == "property":
+        output["format"]["schema"]["properties"] = {"other": {"type": "string"}}
+    elif change == "required":
+        output["format"]["schema"]["required"] = []
+    elif change == "additional":
+        output["format"]["schema"]["additionalProperties"] = True
+    else:
+        output = "unknown-config"
+    body["output_config"] = output
+    classes = []
+    with pytest.raises(ValueError, match="title response format"):
+        capsule.admit(body, wire, classes)
+    assert not classes
+
+
+def test_title_output_format_never_changes_main_classification(request_case, monkeypatch):
+    module, wire, body = request_case
+    body["output_config"] = {"format": {"type": "unknown-title-format"}}
+    monkeypatch.setattr(capsule, "title_reply", lambda _: pytest.fail("Main used title reply"))
+    assert module.classify(body, wire) == "main"

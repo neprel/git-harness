@@ -15,6 +15,27 @@ from tests.support.provisioning import verify_client
 
 PAYLOAD = "TASK012_CORE_世界\nexact second line"
 FIXED = "TASK012_FIXED_REPLY"
+TITLE_TOOLS_PREFIX = (
+    "<tools-used-before-summary>unreadable-tools-used-before-summary</tools-used-before-summary>"
+)
+TITLE_JSON_FORMAT = {
+    "type": "json_schema",
+    "schema": {
+        "type": "object",
+        "properties": {"title": {"type": "string"}},
+        "required": ["title"],
+        "additionalProperties": False,
+    },
+}
+
+
+def title_reply(request):
+    output = request.get("output_config")
+    if output is None or isinstance(output, dict) and output.get("format") is None:
+        return "Owned fixture"
+    if isinstance(output, dict) and output.get("format") == TITLE_JSON_FORMAT:
+        return json.dumps({"title": "Owned fixture"})
+    raise ValueError("unrecognized fixed title response format")
 
 
 def configure_owned_hooks(request):
@@ -55,9 +76,14 @@ def classify(request, fixture):
         or any(b.get("type") != "text" for b in content)
     ):
         raise ValueError("unrecognized first-turn content")
-    if len(content) == 1 and content[0].get("text") == fixture["title_template"].format(
-        payload=PAYLOAD
-    ):
+    titles = (
+        fixture["title_template"].format(payload=PAYLOAD),
+        TITLE_TOOLS_PREFIX
+        + "\n"
+        + fixture["title_template"].format(payload=PAYLOAD.replace("\n", " ")),
+    )
+    if len(content) == 1 and content[0].get("text") in titles:
+        title_reply(request)
         return "title"
     if (
         len(content) == len(fixture["main_context_prefixes"]) + 1
@@ -249,7 +275,10 @@ def exercise(request, monkeypatch, output, root):
                 if not (output / "allow-response").exists():
                     return reject(self, 504, "finite_busy_check_gate_expired")
             return original_messages(
-                self, request, Step(text="Owned fixture" if kind == "title" else FIXED), sequence
+                self,
+                request,
+                Step(text=title_reply(request) if kind == "title" else FIXED),
+                sequence,
             )
 
         monkeypatch.setattr(Handler, "reject", reject)

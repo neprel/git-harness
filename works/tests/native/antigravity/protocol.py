@@ -7,6 +7,7 @@ Accepted TASK-026 from/trigger/summary recipes are combined without historic cod
 
 import hashlib
 import json
+import re
 import threading
 import time
 from contextlib import contextmanager
@@ -35,6 +36,17 @@ KEY = "task026-local-dummy"
 PREFIX = "/v1beta/models/" + MODEL
 AUX = "/v1beta/models/gemini-3.1-flash-lite-preview:streamGenerateContent"
 AUX_SHA = "410ed28cd2579c45e888c43fd9def54c96ea7e28bb48ce3ececd6b219a826417"
+
+
+def auxiliary_route(path):
+    """Same fixed auxiliary operation; model naming is not its integrity proof."""
+    return (
+        path != PREFIX + ":streamGenerateContent?alt=sse"
+        and re.fullmatch(
+            r"/v1beta/models/[A-Za-z0-9][A-Za-z0-9._-]*:streamGenerateContent\?alt=sse", path
+        )
+        is not None
+    )
 
 
 def count(value, marker):
@@ -172,12 +184,15 @@ class Handler(BaseHTTPRequestHandler):
 
     def reject(self, reason):
         path = urlsplit(self.path).path
-        route = {
-            PREFIX + ":generateContent": 1,
-            PREFIX + ":streamGenerateContent": 1,
-            AUX: 2,
-            "/v1beta/models": 3,
-        }.get(path, 4)
+        route = (
+            2
+            if auxiliary_route(self.path)
+            else {
+                PREFIX + ":generateContent": 1,
+                PREFIX + ":streamGenerateContent": 1,
+                "/v1beta/models": 3,
+            }.get(path, 4)
+        )
         self.server.last_refusal = {
             "route": route,
             "guard": getattr(self, "refusal_guard", 0),
@@ -238,7 +253,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError
             sha = hashlib.sha256(raw).hexdigest()
             self.aux_hash_match = sha == AUX_SHA
-            if self.path == AUX + "?alt=sse":
+            if auxiliary_route(self.path):
                 self.refusal_guard = 2  # Existing auxiliary shape/hash/budget check.
                 if length != 847 or sha != AUX_SHA or self.server.aux >= 2:
                     raise ValueError

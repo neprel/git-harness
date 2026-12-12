@@ -1,6 +1,7 @@
 """Finite native acceptance fixtures; these controls never execute a native client."""
 
 import copy
+import hashlib
 import json
 import urllib.error
 import urllib.request
@@ -529,6 +530,78 @@ def test_refused_aux_reports_only_fixed_structural_facts(data):
         assert facts["aux_hash_match"] is False
         assert facts["main"] == facts["aux"] == 0
         assert all(type(value) in (int, bool) or value is None for value in facts.values())
+
+
+@pytest.mark.parametrize(
+    "model", ["gemini-3.1-flash-lite-preview", "gemini-3.1-flash-lite", "gemini-valid_model.2"]
+)
+def test_aux_model_name_keeps_actual_http_hash_length_and_quota_guards(monkeypatch, model):
+    # Controlled unit recipe; actual Native validation must retain the original AUX_SHA.
+    raw = b"x" * 847
+    monkeypatch.setattr(p, "AUX_SHA", hashlib.sha256(raw).hexdigest())
+    route = "/v1beta/models/" + model + ":streamGenerateContent?alt=sse"
+    with p.fixture(SENDER, delivery_only=True) as server:
+        for _ in range(2):
+            request = urllib.request.Request(
+                f"http://127.0.0.1:{server.server_port}" + route,
+                data=raw,
+                headers={"x-goog-api-key": p.KEY},
+            )
+            with urllib.request.urlopen(request) as response:
+                assert response.status == 200
+        assert server.aux == 2 and server.main == 0
+        with pytest.raises(urllib.error.HTTPError) as refusal:
+            urllib.request.urlopen(request)
+        assert refusal.value.code == 400
+        refusal.value.close()
+        assert server.last_refusal["guard"] == 2 and server.aux == 2 and server.main == 0
+
+
+@pytest.mark.parametrize(
+    "change",
+    ["hash", "length", "authority", "query", "operation", "model-slash", "model-empty", "primary"],
+)
+def test_aux_model_template_never_bypasses_other_http_checks(monkeypatch, change):
+    raw = b"x" * 847
+    monkeypatch.setattr(p, "AUX_SHA", hashlib.sha256(raw).hexdigest())
+    route = "/v1beta/models/gemini-valid-model:streamGenerateContent?alt=sse"
+    key = p.KEY
+    if change == "hash":
+        raw = b"y" * 847
+    elif change == "length":
+        raw = raw[:-1]
+    elif change == "authority":
+        key = "unknown-key"
+    elif change == "query":
+        route += "&extra=true"
+    elif change == "operation":
+        route = route.replace("streamGenerateContent", "unknownOperation")
+    elif change == "model-slash":
+        route = route.replace("gemini-valid-model", "gemini/model")
+    elif change == "model-empty":
+        route = route.replace("gemini-valid-model", "")
+    else:
+        route = p.PREFIX + ":streamGenerateContent?alt=sse"
+    with p.fixture(SENDER, delivery_only=True) as server:
+        request = urllib.request.Request(
+            f"http://127.0.0.1:{server.server_port}" + route,
+            data=raw,
+            headers={"x-goog-api-key": key},
+        )
+        with pytest.raises(urllib.error.HTTPError) as refusal:
+            urllib.request.urlopen(request)
+        assert refusal.value.code == 400
+        refusal.value.close()
+        assert server.main == server.aux == 0
+        assert server.last_refusal["guard"] == (
+            2
+            if change in {"hash", "length"}
+            else 7
+            if change == "authority"
+            else 4
+            if change == "primary"
+            else 6
+        )
 
 
 def test_timer_log_observation_is_bounded_and_ignores_payloads(tmp_path):
