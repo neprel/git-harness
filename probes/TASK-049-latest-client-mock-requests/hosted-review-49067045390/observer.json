@@ -1,0 +1,43 @@
+{
+  "run_id": 49067045390,
+  "attempt": 1,
+  "head": "67b0ef23517b13e65ceb7cb89920d7f3ad833376",
+  "source": "a1fa1a7433e75fe666ac0f5c6d3168d0d0517a02",
+  "manifest": "272dba2918c70543ee43413c967caa18a31704edb74501bad94689377885737d",
+  "watch_session": null,
+  "watch_log": "watch-3.log",
+  "watch_command": "gh run watch 49067045390 --exit-status --interval 20",
+  "state": "completed success; final evidence verified",
+  "sole_observer": "reviewer/1",
+  "required_final": [
+    "authoritative terminal API",
+    "all13 actual job conclusions",
+    "original reports and ZIPs",
+    "both Codex six strict bools",
+    "both actual cycle diagnostic payloads",
+    "case-start provenance and partial phase markers if incomplete",
+    "exact source and LICENSE/index preservation"
+  ],
+  "no_dispatch_retry_cancel": true,
+  "last_observed_jobs": "13success",
+  "retained_original_bundles": 12,
+  "linux_actual_validation": "linux-partial-verification.json",
+  "previous_watchers": [
+    {
+      "session": 76298,
+      "log": "watch.log",
+      "exit": 1,
+      "reason": "GitHub API connection reset by peer; authoritative API still in_progress12success / Native macOSin_progress; not workflow failure"
+    },
+    {
+      "session": 29856,
+      "log": "watch-2.log",
+      "exit": 1,
+      "reason": "GitHub API transport cannot assign requested address; authoritative API still in_progress; not workflow failure"
+    }
+  ],
+  "watch_exit": 0,
+  "final_watch_session": 37995,
+  "active_watchers": 0,
+  "final_verification": "final-verification.json"
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "task": "TASK-048",
+    "from": "tasks/review/reviewer/1/TASK-048-codex-relaunch-after-exit.md",
+    "to": "tasks/done/developer/TASK-048-codex-relaunch-after-exit.md",
+    "reviewer": "reviewer/1",
+    "points": 5,
+    "original_sha256": "ed9333413c1a3bcd8f07507aa68a3f5aded6d717a409fc2e15126f37ed719520",
+    "accepted_sha256": "7e6fedf7dd3e9109fbadf4adaa201436827b8bc02b43cfa310e39dad40788ab7",
+    "all4_criteria_complete": true,
+    "physical_links_rebased_and_resolve": true,
+    "atomic_exclusive_same_filesystem": true,
+    "renamex_np_flags": 4,
+    "unique_id_path": true
+  },
+  {
+    "task": "TASK-049",
+    "from": "tasks/review/reviewer/1/TASK-049-latest-client-mock-requests.md",
+    "to": "tasks/done/developer/TASK-049-latest-client-mock-requests.md",
+    "reviewer": "reviewer/1",
+    "points": 3,
+    "original_sha256": "1eda4d42a986c8611846efb509645b82772c71d5ce5aa5503f2d32dd6b7526bc",
+    "accepted_sha256": "e9d61dd472b25379f6ff451e826f5dabbf0d5c1b0f2de9332fcd56c2b2800adb",
+    "all4_criteria_complete": true,
+    "physical_links_rebased_and_resolve": true,
+    "atomic_exclusive_same_filesystem": true,
+    "renamex_np_flags": 4,
+    "unique_id_path": true
+  }
+]

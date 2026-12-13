@@ -1,0 +1,35 @@
+{
+  "scope": "six complete portable cohorts; Native macOS still pending",
+  "reports": [
+    {
+      "cohort": "portable-macos-15-intel-3.11-1",
+      "tests": 5578,
+      "branch_coverage": 85.7267645003494
+    },
+    {
+      "cohort": "portable-macos-15-intel-3.12-1",
+      "tests": 5578,
+      "branch_coverage": 85.7267645003494
+    },
+    {
+      "cohort": "portable-macos-15-intel-3.13-1",
+      "tests": 5578,
+      "branch_coverage": 85.74423480083857
+    },
+    {
+      "cohort": "portable-ubuntu-latest-3.11-1",
+      "tests": 5566,
+      "branch_coverage": 85.76170510132775
+    },
+    {
+      "cohort": "portable-ubuntu-latest-3.12-1",
+      "tests": 5566,
+      "branch_coverage": 85.76170510132775
+    },
+    {
+      "cohort": "portable-ubuntu-latest-3.13-1",
+      "tests": 5566,
+      "branch_coverage": 85.77917540181691
+    }
+  ]
+}

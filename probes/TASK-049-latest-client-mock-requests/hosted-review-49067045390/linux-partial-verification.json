@@ -1,0 +1,57 @@
+{
+  "scope": "partial Linux completed cohort only; overall CI ongoing",
+  "reports": [
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-antigravity.json",
+      "client": "antigravity",
+      "suite": "acceptance",
+      "tests": 2
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-claude.json",
+      "client": "claude",
+      "suite": "acceptance",
+      "tests": 3
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-codex.json",
+      "client": "codex",
+      "suite": "acceptance",
+      "tests": 1
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-cycle.json",
+      "client": "codex",
+      "suite": "cycle",
+      "tests": 1
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-opencode.json",
+      "client": "opencode",
+      "suite": "acceptance",
+      "tests": 4
+    },
+    {
+      "path": "artifacts/native-acceptance-all-1/native-acceptance-pi.json",
+      "client": "pi",
+      "suite": "acceptance",
+      "tests": 1
+    }
+  ],
+  "codex_six_strict_bools": {
+    "source_absent": true,
+    "fresh_sid": true,
+    "new_owner": true,
+    "same_registration": true,
+    "no_inference": true,
+    "warning_recorded": true
+  },
+  "actual_cycle": {
+    "status": "captured",
+    "bytes": 24276,
+    "sha256": "20ea1b2b2cff1079de6efcfae037e092e9cce567b6534dd41f83de980e95bc25",
+    "lines": 336,
+    "distinct": 44,
+    "unexpected_error_or_escape_lines": []
+  }
+}
