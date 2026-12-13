@@ -44,6 +44,66 @@ def junit_failure_locations(path: Path) -> list[dict]:
     return result
 
 
+def closed_codex_hook_error(value, *, secrets=(), paths=()):
+    """One bounded fixture SYSTEM block; no terminal/conversation fallback."""
+    if type(value) is not str:
+        return None
+    contexts = ("runtime", "browser", "unlocated")
+    if value in {
+        f"Unattributed hook marker ({context}); no Native feedback header captured."
+        for context in contexts
+    }:
+        return value
+    lines = value.splitlines()
+    if (
+        len(lines) < 2
+        or lines[0] not in {f"Native hook feedback ({context}):" for context in contexts}
+        or lines[1] != "• Hook failed"
+        or any(
+            not re.match(r"^(?:[ \t]*[└│]|[ \t]{4,}\S|\[truncated\]$)", line) for line in lines[2:]
+        )
+    ):
+        return None
+    # Decode complete embedded containers to retain the explanation after them.
+    # An incomplete container has no safe end: omit the rest of the block.
+    container = re.compile(r'\{|\[(?=\s*(?:["{\[\]\d-]|true\b|false\b|null\b|$))')
+    offset = 0
+    while match := container.search(value, offset):
+        try:
+            _, size = json.JSONDecoder().raw_decode(value[match.start() :])
+            end = match.start() + size
+        except ValueError:
+            end = len(value)
+        value = value[: match.start()] + "[hook data omitted]" + value[end:]
+        offset = match.start() + len("[hook data omitted]")
+    credential_value = (
+        r"""(?:\[credential omitted\]|"(?:\\.|[^"\\])*(?:"|$)|'(?:\\.|[^'\\])*(?:'|$)|[^\s,;]+)"""
+    )
+    value = re.sub(
+        r"(?is)\b(?:bearer|basic)\s+" + credential_value, "[authorization omitted]", value
+    )
+    value = re.sub(
+        r"(?is)\b((?:api[_-]?key|token|secret|password|credential)\s*[:=]\s*)" + credential_value,
+        r"\1[credential omitted]",
+        value,
+    )
+    value = re.sub(r"\bsk-[A-Za-z0-9_-]+", "[credential omitted]", value)
+    value = re.sub(r"(https?://)[^/\s@]+@", r"\1[credentials omitted]@", value)
+    value = re.sub(r"/(?:Users|home|private|tmp|workspace)/[^\s:'\"<>]+", "[path omitted]", value)
+    for secret in sorted((s for s in secrets if type(s) is str and s), key=len, reverse=True):
+        value = value.replace(secret, "[fixture credential]")
+    for path in sorted((p for p in paths if type(p) is str and p), key=len, reverse=True):
+        value = value.replace(path, "[fixture path]")
+    value = re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", "[control omitted]", value)
+    lines = value.splitlines()
+    truncated = len(lines) > 8 or len(value.encode()) > 2048
+    value = "\n".join(lines[:7] if truncated else lines)
+    if truncated:
+        value = value.encode()[: 2048 - len("\n[truncated]")].decode(errors="ignore")
+        value += "\n[truncated]"
+    return value
+
+
 def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -> dict:
     """Persist bounded facts and validated Claude diagnostic text, never buffers."""
     if report.get("result") == "passed":
@@ -109,6 +169,10 @@ def record_failure(output: Path, case: str, report: dict, stderr: bytes = b"") -
         "timer",
     }:
         facts["observation"]["failed_command"] = observation["failed_command"]
+    if case == "codex":
+        hook_error = closed_codex_hook_error(state.get("hook_error"))
+        if hook_error is not None:
+            facts["hook_error"] = hook_error
     if case in {"claude-ordinary", "claude-imported", "claude-channels"}:
         with suppress(Exception):
             from tests.native.claude.failure_projection import (

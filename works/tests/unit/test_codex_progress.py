@@ -118,6 +118,7 @@ def test_actual_finish_records_exit_expectation_and_existing_warning_flags_befor
 
     scope = {
         "re": re,
+        "select": SimpleNamespace(select=lambda *args: ([], [], [])),
         "checkpoint": lambda *args: None,
         "OUT": tmp_path,
         "os": SimpleNamespace(
@@ -259,10 +260,16 @@ def test_finish_hook_failure_facts_retain_closed_codes_and_markers_without_priva
     scope = {
         "re": re,
         "json": json,
+        "select": SimpleNamespace(select=lambda *args: ([], [], [])),
+        "hook_error_text": lambda *args: None,
+        "HOME": tmp_path,
+        "WORK": tmp_path,
         "report": report,
         "checkpoint": lambda *args: None,
         "OUT": tmp_path,
-        "os": SimpleNamespace(write=write, waitstatus_to_exitcode=os.waitstatus_to_exitcode),
+        "os": SimpleNamespace(
+            write=write, waitstatus_to_exitcode=os.waitstatus_to_exitcode, environ={}
+        ),
     }
     exec(compile(ast.Module(body=[fn], type_ignores=[]), str(source), "exec"), scope)
     if marker:
@@ -288,6 +295,285 @@ def test_finish_hook_failure_facts_retain_closed_codes_and_markers_without_priva
     assert json.loads((tmp_path / "native-failure.json").read_text()) == facts
     assert "PRIVATE" not in json.dumps(facts)
     assert writes == [b"/quit", b"\r"]
+
+
+@pytest.fixture
+def codex_hook_capture():
+    import ast
+    import re
+
+    from tests.support.native_isolation import closed_codex_hook_error
+
+    source = Path(__file__).resolve().parents[1] / "native/codex/controller.py"
+    function = next(
+        node
+        for node in ast.parse(source.read_text()).body
+        if isinstance(node, ast.FunctionDef) and node.name == "hook_error_text"
+    )
+    scope = {"re": re, "closed_codex_hook_error": closed_codex_hook_error}
+    exec(compile(ast.Module(body=[function], type_ignores=[]), str(source), "exec"), scope)
+    return scope["hook_error_text"]
+
+
+@pytest.mark.parametrize(
+    "raw,verified",
+    [
+        (b'command: print("hook failed")', False),
+        (b'command: print("\xe2\x80\xa2 Hook failed")', False),
+        (b"Help: hook failed is a status description", False),
+        (b"hook \x1b[2Kfailed", False),
+        ("• Hook failed\n  └ hook timed out after 3s\n".encode(), True),
+        ("\x1b[31m•\x1b[0m Hook failed\x1b[3;1H  └ wait error 13\n".encode(), True),
+    ],
+)
+def test_codex_system_capture_distinguishes_feedback_from_ordinary_markers(
+    tmp_path, codex_hook_capture, raw, verified
+):
+    from tests.support.native_isolation import record_failure
+
+    value = codex_hook_capture(raw, {}, ())
+    assert value.startswith("Native hook feedback") is verified
+    if verified:
+        assert "timed out after 3s" in value or "wait error 13" in value
+    else:
+        assert value == "Unattributed hook marker (runtime); no Native feedback header captured."
+        assert "command:" not in value and "Help:" not in value
+    facts = record_failure(tmp_path / "case", "codex", {"controller": {"hook_error": value}})
+    assert facts["hook_error"] == value
+    assert json.loads((tmp_path / "native-failure.json").read_text())["hook_error"] == value
+
+
+def test_codex_system_capture_redacts_values_but_retains_unknown_error_reason(
+    tmp_path, codex_hook_capture
+):
+    from tests.support.native_isolation import record_failure
+
+    raw = (
+        "• Hook failed\n"
+        "  └ UnrecognizedPermissionError errno13 opening /tmp/fixed-home/file "
+        "FIXTURESECRET token=TOKENVALUE Bearer BEARERVALUE sk-KEYVALUE "
+        "https://user:pass@localhost/path\n"
+        '    invalid JSON {"body":"PRIVATEBODY"} EIO5\n'
+        "\nPRIVATE_CONVERSATION_BODY\n"
+    ).encode()
+    value = codex_hook_capture(raw, {"FIXTURE_API_KEY": "FIXTURESECRET"}, ("/tmp/fixed-home",))
+    for protected in (
+        "FIXTURESECRET",
+        "TOKENVALUE",
+        "BEARERVALUE",
+        "sk-KEYVALUE",
+        "user:pass",
+        "/tmp/fixed-home",
+        "PRIVATEBODY",
+        "PRIVATE_CONVERSATION_BODY",
+    ):
+        assert protected not in value
+    assert "UnrecognizedPermissionError errno13" in value and "invalid JSON" in value
+    assert "EIO5" in value and "[hook data omitted]" in value
+    facts = record_failure(tmp_path / "case", "codex", {"controller": {"hook_error": value}})
+    assert facts["hook_error"] == value
+    other = record_failure(tmp_path / "case", "other", {"controller": {"hook_error": value}})
+    assert "hook_error" not in other
+
+
+@pytest.mark.parametrize(
+    "detail,protected,suffix",
+    [
+        (
+            'InvalidJsonError errno22 response {"body":"PRIVATE_PAYLOAD_FRAGMENT"',
+            "PRIVATE_PAYLOAD_FRAGMENT",
+            "",
+        ),
+        (
+            'InvalidJsonError errno22 response ["PRIVATE_ARRAY_BODY"] EIO5',
+            "PRIVATE_ARRAY_BODY",
+            "EIO5",
+        ),
+        (
+            'InvalidJsonError errno22 response ["PRIVATE_ARRAY_FRAGMENT"',
+            "PRIVATE_ARRAY_FRAGMENT",
+            "",
+        ),
+        (
+            'InvalidJsonError errno22 response {"body":\n    "PRIVATE_MULTILINE_BODY"',
+            "PRIVATE_MULTILINE_BODY",
+            "",
+        ),
+        (
+            'InvalidJsonError errno22 response [{"body":"PRIVATE_NESTED_BODY"}] EIO5',
+            "PRIVATE_NESTED_BODY",
+            "EIO5",
+        ),
+        (
+            'InvalidJsonError errno22 response ["PRIVATE_FIRST"] {"body":"PRIVATE_SECOND"} EIO5',
+            "PRIVATE_",
+            "EIO5",
+        ),
+        ('AuthError errno13 password="PRIVATE PASSWORD TAIL" EIO5', "PRIVATE", "EIO5"),
+        ("AuthError errno13 token='PRIVATE TOKEN TAIL' EIO5", "PRIVATE", "EIO5"),
+        ('AuthError errno13 api_key="PRIVATE \\" QUOTED TAIL" EIO5', "PRIVATE", "EIO5"),
+        ('AuthError errno13 password="PRIVATE UNCLOSED TAIL', "PRIVATE", ""),
+        ('AuthError errno13 Bearer "PRIVATE BEARER TAIL" EIO5', "PRIVATE", "EIO5"),
+        ("AuthError errno13 token=PRIVATE_ENV_SECRET EIO5", "PRIVATE", "EIO5"),
+    ],
+)
+def test_codex_system_capture_omits_json_fragments_and_whole_quoted_credentials(
+    tmp_path, codex_hook_capture, detail, protected, suffix
+):
+    from tests.support.native_isolation import closed_codex_hook_error, record_failure
+
+    raw = ("• Hook failed\n  └ " + detail + "\n").encode()
+    value = codex_hook_capture(raw, {"FIXTURE_API_KEY": "PRIVATE_ENV_SECRET"}, ())
+    assert protected not in value
+    assert "Error errno" in value and "[" in value
+    if suffix:
+        assert suffix in value
+    assert closed_codex_hook_error(value) == value
+    assert len(value.encode()) <= 2048 and len(value.splitlines()) <= 8
+    facts = record_failure(tmp_path / "case", "codex", {"controller": {"hook_error": value}})
+    assert facts["hook_error"] == value
+    persisted = json.loads((tmp_path / "native-failure.json").read_text())
+    assert persisted["hook_error"] == value
+    assert protected not in json.dumps(persisted)
+    if "AuthError" in detail:
+        for tail in ("PASSWORD TAIL", "TOKEN TAIL", "QUOTED TAIL", "UNCLOSED TAIL", "BEARER TAIL"):
+            assert tail not in value
+
+
+def test_codex_system_capture_preserves_browser_context_bounds_and_no_marker(
+    codex_hook_capture,
+):
+    ordinary = b"quoted hook failed command\n"
+    assert "(browser)" in codex_hook_capture(ordinary, {}, (), (0, len(ordinary)))
+    assert codex_hook_capture(b"ordinary fixture reply", {}, ()) is None
+    raw = (
+        "• Hook failed\n  └ UsefulUnknownError " + "λ" * 2000 + "\n" + "    detail\n" * 12
+    ).encode()
+    value = codex_hook_capture(raw, {}, ())
+    assert "UsefulUnknownError" in value and value.endswith("[truncated]")
+    assert len(value.encode()) <= 2048 and len(value.splitlines()) <= 8
+
+
+@pytest.mark.parametrize(
+    "value",
+    [
+        None,
+        [],
+        {},
+        "raw chat hook failed",
+        "Native hook feedback (runtime):\n• Hook failed\nCHAT_BODY",
+    ],
+)
+def test_closed_codex_projection_rejects_non_system_payloads(tmp_path, value):
+    from tests.support.native_isolation import record_failure
+
+    facts = record_failure(tmp_path / "case", "codex", {"controller": {"hook_error": value}})
+    assert "hook_error" not in facts
+
+
+@pytest.mark.parametrize("ending", ["not-ready", "EOF", "EIO"])
+def test_actual_finish_drains_only_ready_postexit_detail_before_unchanged_assertion(
+    tmp_path, codex_hook_capture, ending
+):
+    import ast
+    import copy
+    import errno
+    import re
+    from types import SimpleNamespace
+
+    from tests.support.native_isolation import record_failure
+
+    source = Path(__file__).resolve().parents[1] / "native/codex/controller.py"
+    cls = next(
+        n
+        for n in ast.parse(source.read_text()).body
+        if isinstance(n, ast.ClassDef) and n.name == "View"
+    )
+    pump = copy.deepcopy(
+        next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "pump")
+    )
+    finish = copy.deepcopy(
+        next(n for n in cls.body if isinstance(n, ast.FunctionDef) and n.name == "finish")
+    )
+    stop = next(
+        i
+        for i, node in enumerate(finish.body)
+        if isinstance(node, ast.Assert)
+        and isinstance(node.msg, ast.Constant)
+        and node.msg.value == "configured managed hook failed"
+    )
+    finish.body = finish.body[: stop + 1]
+    (tmp_path / "executed-hooks.json").write_text(
+        json.dumps({"completed_hook_events": {"SessionStart": 0, "SessionEnd": 0}})
+    )
+    header = "• Hook failed\n".encode()
+    detail = "  └ hook timed out after 3s\n".encode()
+    chunks, writes, waits, selects, reads = [b"/quit\r\n", header, detail], [], [], [], []
+    view = SimpleNamespace(
+        proof=None,
+        state={},
+        trust_seen=None,
+        trust_selected=None,
+        trust_confirmed=False,
+        master=7,
+        pid=100,
+        status=None,
+        transcript=bytearray(),
+    )
+
+    def read(fd, size):
+        reads.append(size)
+        if chunks:
+            return chunks.pop(0)
+        if ending == "EIO":
+            raise OSError(errno.EIO, "controlled PTY end")
+        return b""
+
+    def selected(r, w, x, timeout):
+        selects.append(timeout)
+        if view.status is not None and ending == "not-ready":
+            return [], [], []
+        return [view.master], [], []
+
+    def waitpid(pid, flags):
+        waits.append(True)
+        return (0, 0) if len(waits) == 1 else (view.pid, 0)
+
+    report = {"known_native": []}
+    scope = {
+        "checkpoint": lambda *args: None,
+        "OUT": tmp_path,
+        "HOME": tmp_path,
+        "WORK": tmp_path,
+        "report": report,
+        "re": re,
+        "json": json,
+        "errno": errno,
+        "time": SimpleNamespace(monotonic=lambda: 1),
+        "select": SimpleNamespace(select=selected),
+        "hook_error_text": codex_hook_capture,
+        "os": SimpleNamespace(
+            read=read,
+            write=lambda fd, raw: writes.append(raw),
+            waitpid=waitpid,
+            waitstatus_to_exitcode=os.waitstatus_to_exitcode,
+            WNOHANG=os.WNOHANG,
+            environ={},
+        ),
+    }
+    exec(compile(ast.Module(body=[pump, finish], type_ignores=[]), str(source), "exec"), scope)
+    view.pump = lambda: scope["pump"](view)
+    with pytest.raises(AssertionError, match="configured managed hook failed"):
+        scope["finish"](view)
+    assert writes == [b"/quit", b"\r"] and view.status == 0 and len(waits) == 2
+    assert selects[:2] == [0.02, 0.02] and all(value == 0 for value in selects[2:])
+    assert (detail in view.transcript) is (ending != "not-ready")
+    assert len(reads) == (2 if ending == "not-ready" else 4)
+    assert report["failure_observation"]["hook_start_code"] == 0
+    assert report["failure_observation"]["hook_end_code"] == 0
+    facts = record_failure(tmp_path / "case", "codex", {"controller": report})
+    assert facts["hook_error"].startswith("Native hook feedback (runtime):")
+    assert ("hook timed out after 3s" in facts["hook_error"]) is (ending != "not-ready")
 
 
 @pytest.fixture
@@ -485,6 +771,7 @@ def test_old_quit_text_or_premature_exit_cannot_trigger_enter_without_fresh_echo
     view.pump = pump
     scope = {
         "re": re,
+        "select": SimpleNamespace(select=lambda *args: ([], [], [])),
         "checkpoint": lambda *args: None,
         "OUT": tmp_path,
         "os": SimpleNamespace(

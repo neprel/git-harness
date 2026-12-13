@@ -65,6 +65,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from git_harness.defaults import DEFAULTS  # noqa: E402
 from git_harness.validation import duration  # noqa: E402
 from tests.support.codex_progress import checkpoint  # noqa: E402
+from tests.support.native_isolation import closed_codex_hook_error  # noqa: E402
 
 # This fixture requires an explicitly confined native-test environment.
 assert (sys.platform == "linux" and Path("/.dockerenv").is_file()) or (
@@ -152,6 +153,54 @@ def provider_http_count():
 
 def http_count():
     return sum(len(provider_state()[kind]) for kind in ("main", "title", "unknown"))
+
+
+def hook_error_text(transcript, environment, paths, browser=(0, 0)):
+    """Capture only Native feedback-shaped text; keep other markers unattributed."""
+    start, end = browser
+    regions = (
+        ("runtime", transcript[:start]),
+        ("browser", transcript[start:end]),
+        ("runtime", transcript[end:]),
+    )
+    unattributed = []
+    for context, raw in regions:
+        raw = re.sub(rb"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)", b"", raw)
+        legacy = re.sub(rb"\x1b\[[0-?]*[ -/]*[@-~]", b"", raw).lower()
+        if any(
+            m in legacy
+            for m in (b"hook failed", b"hook exited with code", b"codex hook registration refused")
+        ):
+            unattributed.append(context)
+        # Styling is not a text boundary; cursor/erase operations are.
+        plain = re.sub(
+            rb"\x1b\[[0-?]*[ -/]*[@-~]",
+            lambda match: b"" if match[0].endswith(b"m") else b"\n",
+            raw,
+        ).decode(errors="replace")
+        lines = plain.splitlines()
+        for index, line in enumerate(lines):
+            if not re.fullmatch(r"[ \t]*[•●][ \t]+Hook failed[ \t]*", line):
+                continue
+            block = [f"Native hook feedback ({context}):", "• Hook failed"]
+            for detail in lines[index + 1 : index + 10]:
+                if not detail.strip() and len(block) == 2:
+                    continue
+                if not re.match(r"^(?:[ \t]*[└│]|[ \t]{4,}\S)", detail):
+                    break
+                block.append(detail)
+            secrets = [
+                value
+                for key, value in environment.items()
+                if key.endswith(("_API_KEY", "_TOKEN", "_SECRET", "_PASSWORD"))
+            ]
+            return closed_codex_hook_error("\n".join(block), secrets=secrets, paths=paths)
+    if unattributed:
+        context = unattributed[0] if len(set(unattributed)) == 1 else "unlocated"
+        return closed_codex_hook_error(
+            f"Unattributed hook marker ({context}); no Native feedback header captured."
+        )
+    return None
 
 
 class View:
@@ -386,6 +435,7 @@ class View:
     def review_fixture_hooks(self):
         """Use the normal native browser for only this fixture's four commands."""
         before = http_count()
+        browser_start = len(self.transcript)
         mark = 0
 
         def output():
@@ -422,6 +472,7 @@ class View:
         self.wait(lambda: b"?forshortcuts" in re.sub(rb"\s+", b"", output()))
         assert http_count() == before, "hook review made a model request"
         self.state["normal_fixture_hooks_reviewed"] = True
+        self.hook_browser_range = (browser_start, len(self.transcript))
 
     def probe(self):
         return ADAPTER.probe(ProbeRequest(self.native, remaining()))
@@ -476,6 +527,16 @@ class View:
         self.state["exit"] = (
             os.waitstatus_to_exitcode(self.status) if self.status is not None else None
         )
+        while select.select([self.master], [], [], 0)[0]:
+            try:
+                chunk = os.read(self.master, 65536)
+            except OSError as error:
+                if error.errno == errno.EIO:
+                    break
+                raise
+            if not chunk:
+                break
+            self.transcript.extend(chunk)
         self.state["close_warnings"] = {
             "owner_stop_warning": b"Codex original-owner worker stop failed" in self.transcript,
             "final_sync_warning": b"Codex final history sync failed" in self.transcript,
@@ -525,6 +586,12 @@ class View:
                         observation[f"hook_{label}_code"] = code
         except (OSError, ValueError):
             pass  # Missing diagnostics must not replace the original hook failure.
+        report["hook_error"] = hook_error_text(
+            self.transcript,
+            os.environ,
+            (str(HOME), str(WORK), str(OUT)),
+            getattr(self, "hook_browser_range", (0, 0)),
+        )
         assert not any(
             marker in hook_output
             for marker in (
